@@ -424,7 +424,7 @@ DWG_ENTITY (ATTRIB)
       FIELD_RC (mtext_type, 71); // 1=single line, 2=multi line attrib, 4=multi line attdef
       if (FIELD_VALUE (mtext_type) > 1)
         {
-          CALL_SUBCLASS (_obj, ATTRIB, AcDbMTextObjectEmbedded);
+          CALL_ENT_SUBCLASS (_obj, ATTRIB, AcDbMTextObjectEmbedded);
           AcDbAttribute_annotative_fields;
         }
     }
@@ -671,7 +671,7 @@ DWG_ENTITY (ATTDEF)
       FIELD_RC (mtext_type, 0); // 71
       if (FIELD_VALUE (mtext_type) > 1)
         {
-          CALL_SUBCLASS (_obj, ATTDEF, AcDbMTextObjectEmbedded);
+          CALL_ENT_SUBCLASS (_obj, ATTDEF, AcDbMTextObjectEmbedded);
           AcDbAttribute_annotative_fields;
         }
     }
