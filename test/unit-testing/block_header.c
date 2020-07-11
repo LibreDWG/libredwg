@@ -64,7 +64,6 @@ api_process (dwg_object *obj)
   CHK_ENTITY_3RD (block_header, BLOCK_HEADER, base_pt);
   CHK_ENTITY_UTF8TEXT (block_header, BLOCK_HEADER, xref_pname);
   CHK_ENTITY_TYPE (block_header, BLOCK_HEADER, num_inserts, RL);
-  CHK_ENTITY_TYPE (block_header, BLOCK_HEADER, description, TV);
   CHK_ENTITY_TYPE (block_header, BLOCK_HEADER, preview_size, BL);
   CHK_ENTITY_TYPE (block_header, BLOCK_HEADER, preview, TF);
   CHK_ENTITY_TYPE (block_header, BLOCK_HEADER, insert_units, BS);

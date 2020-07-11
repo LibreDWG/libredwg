@@ -863,7 +863,6 @@ fixup_NOD (Dwg_Data *restrict dwg,
            Dwg_Object *restrict obj) // named object dict
 {
   Dwg_Object_DICTIONARY *_obj;
-  int is_tu = IS_FROM_TU_DWG (dwg);
   if (obj->handle.value != 0xC)
     return;
   _obj = obj->tio.object->tio.DICTIONARY;
@@ -873,14 +872,7 @@ fixup_NOD (Dwg_Data *restrict dwg,
 #define DISABLE_NODSTYLE(name)                                                \
   if (!is_type_stable (DWG_TYPE_##name))                                      \
     {                                                                         \
-      if (is_tu)                                                              \
-        {                                                                     \
-          char *u8 = bit_convert_TU ((BITCODE_TU)_obj->texts[i]);             \
-          if (u8 && strEQc (u8, "ACAD_" #name))                               \
-            remove_NOD_item (_obj, i, "ACAD_" #name);                         \
-          free (u8);                                                          \
-        }                                                                     \
-      else if (_obj->texts[i] && strEQc (_obj->texts[i], "ACAD_" #name))      \
+      if (bit_eq_T (_obj->texts[i], "ACAD_" #name))                           \
         remove_NOD_item (_obj, i, "ACAD_" #name);                             \
     }
 
@@ -994,7 +986,7 @@ static int
 security_is_empty (const Dwg_Security *obj)
 {
   return obj->unknown_1 == 0 && obj->unknown_2 == 0 && obj->unknown_3 == 0
-         && obj->crypto_id == 0 && (!obj->crypto_name || !obj->crypto_name[0])
+         && obj->crypto_id == 0 && bit_empty_T (obj->crypto_name)
          && obj->algo_id == 0 && obj->key_len == 0 && obj->encr_size == 0
          && (!obj->encr_buffer || !obj->encr_buffer[0]);
 }
@@ -1596,14 +1588,12 @@ preR13_block_wanted (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
   hdr = obj->tio.object->tio.BLOCK_HEADER;
   if (!hdr->name)
     return true;
-  name = IS_FROM_TU_DWG (dwg) ? bit_convert_TU ((BITCODE_TU)hdr->name)
-                              : hdr->name;
+  name = bit_T_to_utf8 (hdr->name);
   if (name
       && (!strncasecmp (name, "*MODEL_SPACE", 12)
           || !strncasecmp (name, "*PAPER_SPACE", 12)))
     wanted = false;
-  if (name && IS_FROM_TU_DWG (dwg))
-    free (name);
+  bit_free_T_utf8 (name, hdr->name);
   return wanted;
 }
 
@@ -2047,7 +2037,12 @@ encode_template (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   dwg->header.section[sec_id].size = 4; // always empty description
   // Template description
   bit_write_T16 (dat, _obj->description);
-  LOG_TRACE ("_obj->description: %s [T16]\n", _obj->description);
+  if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
+    {
+      char *u8 = bit_T_to_utf8 (_obj->description);
+      LOG_TRACE ("_obj->description: %s [T16]\n", u8 ? u8 : "");
+      bit_free_T_utf8 (u8, _obj->description);
+    }
   // 0 - English, 1- Metric
   bit_write_RS (dat, dwg->header_vars.MEASUREMENT);
   LOG_TRACE ("HEADER.MEASUREMENT: %d [RS]\n", dwg->header_vars.MEASUREMENT);
@@ -2427,11 +2422,18 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         bit_write_BS (dat, klass->proxyflag);
         bit_write_B (dat, klass->is_zombie);
         bit_write_BS (dat, klass->item_class_id);
-        LOG_TRACE ("Class %d 0x%x %s\n"
-                   " %s \"%s\" %d 0x%x\n",
-                   klass->number, klass->proxyflag, klass->dxfname,
-                   klass->cppname, klass->appname, klass->is_zombie,
-                   klass->item_class_id);
+        if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
+          {
+            char *cppname = bit_T_to_utf8 (klass->cppname);
+            char *appname = bit_T_to_utf8 (klass->appname);
+            LOG_TRACE ("Class %d 0x%x %s\n"
+                       " %s \"%s\" %d 0x%x\n",
+                       klass->number, klass->proxyflag, klass->dxfname,
+                       cppname ? cppname : "", appname ? appname : "",
+                       klass->is_zombie, klass->item_class_id);
+            bit_free_T_utf8 (cppname, klass->cppname);
+            bit_free_T_utf8 (appname, klass->appname);
+          }
         SINCE (R_2004)
         {
           if (!klass->dwg_version)
@@ -2458,12 +2460,16 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       for (j = 0; j < dwg->num_classes; j++)
         {
           Dwg_Class *klass = &dwg->dwg_class[j];
-          bit_write_T (dat, klass->appname);
-          bit_write_T (dat, klass->cppname);
+          bit_write_T_TU (dat, klass->appname);
+          bit_write_T_TU (dat, klass->cppname);
           if (klass->dxfname_u)
             bit_write_TU (dat, klass->dxfname_u);
           else
-            bit_write_T (dat, klass->dxfname);
+            {
+              BITCODE_T dxfname = bit_utf8_to_T (klass->dxfname);
+              bit_write_T_TU (dat, dxfname);
+              free (dxfname);
+            }
         }
       // Phase 3: string stream footer
       data_size = bit_position (dat) - str_start;
@@ -2486,19 +2492,25 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         Dwg_Class *klass = &dwg->dwg_class[j];
         bit_write_BS (dat, klass->number);
         bit_write_BS (dat, klass->proxyflag);
-        // appname and cppname are TU from an r2007+ DWG: bit_write_T
-        // converts them. dxfname is always TV (dxfname_u holds the TU
-        // copy).
-        bit_write_T (dat, klass->appname);
-        bit_write_T (dat, klass->cppname);
-        bit_write_TV (dat, klass->dxfname);
+        // appname and cppname are converted to the codepage if needed.
+        // dxfname is always a plain C string (dxfname_u holds the TU copy).
+        bit_write_TV (dat, klass->appname);
+        bit_write_TV (dat, klass->cppname);
+        bit_write_TV_cstr (dat, klass->dxfname);
         bit_write_B (dat, klass->is_zombie);
         bit_write_BS (dat, klass->item_class_id);
-        LOG_TRACE ("Class %d 0x%x %s\n"
-                   " %s \"%s\" %d 0x%x\n",
-                   klass->number, klass->proxyflag, klass->dxfname,
-                   klass->cppname, klass->appname, klass->is_zombie,
-                   klass->item_class_id);
+        if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
+          {
+            char *cppname = bit_T_to_utf8 (klass->cppname);
+            char *appname = bit_T_to_utf8 (klass->appname);
+            LOG_TRACE ("Class %d 0x%x %s\n"
+                       " %s \"%s\" %d 0x%x\n",
+                       klass->number, klass->proxyflag, klass->dxfname,
+                       cppname ? cppname : "", appname ? appname : "",
+                       klass->is_zombie, klass->item_class_id);
+            bit_free_T_utf8 (cppname, klass->cppname);
+            bit_free_T_utf8 (appname, klass->appname);
+          }
         SINCE (R_2004)
         {
           if (!klass->dwg_version)
@@ -3411,15 +3423,17 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                 && owner_obj->tio.object
                 && owner_obj->tio.object->tio.BLOCK_HEADER)
               {
-                const char *bname
+                const BITCODE_T bname
                     = owner_obj->tio.object->tio.BLOCK_HEADER->name;
+                char *u8 = bit_T_to_utf8 (bname);
                 // r13+ sources spell them *Model_Space / *Paper_Space,
                 // so the comparison must be case-insensitive.
-                if (bname && strcasecmp (bname, "*MODEL_SPACE") != 0
-                    && strcasecmp (bname, "*PAPER_SPACE") != 0)
+                if (u8 && strcasecmp (u8, "*MODEL_SPACE") != 0
+                    && strcasecmp (u8, "*PAPER_SPACE") != 0)
                   {
                     ent->tio.entity->entmode = 3;
                   }
+                bit_free_T_utf8 (u8, bname);
               }
           }
       }
@@ -5048,20 +5062,44 @@ r2007_written:
 // clang-format off
 AFL_GCC_POP
 
-/* utf-8 string without lowercase letters, space or ! */
+/* The plain text of a MTEXT string, without its format codes. Returns a new
+   string. */
 static BITCODE_T
-fixup_invalid_tag (const Bit_Chain *restrict dat, char *restrict tag)
+strip_mtext_T (const BITCODE_T restrict mtext)
+{
+  BITCODE_T text;
+  char *u8 = bit_T_to_utf8 (mtext);
+  char *stripped = dwg_strip_mtext (u8);
+  bit_free_T_utf8 (u8, mtext);
+  text = bit_utf8_to_T (stripped);
+  free (stripped);
+  return text;
+}
+
+/* Fixup a tag: no lowercase letters, space or !, max 256 chars.
+   Returns the tag itself if valid, or a replacement, freeing the old tag. */
+static BITCODE_T
+fixup_invalid_tag (BITCODE_T restrict tag)
 {
   size_t len;
   int changed = 0;
-  BITCODE_TV newtag;
+  char *u8;
   BITCODE_TU wstr;
   if (!tag)
     return NULL;
-  if (IS_FROM_TU (dat))
-    wstr = (BITCODE_TU)tag; // caller's storage, no allocation
-  else
-    wstr = bit_utf8_to_TU ((char*)tag, 0); // temporary copy
+  u8 = bit_T_to_utf8 (tag);
+  if (!u8)
+    return tag;
+  if (dwg_is_valid_tag (u8))
+    {
+      bit_free_T_utf8 (u8, tag);
+      return tag;
+    }
+  LOG_WARN ("Fixup invalid tag %s", u8);
+  bit_free_T_utf8 (u8, tag);
+  wstr = bit_T_to_TU (tag);
+  if (!wstr)
+    return tag;
   len = bit_wcs2len (wstr);
   for (size_t i = 0; i < len; i++)
     {
@@ -5084,26 +5122,21 @@ fixup_invalid_tag (const Bit_Chain *restrict dat, char *restrict tag)
           changed++;
         }
     }
-  if (changed && dat->version < R_2007)
+  if (changed)
     {
-      // a replacement string is returned; the caller stores it in place of
-      // the old tag, so we have to free the original here
-      newtag = bit_convert_TU (wstr);
-      if (IS_FROM_TU (dat))
-        free (wstr); // original TU tag is replaced
-      else
+      // the caller stores the replacement in place of the old tag
+      BITCODE_T newtag = bit_TU_to_T (wstr);
+      if (newtag)
         {
-          free (wstr); // temporary copy
-          free (tag); // original utf8 tag is replaced
+          free (tag);
+          tag = newtag;
         }
-      return newtag;
     }
-  else
-    {
-      if (!IS_FROM_TU (dat))
-        free (wstr); // temporary copy, original returned unchanged
-      return (BITCODE_T)tag;
-    }
+  free (wstr);
+  u8 = bit_T_to_utf8 (tag);
+  LOG_WARN ("to %s", u8 ? u8 : "");
+  bit_free_T_utf8 (u8, tag);
+  return tag;
 }
 
 #define HANDLE_STREAM_ERROR_CLEANUP
@@ -5252,7 +5285,7 @@ if (num + tblnum >= dwg->num_objects)                                          \
               }
             if (dwg->header.from_version >= R_13b1
                     ? !preR13_block_wanted (dwg, obj)
-                    : (_obj->name && strEQc (_obj->name, "*MODEL_SPACE")))
+                    : bit_eq_T (_obj->name, "*MODEL_SPACE"))
               {
                 LOG_TRACE ("Skip %s\n", "*MODEL_SPACE/*PAPER_SPACE");
                 continue;
@@ -5689,8 +5722,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
               Dwg_Object *next_endblk
                   = dwg_get_next_object (dwg, DWG_TYPE_ENDBLK, obj->index);
               if (next_endblk && obj->tio.entity && obj->tio.entity->tio.BLOCK
-                  && obj->tio.entity->tio.BLOCK->name
-                  && strEQc (obj->tio.entity->tio.BLOCK->name, "*MODEL_SPACE"))
+                  && bit_eq_T (obj->tio.entity->tio.BLOCK->name,
+                               "*MODEL_SPACE"))
                 {
                   // skip model_space entities
                   int adv = next_endblk->index - obj->index;
@@ -5744,10 +5777,15 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                               size_t saved = dat->byte;
                               dat->byte = patch_pos;
                               bit_write_RL (dat, off);
-                              LOG_TRACE (
-                                  "BLOCK_HEADER(%s).block_offset_r11 = 0x%x"
-                                  " (patched @0x%zx)\n",
-                                  _bhdr->name, off, patch_pos);
+                              if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
+                                {
+                                  char *u8 = bit_T_to_utf8 (_bhdr->name);
+                                  LOG_TRACE ("BLOCK_HEADER(%s)"
+                                             ".block_offset_r11 = 0x%x"
+                                             " (patched @0x%zx)\n",
+                                             u8 ? u8 : "", off, patch_pos);
+                                  bit_free_T_utf8 (u8, _bhdr->name);
+                                }
                               // re-write CRC of this entry (last 2 bytes)
                               if (entry_sz >= 2
                                   && _hdr_obj->address + entry_sz <= dat->size)
@@ -6080,9 +6118,9 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                     if (dat->version >= R_11)
                       {
                         Dwg_Entity_BLOCK *_b = _ent->tio.BLOCK;
-                        if (_b->name && *_b->name)
+                        if (!bit_empty_T (_b->name))
                           _ent->opts_r11 |= 4;
-                        if (_b->xref_pname && *_b->xref_pname)
+                        if (!bit_empty_T (_b->xref_pname))
                           _ent->opts_r11 |= 2;
                       }
                     break;
@@ -6130,7 +6168,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                       _ent->opts_r11 |= 1;
                     // flag is essential to recover the subtype on read-back
                     _ent->opts_r11 |= 2;
-                    if (_d->user_text && *_d->user_text)
+                    if (!bit_empty_T (_d->user_text))
                       _ent->opts_r11 |= 4;
                     if (_d->text_rotation != 0.0)
                       _ent->opts_r11 |= 0x400;
@@ -7322,7 +7360,14 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
           if (!data->u.eed_0.is_tu)
             {
               BITCODE_RS length = data->u.eed_0.length;
-              BITCODE_TU dest = bit_utf8_to_TU (data->u.eed_0.string, 0);
+              // the string is in its own codepage, not always UTF-8
+              char *str = data->u.eed_0.string;
+              char *u8 = bit_TF_contains_high (str, strlen (str))
+                             ? bit_TV_to_utf8 (str, data->u.eed_0.codepage)
+                             : str;
+              BITCODE_TU dest = bit_utf8_to_TU (u8 ? u8 : str, 0);
+              if (u8 && u8 != str)
+                free (u8);
               LOG_TRACE ("wstring: len=%d [RS] \"%s\" [TU]", (int)length,
                          data->u.eed_0.string);
               // Guard against fuzzer input with embedded NULs where
@@ -7721,45 +7766,6 @@ dwg_encode_common_entity_handle_data (Bit_Chain *dat, Bit_Chain *hdl_dat,
   return error;
 }
 
-#if 0
-// converted from TV to possibly longer TFv
-void
-downgrade_preR13_header_variables (Bit_Chain *dat, Dwg_Data *restrict dwg)
-{
-  if (dat->from_version >= R_13b1)
-    {
-      // downgrade TV to TFv
-      dwg->header_vars.MENU = realloc (dwg->header_vars.MENU, 15);
-      dwg->header_vars.DIMBLK_T = realloc (dwg->header_vars.DIMBLK_T, 33);
-      if (dwg->header.numheader_vars > 114)
-        {
-          dwg->header_vars.DIMPOST = realloc (dwg->header_vars.DIMPOST, 16);
-          dwg->header_vars.DIMAPOST = realloc (dwg->header_vars.DIMAPOST, 16);
-        }
-      if (dwg->header.numheader_vars > 129)
-        {
-          dwg->header_vars.DIMBLK1_T
-              = realloc (dwg->header_vars.DIMBLK1_T, 33);
-          dwg->header_vars.DIMBLK2_T
-              = realloc (dwg->header_vars.DIMBLK2_T, 33);
-          dwg->header_vars.unknown_string
-              = realloc (dwg->header_vars.unknown_string, 33);
-        }
-      if (dwg->header.numheader_vars > 160)
-        {
-          dwg->header_vars.unit1_name
-              = realloc (dwg->header_vars.unit1_name, 33);
-          dwg->header_vars.unit2_name
-              = realloc (dwg->header_vars.unit2_name, 33);
-          dwg->header_vars.unit3_name
-              = realloc (dwg->header_vars.unit3_name, 33);
-          dwg->header_vars.unit4_name
-              = realloc (dwg->header_vars.unit4_name, 33);
-        }
-    }
-}
-#endif
-
 static int
 encode_preR13_header_variables (Bit_Chain *dat, Dwg_Data *restrict dwg)
 {
@@ -7784,11 +7790,6 @@ encode_preR13_header_variables (Bit_Chain *dat, Dwg_Data *restrict dwg)
     }
 
     // clang-format off
-// PRE (R_13b1)
-// {
-//   if (dat->from_version >= R_13b1)
-//     downgrade_preR13_header_variables (dat, dwg);
-// }
   #include "header_variables_r11.spec"
   // clang-format on
 
@@ -8019,8 +8020,8 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
             // from TU DWG only
             if (rbuf->value.str.size && rbuf->value.str.is_tu)
               {
-                BITCODE_TV news = bit_embed_TU_size (rbuf->value.str.u.wdata,
-                                                     rbuf->value.str.size);
+                char *news = bit_embed_TU_size (rbuf->value.str.u.wdata,
+                                                rbuf->value.str.size);
                 // corrupted input may claim a size without a payload
                 unsigned len = news ? (unsigned)strlen (news) : 0;
                 if (!news && rbuf->value.str.size)

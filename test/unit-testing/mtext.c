@@ -15,7 +15,7 @@ api_process (dwg_object *obj)
   BITCODE_BL bg_fill_flag, bg_fill_trans;
   BITCODE_BD bg_fill_scale;
   BITCODE_CMC bg_fill_color;
-  char *text;
+  BITCODE_T text;
   dwg_point_3d ins_pt, extrusion, x_axis_dir;
   BITCODE_H appid, style;
   BITCODE_BL ignore_attachment;

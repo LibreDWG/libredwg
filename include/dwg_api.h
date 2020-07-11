@@ -97,8 +97,8 @@ extern "C"
         is_indirect : 1; // for pointers, references, like 3BD, CMC, H, TV
     const unsigned short is_malloc : 1; // for strings and dynamic arrays only,
                                         // H*, TV, unknown size
-    const unsigned short is_string : 1; // for null-terminated strings, use
-                                        // strcpy/wcscpy. not memcpy
+    const unsigned short is_string : 1; // text field, a BITCODE_T
+                                        // (Dwg_String*). not a char*
     const short dxf;
   } Dwg_DYNAPI_field;
 
@@ -123,7 +123,9 @@ extern "C"
   /** Returns the ENTITY|OBJECT.fieldname value in out.
      entity is the Dwg_Entity_ENTITY or Dwg_Object_OBJECT struct with the
      specific fields. The optional Dwg_DYNAPI_field *fp is filled with the
-     field types from dynapi.c.
+     field types from dynapi.c. Text fields are returned as BITCODE_T
+     (Dwg_String*), not as char*. See dwg_dynapi_entity_utf8text or
+     dwg_string_utf8 for its UTF-8 text.
    */
   EXPORT bool
   dwg_dynapi_entity_value (void *restrict entity, const char *restrict dxfname,
@@ -152,8 +154,8 @@ extern "C"
                                          Dwg_DYNAPI_field *restrict fp)
       __nonnull ((1, 2, 3, 4));
 
-  // Converts T or TU wide-strings to utf-8. Only for text values
-  // isnew is set to 1 if textp is freshly malloced (r2007+), otherwise 0
+  // Converts text values of any encoding to utf-8. Only for text values
+  // isnew is set to 1 if textp is freshly malloced (converted), otherwise 0
   EXPORT bool dwg_dynapi_header_utf8text (const Dwg_Data *restrict dwg,
                                           const char *restrict fieldname,
                                           char **restrict textp, int *isnewp,
@@ -163,11 +165,11 @@ extern "C"
   /** Returns the ENTITY|OBJECT.fieldname text value in textp as utf-8.
      entity is the Dwg_Entity_ENTITY or Dwg_Object_OBJECT struct with the
      specific fields. The optional Dwg_DYNAPI_field *fp is filled with the
-     field types from dynapi.c With DWG's since r2007+ creates a fresh UTF-8
-     conversion from the UTF-16 wchar value (which needs to be free'd), with
-     older DWG's or with TV, TF or TFF returns the unconverted text value. Only
-     valid for text fields. isnew is set to 1 if textp is freshly malloced
-     (r2007+), otherwise 0
+     field types from dynapi.c. Text which is not UTF-8 or ASCII (UTF-16 with
+     DWG's since r2007+, or in a codepage) is converted to a fresh UTF-8
+     string, which needs to be free'd, else the unconverted text value is
+     returned. Only valid for text fields. isnew is set to 1 if textp is
+     freshly malloced, otherwise 0
   */
   EXPORT bool dwg_dynapi_entity_utf8text (void *restrict entity,
                                           const char *restrict name,
@@ -184,8 +186,10 @@ extern "C"
   /** Sets the HEADER.fieldname to a value.
       A malloc'ed struct or string is passed by ptr, not by the content.
       A non-malloc'ed struct is set by content.
-      If is_utf8 is set, the given value is a UTF-8 string, and will be
-      converted to TV or TU.
+      If is_utf8 is set, the given value is a pointer to a UTF-8 string
+      (const char**), which is stored as a copy. Otherwise the value of a
+      text field is a pointer to a string (BITCODE_T*), which is duplicated.
+      The old text is freed.
    */
   EXPORT bool dwg_dynapi_header_set_value (Dwg_Data *restrict dwg,
                                            const char *restrict fieldname,
@@ -198,8 +202,10 @@ extern "C"
       A non-malloc'ed struct is set by content.
       Arrays or strings must be malloced before. We just set the new pointer,
       the old value will be freed.
-      If is_utf8 is set, the given value is a UTF-8 string, and will be
-      converted to TV or TU.
+      If is_utf8 is set, the given value is a pointer to a UTF-8 string
+      (const char**), which is stored as a copy. Otherwise the value of a
+      text field is a pointer to a string (BITCODE_T*), which is duplicated.
+      The old text is freed.
    */
   EXPORT bool dwg_dynapi_entity_set_value (void *restrict entity,
                                            const char *restrict dxfname,
@@ -213,8 +219,10 @@ extern "C"
       A non-malloc'ed struct is set by content.
       Arrays or strings must be malloced before. We just set the new pointer,
       the old value will be freed.
-      If is_utf8 is set, the given value is a UTF-8 string, and will be
-      converted to TV or TU.
+      If is_utf8 is set, the given value is a pointer to a UTF-8 string
+      (const char**), which is stored as a copy. Otherwise the value of a
+      text field is a pointer to a string (BITCODE_T*), which is duplicated.
+      The old text is freed.
    */
   EXPORT bool dwg_dynapi_common_set_value (void *restrict _obj,
                                            const char *restrict fieldname,
@@ -223,8 +231,8 @@ extern "C"
       __nonnull ((1, 2, 3));
 
   /** Checks if the handle hdl points an object or entity with a name field,
-      and returns it if so. Converted to UTF8 for r2007+ wide-strings. Sets
-     alloced if the returned string is freshly malloc'd.
+      and returns it if so, as UTF-8. Sets alloced if the returned string
+      had to be converted and is freshly malloc'd.
   */
   EXPORT char *dwg_dynapi_handle_name (const Dwg_Data *restrict dwg,
                                        Dwg_Object_Ref *restrict hdl,
@@ -11977,10 +11985,17 @@ extern "C"
                                      const int imperial, const int loglevel);
   EXPORT int dwg_add_Document (Dwg_Data *restrict dwg, const int imperial);
 
-  /* Convert UTF-8 strings to BITCODE_T fields. Returns a copy of the string.
+  /* Convert UTF-8 strings to BITCODE_T fields. Returns a copy of the string,
+     stored as UTF-8. Free it with free().
    */
   EXPORT BITCODE_T dwg_add_u8_input (Dwg_Data *restrict dwg,
                                      const char *restrict u8str) __nonnull_all;
+
+  /* The UTF-8 text of a string field. *isnew is set to 1 if the text had
+     to be converted, and the caller must free it. */
+  EXPORT char *dwg_string_utf8 (const BITCODE_T str, int *isnew);
+  /* Creates a new string from UTF-8 text. Free it with free(). */
+  EXPORT BITCODE_T dwg_string_new (const char *restrict u8str);
 
   /* no proxy, no is_zombie */
   /* returns -1 on error, 0 on success */

@@ -690,18 +690,13 @@ put_label (const double x, const double y, const double height,
   free (label);
 }
 
-// The text as new UTF-8 string. r2007+ it is UCS-2.
+// The text as new UTF-8 string, from any encoding.
 static char *
-text_utf8 (Dwg_Data *dwg, BITCODE_T text)
+text_utf8 (BITCODE_T text)
 {
-  if (dwg->header.version >= R_2007)
-    return bit_convert_TU ((BITCODE_TU)text);
-  else
-    {
-      char *u8 = bit_TV_to_utf8 ((const char *)text, dwg->header.codepage);
-      // may return the same string
-      return u8 == (char *)text ? strdup ((const char *)text) : u8;
-    }
+  char *u8 = bit_T_to_utf8 (text);
+  // may return the same string
+  return u8 && u8 == T_STR (text) ? strdup (u8) : u8;
 }
 
 // A TEXT, ATTRIB or ATTDEF: the point is the alignment_pt for all
@@ -722,7 +717,7 @@ draw_text_entity (Dwg_Object *obj, const BITCODE_2DPOINT ins_pt,
     return;
   if (isnan_2BD (ins_pt) || isnan_3BD (extrusion))
     return;
-  utf8 = text_utf8 (dwg, text_value);
+  utf8 = text_utf8 (text_value);
   if (!utf8)
     return;
   utf8 = text_codes (utf8);
@@ -795,7 +790,7 @@ output_MTEXT (Dwg_Object *obj)
 {
   Dwg_Data *dwg = obj->parent;
   Dwg_Entity_MTEXT *mtext = obj->tio.entity->tio.MTEXT;
-  char *plaintext, *wrapped, *line;
+  char *plaintext, *wrapped, *line, *utf8;
   const char *fontname;
   double angle, line_height, first_offset, num_lines;
   int idx;
@@ -804,16 +799,11 @@ output_MTEXT (Dwg_Object *obj)
     return;
   if (isnan_3BD (mtext->ins_pt) || isnan_3BD (mtext->extrusion))
     return;
-  if (dwg->header.version >= R_2007)
-    {
-      char *utf8 = bit_convert_TU ((BITCODE_TU)mtext->text);
-      if (!utf8)
-        return;
-      plaintext = mtext_plaintext (utf8);
-      free (utf8);
-    }
-  else
-    plaintext = mtext_plaintext ((const char *)mtext->text);
+  utf8 = bit_T_to_utf8 (mtext->text);
+  if (!utf8)
+    return;
+  plaintext = mtext_plaintext (utf8);
+  bit_free_T_utf8 (utf8, mtext->text);
   if (!plaintext)
     return;
 
@@ -2191,7 +2181,7 @@ output_TOLERANCE (Dwg_Object *obj)
   if (entity_invisible (obj) || !tol->text_value || isnan_3BD (tol->ins_pt)
       || isnan (tol->height))
     return;
-  utf8 = text_utf8 (dwg, tol->text_value);
+  utf8 = text_utf8 (tol->text_value);
   if (!utf8)
     return;
   plain = mtext_plaintext (utf8);
@@ -2690,7 +2680,7 @@ output_MULTILEADER (Dwg_Object *obj)
   if (ctx->has_content_txt && ctx->content.txt.default_text
       && !isnan_3BD (ctx->content.txt.location))
     {
-      char *utf8 = text_utf8 (dwg, ctx->content.txt.default_text);
+      char *utf8 = text_utf8 (ctx->content.txt.default_text);
       char *plain = utf8 ? mtext_plaintext (utf8) : NULL;
       free (utf8);
       if (plain)
@@ -2762,7 +2752,7 @@ output_TABLE (Dwg_Object *obj)
           if (tbl->cells && idx < tbl->num_cells && tbl->cells[idx].text_value)
             {
               const Dwg_TABLE_Cell *cell = &tbl->cells[idx];
-              char *utf8 = text_utf8 (dwg, cell->text_value);
+              char *utf8 = text_utf8 (cell->text_value);
               char *plain = utf8 ? mtext_plaintext (utf8) : NULL;
               free (utf8);
               if (plain)

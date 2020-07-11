@@ -177,7 +177,7 @@ print_match (const int is16, const char *restrict filename,
              char *restrict text)
 {
   if (is16)
-    text = bit_convert_TU ((BITCODE_TU)text);
+    text = bit_TU_to_utf8 ((BITCODE_TU)text);
   printf ("%s %s %d: %s\n", opt_filename ? filename : "", entity, dxfgroup,
           text);
   if (is16)
@@ -277,6 +277,27 @@ do_match (const int is16, const char *restrict filename,
 #endif
 }
 
+// match a DWG string, in any encoding
+static int
+do_match_T (const char *restrict filename, const char *restrict entity,
+            const int dxfgroup, const BITCODE_T restrict text)
+{
+  int found;
+  char *u8;
+  if (!text)
+    return 0;
+#ifdef HAVE_PCRE2_16
+  if (T_IS_TU (text))
+    return do_match (1, filename, entity, dxfgroup, text->str);
+#endif
+  u8 = bit_T_to_utf8 (text);
+  if (!u8)
+    return 0;
+  found = do_match (0, filename, entity, dxfgroup, u8);
+  bit_free_T_utf8 (u8, text);
+  return found;
+}
+
 // check matching dxfgroup first to avoid costly utf8 conversions
 #define MATCH_DXF(type, ENTITY, text_field, dxfgroup)                         \
   if (numdxf)                                                                 \
@@ -324,24 +345,9 @@ do_match (const int is16, const char *restrict filename,
       found += do_match (0, filename, #ENTITY, dxfgroup, text);               \
     }
 
-#ifdef HAVE_PCRE2_16
-#  define MATCH_TYPE(type, ENTITY, text_field, dxfgroup)                      \
-    text = (char *)obj->tio.type->tio.ENTITY->text_field;                     \
-    if (text)                                                                 \
-    found += do_match (obj->parent->header.version >= R_2007, filename,       \
-                       #ENTITY, dxfgroup, text)
-#else
-#  define MATCH_TYPE(type, ENTITY, text_field, dxfgroup)                      \
-    text = (char *)obj->tio.type->tio.ENTITY->text_field;                     \
-    if (text)                                                                 \
-      {                                                                       \
-        if (obj->parent->header.version >= R_2007)                            \
-          text = bit_convert_TU ((BITCODE_TU)text);                           \
-        found += do_match (0, filename, #ENTITY, dxfgroup, text);             \
-        if (obj->parent->header.version >= R_2007)                            \
-          free (text);                                                        \
-      }
-#endif
+#define MATCH_TYPE(type, ENTITY, text_field, dxfgroup)                        \
+  found += do_match_T (filename, #ENTITY, dxfgroup,                           \
+                       obj->tio.type->tio.ENTITY->text_field)
 
 #define MATCH_ENTITY(ENTITY, text_field, dxf)                                 \
   MATCH_DXF (entity, ENTITY, text_field, dxf)
@@ -354,7 +360,6 @@ do_match (const int is16, const char *restrict filename,
 static int
 match_TEXT (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (TEXT, text_value, 1);
   if (!opt_text)
@@ -368,7 +373,6 @@ static int
 match_ARCALIGNEDTEXT (const char *restrict filename,
                       const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (ARCALIGNEDTEXT, text_value, 1);
   if (!opt_text)
@@ -382,7 +386,6 @@ match_ARCALIGNEDTEXT (const char *restrict filename,
 static int
 match_ATTRIB (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // printf("--ATTRIB %lX %s\n", obj->handle.value, filename);
   MATCH_ENTITY (ATTRIB, text_value, 1);
@@ -397,7 +400,6 @@ match_ATTRIB (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_ATTDEF (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (ATTDEF, default_value, 1);
   MATCH_ENTITY (ATTDEF, tag, 2);
@@ -408,7 +410,6 @@ match_ATTDEF (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_MTEXT (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (MTEXT, text, 1);
   return found;
@@ -417,7 +418,6 @@ match_MTEXT (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_BLOCK (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (BLOCK, name, 2);
   return found;
@@ -426,13 +426,10 @@ match_BLOCK (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_DIMENSION (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
-  // int is16 = obj->parent->header.version >= R_2007;
 
-  text = obj->tio.entity->tio.DIMENSION_ORDINATE->user_text;
-  if (text)
-    found += do_match (0, filename, "DIMENSION", 1, text);
+  found += do_match_T (filename, "DIMENSION", 1,
+                       obj->tio.entity->tio.DIMENSION_ORDINATE->user_text);
   return found;
 }
 
@@ -440,7 +437,6 @@ static int
 match_VIEWPORT (const char *restrict filename, const Dwg_Object *restrict obj)
 {
   int found = 0;
-  char *text;
   MATCH_ENTITY (VIEWPORT, style_sheet, 1);
   return found;
 }
@@ -449,7 +445,6 @@ static int
 match_MULTILEADER (const char *restrict filename,
                    const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Entity_MULTILEADER *_obj = obj->tio.entity->tio.MULTILEADER;
   if (_obj->ctx.has_content_txt)
@@ -495,7 +490,6 @@ static int
 match_DICTIONARY (const char *restrict filename,
                   const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   BITCODE_BL i;
   Dwg_Object_DICTIONARY *_obj = obj->tio.object->tio.DICTIONARY;
@@ -510,7 +504,6 @@ match_DICTIONARY (const char *restrict filename,
 static int
 match_STYLE (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (STYLE, name, 2);
   if (!opt_tables)
@@ -524,7 +517,6 @@ match_STYLE (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_LTYPE (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (LTYPE, name, 2);
   MATCH_OBJECT (LTYPE, description, 3);
@@ -532,36 +524,13 @@ match_LTYPE (const char *restrict filename, const Dwg_Object *restrict obj)
     {
       Dwg_Object_LTYPE *_obj = obj->tio.object->tio.LTYPE;
       for (BITCODE_BL i = 0; _obj && _obj->dashes && i < _obj->numdashes; i++)
-        if (_obj->dashes[i].text)
-          {
-            if (obj->parent->header.version >= R_2007)
-              {
-                size_t max_wchars
-                    = _obj->strings_area
-                          ? (512
-                             - ((BITCODE_RC *)_obj->dashes[i].text
-                                - _obj->strings_area))
-                                / 2
-                          : 0;
-                text = bit_convert_TU_len ((BITCODE_TU)_obj->dashes[i].text,
-                                           max_wchars);
-                if (text)
-                  {
-                    found += do_match (0, filename, "LTYPE", 9, text);
-                    free (text);
-                  }
-              }
-            else
-              found
-                  += do_match (0, filename, "LTYPE", 9, _obj->dashes[i].text);
-          }
+        found += do_match_T (filename, "LTYPE", 9, _obj->dashes[i].text);
     }
   return found;
 }
 static int
 match_LAYER (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (LAYER, name, 2);
   return found;
@@ -569,7 +538,6 @@ match_LAYER (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_VIEW (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (VIEW, name, 2);
   return found;
@@ -577,7 +545,6 @@ match_VIEW (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_VPORT (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (VPORT, name, 2);
   return found;
@@ -585,7 +552,6 @@ match_VPORT (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_UCS (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (UCS, name, 2);
   return found;
@@ -594,7 +560,6 @@ static int
 match_VX_TABLE_RECORD (const char *restrict filename,
                        const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (VX_TABLE_RECORD, name, 2);
   return found;
@@ -603,7 +568,6 @@ match_VX_TABLE_RECORD (const char *restrict filename,
 static int
 match_DIMSTYLE (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (DIMSTYLE, name, 2);
   if (!opt_tables)
@@ -622,7 +586,6 @@ match_DIMSTYLE (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_GROUP (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (GROUP, name, 3);
   return found;
@@ -632,7 +595,6 @@ static int
 match_MLINESTYLE (const char *restrict filename,
                   const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (MLINESTYLE, name, 2);
   MATCH_OBJECT (MLINESTYLE, description, 3);
@@ -643,7 +605,6 @@ static int
 match_DICTIONARYVAR (const char *restrict filename,
                      const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (DICTIONARYVAR, strvalue, 1);
   return found;
@@ -652,7 +613,6 @@ match_DICTIONARYVAR (const char *restrict filename,
 static int
 match_HATCH (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (HATCH, name, 2);
   MATCH_ENTITY (HATCH, gradient_name, 470);
@@ -661,7 +621,6 @@ match_HATCH (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_TOLERANCE (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_ENTITY (TOLERANCE, text_value, 1);
   return found;
@@ -670,7 +629,6 @@ match_TOLERANCE (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_IMAGEDEF (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (IMAGEDEF, file_path, 1);
   return found;
@@ -679,7 +637,6 @@ match_IMAGEDEF (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_SCALE (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_SCALE *_obj = obj->tio.object->tio.SCALE;
   MATCH_OBJECT (SCALE, name, 1);
@@ -690,7 +647,6 @@ static int
 match_LAYER_INDEX (const char *restrict filename,
                    const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_LAYER_INDEX *_obj = obj->tio.object->tio.LAYER_INDEX;
   for (BITCODE_BL i = 0; i < _obj->num_entries; i++)
@@ -703,7 +659,6 @@ match_LAYER_INDEX (const char *restrict filename,
 static int
 match_LAYOUT (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   BITCODE_BL i;
   const Dwg_Object_LAYOUT *_obj = obj->tio.object->tio.LAYOUT;
@@ -731,7 +686,6 @@ match_LAYOUT (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_FIELD (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   BITCODE_BL i;
   const Dwg_Object_FIELD *_obj = obj->tio.object->tio.FIELD;
@@ -753,7 +707,6 @@ match_FIELD (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_TABLE (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   BITCODE_BL i, j;
   const Dwg_Entity_TABLE *_obj = obj->tio.entity->tio.TABLE;
@@ -781,7 +734,6 @@ static int
 match_TABLECONTENT (const char *restrict filename,
                     const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   BITCODE_BL i, j, k;
   const Dwg_Object_TABLECONTENT *_obj = obj->tio.object->tio.TABLECONTENT;
@@ -826,7 +778,6 @@ match_TABLECONTENT (const char *restrict filename,
 static int
 match_GEODATA (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_GEODATA *_obj = obj->tio.object->tio.GEODATA;
 
@@ -845,7 +796,6 @@ static int
 match_GEOPOSITIONMARKER (const char *restrict filename,
                          const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Entity_GEOPOSITIONMARKER *_obj =
   // obj->tio.entity->tio.GEOPOSITIONMARKER;
@@ -860,7 +810,6 @@ static int
 match_UNDERLAYDEFINITION (const char *restrict filename,
                           const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_PDFDEFINITION *_obj = obj->tio.object->tio.PDFDEFINITION;
 
@@ -873,7 +822,6 @@ static int
 match_VISUALSTYLE (const char *restrict filename,
                    const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_VISUALSTYLE *_obj = obj->tio.object->tio.VISUALSTYLE;
   MATCH_OBJECT (VISUALSTYLE, description, 1);
@@ -884,7 +832,6 @@ static int
 match_TABLESTYLE (const char *restrict filename,
                   const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_TABLESTYLE *_obj = obj->tio.object->tio.TABLESTYLE;
   MATCH_OBJECT (TABLESTYLE, name, 2);
@@ -893,7 +840,6 @@ match_TABLESTYLE (const char *restrict filename,
 static int
 match_LIGHT (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Entity_LIGHT *_obj = obj->tio.entity->tio.LIGHT;
   MATCH_ENTITY (LIGHT, name, 1);
@@ -904,7 +850,6 @@ match_LIGHT (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_SUNSTUDY (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_SUNSTUDY *_obj = obj->tio.object->tio.SUNSTUDY;
   MATCH_OBJECT (SUNSTUDY, setup_name, 1);
@@ -916,7 +861,6 @@ match_SUNSTUDY (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_LIGHTLIST (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_LIGHTLIST *_obj = obj->tio.object->tio.LIGHTLIST;
 
@@ -930,7 +874,6 @@ match_LIGHTLIST (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_DBCOLOR (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_DBCOLOR *_obj = obj->tio.object->tio.DBCOLOR;
   MATCH_OBJECT (DBCOLOR, color.name, 430);
@@ -941,7 +884,6 @@ match_DBCOLOR (const char *restrict filename, const Dwg_Object *restrict obj)
 static int
 match_MATERIAL (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_MATERIAL *_obj = obj->tio.object->tio.MATERIAL;
   MATCH_OBJECT (MATERIAL, name, 1);
@@ -963,7 +905,6 @@ static int
 match_PLOTSETTINGS (const char *restrict filename,
                     const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   // const Dwg_Object_PLOTSETTINGS *_obj = obj->tio.object->tio.PLOTSETTINGS;
   MATCH_OBJECT (PLOTSETTINGS, printer_cfg_file, 1);
@@ -978,7 +919,6 @@ match_PLOTSETTINGS (const char *restrict filename,
 static int
 match_DIMASSOC (const char *restrict filename, const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_DIMASSOC *_obj = obj->tio.object->tio.DIMASSOC;
   for (BITCODE_BL i = 0; i < 4; i++)
@@ -995,7 +935,6 @@ static int
 match_ASSOCOSNAPPOINTREFACTIONPARAM (const char *restrict filename,
                                      const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCOSNAPPOINTREFACTIONPARAM, name, 1);
   return found;
@@ -1004,7 +943,6 @@ static int
 match_ASSOCACTIONPARAM (const char *restrict filename,
                         const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCACTIONPARAM, name, 1);
   return found;
@@ -1013,7 +951,6 @@ static int
 match_ASSOCEDGEACTIONPARAM (const char *restrict filename,
                             const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCEDGEACTIONPARAM, name, 1);
   return found;
@@ -1022,7 +959,6 @@ static int
 match_ASSOCFACEACTIONPARAM (const char *restrict filename,
                             const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCFACEACTIONPARAM, name, 1);
   return found;
@@ -1031,7 +967,6 @@ static int
 match_ASSOCOBJECTACTIONPARAM (const char *restrict filename,
                               const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCOBJECTACTIONPARAM, name, 1);
   return found;
@@ -1040,7 +975,6 @@ static int
 match_ASSOCPATHACTIONPARAM (const char *restrict filename,
                             const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCPATHACTIONPARAM, name, 1);
   return found;
@@ -1049,7 +983,6 @@ static int
 match_ASSOCVERTEXACTIONPARAM (const char *restrict filename,
                               const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (ASSOCVERTEXACTIONPARAM, name, 1);
   return found;
@@ -1076,7 +1009,6 @@ static int
 match_ASSOCMLEADERACTIONBODY (const char *restrict filename,
                               const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCMLEADERACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCMLEADERACTIONBODY;
@@ -1086,7 +1018,6 @@ static int
 match_ASSOC3POINTANGULARDIMACTIONBODY (const char *restrict filename,
                                        const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOC3POINTANGULARDIMACTIONBODY *_obj
       = obj->tio.object->tio.ASSOC3POINTANGULARDIMACTIONBODY;
@@ -1097,7 +1028,6 @@ static int
 match_ASSOCALIGNEDDIMACTIONBODY (const char *restrict filename,
                                  const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCALIGNEDDIMACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCALIGNEDDIMACTIONBODY;
@@ -1108,7 +1038,6 @@ static int
 match_ASSOCORDINATEDIMACTIONBODY (const char *restrict filename,
                                   const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCORDINATEDIMACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCORDINATEDIMACTIONBODY;
@@ -1120,7 +1049,6 @@ static int
 match_ASSOCROTATEDDIMACTIONBODY (const char *restrict filename,
                                  const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCROTATEDDIMACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCROTATEDDIMACTIONBODY;
@@ -1131,7 +1059,6 @@ static int
 match_ASSOCPATCHSURFACEACTIONBODY (const char *restrict filename,
                                    const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCPATCHSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCPATCHSURFACEACTIONBODY;
@@ -1142,7 +1069,6 @@ static int
 match_ASSOCPLANESURFACEACTIONBODY (const char *restrict filename,
                                    const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCPLANESURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCPLANESURFACEACTIONBODY;
@@ -1153,7 +1079,6 @@ static int
 match_ASSOCEXTENDSURFACEACTIONBODY (const char *restrict filename,
                                     const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCEXTENDSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCEXTENDSURFACEACTIONBODY;
@@ -1164,7 +1089,6 @@ static int
 match_ASSOCEXTRUDEDSURFACEACTIONBODY (const char *restrict filename,
                                       const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCEXTRUDEDSURFACEACTIONBODY;
@@ -1175,7 +1099,6 @@ static int
 match_ASSOCFILLETSURFACEACTIONBODY (const char *restrict filename,
                                     const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCFILLETSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCFILLETSURFACEACTIONBODY;
@@ -1186,7 +1109,6 @@ static int
 match_ASSOCLOFTEDSURFACEACTIONBODY (const char *restrict filename,
                                     const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCLOFTEDSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCLOFTEDSURFACEACTIONBODY;
@@ -1197,7 +1119,6 @@ static int
 match_ASSOCNETWORKSURFACEACTIONBODY (const char *restrict filename,
                                      const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCNETWORKSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCNETWORKSURFACEACTIONBODY;
@@ -1208,7 +1129,6 @@ static int
 match_ASSOCOFFSETSURFACEACTIONBODY (const char *restrict filename,
                                     const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCOFFSETSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCOFFSETSURFACEACTIONBODY;
@@ -1219,7 +1139,6 @@ static int
 match_ASSOCREVOLVEDSURFACEACTIONBODY (const char *restrict filename,
                                       const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCREVOLVEDSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCREVOLVEDSURFACEACTIONBODY;
@@ -1230,7 +1149,6 @@ static int
 match_ASSOCSWEPTSURFACEACTIONBODY (const char *restrict filename,
                                    const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCSWEPTSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCSWEPTSURFACEACTIONBODY;
@@ -1241,7 +1159,6 @@ static int
 match_ASSOCTRIMSURFACEACTIONBODY (const char *restrict filename,
                                   const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   const Dwg_Object_ASSOCTRIMSURFACEACTIONBODY *_obj
       = obj->tio.object->tio.ASSOCTRIMSURFACEACTIONBODY;
@@ -1253,7 +1170,6 @@ static int
 match_BLOCKPARAMDEPENDENCYBODY (const char *restrict filename,
                                 const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (BLOCKPARAMDEPENDENCYBODY, name, 1);
   return found;
@@ -1262,7 +1178,6 @@ static int
 match_BLOCKMOVEACTION (const char *restrict filename,
                        const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (BLOCKMOVEACTION, conn_pts[0].name, 301);
   MATCH_OBJECT (BLOCKMOVEACTION, conn_pts[1].name, 302);
@@ -1272,7 +1187,6 @@ static int
 match_BLOCKSTRETCHACTION (const char *restrict filename,
                           const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (BLOCKSTRETCHACTION, conn_pts[0].name, 301);
   MATCH_OBJECT (BLOCKSTRETCHACTION, conn_pts[1].name, 302);
@@ -1282,7 +1196,6 @@ static int
 match_BLOCKROTATEACTION (const char *restrict filename,
                          const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (BLOCKROTATEACTION, conn_pts[0].name, 301);
   MATCH_OBJECT (BLOCKROTATEACTION, conn_pts[1].name, 302);
@@ -1293,7 +1206,6 @@ static int
 match_BLOCKVISIBILITYGRIP (const char *restrict filename,
                            const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKVISIBILITYGRIP *_obj
       = obj->tio.object->tio.BLOCKVISIBILITYGRIP;
@@ -1309,7 +1221,6 @@ static int
 match_BLOCKGRIPLOCATIONCOMPONENT (const char *restrict filename,
                                   const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *_obj
       = obj->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
@@ -1325,7 +1236,6 @@ static int
 match_BLOCKBASEPOINTPARAMETER (const char *restrict filename,
                                const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKBASEPOINTPARAMETER *_obj
       = obj->tio.object->tio.BLOCKBASEPOINTPARAMETER;
@@ -1349,7 +1259,6 @@ static int
 match_BLOCKLINEARPARAMETER (const char *restrict filename,
                             const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKLINEARPARAMETER *_obj
       = obj->tio.object->tio.BLOCKLINEARPARAMETER;
@@ -1384,7 +1293,6 @@ static int
 match_BLOCKFLIPPARAMETER (const char *restrict filename,
                           const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKFLIPPARAMETER *_obj
       = obj->tio.object->tio.BLOCKFLIPPARAMETER;
@@ -1421,7 +1329,6 @@ static int
 match_BLOCKROTATIONPARAMETER (const char *restrict filename,
                               const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKROTATIONPARAMETER *_obj
       = obj->tio.object->tio.BLOCKROTATIONPARAMETER;
@@ -1456,7 +1363,6 @@ static int
 match_BLOCKXYPARAMETER (const char *restrict filename,
                         const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKXYPARAMETER *_obj = obj->tio.object->tio.BLOCKXYPARAMETER;
 
@@ -1493,7 +1399,6 @@ static int
 match_BLOCKVISIBILITYPARAMETER (const char *restrict filename,
                                 const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   Dwg_Object_BLOCKVISIBILITYPARAMETER *_obj
       = obj->tio.object->tio.BLOCKVISIBILITYPARAMETER;
@@ -1523,7 +1428,6 @@ static int
 match_NAVISWORKSMODELDEF (const char *restrict filename,
                           const Dwg_Object *restrict obj)
 {
-  char *text;
   int found = 0;
   MATCH_OBJECT (NAVISWORKSMODELDEF, path, 1);
   return found;
@@ -1705,7 +1609,6 @@ match_BLOCK_HEADER (const char *restrict filename,
   int found = 0;
   const Dwg_Object *hdr;
   const Dwg_Object *obj;
-  char *text;
 
   if (!ref)
     return 0;

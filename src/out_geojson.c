@@ -211,7 +211,6 @@
 #define FIELD_CAST(name, type, cast, dxf) FIELD (name, cast, dxf)
 #define FIELD_TRACE(name, type)
 #define FIELD_TEXT(name, str)
-#define FIELD_TEXT_TU(name, wstr)
 
 #define FIELD_VALUE(name) _obj->name
 #define ANYCODE -1
@@ -236,7 +235,7 @@
 #define FIELD_TF(name, len, dxf) FIELD_TEXT (name, _obj->name)
 #define FIELD_TFF(name, len, dxf) FIELD_TEXT (name, _obj->name)
 #define FIELD_TV(name, dxf) FIELD_TEXT (name, _obj->name)
-#define FIELD_TU(name, dxf) FIELD_TEXT_TU (name, (BITCODE_TU)_obj->name)
+#define FIELD_TU(name, dxf) FIELD_TEXT (name, _obj->name)
 #define FIELD_T(name, dxf)
 //  { if (dat->version >= R_2007) { FIELD_TU(name, dxf); }
 //    else                        { FIELD_TV(name, dxf); } }
@@ -342,19 +341,12 @@
 
 #define FIELD_VECTOR_T(name, type, size, dxf)                                 \
   ARRAY;                                                                      \
-  if (!(IS_FROM_TU (dat)))                                                    \
+  for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)                 \
     {                                                                         \
-      for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
-        {                                                                     \
-          PREFIX fprintf (dat->fh, "\"" #name "\": \"%s\"%s\n",               \
-                          _obj->name[vcount],                                 \
-                          vcount == (BITCODE_BL)_obj->size - 1 ? "" : ",");   \
-        }                                                                     \
-    }                                                                         \
-  else                                                                        \
-    {                                                                         \
-      for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
-        FIELD_TEXT_TU (name, _obj->name[vcount]);                             \
+      char *_u8 = bit_T_to_utf8 (_obj->name[vcount]);                         \
+      PREFIX fprintf (dat->fh, "\"" #name "\": \"%s\"%s\n", _u8 ? _u8 : "",   \
+                      vcount == (BITCODE_BL)_obj->size - 1 ? "" : ",");       \
+      bit_free_T_utf8 (_u8, _obj->name[vcount]);                              \
     }                                                                         \
   ENDARRAY;
 
@@ -490,21 +482,31 @@ geojson_next_attrib (const Dwg_Object *restrict obj,
   return o && o->fixedtype == DWG_TYPE_ATTRIB ? o : NULL;
 }
 
-// a copy of a text as UTF-8 for TU, else as is
+// a copy of a text as UTF-8
 static char *
-geojson_text (Bit_Chain *restrict dat, const BITCODE_T text)
+geojson_text (const BITCODE_T text)
 {
-  char *s;
-  size_t len;
-  if (!text)
-    return NULL;
-  if (IS_FROM_TU (dat))
-    return bit_convert_TU ((BITCODE_TU)text);
-  len = strlen (text);
-  s = (char *)malloc (len + 1);
-  if (s)
-    memcpy (s, text, len + 1);
-  return s;
+  char *u8 = bit_T_to_utf8 (text);
+  if (u8 && u8 == text->str)
+    {
+      const size_t len = strlen (u8);
+      char *s = (char *)malloc (len + 1);
+      if (s)
+        memcpy (s, u8, len + 1);
+      return s;
+    }
+  return u8;
+}
+
+// the unconverted name of a table record, NULL if none
+static BITCODE_T
+geojson_table_name (const Dwg_Object *restrict obj)
+{
+  // the name is always the first field, as in dwg_obj_table_get_name
+  if (obj && obj->supertype == DWG_SUPERTYPE_OBJECT && dwg_obj_is_table (obj)
+      && obj->tio.object && obj->tio.object->tio.STYLE)
+    return obj->tio.object->tio.STYLE->name;
+  return NULL;
 }
 
 // a tag must not repeat a key of the feature or an earlier tag
@@ -525,7 +527,7 @@ geojson_key_used (const char *restrict key, char *const *restrict tags,
   return 0;
 }
 
-// "key": "value", both quoted
+// "key": "value", both UTF-8 and quoted
 static void
 geojson_pair (Bit_Chain *restrict dat, const char *restrict key,
               const char *restrict value)
@@ -537,11 +539,24 @@ geojson_pair (Bit_Chain *restrict dat, const char *restrict key,
   if (k && v)
     {
       PREFIX fprintf (dat->fh, "\"%s\": \"%s\",\n",
-                      json_cquote (k, key, klen, dat->codepage),
-                      json_cquote (v, value, vlen, dat->codepage));
+                      json_cquote (k, key, klen, CP_UTF8),
+                      json_cquote (v, value, vlen, CP_UTF8));
     }
   free (k);
   free (v);
+}
+
+// "key": "text", a string of any encoding as UTF-8. Nothing if NULL
+static void
+geojson_pair_T (Bit_Chain *restrict dat, const char *restrict key,
+                const BITCODE_T restrict text)
+{
+  char *u8 = bit_T_to_utf8 (text);
+  // not convertible: as is, as before
+  const char *str = u8 || T_IS_TU (text) ? u8 : T_STR (text);
+  if (str)
+    geojson_pair (dat, key, str);
+  bit_free_T_utf8 (u8, text);
 }
 
 /* The attributes of an INSERT or MINSERT as "TAG": "value" properties, as
@@ -560,7 +575,7 @@ geojson_insert_attribs (Bit_Chain *restrict dat,
   for (i = 0; (o = geojson_next_attrib (obj, &a, o, i)) != NULL; i++)
     {
       const Dwg_Entity_ATTRIB *_obj = o->tio.entity->tio.ATTRIB;
-      char *tag = geojson_text (dat, _obj->tag);
+      char *tag = geojson_text (_obj->tag);
       char *value;
       char **more;
       if (!tag || !*tag || geojson_key_used (tag, tags, num_tags)
@@ -572,9 +587,9 @@ geojson_insert_attribs (Bit_Chain *restrict dat,
         }
       tags = more;
       tags[num_tags++] = tag;
-      value = geojson_text (dat, _obj->text_value);
+      value = bit_T_to_utf8 (_obj->text_value);
       geojson_pair (dat, tag, value ? value : "");
-      free (value);
+      bit_free_T_utf8 (value, _obj->text_value);
     }
   for (i = 0; i < num_tags; i++)
     free (tags[i]);
@@ -587,7 +602,6 @@ dwg_geojson_feature (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
                      const char *restrict subclass)
 {
   int error;
-  char *name;
   char tmp[64];
 
   PAIR_Sc (type, "Feature");
@@ -603,15 +617,7 @@ dwg_geojson_feature (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       if (layer
           && (layer->fixedtype == DWG_TYPE_LAYER
               || layer->fixedtype == DWG_TYPE_DICTIONARY))
-        {
-          name = dwg_obj_table_get_name (layer, &error);
-          if (!error)
-            {
-              PAIR_S (Layer, name);
-              if (IS_FROM_TU (dat))
-                free (name);
-            }
-        }
+        geojson_pair_T (dat, "Layer", geojson_table_name (layer));
 
       // See #95: index as int or rgb as hexstring
       if (dat->version >= R_2004
@@ -634,13 +640,12 @@ dwg_geojson_feature (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
           PAIR_D (Color, obj->tio.entity->color.index);
         }
 
-      name = dwg_ent_get_ltype_name (obj->tio.entity, &error);
-      if (!error && strNE (name, "ByLayer")) // skip the default
-        {
-          PAIR_S (Linetype, name);
-          if (IS_FROM_TU (dat))
-            free (name);
-        }
+      {
+        const BITCODE_T ltname = geojson_table_name (
+            obj->tio.entity->ltype ? obj->tio.entity->ltype->obj : NULL);
+        if (ltname && !bit_eq_T (ltname, "ByLayer")) // skip the default
+          geojson_pair_T (dat, "Linetype", ltname);
+      }
     }
 
   // if has notes and opt. an mtext frame_text
@@ -648,44 +653,17 @@ dwg_geojson_feature (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
     {
       Dwg_Entity_GEOPOSITIONMARKER *_obj
           = obj->tio.entity->tio.GEOPOSITIONMARKER;
-      if (IS_FROM_TU (dat))
-        {
-          char *utf8 = bit_convert_TU ((BITCODE_TU)_obj->notes);
-          PAIR_S (Text, utf8)
-          free (utf8);
-        }
-      else
-        {
-          PAIR_S (Text, _obj->notes)
-        }
+      geojson_pair_T (dat, "Text", _obj->notes);
     }
   else if (obj->fixedtype == DWG_TYPE_TEXT)
     {
       Dwg_Entity_TEXT *_obj = obj->tio.entity->tio.TEXT;
-      if (IS_FROM_TU (dat))
-        {
-          char *utf8 = bit_convert_TU ((BITCODE_TU)_obj->text_value);
-          PAIR_S (Text, utf8)
-          free (utf8);
-        }
-      else
-        {
-          PAIR_S (Text, _obj->text_value)
-        }
+      geojson_pair_T (dat, "Text", _obj->text_value);
     }
   else if (obj->fixedtype == DWG_TYPE_MTEXT)
     {
       Dwg_Entity_MTEXT *_obj = obj->tio.entity->tio.MTEXT;
-      if (IS_FROM_TU (dat))
-        {
-          char *utf8 = bit_convert_TU ((BITCODE_TU)_obj->text);
-          PAIR_S (Text, utf8)
-          free (utf8);
-        }
-      else
-        {
-          PAIR_S (Text, _obj->text)
-        }
+      geojson_pair_T (dat, "Text", _obj->text);
     }
   else if (obj->fixedtype == DWG_TYPE_INSERT
            || obj->fixedtype == DWG_TYPE_ACIDBLOCKREFERENCE)
@@ -696,17 +674,7 @@ dwg_geojson_feature (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
           && hdr->tio.object && hdr->tio.object->tio.BLOCK_HEADER)
         {
           Dwg_Object_BLOCK_HEADER *_hdr = hdr->tio.object->tio.BLOCK_HEADER;
-          char *text;
-          if (IS_FROM_TU (dat))
-            text = bit_convert_TU ((BITCODE_TU)_hdr->name);
-          else
-            text = _hdr->name;
-          if (text)
-            {
-              PAIR_S (name, text);
-              if (IS_FROM_TU (dat))
-                free (text);
-            }
+          geojson_pair_T (dat, "name", _hdr->name);
         }
       geojson_insert_attribs (dat, obj);
     }
@@ -718,17 +686,7 @@ dwg_geojson_feature (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
           && hdr->tio.object && hdr->tio.object->tio.BLOCK_HEADER)
         {
           Dwg_Object_BLOCK_HEADER *_hdr = hdr->tio.object->tio.BLOCK_HEADER;
-          char *text;
-          if (IS_FROM_TU (dat))
-            text = bit_convert_TU ((BITCODE_TU)_hdr->name);
-          else
-            text = _hdr->name;
-          if (text)
-            {
-              PAIR_S (name, text);
-              if (IS_FROM_TU (dat))
-                free (text);
-            }
+          geojson_pair_T (dat, "name", _hdr->name);
         }
       geojson_insert_attribs (dat, obj);
     }
@@ -2046,17 +2004,23 @@ geojson_crs (const Dwg_Data *restrict dwg, char *restrict buf)
   for (i = 0; i < dwg->num_objects; i++)
     {
       const Dwg_Object *obj = &dwg->object[i];
-      const char *def, *p;
+      BITCODE_T def;
+      char *u8, *p;
+      int found = 0;
       if (obj->fixedtype != DWG_TYPE_GEODATA || !obj->tio.object
           || !obj->tio.object->tio.GEODATA)
         continue;
       def = obj->tio.object->tio.GEODATA->coord_system_def;
-      if (!def || !(p = strstr (def, "EPSG:"))
-          || !(p[5] >= '0' && p[5] <= '9'))
-        continue;
-      snprintf (buf, 64, "urn:ogc:def:crs:EPSG::%lu",
-                strtoul (p + 5, NULL, 10));
-      return buf;
+      u8 = bit_T_to_utf8 (def);
+      if (u8 && (p = strstr (u8, "EPSG:")) && p[5] >= '0' && p[5] <= '9')
+        {
+          snprintf (buf, 64, "urn:ogc:def:crs:EPSG::%lu",
+                    strtoul (p + 5, NULL, 10));
+          found = 1;
+        }
+      bit_free_T_utf8 (u8, def);
+      if (found)
+        return buf;
     }
   return "urn:ogc:def:crs:OGC:1.3:CRS84"; // WGS 84
 }
@@ -2071,8 +2035,6 @@ dwg_write_geojson_dat (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   if (!dwg->num_objects || !dat->fh)
     goto fail;
-  // DXF/JSON input keeps T strings as TV, as in dwg_write_dxf
-  dat->opts |= dwg->opts & DWG_OPTS_IN;
 
   HASH;
   PAIR_Sc (type, "FeatureCollection");

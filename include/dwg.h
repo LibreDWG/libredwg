@@ -197,16 +197,42 @@ typedef BITCODE_BL BITCODE_MS;
 #endif
 typedef unsigned char* BITCODE_TF;
 #define FORMAT_TF "\"%s\""
-typedef char* BITCODE_TV;
-#define FORMAT_TV "\"%s\""
+
+/** All text strings know their length, encoding and character width.
+    Allocated as one block, the text is inlined and zero-terminated,
+    so that a plain free() is enough.
+    The codepage is the number as in dwg->header.codepage (TV), or
+    0 for UTF-8 (imported from DXF, JSON or the add API), or
+    43 for UTF-16LE (TU, r2007+). With UTF-16 the width is 2, else 1.
+    Access the wide text as (BITCODE_TU)s->str. */
+typedef struct _dwg_string
+{
+  BITCODE_RL len;      /*!< number of chars of width, without the final zero */
+  BITCODE_RS codepage; /*!< 0: UTF-8, 43: UTF-16, or as header.codepage */
+  BITCODE_RC width;    /*!< bytes per char: 1 (TV, UTF-8) or 2 (TU) */
+  BITCODE_RC flags;    /*!< DWG_STR_* content flags, set at init */
+#ifndef SWIG
+  char str[]; /* inlined */
+#else
+  char str[0]; // swig limitation https://github.com/swig/swig/issues/1699
+#endif
+} Dwg_String;
+/* Dwg_String.flags, a cache of the content. Reset it to 0 when changing
+   the text in-place. */
+#define DWG_STR_SCANNED 1 /* the other flags are valid */
+#define DWG_STR_HIGH 2    /* has non-ASCII chars, >= 0x80 */
+#define DWG_STR_UEXP 4    /* has \U+XXXX sequences */
+#define DWG_STR_MEXP 8    /* has \M+nXXXX sequences */
+
+/* Version dependent text: TV until r2004, TU since r2007. */
+typedef Dwg_String *BITCODE_T;
+/* Single-byte text in the DWG codepage. */
+typedef BITCODE_T BITCODE_TV;
 #define BITCODE_T16 BITCODE_TV
-#define FORMAT_T16 FORMAT_TV
 #define BITCODE_TU16 BITCODE_TU
-#define FORMAT_TU16 FORMAT_TU
 #define BITCODE_T32 BITCODE_TV
-#define FORMAT_T32 FORMAT_TV
 #define BITCODE_TU32 BITCODE_TV
-#define FORMAT_TU32 FORMAT_TV
+#define FORMAT_TU16 FORMAT_TU
 typedef BITCODE_DOUBLE BITCODE_BT;
 #define FORMAT_BT "%g"
 typedef BITCODE_DOUBLE BITCODE_DD;
@@ -218,12 +244,9 @@ typedef BITCODE_RLLx BITCODE_HV; // handle value (not vector)
 #define FORMAT_HV FORMAT_RLLx
 #define FORMAT_4BITS "%1x"
 /* double stored as string. ARCALIGNEDTEXT */
-typedef BITCODE_TV BITCODE_D2T;
-#define FORMAT_D2T "%s"
+typedef BITCODE_T BITCODE_D2T;
 
-/* TODO: implement version dependent string parsing */
-/* encode codepages/utf8 */
-#define BITCODE_T  BITCODE_TV
+/* The raw wide text buffer, UTF-16LE. Not a Dwg_String. */
 #ifdef HAVE_NATIVE_WCHAR2
   typedef dwg_wchar_t* BITCODE_TU; /* native UCS-2 wchar_t */
 # define FORMAT_TU "\"%ls\""
@@ -5699,7 +5722,7 @@ typedef struct _dwg_TABLESTYLE_rowstyle
 
   BITCODE_BL data_type;  // r2010+
   BITCODE_BL unit_type;
-  BITCODE_TU format_string;
+  BITCODE_T format_string;
 } Dwg_TABLESTYLE_rowstyle;
 
 typedef struct _dwg_object_TABLESTYLE
@@ -12222,8 +12245,8 @@ typedef struct _dwg_class
       PLOTSTYLE Name change allowed = 512,
       Disables proxy warning dialog = 1024,
       is R13 format proxy = 32768 */
-  char *appname;
-  char *cppname;
+  BITCODE_T appname;
+  BITCODE_T cppname;
   char *dxfname; /*!< ASCII or UTF-8 */
   BITCODE_TU dxfname_u; /*!< r2007+, always transformed to dxfname as UTF-8 */
   BITCODE_B  is_zombie; /*!< i.e. was_proxy, not loaded class */
@@ -13117,10 +13140,11 @@ EXPORT BITCODE_H dwg_find_dicthandle_objname (Dwg_Data *restrict dwg, BITCODE_H 
 /* Search for a table EXTNAME */
 EXPORT char *dwg_find_table_extname (Dwg_Data *restrict dwg,
                                      Dwg_Object *restrict obj);
-/* Returns the string value of the member of the AcDbVariableDictionary.
+/* Returns the string value of the member of the AcDbVariableDictionary,
+   in any encoding. Not to be freed.
    The name is ascii. E.g. LIGHTINGUNITS => "0" */
-EXPORT char *dwg_variable_dict (Dwg_Data *restrict dwg,
-                                const char *restrict name);
+EXPORT BITCODE_T dwg_variable_dict (Dwg_Data *restrict dwg,
+                                    const char *restrict name);
 
 EXPORT double dwg_model_x_min (const Dwg_Data *restrict);
 EXPORT double dwg_model_x_max (const Dwg_Data *restrict);

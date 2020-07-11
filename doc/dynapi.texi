@@ -7252,7 +7252,7 @@ T,	DXF 1
 @item num_source_files
 BL,	DXF 90
 @item source_files
-TV*,	DXF 2
+T*,	DXF 2
 @item extents_min
 3BD,	DXF 11
 @item extents_max
@@ -24750,7 +24750,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -26881,7 +26881,7 @@ BL,	DXF 93
 @item lut
 Dwg_BLOCKLOOKUPACTION_lut*
 @item exprs
-TV*,	DXF 302
+T*,	DXF 302
 @item b280
 B,	DXF 280
 
@@ -27904,7 +27904,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -29250,7 +29250,7 @@ struct _dwg_object_object*
 @item num_names
 BL
 @item names
-TV*,	DXF 8
+T*,	DXF 8
 
 @end vtable
 @end indentedblock
@@ -29406,7 +29406,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -30899,7 +30899,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -31241,7 +31241,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -31343,7 +31343,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -31728,7 +31728,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -31895,7 +31895,7 @@ struct _dwg_object_object*
 @item flag
 RC
 @item name
-TV
+T
 @item used
 RSd
 @item is_xref_ref
@@ -32013,7 +32013,7 @@ BL
 @item num_items
 BL
 @item classname
-TV
+T
 @item items
 Dwg_ASSOCARRAYITEM*
 @item numitems
@@ -34359,7 +34359,7 @@ H
 @item num_unknown_30
 BL
 @item unknown_30
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -38119,7 +38119,7 @@ BL
 @item num_unknown_240
 BL
 @item unknown_240
-TV*
+T*
 @item num_unknown_258
 RC
 @item unknown_258
@@ -39153,7 +39153,7 @@ H
 @item num_unknown_100
 BL
 @item unknown_100
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -40751,7 +40751,7 @@ H
 @item num_unknown_60
 BL
 @item unknown_60
-TV*
+T*
 @item unknown_78
 T
 
@@ -42073,7 +42073,7 @@ B
 @item num_enum_values
 BL
 @item enum_values
-TV*
+T*
 @item type_name_is_AeccAttributeTypeInfoString
 B
 @item lower_bound
@@ -55367,7 +55367,7 @@ Dwg_AECCSubassemblyShape
 @item num_vec_18
 BL
 @item vec_18
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -55399,7 +55399,7 @@ H
 @item num_unknown_60
 BL
 @item unknown_60
-TV*
+T*
 @item unknown_78
 T
 
@@ -59547,7 +59547,7 @@ B
 @item num_chain_setting_flags
 BL
 @item chain_setting_flags
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -68157,7 +68157,7 @@ H
 @item num_unknown_138
 BL
 @item unknown_138
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -68203,7 +68203,7 @@ H
 @item num_algorithms
 BL
 @item algorithms
-TV*
+T*
 @item num_modifiers
 BL
 @item modifiers
@@ -68245,7 +68245,7 @@ Dwg_AECImpAreaModifier_params*
 @item num_algorithms
 BL
 @item algorithms
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -68277,7 +68277,7 @@ BS
 @item num_proposal_names
 BL
 @item proposal_names
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -71169,7 +71169,7 @@ Dwg_AECImpSpaceModifier_params*
 @item num_algorithms
 BL
 @item algorithms
-TV*
+T*
 
 @end vtable
 @end indentedblock
@@ -71989,7 +71989,7 @@ B
 @item num_calculation_types
 BL
 @item calculation_types
-TV*
+T*
 @item has_unknown_198
 B
 @item unknown_198
@@ -72035,7 +72035,7 @@ H
 @item num_calculation_types
 BL
 @item calculation_types
-TV*
+T*
 @item num_modifiers
 BL
 @item modifiers
@@ -85895,43 +85895,43 @@ BL*
 @item num_unknown_b8
 BL
 @item unknown_b8
-TV*
+T*
 @item num_unknown_c0
 BL
 @item unknown_c0
-TV*
+T*
 @item num_unknown_c8
 BL
 @item unknown_c8
-TV*
+T*
 @item num_unknown_d0
 BL
 @item unknown_d0
-TV*
+T*
 @item num_unknown_d8
 BL
 @item unknown_d8
-TV*
+T*
 @item num_unknown_e0
 BL
 @item unknown_e0
-TV*
+T*
 @item num_unknown_e8
 BL
 @item unknown_e8
-TV*
+T*
 @item num_unknown_f0
 BL
 @item unknown_f0
-TV*
+T*
 @item num_unknown_f8
 BL
 @item unknown_f8
-TV*
+T*
 @item num_unknown_100
 BL
 @item unknown_100
-TV*
+T*
 @item surf_ind_leader_arw_scale
 BD
 @item surf_ind_leader_arw_scale_by_standard
@@ -89179,7 +89179,7 @@ Dwg_AttrAttach
 @item code
 BL
 @item name
-TV
+T
 
 @end vtable
 @end indentedblock
@@ -89237,7 +89237,7 @@ T
 @vtable @code
 
 @item desc
-TV
+T
 @item flags
 BL
 @item minimum
@@ -89733,11 +89733,11 @@ BL,	DXF 91
 @item num_xrefpaths
 BS
 @item xrefpaths
-TV*,	DXF 301
+T*,	DXF 301
 @item num_intersec_xrefpaths
 BS
 @item intersec_xrefpaths
-TV*
+T*
 @item has_lastpt_ref
 B,	DXF 75
 @item intersec_subent_type
@@ -89997,7 +89997,7 @@ BD
 @item value.pt3d
 3BD
 @item value.text1
-TV
+T
 @item value.long90
 BL
 @item value.handle91
@@ -90027,7 +90027,7 @@ BS
 @item u.rc
 RC
 @item u.text
-TV
+T
 @item u.handle
 H
 
@@ -92655,7 +92655,7 @@ BL,	DXF 90
 @item unit_type
 BL,	DXF 91
 @item format_string
-TU,	DXF 1
+T,	DXF 1
 
 @end vtable
 @end indentedblock

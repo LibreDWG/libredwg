@@ -26,7 +26,9 @@ api_process (dwg_object *obj)
   hdls = dictionary->itemhandles;
   for (i = 0; i < numitems; i++)
     {
-      ok ("DICTIONARY.texts[%d]: %s", i, texts[i]);
+      char *u8 = bit_T_to_utf8 (texts[i]);
+      ok ("DICTIONARY.texts[%d]: %s", i, u8);
+      bit_free_T_utf8 (u8, texts[i]);
       if (hdls[i] == itemhandles[i])
         ok ("DICTIONARY.itemhandles[%d]: " FORMAT_REF, i,
             ARGS_REF (itemhandles[i]));

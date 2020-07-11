@@ -504,6 +504,29 @@ next_line (char *restrict p, const char *restrict end)
   return p;
 }
 
+// A string field takes the address of the UTF-8 text.
+static void
+set_entity_text (void *restrict _obj, const char *restrict name,
+                 const char *restrict fieldname, const char *text)
+{
+  const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (name, fieldname);
+  if (f && f->is_string)
+    dwg_dynapi_entity_set_value (_obj, name, fieldname, &text, 1);
+  else
+    dwg_dynapi_entity_set_value (_obj, name, fieldname, text, 1);
+}
+
+static void
+set_header_text (Dwg_Data *restrict dwg, const char *restrict fieldname,
+                 const char *text)
+{
+  const Dwg_DYNAPI_field *f = dwg_dynapi_header_field (fieldname);
+  if (f && f->is_string)
+    dwg_dynapi_header_set_value (dwg, fieldname, &text, 1);
+  else
+    dwg_dynapi_header_set_value (dwg, fieldname, text, 1);
+}
+
 int
 dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
 {
@@ -596,7 +619,7 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
       dwg_dynapi_entity_set_value (var, #name, s1, &f1, 0);                   \
     else if (SSCANF_S (p, #var "." FMT_NAME " = " FMT_ANY, &s1[0] SZ,         \
                        &text[0] SZ))                                          \
-    dwg_dynapi_entity_set_value (var, #name, s1, text, 1)
+    set_entity_text (var, #name, s1, text)
 
       if (SSCANF_S (p, "line (%lf %lf %lf) (%lf %lf %lf)", &pt1.x, &pt1.y,
                     &pt1.z, &pt2.x, &pt2.y, &pt2.z))
@@ -821,8 +844,7 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
       else if (SSCANF_S (p, "HEADER." FMT_NAME " = %lf", &s1[0] SZ, &f1))
           dwg_dynapi_header_set_value (dwg, s1, &f1, 0);
       else if (SSCANF_S (p, "HEADER." FMT_NAME " = " FMT_ANY, &s1[0] SZ,
-                         &text[0] SZ))
-          dwg_dynapi_header_set_value (dwg, s1, text, 1);
+                         &text[0] SZ)) set_header_text (dwg, s1, text);
 
       p = next_line (p, end);
     }

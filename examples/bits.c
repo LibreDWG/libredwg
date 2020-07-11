@@ -145,7 +145,7 @@ decode (Bit_Chain *dat, int off, const int size)
   if (bs > 0 && bs < size - off - pos)
     {
       int i;
-      char *s = bit_read_TV (dat);
+      char *s = bit_read_TV_cstr (dat);
       int p = (int)bit_position (dat);
       if (s)
         {

@@ -134,12 +134,9 @@
 #define AM_CLASS_CPP_DXF(action, name, _dxfname, _cppname) \
     PLUGIN_CLASS_CPP_DXF(AM, action, name, _dxfname, _cppname)
 
-/* The C++ class name is a TU with r2007+ */
+/* The C++ class name is a string of any encoding (TU with r2007+) */
 #define CLASS_CPPNAME_EQ(name)                                                \
-  (klass->cppname                                                             \
-   && (IS_FROM_TU_DWG (obj->parent)                                           \
-           ? bit_eq_TU (name, (BITCODE_TU)klass->cppname)                     \
-           : strEQc (klass->cppname, name)))
+  (klass->cppname && bit_eq_T (klass->cppname, name))
 
 #define STABLE_CLASS(action, _name) \
   if (klass->dxfname && strEQc (klass->dxfname, #_name)) \
@@ -166,7 +163,7 @@
       return DWG_FUNC_N(action,_name) (dat, obj); \
     }
 #define STABLE_CLASS_CPP(action, _name, _cppname) \
-  if (klass->cppname && strEQc (klass->cppname, #_name)) \
+  if (klass->cppname && bit_eq_T (klass->cppname, #_name)) \
     { \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \

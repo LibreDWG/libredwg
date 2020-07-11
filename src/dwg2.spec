@@ -1083,8 +1083,7 @@ DWG_ENTITY_END
     /* a NULL string would be skipped, and desync the string stream */         \
     ENCODER {                                                                 \
       if (!FIELD_VALUE (rs.format_string))                                    \
-        FIELD_VALUE (rs.format_string)                                        \
-            = (BITCODE_TU)calloc (1, sizeof (DWGCHAR));                       \
+        FIELD_VALUE (rs.format_string) = bit_new_T (0, CP_UTF16);             \
     }                                                                         \
     FIELD_TU (rs.format_string, 1);                                           \
   }
@@ -1916,15 +1915,18 @@ DWG_OBJECT (SECTION_SETTINGS)
           SUB_FIELD_BS (types[rcount1].geom[rcount2], edge_transparency, 71);
           SUB_FIELD_BS (types[rcount1].geom[rcount2], hatch_type, 72);
           ENCODER {
-            if (bit_empty_T (dat, _obj->types[rcount1].geom[rcount2].hatch_pattern))
-              _obj->types[rcount1].geom[rcount2].hatch_pattern = bit_set_T (dat, "SOLID");
+            if (bit_empty_T (_obj->types[rcount1].geom[rcount2].hatch_pattern))
+              {
+                free (_obj->types[rcount1].geom[rcount2].hatch_pattern);
+                _obj->types[rcount1].geom[rcount2].hatch_pattern = bit_utf8_to_T ("SOLID");
+              }
           }
           SUB_FIELD_T (types[rcount1].geom[rcount2], hatch_pattern, 2);
           DECODER {
-            if (bit_empty_T (dat, _obj->types[rcount1].geom[rcount2].hatch_pattern))
+            if (bit_empty_T (_obj->types[rcount1].geom[rcount2].hatch_pattern))
               {
                 free (_obj->types[rcount1].geom[rcount2].hatch_pattern);
-                _obj->types[rcount1].geom[rcount2].hatch_pattern = bit_set_T (dat, "SOLID");
+                _obj->types[rcount1].geom[rcount2].hatch_pattern = bit_utf8_to_T ("SOLID");
               }
           }
           SUB_FIELD_BD (types[rcount1].geom[rcount2], hatch_angle, 41);
@@ -2521,9 +2523,9 @@ DWG_ENTITY (LIGHT)
     // LIGHTINGUNITS is a member of the AcDbVariableDictionary
     // NOD => DICTIONARY => DICTIONARYVAR
     // may not be cached
-    char *value = dwg_variable_dict (dwg, "LIGHTINGUNITS");
-    LOG_TRACE ("vardict.LIGHTINGUNITS: %s\n", value);
-    if (value && strEQ (value, "2")) /* PHOTOMETRIC */
+    BITCODE_T value = dwg_variable_dict (dwg, "LIGHTINGUNITS");
+    LOG_TRACE_T_AS ("vardict.LIGHTINGUNITS", value, T, 0);
+    if (bit_eq_T (value, "2")) /* PHOTOMETRIC */
       FIELD_VALUE (is_photometric) = 1;
   }
   LOG_TRACE ("is_photometric: %d\n", FIELD_VALUE (is_photometric));

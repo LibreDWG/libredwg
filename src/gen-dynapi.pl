@@ -1044,6 +1044,9 @@ sub out_declarator {
     my $size = $bc ? "sizeof (BITCODE_$type)" : "sizeof ($type)";
     $type =~ s/BITCODE_//;
 
+    # A Dwg_String by its declaration. Not the raw TU, TF or char* buffers
+    my $is_string = $type =~ /^(T|TV|T16|T32|TU32|D2T)$/ ? 1 : 0;
+
     # TODO: DIMENSION_COMMON, _3DSOLID_FIELDS macros
     if ( $type eq 'unsigned char' ) {
         $type = 'RC';
@@ -1136,13 +1139,12 @@ sub out_declarator {
     else {
         $ENT{$key}->{$name} = $type;
     }
-    my $is_malloc = ( $type =~ /\*$/ or $type =~ /^(T$|T[UVF]|D2T)/ ) ? 1 : 0;
-    my $is_indirect = ( $is_malloc or $type =~ /^(struct|[23T]|H$)/ ) ? 1 : 0;
-    my $is_string
-        = ( $is_malloc and $type =~ /^(T[UV]?|D2T)$/ )
+    my $is_malloc
+        = ( $is_string or $type =~ /\*$/ or $type =~ /^(T$|T[UVF]|D2T)/ )
         ? 1
-        : 0;    # not TF or TFF
-    my $sname = $name;
+        : 0;
+    my $is_indirect = ( $is_malloc or $type =~ /^(struct|[23T]|H$)/ ) ? 1 : 0;
+    my $sname       = $name;
     if ( $name =~ /\[(\d+)\]$/ ) {
         $is_malloc = 0;
         $size      = "$1 * $size";
@@ -1654,6 +1656,9 @@ my %FMT = (
     'TV'                 => '%s',
     'T'                  => '%s',
     'D2T'                => '%s',
+    'T16'                => '%s',
+    'T32'                => '%s',
+    'TU32'               => '%s',
     'TU'                 => '%ls',
     'TFF'                => '%s',
     'BD'                 => '%g',
@@ -1766,7 +1771,7 @@ for (<$in>) {
             }
             my $is_ptr = (
                        $type =~ /^(struct|Dwg_)/
-                    or $type =~ /^[23HT]/
+                    or $type =~ /^([23HT]|D2T$)/
                     or $type =~ /\*$/
                     or $var  =~ /\[\d+\]$/
                     or $type =~ /^(BE|CMC)$/
@@ -1899,7 +1904,7 @@ EOF
                 my $skey   = $var;
                 my $is_ptr = (
                            $type =~ /^(struct|Dwg_)/
-                        or $type =~ /^[TH23]/
+                        or $type =~ /^([TH23]|D2T$)/
                         or $type =~ /\*$/
                         or $var  =~ /\[\d+\]$/
                         or $type =~ /^(BE|CMC)$/
@@ -2076,8 +2081,12 @@ EOF
     $type $vardecl;
     if (dwg_dynapi_entity_value ($lname, "$name", "$key", &$svar, NULL)
 EOF
-                    if ( $stype =~ /^(TV|T|TU|RC\*|unsigned char\*|char\*)$/ )
-                    {
+                    if ( $stype =~ /^(TV?|T16|T32|TU32|D2T)$/ ) {
+                        $is_str = 2;    # Dwg_String
+                        print $fh
+                            "        && bit_eq_T_T ($svar, $lname->$key))\n";
+                    }
+                    elsif ( $stype =~ /^(RC\*|unsigned char\*|char\*)$/ ) {
                         $is_str = 1;
                         print $fh "        && $svar\n";
                         print $fh
@@ -2095,7 +2104,22 @@ EOF
                     else {
                         print $fh ")\n";
                     }
-                    if ($is_str) {
+                    if ( $is_str && $is_str == 2 ) {
+                        print $fh <<"EOF";
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 ($svar);
+        char *_s2 = bit_T_to_utf8 ($lname->$skey);
+        fail ("$name.$key [$stype] '$fmt' <> '$fmt'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, $svar);
+        bit_free_T_utf8 (_s2, $lname->$skey);
+      }
+  }
+EOF
+                    }
+                    elsif ($is_str) {
                         print $fh <<"EOF";
       pass ();
     else
@@ -3339,6 +3363,21 @@ dwg_dynapi_subclass_size (const char *restrict name)
   return f ? f->size : 0;
 }
 
+// The UTF-8 text of a string field. Sets isnew if the text must be freed
+static bool
+dynapi_utf8text (const void *restrict fieldp, char **restrict out,
+                 int *restrict isnew)
+{
+  const BITCODE_T s = *(const BITCODE_T *)fieldp;
+  char *utf8 = bit_T_to_utf8 (s);
+  if (s && !utf8) // some conversion error, invalid wchar (nyi)
+    return false;
+  *out = utf8;
+  if (isnew)
+    *isnew = utf8 && utf8 != s->str;
+  return true;
+}
+
 /* generic field getters */
 EXPORT bool
 dwg_dynapi_entity_value (void *restrict _obj, const char *restrict name,
@@ -3404,8 +3443,6 @@ dwg_dynapi_entity_utf8text (void *restrict _obj, const char *restrict name,
       }
     {
       const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (name, fieldname);
-      const Dwg_Data *dwg = obj ? obj->parent : NULL;
-      const bool is_tu = dwg ? IS_FROM_TU_DWG (dwg) : false;
 
       if (!f || !f->is_string)
         {
@@ -3416,23 +3453,7 @@ dwg_dynapi_entity_utf8text (void *restrict _obj, const char *restrict name,
       if (fp)
         memcpy (fp, f, sizeof (Dwg_DYNAPI_field));
 
-      if (is_tu && strNE (f->type, "TF")) /* not TF */
-        {
-          BITCODE_TU wstr = *(BITCODE_TU*)((char*)_obj + f->offset);
-          char *utf8 = bit_convert_TU (wstr);
-          if (wstr && !utf8) // some conversion error, invalid wchar (nyi)
-            return false;
-          *out = utf8;
-          if (isnew)
-            *isnew = 1;
-        }
-      else
-        {
-          char *utf8 = *(char **)((char*)_obj + f->offset);
-          *out = utf8;
-        }
-
-      return true;
+      return dynapi_utf8text ((char *)_obj + f->offset, out, isnew);
     }
   }
 }
@@ -3482,29 +3503,11 @@ dwg_dynapi_header_utf8text (const Dwg_Data *restrict dwg,
     if (f && f->is_string)
       {
         const Dwg_Header_Variables *const _obj = &dwg->header_vars;
-        const bool is_tu = IS_FROM_TU_DWG (dwg);
-        const bool is_fixed = strEQc (f->type, "TF");
 
         if (fp)
           memcpy (fp, f, sizeof (Dwg_DYNAPI_field));
 
-        if (is_tu && !is_fixed) /* not TF */
-          {
-            BITCODE_TU wstr = *(BITCODE_TU*)((char*)_obj + f->offset);
-            char *utf8 = bit_convert_TU (wstr);
-            if (wstr && !utf8) // some conversion error, invalid wchar (nyi)
-              return false;
-            *out = utf8;
-            if (isnew)
-              *isnew = 1;
-          }
-        else
-          {
-            char *utf8 = *(char **)((char*)_obj + f->offset);
-            *out = utf8;
-          }
-
-        return true;
+        return dynapi_utf8text ((char *)_obj + f->offset, out, isnew);
       }
     else
       {
@@ -3589,7 +3592,6 @@ dwg_dynapi_common_utf8text(void *restrict _obj, const char *restrict fieldname,
     Dwg_DYNAPI_field *f;
     int error;
     const Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);
-    Dwg_Data *dwg = NULL;
 
     if (!obj || error)
       {
@@ -3599,7 +3601,6 @@ dwg_dynapi_common_utf8text(void *restrict _obj, const char *restrict fieldname,
       }
     if (obj->supertype == DWG_SUPERTYPE_ENTITY)
       {
-        dwg = obj ? obj->parent : ((Dwg_Entity_UNKNOWN_ENT *)_obj)->parent->dwg;
         _obj = obj->tio.entity;
         f = (Dwg_DYNAPI_field *)bsearch (
             fieldname, _dwg_object_entity_fields,
@@ -3608,7 +3609,6 @@ dwg_dynapi_common_utf8text(void *restrict _obj, const char *restrict fieldname,
       }
     else if (obj->supertype == DWG_SUPERTYPE_OBJECT)
       {
-        dwg = obj ? obj->parent : ((Dwg_Object_UNKNOWN_OBJ *)_obj)->parent->dwg;
         _obj = obj->tio.object;
         f = (Dwg_DYNAPI_field *)bsearch (
             fieldname, _dwg_object_object_fields,
@@ -3624,28 +3624,10 @@ dwg_dynapi_common_utf8text(void *restrict _obj, const char *restrict fieldname,
 
     if (f && f->is_string)
       {
-        const bool is_tu = IS_FROM_TU_DWG (dwg);
-
         if (fp)
           memcpy (fp, f, sizeof(Dwg_DYNAPI_field));
 
-        if (is_tu && strNE (f->type, "TF")) /* not TF */
-          {
-            BITCODE_TU wstr = *(BITCODE_TU*)((char*)_obj + f->offset);
-            char *utf8 = bit_convert_TU (wstr);
-            if (wstr && !utf8) // some conversion error, invalid wchar (nyi)
-              return false;
-            *out = utf8;
-            if (isnew)
-              *isnew = 1;
-          }
-        else
-          {
-            char *utf8 = *(char **)((char*)_obj + f->offset);
-            *out = utf8;
-          }
-
-        return true;
+        return dynapi_utf8text ((char *)_obj + f->offset, out, isnew);
       }
     else
       {
@@ -3656,68 +3638,31 @@ dwg_dynapi_common_utf8text(void *restrict _obj, const char *restrict fieldname,
   }
 }
 
-// create a fresh string
+// Sets a field. A string is always stored as a fresh copy: is_utf8 from a
+// UTF-8 C string (char **), else from a Dwg_String (BITCODE_T *). The old
+// string is freed.
 static void
 dynapi_set_helper (void *restrict old, const Dwg_DYNAPI_field *restrict f,
-                   const Dwg_Data *dwg, const void *restrict value,
-                   const bool is_utf8)
+                   const void *restrict value, const bool is_utf8)
 {
-  // TODO: sanity checks. is_malloc (TF), copy zero's (TFv)
-  // if text strcpy or wcscpy, or do utf8 conversion.
-  //if ((char*)old && f->is_malloc)
-  //  free (old);
-  if (f->is_malloc)
+  if (f->is_string)
     {
-      // NULL ptr
-      if (!*(char**)value)
-        memcpy (old, value, sizeof (char*));
-      // fixed length (but not yet TF)
-      else if (strEQc (f->type, "TFv"))
+      BITCODE_T str;
+      // a NULL ptr stays NULL
+      if (is_utf8)
         {
-          char *str = (char *)calloc (f->size + 1, 1);
-          strncpy (str, *(char**)value, f->size);
-          // we copy just the pointer to heap-alloced str, not the string
-          free (*(char **)old);
-          memcpy (old, &str, sizeof (char*)); // size of ptr
-        }
-      // ascii (TV): imports and pre-r2007 decoded drawings
-      else if (f->is_string && !(dwg && IS_FROM_TU_DWG (dwg)))
-        {
-          // FIXME: TF size calc is probably wrong
-          size_t len = strlen (*(char**)value);
-          char *str = (char *)malloc (len + 1);
-          memcpy (str, *(char**)value, len + 1);
-          // we copy just the pointer, not the string
-          free (*(char **)old);
-          memcpy (old, &str, sizeof (char*)); // size of ptr
-        }
-      // or wide (TU): decoded r2007+ drawings only
-      else if (strNE (f->type, "TF") && (f->is_string && dwg
-                                         && IS_FROM_TU_DWG (dwg)))
-        {
-          BITCODE_TU wstr;
-          if (is_utf8)
-            wstr = bit_utf8_to_TU (*(char **)value, 0);
-          else // source is already TU
-            {
-#ifdef HAVE_NATIVE_WCHAR2
-              wstr = (BITCODE_TU)malloc (2 * (wcslen (*(wchar_t **)value) + 1));
-              wcscpy ((wchar_t *)wstr, *(wchar_t **)value);
-#else
-              int length = 0;
-              for (; (*(BITCODE_TU*)value)[length]; length++)
-                ;
-              length++;
-              wstr = (BITCODE_TU)malloc ((2 * length) + 1);
-              memcpy (wstr, value, length * 2);
-#endif
-            }
-          free (*(char **)old);
-          memcpy (old, &wstr, sizeof (char*)); // size of ptr
+          const char *u8 = *(const char *const *)value;
+          str = u8 ? bit_utf8_to_T (u8) : NULL;
         }
       else
-        memcpy (old, value, sizeof (char*));
+        str = bit_dup_T (*(const BITCODE_T *)value);
+      free (*(BITCODE_T *)old);
+      // we copy just the pointer to the new string
+      memcpy (old, &str, sizeof (BITCODE_T));
     }
+  // TF, vectors: just the pointer
+  else if (f->is_malloc)
+    memcpy (old, value, sizeof (char *));
   else
     memcpy (old, value, f->size);
 }
@@ -3751,17 +3696,6 @@ dwg_dynapi_entity_set_value (void *restrict _obj, const char *restrict name,
     {
       void *old;
       const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (name, fieldname);
-      const Dwg_Data *dwg
-        = obj ? obj->parent
-              : ((Dwg_Object_UNKNOWN_OBJ *)_obj)->parent->dwg;
-      // but there are some fixed-length malloced strings preR13
-      static const Dwg_DYNAPI_field r11_fixed_strings[] = {
-          { "font_file", "TFv", 64, OFF (struct _dwg_object_STYLE, font_file), 1,1,1, 3 },
-          { "bigfont_file", "TFv", 64, OFF (struct _dwg_object_STYLE, bigfont_file), 1,1,1, 4 },
-          { "description", "TFv", 48, OFF (struct _dwg_object_LTYPE, description), 1,1,1, 3 },
-          // STYLE has no description, and LTYPE no font_file's
-          { 0 }
-        };
 
       if (!f)
         {
@@ -3769,21 +3703,8 @@ dwg_dynapi_entity_set_value (void *restrict _obj, const char *restrict name,
           LOG_ERROR ("%s: Invalid %s field %s", __FUNCTION__, name, fieldname);
           return false;
         }
-      if (obj && f->is_string && dwg->header.from_version < R_13b1 &&
-          (obj->fixedtype == DWG_TYPE_STYLE || obj->fixedtype == DWG_TYPE_LTYPE))
-        {
-          //find_name (fieldname, r11_fixed_strings))
-          for (Dwg_DYNAPI_field* f11 = (Dwg_DYNAPI_field*)&r11_fixed_strings[0]; f11->name; f11++)
-            {
-              if (strEQ (fieldname, f11->name))
-                {
-                  f = f11;
-                  break;
-                }
-            }
-        }
       old = &((char*)_obj)[f->offset];
-      dynapi_set_helper (old, f, dwg, value, is_utf8);
+      dynapi_set_helper (old, f, value, is_utf8);
       return true;
     }
   }
@@ -3806,37 +3727,9 @@ dwg_dynapi_header_set_value (Dwg_Data *restrict dwg,
     if (f)
       {
         void *old;
-        // there are no malloc'd fields in the HEADER, so no need to free().
         const Dwg_Header_Variables *const _obj = &dwg->header_vars;
-        // but there are several fixed-length malloced strings preR13
-        static const Dwg_DYNAPI_field r11_fixed_strings[] = {
-          { "MENU", "TFv", 16, OFF (struct _dwg_header_variables, MENU), 1,1,1, 1 },
-          { "DIMBLK_T", "TFv", 33, OFF (struct _dwg_header_variables, DIMBLK_T), 1,1,1, 1 },
-          { "DIMBLK1_T", "TFv", 33, OFF (struct _dwg_header_variables, DIMBLK1_T), 1,1,1, 1 },
-          { "DIMBLK2_T", "TFv", 33, OFF (struct _dwg_header_variables, DIMBLK2_T), 1,1,1, 1 },
-          { "DIMPOST", "TFv", 16, OFF (struct _dwg_header_variables, DIMPOST), 1,1,1, 1 },
-          { "DIMAPOST", "TFv", 16, OFF (struct _dwg_header_variables, DIMAPOST), 1,1,1, 1 },
-          { "unknown_string", "TFv", 33, OFF (struct _dwg_header_variables, unknown_string), 1,1,1, 1 },
-          { "unit1_name", "TFv", 32, OFF (struct _dwg_header_variables, unit1_name), 1,1,1, 1 },
-          { "unit2_name", "TFv", 32, OFF (struct _dwg_header_variables, unit2_name), 1,1,1, 1 },
-          { "unit3_name", "TFv", 32, OFF (struct _dwg_header_variables, unit3_name), 1,1,1, 1 },
-          { "unit4_name", "TFv", 32, OFF (struct _dwg_header_variables, unit4_name), 1,1,1, 1 },
-          { 0 }
-        };
-        if (f->is_string && dwg->header.from_version < R_13b1)
-          {
-            //find_name (fieldname, r11_fixed_strings))
-            for (Dwg_DYNAPI_field* f11 = (Dwg_DYNAPI_field*)&r11_fixed_strings[0]; f11->name; f11++)
-              {
-                if (strEQ (fieldname, f11->name))
-                  {
-                    f = f11;
-                    break;
-                  }
-              }
-          }
         old = &((char*)_obj)[f->offset];
-        dynapi_set_helper (old, f, dwg, value, is_utf8);
+        dynapi_set_helper (old, f, value, is_utf8);
 
         // Set also FLAGS
         if (strEQc (fieldname, "CELWEIGHT"))
@@ -3940,7 +3833,7 @@ dwg_dynapi_common_set_value (void *restrict _obj,
         memcpy ((char *)old + off, value, size);
       }
     else
-      dynapi_set_helper (old, f, dwg, value, is_utf8);
+      dynapi_set_helper (old, f, value, is_utf8);
 
     if (dwg && obj->supertype == DWG_SUPERTYPE_ENTITY && strEQc (fieldname, "ltype"))
       { // set also isbylayerlt and ltype_flags
@@ -4026,7 +3919,7 @@ dwg_dynapi_subclass_set_value (Dwg_Data *restrict dwg,
     }
   old = &((char*)ptr)[f->offset];
   if (f->is_string)
-    dynapi_set_helper (old, f, dwg, value, is_utf8);
+    dynapi_set_helper (old, f, value, is_utf8);
   else
     memcpy (old, value, f->size);
   return true;
@@ -4048,7 +3941,7 @@ dwg_dynapi_field_get_value (const void *restrict ptr,
 
 // can do arbitrary structs, like subclasses
 EXPORT bool
-dwg_dynapi_field_set_value (const Dwg_Data *restrict dwg, /* only needed if unicode strings */
+dwg_dynapi_field_set_value (const Dwg_Data *restrict dwg, /* unused */
                             void *restrict ptr,
                             const Dwg_DYNAPI_field *restrict field,
                             const void *restrict value,
@@ -4060,7 +3953,7 @@ dwg_dynapi_field_set_value (const Dwg_Data *restrict dwg, /* only needed if unic
     return false;
 #endif
   off = &((char*)ptr)[field->offset];
-  dynapi_set_helper (off, field, dwg, value, is_utf8);
+  dynapi_set_helper (off, field, value, is_utf8);
   return true;
 }
 
@@ -4071,7 +3964,6 @@ dwg_dynapi_handle_name (const Dwg_Data *restrict dwg,
                         Dwg_Object_Ref *restrict hdl,
                         int *alloced)
 {
-  const bool is_tu = IS_FROM_TU_DWG (dwg);
   Dwg_Object *obj;
   *alloced = 0;
 #ifndef HAVE_NONNULL
@@ -4086,19 +3978,15 @@ dwg_dynapi_handle_name (const Dwg_Data *restrict dwg,
     const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (obj->name, "name");
     // just some random type is enough.
     Dwg_Object_STYLE *_obj = obj->tio.object->tio.STYLE;
+    BITCODE_T s;
+    char *utf8;
 
     if (!f || !f->is_string)
       return NULL;
-    if (is_tu && strNE (f->type, "TF")) /* not TF */
-      {
-        BITCODE_TU wstr = *(BITCODE_TU *)((char *)_obj + f->offset);
-        *alloced = 1;
-        return bit_convert_TU (wstr);
-      }
-    else
-      {
-        return *(char **)((char *)_obj + f->offset);
-      }
+    s = *(BITCODE_T *)((char *)_obj + f->offset);
+    utf8 = bit_T_to_utf8 (s);
+    *alloced = utf8 && utf8 != s->str;
+    return utf8;
   }
 }
 

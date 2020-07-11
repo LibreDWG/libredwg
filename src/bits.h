@@ -57,8 +57,10 @@
 #  define MAX_MEM_ALLOC 0xF0000000
 #endif
 
-// avoid double linkage on windows with unit-testing
-#if defined(BITS_TEST_C) || defined(DECODE_TEST_C) || defined(DXF_TEST_C)
+// avoid double linkage on windows with unit-testing: these tests link
+// bits.o, and must not import its exported functions from the DLL too
+#if defined(BITS_TEST_C) || defined(DECODE_TEST_C) || defined(DXF_TEST_C)     \
+    || defined(ADD_TEST_C) || defined(DYNAPI_TEST_C)
 #  undef EXPORT
 #  define EXPORT
 #endif
@@ -87,12 +89,6 @@ typedef struct _bit_chain
     NULL, size, 0UL, 0UL, 0, 0, R_INVALID, R_INVALID, NULL, 0                 \
   }
 
-// only if from r2007+ DWG. not JSON, DXF (FIXME TABLE.name).
-// add API converts to TU
-#define IS_FROM_TU(dat)                                                       \
-  ((dat->from_version >= R_2007) && !(dat->opts & DWG_OPTS_IN))
-#define IS_FROM_TU_DWG(dwg)                                                   \
-  ((dwg->header.from_version >= R_2007) && !(dwg->opts & DWG_OPTS_IN))
 #define TU_to_int(b) le16toh (((uint16_t)b[1] << 8) + b[0])
 
 /* Functions for raw data manipulations.
@@ -214,10 +210,24 @@ EXPORT void bit_write_TF (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
 void bit_write_TFv (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
                     size_t length);
 
-/* read ASCII string, with length as BS */
-EXPORT BITCODE_TV bit_read_TV (Bit_Chain *restrict dat);
+/* Allocates an empty string for len chars. Free it with free() */
+EXPORT BITCODE_T bit_new_T (const size_t len,
+                            const BITCODE_RS codepage) ATTRIBUTE_MALLOC;
+/* Scans the text for the content flags (non-ASCII, \U+XXXX, \M+nXXXX).
+   Done at init. Call it again, or reset s->flags to 0, after changing
+   s->str in-place */
+EXPORT void bit_T_scan (BITCODE_T restrict s);
 
-void bit_write_TV (Bit_Chain *restrict dat, BITCODE_TV restrict value);
+/* read single-byte text in the DWG codepage, with length as BS */
+EXPORT BITCODE_TV bit_read_TV (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+/* the same as plain C string */
+EXPORT char *bit_read_TV_cstr (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+
+/* write single-byte text in the DWG codepage, converts if needed */
+EXPORT void bit_write_TV (Bit_Chain *restrict dat,
+                          const BITCODE_TV restrict s);
+EXPORT void bit_write_TV_cstr (Bit_Chain *restrict dat,
+                               const char *restrict chain);
 
 /* read UCS-2 string, with length as BS */
 EXPORT BITCODE_TU bit_read_TU (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
@@ -226,7 +236,11 @@ BITCODE_TU bit_read_TU_len (Bit_Chain *restrict dat,
 BITCODE_TU bit_read_TU_size (Bit_Chain *restrict dat,
                              unsigned int len) ATTRIBUTE_MALLOC;
 
-/* read ASCII string, with length as RS */
+/* read wide text, with length as BS */
+BITCODE_T bit_read_T_TU (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+/* read wide text, with length as RS */
+BITCODE_T bit_read_T_TU16 (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+/* read text, with length as RS. wide since r2007 */
 BITCODE_T16 bit_read_T16 (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
 /* read UCS-2 string, with length as RS */
 BITCODE_TU bit_read_TU16 (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
@@ -237,12 +251,18 @@ BITCODE_TU32 bit_read_TU32 (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
 
 void bit_write_TU (Bit_Chain *restrict dat, BITCODE_TU restrict value);
 void bit_write_TU16 (Bit_Chain *restrict dat, BITCODE_TU restrict value);
-void bit_write_T16 (Bit_Chain *restrict dat, BITCODE_T16 restrict value);
-void bit_write_T32 (Bit_Chain *restrict dat, BITCODE_T32 restrict value);
-void bit_write_TU32 (Bit_Chain *restrict dat, BITCODE_TU32 restrict value);
+/* These convert the string to the target encoding if needed */
+void bit_write_T_TU (Bit_Chain *restrict dat, const BITCODE_T restrict s);
+void bit_write_T_TU16 (Bit_Chain *restrict dat, const BITCODE_T restrict s);
+void bit_write_T_TFv (Bit_Chain *restrict dat, const BITCODE_T restrict s,
+                      size_t length);
+void bit_write_T16 (Bit_Chain *restrict dat, const BITCODE_T16 restrict s);
+void bit_write_T32 (Bit_Chain *restrict dat, const BITCODE_T32 restrict s);
+void bit_write_TU32 (Bit_Chain *restrict dat, const BITCODE_TU32 restrict s);
 
-BITCODE_T bit_read_T (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
-EXPORT void bit_write_T (Bit_Chain *restrict dat, BITCODE_T restrict chain);
+/* version dependent text. TV until r2004, TU since r2007 */
+EXPORT BITCODE_T bit_read_T (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+EXPORT void bit_write_T (Bit_Chain *restrict dat, const BITCODE_T restrict s);
 
 /* Converts UCS-2 to ASCII (with \U+XXXX), returning a copy. */
 EXPORT char *bit_embed_TU (BITCODE_TU restrict wstr) ATTRIBUTE_MALLOC;
@@ -286,9 +306,9 @@ size_t bit_strnlen (const char *restrict str, const size_t maxlen);
 #endif
 
 /* Convert UCS-2LE to UTF-8, returning a copy. */
-EXPORT char *bit_convert_TU (const BITCODE_TU restrict wstr) ATTRIBUTE_MALLOC;
-EXPORT char *bit_convert_TU_len (const BITCODE_TU restrict wstr,
-                                 const size_t max_wchars) ATTRIBUTE_MALLOC;
+EXPORT char *bit_TU_to_utf8 (const BITCODE_TU restrict wstr) ATTRIBUTE_MALLOC;
+EXPORT char *bit_TU_to_utf8_size (const BITCODE_TU restrict wstr,
+                                  const size_t max_wchars) ATTRIBUTE_MALLOC;
 EXPORT char *bit_TU_to_utf8_len (const BITCODE_TU restrict wstr,
                                  const int len) ATTRIBUTE_MALLOC;
 
@@ -322,14 +342,54 @@ EXPORT BITCODE_TU bit_utf8_to_TU (char *restrict str,
 // convert all \\U+XXXX and \\M+nXXXX sequences to UTF-8
 EXPORT const char *bit_u_expand (const char *src);
 
-/* compare an ASCII/TU string to ASCII name */
-EXPORT int bit_eq_T (Bit_Chain *restrict dat, const BITCODE_T restrict str1,
-                     const char *restrict str2);
+/* The raw text of a string, NULL-safe. T_TU only if T_IS_TU */
+#define T_STR(s) ((s) ? (s)->str : NULL)
+#define T_TU(s) ((s) ? (BITCODE_TU)(s)->str : NULL)
+#define T_IS_TU(s) ((s) && (s)->width == 2)
+
+/* Copy raw texts to a new string. Free it with free() */
+EXPORT BITCODE_T bit_TV_to_T (const char *restrict src,
+                              const BITCODE_RS codepage) ATTRIBUTE_MALLOC;
+EXPORT BITCODE_T bit_TF_to_T (const BITCODE_TF restrict src,
+                              const size_t maxlen,
+                              const BITCODE_RS codepage) ATTRIBUTE_MALLOC;
+EXPORT BITCODE_T bit_TU_to_T (const BITCODE_TU restrict wstr) ATTRIBUTE_MALLOC;
+/* Stored unconverted as UTF-8, converted to the target encoding on write */
+EXPORT BITCODE_T bit_utf8_to_T (const char *restrict u8) ATTRIBUTE_MALLOC;
+EXPORT BITCODE_T bit_dup_T (const BITCODE_T restrict s) ATTRIBUTE_MALLOC;
+
+/** Converts a string to UTF-8.
+    Returns s->str if it needs no conversion, or a copy, or NULL.
+    Free the result with bit_free_T_utf8 (u8, s). */
+EXPORT char *bit_T_to_utf8 (const BITCODE_T restrict s);
+#define bit_free_T_utf8(u8, s)                                                \
+  do                                                                          \
+    {                                                                         \
+      if ((u8) && (u8) != (s)->str)                                           \
+        free (u8);                                                            \
+    }                                                                         \
+  while (0)
+/** Converts a string to a wide UTF-16 string. Returns a copy. */
+EXPORT BITCODE_TU bit_T_to_TU (const BITCODE_T restrict s) ATTRIBUTE_MALLOC;
+/** Converts a string to a plain C string in the codepage, not representable
+    chars as \U+XXXX.
+    Returns s->str if it needs no conversion, or a copy, or NULL.
+    Free the result with bit_free_T_utf8 (tv, s). */
+EXPORT char *bit_T_to_TV (const BITCODE_T restrict s,
+                          const BITCODE_RS codepage);
+/** Converts a string to a new string in another encoding. */
+EXPORT BITCODE_T bit_T_to_T (const BITCODE_T restrict s,
+                             const BITCODE_RS codepage) ATTRIBUTE_MALLOC;
+
+/* compare a string to an ASCII or UTF-8 name */
+EXPORT int bit_eq_T (const BITCODE_T restrict s, const char *restrict str);
+/* compare two strings, of any encoding */
+EXPORT int bit_eq_T_T (const BITCODE_T restrict s1,
+                       const BITCODE_T restrict s2);
 /* compare an ASCII/utf-8 string to a r2007+ name */
 int bit_eq_TU (const char *str, BITCODE_TU restrict wstr);
-/* check if the string (ascii or unicode) is empty */
-int bit_empty_T (Bit_Chain *restrict dat, BITCODE_T restrict str);
-BITCODE_T bit_set_T (Bit_Chain *restrict dat, const char *restrict src);
+/* check if the string is NULL or empty */
+EXPORT int bit_empty_T (const BITCODE_T restrict s);
 
 BITCODE_TIMEBLL bit_read_TIMEBLL (Bit_Chain *dat);
 void bit_write_TIMEBLL (Bit_Chain *dat, BITCODE_TIMEBLL date);
@@ -393,6 +453,6 @@ size_t in_hex2bin (unsigned char *restrict dest, char *restrict src,
                    size_t destlen) __nonnull_all;
 
 // if there's a high char (> 0x7f)
-EXPORT bool bit_TF_contains_high (char *s, size_t len);
+EXPORT bool bit_TF_contains_high (const char *s, size_t len);
 
 #endif // BITS_H

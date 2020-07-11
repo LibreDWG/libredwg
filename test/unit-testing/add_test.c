@@ -1212,8 +1212,7 @@ test_preR13_dxf_blocks_to_r2000 (void)
       Dwg_Object *obj = &dwg2.object[i];
       if (obj->fixedtype == DWG_TYPE_BLOCK_HEADER && obj->tio.object
           && obj->tio.object->tio.BLOCK_HEADER
-          && obj->tio.object->tio.BLOCK_HEADER->name
-          && !strcmp (obj->tio.object->tio.BLOCK_HEADER->name, "BLK"))
+          && bit_eq_T (obj->tio.object->tio.BLOCK_HEADER->name, "BLK"))
         {
           Dwg_Object *o;
           for (o = get_first_owned_entity (obj); o;
@@ -2687,14 +2686,14 @@ test_dxf_integer_padding (void)
         else
           {
             const Dwg_Entity_LINE *l = line->tio.entity->tio.LINE;
-            const char *s = text->tio.entity->tio.TEXT->text_value;
+            const BITCODE_T s = text->tio.entity->tio.TEXT->text_value;
             if (l->start.x != 1.25 || l->start.y != 2.5 || l->end.x != 4.0
                 || l->end.y != 5.5 || line->tio.entity->color.index != 3)
               fail ("dxf_integer_padding %u %s: LINE changed", pad,
                     crlf ? "CRLF" : "LF");
-            else if (!s || strcmp (s, "  keep text spaces  "))
+            else if (!bit_eq_T (s, "  keep text spaces  "))
               fail ("dxf_integer_padding %u %s: TEXT value \"%s\"", pad,
-                    crlf ? "CRLF" : "LF", s ? s : "");
+                    crlf ? "CRLF" : "LF", s ? s->str : "");
             else
               ok ("dxf_integer_padding %u %s", pad, crlf ? "CRLF" : "LF");
           }
@@ -2993,8 +2992,7 @@ test_dxf_oleclient_ownership (void)
   obj = first_object (&dwg, DWG_TYPE_OLE2FRAME);
   if (error >= DWG_ERR_CRITICAL || !obj || !obj->tio.entity
       || !obj->tio.entity->tio.OLE2FRAME
-      || !obj->tio.entity->tio.OLE2FRAME->oleclient
-      || strcmp ((char *)obj->tio.entity->tio.OLE2FRAME->oleclient, "FINAL"))
+      || !bit_eq_T (obj->tio.entity->tio.OLE2FRAME->oleclient, "FINAL"))
     fail ("dxf_oleclient_ownership: client not retained (error 0x%x, "
           "object %p)",
           error, (void *)obj);
@@ -3708,7 +3706,7 @@ test_dxf_count_resets (void)
             case DWG_TYPE_LTYPE:
               {
                 Dwg_Object_LTYPE *o = dwg.object[i].tio.object->tio.LTYPE;
-                if (strEQc (o->name, "DASHED"))
+                if (bit_eq_T (o->name, "DASHED"))
                   {
                     // the second 73 is ignored, with an error
                     if (o->numdashes != 2)

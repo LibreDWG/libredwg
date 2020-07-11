@@ -473,19 +473,7 @@
 // double stored as a string, in the same stream as FIELD_T (r2007+ text
 // stream).
 #ifndef FIELD_D2T
-#  ifdef IS_DXF
-#    define FIELD_D2T(name, dxf)                                              \
-      {                                                                       \
-        char *text = FIELD_VALUE (name);                                     \
-        if (IS_FROM_TU (dat) && text)                                         \
-          text = bit_convert_TU ((BITCODE_TU)text);                           \
-        VALUE_RD (text ? strtod (text, NULL) : 0.0, dxf);                     \
-        if (IS_FROM_TU (dat))                                                 \
-          free (text);                                                        \
-      }
-#  else
-#    define FIELD_D2T(name, dxf) FIELD_T (name, dxf)
-#  endif
+#  define FIELD_D2T(name, dxf) FIELD_T (name, dxf)
 #endif
 #ifndef LOG_TRACE_TF
 #  define LOG_TRACE_TF(var, len)

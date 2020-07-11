@@ -668,8 +668,8 @@ number_anonymous_blocks (Dwg_Data *restrict dwg)
         continue;
       _hdr = o->tio.object->tio.BLOCK_HEADER;
       _blk = anon_block_entity (_hdr);
-      names[0] = _hdr->name;
-      names[1] = _blk ? _blk->name : NULL;
+      names[0] = T_STR (_hdr->name);
+      names[1] = _blk ? T_STR (_blk->name) : NULL;
       for (int k = 0; k < 2; k++)
         if (is_anon_numbered (names[k]))
           {
@@ -684,27 +684,31 @@ number_anonymous_blocks (Dwg_Data *restrict dwg)
       Dwg_Object_BLOCK_HEADER *_hdr;
       Dwg_Entity_BLOCK *_blk;
       char newname[16];
+      const char *hname, *bname;
+      BITCODE_RS codepage;
       if (o->fixedtype != DWG_TYPE_BLOCK_HEADER || !o->tio.object
           || !o->tio.object->tio.BLOCK_HEADER)
         continue;
       _hdr = o->tio.object->tio.BLOCK_HEADER;
-      if (!(_hdr->name && _hdr->name[0] == '*' && _hdr->name[1] >= 'A'
-            && _hdr->name[1] <= 'Z' && !_hdr->name[2]))
+      hname = T_STR (_hdr->name);
+      if (!(hname && hname[0] == '*' && hname[1] >= 'A' && hname[1] <= 'Z'
+            && !hname[2]))
         continue;
+      codepage = _hdr->name->codepage;
       _blk = anon_block_entity (_hdr);
-      if (_blk && is_anon_numbered (_blk->name)
-          && _blk->name[1] == _hdr->name[1])
-        snprintf (newname, sizeof (newname), "%s", _blk->name);
+      bname = _blk ? T_STR (_blk->name) : NULL;
+      if (is_anon_numbered (bname) && bname[1] == hname[1])
+        snprintf (newname, sizeof (newname), "%s", bname);
       else
-        snprintf (newname, sizeof (newname), "*%c%u", _hdr->name[1],
-                  (unsigned)++max[_hdr->name[1] - 'A']);
-      LOG_TRACE ("BLOCK_HEADER.name: \"%s\" => \"%s\"\n", _hdr->name, newname);
+        snprintf (newname, sizeof (newname), "*%c%u", hname[1],
+                  (unsigned)++max[hname[1] - 'A']);
+      LOG_TRACE ("BLOCK_HEADER.name: \"%s\" => \"%s\"\n", hname, newname);
       free (_hdr->name);
-      _hdr->name = strdup (newname);
+      _hdr->name = bit_TV_to_T (newname, codepage);
       if (_blk)
         {
           free (_blk->name);
-          _blk->name = strdup (newname);
+          _blk->name = bit_TV_to_T (newname, codepage);
         }
     }
 }

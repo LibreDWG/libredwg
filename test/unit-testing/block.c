@@ -5,7 +5,7 @@ void
 api_process (dwg_object *obj)
 {
   int error;
-  char *name;
+  BITCODE_T name;
   dwg_ent_block *block = dwg_object_to_BLOCK (obj);
   int isnew;
 

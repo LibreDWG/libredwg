@@ -670,9 +670,7 @@ in_json_dotted_array_test (void)
                   fail ("in_json_dotted_array: ref not allocated");
                 else
                   {
-                    if (!o->ref[0].classname
-                        || strcmp (o->ref[0].classname, "AcDbOsnapPointRef")
-                               != 0)
+                    if (!bit_eq_T (o->ref[0].classname, "AcDbOsnapPointRef"))
                       fail ("in_json_dotted_array: ref[0].classname not set");
                     if (o->ref[5].classname || o->ref[5].osnap_type
                         || o->ref[5].xrefs)
@@ -746,7 +744,6 @@ downconvert_TABLE_test (void)
   Dwg_FormattedTableMerged merged;
   // "ab" with the terminating NUL
   unsigned char ab[6] = { 'a', 0, 'b', 0, 0, 0 };
-  BITCODE_RS *tu;
 
   memset (&dwg, 0, sizeof dwg);
   memset (&obj, 0, sizeof obj);
@@ -806,11 +803,9 @@ downconvert_TABLE_test (void)
     }
   if (table.col_widths[1] != 20.0 || table.row_heights[1] != 5.0)
     fail ("downconvert_TABLE: widths/heights");
-  tu = (BITCODE_RS *)table.cells[0].text_value;
-  if (!tu || tu[0] != 'a' || tu[1] != 'b' || tu[2] != 0)
-    fail ("downconvert_TABLE: cell 0 text is not the UTF-16 \"ab\"");
-  tu = (BITCODE_RS *)table.cells[4].text_value;
-  if (!tu || tu[0] != '4' || tu[1] != '2' || tu[2] != 0)
+  if (!bit_eq_T (table.cells[0].text_value, "ab"))
+    fail ("downconvert_TABLE: cell 0 text is not \"ab\"");
+  if (!bit_eq_T (table.cells[4].text_value, "42"))
     fail ("downconvert_TABLE: number cell text");
   if (table.cells[0].merged_width_flag != 3
       || table.cells[0].merged_height_flag != 1

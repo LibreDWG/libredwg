@@ -14,7 +14,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE_W_OLD (region, REGION, acis_empty, B);
   CHK_ENTITY_TYPE_W_OLD (region, REGION, version, BS);
   CHK_ENTITY_TYPE (region, REGION, num_blocks, BL);
-  CHK_ENTITY_TYPE (region, REGION, acis_data, TV);
+  CHK_ENTITY_TYPE (region, REGION, acis_data, TF);
 #ifdef USE_DEPRECATED_API
   if ((acis_data
        && strcmp ((char *)dwg_ent_region_get_acis_data (region, &error),

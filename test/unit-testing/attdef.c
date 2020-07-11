@@ -11,7 +11,7 @@ api_process (dwg_object *obj)
   BITCODE_RC dataflags, flags, is_locked_in_block, keep_duplicate_records,
       mtext_type;
   BITCODE_B lock_position_flag, is_really_locked;
-  char *tag, *default_value, *prompt;
+  BITCODE_T tag, default_value, prompt;
   dwg_point_3d extrusion, pt3d;
   dwg_point_2d ins_pt, alignment_pt, pt2d;
   BITCODE_H style;

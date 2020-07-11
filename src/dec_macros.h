@@ -173,6 +173,29 @@
       free (_name);                                                           \
   }
 
+/* Dwg_String of any encoding. Logged as TV or TU */
+#define LOG_TRACE_T_NAME(nam, value, dxfgroup)                                \
+  if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)                                     \
+    {                                                                         \
+      const BITCODE_T _ts = (value);                                          \
+      const char *_tstr = _ts ? _ts->str : "";                                \
+      if (T_IS_TU (_ts))                                                      \
+        LOG_TRACE_TU_NAME (nam, (BITCODE_TU)_tstr, dxfgroup)                  \
+      else                                                                    \
+        LOG_TRACE_TV_NAME (nam, _tstr, dxfgroup)                              \
+    }
+
+#define LOG_TRACE_T_NAME_I(nam, idx, value, type, dxfgroup)                   \
+  if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)                                     \
+    {                                                                         \
+      const BITCODE_T _ts = (value);                                          \
+      const char *_tstr = _ts ? _ts->str : "";                                \
+      if (T_IS_TU (_ts))                                                      \
+        LOG_TRACE_TU_NAME_I (nam, idx, (BITCODE_TU)_tstr, type, dxfgroup)     \
+      else                                                                    \
+        LOG_TRACE_TV_NAME_I (nam[idx], idx, _tstr, dxfgroup)                  \
+    }
+
 #define FIELD_G_TRACE(nam, type, dxfgroup)                                    \
   if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)                                     \
     {                                                                         \
@@ -505,9 +528,13 @@
     char _nb[96]; \
     /* if (_obj->nam) free (_obj->nam); // preR13 add_Document defaults */    \
     SINCE (R_13b1) { _obj->nam = NULL; VECTOR_CHKCOUNT (nam, TF, len, dat) }  \
-    _obj->nam = (BITCODE_TV)bit_read_TF (dat, (size_t)len);                   \
-    LOG_TRACE_NM (#nam, ": \"%s\" [TFv %" PRIuSIZE " " #dxf "]", _obj->nam,       \
-               (size_t)len);                                                  \
+    {                                                                         \
+      BITCODE_TF _tf = bit_read_TF (dat, (size_t)len);                        \
+      _obj->nam = bit_TF_to_T (_tf, (size_t)len, dat->codepage);              \
+      free (_tf);                                                             \
+    }                                                                         \
+    LOG_TRACE_NM (#nam, ": \"%s\" [TFv %" PRIuSIZE " " #dxf "]",              \
+                  T_STR (_obj->nam), (size_t)len);                            \
     if (!_obj->nam)                                                           \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
     LOG_RPOS                                                                  \
@@ -533,57 +560,37 @@
     LOG_TRACE_TF ((BITCODE_RC*)_obj->nam, (int)len);                          \
   }
 #define FIELD_T16(nam, dxf)                                                   \
-    if (dat->from_version < R_2007)                                           \
-      {                                                                       \
-        _obj->nam = (BITCODE_T16)bit_read_T16 (dat);                          \
-        LOG_TRACE (#nam ": %s [T16 " #dxf "]", _obj->nam);                    \
-        LOG_RPOS                                                              \
-      }                                                                       \
-    else                                                                      \
-      {                                                                       \
-        _obj->nam = (BITCODE_T16)bit_read_TU16 (dat);                         \
-        LOG_TRACE_TU (#nam, FIELD_VALUE (nam), dxf);                          \
-      }
+  {                                                                           \
+    _obj->nam = bit_read_T16 (dat);                                           \
+    LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                                   \
+  }
 #define FIELD_T32(nam, dxf)                                                   \
   {                                                                           \
     if (dat->from_version < R_2007)                                           \
-      {                                                                       \
-        FIELDG (nam, T32, dxf);                                               \
-      }                                                                       \
+      _obj->nam = bit_read_T32 (dat);                                         \
     else                                                                      \
-      {                                                                       \
-        _obj->nam = bit_read_TU32 (dat);                                      \
-        LOG_TRACE_TU (#nam, FIELD_VALUE (nam), dxf);                          \
-      }                                                                       \
+      _obj->nam = bit_read_TU32 (dat);                                        \
+    LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                                   \
   }
 #define FIELD_TU16(nam, dxf)                                                  \
   {                                                                           \
-    _obj->nam = bit_read_TU16 (dat);                                          \
-    LOG_TRACE_TU (#nam, FIELD_VALUE (nam), dxf);                              \
+    _obj->nam = bit_read_T_TU16 (dat);                                        \
+    LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                                   \
   }
 #define FIELD_TU32(nam, dxf)                                                  \
   {                                                                           \
-    char _nb[96]; \
     _obj->nam = bit_read_TU32 (dat);                                          \
-    if (dat->from_version < R_2007)                                           \
-      {                                                                       \
-        LOG_TRACE_NM (#nam, ": \"%s\" [TU32 %d]", _obj->nam, dxf)                 \
-        LOG_RPOS                                                              \
-      }                                                                       \
-    else                                                                      \
-      {                                                                       \
-        LOG_TRACE_TU (#nam, FIELD_VALUE (nam), dxf)                           \
-      }                                                                       \
+    LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                                   \
   }
 #define FIELD_TV(nam, dxf)                                                    \
   {                                                                           \
     _obj->nam = bit_read_TV (dat);                                            \
-    LOG_TRACE_TV_NAME (nam, _obj->nam, dxf);                                  \
+    LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                                   \
   }
 #define FIELD_TU(nam, dxf)                                                    \
   {                                                                           \
-    _obj->nam = (BITCODE_TU)bit_read_TU (str_dat);                            \
-    LOG_TRACE_TU_NAME (nam, (BITCODE_TU)FIELD_VALUE (nam), dxf);              \
+    _obj->nam = bit_read_T_TU (str_dat);                                      \
+    LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                                   \
   }
 // clang-format on
 #define FIELD_T(nam, dxf)                                                     \
@@ -591,14 +598,14 @@
     if (dat->from_version < R_2007)                                           \
       {                                                                       \
         _obj->nam = bit_read_TV (dat);                                        \
-        LOG_TRACE_TV_NAME (nam, _obj->nam, dxf);                              \
+        LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                               \
       }                                                                       \
     else                                                                      \
       {                                                                       \
         if (!obj || obj->has_strings) /* header_vars */                       \
           {                                                                   \
-            _obj->nam = (BITCODE_T)bit_read_TU (str_dat);                     \
-            LOG_TRACE_TU_NAME (nam, (BITCODE_TU)FIELD_VALUE (nam), dxf);      \
+            _obj->nam = bit_read_T_TU (str_dat);                              \
+            LOG_TRACE_T_NAME (nam, _obj->nam, dxf);                           \
           }                                                                   \
         else                                                                  \
           {                                                                   \
@@ -821,14 +828,13 @@
                    (unsigned)_obj->color.flag);                               \
         if (_obj->color.flag & 1)                                             \
           {                                                                   \
-            LOG_TRACE_NM (#color, ".name: %s [CMC.%s]\n", _obj->color.name,       \
-                       dat->from_version >= R_2007 ? "T" : "TV");             \
+            LOG_TRACE_T_AS (TRACE_NM (#color ".name"), _obj->color.name,      \
+                            CMC.T, 0);                                        \
           }                                                                   \
         if (_obj->color.flag & 2)                                             \
           {                                                                   \
-            LOG_TRACE_NM (#color, ".book_name: %s [CMC.%s]\n",                    \
-                       _obj->color.book_name,                                 \
-                       dat->from_version >= R_2007 ? "T" : "TV");             \
+            LOG_TRACE_T_AS (TRACE_NM (#color ".book_name"),                   \
+                            _obj->color.book_name, CMC.T, 0);                 \
           }                                                                   \
       }                                                                       \
   }
@@ -849,15 +855,13 @@
                    (unsigned)_obj->o.color.flag);                             \
         if (_obj->o.color.flag & 1)                                           \
           {                                                                   \
-            LOG_TRACE_NM (#o "." #color, ".name: %s [CMC.%s]\n",                  \
-                       _obj->o.color.name,                                    \
-                       dat->from_version >= R_2007 ? "T" : "TV");             \
+            LOG_TRACE_T_AS (TRACE_NM (#o "." #color ".name"),                 \
+                            _obj->o.color.name, CMC.T, 0);                    \
           }                                                                   \
         if (_obj->o.color.flag & 2)                                           \
           {                                                                   \
-            LOG_TRACE_NM (#o "." #color, ".book_name: %s [CMC.%s]\n",             \
-                       _obj->o.color.book_name,                               \
-                       dat->from_version >= R_2007 ? "T" : "TV");             \
+            LOG_TRACE_T_AS (TRACE_NM (#o "." #color ".book_name"),            \
+                            _obj->o.color.book_name, CMC.T, 0);               \
           }                                                                   \
       }                                                                       \
   }
@@ -1215,7 +1219,7 @@
     {                                                                         \
       _VECTOR_CHKCOUNT (name, _obj->size,                                     \
                         dat->from_version >= R_2007 ? 18 : 2, dat);           \
-      _obj->name = (char **)calloc (_obj->size, sizeof (char *));             \
+      _obj->name = (BITCODE_T *)calloc (_obj->size, sizeof (BITCODE_T));      \
       if (!_obj->name)                                                        \
         return DWG_ERR_OUTOFMEM;                                              \
       for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
@@ -1223,16 +1227,15 @@
           PRE (R_2007)                                                       \
           {                                                                   \
             _obj->name[vcount] = bit_read_TV (dat);                           \
-            LOG_TRACE_TV_NAME_I (name[vcount], vcount, _obj->name[vcount],    \
-                                 dxf);                                        \
+            LOG_TRACE_T_NAME_I (name, vcount, _obj->name[vcount], TV, dxf);   \
             LOG_POS                                                           \
             if (!_obj->name[vcount])                                          \
               return DWG_ERR_VALUEOUTOFBOUNDS;                                \
           }                                                                   \
           LATER_VERSIONS                                                      \
           {                                                                   \
-            _obj->name[vcount] = (char *)bit_read_##type (dat);               \
-            LOG_TRACE_TU_NAME_I (name, vcount, _obj->name[vcount], type, dxf);\
+            _obj->name[vcount] = bit_read_##type (dat);                       \
+            LOG_TRACE_T_NAME_I (name, vcount, _obj->name[vcount], type, dxf); \
             if (!_obj->name[vcount])                                          \
               return DWG_ERR_VALUEOUTOFBOUNDS;                                \
           }                                                                   \
@@ -1247,7 +1250,7 @@
     {                                                                         \
       _VECTOR_CHKCOUNT (name, _obj->size,                                     \
                         dat->from_version >= R_2007 ? 18 : 2, dat);           \
-      _obj->name = (char **)calloc (_obj->size, sizeof (char *));             \
+      _obj->name = (BITCODE_T *)calloc (_obj->size, sizeof (BITCODE_T));      \
       if (!_obj->name)                                                        \
         return DWG_ERR_OUTOFMEM;                                              \
       for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
@@ -1255,8 +1258,7 @@
           PRE (R_2007)                                                       \
           {                                                                   \
             _obj->name[vcount] = bit_read_TV (dat);                           \
-            LOG_TRACE_TV_NAME_I (name[vcount], vcount, _obj->name[vcount],    \
-                                 dxf);                                        \
+            LOG_TRACE_T_NAME_I (name, vcount, _obj->name[vcount], TV, dxf);   \
             LOG_POS                                                           \
           }                                                                   \
           LATER_VERSIONS                                                      \
@@ -1266,8 +1268,8 @@
                 LOG_TRACE_TU_NAME_I (name, vcount, NULL, type, dxf);          \
                 continue;                                                     \
               }                                                               \
-            _obj->name[vcount] = (char *)bit_read_##type (str_dat);           \
-            LOG_TRACE_TU_NAME_I (name, vcount, _obj->name[vcount], type, dxf);\
+            _obj->name[vcount] = bit_read_##type (str_dat);                   \
+            LOG_TRACE_T_NAME_I (name, vcount, _obj->name[vcount], type, dxf); \
           }                                                                   \
           if (!_obj->name[vcount])                                            \
             return DWG_ERR_VALUEOUTOFBOUNDS;                                  \

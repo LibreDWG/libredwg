@@ -20,7 +20,7 @@
 
   SECTION (HEADER);
 
-  HEADER_VALUE_TV (ACADVER, 1, dwg_version_codes (dwg->header.version));
+  HEADER_VALUE_TEXT (ACADVER, 1, dwg_version_codes (dwg->header.version));
 
   if (minimal) {
     HEADER_VALUE (HANDSEED, RL, 5, _obj->HANDSEED->handleref.value);
@@ -35,7 +35,7 @@
     HEADER_VALUE (ACADMAINTVER, RL, 90, dwg->header.maint_version);
   }
   SINCE (R_13b1) {
-    HEADER_VALUE_TV (DWGCODEPAGE, 3, codepage);
+    HEADER_VALUE_TEXT (DWGCODEPAGE, 3, codepage);
   }
   SINCE (R_2004) {
     // usually only since 2010
@@ -48,7 +48,7 @@
     HEADER_VALUE_T0 (REVISIONNUMBER, 1, dwg->summaryinfo.REVISIONNUMBER);
     for (rcount2 = 0; rcount2 < dwg->summaryinfo.num_props; rcount2++)
       {
-        if (!bit_empty_T (dat, (BITCODE_T)dwg->summaryinfo.props[rcount2].tag))
+        if (!bit_empty_T (dwg->summaryinfo.props[rcount2].tag))
           {
             HEADER_VALUE_T (CUSTOMPROPERTYTAG, 1,
                             dwg->summaryinfo.props[rcount2].tag);
@@ -398,7 +398,7 @@
 
   HEADER_RS (TREEDEPTH, 70);
   VERSIONS (R_11b1, R_12) {
-    HEADER_VALUE_TV (DWGCODEPAGE, 3, codepage);
+    HEADER_VALUE_TEXT (DWGCODEPAGE, 3, codepage);
   }
   VERSIONS (R_10, R_2000) {
     HEADER_RS0 (PICKSTYLE, 70);

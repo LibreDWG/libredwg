@@ -29,6 +29,17 @@ BITCODE_T dwg_add_u8_input (Dwg_Data *restrict dwg,
                             const char *restrict u8str) __nonnull_all;
 #endif
 
+/* The texts of a DXF are stored unconverted: UTF-8 with r2007+, else in the
+   $DWGCODEPAGE of the DXF, or UTF-8 while that is still unknown.
+   They are converted to the target encoding when being written. */
+#define DXF_IS_UTF8(dwg)                                                      \
+  ((dwg)->header.from_version >= R_2007 || !(dwg)->header.codepage            \
+   || (dwg)->header.codepage == CP_UTF16)
+#define DXF_CODEPAGE(dwg)                                                     \
+  (DXF_IS_UTF8 (dwg) ? CP_UTF8 : (dwg)->header.codepage)
+/* A new string field from a DXF text, or NULL */
+#define dxf_add_T(dwg, str) bit_TV_to_T (str, DXF_CODEPAGE (dwg))
+
 EXPORT int dwg_read_dxf (Bit_Chain *restrict dat,
                          Dwg_Data *restrict dwg) __nonnull_all;
 EXPORT int dwg_read_dxfb (Bit_Chain *restrict dat,
@@ -264,11 +275,6 @@ BITCODE_RC dxf_find_lweight (const int16_t lw);
     {                                                                         \
       field = (char *)malloc (strlen (string) + 1);                           \
       strcpy (field, string);                                                 \
-    }
-#define STRADD_T(field, string)                                               \
-  if (string)                                                                 \
-    {                                                                         \
-      field = dwg_add_u8_input (dwg, string);                                 \
     }
 
 #ifndef __cplusplus

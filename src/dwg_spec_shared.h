@@ -79,7 +79,9 @@
       DXF                                                                     \
       { /* converted to utf8 */                                               \
         char *blockname = dwg_dim_blockname (dwg, obj);                       \
-        VALUE_TV0 (blockname, 2);                                             \
+        BITCODE_T _blockname = bit_utf8_to_T (blockname);                     \
+        VALUE_TV0 (_blockname, 2);                                            \
+        free (_blockname);                                                    \
         if (blockname)                                                        \
           free (blockname);                                                   \
         FIELD_3BD (def_pt, 10);                                               \
@@ -126,7 +128,7 @@
             {                                                                \
               FIELD_T (user_text, 1);                                        \
             }                                                                \
-          else if (_obj->user_text && strlen (_obj->user_text))              \
+          else if (!bit_empty_T (_obj->user_text))                           \
             {                                                                \
               FIELD_TV (user_text, 1);                                       \
             }                                                                \
@@ -283,7 +285,14 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
                          > (int64_t)FIELD_VALUE (block_size[i]) * 8)
                 {
                   BITCODE_BL len = FIELD_VALUE (block_size[i]);
-                  FIELD_TFv (encr_sat_data[i], len, 1);
+                  // a raw buffer, not a string
+                  FIELD_VALUE (encr_sat_data[i])
+                      = (char *)bit_read_TF (dat, (size_t)len);
+                  LOG_TRACE ("encr_sat_data[%u]: \"%s\" [TFv %u 1]", i,
+                             FIELD_VALUE (encr_sat_data[i]), (unsigned)len);
+                  if (!FIELD_VALUE (encr_sat_data[i]))
+                    return DWG_ERR_VALUEOUTOFBOUNDS;
+                  LOG_RPOS
                   if (!FIELD_VALUE (encr_sat_data)
                       || !FIELD_VALUE (encr_sat_data[i]))
                     FIELD_VALUE (block_size[i]) = 0;

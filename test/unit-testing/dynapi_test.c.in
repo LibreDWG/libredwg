@@ -35,6 +35,7 @@
 #include "dwg.h"
 #include "tests_common.h"
 #include "dwg_api.h"
+#include "bits.h"
 
 /* for all objects/entities/header_vars:
    compare direct api vs dynapi values
@@ -49,22 +50,22 @@ test_header (Dwg_Data *dwg)
   BITCODE_BD bd;
   BITCODE_TV tv;
 
-#line 53 "dynapi_test.c"
+#line 54 "dynapi_test.c"
   /* @@for test_HEADER@@ */
-#line 54 "dynapi_test.c.in"
+#line 55 "dynapi_test.c.in"
   return error;
 }
 #line 6106 "dynapi_test.c"
 /* @@for test_OBJECT@@ */
 
-#line 60 "dynapi_test.c.in"
+#line 61 "dynapi_test.c.in"
 static int
 test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
 {
   int error = 0;
 #line 63793 "dynapi_test.c"
   /* @@for if_test_OBJECT@@ */
-#line 67 "dynapi_test.c.in"
+#line 68 "dynapi_test.c.in"
   return error + failed;
 }
 
@@ -76,7 +77,7 @@ test_sizes (void)
   int size1, size2;
 #line 65065 "dynapi_test.c"
   /* @@for test_SIZES@@ */
-#line 79 "dynapi_test.c.in"
+#line 80 "dynapi_test.c.in"
   return error;
 }
 
