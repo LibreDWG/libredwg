@@ -218,12 +218,11 @@ DWG_ENTITY (ATTRIB)
 #ifdef IS_ENCODER
   // R2018+ multi-line ATTRIB stores its text in mtext.text. When
   // downconverting to an older version, substitute it into text_value.
-  if (dat->version < R_2018
-      && (!FIELD_VALUE (text_value) || !*FIELD_VALUE (text_value))
-      && FIELD_VALUE (mtext).text && *FIELD_VALUE (mtext).text)
+  if (dat->version < R_2018 && bit_empty_T (FIELD_VALUE (text_value))
+      && !bit_empty_T (FIELD_VALUE (mtext).text))
     {
       free (FIELD_VALUE (text_value));
-      FIELD_VALUE (text_value) = dwg_strip_mtext (FIELD_VALUE (mtext).text);
+      FIELD_VALUE (text_value) = strip_mtext_T (FIELD_VALUE (mtext).text);
     }
 #endif
   PRE (R_13b1)
@@ -232,16 +231,12 @@ DWG_ENTITY (ATTRIB)
       FIELD_RD (height, 40);
       FIELD_TV (text_value, 1);
 #ifdef IS_ENCODER
-      if (FIELD_VALUE (tag) && !dwg_is_valid_tag (FIELD_VALUE (tag))) {
-        LOG_WARN ("Fixup invalid tag %s", FIELD_VALUE (tag));
-        FIELD_VALUE (tag) = fixup_invalid_tag (dat, FIELD_VALUE (tag));
-        LOG_WARN ("to %s", FIELD_VALUE (tag));
-      }
+      FIELD_VALUE (tag) = fixup_invalid_tag (FIELD_VALUE (tag));
 #endif
       FIELD_TV (tag, 2);
       DECODER {
-        if (FIELD_VALUE (tag) && !dwg_is_valid_tag (FIELD_VALUE (tag)))
-          LOG_WARN ("Invalid tag %s", FIELD_VALUE (tag));
+        if (FIELD_VALUE (tag) && !dwg_is_valid_tag (FIELD_VALUE (tag)->str))
+          LOG_WARN ("Invalid tag %s", FIELD_VALUE (tag)->str);
       }
       FIELD_RC (flags, 70); // 1 invisible, 2 constant, 4 verify, 8 preset
       LOG_FLAG_ATTRIB
@@ -446,13 +441,11 @@ DWG_ENTITY (ATTDEF)
 #ifdef IS_ENCODER
   // R2018+ multi-line ATTDEF stores its text in mtext.text. When
   // downconverting to an older version, substitute it into default_value.
-  if (dat->version < R_2018
-      && (!FIELD_VALUE (default_value) || !*FIELD_VALUE (default_value))
-      && FIELD_VALUE (mtext).text && *FIELD_VALUE (mtext).text)
+  if (dat->version < R_2018 && bit_empty_T (FIELD_VALUE (default_value))
+      && !bit_empty_T (FIELD_VALUE (mtext).text))
     {
       free (FIELD_VALUE (default_value));
-      FIELD_VALUE (default_value)
-          = dwg_strip_mtext (FIELD_VALUE (mtext).text);
+      FIELD_VALUE (default_value) = strip_mtext_T (FIELD_VALUE (mtext).text);
     }
 #endif
   PRE (R_13b1)
@@ -462,16 +455,12 @@ DWG_ENTITY (ATTDEF)
       FIELD_TV (default_value, 1);
       FIELD_TV (prompt, 3);
 #ifdef IS_ENCODER
-      if (FIELD_VALUE (tag) && !dwg_is_valid_tag (FIELD_VALUE (tag))) {
-        LOG_WARN ("Fixup invalid tag %s", FIELD_VALUE (tag));
-        FIELD_VALUE (tag) = fixup_invalid_tag (dat, FIELD_VALUE (tag));
-        LOG_WARN ("to %s", FIELD_VALUE (tag));
-      }
+      FIELD_VALUE (tag) = fixup_invalid_tag (FIELD_VALUE (tag));
 #endif
       FIELD_TV (tag, 2);
       DECODER {
-        if (FIELD_VALUE (tag) && !dwg_is_valid_tag (FIELD_VALUE (tag)))
-          LOG_WARN ("Invalid tag %s", FIELD_VALUE (tag));
+        if (FIELD_VALUE (tag) && !dwg_is_valid_tag (FIELD_VALUE (tag)->str))
+          LOG_WARN ("Invalid tag %s", FIELD_VALUE (tag)->str);
       }
       FIELD_RC (flags, 70); // 1 invisible, 2 constant, 4 verify, 8 preset
       LOG_FLAG_ATTDEF
@@ -736,7 +725,7 @@ DWG_ENTITY (BLOCK)
       hdr = dwg_paper_space_object (dwg);
       _hdr = hdr ? hdr->tio.object->tio.BLOCK_HEADER : NULL;
     }
-    if (_hdr && bit_empty_T (dat, _obj->name)) {
+    if (_hdr && bit_empty_T (_obj->name)) {
       VALUE_T (_hdr->name, 2);
     } else {
       BLOCK_NAME (name, 2);
@@ -764,7 +753,7 @@ DWG_ENTITY (BLOCK)
       hdr = dwg_paper_space_object (dwg);
       _hdr = hdr ? hdr->tio.object->tio.BLOCK_HEADER : NULL;
     }
-    if (_hdr && (bit_empty_T (dat, _obj->name) || bit_eq_T (dat, _obj->name, "*"))) {
+    if (_hdr && (bit_empty_T (_obj->name) || bit_eq_T (_obj->name, "*"))) {
       VALUE_T (_hdr->name, 2);   // from BLOCK_HEADER
     }
     else {
@@ -784,7 +773,7 @@ DWG_ENTITY (BLOCK)
         VALUE_3BD (_hdr->base_pt, 10);
       }
     SINCE (R_13) {
-      if (_hdr && (bit_empty_T (dat, _obj->name) || bit_eq_T (dat, _obj->name, "*"))) {
+      if (_hdr && (bit_empty_T (_obj->name) || bit_eq_T (_obj->name, "*"))) {
         VALUE_T (_hdr->name, 3);   // from BLOCK_HEADER
       } else {
         BLOCK_NAME (name, 3); // for entget() from BLOCK_HEADER
@@ -1555,7 +1544,9 @@ DWG_ENTITY_END
       {                                                                       \
         /* converted to utf8 */                                               \
         char *blockname = dwg_dim_blockname (dwg, obj);                       \
-        VALUE_TV0 (blockname, 2);                                             \
+        BITCODE_T _blockname = bit_utf8_to_T (blockname);                     \
+        VALUE_TV0 (_blockname, 2);                                            \
+        free (_blockname);                                                    \
         if (blockname)                                                        \
           free (blockname);                                                   \
         FIELD_3BD (def_pt, 10);                                               \
@@ -2755,37 +2746,12 @@ DWG_OBJECT (DICTIONARY)
       {
         int dxf = FIELD_VALUE (is_hardowner) & 1 ? 360 : 350;
         // ACAD_SORTENTS, ACAD_FILTER and SPATIAL are always hard 360
-        if (dxf == 350 && dat->from_version >= R_2007)
+        if (dxf == 350)
           {
-            char *text = FIELD_VALUE (texts[rcount1]);
-#ifdef HAVE_NATIVE_WCHAR2
-            const wchar_t *wstr1 = L"ACAD_SORTENTS";
-            const wchar_t *wstr2 = L"ACAD_FILTER";
-            const wchar_t *wstr3 = L"SPATIAL";
-#else
-            const uint8_t wstr1[]
-                = { 'A', 0, 'C', 0, 'A', 0, 'D', 0, '_', 0, 'S', 0,
-                    'O', 0, 'R', 0, 'T', 0, 'E', 0, 'N', 0, 'T', 0,  'S',
-                     0,  0,  0 };
-            const uint8_t wstr2[]
-                = { 'A', 0, 'C', 0, 'A', 0, 'D', 0, '_', 0, 'F', 0,
-                    'I', 0, 'L', 0, 'T', 0, 'E', 0, 'R', 0,  0,  0 };
-            const uint8_t wstr3[] = { 'S', 0, 'P', 0, 'A', 0, 'T', 0,
-                                      'I', 0, 'A', 0, 'L', 0,  0,  0 };
-#endif
-            if (text && (bit_eq_TU (text, (BITCODE_TU)wstr1) ||
-                         bit_eq_TU (text, (BITCODE_TU)wstr2) ||
-                         bit_eq_TU (text, (BITCODE_TU)wstr3)))
-              dxf = 360;
-          }
-        else if (dxf == 350)
-          {
-            char *text = FIELD_VALUE (texts[rcount1]);
-            if (!text)
-              ;
-            else if (strEQc (text, "ACAD_SORTENTS") ||
-                     strEQc (text, "ACAD_FILTER") ||
-                     strEQc (text, "SPATIAL"))
+            BITCODE_T text = FIELD_VALUE (texts[rcount1]);
+            if (bit_eq_T (text, "ACAD_SORTENTS") ||
+                bit_eq_T (text, "ACAD_FILTER") ||
+                bit_eq_T (text, "SPATIAL"))
               dxf = 360;
           }
         FIELD_T (texts[rcount1], 3);
@@ -3522,8 +3488,8 @@ DWG_TABLE (LAYER)
   DXF {
     SINCE (R_2000b) {
       if (_obj->name &&
-          (bit_eq_T (dat, _obj->name, "Defpoints") ||
-           bit_eq_T (dat, _obj->name, "DEFPOINTS")))
+          (bit_eq_T (_obj->name, "Defpoints") ||
+           bit_eq_T (_obj->name, "DEFPOINTS")))
       {
         _obj->plotflag = 0;
         FIELD_B (plotflag, 290);
@@ -3614,21 +3580,16 @@ DWG_TABLE (STYLE)
       // only print to DXF, if not in EED already
       if (FIELD_VALUE (font_file) && !dxf_has_STYLE_eed (dat, obj->tio.object))
         {
-          if (IS_FROM_TU (dat)) {
-            s = bit_convert_TU ((BITCODE_TU)FIELD_VALUE (font_file));
-            strncpy (_buf, s, 255);
-            free (s);
-          }
-          else {
-            strncpy (_buf, FIELD_VALUE (font_file), 255);
-          }
+          s = bit_T_to_utf8 (FIELD_VALUE (font_file));
+          strncpy (_buf, s ? s : "", 255);
+          bit_free_T_utf8 (s, FIELD_VALUE (font_file));
           _buf[255] = '\0';
           if ((s = strstr (_buf, ".ttf")) ||
               (s = strstr (_buf, ".TTF")))
             {
               *s = 0;
               VALUE_TFF ("ACAD", 1001);
-              VALUE_TFF (_buf, 1000); // typeface
+              VALUE_TEXT_U8 (_buf, 1000); // typeface
               VALUE_RL (34, 1071); // ttf_flags
             }
         }
@@ -3716,18 +3677,7 @@ DWG_TABLE (LTYPE)
             SUB_FIELD_RD (dashes[rcount1],y_offset, 45);
             if (_obj->dashes[rcount1].shape_flag & 2) // 10
               {
-                // the text of a decoded r2007+ LTYPE points into the
-                // strings_area, it must end in it. GHSA-37w4-c8mv-7m8f
-                if (!IS_FROM_TU (dat)
-                    || bit_TU_terminated_in_area (
-                        _obj->strings_area, 512,
-                        (BITCODE_TU)_obj->dashes[rcount1].text))
-                  {
-                    SUB_FIELD_T (dashes[rcount1],text, 9);
-                  }
-                else
-                  LOG_ERROR ("LTYPE.dashes[%u].text not terminated",
-                             rcount1);
+                SUB_FIELD_T (dashes[rcount1],text, 9);
               }
           }
       } else {
@@ -3747,6 +3697,7 @@ DWG_TABLE (LTYPE)
           FIELD_VALUE (pattern_len) += FIELD_VALUE (dashes[rcount1].length);
         }
       }
+      FREE { SUB_FIELD_T (dashes[rcount1], text, 9); } // owned by each dash
       SET_PARENT_OBJ (dashes[rcount1]);
     END_REPEAT_BLOCK
     END_REPEAT (dashes);
@@ -3776,12 +3727,16 @@ DWG_TABLE (LTYPE)
                     LOG_ERROR ("dashes[%u] overflow @%u", rcount1, dash_i);
                     break;
                   }
-                _obj->dashes[rcount1].text = (char*)&_obj->strings_area[dash_i];
-                LOG_TRACE ("dashes[%u].text: \"%s\" [TF %" PRIuSIZE " 9] @%u\n", rcount1,
-                           _obj->dashes[rcount1].text, strlen (_obj->dashes[rcount1].text), dash_i);
-                dash_i += (unsigned)(strnlen (_obj->dashes[rcount1].text,
-                                              256 - dash_i)
-                                     + 1);
+                // a copy, not pointing into the strings_area anymore
+                _obj->dashes[rcount1].text
+                    = bit_TF_to_T (&_obj->strings_area[dash_i], 256 - dash_i,
+                                   dat->codepage);
+                if (!_obj->dashes[rcount1].text)
+                  break;
+                LOG_TRACE ("dashes[%u].text: \"%s\" [TF %u 9] @%u\n", rcount1,
+                           _obj->dashes[rcount1].text->str,
+                           (unsigned)_obj->dashes[rcount1].text->len, dash_i);
+                dash_i += (unsigned)(_obj->dashes[rcount1].text->len + 1);
               }
           }
       }
@@ -3809,11 +3764,15 @@ DWG_TABLE (LTYPE)
                       LOG_ERROR ("dashes[%u] overflow @%u", rcount1, dash_i);
                       break;
                     }
-                  _obj->dashes[rcount1].text = (char *)&_obj->strings_area[dash_i];
-                  LOG_TRACE ("dashes[%u].text: \"%s\" [TF %" PRIuSIZE " 9] @%u\n", rcount1,
-                             _obj->dashes[rcount1].text, strlen (_obj->dashes[rcount1].text), dash_i);
-                  dash_i += ((2 * bit_wcs2nlen ((BITCODE_TU)_obj->dashes[rcount1].text,
-                                                256 - (dash_i / 2))) + 2 ) & 0xFFFF;
+                  // a copy, not pointing into the strings_area anymore
+                  _obj->dashes[rcount1].text
+                      = bit_TU_to_T ((BITCODE_TU)&_obj->strings_area[dash_i]);
+                  if (!_obj->dashes[rcount1].text)
+                    break;
+                  LOG_TRACE_T_AS ("dashes.text", _obj->dashes[rcount1].text,
+                                  TF, 9);
+                  dash_i += ((2 * _obj->dashes[rcount1].text->len) + 2)
+                            & 0xFFFF;
                 }
             }
         }
@@ -4264,9 +4223,11 @@ DWG_TABLE (APPID)
   COMMON_TABLE_FLAGS (RegApp)
   SINCE (R_13b1) {
     DXF {
-      if (_obj->name && strncmp (_obj->name, "ADE_", 4) == 0) {
+      char *_appname = bit_T_to_utf8 (_obj->name);
+      if (_appname && strncmp (_appname, "ADE_", 4) == 0) {
         VALUE_RS (1, 71); // in DXF only with ADE_PROJECTION
       }
+      bit_free_T_utf8 (_appname, _obj->name);
     } else {
       // TODO dependent on maint_version?
       FIELD_RC (unknown, 71);
@@ -4807,7 +4768,7 @@ DWG_ENTITY (HATCH)
   DECODER { normalize_BE (FIELD_VALUE (extrusion)); }
 #ifdef IS_DXF
   // keep the stored name with its island suffix ("SOLID,_O"), as AutoCAD
-  if (FIELD_VALUE (name) && *FIELD_VALUE (name)) {
+  if (!bit_empty_T (FIELD_VALUE (name))) {
     FIELD_T (name, 2);
   } else if (FIELD_VALUE (is_solid_fill)) {
     VALUE_TFF ("SOLID", 2);
@@ -5095,7 +5056,7 @@ DWG_ENTITY (MPOLYGON)
   DECODER { normalize_BE (FIELD_VALUE (extrusion)); }
   DXF {
     // keep the stored name with its island suffix ("SOLID,_O"), as AutoCAD
-    if (FIELD_VALUE (name) && *FIELD_VALUE (name)) {
+    if (!bit_empty_T (FIELD_VALUE (name))) {
       FIELD_T (name, 2);
     } else {
       VALUE_TFF ((FIELD_VALUE (is_solid_fill) ? "SOLID" : ""), 2);
@@ -5466,16 +5427,19 @@ DWG_OBJECT (PLOTSETTINGS)
     ENCODER {
       if (_obj->plotview && !_obj->plotview_name)
         {
-          _obj->plotview_name = dwg_handle_name (dwg, "VIEW", _obj->plotview);
-          LOG_TRACE ("plotsettings.plotview_name => %s\n", _obj->plotview_name);
+          char *_u8 = dwg_handle_name (dwg, "VIEW", _obj->plotview);
+          _obj->plotview_name = bit_utf8_to_T (_u8);
+          LOG_TRACE ("plotsettings.plotview_name => %s\n", _u8);
+          free (_u8);
         }
     }
     FIELD_T (plotview_name, 0);
     DECODER {
-      if (!bit_empty_T (dat, _obj->plotview_name))
+      if (!bit_empty_T (_obj->plotview_name))
         {
-          _obj->plotview
-            = dwg_find_tablehandle (dwg, _obj->plotview_name, "VIEW");
+          char *_u8 = bit_T_to_utf8 (_obj->plotview_name);
+          _obj->plotview = dwg_find_tablehandle (dwg, _u8, "VIEW");
+          bit_free_T_utf8 (_u8, _obj->plotview_name);
           if (_obj->plotview)
             LOG_TRACE ("plotsettings.plotview => " FORMAT_REF "\n",
                        ARGS_REF (_obj->plotview));
@@ -5484,10 +5448,11 @@ DWG_OBJECT (PLOTSETTINGS)
   }
   LATER_VERSIONS {
     DECODER {
-      if (!_obj->plotview && !bit_empty_T (dat, _obj->plotview_name))
+      if (!_obj->plotview && !bit_empty_T (_obj->plotview_name))
         {
-          _obj->plotview
-            = dwg_find_tablehandle (dwg, _obj->plotview_name, "VIEW");
+          char *_u8 = bit_T_to_utf8 (_obj->plotview_name);
+          _obj->plotview = dwg_find_tablehandle (dwg, _u8, "VIEW");
+          bit_free_T_utf8 (_u8, _obj->plotview_name);
           if (_obj->plotview)
             LOG_TRACE ("plotsettings.plotview => " FORMAT_REF "\n",
                        ARGS_REF (_obj->plotview));
@@ -5501,8 +5466,10 @@ DWG_OBJECT (PLOTSETTINGS)
     DECODER {
       if (!_obj->plotview_name && _obj->plotview)
         {
-          _obj->plotview_name = dwg_handle_name (dwg, "VIEW", _obj->plotview);
-          LOG_TRACE ("plotsettings.plotview_name => %s\n", _obj->plotview_name);
+          char *_u8 = dwg_handle_name (dwg, "VIEW", _obj->plotview);
+          _obj->plotview_name = bit_utf8_to_T (_u8);
+          LOG_TRACE ("plotsettings.plotview_name => %s\n", _u8);
+          free (_u8);
         }
     }
   }
@@ -5559,17 +5526,21 @@ DWG_OBJECT (LAYOUT)
     ENCODER {
       if (_obj->plotsettings.plotview && !_obj->plotsettings.plotview_name)
         {
-          _obj->plotsettings.plotview_name = dwg_handle_name (dwg, "VIEW",
-                                             _obj->plotsettings.plotview);
-          LOG_TRACE ("plotsettings.plotview_name => %s\n", _obj->plotsettings.plotview_name);
+          char *_u8
+              = dwg_handle_name (dwg, "VIEW", _obj->plotsettings.plotview);
+          _obj->plotsettings.plotview_name = bit_utf8_to_T (_u8);
+          LOG_TRACE ("plotsettings.plotview_name => %s\n", _u8);
+          free (_u8);
         }
     }
     FIELD_T (plotsettings.plotview_name, 6);
     DECODER {
-      if (!bit_empty_T (dat, _obj->plotsettings.plotview_name))
+      if (!bit_empty_T (_obj->plotsettings.plotview_name))
         {
-          _obj->plotsettings.plotview = dwg_find_tablehandle (dwg,
-                                      _obj->plotsettings.plotview_name, "VIEW");
+          char *_u8 = bit_T_to_utf8 (_obj->plotsettings.plotview_name);
+          _obj->plotsettings.plotview
+              = dwg_find_tablehandle (dwg, _u8, "VIEW");
+          bit_free_T_utf8 (_u8, _obj->plotsettings.plotview_name);
           if (_obj->plotsettings.plotview)
             LOG_TRACE ("plotsettings.plotview => " FORMAT_REF "\n",
                        ARGS_REF (_obj->plotsettings.plotview));
@@ -5578,10 +5549,13 @@ DWG_OBJECT (LAYOUT)
   }
   LATER_VERSIONS {
     DECODER {
-      if (!_obj->plotsettings.plotview && !bit_empty_T (dat, _obj->plotsettings.plotview_name))
+      if (!_obj->plotsettings.plotview
+          && !bit_empty_T (_obj->plotsettings.plotview_name))
         {
-          _obj->plotsettings.plotview = dwg_find_tablehandle (dwg,
-              _obj->plotsettings.plotview_name, "VIEW");
+          char *_u8 = bit_T_to_utf8 (_obj->plotsettings.plotview_name);
+          _obj->plotsettings.plotview
+              = dwg_find_tablehandle (dwg, _u8, "VIEW");
+          bit_free_T_utf8 (_u8, _obj->plotsettings.plotview_name);
           if (_obj->plotsettings.plotview)
             LOG_TRACE ("plotsettings.plotview => " FORMAT_REF "\n",
                        ARGS_REF (_obj->plotsettings.plotview));
@@ -5591,9 +5565,11 @@ DWG_OBJECT (LAYOUT)
     DECODER {
       if (!_obj->plotsettings.plotview_name && _obj->plotsettings.plotview)
         {
-          _obj->plotsettings.plotview_name = dwg_handle_name (dwg, "VIEW",
-                                              _obj->plotsettings.plotview);
-          LOG_TRACE ("plotsettings.plotview_name => %s\n", _obj->plotsettings.plotview_name);
+          char *_u8
+              = dwg_handle_name (dwg, "VIEW", _obj->plotsettings.plotview);
+          _obj->plotsettings.plotview_name = bit_utf8_to_T (_u8);
+          LOG_TRACE ("plotsettings.plotview_name => %s\n", _u8);
+          free (_u8);
         }
     }
   }

@@ -14,7 +14,7 @@ api_process (dwg_object *obj)
 
   CHK_ENTITY_TYPE_W_OLD (body, BODY, acis_empty, B);
   CHK_ENTITY_TYPE_W_OLD (body, BODY, version, BS);
-  CHK_ENTITY_TYPE (body, BODY, acis_data, TV);
+  CHK_ENTITY_TYPE (body, BODY, acis_data, TF);
 #ifdef USE_DEPRECATED_API
   if (strcmp ((char *)dwg_ent_body_get_acis_data (body, &error),
               (char *)acis_data)

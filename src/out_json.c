@@ -45,6 +45,10 @@ static BITCODE_BL rcount1, rcount2;
 /* see also examples/unknown.c */
 static void print_wcquote (Bit_Chain *restrict dat,
                            dwg_wchar_t *restrict wstr);
+static void json_write_T (Bit_Chain *restrict dat, const BITCODE_T restrict s);
+static void json_write_T_alpha (Bit_Chain *restrict dat,
+                                const char *restrict key,
+                                const BITCODE_T restrict s);
 void json_write_TFv (Bit_Chain *restrict dat, const BITCODE_TF restrict src,
                      const size_t len);
 // write even past the \0, to keep existing slack
@@ -265,14 +269,15 @@ static char *_path_field (const char *path);
 #define SUB_FIELD_CAST(o, nam, type, cast, dxf) SUB_FIELD (o, nam, cast, dxf)
 #define FIELD_TRACE(nam, type)
 #define FIELD_G_TRACE(nam, type, dxf)
+// a raw C string in the dat->codepage. Dwg_String's via FIELD_T
 #define FIELD_TEXT(nam, str)                                                  \
   {                                                                           \
     FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam), JSON_SPC);    \
-    VALUE_TEXT ((char *)str)                                                  \
+    VALUE_TEXT (str)                                                          \
   }
 
-// Converts to UTF-8
-#define VALUE_TEXT(str)                                                       \
+// Converts a raw C string from the codepage to UTF-8
+#define VALUE_TEXT_CP(str, codepage)                                          \
   {                                                                           \
     if (str)                                                                  \
       {                                                                       \
@@ -282,40 +287,39 @@ static char *_path_field (const char *path);
             const size_t _len = 6 * len + 1;                                  \
             char _buf[256];                                                   \
             fprintf (dat->fh, "\"%s\"",                                       \
-                     json_cquote (_buf, str, _len, dat->codepage));           \
+                     json_cquote (_buf, str, _len, codepage));                \
           }                                                                   \
         else                                                                  \
           {                                                                   \
             const size_t _len = 6 * len + 1;                                  \
             char *_buf = (char *)malloc (_len);                               \
             fprintf (dat->fh, "\"%s\"",                                       \
-                     json_cquote (_buf, str, _len, dat->codepage));           \
+                     json_cquote (_buf, str, _len, codepage));                \
             free (_buf);                                                      \
           }                                                                   \
       }                                                                       \
     else                                                                      \
       {                                                                       \
-        fprintf (dat->fh, "\"%s\"", str ? str : "");                          \
+        fprintf (dat->fh, "\"\"");                                            \
       }                                                                       \
   }
+// Converts a raw C string from the dat->codepage to UTF-8
+#define VALUE_TEXT(str) VALUE_TEXT_CP (str, dat->codepage)
 
-// Converts to UTF-8.
+// Converts a raw wide string to UTF-8.
 // Note: JSON must always be UTF-8, independent of the platform locale, so we
 // always use the manual UTF-16->UTF-8 emitter, even on native 2-byte wchar_t
 // (Windows). The old "%ls" fprintf path relied on the C locale's narrow
 // conversion (wcrtomb), which silently truncated at the first non-ASCII char
 // and produced blank/garbled text for r2007+ unicode strings. GH #655.
 #define VALUE_TEXT_TU(wstr) print_wcquote (dat, (BITCODE_TU)wstr)
-#define FIELD_TEXT_TU(nam, wstr)                                              \
-  {                                                                           \
-    KEY (nam);                                                                \
-    VALUE_TEXT_TU ((BITCODE_TU)wstr);                                         \
-  }
-// may be downgraded from TV, thus shorter
+// a string limited to len bytes, as with the preR13 fixed-size text fields
 #define FIELD_TFv(nam, len, dxf)                                              \
   {                                                                           \
+    char *_u8 = bit_T_to_utf8 (_obj->nam);                                    \
     FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam), JSON_SPC);    \
-    json_write_TFv (dat, (const BITCODE_TF)_obj->nam, len);                   \
+    json_write_TFv (dat, (const BITCODE_TF)_u8, len);                         \
+    bit_free_T_utf8 (_u8, _obj->nam);                                         \
   }
 #define FIELD_TF(nam, len, dxf)                                               \
   {                                                                           \
@@ -516,49 +520,19 @@ static char *_path_field (const char *path);
 // #define FIELD_TF(nam, len, dxf) FIELD_TEXT (nam, _obj->nam)
 // #define FIELD_TFF(nam, len, dxf) FIELD_TEXT (nam, (const char*)_obj->nam)
 #define FIELD_TFFx(nam, len, dxf) FIELD_BINARY (nam, len, dxf)
-#define FIELD_TV(nam, dxf) FIELD_TEXT (nam, _obj->nam)
-#define FIELD_TU(nam, dxf) FIELD_TEXT_TU (nam, (BITCODE_TU)_obj->nam)
+#define FIELD_TV(nam, dxf) FIELD_T (nam, dxf)
+#define FIELD_TU(nam, dxf) FIELD_T (nam, dxf)
 #define FIELD_T16(nam, dxf) FIELD_T (nam, dxf)
-#define FIELD_TU16(nam, dxf) FIELD_TU (nam, dxf)
+#define FIELD_TU16(nam, dxf) FIELD_T (nam, dxf)
 #define FIELD_T32(nam, dxf) FIELD_T (nam, dxf)
+// A Dwg_String of any encoding
 #define FIELD_T(nam, dxf)                                                     \
   {                                                                           \
-    if (IS_FROM_TU (dat))                                                     \
-      {                                                                       \
-        FIELD_TU (nam, dxf);                                                  \
-      }                                                                       \
-    else                                                                      \
-      {                                                                       \
-        FIELD_TV (nam, dxf);                                                  \
-      }                                                                       \
+    KEY (nam);                                                                \
+    VALUE_T (_obj->nam);                                                      \
   }
-#define _FIELD_T(nam, str)                                                    \
-  {                                                                           \
-    if (IS_FROM_TU (dat))                                                     \
-      {                                                                       \
-        FIELD_TEXT_TU (nam, str);                                             \
-      }                                                                       \
-    else                                                                      \
-      {                                                                       \
-        FIELD_TEXT (nam, str);                                                \
-      }                                                                       \
-  }
-#define VALUE_T(str)                                                          \
-  {                                                                           \
-    if (IS_FROM_TU (dat))                                                     \
-      {                                                                       \
-        VALUE_TEXT_TU (str);                                                  \
-      }                                                                       \
-    else                                                                      \
-      {                                                                       \
-        VALUE_TEXT (str)                                                      \
-      }                                                                       \
-  }
-#define _FIELD_TV_ALPHA(nam, str)                                             \
-  if ((str) && isalpha (*(str)))                                              \
-    {                                                                         \
-      FIELD_TEXT (nam, str)                                                   \
-    }
+#define VALUE_T(str) json_write_T (dat, str)
+#define _FIELD_TV_ALPHA(nam, str) json_write_T_alpha (dat, #nam, str);
 #define FIELD_BT(nam, dxf) FIELD (nam, BT, dxf);
 #define FIELD_4BITS(nam, dxf) FIELD (nam, 4BITS, dxf)
 #define FIELD_BE(nam, dxf) FIELD_3RD (nam, dxf)
@@ -718,19 +692,9 @@ field_cmc (Bit_Chain *dat, const char *restrict key,
   if (_obj->nam)                                                              \
     {                                                                         \
       BITCODE_BL _size = (BITCODE_BL)_obj->size;                              \
-      if (IS_FROM_TU (dat))                                                   \
+      for (vcount = 0; vcount < _size; vcount++)                              \
         {                                                                     \
-          for (vcount = 0; vcount < _size; vcount++)                          \
-            {                                                                 \
-              FIRSTPREFIX VALUE_TEXT_TU (_obj->nam[vcount]);                  \
-            }                                                                 \
-        }                                                                     \
-      else                                                                    \
-        {                                                                     \
-          for (vcount = 0; vcount < _size; vcount++)                          \
-            {                                                                 \
-              FIRSTPREFIX VALUE_TEXT (_obj->nam[vcount])                      \
-            }                                                                 \
+          FIRSTPREFIX VALUE_T (_obj->nam[vcount]);                            \
         }                                                                     \
     }                                                                         \
   else                                                                        \
@@ -1413,23 +1377,61 @@ print_wcquote (Bit_Chain *restrict dat, dwg_wchar_t *restrict wstr)
   fprintf (dat->fh, "\"");
 }
 
+/* A Dwg_String of any encoding, quoted as UTF-8 */
+static void
+json_write_T (Bit_Chain *restrict dat, const BITCODE_T restrict s)
+{
+  if (T_IS_TU (s))
+    print_wcquote (dat, T_TU (s));
+  else
+    {
+      char *u8 = bit_T_to_utf8 (s);
+      // not convertible: as is, as before
+      const char *str = u8 ? u8 : T_STR (s);
+      VALUE_TEXT_CP (str, CP_UTF8);
+      bit_free_T_utf8 (u8, s);
+    }
+}
+
+/* The color name and book_name, only if starting with a letter */
+static void
+json_write_T_alpha (Bit_Chain *restrict dat, const char *restrict key,
+                    const BITCODE_T restrict s)
+{
+  unsigned c;
+  if (bit_empty_T (s))
+    return;
+  c = T_IS_TU (s) ? T_TU (s)[0] : (unsigned char)s->str[0];
+  if (c < 0x80 && isalpha (c))
+    {
+      KEYs (key);
+      json_write_T (dat, s);
+    }
+}
+
 #ifndef DWG_PLUGIN_SPEC
 
-/* Don't write past the strlen.
-   TODO: convert to utf8.
-*/
+/* Don't write past the strlen, nor more than len bytes of the UTF-8 src.
+ */
 void
 json_write_TFv (Bit_Chain *restrict dat, const BITCODE_TF restrict src,
                 const size_t len)
 {
-  const size_t slen = src ? strlen ((char *)src) : 0;
+  size_t slen = src ? strlen ((char *)src) : 0;
   fputc ('"', dat->fh);
   if (!slen)
     {
       fputc ('"', dat->fh);
       return;
     }
-  for (size_t i = 0; i < MIN (slen, len); i++)
+  if (slen > len)
+    {
+      // don't split a multi-byte char
+      slen = len;
+      while (slen && (src[slen] & 0xC0) == 0x80)
+        slen--;
+    }
+  for (size_t i = 0; i < slen; i++)
     {
       const unsigned char c = src[i];
       if (c == '\r' || c == '\n' || c == '"' || c == '\\')
@@ -2036,7 +2038,7 @@ json_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       Dwg_Class *_obj = &dwg->dwg_class[i];
       FIRSTPREFIX HASH;
       FIELD_BS (number, 0);
-      FIELD_TV (dxfname, 1);
+      FIELD_TEXT (dxfname, _obj->dxfname);
       FIELD_T (cppname, 2);
       FIELD_T (appname, 3);
       FIELD_BS (proxyflag, 90);
@@ -2104,7 +2106,7 @@ json_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                 }
               PRE (R_13b1)
               {
-                if (strEQc (_obj->name, "*MODEL_SPACE"))
+                if (bit_eq_T (_obj->name, "*MODEL_SPACE"))
                   {
                     LOG_TRACE ("Skip *MODEL_SPACE\n");
                     continue;
@@ -2651,7 +2653,7 @@ dwg_write_json_dat (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     dat->version = dat->from_version;
   if (!dat->codepage)
     dat->codepage = dwg->header.codepage;
-  // DXF/JSON input keeps T strings as TV, as in dwg_write_dxf
+  // the specs need to know about DXF/JSON input
   dat->opts |= dwg->opts & DWG_OPTS_IN;
   if (!dat->fh)
     goto fail;

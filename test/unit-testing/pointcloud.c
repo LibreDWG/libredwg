@@ -46,7 +46,9 @@ api_process (dwg_object *obj)
   else
     for (i = 0; i < num_source_files; i++)
       {
-        ok ("POINTCLOUD.source_files[%u]: %s", i, source_files[i]);
+        char *u8 = bit_T_to_utf8 (source_files[i]);
+        ok ("POINTCLOUD.source_files[%u]: %s", i, u8);
+        bit_free_T_utf8 (u8, source_files[i]);
       }
   // if !num_source_files
   CHK_ENTITY_3RD (_obj, POINTCLOUD, extents_min);

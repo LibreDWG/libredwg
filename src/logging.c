@@ -75,7 +75,7 @@ log_text32 (const unsigned int minlevel, const BITCODE_TU wstr)
 {
   if (loglevel >= minlevel && wstr)
     {
-      char *_u8 = bit_convert_TU (wstr);
+      char *_u8 = bit_TU_to_utf8 (wstr);
       HANDLER (OUTPUT, "%s", _u8);
       free (_u8);
     }

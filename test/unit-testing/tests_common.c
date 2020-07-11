@@ -21,6 +21,7 @@
 #include "../../src/logging.h"
 #include "dwg_api.h"
 #include "../../src/common.h"
+#include "../../src/bits.h"
 #include "../../src/classes.h"
 static int silent;
 #include "tests_common.h"
@@ -1697,27 +1698,28 @@ api_common_entity (dwg_object *obj)
   CHK_COMMON_TYPE (ent, num_eed, BL);
 }
 
-#define _CHK_ENTITY_UTF8TEXT(ent, name, field)                                \
-  if (dwg_dynapi_entity_utf8text (ent, #name, #field, &field, &isnew, NULL))  \
+// field must be a BITCODE_T, _u8 a char* for its UTF-8 text.
+#define _CHK_ENTITY_UTF8TEXT(ent, name, field, _u8)                           \
+  if (dwg_dynapi_entity_value (ent, #name, #field, &field, NULL)              \
+      && bit_eq_T_T (field, ent->field)                                       \
+      && dwg_dynapi_entity_utf8text (ent, #name, #field, &_u8, &isnew, NULL)) \
     {                                                                         \
       if (g_counter > g_countmax)                                             \
         pass ();                                                              \
       else                                                                    \
-        ok (#name "." #field ":\t\"%s\"", field);                             \
+        ok (#name "." #field ":\t\"%s\"", _u8);                               \
     }                                                                         \
   else                                                                        \
-    {                                                                         \
-      Dwg_Version_Type _dwg_version = ent->parent->dwg->header.version;       \
-      if (_dwg_version < R_2007)                                              \
-        fail (#name "." #field ":\t\"%s\"", field);                           \
-      else                                                                    \
-        fail (#name "." #field ":\t\"%s\"...", field);                        \
-    }
+    fail (#name "." #field ":\t\"%s\"", _u8 ? _u8 : "")
 
 #define CHK_ENTITY_UTF8TEXT(ent, name, field)                                 \
-  _CHK_ENTITY_UTF8TEXT (ent, name, field);                                    \
-  if (isnew)                                                                  \
-  free (field)
+  {                                                                           \
+    char *_u8 = NULL;                                                         \
+    isnew = 0;                                                                \
+    _CHK_ENTITY_UTF8TEXT (ent, name, field, _u8);                             \
+    if (isnew)                                                                \
+      free (_u8);                                                             \
+  }
 
 #define CHK_ENTITY_TYPE(ent, name, field, typ)                                \
   if (!dwg_dynapi_entity_value (ent, #name, #field, &field, NULL))            \
@@ -1998,36 +2000,38 @@ api_common_entity (dwg_object *obj)
     CHK_ENTITY_UTF8TEXT (ent, name, field)
 #else
 #  define CHK_ENTITY_UTF8TEXT_W_OLD(ent, name, field)                         \
-    _CHK_ENTITY_UTF8TEXT (ent, name, field);                                  \
     {                                                                         \
-      Dwg_Version_Type _dwg_version = ent->parent->dwg->header.version;       \
+      char *_u8 = NULL;                                                       \
+      isnew = 0;                                                              \
+      _CHK_ENTITY_UTF8TEXT (ent, name, field, _u8);                           \
       if (ent->field)                                                         \
         {                                                                     \
           char *old = DWGAPI_ENT_NAME (ent, field) (ent, &error);             \
-          if (error || (old && strcmp (old, field)))                          \
-            fail ("old API dwg_ent_" #ent "_get_" #field ": \"%s\"", old);    \
-          if (_dwg_version >= R_2007)                                         \
-            free (old);                                                       \
+          if (error || (old && _u8 && strcmp (old, _u8)))                     \
+            fail ("old API dwg_ent_" #ent "_get_" #field ": \"%s\"",          \
+                  old ? old : "");                                            \
+          bit_free_T_utf8 (old, ent->field);                                  \
         }                                                                     \
       if (isnew)                                                              \
-        free (field);                                                         \
+        free (_u8);                                                           \
     }
 #  define CHK_ENTITY_UTF8TEXT_W_OBJ(ent, name, field)                         \
-    _CHK_ENTITY_UTF8TEXT (ent, name, field);                                  \
     {                                                                         \
-      Dwg_Version_Type _dwg_version = ent->parent->dwg->header.version;       \
+      char *_u8 = NULL;                                                       \
+      isnew = 0;                                                              \
+      _CHK_ENTITY_UTF8TEXT (ent, name, field, _u8);                           \
       if (ent->field)                                                         \
         {                                                                     \
           char *old = DWGAPI_OBJ_NAME (ent, field) (ent, &error);             \
-          if (error || (old && strcmp (old, field)))                          \
-            fail ("old API dwg_obj_" #ent "_get_" #field ": \"%s\"", old);    \
+          if (error || (old && _u8 && strcmp (old, _u8)))                     \
+            fail ("old API dwg_obj_" #ent "_get_" #field ": \"%s\"",          \
+                  old ? old : "");                                            \
           else                                                                \
             pass ();                                                          \
-          if (_dwg_version >= R_2007)                                         \
-            free (old);                                                       \
+          bit_free_T_utf8 (old, ent->field);                                  \
         }                                                                     \
       if (isnew)                                                              \
-        free (field);                                                         \
+        free (_u8);                                                           \
     }
 #endif
 
@@ -2354,26 +2358,25 @@ api_common_entity (dwg_object *obj)
   }
 #define CHK_SUBCLASS_UTF8TEXT(strct, name, field)                             \
   {                                                                           \
-    BITCODE_TV _value;                                                        \
+    BITCODE_T _value = NULL;                                                  \
     bool _ok;                                                                 \
     if (dwg_dynapi_entity_fields (#name))                                     \
       _ok = dwg_dynapi_entity_value (&strct, #name, #field, &_value, NULL);   \
     else                                                                      \
       _ok = dwg_dynapi_subclass_value (&strct, #name, #field, &_value, NULL); \
-    if (_ok)                                                                  \
+    if (_ok && bit_eq_T_T (_value, strct.field))                              \
       {                                                                       \
         if (g_counter > g_countmax)                                           \
           pass ();                                                            \
         else                                                                  \
-          ok (#name "." #field ":\t\"%s\"", _value);                          \
+          {                                                                   \
+            char *_u8 = bit_T_to_utf8 (_value);                               \
+            ok (#name "." #field ":\t\"%s\"", _u8);                           \
+            bit_free_T_utf8 (_u8, _value);                                    \
+          }                                                                   \
       }                                                                       \
     else                                                                      \
-      {                                                                       \
-        if (dwg_version < R_2007)                                             \
-          fail (#name "." #field ":\t\"%s\"", _value);                        \
-        else                                                                  \
-          fail (#name "." #field);                                            \
-      }                                                                       \
+      fail (#name "." #field);                                                \
   }
 #define CHK_SUBCLASS_CMC(strct, name, field)                                  \
   if (!dwg_dynapi_subclass_value (&strct, #name, #field, &strct.field, NULL)) \

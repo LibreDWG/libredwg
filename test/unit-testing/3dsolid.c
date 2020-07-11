@@ -24,7 +24,7 @@ api_process (dwg_object *obj)
     fail ("old API dwg_ent_3dsolid_get_version");
 #endif
   CHK_ENTITY_TYPE (_3dsolid, 3DSOLID, num_blocks, BL);
-  CHK_ENTITY_TYPE (_3dsolid, 3DSOLID, acis_data, TV);
+  CHK_ENTITY_TYPE (_3dsolid, 3DSOLID, acis_data, TF);
 #ifdef USE_DEPRECATED_API
   if ((acis_data
        && strcmp ((char *)dwg_ent_3dsolid_get_acis_data (_3dsolid, &error),

@@ -17,15 +17,8 @@ api_process (dwg_object *obj)
     fail ("LAYER_FILTER.names");
   for (i = 0; i < num_names; i++)
     {
-      if (dwg_version >= R_2007)
-        {
-          char *name = bit_convert_TU ((BITCODE_TU)names[i]);
-          ok ("LAYER_FILTER.names[%d]: %s", i, name);
-          free (name);
-        }
-      else
-        {
-          ok ("LAYER_FILTER.names[%d]: %s", i, names[i]);
-        }
+      char *name = bit_T_to_utf8 (names[i]);
+      ok ("LAYER_FILTER.names[%d]: %s", i, name);
+      bit_free_T_utf8 (name, names[i]);
     }
 }

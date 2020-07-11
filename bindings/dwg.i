@@ -29,6 +29,36 @@
 %include "stdint.i"
 %array_functions(Dwg_Object, Dwg_Object_Array);
 
+/* All text fields are Dwg_String, with any encoding.
+   Get them as native UTF-8 strings, and set them from native strings. */
+#if defined(SWIGPYTHON) || defined(SWIGPERL)
+%typemap(out, fragment="SWIG_FromCharPtr") BITCODE_T, BITCODE_TV, BITCODE_D2T
+{
+  int isnew = 0;
+  char *u8 = dwg_string_utf8 ($1, &isnew);
+  %set_output (SWIG_FromCharPtr ((const char *)u8));
+  if (isnew)
+    free (u8);
+}
+%typemap(in, fragment="SWIG_AsCharPtrAndSize") BITCODE_T, BITCODE_TV, BITCODE_D2T
+  (int res, char *buf = 0, int alloc = 0)
+{
+  res = SWIG_AsCharPtrAndSize ($input, &buf, NULL, &alloc);
+  if (!SWIG_IsOK (res))
+    {
+      %argument_fail (res, "$type", $symname, $argnum);
+    }
+  $1 = buf ? dwg_string_new (buf) : NULL;
+  if (alloc == SWIG_NEWOBJ)
+    %delete_array (buf);
+}
+%typemap(memberin) BITCODE_T, BITCODE_TV, BITCODE_D2T
+{
+  free ($1);
+  $1 = $input;
+}
+#endif
+
 // swig cpp parser error confusing an enum with a define
 #pragma SWIG nowarn=305
 %include "dwg.h"

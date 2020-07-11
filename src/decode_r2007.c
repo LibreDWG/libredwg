@@ -894,6 +894,7 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
   sec_dat->size = max_decomp_size;
   sec_dat->version = dat->version;
   sec_dat->from_version = dat->from_version;
+  sec_dat->codepage = dat->codepage;
 
   for (i = 0; i < (int)section->num_pages; i++)
     {
@@ -1683,8 +1684,8 @@ read_2007_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
         {
           dwg->dwg_class[i].number = bit_read_BS (&sec_dat);
           dwg->dwg_class[i].proxyflag = bit_read_BS (&sec_dat);
-          dwg->dwg_class[i].appname = (char *)bit_read_TU (&str);
-          dwg->dwg_class[i].cppname = (char *)bit_read_TU (&str);
+          dwg->dwg_class[i].appname = bit_read_T_TU (&str);
+          dwg->dwg_class[i].cppname = bit_read_T_TU (&str);
           dwg->dwg_class[i].dxfname_u = bit_read_TU (&str);
           dwg->dwg_class[i].is_zombie = bit_read_B (&sec_dat); // DXF 280
           // DXF 281, is_entity is 0x1f3
@@ -1701,8 +1702,10 @@ read_2007_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           LOG_TRACE ("Proxyflag:        0x%x\n", dwg->dwg_class[i].proxyflag);
           dwg_log_proxyflag (DWG_LOGLEVEL, DWG_LOGLEVEL_TRACE,
                              dwg->dwg_class[i].proxyflag);
-          LOG_TRACE_TU ("Application name", dwg->dwg_class[i].appname, 0);
-          LOG_TRACE_TU ("C++ class name  ", dwg->dwg_class[i].cppname, 0);
+          LOG_TRACE_TU ("Application name", T_TU (dwg->dwg_class[i].appname),
+                        0);
+          LOG_TRACE_TU ("C++ class name  ", T_TU (dwg->dwg_class[i].cppname),
+                        0);
           LOG_TRACE_TU ("DXF record name ", dwg->dwg_class[i].dxfname_u, 0);
           LOG_TRACE ("Class ID:         0x%x "
                      "(0x1f3 for object, 0x1f2 for entity)\n",
@@ -1716,7 +1719,7 @@ read_2007_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       dwg->dwg_class[i].unknown_2);
 
           dwg->dwg_class[i].dxfname
-              = bit_convert_TU (dwg->dwg_class[i].dxfname_u);
+              = bit_TU_to_utf8 (dwg->dwg_class[i].dxfname_u);
           if (dwg->dwg_class[i].dxfname
               && strEQc (dwg->dwg_class[i].dxfname, "LAYOUT"))
             dwg->layout_type = dwg->dwg_class[i].number;

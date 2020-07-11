@@ -136,9 +136,16 @@ static BITCODE_BL rcount1, rcount2;
     LOG_INSANE_TF (FIELD_VALUE (name), (int)len);                             \
   }
 
-#define FIELD_TV(name, dxf) FIELDG (name, TV, dxf);
-#define FIELD_TU(name, dxf) LOG_TRACE_TU (#name, (BITCODE_TU)_obj->name, dxf)
-#define FIELD_T FIELD_TV /*TODO: implement version dependent string fields */
+// A Dwg_String of any encoding
+#define FIELD_TV(name, dxf)                                                   \
+  {                                                                           \
+    LOG_TRACE_T_AS (#name, _obj->name, TV, dxf)                               \
+  }
+#define FIELD_TU(name, dxf)                                                   \
+  {                                                                           \
+    LOG_TRACE_T_AS (#name, _obj->name, TU, dxf)                               \
+  }
+#define FIELD_T FIELD_TV
 #define FIELD_BT(name, dxf) FIELDG (name, BT, dxf);
 #define FIELD_4BITS(nam, dxf)                                                 \
   {                                                                           \
@@ -167,10 +174,15 @@ static BITCODE_BL rcount1, rcount2;
         LOG_TRACE (#color ".flag: 0x%x [CMC.RC]\n",                           \
                    (unsigned)_obj->color.flag);                               \
         if (_obj->color.flag & 1)                                             \
-          LOG_TRACE (#color ".name: %s [CMC.TV]\n", _obj->color.name);        \
+          {                                                                   \
+            LOG_TRACE_T_AS (#color ".name", _obj->color.name, CMC.TV,         \
+                            dxf + 430 - 62)                                   \
+          }                                                                   \
         if (_obj->color.flag & 2)                                             \
-          LOG_TRACE (#color ".bookname: %s [CMC.TV]\n",                       \
-                     _obj->color.book_name);                                  \
+          {                                                                   \
+            LOG_TRACE_T_AS (#color ".bookname", _obj->color.book_name,        \
+                            CMC.TV, dxf + 430 - 62)                           \
+          }                                                                   \
       }                                                                       \
   }
 #define SUB_FIELD_CMC(o, color, dxf)                                          \
@@ -183,10 +195,15 @@ static BITCODE_BL rcount1, rcount2;
         LOG_TRACE (#color ".flag: 0x%x [CMC.RC]\n",                           \
                    (unsigned)_obj->o.color.flag);                             \
         if (_obj->o.color.flag & 1)                                           \
-          LOG_TRACE (#color ".name: %s [CMC.TV]\n", _obj->o.color.name);      \
+          {                                                                   \
+            LOG_TRACE_T_AS (#color ".name", _obj->o.color.name, CMC.TV,       \
+                            dxf + 430 - 62)                                   \
+          }                                                                   \
         if (_obj->o.color.flag & 2)                                           \
-          LOG_TRACE (#color ".bookname: %s [CMC.TV]\n",                       \
-                     _obj->o.color.book_name);                                \
+          {                                                                   \
+            LOG_TRACE_T_AS (#color ".bookname", _obj->o.color.book_name,      \
+                            CMC.TV, dxf + 430 - 62)                           \
+          }                                                                   \
       }                                                                       \
   }
 #define FIELD_ENC(color, dxf1, dxf2)                                          \
@@ -242,14 +259,16 @@ static BITCODE_BL rcount1, rcount2;
     {                                                                         \
       for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
         {                                                                     \
-          PRE (R_2007)                                                       \
-          {                                                                   \
-            LOG_TRACE (#name "[%ld]: %s\n", (long)vcount, _obj->name[vcount]);\
-          }                                                                   \
+          const BITCODE_T _ts = _obj->name[vcount];                           \
+          if (T_IS_TU (_ts))                                                  \
+            {                                                                 \
+              LOG_TRACE_TU_I (#name, vcount, T_TU (_ts), type, dxf);          \
+            }                                                                 \
           else                                                                \
-          {                                                                   \
-            LOG_TRACE_TU (#name, _obj->name[vcount], dxf);                    \
-          }                                                                   \
+            {                                                                 \
+              LOG_TRACE (#name "[%ld]: %s\n", (long)vcount,                   \
+                         _ts ? _ts->str : "");                                \
+            }                                                                 \
         }                                                                     \
     }
 

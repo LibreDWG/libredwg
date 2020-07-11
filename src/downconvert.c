@@ -351,41 +351,11 @@ done:
   return error;
 }
 
-// Duplicate a string for the TABLE cell text in the string flavour of the
-// source: TU (UCS-2) for r2007+ DWGs, else TV.
-static BITCODE_T
-table_dup_T (const Dwg_Data *restrict dwg, const BITCODE_T s)
-{
-  if (!s)
-    return NULL;
-  if (IS_FROM_TU_DWG (dwg))
-    return (BITCODE_T)bit_wcs2dup ((BITCODE_TU)s);
-  return (BITCODE_T)strdup ((const char *)s);
-}
-
-// A string as TU (r2007+ DWGs) or TV from ASCII text.
-static BITCODE_T
-table_ascii_to_T (const Dwg_Data *restrict dwg, const char *restrict ascii)
-{
-  size_t len = strlen (ascii);
-  if (IS_FROM_TU_DWG (dwg))
-    {
-      BITCODE_RS *tu = (BITCODE_RS *)calloc (len + 1, sizeof (BITCODE_RS));
-      if (!tu)
-        return NULL;
-      for (size_t i = 0; i < len; i++)
-        tu[i] = (unsigned char)ascii[i];
-      return (BITCODE_T)tu;
-    }
-  return (BITCODE_T)strdup (ascii);
-}
-
 // The displayed text of a table cell value (20.4.99). Strings are stored as
 // UTF-16LE bytes in data_date (data_size includes the terminating NUL),
 // numbers use the formatted value_string, or are printed plain.
 static BITCODE_T
-table_value_text (const Dwg_Data *restrict dwg,
-                  const Dwg_TABLE_value *restrict value)
+table_value_text (const Dwg_TABLE_value *restrict value)
 {
   if ((value->data_type == 4 || value->data_type == 512) && value->data_date
       && value->data_size >= 2)
@@ -398,14 +368,12 @@ table_value_text (const Dwg_Data *restrict dwg,
         return NULL;
       for (size_t i = 0; i < n; i++)
         tu[i] = (BITCODE_RS)(b[2 * i] | (b[2 * i + 1] << 8));
-      if (IS_FROM_TU_DWG (dwg))
-        return (BITCODE_T)tu;
-      s = (BITCODE_T)bit_convert_TU ((BITCODE_TU)tu);
+      s = bit_TU_to_T ((BITCODE_TU)tu);
       free (tu);
       return s;
     }
-  if (value->value_string && *value->value_string)
-    return table_dup_T (dwg, value->value_string);
+  if (!bit_empty_T (value->value_string))
+    return bit_dup_T (value->value_string);
   if (value->data_type == 1 || value->data_type == 2)
     {
       char buf[48];
@@ -413,7 +381,7 @@ table_value_text (const Dwg_Data *restrict dwg,
         snprintf (buf, sizeof (buf), "%u", (unsigned)value->data_long);
       else
         snprintf (buf, sizeof (buf), "%g", value->data_double);
-      return table_ascii_to_T (dwg, buf);
+      return bit_utf8_to_T (buf);
     }
   return NULL;
 }
@@ -421,27 +389,19 @@ table_value_text (const Dwg_Data *restrict dwg,
 // R2007+ also needs the text as value, as AutoCAD writes it: format flags 6,
 // type string with UTF-16LE data, and the same string as value string.
 static void
-table_cell_string_value (const Dwg_Data *restrict dwg,
-                         Dwg_TABLE_Cell *restrict cell)
+table_cell_string_value (Dwg_TABLE_Cell *restrict cell)
 {
-  BITCODE_TU tmp = NULL;
-  const BITCODE_RS *tu;
+  BITCODE_TU tu;
   unsigned char *b;
   size_t n = 0;
   if (!cell->text_value)
     return;
-  if (IS_FROM_TU_DWG (dwg))
-    tu = (const BITCODE_RS *)cell->text_value;
-  else
-    {
-      tmp = bit_utf8_to_TU ((char *)cell->text_value, 0);
-      tu = (const BITCODE_RS *)tmp;
-    }
+  tu = bit_T_to_TU (cell->text_value);
   while (tu && tu[n])
     n++;
   if (!n)
     {
-      free (tmp);
+      free (tu);
       return;
     }
   b = (unsigned char *)calloc (n * 2 + 2, 1);
@@ -456,9 +416,9 @@ table_cell_string_value (const Dwg_Data *restrict dwg,
       cell->value.data_size = (BITCODE_BL)(n * 2 + 2);
       cell->value.format_flags = 6;
       cell->value.data_type = 4;
-      cell->value.value_string = table_dup_T (dwg, cell->text_value);
+      cell->value.value_string = bit_dup_T (cell->text_value);
     }
-  free (tmp);
+  free (tu);
 }
 
 // from >2010 to 2000: build the pre-R2010 ACAD_TABLE fields from the
@@ -469,7 +429,6 @@ table_cell_string_value (const Dwg_Data *restrict dwg,
 void
 downconvert_TABLE (Dwg_Object *restrict obj)
 {
-  Dwg_Data *dwg;
   Dwg_Entity_TABLE *_obj;
   Dwg_LinkedTableData *tdata;
   Dwg_FormattedTableData *fdata;
@@ -481,7 +440,6 @@ downconvert_TABLE (Dwg_Object *restrict obj)
                  obj ? obj->fixedtype : 0);
       return;
     }
-  dwg = obj->parent;
   _obj = obj->tio.entity->tio.TABLE;
   tdata = &_obj->tdata;
   fdata = &_obj->fdata;
@@ -565,15 +523,15 @@ downconvert_TABLE (Dwg_Object *restrict obj)
                           ad->parent = cell;
                           ad->attdef = cc->attrs[i].attdef;
                           ad->index = (BITCODE_BS)cc->attrs[i].index;
-                          ad->text = table_dup_T (dwg, cc->attrs[i].value);
+                          ad->text = bit_dup_T (cc->attrs[i].value);
                         }
                     }
                 }
             }
           else
             {
-              cell->text_value = table_value_text (dwg, &cc->value);
-              table_cell_string_value (dwg, cell);
+              cell->text_value = table_value_text (&cc->value);
+              table_cell_string_value (cell);
             }
         }
     }
@@ -608,13 +566,23 @@ downconvert_TABLE (Dwg_Object *restrict obj)
   return;
 }
 
-/* r2007+ sources keep T fields as UTF-16, where bit_write_T would scan an
-   ASCII literal as wide chars, past its end.  Shallow like those. */
-static DWGCHAR cellstyle_name_table[] = { 'T', 'a', 'b', 'l', 'e', 0 };
-static DWGCHAR cellstyle_name_title[] = { '_', 'T', 'I', 'T', 'L', 'E', 0 };
-static DWGCHAR cellstyle_name_header[]
-    = { '_', 'H', 'E', 'A', 'D', 'E', 'R', 0 };
-static DWGCHAR cellstyle_name_data[] = { '_', 'D', 'A', 'T', 'A', 0 };
+/* The names of the upconverted cell styles are static strings, layout
+   compatible to a Dwg_String. They are never freed, see
+   free_TABLESTYLE_upconverted. */
+#define STATIC_T(var, text)                                                   \
+  static struct                                                               \
+  {                                                                           \
+    BITCODE_RL len;                                                           \
+    BITCODE_RS codepage;                                                      \
+    BITCODE_RC width;                                                         \
+    BITCODE_RC _padding;                                                      \
+    char str[sizeof (text)];                                                  \
+  } var = { sizeof (text) - 1, CP_UTF8, 1, 0, text }
+STATIC_T (cellstyle_name_table, "Table");
+STATIC_T (cellstyle_name_title, "_TITLE");
+STATIC_T (cellstyle_name_header, "_HEADER");
+STATIC_T (cellstyle_name_data, "_DATA");
+#undef STATIC_T
 
 // The cell style borders by edge flags 1: top, 2: right, 4: bottom, 8: left,
 // 0x10: inside vertical, 0x20: inside horizontal. The pre-R2010 rowstyle
@@ -699,8 +667,8 @@ rowstyle_from_cellstyle (Dwg_TABLESTYLE_rowstyle *restrict rs,
     tablestyle_set_color (&rs->fill_color, 256, 0xc3000007);
   rs->data_type = cf->value_data_type;
   rs->unit_type = cf->value_unit_type;
-  // the r2007 spec writes the format string TU, an empty one when missing
-  rs->format_string = (BITCODE_TU)calloc (1, sizeof (DWGCHAR));
+  // the r2007 spec writes the format string, an empty one when missing
+  rs->format_string = bit_new_T (0, CP_UTF16);
   for (unsigned i = 0; i < 6; i++)
     {
       Dwg_TABLESTYLE_border *b = rowstyle_border (rs, i);
@@ -777,15 +745,14 @@ cellstyle_from_rowstyle (Dwg_TABLESTYLE_cellstyle *restrict cs,
                          Dwg_Object_TABLESTYLE *restrict parent,
                          const Dwg_TABLESTYLE_rowstyle *restrict rs,
                          const BITCODE_BL id, const BITCODE_BL class,
-                         const BITCODE_BL merge_flags, DWGCHAR *restrict name,
-                         const char *restrict name_tv, const int is_tu,
+                         const BITCODE_BL merge_flags, const BITCODE_T name,
                          const BITCODE_BD spacing)
 {
   Dwg_CellStyle *c = &cs->cellstyle;
   cs->parent = parent;
   cs->id = id;
   cs->type = class;
-  cs->name = is_tu ? (char *)name : (char *)name_tv;
+  cs->name = name;
   c->type = 5; // as AutoCAD does
   c->data_flags = 1;
   c->merge_flags = merge_flags;
@@ -840,7 +807,6 @@ upconvert_TABLESTYLE (Dwg_Object *restrict obj)
 {
   Dwg_Object_TABLESTYLE *_obj
       = obj->tio.object ? obj->tio.object->tio.TABLESTYLE : NULL;
-  int is_tu;
   if (!obj || obj->fixedtype != DWG_TYPE_TABLESTYLE || !_obj)
     {
       LOG_ERROR ("Invalid type %u for upconvert_TABLESTYLE",
@@ -848,14 +814,13 @@ upconvert_TABLESTYLE (Dwg_Object *restrict obj)
       return;
     }
   LOG_TRACE ("Upconverting TABLESTYLE\n");
-  is_tu = IS_FROM_TU_DWG (obj->parent);
 
   // sty: the table cell style
   if (!_obj->sty.id)
     {
       _obj->sty.id = 4;   // table
       _obj->sty.type = 2; // label
-      _obj->sty.name = is_tu ? (char *)cellstyle_name_table : (char *)"Table";
+      _obj->sty.name = (BITCODE_T)&cellstyle_name_table;
     }
   if (!_obj->cellstyles || !_obj->num_cellstyles)
     {
@@ -898,18 +863,15 @@ upconvert_TABLESTYLE (Dwg_Object *restrict obj)
       if (!_obj->cellstyles)
         return;
       _obj->num_cellstyles = 3;
-      cellstyle_from_rowstyle (&_obj->cellstyles[0], _obj,
-                               &_obj->title_rowstyle, 1, 1, 0x8000,
-                               cellstyle_name_title, "_TITLE", is_tu,
-                               _obj->data_rowstyle.text_height);
-      cellstyle_from_rowstyle (&_obj->cellstyles[1], _obj,
-                               &_obj->header_rowstyle, 2, 1, 0,
-                               cellstyle_name_header, "_HEADER", is_tu,
-                               _obj->data_rowstyle.text_height);
-      cellstyle_from_rowstyle (&_obj->cellstyles[2], _obj,
-                               &_obj->data_rowstyle, 3, 2, 0,
-                               cellstyle_name_data, "_DATA", is_tu,
-                               _obj->data_rowstyle.text_height);
+      cellstyle_from_rowstyle (
+          &_obj->cellstyles[0], _obj, &_obj->title_rowstyle, 1, 1, 0x8000,
+          (BITCODE_T)&cellstyle_name_title, _obj->data_rowstyle.text_height);
+      cellstyle_from_rowstyle (
+          &_obj->cellstyles[1], _obj, &_obj->header_rowstyle, 2, 1, 0,
+          (BITCODE_T)&cellstyle_name_header, _obj->data_rowstyle.text_height);
+      cellstyle_from_rowstyle (
+          &_obj->cellstyles[2], _obj, &_obj->data_rowstyle, 3, 2, 0,
+          (BITCODE_T)&cellstyle_name_data, _obj->data_rowstyle.text_height);
     }
 }
 // class_version
@@ -981,21 +943,75 @@ downconvert_MLEADERSTYLE (Dwg_Object *restrict obj)
    STANDARD, *ACTIVE. AutoCAD writes them as ByBlock, ByLayer, Continuous,
    Standard and *Active since R2000, also as dictionary keys. */
 static const char *
-standard_name_r2000 (const char *name)
+standard_name_r2000 (const BITCODE_T name)
 {
   if (!name)
     return NULL;
-  if (strEQc (name, "BYBLOCK"))
+  if (bit_eq_T (name, "BYBLOCK"))
     return "ByBlock";
-  if (strEQc (name, "BYLAYER"))
+  if (bit_eq_T (name, "BYLAYER"))
     return "ByLayer";
-  if (strEQc (name, "CONTINUOUS"))
+  if (bit_eq_T (name, "CONTINUOUS"))
     return "Continuous";
-  if (strEQc (name, "STANDARD"))
+  if (bit_eq_T (name, "STANDARD"))
     return "Standard";
-  if (strEQc (name, "*ACTIVE"))
+  if (bit_eq_T (name, "*ACTIVE"))
     return "*Active";
   return NULL;
+}
+
+// MTEXT line breaks as \P. Returns a new string in the same encoding, or
+// NULL if there are none.
+static BITCODE_T
+mtext_lf_to_P (const BITCODE_T s)
+{
+  BITCODE_T nw;
+  size_t len = 0, n = 0;
+  if (!s)
+    return NULL;
+  if (s->width == 2)
+    {
+      const BITCODE_TU q = (BITCODE_TU)s->str;
+      BITCODE_TU d;
+      for (; len < s->len && q[len]; len++)
+        if (q[len] == 0x0A)
+          n++;
+      if (!n || !(nw = bit_new_T (len + n, CP_UTF16)))
+        return NULL;
+      d = (BITCODE_TU)nw->str;
+      for (size_t i = 0; i < len; i++)
+        {
+          if (q[i] == 0x0A)
+            {
+              *d++ = '\\';
+              *d++ = 'P';
+            }
+          else
+            *d++ = q[i];
+        }
+    }
+  else
+    {
+      const char *q = s->str;
+      char *d;
+      for (; len < s->len && q[len]; len++)
+        if (q[len] == '\n')
+          n++;
+      if (!n || !(nw = bit_new_T (len + n, s->codepage)))
+        return NULL;
+      d = nw->str;
+      for (size_t i = 0; i < len; i++)
+        {
+          if (q[i] == '\n')
+            {
+              *d++ = '\\';
+              *d++ = 'P';
+            }
+          else
+            *d++ = q[i];
+        }
+    }
+  return nw;
 }
 
 // Write R2000 as AutoCAD does: MTEXT line breaks as \P, gradients as a
@@ -1012,54 +1028,13 @@ fix_mtext_hatch (Dwg_Data *restrict dwg)
       _ent = obj->tio.entity;
       if (obj->fixedtype == DWG_TYPE_MTEXT)
         {
-          if (IS_FROM_TU_DWG (dwg))
+          Dwg_Entity_MTEXT *mt = _ent->tio.MTEXT;
+          BITCODE_T nw = mtext_lf_to_P (mt->text);
+          if (nw)
             {
-              Dwg_Entity_MTEXT *mt = _ent->tio.MTEXT;
-              uint16_t *old = (BITCODE_TU)mt->text;
-              if (old && memchr (old, 0x0A, 2 * bit_wcs2len ((BITCODE_TU)old)))
-                {
-                  uint16_t *nw
-                      = calloc (2 * bit_wcs2len ((BITCODE_TU)old) + 1, 2);
-                  uint16_t *d = nw;
-                  for (const uint16_t *q = old; *q; q++)
-                    {
-                      if (*q == 0x0A)
-                        {
-                          *d++ = '\\';
-                          *d++ = 'P';
-                        }
-                      else
-                        *d++ = *q;
-                    }
-                  *d = 0;
-                  LOG_TRACE ("MTEXT.text: converted LF to \\P\n");
-                  free (mt->text);
-                  mt->text = (BITCODE_T)nw;
-                }
-            }
-          else
-            {
-              Dwg_Entity_MTEXT *mt = _ent->tio.MTEXT;
-              if (mt->text && strchr (mt->text, '\n'))
-                {
-                  char *old = (char *)mt->text;
-                  char *nw = calloc (2 * strlen (old) + 1, 1);
-                  char *d = nw;
-                  for (const char *q = old; *q; q++)
-                    {
-                      if (*q == '\n')
-                        {
-                          *d++ = '\\';
-                          *d++ = 'P';
-                        }
-                      else
-                        *d++ = *q;
-                    }
-                  *d = 0;
-                  LOG_TRACE ("MTEXT.text: converted LF to \\P\n");
-                  free (old);
-                  mt->text = nw;
-                }
+              LOG_TRACE ("MTEXT.text: converted LF to \\P\n");
+              free (mt->text);
+              mt->text = nw;
             }
         }
       else if (obj->fixedtype == DWG_TYPE_HATCH)
@@ -1178,9 +1153,9 @@ upconvert_standard_names (Dwg_Data *restrict dwg)
                                        "name", &name, NULL)
               && (newname = standard_name_r2000 (name)))
             {
-              LOG_TRACE ("%s.name %s => %s\n", obj->name, name, newname);
+              LOG_TRACE ("%s.name => %s\n", obj->name, newname);
               dwg_dynapi_entity_set_value (obj->tio.object->tio.APPID,
-                                           obj->name, "name", &newname, 0);
+                                           obj->name, "name", &newname, 1);
             }
         }
       else if (obj->fixedtype == DWG_TYPE_DICTIONARY
@@ -1192,11 +1167,10 @@ upconvert_standard_names (Dwg_Data *restrict dwg)
               const char *newname = standard_name_r2000 (_dict->texts[j]);
               if (newname)
                 {
-                  char *dup = strdup (newname);
+                  BITCODE_T dup = bit_utf8_to_T (newname);
                   if (!dup)
                     return;
-                  LOG_TRACE ("DICTIONARY.texts[%u] %s => %s\n", j,
-                             _dict->texts[j], newname);
+                  LOG_TRACE ("DICTIONARY.texts[%u] => %s\n", j, newname);
                   free (_dict->texts[j]);
                   _dict->texts[j] = dup;
                 }
@@ -1224,7 +1198,7 @@ downconvert_DIMSTYLE (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
       return;
     }
   _obj = obj->tio.object->tio.DIMSTYLE;
-  if (!bit_eq_T (dat, _obj->name, "Annotative"))
+  if (!bit_eq_T (_obj->name, "Annotative"))
     return;
 
   oindex = obj->index;
@@ -1313,7 +1287,7 @@ void
 dwg_downgrade_MLINESTYLE (Dwg_Object_MLINESTYLE *o)
 {
   BITCODE_BSd lt_index
-      = strEQc (o->name, "CONTINUOUS") || strEQc (o->name, "Continuous")
+      = bit_eq_T (o->name, "CONTINUOUS") || bit_eq_T (o->name, "Continuous")
             ? 0
             : 32767; // or 32766 for BYBLOCK
   for (BITCODE_RC j = 0; j < o->num_lines; j++)
@@ -1346,10 +1320,14 @@ dwg_upgrade_MLINESTYLE (Dwg_Data *restrict dwg,
               = dwg_find_tablehandle_index (dwg, (int)lt_index, "LTYPE");
           o->lines[j].lt_ltype
               = dwg_add_handleref (dwg, 5, hdl ? hdl->absolute_ref : 0, NULL);
-          if (hdl)
-            LOG_TRACE ("MLINESTYLE.lines[%d].lt_ltype %s => " FORMAT_REF
-                       " [H]\n",
-                       j, o->name, ARGS_REF (hdl));
+          if (hdl && DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
+            {
+              char *u8 = bit_T_to_utf8 (o->name);
+              LOG_TRACE ("MLINESTYLE.lines[%d].lt_ltype %s => " FORMAT_REF
+                         " [H]\n",
+                         j, u8 ? u8 : "", ARGS_REF (hdl));
+              bit_free_T_utf8 (u8, o->name);
+            }
         }
       else
         o->lines[j].lt_ltype = dwg_add_handleref (dwg, 5, 0, NULL);
@@ -1369,12 +1347,12 @@ static void
 copy_entity_props (Dwg_Data *restrict dwg, Dwg_Object_Entity *restrict dst,
                    const Dwg_Object_Entity *restrict src)
 {
-  dst->layer = src->layer ? dwg_add_handleref (dwg, 5, src->layer->absolute_ref,
-                                               NULL)
-                          : NULL;
-  dst->ltype = src->ltype ? dwg_add_handleref (dwg, 5, src->ltype->absolute_ref,
-                                               NULL)
-                          : NULL;
+  dst->layer = src->layer
+                   ? dwg_add_handleref (dwg, 5, src->layer->absolute_ref, NULL)
+                   : NULL;
+  dst->ltype = src->ltype
+                   ? dwg_add_handleref (dwg, 5, src->ltype->absolute_ref, NULL)
+                   : NULL;
   dst->color = src->color;
   dst->color.name = NULL;
   dst->color.book_name = NULL;
@@ -1714,31 +1692,10 @@ eed_appid_handle (Dwg_Data *restrict dwg, const char *restrict name)
     }
 }
 
-// Compare a name of the source, TU for r2007+ DWGs, else TV, with an ASCII
-// one.
 static bool
-material_name_is (const Dwg_Data *restrict dwg, const BITCODE_T name,
-                  const char *restrict ascii)
+is_default_material (const BITCODE_T name)
 {
-  if (!name)
-    return false;
-  if (IS_FROM_TU_DWG (dwg))
-    {
-      const BITCODE_RS *tu = (const BITCODE_RS *)name;
-      size_t i;
-      for (i = 0; ascii[i]; i++)
-        if (tu[i] != (unsigned char)ascii[i])
-          return false;
-      return tu[i] == 0;
-    }
-  return strEQ ((const char *)name, ascii);
-}
-
-static bool
-is_default_material (const Dwg_Data *restrict dwg, const BITCODE_T name)
-{
-  return material_name_is (dwg, name, "ByLayer")
-         || material_name_is (dwg, name, "ByBlock");
+  return bit_eq_T (name, "ByLayer") || bit_eq_T (name, "ByBlock");
 }
 
 // from >2007 to 2000, no Texture_diffusemap, translucence, ...
@@ -1765,7 +1722,7 @@ dwg_downgrade_MATERIAL (Dwg_Object *obj)
       return;
     }
   name = obj->tio.object->tio.MATERIAL->name;
-  if (is_default_material (dwg, name))
+  if (is_default_material (name))
     return;
   oindex = obj->index;
   eedhdl = eed_appid_handle (dwg, "ACAD");
@@ -1790,7 +1747,7 @@ dwg_downgrade_MATERIAL (Dwg_Object *obj)
   eed[0].size = 21;
   eed_item_70 (&eed[0], 65535); // -1
   eed_item_70 (&eed[1], 3);
-  eed_item_70 (&eed[2], material_name_is (dwg, name, "Global") ? 0 : 1);
+  eed_item_70 (&eed[2], bit_eq_T (name, "Global") ? 0 : 1);
   // an empty string: length and codepage 0
   eed_item (&eed[3], 0, 6);
   if (eed_item (&eed[4], 71, 5))
@@ -1819,7 +1776,7 @@ dwg_downgrade_entity_material (Dwg_Data *restrict dwg, const BITCODE_BL oindex)
   mat = dwg_ref_object_silent (dwg, ent->material);
   if (!mat || mat->fixedtype != DWG_TYPE_MATERIAL || !mat->tio.object
       || !mat->tio.object->tio.MATERIAL
-      || is_default_material (dwg, mat->tio.object->tio.MATERIAL->name))
+      || is_default_material (mat->tio.object->tio.MATERIAL->name))
     return;
   hdl1 = eed_appid_handle (dwg, "ACAD_MATERIAL_MAPPER");
   hdl2 = eed_appid_handle (dwg, "ACAD_MATERIAL_MAPPER_2");

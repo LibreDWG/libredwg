@@ -41,8 +41,8 @@ bool dxf_has_STYLE_eed (Bit_Chain *restrict dat,
 bool dxf_book_color (Bit_Chain *restrict dat, const Dwg_Data *restrict dwg,
                      const BITCODE_H ref, BITCODE_BL *restrict rgb,
                      char *restrict name, const size_t size);
-bool dxf_has_xrefdep_vertbar (Bit_Chain *restrict dat, const char *name);
-bool dxf_is_xrefdep_name (Bit_Chain *restrict dat, const char *name);
+bool dxf_has_xrefdep_vertbar (Bit_Chain *restrict dat, const BITCODE_T name);
+bool dxf_is_xrefdep_name (Bit_Chain *restrict dat, const BITCODE_T name);
 
 EXPORT int dwg_write_dxf (Bit_Chain *dat, Dwg_Data *dwg) __nonnull_all;
 EXPORT int dwg_write_dxfb (Bit_Chain *dat, Dwg_Data *dwg) __nonnull_all;

@@ -159,7 +159,8 @@ main (int argc, char *argv[])
   _ctrl = obj->tio.object->tio.LAYER_CONTROL;
   for (i = 0; i < _ctrl->num_entries; i++)
     {
-      char *name;
+      const char *name;
+      char *utf8 = NULL;
       assert (_ctrl->entries);
       if (!_ctrl->entries[i]) // NULL BITCODE_H
         continue;
@@ -177,10 +178,10 @@ main (int argc, char *argv[])
           && dwg.header.from_version < R_2000)
         {
           if (!(name = dwg_find_table_extname (&dwg, obj)))
-            name = layer->name;
+            name = utf8 = bit_T_to_utf8 (layer->name);
         }
       else
-        name = layer->name;
+        name = utf8 = bit_T_to_utf8 (layer->name);
       if (!name)
         {
           LOG_ERROR ("Invalid layer " FORMAT_HV " ignored, empty name",
@@ -188,15 +189,9 @@ main (int argc, char *argv[])
         }
       else
         {
-          // since r2007 unicode, converted to utf-8
-          if (dwg.header.from_version >= R_2007)
-            {
-              char *utf8 = bit_convert_TU ((BITCODE_TU)name);
-              printf ("%s\n", utf8);
-              free (utf8);
-            }
-          else
-            printf ("%s\n", name);
+          // any encoding, converted to utf-8
+          printf ("%s\n", name);
+          bit_free_T_utf8 (utf8, layer->name);
         }
       fflush (stdout);
     }

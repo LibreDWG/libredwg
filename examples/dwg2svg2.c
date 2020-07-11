@@ -328,8 +328,9 @@ output_BLOCK_HEADER (dwg_object_ref *ref)
   dwg_obj_block_header *_hdr;
   int error;
   BITCODE_RL abs_ref;
-  char *name;
+  char *name = NULL;
   int i = 0;
+  int isnew = 0;
 
   if (!ref)
     {
@@ -352,12 +353,11 @@ output_BLOCK_HEADER (dwg_object_ref *ref)
   if (_hdr)
     {
       i++;
-      dynget (_hdr, "BLOCK_HEADER", "name", &name);
+      dynget_utf8 (_hdr, "BLOCK_HEADER", "name", &name);
       // name = dwg_obj_block_header_get_name (_hdr, &error);
       printf ("\t<g id=\"symbol-%X\" >\n\t\t<!-- %s -->\n",
               abs_ref ? abs_ref : 0, name ? name : "");
-      if (name != NULL && name != _hdr->name
-          && hdr->parent->header.version >= R_2007)
+      if (name && isnew)
         free (name);
     }
   else

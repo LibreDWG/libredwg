@@ -31,7 +31,7 @@
 #include <dwg.h>
 #include <dwg_api.h>
 #include "common.h"
-#include "../src/bits.h" //bit_convert_TU
+#include "../src/bits.h" // bit_T_to_utf8
 #include "suffix.inc"
 #include "geom.h"
 
@@ -72,30 +72,20 @@ help (void)
   return 0;
 }
 
-/* handles r2007 wide chars (=> utf8) */
+/* handles all encodings (=> utf8) */
 static int
-set_info (PSDoc *restrict ps, Dwg_Data *restrict dwg, const char *restrict key,
+set_info (PSDoc *restrict ps, const char *restrict key,
           BITCODE_T16 restrict text)
 {
   int ret = 0;
-  if (!text)
-    return 0;
-  if (dwg->header.from_version < R_2007)
+  char *u8 = bit_T_to_utf8 (text);
+  // an empty wide string is skipped
+  if (u8 && (!T_IS_TU (text) || *u8))
     {
-      PS_set_info (ps, key, text);
+      PS_set_info (ps, key, u8);
       ret = 1;
     }
-  else
-    {
-      char *u8 = bit_convert_TU ((BITCODE_TU)text);
-      if (u8 && strlen (u8))
-        {
-          PS_set_info (ps, key, u8);
-          ret = 1;
-        }
-      if (u8)
-        free (u8);
-    }
+  bit_free_T_utf8 (u8, text);
   return ret;
 }
 
@@ -285,10 +275,10 @@ create_postscript (Dwg_Data *dwg, char *output)
               dwg_api_version_string ());
     PS_set_info (ps, "Creator", creator);
   }
-  (void)set_info (ps, dwg, "Subject", dwg->summaryinfo.SUBJECT);
-  (void)set_info (ps, dwg, "Author", dwg->summaryinfo.LASTSAVEDBY);
-  if (set_info (ps, dwg, "Title", dwg->summaryinfo.TITLE))
-    (void)set_info (ps, dwg, "Keywords", dwg->summaryinfo.KEYWORDS);
+  (void)set_info (ps, "Subject", dwg->summaryinfo.SUBJECT);
+  (void)set_info (ps, "Author", dwg->summaryinfo.LASTSAVEDBY);
+  if (set_info (ps, "Title", dwg->summaryinfo.TITLE))
+    (void)set_info (ps, "Keywords", dwg->summaryinfo.KEYWORDS);
   else
     {
       PS_set_info (ps, "Title", output);

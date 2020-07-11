@@ -25,7 +25,7 @@ api_process (dwg_object *obj)
 
   CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, acis_empty, B);
   CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, version, BS);
-  CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, acis_data, TV);
+  CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, acis_data, TF);
   if (!dwg_dynapi_entity_value (_obj, "ACSH_BREP_CLASS", "acis_data",
                                 &acis_data, NULL))
     fail ("ACSH_BREP_CLASS.acis_data");

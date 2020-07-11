@@ -112,15 +112,19 @@ test_subclass (const Dwg_Data *restrict dwg, const void *restrict ptr,
     {
     case DWG_VT_STRING:
       {
-        char *value;
+        char *value = NULL;
+        BITCODE_T str = NULL;
         int isnew = 0;
-        if (dwg_dynapi_subclass_value (ptr, subclass, key, &value, &field))
+        // a string, or a raw TF buffer
+        if (fp->is_string
+                ? dwg_dynapi_subclass_value (ptr, subclass, key, &str, &field)
+                : dwg_dynapi_subclass_value (ptr, subclass, key, &value,
+                                             &field))
           {
             // convert to UTF8
-            if (value && dwg_version >= R_2007
-                && strNE (field.type, "TF")) /* not TF */
+            if (str)
               {
-                value = bit_convert_TU ((BITCODE_TU)value);
+                value = bit_T_to_utf8 (str);
                 if (!value) // some conversion error, invalid wchar (nyi)
                   {
                     fail ("%s[%d].%s: NULL [STRING %s]", fieldname, index, key,
@@ -128,7 +132,7 @@ test_subclass (const Dwg_Data *restrict dwg, const void *restrict ptr,
                   }
                 else
                   {
-                    isnew = 1;
+                    isnew = value != str->str;
                   }
               }
             if (!value || strEQ (value, f->value))

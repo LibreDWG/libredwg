@@ -282,10 +282,11 @@ api_process (dwg_object *obj)
           else
             for (i = 0; i < num_blocklabels; i++)
               {
+                char *u8 = bit_T_to_utf8 (blocklabels[i].label_text);
                 ok ("MULTILEADER.blocklabels[%d].attdef: " FORMAT_REF, i,
                     ARGS_REF (blocklabels[i].attdef));
-                ok ("MULTILEADER.blocklabels[%d].label_text: %s", i,
-                    blocklabels[i].label_text);
+                ok ("MULTILEADER.blocklabels[%d].label_text: %s", i, u8);
+                bit_free_T_utf8 (u8, blocklabels[i].label_text);
                 ok ("MULTILEADER.blocklabels[%d].ui_index: " FORMAT_BS, i,
                     blocklabels[i].ui_index);
                 ok ("MULTILEADER.blocklabels[%d].width: " FORMAT_BD, i,

@@ -10,7 +10,7 @@ api_process (dwg_object *obj)
   BITCODE_B flip_arrow1, flip_arrow2;
   BITCODE_RC class_version, flag, flag1, flag2;
   BITCODE_BS lspace_style, attachment;
-  char *user_text;
+  BITCODE_T user_text;
   dwg_point_2d text_midpt, clone_ins_pt;
   dwg_point_3d def_pt, feature_location_pt, leader_endpt, extrusion, ins_scale;
   BITCODE_H dimstyle, block;

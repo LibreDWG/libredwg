@@ -163,11 +163,19 @@
   FIELD_TFF (MENUEXT, 46, 0);
 #endif
   DECODER {
-    if (_obj->MENUEXT[1]) {
-      size_t len = strlen ((char*)&_obj->MENUEXT[1]) + 1;
-      _obj->MENU = (char*)realloc (_obj->MENU, strlen (_obj->MENU) + len + 1);
-      strncat (_obj->MENU, (char*)&_obj->MENUEXT[1], len);
-      LOG_TRACE ("MENU => \"%s\"\n", _obj->MENU);
+    if (_obj->MENUEXT[1] && _obj->MENU) {
+      const char *_ext = (const char *)&_obj->MENUEXT[1];
+      const size_t _len = strnlen (_ext, sizeof (_obj->MENUEXT) - 1);
+      BITCODE_TV _menu
+          = bit_new_T (_obj->MENU->len + _len, _obj->MENU->codepage);
+      if (_menu)
+        {
+          memcpy (_menu->str, _obj->MENU->str, _obj->MENU->len);
+          memcpy (&_menu->str[_obj->MENU->len], _ext, _len);
+          free (_obj->MENU);
+          _obj->MENU = _menu;
+        }
+      LOG_TRACE ("MENU => \"%s\"\n", T_STR (_obj->MENU));
     }
   }
   FIELD_RD (ELEVATION, 40); //ok

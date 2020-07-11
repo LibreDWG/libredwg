@@ -78,6 +78,27 @@ void add_xline (xmlNodePtr rootnode, const Dwg_Object *obj);
 #define newXMLEntity(rootnode)                                                \
   xmlNewChild (rootnode, NULL, (const xmlChar *)"DwgEntity", NULL)
 
+/* The table names from dwg_ent_get_layer_name and dwg_ref_get_table_name are
+ * new copies if they had to be converted to UTF-8. Else they are the name
+ * of the table record itself or a constant default, which must not be freed.
+ */
+static void
+free_table_name (char *name, const Dwg_Object_Ref *ref)
+{
+  const Dwg_Object *obj = ref ? ref->obj : NULL;
+  int isnew = 0;
+  // the name is always the first field of a table record
+  if (obj && obj->supertype == DWG_SUPERTYPE_OBJECT && dwg_obj_is_table (obj))
+    {
+      char *u8 = dwg_string_utf8 (obj->tio.object->tio.LAYER->name, &isnew);
+      if (isnew)
+        {
+          free (u8);
+          free (name);
+        }
+    }
+}
+
 /*
  * Creates some of the common attributes, luckily we don't have to care about
  * the order.
@@ -91,7 +112,6 @@ common_entity_attrs (xmlNodePtr node, const Dwg_Object *obj)
   int error;
   xmlChar *buf;
   char *name;
-  Dwg_Version_Type dwg_version = obj->parent->header.from_version;
   Dwg_Object_Entity *ent = obj->tio.entity;
   dwg_point_3d extrusion;
   double thickness;
@@ -108,16 +128,14 @@ common_entity_attrs (xmlNodePtr node, const Dwg_Object *obj)
   if (!error)
     {
       newXMLcProp ("Layer", name);
-      if (dwg_version >= R_2007)
-        free (name);
+      free_table_name (name, ent->layer);
     }
 
   name = dwg_ref_get_table_name (ent->ltype, &error);
   if (!error)
     {
       newXMLcProp ("Linetype", name);
-      if (dwg_version >= R_2007)
-        free (name);
+      free_table_name (name, ent->ltype);
     }
 
   buf = doubletochar (ent->ltype_scale);
@@ -130,16 +148,14 @@ common_entity_attrs (xmlNodePtr node, const Dwg_Object *obj)
   if (!error)
     {
       newXMLcProp ("Material", name);
-      if (dwg_version >= R_2007)
-        free (name);
+      free_table_name (name, ent->material);
     }
 
   name = dwg_ref_get_table_name (ent->plotstyle, &error);
   if (!error)
     {
       newXMLcProp ("PlotStyleName", name);
-      if (dwg_version >= R_2007)
-        free (name);
+      free_table_name (name, ent->plotstyle);
     }
 
   /* Arc, Attribute, AttributeReference, BlockRef, Circle,
@@ -459,8 +475,10 @@ add_block (xmlNodePtr rootnode, const Dwg_Object *obj)
 {
   Dwg_Entity_BLOCK *block = obj->tio.entity->tio.BLOCK;
   xmlNodePtr node;
+  int isnew;
+  char *name = dwg_string_utf8 (block->name, &isnew);
 
-  if (block->name[0] != '*')
+  if (!name || name[0] != '*')
     {
       node = newXMLEntity (rootnode);
 
@@ -468,11 +486,13 @@ add_block (xmlNodePtr rootnode, const Dwg_Object *obj)
       newXMLcProp ("desc", "IAcadBlock: AutoCAD Block Interface");
       newXMLcProp ("ObjectName", "AcDbBlock");
 
-      newXMLcProp ("EffectiveName", block->name);
+      newXMLcProp ("EffectiveName", name);
 
       common_entity_attrs (node, obj);
       xmlAddChild (rootnode, node);
     }
+  if (isnew)
+    free (name);
 }
 
 /*
@@ -816,12 +836,11 @@ add_spline (xmlNodePtr rootnode, const Dwg_Object *obj)
 void
 add_text (xmlNodePtr rootnode, const Dwg_Object *obj)
 {
-  const Dwg_Version_Type dwg_version = obj->parent->header.from_version;
   Dwg_Entity_TEXT *text = obj->tio.entity->tio.TEXT;
   xmlChar *buf, *dtostring;
   xmlNodePtr node = newXMLEntity (rootnode);
   char *name;
-  int error;
+  int error, isnew;
 
   newXMLcProp ("type", "IAcadText");
   newXMLcProp ("desc", "IAcadText: AutoCAD Text Interface");
@@ -837,11 +856,13 @@ add_text (xmlNodePtr rootnode, const Dwg_Object *obj)
   if (!error)
     {
       newXMLcProp ("StyleName", name);
-      if (dwg_version >= R_2007)
-        free (name);
+      free_table_name (name, text->style);
     }
 
-  newXMLcProp ("TextString", (xmlChar *)text->text_value);
+  name = dwg_string_utf8 (text->text_value, &isnew);
+  newXMLcProp ("TextString", name);
+  if (isnew)
+    free (name);
 
   dtostring = doubletochar (text->width_factor);
   newXMLProp ("Width", dtostring);
@@ -860,13 +881,12 @@ add_text (xmlNodePtr rootnode, const Dwg_Object *obj)
 void
 add_mtext (xmlNodePtr rootnode, const Dwg_Object *obj)
 {
-  const Dwg_Version_Type dwg_version = obj->parent->header.from_version;
   Dwg_Entity_MTEXT *text = obj->tio.entity->tio.MTEXT;
   xmlChar *buf, *dtostring;
   xmlNodePtr node = newXMLEntity (rootnode);
   // double rotation;
   char *name;
-  int error;
+  int error, isnew;
 
   newXMLcProp ("type", "IAcadMText");
   newXMLcProp ("desc", "IAcadMText: AutoCAD MText Interface");
@@ -905,14 +925,16 @@ add_mtext (xmlNodePtr rootnode, const Dwg_Object *obj)
   buf = inttochar (text->linespace_style);
   newXMLProp ("LineSpacingStyle", buf);
 
-  newXMLcProp ("TextString", (xmlChar *)text->text);
+  name = dwg_string_utf8 (text->text, &isnew);
+  newXMLcProp ("TextString", name);
+  if (isnew)
+    free (name);
 
   name = dwg_ref_get_table_name (text->style, &error);
   if (!error)
     {
       newXMLcProp ("StyleName", name);
-      if (dwg_version >= R_2007)
-        free (name);
+      free_table_name (name, text->style);
     }
 
   dtostring = doubletochar (text->rect_width);

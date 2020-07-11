@@ -471,7 +471,7 @@
               {
                 VALUE_BL (book_rgb, 420);
                 if (*book_name)
-                  VALUE_TV (book_name, 430);
+                  VALUE_TEXT_U8 (book_name, 430);
               }
           }
 #elif !defined(IS_ENCODER) && !defined(IS_DECODER)

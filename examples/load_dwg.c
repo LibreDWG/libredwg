@@ -119,21 +119,9 @@ change_fingerprint (Dwg_Data *dwg, Dwg_Entity_TEXT *_obj)
   GCC46_DIAG_RESTORE
 #endif
 
-  if (dwg->header.version < R_2007)
-    {
-      if (strlen (text) < strlen (_obj->text_value))
-        strcpy (_obj->text_value, text);
-      else
-        {
-          free (_obj->text_value);
-          _obj->text_value = strdup (text);
-        }
-    }
-  else
-    {
-      free (_obj->text_value);
-      _obj->text_value = (BITCODE_TV)bit_utf8_to_TU (text, 0);
-    }
+  // the encoder converts the UTF-8 text to the target version
+  free (_obj->text_value);
+  _obj->text_value = dwg_add_u8_input (dwg, text);
   return 0;
 }
 

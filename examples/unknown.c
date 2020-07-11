@@ -107,7 +107,7 @@ static struct _bd
 static void
 bits_TV (Bit_Chain *restrict dat, struct _unknown_field *restrict g)
 {
-  bit_write_TV (dat, (char *)g->value);
+  bit_write_TV_cstr (dat, (char *)g->value);
   g->type = BITS_TV;
 }
 
@@ -289,12 +289,13 @@ bits_CMC (Bit_Chain *restrict dat, struct _unknown_field *restrict g)
           if (ng2->code >= 430 && ng2->code < 440)
             {
               color.flag |= 0x1;
-              color.name = (char *)ng2->value;
+              color.name = bit_utf8_to_T (ng2->value);
               ng2++;
             }
         }
     }
   bit_write_CMC (dat, dat, &color);
+  free (color.name);
   g->type = BITS_CMC;
 }
 
@@ -319,7 +320,7 @@ bits_ENC (Bit_Chain *restrict dat, struct _unknown_field *restrict g)
           if (ng2->code >= 430 && ng2->code < 440)
             {
               color.flag |= 0x1;
-              color.name = (char *)ng2->value;
+              color.name = bit_utf8_to_T (ng2->value);
               ng2++;
               if (ng2->code >= 440 && ng2->code < 450)
                 {
@@ -340,6 +341,7 @@ bits_ENC (Bit_Chain *restrict dat, struct _unknown_field *restrict g)
         }
     }
   bit_write_ENC (dat, dat, dat, &color);
+  free (color.name);
   g->type = BITS_ENC;
 }
 

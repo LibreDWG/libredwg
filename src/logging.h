@@ -180,7 +180,7 @@ EXPORT const char *trace_idx_name (char *restrict buf, const size_t size,
     {                                                                         \
       if (DWG_LOGLEVEL >= DWG_LOGLEVEL_##level && wstr)                       \
         {                                                                     \
-          ATTRIBUTE_ALIGNED (2) char *_u8 = bit_convert_TU (wstr);            \
+          ATTRIBUTE_ALIGNED (2) char *_u8 = bit_TU_to_utf8 (wstr);            \
           HANDLER (OUTPUT, "%s", _u8);                                        \
           free (_u8);                                                         \
         }                                                                     \
@@ -191,6 +191,23 @@ EXPORT const char *trace_idx_name (char *restrict buf, const size_t size,
   LOG_TEXT32 (TRACE, (BITCODE_TW)wstr);                                       \
   LOG_TRACE ("\" [TW %d]", dxf);                                              \
   LOG_POS
+
+/* A Dwg_String of any encoding */
+#define LOG_TRACE_T_AS(name, s, type, dxf)                                    \
+  if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)                                     \
+    {                                                                         \
+      const BITCODE_T _ts = (s);                                              \
+      if (T_IS_TU (_ts))                                                      \
+        {                                                                     \
+          LOG_TRACE_TU_AS (name, T_TU (_ts), type, dxf);                      \
+        }                                                                     \
+      else                                                                    \
+        {                                                                     \
+          LOG_TRACE ("%s: \"%s\" [" #type " %d]", name,                       \
+                     _ts ? _ts->str : "", dxf);                               \
+          LOG_POS;                                                            \
+        }                                                                     \
+    }
 #define LOG_TEXT32(level, wstr) dwg_log_text32 (level, wstr)
 
 #endif

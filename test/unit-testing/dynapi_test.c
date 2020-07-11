@@ -36,6 +36,7 @@
 #include "dwg.h"
 #include "tests_common.h"
 #include "dwg_api.h"
+#include "bits.h"
 
 /* for all objects/entities/header_vars:
    compare direct api vs dynapi values
@@ -50,7 +51,7 @@ test_header (Dwg_Data *dwg)
   BITCODE_BD bd;
   BITCODE_TV tv;
 
-#line 53 "dynapi_test.c"
+#line 54 "dynapi_test.c"
   /* @@for test_HEADER@@ */
   {
     BITCODE_RL size;
@@ -6100,7 +6101,7 @@ test_header (Dwg_Data *dwg)
     dwg_dynapi_header_set_value (dwg, "aspect_ratio", &aspect_ratio, 0);
 
   }
-#line 54 "dynapi_test.c.in"
+#line 55 "dynapi_test.c.in"
   return error;
 }
 #line 6106 "dynapi_test.c"
@@ -6892,12 +6893,17 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T bigfont_name;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "bigfont_name", &bigfont_name, NULL)
-        && bigfont_name
-           ? strEQ ((char *)bigfont_name, (char *)arcalignedtext->bigfont_name)
-           : !arcalignedtext->bigfont_name)
+        && bit_eq_T_T (bigfont_name, arcalignedtext->bigfont_name))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.bigfont_name [T] '%s' <> '%s'", bigfont_name, arcalignedtext->bigfont_name);
+      {
+        char *_s1 = bit_T_to_utf8 (bigfont_name);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->bigfont_name);
+        fail ("ARCALIGNEDTEXT.bigfont_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, bigfont_name);
+        bit_free_T_utf8 (_s2, arcalignedtext->bigfont_name);
+      }
   }
   {
     BITCODE_3BD center;
@@ -6910,16 +6916,17 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T char_spacing;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "char_spacing", &char_spacing, NULL)
-        && char_spacing == arcalignedtext->char_spacing)
+        && bit_eq_T_T (char_spacing, arcalignedtext->char_spacing))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.char_spacing [D2T] %s != %s", arcalignedtext->char_spacing, char_spacing);
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "char_spacing", &char_spacing, 0)
-        && char_spacing == arcalignedtext->char_spacing)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.char_spacing [D2T] set+1 %s != %s", arcalignedtext->char_spacing, char_spacing);
-    arcalignedtext->char_spacing--;
+      {
+        char *_s1 = bit_T_to_utf8 (char_spacing);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->char_spacing);
+        fail ("ARCALIGNEDTEXT.char_spacing [D2T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, char_spacing);
+        bit_free_T_utf8 (_s2, arcalignedtext->char_spacing);
+      }
   }
   {
     BITCODE_BS character_set;
@@ -6962,12 +6969,17 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T font_name;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "font_name", &font_name, NULL)
-        && font_name
-           ? strEQ ((char *)font_name, (char *)arcalignedtext->font_name)
-           : !arcalignedtext->font_name)
+        && bit_eq_T_T (font_name, arcalignedtext->font_name))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.font_name [T] '%s' <> '%s'", font_name, arcalignedtext->font_name);
+      {
+        char *_s1 = bit_T_to_utf8 (font_name);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->font_name);
+        fail ("ARCALIGNEDTEXT.font_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, font_name);
+        bit_free_T_utf8 (_s2, arcalignedtext->font_name);
+      }
   }
   {
     BITCODE_BS is_bold;
@@ -7047,30 +7059,32 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T left_offset;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "left_offset", &left_offset, NULL)
-        && left_offset == arcalignedtext->left_offset)
+        && bit_eq_T_T (left_offset, arcalignedtext->left_offset))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.left_offset [D2T] %s != %s", arcalignedtext->left_offset, left_offset);
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "left_offset", &left_offset, 0)
-        && left_offset == arcalignedtext->left_offset)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.left_offset [D2T] set+1 %s != %s", arcalignedtext->left_offset, left_offset);
-    arcalignedtext->left_offset--;
+      {
+        char *_s1 = bit_T_to_utf8 (left_offset);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->left_offset);
+        fail ("ARCALIGNEDTEXT.left_offset [D2T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, left_offset);
+        bit_free_T_utf8 (_s2, arcalignedtext->left_offset);
+      }
   }
   {
     BITCODE_D2T offset_from_arc;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "offset_from_arc", &offset_from_arc, NULL)
-        && offset_from_arc == arcalignedtext->offset_from_arc)
+        && bit_eq_T_T (offset_from_arc, arcalignedtext->offset_from_arc))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.offset_from_arc [D2T] %s != %s", arcalignedtext->offset_from_arc, offset_from_arc);
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "offset_from_arc", &offset_from_arc, 0)
-        && offset_from_arc == arcalignedtext->offset_from_arc)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.offset_from_arc [D2T] set+1 %s != %s", arcalignedtext->offset_from_arc, offset_from_arc);
-    arcalignedtext->offset_from_arc--;
+      {
+        char *_s1 = bit_T_to_utf8 (offset_from_arc);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->offset_from_arc);
+        fail ("ARCALIGNEDTEXT.offset_from_arc [D2T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, offset_from_arc);
+        bit_free_T_utf8 (_s2, arcalignedtext->offset_from_arc);
+      }
   }
   {
     struct _dwg_object_entity* parent;
@@ -7113,16 +7127,17 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T right_offset;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "right_offset", &right_offset, NULL)
-        && right_offset == arcalignedtext->right_offset)
+        && bit_eq_T_T (right_offset, arcalignedtext->right_offset))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.right_offset [D2T] %s != %s", arcalignedtext->right_offset, right_offset);
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "right_offset", &right_offset, 0)
-        && right_offset == arcalignedtext->right_offset)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.right_offset [D2T] set+1 %s != %s", arcalignedtext->right_offset, right_offset);
-    arcalignedtext->right_offset--;
+      {
+        char *_s1 = bit_T_to_utf8 (right_offset);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->right_offset);
+        fail ("ARCALIGNEDTEXT.right_offset [D2T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, right_offset);
+        bit_free_T_utf8 (_s2, arcalignedtext->right_offset);
+      }
   }
   {
     BITCODE_BD start_angle;
@@ -7142,12 +7157,17 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T style;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "style", &style, NULL)
-        && style
-           ? strEQ ((char *)style, (char *)arcalignedtext->style)
-           : !arcalignedtext->style)
+        && bit_eq_T_T (style, arcalignedtext->style))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.style [T] '%s' <> '%s'", style, arcalignedtext->style);
+      {
+        char *_s1 = bit_T_to_utf8 (style);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->style);
+        fail ("ARCALIGNEDTEXT.style [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, style);
+        bit_free_T_utf8 (_s2, arcalignedtext->style);
+      }
   }
   {
     BITCODE_BS text_direction;
@@ -7182,26 +7202,32 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T text_size;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "text_size", &text_size, NULL)
-        && text_size == arcalignedtext->text_size)
+        && bit_eq_T_T (text_size, arcalignedtext->text_size))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.text_size [D2T] %s != %s", arcalignedtext->text_size, text_size);
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "text_size", &text_size, 0)
-        && text_size == arcalignedtext->text_size)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.text_size [D2T] set+1 %s != %s", arcalignedtext->text_size, text_size);
-    arcalignedtext->text_size--;
+      {
+        char *_s1 = bit_T_to_utf8 (text_size);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->text_size);
+        fail ("ARCALIGNEDTEXT.text_size [D2T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_size);
+        bit_free_T_utf8 (_s2, arcalignedtext->text_size);
+      }
   }
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "text_value", &text_value, NULL)
-        && text_value
-           ? strEQ ((char *)text_value, (char *)arcalignedtext->text_value)
-           : !arcalignedtext->text_value)
+        && bit_eq_T_T (text_value, arcalignedtext->text_value))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.text_value [T] '%s' <> '%s'", text_value, arcalignedtext->text_value);
+      {
+        char *_s1 = bit_T_to_utf8 (text_value);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->text_value);
+        fail ("ARCALIGNEDTEXT.text_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_value);
+        bit_free_T_utf8 (_s2, arcalignedtext->text_value);
+      }
   }
   {
     BITCODE_BS wizard_flag;
@@ -7221,16 +7247,17 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T xscale;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "xscale", &xscale, NULL)
-        && xscale == arcalignedtext->xscale)
+        && bit_eq_T_T (xscale, arcalignedtext->xscale))
       pass ();
     else
-      fail ("ARCALIGNEDTEXT.xscale [D2T] %s != %s", arcalignedtext->xscale, xscale);
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "xscale", &xscale, 0)
-        && xscale == arcalignedtext->xscale)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.xscale [D2T] set+1 %s != %s", arcalignedtext->xscale, xscale);
-    arcalignedtext->xscale--;
+      {
+        char *_s1 = bit_T_to_utf8 (xscale);
+        char *_s2 = bit_T_to_utf8 (arcalignedtext->xscale);
+        fail ("ARCALIGNEDTEXT.xscale [D2T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, xscale);
+        bit_free_T_utf8 (_s2, arcalignedtext->xscale);
+      }
   }
   if (failed && (is_class_unstable ("ARCALIGNEDTEXT") || is_class_debugging ("ARCALIGNEDTEXT")))
     {
@@ -7611,12 +7638,17 @@ static int test_ARC_DIMENSION (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (arc_dimension, "ARC_DIMENSION", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)arc_dimension->user_text)
-           : !arc_dimension->user_text)
+        && bit_eq_T_T (user_text, arc_dimension->user_text))
       pass ();
     else
-      fail ("ARC_DIMENSION.user_text [T] '%s' <> '%s'", user_text, arc_dimension->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (arc_dimension->user_text);
+        fail ("ARC_DIMENSION.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, arc_dimension->user_text);
+      }
   }
   {
     BITCODE_3BD xline1_pt;
@@ -7726,12 +7758,17 @@ static int test_ATTDEF (const Dwg_Object *obj)
   {
     BITCODE_T default_value;
     if (dwg_dynapi_entity_value (attdef, "ATTDEF", "default_value", &default_value, NULL)
-        && default_value
-           ? strEQ ((char *)default_value, (char *)attdef->default_value)
-           : !attdef->default_value)
+        && bit_eq_T_T (default_value, attdef->default_value))
       pass ();
     else
-      fail ("ATTDEF.default_value [T] '%s' <> '%s'", default_value, attdef->default_value);
+      {
+        char *_s1 = bit_T_to_utf8 (default_value);
+        char *_s2 = bit_T_to_utf8 (attdef->default_value);
+        fail ("ATTDEF.default_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, default_value);
+        bit_free_T_utf8 (_s2, attdef->default_value);
+      }
   }
   {
     BITCODE_BD elevation;
@@ -7948,12 +7985,17 @@ static int test_ATTDEF (const Dwg_Object *obj)
   {
     BITCODE_T prompt;
     if (dwg_dynapi_entity_value (attdef, "ATTDEF", "prompt", &prompt, NULL)
-        && prompt
-           ? strEQ ((char *)prompt, (char *)attdef->prompt)
-           : !attdef->prompt)
+        && bit_eq_T_T (prompt, attdef->prompt))
       pass ();
     else
-      fail ("ATTDEF.prompt [T] '%s' <> '%s'", prompt, attdef->prompt);
+      {
+        char *_s1 = bit_T_to_utf8 (prompt);
+        char *_s2 = bit_T_to_utf8 (attdef->prompt);
+        fail ("ATTDEF.prompt [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, prompt);
+        bit_free_T_utf8 (_s2, attdef->prompt);
+      }
   }
   {
     BITCODE_RD rotation;
@@ -7981,12 +8023,17 @@ static int test_ATTDEF (const Dwg_Object *obj)
   {
     BITCODE_T tag;
     if (dwg_dynapi_entity_value (attdef, "ATTDEF", "tag", &tag, NULL)
-        && tag
-           ? strEQ ((char *)tag, (char *)attdef->tag)
-           : !attdef->tag)
+        && bit_eq_T_T (tag, attdef->tag))
       pass ();
     else
-      fail ("ATTDEF.tag [T] '%s' <> '%s'", tag, attdef->tag);
+      {
+        char *_s1 = bit_T_to_utf8 (tag);
+        char *_s2 = bit_T_to_utf8 (attdef->tag);
+        fail ("ATTDEF.tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, tag);
+        bit_free_T_utf8 (_s2, attdef->tag);
+      }
   }
   {
     BITCODE_RD thickness;
@@ -8360,22 +8407,32 @@ static int test_ATTRIB (const Dwg_Object *obj)
   {
     BITCODE_T tag;
     if (dwg_dynapi_entity_value (attrib, "ATTRIB", "tag", &tag, NULL)
-        && tag
-           ? strEQ ((char *)tag, (char *)attrib->tag)
-           : !attrib->tag)
+        && bit_eq_T_T (tag, attrib->tag))
       pass ();
     else
-      fail ("ATTRIB.tag [T] '%s' <> '%s'", tag, attrib->tag);
+      {
+        char *_s1 = bit_T_to_utf8 (tag);
+        char *_s2 = bit_T_to_utf8 (attrib->tag);
+        fail ("ATTRIB.tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, tag);
+        bit_free_T_utf8 (_s2, attrib->tag);
+      }
   }
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (attrib, "ATTRIB", "text_value", &text_value, NULL)
-        && text_value
-           ? strEQ ((char *)text_value, (char *)attrib->text_value)
-           : !attrib->text_value)
+        && bit_eq_T_T (text_value, attrib->text_value))
       pass ();
     else
-      fail ("ATTRIB.text_value [T] '%s' <> '%s'", text_value, attrib->text_value);
+      {
+        char *_s1 = bit_T_to_utf8 (text_value);
+        char *_s2 = bit_T_to_utf8 (attrib->text_value);
+        fail ("ATTRIB.text_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_value);
+        bit_free_T_utf8 (_s2, attrib->text_value);
+      }
   }
   {
     BITCODE_RD thickness;
@@ -8477,12 +8534,17 @@ static int test_BLOCK (const Dwg_Object *obj)
   {
     BITCODE_TV name;
     if (dwg_dynapi_entity_value (block, "BLOCK", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)block->name)
-           : !block->name)
+        && bit_eq_T_T (name, block->name))
       pass ();
     else
-      fail ("BLOCK.name [TV] '%s' <> '%s'", name, block->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (block->name);
+        fail ("BLOCK.name [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, block->name);
+      }
   }
   {
     struct _dwg_object_entity* parent;
@@ -8495,12 +8557,17 @@ static int test_BLOCK (const Dwg_Object *obj)
   {
     BITCODE_TV xref_pname;
     if (dwg_dynapi_entity_value (block, "BLOCK", "xref_pname", &xref_pname, NULL)
-        && xref_pname
-           ? strEQ ((char *)xref_pname, (char *)block->xref_pname)
-           : !block->xref_pname)
+        && bit_eq_T_T (xref_pname, block->xref_pname))
       pass ();
     else
-      fail ("BLOCK.xref_pname [TV] '%s' <> '%s'", xref_pname, block->xref_pname);
+      {
+        char *_s1 = bit_T_to_utf8 (xref_pname);
+        char *_s2 = bit_T_to_utf8 (block->xref_pname);
+        fail ("BLOCK.xref_pname [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, xref_pname);
+        bit_free_T_utf8 (_s2, block->xref_pname);
+      }
   }
   if (failed && (is_class_unstable ("BLOCK") || is_class_debugging ("BLOCK")))
     {
@@ -8953,12 +9020,17 @@ static int test_DIMENSION_ALIGNED (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_aligned, "DIMENSION_ALIGNED", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_aligned->user_text)
-           : !dimension_aligned->user_text)
+        && bit_eq_T_T (user_text, dimension_aligned->user_text))
       pass ();
     else
-      fail ("DIMENSION_ALIGNED.user_text [T] '%s' <> '%s'", user_text, dimension_aligned->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_aligned->user_text);
+        fail ("DIMENSION_ALIGNED.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_aligned->user_text);
+      }
   }
   {
     BITCODE_3BD xline1_pt;
@@ -9271,12 +9343,17 @@ static int test_DIMENSION_ANG2LN (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_ang2ln, "DIMENSION_ANG2LN", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_ang2ln->user_text)
-           : !dimension_ang2ln->user_text)
+        && bit_eq_T_T (user_text, dimension_ang2ln->user_text))
       pass ();
     else
-      fail ("DIMENSION_ANG2LN.user_text [T] '%s' <> '%s'", user_text, dimension_ang2ln->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_ang2ln->user_text);
+        fail ("DIMENSION_ANG2LN.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_ang2ln->user_text);
+      }
   }
   {
     BITCODE_3BD xline1end_pt;
@@ -9613,12 +9690,17 @@ static int test_DIMENSION_ANG3PT (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_ang3pt, "DIMENSION_ANG3PT", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_ang3pt->user_text)
-           : !dimension_ang3pt->user_text)
+        && bit_eq_T_T (user_text, dimension_ang3pt->user_text))
       pass ();
     else
-      fail ("DIMENSION_ANG3PT.user_text [T] '%s' <> '%s'", user_text, dimension_ang3pt->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_ang3pt->user_text);
+        fail ("DIMENSION_ANG3PT.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_ang3pt->user_text);
+      }
   }
   {
     BITCODE_3BD xline1_pt;
@@ -9962,12 +10044,17 @@ static int test_DIMENSION_DIAMETER (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_diameter, "DIMENSION_DIAMETER", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_diameter->user_text)
-           : !dimension_diameter->user_text)
+        && bit_eq_T_T (user_text, dimension_diameter->user_text))
       pass ();
     else
-      fail ("DIMENSION_DIAMETER.user_text [T] '%s' <> '%s'", user_text, dimension_diameter->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_diameter->user_text);
+        fail ("DIMENSION_DIAMETER.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_diameter->user_text);
+      }
   }
   if (failed && (is_class_unstable ("DIMENSION_DIAMETER") || is_class_debugging ("DIMENSION_DIAMETER")))
     {
@@ -10294,12 +10381,17 @@ static int test_DIMENSION_LINEAR (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_linear, "DIMENSION_LINEAR", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_linear->user_text)
-           : !dimension_linear->user_text)
+        && bit_eq_T_T (user_text, dimension_linear->user_text))
       pass ();
     else
-      fail ("DIMENSION_LINEAR.user_text [T] '%s' <> '%s'", user_text, dimension_linear->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_linear->user_text);
+        fail ("DIMENSION_LINEAR.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_linear->user_text);
+      }
   }
   {
     BITCODE_3BD xline1_pt;
@@ -10643,12 +10735,17 @@ static int test_DIMENSION_ORDINATE (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_ordinate, "DIMENSION_ORDINATE", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_ordinate->user_text)
-           : !dimension_ordinate->user_text)
+        && bit_eq_T_T (user_text, dimension_ordinate->user_text))
       pass ();
     else
-      fail ("DIMENSION_ORDINATE.user_text [T] '%s' <> '%s'", user_text, dimension_ordinate->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_ordinate->user_text);
+        fail ("DIMENSION_ORDINATE.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_ordinate->user_text);
+      }
   }
   if (failed && (is_class_unstable ("DIMENSION_ORDINATE") || is_class_debugging ("DIMENSION_ORDINATE")))
     {
@@ -10968,12 +11065,17 @@ static int test_DIMENSION_RADIUS (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_radius, "DIMENSION_RADIUS", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)dimension_radius->user_text)
-           : !dimension_radius->user_text)
+        && bit_eq_T_T (user_text, dimension_radius->user_text))
       pass ();
     else
-      fail ("DIMENSION_RADIUS.user_text [T] '%s' <> '%s'", user_text, dimension_radius->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (dimension_radius->user_text);
+        fail ("DIMENSION_RADIUS.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, dimension_radius->user_text);
+      }
   }
   if (failed && (is_class_unstable ("DIMENSION_RADIUS") || is_class_debugging ("DIMENSION_RADIUS")))
     {
@@ -12176,12 +12278,17 @@ static int test_GEOPOSITIONMARKER (const Dwg_Object *obj)
   {
     BITCODE_T notes;
     if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "notes", &notes, NULL)
-        && notes
-           ? strEQ ((char *)notes, (char *)geopositionmarker->notes)
-           : !geopositionmarker->notes)
+        && bit_eq_T_T (notes, geopositionmarker->notes))
       pass ();
     else
-      fail ("GEOPOSITIONMARKER.notes [T] '%s' <> '%s'", notes, geopositionmarker->notes);
+      {
+        char *_s1 = bit_T_to_utf8 (notes);
+        char *_s2 = bit_T_to_utf8 (geopositionmarker->notes);
+        fail ("GEOPOSITIONMARKER.notes [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, notes);
+        bit_free_T_utf8 (_s2, geopositionmarker->notes);
+      }
   }
   {
     struct _dwg_object_entity* parent;
@@ -12338,12 +12445,17 @@ static int test_HATCH (const Dwg_Object *obj)
   {
     BITCODE_T gradient_name;
     if (dwg_dynapi_entity_value (hatch, "HATCH", "gradient_name", &gradient_name, NULL)
-        && gradient_name
-           ? strEQ ((char *)gradient_name, (char *)hatch->gradient_name)
-           : !hatch->gradient_name)
+        && bit_eq_T_T (gradient_name, hatch->gradient_name))
       pass ();
     else
-      fail ("HATCH.gradient_name [T] '%s' <> '%s'", gradient_name, hatch->gradient_name);
+      {
+        char *_s1 = bit_T_to_utf8 (gradient_name);
+        char *_s2 = bit_T_to_utf8 (hatch->gradient_name);
+        fail ("HATCH.gradient_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, gradient_name);
+        bit_free_T_utf8 (_s2, hatch->gradient_name);
+      }
   }
   {
     BITCODE_BD gradient_shift;
@@ -12438,12 +12550,17 @@ static int test_HATCH (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (hatch, "HATCH", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)hatch->name)
-           : !hatch->name)
+        && bit_eq_T_T (name, hatch->name))
       pass ();
     else
-      fail ("HATCH.name [T] '%s' <> '%s'", name, hatch->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (hatch->name);
+        fail ("HATCH.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, hatch->name);
+      }
   }
   {
     BITCODE_BL num_colors;
@@ -13307,12 +13424,17 @@ static int test_INSERT (const Dwg_Object *obj)
   {
     BITCODE_TV block_name;
     if (dwg_dynapi_entity_value (insert, "INSERT", "block_name", &block_name, NULL)
-        && block_name
-           ? strEQ ((char *)block_name, (char *)insert->block_name)
-           : !insert->block_name)
+        && bit_eq_T_T (block_name, insert->block_name))
       pass ();
     else
-      fail ("INSERT.block_name [TV] '%s' <> '%s'", block_name, insert->block_name);
+      {
+        char *_s1 = bit_T_to_utf8 (block_name);
+        char *_s2 = bit_T_to_utf8 (insert->block_name);
+        fail ("INSERT.block_name [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, block_name);
+        bit_free_T_utf8 (_s2, insert->block_name);
+      }
   }
   {
     BITCODE_RD col_spacing;
@@ -13888,12 +14010,17 @@ static int test_LARGE_RADIAL_DIMENSION (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (large_radial_dimension, "LARGE_RADIAL_DIMENSION", "user_text", &user_text, NULL)
-        && user_text
-           ? strEQ ((char *)user_text, (char *)large_radial_dimension->user_text)
-           : !large_radial_dimension->user_text)
+        && bit_eq_T_T (user_text, large_radial_dimension->user_text))
       pass ();
     else
-      fail ("LARGE_RADIAL_DIMENSION.user_text [T] '%s' <> '%s'", user_text, large_radial_dimension->user_text);
+      {
+        char *_s1 = bit_T_to_utf8 (user_text);
+        char *_s2 = bit_T_to_utf8 (large_radial_dimension->user_text);
+        fail ("LARGE_RADIAL_DIMENSION.user_text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, user_text);
+        bit_free_T_utf8 (_s2, large_radial_dimension->user_text);
+      }
   }
   if (failed && (is_class_unstable ("LARGE_RADIAL_DIMENSION") || is_class_debugging ("LARGE_RADIAL_DIMENSION")))
     {
@@ -14672,12 +14799,17 @@ static int test_LIGHT (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (light, "LIGHT", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)light->name)
-           : !light->name)
+        && bit_eq_T_T (name, light->name))
       pass ();
     else
-      fail ("LIGHT.name [T] '%s' <> '%s'", name, light->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (light->name);
+        fail ("LIGHT.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, light->name);
+      }
   }
   {
     struct _dwg_object_entity* parent;
@@ -14954,12 +15086,17 @@ static int test_LIGHT (const Dwg_Object *obj)
   {
     BITCODE_T webfile;
     if (dwg_dynapi_entity_value (light, "LIGHT", "webfile", &webfile, NULL)
-        && webfile
-           ? strEQ ((char *)webfile, (char *)light->webfile)
-           : !light->webfile)
+        && bit_eq_T_T (webfile, light->webfile))
       pass ();
     else
-      fail ("LIGHT.webfile [T] '%s' <> '%s'", webfile, light->webfile);
+      {
+        char *_s1 = bit_T_to_utf8 (webfile);
+        char *_s2 = bit_T_to_utf8 (light->webfile);
+        fail ("LIGHT.webfile [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, webfile);
+        bit_free_T_utf8 (_s2, light->webfile);
+      }
   }
   {
     BITCODE_BS webfile_type;
@@ -15136,12 +15273,17 @@ static int test_LOAD (const Dwg_Object *obj)
   {
     BITCODE_TV file_name;
     if (dwg_dynapi_entity_value (load, "LOAD", "file_name", &file_name, NULL)
-        && file_name
-           ? strEQ ((char *)file_name, (char *)load->file_name)
-           : !load->file_name)
+        && bit_eq_T_T (file_name, load->file_name))
       pass ();
     else
-      fail ("LOAD.file_name [TV] '%s' <> '%s'", file_name, load->file_name);
+      {
+        char *_s1 = bit_T_to_utf8 (file_name);
+        char *_s2 = bit_T_to_utf8 (load->file_name);
+        fail ("LOAD.file_name [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, file_name);
+        bit_free_T_utf8 (_s2, load->file_name);
+      }
   }
   {
     struct _dwg_object_entity* parent;
@@ -16732,12 +16874,17 @@ static int test_MPOLYGON (const Dwg_Object *obj)
   {
     BITCODE_T gradient_name;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "gradient_name", &gradient_name, NULL)
-        && gradient_name
-           ? strEQ ((char *)gradient_name, (char *)mpolygon->gradient_name)
-           : !mpolygon->gradient_name)
+        && bit_eq_T_T (gradient_name, mpolygon->gradient_name))
       pass ();
     else
-      fail ("MPOLYGON.gradient_name [T] '%s' <> '%s'", gradient_name, mpolygon->gradient_name);
+      {
+        char *_s1 = bit_T_to_utf8 (gradient_name);
+        char *_s2 = bit_T_to_utf8 (mpolygon->gradient_name);
+        fail ("MPOLYGON.gradient_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, gradient_name);
+        bit_free_T_utf8 (_s2, mpolygon->gradient_name);
+      }
   }
   {
     BITCODE_BD gradient_shift;
@@ -16825,12 +16972,17 @@ static int test_MPOLYGON (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)mpolygon->name)
-           : !mpolygon->name)
+        && bit_eq_T_T (name, mpolygon->name))
       pass ();
     else
-      fail ("MPOLYGON.name [T] '%s' <> '%s'", name, mpolygon->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (mpolygon->name);
+        fail ("MPOLYGON.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, mpolygon->name);
+      }
   }
   {
     BITCODE_BL num_boundary_handles;
@@ -17402,12 +17554,17 @@ static int test_MTEXT (const Dwg_Object *obj)
   {
     BITCODE_T text;
     if (dwg_dynapi_entity_value (mtext, "MTEXT", "text", &text, NULL)
-        && text
-           ? strEQ ((char *)text, (char *)mtext->text)
-           : !mtext->text)
+        && bit_eq_T_T (text, mtext->text))
       pass ();
     else
-      fail ("MTEXT.text [T] '%s' <> '%s'", text, mtext->text);
+      {
+        char *_s1 = bit_T_to_utf8 (text);
+        char *_s2 = bit_T_to_utf8 (mtext->text);
+        fail ("MTEXT.text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text);
+        bit_free_T_utf8 (_s2, mtext->text);
+      }
   }
   {
     BITCODE_BD text_height;
@@ -18654,12 +18811,17 @@ static int test_OLE2FRAME (const Dwg_Object *obj)
   {
     BITCODE_T oleclient;
     if (dwg_dynapi_entity_value (ole2frame, "OLE2FRAME", "oleclient", &oleclient, NULL)
-        && oleclient
-           ? strEQ ((char *)oleclient, (char *)ole2frame->oleclient)
-           : !ole2frame->oleclient)
+        && bit_eq_T_T (oleclient, ole2frame->oleclient))
       pass ();
     else
-      fail ("OLE2FRAME.oleclient [T] '%s' <> '%s'", oleclient, ole2frame->oleclient);
+      {
+        char *_s1 = bit_T_to_utf8 (oleclient);
+        char *_s2 = bit_T_to_utf8 (ole2frame->oleclient);
+        fail ("OLE2FRAME.oleclient [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, oleclient);
+        bit_free_T_utf8 (_s2, ole2frame->oleclient);
+      }
   }
   {
     BITCODE_BS oleversion;
@@ -19670,12 +19832,17 @@ static int test_POINTCLOUD (const Dwg_Object *obj)
   {
     BITCODE_T saved_filename;
     if (dwg_dynapi_entity_value (pointcloud, "POINTCLOUD", "saved_filename", &saved_filename, NULL)
-        && saved_filename
-           ? strEQ ((char *)saved_filename, (char *)pointcloud->saved_filename)
-           : !pointcloud->saved_filename)
+        && bit_eq_T_T (saved_filename, pointcloud->saved_filename))
       pass ();
     else
-      fail ("POINTCLOUD.saved_filename [T] '%s' <> '%s'", saved_filename, pointcloud->saved_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (saved_filename);
+        char *_s2 = bit_T_to_utf8 (pointcloud->saved_filename);
+        fail ("POINTCLOUD.saved_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, saved_filename);
+        bit_free_T_utf8 (_s2, pointcloud->saved_filename);
+      }
   }
   {
     BITCODE_B show_clipping;
@@ -19708,24 +19875,29 @@ static int test_POINTCLOUD (const Dwg_Object *obj)
     pointcloud->show_intensity--;
   }
   {
-    BITCODE_TV* source_files;
+    BITCODE_T* source_files;
     BITCODE_BL count = 0;
     if (dwg_dynapi_entity_value (pointcloud, "POINTCLOUD", "num_source_files", &count, NULL)
         && dwg_dynapi_entity_value (pointcloud, "POINTCLOUD", "source_files", &source_files, NULL)
         && source_files == pointcloud->source_files)
       pass ();
     else
-      fail ("POINTCLOUD.source_files [TV*] * %u num_source_files", count);
+      fail ("POINTCLOUD.source_files [T*] * %u num_source_files", count);
   }
   {
     BITCODE_T ucs_name;
     if (dwg_dynapi_entity_value (pointcloud, "POINTCLOUD", "ucs_name", &ucs_name, NULL)
-        && ucs_name
-           ? strEQ ((char *)ucs_name, (char *)pointcloud->ucs_name)
-           : !pointcloud->ucs_name)
+        && bit_eq_T_T (ucs_name, pointcloud->ucs_name))
       pass ();
     else
-      fail ("POINTCLOUD.ucs_name [T] '%s' <> '%s'", ucs_name, pointcloud->ucs_name);
+      {
+        char *_s1 = bit_T_to_utf8 (ucs_name);
+        char *_s2 = bit_T_to_utf8 (pointcloud->ucs_name);
+        fail ("POINTCLOUD.ucs_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, ucs_name);
+        bit_free_T_utf8 (_s2, pointcloud->ucs_name);
+      }
   }
   {
     BITCODE_3BD ucs_origin;
@@ -19795,12 +19967,17 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T classification_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "classification_colorscheme", &classification_colorscheme, NULL)
-        && classification_colorscheme
-           ? strEQ ((char *)classification_colorscheme, (char *)pointcloudex->classification_colorscheme)
-           : !pointcloudex->classification_colorscheme)
+        && bit_eq_T_T (classification_colorscheme, pointcloudex->classification_colorscheme))
       pass ();
     else
-      fail ("POINTCLOUDEX.classification_colorscheme [T] '%s' <> '%s'", classification_colorscheme, pointcloudex->classification_colorscheme);
+      {
+        char *_s1 = bit_T_to_utf8 (classification_colorscheme);
+        char *_s2 = bit_T_to_utf8 (pointcloudex->classification_colorscheme);
+        fail ("POINTCLOUDEX.classification_colorscheme [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classification_colorscheme);
+        bit_free_T_utf8 (_s2, pointcloudex->classification_colorscheme);
+      }
   }
   {
     Dwg_POINTCLOUDEX_Croppings* croppings;
@@ -19815,12 +19992,17 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T cur_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "cur_colorscheme", &cur_colorscheme, NULL)
-        && cur_colorscheme
-           ? strEQ ((char *)cur_colorscheme, (char *)pointcloudex->cur_colorscheme)
-           : !pointcloudex->cur_colorscheme)
+        && bit_eq_T_T (cur_colorscheme, pointcloudex->cur_colorscheme))
       pass ();
     else
-      fail ("POINTCLOUDEX.cur_colorscheme [T] '%s' <> '%s'", cur_colorscheme, pointcloudex->cur_colorscheme);
+      {
+        char *_s1 = bit_T_to_utf8 (cur_colorscheme);
+        char *_s2 = bit_T_to_utf8 (pointcloudex->cur_colorscheme);
+        fail ("POINTCLOUDEX.cur_colorscheme [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, cur_colorscheme);
+        bit_free_T_utf8 (_s2, pointcloudex->cur_colorscheme);
+      }
   }
   {
     BITCODE_B elevation_apply_to_fixed_range;
@@ -19931,12 +20113,17 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T intensity_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "intensity_colorscheme", &intensity_colorscheme, NULL)
-        && intensity_colorscheme
-           ? strEQ ((char *)intensity_colorscheme, (char *)pointcloudex->intensity_colorscheme)
-           : !pointcloudex->intensity_colorscheme)
+        && bit_eq_T_T (intensity_colorscheme, pointcloudex->intensity_colorscheme))
       pass ();
     else
-      fail ("POINTCLOUDEX.intensity_colorscheme [T] '%s' <> '%s'", intensity_colorscheme, pointcloudex->intensity_colorscheme);
+      {
+        char *_s1 = bit_T_to_utf8 (intensity_colorscheme);
+        char *_s2 = bit_T_to_utf8 (pointcloudex->intensity_colorscheme);
+        fail ("POINTCLOUDEX.intensity_colorscheme [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, intensity_colorscheme);
+        bit_free_T_utf8 (_s2, pointcloudex->intensity_colorscheme);
+      }
   }
   {
     BITCODE_BL intensity_max;
@@ -20001,12 +20188,17 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)pointcloudex->name)
-           : !pointcloudex->name)
+        && bit_eq_T_T (name, pointcloudex->name))
       pass ();
     else
-      fail ("POINTCLOUDEX.name [T] '%s' <> '%s'", name, pointcloudex->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (pointcloudex->name);
+        fail ("POINTCLOUDEX.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, pointcloudex->name);
+      }
   }
   {
     BITCODE_BL num_croppings;
@@ -20287,12 +20479,17 @@ static int test_POLYLINE_2D (const Dwg_Object *obj)
   {
     BITCODE_TV extra_r11_text;
     if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_text", &extra_r11_text, NULL)
-        && extra_r11_text
-           ? strEQ ((char *)extra_r11_text, (char *)polyline_2d->extra_r11_text)
-           : !polyline_2d->extra_r11_text)
+        && bit_eq_T_T (extra_r11_text, polyline_2d->extra_r11_text))
       pass ();
     else
-      fail ("POLYLINE_2D.extra_r11_text [TV] '%s' <> '%s'", extra_r11_text, polyline_2d->extra_r11_text);
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_2d->extra_r11_text);
+        fail ("POLYLINE_2D.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_2d->extra_r11_text);
+      }
   }
   {
     BITCODE_BE extrusion;
@@ -21993,12 +22190,17 @@ static int test_RTEXT (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (rtext, "RTEXT", "text_value", &text_value, NULL)
-        && text_value
-           ? strEQ ((char *)text_value, (char *)rtext->text_value)
-           : !rtext->text_value)
+        && bit_eq_T_T (text_value, rtext->text_value))
       pass ();
     else
-      fail ("RTEXT.text_value [T] '%s' <> '%s'", text_value, rtext->text_value);
+      {
+        char *_s1 = bit_T_to_utf8 (text_value);
+        char *_s2 = bit_T_to_utf8 (rtext->text_value);
+        fail ("RTEXT.text_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_value);
+        bit_free_T_utf8 (_s2, rtext->text_value);
+      }
   }
   if (failed && (is_class_unstable ("RTEXT") || is_class_debugging ("RTEXT")))
     {
@@ -22084,12 +22286,17 @@ static int test_SECTIONOBJECT (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (sectionobject, "SECTIONOBJECT", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)sectionobject->name)
-           : !sectionobject->name)
+        && bit_eq_T_T (name, sectionobject->name))
       pass ();
     else
-      fail ("SECTIONOBJECT.name [T] '%s' <> '%s'", name, sectionobject->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (sectionobject->name);
+        fail ("SECTIONOBJECT.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, sectionobject->name);
+      }
   }
   {
     BITCODE_BL num_blverts;
@@ -25341,12 +25548,17 @@ static int test_TEXT (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (text, "TEXT", "text_value", &text_value, NULL)
-        && text_value
-           ? strEQ ((char *)text_value, (char *)text->text_value)
-           : !text->text_value)
+        && bit_eq_T_T (text_value, text->text_value))
       pass ();
     else
-      fail ("TEXT.text_value [T] '%s' <> '%s'", text_value, text->text_value);
+      {
+        char *_s1 = bit_T_to_utf8 (text_value);
+        char *_s2 = bit_T_to_utf8 (text->text_value);
+        fail ("TEXT.text_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_value);
+        bit_free_T_utf8 (_s2, text->text_value);
+      }
   }
   {
     BITCODE_RD thickness;
@@ -25476,12 +25688,17 @@ static int test_TOLERANCE (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (tolerance, "TOLERANCE", "text_value", &text_value, NULL)
-        && text_value
-           ? strEQ ((char *)text_value, (char *)tolerance->text_value)
-           : !tolerance->text_value)
+        && bit_eq_T_T (text_value, tolerance->text_value))
       pass ();
     else
-      fail ("TOLERANCE.text_value [T] '%s' <> '%s'", text_value, tolerance->text_value);
+      {
+        char *_s1 = bit_T_to_utf8 (text_value);
+        char *_s2 = bit_T_to_utf8 (tolerance->text_value);
+        fail ("TOLERANCE.text_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_value);
+        bit_free_T_utf8 (_s2, tolerance->text_value);
+      }
   }
   {
     BITCODE_BS unknown_short;
@@ -26294,12 +26511,17 @@ static int test_VIEWPORT (const Dwg_Object *obj)
   {
     BITCODE_T style_sheet;
     if (dwg_dynapi_entity_value (viewport, "VIEWPORT", "style_sheet", &style_sheet, NULL)
-        && style_sheet
-           ? strEQ ((char *)style_sheet, (char *)viewport->style_sheet)
-           : !viewport->style_sheet)
+        && bit_eq_T_T (style_sheet, viewport->style_sheet))
       pass ();
     else
-      fail ("VIEWPORT.style_sheet [T] '%s' <> '%s'", style_sheet, viewport->style_sheet);
+      {
+        char *_s1 = bit_T_to_utf8 (style_sheet);
+        char *_s2 = bit_T_to_utf8 (viewport->style_sheet);
+        fail ("VIEWPORT.style_sheet [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, style_sheet);
+        bit_free_T_utf8 (_s2, viewport->style_sheet);
+      }
   }
   {
     BITCODE_H sun;
@@ -30573,14 +30795,19 @@ static int test_APPID (const Dwg_Object *obj)
     appid->is_xref_resolved--;
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (appid, "APPID", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)appid->name)
-           : !appid->name)
+        && bit_eq_T_T (name, appid->name))
       pass ();
     else
-      fail ("APPID.name [TV] '%s' <> '%s'", name, appid->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (appid->name);
+        fail ("APPID.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, appid->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -31409,12 +31636,17 @@ static int test_ASSOCACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocactionparam, "ASSOCACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocactionparam->name)
-           : !assocactionparam->name)
+        && bit_eq_T_T (name, assocactionparam->name))
       pass ();
     else
-      fail ("ASSOCACTIONPARAM.name [T] '%s' <> '%s'", name, assocactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocactionparam->name);
+        fail ("ASSOCACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocactionparam->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -31594,12 +31826,17 @@ static int test_ASSOCARRAYACTIONBODY (const Dwg_Object *obj)
   {
     BITCODE_T paramblock;
     if (dwg_dynapi_entity_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "paramblock", &paramblock, NULL)
-        && paramblock
-           ? strEQ ((char *)paramblock, (char *)assocarrayactionbody->paramblock)
-           : !assocarrayactionbody->paramblock)
+        && bit_eq_T_T (paramblock, assocarrayactionbody->paramblock))
       pass ();
     else
-      fail ("ASSOCARRAYACTIONBODY.paramblock [T] '%s' <> '%s'", paramblock, assocarrayactionbody->paramblock);
+      {
+        char *_s1 = bit_T_to_utf8 (paramblock);
+        char *_s2 = bit_T_to_utf8 (assocarrayactionbody->paramblock);
+        fail ("ASSOCARRAYACTIONBODY.paramblock [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, paramblock);
+        bit_free_T_utf8 (_s2, assocarrayactionbody->paramblock);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -31703,12 +31940,17 @@ static int test_ASSOCARRAYMODIFYACTIONBODY (const Dwg_Object *obj)
   {
     BITCODE_T paramblock;
     if (dwg_dynapi_entity_value (assocarraymodifyactionbody, "ASSOCARRAYMODIFYACTIONBODY", "paramblock", &paramblock, NULL)
-        && paramblock
-           ? strEQ ((char *)paramblock, (char *)assocarraymodifyactionbody->paramblock)
-           : !assocarraymodifyactionbody->paramblock)
+        && bit_eq_T_T (paramblock, assocarraymodifyactionbody->paramblock))
       pass ();
     else
-      fail ("ASSOCARRAYMODIFYACTIONBODY.paramblock [T] '%s' <> '%s'", paramblock, assocarraymodifyactionbody->paramblock);
+      {
+        char *_s1 = bit_T_to_utf8 (paramblock);
+        char *_s2 = bit_T_to_utf8 (assocarraymodifyactionbody->paramblock);
+        fail ("ASSOCARRAYMODIFYACTIONBODY.paramblock [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, paramblock);
+        bit_free_T_utf8 (_s2, assocarraymodifyactionbody->paramblock);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -32002,12 +32244,17 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocasmbodyactionparam->name)
-           : !assocasmbodyactionparam->name)
+        && bit_eq_T_T (name, assocasmbodyactionparam->name))
       pass ();
     else
-      fail ("ASSOCASMBODYACTIONPARAM.name [T] '%s' <> '%s'", name, assocasmbodyactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocasmbodyactionparam->name);
+        fail ("ASSOCASMBODYACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocasmbodyactionparam->name);
+      }
   }
   {
     BITCODE_BL num_blocks;
@@ -32514,12 +32761,17 @@ static int test_ASSOCCOMPOUNDACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assoccompoundactionparam, "ASSOCCOMPOUNDACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assoccompoundactionparam->name)
-           : !assoccompoundactionparam->name)
+        && bit_eq_T_T (name, assoccompoundactionparam->name))
       pass ();
     else
-      fail ("ASSOCCOMPOUNDACTIONPARAM.name [T] '%s' <> '%s'", name, assoccompoundactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assoccompoundactionparam->name);
+        fail ("ASSOCCOMPOUNDACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assoccompoundactionparam->name);
+      }
   }
   {
     BITCODE_BL num_params;
@@ -32695,12 +32947,17 @@ static int test_ASSOCDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocdependency, "ASSOCDEPENDENCY", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocdependency->name)
-           : !assocdependency->name)
+        && bit_eq_T_T (name, assocdependency->name))
       pass ();
     else
-      fail ("ASSOCDEPENDENCY.name [T] '%s' <> '%s'", name, assocdependency->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocdependency->name);
+        fail ("ASSOCDEPENDENCY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocdependency->name);
+      }
   }
   {
     BITCODE_H node;
@@ -32821,12 +33078,17 @@ static int test_ASSOCDIMDEPENDENCYBODY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocdimdependencybody, "ASSOCDIMDEPENDENCYBODY", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocdimdependencybody->name)
-           : !assocdimdependencybody->name)
+        && bit_eq_T_T (name, assocdimdependencybody->name))
       pass ();
     else
-      fail ("ASSOCDIMDEPENDENCYBODY.name [T] '%s' <> '%s'", name, assocdimdependencybody->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocdimdependencybody->name);
+        fail ("ASSOCDIMDEPENDENCYBODY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocdimdependencybody->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -32965,12 +33227,17 @@ static int test_ASSOCEDGEACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocedgeactionparam->name)
-           : !assocedgeactionparam->name)
+        && bit_eq_T_T (name, assocedgeactionparam->name))
       pass ();
     else
-      fail ("ASSOCEDGEACTIONPARAM.name [T] '%s' <> '%s'", name, assocedgeactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocedgeactionparam->name);
+        fail ("ASSOCEDGEACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocedgeactionparam->name);
+      }
   }
   {
     BITCODE_BL num_curves;
@@ -33440,12 +33707,17 @@ static int test_ASSOCFACEACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocfaceactionparam, "ASSOCFACEACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocfaceactionparam->name)
-           : !assocfaceactionparam->name)
+        && bit_eq_T_T (name, assocfaceactionparam->name))
       pass ();
     else
-      fail ("ASSOCFACEACTIONPARAM.name [T] '%s' <> '%s'", name, assocfaceactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocfaceactionparam->name);
+        fail ("ASSOCFACEACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocfaceactionparam->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -33602,12 +33874,17 @@ static int test_ASSOCGEOMDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T assocdep_name;
     if (dwg_dynapi_entity_value (assocgeomdependency, "ASSOCGEOMDEPENDENCY", "assocdep.name", &assocdep_name, NULL)
-        && assocdep_name
-           ? strEQ ((char *)assocdep_name, (char *)assocgeomdependency->assocdep.name)
-           : !assocgeomdependency->assocdep.name)
+        && bit_eq_T_T (assocdep_name, assocgeomdependency->assocdep.name))
       pass ();
     else
-      fail ("ASSOCGEOMDEPENDENCY.assocdep.name [T] '%s' <> '%s'", assocdep_name, assocgeomdependency->assocdep.name);
+      {
+        char *_s1 = bit_T_to_utf8 (assocdep_name);
+        char *_s2 = bit_T_to_utf8 (assocgeomdependency->assocdep.name);
+        fail ("ASSOCGEOMDEPENDENCY.assocdep.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, assocdep_name);
+        bit_free_T_utf8 (_s2, assocgeomdependency->assocdep.name);
+      }
   }
   {
     BITCODE_BL class_code;
@@ -33642,12 +33919,17 @@ static int test_ASSOCGEOMDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocgeomdependency, "ASSOCGEOMDEPENDENCY", "classname", &classname, NULL)
-        && classname
-           ? strEQ ((char *)classname, (char *)assocgeomdependency->classname)
-           : !assocgeomdependency->classname)
+        && bit_eq_T_T (classname, assocgeomdependency->classname))
       pass ();
     else
-      fail ("ASSOCGEOMDEPENDENCY.classname [T] '%s' <> '%s'", classname, assocgeomdependency->classname);
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocgeomdependency->classname);
+        fail ("ASSOCGEOMDEPENDENCY.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocgeomdependency->classname);
+      }
   }
   {
     BITCODE_B dependent_on_compound_object;
@@ -34367,12 +34649,17 @@ static int test_ASSOCOBJECTACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocobjectactionparam, "ASSOCOBJECTACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocobjectactionparam->name)
-           : !assocobjectactionparam->name)
+        && bit_eq_T_T (name, assocobjectactionparam->name))
       pass ();
     else
-      fail ("ASSOCOBJECTACTIONPARAM.name [T] '%s' <> '%s'", name, assocobjectactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocobjectactionparam->name);
+        fail ("ASSOCOBJECTACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocobjectactionparam->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -34745,12 +35032,17 @@ static int test_ASSOCOSNAPPOINTREFACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocosnappointrefactionparam, "ASSOCOSNAPPOINTREFACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocosnappointrefactionparam->name)
-           : !assocosnappointrefactionparam->name)
+        && bit_eq_T_T (name, assocosnappointrefactionparam->name))
       pass ();
     else
-      fail ("ASSOCOSNAPPOINTREFACTIONPARAM.name [T] '%s' <> '%s'", name, assocosnappointrefactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocosnappointrefactionparam->name);
+        fail ("ASSOCOSNAPPOINTREFACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocosnappointrefactionparam->name);
+      }
   }
   {
     BITCODE_BL num_params;
@@ -35013,12 +35305,17 @@ static int test_ASSOCPATHACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocpathactionparam, "ASSOCPATHACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocpathactionparam->name)
-           : !assocpathactionparam->name)
+        && bit_eq_T_T (name, assocpathactionparam->name))
       pass ();
     else
-      fail ("ASSOCPATHACTIONPARAM.name [T] '%s' <> '%s'", name, assocpathactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocpathactionparam->name);
+        fail ("ASSOCPATHACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocpathactionparam->name);
+      }
   }
   {
     BITCODE_BL num_params;
@@ -35486,12 +35783,17 @@ static int test_ASSOCPOINTREFACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocpointrefactionparam, "ASSOCPOINTREFACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocpointrefactionparam->name)
-           : !assocpointrefactionparam->name)
+        && bit_eq_T_T (name, assocpointrefactionparam->name))
       pass ();
     else
-      fail ("ASSOCPOINTREFACTIONPARAM.name [T] '%s' <> '%s'", name, assocpointrefactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocpointrefactionparam->name);
+        fail ("ASSOCPOINTREFACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocpointrefactionparam->name);
+      }
   }
   {
     BITCODE_BL num_params;
@@ -36036,12 +36338,17 @@ static int test_ASSOCVALUEDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T assocdep_name;
     if (dwg_dynapi_entity_value (assocvaluedependency, "ASSOCVALUEDEPENDENCY", "assocdep.name", &assocdep_name, NULL)
-        && assocdep_name
-           ? strEQ ((char *)assocdep_name, (char *)assocvaluedependency->assocdep.name)
-           : !assocvaluedependency->assocdep.name)
+        && bit_eq_T_T (assocdep_name, assocvaluedependency->assocdep.name))
       pass ();
     else
-      fail ("ASSOCVALUEDEPENDENCY.assocdep.name [T] '%s' <> '%s'", assocdep_name, assocvaluedependency->assocdep.name);
+      {
+        char *_s1 = bit_T_to_utf8 (assocdep_name);
+        char *_s2 = bit_T_to_utf8 (assocvaluedependency->assocdep.name);
+        fail ("ASSOCVALUEDEPENDENCY.assocdep.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, assocdep_name);
+        bit_free_T_utf8 (_s2, assocvaluedependency->assocdep.name);
+      }
   }
   {
     BITCODE_BL class_version;
@@ -36061,12 +36368,17 @@ static int test_ASSOCVALUEDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocvaluedependency, "ASSOCVALUEDEPENDENCY", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocvaluedependency->name)
-           : !assocvaluedependency->name)
+        && bit_eq_T_T (name, assocvaluedependency->name))
       pass ();
     else
-      fail ("ASSOCVALUEDEPENDENCY.name [T] '%s' <> '%s'", name, assocvaluedependency->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocvaluedependency->name);
+        fail ("ASSOCVALUEDEPENDENCY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocvaluedependency->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -36143,12 +36455,17 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T cached_value;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "cached_value", &cached_value, NULL)
-        && cached_value
-           ? strEQ ((char *)cached_value, (char *)assocvariable->cached_value)
-           : !assocvariable->cached_value)
+        && bit_eq_T_T (cached_value, assocvariable->cached_value))
       pass ();
     else
-      fail ("ASSOCVARIABLE.cached_value [T] '%s' <> '%s'", cached_value, assocvariable->cached_value);
+      {
+        char *_s1 = bit_T_to_utf8 (cached_value);
+        char *_s2 = bit_T_to_utf8 (assocvariable->cached_value);
+        fail ("ASSOCVARIABLE.cached_value [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, cached_value);
+        bit_free_T_utf8 (_s2, assocvariable->cached_value);
+      }
   }
   {
     BITCODE_BS class_version;
@@ -36178,32 +36495,47 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T desc;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "desc", &desc, NULL)
-        && desc
-           ? strEQ ((char *)desc, (char *)assocvariable->desc)
-           : !assocvariable->desc)
+        && bit_eq_T_T (desc, assocvariable->desc))
       pass ();
     else
-      fail ("ASSOCVARIABLE.desc [T] '%s' <> '%s'", desc, assocvariable->desc);
+      {
+        char *_s1 = bit_T_to_utf8 (desc);
+        char *_s2 = bit_T_to_utf8 (assocvariable->desc);
+        fail ("ASSOCVARIABLE.desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, desc);
+        bit_free_T_utf8 (_s2, assocvariable->desc);
+      }
   }
   {
     BITCODE_T evaluator;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "evaluator", &evaluator, NULL)
-        && evaluator
-           ? strEQ ((char *)evaluator, (char *)assocvariable->evaluator)
-           : !assocvariable->evaluator)
+        && bit_eq_T_T (evaluator, assocvariable->evaluator))
       pass ();
     else
-      fail ("ASSOCVARIABLE.evaluator [T] '%s' <> '%s'", evaluator, assocvariable->evaluator);
+      {
+        char *_s1 = bit_T_to_utf8 (evaluator);
+        char *_s2 = bit_T_to_utf8 (assocvariable->evaluator);
+        fail ("ASSOCVARIABLE.evaluator [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, evaluator);
+        bit_free_T_utf8 (_s2, assocvariable->evaluator);
+      }
   }
   {
     BITCODE_T expression;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "expression", &expression, NULL)
-        && expression
-           ? strEQ ((char *)expression, (char *)assocvariable->expression)
-           : !assocvariable->expression)
+        && bit_eq_T_T (expression, assocvariable->expression))
       pass ();
     else
-      fail ("ASSOCVARIABLE.expression [T] '%s' <> '%s'", expression, assocvariable->expression);
+      {
+        char *_s1 = bit_T_to_utf8 (expression);
+        char *_s2 = bit_T_to_utf8 (assocvariable->expression);
+        fail ("ASSOCVARIABLE.expression [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expression);
+        bit_free_T_utf8 (_s2, assocvariable->expression);
+      }
   }
   {
     BITCODE_B flag;
@@ -36268,12 +36600,17 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocvariable->name)
-           : !assocvariable->name)
+        && bit_eq_T_T (name, assocvariable->name))
       pass ();
     else
-      fail ("ASSOCVARIABLE.name [T] '%s' <> '%s'", name, assocvariable->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocvariable->name);
+        fail ("ASSOCVARIABLE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocvariable->name);
+      }
   }
   {
     BITCODE_BL num_deps;
@@ -36478,12 +36815,17 @@ static int test_ASSOCVERTEXACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocvertexactionparam, "ASSOCVERTEXACTIONPARAM", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)assocvertexactionparam->name)
-           : !assocvertexactionparam->name)
+        && bit_eq_T_T (name, assocvertexactionparam->name))
       pass ();
     else
-      fail ("ASSOCVERTEXACTIONPARAM.name [T] '%s' <> '%s'", name, assocvertexactionparam->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocvertexactionparam->name);
+        fail ("ASSOCVERTEXACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocvertexactionparam->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -36725,32 +37067,47 @@ static int test_BLOCKALIGNEDCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockalignedconstraintparameter, "BLOCKALIGNEDCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blockalignedconstraintparameter->expr_description)
-           : !blockalignedconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blockalignedconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKALIGNEDCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blockalignedconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blockalignedconstraintparameter->expr_description);
+        fail ("BLOCKALIGNEDCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blockalignedconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockalignedconstraintparameter, "BLOCKALIGNEDCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blockalignedconstraintparameter->expr_name)
-           : !blockalignedconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blockalignedconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKALIGNEDCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blockalignedconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blockalignedconstraintparameter->expr_name);
+        fail ("BLOCKALIGNEDCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blockalignedconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockalignedconstraintparameter, "BLOCKALIGNEDCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockalignedconstraintparameter->name)
-           : !blockalignedconstraintparameter->name)
+        && bit_eq_T_T (name, blockalignedconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKALIGNEDCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blockalignedconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockalignedconstraintparameter->name);
+        fail ("BLOCKALIGNEDCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockalignedconstraintparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -37012,12 +37369,17 @@ static int test_BLOCKALIGNMENTGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockalignmentgrip, "BLOCKALIGNMENTGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockalignmentgrip->name)
-           : !blockalignmentgrip->name)
+        && bit_eq_T_T (name, blockalignmentgrip->name))
       pass ();
     else
-      fail ("BLOCKALIGNMENTGRIP.name [T] '%s' <> '%s'", name, blockalignmentgrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockalignmentgrip->name);
+        fail ("BLOCKALIGNMENTGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockalignmentgrip->name);
+      }
   }
   {
     BITCODE_3BD orientation;
@@ -37171,12 +37533,17 @@ static int test_BLOCKALIGNMENTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockalignmentparameter, "BLOCKALIGNMENTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockalignmentparameter->name)
-           : !blockalignmentparameter->name)
+        && bit_eq_T_T (name, blockalignmentparameter->name))
       pass ();
     else
-      fail ("BLOCKALIGNMENTPARAMETER.name [T] '%s' <> '%s'", name, blockalignmentparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockalignmentparameter->name);
+        fail ("BLOCKALIGNMENTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockalignmentparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -37434,32 +37801,47 @@ static int test_BLOCKANGULARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockangularconstraintparameter, "BLOCKANGULARCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blockangularconstraintparameter->expr_description)
-           : !blockangularconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blockangularconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKANGULARCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blockangularconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blockangularconstraintparameter->expr_description);
+        fail ("BLOCKANGULARCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blockangularconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockangularconstraintparameter, "BLOCKANGULARCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blockangularconstraintparameter->expr_name)
-           : !blockangularconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blockangularconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKANGULARCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blockangularconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blockangularconstraintparameter->expr_name);
+        fail ("BLOCKANGULARCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blockangularconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockangularconstraintparameter, "BLOCKANGULARCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockangularconstraintparameter->name)
-           : !blockangularconstraintparameter->name)
+        && bit_eq_T_T (name, blockangularconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKANGULARCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blockangularconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockangularconstraintparameter->name);
+        fail ("BLOCKANGULARCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockangularconstraintparameter->name);
+      }
   }
   {
     BITCODE_B orientation_on_both_grips;
@@ -37705,12 +38087,17 @@ static int test_BLOCKARRAYACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockarrayaction, "BLOCKARRAYACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockarrayaction->name)
-           : !blockarrayaction->name)
+        && bit_eq_T_T (name, blockarrayaction->name))
       pass ();
     else
-      fail ("BLOCKARRAYACTION.name [T] '%s' <> '%s'", name, blockarrayaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockarrayaction->name);
+        fail ("BLOCKARRAYACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockarrayaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -37870,12 +38257,17 @@ static int test_BLOCKBASEPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockbasepointparameter, "BLOCKBASEPOINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockbasepointparameter->name)
-           : !blockbasepointparameter->name)
+        && bit_eq_T_T (name, blockbasepointparameter->name))
       pass ();
     else
-      fail ("BLOCKBASEPOINTPARAMETER.name [T] '%s' <> '%s'", name, blockbasepointparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockbasepointparameter->name);
+        fail ("BLOCKBASEPOINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockbasepointparameter->name);
+      }
   }
   {
     BITCODE_BL next_nodeid;
@@ -38083,32 +38475,47 @@ static int test_BLOCKDIAMETRICCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockdiametricconstraintparameter, "BLOCKDIAMETRICCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blockdiametricconstraintparameter->expr_description)
-           : !blockdiametricconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blockdiametricconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKDIAMETRICCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blockdiametricconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blockdiametricconstraintparameter->expr_description);
+        fail ("BLOCKDIAMETRICCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blockdiametricconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockdiametricconstraintparameter, "BLOCKDIAMETRICCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blockdiametricconstraintparameter->expr_name)
-           : !blockdiametricconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blockdiametricconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKDIAMETRICCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blockdiametricconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blockdiametricconstraintparameter->expr_name);
+        fail ("BLOCKDIAMETRICCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blockdiametricconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockdiametricconstraintparameter, "BLOCKDIAMETRICCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockdiametricconstraintparameter->name)
-           : !blockdiametricconstraintparameter->name)
+        && bit_eq_T_T (name, blockdiametricconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKDIAMETRICCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blockdiametricconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockdiametricconstraintparameter->name);
+        fail ("BLOCKDIAMETRICCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockdiametricconstraintparameter->name);
+      }
   }
   {
     BITCODE_B orientation_on_both_grips;
@@ -38384,12 +38791,17 @@ static int test_BLOCKFLIPACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockflipaction, "BLOCKFLIPACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockflipaction->name)
-           : !blockflipaction->name)
+        && bit_eq_T_T (name, blockflipaction->name))
       pass ();
     else
-      fail ("BLOCKFLIPACTION.name [T] '%s' <> '%s'", name, blockflipaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockflipaction->name);
+        fail ("BLOCKFLIPACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockflipaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -38585,12 +38997,17 @@ static int test_BLOCKFLIPGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockflipgrip, "BLOCKFLIPGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockflipgrip->name)
-           : !blockflipgrip->name)
+        && bit_eq_T_T (name, blockflipgrip->name))
       pass ();
     else
-      fail ("BLOCKFLIPGRIP.name [T] '%s' <> '%s'", name, blockflipgrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockflipgrip->name);
+        fail ("BLOCKFLIPGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockflipgrip->name);
+      }
   }
   {
     BITCODE_3BD orientation;
@@ -38659,12 +39076,17 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T base_state_label;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "base_state_label", &base_state_label, NULL)
-        && base_state_label
-           ? strEQ ((char *)base_state_label, (char *)blockflipparameter->base_state_label)
-           : !blockflipparameter->base_state_label)
+        && bit_eq_T_T (base_state_label, blockflipparameter->base_state_label))
       pass ();
     else
-      fail ("BLOCKFLIPPARAMETER.base_state_label [T] '%s' <> '%s'", base_state_label, blockflipparameter->base_state_label);
+      {
+        char *_s1 = bit_T_to_utf8 (base_state_label);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->base_state_label);
+        fail ("BLOCKFLIPPARAMETER.base_state_label [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, base_state_label);
+        bit_free_T_utf8 (_s2, blockflipparameter->base_state_label);
+      }
   }
   {
     BITCODE_3BD basept;
@@ -38792,42 +39214,62 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T flip_label;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "flip_label", &flip_label, NULL)
-        && flip_label
-           ? strEQ ((char *)flip_label, (char *)blockflipparameter->flip_label)
-           : !blockflipparameter->flip_label)
+        && bit_eq_T_T (flip_label, blockflipparameter->flip_label))
       pass ();
     else
-      fail ("BLOCKFLIPPARAMETER.flip_label [T] '%s' <> '%s'", flip_label, blockflipparameter->flip_label);
+      {
+        char *_s1 = bit_T_to_utf8 (flip_label);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->flip_label);
+        fail ("BLOCKFLIPPARAMETER.flip_label [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, flip_label);
+        bit_free_T_utf8 (_s2, blockflipparameter->flip_label);
+      }
   }
   {
     BITCODE_T flip_label_desc;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "flip_label_desc", &flip_label_desc, NULL)
-        && flip_label_desc
-           ? strEQ ((char *)flip_label_desc, (char *)blockflipparameter->flip_label_desc)
-           : !blockflipparameter->flip_label_desc)
+        && bit_eq_T_T (flip_label_desc, blockflipparameter->flip_label_desc))
       pass ();
     else
-      fail ("BLOCKFLIPPARAMETER.flip_label_desc [T] '%s' <> '%s'", flip_label_desc, blockflipparameter->flip_label_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (flip_label_desc);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->flip_label_desc);
+        fail ("BLOCKFLIPPARAMETER.flip_label_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, flip_label_desc);
+        bit_free_T_utf8 (_s2, blockflipparameter->flip_label_desc);
+      }
   }
   {
     BITCODE_T flipped_state_label;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "flipped_state_label", &flipped_state_label, NULL)
-        && flipped_state_label
-           ? strEQ ((char *)flipped_state_label, (char *)blockflipparameter->flipped_state_label)
-           : !blockflipparameter->flipped_state_label)
+        && bit_eq_T_T (flipped_state_label, blockflipparameter->flipped_state_label))
       pass ();
     else
-      fail ("BLOCKFLIPPARAMETER.flipped_state_label [T] '%s' <> '%s'", flipped_state_label, blockflipparameter->flipped_state_label);
+      {
+        char *_s1 = bit_T_to_utf8 (flipped_state_label);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->flipped_state_label);
+        fail ("BLOCKFLIPPARAMETER.flipped_state_label [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, flipped_state_label);
+        bit_free_T_utf8 (_s2, blockflipparameter->flipped_state_label);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockflipparameter->name)
-           : !blockflipparameter->name)
+        && bit_eq_T_T (name, blockflipparameter->name))
       pass ();
     else
-      fail ("BLOCKFLIPPARAMETER.name [T] '%s' <> '%s'", name, blockflipparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->name);
+        fail ("BLOCKFLIPPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockflipparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -38912,12 +39354,17 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T tooltip;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "tooltip", &tooltip, NULL)
-        && tooltip
-           ? strEQ ((char *)tooltip, (char *)blockflipparameter->tooltip)
-           : !blockflipparameter->tooltip)
+        && bit_eq_T_T (tooltip, blockflipparameter->tooltip))
       pass ();
     else
-      fail ("BLOCKFLIPPARAMETER.tooltip [T] '%s' <> '%s'", tooltip, blockflipparameter->tooltip);
+      {
+        char *_s1 = bit_T_to_utf8 (tooltip);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->tooltip);
+        fail ("BLOCKFLIPPARAMETER.tooltip [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, tooltip);
+        bit_free_T_utf8 (_s2, blockflipparameter->tooltip);
+      }
   }
   {
     BITCODE_3BD upd_basept;
@@ -38964,12 +39411,17 @@ static int test_BLOCKGRIPLOCATIONCOMPONENT (const Dwg_Object *obj)
   {
     BITCODE_T grip_expr;
     if (dwg_dynapi_entity_value (blockgriplocationcomponent, "BLOCKGRIPLOCATIONCOMPONENT", "grip_expr", &grip_expr, NULL)
-        && grip_expr
-           ? strEQ ((char *)grip_expr, (char *)blockgriplocationcomponent->grip_expr)
-           : !blockgriplocationcomponent->grip_expr)
+        && bit_eq_T_T (grip_expr, blockgriplocationcomponent->grip_expr))
       pass ();
     else
-      fail ("BLOCKGRIPLOCATIONCOMPONENT.grip_expr [T] '%s' <> '%s'", grip_expr, blockgriplocationcomponent->grip_expr);
+      {
+        char *_s1 = bit_T_to_utf8 (grip_expr);
+        char *_s2 = bit_T_to_utf8 (blockgriplocationcomponent->grip_expr);
+        fail ("BLOCKGRIPLOCATIONCOMPONENT.grip_expr [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, grip_expr);
+        bit_free_T_utf8 (_s2, blockgriplocationcomponent->grip_expr);
+      }
   }
   {
     BITCODE_BL grip_type;
@@ -39123,32 +39575,47 @@ static int test_BLOCKHORIZONTALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockhorizontalconstraintparameter, "BLOCKHORIZONTALCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blockhorizontalconstraintparameter->expr_description)
-           : !blockhorizontalconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blockhorizontalconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKHORIZONTALCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blockhorizontalconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blockhorizontalconstraintparameter->expr_description);
+        fail ("BLOCKHORIZONTALCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blockhorizontalconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockhorizontalconstraintparameter, "BLOCKHORIZONTALCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blockhorizontalconstraintparameter->expr_name)
-           : !blockhorizontalconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blockhorizontalconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKHORIZONTALCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blockhorizontalconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blockhorizontalconstraintparameter->expr_name);
+        fail ("BLOCKHORIZONTALCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blockhorizontalconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockhorizontalconstraintparameter, "BLOCKHORIZONTALCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockhorizontalconstraintparameter->name)
-           : !blockhorizontalconstraintparameter->name)
+        && bit_eq_T_T (name, blockhorizontalconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKHORIZONTALCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blockhorizontalconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockhorizontalconstraintparameter->name);
+        fail ("BLOCKHORIZONTALCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockhorizontalconstraintparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -39398,32 +39865,47 @@ static int test_BLOCKLINEARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blocklinearconstraintparameter, "BLOCKLINEARCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blocklinearconstraintparameter->expr_description)
-           : !blocklinearconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blocklinearconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKLINEARCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blocklinearconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blocklinearconstraintparameter->expr_description);
+        fail ("BLOCKLINEARCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blocklinearconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blocklinearconstraintparameter, "BLOCKLINEARCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blocklinearconstraintparameter->expr_name)
-           : !blocklinearconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blocklinearconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKLINEARCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blocklinearconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blocklinearconstraintparameter->expr_name);
+        fail ("BLOCKLINEARCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blocklinearconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklinearconstraintparameter, "BLOCKLINEARCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blocklinearconstraintparameter->name)
-           : !blocklinearconstraintparameter->name)
+        && bit_eq_T_T (name, blocklinearconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKLINEARCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blocklinearconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blocklinearconstraintparameter->name);
+        fail ("BLOCKLINEARCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blocklinearconstraintparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -39685,12 +40167,17 @@ static int test_BLOCKLINEARGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklineargrip, "BLOCKLINEARGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blocklineargrip->name)
-           : !blocklineargrip->name)
+        && bit_eq_T_T (name, blocklineargrip->name))
       pass ();
     else
-      fail ("BLOCKLINEARGRIP.name [T] '%s' <> '%s'", name, blocklineargrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blocklineargrip->name);
+        fail ("BLOCKLINEARGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blocklineargrip->name);
+      }
   }
   {
     BITCODE_3BD orientation;
@@ -39813,22 +40300,32 @@ static int test_BLOCKLINEARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T distance_desc;
     if (dwg_dynapi_entity_value (blocklinearparameter, "BLOCKLINEARPARAMETER", "distance_desc", &distance_desc, NULL)
-        && distance_desc
-           ? strEQ ((char *)distance_desc, (char *)blocklinearparameter->distance_desc)
-           : !blocklinearparameter->distance_desc)
+        && bit_eq_T_T (distance_desc, blocklinearparameter->distance_desc))
       pass ();
     else
-      fail ("BLOCKLINEARPARAMETER.distance_desc [T] '%s' <> '%s'", distance_desc, blocklinearparameter->distance_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (distance_desc);
+        char *_s2 = bit_T_to_utf8 (blocklinearparameter->distance_desc);
+        fail ("BLOCKLINEARPARAMETER.distance_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, distance_desc);
+        bit_free_T_utf8 (_s2, blocklinearparameter->distance_desc);
+      }
   }
   {
     BITCODE_T distance_name;
     if (dwg_dynapi_entity_value (blocklinearparameter, "BLOCKLINEARPARAMETER", "distance_name", &distance_name, NULL)
-        && distance_name
-           ? strEQ ((char *)distance_name, (char *)blocklinearparameter->distance_name)
-           : !blocklinearparameter->distance_name)
+        && bit_eq_T_T (distance_name, blocklinearparameter->distance_name))
       pass ();
     else
-      fail ("BLOCKLINEARPARAMETER.distance_name [T] '%s' <> '%s'", distance_name, blocklinearparameter->distance_name);
+      {
+        char *_s1 = bit_T_to_utf8 (distance_name);
+        char *_s2 = bit_T_to_utf8 (blocklinearparameter->distance_name);
+        fail ("BLOCKLINEARPARAMETER.distance_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, distance_name);
+        bit_free_T_utf8 (_s2, blocklinearparameter->distance_name);
+      }
   }
   {
     BITCODE_BL eed1071;
@@ -39864,12 +40361,17 @@ static int test_BLOCKLINEARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklinearparameter, "BLOCKLINEARPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blocklinearparameter->name)
-           : !blocklinearparameter->name)
+        && bit_eq_T_T (name, blocklinearparameter->name))
       pass ();
     else
-      fail ("BLOCKLINEARPARAMETER.name [T] '%s' <> '%s'", name, blocklinearparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blocklinearparameter->name);
+        fail ("BLOCKLINEARPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blocklinearparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -40090,14 +40592,14 @@ static int test_BLOCKLOOKUPACTION (const Dwg_Object *obj)
         fail ("BLOCKLOOKUPACTION.evalexpr [Dwg_EvalExpr]");
   }
   {
-    BITCODE_TV* exprs;
+    BITCODE_T* exprs;
     BITCODE_BL count = 0;
     if (dwg_dynapi_entity_value (blocklookupaction, "BLOCKLOOKUPACTION", "num_exprs", &count, NULL)
         && dwg_dynapi_entity_value (blocklookupaction, "BLOCKLOOKUPACTION", "exprs", &exprs, NULL)
         && exprs == blocklookupaction->exprs)
       pass ();
     else
-      fail ("BLOCKLOOKUPACTION.exprs [TV*] * %u num_exprs", count);
+      fail ("BLOCKLOOKUPACTION.exprs [T*] * %u num_exprs", count);
   }
   {
     Dwg_BLOCKLOOKUPACTION_lut* lut;
@@ -40112,12 +40614,17 @@ static int test_BLOCKLOOKUPACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklookupaction, "BLOCKLOOKUPACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blocklookupaction->name)
-           : !blocklookupaction->name)
+        && bit_eq_T_T (name, blocklookupaction->name))
       pass ();
     else
-      fail ("BLOCKLOOKUPACTION.name [T] '%s' <> '%s'", name, blocklookupaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blocklookupaction->name);
+        fail ("BLOCKLOOKUPACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blocklookupaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -40343,12 +40850,17 @@ static int test_BLOCKLOOKUPGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklookupgrip, "BLOCKLOOKUPGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blocklookupgrip->name)
-           : !blocklookupgrip->name)
+        && bit_eq_T_T (name, blocklookupgrip->name))
       pass ();
     else
-      fail ("BLOCKLOOKUPGRIP.name [T] '%s' <> '%s'", name, blocklookupgrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blocklookupgrip->name);
+        fail ("BLOCKLOOKUPGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blocklookupgrip->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -40470,32 +40982,47 @@ static int test_BLOCKLOOKUPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T lookup_desc;
     if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "lookup_desc", &lookup_desc, NULL)
-        && lookup_desc
-           ? strEQ ((char *)lookup_desc, (char *)blocklookupparameter->lookup_desc)
-           : !blocklookupparameter->lookup_desc)
+        && bit_eq_T_T (lookup_desc, blocklookupparameter->lookup_desc))
       pass ();
     else
-      fail ("BLOCKLOOKUPPARAMETER.lookup_desc [T] '%s' <> '%s'", lookup_desc, blocklookupparameter->lookup_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (lookup_desc);
+        char *_s2 = bit_T_to_utf8 (blocklookupparameter->lookup_desc);
+        fail ("BLOCKLOOKUPPARAMETER.lookup_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, lookup_desc);
+        bit_free_T_utf8 (_s2, blocklookupparameter->lookup_desc);
+      }
   }
   {
     BITCODE_T lookup_name;
     if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "lookup_name", &lookup_name, NULL)
-        && lookup_name
-           ? strEQ ((char *)lookup_name, (char *)blocklookupparameter->lookup_name)
-           : !blocklookupparameter->lookup_name)
+        && bit_eq_T_T (lookup_name, blocklookupparameter->lookup_name))
       pass ();
     else
-      fail ("BLOCKLOOKUPPARAMETER.lookup_name [T] '%s' <> '%s'", lookup_name, blocklookupparameter->lookup_name);
+      {
+        char *_s1 = bit_T_to_utf8 (lookup_name);
+        char *_s2 = bit_T_to_utf8 (blocklookupparameter->lookup_name);
+        fail ("BLOCKLOOKUPPARAMETER.lookup_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, lookup_name);
+        bit_free_T_utf8 (_s2, blocklookupparameter->lookup_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blocklookupparameter->name)
-           : !blocklookupparameter->name)
+        && bit_eq_T_T (name, blocklookupparameter->name))
       pass ();
     else
-      fail ("BLOCKLOOKUPPARAMETER.name [T] '%s' <> '%s'", name, blocklookupparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blocklookupparameter->name);
+        fail ("BLOCKLOOKUPPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blocklookupparameter->name);
+      }
   }
   {
     BITCODE_BL next_nodeid;
@@ -40706,12 +41233,17 @@ static int test_BLOCKMOVEACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockmoveaction, "BLOCKMOVEACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockmoveaction->name)
-           : !blockmoveaction->name)
+        && bit_eq_T_T (name, blockmoveaction->name))
       pass ();
     else
-      fail ("BLOCKMOVEACTION.name [T] '%s' <> '%s'", name, blockmoveaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockmoveaction->name);
+        fail ("BLOCKMOVEACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockmoveaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -40817,12 +41349,17 @@ static int test_BLOCKPARAMDEPENDENCYBODY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockparamdependencybody, "BLOCKPARAMDEPENDENCYBODY", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockparamdependencybody->name)
-           : !blockparamdependencybody->name)
+        && bit_eq_T_T (name, blockparamdependencybody->name))
       pass ();
     else
-      fail ("BLOCKPARAMDEPENDENCYBODY.name [T] '%s' <> '%s'", name, blockparamdependencybody->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockparamdependencybody->name);
+        fail ("BLOCKPARAMDEPENDENCYBODY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockparamdependencybody->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -40937,12 +41474,17 @@ static int test_BLOCKPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockpointparameter->name)
-           : !blockpointparameter->name)
+        && bit_eq_T_T (name, blockpointparameter->name))
       pass ();
     else
-      fail ("BLOCKPOINTPARAMETER.name [T] '%s' <> '%s'", name, blockpointparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockpointparameter->name);
+        fail ("BLOCKPOINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockpointparameter->name);
+      }
   }
   {
     BITCODE_BL next_nodeid;
@@ -40970,22 +41512,32 @@ static int test_BLOCKPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T position_desc;
     if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "position_desc", &position_desc, NULL)
-        && position_desc
-           ? strEQ ((char *)position_desc, (char *)blockpointparameter->position_desc)
-           : !blockpointparameter->position_desc)
+        && bit_eq_T_T (position_desc, blockpointparameter->position_desc))
       pass ();
     else
-      fail ("BLOCKPOINTPARAMETER.position_desc [T] '%s' <> '%s'", position_desc, blockpointparameter->position_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (position_desc);
+        char *_s2 = bit_T_to_utf8 (blockpointparameter->position_desc);
+        fail ("BLOCKPOINTPARAMETER.position_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, position_desc);
+        bit_free_T_utf8 (_s2, blockpointparameter->position_desc);
+      }
   }
   {
     BITCODE_T position_name;
     if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "position_name", &position_name, NULL)
-        && position_name
-           ? strEQ ((char *)position_name, (char *)blockpointparameter->position_name)
-           : !blockpointparameter->position_name)
+        && bit_eq_T_T (position_name, blockpointparameter->position_name))
       pass ();
     else
-      fail ("BLOCKPOINTPARAMETER.position_name [T] '%s' <> '%s'", position_name, blockpointparameter->position_name);
+      {
+        char *_s1 = bit_T_to_utf8 (position_name);
+        char *_s2 = bit_T_to_utf8 (blockpointparameter->position_name);
+        fail ("BLOCKPOINTPARAMETER.position_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, position_name);
+        bit_free_T_utf8 (_s2, blockpointparameter->position_name);
+      }
   }
   {
     Dwg_BLOCKPARAMETER_PropInfo prop1;
@@ -41159,12 +41711,17 @@ static int test_BLOCKPOLARGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpolargrip, "BLOCKPOLARGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockpolargrip->name)
-           : !blockpolargrip->name)
+        && bit_eq_T_T (name, blockpolargrip->name))
       pass ();
     else
-      fail ("BLOCKPOLARGRIP.name [T] '%s' <> '%s'", name, blockpolargrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockpolargrip->name);
+        fail ("BLOCKPOLARGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockpolargrip->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -41195,22 +41752,32 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T angle_desc;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "angle_desc", &angle_desc, NULL)
-        && angle_desc
-           ? strEQ ((char *)angle_desc, (char *)blockpolarparameter->angle_desc)
-           : !blockpolarparameter->angle_desc)
+        && bit_eq_T_T (angle_desc, blockpolarparameter->angle_desc))
       pass ();
     else
-      fail ("BLOCKPOLARPARAMETER.angle_desc [T] '%s' <> '%s'", angle_desc, blockpolarparameter->angle_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (angle_desc);
+        char *_s2 = bit_T_to_utf8 (blockpolarparameter->angle_desc);
+        fail ("BLOCKPOLARPARAMETER.angle_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, angle_desc);
+        bit_free_T_utf8 (_s2, blockpolarparameter->angle_desc);
+      }
   }
   {
     BITCODE_T angle_name;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "angle_name", &angle_name, NULL)
-        && angle_name
-           ? strEQ ((char *)angle_name, (char *)blockpolarparameter->angle_name)
-           : !blockpolarparameter->angle_name)
+        && bit_eq_T_T (angle_name, blockpolarparameter->angle_name))
       pass ();
     else
-      fail ("BLOCKPOLARPARAMETER.angle_name [T] '%s' <> '%s'", angle_name, blockpolarparameter->angle_name);
+      {
+        char *_s1 = bit_T_to_utf8 (angle_name);
+        char *_s2 = bit_T_to_utf8 (blockpolarparameter->angle_name);
+        fail ("BLOCKPOLARPARAMETER.angle_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, angle_name);
+        bit_free_T_utf8 (_s2, blockpolarparameter->angle_name);
+      }
   }
   {
     Dwg_BLOCKPARAMVALUESET angle_value_set;
@@ -41292,22 +41859,32 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T distance_desc;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "distance_desc", &distance_desc, NULL)
-        && distance_desc
-           ? strEQ ((char *)distance_desc, (char *)blockpolarparameter->distance_desc)
-           : !blockpolarparameter->distance_desc)
+        && bit_eq_T_T (distance_desc, blockpolarparameter->distance_desc))
       pass ();
     else
-      fail ("BLOCKPOLARPARAMETER.distance_desc [T] '%s' <> '%s'", distance_desc, blockpolarparameter->distance_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (distance_desc);
+        char *_s2 = bit_T_to_utf8 (blockpolarparameter->distance_desc);
+        fail ("BLOCKPOLARPARAMETER.distance_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, distance_desc);
+        bit_free_T_utf8 (_s2, blockpolarparameter->distance_desc);
+      }
   }
   {
     BITCODE_T distance_name;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "distance_name", &distance_name, NULL)
-        && distance_name
-           ? strEQ ((char *)distance_name, (char *)blockpolarparameter->distance_name)
-           : !blockpolarparameter->distance_name)
+        && bit_eq_T_T (distance_name, blockpolarparameter->distance_name))
       pass ();
     else
-      fail ("BLOCKPOLARPARAMETER.distance_name [T] '%s' <> '%s'", distance_name, blockpolarparameter->distance_name);
+      {
+        char *_s1 = bit_T_to_utf8 (distance_name);
+        char *_s2 = bit_T_to_utf8 (blockpolarparameter->distance_name);
+        fail ("BLOCKPOLARPARAMETER.distance_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, distance_name);
+        bit_free_T_utf8 (_s2, blockpolarparameter->distance_name);
+      }
   }
   {
     Dwg_BLOCKPARAMVALUESET distance_value_set;
@@ -41351,12 +41928,17 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockpolarparameter->name)
-           : !blockpolarparameter->name)
+        && bit_eq_T_T (name, blockpolarparameter->name))
       pass ();
     else
-      fail ("BLOCKPOLARPARAMETER.name [T] '%s' <> '%s'", name, blockpolarparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockpolarparameter->name);
+        fail ("BLOCKPOLARPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockpolarparameter->name);
+      }
   }
   {
     BITCODE_BD offset;
@@ -41649,12 +42231,17 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockpolarstretchaction->name)
-           : !blockpolarstretchaction->name)
+        && bit_eq_T_T (name, blockpolarstretchaction->name))
       pass ();
     else
-      fail ("BLOCKPOLARSTRETCHACTION.name [T] '%s' <> '%s'", name, blockpolarstretchaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockpolarstretchaction->name);
+        fail ("BLOCKPOLARSTRETCHACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockpolarstretchaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -41926,12 +42513,17 @@ static int test_BLOCKPROPERTIESTABLEGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpropertiestablegrip, "BLOCKPROPERTIESTABLEGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockpropertiestablegrip->name)
-           : !blockpropertiestablegrip->name)
+        && bit_eq_T_T (name, blockpropertiestablegrip->name))
       pass ();
     else
-      fail ("BLOCKPROPERTIESTABLEGRIP.name [T] '%s' <> '%s'", name, blockpropertiestablegrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockpropertiestablegrip->name);
+        fail ("BLOCKPROPERTIESTABLEGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockpropertiestablegrip->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -42085,32 +42677,47 @@ static int test_BLOCKRADIALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockradialconstraintparameter, "BLOCKRADIALCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blockradialconstraintparameter->expr_description)
-           : !blockradialconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blockradialconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKRADIALCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blockradialconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blockradialconstraintparameter->expr_description);
+        fail ("BLOCKRADIALCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blockradialconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockradialconstraintparameter, "BLOCKRADIALCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blockradialconstraintparameter->expr_name)
-           : !blockradialconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blockradialconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKRADIALCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blockradialconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blockradialconstraintparameter->expr_name);
+        fail ("BLOCKRADIALCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blockradialconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockradialconstraintparameter, "BLOCKRADIALCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockradialconstraintparameter->name)
-           : !blockradialconstraintparameter->name)
+        && bit_eq_T_T (name, blockradialconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKRADIALCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blockradialconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockradialconstraintparameter->name);
+        fail ("BLOCKRADIALCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockradialconstraintparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -42398,12 +43005,17 @@ static int test_BLOCKROTATEACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockrotateaction, "BLOCKROTATEACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockrotateaction->name)
-           : !blockrotateaction->name)
+        && bit_eq_T_T (name, blockrotateaction->name))
       pass ();
     else
-      fail ("BLOCKROTATEACTION.name [T] '%s' <> '%s'", name, blockrotateaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockrotateaction->name);
+        fail ("BLOCKROTATEACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockrotateaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -42592,12 +43204,17 @@ static int test_BLOCKROTATIONGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockrotationgrip, "BLOCKROTATIONGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockrotationgrip->name)
-           : !blockrotationgrip->name)
+        && bit_eq_T_T (name, blockrotationgrip->name))
       pass ();
     else
-      fail ("BLOCKROTATIONGRIP.name [T] '%s' <> '%s'", name, blockrotationgrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockrotationgrip->name);
+        fail ("BLOCKROTATIONGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockrotationgrip->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -42643,22 +43260,32 @@ static int test_BLOCKROTATIONPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T angle_desc;
     if (dwg_dynapi_entity_value (blockrotationparameter, "BLOCKROTATIONPARAMETER", "angle_desc", &angle_desc, NULL)
-        && angle_desc
-           ? strEQ ((char *)angle_desc, (char *)blockrotationparameter->angle_desc)
-           : !blockrotationparameter->angle_desc)
+        && bit_eq_T_T (angle_desc, blockrotationparameter->angle_desc))
       pass ();
     else
-      fail ("BLOCKROTATIONPARAMETER.angle_desc [T] '%s' <> '%s'", angle_desc, blockrotationparameter->angle_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (angle_desc);
+        char *_s2 = bit_T_to_utf8 (blockrotationparameter->angle_desc);
+        fail ("BLOCKROTATIONPARAMETER.angle_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, angle_desc);
+        bit_free_T_utf8 (_s2, blockrotationparameter->angle_desc);
+      }
   }
   {
     BITCODE_T angle_name;
     if (dwg_dynapi_entity_value (blockrotationparameter, "BLOCKROTATIONPARAMETER", "angle_name", &angle_name, NULL)
-        && angle_name
-           ? strEQ ((char *)angle_name, (char *)blockrotationparameter->angle_name)
-           : !blockrotationparameter->angle_name)
+        && bit_eq_T_T (angle_name, blockrotationparameter->angle_name))
       pass ();
     else
-      fail ("BLOCKROTATIONPARAMETER.angle_name [T] '%s' <> '%s'", angle_name, blockrotationparameter->angle_name);
+      {
+        char *_s1 = bit_T_to_utf8 (angle_name);
+        char *_s2 = bit_T_to_utf8 (blockrotationparameter->angle_name);
+        fail ("BLOCKROTATIONPARAMETER.angle_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, angle_name);
+        bit_free_T_utf8 (_s2, blockrotationparameter->angle_name);
+      }
   }
   {
     Dwg_BLOCKPARAMVALUESET angle_value_set;
@@ -42779,12 +43406,17 @@ static int test_BLOCKROTATIONPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockrotationparameter, "BLOCKROTATIONPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockrotationparameter->name)
-           : !blockrotationparameter->name)
+        && bit_eq_T_T (name, blockrotationparameter->name))
       pass ();
     else
-      fail ("BLOCKROTATIONPARAMETER.name [T] '%s' <> '%s'", name, blockrotationparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockrotationparameter->name);
+        fail ("BLOCKROTATIONPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockrotationparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -43015,12 +43647,17 @@ static int test_BLOCKSCALEACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockscaleaction, "BLOCKSCALEACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockscaleaction->name)
-           : !blockscaleaction->name)
+        && bit_eq_T_T (name, blockscaleaction->name))
       pass ();
     else
-      fail ("BLOCKSCALEACTION.name [T] '%s' <> '%s'", name, blockscaleaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockscaleaction->name);
+        fail ("BLOCKSCALEACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockscaleaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -43243,12 +43880,17 @@ static int test_BLOCKSTRETCHACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockstretchaction, "BLOCKSTRETCHACTION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockstretchaction->name)
-           : !blockstretchaction->name)
+        && bit_eq_T_T (name, blockstretchaction->name))
       pass ();
     else
-      fail ("BLOCKSTRETCHACTION.name [T] '%s' <> '%s'", name, blockstretchaction->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockstretchaction->name);
+        fail ("BLOCKSTRETCHACTION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockstretchaction->name);
+      }
   }
   {
     BITCODE_BL num_actions;
@@ -43448,12 +44090,17 @@ static int test_BLOCKUSERPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr;
     if (dwg_dynapi_entity_value (blockuserparameter, "BLOCKUSERPARAMETER", "expr", &expr, NULL)
-        && expr
-           ? strEQ ((char *)expr, (char *)blockuserparameter->expr)
-           : !blockuserparameter->expr)
+        && bit_eq_T_T (expr, blockuserparameter->expr))
       pass ();
     else
-      fail ("BLOCKUSERPARAMETER.expr [T] '%s' <> '%s'", expr, blockuserparameter->expr);
+      {
+        char *_s1 = bit_T_to_utf8 (expr);
+        char *_s2 = bit_T_to_utf8 (blockuserparameter->expr);
+        fail ("BLOCKUSERPARAMETER.expr [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr);
+        bit_free_T_utf8 (_s2, blockuserparameter->expr);
+      }
   }
   {
     BITCODE_BS flag;
@@ -43473,12 +44120,17 @@ static int test_BLOCKUSERPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockuserparameter, "BLOCKUSERPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockuserparameter->name)
-           : !blockuserparameter->name)
+        && bit_eq_T_T (name, blockuserparameter->name))
       pass ();
     else
-      fail ("BLOCKUSERPARAMETER.name [T] '%s' <> '%s'", name, blockuserparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockuserparameter->name);
+        fail ("BLOCKUSERPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockuserparameter->name);
+      }
   }
   {
     BITCODE_BL next_nodeid;
@@ -43686,32 +44338,47 @@ static int test_BLOCKVERTICALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockverticalconstraintparameter, "BLOCKVERTICALCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && expr_description
-           ? strEQ ((char *)expr_description, (char *)blockverticalconstraintparameter->expr_description)
-           : !blockverticalconstraintparameter->expr_description)
+        && bit_eq_T_T (expr_description, blockverticalconstraintparameter->expr_description))
       pass ();
     else
-      fail ("BLOCKVERTICALCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", expr_description, blockverticalconstraintparameter->expr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_description);
+        char *_s2 = bit_T_to_utf8 (blockverticalconstraintparameter->expr_description);
+        fail ("BLOCKVERTICALCONSTRAINTPARAMETER.expr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_description);
+        bit_free_T_utf8 (_s2, blockverticalconstraintparameter->expr_description);
+      }
   }
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockverticalconstraintparameter, "BLOCKVERTICALCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && expr_name
-           ? strEQ ((char *)expr_name, (char *)blockverticalconstraintparameter->expr_name)
-           : !blockverticalconstraintparameter->expr_name)
+        && bit_eq_T_T (expr_name, blockverticalconstraintparameter->expr_name))
       pass ();
     else
-      fail ("BLOCKVERTICALCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", expr_name, blockverticalconstraintparameter->expr_name);
+      {
+        char *_s1 = bit_T_to_utf8 (expr_name);
+        char *_s2 = bit_T_to_utf8 (blockverticalconstraintparameter->expr_name);
+        fail ("BLOCKVERTICALCONSTRAINTPARAMETER.expr_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, expr_name);
+        bit_free_T_utf8 (_s2, blockverticalconstraintparameter->expr_name);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockverticalconstraintparameter, "BLOCKVERTICALCONSTRAINTPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockverticalconstraintparameter->name)
-           : !blockverticalconstraintparameter->name)
+        && bit_eq_T_T (name, blockverticalconstraintparameter->name))
       pass ();
     else
-      fail ("BLOCKVERTICALCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", name, blockverticalconstraintparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockverticalconstraintparameter->name);
+        fail ("BLOCKVERTICALCONSTRAINTPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockverticalconstraintparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -43973,12 +44640,17 @@ static int test_BLOCKVISIBILITYGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockvisibilitygrip, "BLOCKVISIBILITYGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockvisibilitygrip->name)
-           : !blockvisibilitygrip->name)
+        && bit_eq_T_T (name, blockvisibilitygrip->name))
       pass ();
     else
-      fail ("BLOCKVISIBILITYGRIP.name [T] '%s' <> '%s'", name, blockvisibilitygrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockvisibilitygrip->name);
+        fail ("BLOCKVISIBILITYGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockvisibilitygrip->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -44049,22 +44721,32 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T blockvisi_desc;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "blockvisi_desc", &blockvisi_desc, NULL)
-        && blockvisi_desc
-           ? strEQ ((char *)blockvisi_desc, (char *)blockvisibilityparameter->blockvisi_desc)
-           : !blockvisibilityparameter->blockvisi_desc)
+        && bit_eq_T_T (blockvisi_desc, blockvisibilityparameter->blockvisi_desc))
       pass ();
     else
-      fail ("BLOCKVISIBILITYPARAMETER.blockvisi_desc [T] '%s' <> '%s'", blockvisi_desc, blockvisibilityparameter->blockvisi_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (blockvisi_desc);
+        char *_s2 = bit_T_to_utf8 (blockvisibilityparameter->blockvisi_desc);
+        fail ("BLOCKVISIBILITYPARAMETER.blockvisi_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, blockvisi_desc);
+        bit_free_T_utf8 (_s2, blockvisibilityparameter->blockvisi_desc);
+      }
   }
   {
     BITCODE_T blockvisi_name;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "blockvisi_name", &blockvisi_name, NULL)
-        && blockvisi_name
-           ? strEQ ((char *)blockvisi_name, (char *)blockvisibilityparameter->blockvisi_name)
-           : !blockvisibilityparameter->blockvisi_name)
+        && bit_eq_T_T (blockvisi_name, blockvisibilityparameter->blockvisi_name))
       pass ();
     else
-      fail ("BLOCKVISIBILITYPARAMETER.blockvisi_name [T] '%s' <> '%s'", blockvisi_name, blockvisibilityparameter->blockvisi_name);
+      {
+        char *_s1 = bit_T_to_utf8 (blockvisi_name);
+        char *_s2 = bit_T_to_utf8 (blockvisibilityparameter->blockvisi_name);
+        fail ("BLOCKVISIBILITYPARAMETER.blockvisi_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, blockvisi_name);
+        bit_free_T_utf8 (_s2, blockvisibilityparameter->blockvisi_name);
+      }
   }
   {
     BITCODE_B chain_actions;
@@ -44130,12 +44812,17 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockvisibilityparameter->name)
-           : !blockvisibilityparameter->name)
+        && bit_eq_T_T (name, blockvisibilityparameter->name))
       pass ();
     else
-      fail ("BLOCKVISIBILITYPARAMETER.name [T] '%s' <> '%s'", name, blockvisibilityparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockvisibilityparameter->name);
+        fail ("BLOCKVISIBILITYPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockvisibilityparameter->name);
+      }
   }
   {
     BITCODE_BL next_nodeid;
@@ -44387,12 +45074,17 @@ static int test_BLOCKXYGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockxygrip, "BLOCKXYGRIP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockxygrip->name)
-           : !blockxygrip->name)
+        && bit_eq_T_T (name, blockxygrip->name))
       pass ();
     else
-      fail ("BLOCKXYGRIP.name [T] '%s' <> '%s'", name, blockxygrip->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockxygrip->name);
+        fail ("BLOCKXYGRIP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockxygrip->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -44523,12 +45215,17 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)blockxyparameter->name)
-           : !blockxyparameter->name)
+        && bit_eq_T_T (name, blockxyparameter->name))
       pass ();
     else
-      fail ("BLOCKXYPARAMETER.name [T] '%s' <> '%s'", name, blockxyparameter->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockxyparameter->name);
+        fail ("BLOCKXYPARAMETER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockxyparameter->name);
+      }
   }
   {
     BITCODE_BS parameter_base_location;
@@ -44629,22 +45326,32 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T x_label;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "x_label", &x_label, NULL)
-        && x_label
-           ? strEQ ((char *)x_label, (char *)blockxyparameter->x_label)
-           : !blockxyparameter->x_label)
+        && bit_eq_T_T (x_label, blockxyparameter->x_label))
       pass ();
     else
-      fail ("BLOCKXYPARAMETER.x_label [T] '%s' <> '%s'", x_label, blockxyparameter->x_label);
+      {
+        char *_s1 = bit_T_to_utf8 (x_label);
+        char *_s2 = bit_T_to_utf8 (blockxyparameter->x_label);
+        fail ("BLOCKXYPARAMETER.x_label [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, x_label);
+        bit_free_T_utf8 (_s2, blockxyparameter->x_label);
+      }
   }
   {
     BITCODE_T x_label_desc;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "x_label_desc", &x_label_desc, NULL)
-        && x_label_desc
-           ? strEQ ((char *)x_label_desc, (char *)blockxyparameter->x_label_desc)
-           : !blockxyparameter->x_label_desc)
+        && bit_eq_T_T (x_label_desc, blockxyparameter->x_label_desc))
       pass ();
     else
-      fail ("BLOCKXYPARAMETER.x_label_desc [T] '%s' <> '%s'", x_label_desc, blockxyparameter->x_label_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (x_label_desc);
+        char *_s2 = bit_T_to_utf8 (blockxyparameter->x_label_desc);
+        fail ("BLOCKXYPARAMETER.x_label_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, x_label_desc);
+        bit_free_T_utf8 (_s2, blockxyparameter->x_label_desc);
+      }
   }
   {
     BITCODE_BD x_value;
@@ -44672,22 +45379,32 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T y_label;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "y_label", &y_label, NULL)
-        && y_label
-           ? strEQ ((char *)y_label, (char *)blockxyparameter->y_label)
-           : !blockxyparameter->y_label)
+        && bit_eq_T_T (y_label, blockxyparameter->y_label))
       pass ();
     else
-      fail ("BLOCKXYPARAMETER.y_label [T] '%s' <> '%s'", y_label, blockxyparameter->y_label);
+      {
+        char *_s1 = bit_T_to_utf8 (y_label);
+        char *_s2 = bit_T_to_utf8 (blockxyparameter->y_label);
+        fail ("BLOCKXYPARAMETER.y_label [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, y_label);
+        bit_free_T_utf8 (_s2, blockxyparameter->y_label);
+      }
   }
   {
     BITCODE_T y_label_desc;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "y_label_desc", &y_label_desc, NULL)
-        && y_label_desc
-           ? strEQ ((char *)y_label_desc, (char *)blockxyparameter->y_label_desc)
-           : !blockxyparameter->y_label_desc)
+        && bit_eq_T_T (y_label_desc, blockxyparameter->y_label_desc))
       pass ();
     else
-      fail ("BLOCKXYPARAMETER.y_label_desc [T] '%s' <> '%s'", y_label_desc, blockxyparameter->y_label_desc);
+      {
+        char *_s1 = bit_T_to_utf8 (y_label_desc);
+        char *_s2 = bit_T_to_utf8 (blockxyparameter->y_label_desc);
+        fail ("BLOCKXYPARAMETER.y_label_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, y_label_desc);
+        bit_free_T_utf8 (_s2, blockxyparameter->y_label_desc);
+      }
   }
   {
     BITCODE_BD y_value;
@@ -44906,12 +45623,17 @@ static int test_BLOCK_HEADER (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (block_header, "BLOCK_HEADER", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)block_header->description)
-           : !block_header->description)
+        && bit_eq_T_T (description, block_header->description))
       pass ();
     else
-      fail ("BLOCK_HEADER.description [T] '%s' <> '%s'", description, block_header->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (block_header->description);
+        fail ("BLOCK_HEADER.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, block_header->description);
+      }
   }
   {
     BITCODE_H endblk_entity;
@@ -45086,14 +45808,19 @@ static int test_BLOCK_HEADER (const Dwg_Object *obj)
         fail ("BLOCK_HEADER.layout [H]");
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (block_header, "BLOCK_HEADER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)block_header->name)
-           : !block_header->name)
+        && bit_eq_T_T (name, block_header->name))
       pass ();
     else
-      fail ("BLOCK_HEADER.name [TV] '%s' <> '%s'", name, block_header->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (block_header->name);
+        fail ("BLOCK_HEADER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, block_header->name);
+      }
   }
   {
     BITCODE_RL num_inserts;
@@ -45212,12 +45939,17 @@ static int test_BLOCK_HEADER (const Dwg_Object *obj)
   {
     BITCODE_T xref_pname;
     if (dwg_dynapi_entity_value (block_header, "BLOCK_HEADER", "xref_pname", &xref_pname, NULL)
-        && xref_pname
-           ? strEQ ((char *)xref_pname, (char *)block_header->xref_pname)
-           : !block_header->xref_pname)
+        && bit_eq_T_T (xref_pname, block_header->xref_pname))
       pass ();
     else
-      fail ("BLOCK_HEADER.xref_pname [T] '%s' <> '%s'", xref_pname, block_header->xref_pname);
+      {
+        char *_s1 = bit_T_to_utf8 (xref_pname);
+        char *_s2 = bit_T_to_utf8 (block_header->xref_pname);
+        fail ("BLOCK_HEADER.xref_pname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, xref_pname);
+        bit_free_T_utf8 (_s2, block_header->xref_pname);
+      }
   }
   {
     BITCODE_B xrefoverlaid;
@@ -45715,12 +46447,17 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T connection_string;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "connection_string", &connection_string, NULL)
-        && connection_string
-           ? strEQ ((char *)connection_string, (char *)datalink->connection_string)
-           : !datalink->connection_string)
+        && bit_eq_T_T (connection_string, datalink->connection_string))
       pass ();
     else
-      fail ("DATALINK.connection_string [T] '%s' <> '%s'", connection_string, datalink->connection_string);
+      {
+        char *_s1 = bit_T_to_utf8 (connection_string);
+        char *_s2 = bit_T_to_utf8 (datalink->connection_string);
+        fail ("DATALINK.connection_string [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, connection_string);
+        bit_free_T_utf8 (_s2, datalink->connection_string);
+      }
   }
   {
     Dwg_DATALINK_customdata* customdata;
@@ -45735,12 +46472,17 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T data_adapter;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "data_adapter", &data_adapter, NULL)
-        && data_adapter
-           ? strEQ ((char *)data_adapter, (char *)datalink->data_adapter)
-           : !datalink->data_adapter)
+        && bit_eq_T_T (data_adapter, datalink->data_adapter))
       pass ();
     else
-      fail ("DATALINK.data_adapter [T] '%s' <> '%s'", data_adapter, datalink->data_adapter);
+      {
+        char *_s1 = bit_T_to_utf8 (data_adapter);
+        char *_s2 = bit_T_to_utf8 (datalink->data_adapter);
+        fail ("DATALINK.data_adapter [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, data_adapter);
+        bit_free_T_utf8 (_s2, datalink->data_adapter);
+      }
   }
   {
     BITCODE_BS day;
@@ -45760,12 +46502,17 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)datalink->description)
-           : !datalink->description)
+        && bit_eq_T_T (description, datalink->description))
       pass ();
     else
-      fail ("DATALINK.description [T] '%s' <> '%s'", description, datalink->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (datalink->description);
+        fail ("DATALINK.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, datalink->description);
+      }
   }
   {
     BITCODE_BL flags;
@@ -45936,12 +46683,17 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T tooltip;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "tooltip", &tooltip, NULL)
-        && tooltip
-           ? strEQ ((char *)tooltip, (char *)datalink->tooltip)
-           : !datalink->tooltip)
+        && bit_eq_T_T (tooltip, datalink->tooltip))
       pass ();
     else
-      fail ("DATALINK.tooltip [T] '%s' <> '%s'", tooltip, datalink->tooltip);
+      {
+        char *_s1 = bit_T_to_utf8 (tooltip);
+        char *_s2 = bit_T_to_utf8 (datalink->tooltip);
+        fail ("DATALINK.tooltip [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, tooltip);
+        bit_free_T_utf8 (_s2, datalink->tooltip);
+      }
   }
   {
     BITCODE_BL update_option;
@@ -45961,12 +46713,17 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T update_status;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "update_status", &update_status, NULL)
-        && update_status
-           ? strEQ ((char *)update_status, (char *)datalink->update_status)
-           : !datalink->update_status)
+        && bit_eq_T_T (update_status, datalink->update_status))
       pass ();
     else
-      fail ("DATALINK.update_status [T] '%s' <> '%s'", update_status, datalink->update_status);
+      {
+        char *_s1 = bit_T_to_utf8 (update_status);
+        char *_s2 = bit_T_to_utf8 (datalink->update_status);
+        fail ("DATALINK.update_status [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, update_status);
+        bit_free_T_utf8 (_s2, datalink->update_status);
+      }
   }
   {
     BITCODE_BS year;
@@ -46067,12 +46824,17 @@ static int test_DATATABLE (const Dwg_Object *obj)
   {
     BITCODE_T table_name;
     if (dwg_dynapi_entity_value (datatable, "DATATABLE", "table_name", &table_name, NULL)
-        && table_name
-           ? strEQ ((char *)table_name, (char *)datatable->table_name)
-           : !datatable->table_name)
+        && bit_eq_T_T (table_name, datatable->table_name))
       pass ();
     else
-      fail ("DATATABLE.table_name [T] '%s' <> '%s'", table_name, datatable->table_name);
+      {
+        char *_s1 = bit_T_to_utf8 (table_name);
+        char *_s2 = bit_T_to_utf8 (datatable->table_name);
+        fail ("DATATABLE.table_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, table_name);
+        bit_free_T_utf8 (_s2, datatable->table_name);
+      }
   }
   if (failed && (is_class_unstable ("DATATABLE") || is_class_debugging ("DATATABLE")))
     {
@@ -46265,22 +47027,32 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T desc;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "desc", &desc, NULL)
-        && desc
-           ? strEQ ((char *)desc, (char *)detailviewstyle->desc)
-           : !detailviewstyle->desc)
+        && bit_eq_T_T (desc, detailviewstyle->desc))
       pass ();
     else
-      fail ("DETAILVIEWSTYLE.desc [T] '%s' <> '%s'", desc, detailviewstyle->desc);
+      {
+        char *_s1 = bit_T_to_utf8 (desc);
+        char *_s2 = bit_T_to_utf8 (detailviewstyle->desc);
+        fail ("DETAILVIEWSTYLE.desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, desc);
+        bit_free_T_utf8 (_s2, detailviewstyle->desc);
+      }
   }
   {
     BITCODE_T display_name;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "display_name", &display_name, NULL)
-        && display_name
-           ? strEQ ((char *)display_name, (char *)detailviewstyle->display_name)
-           : !detailviewstyle->display_name)
+        && bit_eq_T_T (display_name, detailviewstyle->display_name))
       pass ();
     else
-      fail ("DETAILVIEWSTYLE.display_name [T] '%s' <> '%s'", display_name, detailviewstyle->display_name);
+      {
+        char *_s1 = bit_T_to_utf8 (display_name);
+        char *_s2 = bit_T_to_utf8 (detailviewstyle->display_name);
+        fail ("DETAILVIEWSTYLE.display_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, display_name);
+        bit_free_T_utf8 (_s2, detailviewstyle->display_name);
+      }
   }
   {
     BITCODE_BL flags;
@@ -46308,12 +47080,17 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T identifier_exclude_characters;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "identifier_exclude_characters", &identifier_exclude_characters, NULL)
-        && identifier_exclude_characters
-           ? strEQ ((char *)identifier_exclude_characters, (char *)detailviewstyle->identifier_exclude_characters)
-           : !detailviewstyle->identifier_exclude_characters)
+        && bit_eq_T_T (identifier_exclude_characters, detailviewstyle->identifier_exclude_characters))
       pass ();
     else
-      fail ("DETAILVIEWSTYLE.identifier_exclude_characters [T] '%s' <> '%s'", identifier_exclude_characters, detailviewstyle->identifier_exclude_characters);
+      {
+        char *_s1 = bit_T_to_utf8 (identifier_exclude_characters);
+        char *_s2 = bit_T_to_utf8 (detailviewstyle->identifier_exclude_characters);
+        fail ("DETAILVIEWSTYLE.identifier_exclude_characters [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, identifier_exclude_characters);
+        bit_free_T_utf8 (_s2, detailviewstyle->identifier_exclude_characters);
+      }
   }
   {
     BITCODE_BD identifier_height;
@@ -46469,12 +47246,17 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T viewlabel_pattern;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "viewlabel_pattern", &viewlabel_pattern, NULL)
-        && viewlabel_pattern
-           ? strEQ ((char *)viewlabel_pattern, (char *)detailviewstyle->viewlabel_pattern)
-           : !detailviewstyle->viewlabel_pattern)
+        && bit_eq_T_T (viewlabel_pattern, detailviewstyle->viewlabel_pattern))
       pass ();
     else
-      fail ("DETAILVIEWSTYLE.viewlabel_pattern [T] '%s' <> '%s'", viewlabel_pattern, detailviewstyle->viewlabel_pattern);
+      {
+        char *_s1 = bit_T_to_utf8 (viewlabel_pattern);
+        char *_s2 = bit_T_to_utf8 (detailviewstyle->viewlabel_pattern);
+        fail ("DETAILVIEWSTYLE.viewlabel_pattern [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, viewlabel_pattern);
+        bit_free_T_utf8 (_s2, detailviewstyle->viewlabel_pattern);
+      }
   }
   {
     BITCODE_CMC viewlabel_text_color;
@@ -46657,12 +47439,17 @@ static int test_DICTIONARYVAR (const Dwg_Object *obj)
   {
     BITCODE_T strvalue;
     if (dwg_dynapi_entity_value (dictionaryvar, "DICTIONARYVAR", "strvalue", &strvalue, NULL)
-        && strvalue
-           ? strEQ ((char *)strvalue, (char *)dictionaryvar->strvalue)
-           : !dictionaryvar->strvalue)
+        && bit_eq_T_T (strvalue, dictionaryvar->strvalue))
       pass ();
     else
-      fail ("DICTIONARYVAR.strvalue [T] '%s' <> '%s'", strvalue, dictionaryvar->strvalue);
+      {
+        char *_s1 = bit_T_to_utf8 (strvalue);
+        char *_s2 = bit_T_to_utf8 (dictionaryvar->strvalue);
+        fail ("DICTIONARYVAR.strvalue [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, strvalue);
+        bit_free_T_utf8 (_s2, dictionaryvar->strvalue);
+      }
   }
   if (failed && (is_class_unstable ("DICTIONARYVAR") || is_class_debugging ("DICTIONARYVAR")))
     {
@@ -46961,12 +47748,17 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMALTMZS;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMALTMZS", &DIMALTMZS, NULL)
-        && DIMALTMZS
-           ? strEQ ((char *)DIMALTMZS, (char *)dimstyle->DIMALTMZS)
-           : !dimstyle->DIMALTMZS)
+        && bit_eq_T_T (DIMALTMZS, dimstyle->DIMALTMZS))
       pass ();
     else
-      fail ("DIMSTYLE.DIMALTMZS [T] '%s' <> '%s'", DIMALTMZS, dimstyle->DIMALTMZS);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMALTMZS);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMALTMZS);
+        fail ("DIMSTYLE.DIMALTMZS [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMALTMZS);
+        bit_free_T_utf8 (_s2, dimstyle->DIMALTMZS);
+      }
   }
   {
     BITCODE_BD DIMALTRND;
@@ -47046,12 +47838,17 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMAPOST;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMAPOST", &DIMAPOST, NULL)
-        && DIMAPOST
-           ? strEQ ((char *)DIMAPOST, (char *)dimstyle->DIMAPOST)
-           : !dimstyle->DIMAPOST)
+        && bit_eq_T_T (DIMAPOST, dimstyle->DIMAPOST))
       pass ();
     else
-      fail ("DIMSTYLE.DIMAPOST [T] '%s' <> '%s'", DIMAPOST, dimstyle->DIMAPOST);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMAPOST);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMAPOST);
+        fail ("DIMSTYLE.DIMAPOST [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMAPOST);
+        bit_free_T_utf8 (_s2, dimstyle->DIMAPOST);
+      }
   }
   {
     BITCODE_BS DIMARCSYM;
@@ -47147,12 +47944,17 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_TV DIMBLK1_T;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMBLK1_T", &DIMBLK1_T, NULL)
-        && DIMBLK1_T
-           ? strEQ ((char *)DIMBLK1_T, (char *)dimstyle->DIMBLK1_T)
-           : !dimstyle->DIMBLK1_T)
+        && bit_eq_T_T (DIMBLK1_T, dimstyle->DIMBLK1_T))
       pass ();
     else
-      fail ("DIMSTYLE.DIMBLK1_T [TV] '%s' <> '%s'", DIMBLK1_T, dimstyle->DIMBLK1_T);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMBLK1_T);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMBLK1_T);
+        fail ("DIMSTYLE.DIMBLK1_T [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMBLK1_T);
+        bit_free_T_utf8 (_s2, dimstyle->DIMBLK1_T);
+      }
   }
   {
     BITCODE_H DIMBLK2;
@@ -47165,22 +47967,32 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_TV DIMBLK2_T;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMBLK2_T", &DIMBLK2_T, NULL)
-        && DIMBLK2_T
-           ? strEQ ((char *)DIMBLK2_T, (char *)dimstyle->DIMBLK2_T)
-           : !dimstyle->DIMBLK2_T)
+        && bit_eq_T_T (DIMBLK2_T, dimstyle->DIMBLK2_T))
       pass ();
     else
-      fail ("DIMSTYLE.DIMBLK2_T [TV] '%s' <> '%s'", DIMBLK2_T, dimstyle->DIMBLK2_T);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMBLK2_T);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMBLK2_T);
+        fail ("DIMSTYLE.DIMBLK2_T [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMBLK2_T);
+        bit_free_T_utf8 (_s2, dimstyle->DIMBLK2_T);
+      }
   }
   {
     BITCODE_TV DIMBLK_T;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMBLK_T", &DIMBLK_T, NULL)
-        && DIMBLK_T
-           ? strEQ ((char *)DIMBLK_T, (char *)dimstyle->DIMBLK_T)
-           : !dimstyle->DIMBLK_T)
+        && bit_eq_T_T (DIMBLK_T, dimstyle->DIMBLK_T))
       pass ();
     else
-      fail ("DIMSTYLE.DIMBLK_T [TV] '%s' <> '%s'", DIMBLK_T, dimstyle->DIMBLK_T);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMBLK_T);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMBLK_T);
+        fail ("DIMSTYLE.DIMBLK_T [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMBLK_T);
+        bit_free_T_utf8 (_s2, dimstyle->DIMBLK_T);
+      }
   }
   {
     BITCODE_BD DIMCEN;
@@ -47539,22 +48351,32 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMMZS;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMMZS", &DIMMZS, NULL)
-        && DIMMZS
-           ? strEQ ((char *)DIMMZS, (char *)dimstyle->DIMMZS)
-           : !dimstyle->DIMMZS)
+        && bit_eq_T_T (DIMMZS, dimstyle->DIMMZS))
       pass ();
     else
-      fail ("DIMSTYLE.DIMMZS [T] '%s' <> '%s'", DIMMZS, dimstyle->DIMMZS);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMMZS);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMMZS);
+        fail ("DIMSTYLE.DIMMZS [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMMZS);
+        bit_free_T_utf8 (_s2, dimstyle->DIMMZS);
+      }
   }
   {
     BITCODE_T DIMPOST;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMPOST", &DIMPOST, NULL)
-        && DIMPOST
-           ? strEQ ((char *)DIMPOST, (char *)dimstyle->DIMPOST)
-           : !dimstyle->DIMPOST)
+        && bit_eq_T_T (DIMPOST, dimstyle->DIMPOST))
       pass ();
     else
-      fail ("DIMSTYLE.DIMPOST [T] '%s' <> '%s'", DIMPOST, dimstyle->DIMPOST);
+      {
+        char *_s1 = bit_T_to_utf8 (DIMPOST);
+        char *_s2 = bit_T_to_utf8 (dimstyle->DIMPOST);
+        fail ("DIMSTYLE.DIMPOST [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, DIMPOST);
+        bit_free_T_utf8 (_s2, dimstyle->DIMPOST);
+      }
   }
   {
     BITCODE_BD DIMRND;
@@ -48085,12 +48907,17 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)dimstyle->name)
-           : !dimstyle->name)
+        && bit_eq_T_T (name, dimstyle->name))
       pass ();
     else
-      fail ("DIMSTYLE.name [T] '%s' <> '%s'", name, dimstyle->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (dimstyle->name);
+        fail ("DIMSTYLE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, dimstyle->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -48681,12 +49508,17 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T code;
     if (dwg_dynapi_entity_value (field, "FIELD", "code", &code, NULL)
-        && code
-           ? strEQ ((char *)code, (char *)field->code)
-           : !field->code)
+        && bit_eq_T_T (code, field->code))
       pass ();
     else
-      fail ("FIELD.code [T] '%s' <> '%s'", code, field->code);
+      {
+        char *_s1 = bit_T_to_utf8 (code);
+        char *_s2 = bit_T_to_utf8 (field->code);
+        fail ("FIELD.code [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, code);
+        bit_free_T_utf8 (_s2, field->code);
+      }
   }
   {
     BITCODE_BL evaluation_error_code;
@@ -48706,12 +49538,17 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T evaluation_error_msg;
     if (dwg_dynapi_entity_value (field, "FIELD", "evaluation_error_msg", &evaluation_error_msg, NULL)
-        && evaluation_error_msg
-           ? strEQ ((char *)evaluation_error_msg, (char *)field->evaluation_error_msg)
-           : !field->evaluation_error_msg)
+        && bit_eq_T_T (evaluation_error_msg, field->evaluation_error_msg))
       pass ();
     else
-      fail ("FIELD.evaluation_error_msg [T] '%s' <> '%s'", evaluation_error_msg, field->evaluation_error_msg);
+      {
+        char *_s1 = bit_T_to_utf8 (evaluation_error_msg);
+        char *_s2 = bit_T_to_utf8 (field->evaluation_error_msg);
+        fail ("FIELD.evaluation_error_msg [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, evaluation_error_msg);
+        bit_free_T_utf8 (_s2, field->evaluation_error_msg);
+      }
   }
   {
     BITCODE_BL evaluation_option;
@@ -48776,22 +49613,32 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_TV format;
     if (dwg_dynapi_entity_value (field, "FIELD", "format", &format, NULL)
-        && format
-           ? strEQ ((char *)format, (char *)field->format)
-           : !field->format)
+        && bit_eq_T_T (format, field->format))
       pass ();
     else
-      fail ("FIELD.format [TV] '%s' <> '%s'", format, field->format);
+      {
+        char *_s1 = bit_T_to_utf8 (format);
+        char *_s2 = bit_T_to_utf8 (field->format);
+        fail ("FIELD.format [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, format);
+        bit_free_T_utf8 (_s2, field->format);
+      }
   }
   {
     BITCODE_T id;
     if (dwg_dynapi_entity_value (field, "FIELD", "id", &id, NULL)
-        && id
-           ? strEQ ((char *)id, (char *)field->id)
-           : !field->id)
+        && bit_eq_T_T (id, field->id))
       pass ();
     else
-      fail ("FIELD.id [T] '%s' <> '%s'", id, field->id);
+      {
+        char *_s1 = bit_T_to_utf8 (id);
+        char *_s2 = bit_T_to_utf8 (field->id);
+        fail ("FIELD.id [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, id);
+        bit_free_T_utf8 (_s2, field->id);
+      }
   }
   {
     BITCODE_BL num_childs;
@@ -48867,12 +49714,17 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T value_string;
     if (dwg_dynapi_entity_value (field, "FIELD", "value_string", &value_string, NULL)
-        && value_string
-           ? strEQ ((char *)value_string, (char *)field->value_string)
-           : !field->value_string)
+        && bit_eq_T_T (value_string, field->value_string))
       pass ();
     else
-      fail ("FIELD.value_string [T] '%s' <> '%s'", value_string, field->value_string);
+      {
+        char *_s1 = bit_T_to_utf8 (value_string);
+        char *_s2 = bit_T_to_utf8 (field->value_string);
+        fail ("FIELD.value_string [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, value_string);
+        bit_free_T_utf8 (_s2, field->value_string);
+      }
   }
   {
     BITCODE_BL value_string_length;
@@ -49006,32 +49858,47 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T coord_system_datum;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "coord_system_datum", &coord_system_datum, NULL)
-        && coord_system_datum
-           ? strEQ ((char *)coord_system_datum, (char *)geodata->coord_system_datum)
-           : !geodata->coord_system_datum)
+        && bit_eq_T_T (coord_system_datum, geodata->coord_system_datum))
       pass ();
     else
-      fail ("GEODATA.coord_system_datum [T] '%s' <> '%s'", coord_system_datum, geodata->coord_system_datum);
+      {
+        char *_s1 = bit_T_to_utf8 (coord_system_datum);
+        char *_s2 = bit_T_to_utf8 (geodata->coord_system_datum);
+        fail ("GEODATA.coord_system_datum [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, coord_system_datum);
+        bit_free_T_utf8 (_s2, geodata->coord_system_datum);
+      }
   }
   {
     BITCODE_T coord_system_def;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "coord_system_def", &coord_system_def, NULL)
-        && coord_system_def
-           ? strEQ ((char *)coord_system_def, (char *)geodata->coord_system_def)
-           : !geodata->coord_system_def)
+        && bit_eq_T_T (coord_system_def, geodata->coord_system_def))
       pass ();
     else
-      fail ("GEODATA.coord_system_def [T] '%s' <> '%s'", coord_system_def, geodata->coord_system_def);
+      {
+        char *_s1 = bit_T_to_utf8 (coord_system_def);
+        char *_s2 = bit_T_to_utf8 (geodata->coord_system_def);
+        fail ("GEODATA.coord_system_def [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, coord_system_def);
+        bit_free_T_utf8 (_s2, geodata->coord_system_def);
+      }
   }
   {
     BITCODE_T coord_system_wkt;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "coord_system_wkt", &coord_system_wkt, NULL)
-        && coord_system_wkt
-           ? strEQ ((char *)coord_system_wkt, (char *)geodata->coord_system_wkt)
-           : !geodata->coord_system_wkt)
+        && bit_eq_T_T (coord_system_wkt, geodata->coord_system_wkt))
       pass ();
     else
-      fail ("GEODATA.coord_system_wkt [T] '%s' <> '%s'", coord_system_wkt, geodata->coord_system_wkt);
+      {
+        char *_s1 = bit_T_to_utf8 (coord_system_wkt);
+        char *_s2 = bit_T_to_utf8 (geodata->coord_system_wkt);
+        fail ("GEODATA.coord_system_wkt [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, coord_system_wkt);
+        bit_free_T_utf8 (_s2, geodata->coord_system_wkt);
+      }
   }
   {
     BITCODE_BS coord_type;
@@ -49074,12 +49941,17 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T geo_rss_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "geo_rss_tag", &geo_rss_tag, NULL)
-        && geo_rss_tag
-           ? strEQ ((char *)geo_rss_tag, (char *)geodata->geo_rss_tag)
-           : !geodata->geo_rss_tag)
+        && bit_eq_T_T (geo_rss_tag, geodata->geo_rss_tag))
       pass ();
     else
-      fail ("GEODATA.geo_rss_tag [T] '%s' <> '%s'", geo_rss_tag, geodata->geo_rss_tag);
+      {
+        char *_s1 = bit_T_to_utf8 (geo_rss_tag);
+        char *_s2 = bit_T_to_utf8 (geodata->geo_rss_tag);
+        fail ("GEODATA.geo_rss_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, geo_rss_tag);
+        bit_free_T_utf8 (_s2, geodata->geo_rss_tag);
+      }
   }
   {
     Dwg_GEODATA_meshface* geomesh_faces;
@@ -49203,32 +50075,47 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T observation_coverage_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "observation_coverage_tag", &observation_coverage_tag, NULL)
-        && observation_coverage_tag
-           ? strEQ ((char *)observation_coverage_tag, (char *)geodata->observation_coverage_tag)
-           : !geodata->observation_coverage_tag)
+        && bit_eq_T_T (observation_coverage_tag, geodata->observation_coverage_tag))
       pass ();
     else
-      fail ("GEODATA.observation_coverage_tag [T] '%s' <> '%s'", observation_coverage_tag, geodata->observation_coverage_tag);
+      {
+        char *_s1 = bit_T_to_utf8 (observation_coverage_tag);
+        char *_s2 = bit_T_to_utf8 (geodata->observation_coverage_tag);
+        fail ("GEODATA.observation_coverage_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, observation_coverage_tag);
+        bit_free_T_utf8 (_s2, geodata->observation_coverage_tag);
+      }
   }
   {
     BITCODE_T observation_from_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "observation_from_tag", &observation_from_tag, NULL)
-        && observation_from_tag
-           ? strEQ ((char *)observation_from_tag, (char *)geodata->observation_from_tag)
-           : !geodata->observation_from_tag)
+        && bit_eq_T_T (observation_from_tag, geodata->observation_from_tag))
       pass ();
     else
-      fail ("GEODATA.observation_from_tag [T] '%s' <> '%s'", observation_from_tag, geodata->observation_from_tag);
+      {
+        char *_s1 = bit_T_to_utf8 (observation_from_tag);
+        char *_s2 = bit_T_to_utf8 (geodata->observation_from_tag);
+        fail ("GEODATA.observation_from_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, observation_from_tag);
+        bit_free_T_utf8 (_s2, geodata->observation_from_tag);
+      }
   }
   {
     BITCODE_T observation_to_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "observation_to_tag", &observation_to_tag, NULL)
-        && observation_to_tag
-           ? strEQ ((char *)observation_to_tag, (char *)geodata->observation_to_tag)
-           : !geodata->observation_to_tag)
+        && bit_eq_T_T (observation_to_tag, geodata->observation_to_tag))
       pass ();
     else
-      fail ("GEODATA.observation_to_tag [T] '%s' <> '%s'", observation_to_tag, geodata->observation_to_tag);
+      {
+        char *_s1 = bit_T_to_utf8 (observation_to_tag);
+        char *_s2 = bit_T_to_utf8 (geodata->observation_to_tag);
+        fail ("GEODATA.observation_to_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, observation_to_tag);
+        bit_free_T_utf8 (_s2, geodata->observation_to_tag);
+      }
   }
   {
     BITCODE_B obsolete_false;
@@ -49727,12 +50614,17 @@ static int test_GEOMAPIMAGE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)geomapimage->name)
-           : !geomapimage->name)
+        && bit_eq_T_T (name, geomapimage->name))
       pass ();
     else
-      fail ("GEOMAPIMAGE.name [T] '%s' <> '%s'", name, geomapimage->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (geomapimage->name);
+        fail ("GEOMAPIMAGE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, geomapimage->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -50109,12 +51001,17 @@ static int test_GROUP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (group, "GROUP", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)group->name)
-           : !group->name)
+        && bit_eq_T_T (name, group->name))
       pass ();
     else
-      fail ("GROUP.name [T] '%s' <> '%s'", name, group->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (group->name);
+        fail ("GROUP.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, group->name);
+      }
   }
   {
     BITCODE_BL num_groups;
@@ -50235,12 +51132,17 @@ static int test_IBL_BACKGROUND (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (ibl_background, "IBL_BACKGROUND", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)ibl_background->name)
-           : !ibl_background->name)
+        && bit_eq_T_T (name, ibl_background->name))
       pass ();
     else
-      fail ("IBL_BACKGROUND.name [T] '%s' <> '%s'", name, ibl_background->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (ibl_background->name);
+        fail ("IBL_BACKGROUND.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, ibl_background->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -50375,12 +51277,17 @@ static int test_IMAGEDEF (const Dwg_Object *obj)
   {
     BITCODE_T file_path;
     if (dwg_dynapi_entity_value (imagedef, "IMAGEDEF", "file_path", &file_path, NULL)
-        && file_path
-           ? strEQ ((char *)file_path, (char *)imagedef->file_path)
-           : !imagedef->file_path)
+        && bit_eq_T_T (file_path, imagedef->file_path))
       pass ();
     else
-      fail ("IMAGEDEF.file_path [T] '%s' <> '%s'", file_path, imagedef->file_path);
+      {
+        char *_s1 = bit_T_to_utf8 (file_path);
+        char *_s2 = bit_T_to_utf8 (imagedef->file_path);
+        fail ("IMAGEDEF.file_path [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, file_path);
+        bit_free_T_utf8 (_s2, imagedef->file_path);
+      }
   }
   {
     BITCODE_2RD image_size;
@@ -50513,12 +51420,17 @@ static int test_IMAGE_BACKGROUND (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (image_background, "IMAGE_BACKGROUND", "filename", &filename, NULL)
-        && filename
-           ? strEQ ((char *)filename, (char *)image_background->filename)
-           : !image_background->filename)
+        && bit_eq_T_T (filename, image_background->filename))
       pass ();
     else
-      fail ("IMAGE_BACKGROUND.filename [T] '%s' <> '%s'", filename, image_background->filename);
+      {
+        char *_s1 = bit_T_to_utf8 (filename);
+        char *_s2 = bit_T_to_utf8 (image_background->filename);
+        fail ("IMAGE_BACKGROUND.filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, filename);
+        bit_free_T_utf8 (_s2, image_background->filename);
+      }
   }
   {
     BITCODE_B fit_to_screen;
@@ -50788,12 +51700,17 @@ static int test_LAYER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (layer, "LAYER", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)layer->name)
-           : !layer->name)
+        && bit_eq_T_T (name, layer->name))
       pass ();
     else
-      fail ("LAYER.name [T] '%s' <> '%s'", name, layer->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (layer->name);
+        fail ("LAYER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, layer->name);
+      }
   }
   {
     BITCODE_B off;
@@ -50957,14 +51874,14 @@ static int test_LAYER_FILTER (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_TV* names;
+    BITCODE_T* names;
     BITCODE_BL count = 0;
     if (dwg_dynapi_entity_value (layer_filter, "LAYER_FILTER", "num_names", &count, NULL)
         && dwg_dynapi_entity_value (layer_filter, "LAYER_FILTER", "names", &names, NULL)
         && names == layer_filter->names)
       pass ();
     else
-      fail ("LAYER_FILTER.names [TV*] * %u num_names", count);
+      fail ("LAYER_FILTER.names [T*] * %u num_names", count);
   }
   {
     BITCODE_BL num_names;
@@ -51187,12 +52104,17 @@ static int test_LAYOUT (const Dwg_Object *obj)
   {
     BITCODE_T layout_name;
     if (dwg_dynapi_entity_value (layout, "LAYOUT", "layout_name", &layout_name, NULL)
-        && layout_name
-           ? strEQ ((char *)layout_name, (char *)layout->layout_name)
-           : !layout->layout_name)
+        && bit_eq_T_T (layout_name, layout->layout_name))
       pass ();
     else
-      fail ("LAYOUT.layout_name [T] '%s' <> '%s'", layout_name, layout->layout_name);
+      {
+        char *_s1 = bit_T_to_utf8 (layout_name);
+        char *_s2 = bit_T_to_utf8 (layout->layout_name);
+        fail ("LAYOUT.layout_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, layout_name);
+        bit_free_T_utf8 (_s2, layout->layout_name);
+      }
   }
   {
     BITCODE_H named_ucs;
@@ -51547,12 +52469,17 @@ static int test_LTYPE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (ltype, "LTYPE", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)ltype->description)
-           : !ltype->description)
+        && bit_eq_T_T (description, ltype->description))
       pass ();
     else
-      fail ("LTYPE.description [T] '%s' <> '%s'", description, ltype->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (ltype->description);
+        fail ("LTYPE.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, ltype->description);
+      }
   }
   {
     BITCODE_RC flag;
@@ -51630,14 +52557,19 @@ static int test_LTYPE (const Dwg_Object *obj)
     ltype->is_xref_resolved--;
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (ltype, "LTYPE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)ltype->name)
-           : !ltype->name)
+        && bit_eq_T_T (name, ltype->name))
       pass ();
     else
-      fail ("LTYPE.name [TV] '%s' <> '%s'", name, ltype->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (ltype->name);
+        fail ("LTYPE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, ltype->name);
+      }
   }
   {
     BITCODE_RC numdashes;
@@ -51872,12 +52804,17 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)material->description)
-           : !material->description)
+        && bit_eq_T_T (description, material->description))
       pass ();
     else
-      fail ("MATERIAL.description [T] '%s' <> '%s'", description, material->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (material->description);
+        fail ("MATERIAL.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, material->description);
+      }
   }
   {
     Dwg_MATERIAL_color diffuse_color;
@@ -51898,12 +52835,17 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T genprocname;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "genprocname", &genprocname, NULL)
-        && genprocname
-           ? strEQ ((char *)genprocname, (char *)material->genprocname)
-           : !material->genprocname)
+        && bit_eq_T_T (genprocname, material->genprocname))
       pass ();
     else
-      fail ("MATERIAL.genprocname [T] '%s' <> '%s'", genprocname, material->genprocname);
+      {
+        char *_s1 = bit_T_to_utf8 (genprocname);
+        char *_s2 = bit_T_to_utf8 (material->genprocname);
+        fail ("MATERIAL.genprocname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, genprocname);
+        bit_free_T_utf8 (_s2, material->genprocname);
+      }
   }
   {
     BITCODE_B genproctableend;
@@ -51991,12 +52933,17 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T genprocvaltext;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "genprocvaltext", &genprocvaltext, NULL)
-        && genprocvaltext
-           ? strEQ ((char *)genprocvaltext, (char *)material->genprocvaltext)
-           : !material->genprocvaltext)
+        && bit_eq_T_T (genprocvaltext, material->genprocvaltext))
       pass ();
     else
-      fail ("MATERIAL.genprocvaltext [T] '%s' <> '%s'", genprocvaltext, material->genprocvaltext);
+      {
+        char *_s1 = bit_T_to_utf8 (genprocvaltext);
+        char *_s2 = bit_T_to_utf8 (material->genprocvaltext);
+        fail ("MATERIAL.genprocvaltext [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, genprocvaltext);
+        bit_free_T_utf8 (_s2, material->genprocvaltext);
+      }
   }
   {
     Dwg_MATERIAL_gentexture* gentextures;
@@ -52086,12 +53033,17 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)material->name)
-           : !material->name)
+        && bit_eq_T_T (name, material->name))
       pass ();
     else
-      fail ("MATERIAL.name [T] '%s' <> '%s'", name, material->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (material->name);
+        fail ("MATERIAL.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, material->name);
+      }
   }
   {
     BITCODE_BS num_gentextures;
@@ -52342,12 +53294,17 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)mentalrayrendersettings->description)
-           : !mentalrayrendersettings->description)
+        && bit_eq_T_T (description, mentalrayrendersettings->description))
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.description [T] '%s' <> '%s'", description, mentalrayrendersettings->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->description);
+        fail ("MENTALRAYRENDERSETTINGS.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, mentalrayrendersettings->description);
+      }
   }
   {
     BITCODE_BS diagnostics_bsp_mode;
@@ -52487,12 +53444,17 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? strEQ ((char *)environ_image_filename, (char *)mentalrayrendersettings->environ_image_filename)
-           : !mentalrayrendersettings->environ_image_filename)
+        && bit_eq_T_T (environ_image_filename, mentalrayrendersettings->environ_image_filename))
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", environ_image_filename, mentalrayrendersettings->environ_image_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (environ_image_filename);
+        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->environ_image_filename);
+        fail ("MENTALRAYRENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, environ_image_filename);
+        bit_free_T_utf8 (_s2, mentalrayrendersettings->environ_image_filename);
+      }
   }
   {
     BITCODE_B export_mi_enabled;
@@ -52752,12 +53714,17 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T mr_description;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "mr_description", &mr_description, NULL)
-        && mr_description
-           ? strEQ ((char *)mr_description, (char *)mentalrayrendersettings->mr_description)
-           : !mentalrayrendersettings->mr_description)
+        && bit_eq_T_T (mr_description, mentalrayrendersettings->mr_description))
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.mr_description [T] '%s' <> '%s'", mr_description, mentalrayrendersettings->mr_description);
+      {
+        char *_s1 = bit_T_to_utf8 (mr_description);
+        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->mr_description);
+        fail ("MENTALRAYRENDERSETTINGS.mr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, mr_description);
+        bit_free_T_utf8 (_s2, mentalrayrendersettings->mr_description);
+      }
   }
   {
     BITCODE_BL mr_version;
@@ -52777,12 +53744,17 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)mentalrayrendersettings->name)
-           : !mentalrayrendersettings->name)
+        && bit_eq_T_T (name, mentalrayrendersettings->name))
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.name [T] '%s' <> '%s'", name, mentalrayrendersettings->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->name);
+        fail ("MENTALRAYRENDERSETTINGS.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, mentalrayrendersettings->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -53397,12 +54369,17 @@ static int test_MLEADERSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (mleaderstyle, "MLEADERSTYLE", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)mleaderstyle->description)
-           : !mleaderstyle->description)
+        && bit_eq_T_T (description, mleaderstyle->description))
       pass ();
     else
-      fail ("MLEADERSTYLE.description [T] '%s' <> '%s'", description, mleaderstyle->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (mleaderstyle->description);
+        fail ("MLEADERSTYLE.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, mleaderstyle->description);
+      }
   }
   {
     BITCODE_BD first_seg_angle;
@@ -53693,12 +54670,17 @@ static int test_MLEADERSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T text_default;
     if (dwg_dynapi_entity_value (mleaderstyle, "MLEADERSTYLE", "text_default", &text_default, NULL)
-        && text_default
-           ? strEQ ((char *)text_default, (char *)mleaderstyle->text_default)
-           : !mleaderstyle->text_default)
+        && bit_eq_T_T (text_default, mleaderstyle->text_default))
       pass ();
     else
-      fail ("MLEADERSTYLE.text_default [T] '%s' <> '%s'", text_default, mleaderstyle->text_default);
+      {
+        char *_s1 = bit_T_to_utf8 (text_default);
+        char *_s2 = bit_T_to_utf8 (mleaderstyle->text_default);
+        fail ("MLEADERSTYLE.text_default [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_default);
+        bit_free_T_utf8 (_s2, mleaderstyle->text_default);
+      }
   }
   {
     BITCODE_B text_extended;
@@ -53804,12 +54786,17 @@ static int test_MLINESTYLE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (mlinestyle, "MLINESTYLE", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)mlinestyle->description)
-           : !mlinestyle->description)
+        && bit_eq_T_T (description, mlinestyle->description))
       pass ();
     else
-      fail ("MLINESTYLE.description [T] '%s' <> '%s'", description, mlinestyle->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (mlinestyle->description);
+        fail ("MLINESTYLE.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, mlinestyle->description);
+      }
   }
   {
     BITCODE_BD end_angle;
@@ -53862,12 +54849,17 @@ static int test_MLINESTYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mlinestyle, "MLINESTYLE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)mlinestyle->name)
-           : !mlinestyle->name)
+        && bit_eq_T_T (name, mlinestyle->name))
       pass ();
     else
-      fail ("MLINESTYLE.name [T] '%s' <> '%s'", name, mlinestyle->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (mlinestyle->name);
+        fail ("MLINESTYLE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, mlinestyle->name);
+      }
   }
   {
     BITCODE_RC num_lines;
@@ -54480,12 +55472,17 @@ static int test_NAVISWORKSMODELDEF (const Dwg_Object *obj)
   {
     BITCODE_T path;
     if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "path", &path, NULL)
-        && path
-           ? strEQ ((char *)path, (char *)navisworksmodeldef->path)
-           : !navisworksmodeldef->path)
+        && bit_eq_T_T (path, navisworksmodeldef->path))
       pass ();
     else
-      fail ("NAVISWORKSMODELDEF.path [T] '%s' <> '%s'", path, navisworksmodeldef->path);
+      {
+        char *_s1 = bit_T_to_utf8 (path);
+        char *_s2 = bit_T_to_utf8 (navisworksmodeldef->path);
+        fail ("NAVISWORKSMODELDEF.path [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, path);
+        bit_free_T_utf8 (_s2, navisworksmodeldef->path);
+      }
   }
   {
     BITCODE_B status;
@@ -54880,12 +55877,17 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T canonical_media_name;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "canonical_media_name", &canonical_media_name, NULL)
-        && canonical_media_name
-           ? strEQ ((char *)canonical_media_name, (char *)plotsettings->canonical_media_name)
-           : !plotsettings->canonical_media_name)
+        && bit_eq_T_T (canonical_media_name, plotsettings->canonical_media_name))
       pass ();
     else
-      fail ("PLOTSETTINGS.canonical_media_name [T] '%s' <> '%s'", canonical_media_name, plotsettings->canonical_media_name);
+      {
+        char *_s1 = bit_T_to_utf8 (canonical_media_name);
+        char *_s2 = bit_T_to_utf8 (plotsettings->canonical_media_name);
+        fail ("PLOTSETTINGS.canonical_media_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, canonical_media_name);
+        bit_free_T_utf8 (_s2, plotsettings->canonical_media_name);
+      }
   }
   {
     BITCODE_BD drawing_units;
@@ -54943,12 +55945,17 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T paper_size;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "paper_size", &paper_size, NULL)
-        && paper_size
-           ? strEQ ((char *)paper_size, (char *)plotsettings->paper_size)
-           : !plotsettings->paper_size)
+        && bit_eq_T_T (paper_size, plotsettings->paper_size))
       pass ();
     else
-      fail ("PLOTSETTINGS.paper_size [T] '%s' <> '%s'", paper_size, plotsettings->paper_size);
+      {
+        char *_s1 = bit_T_to_utf8 (paper_size);
+        char *_s2 = bit_T_to_utf8 (plotsettings->paper_size);
+        fail ("PLOTSETTINGS.paper_size [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, paper_size);
+        bit_free_T_utf8 (_s2, plotsettings->paper_size);
+      }
   }
   {
     BITCODE_BD paper_units;
@@ -55083,22 +56090,32 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T plotview_name;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "plotview_name", &plotview_name, NULL)
-        && plotview_name
-           ? strEQ ((char *)plotview_name, (char *)plotsettings->plotview_name)
-           : !plotsettings->plotview_name)
+        && bit_eq_T_T (plotview_name, plotsettings->plotview_name))
       pass ();
     else
-      fail ("PLOTSETTINGS.plotview_name [T] '%s' <> '%s'", plotview_name, plotsettings->plotview_name);
+      {
+        char *_s1 = bit_T_to_utf8 (plotview_name);
+        char *_s2 = bit_T_to_utf8 (plotsettings->plotview_name);
+        fail ("PLOTSETTINGS.plotview_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, plotview_name);
+        bit_free_T_utf8 (_s2, plotsettings->plotview_name);
+      }
   }
   {
     BITCODE_T printer_cfg_file;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "printer_cfg_file", &printer_cfg_file, NULL)
-        && printer_cfg_file
-           ? strEQ ((char *)printer_cfg_file, (char *)plotsettings->printer_cfg_file)
-           : !plotsettings->printer_cfg_file)
+        && bit_eq_T_T (printer_cfg_file, plotsettings->printer_cfg_file))
       pass ();
     else
-      fail ("PLOTSETTINGS.printer_cfg_file [T] '%s' <> '%s'", printer_cfg_file, plotsettings->printer_cfg_file);
+      {
+        char *_s1 = bit_T_to_utf8 (printer_cfg_file);
+        char *_s2 = bit_T_to_utf8 (plotsettings->printer_cfg_file);
+        fail ("PLOTSETTINGS.printer_cfg_file [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, printer_cfg_file);
+        bit_free_T_utf8 (_s2, plotsettings->printer_cfg_file);
+      }
   }
   {
     BITCODE_BD right_margin;
@@ -55201,12 +56218,17 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T stylesheet;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "stylesheet", &stylesheet, NULL)
-        && stylesheet
-           ? strEQ ((char *)stylesheet, (char *)plotsettings->stylesheet)
-           : !plotsettings->stylesheet)
+        && bit_eq_T_T (stylesheet, plotsettings->stylesheet))
       pass ();
     else
-      fail ("PLOTSETTINGS.stylesheet [T] '%s' <> '%s'", stylesheet, plotsettings->stylesheet);
+      {
+        char *_s1 = bit_T_to_utf8 (stylesheet);
+        char *_s2 = bit_T_to_utf8 (plotsettings->stylesheet);
+        fail ("PLOTSETTINGS.stylesheet [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, stylesheet);
+        bit_free_T_utf8 (_s2, plotsettings->stylesheet);
+      }
   }
   {
     BITCODE_BD top_margin;
@@ -55279,32 +56301,47 @@ static int test_POINTCLOUDCOLORMAP (const Dwg_Object *obj)
   {
     BITCODE_T def_classification_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudcolormap, "POINTCLOUDCOLORMAP", "def_classification_colorscheme", &def_classification_colorscheme, NULL)
-        && def_classification_colorscheme
-           ? strEQ ((char *)def_classification_colorscheme, (char *)pointcloudcolormap->def_classification_colorscheme)
-           : !pointcloudcolormap->def_classification_colorscheme)
+        && bit_eq_T_T (def_classification_colorscheme, pointcloudcolormap->def_classification_colorscheme))
       pass ();
     else
-      fail ("POINTCLOUDCOLORMAP.def_classification_colorscheme [T] '%s' <> '%s'", def_classification_colorscheme, pointcloudcolormap->def_classification_colorscheme);
+      {
+        char *_s1 = bit_T_to_utf8 (def_classification_colorscheme);
+        char *_s2 = bit_T_to_utf8 (pointcloudcolormap->def_classification_colorscheme);
+        fail ("POINTCLOUDCOLORMAP.def_classification_colorscheme [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, def_classification_colorscheme);
+        bit_free_T_utf8 (_s2, pointcloudcolormap->def_classification_colorscheme);
+      }
   }
   {
     BITCODE_T def_elevation_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudcolormap, "POINTCLOUDCOLORMAP", "def_elevation_colorscheme", &def_elevation_colorscheme, NULL)
-        && def_elevation_colorscheme
-           ? strEQ ((char *)def_elevation_colorscheme, (char *)pointcloudcolormap->def_elevation_colorscheme)
-           : !pointcloudcolormap->def_elevation_colorscheme)
+        && bit_eq_T_T (def_elevation_colorscheme, pointcloudcolormap->def_elevation_colorscheme))
       pass ();
     else
-      fail ("POINTCLOUDCOLORMAP.def_elevation_colorscheme [T] '%s' <> '%s'", def_elevation_colorscheme, pointcloudcolormap->def_elevation_colorscheme);
+      {
+        char *_s1 = bit_T_to_utf8 (def_elevation_colorscheme);
+        char *_s2 = bit_T_to_utf8 (pointcloudcolormap->def_elevation_colorscheme);
+        fail ("POINTCLOUDCOLORMAP.def_elevation_colorscheme [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, def_elevation_colorscheme);
+        bit_free_T_utf8 (_s2, pointcloudcolormap->def_elevation_colorscheme);
+      }
   }
   {
     BITCODE_T def_intensity_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudcolormap, "POINTCLOUDCOLORMAP", "def_intensity_colorscheme", &def_intensity_colorscheme, NULL)
-        && def_intensity_colorscheme
-           ? strEQ ((char *)def_intensity_colorscheme, (char *)pointcloudcolormap->def_intensity_colorscheme)
-           : !pointcloudcolormap->def_intensity_colorscheme)
+        && bit_eq_T_T (def_intensity_colorscheme, pointcloudcolormap->def_intensity_colorscheme))
       pass ();
     else
-      fail ("POINTCLOUDCOLORMAP.def_intensity_colorscheme [T] '%s' <> '%s'", def_intensity_colorscheme, pointcloudcolormap->def_intensity_colorscheme);
+      {
+        char *_s1 = bit_T_to_utf8 (def_intensity_colorscheme);
+        char *_s2 = bit_T_to_utf8 (pointcloudcolormap->def_intensity_colorscheme);
+        fail ("POINTCLOUDCOLORMAP.def_intensity_colorscheme [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, def_intensity_colorscheme);
+        bit_free_T_utf8 (_s2, pointcloudcolormap->def_intensity_colorscheme);
+      }
   }
   {
     BITCODE_BL num_classification_colorramps;
@@ -55434,12 +56471,17 @@ static int test_POINTCLOUDDEF (const Dwg_Object *obj)
   {
     BITCODE_T source_filename;
     if (dwg_dynapi_entity_value (pointclouddef, "POINTCLOUDDEF", "source_filename", &source_filename, NULL)
-        && source_filename
-           ? strEQ ((char *)source_filename, (char *)pointclouddef->source_filename)
-           : !pointclouddef->source_filename)
+        && bit_eq_T_T (source_filename, pointclouddef->source_filename))
       pass ();
     else
-      fail ("POINTCLOUDDEF.source_filename [T] '%s' <> '%s'", source_filename, pointclouddef->source_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (source_filename);
+        char *_s2 = bit_T_to_utf8 (pointclouddef->source_filename);
+        fail ("POINTCLOUDDEF.source_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, source_filename);
+        bit_free_T_utf8 (_s2, pointclouddef->source_filename);
+      }
   }
   if (failed && (is_class_unstable ("POINTCLOUDDEF") || is_class_debugging ("POINTCLOUDDEF")))
     {
@@ -55531,12 +56573,17 @@ static int test_POINTCLOUDDEFEX (const Dwg_Object *obj)
   {
     BITCODE_T source_filename;
     if (dwg_dynapi_entity_value (pointclouddefex, "POINTCLOUDDEFEX", "source_filename", &source_filename, NULL)
-        && source_filename
-           ? strEQ ((char *)source_filename, (char *)pointclouddefex->source_filename)
-           : !pointclouddefex->source_filename)
+        && bit_eq_T_T (source_filename, pointclouddefex->source_filename))
       pass ();
     else
-      fail ("POINTCLOUDDEFEX.source_filename [T] '%s' <> '%s'", source_filename, pointclouddefex->source_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (source_filename);
+        char *_s2 = bit_T_to_utf8 (pointclouddefex->source_filename);
+        fail ("POINTCLOUDDEFEX.source_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, source_filename);
+        bit_free_T_utf8 (_s2, pointclouddefex->source_filename);
+      }
   }
   if (failed && (is_class_unstable ("POINTCLOUDDEFEX") || is_class_debugging ("POINTCLOUDDEFEX")))
     {
@@ -56082,12 +57129,17 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)rapidrtrendersettings->description)
-           : !rapidrtrendersettings->description)
+        && bit_eq_T_T (description, rapidrtrendersettings->description))
       pass ();
     else
-      fail ("RAPIDRTRENDERSETTINGS.description [T] '%s' <> '%s'", description, rapidrtrendersettings->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (rapidrtrendersettings->description);
+        fail ("RAPIDRTRENDERSETTINGS.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, rapidrtrendersettings->description);
+      }
   }
   {
     BITCODE_BL display_index;
@@ -56122,12 +57174,17 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? strEQ ((char *)environ_image_filename, (char *)rapidrtrendersettings->environ_image_filename)
-           : !rapidrtrendersettings->environ_image_filename)
+        && bit_eq_T_T (environ_image_filename, rapidrtrendersettings->environ_image_filename))
       pass ();
     else
-      fail ("RAPIDRTRENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", environ_image_filename, rapidrtrendersettings->environ_image_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (environ_image_filename);
+        char *_s2 = bit_T_to_utf8 (rapidrtrendersettings->environ_image_filename);
+        fail ("RAPIDRTRENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, environ_image_filename);
+        bit_free_T_utf8 (_s2, rapidrtrendersettings->environ_image_filename);
+      }
   }
   {
     BITCODE_BD filter_height;
@@ -56237,12 +57294,17 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)rapidrtrendersettings->name)
-           : !rapidrtrendersettings->name)
+        && bit_eq_T_T (name, rapidrtrendersettings->name))
       pass ();
     else
-      fail ("RAPIDRTRENDERSETTINGS.name [T] '%s' <> '%s'", name, rapidrtrendersettings->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (rapidrtrendersettings->name);
+        fail ("RAPIDRTRENDERSETTINGS.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, rapidrtrendersettings->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -56584,12 +57646,17 @@ static int test_RENDERENTRY (const Dwg_Object *obj)
   {
     BITCODE_T image_file_name;
     if (dwg_dynapi_entity_value (renderentry, "RENDERENTRY", "image_file_name", &image_file_name, NULL)
-        && image_file_name
-           ? strEQ ((char *)image_file_name, (char *)renderentry->image_file_name)
-           : !renderentry->image_file_name)
+        && bit_eq_T_T (image_file_name, renderentry->image_file_name))
       pass ();
     else
-      fail ("RENDERENTRY.image_file_name [T] '%s' <> '%s'", image_file_name, renderentry->image_file_name);
+      {
+        char *_s1 = bit_T_to_utf8 (image_file_name);
+        char *_s2 = bit_T_to_utf8 (renderentry->image_file_name);
+        fail ("RENDERENTRY.image_file_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, image_file_name);
+        bit_free_T_utf8 (_s2, renderentry->image_file_name);
+      }
   }
   {
     BITCODE_BL light_count;
@@ -56647,12 +57714,17 @@ static int test_RENDERENTRY (const Dwg_Object *obj)
   {
     BITCODE_T preset_name;
     if (dwg_dynapi_entity_value (renderentry, "RENDERENTRY", "preset_name", &preset_name, NULL)
-        && preset_name
-           ? strEQ ((char *)preset_name, (char *)renderentry->preset_name)
-           : !renderentry->preset_name)
+        && bit_eq_T_T (preset_name, renderentry->preset_name))
       pass ();
     else
-      fail ("RENDERENTRY.preset_name [T] '%s' <> '%s'", preset_name, renderentry->preset_name);
+      {
+        char *_s1 = bit_T_to_utf8 (preset_name);
+        char *_s2 = bit_T_to_utf8 (renderentry->preset_name);
+        fail ("RENDERENTRY.preset_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, preset_name);
+        bit_free_T_utf8 (_s2, renderentry->preset_name);
+      }
   }
   {
     BITCODE_BD render_time;
@@ -56792,12 +57864,17 @@ static int test_RENDERENTRY (const Dwg_Object *obj)
   {
     BITCODE_T view_name;
     if (dwg_dynapi_entity_value (renderentry, "RENDERENTRY", "view_name", &view_name, NULL)
-        && view_name
-           ? strEQ ((char *)view_name, (char *)renderentry->view_name)
-           : !renderentry->view_name)
+        && bit_eq_T_T (view_name, renderentry->view_name))
       pass ();
     else
-      fail ("RENDERENTRY.view_name [T] '%s' <> '%s'", view_name, renderentry->view_name);
+      {
+        char *_s1 = bit_T_to_utf8 (view_name);
+        char *_s2 = bit_T_to_utf8 (renderentry->view_name);
+        fail ("RENDERENTRY.view_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, view_name);
+        bit_free_T_utf8 (_s2, renderentry->view_name);
+      }
   }
   if (failed && (is_class_unstable ("RENDERENTRY") || is_class_debugging ("RENDERENTRY")))
     {
@@ -56850,12 +57927,17 @@ static int test_RENDERENVIRONMENT (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (renderenvironment, "RENDERENVIRONMENT", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? strEQ ((char *)environ_image_filename, (char *)renderenvironment->environ_image_filename)
-           : !renderenvironment->environ_image_filename)
+        && bit_eq_T_T (environ_image_filename, renderenvironment->environ_image_filename))
       pass ();
     else
-      fail ("RENDERENVIRONMENT.environ_image_filename [T] '%s' <> '%s'", environ_image_filename, renderenvironment->environ_image_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (environ_image_filename);
+        char *_s2 = bit_T_to_utf8 (renderenvironment->environ_image_filename);
+        fail ("RENDERENVIRONMENT.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, environ_image_filename);
+        bit_free_T_utf8 (_s2, renderenvironment->environ_image_filename);
+      }
   }
   {
     BITCODE_B fog_background_enabled;
@@ -57149,12 +58231,17 @@ static int test_RENDERGLOBAL (const Dwg_Object *obj)
   {
     BITCODE_T save_filename;
     if (dwg_dynapi_entity_value (renderglobal, "RENDERGLOBAL", "save_filename", &save_filename, NULL)
-        && save_filename
-           ? strEQ ((char *)save_filename, (char *)renderglobal->save_filename)
-           : !renderglobal->save_filename)
+        && bit_eq_T_T (save_filename, renderglobal->save_filename))
       pass ();
     else
-      fail ("RENDERGLOBAL.save_filename [T] '%s' <> '%s'", save_filename, renderglobal->save_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (save_filename);
+        char *_s2 = bit_T_to_utf8 (renderglobal->save_filename);
+        fail ("RENDERGLOBAL.save_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, save_filename);
+        bit_free_T_utf8 (_s2, renderglobal->save_filename);
+      }
   }
   if (failed && (is_class_unstable ("RENDERGLOBAL") || is_class_debugging ("RENDERGLOBAL")))
     {
@@ -57207,12 +58294,17 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)rendersettings->description)
-           : !rendersettings->description)
+        && bit_eq_T_T (description, rendersettings->description))
       pass ();
     else
-      fail ("RENDERSETTINGS.description [T] '%s' <> '%s'", description, rendersettings->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (rendersettings->description);
+        fail ("RENDERSETTINGS.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, rendersettings->description);
+      }
   }
   {
     BITCODE_BL display_index;
@@ -57247,12 +58339,17 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? strEQ ((char *)environ_image_filename, (char *)rendersettings->environ_image_filename)
-           : !rendersettings->environ_image_filename)
+        && bit_eq_T_T (environ_image_filename, rendersettings->environ_image_filename))
       pass ();
     else
-      fail ("RENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", environ_image_filename, rendersettings->environ_image_filename);
+      {
+        char *_s1 = bit_T_to_utf8 (environ_image_filename);
+        char *_s2 = bit_T_to_utf8 (rendersettings->environ_image_filename);
+        fail ("RENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, environ_image_filename);
+        bit_free_T_utf8 (_s2, rendersettings->environ_image_filename);
+      }
   }
   {
     BITCODE_B fog_background_enabled;
@@ -57302,12 +58399,17 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)rendersettings->name)
-           : !rendersettings->name)
+        && bit_eq_T_T (name, rendersettings->name))
       pass ();
     else
-      fail ("RENDERSETTINGS.name [T] '%s' <> '%s'", name, rendersettings->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (rendersettings->name);
+        fail ("RENDERSETTINGS.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, rendersettings->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -57383,12 +58485,17 @@ static int test_SCALE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (scale, "SCALE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)scale->name)
-           : !scale->name)
+        && bit_eq_T_T (name, scale->name))
       pass ();
     else
-      fail ("SCALE.name [T] '%s' <> '%s'", name, scale->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (scale->name);
+        fail ("SCALE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, scale->name);
+      }
   }
   {
     BITCODE_BD paper_units;
@@ -57562,22 +58669,32 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T desc;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "desc", &desc, NULL)
-        && desc
-           ? strEQ ((char *)desc, (char *)sectionviewstyle->desc)
-           : !sectionviewstyle->desc)
+        && bit_eq_T_T (desc, sectionviewstyle->desc))
       pass ();
     else
-      fail ("SECTIONVIEWSTYLE.desc [T] '%s' <> '%s'", desc, sectionviewstyle->desc);
+      {
+        char *_s1 = bit_T_to_utf8 (desc);
+        char *_s2 = bit_T_to_utf8 (sectionviewstyle->desc);
+        fail ("SECTIONVIEWSTYLE.desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, desc);
+        bit_free_T_utf8 (_s2, sectionviewstyle->desc);
+      }
   }
   {
     BITCODE_T display_name;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "display_name", &display_name, NULL)
-        && display_name
-           ? strEQ ((char *)display_name, (char *)sectionviewstyle->display_name)
-           : !sectionviewstyle->display_name)
+        && bit_eq_T_T (display_name, sectionviewstyle->display_name))
       pass ();
     else
-      fail ("SECTIONVIEWSTYLE.display_name [T] '%s' <> '%s'", display_name, sectionviewstyle->display_name);
+      {
+        char *_s1 = bit_T_to_utf8 (display_name);
+        char *_s2 = bit_T_to_utf8 (sectionviewstyle->display_name);
+        fail ("SECTIONVIEWSTYLE.display_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, display_name);
+        bit_free_T_utf8 (_s2, sectionviewstyle->display_name);
+      }
   }
   {
     BITCODE_BD end_line_length;
@@ -57653,12 +58770,17 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T hatch_pattern;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "hatch_pattern", &hatch_pattern, NULL)
-        && hatch_pattern
-           ? strEQ ((char *)hatch_pattern, (char *)sectionviewstyle->hatch_pattern)
-           : !sectionviewstyle->hatch_pattern)
+        && bit_eq_T_T (hatch_pattern, sectionviewstyle->hatch_pattern))
       pass ();
     else
-      fail ("SECTIONVIEWSTYLE.hatch_pattern [T] '%s' <> '%s'", hatch_pattern, sectionviewstyle->hatch_pattern);
+      {
+        char *_s1 = bit_T_to_utf8 (hatch_pattern);
+        char *_s2 = bit_T_to_utf8 (sectionviewstyle->hatch_pattern);
+        fail ("SECTIONVIEWSTYLE.hatch_pattern [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, hatch_pattern);
+        bit_free_T_utf8 (_s2, sectionviewstyle->hatch_pattern);
+      }
   }
   {
     BITCODE_BD hatch_scale;
@@ -57700,12 +58822,17 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T identifier_exclude_characters;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "identifier_exclude_characters", &identifier_exclude_characters, NULL)
-        && identifier_exclude_characters
-           ? strEQ ((char *)identifier_exclude_characters, (char *)sectionviewstyle->identifier_exclude_characters)
-           : !sectionviewstyle->identifier_exclude_characters)
+        && bit_eq_T_T (identifier_exclude_characters, sectionviewstyle->identifier_exclude_characters))
       pass ();
     else
-      fail ("SECTIONVIEWSTYLE.identifier_exclude_characters [T] '%s' <> '%s'", identifier_exclude_characters, sectionviewstyle->identifier_exclude_characters);
+      {
+        char *_s1 = bit_T_to_utf8 (identifier_exclude_characters);
+        char *_s2 = bit_T_to_utf8 (sectionviewstyle->identifier_exclude_characters);
+        fail ("SECTIONVIEWSTYLE.identifier_exclude_characters [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, identifier_exclude_characters);
+        bit_free_T_utf8 (_s2, sectionviewstyle->identifier_exclude_characters);
+      }
   }
   {
     BITCODE_BD identifier_height;
@@ -57920,12 +59047,17 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T viewlabel_pattern;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "viewlabel_pattern", &viewlabel_pattern, NULL)
-        && viewlabel_pattern
-           ? strEQ ((char *)viewlabel_pattern, (char *)sectionviewstyle->viewlabel_pattern)
-           : !sectionviewstyle->viewlabel_pattern)
+        && bit_eq_T_T (viewlabel_pattern, sectionviewstyle->viewlabel_pattern))
       pass ();
     else
-      fail ("SECTIONVIEWSTYLE.viewlabel_pattern [T] '%s' <> '%s'", viewlabel_pattern, sectionviewstyle->viewlabel_pattern);
+      {
+        char *_s1 = bit_T_to_utf8 (viewlabel_pattern);
+        char *_s2 = bit_T_to_utf8 (sectionviewstyle->viewlabel_pattern);
+        fail ("SECTIONVIEWSTYLE.viewlabel_pattern [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, viewlabel_pattern);
+        bit_free_T_utf8 (_s2, sectionviewstyle->viewlabel_pattern);
+      }
   }
   {
     BITCODE_CMC viewlabel_text_color;
@@ -58588,12 +59720,17 @@ static int test_STYLE (const Dwg_Object *obj)
   {
     BITCODE_T bigfont_file;
     if (dwg_dynapi_entity_value (style, "STYLE", "bigfont_file", &bigfont_file, NULL)
-        && bigfont_file
-           ? strEQ ((char *)bigfont_file, (char *)style->bigfont_file)
-           : !style->bigfont_file)
+        && bit_eq_T_T (bigfont_file, style->bigfont_file))
       pass ();
     else
-      fail ("STYLE.bigfont_file [T] '%s' <> '%s'", bigfont_file, style->bigfont_file);
+      {
+        char *_s1 = bit_T_to_utf8 (bigfont_file);
+        char *_s2 = bit_T_to_utf8 (style->bigfont_file);
+        fail ("STYLE.bigfont_file [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, bigfont_file);
+        bit_free_T_utf8 (_s2, style->bigfont_file);
+      }
   }
   {
     BITCODE_RC flag;
@@ -58613,12 +59750,17 @@ static int test_STYLE (const Dwg_Object *obj)
   {
     BITCODE_T font_file;
     if (dwg_dynapi_entity_value (style, "STYLE", "font_file", &font_file, NULL)
-        && font_file
-           ? strEQ ((char *)font_file, (char *)style->font_file)
-           : !style->font_file)
+        && bit_eq_T_T (font_file, style->font_file))
       pass ();
     else
-      fail ("STYLE.font_file [T] '%s' <> '%s'", font_file, style->font_file);
+      {
+        char *_s1 = bit_T_to_utf8 (font_file);
+        char *_s2 = bit_T_to_utf8 (style->font_file);
+        fail ("STYLE.font_file [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, font_file);
+        bit_free_T_utf8 (_s2, style->font_file);
+      }
   }
   {
     BITCODE_RC generation;
@@ -58726,14 +59868,19 @@ static int test_STYLE (const Dwg_Object *obj)
     style->last_height--;
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (style, "STYLE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)style->name)
-           : !style->name)
+        && bit_eq_T_T (name, style->name))
       pass ();
     else
-      fail ("STYLE.name [TV] '%s' <> '%s'", name, style->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (style->name);
+        fail ("STYLE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, style->name);
+      }
   }
   {
     BITCODE_BD oblique_angle;
@@ -59107,12 +60254,17 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)sunstudy->description)
-           : !sunstudy->description)
+        && bit_eq_T_T (description, sunstudy->description))
       pass ();
     else
-      fail ("SUNSTUDY.description [T] '%s' <> '%s'", description, sunstudy->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (sunstudy->description);
+        fail ("SUNSTUDY.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, sunstudy->description);
+      }
   }
   {
     BITCODE_BL end_time;
@@ -59323,12 +60475,17 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T setup_name;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "setup_name", &setup_name, NULL)
-        && setup_name
-           ? strEQ ((char *)setup_name, (char *)sunstudy->setup_name)
-           : !sunstudy->setup_name)
+        && bit_eq_T_T (setup_name, sunstudy->setup_name))
       pass ();
     else
-      fail ("SUNSTUDY.setup_name [T] '%s' <> '%s'", setup_name, sunstudy->setup_name);
+      {
+        char *_s1 = bit_T_to_utf8 (setup_name);
+        char *_s2 = bit_T_to_utf8 (sunstudy->setup_name);
+        fail ("SUNSTUDY.setup_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, setup_name);
+        bit_free_T_utf8 (_s2, sunstudy->setup_name);
+      }
   }
   {
     BITCODE_BL shade_plot_type;
@@ -59348,22 +60505,32 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T sheet_set_name;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "sheet_set_name", &sheet_set_name, NULL)
-        && sheet_set_name
-           ? strEQ ((char *)sheet_set_name, (char *)sunstudy->sheet_set_name)
-           : !sunstudy->sheet_set_name)
+        && bit_eq_T_T (sheet_set_name, sunstudy->sheet_set_name))
       pass ();
     else
-      fail ("SUNSTUDY.sheet_set_name [T] '%s' <> '%s'", sheet_set_name, sunstudy->sheet_set_name);
+      {
+        char *_s1 = bit_T_to_utf8 (sheet_set_name);
+        char *_s2 = bit_T_to_utf8 (sunstudy->sheet_set_name);
+        fail ("SUNSTUDY.sheet_set_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, sheet_set_name);
+        bit_free_T_utf8 (_s2, sunstudy->sheet_set_name);
+      }
   }
   {
     BITCODE_T sheet_subset_name;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "sheet_subset_name", &sheet_subset_name, NULL)
-        && sheet_subset_name
-           ? strEQ ((char *)sheet_subset_name, (char *)sunstudy->sheet_subset_name)
-           : !sunstudy->sheet_subset_name)
+        && bit_eq_T_T (sheet_subset_name, sunstudy->sheet_subset_name))
       pass ();
     else
-      fail ("SUNSTUDY.sheet_subset_name [T] '%s' <> '%s'", sheet_subset_name, sunstudy->sheet_subset_name);
+      {
+        char *_s1 = bit_T_to_utf8 (sheet_subset_name);
+        char *_s2 = bit_T_to_utf8 (sunstudy->sheet_subset_name);
+        fail ("SUNSTUDY.sheet_subset_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, sheet_subset_name);
+        bit_free_T_utf8 (_s2, sunstudy->sheet_subset_name);
+      }
   }
   {
     BITCODE_BD spacing;
@@ -59703,12 +60870,17 @@ static int test_TABLESTYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (tablestyle, "TABLESTYLE", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)tablestyle->name)
-           : !tablestyle->name)
+        && bit_eq_T_T (name, tablestyle->name))
       pass ();
     else
-      fail ("TABLESTYLE.name [T] '%s' <> '%s'", name, tablestyle->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (tablestyle->name);
+        fail ("TABLESTYLE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, tablestyle->name);
+      }
   }
   {
     BITCODE_BL num_cellstyles;
@@ -60217,14 +61389,19 @@ static int test_UCS (const Dwg_Object *obj)
     ucs->is_xref_resolved--;
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (ucs, "UCS", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)ucs->name)
-           : !ucs->name)
+        && bit_eq_T_T (name, ucs->name))
       pass ();
     else
-      fail ("UCS.name [TV] '%s' <> '%s'", name, ucs->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (ucs->name);
+        fail ("UCS.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, ucs->name);
+      }
   }
   {
     BITCODE_H named_ucs;
@@ -60795,14 +61972,19 @@ static int test_VIEW (const Dwg_Object *obj)
         fail ("VIEW.livesection [H]");
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (view, "VIEW", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)view->name)
-           : !view->name)
+        && bit_eq_T_T (name, view->name))
       pass ();
     else
-      fail ("VIEW.name [TV] '%s' <> '%s'", name, view->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (view->name);
+        fail ("VIEW.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, view->name);
+      }
   }
   {
     BITCODE_H named_ucs;
@@ -61902,12 +63084,17 @@ static int test_VISUALSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (visualstyle, "VISUALSTYLE", "description", &description, NULL)
-        && description
-           ? strEQ ((char *)description, (char *)visualstyle->description)
-           : !visualstyle->description)
+        && bit_eq_T_T (description, visualstyle->description))
       pass ();
     else
-      fail ("VISUALSTYLE.description [T] '%s' <> '%s'", description, visualstyle->description);
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (visualstyle->description);
+        fail ("VISUALSTYLE.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, visualstyle->description);
+      }
   }
   {
     BITCODE_BD display_brightness;
@@ -62844,12 +64031,17 @@ static int test_VISUALSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T strokes;
     if (dwg_dynapi_entity_value (visualstyle, "VISUALSTYLE", "strokes", &strokes, NULL)
-        && strokes
-           ? strEQ ((char *)strokes, (char *)visualstyle->strokes)
-           : !visualstyle->strokes)
+        && bit_eq_T_T (strokes, visualstyle->strokes))
       pass ();
     else
-      fail ("VISUALSTYLE.strokes [T] '%s' <> '%s'", strokes, visualstyle->strokes);
+      {
+        char *_s1 = bit_T_to_utf8 (strokes);
+        char *_s2 = bit_T_to_utf8 (visualstyle->strokes);
+        fail ("VISUALSTYLE.strokes [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, strokes);
+        bit_free_T_utf8 (_s2, visualstyle->strokes);
+      }
   }
   {
     BITCODE_BS strokes_int;
@@ -63376,14 +64568,19 @@ static int test_VPORT (const Dwg_Object *obj)
         fail ("VPORT.lower_left [2RD]");
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (vport, "VPORT", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)vport->name)
-           : !vport->name)
+        && bit_eq_T_T (name, vport->name))
       pass ();
     else
-      fail ("VPORT.name [TV] '%s' <> '%s'", name, vport->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (vport->name);
+        fail ("VPORT.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, vport->name);
+      }
   }
   {
     BITCODE_H named_ucs;
@@ -63781,14 +64978,19 @@ static int test_VX_TABLE_RECORD (const Dwg_Object *obj)
     vx_table_record->is_xref_resolved--;
   }
   {
-    BITCODE_TV name;
+    BITCODE_T name;
     if (dwg_dynapi_entity_value (vx_table_record, "VX_TABLE_RECORD", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)vx_table_record->name)
-           : !vx_table_record->name)
+        && bit_eq_T_T (name, vx_table_record->name))
       pass ();
     else
-      fail ("VX_TABLE_RECORD.name [TV] '%s' <> '%s'", name, vx_table_record->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (vx_table_record->name);
+        fail ("VX_TABLE_RECORD.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, vx_table_record->name);
+      }
   }
   {
     struct _dwg_object_object* parent;
@@ -64050,22 +65252,32 @@ static int test_PDFDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (pdfdefinition, "PDFDEFINITION", "filename", &filename, NULL)
-        && filename
-           ? strEQ ((char *)filename, (char *)pdfdefinition->filename)
-           : !pdfdefinition->filename)
+        && bit_eq_T_T (filename, pdfdefinition->filename))
       pass ();
     else
-      fail ("PDFDEFINITION.filename [T] '%s' <> '%s'", filename, pdfdefinition->filename);
+      {
+        char *_s1 = bit_T_to_utf8 (filename);
+        char *_s2 = bit_T_to_utf8 (pdfdefinition->filename);
+        fail ("PDFDEFINITION.filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, filename);
+        bit_free_T_utf8 (_s2, pdfdefinition->filename);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (pdfdefinition, "PDFDEFINITION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)pdfdefinition->name)
-           : !pdfdefinition->name)
+        && bit_eq_T_T (name, pdfdefinition->name))
       pass ();
     else
-      fail ("PDFDEFINITION.name [T] '%s' <> '%s'", name, pdfdefinition->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (pdfdefinition->name);
+        fail ("PDFDEFINITION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, pdfdefinition->name);
+      }
   }
   if (failed && (is_class_unstable ("PDFDEFINITION") || is_class_debugging ("PDFDEFINITION")))
     {
@@ -64088,22 +65300,32 @@ static int test_DGNDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (dgndefinition, "DGNDEFINITION", "filename", &filename, NULL)
-        && filename
-           ? strEQ ((char *)filename, (char *)dgndefinition->filename)
-           : !dgndefinition->filename)
+        && bit_eq_T_T (filename, dgndefinition->filename))
       pass ();
     else
-      fail ("DGNDEFINITION.filename [T] '%s' <> '%s'", filename, dgndefinition->filename);
+      {
+        char *_s1 = bit_T_to_utf8 (filename);
+        char *_s2 = bit_T_to_utf8 (dgndefinition->filename);
+        fail ("DGNDEFINITION.filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, filename);
+        bit_free_T_utf8 (_s2, dgndefinition->filename);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (dgndefinition, "DGNDEFINITION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)dgndefinition->name)
-           : !dgndefinition->name)
+        && bit_eq_T_T (name, dgndefinition->name))
       pass ();
     else
-      fail ("DGNDEFINITION.name [T] '%s' <> '%s'", name, dgndefinition->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (dgndefinition->name);
+        fail ("DGNDEFINITION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, dgndefinition->name);
+      }
   }
   if (failed && (is_class_unstable ("DGNDEFINITION") || is_class_debugging ("DGNDEFINITION")))
     {
@@ -64126,22 +65348,32 @@ static int test_DWFDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (dwfdefinition, "DWFDEFINITION", "filename", &filename, NULL)
-        && filename
-           ? strEQ ((char *)filename, (char *)dwfdefinition->filename)
-           : !dwfdefinition->filename)
+        && bit_eq_T_T (filename, dwfdefinition->filename))
       pass ();
     else
-      fail ("DWFDEFINITION.filename [T] '%s' <> '%s'", filename, dwfdefinition->filename);
+      {
+        char *_s1 = bit_T_to_utf8 (filename);
+        char *_s2 = bit_T_to_utf8 (dwfdefinition->filename);
+        fail ("DWFDEFINITION.filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, filename);
+        bit_free_T_utf8 (_s2, dwfdefinition->filename);
+      }
   }
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (dwfdefinition, "DWFDEFINITION", "name", &name, NULL)
-        && name
-           ? strEQ ((char *)name, (char *)dwfdefinition->name)
-           : !dwfdefinition->name)
+        && bit_eq_T_T (name, dwfdefinition->name))
       pass ();
     else
-      fail ("DWFDEFINITION.name [T] '%s' <> '%s'", name, dwfdefinition->name);
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (dwfdefinition->name);
+        fail ("DWFDEFINITION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, dwfdefinition->name);
+      }
   }
   if (failed && (is_class_unstable ("DWFDEFINITION") || is_class_debugging ("DWFDEFINITION")))
     {
@@ -64164,12 +65396,17 @@ static int test_ASSOCARRAYMODIFYPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarraymodifyparameters, "ASSOCARRAYMODIFYPARAMETERS", "classname", &classname, NULL)
-        && classname
-           ? strEQ ((char *)classname, (char *)assocarraymodifyparameters->classname)
-           : !assocarraymodifyparameters->classname)
+        && bit_eq_T_T (classname, assocarraymodifyparameters->classname))
       pass ();
     else
-      fail ("ASSOCARRAYMODIFYPARAMETERS.classname [T] '%s' <> '%s'", classname, assocarraymodifyparameters->classname);
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocarraymodifyparameters->classname);
+        fail ("ASSOCARRAYMODIFYPARAMETERS.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocarraymodifyparameters->classname);
+      }
   }
   if (failed && (is_class_unstable ("ASSOCARRAYMODIFYPARAMETERS") || is_class_debugging ("ASSOCARRAYMODIFYPARAMETERS")))
     {
@@ -64192,12 +65429,17 @@ static int test_ASSOCARRAYPATHPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarraypathparameters, "ASSOCARRAYPATHPARAMETERS", "classname", &classname, NULL)
-        && classname
-           ? strEQ ((char *)classname, (char *)assocarraypathparameters->classname)
-           : !assocarraypathparameters->classname)
+        && bit_eq_T_T (classname, assocarraypathparameters->classname))
       pass ();
     else
-      fail ("ASSOCARRAYPATHPARAMETERS.classname [T] '%s' <> '%s'", classname, assocarraypathparameters->classname);
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocarraypathparameters->classname);
+        fail ("ASSOCARRAYPATHPARAMETERS.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocarraypathparameters->classname);
+      }
   }
   if (failed && (is_class_unstable ("ASSOCARRAYPATHPARAMETERS") || is_class_debugging ("ASSOCARRAYPATHPARAMETERS")))
     {
@@ -64220,12 +65462,17 @@ static int test_ASSOCARRAYPOLARPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarraypolarparameters, "ASSOCARRAYPOLARPARAMETERS", "classname", &classname, NULL)
-        && classname
-           ? strEQ ((char *)classname, (char *)assocarraypolarparameters->classname)
-           : !assocarraypolarparameters->classname)
+        && bit_eq_T_T (classname, assocarraypolarparameters->classname))
       pass ();
     else
-      fail ("ASSOCARRAYPOLARPARAMETERS.classname [T] '%s' <> '%s'", classname, assocarraypolarparameters->classname);
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocarraypolarparameters->classname);
+        fail ("ASSOCARRAYPOLARPARAMETERS.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocarraypolarparameters->classname);
+      }
   }
   if (failed && (is_class_unstable ("ASSOCARRAYPOLARPARAMETERS") || is_class_debugging ("ASSOCARRAYPOLARPARAMETERS")))
     {
@@ -64248,12 +65495,17 @@ static int test_ASSOCARRAYRECTANGULARPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarrayrectangularparameters, "ASSOCARRAYRECTANGULARPARAMETERS", "classname", &classname, NULL)
-        && classname
-           ? strEQ ((char *)classname, (char *)assocarrayrectangularparameters->classname)
-           : !assocarrayrectangularparameters->classname)
+        && bit_eq_T_T (classname, assocarrayrectangularparameters->classname))
       pass ();
     else
-      fail ("ASSOCARRAYRECTANGULARPARAMETERS.classname [T] '%s' <> '%s'", classname, assocarrayrectangularparameters->classname);
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocarrayrectangularparameters->classname);
+        fail ("ASSOCARRAYRECTANGULARPARAMETERS.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocarrayrectangularparameters->classname);
+      }
   }
   if (failed && (is_class_unstable ("ASSOCARRAYRECTANGULARPARAMETERS") || is_class_debugging ("ASSOCARRAYRECTANGULARPARAMETERS")))
     {
@@ -64263,7 +65515,7 @@ static int test_ASSOCARRAYRECTANGULARPARAMETERS (const Dwg_Object *obj)
   return failed;
 }
 
-#line 60 "dynapi_test.c.in"
+#line 61 "dynapi_test.c.in"
 static int
 test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
 {
@@ -65534,7 +66786,7 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCARRAYPOLARPARAMETERS (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCARRAYRECTANGULARPARAMETERS)
     error += test_ASSOCARRAYRECTANGULARPARAMETERS (obj);
-#line 67 "dynapi_test.c.in"
+#line 68 "dynapi_test.c.in"
   return error + failed;
 }
 
@@ -70096,7 +71348,7 @@ test_sizes (void)
                size1, size2);
       error++;
     }
-#line 79 "dynapi_test.c.in"
+#line 80 "dynapi_test.c.in"
   return error;
 }
 

@@ -187,13 +187,9 @@ static Bit_Chain *g_dat;
     LOG_TRACE (#nam ": \"%.*s\"\n", t->end - t->start,                        \
                &dat->chain[t->start]);                                        \
     if (t->type == JSMN_STRING)                                               \
-      { /*                                                                    \
-        if (dwg->header.version >= R_2007)                                    \
-          _obj->nam = (BITCODE_T)json_wstring (dat, tokens);                  \
-        else                                                                  \
-        */                                                                    \
+      {                                                                       \
         free (_obj->nam);                                                     \
-        _obj->nam = json_string (dat, tokens);                                \
+        _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -212,7 +208,7 @@ static Bit_Chain *g_dat;
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
         free (_obj->nam);                                                     \
-        _obj->nam = (BITCODE_T32)json_string (dat, tokens);                   \
+        _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -230,7 +226,7 @@ static Bit_Chain *g_dat;
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
         free (_obj->nam);                                                     \
-        _obj->nam = json_string (dat, tokens);                                \
+        _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -248,7 +244,7 @@ static Bit_Chain *g_dat;
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
         free (_obj->nam);                                                     \
-        _obj->nam = json_wstring (dat, tokens);                               \
+        _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -439,19 +435,56 @@ json_fixed_key (char *key, Bit_Chain *restrict dat,
   return;
 }
 
-/* A JSON string needs conversion to the codepage if it has an escape
-   or non-ASCII UTF-8 bytes. Else it is the same in all encodings. */
-static int
-json_str_needs_conv (const unsigned char *restrict p, const int len)
+/* Unquotes a JSON string of srclen bytes, as written by json_cquote:
+   \" to ", \\ to \, \r, \n, and \uXXXX to \U+XXXX as in bit_embed_TU.
+   \u0000 ends the string. UTF-8 is kept as is.
+   dest needs room for JSON_UNQUOTE_SIZE (srclen) bytes.
+   Returns the length of dest. */
+#define JSON_UNQUOTE_SIZE(srclen) ((srclen) + ((srclen) / 6) + 1)
+static size_t
+json_unquote (char *restrict dest, const unsigned char *restrict src,
+              const size_t srclen)
 {
-  if (memchr (p, '\\', len))
-    return 1;
-  for (int i = 0; i < len; i++)
-    if (p[i] >= 0x80)
-      return 1;
-  return 0;
+  const unsigned char *s = src;
+  const unsigned char *ends = src + srclen;
+  char *d = dest;
+
+  while (s < ends && *s)
+    {
+      const unsigned char c = *s++;
+      if (c != '\\' || s >= ends)
+        *d++ = (char)c;
+      else if (*s == '"' || *s == '\\')
+        *d++ = (char)*s++;
+      else if (*s == 'r')
+        {
+          *d++ = '\r';
+          s++;
+        }
+      else if (*s == 'n')
+        {
+          *d++ = '\n';
+          s++;
+        }
+      else if (*s == 'u' && s + 5 <= ends)
+        {
+          if (!memcmp (s, "u0000", 5))
+            break;
+          *d++ = '\\';
+          *d++ = 'U';
+          *d++ = '+';
+          memcpy (d, s + 1, 4);
+          d += 4;
+          s += 5;
+        }
+      else
+        *d++ = (char)c;
+    }
+  *d = '\0';
+  return (size_t)(d - dest);
 }
 
+/* The unquoted JSON string as UTF-8, unconverted. */
 ATTRIBUTE_MALLOC
 static char *
 json_string (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens)
@@ -468,37 +501,15 @@ json_string (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens)
       JSON_TOKENS_CHECK_OVERFLOW_NULL
       return NULL;
     }
-  // Unquote \", convert Unicode to \\U+xxxx as in bit_embed_TU
-  // unquote \\ to \.
-  if (json_str_needs_conv (&dat->chain[t->start], len))
+  if (memchr (&dat->chain[t->start], '\\', len))
     {
-      len += 8;
-      key = (char *)calloc (1, len);
+      key = (char *)malloc (JSON_UNQUOTE_SIZE (len));
       if (!key)
         goto outofmemory;
-      dat->chain[t->end] = '\0';
-      while (!bit_utf8_to_TV (key, &dat->chain[t->start], len,
-                              t->end - t->start, 1, dat->codepage))
-        {
-          LOG_INSANE ("Not enough room in quoted string len=%d\n", len - 8);
-          len += 8;
-          if (len > 6 * (t->end - t->start))
-            {
-              LOG_ERROR ("bit_utf8_to_TV loop len=%d vs %d \"%.*s\"", len,
-                         t->end - t->start, t->end - t->start,
-                         &dat->chain[t->start]);
-              len = t->end - t->start;
-              free (key);
-              goto normal;
-            }
-          key = (char *)realloc (key, len);
-          if (!key)
-            goto outofmemory;
-        }
+      json_unquote (key, &dat->chain[t->start], len);
     }
   else
     {
-    normal:
       key = (char *)malloc (len + 1);
       if (!key)
         goto outofmemory;
@@ -510,6 +521,65 @@ json_string (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens)
 outofmemory:
   LOG_ERROR ("Out of memory");
   return NULL;
+}
+
+/* A text field: the unquoted JSON string as UTF-8 tagged string, unconverted.
+   The encoder converts it. */
+ATTRIBUTE_MALLOC
+static BITCODE_T
+json_T (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens)
+{
+  const jsmntok_t *t = &tokens->tokens[tokens->index];
+  BITCODE_T s;
+  int len;
+  JSON_TOKENS_CHECK_OVERFLOW_NULL;
+  len = t->end - t->start;
+  if (t->type != JSMN_STRING)
+    {
+      LOG_ERROR ("Expected JSON STRING");
+      json_advance_unknown (dat, tokens, t->type, 0);
+      JSON_TOKENS_CHECK_OVERFLOW_NULL
+      return NULL;
+    }
+  if (memchr (&dat->chain[t->start], '\\', len))
+    {
+      s = bit_new_T (JSON_UNQUOTE_SIZE (len) - 1, CP_UTF8);
+      if (!s)
+        return NULL;
+      s->len = (BITCODE_RL)json_unquote (s->str, &dat->chain[t->start], len);
+    }
+  else
+    {
+      s = bit_new_T (len, CP_UTF8);
+      if (!s)
+        return NULL;
+      memcpy (s->str, &dat->chain[t->start], len);
+    }
+  tokens->index++;
+  return s;
+}
+
+/* Converts an unquoted UTF-8 string to the raw single-byte string in the
+   codepage of the dwg, as needed for EED and xdata. Not representable chars
+   as \U+XXXX. Returns u8 or frees it. */
+static char *
+json_u8_to_tv (char *restrict u8, const BITCODE_RS codepage)
+{
+  BITCODE_T s;
+  char *tv;
+  if (!u8 || codepage == CP_UTF8 || !bit_TF_contains_high (u8, strlen (u8)))
+    return u8;
+  s = bit_utf8_to_T (u8);
+  if (!s)
+    return u8;
+  tv = bit_T_to_TV (s, codepage);
+  if (tv && tv != s->str)
+    {
+      free (u8);
+      u8 = tv;
+    }
+  free (s);
+  return u8;
 }
 
 ATTRIBUTE_MALLOC
@@ -531,38 +601,22 @@ json_fixed_string (Bit_Chain *restrict dat, const int len,
       JSON_TOKENS_CHECK_OVERFLOW_NULL
       return NULL;
     }
-  // Unquote \", convert Unicode to \\U+xxxx as in bit_embed_TU
-  // unquote \\ to \.
-  if (json_str_needs_conv (&dat->chain[t->start], l))
+  // Unquote \", \\, \r, \n and \uXXXX to \U+XXXX as in bit_embed_TU
+  if (memchr (&dat->chain[t->start], '\\', l))
     {
-      int dlen = len;
-      dat->chain[t->end] = '\0';
-      while (!bit_utf8_to_TV (str, &dat->chain[t->start], dlen, l, 1,
-                              dat->codepage))
+      size_t ulen;
+      char *u8 = (char *)malloc (JSON_UNQUOTE_SIZE (l));
+      if (!u8)
         {
-          LOG_INSANE ("Not enough room in quoted string len=%d\n", len);
-          dlen += 8;
-          if (dlen > 6 * l)
-            {
-              LOG_ERROR ("bit_utf8_to_TV loop len=%d vs %d \"%.*s\"", len, l,
-                         l, &dat->chain[t->start]);
-              // len = t->end - t->start;
-              free (str);
-              str = NULL;
-              goto normal;
-            }
-          str = (char *)realloc (str, dlen);
-          if (!str)
-            goto outofmemory;
+          free (str);
+          goto outofmemory;
         }
-      str[len] = '\0';
+      ulen = json_unquote (u8, &dat->chain[t->start], l);
+      memcpy (str, u8, MIN (ulen, (size_t)len));
+      free (u8);
     }
   else
     {
-      char *p;
-    normal:
-      if (!str)
-        return NULL;
       if (l > len)
         {
           memcpy (str, &dat->chain[t->start], len);
@@ -933,17 +987,19 @@ json_CMC (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             }
           else if (strEQc (key, "name"))
             {
-              char *str = json_string (dat, tokens);
+              BITCODE_T str = json_T (dat, tokens);
               JSON_TOKENS_CHECK_OVERFLOW_VOID
-              LOG_TRACE ("%s.%s.name \"%s\" [CMC]\n", name, fname, str);
+              LOG_TRACE ("%s.%s.name \"%s\" [CMC]\n", name, fname,
+                         T_STR (str));
               color->name = str;
               color->flag |= 1;
             }
           else if (strEQc (key, "book_name"))
             {
-              char *str = json_string (dat, tokens);
+              BITCODE_T str = json_T (dat, tokens);
               JSON_TOKENS_CHECK_OVERFLOW_VOID
-              LOG_TRACE ("%s.%s.book_name \"%s\" [CMC]\n", name, fname, str);
+              LOG_TRACE ("%s.%s.book_name \"%s\" [CMC]\n", name, fname,
+                         T_STR (str));
               color->book_name = str;
               color->flag |= 2;
             }
@@ -1092,9 +1148,9 @@ json_vector (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
         }
       if (is_str && a_tv)
         {
-          a_tv[k] = json_string (dat, tokens);
+          a_tv[k] = json_T (dat, tokens);
           JSON_TOKENS_CHECK_OVERFLOW_NULL;
-          LOG_TRACE ("%s[%d]: %s [%s]\n", key, k, a_tv[k], type);
+          LOG_TRACE ("%s[%d]: %s [%s]\n", key, k, T_STR (a_tv[k]), type);
         }
       else if (is_float && a_bd)
         {
@@ -1335,7 +1391,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             { // split into MENU + MENUEXT
               strncpy ((char *)dwg->header_vars.MENUEXT, &str[15], 45);
               str[15] = '\0';
-              dwg->header_vars.MENU = strdup (str);
+              dwg->header_vars.MENU = bit_utf8_to_T (str);
               dwg->header_vars.MENUEXT[45] = '\0';
             }
           else
@@ -1547,19 +1603,13 @@ json_CLASSES (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             {
               LOG_TRACE ("cppname: \"%.*s\"\n", t->end - t->start,
                          &dat->chain[t->start]);
-              /*if (dwg->header.version >= R_2007)
-                klass->cppname = (char*)json_wstring (dat, tokens);
-              else*/
-              klass->cppname = json_string (dat, tokens);
+              klass->cppname = json_T (dat, tokens);
             }
           else if (strEQc (key, "appname"))
             {
               LOG_TRACE ("appname \"%.*s\"\n", t->end - t->start,
                          &dat->chain[t->start]);
-              /*if (dwg->header.version >= R_2007)
-                klass->appname = (char*)json_wstring (dat, tokens);
-              else*/
-              klass->appname = json_string (dat, tokens);
+              klass->appname = json_T (dat, tokens);
             }
           else if (strEQc (key, "proxyflag"))
             {
@@ -1760,7 +1810,9 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       {
                         /*PRE (R_2007)*/
                         {
-                          char *s = json_string (dat, tokens);
+                          // raw, in the codepage of the dwg
+                          char *s = json_u8_to_tv (json_string (dat, tokens),
+                                                   dwg->header.codepage);
                           BITCODE_RS len;
                           if (!s)
                             break;
@@ -1947,6 +1999,9 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 size_t len;
                 if (!s)
                   return DWG_ERR_INVALIDDWG;
+                // raw, in the codepage of the dwg. or TU below
+                if (dat->from_version < R_2007)
+                  s = json_u8_to_tv (s, dwg->header.codepage);
                 len = strlen (s);
                 JSON_TOKENS_CHECK_OVERFLOW_ERR
                 if (len > 0xFFFF)
@@ -2442,8 +2497,7 @@ json_blocklookupaction_check (const Dwg_DYNAPI_field *restrict fields,
     return;
   rows = *(BITCODE_BL *)((char *)_obj + frows->offset);
   cols = *(BITCODE_BL *)((char *)_obj + fcols->offset);
-  if (strEQc (key, "lut") ? (long)cols > size
-                           : (long)rows * (long)cols > size)
+  if (strEQc (key, "lut") ? (long)cols > size : (long)rows * (long)cols > size)
     {
       LOG_ERROR ("%s.%s: numrows " FORMAT_BL ", numcols " FORMAT_BL
                  " above the array length %ld, reset",
@@ -2935,7 +2989,6 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           else if (dwg->header.from_version <= R_12
                    && (dwg_obj_is_table (obj) || dwg_obj_is_control (obj)))
             {
-              char *old;
               // sizes:
               // 16: DIMSTYLE.DIM*
               // 32: *.name
@@ -2949,13 +3002,37 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                                 ? 66
                             : obj->fixedtype == DWG_TYPE_DIMSTYLE ? 16
                                                                   : 64;
-              tokens->index--;
-              free (str);
-              str = json_fixed_string (dat, k, tokens);
-              LOG_TRACE ("%s.%s: \"%s\" [TF %d %d]\n", name, key, str, k,
-                         f->dxf);
-              old = &((char *)_obj)[f->offset];
-              memcpy (old, &str, sizeof (char *));
+              if (strEQc (f->type, "TF")) // a raw buffer
+                {
+                  char *old;
+                  tokens->index--;
+                  free (str);
+                  str = json_fixed_string (dat, k, tokens);
+                  LOG_TRACE ("%s.%s: \"%s\" [TF %d %d]\n", name, key, str, k,
+                             f->dxf);
+                  old = &((char *)_obj)[f->offset];
+                  memcpy (old, &str, sizeof (char *));
+                }
+              else // the encoder pads it
+                {
+                  size_t l, n = 0;
+                  // max k chars, not UTF-8 bytes
+                  for (l = 0; str[l]; l++)
+                    if (((unsigned char)str[l] & 0xC0) != 0x80
+                        && n++ == (size_t)k)
+                      break;
+                  if (str[l])
+                    {
+                      LOG_WARN ("Overlarge JSON TF value \"%s\" stripped to "
+                                "\"%.*s\"",
+                                str, (int)l, str);
+                      str[l] = '\0';
+                    }
+                  LOG_TRACE ("%s.%s: \"%s\" [TF %d %d]\n", name, key, str, k,
+                             f->dxf);
+                  dwg_dynapi_field_set_value (dwg, _obj, f, &str, 1);
+                  free (str);
+                }
             }
           else if (strEQc (f->type, "TF")) // oleclient, strings_area, ...
                                            // fixup size field
@@ -3128,9 +3205,9 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               JSON_TOKENS_CHECK_OVERFLOW_ERR
               if (k < (int)size1)
                 {
-                  elems[k] = json_string (dat, tokens);
+                  elems[k] = json_T (dat, tokens);
                   LOG_TRACE ("%s.%s[%d]: \"%s\" [%s]\n", name, key, k,
-                             elems[k], f->type);
+                             T_STR (elems[k]), f->type);
                 }
               else
                 {
@@ -3607,7 +3684,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                 }
             }
           // an inline array is filled in place
-          if (max_elems || dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1))
+          if (max_elems
+              || dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1))
             LOG_TRACE ("subclass %s.%s done\n", name, key);
           free (subclass);
         }
@@ -4687,10 +4765,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                     {
                       JSON_TOKENS_CHECK_OVERFLOW (goto harderr);
                       t = &tokens->tokens[tokens->index];
-                      /*SINCE (R_2007)
-                        o->texts[k] = (BITCODE_T)json_wstring (dat, tokens);
-                      else*/
-                      o->texts[k] = json_string (dat, tokens);
+                      o->texts[k] = json_T (dat, tokens);
                       LOG_TRACE ("texts[%d]: %.*s\t => ", k, t->end - t->start,
                                  &dat->chain[t->start]);
                       JSON_TOKENS_CHECK_OVERFLOW (goto harderr);
@@ -5464,7 +5539,7 @@ json_SummaryInfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               t = &tokens->tokens[tokens->index];
               if (t->type == JSMN_STRING) // CUSTOMPROPERTYTAG
                 {
-                  _obj->props[j].tag = json_string (dat, tokens);
+                  _obj->props[j].tag = json_T (dat, tokens);
                   LOG_TRACE ("props[%d] = (%.*s", j, t->end - t->start,
                              &dat->chain[t->start]);
                 }
@@ -5478,7 +5553,7 @@ json_SummaryInfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               t = &tokens->tokens[tokens->index];
               if (t->type == JSMN_STRING) // CUSTOMPROPERTY
                 {
-                  _obj->props[j].value = json_string (dat, tokens);
+                  _obj->props[j].value = json_T (dat, tokens);
                   LOG_TRACE (",%.*s)", t->end - t->start,
                              &dat->chain[t->start]);
                 }
@@ -5743,8 +5818,8 @@ json_FileDepList (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                   t = &tokens->tokens[tokens->index];
                   if (t->type == JSMN_STRING)
                     {
-                      _obj->features[j] = json_string (dat, tokens);
-                      LOG_TRACE ("  %s\n", _obj->features[j]);
+                      _obj->features[j] = json_T (dat, tokens);
+                      LOG_TRACE ("  %s\n", T_STR (_obj->features[j]));
                     }
                   else if (t->type == JSMN_PRIMITIVE)
                     tokens->index++;

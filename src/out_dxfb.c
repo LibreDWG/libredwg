@@ -27,6 +27,7 @@
 #include "dwg.h"
 #include "decode.h"
 #include "classes.h"
+#include "dynapi.h"
 #include "encode.h"
 #include "acds.h"
 // #include "decode_r11.h"
@@ -42,8 +43,6 @@ static char buf[4096];
 static BITCODE_BL rcount1, rcount2;
 
 // imported
-char *dwg_obj_table_get_name (const Dwg_Object *restrict obj,
-                              int *restrict error);
 #ifndef _DWG_API_H_
 Dwg_Object *dwg_obj_generic_to_object (const void *restrict obj,
                                        int *restrict error);
@@ -65,6 +64,12 @@ static void acsh_acis_copy (Dwg_Entity_3DSOLID *restrict tmp,
 static void acsh_acis_free_tmp (Dwg_Entity_3DSOLID *restrict tmp);
 static void dxfb_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
                       const int dxf, const int opt);
+static char *dxfb_T_to_text (const Bit_Chain *restrict dat,
+                             const BITCODE_T restrict s);
+static void dxfb_write_T (Bit_Chain *restrict dat, const BITCODE_T restrict s,
+                          const int dxf);
+static void dxfb_write_utf8 (Bit_Chain *restrict dat, const char *restrict u8,
+                             const int dxf);
 
 /* Binary DXF stores multi-byte values least-significant-byte-first, as the
    bit_read_* readers expect. Write them explicitly LE, independent of the
@@ -115,7 +120,7 @@ dxfb_write_rd (FILE *fh, const double d)
 static char *
 dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 {
-  char *u8 = bit_convert_TU (wstr);
+  char *u8 = bit_TU_to_utf8 (wstr);
   if (u8 && dat->version < R_2007)
     {
       size_t len = 0, n = 0;
@@ -175,35 +180,29 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 
 #define HEADER_VAR(nam, type, dxf)                                            \
   HEADER_VALUE (nam, type, dxf, dwg->header_vars.nam)
-#define HEADER_VALUE_TV(nam, dxf, value) HEADER_VALUE (nam, TV, dxf, value)
-#define HEADER_VALUE_TU(nam, dxf, value) HEADER_VALUE (nam, TU, dxf, value)
-#define HEADER_VALUE_TU0(nam, dxf, value)                                     \
-  if (dxf && value && !bit_empty_T (dat, (BITCODE_T)value))                   \
-    {                                                                         \
-      HEADER_VALUE (nam, TU, dxf, value);                                     \
-    }
+#define HEADER_VALUE_TEXT(nam, dxf, value)                                    \
+  HEADER_VALUE (nam, TEXT, dxf, value)
 
 #define FIELD_CAST(nam, type, cast, dxf) FIELDG (nam, cast, dxf)
 #define SUB_FIELD_CAST(o, nam, type, cast, dxf) FIELDG (o.nam, cast, dxf)
 #define FIELD_TRACE(nam, type)
-#define VALUE_TV(value, dxf)                                                  \
+// a raw C string, written as it is
+#define VALUE_TEXT(value, dxf)                                                \
   {                                                                           \
     GROUP (dxf);                                                              \
     fprintf (dat->fh, "%s%c", value, 0);                                      \
   }
-#define VALUE_TV0(value, dxf)                                                 \
+// a raw UTF-8 C string
+#define VALUE_TEXT_U8(value, dxf)                                             \
   {                                                                           \
-    if (dxf && value && *value)                                               \
-      {                                                                       \
-        GROUP (dxf);                                                          \
-        fprintf (dat->fh, "%s%c", value, 0);                                  \
-      }                                                                       \
+    dxfb_write_utf8 (dat, value, dxf);                                        \
   }
-#define VALUE_TU(wstr, dxf)                                                   \
+// a raw wide string
+#define VALUE_TEXT_TU(wstr, dxf)                                              \
   {                                                                           \
     if (dxf)                                                                  \
       {                                                                       \
-        char *_u8 = dxfb_convert_TU (dat, (BITCODE_TU)wstr);                  \
+        char *_u8 = dxfb_convert_TU (dat, wstr);                              \
         GROUP (dxf);                                                          \
         if (_u8)                                                              \
           fprintf (dat->fh, "%s%c", _u8, 0);                                  \
@@ -212,7 +211,23 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
         free (_u8);                                                           \
       }                                                                       \
   }
-#define VALUE_TFF(str, dxf) VALUE_TV (str, dxf)
+#define VALUE_TVc(value, dxf) VALUE_TEXT ("" value, dxf)
+#define VALUE_TFF(str, dxf) VALUE_TEXT (str, dxf)
+/* A Dwg_String of any encoding. It is converted to the encoding of the DXF:
+   UTF-8 since r2007, else the dat->codepage. */
+#define VALUE_T(value, dxf)                                                   \
+  {                                                                           \
+    dxfb_write_T (dat, value, dxf);                                           \
+  }
+#define VALUE_TV(value, dxf) VALUE_T (value, dxf)
+#define VALUE_TU(value, dxf) VALUE_T (value, dxf)
+#define VALUE_T0(value, dxf)                                                  \
+  if (!bit_empty_T (value))                                                   \
+  VALUE_T (value, dxf)
+#define VALUE_TV0(value, dxf)                                                 \
+  {                                                                           \
+    VALUE_T0 (value, dxf)                                                     \
+  }
 #define VALUE_BINARY(value, size, dxf)                                          \
   {                                                                             \
     if (dxf && value && size)                                                   \
@@ -246,7 +261,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
         {                                                                     \
           for (BITCODE_BL _ti = 0; _tb && _ti < _tn; _ti++)                   \
             _tu[_ti] = (BITCODE_RS)(_tb[2 * _ti] | (_tb[2 * _ti + 1] << 8));  \
-          VALUE_TU (_tu, 1);                                                  \
+          VALUE_TEXT_TU (_tu, 1);                                             \
           free (_tu);                                                         \
         }                                                                     \
     }
@@ -261,7 +276,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
         char _s[18];                                                          \
         snprintf (_s, sizeof (_s), FMT_H, ref ? ref->absolute_ref : 0UL);     \
         _s[sizeof (_s) - 1] = '\0';                                           \
-        VALUE_TV (_s, dxf);                                                   \
+        VALUE_TEXT (_s, dxf);                                                 \
       }                                                                       \
   }
 // TODO: try to resolve the handle. rather write 0 than in invalid handle:
@@ -316,33 +331,14 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
     }
 #define FIELD_TV(nam, dxf)                                                    \
   if (_obj->nam != NULL && dxf != 0)                                          \
-    VALUE_TV (_obj->nam, dxf)
-#define FIELD_TU(nam, dxf)                                                    \
-  if (_obj->nam != NULL && dxf != 0)                                          \
-    VALUE_TU (_obj->nam, dxf)
-#define VALUE_T(value, dxf)                                                   \
-  {                                                                           \
-    if (IS_FROM_TU (dat))                                                     \
-      VALUE_TU (value, dxf)                                                 \
-    else                                                                      \
-      VALUE_TV ((char *)value, dxf)                                         \
-  }
-#define VALUE_T0(value, dxf)                                                  \
-  if (!bit_empty_T (dat, value))                                              \
-  VALUE_T (value, dxf)
+    VALUE_T (_obj->nam, dxf)
+#define FIELD_TU(nam, dxf) FIELD_TV (nam, dxf)
 #define FIELD_T(nam, dxf)                                                     \
   {                                                                           \
-    if (IS_FROM_TU (dat))                                                     \
-      {                                                                       \
-        FIELD_TU (nam, dxf)                                                   \
-      }                                                                       \
-    else                                                                      \
-      {                                                                       \
-        FIELD_TV (nam, dxf)                                                   \
-      }                                                                       \
+    FIELD_TV (nam, dxf)                                                       \
   }
-#define FIELD_TF(nam, len, dxf) VALUE_TV (_obj->nam, dxf)
-#define FIELD_TFF(nam, len, dxf) VALUE_TV (_obj->nam, dxf)
+#define FIELD_TF(nam, len, dxf) VALUE_TEXT (_obj->nam, dxf)
+#define FIELD_TFF(nam, len, dxf) VALUE_TEXT (_obj->nam, dxf)
 
 // skip if 0
 #define FIELD_RD0(nam, dxf) FIELD_BD0 (nam, dxf)
@@ -414,29 +410,28 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
       FIELD_BT (nam, dxf)                                                     \
   }
 #define FIELD_T0(nam, dxf)                                                    \
-  if (!bit_empty_T (dat, _obj->nam))                                          \
+  if (!bit_empty_T (_obj->nam))                                               \
     {                                                                         \
       FIELD_T (nam, dxf)                                                      \
     }
 #define FIELD_TV0(nam, dxf) VALUE_TV0 (_obj->nam, dxf)
+// a double stored as string
+#define FIELD_D2T(nam, dxf)                                                   \
+  {                                                                           \
+    char *_text = bit_T_to_utf8 (_obj->nam);                                  \
+    VALUE_RD (_text ? strtod (_text, NULL) : 0.0, dxf);                       \
+    bit_free_T_utf8 (_text, _obj->nam);                                       \
+  }
 
 #define HEADER_TV(nam, dxf)                                                   \
   {                                                                           \
     HEADER_9 (nam);                                                           \
-    VALUE_TV (dwg->header_vars.nam, dxf);                                     \
-  }
-#define HEADER_TU(nam, dxf)                                                   \
-  {                                                                           \
-    HEADER_9 (nam);                                                           \
-    VALUE_TU (dwg->header_vars.nam, dxf);                                     \
-  }
-#define HEADER_T(nam, dxf)                                                    \
-  {                                                                           \
-    HEADER_9 (nam);                                                           \
     VALUE_T (dwg->header_vars.nam, dxf);                                      \
   }
+#define HEADER_TU(nam, dxf) HEADER_TV (nam, dxf)
+#define HEADER_T(nam, dxf) HEADER_TV (nam, dxf)
 #define HEADER_T0(nam, dxf)                                                   \
-  if (dxf && !bit_empty_T (dat, _obj->nam))                                   \
+  if (dxf && !bit_empty_T (_obj->nam))                                        \
     {                                                                         \
       HEADER_9 (nam);                                                         \
       VALUE_T (_obj->nam, dxf);                                               \
@@ -445,19 +440,13 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
   if (dxf)                                                                    \
     {                                                                         \
       HEADER_9 (nam);                                                         \
-      if (IS_FROM_TU (dat))                                                   \
-        VALUE_T (value, dxf)                                                  \
-      else                                                                    \
-        VALUE_TV ((char *)value, dxf)                                         \
+      VALUE_T (value, dxf)                                                    \
     }
 #define HEADER_VALUE_T0(nam, dxf, value)                                      \
-  if (dxf && !bit_empty_T (dat, value))                                       \
+  if (dxf && !bit_empty_T (value))                                            \
     {                                                                         \
       HEADER_9 (nam);                                                         \
-      if (IS_FROM_TU (dat))                                                   \
-        VALUE_T (value, dxf)                                                  \
-      else                                                                    \
-        VALUE_TV ((char *)value, dxf)                                         \
+      VALUE_T (value, dxf)                                                    \
     }
 #define POINT_3D(nam, var, c1, c2, c3)                                        \
   {                                                                           \
@@ -481,18 +470,18 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
     POINT_2D (nam, header_vars.nam, 10, 20);                                  \
   }
 #define SECTION(token)                                                        \
-  VALUE_TV ("SECTION", 0);                                                    \
-  VALUE_TV (#token, 2)
-#define ENDSEC() VALUE_TV ("ENDSEC", 0)
+  VALUE_TEXT ("SECTION", 0);                                                  \
+  VALUE_TEXT (#token, 2)
+#define ENDSEC() VALUE_TEXT ("ENDSEC", 0)
 #define TABLE(token)                                                          \
-  VALUE_TV ("TABLE", 0);                                                      \
-  VALUE_TV (#token, 2)
-#define ENDTAB() VALUE_TV ("ENDTAB", 0)
-#define RECORD(token) VALUE_TV (#token, 0)
-#define RECORDs(record) VALUE_TV (_XSTR (record), 0)
+  VALUE_TEXT ("TABLE", 0);                                                    \
+  VALUE_TEXT (#token, 2)
+#define ENDTAB() VALUE_TEXT ("ENDTAB", 0)
+#define RECORD(token) VALUE_TEXT (#token, 0)
+#define RECORDs(record) VALUE_TEXT (_XSTR (record), 0)
 #define SUBCLASS(text)                                                        \
   if (dat->version >= R_13b1)                                                 \
-      VALUE_TV (#text, 100)
+      VALUE_TEXT (#text, 100)
 
 /*
 #define VALUE(code, value) \
@@ -698,7 +687,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
       char _s[18];                                                            \
       snprintf (_s, sizeof (_s), FMT_H, (BITCODE_RLL)(value));                \
       _s[sizeof (_s) - 1] = '\0';                                             \
-      VALUE_TV (_s, dxf);                                                     \
+      VALUE_TEXT (_s, dxf);                                                   \
     }
 #define HEADER_H(nam, dxf)                                                    \
   if (dxf)                                                                    \
@@ -725,9 +714,9 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
       ref->obj = dwg_resolve_handle (obj->parent, ref->absolute_ref);         \
     if (ref && ref->obj && ref->obj->supertype == DWG_SUPERTYPE_OBJECT        \
         && ref->obj->fixedtype == DWG_TYPE_##table)                           \
-      VALUE_TV (ref->obj->tio.object->tio.table->name, dxf)                   \
+      VALUE_T (ref->obj->tio.object->tio.table->name, dxf)                    \
     else                                                                      \
-      VALUE_TV (dxf == 8 ? "0" : "", dxf)                                   \
+      VALUE_TEXT (dxf == 8 ? "0" : "", dxf)                                 \
   }
 #define FIELD_HANDLE_NAME(nam, dxf, table)                                    \
   VALUE_HANDLE_NAME (_obj->nam, dxf, table)
@@ -862,16 +851,8 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 #define FIELD_VECTOR_T(nam, type, size, dxf)                                  \
   if (dxf && _obj->nam)                                                       \
     {                                                                         \
-      if (!IS_FROM_TU (dat))                                                  \
-        {                                                                     \
-          for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)         \
-            VALUE_TV (_obj->nam[vcount], dxf)                                 \
-        }                                                                     \
-      else                                                                    \
-        {                                                                     \
-          for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)         \
-            VALUE_TU (_obj->nam[vcount], dxf)                                 \
-        }                                                                     \
+      for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
+        VALUE_T (_obj->nam[vcount], dxf)                                      \
     }
 
 #define FIELD_VECTOR(nam, type, size, dxf)                                    \
@@ -927,32 +908,32 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
   if (dat->version >= R_13b1 && obj->tio.object->xdicobjhandle                \
       && obj->tio.object->xdicobjhandle->absolute_ref)                        \
     {                                                                         \
-      VALUE_TV ("{ACAD_XDICTIONARY", 102);                                    \
+      VALUE_TEXT ("{ACAD_XDICTIONARY", 102);                                  \
       VALUE_HANDLE (obj->tio.object->xdicobjhandle, xdicobjhandle, code,      \
                     360);                                                     \
-      VALUE_TV ("}", 102);                                                    \
+      VALUE_TEXT ("}", 102);                                                  \
     }
 #define _REACTORS(code)                                                       \
   if (dat->version >= R_13b1 && obj->tio.object->num_reactors                 \
       && obj->tio.object->reactors)                                           \
     {                                                                         \
-      VALUE_TV ("{ACAD_REACTORS", 102)                                        \
+      VALUE_TEXT ("{ACAD_REACTORS", 102)                                      \
       for (vcount = 0; vcount < obj->tio.object->num_reactors; vcount++)      \
         {                                                                     \
           VALUE_HANDLE (obj->tio.object->reactors[vcount], reactors, code,    \
                         330);                                                 \
         }                                                                     \
-      VALUE_TV ("}", 102)                                                     \
+      VALUE_TEXT ("}", 102)                                                   \
     }
 #define ENT_REACTORS(code)                                                    \
   if (dat->version >= R_13b1 && _obj->num_reactors && _obj->reactors)         \
     {                                                                         \
-      VALUE_TV ("{ACAD_REACTORS", 102)                                        \
+      VALUE_TEXT ("{ACAD_REACTORS", 102)                                      \
       for (vcount = 0; vcount < _obj->num_reactors; vcount++)                 \
         {                                                                     \
           VALUE_HANDLE (_obj->reactors[vcount], reactors, code, 330);         \
         }                                                                     \
-      VALUE_TV ("}", 102)                                                     \
+      VALUE_TEXT ("}", 102)                                                   \
     }
 
 #define REACTORS(code)
@@ -961,10 +942,10 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
   if (dat->version >= R_13b1 && obj->tio.entity->xdicobjhandle                \
       && obj->tio.entity->xdicobjhandle->absolute_ref)                        \
     {                                                                         \
-      VALUE_TV ("{ACAD_XDICTIONARY", 102);                                    \
+      VALUE_TEXT ("{ACAD_XDICTIONARY", 102);                                  \
       VALUE_HANDLE (obj->tio.entity->xdicobjhandle, xdicobjhandle, code,      \
                     360);                                                     \
-      VALUE_TV ("}", 102);                                                    \
+      VALUE_TEXT ("}", 102);                                                  \
     }
 #define BLOCK_NAME(nam, dxf) dxfb_cvt_blockname (dat, _obj->nam, dxf)
 
@@ -973,6 +954,64 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 #define START_STRING_STREAM
 #define END_STRING_STREAM
 #define START_HANDLE_STREAM
+
+/* The text of a string in the encoding of the DXF: UTF-8 since r2007, else
+   in the dat->codepage, with all not representable chars as \U+XXXX.
+   Free it with bit_free_T_utf8 (). */
+static char *
+dxfb_T_to_text (const Bit_Chain *restrict dat, const BITCODE_T restrict s)
+{
+  if (dat->version >= R_2007)
+    return bit_T_to_utf8 (s);
+  if (T_IS_TU (s))
+    {
+      const BITCODE_TU wstr = T_TU (s);
+      bool nonascii = false;
+      for (BITCODE_TU w = wstr; *w; w++)
+        if (*w >= 0x80)
+          {
+            nonascii = true;
+            break;
+          }
+      // plain ASCII needs no codepage. And without a codepage \U+XXXX is
+      // valid for every codepage
+      if (!nonascii || dat->codepage == CP_UTF8)
+        return dxfb_convert_TU (dat, wstr);
+    }
+  return bit_T_to_TV (s, dat->codepage);
+}
+
+/* A string of any encoding. */
+static void
+dxfb_write_T (Bit_Chain *restrict dat, const BITCODE_T restrict s,
+              const int dxf)
+{
+  char *text;
+  if (!dxf)
+    return;
+  text = dxfb_T_to_text (dat, s);
+  GROUP (dxf);
+  if (text)
+    fprintf (dat->fh, "%s%c", text, 0);
+  else
+    fprintf (dat->fh, "%c", 0);
+  bit_free_T_utf8 (text, s);
+}
+
+/* A raw UTF-8 C string, which is not a Dwg_String. */
+static void
+dxfb_write_utf8 (Bit_Chain *restrict dat, const char *restrict u8,
+                 const int dxf)
+{
+  if (u8 && dat->version < R_2007 && bit_TF_contains_high (u8, strlen (u8)))
+    {
+      BITCODE_T s = bit_utf8_to_T (u8);
+      dxfb_write_T (dat, s, dxf);
+      free (s);
+    }
+  else
+    VALUE_TEXT (u8, dxf)
+}
 
 // Skip index 256 bylayer
 // 257 is for method c8 NONE. Which index is for ByBlock?
@@ -1018,37 +1057,25 @@ dxfb_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color, const int dxf,
       if (color->flag & 2 && color->book_name)
         {
           char name[256];
-          if (IS_FROM_TU (dat))
+          char *u8 = bit_T_to_utf8 (color->book_name);
+          if (u8)
             {
-              char *u8 = bit_convert_TU ((BITCODE_TU)color->book_name);
-              if (u8)
-                {
-                  strncpy (name, u8, 127);
-                  name[127] = '\0';
-                }
-              else
-                name[0] = '\0';
-              free (u8);
-              u8 = bit_convert_TU ((BITCODE_TU)color->name);
-              if (u8)
-                {
-                  if (*name)
-                    strcat (name, "$");
-                  strncat (name, u8, 127);
-                  free (u8);
-                }
+              strncpy (name, u8, 127);
+              name[127] = '\0';
             }
           else
+            name[0] = '\0';
+          bit_free_T_utf8 (u8, color->book_name);
+          u8 = bit_T_to_utf8 (color->name);
+          if (u8)
             {
-              strncpy (name, color->book_name, 127);
-              name[127] = '\0';
-              if (color->name)
-                {
-                  strcat (name, "$");
-                  strncat (name, color->name, 127);
-                }
+              // a wide book_name without text had no delimiter
+              if (*name || !T_IS_TU (color->book_name))
+                strcat (name, "$");
+              strncat (name, u8, 127);
             }
-          VALUE_TV (name, dxf + 430 - 62);
+          bit_free_T_utf8 (u8, color->name);
+          VALUE_TEXT_U8 (name, dxf + 430 - 62);
         }
       else if (color->flag & 1 && color->name)
         {
@@ -1130,9 +1157,9 @@ dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
         return dwg_dxfb_TABLECONTENT (dat, obj);                              \
       }                                                                       \
     else if (strlen (#token) > 3 && !memcmp (#token, "_3D", 3))               \
-      VALUE_TV (obj->dxfname, 0)                                              \
+      VALUE_TEXT (obj->dxfname, 0)                                            \
     else if (obj->type >= 498 && obj->dxfname)                                \
-      VALUE_TV (obj->dxfname, 0)                                              \
+      VALUE_TEXT (obj->dxfname, 0)                                            \
     else                                                                      \
       RECORD (token);                                                         \
     LOG_INFO ("Entity " #token ":\n");                                        \
@@ -1194,7 +1221,7 @@ dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
         if (obj->fixedtype == DWG_TYPE_TABLE)                                 \
           ;                                                                   \
         else if (obj->type >= 500 && obj->dxfname)                            \
-          VALUE_TV (obj->dxfname, 0)                                          \
+          VALUE_TEXT (obj->dxfname, 0)                                        \
         else if (obj->type == DWG_TYPE_PLACEHOLDER)                           \
           RECORD (ACDBPLACEHOLDER)                                            \
         else if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT)                     \
@@ -1221,10 +1248,14 @@ dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
       {                                                                       \
         if (dwg_obj_is_table (obj))                                           \
           {                                                                   \
-            char *_name = dwg_obj_table_get_name (obj, &error);               \
+            char *_name = NULL;                                               \
+            int _isnew = 0;                                                   \
+            dwg_dynapi_entity_utf8text (obj->tio.object->tio.token,           \
+                                        obj->name, "name", &_name, &_isnew,   \
+                                        NULL);                                \
             LOG_TRACE ("Object handle: " FORMAT_H ", name: %s\n",             \
-                       ARGS_H (obj->handle), _name);                          \
-            if (IS_FROM_TU (dat))                                             \
+                       ARGS_H (obj->handle), _name ? _name : "");             \
+            if (_isnew)                                                       \
               free (_name);                                                   \
           }                                                                   \
         else                                                                  \
@@ -1274,9 +1305,9 @@ dxfb_write_eed (Bit_Chain *restrict dat, const Dwg_Object_Object *restrict obj)
             {
             case 0:
               if (data->u.eed_0.is_tu) // in the width it is stored in
-                VALUE_TU (data->u.eed_0_r2007.string, 1000)
+                VALUE_TEXT_TU ((BITCODE_TU)data->u.eed_0_r2007.string, 1000)
               else
-                VALUE_TV (data->u.eed_0.string, 1000)
+                VALUE_TEXT (data->u.eed_0.string, 1000)
               break;
             case 2:
               if (data->u.eed_2.close)
@@ -1344,11 +1375,11 @@ dxfb_write_xdata (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
         case DWG_VT_STRING:
           if (rbuf->value.str.is_tu) // in the width it is stored in
             {
-              VALUE_TU (rbuf->value.str.u.wdata, dxftype);
+              VALUE_TEXT_TU (rbuf->value.str.u.wdata, dxftype);
             }
           else
             {
-              VALUE_TV (rbuf->value.str.u.data, dxftype);
+              VALUE_TEXT (rbuf->value.str.u.data, dxftype);
             }
           break;
         case DWG_VT_REAL:
@@ -1394,46 +1425,44 @@ dxfb_write_xdata (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
 // r13+ converts STANDARD to Standard, BYLAYER to ByLayer, BYBLOCK to ByBlock
 static void
 dxfb_cvt_tablerecord (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
-                      char *restrict name, const int dxf)
+                      const BITCODE_T restrict s, const int dxf)
 {
-  if (obj && obj->supertype == DWG_SUPERTYPE_OBJECT && name)
+  char *name = obj && obj->supertype == DWG_SUPERTYPE_OBJECT
+                   ? dxfb_T_to_text (dat, s)
+                   : NULL;
+  if (name)
     {
-      if (IS_FROM_TU (dat))
-        {
-          name = bit_convert_TU ((BITCODE_TU)name);
-        }
       if (dat->from_version >= R_13b1 && dat->version < R_13b1)
         { // convert the other way round, from newer to older
           if (strEQc (name, "Standard"))
-            VALUE_TV ("STANDARD", dxf)
+            VALUE_TEXT ("STANDARD", dxf)
           else if (strEQc (name, "ByLayer"))
-            VALUE_TV ("BYLAYER", dxf)
+            VALUE_TEXT ("BYLAYER", dxf)
           else if (strEQc (name, "ByBlock"))
-            VALUE_TV ("BYBLOCK", dxf)
+            VALUE_TEXT ("BYBLOCK", dxf)
           else if (strEQc (name, "*Active"))
-            VALUE_TV ("*ACTIVE", dxf)
+            VALUE_TEXT ("*ACTIVE", dxf)
           else
-            VALUE_TV (name, dxf)
+            VALUE_TEXT (name, dxf)
         }
       else
         { // convert some standard names
           if (dat->version >= R_2000 && strEQc (name, "STANDARD"))
-            VALUE_TV ("Standard", dxf)
+            VALUE_TEXT ("Standard", dxf)
           else if (dat->version >= R_2000 && strEQc (name, "BYLAYER"))
-            VALUE_TV ("ByLayer", dxf)
+            VALUE_TEXT ("ByLayer", dxf)
           else if (dat->version >= R_2000 && strEQc (name, "BYBLOCK"))
-            VALUE_TV ("ByBlock", dxf)
+            VALUE_TEXT ("ByBlock", dxf)
           else if (dat->version >= R_2000 && strEQc (name, "*ACTIVE"))
-            VALUE_TV ("*Active", dxf)
+            VALUE_TEXT ("*Active", dxf)
           else
-            VALUE_TV (name, dxf)
+            VALUE_TEXT (name, dxf)
         }
-      if (IS_FROM_TU (dat))
-        free (name);
+      bit_free_T_utf8 (name, s);
     }
   else
     {
-      VALUE_TV ("", dxf)
+      VALUE_TEXT ("", dxf)
     }
 }
 
@@ -1442,57 +1471,53 @@ dxfb_cvt_tablerecord (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
  *Paper_Space => $PAPER_SPACE
  */
 static void
-dxfb_cvt_blockname (Bit_Chain *restrict dat, char *restrict name,
+dxfb_cvt_blockname (Bit_Chain *restrict dat, const BITCODE_T restrict s,
                     const int dxf)
 {
+  char *name = dxfb_T_to_text (dat, s);
   if (!name)
     {
-      VALUE_TV ("", dxf)
+      VALUE_TEXT ("", dxf)
       return;
-    }
-  if (IS_FROM_TU (dat)) // r2007+ unicode names
-    {
-      name = bit_convert_TU ((BITCODE_TU)name);
     }
   if (dat->version == dat->from_version) // no conversion
     {
-      VALUE_TV (name, dxf)
+      VALUE_TEXT (name, dxf)
     }
   else if (dat->version < R_13b1 && dat->from_version >= R_13b1) // to older
     {
       if (strlen (name) < 10)
-        VALUE_TV (name, dxf)
+        VALUE_TEXT (name, dxf)
       else if (strEQc (name, "*Model_Space"))
-        VALUE_TV ("$MODEL_SPACE", dxf)
+        VALUE_TEXT ("$MODEL_SPACE", dxf)
       else if (strEQc (name, "*Paper_Space"))
-        VALUE_TV ("$PAPER_SPACE", dxf)
+        VALUE_TEXT ("$PAPER_SPACE", dxf)
       else if (!memcmp (name, "*Paper_Space", sizeof ("*Paper_Space") - 1))
         {
           GROUP (dxf);
           fprintf (dat->fh, "$PAPER_SPACE%s%c", &name[12], 0);
         }
       else
-        VALUE_TV (name, dxf)
+        VALUE_TEXT (name, dxf)
     }
   else if (dat->version
            >= R_13b1 /*&& dat->from_version < R_13b1*/) // to newer
     {
       if (strlen (name) < 10)
-        VALUE_TV (name, dxf)
+        VALUE_TEXT (name, dxf)
       else if (strEQc (name, "$MODEL_SPACE"))
-        VALUE_TV ("*Model_Space", dxf)
+        VALUE_TEXT ("*Model_Space", dxf)
       else if (strEQc (name, "$PAPER_SPACE"))
-        VALUE_TV ("*Paper_Space", dxf)
+        VALUE_TEXT ("*Paper_Space", dxf)
       else if (!memcmp (name, "$PAPER_SPACE", sizeof ("$PAPER_SPACE") - 1))
         {
           GROUP (dxf);
           fprintf (dat->fh, "*Paper_Space%s%c", &name[12], 0);
         }
       else
-        VALUE_TV (name, dxf)
+        VALUE_TEXT (name, dxf)
     }
-  if (IS_FROM_TU (dat))
-    free (name);
+  bit_free_T_utf8 (name, s);
 }
 
 #define START_OBJECT_HANDLE_STREAM
@@ -1515,15 +1540,15 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, char *restrict name,
     }                                                                         \
   SINCE (R_13b1)                                                              \
   {                                                                           \
-    VALUE_TV ("AcDbSymbolTable", 100);                                        \
+    VALUE_TEXT ("AcDbSymbolTable", 100);                                      \
   }
 
 // clang-format off
 #define COMMON_TABLE_FLAGS(acdbname)                                          \
   SINCE (R_13b1)                                                              \
   {                                                                           \
-    VALUE_TV ("AcDbSymbolTableRecord", 100)                                   \
-    VALUE_TV ("AcDb" #acdbname "TableRecord", 100)                            \
+    VALUE_TEXT ("AcDbSymbolTableRecord", 100)                                 \
+    VALUE_TEXT ("AcDb" #acdbname "TableRecord", 100)                          \
   }                                                                           \
   if (strEQc (#acdbname, "Block") && dat->version >= R_13b1)                  \
     {                                                                         \
@@ -1539,15 +1564,15 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, char *restrict name,
           VALUE_T (_obj->name, 2)                                             \
         }                                                                     \
       else                                                                    \
-        VALUE_TV ("*", 2)                                                     \
+        VALUE_TEXT ("*", 2)                                                   \
     } /* Empty name with xref shape names */                                  \
   else if (strEQc (#acdbname, "TextStyle") && _obj->flag & 1                  \
            && dxf_is_xrefdep_name (dat, _obj->name))                          \
-    VALUE_TV ("", 2)                                                          \
+    VALUE_TEXT ("", 2)                                                        \
   else if (_obj->name)                                                        \
     dxfb_cvt_tablerecord (dat, obj, _obj->name, 2);                           \
   else                                                                        \
-    VALUE_TV ("*", 2)                                                         \
+    VALUE_TEXT ("*", 2)                                                       \
   if (strEQc (#acdbname, "Layer") && dat->version >= R_2000)                  \
     { /* Mask off plotflag and linewt. */                                     \
       BITCODE_RS _flag = _obj->flag & ~0x3e0;                                 \
@@ -1568,8 +1593,8 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, char *restrict name,
 #define LAYER_TABLE_FLAGS(acdbname)                                           \
   SINCE (R_13b1)                                                              \
   {                                                                           \
-    VALUE_TV ("AcDbSymbolTableRecord", 100)                                   \
-    VALUE_TV ("AcDb" #acdbname "TableRecord", 100)                            \
+    VALUE_TEXT ("AcDbSymbolTableRecord", 100)                                 \
+    VALUE_TEXT ("AcDb" #acdbname "TableRecord", 100)                          \
   }                                                                           \
   if (_obj->name)                                                             \
     dxfb_cvt_tablerecord (dat, obj, _obj->name, 2);                           \
@@ -2189,7 +2214,7 @@ dxfb_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       if (strEQc (dxfname, "DATATABLE"))
         dxfname = "ACDBDATATABLE";
       RECORD (CLASS);
-      VALUE_TV (dxfname, 1);
+      VALUE_TEXT_U8 (dxfname, 1);
       VALUE_T (dwg->dwg_class[j].cppname, 2);
       if (strEQc (dxfname, "SPATIAL_INDEX"))
         VALUE_TFF ("AutoCAD 2000", 3)
@@ -2230,8 +2255,8 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         if (dat->version != dat->from_version && dat->from_version >= R_2000)
           {
             /* if saved from newer version, eg. AC1032: */
-            VALUE_TV ("ACAD", 1001);
-            VALUE_TV ("DbSaveVer", 1000);
+            VALUE_TEXT ("ACAD", 1001);
+            VALUE_TEXT ("DbSaveVer", 1000);
             VALUE_RS (dwg->header.dwg_version, 1071); // so that 69 is R_2018
           }
         for (i = 0; i < _ctrl->num_entries; i++)
@@ -2594,16 +2619,10 @@ dxfb_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
         // first_owned_block: skip just the broken header (warn): one damaged
         // table entry must not throw away the model space. Same rationale as
         // the get_*_owned_entity skip (PR #1359).
-        if (IS_FROM_TU (dat))
-          {
-            char *s = bit_convert_TU ((BITCODE_TU)_hdr->name);
-            LOG_WARN ("BLOCK_HEADER %s first_owned_entity missing, skipping",
-                      s);
-            free (s);
-          }
-        else
-          LOG_WARN ("BLOCK_HEADER %s first_owned_entity missing, skipping",
-                    _hdr->name);
+        char *s = bit_T_to_utf8 (_hdr->name);
+        LOG_WARN ("BLOCK_HEADER %s first_owned_entity missing, skipping",
+                  s ? s : "");
+        bit_free_T_utf8 (s, _hdr->name);
       }
     }
   // Skip all *Model_Space and *Paper_Space entities, esp. new ones: UNDERLAY,
@@ -2632,8 +2651,10 @@ dxfb_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
     error |= dwg_dxfb_ENDBLK (dat, endblk);
   else
     {
-      LOG_WARN ("Empty ENDBLK for \"%s\" " FORMAT_HV, _hdr->name,
+      char *s = bit_T_to_utf8 (_hdr->name);
+      LOG_WARN ("Empty ENDBLK for \"%s\" " FORMAT_HV, s ? s : "",
                 hdr ? hdr->handle.value : 0);
+      bit_free_T_utf8 (s, _hdr->name);
       dxfb_ENDBLK_empty (dat, hdr);
     }
   return error;
@@ -2857,7 +2878,7 @@ dxfb_acds_value (Bit_Chain *restrict dat, const int code,
   switch (dwg_resbuf_value_type (code))
     {
     case DWG_VT_STRING:
-      VALUE_TV (value, code);
+      VALUE_TEXT (value, code);
       break;
     case DWG_VT_INT32:
       VALUE_RL (atol (value), code);
@@ -2887,13 +2908,13 @@ dxfb_acds_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       char hdl[20];
       RECORD (ACDSRECORD);
       VALUE_RL (rec[i].schidx, 90);
-      VALUE_TV ("AcDbDs::ID", 2);
+      VALUE_TEXT ("AcDbDs::ID", 2);
       VALUE_RC (10, 280);
       snprintf (hdl, sizeof (hdl), "%llX", (unsigned long long)rec[i].handle);
-      VALUE_TV (hdl, 320);
-      VALUE_TV (rec[i].schidx == ACDS_SCHEMA_THUMBNAIL ? "Thumbnail_Data"
-                                                       : "ASM_Data",
-                2);
+      VALUE_TEXT (hdl, 320);
+      VALUE_TEXT (rec[i].schidx == ACDS_SCHEMA_THUMBNAIL ? "Thumbnail_Data"
+                                                         : "ASM_Data",
+                  2);
       VALUE_RC (15, 280);
       VALUE_RL (rec[i].size, 94);
       VALUE_BINARY (rec[i].data, rec[i].size, 310);
@@ -2939,15 +2960,17 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       if (error >= DWG_ERR_CRITICAL)
         return error;
     }
-  // Propagate the input-format flags, so IS_FROM_TU (dat) reflects the actual
-  // source encoding (DXF/JSON input keeps T strings as single-byte TV).
+  // The text of a DXF before r2007 is in the codepage of the drawing, the
+  // $DWGCODEPAGE: the strings are converted to it.
+  dat->codepage = dwg->header.codepage;
+  // Propagate the input-format flags, the specs check them.
   dat->opts |= dwg->opts & DWG_OPTS_IN;
   if (dwg->header.version <= R_2000 && dwg->header.from_version > R_2000)
     dwg_fixup_BLOCKS_entities (dwg);
   dwg_resolve_objectrefs_silent (dwg);
 
   fprintf (dat->fh, "AutoCAD Binary DXF\r\n%c%c", 0x1a, 0);
-  // VALUE_TV (dwg_api_package_string (), 999); // not used in binary DXF
+  // VALUE_TEXT (dwg_api_package_string (), 999); // not used in binary DXF
 
   // a minimal header requires only $ACADVER, $HANDSEED, and then ENTITIES
   // see https://pythonhosted.org/ezdxf/dxfinternals/filestructure.html

@@ -157,7 +157,7 @@ dwg_api_so_version (void)
     {                                                                         \
       if (name && fieldname && value)                                         \
         return dwg_dynapi_entity_set_value ((void *)name, #OBJECT, fieldname, \
-                                            value, 1);                        \
+                                            value, 0);                        \
       else                                                                    \
         return false;                                                         \
     }
@@ -5626,7 +5626,8 @@ dwg_set_HEADER_utf8text (Dwg_Data *restrict dwg,
 #  ifndef HAVE_NONNULL
   if (dwg && fieldname && utf8)
 #  endif
-    return dwg_dynapi_header_set_value (dwg, fieldname, utf8, 0);
+    return dwg_dynapi_header_set_value (dwg, fieldname, (const void *)&utf8,
+                                        1);
 #  ifndef HAVE_NONNULL
   else
     return false;
@@ -5714,7 +5715,8 @@ dwg_set_ENTITY_common_utf8text (Dwg_Object_Entity *restrict obj,
 #  ifndef HAVE_NONNULL
   if (obj && fieldname && utf8)
 #  endif
-    return dwg_dynapi_common_set_value (obj, fieldname, utf8, 0);
+    return dwg_dynapi_common_set_value (obj, fieldname, (const void *)&utf8,
+                                        1);
 #  ifndef HAVE_NONNULL
   else
     return false;
@@ -5744,7 +5746,8 @@ dwg_set_OBJECT_common_utf8text (Dwg_Object_Object *restrict obj,
 #  ifndef HAVE_NONNULL
   if (obj && fieldname && utf8)
 #  endif
-    return dwg_dynapi_common_set_value (obj, fieldname, utf8, 1);
+    return dwg_dynapi_common_set_value (obj, fieldname, (const void *)&utf8,
+                                        1);
 #  ifndef HAVE_NONNULL
   else
     return false;
@@ -5916,7 +5919,7 @@ dwg_ent_get_STRING (const void *restrict _obj, const char *restrict fieldname)
     return NULL;
 #  endif
   {
-    char *str;
+    void *str;
     Dwg_DYNAPI_field field = { 0 };
     int error;
     const Dwg_Object *obj
@@ -5927,9 +5930,15 @@ dwg_ent_get_STRING (const void *restrict _obj, const char *restrict fieldname)
     if (!dwg_dynapi_entity_value ((void *)_obj, obj->name, fieldname, &str,
                                   &field))
       return NULL;
-    if (field.is_string || strEQc (field.type, "TF"))
+    if (field.is_string)
       {
-        return str;
+        // as UTF-8. A malloc'ed copy if the string needed a conversion,
+        // use dwg_ent_get_UTF8 to detect that.
+        return bit_T_to_utf8 ((BITCODE_T)str);
+      }
+    else if (strEQc (field.type, "TF"))
+      {
+        return (char *)str;
       }
     else
       {
@@ -5985,7 +5994,7 @@ dwg_ent_set_STRING (void *restrict _obj, const char *restrict fieldname,
     return false;
 #  endif
   {
-    char *dummy;
+    void *dummy;
     Dwg_DYNAPI_field field = { 0 };
     int error;
     const Dwg_Object *obj
@@ -5996,10 +6005,15 @@ dwg_ent_set_STRING (void *restrict _obj, const char *restrict fieldname,
     if (!dwg_dynapi_entity_value ((void *)_obj, obj->name, fieldname, &dummy,
                                   &field))
       return false;
-    if (field.is_string || strEQc (field.type, "TF"))
+    if (field.is_string)
       {
         return dwg_dynapi_entity_set_value ((void *)_obj, obj->name, fieldname,
-                                            str, 0);
+                                            (const void *)&str, 1);
+      }
+    else if (strEQc (field.type, "TF"))
+      {
+        return dwg_dynapi_entity_set_value ((void *)_obj, obj->name, fieldname,
+                                            (const void *)&str, 0);
       }
     else
       {
@@ -6019,7 +6033,7 @@ dwg_ent_set_UTF8 (void *restrict _obj, const char *restrict fieldname,
     return false;
 #  endif
   {
-    char *dummy;
+    void *dummy;
     Dwg_DYNAPI_field field = { 0 };
     int error;
     const Dwg_Object *obj
@@ -6030,10 +6044,15 @@ dwg_ent_set_UTF8 (void *restrict _obj, const char *restrict fieldname,
     if (!dwg_dynapi_entity_value ((void *)_obj, obj->name, fieldname, &dummy,
                                   &field))
       return false;
-    if (field.is_string || strEQc (field.type, "TF"))
+    if (field.is_string)
       {
         return dwg_dynapi_entity_set_value ((void *)_obj, obj->name, fieldname,
-                                            utf8text, 1);
+                                            (const void *)&utf8text, 1);
+      }
+    else if (strEQc (field.type, "TF"))
+      {
+        return dwg_dynapi_entity_set_value ((void *)_obj, obj->name, fieldname,
+                                            (const void *)&utf8text, 0);
       }
     else
       {
@@ -7374,10 +7393,7 @@ dwg_ent_text_get_text (const dwg_ent_text *restrict ent, int *restrict error)
   if (ent)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)ent->text_value);
-      else
-        return ent->text_value;
+      return bit_T_to_utf8 (ent->text_value);
     }
   else
     {
@@ -7794,10 +7810,7 @@ dwg_ent_attrib_get_text (const dwg_ent_attrib *restrict ent,
   if (ent)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)ent->text_value);
-      else
-        return ent->text_value;
+      return bit_T_to_utf8 (ent->text_value);
     }
   else
     {
@@ -8209,10 +8222,7 @@ dwg_ent_attdef_get_default_value (const dwg_ent_attdef *restrict ent,
   if (ent)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)ent->default_value);
-      else
-        return ent->default_value;
+      return bit_T_to_utf8 (ent->default_value);
     }
   else
     {
@@ -9174,7 +9184,7 @@ dwg_ent_block_set_name (dwg_ent_block *restrict ent, const char *name,
   Dwg_Data *dwg = dwg_obj_generic_dwg (ent, error);
   if (ent && !error)
     {
-      ent->name = dwg_add_u8_input (dwg, default_value);
+      ent->name = dwg_add_u8_input (dwg, name);
     }
   else
     {
@@ -9198,10 +9208,7 @@ dwg_ent_block_get_name (const dwg_ent_block *restrict block,
   if (block)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)block->name);
-      else
-        return block->name;
+      return bit_T_to_utf8 (block->name);
     }
   else
     {
@@ -11323,10 +11330,7 @@ dwg_obj_mlinestyle_get_name (const dwg_obj_mlinestyle *restrict mlinestyle,
   if (mlinestyle)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)mlinestyle->name);
-      else
-        return mlinestyle->name;
+      return bit_T_to_utf8 (mlinestyle->name);
     }
   else
     {
@@ -11374,10 +11378,7 @@ dwg_obj_mlinestyle_get_desc (const dwg_obj_mlinestyle *restrict mlinestyle,
   if (mlinestyle)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)mlinestyle->description);
-      else
-        return mlinestyle->description;
+      return bit_T_to_utf8 (mlinestyle->description);
     }
   else
     {
@@ -11642,10 +11643,7 @@ dwg_obj_appid_get_name (const dwg_obj_appid *restrict appid,
   if (appid)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)appid->name);
-      else
-        return appid->name;
+      return bit_T_to_utf8 (appid->name);
     }
   else
     {
@@ -11747,13 +11745,10 @@ dwg_ent_dim_get_block_name (const dwg_ent_dim *restrict dim,
 {
   if (dim)
     {
-      char *name = ((dwg_ent_dim_linear *)dim)
-                       ->block->obj->tio.object->tio.BLOCK_HEADER->name;
+      BITCODE_T name = ((dwg_ent_dim_linear *)dim)
+                           ->block->obj->tio.object->tio.BLOCK_HEADER->name;
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)name);
-      else
-        return name;
+      return bit_T_to_utf8 (name);
     }
   else
     {
@@ -12167,10 +12162,7 @@ dwg_ent_dim_get_user_text (const dwg_ent_dim *restrict dim,
   if (dim)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)dim->user_text);
-      else
-        return dim->user_text;
+      return bit_T_to_utf8 (dim->user_text);
     }
   else
     {
@@ -12192,10 +12184,10 @@ EXPORT void
 dwg_ent_dim_set_user_text (dwg_ent_dim *restrict dim,
                            const char *restrict text, int *restrict error)
 {
-  Dwg_Data *dwg = dwg_obj_generic_dwg (ent, error);
-  if (ent && !error)
+  Dwg_Data *dwg = dwg_obj_generic_dwg (dim, error);
+  if (dim && !error)
     {
-      ent->user_text = dwg_add_u8_input (dwg, text);
+      dim->user_text = dwg_add_u8_input (dwg, text);
     }
   else
     {
@@ -14894,10 +14886,7 @@ dwg_ent_mtext_get_text (const dwg_ent_mtext *restrict ent, int *restrict error)
   if (ent)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)ent->text); // a copy
-      else
-        return ent->text; // the ref
+      return bit_T_to_utf8 (ent->text); // a copy if converted, else the ref
     }
   else
     {
@@ -15828,10 +15817,10 @@ dwg_ent_tolerance_set_text_string (dwg_ent_tolerance *restrict tol,
                                    const char *restrict string,
                                    int *restrict error)
 {
-  Dwg_Data *dwg = dwg_obj_generic_dwg (ent, error);
-  if (ent && !error)
+  Dwg_Data *dwg = dwg_obj_generic_dwg (tol, error);
+  if (tol && !error)
     {
-      ent->text_value = dwg_add_u8_input (dwg, string);
+      tol->text_value = dwg_add_u8_input (dwg, string);
     }
   else
     {
@@ -15849,10 +15838,7 @@ dwg_ent_tolerance_get_text_string (const dwg_ent_tolerance *restrict tol,
   if (tol)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)tol->text_value);
-      else
-        return tol->text_value;
+      return bit_T_to_utf8 (tol->text_value);
     }
   else
     {
@@ -17312,10 +17298,7 @@ dwg_ent_viewport_get_style_sheet (const dwg_ent_viewport *restrict vp,
   if (vp)
     {
       *error = 0;
-      if (dwg_version >= R_2007)
-        return bit_convert_TU ((BITCODE_TU)vp->style_sheet);
-      else
-        return vp->style_sheet;
+      return bit_T_to_utf8 (vp->style_sheet);
     }
   else
     {
@@ -25209,10 +25192,7 @@ dwg_obj_block_header_get_name (const dwg_obj_block_header *restrict hdr,
                                int *restrict error)
 {
   *error = 0;
-  if (dwg_version >= R_2007)
-    return bit_convert_TU ((BITCODE_TU)hdr->name);
-  else
-    return hdr->name;
+  return bit_T_to_utf8 (hdr->name);
 }
 
 /** Returns 1st block header present in the dwg file.
@@ -25255,9 +25235,9 @@ dwg_get_block_header (dwg_data *restrict dwg, int *restrict error)
           return NULL;
         }
       blk = obj->tio.object->tio.BLOCK_HEADER;
-      if (blk->name && strEQc (blk->name, "*Paper_Space"))
+      if (bit_eq_T (blk->name, "*Paper_Space"))
         dwg->pspace_block = obj;
-      else if (blk->name && strEQc (blk->name, "*Model_Space"))
+      else if (bit_eq_T (blk->name, "*Model_Space"))
         dwg->mspace_block = obj;
       return blk;
     }
@@ -25291,10 +25271,7 @@ dwg_obj_layer_get_name (const dwg_obj_layer *restrict layer,
       return NULL;
     }
   *error = 0;
-  if (dwg_version >= R_2007)
-    return bit_convert_TU ((BITCODE_TU)layer->name);
-  else
-    return layer->name;
+  return bit_T_to_utf8 (layer->name);
 }
 
 /** Change name of the layer (utf-8 encoded).
@@ -25318,10 +25295,7 @@ dwg_obj_layer_set_name (dwg_obj_layer *restrict layer,
       return;
     }
   *error = 0;
-  if (dwg_version >= R_2007)
-    layer->name = bit_convert_TU ((BITCODE_TU)layer->name);
-  else
-    layer->name = strdup (name);
+  layer->name = bit_utf8_to_T (name);
   return;
 }
 
@@ -25483,8 +25457,9 @@ dwg_object_tablectrl_get_objid (const dwg_object *restrict obj,
 }
 
 /** Returns name of the referenced table entry (as UTF-8). Defaults to ByLayer
-    Since r2007 it returns a malloc'd copy, before the direct reference to the
-    dwg field or the constant "ByLayer".
+    Returns a malloc'd copy if the name had to be converted to UTF-8 (r2007+
+    DWG or non-ASCII), else the direct reference to the dwg field or the
+    constant "ByLayer".
   \code Usage: char* name = dwg_ref_get_table_name(ref, &error);
   \endcode
   \param[in]  ref     dwg_obj_ref*   A handle
@@ -25505,8 +25480,8 @@ dwg_ref_get_table_name (const dwg_object_ref *restrict ref,
 // TODO: the same for the dwg_tbl_generic obj
 
 /** Get name of the table object entry (utf-8 encoded)
-    Since r2007 it returns a malloc'd copy, before the direct reference to the
-    dwg field.
+    Returns a malloc'd copy if the name had to be converted to UTF-8 (r2007+
+    DWG or non-ASCII), else the direct reference to the dwg field.
     Should not be used for a BLOCK, rather use dwg_handle_name() then.
   \code Usage: char* name = dwg_obj_table_get_name(obj, &error);
   \endcode
@@ -25523,14 +25498,9 @@ dwg_obj_table_get_name (const dwg_object *restrict obj, int *restrict error)
       // HACK: we can guarantee that the table name is always the first field,
       // by using COMMON_TABLE_FLAGS.
       // TODO: Dictionary also?
-      const Dwg_Data *dwg = obj->parent;
       Dwg_Object_STYLE *table = obj->tio.object->tio.STYLE;
       *error = 0;
-      // importers are still a hack and don't store TU
-      if (IS_FROM_TU_DWG (dwg))
-        return bit_convert_TU ((BITCODE_TU)table->name); // creates a copy
-      else
-        return table->name;
+      return bit_T_to_utf8 (table->name); // a copy if converted
     }
   else
     {
@@ -25546,8 +25516,9 @@ dwg_obj_table_get_name (const dwg_object *restrict obj, int *restrict error)
  ********************************************************************/
 
 /** Returns the entity layer name (as UTF-8), or "0"
-    Since r2007 it returns a malloc'd copy, before the direct reference
-    to the dwg field or the constant "0".
+    Returns a malloc'd copy if the name had to be converted to UTF-8 (r2007+
+    DWG or non-ASCII), else the direct reference to the dwg field or the
+    constant "0".
   \code Usage: char* layer = dwg_ent_get_layer_name(ent, &error);
   \endcode
   \param[in]  ent     dwg_obj_ent*
@@ -25568,8 +25539,9 @@ dwg_ent_get_layer_name (const dwg_obj_ent *restrict ent, int *restrict error)
 }
 
 /** Returns the entity linetype name (as UTF-8), or "ByLayer"
-    Since r2007 it returns a malloc'd copy, before the direct reference
-    to the dwg field or the constant "ByLayer".
+    Returns a malloc'd copy if the name had to be converted to UTF-8 (r2007+
+    DWG or non-ASCII), else the direct reference to the dwg field or the
+    constant "ByLayer".
   \code Usage: char* ltype = dwg_ent_get_ltype_name(ent, &error);
   \endcode
   \param[in]  ent     dwg_obj_ent*
@@ -26886,57 +26858,31 @@ add_obj_reactor (Dwg_Object_Object *obj, BITCODE_RLL absolute_ref)
       return NULL;                                                            \
     }
 
-/* Convert UTF-8 strings to BITCODE_T fields */
+/* Convert UTF-8 strings to BITCODE_T fields. Stored unconverted as UTF-8,
+   the writers convert it to the target encoding. */
 EXPORT __nonnull_all BITCODE_T
 dwg_add_u8_input (Dwg_Data *restrict dwg, const char *restrict u8str)
 {
-  if (IS_FROM_TU_DWG (dwg))
-    {
-      return (BITCODE_T)bit_utf8_to_TU ((char *restrict)u8str, 0);
-    }
-  else
-    {
-      // Encode UTF-8 to the target codepage via bit_utf8_to_TV, escaping
-      // characters unrepresentable in that codepage as \U+XXXX, the same
-      // way AutoCAD itself encodes them.
-      size_t len = strlen (u8str);
-      size_t size = (len * 4) + 8;
-      char *dest = (char *)malloc (size);
-      char *tgt;
-      if (!dest)
-        {
-          LOG_ERROR ("%s: Out of memory", __FUNCTION__);
-          return NULL;
-        }
-      tgt = bit_utf8_to_TV (dest, (const unsigned char *)u8str, size, len, 0,
-                            dwg->header.codepage);
-      while (!tgt)
-        {
-          char *tmp;
-          size *= 2;
-          tmp = (char *)realloc (dest, size);
-          if (!tmp)
-            {
-              LOG_ERROR ("%s: Out of memory", __FUNCTION__);
-              free (dest);
-              return NULL;
-            }
-          dest = tmp;
-          tgt = bit_utf8_to_TV (dest, (const unsigned char *)u8str, size, len,
-                                0, dwg->header.codepage);
-        }
-      if (dwg->header.version <= R_12 && strlen (tgt) < 32)
-        {
-          // those old names are usually 32byte, and bit_write_TF
-          // might heap-overflow then.
-          char *buf = (char *)malloc (33);
-          strncpy (buf, tgt, 32);
-          buf[32] = '\0';
-          free (tgt);
-          return buf;
-        }
-      return tgt;
-    }
+  (void)dwg;
+  return bit_utf8_to_T (u8str);
+}
+
+/* The UTF-8 text of a string. *isnew is set to 1 if it had to be converted,
+   and the result must be freed by the caller. */
+EXPORT char *
+dwg_string_utf8 (const BITCODE_T str, int *isnew)
+{
+  char *u8 = bit_T_to_utf8 (str);
+  if (isnew)
+    *isnew = (u8 && u8 != str->str) ? 1 : 0;
+  return u8;
+}
+
+/* Creates a new string from UTF-8 text. Free it with free() */
+EXPORT BITCODE_T
+dwg_string_new (const char *restrict u8str)
+{
+  return bit_utf8_to_T (u8str);
 }
 
 static void
@@ -27020,11 +26966,9 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
   Dwg_Version_Type version = dwg->header.version;
 
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
-  // Set the import flag, so we don't encode to TU, just TV.
-  // Only INDXF, not INJSON: the add API already converts the UTF-8 input
-  // to codepage (TV) strings in dwg_add_u8_input, so the write path must
-  // not convert them again. INJSON would make bit_write_TV treat the
-  // already-converted TV bytes as UTF-8 (double conversion, GH #1499).
+  // Set the import flag. Only INDXF, not INJSON: obj->name stays static.
+  // The add API stores all strings unconverted as UTF-8 (dwg_add_u8_input),
+  // the writers convert them.
   if (version >= R_13b1)
     dwg->opts |= DWG_OPTS_INDXF;
   dwg->dirty_refs = 0;
@@ -27295,26 +27239,23 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
     {
       // DICTIONARY_NAMED_OBJECT: (3.1.C) abs:C [H 0]
       dwg_set_next_hdl (dwg, UINT64_C (0xC));
-      nod = dwg_add_DICTIONARY (dwg, NULL, (const BITCODE_T) "NAMED_OBJECT",
-                                0UL);
+      nod = dwg_add_DICTIONARY (dwg, NULL, "NAMED_OBJECT", 0UL);
       dwg->header_vars.DICTIONARY_NAMED_OBJECT
           = dwg_add_handleref (dwg, 3, UINT64_C (0xC), NULL);
       // DICTIONARY_ACAD_GROUP: (5.1.D) abs:D [H 0]
       dwg_set_next_hdl (dwg, UINT64_C (0xD));
-      dwg_add_DICTIONARY (dwg, (const BITCODE_T) "ACAD_GROUP", NULL,
-                          UINT64_C (0));
+      dwg_add_DICTIONARY (dwg, "ACAD_GROUP", NULL, UINT64_C (0));
       dwg->header_vars.DICTIONARY_ACAD_GROUP
           = dwg_add_handleref (dwg, 5, UINT64_C (0xD), NULL);
-      dwg_add_DICTIONARY_item (nod, (const BITCODE_T) "ACAD_GROUP",
-                               UINT64_C (0xD));
+      dwg_add_DICTIONARY_item (nod, "ACAD_GROUP", UINT64_C (0xD));
     }
   if (version >= R_2000)
     {
       Dwg_Object_PLACEHOLDER *plh;
       // DICTIONARY (5.1.E) //FIXME
       dwg_set_next_hdl (dwg, UINT64_C (0xE));
-      dwg_add_DICTIONARYWDFLT (dwg, (const BITCODE_T) "ACAD_PLOTSTYLENAME",
-                               (const BITCODE_T) "Normal", UINT64_C (0xF));
+      dwg_add_DICTIONARYWDFLT (dwg, "ACAD_PLOTSTYLENAME", "Normal",
+                               UINT64_C (0xF));
       dwg->header_vars.DICTIONARY_PLOTSTYLENAME
           = dwg_add_handleref (dwg, 5, UINT64_C (0xE), NULL);
       // PLOTSTYLE (2.1.F)
@@ -27335,7 +27276,7 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
           = dwg->header.version < R_13 ? "STANDARD" : "Standard";
       // LAYER: (0.1.10)
       dwg_set_next_hdl (dwg, UINT64_C (0x10));
-      layer = dwg_add_LAYER (dwg, (const BITCODE_T) "0");
+      layer = dwg_add_LAYER (dwg, "0");
       if (layer)
         {
           layer->color = (BITCODE_CMC){ 7, CMC_DEFAULTS };
@@ -28326,7 +28267,7 @@ dwg_add_INSERT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       return NULL;
     }
   if (dwg->header.version < R_2_20b)
-    _obj->block_name = strdup (name);
+    _obj->block_name = dwg_add_u8_input (dwg, name);
   if (dwg->header.version <= R_12)
     {
       obj->type = DWG_TYPE_INSERT_r11;
@@ -29766,7 +29707,7 @@ dwg_add_DICTIONARY_item (Dwg_Object_DICTIONARY *_obj, const char *restrict key,
     }
   if (!_obj->numitems)
     {
-      _obj->texts = (char **)calloc (1, sizeof (BITCODE_T));
+      _obj->texts = (BITCODE_T *)calloc (1, sizeof (BITCODE_T));
       _obj->itemhandles = (BITCODE_H *)calloc (1, sizeof (BITCODE_H));
     }
   else
@@ -29774,36 +29715,22 @@ dwg_add_DICTIONARY_item (Dwg_Object_DICTIONARY *_obj, const char *restrict key,
       // check if text already exists, and if so just replace handle.
       for (unsigned i = 0; i < _obj->numitems; i++)
         {
-          char **texts = _obj->texts;
+          BITCODE_T *texts = _obj->texts;
           BITCODE_H *hdlv = _obj->itemhandles;
           if (!hdlv || !texts || !texts[i])
             continue;
-          if (IS_FROM_TU_DWG (dwg))
+          if (bit_eq_T (texts[i], key))
             {
-              if (bit_eq_TU (key, (BITCODE_TU)texts[i]))
-                {
-                  _obj->itemhandles[i]
-                      = dwg_add_handleref (dwg, 2, absolute_ref, NULL);
-                  LOG_TRACE ("replace DICTIONARY_item %s=> " FORMAT_REF "\n",
-                             key, ARGS_REF (_obj->itemhandles[i]));
-                  return _obj;
-                }
-            }
-          else
-            {
-              if (strEQ (key, texts[i]))
-                {
-                  _obj->itemhandles[i]
-                      = dwg_add_handleref (dwg, 2, absolute_ref, NULL);
-                  LOG_TRACE ("replace DICTIONARY_item %s => " FORMAT_REF "\n",
-                             key, ARGS_REF (_obj->itemhandles[i]));
-                  return _obj;
-                }
+              _obj->itemhandles[i]
+                  = dwg_add_handleref (dwg, 2, absolute_ref, NULL);
+              LOG_TRACE ("replace DICTIONARY_item %s => " FORMAT_REF "\n", key,
+                         ARGS_REF (_obj->itemhandles[i]));
+              return _obj;
             }
         }
       // not found:
-      _obj->texts = (char **)realloc (_obj->texts, (_obj->numitems + 1)
-                                                       * sizeof (BITCODE_T));
+      _obj->texts = (BITCODE_T *)realloc (
+          _obj->texts, (_obj->numitems + 1) * sizeof (BITCODE_T));
       _obj->itemhandles = (BITCODE_H *)realloc (
           _obj->itemhandles, (_obj->numitems + 1) * sizeof (BITCODE_H));
     }
@@ -29891,7 +29818,7 @@ dwg_add_OLE2FRAME (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   _obj->pt_ur.y = pt1->y;
   _obj->pt_ur.z = pt1->z;
   _obj->oleversion = 2;
-  if (strEQ (blkhdr->name, "*PAPER_SPACE"))
+  if (bit_eq_T (blkhdr->name, "*PAPER_SPACE"))
     _obj->mode = 1;
   return _obj;
 }
@@ -29960,7 +29887,7 @@ dwg_add_LEADER (
       annotative = dwg_find_tablehandle (dwg, "Annotative", "DIMSTYLE");
       if (!annotative)
         { // create it
-          annot_style = dwg_add_DIMSTYLE (dwg, (const BITCODE_T) "Annotative");
+          annot_style = dwg_add_DIMSTYLE (dwg, "Annotative");
         }
     }
 
@@ -30222,7 +30149,7 @@ dwg_add_BLOCK_CONTROL (Dwg_Data *restrict dwg, const unsigned ms,
       _record = _obj;                                                         \
       _obj->used = -1;                                                        \
       _obj->name = dwg_add_u8_input (dwg, name);                              \
-      LOG_TRACE (#record ".name = %s\n", _obj->name);                         \
+      LOG_TRACE (#record ".name = %s\n", name);                               \
       ctrl = &dwg->object[ctrlidx];                                           \
       ctrl->size = 0;                                                         \
       ctrl->bitsize = 0;                                                      \
@@ -30441,16 +30368,14 @@ dwg_add_GROUP (Dwg_Data *restrict dwg,
     groupdict = dwg_ctrl_table (dwg, "GROUP");
     if (!groupdict)
       {
-        dict = dwg_add_DICTIONARY (dwg, (const BITCODE_T) "ACAD_GROUP", name,
-                                   obj->handle.value);
+        dict = dwg_add_DICTIONARY (dwg, "ACAD_GROUP", name, obj->handle.value);
       }
     else
       {
         Dwg_Object *group = dwg_ref_object (dwg, groupdict);
         if (group)
           dict = dwg_add_DICTIONARY_item (obj->tio.object->tio.DICTIONARY,
-                                          (const BITCODE_T) "ACAD_GROUP",
-                                          group->handle.value);
+                                          "ACAD_GROUP", group->handle.value);
       }
     if (dict)
       {
@@ -30488,8 +30413,8 @@ dwg_add_MLINESTYLE (Dwg_Data *restrict dwg, const char *restrict name)
         // realloc dwg->object[], invalidating obj. Re-fetch by index before
         // dereferencing it again (GHSA-q4c2-xfww-pp93).
         BITCODE_BL obj_idx = obj->index;
-        dict = dwg_add_DICTIONARY (dwg, (const BITCODE_T) "ACAD_MLINESTYLE",
-                                   name, obj->handle.value);
+        dict = dwg_add_DICTIONARY (dwg, "ACAD_MLINESTYLE", name,
+                                   obj->handle.value);
         obj = &dwg->object[obj_idx];
         if (dict)
           {
@@ -30606,7 +30531,7 @@ dwg_add_HATCH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         // predefined (acad.pat), user-defined (ltype), custom (some.pat file)
         _obj->pattern_type = pattern_type;
       }
-    if (strEQc (_obj->name, "SOLID"))
+    if (bit_eq_T (_obj->name, "SOLID"))
       _obj->is_solid_fill = 1;
     _obj->is_associative = is_associative;
     _obj->scale_spacing = 1.0;
@@ -33109,22 +33034,23 @@ dwg_add_PDFUNDERLAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
             Dwg_Object *o = dwg_ref_object (dwg, ref);
             if (o && o->fixedtype == DWG_TYPE_PDFDEFINITION)
               {
-                Bit_Chain dat = { 0 };
                 Dwg_Object_PDFDEFINITION *_def
                     = o->tio.object->tio.PDFDEFINITION;
                 char text1[80];
+                char *u8;
                 int i1;
-                // for IS_FROM_TU in bit_eq_T: don't convert with DXF
-                dat.from_version = dwg->header.from_version;
-                dat.opts = dwg->opts;
-                if (bit_eq_T (&dat, _def->filename, filename))
+                if (bit_eq_T (_def->filename, filename))
                   {
                     // same filename: re-use
                     def = o;
                     break;
                   }
                 // same base: i++ and inc name
-                sscanf (text, "%79s - %d", text1, &i1);
+                text1[0] = '\0';
+                u8 = bit_T_to_utf8 (text);
+                if (u8)
+                  sscanf (u8, "%79s - %d", text1, &i1);
+                bit_free_T_utf8 (u8, text);
                 if (strEQ (text1, base))
                   {
                     i++;
@@ -33146,7 +33072,7 @@ dwg_add_PDFUNDERLAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         _dict->itemhandles[_dict->numitems - 1]
             = dwg_add_handleref (dwg, 2, obj->handle.value, NULL);
         _obj->filename = dwg_add_u8_input (dwg, filename);
-        _obj->name = strdup (name);
+        _obj->name = dwg_add_u8_input (dwg, name);
         if (!dict)
           dict = dwg_obj_generic_to_object (_dict, &error);
         if (dict)

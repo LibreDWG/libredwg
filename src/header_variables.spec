@@ -69,12 +69,12 @@
         if (!(FIELD_VALUE (unit1_name)))
         {
           VERSIONS (R_13b1, R_2004) {
-            FIELD_VALUE (unit1_name) = strdup ("meter");
-            FIELD_VALUE (unit2_name) = strdup ("inch");
-            FIELD_VALUE (unit3_name) = strdup ("inch");
-            FIELD_VALUE (unit4_name) = strdup ("sq inch");
+            FIELD_VALUE (unit1_name) = bit_utf8_to_T ("meter");
+            FIELD_VALUE (unit2_name) = bit_utf8_to_T ("inch");
+            FIELD_VALUE (unit3_name) = bit_utf8_to_T ("inch");
+            FIELD_VALUE (unit4_name) = bit_utf8_to_T ("sq inch");
           } else {
-            FIELD_VALUE (unit1_name) = strdup ("m");
+            FIELD_VALUE (unit1_name) = bit_utf8_to_T ("m");
           }
         }
       }

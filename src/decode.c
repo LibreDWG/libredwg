@@ -709,7 +709,7 @@ classes_section:
       if (dat->byte >= endpos)
         break;
       klass->appname = bit_read_TV (dat);
-      LOG_HANDLE ("Application name: \"%s\" [TV]", klass->appname);
+      LOG_HANDLE ("Application name: \"%s\" [TV]", T_STR (klass->appname));
       LOG_POS_ (HANDLE);
       if (dat->byte >= endpos)
         {
@@ -717,9 +717,9 @@ classes_section:
           break;
         }
       klass->cppname = bit_read_TV (dat);
-      LOG_HANDLE ("C++ class name:   %s [TV] ", klass->cppname);
+      LOG_HANDLE ("C++ class name:   %s [TV] ", T_STR (klass->cppname));
       LOG_POS_ (HANDLE);
-      klass->dxfname = bit_read_TV (dat);
+      klass->dxfname = bit_read_TV_cstr (dat);
       LOG_HANDLE ("DXF record name:  %s [TV] ", klass->dxfname);
       LOG_POS_ (HANDLE);
       klass->is_zombie = bit_read_B (dat); // was_a_proxy
@@ -735,8 +735,9 @@ classes_section:
           LOG (TRACE,
                "Class %d 0x%x %s\n"
                " %s \"%s\" %d 0x%x\n",
-               klass->number, klass->proxyflag, klass->dxfname, klass->cppname,
-               klass->appname, klass->is_zombie, klass->item_class_id);
+               klass->number, klass->proxyflag, klass->dxfname,
+               T_STR (klass->cppname), T_STR (klass->appname),
+               klass->is_zombie, klass->item_class_id);
         }
 
 #if 0
@@ -2193,6 +2194,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
   dec.size = max_decomp_size;
   dec.version = dat->version;
   dec.from_version = dat->from_version;
+  dec.codepage = dat->codepage;
   dec.chain = (BITCODE_RC *)calloc (max_decomp_size, 1);
   if (!dec.chain)
     {
@@ -2206,6 +2208,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
   sec_dat->byte = 0;
   sec_dat->version = dat->version;
   sec_dat->from_version = dat->from_version;
+  sec_dat->codepage = dat->codepage;
   sec_dat->chain = dec.chain;
   sec_dat->size = 0;
 
@@ -2457,38 +2460,36 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                              dwg->dwg_class[i].proxyflag);
           if (dwg->header.version >= R_2007)
             {
-              unsigned int applen, dxflen;
-              dwg->dwg_class[i].appname
-                  = (char *)bit_read_TU_len (&str_dat, &applen);
-              dwg->dwg_class[i].cppname = (char *)bit_read_TU (&str_dat);
+              unsigned int dxflen;
+              dwg->dwg_class[i].appname = bit_read_T_TU (&str_dat);
+              dwg->dwg_class[i].cppname = bit_read_T_TU (&str_dat);
               dwg->dwg_class[i].dxfname_u
                   = bit_read_TU_len (&str_dat, &dxflen);
               dwg->dwg_class[i].dxfname
                   = bit_TU_to_utf8_len (dwg->dwg_class[i].dxfname_u, dxflen);
               if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
                 {
-                  char *appu8 = bit_TU_to_utf8_len (
-                      (BITCODE_TU)dwg->dwg_class[i].appname, applen);
+                  char *appu8 = bit_T_to_utf8 (dwg->dwg_class[i].appname);
                   LOG_TRACE ("Application name: \"%s\" [TU 0 (as utf-8)]\n",
                              appu8);
                   // LOG_TRACE_TU ("Application name",
                   // dwg->dwg_class[i].appname, 0)
-                  LOG_TRACE_TU ("C++ class name  ", dwg->dwg_class[i].cppname,
-                                0);
+                  LOG_TRACE_TU ("C++ class name  ",
+                                T_TU (dwg->dwg_class[i].cppname), 0);
                   LOG_TRACE_TU ("DXF record name ",
                                 dwg->dwg_class[i].dxfname_u, 0);
-                  free (appu8);
+                  bit_free_T_utf8 (appu8, dwg->dwg_class[i].appname);
                 }
             }
           else
             {
               dwg->dwg_class[i].appname = bit_read_TV (&sec_dat);
               dwg->dwg_class[i].cppname = bit_read_TV (&sec_dat);
-              dwg->dwg_class[i].dxfname = bit_read_TV (&sec_dat);
+              dwg->dwg_class[i].dxfname = bit_read_TV_cstr (&sec_dat);
               LOG_TRACE ("Application name: %s [TV]\n",
-                         dwg->dwg_class[i].appname);
+                         T_STR (dwg->dwg_class[i].appname));
               LOG_TRACE ("C++ class name:   %s [TV]\n",
-                         dwg->dwg_class[i].cppname);
+                         T_STR (dwg->dwg_class[i].cppname));
               LOG_TRACE ("DXF record name:  %s [TV]\n",
                          dwg->dwg_class[i].dxfname);
             }
@@ -3015,16 +3016,15 @@ appinfo_private (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   if (_obj->version)
     {
-      if (_obj->class_version > 2
-          && bit_wcs2len ((BITCODE_TU)_obj->version) >= 6)
+      const BITCODE_T16 version = _obj->version;
+      if (T_IS_TU (version) && version->len >= 6)
         {
-          is_teigha = memcmp (_obj->version, "T\0e\0i\0g\0h\0a\0", 12) == 0;
+          is_teigha = memcmp (version->str, "T\0e\0i\0g\0h\0a\0", 12) == 0;
           LOG_TRACE ("is_teigha: %s\n", is_teigha ? "true" : "false");
         }
-      else if (_obj->class_version == 2 && dwg->header.version < R_2007
-               && strlen (_obj->version) >= 6)
+      else if (!T_IS_TU (version) && version->len >= 6)
         {
-          is_teigha = memcmp (_obj->version, "Teigha", 6) == 0;
+          is_teigha = memcmp (version->str, "Teigha", 6) == 0;
           LOG_TRACE ("is_teigha: %s\n", is_teigha ? "true" : "false");
         }
     }
@@ -6728,7 +6728,6 @@ int
 dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
 {
   int changes = 0;
-  int is_uni = 0;
   // also run for DXF imports (INDXF and ADD only, not INJSON), since
   // in_postprocess_handles uses array index adjacency, not handle adjacency,
   // to set nolinks.  dwg_add_Document sets DWG_OPTS_IN = INDXF|INJSON for
@@ -6739,7 +6738,6 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
       || (dwg->header.from_version <= R_2000
           && (!(dwg->opts & DWG_OPTS_INDXF) || (dwg->opts & DWG_OPTS_INJSON))))
     return 0;
-  is_uni = dwg->header.version >= R_2007;
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
   LOG_TRACE ("\ndwg_fixup_BLOCKS_entities:\n");
   for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
@@ -6751,8 +6749,7 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
           char *_objname;
           if (!_obj)
             continue;
-          _objname
-              = is_uni ? bit_convert_TU ((BITCODE_TU)_obj->name) : _obj->name;
+          _objname = bit_T_to_utf8 (_obj->name);
           LOG_TRACE ("BLOCK_HEADER %s: %u\n", _objname,
                      (unsigned)_obj->num_owned);
           if (!_obj->entities)
@@ -6791,8 +6788,6 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                   LOG_ERROR ("Illegal BLOCK_HEADER %s.entities[%u] %s",
                              _objname, j, o->name);
                   changes++;
-                  if (is_uni)
-                    free (_objname);
                   continue;
                 }
               // only log changes
@@ -6905,8 +6900,7 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                     }
                 }
             }
-          if (is_uni)
-            free (_objname);
+          bit_free_T_utf8 (_objname, _obj->name);
         }
     }
   // DXF roundtrip may leave VERTEX/SEQEND children of block polylines
@@ -7453,7 +7447,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
           if (!hdr->handle.value)
             hdr->handle.value = dwg_next_handle (dwg);
           hdr_handle = hdr->handle.value;
-          LOG_TRACE ("owned by BLOCK %s (" FORMAT_HV ")\n", _hdr->name,
+          LOG_TRACE ("owned by BLOCK %s (" FORMAT_HV ")\n", T_STR (_hdr->name),
                      hdr_handle);
         }
       if (entity_section != BLOCKS_SECTION_INDEX)
@@ -7647,11 +7641,12 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
                                    == o->tio.object->tio.BLOCK_HEADER
                                           ->block_offset_r11)
                           {
-                            LOG_TRACE ("found BLOCK_HEADER \"%s\" at "
-                                       "block_offset_r11 "
-                                       "0x%x\n",
-                                       o->tio.object->tio.BLOCK_HEADER->name,
-                                       cur_offset);
+                            LOG_TRACE (
+                                "found BLOCK_HEADER \"%s\" at "
+                                "block_offset_r11 "
+                                "0x%x\n",
+                                T_STR (o->tio.object->tio.BLOCK_HEADER->name),
+                                cur_offset);
                             hdr = o;
                             hdr_handle = hdr->handle.value;
                             hdr_index = o->index;
@@ -7675,7 +7670,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
                                 ARGS_HREF11 (_hdr->block_entity));
                             if (!obj->tio.entity->tio.BLOCK->name)
                               obj->tio.entity->tio.BLOCK->name
-                                  = strdup (_hdr->name);
+                                  = bit_dup_T (_hdr->name);
                             // LOG_TRACE ("next entities owned by BLOCK \"%s\"
                             // (%lx)\n",
                             //            _hdr->name, hdr_handle);
@@ -7687,7 +7682,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
                       {
                         const char *name
                             = obj->fixedtype == DWG_TYPE_BLOCK
-                                  ? obj->tio.entity->tio.BLOCK->name
+                                  ? T_STR (obj->tio.entity->tio.BLOCK->name)
                                   : "(null)";
                         LOG_WARN (
                             "found no BLOCK_HEADER %s block_offset_r11 0x%x\n",
@@ -8028,7 +8023,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
               ref = dwg_add_handleref (dwg, 3, obj->handle.value, ehdr);
               // if (dwg->dirty_refs)
               // find ehdr_data again from ehdr_handle
-              LOG_TRACE ("BLOCK_HEADER \"%s\".", ehdr_data->name);
+              LOG_TRACE ("BLOCK_HEADER \"%s\".", T_STR (ehdr_data->name));
               if (obj->fixedtype != DWG_TYPE_BLOCK)
                 PUSH_HV (ehdr_data, num_owned, entities, ref);
               obj->tio.entity->ownerhandle

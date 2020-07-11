@@ -156,25 +156,15 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
 /* A condition on a string is kept as flag, for its dependent fields */
 #ifdef IS_DECODER
 static bool
-aec_streq (const Bit_Chain *dat, const char *str, const char *text)
+aec_streq (const BITCODE_T str, const char *text)
 {
   if (!str)
     return !*text;
-  if (IS_FROM_TU (dat))
-    {
-      BITCODE_TU wstr = (BITCODE_TU)str;
-      while (*wstr && *wstr == (BITCODE_RS)(unsigned char)*text)
-        {
-          wstr++;
-          text++;
-        }
-      return !*wstr && !*text;
-    }
-  return strEQ (str, text);
+  return bit_eq_T (str, text);
 }
-#  define AEC_STR_FLAG(flag, str) _obj->flag = !aec_streq (dat, _obj->str, "")
+#  define AEC_STR_FLAG(flag, str) _obj->flag = !bit_empty_T (_obj->str)
 #  define AEC_STREQ_FLAG(flag, str, text)                                     \
-    _obj->flag = aec_streq (dat, _obj->str, text)
+    _obj->flag = aec_streq (_obj->str, text)
 #  define AEC_NULL_FLAG(flag, hdl) _obj->flag = AEC_ISNULL (_obj->hdl)
 #else
 #  define AEC_NULL_FLAG(flag, hdl)
@@ -436,9 +426,7 @@ aec_streq (const Bit_Chain *dat, const char *str, const char *text)
           _obj->type = aec_type_of_classid (_obj->classid);                   \
         else if (_obj->classname)                                             \
           {                                                                   \
-            char *_name = _obj->classname;                                    \
-            if (IS_FROM_TU (dat))                                             \
-              _name = bit_convert_TU ((BITCODE_TU)_obj->classname);           \
+            char *_name = bit_T_to_utf8 (_obj->classname);                    \
             for (vcount = 0; _name && vcount < ARRAY_SIZE (aec_classnames);   \
                  vcount++)                                                    \
               {                                                               \
@@ -450,8 +438,7 @@ aec_streq (const Bit_Chain *dat, const char *str, const char *text)
               }                                                               \
             if (_name && _obj->type == DWG_AEC_TYPE_NONE)                     \
               _obj->type = AEC_EXT_TYPE_OF_NAME (_name);                      \
-            if (IS_FROM_TU (dat))                                             \
-              free (_name);                                                   \
+            bit_free_T_utf8 (_name, _obj->classname);                         \
           }                                                                   \
       }                                                                       \
     else                                                                      \

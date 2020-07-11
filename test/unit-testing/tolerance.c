@@ -7,7 +7,7 @@ api_process (dwg_object *obj)
   int error;
   double height, dimgap;
   dwg_point_3d ins_pt, x_direction, extrusion;
-  char *text_value;
+  BITCODE_T text_value;
   int isnew;
   BITCODE_BS unknown_short;
   BITCODE_H dimstyle;

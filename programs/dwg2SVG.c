@@ -251,28 +251,48 @@ text_fontfamily (Dwg_Data *dwg, BITCODE_H style_ref)
 {
   Dwg_Object *o = style_ref ? dwg_ref_object_silent (dwg, style_ref) : NULL;
   Dwg_Object_STYLE *style = o ? o->tio.object->tio.STYLE : NULL;
-  if (style && o->fixedtype == DWG_TYPE_STYLE && style->font_file
-      && *style->font_file
+  const char *family = "Courier";
+  char *font_file = style && o->fixedtype == DWG_TYPE_STYLE
+                        ? bit_T_to_utf8 (style->font_file)
+                        : NULL;
+  if (font_file
 #ifdef HAVE_STRCASESTR
-      && strcasestr (style->font_file, ".ttf")
+      && strcasestr (font_file, ".ttf")
 #else
-      && (strstr (style->font_file, ".ttf")
-          || strstr (style->font_file, ".TTF"))
+      && (strstr (font_file, ".ttf") || strstr (font_file, ".TTF"))
 #endif
   )
     {
 #ifdef HAVE_STRCASESTR
-      if (strcasestr (style->font_file, "Arial"))
+      if (strcasestr (font_file, "Arial"))
 #else
-      if ((strstr (style->font_file, "arial"))
-          || strstr (style->font_file, "Arial"))
+      if ((strstr (font_file, "arial")) || strstr (font_file, "Arial"))
 #endif
-        {
-          return "Arial";
-        }
-      return "Verdana";
+        family = "Arial";
+      else
+        family = "Verdana";
     }
-  return "Courier";
+  bit_free_T_utf8 (font_file, style->font_file);
+  return family;
+}
+
+// The HTML escaped text of a string in any encoding, as new string.
+static char *
+htmlescape_T (const BITCODE_T text)
+{
+  if (!text)
+    return NULL;
+  if (T_IS_TU (text))
+    return htmlwescape (T_TU (text));
+  if (text->codepage == CP_UTF8)
+    {
+      // htmlescape handles only single and double-byte codepages
+      BITCODE_TU wstr = bit_T_to_TU (text);
+      char *escaped = htmlwescape (wstr);
+      free (wstr);
+      return escaped;
+    }
+  return htmlescape (text->str, (Dwg_Codepage)text->codepage);
 }
 
 static void
@@ -289,10 +309,7 @@ output_TEXT (Dwg_Object *obj)
     return;
   if (isnan_2BD (text->ins_pt) || isnan_3BD (text->extrusion))
     return;
-  if (dwg->header.version >= R_2007)
-    escaped = htmlwescape ((BITCODE_TU)text->text_value);
-  else
-    escaped = htmlescape (text->text_value, dwg->header.codepage);
+  escaped = htmlescape_T (text->text_value);
 
   transform_OCS_elevation (&pt, text->ins_pt, text->elevation,
                            text->extrusion);
@@ -310,7 +327,7 @@ output_MTEXT (Dwg_Object *obj)
 {
   Dwg_Data *dwg = obj->parent;
   Dwg_Entity_MTEXT *mtext = obj->tio.entity->tio.MTEXT;
-  char *plaintext, *wrapped, *line;
+  char *plaintext, *wrapped, *line, *utf8;
   char buf[8];
   const char *fontfamily, *anchor;
   BITCODE_2DPOINT pt;
@@ -321,16 +338,11 @@ output_MTEXT (Dwg_Object *obj)
     return;
   if (isnan_3BD (mtext->ins_pt) || isnan_3BD (mtext->extrusion))
     return;
-  if (dwg->header.version >= R_2007)
-    {
-      char *utf8 = bit_convert_TU ((BITCODE_TU)mtext->text);
-      if (!utf8)
-        return;
-      plaintext = mtext_plaintext (utf8);
-      free (utf8);
-    }
-  else
-    plaintext = mtext_plaintext ((const char *)mtext->text);
+  utf8 = bit_T_to_utf8 (mtext->text);
+  if (!utf8)
+    return;
+  plaintext = mtext_plaintext (utf8);
+  bit_free_T_utf8 (utf8, mtext->text);
   if (!plaintext)
     return;
 
@@ -1392,12 +1404,7 @@ output_BLOCK_HEADER (Dwg_Object_Ref *ref)
   hdr = obj->tio.object->tio.BLOCK_HEADER;
   if (hdr->name)
     {
-      char *escaped;
-      Dwg_Data *dwg = obj->parent;
-      if (dwg->header.version >= R_2007)
-        escaped = htmlwescape ((BITCODE_TU)hdr->name);
-      else
-        escaped = htmlescape (hdr->name, dwg->header.codepage);
+      char *escaped = htmlescape_T (hdr->name);
       // fatal: The string "--" is not permitted within comments.
       if (escaped && strstr (escaped, "--"))
         {

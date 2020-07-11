@@ -2284,7 +2284,6 @@ dwg_style_font_file (const Dwg_Object_STYLE *restrict style,
 {
   const Dwg_Object_Object *restrict parent;
   const Dwg_Data *restrict dwg;
-  Bit_Chain dat = { 0 };
   char *typeface = NULL;
   int in_acad = 0;
 
@@ -2292,9 +2291,6 @@ dwg_style_font_file (const Dwg_Object_STYLE *restrict style,
     *ttf_flags = 0;
   if (!style || !(parent = style->parent) || !(dwg = parent->dwg))
     return NULL;
-  dat.version = dwg->header.version;
-  dat.from_version = dwg->header.from_version;
-  dat.opts = dwg->opts;
   for (BITCODE_BL i = 0; i < parent->num_eed; i++)
     {
       const Dwg_Eed *eed = &parent->eed[i];
@@ -2303,10 +2299,9 @@ dwg_style_font_file (const Dwg_Object_STYLE *restrict style,
         {
           const Dwg_Object *appid
               = dwg_resolve_handle (dwg, eed->handle.value);
-          in_acad
-              = appid && appid->fixedtype == DWG_TYPE_APPID
-                && appid->tio.object && appid->tio.object->tio.APPID
-                && bit_eq_T (&dat, appid->tio.object->tio.APPID->name, "ACAD");
+          in_acad = appid && appid->fixedtype == DWG_TYPE_APPID
+                    && appid->tio.object && appid->tio.object->tio.APPID
+                    && bit_eq_T (appid->tio.object->tio.APPID->name, "ACAD");
           if (!in_acad && typeface)
             break;
         }
@@ -2315,7 +2310,7 @@ dwg_style_font_file (const Dwg_Object_STYLE *restrict style,
       if (data->code == 0 && !typeface)
         {
           if (data->u.eed_0.is_tu)
-            typeface = bit_convert_TU ((BITCODE_TU)data->u.eed_0_r2007.string);
+            typeface = bit_TU_to_utf8 ((BITCODE_TU)data->u.eed_0_r2007.string);
           else
             {
               // bit_TV_to_utf8 may return the same string, not a copy
@@ -2329,19 +2324,11 @@ dwg_style_font_file (const Dwg_Object_STYLE *restrict style,
         *ttf_flags = data->u.eed_71.rl;
     }
 
-  if (style->font_file && *style->font_file)
+  if (!bit_empty_T (style->font_file))
     {
-      char *font_file;
-      if (IS_FROM_TU_DWG (dwg))
-        font_file = bit_convert_TU ((BITCODE_TU)style->font_file);
-      else if (dwg->opts & DWG_OPTS_IN) // DXF, JSON: already utf-8
-        font_file = strdup (style->font_file);
-      else
-        {
-          font_file = bit_TV_to_utf8 (style->font_file, dwg->header.codepage);
-          if (font_file == style->font_file) // not a copy
-            font_file = strdup (style->font_file);
-        }
+      char *font_file = bit_T_to_utf8 (style->font_file);
+      if (font_file == style->font_file->str) // not a copy
+        font_file = strdup (font_file);
       if (font_file && *font_file)
         {
           free (typeface);
@@ -2819,7 +2806,8 @@ dxf_block_is_layout (Dwg_Data *dwg, Dwg_Object *blk)
     // *Paper_Space; r13/r14 files may have no LAYOUT object. The
     // leading '*' holds in TV and in UTF-16LE (first code unit in the
     // low byte) and in every supported codepage.
-    if (name && name[0] == '*')
+    if (name && name->len
+        && (T_IS_TU (name) ? T_TU (name)[0] == '*' : name->str[0] == '*'))
       return 1;
     // A named layout references its block record
     for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
@@ -3105,27 +3093,17 @@ dwg_find_dictionary (Dwg_Data *restrict dwg, const char *restrict name)
   nod = obj->tio.object->tio.DICTIONARY;
   for (BITCODE_BL j = 0; j < nod->numitems; j++)
     {
-      ATTRIBUTE_ALIGNED (2) BITCODE_T u8;
       if (!nod->texts || !nod->itemhandles)
         continue;
-      u8 = nod->texts[j];
-      if (!u8)
-        continue;
-      if (IS_FROM_TU_DWG (dwg))
-        u8 = bit_convert_TU ((BITCODE_TU)u8);
-      if (u8 && strEQ (u8, name))
+      if (bit_eq_T (nod->texts[j], name))
         {
           Dwg_Object_Ref *ref = nod->itemhandles[j];
           if (!ref)
             continue;
           // relative? (8.0.0, 6.0.0, ...)
           dwg_resolve_handleref (ref, obj);
-          if (IS_FROM_TU_DWG (dwg))
-            free (u8);
           return dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
         }
-      if (IS_FROM_TU_DWG (dwg))
-        free (u8);
     }
   LOG_TRACE ("dwg_find_dictionary: DICTIONARY with %s not found\n", name);
   return NULL;
@@ -3164,16 +3142,8 @@ dwg_find_dicthandle (Dwg_Data *restrict dwg, BITCODE_H dict,
 
       if (!hdlv || !texts || !texts[i])
         continue;
-      if (IS_FROM_TU_DWG (dwg))
-        {
-          if (bit_eq_TU (name, (BITCODE_TU)texts[i]))
-            return hdlv[i];
-        }
-      else
-        {
-          if (strEQ (name, texts[i]))
-            return hdlv[i];
-        }
+      if (bit_eq_T (texts[i], name))
+        return hdlv[i];
     }
   return NULL;
 }
@@ -3807,10 +3777,10 @@ dwg_handle_name (Dwg_Data *restrict dwg, const char *restrict table,
   return NULL;
 }
 
-/* Returns the string value of the member of the AcDbVariableDictionary.
-   NULL if not found.
-   The name is ascii. E.g. LIGHTINGUNITS => "0" */
-EXPORT char *
+/* Returns the string value of the member of the AcDbVariableDictionary, in
+   any encoding. NULL if not found. The result is owned by the dwg, don't
+   free it. The name is ascii. E.g. LIGHTINGUNITS => "0" */
+EXPORT BITCODE_T
 dwg_variable_dict (Dwg_Data *restrict dwg, const char *restrict name)
 {
   BITCODE_H var_dict = NULL;
@@ -3831,20 +3801,33 @@ dwg_variable_dict (Dwg_Data *restrict dwg, const char *restrict name)
   return _obj->strvalue;
 }
 
+/* Compares the string of a xdata resbuf with a UTF-8 string */
 static bool
-xdata_string_match (Dwg_Data *restrict dwg, Dwg_Resbuf *restrict xdata,
-                    int type, char *restrict str)
+xdata_string_match (const Dwg_Resbuf *restrict xdata, int type,
+                    const char *restrict str)
 {
-  if (xdata->type != type)
+  if (xdata->type != type || !str)
     return 0;
-  if (!IS_FROM_TU_DWG (dwg))
+  if (xdata->value.str.is_tu)
     {
-      return strEQ (xdata->value.str.u.data, str);
+      return xdata->value.str.u.wdata
+             && bit_eq_TU (str, xdata->value.str.u.wdata);
     }
   else
     {
-      return memcmp (xdata->value.str.u.wdata, str, xdata->value.str.size * 2)
-             == 0;
+      char *data = xdata->value.str.u.data;
+      char *u8;
+      bool result;
+      if (!data)
+        return 0;
+      // plain ASCII needs no conversion
+      u8 = bit_TF_contains_high (data, strlen (data))
+               ? bit_TV_to_utf8 (data, xdata->value.str.codepage)
+               : data;
+      result = u8 && strEQ (u8, str);
+      if (u8 != data)
+        free (u8);
+      return result;
     }
 }
 
@@ -3852,24 +3835,23 @@ static bool
 is_extnames_xrecord (Dwg_Data *restrict dwg, Dwg_Object *restrict xrec,
                      Dwg_Object *restrict xdic)
 {
-  const int16_t w[8] = { 'E', 'X', 'T', 'N', 'A', 'M', 'E', 'S' };
-  const char *extnames
-      = dwg->header.from_version < R_2007 ? "EXTNAMES" : (const char *)w;
-
   return (xrec && xdic && dwg && xrec->fixedtype == DWG_TYPE_XRECORD
           && xrec->tio.object->ownerhandle
           && xrec->tio.object->ownerhandle->absolute_ref == xdic->handle.value
           && xrec->tio.object->tio.XRECORD->num_xdata >= 2
           && xrec->tio.object->tio.XRECORD->xdata
-          && xdata_string_match (dwg, xrec->tio.object->tio.XRECORD->xdata,
-                                 102, (char *)extnames));
+          && xdata_string_match (xrec->tio.object->tio.XRECORD->xdata, 102,
+                                 "EXTNAMES"));
 }
 
-// Return a table EXTNAME or NULL. extnames only exist for r13-r14 dwgs
+// Return a table EXTNAME or NULL. extnames only exist for r13-r14 dwgs.
+// As UTF-8: the xdata string itself, or a malloc'ed copy if it had to be
+// converted.
 EXPORT char *
 dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
 {
-  char *name;
+  BITCODE_T name;
+  char *u8name;
   Dwg_Object *xdic;
   Dwg_Object_DICTIONARY *_xdic;
   Dwg_Object_Ref *xdicref;
@@ -3897,7 +3879,7 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
     return NULL;
   for (i = 0; i < _xdic->numitems; i++)
     {
-      if (strEQc (_xdic->texts[i], "ACAD_XREC_ROUNDTRIP"))
+      if (bit_eq_T (_xdic->texts[i], "ACAD_XREC_ROUNDTRIP"))
         break;
     }
   if (i == _xdic->numitems) // not found
@@ -3912,8 +3894,9 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
   if (xdata->type == 1) // pairs of 1: old name, 2: new name
     {
       // step to the matching name
+      u8name = bit_T_to_utf8 (name);
     cmp:
-      if (!xdata_string_match (dwg, xdata, 1, name))
+      if (!xdata_string_match (xdata, 1, u8name))
         {
           xdata = xdata->nextrb;
           while (xdata && xdata->type != 1 && xdata->type != 102)
@@ -3921,15 +3904,20 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
           if (xdata)
             goto cmp;
         }
+      bit_free_T_utf8 (u8name, name);
       if (!xdata)
         return NULL;
       xdata = xdata->nextrb;
       if (xdata->type == 2) // new name
         {
-          if (!IS_FROM_TU_DWG (dwg))
-            return xdata->value.str.u.data;
+          char *data = xdata->value.str.u.data;
+          if (xdata->value.str.is_tu)
+            return bit_TU_to_utf8 (xdata->value.str.u.wdata);
+          // plain ASCII needs no conversion: the xdata string itself
+          else if (data && bit_TF_contains_high (data, strlen (data)))
+            return bit_TV_to_utf8 (data, xdata->value.str.codepage);
           else
-            return (char *)xdata->value.str.u.wdata;
+            return data;
         }
     }
 
@@ -4973,7 +4961,7 @@ gfx_PUS (Gfx_Reader *restrict r, char **restrict out)
   r->pos += (2 * n + 2 + 3) & ~(size_t)3;
   if (r->pos > r->end)
     r->pos = r->end;
-  *out = bit_convert_TU (wstr);
+  *out = bit_TU_to_utf8 (wstr);
   free (wstr);
   return *out != NULL;
 }
