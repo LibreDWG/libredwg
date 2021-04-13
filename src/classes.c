@@ -21,7 +21,6 @@
 #include <ctype.h>
 #include <assert.h>
 #include "common.h"
-#include "dwg.h"
 #include "classes.h"
 #include "dynapi.h"
 #include "dec_macros.h"
@@ -1977,6 +1976,7 @@ dwg_type_name (const Dwg_Object_Type type)
     return "INVALID";
 #else
   const struct _obj_type_name *s = (struct _obj_type_name *)_dwg_type_name;
+  // linear, TODO better binary search. Or a switch jumptable, as in free.
   // just 12 unhandled are missing in objects.inc
   for (; s->type != DWG_TYPE_UNKNOWN_OBJ; s++)
     {
@@ -4196,7 +4196,7 @@ dwg_encode_get_class (Dwg_Data *dwg, Dwg_Object *obj)
                   // indxf
                   if (dwg->opts & DWG_OPTS_IN)
                     {
-                      free (obj->dxfname);
+                      FREE (obj->dxfname);
                       obj->dxfname = strdup ((char *)alias);
                     }
                   else
@@ -4241,7 +4241,7 @@ dwg_encode_get_class (Dwg_Data *dwg, Dwg_Object *obj)
         return NULL;
       if (dwg->opts & DWG_OPTS_IN)
         {
-          free (obj->dxfname);
+          FREE (obj->dxfname);
           obj->dxfname = strdup (klass->dxfname);
         }
       else

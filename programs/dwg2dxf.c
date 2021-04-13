@@ -129,6 +129,7 @@ main (int argc, char *argv[])
           { NULL, 0, NULL, 0 } };
 #endif
 
+  GC_INIT ();
   if (argc < 2)
     return usage ();
 
@@ -251,7 +252,7 @@ main (int argc, char *argv[])
       if (strEQ (filename_in, filename_out))
         {
           if (need_free)
-            free (filename_out);
+            FREE (filename_out);
           return usage ();
         }
 
@@ -323,7 +324,7 @@ main (int argc, char *argv[])
         {
           dwg_free (&dwg);
           if (need_free)
-            free (filename_out);
+            FREE (filename_out);
         }
       filename_out = NULL;
     }

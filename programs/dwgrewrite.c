@@ -99,6 +99,7 @@ main (int argc, char *argv[])
   Bit_Chain out_dat = { 0 };
   FILE *fp;
 
+  GC_INIT ();
   __AFL_INIT ();
   printf ("Fuzzing decode + encode + decode from shared memory\n");
 
@@ -135,7 +136,7 @@ main (int argc, char *argv[])
               exit (0);
             dwg_free (&dwg);
             dwg_decode (&out_dat, &dwg);
-            free (out_dat.chain);
+            FREE (out_dat.chain);
           }
         else
           exit (0);
@@ -290,7 +291,7 @@ main (int argc, char *argv[])
       if (!filename_out || !strcmp (filename_in, filename_out))
         {
           if (free_fnout)
-            free (filename_out);
+            FREE (filename_out);
           return usage ();
         }
 
@@ -308,7 +309,7 @@ main (int argc, char *argv[])
           if (error >= DWG_ERR_CRITICAL)
             {
               if (free_fnout)
-                free (filename_out);
+                FREE (filename_out);
               dwg_free (&dwg);
               return 1;
             }
@@ -349,7 +350,7 @@ main (int argc, char *argv[])
 #endif
             {
               if (free_fnout)
-                free (filename_out);
+                FREE (filename_out);
               dwg_free (&dwg);
               return 1;
             }
@@ -375,7 +376,7 @@ main (int argc, char *argv[])
 #endif
 
   if (free_fnout)
-    free (filename_out);
+    FREE (filename_out);
   // the error codes do not fit into an exit status: 0x1000 would be 0
   return error >= DWG_ERR_CRITICAL ? 1 : 0;
 }
