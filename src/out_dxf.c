@@ -104,7 +104,7 @@ static void dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
         char *u8 = bit_TV_to_utf8 ((char *)value, dat->codepage);             \
         dxf_fixup_string (dat, u8 ? u8 : (char *)value, 1, dxf);              \
         if (u8 && u8 != (char *)value)                                        \
-          free (u8);                                                          \
+          FREE (u8);                                                          \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -123,7 +123,7 @@ static void dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
         char *u8 = bit_TV_to_utf8 ((char *)value, dat->codepage);             \
         dxf_fixup_string (dat, u8 ? u8 : (char *)value, 1, dxf);              \
         if (u8 && u8 != (char *)value)                                        \
-          free (u8);                                                          \
+          FREE (u8);                                                          \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -190,8 +190,8 @@ static void dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
             _tu[_ti] = (BITCODE_RS)(_tb[2 * _ti] | (_tb[2 * _ti + 1] << 8));  \
           _u8 = bit_convert_TU ((BITCODE_TU)_tu);                             \
           dxf_fixup_string (dat, _u8, 1, 1);                                  \
-          free (_u8);                                                         \
-          free (_tu);                                                         \
+          FREE (_u8);                                                         \
+          FREE (_tu);                                                         \
         }                                                                     \
     }
 
@@ -514,7 +514,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
           fprintf (dat->fh, "%3i\r\n*UNNAMED\r\n", dxf);                      \
         else                                                                  \
           fprintf (dat->fh, "%3i\r\n\r\n", dxf);                              \
-        free (name);                                                          \
+        FREE (name);                                                          \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -535,7 +535,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
         if (name)                                                             \
           {                                                                   \
             fprintf (dat->fh, "%3i\r\n%s\r\n", dxf, name);                    \
-            free (name);                                                      \
+            FREE (name);                                                      \
           }                                                                   \
         else                                                                  \
           fprintf (dat->fh, "%3i\r\n\r\n", dxf);                              \
@@ -573,7 +573,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
             HEADER_9 (nam);                                                   \
             fprintf (dat->fh, "%3i\r\n%s\r\n", dxf, _n0);                     \
           }                                                                   \
-        free (_n0);                                                           \
+        FREE (_n0);                                                           \
       }                                                                       \
   }
 
@@ -1247,7 +1247,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
             LOG_TRACE ("handle: " FORMAT_H ", name: %s\n",                    \
                        ARGS_H (obj->handle), _name);                          \
             if (IS_FROM_TU (dat))                                             \
-              free (_name);                                                   \
+              FREE (_name);                                                   \
           }                                                                   \
         else                                                                  \
           {                                                                   \
@@ -1336,14 +1336,14 @@ dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color, const int dxf,
                 }
               else
                 name[0] = '\0';
-              free (u8);
+              FREE (u8);
               u8 = bit_convert_TU ((BITCODE_TU)color->name);
               if (u8)
                 {
                   if (*name)
                     strcat (name, "$");
                   strncat (name, u8, 127);
-                  free (u8);
+                  FREE (u8);
                 }
             }
           else
@@ -1632,7 +1632,7 @@ dxf_fixup_string (Bit_Chain *restrict dat, char *restrict str, const int opts,
           // beforehand.
           wstr = bit_utf8_to_TU (str, 0);
           ubuf = dxf_embed_TU (wstr);
-          free (wstr);
+          FREE (wstr);
           if (!ubuf)
             {
               LOG_ERROR ("Out of memory");
@@ -1644,15 +1644,15 @@ dxf_fixup_string (Bit_Chain *restrict dat, char *restrict str, const int opts,
           if (!cstr)
             {
               LOG_ERROR ("Out of memory");
-              free (ubuf);
+              FREE (ubuf);
               return;
             }
           qlen = strlen (cquote (cstr, (2 * emblen) + 1, ubuf));
-          free (ubuf);
+          FREE (ubuf);
           if (qlen > 250)
             LOG_TRACE ("Split overlong string");
           dxf_write_chunked (dat, cstr, qlen, dxf);
-          free (cstr);
+          FREE (cstr);
         }
       else // TFF, or an opts=1 string clean enough to need no quoting
         dxf_write_chunked (dat, str, strlen (str), dxf);
@@ -1687,15 +1687,15 @@ dxf_fixup_TU (Bit_Chain *restrict dat, const BITCODE_TU restrict wstr,
           if (e)
             {
               dxf_fixup_string (dat, e, 1, dxf);
-              free (e);
-              free (u8);
+              FREE (e);
+              FREE (u8);
               return;
             }
         }
     }
   dxf_fixup_string (dat, u8, 1, dxf);
   if (u8 && u8 != (char *)wstr)
-    free (u8);
+    FREE (u8);
 }
 
 static int
@@ -1776,12 +1776,12 @@ dxf_write_eed (Bit_Chain *restrict dat, const Dwg_Object_Object *restrict obj)
                   {
                     VALUE_TV (lname, dxf);
                     if (isnew)
-                      free (lname);
+                      FREE (lname);
                   }
                 else
                   {
                     if (isnew)
-                      free (lname);
+                      FREE (lname);
                     GROUP (dxf);
                     fprintf (dat->fh, "\r\n");
                   }
@@ -1843,7 +1843,7 @@ dxf_is_xrefdep_name (Bit_Chain *restrict dat, const char *name)
       else
         result = false;
       if (u8)
-        free (u8);
+        FREE (u8);
       return result;
     }
   else
@@ -1876,7 +1876,7 @@ dxf_has_xrefdep_vertbar (Bit_Chain *restrict dat, const char *name)
       else
         result = false;
       if (u8)
-        free (u8);
+        FREE (u8);
       return result;
     }
   else
@@ -1953,7 +1953,7 @@ dxf_book_color (Bit_Chain *restrict dat, const Dwg_Data *restrict dwg,
           strncat (name, u8, size - strlen (name) - 1);
         }
       if (u8 != (char *)parts[i])
-        free (u8);
+        FREE (u8);
     }
   return true;
 }
@@ -2092,7 +2092,7 @@ dxf_cvt_tablerecord (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
             fprintf (dat->fh, "%3i\r\n%s\r\n", dxf, value);
         }
       if (IS_FROM_TU (dat))
-        free (value);
+        FREE (value);
     }
   else
     {
@@ -2124,7 +2124,7 @@ dxf_cvt_blockname (Bit_Chain *restrict dat, char *restrict name, const int dxf)
     {
       fprintf (dat->fh, "%3i\r\n*U%i\r\n", dxf, gensym++);
       if (IS_FROM_TU (dat))
-        free (name);
+        FREE (name);
       return;
     }
   if (dat->version < R_13b1) // pre-r13 DXF
@@ -2157,7 +2157,7 @@ dxf_cvt_blockname (Bit_Chain *restrict dat, char *restrict name, const int dxf)
     }
   if (IS_FROM_TU (dat))
     {
-      free (name);
+      FREE (name);
       name = NULL;
     }
 }
@@ -3007,7 +3007,7 @@ dxf_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               ptr = dwg_encrypt_SAT1 (
                   len, (BITCODE_RC *)_obj->encr_sat_data[i], &idx);
 
-              free (_obj->encr_sat_data[i]);
+              FREE (_obj->encr_sat_data[i]);
               _obj->encr_sat_data[i] = ptr;
             }
           _obj->version = 1; // conversion complete
@@ -3152,7 +3152,7 @@ dxf_proxy_string_stream (const Bit_Chain *restrict dat,
   strcpy (name, "cn:");
   strcat (name, klass->cppname);
   wname = bit_utf8_to_TU (name, 0);
-  free (name);
+  FREE (name);
   if (!wname)
     return NULL;
   len = bit_wcs2len (wname);
@@ -3160,14 +3160,14 @@ dxf_proxy_string_stream (const Bit_Chain *restrict dat,
   sbits = (len < 256 ? 10 : 18) + len * 16;
   if (len > 0xffff || sbits > 0xffff)
     {
-      free (wname);
+      FREE (wname);
       return NULL;
     }
   *poutbits = numbits + sbits + 16 + 1;
   out = (unsigned char *)calloc ((*poutbits + 7) / 8, 1);
   if (!out)
     {
-      free (wname);
+      FREE (wname);
       return NULL;
     }
   memcpy (out, data, (numbits + 7) / 8);
@@ -3190,7 +3190,7 @@ dxf_proxy_string_stream (const Bit_Chain *restrict dat,
   dxf_put_bits (out, &pos, (unsigned)(sbits & 0xff), 8);
   dxf_put_bits (out, &pos, (unsigned)(sbits >> 8), 8);
   dxf_put_bits (out, &pos, 1, 1);
-  free (wname);
+  FREE (wname);
   return out;
 }
 
@@ -3274,13 +3274,13 @@ dxf_write_unknown_entity (Bit_Chain *restrict dat,
                                              &outbits);
               if (out)
                 {
-                  free (data);
+                  FREE (data);
                   data = out;
                   outbytes = (outbits + 7) / 8;
                 }
               fprintf (dat->fh, "%3i\r\n%9lu\r\n", 93, (unsigned long)outbits);
               VALUE_BINARY (data, outbytes, 310);
-              free (data);
+              FREE (data);
             }
           // the object handle stream after the class data, as the proxy
           // object ids: 330 soft pointer, 340 hard pointer, 350 soft owner,
@@ -3348,7 +3348,7 @@ dxf_write_unknown_entity (Bit_Chain *restrict dat,
                     fprintf (dat->fh, "%3i\r\n" FMT_H "\r\n", dxfcode,
                              (BITCODE_RLL)absref);
                   }
-                free (all);
+                FREE (all);
               }
           }
         }
@@ -4498,14 +4498,14 @@ dxf_ENDBLK_empty (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr)
   obj->tio.entity->ownerhandle->absolute_ref = hdr->handle.value;
   //_obj = obj->tio.entity->tio.ENDBLK;
   dwg_dxf_ENDBLK (dat, obj);
-  free (obj->tio.entity->tio.ENDBLK);
-  free (obj->tio.entity->ownerhandle);
-  free (obj->tio.entity);
+  FREE (obj->tio.entity->tio.ENDBLK);
+  FREE (obj->tio.entity->ownerhandle);
+  FREE (obj->tio.entity);
   if (dwg->opts & DWG_OPTS_IN)
-    free (obj->dxfname);
+    FREE (obj->dxfname);
   if (dwg->opts & DWG_OPTS_INJSON)
-    free (obj->name);
-  free (obj);
+    FREE (obj->name);
+  FREE (obj);
 }
 
 // a BLOCK_HEADER
@@ -4548,7 +4548,7 @@ dxf_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
             char *s = bit_convert_TU ((BITCODE_TU)_hdr->name);
             LOG_WARN ("BLOCK_HEADER %s first_owned_entity missing, skipping",
                       s);
-            free (s);
+            FREE (s);
           }
         else
           LOG_WARN ("BLOCK_HEADER %s first_owned_entity missing, skipping",
@@ -5017,7 +5017,7 @@ dxf_acds_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       VALUE_BINARY (rec[i].data, rec[i].size, 310);
     }
   ENDSEC ();
-  free (rec);
+  FREE (rec);
   return 0;
 }
 

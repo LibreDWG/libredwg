@@ -161,13 +161,13 @@ main (int argc, char **argv)
         }
       if (fread (buf, 1, len, fp) != len)
         {
-          free (buf);
+          FREE (buf);
           fclose (fp);
           return 1;
         }
       fclose (fp);
       LLVMFuzzerTestOneInput (buf, len);
-      free (buf);
+      FREE (buf);
     }
   return 0;
 }

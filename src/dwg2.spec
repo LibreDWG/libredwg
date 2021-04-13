@@ -746,7 +746,7 @@ DWG_ENTITY (TABLE)
                   DECODER {
                     Dwg_Object_Ref *_old = _obj->cell.text_style;
                     if (_old && !_old->handleref.is_global)
-                      free (_old);
+                      FREE (_old);
                     _obj->cell.text_style = NULL;
                   }
                   SUB_FIELD_HANDLE (cell,text_style, 3, 7);
@@ -802,7 +802,7 @@ DWG_ENTITY (TABLE)
     // glibc aligns every allocation to 16 bytes, so reject unaligned values.
     if (FIELD_VALUE (cells)
         && ((size_t)FIELD_VALUE (cells) % 16) == 0)
-      free (FIELD_VALUE (cells));
+      FREE (FIELD_VALUE (cells));
     FIELD_VALUE (cells) = NULL;
 #else
     END_REPEAT (cells);
@@ -1075,7 +1075,7 @@ DWG_ENTITY_END
   Border_fields (rs, right_border, 5);                                        \
   /* the encoder may allocate it for a r2007+ target from an older source, */ \
   /* so free it regardless of from_version */                                \
-  FREE { FIELD_TU (rs.format_string, 1); }                                    \
+  ON_FREE { FIELD_TU (rs.format_string, 1); }                                    \
   SINCE (R_2007)                                                             \
   {                                                                           \
     FIELD_BL (rs.data_type, 90);                                              \
@@ -1271,7 +1271,7 @@ DWG_OBJECT (XRECORD)
           if (!FIELD_VALUE (objid_handles[vcount]))
             {
               if (!vcount) {
-                free (FIELD_VALUE (objid_handles));
+                FREE (FIELD_VALUE (objid_handles));
                 FIELD_VALUE (objid_handles) = NULL;
               }
               break;
@@ -1366,7 +1366,7 @@ DWG_OBJECT (VBA_PROJECT)
   }
   // before r2000 the data are not part of the object, but an import from DXF
   // or JSON still allocates them
-  FREE {
+  ON_FREE {
     FIELD_BINARY (data, FIELD_VALUE (data_size), 0);
   }
 
@@ -1923,7 +1923,7 @@ DWG_OBJECT (SECTION_SETTINGS)
           DECODER {
             if (bit_empty_T (dat, _obj->types[rcount1].geom[rcount2].hatch_pattern))
               {
-                free (_obj->types[rcount1].geom[rcount2].hatch_pattern);
+                FREE (_obj->types[rcount1].geom[rcount2].hatch_pattern);
                 _obj->types[rcount1].geom[rcount2].hatch_pattern = bit_set_T (dat, "SOLID");
               }
           }
@@ -3442,7 +3442,7 @@ DWG_OBJECT_END
       FIELD_VECTOR (values, BL, num_values, 0);                       \
     }                                                                 \
   }                                                                   \
-  FREE { FIELD_TV (classname, 1); } /* set by the DXF importer */      \
+  ON_FREE { FIELD_TV (classname, 1); } /* set by the DXF importer */      \
   FIELD_B (dependent_on_compound_object, 290)
 
 #define AcDbAssocEdgePersSubentId_fields \
@@ -4360,16 +4360,16 @@ DWG_OBJECT_END
         } \
     }
 #define ACSH_SWEEP_free_acis \
-  FREE { \
+  ON_FREE { \
     if (_obj->shsw_encr_sat_data) \
       { \
         BITCODE_BL _i; \
         for (_i = 0; _i <= _obj->shsw_num_blocks; _i++) \
-          free (_obj->shsw_encr_sat_data[_i]); \
-        free (_obj->shsw_encr_sat_data); \
+          FREE (_obj->shsw_encr_sat_data[_i]); \
+        FREE (_obj->shsw_encr_sat_data); \
       } \
-    free (_obj->shsw_block_size); \
-    free (_obj->shsw_acis_data); \
+    FREE (_obj->shsw_block_size); \
+    FREE (_obj->shsw_acis_data); \
   }
 // the options in the DXF order
 #define ACSH_SWEEP_dxf_fields \

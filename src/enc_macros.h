@@ -240,7 +240,7 @@
           bit_write_RC (str_dat, (BITCODE_RC)_s16[_i16]);                     \
         bit_write_RC (str_dat, 0);                                            \
         LOG_TRACE (#nam ": \"%s\" [T16 %d]\n", _s16 ? _s16 : "", dxf);        \
-        free (_s16);                                                          \
+        FREE (_s16);                                                          \
       }                                                                       \
     else                                                                      \
       {                                                                       \

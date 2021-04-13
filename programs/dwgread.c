@@ -130,6 +130,7 @@ main (int argc, char *argv[])
           { "force-free", 0, NULL, 0 }, { NULL, 0, NULL, 0 } };
 #endif
 
+  GC_INIT ();
   if (argc < 2)
     return usage ();
 
@@ -187,12 +188,12 @@ main (int argc, char *argv[])
           fmt = strdup (optarg);
           if (!strcasecmp (fmt, "DXB"))
             {
-              free ((char *)fmt);
+              FREE ((char *)fmt);
               fmt = strdup ("dxfb");
             }
           if (!strcasecmp (fmt, "MINJSON"))
             {
-              free ((char *)fmt);
+              FREE ((char *)fmt);
               fmt = strdup ("json");
               opts |= DWG_OPTS_MINIMAL;
             }
@@ -356,9 +357,9 @@ done:
   )
     {
       if (fmt)
-        free ((char *)fmt);
+        FREE ((char *)fmt);
       if (outfile)
-        free ((char *)outfile);
+        FREE ((char *)outfile);
       dwg_free (&dwg);
     }
 

@@ -302,7 +302,7 @@ output_TEXT (Dwg_Object *obj)
           text->height /* fontsize */, entity_color (obj->tio.entity, buf),
           escaped ? escaped : "");
   if (escaped)
-    free (escaped);
+    FREE (escaped);
 }
 
 static void
@@ -327,7 +327,7 @@ output_MTEXT (Dwg_Object *obj)
       if (!utf8)
         return;
       plaintext = mtext_plaintext (utf8);
-      free (utf8);
+      FREE (utf8);
     }
   else
     plaintext = mtext_plaintext ((const char *)mtext->text);
@@ -341,7 +341,7 @@ output_MTEXT (Dwg_Object *obj)
   num_lines = 0;
   wrapped = mtext_wrap_text (plaintext, mtext->rect_width, mtext->text_height,
                              &num_lines);
-  free (plaintext);
+  FREE (plaintext);
   if (!wrapped)
     return;
 
@@ -374,14 +374,14 @@ output_MTEXT (Dwg_Object *obj)
       printf ("\t  <tspan x=\"%f\" y=\"%f\">%s</tspan>\n", transform_X (pt.x),
               y, escaped_line ? escaped_line : "");
       if (escaped_line)
-        free (escaped_line);
+        FREE (escaped_line);
       if (!nl)
         break;
       line = nl + 1;
       idx++;
     }
   printf ("\t</text>\n");
-  free (wrapped);
+  FREE (wrapped);
 }
 
 static void
@@ -834,7 +834,7 @@ polyline_2d_spline (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
       }
   num_curves
       = polyline_spline_to_bezier (frame, n, degree, pline->flag & 1, &bez);
-  free (frame);
+  FREE (frame);
   if (!num_curves)
     return 0;
   printf ("\t<!-- polyline_2d-%d -->\n", obj->index);
@@ -844,7 +844,7 @@ polyline_2d_spline (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
     printf (" Z");
   printf ("\"\n\t");
   common_entity (obj->tio.entity);
-  free (bez);
+  FREE (bez);
   return 1;
 }
 
@@ -875,7 +875,7 @@ polyline_2d_spline_fit (const Dwg_Object *obj,
   *straight = 0;
   if (!flags || error)
     {
-      free (flags);
+      FREE (flags);
       return 0;
     }
   done = polyline_2d_spline (obj, pline, pts, flags, *numpts);
@@ -888,7 +888,7 @@ polyline_2d_spline_fit (const Dwg_Object *obj,
           *straight = 1;
         }
     }
-  free (flags);
+  FREE (flags);
   return done;
 }
 
@@ -916,7 +916,7 @@ output_POLYLINE_2D (Dwg_Object *obj)
               && polyline_2d_spline_fit (obj, pline, pts, &numpts, &straight))
           || isnan_2pt (pts[0]))
         {
-          free (pts);
+          FREE (pts);
           return;
         }
       // without bulges, all segments are straight, also the fit vertices
@@ -950,8 +950,8 @@ output_POLYLINE_2D (Dwg_Object *obj)
         }
       printf ("\"\n\t");
       common_entity (obj->tio.entity);
-      free (bulges);
-      free (pts);
+      FREE (bulges);
+      FREE (pts);
     }
 }
 
@@ -1009,7 +1009,7 @@ output_LWPOLYLINE (Dwg_Object *obj)
         }
       printf ("\"\n\t");
       common_entity (obj->tio.entity);
-      free (pts);
+      FREE (pts);
     }
 }
 
@@ -1093,8 +1093,8 @@ spline_bezier (const Dwg_Entity_SPLINE *spline, BITCODE_3DPOINT **pts)
       || !spline_from_fit_points (spline, &fit))
     return num_curves;
   num_curves = spline_to_bezier (&fit, pts);
-  free (fit.ctrl_pts);
-  free (fit.knots);
+  FREE (fit.ctrl_pts);
+  FREE (fit.knots);
   return num_curves;
 }
 
@@ -1111,7 +1111,7 @@ output_SPLINE (Dwg_Object *obj)
   num_curves = spline_bezier (spline, &pts);
   if (num_curves && spline->degree != 2 && spline->degree != 3)
     {
-      free (pts); // SVG has no Bezier curves of other degrees
+      FREE (pts); // SVG has no Bezier curves of other degrees
       num_curves = 0;
     }
   if (!num_curves && !spline_is_valid (spline)
@@ -1126,7 +1126,7 @@ output_SPLINE (Dwg_Object *obj)
   else
     spline_path_fit_points (spline);
   if (num_curves)
-    free (pts);
+    FREE (pts);
   if (spline->closed_b)
     printf (" Z");
   printf ("\"\n\t");
@@ -1219,7 +1219,7 @@ output_GRAPHICS (Dwg_Object *obj)
                       transform_Y (g->pt1.y), g->height, color,
                       escaped ? escaped : "");
               if (escaped)
-                free (escaped);
+                FREE (escaped);
             }
           break;
         default:
@@ -1418,7 +1418,7 @@ output_BLOCK_HEADER (Dwg_Object_Ref *ref)
       else
         printf ("\t<!-- %s -->\n", escaped);
       if (escaped)
-        free (escaped);
+        FREE (escaped);
     }
 
   obj = get_first_owned_entity (ref->obj);
@@ -1514,6 +1514,7 @@ main (int argc, char *argv[])
           { NULL, 0, NULL, 0 } };
 #endif
 
+  GC_INIT ();
   if (argc < 2)
     return usage ();
 

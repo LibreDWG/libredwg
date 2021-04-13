@@ -541,7 +541,7 @@ text_fontname (Dwg_Data *dwg, BITCODE_H style_ref)
       else if (strstr (font, "Times") || strstr (font, "times")
                || strstr (font, "Roman") || strstr (font, "roman"))
         name = "Times-Roman";
-      free (font);
+      FREE (font);
       return name;
     }
   return "Courier";
@@ -560,7 +560,7 @@ static char *
 utf8_to_latin1 (const char *restrict utf8)
 {
   const unsigned char *s = (const unsigned char *)utf8;
-  char *dest = (char *)malloc (strlen (utf8) + 1);
+  char *dest = (char *)MALLOC (strlen (utf8) + 1);
   char *d = dest;
   if (!dest)
     return NULL;
@@ -598,7 +598,7 @@ static char *
 text_codes (char *restrict utf8)
 {
   const char *s = utf8;
-  char *dest = (char *)malloc (strlen (utf8) * 2 + 1);
+  char *dest = (char *)MALLOC (strlen (utf8) * 2 + 1);
   char *d = dest;
   if (!dest)
     return utf8;
@@ -642,7 +642,7 @@ text_codes (char *restrict utf8)
         *d++ = *s++;
     }
   *d = '\0';
-  free (utf8);
+  FREE (utf8);
   return dest;
 }
 
@@ -663,12 +663,12 @@ put_label (const double x, const double y, const double height,
     return;
   // bit_u_expand shrinks the \U+XXXX and MIF \M+nXXXX escapes to UTF-8,
   // in place, so copy the label first.
-  expanded = strdup (utf8);
+  expanded = STRDUP (utf8);
   if (!expanded)
     return;
   bit_u_expand (expanded);
   label = utf8_to_latin1 (expanded);
-  free (expanded);
+  FREE (expanded);
   if (!label)
     return;
   pl_fontname_r (plotter, fontname);
@@ -677,7 +677,7 @@ put_label (const double x, const double y, const double height,
   pl_fmove_r (plotter, x, y);
   pl_alabel_r (plotter, hjust, vjust, label);
   pl_ftextangle_r (plotter, 0.0);
-  free (label);
+  FREE (label);
 }
 
 // The text as new UTF-8 string. r2007+ it is UCS-2.
@@ -690,7 +690,7 @@ text_utf8 (Dwg_Data *dwg, BITCODE_T text)
     {
       char *u8 = bit_TV_to_utf8 ((const char *)text, dwg->header.codepage);
       // may return the same string
-      return u8 == (char *)text ? strdup ((const char *)text) : u8;
+      return u8 == (char *)text ? STRDUP ((const char *)text) : u8;
     }
 }
 
@@ -731,7 +731,7 @@ draw_text_entity (Dwg_Object *obj, const BITCODE_2DPOINT ins_pt,
   put_label (pt.x, pt.y, height /* fontsize */,
              isnan (rotation) ? 0.0 : rotation * 180.0 / M_PI,
              text_fontname (dwg, style), hjust, vjust, utf8);
-  free (utf8);
+  FREE (utf8);
 }
 
 static void
@@ -800,7 +800,7 @@ output_MTEXT (Dwg_Object *obj)
       if (!utf8)
         return;
       plaintext = mtext_plaintext (utf8);
-      free (utf8);
+      FREE (utf8);
     }
   else
     plaintext = mtext_plaintext ((const char *)mtext->text);
@@ -814,7 +814,7 @@ output_MTEXT (Dwg_Object *obj)
   num_lines = 0;
   wrapped = mtext_wrap_text (plaintext, mtext->rect_width, mtext->text_height,
                              &num_lines);
-  free (plaintext);
+  FREE (plaintext);
   if (!wrapped)
     return;
 
@@ -840,7 +840,7 @@ output_MTEXT (Dwg_Object *obj)
       line = nl + 1;
       idx++;
     }
-  free (wrapped);
+  FREE (wrapped);
 }
 
 /* Entities */
@@ -1236,7 +1236,7 @@ draw_wide_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
       v[i].y = pts[i].y;
     }
   k = polyline_width_bands (v, bulges, widths, n, closed, w, &b);
-  free (v);
+  FREE (v);
   if (!k)
     return 0;
   set_pen (ent);
@@ -1249,7 +1249,7 @@ draw_wide_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
     path_band (&b[j], elevation, ext);
   if (!measuring)
     pl_filltype_r (plotter, 0);
-  free (b);
+  FREE (b);
   return 1;
 }
 
@@ -1270,7 +1270,7 @@ polyline_2d_spline (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
 
   if (!degree)
     return 0;
-  frame = (BITCODE_3DPOINT *)malloc (numpts * sizeof (BITCODE_3DPOINT));
+  frame = (BITCODE_3DPOINT *)MALLOC (numpts * sizeof (BITCODE_3DPOINT));
   if (!frame)
     return 0;
   for (j = 0; j < numpts; j++)
@@ -1288,7 +1288,7 @@ polyline_2d_spline (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
       }
   num_curves
       = polyline_spline_to_bezier (frame, n, degree, pline->flag & 1, &bez);
-  free (frame);
+  FREE (frame);
   if (!num_curves)
     return 0;
   set_pen (obj->tio.entity);
@@ -1296,7 +1296,7 @@ polyline_2d_spline (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
   if (pline->flag & 1)
     path_close ();
   path_end ();
-  free (bez);
+  FREE (bez);
   return 1;
 }
 
@@ -1327,7 +1327,7 @@ polyline_2d_spline_fit (const Dwg_Object *obj,
   *straight = 0;
   if (!flags || error)
     {
-      free (flags);
+      FREE (flags);
       return 0;
     }
   done = polyline_2d_spline (obj, pline, pts, flags, *numpts);
@@ -1340,7 +1340,7 @@ polyline_2d_spline_fit (const Dwg_Object *obj,
           *straight = 1;
         }
     }
-  free (flags);
+  FREE (flags);
   return done;
 }
 
@@ -1370,14 +1370,14 @@ polyline_2d_wide (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
   widths = dwg_object_polyline_2d_get_widths (obj, &error);
   if (!widths || error)
     {
-      free (widths);
+      FREE (widths);
       return 0;
     }
   done = any_width (widths, numpts, pline->flag & 1)
          && draw_wide_polyline (obj->tio.entity, pts, numpts, bulges, widths,
                                 pline->flag & 1, 0.0, pline->elevation,
                                 pline->extrusion);
-  free (widths);
+  FREE (widths);
   return done;
 }
 
@@ -1438,7 +1438,7 @@ output_POLYLINE_2D (Dwg_Object *obj)
           && polyline_2d_spline_fit (obj, pline, pts, &numpts, &straight))
       || isnan_2pt (pts[0]))
     {
-      free (pts);
+      FREE (pts);
       return;
     }
   // without bulges, all segments are straight, also the fit vertices
@@ -1446,8 +1446,8 @@ output_POLYLINE_2D (Dwg_Object *obj)
   if (straight || !polyline_2d_wide (obj, pline, pts, numpts, bulges))
     path_polyline (obj->tio.entity, pts, numpts, bulges, pline->flag & 1,
                    pline->elevation, pline->extrusion);
-  free (bulges);
-  free (pts);
+  FREE (bulges);
+  FREE (pts);
 }
 
 static void
@@ -1467,7 +1467,7 @@ output_LWPOLYLINE (Dwg_Object *obj)
   pts = dwg_ent_lwpline_get_points (pline, &error);
   if (error || isnan_2pt (pts[0]) || isnan_3BD (pline->extrusion))
     {
-      free (pts);
+      FREE (pts);
       return;
     }
   bulges = pline->bulges && pline->num_bulges == pline->num_points
@@ -1479,7 +1479,7 @@ output_LWPOLYLINE (Dwg_Object *obj)
                            pline->extrusion))
     path_polyline (obj->tio.entity, pts, numpts, bulges, pline->flag & 512,
                    pline->elevation, pline->extrusion);
-  free (pts);
+  FREE (pts);
 }
 
 // The point of a SPLINE in the plane of the drawing: a SPLINE entity is in
@@ -1560,8 +1560,8 @@ spline_bezier (const Dwg_Entity_SPLINE *spline, BITCODE_3DPOINT **pts)
       || !spline_from_fit_points (spline, &fit))
     return num_curves;
   num_curves = spline_to_bezier (&fit, pts);
-  free (fit.ctrl_pts);
-  free (fit.knots);
+  FREE (fit.ctrl_pts);
+  FREE (fit.knots);
   return num_curves;
 }
 
@@ -1577,7 +1577,7 @@ path_spline (const Dwg_Entity_SPLINE *spline, const Dwg_Entity_HATCH *hatch,
   int num_curves = spline_bezier (spline, &pts), i;
   if (num_curves && spline->degree != 2 && spline->degree != 3)
     {
-      free (pts); // libplot has no Bezier curves of other degrees
+      FREE (pts); // libplot has no Bezier curves of other degrees
       num_curves = 0;
     }
   if (num_curves)
@@ -1585,7 +1585,7 @@ path_spline (const Dwg_Entity_SPLINE *spline, const Dwg_Entity_HATCH *hatch,
       for (i = 0; i <= num_curves * spline->degree; i++)
         spline_point (&pts[i], hatch);
       path_bezier_chain (pts, num_curves, spline->degree, first);
-      free (pts);
+      FREE (pts);
     }
   else if (spline_is_valid (spline))
     spline_path_points (spline, hatch, first);
@@ -1875,7 +1875,7 @@ polyline_vertices (Dwg_Object *obj, Dwg_Object ***verts)
         {
           Dwg_Object **tmp;
           cap = cap ? cap * 2 : 64;
-          tmp = (Dwg_Object **)realloc (list, cap * sizeof (Dwg_Object *));
+          tmp = (Dwg_Object **)REALLOC (list, cap * sizeof (Dwg_Object *));
           if (!tmp)
             break;
           list = tmp;
@@ -1916,7 +1916,7 @@ output_POLYLINE_3D (Dwg_Object *obj)
   if (!first && (pline->flag & 1))
     path_close ();
   path_end ();
-  free (verts);
+  FREE (verts);
 }
 
 static void
@@ -1930,16 +1930,16 @@ output_POLYLINE_MESH (Dwg_Object *obj)
   if (entity_invisible (obj) || m < 1 || n < 1)
     return;
   num = polyline_vertices (obj, &verts);
-  pts = (BITCODE_3BD *)malloc ((size_t)m * n * sizeof (BITCODE_3BD));
+  pts = (BITCODE_3BD *)MALLOC ((size_t)m * n * sizeof (BITCODE_3BD));
   if (!pts)
     {
-      free (verts);
+      FREE (verts);
       return;
     }
   for (j = 0; j < num && k < m * n; j++)
     if (verts[j]->fixedtype == DWG_TYPE_VERTEX_MESH && verts[j]->tio.entity)
       pts[k++] = verts[j]->tio.entity->tio.VERTEX_MESH->point;
-  free (verts);
+  FREE (verts);
   if (k == m * n)
     {
       set_pen (obj->tio.entity);
@@ -1965,7 +1965,7 @@ output_POLYLINE_MESH (Dwg_Object *obj)
               }
           }
     }
-  free (pts);
+  FREE (pts);
 }
 
 // The vertices come first, then the faces with the 1-based vertex indices.
@@ -1982,10 +1982,10 @@ output_POLYLINE_PFACE (Dwg_Object *obj)
     return;
   n = pf->numverts;
   num = polyline_vertices (obj, &verts);
-  pts = (BITCODE_3BD *)calloc (n > 0 ? (size_t)n : 1, sizeof (BITCODE_3BD));
+  pts = (BITCODE_3BD *)CALLOC (n > 0 ? (size_t)n : 1, sizeof (BITCODE_3BD));
   if (!pts)
     {
-      free (verts);
+      FREE (verts);
       return;
     }
   set_pen (obj->tio.entity);
@@ -2016,8 +2016,8 @@ output_POLYLINE_PFACE (Dwg_Object *obj)
             }
         }
     }
-  free (pts);
-  free (verts);
+  FREE (pts);
+  FREE (verts);
 }
 
 /* LEADER, MLINE, TOLERANCE */
@@ -2143,7 +2143,7 @@ output_TOLERANCE (Dwg_Object *obj)
   if (!utf8)
     return;
   plain = mtext_plaintext (utf8);
-  free (utf8);
+  FREE (utf8);
   if (!plain)
     return;
   if (!isnan_3BD (tol->x_direction)
@@ -2163,7 +2163,7 @@ output_TOLERANCE (Dwg_Object *obj)
         break;
       line = nl + 2;
     }
-  free (plain);
+  FREE (plain);
 }
 
 /* IMAGE, WIPEOUT, UNDERLAYs: their frame */
@@ -2205,7 +2205,7 @@ output_IMAGE_frame (Dwg_Object *obj, const BITCODE_3BD pt0,
     return;
   if (clip_boundary_type == 2 && clip_verts && num_clip_verts > 2)
     {
-      poly = (BITCODE_2DPOINT *)malloc (num_clip_verts
+      poly = (BITCODE_2DPOINT *)MALLOC (num_clip_verts
                                         * sizeof (BITCODE_2DPOINT));
       if (poly)
         {
@@ -2218,7 +2218,7 @@ output_IMAGE_frame (Dwg_Object *obj, const BITCODE_3BD pt0,
                           + vvec.y * (clip_verts[j].y + 0.5);
             }
           output_polygon (obj->tio.entity, poly, (int)num_clip_verts);
-          free (poly);
+          FREE (poly);
           return;
         }
     }
@@ -2266,7 +2266,7 @@ output_UNDERLAY (Dwg_Object *obj)
       || isnan_3BD (u->ins_pt) || isnan_3BD (u->scale))
     return;
   n = u->num_clip_verts == 2 ? 4 : u->num_clip_verts;
-  poly = (BITCODE_2DPOINT *)malloc (n * sizeof (BITCODE_2DPOINT));
+  poly = (BITCODE_2DPOINT *)MALLOC (n * sizeof (BITCODE_2DPOINT));
   if (!poly)
     return;
   for (j = 0; j < n; j++)
@@ -2288,7 +2288,7 @@ output_UNDERLAY (Dwg_Object *obj)
       poly[j].y = u->ins_pt.y + x * sn + y * cs;
     }
   output_polygon (obj->tio.entity, poly, (int)n);
-  free (poly);
+  FREE (poly);
 }
 
 /* HATCH: the boundary loops, solid ones filled */
@@ -2344,8 +2344,8 @@ hatch_spline_edge (const Dwg_Entity_HATCH *hatch, const Dwg_HATCH_PathSeg *seg,
   if (!hatch_edge_spline (seg, &s))
     return;
   path_spline (&s, hatch, first);
-  free (s.ctrl_pts);
-  free (s.fit_pts);
+  FREE (s.ctrl_pts);
+  FREE (s.fit_pts);
 }
 
 // The loop of a HATCH path in the plane of the drawing: lines, exact arcs
@@ -2640,7 +2640,7 @@ output_MULTILEADER (Dwg_Object *obj)
     {
       char *utf8 = text_utf8 (dwg, ctx->content.txt.default_text);
       char *plain = utf8 ? mtext_plaintext (utf8) : NULL;
-      free (utf8);
+      FREE (utf8);
       if (plain)
         {
           const double h = ctx->text_height > 0.0 ? ctx->text_height
@@ -2648,7 +2648,7 @@ output_MULTILEADER (Dwg_Object *obj)
           put_label (ctx->content.txt.location.x, ctx->content.txt.location.y,
                      h, 0.0, text_fontname (dwg, ctx->content.txt.style), 'l',
                      'x', plain);
-          free (plain);
+          FREE (plain);
         }
     }
 }
@@ -2712,7 +2712,7 @@ output_TABLE (Dwg_Object *obj)
               const Dwg_TABLE_Cell *cell = &tbl->cells[idx];
               char *utf8 = text_utf8 (dwg, cell->text_value);
               char *plain = utf8 ? mtext_plaintext (utf8) : NULL;
-              free (utf8);
+              FREE (utf8);
               if (plain)
                 {
                   const double margin = isnan (tbl->horiz_cell_margin)
@@ -2727,7 +2727,7 @@ output_TABLE (Dwg_Object *obj)
                              tbl->ins_pt.y + uy * cx + vy * cy, h,
                              atan2 (uy, ux) * 180.0 / M_PI, "Helvetica", 'l',
                              'c', plain);
-                  free (plain);
+                  FREE (plain);
                 }
             }
           x0 += tbl->col_widths[c];

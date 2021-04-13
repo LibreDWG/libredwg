@@ -50,7 +50,7 @@
 #  define FREE_IF(ptr)                                                        \
     if (ptr)                                                                  \
       {                                                                       \
-        free (ptr);                                                           \
+        FREE (ptr);                                                           \
         ptr = NULL;                                                           \
       }
 #endif
@@ -142,7 +142,7 @@
     char *_name = format_field_name (#nam, rcount1, rcount2, 0);              \
     LOG_TRACE_TV_N (_name ? _name : #nam, value, dxfgroup);                   \
     if (_name)                                                                \
-      free (_name);                                                           \
+      FREE (_name);                                                           \
   }
 
 #define LOG_TRACE_TV_NAME_I(nam, idx, value, dxfgroup)                        \
@@ -150,7 +150,7 @@
     char *_name = format_field_name (#nam, rcount1, rcount2, idx);            \
     LOG_TRACE_TV_N (_name ? _name : #nam, value, dxfgroup);                   \
     if (_name)                                                                \
-      free (_name);                                                           \
+      FREE (_name);                                                           \
   }
 
 #define LOG_TRACE_TU_NAME(nam, value, dxfgroup)                               \
@@ -160,7 +160,7 @@
     LOG_TRACE_TU (_name ? _name : #nam, value, dxfgroup);                     \
     GCC46_DIAG_RESTORE                                                        \
     if (_name)                                                                \
-      free (_name);                                                           \
+      FREE (_name);                                                           \
   }
 
 #define LOG_TRACE_TU_NAME_I(nam, idx, value, type, dxfgroup)                  \
@@ -170,7 +170,7 @@
     LOG_TRACE_TU_I (_name ? _name : #nam, idx, value, type, dxfgroup);        \
     GCC46_DIAG_RESTORE                                                        \
     if (_name)                                                                \
-      free (_name);                                                           \
+      FREE (_name);                                                           \
   }
 
 #define FIELD_G_TRACE(nam, type, dxfgroup)                                    \
@@ -271,7 +271,7 @@
     {                                                                         \
       size_t _pos = bit_position (dat);                                       \
       if (ref && !ref->handleref.is_global)                                   \
-        free (ref);                                                           \
+        FREE (ref);                                                           \
       ref = dwg_decode_preR13_handleref (dat, code /*as size */, dwg);        \
       LOG_TRACE_NM (#nam, ": %hd [H(%s) %d]", (short)ref->r11_idx,                \
                  code == 1 ? "RC" : "RSd", dxf);                              \
@@ -302,7 +302,7 @@
                   else                                                        \
                     HANDLER (OUTPUT, " => %s", dwg_ref_objname (dwg, ref));   \
                   if (u8 && alloced)                                          \
-                    free ((void *)u8);                                        \
+                    FREE ((void *)u8);                                        \
                 }                                                             \
             }                                                                 \
           else                                                                \
@@ -371,7 +371,7 @@
               LOG_TRACE ("%s: " FORMAT_REF " [H* %d]",                        \
                          _name ? _name : #nam, ARGS_REF (ref), dxf);          \
               if (_name)                                                      \
-                free (_name);                                                 \
+                FREE (_name);                                                 \
               if (dwg_ref_object_silent (dwg, ref)                            \
                   && DWG_LOGLEVEL > DWG_LOGLEVEL_TRACE)                       \
                 {                                                             \
@@ -383,7 +383,7 @@
                   else                                                        \
                     HANDLER (OUTPUT, " => %s", dwg_ref_objname (dwg, ref));   \
                   if (u8 && alloced)                                          \
-                    free ((void *)u8);                                        \
+                    FREE ((void *)u8);                                        \
                 }                                                             \
             }                                                                 \
           else                                                                \
@@ -968,7 +968,7 @@
               HANDLER (OUTPUT, "\n");                                         \
             }                                                                 \
           LOG_TRACE_TF (tmp, rs);                                             \
-          free (tmp);                                                         \
+          FREE (tmp);                                                         \
         }                                                                     \
       SINCE (R_13b1)                                                          \
       {                                                                       \
@@ -1048,8 +1048,7 @@
                  " bits for " #type ", have %" PRId64 " for %s.",             \
                  (int64_t)(size), (int64_t)(size) * TYPE_MAXELEMSIZE (type),  \
                  AVAIL_BITS (dat), SAFEDXFNAME);                              \
-      if (_obj->nam)                                                          \
-        free (_obj->nam), _obj->nam = NULL;                                   \
+      FREE_IF (_obj->nam);                                                    \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
     }
 #define SUB_VECTOR_CHKCOUNT(o, nam, type, size, dat)                          \
@@ -1062,8 +1061,7 @@
           " for %s.",                                                         \
           (int64_t)(size), (int64_t)(size) * TYPE_MAXELEMSIZE (type),         \
           AVAIL_BITS (dat), dat->byte, (unsigned)dat->bit, SAFEDXFNAME);      \
-      if (_obj->o.nam)                                                        \
-        free (_obj->o.nam), _obj->o.nam = NULL;                               \
+      FREE_IF (_obj->o.nam);                                                  \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
     }
 #define VECTOR_CHKCOUNT_LV(nam, type, size, dat)                              \
@@ -1076,8 +1074,7 @@
           "for %s.",                                                          \
           (int64_t)(size), (int64_t)(size) * TYPE_MAXELEMSIZE (type),         \
           AVAIL_BITS (dat), dat->byte, (unsigned)dat->bit, SAFEDXFNAME);      \
-      if (_obj->nam)                                                          \
-        free (_obj->nam), _obj->nam = NULL;                                   \
+      FREE_IF (_obj->nam);                                                    \
       size = 0; /* return DWG_ERR_VALUEOUTOFBOUNDS; */                                  \
     }
 // for static TFF types with a size field
@@ -1540,7 +1537,7 @@
       BITCODE_TF unknown = bit_read_TF (dat, (size_t)len);                    \
       LOG_TRACE ("unknown (%ld): ", len);                                     \
       LOG_TRACE_TF (unknown, len);                                            \
-      free (unknown);                                                         \
+      FREE (unknown);                                                         \
     }                                                                         \
   dat->byte = (size_t)(pos)
 
@@ -1588,7 +1585,7 @@
       LOG_ERROR ("Invalid " #name " in %s. No bytes left.\n", SAFEDXFNAME);   \
       if (_obj->name)                                                         \
         {                                                                     \
-          free (_obj->name);                                                  \
+          FREE (_obj->name);                                                  \
           _obj->name = NULL;                                                  \
         }                                                                     \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
@@ -1603,7 +1600,7 @@
                  (unsigned long)times);                                       \
       if (_obj->name)                                                         \
         {                                                                     \
-          free (_obj->name);                                                  \
+          FREE (_obj->name);                                                  \
           _obj->name = NULL;                                                  \
         }                                                                     \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
@@ -1615,7 +1612,7 @@
       times = 0;                                                              \
       if (_obj->name)                                                         \
         {                                                                     \
-          free (_obj->name);                                                  \
+          FREE (_obj->name);                                                  \
           _obj->name = NULL;                                                  \
         }                                                                     \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
@@ -1632,7 +1629,7 @@
       times = 0;                                                              \
       if (_obj->name)                                                         \
         {                                                                     \
-          free (_obj->name);                                                  \
+          FREE (_obj->name);                                                  \
           _obj->name = NULL;                                                  \
         }                                                                     \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
@@ -1864,7 +1861,7 @@
         = (Dwg_Object_##token *)calloc (1, sizeof (Dwg_Object_##token));      \
     if (!_obj)                                                                \
       {                                                                       \
-        free (obj->tio.object);                                               \
+        FREE (obj->tio.object);                                               \
         obj->tio.object = NULL;                                               \
         obj->fixedtype = DWG_TYPE_FREED;                                      \
         return DWG_ERR_OUTOFMEM;                                              \
@@ -1964,7 +1961,7 @@
         = (Dwg_Object_##token *)calloc (1, sizeof (Dwg_Object_##token));      \
     if (!_obj)                                                                \
       {                                                                       \
-        free (obj->tio.object);                                               \
+        FREE (obj->tio.object);                                               \
         obj->tio.object = NULL;                                               \
         obj->fixedtype = DWG_TYPE_FREED;                                      \
         return DWG_ERR_OUTOFMEM;                                              \

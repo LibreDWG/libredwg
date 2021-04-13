@@ -136,7 +136,7 @@ log_header_handles (Dwg_Data *restrict dwg)
           else
             HANDLER (OUTPUT, " => %s", dwg_ref_objname (dwg, ref));
           if (u8 && alloced)
-            free ((void *)u8);
+            FREE ((void *)u8);
         }
       HANDLER (OUTPUT, "\n");
     }
@@ -167,7 +167,7 @@ dwg_decode (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   dwg->object = NULL;
   if (dwg->object_ordered_ref)
     {
-      free (dwg->object_ordered_ref);
+      FREE (dwg->object_ordered_ref);
       dwg->object_ordered_ref = NULL;
     }
   dwg->num_object_ordered_refs = 0;
@@ -713,7 +713,7 @@ classes_section:
       LOG_POS_ (HANDLE);
       if (dat->byte >= endpos)
         {
-          free (klass->appname);
+          FREE (klass->appname);
           break;
         }
       klass->cppname = bit_read_TV (dat);
@@ -1122,11 +1122,11 @@ bfr_read_32 (void *restrict dst, BITCODE_RC *restrict *restrict src,
     }
 
   if (src_unaligned)
-    free ((void *)sp0);
+    FREE ((void *)sp0);
   if (dst_unaligned)
     {
       memcpy ((void *)dst, (const void *)dp0, size);
-      free ((void *)dp0);
+      FREE ((void *)dp0);
     }
   *src += size;
   size -= n * sizeof (uint32_t);
@@ -1177,11 +1177,11 @@ bfr_read_64 (void *restrict dst, BITCODE_RC *restrict *restrict src,
     }
 
   if (src_unaligned)
-    free ((void *)sp0);
+    FREE ((void *)sp0);
   if (dst_unaligned)
     {
       memcpy ((void *)dst, (const void *)dp0, size);
-      free ((void *)dp0);
+      FREE ((void *)dp0);
     }
   *src += size;
   size -= n * sizeof (uint64_t);
@@ -1452,7 +1452,7 @@ add_section (Dwg_Data *dwg)
                   info->sections[j]
                       = &sections[info->sections[j] - dwg->header.section];
             }
-          free (dwg->header.section);
+          FREE (dwg->header.section);
         }
       else
         {
@@ -1566,7 +1566,7 @@ read_R2004_section_map (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 #endif
   if (error > DWG_ERR_CRITICAL || error == DWG_ERR_VALUEOUTOFBOUNDS)
     {
-      free (dec.chain);
+      FREE (dec.chain);
       return error;
     }
   LOG_TRACE ("\n#### Read 2004 Section Page Map @%x ####\n",
@@ -1639,7 +1639,7 @@ read_R2004_section_map (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       i++;
     }
   i--;
-  free (dec.chain);
+  FREE (dec.chain);
 
   if (max_id != section_array_size)
     {
@@ -1796,7 +1796,7 @@ read_R2004_section_info (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   error = decompress_R2004_section (dat, &dec);
   if (error > DWG_ERR_CRITICAL || error == DWG_ERR_VALUEOUTOFBOUNDS)
     {
-      free (dec.chain);
+      FREE (dec.chain);
       return error;
     }
   dec.byte = 0;
@@ -1829,7 +1829,7 @@ read_R2004_section_info (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       > 0xc0000000 / sizeof (Dwg_Section_Info))
     {
       LOG_ERROR ("Illegal num_desc");
-      free (dec.chain);
+      FREE (dec.chain);
       dwg->header.section_infohdr.num_desc = 0;
       dwg->header.section_infohdr.num_desc2 = 0;
       return error | DWG_ERR_INVALIDDWG;
@@ -1851,7 +1851,7 @@ read_R2004_section_info (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
 
       if (dec.byte + 8 + 6 * 4 + 64 >= dec.size)
         {
-          free (dec.chain);
+          FREE (dec.chain);
           dwg->header.section_infohdr.num_desc = i;
           LOG_ERROR ("read_R2004_section_info out of range");
           return DWG_ERR_INVALIDDWG;
@@ -1931,12 +1931,12 @@ read_R2004_section_info (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               error |= DWG_ERR_VALUEOUTOFBOUNDS;
             }
           LOG_INFO ("Page count %u in area %d\n", info->num_sections, i);
-          free (info->sections);
+          FREE (info->sections);
           info->sections = (Dwg_Section **)calloc (info->num_sections,
                                                    sizeof (Dwg_Section *));
           if (!info->sections)
             {
-              free (dec.chain);
+              FREE (dec.chain);
               LOG_ERROR ("Out of memory with %u sections", info->num_sections);
               return error | DWG_ERR_OUTOFMEM;
             }
@@ -2036,11 +2036,11 @@ read_R2004_section_info (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           LOG_ERROR ("Section count %u in area %d too high! Skipping",
                      info->num_sections, i);
           info->num_sections = 0;
-          free (dec.chain);
+          FREE (dec.chain);
           return error | DWG_ERR_VALUEOUTOFBOUNDS;
         }
     }
-  free (dec.chain);
+  FREE (dec.chain);
   return error;
 }
 
@@ -2137,7 +2137,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
           sec->address = 128;
           sec->size = 128;
           if (info->sections) // [0] is NULL anyway
-            free (info->sections);
+            FREE (info->sections);
           info->sections = calloc (1, sizeof (Dwg_Section*));
           info->sections[0] = sec;
         }
@@ -2218,7 +2218,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
           LOG_WARN ("Skip empty section %u %s", i, info->name);
           if (i == info->num_sections - 1) // the last one
             {
-              free (dec.chain);
+              FREE (dec.chain);
               sec_dat->chain = NULL;
               return DWG_ERR_SECTIONNOTFOUND;
             }
@@ -2230,7 +2230,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
         {
           LOG_ERROR ("Section %s address %" PRIu64 " + 32 > %" PRIuSIZE,
                      info->name, address, dat->size);
-          free (dec.chain);
+          FREE (dec.chain);
           sec_dat->chain = NULL;
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
@@ -2320,7 +2320,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
           dat->size = orig_size;
           if (error > DWG_ERR_CRITICAL)
             {
-              free (dec.chain);
+              FREE (dec.chain);
               sec_dat->chain = NULL;
               return error;
             }
@@ -2344,7 +2344,7 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
               || (uint64_t)offset + size > dat->size)
             {
               LOG_ERROR ("Some section size or address out of bounds");
-              free (dec.chain);
+              FREE (dec.chain);
               sec_dat->chain = NULL;
               return type < SECTION_REVHISTORY ? DWG_ERR_INVALIDDWG
                                                : DWG_ERR_VALUEOUTOFBOUNDS;
@@ -2377,7 +2377,7 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Failed to read compressed %s section", "Classes");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -2424,7 +2424,7 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           LOG_ERROR ("Invalid max class number %d", (int)max_num);
           dwg->num_classes = 0;
           if (sec_dat.chain)
-            free (sec_dat.chain);
+            FREE (sec_dat.chain);
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
       assert (max_num >= 500);
@@ -2441,7 +2441,7 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         {
           LOG_ERROR ("Out of memory");
           if (sec_dat.chain)
-            free (sec_dat.chain);
+            FREE (sec_dat.chain);
           return DWG_ERR_OUTOFMEM;
         }
 
@@ -2477,7 +2477,7 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                                 0);
                   LOG_TRACE_TU ("DXF record name ",
                                 dwg->dwg_class[i].dxfname_u, 0);
-                  free (appu8);
+                  FREE (appu8);
                 }
             }
           else
@@ -2529,7 +2529,7 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   else
     {
       LOG_ERROR ("Failed to find class section sentinel");
-      free (sec_dat.chain);
+      FREE (sec_dat.chain);
       return DWG_ERR_CLASSESNOTFOUND;
     }
 
@@ -2537,7 +2537,7 @@ read_2004_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   // dwg_sentinel(DWG_SENTINEL_CLASS_END)
   // SINCE(R_2004) 8 unknown bytes
 
-  free (sec_dat.chain);
+  FREE (sec_dat.chain);
   return 0;
 }
 
@@ -2555,7 +2555,7 @@ read_2004_section_header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Failed to read compressed %s section", "Header");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -2570,7 +2570,7 @@ read_2004_section_header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Not enough space for HEADER %" PRIuSIZE, sec_dat.size);
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error | DWG_ERR_INVALIDDWG;
     }
 
@@ -2608,7 +2608,7 @@ read_2004_section_header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             |= dwg_decode_header_variables (&sec_dat, &hdl_dat, &str_dat, dwg);
       }
     }
-  free (sec_dat.chain);
+  FREE (sec_dat.chain);
   return error;
 }
 
@@ -2630,7 +2630,7 @@ read_2004_section_handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Failed to read compressed %s section", "AcDbObjects");
       if (obj_dat.chain)
-        free (obj_dat.chain);
+        FREE (obj_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -2646,9 +2646,9 @@ read_2004_section_handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (error >= DWG_ERR_CRITICAL || !hdl_dat.chain)
     {
       LOG_ERROR ("Failed to read compressed %s section", "Handles");
-      free (obj_dat.chain);
+      FREE (obj_dat.chain);
       if (hdl_dat.chain)
-        free (hdl_dat.chain);
+        FREE (hdl_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -2680,9 +2680,9 @@ read_2004_section_handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         {
           LOG_ERROR ("Object-map/handles page size greater than 2040!");
           if (hdl_dat.chain)
-            free (hdl_dat.chain);
+            FREE (hdl_dat.chain);
           if (obj_dat.chain)
-            free (obj_dat.chain);
+            FREE (obj_dat.chain);
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
 
@@ -2807,8 +2807,8 @@ read_2004_section_handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     }
   while (section_size > 2);
 
-  free (hdl_dat.chain);
-  free (obj_dat.chain);
+  FREE (hdl_dat.chain);
+  FREE (obj_dat.chain);
   return error;
 }
 
@@ -2842,7 +2842,7 @@ read_2004_section_summary (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Failed to read uncompressed %s section", "SummaryInfo");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -2866,7 +2866,7 @@ read_2004_section_summary (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   error = summaryinfo_private (dat, dwg);
 
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -2970,7 +2970,7 @@ read_2004_section_auxheader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Failed to read uncompressed %s section", "AuxHeader");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -2991,7 +2991,7 @@ read_2004_section_auxheader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3046,7 +3046,7 @@ read_2004_section_appinfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", "AppInfo");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3071,7 +3071,7 @@ read_2004_section_appinfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3106,7 +3106,7 @@ read_2004_section_filedeplist (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", "FileDepList");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3128,7 +3128,7 @@ read_2004_section_filedeplist (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3164,7 +3164,7 @@ read_2004_section_security (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", "Security");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3185,7 +3185,7 @@ read_2004_section_security (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3218,7 +3218,7 @@ read_2004_section_signature (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", secname);
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #  ifdef DEBUG
@@ -3238,7 +3238,7 @@ read_2004_section_signature (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3264,7 +3264,7 @@ read_2004_section_vbaproject (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", "VBAProject");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3290,7 +3290,7 @@ read_2004_section_vbaproject (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3311,7 +3311,7 @@ read_2004_section_appinfohistory (Bit_Chain *restrict dat,
     {
       LOG_INFO ("%s section not found\n", "AppInfoHistory");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3336,7 +3336,7 @@ read_2004_section_appinfohistory (Bit_Chain *restrict dat,
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3372,7 +3372,7 @@ read_2004_section_revhistory (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", "RevHistory");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3394,7 +3394,7 @@ read_2004_section_revhistory (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3417,7 +3417,7 @@ read_2004_section_objfreespace (Bit_Chain *restrict dat,
     {
       LOG_INFO ("%s section not found\n", "ObjFreeSpace");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3441,7 +3441,7 @@ read_2004_section_objfreespace (Bit_Chain *restrict dat,
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3468,7 +3468,7 @@ read_2004_section_template (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         LOG_ERROR ("%s section not found\n", "Template");
       }
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3489,7 +3489,7 @@ read_2004_section_template (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3526,7 +3526,7 @@ read_2004_section_acds (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_INFO ("%s section not found\n", secname);
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return 0;
     }
 #ifdef DEBUG
@@ -3551,7 +3551,7 @@ read_2004_section_acds (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   LOG_TRACE ("\n");
   if (sec_dat.chain)
-    free (sec_dat.chain);
+    FREE (sec_dat.chain);
   *dat = old_dat; // unrestrict
   return error;
 }
@@ -3571,7 +3571,7 @@ read_2004_section_preview (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_ERROR ("Failed to read uncompressed %s section", "Preview");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error;
     }
 #ifdef DEBUG
@@ -3591,14 +3591,14 @@ read_2004_section_preview (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       LOG_WARN ("Empty thumbnail");
       if (sec_dat.chain)
-        free (sec_dat.chain);
+        FREE (sec_dat.chain);
       return error;
     }
   sentinel = (unsigned char *)dwg_sentinel (DWG_SENTINEL_THUMBNAIL_BEGIN);
   if (memcmp (sentinel, sec_dat.chain, 16))
     {
       LOG_WARN ("thumbnail sentinel mismatch");
-      free (sec_dat.chain);
+      FREE (sec_dat.chain);
       return error;
     }
   assert (sec_dat.size >= 32);
@@ -4077,7 +4077,7 @@ dwg_decode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
           {
             char *u8 = bit_TU_to_utf8_len (data->u.eed_0_r2007.string, lens);
             LOG_TRACE ("wstring: len=%d [RS] \"%s\" [TU]", (int)lens, u8);
-            free (u8);
+            FREE (u8);
           }
 #endif
       }
@@ -4319,7 +4319,7 @@ dwg_decode_eed (Bit_Chain *restrict dat, Dwg_Object_Object *restrict obj)
             error |= DWG_ERR_INVALIDEED;
           if (error & DWG_ERR_INVALIDEED)
             {
-              free (obj->eed[idx].data);
+              FREE (obj->eed[idx].data);
               LOG_HANDLE ("        invalid eed[%d]: skip", idx);
               LOG_RPOS
               obj->eed[idx].data = NULL;
@@ -4571,11 +4571,11 @@ cfb_compobj_usertype (const unsigned char *restrict d, const size_t len)
       name = strdup ((const char *)&stream[32]);
   }
 done:
-  free (dir);
-  free (cont);
-  free (minifat);
-  free (stream);
-  free (c.fat);
+  FREE (dir);
+  FREE (cont);
+  FREE (minifat);
+  FREE (stream);
+  FREE (c.fat);
   return name;
 }
 
@@ -4590,7 +4590,7 @@ dwg_decode_ole2 (Dwg_Entity_OLE2FRAME *restrict _obj)
   Dwg_Data *dwg = _obj->parent->dwg;
 
   _obj->oleversion = 2;
-  free (_obj->oleclient);
+  FREE (_obj->oleclient);
   _obj->oleclient = dwg_add_u8_input (dwg, "OLE");
   if (!d)
     return 0;
@@ -4610,10 +4610,10 @@ dwg_decode_ole2 (Dwg_Entity_OLE2FRAME *restrict _obj)
   client = cfb_compobj_usertype (d, len);
   if (client)
     {
-      free (_obj->oleclient);
+      FREE (_obj->oleclient);
       _obj->oleclient = dwg_add_u8_input (dwg, client);
       LOG_TRACE ("oleclient: \"%s\" [T 3]\n", client);
-      free (client);
+      FREE (client);
     }
   return 0;
 }
@@ -5042,7 +5042,7 @@ dwg_new_ref (Dwg_Data *restrict dwg)
     }
   if (dwg_decode_add_object_ref (dwg, ref))
     {
-      free (ref);
+      FREE (ref);
       LOG_INSANE ("dwg_decode_add_object_ref failed " FORMAT_BL "\n",
                   dwg->num_object_refs);
       return NULL;
@@ -5065,7 +5065,7 @@ dwg_decode_handleref (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
     }
   if (bit_read_H (dat, &ref->handleref))
     {
-      free (ref);
+      FREE (ref);
       return NULL;
     }
 
@@ -5075,7 +5075,7 @@ dwg_decode_handleref (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
     {
       if (dwg_decode_add_object_ref (dwg, ref))
         {
-          free (ref);
+          FREE (ref);
           return NULL;
         }
     }
@@ -5083,7 +5083,7 @@ dwg_decode_handleref (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
     {
       if (obj)
         {
-          free (ref);
+          FREE (ref);
           return NULL;
         }
       ref->absolute_ref = 0;
@@ -5179,7 +5179,7 @@ dwg_decode_handleref_with_code (Bit_Chain *restrict dat,
     }
   if (bit_read_H (dat, &ref->handleref))
     {
-      free (ref);
+      FREE (ref);
       return NULL;
     }
 
@@ -5191,7 +5191,7 @@ dwg_decode_handleref_with_code (Bit_Chain *restrict dat,
     {
       if (dwg_decode_add_object_ref (dwg, ref))
         {
-          free (ref);
+          FREE (ref);
           return NULL;
         }
     }
@@ -5199,7 +5199,7 @@ dwg_decode_handleref_with_code (Bit_Chain *restrict dat,
     {
       /*if (obj)
         {
-          free (ref);
+          FREE (ref);
           return NULL;
         }
       */
@@ -5306,8 +5306,8 @@ dwg_free_xdata_resbuf (Dwg_Resbuf *rbuf)
       Dwg_Resbuf *next = rbuf->nextrb;
       short type = dwg_resbuf_value_type (rbuf->type);
       if (type == DWG_VT_STRING || type == DWG_VT_BINARY)
-        free (rbuf->value.str.u.data);
-      free (rbuf);
+        FREE (rbuf->value.str.u.data);
+      FREE (rbuf);
       rbuf = next;
     }
 }
@@ -5372,14 +5372,14 @@ dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
       if (dat->byte == curr_address || dat->byte >= end_address)
         {
           // no advance, by dat overflow
-          free (rbuf);
+          FREE (rbuf);
           dat->byte = end_address;
           break;
         }
       if (rbuf->type < 0 || rbuf->type >= 2000)
         {
           LOG_ERROR ("Invalid xdata type %d [RS]", rbuf->type);
-          free (rbuf);
+          FREE (rbuf);
           dat->byte = end_address;
           break;
         }
@@ -5419,7 +5419,7 @@ dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
                       {
                         dwg_free_xdata_resbuf (root);
                         if (rbuf)
-                          free (rbuf);
+                          FREE (rbuf);
                       }
                     else
                       dwg_free_xdata_resbuf (rbuf);
@@ -6715,7 +6715,7 @@ dwg_validate_entity_links (Dwg_Data *restrict dwg)
               steps++;
             }
 
-          free (visited);
+          FREE (visited);
         }
     }
   LOG_TRACE ("\n");
@@ -6792,7 +6792,7 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                              _objname, j, o->name);
                   changes++;
                   if (is_uni)
-                    free (_objname);
+                    FREE (_objname);
                   continue;
                 }
               // only log changes
@@ -6906,7 +6906,7 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                 }
             }
           if (is_uni)
-            free (_objname);
+            FREE (_objname);
         }
     }
   // DXF roundtrip may leave VERTEX/SEQEND children of block polylines
@@ -7253,7 +7253,7 @@ decode_preR13_sentinel (const Dwg_Sentinel sentinel,
           error = DWG_ERR_WRONGCRC;
         }
     }
-  free (r11_sentinel);
+  FREE (r11_sentinel);
 
   return error;
 }

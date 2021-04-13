@@ -33,6 +33,7 @@
 #include "dwg.h"
 #include "decode.h"
 #include "classes.h"
+#include "free.h"
 #include "out_json.h"
 
 #define DWG_LOGLEVEL DWG_LOGLEVEL_NONE
@@ -290,7 +291,7 @@ static char *_path_field (const char *path);
             char *_buf = (char *)malloc (_len);                               \
             fprintf (dat->fh, "\"%s\"",                                       \
                      json_cquote (_buf, str, _len, dat->codepage));           \
-            free (_buf);                                                      \
+            FREE (_buf);                                                      \
           }                                                                   \
       }                                                                       \
     else                                                                      \
@@ -1553,7 +1554,7 @@ json_cquote (char *restrict dest, const char *restrict src, const size_t len,
         {
           *dest = 0;
           if (tmp && tmp != src)
-            free (tmp);
+            FREE (tmp);
           return d;
         }
       if (c == '"' && dest + 1 < endp)
@@ -1600,7 +1601,7 @@ json_cquote (char *restrict dest, const char *restrict src, const size_t len,
     }
   *dest = 0; // add final delim, skipped above
   if (tmp && tmp != src)
-    free (tmp);
+    FREE (tmp);
   return d;
 }
 

@@ -254,7 +254,7 @@ aec_streq (const Bit_Chain *dat, const char *str, const char *text)
 #endif
 #ifdef IS_FREE
 #  define AEC_FREE(name)                                                      \
-    free (_obj->name);                                                        \
+    FREE (_obj->name);                                                        \
     _obj->name = NULL
 #else
 #  define AEC_FREE(name)
@@ -451,7 +451,7 @@ aec_streq (const Bit_Chain *dat, const char *str, const char *text)
             if (_name && _obj->type == DWG_AEC_TYPE_NONE)                     \
               _obj->type = AEC_EXT_TYPE_OF_NAME (_name);                      \
             if (IS_FROM_TU (dat))                                             \
-              free (_name);                                                   \
+              FREE (_name);                                                   \
           }                                                                   \
       }                                                                       \
     else                                                                      \
@@ -499,7 +499,7 @@ aec_streq (const Bit_Chain *dat, const char *str, const char *text)
                                          hdl_dat, str_dat, (Dwg_Object *)obj)
 #if defined (IS_FREE)
 #  define AEC_IMPOBJ_END                                                      \
-    free (_obj->obj);                                                         \
+    FREE (_obj->obj);                                                         \
     _obj->obj = NULL;
 #elif defined (IS_DECODER)
 #  define AEC_IMPOBJ_END aec_depth--;

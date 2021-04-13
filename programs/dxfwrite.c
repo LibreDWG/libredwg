@@ -362,11 +362,11 @@ main (int argc, char *argv[])
             fprintf (stderr, "Missing input format\n");
           if (infile)
             fclose (dat.fh);
-          free (dat.chain);
+          FREE (dat.chain);
           exit (1);
         }
 
-      free (dat.chain);
+      FREE (dat.chain);
       dat.size = 0;
       if (infile && dat.fh)
         {
@@ -504,6 +504,6 @@ main (int argc, char *argv[])
     }
 
   if (free_outfile)
-    free (outfile);
+    FREE (outfile);
   return error >= DWG_ERR_CRITICAL ? 1 : 0;
 }

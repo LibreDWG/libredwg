@@ -471,7 +471,7 @@ format_field_name (const char *s, long row_count1, long row_count2,
   assert (j < 128);
   if (!changed)
     {
-      free (dest);
+      FREE (dest);
       return NULL;
     }
   return dest;
@@ -591,7 +591,7 @@ delete_hv (BITCODE_H *entries, BITCODE_BS *num_p, BITCODE_BS i)
   *num_p = *num_p - 1;
   nume--;
   if (!ref->handleref.is_global)
-    free (ref);
+    FREE (ref);
   if (!nume || i != nume) // not the last?
     {
       memmove (&entries[i], &entries[i + 1], (nume - i) * sizeof (BITCODE_H));

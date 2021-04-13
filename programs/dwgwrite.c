@@ -161,7 +161,7 @@ main (int argc, char *argv[])
             out_dat.codepage = dwg.header.codepage;
             if (dwg_encode (&dwg, &out_dat) >= DWG_ERR_CRITICAL)
               exit (0);
-            free (out_dat.chain);
+            FREE (out_dat.chain);
           }
         else
           exit (0);
@@ -402,11 +402,11 @@ main (int argc, char *argv[])
         fprintf (stderr, "Missing input format\n");
       if (infile)
         fclose (dat.fh);
-      free (dat.chain);
+      FREE (dat.chain);
       exit (1);
     }
 
-  free (dat.chain);
+  FREE (dat.chain);
   if (infile && dat.fh)
     fclose (dat.fh);
   if (error >= DWG_ERR_CRITICAL || dwg.header.from_version == R_INVALID)
@@ -517,6 +517,6 @@ free:
     }
 
   if (free_outfile)
-    free (outfile);
+    FREE (outfile);
   return error >= DWG_ERR_CRITICAL ? 1 : 0;
 }
