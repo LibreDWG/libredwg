@@ -33,6 +33,7 @@
 // #include "decode_r11.h"
 #include "out_dxf.h"
 #include "geom.h"
+#include "free.h"
 
 #define DWG_LOGLEVEL loglevel
 #include "logging.h"
@@ -154,7 +155,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
             d += sprintf (d, "\\U+%04X", (unsigned)wstr[n]);
         }
       *d = '\0';
-      free (u8);
+      FREE (u8);
       return e;
     }
   return u8;
@@ -215,7 +216,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
           fprintf (dat->fh, "%s%c", _u8, 0);                                  \
         else                                                                  \
           fprintf (dat->fh, "%c", 0);                                         \
-        free (_u8);                                                           \
+        FREE (_u8);                                                           \
       }                                                                       \
   }
 #define VALUE_TVc(value, dxf) VALUE_TEXT ("" value, dxf)
@@ -269,7 +270,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
           for (BITCODE_BL _ti = 0; _tb && _ti < _tn; _ti++)                   \
             _tu[_ti] = (BITCODE_RS)(_tb[2 * _ti] | (_tb[2 * _ti + 1] << 8));  \
           VALUE_TEXT_TU (_tu, 1);                                             \
-          free (_tu);                                                         \
+          FREE (_tu);                                                         \
         }                                                                     \
     }
 
@@ -1327,7 +1328,7 @@ dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
             LOG_TRACE ("Object handle: " FORMAT_H ", name: %s\n",             \
                        ARGS_H (obj->handle), _name ? _name : "");             \
             if (_isnew)                                                       \
-              free (_name);                                                   \
+              FREE (_name);                                                   \
           }                                                                   \
         else                                                                  \
           LOG_TRACE ("Object handle: " FORMAT_H "\n", ARGS_H (obj->handle));  \
@@ -2837,24 +2838,24 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 static void
 dxfb_ENDBLK_empty (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr)
 {
-  Dwg_Object *obj = (Dwg_Object *)calloc (1, sizeof (Dwg_Object));
+  Dwg_Object *obj = (Dwg_Object *)CALLOC (1, sizeof (Dwg_Object));
   obj->parent = hdr->parent;
   obj->index = obj->parent->num_objects;
   dwg_setup_ENDBLK (obj);
   obj->tio.entity->ownerhandle
-      = (Dwg_Object_Ref *)calloc (1, sizeof (Dwg_Object_Ref));
+      = (Dwg_Object_Ref *)CALLOC (1, sizeof (Dwg_Object_Ref));
   obj->tio.entity->ownerhandle->obj = (Dwg_Object *)hdr;
   obj->tio.entity->ownerhandle->handleref = hdr->handle;
   obj->tio.entity->ownerhandle->absolute_ref = hdr->handle.value;
   dwg_dxfb_ENDBLK (dat, obj);
-  free (obj->tio.entity->tio.ENDBLK);
-  free (obj->tio.entity->ownerhandle);
-  free (obj->tio.entity);
+  FREE (obj->tio.entity->tio.ENDBLK);
+  FREE (obj->tio.entity->ownerhandle);
+  FREE (obj->tio.entity);
   if (obj->parent->opts & DWG_OPTS_IN)
-    free (obj->dxfname);
+    FREE (obj->dxfname);
   if (obj->parent->opts & DWG_OPTS_INJSON)
-    free (obj->name);
-  free (obj);
+    FREE (obj->name);
+  FREE (obj);
 }
 
 static int
@@ -3321,7 +3322,7 @@ dxfb_acds_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       VALUE_BINARY (rec[i].data, rec[i].size, 310);
     }
   ENDSEC ();
-  free (rec);
+  FREE (rec);
   return 0;
 }
 

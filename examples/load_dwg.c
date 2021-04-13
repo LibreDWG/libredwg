@@ -1,7 +1,7 @@
 /*****************************************************************************/
 /*  LibreDWG - free implementation of the DWG file format                    */
 /*                                                                           */
-/*  Copyright (C) 2009, 2023 Free Software Foundation, Inc.                  */
+/*  Copyright (C) 2009, 2021, 2023 Free Software Foundation, Inc.            */
 /*  Copyright (C) 2010 Thien-Thi Nguyen                                      */
 /*                                                                           */
 /*  This library is free software, licensed under the terms of the GNU       */
@@ -39,7 +39,8 @@
 #endif
 #include "dwg.h"
 #include "dwg_api.h"
-#include "../src/bits.h"
+#include "bits.h"
+#include "common.h"
 
 #include "../programs/suffix.inc"
 static int help (void);
@@ -120,7 +121,7 @@ change_fingerprint (Dwg_Data *dwg, Dwg_Entity_TEXT *_obj)
 #endif
 
   // the encoder converts the UTF-8 text to the target version
-  free (_obj->text_value);
+  FREE (_obj->text_value);
   _obj->text_value = dwg_add_u8_input (dwg, text);
   return 0;
 }
@@ -135,7 +136,7 @@ load_dwg (char *filename, unsigned int opts)
 
 #ifdef USE_WRITE
   // "_new.dwg" + NUL = 9. base is at most as long as filename.
-  char *fn = strdup (filename);
+  char *fn = STRDUP (filename);
   char *base = basename (fn);
   // basename ("") is ".", longer than filename
   char *new_filename = (char *)malloc (strlen (base) + 9);
@@ -145,7 +146,7 @@ load_dwg (char *filename, unsigned int opts)
   if ((p = strrchr (base, '.')))
     *p = '\0';
   sprintf (new_filename, "%s_new.dwg", base);
-  free (fn);
+  FREE (fn);
 #endif
 
   memset (&dwg, 0, sizeof (Dwg_Data));
@@ -185,7 +186,7 @@ load_dwg (char *filename, unsigned int opts)
   if (dwg.header.version > R_2000)
     dwg.header.version = R_2000;
   success = dwg_write_file (new_filename, &dwg);
-  free (new_filename);
+  FREE (new_filename);
 #endif
 
   dwg_free (&dwg);
@@ -198,6 +199,7 @@ main (int argc, char *argv[])
   int i = 1;
   unsigned int opts = 0;
 
+  GC_INIT ();
   if (argc < 2)
     return usage ();
 #if defined(USE_TRACING) && defined(HAVE_SETENV)

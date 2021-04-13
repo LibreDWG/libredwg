@@ -221,7 +221,7 @@ DWG_ENTITY (ATTRIB)
   if (dat->version < R_2018 && bit_empty_T (FIELD_VALUE (text_value))
       && !bit_empty_T (FIELD_VALUE (mtext).text))
     {
-      free (FIELD_VALUE (text_value));
+      FREE (FIELD_VALUE (text_value));
       FIELD_VALUE (text_value) = strip_mtext_T (FIELD_VALUE (mtext).text);
     }
 #endif
@@ -448,7 +448,7 @@ DWG_ENTITY (ATTDEF)
   if (dat->version < R_2018 && bit_empty_T (FIELD_VALUE (default_value))
       && !bit_empty_T (FIELD_VALUE (mtext).text))
     {
-      free (FIELD_VALUE (default_value));
+      FREE (FIELD_VALUE (default_value));
       FIELD_VALUE (default_value) = strip_mtext_T (FIELD_VALUE (mtext).text);
     }
 #endif
@@ -706,11 +706,11 @@ DWG_ENTITY (BLOCK)
     if (R11OPTS (4)) {
       FIELD_TV (name, 2);
     }
-    FREE { // set via dwg_add_BLOCK
+    ON_FREE { // set via dwg_add_BLOCK
       FIELD_TV (name, 2);
     }
   }
-  FREE { // set by the DXF importer from the DXF 1, for any version
+  ON_FREE { // set by the DXF importer from the DXF 1, for any version
     FIELD_TV (xref_pname, 1);
   }
 #endif
@@ -1568,7 +1568,7 @@ DWG_ENTITY_END
         VALUE_TV0 (_blockname, 2);                                            \
         free (_blockname);                                                    \
         if (blockname)                                                        \
-          free (blockname);                                                   \
+          FREE (blockname);                                                   \
         FIELD_3BD (def_pt, 10);                                               \
       }                                                                       \
       else { FIELD_3BD (extrusion, 210); }                                    \
@@ -2727,8 +2727,8 @@ DWG_ENTITY (SPLINE)
         {
           num_knots = fit.num_knots;
           num_ctrl_pts = fit.num_ctrl_pts;
-          free (fit.ctrl_pts);
-          free (fit.knots);
+          FREE (fit.ctrl_pts);
+          FREE (fit.knots);
         }
 #endif
       VALUE_BL (num_knots, 72);
@@ -2750,8 +2750,8 @@ DWG_ENTITY (SPLINE)
             VALUE_RD (fit.knots[i], 40);
           for (i = 0; i < fit.num_ctrl_pts; i++)
             VALUE_3BD (fit.ctrl_pts[i], 10);
-          free (fit.ctrl_pts);
-          free (fit.knots);
+          FREE (fit.ctrl_pts);
+          FREE (fit.knots);
         }
     }
 #endif
@@ -2767,7 +2767,6 @@ DWG_ENTITY (SPLINE)
 #endif
 
   COMMON_ENTITY_HANDLE_DATA;
-
 DWG_ENTITY_END
 
 /* (37) */
@@ -3087,7 +3086,7 @@ DWG_ENTITY (MTEXT)
           }
       }
   }
-  FREE { // the DXF importer reads the 46 also for other column types
+  ON_FREE { // the DXF importer reads the 46 also for other column types
     FIELD_VECTOR (column_heights, BD, num_column_heights, 46);
   }
   COMMON_ENTITY_HANDLE_DATA;
@@ -3824,7 +3823,7 @@ DWG_TABLE (LTYPE)
           FIELD_VALUE (pattern_len) += FIELD_VALUE (dashes[rcount1].length);
         }
       }
-      FREE { SUB_FIELD_T (dashes[rcount1], text, 9); } // owned by each dash
+      ON_FREE { SUB_FIELD_T (dashes[rcount1], text, 9); } // owned by each dash
       SET_PARENT_OBJ (dashes[rcount1]);
     END_REPEAT_BLOCK
     END_REPEAT (dashes);
@@ -3906,7 +3905,7 @@ DWG_TABLE (LTYPE)
       }
     } // r2007
   } // r13
-  FREE { // allocated by the DXF importer for all versions
+  ON_FREE { // allocated by the DXF importer for all versions
     FIELD_TF (strings_area, 256, 0);
   }
 
@@ -4516,7 +4515,7 @@ DWG_TABLE (DIMSTYLE)
       FIELD_CMC (DIMCLRE, 177);
       FIELD_CMC (DIMCLRT, 178);
     }
-  else FREE {
+  else ON_FREE {
       FIELD_TV (DIMBLK_T, 5);
       FIELD_TV (DIMBLK1_T, 6);
       FIELD_TV (DIMBLK2_T, 7);
@@ -5491,7 +5490,7 @@ DWG_OBJECT (PLOTSETTINGS)
         }
     }
   }
-  FREE { FIELD_TV (plotview_name, 6); FIELD_HANDLE (plotview, 5, 6); }
+  ON_FREE { FIELD_TV (plotview_name, 6); FIELD_HANDLE (plotview, 5, 6); }
   FIELD_BD (paper_units, 142);
   FIELD_BD (drawing_units, 143);
   DXF {
@@ -5591,7 +5590,7 @@ DWG_OBJECT (LAYOUT)
         }
     }
   }
-  FREE { FIELD_TV (plotsettings.plotview_name, 6); FIELD_HANDLE (plotsettings.plotview, 5, 6); }
+  ON_FREE { FIELD_TV (plotsettings.plotview_name, 6); FIELD_HANDLE (plotsettings.plotview, 5, 6); }
   FIELD_BD (plotsettings.paper_units, 142);
   FIELD_BD (plotsettings.drawing_units, 143);
   DXF {
@@ -5843,7 +5842,7 @@ DWG_ENTITY (OLE2FRAME)
         if (_cs)
           memcpy (&_buf[128], _obj->data, _cs);
         VALUE_BINARY (_buf, (128 + _cs), 310);
-        free (_buf);
+        FREE (_buf);
       }
   }
 #else
@@ -6094,7 +6093,7 @@ DWG_ENTITY (PROXY_ENTITY)
     FIELD_BL (data_numbits, 93)
     FIELD_BINARY (data, bytes, 310);
   }
-  FREE {
+  ON_FREE {
     FIELD_BINARY (data, _obj->data_numbits / 8, 0);
   }
 
@@ -6324,7 +6323,7 @@ DWG_OBJECT (PROXY_OBJECT)
     FIELD_BL (data_numbits, 93)
   FIELD_BINARY (data, bytes, 310);
   }
-  FREE {
+  ON_FREE {
     FIELD_BINARY (data, _obj->data_numbits / 8, 0);
   }
 

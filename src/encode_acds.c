@@ -490,26 +490,26 @@ encode_acds (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     }
   LOG_TRACE ("AcDs: %u data records, %u blob pages, %" PRIuSIZE " bytes\n",
              num, num_blobs, out.len);
-  free (dat->chain);
+  FREE (dat->chain);
   dat->chain = out.p;
   dat->size = dat->byte = out.len;
   dat->bit = 0;
   out.p = NULL;
 done:
-  free (out.p);
-  free (pay.p);
-  free (data.p);
-  free (hdrs.p);
-  free (s_data.b.p);
-  free (s_datidx.b.p);
-  free (s_schidx.b.p);
-  free (s_schdat.b.p);
-  free (s_search.b.p);
-  free (s_segidx.b.p);
+  FREE (out.p);
+  FREE (pay.p);
+  FREE (data.p);
+  FREE (hdrs.p);
+  FREE (s_data.b.p);
+  FREE (s_datidx.b.p);
+  FREE (s_schidx.b.p);
+  FREE (s_schdat.b.p);
+  FREE (s_search.b.p);
+  FREE (s_segidx.b.p);
   for (i = 0; blob && i < num_blobs; i++)
-    free (blob[i].b.p);
-  free (blob);
-  free (order);
-  free (rec);
+    FREE (blob[i].b.p);
+  FREE (blob);
+  FREE (order);
+  FREE (rec);
   return error;
 }

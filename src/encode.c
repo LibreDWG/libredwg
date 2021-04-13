@@ -616,7 +616,7 @@ add_DUMMY_eed (Dwg_Object *obj)
       data->u.eed_0_r2007.is_tu = 1;
       data->u.eed_0_r2007.length = len & 0xFFFF; // RS
       memcpy (data->u.eed_0_r2007.string, wstr, len * 2);
-      free (wstr);
+      FREE (wstr);
     }
   else
     {
@@ -725,7 +725,7 @@ encode_unknown_as_dummy (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       /*
       if (obj->tio.entity->num_reactors)
         {
-          free (obj->tio.entity->reactors);
+          FREE (obj->tio.entity->reactors);
           obj->tio.entity->num_reactors = 0;
           obj->tio.entity->reactors = NULL;
         }
@@ -737,7 +737,7 @@ encode_unknown_as_dummy (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
             {
               if (obj->tio.entity->preview)
                 {
-                  free (obj->tio.entity->preview);
+                  FREE (obj->tio.entity->preview);
                   obj->tio.entity->preview = NULL;
                 }
               obj->tio.entity->preview_size = 0;
@@ -747,7 +747,7 @@ encode_unknown_as_dummy (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       if (dwg_supports_eed (dwg) && !(dwg->opts & DWG_OPTS_INJSON))
         add_DUMMY_eed (obj); // broken on windows
       dwg_free_object_private (obj);
-      free (obj->unknown_bits);
+      FREE (obj->unknown_bits);
       obj->tio.entity->tio.POINT = _obj
           = (Dwg_Entity_POINT *)realloc (_obj, sizeof (Dwg_Entity_POINT));
       // memset (_obj, 0, sizeof (Dwg_Entity_POINT)); // asan cries
@@ -764,14 +764,14 @@ encode_unknown_as_dummy (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       obj->fixedtype = DWG_TYPE_POINT;
       if (dwg->opts & DWG_OPTS_INJSON)
         {
-          free (obj->name);
+          FREE (obj->name);
           obj->name = strdup ("POINT");
         }
       else
         obj->name = (char *)"POINT";
       if (dwg->opts & DWG_OPTS_IN)
         {
-          free (obj->dxfname);
+          FREE (obj->dxfname);
           obj->dxfname = strdup ("POINT");
         }
       else
@@ -810,19 +810,19 @@ encode_unknown_as_dummy (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       // keep owner, xdicobj, reactors
       if (dwg->opts & DWG_OPTS_INJSON)
         {
-          free (obj->name);
+          FREE (obj->name);
           obj->name = strdup (name);
         }
       else
         obj->name = (char *)name;
       if (dwg->opts & DWG_OPTS_IN)
         {
-          free (obj->dxfname);
+          FREE (obj->dxfname);
           obj->dxfname = strdup (dxfname);
         }
       else
         obj->dxfname = (char *)dxfname;
-      free (obj->unknown_bits);
+      FREE (obj->unknown_bits);
     }
   obj->hdlpos = 0;
 }
@@ -846,9 +846,9 @@ remove_NOD_item (Dwg_Object_DICTIONARY *_obj, const int i, const char *name)
     return;
   if (i < last && _obj->itemhandles != NULL && _obj->texts != NULL)
     {
-      free (_obj->texts[i]);
+      FREE (_obj->texts[i]);
       if (!_obj->itemhandles[i]->handleref.is_global)
-        free (_obj->itemhandles[i]);
+        FREE (_obj->itemhandles[i]);
       memmove (&_obj->texts[i], &_obj->texts[i + 1],
                (last - i) * sizeof (BITCODE_T));
       memmove (&_obj->itemhandles[i], &_obj->itemhandles[i + 1],
@@ -1365,7 +1365,7 @@ compress_R2004_section (Bit_Chain *restrict dat, BITCODE_RC *restrict decomp,
   LZ_END (dat); /* end of stream */
   *comp_data_size = (uint32_t)(dat->byte - start);
 
-  free (hash_table);
+  FREE (hash_table);
   return 0;
 }
 
@@ -2393,8 +2393,8 @@ encode_header_vars (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
                  bitsize_adr);
       bit_set_position (dat, pos);
     }
-    free (hdl_dat.chain);
-    free (str_dat.chain);
+    FREE (hdl_dat.chain);
+    FREE (str_dat.chain);
   }
   else
   {
@@ -2978,7 +2978,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
    */
   dwg->header.section[sec_id].size
       = (dat->byte - dwg->header.section[sec_id].address) & 0xFFFFFFFF;
-  free (omap);
+  FREE (omap);
   return error;
 }
 
@@ -4193,7 +4193,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                 /* a decoded, not shared ref belongs to the header */
                 if (dwg->header_vars.VX_TABLE_RECORD
                     && !dwg->header_vars.VX_TABLE_RECORD->handleref.is_global)
-                  free (dwg->header_vars.VX_TABLE_RECORD);
+                  FREE (dwg->header_vars.VX_TABLE_RECORD);
                 dwg->header_vars.VX_TABLE_RECORD
                     = dwg_add_handleref (dwg, 5, 0, NULL);
               }
@@ -4646,7 +4646,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                 }
               // free the read-time sections array, replaced by the
               // pre-calculated one (leak otherwise, see alive.test)
-              free (info->sections);
+              FREE (info->sections);
               info->sections = (Dwg_Section **)calloc (info->num_sections,
                                                        sizeof (Dwg_Section *));
               // enough sections?
@@ -4718,7 +4718,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       // fix num_desc to actual count of written descriptors
       // free sections for entries being dropped
       for (unsigned u = info_id; u < dwg->header.section_infohdr.num_desc; u++)
-        free (dwg->header.section_info[u].sections);
+        FREE (dwg->header.section_info[u].sections);
 
       dwg->header.section_infohdr.num_desc = info_id;
       // section_info and section_map are the two last already added.
@@ -5519,7 +5519,7 @@ fixup_invalid_tag (BITCODE_T restrict tag)
       BITCODE_T newtag = bit_TU_to_T (wstr);
       if (newtag)
         {
-          free (tag);
+          FREE (tag);
           tag = newtag;
         }
     }
@@ -6823,7 +6823,7 @@ dwg_encode_variable_type (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
               klass->item_class_id = 0x1f2;
               if (!klass->dxfname || strNE (klass->dxfname, obj->dxfname))
                 {
-                  free (klass->dxfname);
+                  FREE (klass->dxfname);
                   klass->dxfname = strdup (obj->dxfname);
                 }
               is_entity = 0;
@@ -6843,7 +6843,7 @@ dwg_encode_variable_type (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
               klass->item_class_id = 0x1f3;
               if (!klass->dxfname || strNE (klass->dxfname, obj->dxfname))
                 {
-                  free (klass->dxfname);
+                  FREE (klass->dxfname);
                   klass->dxfname = strdup (obj->dxfname);
                 }
               is_entity = 1;
@@ -7680,7 +7680,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
           LOG_TRACE ("string: len=" FORMAT_RC " [RC] \"%s\" [TF]",
                      (BITCODE_RC)(length & 0xff), s);
           if (data->u.eed_0.is_tu)
-            free (s);
+            FREE (s);
         }
         VERSIONS (R_13b1, R_2004)
         {
@@ -7711,7 +7711,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
               LOG_TRACE ("string: len=" FORMAT_RS " [RC] cp=" FORMAT_RS
                          " [RS_BE] \"%s\" [TF]",
                          length, dat->codepage, dest);
-              free (dest);
+              FREE (dest);
             }
           else
             {
@@ -7760,7 +7760,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
               for (int j = 0; j < length; j++)
                 bit_write_RS (dat, dest[j]);
               // data->u.eed_0_r2007.length = length;
-              free (dest);
+              FREE (dest);
             }
           else
             {
@@ -7787,7 +7787,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
                                                  data->u.eed_0_r2007.length);
                   LOG_TRACE ("wstring: len=%d [RS] \"%s\" [TU]",
                              (int)data->u.eed_0_r2007.length, u8);
-                  free (u8);
+                  FREE (u8);
                 }
 #endif
             }
@@ -8433,7 +8433,7 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
                   bit_write_TF (dat, (BITCODE_TF) "", 0);
                 LOG_TRACE ("xdata[%u]: \"%s\" [TF %u %d]", j,
                            rbuf->value.str.u.data, len, rbuf->type);
-                free (news);
+                FREE (news);
               }
             else
               {
@@ -8465,7 +8465,7 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
                     bit_write_RC (dat, rbuf->value.str.codepage);
                     if (dest)
                       bit_write_TF (dat, (BITCODE_TF)dest, destlen);
-                    free (dest);
+                    FREE (dest);
                   }
                 else
                   {
@@ -8513,7 +8513,7 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
                 for (i = 0; i < size; i++)
                   bit_write_RS (dat, news[i]);
                 LOG_TRACE_TU ("xdata", news, rbuf->type);
-                free (news);
+                FREE (news);
               }
             else
               {

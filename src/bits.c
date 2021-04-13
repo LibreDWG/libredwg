@@ -1644,7 +1644,7 @@ bit_read_TF (Bit_Chain *restrict dat, size_t length)
     }
   if (bit_read_fixed (dat, chain, length))
     {
-      free (chain);
+      FREE (chain);
       return NULL;
     }
   chain[length] = '\0';
@@ -1674,7 +1674,7 @@ bit_read_bits (Bit_Chain *dat, size_t bits)
 
   if (bit_read_fixed (dat, chain, bytes))
     {
-      free (chain);
+      FREE (chain);
       return NULL;
     }
   chain[bytes] = '\0';
@@ -2050,7 +2050,7 @@ bit_embed_TU_size (BITCODE_TU restrict wstr, const int len)
               tmp = (char *)realloc (str, size);
               if (!tmp)
                 {
-                  free (str);
+                  FREE (str);
                   return NULL;
                 }
               else
@@ -2067,7 +2067,7 @@ bit_embed_TU_size (BITCODE_TU restrict wstr, const int len)
               tmp = (char *)realloc (str, size);
               if (!tmp)
                 {
-                  free (str);
+                  FREE (str);
                   return NULL;
                 }
               else
@@ -2837,7 +2837,7 @@ bit_write_TU32 (Bit_Chain *restrict dat, const BITCODE_TU32 restrict s)
       for (i = 0; i < length; i++)
         bit_write_RL (dat, i == length - 1 ? 0 : wstr[i]);
       if (s && wstr != (BITCODE_TU)s->str)
-        free (wstr);
+        FREE (wstr);
     }
   else
     bit_write_T32_TV (dat, s);
@@ -3134,7 +3134,7 @@ bit_TU_to_utf8_size (const BITCODE_TU restrict wstr, const size_t max_wchars)
       char *_tmp = (char *)realloc (str, i + 1);                              \
       if (!_tmp)                                                              \
         {                                                                     \
-          free (str);                                                         \
+          FREE (str);                                                         \
           loglevel = 1;                                                       \
           LOG_ERROR ("Out of memory");                                        \
           return NULL;                                                        \
@@ -3470,7 +3470,7 @@ bit_u_expand (const char *src)
               memmove (&s[l], &s[7], lp - 6);
             }
           if (u8 != (char *)&wp[0])
-            free (u8);
+            FREE (u8);
         }
       else if (2 == sscanf (s, "\\M+%1d%4hx", &i, &wc))
         {
@@ -3522,12 +3522,12 @@ bit_TV_to_utf8_codepage (const char *restrict src, const BITCODE_RS codepage)
 
   if (!srclen)
     {
-      free (str);
+      FREE (str);
       return (char *)calloc (1, 1);
     }
   if (!codepage)
     {
-      free (str);
+      FREE (str);
       return (char *)src;
     }
   //  UTF8 encode
@@ -3632,7 +3632,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
         loglevel |= 1;
         LOG_ERROR ("Out of memory");
         if (odest)
-          free (odest);
+          FREE (odest);
         return NULL;
       }
     cd = iconv_open (utf8_cs, charset);
@@ -3642,7 +3642,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
           LOG_WARN ("iconv_open (\"%s\", \"%s\") failed with errno %d",
                     utf8_cs, charset, errno);
         if (odest)
-          free (odest);
+          FREE (odest);
         return bit_TV_to_utf8_codepage (src, codepage);
       }
     while (nconv == (size_t)-1)
@@ -3669,7 +3669,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
                                odestlen, src);
                     iconv_close (cd);
                     if (odest)
-                      free (odest);
+                      FREE (odest);
                     return NULL;
                   }
                 dest_new = (char *)realloc (odest, odestlen + 1);
@@ -3685,7 +3685,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
                     LOG_ERROR ("Out of memory");
                     iconv_close (cd);
                     if (odest)
-                      free (odest);
+                      FREE (odest);
                     return NULL;
                   }
               }
@@ -3695,7 +3695,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
                 LOG_ERROR ("iconv \"%s\" failed with errno %d", src, errno);
                 iconv_close (cd);
                 if (odest)
-                  free (odest);
+                  FREE (odest);
                 return bit_TV_to_utf8_codepage (osrc, codepage);
               }
           }
@@ -3716,7 +3716,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
       {
         iconv_close (cd);
         if (odest)
-          free (odest);
+          FREE (odest);
         return bit_TV_to_utf8_codepage (osrc, codepage);
       }
 #else
@@ -3840,7 +3840,7 @@ bit_utf8_to_TU (char *restrict str, const unsigned cquoted)
       /* everything above 0xf0 exceeds ucs-2, 4-6 byte seqs */
     }
   if (tstr)
-    free (tstr);
+    FREE (tstr);
   return wstr;
 }
 
@@ -4122,7 +4122,7 @@ bit_eq_TU (const char *restrict str, BITCODE_TU restrict wstr)
     return (wstr && *wstr) ? 0 : 1;
   utf8 = bit_TU_to_utf8 (wstr);
   result = utf8 ? (strcmp (str, utf8) ? 0 : 1) : 0;
-  free (utf8);
+  FREE (utf8);
   return result;
 }
 
@@ -4689,7 +4689,7 @@ bit_chain_free (Bit_Chain *dat)
         }
       else
 #endif
-        free (dat->chain);
+        FREE (dat->chain);
       dat->chain = NULL;
     }
   dat->size = 0;

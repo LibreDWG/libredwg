@@ -2588,7 +2588,7 @@ while (<$in>) {
  * \return       malloced NULL-terminated array
  *
  * Extracts all entities of this type from a block header (mspace or pspace),
- * and returns a malloced NULL-terminated array.
+ * and returns a MALLOCed NULL-terminated array.
  */
 // clang-format: off
 //< \fn Dwg_Entity_TEXT* dwg_getall_TEXT (Dwg_Object_Ref *hdr)
@@ -2611,7 +2611,7 @@ EOF
 
 /**
  * \fn Dwg_Object_OBJECT dwg_getall_OBJECT(Dwg_Data *dwg)
- * Extracts all objects of this type from a dwg, and returns a malloced
+ * Extracts all objects of this type from a dwg, and returns a MALLOCed
  * NULL-terminated array.
  */
 
@@ -2806,7 +2806,7 @@ EOF
 
 /**
  * \fn Dwg_Object_OBJECT dwg_getall_OBJECT(Dwg_Data *dwg)
- * Extracts all objects of this type from a dwg, and returns a malloced
+ * Extracts all objects of this type from a dwg, and returns a MALLOCed
  * NULL-terminated array.
  */
 
@@ -4122,41 +4122,41 @@ dwg_dynapi_subclass_name (const char *restrict type)
   if (memBEGINc (type, "Dwg_Object_"))
     {
       const size_t off = strlen ("Dwg_Object_"); // PLOTSETTINGS
-      name = strdup (&type[off]);
+      name = STRDUP (&type[off]);
       if (type[len - 1] == '*')
         name[len - off - 1] = '\0';
     }
   else if (memBEGINc (type, "Dwg_Entity_"))
     {
       const size_t off = strlen ("Dwg_Entity_");
-      name = strdup (&type[off]);
+      name = STRDUP (&type[off]);
       if (type[len - 1] == '*')
         name[len - off - 1] = '\0';
     }
   else if (memBEGINc (type, "Dwg_"))
     {
-      name = strdup (&type[4]);
+      name = STRDUP (&type[4]);
       if (type[len - 1] == '*')
         name[len - 5] = '\0';
     }
   else if (memBEGINc (type, "struct _dwg_entity_"))
     {
       const size_t off = strlen ("struct _dwg_entity_"); // TABLE
-      name = strdup (&type[off]);
+      name = STRDUP (&type[off]);
       if (type[len - 1] == '*')
         name[len - off - 1] = '\0';
     }
   else if (memBEGINc (type, "struct _dwg_object_"))
     {
       const size_t off = strlen ("struct _dwg_object_"); // CELLSTYLEMAP*, EVALUATION_GRAPH, ...
-      name = strdup (&type[off]);
+      name = STRDUP (&type[off]);
       if (type[len - 1] == '*')
         name[len - off - 1] = '\0';
     }
   else if (memBEGINc (type, "struct _dwg_")) // CellStyle*
     {
       const size_t off = strlen ("struct _dwg_");
-      name = strdup (&type[off]);
+      name = STRDUP (&type[off]);
       if (type[len - 1] == '*')
         name[len - off - 1] = '\0';
     }

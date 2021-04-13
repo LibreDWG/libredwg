@@ -207,7 +207,7 @@ ps_polyline_spline (PSDoc *ps, const Dwg_Object *obj)
   for (j = 0; j < k; j++)
     ps_bezier (ps, &b[j * degree], degree);
   PS_stroke (ps);
-  free (b);
+  FREE (b);
   return 1;
 }
 
@@ -381,9 +381,9 @@ create_postscript (Dwg_Data *dwg, char *output)
               double *bulges = dwg_object_polyline_2d_get_bulges (obj, &error);
               ps_polyline (ps, pts, bulges, numpts, pline->elevation,
                            pline->extrusion, pline->flag & 1);
-              free (bulges);
+              FREE (bulges);
             }
-          free (pts);
+          FREE (pts);
         }
       else if (obj->fixedtype == DWG_TYPE_LWPOLYLINE)
         {
@@ -398,7 +398,7 @@ create_postscript (Dwg_Data *dwg, char *output)
                     ps, pts,
                     pline->num_bulges == numpts ? pline->bulges : NULL, numpts,
                     pline->elevation, pline->extrusion, pline->flag & 512);
-              free (pts);
+              FREE (pts);
             }
         }
       else if (obj->fixedtype == DWG_TYPE_ARC)
@@ -443,6 +443,7 @@ main (int argc, char *argv[])
           { NULL, 0, NULL, 0 } };
 #endif
 
+  GC_INIT ();
   if (argc < 2)
     return usage ();
 
@@ -538,7 +539,7 @@ main (int argc, char *argv[])
   create_postscript (&dwg, outfile);
 
   printf ("Success! See the file '%s'\n", outfile);
-  free (outfile);
+  FREE (outfile);
   dwg_free (&dwg);
   return 0;
 }

@@ -511,7 +511,7 @@ polyline_width_bands (const BITCODE_2DPOINT *pts, const double *bulges,
   band_miters (b, k, closed);
   if (!k)
     {
-      free (b);
+      FREE (b);
       return 0;
     }
   *bands = b;
@@ -1028,8 +1028,8 @@ spline_to_bezier (const Dwg_Entity_SPLINE *spline, BITCODE_3DPOINT **pts)
   U = (double *)malloc ((cap + p + 1) * sizeof (double));
   if (!P || !U)
     {
-      free (P);
-      free (U);
+      FREE (P);
+      FREE (U);
       return 0;
     }
   for (i = 0; i < n; i++)
@@ -1048,15 +1048,15 @@ spline_to_bezier (const Dwg_Entity_SPLINE *spline, BITCODE_3DPOINT **pts)
         s++;
       if (s > p) // a break in the curve: not one chain of Bezier curves
         {
-          free (P);
-          free (U);
+          FREE (P);
+          FREE (U);
           return 0;
         }
       for (; s < p; s++)
         spline_insert_knot (P, &n, U, p, t);
       i += p;
     }
-  free (U);
+  FREE (U);
   *pts = P;
   return (int)((n - 1) / p);
 }
@@ -1091,8 +1091,8 @@ polyline_spline_open (const BITCODE_3DPOINT *frame, const BITCODE_BL n,
   spline.knots = (double *)malloc (spline.num_knots * sizeof (double));
   if (!spline.ctrl_pts || !spline.knots)
     {
-      free (spline.ctrl_pts);
-      free (spline.knots);
+      FREE (spline.ctrl_pts);
+      FREE (spline.knots);
       return 0;
     }
   for (i = 0; i < n; i++)
@@ -1104,8 +1104,8 @@ polyline_spline_open (const BITCODE_3DPOINT *frame, const BITCODE_BL n,
   for (i = 0; i < spline.num_knots; i++)
     spline.knots[i] = i < p ? 0.0 : i > n ? (double)(n - p) : (double)(i - p);
   num_curves = spline_to_bezier (&spline, pts);
-  free (spline.ctrl_pts);
-  free (spline.knots);
+  FREE (spline.ctrl_pts);
+  FREE (spline.knots);
   return num_curves;
 }
 
@@ -1392,12 +1392,12 @@ spline_from_fit_points (const Dwg_Entity_SPLINE *spline,
     }
   else
     {
-      free (cp);
-      free (u);
+      FREE (cp);
+      FREE (u);
     }
-  free (t);
-  free (row);
-  free (x);
+  FREE (t);
+  FREE (row);
+  FREE (x);
   return ok;
 }
 
@@ -1421,7 +1421,7 @@ point_list_add (point_list *l, const BITCODE_3DPOINT *p)
           = (BITCODE_3DPOINT *)realloc (l->pts, cap * sizeof (*pts));
       if (!pts || cap > SPLINE_MAX_POINTS)
         {
-          free (pts ? pts : l->pts);
+          FREE (pts ? pts : l->pts);
           l->pts = NULL;
           l->ok = 0;
           return;
@@ -1569,7 +1569,7 @@ bezier_chain_flatten (const BITCODE_3DPOINT *bez, const int k, const int p,
     bezier_flatten (&l, &bez[j * p], p, tol, 0);
   if (!l.ok || l.num < 2)
     {
-      free (l.pts);
+      FREE (l.pts);
       return 0;
     }
   *pts = l.pts;
@@ -1610,13 +1610,13 @@ spline_flatten (const Dwg_Entity_SPLINE *spline, const double rel_tol,
           num = (int)l.num;
         }
       else
-        free (l.pts);
+        FREE (l.pts);
     }
-  free (bez);
+  FREE (bez);
   if (s == &fit)
     {
-      free (fit.ctrl_pts);
-      free (fit.knots);
+      FREE (fit.ctrl_pts);
+      FREE (fit.knots);
     }
   return num;
 }
@@ -1825,7 +1825,7 @@ hatch_edge_spline (const Dwg_HATCH_PathSeg *seg, Dwg_Entity_SPLINE *s)
           = (BITCODE_3DPOINT *)calloc (seg->num_fitpts, sizeof (*s->fit_pts));
       if (!s->fit_pts)
         {
-          free (s->ctrl_pts);
+          FREE (s->ctrl_pts);
           s->ctrl_pts = NULL;
           return 0;
         }
@@ -1860,9 +1860,9 @@ ring_add_spline (point_list *l, const Dwg_HATCH_PathSeg *seg,
   n = spline_flatten (&s, rel_tol, &pts);
   for (i = 0; i < (BITCODE_BL)n; i++)
     ring_add (l, pts[i].x, pts[i].y, 0.0);
-  free (pts);
-  free (s.ctrl_pts);
-  free (s.fit_pts);
+  FREE (pts);
+  FREE (s.ctrl_pts);
+  FREE (s.fit_pts);
 }
 
 // Adds (x,y) to a list of defining points.
@@ -1924,7 +1924,7 @@ hatch_path_size (const Dwg_HATCH_Path *path)
     for (i = 0; path->segs && i < path->num_segs_or_paths; i++)
       box_add_edge (&l, &path->segs[i]);
   size = l.ok && l.num ? points_size (l.pts, l.num) : 0.0;
-  free (l.pts);
+  FREE (l.pts);
   return size;
 }
 
@@ -2057,7 +2057,7 @@ hatch_path_points (const Dwg_HATCH_Path *path, const double rel_tol,
     for (i = 0; path->segs && i < path->num_segs_or_paths; i++)
       ring_add_edge (&l, &path->segs[i], rel_tol, tol);
   num = ring_finish (&l, pts);
-  free (l.pts);
+  FREE (l.pts);
   return num;
 }
 

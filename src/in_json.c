@@ -153,7 +153,7 @@ static Bit_Chain *g_dat;
         size_t slen = strlen (s);                                             \
         memcpy (&_obj->nam, s, MIN (len, slen));                              \
         LOG_TRACE (#nam ": \"%.*s\"\n", len, _obj->nam);                      \
-        free (s);                                                             \
+        FREE (s);                                                             \
       }                                                                       \
     else                                                                      \
       {                                                                       \
@@ -170,7 +170,7 @@ static Bit_Chain *g_dat;
         slen = MIN (len, slen);                                               \
         memcpy (&_obj->nam, s, slen);                                         \
         LOG_TRACE (#nam ": \"%.*s\"\n", (int)slen, _obj->nam);                \
-        free (s);                                                             \
+        FREE (s);                                                             \
       }                                                                       \
   }
 #define FIELD_BINARY(nam, lenf, dxf)                                          \
@@ -189,12 +189,12 @@ static Bit_Chain *g_dat;
                &dat->chain[t->start]);                                        \
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = NULL;                                                     \
         json_advance_unknown (dat, tokens, t->type, 0);                       \
       }                                                                       \
@@ -208,12 +208,12 @@ static Bit_Chain *g_dat;
                &dat->chain[t->start]);                                        \
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = NULL;                                                     \
         json_advance_unknown (dat, tokens, t->type, 0);                       \
       }                                                                       \
@@ -226,12 +226,12 @@ static Bit_Chain *g_dat;
                &dat->chain[t->start]);                                        \
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = NULL;                                                     \
         json_advance_unknown (dat, tokens, t->type, 0);                       \
       }                                                                       \
@@ -244,12 +244,12 @@ static Bit_Chain *g_dat;
                &dat->chain[t->start]);                                        \
     if (t->type == JSMN_STRING)                                               \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = json_T (dat, tokens);                                     \
       }                                                                       \
     else                                                                      \
       {                                                                       \
-        free (_obj->nam);                                                     \
+        FREE (_obj->nam);                                                     \
         _obj->nam = NULL;                                                     \
         json_advance_unknown (dat, tokens, t->type, 0);                       \
       }                                                                       \
@@ -609,7 +609,7 @@ json_fixed_string (Bit_Chain *restrict dat, const int len,
       char *u8 = (char *)malloc (JSON_UNQUOTE_SIZE (l));
       if (!u8)
         {
-          free (str);
+          FREE (str);
           goto outofmemory;
         }
       ulen = json_unquote (u8, &dat->chain[t->start], l);
@@ -659,7 +659,7 @@ json_binary (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
     {
       LOG_ERROR ("Expected JSON STRING");
       json_advance_unknown (dat, tokens, t->type, 0);
-      free (buf);
+      FREE (buf);
       JSON_TOKENS_CHECK_OVERFLOW_NULL
       return NULL;
     }
@@ -1420,7 +1420,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             }
           else
             dwg_dynapi_header_set_value (dwg, key, &str, 1);
-          free (str);
+          FREE (str);
         }
       else if (t->type == JSMN_ARRAY
                && (strEQc (f->type, "3BD") || strEQc (f->type, "3RD")
@@ -1452,7 +1452,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               LOG_ERROR (
                   "Invalid JSON: HEADER.%s array where primitive expected",
                   f->name);
-              free (nums);
+              FREE (nums);
               tokens->index += size1;
               return 0;
             }
@@ -1476,7 +1476,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           if (!f->is_malloc)
             {
               dwg_dynapi_header_set_value (dwg, key, nums, 1);
-              free (nums);
+              FREE (nums);
             }
           else
             dwg_dynapi_header_set_value (dwg, key, &nums, 1);
@@ -1526,10 +1526,10 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
 static void
 json_clear_class (Dwg_Class *restrict klass)
 {
-  free (klass->dxfname);
-  free (klass->dxfname_u);
-  free (klass->cppname);
-  free (klass->appname);
+  FREE (klass->dxfname);
+  FREE (klass->dxfname_u);
+  FREE (klass->cppname);
+  FREE (klass->appname);
   memset (klass, 0, sizeof (Dwg_Class));
 }
 
@@ -1865,7 +1865,7 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                             *data->u.eed_0.string = '\0';
                           LOG_TRACE ("eed[%u].data.value \"%s\"\n", i, s);
                           have++; // ignore the ending NUL
-                          free (s);
+                          FREE (s);
                           // with PRE (R_2007), the size gets smaller
                           if (does_cross_unicode_datversion (dat))
                             {
@@ -1887,7 +1887,7 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       2); have += 2; // ignore the ending NUL LOG_TRACE
                       ("eed[%u].data.value \"%.*s\"\n", i, t->end - t->start,
                                      &dat->chain[t->start]);
-                          free (s);
+                          FREE (s);
                         }
                         */
                       }
@@ -1925,7 +1925,7 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                           data = obj->eed[i].data;
                         data->u.eed_4.length = len & 0xFF;
                         memcpy (&data->u.eed_4.data, s, len & 0xFF);
-                        free (s);
+                        FREE (s);
                         break;
                       }
                     case 5:
@@ -2068,7 +2068,7 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 {
                   rbuf->value.str.is_tu = 1;
                   rbuf->value.str.u.wdata = bit_utf8_to_TU (s, 0);
-                  free (s);
+                  FREE (s);
                   // the chars, not the UTF-8 bytes
                   len = bit_wcs2len (rbuf->value.str.u.wdata);
                   rbuf->value.str.size = len & 0xFFFF;
@@ -2241,14 +2241,14 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       LOG_ERROR (
                           "Invalid %s ACIS %u json format. len %d, size %d",
                           obj->name, acis_version, len - l, size);
-                      free (s);
+                      FREE (s);
                       return DWG_ERR_INVALIDTYPE;
                     }
                   if (!pos)
                     {
                       LOG_ERROR ("Invalid %s ACIS %u json format. NULL string",
                                  obj->name, acis_version);
-                      free (s);
+                      FREE (s);
                       return DWG_ERR_INVALIDTYPE;
                     }
                   if ((read = (unsigned)in_hex2bin ((unsigned char *)&s[15],
@@ -2265,7 +2265,7 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   LOG_TRACE ("%s.acis_data: %s\n", obj->name, s);
   // acis_data may contain NUL bytes, so not via dynapi, which has no
   // binary type for the TF of the objects
-  free (_obj->acis_data);
+  FREE (_obj->acis_data);
   _obj->acis_data = (BITCODE_RC *)s;
   // The buffer length, not an independently supplied JSON field, owns
   // sab_size, even if the version key occurs later.
@@ -2293,7 +2293,7 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       LOG_TRACE (" num_blocks: " FORMAT_BL " [BL]\n", 1);
       LOG_TRACE (" sab_size: %d [BL]\n", len);
       LOG_TRACE (" block_size[0]: %d [BL]\n", block_size[0]);
-      free (_obj->block_size);
+      FREE (_obj->block_size);
       _obj->block_size = block_size;
       _obj->num_blocks = 1;
     }
@@ -2325,7 +2325,7 @@ find_sizefield (const Dwg_DYNAPI_field *restrict fields,
       if (strEQ (s, f->name))
         {
           long size = 0;
-          free (s);
+          FREE (s);
           return f;
         }
     }
@@ -2339,13 +2339,13 @@ find_sizefield (const Dwg_DYNAPI_field *restrict fields,
           {
             if (strEQ (s, f->name))
               {
-                free (s);
+                FREE (s);
                 return f;
               }
           }
       }
   }
-  free (s);
+  FREE (s);
   return NULL;
 }
 
@@ -2564,7 +2564,7 @@ json_mline_num_lines (const Dwg_Object *restrict obj, const int num_lines)
         if (!nl)
           continue;
         memcpy (nl, o->verts[i].lines, old * sizeof (Dwg_MLINE_line));
-        free (o->verts[i].lines);
+        FREE (o->verts[i].lines);
         o->verts[i].lines = nl;
         o->verts[i].num_lines = new;
       }
@@ -2859,7 +2859,7 @@ json_is_inline_struct_array (const Dwg_DYNAPI_field *restrict f)
   if (!subclass)
     return false;
   size_elem = dwg_dynapi_fields_size (subclass);
-  free (subclass);
+  FREE (subclass);
   return size_elem > 0 && f->size > (unsigned)size_elem;
 }
 
@@ -3078,7 +3078,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   LOG_TRACE ("%s.%s: '%.*s'... [BINARY %" PRIuSIZE "]\n", name,
                              key, MIN ((int)len, 60), str, len);
                 }
-              free (str);
+              FREE (str);
               // the buffer sets the size field; the value.data_date of a
               // TABLE or FIELD is written as hex binary, counted by
               // data_size, and the PROXY data by data_numbits in bits.
@@ -3150,7 +3150,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                 {
                   char *old;
                   tokens->index--;
-                  free (str);
+                  FREE (str);
                   str = json_fixed_string (dat, k, tokens);
                   LOG_TRACE ("%s.%s: \"%s\" [TF %d %d]\n", name, key, str, k,
                              f->dxf);
@@ -3175,7 +3175,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   LOG_TRACE ("%s.%s: \"%s\" [TF %d %d]\n", name, key, str, k,
                              f->dxf);
                   dwg_dynapi_field_set_value (dwg, _obj, f, &str, 1);
-                  free (str);
+                  FREE (str);
                 }
             }
           else if (strEQc (f->type, "TF")) // oleclient, strings_area, ...
@@ -3195,7 +3195,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                                " of %" PRIuSIZE,
                                key, len, blen);
                   memcpy (str, buf, len);
-                  free (buf);
+                  FREE (buf);
                   if (len > k)
                     {
                       LOG_ERROR ("Illegal %s.%s length %" PRIuSIZE
@@ -3228,7 +3228,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               LOG_TRACE ("%s.%s: \"%s\" [%s] len=%d\n", name, key, str,
                          f->type, (int)len);
               dwg_dynapi_field_set_value (dwg, _obj, f, &str, 1);
-              free (str);
+              FREE (str);
             }
         }
       // arrays
@@ -3465,7 +3465,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               else
                 { // copy all values
                   dwg_dynapi_field_set_value (dwg, _obj, f, nums, 1);
-                  free (nums);
+                  FREE (nums);
                 }
             }
         }
@@ -3539,7 +3539,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               else
                 {
                   dwg_dynapi_field_set_value (dwg, _obj, f, nums, 1);
-                  free (nums);
+                  FREE (nums);
                 }
             }
         }
@@ -3595,7 +3595,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               else
                 {
                   dwg_dynapi_field_set_value (dwg, _obj, f, nums, 1);
-                  free (nums);
+                  FREE (nums);
                 }
             }
         }
@@ -3649,7 +3649,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               LOG_TRACE ("%s.%s: [%s]\n", name, key, s);
               dwg_dynapi_field_set_value (dwg, _obj, f, s, true);
             }
-          free (s);
+          FREE (s);
         }
       // the field decides, not the json: only a malloced field or an inline
       // fixed array (conn_pts[6]) takes an array of structs, an embedded
@@ -3683,7 +3683,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           if (!size_elem || !sfields)
             {
               LOG_ERROR ("Unknown subclass name %s", subclass);
-              free (subclass);
+              FREE (subclass);
               goto unknown_ent;
             }
           // an inline fixed array of structs, as conn_pts[6]: in place
@@ -3749,7 +3749,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                              t_typename[t->type], tokens->index,
                              tokens->num_tokens, subclass, __FUNCTION__,
                              __LINE__);
-                  free (subclass);
+                  FREE (subclass);
                   json_advance_unknown (dat, tokens, t->type, 0);
                   JSON_TOKENS_CHECK_OVERFLOW_ERR
                   return DWG_ERR_INVALIDTYPE;
@@ -3827,7 +3827,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                                   &elems[(k * size_elem) + f1->offset],
                                   subclass1, rest, sfields1))
                             ++tokens->index;
-                          free (subclass1);
+                          FREE (subclass1);
                         }
                     }
                   // a fixed array element, as out_edge[2]
@@ -3846,7 +3846,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           if (max_elems
               || dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1))
             LOG_TRACE ("subclass %s.%s done\n", name, key);
-          free (subclass);
+          FREE (subclass);
         }
       // A pointer field holds the address of a separately allocated struct.
       // Its slot in _obj is not an inline struct, so recursing with
@@ -3876,7 +3876,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           if (!sfields)
             {
               LOG_ERROR ("Unknown subclass name %s", subclass);
-              free (subclass);
+              FREE (subclass);
               goto unknown_ent;
             }
           LOG_TRACE ("embedded struct %s %s [%d keys]\n", subclass, key,
@@ -3928,7 +3928,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                           || !_set_struct_field (dat, obj, tokens, off,
                                                  subclass1, rest, sfields1))
                         ++tokens->index;
-                      free (subclass1);
+                      FREE (subclass1);
                     }
                 }
               if (!f1 || !f1->name) // not found
@@ -3937,7 +3937,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   ++tokens->index;
                 }
             }
-          free (subclass);
+          FREE (subclass);
         }
       else
         {
@@ -3998,7 +3998,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   || !_set_struct_field (dat, obj, tokens, off, subclass1,
                                          rest, sfields1))
                 ++tokens->index;
-              free ((char *)subclass1);
+              FREE ((char *)subclass1);
               return error | (f1->name ? 1 : 0); // found or not
             }
           f1 = dwg_dynapi_subclass_field (name, key);
@@ -4037,7 +4037,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   || !_set_struct_field (dat, obj, tokens, off, subclass1,
                                          rest, sfields1))
                 ++tokens->index;
-              free ((char *)subclass1);
+              FREE ((char *)subclass1);
               return error | (f1->name ? 1 : 0); // found or not
             }
           else
@@ -4242,19 +4242,19 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                     }
                   if (obj->tio.object)
                     {
-                      free (obj->tio.object->tio.APPID);
-                      free (obj->tio.object);
+                      FREE (obj->tio.object->tio.APPID);
+                      FREE (obj->tio.object);
                       obj->tio.object = NULL;
                     }
                   if (obj->tio.entity)
                     {
-                      free (obj->tio.entity->tio.POINT);
-                      free (obj->tio.entity);
+                      FREE (obj->tio.entity->tio.POINT);
+                      FREE (obj->tio.entity);
                       obj->tio.entity = NULL;
                     }
-                  free (obj->name);
+                  FREE (obj->name);
                   obj->name = NULL;
-                  free (obj->dxfname);
+                  FREE (obj->dxfname);
                   obj->dxfname = NULL;
                   obj->type = DWG_TYPE_FREED;
                   tokens->index--;
@@ -4280,19 +4280,19 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                     }
                   if (obj->tio.object)
                     {
-                      free (obj->tio.object->tio.APPID);
-                      free (obj->tio.object);
+                      FREE (obj->tio.object->tio.APPID);
+                      FREE (obj->tio.object);
                       obj->tio.object = NULL;
                     }
                   if (obj->tio.entity)
                     {
-                      free (obj->tio.entity->tio.POINT);
-                      free (obj->tio.entity);
+                      FREE (obj->tio.entity->tio.POINT);
+                      FREE (obj->tio.entity);
                       obj->tio.entity = NULL;
                     }
-                  free (obj->name);
+                  FREE (obj->name);
                   obj->name = NULL;
-                  free (obj->dxfname);
+                  FREE (obj->dxfname);
                   obj->dxfname = NULL;
                   obj->type = DWG_TYPE_FREED;
                   tokens->index--;
@@ -4323,10 +4323,10 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               /* Do not set obj->type/fixedtype here: valid JSON will provide a
                  proper type later. For fuzzed/invalid JSON, we handle cleanup
                  on the error path. */
-              free (obj->name);
+              FREE (obj->name);
               obj->name = strdup (name);
               // TODO alias
-              free (obj->dxfname);
+              FREE (obj->dxfname);
               obj->dxfname = strdup (name);
               tokens->index++;
               JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
@@ -4356,19 +4356,19 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                     }
                   if (obj->tio.object)
                     {
-                      free (obj->tio.object->tio.APPID);
-                      free (obj->tio.object);
+                      FREE (obj->tio.object->tio.APPID);
+                      FREE (obj->tio.object);
                       obj->tio.object = NULL;
                     }
                   if (obj->tio.entity)
                     {
-                      free (obj->tio.entity->tio.POINT);
-                      free (obj->tio.entity);
+                      FREE (obj->tio.entity->tio.POINT);
+                      FREE (obj->tio.entity);
                       obj->tio.entity = NULL;
                     }
-                  free (obj->name);
+                  FREE (obj->name);
                   obj->name = NULL;
-                  free (obj->dxfname);
+                  FREE (obj->dxfname);
                   obj->dxfname = NULL;
                   obj->type = DWG_TYPE_FREED;
                   tokens->index--;
@@ -4393,19 +4393,19 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                     }
                   if (obj->tio.object)
                     {
-                      free (obj->tio.object->tio.APPID);
-                      free (obj->tio.object);
+                      FREE (obj->tio.object->tio.APPID);
+                      FREE (obj->tio.object);
                       obj->tio.object = NULL;
                     }
                   if (obj->tio.entity)
                     {
-                      free (obj->tio.entity->tio.POINT);
-                      free (obj->tio.entity);
+                      FREE (obj->tio.entity->tio.POINT);
+                      FREE (obj->tio.entity);
                       obj->tio.entity = NULL;
                     }
-                  free (obj->name);
+                  FREE (obj->name);
                   obj->name = NULL;
-                  free (obj->dxfname);
+                  FREE (obj->dxfname);
                   obj->dxfname = NULL;
                   obj->type = DWG_TYPE_FREED;
                   tokens->index--;
@@ -4426,10 +4426,10 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               /* Do not set obj->type/fixedtype here: valid JSON will provide a
                  proper type later. For fuzzed/invalid JSON, we handle cleanup
                  on the error path. */
-              free (obj->name);
+              FREE (obj->name);
               obj->name = strdup (name);
               // if different, the alias is done via extra dxfname key (below)
-              free (obj->dxfname);
+              FREE (obj->dxfname);
               obj->dxfname = strdup (name);
               tokens->index++;
               JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
@@ -4454,11 +4454,11 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 {
                   LOG_WARN ("Ignore %s.dxfname %s, keep %s", name, dxfname,
                             obj->dxfname);
-                  free (dxfname);
+                  FREE (dxfname);
                 }
               else
                 {
-                  free (obj->dxfname);
+                  FREE (obj->dxfname);
                   obj->dxfname = dxfname ? dxfname : strdup (name);
                 }
 
@@ -4545,7 +4545,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                         LOG_WARN ("Changed wrong dxfname %s => %s",
                                   obj->dxfname, dxfname);
                     }
-                  free (obj->dxfname);
+                  FREE (obj->dxfname);
                   // keep the name of the class, with or without ACDB prefix
                   if (obj->type >= 500 && obj->type - 500 < dwg->num_classes
                       && dwg->dwg_class[obj->type - 500].dxfname
@@ -4732,7 +4732,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               buf = (BITCODE_TF)calloc (blen + 1, 1);
               if (!buf)
                 {
-                  free (hex);
+                  FREE (hex);
                   goto harderr;
                 }
               if ((read = in_hex2bin (buf, hex, blen)) != blen)
@@ -4740,14 +4740,14 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                            " of %" PRIuSIZE,
                            key, read, blen);
               buf[blen] = '\0';
-              free (hex);
+              FREE (hex);
               // the count must never exceed the buffer
               if (!obj->num_unknown_bits
                   || obj->num_unknown_bits > (BITCODE_RL)(blen * 8))
                 obj->num_unknown_bits
                     = (BITCODE_RL)(blen * 8); // minus some padding bits
               if (obj->unknown_bits)
-                free (obj->unknown_bits);
+                FREE (obj->unknown_bits);
               obj->unknown_bits = buf;
               // LOG_TRACE ("%s: '%.*s' [%s] (binary)\n", key, blen, buf,
               //            f->type);
@@ -4777,7 +4777,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                                " of %" PRIuSIZE,
                                key, read, blen);
                   buf[blen] = '\0';
-                  free (hex);
+                  FREE (hex);
                 }
               else
                 {
@@ -4789,7 +4789,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 obj->num_unknown_rest
                     = (BITCODE_RL)(blen * 8); // minus some padding bits
               if (obj->unknown_rest)
-                free (obj->unknown_rest);
+                FREE (obj->unknown_rest);
               obj->unknown_rest = buf;
               // LOG_TRACE ("%s: '%.*s' [%s] (binary)\n", key, blen, buf,
               //            f->type);
@@ -4843,7 +4843,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                           tag[sz] = '\0';
                           if (!dwg_is_valid_tag (tag))
                             LOG_WARN ("Invalid %s.tag: %s\n", obj->name, tag);
-                          free (tag);
+                          FREE (tag);
                         }
                     }
                 }
@@ -5062,8 +5062,8 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           if (!last->parent)
             last->parent = dwg;
           json_free_partial_object (last);
-          free (last->name);
-          free (last->dxfname);
+          FREE (last->name);
+          FREE (last->dxfname);
           memset (last, 0, sizeof (Dwg_Object));
           dwg->num_objects--;
         }
@@ -5091,8 +5091,8 @@ harderr:
             {
               /* Payload is stored in the union. Free the allocated block we
                  created (objsize) via the POINT alias used during parsing. */
-              free (err_obj->tio.entity->tio.POINT);
-              free (err_obj->tio.entity);
+              FREE (err_obj->tio.entity->tio.POINT);
+              FREE (err_obj->tio.entity);
             }
           err_obj->tio.entity = NULL;
         }
@@ -5100,14 +5100,14 @@ harderr:
         {
           if (err_obj->tio.object)
             {
-              free (err_obj->tio.object->tio.APPID);
-              free (err_obj->tio.object);
+              FREE (err_obj->tio.object->tio.APPID);
+              FREE (err_obj->tio.object);
             }
           err_obj->tio.object = NULL;
         }
-      free (err_obj->name);
+      FREE (err_obj->name);
       err_obj->name = NULL;
-      free (err_obj->dxfname);
+      FREE (err_obj->dxfname);
       err_obj->dxfname = NULL;
       err_obj->type = DWG_TYPE_FREED;
     }
@@ -5130,8 +5130,8 @@ typeerr:
         {
           if (err_obj->tio.entity)
             {
-              free (err_obj->tio.entity->tio.POINT);
-              free (err_obj->tio.entity);
+              FREE (err_obj->tio.entity->tio.POINT);
+              FREE (err_obj->tio.entity);
             }
           err_obj->tio.entity = NULL;
         }
@@ -5139,14 +5139,14 @@ typeerr:
         {
           if (err_obj->tio.object)
             {
-              free (err_obj->tio.object->tio.APPID);
-              free (err_obj->tio.object);
+              FREE (err_obj->tio.object->tio.APPID);
+              FREE (err_obj->tio.object);
             }
           err_obj->tio.object = NULL;
         }
-      free (err_obj->name);
+      FREE (err_obj->name);
       err_obj->name = NULL;
-      free (err_obj->dxfname);
+      FREE (err_obj->dxfname);
       err_obj->dxfname = NULL;
       err_obj->type = DWG_TYPE_FREED;
     }
@@ -5362,7 +5362,7 @@ json_R2004_Header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               memcpy (&_obj->file_ID_string, "AcFssFcAJMB\0", 12);
             }
           LOG_TRACE ("file_ID_string: \"%.*s\"\n", 12, _obj->file_ID_string);
-          free (s);
+          FREE (s);
           s = NULL;
         }
       else if (strEQc (key, "padding"))
@@ -6662,8 +6662,8 @@ static void
 json_free_globals (jsmntokens_t *tokens)
 {
   if (tokens)
-    free (tokens->tokens);
-  free (created_by);
+    FREE (tokens->tokens);
+  FREE (created_by);
 }
 
 /* Variable types, and fixed ones stored with a class (LWPOLYLINE, LAYOUT,

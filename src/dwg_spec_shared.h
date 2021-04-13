@@ -70,7 +70,7 @@
         FIELD_RC (flag, 70);                                                  \
       if (R11OPTS (4))                                                        \
         FIELD_TV (user_text, 1);                                              \
-      FREE { /* set by the DXF importer without the R11OPTS flag */           \
+      ON_FREE { /* set by the DXF importer without the R11OPTS flag */        \
         FIELD_TV (user_text, 1);                                              \
       }                                                                       \
     }                                                                         \
@@ -83,7 +83,7 @@
         VALUE_TV0 (_blockname, 2);                                            \
         free (_blockname);                                                    \
         if (blockname)                                                        \
-          free (blockname);                                                   \
+          FREE (blockname);                                                   \
         FIELD_3BD (def_pt, 10);                                               \
       }                                                                       \
       else { FIELD_3BD (extrusion, 210); }                                    \
@@ -272,9 +272,9 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
         {
           do
             {
-              FIELD_VALUE (encr_sat_data) = (char **)realloc (
+              FIELD_VALUE (encr_sat_data) = (char **)REALLOC (
                   FIELD_VALUE (encr_sat_data), (i + 1) * sizeof (char *));
-              FIELD_VALUE (block_size) = (BITCODE_BL *)realloc (
+              FIELD_VALUE (block_size) = (BITCODE_BL *)REALLOC (
                   FIELD_VALUE (block_size), (i + 1) * sizeof (BITCODE_BL));
               if (!FIELD_VALUE (encr_sat_data) || !FIELD_VALUE (block_size))
                 return DWG_ERR_OUTOFMEM;
@@ -309,13 +309,13 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
                  && AVAIL_BITS (dat) >= 16); // crc RS
           if (!FIELD_VALUE (encr_sat_data) || !FIELD_VALUE (block_size))
             {
-              free (FIELD_VALUE (block_size));
-              free (FIELD_VALUE (encr_sat_data));
+              FREE (FIELD_VALUE (block_size));
+              FREE (FIELD_VALUE (encr_sat_data));
               return DWG_ERR_VALUEOUTOFBOUNDS;
             }
 
           // de-obfuscate SAT data
-          FIELD_VALUE (acis_data) = (BITCODE_RC *)malloc (total_size + 1);
+          FIELD_VALUE (acis_data) = (BITCODE_RC *)MALLOC (total_size + 1);
           num_blocks = i - 1;
           FIELD_VALUE (num_blocks) = num_blocks;
           // The terminating slot holds no data, the consumers walk
@@ -434,10 +434,10 @@ decode_surface_extra_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *obj)
   const int error = decode_3dsolid_ex (dat, hdl_dat, obj, &extra, 1);
   if (extra.encr_sat_data)
     for (i = 0; i <= extra.num_blocks; i++)
-      free (extra.encr_sat_data[i]);
-  free (extra.encr_sat_data);
-  free (extra.block_size);
-  free (extra.acis_data);
+      FREE (extra.encr_sat_data[i]);
+  FREE (extra.encr_sat_data);
+  FREE (extra.block_size);
+  FREE (extra.acis_data);
   return error;
 }
 
@@ -541,11 +541,11 @@ acsh_acis_free_tmp (Dwg_Entity_3DSOLID *restrict tmp)
   if (tmp->encr_sat_data)
     {
       for (i = 0; i <= tmp->num_blocks; i++)
-        free (tmp->encr_sat_data[i]);
-      free (tmp->encr_sat_data);
+        FREE (tmp->encr_sat_data[i]);
+      FREE (tmp->encr_sat_data);
     }
-  free (tmp->block_size);
-  free (tmp->acis_data);
+  FREE (tmp->block_size);
+  FREE (tmp->acis_data);
 }
 
 #endif
@@ -606,9 +606,9 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
           sizes = (BITCODE_BL *)calloc (nb + 1, sizeof (BITCODE_BL));
           if (!sat || !blocks || !sizes)
             {
-              free (sat);
-              free (blocks);
-              free (sizes);
+              FREE (sat);
+              FREE (blocks);
+              FREE (sizes);
               return DWG_ERR_OUTOFMEM;
             }
           total = 0;
@@ -617,11 +617,11 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
               memcpy (&sat[total], FIELD_VALUE (encr_sat_data[i]),
                       FIELD_VALUE (block_size[i]));
               total += FIELD_VALUE (block_size[i]);
-              free (FIELD_VALUE (encr_sat_data[i]));
+              FREE (FIELD_VALUE (encr_sat_data[i]));
             }
-          free (FIELD_VALUE (encr_sat_data));
-          free (FIELD_VALUE (block_size));
-          free (FIELD_VALUE (acis_data));
+          FREE (FIELD_VALUE (encr_sat_data));
+          FREE (FIELD_VALUE (block_size));
+          FREE (FIELD_VALUE (acis_data));
           for (i = 0; i < nb; i++)
             {
               sizes[i] = total - off > 4096 ? 4096 : total - off;
@@ -710,7 +710,7 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
           /*
           if (num_blocks > FIELD_VALUE (num_blocks))
             {
-              FIELD_VALUE (block_size) = (BITCODE_BL*)realloc (FIELD_VALUE
+              FIELD_VALUE (block_size) = (BITCODE_BL*)REALLOC (FIELD_VALUE
           (block_size), (num_blocks + 1) * sizeof (BITCODE_BL)); FIELD_VALUE
           (num_blocks) = num_blocks;
             }
@@ -973,7 +973,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
       {                                                                       \
         /* a decoded NULL handle belongs to the entity */                     \
         if (!FIELD_VALUE (history_id)->handleref.is_global)                   \
-          free (FIELD_VALUE (history_id));                                    \
+          FREE (FIELD_VALUE (history_id));                                    \
         FIELD_VALUE (history_id) = NULL;                                      \
       }                                                                       \
   }                                                                           \
@@ -992,7 +992,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
              && (!IF_IS_ENCODER || FIELD_VALUE (history_id))) {               \
       FIELD_HANDLE (history_id, 3, 350);                                      \
   }                                                                           \
-  FREE { FIELD_HANDLE (history_id, 3, 350); }
+  ON_FREE { FIELD_HANDLE (history_id, 3, 350); }
 
 /* The ACIS of the sweep entity (path 0) or the path entity (path 1) of the
    ACSH_SWEEP_CLASS and ACSH_EXTRUSION_CLASS only exists in the decoder,
@@ -1074,7 +1074,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
           else                                                                \
             FIELD_T (value.data_string, 1);                                   \
           /* the DXF importer stores it by the target version */              \
-          FREE {                                                              \
+          ON_FREE {                                                              \
             FIELD_T (value.data_string, 1);                                   \
             FIELD_BINARY (value.data_date, FIELD_VALUE (value.data_size), 310); \
           }                                                                   \

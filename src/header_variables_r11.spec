@@ -133,7 +133,7 @@
   FIELD_RS (ATTMODE, 70);
   DECODER {
     if (FIELD_VALUE (MENU)) // already created by add_Document
-      free (FIELD_VALUE (MENU));
+      FREE (FIELD_VALUE (MENU));
   }
   // cppcheck-suppress doubleFree
   FIELD_TFv (MENU, 15, 1); // optionally extended by MENUEXT below
@@ -308,7 +308,7 @@
   FIELD_RS (HANDLING, 70); // use new HEX handles (should be RC)
 #ifdef IS_DECODER
   {
-    _obj->HANDSEED = (BITCODE_H)calloc(1, sizeof(Dwg_Object_Ref));
+    _obj->HANDSEED = (BITCODE_H)CALLOC (1, sizeof (Dwg_Object_Ref));
     _obj->HANDSEED->handleref.code = 0;
     _obj->HANDSEED->handleref.size = 8;
     _obj->HANDSEED->handleref.value = bit_read_RLL_BE (dat);
@@ -368,16 +368,16 @@
   FIELD_RD (unit4_ratio, 0);
   DECODER {
     // a failed read below must not leave them dangling
-    free (FIELD_VALUE (unit1_name));
+    FREE (FIELD_VALUE (unit1_name));
     FIELD_VALUE (unit1_name) = NULL;
-    free (FIELD_VALUE (unit2_name));
+    FREE (FIELD_VALUE (unit2_name));
     FIELD_VALUE (unit2_name) = NULL;
-    free (FIELD_VALUE (unit3_name));
+    FREE (FIELD_VALUE (unit3_name));
     FIELD_VALUE (unit3_name) = NULL;
-    free (FIELD_VALUE (unit4_name));
+    FREE (FIELD_VALUE (unit4_name));
     FIELD_VALUE (unit4_name) = NULL;
   }
-  FREE {
+  ON_FREE {
     FIELD_TV (unit1_name, 0);
     FIELD_TV (unit2_name, 0);
     FIELD_TV (unit3_name, 0);
