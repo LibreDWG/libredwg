@@ -153,7 +153,7 @@ main (int argc, char *argv[])
         }
       if (fread (buf, 1, len, in) != len)
         {
-          free (buf);
+          FREE (buf);
           fclose (in);
           return 1;
         }
@@ -174,16 +174,16 @@ main (int argc, char *argv[])
         {
           fprintf (stderr, "Failed to read JSON input\n");
           if (dat.chain != orig_buf)
-            free (dat.chain);
-          free (orig_buf);
+            FREE (dat.chain);
+          FREE (orig_buf);
           dwg_free (&dwg);
           return 1;
         }
 #else
       fprintf (stderr, "JSON not supported\n");
       if (dat.chain != orig_buf)
-        free (dat.chain);
-      free (orig_buf);
+        FREE (dat.chain);
+      FREE (orig_buf);
       return 1;
 #endif
     }
@@ -195,16 +195,16 @@ main (int argc, char *argv[])
         {
           fprintf (stderr, "Failed to read DXF input\n");
           if (dat.chain != orig_buf)
-            free (dat.chain);
-          free (orig_buf);
+            FREE (dat.chain);
+          FREE (orig_buf);
           dwg_free (&dwg);
           return 1;
         }
 #else
       fprintf (stderr, "DXF not supported\n");
       if (dat.chain != orig_buf)
-        free (dat.chain);
-      free (orig_buf);
+        FREE (dat.chain);
+      FREE (orig_buf);
       return 1;
 #endif
     }
@@ -229,8 +229,8 @@ main (int argc, char *argv[])
         {
           fprintf (stderr, "Failed to write JSON output\n");
           if (dat.chain != orig_buf)
-            free (dat.chain);
-          free (orig_buf);
+            FREE (dat.chain);
+          FREE (orig_buf);
           dwg_free (&dwg);
           if (outf != stdout)
             fclose (outf);
@@ -239,8 +239,8 @@ main (int argc, char *argv[])
 #else
       fprintf (stderr, "JSON not supported\n");
       if (dat.chain != orig_buf)
-        free (dat.chain);
-      free (orig_buf);
+        FREE (dat.chain);
+      FREE (orig_buf);
       dwg_free (&dwg);
       if (outf != stdout)
         fclose (outf);
@@ -255,8 +255,8 @@ main (int argc, char *argv[])
         {
           fprintf (stderr, "Failed to write DXF output\n");
           if (dat.chain != orig_buf)
-            free (dat.chain);
-          free (orig_buf);
+            FREE (dat.chain);
+          FREE (orig_buf);
           dwg_free (&dwg);
           if (outf != stdout)
             fclose (outf);
@@ -265,8 +265,8 @@ main (int argc, char *argv[])
 #else
       fprintf (stderr, "DXF not supported\n");
       if (dat.chain != orig_buf)
-        free (dat.chain);
-      free (orig_buf);
+        FREE (dat.chain);
+      FREE (orig_buf);
       dwg_free (&dwg);
       if (outf != stdout)
         fclose (outf);
@@ -275,8 +275,8 @@ main (int argc, char *argv[])
     }
 
   if (dat.chain != orig_buf)
-    free (dat.chain);
-  free (orig_buf);
+    FREE (dat.chain);
+  FREE (orig_buf);
   dwg_free (&dwg);
   if (outf != stdout)
     fclose (outf);

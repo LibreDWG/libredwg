@@ -244,7 +244,7 @@ aec_streq (const BITCODE_T str, const char *text)
 #endif
 #ifdef IS_FREE
 #  define AEC_FREE(name)                                                      \
-    free (_obj->name);                                                        \
+    FREE (_obj->name);                                                        \
     _obj->name = NULL
 #else
 #  define AEC_FREE(name)
@@ -486,7 +486,7 @@ aec_streq (const BITCODE_T str, const char *text)
                                          hdl_dat, str_dat, (Dwg_Object *)obj)
 #if defined (IS_FREE)
 #  define AEC_IMPOBJ_END                                                      \
-    free (_obj->obj);                                                         \
+    FREE (_obj->obj);                                                         \
     _obj->obj = NULL;
 #elif defined (IS_DECODER)
 #  define AEC_IMPOBJ_END aec_depth--;

@@ -30,7 +30,7 @@
         {                                                                \
           const int _off = (d) - (dest);                                 \
           char *_new                                                     \
-              = (char *)realloc ((dest), (len) + (sizeof(s) - 1) + 10);  \
+              = (char *)REALLOC ((dest), (len) + (sizeof(s) - 1) + 10);  \
           if (!_new)                                                     \
             return NULL;                                                 \
           (dest) = _new;                                                 \
@@ -52,7 +52,7 @@ htmlescape (const char *restrict src, const Dwg_Codepage cp)
   if (!src)
     return NULL;
   len = strlen (src) + 10;
-  d = (char *)calloc (len, 1);
+  d = (char *)CALLOC (len, 1);
   if (!d)
     return NULL;
   s = (unsigned char *)src;
@@ -93,7 +93,7 @@ htmlescape (const char *restrict src, const Dwg_Codepage cp)
             if (end - d <= 16)
               {
                 const int _off = d - dest;
-                char *_new = (char *)realloc (dest, len + 16);
+                char *_new = (char *)REALLOC (dest, len + 16);
                 if (!_new)
                   return NULL;
                 dest = _new;
@@ -140,7 +140,7 @@ htmlwescape (BITCODE_TU wstr)
   while ((c = *tmp++))
     len++;
   len += 16;
-  d = dest = (char *)calloc (len, 1);
+  d = dest = (char *)CALLOC (len, 1);
   if (!d)
     return NULL;
   end = dest + len;
@@ -177,7 +177,7 @@ htmlwescape (BITCODE_TU wstr)
           if (end - d <= 16)
             {
               const int _off = d - dest;
-              char *_new = (char *)realloc (dest, len + 16);
+              char *_new = (char *)REALLOC (dest, len + 16);
               if (!_new)
                 return NULL;
               dest = _new;
@@ -214,7 +214,7 @@ htmlutf8escape (const char *restrict utf8)
   if (!utf8)
     return NULL;
   len = strlen (utf8) * 2 + 16;
-  d = (char *)calloc (len, 1);
+  d = (char *)CALLOC (len, 1);
   if (!d)
     return NULL;
   s = (const unsigned char *)utf8;
@@ -249,7 +249,7 @@ htmlutf8escape (const char *restrict utf8)
             if (end - d <= 4)
               {
                 const int _off = d - dest;
-                char *_new = (char *)realloc (dest, len + 16);
+                char *_new = (char *)REALLOC (dest, len + 16);
                 if (!_new)
                   return NULL;
                 dest = _new;
@@ -278,7 +278,7 @@ mtext_plaintext (const char *restrict src)
   if (!src)
     return NULL;
   len = strlen (src) + 10;
-  d = (char *)calloc (len, 1);
+  d = (char *)CALLOC (len, 1);
   if (!d)
     return NULL;
   s = src;
@@ -289,7 +289,7 @@ mtext_plaintext (const char *restrict src)
       if (end - d <= 8)
         {
           const int _off = d - dest;
-          char *_new = (char *)realloc (dest, len + 16);
+          char *_new = (char *)REALLOC (dest, len + 16);
           if (!_new)
             return NULL;
           dest = _new;
@@ -405,7 +405,7 @@ mtext_escape_line (const char *restrict line)
   if (!line)
     return NULL;
   len = strlen (line) * 2 + 16;
-  d = (char *)calloc (len, 1);
+  d = (char *)CALLOC (len, 1);
   if (!d)
     return NULL;
   s = line;
@@ -446,7 +446,7 @@ mtext_escape_line (const char *restrict line)
                   if (end - d <= 4)
                     {
                       const int _off = d - dest;
-                      char *_new = (char *)realloc (dest, len + 16);
+                      char *_new = (char *)REALLOC (dest, len + 16);
                       if (!_new)
                         return NULL;
                       dest = _new;
@@ -491,7 +491,7 @@ mtext_escape_line (const char *restrict line)
             if (end - d <= 4)
               {
                 const int _off = d - dest;
-                char *_new = (char *)realloc (dest, len + 16);
+                char *_new = (char *)REALLOC (dest, len + 16);
                 if (!_new)
                   return NULL;
                 dest = _new;
@@ -530,7 +530,7 @@ mtext_wrap_text (const char *restrict text, double width, double text_height,
   if (width <= 0.0)
     width = 1e9; // no wrapping
   len = strlen (text) + 16;
-  d = (char *)calloc (len, 1);
+  d = (char *)CALLOC (len, 1);
   if (!d)
     return NULL;
   s = text;
@@ -544,7 +544,7 @@ mtext_wrap_text (const char *restrict text, double width, double text_height,
       if (end - d <= 8)
         {
           const int _off = d - dest;
-          char *_new = (char *)realloc (dest, len + 16);
+          char *_new = (char *)REALLOC (dest, len + 16);
           if (!_new)
             return NULL;
           dest = _new;

@@ -374,8 +374,8 @@ rs_encode_page (const unsigned char *src, const size_t size_comp,
   out = (unsigned char *)calloc (block_count, 255);
   if (!pe || !out)
     {
-      free (pe);
-      free (out);
+      FREE (pe);
+      FREE (out);
       return NULL;
     }
   for (r = 0; r < repeat; r++)
@@ -392,7 +392,7 @@ rs_encode_page (const unsigned char *src, const size_t size_comp,
       for (j = 0; j < 255; j++)
         out[i + j * block_count] = blk[j];
     }
-  free (pe);
+  FREE (pe);
   *nblocks = block_count;
   return out;
 }
@@ -576,9 +576,9 @@ compress_r2007 (unsigned char *restrict out, const unsigned char *restrict src,
   tok = (Token *)malloc ((n / 3 + 2) * sizeof (Token));
   if (!head || !prev || !tok)
     {
-      free (head);
-      free (prev);
-      free (tok);
+      FREE (head);
+      FREE (prev);
+      FREE (tok);
       return DWG_ERR_OUTOFMEM;
     }
   memset (head, 0xff, 0x8000 * sizeof (uint32_t));
@@ -661,9 +661,9 @@ compress_r2007 (unsigned char *restrict out, const unsigned char *restrict src,
       *outlen = pos;
   }
 done:
-  free (head);
-  free (prev);
-  free (tok);
+  FREE (head);
+  FREE (prev);
+  FREE (tok);
   return 0;
 }
 
@@ -757,18 +757,18 @@ make_data_page (Page *restrict page, const Crc64 *restrict crc,
   *crc64 = crc64_calc (crc, 0, crc_seed1 (0, (uint32_t)*size_comp), payload,
                        *size_comp);
   rs = rs_encode_page (payload, *size_comp, 1, 251, &block_count);
-  free (cbuf);
+  FREE (cbuf);
   if (!rs)
     return DWG_ERR_OUTOFMEM;
   page->size = ROUND32 (block_count * 255);
   page->data = (unsigned char *)calloc (1, page->size);
   if (!page->data)
     {
-      free (rs);
+      FREE (rs);
       return DWG_ERR_OUTOFMEM;
     }
   memcpy (page->data, rs, block_count * 255);
-  free (rs);
+  FREE (rs);
   return 0;
 }
 
@@ -802,18 +802,18 @@ make_system_page (Page *restrict page, const Crc64 *restrict crc,
   aligned = ROUND8 (plen);
   page->repeat = (int)((pagesize / 255 * 239) / aligned);
   rs = rs_encode_page (payload, plen, page->repeat, 239, &block_count);
-  free (cbuf);
+  FREE (cbuf);
   if (!rs)
     return DWG_ERR_OUTOFMEM;
   page->size = pagesize;
   page->data = (unsigned char *)calloc (1, page->size);
   if (!page->data)
     {
-      free (rs);
+      FREE (rs);
       return DWG_ERR_OUTOFMEM;
     }
   memcpy (page->data, rs, block_count * 255);
-  free (rs);
+  FREE (rs);
   return 0;
 }
 
@@ -907,8 +907,8 @@ free_pages (Page *pages, const int n)
 {
   int i;
   for (i = 0; i < n; i++)
-    free (pages[i].data);
-  free (pages);
+    FREE (pages[i].data);
+  FREE (pages);
 }
 
 static void
@@ -917,15 +917,15 @@ free_secs (Sec *secs, const int n)
   int i;
   for (i = 0; i < n; i++)
     {
-      free (secs[i].uncomp_size);
-      free (secs[i].comp_size);
-      free (secs[i].offset);
-      free (secs[i].size);
-      free (secs[i].id);
-      free (secs[i].checksum);
-      free (secs[i].crc);
+      FREE (secs[i].uncomp_size);
+      FREE (secs[i].comp_size);
+      FREE (secs[i].offset);
+      FREE (secs[i].size);
+      FREE (secs[i].id);
+      FREE (secs[i].checksum);
+      FREE (secs[i].crc);
     }
-  free (secs);
+  FREE (secs);
 }
 
 /* The sections map: for each section its description, the UTF-16LE name, and
@@ -1186,8 +1186,8 @@ encode_r2007 (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
         put_le64 (p + 8, (uint64_t)sm[i].id);
         p += 16;
       }
-    free (pm[0].data);
-    free (pm[1].data);
+    FREE (pm[0].data);
+    FREE (pm[1].data);
     pm[0].data = pm[1].data = NULL;
     error |= make_system_page (&pm[0], &crc, map, map_size);
     error |= make_system_page (&pm[1], &crc, map, map_size);
@@ -1312,11 +1312,11 @@ done:
   bit_chain_free (&tmp);
   free_pages (pages, num_data_pages + 4);
   free_secs (secs, num_secs);
-  free (map);
-  free (secmap);
-  free (pm[0].data);
-  free (pm[1].data);
-  free (sm[0].data);
-  free (sm[1].data);
+  FREE (map);
+  FREE (secmap);
+  FREE (pm[0].data);
+  FREE (pm[1].data);
+  FREE (sm[0].data);
+  FREE (sm[1].data);
   return error;
 }

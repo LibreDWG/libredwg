@@ -121,8 +121,8 @@ upgrade_REPEAT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   stack = (BITCODE_BL *)calloc (repeats, sizeof (*stack));
   if (!spans || !stack)
     {
-      free (spans);
-      free (stack);
+      FREE (spans);
+      FREE (stack);
       return DWG_ERR_OUTOFMEM;
     }
   for (i = 0; i < n; i++)
@@ -267,21 +267,21 @@ upgrade_REPEAT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       blockref = dwg_add_handleref (dwg, 5, block_handle, NULL);
       if (!insert || !insert_name || !insert_dxfname || !blockref)
         {
-          free (insert);
+          FREE (insert);
           if (dwg->opts & DWG_OPTS_INJSON)
-            free (insert_name);
+            FREE (insert_name);
           if (dwg->opts & DWG_OPTS_IN)
-            free (insert_dxfname);
+            FREE (insert_dxfname);
           error = DWG_ERR_OUTOFMEM;
           goto done;
         }
       repeat = &dwg->object[first];
       ent = repeat->tio.entity;
       if (dwg->opts & DWG_OPTS_IN)
-        free (repeat->dxfname);
+        FREE (repeat->dxfname);
       if (dwg->opts & DWG_OPTS_INJSON)
-        free (repeat->name);
-      free (ent->tio.REPEAT);
+        FREE (repeat->name);
+      FREE (ent->tio.REPEAT);
       repeat->name = insert_name;
       repeat->dxfname = insert_dxfname;
       if (dat->version < R_13b1)
@@ -347,8 +347,8 @@ upgrade_REPEAT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       dwg_resolve_objectrefs_silent (dwg);
     }
 done:
-  free (spans);
-  free (stack);
+  FREE (spans);
+  FREE (stack);
   return error;
 }
 
@@ -370,7 +370,7 @@ table_value_text (const Dwg_TABLE_value *restrict value)
       for (size_t i = 0; i < n; i++)
         tu[i] = (BITCODE_RS)(b[2 * i] | (b[2 * i + 1] << 8));
       s = bit_TU_to_T ((BITCODE_TU)tu);
-      free (tu);
+      FREE (tu);
       return s;
     }
   if (!bit_empty_T (value->value_string))
@@ -402,7 +402,7 @@ table_cell_string_value (Dwg_TABLE_Cell *restrict cell)
     n++;
   if (!n)
     {
-      free (tu);
+      FREE (tu);
       return;
     }
   b = (unsigned char *)calloc (n * 2 + 2, 1);
@@ -419,7 +419,7 @@ table_cell_string_value (Dwg_TABLE_Cell *restrict cell)
       cell->value.data_type = 4;
       cell->value.value_string = bit_dup_T (cell->text_value);
     }
-  free (tu);
+  FREE (tu);
 }
 
 // Project the overridden rotation and text height of a R2010+ content
@@ -500,9 +500,9 @@ downconvert_TABLE (Dwg_Object *restrict obj)
   if (!_obj->col_widths || !_obj->row_heights || !_obj->cells)
     {
       LOG_ERROR ("Out of memory");
-      free (_obj->col_widths);
-      free (_obj->row_heights);
-      free (_obj->cells);
+      FREE (_obj->col_widths);
+      FREE (_obj->row_heights);
+      FREE (_obj->cells);
       _obj->col_widths = NULL;
       _obj->row_heights = NULL;
       _obj->cells = NULL;
@@ -1092,7 +1092,7 @@ fix_mtext_hatch (Dwg_Data *restrict dwg)
           if (nw)
             {
               LOG_TRACE ("MTEXT.text: converted LF to \\P\n");
-              free (mt->text);
+              FREE (mt->text);
               mt->text = nw;
             }
         }
@@ -1230,7 +1230,7 @@ upconvert_standard_names (Dwg_Data *restrict dwg)
                   if (!dup)
                     return;
                   LOG_TRACE ("DICTIONARY.texts[%u] => %s\n", j, newname);
-                  free (_dict->texts[j]);
+                  FREE (_dict->texts[j]);
                   _dict->texts[j] = dup;
                 }
             }
@@ -1573,7 +1573,7 @@ lwpolyline_to_polyline (Dwg_Data *restrict dwg, const BITCODE_BL idx)
       memmove (&dwg->object[idx + m], &dwg->object[idx + 1],
                c * sizeof (Dwg_Object));
       memcpy (&dwg->object[idx], tmp, m * sizeof (Dwg_Object));
-      free (tmp);
+      FREE (tmp);
     }
   else
     memmove (&dwg->object[idx], &dwg->object[idx + 1],
@@ -2897,7 +2897,7 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
           has_text = true;
       if (!old || !has_text)
         {
-          free (old);
+          FREE (old);
           _obj->strings_area = NULL;
           _obj->has_strings_area = 0;
           return;
@@ -2906,7 +2906,7 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
       if (!_obj->strings_area)
         {
           _obj->has_strings_area = 0;
-          free (old);
+          FREE (old);
           return;
         }
       _obj->has_strings_area = 1;
@@ -2914,7 +2914,7 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
         {
           _obj->strings_area[i * 2] = old[i];
         }
-      free (old);
+      FREE (old);
     }
   else if (size == 512 && !is_wide)
     {
@@ -2926,9 +2926,9 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
       if (!_obj->strings_area || !old)
         { // all empty
           if (old)
-            free (old);
+            FREE (old);
           if (_obj->strings_area)
-            free (_obj->strings_area);
+            FREE (_obj->strings_area);
           _obj->strings_area = NULL;
           return;
         }
@@ -2937,6 +2937,6 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
         {
           _obj->strings_area[i] = old[i * 2];
         }
-      free (old);
+      FREE (old);
     }
 }

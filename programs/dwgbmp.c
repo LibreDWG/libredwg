@@ -126,7 +126,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
     {
       fprintf (stderr, "Unable to read file %s. ERROR 0x%x\n", dwgfile, error);
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmp_free_dwg (&dwg);
       return 1; // the error codes do not fit into an exit status
     }
@@ -141,7 +141,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
     {
       fprintf (stderr, "No thumbnail image in %s\n", dwgfile);
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmp_free_dwg (&dwg);
       return 0;
     }
@@ -155,7 +155,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
     {
       fprintf (stderr, "Empty thumbnail data in %s\n", dwgfile);
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmp_free_dwg (&dwg);
       return -3;
     }
@@ -166,14 +166,14 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
                " size " FORMAT_RL " > %" PRIuSIZE "\n",
                dwgfile, size, dwg.thumbnail.size);
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmp_free_dwg (&dwg);
       return -3;
     }
   if (type != 2 && *typename)
     {
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmpfile = suffix (dwgfile, typename);
     }
 
@@ -184,7 +184,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       fprintf (stderr, "Unable to write thumbnail file '%s': %s\n", bmpfile,
                output_error ());
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmp_free_dwg (&dwg);
       return -4;
     }
@@ -210,7 +210,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       if (!retval)
         {
           if (must_free)
-            free (bmpfile);
+            FREE (bmpfile);
           bmp_free_dwg (&dwg);
           perror ("writing BMP file_size");
           fclose (fh);
@@ -224,7 +224,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
   if (!retval)
     {
       if (must_free)
-        free (bmpfile);
+        FREE (bmpfile);
       bmp_free_dwg (&dwg);
       perror ("writing thumbnail data");
       return 1;
@@ -233,7 +233,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
   printf ("Success. Written thumbnail image to '%s'\n", bmpfile);
   bmp_free_dwg (&dwg);
   if (must_free)
-    free (bmpfile);
+    FREE (bmpfile);
   return 0;
 }
 

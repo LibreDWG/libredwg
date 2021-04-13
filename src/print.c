@@ -28,6 +28,7 @@
 #include "decode.h"
 #include "classes.h"
 #include "print.h"
+#include "free.h"
 
 #define DWG_LOGLEVEL DWG_LOGLEVEL_TRACE
 #include "logging.h"
