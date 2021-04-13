@@ -1071,21 +1071,21 @@ bit_utf8_to_TU_tests (void)
     pass ();
   else
     fail ("bit_utf8_to_TU U+00CB => %2X%2X", p[0], p[1]);
-  free (p);
+  FREE (p);
 
   p = bit_utf8_to_TU ((char *)"█", 0); // \xe2\x96\x88
   if (*p == 0x2588 && !p[1])
     pass ();
   else
     fail ("bit_utf8_to_TU U+2588 => %2X%2X", p[0], p[1]);
-  free (p);
+  FREE (p);
 
   p = bit_utf8_to_TU ((char *)"δ", 0); // "\xce\xb4"
   if (*p == 0x03B4 && !p[1])
     pass ();
   else
     fail ("bit_utf8_to_TU U+03B4 => %2X%2X", p[0], p[1]);
-  free (p);
+  FREE (p);
 
   p = bit_utf8_to_TU ((char *)"😀", 0); // U+1F600, a surrogate pair
   s = bit_TU_to_utf8 (p);
@@ -1093,20 +1093,20 @@ bit_utf8_to_TU_tests (void)
     pass ();
   else
     fail ("bit_utf8_to_TU U+1F600 => %2X%2X => %s", p[0], p[1], s);
-  free (s);
-  free (p);
+  FREE (s);
+  FREE (p);
 }
 
 static void
 bit_TV_to_utf8_tests (void)
 {
   char *p;
-  char *srcu = strdup ("Test\\U+0234\\U+D83D\\U+DE00");
+  char *srcu = STRDUP ("Test\\U+0234\\U+D83D\\U+DE00");
   const char *src1 = "Test\xc4";        // Ä
   const char *src2 = "Test\xc6";        // Ć \U+0106
   const char *src7 = "Test\xd3";        // Σ
   // echo -n "시험" | iconv -f utf8 -t cp949 | od -t x1
-  char *src_kor = strdup ("\xbd\xc3\xc7\xe8");
+  char *src_kor = STRDUP ("\xbd\xc3\xc7\xe8");
 
   ok ("bit_TV_to_utf8_tests init");
   p = bit_TV_to_utf8 ((char *)srcu, CP_ISO_8859_1);
@@ -1121,8 +1121,8 @@ bit_TV_to_utf8_tests (void)
       printf ("\n");
     }
   if (p != srcu)
-    free (p);
-  free (srcu);
+    FREE (p);
+  FREE (srcu);
 
   p = bit_TV_to_utf8 ((char *)src1, CP_ISO_8859_1);
   if (strEQc (p, "TestÄ")) // \xc3\x84 as utf-8
@@ -1130,7 +1130,7 @@ bit_TV_to_utf8_tests (void)
   else
     fail ("bit_TV_to_utf8 %s ISO_8859_1", p);
   if (p != src1)
-    free (p);
+    FREE (p);
 
   p = bit_TV_to_utf8 ((char *)src2, CP_ISO_8859_2);
   if (strEQc (p, "TestĆ"))
@@ -1138,7 +1138,7 @@ bit_TV_to_utf8_tests (void)
   else
     fail ("bit_TV_to_utf8 %s ISO_8859_2", p);
   if (p != src2)
-    free (p);
+    FREE (p);
 
   p = bit_TV_to_utf8 ((char *)src7, CP_ISO_8859_7);
   if (strEQc (p, "TestΣ"))
@@ -1146,7 +1146,7 @@ bit_TV_to_utf8_tests (void)
   else
     fail ("bit_TV_to_utf8 %s ISO_8859_7", p);
   if (p != src7)
-    free (p);
+    FREE (p);
 
   p = bit_TV_to_utf8 (src_kor, CP_CP949);
   // echo "시험" | od -t x1
@@ -1162,8 +1162,8 @@ bit_TV_to_utf8_tests (void)
       printf ("\n");
     }
   if (p != src_kor)
-    free (p);
-  free (src_kor);
+    FREE (p);
+  FREE (src_kor);
 
   // \x8e is undefined in CP1255: iconv fails, the table fallback keeps it
   // as U+008E. \x85 is U+2026, 3 bytes in UTF-8: the result must not be
@@ -1186,7 +1186,7 @@ bit_TV_to_utf8_tests (void)
         printf ("\\x%02x", (unsigned char)p[i]);
       printf ("\n");
     }
-  free (p);
+  FREE (p);
 
   p = bit_TV_to_utf8 ("0\\M+18382", CP_ANSI_932); // MO
   if (strEQc (p, "0モ") || strEQc (p, "0\xe3\x83\xa2"))
@@ -1198,7 +1198,7 @@ bit_TV_to_utf8_tests (void)
         printf ("\\x%02x", (unsigned char)p[i]);
       printf ("\n");
     }
-  free (p);
+  FREE (p);
 
   /* --- Aliasing-return contract regression (PR #1250) ---
      bit_TV_to_utf8 documents (and the dxf_CMC / VALUE_TV call sites
@@ -1225,7 +1225,7 @@ bit_TV_to_utf8_tests (void)
               "to src %p, got %p",
               (const void *)ascii_src, (const void *)aliased);
         if (aliased && aliased != ascii_src)
-          free (aliased);
+          FREE (aliased);
       }
   }
 
@@ -1246,7 +1246,7 @@ bit_TV_to_utf8_tests (void)
               "to src %p, got %p",
               (const void *)empty_src, (const void *)aliased_empty);
         if (aliased_empty && aliased_empty != empty_src)
-          free (aliased_empty);
+          FREE (aliased_empty);
       }
   }
 
@@ -1268,7 +1268,7 @@ bit_TV_to_utf8_tests (void)
         ok ("bit_TV_to_utf8_tests CP_UNDEFINED returned a copy "
             "(also valid; aliasing is opportunistic on this build)");
         if (aliased_r11)
-          free (aliased_r11);
+          FREE (aliased_r11);
       }
   }
   /* --- iconv NUL-termination regression (commit dc8e3509) ---
@@ -1294,7 +1294,7 @@ bit_TV_to_utf8_tests (void)
           ok ("bit_TV_to_utf8 iconv NUL-term");
       }
     if (p != sjis_input)
-      free (p);
+      FREE (p);
   }
 
   /* --- GHSA-5p98-8245-6hxq: const-input write / crash on iconv error ---
@@ -1314,7 +1314,7 @@ bit_TV_to_utf8_tests (void)
       fail ("bit_TV_to_utf8 GHSA-5p98-8245-6hxq modified const input: got %s",
             literal);
     if (p && p != literal)
-      free (p);
+      FREE (p);
   }
 }
 
@@ -1334,7 +1334,7 @@ bit_read_TV_tests (void)
     ok ("bit_read_TV (<R_13)");
   else
     fail ("bit_read_TV (<R_13): %s", T_STR (result));
-  free (result);
+  FREE (result);
   bitfree (&bitchain);
 
   bitchain = strtobt ("01"         // BB (1)
@@ -1350,7 +1350,7 @@ bit_read_TV_tests (void)
     ok ("bit_read_TV (>R_13)");
   else
     fail ("bit_read_TV (>R_13): %s", T_STR (result));
-  free (result);
+  FREE (result);
   bitfree (&bitchain);
 }
 
@@ -1358,7 +1358,7 @@ static void
 bit_write_TV_tests (void)
 {
   Bit_Chain bitchain;
-  BITCODE_TU wstr = (BITCODE_TU)calloc (1100, 2);
+  BITCODE_TU wstr = (BITCODE_TU)CALLOC (1100, 2);
   BITCODE_T gnu = bit_utf8_to_T ("GNU");
   BITCODE_T s;
   char *cstr;
@@ -1403,7 +1403,7 @@ bit_write_TV_tests (void)
     ok ("bit_write_TV_cstr, bit_read_TV_cstr");
   else
     fail ("bit_read_TV_cstr: %s", cstr ? cstr : "");
-  free (cstr);
+  FREE (cstr);
 
   // TU source, pre-r2007 target: converted to the codepage, not cut. The RS
   // length counts the NUL
@@ -1418,7 +1418,7 @@ bit_write_TV_tests (void)
     ok ("bit_write_T16 (TU to <R_2007)");
   else
     fail ("bit_write_T16 (TU to <R_2007)");
-  free (s);
+  FREE (s);
 
   // TV source, r2007+ target: \U+ expands to fewer chars
   bit_set_position (&bitchain, 0);
@@ -1431,9 +1431,9 @@ bit_write_TV_tests (void)
     ok ("bit_write_T16 (\\U+ TV to R_2007)");
   else
     fail ("bit_write_T16 (\\U+ TV to R_2007)");
-  free (s);
-  free (gnu);
-  free (wstr);
+  FREE (s);
+  FREE (gnu);
+  FREE (wstr);
   bitfree (&bitchain);
 }
 
@@ -1458,14 +1458,14 @@ bit_T_tests (void)
     ok ("bit_new_T");
   else
     fail ("bit_new_T");
-  free (s);
+  FREE (s);
   s = bit_new_T (3, CP_UTF16);
   if (s && s->len == 3 && s->codepage == CP_UTF16 && s->width == 2
       && T_IS_TU (s) && !T_TU (s)[0] && !T_TU (s)[3])
     ok ("bit_new_T (UTF16)");
   else
     fail ("bit_new_T (UTF16)");
-  free (s);
+  FREE (s);
   p = T_STR (null);
   ws = T_TU (null);
   if (!p && !ws && !T_IS_TU (null))
@@ -1490,7 +1490,7 @@ bit_T_tests (void)
     ok ("bit_TV_to_T (NULL)");
   else
     fail ("bit_TV_to_T (NULL)");
-  free (s);
+  FREE (s);
 
   // zero-padded
   s = bit_TF_to_T ((BITCODE_TF) "abc\0\0", 5, CP_ANSI_1252);
@@ -1499,14 +1499,14 @@ bit_T_tests (void)
     ok ("bit_TF_to_T");
   else
     fail ("bit_TF_to_T");
-  free (s);
+  FREE (s);
   // not zero-terminated
   s = bit_TF_to_T ((BITCODE_TF) "abcdef", 3, CP_ANSI_1252);
   if (s && s->len == 3 && !strcmp (s->str, "abc"))
     ok ("bit_TF_to_T (maxlen)");
   else
     fail ("bit_TF_to_T (maxlen)");
-  free (s);
+  FREE (s);
 
   tu = bit_TU_to_T (w);
   if (tu && tu->len == 3 && tu->codepage == CP_UTF16 && tu->width == 2
@@ -1523,10 +1523,10 @@ bit_T_tests (void)
     fail ("bit_utf8_to_T");
   if (!ascii || !tv || !tu || !tu8)
     {
-      free (ascii);
-      free (tv);
-      free (tu);
-      free (tu8);
+      FREE (ascii);
+      FREE (tv);
+      FREE (tu);
+      FREE (tu8);
       return;
     }
 
@@ -1536,20 +1536,20 @@ bit_T_tests (void)
     ok ("bit_dup_T (UTF16)");
   else
     fail ("bit_dup_T (UTF16)");
-  free (s);
+  FREE (s);
   s = bit_dup_T (tv);
   if (s && s != tv && s->len == 9 && s->codepage == CP_ANSI_1252
       && s->width == 1 && !strcmp (s->str, cp1252))
     ok ("bit_dup_T");
   else
     fail ("bit_dup_T");
-  free (s);
+  FREE (s);
   s = bit_dup_T (null);
   if (!s)
     ok ("bit_dup_T (NULL)");
   else
     fail ("bit_dup_T (NULL)");
-  free (s);
+  FREE (s);
 
   p = bit_T_to_utf8 (ascii);
   if (p && !strcmp (p, "abc"))
@@ -1586,26 +1586,26 @@ bit_T_tests (void)
     ok ("bit_T_to_TU (ANSI_1252)");
   else
     fail ("bit_T_to_TU (ANSI_1252)");
-  free (ws);
+  FREE (ws);
   ws = bit_T_to_TU (tu8);
   if (ws && !memcmp (ws, w, sizeof (w)))
     ok ("bit_T_to_TU (UTF8)");
   else
     fail ("bit_T_to_TU (UTF8)");
-  free (ws);
+  FREE (ws);
   // always a copy
   ws = bit_T_to_TU (tu);
   if (ws && ws != T_TU (tu) && !memcmp (ws, w, sizeof (w)))
     ok ("bit_T_to_TU (UTF16)");
   else
     fail ("bit_T_to_TU (UTF16)");
-  free (ws);
+  FREE (ws);
   ws = bit_T_to_TU (null);
   if (!ws)
     ok ("bit_T_to_TU (NULL)");
   else
     fail ("bit_T_to_TU (NULL)");
-  free (ws);
+  FREE (ws);
 
   p = bit_T_to_TV (tu8, CP_ANSI_1252);
   if (p && p != tu8->str && !strcmp (p, cp1252))
@@ -1649,35 +1649,35 @@ bit_T_tests (void)
     ok ("bit_T_to_T (UTF8 to ANSI_1252)");
   else
     fail ("bit_T_to_T (UTF8 to ANSI_1252)");
-  free (s);
+  FREE (s);
   s = bit_T_to_T (tu8, CP_UTF16);
   if (s && s->len == 3 && s->codepage == CP_UTF16 && s->width == 2
       && !memcmp (s->str, w, sizeof (w)))
     ok ("bit_T_to_T (UTF8 to UTF16)");
   else
     fail ("bit_T_to_T (UTF8 to UTF16)");
-  free (s);
+  FREE (s);
   s = bit_T_to_T (tu, CP_UTF8);
   if (s && s->len == 5 && s->codepage == CP_UTF8 && s->width == 1
       && !strcmp (s->str, u8))
     ok ("bit_T_to_T (UTF16 to UTF8)");
   else
     fail ("bit_T_to_T (UTF16 to UTF8)");
-  free (s);
+  FREE (s);
   s = bit_T_to_T (tv, CP_UTF8);
   if (s && s->len == 5 && s->codepage == CP_UTF8 && s->width == 1
       && !strcmp (s->str, u8))
     ok ("bit_T_to_T (ANSI_1252 to UTF8)");
   else
     fail ("bit_T_to_T (ANSI_1252 to UTF8)");
-  free (s);
+  FREE (s);
   s = bit_T_to_T (tv, CP_UTF16);
   if (s && s->len == 3 && s->codepage == CP_UTF16 && s->width == 2
       && !memcmp (s->str, w, sizeof (w)))
     ok ("bit_T_to_T (ANSI_1252 to UTF16)");
   else
     fail ("bit_T_to_T (ANSI_1252 to UTF16)");
-  free (s);
+  FREE (s);
   // the same encoding: a copy
   s = bit_T_to_T (tv, CP_ANSI_1252);
   if (s && s != tv && s->len == 9 && s->codepage == CP_ANSI_1252
@@ -1685,13 +1685,13 @@ bit_T_tests (void)
     ok ("bit_T_to_T (same codepage)");
   else
     fail ("bit_T_to_T (same codepage)");
-  free (s);
+  FREE (s);
   s = bit_T_to_T (null, CP_UTF8);
   if (!s)
     ok ("bit_T_to_T (NULL)");
   else
     fail ("bit_T_to_T (NULL)");
-  free (s);
+  FREE (s);
 
   if (bit_eq_T (ascii, "abc") && !bit_eq_T (ascii, "abd")
       && !bit_eq_T (ascii, "ab") && !bit_eq_T (ascii, NULL))
@@ -1726,14 +1726,14 @@ bit_T_tests (void)
     ok ("bit_eq_T_T (UTF16)");
   else
     fail ("bit_eq_T_T (UTF16)");
-  free (s);
+  FREE (s);
   // plain ASCII in different codepages
   s = bit_utf8_to_T ("abc");
   if (bit_eq_T_T (s, ascii) && bit_eq_T_T (ascii, s))
     ok ("bit_eq_T_T (ASCII)");
   else
     fail ("bit_eq_T_T (ASCII)");
-  free (s);
+  FREE (s);
   s = NULL;
   if (bit_eq_T_T (null, s) && !bit_eq_T_T (tv, null) && !bit_eq_T_T (null, tv))
     ok ("bit_eq_T_T (NULL)");
@@ -1750,13 +1750,13 @@ bit_T_tests (void)
     ok ("bit_empty_T (\"\")");
   else
     fail ("bit_empty_T (\"\")");
-  free (s);
+  FREE (s);
   s = bit_TU_to_T (w0);
   if (s && !s->len && T_IS_TU (s) && bit_empty_T (s))
     ok ("bit_empty_T (UTF16 \"\")");
   else
     fail ("bit_empty_T (UTF16 \"\")");
-  free (s);
+  FREE (s);
 
   // UTF-8 to r2000: converted to the codepage of the dat. BS 9, 9 RC
   bitprepare (&dat, 64);
@@ -1774,7 +1774,7 @@ bit_T_tests (void)
   else
     fail ("bit_read_T (R_2000): %s @%" PRIuSIZE ".%u", T_STR (s), dat.byte,
           dat.bit);
-  free (s);
+  FREE (s);
 
   // UTF-8 to r2007: converted to UTF-16. BS 4 with the final zero, 4 RS
   bit_set_position (&dat, 0);
@@ -1792,7 +1792,7 @@ bit_T_tests (void)
     ok ("bit_read_T (R_2007)");
   else
     fail ("bit_read_T (R_2007) @%" PRIuSIZE ".%u", dat.byte, dat.bit);
-  free (s);
+  FREE (s);
 
   // UTF-16 down to r2000, from r2007: with the final zero. BS 10, 10 RC
   bit_set_position (&dat, 0);
@@ -1812,7 +1812,7 @@ bit_T_tests (void)
     ok ("bit_write_T (UTF16 to R_2000)");
   else
     fail ("bit_write_T (UTF16 to R_2000): %s", T_STR (s));
-  free (s);
+  FREE (s);
 
   // ANSI_1252 up to r2007
   bit_set_position (&dat, 0);
@@ -1826,7 +1826,7 @@ bit_T_tests (void)
     ok ("bit_write_T (ANSI_1252 to R_2007)");
   else
     fail ("bit_write_T (ANSI_1252 to R_2007)");
-  free (s);
+  FREE (s);
 
   // no string: BS 0, read as empty string
   bit_set_position (&dat, 0);
@@ -1842,13 +1842,13 @@ bit_T_tests (void)
     ok ("bit_read_T (empty)");
   else
     fail ("bit_read_T (empty)");
-  free (s);
+  FREE (s);
 
   bitfree (&dat);
-  free (ascii);
-  free (tv);
-  free (tu);
-  free (tu8);
+  FREE (ascii);
+  FREE (tv);
+  FREE (tu);
+  FREE (tu8);
 }
 
 static void
@@ -1863,7 +1863,7 @@ bit_read_TF_tests (void)
   else
     fail ("bit_read_TF");
 
-  free (result);
+  FREE (result);
   bitfree (&bitchain);
 }
 
@@ -1880,7 +1880,7 @@ bit_read_TU_size_tests (void)
     ok ("bit_read_TU_size");
   else
     fail ("bit_read_TU_size");
-  free (result);
+  FREE (result);
 
   bit_set_position (&bitchain, 0);
   result = bit_read_TU_size (&bitchain, 0x80000000U);
@@ -1888,7 +1888,7 @@ bit_read_TU_size_tests (void)
     ok ("bit_read_TU_size (len 2^31)");
   else
     fail ("bit_read_TU_size (len 2^31)");
-  free (result);
+  FREE (result);
   bitfree (&bitchain);
 }
 
@@ -2136,7 +2136,7 @@ static void
 bit_read_fixed_tests (void)
 {
   Bit_Chain bitchain = strtobt ("01010101");
-  BITCODE_RC *dest = (BITCODE_RC *)malloc (1);
+  BITCODE_RC *dest = (BITCODE_RC *)MALLOC (1);
   int result;
 
   bitchain.byte = bitchain.size; // at the end: a 1-byte read must fail
@@ -2147,7 +2147,7 @@ bit_read_fixed_tests (void)
   else
     fail ("bit_read_fixed overflow: result=%d dest=%u", result,
           (unsigned)dest[0]);
-  free (dest);
+  FREE (dest);
   bitfree (&bitchain);
 }
 
@@ -2356,7 +2356,7 @@ in_hexbin_tests (void)
           0xFF, 0x30, 0x28, 0x21, 0xFF, 0x30, 0x28, 0x21, 0xFF, 0x30 };
   size_t written;
   dat.size = ((sizeof (hex) - 1) / 2);
-  dat.chain = calloc (dat.size + 1, 1);
+  dat.chain = CALLOC (dat.size + 1, 1);
   written = in_hex2bin (dat.chain, hex, dat.size);
   if (written == dat.size && memcmp (dat.chain, result, dat.size) == 0)
     {
@@ -2413,7 +2413,7 @@ in_hexbin_tests (void)
     fail ("in_hexbin error");
 #endif
 
-  free (dat.chain);
+  FREE (dat.chain);
 }
 
 int
@@ -2489,7 +2489,7 @@ main (int argc, char const *argv[])
   bitchain.fh = NULL;
   bitchain.version = bitchain.from_version = R_2000;
   bitchain.codepage = CP_ANSI_1252;
-  bitchain.chain = (unsigned char *)calloc (bitchain.size, 1);
+  bitchain.chain = (unsigned char *)CALLOC (bitchain.size, 1);
 
   bit_write_RD (&bitchain, 1.2345);
   if (bitchain.byte == 8 && bitchain.bit == 0)
@@ -2666,7 +2666,7 @@ main (int argc, char const *argv[])
     // wlen = 8
     tv = bit_TV_to_T ("Teigha\\U+2122", bitchain.codepage);
     bit_write_T (&bitchain, tv); // convert to unicode
-    free (tv);
+    FREE (tv);
     // containing the ending 0L
     // printf ("TU @%" PRIuSIZE ".%u\n", bitchain.byte, bitchain.bit);
     if (bitchain.byte == 83 && bitchain.bit == 0 && bitchain.chain[79] == 0x22
@@ -2707,7 +2707,7 @@ main (int argc, char const *argv[])
 #endif
       }
     bit_set_position (&bitchain, pos);
-    free (wstr);
+    FREE (wstr);
 
     // U+2122 is not representable in ISO-8859-7: embedded as \U+2122.
     // r2004+ includes the final \0 in the length.
@@ -2716,7 +2716,7 @@ main (int argc, char const *argv[])
     bitchain.codepage = CP_ISO_8859_7;
     tv = bit_TU_to_T ((BITCODE_TU)exp);
     bit_write_T (&bitchain, tv); // convert to the codepage via \U+XXXX
-    free (tv);
+    FREE (tv);
     // printf ("TV @%" PRIuSIZE ".%u\n", bitchain.byte, bitchain.bit);
     if (bitchain.byte == 81 && bitchain.bit == 0)
       pass ();
@@ -2744,8 +2744,8 @@ main (int argc, char const *argv[])
       }
     bitchain.from_version = bitchain.version = R_2004;
     bitchain.codepage = CP_ANSI_1252;
-    free (tv);
-    free (emb);
+    FREE (tv);
+    FREE (emb);
   }
 
   pos = bit_position (&bitchain);
@@ -2776,8 +2776,8 @@ main (int argc, char const *argv[])
       pass ();
     else
       fail ("bit_read_CMC %d (r2000)", color_read.index);
-    free (color_read.name);
-    free (color_read.book_name);
+    FREE (color_read.name);
+    FREE (color_read.book_name);
   }
 
   bit_advance_position (&bitchain, -(long)size);
@@ -2811,10 +2811,10 @@ main (int argc, char const *argv[])
     else
       fail ("bit_read_CMC (%d,%x,%d) %s", color.index, color.rgb, color.flag,
             T_STR (color.name));
-    free (color.name);
-    free (color.book_name);
-    free (name);
-    free (book_name);
+    FREE (color.name);
+    FREE (color.book_name);
+    FREE (name);
+    FREE (book_name);
   }
 
   bitchain.byte++;
@@ -2870,7 +2870,7 @@ main (int argc, char const *argv[])
       }
     if (!fails)
       pass ();
-    free (s);
+    FREE (s);
   }
 
   /* Reed-Solomon (255,239) of the r2007+ system pages: up to 8 errors are
@@ -2959,6 +2959,6 @@ main (int argc, char const *argv[])
       }
   }
 
-  free (bitchain.chain);
+  FREE (bitchain.chain);
   return failed;
 }

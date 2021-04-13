@@ -95,6 +95,7 @@ main (int argc, char *argv[])
           { "version", 0, 0, 0 }, { NULL, 0, NULL, 0 } };
 #endif
 
+  GC_INIT ();
   while
 #ifdef HAVE_GETOPT_LONG
       ((c = getopt_long (argc, argv, "xfoh", long_options, &option_index))
@@ -192,7 +193,7 @@ main (int argc, char *argv[])
           // any encoding, converted to utf-8
           printf ("%s\n", name);
           bit_free_T_utf8 (utf8, layer->name);
-          free (extname);
+          FREE (extname);
         }
       fflush (stdout);
     }
