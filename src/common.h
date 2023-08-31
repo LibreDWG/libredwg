@@ -514,6 +514,11 @@ GCC46_DIAG_IGNORE (-Wunused-function)
 #define MIN(X, Y) ((X) < (Y) ? (X) : (Y))
 #define MAX(X, Y) ((X) > (Y) ? (X) : (Y))
 
+#ifdef __cplusplus
+extern "C"
+{
+#endif
+
 /**
  Data types (including compressed forms) used through the project
 */
@@ -809,5 +814,9 @@ bool dwg_has_eed_appid (Dwg_Object_Object *restrict obj,
 
 /* The largest object we write. No object holds more bits. */
 #define DWG_MAX_OBJSIZE 0xf00000
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // ifndef COMMON_H

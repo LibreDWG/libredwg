@@ -56,6 +56,10 @@
 #include "dynapi.h"
 #include "free.h"
 
+#ifdef __cplusplus
+extern "C"
+{
+#endif
 // from dwg_api
 BITCODE_T dwg_add_u8_input (Dwg_Data *restrict dwg,
                             const char *restrict u8str);
@@ -71,6 +75,9 @@ EXPORT int dwg_complete_Document (Dwg_Data *restrict dwg,
 EXPORT int dwg_upconvert_preR13 (Dwg_Data *restrict dwg);
 Dwg_Object *dwg_obj_generic_to_object (const void *restrict obj,
                                        int *restrict error);
+#ifdef __cplusplus
+}
+#endif
 
 static int encode_preR13_section (const Dwg_Section_Type_r11 id,
                                   Bit_Chain *restrict dat,
@@ -399,10 +406,17 @@ EXPORT int dwg_require_class (Dwg_Data *restrict dwg,
 static void fixup_NOD (Dwg_Data *restrict dwg, Dwg_Object *restrict obj);
 
 /* Imported */
+#ifdef __cplusplus
+extern "C"
+{
+#endif
 BITCODE_H
 dwg_find_tablehandle_silent (Dwg_Data *restrict dwg, const char *restrict name,
                              const char *restrict table);
 void dwg_set_handle_size (Dwg_Handle *restrict hdl);
+#ifdef __cplusplus
+}
+#endif
 
 /*--------------------------------------------------------------------------------
  * Public functions
