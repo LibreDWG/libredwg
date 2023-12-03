@@ -82,11 +82,12 @@ typedef struct _bit_chain
   Dwg_Version_Type from_version;
   FILE *fh;
   BITCODE_RS codepage;
+  unsigned int dxf_line_number;
 } Bit_Chain;
 
 #define EMPTY_CHAIN(size)                                                     \
   {                                                                           \
-    NULL, size, 0UL, 0UL, 0, 0, R_INVALID, R_INVALID, NULL, 0                 \
+    NULL, size, 0UL, 0UL, 0, 0, R_INVALID, R_INVALID, NULL, 0, -1          \
   }
 
 #define TU_to_int(b) le16toh (((uint16_t)b[1] << 8) + b[0])

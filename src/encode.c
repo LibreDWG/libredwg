@@ -363,6 +363,7 @@ typedef struct
   BITCODE_RLL handle;
   size_t address;
   BITCODE_BL index;
+  BITCODE_B invalid;
 } Object_Map;
 
 /*--------------------------------------------------------------------------------
@@ -2731,21 +2732,31 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
     {
       LOG_HANDLE ("\nSorting objects...\n");
       for (i = 0; i < dwg->num_objects; i++)
-        fprintf (OUTPUT, "Object(%3i): " FORMAT_HV " / idx: %u\n", i,
-                 dwg->object[i].handle.value, dwg->object[i].index);
+        if (!dwg->object[i].invalid)
+          fprintf (OUTPUT, "Object(%3i): " FORMAT_HV " / idx: %u\n", i,
+                   dwg->object[i].handle.value, dwg->object[i].index);
     }
   // init unsorted
   for (i = 0; i < dwg->num_objects; i++)
     {
       Dwg_Object *obj = &dwg->object[i];
+      if (obj->invalid)
+        {
+          omap[i].invalid = 1;
+          LOG_TRACE ("Skip invalid object %s " FORMAT_BL "\n",
+                     obj->name ? obj->name : "", i);
+          continue;
+        }
       if (obj->type == DWG_TYPE_UNUSED)
         {
+          omap[i].invalid = 1;
           LOG_TRACE ("Skip unused object %s " FORMAT_BL " " FORMAT_HV "\n",
                      obj->name ? obj->name : "", i, obj->handle.value);
           continue;
         }
       if (obj->type == DWG_TYPE_FREED)
         {
+          omap[i].invalid = 1;
           LOG_TRACE ("Skip freed object %s " FORMAT_BL " " FORMAT_HV "\n",
                      obj->name ? obj->name : "", i, obj->handle.value);
           continue;
@@ -2759,8 +2770,9 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
     {
       LOG_HANDLE ("\nSorted handles:\n");
       for (i = 0; i < dwg->num_objects; i++)
-        fprintf (OUTPUT, "Handle(%3i): " FORMAT_HV " / idx: " FORMAT_BL "\n",
-                 i, omap[i].handle, omap[i].index);
+        if (!omap[i].invalid)
+          fprintf (OUTPUT, "Handle(%3i): " FORMAT_HV " / idx: " FORMAT_BL "\n",
+                   i, omap[i].handle, omap[i].index);
     }
 
   UNTIL (R_2000i)
@@ -2776,7 +2788,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       BITCODE_UMC hdloff = omap[i].handle - (i ? omap[i - 1].handle : 0);
       BITCODE_MC off = (dat->byte - (i ? omap[i - 1].address : 0)) & INT32_MAX;
       size_t end_address;
-      if (!index && !omap[i].handle)
+      if (omap[i].invalid || (!index && !omap[i].handle))
         continue; // skipped objects
       LOG_TRACE ("\n> Next object: " FORMAT_BL " Handleoff: " FORMAT_UMC
                  " [UMC] Offset: " FORMAT_MC " [MC] @%" PRIuSIZE "\n"
@@ -3069,7 +3081,7 @@ encode_objfreespace_2ndheader (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     {                                                                         \
       unsigned char chain[8] = { 0 };                                         \
       Bit_Chain hdat                                                          \
-        = { chain, 8L, 0L, 0L, 0, 0, R_INVALID, R_INVALID, NULL, 30 };        \
+        = { chain, 8L, 0L, 0L, 0, 0, R_INVALID, R_INVALID, NULL, 30, -1 };    \
       bit_H_to_dat (&hdat, &dwg->header_vars.NAM->handleref);                 \
       /* num_hdl is the size: just the bytes bit_H_to_dat wrote */            \
       _obj->handles[i].num_hdl = (BITCODE_RC)MIN (hdat.byte, (size_t)8);      \
@@ -3427,8 +3439,9 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       for (i = 0; i < dwg->num_objects; i++)
         {
           Dwg_Object *obj = &dwg->object[i];
-          if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ
-              || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT
+          if (!obj->invalid
+              && (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ
+                  || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT
           // WIPEOUT causes hang, TABLEGEOMETRY crash, MATERIAL causes ODA
           // errors. Keep same-version JSON imports untouched.
 #  ifndef DEBUG_CLASSES
@@ -3437,10 +3450,10 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                       obj->fixedtype == DWG_TYPE_TABLEGEOMETRY
                       /* || obj->fixedtype == DWG_TYPE_MATERIAL */))
 #  endif
-          )
+              ))
             {
-              fixup++;
-              break;
+            fixup++;
+            break;
             }
         }
       if (fixup)
@@ -3470,6 +3483,8 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
               for (i = 0; i < dwg->num_objects; i++)
                 {
                   Dwg_Object *obj = &dwg->object[i];
+                  if (obj->invalid)
+                    continue;
                   if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ
                       || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT
 #  ifndef DEBUG_CLASSES
@@ -3517,6 +3532,8 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       for (i = 0; i < dwg->num_objects; i++)
         {
           Dwg_Object *obj = &dwg->object[i];
+          if (obj->invalid)
+            continue;
           if (obj->fixedtype == DWG_TYPE_MLEADERSTYLE)
             downconvert_MLEADERSTYLE (obj);
           else if (obj->fixedtype == DWG_TYPE_DIMSTYLE)
@@ -6330,6 +6347,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       BITCODE_RSd ltype_idx = 0;
       BITCODE_RC flag_r11, extra_r11;
       BITCODE_RS opts_r11;
+      if (obj->invalid)
+        continue;
       // skip table objects or uninitialized entities
       if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
         {
