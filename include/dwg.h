@@ -14026,6 +14026,7 @@ typedef struct _dwg_object
 
   BITCODE_TF unknown_bits; // replacing the full object
   BITCODE_RL num_unknown_rest;
+  BITCODE_B  invalid;            /*!< if object could not be completely processed */
   BITCODE_TF unknown_rest; // just the rest
 
 } Dwg_Object;
