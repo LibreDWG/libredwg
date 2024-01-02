@@ -3081,7 +3081,8 @@ encode_objfreespace_2ndheader (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     {                                                                         \
       unsigned char chain[8] = { 0 };                                         \
       Bit_Chain hdat                                                          \
-        = { chain, 8L, 0L, 0L, 0, 0, R_INVALID, R_INVALID, NULL, 30, -1 };    \
+        = { chain, 8L, 0L, 0L, 0, 0, R_INVALID, R_INVALID, NULL, (size_t)-1,  \
+            30 };                                                             \
       bit_H_to_dat (&hdat, &dwg->header_vars.NAM->handleref);                 \
       /* num_hdl is the size: just the bytes bit_H_to_dat wrote */            \
       _obj->handles[i].num_hdl = (BITCODE_RC)MIN (hdat.byte, (size_t)8);      \
