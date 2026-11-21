@@ -11551,6 +11551,11 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
             rbuf->value.str.u.wdata = bit_utf8_to_TU (u8, 0);
             dxf_free_utf8 (u8, pair->value.s.ptr);
           }
+        else // an empty string (AutoCAD r2007+ DXF): not NULL, for
+             // bit_wcs2len
+          rbuf->value.str.u.wdata = (BITCODE_TU)calloc (1, sizeof (uint16_t));
+        if (!rbuf->value.str.u.wdata)
+          goto invalid;
         // the chars, not the UTF-8 bytes
         length = bit_wcs2len (rbuf->value.str.u.wdata);
         rbuf->value.str.size = length & 0xFFFF;
