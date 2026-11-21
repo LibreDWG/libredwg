@@ -783,8 +783,10 @@
         struct tm tm;                                                         \
         char _buf[60] = "";                                                   \
         cvt_TIMEBLL (&tm, _obj->nam);                                         \
+        /* MSVC only accepts tm_mday between 1-31 */                          \
         if (strEQc (#nam, "TDINDWG") || strEQc (#nam, "TDUSRTIMER"))          \
-          strftime (_buf, 60, STRFTIME_DURATION, &tm);                        \
+          snprintf (_buf, 60, FORMAT_BL " days and %02d:%02d:%02d",           \
+                    _obj->nam.days, tm.tm_hour, tm.tm_min, tm.tm_sec);        \
         else if (_obj->nam.days)                                              \
           strftime (_buf, 60, STRFTIME_DATE, &tm);                            \
         else                                                                  \
