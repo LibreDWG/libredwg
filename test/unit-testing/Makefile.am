@@ -35,6 +35,7 @@ add_test_LDADD = $(LDADD) \
 bits_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/codepages.lo \
 	$(top_builddir)/src/bits.lo \
+	$(top_builddir)/src/common.lo \
 	$(top_builddir)/src/reedsolomon.lo \
 	$(top_builddir)/src/mman.lo
 common_test_LDADD = $(LDADD) \
