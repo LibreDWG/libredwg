@@ -11975,6 +11975,7 @@ typedef struct _dwg_object_entity
   /* The first 5 fields must be the same as in _dwg_object_object */
   BITCODE_BL objid; /*!< link to the parent */
   BITCODE_BL num_eed;
+  struct _dwg_struct *dwg;
   union
   {
     Dwg_Entity_UNUSED *UNUSED;
@@ -12398,7 +12399,6 @@ typedef struct _dwg_object_entity
     // clang-format on
   } tio;
 
-  struct _dwg_struct *dwg;
   Dwg_Eed *eed; /* see also Dwg_Resbuf* xdata */
 
   /* Common Entity Data */
@@ -12463,6 +12463,7 @@ typedef struct _dwg_object_object
   /* The first 5 fields must be the same as in _dwg_object_entity */
   BITCODE_BL objid; /*!< link to the parent */
   BITCODE_BL num_eed;
+  struct _dwg_struct *dwg;
   union
   {
     // clang-format off
@@ -13942,7 +13943,6 @@ typedef struct _dwg_object_object
     // clang-format on
   } tio;
 
-  struct _dwg_struct *dwg;
   Dwg_Eed *eed;
 
   /* Common Object Data */
