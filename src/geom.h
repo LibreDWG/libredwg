@@ -41,6 +41,20 @@ EXPORT void transform_OCS (BITCODE_3DPOINT *out, BITCODE_3DPOINT pt,
                            BITCODE_BE ext) __nonnull ((1));
 // true if transform_OCS_2d mirrors, which reverses the sense of arcs
 EXPORT int transform_OCS_2d_is_mirrored (BITCODE_BE ext);
+// The semi-axes rx >= ry and the angle of the major axis of the ellipse
+// c + cos t p + sin t q, of the conjugate semi-diameters p and q.
+EXPORT void ellipse_axes (const BITCODE_2DPOINT p, const BITCODE_2DPOINT q,
+                          double *rx, double *ry, double *angle)
+    __nonnull ((3, 4, 5));
+// The most curves of ellipse_arc_to_bezier: a full turn in quarters
+#define ELLIPSE_ARC_MAX_CURVES 4
+// The arc of the ellipse c + cos t p + sin t q from t0 by the signed sweep
+// as k <= ELLIPSE_ARC_MAX_CURVES cubic Beziers, 3k+1 points.  Returns k.
+EXPORT int ellipse_arc_to_bezier (const BITCODE_2DPOINT c,
+                                  const BITCODE_2DPOINT p,
+                                  const BITCODE_2DPOINT q, const double t0,
+                                  double sweep, BITCODE_2DPOINT *pts)
+    __nonnull ((6));
 
 void angle_vector_2d (BITCODE_2DPOINT *out, BITCODE_2DPOINT ctr,
                       BITCODE_BD angle, BITCODE_BD len) __nonnull ((1));

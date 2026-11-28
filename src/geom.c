@@ -148,6 +148,84 @@ transform_OCS_2d_is_mirrored (BITCODE_BE ext)
   return tx.x * ty.y - tx.y * ty.x < 0.0;
 }
 
+/* The ellipse c + cos t p + sin t q of the conjugate semi-diameters p and q,
+   e.g. the top view of a circle or an ELLIPSE in a tilted plane: its
+   semi-axes *rx >= *ry >= 0, the square roots of the eigenvalues of
+   S = p p^T + q q^T, and the angle *angle of its major axis, on the side
+   of p.  A circle has the angle of p.  */
+void
+ellipse_axes (const BITCODE_2DPOINT p, const BITCODE_2DPOINT q, double *rx,
+              double *ry, double *angle)
+{
+  const double s11 = p.x * p.x + q.x * q.x, s22 = p.y * p.y + q.y * q.y;
+  const double s12 = p.x * p.y + q.x * q.y;
+  const double m = (s11 + s22) / 2, d = hypot ((s11 - s22) / 2, s12);
+
+  if (d <= 1e-12 * m) // a circle: every direction is an axis
+    {
+      *rx = *ry = sqrt (m);
+      *angle = atan2 (p.y, p.x);
+      return;
+    }
+  *rx = sqrt (m + d);
+  *ry = m > d ? sqrt (m - d) : 0.0;
+  *angle = atan2 (2 * s12, s11 - s22) / 2;
+  if (cos (*angle) * p.x + sin (*angle) * p.y < 0.0)
+    *angle += *angle > 0.0 ? -M_PI : M_PI;
+}
+
+// True if both coordinates are finite
+static int
+finite_2d (const BITCODE_2DPOINT p)
+{
+  return isfinite (p.x) && isfinite (p.y);
+}
+
+/* The arc of the ellipse c + cos t p + sin t q, of the conjugate
+   semi-diameters p and q, from the parameter t0 by the signed sweep, as k
+   cubic Bezier curves of at most 90 degrees each: the control points of
+   the curve from E(a) to E(b), b - a = d, are E(a) + h E'(a) and
+   E(b) - h E'(b), with h = 4/3 tan(d/4).  The sweep is cut to a full
+   turn.  Writes the 3k+1 points to pts and returns k, or 0 if an argument
+   is not finite.  The error is at most 2.73e-4 of the size of the ellipse. */
+int
+ellipse_arc_to_bezier (const BITCODE_2DPOINT c, const BITCODE_2DPOINT p,
+                       const BITCODE_2DPOINT q, const double t0, double sweep,
+                       BITCODE_2DPOINT *pts)
+{
+  double d, h, ca, sa;
+  int n, i;
+
+  if (!finite_2d (c) || !finite_2d (p) || !finite_2d (q) || !isfinite (t0)
+      || !isfinite (sweep))
+    return 0;
+  sweep = copysign (fmin (fabs (sweep), 2 * M_PI), sweep);
+  // quarter turns, not one more for a rounding error of a full quarter
+  n = (int)ceil (fabs (sweep) / (M_PI / 2) - 1e-12);
+  if (n < 1)
+    n = 1;
+  d = sweep / n;
+  h = 4.0 / 3.0 * tan (d / 4);
+  ca = cos (t0);
+  sa = sin (t0);
+  pts[0].x = c.x + ca * p.x + sa * q.x;
+  pts[0].y = c.y + ca * p.y + sa * q.y;
+  for (i = 1; i <= n; i++)
+    {
+      const double b = t0 + i * d, cb = cos (b), sb = sin (b);
+      BITCODE_2DPOINT *bez = &pts[3 * i - 2];
+      bez[2].x = c.x + cb * p.x + sb * q.x;
+      bez[2].y = c.y + cb * p.y + sb * q.y;
+      bez[0].x = bez[-1].x + h * (-sa * p.x + ca * q.x);
+      bez[0].y = bez[-1].y + h * (-sa * p.y + ca * q.y);
+      bez[1].x = bez[2].x - h * (-sb * p.x + cb * q.x);
+      bez[1].y = bez[2].y - h * (-sb * p.y + cb * q.y);
+      ca = cb;
+      sa = sb;
+    }
+  return n;
+}
+
 // endpoint of the angular vector from ctr, to angle (radian), for radius len
 void
 angle_vector_2d (BITCODE_2BD *out, BITCODE_2BD ctr, BITCODE_BD angle,

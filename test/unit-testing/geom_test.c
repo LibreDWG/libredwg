@@ -688,6 +688,111 @@ hatch_reject_tests (void)
   check_rejected ("a single line", &path);
 }
 
+// ellipse_axes of p and q must give these semi-axes and angle
+static void
+check_axes (const char *name, const double px, const double py,
+            const double qx, const double qy, const double rx, const double ry,
+            const double angle)
+{
+  BITCODE_2DPOINT p, q;
+  double a = 0.0, b = 0.0, phi = 0.0;
+  p.x = px;
+  p.y = py;
+  q.x = qx;
+  q.y = qy;
+  ellipse_axes (p, q, &a, &b, &phi);
+  if (NEAR (a, rx) && NEAR (b, ry) && NEAR (phi, angle))
+    ok ("ellipse_axes %s", name);
+  else
+    fail ("ellipse_axes %s: %g %g %g, expected %g %g %g", name, a, b, phi, rx,
+          ry, angle);
+}
+
+static void
+ellipse_axes_tests (void)
+{
+  const double c = cos (M_PI / 6), s = sin (M_PI / 6);
+  const double phi = (1 + sqrt (5.0)) / 2; // the golden ratio
+  check_axes ("circle", 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0);
+  check_axes ("axes", 2.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0);
+  check_axes ("rotated 30", 2 * c, 2 * s, -s, c, 2.0, 1.0, M_PI / 6);
+  // S = [2 1; 1 1], eigenvalues phi^2 and 1/phi^2
+  check_axes ("conjugate", 1.0, 0.0, 1.0, 1.0, phi, 1 / phi,
+              atan2 (2.0, 1.0) / 2);
+  check_axes ("a segment", 1.0, 1.0, 2.0, 2.0, sqrt (10.0), 0.0, M_PI / 4);
+}
+
+// ellipse_arc_to_bezier must give k curves from E(t0) to E(t0 + sweep),
+// cut to a full turn, within 2.73e-4 of the ellipse
+static void
+check_bezier_arc (const char *name, const BITCODE_2DPOINT c,
+                  const BITCODE_2DPOINT p, const BITCODE_2DPOINT q,
+                  const double t0, const double sweep, const int k)
+{
+  BITCODE_2DPOINT pts[3 * ELLIPSE_ARC_MAX_CURVES + 1];
+  const double det = p.x * q.y - p.y * q.x;
+  const double t1 = t0 + (sweep > 2 * M_PI ? 2 * M_PI : sweep);
+  double err = 0.0;
+  int i, j;
+  const int n = ellipse_arc_to_bezier (c, p, q, t0, sweep, pts);
+
+  for (i = 0; i < n; i++)
+    for (j = 0; j <= 32; j++)
+      {
+        // a point of the curve, back on the unit circle by [p q]^-1
+        const BITCODE_2DPOINT *b = &pts[3 * i];
+        const double u = j / 32.0, v = 1 - u;
+        const double w0 = v * v * v, w1 = 3 * u * v * v, w2 = 3 * u * u * v,
+                     w3 = u * u * u;
+        const double x
+            = w0 * b[0].x + w1 * b[1].x + w2 * b[2].x + w3 * b[3].x - c.x;
+        const double y
+            = w0 * b[0].y + w1 * b[1].y + w2 * b[2].y + w3 * b[3].y - c.y;
+        const double e = fabs (
+            hypot ((x * q.y - y * q.x) / det, (p.x * y - p.y * x) / det) - 1);
+        if (e > err)
+          err = e;
+      }
+  if (n == k && NEAR (pts[0].x, c.x + cos (t0) * p.x + sin (t0) * q.x)
+      && NEAR (pts[0].y, c.y + cos (t0) * p.y + sin (t0) * q.y)
+      && NEAR (pts[3 * n].x, c.x + cos (t1) * p.x + sin (t1) * q.x)
+      && NEAR (pts[3 * n].y, c.y + cos (t1) * p.y + sin (t1) * q.y)
+      && err < 2.73e-4)
+    ok ("ellipse_arc_to_bezier %s: error %g", name, err);
+  else
+    fail ("ellipse_arc_to_bezier %s: %d curves, expected %d, error %g", name,
+          n, k, err);
+}
+
+static void
+ellipse_arc_tests (void)
+{
+  BITCODE_2DPOINT c, p, q, pts[3 * ELLIPSE_ARC_MAX_CURVES + 1];
+  c.x = 1.0;
+  c.y = 2.0;
+  p.x = 2.0;
+  p.y = 0.0;
+  q.x = 0.0;
+  q.y = 2.0;
+  check_bezier_arc ("quarter circle", c, p, q, 0.0, M_PI / 2, 1);
+  check_bezier_arc ("270 degrees", c, p, q, 0.0, 1.5 * M_PI, 3);
+  check_bezier_arc ("clockwise", c, p, q, 1.0, -1.5 * M_PI, 3);
+  check_bezier_arc ("full turn", c, p, q, 0.0, 2 * M_PI, 4);
+  check_bezier_arc ("cut to a full turn", c, p, q, 0.0, 100.0, 4);
+  check_bezier_arc ("tiny", c, p, q, 1.0, 1e-6, 1);
+  // a tilted, not orthogonal pair
+  p.x = 1.2;
+  p.y = -0.3;
+  q.x = 0.4;
+  q.y = 0.9;
+  check_bezier_arc ("conjugate", c, p, q, 0.7, -4.0, 3);
+  if (!ellipse_arc_to_bezier (c, p, q, (double)NAN, 1.0, pts)
+      && !ellipse_arc_to_bezier (c, p, q, 0.0, (double)INFINITY, pts))
+    ok ("ellipse_arc_to_bezier rejects NaN and infinity");
+  else
+    fail ("ellipse_arc_to_bezier accepted NaN or infinity");
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -697,6 +802,8 @@ main (int argc, char const *argv[])
   arc_split_tests ();
   ocs_mirrored_tests ();
   ocs_transform_tests ();
+  ellipse_axes_tests ();
+  ellipse_arc_tests ();
   spline_eval_tests ();
   spline_to_bezier_tests ();
   spline_from_fit_points_tests ();
