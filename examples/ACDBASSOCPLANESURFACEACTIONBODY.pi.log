@@ -1,4 +1,6 @@
-ACDBASSOCPLANESURFACEACTIONBODY: 0x50C (105) test/test-data/2004/Surface.dxf:
+ACDBASSOCPLANESURFACEACTIONBODY 2004:
+ACDBASSOCPLANESURFACEACTIONBODY 2004: 1 samples
+sample 1
 010000000110100100000001101010001000001110101010100000000011001000000101000011100100001000000101000011010
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[66,0,61,12,0]
@@ -59,3 +61,28 @@ FIELD_B (sab_b2, 290);	// 0 [42,42]
 FIELD_BS (sab_s1, 70);	// 0 [43,44]
 FIELD_BL (pbsab_status, 90);	// 0 [45,46]
 FIELD_BL (psab_status, 90);	// 0 [47,48]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCPLANESURFACEACTIONBODY 2004: 1 samples
+// sample 1: 72/105 test/test-data/2004/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 1 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.50E s1:?
+  FIELD_BL (pab_l4, 90);	// #7 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #8 0 s1:[27,28]
+  FIELD_BL (sab_status, 90);	// #9 0 s1:[29,30]
+  FIELD_H (unknown, 330);	// #10 4.2.50D s1:[81,104]
+  FIELD_B (sab_b1, 290);	// #11 0 s1:[31,31]
+  FIELD_BL (sab_l2, 90);	// #12 7 s1:[32,41]
+  FIELD_B (sab_b2, 290);	// #13 0 s1:[42,42]
+  FIELD_BS (sab_s1, 70);	// #14 0 s1:[43,44]
+  FIELD_BL (pbsab_status, 90);	// #15 0 s1:[45,46]
+  FIELD_BL (psab_status, 90);	// #16 0 s1:[47,48]
+----------------

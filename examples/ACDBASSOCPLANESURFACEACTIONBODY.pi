@@ -2,17 +2,20 @@ import unknown.
 
 /* ACDBASSOCPLANESURFACEACTIONBODY field packing problem.
    examples/unknown generated example, needs picat-lang.org.
-   Usage: picat [-g go2] ACDBASSOCPLANESURFACEACTIONBODY.pi
+   Usage: picat -s 2000000000 [-g go2] examples/ACDBASSOCPLANESURFACEACTIONBODY.pi
 */
 def(0, Data) =>
-  println("ACDBASSOCPLANESURFACEACTIONBODY: 0x50C (105) test/test-data/2004/Surface.dxf:"),
+  println("ACDBASSOCPLANESURFACEACTIONBODY 2004:"),
   Class="ACDBASSOCPLANESURFACEACTIONBODY",
-  Dxf="test/test-data/2004/Surface.dxf",
   Version=2004,
-  Offsets=[66, 0, 61, 12, 0], % hdloff, strsize, commonsize, bitsize, hdlsize
-  S="010000000110100100000001101010001000001110101010100000000011001000000101000011100100001000000101000011010",
-  % name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
-  Fields = [
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["010000000110100100000001101010001000001110101010100000000011001000000101000011100100001000000101000011010",
+      "test/test-data/2004/Surface.dxf",
+      [66, 0, 61, 12, 0],
+      1292, % 0x50C
+      [
      new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
     ,new_struct('BL90', ["0100000001", '1', [], "aab_version", 90])
     ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
@@ -29,13 +32,15 @@ def(0, Data) =>
     ,new_struct('BS70', ["10", '0', [], "sab_s1", 70])
     ,new_struct('BL90', ["10", '0', [], "pbsab_status", 90])
     ,new_struct('BL90', ["10", '0', [], "psab_status", 90])
+      ]
+    ]
   ],
-  Data = [S,Fields,Class,Dxf,Version,Offsets],
+  Data = [Class,Version,Samples],
   go(Data).
 
 
 % summary: 78/105=74.3%
 
-go0 ?=> def(0,Data).
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
 
 main => go0.

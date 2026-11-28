@@ -1,0 +1,96 @@
+import unknown.
+
+/* ACDBASSOCLOFTEDSURFACEACTIONBODY field packing problem.
+   examples/unknown generated example, needs picat-lang.org.
+   Usage: picat -s 2000000000 [-g go2] examples/ACDBASSOCLOFTEDSURFACEACTIONBODY.pi
+*/
+def(0, Data) =>
+  println("ACDBASSOCLOFTEDSURFACEACTIONBODY 2004:"),
+  Class="ACDBASSOCLOFTEDSURFACEACTIONBODY",
+  Version=2004,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["010000000110100100000011100100000010100100001011010000110110111101101110011101000110100101101110011101010110100101110100011110010000000010010000001001010001100100000001010100011001000000011001000001100100001001110101011011000110011101100101000000001001000000100100101000000000000000000000000000000000000000000000000000001110000000111111010010100000000000000000000000000000000000000000000000000000111000000011111110001000000110101010100000000011001000000011010100010011001000000011010101000011001000000011010101110100000001000000010000000100000001000000010000000100001000000011010100000",
+      "test/test-data/2004/Surface.dxf",
+      [450, 0, 61, 51, 0],
+      847, % 0x34F
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000001", '1', [], "aab_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_l2", 90])
+    ,new_struct('BL90', ["0100000011", '3', [], "num_deps", 90])
+    ,new_struct('H360', ["001100100000001101010001", '3.2.351', [], "writedeps", 360])
+    ,new_struct('H360', ["001100100000001101010100", '3.2.354', [], "", 360])
+    ,new_struct('H360', ["001100100000001101010111", '3.2.357', [], "", 360])
+    ,new_struct('BL90', ["10", '0', [], "pab_l4", 90])
+    ,new_struct('BL90', ["0100000010", '2', [], "pab_l5", 90])
+    ,new_struct('BL90', ["10", '0', [], "sab_status", 90])
+    ,new_struct('TV1', ["01000010110100001101101111011011100111010001101001011011100111010101101001011101000111100100000000", 'Continuity', [], "description", 1])
+    ,new_struct('BL90', ["10", '0', [], "sab_l2", 90])
+    ,new_struct('BL90', ["0100000010", '2', [], "pbsab_status", 90])
+    ,new_struct('BS70', ["0100000001", '1', [], "sab_s1", 70])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('BS70', ["0100000001", '1', [], "", 70])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('BL90', ["10", '0', [], "lsab_status", 90])
+    ,new_struct('TV1', ["0100000110010000100111010101101100011001110110010100000000", 'Bulge', [], "", 1])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('BL90', ["0100000010", '2', [], "", 90])
+    ,new_struct('BD40', ["000000000000000000000000000000000000000000000000001110000000111111", '0.5', [], "", 40])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('BD40', ["000000000000000000000000000000000000000000000000001110000000111111", '0.5', [], "", 40])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('H330', ["010000100000001101010000", '4.2.350', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "sab_b1", 290])
+    ,new_struct('BL90', ["0100000011", '3', [], "", 90])
+    ,new_struct('B290', ["0", '0', [], "sab_b2", 290])
+    ,new_struct('BS70', ["10", '0', [], "", 70])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+def(1, Data) =>
+  println("ACDBASSOCLOFTEDSURFACEACTIONBODY 2018:"),
+  Class="ACDBASSOCLOFTEDSURFACEACTIONBODY",
+  Version=2018,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["0100000010100010000001101010100100000000100001000000011010100001",
+      "test/test-data/2018/Surface.dxf",
+      [41, 0, 30, 7, 0],
+      847, % 0x34F
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000010", '2', [], "aab_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
+    ,new_struct('H330', ["010000100000001101010000", '4.2.350', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "sab_b1", 290])
+    ,new_struct('BL90', ["0100000011", '3', [], "pab_l2", 90])
+    ,new_struct('B290', ["0", '0', [], "sab_b2", 290])
+    ,new_struct('BS70', ["10", '0', [], "sab_s1", 70])
+    ,new_struct('BL90', ["10", '0', [], "num_deps", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_l4", 90])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+
+% summary: 486/649=74.9%
+
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
+go1 => if once(def(1,Data)) then true else println("def 1 failed") end.
+
+main => go0,
+        go1.

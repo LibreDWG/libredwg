@@ -1,0 +1,86 @@
+import unknown.
+
+/* ACDBASSOCREVOLVEDSURFACEACTIONBODY field packing problem.
+   examples/unknown generated example, needs picat-lang.org.
+   Usage: picat -s 2000000000 [-g go2] examples/ACDBASSOCREVOLVEDSURFACEACTIONBODY.pi
+*/
+def(0, Data) =>
+  println("ACDBASSOCREVOLVEDSURFACEACTIONBODY 2004:"),
+  Class="ACDBASSOCREVOLVEDSURFACEACTIONBODY",
+  Version=2004,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["0100000001101001000000101001000000011001000011010101001001100101011101100110111101101100011101100110010101000001011011100110011101101100011001010000000001000000100100000001010010100000000000000100101110101000000101111100111110110011110010000011111110001000001000101010010000000001100100000001101101010001100100000001101101101010000000100001000000011011010010100001000000011011010011110",
+      "test/test-data/2004/Surface.dxf",
+      [287, 0, 61, 34, 0],
+      872, % 0x368
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000001", '1', [], "aab_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_l2", 90])
+    ,new_struct('BL90', ["0100000010", '2', [], "num_deps", 90])
+    ,new_struct('H360', ["001100100000001101101010", '3.2.36A', [], "writedeps", 360])
+    ,new_struct('H360', ["001100100000001101101101", '3.2.36D', [], "", 360])
+    ,new_struct('BL90', ["10", '0', [], "pab_l4", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "pab_l5", 90])
+    ,new_struct('BL90', ["10", '0', [], "sab_status", 90])
+    ,new_struct('TV1', ["010000110101010010011001010111011001101111011011000111011001100101010000010110111001100111011011000110010100000000", 'RevolveAngle', [], "description", 1])
+    ,new_struct('BL90', ["0100000010", '2', [], "sab_l2", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "pbsab_status", 90])
+    %new_struct('_BD40', ["001111111001001010101010000001011111001111101100111100", '0.1929873338236447', [], "", 40])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["010000100000001101101001", '4.2.369', [], "", 330])
+    ,new_struct('BL90', ["10", '0', [], "rsab_status", 90])
+    ,new_struct('H330', ["010000100000001101101001", '4.2.369', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "sab_b1", 290])
+    ,new_struct('BL90', ["0100000100", '4', [], "", 90])
+    ,new_struct('B290', ["0", '0', [], "sab_b2", 290])
+    ,new_struct('BS70', ["10", '0', [], "sab_s1", 70])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+def(1, Data) =>
+  println("ACDBASSOCREVOLVEDSURFACEACTIONBODY 2018:"),
+  Class="ACDBASSOCREVOLVEDSURFACEACTIONBODY",
+  Version=2018,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["0100000010100010000010001010100010000000010000100000001101101001",
+      "test/test-data/2018/Surface.dxf",
+      [42, 0, 30, 7, 0],
+      872, % 0x368
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000010", '2', [], "aab_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
+    ,new_struct('H330', ["00000000", '6.0.0', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "sab_b1", 290])
+    ,new_struct('BL90', ["0100000100", '4', [], "pab_l2", 90])
+    ,new_struct('B290', ["0", '0', [], "sab_b2", 290])
+    ,new_struct('BS70', ["10", '0', [], "sab_s1", 70])
+    ,new_struct('BL90', ["10", '0', [], "num_deps", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_l4", 90])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+
+% summary: 256/449=57.0%
+
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
+go1 => if once(def(1,Data)) then true else println("def 1 failed") end.
+
+main => go0,
+        go1.

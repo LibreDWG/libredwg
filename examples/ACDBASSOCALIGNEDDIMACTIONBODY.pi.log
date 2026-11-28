@@ -1,4 +1,6 @@
-ACDBASSOCALIGNEDDIMACTIONBODY: 0x392 (130) test/test-data/example_2000.dxf:
+ACDBASSOCALIGNEDDIMACTIONBODY 2000:
+ACDBASSOCALIGNEDDIMACTIONBODY 2000: 1 samples
+sample 1
 0100000001101001000000011010101010000000001100000011001000000011100100110100001000000011100101110100000001000010000000111001001100
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[50,0,60,11,0]
@@ -51,7 +53,30 @@ FIELD_BL (sab_status, 90);	// 0 [33,34]
 FIELD_BL (sab_l2, 90);	// 0 [44,45]
 FIELD_H ([], 330);	// 4.0.0 [54,61]
 
-ACDBASSOCALIGNEDDIMACTIONBODY: 0x392 (121) test/test-data/example_2004.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCALIGNEDDIMACTIONBODY 2000: 1 samples
+// sample 1: 88/130 test/test-data/example_2000.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 1 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.393 s1:?
+  FIELD_BL (pab_l4, 90);	// #7 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #8 0 s1:[27,28]
+  FIELD_BL (sab_status, 90);	// #9 0 s1:[29,30]
+  FIELD_H (unknown, 330);	// #10 4.2.397 s1:[73,96]
+  FIELD_BL (sab_l2, 90);	// #11 0 s1:[31,32]
+  FIELD_H (unknown, 330);	// #12 4.0.0 s1:[97,104]
+  FIELD_H (unknown, 330);	// #13 4.2.393 s1:[105,128]
+----------------
+ACDBASSOCALIGNEDDIMACTIONBODY 2004:
+ACDBASSOCALIGNEDDIMACTIONBODY 2004: 1 samples
+sample 1
 0100000001101001000000011010101010000000001100100000001110010011010000100000001110010111010000000100001000000011100100110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[50,0,61,11,0]
@@ -102,7 +127,30 @@ FIELD_BL (pab_l5, 90);	// 0 [31,32]
 FIELD_BL (sab_status, 90);	// 0 [33,34]
 FIELD_BL (sab_l2, 90);	// 0 [44,45]
 
-ACDBASSOCALIGNEDDIMACTIONBODY: 0x392 (121) test/test-data/example_2007.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCALIGNEDDIMACTIONBODY 2004: 1 samples
+// sample 1: 88/121 test/test-data/example_2004.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 1 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.393 s1:?
+  FIELD_BL (pab_l4, 90);	// #7 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #8 0 s1:[27,28]
+  FIELD_BL (sab_status, 90);	// #9 0 s1:[29,30]
+  FIELD_H (unknown, 330);	// #10 4.2.397 s1:[65,88]
+  FIELD_BL (sab_l2, 90);	// #11 0 s1:[31,32]
+  FIELD_H (unknown, 330);	// #12 4.0.0 s1:[89,96]
+  FIELD_H (unknown, 330);	// #13 4.2.393 s1:[97,120]
+----------------
+ACDBASSOCALIGNEDDIMACTIONBODY 2007:
+ACDBASSOCALIGNEDDIMACTIONBODY 2007: 1 samples
+sample 1
 0100000001101001000000011010101001000000000110010000000111001001101000010000000111001011101000000010000100000001110010010
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[51,0,61,11,0]
@@ -153,7 +201,30 @@ FIELD_BL (sab_status, 90);	// 0 [45,46]
 FIELD_BL (sab_l2, 90);	// 0 [48,49]
 FIELD_H ([], 330);	// 4.0.0 [90,97]
 
-ACDBASSOCALIGNEDDIMACTIONBODY: 0x392 (80) test/test-data/example_2013.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCALIGNEDDIMACTIONBODY 2007: 1 samples
+// sample 1: 64/121 test/test-data/example_2007.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 1 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.393 s1:?
+  FIELD_BL (pab_l4, 90);	// #7 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #8 0 s1:[27,28]
+  FIELD_BL (sab_status, 90);	// #9 0 s1:[29,30]
+  FIELD_H (unknown, 330);	// #10 4.2.397 s1:[66,89]
+  FIELD_BL (sab_l2, 90);	// #11 0 s1:[31,32]
+  FIELD_H (unknown, 330);	// #12 4.0.0 s1:[90,97]
+  FIELD_H (unknown, 330);	// #13 6.0.0 s1:?
+----------------
+ACDBASSOCALIGNEDDIMACTIONBODY 2013:
+ACDBASSOCALIGNEDDIMACTIONBODY 2013: 1 samples
+sample 1
 01000000101010010000000010000100000001110010111010000000100001000000011100100111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[25,0,30,5,0]
@@ -186,3 +257,19 @@ Packed: in order, cost=12
 FIELD_BL (pab_status, 90);	// 0 [13,14]
 FIELD_BL (pab_l2, 90);	// 0 [16,17]
 FIELD_H ([], 330);	// 4.0.0 [29,36]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCALIGNEDDIMACTIONBODY 2013: 1 samples
+// sample 1: 46/80 test/test-data/example_2013.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 2 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_H (unknown, 330);	// #4 4.2.397 s1:?
+  FIELD_BL (pab_l2, 90);	// #5 0 s1:[13,14]
+  FIELD_H (unknown, 330);	// #6 4.0.0 s1:[48,55]
+  FIELD_H (unknown, 330);	// #7 4.2.393 s1:[56,79]
+----------------

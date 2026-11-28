@@ -16,7 +16,14 @@ import cp.
 
    Print the final layout of fixed and open ranges in dwg.spec syntax.
 
-   Compare to all examples of the same class.
+   All samples (DXF examples) of the same class and version are solved
+   together. At first each sample alone as above. Then the fields of all
+   samples are aligned (equal type and dxf code), repeated field blocks
+   with a different count become REPEAT blocks, fields only in some samples
+   become if blocks. Then the positions of all samples are solved together
+   with the cp solver: no overlaps, the original order of the fields in
+   their stream, small gaps, and the same gaps between the same fields in
+   all samples. The result is printed in dwg.spec syntax.
 */
 
 bits(S) = S[1]. % TODO filter out " " and "\n"
@@ -28,8 +35,23 @@ dxfcode(S) = cond(S.length >= 5, S[5],
                     [C: C in S.name.atom_chars, ord(C) >= ord('0'), ord(C) <= ord('9')]).
 bitslen(S) = S[1].length.
 
+% All samples of one class and version in one problem
 go(Data) =>
-  [S,Fields,Class,Dxf,Version,Offsets] = Data,
+  [Class,Version,Samples] = Data,
+  NS = Samples.length,
+  print(Class), print(" "), print(Version), print(": "), print(NS),
+  println(" samples"),
+  Solved1 = [],
+  foreach (I in 1 .. NS)
+    print("sample "), println(I),
+    R = solve_sample(Class, Version, Samples[I]),
+    Solved1 := Solved1 ++ [R]
+  end,
+  combine(Class, Version, Samples, Solved1).
+
+% The positions of one sample alone, as [Fields, Candidates, Length]
+solve_sample(Class, Version, Sample) = Result =>
+  [S,Dxf,Offsets,_Handle,Fields] = Sample,
   Found = [],
   println(S), nl,
   print("[hdloff, strsize, commonsize, bitsize, hdlsize]="),println(Offsets),
@@ -150,6 +172,7 @@ go(Data) =>
     print_field(F,true)
   end,
   nl,
+  Cands = [copy_term(F[3]) : F in Fields],
   [Msg,Packed] = pack(Fields),
   % only now, when the solver is done
   println("Most probable result:"),
@@ -160,19 +183,25 @@ go(Data) =>
   % TODO: fill holes by probable types (cp or sat?)
   % e.g. if the Hole length is 66 it is most likely a BD, 64 RD, ...
   % check for the nan range then.
-  nl.
+  nl,
+  Result = [Fields, Cands, S.length].
 
-% The range of the stream of this field: handles (H*) in the handle stream,
-% strings (T*) in the string stream of r2007+, all others in the main stream.
-stream_range(Sub, MainR, StrR, HdlR, Version, StrSize) = R =>
+% The stream of this field: 3 handles (H*) in the handle stream,
+% 2 strings (T*) in the string stream of r2007+, 1 all others in the main stream.
+stream_class(Sub, Version, StrSize) = C =>
   N = Sub.name.atom_chars,
   if N[1] == 'H' ; (N[1] == '_', N[2] == 'H') then
-    R = HdlR
+    C = 3
   elseif N[1] == 'T', Version >= 2007, StrSize > 0 then
-    R = StrR
+    C = 2
   else
-    R = MainR
+    C = 1
   end.
+
+% The range of the stream of this field.
+stream_range(Sub, MainR, StrR, HdlR, Version, StrSize) = R =>
+  Ranges = [MainR, StrR, HdlR],
+  R = Ranges[stream_class(Sub, Version, StrSize)].
 
 % The field packing problem: choose one of the found positions for every
 % field with more than one, so that
@@ -189,10 +218,12 @@ pack(Fields) = R =>
     R = ["Packed: nothing to pack", []]
   else
     Lens = [F[1].length : F in Open],
-    if pack_try(Open, Lens, true, Starts, Cost) then
+    if sum([F[3].length : F in Open]) <= 5000, % else the solver runs out of stack
+       pack_try(Open, Lens, true, Starts, Cost) then
       pack_set(Open, Lens, Starts),
       R = ["Packed: in order, cost="++Cost.to_string(), Open]
-    elseif pack_try(Open, Lens, false, Starts, Cost) then
+    elseif N <= 60, sum([F[3].length : F in Open]) <= 1500,
+           pack_try(Open, Lens, false, Starts, Cost) then % O(N^2) pairs
       pack_set(Open, Lens, Starts),
       R = ["Packed: not in order, cost="++Cost.to_string(), Open]
     else
@@ -347,3 +378,498 @@ swap(L,I,J) = L2, list(L) =>
 %    L := List.head
 %  end,
 %  Elem = L.
+
+% ---------------------------------------------------------------------
+% All samples of the same class and version together
+
+% The type of the field, i.e. BL for BL90. As string.
+ftype(F) = [C : C in F.name.atom_chars, ord(C) > ord('9')].
+
+% The name in dwg.spec, or unknown.
+fname(F) = N =>
+  N0 = F.fieldname,
+  if N0 == "" then N = "unknown" else N = N0 end.
+
+% The numeric value of the field, only for the simple integer types, else none.
+num_of(F) = V =>
+  T = ftype(F),
+  Cs = F[2].atom_chars,
+  if member(T, ["B","BB","BS","BL","BLd","RC","RS","RL"]), Cs != [],
+     [C : C in Cs, not member(C, "0123456789")] == [] then
+    V = Cs.to_number()
+  else
+    V = none
+  end.
+
+norm(K) = N =>
+  if list(K) then N = K else N = [K] end.
+
+% A token of a sample is [Key, Idxs, Count]: the field key (the name, e.g.
+% BL90) with the field index, or a run of Count>1 repeated blocks of fields
+% with the list of keys as key and all field indices.
+compress(Keys) = Toks =>
+  N = Keys.length,
+  I = 1,
+  Toks1 = [],
+  while (I <= N)
+    BestP = 0,
+    BestR = 1,
+    foreach (P in 1 .. 6, I + 2*P - 1 <= N)
+      R = repeat_count(Keys, I, P, N),
+      if R >= 2, P*R > BestP*BestR then
+        BestP := P,
+        BestR := R
+      end
+    end,
+    if BestP > 0 then
+      Blk = Keys.slice(I, I + BestP - 1),
+      Toks1 := Toks1 ++ [[Blk, [J : J in I .. I + BestP*BestR - 1], BestR]],
+      I := I + BestP*BestR
+    else
+      Toks1 := Toks1 ++ [[Keys[I], [I], 0]],
+      I := I + 1
+    end
+  end,
+  Toks = Toks1.
+
+repeat_count(Keys, I, P, N) = R =>
+  R1 = 1,
+  Go = true,
+  while (Go == true)
+    Next = I + R1*P,
+    if Next + P - 1 <= N, same_block(Keys, I, Next, P) then
+      R1 := R1 + 1
+    else
+      Go := false
+    end
+  end,
+  R = R1.
+
+same_block(Keys, A, B, P) =>
+  foreach (K in 0 .. P-1)
+    Keys[A+K] == Keys[B+K]
+  end.
+
+% The longest common subsequence of both key lists as pairs of indices
+lcs_pairs(A, B) = Pairs =>
+  NA = [norm(K) : K in A],
+  NB = [norm(K) : K in B],
+  N = NA.length,
+  M = NB.length,
+  L = new_array(N+1, M+1),
+  foreach (I in 1 .. N+1)
+    L[I,1] = 0
+  end,
+  foreach (J in 2 .. M+1)
+    L[1,J] = 0
+  end,
+  foreach (I in 1 .. N, J in 1 .. M)
+    if NA[I] == NB[J] then
+      L[I+1,J+1] = L[I,J] + 1
+    else
+      L[I+1,J+1] = max(L[I,J+1], L[I+1,J])
+    end
+  end,
+  I1 = N + 1,
+  J1 = M + 1,
+  P1 = [],
+  while (I1 > 1, J1 > 1)
+    if NA[I1-1] == NB[J1-1] then
+      P1 := [[I1-1, J1-1] | P1],
+      I1 := I1 - 1,
+      J1 := J1 - 1
+    elseif L[I1-1,J1] >= L[I1,J1-1] then
+      I1 := I1 - 1
+    else
+      J1 := J1 - 1
+    end
+  end,
+  Pairs = P1.
+
+% A slot is [Key, Items] with the items [Sample, Idxs, Count] of all samples
+% which have this field or block. Merge the tokens of sample S into the slots.
+merge_tokens(M, T, S) = R =>
+  Pairs = lcs_pairs([X[1] : X in M], [X[1] : X in T]),
+  N = M.length,
+  NT = T.length,
+  R1 = [],
+  I = 1,
+  J = 1,
+  foreach ([PI,PJ] in Pairs ++ [[N+1, NT+1]])
+    while (I < PI)
+      R1 := R1 ++ [M[I]],
+      I := I + 1
+    end,
+    while (J < PJ)
+      R1 := R1 ++ [[T[J,1], [[S, T[J,2], T[J,3]]]]],
+      J := J + 1
+    end,
+    if PI <= N then
+      Sl = M[PI],
+      Tk = T[PJ],
+      Key = cond(Tk[3] > 0, Tk[1], Sl[1]),
+      R1 := R1 ++ [[Key, Sl[2] ++ [[S, Tk[2], Tk[3]]]]],
+      I := I + 1,
+      J := J + 1
+    end
+  end,
+  R = R1.
+
+align(Toks, NS) = M =>
+  M1 = [[T[1], [[1, T[2], T[3]]]] : T in Toks[1]],
+  foreach (S in 2 .. NS)
+    M1 := merge_tokens(M1, Toks[S], S)
+  end,
+  M = M1.
+
+% Repeated blocks with the same count in all samples are just fields.
+% A slot with a list as key is a REPEAT block with different counts.
+expand_slots(M) = R =>
+  R1 = [],
+  foreach (Sl in M)
+    Key = Sl[1],
+    Items = Sl[2],
+    if list(Key) then
+      Cnts = remove_dups([It[3] : It in Items]),
+      if Cnts.length == 1, Cnts[1] > 0 then
+        P = Key.length,
+        foreach (T in 0 .. Cnts[1]*P - 1)
+          R1 := R1 ++ [[Key[(T mod P) + 1],
+                        [[It[1], [It[2,T+1]], 0] : It in Items]]]
+        end
+      else
+        R1 := R1 ++ [Sl]
+      end
+    else
+      R1 := R1 ++ [Sl]
+    end
+  end,
+  R = R1.
+
+present(Sl) = [It[1] : It in Sl[2]].
+
+item_of(Sl, S) = It =>
+  L = [X : X in Sl[2], X[1] == S],
+  if L == [] then It = [] else It = L[1] end.
+
+% number of repeated blocks of this slot in sample S
+count_of(Sl, S) = C =>
+  It = item_of(Sl, S),
+  if It == [] then C = 0
+  elseif It[3] > 0 then C = It[3]
+  else C = 1
+  end.
+
+field_of(Sl, S, Fs) = F =>
+  It = item_of(Sl, S),
+  F = Fs[S, It[2,1]].
+
+% The name of the slot, or unknown#K for the slot number K
+slot_name(Sl, Fs, K) = N =>
+  F = field_of(Sl, Sl[2,1,1], Fs),
+  N0 = fname(F),
+  if N0 == "unknown" then N = "unknown#" ++ K.to_string() else N = N0 end.
+
+slot_num(Sl, S, Fs) = V =>
+  It = item_of(Sl, S),
+  if It == [] ; It[3] > 0 then V = none else V = num_of(field_of(Sl, S, Fs)) end.
+
+% The solver for all samples together. The fields of all samples in the order
+% of the slots. Only the order within each of the three streams is fixed.
+% Sets the poslist of the open fields, and returns a status message.
+joint_solve(Slots, Fs, Cs, Samples, Version) = Msg =>
+  [Ok, Msg1] = joint_try(true, Slots, Fs, Cs, Samples, Version),
+  if Ok == true then
+    Msg = Msg1
+  else
+    [Ok2, Msg2] = joint_try(false, Slots, Fs, Cs, Samples, Version),
+    if Ok2 == true then
+      Msg = Msg2
+    else
+      Msg = Msg1 ++ "\n" ++ Msg2
+    end
+  end.
+
+% Ordered: all fields keep their order in their stream, else only no overlaps
+% and small gaps. Returns [Solved, Message]
+joint_try(Ordered, Slots, Fs, Cs, Samples, Version) = R =>
+  if Ordered == true then Mode = "in order" else Mode = "not in order" end,
+  Tot = sum([C.length : Cl in Cs, C in Cl, C.length > 1]),
+  if Tot > 10000 then % else the solver runs out of stack
+    R = [false, "Joint " ++ Mode ++ ": too many candidate positions, kept the single solutions"]
+  elseif joint_model(Ordered, Slots, Fs, Cs, Samples, Version, AllVars, Terms, Chosen) then
+    if AllVars == [] then
+      R = [true, "Joint: nothing to solve"]
+    else
+      Cost #= sum(Terms),
+      Feas = findall(Vals, (time_out(once(solve($[ff], AllVars)), 4000, R1),
+                            R1 == success, Vals = [X : X in AllVars])),
+      if Feas == [] then
+        R = [false, "Joint " ++ Mode ++ ": no solution in time, kept the single solutions"]
+      else
+        time_out(solve($[min(Cost), ff], AllVars), 6000, Res),
+        if Res != success then
+          AllVars = Feas[1]
+        end,
+        foreach ([S,FI,V,Len] in Chosen)
+          F = Fs[S,FI],
+          F[3] := [[V, V + Len - 1]]
+        end,
+        R = [true, "Joint " ++ Mode ++ ": solved, cost=" ++ Cost.to_string()]
+      end
+    end
+  else
+    R = [false, "Joint " ++ Mode ++ ": no solution, kept the single solutions"]
+  end.
+
+% The constraints: the gaps between the same fields in all samples are the
+% same. Fails if the fields cannot be put in order.
+joint_model(Ordered, Slots, Fs, Cs, Samples, Version, AllVars, Terms, Chosen) =>
+  NS = Fs.length,
+  Ents = [[E : K in 1 .. Slots.length, E in slot_entries(Slots[K], K, S)]
+          : S in 1 .. NS],
+  AllVars1 = [],
+  Terms1 = [],
+  Chosen1 = [],
+  GapMap = new_map(),
+  foreach (S in 1 .. NS)
+    StrSize = Samples[S,3,2],
+    foreach (C in 1 .. 3)
+      Seq = [E : E in Ents[S], Cs[S,E[2]] != [],
+             stream_class(Fs[S,E[2]], Version, StrSize) == C],
+      Vars = [],
+      foreach ([K,FI] in Seq)
+        Len = Fs[S,FI,1].length,
+        Starts = remove_dups([P[1] : P in Cs[S,FI]]),
+        V :: Starts,
+        Vars := Vars ++ [[K, V, Len]],
+        Chosen1 := Chosen1 ++ [[S, FI, V, Len]],
+        AllVars1 := AllVars1 ++ [V]
+      end,
+      foreach (I in 1 .. Vars.length - 1)
+        [K1,V1,L1] = Vars[I],
+        [K2,V2,L2] = Vars[I+1],
+        Gr :: -100000 .. 100000,
+        Gr #= V2 - V1 - L1,
+        if Ordered == true then
+          V1 + L1 #=< V2,
+          Terms1 := Terms1 ++ [Gr]
+        else
+          Ga :: 0 .. 100000,
+          Ga #= abs(Gr),
+          Terms1 := Terms1 ++ [Ga]
+        end,
+        if K1 > 0, K2 > 0 then
+          Key = [C, K1, K2],
+          GapMap.put(Key, GapMap.get(Key, []) ++ [Gr])
+        end
+      end,
+      if Ordered != true, length([1 : [_,V0,_] in Vars, var(V0)]) > 60 then
+        fail % too many pairs of fields
+      elseif Ordered != true then
+        foreach (I in 1 .. Vars.length - 1, J in I + 1 .. Vars.length)
+          [_,VI,LI] = Vars[I],
+          [_,VJ,LJ] = Vars[J],
+          if var(VI) ; var(VJ) then
+            VI + LI #=< VJ #\/ VJ + LJ #=< VI
+          end
+        end
+      end
+    end
+  end,
+  foreach (KV in GapMap.to_list())
+    Gs = KV[2],
+    foreach (J in 2 .. Gs.length)
+      D :: 0 .. 200000,
+      D #= abs(Gs[1] - Gs[J]),
+      D4 :: 0 .. 800000,
+      D4 #= 4 * D,
+      Terms1 := Terms1 ++ [D4]
+    end
+  end,
+  AllVars = AllVars1,
+  Terms = Terms1,
+  Chosen = Chosen1.
+
+% The [Slot, Field index] pairs of the fields of the slot in sample S. The
+% fields of repeated blocks get a negative slot, they do not compare.
+slot_entries(Sl, K, S) = L =>
+  It = item_of(Sl, S),
+  if It == [] then L = []
+  elseif list(Sl[1]) then L = [[-K, I] : I in It[2]]
+  else L = [[K, I] : I in It[2]]
+  end.
+
+combine(Class, Version, Samples, Solved) =>
+  NS = Samples.length,
+  Fs = [R[1] : R in Solved],
+  Cs = [R[2] : R in Solved],
+  Toks = [compress([F.name : F in Fl]) : Fl in Fs],
+  Slots = expand_slots(align(Toks, NS)),
+  nl,
+  println("Combine all samples:"),
+  Msg = joint_solve(Slots, Fs, Cs, Samples, Version),
+  println(Msg),
+  print_spec(Class, Version, Slots, Fs, Samples).
+
+% The unknown bits before each field in the sample, by field index.
+layout_gaps(Fl, Version, StrSize) = Map =>
+  Map = new_map(),
+  Placed = sort([[Fl[J,3,1,1], Fl[J,3,1,2], J, stream_class(Fl[J], Version, StrSize)]
+                 : J in 1 .. Fl.length, Fl[J,3].length == 1]),
+  Prev = [0, 0, 0],
+  foreach ([St,En,I,Sc] in Placed)
+    if Prev[Sc] > 0 then
+      Map.put(I, max(0, St - Prev[Sc] - 1))
+    end,
+    Prev[Sc] := max(Prev[Sc], En)
+  end.
+
+print_spec(Class, Version, Slots, Fs, Samples) =>
+  NS = Fs.length,
+  Gaps = [layout_gaps(Fs[S], Version, Samples[S,3,2]) : S in 1 .. NS],
+  nl,
+  println("----------------"),
+  print("// "), print(Class), print(" "), print(Version), print(": "),
+  print(NS), println(" samples"),
+  foreach (S in 1 .. NS)
+    Placed = sum([F[1].length : F in Fs[S], F[3].length == 1]),
+    print("// sample "), print(S), print(": "), print(Placed), print("/"),
+    print(Samples[S,1].length), print(" "), println(Samples[S,2])
+  end,
+  I = 1,
+  N = Slots.length,
+  while (I <= N)
+    Sl = Slots[I],
+    if list(Sl[1]) then
+      print_repeat(Slots, I, Fs, NS, Gaps),
+      I := I + 1
+    elseif present(Sl).length == NS then
+      print_slot(Sl, Fs, Gaps, "  ", I),
+      I := I + 1
+    else
+      Pres = present(Sl),
+      J = I,
+      while (J < N, not list(Slots[J+1,1]), present(Slots[J+1]) == Pres)
+        J := J + 1
+      end,
+      Cond = infer_cond(Slots, I, Pres, NS, Fs),
+      print("  if ("), print(Cond), print(")\t// "), print(Pres.length),
+      print("/"), print(NS), print(" samples: "), println(Pres),
+      println("    {"),
+      foreach (K in I .. J)
+        print_slot(Slots[K], Fs, Gaps, "      ", K)
+      end,
+      println("    }"),
+      I := J + 1
+    end
+  end,
+  println("----------------").
+
+% FIELD_BL (name, 90);	// 2 s1:[11,20] s2:[13,22], with the unknown bits before
+print_slot(Sl, Fs, Gaps, Ind, K) =>
+  Pres = present(Sl),
+  F = field_of(Sl, Pres[1], Fs),
+  Gs = remove_dups([Gaps[S].get(first_idx(Sl, S), 0) : S in Pres]),
+  if Gs != [0] then
+    print(Ind), print("// ?? "),
+    if Gs.length == 1 then print(Gs[1]) else print(min(Gs)), print(".."), print(max(Gs)) end,
+    println(" unknown bits")
+  end,
+  print(Ind), print("FIELD_"), print(ftype(F)), print(" ("), print(fname(F)),
+  print(", "), print(F.dxfcode), print(");\t// #"), print(K), print(" "),
+  print(F[2]), print(" "),
+  print_positions(Sl, Pres, Fs).
+
+first_idx(Sl, S) = I =>
+  It = item_of(Sl, S),
+  I = It[2,1].
+
+print_positions(Sl, Pres, Fs) =>
+  N = min(3, Pres.length),
+  foreach (K in 1 .. N)
+    S = Pres[K],
+    F = field_of(Sl, S, Fs),
+    print("s"), print(S), print(":"),
+    if F[3].length == 1 then print(F[3,1]) else print("?") end,
+    print(" ")
+  end,
+  nl.
+
+% REPEAT (count, name) { block }
+print_repeat(Slots, I, Fs, NS, Gaps) =>
+  Sl = Slots[I],
+  P = Sl[1].length,
+  Cnts = [count_of(Sl, S) : S in 1 .. NS],
+  Name = infer_count(Slots, I, Cnts, NS, Fs),
+  It = Sl[2,1],
+  print("  REPEAT ("), print(Name), print(", ["),
+  foreach (K in 1 .. P)
+    if K > 1 then print(" ") end,
+    print(Sl[1,K])
+  end,
+  print("])\t// counts "), println(Cnts),
+  println("    {"),
+  foreach (K in 1 .. P)
+    F = Fs[It[1], It[2,K]],
+    print("      FIELD_"), print(ftype(F)), print(" ("), print(fname(F)),
+    print(", "), print(F.dxfcode), print(");\t// "), println(F[2])
+  end,
+  println("    }").
+
+% The nearest earlier field in all samples with a value which tells if the
+% fields are there.
+infer_cond(Slots, I, Pres, NS, Fs) = Cond =>
+  Cond1 = "/* ?? */",
+  J = I - 1,
+  Go = true,
+  while (J >= 1, Go == true)
+    Sl = Slots[J],
+    if not list(Sl[1]), present(Sl).length == NS then
+      Vs = [slot_num(Sl, S, Fs) : S in 1 .. NS],
+      if not member(none, Vs) then
+        C = test_cond(Vs, Pres, NS),
+        if C != "" then
+          Cond1 := slot_name(Sl, Fs, J) ++ " " ++ C,
+          Go := false
+        end
+      end
+    end,
+    J := J - 1
+  end,
+  Cond = Cond1.
+
+test_cond(Vs, Pres, NS) = C =>
+  In = [Vs[S] : S in Pres],
+  Out = [Vs[S] : S in 1 .. NS, not member(S, Pres)],
+  if Out == [] then
+    C = ""
+  elseif remove_dups(In).length == 1, not member(In[1], Out) then
+    C = "== " ++ In[1].to_string()
+  elseif remove_dups(Out).length == 1, not member(Out[1], In) then
+    C = "!= " ++ Out[1].to_string()
+  elseif min(In) > max(Out) then
+    C = "> " ++ max(Out).to_string()
+  elseif max(In) < min(Out) then
+    C = "< " ++ min(Out).to_string()
+  else
+    C = ""
+  end.
+
+% The nearest earlier field with the same value as the count in all samples
+infer_count(Slots, I, Cnts, NS, Fs) = Name =>
+  Name1 = "/* ?? */",
+  J = I - 1,
+  Go = true,
+  while (J >= 1, Go == true)
+    Sl = Slots[J],
+    if not list(Sl[1]), present(Sl).length == NS then
+      Vs = [slot_num(Sl, S, Fs) : S in 1 .. NS],
+      if Vs == Cnts then
+        Name1 := slot_name(Sl, Fs, J),
+        Go := false
+      end
+    end,
+    J := J - 1
+  end,
+  Name = Name1.

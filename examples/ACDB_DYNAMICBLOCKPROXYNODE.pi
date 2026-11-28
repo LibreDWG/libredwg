@@ -1,0 +1,58 @@
+import unknown.
+
+/* ACDB_DYNAMICBLOCKPROXYNODE field packing problem.
+   examples/unknown generated example, needs picat-lang.org.
+   Usage: picat -s 2000000000 [-g go2] examples/ACDB_DYNAMICBLOCKPROXYNODE.pi
+*/
+def(0, Data) =>
+  println("ACDB_DYNAMICBLOCKPROXYNODE 2010:"),
+  Class="ACDB_DYNAMICBLOCKPROXYNODE",
+  Version=2010,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["001111111111111111111111111111111101000111010100000010001111000111011000010000100101100000100101110111110",
+      "test/test-data/2010/civil_example-imperial.dxf",
+      [93, 0, 29, 12, 0],
+      1803, % 0x70B
+      [
+    %new_struct('_BE330', ["0000000100101110", '12.1.2E', [], "ownerhandle", 330])
+     new_struct('BL90', ["0100001001", '9', [], "", 90])
+    %new_struct('_RL98', ["00100001000000000000000000000000", '33', [], "", 98])
+    ,new_struct('BL99', ["0100011101", '29', [], "", 99])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+def(1, Data) =>
+  println("ACDB_DYNAMICBLOCKPROXYNODE 2018:"),
+  Class="ACDB_DYNAMICBLOCKPROXYNODE",
+  Version=2018,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["00111111111111111111111111111111110100100001010001110100111100011101100001000001010110000010000010111111",
+      "test/test-data/2018/Dynblocks.dxf",
+      [93, 0, 30, 12, 0],
+      47952, % 0xBB50
+      [
+    %new_struct('_BE330', ["0000000100000101", '12.1.5', [], "ownerhandle", 330])
+     new_struct('BL90', ["0100000101", '5', [], "", 90])
+    ,new_struct('BL98', ["0100100001", '33', [], "", 98])
+    ,new_struct('BL99', ["0100011101", '29', [], "", 99])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+
+% summary: 40/209=19.1%
+
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
+go1 => if once(def(1,Data)) then true else println("def 1 failed") end.
+
+main => go0,
+        go1.

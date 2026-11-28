@@ -1,0 +1,108 @@
+import unknown.
+
+/* ACDBASSOCVALUEDEPENDENCY field packing problem.
+   examples/unknown generated example, needs picat-lang.org.
+   Usage: picat -s 2000000000 [-g go2] examples/ACDBASSOCVALUEDEPENDENCY.pi
+*/
+def(0, Data) =>
+  println("ACDBASSOCVALUEDEPENDENCY 2010:"),
+  Class="ACDBASSOCVALUEDEPENDENCY",
+  Version=2010,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["01000000011010111000100000011100101011010010010100010000000100000000011010000100000011010000100000011011101100010000000100000000110000110",
+      "test/test-data/2010/civil_example-imperial.dxf",
+      [80, 2, 29, 10, 0],
+      1773, % 0x6ED
+      [
+    %new_struct('_BE330', ["0000000100000011", '10.1.3', [], "ownerhandle", 330])
+    %new_struct('_RL90', ["00000010000000000000000000000000", '2', [], "", 90])
+     new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('H330', ["010000100000011011101100", '4.2.6EC', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H360', ["00110000", '3.0.0', [], "", 360])
+    ,new_struct('BL90', ["0100000011", '3', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('TU1', ["10", '', [], "", 1])
+    ,new_struct('BL90', ["0100101000", '40', [], "", 90])
+      ]
+    ]
+    ,["010000000110101110001000011111001010110100100000001100000001000000000111000001011011100100001000000100100110000100000001000010000001001011011100110000110",
+      "test/test-data/2010/mechanical_example-imperial.dxf",
+      [80, 2, 29, 10, 0],
+      1177, % 0x499
+      [
+    %new_struct('_BE330', ["0000000101101110", '12.1.6E', [], "ownerhandle", 330])
+     new_struct('BL90', ["0100000010", '2', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('H330', ["010000100000010010011000", '4.2.498', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["010000100000010010110111", '4.2.4B7', [], "", 330])
+    ,new_struct('H360', ["00110000", '3.0.0', [], "", 360])
+    ,new_struct('BL90', ["0100001111", '15', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('TU1', ["10", '', [], "", 1])
+    ,new_struct('BL90', ["0100000001", '1', [], "", 90])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+def(1, Data) =>
+  println("ACDBASSOCVALUEDEPENDENCY 2018:"),
+  Class="ACDBASSOCVALUEDEPENDENCY",
+  Version=2018,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["01000000101010111000100011100100101011010010000010010000000100000000011000000001000010101110110001000001000000010000000011000011",
+      "test/test-data/2018/Dynblocks.dxf",
+      [80, 2, 30, 11, 0],
+      47900, % 0xBB1C
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000010", '2', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('B290', ["0", '1', [], "", 290])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('H330', ["010000101011101100010000", '4.2.BB10', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "", 290])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H360', ["00110000", '3.0.0', [], "", 360])
+    ,new_struct('BL90', ["0100011100", '28', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('TU1', ["10", '', [], "", 1])
+    ,new_struct('BL90', ["0100000100", '4', [], "", 90])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+
+% summary: 136/418=32.5%
+
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
+go1 => if once(def(1,Data)) then true else println("def 1 failed") end.
+
+main => go0,
+        go1.

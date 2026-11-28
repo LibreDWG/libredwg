@@ -1,4 +1,6 @@
-ACDBASSOCLOFTEDSURFACEACTIONBODY: 0x34F (585) test/test-data/2004/Surface.dxf:
+ACDBASSOCLOFTEDSURFACEACTIONBODY 2004:
+ACDBASSOCLOFTEDSURFACEACTIONBODY 2004: 1 samples
+sample 1
 010000000110100100000011100100000010100100001011010000110110111101101110011101000110100101101110011101010110100101110100011110010000000010010000001001010001100100000001010100011001000000011001000001100100001001110101011011000110011101100101000000001001000000100100101000000000000000000000000000000000000000000000000000001110000000111111010010100000000000000000000000000000000000000000000000000000111000000011111110001000000110101010100000000011001000000011010100010011001000000011010101000011001000000011010101110100000001000000010000000100000001000000010000000100001000000011010100000
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[450,0,61,51,0]
@@ -122,7 +124,57 @@ FIELD_H ([], 330);	// 4.0.0 [537,544]
 FIELD_H ([], 330);	// 4.0.0 [545,552]
 FIELD_H ([], 330);	// 4.0.0 [553,560]
 
-ACDBASSOCLOFTEDSURFACEACTIONBODY: 0x34F (64) test/test-data/2018/Surface.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=40
+
+----------------
+// ACDBASSOCLOFTEDSURFACEACTIONBODY 2004: 1 samples
+// sample 1: 512/585 test/test-data/2004/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 3 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.351 s1:?
+  FIELD_H (unknown, 360);	// #7 3.2.354 s1:[465,488]
+  FIELD_H (unknown, 360);	// #8 3.2.357 s1:[489,512]
+  FIELD_BL (pab_l4, 90);	// #9 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #10 2 s1:[27,36]
+  FIELD_BL (sab_status, 90);	// #11 0 s1:[37,38]
+  FIELD_TV (description, 1);	// #12 Continuity s1:[39,136]
+  FIELD_BL (sab_l2, 90);	// #13 0 s1:[137,138]
+  FIELD_BL (pbsab_status, 90);	// #14 2 s1:[139,148]
+  // ?? 10 unknown bits
+  FIELD_BS (sab_s1, 70);	// #15 1 s1:[159,168]
+  FIELD_H (unknown, 330);	// #16 4.0.0 s1:[513,520]
+  // ?? 10 unknown bits
+  FIELD_BS (unknown, 70);	// #17 1 s1:[179,188]
+  FIELD_H (unknown, 330);	// #18 4.0.0 s1:[521,528]
+  FIELD_H (unknown, 330);	// #19 4.0.0 s1:[529,536]
+  FIELD_BL (lsab_status, 90);	// #20 0 s1:[189,190]
+  FIELD_TV (unknown, 1);	// #21 Bulge s1:[191,248]
+  FIELD_BL (unknown, 90);	// #22 0 s1:[249,250]
+  FIELD_BL (unknown, 90);	// #23 2 s1:[251,260]
+  // ?? 10 unknown bits
+  FIELD_BD (unknown, 40);	// #24 0.5 s1:[271,336]
+  FIELD_H (unknown, 330);	// #25 4.0.0 s1:[537,544]
+  // ?? 10 unknown bits
+  FIELD_BD (unknown, 40);	// #26 0.5 s1:[347,412]
+  FIELD_H (unknown, 330);	// #27 4.0.0 s1:[545,552]
+  FIELD_H (unknown, 330);	// #28 4.0.0 s1:[553,560]
+  FIELD_BL (unknown, 90);	// #29 0 s1:[413,414]
+  FIELD_H (unknown, 330);	// #30 4.2.350 s1:[561,584]
+  FIELD_B (sab_b1, 290);	// #31 0 s1:[415,415]
+  FIELD_BL (unknown, 90);	// #32 3 s1:[416,425]
+  FIELD_B (sab_b2, 290);	// #33 0 s1:[426,426]
+  FIELD_BS (unknown, 70);	// #34 0 s1:[427,428]
+  FIELD_BL (unknown, 90);	// #35 0 s1:[429,430]
+  FIELD_BL (unknown, 90);	// #36 0 s1:[431,432]
+----------------
+ACDBASSOCLOFTEDSURFACEACTIONBODY 2018:
+ACDBASSOCLOFTEDSURFACEACTIONBODY 2018: 1 samples
+sample 1
 0100000010100010000001101010100100000000100001000000011010100001
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[41,0,30,7,0]
@@ -164,3 +216,22 @@ FIELD_B (sab_b2, 290);	// 0 [24,24]
 FIELD_BS (sab_s1, 70);	// 0 [25,26]
 FIELD_BL (num_deps, 90);	// 0 [27,28]
 FIELD_BL (pab_l4, 90);	// 0 [29,30]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCLOFTEDSURFACEACTIONBODY 2018: 1 samples
+// sample 1: 30/64 test/test-data/2018/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 2 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_H (unknown, 330);	// #4 4.2.350 s1:?
+  FIELD_B (sab_b1, 290);	// #5 0 s1:[13,13]
+  FIELD_BL (pab_l2, 90);	// #6 3 s1:[14,23]
+  FIELD_B (sab_b2, 290);	// #7 0 s1:[24,24]
+  FIELD_BS (sab_s1, 70);	// #8 0 s1:[25,26]
+  FIELD_BL (num_deps, 90);	// #9 0 s1:[27,28]
+  FIELD_BL (pab_l4, 90);	// #10 0 s1:[29,30]
+----------------

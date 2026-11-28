@@ -1,4 +1,6 @@
-ACDBASSOCREVOLVEDSURFACEACTIONBODY: 0x368 (385) test/test-data/2004/Surface.dxf:
+ACDBASSOCREVOLVEDSURFACEACTIONBODY 2004:
+ACDBASSOCREVOLVEDSURFACEACTIONBODY 2004: 1 samples
+sample 1
 0100000001101001000000101001000000011001000011010101001001100101011101100110111101101100011101100110010101000001011011100110011101101100011001010000000001000000100100000001010010100000000000000100101110101000000101111100111110110011110010000011111110001000001000101010010000000001100100000001101101010001100100000001101101101010000000100001000000011011010010100001000000011011010011110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[287,0,61,34,0]
@@ -82,7 +84,43 @@ FIELD_BL ([], 90);	// 0 [194,195]
 FIELD_BL ([], 90);	// 0 [197,198]
 FIELD_B ([], 290);	// 0 [202,202]
 
-ACDBASSOCREVOLVEDSURFACEACTIONBODY: 0x368 (64) test/test-data/2018/Surface.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=76
+
+----------------
+// ACDBASSOCREVOLVEDSURFACEACTIONBODY 2004: 1 samples
+// sample 1: 273/385 test/test-data/2004/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 2 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.36A s1:?
+  FIELD_H (unknown, 360);	// #7 3.2.36D s1:[302,325]
+  FIELD_BL (pab_l4, 90);	// #8 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #9 1 s1:[27,36]
+  FIELD_BL (sab_status, 90);	// #10 0 s1:[37,38]
+  FIELD_TV (description, 1);	// #11 RevolveAngle s1:[39,152]
+  FIELD_BL (sab_l2, 90);	// #12 2 s1:[153,162]
+  FIELD_BL (pbsab_status, 90);	// #13 1 s1:[163,172]
+  FIELD_H (unknown, 330);	// #14 4.0.0 s1:[326,333]
+  FIELD_H (unknown, 330);	// #15 4.2.369 s1:[334,357]
+  // ?? 1 unknown bits
+  FIELD_BL (rsab_status, 90);	// #16 0 s1:[174,175]
+  FIELD_H (unknown, 330);	// #17 4.2.369 s1:[358,381]
+  FIELD_B (sab_b1, 290);	// #18 0 s1:[176,176]
+  // ?? 75 unknown bits
+  FIELD_BL (unknown, 90);	// #19 4 s1:[252,261]
+  FIELD_B (sab_b2, 290);	// #20 0 s1:[262,262]
+  FIELD_BS (sab_s1, 70);	// #21 0 s1:[263,264]
+  FIELD_BL (unknown, 90);	// #22 0 s1:[265,266]
+  FIELD_BL (unknown, 90);	// #23 0 s1:[267,268]
+  FIELD_B (unknown, 290);	// #24 0 s1:[269,269]
+----------------
+ACDBASSOCREVOLVEDSURFACEACTIONBODY 2018:
+ACDBASSOCREVOLVEDSURFACEACTIONBODY 2018: 1 samples
+sample 1
 0100000010100010000010001010100010000000010000100000001101101001
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[42,0,30,7,0]
@@ -127,3 +165,23 @@ FIELD_BS (sab_s1, 70);	// 0 [25,26]
 FIELD_BL (num_deps, 90);	// 0 [27,28]
 FIELD_BL (pab_l4, 90);	// 0 [29,30]
 FIELD_B ([], 290);	// 0 [31,31]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCREVOLVEDSURFACEACTIONBODY 2018: 1 samples
+// sample 1: 31/64 test/test-data/2018/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 2 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_H (unknown, 330);	// #4 6.0.0 s1:?
+  FIELD_B (sab_b1, 290);	// #5 0 s1:[13,13]
+  FIELD_BL (pab_l2, 90);	// #6 4 s1:[14,23]
+  FIELD_B (sab_b2, 290);	// #7 0 s1:[24,24]
+  FIELD_BS (sab_s1, 70);	// #8 0 s1:[25,26]
+  FIELD_BL (num_deps, 90);	// #9 0 s1:[27,28]
+  FIELD_BL (pab_l4, 90);	// #10 0 s1:[29,30]
+  FIELD_B (unknown, 290);	// #11 0 s1:[31,31]
+----------------

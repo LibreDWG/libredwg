@@ -1,4 +1,6 @@
-ACDBASSOCPERSSUBENTMANAGER: 0x214 (90) test/test-data/2000/Box.dxf:
+ACDBASSOCPERSSUBENTMANAGER 2000:
+ACDBASSOCPERSSUBENTMANAGER 2000: 2 samples
+sample 1
 010000000101000000111001000000100100000001101010001000001000011000100000100001100001100000
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[67,0,68,13,0]
@@ -43,52 +45,7 @@ FIELD_BL (unknown_bl6, 90);	// 0 [47,48]
 FIELD_BL (unknown_bl6a, 90);	// 0 [51,52]
 FIELD_B (unknown_b37, 290);	// 0 [53,53]
 
-ACDBASSOCPERSSUBENTMANAGER: 0x27B (81) test/test-data/2004/BoxUnion.dxf:
-010000000101000000111001000000100100000010101010001000001000011000100000100001100
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[67,0,69,13,0]
-streams: main=[1,67] strings=[68,67] handles=[68,81]
-H330 4.1.C: 0100000100001100 0 positions
-H330 4.1.C: 0100000100001100 0 positions
-BL90 1: 0100000001 fixed = [1,10]
-BL90 3: 0100000011 fixed = [11,20]
-BL90 0: 10 14 positions
-BL90 2: 0100000010 2 positions
-BL90 2: 0100000010 2 positions
-distribute positions: BL90 BL90
-BL90 0: 10 14 positions
-BL90 0: 10 14 positions
-BL90 0: 10 14 positions
-B290 0: 0 49 positions
-
-fixed = [[1,10],[11,20],[23,32],[33,42]]
-sortd = [[1,10],[11,20],[23,32],[33,42]]
-
-Definite result: 40/81	2004/BoxUnion.dxf
-----------------
-FIELD_BL (class_version, 90);	// 1 [1,10]
-FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
-HOLE([21,22],10) len = 2
-FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
-FIELD_BL (unknown_bl4, 90);	// 2 [33,42]
-HOLE([43,81],101010001000001000011000100000100001100) len = 39
-----------------
-Todo: 9 + 40 = 49, Missing: 32
-FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
-FIELD_BL (unknown_bl5, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
-FIELD_BL (unknown_bl6, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
-FIELD_BL (unknown_bl6a, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
-FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[44,44],[46,46],[48,48],[49,49],[50,50],[52,52],[53,53],[54,54],[55,55]]...)
-
-Most probable result:
-Packed: in order, cost=2
-FIELD_BL (unknown_bl2, 90);	// 0 [43,44]
-FIELD_BL (unknown_bl5, 90);	// 0 [45,46]
-FIELD_BL (unknown_bl6, 90);	// 0 [47,48]
-FIELD_BL (unknown_bl6a, 90);	// 0 [51,52]
-FIELD_B (unknown_b37, 290);	// 0 [53,53]
-
-ACDBASSOCPERSSUBENTMANAGER: 0x2DF (538) test/test-data/example_2000.dxf:
+sample 2
 0100000001010000001110010000001001000000110100000001010000010110010000010001000000110100000010010000001001000000100100010101101010100100000001010000001101000000010000000000110010101001101000111011001110100100000011000000000000000001000000010000000000110010101001101000111011000011100111000111000000000000000001000000010000000000110010101001101000111011000001100101011011000001010000000010101000100001000000001100000000000000001000100001000000001100000000000000001001000000100100000010010000001110001000001000011000100000100001100001100000
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[515,0,68,58,0]
@@ -221,7 +178,70 @@ FIELD_BL (unknown_bl35, 90);	// 3 [485,494]
 FIELD_BL (unknown_bl36, 90);	// 0 [495,496]
 FIELD_B (unknown_b37, 290);	// 0 [497,497]
 
-ACDBASSOCPERSSUBENTMANAGER: 0x2DF (529) test/test-data/example_2004.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCPERSSUBENTMANAGER 2000: 2 samples
+// sample 1: 49/90 test/test-data/2000/Box.dxf
+// sample 2: 497/538 test/test-data/example_2000.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.1.C s1:? s2:?
+  FIELD_H (ownerhandle, 330);	// #2 4.1.C s1:? s2:?
+  REPEAT (/* ?? */, [BL90])	// counts [8,40]
+    {
+      FIELD_BL (class_version, 90);	// 1
+    }
+  FIELD_B (unknown_b37, 290);	// #4 0 s1:[49,49] s2:[497,497]
+----------------
+ACDBASSOCPERSSUBENTMANAGER 2004:
+ACDBASSOCPERSSUBENTMANAGER 2004: 3 samples
+sample 1
+010000000101000000111001000000100100000010101010001000001000011000100000100001100
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[67,0,69,13,0]
+streams: main=[1,67] strings=[68,67] handles=[68,81]
+H330 4.1.C: 0100000100001100 0 positions
+H330 4.1.C: 0100000100001100 0 positions
+BL90 1: 0100000001 fixed = [1,10]
+BL90 3: 0100000011 fixed = [11,20]
+BL90 0: 10 14 positions
+BL90 2: 0100000010 2 positions
+BL90 2: 0100000010 2 positions
+distribute positions: BL90 BL90
+BL90 0: 10 14 positions
+BL90 0: 10 14 positions
+BL90 0: 10 14 positions
+B290 0: 0 49 positions
+
+fixed = [[1,10],[11,20],[23,32],[33,42]]
+sortd = [[1,10],[11,20],[23,32],[33,42]]
+
+Definite result: 40/81	2004/BoxUnion.dxf
+----------------
+FIELD_BL (class_version, 90);	// 1 [1,10]
+FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
+HOLE([21,22],10) len = 2
+FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
+FIELD_BL (unknown_bl4, 90);	// 2 [33,42]
+HOLE([43,81],101010001000001000011000100000100001100) len = 39
+----------------
+Todo: 9 + 40 = 49, Missing: 32
+FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
+FIELD_BL (unknown_bl5, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
+FIELD_BL (unknown_bl6, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
+FIELD_BL (unknown_bl6a, 90);	// 0 10 [[21,22],[43,44],[45,46],[47,48],[51,52],[57,58],[63,64]]
+FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[44,44],[46,46],[48,48],[49,49],[50,50],[52,52],[53,53],[54,54],[55,55]]...)
+
+Most probable result:
+Packed: in order, cost=2
+FIELD_BL (unknown_bl2, 90);	// 0 [43,44]
+FIELD_BL (unknown_bl5, 90);	// 0 [45,46]
+FIELD_BL (unknown_bl6, 90);	// 0 [47,48]
+FIELD_BL (unknown_bl6a, 90);	// 0 [51,52]
+FIELD_B (unknown_b37, 290);	// 0 [53,53]
+
+sample 2
 0100000001010000001110010000001001000000110100000001010000010110010000010001000000110100000010010000001001000000100100010101101010100100000001010000001101000000010000000000110010101001101000111011001110100100000011000000000000000001000000010000000000110010101001101000111011000011100111000111000000000000000001000000010000000000110010101001101000111011000001100101011011000001010000000010101000100001000000001100000000000000001000100001000000001100000000000000001001000000100100000010010000001110001000001000011000100000100001100
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[515,0,69,58,0]
@@ -354,7 +374,120 @@ FIELD_BL (unknown_bl35, 90);	// 3 [485,494]
 FIELD_BL (unknown_bl36, 90);	// 0 [495,496]
 FIELD_B (unknown_b37, 290);	// 0 [497,497]
 
-ACDBASSOCPERSSUBENTMANAGER: 0x2DF (537) test/test-data/example_2007.dxf:
+sample 3
+0100000001010000001110010000001001000001110100000001010000011110010000000101000000110100000110101010101010100100000110010000000101000000110100000100010000010101000001100100000111100010000010000110001000001000011001110
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[199,0,69,26,0]
+streams: main=[1,199] strings=[200,199] handles=[200,217]
+H330 4.1.C: 0100000100001100 0 positions
+H330 4.1.C: 0100000100001100 0 positions
+BL90 1: 0100000001 4 positions
+BL90 3: 0100000011 3 positions
+BL90 0: 10 43 positions
+BL90 2: 0100000010 fixed = [23,32]
+BL90 7: 0100000111 3 positions
+BL90 1: 0100000001 4 positions
+BL90 7: 0100000111 3 positions
+BL90 0: 10 43 positions
+BL90 1: 0100000001 4 positions
+BL90 3: 0100000011 3 positions
+BL90 6: 0100000110 3 positions
+BL90 0: 10 43 positions
+BL90 0: 10 43 positions
+BL90 0: 10 43 positions
+BL90 0: 10 43 positions
+BL90 0: 10 43 positions
+BL90 0: 10 43 positions
+BL90 0: 10 43 positions
+BL90 6: 0100000110 3 positions
+BL90 1: 0100000001 4 positions
+distribute positions: BL90 BL90 BL90 BL90
+BL90 3: 0100000011 3 positions
+distribute positions: BL90 BL90 BL90
+BL90 4: 0100000100 2 positions
+BL90 5: 0100000101 fixed = [149,158]
+BL90 6: 0100000110 3 positions
+distribute positions: BL90 BL90 BL90
+BL90 7: 0100000111 3 positions
+distribute positions: BL90 BL90 BL90
+BL90 0: 10 43 positions
+B290 0: 0 139 positions
+
+fixed = [[1,10],[11,20],[23,32],[33,42],[43,52],[53,62],[65,74],[75,84],[85,94],[109,118],[119,128],[129,138],[149,158],[159,168],[169,178]]
+sortd = [[1,10],[11,20],[23,32],[33,42],[43,52],[53,62],[65,74],[75,84],[85,94],[109,118],[119,128],[129,138],[149,158],[159,168],[169,178]]
+
+Definite result: 150/217	2004/Surface.dxf
+----------------
+FIELD_BL (class_version, 90);	// 1 [1,10]
+FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
+HOLE([21,22],10) len = 2
+FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
+FIELD_BL (unknown_bl4, 90);	// 7 [33,42]
+FIELD_BL (unknown_bl5, 90);	// 1 [43,52]
+FIELD_BL (unknown_bl6, 90);	// 7 [53,62]
+HOLE([63,64],10) len = 2
+FIELD_BL (unknown_bl7a, 90);	// 1 [65,74]
+FIELD_BL (unknown_bl7, 90);	// 3 [75,84]
+FIELD_BL (unknown_bl7, 90);	// 6 [85,94]
+HOLE([95,108],10101010101010) len = 14
+FIELD_BL (unknown_bl15, 90);	// 6 [109,118]
+FIELD_BL (unknown_bl16, 90);	// 1 [119,128]
+FIELD_BL (unknown_bl17, 90);	// 3 [129,138]
+HOLE([139,148],0100000100) len = 10
+FIELD_BL (unknown_bl19, 90);	// 5 [149,158]
+FIELD_BL (unknown_bl20, 90);	// 6 [159,168]
+FIELD_BL (unknown_bl21, 90);	// 7 [169,178]
+HOLE([179,217],100010000010000110001000001000011001110) len = 39
+----------------
+Todo: 31 + 150 = 181, Missing: 36
+FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl6a, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl8, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl9, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl10, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl11, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl12, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl13, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl14, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_BL (unknown_bl18, 90);	// 4 0100000100 [[139,148],[182,191]]
+FIELD_BL (unknown_bl22, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
+FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[64,64],[96,96],[98,98],[100,100],[102,102],[104,104],[106,106],[108,108],[139,139]]...)
+
+Most probable result:
+Packed: in order, cost=70
+FIELD_BL (unknown_bl2, 90);	// 0 [97,98]
+FIELD_BL (unknown_bl6a, 90);	// 0 [99,100]
+FIELD_BL (unknown_bl8, 90);	// 0 [101,102]
+FIELD_BL (unknown_bl9, 90);	// 0 [103,104]
+FIELD_BL (unknown_bl10, 90);	// 0 [105,106]
+FIELD_BL (unknown_bl11, 90);	// 0 [107,108]
+FIELD_BL (unknown_bl12, 90);	// 0 [140,141]
+FIELD_BL (unknown_bl13, 90);	// 0 [146,147]
+FIELD_BL (unknown_bl14, 90);	// 0 [179,180]
+FIELD_BL (unknown_bl18, 90);	// 4 [182,191]
+FIELD_BL (unknown_bl22, 90);	// 0 [195,196]
+FIELD_B (unknown_b37, 290);	// 0 [197,197]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCPERSSUBENTMANAGER 2004: 3 samples
+// sample 1: 49/81 test/test-data/2004/BoxUnion.dxf
+// sample 2: 497/529 test/test-data/example_2004.dxf
+// sample 3: 181/217 test/test-data/2004/Surface.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.1.C s1:? s2:? s3:?
+  FIELD_H (ownerhandle, 330);	// #2 4.1.C s1:? s2:? s3:?
+  REPEAT (/* ?? */, [BL90])	// counts [8,40,26]
+    {
+      FIELD_BL (class_version, 90);	// 1
+    }
+  FIELD_B (unknown_b37, 290);	// #4 0 s1:[49,49] s2:[497,497] s3:[181,181]
+----------------
+ACDBASSOCPERSSUBENTMANAGER 2007:
+ACDBASSOCPERSSUBENTMANAGER 2007: 1 samples
+sample 1
 010000000101000000111001000000100100000011010000000101000001011001000001000100000011010000001001000000100100000010010001010110101010010000000101000000110100000001000000000011001010100110100011101100111010010000001100000000000000000100000001000000000011001010100110100011101100001110011100011100000000000000000100000001000000000011001010100110100011101100000110010101101100000101000000001010100010000100000000110000000000000000100010000100000000110000000000000000100100000010010000001001000000111000010000010000110001000001000011001111110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[516,0,69,58,0]
@@ -487,7 +620,219 @@ FIELD_BL (unknown_bl35, 90);	// 3 [485,494]
 FIELD_BL (unknown_bl36, 90);	// 0 [495,496]
 FIELD_B (unknown_b37, 290);	// 0 [497,497]
 
-ACDBASSOCPERSSUBENTMANAGER: 0x2DF (560) test/test-data/example_2013.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCPERSSUBENTMANAGER 2007: 1 samples
+// sample 1: 497/537 test/test-data/example_2007.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.1.C s1:?
+  FIELD_H (ownerhandle, 330);	// #2 4.1.C s1:?
+  FIELD_BL (class_version, 90);	// #3 1 s1:[1,10]
+  FIELD_BL (unknown_bl1, 90);	// #4 3 s1:[11,20]
+  FIELD_BL (unknown_bl2, 90);	// #5 0 s1:[21,22]
+  FIELD_BL (unknown_bl3, 90);	// #6 2 s1:[23,32]
+  FIELD_BL (unknown_bl4, 90);	// #7 3 s1:[33,42]
+  FIELD_BL (unknown_bl5, 90);	// #8 1 s1:[43,52]
+  FIELD_BL (unknown_bl6, 90);	// #9 5 s1:[53,62]
+  FIELD_BL (unknown_bl6a, 90);	// #10 0 s1:[63,64]
+  FIELD_BL (unknown_bl7a, 90);	// #11 4 s1:[65,74]
+  FIELD_BL (unknown_bl7, 90);	// #12 3 s1:[75,84]
+  FIELD_BL (unknown_bl7, 90);	// #13 2 s1:[85,94]
+  FIELD_BL (unknown_bl8, 90);	// #14 2 s1:[95,104]
+  FIELD_BL (unknown_bl9, 90);	// #15 2 s1:[105,114]
+  FIELD_BL (unknown_bl10, 90);	// #16 21 s1:[115,124]
+  FIELD_BL (unknown_bl11, 90);	// #17 0 s1:[125,126]
+  FIELD_BL (unknown_bl12, 90);	// #18 0 s1:[127,128]
+  FIELD_BL (unknown_bl13, 90);	// #19 0 s1:[129,130]
+  FIELD_BL (unknown_bl14, 90);	// #20 0 s1:[131,132]
+  FIELD_BL (unknown_bl15, 90);	// #21 1 s1:[133,142]
+  FIELD_BL (unknown_bl16, 90);	// #22 3 s1:[143,152]
+  FIELD_BL (unknown_bl17, 90);	// #23 1 s1:[153,162]
+  FIELD_BL (unknown_bl18, 90);	// #24 1000000000 s1:[163,196]
+  FIELD_BL (unknown_bl19, 90);	// #25 1001 s1:[197,230]
+  FIELD_BL (unknown_bl20, 90);	// #26 1 s1:[231,240]
+  FIELD_BL (unknown_bl21, 90);	// #27 1000000000 s1:[241,274]
+  FIELD_BL (unknown_bl22, 90);	// #28 51001 s1:[275,308]
+  FIELD_BL (unknown_bl23, 90);	// #29 1 s1:[309,318]
+  FIELD_BL (unknown_bl24, 90);	// #30 1000000000 s1:[319,352]
+  FIELD_BL (unknown_bl25, 90);	// #31 351001 s1:[353,386]
+  FIELD_BL (unknown_bl26, 90);	// #32 0 s1:[387,388]
+  FIELD_BL (unknown_bl27, 90);	// #33 0 s1:[389,390]
+  FIELD_BL (unknown_bl28, 90);	// #34 0 s1:[391,392]
+  FIELD_BL (unknown_bl29, 90);	// #35 900 s1:[393,426]
+  FIELD_BL (unknown_bl30, 90);	// #36 0 s1:[427,428]
+  FIELD_BL (unknown_bl31, 90);	// #37 900 s1:[429,462]
+  FIELD_BL (unknown_bl32, 90);	// #38 0 s1:[463,464]
+  FIELD_BL (unknown_bl33, 90);	// #39 2 s1:[465,474]
+  FIELD_BL (unknown_bl34, 90);	// #40 2 s1:[475,484]
+  FIELD_BL (unknown_bl35, 90);	// #41 3 s1:[485,494]
+  FIELD_BL (unknown_bl36, 90);	// #42 0 s1:[495,496]
+  FIELD_B (unknown_b37, 290);	// #43 0 s1:[497,497]
+----------------
+ACDBASSOCPERSSUBENTMANAGER 2010:
+ACDBASSOCPERSSUBENTMANAGER 2010: 3 samples
+sample 1
+01000000010100000011100100000010010000001010101000010000010000110001000001000011001111110
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[60,0,37,9,0]
+streams: main=[1,60] strings=[61,60] handles=[61,89]
+H330 4.1.C: 0100000100001100 fixed = [67,82]
+H330 4.1.C: 0100000100001100 Ignored overlap  fixed = [67,82]
+BL90 1: 0100000001 fixed = [1,10]
+BL90 3: 0100000011 fixed = [11,20]
+BL90 0: 10 13 positions
+BL90 2: 0100000010 2 positions
+BL90 0: 10 13 positions
+BL90 0: 10 13 positions
+BL90 0: 10 13 positions
+B290 0: 0 45 positions
+
+fixed = [[1,10],[11,20],[67,82]]
+sortd = [[1,10],[11,20],[67,82],[67,82]]
+
+Definite result: 52/89	2010/sun_and_sky_demo.dxf
+----------------
+FIELD_BL (class_version, 90);	// 1 [1,10]
+FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
+HOLE([21,66],1001000000100100000010101010000100000100001100) len = 46
+FIELD_H (reactors[0], 330);	// 4.1.C [67,82]
+FIELD_H (ownerhandle, 330);	// 4.1.C [67,82]
+HOLE([83,89],1111110) len = 7
+----------------
+Todo: 19 + 52 = 71, Missing: 18
+FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
+FIELD_BL (unknown_bl3, 90);	// 2 0100000010 [[23,32],[33,42]]
+FIELD_BL (unknown_bl5, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
+FIELD_BL (unknown_bl6, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
+FIELD_BL (unknown_bl6a, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
+FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[23,23],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[32,32],[33,33]]...)
+
+Most probable result:
+Packed: in order, cost=0
+FIELD_BL (unknown_bl2, 90);	// 0 [31,32]
+FIELD_BL (unknown_bl3, 90);	// 2 [33,42]
+FIELD_BL (unknown_bl5, 90);	// 0 [43,44]
+FIELD_BL (unknown_bl6, 90);	// 0 [45,46]
+FIELD_BL (unknown_bl6a, 90);	// 0 [47,48]
+FIELD_B (unknown_b37, 290);	// 0 [49,49]
+
+sample 2
+01000000010100000011100100000010001101011100001100000000000000000010010000001000110011000000001000000000000000000011001101000000100000000000000000100001000001000011000100000100001100110
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[160,0,37,19,0]
+streams: main=[1,160] strings=[161,160] handles=[161,185]
+H330 4.1.C: 0100000100001100 fixed = [167,182]
+H330 4.1.C: 0100000100001100 Ignored overlap  fixed = [167,182]
+BL90 1: 0100000001 fixed = [1,10]
+BL90 3: 0100000011 fixed = [11,20]
+BL90 0: 10 23 positions
+BL90 2: 0100000010 3 positions
+BL90 0: 10 23 positions
+BL90 716: 0011001100000000100000000000000000 fixed = [79,112]
+BL90 717: 0011001101000000100000000000000000 fixed = [113,146]
+BL90 0: 10 23 positions
+B290 0: 0 127 positions
+
+fixed = [[1,10],[11,20],[79,112],[113,146],[167,182]]
+sortd = [[1,10],[11,20],[79,112],[113,146],[167,182],[167,182]]
+
+Definite result: 120/185	2010/visualization_-_condominium_with_skylight.dxf
+----------------
+FIELD_BL (class_version, 90);	// 1 [1,10]
+FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
+HOLE([21,78],1001000000100011010111000011000000000000000000100100000010) len = 58
+FIELD_BL (unknown_bl6a, 90);	// 716 [79,112]
+FIELD_BL (unknown_bl7a, 90);	// 717 [113,146]
+HOLE([147,166],10000100000100001100) len = 20
+FIELD_H (reactors[0], 330);	// 4.1.C [167,182]
+FIELD_H (ownerhandle, 330);	// 4.1.C [167,182]
+HOLE([183,185],110) len = 3
+----------------
+Todo: 17 + 120 = 137, Missing: 48
+FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[24,25],[31,32],[36,37],[38,39],[42,43],[48,49],[67,68],[70,71],[77,78]]...)
+FIELD_BL (unknown_bl3, 90);	// 2 0100000010 [[23,32],[69,78]]
+FIELD_BL (unknown_bl5, 90);	// 0 10 [[21,22],[24,25],[31,32],[36,37],[38,39],[42,43],[48,49],[67,68],[70,71],[77,78]]...)
+FIELD_BL (unknown_bl15, 90);	// 0 10 [[21,22],[24,25],[31,32],[36,37],[38,39],[42,43],[48,49],[67,68],[70,71],[77,78]]...)
+FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[23,23],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[32,32],[33,33]]...)
+
+Most probable result:
+Packed: in order, cost=6
+FIELD_BL (unknown_bl2, 90);	// 0 [21,22]
+FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
+FIELD_BL (unknown_bl5, 90);	// 0 [36,37]
+FIELD_BL (unknown_bl15, 90);	// 0 [38,39]
+FIELD_B (unknown_b37, 290);	// 0 [43,43]
+
+sample 3
+01000000010100000011100100000010000010010000000100000000000000000010101000010000010000110001000001000011001111110
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[84,0,37,12,0]
+streams: main=[1,84] strings=[85,84] handles=[85,113]
+H330 4.1.C: 0100000100001100 fixed = [91,106]
+H330 4.1.C: 0100000100001100 Ignored overlap  fixed = [91,106]
+BL90 1: 0100000001 2 positions
+BL90 3: 0100000011 fixed = [11,20]
+BL90 0: 10 14 positions
+BL90 2: 0100000010 fixed = [23,32]
+BL90 0: 10 14 positions
+BL90 0: 10 14 positions
+BL90 0: 10 14 positions
+B290 0: 0 68 positions
+
+fixed = [[11,20],[23,32],[91,106]]
+sortd = [[11,20],[23,32],[91,106],[91,106]]
+
+Definite result: 52/113	2010/visualization_-_conference_room.dxf
+----------------
+HOLE([1,10],0100000001) len = 10
+FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
+HOLE([21,22],10) len = 2
+FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
+HOLE([33,90],0000100100000001000000000000000000101010000100000100001100) len = 58
+FIELD_H (reactors[0], 330);	// 4.1.C [91,106]
+FIELD_H (ownerhandle, 330);	// 4.1.C [91,106]
+HOLE([107,113],1111110) len = 7
+----------------
+Todo: 19 + 52 = 71, Missing: 42
+FIELD_BL (class_version, 90);	// 1 0100000001 [[1,10],[39,48]]
+FIELD_BL (unknown_bl2, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
+FIELD_BL (unknown_bl5, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
+FIELD_BL (unknown_bl6, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
+FIELD_BL (unknown_bl6a, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
+FIELD_B (unknown_b37, 290);	// 0 0 [[1,1],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[22,22],[33,33]]...)
+
+Most probable result:
+Packed: in order, cost=21
+FIELD_BL (class_version, 90);	// 1 [39,48]
+FIELD_BL (unknown_bl2, 90);	// 0 [67,68]
+FIELD_BL (unknown_bl5, 90);	// 0 [69,70]
+FIELD_BL (unknown_bl6, 90);	// 0 [71,72]
+FIELD_BL (unknown_bl6a, 90);	// 0 [76,77]
+FIELD_B (unknown_b37, 290);	// 0 [78,78]
+
+
+Combine all samples:
+Joint not in order: solved, cost=110
+
+----------------
+// ACDBASSOCPERSSUBENTMANAGER 2010: 3 samples
+// sample 1: 71/89 test/test-data/2010/sun_and_sky_demo.dxf
+// sample 2: 137/185 test/test-data/2010/visualization_-_condominium_with_skylight.dxf
+// sample 3: 71/113 test/test-data/2010/visualization_-_conference_room.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.1.C s1:[67,82] s2:[167,182] s3:[91,106]
+  FIELD_H (ownerhandle, 330);	// #2 4.1.C s1:[67,82] s2:[167,182] s3:[91,106]
+  REPEAT (/* ?? */, [BL90])	// counts [7,8,7]
+    {
+      FIELD_BL (class_version, 90);	// 1
+    }
+  // ?? 0..1 unknown bits
+  FIELD_B (unknown_b37, 290);	// #4 0 s1:[46,46] s2:[149,149] s3:[50,50]
+----------------
+ACDBASSOCPERSSUBENTMANAGER 2013:
+ACDBASSOCPERSSUBENTMANAGER 2013: 1 samples
+sample 1
 01000000100100000011100100000010010000001101000000010100000101100100000100010000001101000000100100000010010000001001000101011010101001000000010100000011010000000100000000001100101010011010001110110011101001000000110000000000000000010000000100000000001100101010011010001110110000111001110001110000000000000000010000000100000000001100101010011010001110110000011001010110110000010100000000101010001000010000000011000000000000000010001000010000000011000000000000000010010000001101000000010100000010010000001101000000010100000001100001000001000011000100000100001100
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[538,0,38,57,0]
@@ -630,7 +975,63 @@ FIELD_BL (unknown_bl36, 90);	// 3 [495,504]
 FIELD_BL ([], 90);	// 0 [525,526]
 FIELD_B (unknown_b37, 290);	// 0 [527,527]
 
-ACDBASSOCPERSSUBENTMANAGER: 0x19303 (120) test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf:
+
+Combine all samples:
+Joint not in order: solved, cost=16
+
+----------------
+// ACDBASSOCPERSSUBENTMANAGER 2013: 1 samples
+// sample 1: 559/560 test/test-data/example_2013.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.1.C s1:[545,560]
+  FIELD_H (ownerhandle, 330);	// #2 4.1.C s1:[545,560]
+  FIELD_BL (class_version, 90);	// #3 2 s1:[1,10]
+  FIELD_BL (unknown_bl1, 90);	// #4 3 s1:[11,20]
+  FIELD_BL (unknown_bl2, 90);	// #5 0 s1:[21,22]
+  FIELD_BL (unknown_bl3, 90);	// #6 2 s1:[23,32]
+  FIELD_BL (unknown_bl4, 90);	// #7 3 s1:[33,42]
+  FIELD_BL (unknown_bl5, 90);	// #8 1 s1:[43,52]
+  FIELD_BL (unknown_bl6, 90);	// #9 5 s1:[53,62]
+  FIELD_BL (unknown_bl6a, 90);	// #10 0 s1:[63,64]
+  FIELD_BL (unknown_bl7a, 90);	// #11 4 s1:[65,74]
+  FIELD_BL (unknown_bl7, 90);	// #12 3 s1:[75,84]
+  FIELD_BL (unknown_bl7, 90);	// #13 2 s1:[85,94]
+  FIELD_BL (unknown_bl8, 90);	// #14 2 s1:[95,104]
+  FIELD_BL (unknown_bl9, 90);	// #15 2 s1:[105,114]
+  FIELD_BL (unknown_bl10, 90);	// #16 21 s1:[115,124]
+  FIELD_BL (unknown_bl11, 90);	// #17 0 s1:[125,126]
+  FIELD_BL (unknown_bl12, 90);	// #18 0 s1:[127,128]
+  FIELD_BL (unknown_bl13, 90);	// #19 0 s1:[129,130]
+  FIELD_BL (unknown_bl14, 90);	// #20 0 s1:[131,132]
+  FIELD_BL (unknown_bl15, 90);	// #21 1 s1:[133,142]
+  FIELD_BL (unknown_bl16, 90);	// #22 3 s1:[143,152]
+  FIELD_BL (unknown_bl17, 90);	// #23 1 s1:[153,162]
+  FIELD_BL (unknown_bl18, 90);	// #24 1000000000 s1:[163,196]
+  FIELD_BL (unknown_bl19, 90);	// #25 1001 s1:[197,230]
+  FIELD_BL (unknown_bl20, 90);	// #26 1 s1:[231,240]
+  FIELD_BL (unknown_bl21, 90);	// #27 1000000000 s1:[241,274]
+  FIELD_BL (unknown_bl22, 90);	// #28 51001 s1:[275,308]
+  FIELD_BL (unknown_bl23, 90);	// #29 1 s1:[309,318]
+  FIELD_BL (unknown_bl24, 90);	// #30 1000000000 s1:[319,352]
+  FIELD_BL (unknown_bl25, 90);	// #31 351001 s1:[353,386]
+  FIELD_BL (unknown_bl26, 90);	// #32 0 s1:[387,388]
+  FIELD_BL (unknown_bl27, 90);	// #33 0 s1:[389,390]
+  FIELD_BL (unknown_bl28, 90);	// #34 0 s1:[391,392]
+  FIELD_BL (unknown_bl29, 90);	// #35 900 s1:[393,426]
+  FIELD_BL (unknown_bl30, 90);	// #36 0 s1:[427,428]
+  FIELD_BL (unknown_bl31, 90);	// #37 900 s1:[429,462]
+  FIELD_BL (unknown_bl32, 90);	// #38 0 s1:[463,464]
+  FIELD_BL (unknown_bl33, 90);	// #39 3 s1:[465,474]
+  FIELD_BL (unknown_bl34, 90);	// #40 1 s1:[475,484]
+  FIELD_BL (unknown_bl35, 90);	// #41 2 s1:[485,494]
+  FIELD_BL (unknown_bl36, 90);	// #42 3 s1:[495,504]
+  FIELD_BL (unknown, 90);	// #43 1 s1:[505,514]
+  FIELD_BL (unknown, 90);	// #44 1 s1:[515,524]
+  FIELD_BL (unknown, 90);	// #45 0 s1:[525,526]
+  FIELD_B (unknown_b37, 290);	// #46 0 s1:[527,527]
+----------------
+ACDBASSOCPERSSUBENTMANAGER 2018:
+ACDBASSOCPERSSUBENTMANAGER 2018: 3 samples
+sample 1
 010000001001000000111001000000100100000010100100000001010000001001000000010100000010100001000001000011000100000100001100
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[98,0,46,14,0]
@@ -684,146 +1085,7 @@ FIELD_BL (unknown_bl5, 90);	// 0 [90,91]
 FIELD_BL (unknown_bl7, 90);	// 0 [96,97]
 FIELD_B (unknown_b37, 290);	// 0 [98,98]
 
-ACDBASSOCPERSSUBENTMANAGER: 0x51D (89) test/test-data/2010/sun_and_sky_demo.dxf:
-01000000010100000011100100000010010000001010101000010000010000110001000001000011001111110
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[60,0,37,9,0]
-streams: main=[1,60] strings=[61,60] handles=[61,89]
-H330 4.1.C: 0100000100001100 fixed = [67,82]
-H330 4.1.C: 0100000100001100 Ignored overlap  fixed = [67,82]
-BL90 1: 0100000001 fixed = [1,10]
-BL90 3: 0100000011 fixed = [11,20]
-BL90 0: 10 13 positions
-BL90 2: 0100000010 2 positions
-BL90 0: 10 13 positions
-BL90 0: 10 13 positions
-BL90 0: 10 13 positions
-B290 0: 0 45 positions
-
-fixed = [[1,10],[11,20],[67,82]]
-sortd = [[1,10],[11,20],[67,82],[67,82]]
-
-Definite result: 52/89	2010/sun_and_sky_demo.dxf
-----------------
-FIELD_BL (class_version, 90);	// 1 [1,10]
-FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
-HOLE([21,66],1001000000100100000010101010000100000100001100) len = 46
-FIELD_H (reactors[0], 330);	// 4.1.C [67,82]
-FIELD_H (ownerhandle, 330);	// 4.1.C [67,82]
-HOLE([83,89],1111110) len = 7
-----------------
-Todo: 19 + 52 = 71, Missing: 18
-FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
-FIELD_BL (unknown_bl3, 90);	// 2 0100000010 [[23,32],[33,42]]
-FIELD_BL (unknown_bl5, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
-FIELD_BL (unknown_bl6, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
-FIELD_BL (unknown_bl6a, 90);	// 0 10 [[21,22],[24,25],[31,32],[34,35],[41,42],[43,44],[45,46],[47,48],[52,53],[58,59]]
-FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[23,23],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[32,32],[33,33]]...)
-
-Most probable result:
-Packed: in order, cost=0
-FIELD_BL (unknown_bl2, 90);	// 0 [31,32]
-FIELD_BL (unknown_bl3, 90);	// 2 [33,42]
-FIELD_BL (unknown_bl5, 90);	// 0 [43,44]
-FIELD_BL (unknown_bl6, 90);	// 0 [45,46]
-FIELD_BL (unknown_bl6a, 90);	// 0 [47,48]
-FIELD_B (unknown_b37, 290);	// 0 [49,49]
-
-ACDBASSOCPERSSUBENTMANAGER: 0x2D9 (217) test/test-data/2004/Surface.dxf:
-0100000001010000001110010000001001000001110100000001010000011110010000000101000000110100000110101010101010100100000110010000000101000000110100000100010000010101000001100100000111100010000010000110001000001000011001110
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[199,0,69,26,0]
-streams: main=[1,199] strings=[200,199] handles=[200,217]
-H330 4.1.C: 0100000100001100 0 positions
-H330 4.1.C: 0100000100001100 0 positions
-BL90 1: 0100000001 4 positions
-BL90 3: 0100000011 3 positions
-BL90 0: 10 43 positions
-BL90 2: 0100000010 fixed = [23,32]
-BL90 7: 0100000111 3 positions
-BL90 1: 0100000001 4 positions
-BL90 7: 0100000111 3 positions
-BL90 0: 10 43 positions
-BL90 1: 0100000001 4 positions
-BL90 3: 0100000011 3 positions
-BL90 6: 0100000110 3 positions
-BL90 0: 10 43 positions
-BL90 0: 10 43 positions
-BL90 0: 10 43 positions
-BL90 0: 10 43 positions
-BL90 0: 10 43 positions
-BL90 0: 10 43 positions
-BL90 0: 10 43 positions
-BL90 6: 0100000110 3 positions
-BL90 1: 0100000001 4 positions
-distribute positions: BL90 BL90 BL90 BL90
-BL90 3: 0100000011 3 positions
-distribute positions: BL90 BL90 BL90
-BL90 4: 0100000100 2 positions
-BL90 5: 0100000101 fixed = [149,158]
-BL90 6: 0100000110 3 positions
-distribute positions: BL90 BL90 BL90
-BL90 7: 0100000111 3 positions
-distribute positions: BL90 BL90 BL90
-BL90 0: 10 43 positions
-B290 0: 0 139 positions
-
-fixed = [[1,10],[11,20],[23,32],[33,42],[43,52],[53,62],[65,74],[75,84],[85,94],[109,118],[119,128],[129,138],[149,158],[159,168],[169,178]]
-sortd = [[1,10],[11,20],[23,32],[33,42],[43,52],[53,62],[65,74],[75,84],[85,94],[109,118],[119,128],[129,138],[149,158],[159,168],[169,178]]
-
-Definite result: 150/217	2004/Surface.dxf
-----------------
-FIELD_BL (class_version, 90);	// 1 [1,10]
-FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
-HOLE([21,22],10) len = 2
-FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
-FIELD_BL (unknown_bl4, 90);	// 7 [33,42]
-FIELD_BL (unknown_bl5, 90);	// 1 [43,52]
-FIELD_BL (unknown_bl6, 90);	// 7 [53,62]
-HOLE([63,64],10) len = 2
-FIELD_BL (unknown_bl7a, 90);	// 1 [65,74]
-FIELD_BL (unknown_bl7, 90);	// 3 [75,84]
-FIELD_BL (unknown_bl7, 90);	// 6 [85,94]
-HOLE([95,108],10101010101010) len = 14
-FIELD_BL (unknown_bl15, 90);	// 6 [109,118]
-FIELD_BL (unknown_bl16, 90);	// 1 [119,128]
-FIELD_BL (unknown_bl17, 90);	// 3 [129,138]
-HOLE([139,148],0100000100) len = 10
-FIELD_BL (unknown_bl19, 90);	// 5 [149,158]
-FIELD_BL (unknown_bl20, 90);	// 6 [159,168]
-FIELD_BL (unknown_bl21, 90);	// 7 [169,178]
-HOLE([179,217],100010000010000110001000001000011001110) len = 39
-----------------
-Todo: 31 + 150 = 181, Missing: 36
-FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl6a, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl8, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl9, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl10, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl11, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl12, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl13, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl14, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_BL (unknown_bl18, 90);	// 4 0100000100 [[139,148],[182,191]]
-FIELD_BL (unknown_bl22, 90);	// 0 10 [[21,22],[63,64],[95,96],[97,98],[99,100],[101,102],[103,104],[105,106],[107,108],[140,141]]...)
-FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[64,64],[96,96],[98,98],[100,100],[102,102],[104,104],[106,106],[108,108],[139,139]]...)
-
-Most probable result:
-Packed: in order, cost=70
-FIELD_BL (unknown_bl2, 90);	// 0 [97,98]
-FIELD_BL (unknown_bl6a, 90);	// 0 [99,100]
-FIELD_BL (unknown_bl8, 90);	// 0 [101,102]
-FIELD_BL (unknown_bl9, 90);	// 0 [103,104]
-FIELD_BL (unknown_bl10, 90);	// 0 [105,106]
-FIELD_BL (unknown_bl11, 90);	// 0 [107,108]
-FIELD_BL (unknown_bl12, 90);	// 0 [140,141]
-FIELD_BL (unknown_bl13, 90);	// 0 [146,147]
-FIELD_BL (unknown_bl14, 90);	// 0 [179,180]
-FIELD_BL (unknown_bl18, 90);	// 4 [182,191]
-FIELD_BL (unknown_bl22, 90);	// 0 [195,196]
-FIELD_B (unknown_b37, 290);	// 0 [197,197]
-
-ACDBASSOCPERSSUBENTMANAGER: 0x2D9 (280) test/test-data/2018/Surface.dxf:
+sample 2
 0100000010010000001110010000001001000011010100000001010000011110010000000101000000110100000110101010101010100100001100010000000101000000110100000100010000010101000001100100000111010000100001000010010100001010010000101101000011000100001101101000010000010000110001000001000011001111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[254,0,38,29,0]
@@ -940,101 +1202,7 @@ FIELD_BL (unknown_bl28, 90);	// 0 [239,240]
 FIELD_BL (unknown_bl29, 90);	// 0 [241,242]
 FIELD_B (unknown_b37, 290);	// 0 [243,243]
 
-ACDBASSOCPERSSUBENTMANAGER: 0xE57 (185) test/test-data/2010/visualization_-_condominium_with_skylight.dxf:
-01000000010100000011100100000010001101011100001100000000000000000010010000001000110011000000001000000000000000000011001101000000100000000000000000100001000001000011000100000100001100110
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[160,0,37,19,0]
-streams: main=[1,160] strings=[161,160] handles=[161,185]
-H330 4.1.C: 0100000100001100 fixed = [167,182]
-H330 4.1.C: 0100000100001100 Ignored overlap  fixed = [167,182]
-BL90 1: 0100000001 fixed = [1,10]
-BL90 3: 0100000011 fixed = [11,20]
-BL90 0: 10 23 positions
-BL90 2: 0100000010 3 positions
-BL90 0: 10 23 positions
-BL90 716: 0011001100000000100000000000000000 fixed = [79,112]
-BL90 717: 0011001101000000100000000000000000 fixed = [113,146]
-BL90 0: 10 23 positions
-B290 0: 0 127 positions
-
-fixed = [[1,10],[11,20],[79,112],[113,146],[167,182]]
-sortd = [[1,10],[11,20],[79,112],[113,146],[167,182],[167,182]]
-
-Definite result: 120/185	2010/visualization_-_condominium_with_skylight.dxf
-----------------
-FIELD_BL (class_version, 90);	// 1 [1,10]
-FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
-HOLE([21,78],1001000000100011010111000011000000000000000000100100000010) len = 58
-FIELD_BL (unknown_bl6a, 90);	// 716 [79,112]
-FIELD_BL (unknown_bl7a, 90);	// 717 [113,146]
-HOLE([147,166],10000100000100001100) len = 20
-FIELD_H (reactors[0], 330);	// 4.1.C [167,182]
-FIELD_H (ownerhandle, 330);	// 4.1.C [167,182]
-HOLE([183,185],110) len = 3
-----------------
-Todo: 17 + 120 = 137, Missing: 48
-FIELD_BL (unknown_bl2, 90);	// 0 10 [[21,22],[24,25],[31,32],[36,37],[38,39],[42,43],[48,49],[67,68],[70,71],[77,78]]...)
-FIELD_BL (unknown_bl3, 90);	// 2 0100000010 [[23,32],[69,78]]
-FIELD_BL (unknown_bl5, 90);	// 0 10 [[21,22],[24,25],[31,32],[36,37],[38,39],[42,43],[48,49],[67,68],[70,71],[77,78]]...)
-FIELD_BL (unknown_bl15, 90);	// 0 10 [[21,22],[24,25],[31,32],[36,37],[38,39],[42,43],[48,49],[67,68],[70,71],[77,78]]...)
-FIELD_B (unknown_b37, 290);	// 0 0 [[22,22],[23,23],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[32,32],[33,33]]...)
-
-Most probable result:
-Packed: in order, cost=6
-FIELD_BL (unknown_bl2, 90);	// 0 [21,22]
-FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
-FIELD_BL (unknown_bl5, 90);	// 0 [36,37]
-FIELD_BL (unknown_bl15, 90);	// 0 [38,39]
-FIELD_B (unknown_b37, 290);	// 0 [43,43]
-
-ACDBASSOCPERSSUBENTMANAGER: 0xEDD (113) test/test-data/2010/visualization_-_conference_room.dxf:
-01000000010100000011100100000010000010010000000100000000000000000010101000010000010000110001000001000011001111110
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[84,0,37,12,0]
-streams: main=[1,84] strings=[85,84] handles=[85,113]
-H330 4.1.C: 0100000100001100 fixed = [91,106]
-H330 4.1.C: 0100000100001100 Ignored overlap  fixed = [91,106]
-BL90 1: 0100000001 2 positions
-BL90 3: 0100000011 fixed = [11,20]
-BL90 0: 10 14 positions
-BL90 2: 0100000010 fixed = [23,32]
-BL90 0: 10 14 positions
-BL90 0: 10 14 positions
-BL90 0: 10 14 positions
-B290 0: 0 68 positions
-
-fixed = [[11,20],[23,32],[91,106]]
-sortd = [[11,20],[23,32],[91,106],[91,106]]
-
-Definite result: 52/113	2010/visualization_-_conference_room.dxf
-----------------
-HOLE([1,10],0100000001) len = 10
-FIELD_BL (unknown_bl1, 90);	// 3 [11,20]
-HOLE([21,22],10) len = 2
-FIELD_BL (unknown_bl3, 90);	// 2 [23,32]
-HOLE([33,90],0000100100000001000000000000000000101010000100000100001100) len = 58
-FIELD_H (reactors[0], 330);	// 4.1.C [91,106]
-FIELD_H (ownerhandle, 330);	// 4.1.C [91,106]
-HOLE([107,113],1111110) len = 7
-----------------
-Todo: 19 + 52 = 71, Missing: 42
-FIELD_BL (class_version, 90);	// 1 0100000001 [[1,10],[39,48]]
-FIELD_BL (unknown_bl2, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
-FIELD_BL (unknown_bl5, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
-FIELD_BL (unknown_bl6, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
-FIELD_BL (unknown_bl6a, 90);	// 0 10 [[2,3],[10,11],[21,22],[37,38],[40,41],[48,49],[67,68],[69,70],[71,72],[76,77]]...)
-FIELD_B (unknown_b37, 290);	// 0 0 [[1,1],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[22,22],[33,33]]...)
-
-Most probable result:
-Packed: in order, cost=21
-FIELD_BL (class_version, 90);	// 1 [39,48]
-FIELD_BL (unknown_bl2, 90);	// 0 [67,68]
-FIELD_BL (unknown_bl5, 90);	// 0 [69,70]
-FIELD_BL (unknown_bl6, 90);	// 0 [71,72]
-FIELD_BL (unknown_bl6a, 90);	// 0 [76,77]
-FIELD_B (unknown_b37, 290);	// 0 [78,78]
-
-ACDBASSOCPERSSUBENTMANAGER: 0x380 (352) test/test-old/2018/from_cadforum.cz/YARMA_REDÜKTÖR_SACI_-_15022021_R2_CS.dxf:
+sample 3
 0100000010010000001110010000001001000110101001000110100100000001010000001001000000110100000100010000010101000001100100000111010000100001000010010100001010010000101101000011000100001101010000111001000011110100010000010001000101000100100100010011010001010001000101010100010110010001011101000110000100011001010001101010100001000001000011000100000100001100
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[330,0,38,36,0]
@@ -1146,3 +1314,21 @@ FIELD_BL (unknown_bl23, 90);	// 20 [245,254]
 FIELD_BL (unknown_bl30, 90);	// 0 [315,316]
 FIELD_BL (unknown_bl31, 90);	// 0 [317,318]
 FIELD_B (unknown_b37, 290);	// 0 [319,319]
+
+
+Combine all samples:
+Joint not in order: solved, cost=48
+
+----------------
+// ACDBASSOCPERSSUBENTMANAGER 2018: 3 samples
+// sample 1: 119/120 test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf
+// sample 2: 275/280 test/test-data/2018/Surface.dxf
+// sample 3: 351/352 test/test-old/2018/from_cadforum.cz/YARMA_REDÜKTÖR_SACI_-_15022021_R2_CS.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.1.C s1:[105,120] s2:[261,276] s3:[337,352]
+  FIELD_H (ownerhandle, 330);	// #2 4.1.C s1:[105,120] s2:[261,276] s3:[337,352]
+  REPEAT (/* ?? */, [BL90])	// counts [11,33,35]
+    {
+      FIELD_BL (class_version, 90);	// 2
+    }
+  FIELD_B (unknown_b37, 290);	// #4 0 s1:[87,87] s2:[243,243] s3:[319,319]
+----------------

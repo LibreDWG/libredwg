@@ -767,17 +767,22 @@ cquote (char *restrict dest, const char *restrict src)
   return d;
 }
 
-static void
-pi_filename (char *restrict pi_fn, uint16_t i)
+/* The version is encoded in the dxf path, e.g. test-data/2010/x.dxf or
+   test/test-old/example_r14.dxf. Else 0. */
+static int
+dxf_version (const char *dxf)
 {
-  if (i)
+  int version = 0;
+  const char *s = strstr (dxf, "20");
+  if (s)
+    sscanf (s, "%d", &version);
+  else
     {
-      char tmp[36];
-      snprintf (tmp, 35, ".%hu", i);
-      tmp[35] = '\0';
-      strcat (pi_fn, tmp);
+      s = strstr (dxf, "_r");
+      if (s)
+        sscanf (s + 2, "%d", &version);
     }
-  strcat (pi_fn, ".pi");
+  return version;
 }
 
 static int
@@ -792,9 +797,9 @@ open_pi (FILE *pi, char *restrict class, char *pi_fn)
            "import unknown.\n\n"
            "/* %s field packing problem.\n"
            "   examples/unknown generated example, needs picat-lang.org.\n"
-           "   Usage: picat [-g go2] %s\n"
+           "   Usage: picat -s 2000000000 [-g go2] examples/%s.pi\n"
            "*/\n",
-           class, pi_fn);
+           class, class);
   return 0;
 }
 
@@ -810,7 +815,10 @@ close_pi (FILE *pi, long class_filled, long class_size, int k)
     fprintf (pi, "main => true.\n");
   for (i = 0; i < k; i++)
     {
-      fprintf (pi, "go%d ?=> def(%d,Data).\n", i, i);
+      fprintf (pi,
+               "go%d => if once(def(%d,Data)) then true else println(\"def %d "
+               "failed\") end.\n",
+               i, i, i);
     }
   if (k)
     fprintf (pi, "\nmain => go0%s\n", k == 1 ? "." : ",");
@@ -829,6 +837,7 @@ main (int argc, char *argv[])
   char *class = NULL;
   char *file = NULL;
 #define MAX_CLASSES 200
+#define MAX_VERSIONS 32
   char *classes[MAX_CLASSES]; // create files per classes
   struct _dxf *dxf = calloc (sizeof (unknown_dxf) / sizeof (unknown_dxf[0]),
                              sizeof (struct _dxf));
@@ -871,11 +880,11 @@ main (int argc, char *argv[])
     {
       FILE *pi;
       char pi_fn[256];
-      char base_pi_fn[256];
+      int versions[MAX_VERSIONS];
+      unsigned nv = 0, iv;
       int k = 0;
       long class_filled = 0, class_size = 0;
       char *dn;
-      uint16_t i_pi = 0;
 
       class = classes[ic];
       // dirname should be examples, but can also be examples/.libs
@@ -899,282 +908,286 @@ main (int argc, char *argv[])
       else
         strcpy (pi_fn, "");
       strcat (pi_fn, class);
-      strcpy (base_pi_fn, pi_fn);
-      pi_filename (pi_fn, i_pi);
+      strcat (pi_fn, ".pi");
       pi = fopen (pi_fn, "w");
       if (open_pi (pi, class, pi_fn))
         continue;
+      // All objects of the same class and version are solved together
       for (i = 0; unknown_dxf[i].name; i++)
         {
-          unsigned num_fields;
-          unsigned num_found = -1;
-          unsigned size = unknown_dxf[i].num_bits;
-          struct _unknown_field *g
-              = (struct _unknown_field *)unknown_dxf[i].fields;
-          const int is16 = dxf_is16 (&unknown_dxf[i]);
-          int have_struct = 0;
-          int is_dict = 0;
-          int is_react = 0;
-          int version = 0;
-          char *s;
-
-          if (class && !strEQ (class, unknown_dxf[i].name))
+          int v, n;
+          if (!strEQ (class, unknown_dxf[i].name))
             continue;
           if (file && !strEQ (file, unknown_dxf[i].dxf))
             continue;
-          /*if (strEQc (unknown_dxf[i].name, "TABLEGEOMETRY")) {
-            printf("skip TABLEGEOMETRY\n");
-            continue;
-          }*/
-          s = strstr (unknown_dxf[i].dxf, "20");
-          if (s)
-            sscanf (s, "%d", &version);
-          else
+          v = dxf_version (unknown_dxf[i].dxf);
+          for (n = 0; n < (int)nv; n++)
+            if (versions[n] == v)
+              break;
+          if (n == (int)nv && nv < MAX_VERSIONS)
+            versions[nv++] = v;
+        }
+      for (iv = 1; iv < nv; iv++) // sort ascending
+        {
+          int v = versions[iv];
+          int n = iv - 1;
+          while (n >= 0 && versions[n] > v)
             {
-              s = strstr (unknown_dxf[i].dxf, "_r");
-              if (s)
-                sscanf (s + 2, "%d", &version);
+              versions[n + 1] = versions[n];
+              n--;
             }
-          dxf[i].found = calloc (1, unknown_dxf[i].num_bits + 1);
-          dxf[i].possible = calloc (1, unknown_dxf[i].num_bits + 1);
-          dxf[i].num_bits = unknown_dxf[i].num_bits + 1;
-          // TODO offline: find the shortest objects.
-          printf ("\n%s: 0x%X (%d) %s\n", unknown_dxf[i].name,
-                  unknown_dxf[i].handle, size, unknown_dxf[i].dxf);
-          printf ("  =bits:\n");
-          bit_print_bits ((unsigned char *)unknown_dxf[i].bytes, size);
-          fprintf (pi,
-                   "def(%d, Data) =>\n"
-                   "  println(\"%s: 0x%X (%d) %s:\"),\n"
-                   "  Class=\"%s\",\n"
-                   "  Dxf=\"%s\",\n"
-                   "  Version=%d,\n"
-                   "  Offsets=[%d, %d, %d, %d, %d], %% hdloff, strsize, "
-                   "commonsize, bitsize, hdlsize\n",
-                   k, class, unknown_dxf[i].handle, size, unknown_dxf[i].dxf,
-                   class, unknown_dxf[i].dxf, version, unknown_dxf[i].hdloff,
-                   unknown_dxf[i].strsize, unknown_dxf[i].commonsize,
-                   unknown_dxf[i].bitsize, unknown_dxf[i].hdlsize);
-          fprintf (pi, "  S=\"");
-          bit_fprint_bits (pi, (unsigned char *)unknown_dxf[i].bytes, size);
-          fprintf (pi, "\",\n"
-                       "  %% name: [1] bits, [2] value, [3] poslist, [4] "
-                       "fieldname, [5] dxfcode\n"
-                       "  Fields = [\n");
-          for (j = 0; g[j].code; j++)
+          versions[n + 1] = v;
+        }
+      for (iv = 0; iv < nv; iv++)
+        {
+          int ns = 0; // number of samples in this version group
+          for (i = 0; unknown_dxf[i].name; i++)
             {
-              char *piname;
-              int offset = 0;
-              printf ("%d: %s\n", g[j].code, g[j].value);
-              if (g[j].code == 102)
-                {
-                  if (strEQc (g[j].value, "{ACAD_XDICTIONARY"))
-                    is_dict = 1;
-                  else if (strEQc (g[j].value, "{ACAD_REACTORS"))
-                    is_react = 1;
-                  else if (strEQc (g[j].value, "}"))
-                    {
-                      is_react = 0;
-                      is_dict = 0;
-                    }
-                  continue;
-                }
-              if (g[j].code == 100 || g[j].code >= 1000)
-                {
-                  continue;
-                }
-              // if we came here from continue, i.e. not_found
-              // store the binary repr
-              bits_format (&g[j], version, &unknown_dxf[i]);
-            SEARCH:
-              // searching for it in the stream and store found position if
-              // found only once
-              num_found
-                  = search_bits (j, &g[j], &unknown_dxf[i], &dxf[i], offset);
-              if (!num_found)
-                {
+              unsigned num_fields;
+              unsigned num_found = -1;
+              unsigned size = unknown_dxf[i].num_bits;
+              struct _unknown_field *g
+                  = (struct _unknown_field *)unknown_dxf[i].fields;
+              const int is16 = dxf_is16 (&unknown_dxf[i]);
+              int have_struct = 0;
+              int is_dict = 0;
+              int is_react = 0;
+              int version = 0;
 
-                  // try alternate formats than the standard one from
-                  // bits_format:
-                  int code = g[j].code;
-                  if (is_handle (code) && code != 5)
+              if (class && !strEQ (class, unknown_dxf[i].name))
+                continue;
+              if (file && !strEQ (file, unknown_dxf[i].dxf))
+                continue;
+              /*if (strEQc (unknown_dxf[i].name, "TABLEGEOMETRY")) {
+                printf("skip TABLEGEOMETRY\n");
+                continue;
+              }*/
+              version = dxf_version (unknown_dxf[i].dxf);
+              if (version != versions[iv])
+                continue;
+              dxf[i].found = calloc (1, unknown_dxf[i].num_bits + 1);
+              dxf[i].possible = calloc (1, unknown_dxf[i].num_bits + 1);
+              dxf[i].num_bits = unknown_dxf[i].num_bits + 1;
+              // TODO offline: find the shortest objects.
+              printf ("\n%s: 0x%X (%d) %s\n", unknown_dxf[i].name,
+                      unknown_dxf[i].handle, size, unknown_dxf[i].dxf);
+              printf ("  =bits:\n");
+              bit_print_bits ((unsigned char *)unknown_dxf[i].bytes, size);
+              if (!ns)
+                fprintf (
+                    pi,
+                    "def(%d, Data) =>\n"
+                    "  println(\"%s %d:\"),\n"
+                    "  Class=\"%s\",\n"
+                    "  Version=%d,\n"
+                    "  %% sample: [1] bits, [2] dxf, [3] offsets: hdloff, "
+                    "strsize, commonsize, bitsize, hdlsize, [4] handle, [5] "
+                    "fields\n"
+                    "  %% field name: [1] bits, [2] value, [3] poslist, [4] "
+                    "fieldname, [5] dxfcode\n"
+                    "  Samples = [\n",
+                    k, class, version, class, version);
+              fprintf (pi, "    %s[\"", ns ? "," : " ");
+              bit_fprint_bits (pi, (unsigned char *)unknown_dxf[i].bytes,
+                               size);
+              fprintf (pi,
+                       "\",\n"
+                       "      \"%s\",\n"
+                       "      [%d, %d, %d, %d, %d],\n"
+                       "      %u, %% 0x%X\n"
+                       "      [\n",
+                       unknown_dxf[i].dxf, unknown_dxf[i].hdloff,
+                       unknown_dxf[i].strsize, unknown_dxf[i].commonsize,
+                       unknown_dxf[i].bitsize, unknown_dxf[i].hdlsize,
+                       unknown_dxf[i].handle, unknown_dxf[i].handle);
+              ns++;
+              for (j = 0; g[j].code; j++)
+                {
+                  char *piname;
+                  int offset = 0;
+                  printf ("%d: %s\n", g[j].code, g[j].value);
+                  if (g[j].code == 102)
                     {
-                      int handles[] = { 2, 3, 4, 5, 6, 8, 0xa, 0xc };
-                      unsigned int hdl;
-                      int cur_code = cur_hdl;
-                      sscanf (g[j].value, "%X", &hdl);
-                      // for 330 start with 6 (relative reactors)
-                      for (int c = code == 330 ? 4 : 0; c < 8; c++)
+                      if (strEQc (g[j].value, "{ACAD_XDICTIONARY"))
+                        is_dict = 1;
+                      else if (strEQc (g[j].value, "{ACAD_REACTORS"))
+                        is_react = 1;
+                      else if (strEQc (g[j].value, "}"))
                         {
-                          if (handles[c] == cur_code)
-                            continue;
-                          if (handles[c] == 6
-                              && hdl != unknown_dxf[i].handle + 1) //+1
-                            continue;
-                          if (handles[c] == 8
-                              && hdl != unknown_dxf[i].handle - 1) //-1
-                            continue;
-                          if (handles[c] == 0xa
-                              && hdl < unknown_dxf[i].handle) //>
-                            continue;
-                          if (handles[c] == 0xc
-                              && hdl > unknown_dxf[i].handle) //<
-                            continue;
-                          bits_try_handle (&g[j], handles[c],
-                                           unknown_dxf[i].handle);
+                          is_react = 0;
+                          is_dict = 0;
+                        }
+                      continue;
+                    }
+                  if (g[j].code == 100 || g[j].code >= 1000)
+                    {
+                      continue;
+                    }
+                  // if we came here from continue, i.e. not_found
+                  // store the binary repr
+                  bits_format (&g[j], version, &unknown_dxf[i]);
+                SEARCH:
+                  // searching for it in the stream and store found position if
+                  // found only once
+                  num_found = search_bits (j, &g[j], &unknown_dxf[i], &dxf[i],
+                                           offset);
+                  if (!num_found)
+                    {
+
+                      // try alternate formats than the standard one from
+                      // bits_format:
+                      int code = g[j].code;
+                      if (is_handle (code) && code != 5)
+                        {
+                          int handles[] = { 2, 3, 4, 5, 6, 8, 0xa, 0xc };
+                          unsigned int hdl;
+                          int cur_code = cur_hdl;
+                          sscanf (g[j].value, "%X", &hdl);
+                          // for 330 start with 6 (relative reactors)
+                          for (int c = code == 330 ? 4 : 0; c < 8; c++)
+                            {
+                              if (handles[c] == cur_code)
+                                continue;
+                              if (handles[c] == 6
+                                  && hdl != unknown_dxf[i].handle + 1) //+1
+                                continue;
+                              if (handles[c] == 8
+                                  && hdl != unknown_dxf[i].handle - 1) //-1
+                                continue;
+                              if (handles[c] == 0xa
+                                  && hdl < unknown_dxf[i].handle) //>
+                                continue;
+                              if (handles[c] == 0xc
+                                  && hdl > unknown_dxf[i].handle) //<
+                                continue;
+                              bits_try_handle (&g[j], handles[c],
+                                               unknown_dxf[i].handle);
+                              num_found = search_bits (
+                                  j, &g[j], &unknown_dxf[i], &dxf[i], offset);
+                              if (num_found)
+                                { // cur_hdl is set
+                                  // sprintf(&g[j].value, "%x..%X", handles[c],
+                                  // hdl);
+                                  goto FOUND;
+                                }
+                            }
+                        }
+                      if (g[j].type == BITS_ENC)
+                        {
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_CMC (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
                           num_found = search_bits (j, &g[j], &unknown_dxf[i],
                                                    &dxf[i], offset);
                           if (num_found)
-                            { // cur_hdl is set
-                              // sprintf(&g[j].value, "%x..%X", handles[c],
-                              // hdl);
-                              goto FOUND;
-                            }
+                            goto FOUND;
                         }
-                    }
-                  if (g[j].type == BITS_ENC)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_CMC (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-                    }
-                  if (g[j].type == BITS_BS && strlen (g[j].value) < 3)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_RC (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-                    }
-                  if (g[j].type == BITS_BS)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_BL (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-
-                      bit_set_position (&dat, 0);
-                      bits_RS (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-                    }
-                  if ((g[j].type == BITS_BL || g[j].type == BITS_BLd)
-                      && strlen (g[j].value) <= 5)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_BS (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-
-                      bit_set_position (&dat, 0);
-                      bits_RL (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-                    }
-                  if (g[j].type == BITS_RC)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_BS (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-                    }
-                  if (g[j].type == BITS_BD)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_RD (&dat, &g[j]);
-                      g[j].bytes = dat.chain;
-                      g[j].num_bits = (dat.byte * 8) + dat.bit;
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        goto FOUND;
-                    }
-                  // relaxed BD search, less mantissa precision.
-                  // e.g. 49:"0.0008202099737533" (66 bits of type BD)
-                  // 52 -> 44 bit
-                  if (g[j].type == BITS_RD && strlen (g[j].value) >= 3)
-                    {
-                      double d;
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_BD (&dat, &g[j]); // g.value -> dat
-                      g[j].bytes = dat.chain;
-
-                      if (dat.byte == 8)
-                        g[j].num_bits = 58; // from 66
-                      else
-                        goto FOUND;
-                      // print rounded found value and show bit diff
-                      printf (
-                          "  imprecise BD search, 42bit mantissa precision\n");
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
+                      if (g[j].type == BITS_BS && strlen (g[j].value) < 3)
                         {
-                          free (dat.chain);
-                          dat.chain = (unsigned char *)unknown_dxf[i].bytes;
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_RC (&dat, &g[j]);
                           g[j].bytes = dat.chain;
-                          dat.size = unknown_dxf[i].num_bits / 8;
-                          bit_set_position (&dat, g[j].pos[0]);
-                          d = bit_read_BD (&dat);
-                          if (fabs (d - strtod (g[j].value, NULL)) < 0.001)
-                            {
-                              printf ("  found imprecise %f value (42bit)\n",
-                                      d);
-                              goto FOUND;
-                            }
-                          else
-                            {
-                              printf ("  result too imprecise %f (42bit)\n",
-                                      d);
-                            }
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
                         }
-                      else
+                      if (g[j].type == BITS_BS)
                         {
-                          g[j].num_bits = 54; // from 66
-                          // printf("  more imprecise BD search, 38bit mantissa
-                          // precision\n");
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_BL (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
+
+                          bit_set_position (&dat, 0);
+                          bits_RS (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
+                        }
+                      if ((g[j].type == BITS_BL || g[j].type == BITS_BLd)
+                          && strlen (g[j].value) <= 5)
+                        {
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_BS (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
+
+                          bit_set_position (&dat, 0);
+                          bits_RL (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
+                        }
+                      if (g[j].type == BITS_RC)
+                        {
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_BS (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
+                        }
+                      if (g[j].type == BITS_BD)
+                        {
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_RD (&dat, &g[j]);
+                          g[j].bytes = dat.chain;
+                          g[j].num_bits = (dat.byte * 8) + dat.bit;
+                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
+                                                   &dxf[i], offset);
+                          if (num_found)
+                            goto FOUND;
+                        }
+                      // relaxed BD search, less mantissa precision.
+                      // e.g. 49:"0.0008202099737533" (66 bits of type BD)
+                      // 52 -> 44 bit
+                      if (g[j].type == BITS_RD && strlen (g[j].value) >= 3)
+                        {
+                          double d;
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_BD (&dat, &g[j]); // g.value -> dat
+                          g[j].bytes = dat.chain;
+
+                          if (dat.byte == 8)
+                            g[j].num_bits = 58; // from 66
+                          else
+                            goto FOUND;
+                          // print rounded found value and show bit diff
+                          printf ("  imprecise BD search, 42bit mantissa "
+                                  "precision\n");
                           num_found = search_bits (j, &g[j], &unknown_dxf[i],
                                                    &dxf[i], offset);
                           if (num_found)
@@ -1188,63 +1201,67 @@ main (int argc, char *argv[])
                               d = bit_read_BD (&dat);
                               if (fabs (d - strtod (g[j].value, NULL)) < 0.001)
                                 {
-                                  printf ("  found imprecise BD %f value "
-                                          "(38bit)\n",
-                                          d);
+                                  printf (
+                                      "  found imprecise %f value (42bit)\n",
+                                      d);
                                   goto FOUND;
                                 }
                               else
                                 {
                                   printf (
-                                      "  result too imprecise BD (38bit)\n");
+                                      "  result too imprecise %f (42bit)\n",
+                                      d);
                                 }
-                            }
-                        }
-                    }
-                  // ditto relaxed RD search, without the BB prefix
-                  if (g[j].type == BITS_RD && strlen (g[j].value) >= 3)
-                    {
-                      double d;
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      dat.chain = calloc (1, CHAIN_SIZE);
-
-                      bits_RD (&dat, &g[j]); // g.value -> dat
-                      g[j].bytes = dat.chain;
-
-                      if (dat.byte == 8)
-                        g[j].num_bits = 56; // from 64
-                      else
-                        goto FOUND;
-                      // print rounded found value and show bit diff
-                      printf (
-                          "  imprecise RD search, 42bit mantissa precision\n");
-                      num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                               &dxf[i], offset);
-                      if (num_found)
-                        {
-                          free (dat.chain);
-                          dat.chain = (unsigned char *)unknown_dxf[i].bytes;
-                          dat.size = unknown_dxf[i].num_bits / 8;
-                          bit_set_position (&dat, g[j].pos[0]);
-                          d = bit_read_BD (&dat);
-                          if (fabs (d - strtod (g[j].value, NULL)) < 0.001)
-                            {
-                              printf (
-                                  "  found imprecise RD %f value (42bit)\n",
-                                  d);
-                              goto FOUND;
                             }
                           else
                             {
-                              printf ("  result too imprecise RD %f (42bit)\n",
-                                      d);
+                              g[j].num_bits = 54; // from 66
+                              // printf("  more imprecise BD search, 38bit
+                              // mantissa precision\n");
+                              num_found = search_bits (
+                                  j, &g[j], &unknown_dxf[i], &dxf[i], offset);
+                              if (num_found)
+                                {
+                                  free (dat.chain);
+                                  dat.chain
+                                      = (unsigned char *)unknown_dxf[i].bytes;
+                                  g[j].bytes = dat.chain;
+                                  dat.size = unknown_dxf[i].num_bits / 8;
+                                  bit_set_position (&dat, g[j].pos[0]);
+                                  d = bit_read_BD (&dat);
+                                  if (fabs (d - strtod (g[j].value, NULL))
+                                      < 0.001)
+                                    {
+                                      printf ("  found imprecise BD %f value "
+                                              "(38bit)\n",
+                                              d);
+                                      goto FOUND;
+                                    }
+                                  else
+                                    {
+                                      printf ("  result too imprecise BD "
+                                              "(38bit)\n");
+                                    }
+                                }
                             }
                         }
-                      else
+                      // ditto relaxed RD search, without the BB prefix
+                      if (g[j].type == BITS_RD && strlen (g[j].value) >= 3)
                         {
-                          g[j].num_bits = 52; // from 64
-                          // printf("  more imprecise RD search, 38bit mantissa
-                          // precision\n");
+                          double d;
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          dat.chain = calloc (1, CHAIN_SIZE);
+
+                          bits_RD (&dat, &g[j]); // g.value -> dat
+                          g[j].bytes = dat.chain;
+
+                          if (dat.byte == 8)
+                            g[j].num_bits = 56; // from 64
+                          else
+                            goto FOUND;
+                          // print rounded found value and show bit diff
+                          printf ("  imprecise RD search, 42bit mantissa "
+                                  "precision\n");
                           num_found = search_bits (j, &g[j], &unknown_dxf[i],
                                                    &dxf[i], offset);
                           if (num_found)
@@ -1258,27 +1275,57 @@ main (int argc, char *argv[])
                               if (fabs (d - strtod (g[j].value, NULL)) < 0.001)
                                 {
                                   printf ("  found imprecise RD %f value "
-                                          "(38bit)\n",
+                                          "(42bit)\n",
                                           d);
                                   goto FOUND;
                                 }
                               else
                                 {
                                   printf (
-                                      "  result too imprecise RD %f (38bit)\n",
+                                      "  result too imprecise RD %f (42bit)\n",
                                       d);
                                 }
                             }
+                          else
+                            {
+                              g[j].num_bits = 52; // from 64
+                              // printf("  more imprecise RD search, 38bit
+                              // mantissa precision\n");
+                              num_found = search_bits (
+                                  j, &g[j], &unknown_dxf[i], &dxf[i], offset);
+                              if (num_found)
+                                {
+                                  free (dat.chain);
+                                  dat.chain
+                                      = (unsigned char *)unknown_dxf[i].bytes;
+                                  dat.size = unknown_dxf[i].num_bits / 8;
+                                  bit_set_position (&dat, g[j].pos[0]);
+                                  d = bit_read_BD (&dat);
+                                  if (fabs (d - strtod (g[j].value, NULL))
+                                      < 0.001)
+                                    {
+                                      printf ("  found imprecise RD %f value "
+                                              "(38bit)\n",
+                                              d);
+                                      goto FOUND;
+                                    }
+                                  else
+                                    {
+                                      printf ("  result too imprecise RD %f "
+                                              "(38bit)\n",
+                                              d);
+                                    }
+                                }
+                            }
                         }
-                    }
 
-                  // TU not found, try TV (unsuccessful) or TF (wrong len?)
-                  // the length usually includes the final \0
-                  if (g[j].type == BITS_TV || g[j].type == BITS_TU)
-                    {
-                      Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
-                      int len = strlen (g[j].value);
-                      dat.chain = calloc (1, CHAIN_SIZE);
+                      // TU not found, try TV (unsuccessful) or TF (wrong len?)
+                      // the length usually includes the final \0
+                      if (g[j].type == BITS_TV || g[j].type == BITS_TU)
+                        {
+                          Bit_Chain dat = EMPTY_CHAIN (CHAIN_SIZE);
+                          int len = strlen (g[j].value);
+                          dat.chain = calloc (1, CHAIN_SIZE);
 
 #if 0
                       /* TU/TF cannot be mixed */
@@ -1294,186 +1341,218 @@ main (int argc, char *argv[])
                             goto FOUND;
                         }
 #endif
-                      if (len)
-                        {
-                          bit_set_position (&dat, 0);
-                          // search without the final \0
-                          bits_TF (&dat, &g[j], len);
+                          if (len)
+                            {
+                              bit_set_position (&dat, 0);
+                              // search without the final \0
+                              bits_TF (&dat, &g[j], len);
 
-                          g[j].bytes = dat.chain;
-                          g[j].num_bits = (dat.byte * 8) + dat.bit;
-                          num_found = search_bits (j, &g[j], &unknown_dxf[i],
-                                                   &dxf[i], offset);
-                          if (num_found)
-                            goto FOUND;
+                              g[j].bytes = dat.chain;
+                              g[j].num_bits = (dat.byte * 8) + dat.bit;
+                              num_found = search_bits (
+                                  j, &g[j], &unknown_dxf[i], &dxf[i], offset);
+                              if (num_found)
+                                goto FOUND;
+                            }
                         }
-                    }
 
-                  if (!num_found || is_common_entity_data (g[j].code))
-                    {
-                      piname = (char *)dwg_bits_name[g[j].type];
-                      if (strEQc (piname, "HANDLE"))
-                        piname = (char *)"H";
-                      // unfound DXF field for the picat file.
-                      // later could be used as hints for the picat solver
-                      fprintf (pi, "    %%new_struct('_%s%d', [\"", piname,
-                               g[j].code);
-                      bit_fprint_bits (pi, g[j].bytes, g[j].num_bits);
-                      if (g[j].type == BITS_HANDLE)
+                      if (!num_found || is_common_entity_data (g[j].code))
                         {
-                          char buf[32];
-                          handle_string (buf, cur_hdl, g[j].value,
-                                         unknown_dxf[i].handle);
-                          fprintf (pi, "\", '%s', [], \"%s\", %d])\n", buf,
-                                   g[j].name, g[j].code);
-                        }
-                      else if ((g[j].type == BITS_TV || g[j].type == BITS_TU
-                                || g[j].type == BITS_TF)
-                               && strchr (g[j].value, '\\'))
-                        {
-                          char *buf = alloca (2 * strlen (g[j].value));
-                          fprintf (pi, "\", \"%s\", [], \"%s\", %d])\n",
-                                   cquote (buf, g[j].value), g[j].name,
+                          piname = (char *)dwg_bits_name[g[j].type];
+                          if (strEQc (piname, "HANDLE"))
+                            piname = (char *)"H";
+                          // unfound DXF field for the picat file.
+                          // later could be used as hints for the picat solver
+                          fprintf (pi, "    %%new_struct('_%s%d', [\"", piname,
                                    g[j].code);
-                          freea (buf);
+                          bit_fprint_bits (pi, g[j].bytes, g[j].num_bits);
+                          if (g[j].type == BITS_HANDLE)
+                            {
+                              char buf[32];
+                              handle_string (buf, cur_hdl, g[j].value,
+                                             unknown_dxf[i].handle);
+                              fprintf (pi, "\", '%s', [], \"%s\", %d])\n", buf,
+                                       g[j].name, g[j].code);
+                            }
+                          else if ((g[j].type == BITS_TV
+                                    || g[j].type == BITS_TU
+                                    || g[j].type == BITS_TF)
+                                   && strchr (g[j].value, '\\'))
+                            {
+                              char *buf = alloca (2 * strlen (g[j].value));
+                              fprintf (pi, "\", \"%s\", [], \"%s\", %d])\n",
+                                       cquote (buf, g[j].value), g[j].name,
+                                       g[j].code);
+                              freea (buf);
+                            }
+                          else
+                            {
+                              fprintf (pi, "\", '%s', [], \"%s\", %d])\n",
+                                       g[j].value, g[j].name, g[j].code);
+                            }
                         }
-                      else
-                        {
-                          fprintf (pi, "\", '%s', [], \"%s\", %d])\n",
-                                   g[j].value, g[j].name, g[j].code);
-                        }
+                      continue;
                     }
-                  continue;
-                }
 
-            FOUND:
-              piname = (char *)dwg_bits_name[g[j].type];
-              if (g[j].type == BITS_HANDLE)
-                piname = (char *)"H";
-              fprintf (pi, "    %snew_struct('%s%d', [\"",
-                       have_struct ? "," : " ", piname, g[j].code);
-              have_struct = 1;
-              bit_fprint_bits (pi, g[j].bytes, g[j].num_bits);
-              if (g[j].type == BITS_HANDLE)
-                {
-                  char buf[32];
-                  // reactors or xdict?
-                  handle_string (buf, cur_hdl, g[j].value,
-                                 unknown_dxf[i].handle);
-                  fprintf (pi, "\", '%s', [], \"%s\", %d])\n", buf, g[j].name,
-                           g[j].code);
-                }
-              /* i.e. if string value contains \ */
-              else if ((g[j].type == BITS_TV || g[j].type == BITS_TU
-                        || g[j].type == BITS_TF)
-                       && strchr (g[j].value, '\\'))
-                {
-                  char *buf = alloca (2 * strlen (g[j].value));
-                  fprintf (pi, "\", \"%s\", [], \"%s\", %d])\n",
-                           cquote (buf, g[j].value), g[j].name, g[j].code);
-                  freea (buf);
-                }
-              else
-                {
-                  fprintf (pi, "\", '%s', [], \"%s\", %d])\n", g[j].value,
-                           g[j].name, g[j].code);
-                }
-              if (num_found == 1)
-                {
-                  // we still need to skip already reserved offsets
-                  if (set_found (&dxf[i], &g[j]))
+                FOUND:
+                  piname = (char *)dwg_bits_name[g[j].type];
+                  if (g[j].type == BITS_HANDLE)
+                    piname = (char *)"H";
+                  fprintf (pi, "    %snew_struct('%s%d', [\"",
+                           have_struct ? "," : " ", piname, g[j].code);
+                  have_struct = 1;
+                  bit_fprint_bits (pi, g[j].bytes, g[j].num_bits);
+                  if (g[j].type == BITS_HANDLE)
                     {
-                      offset = g[j].pos[0] + 1;
-                      goto SEARCH;
+                      char buf[32];
+                      // reactors or xdict?
+                      handle_string (buf, cur_hdl, g[j].value,
+                                     unknown_dxf[i].handle);
+                      fprintf (pi, "\", '%s', [], \"%s\", %d])\n", buf,
+                               g[j].name, g[j].code);
                     }
-                  printf ("+ %d: %s [%s] found 1 at offset %d-%d /%d\n",
-                          g[j].code, g[j].value, dwg_bits_name[g[j].type],
-                          g[j].pos[0], g[j].pos[0] + g[j].num_bits - 1, size);
-                  if (g[j].num > 1)
-                    printf ("        but we have %d same DXF fields\n",
-                            g[j].num);
+                  /* i.e. if string value contains \ */
+                  else if ((g[j].type == BITS_TV || g[j].type == BITS_TU
+                            || g[j].type == BITS_TF)
+                           && strchr (g[j].value, '\\'))
+                    {
+                      char *buf = alloca (2 * strlen (g[j].value));
+                      fprintf (pi, "\", \"%s\", [], \"%s\", %d])\n",
+                               cquote (buf, g[j].value), g[j].name, g[j].code);
+                      freea (buf);
+                    }
                   else
-                    dxf[i].num_filled += g[j].num_bits;
-                }
-              else if (num_found == 2)
-                {
-                  printf (
-                      "%s %d: %s [%s] found 2 at offsets %d-%d, %d-%d /%d\n",
-                      2 == g[j].num ? "+" : "?", g[j].code, g[j].value,
-                      dwg_bits_name[g[j].type], g[j].pos[0],
-                      g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
-                      g[j].pos[1] + g[j].num_bits - 1, size);
-                  // check if we have two of those fields, then it's unique
-                  // also
-                  if (2 == g[j].num)
                     {
-                      printf ("        and we have %d same DXF fields\n", 2);
-                      set_found (&dxf[i], &g[j]);
-                      set_found_i (&dxf[i], &g[j], 1);
-                      dxf[i].num_filled += g[j].num_bits;
+                      fprintf (pi, "\", '%s', [], \"%s\", %d])\n", g[j].value,
+                               g[j].name, g[j].code);
                     }
-                  else if (g[j].num > 1)
+                  if (num_found == 1)
                     {
-                      printf ("        but we have %d same DXF fields\n",
-                              g[j].num);
+                      // we still need to skip already reserved offsets
+                      if (set_found (&dxf[i], &g[j]))
+                        {
+                          offset = g[j].pos[0] + 1;
+                          goto SEARCH;
+                        }
+                      printf ("+ %d: %s [%s] found 1 at offset %d-%d /%d\n",
+                              g[j].code, g[j].value, dwg_bits_name[g[j].type],
+                              g[j].pos[0], g[j].pos[0] + g[j].num_bits - 1,
+                              size);
+                      if (g[j].num > 1)
+                        printf ("        but we have %d same DXF fields\n",
+                                g[j].num);
+                      else
+                        dxf[i].num_filled += g[j].num_bits;
                     }
-                }
-              else if (num_found == 3)
-                {
-                  printf (
-                      "%s %d: %s [%s] found 3 at offsets %d-%d, %d, %d /%d\n",
-                      3 == g[j].num ? "+" : "?", g[j].code, g[j].value,
-                      dwg_bits_name[g[j].type], g[j].pos[0],
-                      g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
-                      g[j].pos[2], size);
-                  if (3 == g[j].num)
+                  else if (num_found == 2)
                     {
-                      printf ("        and we have %d same DXF fields\n", 3);
-                      set_found (&dxf[i], &g[j]);
-                      set_found_i (&dxf[i], &g[j], 1);
-                      set_found_i (&dxf[i], &g[j], 2);
-                      dxf[i].num_filled += g[j].num_bits;
+                      printf ("%s %d: %s [%s] found 2 at offsets %d-%d, %d-%d "
+                              "/%d\n",
+                              2 == g[j].num ? "+" : "?", g[j].code, g[j].value,
+                              dwg_bits_name[g[j].type], g[j].pos[0],
+                              g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
+                              g[j].pos[1] + g[j].num_bits - 1, size);
+                      // check if we have two of those fields, then it's unique
+                      // also
+                      if (2 == g[j].num)
+                        {
+                          printf ("        and we have %d same DXF fields\n",
+                                  2);
+                          set_found (&dxf[i], &g[j]);
+                          set_found_i (&dxf[i], &g[j], 1);
+                          dxf[i].num_filled += g[j].num_bits;
+                        }
+                      else if (g[j].num > 1)
+                        {
+                          printf ("        but we have %d same DXF fields\n",
+                                  g[j].num);
+                        }
                     }
-                  else if (g[j].num > 1)
+                  else if (num_found == 3)
                     {
-                      printf ("        but we have %d same DXF fields\n",
-                              g[j].num);
+                      printf ("%s %d: %s [%s] found 3 at offsets %d-%d, %d, "
+                              "%d /%d\n",
+                              3 == g[j].num ? "+" : "?", g[j].code, g[j].value,
+                              dwg_bits_name[g[j].type], g[j].pos[0],
+                              g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
+                              g[j].pos[2], size);
+                      if (3 == g[j].num)
+                        {
+                          printf ("        and we have %d same DXF fields\n",
+                                  3);
+                          set_found (&dxf[i], &g[j]);
+                          set_found_i (&dxf[i], &g[j], 1);
+                          set_found_i (&dxf[i], &g[j], 2);
+                          dxf[i].num_filled += g[j].num_bits;
+                        }
+                      else if (g[j].num > 1)
+                        {
+                          printf ("        but we have %d same DXF fields\n",
+                                  g[j].num);
+                        }
                     }
-                }
-              else if (num_found == 4)
-                {
-                  printf ("%s %d: %s [%s] found 4 at offsets %d-%d, %d, %d, "
+                  else if (num_found == 4)
+                    {
+                      printf (
+                          "%s %d: %s [%s] found 4 at offsets %d-%d, %d, %d, "
                           "%d /%d\n",
                           4 == g[j].num ? "+" : "?", g[j].code, g[j].value,
                           dwg_bits_name[g[j].type], g[j].pos[0],
                           g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
                           g[j].pos[2], g[j].pos[3], size);
-                  if (4 == g[j].num)
-                    {
-                      printf ("        and we have %d same DXF fields\n", 4);
-                      set_found (&dxf[i], &g[j]);
-                      set_found_i (&dxf[i], &g[j], 1);
-                      set_found_i (&dxf[i], &g[j], 2);
-                      set_found_i (&dxf[i], &g[j], 3);
-                      dxf[i].num_filled += g[j].num_bits;
+                      if (4 == g[j].num)
+                        {
+                          printf ("        and we have %d same DXF fields\n",
+                                  4);
+                          set_found (&dxf[i], &g[j]);
+                          set_found_i (&dxf[i], &g[j], 1);
+                          set_found_i (&dxf[i], &g[j], 2);
+                          set_found_i (&dxf[i], &g[j], 3);
+                          dxf[i].num_filled += g[j].num_bits;
+                        }
+                      else if (g[j].num > 1)
+                        {
+                          printf ("        but we have %d same DXF fields\n",
+                                  g[j].num);
+                        }
                     }
-                  else if (g[j].num > 1)
+                  else if (num_found == 5)
                     {
-                      printf ("        but we have %d same DXF fields\n",
-                              g[j].num);
-                    }
-                }
-              else if (num_found == 5)
-                {
-                  printf ("%s %d: %s [%s] found 5 at offsets %d-%d, %d, %d, "
+                      printf (
+                          "%s %d: %s [%s] found 5 at offsets %d-%d, %d, %d, "
                           "%d, %d /%d\n",
                           5 == g[j].num ? "+" : "?", g[j].code, g[j].value,
                           dwg_bits_name[g[j].type], g[j].pos[0],
                           g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
                           g[j].pos[2], g[j].pos[3], g[j].pos[4], size);
-                  if (5 == g[j].num)
+                      if (5 == g[j].num)
+                        {
+                          printf ("        and we have %d same DXF fields\n",
+                                  5);
+                          set_found (&dxf[i], &g[j]);
+                          set_found_i (&dxf[i], &g[j], 1);
+                          set_found_i (&dxf[i], &g[j], 2);
+                          set_found_i (&dxf[i], &g[j], 3);
+                          set_found_i (&dxf[i], &g[j], 4);
+                          dxf[i].num_filled += g[j].num_bits;
+                        }
+                      else if (g[j].num > 1)
+                        {
+                          printf ("        but we have %d same DXF fields\n",
+                                  g[j].num);
+                        }
+                    }
+                  else if (num_found > 5 && num_found == g[j].num)
                     {
-                      printf ("        and we have %d same DXF fields\n", 5);
+                      printf (
+                          "? %d: %s [%s] found %d at offsets %d-%d, %d, %d, "
+                          "%d, %d, ... /%d\n",
+                          g[j].code, g[j].value, dwg_bits_name[g[j].type],
+                          num_found, g[j].pos[0],
+                          g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
+                          g[j].pos[2], g[j].pos[3], g[j].pos[4], size);
+                      printf ("        and we have %d same DXF fields\n",
+                              num_found);
                       set_found (&dxf[i], &g[j]);
                       set_found_i (&dxf[i], &g[j], 1);
                       set_found_i (&dxf[i], &g[j], 2);
@@ -1481,117 +1560,90 @@ main (int argc, char *argv[])
                       set_found_i (&dxf[i], &g[j], 4);
                       dxf[i].num_filled += g[j].num_bits;
                     }
-                  else if (g[j].num > 1)
+                  else if (num_found > 5)
                     {
-                      printf ("        but we have %d same DXF fields\n",
-                              g[j].num);
-                    }
-                }
-              else if (num_found > 5 && num_found == g[j].num)
-                {
-                  printf ("? %d: %s [%s] found %d at offsets %d-%d, %d, %d, "
-                          "%d, %d, ... /%d\n",
-                          g[j].code, g[j].value, dwg_bits_name[g[j].type],
-                          num_found, g[j].pos[0],
-                          g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
-                          g[j].pos[2], g[j].pos[3], g[j].pos[4], size);
-                  printf ("        and we have %d same DXF fields\n",
-                          num_found);
-                  set_found (&dxf[i], &g[j]);
-                  set_found_i (&dxf[i], &g[j], 1);
-                  set_found_i (&dxf[i], &g[j], 2);
-                  set_found_i (&dxf[i], &g[j], 3);
-                  set_found_i (&dxf[i], &g[j], 4);
-                  dxf[i].num_filled += g[j].num_bits;
-                }
-              else if (num_found > 5)
-                {
-                  printf ("? %d: %s [%s] found %d >5 at offsets %d-%d, %d, "
+                      printf (
+                          "? %d: %s [%s] found %d >5 at offsets %d-%d, %d, "
                           "%d, %d, %d, ... /%d\n",
                           g[j].code, g[j].value, dwg_bits_name[g[j].type],
                           num_found, g[j].pos[0],
                           g[j].pos[0] + g[j].num_bits - 1, g[j].pos[1],
                           g[j].pos[2], g[j].pos[3], g[j].pos[4], size);
-                  if (g[j].num > 1)
-                    printf ("        but we have %d same DXF fields\n",
-                            g[j].num);
+                      if (g[j].num > 1)
+                        printf ("        but we have %d same DXF fields\n",
+                                g[j].num);
+                    }
+                  // same pos, search for next. but only if it's a bigger hit,
+                  // not just 1-2 bits
+                  /*if (num_found >= 1 && g->num_bits > 2 && set_found(&dxf[i],
+                    &g[j])) { offset = g[j].pos[0]+1; goto SEARCH;
+                    }
+                    */
+                  if (0)
+                    {
+                      free (g[j].bytes);
+                      g[j].bytes = NULL;
+                    }
                 }
-              // same pos, search for next. but only if it's a bigger hit, not
-              // just 1-2 bits
-              /*if (num_found >= 1 && g->num_bits > 2 && set_found(&dxf[i],
-                &g[j])) { offset = g[j].pos[0]+1; goto SEARCH;
-                }
-                */
-              if (0)
+              fprintf (pi, "      ]\n    ]\n");
+              num_fields = j;
+              // check for holes and percentage of found ranges
+              /*printf("coverage: [");
+                for (j=0; j<size; j++) {
+                  if (dxf[i].found[j]) {
+                    dxf[i].num_filled++;
+                    printf("1");
+                  } else {
+                    printf(" ");
+                  }
+                }*/
+              printf ("%d/%d=%.1f%%\n", dxf[i].num_filled, size,
+                      100.0 * dxf[i].num_filled / size);
+              if (!dxf[i].num_filled)
                 {
-                  free (g[j].bytes);
-                  g[j].bytes = NULL;
+                  fprintf (stderr, "empty %s \"%s\" 0x%X %d\n",
+                           unknown_dxf[i].name, unknown_dxf[i].dxf,
+                           unknown_dxf[i].handle, unknown_dxf[i].num_bits);
                 }
-            }
-          fprintf (pi, "  ],\n"
-                       "  Data = [S,Fields,Class,Dxf,Version,Offsets],\n"
-                       "  go(Data).\n\n");
-          num_fields = j;
-          // check for holes and percentage of found ranges
-          /*printf("coverage: [");
-            for (j=0; j<size; j++) {
-              if (dxf[i].found[j]) {
-                dxf[i].num_filled++;
-                printf("1");
-              } else {
-                printf(" ");
-              }
-            }*/
-          printf ("%d/%d=%.1f%%\n", dxf[i].num_filled, size,
-                  100.0 * dxf[i].num_filled / size);
-          if (!dxf[i].num_filled)
-            {
-              fprintf (stderr, "empty %s \"%s\" 0x%X %d\n",
-                       unknown_dxf[i].name, unknown_dxf[i].dxf,
-                       unknown_dxf[i].handle, unknown_dxf[i].num_bits);
-            }
-          class_filled += dxf[i].num_filled;
-          class_size += size;
-          sum_filled += dxf[i].num_filled;
-          sum_size += size;
-          printf ("possible: [");
-          for (j = 0; j < size; j++)
-            {
-              if (dxf[i].found[j])
-                { // maybe print the type if the size > 1 (BLxxxxxx)
-                  printf ("x");
-                }
-              else if (dxf[i].possible[j])
+              class_filled += dxf[i].num_filled;
+              class_size += size;
+              sum_filled += dxf[i].num_filled;
+              sum_size += size;
+              printf ("possible: [");
+              for (j = 0; j < size; j++)
                 {
-                  dxf[i].num_possible++;
-                  printf ("%c", dxf[i].possible[j] >= 10
-                                    ? '.'
-                                    : dxf[i].possible[j] + '0');
+                  if (dxf[i].found[j])
+                    { // maybe print the type if the size > 1 (BLxxxxxx)
+                      printf ("x");
+                    }
+                  else if (dxf[i].possible[j])
+                    {
+                      dxf[i].num_possible++;
+                      printf ("%c", dxf[i].possible[j] >= 10
+                                        ? '.'
+                                        : dxf[i].possible[j] + '0');
+                    }
+                  else
+                    {
+                      printf (" ");
+                    }
                 }
-              else
-                {
-                  printf (" ");
-                }
-            }
-          printf ("]\n");
+              printf ("]\n");
 
-          // TODO: try likely field combinations and print the top 3.
-          // See unknown.pi
-          // there are various heuristics, like the handle and string stream at
-          // the end. points BD's being neighbors, ...
+              // TODO: try likely field combinations and print the top 3.
+              // See unknown.pi
+              // there are various heuristics, like the handle and string
+              // stream at the end. points BD's being neighbors, ...
 
-          free (dxf[i].found);
-          free (dxf[i].possible);
-          k++;
-          if (k >= 50)
+              free (dxf[i].found);
+              free (dxf[i].possible);
+            }
+          if (ns)
             {
-              strcpy (pi_fn, base_pi_fn);
-              pi_filename (pi_fn, ++i_pi);
-              close_pi (pi, class_filled, class_size, k);
-              k = 0;
-              pi = fopen (pi_fn, "w");
-              if (open_pi (pi, class, pi_fn))
-                continue;
+              fprintf (pi, "  ],\n"
+                           "  Data = [Class,Version,Samples],\n"
+                           "  go(Data).\n\n");
+              k++;
             }
         }
       close_pi (pi, class_filled, class_size, k);

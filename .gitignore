@@ -92,8 +92,6 @@ compile_commands.json
 /doc/inc-*
 /doc/*.md
 /doc/autocad*
-/examples/*.log
-/examples/*.pi
 /examples/*.qi
 /examples/*.svg
 /programs/*-rewrite.dwg

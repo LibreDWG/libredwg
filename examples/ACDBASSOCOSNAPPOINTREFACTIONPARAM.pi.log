@@ -1,4 +1,6 @@
-ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (146) test/test-data/example_2000.dxf:
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2000:
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2000: 1 samples
+sample 1
 10101010010000000110101000000001000000000000000000000000000000000000000000000000001111000010111111100000000011000000110010000000111001010001000000
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[116,0,60,17,0]
@@ -50,7 +52,31 @@ FIELD_BL ([], 90);	// 0 [99,100]
 FIELD_BL ([], 90);	// 0 [110,111]
 FIELD_H ([], 330);	// 4.0.0 [120,127]
 
-ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (145) test/test-data/example_2004.dxf:
+
+Combine all samples:
+Joint not in order: solved, cost=30
+
+----------------
+// ACDBASSOCOSNAPPOINTREFACTIONPARAM 2000: 1 samples
+// sample 1: 108/146 test/test-data/example_2000.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (status, 90);	// #2 0 s1:[1,2]
+  FIELD_TV (unknown, 1);	// #3  s1:[3,4]
+  FIELD_BL (flags, 90);	// #4 0 s1:[5,6]
+  FIELD_BL (num_actions, 90);	// #5 0 s1:[7,8]
+  FIELD_BL (unknown, 90);	// #6 1 s1:[9,18]
+  FIELD_H (writedep, 360);	// #7 3.2.394 s1:?
+  FIELD_BL (unknown, 90);	// #8 0 s1:[19,20]
+  FIELD_BL (unknown, 90);	// #9 0 s1:[21,22]
+  FIELD_H (unknown, 330);	// #10 4.0.0 s1:[120,127]
+  FIELD_BL (unknown, 90);	// #11 0 s1:[23,24]
+  FIELD_BL (unknown, 90);	// #12 1 s1:[9,18]
+  // ?? 8 unknown bits
+  FIELD_BD (unknown, 40);	// #13 -1.0 s1:[33,98]
+----------------
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2004:
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2004: 1 samples
+sample 1
 1010101001000000011010100000000100000000000000000000000000000000000000000000000000111100001011111110000000001100100000001110010100010000001111110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[116,0,61,17,0]
@@ -102,7 +128,31 @@ FIELD_BL ([], 90);	// 0 [19,20]
 FIELD_BL ([], 90);	// 0 [21,22]
 FIELD_BL ([], 90);	// 0 [23,24]
 
-ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (161) test/test-data/example_2007.dxf:
+
+Combine all samples:
+Joint not in order: solved, cost=30
+
+----------------
+// ACDBASSOCOSNAPPOINTREFACTIONPARAM 2004: 1 samples
+// sample 1: 108/145 test/test-data/example_2004.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (status, 90);	// #2 0 s1:[1,2]
+  FIELD_TV (unknown, 1);	// #3  s1:[3,4]
+  FIELD_BL (flags, 90);	// #4 0 s1:[5,6]
+  FIELD_BL (num_actions, 90);	// #5 0 s1:[7,8]
+  FIELD_BL (unknown, 90);	// #6 1 s1:[9,18]
+  FIELD_H (writedep, 360);	// #7 3.2.394 s1:?
+  FIELD_BL (unknown, 90);	// #8 0 s1:[19,20]
+  FIELD_BL (unknown, 90);	// #9 0 s1:[21,22]
+  FIELD_H (unknown, 330);	// #10 4.0.0 s1:[131,138]
+  FIELD_BL (unknown, 90);	// #11 0 s1:[23,24]
+  FIELD_BL (unknown, 90);	// #12 1 s1:[9,18]
+  // ?? 8 unknown bits
+  FIELD_BD (unknown, 40);	// #13 -1.0 s1:[33,98]
+----------------
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2007:
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2007: 1 samples
+sample 1
 10101001000000011010100000000100000000000000000000000000000000000000000000000000111100001011111110000000100000000011000000000110010000000111001010001000000111110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[133,2,61,19,0]
@@ -152,7 +202,31 @@ FIELD_BL ([], 90);	// 0 [17,18]
 FIELD_BL ([], 90);	// 0 [19,20]
 FIELD_BL ([], 90);	// 0 [21,22]
 
-ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (176) test/test-data/example_2013.dxf:
+
+Combine all samples:
+Joint not in order: solved, cost=30
+
+----------------
+// ACDBASSOCOSNAPPOINTREFACTIONPARAM 2007: 1 samples
+// sample 1: 106/161 test/test-data/example_2007.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (status, 90);	// #2 0 s1:[1,2]
+  FIELD_TU (unknown, 1);	// #3  s1:?
+  FIELD_BL (flags, 90);	// #4 0 s1:[3,4]
+  FIELD_BL (num_actions, 90);	// #5 0 s1:[5,6]
+  FIELD_BL (unknown, 90);	// #6 1 s1:[7,16]
+  FIELD_H (writedep, 360);	// #7 3.2.394 s1:?
+  FIELD_BL (unknown, 90);	// #8 0 s1:[17,18]
+  FIELD_BL (unknown, 90);	// #9 0 s1:[19,20]
+  FIELD_H (unknown, 330);	// #10 4.0.0 s1:[148,155]
+  FIELD_BL (unknown, 90);	// #11 0 s1:[21,22]
+  FIELD_BL (unknown, 90);	// #12 1 s1:[7,16]
+  // ?? 8 unknown bits
+  FIELD_BD (unknown, 40);	// #13 -1.0 s1:[31,96]
+----------------
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2013:
+ACDBASSOCOSNAPPOINTREFACTIONPARAM 2013: 1 samples
+sample 1
 01000000011010100100000001101010000000010000000000000000000000000000000000000000000000000011110000101111111000000010000000001110000010000001000110010000000111001010001000000111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[135,2,30,16,0]
@@ -202,3 +276,26 @@ FIELD_BL ([], 90);	// 0 [15,16]
 FIELD_BL ([], 90);	// 0 [27,28]
 FIELD_BL ([], 90);	// 0 [29,30]
 FIELD_BL ([], 90);	// 0 [31,32]
+
+
+Combine all samples:
+Joint not in order: solved, cost=30
+
+----------------
+// ACDBASSOCOSNAPPOINTREFACTIONPARAM 2013: 1 samples
+// sample 1: 140/176 test/test-data/example_2013.dxf
+  FIELD_BL (status, 90);	// #1 1 s1:[1,10]
+  FIELD_BL (flags, 90);	// #2 0 s1:[11,12]
+  FIELD_TU (unknown, 1);	// #3  s1:?
+  FIELD_BL (num_actions, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (unknown, 90);	// #5 0 s1:[15,16]
+  FIELD_BL (unknown, 90);	// #6 1 s1:[17,26]
+  FIELD_H (writedep, 360);	// #7 3.2.394 s1:[142,165]
+  FIELD_BL (unknown, 90);	// #8 0 s1:[27,28]
+  FIELD_BL (unknown, 90);	// #9 0 s1:[29,30]
+  FIELD_H (unknown, 330);	// #10 4.0.0 s1:[166,173]
+  FIELD_BL (unknown, 90);	// #11 0 s1:[31,32]
+  FIELD_BL (unknown, 90);	// #12 1 s1:[17,26]
+  // ?? 8 unknown bits
+  FIELD_BD (unknown, 40);	// #13 -1.0 s1:[41,106]
+----------------

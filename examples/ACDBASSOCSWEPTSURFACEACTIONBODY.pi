@@ -1,0 +1,98 @@
+import unknown.
+
+/* ACDBASSOCSWEPTSURFACEACTIONBODY field packing problem.
+   examples/unknown generated example, needs picat-lang.org.
+   Usage: picat -s 2000000000 [-g go2] examples/ACDBASSOCSWEPTSURFACEACTIONBODY.pi
+*/
+def(0, Data) =>
+  println("ACDBASSOCSWEPTSURFACEACTIONBODY 2004:"),
+  Class="ACDBASSOCSWEPTSURFACEACTIONBODY",
+  Version=2004,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["010000000110100100000010100100000011100100001110010100100110111101110100011000010111010001101001011011110110111001000001011011100110011101101100011001010000000001000000100100000001010010100010100100001100010100110110001101100001011011000110010101000110011000010110001101110100011011110111001000000000100100000001010010100001100100001011010101000111011101101001011100110111010001000001011011100110011101101100011001010000000001000000100100000001010010100010100010000010101010101000000000110010000001000001010100110010000001000001100001000000010000100000010000010100010000000100001000000100000101000100000001000010000001000001010001000010000001000001010011110",
+      "test/test-data/2004/Surface.dxf",
+      [494, 0, 61, 55, 0],
+      1043, % 0x413
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000001", '1', [], "aab_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_l2", 90])
+    ,new_struct('BL90', ["0100000010", '2', [], "num_deps", 90])
+    ,new_struct('H360', ["001100100000010000010101", '3.2.415', [], "writedeps", 360])
+    ,new_struct('H360', ["001100100000010000011000", '3.2.418', [], "", 360])
+    ,new_struct('BL90', ["10", '0', [], "pab_l4", 90])
+    ,new_struct('BL90', ["0100000011", '3', [], "pab_l5", 90])
+    ,new_struct('BL90', ["10", '0', [], "sab_status", 90])
+    ,new_struct('TV1', ["01000011100101001001101111011101000110000101110100011010010110111101101110010000010110111001100111011011000110010100000000", 'RotationAngle', [], "description", 1])
+    ,new_struct('BL90', ["0100000010", '2', [], "sab_l2", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "pbsab_status", 90])
+    %new_struct('_BD40', ["000000000000000000000000000000000000000000000000000000", '0.0', [], "", 40])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["010000100000010000010100", '4.2.414', [], "", 330])
+    ,new_struct('BL90', ["10", '0', [], "ssab_status", 90])
+    ,new_struct('TV1', ["0100001100010100110110001101100001011011000110010101000110011000010110001101110100011011110111001000000000", 'ScaleFactor', [], "", 1])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "", 90])
+    %new_struct('_BD40', ["000000000000000000000000000000000000000000000000111100", '1.0', [], "", 40])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["010000100000010000010100", '4.2.414', [], "", 330])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('TV1', ["01000010110101010001110111011010010111001101110100010000010110111001100111011011000110010100000000", 'TwistAngle', [], "", 1])
+    ,new_struct('BL90', ["0100000010", '2', [], "", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "", 90])
+    %new_struct('_BD40', ["000000000000000000000000000000000000000000000000000000", '0.0', [], "", 40])
+    ,new_struct('H330', ["01000000", '4.0.0', [], "", 330])
+    ,new_struct('H330', ["010000100000010000010100", '4.2.414', [], "", 330])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('H330', ["010000100000010000010100", '4.2.414', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "sab_b1", 290])
+    ,new_struct('BL90', ["0100000101", '5', [], "", 90])
+    ,new_struct('B290', ["0", '0', [], "sab_b2", 290])
+    ,new_struct('BS70', ["10", '0', [], "sab_s1", 70])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('BL90', ["10", '0', [], "", 90])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+def(1, Data) =>
+  println("ACDBASSOCSWEPTSURFACEACTIONBODY 2018:"),
+  Class="ACDBASSOCSWEPTSURFACEACTIONBODY",
+  Version=2018,
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["0100000010100010000010101010100100000000100001000000100000101001",
+      "test/test-data/2018/Surface.dxf",
+      [41, 0, 30, 7, 0],
+      1043, % 0x413
+      [
+     new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
+    ,new_struct('BL90', ["0100000010", '2', [], "aab_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_status", 90])
+    ,new_struct('H330', ["010000100000010000010100", '4.2.414', [], "", 330])
+    ,new_struct('B290', ["0", '0', [], "sab_b1", 290])
+    ,new_struct('BL90', ["0100000101", '5', [], "pab_l2", 90])
+    ,new_struct('B290', ["0", '0', [], "sab_b2", 290])
+    ,new_struct('BS70', ["10", '0', [], "sab_s1", 70])
+    ,new_struct('BL90', ["10", '0', [], "num_deps", 90])
+    ,new_struct('BL90', ["10", '0', [], "pab_l4", 90])
+      ]
+    ]
+  ],
+  Data = [Class,Version,Samples],
+  go(Data).
+
+
+% summary: 512/721=71.0%
+
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
+go1 => if once(def(1,Data)) then true else println("def 1 failed") end.
+
+main => go0,
+        go1.

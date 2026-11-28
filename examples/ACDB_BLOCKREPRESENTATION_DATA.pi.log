@@ -1,4 +1,6 @@
-ACDB_BLOCKREPRESENTATION_DATA: 0x9C2 (73) test/test-data/2010/civil_example-imperial.dxf:
+ACDB_BLOCKREPRESENTATION_DATA 2010:
+ACDB_BLOCKREPRESENTATION_DATA 2010: 1 samples
+sample 1
 0100000001010000000010000100000100111000001010100100000011010100111111110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,37,5,0]
@@ -19,154 +21,20 @@ Todo: 0 + 10 = 10, Missing: 63
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0xBFD3 (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010101111111101001001010010100110010011000111111
 
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.BFD2: 010000101011111111010010 0 positions
-H330 4.2.BFD2: 010000101011111111010010 0 positions
-BS70 1: 0100000001 fixed = [1,10]
+Combine all samples:
+Joint in order: solved, cost=0
 
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
 ----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
+// ACDB_BLOCKREPRESENTATION_DATA 2010: 1 samples
+// sample 1: 10/73 test/test-data/2010/civil_example-imperial.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.2.9C1 s1:?
+  FIELD_H (ownerhandle, 330);	// #2 4.2.9C1 s1:?
+  FIELD_BS (flag, 70);	// #3 1 s1:[1,10]
 ----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0xBFDB (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010101111111101101001010010100110010011000111111
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.BFDA: 010000101011111111011010 0 positions
-H330 4.2.BFDA: 010000101011111111011010 0 positions
-BS70 1: 0100000001 fixed = [1,10]
-
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
-----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
-----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0xC148 (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010110000010100011101010010101101000101101111111
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.C147: 010000101100000101000111 0 positions
-H330 4.2.C147: 010000101100000101000111 0 positions
-BS70 1: 0100000001 fixed = [1,10]
-
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
-----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
-----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0xC14F (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010110000010100111001010010101110001111011111111
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.C14E: 010000101100000101001110 0 positions
-H330 4.2.C14E: 010000101100000101001110 0 positions
-BS70 1: 0100000001 fixed = [1,10]
-
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
-----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
-----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0xC15D (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010110000010101110001010010101110101100010011111
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.C15C: 010000101100000101011100 0 positions
-H330 4.2.C15C: 010000101100000101011100 0 positions
-BS70 1: 0100000001 fixed = [1,10]
-
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
-----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
-----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0xC177 (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010110000010111011001010010101110110000110011111
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.C176: 010000101100000101110110 0 positions
-H330 4.2.C176: 010000101100000101110110 0 positions
-BS70 1: 0100000001 fixed = [1,10]
-
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
-----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
-----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0xC182 (72) test/test-data/2018/Dynblocks.dxf:
-010000000101000000001000010110000011000000101010010101110111100000111111
-
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
-streams: main=[1,21] strings=[22,21] handles=[22,72]
-H330 4.2.C181: 010000101100000110000001 0 positions
-H330 4.2.C181: 010000101100000110000001 0 positions
-BS70 1: 0100000001 fixed = [1,10]
-
-fixed = [[1,10]]
-sortd = [[1,10]]
-
-Definite result: 10/72	2018/Dynblocks.dxf
-----------------
-FIELD_BS (flag, 70);	// 1 [1,10]
-----------------
-Todo: 0 + 10 = 10, Missing: 62
-
-Most probable result:
-Packed: nothing to pack
-
-ACDB_BLOCKREPRESENTATION_DATA: 0x17E7 (72) test/test-data/2013/gh44-error.dxf:
+ACDB_BLOCKREPRESENTATION_DATA 2013:
+ACDB_BLOCKREPRESENTATION_DATA 2013: 14 samples
+sample 1
 010000000101000000001000010000101111110011001010010000010001000010111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -187,7 +55,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x17EE (72) test/test-data/2013/gh44-error.dxf:
+sample 2
 010000000101000000001000010000101111110110101010010000010110001010111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -208,7 +76,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x17F5 (72) test/test-data/2013/gh44-error.dxf:
+sample 3
 010000000101000000001000010000101111111010001010010000010111110101111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -229,7 +97,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x17FC (72) test/test-data/2013/gh44-error.dxf:
+sample 4
 010000000101000000001000010000101111111101101010010000011000000010011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -250,7 +118,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x1803 (72) test/test-data/2013/gh44-error.dxf:
+sample 5
 010000000101000000001000010000110000000001001010010000011000001110111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -274,7 +142,7 @@ Most probable result:
 Packed: in order, cost=0
 FIELD_H (ownerhandle, 330);	// 8.0.0 [33,40]
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x1814 (72) test/test-data/2013/gh44-error.dxf:
+sample 6
 010000000101000000001000010000110000001001101010010000011000111011011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -295,7 +163,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x1825 (72) test/test-data/2013/gh44-error.dxf:
+sample 7
 010000000101000000001000010000110000010010001010010000011001001010011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -316,7 +184,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x182C (72) test/test-data/2013/gh44-error.dxf:
+sample 8
 010000000101000000001000010000110000010101101010010000011001011001011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -337,7 +205,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x1833 (72) test/test-data/2013/gh44-error.dxf:
+sample 9
 010000000101000000001000010000110000011001001010010000011001101010111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -358,7 +226,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x183A (72) test/test-data/2013/gh44-error.dxf:
+sample 10
 010000000101000000001000010000110000011100101010010000011001111001111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -379,7 +247,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x1896 (72) test/test-data/2013/gh44-error.dxf:
+sample 11
 010000000101000000001000010000110001001010101010010000011110100000011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -400,7 +268,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x18AC (72) test/test-data/2013/gh44-error.dxf:
+sample 12
 010000000101000000001000010000110001010101101010010000011110111101111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -421,7 +289,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x18BA (72) test/test-data/2013/gh44-error.dxf:
+sample 13
 010000000101000000001000010000110001011100101010010000011111100011011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -442,7 +310,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x18C1 (72) test/test-data/2013/gh44-error.dxf:
+sample 14
 010000000101000000001000010000110001100000001010010000100000000110111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -467,7 +335,182 @@ Todo: 0 + 18 = 18, Missing: 54
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x11662 (80) test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDB_BLOCKREPRESENTATION_DATA 2013: 14 samples
+// sample 1: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 2: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 3: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 4: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 5: 18/72 test/test-data/2013/gh44-error.dxf
+// sample 6: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 7: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 8: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 9: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 10: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 11: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 12: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 13: 10/72 test/test-data/2013/gh44-error.dxf
+// sample 14: 18/72 test/test-data/2013/gh44-error.dxf
+  REPEAT (/* ?? */, [H330])	// counts [2,2,2,2,3,2,2,2,2,2,2,2,2,3]
+    {
+      FIELD_H (reactors[0], 330);	// 4.2.17E6
+    }
+  FIELD_BS (flag, 70);	// #2 1 s1:[1,10] s2:[1,10] s3:[1,10]
+----------------
+ACDB_BLOCKREPRESENTATION_DATA 2018:
+ACDB_BLOCKREPRESENTATION_DATA 2018: 11 samples
+sample 1
+010000000101000000001000010101111111101001001010010100110010011000111111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.BFD2: 010000101011111111010010 0 positions
+H330 4.2.BFD2: 010000101011111111010010 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 2
+010000000101000000001000010101111111101101001010010100110010011000111111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.BFDA: 010000101011111111011010 0 positions
+H330 4.2.BFDA: 010000101011111111011010 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 3
+010000000101000000001000010110000010100011101010010101101000101101111111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.C147: 010000101100000101000111 0 positions
+H330 4.2.C147: 010000101100000101000111 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 4
+010000000101000000001000010110000010100111001010010101110001111011111111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.C14E: 010000101100000101001110 0 positions
+H330 4.2.C14E: 010000101100000101001110 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 5
+010000000101000000001000010110000010101110001010010101110101100010011111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.C15C: 010000101100000101011100 0 positions
+H330 4.2.C15C: 010000101100000101011100 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 6
+010000000101000000001000010110000010111011001010010101110110000110011111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.C176: 010000101100000101110110 0 positions
+H330 4.2.C176: 010000101100000101110110 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 7
+010000000101000000001000010110000011000000101010010101110111100000111111
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
+streams: main=[1,21] strings=[22,21] handles=[22,72]
+H330 4.2.C181: 010000101100000110000001 0 positions
+H330 4.2.C181: 010000101100000110000001 0 positions
+BS70 1: 0100000001 fixed = [1,10]
+
+fixed = [[1,10]]
+sortd = [[1,10]]
+
+Definite result: 10/72	2018/Dynblocks.dxf
+----------------
+FIELD_BS (flag, 70);	// 1 [1,10]
+----------------
+Todo: 0 + 10 = 10, Missing: 62
+
+Most probable result:
+Packed: nothing to pack
+
+sample 8
 01000000010100000000100001100000001000101100110000101010010100000011111101011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,46,6,0]
@@ -488,7 +531,7 @@ Todo: 0 + 10 = 10, Missing: 70
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x187FD (88) test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf:
+sample 9
 0100000001010000000010000110000000110000111111111000101001100000001100001111011001011111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,46,6,0]
@@ -509,7 +552,7 @@ Todo: 0 + 10 = 10, Missing: 78
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x2D6 (72) test/test-old/2018/from_cadforum.cz/Leader_5.dxf:
+sample 10
 010000000101000000001000010000000101101010101010010000000101001011111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -530,7 +573,7 @@ Todo: 0 + 10 = 10, Missing: 62
 Most probable result:
 Packed: nothing to pack
 
-ACDB_BLOCKREPRESENTATION_DATA: 0x2F0 (72) test/test-old/2018/from_cadforum.cz/Leader_5.dxf:
+sample 11
 010000000101000000001000010000000101110111101010010000000101001011111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[21,0,38,5,0]
@@ -550,3 +593,25 @@ Todo: 0 + 10 = 10, Missing: 62
 
 Most probable result:
 Packed: nothing to pack
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDB_BLOCKREPRESENTATION_DATA 2018: 11 samples
+// sample 1: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 2: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 3: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 4: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 5: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 6: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 7: 10/72 test/test-data/2018/Dynblocks.dxf
+// sample 8: 10/80 test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf
+// sample 9: 10/88 test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf
+// sample 10: 10/72 test/test-old/2018/from_cadforum.cz/Leader_5.dxf
+// sample 11: 10/72 test/test-old/2018/from_cadforum.cz/Leader_5.dxf
+  FIELD_H (reactors[0], 330);	// #1 4.2.BFD2 s1:? s2:? s3:?
+  FIELD_H (ownerhandle, 330);	// #2 4.2.BFD2 s1:? s2:? s3:?
+  FIELD_BS (flag, 70);	// #3 1 s1:[1,10] s2:[1,10] s3:[1,10]
+----------------

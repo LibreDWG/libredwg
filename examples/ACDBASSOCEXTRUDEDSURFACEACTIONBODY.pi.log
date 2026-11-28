@@ -1,4 +1,6 @@
-ACDBASSOCEXTRUDEDSURFACEACTIONBODY: 0x2E0 (617) test/test-data/2004/Surface.dxf:
+ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2004:
+ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2004: 1 samples
+sample 1
 01000000011010010000000110010000001010010001000001000101011110000111010001110010011101010111001101101001011011110110111001001000011001010110100101100111011010000111010000000000010000000101000000010100101000000000000000000000000000000000000000000000000000000110100101000000100100010100010001010111100001110100011100100111010101110011011010010110111101101110010101000110000101110000011001010111001001000001011011100110011101101100011001010000000001000000100100000001010010100010100010000000101010101000000000110010000000101110001001000000010000100000001011100001010000000100001000000010111000010100001000000010111000010
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[514,0,61,57,0]
@@ -98,7 +100,54 @@ FIELD_BL ([], 90);	// 0 [511,512]
 FIELD_H ([], 330);	// 4.0.0 [529,536]
 FIELD_H ([], 330);	// 4.0.0 [561,568]
 
-ACDBASSOCEXTRUDEDSURFACEACTIONBODY: 0x2E0 (64) test/test-data/2018/Surface.dxf:
+
+Combine all samples:
+Joint not in order: solved, cost=2966
+
+----------------
+// ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2004: 1 samples
+// sample 1: 616/617 test/test-data/2004/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  // ?? 1 unknown bits
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[198,199]
+  // ?? 1 unknown bits
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[201,202]
+  FIELD_BL (num_deps, 90);	// #5 1 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.2E2 s1:?
+  FIELD_BL (pab_l4, 90);	// #7 0 s1:[203,204]
+  FIELD_BL (pab_l5, 90);	// #8 2 s1:[445,454]
+  // ?? 1 unknown bits
+  FIELD_BL (sab_status, 90);	// #9 0 s1:[466,467]
+  FIELD_TV (description, 1);	// #10 ExtrusionHeight s1:[39,176]
+  FIELD_BL (sab_l2, 90);	// #11 1 s1:[177,186]
+  FIELD_BL (pbsab_status, 90);	// #12 1 s1:[187,196]
+  // ?? 2 unknown bits
+  FIELD_BD (unknown, 40);	// #13 200.0 s1:[207,272]
+  FIELD_H (unknown, 330);	// #14 4.0.0 s1:[529,536]
+  FIELD_H (unknown, 330);	// #15 4.2.2E1 s1:[537,560]
+  FIELD_BL (esab_status, 90);	// #16 0 s1:[273,274]
+  FIELD_TV (unknown, 1);	// #17 ExtrusionTaperAngle s1:[275,444]
+  FIELD_BL (unknown, 90);	// #18 2 s1:[27,36]
+  FIELD_BL (unknown, 90);	// #19 1 s1:[455,464]
+  FIELD_BD (unknown, 40);	// #20 0.0 s1:[1,54]
+  FIELD_H (unknown, 330);	// #21 4.0.0 s1:[561,568]
+  FIELD_H (unknown, 330);	// #22 4.2.2E1 s1:[569,592]
+  // ?? 1 unknown bits
+  FIELD_BL (unknown, 90);	// #23 0 s1:[469,470]
+  FIELD_H (unknown, 330);	// #24 4.2.2E1 s1:[593,616]
+  // ?? 1 unknown bits
+  FIELD_B (sab_b1, 290);	// #25 0 s1:[472,472]
+  // ?? 7 unknown bits
+  FIELD_BL (unknown, 90);	// #26 1 s1:[480,489]
+  FIELD_B (sab_b2, 290);	// #27 0 s1:[490,490]
+  FIELD_BS (sab_s1, 70);	// #28 0 s1:[491,492]
+  FIELD_BL (unknown, 90);	// #29 0 s1:[493,494]
+  FIELD_BL (unknown, 90);	// #30 0 s1:[495,496]
+----------------
+ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2018:
+ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2018: 1 samples
+sample 1
 0100000010100010000000101010100100000000100001000000010111000011
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[41,0,30,7,0]
@@ -140,3 +189,22 @@ FIELD_B (sab_b2, 290);	// 0 [24,24]
 FIELD_BS (sab_s1, 70);	// 0 [25,26]
 FIELD_BL (num_deps, 90);	// 0 [27,28]
 FIELD_BL (pab_l4, 90);	// 0 [29,30]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2018: 1 samples
+// sample 1: 30/64 test/test-data/2018/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 2 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_H (unknown, 330);	// #4 4.2.2E1 s1:?
+  FIELD_B (sab_b1, 290);	// #5 0 s1:[13,13]
+  FIELD_BL (pab_l2, 90);	// #6 1 s1:[14,23]
+  FIELD_B (sab_b2, 290);	// #7 0 s1:[24,24]
+  FIELD_BS (sab_s1, 70);	// #8 0 s1:[25,26]
+  FIELD_BL (num_deps, 90);	// #9 0 s1:[27,28]
+  FIELD_BL (pab_l4, 90);	// #10 0 s1:[29,30]
+----------------

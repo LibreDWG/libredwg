@@ -2,17 +2,20 @@ import unknown.
 
 /* ACDBASSOCOSNAPPOINTREFACTIONPARAM field packing problem.
    examples/unknown generated example, needs picat-lang.org.
-   Usage: picat [-g go2] ACDBASSOCOSNAPPOINTREFACTIONPARAM.pi
+   Usage: picat -s 2000000000 [-g go2] examples/ACDBASSOCOSNAPPOINTREFACTIONPARAM.pi
 */
 def(0, Data) =>
-  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (146) test/test-data/example_2000.dxf:"),
+  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM 2000:"),
   Class="ACDBASSOCOSNAPPOINTREFACTIONPARAM",
-  Dxf="test/test-data/example_2000.dxf",
   Version=2000,
-  Offsets=[116, 0, 60, 17, 0], % hdloff, strsize, commonsize, bitsize, hdlsize
-  S="10101010010000000110101000000001000000000000000000000000000000000000000000000000001111000010111111100000000011000000110010000000111001010001000000",
-  % name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
-  Fields = [
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["10101010010000000110101000000001000000000000000000000000000000000000000000000000001111000010111111100000000011000000110010000000111001010001000000",
+      "test/test-data/example_2000.dxf",
+      [116, 0, 60, 17, 0],
+      915, % 0x393
+      [
      new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
     ,new_struct('BL90', ["10", '0', [], "status", 90])
     ,new_struct('TV1', ["10", '', [], "", 1])
@@ -26,19 +29,24 @@ def(0, Data) =>
     ,new_struct('BL90', ["10", '0', [], "", 90])
     ,new_struct('BL90', ["0100000001", '1', [], "", 90])
     ,new_struct('BD40', ["000000000000000000000000000000000000000000000000001111000010111111", '-1.0', [], "", 40])
+      ]
+    ]
   ],
-  Data = [S,Fields,Class,Dxf,Version,Offsets],
+  Data = [Class,Version,Samples],
   go(Data).
 
 def(1, Data) =>
-  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (145) test/test-data/example_2004.dxf:"),
+  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM 2004:"),
   Class="ACDBASSOCOSNAPPOINTREFACTIONPARAM",
-  Dxf="test/test-data/example_2004.dxf",
   Version=2004,
-  Offsets=[116, 0, 61, 17, 0], % hdloff, strsize, commonsize, bitsize, hdlsize
-  S="1010101001000000011010100000000100000000000000000000000000000000000000000000000000111100001011111110000000001100100000001110010100010000001111110",
-  % name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
-  Fields = [
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["1010101001000000011010100000000100000000000000000000000000000000000000000000000000111100001011111110000000001100100000001110010100010000001111110",
+      "test/test-data/example_2004.dxf",
+      [116, 0, 61, 17, 0],
+      915, % 0x393
+      [
      new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
     ,new_struct('BL90', ["10", '0', [], "status", 90])
     ,new_struct('TV1', ["10", '', [], "", 1])
@@ -52,19 +60,24 @@ def(1, Data) =>
     ,new_struct('BL90', ["10", '0', [], "", 90])
     ,new_struct('BL90', ["0100000001", '1', [], "", 90])
     ,new_struct('BD40', ["000000000000000000000000000000000000000000000000001111000010111111", '-1.0', [], "", 40])
+      ]
+    ]
   ],
-  Data = [S,Fields,Class,Dxf,Version,Offsets],
+  Data = [Class,Version,Samples],
   go(Data).
 
 def(2, Data) =>
-  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (161) test/test-data/example_2007.dxf:"),
+  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM 2007:"),
   Class="ACDBASSOCOSNAPPOINTREFACTIONPARAM",
-  Dxf="test/test-data/example_2007.dxf",
   Version=2007,
-  Offsets=[133, 2, 61, 19, 0], % hdloff, strsize, commonsize, bitsize, hdlsize
-  S="10101001000000011010100000000100000000000000000000000000000000000000000000000000111100001011111110000000100000000011000000000110010000000111001010001000000111110",
-  % name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
-  Fields = [
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["10101001000000011010100000000100000000000000000000000000000000000000000000000000111100001011111110000000100000000011000000000110010000000111001010001000000111110",
+      "test/test-data/example_2007.dxf",
+      [133, 2, 61, 19, 0],
+      915, % 0x393
+      [
      new_struct('H330', ["00000000", '8.0.0', [], "ownerhandle", 330])
     ,new_struct('BL90', ["10", '0', [], "status", 90])
     ,new_struct('TU1', ["10", '', [], "", 1])
@@ -78,19 +91,24 @@ def(2, Data) =>
     ,new_struct('BL90', ["10", '0', [], "", 90])
     ,new_struct('BL90', ["0100000001", '1', [], "", 90])
     ,new_struct('BD40', ["000000000000000000000000000000000000000000000000001111000010111111", '-1.0', [], "", 40])
+      ]
+    ]
   ],
-  Data = [S,Fields,Class,Dxf,Version,Offsets],
+  Data = [Class,Version,Samples],
   go(Data).
 
 def(3, Data) =>
-  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM: 0x393 (176) test/test-data/example_2013.dxf:"),
+  println("ACDBASSOCOSNAPPOINTREFACTIONPARAM 2013:"),
   Class="ACDBASSOCOSNAPPOINTREFACTIONPARAM",
-  Dxf="test/test-data/example_2013.dxf",
   Version=2013,
-  Offsets=[135, 2, 30, 16, 0], % hdloff, strsize, commonsize, bitsize, hdlsize
-  S="01000000011010100100000001101010000000010000000000000000000000000000000000000000000000000011110000101111111000000010000000001110000010000001000110010000000111001010001000000111",
-  % name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
-  Fields = [
+  % sample: [1] bits, [2] dxf, [3] offsets: hdloff, strsize, commonsize, bitsize, hdlsize, [4] handle, [5] fields
+  % field name: [1] bits, [2] value, [3] poslist, [4] fieldname, [5] dxfcode
+  Samples = [
+     ["01000000011010100100000001101010000000010000000000000000000000000000000000000000000000000011110000101111111000000010000000001110000010000001000110010000000111001010001000000111",
+      "test/test-data/example_2013.dxf",
+      [135, 2, 30, 16, 0],
+      915, % 0x393
+      [
     %new_struct('_BE330', ["0000000100000010", '12.1.2', [], "ownerhandle", 330])
      new_struct('BL90', ["0100000001", '1', [], "status", 90])
     ,new_struct('BL90', ["10", '0', [], "flags", 90])
@@ -105,17 +123,19 @@ def(3, Data) =>
     ,new_struct('BL90', ["10", '0', [], "", 90])
     ,new_struct('BL90', ["0100000001", '1', [], "", 90])
     ,new_struct('BD40', ["000000000000000000000000000000000000000000000000001111000010111111", '-1.0', [], "", 40])
+      ]
+    ]
   ],
-  Data = [S,Fields,Class,Dxf,Version,Offsets],
+  Data = [Class,Version,Samples],
   go(Data).
 
 
 % summary: 450/628=71.7%
 
-go0 ?=> def(0,Data).
-go1 ?=> def(1,Data).
-go2 ?=> def(2,Data).
-go3 ?=> def(3,Data).
+go0 => if once(def(0,Data)) then true else println("def 0 failed") end.
+go1 => if once(def(1,Data)) then true else println("def 1 failed") end.
+go2 => if once(def(2,Data)) then true else println("def 2 failed") end.
+go3 => if once(def(3,Data)) then true else println("def 3 failed") end.
 
 main => go0,
         go1,

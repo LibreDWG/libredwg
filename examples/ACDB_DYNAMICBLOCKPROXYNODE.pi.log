@@ -1,4 +1,6 @@
-ACDB_DYNAMICBLOCKPROXYNODE: 0x70B (105) test/test-data/2010/civil_example-imperial.dxf:
+ACDB_DYNAMICBLOCKPROXYNODE 2010:
+ACDB_DYNAMICBLOCKPROXYNODE 2010: 1 samples
+sample 1
 001111111111111111111111111111111101000111010100000010001111000111011000010000100101100000100101110111110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[93,0,29,12,0]
@@ -22,7 +24,20 @@ Todo: 0 + 20 = 20, Missing: 85
 Most probable result:
 Packed: nothing to pack
 
-ACDB_DYNAMICBLOCKPROXYNODE: 0xBB50 (104) test/test-data/2018/Dynblocks.dxf:
+
+Combine all samples:
+Joint not in order: solved, cost=48
+
+----------------
+// ACDB_DYNAMICBLOCKPROXYNODE 2010: 1 samples
+// sample 1: 20/105 test/test-data/2010/civil_example-imperial.dxf
+  // ?? 28 unknown bits
+  FIELD_BL (unknown, 90);	// #1 9 s1:[73,82]
+  FIELD_BL (unknown, 99);	// #2 29 s1:[35,44]
+----------------
+ACDB_DYNAMICBLOCKPROXYNODE 2018:
+ACDB_DYNAMICBLOCKPROXYNODE 2018: 1 samples
+sample 1
 00111111111111111111111111111111110100100001010001110100111100011101100001000001010110000010000010111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[93,0,30,12,0]
@@ -47,3 +62,16 @@ Todo: 0 + 30 = 30, Missing: 74
 
 Most probable result:
 Packed: nothing to pack
+
+
+Combine all samples:
+Joint not in order: solved, cost=48
+
+----------------
+// ACDB_DYNAMICBLOCKPROXYNODE 2018: 1 samples
+// sample 1: 30/104 test/test-data/2018/Dynblocks.dxf
+  // ?? 18 unknown bits
+  FIELD_BL (unknown, 90);	// #1 5 s1:[73,82]
+  FIELD_BL (unknown, 98);	// #2 33 s1:[35,44]
+  FIELD_BL (unknown, 99);	// #3 29 s1:[45,54]
+----------------

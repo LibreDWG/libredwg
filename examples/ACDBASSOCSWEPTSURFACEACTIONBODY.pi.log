@@ -1,4 +1,6 @@
-ACDBASSOCSWEPTSURFACEACTIONBODY: 0x413 (657) test/test-data/2004/Surface.dxf:
+ACDBASSOCSWEPTSURFACEACTIONBODY 2004:
+ACDBASSOCSWEPTSURFACEACTIONBODY 2004: 1 samples
+sample 1
 010000000110100100000010100100000011100100001110010100100110111101110100011000010111010001101001011011110110111001000001011011100110011101101100011001010000000001000000100100000001010010100010100100001100010100110110001101100001011011000110010101000110011000010110001101110100011011110111001000000000100100000001010010100001100100001011010101000111011101101001011100110111010001000001011011100110011101101100011001010000000001000000100100000001010010100010100010000010101010101000000000110010000001000001010100110010000001000001100001000000010000100000010000010100010000000100001000000100000101000100000001000010000001000001010001000010000001000001010011110
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[494,0,61,55,0]
@@ -112,7 +114,58 @@ FIELD_H ([], 330);	// 4.0.0 [533,540]
 FIELD_H ([], 330);	// 4.0.0 [565,572]
 FIELD_H ([], 330);	// 4.0.0 [597,604]
 
-ACDBASSOCSWEPTSURFACEACTIONBODY: 0x413 (64) test/test-data/2018/Surface.dxf:
+
+Combine all samples:
+Joint in order: solved, cost=36
+
+----------------
+// ACDBASSOCSWEPTSURFACEACTIONBODY 2004: 1 samples
+// sample 1: 584/657 test/test-data/2004/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 1 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_BL (pab_l2, 90);	// #4 0 s1:[13,14]
+  FIELD_BL (num_deps, 90);	// #5 2 s1:[15,24]
+  FIELD_H (writedeps, 360);	// #6 3.2.415 s1:?
+  FIELD_H (unknown, 360);	// #7 3.2.418 s1:[509,532]
+  FIELD_BL (pab_l4, 90);	// #8 0 s1:[25,26]
+  FIELD_BL (pab_l5, 90);	// #9 3 s1:[27,36]
+  FIELD_BL (sab_status, 90);	// #10 0 s1:[37,38]
+  FIELD_TV (description, 1);	// #11 RotationAngle s1:[39,160]
+  FIELD_BL (sab_l2, 90);	// #12 2 s1:[161,170]
+  FIELD_BL (pbsab_status, 90);	// #13 1 s1:[171,180]
+  FIELD_H (unknown, 330);	// #14 4.0.0 s1:[533,540]
+  FIELD_H (unknown, 330);	// #15 4.2.414 s1:[541,564]
+  // ?? 1 unknown bits
+  FIELD_BL (ssab_status, 90);	// #16 0 s1:[182,183]
+  // ?? 11 unknown bits
+  FIELD_TV (unknown, 1);	// #17 ScaleFactor s1:[195,300]
+  FIELD_BL (unknown, 90);	// #18 0 s1:[301,302]
+  FIELD_BL (unknown, 90);	// #19 1 s1:[303,312]
+  FIELD_H (unknown, 330);	// #20 4.0.0 s1:[565,572]
+  FIELD_H (unknown, 330);	// #21 4.2.414 s1:[573,596]
+  // ?? 1 unknown bits
+  FIELD_BL (unknown, 90);	// #22 0 s1:[314,315]
+  // ?? 11 unknown bits
+  FIELD_TV (unknown, 1);	// #23 TwistAngle s1:[327,424]
+  FIELD_BL (unknown, 90);	// #24 2 s1:[425,434]
+  FIELD_BL (unknown, 90);	// #25 1 s1:[435,444]
+  FIELD_H (unknown, 330);	// #26 4.0.0 s1:[597,604]
+  FIELD_H (unknown, 330);	// #27 4.2.414 s1:[605,628]
+  // ?? 1 unknown bits
+  FIELD_BL (unknown, 90);	// #28 0 s1:[446,447]
+  FIELD_H (unknown, 330);	// #29 4.2.414 s1:[629,652]
+  FIELD_B (sab_b1, 290);	// #30 0 s1:[448,448]
+  // ?? 11 unknown bits
+  FIELD_BL (unknown, 90);	// #31 5 s1:[460,469]
+  FIELD_B (sab_b2, 290);	// #32 0 s1:[470,470]
+  FIELD_BS (sab_s1, 70);	// #33 0 s1:[471,472]
+  FIELD_BL (unknown, 90);	// #34 0 s1:[473,474]
+  FIELD_BL (unknown, 90);	// #35 0 s1:[475,476]
+----------------
+ACDBASSOCSWEPTSURFACEACTIONBODY 2018:
+ACDBASSOCSWEPTSURFACEACTIONBODY 2018: 1 samples
+sample 1
 0100000010100010000010101010100100000000100001000000100000101001
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[41,0,30,7,0]
@@ -154,3 +207,22 @@ FIELD_B (sab_b2, 290);	// 0 [24,24]
 FIELD_BS (sab_s1, 70);	// 0 [25,26]
 FIELD_BL (num_deps, 90);	// 0 [27,28]
 FIELD_BL (pab_l4, 90);	// 0 [29,30]
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ACDBASSOCSWEPTSURFACEACTIONBODY 2018: 1 samples
+// sample 1: 30/64 test/test-data/2018/Surface.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
+  FIELD_BL (aab_version, 90);	// #2 2 s1:[1,10]
+  FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
+  FIELD_H (unknown, 330);	// #4 4.2.414 s1:?
+  FIELD_B (sab_b1, 290);	// #5 0 s1:[13,13]
+  FIELD_BL (pab_l2, 90);	// #6 5 s1:[14,23]
+  FIELD_B (sab_b2, 290);	// #7 0 s1:[24,24]
+  FIELD_BS (sab_s1, 70);	// #8 0 s1:[25,26]
+  FIELD_BL (num_deps, 90);	// #9 0 s1:[27,28]
+  FIELD_BL (pab_l4, 90);	// #10 0 s1:[29,30]
+----------------

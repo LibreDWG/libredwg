@@ -1,4 +1,6 @@
-ASSOCDIMDEPENDENCYBODY: 0xC36 (161) test/test-data/2010/civil_example-imperial.dxf:
+ASSOCDIMDEPENDENCYBODY 2010:
+ASSOCDIMDEPENDENCYBODY 2010: 3 samples
+sample 1
 01000000010100000001010000000101000001100101001000000000010011110000000001010111000000000011110100000000001101100000000000110000000000000110101000000000110000000
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[163,106,29,19,0]
@@ -25,7 +27,7 @@ Todo: 0 + 30 = 30, Missing: 131
 Most probable result:
 Packed: nothing to pack
 
-ASSOCDIMDEPENDENCYBODY: 0xC4C (209) test/test-data/2010/civil_example-imperial.dxf:
+sample 2
 01000000010100000001010000000101000010010101010100000000010001010000000001001110000000000110111100000000011100100000000001110100000000000110100000000000001111010000000000110101000000001001101000000000110000000
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[211,154,29,24,0]
@@ -52,7 +54,56 @@ Todo: 0 + 30 = 30, Missing: 179
 Most probable result:
 Packed: nothing to pack
 
-ASSOCDIMDEPENDENCYBODY: 0xBB20 (168) test/test-data/2018/Dynblocks.dxf:
+sample 3
+0100000001010000000101000000010100001011010000100000000001001111000000000100110000000000010101000000000001001000000000000100111100000000010011000000000001000101000000000011110100000000001100010000000000100010000000001011101000000000110000000
+
+[hdloff, strsize, commonsize, bitsize, hdlsize]=[243,186,29,27,0]
+streams: main=[1,57] strings=[58,243] handles=[244,241]
+H330 8.0.0: 00000000 0 positions
+BL90 1: 0100000001 3 positions
+BL90 1: 0100000001 3 positions
+BL90 1: 0100000001 3 positions
+distribute positions: BL90 BL90 BL90
+
+fixed = [[1,10],[11,20],[21,30]]
+sortd = [[1,10],[11,20],[21,30]]
+
+Definite result: 30/241	2010/mechanical_example-imperial.dxf
+----------------
+FIELD_BL ([], 90);	// 1 [1,10]
+FIELD_BL ([], 90);	// 1 [11,20]
+FIELD_BL ([], 90);	// 1 [21,30]
+HOLE([31,241],0100001011010000100000000001001111000000000100110000000000010101000000000001001000000000000100111100000000010011000000000001000101000000000011110100000000001100010000000000100010000000001011101000000000110000000) len = 211
+----------------
+Todo: 0 + 30 = 30, Missing: 211
+
+Most probable result:
+Packed: nothing to pack
+
+
+Combine all samples:
+Joint in order: solved, cost=0
+
+----------------
+// ASSOCDIMDEPENDENCYBODY 2010: 3 samples
+// sample 1: 30/161 test/test-data/2010/civil_example-imperial.dxf
+// sample 2: 30/209 test/test-data/2010/civil_example-imperial.dxf
+// sample 3: 30/241 test/test-data/2010/mechanical_example-imperial.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:? s2:? s3:?
+  if (/* ?? */)	// 2/3 samples: [1,2]
+    {
+      FIELD_BL (unknown, 90);	// #2 1 s1:[1,10] s2:[1,10]
+      FIELD_BL (unknown, 90);	// #3 1 s1:[11,20] s2:[11,20]
+      FIELD_TU (unknown, 1);	// #4 ROW=60 s1:? s2:?
+    }
+  REPEAT (/* ?? */, [BL90])	// counts [1,1,3]
+    {
+      FIELD_BL (unknown, 90);	// 1
+    }
+----------------
+ASSOCDIMDEPENDENCYBODY 2018:
+ASSOCDIMDEPENDENCYBODY 2018: 2 samples
+sample 1
 010000000101000000010100000001010000011000110100000000000010111000000000001100000000000000110000000000000011000000000000001100000000000001101010000000001100000001111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[163,106,30,19,0]
@@ -79,7 +130,7 @@ Todo: 0 + 30 = 30, Missing: 138
 Most probable result:
 Packed: nothing to pack
 
-ASSOCDIMDEPENDENCYBODY: 0xBB28 (168) test/test-data/2018/Dynblocks.dxf:
+sample 2
 010000000101000000010100000001010000011000111001000000000010111000000000001100000000000000110010000000000011001100000000001100000000000001101010000000001100000001111111
 
 [hdloff, strsize, commonsize, bitsize, hdlsize]=[163,106,30,19,0]
@@ -106,28 +157,17 @@ Todo: 0 + 30 = 30, Missing: 138
 Most probable result:
 Packed: nothing to pack
 
-ASSOCDIMDEPENDENCYBODY: 0x49B (241) test/test-data/2010/mechanical_example-imperial.dxf:
-0100000001010000000101000000010100001011010000100000000001001111000000000100110000000000010101000000000001001000000000000100111100000000010011000000000001000101000000000011110100000000001100010000000000100010000000001011101000000000110000000
 
-[hdloff, strsize, commonsize, bitsize, hdlsize]=[243,186,29,27,0]
-streams: main=[1,57] strings=[58,243] handles=[244,241]
-H330 8.0.0: 00000000 0 positions
-BL90 1: 0100000001 3 positions
-BL90 1: 0100000001 3 positions
-BL90 1: 0100000001 3 positions
-distribute positions: BL90 BL90 BL90
+Combine all samples:
+Joint in order: solved, cost=0
 
-fixed = [[1,10],[11,20],[21,30]]
-sortd = [[1,10],[11,20],[21,30]]
-
-Definite result: 30/241	2010/mechanical_example-imperial.dxf
 ----------------
-FIELD_BL ([], 90);	// 1 [1,10]
-FIELD_BL ([], 90);	// 1 [11,20]
-FIELD_BL ([], 90);	// 1 [21,30]
-HOLE([31,241],0100001011010000100000000001001111000000000100110000000000010101000000000001001000000000000100111100000000010011000000000001000101000000000011110100000000001100010000000000100010000000001011101000000000110000000) len = 211
+// ASSOCDIMDEPENDENCYBODY 2018: 2 samples
+// sample 1: 30/168 test/test-data/2018/Dynblocks.dxf
+// sample 2: 30/168 test/test-data/2018/Dynblocks.dxf
+  FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:? s2:?
+  FIELD_BL (unknown, 90);	// #2 1 s1:[1,10] s2:[1,10]
+  FIELD_BL (unknown, 90);	// #3 1 s1:[11,20] s2:[11,20]
+  FIELD_TU (unknown, 1);	// #4 4.0000 s1:? s2:?
+  FIELD_BL (unknown, 90);	// #5 1 s1:[21,30] s2:[21,30]
 ----------------
-Todo: 0 + 30 = 30, Missing: 211
-
-Most probable result:
-Packed: nothing to pack
