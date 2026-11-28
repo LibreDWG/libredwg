@@ -393,6 +393,31 @@ if test -f "./dwgplot${EXEEXT}"; then
             rm -f "$out" "dwgplot-$fmt.log"
         fi
     done
+    # 2000/LargeArcs.dxf and 2000/OcsEllipses.dxf are made with ezdxf: arcs
+    # of more than 180 degrees, also mirrored, and the ellipses of the top
+    # view of a tilted OCS.  The points are ezdxf's, as libplot writes them.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o LargeArcs.dwg \
+           "$DATADIR/2000/LargeArcs.dxf" >/dev/null 2>&1 &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o OcsEllipses.dwg \
+           "$DATADIR/2000/OcsEllipses.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg LargeArcs.dwg >LargeArcs.svg 2>/dev/null
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg OcsEllipses.dwg >OcsEllipses.svg 2>/dev/null
+        if grep -q 'L-1.4142,1.4142 ' LargeArcs.svg &&
+           grep -q 'L7.4142,1.4142 ' LargeArcs.svg &&
+           grep -q 'L2,-10 ' LargeArcs.svg &&
+           grep -q 'rx="1.5" ry="1.2122"' OcsEllipses.svg &&
+           grep -q 'L3.5538,4.0961 ' OcsEllipses.svg &&
+           grep -q 'L3.6266,-3.1288 ' OcsEllipses.svg &&
+           grep -q 'rx="2.6311" ry="0.89071"' OcsEllipses.svg
+        then
+            rm -f LargeArcs.dwg LargeArcs.svg OcsEllipses.dwg OcsEllipses.svg
+        else
+            i=$((i+1))
+            echo "dwgplot LargeArcs or OcsEllipses failure"
+        fi
+    fi
 fi
 
 #run dwgread r11/ACEL10

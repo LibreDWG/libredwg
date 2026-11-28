@@ -24,7 +24,9 @@ TESTDATA = \
     test-data/2000/Ellipse.txt \
     test-data/2000/HatchEdges.dxf \
     test-data/2000/Inserts.dxf \
+    test-data/2000/LargeArcs.dxf \
     test-data/2000/OcsElevation.dxf \
+    test-data/2000/OcsEllipses.dxf \
     test-data/2000/OcsEntities.dxf \
     test-data/2000/OcsEntities2.dxf \
     test-data/2000/Helix.dwg \

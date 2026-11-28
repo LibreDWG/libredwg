@@ -343,23 +343,13 @@ path_close (void)
     pl_closepath_r (plotter);
 }
 
-// An arc around the center from the current point to x,y. libplot arcs are
-// counterclockwise: a clockwise one is the other way around, and has to
-// start a new path.
+// A circular arc of less than 180 degrees around the center, from the
+// current point to x,y: pl_farc takes the shorter way, also clockwise.
 static void
-path_arc (const double cx, const double cy, const double x, const double y,
-          const int ccw)
+path_arc (const double cx, const double cy, const double x, const double y)
 {
-  if (measuring)
-    bbox_add (x, y); // the ends, not the bulge of the arc
-  else if (ccw)
+  if (!measuring)
     pl_farc_r (plotter, cx, cy, cur_x, cur_y, x, y);
-  else
-    {
-      path_end ();
-      pl_farc_r (plotter, cx, cy, x, y, cur_x, cur_y);
-      pl_fmove_r (plotter, x, y);
-    }
   cur_x = x;
   cur_y = y;
 }
@@ -394,6 +384,97 @@ path_bezier3 (const double x1, const double y1, const double x2,
     pl_fbezier3_r (plotter, cur_x, cur_y, x1, y1, x2, y2, x3, y3);
   cur_x = x3;
   cur_y = y3;
+}
+
+// The top view of the OCS x and y axes of length r: the conjugate
+// semi-diameters of the top view of a circle of radius r in that OCS
+static void
+ocs_axes (BITCODE_2DPOINT *p, BITCODE_2DPOINT *q, const BITCODE_BE ext,
+          const double r)
+{
+  BITCODE_2DPOINT ex, ey;
+  ex.x = r;
+  ex.y = 0.0;
+  ey.x = 0.0;
+  ey.y = r;
+  transform_OCS_2d (p, ex, ext);
+  transform_OCS_2d (q, ey, ext);
+}
+
+// The point c + cos t p + sin t q of an ellipse
+static BITCODE_2DPOINT
+ellipse_at (const BITCODE_2DPOINT c, const BITCODE_2DPOINT p,
+            const BITCODE_2DPOINT q, const double t)
+{
+  BITCODE_2DPOINT e;
+  e.x = c.x + cos (t) * p.x + sin (t) * q.x;
+  e.y = c.y + cos (t) * p.y + sin (t) * q.y;
+  return e;
+}
+
+// The full ellipse c + cos t p + sin t q, of the conjugate semi-diameters p
+// and q: a circle, an ellipse, or the major axis if seen edge-on
+static void
+draw_conjugate_ellipse (const BITCODE_2DPOINT c, const BITCODE_2DPOINT p,
+                        const BITCODE_2DPOINT q)
+{
+  double rx, ry, angle;
+  ellipse_axes (p, q, &rx, &ry, &angle);
+  if (!isfinite (rx) || !isfinite (c.x) || !isfinite (c.y))
+    return;
+  if (rx == ry)
+    draw_circle (c.x, c.y, rx);
+  else if (ry > 0.0)
+    draw_ellipse (c.x, c.y, rx, ry, angle * 180.0 / M_PI);
+  else
+    draw_line (c.x - rx * cos (angle), c.y - rx * sin (angle),
+               c.x + rx * cos (angle), c.y + rx * sin (angle));
+}
+
+// The circular arc c + cos t p + sin t q, p and q orthogonal of the same
+// length, from the current point at t0 by the signed sweep, at most a full
+// turn: libplot arcs in pieces of less than 180 degrees, as pl_farc takes
+// the shorter way.
+static void
+path_circle_arc (const BITCODE_2DPOINT c, const BITCODE_2DPOINT p,
+                 const BITCODE_2DPOINT q, const double t0, const double sweep)
+{
+  const int n = (int)floor (fabs (sweep) / M_PI) + 1;
+  int i;
+  for (i = 1; i <= n; i++)
+    {
+      const BITCODE_2DPOINT e = ellipse_at (c, p, q, t0 + sweep * i / n);
+      path_arc (c.x, c.y, e.x, e.y);
+    }
+}
+
+// The arc of the ellipse c + cos t p + sin t q, from the current point at
+// t0 by the signed sweep.  A circle in the top view keeps the circular arcs
+// of libplot.  Else, and to measure, cubic Beziers: they lie in the hull
+// of their control points.
+static void
+path_ellipse_arc (const BITCODE_2DPOINT c, const BITCODE_2DPOINT p,
+                  const BITCODE_2DPOINT q, const double t0, double sweep)
+{
+  double rx, ry, angle;
+  int i;
+  if (!isfinite (t0) || !isfinite (sweep))
+    return;
+  // at most a full turn, as ellipse_arc_to_bezier
+  sweep = copysign (fmin (fabs (sweep), 2 * M_PI), sweep);
+  ellipse_axes (p, q, &rx, &ry, &angle);
+  if (!isfinite (rx) || !isfinite (c.x) || !isfinite (c.y))
+    return;
+  if (rx == ry && !measuring)
+    path_circle_arc (c, p, q, t0, sweep);
+  else
+    {
+      BITCODE_2DPOINT b[3 * ELLIPSE_ARC_MAX_CURVES + 1];
+      const int k = ellipse_arc_to_bezier (c, p, q, t0, sweep, b);
+      for (i = 0; i < k; i++)
+        path_bezier3 (b[3 * i + 1].x, b[3 * i + 1].y, b[3 * i + 2].x,
+                      b[3 * i + 2].y, b[3 * i + 3].x, b[3 * i + 3].y);
+    }
 }
 
 // The chain of Bezier curves of degree 2 or 3 of a SPLINE: exact.
@@ -838,13 +919,18 @@ output_CIRCLE (Dwg_Object *obj)
 {
   Dwg_Entity_CIRCLE *circle = obj->tio.entity->tio.CIRCLE;
   BITCODE_3DPOINT center;
+  BITCODE_2DPOINT c, p, q;
 
   if (isnan_3BD (circle->center) || isnan_3BD (circle->extrusion)
       || isnan (circle->radius) || entity_invisible (obj))
     return;
   transform_OCS (&center, circle->center, circle->extrusion);
+  c.x = center.x;
+  c.y = center.y;
+  // the top view of a tilted circle is an ellipse
+  ocs_axes (&p, &q, circle->extrusion, circle->radius);
   set_pen (obj->tio.entity);
-  draw_circle (center.x, center.y, circle->radius);
+  draw_conjugate_ellipse (c, p, q);
 }
 
 static void
@@ -863,46 +949,32 @@ output_POINT (Dwg_Object *obj)
   draw_point (pt.x, pt.y);
 }
 
-// A point of an ARC at angle, from its OCS to WCS
-static void
-arc_point (BITCODE_3DPOINT *out, const Dwg_Entity_ARC *arc, const double angle)
-{
-  BITCODE_3DPOINT p;
-  p.x = arc->center.x + arc->radius * cos (angle);
-  p.y = arc->center.y + arc->radius * sin (angle);
-  p.z = arc->center.z;
-  transform_OCS (out, p, arc->extrusion);
-}
-
 static void
 output_ARC (Dwg_Object *obj)
 {
   Dwg_Entity_ARC *arc = obj->tio.entity->tio.ARC;
-  BITCODE_3DPOINT center, start, end;
+  BITCODE_3DPOINT center;
+  BITCODE_2DPOINT c, p, q, start;
+  double sweep;
 
   if (isnan_3BD (arc->center) || isnan_3BD (arc->extrusion)
       || isnan (arc->radius) || isnan (arc->start_angle)
       || isnan (arc->end_angle) || entity_invisible (obj))
     return;
   transform_OCS (&center, arc->center, arc->extrusion);
-  arc_point (&start, arc, arc->start_angle);
-  arc_point (&end, arc, arc->end_angle);
+  c.x = center.x;
+  c.y = center.y;
+  // counterclockwise in the OCS; the top view of its axes also mirrors it,
+  // e.g. with the extrusion (0,0,-1)
+  ocs_axes (&p, &q, arc->extrusion, arc->radius);
+  sweep = fmod (arc->end_angle - arc->start_angle, 2 * M_PI);
+  if (sweep < 0.0)
+    sweep += 2 * M_PI;
+  start = ellipse_at (c, p, q, arc->start_angle);
   set_pen (obj->tio.entity);
   path_move (start.x, start.y);
-  // counterclockwise in the OCS; a mirrored OCS, e.g. the extrusion
-  // (0,0,-1), reverses it
-  path_arc (center.x, center.y, end.x, end.y,
-            !transform_OCS_2d_is_mirrored (arc->extrusion));
+  path_ellipse_arc (c, p, q, arc->start_angle, sweep);
   path_end ();
-}
-
-// The point at parameter u of an ELLIPSE: center + major cos u + minor sin u
-static void
-ellipse_point (BITCODE_2DPOINT *p, const Dwg_Entity_ELLIPSE *ell,
-               const BITCODE_2DPOINT minor, const double u)
-{
-  p->x = ell->center.x + ell->sm_axis.x * cos (u) + minor.x * sin (u);
-  p->y = ell->center.y + ell->sm_axis.y * cos (u) + minor.y * sin (u);
 }
 
 static void
@@ -911,9 +983,8 @@ output_ELLIPSE (Dwg_Object *obj)
   Dwg_Entity_ELLIPSE *ell = obj->tio.entity->tio.ELLIPSE;
   const BITCODE_3BD a = ell->sm_axis;
   const BITCODE_3BD n = ell->extrusion;
-  BITCODE_2DPOINT minor, p;
-  double rx, span;
-  int j, steps;
+  BITCODE_2DPOINT c, major, minor, start;
+  double span;
 
   if (isnan_3BD (ell->center) || isnan_3BD (ell->extrusion)
       || isnan_3BD (ell->sm_axis) || isnan (ell->axis_ratio)
@@ -921,8 +992,14 @@ output_ELLIPSE (Dwg_Object *obj)
       || entity_invisible (obj))
     return;
   /* The center and the major axis are already WCS, the minor axis is
-     axis_ratio * (extrusion x major axis) */
-  rx = sqrt (a.x * a.x + a.y * a.y);
+     axis_ratio * (extrusion x major axis).  Their top views are conjugate
+     semi-diameters of the top view of the ELLIPSE. */
+  c.x = ell->center.x;
+  c.y = ell->center.y;
+  major.x = a.x;
+  major.y = a.y;
+  minor.x = ell->axis_ratio * (n.y * a.z - n.z * a.y);
+  minor.y = ell->axis_ratio * (n.z * a.x - n.x * a.z);
   // the span is in (0, 2 pi]: 0 to 0 and 0 to 2 pi are full ellipses
   span = fmod (ell->end_angle - ell->start_angle, 2 * M_PI);
   if (span <= 0.0)
@@ -932,23 +1009,12 @@ output_ELLIPSE (Dwg_Object *obj)
   // also full if the angles are a few ulp off a full turn
   if (span < 1e-9 || span > 2 * M_PI - 1e-9)
     {
-      draw_ellipse (ell->center.x, ell->center.y, rx, rx * ell->axis_ratio,
-                    atan2 (a.y, a.x) * 180.0 / M_PI);
+      draw_conjugate_ellipse (c, major, minor);
       return;
     }
-  minor.x = ell->axis_ratio * (n.y * a.z - n.z * a.y);
-  minor.y = ell->axis_ratio * (n.z * a.x - n.x * a.z);
-  // an elliptical arc as a polyline, libplot has only the full ellipse
-  steps = (int)ceil (ELLIPSE_STEPS * span / (2 * M_PI));
-  if (steps < 8)
-    steps = 8;
-  ellipse_point (&p, ell, minor, ell->start_angle);
-  path_move (p.x, p.y);
-  for (j = 1; j <= steps; j++)
-    {
-      ellipse_point (&p, ell, minor, ell->start_angle + span * j / steps);
-      path_line (p.x, p.y);
-    }
+  start = ellipse_at (c, major, minor, ell->start_angle);
+  path_move (start.x, start.y);
+  path_ellipse_arc (c, major, minor, ell->start_angle, span);
   path_end ();
 }
 
@@ -1031,22 +1097,29 @@ output_3DFACE (Dwg_Object *obj)
       draw_line (c[k]->x, c[k]->y, c[(k + 1) % 4]->x, c[(k + 1) % 4]->y);
 }
 
-// Append the path segment from prev to pt, both already OCS-transformed:
-// an arc for a bulged segment, else a line.
+// Append the path segment from prev to pt, OCS points at elevation: the
+// top view of the arc of a bulged segment, else a line.  The arc is the
+// one of the OCS chord, as the top view of a tilted arc is elliptic.
 static void
-path_segment (BITCODE_2DPOINT prev, BITCODE_2DPOINT pt, double bulge,
-              int mirrored)
+path_segment (const BITCODE_2DPOINT prev, const BITCODE_2DPOINT pt,
+              const double bulge, const double elevation, const BITCODE_BE ext)
 {
   BITCODE_2BD ctr;
+  BITCODE_2DPOINT w, p, q;
   double radius, start_angle, sweep;
 
-  if (mirrored)
-    bulge = -bulge;
-  // a counter-clockwise bulge is positive
+  // a counter-clockwise bulge is positive, in the OCS
   if (bulge_to_arc (prev, pt, bulge, &ctr, &radius, &start_angle, &sweep))
-    path_arc (ctr.x, ctr.y, pt.x, pt.y, bulge > 0.0);
+    {
+      transform_OCS_elevation (&w, ctr, elevation, ext);
+      ocs_axes (&p, &q, ext, radius);
+      path_ellipse_arc (w, p, q, start_angle, sweep);
+    }
   else
-    path_line (pt.x, pt.y);
+    {
+      transform_OCS_elevation (&w, pt, elevation, ext);
+      path_line (w.x, w.y);
+    }
 }
 
 // A spline-fit POLYLINE_2D, flag 4: the exact curve of its frame vertices,
@@ -1156,7 +1229,7 @@ output_POLYLINE_2D (Dwg_Object *obj)
       dwg_point_2d *pts = dwg_object_polyline_2d_get_points (obj, &error);
       double *bulges;
       BITCODE_RL j, prev_j = 0;
-      int mirrored, straight = 0;
+      int straight = 0;
 
       if (error || isnan_3BD (pline->extrusion)
           || ((pline->flag & 4) // spline-fit, drawn as a curve
@@ -1169,11 +1242,11 @@ output_POLYLINE_2D (Dwg_Object *obj)
       // without bulges, all segments are straight, also the fit vertices
       bulges
           = straight ? NULL : dwg_object_polyline_2d_get_bulges (obj, &error);
-      mirrored = transform_OCS_2d_is_mirrored (pline->extrusion);
       ptin.x = pts[0].x;
       ptin.y = pts[0].y;
       transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
-      first = prev = pt;
+      // the OCS points, for the arcs of the bulges
+      first = prev = ptin;
       set_pen (obj->tio.entity);
       path_move (pt.x, pt.y);
       for (j = 1; j < numpts; j++)
@@ -1182,18 +1255,18 @@ output_POLYLINE_2D (Dwg_Object *obj)
           ptin.y = pts[j].y;
           if (isnan_2BD (ptin))
             continue;
-          transform_OCS_elevation (&pt, ptin, pline->elevation,
-                                   pline->extrusion);
           // TODO widths
-          path_segment (prev, pt, bulges ? bulges[prev_j] : 0.0, mirrored);
-          prev = pt;
+          path_segment (prev, ptin, bulges ? bulges[prev_j] : 0.0,
+                        pline->elevation, pline->extrusion);
+          prev = ptin;
           prev_j = j;
         }
       if (pline->flag & 1) // closed
         {
           // the closing segment has the bulge of the last vertex
           if (bulges)
-            path_segment (prev, first, bulges[prev_j], mirrored);
+            path_segment (prev, first, bulges[prev_j], pline->elevation,
+                          pline->extrusion);
           path_close ();
         }
       path_end ();
@@ -1222,7 +1295,6 @@ output_LWPOLYLINE (Dwg_Object *obj)
       BITCODE_RL prev_j = 0;
       const int has_bulges
           = pline->bulges && pline->num_bulges == pline->num_points;
-      const int mirrored = transform_OCS_2d_is_mirrored (pline->extrusion);
 
       if (error || isnan_2pt (pts[0]) || isnan_3BD (pline->extrusion))
         {
@@ -1232,7 +1304,8 @@ output_LWPOLYLINE (Dwg_Object *obj)
       ptin.x = pts[0].x;
       ptin.y = pts[0].y;
       transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
-      first = prev = pt;
+      // the OCS points, for the arcs of the bulges
+      first = prev = ptin;
       set_pen (obj->tio.entity);
       path_move (pt.x, pt.y);
       for (j = 1; j < numpts; j++)
@@ -1241,19 +1314,18 @@ output_LWPOLYLINE (Dwg_Object *obj)
           ptin.y = pts[j].y;
           if (isnan_2BD (ptin))
             continue;
-          transform_OCS_elevation (&pt, ptin, pline->elevation,
-                                   pline->extrusion);
           // TODO widths
-          path_segment (prev, pt, has_bulges ? pline->bulges[prev_j] : 0.0,
-                        mirrored);
-          prev = pt;
+          path_segment (prev, ptin, has_bulges ? pline->bulges[prev_j] : 0.0,
+                        pline->elevation, pline->extrusion);
+          prev = ptin;
           prev_j = j;
         }
       if (pline->flag & 512) // closed
         {
           // the closing segment has the bulge of the last vertex
           if (has_bulges)
-            path_segment (prev, first, pline->bulges[prev_j], mirrored);
+            path_segment (prev, first, pline->bulges[prev_j], pline->elevation,
+                          pline->extrusion);
           path_close ();
         }
       path_end ();
@@ -1427,14 +1499,17 @@ output_GRAPHICS (Dwg_Object *obj)
         case DWG_PROXY_GFX_CIRCULARARC:
           {
             const double a0 = atan2 (g->direction.y, g->direction.x);
-            const double a1 = a0 + g->sweep;
+            BITCODE_2DPOINT c, p, q, start;
             if (isnan_3RD (g->pt1) || isnan (g->radius) || isnan (g->sweep)
                 || isnan (a0))
               break;
-            path_move (g->pt1.x + g->radius * cos (a0),
-                       g->pt1.y + g->radius * sin (a0));
-            path_arc (g->pt1.x, g->pt1.y, g->pt1.x + g->radius * cos (a1),
-                      g->pt1.y + g->radius * sin (a1), g->sweep >= 0.0);
+            c.x = g->pt1.x;
+            c.y = g->pt1.y;
+            p.x = q.y = g->radius;
+            p.y = q.x = 0.0;
+            start = ellipse_at (c, p, q, a0);
+            path_move (start.x, start.y);
+            path_ellipse_arc (c, p, q, a0, g->sweep);
             path_end ();
           }
           break;
@@ -2163,20 +2238,19 @@ output_HATCH (Dwg_Object *obj)
           ptin.y = path->polyline_paths[0].point.y;
           transform_OCS_elevation (&pt, ptin, hatch->elevation,
                                    hatch->extrusion);
-          start = prev = pt;
+          // the OCS points, for the arcs of the bulges
+          start = prev = ptin;
           path_move (pt.x, pt.y);
           for (j = 1; j < path->num_segs_or_paths; j++)
             {
               ptin.x = path->polyline_paths[j].point.x;
               ptin.y = path->polyline_paths[j].point.y;
-              transform_OCS_elevation (&pt, ptin, hatch->elevation,
-                                       hatch->extrusion);
-              path_segment (prev, pt,
+              path_segment (prev, ptin,
                             path->bulges_present
                                 ? path->polyline_paths[prev_j].bulge
                                 : 0.0,
-                            transform_OCS_2d_is_mirrored (hatch->extrusion));
-              prev = pt;
+                            hatch->elevation, hatch->extrusion);
+              prev = ptin;
               prev_j = j;
             }
           if (path->closed)
@@ -2184,7 +2258,7 @@ output_HATCH (Dwg_Object *obj)
                           path->bulges_present
                               ? path->polyline_paths[prev_j].bulge
                               : 0.0,
-                          transform_OCS_2d_is_mirrored (hatch->extrusion));
+                          hatch->elevation, hatch->extrusion);
         }
       else
         {
