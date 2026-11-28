@@ -1878,6 +1878,15 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                          pair->code);
               dwg_dynapi_header_set_value (dwg, &field[1], &tz, 1);
             }
+          else if (pair->type == DWG_VT_REAL && pair->code >= 50
+                   && pair->code <= 54)
+            {
+              /* DXF angles are in degrees, the DWG fields in radians. */
+              const double ang = deg2rad (pair->value.d);
+              LOG_TRACE ("HEADER.%s = %f [%s %d]\n", &field[1], ang, f->type,
+                         pair->code);
+              dwg_dynapi_header_set_value (dwg, &field[1], &ang, 0);
+            }
           else
             {
               LOG_TRACE ("HEADER.%s [%s %d]\n", &field[1], f->type,
