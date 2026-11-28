@@ -502,20 +502,79 @@ output_RAY (Dwg_Object *obj)
   common_entity (obj->tio.entity);
 }
 
+// The top view of the plane of an OCS at elevation: a circle of radius r
+// is an ellipse with the semi-axes r rx, r ry, and the SVG rotation rot in
+// degrees, 0 for a circle.  By ellipse_axes from the OCS x and y axes.
+typedef struct _ocs_view
+{
+  BITCODE_BE ext;
+  double elevation;
+  double rx, ry, rot;
+  int mirrored;
+} ocs_view;
+
+static void
+ocs_view_init (ocs_view *v, const BITCODE_BE ext, const double elevation)
+{
+  const BITCODE_2DPOINT ex = { 1.0, 0.0 }, ey = { 0.0, 1.0 };
+  BITCODE_2DPOINT p, q;
+  double angle;
+
+  transform_OCS_2d (&p, ex, ext);
+  transform_OCS_2d (&q, ey, ext);
+  ellipse_axes (p, q, &v->rx, &v->ry, &angle);
+  // y is flipped in SVG, so is the rotation
+  v->rot = v->rx == v->ry ? 0.0 : -angle * 180.0 / M_PI;
+  v->ext = ext;
+  v->elevation = elevation;
+  v->mirrored = transform_OCS_2d_is_mirrored (ext);
+}
+
+// An SVG arc of a circle of radius r of the plane v to its OCS point pt
+static void
+path_arc (const ocs_view *v, const double r, const int large_arc,
+          const int sweep, const BITCODE_2DPOINT pt)
+{
+  BITCODE_2DPOINT w;
+  transform_OCS_elevation (&w, pt, v->elevation, v->ext);
+  printf (" A %f,%f %.10g %d,%d %f,%f", r * v->rx, r * v->ry, v->rot,
+          large_arc, sweep, transform_X (w.x), transform_Y (w.y));
+}
+
+// A CIRCLE in a tilted OCS is an ellipse in the top view, a line segment
+// in a vertical plane
 static void
 output_CIRCLE (Dwg_Object *obj)
 {
   Dwg_Entity_CIRCLE *circle = obj->tio.entity->tio.CIRCLE;
   BITCODE_3DPOINT center;
+  ocs_view v;
+  double cx, cy, rx, ry;
 
   if (isnan_3BD (circle->center) || isnan_3BD (circle->extrusion)
       || isnan (circle->radius) || entity_invisible (obj))
     return;
   transform_OCS (&center, circle->center, circle->extrusion);
+  ocs_view_init (&v, circle->extrusion, circle->center.z);
+  cx = transform_X (center.x);
+  cy = transform_Y (center.y);
+  rx = circle->radius * v.rx;
+  ry = circle->radius * v.ry;
   printf ("\t<!-- circle-%d -->\n", obj->index);
-  printf ("\t<circle id=\"dwg-object-%d\" cx=\"%f\" cy=\"%f\" r=\"%f\"\n\t",
-          obj->index, transform_X (center.x), transform_Y (center.y),
-          circle->radius);
+  if (v.rx == v.ry)
+    printf ("\t<circle id=\"dwg-object-%d\" cx=\"%f\" cy=\"%f\" r=\"%f\"\n\t",
+            obj->index, cx, cy, rx);
+  else if (ry > 0.0)
+    printf ("\t<ellipse id=\"dwg-object-%d\" cx=\"%f\" cy=\"%f\" rx=\"%f\" "
+            "ry=\"%f\" transform=\"rotate(%.10g %f %f)\"\n\t",
+            obj->index, cx, cy, rx, ry, v.rot, cx, cy);
+  else // SVG draws no ellipse with ry 0
+    {
+      const double dx = rx * cos (v.rot * M_PI / 180.0);
+      const double dy = rx * sin (v.rot * M_PI / 180.0);
+      printf ("\t<path id=\"dwg-object-%d\" d=\"M %f,%f L %f,%f\"\n\t",
+              obj->index, cx - dx, cy - dy, cx + dx, cy + dy);
+    }
   common_entity (obj->tio.entity);
 }
 
@@ -553,30 +612,33 @@ static void
 output_ARC (Dwg_Object *obj)
 {
   Dwg_Entity_ARC *arc = obj->tio.entity->tio.ARC;
-  BITCODE_3DPOINT start, end;
+  BITCODE_3DPOINT start;
+  BITCODE_2DPOINT end;
+  ocs_view v;
   double span;
-  int large_arc, sweep;
+  int large_arc;
 
   if (isnan_3BD (arc->center) || isnan_3BD (arc->extrusion)
       || isnan (arc->radius) || isnan (arc->start_angle)
       || isnan (arc->end_angle) || entity_invisible (obj))
     return;
   arc_point (&start, arc, arc->start_angle);
-  arc_point (&end, arc, arc->end_angle);
+  end.x = arc->center.x + arc->radius * cos (arc->end_angle);
+  end.y = arc->center.y + arc->radius * sin (arc->end_angle);
+  ocs_view_init (&v, arc->extrusion, arc->center.z);
   // the span is in (0, 2 pi], also for an arc across angle 0
   span = fmod (arc->end_angle - arc->start_angle, 2 * M_PI);
   if (span <= 0.0)
     span += 2 * M_PI;
   large_arc = span > M_PI;
-  // counterclockwise in the OCS, so a negative sweep (0) in SVG, as y is
-  // flipped; a mirrored OCS, e.g. the extrusion (0,0,-1), reverses it
-  sweep = transform_OCS_2d_is_mirrored (arc->extrusion);
 
   printf ("\t<!-- arc-%d -->\n", obj->index);
-  printf (
-      "\t<path id=\"dwg-object-%d\" d=\"M %f,%f A %f,%f 0 %d,%d %f,%f\"\n\t",
-      obj->index, transform_X (start.x), transform_Y (start.y), arc->radius,
-      arc->radius, large_arc, sweep, transform_X (end.x), transform_Y (end.y));
+  printf ("\t<path id=\"dwg-object-%d\" d=\"M %f,%f", obj->index,
+          transform_X (start.x), transform_Y (start.y));
+  // counterclockwise in the OCS, so a negative sweep (0) in SVG, as y is
+  // flipped; a mirrored OCS, e.g. the extrusion (0,0,-1), reverses it
+  path_arc (&v, arc->radius, large_arc, v.mirrored, end);
+  printf ("\"\n\t");
   common_entity (obj->tio.entity);
 }
 
@@ -595,8 +657,8 @@ output_ELLIPSE (Dwg_Object *obj)
   Dwg_Entity_ELLIPSE *ell = obj->tio.entity->tio.ELLIPSE;
   const BITCODE_3BD a = ell->sm_axis;
   const BITCODE_3BD n = ell->extrusion;
-  BITCODE_2DPOINT radius, minor, p1, p2;
-  double angle_dec, span;
+  BITCODE_2DPOINT radius, major, minor, p1, p2;
+  double angle, angle_dec, span;
 
   if (isnan_3BD (ell->center) || isnan_3BD (ell->extrusion)
       || isnan_3BD (ell->sm_axis) || isnan (ell->axis_ratio)
@@ -604,10 +666,14 @@ output_ELLIPSE (Dwg_Object *obj)
       || entity_invisible (obj))
     return;
   /* The center and the major axis are already WCS, the minor axis is
-     axis_ratio * (extrusion x major axis) */
-  radius.x = sqrt (a.x * a.x + a.y * a.y);
-  radius.y = radius.x * ell->axis_ratio;
-  angle_dec = atan2 (a.y, a.x) * 180.0 / M_PI;
+     axis_ratio * (extrusion x major axis).  In the top view of a tilted
+     ELLIPSE they are conjugate semi-diameters, not the axes. */
+  major.x = a.x;
+  major.y = a.y;
+  minor.x = ell->axis_ratio * (n.y * a.z - n.z * a.y);
+  minor.y = ell->axis_ratio * (n.z * a.x - n.x * a.z);
+  ellipse_axes (major, minor, &radius.x, &radius.y, &angle);
+  angle_dec = angle * 180.0 / M_PI;
   // the span is in (0, 2 pi]: 0 to 0 and 0 to 2 pi are full ellipses
   span = fmod (ell->end_angle - ell->start_angle, 2 * M_PI);
   if (span <= 0.0)
@@ -630,8 +696,6 @@ output_ELLIPSE (Dwg_Object *obj)
       common_entity (obj->tio.entity);
       return;
     }
-  minor.x = ell->axis_ratio * (n.y * a.z - n.z * a.y);
-  minor.y = ell->axis_ratio * (n.z * a.x - n.x * a.z);
   ellipse_point (&p1, ell, minor, ell->start_angle);
   ellipse_point (&p2, ell, minor, ell->start_angle + span);
   // y is flipped in SVG: the rotation changes sign, and so does the sweep,
@@ -708,25 +772,28 @@ output_3DFACE (Dwg_Object *obj)
   common_entity (obj->tio.entity);
 }
 
-// Append the path segment from prev to pt, both already OCS-transformed:
-// an arc for a bulged segment, else a line.
+// Append the path segment from prev to pt, both OCS points of the plane v:
+// an arc for a bulged segment, else a line.  The radius of the arc is from
+// the OCS points, as the top view changes the length of the chord.
 static void
-path_segment (BITCODE_2DPOINT prev, BITCODE_2DPOINT pt, double bulge,
-              int mirrored)
+path_segment (const ocs_view *v, BITCODE_2DPOINT prev, BITCODE_2DPOINT pt,
+              double bulge)
 {
   BITCODE_2BD ctr;
+  BITCODE_2DPOINT w;
   double radius, start_angle, sweep;
 
-  if (mirrored)
+  if (v->mirrored)
     bulge = -bulge;
   if (bulge_to_arc (prev, pt, bulge, &ctr, &radius, &start_angle, &sweep))
     // The output flips Y, so a counter-clockwise (positive) bulge has
     // sweep-flag 0, as in output_ARC.  |bulge| > 1 is over a semicircle.
-    printf (" A %f,%f 0 %d,%d %f,%f", radius, radius,
-            fabs (bulge) > 1.0 ? 1 : 0, bulge > 0.0 ? 0 : 1,
-            transform_X (pt.x), transform_Y (pt.y));
+    path_arc (v, radius, fabs (bulge) > 1.0 ? 1 : 0, bulge > 0.0 ? 0 : 1, pt);
   else
-    printf (" L %f,%f", transform_X (pt.x), transform_Y (pt.y));
+    {
+      transform_OCS_elevation (&w, pt, v->elevation, v->ext);
+      printf (" L %f,%f", transform_X (w.x), transform_Y (w.y));
+    }
 }
 
 static void spline_path_bezier (const BITCODE_3DPOINT *pts,
@@ -841,7 +908,8 @@ output_POLYLINE_2D (Dwg_Object *obj)
       dwg_point_2d *pts = dwg_object_polyline_2d_get_points (obj, &error);
       double *bulges;
       BITCODE_RL j, prev_j = 0;
-      int mirrored, straight = 0;
+      int straight = 0;
+      ocs_view v;
 
       if (error || isnan_3BD (pline->extrusion)
           || ((pline->flag & 4) // spline-fit, drawn as a curve
@@ -854,11 +922,11 @@ output_POLYLINE_2D (Dwg_Object *obj)
       // without bulges, all segments are straight, also the fit vertices
       bulges
           = straight ? NULL : dwg_object_polyline_2d_get_bulges (obj, &error);
-      mirrored = transform_OCS_2d_is_mirrored (pline->extrusion);
+      ocs_view_init (&v, pline->extrusion, pline->elevation);
       ptin.x = pts[0].x;
       ptin.y = pts[0].y;
       transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
-      first = prev = pt;
+      first = prev = ptin;
       printf ("\t<!-- polyline_2d-%d -->\n", obj->index);
       printf ("\t<path id=\"dwg-object-%d\" d=\"M %f,%f", obj->index,
               transform_X (pt.x), transform_Y (pt.y));
@@ -868,18 +936,16 @@ output_POLYLINE_2D (Dwg_Object *obj)
           ptin.y = pts[j].y;
           if (isnan_2BD (ptin))
             continue;
-          transform_OCS_elevation (&pt, ptin, pline->elevation,
-                                   pline->extrusion);
           // TODO widths
-          path_segment (prev, pt, bulges ? bulges[prev_j] : 0.0, mirrored);
-          prev = pt;
+          path_segment (&v, prev, ptin, bulges ? bulges[prev_j] : 0.0);
+          prev = ptin;
           prev_j = j;
         }
       if (pline->flag & 1) // closed
         {
           // the closing segment has the bulge of the last vertex
           if (bulges)
-            path_segment (prev, first, bulges[prev_j], mirrored);
+            path_segment (&v, prev, first, bulges[prev_j]);
           printf (" Z");
         }
       printf ("\"\n\t");
@@ -909,14 +975,15 @@ output_LWPOLYLINE (Dwg_Object *obj)
       BITCODE_RL prev_j = 0;
       const int has_bulges
           = pline->bulges && pline->num_bulges == pline->num_points;
-      const int mirrored = transform_OCS_2d_is_mirrored (pline->extrusion);
+      ocs_view v;
 
       if (error || isnan_2pt (pts[0]) || isnan_3BD (pline->extrusion))
         return;
+      ocs_view_init (&v, pline->extrusion, pline->elevation);
       ptin.x = pts[0].x;
       ptin.y = pts[0].y;
       transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
-      first = prev = pt;
+      first = prev = ptin;
       printf ("\t<!-- lwpolyline-%d -->\n", obj->index);
       printf ("\t<path id=\"dwg-object-%d\" d=\"M %f,%f", obj->index,
               transform_X (pt.x), transform_Y (pt.y));
@@ -927,19 +994,17 @@ output_LWPOLYLINE (Dwg_Object *obj)
           ptin.y = pts[j].y;
           if (isnan_2BD (ptin))
             continue;
-          transform_OCS_elevation (&pt, ptin, pline->elevation,
-                                   pline->extrusion);
           // TODO widths
-          path_segment (prev, pt, has_bulges ? pline->bulges[prev_j] : 0.0,
-                        mirrored);
-          prev = pt;
+          path_segment (&v, prev, ptin,
+                        has_bulges ? pline->bulges[prev_j] : 0.0);
+          prev = ptin;
           prev_j = j;
         }
       if (pline->flag & 512) // closed
         {
           // the closing segment has the bulge of the last vertex
           if (has_bulges)
-            path_segment (prev, first, pline->bulges[prev_j], mirrored);
+            path_segment (&v, prev, first, pline->bulges[prev_j]);
           printf (" Z");
         }
       printf ("\"\n\t");
