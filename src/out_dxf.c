@@ -1911,8 +1911,8 @@ dxf_has_STYLE_eed (Bit_Chain *restrict dat,
 
 // An entity color by reference to a DBCOLOR object, i.e. a color book
 // entry (e.g. RAL): its 24bit RGB and its "BOOK$NAME", which AutoCAD writes
-// as 420 and 430 instead of the handle. name is empty if the entry has none.
-// Returns false if the reference is not a true color DBCOLOR.
+// as 420 and 430 instead of the handle, into name of size > 0. name is empty
+// if the entry has none. Returns false if ref is not a true color DBCOLOR.
 bool
 dxf_dbcolor (Bit_Chain *restrict dat, const Dwg_Data *restrict dwg,
              const BITCODE_H ref, BITCODE_BL *restrict rgb,
@@ -1921,9 +1921,8 @@ dxf_dbcolor (Bit_Chain *restrict dat, const Dwg_Data *restrict dwg,
   const Dwg_Object *obj = ref ? dwg_ref_object ((Dwg_Data *)dwg, ref) : NULL;
   const Dwg_Color *color;
   char *parts[2];
-  if (size)
-    *name = '\0';
-  if (!size || !obj || obj->fixedtype != DWG_TYPE_DBCOLOR || !obj->tio.object
+  *name = '\0';
+  if (!obj || obj->fixedtype != DWG_TYPE_DBCOLOR || !obj->tio.object
       || !obj->tio.object->tio.DBCOLOR)
     return false;
   color = &obj->tio.object->tio.DBCOLOR->color;
