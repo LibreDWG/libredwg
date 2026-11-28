@@ -4053,8 +4053,8 @@ bit_upconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color)
 }
 
 // The nearest ACI palette index 1-255 for a 24bit rgb
-static BITCODE_BS
-nearest_aci (const BITCODE_BL rgb)
+BITCODE_BS
+bit_nearest_aci (const BITCODE_BL rgb)
 {
   const int r = (rgb >> 16) & 0xff, g = (rgb >> 8) & 0xff, b = rgb & 0xff;
   long best = -1;
@@ -4110,7 +4110,7 @@ bit_downconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color)
             break;
           color->index = dwg_find_color_index (color->rgb);
           if (color->index == 256)
-            color->index = nearest_aci (color->rgb);
+            color->index = bit_nearest_aci (color->rgb);
           break;
         case 0xc8:
           color->index = 0;

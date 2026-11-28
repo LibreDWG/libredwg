@@ -3357,6 +3357,13 @@ DWG_TABLE (LAYER)
           && FIELD_VALUE (color.method) == 0xc3) {
         FIELD_VALUE (color.index) = FIELD_VALUE (color.rgb) & 0xFF;
       }
+      // A true color layer has no ACI: the DWG stores 256 (ByLayer), which
+      // is invalid as a layer color. AutoCAD writes the nearest ACI instead.
+      else if (FIELD_VALUE (color.method) == 0xc2
+               && (FIELD_VALUE (color.index) == 0
+                   || abs (FIELD_VALUE (color.index)) >= 256)) {
+        FIELD_VALUE (color.index) = bit_nearest_aci (FIELD_VALUE (color.rgb));
+      }
       // DXF group 62 is negative iff the layer is off. Derive the sign from
       // the decoded `off` flag, using abs() so an already-signed index cannot
       // double-negate. Previously this negated unconditionally, exporting an

@@ -341,6 +341,8 @@ int bit_read_CMC (Bit_Chain *dat, Bit_Chain *str_dat,
                   Dwg_Color *restrict color);
 void bit_write_CMC (Bit_Chain *dat, Bit_Chain *str_dat,
                     Dwg_Color *restrict color);
+// The nearest ACI palette index 1-255 for a 24bit rgb
+BITCODE_BS bit_nearest_aci (const BITCODE_BL rgb);
 // Convert from truecolor (r2004+) to palette (-r2000)
 void bit_downconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color);
 void bit_upconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color);
