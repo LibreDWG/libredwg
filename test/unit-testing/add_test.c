@@ -1335,7 +1335,40 @@ test_lwpolyline_to_preR13 (void)
 
 /* The same for the R12 DXF output: a POLYLINE with VERTEXes and SEQEND at the
    position of the LWPOLYLINE, followed by the LINE. */
-/* GH #992: public dxf_write_file(), ASCII and binary, roundtrips. */
+/* Whether the binary DXF FILE has group CODE with the value D. */
+static int
+dxfb_has_real (const char *file, const int code, const double d)
+{
+  FILE *fp = fopen (file, "rb");
+  unsigned char *buf = NULL;
+  long size = 0, i;
+  int j, found = 0;
+
+  if (fp && !fseek (fp, 0, SEEK_END) && (size = ftell (fp)) > 0)
+    buf = (unsigned char *)malloc (size);
+  if (buf && !fseek (fp, 0, SEEK_SET)
+      && fread (buf, 1, size, fp) == (size_t)size)
+    for (i = 0; !found && i + 10 <= size; i++)
+      if (buf[i] == (code & 0xff) && buf[i + 1] == (code >> 8))
+        {
+          union
+          {
+            double d;
+            BITCODE_RLL u;
+          } v;
+          v.u = 0;
+          for (j = 7; j >= 0; j--)
+            v.u = (v.u << 8) | buf[i + 2 + j];
+          found = fabs (v.d - d) < 1e-9;
+        }
+  free (buf);
+  if (fp)
+    fclose (fp);
+  return found;
+}
+
+/* GH #992: public dxf_write_file(), ASCII and binary, roundtrips.
+   The binary DXF angles are in degrees, as in ASCII DXF. */
 static int
 test_dxf_write_file (void)
 {
@@ -1349,6 +1382,7 @@ test_dxf_write_file (void)
       Dwg_Data in = { 0 };
       Dwg_Object *mspace;
       Dwg_Object *obj;
+      Dwg_Entity_TEXT *text;
       int error, lines = 0;
       unsigned i;
 
@@ -1360,10 +1394,18 @@ test_dxf_write_file (void)
         }
       mspace = dwg_model_space_object (dwg);
       dwg_add_LINE (mspace->tio.object->tio.BLOCK_HEADER, &a, &b);
+      text = dwg_add_TEXT (mspace->tio.object->tio.BLOCK_HEADER, "angle", &a,
+                           1.0);
+      text->rotation = deg2rad (37.5);
+      dwg->header_vars.ANGBASE = deg2rad (11.75);
       unlink (file);
       error = dxf_write_file (file, dwg, binary);
       if (error >= DWG_ERR_CRITICAL)
         fail ("dxf_write_file binary=%d: 0x%x", binary, error);
+      if (binary && !dxfb_has_real (file, 50, 37.5))
+        fail ("dxf_write_file binary=1: TEXT 50 is not 37.5 degrees");
+      if (binary && !dxfb_has_real (file, 50, 11.75))
+        fail ("dxf_write_file binary=1: $ANGBASE 50 is not 11.75 degrees");
       /* never overwrite */
       error = dxf_write_file (file, dwg, binary);
       if (!(error & DWG_ERR_IOERROR))
