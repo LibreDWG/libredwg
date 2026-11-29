@@ -2,6 +2,17 @@ GNU LibreDWG NEWS -- history of user-visible changes.  -*-indented-text-*-
 Copyright (C) 2026 Free Software Foundation, Inc.
 See the end for copying conditions.
 
+LibreDWG version 0.15.1 - ????-??-?? - beta:
+
+Security fixes:
+  *
+
+Major features:
+  * debugging -> unstable: LOFTEDSURFACE, ASSOCEDGEACTIONPARAM
+
+Minor bugfixes / fuzzing fixes:
+  *
+
 LibreDWG version 0.15 - 2026-11-28 - beta:
 
 Security fixes:

@@ -2736,16 +2736,18 @@ H,	DXF 350
 B
 @item acis_empty_bit
 B
-@item modeler_format_version
-BS,	DXF 70
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
 BS,	DXF 72
 @item loft_entity_transmatrix
 BD*,	DXF 40
-@item plane_normal_lofting_type
-BL,	DXF 70
+@item num_cross_sections
+BS
+@item num_guide_curves
+BS
+@item unknown_b1
+B
 @item start_draft_angle
 BD,	DXF 41
 @item end_draft_angle
@@ -2770,16 +2772,12 @@ B,	DXF 295
 B,	DXF 296
 @item virtual_guide
 B,	DXF 297
-@item num_cross_sections
-BS
-@item num_guide_curves
-BS
+@item plane_normal_lofting_type
+BL,	DXF 70
 @item cross_sections
-H*,	DXF 310
+Dwg_LOFTEDSURFACE_Profile*
 @item guide_curves
-H*,	DXF 310
-@item path_curve
-H
+Dwg_LOFTEDSURFACE_Profile*
 
 @end vtable
 @end indentedblock
@@ -6292,8 +6290,10 @@ H,	DXF 330
 B,	DXF 290
 @item action_type
 BL,	DXF 90
-@item subent
-H
+@item num_curves
+BL,	DXF 90
+@item curves
+Dwg_ASSOCEDGEACTIONPARAM_Curve*
 
 @end vtable
 @end indentedblock
@@ -13224,6 +13224,36 @@ H
 @end vtable
 @end indentedblock
 
+@strong{Dwg_ASSOCEDGEACTIONPARAM_Curve} @anchor{Dwg_ASSOCEDGEACTIONPARAM_Curve}
+@vindex Dwg_ASSOCEDGEACTIONPARAM_Curve
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ASSOCEDGEACTIONPARAM*
+@item type
+BL,	DXF 90
+@item pt
+3BD,	DXF 10
+@item vec1
+3BD,	DXF 10
+@item vec2
+3BD,	DXF 10
+@item radius
+BD,	DXF 40
+@item minor_radius
+BD,	DXF 40
+@item start_angle
+BD,	DXF 40
+@item end_angle
+BD,	DXF 40
+@item unknown_bd
+BD,	DXF 40
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_ASSOCPARAMBASEDACTIONBODY} @anchor{Dwg_ASSOCPARAMBASEDACTIONBODY}
 @vindex Dwg_ASSOCPARAMBASEDACTIONBODY
 
@@ -14944,6 +14974,24 @@ struct _dwg_object_LIGHTLIST*
 T,	DXF 1
 @item handle
 H,	DXF 5
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_LOFTEDSURFACE_Profile} @anchor{Dwg_LOFTEDSURFACE_Profile}
+@vindex Dwg_LOFTEDSURFACE_Profile
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_LOFTEDSURFACE*
+@item class_version
+BL
+@item data_size
+BL
+@item data
+TF
 
 @end vtable
 @end indentedblock

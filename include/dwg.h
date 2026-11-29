@@ -6059,18 +6059,30 @@ typedef struct _dwg_entity_SWEPTSURFACE
 } Dwg_Entity_SWEPTSURFACE;
 
 /**
+ A LOFTEDSURFACE cross section or guide curve: the class version (77),
+ the size in bits and the data. The DXF has the bytes.
+*/
+typedef struct _dwg_LOFTEDSURFACE_Profile
+{
+  struct _dwg_entity_LOFTEDSURFACE *parent;
+  BITCODE_BL class_version; /*!< DXF 90: 77 */
+  BITCODE_BL data_size;     /*!< DXF 90, in bits */
+  BITCODE_TF data;          /*!< DXF 310 */
+} Dwg_LOFTEDSURFACE_Profile;
+
+/**
  Entity LOFTEDSURFACE (varies)
 */
 typedef struct _dwg_entity_LOFTEDSURFACE
 {
   struct _dwg_object_entity *parent;
   _3DSOLID_FIELDS;
-  BITCODE_BS modeler_format_version; /*!< DXF 70 */
   BITCODE_BS u_isolines;         /*!< DXF 71 */
   BITCODE_BS v_isolines;         /*!< DXF 72 */
-  //BITCODE_BL class_version;      /*!< DXF 90 */
   BITCODE_BD* loft_entity_transmatrix; /*!< DXF 40: 16x BD */
-  BITCODE_BL plane_normal_lofting_type; /*!< DXF 70 */
+  BITCODE_BS num_cross_sections;
+  BITCODE_BS num_guide_curves;
+  BITCODE_B unknown_b1;
   BITCODE_BD start_draft_angle;     /*!< DXF 41 */
   BITCODE_BD end_draft_angle;       /*!< DXF 42 */
   BITCODE_BD start_draft_magnitude; /*!< DXF 43 */
@@ -6083,12 +6095,9 @@ typedef struct _dwg_entity_LOFTEDSURFACE
   BITCODE_B solid; // 295
   BITCODE_B ruled_surface; // 296
   BITCODE_B virtual_guide; // 297
-
-  BITCODE_BS num_cross_sections;
-  BITCODE_BS num_guide_curves;
-  BITCODE_H *cross_sections;
-  BITCODE_H *guide_curves;
-  BITCODE_H path_curve;
+  BITCODE_BL plane_normal_lofting_type; /*!< DXF 70 */
+  Dwg_LOFTEDSURFACE_Profile *cross_sections;
+  Dwg_LOFTEDSURFACE_Profile *guide_curves;
 } Dwg_Entity_LOFTEDSURFACE;
 
 /**
@@ -6824,6 +6833,30 @@ typedef struct _dwg_object_ASSOCOBJECTACTIONPARAM
   BITCODE_BS class_version; /* DXF 90: 0 */
 } Dwg_Object_ASSOCOBJECTACTIONPARAM;
 
+/* The curve of an AcDbAssocEdgeActionParam. The types are
+   11 arc, 17 ellipse, 23 3d line segment, and 47 composite of num_curves of
+   these. Not yet known: 19 line, 27 generic 3d curve, 42 3d nurbs curve.
+   The meaning of the points and values depends on the type:
+   - arc: pt center, vec1 normal, vec2 x-axis,
+     radius, start_angle, end_angle, unknown_bd
+   - ellipse: pt center, vec1 major axis, vec2 minor axis,
+     radius major, minor_radius, start_angle, end_angle, unknown_bd
+   - 3d line segment: pt start, vec1 direction
+ */
+typedef struct _dwg_ASSOCEDGEACTIONPARAM_Curve
+{
+  struct _dwg_object_ASSOCEDGEACTIONPARAM *parent;
+  BITCODE_BL type; /* DXF 90, only for composite curves */
+  BITCODE_3BD pt;
+  BITCODE_3BD vec1;
+  BITCODE_3BD vec2;
+  BITCODE_BD radius;
+  BITCODE_BD minor_radius;
+  BITCODE_BD start_angle;
+  BITCODE_BD end_angle;
+  BITCODE_BD unknown_bd;
+} Dwg_ASSOCEDGEACTIONPARAM_Curve;
+
 typedef struct _dwg_object_ASSOCEDGEACTIONPARAM
 {
   struct _dwg_object_object *parent;
@@ -6835,8 +6868,9 @@ typedef struct _dwg_object_ASSOCEDGEACTIONPARAM
   BITCODE_BL class_version;
   BITCODE_H  param;
   BITCODE_B  has_action;
-  BITCODE_BL action_type;
-  BITCODE_H subent;
+  BITCODE_BL action_type; /* 11 arc, 17 ellipse, 23 line segment, 47 composite */
+  BITCODE_BL num_curves;  /* 1, or the number of the composite */
+  Dwg_ASSOCEDGEACTIONPARAM_Curve *curves;
 } Dwg_Object_ASSOCEDGEACTIONPARAM;
 
 typedef struct _dwg_object_ASSOCFACEACTIONPARAM
@@ -9708,6 +9742,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_HELIX *HELIX;
     Dwg_Entity_LARGE_RADIAL_DIMENSION *LARGE_RADIAL_DIMENSION;
     Dwg_Entity_LAYOUTPRINTCONFIG *LAYOUTPRINTCONFIG;
+    Dwg_Entity_LOFTEDSURFACE *LOFTEDSURFACE;
     Dwg_Entity_NURBSURFACE *NURBSURFACE;
     Dwg_Entity_PLANESURFACE *PLANESURFACE;
     Dwg_Entity_POINTCLOUD *POINTCLOUD;
@@ -9722,7 +9757,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_GEOPOSITIONMARKER *GEOPOSITIONMARKER;
       Dwg_Entity_LINEARGRIPENTITY *LINEARGRIPENTITY;
       Dwg_Entity_LINEARPARAMETERENTITY *LINEARPARAMETERENTITY;
-      Dwg_Entity_LOFTEDSURFACE *LOFTEDSURFACE;
       Dwg_Entity_MPOLYGON *MPOLYGON;
       Dwg_Entity_NAVISWORKSMODEL *NAVISWORKSMODEL;
       Dwg_Entity_POINTPARAMETERENTITY *POINTPARAMETERENTITY;
@@ -9927,6 +9961,7 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCASMBODYACTIONPARAM *ASSOCASMBODYACTIONPARAM;
     Dwg_Object_ASSOCBLENDSURFACEACTIONBODY *ASSOCBLENDSURFACEACTIONBODY;
     Dwg_Object_ASSOCCOMPOUNDACTIONPARAM *ASSOCCOMPOUNDACTIONPARAM;
+    Dwg_Object_ASSOCEDGEACTIONPARAM *ASSOCEDGEACTIONPARAM;
     Dwg_Object_ASSOCEXTENDSURFACEACTIONBODY *ASSOCEXTENDSURFACEACTIONBODY;
     Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *ASSOCEXTRUDEDSURFACEACTIONBODY;
     Dwg_Object_ASSOCFACEACTIONPARAM *ASSOCFACEACTIONPARAM;
@@ -10005,7 +10040,6 @@ typedef struct _dwg_object_object
     Dwg_Object_ANNOTSCALEOBJECTCONTEXTDATA *ANNOTSCALEOBJECTCONTEXTDATA;
     Dwg_Object_ASSOC3POINTANGULARDIMACTIONBODY *ASSOC3POINTANGULARDIMACTIONBODY;
     Dwg_Object_ASSOCARRAYMODIFYACTIONBODY *ASSOCARRAYMODIFYACTIONBODY;
-    Dwg_Object_ASSOCEDGEACTIONPARAM *ASSOCEDGEACTIONPARAM;
     Dwg_Object_ASSOCEDGECHAMFERACTIONBODY *ASSOCEDGECHAMFERACTIONBODY;
     Dwg_Object_ASSOCEDGEFILLETACTIONBODY *ASSOCEDGEFILLETACTIONBODY;
     Dwg_Object_ASSOCMLEADERACTIONBODY *ASSOCMLEADERACTIONBODY;
@@ -12156,6 +12190,7 @@ EXPORT int dwg_setup_EXTRUDEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_HELIX (Dwg_Object *obj);
 EXPORT int dwg_setup_LARGE_RADIAL_DIMENSION (Dwg_Object *obj);
 EXPORT int dwg_setup_LAYOUTPRINTCONFIG (Dwg_Object *obj);
+EXPORT int dwg_setup_LOFTEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_NURBSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_PLANESURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUD (Dwg_Object *obj);
@@ -12176,6 +12211,7 @@ EXPORT int dwg_setup_ASSOCARRAYACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCASMBODYACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCBLENDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCCOMPOUNDACTIONPARAM (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCEDGEACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCEXTENDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCEXTRUDEDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCFACEACTIONPARAM (Dwg_Object *obj);
@@ -12254,7 +12290,6 @@ EXPORT int dwg_setup_ASSOCARRAYRECTANGULARPARAMETERS (Dwg_Object *obj);
   EXPORT int dwg_setup_GEOPOSITIONMARKER (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARPARAMETERENTITY (Dwg_Object *obj);
-  EXPORT int dwg_setup_LOFTEDSURFACE (Dwg_Object *obj);
   EXPORT int dwg_setup_MPOLYGON (Dwg_Object *obj);
   EXPORT int dwg_setup_NAVISWORKSMODEL (Dwg_Object *obj);
   EXPORT int dwg_setup_POINTPARAMETERENTITY (Dwg_Object *obj);
@@ -12273,7 +12308,6 @@ EXPORT int dwg_setup_ASSOCARRAYRECTANGULARPARAMETERS (Dwg_Object *obj);
   EXPORT int dwg_setup_ANNOTSCALEOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOC3POINTANGULARDIMACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCARRAYMODIFYACTIONBODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_ASSOCEDGEACTIONPARAM (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCEDGECHAMFERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCEDGEFILLETACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCMLEADERACTIONBODY (Dwg_Object *obj);

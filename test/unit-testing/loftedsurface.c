@@ -1,4 +1,3 @@
-// TODO DEBUGGING
 #define DWG_TYPE DWG_TYPE_LOFTEDSURFACE
 #include "tests_common.c"
 
@@ -8,11 +7,14 @@ api_process (dwg_object *obj)
   int error, isnew;
   _3DSOLID_FIELDS;
 
-  BITCODE_BS modeler_format_version;
+  BITCODE_BL i;
   BITCODE_BS u_isolines;
   BITCODE_BS v_isolines;
   BITCODE_BD *loft_entity_transmatrix;
-  BITCODE_BL i, plane_normal_lofting_type;
+  BITCODE_BS num_cross_sections;
+  BITCODE_BS num_guide_curves;
+  BITCODE_B unknown_b1;
+  BITCODE_BL plane_normal_lofting_type;
   BITCODE_BD start_draft_angle;
   BITCODE_BD end_draft_angle;
   BITCODE_BD start_draft_magnitude;
@@ -25,14 +27,10 @@ api_process (dwg_object *obj)
   BITCODE_B solid;
   BITCODE_B ruled_surface;
   BITCODE_B virtual_guide;
-  BITCODE_BS num_cross_sections;
-  BITCODE_BS num_guide_curves;
-  BITCODE_H *cross_sections;
-  BITCODE_H *guide_curves;
-  BITCODE_H path_curve;
+  Dwg_LOFTEDSURFACE_Profile *cross_sections;
+  Dwg_LOFTEDSURFACE_Profile *guide_curves;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_ent_loftedsurface *_obj = dwg_object_to_LOFTEDSURFACE (obj);
 
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, acis_empty, B);
@@ -67,7 +65,6 @@ api_process (dwg_object *obj)
       CHK_ENTITY_H (_obj, LOFTEDSURFACE, history_id);
     }
 
-  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, modeler_format_version, BS);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, u_isolines, BS);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, v_isolines, BS);
 
@@ -82,7 +79,9 @@ api_process (dwg_object *obj)
         ok ("LOFTEDSURFACE.loft_entity_transmatrix[%d]: %f", i,
             loft_entity_transmatrix[i]);
       }
-  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, plane_normal_lofting_type, BL);
+  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, num_cross_sections, BS);
+  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, num_guide_curves, BS);
+  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, unknown_b1, B);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, start_draft_angle, BD);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, end_draft_angle, BD);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, start_draft_magnitude, BD);
@@ -95,24 +94,29 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, solid, B);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, ruled_surface, B);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, virtual_guide, B);
-  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, num_cross_sections, BS);
-  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, num_guide_curves, BS);
-  CHK_ENTITY_H (_obj, LOFTEDSURFACE, path_curve);
+  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, plane_normal_lofting_type, BL);
+  num_cross_sections = _obj->num_cross_sections;
+  num_guide_curves = _obj->num_guide_curves;
   if (!dwg_dynapi_entity_value (_obj, "LOFTEDSURFACE", "cross_sections",
                                 &cross_sections, NULL))
     fail ("LOFTEDSURFACE.cross_sections");
-  for (i = 0; i < num_cross_sections; i++)
-    {
-      ok ("LOFTEDSURFACE.cross_sections[%d]: " FORMAT_REF, i,
-          ARGS_REF (cross_sections[i]));
-    }
+  else
+    for (i = 0; i < num_cross_sections; i++)
+      {
+        CHK_SUBCLASS_TYPE (cross_sections[i], LOFTEDSURFACE_Profile,
+                           class_version, BL);
+        CHK_SUBCLASS_TYPE (cross_sections[i], LOFTEDSURFACE_Profile, data_size,
+                           BL);
+      }
   if (!dwg_dynapi_entity_value (_obj, "LOFTEDSURFACE", "guide_curves",
                                 &guide_curves, NULL))
     fail ("LOFTEDSURFACE.guide_curves");
-  for (i = 0; i < num_guide_curves; i++)
-    {
-      ok ("LOFTEDSURFACE.guide_curves[%d]: " FORMAT_REF, i,
-          ARGS_REF (guide_curves[i]));
-    }
-#endif
+  else
+    for (i = 0; i < num_guide_curves; i++)
+      {
+        CHK_SUBCLASS_TYPE (guide_curves[i], LOFTEDSURFACE_Profile,
+                           class_version, BL);
+        CHK_SUBCLASS_TYPE (guide_curves[i], LOFTEDSURFACE_Profile, data_size,
+                           BL);
+      }
 }

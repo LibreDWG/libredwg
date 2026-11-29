@@ -15293,14 +15293,14 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
     loftedsurface->closed_surfaces--;
   }
   {
-    BITCODE_H* cross_sections;
+    Dwg_LOFTEDSURFACE_Profile* cross_sections;
     BITCODE_BS count = 0;
     if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "num_cross_sections", &count, NULL)
         && dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "cross_sections", &cross_sections, NULL)
         && cross_sections == loftedsurface->cross_sections)
       pass ();
     else
-      fail ("LOFTEDSURFACE.cross_sections [H*] * %u num_cross_sections", count);
+      fail ("LOFTEDSURFACE.cross_sections [Dwg_LOFTEDSURFACE_Profile*] * %u num_cross_sections", count);
   }
   {
     char ** encr_sat_data;
@@ -15364,14 +15364,14 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
         fail ("LOFTEDSURFACE.extra_acis_data [struct _dwg_entity_3DSOLID*]");
   }
   {
-    BITCODE_H* guide_curves;
+    Dwg_LOFTEDSURFACE_Profile* guide_curves;
     BITCODE_BS count = 0;
     if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "num_guide_curves", &count, NULL)
         && dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "guide_curves", &guide_curves, NULL)
         && guide_curves == loftedsurface->guide_curves)
       pass ();
     else
-      fail ("LOFTEDSURFACE.guide_curves [H*] * %u num_guide_curves", count);
+      fail ("LOFTEDSURFACE.guide_curves [Dwg_LOFTEDSURFACE_Profile*] * %u num_guide_curves", count);
   }
   {
     BITCODE_B has_revision_guid;
@@ -15443,21 +15443,6 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
       pass ();
     else
       fail ("LOFTEDSURFACE.materials [Dwg_3DSOLID_material*] * %u num_materials", count);
-  }
-  {
-    BITCODE_BS modeler_format_version;
-    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "modeler_format_version", &modeler_format_version, NULL)
-        && modeler_format_version == loftedsurface->modeler_format_version)
-      pass ();
-    else
-      fail ("LOFTEDSURFACE.modeler_format_version [BS] %hu != %hu", loftedsurface->modeler_format_version, modeler_format_version);
-    modeler_format_version++;
-    if (dwg_dynapi_entity_set_value (loftedsurface, "LOFTEDSURFACE", "modeler_format_version", &modeler_format_version, 0)
-        && modeler_format_version == loftedsurface->modeler_format_version)
-      pass ();
-    else
-      fail ("LOFTEDSURFACE.modeler_format_version [BS] set+1 %hu != %hu", loftedsurface->modeler_format_version, modeler_format_version);
-    loftedsurface->modeler_format_version--;
   }
   {
     BITCODE_B no_twist;
@@ -15571,14 +15556,6 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
         pass ();
     else
         fail ("LOFTEDSURFACE.parent [struct _dwg_object_entity*]");
-  }
-  {
-    BITCODE_H path_curve;
-    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "path_curve", &path_curve, NULL)
-        && !memcmp (&path_curve, &loftedsurface->path_curve, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("LOFTEDSURFACE.path_curve [H]");
   }
   {
     BITCODE_BL plane_normal_lofting_type;
@@ -15808,6 +15785,21 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
     else
       fail ("LOFTEDSURFACE.unknown [B] set+1 " FORMAT_B " != " FORMAT_B "", loftedsurface->unknown, unknown);
     loftedsurface->unknown--;
+  }
+  {
+    BITCODE_B unknown_b1;
+    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "unknown_b1", &unknown_b1, NULL)
+        && unknown_b1 == loftedsurface->unknown_b1)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.unknown_b1 [B] " FORMAT_B " != " FORMAT_B "", loftedsurface->unknown_b1, unknown_b1);
+    unknown_b1++;
+    if (dwg_dynapi_entity_set_value (loftedsurface, "LOFTEDSURFACE", "unknown_b1", &unknown_b1, 0)
+        && unknown_b1 == loftedsurface->unknown_b1)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.unknown_b1 [B] set+1 " FORMAT_B " != " FORMAT_B "", loftedsurface->unknown_b1, unknown_b1);
+    loftedsurface->unknown_b1--;
   }
   {
     BITCODE_BS v_isolines;
@@ -32927,6 +32919,16 @@ static int test_ASSOCEDGEACTIONPARAM (const Dwg_Object *obj)
     assocedgeactionparam->class_version--;
   }
   {
+    Dwg_ASSOCEDGEACTIONPARAM_Curve* curves;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "num_curves", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "curves", &curves, NULL)
+        && curves == assocedgeactionparam->curves)
+      pass ();
+    else
+      fail ("ASSOCEDGEACTIONPARAM.curves [Dwg_ASSOCEDGEACTIONPARAM_Curve*] * %u num_curves", count);
+  }
+  {
     BITCODE_H dep;
     if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "dep", &dep, NULL)
         && !memcmp (&dep, &assocedgeactionparam->dep, sizeof (BITCODE_H)))
@@ -32975,6 +32977,21 @@ static int test_ASSOCEDGEACTIONPARAM (const Dwg_Object *obj)
       fail ("ASSOCEDGEACTIONPARAM.name [T] '%s' <> '%s'", name, assocedgeactionparam->name);
   }
   {
+    BITCODE_BL num_curves;
+    if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "num_curves", &num_curves, NULL)
+        && num_curves == assocedgeactionparam->num_curves)
+      pass ();
+    else
+      fail ("ASSOCEDGEACTIONPARAM.num_curves [BL] %u != %u", assocedgeactionparam->num_curves, num_curves);
+    num_curves++;
+    if (dwg_dynapi_entity_set_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "num_curves", &num_curves, 0)
+        && num_curves == assocedgeactionparam->num_curves)
+      pass ();
+    else
+      fail ("ASSOCEDGEACTIONPARAM.num_curves [BL] set+1 %u != %u", assocedgeactionparam->num_curves, num_curves);
+    assocedgeactionparam->num_curves--;
+  }
+  {
     BITCODE_H param;
     if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "param", &param, NULL)
         && !memcmp (&param, &assocedgeactionparam->param, sizeof (BITCODE_H)))
@@ -32989,14 +33006,6 @@ static int test_ASSOCEDGEACTIONPARAM (const Dwg_Object *obj)
         pass ();
     else
         fail ("ASSOCEDGEACTIONPARAM.parent [struct _dwg_object_object*]");
-  }
-  {
-    BITCODE_H subent;
-    if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "subent", &subent, NULL)
-        && !memcmp (&subent, &assocedgeactionparam->subent, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("ASSOCEDGEACTIONPARAM.subent [H]");
   }
   if (failed && (is_class_unstable ("ASSOCEDGEACTIONPARAM") || is_class_debugging ("ASSOCEDGEACTIONPARAM")))
     {
@@ -68594,6 +68603,16 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (struct _dwg_ASSOCEDGEACTIONPARAM_Curve);
+  size2 = dwg_dynapi_fields_size ("ASSOCEDGEACTIONPARAM_Curve");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_ASSOCEDGEACTIONPARAM_Curve): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCEDGEACTIONPARAM_Curve\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (struct _dwg_ASSOCPARAMBASEDACTIONBODY);
   size2 = dwg_dynapi_fields_size ("ASSOCPARAMBASEDACTIONBODY");
   if (size1 != size2)
@@ -69331,6 +69350,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_LIGHTLIST_light): %d != "
                "dwg_dynapi_fields_size (\"LIGHTLIST_light\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_LOFTEDSURFACE_Profile);
+  size2 = dwg_dynapi_fields_size ("LOFTEDSURFACE_Profile");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_LOFTEDSURFACE_Profile): %d != "
+               "dwg_dynapi_fields_size (\"LOFTEDSURFACE_Profile\"): %d\n",
                size1, size2);
       error++;
     }

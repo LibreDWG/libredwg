@@ -617,6 +617,7 @@ extern "C"
   typedef struct _dwg_entity_HELIX		dwg_ent_helix;
   typedef struct _dwg_entity_LARGE_RADIAL_DIMENSION		dwg_ent_large_radial_dimension;
   typedef struct _dwg_entity_LAYOUTPRINTCONFIG		dwg_ent_layoutprintconfig;
+  typedef struct _dwg_entity_LOFTEDSURFACE		dwg_ent_loftedsurface;
   typedef struct _dwg_entity_NURBSURFACE		dwg_ent_nurbsurface;
   typedef struct _dwg_entity_PLANESURFACE		dwg_ent_planesurface;
   typedef struct _dwg_entity_POINTCLOUD		dwg_ent_pointcloud;
@@ -631,7 +632,6 @@ extern "C"
   typedef struct _dwg_entity_GEOPOSITIONMARKER		dwg_ent_geopositionmarker;
   typedef struct _dwg_entity_LINEARGRIPENTITY		dwg_ent_lineargripentity;
   typedef struct _dwg_entity_LINEARPARAMETERENTITY		dwg_ent_linearparameterentity;
-  typedef struct _dwg_entity_LOFTEDSURFACE		dwg_ent_loftedsurface;
   typedef struct _dwg_entity_MPOLYGON		dwg_ent_mpolygon;
   typedef struct _dwg_entity_NAVISWORKSMODEL		dwg_ent_navisworksmodel;
   typedef struct _dwg_entity_POINTPARAMETERENTITY		dwg_ent_pointparameterentity;
@@ -762,6 +762,7 @@ extern "C"
   typedef struct _dwg_object_ASSOCASMBODYACTIONPARAM		dwg_obj_assocasmbodyactionparam;
   typedef struct _dwg_object_ASSOCBLENDSURFACEACTIONBODY		dwg_obj_assocblendsurfaceactionbody;
   typedef struct _dwg_object_ASSOCCOMPOUNDACTIONPARAM		dwg_obj_assoccompoundactionparam;
+  typedef struct _dwg_object_ASSOCEDGEACTIONPARAM		dwg_obj_assocedgeactionparam;
   typedef struct _dwg_object_ASSOCEXTENDSURFACEACTIONBODY		dwg_obj_assocextendsurfaceactionbody;
   typedef struct _dwg_object_ASSOCEXTRUDEDSURFACEACTIONBODY		dwg_obj_assocextrudedsurfaceactionbody;
   typedef struct _dwg_object_ASSOCFACEACTIONPARAM		dwg_obj_assocfaceactionparam;
@@ -840,7 +841,6 @@ extern "C"
   typedef struct _dwg_object_ANNOTSCALEOBJECTCONTEXTDATA		dwg_obj_annotscaleobjectcontextdata;
   typedef struct _dwg_object_ASSOC3POINTANGULARDIMACTIONBODY		dwg_obj_assoc3pointangulardimactionbody;
   typedef struct _dwg_object_ASSOCARRAYMODIFYACTIONBODY		dwg_obj_assocarraymodifyactionbody;
-  typedef struct _dwg_object_ASSOCEDGEACTIONPARAM		dwg_obj_assocedgeactionparam;
   typedef struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY		dwg_obj_assocedgechamferactionbody;
   typedef struct _dwg_object_ASSOCEDGEFILLETACTIONBODY		dwg_obj_assocedgefilletactionbody;
   typedef struct _dwg_object_ASSOCMLEADERACTIONBODY		dwg_obj_assocmleaderactionbody;
@@ -1741,6 +1741,7 @@ extern "C"
   dwg_get_OBJECT_DECL (ent_helix, HELIX);
   dwg_get_OBJECT_DECL (ent_large_radial_dimension, LARGE_RADIAL_DIMENSION);
   dwg_get_OBJECT_DECL (ent_layoutprintconfig, LAYOUTPRINTCONFIG);
+  dwg_get_OBJECT_DECL (ent_loftedsurface, LOFTEDSURFACE);
   dwg_get_OBJECT_DECL (ent_nurbsurface, NURBSURFACE);
   dwg_get_OBJECT_DECL (ent_planesurface, PLANESURFACE);
   dwg_get_OBJECT_DECL (ent_pointcloud, POINTCLOUD);
@@ -1755,7 +1756,6 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_geopositionmarker, GEOPOSITIONMARKER);
     dwg_get_OBJECT_DECL (ent_lineargripentity, LINEARGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_linearparameterentity, LINEARPARAMETERENTITY);
-    dwg_get_OBJECT_DECL (ent_loftedsurface, LOFTEDSURFACE);
     dwg_get_OBJECT_DECL (ent_mpolygon, MPOLYGON);
     dwg_get_OBJECT_DECL (ent_navisworksmodel, NAVISWORKSMODEL);
     dwg_get_OBJECT_DECL (ent_pointparameterentity, POINTPARAMETERENTITY);
@@ -1888,6 +1888,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_assocasmbodyactionparam, ASSOCASMBODYACTIONPARAM);
   dwg_get_OBJECT_DECL (obj_assocblendsurfaceactionbody, ASSOCBLENDSURFACEACTIONBODY);
   dwg_get_OBJECT_DECL (obj_assoccompoundactionparam, ASSOCCOMPOUNDACTIONPARAM);
+  dwg_get_OBJECT_DECL (obj_assocedgeactionparam, ASSOCEDGEACTIONPARAM);
   dwg_get_OBJECT_DECL (obj_assocextendsurfaceactionbody, ASSOCEXTENDSURFACEACTIONBODY);
   dwg_get_OBJECT_DECL (obj_assocextrudedsurfaceactionbody, ASSOCEXTRUDEDSURFACEACTIONBODY);
   dwg_get_OBJECT_DECL (obj_assocfaceactionparam, ASSOCFACEACTIONPARAM);
@@ -1966,7 +1967,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_annotscaleobjectcontextdata, ANNOTSCALEOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_assoc3pointangulardimactionbody, ASSOC3POINTANGULARDIMACTIONBODY);
     dwg_get_OBJECT_DECL (obj_assocarraymodifyactionbody, ASSOCARRAYMODIFYACTIONBODY);
-    dwg_get_OBJECT_DECL (obj_assocedgeactionparam, ASSOCEDGEACTIONPARAM);
     dwg_get_OBJECT_DECL (obj_assocedgechamferactionbody, ASSOCEDGECHAMFERACTIONBODY);
     dwg_get_OBJECT_DECL (obj_assocedgefilletactionbody, ASSOCEDGEFILLETACTIONBODY);
     dwg_get_OBJECT_DECL (obj_assocmleaderactionbody, ASSOCMLEADERACTIONBODY);
@@ -2877,6 +2877,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (HELIX);
   DWG_GETALL_ENTITY_DECL (LARGE_RADIAL_DIMENSION);
   DWG_GETALL_ENTITY_DECL (LAYOUTPRINTCONFIG);
+  DWG_GETALL_ENTITY_DECL (LOFTEDSURFACE);
   DWG_GETALL_ENTITY_DECL (NURBSURFACE);
   DWG_GETALL_ENTITY_DECL (PLANESURFACE);
   DWG_GETALL_ENTITY_DECL (POINTCLOUD);
@@ -2891,7 +2892,6 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (GEOPOSITIONMARKER);
   DWG_GETALL_ENTITY_DECL (LINEARGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (LINEARPARAMETERENTITY);
-  DWG_GETALL_ENTITY_DECL (LOFTEDSURFACE);
   DWG_GETALL_ENTITY_DECL (MPOLYGON);
   DWG_GETALL_ENTITY_DECL (NAVISWORKSMODEL);
   DWG_GETALL_ENTITY_DECL (POINTPARAMETERENTITY);
@@ -3033,6 +3033,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ASSOCASMBODYACTIONPARAM);
   DWG_GETALL_OBJECT_DECL (ASSOCBLENDSURFACEACTIONBODY);
   DWG_GETALL_OBJECT_DECL (ASSOCCOMPOUNDACTIONPARAM);
+  DWG_GETALL_OBJECT_DECL (ASSOCEDGEACTIONPARAM);
   DWG_GETALL_OBJECT_DECL (ASSOCEXTENDSURFACEACTIONBODY);
   DWG_GETALL_OBJECT_DECL (ASSOCEXTRUDEDSURFACEACTIONBODY);
   DWG_GETALL_OBJECT_DECL (ASSOCFACEACTIONPARAM);
@@ -3111,7 +3112,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ANNOTSCALEOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (ASSOC3POINTANGULARDIMACTIONBODY);
     DWG_GETALL_OBJECT_DECL (ASSOCARRAYMODIFYACTIONBODY);
-    DWG_GETALL_OBJECT_DECL (ASSOCEDGEACTIONPARAM);
     DWG_GETALL_OBJECT_DECL (ASSOCEDGECHAMFERACTIONBODY);
     DWG_GETALL_OBJECT_DECL (ASSOCEDGEFILLETACTIONBODY);
     DWG_GETALL_OBJECT_DECL (ASSOCMLEADERACTIONBODY);
@@ -4028,6 +4028,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (HELIX);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LARGE_RADIAL_DIMENSION);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LAYOUTPRINTCONFIG);
+  CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LOFTEDSURFACE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (NURBSURFACE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (PLANESURFACE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (POINTCLOUD);
@@ -4042,7 +4043,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOPOSITIONMARKER);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARPARAMETERENTITY);
-    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LOFTEDSURFACE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (MPOLYGON);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (NAVISWORKSMODEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (POINTPARAMETERENTITY);
@@ -4184,6 +4184,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCASMBODYACTIONPARAM);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCBLENDSURFACEACTIONBODY);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCCOMPOUNDACTIONPARAM);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCEDGEACTIONPARAM);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCEXTENDSURFACEACTIONBODY);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCEXTRUDEDSURFACEACTIONBODY);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCFACEACTIONPARAM);
@@ -4262,7 +4263,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ANNOTSCALEOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOC3POINTANGULARDIMACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCARRAYMODIFYACTIONBODY);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCEDGEACTIONPARAM);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCEDGECHAMFERACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCEDGEFILLETACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCMLEADERACTIONBODY);

@@ -8010,6 +8010,155 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* read the next pair, expect the DXF code, and set the BD. Returns 1 for a
+   failure, with the pair (or NULL at EOF) in failpair. */
+static int
+dxf_expect_BD (Bit_Chain *restrict dat, const char *restrict name,
+               const char *restrict field, const int code,
+               BITCODE_BD *restrict value, Dxf_Pair **failpair)
+{
+  Dxf_Pair *pair = dxf_read_pair (dat);
+  if (!pair || pair->code != code)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected %d for %s", name,
+                 pair ? pair->code : -1, code, field);
+      *failpair = pair;
+      return 1;
+    }
+  *value = pair->value.d;
+  LOG_TRACE ("%s.%s = %f [BD %d]\n", name, field, pair->value.d, code);
+  dxf_free_pair (pair);
+  return 0;
+}
+
+/* the same for a 3BD with the DXF codes dxf, dxf + 10, dxf + 20 */
+static int
+dxf_expect_3BD (Bit_Chain *restrict dat, const char *restrict name,
+                const char *restrict field, const int code,
+                BITCODE_3BD *restrict pt, Dxf_Pair **failpair)
+{
+  return dxf_expect_BD (dat, name, field, code, &pt->x, failpair)
+         || dxf_expect_BD (dat, name, field, code + 10, &pt->y, failpair)
+         || dxf_expect_BD (dat, name, field, code + 20, &pt->z, failpair);
+}
+
+/* ACDBASSOCEDGEACTIONPARAM. The AcDbAssocActionParam subclass was just read.
+   Then the AcDbAssocSingleDependencyActionParam and AcDbAssocEdgeActionParam
+   subclasses and the curve, with a composite as num_curves curves each with a
+   type. NULL for success. */
+static Dxf_Pair *
+add_ASSOCEDGEACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCEDGEACTIONPARAM *o
+      = obj->tio.object->tio.ASSOCEDGEACTIONPARAM;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+  BITCODE_BL i;
+
+  FIELD_BS (is_r2013, 90);
+  pair = dxf_read_pair (dat);
+  if (pair && pair->code == 90) // since r2013
+    {
+      o->aap_version = pair->value.u;
+      LOG_TRACE ("%s.aap_version = %u [BL 90]\n", obj->name, o->aap_version);
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+    }
+  EXPECT_T_DXF ("name", 1);
+  for (i = 0; i < 2; i++)
+    {
+      pair = dxf_read_pair (dat);
+      if (!pair || pair->code != 100)
+        {
+          LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                     obj->name, pair ? pair->code : -1);
+          return pair;
+        }
+      dxf_free_pair (pair);
+      if (i == 0)
+        {
+          FIELD_BL (asdap_class_version, 90);
+          if (dxf_expect_H (dat, dwg, obj->name, "dep", 330, 4, &o->dep,
+                            &pair))
+            return pair;
+        }
+    }
+  FIELD_BL (class_version, 90);
+  if (dxf_expect_H (dat, dwg, obj->name, "param", 330, 3, &o->param, &pair))
+    return pair;
+  FIELD_B (has_action, 290);
+  FIELD_BL (action_type, 90);
+  if (o->action_type == 47)
+    {
+      FIELD_BL (num_curves, 90);
+      if (o->num_curves > 5000)
+        {
+          LOG_ERROR ("Invalid %s.num_curves %u", obj->name, o->num_curves);
+          o->num_curves = 0;
+          return NULL;
+        }
+    }
+  else
+    o->num_curves = 1;
+  free (o->curves);
+  o->curves = NULL;
+  if (!o->num_curves)
+    return NULL;
+  o->curves = (Dwg_ASSOCEDGEACTIONPARAM_Curve *)xcalloc (
+      o->num_curves, sizeof (Dwg_ASSOCEDGEACTIONPARAM_Curve));
+  if (!o->curves)
+    {
+      o->num_curves = 0;
+      return NULL;
+    }
+  for (i = 0; i < o->num_curves; i++)
+    {
+      Dwg_ASSOCEDGEACTIONPARAM_Curve *c = &o->curves[i];
+      c->parent = o;
+      if (o->action_type == 47)
+        {
+          if (dxf_expect_BL (dat, obj->name, "curves.type", 90, &c->type,
+                             &pair))
+            return pair;
+        }
+      else
+        c->type = o->action_type;
+      switch (c->type)
+        {
+        case 11: // arc
+        case 17: // ellipse
+        case 23: // 3d line segment
+          if (dxf_expect_3BD (dat, obj->name, "curves.pt", 10, &c->pt, &pair)
+              || dxf_expect_3BD (dat, obj->name, "curves.vec1", 10, &c->vec1,
+                                 &pair))
+            return pair;
+          if (c->type == 23)
+            break;
+          if (dxf_expect_3BD (dat, obj->name, "curves.vec2", 10, &c->vec2,
+                              &pair)
+              || dxf_expect_BD (dat, obj->name, "curves.radius", 40,
+                                &c->radius, &pair))
+            return pair;
+          if (c->type == 17
+              && dxf_expect_BD (dat, obj->name, "curves.minor_radius", 40,
+                                &c->minor_radius, &pair))
+            return pair;
+          if (dxf_expect_BD (dat, obj->name, "curves.start_angle", 40,
+                             &c->start_angle, &pair)
+              || dxf_expect_BD (dat, obj->name, "curves.end_angle", 40,
+                                &c->end_angle, &pair)
+              || dxf_expect_BD (dat, obj->name, "curves.unknown_bd", 40,
+                                &c->unknown_bd, &pair))
+            return pair;
+          break;
+        default:
+          LOG_ERROR ("Unknown %s curve type %u", obj->name, c->type);
+          return NULL;
+        }
+    }
+  return NULL;
+}
+
 static Dxf_Pair *
 add_ASSOCDEPENDENCY (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
 {
@@ -12388,6 +12537,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   int acsh_n90 = 0;             // the 90 of an ACSH sweep or revolve
   int loft_idx = -1;            // the current ACSH_LOFT_CLASS crosssect
   int loft_gidx = -1;           // the current ACSH_LOFT_CLASS guide
+  int loft_srf = 0;             // the LOFTEDSURFACE profile 90s: even, odd
   BITCODE_BL column_idx = 0;    // MTEXTOBJECTCONTEXTDATA.column_heights[46]
   BITCODE_BL leader_pt_idx = 0; // LEADEROBJECTCONTEXTDATA.points[10,20,30]
   BITCODE_BL sf_idx = 0;        // SPATIAL_FILTER matrix values (40)
@@ -13277,6 +13427,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_ASSOCVARIABLE (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCEDGEACTIONPARAM
+                       && strEQc (subclass, "AcDbAssocActionParam"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCEDGEACTIONPARAM (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
@@ -15422,6 +15582,123 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 goto search_field;
               else
                 return pair;
+            }
+          else if (obj->fixedtype == DWG_TYPE_LOFTEDSURFACE
+                   && strEQc (subclass, "AcDbLoftedSurface")
+                   && (pair->code == 90 || pair->code == 310
+                       || pair->code == 70 || pair->code == 40
+                       || (pair->code >= 290 && pair->code <= 297)))
+            {
+              // The profiles: the class version, the size in bits and the
+              // data. The DXF does not tell the cross sections from the
+              // guide curves: all are cross sections.
+              // The dynapi cannot tell the 70, 290-297 and the matrix 40
+              // from the ones of the 3DSOLID.
+              Dwg_Entity_LOFTEDSURFACE *_o
+                  = obj->tio.entity->tio.LOFTEDSURFACE;
+              Dwg_LOFTEDSURFACE_Profile *prof
+                  = _o->num_cross_sections
+                        ? &_o->cross_sections[_o->num_cross_sections - 1]
+                        : NULL;
+              if (pair->code == 70)
+                {
+                  _o->plane_normal_lofting_type = pair->value.u;
+                  LOG_TRACE ("%s.plane_normal_lofting_type = %u [BL 70]\n",
+                             name, _o->plane_normal_lofting_type);
+                  goto next_pair;
+                }
+              else if (pair->code >= 290 && pair->code <= 297)
+                {
+                  BITCODE_B *flags[8] = { &_o->arc_length_parameterization,
+                                          &_o->no_twist,
+                                          &_o->align_direction,
+                                          &_o->simple_surfaces,
+                                          &_o->closed_surfaces,
+                                          &_o->solid,
+                                          &_o->ruled_surface,
+                                          &_o->virtual_guide };
+                  *flags[pair->code - 290] = pair->value.i ? 1 : 0;
+                  LOG_TRACE ("%s.flag%d = %d [B %d]\n", name, pair->code,
+                             pair->value.i, pair->code);
+                  goto next_pair;
+                }
+              else if (pair->code == 40)
+                {
+                  if (!_o->loft_entity_transmatrix)
+                    {
+                      _o->loft_entity_transmatrix
+                          = (BITCODE_BD *)xcalloc (16, sizeof (BITCODE_BD));
+                      if (!_o->loft_entity_transmatrix)
+                        goto invalid_dxf;
+                    }
+                  if (es_idx[0] < 16)
+                    {
+                      _o->loft_entity_transmatrix[es_idx[0]] = pair->value.d;
+                      LOG_TRACE ("%s.loft_entity_transmatrix[%d] = %f [BD "
+                                 "40]\n",
+                                 name, es_idx[0], pair->value.d);
+                      es_idx[0]++;
+                    }
+                  goto next_pair;
+                }
+              if (pair->code == 90 && (loft_srf & 1) == 0)
+                {
+                  Dwg_LOFTEDSURFACE_Profile *p;
+                  if (_o->num_cross_sections >= 5000)
+                    goto next_pair;
+                  p = (Dwg_LOFTEDSURFACE_Profile *)realloc (
+                      _o->cross_sections,
+                      (_o->num_cross_sections + 1)
+                          * sizeof (Dwg_LOFTEDSURFACE_Profile));
+                  if (!p)
+                    goto fail;
+                  _o->cross_sections = p;
+                  prof = &p[_o->num_cross_sections++];
+                  memset (prof, 0, sizeof (Dwg_LOFTEDSURFACE_Profile));
+                  prof->parent = _o;
+                  prof->class_version = pair->value.u;
+                  LOG_TRACE ("%s.cross_sections[%u].class_version = %u [BL "
+                             "90]\n",
+                             name, _o->num_cross_sections - 1,
+                             prof->class_version);
+                  loft_srf++;
+                  goto next_pair;
+                }
+              else if (pair->code == 90 && prof)
+                {
+                  prof->data_size = pair->value.u;
+                  LOG_TRACE ("%s.cross_sections[%u].data_size = %u [BL 90]\n",
+                             name, _o->num_cross_sections - 1,
+                             prof->data_size);
+                  loft_srf++;
+                  goto next_pair;
+                }
+              else if (pair->code == 310)
+                {
+                  size_t len = 0;
+                  BITCODE_TF data
+                      = dxf_read_binary_chunks (dat, &pair, 310, &len);
+                  if (!data)
+                    goto fail;
+                  if (prof)
+                    {
+                      free (prof->data);
+                      prof->data = data;
+                      // never claim more bits than the data holds
+                      if (prof->data_size > len * 8)
+                        prof->data_size = (BITCODE_BL)(len * 8);
+                      LOG_TRACE ("%s.cross_sections[%u].data = TF %u bytes "
+                                 "[310]\n",
+                                 name, _o->num_cross_sections - 1,
+                                 (unsigned)len);
+                    }
+                  else
+                    free (data);
+                  if (!pair || pair->code == 0)
+                    goto end_object_loop;
+                  goto start_loop;
+                }
+              goto next_pair;
             }
           else if (is_sweep_surface_subclass (obj, subclass)
                    && (pair->code == 90 || pair->code == 310

@@ -4487,32 +4487,50 @@ DWG_OBJECT_END
 
 /*=============================================================================*/
 
-/* In work area:
-   The following entities/objects are only stored as raw UNKNOWN_ENT/OBJ,
-   unless enabled via --enable-debug/-DDEBUG_CLASSES */
-
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+// The LOFTEDSURFACE cross sections and guide curves have the class version
+// 77, the size in bits and the data. The DXF has the bytes.
+#ifdef IS_JSON
+#  define LoftProfileData(name)
+#else
+#  define LoftProfileData(name)                                               \
+    {                                                                         \
+      BITCODE_BL _loft_bytes = (FIELD_VALUE (name.data_size) + 7) / 8;        \
+      FIELD_BINARY (name.data, _loft_bytes, 310);                             \
+    }
+#endif
+#define LoftProfiles                                                          \
+  REPEAT (num_cross_sections, cross_sections, Dwg_LOFTEDSURFACE_Profile)      \
+  REPEAT_BLOCK                                                                \
+      SUB_FIELD_BL (cross_sections[rcount1], class_version, 90);              \
+      SUB_FIELD_BL (cross_sections[rcount1], data_size, 90);                  \
+      VALUEOUTOFBOUNDS (cross_sections[rcount1].data_size, 8 * 65536);        \
+      LoftProfileData (cross_sections[rcount1]);                              \
+      SET_PARENT (cross_sections[rcount1], (Dwg_Entity_LOFTEDSURFACE *)_obj); \
+  END_REPEAT_BLOCK                                                            \
+  END_REPEAT (cross_sections);                                                \
+  REPEAT (num_guide_curves, guide_curves, Dwg_LOFTEDSURFACE_Profile)          \
+  REPEAT_BLOCK                                                                \
+      SUB_FIELD_BL (guide_curves[rcount1], class_version, 90);                \
+      SUB_FIELD_BL (guide_curves[rcount1], data_size, 90);                    \
+      VALUEOUTOFBOUNDS (guide_curves[rcount1].data_size, 8 * 65536);          \
+      LoftProfileData (guide_curves[rcount1]);                                \
+      SET_PARENT (guide_curves[rcount1], (Dwg_Entity_LOFTEDSURFACE *)_obj);   \
+  END_REPEAT_BLOCK                                                            \
+  END_REPEAT (guide_curves)
 
 // r2007+
 DWG_ENTITY (LOFTEDSURFACE)
 
-  HANDLE_UNKNOWN_BITS;
   ACTION_3DSOLID;
-  FIELD_BS (modeler_format_version, 70); //def 1
-  VALUEOUTOFBOUNDS (modeler_format_version, 3);
 
   SUBCLASS (AcDbSurface);
   FIELD_BS (u_isolines, 71);
   FIELD_BS (v_isolines, 72);
   SUBCLASS (AcDbLoftedSurface);
   FIELD_VECTOR_N (loft_entity_transmatrix, BD, 16, 40);
-  //90 77
-  //90 544
-  //310
-  //90 77
-  //90 608
-  //310
-  //FIELD_BL (class_version, 90);
+
+#ifdef IS_DXF
+  LoftProfiles;
   FIELD_BL (plane_normal_lofting_type, 70);
   FIELD_BD (start_draft_angle, 41);
   FIELD_BD (end_draft_angle, 42);
@@ -4526,17 +4544,110 @@ DWG_ENTITY (LOFTEDSURFACE)
   FIELD_B (solid, 295);
   FIELD_B (ruled_surface, 296);
   FIELD_B (virtual_guide, 297);
+#else
+  // The DWG order, verified with an r2018 file: the number of the cross
+  // sections and guide curves, the options, then the profiles
   FIELD_BS (num_cross_sections, 0);
   FIELD_BS (num_guide_curves, 0);
   VALUEOUTOFBOUNDS (num_cross_sections, 5000);
   VALUEOUTOFBOUNDS (num_guide_curves, 5000);
+  FIELD_B (unknown_b1, 0);
+  FIELD_BD (start_draft_angle, 41);
+  FIELD_BD (end_draft_angle, 42);
+  FIELD_BD (start_draft_magnitude, 43);
+  FIELD_BD (end_draft_magnitude, 44);
+  FIELD_B (arc_length_parameterization, 290);
+  FIELD_B (no_twist, 291);
+  FIELD_B (align_direction, 292);
+  FIELD_B (simple_surfaces, 293);
+  FIELD_B (closed_surfaces, 294);
+  FIELD_B (solid, 295);
+  FIELD_B (ruled_surface, 296);
+  FIELD_B (virtual_guide, 297);
+  FIELD_BL (plane_normal_lofting_type, 70);
+  LoftProfiles;
+#endif
 
   COMMON_ENTITY_HANDLE_DATA;
-  HANDLE_VECTOR (cross_sections, num_cross_sections, 5, 310);
-  HANDLE_VECTOR (guide_curves, num_guide_curves, 5, 310);
-  FIELD_HANDLE (path_curve, 5, 0);
 
 DWG_ENTITY_END
+#undef LoftProfiles
+#undef LoftProfileData
+
+DWG_OBJECT (ASSOCEDGEACTIONPARAM)
+  AcDbAssocActionParam_fields;
+  SUBCLASS (AcDbAssocSingleDependencyActionParam);
+  FIELD_BL (asdap_class_version, 90);
+  FIELD_HANDLE (dep, 4, 330);
+  SUBCLASS (AcDbAssocEdgeActionParam);
+  FIELD_BL (class_version, 90);
+  FIELD_HANDLE (param, 3, 330);
+  FIELD_B (has_action, 290);
+  /* action_type: 11 arc, 17 ellipse, 23 3d line segment, 47 composite.
+     Not yet known: 19 line, 27 generic 3d curve, 42 3d nurbs curve */
+  FIELD_BL (action_type, 90);
+  if (_obj->action_type == 47) // composite of num_curves curves
+    {
+      FIELD_BL (num_curves, 90);
+      VALUEOUTOFBOUNDS (num_curves, 5000)
+    }
+  else
+    {
+      DECODER { FIELD_VALUE (num_curves) = 1; }
+    }
+  REPEAT (num_curves, curves, Dwg_ASSOCEDGEACTIONPARAM_Curve)
+  REPEAT_BLOCK
+      if (_obj->action_type == 47)
+        {
+          SUB_FIELD_BL (curves[rcount1], type, 90);
+        }
+      else
+        {
+          DECODER { FIELD_VALUE (curves[rcount1].type) = _obj->action_type; }
+        }
+      switch (_obj->curves[rcount1].type)
+        {
+        case 11: // arc
+          SUB_FIELD_3BD (curves[rcount1], pt, 10);
+          SUB_FIELD_3BD (curves[rcount1], vec1, 10);
+          SUB_FIELD_3BD (curves[rcount1], vec2, 10);
+          SUB_FIELD_BD (curves[rcount1], radius, 40);
+          SUB_FIELD_BD (curves[rcount1], start_angle, 40);
+          SUB_FIELD_BD (curves[rcount1], end_angle, 40);
+          SUB_FIELD_BD (curves[rcount1], unknown_bd, 40);
+          break;
+        case 17: // ellipse
+          SUB_FIELD_3BD (curves[rcount1], pt, 10);
+          SUB_FIELD_3BD (curves[rcount1], vec1, 10);
+          SUB_FIELD_3BD (curves[rcount1], vec2, 10);
+          SUB_FIELD_BD (curves[rcount1], radius, 40);
+          SUB_FIELD_BD (curves[rcount1], minor_radius, 40);
+          SUB_FIELD_BD (curves[rcount1], start_angle, 40);
+          SUB_FIELD_BD (curves[rcount1], end_angle, 40);
+          SUB_FIELD_BD (curves[rcount1], unknown_bd, 40);
+          break;
+        case 23: // 3d line segment
+          SUB_FIELD_3BD (curves[rcount1], pt, 10);
+          SUB_FIELD_3BD (curves[rcount1], vec1, 10);
+          break;
+        default:
+          LOG_ERROR ("Unknown ASSOCEDGEACTIONPARAM curve type %u",
+                     _obj->curves[rcount1].type);
+          error |= DWG_ERR_INVALIDTYPE;
+          JSON_END_REPEAT (curves);
+          return error;
+        }
+      SET_PARENT (curves[rcount1], (Dwg_Object_ASSOCEDGEACTIONPARAM *)_obj);
+  END_REPEAT_BLOCK
+  END_REPEAT (curves);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+/* In work area:
+   The following entities/objects are only stored as raw UNKNOWN_ENT/OBJ,
+   unless enabled via --enable-debug/-DDEBUG_CLASSES */
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 DWG_OBJECT (ASSOCEDGECHAMFERACTIONBODY)
   HANDLE_UNKNOWN_BITS;
@@ -5477,44 +5588,6 @@ DWG_ENTITY (RTEXT)
   FIELD_HANDLE (style, 5, 0);
 DWG_ENTITY_END
 
-DWG_OBJECT (ASSOCEDGEACTIONPARAM)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocActionParam_fields;
-  SUBCLASS (AcDbAssocSingleDependencyActionParam);
-  FIELD_BL (asdap_class_version, 90);
-  FIELD_HANDLE (dep, 4, 330);
-  SUBCLASS (AcDbAssocEdgeActionParam);
-  FIELD_BL (class_version, 90);
-  FIELD_HANDLE (param, 3, 330);
-  FIELD_B (has_action, 290);
-  /* action_type: 11 arc, 17 ellipse, 19 line, 23 3d line segment,
-     27 generic 3d curve, 42 3d nurbs curve */
-  FIELD_BL (action_type, 90);
-  switch (_obj->action_type)
-    {
-    case 11:
-      CALL_SUBCURVE (subent, ARC);
-      break;
-    case 17:
-      CALL_SUBCURVE (subent, ELLIPSE);
-      break;
-    case 19:
-      CALL_SUBCURVE (subent, LINE);
-      break;
-    case 23:
-      CALL_SUBCURVE (subent, LINESEG3D);
-      break;
-    case 42:
-      CALL_SUBCURVE (subent, NURB3D);
-      break;
-    case 27:
-      CALL_SUBCURVE (subent, CURVE3D);
-      break;
-    default:
-      LOG_ERROR ("Unknown ASSOCEDGEACTIONPARAM.action_type %d", _obj->action_type);
-    }
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
 
 
 DWG_ENTITY (ALIGNMENTPARAMETERENTITY)
