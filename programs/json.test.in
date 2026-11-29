@@ -21,7 +21,7 @@ TESTS_ENVIRONMENT="@AM_TESTS_ENVIRONMENT@"
 i=0
 DATA="sample_2000 example_2000 example_2004 example_2007 example_2010"
 DATA="$DATA example_2013 example_2018 example_r14 example_r13"
-DATA="$DATA r11/entities-3d r2.10/entities r2.6/entities r10/entities"
+DATA="$DATA r11/entities-3d r11/gh1481 r2.10/entities r2.6/entities r10/entities"
 ALLDATA="2000/Arc 2000/circle 2000/Multiline 2000/PolyLine2D \
          2000/PolyLine3D 2000/Polygon 2000/RAY 2000/Spline 2000/Text 2000/TS1 \
          2004/Arc 2004/Constraints 2004/ConstructionLine 2004/Donut 2004/Ellipse \

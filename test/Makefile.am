@@ -409,6 +409,7 @@ TESTDATA = \
     test-data/r11/entities-3d.dwg \
     test-data/r11/entities-3d.dxf \
     test-data/r11/entities-3d.scr \
+    test-data/r11/gh1481.dwg \
     test-data/r12/Constraints.dxf \
     test-data/r12/Leader.dxf \
     test-data/r13/v.dxf \
