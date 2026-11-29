@@ -117,10 +117,10 @@ static struct _unknown_field unknown_dxf_ACDBPERSSUBENTMANAGER_596[] = {
     { 90, "0", NULL, 0, BITS_UNKNOWN, "unknown_bl4", 2, {-1,-1,-1,-1,-1} },
     { 90, "6", NULL, 0, BITS_UNKNOWN, "unknown_bl5", 3, {-1,-1,-1,-1,-1} },
     { 90, "1", NULL, 0, BITS_UNKNOWN, "unknown_bl6", 1, {-1,-1,-1,-1,-1} },
-    { 90, "2", NULL, 0, BITS_UNKNOWN, "class_version", 3, {-1,-1,-1,-1,-1} },
-    { 90, "3", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
-    { 90, "4", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
-    { 90, "5", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
-    { 90, "6", NULL, 0, BITS_UNKNOWN, "class_version", 3, {-1,-1,-1,-1,-1} },
+    { 90, "2", NULL, 0, BITS_UNKNOWN, "~class_version", 3, {-1,-1,-1,-1,-1} },
+    { 90, "3", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
+    { 90, "4", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
+    { 90, "5", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
+    { 90, "6", NULL, 0, BITS_UNKNOWN, "~class_version", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

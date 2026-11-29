@@ -924,8 +924,8 @@ HOLE([463,474],100100000011) len = 12
 FIELD_BL (unknown_bl34, 90);	// 1 [475,484]
 FIELD_BL (unknown_bl35, 90);	// 2 [485,494]
 HOLE([495,504],0100000011) len = 10
-FIELD_BL (class_version, 90);	// 1 [505,514]
-FIELD_BL (class_version, 90);	// 1 [515,524]
+FIELD_BL (~class_version, 90);	// 1 [505,514]
+FIELD_BL (~class_version, 90);	// 1 [515,524]
 HOLE([525,544],10000100000100001100) len = 20
 FIELD_H (reactors[0], 330);	// 4.1.C [545,560]
 FIELD_H (ownerhandle, 330);	// 4.1.C [545,560]
@@ -949,7 +949,7 @@ FIELD_BL (unknown_bl30, 90);	// 0 10 [[12,13],[21,22],[34,35],[42,43],[63,64],[6
 FIELD_BL (unknown_bl32, 90);	// 0 10 [[12,13],[21,22],[34,35],[42,43],[63,64],[66,67],[72,73],[76,77],[84,85],[125,126]]...)
 FIELD_BL (unknown_bl33, 90);	// 3 0100000011 [[11,20],[33,42],[75,84],[143,152],[465,474],[495,504]]
 FIELD_BL (unknown_bl36, 90);	// 3 0100000011 [[11,20],[33,42],[75,84],[143,152],[465,474],[495,504]]
-FIELD_BL (class_version, 90);	// 0 10 [[12,13],[21,22],[34,35],[42,43],[63,64],[66,67],[72,73],[76,77],[84,85],[125,126]]...)
+FIELD_BL (~class_version, 90);	// 0 10 [[12,13],[21,22],[34,35],[42,43],[63,64],[66,67],[72,73],[76,77],[84,85],[125,126]]...)
 FIELD_B (unknown_b37, 290);	// 0 0 [[11,11],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[22,22],[33,33],[35,35]]...)
 
 Most probable result:
@@ -972,7 +972,7 @@ FIELD_BL (unknown_bl30, 90);	// 0 [427,428]
 FIELD_BL (unknown_bl32, 90);	// 0 [463,464]
 FIELD_BL (unknown_bl33, 90);	// 3 [465,474]
 FIELD_BL (unknown_bl36, 90);	// 3 [495,504]
-FIELD_BL (class_version, 90);	// 0 [525,526]
+FIELD_BL (~class_version, 90);	// 0 [525,526]
 FIELD_B (unknown_b37, 290);	// 0 [527,527]
 
 
@@ -1024,9 +1024,9 @@ Joint not in order: solved, cost=16
   FIELD_BL (unknown_bl34, 90);	// #40 1 s1:[475,484]
   FIELD_BL (unknown_bl35, 90);	// #41 2 s1:[485,494]
   FIELD_BL (unknown_bl36, 90);	// #42 3 s1:[495,504]
-  FIELD_BL (class_version, 90);	// #43 1 s1:[505,514]
-  FIELD_BL (class_version, 90);	// #44 1 s1:[515,524]
-  FIELD_BL (class_version, 90);	// #45 0 s1:[525,526]
+  FIELD_BL (~class_version, 90);	// #43 1 s1:[505,514]
+  FIELD_BL (~class_version, 90);	// #44 1 s1:[515,524]
+  FIELD_BL (~class_version, 90);	// #45 0 s1:[525,526]
   FIELD_B (unknown_b37, 290);	// #46 0 s1:[527,527]
 ----------------
 ACDBASSOCPERSSUBENTMANAGER 2018:

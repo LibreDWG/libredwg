@@ -290,7 +290,7 @@ Definite result: 52/97	2010/sun_and_sky_demo.dxf
 HOLE([1,44],01000000101001000000100100000010100100000010) len = 44
 FIELD_BL (unknown_bl6, 90);	// 1 [45,54]
 HOLE([55,65],01000000100) len = 11
-FIELD_BL (class_version, 90);	// 4 [66,75]
+FIELD_BL (~class_version, 90);	// 4 [66,75]
 HOLE([76,81],001100) len = 6
 FIELD_H (reactors[0], 330);	// 4.1.C [82,97]
 FIELD_H (ownerhandle, 330);	// 4.1.C [82,97]
@@ -300,7 +300,7 @@ FIELD_BL (class_version, 90);	// 2 0100000010 [[1,10],[13,22],[23,32],[35,44],[5
 FIELD_BL (unknown_bl1, 90);	// 0 10 [[2,3],[9,10],[11,12],[14,15],[21,22],[24,25],[31,32],[33,34],[36,37],[43,44]]...)
 FIELD_BL (unknown_bl2, 90);	// 2 0100000010 [[1,10],[13,22],[23,32],[35,44],[55,64]]
 FIELD_BL (unknown_bl4, 90);	// 0 10 [[2,3],[9,10],[11,12],[14,15],[21,22],[24,25],[31,32],[33,34],[36,37],[43,44]]...)
-FIELD_BL (class_version, 90);	// 2 0100000010 [[1,10],[13,22],[23,32],[35,44],[55,64]]
+FIELD_BL (~class_version, 90);	// 2 0100000010 [[1,10],[13,22],[23,32],[35,44],[55,64]]
 
 Most probable result:
 Packed: in order, cost=10
@@ -308,7 +308,7 @@ FIELD_BL (class_version, 90);	// 2 [1,10]
 FIELD_BL (unknown_bl1, 90);	// 0 [11,12]
 FIELD_BL (unknown_bl2, 90);	// 2 [13,22]
 FIELD_BL (unknown_bl4, 90);	// 0 [24,25]
-FIELD_BL (class_version, 90);	// 2 [35,44]
+FIELD_BL (~class_version, 90);	// 2 [35,44]
 
 
 Combine all samples:
@@ -326,9 +326,9 @@ Joint not in order: solved, cost=37
   FIELD_BL (unknown_bl4, 90);	// #6 0 s1:[24,25]
   // ?? 19 unknown bits
   FIELD_BL (unknown_bl6, 90);	// #7 1 s1:[45,54]
-  FIELD_BL (class_version, 90);	// #8 2 s1:[55,64]
+  FIELD_BL (~class_version, 90);	// #8 2 s1:[55,64]
   // ?? 1 unknown bits
-  FIELD_BL (class_version, 90);	// #9 4 s1:[66,75]
+  FIELD_BL (~class_version, 90);	// #9 4 s1:[66,75]
 ----------------
 ACDBPERSSUBENTMANAGER 2018:
 ACDBPERSSUBENTMANAGER 2018: 1 samples

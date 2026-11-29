@@ -137,11 +137,11 @@ def(3, Data) =>
     ,new_struct('BL90', ["10", '0', [], "unknown_bl4", 90])
     %new_struct('_RL90', ["00000110000000000000000000000000", '6', [], "unknown_bl5", 90])
     ,new_struct('BL90', ["0100000001", '1', [], "unknown_bl6", 90])
-    ,new_struct('BL90', ["0100000010", '2', [], "class_version", 90])
-    %new_struct('_RL90', ["00000011000000000000000000000000", '3', [], "class_version", 90])
-    ,new_struct('BL90', ["0100000100", '4', [], "class_version", 90])
-    %new_struct('_RL90', ["00000101000000000000000000000000", '5', [], "class_version", 90])
-    %new_struct('_RL90', ["00000110000000000000000000000000", '6', [], "class_version", 90])
+    ,new_struct('BL90', ["0100000010", '2', [], "~class_version", 90])
+    %new_struct('_RL90', ["00000011000000000000000000000000", '3', [], "~class_version", 90])
+    ,new_struct('BL90', ["0100000100", '4', [], "~class_version", 90])
+    %new_struct('_RL90', ["00000101000000000000000000000000", '5', [], "~class_version", 90])
+    %new_struct('_RL90', ["00000110000000000000000000000000", '6', [], "~class_version", 90])
       ]
     ]
   ],

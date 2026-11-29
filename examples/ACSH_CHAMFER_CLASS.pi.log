@@ -47,8 +47,8 @@ HOLE([59,134],110001110110000100000010010001101101001101000110101010011010101001
 FIELD_ENC (history_node.color, 62);	// 5 [135,178]
 FIELD_BL (history_node.step_id, 92);	// 153 [179,188]
 HOLE([189,218],010001101101001101000100000001) len = 30
-FIELD_BD (base_dist, 41);	// 10.0 [219,284]
-FIELD_BD (other_dist, 42);	// 10.0 [285,350]
+FIELD_BD (~base_dist, 41);	// 10.0 [219,284]
+FIELD_BD (~other_dist, 42);	// 10.0 [285,350]
 HOLE([351,360],0100000001) len = 10
 FIELD_BL (edges, 94);	// 151 [361,370]
 FIELD_BL (bl95, 95);	// 152 [371,380]
@@ -363,8 +363,8 @@ Joint not in order: solved, cost=3780
     }
   if (/* ?? */)	// 1/5 samples: [1]
     {
-      FIELD_BD (base_dist, 41);	// #23 10.0 s1:[219,284]
-      FIELD_BD (other_dist, 42);	// #24 10.0 s1:[285,350]
+      FIELD_BD (~base_dist, 41);	// #23 10.0 s1:[219,284]
+      FIELD_BD (~other_dist, 42);	// #24 10.0 s1:[285,350]
     }
   // ?? 0..4 unknown bits
   FIELD_BL (num_edges, 93);	// #25 1 s1:[351,360] s2:[223,232] s3:[223,232]

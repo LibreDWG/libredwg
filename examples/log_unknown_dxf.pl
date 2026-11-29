@@ -2554,11 +2554,22 @@ while (<>) {
                 && $code < 1000 )
             {
                 # name of the first occurrence, with a new index. Else
-                # the name of the field with this code in the dwg.spec
+                # the name of the field with this code in the dwg.spec.
+                # These are guesses, marked with a leading ~, so that
+                # dxf_test does not look them up and compare the value.
                 $name
                     = reuse_name( $code, $k, \@availcopy )
                     || spec_name( $obj, $code, $k )
                     || point_name( $obj, $code, $k, \@availcopy );
+                $name = "~$name" if $name ne "";
+
+                # structure markers in the dxf, such as CELL_VALUE or
+                # ACVALUE_END, are no fields
+                $name = "dxf_marker"
+                    if $name eq ""
+                    && $code >= 300
+                    && $code <= 309
+                    && $v =~ /^[A-Z][A-Z_0-9]*$/;
             }
             if ( $in_entity && is_common_entity( $code, $v, $name ) ) {
                 push @FIELD, [ $code, $v, $name, 1 ];
@@ -2725,10 +2736,25 @@ sub point_name {
     return reuse_name( $base, $k, $known ) || spec_name( $obj, $base, $k );
 }
 
+# The spec object of the dxf class name, e.g. ACDBASSOCVARIABLE is ASSOCVARIABLE
+# and ACDB_TEXTOBJECTCONTEXTDATA_CLASS is TEXTOBJECTCONTEXTDATA
+sub spec_obj {
+    my $obj = shift;
+    return $obj if exists $SPEC{$obj};
+    my $x = $obj;
+    $x =~ s/^(?:ACDB_?|ACAD_)//;
+    $x =~ s/_CLASS$//;
+    for my $n ( $x, "ASSOC$x", $x =~ s/^BLK/BLOCK/r ) {
+        return $n if exists $SPEC{$n};
+    }
+    return "";
+}
+
 # The name of the k-th occurrence of this dxf code in the dwg.spec of the object
 sub spec_name {
     my ( $obj, $code, $k ) = @_;
-    return "" unless exists $SPEC{$obj};
+    $obj = spec_obj($obj);
+    return "" unless $obj;
     my @n = grep { $_->[0] == $code } @{ $SPEC{$obj} };
     return "" unless @n;
     return $n[ $k % scalar @n ]->[1];

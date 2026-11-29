@@ -18,7 +18,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_140[]
     { 2, "*D94", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3349.664598917061", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14656.47437810268", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14656.47437810268", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -32,8 +32,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_140[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3393.227098917058", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC893 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -52,7 +52,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_141[]
     { 2, "*D95", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "3270.102098917065", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
+    { 20, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~def_pt", 2, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -66,8 +66,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_141[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3306.102098917065", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC8AB in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -86,7 +86,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_142[]
     { 2, "*D96", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3364.567230247621", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14466.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14466.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -100,8 +100,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_142[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3382.214106100284", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14415.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14415.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC8C6 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -120,7 +120,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_143[]
     { 2, "*D97", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "3904.161338818624", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
+    { 20, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~def_pt", 2, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -134,8 +134,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_143[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3938.102098917072", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC8DE in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -154,7 +154,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_144[]
     { 2, "*D98", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4227.092145213863", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -168,8 +168,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_144[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC8F6 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -188,7 +188,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_145[]
     { 2, "*D99", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4227.088052444423", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -202,8 +202,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_145[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC90E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -222,7 +222,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_146[]
     { 2, "*D100", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4219.063495827779", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -236,8 +236,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_146[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC926 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -256,7 +256,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_147[]
     { 2, "*D101", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4219.063495827779", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12606.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12606.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -270,8 +270,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_147[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC93E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -290,7 +290,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_148[]
     { 2, "*D102", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "2288.914598917058", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13026.93880845439", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13026.93880845439", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -304,8 +304,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_148[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "2400.977098917058", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC956 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -324,7 +324,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_149[]
     { 2, "*D103", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "2511.602098917057", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13026.81193260173", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13026.81193260173", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -338,8 +338,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_149[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "2622.227098917058", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC96E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -358,7 +358,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_150[]
     { 2, "*D104", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "2732.83548431678", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13026.81193260173", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13026.81193260173", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -372,8 +372,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_150[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "2843.443869716502", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC986 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -392,7 +392,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_151[]
     { 2, "*D105", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "2957.89798431678", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13026.83648921837", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13026.83648921837", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -406,8 +406,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_151[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3072.352098917058", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.16505674907", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC99C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -426,7 +426,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_152[]
     { 2, "*D106", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "2099.108491003892", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12860.18993603428", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12860.18993603428", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -440,8 +440,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_152[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "2088.005263913634", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12838.95135392063", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12838.95135392063", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC9BA in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -460,7 +460,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_153[]
     { 2, "*D107", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "2088.005263913634", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
-    { 20, "12366.09249246468", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12366.09249246468", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -474,8 +474,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_153[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "2088.005263913634", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "12337.09249246465", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12337.09249246465", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC9D8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -494,7 +494,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_154[]
     { 2, "*D108", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "4104.883433226627", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
+    { 20, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "~def_pt", 2, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -508,8 +508,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_154[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4127.102098917057", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FC9F0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -528,7 +528,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_155[]
     { 2, "*D109", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4218.965269361202", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -542,8 +542,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_155[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA08 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -562,7 +562,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_156[]
     { 2, "*D110", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4218.961176591762", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -576,8 +576,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_156[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA20 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -596,7 +596,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_157[]
     { 2, "*D111", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4227.092145213863", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -610,8 +610,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_157[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA38 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -630,7 +630,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_158[]
     { 2, "*D112", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4219.067588597219", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -644,8 +644,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_158[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA50 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -664,7 +664,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_159[]
     { 2, "*D113", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4227.092145213863", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -678,8 +678,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_159[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA68 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -698,7 +698,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_160[]
     { 2, "*D114", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4219.067588597219", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -712,8 +712,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_160[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA80 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -732,7 +732,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_161[]
     { 2, "*D115", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4227.092145213863", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14163.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14163.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -746,8 +746,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_161[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCA98 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -766,7 +766,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_162[]
     { 2, "*D116", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4219.067588597218", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14315.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14315.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -780,8 +780,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_162[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCAB0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -800,7 +800,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_163[]
     { 2, "*D117", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4219.092145213862", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -814,8 +814,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_163[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCACE in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -834,7 +834,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_164[]
     { 2, "*D118", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "4175.627970589032", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -848,8 +848,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_164[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4244.739021066525", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCAE6 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -868,7 +868,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_165[]
     { 2, "*D119", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3468.789598917061", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14656.36796609723", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14656.36796609723", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -882,8 +882,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_165[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3544.352098917065", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCAFD in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -902,7 +902,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_166[]
     { 2, "*D120", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "3570.533854050009", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14638.61201364895", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14638.61201364895", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -916,8 +916,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_166[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3594.102098917065", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCB15 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -936,7 +936,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_167[]
     { 2, "*D121", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3730.102098917065", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14648.34340948058", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14648.34340948058", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -950,8 +950,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_167[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3866.102098917064", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14630.69653362792", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCB2D in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -970,7 +970,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_168[]
     { 2, "*D122", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3150.526535439734", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14086.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14086.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -984,8 +984,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_168[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3168.177504061838", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13765.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13765.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCB45 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1004,7 +1004,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_169[]
     { 2, "*D123", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3150.518065379118", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13546.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13546.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1018,8 +1018,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_169[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3168.169034001221", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13333.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13333.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCB5D in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1038,7 +1038,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_170[]
     { 2, "*D124", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "2062.329738674888", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12617.02192319267", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12617.02192319267", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1052,8 +1052,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_170[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "2088.005263913634", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12395.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12395.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCB75 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1072,7 +1072,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_171[]
     { 2, "*D125", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30115.84591313027", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7650.398752795286", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7650.398752795286", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1086,8 +1086,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_171[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30133.39046974691", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7576.398752795282", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7576.398752795282", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCB8D in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1106,7 +1106,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_172[]
     { 2, "*D126", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30223.32326796096", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7756.447802225602", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7756.447802225602", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1120,8 +1120,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_172[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30297.32326796096", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7738.903245608959", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7738.903245608959", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCBA5 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1140,7 +1140,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_173[]
     { 2, "*D127", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30297.08232978519", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7650.398752795286", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7650.398752795286", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1154,8 +1154,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_173[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30314.72920563785", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7573.898752795281", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7573.898752795281", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCBBD in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1174,7 +1174,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_174[]
     { 2, "*D128", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30223.32326796097", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7577.28645108637", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7577.28645108637", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1188,8 +1188,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_174[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30299.82326796097", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7559.639575233709", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7559.639575233709", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCBDB in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1208,7 +1208,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_175[]
     { 2, "*D129", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30320.64145622836", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7584.865317286217", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7584.865317286217", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1222,8 +1222,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_175[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30289.82326796097", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7614.879068991537", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7614.879068991537", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCBF3 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1242,7 +1242,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_176[]
     { 2, "*D130", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7677.65266764821", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14654.99201876987", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14654.99201876987", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1256,8 +1256,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_176[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7753.21516764821", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCC0E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1276,7 +1276,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_177[]
     { 2, "*D131", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7478.965167648209", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1290,8 +1290,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_177[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7514.96516764821", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCC26 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1310,7 +1310,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_178[]
     { 2, "*D132", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8435.955213945012", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1324,8 +1324,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_178[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCC3E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1344,7 +1344,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_179[]
     { 2, "*D133", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8435.951121175573", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1358,8 +1358,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_179[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCC56 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1378,7 +1378,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_180[]
     { 2, "*D134", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.926564558928", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1392,8 +1392,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_180[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCC6E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1412,7 +1412,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_181[]
     { 2, "*D135", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.926564558928", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12606.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12606.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1426,8 +1426,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_181[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCD38 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1446,7 +1446,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_182[]
     { 2, "*D136", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "8314.347993362531", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12916.65617677725", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12916.65617677725", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -1460,8 +1460,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_182[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8335.965167648209", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12924.5989291583", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12924.5989291583", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCD50 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1480,7 +1480,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_183[]
     { 2, "*D137", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.828338092352", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1494,8 +1494,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_183[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCD68 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1514,7 +1514,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_184[]
     { 2, "*D138", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.824245322913", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1528,8 +1528,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_184[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCD80 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1548,7 +1548,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_185[]
     { 2, "*D139", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8435.955213945012", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1562,8 +1562,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_185[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCD98 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1582,7 +1582,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_186[]
     { 2, "*D140", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.930657328371", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1596,8 +1596,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_186[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCDB0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1616,7 +1616,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_187[]
     { 2, "*D141", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8435.955213945012", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1630,8 +1630,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_187[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCDC8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1650,7 +1650,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_188[]
     { 2, "*D142", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.930657328371", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1664,8 +1664,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_188[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCDE0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1684,7 +1684,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_189[]
     { 2, "*D143", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8435.955213945012", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14163.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14163.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1698,8 +1698,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_189[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCDF8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1718,7 +1718,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_190[]
     { 2, "*D144", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.930657328371", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14315.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14315.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1732,8 +1732,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_190[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCE10 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1752,7 +1752,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_191[]
     { 2, "*D145", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8427.955213945013", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1766,8 +1766,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_191[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCE2E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1786,7 +1786,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_192[]
     { 2, "*D146", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8384.491039320185", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1800,8 +1800,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_192[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8453.602089797678", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCE46 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1820,7 +1820,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_193[]
     { 2, "*D147", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7938.96516764821", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1834,8 +1834,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_193[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7802.96516764821", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCE61 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1854,7 +1854,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_194[]
     { 2, "*D148", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "8110.96516764821", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1868,8 +1868,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_194[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "8146.965167648209", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCE79 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1888,7 +1888,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_195[]
     { 2, "*D149", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7558.52766764821", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14655.09843077532", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14655.09843077532", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1902,8 +1902,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_195[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7602.09016764821", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCEF0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1922,7 +1922,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_196[]
     { 2, "*D150", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "7780.849812490298", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14625.53705208105", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14625.53705208105", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -1936,8 +1936,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_196[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7802.96516764821", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF08 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1956,7 +1956,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_197[]
     { 2, "*D151", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11886.51573637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14654.99201876987", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14654.99201876987", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -1970,8 +1970,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_197[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11962.07823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF23 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -1990,7 +1990,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_198[]
     { 2, "*D152", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11687.82823637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2004,8 +2004,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_198[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11723.82823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF3B in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2024,7 +2024,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_199[]
     { 2, "*D153", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11782.2933677099", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14466.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14466.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2038,8 +2038,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_199[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11799.94024356256", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14415.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14415.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF56 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2058,7 +2058,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_200[]
     { 2, "*D154", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12319.82823637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2072,8 +2072,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_200[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12355.82823637935", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF6E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2092,7 +2092,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_201[]
     { 2, "*D155", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12644.81828267614", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2106,8 +2106,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_201[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF86 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2126,7 +2126,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_202[]
     { 2, "*D156", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12644.8141899067", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2140,8 +2140,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_202[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCF9E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2160,7 +2160,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_203[]
     { 2, "*D157", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.78963329006", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2174,8 +2174,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_203[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCFB6 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2194,7 +2194,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_204[]
     { 2, "*D158", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.78963329006", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12606.84249246472", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12606.84249246472", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2208,8 +2208,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_204[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCFCE in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2228,7 +2228,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_205[]
     { 2, "*D159", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "10706.64073637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13000.86452910236", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13000.86452910236", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2242,8 +2242,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_205[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "10818.70323637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCFE6 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2262,7 +2262,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_206[]
     { 2, "*D160", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "10929.32823637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13000.7376532497", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13000.7376532497", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2276,8 +2276,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_206[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11039.95323637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FCFFE in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2296,7 +2296,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_207[]
     { 2, "*D161", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11150.56162177906", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13000.7376532497", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13000.7376532497", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2310,8 +2310,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_207[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11261.17000717878", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD016 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2330,7 +2330,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_208[]
     { 2, "*D162", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11375.62412177906", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13000.76220986634", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13000.76220986634", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2344,8 +2344,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_208[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11490.07823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12975.09077739704", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD02C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2364,7 +2364,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_209[]
     { 2, "*D163", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "10517.18882399113", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12859.03311977454", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12859.03311977454", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -2378,8 +2378,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_209[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "10505.73140137591", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12838.95135392063", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12838.95135392063", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD044 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2398,7 +2398,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_210[]
     { 2, "*D164", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "10480.05587613717", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12636.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12636.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2412,8 +2412,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_210[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "10505.73140137591", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12395.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12395.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD062 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2432,7 +2432,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_211[]
     { 2, "*D165", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "10505.73140137591", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
-    { 20, "12366.09249246468", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12366.09249246468", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -2446,8 +2446,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_211[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "10505.73140137591", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "12337.09249246465", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12337.09249246465", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD173 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2466,7 +2466,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_212[]
     { 2, "*D166", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "12520.82823637935", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
+    { 20, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "~def_pt", 2, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -2480,8 +2480,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_212[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12544.82823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12924.59892915831", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD18B in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2500,7 +2500,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_213[]
     { 2, "*D167", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.69140682348", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2514,8 +2514,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_213[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD1A3 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2534,7 +2534,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_214[]
     { 2, "*D168", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.68731405404", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2548,8 +2548,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_214[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD1BB in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2568,7 +2568,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_215[]
     { 2, "*D169", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12644.81828267614", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2582,8 +2582,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_215[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD1D3 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2602,7 +2602,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_216[]
     { 2, "*D170", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.7937260595", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2616,8 +2616,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_216[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD1EB in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2636,7 +2636,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_217[]
     { 2, "*D171", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12644.81828267614", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2650,8 +2650,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_217[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD203 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2670,7 +2670,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_218[]
     { 2, "*D172", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.7937260595", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2684,8 +2684,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_218[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD21B in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2704,7 +2704,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_219[]
     { 2, "*D173", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12644.81828267614", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14163.59249246472", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14163.59249246472", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2718,8 +2718,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_219[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD233 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2738,7 +2738,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_220[]
     { 2, "*D174", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.7937260595", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14315.84249246472", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14315.84249246472", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2752,8 +2752,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_220[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD24B in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2772,7 +2772,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_221[]
     { 2, "*D175", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12636.81828267614", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2786,8 +2786,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_221[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD269 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2806,7 +2806,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_222[]
     { 2, "*D176", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12593.35410805131", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2820,8 +2820,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_222[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12662.46515852881", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD281 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2840,7 +2840,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_223[]
     { 2, "*D177", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11767.39073637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14655.09843077532", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14655.09843077532", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2854,8 +2854,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_223[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11810.95323637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD299 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2874,7 +2874,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_224[]
     { 2, "*D178", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12147.82823637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2888,8 +2888,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_224[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12283.82823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD2B0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2908,7 +2908,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_225[]
     { 2, "*D179", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "11986.95323637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
+    { 20, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~def_pt", 2, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -2922,8 +2922,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_225[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12011.82823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD2C8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2942,7 +2942,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_226[]
     { 2, "*D180", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30223.07326796097", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7484.117165319261", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7484.117165319261", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2956,8 +2956,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_226[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30299.57326796097", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7466.470289466601", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7466.470289466601", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD2E6 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -2976,7 +2976,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_227[]
     { 2, "*D181", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30336.86965518142", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7506.29824176182", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7506.29824176182", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -2990,8 +2990,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_227[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30306.8559034761", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7485.480053494423", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7485.480053494423", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD304 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3010,7 +3010,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_228[]
     { 2, "*D182", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30357.90315860256", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7526.206154449403", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7526.206154449403", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3024,8 +3024,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_228[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30328.09404536928", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7475.480053494419", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7475.480053494419", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD322 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3044,7 +3044,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_229[]
     { 2, "*D183", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "30336.8778407203", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "7531.301925254314", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "7531.301925254314", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3058,8 +3058,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_229[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30306.8559034761", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "7525.480053494419", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "7525.480053494419", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD352 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3078,7 +3078,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_230[]
     { 2, "*D184", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "15624.77203770264", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12601.71749246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12601.71749246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3092,8 +3092,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_230[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "15650.52532556076", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12312.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12312.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD51C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3112,7 +3112,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_231[]
     { 2, "*D185", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16095.37880511048", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14654.99201876986", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14654.99201876986", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3126,8 +3126,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_231[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16170.94130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD522 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3146,7 +3146,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_232[]
     { 2, "*D186", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "15898.59555475897", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14637.36387167679", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14637.36387167679", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -3160,8 +3160,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_232[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "15932.69130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD528 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3180,7 +3180,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_233[]
     { 2, "*D187", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16528.69130511048", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3194,8 +3194,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_233[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16564.69130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD52E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3214,7 +3214,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_234[]
     { 2, "*D188", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16853.68135140728", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13054.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3228,8 +3228,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_234[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13001.0924924647", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13001.0924924647", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD534 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3248,7 +3248,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_235[]
     { 2, "*D189", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16853.67725863784", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12922.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3262,8 +3262,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_235[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12843.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD53A in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3282,7 +3282,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_236[]
     { 2, "*D190", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.6527020212", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12764.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3296,8 +3296,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_236[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12685.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD540 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3316,7 +3316,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_237[]
     { 2, "*D191", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.6527020212", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12606.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12606.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3330,8 +3330,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_237[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12528.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD546 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3350,7 +3350,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_238[]
     { 2, "*D192", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "16729.69130511049", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12924.5989291583", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
+    { 20, "12924.5989291583", NULL, 0, BITS_UNKNOWN, "~def_pt", 2, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -3364,8 +3364,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_238[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16753.69130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12924.5989291583", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12924.5989291583", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD54C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3384,7 +3384,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_239[]
     { 2, "*D193", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.55447555462", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13217.15499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3398,8 +3398,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_239[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13327.21749246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD552 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3418,7 +3418,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_240[]
     { 2, "*D194", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.55038278518", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13402.90499246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3432,8 +3432,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_240[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13478.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD558 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3452,7 +3452,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_241[]
     { 2, "*D195", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16853.68135140728", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13554.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3466,8 +3466,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_241[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13630.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD55E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3486,7 +3486,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_242[]
     { 2, "*D196", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.65679479064", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13706.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3500,8 +3500,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_242[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13783.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD564 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3520,7 +3520,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_243[]
     { 2, "*D197", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16853.68135140728", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13859.09249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3534,8 +3534,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_243[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13935.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD56A in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3554,7 +3554,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_244[]
     { 2, "*D198", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.65679479064", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14011.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3568,8 +3568,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_244[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14087.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD570 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3588,7 +3588,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_245[]
     { 2, "*D199", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16853.68135140728", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14163.59249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14163.59249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3602,8 +3602,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_245[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14239.59249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD576 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3622,7 +3622,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_246[]
     { 2, "*D200", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.65679479064", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14315.84249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14315.84249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3636,8 +3636,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_246[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14392.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD57C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3656,7 +3656,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_247[]
     { 2, "*D201", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16845.68135140728", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14454.71749246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3670,8 +3670,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_247[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14517.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD582 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3690,7 +3690,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_248[]
     { 2, "*D202", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16802.21717678245", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14555.64315003634", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3704,8 +3704,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_248[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16871.32822725994", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14544.84249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD588 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3724,7 +3724,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_249[]
     { 2, "*D203", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "15976.25380511048", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14655.09843077532", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14655.09843077532", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3738,8 +3738,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_249[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16019.81630511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD58E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3758,7 +3758,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_250[]
     { 2, "*D204", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "16356.69130511048", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14646.96746215322", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3772,8 +3772,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_250[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16492.69130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FD594 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3792,7 +3792,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_251[]
     { 2, "*D205", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "16197.70282236782", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14627.30124856071", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14627.30124856071", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -3806,8 +3806,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_251[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16220.69130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "14629.32058630056", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FE77A in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3826,7 +3826,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_252[]
     { 2, "*D207", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7570.96516764821", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12164.06405552843", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12164.06405552843", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3840,8 +3840,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_252[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7860.71516764821", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12144.80741159937", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12144.80741159937", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FE78E in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3860,7 +3860,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_253[]
     { 2, "*D208", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11564.70323637933", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12095.12613876118", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12095.12613876118", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3874,8 +3874,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_253[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12558.57823637932", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12069.37285090306", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12069.37285090306", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FE830 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3894,7 +3894,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_254[]
     { 2, "*D209", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "15988.69130511048", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12235.93355137432", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12235.93355137432", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3908,8 +3908,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_254[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "16278.44130511048", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12216.67690744526", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12216.67690744526", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FE8A2 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3928,7 +3928,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_255[]
     { 2, "*D210", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3151.977098917058", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12121.39099019336", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12121.39099019336", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3942,8 +3942,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_255[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "4127.102098917057", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12095.7441143407", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12095.7441143407", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FE971 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3962,7 +3962,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_256[]
     { 2, "*D211", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "3351.852098917058", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12200.28653139378", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12200.28653139378", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -3976,8 +3976,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_256[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3641.602098917058", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12174.61100615503", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12174.61100615503", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FEF95 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -3996,7 +3996,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_257[]
     { 2, "*D212", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11779.82823637933", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12155.02048396206", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12155.02048396206", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4010,8 +4010,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_257[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12189.57823637932", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12129.34495872331", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12129.34495872331", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FEFA7 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4030,7 +4030,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_258[]
     { 2, "*D213", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "12261.50913638022", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12348.21749246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12348.21749246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4044,8 +4044,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_258[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12287.26242423834", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12504.09249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12504.09249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FEFB9 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4064,7 +4064,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_259[]
     { 2, "*D214", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "10970.45323637934", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12154.99183457597", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12154.99183457597", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4078,8 +4078,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_259[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "10570.82823637934", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "12129.34495872331", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "12129.34495872331", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FF077 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4098,7 +4098,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_260[]
     { 2, "*D215", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11568.25267290201", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14086.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14086.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4112,8 +4112,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_260[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11585.90364152411", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13765.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13765.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FF07D in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4132,7 +4132,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_261[]
     { 2, "*D216", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "11568.24420284139", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13546.34249246471", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13546.34249246471", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4146,8 +4146,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_261[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "11585.8951714635", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13333.34249246471", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13333.34249246471", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FF0E3 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4166,7 +4166,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_262[]
     { 2, "*D217", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7359.38960417088", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14086.3424924647", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14086.3424924647", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4180,8 +4180,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_262[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7377.040572792982", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13765.3424924647", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13765.3424924647", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FF0E9 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4200,7 +4200,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_263[]
     { 2, "*D218", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "7359.381134110264", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13546.3424924647", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13546.3424924647", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4214,8 +4214,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_263[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "7377.032102732366", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13333.3424924647", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13333.3424924647", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FF107 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4234,7 +4234,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_264[]
     { 2, "*D219", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "15777.11574163315", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14086.3424924647", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14086.3424924647", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4248,8 +4248,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_264[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "15794.76671025526", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13765.3424924647", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13765.3424924647", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 5FF10D in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -4268,7 +4268,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_265[]
     { 2, "*D220", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "15777.10727157253", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13546.3424924647", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13546.3424924647", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4282,8 +4282,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_265[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "15794.75824019464", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13333.3424924647", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "13333.3424924647", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 873C in test/test-data/2013/gh44-error.dxf */
@@ -4302,7 +4302,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_266[]
     { 2, "*D40", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 8, {-1,-1,-1,-1,-1} },
     { 10, "272.4557110833124", NULL, 0, BITS_UNKNOWN, "def_pt", 2, {-1,-1,-1,-1,-1} },
-    { 20, "544.4427414535048", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "544.4427414535048", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "0", NULL, 0, BITS_UNKNOWN, "b294", 8, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 8, {-1,-1,-1,-1,-1} },
@@ -4316,8 +4316,8 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_266[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "272.4557110833124", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "559.1686573340093", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "559.1686573340093", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_ALDIMOBJECTCONTEXTDATA_CLASS 8741 in test/test-data/2013/gh44-error.dxf */
@@ -4336,7 +4336,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_267[]
     { 2, "*D41", NULL, 0, BITS_UNKNOWN, "name", 1, {-1,-1,-1,-1,-1} },
     { 293, "0", NULL, 0, BITS_UNKNOWN, "b293", 7, {-1,-1,-1,-1,-1} },
     { 10, "242.3092247106075", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "517.1126160224414", NULL, 0, BITS_UNKNOWN, "def_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "517.1126160224414", NULL, 0, BITS_UNKNOWN, "~def_pt", 1, {-1,-1,-1,-1,-1} },
     { 294, "1", NULL, 0, BITS_UNKNOWN, "b294", 2, {-1,-1,-1,-1,-1} },
     { 140, "0.0", NULL, 0, BITS_UNKNOWN, "bd140", 2, {-1,-1,-1,-1,-1} },
     { 298, "0", NULL, 0, BITS_UNKNOWN, "b298", 7, {-1,-1,-1,-1,-1} },
@@ -4350,7 +4350,7 @@ static struct _unknown_field unknown_dxf_ACDB_ALDIMOBJECTCONTEXTDATA_CLASS_267[]
     { 297, "0", NULL, 0, BITS_UNKNOWN, "b297", 7, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAlignedDimensionObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "254.8946093259921", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "515.338000637826", NULL, 0, BITS_UNKNOWN, "_11pt", 1, {-1,-1,-1,-1,-1} },
-    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "_11pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "515.338000637826", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 1, {-1,-1,-1,-1,-1} },
+    { 31, "0.0", NULL, 0, BITS_UNKNOWN, "~dimline_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

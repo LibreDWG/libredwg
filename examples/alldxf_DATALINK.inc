@@ -29,9 +29,9 @@ static struct _unknown_field unknown_dxf_DATALINK_769[] = {
     { 304, "", NULL, 0, BITS_UNKNOWN, "update_status", 2, {-1,-1,-1,-1,-1} },
     { 94, "0", NULL, 0, BITS_UNKNOWN, "num_customdata", 5, {-1,-1,-1,-1,-1} },
     { 360, "0", NULL, 0, BITS_UNKNOWN, "hardowner", 1, {-1,-1,-1,-1,-1} },
-    { 305, "CUSTOMDATA", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 1, "DATAMAP_BEGIN", NULL, 0, BITS_UNKNOWN, "data_adapter", 1, {-1,-1,-1,-1,-1} },
-    { 90, "0", NULL, 0, BITS_UNKNOWN, "option", 5, {-1,-1,-1,-1,-1} },
-    { 309, "DATAMAP_END", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
+    { 305, "CUSTOMDATA", NULL, 0, BITS_UNKNOWN, "dxf_marker", 1, {-1,-1,-1,-1,-1} },
+    { 1, "DATAMAP_BEGIN", NULL, 0, BITS_UNKNOWN, "~data_adapter", 1, {-1,-1,-1,-1,-1} },
+    { 90, "0", NULL, 0, BITS_UNKNOWN, "~option", 5, {-1,-1,-1,-1,-1} },
+    { 309, "DATAMAP_END", NULL, 0, BITS_UNKNOWN, "dxf_marker", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

@@ -17,9 +17,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_597[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3390.259244782421", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12448.35314523911", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12448.35314523911", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601550 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -37,9 +37,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_598[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3316.405072813519", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12520.90243350001", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12520.90243350001", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601554 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -57,9 +57,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_599[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3567.204932879977", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12796.24078080859", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12796.24078080859", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601558 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -77,9 +77,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_600[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3615.652156975382", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12796.55881272747", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12796.55881272747", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 60155C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -97,9 +97,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_601[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "3553.357455681813", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12958.95906431347", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12958.95906431347", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601560 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -117,9 +117,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_602[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3561.684733824114", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13314.19013156549", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13314.19013156549", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601564 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -137,9 +137,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_603[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "3396.286247657692", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13293.59926025082", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13293.59926025082", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601568 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -157,9 +157,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_604[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "3545.181872074755", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14481.50861027354", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14481.50861027354", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 60156C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -177,9 +177,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_605[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "3319.500399736797", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12667.02845361397", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12667.02845361397", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601570 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -197,9 +197,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_606[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "3339.770222292791", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12667.02845361397", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12667.02845361397", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601574 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -217,9 +217,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_607[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3362.078353452009", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12419.72736026228", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12419.72736026228", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601578 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -237,9 +237,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_608[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3407.707550616615", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14459.04594001281", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14459.04594001281", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 60157C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -257,9 +257,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_609[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "3426.700065449761", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12747.54969574214", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12747.54969574214", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601580 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -277,9 +277,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_610[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "3804.981157679031", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13023.2120889416", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13023.2120889416", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601584 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -297,9 +297,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_611[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "2929.962565973671", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601588 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -317,9 +317,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_612[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "2715.538746480743", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 60158C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -337,9 +337,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_613[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "2490.582474920302", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601590 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -357,9 +357,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_614[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "2267.744333276023", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12859.67373430034", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601594 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -377,9 +377,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_615[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "89.99999999999905", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "7755.303386876978", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14434.48061724889", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14434.48061724889", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 601598 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -397,9 +397,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_616[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "89.99999999999905", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "7970.127105790533", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13072.75861027354", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13072.75861027354", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 60159C in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -417,9 +417,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_617[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "7823.921947574731", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12817.53516378145", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12817.53516378145", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015A0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -437,9 +437,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_618[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "8096.807691755975", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13087.56235855991", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13087.56235855991", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015A4 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -457,9 +457,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_619[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "7613.323041173273", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14489.67395975225", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14489.67395975225", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015A8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -477,9 +477,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_620[] 
     { 70, "4", NULL, 0, BITS_UNKNOWN, "flag", 2, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "7786.747220466115", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13206.96036421636", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13206.96036421636", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "7780.743127696675", NULL, 0, BITS_UNKNOWN, "alignment_pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13283.80211046465", NULL, 0, BITS_UNKNOWN, "alignment_pt", 1, {-1,-1,-1,-1,-1} },
+    { 21, "13283.80211046465", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015AC in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -497,9 +497,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_621[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6016.795049012268", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16235.62427033235", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16235.62427033235", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015B0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -517,9 +517,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_622[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6386.374303184493", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16200.85232416951", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16200.85232416951", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015B4 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -537,9 +537,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_623[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6386.374303184493", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16187.51899083618", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16187.51899083618", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015B8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -557,9 +557,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_624[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6386.374303184493", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16174.18565750285", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16174.18565750285", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015BC in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -577,9 +577,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_625[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6697.63401434174", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015C0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -597,9 +597,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_626[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6734.28726347712", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015C4 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -617,9 +617,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_627[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6771.410416269405", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015C8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -637,9 +637,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_628[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "6805.714087440829", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015CC in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -657,9 +657,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_629[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "7044.339194880264", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16199.83027027301", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015D0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -677,9 +677,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_630[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "7409.115921544101", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "15925.4994689535", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "15925.4994689535", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015D4 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -697,9 +697,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_631[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "8008.685196384893", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16288.59994460178", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16288.59994460178", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015D8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -717,9 +717,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_632[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "8008.685196384893", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "16263.59994460178", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "16263.59994460178", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015DC in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -737,9 +737,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_633[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "16180.58101181673", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14432.34160539878", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14432.34160539878", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015E0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -757,9 +757,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_634[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "89.99999999999905", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "16387.8532432528", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13072.75861027354", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13072.75861027354", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015E4 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -777,9 +777,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_635[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "16241.648085037", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "12817.53516378145", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "12817.53516378145", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015E8 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -797,9 +797,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_636[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "16514.53382921825", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13087.56235855991", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13087.56235855991", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015EC in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -817,9 +817,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_637[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "16031.04917863555", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14489.67395975225", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14489.67395975225", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015F0 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -837,9 +837,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_638[] 
     { 70, "4", NULL, 0, BITS_UNKNOWN, "flag", 2, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "7786.747220466115", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "13613.05168824655", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "13613.05168824655", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "7780.743127696675", NULL, 0, BITS_UNKNOWN, "alignment_pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "13689.89343449484", NULL, 0, BITS_UNKNOWN, "alignment_pt", 1, {-1,-1,-1,-1,-1} },
+    { 21, "13689.89343449484", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 6015F4 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -857,9 +857,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_639[] 
     { 70, "4", NULL, 0, BITS_UNKNOWN, "flag", 2, {-1,-1,-1,-1,-1} },
     { 50, "90.0", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "7786.747220466115", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "14090.66674168993", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "14090.66674168993", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "7780.743127696675", NULL, 0, BITS_UNKNOWN, "alignment_pt", 1, {-1,-1,-1,-1,-1} },
-    { 21, "14167.50848793823", NULL, 0, BITS_UNKNOWN, "alignment_pt", 1, {-1,-1,-1,-1,-1} },
+    { 21, "14167.50848793823", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 194CC in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -877,9 +877,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_640[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "943.3639961087611", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "212.0664944001037", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "212.0664944001037", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 19582 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -897,9 +897,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_641[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-5264.754530643935", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "1852.677960613412", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "1852.677960613412", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1992E in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -917,9 +917,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_642[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 19A30 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -937,9 +937,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_643[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "11.58664276289563", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "-9209.01042775117", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-2340.33117598006", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-2340.33117598006", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 19FE8 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -957,9 +957,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_644[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1A7B3 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -977,9 +977,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_645[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.4098188698646363", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "-9487.993083219262", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-510.8916954477054", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-510.8916954477054", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1ABCA in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -997,9 +997,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_646[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "14.84337992762447", NULL, 0, BITS_UNKNOWN, "rotation", 1, {-1,-1,-1,-1,-1} },
     { 10, "-9061.183207739792", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-2859.717109692573", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-2859.717109692573", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 2, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1AE91 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1017,9 +1017,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_647[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1B1BC in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1037,9 +1037,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_648[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1B601 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1057,9 +1057,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_649[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1B8B9 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1077,9 +1077,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_650[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1BB43 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1097,9 +1097,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_651[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1BDFB in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1117,9 +1117,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_652[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1C509 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1137,9 +1137,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_653[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1C7F2 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1157,9 +1157,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_654[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1C9C4 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1177,9 +1177,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_655[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1CC51 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1197,9 +1197,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_656[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1CDC7 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1217,9 +1217,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_657[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1F223 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1237,9 +1237,9 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_658[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_TEXTOBJECTCONTEXTDATA_CLASS 1F360 in test/test-old/2018/from_cadforum.cz/GRUE_LTM_1090+.dxf */
@@ -1257,8 +1257,8 @@ static struct _unknown_field unknown_dxf_ACDB_TEXTOBJECTCONTEXTDATA_CLASS_659[] 
     { 70, "0", NULL, 0, BITS_UNKNOWN, "flag", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "rotation", 3, {-1,-1,-1,-1,-1} },
     { 10, "-9491.40459491805", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
-    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "ins_pt", 1, {-1,-1,-1,-1,-1} },
+    { 20, "-443.0145452042343", NULL, 0, BITS_UNKNOWN, "~ins_pt", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
-    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "alignment_pt", 3, {-1,-1,-1,-1,-1} },
+    { 21, "0.0", NULL, 0, BITS_UNKNOWN, "~alignment_pt", 3, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

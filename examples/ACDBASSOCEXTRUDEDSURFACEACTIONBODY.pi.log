@@ -53,16 +53,16 @@ FIELD_BL (pbsab_status, 90);	// 1 [187,196]
 HOLE([197,206],0100101000) len = 10
 FIELD_BD ([], 40);	// 200.0 [207,272]
 HOLE([273,274],10) len = 2
-FIELD_TV (description, 1);	// ExtrusionTaperAngle [275,444]
+FIELD_TV (~description, 1);	// ExtrusionTaperAngle [275,444]
 HOLE([445,454],0100000010) len = 10
-FIELD_BL (aab_version, 90);	// 1 [455,464]
+FIELD_BL (~aab_version, 90);	// 1 [455,464]
 HOLE([465,479],010010100010100) len = 15
-FIELD_BL (aab_version, 90);	// 1 [480,489]
+FIELD_BL (~aab_version, 90);	// 1 [480,489]
 HOLE([490,536],01010101000000000110010000000101110001001000000) len = 47
-FIELD_H (readdeps, 330);	// 4.2.2E1 [537,560]
+FIELD_H (~readdeps, 330);	// 4.2.2E1 [537,560]
 HOLE([561,568],01000000) len = 8
-FIELD_H (readdeps, 330);	// 4.2.2E1 [569,592]
-FIELD_H (readdeps, 330);	// 4.2.2E1 [593,616]
+FIELD_H (~readdeps, 330);	// 4.2.2E1 [569,592]
+FIELD_H (~readdeps, 330);	// 4.2.2E1 [593,616]
 HOLE([617,617],0) len = 1
 ----------------
 Todo: 56 + 560 = 616, Missing: 1
@@ -71,16 +71,16 @@ FIELD_BL (pab_l2, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],
 FIELD_BL (pab_l4, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
 FIELD_BL (pab_l5, 90);	// 2 0100000010 [[27,36],[445,454]]
 FIELD_BL (sab_status, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
-FIELD_H (readdeps, 330);	// 4.0.0 01000000 [[529,536],[561,568]]
+FIELD_H (~readdeps, 330);	// 4.0.0 01000000 [[529,536],[561,568]]
 FIELD_BL (esab_status, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
-FIELD_BL (aab_version, 90);	// 2 0100000010 [[27,36],[445,454]]
-FIELD_H (readdeps, 330);	// 4.0.0 01000000 [[529,536],[561,568]]
-FIELD_BL (aab_version, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
+FIELD_BL (~aab_version, 90);	// 2 0100000010 [[27,36],[445,454]]
+FIELD_H (~readdeps, 330);	// 4.0.0 01000000 [[529,536],[561,568]]
+FIELD_BL (~aab_version, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
 FIELD_B (sab_b1, 290);	// 0 0 [[12,12],[14,14],[26,26],[27,27],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34]]...)
 FIELD_B (sab_b2, 290);	// 0 0 [[12,12],[14,14],[26,26],[27,27],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34]]...)
 FIELD_BS (sab_s1, 70);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
-FIELD_BL (aab_version, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
-FIELD_BL (aab_version, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
+FIELD_BL (~aab_version, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
+FIELD_BL (~aab_version, 90);	// 0 10 [[11,12],[13,14],[25,26],[28,29],[35,36],[37,38],[198,199],[201,202],[203,204],[273,274]]...)
 
 Most probable result:
 Packed: not in order, cost=15130
@@ -90,15 +90,15 @@ FIELD_BL (pab_l4, 90);	// 0 [25,26]
 FIELD_BL (pab_l5, 90);	// 2 [27,36]
 FIELD_BL (sab_status, 90);	// 0 [37,38]
 FIELD_BL (esab_status, 90);	// 0 [273,274]
-FIELD_BL (aab_version, 90);	// 2 [445,454]
-FIELD_BL (aab_version, 90);	// 0 [491,492]
+FIELD_BL (~aab_version, 90);	// 2 [445,454]
+FIELD_BL (~aab_version, 90);	// 0 [491,492]
 FIELD_B (sab_b1, 290);	// 0 [494,494]
 FIELD_B (sab_b2, 290);	// 0 [496,496]
 FIELD_BS (sab_s1, 70);	// 0 [497,498]
-FIELD_BL (aab_version, 90);	// 0 [508,509]
-FIELD_BL (aab_version, 90);	// 0 [511,512]
-FIELD_H (readdeps, 330);	// 4.0.0 [529,536]
-FIELD_H (readdeps, 330);	// 4.0.0 [561,568]
+FIELD_BL (~aab_version, 90);	// 0 [508,509]
+FIELD_BL (~aab_version, 90);	// 0 [511,512]
+FIELD_H (~readdeps, 330);	// 4.0.0 [529,536]
+FIELD_H (~readdeps, 330);	// 4.0.0 [561,568]
 
 
 Combine all samples:
@@ -124,26 +124,26 @@ Joint not in order: solved, cost=2966
   FIELD_BL (pbsab_status, 90);	// #12 1 s1:[187,196]
   // ?? 2 unknown bits
   FIELD_BD (unknown, 40);	// #13 200.0 s1:[207,272]
-  FIELD_H (readdeps, 330);	// #14 4.0.0 s1:[529,536]
-  FIELD_H (readdeps, 330);	// #15 4.2.2E1 s1:[537,560]
+  FIELD_H (~readdeps, 330);	// #14 4.0.0 s1:[529,536]
+  FIELD_H (~readdeps, 330);	// #15 4.2.2E1 s1:[537,560]
   FIELD_BL (esab_status, 90);	// #16 0 s1:[273,274]
-  FIELD_TV (description, 1);	// #17 ExtrusionTaperAngle s1:[275,444]
-  FIELD_BL (aab_version, 90);	// #18 2 s1:[27,36]
-  FIELD_BL (aab_version, 90);	// #19 1 s1:[455,464]
+  FIELD_TV (~description, 1);	// #17 ExtrusionTaperAngle s1:[275,444]
+  FIELD_BL (~aab_version, 90);	// #18 2 s1:[27,36]
+  FIELD_BL (~aab_version, 90);	// #19 1 s1:[455,464]
   FIELD_BD (unknown, 40);	// #20 0.0 s1:[1,54]
-  FIELD_H (readdeps, 330);	// #21 4.0.0 s1:[561,568]
-  FIELD_H (readdeps, 330);	// #22 4.2.2E1 s1:[569,592]
+  FIELD_H (~readdeps, 330);	// #21 4.0.0 s1:[561,568]
+  FIELD_H (~readdeps, 330);	// #22 4.2.2E1 s1:[569,592]
   // ?? 1 unknown bits
-  FIELD_BL (aab_version, 90);	// #23 0 s1:[469,470]
-  FIELD_H (readdeps, 330);	// #24 4.2.2E1 s1:[593,616]
+  FIELD_BL (~aab_version, 90);	// #23 0 s1:[469,470]
+  FIELD_H (~readdeps, 330);	// #24 4.2.2E1 s1:[593,616]
   // ?? 1 unknown bits
   FIELD_B (sab_b1, 290);	// #25 0 s1:[472,472]
   // ?? 7 unknown bits
-  FIELD_BL (aab_version, 90);	// #26 1 s1:[480,489]
+  FIELD_BL (~aab_version, 90);	// #26 1 s1:[480,489]
   FIELD_B (sab_b2, 290);	// #27 0 s1:[490,490]
   FIELD_BS (sab_s1, 70);	// #28 0 s1:[491,492]
-  FIELD_BL (aab_version, 90);	// #29 0 s1:[493,494]
-  FIELD_BL (aab_version, 90);	// #30 0 s1:[495,496]
+  FIELD_BL (~aab_version, 90);	// #29 0 s1:[493,494]
+  FIELD_BL (~aab_version, 90);	// #30 0 s1:[495,496]
 ----------------
 ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2018:
 ACDBASSOCEXTRUDEDSURFACEACTIONBODY 2018: 1 samples
@@ -200,7 +200,7 @@ Joint in order: solved, cost=0
   FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:?
   FIELD_BL (aab_version, 90);	// #2 2 s1:[1,10]
   FIELD_BL (pab_status, 90);	// #3 0 s1:[11,12]
-  FIELD_H (readdeps, 330);	// #4 4.2.2E1 s1:?
+  FIELD_H (~readdeps, 330);	// #4 4.2.2E1 s1:?
   FIELD_B (sab_b1, 290);	// #5 0 s1:[13,13]
   FIELD_BL (pab_l2, 90);	// #6 1 s1:[14,23]
   FIELD_B (sab_b2, 290);	// #7 0 s1:[24,24]

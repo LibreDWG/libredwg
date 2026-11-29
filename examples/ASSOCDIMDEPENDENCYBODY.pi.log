@@ -17,9 +17,9 @@ sortd = [[1,10],[11,20],[21,30]]
 
 Definite result: 30/161	2010/civil_example-imperial.dxf
 ----------------
-FIELD_BL (adb_version, 90);	// 1 [1,10]
-FIELD_BL (dimbase_version, 90);	// 1 [11,20]
-FIELD_BL (class_version, 90);	// 1 [21,30]
+FIELD_BL (~adb_version, 90);	// 1 [1,10]
+FIELD_BL (~dimbase_version, 90);	// 1 [11,20]
+FIELD_BL (~class_version, 90);	// 1 [21,30]
 HOLE([31,161],01000001100101001000000000010011110000000001010111000000000011110100000000001101100000000000110000000000000110101000000000110000000) len = 131
 ----------------
 Todo: 0 + 30 = 30, Missing: 131
@@ -44,9 +44,9 @@ sortd = [[1,10],[11,20],[21,30]]
 
 Definite result: 30/209	2010/civil_example-imperial.dxf
 ----------------
-FIELD_BL (adb_version, 90);	// 1 [1,10]
-FIELD_BL (dimbase_version, 90);	// 1 [11,20]
-FIELD_BL (class_version, 90);	// 1 [21,30]
+FIELD_BL (~adb_version, 90);	// 1 [1,10]
+FIELD_BL (~dimbase_version, 90);	// 1 [11,20]
+FIELD_BL (~class_version, 90);	// 1 [21,30]
 HOLE([31,209],01000010010101010100000000010001010000000001001110000000000110111100000000011100100000000001110100000000000110100000000000001111010000000000110101000000001001101000000000110000000) len = 179
 ----------------
 Todo: 0 + 30 = 30, Missing: 179
@@ -70,9 +70,9 @@ sortd = [[1,10],[11,20],[21,30]]
 
 Definite result: 30/241	2010/mechanical_example-imperial.dxf
 ----------------
-FIELD_BL (adb_version, 90);	// 1 [1,10]
-FIELD_BL (dimbase_version, 90);	// 1 [11,20]
-FIELD_BL (class_version, 90);	// 1 [21,30]
+FIELD_BL (~adb_version, 90);	// 1 [1,10]
+FIELD_BL (~dimbase_version, 90);	// 1 [11,20]
+FIELD_BL (~class_version, 90);	// 1 [21,30]
 HOLE([31,241],0100001011010000100000000001001111000000000100110000000000010101000000000001001000000000000100111100000000010011000000000001000101000000000011110100000000001100010000000000100010000000001011101000000000110000000) len = 211
 ----------------
 Todo: 0 + 30 = 30, Missing: 211
@@ -92,13 +92,13 @@ Joint in order: solved, cost=0
   FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:? s2:? s3:?
   if (/* ?? */)	// 2/3 samples: [1,2]
     {
-      FIELD_BL (adb_version, 90);	// #2 1 s1:[1,10] s2:[1,10]
-      FIELD_BL (dimbase_version, 90);	// #3 1 s1:[11,20] s2:[11,20]
-      FIELD_TU (name, 1);	// #4 ROW=60 s1:? s2:?
+      FIELD_BL (~adb_version, 90);	// #2 1 s1:[1,10] s2:[1,10]
+      FIELD_BL (~dimbase_version, 90);	// #3 1 s1:[11,20] s2:[11,20]
+      FIELD_TU (~name, 1);	// #4 ROW=60 s1:? s2:?
     }
   REPEAT (/* ?? */, [BL90])	// counts [1,1,3]
     {
-      FIELD_BL (class_version, 90);	// 1
+      FIELD_BL (~class_version, 90);	// 1
     }
 ----------------
 ASSOCDIMDEPENDENCYBODY 2018:
@@ -120,9 +120,9 @@ sortd = [[1,10],[11,20],[21,30]]
 
 Definite result: 30/168	2018/Dynblocks.dxf
 ----------------
-FIELD_BL (adb_version, 90);	// 1 [1,10]
-FIELD_BL (dimbase_version, 90);	// 1 [11,20]
-FIELD_BL (class_version, 90);	// 1 [21,30]
+FIELD_BL (~adb_version, 90);	// 1 [1,10]
+FIELD_BL (~dimbase_version, 90);	// 1 [11,20]
+FIELD_BL (~class_version, 90);	// 1 [21,30]
 HOLE([31,168],010000011000110100000000000010111000000000001100000000000000110000000000000011000000000000001100000000000001101010000000001100000001111111) len = 138
 ----------------
 Todo: 0 + 30 = 30, Missing: 138
@@ -147,9 +147,9 @@ sortd = [[1,10],[11,20],[21,30]]
 
 Definite result: 30/168	2018/Dynblocks.dxf
 ----------------
-FIELD_BL (adb_version, 90);	// 1 [1,10]
-FIELD_BL (dimbase_version, 90);	// 1 [11,20]
-FIELD_BL (class_version, 90);	// 1 [21,30]
+FIELD_BL (~adb_version, 90);	// 1 [1,10]
+FIELD_BL (~dimbase_version, 90);	// 1 [11,20]
+FIELD_BL (~class_version, 90);	// 1 [21,30]
 HOLE([31,168],010000011000111001000000000010111000000000001100000000000000110010000000000011001100000000001100000000000001101010000000001100000001111111) len = 138
 ----------------
 Todo: 0 + 30 = 30, Missing: 138
@@ -166,8 +166,8 @@ Joint in order: solved, cost=0
 // sample 1: 30/168 test/test-data/2018/Dynblocks.dxf
 // sample 2: 30/168 test/test-data/2018/Dynblocks.dxf
   FIELD_H (ownerhandle, 330);	// #1 8.0.0 s1:? s2:?
-  FIELD_BL (adb_version, 90);	// #2 1 s1:[1,10] s2:[1,10]
-  FIELD_BL (dimbase_version, 90);	// #3 1 s1:[11,20] s2:[11,20]
-  FIELD_TU (name, 1);	// #4 4.0000 s1:? s2:?
-  FIELD_BL (class_version, 90);	// #5 1 s1:[21,30] s2:[21,30]
+  FIELD_BL (~adb_version, 90);	// #2 1 s1:[1,10] s2:[1,10]
+  FIELD_BL (~dimbase_version, 90);	// #3 1 s1:[11,20] s2:[11,20]
+  FIELD_TU (~name, 1);	// #4 4.0000 s1:? s2:?
+  FIELD_BL (~class_version, 90);	// #5 1 s1:[21,30] s2:[21,30]
 ----------------

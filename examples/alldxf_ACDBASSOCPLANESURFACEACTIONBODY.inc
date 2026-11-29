@@ -17,7 +17,7 @@ static struct _unknown_field unknown_dxf_ACDBASSOCPLANESURFACEACTIONBODY_370[] =
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l5", 8, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAssocSurfaceActionBody", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_status", 8, {-1,-1,-1,-1,-1} },
-    { 330, "50D", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
+    { 330, "50D", NULL, 0, BITS_UNKNOWN, "~readdeps", 1, {-1,-1,-1,-1,-1} },
     { 290, "0", NULL, 0, BITS_UNKNOWN, "sab_b1", 2, {-1,-1,-1,-1,-1} },
     { 90, "7", NULL, 0, BITS_UNKNOWN, "sab_l2", 1, {-1,-1,-1,-1,-1} },
     { 290, "0", NULL, 0, BITS_UNKNOWN, "sab_b2", 2, {-1,-1,-1,-1,-1} },

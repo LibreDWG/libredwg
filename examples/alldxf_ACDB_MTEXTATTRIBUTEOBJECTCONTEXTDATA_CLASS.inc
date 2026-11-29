@@ -14,13 +14,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "B7", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "29877.02594539785", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 20, "7363.974051115357", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "29877.02594539785", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 21, "7364.067801115358", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEAF2 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -35,13 +35,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "B7", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "29877.02594539785", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "7364.130301115358", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEAF7 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -56,13 +56,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "B7", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "29876.74469539785", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 20, "7363.942801115358", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "29876.74469539785", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 21, "7364.067801115358", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEAFC in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -77,13 +77,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "B7", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "29876.74469539785", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 20, "7364.136056572384", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "29876.74469539785", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 21, "7364.099051115357", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEC73 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -98,13 +98,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "13C", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "30164.31077259667", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 20, "7450.37233006251", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30164.31077259667", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 21, "7454.37233006251", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEC7D in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -119,13 +119,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "13C", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "30164.31077259667", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "7456.37233006251", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEC82 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -140,13 +140,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "13C", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "30149.56725281495", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "7450.37233006251", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30155.31077259667", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "7454.37233006251", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5EEC87 in test/test-data/2018/ACI_20160321_A_30_east.dxf */
@@ -161,13 +161,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "13C", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "30153.7568844657", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "7456.556504687338", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "30155.31077259667", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "7455.372330062509", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5B8 in test/test-old/2018/from_autocad_2021/Annotation_-_Metric.dxf */
@@ -182,13 +182,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "4FB", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "7.958666666666666", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "503.429", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12.7", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "504.445", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5BC in test/test-old/2018/from_autocad_2021/Annotation_-_Metric.dxf */
@@ -203,13 +203,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "4FB", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "7.619999999999999", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "498.984", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12.7", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "500.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 5C0 in test/test-old/2018/from_autocad_2021/Annotation_-_Metric.dxf */
@@ -224,13 +224,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "4FB", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "7.619999999999999", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "494.539", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "12.7", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "495.555", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 42E in test/test-old/2018/from_autocad_2021/Civil_-_Metric.dxf */
@@ -245,13 +245,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "334", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 10, "-140.7824042981867", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "39875.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 21, "40000.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 489 in test/test-old/2018/from_autocad_2021/Civil_-_Metric.dxf */
@@ -266,13 +266,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "334", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "16973.89467798937", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "20040.60235742002", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 11, "16979.89467798937", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "20040.60235742002", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 279 in test/test-old/2018/from_autocad_2021/Electrical_-_Metric.dxf */
@@ -287,13 +287,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "20D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 20, "317.2625", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "317.2625", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 27D in test/test-old/2018/from_autocad_2021/Electrical_-_Metric.dxf */
@@ -308,13 +308,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "20D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 20, "321.23125", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "321.23125", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 281 in test/test-old/2018/from_autocad_2021/Electrical_-_Metric.dxf */
@@ -329,13 +329,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "20D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "2", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "2", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "-4.301259234385493", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "310.203075", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "-3.175", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "311.703075", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 285 in test/test-old/2018/from_autocad_2021/Electrical_-_Metric.dxf */
@@ -350,13 +350,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "20D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "3.175", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 20, "310.203075", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "3.175", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 21, "311.703075", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 1857 in test/test-data/2013/gh44-error.dxf */
@@ -371,13 +371,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "10D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "836.2652780256821", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "52.64873252715488", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "845.5986113590155", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "56.14873252715487", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 1880 in test/test-data/2013/gh44-error.dxf */
@@ -392,13 +392,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "10D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "805.0194009333045", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "74.30461678353163", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "815.852734266638", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "77.80461678353162", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 1891 in test/test-data/2013/gh44-error.dxf */
@@ -413,13 +413,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "10D", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "792.8980189491506", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "606.5091090712078", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "805.2313522824839", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "610.0091090712078", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 10BB in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -434,13 +434,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "-13.0130811125498", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "172.2996367458705", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 10C0 in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -455,13 +455,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "-13.0130811125498", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "177.581918151795", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 10C5 in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -476,13 +476,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "4", NULL, 0, BITS_UNKNOWN, "class_version", 2, {-1,-1,-1,-1,-1} },
+    { 70, "4", NULL, 0, BITS_UNKNOWN, "~class_version", 2, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "-5.285654745353964", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "183.5851853840132", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "1.914345254646037", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "186.5851853840132", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 116A in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -497,13 +497,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "-6.151391694414087", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "265.3285550728426", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 116F in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -518,13 +518,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "1", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "1", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 10, "0.8354653974774919", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "323.5911836887856", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
     { 11, "8.835465397477492", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 21, "323.5911836887856", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 1174 in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -539,13 +539,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "-6.151391694414541", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "270.9714244899008", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 129B in test/test-old/2018/from_autocad_2021/Mechanical_-_Metric.dxf */
@@ -560,13 +560,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "8B2", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "-13.29098978820161", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "94.79155735443436", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 255 in test/test-old/2018/from_autocad_2021/Structural_-_Metric.dxf */
@@ -581,13 +581,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "1BF", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "297.8707013180883", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "1280.891216996111", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 384 in test/test-old/2018/from_autocad_2021/Structural_-_Metric.dxf */
@@ -602,13 +602,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "1BF", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "277.2687125255684", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "1228.116255207561", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 472 in test/test-data/2004/Visualstyle.dxf */
@@ -623,13 +623,13 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "104", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "966.3132527036756", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "2100.210978209591", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS 472 in test/test-data/2018/Visualstyle.dxf */
@@ -644,12 +644,12 @@ static struct _unknown_field unknown_dxf_ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CL
     { 290, "1", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 100, "AcDbAnnotScaleObjectContextData", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 340, "104", NULL, 0, BITS_UNKNOWN, "scale", 1, {-1,-1,-1,-1,-1} },
-    { 70, "0", NULL, 0, BITS_UNKNOWN, "class_version", 1, {-1,-1,-1,-1,-1} },
+    { 70, "0", NULL, 0, BITS_UNKNOWN, "~class_version", 1, {-1,-1,-1,-1,-1} },
     { 50, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 10, "966.3132527036756", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 20, "2100.210978209591", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 11, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
     { 21, "0.0", NULL, 0, BITS_UNKNOWN, "", 3, {-1,-1,-1,-1,-1} },
-    { 290, "0", NULL, 0, BITS_UNKNOWN, "in_dwg", 1, {-1,-1,-1,-1,-1} },
+    { 290, "0", NULL, 0, BITS_UNKNOWN, "~in_dwg", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

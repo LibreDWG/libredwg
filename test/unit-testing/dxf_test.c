@@ -472,7 +472,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj,
               int subsize = sub_i ? dwg_dynapi_subclass_size (subclass) : 0;
               ptr = *(char **)((char *)obj->tio.object->tio.APPID
                                + fp1->offset); // deref
-              ptr += (sub_i * subsize);        // index offset
+              if (ptr) // not decoded, e.g. without --enable-debug
+                ptr += (sub_i * subsize); // index offset
             }
           else
             { // embedded. no deref, and also no index offset. ptr = &ref.key
