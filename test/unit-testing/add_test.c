@@ -1367,12 +1367,35 @@ dxfb_has_real (const char *file, const int code, const double d)
   return found;
 }
 
+/* Whether FILE has the N bytes S between its first VERTEX and the SEQEND. */
+static int
+dxf_vertex_has (const char *file, const char *s, const size_t n)
+{
+  static char buf[65536];
+  FILE *fp = fopen (file, "rb");
+  size_t size = fp ? fread (buf, 1, sizeof (buf), fp) : 0, i = 0;
+
+  if (fp)
+    fclose (fp);
+  while (i + 6 <= size && memcmp (&buf[i], "VERTEX", 6))
+    i++;
+  for (; i + n <= size && memcmp (&buf[i], "SEQEND", 6); i++)
+    if (!memcmp (&buf[i], s, n))
+      return 1;
+  return 0;
+}
+
 /* GH #992: public dxf_write_file(), ASCII and binary, roundtrips.
-   The binary DXF angles are in degrees, as in ASCII DXF. */
+   The binary DXF angles are in degrees, as in ASCII DXF. The VERTEX
+   widths 0 are written, as a reader takes the POLYLINE widths. */
 static int
 test_dxf_write_file (void)
 {
   const dwg_point_3d a = { 1.0, 2.0, 0.0 }, b = { 3.0, 4.0, 0.0 };
+  const dwg_point_2d pts[] = { { 1.0, 2.0 }, { 3.0, 4.0 } };
+  /* 40 0.0 and 41 0.0, 20 bytes in binary and in ASCII DXF */
+  static const char zero[2][21] = { { 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41 },
+                                    " 40\r\n0.0\r\n 41\r\n0.0\r\n" };
   char file[] = "add_test_992.dxf";
   int binary, ret = 0;
 
@@ -1383,6 +1406,7 @@ test_dxf_write_file (void)
       Dwg_Object *mspace;
       Dwg_Object *obj;
       Dwg_Entity_TEXT *text;
+      Dwg_Entity_POLYLINE_2D *pline;
       int error, lines = 0;
       unsigned i;
 
@@ -1398,6 +1422,10 @@ test_dxf_write_file (void)
                            1.0);
       text->rotation = deg2rad (37.5);
       dwg->header_vars.ANGBASE = deg2rad (11.75);
+      pline
+          = dwg_add_POLYLINE_2D (mspace->tio.object->tio.BLOCK_HEADER, 2, pts);
+      pline->start_width = pline->end_width = 2.5;
+      dwg->dirty_refs = 1; // resolve the new VERTEX handles
       unlink (file);
       error = dxf_write_file (file, dwg, binary);
       if (error >= DWG_ERR_CRITICAL)
@@ -1406,6 +1434,8 @@ test_dxf_write_file (void)
         fail ("dxf_write_file binary=1: TEXT 50 is not 37.5 degrees");
       if (binary && !dxfb_has_real (file, 50, 11.75))
         fail ("dxf_write_file binary=1: $ANGBASE 50 is not 11.75 degrees");
+      if (!dxf_vertex_has (file, zero[!binary], 20))
+        fail ("dxf_write_file binary=%d: no VERTEX widths 0", binary);
       /* never overwrite */
       error = dxf_write_file (file, dwg, binary);
       if (!(error & DWG_ERR_IOERROR))
