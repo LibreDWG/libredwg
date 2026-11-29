@@ -38,7 +38,7 @@ steps:
           *i686-linux-gnu*)
             dpkg --add-architecture i386
             apt-get -y update
-            apt-get -y install gcc-i686-linux-gnu libc6:i386 ;;
+            apt-get -y install gcc-i686-linux-gnu libc6:i386 libxml2-dev:i386 ;;
           *) apt-get -y install libplot-dev plotutils ;;
         esac
       - export PATH="/usr/lib/ccache:$PATH"
