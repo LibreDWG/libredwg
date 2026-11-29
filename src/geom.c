@@ -1545,52 +1545,78 @@ ring_add_ellipse_arc (point_list *l, const BITCODE_2RD c,
   ring_add_ellipse_sweep (l, c, major, ratio, ccw ? start : -end, sweep, tol);
 }
 
+/* The SPLINE of a HATCH spline edge, in the OCS of the HATCH.  Fills *s
+   with malloc'ed ctrl_pts and fit_pts, to be freed by the caller, and the
+   knots of the edge, which stay the edge's.  Returns 0 if out of memory. */
+int
+hatch_edge_spline (const Dwg_HATCH_PathSeg *seg, Dwg_Entity_SPLINE *s)
+{
+  BITCODE_BL i;
+  memset (s, 0, sizeof (*s));
+  s->degree = seg->degree;
+  s->rational = seg->is_rational;
+  s->periodic = seg->is_periodic;
+  s->num_knots = seg->num_knots;
+  s->knots = seg->knots;
+  if (seg->num_control_points && seg->control_points)
+    {
+      s->ctrl_pts = (Dwg_SPLINE_control_point *)calloc (
+          seg->num_control_points, sizeof (*s->ctrl_pts));
+      if (!s->ctrl_pts)
+        return 0;
+      for (i = 0; i < seg->num_control_points; i++)
+        {
+          s->ctrl_pts[i].x = seg->control_points[i].point.x;
+          s->ctrl_pts[i].y = seg->control_points[i].point.y;
+          s->ctrl_pts[i].w
+              = seg->is_rational ? seg->control_points[i].weight : 1.0;
+        }
+      s->num_ctrl_pts = seg->num_control_points;
+    }
+  if (seg->num_fitpts && seg->fitpts)
+    {
+      s->fit_pts
+          = (BITCODE_3DPOINT *)calloc (seg->num_fitpts, sizeof (*s->fit_pts));
+      if (!s->fit_pts)
+        {
+          free (s->ctrl_pts);
+          s->ctrl_pts = NULL;
+          return 0;
+        }
+      for (i = 0; i < seg->num_fitpts; i++)
+        {
+          s->fit_pts[i].x = seg->fitpts[i].x;
+          s->fit_pts[i].y = seg->fitpts[i].y;
+        }
+      s->num_fit_pts = seg->num_fitpts;
+    }
+  s->beg_tan_vec.x = seg->start_tangent.x;
+  s->beg_tan_vec.y = seg->start_tangent.y;
+  s->end_tan_vec.x = seg->end_tangent.x;
+  s->end_tan_vec.y = seg->end_tangent.y;
+  return 1;
+}
+
 // Adds the points of a SPLINE edge, by spline_flatten.
 static void
 ring_add_spline (point_list *l, const Dwg_HATCH_PathSeg *seg,
                  const double rel_tol)
 {
   Dwg_Entity_SPLINE s;
-  Dwg_SPLINE_control_point *cp = NULL;
-  BITCODE_3DPOINT *fit = NULL, *pts = NULL;
+  BITCODE_3DPOINT *pts = NULL;
   BITCODE_BL i;
   int n;
-  memset (&s, 0, sizeof (s));
-  s.degree = seg->degree;
-  s.rational = seg->is_rational;
-  s.periodic = seg->is_periodic;
-  s.num_knots = seg->num_knots;
-  s.knots = seg->knots;
-  if (seg->num_control_points && seg->control_points
-      && (cp = (Dwg_SPLINE_control_point *)calloc (seg->num_control_points,
-                                                   sizeof (*cp))))
-    for (i = 0; i < seg->num_control_points; i++)
-      {
-        cp[i].x = seg->control_points[i].point.x;
-        cp[i].y = seg->control_points[i].point.y;
-        cp[i].w = seg->is_rational ? seg->control_points[i].weight : 1.0;
-      }
-  s.num_ctrl_pts = cp ? seg->num_control_points : 0;
-  s.ctrl_pts = cp;
-  if (seg->num_fitpts && seg->fitpts
-      && (fit = (BITCODE_3DPOINT *)calloc (seg->num_fitpts, sizeof (*fit))))
-    for (i = 0; i < seg->num_fitpts; i++)
-      {
-        fit[i].x = seg->fitpts[i].x;
-        fit[i].y = seg->fitpts[i].y;
-      }
-  s.num_fit_pts = fit ? seg->num_fitpts : 0;
-  s.fit_pts = fit;
-  s.beg_tan_vec.x = seg->start_tangent.x;
-  s.beg_tan_vec.y = seg->start_tangent.y;
-  s.end_tan_vec.x = seg->end_tangent.x;
-  s.end_tan_vec.y = seg->end_tangent.y;
+  if (!hatch_edge_spline (seg, &s))
+    {
+      l->ok = 0; // out of memory: no ring rather than a wrong one
+      return;
+    }
   n = spline_flatten (&s, rel_tol, &pts);
   for (i = 0; i < (BITCODE_BL)n; i++)
     ring_add (l, pts[i].x, pts[i].y, 0.0);
   free (pts);
-  free (cp);
-  free (fit);
+  free (s.ctrl_pts);
+  free (s.fit_pts);
 }
 
 // Adds (x,y) to a list of defining points.
