@@ -2830,6 +2830,41 @@ test_attrib_lock_flags (void)
   return numfailed ();
 }
 
+// The z (30) of the first corner of a SOLID or TRACE is its elevation.
+static int
+test_dxf_solid_elevation (void)
+{
+  static const char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n"
+        "0\nSECTION\n2\nENTITIES\n"
+        "0\nSOLID\n5\n40\n100\nAcDbEntity\n8\n0\n100\nAcDbTrace\n"
+        "10\n0\n20\n0\n30\n2.5\n11\n2\n21\n0\n31\n2.5\n"
+        "12\n0\n22\n1\n32\n2.5\n13\n2\n23\n1\n33\n2.5\n"
+        "0\nTRACE\n5\n41\n100\nAcDbEntity\n8\n0\n100\nAcDbTrace\n"
+        "10\n0\n20\n0\n30\n-3\n11\n2\n21\n0\n31\n-3\n"
+        "12\n0\n22\n1\n32\n-3\n13\n2\n23\n1\n33\n-3\n"
+        "0\nENDSEC\n0\nEOF\n";
+  Bit_Chain dat = { 0 };
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *solid, *trace;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  dat.size = sizeof (dxf) - 1;
+  dwg_read_dxf (&dat, &dwg);
+  solid = first_object (&dwg, DWG_TYPE_SOLID);
+  trace = first_object (&dwg, DWG_TYPE_TRACE);
+  if (!solid || solid->tio.entity->tio.SOLID->elevation != 2.5)
+    fail ("dxf_solid_elevation: the SOLID elevation is not 2.5");
+  if (!trace || trace->tio.entity->tio.TRACE->elevation != -3.0)
+    fail ("dxf_solid_elevation: the TRACE elevation is not -3");
+  if (!numfailed ())
+    ok ("dxf_solid_elevation");
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
 /* GHSA-67c2-h2w2-32g4: rejecting a reused BLOCK_RECORD must not free
    the model-space object which remains owned by the drawing. */
 static int
@@ -4246,6 +4281,7 @@ main (int argc, char *argv[])
   error += test_dxf_xrecord_refs ();
   error += test_dxf_sat_v1 ();
   error += test_attrib_lock_flags ();
+  error += test_dxf_solid_elevation ();
   error += test_preR13_dxf_blocks_to_r2000 ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();

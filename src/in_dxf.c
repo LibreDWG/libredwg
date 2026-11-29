@@ -16784,9 +16784,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       if (strNE (name, "_3DFACE") && strNE (f->name, "scale")
                           && *f->type == '2')
                         {
-                          // The z (31) of a DIMENSION's 2D text_midpt (11) is
-                          // its elevation, a field with the same DXF code.
-                          if (strEQc (f->name, "text_midpt")
+                          // The z (31) of a DIMENSION's 2D text_midpt (11),
+                          // or the z (30) of a SOLID or TRACE corner1 (10), is
+                          // its elevation.
+                          if ((strEQc (f->name, "text_midpt")
+                               || strEQc (f->name, "corner1"))
                               && dwg_dynapi_entity_field (obj->name,
                                                           "elevation"))
                             {
