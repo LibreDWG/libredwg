@@ -131,6 +131,11 @@ EXPORT int point_in_polygon (const double x, const double y,
 EXPORT int polygon_in_polygon (const BITCODE_2BD *a, const BITCODE_BL na,
                                const BITCODE_2BD *b, const BITCODE_BL nb)
     __nonnull ((1, 3));
+// The SPLINE of a HATCH spline edge, in the OCS of the HATCH, with
+// malloc'ed ctrl_pts and fit_pts and the knots of the edge.  Returns 0 if
+// out of memory.
+EXPORT int hatch_edge_spline (const Dwg_HATCH_PathSeg *seg,
+                              Dwg_Entity_SPLINE *s) __nonnull ((1, 2));
 // The boundary of a HATCH path as a closed ring of points, curves within
 // rel_tol times its size.  Returns the number of points, or 0.
 EXPORT int hatch_path_points (const Dwg_HATCH_Path *path, const double rel_tol,
