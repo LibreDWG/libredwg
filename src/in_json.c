@@ -2232,7 +2232,8 @@ find_sizefield (const Dwg_DYNAPI_field *restrict fields,
   }                                                                           \
   break;
 
-// the size field in bits of the hex data of the sweep surface profiles
+// the size field in bits of the hex data of the surface profiles: the sweep
+// surfaces and the ACSH_LOFT_CLASS cross sections and guides
 static const char *
 json_surface_sizename (const char *restrict name, const char *restrict key)
 {
@@ -2247,6 +2248,8 @@ json_surface_sizename (const char *restrict name, const char *restrict key)
       if (strEQc (key, "pathdata"))
         return "pathdata_size";
     }
+  if (strEQc (name, "ACSH_LOFT_profile") && strEQc (key, "data"))
+    return "size";
   return NULL;
 }
 
