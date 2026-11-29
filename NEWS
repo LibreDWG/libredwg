@@ -9,6 +9,11 @@ Security fixes:
 
 Major features:
   * debugging -> unstable: LOFTEDSURFACE, ASSOCEDGEACTIONPARAM
+  * DXF in/out for the unstable ASSOCPATHACTIONPARAM and
+    ASSOC{EXTRUDED,LOFTED,REVOLVED,SWEPT}SURFACEACTIONBODY, with the
+    pre-r2013 AcDbAssocParamBasedActionBody values.
+  * ASSOCEDGEACTIONPARAM arcs and ellipses have the unknown_bd only
+    since r2013 (the r2004 composites failed to decode).
 
 Minor bugfixes / fuzzing fixes:
   *

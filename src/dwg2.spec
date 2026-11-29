@@ -4607,7 +4607,10 @@ DWG_OBJECT (ASSOCEDGEACTIONPARAM)
           SUB_FIELD_BD (curves[rcount1], radius, 40);
           SUB_FIELD_BD (curves[rcount1], start_angle, 40);
           SUB_FIELD_BD (curves[rcount1], end_angle, 40);
-          SUB_FIELD_BD (curves[rcount1], unknown_bd, 40);
+          SINCE (R_2013b)
+          {
+            SUB_FIELD_BD (curves[rcount1], unknown_bd, 40);
+          }
           break;
         case 17: // ellipse
           SUB_FIELD_3BD (curves[rcount1], pt, 10);
@@ -4617,7 +4620,10 @@ DWG_OBJECT (ASSOCEDGEACTIONPARAM)
           SUB_FIELD_BD (curves[rcount1], minor_radius, 40);
           SUB_FIELD_BD (curves[rcount1], start_angle, 40);
           SUB_FIELD_BD (curves[rcount1], end_angle, 40);
-          SUB_FIELD_BD (curves[rcount1], unknown_bd, 40);
+          SINCE (R_2013b)
+          {
+            SUB_FIELD_BD (curves[rcount1], unknown_bd, 40);
+          }
           break;
         case 23: // 3d line segment
           SUB_FIELD_3BD (curves[rcount1], pt, 10);

@@ -3798,6 +3798,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       const Dwg_DYNAPI_field *f;
       uint32_t sab_min = 0, sab_max = 0;
       int saw_sab_size = 0;
+      char subclass_ctx[48] = "";
 
       memset (name, 0, sizeof (name));
       JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
@@ -4335,6 +4336,8 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             {
               LOG_TRACE ("_subclass: %.*s\n", t->end - t->start,
                          &dat->chain[t->start]);
+              snprintf (subclass_ctx, sizeof (subclass_ctx), "%.*s",
+                        t->end - t->start, &dat->chain[t->start]);
               tokens->index++;
               JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
             }
@@ -4522,6 +4525,37 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                           && _set_struct_field (dat, obj, tokens, ctx,
                                                 "MLEADER_AnnotContext",
                                                 &key[4], sf))
+                        continue;
+                    }
+                }
+              // The AcDbAssocParamBasedActionBody and
+              // AcDbAssocSurfaceActionBody structs are inlined with the
+              // subclass markers, and share the key names.
+              if (_obj && strstr (name, "SURFACEACTIONBODY")
+                  && memBEGINc (name, "ASSOC"))
+                {
+                  Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *_o
+                      = (Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *)_obj;
+                  const char *sub = NULL;
+                  void *ptr = NULL;
+                  if (strEQc (subclass_ctx, "AcDbAssocSurfaceActionBody"))
+                    {
+                      sub = "ASSOCSURFACEACTIONBODY";
+                      ptr = &_o->sab;
+                    }
+                  else if (strEQc (subclass_ctx,
+                                   "AcDbAssocParamBasedActionBody"))
+                    {
+                      sub = "ASSOCPARAMBASEDACTIONBODY";
+                      ptr = &_o->pab;
+                    }
+                  if (sub)
+                    {
+                      const Dwg_DYNAPI_field *sf
+                          = dwg_dynapi_subclass_fields (sub);
+                      if (sf
+                          && _set_struct_field (dat, obj, tokens, ptr, sub,
+                                                key, sf))
                         continue;
                     }
                 }
