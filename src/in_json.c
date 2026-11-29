@@ -2232,6 +2232,34 @@ find_sizefield (const Dwg_DYNAPI_field *restrict fields,
   }                                                                           \
   break;
 
+// A fixed BL or BLd array element key as out_edge[2] of a subclass: set it.
+// Returns the field, or NULL.
+static const Dwg_DYNAPI_field *
+json_fixed_array_elem (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
+                       char *restrict elems, const char *restrict subclass,
+                       char *restrict key1)
+{
+  const Dwg_DYNAPI_field *f1;
+  char *p = strchr (key1, '[');
+  long idx;
+  if (!p)
+    return NULL;
+  idx = strtol (p + 1, NULL, 10);
+  *p = '\0';
+  f1 = dwg_dynapi_subclass_field (subclass, key1);
+  if (f1 && (strEQc (f1->type, "BLd") || strEQc (f1->type, "BL")) && idx >= 0
+      && (size_t)(idx + 1) * sizeof (BITCODE_BL) <= f1->size
+      && tokens->tokens[tokens->index].type == JSMN_PRIMITIVE)
+    {
+      BITCODE_BL v = (BITCODE_BL)json_longlong (dat, tokens);
+      memcpy (&elems[f1->offset + idx * sizeof (BITCODE_BL)], &v, sizeof (v));
+      LOG_TRACE ("%s.%s[%ld]: " FORMAT_BL " [%s]\n", subclass, key1, idx, v,
+                 f1->type);
+      return f1;
+    }
+  return NULL;
+}
+
 // the size field in bits of the hex data of the surface profiles: the sweep
 // surfaces and the ACSH_LOFT_CLASS cross sections and guides
 static const char *
@@ -3420,6 +3448,24 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                                               key1, sfields))
                         ++tokens->index;
                     }
+                  // the embedded value is written without its own object:
+                  // code, u.bd, u.bl, ...
+                  else if (strEQc (subclass, "VALUEPARAM_vars")
+                           && (strEQc (key1, "code")
+                               || memBEGINc (key1, "u.")))
+                    {
+                      const Dwg_DYNAPI_field *vf
+                          = dwg_dynapi_subclass_field (subclass, "value");
+                      const Dwg_DYNAPI_field *vsf
+                          = dwg_dynapi_subclass_fields ("EvalVariant");
+                      f1 = vf;
+                      if (!vf || !vsf
+                          || !_set_struct_field (
+                              dat, obj, tokens,
+                              &elems[k * size_elem + vf->offset],
+                              "EvalVariant", key1, vsf))
+                        ++tokens->index;
+                    }
                   else if ((rest = strchr (key1, '.'))) // embedded struct
                     {
                       *rest = '\0';
@@ -3454,6 +3500,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                           free (subclass1);
                         }
                     }
+                  // a fixed array element, as out_edge[2]
+                  if (!f1)
+                    f1 = json_fixed_array_elem (
+                        dat, tokens, &elems[k * size_elem], subclass, key1);
                   if (!f1 || !f1->name) // not found
                     {
                       LOG_ERROR ("Unknown subclass field %s.%s", subclass,
