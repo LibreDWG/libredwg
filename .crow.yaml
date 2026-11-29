@@ -1,0 +1,74 @@
+# Crow CI (codefloe.com), ported from .github/workflows/main.yml.
+# Only the linux jobs. macOS, mingw and the qemu big-endian jobs need
+# runners or privileges (binfmt) which are not available here.
+when:
+  - event: [push, pull_request]
+    branch: [master, "smoke/*", "crow/*"]
+  - event: tag
+    ref: refs/tags/0.*
+
+# the 32bit and the sanitizer builds need x86_64 agents (arm64 ones exist)
+labels:
+  platform: linux/amd64
+
+matrix:
+  CONFIGURE_ARGS:
+    - CFLAGS="-O1 -fno-omit-frame-pointer -fsanitize=address -fno-var-tracking" --disable-bindings --disable-docs
+    - CC="clang"
+    - --disable-write --disable-docs
+    - --host=i686-linux-gnu --disable-bindings --disable-docs
+    - CFLAGS="-O2 -fno-omit-frame-pointer -fsanitize=undefined -fno-var-tracking" --disable-bindings --disable-docs --enable-check-less
+    - --enable-debug
+
+steps:
+  - name: linux
+    image: debian:stable
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+      CCACHE_DIR: /tmp/ccache
+    commands:
+      - apt-get -y update
+      - >-
+        apt-get -y install git build-essential autoconf automake libtool
+        pkg-config gperf texinfo help2man swig python3-dev libxml2-dev
+        libpcre2-dev perl ccache clang libasan8 libubsan1 libc6-dbg jq
+        parallel patch libxml2-utils python3-lxml xz-utils
+      - |
+        case "$CONFIGURE_ARGS" in
+          *i686-linux-gnu*)
+            dpkg --add-architecture i386
+            apt-get -y update
+            apt-get -y install gcc-i686-linux-gnu libc6:i386 ;;
+          *) apt-get -y install libplot-dev plotutils ;;
+        esac
+      - export PATH="/usr/lib/ccache:$PATH"
+      # LeakSanitizer cannot ptrace in the container, which fails the configure
+      # checks with: cannot run C compiled programs
+      - export ASAN_OPTIONS=detect_leaks=0
+      - sh autogen.sh
+      - sh -c "./configure $CONFIGURE_ARGS"
+      - make -j -s
+      # -fsanitize=address needs this with the high-entropy ASLR of newer
+      # kernels. Not possible in an unprivileged container, so ignore it.
+      - |
+        case "$CONFIGURE_ARGS" in
+          *--enable-debug*) ;;
+          *) make -j -s check ;;
+        esac
+
+  - name: linux-cmake
+    image: debian:stable
+    environment:
+      DEBIAN_FRONTEND: noninteractive
+    commands:
+      - apt-get -y update
+      - >-
+        apt-get -y install build-essential cmake autoconf automake libtool
+        pkg-config gperf python3 ccache libplot-dev plotutils jq parallel
+        libxml2-utils
+      - cmake -DCMAKE_C_COMPILER_LAUNCHER=ccache .
+      - make -j
+      - make -j test
+    when:
+      matrix:
+        CONFIGURE_ARGS: CC="clang"
