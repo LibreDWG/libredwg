@@ -198,6 +198,7 @@ TESTDATA = \
     test-data/2010/Ellipse.dwg \
     test-data/2010/Ellipse.jpg \
     test-data/2010/Ellipse.txt \
+    test-data/2010/HatchCurves.dxf \
     test-data/2010/Helix.dwg \
     test-data/2010/Helix.jpg \
     test-data/2010/Helix.txt \

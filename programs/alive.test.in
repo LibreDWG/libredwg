@@ -418,6 +418,25 @@ if test -f "./dwgplot${EXEEXT}"; then
             echo "dwgplot LargeArcs or OcsEllipses failure"
         fi
     fi
+    # 2010/HatchCurves.dxf is made with ezdxf: HATCH loops with a clockwise
+    # arc and elliptic arc, a spline of fit points only, and a tilted OCS.
+    # The points are ezdxf's, as libplot writes them.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o HatchCurves.dwg \
+           "$DATADIR/2010/HatchCurves.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg HatchCurves.dwg >HatchCurves.svg 2>/dev/null
+        if grep -q 'L2.8787,7.1213 ' HatchCurves.svg &&
+           grep -q 'points="19,6 ' HatchCurves.svg &&
+           grep -q 'C32.667,3.3333,' HatchCurves.svg &&
+           grep -q 'L7.0852,-2.0904 ' HatchCurves.svg
+        then
+            rm -f HatchCurves.dwg HatchCurves.svg
+        else
+            i=$((i+1))
+            echo "dwgplot HatchCurves failure"
+        fi
+    fi
 fi
 
 #run dwgread r11/ACEL10

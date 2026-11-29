@@ -69,7 +69,6 @@
 
 #define MAX_BLOCK_DEPTH 32
 // Segments of a full ellipse, and the minimum of an elliptical arc
-#define ELLIPSE_STEPS 96
 // Other SPLINEs through evaluated points, per knot span
 #define SPLINE_STEPS 16
 
@@ -477,15 +476,25 @@ path_ellipse_arc (const BITCODE_2DPOINT c, const BITCODE_2DPOINT p,
     }
 }
 
+// Begins a new path at x,y if first, else continues the path to it.
+static void
+path_to (const double x, const double y, const int first)
+{
+  if (first)
+    path_move (x, y);
+  else
+    path_line (x, y);
+}
+
 // The chain of Bezier curves of degree 2 or 3 of a SPLINE: exact.
 // Bezier curves are affine invariant, so transforming the control points
-// transforms the curve.
+// transforms the curve.  A new path if first, else continuing the path.
 static void
 path_bezier_chain (const BITCODE_3DPOINT *pts, const int num_curves,
-                   const int degree)
+                   const int degree, const int first)
 {
   int j;
-  path_move (pts[0].x, pts[0].y);
+  path_to (pts[0].x, pts[0].y, first);
   for (j = 0; j < num_curves; j++)
     {
       const BITCODE_3DPOINT *p = &pts[j * degree];
@@ -1161,7 +1170,7 @@ polyline_2d_spline (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
   if (!num_curves)
     return 0;
   set_pen (obj->tio.entity);
-  path_bezier_chain (bez, num_curves, degree);
+  path_bezier_chain (bez, num_curves, degree, 1);
   if (pline->flag & 1)
     path_close ();
   path_end ();
@@ -1333,9 +1342,25 @@ output_LWPOLYLINE (Dwg_Object *obj)
     }
 }
 
+// The point of a SPLINE in the plane of the drawing: a SPLINE entity is in
+// the WCS, a SPLINE edge of a HATCH in the OCS of the HATCH.
+static void
+spline_point (BITCODE_3DPOINT *pt, const Dwg_Entity_HATCH *hatch)
+{
+  BITCODE_2DPOINT p, w;
+  if (!hatch)
+    return;
+  p.x = pt->x;
+  p.y = pt->y;
+  transform_OCS_elevation (&w, p, hatch->elevation, hatch->extrusion);
+  pt->x = w.x;
+  pt->y = w.y;
+}
+
 // Other SPLINEs through evaluated points, SPLINE_STEPS per knot span.
 static void
-spline_path_points (const Dwg_Entity_SPLINE *spline)
+spline_path_points (const Dwg_Entity_SPLINE *spline,
+                    const Dwg_Entity_HATCH *hatch, const int first_path)
 {
   BITCODE_BL m;
   int first = 1;
@@ -1350,10 +1375,8 @@ spline_path_points (const Dwg_Entity_SPLINE *spline)
         {
           BITCODE_3DPOINT pt;
           spline_eval (&pt, spline, u0 + (u1 - u0) * i / SPLINE_STEPS);
-          if (first)
-            path_move (pt.x, pt.y);
-          else
-            path_line (pt.x, pt.y);
+          spline_point (&pt, hatch);
+          path_to (pt.x, pt.y, first && first_path);
           first = 0;
         }
     }
@@ -1374,15 +1397,15 @@ spline_fit_points_usable (const Dwg_Entity_SPLINE *spline)
 }
 
 static void
-spline_path_fit_points (const Dwg_Entity_SPLINE *spline)
+spline_path_fit_points (const Dwg_Entity_SPLINE *spline,
+                        const Dwg_Entity_HATCH *hatch, const int first)
 {
   BITCODE_BL i;
   for (i = 0; i < spline->num_fit_pts; i++)
     {
-      if (i)
-        path_line (spline->fit_pts[i].x, spline->fit_pts[i].y);
-      else
-        path_move (spline->fit_pts[i].x, spline->fit_pts[i].y);
+      BITCODE_3DPOINT pt = spline->fit_pts[i];
+      spline_point (&pt, hatch);
+      path_to (pt.x, pt.y, first && !i);
     }
 }
 
@@ -1402,33 +1425,46 @@ spline_bezier (const Dwg_Entity_SPLINE *spline, BITCODE_3DPOINT **pts)
   return num_curves;
 }
 
-// A SPLINE has no OCS: its points are in WCS, drawn in the XY plane.
-static void
-draw_spline (Dwg_Object *obj, const Dwg_Entity_SPLINE *spline)
+// The path of a SPLINE, in the WCS or in the OCS of a HATCH, a new one if
+// first, else continuing the path: its Bezier curves, else its evaluated
+// points, else its fit points.  The curve is computed in its own plane,
+// then mapped.  Returns 0 if there is nothing usable to draw.
+static int
+path_spline (const Dwg_Entity_SPLINE *spline, const Dwg_Entity_HATCH *hatch,
+             const int first)
 {
   BITCODE_3DPOINT *pts = NULL;
-  int num_curves;
-
-  if (entity_invisible (obj))
-    return;
-  num_curves = spline_bezier (spline, &pts);
+  int num_curves = spline_bezier (spline, &pts), i;
   if (num_curves && spline->degree != 2 && spline->degree != 3)
     {
       free (pts); // libplot has no Bezier curves of other degrees
       num_curves = 0;
     }
-  if (!num_curves && !spline_is_valid (spline)
-      && !spline_fit_points_usable (spline))
-    return; // nothing usable to draw
-  set_pen (obj->tio.entity);
   if (num_curves)
-    path_bezier_chain (pts, num_curves, spline->degree);
+    {
+      for (i = 0; i <= num_curves * spline->degree; i++)
+        spline_point (&pts[i], hatch);
+      path_bezier_chain (pts, num_curves, spline->degree, first);
+      free (pts);
+    }
   else if (spline_is_valid (spline))
-    spline_path_points (spline);
+    spline_path_points (spline, hatch, first);
+  else if (spline_fit_points_usable (spline))
+    spline_path_fit_points (spline, hatch, first);
   else
-    spline_path_fit_points (spline);
-  if (num_curves)
-    free (pts);
+    return 0;
+  return 1;
+}
+
+// A SPLINE has no OCS: its points are in WCS, drawn in the XY plane.
+static void
+draw_spline (Dwg_Object *obj, const Dwg_Entity_SPLINE *spline)
+{
+  if (entity_invisible (obj))
+    return;
+  set_pen (obj->tio.entity);
+  if (!path_spline (spline, NULL, 1))
+    return; // nothing usable to draw
   if (spline->closed_b)
     path_close ();
   path_end ();
@@ -2117,16 +2153,68 @@ output_UNDERLAY (Dwg_Object *obj)
 
 /* HATCH: the boundary loops, solid ones filled */
 
-// The loop of a HATCH path as 2D points in the WCS. Circular and elliptical
-// arcs are sampled, a spline is its control polygon.
+/* A circular or elliptical arc edge of a HATCH, from the start to the end
+   parameter, its top view as the arc of c + cos t p + sin t q.  As in DXF,
+   a clockwise arc is defined in a mirrored system, which turns it into the
+   counter-clockwise arc from -end to -start, drawn in this order as
+   hatch_path_points does.  Equal parameters give the full ellipse. */
+static void
+hatch_arc_edge (const Dwg_Entity_HATCH *hatch, const Dwg_HATCH_PathSeg *seg,
+                const int first)
+{
+  BITCODE_2DPOINT ctr, major, minor, c, p, q, start;
+  double sweep, t0;
+  if (isnan (seg->start_angle) || isnan (seg->end_angle))
+    return;
+  if (seg->curve_type == 2) // CIRCULAR ARC
+    {
+      major.x = minor.y = seg->radius;
+      major.y = minor.x = 0.0;
+    }
+  else // ELLIPTICAL ARC: endpoint is the major axis, relative
+    {
+      major.x = seg->endpoint.x;
+      major.y = seg->endpoint.y;
+      minor.x = -seg->minor_major_ratio * major.y;
+      minor.y = seg->minor_major_ratio * major.x;
+    }
+  ctr.x = seg->center.x;
+  ctr.y = seg->center.y;
+  transform_OCS_elevation (&c, ctr, hatch->elevation, hatch->extrusion);
+  transform_OCS_2d (&p, major, hatch->extrusion);
+  transform_OCS_2d (&q, minor, hatch->extrusion);
+  sweep = fmod (seg->end_angle - seg->start_angle, 2 * M_PI);
+  if (sweep < 0.0)
+    sweep += 2 * M_PI;
+  if (sweep < 1e-12)
+    sweep = 2 * M_PI;
+  t0 = seg->is_ccw ? seg->start_angle : -seg->end_angle;
+  start = ellipse_at (c, p, q, t0);
+  path_to (start.x, start.y, first);
+  path_ellipse_arc (c, p, q, t0, sweep);
+}
+
+// A SPLINE edge of a HATCH: computed in the OCS, then mapped, as AutoCAD's
+// interpolation of fit points is not kept by the top view of a tilted OCS.
+static void
+hatch_spline_edge (const Dwg_Entity_HATCH *hatch, const Dwg_HATCH_PathSeg *seg,
+                   const int first)
+{
+  Dwg_Entity_SPLINE s;
+  if (!hatch_edge_spline (seg, &s))
+    return;
+  path_spline (&s, hatch, first);
+  free (s.ctrl_pts);
+  free (s.fit_pts);
+}
+
+// The loop of a HATCH path in the plane of the drawing: lines, exact arcs
+// and the curves of the splines.
 static void
 hatch_seg_points (const Dwg_Entity_HATCH *hatch, const Dwg_HATCH_PathSeg *seg,
                   const int first)
 {
   BITCODE_2DPOINT p, q;
-  BITCODE_BL j;
-  int k, steps;
-  double a0, a1, span;
   const BITCODE_2DPOINT zero = { 0.0, 0.0 };
   (void)zero;
 
@@ -2146,61 +2234,11 @@ hatch_seg_points (const Dwg_Entity_HATCH *hatch, const Dwg_HATCH_PathSeg *seg,
       path_line (q.x, q.y);
       break;
     case 2: // CIRCULAR ARC, angles in radians
-    case 3: // ELLIPTICAL ARC, endpoint is the major axis, relative
-      a0 = seg->start_angle;
-      a1 = seg->end_angle;
-      if (isnan (a0) || isnan (a1))
-        break;
-      if (seg->is_ccw) // counterclockwise from a0 to a1
-        {
-          span = fmod (a1 - a0, 2 * M_PI);
-          if (span <= 0.0)
-            span += 2 * M_PI;
-        }
-      else
-        {
-          span = -fmod (a0 - a1, 2 * M_PI);
-          if (span >= 0.0)
-            span -= 2 * M_PI;
-        }
-      steps = (int)ceil (ELLIPSE_STEPS * fabs (span) / (2 * M_PI));
-      if (steps < 8)
-        steps = 8;
-      for (k = 0; k <= steps; k++)
-        {
-          const double u = a0 + span * k / steps;
-          double x, y;
-          if (seg->curve_type == 2)
-            {
-              x = seg->center.x + seg->radius * cos (u);
-              y = seg->center.y + seg->radius * sin (u);
-            }
-          else // the major axis, and the minor axis rotated 90 degrees
-            {
-              const double mx = seg->endpoint.x, my = seg->endpoint.y;
-              x = seg->center.x + mx * cos (u)
-                  - my * seg->minor_major_ratio * sin (u);
-              y = seg->center.y + my * cos (u)
-                  + mx * seg->minor_major_ratio * sin (u);
-            }
-          p.x = x;
-          p.y = y;
-          transform_OCS_elevation (&q, p, hatch->elevation, hatch->extrusion);
-          if (first && !k)
-            path_move (q.x, q.y);
-          else
-            path_line (q.x, q.y);
-        }
+    case 3: // ELLIPTICAL ARC
+      hatch_arc_edge (hatch, seg, first);
       break;
     case 4: // SPLINE
-      for (j = 0; j < seg->num_control_points && seg->control_points; j++)
-        {
-          HATCH_PT (seg->control_points[j].point);
-          if (first && !j)
-            path_move (q.x, q.y);
-          else
-            path_line (q.x, q.y);
-        }
+      hatch_spline_edge (hatch, seg, first);
       break;
     default:
       break;
