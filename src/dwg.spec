@@ -972,8 +972,8 @@ DWG_ENTITY (VERTEX_2D)
      the encoder routine with the compression technique described in
      the spec. --Juca */
     DXF_OR_PRINT {
-      FIELD_BD0 (start_width, 40);
-      FIELD_BD0 (end_width, 41);
+      FIELD_BD (start_width, 40);
+      FIELD_BD (end_width, 41);
     }
     DECODER
     {
