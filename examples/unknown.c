@@ -836,6 +836,7 @@ main (int argc, char *argv[])
   unsigned long sum_filled = 0, sum_size = 0;
   char *class = NULL;
   char *file = NULL;
+  char *outdir = NULL; // where to write the .pi files, i.e. the srcdir
 #define MAX_CLASSES 200
 #define MAX_VERSIONS 32
   char *classes[MAX_CLASSES]; // create files per classes
@@ -845,13 +846,17 @@ main (int argc, char *argv[])
   #include "alldxf_2.inc"
   // clang-format on
 
-  if (argc > 2 && strEQc (argv[i], "--class"))
+  for (; i + 1 < (unsigned)argc; i += 2)
     {
-      class = argv[i + 1];
-      i = 3;
+      if (strEQc (argv[i], "--class"))
+        class = argv[i + 1];
+      else if (strEQc (argv[i], "--file"))
+        file = argv[i + 1];
+      else if (strEQc (argv[i], "--outdir"))
+        outdir = argv[i + 1];
+      else
+        break;
     }
-  if (argc - i >= 2 && strEQc (argv[i], "--file"))
-    file = argv[i + 1];
   // process per class, not per logged instances.
   if (!class)
     {
@@ -890,7 +895,12 @@ main (int argc, char *argv[])
       // dirname should be examples, but can also be examples/.libs
       dn = dirname (argv[0]);
       printf ("dirname(%s): %s\n", argv[0], dn);
-      if (dn && strstr (dn, "/examples/.libs"))
+      if (outdir)
+        {
+          strcpy (pi_fn, outdir);
+          strcat (pi_fn, "/");
+        }
+      else if (dn && strstr (dn, "/examples/.libs"))
         {
           size_t l = strlen (dn);
           strcpy (pi_fn, dn);

@@ -34,7 +34,7 @@ FIELD_BL (num_deps, 90);	// 1 [15,24]
 HOLE([25,31],1010100) len = 7
 FIELD_BL (sab_l2, 90);	// 7 [32,41]
 HOLE([42,80],010101010000000001100100000010100001110) len = 39
-FIELD_H ([], 330);	// 4.2.50D [81,104]
+FIELD_H (readdeps, 330);	// 4.2.50D [81,104]
 HOLE([105,105],0) len = 1
 ----------------
 Todo: 18 + 54 = 72, Missing: 33
@@ -78,7 +78,7 @@ Joint in order: solved, cost=0
   FIELD_BL (pab_l4, 90);	// #7 0 s1:[25,26]
   FIELD_BL (pab_l5, 90);	// #8 0 s1:[27,28]
   FIELD_BL (sab_status, 90);	// #9 0 s1:[29,30]
-  FIELD_H (unknown, 330);	// #10 4.2.50D s1:[81,104]
+  FIELD_H (readdeps, 330);	// #10 4.2.50D s1:[81,104]
   FIELD_B (sab_b1, 290);	// #11 0 s1:[31,31]
   FIELD_BL (sab_l2, 90);	// #12 7 s1:[32,41]
   FIELD_B (sab_b2, 290);	// #13 0 s1:[42,42]

@@ -241,9 +241,9 @@ static struct _unknown_field unknown_dxf_ACDBASSOCPERSSUBENTMANAGER_362[] = {
     { 90, "1", NULL, 0, BITS_UNKNOWN, "unknown_bl34", 8, {-1,-1,-1,-1,-1} },
     { 90, "2", NULL, 0, BITS_UNKNOWN, "unknown_bl35", 6, {-1,-1,-1,-1,-1} },
     { 90, "3", NULL, 0, BITS_UNKNOWN, "unknown_bl36", 6, {-1,-1,-1,-1,-1} },
-    { 90, "1", NULL, 0, BITS_UNKNOWN, "", 8, {-1,-1,-1,-1,-1} },
-    { 90, "1", NULL, 0, BITS_UNKNOWN, "", 8, {-1,-1,-1,-1,-1} },
-    { 90, "0", NULL, 0, BITS_UNKNOWN, "", 12, {-1,-1,-1,-1,-1} },
+    { 90, "1", NULL, 0, BITS_UNKNOWN, "class_version", 8, {-1,-1,-1,-1,-1} },
+    { 90, "1", NULL, 0, BITS_UNKNOWN, "class_version", 8, {-1,-1,-1,-1,-1} },
+    { 90, "0", NULL, 0, BITS_UNKNOWN, "class_version", 12, {-1,-1,-1,-1,-1} },
     { 290, "0", NULL, 0, BITS_UNKNOWN, "unknown_b37", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

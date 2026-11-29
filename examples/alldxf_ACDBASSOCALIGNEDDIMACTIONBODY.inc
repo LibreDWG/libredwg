@@ -16,11 +16,11 @@ static struct _unknown_field unknown_dxf_ACDBASSOCALIGNEDDIMACTIONBODY_277[] = {
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l4", 6, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l5", 6, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_status", 6, {-1,-1,-1,-1,-1} },
-    { 330, "397", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
+    { 330, "397", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
     { 100, "ACDBASSOCALIGNEDDIMACTIONBODY", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_l2", 6, {-1,-1,-1,-1,-1} },
-    { 330, "0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 330, "393", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
+    { 330, "0", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
+    { 330, "393", NULL, 0, BITS_UNKNOWN, "readdeps", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDBASSOCALIGNEDDIMACTIONBODY 392 in test/test-data/example_2004.dxf */
@@ -37,11 +37,11 @@ static struct _unknown_field unknown_dxf_ACDBASSOCALIGNEDDIMACTIONBODY_278[] = {
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l4", 6, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l5", 6, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_status", 6, {-1,-1,-1,-1,-1} },
-    { 330, "397", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
+    { 330, "397", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
     { 100, "ACDBASSOCALIGNEDDIMACTIONBODY", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_l2", 6, {-1,-1,-1,-1,-1} },
-    { 330, "0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 330, "393", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
+    { 330, "0", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
+    { 330, "393", NULL, 0, BITS_UNKNOWN, "readdeps", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDBASSOCALIGNEDDIMACTIONBODY 392 in test/test-data/example_2007.dxf */
@@ -58,11 +58,11 @@ static struct _unknown_field unknown_dxf_ACDBASSOCALIGNEDDIMACTIONBODY_279[] = {
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l4", 6, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l5", 6, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_status", 6, {-1,-1,-1,-1,-1} },
-    { 330, "397", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
+    { 330, "397", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
     { 100, "ACDBASSOCALIGNEDDIMACTIONBODY", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "sab_l2", 6, {-1,-1,-1,-1,-1} },
-    { 330, "0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 330, "393", NULL, 0, BITS_UNKNOWN, "", 2, {-1,-1,-1,-1,-1} },
+    { 330, "0", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
+    { 330, "393", NULL, 0, BITS_UNKNOWN, "readdeps", 2, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };
 /* ACDBASSOCALIGNEDDIMACTIONBODY 392 in test/test-data/example_2013.dxf */
@@ -72,10 +72,10 @@ static struct _unknown_field unknown_dxf_ACDBASSOCALIGNEDDIMACTIONBODY_280[] = {
     { 100, "AcDbAssocActionBody", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 90, "2", NULL, 0, BITS_UNKNOWN, "aab_version", 1, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_status", 2, {-1,-1,-1,-1,-1} },
-    { 330, "397", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
+    { 330, "397", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
     { 100, "ACDBASSOCALIGNEDDIMACTIONBODY", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
     { 90, "0", NULL, 0, BITS_UNKNOWN, "pab_l2", 2, {-1,-1,-1,-1,-1} },
-    { 330, "0", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
-    { 330, "393", NULL, 0, BITS_UNKNOWN, "", 1, {-1,-1,-1,-1,-1} },
+    { 330, "0", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
+    { 330, "393", NULL, 0, BITS_UNKNOWN, "readdeps", 1, {-1,-1,-1,-1,-1} },
     { 0, NULL, NULL, 0, BITS_UNKNOWN, NULL, 0, {-1,-1,-1,-1,-1}}
 };

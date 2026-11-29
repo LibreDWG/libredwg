@@ -115,28 +115,27 @@ unknown:
 	-mv examples/alldwg.skip examples/alldwg.skip~
 	$(MAKE) -C src bits.lo common.lo codepages.lo && \
 	  $(MAKE) -C examples unknown$(EXEEXT) bd$(EXEEXT) bits$(EXEEXT) && \
-	  $(LTEXEC) examples/unknown$(EXEEXT) >examples/$(UNKNOWN_LOG) 2>examples/$(UNKNOWN_SKIP)
+	  $(LTEXEC) examples/unknown$(EXEEXT) --outdir $(abs_srcdir)/examples \
+	    >examples/$(UNKNOWN_LOG) 2>examples/$(UNKNOWN_SKIP)
 	if test -s examples/alldwg.skip; then true; \
 	else mv examples/alldwg.skip~ examples/alldwg.skip; fi
 if HAVE_PICAT
-if !HAVE_INSRCDIR
-	test -e examples/unknown.pi || ln -s $(abs_srcdir)/examples/unknown.pi unknown.pi
-endif
+# the .pi and .pi.log files are in the srcdir, with unknown.pi
 if HAVE_PARALLEL
-	-rm examples/*.pi.tmplog 2>/dev/null
-	echo $(PARALLEL) $(TIMEOUT_60) $(PICAT) "{} \\>{}.tmplog ::: examples/[A-Z]*.pi"
-	-$(PARALLEL) $(TIMEOUT_60) $(PICAT) {} \>{}.tmplog ::: examples/[A-Z]*.pi
-	-for f in examples/*.pi.tmplog; do \
+	-rm $(srcdir)/examples/*.pi.tmplog 2>/dev/null
+	echo $(PARALLEL) $(TIMEOUT_60) $(PICAT) -s 2000000000 "{} \\>{}.tmplog ::: $(srcdir)/examples/[A-Z]*.pi"
+	-$(PARALLEL) $(TIMEOUT_60) $(PICAT) -s 2000000000 {} \>{}.tmplog ::: $(srcdir)/examples/[A-Z]*.pi
+	-for f in $(srcdir)/examples/*.pi.tmplog; do \
 	   if test -n "`grep 'Most probable result:' $$f`"; then \
-	     mv $$f examples/`basename $$f .tmplog`.log; fi; done
-	-rm examples/*.pi.tmplog 2>/dev/null
+	     mv $$f $(srcdir)/examples/`basename $$f .tmplog`.log; fi; done
+	-rm $(srcdir)/examples/*.pi.tmplog 2>/dev/null
 else
-	-for f in examples/[A-Z]*.pi; do \
+	-for f in $(srcdir)/examples/[A-Z]*.pi; do \
 	  echo $(TIMEOUT_60) picat $$f; \
-	  $(TIMEOUT_60) $(PICAT) $$f >$$f.tmplog; \
+	  $(TIMEOUT_60) $(PICAT) -s 2000000000 $$f >$$f.tmplog; \
 	  if test -n "`grep 'Most probable result:' $$f.tmplog`"; then \
 	    mv $$f.tmplog $$f.log; fi; done
-	-rm examples/[A-Z]*.pi.tmplog 2>/dev/null
+	-rm $(srcdir)/examples/[A-Z]*.pi.tmplog 2>/dev/null
 endif
 endif
 

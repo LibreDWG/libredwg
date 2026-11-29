@@ -389,9 +389,9 @@ def(4, Data) =>
     ,new_struct('BL90', ["0100000001", '1', [], "unknown_bl34", 90])
     ,new_struct('BL90', ["0100000010", '2', [], "unknown_bl35", 90])
     ,new_struct('BL90', ["0100000011", '3', [], "unknown_bl36", 90])
-    ,new_struct('BL90', ["0100000001", '1', [], "", 90])
-    ,new_struct('BL90', ["0100000001", '1', [], "", 90])
-    ,new_struct('BL90', ["10", '0', [], "", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "class_version", 90])
+    ,new_struct('BL90', ["0100000001", '1', [], "class_version", 90])
+    ,new_struct('BL90', ["10", '0', [], "class_version", 90])
     ,new_struct('B290', ["0", '0', [], "unknown_b37", 290])
       ]
     ]

@@ -405,32 +405,61 @@ norm(K) = N =>
   if list(K) then N = K else N = [K] end.
 
 % A token of a sample is [Key, Idxs, Count]: the field key (the name, e.g.
-% BL90) with the field index, or a run of Count>1 repeated blocks of fields
+% BL90) with the field index, or a run of Count>0 repeated blocks of fields
 % with the list of keys as key and all field indices.
-compress(Keys) = Toks =>
+% Vectors: a num_ field with the value V, directly followed by exactly V
+% blocks of the same fields (handles, 2RD, 3BD points), are a repeated block
+% with the count V. With V=1 only for blocks known from other vectors, as any
+% field would match. Else runs of the same block are repeated blocks.
+% Known are the blocks of the repeated blocks of all samples.
+compress(Fl, Known) = Toks =>
+  Keys = [F.name : F in Fl],
   N = Keys.length,
   I = 1,
   Toks1 = [],
   while (I <= N)
-    BestP = 0,
-    BestR = 1,
-    foreach (P in 1 .. 6, I + 2*P - 1 <= N)
-      R = repeat_count(Keys, I, P, N),
-      if R >= 2, P*R > BestP*BestR then
-        BestP := P,
-        BestR := R
-      end
-    end,
-    if BestP > 0 then
-      Blk = Keys.slice(I, I + BestP - 1),
-      Toks1 := Toks1 ++ [[Blk, [J : J in I .. I + BestP*BestR - 1], BestR]],
-      I := I + BestP*BestR
+    Vec = vector_len(Fl, Keys, I, N, Known),
+    if Vec != [] then
+      [VP, VV] = Vec,
+      Toks1 := Toks1 ++ [[Keys[I], [I], 0],
+                         [Keys.slice(I + 1, I + VP),
+                          [J : J in I + 1 .. I + VP*VV], VV]],
+      I := I + 1 + VP*VV
     else
-      Toks1 := Toks1 ++ [[Keys[I], [I], 0]],
-      I := I + 1
+      BestP = 0,
+      BestR = 1,
+      foreach (P in 1 .. 6, I + 2*P - 1 <= N)
+        R = repeat_count(Keys, I, P, N),
+        if R >= 2, P*R > BestP*BestR then
+          BestP := P,
+          BestR := R
+        end
+      end,
+      if BestP > 0 then
+        Blk = Keys.slice(I, I + BestP - 1),
+        Toks1 := Toks1 ++ [[Blk, [J : J in I .. I + BestP*BestR - 1], BestR]],
+        I := I + BestP*BestR
+      else
+        Toks1 := Toks1 ++ [[Keys[I], [I], 0]],
+        I := I + 1
+      end
     end
   end,
   Toks = Toks1.
+
+% [Blocksize, Count] if the field I is the count of a vector, else []
+vector_len(Fl, Keys, I, N, Known) = R =>
+  R1 = [],
+  V = num_of(Fl[I]),
+  if V != none, V >= 1, V =< 500 then
+    foreach (P in 1 .. 6, R1 == [], I + V*P <= N)
+      Blk = Keys.slice(I + 1, I + P),
+      if repeat_count(Keys, I + 1, P, N) == V, (V >= 2 ; member(Blk, Known)) then
+        R1 := [P, V]
+      end
+    end
+  end,
+  R = R1.
 
 repeat_count(Keys, I, P, N) = R =>
   R1 = 1,
@@ -704,7 +733,8 @@ combine(Class, Version, Samples, Solved) =>
   NS = Samples.length,
   Fs = [R[1] : R in Solved],
   Cs = [R[2] : R in Solved],
-  Toks = [compress([F.name : F in Fl]) : Fl in Fs],
+  Known = remove_dups([T[1] : Fl in Fs, T in compress(Fl, []), T[3] > 0]),
+  Toks = [compress(Fl, Known) : Fl in Fs],
   Slots = expand_slots(align(Toks, NS)),
   nl,
   println("Combine all samples:"),

@@ -344,9 +344,9 @@ Joint not in order: too many candidate positions, kept the single solutions
   FIELD_BL (unknown, 90);	// #5 0 s1:[21,22] s2:?
   FIELD_BL (unknown, 90);	// #6 4 s1:[23,32] s2:[23,32]
   FIELD_TU (unknown, 1);	// #7 AcDbAssocArrayItem s1:[1267,1564] s2:[4989,5286]
+  FIELD_BL (unknown, 90);	// #8 0 s1:[33,34] s2:?
   if (unknown#6 == 10)	// 1/2 samples: [2]
     {
-      FIELD_BL (unknown, 90);	// #8 0 s2:?
       FIELD_BL (unknown, 90);	// #9 0 s2:?
       FIELD_BL (unknown, 90);	// #10 0 s2:?
       FIELD_BL (unknown, 90);	// #11 0 s2:?
@@ -400,77 +400,75 @@ Joint not in order: too many candidate positions, kept the single solutions
       FIELD_BD (unknown, 40);	// #53 -1.0 s2:[2309,2374]
       FIELD_H (unknown, 330);	// #54 4.2.42E s2:[5432,5455]
     }
-  FIELD_BL (unknown, 90);	// #55 0 s1:[33,34] s2:?
-  // ?? 0..86 unknown bits
-  FIELD_BL (unknown, 90);	// #56 0 s1:[35,36] s2:[2461,2470]
-  FIELD_BL (unknown, 90);	// #57 0 s1:[37,38] s2:?
-  FIELD_BL (unknown, 90);	// #58 0 s1:[39,40] s2:?
-  FIELD_BL (unknown, 90);	// #59 8 s1:[41,50] s2:?
-  if (unknown#59 == 12)	// 1/2 samples: [2]
+  REPEAT (/* ?? */, [BL90])	// counts [4,5]
     {
-      FIELD_BD (unknown, 40);	// #60 -0.587785252292473 s2:?
+      FIELD_BL (unknown, 90);	// 0
     }
-  FIELD_H (unknown, 330);	// #61 4.2.1084 s1:? s2:[5456,5479]
-  FIELD_BL (unknown, 90);	// #62 0 s1:[51,52] s2:?
-  FIELD_BL (unknown, 90);	// #63 0 s1:[53,54] s2:?
+  if (unknown#6 == 10)	// 1/2 samples: [2]
+    {
+      FIELD_BD (unknown, 40);	// #56 -0.587785252292473 s2:?
+    }
+  FIELD_H (unknown, 330);	// #57 4.2.1084 s1:? s2:[5456,5479]
+  FIELD_BL (unknown, 90);	// #58 0 s1:[51,52] s2:?
+  FIELD_BL (unknown, 90);	// #59 0 s1:[53,54] s2:?
   // ?? 0..6 unknown bits
-  FIELD_BL (unknown, 90);	// #64 1 s1:[61,70] s2:?
-  FIELD_BL (unknown, 90);	// #65 0 s1:[71,72] s2:?
-  FIELD_BL (unknown, 90);	// #66 8 s1:[73,82] s2:?
-  if (unknown#66 == 8)	// 1/2 samples: [1]
+  FIELD_BL (unknown, 90);	// #60 1 s1:[61,70] s2:?
+  FIELD_BL (unknown, 90);	// #61 0 s1:[71,72] s2:?
+  FIELD_BL (unknown, 90);	// #62 8 s1:[73,82] s2:?
+  if (unknown#62 == 8)	// 1/2 samples: [1]
     {
       // ?? 54 unknown bits
-      FIELD_BD (unknown, 21);	// #67 -65.0 s1:[149,214]
+      FIELD_BD (unknown, 21);	// #63 -65.0 s1:[149,214]
     }
-  if (unknown#66 == 12)	// 1/2 samples: [2]
+  if (unknown#62 == 12)	// 1/2 samples: [2]
     {
-      FIELD_BD (unknown, 40);	// #68 0.9510565162951535 s2:[853,918]
+      FIELD_BD (unknown, 40);	// #64 0.9510565162951535 s2:[853,918]
       // ?? 590 unknown bits
-      FIELD_BD (unknown, 40);	// #69 2428.781151786193 s2:[3061,3126]
-      FIELD_BD (unknown, 40);	// #70 -0.9510565162951535 s2:[3127,3192]
+      FIELD_BD (unknown, 40);	// #65 2428.781151786193 s2:[3061,3126]
+      FIELD_BD (unknown, 40);	// #66 -0.9510565162951535 s2:[3127,3192]
     }
-  FIELD_H (unknown, 330);	// #71 4.2.1085 s1:[1614,1637] s2:[5480,5503]
+  FIELD_H (unknown, 330);	// #67 4.2.1085 s1:[1614,1637] s2:[5480,5503]
   // ?? 0..5 unknown bits
-  FIELD_BL (unknown, 90);	// #72 0 s1:[88,89] s2:?
+  FIELD_BL (unknown, 90);	// #68 0 s1:[88,89] s2:?
   // ?? 0..3 unknown bits
-  FIELD_BL (unknown, 90);	// #73 0 s1:[93,94] s2:?
+  FIELD_BL (unknown, 90);	// #69 0 s1:[93,94] s2:?
   // ?? 0..6 unknown bits
-  FIELD_BL (unknown, 90);	// #74 2 s1:[221,230] s2:?
-  FIELD_BL (unknown, 90);	// #75 0 s1:[231,232] s2:?
-  FIELD_BL (unknown, 90);	// #76 8 s1:[233,242] s2:?
-  if (unknown#76 == 8)	// 1/2 samples: [1]
+  FIELD_BL (unknown, 90);	// #70 2 s1:[221,230] s2:?
+  FIELD_BL (unknown, 90);	// #71 0 s1:[231,232] s2:?
+  FIELD_BL (unknown, 90);	// #72 8 s1:[233,242] s2:?
+  if (unknown#72 == 8)	// 1/2 samples: [1]
     {
       // ?? 54 unknown bits
-      FIELD_BD (unknown, 21);	// #77 -130.0 s1:[309,374]
+      FIELD_BD (unknown, 21);	// #73 -130.0 s1:[309,374]
     }
-  if (unknown#76 == 12)	// 1/2 samples: [2]
+  if (unknown#72 == 12)	// 1/2 samples: [2]
     {
-      FIELD_BD (unknown, 40);	// #78 0.9510565162951536 s2:[1295,1360]
+      FIELD_BD (unknown, 40);	// #74 0.9510565162951536 s2:[1295,1360]
       // ?? 374 unknown bits
-      FIELD_BD (unknown, 40);	// #79 2428.781151786193 s2:[3567,3632]
-      FIELD_BD (unknown, 40);	// #80 -0.9510565162951536 s2:[3633,3698]
+      FIELD_BD (unknown, 40);	// #75 2428.781151786193 s2:[3567,3632]
+      FIELD_BD (unknown, 40);	// #76 -0.9510565162951536 s2:[3633,3698]
     }
-  FIELD_H (unknown, 330);	// #81 4.2.1086 s1:[1638,1661] s2:[5504,5527]
+  FIELD_H (unknown, 330);	// #77 4.2.1086 s1:[1638,1661] s2:[5504,5527]
   // ?? 0..5 unknown bits
-  FIELD_BL (unknown, 90);	// #82 0 s1:[248,249] s2:?
+  FIELD_BL (unknown, 90);	// #78 0 s1:[248,249] s2:?
   // ?? 3..152 unknown bits
-  FIELD_BL (unknown, 90);	// #83 0 s1:[253,254] s2:[3851,3860]
+  FIELD_BL (unknown, 90);	// #79 0 s1:[253,254] s2:[3851,3860]
   // ?? 0..6 unknown bits
-  FIELD_BL (unknown, 90);	// #84 3 s1:[381,390] s2:?
-  FIELD_BL (unknown, 90);	// #85 0 s1:[391,392] s2:?
-  FIELD_BL (unknown, 90);	// #86 8 s1:[393,402] s2:?
-  if (unknown#86 == 8)	// 1/2 samples: [1]
+  FIELD_BL (unknown, 90);	// #80 3 s1:[381,390] s2:?
+  FIELD_BL (unknown, 90);	// #81 0 s1:[391,392] s2:?
+  FIELD_BL (unknown, 90);	// #82 8 s1:[393,402] s2:?
+  if (unknown#82 == 8)	// 1/2 samples: [1]
     {
       // ?? 66 unknown bits
-      FIELD_BD (unknown, 21);	// #87 -195.0 s1:[469,534]
+      FIELD_BD (unknown, 21);	// #83 -195.0 s1:[469,534]
     }
-  if (unknown#86 == 12)	// 1/2 samples: [2]
+  if (unknown#82 == 12)	// 1/2 samples: [2]
     {
       // ?? 178 unknown bits
-      FIELD_BD (unknown, 40);	// #88 0.8090169943749473 s2:[211,276]
-      FIELD_BD (unknown, 40);	// #89 0.8090169943749473 s2:[211,276]
+      FIELD_BD (unknown, 40);	// #84 0.8090169943749473 s2:[211,276]
+      FIELD_BD (unknown, 40);	// #85 0.8090169943749473 s2:[211,276]
     }
-  FIELD_H (unknown, 330);	// #90 4.2.1087 s1:[1662,1685] s2:[5528,5551]
+  FIELD_H (unknown, 330);	// #86 4.2.1087 s1:[1662,1685] s2:[5528,5551]
   REPEAT (/* ?? */, [BD40])	// counts [1,2]
     {
       FIELD_BD (unknown, 40);	// 780.3495272903488

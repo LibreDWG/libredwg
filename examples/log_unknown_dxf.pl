@@ -47,7 +47,8 @@ use constant DBL     => 6;
 use B();
 
 #require dirname(__FILE__)."/unstable.pm";
-my $dir = dirname(__FILE__);
+my $dir  = dirname(__FILE__);
+my %SPEC = load_spec( map {"$dir/../src/$_"} qw(dwg.spec dwg2.spec) );
 open my $f0,  ">", "$dir/alldxf_0.inc" or die "$!";
 open my $f1a, ">", "$dir/alldxf_1.inc" or die "$!";
 open my $f2,  ">", "$dir/alldxf_2.inc" or die "$!";
@@ -1595,32 +1596,36 @@ my $known = {
         71  => 'flags',
         40  => 'horiz_cell_margin',
         41  => 'vert_cell_margin',
-        280 => 'title_suppressed',
-        281 => 'header_suppressed',
+        280 => 'is_title_suppressed',
+        281 => 'is_header_suppressed',
+
+        # the rowstyles are data_rowstyle, title_rowstyle and header_rowstyle
         7   => 'rowstyles.text_style',
         140 => 'rowstyles.text_height',
         170 => 'rowstyles.text_alignment',
         62  => 'rowstyles.text_color',
         63  => 'rowstyles.fill_color',
         283 => 'rowstyles.has_bgcolor',
-        274 => 'rowstyles.borders.linewt',
-        284 => 'rowstyles.borders.visible',
-        264 => 'rowstyles.borders.color',
-        275 => 'rowstyles.borders.linewt',
-        285 => 'rowstyles.borders.visible',
-        265 => 'rowstyles.borders.color',
-        276 => 'rowstyles.borders.linewt',
-        286 => 'rowstyles.borders.visible',
-        266 => 'rowstyles.borders.color',
-        277 => 'rowstyles.borders.linewt',
-        287 => 'rowstyles.borders.visible',
-        267 => 'rowstyles.borders.color',
-        278 => 'rowstyles.borders.linewt',
-        288 => 'rowstyles.borders.visible',
-        268 => 'rowstyles.borders.color',
-        279 => 'rowstyles.borders.linewt',
-        289 => 'rowstyles.borders.visible',
-        269 => 'rowstyles.borders.color',
+
+        # borders: top, hor, bot, left, vert, right
+        274 => 'rowstyles.top_border.linewt',
+        284 => 'rowstyles.top_border.visible',
+        64  => 'rowstyles.top_border.color',
+        275 => 'rowstyles.hor_border.linewt',
+        285 => 'rowstyles.hor_border.visible',
+        65  => 'rowstyles.hor_border.color',
+        276 => 'rowstyles.bot_border.linewt',
+        286 => 'rowstyles.bot_border.visible',
+        66  => 'rowstyles.bot_border.color',
+        277 => 'rowstyles.left_border.linewt',
+        287 => 'rowstyles.left_border.visible',
+        67  => 'rowstyles.left_border.color',
+        278 => 'rowstyles.vert_border.linewt',
+        288 => 'rowstyles.vert_border.visible',
+        68  => 'rowstyles.vert_border.color',
+        279 => 'rowstyles.right_border.linewt',
+        289 => 'rowstyles.right_border.visible',
+        69  => 'rowstyles.right_border.color',
         90  => 'rowstyles.data_type',
         91  => 'rowstyles.unit_type',
         1   => 'rowstyles.format_string',
@@ -2371,7 +2376,7 @@ while (<>) {
     # linear search in dxf file for this obj-handle
 
     my ( $foundhdl, @FIELD, $in_entity );
-    my ( $react, $xdict, $seen100, @avail, @availcopy );
+    my ( $react, $xdict, $seen100, @avail, @availcopy, %seen );
 
     if ( !$f or $fdxf ne $prevdxf ) {
         close $f if $f;
@@ -2537,6 +2542,24 @@ while (<>) {
             elsif ( $code == 7 ) {
                 $name = "ltype";
             }
+
+            # the same codes repeat for each embedded struct and in repeats
+            my $k = $seen{ $code + 0 }++;
+            if ( $obj eq 'TABLESTYLE' ) {
+                $name = tablestyle_name( $code, $k, \@availcopy, $name );
+            }
+            if (   $name eq ""
+                && $code != 100
+                && $code != 102
+                && $code < 1000 )
+            {
+                # name of the first occurrence, with a new index. Else
+                # the name of the field with this code in the dwg.spec
+                $name
+                    = reuse_name( $code, $k, \@availcopy )
+                    || spec_name( $obj, $code, $k )
+                    || point_name( $obj, $code, $k, \@availcopy );
+            }
             if ( $in_entity && is_common_entity( $code, $v, $name ) ) {
                 push @FIELD, [ $code, $v, $name, 1 ];
             }
@@ -2663,6 +2686,116 @@ sub dxf_type {
     }
     warn "unknown DXF code $code\n";
     return UNKNOWN;
+}
+
+# The TABLESTYLE has 3 rowstyles with the same dxf codes: data, title, header.
+# $k is the number of previous occurrences of this code.
+sub tablestyle_name {
+    my ( $code, $k, $known, $name ) = @_;
+    for ( my $j = 0; $j < @$known; $j += 2 ) {
+        next if $known->[$j] != $code;
+        my $n = $known->[ $j + 1 ];
+        return $name if $n !~ /^rowstyles\./;
+        my @rs = qw(data_rowstyle title_rowstyle header_rowstyle);
+        my $rs = defined $rs[$k] ? $rs[$k] : "rowstyles[$k]";
+        $n =~ s/^rowstyles/$rs/;
+        return $n;
+    }
+    return $name;
+}
+
+# The name of a code which was used already in the known names, with the
+# index replaced by the number of the occurrence
+sub reuse_name {
+    my ( $code, $k, $known ) = @_;
+    for ( my $j = 0; $j < @$known; $j += 2 ) {
+        next if $known->[$j] != $code;
+        my $n = $known->[ $j + 1 ];
+        $n =~ s/\[\d+\]/[$k]/;
+        return $n;
+    }
+    return "";
+}
+
+# The y and z coordinates 20..38, 30..38 are named as the x coordinate 10..18
+sub point_name {
+    my ( $obj, $code, $k, $known ) = @_;
+    return "" if $code < 20 || $code > 38;
+    my $base = $code < 30 ? $code - 10 : $code - 20;
+    return reuse_name( $base, $k, $known ) || spec_name( $obj, $base, $k );
+}
+
+# The name of the k-th occurrence of this dxf code in the dwg.spec of the object
+sub spec_name {
+    my ( $obj, $code, $k ) = @_;
+    return "" unless exists $SPEC{$obj};
+    my @n = grep { $_->[0] == $code } @{ $SPEC{$obj} };
+    return "" unless @n;
+    return $n[ $k % scalar @n ]->[1];
+}
+
+# Parse the fields with a dxf code of all objects in the spec files, with the
+# macros expanded. Returns obj => [ [code, name], ... ] in spec order.
+sub load_spec {
+    my ( %macro, %spec );
+    my @txt;
+    for my $file (@_) {
+        open my $fh, "<", $file or next;
+        local $/;
+        my $t = <$fh>;
+        close $fh;
+        $t =~ s{/\*.*?\*/}{}gs;
+        $t =~ s{//[^\n]*}{}g;
+        $t =~ s/\\\n/ /g;
+        while (
+            $t =~ /^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)]*)\)[ \t]*(.*)$/mg )
+        {
+            $macro{$1} = [ [ map {s/^\s+|\s+$//gr} split /,/, $2 ], $3 ];
+        }
+        push @txt, $t;
+    }
+    for my $t (@txt) {
+        while ( $t
+            =~ /\bDWG_(?:OBJECT|ENTITY)\s*\(\s*(\w+)\s*\)(.*?)\bDWG_(?:OBJECT|ENTITY)_END/gs
+            )
+        {
+            my ( $obj, $body ) = ( $1, $2 );
+            for ( 1 .. 4 ) {    # nested macros
+                $body =~ s{\b(\w+)\s*\(([^()]*)\)}{
+                    my ( $m, $a ) = ( $1, $2 );
+                    if ( exists $macro{$m} ) {
+                        my ( $params, $b ) = @{ $macro{$m} };
+                        my @a = map { s/^\s+|\s+$//gr } split /,/, $a;
+                        for my $i ( 0 .. $#$params ) {
+                            my $p = $params->[$i];
+                            my $x = $a[$i] // "";
+                            $b =~ s/\b\Q$p\E\b/$x/g;
+                        }
+                        $b;
+                    }
+                    else { "$m($a)" }
+                }gex;
+            }
+            while ( $body =~ /\b(SUB_)?FIELD_(\w+?)\s*\(([^()]*)\)/g ) {
+                my ( $sub, $type, $args ) = ( $1, $2, $3 );
+                my @a = map {s/^\s+|\s+$//gr} split /,/, $args;
+                next if @a < 2 or $a[-1] !~ /^\d+$/ or !$a[-1];
+                my $code = $a[-1];
+                my $name = $sub ? "$a[0].$a[1]" : $a[0];
+                $name =~ s/\[rcount\d\]/[]/g;
+                next if $name !~ /^[\w.\[\]]+$/;
+                push @{ $spec{$obj} }, [ $code, $name ];
+
+                # 2D and 3D points: the y and z have the codes +10, +20
+                if ( $type =~ /^[23]/ && $code >= 10 && $code < 20 ) {
+                    push @{ $spec{$obj} }, [ $code + 10, $name ];
+                    push @{ $spec{$obj} }, [ $code + 20, $name ]
+                        if $type =~ /^3/;
+                }
+            }
+        }
+    }
+    return %spec;
 }
 
 sub find_name {

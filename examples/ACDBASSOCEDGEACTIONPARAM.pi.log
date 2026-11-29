@@ -198,12 +198,12 @@ FIELD_B ([], 290);	// 1 0 [[2,2],[4,4],[6,6],[8,8],[10,10],[12,12],[13,13],[15,1
 FIELD_BL ([], 90);	// 4 0100000100 [[20,29],[956,965]]
 
 Most probable result:
-Packed: in order, cost=10
-FIELD_BL ([], 90);	// 0 [1,2]
-FIELD_TV ([], 1);	//  [3,4]
+Packed: in order, cost=6
 FIELD_BL ([], 90);	// 0 [5,6]
-FIELD_BL ([], 90);	// 0 [7,8]
-FIELD_B ([], 290);	// 1 [10,10]
+FIELD_TV ([], 1);	//  [7,8]
+FIELD_BL ([], 90);	// 0 [9,10]
+FIELD_BL ([], 90);	// 0 [11,12]
+FIELD_B ([], 290);	// 1 [13,13]
 FIELD_BL ([], 90);	// 4 [20,29]
 
 sample 4
@@ -548,10 +548,9 @@ Joint not in order: solved, cost=6442
       // ?? 76..264 unknown bits
       FIELD_BD (unknown, 20);	// #26 1404.792131491244 s2:[940,1005] s3:[988,1053] s4:[1296,1361]
     }
-  if (/* ?? */)	// 3/7 samples: [3,6,7]
+  REPEAT (/* ?? */, [BL90])	// counts [0,0,1,0,0,1,1]
     {
-      // ?? 1..2 unknown bits
-      FIELD_BL (unknown, 90);	// #27 23 s3:[1056,1065] s6:[10,19] s7:[10,19]
+      FIELD_BL (unknown, 90);	// 23
     }
   if (/* ?? */)	// 3/7 samples: [1,2,3]
     {
@@ -1089,10 +1088,9 @@ Joint not in order: solved, cost=5962
       // ?? 78..264 unknown bits
       FIELD_BD (unknown, 20);	// #27 1404.792131491244 s2:[948,1013] s3:[996,1061] s4:[1310,1375]
     }
-  if (/* ?? */)	// 2/6 samples: [3,6]
+  REPEAT (/* ?? */, [BL90])	// counts [0,0,1,0,0,1]
     {
-      // ?? 1..2 unknown bits
-      FIELD_BL (unknown, 90);	// #28 23 s3:[1064,1073] s6:[18,27]
+      FIELD_BL (unknown, 90);	// 23
     }
   if (/* ?? */)	// 3/6 samples: [1,2,3]
     {

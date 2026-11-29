@@ -74,108 +74,108 @@ sortd = [[1,10],[21,30],[31,40],[43,52],[53,62],[83,126],[127,192],[215,224],[22
 
 Definite result: 1970/2320	2018/LiveSection1.dxf
 ----------------
-FIELD_BL ([], 90);	// 4 [1,10]
+FIELD_BL (curr_type, 90);	// 4 [1,10]
 HOLE([11,20],0100000001) len = 10
-FIELD_BL ([], 90);	// 4 [21,30]
-FIELD_BL ([], 91);	// 17 [31,40]
+FIELD_BL (types[].type, 90);	// 4 [21,30]
+FIELD_BL (types[].generation, 91);	// 17 [31,40]
 HOLE([41,42],10) len = 2
-FIELD_BL ([], 93);	// 4 [43,52]
-FIELD_BL ([], 90);	// 4 [53,62]
+FIELD_BL (types[].num_geom, 93);	// 4 [43,52]
+FIELD_BL (types[].geom[].num_geoms, 90);	// 4 [53,62]
 HOLE([63,82],01000000010100000001) len = 20
 FIELD_ENC (color, 62);	// 1 [83,126]
-FIELD_BD ([], 40);	// 1.1 [127,192]
+FIELD_BD (types[].geom[].ltype_scale, 40);	// 1.1 [127,192]
 HOLE([193,214],0100101000101010100101) len = 22
-FIELD_BL ([], 90);	// 4 [215,224]
-FIELD_BL ([], 91);	// 2 [225,234]
-FIELD_BL ([], 92);	// 5 [235,244]
+FIELD_BL (curr_type, 90);	// 4 [215,224]
+FIELD_BL (num_types, 91);	// 2 [225,234]
+FIELD_BL (types[].num_sources, 92);	// 5 [235,244]
 FIELD_ENC (color, 62);	// 2 [245,288]
 HOLE([289,290],01) len = 2
-FIELD_BS ([], 370);	// -1 [291,308]
+FIELD_BS (types[].geom[].linewt, 370);	// -1 [291,308]
 HOLE([309,340],11111111111111111010010000000110) len = 32
-FIELD_BD ([], 42);	// 21.0 [341,406]
+FIELD_BD (types[].geom[].hatch_spacing, 42);	// 21.0 [341,406]
 HOLE([407,408],01) len = 2
-FIELD_BL ([], 90);	// 4 [409,418]
-FIELD_BL ([], 91);	// 4 [419,428]
+FIELD_BL (types[].type, 90);	// 4 [409,418]
+FIELD_BL (types[].generation, 91);	// 4 [419,428]
 HOLE([429,430],10) len = 2
 FIELD_ENC (color, 62);	// 256 [431,474]
 HOLE([475,476],01) len = 2
-FIELD_BS ([], 370);	// -1 [477,494]
+FIELD_BS (types[].geom[].linewt, 370);	// -1 [477,494]
 HOLE([495,522],1111111111111111101010100101) len = 28
-FIELD_BL ([], 90);	// 4 [523,532]
-FIELD_BL ([], 91);	// 8 [533,542]
+FIELD_BL (types[].geom[].num_geoms, 90);	// 4 [523,532]
+FIELD_BL (types[].geom[].hexindex, 91);	// 8 [533,542]
 HOLE([543,544],10) len = 2
 FIELD_ENC (color, 62);	// 3 [545,588]
 HOLE([589,590],01) len = 2
-FIELD_BS ([], 370);	// -1 [591,608]
+FIELD_BS (types[].geom[].linewt, 370);	// -1 [591,608]
 HOLE([609,792],1111111111111111101010100101100100001001010001000000000001100101000000000110011000000000011100000000000001101111000000000110100100000000011011100000000001110100000000000111001100000000) len = 184
-FIELD_TU ([], 6);	// Continuous [793,962]
-FIELD_TU ([], 1);	// ByColor [963,1084]
+FIELD_TU (types[].geom[].ltype, 6);	// Continuous [793,962]
+FIELD_TU (types[].destfile, 1);	// ByColor [963,1084]
 HOLE([1085,1086],10) len = 2
 FIELD_TU (layer, 8);	// 0 [1087,1112]
-FIELD_TU ([], 6);	// Continuous [1113,1282]
-FIELD_TU ([], 1);	// ByColor [1283,1404]
-FIELD_TU ([], 2);	// ANGLE [1405,1494]
+FIELD_TU (types[].geom[].ltype, 6);	// Continuous [1113,1282]
+FIELD_TU (types[].geom[].plotstyle, 1);	// ByColor [1283,1404]
+FIELD_TU (types[].geom[].hatch_pattern, 2);	// ANGLE [1405,1494]
 FIELD_TU (layer, 8);	// *_BackgroundLines [1495,1776]
-FIELD_TU ([], 6);	// ByLayer [1777,1898]
-FIELD_TU ([], 1);	// ByColor [1899,2020]
+FIELD_TU (types[].geom[].ltype, 6);	// ByLayer [1777,1898]
+FIELD_TU (types[].destfile, 1);	// ByColor [1899,2020]
 HOLE([2021,2022],10) len = 2
 FIELD_TU (layer, 8);	// 0 [2023,2048]
-FIELD_TU ([], 6);	// DASHED [2049,2154]
-FIELD_TU ([], 1);	// ByColor [2155,2276]
+FIELD_TU (types[].geom[].ltype, 6);	// DASHED [2049,2154]
+FIELD_TU (types[].geom[].plotstyle, 1);	// ByColor [2155,2276]
 HOLE([2277,2311],10011010100000011011100000100000010) len = 35
-FIELD_H ([], 331);	// 4.0.0 [2312,2319]
+FIELD_H (types[].destblock, 331);	// 4.0.0 [2312,2319]
 HOLE([2320,2320],1) len = 1
 ----------------
 Todo: 86 + 1970 = 2056, Missing: 264
-FIELD_BL ([], 91);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
-FIELD_BL ([], 92);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_TU ([], 1);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
-FIELD_BL ([], 91);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
-FIELD_BL ([], 92);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
-FIELD_BS ([], 370);	// 40 0100101000 [[193,202],[644,653]]
-FIELD_BS ([], 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 72);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_TU ([], 2);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
-FIELD_BS ([], 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 72);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
-FIELD_BL ([], 92);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 72);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_TU ([], 2);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
-FIELD_BL ([], 92);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_BS ([], 72);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
-FIELD_TU ([], 2);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
+FIELD_BL (num_types, 91);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
+FIELD_BL (types[].num_sources, 92);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_TU (types[].geom[].plotstyle, 1);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
+FIELD_BL (types[].geom[].hexindex, 91);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
+FIELD_BL (types[].geom[].flags, 92);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
+FIELD_BS (types[].geom[].linewt, 370);	// 40 0100101000 [[193,202],[644,653]]
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].hatch_type, 72);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_TU (types[].geom[].hatch_pattern, 2);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].hatch_type, 72);	// 1 0100000001 [[11,20],[63,72],[73,82],[329,338]]
+FIELD_BL (types[].geom[].flags, 92);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].hatch_type, 72);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_TU (types[].geom[].hatch_pattern, 2);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
+FIELD_BL (types[].num_sources, 92);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_BS (types[].geom[].hatch_type, 72);	// 0 10 [[12,13],[20,21],[32,33],[36,37],[41,42],[64,65],[72,73],[74,75],[194,195],[197,198]]...)
+FIELD_TU (types[].geom[].hatch_pattern, 2);	//  10 [[667,668],[670,671],[672,673],[683,684],[687,688],[700,701],[715,716],[720,721],[731,732],[733,734]]...)
 
 Most probable result:
 Packed: not in order, cost=48026
-FIELD_BL ([], 91);	// 1 [11,20]
-FIELD_BL ([], 92);	// 0 [32,33]
-FIELD_BS ([], 70);	// 0 [36,37]
-FIELD_BS ([], 71);	// 0 [41,42]
-FIELD_BL ([], 91);	// 1 [63,72]
-FIELD_BL ([], 92);	// 1 [73,82]
-FIELD_BS ([], 370);	// 40 [193,202]
-FIELD_BS ([], 72);	// 0 [203,204]
-FIELD_BS ([], 70);	// 0 [205,206]
-FIELD_BS ([], 71);	// 0 [207,208]
-FIELD_BL ([], 92);	// 0 [209,210]
-FIELD_BS ([], 70);	// 0 [212,213]
-FIELD_BS ([], 71);	// 0 [214,215]
-FIELD_BS ([], 72);	// 0 [290,291]
-FIELD_BL ([], 92);	// 0 [325,326]
-FIELD_BS ([], 70);	// 0 [327,328]
-FIELD_BS ([], 72);	// 1 [329,338]
-FIELD_BS ([], 71);	// 0 [339,340]
-FIELD_BS ([], 72);	// 0 [408,409]
-FIELD_TU ([], 1);	//  [667,668]
-FIELD_TU ([], 2);	//  [670,671]
-FIELD_TU ([], 2);	//  [672,673]
-FIELD_TU ([], 2);	//  [683,684]
+FIELD_BL (num_types, 91);	// 1 [11,20]
+FIELD_BL (types[].num_sources, 92);	// 0 [32,33]
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 [36,37]
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 [41,42]
+FIELD_BL (types[].geom[].hexindex, 91);	// 1 [63,72]
+FIELD_BL (types[].geom[].flags, 92);	// 1 [73,82]
+FIELD_BS (types[].geom[].linewt, 370);	// 40 [193,202]
+FIELD_BS (types[].geom[].hatch_type, 72);	// 0 [203,204]
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 [205,206]
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 [207,208]
+FIELD_BL (types[].geom[].flags, 92);	// 0 [209,210]
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 [212,213]
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 [214,215]
+FIELD_BS (types[].geom[].hatch_type, 72);	// 0 [290,291]
+FIELD_BL (types[].num_sources, 92);	// 0 [325,326]
+FIELD_BS (types[].geom[].face_transparency, 70);	// 0 [327,328]
+FIELD_BS (types[].geom[].hatch_type, 72);	// 1 [329,338]
+FIELD_BS (types[].geom[].edge_transparency, 71);	// 0 [339,340]
+FIELD_BS (types[].geom[].hatch_type, 72);	// 0 [408,409]
+FIELD_TU (types[].geom[].plotstyle, 1);	//  [667,668]
+FIELD_TU (types[].geom[].hatch_pattern, 2);	//  [670,671]
+FIELD_TU (types[].geom[].hatch_pattern, 2);	//  [672,673]
+FIELD_TU (types[].geom[].hatch_pattern, 2);	//  [683,684]
 
 sample 2
 01000000101001100000100000010111
@@ -190,14 +190,14 @@ sortd = [[1,10]]
 
 Definite result: 10/32	2018/LiveSection.dxf
 ----------------
-FIELD_BL ([], 90);	// 2 [1,10]
+FIELD_BL (curr_type, 90);	// 2 [1,10]
 ----------------
 Todo: 2 + 10 = 12, Missing: 20
-FIELD_BL ([], 91);	// 0 10 [[11,12],[15,16],[21,22]]
+FIELD_BL (num_types, 91);	// 0 10 [[11,12],[15,16],[21,22]]
 
 Most probable result:
 Packed: in order, cost=0
-FIELD_BL ([], 91);	// 0 [11,12]
+FIELD_BL (num_types, 91);	// 0 [11,12]
 
 
 Combine all samples:
@@ -209,77 +209,77 @@ Joint in order: solved, cost=77
 // sample 2: 12/32 test/test-data/2018/LiveSection.dxf
   if (/* ?? */)	// 1/2 samples: [1]
     {
-      FIELD_BL (unknown, 90);	// #1 4 s1:[1,10]
-      FIELD_BL (unknown, 91);	// #2 1 s1:[11,20]
-      FIELD_BL (unknown, 90);	// #3 4 s1:[21,30]
-      FIELD_BL (unknown, 91);	// #4 17 s1:[31,40]
-      FIELD_BL (unknown, 92);	// #5 0 s1:[41,42]
-      FIELD_H (unknown, 331);	// #6 4.0.0 s1:[2312,2319]
-      FIELD_TU (unknown, 1);	// #7  s1:[784,785]
-      FIELD_BL (unknown, 93);	// #8 4 s1:[43,52]
-      FIELD_BL (unknown, 90);	// #9 4 s1:[53,62]
-      FIELD_BL (unknown, 91);	// #10 1 s1:[63,72]
-      FIELD_BL (unknown, 92);	// #11 1 s1:[73,82]
+      FIELD_BL (curr_type, 90);	// #1 4 s1:[1,10]
+      FIELD_BL (num_types, 91);	// #2 1 s1:[11,20]
+      FIELD_BL (types[].type, 90);	// #3 4 s1:[21,30]
+      FIELD_BL (types[].generation, 91);	// #4 17 s1:[31,40]
+      FIELD_BL (types[].num_sources, 92);	// #5 0 s1:[41,42]
+      FIELD_H (types[].destblock, 331);	// #6 4.0.0 s1:[2312,2319]
+      FIELD_TU (types[].geom[].plotstyle, 1);	// #7  s1:[784,785]
+      FIELD_BL (types[].num_geom, 93);	// #8 4 s1:[43,52]
+      FIELD_BL (types[].geom[].num_geoms, 90);	// #9 4 s1:[53,62]
+      FIELD_BL (types[].geom[].hexindex, 91);	// #10 1 s1:[63,72]
+      FIELD_BL (types[].geom[].flags, 92);	// #11 1 s1:[73,82]
       FIELD_ENC (color, 62);	// #12 1 s1:[83,126]
       FIELD_TU (layer, 8);	// #13 Defpoints s1:?
       // ?? 7 unknown bits
-      FIELD_TU (unknown, 6);	// #14 Continuous s1:[793,962]
-      FIELD_BD (unknown, 40);	// #15 1.1 s1:[127,192]
-      FIELD_TU (unknown, 1);	// #16 ByColor s1:[963,1084]
-      FIELD_BS (unknown, 370);	// #17 40 s1:[193,202]
-      FIELD_BS (unknown, 70);	// #18 0 s1:[203,204]
-      FIELD_BS (unknown, 71);	// #19 0 s1:[205,206]
-      FIELD_BS (unknown, 72);	// #20 0 s1:[207,208]
-      FIELD_TU (unknown, 2);	// #21  s1:[1085,1086]
+      FIELD_TU (types[].geom[].ltype, 6);	// #14 Continuous s1:[793,962]
+      FIELD_BD (types[].geom[].ltype_scale, 40);	// #15 1.1 s1:[127,192]
+      FIELD_TU (types[].destfile, 1);	// #16 ByColor s1:[963,1084]
+      FIELD_BS (types[].geom[].linewt, 370);	// #17 40 s1:[193,202]
+      FIELD_BS (types[].geom[].face_transparency, 70);	// #18 0 s1:[203,204]
+      FIELD_BS (types[].geom[].edge_transparency, 71);	// #19 0 s1:[205,206]
+      FIELD_BS (types[].geom[].hatch_type, 72);	// #20 0 s1:[207,208]
+      FIELD_TU (types[].geom[].hatch_pattern, 2);	// #21  s1:[1085,1086]
       // ?? 6 unknown bits
-      FIELD_BL (unknown, 90);	// #22 4 s1:[215,224]
-      FIELD_BL (unknown, 91);	// #23 2 s1:[225,234]
-      FIELD_BL (unknown, 92);	// #24 5 s1:[235,244]
+      FIELD_BL (curr_type, 90);	// #22 4 s1:[215,224]
+      FIELD_BL (num_types, 91);	// #23 2 s1:[225,234]
+      FIELD_BL (types[].num_sources, 92);	// #24 5 s1:[235,244]
       FIELD_ENC (color, 62);	// #25 2 s1:[245,288]
       FIELD_TU (layer, 8);	// #26 0 s1:[1087,1112]
-      FIELD_TU (unknown, 6);	// #27 Continuous s1:[1113,1282]
-      FIELD_TU (unknown, 1);	// #28 ByColor s1:[1283,1404]
+      FIELD_TU (types[].geom[].ltype, 6);	// #27 Continuous s1:[1113,1282]
+      FIELD_TU (types[].geom[].plotstyle, 1);	// #28 ByColor s1:[1283,1404]
       // ?? 2 unknown bits
-      FIELD_BS (unknown, 370);	// #29 -1 s1:[291,308]
+      FIELD_BS (types[].geom[].linewt, 370);	// #29 -1 s1:[291,308]
       // ?? 16 unknown bits
-      FIELD_BS (unknown, 70);	// #30 0 s1:[325,326]
-      FIELD_BS (unknown, 71);	// #31 0 s1:[327,328]
-      FIELD_BS (unknown, 72);	// #32 1 s1:[329,338]
-      FIELD_TU (unknown, 2);	// #33 ANGLE s1:[1405,1494]
+      FIELD_BS (types[].geom[].face_transparency, 70);	// #30 0 s1:[325,326]
+      FIELD_BS (types[].geom[].edge_transparency, 71);	// #31 0 s1:[327,328]
+      FIELD_BS (types[].geom[].hatch_type, 72);	// #32 1 s1:[329,338]
+      FIELD_TU (types[].geom[].hatch_pattern, 2);	// #33 ANGLE s1:[1405,1494]
       // ?? 2 unknown bits
-      FIELD_BD (unknown, 42);	// #34 21.0 s1:[341,406]
+      FIELD_BD (types[].geom[].hatch_spacing, 42);	// #34 21.0 s1:[341,406]
       // ?? 2 unknown bits
-      FIELD_BL (unknown, 90);	// #35 4 s1:[409,418]
-      FIELD_BL (unknown, 91);	// #36 4 s1:[419,428]
-      FIELD_BL (unknown, 92);	// #37 0 s1:[429,430]
+      FIELD_BL (types[].type, 90);	// #35 4 s1:[409,418]
+      FIELD_BL (types[].generation, 91);	// #36 4 s1:[419,428]
+      FIELD_BL (types[].geom[].flags, 92);	// #37 0 s1:[429,430]
       FIELD_ENC (color, 62);	// #38 256 s1:[431,474]
       FIELD_TU (layer, 8);	// #39 *_BackgroundLines s1:[1495,1776]
-      FIELD_TU (unknown, 6);	// #40 ByLayer s1:[1777,1898]
-      FIELD_TU (unknown, 1);	// #41 ByColor s1:[1899,2020]
+      FIELD_TU (types[].geom[].ltype, 6);	// #40 ByLayer s1:[1777,1898]
+      FIELD_TU (types[].destfile, 1);	// #41 ByColor s1:[1899,2020]
       // ?? 2 unknown bits
-      FIELD_BS (unknown, 370);	// #42 -1 s1:[477,494]
+      FIELD_BS (types[].geom[].linewt, 370);	// #42 -1 s1:[477,494]
       // ?? 16 unknown bits
-      FIELD_BS (unknown, 70);	// #43 0 s1:[511,512]
-      FIELD_BS (unknown, 71);	// #44 0 s1:[513,514]
-      FIELD_BS (unknown, 72);	// #45 0 s1:[515,516]
-      FIELD_TU (unknown, 2);	// #46  s1:[2021,2022]
+      FIELD_BS (types[].geom[].face_transparency, 70);	// #43 0 s1:[511,512]
+      FIELD_BS (types[].geom[].edge_transparency, 71);	// #44 0 s1:[513,514]
+      FIELD_BS (types[].geom[].hatch_type, 72);	// #45 0 s1:[515,516]
+      FIELD_TU (types[].geom[].hatch_pattern, 2);	// #46  s1:[2021,2022]
     }
   // ?? 0..6 unknown bits
-  FIELD_BL (unknown, 90);	// #47 4 s1:[523,532] s2:[1,10]
-  FIELD_BL (unknown, 91);	// #48 8 s1:[533,542] s2:[11,12]
-  if (unknown#48 == 8)	// 1/2 samples: [1]
+  FIELD_BL (types[].geom[].num_geoms, 90);	// #47 4 s1:[523,532] s2:[1,10]
+  FIELD_BL (types[].geom[].hexindex, 91);	// #48 8 s1:[533,542] s2:[11,12]
+  if (types[].geom[].hexindex == 8)	// 1/2 samples: [1]
     {
-      FIELD_BL (unknown, 92);	// #49 0 s1:[543,544]
+      FIELD_BL (types[].num_sources, 92);	// #49 0 s1:[543,544]
       FIELD_ENC (color, 62);	// #50 3 s1:[545,588]
       FIELD_TU (layer, 8);	// #51 0 s1:[2023,2048]
-      FIELD_TU (unknown, 6);	// #52 DASHED s1:[2049,2154]
-      FIELD_TU (unknown, 1);	// #53 ByColor s1:[2155,2276]
+      FIELD_TU (types[].geom[].ltype, 6);	// #52 DASHED s1:[2049,2154]
+      FIELD_TU (types[].geom[].plotstyle, 1);	// #53 ByColor s1:[2155,2276]
       // ?? 2 unknown bits
-      FIELD_BS (unknown, 370);	// #54 -1 s1:[591,608]
+      FIELD_BS (types[].geom[].linewt, 370);	// #54 -1 s1:[591,608]
       // ?? 16 unknown bits
-      FIELD_BS (unknown, 70);	// #55 0 s1:[625,626]
-      FIELD_BS (unknown, 71);	// #56 0 s1:[627,628]
-      FIELD_BS (unknown, 72);	// #57 0 s1:[629,630]
-      FIELD_TU (unknown, 2);	// #58  s1:[2277,2278]
+      FIELD_BS (types[].geom[].face_transparency, 70);	// #55 0 s1:[625,626]
+      FIELD_BS (types[].geom[].edge_transparency, 71);	// #56 0 s1:[627,628]
+      FIELD_BS (types[].geom[].hatch_type, 72);	// #57 0 s1:[629,630]
+      FIELD_TU (types[].geom[].hatch_pattern, 2);	// #58  s1:[2277,2278]
     }
 ----------------
