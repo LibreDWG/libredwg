@@ -1858,6 +1858,10 @@ encode_preR13_section_hdr (const char *restrict name,
 #undef ENCODE_CTRL_TO_TABLE
         }
     }
+  // The VX records are not written yet (see encode_preR13_section). A header
+  // with the old number made the decoder read the following bytes as records.
+  if (id == SECTION_VX)
+    tbl->number = 0;
   LOG_TRACE ("ptr table %s [%d]", tbl->name, id);
   LOG_RPOS;
   LOG_TRACE ("----------------------\n");
@@ -5845,10 +5849,12 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       LATER_VERSIONS
       {
         // Convert modern fixedtype to R11 type for DXF-roundtrip entities
-        Dwg_Object_Type_r11 r11type = fixedtype_to_r11_type (obj->fixedtype);
-        if (r11type == DWG_TYPE_UNUSED_r11 || r11type == DWG_TYPE_UNKNOWN_r11)
-          r11type = (Dwg_Object_Type_r11)(obj->type
-                                          & 0x7F); // fallback, keep as is
+        // An int, since the deleted flag 0x80 is no enum value. A range check
+        // instead of == UNUSED || == UNKNOWN: gcc 14.2 -O2 compiled that to a
+        // wrong bt + cmovb, which wrote type 0 for the ENDBLK (Debian stable).
+        int r11type = (int)fixedtype_to_r11_type (obj->fixedtype);
+        if (r11type <= DWG_TYPE_UNUSED_r11 || r11type >= DWG_TYPE_UNKNOWN_r11)
+          r11type = obj->type & 0x7F; // fallback, keep as is
         if ((obj->type & 0x80) && obj->type != obj->fixedtype)
           r11type |= 0x80; // preserve deleted flag (only for decoded DWG,
                            // not for DXF/JSON import where obj->type is
