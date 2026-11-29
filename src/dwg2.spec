@@ -4488,16 +4488,12 @@ DWG_OBJECT_END
 /*=============================================================================*/
 
 // The LOFTEDSURFACE cross sections and guide curves have the class version
-// 77, the size in bits and the data. The DXF has the bytes.
-#ifdef IS_JSON
-#  define LoftProfileData(name)
-#else
-#  define LoftProfileData(name)                                               \
-    {                                                                         \
-      BITCODE_BL _loft_bytes = (FIELD_VALUE (name.data_size) + 7) / 8;        \
-      FIELD_BINARY (name.data, _loft_bytes, 310);                             \
-    }
-#endif
+// 77, the size in bits and the data.
+#define LoftProfileData(name)                                                 \
+  {                                                                           \
+    BITCODE_BL _loft_bytes = (FIELD_VALUE (name.data_size) + 7) / 8;          \
+    FIELD_BINARY (name.data, _loft_bytes, 310);                               \
+  }
 #define LoftProfiles                                                          \
   REPEAT (num_cross_sections, cross_sections, Dwg_LOFTEDSURFACE_Profile)      \
   REPEAT_BLOCK                                                                \

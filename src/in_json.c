@@ -2768,7 +2768,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           char *str = json_string (dat, tokens);
           size_t len = strlen (str);
           JSON_TOKENS_CHECK_OVERFLOW_ERR
-          if (f->dxf == 310 || strEQc (key, "data_date")) // is BINARY
+          // the dynapi has no DXF 310 for the data in the profile arrays
+          if (f->dxf == 310 || strEQc (key, "data_date")
+              || (strEQc (key, "data")
+                  && strEQc (name, "LOFTEDSURFACE_Profile"))) // is BINARY
             {
               // convert from hex
               size_t blen = len / 2;
@@ -2791,11 +2794,14 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               free (str);
               // the buffer sets the size field; the value.data_date of a
               // TABLE or FIELD is written as hex binary, counted by
-              // data_size, and the PROXY data by data_numbits in bits
+              // data_size, and the PROXY data by data_numbits in bits.
+              // The LOFTEDSURFACE profile data_size is in bits also.
               if (strEQc (key, "data_date"))
                 json_set_sizefield (_obj, fields, "data", blen);
               else if (strEQc (key, "data")
-                       && (sf = find_field (fields, "data_numbits")))
+                       && ((sf = find_field (fields, "data_numbits"))
+                           || (strEQc (name, "LOFTEDSURFACE_Profile")
+                               && (sf = find_field (fields, "data_size")))))
                 {
                   BITCODE_BL bits = (BITCODE_BL)(blen * 8);
                   BITCODE_BL given = 0;
