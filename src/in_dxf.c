@@ -13988,6 +13988,9 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     }
                 }
             }
+          else if (obj->fixedtype == DWG_TYPE_XRECORD
+                   && strEQc (subclass, "AcDbXrecord"))
+            pair = add_xdata (dat, obj, pair);
           else if (pair->code == 330
                    && obj->fixedtype == DWG_TYPE_SORTENTSTABLE
                    && obj->tio.object->ownerhandle)

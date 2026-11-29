@@ -2414,6 +2414,44 @@ test_dxf_union_selectors (void)
   free (dat.chain);
   return numfailed ();
 }
+// The 330 and 331 of the AcDbXrecord payload stay in the payload, apart
+// from the owner and the reactor.
+static int
+test_dxf_xrecord_refs (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1027\n"
+        "  0\nENDSEC\n  0\nSECTION\n  2\nOBJECTS\n"
+        "  0\nDICTIONARY\n  5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+        "  3\nREFS\n350\n40\n"
+        "  0\nXRECORD\n  5\n40\n102\n{ACAD_REACTORS\n330\nC\n102\n}\n330\nC\n"
+        "100\nAcDbXrecord\n280\n1\n  1\nrefs\n330\n41\n331\n42\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Bit_Chain dat = { 0 };
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+  Dwg_Object_Object *o;
+  const Dwg_Resbuf *rb;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  dat.size = sizeof (dxf) - 1;
+  dwg_read_dxf (&dat, &dwg);
+  obj = first_object (&dwg, DWG_TYPE_XRECORD);
+  o = obj ? obj->tio.object : NULL;
+  rb = o ? o->tio.XRECORD->xdata : NULL;
+  if (!o || !o->ownerhandle || o->ownerhandle->absolute_ref != 0xC
+      || o->num_reactors != 1 || o->reactors[0]->absolute_ref != 0xC || !rb
+      || rb->type != 1 || !(rb = rb->nextrb) || rb->type != 330
+      || rb->value.absref != 0x41 || !(rb = rb->nextrb) || rb->type != 331
+      || rb->value.absref != 0x42 || rb->nextrb)
+    fail ("dxf_xrecord_refs: not owner C, reactor C, payload 1 330 41 331 42");
+  else
+    ok ("dxf_xrecord_refs");
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
 // The DXF encrypts the SAT v1 text differently ("^ " for 'A', lines <= 255)
 // than the DWG. The importer must produce the DWG form: ACIS 4.0 header,
 // the text encrypted by 159 - c in blocks of 4096.
@@ -4205,6 +4243,7 @@ main (int argc, char *argv[])
 #endif
 #ifndef DISABLE_DXF
   error += test_dxf_union_selectors ();
+  error += test_dxf_xrecord_refs ();
   error += test_dxf_sat_v1 ();
   error += test_attrib_lock_flags ();
   error += test_preR13_dxf_blocks_to_r2000 ();
