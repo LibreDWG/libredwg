@@ -3980,18 +3980,13 @@ DWG_OBJECT_END
   FIELD_VECTOR_N (path_entity_transmatrix, BD, 16, 47)
 
 // The sweep profile: the class version, the size in bits and the data.
-// Not in JSON, which has no way to tell the bits from the bytes.
-// The size is in bits, the DXF has the bytes.
+// The size is in bits, the DXF and JSON have the bytes as hex.
 #undef SurfaceBits
-#ifdef IS_JSON
-#  define SurfaceBits(name, size)
-#else
-#  define SurfaceBits(name, size) \
+#define SurfaceBits(name, size) \
   { \
     BITCODE_BL _##name##_bytes = (FIELD_VALUE (size) + 7) / 8; \
     FIELD_BINARY (name, _##name##_bytes, 310); \
   }
-#endif
 #define ExtrudedSurface_profile  \
   FIELD_BL (class_version, 90); \
   FIELD_BL (bindata_size, 90); \
@@ -4600,6 +4595,8 @@ DWG_OBJECT (ASSOCEDGEACTIONPARAM)
       else
         {
           DECODER { FIELD_VALUE (curves[rcount1].type) = _obj->action_type; }
+          // the JSON importer has no action_type switch
+          JSON { SUB_FIELD_BL (curves[rcount1], type, 90); }
         }
       switch (_obj->curves[rcount1].type)
         {

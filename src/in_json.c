@@ -2232,6 +2232,24 @@ find_sizefield (const Dwg_DYNAPI_field *restrict fields,
   }                                                                           \
   break;
 
+// the size field in bits of the hex data of the sweep surface profiles
+static const char *
+json_surface_sizename (const char *restrict name, const char *restrict key)
+{
+  if (strEQc (key, "bindata")
+      && (strEQc (name, "EXTRUDEDSURFACE")
+          || strEQc (name, "REVOLVEDSURFACE")))
+    return "bindata_size";
+  if (strEQc (name, "SWEPTSURFACE"))
+    {
+      if (strEQc (key, "sweepdata"))
+        return "sweepdata_size";
+      if (strEQc (key, "pathdata"))
+        return "pathdata_size";
+    }
+  return NULL;
+}
+
 // a count or size key follows the buffer or array it counts: once a
 // buffer is set, its size wins, and the key is ignored
 static int
@@ -2767,11 +2785,14 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
         {
           char *str = json_string (dat, tokens);
           size_t len = strlen (str);
+          const char *sizename = NULL;
           JSON_TOKENS_CHECK_OVERFLOW_ERR
-          // the dynapi has no DXF 310 for the data in the profile arrays
+          // the dynapi has no DXF 310 for the data in the profile arrays and
+          // the surface profiles, with the size in bits
           if (f->dxf == 310 || strEQc (key, "data_date")
               || (strEQc (key, "data")
-                  && strEQc (name, "LOFTEDSURFACE_Profile"))) // is BINARY
+                  && strEQc (name, "LOFTEDSURFACE_Profile"))
+              || json_surface_sizename (name, key)) // is BINARY
             {
               // convert from hex
               size_t blen = len / 2;
@@ -2798,10 +2819,12 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               // The LOFTEDSURFACE profile data_size is in bits also.
               if (strEQc (key, "data_date"))
                 json_set_sizefield (_obj, fields, "data", blen);
-              else if (strEQc (key, "data")
-                       && ((sf = find_field (fields, "data_numbits"))
-                           || (strEQc (name, "LOFTEDSURFACE_Profile")
-                               && (sf = find_field (fields, "data_size")))))
+              else if ((strEQc (key, "data")
+                        && ((sf = find_field (fields, "data_numbits"))
+                            || (strEQc (name, "LOFTEDSURFACE_Profile")
+                                && (sf = find_field (fields, "data_size")))))
+                       || ((sizename = json_surface_sizename (name, key))
+                           && (sf = find_field (fields, sizename))))
                 {
                   BITCODE_BL bits = (BITCODE_BL)(blen * 8);
                   BITCODE_BL given = 0;
