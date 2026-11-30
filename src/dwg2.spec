@@ -1675,10 +1675,10 @@ DWG_OBJECT (WIPEOUTVARIABLES)
 DWG_OBJECT_END
 
 // R2000+ picture. undocumented (varies)
-// unstable. cannot be encoded for now
+// stable. cannot be encoded for now
 DWG_ENTITY (WIPEOUT)
 
-  HANDLE_UNKNOWN_BITS;
+  // HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbWipeout)
   // this must be an exact copy of AcDbRasterImage
   FIELD_BL (class_version, 90);
@@ -1686,7 +1686,7 @@ DWG_ENTITY (WIPEOUT)
   FIELD_3DPOINT (pt0, 10);
   FIELD_3DPOINT (uvec, 11);
   FIELD_3DPOINT (vvec, 12);
-  FIELD_2RD (image_size, 13);
+  FIELD_2RD (image_size, 13); //2RD or 2BD? unknown says 2BD
   FIELD_HANDLE (imagedef, 5, 340);
   FIELD_BS (display_props, 70);
   FIELD_B (clipping, 280);
@@ -1869,7 +1869,13 @@ DWG_OBJECT (SECTION_SETTINGS)
           SUB_FIELD_BD (types[rcount1].geom[rcount2], ltype_scale, 40);
           SUB_FIELD_T (types[rcount1].geom[rcount2], plotstyle, 1);
           SINCE (R_2000b)
-            SUB_FIELD_BLd (types[rcount1].geom[rcount2], linewt, 370);
+            {
+#ifdef IS_DXF
+              VALUE_RSd ((BITCODE_BSd)_obj->types[rcount1].geom[rcount2].linewt, 370);
+#else
+              SUB_FIELD_BLd (types[rcount1].geom[rcount2], linewt, 370);
+#endif
+            }
           SUB_FIELD_BS (types[rcount1].geom[rcount2], face_transparency, 70);
           SUB_FIELD_BS (types[rcount1].geom[rcount2], edge_transparency, 71);
           SUB_FIELD_BS (types[rcount1].geom[rcount2], hatch_type, 72);
@@ -2022,9 +2028,7 @@ DWG_OBJECT_END
   FIELD_HANDLE (assocdep.dep_body, 3, 360);                \
   FIELD_BLd (assocdep.depbodyid, 90)
 
-// (varies) UNSTABLE
-// works ok on all Surface_20* but this coverage seems limited.
-// field names may change.
+// (varies) STABLE
 // See AcDbAssocDependency.h
 DWG_OBJECT (ASSOCDEPENDENCY)
   HANDLE_UNKNOWN_BITS;

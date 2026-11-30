@@ -12193,6 +12193,186 @@ add_MATERIAL (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 #  undef MAT_BL
 }
 
+/* The type and geometry records reuse the outer object's group codes.
+   Consume them here, including the markers that delimit each record. */
+static bool
+add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                      Dxf_Pair **restrict pp)
+{
+  Dwg_Object_SECTION_SETTINGS *o = obj->tio.object->tio.SECTION_SETTINGS;
+  Dxf_Pair *pair = *pp;
+  size_t pos = 0;
+  BITCODE_BL i, j;
+
+#define SECTION_NEXT()                                                       \
+  do                                                                         \
+    {                                                                        \
+      dxf_free_pair (pair);                                                   \
+      pos = bit_position (dat);                                              \
+      pair = dxf_skip_comment (dat, dxf_read_pair (dat));                     \
+      if (!pair || !pair->code)                                              \
+        goto invalid;                                                        \
+    }                                                                        \
+  while (0)
+#define SECTION_EXPECT(code_)                                                \
+  if (pair->code != (code_))                                                  \
+    goto invalid
+#define SECTION_MARKER(code_, text)                                          \
+  (pair->code == (code_) && pair->value.s.ptr                                 \
+   && strEQc (pair->value.s.ptr, text))
+#define SECTION_TEXT(field)                                                  \
+  do                                                                         \
+    {                                                                        \
+      free (field);                                                          \
+      (field) = pair->value.s.ptr;                                            \
+      pair->value.s.ptr = NULL;                                              \
+    }                                                                        \
+  while (0)
+
+  if (o->types || pair->value.l < 0 || pair->value.l > 4)
+    goto invalid;
+  o->num_types = (BITCODE_BL)pair->value.l;
+  if (o->num_types)
+    {
+      o->types = xcalloc (o->num_types, sizeof (*o->types));
+      if (!o->types)
+        goto invalid;
+    }
+  for (i = 0; i < o->num_types; i++)
+    {
+      Dwg_SECTION_typesettings *t = &o->types[i];
+      t->parent = o;
+      SECTION_NEXT ();
+      if (!SECTION_MARKER (1, "SectionTypeSettings"))
+        goto invalid;
+      SECTION_NEXT ();
+      SECTION_EXPECT (90);
+      t->type = (BITCODE_BS)pair->value.l;
+      SECTION_NEXT ();
+      SECTION_EXPECT (91);
+      t->generation = (BITCODE_BS)pair->value.l;
+      SECTION_NEXT ();
+      SECTION_EXPECT (92);
+      if (pair->value.l < 0 || (size_t)pair->value.l > dat->size - dat->byte)
+        goto invalid;
+      t->num_sources = (BITCODE_BL)pair->value.l;
+      if (t->num_sources)
+        {
+          t->sources = xcalloc (t->num_sources, sizeof (*t->sources));
+          if (!t->sources)
+            goto invalid;
+        }
+      for (j = 0; j < t->num_sources; j++)
+        {
+          SECTION_NEXT ();
+          SECTION_EXPECT (330);
+          t->sources[j] = dwg_add_handleref (obj->parent, 5, pair->value.u,
+                                              obj);
+        }
+      SECTION_NEXT ();
+      SECTION_EXPECT (331);
+      t->destblock = dwg_add_handleref (obj->parent, 4, pair->value.u, obj);
+      SECTION_NEXT ();
+      SECTION_EXPECT (1);
+      SECTION_TEXT (t->destfile);
+      SECTION_NEXT ();
+      SECTION_EXPECT (93);
+      if (pair->value.l < 0 || (size_t)pair->value.l > dat->size - dat->byte)
+        goto invalid;
+      t->num_geom = (BITCODE_BL)pair->value.l;
+      if (t->num_geom)
+        {
+          t->geom = xcalloc (t->num_geom, sizeof (*t->geom));
+          if (!t->geom)
+            goto invalid;
+        }
+      for (j = 0; j < t->num_geom; j++)
+        {
+          Dwg_SECTION_geometrysettings *g = &t->geom[j];
+          g->parent = t;
+          SECTION_NEXT ();
+          if (!SECTION_MARKER (2, "SectionGeometrySettings"))
+            goto invalid;
+          for (;;)
+            {
+              SECTION_NEXT ();
+              if (SECTION_MARKER (3, "SectionGeometrySettingsEnd"))
+                break;
+              switch (pair->code)
+                {
+                case 90: g->num_geoms = (BITCODE_BL)pair->value.l; break;
+                case 91: g->hexindex = (BITCODE_BL)pair->value.l; break;
+                case 92: g->flags = (BITCODE_BL)pair->value.l; break;
+                case 62:
+                  dxf_set_CMC_index (&g->color, pair->value.i);
+                  if (pair->value.i == 256)
+                    {
+                      g->color.method = 0xc0;
+                      g->color.rgb = 0xc0000000;
+                    }
+                  break;
+                case 420:
+                  g->color.index = 256;
+                  g->color.method = 0xc2;
+                  g->color.rgb = 0xc2000000 | (pair->value.l & 0xffffff);
+                  break;
+                case 430:
+                  {
+                    char *sep = pair->value.s.ptr
+                                    ? strchr (pair->value.s.ptr, '$')
+                                    : NULL;
+                    free (g->color.book_name);
+                    g->color.book_name = NULL;
+                    if (sep)
+                      {
+                        *sep = '\0';
+                        g->color.book_name = pair->value.s.ptr;
+                        pair->value.s.ptr = strdup (sep + 1);
+                        if (!pair->value.s.ptr)
+                          goto invalid;
+                      }
+                    SECTION_TEXT (g->color.name);
+                    g->color.flag = g->color.book_name ? 3 : 1;
+                    break;
+                  }
+                case 8: SECTION_TEXT (g->layer); break;
+                case 6: SECTION_TEXT (g->ltype); break;
+                case 40: g->ltype_scale = pair->value.d; break;
+                case 1: SECTION_TEXT (g->plotstyle); break;
+                case 370: g->linewt = (BITCODE_BSd)pair->value.i; break;
+                case 70: g->face_transparency = pair->value.i; break;
+                case 71: g->edge_transparency = pair->value.i; break;
+                case 72: g->hatch_type = pair->value.i; break;
+                case 2: SECTION_TEXT (g->hatch_pattern); break;
+                case 41: g->hatch_angle = pair->value.d; break;
+                case 42: g->hatch_spacing = pair->value.d; break;
+                case 43: g->hatch_scale = pair->value.d; break;
+                default: goto invalid;
+                }
+            }
+        }
+      SECTION_NEXT ();
+      if (!SECTION_MARKER (3, "SectionTypeSettingsEnd"))
+        goto invalid;
+    }
+  *pp = pair;
+  return true;
+
+invalid:
+  // Leave the next object marker for the caller's recovery loop.
+  if (pair && !pair->code)
+    bit_set_position (dat, pos);
+  dxf_free_pair (pair);
+  *pp = NULL;
+  LOG_ERROR ("Invalid SECTION_SETTINGS type or geometry data");
+  return false;
+
+#undef SECTION_TEXT
+#undef SECTION_MARKER
+#undef SECTION_EXPECT
+#undef SECTION_NEXT
+}
+
 /* The common AcDbDimensionObjectContextData body of the
    *DIM*OBJECTCONTEXTDATA classes. The generic field search cannot see the
    embedded Dwg_OCD_Dimension struct, so set its groups here: 2 (the *D
@@ -14625,6 +14805,12 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             pair = add_xdata (dat, obj, pair);
           else if (pair->code >= 1000 && pair->code < 1999)
             add_eed (obj, obj->name, pair);
+          else if (pair->code == 91 && obj->fixedtype == DWG_TYPE_SECTION_SETTINGS
+                   && strEQc (subclass, "AcDbSectionSettings"))
+            {
+              if (!add_SECTION_SETTINGS (obj, dat, &pair))
+                goto fail;
+            }
           else if (pair->code == 310 && strEQc (obj->name, "BLOCK_HEADER"))
             {
               pair = add_block_preview (obj, dat, pair);
