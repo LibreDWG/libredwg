@@ -3149,8 +3149,11 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         }
     }
 #endif
+  // also from a R13/R14 DXF (FreeCAD writes R14 DXF): its BYLAYER, BYBLOCK,
+  // STANDARD were kept in the R2000 DWG. Not from JSON, which may be
+  // written back as it was read.
   if (dwg->header.from_version && dwg->header.from_version < R_2000
-      && dwg->header.version >= R_2000 && !(dwg->opts & DWG_OPTS_IN))
+      && dwg->header.version >= R_2000 && !(dwg->opts & DWG_OPTS_INJSON))
     upconvert_standard_names (dwg);
   if (dwg->header.from_version >= R_2004a && dwg->header.version <= R_2000
       && dwg->header.version >= R_13b1 && !(dwg->opts & DWG_OPTS_IN))
