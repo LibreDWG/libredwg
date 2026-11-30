@@ -16134,6 +16134,39 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else
                 return pair;
             }
+          else if (obj->fixedtype == DWG_TYPE_ASSOCARRAYACTIONBODY
+                   && strEQc (subclass, "AcDbAssocArrayActionBody")
+                   && (pair->code == 90 || pair->code == 40))
+            {
+              // The dynapi cannot tell the aab_version from the
+              // aaab_version, both 90. And the matrix has a fixed size.
+              Dwg_Object_ASSOCARRAYACTIONBODY *_o
+                  = obj->tio.object->tio.ASSOCARRAYACTIONBODY;
+              if (pair->code == 90)
+                {
+                  _o->aaab_version = pair->value.u;
+                  LOG_TRACE ("%s.aaab_version = %u [BL 90]\n", name,
+                             _o->aaab_version);
+                }
+              else
+                {
+                  if (!_o->transmatrix)
+                    {
+                      _o->transmatrix
+                          = (BITCODE_BD *)xcalloc (16, sizeof (BITCODE_BD));
+                      if (!_o->transmatrix)
+                        goto invalid_dxf;
+                    }
+                  if (es_idx[0] < 16)
+                    {
+                      _o->transmatrix[es_idx[0]] = pair->value.d;
+                      LOG_TRACE ("%s.transmatrix[%d] = %f [BD 40]\n", name,
+                                 es_idx[0], pair->value.d);
+                      es_idx[0]++;
+                    }
+                }
+              goto next_pair;
+            }
           else if (obj->fixedtype == DWG_TYPE_LOFTEDSURFACE
                    && strEQc (subclass, "AcDbLoftedSurface")
                    && (pair->code == 90 || pair->code == 310

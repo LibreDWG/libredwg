@@ -327,6 +327,7 @@ TESTDATA = \
     test-data/2018/Text.txt \
     test-data/2018/acad_proxy_entity.dxf \
     test-data/2018/assocactionparam.dxf \
+    test-data/2018/assocarrayactionbody.dxf \
     test-data/2018/assocarraymodifyparameters.dxf \
     test-data/2018/assocarraypathparameters.dxf \
     test-data/2018/assocarraypolarparameters.dxf \
