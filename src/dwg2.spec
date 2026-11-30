@@ -6521,8 +6521,7 @@ DWG_OBJECT_END
   SUB_FIELD_VECTOR_INL (items[rcount1], itemloc, BL, 3, 90);     \
   SUB_FIELD_BLx (item, flags, 90);                               \
   /* The DXF has the x_dir for a transmatrix of just the x axis. */  \
-  DXF { _obj->item.is_default_transmatrix                       \
-          = assocarrayitem_x_dir (&_obj->item); }               \
+  DXF { ASSOCARRAYITEM_X_DIR (&_obj->item); }                   \
   if (FIELD_VALUE (item.is_default_transmatrix))                 \
     {                                                            \
       SUB_FIELD_3BD (item, x_dir, 11);                           \
