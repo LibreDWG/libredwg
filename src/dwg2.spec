@@ -5343,7 +5343,7 @@ DWG_OBJECT_END
 
 DWG_OBJECT (GRADIENT_BACKGROUND)
   SUBCLASS (AcDbGradientBackground);
-  FIELD_BL (class_version, 90); /* 1 */
+  FIELD_BL (class_version, 0); /* 1, not in the DXF */
   // all rgb's with method c2
   FIELD_BLx (color_top, 90);
   FIELD_BLx (color_middle, 91);
@@ -5357,7 +5357,7 @@ DWG_OBJECT_END
 // DXF: GRADIENT_BACKGROUND with ODA! (looks like an ODA bug)
 DWG_OBJECT (GROUND_PLANE_BACKGROUND)
   SUBCLASS (AcDbGroundPlaneBackground);
-  FIELD_BL (class_version, 90); /* 1 */
+  FIELD_BL (class_version, 0); /* 1, not in the DXF */
   // all rgb's with method c2
   FIELD_BLx (color_sky_zenith, 90);
   FIELD_BLx (color_sky_horizon, 91);
@@ -5371,18 +5371,18 @@ DWG_OBJECT_END
 // DXF: RAPIDRTRENDERENVIRONMENT
 DWG_OBJECT (IBL_BACKGROUND)
   SUBCLASS (AcDbIBLBackground);
-  FIELD_BL (class_version, 90); /* 2 */
+  FIELD_BL (class_version, 0); /* 2, not in the DXF */
   FIELD_B (enable, 290);
   FIELD_T (name, 1);
   FIELD_BD (rotation, 40);
-  FIELD_B (display_image, 290);
+  FIELD_B (display_image, 291);
   FIELD_HANDLE (secondary_background, 5, 340);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 DWG_OBJECT (IMAGE_BACKGROUND)
   SUBCLASS (AcDbImageBackground);
-  FIELD_BL (class_version, 90); /* 1 */
+  FIELD_BL (class_version, 0); /* 1, not in the DXF */
   FIELD_T (filename, 300);
   FIELD_B (fit_to_screen, 290);
   FIELD_B (maintain_aspect_ratio, 291);
