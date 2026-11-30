@@ -8089,10 +8089,17 @@ is_ASSOCSURFACEACTIONBODY (const Dwg_Object *obj)
 {
   switch (obj->fixedtype)
     {
+    case DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCNETWORKSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCTRIMSURFACEACTIONBODY:
       return true;
     default:
       return false;
@@ -9208,6 +9215,23 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
     }
 do_return:
+  // A DIMSTYLE_CONTROL with 71 but fewer 340 handles (e.g. from dxfrw)
+  // would encode num_morehandles without its handles.
+  if (obj->fixedtype == DWG_TYPE_DIMSTYLE_CONTROL)
+    {
+      Dwg_Object_DIMSTYLE_CONTROL *o = (Dwg_Object_DIMSTYLE_CONTROL *)_obj;
+      if (o->num_morehandles > j)
+        {
+          LOG_TRACE ("%s.num_morehandles = %d [BL 71] (was %u)\n", ctrlname,
+                     j, o->num_morehandles);
+          o->num_morehandles = j;
+          if (!j)
+            {
+              free (o->morehandles);
+              o->morehandles = NULL;
+            }
+        }
+    }
   // A minimal DXF will have no handle values, assign them then
   if (!obj->handle.value)
     {

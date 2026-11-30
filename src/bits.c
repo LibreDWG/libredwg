@@ -3602,7 +3602,8 @@ bit_TV_to_utf8_codepage (const char *restrict src, const BITCODE_RS codepage)
 EXPORT char *
 bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
 {
-  if (codepage == CP_UTF8)
+  // r2007+ TV strings are already UTF-8, a NUL-terminated TV cannot be UTF-16
+  if (codepage == CP_UTF8 || codepage == CP_UTF16)
     {
       if (bit_is_U_expand (src) || bit_is_M_expand (src))
         {
