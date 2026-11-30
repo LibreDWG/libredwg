@@ -892,7 +892,8 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   }                                                                           \
   DXF {                                                                       \
     SINCE (R_2007a) {                                                         \
-      if (!SOLID_SURFACE) {                                             \
+      if (!SOLID_SURFACE                                                      \
+          && obj->fixedtype != DWG_TYPE_ASSOCASMBODYACTIONPARAM) {            \
         SUBCLASS (AcDb3dSolid);                                               \
         FIELD_HANDLE (history_id, 3, 350);                                    \
       }                                                                       \
