@@ -296,9 +296,17 @@
         REPEAT_BLOCK
           SUB_FIELD_RL (search.search[rcount2],schema_namidx, 0);
           SUB_FIELD_RL (search.search[rcount2],num_sortedidx, 0);
+          DECODER {
+            // The on-disk count is UInt64, but the in-memory count is RL.
+            if (bit_read_RL (dat))
+              return DWG_ERR_VALUEOUTOFBOUNDS;
+          }
           SUB_FIELD_VECTOR (search.search[rcount2],sortedidx, RLLd, num_sortedidx, 0);
           SUB_FIELD_RL (search.search[rcount2],num_ididxs, 0);
-          SUB_FIELD_RL (search.search[rcount2],unknown, 0);
+          if (FIELD_VALUE (search.search[rcount2].num_ididxs))
+            {
+              SUB_FIELD_RL (search.search[rcount2],unknown, 0);
+            }
           REPEAT3 (search.search[rcount2].num_ididxs, search.search[rcount2].ididxs, Dwg_AcDs_Search_IdIdxs)
           REPEAT_BLOCK
             SUB_FIELD_RL (search.search[rcount2].ididxs[rcount3],num_ididx, 0);
@@ -306,6 +314,10 @@
             REPEAT_BLOCK
               SUB_FIELD_RLL (search.search[rcount2].ididxs[rcount3].ididx[rcount4],handle, 0);
               SUB_FIELD_RL (search.search[rcount2].ididxs[rcount3].ididx[rcount4],num_ididx, 0);
+              DECODER {
+                if (bit_read_RL (dat))
+                  return DWG_ERR_VALUEOUTOFBOUNDS;
+              }
               SUB_FIELD_VECTOR (search.search[rcount2].ididxs[rcount3].ididx[rcount4],ididx, RLL, num_ididx, 0);
             END_REPEAT_BLOCK
             END_REPEAT (search.search[rcount2].ididxs[rcount3].ididx)
