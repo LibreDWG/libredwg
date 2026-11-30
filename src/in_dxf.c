@@ -8404,6 +8404,70 @@ add_ASSOCSINGLEDEPENDENCYACTIONPARAM (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* The child block of the ASSOCPOINTREFACTIONPARAM and
+   ASSOCOSNAPPOINTREFACTIONPARAM, after the compound subclass: child_status,
+   child_id (90), child_param (330) and with a child_id the h330_2, bl2 (90),
+   h330_3. NULL for success. */
+static Dxf_Pair *
+dxf_read_AcDbAssocCompoundActionParamChild (Dwg_Object *restrict obj,
+                                            Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCPOINTREFACTIONPARAM *o
+      = obj->tio.object->tio.ASSOCPOINTREFACTIONPARAM;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+
+  FIELD_BS (child_status, 90);
+  FIELD_BL (child_id, 90);
+  pair = dxf_read_pair (dat);
+  EXPECT_H_DXF ("child_param", 3, 330, H);
+  if (o->child_id)
+    {
+      pair = dxf_read_pair (dat);
+      EXPECT_H_DXF ("h330_2", 3, 330, H);
+      FIELD_BL (bl2, 90);
+      pair = dxf_read_pair (dat);
+      EXPECT_H_DXF ("h330_3", 3, 330, H);
+    }
+  return NULL;
+}
+
+/* ACDBASSOCOSNAPPOINTREFACTIONPARAM. The AcDbAssocActionParam subclass was
+   just read. Then the compound subclass with its child, and the own subclass.
+   NULL for success. */
+static Dxf_Pair *
+add_ASSOCOSNAPPOINTREFACTIONPARAM (Dwg_Object *restrict obj,
+                                   Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCOSNAPPOINTREFACTIONPARAM *o
+      = obj->tio.object->tio.ASSOCOSNAPPOINTREFACTIONPARAM;
+  Dxf_Pair *pair;
+  int stop = 0;
+
+  pair = dxf_read_AcDbAssocActionParam (obj, dat);
+  if (pair)
+    return pair;
+  pair = dxf_read_AcDbAssocCompoundActionParam (obj, dat, &stop);
+  if (pair || stop)
+    return pair;
+  pair = dxf_read_AcDbAssocCompoundActionParamChild (obj, dat);
+  if (pair)
+    return pair;
+  // the own subclass
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  FIELD_BS (status, 90);
+  FIELD_RC (osnap_mode, 90);
+  FIELD_BD (param, 40);
+  return NULL;
+}
+
 /* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
    Then the AcDbAssocCompoundActionParam subclass with the params, and the
    AcDbAssocPathActionParam subclass. NULL for success. */
@@ -14117,6 +14181,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_ASSOCSINGLEDEPENDENCYACTIONPARAM (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM
+                       && strEQc (subclass, "AcDbAssocActionParam"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCOSNAPPOINTREFACTIONPARAM (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
