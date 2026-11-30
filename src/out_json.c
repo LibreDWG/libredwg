@@ -142,7 +142,8 @@ static char *_path_field (const char *path);
 #undef FORMAT_4BITS
 #undef FORMAT_RD
 #undef FORMAT_BD
-#define FORMAT_RD "%.14f"
+/* Seventeen significant digits round-trip an IEEE-754 double through strtod. */
+#define FORMAT_RD "%.17g"
 #define FORMAT_BD FORMAT_RD
 #define FORMAT_RLL "%" PRIu64
 #define FORMAT_BLL "%" PRIu64
@@ -183,6 +184,7 @@ static char *_path_field (const char *path);
 #else
 #  define VALUE_RD(value, dxf) _VALUE_RD (value, dxf)
 #endif
+
 #define _VALUE_RD(value, dxf)                                                 \
   {                                                                           \
     char _buf[256];                                                           \
@@ -429,7 +431,7 @@ static char *_path_field (const char *path);
         {                                                                     \
           FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam),         \
                                JSON_SPC);                                     \
-          _VALUE_RD (_obj->nam, dxf);                                         \
+          VALUE (_obj->nam, RD, dxf);                                         \
         }                                                                     \
     }
 #  define FIELD_2RD(nam, dxf)                                                 \
@@ -455,14 +457,14 @@ static char *_path_field (const char *path);
         {                                                                     \
           FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam),         \
                                JSON_SPC);                                     \
-          _VALUE_RD (_obj->o.nam, dxf);                                       \
+          VALUE (_obj->o.nam, RD, dxf);                                       \
         }                                                                     \
     }
 #else /* IS_RELEASE */
 #  define FIELD_BD(nam, dxf)                                                  \
     {                                                                         \
       FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam), JSON_SPC);  \
-      _VALUE_RD (_obj->nam, dxf);                                             \
+      VALUE_RD (_obj->nam, dxf);                                              \
     }
 #  define FIELD_2RD(nam, dxf)                                                 \
     {                                                                         \
@@ -477,7 +479,7 @@ static char *_path_field (const char *path);
 #  define SUB_FIELD_BD(o, nam, dxf)                                           \
     {                                                                         \
       FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam), JSON_SPC);  \
-      _VALUE_RD (_obj->o.nam, dxf);                                           \
+      VALUE_RD (_obj->o.nam, dxf);                                            \
     }
 #endif
 
