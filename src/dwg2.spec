@@ -2046,7 +2046,8 @@ DWG_OBJECT_END
   SUBCLASS (AcDbAssocActionParam)                                             \
   SINCE (R_2013b)                                                             \
   {                                                                           \
-    _obj->is_r2013 = 1;                                                       \
+    if (!IF_IS_DXF)                                                           \
+      _obj->is_r2013 = 1;                                                     \
   }                                                                           \
   FIELD_BS (is_r2013, 90);                                                    \
   SINCE (R_2013b)                                                             \
