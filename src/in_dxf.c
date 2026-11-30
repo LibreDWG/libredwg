@@ -8468,6 +8468,37 @@ add_ASSOCOSNAPPOINTREFACTIONPARAM (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* ACDBASSOCPOINTREFACTIONPARAM. The AcDbAssocActionParam subclass was just
+   read. Then the compound subclass with its child, and the own subclass
+   without fields. NULL for success. */
+static Dxf_Pair *
+add_ASSOCPOINTREFACTIONPARAM (Dwg_Object *restrict obj,
+                              Bit_Chain *restrict dat)
+{
+  Dxf_Pair *pair;
+  int stop = 0;
+
+  pair = dxf_read_AcDbAssocActionParam (obj, dat);
+  if (pair)
+    return pair;
+  pair = dxf_read_AcDbAssocCompoundActionParam (obj, dat, &stop);
+  if (pair || stop)
+    return pair;
+  pair = dxf_read_AcDbAssocCompoundActionParamChild (obj, dat);
+  if (pair)
+    return pair;
+  // the own subclass
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  return NULL;
+}
+
 /* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
    Then the AcDbAssocCompoundActionParam subclass with the params, and the
    AcDbAssocPathActionParam subclass. NULL for success. */
@@ -14191,6 +14222,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_ASSOCOSNAPPOINTREFACTIONPARAM (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCPOINTREFACTIONPARAM
+                       && strEQc (subclass, "AcDbAssocActionParam"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCPOINTREFACTIONPARAM (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
