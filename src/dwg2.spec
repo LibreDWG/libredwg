@@ -6520,10 +6520,11 @@ DWG_OBJECT_END
   SUB_FIELD_BL (item, class_version, 90);                        \
   SUB_FIELD_VECTOR_INL (items[rcount1], itemloc, BL, 3, 90);     \
   SUB_FIELD_BLx (item, flags, 90);                               \
-  /* TODO compare against default transmatrix */                 \
+  /* The DXF has the x_dir for a transmatrix of just the x axis. */  \
+  DXF { _obj->item.is_default_transmatrix                       \
+          = assocarrayitem_x_dir (&_obj->item); }               \
   if (FIELD_VALUE (item.is_default_transmatrix))                 \
     {                                                            \
-      /* TODO x_dir computed from transmatrix */                 \
       SUB_FIELD_3BD (item, x_dir, 11);                           \
     }                                                            \
   else                                                           \
@@ -6552,11 +6553,12 @@ DWG_OBJECT_END
   END_REPEAT (items)
 
 #define AcDbAssocArrayCommonParameters_fields                    \
-  SUBCLASS (AcDbAssocArrayCommonParameters)                      \
+  SUBCLASS (AcDbAssocArrayParameters)                            \
   AcDbAssocArrayParameters_fields;                               \
-  FIELD_BL (numitems, 0);                                        \
-  FIELD_BL (numrows, 0);                                         \
-  FIELD_BL (numlevels, 0)
+  SUBCLASS (AcDbAssocArrayCommonParameters)                      \
+  FIELD_BL (numitems, 90);                                       \
+  FIELD_BL (numrows, 90);                                        \
+  FIELD_BL (numlevels, 90)
 
 DWG_OBJECT (ASSOCARRAYMODIFYPARAMETERS)
   HANDLE_UNKNOWN_BITS;

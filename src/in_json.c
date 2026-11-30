@@ -3179,7 +3179,9 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
             }
         }
       else if (t->type == JSMN_ARRAY
-               && (strEQc (f->type, "BL*") || strEQc (f->type, "BLd")))
+               && (strEQc (f->type, "BL*") || strEQc (f->type, "BLd")
+                   || (strEQc (f->type, "BL")
+                       && f->size > sizeof (BITCODE_BL))))
         {
           const int size1 = t->size;
           const int max_k

@@ -20,6 +20,24 @@
 #ifndef DWG_SPEC_SHARED_H
 #define DWG_SPEC_SHARED_H
 
+/* The x_dir of an ASSOCARRAYITEM with a transmatrix which is the identity
+   but for its first column, as the DXF writes it. Sets the x_dir and returns
+   1 for such a matrix. */
+static inline int
+assocarrayitem_x_dir (Dwg_ASSOCARRAYITEM *restrict item)
+{
+  const BITCODE_BD *m = item->transmatrix;
+  if (!m || m[1] != 0.0 || m[2] != 0.0 || m[3] != 0.0 || m[5] != 1.0
+      || m[6] != 0.0 || m[7] != 0.0 || m[9] != 0.0 || m[10] != 1.0
+      || m[11] != 0.0 || m[12] != 0.0 || m[13] != 0.0 || m[14] != 0.0
+      || m[15] != 1.0)
+    return 0;
+  item->x_dir.x = m[0];
+  item->x_dir.y = m[4];
+  item->x_dir.z = m[8];
+  return 1;
+}
+
 /**
  * DIMENSION_common declaration
  */

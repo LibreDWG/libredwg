@@ -31792,14 +31792,12 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
     assocasmbodyactionparam->aap_version--;
   }
   {
-    BITCODE_RC* acis_data;
+    BITCODE_TF acis_data;
     if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "acis_data", &acis_data, NULL)
-        && acis_data
-           ? strEQ ((char *)acis_data, (char *)assocasmbodyactionparam->acis_data)
-           : !assocasmbodyactionparam->acis_data)
-      pass ();
+        && !memcmp (&acis_data, &assocasmbodyactionparam->acis_data, sizeof (BITCODE_TF)))
+        pass ();
     else
-      fail ("ASSOCASMBODYACTIONPARAM.acis_data [RC*] '%s' <> '%s'", acis_data, assocasmbodyactionparam->acis_data);
+        fail ("ASSOCASMBODYACTIONPARAM.acis_data [TF]");
   }
   {
     BITCODE_B acis_empty;
