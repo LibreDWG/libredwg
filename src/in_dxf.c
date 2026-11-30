@@ -15999,7 +15999,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                        || pair->code == 280 || pair->code == 290))
             {
               Dwg_Entity_HELIX *o = obj->tio.entity->tio.HELIX;
-              BITCODE_3BD *pt = NULL;
+              BITCODE_3BD *hpt = NULL;
               switch (pair->code)
                 {
                 case 90:
@@ -16009,13 +16009,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   o->maint_version = pair->value.u;
                   break;
                 case 10:
-                  pt = &o->axis_base_pt;
+                  hpt = &o->axis_base_pt;
                   break;
                 case 11:
-                  pt = &o->start_pt;
+                  hpt = &o->start_pt;
                   break;
                 case 12:
-                  pt = &o->axis_vector;
+                  hpt = &o->axis_vector;
                   break;
                 case 40:
                   o->radius = pair->value.d;
@@ -16035,10 +16035,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 default:
                   break;
                 }
-              if (pt)
+              if (hpt)
                 {
                   Dxf_Pair *failpair = NULL;
-                  if (dxf_read_3BD_yz (dat, pair->code, pt, pair, &failpair))
+                  if (dxf_read_3BD_yz (dat, pair->code, hpt, pair, &failpair))
                     {
                       LOG_ERROR ("%s: Unexpected DXF code %d in the "
                                  "AcDbHelix point %d",
@@ -16048,8 +16048,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       pair = failpair;
                       goto start_loop;
                     }
-                  LOG_TRACE ("%s.pt = (%f, %f, %f) [3BD %d]\n", name, pt->x,
-                             pt->y, pt->z, pair->code);
+                  LOG_TRACE ("%s.pt = (%f, %f, %f) [3BD %d]\n", name, hpt->x,
+                             hpt->y, hpt->z, pair->code);
                 }
               else
                 LOG_TRACE ("%s.AcDbHelix %d = %f\n", name, pair->code,

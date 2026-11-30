@@ -173,8 +173,8 @@ for dwg in "$DATADIR"/sample_2*.dwg; do
     done
 done
 
-# Note that other UNSTABLE classes are skipped, just the single CLASS entry.
-# ASSOCDEPENDENCY is written.
+# ASSOCDEPENDENCY and PERSUBENTMGR are written. Other UNSTABLE classes are
+# skipped, just the single CLASS entry.
 for dwg in "$DATADIR"/example_*.dwg
 do
     test -L "$dwg" && break
@@ -182,15 +182,12 @@ do
     tgt="../$(basename "$dxf")"
     log="$(basename "$tgt").log"
     rm "./$log" 2>/dev/null
-    # shellcheck disable=SC2043
-    for dxfname in ACDBPERSSUBENTMANAGER
-    do
-        if [ "$DEBUG_CLASSES" = "1" ]; then
-            check_acdb_dxfname
-        else
-            check_acdb_dxfname 1
-        fi
-    done
+    dxfname=ACDBPERSSUBENTMANAGER
+    # ODA does not write the r14 object, just the CLASS
+    case "$dwg" in
+        *_r14.dwg) check_acdb_dxfname 2 ;;
+        *)         check_acdb_dxfname ;;
+    esac
     dxfname=ACDBASSOCDEPENDENCY
     # ODA does not write the r14 object, just the CLASS
     case "$dwg" in
