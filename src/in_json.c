@@ -3137,7 +3137,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               nums = alloc1
                          ? (BITCODE_BD *)calloc (alloc1, sizeof (BITCODE_BD))
                          : NULL;
-              json_set_numfield (_obj, fields, key, size1);
+              if (!fixed)
+                json_set_numfield (_obj, fields, key, size1);
             }
           else
             {

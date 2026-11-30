@@ -332,6 +332,7 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
               // their fork)
               const char end[] = "\016\003End\016\002of\016\004ACIS\r\004data";
               const char end1[] = "\016\003End\016\002of\016\003ASM\r\004data";
+              const char end_oda[] = "\r\020End-of-ACIS-data";
               size_t pos = dat->byte;
               size_t size = dat->size - pos - 1;
               FIELD_VALUE (acis_data) = (unsigned char *)calloc (size, 1);
@@ -369,6 +370,12 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
                              ", new pos: %" PRIuSIZE "\n",
                              size, dat->byte);
                 }
+              else if ((p = (char *)memmem (_obj->acis_data, size, end_oda,
+                                            sizeof (end_oda) - 1)))
+                {
+                  size = p - (char *)_obj->acis_data + sizeof (end_oda) - 1;
+                  dat->byte = pos + size;
+                }
               else
                 LOG_TRACE ("No End-of-ACIS or ASM data marker found\n");
               _obj->block_size[0] = _obj->sab_size = size & 0xFFFFFFFF;
@@ -378,6 +385,29 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
     }
   return error;
 }
+
+/* Early surfaces can have a second SAB after the wireframe. Keep the
+   primary modeler data and consume the optional trailing data. */
+ACSH_ACIS_STATIC int
+decode_surface_extra_acis (Bit_Chain *dat, Bit_Chain *hdl_dat,
+                           Dwg_Object *obj)
+{
+  Dwg_Entity_3DSOLID extra = { 0 };
+  BITCODE_BL i;
+  const int error = decode_3dsolid_ex (dat, hdl_dat, obj, &extra, 1);
+  if (extra.encr_sat_data)
+    for (i = 0; i <= extra.num_blocks; i++)
+      free (extra.encr_sat_data[i]);
+  free (extra.encr_sat_data);
+  free (extra.block_size);
+  free (extra.acis_data);
+  return error;
+}
+
+#  define DECODE_SURFACE_EXTRA_ACIS                                           \
+    if (SOLID_SURFACE && dat->version < R_2007a                               \
+        && !FIELD_VALUE (acis_empty_bit))                                    \
+      error |= decode_surface_extra_acis (dat, hdl_dat, obj);
 
 /* The ACIS of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS with the method 37:
    the 3DSOLID header, the SAB and the end marker. Reuse decode_3dsolid with a
@@ -409,6 +439,7 @@ acsh_decode_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
 }
 #else
 #  define DECODE_3DSOLID_INLINE_R2013
+#  define DECODE_SURFACE_EXTRA_ACIS
 #  define DECODE_3DSOLID {}
 #  define FREE_3DSOLID {}
 #endif // #if IS_DECODER
@@ -797,10 +828,18 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
         }                                                                     \
     }                                                                         \
   ENCODER { /* AutoCAD has it set also for the surfaces with an inline SAB */           \
-    if (SOLID_SURFACE && dat->version >= R_2007a)                             \
+    if (SOLID_SURFACE)                                                        \
       FIELD_VALUE (acis_empty_bit) = 1;                                       \
   }                                                                           \
-  FIELD_B (acis_empty_bit, 0); \
+  /* r2004 surfaces without wireframe omit the secondary ACIS flag. */       \
+  if (!SOLID_SURFACE || dat->version != R_2004                               \
+      || FIELD_VALUE (wireframe_data_present))                               \
+    {                                                                         \
+      FIELD_B (acis_empty_bit, 0);                                            \
+    }                                                                         \
+  else                                                                        \
+    FIELD_VALUE (acis_empty_bit) = 1;                                        \
+  DECODE_SURFACE_EXTRA_ACIS                                                   \
   DECODE_3DSOLID_INLINE_R2013                                                 \
   if (SOLID_SURFACE_R2013 && !FIELD_VALUE (wireframe_data_present))           \
     {                                                                         \
