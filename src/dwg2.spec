@@ -3600,7 +3600,7 @@ DWG_OBJECT_END
   FIELD_T (expr_name, 305);                           \
   FIELD_T (expr_description, 306);                    \
   FIELD_BD (value, 140);                              \
-  AcDbBlockParamValueSet_fields (value_set,96,128,175,307)
+  AcDbBlockParamValueSet_fields (value_set,96,141,175,307)
 
 
 DWG_OBJECT (BLOCKVISIBILITYGRIP)
@@ -6461,7 +6461,7 @@ DWG_OBJECT (BLOCKANGULARCONSTRAINTPARAMETER)
   FIELD_BD (angle, 140); // offset is the result
   FIELD_B (orientation_on_both_grips, 280);
   // 0x60,0x8d,0xaf,0x133
-  AcDbBlockParamValueSet_fields (value_set,96,128,175,307);
+  AcDbBlockParamValueSet_fields (value_set,96,141,175,307);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -6621,7 +6621,7 @@ DWG_OBJECT (BLOCKDIAMETRICCONSTRAINTPARAMETER)
   FIELD_T (expr_name, 305); // A copy of the EvalExpr.name. expr being distance
   FIELD_T (expr_description, 306);
   FIELD_BD (distance, 140); /* -1.0 */
-  AcDbBlockParamValueSet_fields (value_set,96,128,175,307);
+  AcDbBlockParamValueSet_fields (value_set,96,141,175,307);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -6632,7 +6632,7 @@ DWG_OBJECT (BLOCKRADIALCONSTRAINTPARAMETER)
   FIELD_T (expr_name, 305); // A copy of the EvalExpr.name. expr being distance
   FIELD_T (expr_description, 306);
   FIELD_BD (distance, 140);
-  AcDbBlockParamValueSet_fields (value_set,96,128,175,307);
+  AcDbBlockParamValueSet_fields (value_set,96,141,175,307);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
