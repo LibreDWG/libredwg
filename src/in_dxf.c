@@ -8502,6 +8502,45 @@ add_ASSOCPOINTREFACTIONPARAM (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* The BLOCK*CONSTRAINTPARAMETER. The AcDbBlockConstraintParameter subclass
+   was just read, with the dependency (330), which is not the ownerhandle.
+   NULL for success. */
+static Dxf_Pair *
+add_BLOCKCONSTRAINTPARAMETER (Dwg_Object *restrict obj,
+                              Bit_Chain *restrict dat)
+{
+  void *o = obj->tio.object->tio.BLOCKLINEARCONSTRAINTPARAMETER;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = dxf_read_pair (dat);
+
+  EXPECT_H_DXF ("dependency", 5, 330, H);
+  return NULL;
+}
+
+/* BLOCKANGULARCONSTRAINTPARAMETER. The AcDbBlockAngularConstraintParameter
+   subclass was just read: expr_name (305), expr_description (306), the
+   center_pt (1011) and end_pt (1012), angle (140) and the
+   orientation_on_both_grips (280). The value set follows. NULL for
+   success. */
+static Dxf_Pair *
+add_BLOCKANGULARCONSTRAINTPARAMETER (Dwg_Object *restrict obj,
+                                     Bit_Chain *restrict dat)
+{
+  Dwg_Object_BLOCKANGULARCONSTRAINTPARAMETER *o
+      = obj->tio.object->tio.BLOCKANGULARCONSTRAINTPARAMETER;
+  Dxf_Pair *pair;
+
+  pair = dxf_read_pair (dat);
+  EXPECT_T_DXF ("expr_name", 305);
+  pair = dxf_read_pair (dat);
+  EXPECT_T_DXF ("expr_description", 306);
+  FIELD_3BD (center_pt, 1011);
+  FIELD_3BD (end_pt, 1012);
+  FIELD_BD (angle, 140);
+  FIELD_B (orientation_on_both_grips, 280);
+  return NULL;
+}
+
 /* LIGHTLIST. The AcDbLightList subclass was just read: class_version,
    num_lights (90) and the lights, each with the handle (5) and the name (1).
    NULL for success. */
@@ -11786,6 +11825,10 @@ add_AcDbBlockParamValueSet (Dwg_Object *restrict obj,
         code = &codes[1];
       else if (strEQc (obj->name, "BLOCKROTATIONPARAMETER"))
         code = &codes[2];
+      // not the *ENTITY, which keep 128
+      else if (strstr (obj->name, "CONSTRAINTPARAMETER")
+               && !strstr (obj->name, "ENTITY"))
+        code = &codes[1];
     }
   else if (pair->code == 309)
     {
@@ -14530,6 +14573,30 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   dxf_free_pair (pair);
                   pair
                       = add_sub_ASSOCDEPENDENCY (obj, dat); // NULL for success
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (strstr (obj->name, "BLOCK")
+                       && strstr (obj->name, "CONSTRAINTPARAMETER")
+                       && !strstr (obj->name, "ENTITY")
+                       && strEQc (subclass, "AcDbBlockConstraintParameter"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_BLOCKCONSTRAINTPARAMETER (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype
+                           == DWG_TYPE_BLOCKANGULARCONSTRAINTPARAMETER
+                       && strEQc (subclass,
+                                  "AcDbBlockAngularConstraintParameter"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_BLOCKANGULARCONSTRAINTPARAMETER (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
