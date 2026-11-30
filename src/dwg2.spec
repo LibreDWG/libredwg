@@ -6346,7 +6346,6 @@ DWG_OBJECT (ASSOCOSNAPPOINTREFACTIONPARAM)
   AcDbAssocActionParam_fields;
   AcDbAssocCompoundActionParam_fields;
   AcDbAssocCompoundActionParamChild_fields;
-  SUBCLASS (AcDbAssocPathActionParam);
   SUBCLASS (ACDBASSOCOSNAPPOINTREFACTIONPARAM);
   FIELD_BS (status, 90);
   FIELD_RC (osnap_mode, 90);
