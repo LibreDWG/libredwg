@@ -15660,6 +15660,37 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   goto start_loop;
                 }
             }
+          else if (obj->fixedtype == DWG_TYPE_ACSH_BREP_CLASS
+                   && strEQc (subclass, "AcDbShBrep"))
+            {
+              Dwg_Object_ACSH_BREP_CLASS *o
+                  = obj->tio.object->tio.ACSH_BREP_CLASS;
+              if (pair->code == 290)
+                o->acis_empty = pair->value.i != 0;
+              else if (pair->code == 70)
+                o->version = pair->value.i;
+              else if (pair->code == 90)
+                o->major = (BITCODE_BL)pair->value.l;
+              else if (pair->code == 91)
+                o->minor = (BITCODE_BL)pair->value.l;
+              else if (pair->code == 310 && !o->acis_data)
+                {
+                  size_t len = 0;
+                  o->acis_data = dxf_read_binary_chunks (dat, &pair, 310,
+                                                         &len);
+                  if (!o->acis_data || len > UINT32_MAX)
+                    {
+                      dxf_free_pair (pair);
+                      goto fail;
+                    }
+                  o->sab_size = (BITCODE_BL)len;
+                  if (!pair || !pair->code)
+                    goto end_object_loop;
+                  goto start_loop;
+                }
+              else
+                goto invalid_dxf;
+            }
           else if (obj->fixedtype == DWG_TYPE_ACSH_LOFT_CLASS
                    && strEQc (subclass, "AcDbShLoft")
                    && (pair->code == 90 || pair->code == 91
