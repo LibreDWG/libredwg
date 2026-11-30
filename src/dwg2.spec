@@ -783,7 +783,12 @@ DWG_ENTITY (TABLE)
         table_flag = FIELD_VALUE (table_flag_override);
         if (table_flag & 0x0001)
           FIELD_B (title_suppressed, 280);
-        FIELD_B (header_suppressed, 281); // yes, unchecked. always true
+        // ODA spec: header suppressed, always true, do not read any data
+#if defined(IS_DECODER)
+        FIELD_VALUE (header_suppressed) = 1;
+#elif !defined(IS_ENCODER)
+        FIELD_B (header_suppressed, 281);
+#endif
         if (table_flag & 0x0004)
           FIELD_BS (flow_direction, 70);
         if (table_flag & 0x0008)
@@ -807,10 +812,7 @@ DWG_ENTITY (TABLE)
         if (table_flag & 0x1000)
           FIELD_CMTC (header_row_fill_color, 63); // CMTC?
         if (table_flag & 0x2000)
-          {
-            FIELD_CMTC (data_row_fill_color, 63); // CMTC?
-            FIELD_HANDLE (title_row_style_override, ANYCODE, 7);
-          }
+          FIELD_CMTC (data_row_fill_color, 63);
         if (table_flag & 0x4000)
           FIELD_BS (title_row_alignment, 170);
         if (table_flag & 0x8000)
