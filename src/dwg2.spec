@@ -2544,7 +2544,6 @@ DWG_OBJECT_END
 // (varies) UNSTABLE
 // dbhelix.h
 DWG_ENTITY (HELIX)
-
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbSpline)
   FIELD_BL (scenario, 0);
@@ -2681,6 +2680,7 @@ DWG_ENTITY (MESH)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+// unstable
 DWG_OBJECT (LIGHTLIST)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbLightList)
@@ -2975,8 +2975,6 @@ DWG_OBJECT (MATERIAL)
 DWG_OBJECT_END
 
 DWG_ENTITY (ARC_DIMENSION)
-
-  HANDLE_UNKNOWN_BITS;
   COMMON_ENTITY_DIMENSION
   SUBCLASS (AcDbArcDimension)
   FIELD_3BD (def_pt, 0);
@@ -3167,7 +3165,7 @@ DWG_OBJECT (ACSH_PYRAMID_CLASS)
 DWG_OBJECT_END
 
 DWG_OBJECT (ACSH_FILLET_CLASS)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbEvalExpr_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   AcDbShHistoryNode_fields (history_node); // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbShFillet);
@@ -3388,7 +3386,7 @@ DWG_OBJECT_END
   FIELD_B (dependent_on_compound_object, 290)
 
 DWG_OBJECT (ASSOCVALUEDEPENDENCY)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbAssocDependency_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocValueDependency);
   FIELD_BL (class_version, 90);
@@ -3773,12 +3771,11 @@ DWG_OBJECT (BLOCKVISIBILITYPARAMETER)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// unstable, but fields still wrong
+// stable
 // arrays of nodes (of EvalExpr) and edges
 // ACAD_EVALUATION_GRAPH
 DWG_OBJECT (EVALUATION_GRAPH)
-
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbEvalGraph);
   FIELD_BLd (first_nodeid, 96);
   FIELD_BLd (first_nodeid_copy, 97);// always same as first_nodeid
@@ -4320,8 +4317,9 @@ DWG_OBJECT_END
   FIELD_VECTOR_N (sweepentity_transform, BD, 16, 46); \
   FIELD_VECTOR_N (pathentity_transform, BD, 16, 47)
 
+// unstable, but dxf roundtrips ok
 DWG_OBJECT (ACSH_SWEEP_CLASS)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbEvalExpr_fields;
   AcDbShHistoryNode_fields (history_node);
   SUBCLASS (AcDbShPrimitive);
@@ -4341,8 +4339,9 @@ DWG_OBJECT (ACSH_SWEEP_CLASS)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// unstable, but dxf roundtrips ok
 DWG_OBJECT (ACSH_EXTRUSION_CLASS)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbEvalExpr_fields;
   AcDbShHistoryNode_fields (history_node);
   SUBCLASS (AcDbShPrimitive);
@@ -4362,8 +4361,9 @@ DWG_OBJECT (ACSH_EXTRUSION_CLASS)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// unstable, but dxf roundtrips ok
 DWG_OBJECT (ACSH_REVOLVE_CLASS)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbEvalExpr_fields;
   AcDbShHistoryNode_fields (history_node);
   SUBCLASS (AcDbShPrimitive);
@@ -4405,8 +4405,9 @@ DWG_OBJECT_END
     BITCODE_BL _bytes = (FIELD_VALUE (name[rcount1].size) + 7) / 8; \
     FIELD_BINARY (name[rcount1].data, _bytes, 310); \
   }
+// unstable, but dxf roundtrips ok
 DWG_OBJECT (ACSH_LOFT_CLASS)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbEvalExpr_fields;
   AcDbShHistoryNode_fields (history_node);
   SUBCLASS (AcDbShPrimitive);
@@ -4466,19 +4467,20 @@ DWG_ENTITY (NURBSURFACE)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+// unstable, but dxf roundtrips ok
 // See AcDbAssocActionBody.h and ASSOCPLANESURFACEACTIONBODY
 DWG_OBJECT (ASSOCSWEPTSURFACEACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbAssocPathBasedSurfaceActionBody_fields;
   SUBCLASS (AcDbAssocSweptSurfaceActionBody);
   FIELD_BL (class_version, 90);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// crashes
+// unstable, but dxf roundtrips ok
 // See AcDbAssocActionBody.h and AcDbAssocDimDependencyBody.h
 DWG_OBJECT (ASSOCALIGNEDDIMACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbAssocAnnotationActionBody_fields;
   SUBCLASS (ACDBASSOCALIGNEDDIMACTIONBODY);
   //SUBCLASS (AcDbAssocAlignedDimActionBody);
@@ -4489,8 +4491,9 @@ DWG_OBJECT (ASSOCALIGNEDDIMACTIONBODY)
   FIELD_HANDLE (dimension_node, 4, 330);
 DWG_OBJECT_END
 
+// unstable, but dxf roundtrips ok
 DWG_OBJECT (MLEADEROBJECTCONTEXTDATA)
-  HANDLE_UNKNOWN_BITS;
+  //HANDLE_UNKNOWN_BITS;
   AcDbAnnotScaleObjectContextData_fields;
   // no subclass marker of its own in DXF. The same AnnotContext as the
   // MULTILEADER, but without the CONTEXT_DATA{ wrapper
