@@ -8346,6 +8346,57 @@ add_ASSOCCOMPOUNDACTIONPARAM (Dwg_Object *restrict obj,
   return dxf_read_AcDbAssocCompoundActionParam (obj, dat, &stop);
 }
 
+/* The ASSOC*ACTIONPARAM with an AcDbAssocSingleDependencyActionParam
+   subclass, which are all in the test data: the AcDbAssocActionParam subclass
+   was just read, then the AcDbAssocSingleDependencyActionParam subclass with
+   the asdap_class_version (90) and the dep (330), and the own subclass.
+   NULL for success. */
+static Dxf_Pair *
+add_ASSOCSINGLEDEPENDENCYACTIONPARAM (Dwg_Object *restrict obj,
+                                      Bit_Chain *restrict dat)
+{
+  // all the ASSOC*ACTIONPARAM start with the same fields
+  void *o = obj->tio.object->tio.ASSOCACTIONPARAM;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+
+  pair = dxf_read_AcDbAssocActionParam (obj, dat);
+  if (pair)
+    return pair;
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  FIELD_BL (asdap_class_version, 90);
+  pair = dxf_read_pair (dat);
+  EXPECT_H_DXF ("dep", 4, 330, H);
+  // the own subclass
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_ASSOCFACEACTIONPARAM:
+      FIELD_BL (class_version, 90);
+      FIELD_BL (index, 90);
+      break;
+    default:
+      LOG_ERROR ("%s: Unhandled AcDbAssocSingleDependencyActionParam",
+                 obj->name);
+      break;
+    }
+  return NULL;
+}
+
 /* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
    Then the AcDbAssocCompoundActionParam subclass with the params, and the
    AcDbAssocPathActionParam subclass. NULL for success. */
@@ -14047,6 +14098,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_ASSOCCOMPOUNDACTIONPARAM (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCFACEACTIONPARAM
+                       && strEQc (subclass, "AcDbAssocActionParam"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCSINGLEDEPENDENCYACTIONPARAM (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
