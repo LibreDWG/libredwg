@@ -12860,6 +12860,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   const Dwg_DYNAPI_field *bin_f = NULL; // the binary TF field, and its bytes
   size_t bin_len = 0;
   subclass[0] = '\0';
+  text[0] = '\0';
 
   dxf_mtext_text = 0; // reset for this object
 
@@ -16488,8 +16489,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                && memBEGINc (obj->name, "DICTIONARY")
                                && strNE (obj->name, "DICTIONARYVAR"))
                         {
-                          strncpy (text, pair->value.s.ptr, 254);
-                          text[255] = '\0';
+                          strncpy (text, pair->value.s.ptr, sizeof (text) - 1);
+                          text[sizeof (text) - 1] = '\0';
                           goto next_pair; // skip setting texts TV*
                         }
                       // convert angle to radians
