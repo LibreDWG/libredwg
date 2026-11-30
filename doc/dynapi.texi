@@ -6072,9 +6072,9 @@ BL*
 @item encr_sat_data
 char **
 @item sab_size
-BL
+BL,	DXF 160
 @item acis_data
-RC*
+TF,	DXF 310
 @item wireframe_data_present
 B
 @item point_present

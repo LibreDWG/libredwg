@@ -8502,6 +8502,166 @@ add_ASSOCPOINTREFACTIONPARAM (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* The ASSOCARRAY*PARAMETERS. The AcDbAssocArrayParameters subclass was just
+   read: aap_version, num_items (90), classname (1) and the items, then the
+   AcDbAssocArrayCommonParameters subclass with numitems, numrows, numlevels
+   (90) and the own subclass, without fields. An item has the class_version,
+   3 itemloc, the flags (90), the x_dir (11) or the transmatrix (16x 40), the
+   rel_transform (16x 40) with flags & 2, and the handles h1, h2 (330).
+   NULL for success. */
+static Dxf_Pair *
+add_ASSOCARRAYPARAMETERS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCARRAYMODIFYPARAMETERS *o
+      = obj->tio.object->tio.ASSOCARRAYMODIFYPARAMETERS;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+  BITCODE_BL i, k;
+
+  FIELD_BL (aap_version, 90);
+  FIELD_BL (num_items, 90);
+  pair = dxf_read_pair (dat);
+  EXPECT_T_DXF ("classname", 1);
+  free (o->items);
+  o->items = NULL;
+  if (o->num_items > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_items %u", obj->name, o->num_items);
+      o->num_items = 0;
+      return NULL;
+    }
+  if (o->num_items)
+    {
+      o->items = (Dwg_ASSOCARRAYITEM *)xcalloc (o->num_items,
+                                                sizeof (Dwg_ASSOCARRAYITEM));
+      if (!o->items)
+        {
+          o->num_items = 0;
+          return NULL;
+        }
+    }
+  pair = dxf_read_pair (dat);
+  for (i = 0; i < o->num_items; i++)
+    {
+      Dwg_ASSOCARRAYITEM *it = &o->items[i];
+      int pass;
+      it->parent = o;
+      if (!pair || pair->code != 90)
+        {
+          LOG_ERROR ("%s: Unexpected DXF code %d, expected 90 for "
+                     "items[%u].class_version",
+                     obj->name, pair ? pair->code : -1, i);
+          return pair;
+        }
+      it->class_version = pair->value.u;
+      dxf_free_pair (pair);
+      for (k = 0; k < 4; k++) // the 3 itemloc and the flags
+        {
+          pair = dxf_read_pair (dat);
+          if (!pair || pair->code != 90)
+            {
+              LOG_ERROR ("%s: Unexpected DXF code %d, expected 90 for "
+                         "items[%u]",
+                         obj->name, pair ? pair->code : -1, i);
+              return pair;
+            }
+          if (k < 3)
+            it->itemloc[k] = pair->value.u;
+          else
+            it->flags = pair->value.u;
+          dxf_free_pair (pair);
+        }
+      LOG_TRACE ("%s.items[%u] = class_version %u, itemloc (%u, %u, %u), "
+                 "flags 0x%x\n",
+                 obj->name, i, it->class_version, it->itemloc[0],
+                 it->itemloc[1], it->itemloc[2], it->flags);
+      pair = dxf_read_pair (dat);
+      if (pair && pair->code == 11) // the x_dir of a transmatrix, not in DWG
+        {
+          BITCODE_BD *m;
+          it->x_dir.x = pair->value.d;
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          if (!pair || pair->code != 21)
+            return pair;
+          it->x_dir.y = pair->value.d;
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          if (!pair || pair->code != 31)
+            return pair;
+          it->x_dir.z = pair->value.d;
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          // the DWG has just the transmatrix: the identity with this x axis.
+          // The DXF writes it as x_dir again.
+          m = (BITCODE_BD *)xcalloc (16, sizeof (BITCODE_BD));
+          if (!m)
+            return NULL;
+          m[0] = it->x_dir.x;
+          m[4] = it->x_dir.y;
+          m[8] = it->x_dir.z;
+          m[5] = m[10] = m[15] = 1.0;
+          it->transmatrix = m;
+          LOG_TRACE ("%s.items[%u].transmatrix = identity with x_dir "
+                     "(%f, %f, %f)\n",
+                     obj->name, i, m[0], m[4], m[8]);
+        }
+      // the transmatrix, and the rel_transform with flags & 2
+      for (pass = 0; pass < 2; pass++)
+        {
+          BITCODE_BD **vec
+              = pass ? &it->rel_transform : &it->transmatrix;
+          if (pass && !(it->flags & 2))
+            break;
+          if (!pair || pair->code != 40 || *vec)
+            continue;
+          *vec = (BITCODE_BD *)xcalloc (16, sizeof (BITCODE_BD));
+          if (!*vec)
+            return NULL;
+          for (k = 0; pair && pair->code == 40 && k < 16; k++)
+            {
+              (*vec)[k] = pair->value.d;
+              dxf_free_pair (pair);
+              pair = dxf_read_pair (dat);
+            }
+        }
+      if (pair && pair->code == 330)
+        {
+          it->h1 = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          it->has_h1 = 1;
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+        }
+      if ((it->flags & 0x10) && pair && pair->code == 330)
+        {
+          it->h2 = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+        }
+    }
+  // the AcDbAssocArrayCommonParameters subclass
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  FIELD_BL (numitems, 90);
+  FIELD_BL (numrows, 90);
+  FIELD_BL (numlevels, 90);
+  // the own subclass
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  return NULL;
+}
+
 /* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
    Then the AcDbAssocCompoundActionParam subclass with the params, and the
    AcDbAssocPathActionParam subclass. NULL for success. */
@@ -14259,6 +14419,20 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   pair = add_ASSOCSURFACEACTIONBODY (obj, dat, pair);
                   // returns with the next object (0)
                   goto start_loop;
+                }
+              else if ((obj->fixedtype == DWG_TYPE_ASSOCARRAYMODIFYPARAMETERS
+                        || obj->fixedtype == DWG_TYPE_ASSOCARRAYPATHPARAMETERS
+                        || obj->fixedtype == DWG_TYPE_ASSOCARRAYPOLARPARAMETERS
+                        || obj->fixedtype
+                               == DWG_TYPE_ASSOCARRAYRECTANGULARPARAMETERS)
+                       && strEQc (subclass, "AcDbAssocArrayParameters"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCARRAYPARAMETERS (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
                 }
               // with ASSOCDEPENDENCY or ACDBASSOCGEOMDEPENDENCY
               else if (strEQc (obj->name, "ASSOCDEPENDENCY")
