@@ -8502,6 +8502,73 @@ add_ASSOCPOINTREFACTIONPARAM (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* LIGHTLIST. The AcDbLightList subclass was just read: class_version,
+   num_lights (90) and the lights, each with the handle (5) and the name (1).
+   NULL for success. */
+static Dxf_Pair *
+add_LIGHTLIST (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_LIGHTLIST *o = obj->tio.object->tio.LIGHTLIST;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+  BITCODE_BL i;
+
+  FIELD_BL (class_version, 90);
+  FIELD_BL (num_lights, 90);
+  free (o->lights);
+  o->lights = NULL;
+  if (o->num_lights > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_lights %u", obj->name, o->num_lights);
+      o->num_lights = 0;
+      return NULL;
+    }
+  if (o->num_lights)
+    {
+      o->lights = (Dwg_LIGHTLIST_light *)xcalloc (o->num_lights,
+                                                  sizeof (Dwg_LIGHTLIST_light));
+      if (!o->lights)
+        {
+          o->num_lights = 0;
+          return NULL;
+        }
+    }
+  for (i = 0; i < o->num_lights; i++)
+    {
+      BITCODE_H hdl;
+      pair = dxf_read_pair (dat);
+      if (!pair || pair->code != 5)
+        {
+          LOG_ERROR ("%s: Unexpected DXF code %d, expected 5 for "
+                     "lights[%u].handle",
+                     obj->name, pair ? pair->code : -1, i);
+          return pair;
+        }
+      hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+      o->lights[i].handle = hdl;
+      LOG_TRACE ("%s.lights[%u].handle = " FORMAT_REF " [H 5]\n", obj->name,
+                 i, ARGS_REF (hdl));
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+      if (!pair || pair->code != 1)
+        {
+          LOG_ERROR ("%s: Unexpected DXF code %d, expected 1 for "
+                     "lights[%u].name",
+                     obj->name, pair ? pair->code : -1, i);
+          return pair;
+        }
+      if (pair->value.s.ptr)
+        {
+          dwg_dynapi_subclass_set_value (dwg, &o->lights[i], "LIGHTLIST_light",
+                                         "name", &pair->value.s.ptr, 1);
+          LOG_TRACE ("%s.lights[%u].name = \"%s\" [T 1]\n", obj->name, i,
+                     pair->value.s.ptr);
+        }
+      dxf_free_pair (pair);
+    }
+  return NULL;
+}
+
 /* The ASSOCARRAY*PARAMETERS. The AcDbAssocArrayParameters subclass was just
    read: aap_version, num_items (90), classname (1) and the items, then the
    AcDbAssocArrayCommonParameters subclass with numitems, numrows, numlevels
@@ -14429,6 +14496,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_ASSOCARRAYPARAMETERS (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_LIGHTLIST
+                       && strEQc (subclass, "AcDbLightList"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_LIGHTLIST (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
