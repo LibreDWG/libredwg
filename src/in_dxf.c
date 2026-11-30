@@ -8243,6 +8243,32 @@ add_ASSOCSURFACEACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   return pair;
 }
 
+/* The head of all ASSOC*ACTIONPARAM, the AcDbAssocActionParam subclass which
+   was just read: is_r2013 (90), since r2013 the aap_version (90), and the
+   name (1). NULL for success. */
+static Dxf_Pair *
+dxf_read_AcDbAssocActionParam (Dwg_Object *restrict obj,
+                               Bit_Chain *restrict dat)
+{
+  // all the ASSOC*ACTIONPARAM start with the same fields
+  void *o = obj->tio.object->tio.ASSOCACTIONPARAM;
+  Dxf_Pair *pair;
+
+  FIELD_BS (is_r2013, 90);
+  pair = dxf_read_pair (dat);
+  if (pair && pair->code == 90) // since r2013
+    {
+      BITCODE_BL aap_version = pair->value.u;
+      dwg_dynapi_entity_set_value (o, obj->name, "aap_version", &aap_version,
+                                   1);
+      LOG_TRACE ("%s.aap_version = %u [BL 90]\n", obj->name, aap_version);
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+    }
+  EXPECT_T_DXF ("name", 1);
+  return NULL;
+}
+
 /* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
    Then the AcDbAssocCompoundActionParam subclass with the params, and the
    AcDbAssocPathActionParam subclass. NULL for success. */
@@ -8255,16 +8281,9 @@ add_ASSOCPATHACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   Dxf_Pair *pair;
   BITCODE_BL i;
 
-  FIELD_BS (is_r2013, 90);
-  pair = dxf_read_pair (dat);
-  if (pair && pair->code == 90) // since r2013
-    {
-      o->aap_version = pair->value.u;
-      LOG_TRACE ("%s.aap_version = %u [BL 90]\n", obj->name, o->aap_version);
-      dxf_free_pair (pair);
-      pair = dxf_read_pair (dat);
-    }
-  EXPECT_T_DXF ("name", 1);
+  pair = dxf_read_AcDbAssocActionParam (obj, dat);
+  if (pair)
+    return pair;
   pair = dxf_read_pair (dat);
   if (!pair || pair->code != 100)
     {
@@ -13971,6 +13990,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   dxf_free_pair (pair);
                   pair = dxf_read_pair (dat);
                   pair = add_ASSOCALIGNEDDIMACTIONBODY (obj, dat, pair);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCACTIONPARAM
+                       && strEQc (subclass, "AcDbAssocActionParam"))
+                {
+                  dxf_free_pair (pair);
+                  pair = dxf_read_AcDbAssocActionParam (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
