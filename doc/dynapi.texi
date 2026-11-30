@@ -9934,7 +9934,7 @@ BS
 @item parent
 struct _dwg_object_object*
 @item class_version
-BL,	DXF 90
+BL
 @item color_top
 BLx,	DXF 90
 @item color_middle
@@ -9961,7 +9961,7 @@ BD,	DXF 142
 @item parent
 struct _dwg_object_object*
 @item class_version
-BL,	DXF 90
+BL
 @item color_sky_zenith
 BLx,	DXF 90
 @item color_sky_horizon
@@ -10011,7 +10011,7 @@ H*,	DXF 340
 @item parent
 struct _dwg_object_object*
 @item class_version
-BL,	DXF 90
+BL
 @item enable
 B,	DXF 290
 @item name
@@ -10019,7 +10019,7 @@ T,	DXF 1
 @item rotation
 BD,	DXF 40
 @item display_image
-B,	DXF 290
+B,	DXF 291
 @item secondary_background
 H,	DXF 340
 
@@ -10095,7 +10095,7 @@ BL,	DXF 90
 @item parent
 struct _dwg_object_object*
 @item class_version
-BL,	DXF 90
+BL
 @item filename
 T,	DXF 300
 @item fit_to_screen

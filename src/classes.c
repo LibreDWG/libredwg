@@ -3068,8 +3068,8 @@ object_alias (char *restrict name)
     strcpy (name, "BLOCKREPRESENTATION");
   else if (strEQc (name, "EXACXREFPANELOBJECT"))
     strcpy (name, "XREFPANELOBJECT");
-  else if (strstr (name, "_BACKGROUND"))
-    strcpy (name, "BACKGROUND");
+  else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))
+    strcpy (name, "IBL_BACKGROUND");
   // ACDB_*OBJECTCONTEXTDATA_CLASS => *OBJECTCONTEXTDATA
   else if (memBEGINc (name, "ACDB_") && len > 28
            && strEQc (&name[len - 6], "_CLASS"))

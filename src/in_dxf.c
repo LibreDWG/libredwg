@@ -17769,7 +17769,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                             || strEQc (f->type, "BE"))
                            && f->dxf
                            && (strstr (f->type, "_1")
-                                   ? f->dxf + 2 == pair->code // 2BD_1
+                                   ? (*f->type == '3'
+                                      && f->dxf + 2 == pair->code) // 3BD_1
                                    : f->dxf + 20 == pair->code))
                     {
                       pt.z = 0.0;
