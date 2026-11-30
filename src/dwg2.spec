@@ -6496,6 +6496,14 @@ DWG_OBJECT (ASSOCASMBODYACTIONPARAM)
   FIELD_HANDLE (dep, 4, 330);
   SUBCLASS (AcDbAssocAsmbodyActionParam);
   FIELD_BL (class_version, 90);
+  DXF {
+    if (FIELD_VALUE (version) >= 2 && FIELD_VALUE (acis_data)
+        && FIELD_VALUE (sab_size))
+      {
+        FIELD_BL (sab_size, 160);
+        FIELD_BINARY (acis_data, FIELD_VALUE (sab_size), 310);
+      }
+  }
   ACTION_3DSOLID;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END

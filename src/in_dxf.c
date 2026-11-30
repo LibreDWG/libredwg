@@ -8396,6 +8396,9 @@ add_ASSOCSINGLEDEPENDENCYACTIONPARAM (Dwg_Object *restrict obj,
       FIELD_BL (class_version, 90);
       FIELD_3BD (pt, 10);
       break;
+    case DWG_TYPE_ASSOCASMBODYACTIONPARAM:
+      FIELD_BL (class_version, 90);
+      break;
     default:
       LOG_ERROR ("%s: Unhandled AcDbAssocSingleDependencyActionParam",
                  obj->name);
@@ -14207,7 +14210,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 }
               else if ((obj->fixedtype == DWG_TYPE_ASSOCFACEACTIONPARAM
                         || obj->fixedtype == DWG_TYPE_ASSOCOBJECTACTIONPARAM
-                        || obj->fixedtype == DWG_TYPE_ASSOCVERTEXACTIONPARAM)
+                        || obj->fixedtype == DWG_TYPE_ASSOCVERTEXACTIONPARAM
+                        || obj->fixedtype == DWG_TYPE_ASSOCASMBODYACTIONPARAM)
                        && strEQc (subclass, "AcDbAssocActionParam"))
                 {
                   dxf_free_pair (pair);
@@ -16140,6 +16144,45 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 }
               else
                 goto invalid_dxf;
+            }
+          else if (obj->fixedtype == DWG_TYPE_ASSOCASMBODYACTIONPARAM
+                   && (pair->code == 160 || pair->code == 310
+                       || pair->code == 290))
+            {
+              // the inline SAB: the size (160) and the data (310)
+              Dwg_Object_ASSOCASMBODYACTIONPARAM *o
+                  = obj->tio.object->tio.ASSOCASMBODYACTIONPARAM;
+              if (pair->code == 290)
+                {
+                  o->acis_empty = pair->value.i != 0;
+                  LOG_TRACE ("%s.acis_empty = %d [B 290]\n", name,
+                             o->acis_empty);
+                  goto next_pair;
+                }
+              else if (pair->code == 160)
+                {
+                  o->sab_size = (BITCODE_BL)pair->value.rll;
+                  LOG_TRACE ("%s.sab_size = %u [BL 160]\n", name, o->sab_size);
+                  goto next_pair;
+                }
+              else
+                {
+                  size_t len = 0;
+                  free (o->acis_data);
+                  o->acis_data = dxf_read_binary_chunks (dat, &pair, 310, &len);
+                  if (!o->acis_data || len > UINT32_MAX)
+                    {
+                      dxf_free_pair (pair);
+                      goto fail;
+                    }
+                  o->sab_size = (BITCODE_BL)len;
+                  o->version = 2;
+                  LOG_TRACE ("%s.acis_data = %u bytes [310]\n", name,
+                             o->sab_size);
+                  if (!pair || !pair->code)
+                    goto end_object_loop;
+                  goto start_loop;
+                }
             }
           else if (obj->fixedtype == DWG_TYPE_ACSH_LOFT_CLASS
                    && strEQc (subclass, "AcDbShLoft")
