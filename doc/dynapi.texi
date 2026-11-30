@@ -1069,7 +1069,7 @@ BD,	DXF 50
 BD,	DXF 51
 @item extrusion
 3BD,	DXF 210
-@item color
+@item arc_color
 BL,	DXF 90
 @item is_reverse
 BS,	DXF 70
@@ -5106,7 +5106,7 @@ char **,	DXF 1
 @item sab_size
 BL
 @item acis_data
-RC*
+TF,	DXF 310
 @item wireframe_data_present
 B
 @item point_present

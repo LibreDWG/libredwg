@@ -5506,7 +5506,7 @@ DWG_ENTITY (ARCALIGNEDTEXT)
     FIELD_BS (character_set, 77);
     FIELD_BS (pitch_and_family, 78);
     FIELD_BS (is_shx, 79);
-    FIELD_BL (color, 90);
+    FIELD_BL (arc_color, 90);
     FIELD_3BD (extrusion, 210);
     FIELD_B (wizard_flag, 280);
     FIELD_HANDLE (arc_handle, 5, 330);
@@ -5526,7 +5526,7 @@ DWG_ENTITY (ARCALIGNEDTEXT)
     FIELD_BD (start_angle, 50);
     FIELD_BD (end_angle, 51);
     FIELD_3BD (extrusion, 210);
-    FIELD_BL (color, 90);
+    FIELD_BL (arc_color, 90);
     FIELD_BS (character_set, 77);
     FIELD_BS (pitch_and_family, 78);
     FIELD_BS (is_shx, 79);

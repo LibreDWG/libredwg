@@ -31,7 +31,7 @@ api_process (dwg_object *obj)
   BITCODE_BD start_angle;      /*!< DXF 50 */
   BITCODE_BD end_angle;        /*!< DXF 51 */
   BITCODE_3BD extrusion;
-  BITCODE_BL color;
+  BITCODE_BL arc_color;
   BITCODE_BS is_reverse;       /*!< DXF 70 */
   BITCODE_BS text_direction;   /*!< DXF 71, 1 or 2 */
   BITCODE_BS alignment;        /*!< DXF 72 */
@@ -68,7 +68,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (atext, ARCALIGNEDTEXT, end_angle, BD);
   CHK_ENTITY_MAX (atext, ARCALIGNEDTEXT, end_angle, BD, 6.284);
 
-  CHK_ENTITY_TYPE (atext, ARCALIGNEDTEXT, color, BL);
+  CHK_ENTITY_TYPE (atext, ARCALIGNEDTEXT, arc_color, BL);
   CHK_ENTITY_TYPE (atext, ARCALIGNEDTEXT, is_reverse, BS);
   CHK_ENTITY_TYPE (atext, ARCALIGNEDTEXT, text_direction, BS);
   CHK_ENTITY_MAX (atext, ARCALIGNEDTEXT, text_direction, BS, 2);

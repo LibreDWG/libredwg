@@ -14200,6 +14200,14 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               LOG_TRACE ("DIMASSOC.dimensionobj = " FORMAT_REF " [H 330]\n",
                          ARGS_REF (o->dimensionobj));
             }
+          else if (pair->code == 330 && obj->fixedtype == DWG_TYPE_ARCALIGNEDTEXT
+                   && strEQc (subclass, "AcDbArcAlignedText"))
+            {
+              Dwg_Entity_ARCALIGNEDTEXT *o = obj->tio.entity->tio.ARCALIGNEDTEXT;
+              o->arc_handle = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              LOG_TRACE ("ARCALIGNEDTEXT.arc_handle = " FORMAT_REF " [H 330]\n",
+                         ARGS_REF (o->arc_handle));
+            }
           else if (pair->code == 330 && obj->fixedtype == DWG_TYPE_FIELDLIST
                    && strEQc (subclass, "AcDbIdSet"))
             {
@@ -16730,14 +16738,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                           // TODO: for now we need to do double-conversion
                           // (str->dbl->str), because we don't have the initial
                           // dat->byte position.
-                          char *d2t = (char *)xcalloc (128, 1);
-                          snprintf (d2t, 128, "%f", pair->value.d);
+                          char txt[32];
+                          char *d2t = txt;
+                          snprintf (txt, sizeof (txt), "%.17g", pair->value.d);
                           dwg_dynapi_entity_set_value (_obj, obj->name,
                                                        f->name, &d2t, 1);
-                          LOG_TRACE ("%s.%s = %s (from %f°) [%s %d]\n", name,
-                                     f->name, d2t, pair->value.d, f->type,
-                                     pair->code);
-                          free (d2t);
+                          LOG_TRACE ("%s.%s = %s [%s %d]\n", name, f->name,
+                                     txt, f->type, pair->code);
                           goto next_pair; // found
                         }
                       // resolve handle, by name or ref
