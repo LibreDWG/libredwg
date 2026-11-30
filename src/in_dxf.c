@@ -10138,6 +10138,86 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
   return 0;
 }
 
+// A HELIX has the SPLINE fields as subclass, but in another order, so work on
+// a temporary SPLINE and copy the fields back.
+static int
+add_HELIX_SPLINE (Dwg_Entity_HELIX *restrict o, Bit_Chain *restrict dat,
+                  Dxf_Pair *restrict pair, int *restrict jp,
+                  BITCODE_RS *restrict flagp)
+{
+  Dwg_Entity_SPLINE s;
+  int found;
+  BITCODE_BL i;
+
+  memset (&s, 0, sizeof (s));
+  s.flag = (BITCODE_RS)o->flag;
+  s.scenario = o->scenario;
+  s.degree = o->degree;
+  s.splineflags = o->splineflags;
+  s.knotparam = o->knotparam;
+  s.fit_tol = o->fit_tol;
+  s.beg_tan_vec = o->beg_tan_vec;
+  s.end_tan_vec = o->end_tan_vec;
+  s.closed_b = o->closed_b;
+  s.periodic = o->periodic;
+  s.rational = o->rational;
+  s.weighted = o->weighted;
+  s.knot_tol = o->knot_tol;
+  s.ctrl_tol = o->ctrl_tol;
+  s.num_fit_pts = o->num_fit_pts;
+  s.fit_pts = o->fit_pts;
+  s.num_knots = o->num_knots;
+  s.knots = o->knots;
+  s.num_ctrl_pts = o->num_ctrl_pts;
+  s.ctrl_pts = o->ctrl_pts;
+  found = add_SPLINE (&s, dat, pair, jp, flagp);
+  o->flag = s.flag;
+  o->scenario = s.scenario;
+  o->degree = s.degree;
+  o->closed_b = s.closed_b;
+  o->periodic = s.periodic;
+  o->rational = s.rational;
+  o->weighted = s.weighted;
+  o->num_fit_pts = s.num_fit_pts;
+  o->fit_pts = s.fit_pts;
+  o->num_knots = s.num_knots;
+  o->knots = s.knots;
+  o->num_ctrl_pts = s.num_ctrl_pts;
+  o->ctrl_pts = s.ctrl_pts;
+  if (o->ctrl_pts)
+    for (i = 0; i < o->num_ctrl_pts; i++)
+      o->ctrl_pts[i].parent = (Dwg_Entity_SPLINE *)o;
+  return found;
+}
+
+// the y and z of a 3BD after its x pair. Returns 1 on failure, with the
+// unexpected pair (or NULL) in failpair.
+static int
+dxf_read_3BD_yz (Bit_Chain *restrict dat, const int code,
+                 BITCODE_3BD *restrict pt, const Dxf_Pair *restrict xpair,
+                 Dxf_Pair **restrict failpair)
+{
+  Dxf_Pair *pair;
+  pt->x = xpair->value.d;
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != code + 10)
+    {
+      *failpair = pair;
+      return 1;
+    }
+  pt->y = pair->value.d;
+  dxf_free_pair (pair);
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != code + 20)
+    {
+      *failpair = pair;
+      return 1;
+    }
+  pt->z = pair->value.d;
+  dxf_free_pair (pair);
+  return 0;
+}
+
 static int
 add_MLINE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
            Dxf_Pair *restrict pair, int *restrict jp, int *restrict kp,
@@ -15283,6 +15363,83 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               o->vertind[j] = pair->value.i;
               LOG_TRACE ("VERTEX_PFACE_FACE.vertind[%d] = %d [BS %d]\n", j,
                          pair->value.i, pair->code);
+            }
+          // the AcDbSpline subclass of a HELIX, then its own AcDbHelix
+          else if (obj->fixedtype == DWG_TYPE_HELIX
+                   && strEQc (subclass, "AcDbSpline"))
+            {
+              if (pair->code == 210 || pair->code == 220 || pair->code == 230)
+                break; // ignore extrusion in the dwg (planar only)
+              if (add_HELIX_SPLINE (obj->tio.entity->tio.HELIX, dat, pair, &j,
+                                    &flag))
+                goto next_pair;
+              else
+                goto search_field;
+            }
+          else if (obj->fixedtype == DWG_TYPE_HELIX
+                   && strEQc (subclass, "AcDbHelix")
+                   && (pair->code == 90 || pair->code == 91
+                       || (pair->code >= 10 && pair->code <= 12)
+                       || (pair->code >= 40 && pair->code <= 42)
+                       || pair->code == 280 || pair->code == 290))
+            {
+              Dwg_Entity_HELIX *o = obj->tio.entity->tio.HELIX;
+              BITCODE_3BD *pt = NULL;
+              switch (pair->code)
+                {
+                case 90:
+                  o->major_version = pair->value.u;
+                  break;
+                case 91:
+                  o->maint_version = pair->value.u;
+                  break;
+                case 10:
+                  pt = &o->axis_base_pt;
+                  break;
+                case 11:
+                  pt = &o->start_pt;
+                  break;
+                case 12:
+                  pt = &o->axis_vector;
+                  break;
+                case 40:
+                  o->radius = pair->value.d;
+                  break;
+                case 41:
+                  o->turns = pair->value.d;
+                  break;
+                case 42:
+                  o->turn_height = pair->value.d;
+                  break;
+                case 280:
+                  o->constraint_type = (BITCODE_RC)pair->value.u;
+                  break;
+                case 290:
+                  o->handedness = pair->value.i ? 1 : 0;
+                  break;
+                default:
+                  break;
+                }
+              if (pt)
+                {
+                  Dxf_Pair *failpair = NULL;
+                  if (dxf_read_3BD_yz (dat, pair->code, pt, pair, &failpair))
+                    {
+                      LOG_ERROR ("%s: Unexpected DXF code %d in the "
+                                 "AcDbHelix point %d",
+                                 name, failpair ? failpair->code : -1,
+                                 pair->code);
+                      dxf_free_pair (pair);
+                      pair = failpair;
+                      goto start_loop;
+                    }
+                  LOG_TRACE ("%s.pt = (%f, %f, %f) [3BD %d]\n", name, pt->x,
+                             pt->y, pt->z, pair->code);
+                }
+              else
+                LOG_TRACE ("%s.AcDbHelix %d = %f\n", name, pair->code,
+                           pair->value.d);
+              goto next_pair;
             }
           else if (obj->fixedtype == DWG_TYPE_SPLINE)
             {
