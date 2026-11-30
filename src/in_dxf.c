@@ -8389,6 +8389,9 @@ add_ASSOCSINGLEDEPENDENCYACTIONPARAM (Dwg_Object *restrict obj,
       FIELD_BL (class_version, 90);
       FIELD_BL (index, 90);
       break;
+    case DWG_TYPE_ASSOCOBJECTACTIONPARAM:
+      FIELD_BS (class_version, 90);
+      break;
     default:
       LOG_ERROR ("%s: Unhandled AcDbAssocSingleDependencyActionParam",
                  obj->name);
@@ -14103,7 +14106,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   else
                     goto start_loop; /* failure */
                 }
-              else if (obj->fixedtype == DWG_TYPE_ASSOCFACEACTIONPARAM
+              else if ((obj->fixedtype == DWG_TYPE_ASSOCFACEACTIONPARAM
+                        || obj->fixedtype == DWG_TYPE_ASSOCOBJECTACTIONPARAM)
                        && strEQc (subclass, "AcDbAssocActionParam"))
                 {
                   dxf_free_pair (pair);
