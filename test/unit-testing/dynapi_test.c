@@ -6867,6 +6867,21 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
     arcalignedtext->alignment--;
   }
   {
+    BITCODE_BL arc_color;
+    if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "arc_color", &arc_color, NULL)
+        && arc_color == arcalignedtext->arc_color)
+      pass ();
+    else
+      fail ("ARCALIGNEDTEXT.arc_color [BL] %u != %u", arcalignedtext->arc_color, arc_color);
+    arc_color++;
+    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "arc_color", &arc_color, 0)
+        && arc_color == arcalignedtext->arc_color)
+      pass ();
+    else
+      fail ("ARCALIGNEDTEXT.arc_color [BL] set+1 %u != %u", arcalignedtext->arc_color, arc_color);
+    arcalignedtext->arc_color--;
+  }
+  {
     BITCODE_H arc_handle;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "arc_handle", &arc_handle, NULL)
         && !memcmp (&arc_handle, &arcalignedtext->arc_handle, sizeof (BITCODE_H)))
@@ -6920,21 +6935,6 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
     else
       fail ("ARCALIGNEDTEXT.character_set [BS] set+1 %hu != %hu", arcalignedtext->character_set, character_set);
     arcalignedtext->character_set--;
-  }
-  {
-    BITCODE_BL color;
-    if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "color", &color, NULL)
-        && color == arcalignedtext->color)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.color [BL] %u != %u", arcalignedtext->color, color);
-    color++;
-    if (dwg_dynapi_entity_set_value (arcalignedtext, "ARCALIGNEDTEXT", "color", &color, 0)
-        && color == arcalignedtext->color)
-      pass ();
-    else
-      fail ("ARCALIGNEDTEXT.color [BL] set+1 %u != %u", arcalignedtext->color, color);
-    arcalignedtext->color--;
   }
   {
     BITCODE_BD end_angle;
@@ -27149,14 +27149,12 @@ static int test_ACSH_BREP_CLASS (const Dwg_Object *obj)
     acsh_brep_class->_dxf_sab_converted--;
   }
   {
-    BITCODE_RC* acis_data;
+    BITCODE_TF acis_data;
     if (dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "acis_data", &acis_data, NULL)
-        && acis_data
-           ? strEQ ((char *)acis_data, (char *)acsh_brep_class->acis_data)
-           : !acsh_brep_class->acis_data)
-      pass ();
+        && !memcmp (&acis_data, &acsh_brep_class->acis_data, sizeof (BITCODE_TF)))
+        pass ();
     else
-      fail ("ACSH_BREP_CLASS.acis_data [RC*] '%s' <> '%s'", acis_data, acsh_brep_class->acis_data);
+        fail ("ACSH_BREP_CLASS.acis_data [TF]");
   }
   {
     BITCODE_B acis_empty;

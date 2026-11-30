@@ -2812,7 +2812,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
       // TFF not yet in dynapi.c
       else if (t->type == JSMN_STRING
                && (strEQc (f->type, "TV") || strEQc (f->type, "T")
-                   || strEQc (f->type, "TF") || strEQc (f->type, "TU")))
+                   || strEQc (f->type, "TF") || strEQc (f->type, "TU")
+                   || strEQc (f->type, "D2T")))
         {
           char *str = json_string (dat, tokens);
           size_t len = strlen (str);
