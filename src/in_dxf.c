@@ -8541,6 +8541,28 @@ add_BLOCKANGULARCONSTRAINTPARAMETER (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* BLOCKUSERPARAMETER. The AcDbBlockUserParameter subclass was just read: flag
+   (90), assocvariable (330), expr (301), the EvalVariant value and the type
+   (170). NULL for success. */
+static Dxf_Pair *
+add_BLOCKUSERPARAMETER (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_BLOCKUSERPARAMETER *o = obj->tio.object->tio.BLOCKUSERPARAMETER;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+
+  FIELD_BS (flag, 90);
+  pair = dxf_read_pair (dat);
+  EXPECT_H_DXF ("assocvariable", 5, 330, H);
+  pair = dxf_read_pair (dat);
+  EXPECT_T_DXF ("expr", 301);
+  pair = add_EVALVARIANT (dwg, dat, &o->value);
+  if (pair)
+    return pair;
+  FIELD_BS (type, 170);
+  return NULL;
+}
+
 /* LIGHTLIST. The AcDbLightList subclass was just read: class_version,
    num_lights (90) and the lights, each with the handle (5) and the name (1).
    NULL for success. */
@@ -14597,6 +14619,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_BLOCKANGULARCONSTRAINTPARAMETER (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_BLOCKUSERPARAMETER
+                       && strEQc (subclass, "AcDbBlockUserParameter"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_BLOCKUSERPARAMETER (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
