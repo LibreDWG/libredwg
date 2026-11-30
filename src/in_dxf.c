@@ -8269,21 +8269,21 @@ dxf_read_AcDbAssocActionParam (Dwg_Object *restrict obj,
   return NULL;
 }
 
-/* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
-   Then the AcDbAssocCompoundActionParam subclass with the params, and the
-   AcDbAssocPathActionParam subclass. NULL for success. */
+/* The AcDbAssocCompoundActionParam subclass of ASSOCCOMPOUNDACTIONPARAM and
+   its children: the subclass marker, acap_version, bs1, num_params (all 90)
+   and the params (360). NULL for success. *stop is set when the object ends
+   early, with invalid or missing params. */
 static Dxf_Pair *
-add_ASSOCPATHACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+dxf_read_AcDbAssocCompoundActionParam (Dwg_Object *restrict obj,
+                                       Bit_Chain *restrict dat,
+                                       int *restrict stop)
 {
-  Dwg_Object_ASSOCPATHACTIONPARAM *o
-      = obj->tio.object->tio.ASSOCPATHACTIONPARAM;
+  Dwg_Object_ASSOCCOMPOUNDACTIONPARAM *o
+      = obj->tio.object->tio.ASSOCCOMPOUNDACTIONPARAM;
   Dwg_Data *dwg = obj->parent;
   Dxf_Pair *pair;
   BITCODE_BL i;
 
-  pair = dxf_read_AcDbAssocActionParam (obj, dat);
-  if (pair)
-    return pair;
   pair = dxf_read_pair (dat);
   if (!pair || pair->code != 100)
     {
@@ -8301,6 +8301,7 @@ add_ASSOCPATHACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
     {
       LOG_ERROR ("Invalid %s.num_params %u", obj->name, o->num_params);
       o->num_params = 0;
+      *stop = 1;
       return NULL;
     }
   if (o->num_params)
@@ -8309,6 +8310,7 @@ add_ASSOCPATHACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       if (!o->params)
         {
           o->num_params = 0;
+          *stop = 1;
           return NULL;
         }
     }
@@ -8326,6 +8328,41 @@ add_ASSOCPATHACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
                  ARGS_REF (o->params[i]));
       dxf_free_pair (pair);
     }
+  return NULL;
+}
+
+/* ACDBASSOCCOMPOUNDACTIONPARAM. The AcDbAssocActionParam subclass was just
+   read. NULL for success. */
+static Dxf_Pair *
+add_ASSOCCOMPOUNDACTIONPARAM (Dwg_Object *restrict obj,
+                              Bit_Chain *restrict dat)
+{
+  Dxf_Pair *pair;
+  int stop = 0;
+
+  pair = dxf_read_AcDbAssocActionParam (obj, dat);
+  if (pair)
+    return pair;
+  return dxf_read_AcDbAssocCompoundActionParam (obj, dat, &stop);
+}
+
+/* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
+   Then the AcDbAssocCompoundActionParam subclass with the params, and the
+   AcDbAssocPathActionParam subclass. NULL for success. */
+static Dxf_Pair *
+add_ASSOCPATHACTIONPARAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCPATHACTIONPARAM *o
+      = obj->tio.object->tio.ASSOCPATHACTIONPARAM;
+  Dxf_Pair *pair;
+  int stop = 0;
+
+  pair = dxf_read_AcDbAssocActionParam (obj, dat);
+  if (pair)
+    return pair;
+  pair = dxf_read_AcDbAssocCompoundActionParam (obj, dat, &stop);
+  if (pair || stop)
+    return pair;
   pair = dxf_read_pair (dat);
   if (!pair || pair->code != 100)
     {
@@ -14000,6 +14037,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = dxf_read_AcDbAssocActionParam (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM
+                       && strEQc (subclass, "AcDbAssocActionParam"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCCOMPOUNDACTIONPARAM (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else
