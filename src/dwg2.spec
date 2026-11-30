@@ -3215,11 +3215,41 @@ DWG_OBJECT_END
 DWG_OBJECT (ACSH_BREP_CLASS)
   AcDbEvalExpr_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   AcDbShHistoryNode_fields (history_node); // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
-  SUBCLASS (AcDbShPrimitive);
   SUBCLASS (AcDbShBrep);
-  FIELD_BL (major, 90); // also in DWG?
-  FIELD_BL (minor, 91);
-  ACTION_3DSOLID;
+  /* Unlike an entity, a BREP history node stores its modeler data inline
+     and has no wireframe or solid history trailer. */
+  DXF {
+    FIELD_BL (major, 90);
+    FIELD_BL (minor, 91);
+    FIELD_B (acis_empty, 290);
+    if (!FIELD_VALUE (acis_empty))
+      {
+        if (FIELD_VALUE (version) != 2 || !FIELD_VALUE (acis_data)
+            || !FIELD_VALUE (sab_size))
+          return DWG_ERR_INVALIDTYPE;
+        FIELD_BS (version, 70);
+        FIELD_BINARY (acis_data, FIELD_VALUE (sab_size), 310);
+      }
+  }
+#ifdef IS_DECODER
+  FIELD_B (acis_empty, 290);
+  error |= decode_3dsolid_ex (dat, hdl_dat, obj,
+                             (Dwg_Entity_3DSOLID *)_obj, 1);
+#endif
+#ifdef IS_ENCODER
+  FIELD_B (acis_empty, 290);
+  if (!FIELD_VALUE (acis_empty))
+    {
+      if (FIELD_VALUE (version) != 2 || !FIELD_VALUE (acis_data)
+          || !FIELD_VALUE (sab_size))
+        return DWG_ERR_INVALIDTYPE;
+      FIELD_B (unknown, 0);
+      FIELD_BS (version, 70);
+      bit_write_TF (dat, FIELD_VALUE (acis_data), FIELD_VALUE (sab_size));
+    }
+#endif
+  JSON { JSON_3DSOLID }
+  FREE_3DSOLID
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
