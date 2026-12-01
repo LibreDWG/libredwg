@@ -1231,13 +1231,13 @@ in_word_set (const char *str, size_t len)
 #line 288 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str399,                        "FIELDLIST",                         DWG_TYPE_FIELDLIST,	0,	STABLE},
 #line 112 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str400,                "ACDBPOINTCLOUD",             DWG_TYPE_POINTCLOUD,	1,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str400,                "POINTCLOUD",                 DWG_TYPE_POINTCLOUD,	1,	UNSTABLE},
       {-1}, {-1},
 #line 295 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str403,                         "IDBUFFER",                          DWG_TYPE_IDBUFFER,	0,	STABLE},
       {-1}, {-1},
 #line 329 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str406,            "ACDBPOINTCLOUDDEF_REACTOR",         DWG_TYPE_POINTCLOUDDEF_REACTOR,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str406,            "POINTCLOUDDEF_REACTOR",             DWG_TYPE_POINTCLOUDDEF_REACTOR,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 116 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str416,               "POLYLINE",                   DWG_TYPE_POLYLINE_2D,	1,	STABLE},
@@ -1484,7 +1484,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str654,         "ACDB_MLEADEROBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MLEADEROBJECTCONTEXTDATA,	0,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 327 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str658,                    "ACDBPOINTCLOUDDEF",                 DWG_TYPE_POINTCLOUDDEF,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str658,                    "POINTCLOUDDEF",                     DWG_TYPE_POINTCLOUDDEF,	0,	UNSTABLE},
       {-1},
 #line 124 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str660,           "REVOLVEDSURFACE",            DWG_TYPE_REVOLVEDSURFACE,	1,	UNSTABLE},
@@ -1498,15 +1498,15 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str669,                        "ACDBPOINTPATH",                     DWG_TYPE_POINTPATH,	0,	DEBUGGING},
       {-1}, {-1},
 #line 113 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str672,              "ACDBPOINTCLOUDEX",           DWG_TYPE_POINTCLOUDEX,	1,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str672,              "POINTCLOUDEX",               DWG_TYPE_POINTCLOUDEX,	1,	UNSTABLE},
       {-1}, {-1},
 #line 328 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str675,                  "ACDBPOINTCLOUDDEFEX",               DWG_TYPE_POINTCLOUDDEFEX,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str675,                  "POINTCLOUDDEFEX",                   DWG_TYPE_POINTCLOUDDEFEX,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 309 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str683,                    "LTYPE_CONTROL",                     DWG_TYPE_LTYPE_CONTROL,	0,	STABLE},
 #line 330 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str684,         "ACDBPOINTCLOUDDEF_REACTOR_EX",      DWG_TYPE_POINTCLOUDDEF_REACTOR_EX,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str684,         "POINTCLOUDDEF_REACTOR_EX",          DWG_TYPE_POINTCLOUDDEF_REACTOR_EX,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 297 "src/objects.in"
