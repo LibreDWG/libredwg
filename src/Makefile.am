@@ -164,6 +164,18 @@ EXTRA_DIST = \
 	dxfclasses.in \
 	objects.in
 
+# no .deps/*.Plo dependency tracking (tcc, --disable-dependency-tracking):
+# rebuild on changes of the included specs and headers
+if !AMDEP
+@ifGNUmake@SPEC_DEPS = $(addprefix $(srcdir)/,$(EXTRA_HEADERS))
+@ifGNUmake@decode.lo: $(srcdir)/decode.c config.h $(SPEC_DEPS)
+@ifGNUmake@decode2.lo: $(srcdir)/decode2.c config.h $(SPEC_DEPS)
+@ifGNUmake@encode.lo: $(srcdir)/encode.c config.h $(SPEC_DEPS)
+@ifGNUmake@encode2.lo: $(srcdir)/encode2.c config.h $(SPEC_DEPS)
+@ifGNUmake@out_dxf.lo: $(srcdir)/out_dxf.c config.h $(SPEC_DEPS)
+@ifGNUmake@out_json.lo: $(srcdir)/out_json.c config.h $(SPEC_DEPS)
+endif
+
 # maintainer only:
 $(srcdir)/dynapi.c: $(srcdir)/gen-dynapi.pl $(top_srcdir)/include/dwg.h
 	echo make regen-dynapi might be needed

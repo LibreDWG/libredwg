@@ -76,6 +76,16 @@ dnl AC_PROG_CC
 AM_PROG_CC_C_O
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
+dnl GNU make only rules in Makefile.am are prefixed with @ifGNUmake@, which
+dnl is empty for GNU make and a comment character for other makes.
+AC_CACHE_CHECK([for GNU make], [ac_cv_gnu_make],
+  [if ${MAKE-make} --version 2>&1 | grep GNU >/dev/null 2>&1; then
+     ac_cv_gnu_make=yes
+   else
+     ac_cv_gnu_make=no
+   fi])
+AS_IF([test "x$ac_cv_gnu_make" = xyes], [ifGNUmake=''], [ifGNUmake='#'])
+AC_SUBST([ifGNUmake])
 AC_PROG_INSTALL
 AC_PROG_EGREP
 AC_CHECK_PROGS([BASH], [bash])
