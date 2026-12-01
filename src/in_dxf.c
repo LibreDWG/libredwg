@@ -7923,11 +7923,13 @@ dxf_expect_int (Bit_Chain *restrict dat, const char *restrict name,
   return 0;
 }
 
-/* The AcDbAssocParamBasedActionBody until r2010, after its subclass. Returns
+/* The AcDbAssocParamBasedActionBody until r2010, after its subclass. Without
+   values the l5 and assocdep follow if has_dep. Returns
    1 for a failure, with the pair (or NULL at EOF) in failpair. */
 static int
 dxf_read_pab (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
-              Dwg_ASSOCPARAMBASEDACTIONBODY *restrict pab, Dxf_Pair **failpair)
+              Dwg_ASSOCPARAMBASEDACTIONBODY *restrict pab, const bool has_dep,
+              Dxf_Pair **failpair)
 {
   Dwg_Data *dwg = obj->parent;
   Dxf_Pair *pair;
@@ -8008,6 +8010,8 @@ dxf_read_pab (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       return 0;
     }
+  if (!has_dep)
+    return 0;
   if (dxf_expect_BL (dat, obj->name, "pab.l5", 90, &pab->l5, failpair))
     return 1;
   return dxf_expect_H (dat, dwg, obj->name, "pab.assocdep", 330, 4,
@@ -8046,7 +8050,7 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
           return pair;
         }
       dxf_free_pair (pair);
-      if (dxf_read_pab (obj, dat, &o->pab, &pair))
+      if (dxf_read_pab (obj, dat, &o->pab, true, &pair))
         return pair;
     }
   else // r2013+
@@ -8096,6 +8100,7 @@ is_ASSOCSURFACEACTIONBODY (const Dwg_Object *obj)
     case DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCNETWORKSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY:
+    case DWG_TYPE_ASSOCPLANESURFACEACTIONBODY:
     case DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY:
     case DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY:
@@ -8141,7 +8146,7 @@ add_ASSOCSURFACEACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       && strEQc (pair->value.s.ptr, "AcDbAssocParamBasedActionBody"))
     {
       dxf_free_pair (pair);
-      if (dxf_read_pab (obj, dat, &o->pab, &pair))
+      if (dxf_read_pab (obj, dat, &o->pab, false, &pair))
         return pair;
       pair = dxf_read_pair (dat);
     }
