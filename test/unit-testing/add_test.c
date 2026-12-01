@@ -1605,6 +1605,30 @@ test_json_write_file (void)
 
 #  endif
 
+/* Check the layer reference on the LINE and the current layer in HEADER. */
+static int
+dxf_has_line_and_current_layer (FILE *fh, const char *name)
+{
+  char code[64], value[256];
+  int in_line = 0, clayer = 0, found_line = 0, found_header = 0;
+
+  rewind (fh);
+  while (fgets (code, sizeof code, fh) && fgets (value, sizeof value, fh))
+    {
+      int group = atoi (code);
+      value[strcspn (value, "\r\n")] = '\0';
+      if (group == 0)
+        in_line = !strcmp (value, "LINE");
+      if (group == 8 && !strcmp (value, name))
+        {
+          found_line |= in_line;
+          found_header |= clayer;
+        }
+      clayer = group == 9 && !strcmp (value, "$CLAYER");
+    }
+  return found_line && found_header;
+}
+
 static int
 test_dxf_unicode_layer_name (void)
 {
@@ -1613,8 +1637,7 @@ test_dxf_unicode_layer_name (void)
   Dwg_Data *dwg = dwg_new_Document (R_2018, 0, 0);
   Dwg_Object *layer, *mspace;
   Bit_Chain dat = { 0 };
-  char code[64], value[256];
-  int error = 0, in_line = 0, clayer = 0, found_line = 0, found_header = 0;
+  int error = 0;
   Dwg_Data native = { 0 };
   const char *file = "unicode-layer.dwg";
   FILE *fh = tmpfile ();
@@ -1653,21 +1676,7 @@ test_dxf_unicode_layer_name (void)
       fail ("unicode_layer: cannot write DXF");
       goto done;
     }
-  rewind (fh);
-  while (fgets (code, sizeof code, fh) && fgets (value, sizeof value, fh))
-    {
-      int group = atoi (code);
-      value[strcspn (value, "\r\n")] = '\0';
-      if (group == 0)
-        in_line = !strcmp (value, "LINE");
-      if (group == 8 && !strcmp (value, name))
-        {
-          found_line |= in_line;
-          found_header |= clayer;
-        }
-      clayer = group == 9 && !strcmp (value, "$CLAYER");
-    }
-  if (!found_line || !found_header)
+  if (!dxf_has_line_and_current_layer (fh, name))
     fail ("unicode_layer: lost the layer of LINE or $CLAYER");
   else
     ok ("unicode_layer: LINE and $CLAYER retain U+0100");
