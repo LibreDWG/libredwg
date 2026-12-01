@@ -4067,7 +4067,7 @@ static const Dwg_DYNAPI_field _dwg_TOLERANCE_fields[] = {
   { "x_direction",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_TOLERANCE, x_direction),
     1,0,0, 11 },
   { "extrusion",	"BE", sizeof (BITCODE_BE),  OFF (struct _dwg_entity_TOLERANCE, extrusion),
-    0,0,0, 0 },
+    0,0,0, 210 },
   { "text_value",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_entity_TOLERANCE, text_value),
     1,1,1, 1 },
   { "dimstyle",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_TOLERANCE, dimstyle),
