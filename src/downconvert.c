@@ -1071,9 +1071,17 @@ fix_mtext_hatch (Dwg_Data *restrict dwg)
               // color, as AutoCAD's own R2000 save.
               if (h->num_colors && h->colors)
                 {
-                  h->colors[0].color = h->colors[0].color;
-                  // put the color into the gradient colors[0] slot, which the
-                  // R2000 layout reads as the solid fill color.
+                  // the entity color: R2000 has no fill color
+                  Dwg_Color *c = &_ent->color;
+                  if (h->colors[0].color.index > 0
+                      && h->colors[0].color.index < 256)
+                    {
+                      c->index = h->colors[0].color.index;
+                      c->flag = 0;
+                      c->method = 0;
+                      c->rgb = 0;
+                      c->raw = c->index;
+                    }
                   h->is_gradient_fill = 0;
                   h->is_solid_fill = 1;
                   LOG_TRACE ("HATCH: gradient written as solid fill\n");
