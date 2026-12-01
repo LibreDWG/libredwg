@@ -8924,6 +8924,146 @@ add_POINTCLOUDCOLORMAP (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
                                        &o->classification_colorramps);
 }
 
+/* DATALINK. The AcDbDataLink subclass was just read. After the num_customdata
+   follow 305 CUSTOMDATA, 1 DATAMAP_BEGIN, the customdata with the target
+   handle (330) and the text (304), 309 DATAMAP_END and the hardowner (360).
+   NULL for success. */
+static Dxf_Pair *
+add_DATALINK (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_DATALINK *o = obj->tio.object->tio.DATALINK;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i;
+
+  FIELD_T (data_adapter, 1);
+  FIELD_T (description, 300);
+  FIELD_T (tooltip, 301);
+  FIELD_T (connection_string, 302);
+  FIELD_BL (option, 90);
+  FIELD_BL (update_option, 91);
+  FIELD_BL (flags, 92);
+  FIELD_BS (year, 170);
+  FIELD_BS (month, 171);
+  FIELD_BS (day, 172);
+  FIELD_BS (hour, 173);
+  FIELD_BS (minute, 174);
+  FIELD_BS (seconds, 175);
+  FIELD_BS (msec, 176);
+  FIELD_BS (path_option, 177);
+  FIELD_BL (status_flags, 93);
+  FIELD_T (update_status, 304);
+  FIELD_BL (bl94, 94);
+  FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
+  if (!dxf_next (&pair, dat, 305, obj->name, "CUSTOMDATA"))
+    return pair;
+  dxf_free_pair (pair);
+  if (!dxf_next (&pair, dat, 1, obj->name, "DATAMAP_BEGIN"))
+    return pair;
+  dxf_free_pair (pair);
+  pair = NULL;
+  FIELD_BL (num_customdata, 90);
+  if (o->num_customdata > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_customdata %u", obj->name,
+                 o->num_customdata);
+      o->num_customdata = 0;
+    }
+  if (o->num_customdata)
+    {
+      o->customdata = (Dwg_DATALINK_customdata *)xcalloc (
+          o->num_customdata, sizeof (Dwg_DATALINK_customdata));
+      if (!o->customdata)
+        o->num_customdata = 0;
+    }
+  for (i = 0; i < o->num_customdata; i++)
+    {
+      Dwg_DATALINK_customdata *c = &o->customdata[i];
+      c->parent = o;
+      if (!dxf_next (&pair, dat, 300, obj->name, "customdata.key"))
+        return pair;
+      c->key = dxf_pair_string (dwg, pair->value.s.ptr ? pair->value.s.ptr
+                                                       : "");
+      LOG_TRACE ("%s.customdata[%u].key = \"%s\" [T 300]\n", obj->name, i,
+                 pair->value.s.ptr ? pair->value.s.ptr : "");
+      dxf_free_pair (pair);
+      if (!dxf_next (&pair, dat, 301, obj->name, "DATAMAP_VALUE"))
+        return pair;
+      dxf_free_pair (pair);
+      if (!dxf_next (&pair, dat, 90, obj->name, "customdata.type"))
+        return pair;
+      c->type = pair->value.u;
+      LOG_TRACE ("%s.customdata[%u].type = %u [BL 90]\n", obj->name, i,
+                 c->type);
+      dxf_free_pair (pair);
+      switch (c->type)
+        {
+        case 1:
+          if (!dxf_next (&pair, dat, 91, obj->name, "customdata.value_bl"))
+            return pair;
+          c->value_bl = pair->value.u;
+          LOG_TRACE ("%s.customdata[%u].value_bl = %u [BL 91]\n", obj->name,
+                     i, c->value_bl);
+          dxf_free_pair (pair);
+          break;
+        case 4:
+          if (!dxf_next (&pair, dat, 1, obj->name, "customdata.text"))
+            return pair;
+          c->text = dxf_pair_string (dwg, pair->value.s.ptr ? pair->value.s.ptr
+                                                            : "");
+          LOG_TRACE ("%s.customdata[%u].text = \"%s\" [T 1]\n", obj->name, i,
+                     pair->value.s.ptr ? pair->value.s.ptr : "");
+          dxf_free_pair (pair);
+          break;
+        case 8:
+          {
+            BITCODE_BL got = 0;
+            if (!dxf_next (&pair, dat, 92, obj->name, "customdata.data_size"))
+              return pair;
+            c->data_size = pair->value.u;
+            dxf_free_pair (pair);
+            if (c->data_size > 0x100000)
+              {
+                LOG_ERROR ("Invalid %s.customdata[%u].data_size %u", obj->name,
+                           i, c->data_size);
+                c->data_size = 0;
+                return NULL;
+              }
+            c->data = (BITCODE_TF)xcalloc (c->data_size + 1, 1);
+            // the 310 chunks are already decoded from hex
+            while (c->data && got < c->data_size)
+              {
+                BITCODE_BL n;
+                if (!dxf_next (&pair, dat, 310, obj->name, "customdata.data"))
+                  return pair;
+                n = pair->value.s.ptr ? (BITCODE_BL)pair->value.s.len : 0;
+                if (n > c->data_size - got)
+                  n = c->data_size - got;
+                memcpy (&c->data[got], pair->value.s.ptr, n);
+                got += n;
+                dxf_free_pair (pair);
+                if (!n)
+                  break;
+              }
+            LOG_TRACE ("%s.customdata[%u].data = %u bytes [TF 310]\n",
+                       obj->name, i, got);
+            pair = NULL;
+          }
+          break;
+        default:
+          LOG_ERROR ("Unhandled %s.customdata[%u].type %u", obj->name, i,
+                     c->type);
+          return NULL;
+        }
+      pair = NULL;
+    }
+  if (!dxf_next (&pair, dat, 309, obj->name, "DATAMAP_END"))
+    return pair;
+  dxf_free_pair (pair);
+  pair = NULL;
+  return NULL;
+}
+
 /* BLOCKUSERPARAMETER. The AcDbBlockUserParameter subclass was just read: flag
    (90), assocvariable (330), expr (301), the EvalVariant value and the type
    (170). NULL for success. */
@@ -15037,6 +15177,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       pair = add_POINTCLOUDCOLORMAP (obj, dat);
                       break;
                     }
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_DATALINK
+                       && strEQc (subclass, "AcDbDataLink"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_DATALINK (obj, dat);
                   if (!pair)
                     goto next_pair;
                   else

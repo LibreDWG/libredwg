@@ -5064,20 +5064,44 @@ DWG_OBJECT (DATALINK)
   FIELD_BS (path_option, 177); // 1
   FIELD_BL (status_flags, 93); // 0
   FIELD_T (update_status, 304);
-  FIELD_BL (num_customdata, 94); // 2
-  DXF { VALUE_TFF ("CUSTOMDATA", 305); }
-  DEBUG_HERE_OBJ
-  DXF { VALUE_TFF ("DATAMAP_BEGIN", 1); }
+  FIELD_BL (bl94, 94); // 0
+  DXF {
+    FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
+    VALUE_TFF ("CUSTOMDATA", 305);
+    VALUE_TFF ("DATAMAP_BEGIN", 1);
+  }
+  FIELD_BL (num_customdata, 90);
   REPEAT (num_customdata, customdata, Dwg_DATALINK_customdata)
   REPEAT_BLOCK
-      SUB_FIELD_HANDLE (customdata[rcount1],target, DWG_HDL_HARDOWN, 330);
-      // ACEXCEL_UPDATEOPTIONS, ACEXCEL_CONNECTION_STRING, ACEXCEL_SOURCEDATA
-      SUB_FIELD_T (customdata[rcount1],text, 304);
+      // ACEXCEL_UPDATEOPTIONS, ACEXCEL_CONNECTION_STRING, ACEXCEL_SOURCEDATE
+      SUB_FIELD_T (customdata[rcount1], key, 300);
+      DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }
+      SUB_FIELD_BL (customdata[rcount1], type, 90);
+      switch (_obj->customdata[rcount1].type)
+        {
+        case 1:
+          SUB_FIELD_BL (customdata[rcount1], value_bl, 91);
+          break;
+        case 4:
+          SUB_FIELD_T (customdata[rcount1], text, 1);
+          break;
+        case 8:
+          SUB_FIELD_BL (customdata[rcount1], data_size, 92);
+          SUB_FIELD_TF (customdata[rcount1], data, data_size, 310);
+          break;
+        default:
+          LOG_ERROR ("Unhandled DATALINK.customdata[%d].type %u", (int)rcount1,
+                     _obj->customdata[rcount1].type);
+          DEBUG_HERE_OBJ
+          return DWG_ERR_VALUEOUTOFBOUNDS;
+        }
       SET_PARENT_OBJ (customdata[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (customdata)
   DXF { VALUE_TFF ("DATAMAP_END", 309); }
-  FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
+  else {
+    FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
+  }
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 

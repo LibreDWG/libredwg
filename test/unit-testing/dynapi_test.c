@@ -45498,6 +45498,21 @@ static int test_DATALINK (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_BL bl94;
+    if (dwg_dynapi_entity_value (datalink, "DATALINK", "bl94", &bl94, NULL)
+        && bl94 == datalink->bl94)
+      pass ();
+    else
+      fail ("DATALINK.bl94 [BL] %u != %u", datalink->bl94, bl94);
+    bl94++;
+    if (dwg_dynapi_entity_set_value (datalink, "DATALINK", "bl94", &bl94, 0)
+        && bl94 == datalink->bl94)
+      pass ();
+    else
+      fail ("DATALINK.bl94 [BL] set+1 %u != %u", datalink->bl94, bl94);
+    datalink->bl94--;
+  }
+  {
     BITCODE_BS class_version;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "class_version", &class_version, NULL)
         && class_version == datalink->class_version)
