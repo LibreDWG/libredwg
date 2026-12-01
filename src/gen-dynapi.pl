@@ -927,6 +927,8 @@ my %DXFNAME = (
     IBL_BACKGROUND             => "RAPIDRTRENDERENVIRONMENT",
     NAVISWORKSMODEL            => "COORDINATION_MODEL",                     #?
     PERSUBENTMGR               => "ACDBPERSSUBENTMANAGER",
+    # the other POINTCLOUD classes are named without the ACDB prefix
+    POINTCLOUDCOLORMAP         => "ACDBPOINTCLOUDCOLORMAP",
     DYNAMICBLOCKPURGEPREVENTER => "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",
     BLOCKREPRESENTATION        => "ACDB_BLOCKREPRESENTATION_DATA",
     DYNAMICBLOCKPROXYNODE      => "ACAD_DYNAMICBLOCKPROXYNODE",
@@ -943,7 +945,7 @@ sub dxfname {
     $_ = shift;
     return $DXFNAME{$_} if exists $DXFNAME{$_};
     my $dxfname = $_;
-    if (/^(ASSOC|NAVISWORKS|POINTCLOUD)/) {
+    if (/^(ASSOC|NAVISWORKS)/) {
         return "ACDB$dxfname";
     }
     if (/OBJECTCONTEXTDATA$/) {

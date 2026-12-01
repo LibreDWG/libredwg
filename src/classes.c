@@ -1672,13 +1672,13 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACDBPERSSUBENTMANAGER",                                    /* 682 */
   "PLANESURFACE",                                             /* 683 */
   "PLOTSETTINGS",                                             /* 684 */
-  "ACDBPOINTCLOUD",                                           /* 685 */
+  "POINTCLOUD",                                               /* 685 */
   "ACDBPOINTCLOUDCOLORMAP",                                   /* 686 */
-  "ACDBPOINTCLOUDDEF",                                        /* 687 */
-  "ACDBPOINTCLOUDDEFEX",                                      /* 688 */
-  "ACDBPOINTCLOUDDEF_REACTOR",                                /* 689 */
-  "ACDBPOINTCLOUDDEF_REACTOR_EX",                             /* 690 */
-  "ACDBPOINTCLOUDEX",                                         /* 691 */
+  "POINTCLOUDDEF",                                            /* 687 */
+  "POINTCLOUDDEFEX",                                          /* 688 */
+  "POINTCLOUDDEF_REACTOR",                                    /* 689 */
+  "POINTCLOUDDEF_REACTOR_EX",                                 /* 690 */
+  "POINTCLOUDEX",                                             /* 691 */
   "POINTPARAMETERENTITY",                                     /* 692 */
   "ACDBPOINTPATH",                                            /* 693 */
   "POLARGRIPENTITY",                                          /* 694 */
