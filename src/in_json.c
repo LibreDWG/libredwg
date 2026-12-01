@@ -348,6 +348,20 @@ static Bit_Chain *g_dat;
 // on OBJECT to end of OBJECT
 // on ARRAY to end of ARRAY
 // on STRING (key) get next
+/* The dxfname of a class may have the ACDB prefix, which our name has not,
+   or vice versa. Both are the same class. */
+static int
+json_same_dxfname (const char *restrict a, const char *restrict b)
+{
+  if (strEQ (a, b))
+    return 1;
+  if (memBEGINc (a, "ACDB") && strEQ (a + 4, b))
+    return 1;
+  if (memBEGINc (b, "ACDB") && strEQ (b + 4, a))
+    return 1;
+  return 0;
+}
+
 static int
 json_advance_unknown (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
                       jsmntype_t type, int depth)
@@ -4191,15 +4205,23 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                                   obj->dxfname, dxfname);
                     }
                   free (obj->dxfname);
-                  obj->dxfname = strdup (dxfname);
+                  // keep the name of the class, with or without ACDB prefix
+                  if (obj->type >= 500 && obj->type - 500 < dwg->num_classes
+                      && dwg->dwg_class[obj->type - 500].dxfname
+                      && json_same_dxfname (
+                          dwg->dwg_class[obj->type - 500].dxfname, dxfname))
+                    obj->dxfname
+                        = strdup (dwg->dwg_class[obj->type - 500].dxfname);
+                  else
+                    obj->dxfname = strdup (dxfname);
                   // GHSA-v28x-qfr4-w4vm: the class selected by a type >= 500
                   // must match the token allocated for the object name,
                   // else the destructor of another class is applied to it.
                   // UNKNOWN_* tokens hold the dxfname of any class.
                   if (obj->type >= 500 && obj->type - 500 < dwg->num_classes
                       && dwg->dwg_class[obj->type - 500].dxfname
-                      && strNE (dwg->dwg_class[obj->type - 500].dxfname,
-                                dxfname)
+                      && !json_same_dxfname (
+                          dwg->dwg_class[obj->type - 500].dxfname, dxfname)
                       && !memBEGINc (name, "UNKNOWN_"))
                     {
                       LOG_ERROR ("Invalid %s.type %d, class %d is %s", name,

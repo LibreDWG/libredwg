@@ -8541,6 +8541,389 @@ add_BLOCKANGULARCONSTRAINTPARAMETER (Dwg_Object *restrict obj,
   return NULL;
 }
 
+/* The next pair must have this code, else *pair is the failing one. */
+static int
+dxf_next (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+          const char *restrict name, const char *restrict field)
+{
+  *pair = dxf_read_pair (dat);
+  if (!*pair || (*pair)->code != code)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected %d for %s", name,
+                 *pair ? (*pair)->code : -1, code, field);
+      return 0;
+    }
+  return 1;
+}
+
+/* Reads the 3 pairs code, code+10, code+20 into pt. All pairs are freed. */
+static int
+dxf_next_xyz (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+              BITCODE_3BD *restrict pt, const char *restrict name,
+              const char *restrict field)
+{
+  int k;
+  double v[3];
+  for (k = 0; k < 3; k++)
+    {
+      if (!dxf_next (pair, dat, code + 10 * k, name, field))
+        return 0;
+      v[k] = (*pair)->value.d;
+      dxf_free_pair (*pair);
+      *pair = NULL;
+    }
+  pt->x = v[0];
+  pt->y = v[1];
+  pt->z = v[2];
+  LOG_TRACE ("%s.%s = (%f, %f, %f) [3BD %d]\n", name, field, pt->x, pt->y,
+             pt->z, code);
+  return 1;
+}
+
+/* POINTCLOUD. The AcDbPointCloud subclass was just read. NULL for success. */
+static Dxf_Pair *
+add_POINTCLOUD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Entity_POINTCLOUD *o = obj->tio.entity->tio.POINTCLOUD;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i;
+
+#define NEXT_BD(field, dxf)                                                   \
+  if (!dxf_next (&pair, dat, dxf, obj->name, #field))                         \
+    return pair;                                                              \
+  o->intensity_style.field = pair->value.d;                                   \
+  LOG_TRACE ("%s.intensity_style.%s = %f [BD %d]\n", obj->name, #field,       \
+             pair->value.d, dxf);                                             \
+  dxf_free_pair (pair);                                                       \
+  pair = NULL
+
+  FIELD_BS (class_version, 70);
+  FIELD_3BD (origin, 10);
+  FIELD_T (saved_filename, 1);
+  FIELD_BL (num_source_files, 90);
+  if (!o->num_source_files)
+    {
+      FIELD_3BD (extents_min, 11);
+      FIELD_3BD (extents_max, 12);
+      FIELD_BL (numpoints, 92);
+      FIELD_T (ucs_name, 3);
+      FIELD_3BD (ucs_origin, 13);
+      FIELD_3BD (ucs_x_dir, 210);
+      FIELD_3BD (ucs_y_dir, 211);
+      FIELD_3BD (ucs_z_dir, 212);
+      FIELD_HANDLE (pointclouddef, 5, 330);
+      FIELD_HANDLE (reactor, 3, 360);
+      FIELD_B (show_intensity, 290);
+      FIELD_BS (intensity_scheme, 71);
+      NEXT_BD (min_intensity, 40);
+      NEXT_BD (max_intensity, 41);
+      NEXT_BD (intensity_low_treshold, 42);
+      NEXT_BD (intensity_high_treshold, 43);
+    }
+#undef NEXT_BD
+  if (o->num_source_files)
+    {
+      if (o->num_source_files > 100000)
+        {
+          LOG_ERROR ("Invalid %s.num_source_files %u", obj->name,
+                     o->num_source_files);
+          o->num_source_files = 0;
+          return NULL;
+        }
+      o->source_files
+          = (BITCODE_T *)xcalloc (o->num_source_files, sizeof (BITCODE_T));
+      if (!o->source_files)
+        {
+          o->num_source_files = 0;
+          return NULL;
+        }
+      for (i = 0; i < o->num_source_files; i++)
+        {
+          if (!dxf_next (&pair, dat, 2, obj->name, "source_files"))
+            return pair;
+          o->source_files[i] = dxf_pair_string (dwg, pair->value.s.ptr);
+          LOG_TRACE ("%s.source_files[%u] = \"%s\" [T 2]\n", obj->name, i,
+                     pair->value.s.ptr);
+          dxf_free_pair (pair);
+          pair = NULL;
+        }
+    }
+  return NULL;
+}
+
+/* POINTCLOUDEX. The AcDbPointCloudEx subclass was just read. NULL for
+   success. */
+static Dxf_Pair *
+add_POINTCLOUDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Entity_POINTCLOUDEX *o = obj->tio.entity->tio.POINTCLOUDEX;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i;
+
+  FIELD_BS (class_version, 70);
+  FIELD_3BD (extents_min, 10);
+  FIELD_3BD (extents_max, 11);
+  FIELD_3BD (ucs_origin, 12);
+  FIELD_3BD (ucs_x_dir, 210);
+  FIELD_3BD (ucs_y_dir, 211);
+  FIELD_3BD (ucs_z_dir, 212);
+  FIELD_B (is_locked, 290);
+  FIELD_HANDLE (pointclouddefex, 5, 340);
+  FIELD_HANDLE (reactor, 3, 360);
+  FIELD_T (name, 1);
+  FIELD_B (show_intensity, 291);
+  FIELD_BS (stylization_type, 71);
+  FIELD_T (intensity_colorscheme, 1);
+  FIELD_T (cur_colorscheme, 1);
+  FIELD_T (classification_colorscheme, 1);
+  FIELD_BD (elevation_min, 40);
+  FIELD_BD (elevation_max, 41);
+  FIELD_BL (intensity_min, 90);
+  FIELD_BL (intensity_max, 91);
+  FIELD_BS (intensity_out_of_range_behavior, 71);
+  FIELD_BS (elevation_out_of_range_behavior, 72);
+  FIELD_B (elevation_apply_to_fixed_range, 292);
+  FIELD_B (intensity_as_gradient, 293);
+  FIELD_B (elevation_as_gradient, 294);
+  FIELD_B (show_cropping, 295);
+  FIELD_BL (num_croppings, 92);
+  if (!o->num_croppings)
+    {
+      FIELD_BL (unknown_bl0, 93);
+      FIELD_BL (unknown_bl1, 93);
+      return NULL;
+    }
+  if (o->num_croppings > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_croppings %u", obj->name, o->num_croppings);
+      o->num_croppings = 0;
+      return NULL;
+    }
+  o->croppings = (Dwg_POINTCLOUDEX_Croppings *)xcalloc (
+      o->num_croppings, sizeof (Dwg_POINTCLOUDEX_Croppings));
+  if (!o->croppings)
+    {
+      o->num_croppings = 0;
+      return NULL;
+    }
+  for (i = 0; i < o->num_croppings; i++)
+    {
+      Dwg_POINTCLOUDEX_Croppings *c = &o->croppings[i];
+      BITCODE_BL j;
+      c->parent = o;
+      if (!dxf_next (&pair, dat, 280, obj->name, "croppings.type"))
+        return pair;
+      c->type = pair->value.i;
+      dxf_free_pair (pair);
+      if (!dxf_next (&pair, dat, 290, obj->name, "croppings.is_inside"))
+        return pair;
+      c->is_inside = pair->value.i;
+      dxf_free_pair (pair);
+      if (!dxf_next (&pair, dat, 290, obj->name, "croppings.is_inverted"))
+        return pair;
+      c->is_inverted = pair->value.i;
+      dxf_free_pair (pair);
+      pair = NULL;
+      if (!dxf_next_xyz (&pair, dat, 13, &c->crop_plane, obj->name,
+                         "croppings.crop_plane")
+          || !dxf_next_xyz (&pair, dat, 213, &c->crop_x_dir, obj->name,
+                            "croppings.crop_x_dir")
+          || !dxf_next_xyz (&pair, dat, 213, &c->crop_y_dir, obj->name,
+                            "croppings.crop_y_dir"))
+        return pair;
+      if (!dxf_next (&pair, dat, 93, obj->name, "croppings.num_pts"))
+        return pair;
+      c->num_pts = pair->value.u;
+      dxf_free_pair (pair);
+      pair = NULL;
+      if (c->num_pts > 1000000)
+        {
+          LOG_ERROR ("Invalid %s.croppings.num_pts %u", obj->name, c->num_pts);
+          c->num_pts = 0;
+          return NULL;
+        }
+      if (c->num_pts)
+        {
+          c->pts = (BITCODE_3BD *)xcalloc (c->num_pts, sizeof (BITCODE_3BD));
+          if (!c->pts)
+            {
+              c->num_pts = 0;
+              return NULL;
+            }
+        }
+      for (j = 0; j < c->num_pts; j++)
+        if (!dxf_next_xyz (&pair, dat, 13, &c->pts[j], obj->name,
+                           "croppings.pts"))
+          return pair;
+    }
+  return NULL;
+}
+
+/* POINTCLOUDDEF. The AcDbPointCloudDef subclass was just read: the
+   numpoints are the 91 (hi) and 92 (lo) pair. NULL for success. */
+static Dxf_Pair *
+add_POINTCLOUDDEF (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_POINTCLOUDDEF *o = obj->tio.object->tio.POINTCLOUDDEF;
+  Dxf_Pair *pair = NULL;
+  BITCODE_RLL hi;
+
+  FIELD_BL (class_version, 90);
+  FIELD_T (source_filename, 1);
+  FIELD_B (is_loaded, 280);
+  if (!dxf_next (&pair, dat, 91, obj->name, "numpoints"))
+    return pair;
+  hi = (BITCODE_RLL)pair->value.u;
+  dxf_free_pair (pair);
+  if (!dxf_next (&pair, dat, 92, obj->name, "numpoints"))
+    return pair;
+  o->numpoints = (hi << 32) | (BITCODE_RLL)(pair->value.u & 0xffffffff);
+  LOG_TRACE ("%s.numpoints = " FORMAT_RLL " [RLL 91+92]\n", obj->name,
+             o->numpoints);
+  dxf_free_pair (pair);
+  pair = NULL;
+  FIELD_3BD (extents_min, 10);
+  FIELD_3BD (extents_max, 11);
+  return NULL;
+}
+
+/* POINTCLOUDDEFEX. The AcDbPointCloudDefEx subclass was just read. NULL for
+   success. */
+static Dxf_Pair *
+add_POINTCLOUDDEFEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_POINTCLOUDDEFEX *o = obj->tio.object->tio.POINTCLOUDDEFEX;
+  Dxf_Pair *pair = NULL;
+
+  FIELD_BL (class_version, 90);
+  FIELD_T (source_filename, 1);
+  FIELD_B (is_loaded, 280);
+  FIELD_BL (numpoints, 160);
+  FIELD_3BD (extents_min, 10);
+  FIELD_3BD (extents_max, 11);
+  return NULL;
+}
+
+/* The ramps of the POINTCLOUDCOLORMAP, num is already read. NULL for
+   success. */
+static Dxf_Pair *
+add_POINTCLOUDCOLORMAP_ramps (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                              BITCODE_BL num,
+                              Dwg_POINTCLOUDCOLORMAP_Ramp **restrict ramps)
+{
+  Dwg_Object_POINTCLOUDCOLORMAP *o = obj->tio.object->tio.POINTCLOUDCOLORMAP;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i, j;
+
+  if (num > 100000)
+    {
+      LOG_ERROR ("Invalid %s ramps %u", obj->name, num);
+      return NULL;
+    }
+  if (!num)
+    return NULL;
+  *ramps = (Dwg_POINTCLOUDCOLORMAP_Ramp *)xcalloc (
+      num, sizeof (Dwg_POINTCLOUDCOLORMAP_Ramp));
+  if (!*ramps)
+    return NULL;
+  for (i = 0; i < num; i++)
+    {
+      Dwg_POINTCLOUDCOLORMAP_Ramp *r = &(*ramps)[i];
+      r->parent = o;
+      if (o->class_version >= 4)
+        {
+          if (!dxf_next (&pair, dat, 1, obj->name, "ramp.guid"))
+            return pair;
+          r->guid = dxf_pair_string (dwg, pair->value.s.ptr);
+          dxf_free_pair (pair);
+        }
+      if (!dxf_next (&pair, dat, 70, obj->name, "ramp.class_version"))
+        return pair;
+      r->class_version = pair->value.i;
+      dxf_free_pair (pair);
+      if (!dxf_next (&pair, dat, 90, obj->name, "ramp.num_ramps"))
+        return pair;
+      r->num_ramps = pair->value.u;
+      dxf_free_pair (pair);
+      pair = NULL;
+      if (r->num_ramps > 100000)
+        {
+          LOG_ERROR ("Invalid %s ramp.num_ramps %u", obj->name, r->num_ramps);
+          r->num_ramps = 0;
+          return NULL;
+        }
+      if (r->num_ramps)
+        {
+          r->ramps = (Dwg_ColorRamp *)xcalloc (r->num_ramps,
+                                               sizeof (Dwg_ColorRamp));
+          if (!r->ramps)
+            {
+              r->num_ramps = 0;
+              return NULL;
+            }
+        }
+      for (j = 0; j < r->num_ramps; j++)
+        {
+          Dwg_ColorRamp *c = &r->ramps[j];
+          c->parent = r;
+          if (o->class_version >= 4)
+            {
+              if (!dxf_next (&pair, dat, 91, obj->name, "ramps.unknown_bl"))
+                return pair;
+              c->unknown_bl = pair->value.u;
+              dxf_free_pair (pair);
+              if (!dxf_next (&pair, dat, 290, obj->name, "ramps.unknown_b"))
+                return pair;
+              c->unknown_b = pair->value.i;
+              dxf_free_pair (pair);
+            }
+          else
+            {
+              if (!dxf_next (&pair, dat, 1, obj->name, "ramps.colorscheme"))
+                return pair;
+              c->colorscheme = dxf_pair_string (dwg, pair->value.s.ptr);
+              dxf_free_pair (pair);
+            }
+          pair = NULL;
+        }
+      if (o->class_version >= 4)
+        {
+          if (!dxf_next (&pair, dat, 1, obj->name, "ramp.name"))
+            return pair;
+          r->name = dxf_pair_string (dwg, pair->value.s.ptr);
+          dxf_free_pair (pair);
+          pair = NULL;
+        }
+    }
+  return NULL;
+}
+
+/* POINTCLOUDCOLORMAP. The AcDbPointCloudColorMap subclass was just read.
+   NULL for success. */
+static Dxf_Pair *
+add_POINTCLOUDCOLORMAP (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_POINTCLOUDCOLORMAP *o = obj->tio.object->tio.POINTCLOUDCOLORMAP;
+  Dxf_Pair *pair = NULL;
+
+  FIELD_BS (class_version, 70);
+  FIELD_T (def_intensity_colorscheme, 1);
+  FIELD_T (def_elevation_colorscheme, 1);
+  FIELD_T (def_classification_colorscheme, 1);
+  FIELD_BL (num_colorramps, 90);
+  pair = add_POINTCLOUDCOLORMAP_ramps (obj, dat, o->num_colorramps,
+                                       &o->colorramps);
+  if (pair)
+    return pair;
+  FIELD_BL (num_classification_colorramps, 90);
+  return add_POINTCLOUDCOLORMAP_ramps (obj, dat,
+                                       o->num_classification_colorramps,
+                                       &o->classification_colorramps);
+}
+
 /* BLOCKUSERPARAMETER. The AcDbBlockUserParameter subclass was just read: flag
    (90), assocvariable (330), expr (301), the EvalVariant value and the type
    (170). NULL for success. */
@@ -14619,6 +15002,41 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   dxf_free_pair (pair);
                   pair = add_BLOCKANGULARCONSTRAINTPARAMETER (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if ((obj->fixedtype == DWG_TYPE_POINTCLOUD
+                        && strEQc (subclass, "AcDbPointCloud"))
+                       || (obj->fixedtype == DWG_TYPE_POINTCLOUDEX
+                           && strEQc (subclass, "AcDbPointCloudEx"))
+                       || (obj->fixedtype == DWG_TYPE_POINTCLOUDDEF
+                           && strEQc (subclass, "AcDbPointCloudDef"))
+                       || (obj->fixedtype == DWG_TYPE_POINTCLOUDDEFEX
+                           && strEQc (subclass, "AcDbPointCloudDefEx"))
+                       || (obj->fixedtype == DWG_TYPE_POINTCLOUDCOLORMAP
+                           && strEQc (subclass, "AcDbPointCloudColorMap")))
+                {
+                  dxf_free_pair (pair);
+                  switch (obj->fixedtype)
+                    {
+                    case DWG_TYPE_POINTCLOUD:
+                      pair = add_POINTCLOUD (obj, dat);
+                      break;
+                    case DWG_TYPE_POINTCLOUDEX:
+                      pair = add_POINTCLOUDEX (obj, dat);
+                      break;
+                    case DWG_TYPE_POINTCLOUDDEF:
+                      pair = add_POINTCLOUDDEF (obj, dat);
+                      break;
+                    case DWG_TYPE_POINTCLOUDDEFEX:
+                      pair = add_POINTCLOUDDEFEX (obj, dat);
+                      break;
+                    default:
+                      pair = add_POINTCLOUDCOLORMAP (obj, dat);
+                      break;
+                    }
                   if (!pair)
                     goto next_pair;
                   else

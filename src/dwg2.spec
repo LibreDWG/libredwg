@@ -6009,12 +6009,9 @@ DWG_OBJECT (POINTCLOUDDEF)
   FIELD_T (source_filename, 1); /* .pcg or .isd */
   FIELD_B (is_loaded, 280);
   DXF {
-    UNTIL (R_2010) {
-      VALUE_RL ((BITCODE_RL)(_obj->numpoints >> 32), 91);
-      VALUE_RL ((BITCODE_RL)(_obj->numpoints & 0xffffffff), 92);
-    } LATER_VERSIONS {
-      FIELD_RLL (numpoints, 160);
-    }
+    // the DXF of any version has the hi and lo parts, as ODA writes it
+    VALUE_RL ((BITCODE_RL)(_obj->numpoints >> 32), 91);
+    VALUE_RL ((BITCODE_RL)(_obj->numpoints & 0xffffffff), 92);
   }
   else {
     FIELD_RLL (numpoints, 160);
