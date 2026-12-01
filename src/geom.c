@@ -1545,6 +1545,33 @@ ring_add_ellipse_arc (point_list *l, const BITCODE_2RD c,
   ring_add_ellipse_sweep (l, c, major, ratio, ccw ? start : -end, sweep, tol);
 }
 
+/* The parameter t of the point of an ellipse at the polar angle theta from
+   its major axis, of minor to major ratio r: tan t = tan theta / r.  t is
+   in the same turn as theta, as the map keeps the axes and the order.  As
+   DXF stores the angle of an elliptic arc HATCH edge, and DWG the
+   parameter.  A ratio that is not positive and finite gives theta. */
+double
+ellipse_param_of_angle (const double angle, const double ratio)
+{
+  if (!(ratio > 0.0) || !isfinite (ratio) || !isfinite (angle))
+    return angle;
+  return angle
+         + remainder (atan2 (sin (angle) / ratio, cos (angle)) - angle,
+                      2 * M_PI);
+}
+
+// The polar angle of the point of parameter t, the inverse of
+// ellipse_param_of_angle: tan theta = r tan t.
+double
+ellipse_angle_of_param (const double param, const double ratio)
+{
+  if (!(ratio > 0.0) || !isfinite (ratio) || !isfinite (param))
+    return param;
+  return param
+         + remainder (atan2 (ratio * sin (param), cos (param)) - param,
+                      2 * M_PI);
+}
+
 /* The SPLINE of a HATCH spline edge, in the OCS of the HATCH.  Fills *s
    with malloc'ed ctrl_pts and fit_pts, to be freed by the caller, and the
    knots of the edge, which stay the edge's.  Returns 0 if out of memory. */

@@ -131,6 +131,11 @@ EXPORT int point_in_polygon (const double x, const double y,
 EXPORT int polygon_in_polygon (const BITCODE_2BD *a, const BITCODE_BL na,
                                const BITCODE_2BD *b, const BITCODE_BL nb)
     __nonnull ((1, 3));
+// The parameter of the point of an ellipse at the polar angle from its
+// major axis, of minor to major ratio, in the same turn: DXF stores the
+// angle of an elliptic arc HATCH edge, DWG the parameter.  And the inverse.
+EXPORT double ellipse_param_of_angle (const double angle, const double ratio);
+EXPORT double ellipse_angle_of_param (const double param, const double ratio);
 // The SPLINE of a HATCH spline edge, in the OCS of the HATCH, with
 // malloc'ed ctrl_pts and fit_pts and the knots of the edge.  Returns 0 if
 // out of memory.
