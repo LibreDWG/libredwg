@@ -48,6 +48,7 @@
 #include "hash.h"
 #include "classes.h"
 #include "free.h"
+#include "geom.h"
 
 #define DWG_LOGLEVEL loglevel
 #include "logging.h"
@@ -3541,6 +3542,24 @@ add_MESH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   return pair;
 }
 
+// Sets the weight of the control point l of the spline edge k of the path
+// j of a HATCH.  Returns 0 if there is no such control point.
+static int
+hatch_spline_weight (Dwg_Entity_HATCH *o, const int j, const int k,
+                     const int l, const double weight)
+{
+  Dwg_HATCH_PathSeg *seg;
+  if (j < 0 || j >= (int)o->num_paths || !o->paths || !o->paths[j].segs
+      || k < 0 || k >= (int)o->paths[j].num_segs_or_paths)
+    return 0;
+  seg = &o->paths[j].segs[k];
+  if (seg->curve_type != 4 || l < 0 || l >= (int)seg->num_control_points
+      || !seg->control_points)
+    return 0;
+  seg->control_points[l].weight = weight;
+  return 1;
+}
+
 static Dxf_Pair *
 add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
            Dxf_Pair *restrict pair)
@@ -3552,6 +3571,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   int k = -1;
   int l = -1;
   int knots_left = 0; // spline knots pending; they precede rational weights
+  int fit_read = 0;   // the 97 of the fit points of this spline edge is read
   int hdl_idx = -1;
   bool next_330_boundary_handles = false;
 
@@ -3689,6 +3709,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           if (!is_plpath)
             {
               k++;
+              fit_read = 0;
               CHK_segs;
               if (j < (int)o->num_paths)
                 {
@@ -3985,8 +4006,6 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                          "[2RD 13]\n",
                          j, k, o->paths[j].segs[k].end_tangent.x,
                          pair->value.d);
-              // done with this spline segment, next 97 is num_boundary_handles
-              k = -1;
             }
           else
             goto unknown_HATCH;
@@ -4010,7 +4029,9 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               break;
             case 4: /* SPLINE */
               // A rational spline stores its knots (num_knots of them) BEFORE
-              // the per-control-point weights, and both use DXF code 40. While
+              // the per-control-point weights. The weights are DXF code 42,
+              // but LibreDWG wrote them as 40 before, so after the knots a
+              // 40 is still read as a weight. While
               // knots remain, code 40 is a knot even when is_rational is set;
               // keying only on is_rational sent every knot after the first to
               // the weight branch, corrupting the knots and overrunning the
@@ -4064,6 +4085,12 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             case 2: /* CIRCULAR ARC */
             case 3: /* ELLIPTICAL ARC */
               o->paths[j].segs[k].start_angle = deg2rad (pair->value.d);
+              // DXF has the polar angle of an elliptic arc, DWG the
+              // parameter
+              if (o->paths[j].segs[k].curve_type == 3)
+                o->paths[j].segs[k].start_angle = ellipse_param_of_angle (
+                    o->paths[j].segs[k].start_angle,
+                    o->paths[j].segs[k].minor_major_ratio);
               LOG_TRACE ("HATCH.paths[%d].segs[%d].start_angle = %f [BD 50]\n",
                          j, k, pair->value.d);
               break;
@@ -4082,6 +4109,12 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             case 2: /* CIRCULAR ARC */
             case 3: /* ELLIPTICAL ARC */
               o->paths[j].segs[k].end_angle = deg2rad (pair->value.d);
+              // DXF has the polar angle of an elliptic arc, DWG the
+              // parameter
+              if (o->paths[j].segs[k].curve_type == 3)
+                o->paths[j].segs[k].end_angle = ellipse_param_of_angle (
+                    o->paths[j].segs[k].end_angle,
+                    o->paths[j].segs[k].minor_major_ratio);
               LOG_TRACE ("HATCH.paths[%d].segs[%d].end_angle = %f [BD 51]\n",
                          j, k, pair->value.d);
               break;
@@ -4150,10 +4183,33 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("HATCH.paths[%d].polyline_paths[%d].bulge = %f [BD 42]\n",
                      j, k, pair->value.d);
         }
+      else if (pair->code == 42 && !is_plpath)
+        {
+          // the weight of the last control point of a spline edge, DXF
+          // code 42 as Autodesk documents it.  LibreDWG wrote it as 40
+          // before, which is still read below, after the knots.  Elsewhere
+          // it is only warned about, as an unknown code was before.
+          if (!fit_read && knots_left <= 0
+              && hatch_spline_weight (o, j, k, l, pair->value.d))
+            {
+              LOG_TRACE ("HATCH.paths[%d].segs[%d].control_points[%d]."
+                         "weight = %f [BD 42]\n",
+                         j, k, l, pair->value.d);
+            }
+          else
+            LOG_WARN ("Ignored HATCH weight %f [42] outside the control "
+                      "points of a spline edge",
+                      pair->value.d);
+        }
       else if (pair->code == 97 && !is_plpath)
         {
           CHK_paths;
-          if (k < 0 || o->paths[j].segs[k].curve_type != 4)
+          // 97 is the number of fit points of a spline edge, written since
+          // R2010, or else with fit points only, once per edge; else, after
+          // the last edge, the number of boundary handles
+          if (k < 0 || o->paths[j].segs[k].curve_type != 4 || fit_read
+              || (dat->from_version < R_2010
+                  && o->paths[j].segs[k].num_control_points))
             {
               next_330_boundary_handles = true;
               o->paths[j].num_boundary_handles = pair->value.l;
@@ -4173,6 +4229,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             {
               CHK_segs;
               next_330_boundary_handles = false;
+              fit_read = 1;
               o->paths[j].segs[k].num_fitpts = pair->value.l;
               l = -1; // reset fitpts index
               LOG_TRACE (
