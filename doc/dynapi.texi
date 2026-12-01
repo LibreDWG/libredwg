@@ -4642,7 +4642,7 @@ BD
 @item x_direction
 3BD,	DXF 11
 @item extrusion
-BE
+BE,	DXF 210
 @item text_value
 T,	DXF 1
 @item dimstyle

@@ -3028,10 +3028,17 @@ DWG_ENTITY (TOLERANCE)
     }
 
   FIELD_3DPOINT (ins_pt, 10);
-  FIELD_3DPOINT (x_direction, 11);
-  DXF  { FIELD_BE (extrusion, 210); }
-  else { FIELD_3DPOINT (extrusion, 210); }
-  FIELD_T (text_value, 1);
+  DXF {
+    // the order of AutoCAD
+    FIELD_T (text_value, 1);
+    FIELD_3DPOINT (extrusion, 210);
+    FIELD_3DPOINT (x_direction, 11);
+  }
+  else {
+    FIELD_3DPOINT (x_direction, 11);
+    FIELD_3DPOINT (extrusion, 210);
+    FIELD_T (text_value, 1);
+  }
 
   COMMON_ENTITY_HANDLE_DATA;
   FIELD_HANDLE (dimstyle, 5, 0);

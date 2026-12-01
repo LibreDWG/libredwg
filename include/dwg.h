@@ -3219,9 +3219,9 @@ typedef struct _dwg_entity_TOLERANCE
   BITCODE_BD height;
   BITCODE_BD dimgap;
   BITCODE_3BD ins_pt;
-  BITCODE_3BD x_direction;
-  BITCODE_BE extrusion;
-  BITCODE_T text_value;
+  BITCODE_3BD x_direction;	/*!< DXF 11 */
+  BITCODE_BE extrusion;		/*!< DXF 210 */
+  BITCODE_T text_value;		/*!< DXF 1 */
   BITCODE_H dimstyle;
 } Dwg_Entity_TOLERANCE;
 

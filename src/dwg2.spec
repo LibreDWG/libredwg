@@ -5176,7 +5176,10 @@ DWG_OBJECT_END
 DWG_OBJECT (FCFOBJECTCONTEXTDATA)
   HANDLE_UNKNOWN_BITS;
   AcDbAnnotScaleObjectContextData_fields;
-  SUBCLASS (AcDbFcfObjectContextData);
+  DXF {} // AutoCAD writes no AcDbFcfObjectContextData subclass
+  else {
+    SUBCLASS (AcDbFcfObjectContextData);
+  }
   FIELD_3BD (location, 10);
   FIELD_3BD (horiz_dir, 11);
   START_OBJECT_HANDLE_STREAM;
