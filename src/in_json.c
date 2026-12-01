@@ -2083,17 +2083,18 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
 
 static int
 json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
-                jsmntokens_t *restrict tokens, const Dwg_Object *restrict obj)
+                jsmntokens_t *restrict tokens, const Dwg_Object *restrict obj,
+                void *restrict generic)
 {
   const jsmntok_t *t = &tokens->tokens[tokens->index];
   int len = 0;
   int alloc = t->end - t->start;
   int size = t->size;
   char *s = (char *)calloc (alloc, 1);
-  Dwg_Entity__3DSOLID *_obj = obj->tio.entity->tio._3DSOLID;
-  BITCODE_BS acis_version;
-
-  dwg_dynapi_entity_value (_obj, obj->name, "version", &acis_version, NULL);
+  // entities and objects (ACSH_BREP_CLASS) share the 3DSOLID fields at the
+  // start of their structs, as the decoder uses them
+  Dwg_Entity_3DSOLID *_obj = (Dwg_Entity_3DSOLID *)generic;
+  BITCODE_BS acis_version = _obj->version;
   LOG_INSANE ("acis lines: %d\n", t->size);
   tokens->index++; // array of strings with version 1
   for (int i = 0; i < size; i++)
@@ -2161,45 +2162,26 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       tokens->index++;
     }
   LOG_TRACE ("%s.acis_data: %s\n", obj->name, s);
-  {
-    BITCODE_RC *old = NULL;
-    dwg_dynapi_entity_value (_obj, obj->name, "acis_data", &old, NULL);
-    if (!dwg_dynapi_entity_set_value (_obj, obj->name, "acis_data", &s, false))
-      {
-        free (s);
-        return DWG_ERR_INVALIDTYPE;
-      }
-    free (old);
-  }
-  {
-    BITCODE_BL sab_size = len;
-    // The buffer length, not an independently supplied JSON field, owns
-    // sab_size, even if the version key occurs later.
-    dwg_dynapi_entity_set_value (_obj, obj->name, "sab_size", &sab_size, true);
-  }
+  // acis_data may contain NUL bytes, so not via dynapi, which has no
+  // binary type for the TF of the objects
+  free (_obj->acis_data);
+  _obj->acis_data = (BITCODE_RC *)s;
+  // The buffer length, not an independently supplied JSON field, owns
+  // sab_size, even if the version key occurs later.
+  _obj->sab_size = len;
   if (acis_version > 1)
     {
-      BITCODE_BL num_blocks = 1;
       BITCODE_BL *block_size = (BITCODE_BL *)calloc (2, sizeof (BITCODE_BL));
-      BITCODE_BL *old_block_size = NULL;
       if (!block_size)
         return DWG_ERR_OUTOFMEM;
       block_size[0] = len;
       block_size[1] = 0;
-      LOG_TRACE (" num_blocks: " FORMAT_BL " [BL]\n", num_blocks);
+      LOG_TRACE (" num_blocks: " FORMAT_BL " [BL]\n", 1);
       LOG_TRACE (" sab_size: %d [BL]\n", len);
       LOG_TRACE (" block_size[0]: %d [BL]\n", block_size[0]);
-      dwg_dynapi_entity_value (_obj, obj->name, "block_size", &old_block_size,
-                               NULL);
-      if (!dwg_dynapi_entity_set_value (_obj, obj->name, "block_size",
-                                        &block_size, true))
-        {
-          free (block_size);
-          return DWG_ERR_INVALIDTYPE;
-        }
-      free (old_block_size);
-      dwg_dynapi_entity_set_value (_obj, obj->name, "num_blocks", &num_blocks,
-                                   true);
+      free (_obj->block_size);
+      _obj->block_size = block_size;
+      _obj->num_blocks = 1;
     }
   return 0;
 }
@@ -3349,9 +3331,9 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           JSON_TOKENS_CHECK_OVERFLOW_ERR
         }
       else if (t->type == JSMN_ARRAY && strEQc (key, "acis_data")
-               && strEQc (f->type, "RC*"))
+               && (strEQc (f->type, "RC*") || strEQc (f->type, "TF")))
         {
-          error |= json_acis_data (dat, dwg, tokens, obj);
+          error |= json_acis_data (dat, dwg, tokens, obj, _obj);
           JSON_TOKENS_CHECK_OVERFLOW_ERR;
         }
       else if (t->type == JSMN_ARRAY && strEQc (key, "encr_sat_data")
