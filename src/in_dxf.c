@@ -14106,8 +14106,8 @@ dxf_read_binary_chunks (Bit_Chain *restrict dat, Dxf_Pair **restrict ppair,
    so it must match the bytes of the chunks. Called when all pairs of the
    object are read. An absent size (0) is derived from the data, a size which
    does not match the data drops the data.
-   For a size in bits the DXF has the bits of the last partial byte MSB-first,
-   bit_write_bits wants them LSB-first. */
+   For a size in bits the DXF has the bits of the last partial byte LSB-first,
+   bit_write_bits wants them MSB-first. */
 static void
 dxf_reconcile_binary_size (void *restrict _obj, const char *restrict name,
                            const Dwg_DYNAPI_field *restrict f,
@@ -14150,6 +14150,8 @@ dxf_reconcile_binary_size (void *restrict _obj, const char *restrict name,
     }
   else if (in_bits && (size % 8) && data)
     {
+      // AutoCAD has the last partial byte with the first bit as LSB, as
+      // bit_read_bits reads it, the DWG stream has it as MSB
       unsigned char b = data[size / 8];
       unsigned char r = 0;
       int i;
@@ -14594,6 +14596,80 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           && pair->code != 330 && pair->code != 360 && pair->code < 1000)
         {
           add_embedded_MTEXT (obj, pair, &emb_phase);
+          goto next_pair;
+        }
+      // The AcDbProxyObject subclass of a PROXY_OBJECT: 90 the proxy_id, 91 the
+      // class_id, 95 the version, 70 from_dxf, the size of the data in bits
+      // 93 (or 161 since r2010, and a 162), and its 310 data. The object ids
+      // 330, 340, 350 and 360 are all objids, also repeated or null, not the
+      // owner or the xdic handle.
+      if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT
+          && strEQc (subclass, "AcDbProxyObject")
+          && (pair->code == 90 || pair->code == 91 || pair->code == 95
+              || pair->code == 70 || pair->code == 93 || pair->code == 94
+              || pair->code == 161 || pair->code == 162
+              || pair->code == 330 || pair->code == 340 || pair->code == 350
+              || pair->code == 360))
+        {
+          Dwg_Object_PROXY_OBJECT *o = obj->tio.object->tio.PROXY_OBJECT;
+          switch (pair->code)
+            {
+            case 90:
+              o->proxy_id = pair->value.u;
+              LOG_TRACE ("PROXY_OBJECT.proxy_id = %u [BL 90]\n", o->proxy_id);
+              break;
+            case 91:
+              o->class_id = pair->value.u;
+              LOG_TRACE ("PROXY_OBJECT.class_id = %u [BL 91]\n", o->class_id);
+              break;
+            case 95:
+              o->version = pair->value.u;
+              o->maint_version = pair->value.u >> 8;
+              o->dwg_version = pair->value.u & 0xff;
+              LOG_TRACE ("PROXY_OBJECT.version = 0x%x [BLx 95]\n", o->version);
+              break;
+            case 70:
+              o->from_dxf = pair->value.i;
+              LOG_TRACE ("PROXY_OBJECT.from_dxf = %d [B 70]\n",
+                         pair->value.i);
+              break;
+            case 93:
+            case 161:
+              // The r13 and r14 objects have the data byte-aligned, with
+              // the data and handles in one stream: the size is derived from
+              // the bytes then.
+              if (pair->code == 93 && dwg->header.from_version < R_2000)
+                {
+                  LOG_TRACE ("PROXY_OBJECT.93 = %u (from the bytes)\n",
+                             pair->value.u);
+                  break;
+                }
+              o->data_numbits = pair->value.u;
+              LOG_TRACE ("PROXY_OBJECT.data_numbits = %u [BL %d]\n",
+                         o->data_numbits, pair->code);
+              break;
+            case 94:  // the end of the objids
+            case 162: // the size of the string data, which is not kept
+              LOG_TRACE ("PROXY_OBJECT.%d = %u (ignored)\n", pair->code,
+                         pair->value.u);
+              break;
+            default: // 330, 340, 350, 360: the DWG handle codes 4, 5, 2, 3
+              {
+                static const int _hcodes[4] = { 4, 5, 2, 3 };
+                BITCODE_H ref = dwg_add_handleref (
+                    dwg, _hcodes[(pair->code - 330) / 10], pair->value.u, obj);
+                BITCODE_H *hv = (BITCODE_H *)realloc (
+                    o->objids, (o->num_objids + 1) * sizeof (BITCODE_H));
+                if (!hv)
+                  goto invalid_dxf;
+                o->objids = hv;
+                o->objids[o->num_objids] = ref;
+                LOG_TRACE ("objids[%u] = " FORMAT_REF " [H %d]\n",
+                           o->num_objids, ARGS_REF (ref), pair->code);
+                o->num_objids++;
+              }
+              break;
+            }
           goto next_pair;
         }
       // A SPATIAL_FILTER has its own groups: the clip vertices 10, 20, the
@@ -19126,52 +19202,6 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   Dwg_Object_Ref *ref;
                   Dwg_Entity_PROXY_ENTITY *o
                       = obj->tio.entity->tio.PROXY_ENTITY;
-                  if (pair->code == 90)
-                    o->proxy_id = pair->value.i;
-                  else if (pair->code == 91)
-                    o->class_id = pair->value.i;
-                  else if (pair->code == 93 && dwg->header.version < R_2010)
-                    o->data_size = pair->value.i;
-                  else if (pair->code == 95)
-                    {
-                      o->dwg_version = pair->value.u >> 16;
-                      o->maint_version = pair->value.u & 0xff;
-                    }
-                  else if (pair->code == 70)
-                    o->from_dxf = pair->value.i;
-                  else if (pair->code == 330)
-                    {
-                      ref = dwg_add_handleref (dwg, 2, pair->value.u, obj);
-                      PUSH_HV (o, num_objids, objids, ref);
-                    }
-                  else if (pair->code == 340)
-                    {
-                      ref = dwg_add_handleref (dwg, 3, pair->value.u, obj);
-                      PUSH_HV (o, num_objids, objids, ref);
-                    }
-                  else if (pair->code == 350)
-                    {
-                      ref = dwg_add_handleref (dwg, 4, pair->value.u, obj);
-                      PUSH_HV (o, num_objids, objids, ref);
-                    }
-                  else if (pair->code == 360)
-                    {
-                      ref = dwg_add_handleref (dwg, 5, pair->value.u, obj);
-                      PUSH_HV (o, num_objids, objids, ref);
-                    }
-                }
-              else if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT
-                       && (pair->code == 90 || pair->code == 91
-                           || pair->code == 70 || pair->code == 93
-                           || pair->code == 95 || pair->code == 330 // objids
-                           || pair->code == 340                     // objids
-                           || pair->code == 350                     // objids
-                           || pair->code == 360                     // objids
-                           || pair->code == 94)) // end of objids, ignore
-                {
-                  Dwg_Object_Ref *ref;
-                  Dwg_Object_PROXY_OBJECT *o
-                      = obj->tio.object->tio.PROXY_OBJECT;
                   if (pair->code == 90)
                     o->proxy_id = pair->value.i;
                   else if (pair->code == 91)
