@@ -309,6 +309,15 @@
         if (obj->klass && obj->klass->is_zombie)
           _ent->preview_is_proxy = 1;
 #endif
+#ifdef IS_ENCODER
+        // no preview buffer to write: do not pad billions of zeros
+        if (!_ent->preview && _ent->preview_size)
+          {
+            LOG_ERROR ("Invalid preview_size " FORMAT_BLL " without preview",
+                       _ent->preview_size);
+            _ent->preview_size = 0;
+          }
+#endif
 #ifdef IS_DXF
         // the PROXY_ENTITY and unknown entities written as proxy write their
         // graphics (92/310) in the AcDbProxyEntity subclass
