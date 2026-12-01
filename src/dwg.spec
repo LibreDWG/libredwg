@@ -6089,6 +6089,20 @@ DWG_OBJECT (PROXY_OBJECT)
     unsigned bytes = _obj->data_numbits / 8;
     if (_obj->data_numbits % 8) bytes++;
     FIELD_BL (data_numbits, 93)
+#ifdef IS_DXF
+    // the DXF of AutoCAD has the bits of the last partial byte LSB-first,
+    // in memory it is MSB-first
+    if (_obj->data && (_obj->data_numbits % 8))
+      {
+        unsigned char _b = _obj->data[bytes - 1], _r = 0;
+        for (int _i = 0; _i < 8; _i++)
+          _r |= ((_b >> _i) & 1) << (7 - _i);
+        _obj->data[bytes - 1] = _r;
+        FIELD_BINARY (data, bytes, 310);
+        _obj->data[bytes - 1] = _b;
+      }
+    else
+#endif
     FIELD_BINARY (data, bytes, 310);
   }
   FREE {
