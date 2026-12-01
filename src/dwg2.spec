@@ -2073,6 +2073,11 @@ DWG_OBJECT_END
 
 // embedded struct, not inlined
 #define AcDbAssocParamBasedActionBody_fields(pab)           \
+  AcDbAssocParamBasedActionBody_fields_dep (pab, 1)
+
+// the surface action bodies have no l5 and assocdep without values, as the
+// ODA DXF of ASSOCPLANESURFACEACTIONBODY and the DWG of AutoCAD
+#define AcDbAssocParamBasedActionBody_fields_dep(pab, has_dep) \
   PRE (R_2013b) {                                           \
     SUBCLASS (AcDbAssocParamBasedActionBody);               \
     SUB_FIELD_BL (pab,version, 90);                         \
@@ -2081,7 +2086,7 @@ DWG_OBJECT_END
     SUB_HANDLE_VECTOR (pab,deps, num_deps, 3, 360);         \
     SUB_FIELD_BL (pab,l4, 90);                              \
     SUB_FIELD_BL (pab,num_values, 90);                      \
-    if (!FIELD_VALUE (pab.num_values)) {                    \
+    if (has_dep && !FIELD_VALUE (pab.num_values)) {         \
       SUB_FIELD_BL (pab,l5, 90);                            \
       SUB_FIELD_HANDLE (pab,assocdep, 4, 330);              \
     }                                                       \
@@ -2103,7 +2108,7 @@ DWG_OBJECT_END
 
 #define AcDbAssocPathBasedSurfaceActionBody_fields          \
   AcDbAssocActionBody_fields;                               \
-  AcDbAssocParamBasedActionBody_fields (pab);               \
+  AcDbAssocParamBasedActionBody_fields_dep (pab, 0);        \
   AcDbAssocSurfaceActionBody_fields (sab);                  \
   SUBCLASS (AcDbAssocPathBasedSurfaceActionBody)            \
   FIELD_BL (pbsab_status, 90)
