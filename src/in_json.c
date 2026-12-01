@@ -2283,6 +2283,14 @@ json_surface_sizename (const char *restrict name, const char *restrict key)
       && (strEQc (name, "EXTRUDEDSURFACE")
           || strEQc (name, "REVOLVEDSURFACE")))
     return "bindata_size";
+  if (strEQc (name, "ACSH_EXTRUSION_CLASS")
+      || strEQc (name, "ACSH_SWEEP_CLASS"))
+    {
+      if (strEQc (key, "shsw_text"))
+        return "shsw_text_size";
+      if (strEQc (key, "shsw_text2"))
+        return "shsw_text2_size";
+    }
   if (strEQc (name, "SWEPTSURFACE"))
     {
       if (strEQc (key, "sweepdata"))
@@ -2457,6 +2465,18 @@ json_blocklookupaction_check (const Dwg_DYNAPI_field *restrict fields,
                  name, key, (BITCODE_BL)rows * (BITCODE_BL)cols, size);
       *(BITCODE_BL *)((char *)_obj + frows->offset) = 0;
       *(BITCODE_BL *)((char *)_obj + fcols->offset) = 0;
+    }
+}
+
+// The columns of a DATATABLE all have the DATATABLE.num_rows rows.
+static void
+json_datatable_num_rows (const Dwg_Object *restrict obj, const int num_rows)
+{
+  Dwg_Object_DATATABLE *o = obj->tio.object->tio.DATATABLE;
+  if (o && (BITCODE_BL)num_rows > o->num_rows)
+    {
+      o->num_rows = (BITCODE_BL)num_rows;
+      LOG_TRACE ("DATATABLE.num_rows = %d\n", num_rows);
     }
 }
 
@@ -3411,7 +3431,11 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                      subclass, num_elems, size_elem);
           if (strEQc (key, "lut"))
             json_blocklookupaction_check (fields, _obj, name, key, num_elems);
-          json_set_numfield (_obj, fields, key, num_elems);
+          // the rows of a DATATABLE column share the object's num_rows
+          if (strEQc (name, "DATATABLE_column") && strEQc (key, "rows"))
+            json_datatable_num_rows (obj, num_elems);
+          else
+            json_set_numfield (_obj, fields, key, num_elems);
           if (strEQc (subclass, "MLINE_line") && num_elems)
             json_mline_num_lines (obj, num_elems);
           // subclass arrays the specs walk a fixed number of times get
@@ -4557,30 +4581,29 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               // The AcDbAssocParamBasedActionBody and
               // AcDbAssocSurfaceActionBody structs are inlined with the
               // subclass markers, and share the key names.
-              if (_obj && strstr (name, "SURFACEACTIONBODY")
-                  && memBEGINc (name, "ASSOC"))
+              if (_obj && memBEGINc (name, "ASSOC")
+                  && strstr (name, "ACTIONBODY"))
                 {
-                  Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *_o
-                      = (Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *)_obj;
                   const char *sub = NULL;
-                  void *ptr = NULL;
+                  const Dwg_DYNAPI_field *mf = NULL;
                   if (strEQc (subclass_ctx, "AcDbAssocSurfaceActionBody"))
                     {
                       sub = "ASSOCSURFACEACTIONBODY";
-                      ptr = &_o->sab;
+                      mf = find_field (fields, "sab");
                     }
                   else if (strEQc (subclass_ctx,
                                    "AcDbAssocParamBasedActionBody"))
                     {
                       sub = "ASSOCPARAMBASEDACTIONBODY";
-                      ptr = &_o->pab;
+                      mf = find_field (fields, "pab");
                     }
-                  if (sub)
+                  if (sub && mf)
                     {
                       const Dwg_DYNAPI_field *sf
                           = dwg_dynapi_subclass_fields (sub);
                       if (sf
-                          && _set_struct_field (dat, obj, tokens, ptr, sub,
+                          && _set_struct_field (dat, obj, tokens,
+                                                (char *)_obj + mf->offset, sub,
                                                 key, sf))
                         continue;
                     }
