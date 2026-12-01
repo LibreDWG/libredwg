@@ -58246,39 +58246,6 @@ static int test_SPATIAL_INDEX (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_TF bindata;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "bindata", &bindata, NULL)
-        && !memcmp (&bindata, &spatial_index->bindata, sizeof (BITCODE_TF)))
-        pass ();
-    else
-        fail ("SPATIAL_INDEX.bindata [TF]");
-  }
-  {
-    BITCODE_BL bindata_size;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "bindata_size", &bindata_size, NULL)
-        && bindata_size == spatial_index->bindata_size)
-      pass ();
-    else
-      fail ("SPATIAL_INDEX.bindata_size [BL] %u != %u", spatial_index->bindata_size, bindata_size);
-    bindata_size++;
-    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "bindata_size", &bindata_size, 0)
-        && bindata_size == spatial_index->bindata_size)
-      pass ();
-    else
-      fail ("SPATIAL_INDEX.bindata_size [BL] set+1 %u != %u", spatial_index->bindata_size, bindata_size);
-    spatial_index->bindata_size--;
-  }
-  {
-    BITCODE_H* hdls;
-    BITCODE_BL count = 0;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "num_hdls", &count, NULL)
-        && dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "hdls", &hdls, NULL)
-        && hdls == spatial_index->hdls)
-      pass ();
-    else
-      fail ("SPATIAL_INDEX.hdls [H*] * %u num_hdls", count);
-  }
-  {
     BITCODE_TIMEBLL last_updated;
     if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "last_updated", &last_updated, NULL)
         && !memcmp (&last_updated, &spatial_index->last_updated, sizeof (BITCODE_TIMEBLL)))
@@ -58302,27 +58269,73 @@ static int test_SPATIAL_INDEX (const Dwg_Object *obj)
     spatial_index->num1--;
   }
   {
-    BITCODE_BL num_hdls;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "num_hdls", &num_hdls, NULL)
-        && num_hdls == spatial_index->num_hdls)
-      pass ();
-    else
-      fail ("SPATIAL_INDEX.num_hdls [BL] %u != %u", spatial_index->num_hdls, num_hdls);
-    num_hdls++;
-    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "num_hdls", &num_hdls, 0)
-        && num_hdls == spatial_index->num_hdls)
-      pass ();
-    else
-      fail ("SPATIAL_INDEX.num_hdls [BL] set+1 %u != %u", spatial_index->num_hdls, num_hdls);
-    spatial_index->num_hdls--;
-  }
-  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "parent", &parent, NULL)
         && !memcmp (&parent, &spatial_index->parent, sizeof (struct _dwg_object_object*)))
         pass ();
     else
         fail ("SPATIAL_INDEX.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_TF tree_data;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "tree_data", &tree_data, NULL)
+        && !memcmp (&tree_data, &spatial_index->tree_data, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("SPATIAL_INDEX.tree_data [TF]");
+  }
+  {
+    BITCODE_BL tree_size;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "tree_size", &tree_size, NULL)
+        && tree_size == spatial_index->tree_size)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.tree_size [BL] %u != %u", spatial_index->tree_size, tree_size);
+    tree_size++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "tree_size", &tree_size, 0)
+        && tree_size == spatial_index->tree_size)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.tree_size [BL] set+1 %u != %u", spatial_index->tree_size, tree_size);
+    spatial_index->tree_size--;
+  }
+  {
+    BITCODE_BB unknown_bb;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "unknown_bb", &unknown_bb, NULL)
+        && unknown_bb == spatial_index->unknown_bb)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.unknown_bb [BB] " FORMAT_BB " != " FORMAT_BB "", spatial_index->unknown_bb, unknown_bb);
+    unknown_bb++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "unknown_bb", &unknown_bb, 0)
+        && unknown_bb == spatial_index->unknown_bb)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.unknown_bb [BB] set+1 " FORMAT_BB " != " FORMAT_BB "", spatial_index->unknown_bb, unknown_bb);
+    spatial_index->unknown_bb--;
+  }
+  {
+    BITCODE_TF unknown_data;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "unknown_data", &unknown_data, NULL)
+        && !memcmp (&unknown_data, &spatial_index->unknown_data, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("SPATIAL_INDEX.unknown_data [TF]");
+  }
+  {
+    BITCODE_RC unknown_size;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "unknown_size", &unknown_size, NULL)
+        && unknown_size == spatial_index->unknown_size)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.unknown_size [RC] %u != %u", spatial_index->unknown_size, unknown_size);
+    unknown_size++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "unknown_size", &unknown_size, 0)
+        && unknown_size == spatial_index->unknown_size)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.unknown_size [RC] set+1 %u != %u", spatial_index->unknown_size, unknown_size);
+    spatial_index->unknown_size--;
   }
   if (failed && (is_class_unstable ("SPATIAL_INDEX") || is_class_debugging ("SPATIAL_INDEX")))
     {

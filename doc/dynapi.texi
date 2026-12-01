@@ -11798,14 +11798,16 @@ struct _dwg_object_object*
 TIMEBLL,	DXF 40
 @item num1
 BD,	DXF 40
-@item num_hdls
-BL,	DXF 90
-@item hdls
-H*,	DXF 330
-@item bindata_size
-BL,	DXF 90
-@item bindata
+@item unknown_bb
+BB
+@item tree_size
+BL
+@item tree_data
 TF,	DXF 310
+@item unknown_size
+RC
+@item unknown_data
+TF
 
 @end vtable
 @end indentedblock

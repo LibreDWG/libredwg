@@ -5494,10 +5494,11 @@ typedef struct _dwg_object_SPATIAL_INDEX
 
   BITCODE_TIMEBLL last_updated;
   BITCODE_BD num1, num2, num3, num4, num5, num6;
-  BITCODE_BL num_hdls;
-  BITCODE_H *hdls;
-  BITCODE_BL bindata_size;
-  BITCODE_TF bindata;
+  BITCODE_BB unknown_bb;
+  BITCODE_BL tree_size;
+  BITCODE_TF tree_data;
+  BITCODE_RC unknown_size;
+  BITCODE_TF unknown_data;
 } Dwg_Object_SPATIAL_INDEX;
 
 /**

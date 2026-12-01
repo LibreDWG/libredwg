@@ -213,20 +213,13 @@ DWG_OBJECT (SPATIAL_INDEX)
   FIELD_BD (num4, 40);
   FIELD_BD (num5, 40);
   FIELD_BD (num6, 40);
-  FIELD_BL (num_hdls, 90);
-  // probably in main dat, not hdl_dat
-  HANDLE_VECTOR (hdls, num_hdls, 5, 330);
-  FIELD_BL (bindata_size, 90);
-  // not understood yet: the sizes may be wrong, keep it writable
-  DECODER {
-    if ((int64_t)_obj->bindata_size * 8 > AVAIL_BITS (dat))
-      {
-        LOG_ERROR ("Invalid bindata_size " FORMAT_BL ", set to 0",
-                   _obj->bindata_size);
-        _obj->bindata_size = 0;
-      }
-  }
-  FIELD_BINARY (bindata, FIELD_VALUE (bindata_size), 310);
+  FIELD_BL (tree_size, 0);
+  // TODO Parse tree
+  FIELD_BINARY (tree_data, FIELD_VALUE (tree_size), 310);
+  FIELD_BB (unknown_bb, 0);
+  FIELD_RC (unknown_size, 0);
+  FIELD_BINARY (unknown_data, FIELD_VALUE (unknown_size), 0);
+
   DXF { VALUE_TFF ("END ACDBSPATIALINDEX BINARY DATA", 1); }
 
   START_OBJECT_HANDLE_STREAM;
