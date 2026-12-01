@@ -527,10 +527,19 @@
     {
 #ifndef DEBUG_CLASSES
 #ifdef IS_ENCODER
+      // Keep a material that is written (as LAYER): the material of every
+      // entity of a DWG was lost (R2018 to R2018). Only disable a reference
+      // that does not resolve to a MATERIAL.
       if (FIELD_VALUE (material_flags) == 3)
         {
-          LOG_WARN ("Disabling MATERIAL handle\n");
-            FIELD_VALUE (material_flags) = 0;
+          Dwg_Object *_mat = _ent->material
+                                 ? dwg_ref_object (dwg, _ent->material)
+                                 : NULL;
+          if (!_mat || _mat->fixedtype != DWG_TYPE_MATERIAL)
+            {
+              LOG_WARN ("Disabling MATERIAL handle\n");
+              FIELD_VALUE (material_flags) = 0;
+            }
         }
 #endif
 #endif
