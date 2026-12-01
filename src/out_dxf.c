@@ -484,7 +484,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
     if (o && o->dxfname && strEQc (o->dxfname, #table))                           \
       {                                                                       \
         char *_name = o->tio.object->tio.table->name;                         \
-        if (!_name || !*_name)                                                \
+        if (bit_empty_T (dat, _name))                                         \
           fprintf (dat->fh, "%3i\r\n%s\r\n", dxf, dxf == 8 ? "0" : "");       \
         else                                                                  \
           {                                                                   \
@@ -554,7 +554,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
     if (_o0 && strEQc (_o0->dxfname, #table))                                 \
       {                                                                       \
         char *_n0 = _o0->tio.object->tio.table->name;                         \
-        if (_n0 && *_n0)                                                      \
+        if (!bit_empty_T (dat, _n0))                                          \
           {                                                                   \
             HEADER_9 (nam);                                                   \
             dxf_cvt_tablerecord (dat, _o0, _n0, dxf);                         \

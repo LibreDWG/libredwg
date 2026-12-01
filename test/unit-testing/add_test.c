@@ -1606,6 +1606,84 @@ test_json_write_file (void)
 #  endif
 
 static int
+test_dxf_unicode_layer_name (void)
+{
+  const char *name = "\xc4\x80" "Layer"; /* U+0100 */
+  const dwg_point_3d a = { 0, 0, 0 }, b = { 1, 0, 0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, 0);
+  Dwg_Object *layer, *mspace;
+  Bit_Chain dat = { 0 };
+  char code[64], value[256];
+  int error = 0, in_line = 0, clayer = 0, found_line = 0, found_header = 0;
+  Dwg_Data native = { 0 };
+  const char *file = "unicode-layer.dwg";
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  if (!dwg || !fh)
+    {
+      fail ("unicode_layer: cannot create drawing or file");
+      goto done;
+    }
+  layer = dwg_obj_generic_to_object (dwg_add_LAYER (dwg, name), &error);
+  if (!layer || error)
+    {
+      fail ("unicode_layer: cannot create layer");
+      goto done;
+    }
+  dwg->header_vars.CLAYER = dwg_add_handleref (dwg, 5, layer->handle.value,
+                                               NULL);
+  mspace = dwg_model_space_object (dwg);
+  dwg_add_LINE (mspace->tio.object->tio.BLOCK_HEADER, &a, &b);
+  /* Read the drawing back: the add API initially stores narrow strings. */
+  unlink (file);
+  error = dwg_write_file (file, dwg);
+  if (error < DWG_ERR_CRITICAL)
+    error = dwg_read_file (file, &native);
+  unlink (file);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("unicode_layer: DWG roundtrip failed: 0x%x", error);
+      goto done;
+    }
+  dat.fh = fh;
+  dat.version = dat.from_version = R_2018;
+  if (dwg_write_dxf (&dat, &native) >= DWG_ERR_CRITICAL)
+    {
+      fail ("unicode_layer: cannot write DXF");
+      goto done;
+    }
+  rewind (fh);
+  while (fgets (code, sizeof code, fh) && fgets (value, sizeof value, fh))
+    {
+      int group = atoi (code);
+      value[strcspn (value, "\r\n")] = '\0';
+      if (group == 0)
+        in_line = !strcmp (value, "LINE");
+      if (group == 8 && !strcmp (value, name))
+        {
+          found_line |= in_line;
+          found_header |= clayer;
+        }
+      clayer = group == 9 && !strcmp (value, "$CLAYER");
+    }
+  if (!found_line || !found_header)
+    fail ("unicode_layer: lost the layer of LINE or $CLAYER");
+  else
+    ok ("unicode_layer: LINE and $CLAYER retain U+0100");
+done:
+  dwg_free (&native);
+  if (fh)
+    fclose (fh);
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  return numfailed ();
+}
+
+static int
 test_lwpolyline_to_preR13_dxf (void)
 {
   const dwg_point_2d pts[] = { { 0.0, 0.0 }, { 1.0, 2.0 }, { 3.0, 1.0 } };
@@ -4284,6 +4362,7 @@ main (int argc, char *argv[])
   error += test_dxf_solid_elevation ();
   error += test_preR13_dxf_blocks_to_r2000 ();
   error += test_lwpolyline_to_preR13 ();
+  error += test_dxf_unicode_layer_name ();
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();
