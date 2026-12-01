@@ -413,8 +413,7 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
 /* Early surfaces can have a second SAB after the wireframe. Keep the
    primary modeler data and consume the optional trailing data. */
 ACSH_ACIS_STATIC int
-decode_surface_extra_acis (Bit_Chain *dat, Bit_Chain *hdl_dat,
-                           Dwg_Object *obj)
+decode_surface_extra_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *obj)
 {
   Dwg_Entity_3DSOLID extra = { 0 };
   BITCODE_BL i;
@@ -925,7 +924,8 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   } else if (!SOLID_SURFACE                                             \
              && ((IF_IS_ENCODER ? dat->version >= R_2007a : SOLID_VERSION2)  \
                  || SOLID_SAT1_R2007)                                         \
-             && (!IF_IS_DECODER || AVAIL_BITS (hdl_dat) >= 8)) {              \
+             && (!IF_IS_DECODER || AVAIL_BITS (hdl_dat) >= 8)                 \
+             && (!IF_IS_ENCODER || FIELD_VALUE (history_id))) {               \
       FIELD_HANDLE (history_id, 3, 350);                                      \
   }                                                                           \
   FREE { FIELD_HANDLE (history_id, 3, 350); }

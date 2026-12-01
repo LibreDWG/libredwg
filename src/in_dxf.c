@@ -1933,6 +1933,11 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     _obj->DIMTFAC = 1.0;
   if (_obj->DIMALTF == 0.0)
     _obj->DIMALTF = 25.4;
+  // not in the DXF. AutoCAD writes 100 in every r2010+ DWG
+  if (_obj->DIMMZF == 0.0)
+    _obj->DIMMZF = 100.0;
+  if (_obj->DIMALTMZF == 0.0)
+    _obj->DIMALTMZF = 100.0;
 
   VERSIONS (R_13, R_14)
   {
@@ -8727,7 +8732,7 @@ add_POINTCLOUD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   Dxf_Pair *pair = NULL;
   BITCODE_BL i;
 
-#define NEXT_BD(field, dxf)                                                   \
+#  define NEXT_BD(field, dxf)                                                   \
   if (!dxf_next (&pair, dat, dxf, obj->name, #field))                         \
     return pair;                                                              \
   o->intensity_style.field = pair->value.d;                                   \
@@ -8759,7 +8764,7 @@ add_POINTCLOUD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       NEXT_BD (intensity_low_treshold, 42);
       NEXT_BD (intensity_high_treshold, 43);
     }
-#undef NEXT_BD
+#  undef NEXT_BD
   if (o->num_source_files)
     {
       if (o->num_source_files > 100000)
@@ -8947,8 +8952,8 @@ add_POINTCLOUDDEFEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
 /* The ramps of the POINTCLOUDCOLORMAP, num is already read. NULL for
    success. */
 static Dxf_Pair *
-add_POINTCLOUDCOLORMAP_ramps (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
-                              BITCODE_BL num,
+add_POINTCLOUDCOLORMAP_ramps (Dwg_Object *restrict obj,
+                              Bit_Chain *restrict dat, BITCODE_BL num,
                               Dwg_POINTCLOUDCOLORMAP_Ramp **restrict ramps)
 {
   Dwg_Object_POINTCLOUDCOLORMAP *o = obj->tio.object->tio.POINTCLOUDCOLORMAP;
@@ -9103,8 +9108,7 @@ add_DATALINK (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_BL (num_customdata, 90);
   if (o->num_customdata > 100000)
     {
-      LOG_ERROR ("Invalid %s.num_customdata %u", obj->name,
-                 o->num_customdata);
+      LOG_ERROR ("Invalid %s.num_customdata %u", obj->name, o->num_customdata);
       o->num_customdata = 0;
     }
   if (o->num_customdata)
@@ -9120,8 +9124,8 @@ add_DATALINK (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       c->parent = o;
       if (!dxf_next (&pair, dat, 300, obj->name, "customdata.key"))
         return pair;
-      c->key = dxf_pair_string (dwg, pair->value.s.ptr ? pair->value.s.ptr
-                                                       : "");
+      c->key
+          = dxf_pair_string (dwg, pair->value.s.ptr ? pair->value.s.ptr : "");
       LOG_TRACE ("%s.customdata[%u].key = \"%s\" [T 300]\n", obj->name, i,
                  pair->value.s.ptr ? pair->value.s.ptr : "");
       dxf_free_pair (pair);
@@ -9140,8 +9144,8 @@ add_DATALINK (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
           if (!dxf_next (&pair, dat, 91, obj->name, "customdata.value_bl"))
             return pair;
           c->value_bl = pair->value.u;
-          LOG_TRACE ("%s.customdata[%u].value_bl = %u [BL 91]\n", obj->name,
-                     i, c->value_bl);
+          LOG_TRACE ("%s.customdata[%u].value_bl = %u [BL 91]\n", obj->name, i,
+                     c->value_bl);
           dxf_free_pair (pair);
           break;
         case 4:
@@ -9247,8 +9251,8 @@ add_LIGHTLIST (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
     }
   if (o->num_lights)
     {
-      o->lights = (Dwg_LIGHTLIST_light *)xcalloc (o->num_lights,
-                                                  sizeof (Dwg_LIGHTLIST_light));
+      o->lights = (Dwg_LIGHTLIST_light *)xcalloc (
+          o->num_lights, sizeof (Dwg_LIGHTLIST_light));
       if (!o->lights)
         {
           o->num_lights = 0;
@@ -9268,8 +9272,8 @@ add_LIGHTLIST (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         }
       hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
       o->lights[i].handle = hdl;
-      LOG_TRACE ("%s.lights[%u].handle = " FORMAT_REF " [H 5]\n", obj->name,
-                 i, ARGS_REF (hdl));
+      LOG_TRACE ("%s.lights[%u].handle = " FORMAT_REF " [H 5]\n", obj->name, i,
+                 ARGS_REF (hdl));
       dxf_free_pair (pair);
       pair = dxf_read_pair (dat);
       if (!pair || pair->code != 1)
@@ -9398,8 +9402,7 @@ add_ASSOCARRAYPARAMETERS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       // the transmatrix, and the rel_transform with flags & 2
       for (pass = 0; pass < 2; pass++)
         {
-          BITCODE_BD **vec
-              = pass ? &it->rel_transform : &it->transmatrix;
+          BITCODE_BD **vec = pass ? &it->rel_transform : &it->transmatrix;
           if (pass && !(it->flags & 2))
             break;
           if (!pair || pair->code != 40 || *vec)
@@ -10383,8 +10386,8 @@ do_return:
       Dwg_Object_DIMSTYLE_CONTROL *o = (Dwg_Object_DIMSTYLE_CONTROL *)_obj;
       if (o->num_morehandles > j)
         {
-          LOG_TRACE ("%s.num_morehandles = %d [BL 71] (was %u)\n", ctrlname,
-                     j, o->num_morehandles);
+          LOG_TRACE ("%s.num_morehandles = %d [BL 71] (was %u)\n", ctrlname, j,
+                     o->num_morehandles);
           o->num_morehandles = j;
           if (!j)
             {
@@ -13473,7 +13476,7 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   size_t pos = 0;
   BITCODE_BL i, j;
 
-#define SECTION_NEXT()                                                       \
+#  define SECTION_NEXT()                                                       \
   do                                                                         \
     {                                                                        \
       dxf_free_pair (pair);                                                   \
@@ -13483,13 +13486,13 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         goto invalid;                                                        \
     }                                                                        \
   while (0)
-#define SECTION_EXPECT(code_)                                                \
+#  define SECTION_EXPECT(code_)                                                \
   if (pair->code != (code_))                                                  \
     goto invalid
-#define SECTION_MARKER(code_, text)                                          \
+#  define SECTION_MARKER(code_, text)                                          \
   (pair->code == (code_) && pair->value.s.ptr                                 \
    && strEQc (pair->value.s.ptr, text))
-#define SECTION_TEXT(field)                                                  \
+#  define SECTION_TEXT(field)                                                  \
   do                                                                         \
     {                                                                        \
       free (field);                                                          \
@@ -13535,8 +13538,8 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         {
           SECTION_NEXT ();
           SECTION_EXPECT (330);
-          t->sources[j] = dwg_add_handleref (obj->parent, 5, pair->value.u,
-                                              obj);
+          t->sources[j]
+              = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
         }
       SECTION_NEXT ();
       SECTION_EXPECT (331);
@@ -13569,9 +13572,15 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                 break;
               switch (pair->code)
                 {
-                case 90: g->num_geoms = (BITCODE_BL)pair->value.l; break;
-                case 91: g->hexindex = (BITCODE_BL)pair->value.l; break;
-                case 92: g->flags = (BITCODE_BL)pair->value.l; break;
+                case 90:
+                  g->num_geoms = (BITCODE_BL)pair->value.l;
+                  break;
+                case 91:
+                  g->hexindex = (BITCODE_BL)pair->value.l;
+                  break;
+                case 92:
+                  g->flags = (BITCODE_BL)pair->value.l;
+                  break;
                 case 62:
                   dxf_set_CMC_index (&g->color, pair->value.i);
                   if (pair->value.i == 256)
@@ -13604,19 +13613,44 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                     g->color.flag = g->color.book_name ? 3 : 1;
                     break;
                   }
-                case 8: SECTION_TEXT (g->layer); break;
-                case 6: SECTION_TEXT (g->ltype); break;
-                case 40: g->ltype_scale = pair->value.d; break;
-                case 1: SECTION_TEXT (g->plotstyle); break;
-                case 370: g->linewt = (BITCODE_BSd)pair->value.i; break;
-                case 70: g->face_transparency = pair->value.i; break;
-                case 71: g->edge_transparency = pair->value.i; break;
-                case 72: g->hatch_type = pair->value.i; break;
-                case 2: SECTION_TEXT (g->hatch_pattern); break;
-                case 41: g->hatch_angle = pair->value.d; break;
-                case 42: g->hatch_spacing = pair->value.d; break;
-                case 43: g->hatch_scale = pair->value.d; break;
-                default: goto invalid;
+                case 8:
+                  SECTION_TEXT (g->layer);
+                  break;
+                case 6:
+                  SECTION_TEXT (g->ltype);
+                  break;
+                case 40:
+                  g->ltype_scale = pair->value.d;
+                  break;
+                case 1:
+                  SECTION_TEXT (g->plotstyle);
+                  break;
+                case 370:
+                  g->linewt = (BITCODE_BSd)pair->value.i;
+                  break;
+                case 70:
+                  g->face_transparency = pair->value.i;
+                  break;
+                case 71:
+                  g->edge_transparency = pair->value.i;
+                  break;
+                case 72:
+                  g->hatch_type = pair->value.i;
+                  break;
+                case 2:
+                  SECTION_TEXT (g->hatch_pattern);
+                  break;
+                case 41:
+                  g->hatch_angle = pair->value.d;
+                  break;
+                case 42:
+                  g->hatch_spacing = pair->value.d;
+                  break;
+                case 43:
+                  g->hatch_scale = pair->value.d;
+                  break;
+                default:
+                  goto invalid;
                 }
             }
         }
@@ -13636,10 +13670,10 @@ invalid:
   LOG_ERROR ("Invalid SECTION_SETTINGS type or geometry data");
   return false;
 
-#undef SECTION_TEXT
-#undef SECTION_MARKER
-#undef SECTION_EXPECT
-#undef SECTION_NEXT
+#  undef SECTION_TEXT
+#  undef SECTION_MARKER
+#  undef SECTION_EXPECT
+#  undef SECTION_NEXT
 }
 
 /* The common AcDbDimensionObjectContextData body of the
@@ -14540,6 +14574,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       o->DIMALTU = o->DIMLUNIT = 2;                // default
       o->DIMFIT = 3;
       o->DIMLWD = o->DIMLWE = -2;
+      o->DIMMZF = o->DIMALTMZF = 100.0; // not in the DXF, as AutoCAD
     }
   else if (obj->fixedtype == DWG_TYPE_TABLESTYLE)
     {
@@ -14643,18 +14678,17 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           add_embedded_MTEXT (obj, pair, &emb_phase);
           goto next_pair;
         }
-      // The AcDbProxyObject subclass of a PROXY_OBJECT: 90 the proxy_id, 91 the
-      // class_id, 95 the version, 70 from_dxf, the size of the data in bits
-      // 93 (or 161 since r2010, and a 162), and its 310 data. The object ids
-      // 330, 340, 350 and 360 are all objids, also repeated or null, not the
-      // owner or the xdic handle.
+      // The AcDbProxyObject subclass of a PROXY_OBJECT: 90 the proxy_id, 91
+      // the class_id, 95 the version, 70 from_dxf, the size of the data in
+      // bits 93 (or 161 since r2010, and a 162), and its 310 data. The object
+      // ids 330, 340, 350 and 360 are all objids, also repeated or null, not
+      // the owner or the xdic handle.
       if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT
           && strEQc (subclass, "AcDbProxyObject")
           && (pair->code == 90 || pair->code == 91 || pair->code == 95
               || pair->code == 70 || pair->code == 93 || pair->code == 94
-              || pair->code == 161 || pair->code == 162
-              || pair->code == 330 || pair->code == 340 || pair->code == 350
-              || pair->code == 360))
+              || pair->code == 161 || pair->code == 162 || pair->code == 330
+              || pair->code == 340 || pair->code == 350 || pair->code == 360))
         {
           Dwg_Object_PROXY_OBJECT *o = obj->tio.object->tio.PROXY_OBJECT;
           switch (pair->code)
@@ -14675,8 +14709,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               break;
             case 70:
               o->from_dxf = pair->value.i;
-              LOG_TRACE ("PROXY_OBJECT.from_dxf = %d [B 70]\n",
-                         pair->value.i);
+              LOG_TRACE ("PROXY_OBJECT.from_dxf = %d [B 70]\n", pair->value.i);
               break;
             case 93:
             case 161:
@@ -14690,7 +14723,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   break;
                 }
               o->data_numbits = pair->value.u;
-              o->raw_data = pair->code == 93 && dwg->header.from_version >= R_2007;
+              o->raw_data
+                  = pair->code == 93 && dwg->header.from_version >= R_2007;
               LOG_TRACE ("PROXY_OBJECT.data_numbits = %u [BL %d]\n",
                          o->data_numbits, pair->code);
               break;
@@ -15692,12 +15726,15 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               LOG_TRACE ("DIMASSOC.dimensionobj = " FORMAT_REF " [H 330]\n",
                          ARGS_REF (o->dimensionobj));
             }
-          else if (pair->code == 330 && obj->fixedtype == DWG_TYPE_ARCALIGNEDTEXT
+          else if (pair->code == 330
+                   && obj->fixedtype == DWG_TYPE_ARCALIGNEDTEXT
                    && strEQc (subclass, "AcDbArcAlignedText"))
             {
-              Dwg_Entity_ARCALIGNEDTEXT *o = obj->tio.entity->tio.ARCALIGNEDTEXT;
+              Dwg_Entity_ARCALIGNEDTEXT *o
+                  = obj->tio.entity->tio.ARCALIGNEDTEXT;
               o->arc_handle = dwg_add_handleref (dwg, 5, pair->value.u, obj);
-              LOG_TRACE ("ARCALIGNEDTEXT.arc_handle = " FORMAT_REF " [H 330]\n",
+              LOG_TRACE ("ARCALIGNEDTEXT.arc_handle = " FORMAT_REF
+                         " [H 330]\n",
                          ARGS_REF (o->arc_handle));
             }
           else if (pair->code == 330 && obj->fixedtype == DWG_TYPE_FIELDLIST
@@ -16305,7 +16342,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             pair = add_xdata (dat, obj, pair);
           else if (pair->code >= 1000 && pair->code < 1999)
             add_eed (obj, obj->name, pair);
-          else if (pair->code == 91 && obj->fixedtype == DWG_TYPE_SECTION_SETTINGS
+          else if (pair->code == 91
+                   && obj->fixedtype == DWG_TYPE_SECTION_SETTINGS
                    && strEQc (subclass, "AcDbSectionSettings"))
             {
               if (!add_SECTION_SETTINGS (obj, dat, &pair))
@@ -17263,8 +17301,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else if (pair->code == 310 && !o->acis_data)
                 {
                   size_t len = 0;
-                  o->acis_data = dxf_read_binary_chunks (dat, &pair, 310,
-                                                         &len);
+                  o->acis_data
+                      = dxf_read_binary_chunks (dat, &pair, 310, &len);
                   if (!o->acis_data || len > UINT32_MAX)
                     {
                       dxf_free_pair (pair);
@@ -17302,7 +17340,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   size_t len = 0;
                   free (o->acis_data);
-                  o->acis_data = dxf_read_binary_chunks (dat, &pair, 310, &len);
+                  o->acis_data
+                      = dxf_read_binary_chunks (dat, &pair, 310, &len);
                   if (!o->acis_data || len > UINT32_MAX)
                     {
                       dxf_free_pair (pair);

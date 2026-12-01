@@ -123,8 +123,20 @@ DWG_ENTITY (TEXT)
         FIELD_RD (height, 40);
         FIELD_T (text_value, 1);
       } else {
-        if (!(dataflags & 0x02))
+#ifdef IS_JSON
+        FIELD_2DD (alignment_pt, ins_pt, 0);
+#else
+        if (!(dataflags & 0x02)) {
           FIELD_2DD (alignment_pt, ins_pt, 0);
+        }
+#  ifdef IS_DECODER
+        else
+          {
+            FIELD_VALUE (alignment_pt.x) = FIELD_VALUE (ins_pt.x);
+            FIELD_VALUE (alignment_pt.y) = FIELD_VALUE (ins_pt.y);
+          }
+#  endif
+#endif
         FIELD_BE (extrusion, 0);
         FIELD_BT (thickness, 0);
       }
@@ -314,8 +326,20 @@ DWG_ENTITY (ATTRIB)
         FIELD_RD (height, 40);
         FIELD_T (text_value, 1);
       } else {
-        if (!(dataflags & 0x02))
+#ifdef IS_JSON
+        FIELD_2DD (alignment_pt, ins_pt, 0);
+#else
+        if (!(dataflags & 0x02)) {
           FIELD_2DD (alignment_pt, ins_pt, 0);
+        }
+#  ifdef IS_DECODER
+        else
+          {
+            FIELD_VALUE (alignment_pt.x) = FIELD_VALUE (ins_pt.x);
+            FIELD_VALUE (alignment_pt.y) = FIELD_VALUE (ins_pt.y);
+          }
+#  endif
+#endif
         FIELD_BE (extrusion, 0);
         FIELD_BT (thickness, 0);
       }
@@ -544,8 +568,20 @@ DWG_ENTITY (ATTDEF)
         FIELD_RD (height, 40);
         FIELD_T (default_value, 1);
       } else {
-        if (!(dataflags & 0x02))
+#ifdef IS_JSON
+        FIELD_2DD (alignment_pt, ins_pt, 11);
+#else
+        if (!(dataflags & 0x02)) {
           FIELD_2DD (alignment_pt, ins_pt, 11);
+        }
+#  ifdef IS_DECODER
+        else
+          {
+            FIELD_VALUE (alignment_pt.x) = FIELD_VALUE (ins_pt.x);
+            FIELD_VALUE (alignment_pt.y) = FIELD_VALUE (ins_pt.y);
+          }
+#  endif
+#endif
         FIELD_BE (extrusion, 210);
         FIELD_BT (thickness, 39);
       }

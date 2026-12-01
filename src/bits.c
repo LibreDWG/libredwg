@@ -1248,7 +1248,7 @@ bit_write_DD (Bit_Chain *dat, double value, double default_value)
 {
   BITCODE_BB bits = 0;
 
-  if (fabs (value - default_value) < 1e-12)
+  if (value == default_value)
     bit_write_BB (dat, 0);
   else
     {
@@ -2127,7 +2127,6 @@ bit_write_TV (Bit_Chain *restrict dat, BITCODE_TV restrict chain)
 {
   size_t i;
   size_t length = (chain && *chain) ? strlen ((const char *)chain) : 0;
-  bool need_free = false;
   if (length > UINT16_MAX)
     {
       // silently truncate overlong strings for now
@@ -2135,44 +2134,6 @@ bit_write_TV (Bit_Chain *restrict dat, BITCODE_TV restrict chain)
       LOG_WARN ("Overlong string truncated (len=%" PRIuSIZE ")", length);
       length = UINT16_MAX;
       chain[UINT16_MAX - 1] = '\0';
-    }
-  // on utf-8 convert back to codepage
-  if (length && dat->opts & DWG_OPTS_INJSON)
-    {
-      size_t destlen = length * 2;
-      char *dest = (char *)malloc (destlen);
-      if (!dest)
-        {
-          loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
-          LOG_ERROR ("Out of memory");
-          length = 0;
-        }
-      else
-        {
-          while (!bit_utf8_to_TV (dest, (unsigned char *)chain, destlen,
-                                  length, 0, dat->codepage))
-            {
-              char *tmp;
-              destlen *= 2;
-              tmp = (char *)realloc (dest, destlen);
-              if (!tmp)
-                {
-                  loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
-                  LOG_ERROR ("Out of memory");
-                  free (dest);
-                  dest = NULL;
-                  length = 0;
-                  break;
-                }
-              dest = tmp;
-            }
-          if (dest)
-            {
-              need_free = true;
-              chain = dest;
-              length = strlen (dest);
-            }
-        }
     }
   // the length format follows the target version, not the source
   if (dat->version < R_13b1)
@@ -2187,8 +2148,7 @@ bit_write_TV (Bit_Chain *restrict dat, BITCODE_TV restrict chain)
     }
   for (i = 0; i < length; i++)
     bit_write_RC (dat, (unsigned char)chain[i]);
-  if (need_free)
-    free (chain);
+  /* chain is the codepage string, in_json converts UTF-8 on import. */
 }
 
 static int
@@ -3295,6 +3255,8 @@ bit_utf8_to_TV (char *restrict dest, const unsigned char *restrict src,
               *dest++ = '\n';
               s++;
             }
+          else // an escaped quote or backslash
+            *dest++ = *s++;
         }
       // 0 bytes
       else if (c == '\\' && dest + 7 < endp && *s == 'u' && s + 5 <= ends
