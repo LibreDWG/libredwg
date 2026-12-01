@@ -1909,6 +1909,49 @@ dxf_has_STYLE_eed (Bit_Chain *restrict dat,
   return result;
 }
 
+/* The color of an entity which is a color book entry: its handle refers to a
+   DBCOLOR object. AutoCAD writes the 24bit RGB as 420 and "BOOK$NAME" as 430
+   instead of the handle. Sets rgb and the name, which is empty without a
+   name, and returns true for a DBCOLOR with an RGB color. */
+bool
+dxf_book_color (Bit_Chain *restrict dat, const Dwg_Data *restrict dwg,
+                const BITCODE_H ref, BITCODE_BL *restrict rgb,
+                char *restrict name, const size_t size)
+{
+  const Dwg_Object *obj = ref ? dwg_ref_object ((Dwg_Data *)dwg, ref) : NULL;
+  const Dwg_Color *color;
+  BITCODE_T parts[2];
+  int i;
+
+  *name = '\0';
+  if (!obj || obj->fixedtype != DWG_TYPE_DBCOLOR || !obj->tio.object
+      || !obj->tio.object->tio.DBCOLOR)
+    return false;
+  color = &obj->tio.object->tio.DBCOLOR->color;
+  if (color->method != 0xc2)
+    return false;
+  *rgb = color->rgb & 0x00ffffff;
+  parts[0] = (color->flag & 2) ? color->book_name : NULL;
+  parts[1] = (color->flag & 3) ? color->name : NULL;
+  for (i = 0; i < 2; i++)
+    {
+      char *u8;
+      if (!parts[i])
+        continue;
+      u8 = IS_FROM_TU (dat) ? bit_convert_TU ((BITCODE_TU)parts[i])
+                            : (char *)parts[i];
+      if (u8 && *u8)
+        {
+          if (*name)
+            strncat (name, "$", size - strlen (name) - 1);
+          strncat (name, u8, size - strlen (name) - 1);
+        }
+      if (u8 != (char *)parts[i])
+        free (u8);
+    }
+  return true;
+}
+
 GCC30_DIAG_IGNORE (-Wformat-nonliteral)
 static int
 dxf_write_xdata (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
