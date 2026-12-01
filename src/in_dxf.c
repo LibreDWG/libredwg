@@ -7620,6 +7620,82 @@ add_RENDERENTRY (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   return NULL;
 }
 
+/* The AcDbMentalRayRenderSettings subclass: its 90, 70, 40 and 290 codes
+   are not unique, so by the order. */
+static Dxf_Pair *
+add_MENTALRAYRENDERSETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_RENDERSETTINGS *o = obj->tio.object->tio.RENDERSETTINGS;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+
+  FIELD_BL (mr_version, 90);
+  FIELD_BL (sampling_min, 90);
+  FIELD_BL (sampling_max, 90);
+  FIELD_BS (sampling_mr_filter, 70);
+  FIELD_BD (sampling_filter1, 40);
+  FIELD_BD (sampling_filter2, 40);
+  FIELD_BD (sampling_contrast_color1, 40);
+  FIELD_BD (sampling_contrast_color2, 40);
+  FIELD_BD (sampling_contrast_color3, 40);
+  FIELD_BD (sampling_contrast_color4, 40);
+  FIELD_BS (shadow_mode, 70);
+  FIELD_B (shadow_maps_enabled, 290);
+  FIELD_B (ray_tracing_enabled, 290);
+  FIELD_BL (ray_trace_depth1, 90);
+  FIELD_BL (ray_trace_depth2, 90);
+  FIELD_BL (ray_trace_depth3, 90);
+  FIELD_B (global_illumination_enabled, 290);
+  FIELD_BL (gi_sample_count, 90);
+  FIELD_B (gi_sample_radius_enabled, 290);
+  FIELD_BD (gi_sample_radius, 40);
+  FIELD_BL (gi_photons_per_light, 90);
+  FIELD_BL (photon_trace_depth1, 90);
+  FIELD_BL (photon_trace_depth2, 90);
+  FIELD_BL (photon_trace_depth3, 90);
+  FIELD_B (final_gathering_enabled, 290);
+  FIELD_BL (fg_ray_count, 90);
+  FIELD_B (fg_sample_radius_state1, 290);
+  FIELD_B (fg_sample_radius_state2, 290);
+  FIELD_B (fg_sample_radius_state3, 290);
+  FIELD_BD (fg_sample_radius1, 40);
+  FIELD_BD (fg_sample_radius2, 40);
+  FIELD_BD (light_luminance_scale, 40);
+  FIELD_BS (diagnostics_mode, 70);
+  FIELD_BS (diagnostics_grid_mode, 70);
+  FIELD_BD (diagnostics_grid_float, 40);
+  FIELD_BS (diagnostics_photon_mode, 70);
+  FIELD_BS (diagnostics_bsp_mode, 70);
+  FIELD_B (export_mi_enabled, 290);
+  FIELD_T (mr_description, 1);
+  FIELD_BL (tile_size, 90);
+  FIELD_BS (tile_order, 70);
+  FIELD_BL (memory_limit, 90);
+  FIELD_B (diagnostics_samples_mode, 290);
+  FIELD_BD (energy_multiplier, 40);
+  return NULL;
+}
+
+/* The AcDbRapidRTRenderSettings subclass, by the order. */
+static Dxf_Pair *
+add_RAPIDRTRENDERSETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_RENDERSETTINGS *o = obj->tio.object->tio.RENDERSETTINGS;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair;
+
+  FIELD_BL (rapidrt_version, 90);
+  FIELD_BL (render_target, 70);
+  FIELD_BL (render_level, 90);
+  FIELD_BL (render_time, 90);
+  FIELD_BL (lighting_model, 70);
+  FIELD_BL (filter_type, 70);
+  FIELD_BD (filter_width, 40);
+  FIELD_BD (filter_height, 40);
+  FIELD_B (has_predefined, 290);
+  return NULL;
+}
+
 #  define FIELD_VALUE(n) o->n
 
 // more Dynblocks:
@@ -15290,6 +15366,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else CHK_SUBCLASS (AcDbRenderGlobal, RENDERGLOBAL)
               else CHK_SUBCLASS (AcDbRenderEntry, RENDERENTRY)
               else CHK_SUBCLASS (AcDbRenderSettings, RENDERSETTINGS)
+              else CHK_SUBCLASS (AcDbMentalRayRenderSettings, MENTALRAYRENDERSETTINGS)
+              else CHK_SUBCLASS (AcDbRapidRTRenderSettings, RAPIDRTRENDERSETTINGS)
               // clang-format on
 
               // more DYNBLOCKs
