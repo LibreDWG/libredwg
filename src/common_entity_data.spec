@@ -329,8 +329,11 @@
             FIELD_BLL (preview_size, 160);
           }
 #endif
-        if ((int64_t)_ent->preview_size >= 0 &&
-            _ent->preview_size < (obj->size ? obj->size : dat->size))
+        if ((int64_t)_ent->preview_size >= 0
+#ifdef IS_DECODER // the objects in memory have no size yet
+            && _ent->preview_size < (obj->size ? obj->size : dat->size)
+#endif
+            )
           {
             FIELD_BINARY (preview, _ent->preview_size, 310);
           }

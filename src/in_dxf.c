@@ -16736,6 +16736,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else
                 goto search_field;
             }
+          else if (obj->fixedtype == DWG_TYPE_LAYOUTPRINTCONFIG
+                   && pair->code == 93)
+            {
+              // the DXF has no class_version, AutoCAD writes 2
+              Dwg_Entity_LAYOUTPRINTCONFIG *o
+                  = obj->tio.entity->tio.LAYOUTPRINTCONFIG;
+              o->class_version = 2;
+              LOG_TRACE ("LAYOUTPRINTCONFIG.class_version = 2 [BS 0]\n");
+              goto search_field;
+            }
           else if (obj->fixedtype == DWG_TYPE_MLEADERSTYLE)
             {
               Dwg_Object_MLEADERSTYLE *o = obj->tio.object->tio.MLEADERSTYLE;
@@ -20354,7 +20364,9 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           strncpy (name, pair->value.s.ptr, 79);
           name[79] = '\0';
           object_alias (name);
-          if (is_dwg_object (name))
+          // LAYOUTPRINTCONFIG is an entity class, but its object is in the
+          // OBJECTS section
+          if (is_dwg_object (name) || strEQc (name, "LAYOUTPRINTCONFIG"))
             {
               char *dxfname = strdup (pair->value.s.ptr);
               // LOG_HANDLE ("dxfname = strdup (%s)\n", dxfname);
