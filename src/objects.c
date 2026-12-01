@@ -957,7 +957,7 @@ in_word_set (const char *str, size_t len)
 #line 50 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str141,                    "3DFACE",                     DWG_TYPE__3DFACE,	1,	STABLE},
 #line 210 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str142,           "ACDBASSOCPERSSUBENTMANAGER",        DWG_TYPE_ASSOCPERSSUBENTMANAGER,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str142,           "ACDBASSOCPERSSUBENTMANAGER",        DWG_TYPE_ASSOCPERSSUBENTMANAGER,	0,	UNSTABLE},
 #line 359 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str143,                              "UCS",                               DWG_TYPE_UCS,	0,	STABLE},
       {-1},

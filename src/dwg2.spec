@@ -4914,6 +4914,8 @@ DWG_ENTITY_END
 
 DWG_ENT_SUBCLASS (GEOPOSITIONMARKER, AcDbMTextObjectEmbedded)
 
+#endif /* DEBUG_CLASSES || IS_FREE */
+
 // See AcDbAssocPersSubentIdPE.h
 // The dynamic variant
 DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
@@ -4924,8 +4926,8 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
   FIELD_BL (unknown_0, 90); //0
   FIELD_BL (unknown_2, 90); //2
 
-  FIELD_BL (unknown_bl1, 90);
-  FIELD_BL (unknown_bl2, 90);
+  FIELD_BL (unknown_bl1, 90); // numassocsteps?
+  FIELD_BL (unknown_bl2, 90); // numassocsubents?
   FIELD_BL (num_steps, 90);
   FIELD_VECTOR (steps, BL, num_steps, 90);
   FIELD_BL (num_subents, 90);
@@ -4938,6 +4940,7 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 #define AcDbShSubentMaterial_fields                                           \
     SUBCLASS (AcDbShSubentMaterial)                                           \
     FIELD_BL (material.major, 90);                                            \
