@@ -1853,8 +1853,18 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
     {
       // upconvert to 512
       BITCODE_TF old = _obj->strings_area;
-      if (!old)
+      bool has_text = false;
+      // R2007+ has the area only when a dash has a text (shape_flag 2),
+      // and AutoCAD reads it only then: written for every line type that
+      // had the 256 bytes of R13-R2004, the object was 512 bytes too long
+      // and AutoCAD refused the drawing (accoreconsole, ErrorStatus 53)
+      for (BITCODE_BS i = 0; _obj->dashes && i < _obj->numdashes; i++)
+        if (_obj->dashes[i].shape_flag & 2)
+          has_text = true;
+      if (!old || !has_text)
         {
+          free (old);
+          _obj->strings_area = NULL;
           _obj->has_strings_area = 0;
           return;
         }
