@@ -3998,6 +3998,8 @@ typedef struct _dwg_object_PROXY_OBJECT
   BITCODE_BL dwg_version;   /*!< DXF loword of 95 */
   BITCODE_B from_dxf;       /*!< DXF 70 */
   BITCODE_BL data_numbits;
+  BITCODE_B raw_data;       /*!< r2007+ data with the string stream and footer,
+                                 as from our DXF 93, not the 161 of AutoCAD */
   BITCODE_BL data_size;     /*!< DXF 93 object data bytes */
   BITCODE_RC *data;         /*!< DXF 310 object data */
   BITCODE_BL num_objids;

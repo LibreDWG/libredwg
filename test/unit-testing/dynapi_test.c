@@ -55649,6 +55649,21 @@ static int test_PROXY_OBJECT (const Dwg_Object *obj)
     proxy_object->proxy_id--;
   }
   {
+    BITCODE_B raw_data;
+    if (dwg_dynapi_entity_value (proxy_object, "PROXY_OBJECT", "raw_data", &raw_data, NULL)
+        && raw_data == proxy_object->raw_data)
+      pass ();
+    else
+      fail ("PROXY_OBJECT.raw_data [B] " FORMAT_B " != " FORMAT_B "", proxy_object->raw_data, raw_data);
+    raw_data++;
+    if (dwg_dynapi_entity_set_value (proxy_object, "PROXY_OBJECT", "raw_data", &raw_data, 0)
+        && raw_data == proxy_object->raw_data)
+      pass ();
+    else
+      fail ("PROXY_OBJECT.raw_data [B] set+1 " FORMAT_B " != " FORMAT_B "", proxy_object->raw_data, raw_data);
+    proxy_object->raw_data--;
+  }
+  {
     BITCODE_BL version;
     if (dwg_dynapi_entity_value (proxy_object, "PROXY_OBJECT", "version", &version, NULL)
         && version == proxy_object->version)

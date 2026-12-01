@@ -3808,10 +3808,11 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
       error |= dwg_dxf_PROXY_ENTITY (dat, obj);
       return DWG_ERR_UNHANDLEDCLASS;
     case DWG_TYPE_PROXY_OBJECT:
-      // ODA drops AcDbProxyObject records on DXF export as well; our raw
-      // data+string-stream dump is not readable back (ODA: "Object
-      // improperly read"). Skip them, like ODA.
-      return DWG_ERR_UNHANDLEDCLASS;
+      // The data of a proxy from a DXF (70 1) is in the DXF format, which
+      // ODA tries to parse as DXF: "premature end of file".
+      if (obj->tio.object->tio.PROXY_OBJECT->from_dxf)
+        return DWG_ERR_UNHANDLEDCLASS;
+      return dwg_dxf_PROXY_OBJECT (dat, obj);
     case DWG_TYPE_OLEFRAME:
       return minimal ? 0 : dwg_dxf_OLEFRAME (dat, obj);
     case DWG_TYPE_VBA_PROJECT:

@@ -6043,7 +6043,31 @@ DWG_OBJECT (PROXY_OBJECT)
     FIELD_BL (proxy_id, 90);
   }
   SINCE (R_2000b) {
+#ifdef IS_DXF
+    {
+      // The CLASSES of the DXF skip some classes (LAYOUT, ACDBPLACEHOLDER
+      // since r2004), so the class number is the position in the written
+      // classes.
+      BITCODE_BL _cid = _obj->class_id;
+      if (_cid >= 500 && _cid - 500 < dwg->num_classes)
+        {
+          BITCODE_BL _j, _skipped = 0;
+          for (_j = 0; _j < _cid - 500; _j++)
+            {
+              const Dwg_Class *_k = &dwg->dwg_class[_j];
+              if (!_k->dxfname
+                  || (dat->version >= R_2004
+                      && (strEQc (_k->dxfname, "ACDBPLACEHOLDER")
+                          || strEQc (_k->dxfname, "LAYOUT"))))
+                _skipped++;
+            }
+          _cid -= _skipped;
+        }
+      VALUE_BL (_cid, 91);
+    }
+#else
     FIELD_BL (class_id, 91); // R2000+, ODA 20.4.90
+#endif
   }
   PRE (R_2018) {
     FIELD_BLx (version, 95);
@@ -6100,28 +6124,19 @@ DWG_OBJECT (PROXY_OBJECT)
     LOG_TRACE_TF (_obj->data, (_obj->data_numbits / 8) + (_obj->data_numbits % 8 ? 1 : 0));
   }
   ENCODER {
-    LOG_TRACE ("data_numbits: " FORMAT_BL " [ 93]\n", _obj->data_numbits);
-    bit_write_bits (dat, _obj->data, _obj->data_numbits);
+    BITCODE_BL _nbits = _obj->data_numbits;
+    // ODA only reads a whole number of bytes in r2000-r2004, which the DXF
+    // of AutoCAD (161) does not have.
+    if ((dwg->opts & DWG_OPTS_INDXF) && dat->version < R_2007)
+      _nbits = (_nbits + 7) & ~7U;
+    LOG_TRACE ("data_numbits: " FORMAT_BL " [ 93]\n", _nbits);
+    bit_write_bits (dat, _obj->data, _nbits);
   }
   DXF_OR_PRINT {
     unsigned bytes = _obj->data_numbits / 8;
     if (_obj->data_numbits % 8) bytes++;
     FIELD_BL (data_numbits, 93)
-#ifdef IS_DXF
-    // the DXF of AutoCAD has the bits of the last partial byte LSB-first,
-    // in memory it is MSB-first
-    if (_obj->data && (_obj->data_numbits % 8))
-      {
-        unsigned char _b = _obj->data[bytes - 1], _r = 0;
-        for (int _i = 0; _i < 8; _i++)
-          _r |= ((_b >> _i) & 1) << (7 - _i);
-        _obj->data[bytes - 1] = _r;
-        FIELD_BINARY (data, bytes, 310);
-        _obj->data[bytes - 1] = _b;
-      }
-    else
-#endif
-    FIELD_BINARY (data, bytes, 310);
+  FIELD_BINARY (data, bytes, 310);
   }
   FREE {
     FIELD_BINARY (data, _obj->data_numbits / 8, 0);
@@ -6130,10 +6145,12 @@ DWG_OBJECT (PROXY_OBJECT)
 #ifdef IS_ENCODER
   {
     // the raw data of a r2007+ DWG already holds the string stream and its
-    // footer, also via JSON. Not so from DXF or across versions.
+    // footer, also via JSON and our DXF (93). Not so from the DXF of AutoCAD
+    // (161) or across versions.
     Bit_Chain *_ostr = str_dat;
     str_dat = (dat->version >= R_2007 && dwg->header.from_version == dat->version
-               && !(dwg->opts & DWG_OPTS_INDXF)) ? dat : _ostr;
+               && (!(dwg->opts & DWG_OPTS_INDXF) || _obj->raw_data)) ? dat
+                                                                      : _ostr;
     START_OBJECT_HANDLE_STREAM;
   }
 #else
@@ -6177,10 +6194,12 @@ DWG_OBJECT (PROXY_OBJECT)
           unsigned code = _obj->objids[rcount1]->handleref.code;
           switch (code)
             {
-            case 2: dxf = 330; break;
-            case 3: dxf = 340; break;
-            case 4: case 6: case 8: case 10: case 12: dxf = 350; break;
-            case 5: dxf = 360; break;
+            // DXF 330 soft pointer, 340 hard pointer, 350 soft owner and 360
+            // hard owner are the DWG handle codes 4, 5, 2 and 3
+            case 2: dxf = 350; break;
+            case 3: dxf = 360; break;
+            case 4: case 6: case 8: case 10: case 12: dxf = 330; break;
+            case 5: dxf = 340; break;
             default: LOG_ERROR ("Illegal %s objids[%u].code %u", obj->name,
                                 rcount1, code);
             }

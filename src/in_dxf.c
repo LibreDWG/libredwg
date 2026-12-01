@@ -14106,8 +14106,7 @@ dxf_read_binary_chunks (Bit_Chain *restrict dat, Dxf_Pair **restrict ppair,
    so it must match the bytes of the chunks. Called when all pairs of the
    object are read. An absent size (0) is derived from the data, a size which
    does not match the data drops the data.
-   For a size in bits the DXF has the bits of the last partial byte LSB-first,
-   bit_write_bits wants them MSB-first. */
+   For a size in bits the last partial byte keeps its bits MSB-first. */
 static void
 dxf_reconcile_binary_size (void *restrict _obj, const char *restrict name,
                            const Dwg_DYNAPI_field *restrict f,
@@ -14147,17 +14146,6 @@ dxf_reconcile_binary_size (void *restrict _obj, const char *restrict name,
       size = 0;
       dwg_dynapi_entity_set_value (_obj, name, f->name, &data, 0);
       dwg_dynapi_entity_set_value (_obj, name, sizename, &size, 0);
-    }
-  else if (in_bits && (size % 8) && data)
-    {
-      // AutoCAD has the last partial byte with the first bit as LSB, as
-      // bit_read_bits reads it, the DWG stream has it as MSB
-      unsigned char b = data[size / 8];
-      unsigned char r = 0;
-      int i;
-      for (i = 0; i < 8; i++)
-        r |= (unsigned char)(((b >> i) & 1) << (7 - i));
-      data[size / 8] = r;
     }
 }
 
@@ -14645,6 +14633,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   break;
                 }
               o->data_numbits = pair->value.u;
+              o->raw_data = pair->code == 93 && dwg->header.from_version >= R_2007;
               LOG_TRACE ("PROXY_OBJECT.data_numbits = %u [BL %d]\n",
                          o->data_numbits, pair->code);
               break;

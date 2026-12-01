@@ -11239,6 +11239,8 @@ BL
 B,	DXF 70
 @item data_numbits
 BL,	DXF 93
+@item raw_data
+B
 @item data_size
 BL
 @item data
