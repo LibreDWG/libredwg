@@ -35,13 +35,12 @@
 const struct dwg_versions dwg_versions[DWG_VERSIONS] = {
   /* r,          type,    hdr,    desc,         dwg_version, maint_rel_version
    */
-  { R_INVALID, "invalid", "INVALI", "No DWG", 0, 0 },
-  { R_1_1, "r1.1", "MC0.0", "MicroCAD Release 1.1", 0, 0 },
+  { R_MC0_0, "r1.1", "MC0.0", "MicroCAD Release 1.1", 0, 0 },
   { R_1_2, "r1.2", "AC1.2", "AutoCAD Release 1.2", 0, 0 },
-  { R_1_3, "r1.3", "AC1.3", "AutoCAD Release 1.3", 1, 0 },
-  { R_1_4, "r1.4", "AC1.40", "AutoCAD Release 1.4", 2, 0 },
-  { R_2_0b, "r2.0b", "AC1.50", "AutoCAD 2.0 beta", 3, 0 }, // not seen
-  { R_2_0, "r2.0", "AC1.50", "AutoCAD Release 2.0", 4, 0 },
+  //{ R_1_3, "r1.3", "AC1.3", "AutoCAD Release 1.3", 1, 0 }, // not seen
+  { R_1_40, "r1.40", "AC1.40", "AutoCAD Release 1.4", 2, 0 },
+  { R_1_50, "r2.0b", "AC1.50", "AutoCAD 2.0 beta", 3, 0 },    // not seen
+  { R_2_20, "r2.20", "AC2.20", "AutoCAD Release 2.0", 4, 0 }, // ?
   { R_2_10, "r2.10", "AC2.10", "AutoCAD Release 2.10", 5, 0 },
   { R_2_21, "r2.21", "AC2.21", "AutoCAD Release 2.21", 6, 0 },
   { R_2_22, "r2.22", "AC2.22", "AutoCAD Release 2.22", 7, 0 },
@@ -60,38 +59,38 @@ const struct dwg_versions dwg_versions[DWG_VERSIONS] = {
   { R_13c3, "r13c3", "AC1013", "AutoCAD Release 13c3", 0x14, 0x5 },
   { R_14, "r14", "AC1014", "AutoCAD Release 14", 0x15, 0 },
   { R_2000b, "r2000b", "AC1500", "AutoCAD 2000 beta", 0x16, 0 },
-  { R_2000, "r2000", "AC1015", "AutoCAD Release 2000", 0x17, 0xf },
-  { R_2000i, "r2000i", "AC1016", "AutoCAD Release 2000i", 0x17, 0xf },
-  { R_2002, "r2002", "AC1017", "AutoCAD Release 2002", 0x17, 0xf },
-  { R_2004a, "r2004a", "AC402a", "AutoCAD 2004 alpha a", 0x18, 0x68 },
-  { R_2004b, "r2004b", "AC402b", "AutoCAD 2004 alpha b", 0x18, 0x68 },
-  { R_2004c, "r2004c", "AC1018", "AutoCAD 2004 beta", 0x18, 0x68 },
+  { R_2000, "r2000", "AC1015", "AutoCAD 2000", 0x17, 0xf },
+  { R_2000i, "r2000i", "AC1016", "AutoCAD 2000i", 0x17, 0xf },
+  //{ R_2000i, "r2002", "AC1017", "AutoCAD 2002", 0x17, 0xf },
+  //{ R_2004, "r2004a", "AC402a", "AutoCAD 2004 alpha a", 0x18, 0x68 },
+  //{ R_2004b, "r2004b", "AC402b", "AutoCAD 2004 alpha b", 0x18, 0x68 },
+  //{ R_2004c, "r2004c", "AC1018", "AutoCAD 2004 beta", 0x18, 0x68 },
   // (includes versions AC1019/0x19 and AC1020/0x1a)
-  { R_2004, "r2004", "AC1018", "AutoCAD Release 2004", 0x19, 0x68 },
-  //{ R_2005, "r2005", "AC1019", "AutoCAD 2005", 0x19, 0 }, // not seen
+  { R_2004, "r2004", "AC1018", "AutoCAD 2004", 0x19, 0x68 },
+  { R_2005, "r2005", "AC1019", "AutoCAD 2005", 0x19, 0 }, // not seen
   //{ R_2006, "r2006", "AC1020", "AutoCAD 2006", 0x19, 0 }, // not seen
-  { R_2007a, "r2007a", "AC701a", "AutoCAD 2007 alpha", 0x1a, 0x32 },
-  { R_2007b, "r2007b", "AC1021", "AutoCAD 2007 beta", 0x1a, 0x32 },
-  { R_2007, "r2007", "AC1021", "AutoCAD Release 2007", 0x1b, 0x32 },
+  //{ R_2007a, "r2007a", "AC701a", "AutoCAD 2007 alpha", 0x1a, 0x32 },
+  //{ R_2007b, "r2007b", "AC2100a", "AutoCAD 2007 beta", 0x1a, 0x32 },
+  { R_2007, "r2007", "AC1021", "AutoCAD 2007", 0x1b, 0x32 },
   //{ R_2008, "r2008", "AC1022", "AutoCAD 2008", 0x1b, 0 }, // not seen
   //{ R_2009, "r2009", "AC1023", "AutoCAD 2009", 0x1b, 0 }, // not seen
-  { R_2010b, "r2010b", "AC1024", "AutoCAD 2010 beta", 0x1c, 0x6d },
-  { R_2010, "r2010", "AC1024", "AutoCAD Release 2010", 0x1d, 0x6d },
+  { R_2010b, "r2010b", "AC2400a", "AutoCAD 2010 beta", 0x1c, 0x6d },
+  { R_2010, "r2010", "AC1024", "AutoCAD 2010", 0x1d, 0x6d },
   //{ R_2011, "r2011", "AC1025", "AutoCAD 2011", 0x1d, 0 }, // not seen
   //{ R_2012, "r2012", "AC1026", "AutoCAD 2012", 0x1e, 0 }, // not seen
-  { R_2013b, "r2013b", "AC1027", "AutoCAD 2013 beta", 0x1e, 0x7d },
-  { R_2013, "r2013", "AC1027", "AutoCAD Release 2013", 0x1f, 0x7d },
+  { R_2013b, "r2013b", "AC2700a", "AutoCAD 2013 beta", 0x1e, 0x7d },
+  { R_2013, "r2013", "AC1027", "AutoCAD 2013", 0x1f, 0x7d },
   //{ R_2014, "r2014", "AC1028", "AutoCAD 2014", 0x1f, 0 }, // not seen
   //{ R_2015, "r2015", "AC1029", "AutoCAD 2015", 0x1f, 0 }, // not seen
   //{ R_2016, "r2016", "AC1030", "AutoCAD 2016", 0x1f, 0 }, // not seen
   //{ R_2017, "r2017", "AC1031", "AutoCAD 2017", 0x20, 0 }, // not seen
-  { R_2018b, "r2018b", "AC1032", "AutoCAD 2018 beta", 0x20, 0x1d },
-  { R_2018, "r2018", "AC1032", "AutoCAD Release 2018", 0x21, 0x1d },
-  //{ R_2019, "r2019", "AC1033", "AutoCAD Release 2019", 0x22, 0 }, // not seen
-  //{ R_2020, "r2020", "AC1034", "AutoCAD Release 2020", 0x23, 0 }, // not seen
-  //{ R_2021, "r2021", "AC1035", "AutoCAD Release 2021", 0x23, 0 }, // not seen
+  { R_2018b, "r2018b", "AC3200a", "AutoCAD 2018 beta", 0x20, 0x1d },
+  { R_2018, "r2018", "AC1032", "AutoCAD 2018", 0x21, 0x1d },
+  //{ R_2019, "r2019", "AC1033", "AutoCAD 2019", 0x22, 0 }, // not seen
+  //{ R_2020, "r2020", "AC1034", "AutoCAD 2020", 0x23, 0 }, // not seen
+  //{ R_2021, "r2021", "AC1035", "AutoCAD 2021", 0x23, 0 }, // not seen
   { R_2022b, "r2022b", "AC103-4", "AutoCAD 2022 beta", 0x24, 0x1d },
-  { R_AFTER, "r>2022", NULL, "AutoCAD Release >2022", 0, 0 },
+  { R_AFTER, "r>2022", NULL, "AutoCAD >2022", 0, 0 },
 };
 
 const unsigned char *
@@ -226,10 +225,17 @@ dwg_sentinel (const Dwg_Sentinel sentinel_id)
   return (const unsigned char *)sentinels[sentinel_id];
 }
 
+// R_INVALID is -1, so it has no row in the table, which is indexed by the
+// version.
+static const struct dwg_versions dwg_version_invalid
+    = { R_INVALID, "invalid", "INVALI", "No DWG", 0, 0 };
+
 const struct dwg_versions *
 dwg_version_struct (const Dwg_Version_Type version)
 {
-  if (version < R_AFTER)
+  if (version < R_MC0_0)
+    return &dwg_version_invalid;
+  else if (version < R_AFTER)
     return &dwg_versions[version];
   else
     return NULL;
@@ -239,7 +245,9 @@ dwg_version_struct (const Dwg_Version_Type version)
 const char *
 dwg_version_codes (const Dwg_Version_Type version)
 {
-  if (version < R_AFTER)
+  if (version < R_MC0_0)
+    return dwg_version_invalid.hdr;
+  else if (version < R_AFTER)
     return dwg_versions[version].hdr;
   else
     return "------";
@@ -257,7 +265,13 @@ dwg_version_as (const char *version)
   // enum, so it cannot carry an alias row) only has "r11".
   if (strEQ (version, "r12"))
     return R_11;
-  for (int i = R_AFTER - 1; i > 0; i--)
+  // the names before the AcDbDwgVersion cleanup, also the names of the
+  // test-data directories
+  if (strEQ (version, "r1.4"))
+    return R_1_40;
+  if (strEQ (version, "r2.0"))
+    return R_2_20;
+  for (int i = R_AFTER - 1; i >= R_MC0_0; i--)
     {
       if (strEQ (dwg_versions[i].type, version))
         return dwg_versions[i].r;
@@ -269,12 +283,35 @@ dwg_version_as (const char *version)
 EXPORT const char *
 dwg_version_type (const Dwg_Version_Type version)
 {
-  if (version < R_AFTER)
+  if (version < R_MC0_0)
+    return dwg_version_invalid.type;
+  else if (version < R_AFTER)
     return dwg_versions[version].type;
   else
     return "invalid after";
 }
 
+/* Headers of releases merged into another enum value, as in AcDbDwgVersion:
+   AutoCAD 2002 into 2000i, the 2007 beta into 2007. */
+static const struct
+{
+  const char *hdr;
+  unsigned dwg_version;
+  Dwg_Version_Type r;
+} dwg_version_aliases[] = {
+  { "AC1017", 0x17, R_2000i },
+  { "AC1021", 0x1a, R_2007 },
+};
+
+static Dwg_Version_Type
+dwg_version_alias (const char *hdr, unsigned dwg_version)
+{
+  for (unsigned i = 0; i < ARRAY_SIZE (dwg_version_aliases); i++)
+    if (strEQ (dwg_version_aliases[i].hdr, hdr)
+        && (!dwg_version || dwg_version_aliases[i].dwg_version == dwg_version))
+      return dwg_version_aliases[i].r;
+  return R_INVALID;
+}
 /** The version from the magic char[6] header.
     The proper release must then be set when we read the dwg_version also. */
 EXPORT Dwg_Version_Type
@@ -284,12 +321,12 @@ dwg_version_hdr_type (const char *hdr)
   if (!hdr)
     return R_INVALID;
 #endif
-  for (int i = R_AFTER - 1; i > 0; i--)
+  for (int i = R_AFTER - 1; i >= R_MC0_0; i--)
     {
       if (strEQ (dwg_versions[i].hdr, hdr))
         return dwg_versions[i].r;
     }
-  return R_INVALID;
+  return dwg_version_alias (hdr, 0);
 }
 
 /** The version from the magic char[6] header and the matching dwg_version
@@ -301,13 +338,13 @@ dwg_version_hdr_type2 (const char *hdr, unsigned dwg_version)
   if (!hdr)
     return R_INVALID;
 #endif
-  for (int i = R_AFTER - 1; i > 0; i--)
+  for (int i = R_AFTER - 1; i >= R_MC0_0; i--)
     {
       if (strEQ (dwg_versions[i].hdr, hdr))
         if (!dwg_version || dwg_versions[i].dwg_version == dwg_version)
           return dwg_versions[i].r;
     }
-  return R_INVALID;
+  return dwg_version_alias (hdr, dwg_version);
 }
 
 // keep in sync with common.h DWG_BITS

@@ -90,6 +90,8 @@ main (int argc, char *argv[])
   char *outfile = NULL;
 
   memset (&dwg, 0, sizeof (dwg));
+  // a zeroed header.version is R_MC0_0 now. The readers set the real one.
+  dwg.header.version = dwg.header.from_version = R_INVALID;
 
   while ((c = getopt (argc, argv, "jdo:")) > 0)
     {

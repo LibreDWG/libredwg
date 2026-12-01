@@ -288,6 +288,8 @@ main (int argc, char *argv[])
 
       // allow stdin, but require -I|--format then
       memset (&dwg, 0, sizeof (Dwg_Data));
+      // a zeroed header.version is R_MC0_0 now. The readers set the real one.
+      dwg.header.version = dwg.header.from_version = R_INVALID;
       dwg.opts = opts;
       if (version) // hint the importer
         dwg.header.version = dat.version = dwg_version;

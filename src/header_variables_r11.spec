@@ -24,7 +24,7 @@
   VERSIONS (R_10, R_11) {
     FIELD_CAST (PLINEGEN, RS, B, 70); //ok
   } else {
-    PRE (R_2_0)
+    PRE (R_2_20)
       FIELD_RL (dwg_size, 0);
     PRE (R_10)
       FIELD_RS (numentities, 0);
@@ -36,7 +36,7 @@
   FIELD_3RD (VIEWCTR, 10);
   FIELD_RD (VIEWSIZE, 40);
   FIELD_RS (SNAPMODE, 70);    //unhandled by ODA
-  PRE (R_2_0) {
+  PRE (R_2_20) {
 #ifdef IS_JSON
     FIELD_2RD (SNAPUNIT, 10);
 #else
@@ -51,7 +51,7 @@
     FIELD_RS (SNAPISOPAIR, 70); //78 ??
   }
   FIELD_RS (GRIDMODE, 70);    //76 ??
-  PRE (R_2_0) {
+  PRE (R_2_20) {
 #ifdef IS_JSON
     FIELD_2RD (GRIDUNIT, 10);
 #else
@@ -64,7 +64,7 @@
   FIELD_CAST (ORTHOMODE, RS, B, 70); //ok
   FIELD_CAST (REGENMODE, RS, B, 70); //ok
   FIELD_CAST (FILLMODE, RS, B, 70);  //ok
-  SINCE (R_2_0) {
+  SINCE (R_2_20) {
     FIELD_CAST (QTEXTMODE, RS, B, 70); //ok
     FIELD_RS (DRAGMODE, 70); // 2 ineffective with r12
     FIELD_RD (LTSCALE, 40);  // 16.0 confirmed
@@ -72,7 +72,7 @@
   FIELD_RD (TEXTSIZE, 40); //ok ineffective with r12
   FIELD_RD (TRACEWID, 40); //ok
   FIELD_HANDLE (CLAYER, 2, 8);
-  PRE (R_2_0) {
+  PRE (R_2_20) {
 #ifdef IS_JSON
     FIELD_CMC (CECOLOR, 62);
 #else
@@ -82,7 +82,7 @@
     FIELD_RL (oldCECOLOR_lo, 0); // CECOLOR converted from older DWG file
     FIELD_RL (oldCECOLOR_hi, 0); //            -"-
   }
-  VERSIONS (R_1_1, R_1_4) {
+  VERSIONS (R_1_1, R_1_40) {
 #ifndef IS_DECODER
     BITCODE_BL vcount;
 #endif
@@ -92,7 +92,7 @@
       return error;
     }
   }
-  VERSIONS (R_1_2, R_1_4) {
+  VERSIONS (R_1_2, R_1_40) {
     FIELD_RD (DIMARROW, 40); //ok
     FIELD_RD (aspect_ratio, 40); // calculated
     VERSION (R_1_2) {
@@ -101,7 +101,7 @@
     }
   } else {
     FIELD_RS (unknown_5, 0);
-    VERSIONS (R_2_0b, R_9) {
+    VERSIONS (R_2_20b, R_9) {
       FIELD_RS (unknown_6a, 0);
       FIELD_RS (unknown_6b, 0);
       FIELD_RS (unknown_6c, 0);
@@ -114,7 +114,7 @@
   }
   FIELD_RS (LUNITS, 70); //ok
   FIELD_RS (LUPREC, 70); //ok
-  VERSION (R_1_4) {
+  VERSION (R_1_40) {
     FIELD_RS (DIMTOL, 70); // dim_text_within_dimension
     FIELD_RS (DIMLIM, 70); // dim_text_outside_of_dimension
   }
@@ -122,7 +122,7 @@
   FIELD_2RD (AXISUNIT, 10);
   FIELD_RD (SKETCHINC, 40); //ok default 0.1
   FIELD_RD (FILLETRAD, 40); //ok
-  VERSION (R_1_4) {
+  VERSION (R_1_40) {
     dwg->header.dwg_version = 3;
     return error;
   }
@@ -147,7 +147,7 @@
   FIELD_RD (DIMTXT, 40); //ok
   FIELD_RD (DIMCEN, 40); //ok
   FIELD_RD (DIMTSZ, 40); //ok
-  PRE (R_2_0) // AC1.2 definitely
+  PRE (R_2_20) // AC1.2 definitely
     return 0;
   FIELD_RC (DIMTOL, 70); //ok 1f3
   FIELD_RC (DIMLIM, 70); //ok 1f4

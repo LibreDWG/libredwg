@@ -131,7 +131,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (vsty, VISUALSTYLE, display_brightness, BD);
   CHK_ENTITY_TYPE (vsty, VISUALSTYLE, display_shadow_type, BL);
   CHK_ENTITY_TYPE (vsty, VISUALSTYLE, internal_only, B);
-  VERSIONS (R_2007a, R_2007)
+  VERSIONS (R_2007, R_2007)
   {
     CHK_ENTITY_TYPE (vsty, VISUALSTYLE, bd2007_45, BD);
   }

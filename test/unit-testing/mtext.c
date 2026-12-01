@@ -51,7 +51,7 @@ api_process (dwg_object *obj)
     CHK_ENTITY_TYPE_W_OLD (mtext, MTEXT, linespace_factor, BD);
     CHK_ENTITY_TYPE (mtext, MTEXT, unknown_b0, B);
   }
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     CHK_ENTITY_TYPE (mtext, MTEXT, bg_fill_flag, BL);
     CHK_ENTITY_MAX (mtext, MTEXT, bg_fill_flag, BL, 31);

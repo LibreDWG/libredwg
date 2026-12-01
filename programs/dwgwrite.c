@@ -73,7 +73,7 @@ help (void)
   printf ("  --as rNNNN                save as version\n");
   printf ("           Valid versions:\n");
   printf (
-      "             r1.1, r1.2, r1.3, r1.4, r2.0, r2.10, r2.21, r2.22, r2.4,\n"
+      "             r1.1, r1.2, r1.40, r2.20, r2.10, r2.21, r2.22, r2.4,\n"
       "             r2.5, r2.6, r9, r10, r11, r13, r14, r2000, r2004, r2007,\n"
       "             r2010, r2013, r2018\n");
 #  ifndef DISABLE_JSON
@@ -91,7 +91,7 @@ help (void)
   printf ("  -a rNNNN    save as version\n");
   printf ("           Valid versions:\n");
   printf (
-      "             r1.1, r1.2, r1.3, r1.4, r2.0, r2.10, r2.21, r2.22, r2.4,\n"
+      "             r1.1, r1.2, r1.40, r2.20, r2.10, r2.21, r2.22, r2.4,\n"
       "             r2.5, r2.6, r9, r10, r11, r13, r14, r2000, r2004, r2007,\n"
       "             r2010, r2013, r2018\n");
 #  ifndef DISABLE_JSON
@@ -321,6 +321,8 @@ main (int argc, char *argv[])
 
   // allow stdin, but require -I|--format then
   memset (&dwg, 0, sizeof (Dwg_Data));
+  // a zeroed header.version is R_MC0_0 now. The readers set the real one.
+  dwg.header.version = dwg.header.from_version = R_INVALID;
   dat.opts = dwg.opts = opts;
   dat.version = R_2018; // initial target for the importer
 

@@ -21,7 +21,7 @@
   // char version[11] handled separately
   FIELD_RC (maint_rel_version, 0);
 
-  VERSIONS (R_2_0b, R_13b1) {
+  VERSIONS (R_2_20b, R_13b1) {
     FIELD_RC (zero_one_or_three, 0); // 1,3,5,0xcd,0
     /*
        AC1.50: 3, 5, 74; 3, 5, 83;
@@ -60,7 +60,7 @@
     DECODER {
       dat->codepage = FIELD_VALUE (codepage);
     }
-    PRE (R_2004a) {
+    PRE (R_2004) {
       FIELD_RL (sections, 0); // 3 or 5 or 6. the real size is num_sections
       // de-/encode the section locator records extra:
       // REPEAT sections: RC number, RL address, RL size
@@ -69,7 +69,7 @@
   }
 
   /* Until R_2004 here follows the sections */
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     IF_ENCODE_FROM_EARLIER {
       FIELD_VALUE (app_dwg_version) = FIELD_VALUE (dwg_version);
       FIELD_VALUE (app_maint_version) = FIELD_VALUE (maint_version);

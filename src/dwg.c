@@ -4605,15 +4605,15 @@ dwg_supports_obj (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
   */
   // preR13:
   else if (type == DWG_TYPE_JUMP)
-    return ver >= R_2_0b && ver < R_13b1;
+    return ver >= R_2_20b && ver < R_13b1;
   else if (type == DWG_TYPE__3DLINE)
     return ver >= R_2_4 && ver <= R_10;
   else if (type == DWG_TYPE_LOAD)
-    return ver < R_2_0b;
+    return ver < R_2_20b;
   else if (type == DWG_TYPE_ENDREP || type == DWG_TYPE_REPEAT)
     return ver < R_2_10;
   else if (type == DWG_TYPE_ATTRIB || type == DWG_TYPE_ATTDEF)
-    return ver >= R_2_0b;
+    return ver >= R_2_20b;
   else if (type == DWG_TYPE_VPORT || type == DWG_TYPE_VPORT_CONTROL
            || type == DWG_TYPE_UCS || type == DWG_TYPE_UCS_CONTROL)
     return ver >= R_10;
@@ -4623,7 +4623,7 @@ dwg_supports_obj (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
   else if (type == DWG_TYPE_VX_TABLE_RECORD || type == DWG_TYPE_VX_CONTROL)
     return ver >= R_11 && ver < R_2004;
   else if (type == DWG_TYPE__3DFACE)
-    return ver >= R_2_0b;
+    return ver >= R_2_20b;
   else if (type == DWG_TYPE_DIMENSION_RADIUS
            || type == DWG_TYPE_DIMENSION_ORDINATE
            || type == DWG_TYPE_DIMENSION_LINEAR
@@ -4632,15 +4632,15 @@ dwg_supports_obj (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
            || type == DWG_TYPE_DIMENSION_ANG2LN
            || type == DWG_TYPE_DIMENSION_RADIUS
            || type == DWG_TYPE_DIMENSION_DIAMETER)
-    return ver >= R_2_0b;
+    return ver >= R_2_20b;
   else if (type == DWG_TYPE_POLYLINE_2D || type == DWG_TYPE_POLYLINE_3D
            || type == DWG_TYPE_POLYLINE_MESH || type == DWG_TYPE_POLYLINE_PFACE
            || type == DWG_TYPE_VERTEX_2D || type == DWG_TYPE_VERTEX_3D
            || type == DWG_TYPE_VERTEX_MESH || type == DWG_TYPE_VERTEX_PFACE
            || type == DWG_TYPE_VERTEX_PFACE_FACE || type == DWG_TYPE_SEQEND)
-    return ver >= R_2_0b;
+    return ver >= R_2_20b;
   else if (type == DWG_TYPE_MINSERT)
-    return ver >= R_2_0b;
+    return ver >= R_2_20b;
   else if (type == DWG_TYPE_SPLINE)
     return ver >= R_9;
   return 1;

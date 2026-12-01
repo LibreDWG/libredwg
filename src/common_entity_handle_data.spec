@@ -116,7 +116,7 @@
 #if defined(IS_DECODER) || defined(IS_ENCODER)
   // the color book handle follows the owner, reactors and xdic handles and
   // precedes the layer (ODA 20.4.2)
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       if (_ent->color.flag & 0x40)
         FIELD_HANDLE (color.handle, 0, 430);
@@ -149,7 +149,7 @@
 #endif
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       if (FIELD_VALUE (material_flags) == 3)
         FIELD_HANDLE (material, 5, 347);

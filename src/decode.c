@@ -260,13 +260,13 @@ dwg_decode (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     log_header_handles (dwg);
     return error;
   }
-  VERSIONS (R_2004a, R_2004)
+  VERSIONS (R_2004, R_2004)
   {
     int error = decode_R2004 (dat, dwg);
     log_header_handles (dwg);
     return error;
   }
-  VERSIONS (R_2007a, R_2007)
+  VERSIONS (R_2007, R_2007)
   {
     int error = decode_R2007 (dat, dwg);
     log_header_handles (dwg);
@@ -656,7 +656,7 @@ classes_section:
   dwg->num_classes = 0;
 
 #if 0
-  SINCE (R_2004a) // dead code. see read_2004_section_classes() instead
+  SINCE (R_2004) // dead code. see read_2004_section_classes() instead
   {
     BITCODE_B btrue;
     BITCODE_BS max_num;
@@ -740,7 +740,7 @@ classes_section:
         }
 
 #if 0
-      SINCE (R_2007a) //? dead code it seems. see read_2004_section_classes()
+      SINCE (R_2007) //? dead code it seems. see read_2004_section_classes()
       {
         klass->num_instances = bit_read_BL (dat);
         LOG_HANDLE ("num_instances: " FORMAT_BL " [BL]", klass->num_instances); LOG_POS_ (HANDLE);
@@ -2580,7 +2580,7 @@ read_2004_section_header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       LOG_TRACE ("\nHeader\n-------------------\n");
       dwg->header_vars.size = bit_read_RL (&sec_dat);
       LOG_TRACE ("size: " FORMAT_RL " [RL]\n", dwg->header_vars.size);
-      PRE (R_2007a)
+      PRE (R_2007)
       {
         error
             |= dwg_decode_header_variables (&sec_dat, &sec_dat, &sec_dat, dwg);
@@ -4021,7 +4021,7 @@ dwg_decode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
         LOG_TRACE ("string: len=%d [RC] \"%s\" [TF]", (int)lenc,
                    data->u.eed_0.string);
       }
-      VERSIONS (R_13b1, R_2007b)
+      VERSIONS (R_13b1, R_2005)
       {
         if (eed_need_size (3, size))
           return DWG_ERR_INVALIDEED;
@@ -4054,7 +4054,7 @@ dwg_decode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
         LOG_TRACE ("string: len=%d [RC] cp=%d [RS_BE] \"%s\" [TF]", (int)lenc,
                    (int)data->u.eed_0.codepage, data->u.eed_0.string);
       }
-      SINCE (R_2007a)
+      SINCE (R_2007)
       {
         if (eed_need_size (2, size))
           return DWG_ERR_INVALIDEED;
@@ -4798,7 +4798,7 @@ dwg_decode_entity (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
     else
       error |= obj_handle_stream (dat, obj, hdl_dat);
   }
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     SINCE (R_2010b)
     {
@@ -4895,7 +4895,7 @@ dwg_decode_object (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
     else
       error |= obj_handle_stream (dat, obj, hdl_dat);
   }
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     SINCE (R_2010b)
     {
@@ -5387,7 +5387,7 @@ dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
       switch (vtype)
         {
         case DWG_VT_STRING:
-          PRE (R_2007a)
+          PRE (R_2007)
           {
             length = bit_read_RS (dat);
             LOG_INSANE ("xdata[%u]: length " FORMAT_RS "\n", num_xdata,
@@ -7558,7 +7558,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
           obj->supertype = DWG_SUPERTYPE_ENTITY;
 
           LOG_HANDLE ("@offset 0x%zx\n", dat->byte - start);
-          PRE (R_2_0b)
+          PRE (R_2_20b)
           {
             obj->type = bit_read_RS (dat);
             LOG_TRACE ("type: " FORMAT_RS " [RS]\n", obj->type);
@@ -7909,7 +7909,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
             }
 
           assert (!dat->bit);
-          PRE (R_2_0b)
+          PRE (R_2_20b)
           {
             obj->size = (dat->byte - obj->address) & 0xFFFFFFFF;
             if (num + 1 > dwg->num_objects)
@@ -7917,7 +7917,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
           }
           if (obj->type != DWG_TYPE_JUMP_r11)
             {
-              SINCE (R_2_0b) // Pre R_2_0 doesn't contain size of entity
+              SINCE (R_2_20b) // Pre R_2_0 doesn't contain size of entity
               {
                 PRE (R_11) // no crc16
                 {

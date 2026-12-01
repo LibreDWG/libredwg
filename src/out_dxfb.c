@@ -2152,7 +2152,7 @@ dxfb_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       else
         VALUE_T (dwg->dwg_class[j].appname, 3)
       VALUE_RL (dwg->dwg_class[j].proxyflag, 90);
-      SINCE (R_2004a)
+      SINCE (R_2004)
       {
         VALUE_RL (dwg->dwg_class[j].num_instances, 91);
       }
@@ -2545,7 +2545,7 @@ dxfb_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
     }
   else
     {
-      SINCE (R_2004a)
+      SINCE (R_2004)
       {
         // first_owned_block: skip just the broken header (warn): one damaged
         // table entry must not throw away the model space. Same rationale as

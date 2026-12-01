@@ -1663,7 +1663,7 @@ json_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
       COMMON_ENTITY_HANDLE_DATA;
       if (FIELD_VALUE (version) > 1)
         {
-          SINCE (R_2007a)
+          SINCE (R_2007)
           {
             FIELD_HANDLE (history_id, 0, 350);
           }
@@ -2034,7 +2034,7 @@ json_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                            JSON_SPC, _obj->num_instances);
       FIELD_B (is_zombie, 280);
       FIELD_BS (item_class_id, 281);
-      SINCE (R_2004a)
+      SINCE (R_2004)
       {
         FIELD_BL (dwg_version, 0);
         FIELD_BL (maint_version, 0);

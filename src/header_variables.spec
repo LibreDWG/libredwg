@@ -138,7 +138,7 @@
   VERSIONS (R_13b1, R_14) {
     FIELD_B (BLIPMODE, 70);
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_B (unknown_11, 0); //undocumented
   }
 
@@ -212,7 +212,7 @@
   UNTIL (R_14) {
     FIELD_BS (PICKSTYLE, 70);
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_BL (unknown_12, 0);
     FIELD_BL (unknown_13, 0);
     FIELD_BL (unknown_14, 0);
@@ -263,7 +263,7 @@
   FIELD_BD (FACETRES, 40);
   FIELD_BD (CMLSCALE, 40);
   FIELD_BD (CELTSCALE, 40);
-  PRE (R_2007a) {
+  PRE (R_2007) {
     FIELD_TV (MENU, 1);
   }
   FIELD_TIMEBLL (TDUCREATE, 40);
@@ -294,7 +294,7 @@
                    _obj->TDUPDATE.days, _obj->TDUPDATE.ms, _buf);
     }
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_BL (unknown_15, 0);
     FIELD_BL (unknown_16, 0);
     FIELD_BL (unknown_17, 0);
@@ -307,7 +307,7 @@
   FIELD_HANDLE (TEXTSTYLE, 5, 7);
   FIELD_HANDLE (CELTYPE, 5, 6);
 
-  IF_FREE_OR_SINCE (R_2007a)
+  IF_FREE_OR_SINCE (R_2007)
     {
       FIELD_HANDLE (CMATERIAL, 5, 0);
     }
@@ -369,7 +369,7 @@
       FIELD_3BD (UCSORGRIGHT, 10);
       FIELD_3BD (UCSORGFRONT, 10);
       FIELD_3BD (UCSORGBACK, 10);
-      PRE (R_2007a) {
+      PRE (R_2007) {
         FIELD_TV (DIMPOST, 1);
         FIELD_TV (DIMAPOST, 1);
       }
@@ -419,7 +419,7 @@
   FIELD_BD (DIMTP, 40);
   FIELD_BD (DIMTM, 40);
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_BD (DIMFXL, 40);
       FIELD_BD (DIMJOGANG, 40);
@@ -440,7 +440,7 @@
       FIELD_BS (DIMAZIN, 70);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_BS (DIMARCSYM, 70);
     }
@@ -501,7 +501,7 @@
       FIELD_BS (DIMATFIT, 70);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_B (DIMFXLON, 70);
     }
@@ -522,7 +522,7 @@
       FIELD_HANDLE (DIMBLK2, 5, 1);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_HANDLE (DIMLTYPE, 5, 6);
       FIELD_HANDLE (DIMLTEX1, 5, 6);
@@ -560,7 +560,7 @@
       }
       FIELD_BS (TSTACKALIGN, 70);
       FIELD_BS (TSTACKSIZE, 70);
-      PRE (R_2007a) {
+      PRE (R_2007) {
         FIELD_TV (HYPERLINKBASE, 1);
         FIELD_TV (STYLESHEET, 1);
       }
@@ -569,13 +569,13 @@
       FIELD_HANDLE (DICTIONARY_PLOTSTYLENAME, 5, 0); // should be CPLOTSTYLE
     }
 
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       FIELD_HANDLE (DICTIONARY_MATERIAL, 5, 0);
       FIELD_HANDLE (DICTIONARY_COLOR, 5, 0);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_HANDLE (DICTIONARY_VISUALSTYLE, 5, 0);
     }
@@ -617,13 +617,13 @@
         {
           FIELD_HANDLE (CPSNID, 5, 0);
         }
-      PRE (R_2007a) {
+      PRE (R_2007) {
         FIELD_TV (FINGERPRINTGUID, 2);
         FIELD_TV (VERSIONGUID, 2);
       }
     }
 
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       FIELD_RC (SORTENTS, 280);   //bitmask, see docs
       FIELD_RC (INDEXCTL, 280);
@@ -635,7 +635,7 @@
       FIELD_BS (INTERSECTIONCOLOR, 280);
       FIELD_RC (OBSLTYPE, 280);
       FIELD_RC (INTERSECTIONDISPLAY, 290);
-      PRE (R_2007a) {
+      PRE (R_2007) {
         FIELD_TV (PROJECTNAME, 1);
       }
     }
@@ -646,7 +646,7 @@
   FIELD_HANDLE (LTYPE_BYBLOCK, 5, 0);
   FIELD_HANDLE (LTYPE_CONTINUOUS, 5, 0);
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       IF_ENCODE_FROM_EARLIER {
          FIELD_VALUE (STEPSPERSEC) = 2.0;
@@ -713,7 +713,7 @@
       FIELD_BS (unknown_57, 0);
     }
 
-  IF_FREE_OR_SINCE (R_2007a) {
+  IF_FREE_OR_SINCE (R_2007) {
     // TODO split str_dat stream and get rid of this block
     SECTION_STRING_STREAM
     FIELD_T (unit1_name, 0);

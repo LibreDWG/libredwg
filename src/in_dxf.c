@@ -10684,7 +10684,7 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
           dxf_free_pair (pair);
         }
     }
-  // PRE (R_2007a) {
+  // PRE (R_2007) {
   //   FIELD_T (format, 4);
   // }
   FIELD_BL (evaluation_option, 91);
@@ -10919,7 +10919,7 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
               LOG_ERROR ("Unknown data type in FIELD: \"kResBuf\".\n");
               break;
               // case 512: /* kGeneral since r2007*/
-              // SINCE (R_2007a) { SUB_FIELD_BL (childval[i],value.data_size,
+              // SINCE (R_2007) { SUB_FIELD_BL (childval[i],value.data_size,
               // 0); } else
               //  {
               //    LOG_ERROR (
@@ -11379,7 +11379,7 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
     case DWG_VT_STRING:
       if (!pair->value.s.ptr)
         goto invalid;
-      PRE (R_2007a) // TODO: nice would be the proper target version.
+      PRE (R_2007) // TODO: nice would be the proper target version.
                     // dat->version
       {
         Dwg_Data *dwg = obj->parent;
@@ -17018,7 +17018,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           // fall through
         case 341: // hard pointers
-          if (pair->code == 341 && dwg->header.from_version < R_2004a
+          if (pair->code == 341 && dwg->header.from_version < R_2004
               && strEQc (name, "VIEWPORT"))
             {
               Dwg_Entity_VIEWPORT *o = obj->tio.entity->tio.VIEWPORT;

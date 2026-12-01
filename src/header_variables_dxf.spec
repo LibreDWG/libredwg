@@ -37,7 +37,7 @@
   SINCE (R_13b1) {
     HEADER_VALUE_TV (DWGCODEPAGE, 3, codepage);
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     // usually only since 2010
     HEADER_VALUE_T0 (TITLE, 1, dwg->summaryinfo.TITLE);
     HEADER_VALUE_T0 (SUBJECT, 1, dwg->summaryinfo.SUBJECT);
@@ -212,7 +212,7 @@
     HEADER_BSd (DIMLWE, 70);
     HEADER_RS (DIMTMOVE, 70);
   }
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     HEADER_BD (DIMFXL, 40);
     HEADER_B (DIMFXLON, 70);
     HEADER_BD (DIMJOGANG, 40);
@@ -439,7 +439,7 @@
     HEADER_B (OLESTARTUP, 290);
   }
 
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     HEADER_RC (SORTENTS, 280);
     HEADER_RC (INDEXCTL, 280);
     HEADER_RC (HIDETEXT, 280);
@@ -448,7 +448,7 @@
     } else {
       HEADER_B (XCLIPFRAME, 290);
     }
-    PRE (R_2007a) {
+    PRE (R_2007) {
       HEADER_RC (DIMASSOC, 280);
     }
     HEADER_RC (HALOGAP, 280);
@@ -460,7 +460,7 @@
     HEADER_T (PROJECTNAME, 1);
   }
 
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     HEADER_B (CAMERADISPLAY, 290);
     HEADER_BD (LENSLENGTH, 40);
     HEADER_BD (CAMERAHEIGHT, 40);

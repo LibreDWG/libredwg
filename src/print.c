@@ -241,7 +241,7 @@ static BITCODE_BL rcount1, rcount2;
     {                                                                         \
       for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
         {                                                                     \
-          PRE (R_2007a)                                                       \
+          PRE (R_2007)                                                       \
           {                                                                   \
             LOG_TRACE (#name "[%ld]: %s\n", (long)vcount, _obj->name[vcount]);\
           }                                                                   \
@@ -317,7 +317,7 @@ static BITCODE_BL rcount1, rcount2;
     }
 
 #define XDICOBJHANDLE(code)                                                   \
-  SINCE (R_2004a)                                                             \
+  SINCE (R_2004)                                                             \
   {                                                                           \
     if (!obj->tio.object->is_xdic_missing)                                    \
       VALUE_HANDLE (obj->tio.object->xdicobjhandle, xdicobjhandle, code, 0);  \

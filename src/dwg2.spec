@@ -335,7 +335,7 @@ DWG_OBJECT_END
           SUB_FIELD_T (tdata.cols[rcount1].customdata_items[rcount3],name, 300); \
           DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }		\
           TABLE_value_fields (tdata.cols[rcount1].customdata_items[rcount3].value); \
-          DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
+          DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } } \
           if (error & DWG_ERR_INVALIDTYPE)			\
             {							\
               JSON_END_REPEAT (tdata.cols[rcount1].customdata_items); \
@@ -376,7 +376,7 @@ DWG_OBJECT_END
               SUB_FIELD_T (cell.customdata_items[rcount3],name, 300);	 \
               DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }	\
               TABLE_value_fields (cell.customdata_items[rcount3].value); \
-              DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
+              DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } } \
               if (error & DWG_ERR_INVALIDTYPE)			\
                 {						\
                   JSON_END_REPEAT (cell.customdata_items);	\
@@ -408,7 +408,7 @@ DWG_OBJECT_END
                   DXF { VALUE_TFF ("VALUE", 300) }              \
                   /* 20.4.99 Value, page 241 */         	\
                   TABLE_value_fields (content.value)		\
-                  DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
+                  DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } } \
                   if (error & DWG_ERR_INVALIDTYPE)		\
                     {						\
                       JSON_END_REPEAT (cell.cell_contents);	\
@@ -483,7 +483,7 @@ DWG_OBJECT_END
           SUB_FIELD_T (row.customdata_items[rcount3],name, 300);\
           DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }		\
           TABLE_value_fields (row.customdata_items[rcount3].value);\
-          DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
+          DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } } \
           if (error & DWG_ERR_INVALIDTYPE)			\
             {							\
               JSON_END_REPEAT (row.customdata_items);		\
@@ -603,7 +603,7 @@ DWG_ENTITY (TABLE)
     FIELD_3BD (extrusion, 210);
     FIELD_B (has_attribs, 66);
 
-    SINCE (R_2004a) {
+    SINCE (R_2004) {
       if (FIELD_VALUE (has_attribs))
         FIELD_BL (num_owned, 0);
       VALUEOUTOFBOUNDS (num_owned, 10000)
@@ -618,7 +618,7 @@ DWG_ENTITY (TABLE)
           }
       }
 
-    SINCE (R_2004a)
+    SINCE (R_2004)
       {
   #if defined (IS_JSON) || defined (IS_DXF)
         if (!_obj->attribs && _obj->num_owned)
@@ -681,7 +681,7 @@ DWG_ENTITY (TABLE)
         SUB_FIELD_BL (cell,merged_width_flag, 175);
         SUB_FIELD_BL (cell,merged_height_flag, 176);
         DXF {
-          PRE (R_2007a) {
+          PRE (R_2007) {
             // 16 bit signed
             VALUE_BSd ((BITCODE_BSd)_obj->cell.cell_flag_override, 177);
           } LATER_VERSIONS {
@@ -778,7 +778,7 @@ DWG_ENTITY (TABLE)
                 if (cell_flag & 0x20000)
                 SUB_FIELD_BL (cell,left_visibility, 288);
               }
-        SINCE (R_2007a)
+        SINCE (R_2007)
           {
             SUB_FIELD_BL (cell,unknown, 92);
 
@@ -1076,7 +1076,7 @@ DWG_ENTITY_END
   /* the encoder may allocate it for a r2007+ target from an older source, */ \
   /* so free it regardless of from_version */                                \
   FREE { FIELD_TU (rs.format_string, 1); }                                    \
-  SINCE (R_2007a)                                                             \
+  SINCE (R_2007)                                                             \
   {                                                                           \
     FIELD_BL (rs.data_type, 90);                                              \
     FIELD_BL (rs.unit_type, 91);                                              \
@@ -1327,7 +1327,7 @@ DWG_OBJECT (VBA_PROJECT)
 #ifndef IS_FREE
 #  ifdef IS_ENCODER
     // since r2004 the VBA data are in the VBAProject section
-    if (dat->version >= R_2004a)
+    if (dat->version >= R_2004)
       {
       }
     else
@@ -2354,7 +2354,7 @@ DWG_OBJECT (VISUALSTYLE)
 #endif
     FIELD_BL (display_shadow_type, 173); // 0
     DXF { FIELD_B (internal_only, 291); }
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_BD (bd2007_45, 45);  // 0.0
     }
     FIELD_B (internal_only, 0);
@@ -2493,7 +2493,7 @@ DWG_ENTITY (LIGHT)
   LOG_LIGHT_TYPE
   FIELD_B (status, 290);
 #ifdef IS_DXF
-  UNTIL (R_2002) {
+  UNTIL (R_2000i) {
     FIELD_BL (light_color.rgb, 90);
   } else {
     FIELD_CMC (light_color, 63);
@@ -3033,7 +3033,7 @@ DWG_OBJECT (MATERIAL)
   FIELD_BD (refraction_index, 145);     // def: 1.0
   MAT_MAP (refractionmap, 146, 273, 9, 274, 275, 276, 147);
 
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     // no DXF if 0
     FIELD_BD0 (translucence, 148);
     FIELD_BD0 (self_illumination, 149);
@@ -3504,15 +3504,15 @@ DWG_OBJECT (ASSOCNETWORK)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-#define AcDbBlockElement_fields                 \
-  AcDbEvalExpr_fields;                          \
-  SUBCLASS (AcDbBlockElement);                  \
-  FIELD_T (name, 300);                          \
-  /* the version of the block element, as evalexpr.major/minor. Set the */ \
+#define AcDbBlockElement_fields                                           \
+  AcDbEvalExpr_fields;                                                    \
+  SUBCLASS (AcDbBlockElement);                                            \
+  FIELD_T (name, 300);                                                    \
+  /* the version of the block element, as evalexpr.major/minor. Set the */\
   /* AutoCAD defaults when missing, e.g. from the add API */              \
   ENCODER {                                                               \
     if (!FIELD_VALUE (be_major) && !FIELD_VALUE (be_minor)) {             \
-      PRE (R_2007a) {                                                     \
+      PRE (R_2007) {                                                      \
         FIELD_VALUE (be_major) = 25;                                      \
         FIELD_VALUE (be_minor) = 104;                                     \
       } LATER_VERSIONS {                                                  \
@@ -4256,7 +4256,7 @@ DWG_OBJECT_END
 // (varies) UNSTABLE
 DWG_OBJECT (DATATABLE)
 #ifdef IS_DXF
-  UNTIL (R_2002) {
+  UNTIL (R_2000i) {
     SUBCLASS (ACDBDATATABLE);
   } LATER_VERSIONS {
     SUBCLASS (AcDbDataTable);
@@ -5298,7 +5298,7 @@ DWG_OBJECT (DETAILVIEWSTYLE)
   FIELD_BL (flags, 90);
   DXF { VALUE_BS (1, 71); }
   FIELD_HANDLE (identifier_style, 5, 340); // textstyle
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (identifier_color, 62); // in dxf all colors only r2004+
   }} else {
     FIELD_CMC (identifier_color, 62);
@@ -5306,7 +5306,7 @@ DWG_OBJECT (DETAILVIEWSTYLE)
   FIELD_BD (identifier_height, 40); // 5.0
   DXF {
     FIELD_HANDLE (arrow_symbol, 5, 340);
-    SINCE (R_2004a) {
+    SINCE (R_2004) {
       FIELD_CMC (arrow_symbol_color, 62);
     }
     FIELD_BD (arrow_symbol_size, 40);
@@ -5315,7 +5315,7 @@ DWG_OBJECT (DETAILVIEWSTYLE)
   FIELD_BD (identifier_offset, 40);
   FIELD_RC (identifier_placement, 280);
   FIELD_HANDLE (arrow_symbol, 5, 0);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (arrow_symbol_color, 0);
   }} else {
     FIELD_CMC (arrow_symbol_color, 0);
@@ -5324,14 +5324,14 @@ DWG_OBJECT (DETAILVIEWSTYLE)
   DXF { VALUE_BS (2, 71); }
   FIELD_HANDLE (boundary_ltype, 5, 340); // ltype
   FIELD_BLd (boundary_linewt, 90);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (boundary_line_color, 62);
   }} else {
     FIELD_CMC (boundary_line_color, 62);
   }
   DXF { VALUE_BS (3, 71); }
   FIELD_HANDLE (viewlabel_text_style, 5, 340); // textstyle
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (viewlabel_text_color, 62);
   }} else {
     FIELD_CMC (viewlabel_text_color, 62);
@@ -5344,14 +5344,14 @@ DWG_OBJECT (DETAILVIEWSTYLE)
   DXF { VALUE_BS (4, 71); }
   FIELD_HANDLE (connection_ltype, 5, 340); // ltype
   FIELD_BLd (connection_linewt, 90);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (connection_line_color, 62);
   }} else {
     FIELD_CMC (connection_line_color, 62);
   }
   FIELD_HANDLE (borderline_ltype, 5, 340);
   FIELD_BLd (borderline_linewt, 90);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (borderline_color, 62);
   }} else {
     FIELD_CMC (borderline_color, 62);
@@ -5378,7 +5378,7 @@ DWG_OBJECT (SECTIONVIEWSTYLE)
   FIELD_BL (flags, 90); // 102
   DXF { VALUE_BS (1, 71); }
   FIELD_HANDLE (identifier_style, 5, 340); // textstyle
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (identifier_color, 62); // in dxf all colors only r2004+
   }} else {
     FIELD_CMC (identifier_color, 62);
@@ -5386,7 +5386,7 @@ DWG_OBJECT (SECTIONVIEWSTYLE)
   FIELD_BD (identifier_height, 40); // 5.0
   FIELD_HANDLE (arrow_start_symbol, 5, 340);
   FIELD_HANDLE (arrow_end_symbol, 5, 340);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (arrow_symbol_color, 62);
   }} else {
     FIELD_CMC (arrow_symbol_color, 62);
@@ -5402,14 +5402,14 @@ DWG_OBJECT (SECTIONVIEWSTYLE)
   }
   FIELD_HANDLE (plane_ltype, 5, 340); // ltype
   FIELD_BLd (plane_linewt, 90);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (plane_line_color, 62);
   }} else {
     FIELD_CMC (plane_line_color, 62);
   }
   FIELD_HANDLE (bend_ltype, 5, 340); // ltype
   FIELD_BLd (bend_linewt, 90);
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (bend_line_color, 62);
   }} else {
     FIELD_CMC (bend_line_color, 62);
@@ -5421,7 +5421,7 @@ DWG_OBJECT (SECTIONVIEWSTYLE)
   FIELD_BD (end_line_length, 40);
   DXF { VALUE_BS (3, 71); }
   FIELD_HANDLE (viewlabel_text_style, 5, 340); // textstyle
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (viewlabel_text_color, 62);
   }} else {
     FIELD_CMC (viewlabel_text_color, 62);
@@ -5432,7 +5432,7 @@ DWG_OBJECT (SECTIONVIEWSTYLE)
   FIELD_BL (viewlabel_alignment, 90);
   FIELD_T (viewlabel_pattern, 300);
   DXF { VALUE_BS (4, 71); }
-  DXF { SINCE (R_2004a) {
+  DXF { SINCE (R_2004) {
     FIELD_CMC (hatch_color, 62);
     FIELD_CMC (hatch_bg_color, 62);
   }} else {
@@ -6060,7 +6060,7 @@ DWG_ENTITY (LOAD)
   //COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
-/* (none/18) R_2_0b-R_13b1 */
+/* (none/18) R_2_20b-R_13b1 */
 DWG_ENTITY (JUMP)
   FIELD_RLx (jump_address_raw, 0);
   DECODER {
@@ -6954,6 +6954,7 @@ DWG_OBJECT_END
 //  START_OBJECT_HANDLE_STREAM;
 //DWG_OBJECT_END
 
+// no DXF fields, hence no DXF coverage
 DWG_OBJECT (PARTIAL_VIEWING_INDEX)
   FIELD_BL (num_entries, 0);
   if (FIELD_VALUE (num_entries))

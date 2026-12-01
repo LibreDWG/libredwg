@@ -481,7 +481,7 @@ geojson_next_attrib (const Dwg_Object *restrict obj,
   Dwg_Object *o;
   if (!a->has_attribs)
     return NULL;
-  if (version >= R_2004a)
+  if (version >= R_2004)
     o = geojson_vector_attrib (a, i);
   else if (version < R_13b1)
     o = dwg_next_object (prev ? prev : obj);

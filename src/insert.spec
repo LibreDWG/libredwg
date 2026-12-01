@@ -27,13 +27,13 @@
 #endif
   // the encoder allocates it when downconverting from a later version
   FREE { FIELD_TV (block_name, 2); }
-  PRE (R_2_0b) {
+  PRE (R_2_20b) {
     FIELD_TV (block_name, 2);
     FIELD_2RD (ins_pt, 10);
     FIELD_2RD_1 (scale, 41);
     FIELD_RD (rotation, 50);
   }
-  VERSIONS (R_2_0b, R_11) {
+  VERSIONS (R_2_20b, R_11) {
     DECODER { FIELD_VALUE (has_attribs) = R11FLAG (FLAG_R11_HAS_ATTRIBS) ? 1 : 0; }
     FIELD_HANDLE (block_header, 2, 2);
     FIELD_2RD (ins_pt, 10)
@@ -169,7 +169,7 @@
     FIELD_B (has_attribs, 0); // 66 above
   }
 
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       if (FIELD_VALUE (has_attribs))
         FIELD_BL (num_owned, 0);
@@ -190,7 +190,7 @@
 
   //Spec typo? Spec says "2004:" but I think it should be "2004+:"
   // just like field num_owned (AND just like in MINSERT)
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
       if (FIELD_VALUE (has_attribs))
         {

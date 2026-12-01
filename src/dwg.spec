@@ -33,7 +33,7 @@ DWG_ENTITY (TEXT)
     FIELD_2RD (ins_pt, 10);
     DXF { VALUE_RD (_ent->elevation_r11, 30); }
     FIELD_RD (height, 40);
-    PRE (R_2_0)
+    PRE (R_2_20)
       FIELD_RD (oblique_angle, 51);
     FIELD_TV (text_value, 1);
     if (R11OPTS (1))
@@ -401,7 +401,7 @@ DWG_ENTITY (ATTRIB)
     FIELD_BS0 (field_length, 73);
     FIELD_BS0 (vert_alignment, 74);
     LOG_VERT_ALIGNMENT
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_B (lock_position_flag, 280);
     }
   }
@@ -429,7 +429,7 @@ DWG_ENTITY (ATTRIB)
     FIELD_BS0 (field_length, 0);
     FIELD_RC (flags, 0); // 1 invisible, 2 constant, 4 verify, 8 preset
     LOG_FLAG_ATTDEF
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_B (lock_position_flag, 0); // 70
     }
   }
@@ -642,7 +642,7 @@ DWG_ENTITY (ATTDEF)
       FIELD_BS0 (field_length, 73); // unused
       FIELD_BS0 (vert_alignment, 74);
     }
-    SINCE (R_2004a) {
+    SINCE (R_2004) {
       FIELD_RC (is_locked_in_block, 280);
       // SUBCLASS (AcDbXrecord);
       // FIELD_RC (keep_duplicate_records, 280);
@@ -674,7 +674,7 @@ DWG_ENTITY (ATTDEF)
     FIELD_BS (field_length, 0); //DXF 73, unused
     FIELD_RC (flags, 0); // 1 invisible, 2 constant, 4 verify, 8 preset
     LOG_FLAG_ATTDEF
-    SINCE (R_2007a)
+    SINCE (R_2007)
       FIELD_B (lock_position_flag, 0);
     // XRECORD subclass
     SINCE (R_2010b) {
@@ -696,11 +696,11 @@ DWG_ENTITY (BLOCK)
 
   SUBCLASS (AcDbBlockBegin);
 #ifndef IS_DXF
-  PRE (R_2_0b) {
+  PRE (R_2_20b) {
     FIELD_TV (name, 2);
     FIELD_2RD (base_pt, 10);
   }
-  VERSIONS (R_2_0b, R_11) {
+  VERSIONS (R_2_20b, R_11) {
     FIELD_2RD (base_pt, 10);
     if (R11OPTS (2))
       FIELD_TV (xref_pname, 1);
@@ -716,7 +716,7 @@ DWG_ENTITY (BLOCK)
   }
 #endif
 #ifdef IS_DXF
-  VERSIONS (R_2_0b, R_11)
+  VERSIONS (R_2_20b, R_11)
   {
     Dwg_Object_BLOCK_HEADER *_hdr = NULL;
     Dwg_Object *hdr
@@ -929,7 +929,7 @@ DWG_ENTITY (MINSERT)
   }
   FIELD_B (has_attribs, 0); // 66 above
 
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       if (FIELD_VALUE (has_attribs))
         FIELD_BL (num_owned, 0);
@@ -951,7 +951,7 @@ DWG_ENTITY (MINSERT)
       }
   }
 
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
     if (FIELD_VALUE (has_attribs))
       {
@@ -1283,7 +1283,7 @@ DWG_ENTITY (POLYLINE_2D)
     }
     FIELD_BE (extrusion, 210);
 
-    SINCE (R_2004a) {
+    SINCE (R_2004) {
       FIELD_BL (num_owned, 0);
     }
   }
@@ -1295,7 +1295,7 @@ DWG_ENTITY (POLYLINE_2D)
       FIELD_HANDLE (last_vertex, 4, 0);
     }
 
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
       HANDLE_VECTOR (vertex, num_owned, 3, 0);
     }
@@ -1347,7 +1347,7 @@ DWG_ENTITY (POLYLINE_3D)
     FIELD_RC (flag, 0);
     LOG_FLAG_POLYLINE
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_BL (num_owned, 0);
   }
 
@@ -1357,7 +1357,7 @@ DWG_ENTITY (POLYLINE_3D)
       FIELD_HANDLE (first_vertex, 4, 0);
       FIELD_HANDLE (last_vertex, 4, 0);
     }
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
       HANDLE_VECTOR (vertex, num_owned, 3, 0);
     }
@@ -1594,7 +1594,7 @@ DWG_ENTITY_END
       FIELD_BD1 (lspace_factor, 41);                                          \
       FIELD_BD (act_measurement, 42);                                         \
     }                                                                         \
-    SINCE (R_2007a)                                                           \
+    SINCE (R_2007)                                                           \
     {                                                                         \
       FIELD_B (unknown, 73); /* always 0 */                                   \
       FIELD_B (flip_arrow1, 74);                                              \
@@ -2101,7 +2101,7 @@ DWG_ENTITY (POLYLINE_PFACE)
     FIELD_BS (numfaces, 72);
   }
 
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_BL (num_owned, 0);
   }
 
@@ -2111,7 +2111,7 @@ DWG_ENTITY (POLYLINE_PFACE)
       FIELD_HANDLE (first_vertex, 4, 0);
       FIELD_HANDLE (last_vertex, 4, 0);
     }
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
       HANDLE_VECTOR (vertex, num_owned, 4, 0);
     }
@@ -2172,7 +2172,7 @@ DWG_ENTITY (POLYLINE_MESH)
     FIELD_BS (n_density, 74);
   }
 
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_BL (num_owned, 0);
   }
 
@@ -2182,7 +2182,7 @@ DWG_ENTITY (POLYLINE_MESH)
       FIELD_HANDLE (first_vertex, 4, 0);
       FIELD_HANDLE (last_vertex, 4, 0);
     }
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
       VALUEOUTOFBOUNDS (num_owned, 100000)
       HANDLE_VECTOR (vertex, num_owned, 4, 0);
@@ -2253,13 +2253,13 @@ DWG_ENTITY_END
 DWG_ENTITY (SHAPE)
 
   SUBCLASS (AcDbShape)
-  PRE (R_2_0) {
+  PRE (R_2_20) {
     FIELD_2RD (ins_pt, 10);
     FIELD_RD (scale, 40);
     FIELD_RD (rotation, 50);
     FIELD_RS (style_id, 0); // => shapename
   }
-  VERSIONS (R_2_0, R_11) {
+  VERSIONS (R_2_20, R_11) {
     FIELD_2RD (ins_pt, 10);
     FIELD_RD (scale, 40);
     DXF {
@@ -2418,7 +2418,7 @@ DWG_ENTITY (VIEWPORT)
       FIELD_2RD (SNAPUNIT, 14);
       FIELD_2RD (GRIDUNIT, 15);
       FIELD_BS (circle_zoom, 72);
-      SINCE (R_2007a) {
+      SINCE (R_2007) {
         FIELD_BS (grid_major, 61);
       }
     }
@@ -2437,10 +2437,10 @@ DWG_ENTITY (VIEWPORT)
       FIELD_3BD (ucsydir, 112);
       FIELD_BS (UCSORTHOVIEW, 79);
       FIELD_BD (ucs_elevation, 146);
-      SINCE (R_2004a) {
+      SINCE (R_2004) {
         FIELD_BS (shadeplot_mode, 170);
       }
-      SINCE (R_2007a) {
+      SINCE (R_2007) {
         FIELD_BS (grid_major, 61);
       }
     } else {
@@ -2451,7 +2451,7 @@ DWG_ENTITY (VIEWPORT)
       FIELD_3BD (ucsydir, 112);
       FIELD_BD (ucs_elevation, 146);
       FIELD_BS (UCSORTHOVIEW, 79);
-      SINCE (R_2004a) {
+      SINCE (R_2004) {
         FIELD_BS (shadeplot_mode, 170);
       }
     }
@@ -2460,7 +2460,7 @@ DWG_ENTITY (VIEWPORT)
     FIELD_HANDLE (visualstyle, 5, 348);
   }
 
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     FIELD_B (use_default_lights, 292);
     FIELD_RC (default_lighting_type, 282);
     FIELD_BD (brightness, 141);
@@ -2472,22 +2472,22 @@ DWG_ENTITY (VIEWPORT)
   VERSIONS (R_13b1, R_14) {
     FIELD_HANDLE (vport_entity_header, 5, 0); // => VX
   }
-  VERSIONS (R_2000b, R_2002) {
+  VERSIONS (R_2000b, R_2000i) {
     HANDLE_VECTOR (frozen_layers, num_frozen_layers, 5, 331); // hard pointer in DWG
     FIELD_HANDLE (clip_boundary, 5, 340);
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     HANDLE_VECTOR (frozen_layers, num_frozen_layers, 4, 331); // soft pointer
     FIELD_HANDLE (clip_boundary, 5, 340);
   }
-  VERSIONS (R_2000b, R_2002) {
+  VERSIONS (R_2000b, R_2000i) {
     FIELD_HANDLE (vport_entity_header, 5, 0);  // => VX
   }
   SINCE (R_2000b) {
     FIELD_HANDLE (named_ucs, 5, 345);
     FIELD_HANDLE (base_ucs, 5, 346);
   }
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     FIELD_HANDLE (background, 4, 332);
     FIELD_HANDLE (visualstyle, 5, 0);
     FIELD_HANDLE (shadeplot, 4, 333);
@@ -2891,12 +2891,12 @@ DWG_ENTITY (MTEXT)
   DXF {
     FIELD_BD (text_height, 40);
     FIELD_BD (rect_width, 41);
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_BD (rect_height, 46);
     }
   } else {
     FIELD_BD (rect_width, 41);
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_BD (rect_height, 46);
     }
     FIELD_BD (text_height, 40);
@@ -2924,7 +2924,7 @@ DWG_ENTITY (MTEXT)
       FIELD_BD (linespace_factor, 44);
       FIELD_B (unknown_b0, 0);
     }
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       FIELD_BL0 (bg_fill_flag, 90);
       // 0x10 (text frame) also has the background fields since R2018
@@ -3185,7 +3185,7 @@ DWG_TABLE (BLOCK_HEADER)
         HANDLE_VECTOR (inserts, num_inserts, 4, 331);
         VALUE_TFF ("}", 102);
       }
-    SINCE (R_2007a) // AC1020 aka R_2006
+    SINCE (R_2007) // AC1020 aka R_2006
       {
         FIELD_BS (insert_units, 70);
         FIELD_B (explodable, 280);
@@ -3238,7 +3238,7 @@ DWG_TABLE (BLOCK_HEADER)
                           FIELD_VALUE (blkisxref) << 2 |
                           FIELD_VALUE (xrefoverlaid) << 3;
   }
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     if (!FIELD_VALUE (blkisxref) && !FIELD_VALUE (xrefoverlaid))
       {
         FIELD_BL (num_owned, 0);
@@ -3266,7 +3266,7 @@ DWG_TABLE (BLOCK_HEADER)
         }
     }
 
-  SINCE (R_2007a) // AC1020 aka R_2006
+  SINCE (R_2007) // AC1020 aka R_2006
     {
       FIELD_BS (insert_units, 70);
       FIELD_B (explodable, 280);
@@ -3286,7 +3286,7 @@ DWG_TABLE (BLOCK_HEADER)
           FIELD_HANDLE (last_entity, 4, 0);
         }
     }
-  IF_FREE_OR_SINCE (R_2004a)
+  IF_FREE_OR_SINCE (R_2004)
     {
       if (FIELD_VALUE (num_owned) < 0xf00000) {
         HANDLE_VECTOR (entities, num_owned, 3, 0);
@@ -3468,7 +3468,7 @@ DWG_TABLE (LAYER)
   SINCE (R_2000b) {
     FIELD_HANDLE (plotstyle, 5, 0);
   }
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     ENCODER {
 #ifndef DEBUG_CLASSES
       // Keep a material that is written (usually "Global"). Only clear a
@@ -3510,7 +3510,7 @@ DWG_TABLE (LAYER)
     SINCE (R_2000b) {
       FIELD_HANDLE (plotstyle, 5, 390);
     }
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_HANDLE (material, 5, 347);
     }
   }
@@ -3882,7 +3882,7 @@ DWG_TABLE (VIEW)
   SINCE (R_2000b) {
     FIELD_RC (render_mode, 281);
   }
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     IF_ENCODE_FROM_EARLIER {
       FIELD_VALUE (use_default_lights) = 1;
       FIELD_VALUE (default_lightning_type) = 1;
@@ -3918,13 +3918,13 @@ DWG_TABLE (VIEW)
     }
   }
 
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     FIELD_B (is_camera_plottable, 73);
   }
   SINCE (R_13b1) {
     START_OBJECT_HANDLE_STREAM;
   }
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     FIELD_HANDLE0 (livesection, 4, 334); // a SECTIONOBJECT?
   }
 
@@ -4068,7 +4068,7 @@ DWG_TABLE (VPORT)
       FIELD_RS (UCSORTHOVIEW, 79);
       FIELD_RD (ucs_elevation, 146);
     }
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       FIELD_HANDLE0 (background, 4, 332);
       FIELD_HANDLE0 (visualstyle, 5, 348);
       FIELD_RS (grid_flags, 60);
@@ -4144,7 +4144,7 @@ DWG_TABLE (VPORT)
       SINCE (R_2000b) {
         FIELD_RC (render_mode, 281);
       }
-      SINCE (R_2007a) {
+      SINCE (R_2007) {
         IF_ENCODE_FROM_EARLIER {
           FIELD_VALUE (use_default_lights) = 1;
           FIELD_VALUE (default_lightning_type) = 1;
@@ -4155,7 +4155,7 @@ DWG_TABLE (VPORT)
         VERSIONS (R_13b1, R_2004) {
           FIELD_HANDLE (sun, 3, 361);
         }
-        SINCE (R_2007a) {
+        SINCE (R_2007) {
           FIELD_HANDLE (background, 4, 332); //soft ptr
           FIELD_HANDLE (visualstyle, 5, 348); //hard ptr
           FIELD_HANDLE (sun, 3, 361); //hard owner
@@ -4194,7 +4194,7 @@ DWG_TABLE (VPORT)
         FIELD_BS (UCSORTHOVIEW, 79);
       }
 
-      SINCE (R_2007a) {
+      SINCE (R_2007) {
         FIELD_BS (grid_flags, 60);
         FIELD_BS (grid_major, 61);
       }
@@ -4418,7 +4418,7 @@ DWG_TABLE (DIMSTYLE)
       FIELD_BD0 (DIMTM, 48);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_BD0 (DIMFXL, 49);
       FIELD_BD0 (DIMJOGANG, 50);
@@ -4443,7 +4443,7 @@ DWG_TABLE (DIMSTYLE)
       FIELD_BS0 (DIMAZIN, 79);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_BS (DIMARCSYM, 0);
     }
@@ -4492,7 +4492,7 @@ DWG_TABLE (DIMSTYLE)
       FIELD_HANDLE (DIMTXSTY, 5, 340);
     }
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
       FIELD_B (DIMFXLON, 0);
     }
@@ -4529,7 +4529,7 @@ DWG_TABLE (DIMSTYLE)
       FIELD_HANDLE (DIMBLK1, 5, 343); /* Arrow 1 */
       FIELD_HANDLE (DIMBLK2, 5, 344); /* Arrow 2 */
     }
-  IF_FREE_OR_SINCE (R_2007a)
+  IF_FREE_OR_SINCE (R_2007)
     {
       FIELD_HANDLE (DIMLTYPE, 5, 345);
       FIELD_HANDLE (DIMLTEX1, 5, 346);
@@ -4760,7 +4760,7 @@ DWG_ENTITY (HATCH)
 
   SUBCLASS (AcDbHatch)
 #if !defined (IS_DXF) && !defined (IS_INDXF)
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,_obj);
     }
@@ -5005,7 +5005,7 @@ DWG_ENTITY (HATCH)
   FIELD_2RD_VECTOR (seeds, num_seeds, 10);
 #endif
 #ifdef IS_DXF
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       if (_obj->is_gradient_fill)
         error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,_obj);
@@ -5048,7 +5048,7 @@ DWG_ENTITY (MPOLYGON)
   FIELD_BS (style, 75); // 0=normal (odd parity); 1=outer; 2=whole //??
 
 #if !defined (IS_DXF) && !defined (IS_INDXF)
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,(Dwg_Entity_HATCH *)_obj);
     }
@@ -5261,7 +5261,7 @@ DWG_ENTITY (MPOLYGON)
   //VALUEOUTOFBOUNDS (num_seeds, 10000)
   //FIELD_2RD_VECTOR (seeds, num_seeds, 10);
 #ifdef IS_DXF
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       if (_obj->is_gradient_fill)
         error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,(Dwg_Entity_HATCH *)_obj);
@@ -5432,7 +5432,7 @@ DWG_OBJECT (PLOTSETTINGS)
   FIELD_BS (plot_type, 0);
   FIELD_2BD_1 (plot_window_ll, 48);
   FIELD_2BD_1 (plot_window_ur, 140);
-  UNTIL (R_2002) {
+  UNTIL (R_2000i) {
     ENCODER {
       if (_obj->plotview && !_obj->plotview_name)
         {
@@ -5489,14 +5489,14 @@ DWG_OBJECT (PLOTSETTINGS)
   FIELD_BS (std_scale_type, 75);
   FIELD_BD (std_scale_factor, 147);
   FIELD_2BD_1 (paper_image_origin, 148);
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       FIELD_BS (shadeplot_type, 76);
       FIELD_BS (shadeplot_reslevel, 77);
       FIELD_BS (shadeplot_customdpi, 78);
     }
   START_OBJECT_HANDLE_STREAM;
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     FIELD_HANDLE (shadeplot, 4, 333);
   }
 DWG_OBJECT_END
@@ -5525,7 +5525,7 @@ DWG_OBJECT (LAYOUT)
   FIELD_BS (plotsettings.plot_type, 0);
   FIELD_2BD_1 (plotsettings.plot_window_ll, 48);
   FIELD_2BD_1 (plotsettings.plot_window_ur, 140);
-  UNTIL (R_2002) {
+  UNTIL (R_2000i) {
     ENCODER {
       if (_obj->plotsettings.plotview && !_obj->plotsettings.plotview_name)
         {
@@ -5580,13 +5580,13 @@ DWG_OBJECT (LAYOUT)
   FIELD_BS (plotsettings.std_scale_type, 75);
   FIELD_BD (plotsettings.std_scale_factor, 147);
   FIELD_2BD_1 (plotsettings.paper_image_origin, 148);
-  SINCE (R_2004a)
+  SINCE (R_2004)
     {
       FIELD_BS (plotsettings.shadeplot_type, 76);
       FIELD_BS (plotsettings.shadeplot_reslevel, 77);
       FIELD_BS (plotsettings.shadeplot_customdpi, 78);
     }
-  SINCE (R_2007a) {
+  SINCE (R_2007) {
     FIELD_HANDLE (plotsettings.shadeplot, 4, 333); // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   }
 
@@ -5614,7 +5614,7 @@ DWG_OBJECT (LAYOUT)
   FIELD_3DPOINT (EXTMIN, 0);
   FIELD_3DPOINT (EXTMAX, 0);
 
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     FIELD_BL (num_viewports, 0);
     VALUEOUTOFBOUNDS (num_viewports, 10000)
   }
@@ -5625,7 +5625,7 @@ DWG_OBJECT (LAYOUT)
   FIELD_HANDLE0 (base_ucs, 5, 346);
   FIELD_HANDLE0 (named_ucs, 5, 345);
 
-  SINCE (R_2004a) {
+  SINCE (R_2004) {
     HANDLE_VECTOR (viewports, num_viewports, 4, 0);
   }
   DXF {
@@ -6290,7 +6290,7 @@ DWG_OBJECT_END
 /* removed: TABLE_value_fields - now in dwg_spec_shared.h */
 #if 0
 #define TABLE_value_fields_REMOVED(value)                                     \
-  PRE (R_2007a) { FIELD_VALUE (value.data_type) &= ~0x200; }                   \
+  PRE (R_2007) { FIELD_VALUE (value.data_type) &= ~0x200; }                   \
   LATER_VERSIONS { FIELD_BL (value.format_flags, 93); }                       \
   FIELD_BL (value.data_type, 90);                                             \
   if (!(dat->version >= R_2007 && FIELD_VALUE (value.format_flags) & 1))      \
@@ -6329,7 +6329,7 @@ DWG_OBJECT_END
           LOG_ERROR ("Unknown data type in TABLE entity: \"kResBuf\".\n")     \
           break;                                                              \
         case 512: /* kGeneral since r2007*/                                   \
-          SINCE (R_2007a) { FIELD_BL (value.data_size, 0); }                   \
+          SINCE (R_2007) { FIELD_BL (value.data_size, 0); }                   \
           else                                                                \
           {                                                                   \
             LOG_ERROR (                                                       \
@@ -6347,7 +6347,7 @@ DWG_OBJECT_END
           /*return DWG_ERR_INVALIDTYPE; */                                    \
         }                                                                     \
     }                                                                         \
-  SINCE (R_2007a)                                                              \
+  SINCE (R_2007)                                                              \
   {                                                                           \
     FIELD_BL (value.unit_type, 94);                                           \
     FIELD_T (value.format_string, 300);                                       \
@@ -6362,7 +6362,7 @@ DWG_OBJECT (FIELD)
   FIELD_T (id, 1);
   FIELD_T (code, 2); // and code 3 for subsequent >255 chunks
   DXF {
-    PRE (R_2007a) {
+    PRE (R_2007) {
       FIELD_TV (format, 4);
     }
   }
@@ -6377,7 +6377,7 @@ DWG_OBJECT (FIELD)
     HANDLE_VECTOR (objects, num_objects, 5, 331);
   }
 #ifndef IS_DXF
-  PRE (R_2007a) {
+  PRE (R_2007) {
     FIELD_TV (format, 4);
   }
 #endif
@@ -6389,7 +6389,7 @@ DWG_OBJECT (FIELD)
   //DEBUG_HERE_OBJ
   FIELD_T (evaluation_error_msg, 300);
 #ifdef IS_DXF
-  PRE (R_2007a) { TABLE_value_fields (value) }
+  PRE (R_2007) { TABLE_value_fields (value) }
 #else
   TABLE_value_fields (value)
 #endif
@@ -6419,7 +6419,7 @@ DWG_OBJECT (FIELD)
   REPEAT_BLOCK
       SUB_FIELD_T (childval[rcount1],key, 6);
       TABLE_value_fields (childval[rcount1].value)
-      DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } }
+      DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } }
       if (error & DWG_ERR_INVALIDTYPE)
         {
           JSON_END_REPEAT (childval);
@@ -6429,7 +6429,7 @@ DWG_OBJECT (FIELD)
   END_REPEAT_BLOCK
   END_REPEAT (childval)
   DXF {
-    SINCE (R_2007a) {
+    SINCE (R_2007) {
       VALUE_TFF ("ACFD_FIELD_VALUE", 7);
       TABLE_value_fields (value)
       VALUE_TFF ("ACVALUE_END", 304);

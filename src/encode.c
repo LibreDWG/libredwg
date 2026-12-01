@@ -1561,7 +1561,7 @@ static void
 calc_preR13_ctrl_flags_r11 (Dwg_Data *restrict dwg, Dwg_Section *tbl, int i)
 {
   const Dwg_Version_Type ver = dwg->header.version;
-  /* TODO Saved by R_2_0 is unknown */
+  /* TODO Saved by R_2_20 is unknown */
   /* TODO Drawings from AutoCAD release distribution had increasing numbers */
   if (ver <= R_2_10)
     {
@@ -2034,7 +2034,7 @@ encode_template (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   int error = 0;
   struct _dwg_template *_obj = &dwg->Template;
   Dwg_Section_Type sec_id;
-  SINCE (R_2004a)
+  SINCE (R_2004)
   sec_id = SECTION_TEMPLATE;
   else sec_id = (Dwg_Section_Type)SECTION_TEMPLATE_R13;
 
@@ -2178,7 +2178,7 @@ encode_r13_thumbnail (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
         // the content above. Adding a second one would grow the Preview
         // section by 16 bytes on every round-trip. For r13-r2000 the END
         // sentinel is separate from thumbnail.size, so it must be written.
-        PRE (R_2004a)
+        PRE (R_2004)
         {
           write_sentinel (dat, DWG_SENTINEL_THUMBNAIL_END);
         }
@@ -2207,7 +2207,7 @@ encode_header_vars (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   size_t size_adr;
   Dwg_Section_Type sec_id;
   BITCODE_RLL address;
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     sec_id = SECTION_HEADER;
   }
@@ -2228,7 +2228,7 @@ encode_header_vars (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   size_adr = dat->byte;
   bit_write_RL (dat, 540); // Size placeholder
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     // R2007+: use split streams (main, handle, string).
     // The section layout after sentinel+size+hsize+bitsize is:
@@ -2331,7 +2331,7 @@ encode_header_vars (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   // R2010 (maint > 3) and R2018+: the size excludes the 4 byte bitsize_hi
   // word after it, as ODA does. Else ODA computes a CRC over 4 bytes too
   // many and rejects the file with "CRC does not match".
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     if ((dat->version >= R_2010 && dwg->header.maint_version > 3)
         || dat->version >= R_2018)
@@ -2372,7 +2372,7 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   Dwg_Section_Type sec_id;
   size_t size_adr;
   size_t hsize_adr = 0, bitsize_adr = 0, data_start = 0;
-  SINCE (R_2004a)
+  SINCE (R_2004)
   sec_id = SECTION_CLASSES;
   else sec_id = (Dwg_Section_Type)SECTION_CLASSES_R13;
   LOG_INFO ("\n=======> Classes: %4zu (%d)\n", dat->byte, dwg->num_classes);
@@ -2388,7 +2388,7 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   size_adr = dat->byte;  // Size position
   bit_write_RL (dat, 0); // Size placeholder
 
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     if ((dat->version >= R_2010 && dwg->header.maint_version > 3)
         || dat->version >= R_2018)
@@ -2415,7 +2415,7 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     bit_write_B (dat, 1);
     LOG_TRACE ("btrue: " FORMAT_B " [B]\n", 1);
   }
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     // R2007+ classes use split streams: main stream for non-string fields,
     // separate string stream for class name strings.
@@ -2432,7 +2432,7 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                    klass->number, klass->proxyflag, klass->dxfname,
                    klass->cppname, klass->appname, klass->is_zombie,
                    klass->item_class_id);
-        SINCE (R_2004a)
+        SINCE (R_2004)
         {
           if (!klass->dwg_version)
             {
@@ -2499,7 +2499,7 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                    klass->number, klass->proxyflag, klass->dxfname,
                    klass->cppname, klass->appname, klass->is_zombie,
                    klass->item_class_id);
-        SINCE (R_2004a)
+        SINCE (R_2004)
         {
           if (!klass->dwg_version)
             {
@@ -2554,7 +2554,7 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   dwg->header.section[sec_id].size
       = (dat->byte - dwg->header.section[sec_id].address) & 0xFFFFFFFF;
   LOG_TRACE ("       Classes (end): %4zu\n", dat->byte);
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     // AutoCAD ends the r2004+ AcDb:Classes section with 8 zero bytes. The
     // 0x0dca belongs at the start of AcDb:AcDbObjects.
@@ -2594,7 +2594,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   /*------------------------------------------------------------
    * Objects
    */
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     sec_id = SECTION_OBJECTS;
     bit_chain_alloc (&sec_dat[sec_id]);
@@ -2668,7 +2668,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
                  i, omap[i].handle, omap[i].index);
     }
 
-  UNTIL (R_2002)
+  UNTIL (R_2000i)
   {
     dwg->objfreespace.objects_address = dat->byte & UINT32_MAX;
   }
@@ -2703,7 +2703,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
         }
         // change the address to the linearly sorted one
 #ifndef NDEBUG
-      PRE (R_2004a)
+      PRE (R_2004)
       {
         assert (dat->byte);
       }
@@ -2750,7 +2750,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
    * split into chunks of max. 2030
    */
   LOG_INFO ("\n=======> Object Map: %4zu\n", dat->byte);
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     sec_id = SECTION_HANDLES;
     bit_chain_init_dat (&sec_dat[sec_id], (8 * dwg->num_objects) + 32, dat);
@@ -2842,7 +2842,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   if (ckr_missing)
     {
 #ifndef NDEBUG
-      PRE (R_2004a)
+      PRE (R_2004)
       {
         assert (size_adr);
       }
@@ -2869,7 +2869,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       assert (dat->chain[0] == 'A');
       assert (dat->chain[1] == 'C');
     }
-  PRE (R_2004a)
+  PRE (R_2004)
   {
     assert (dat->byte);
   }
@@ -3155,10 +3155,10 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   if (dwg->header.from_version && dwg->header.from_version < R_2000
       && dwg->header.version >= R_2000 && !(dwg->opts & DWG_OPTS_INJSON))
     upconvert_standard_names (dwg);
-  if (dwg->header.from_version >= R_2004a && dwg->header.version <= R_2000
+  if (dwg->header.from_version >= R_2004 && dwg->header.version <= R_2000
       && dwg->header.version >= R_13b1 && !(dwg->opts & DWG_OPTS_IN))
     link_owned_entities (dwg);
-  if (dwg->header.from_version >= R_2004a && dwg->header.version <= R_2000
+  if (dwg->header.from_version >= R_2004 && dwg->header.version <= R_2000
       && !(dwg->opts & DWG_OPTS_IN))
     fix_mtext_hatch (dwg);
   if (dwg_supports_eed (dwg) && dwg->header.version < R_2010
@@ -3271,11 +3271,11 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       _obj->blocks_size = 0x40000000;
     if (!_obj->extras_size)
       _obj->extras_size = 0x80000000;
-    VERSIONS (R_2_0b, R_13b1)
+    VERSIONS (R_2_20b, R_13b1)
     {
       _obj->numentity_sections = 3;
     }
-    SINCE (R_2004a)
+    SINCE (R_2004)
     {
       if (!_obj->r2004_header_address)
         _obj->r2004_header_address = 128;
@@ -3332,7 +3332,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         }
     }
 
-    SINCE (R_2_0b)
+    SINCE (R_2_20b)
     {
       if (!dwg->header.section
           || dwg->header.version != dwg->header.from_version)
@@ -3372,7 +3372,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     // (model space) even though they belong to non-model-space blocks.
     // Fix up entmode based on the ownership chain so the section
     // assignment logic can place them correctly.
-    if (dat->version >= R_2_0b && dat->version < R_13b1)
+    if (dat->version >= R_2_20b && dat->version < R_13b1)
       {
         for (BITCODE_BL k = 0; k < dwg->num_objects; k++)
           {
@@ -3473,7 +3473,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
           }
       }
 
-    PRE (R_2_0b)
+    PRE (R_2_20b)
     {
       // patch these numbers into the header
       BITCODE_RL dwg_size = dat->byte & 0xFFFFFFFF;
@@ -3490,7 +3490,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       LOG_TRACE ("Wrote %u bytes\n", (unsigned)dwg_size);
       return error;
     }
-    SINCE (R_2_0b)
+    SINCE (R_2_20b)
     {
       BITCODE_RL num_block_entities, num_extra_entities;
 
@@ -3515,7 +3515,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       // encode block entities
       write_sentinel (dat, DWG_SENTINEL_R11_BLOCK_ENTITIES_BEGIN);
       dwg->header.blocks_start = dat->byte & 0xFFFFFFFF;
-      if (dat->version >= R_2_0b
+      if (dat->version >= R_2_20b
           && (first_block = dwg_find_first_type (dwg, DWG_TYPE_BLOCK)))
         {
           num_block_entities = encode_preR13_entities (BLOCKS_SECTION_INDEX,
@@ -3598,7 +3598,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         bit_write_RS (dat, crc);
       }
     }
-    VERSIONS (R_2_0b, R_9c1)
+    VERSIONS (R_2_20b, R_9c1)
     {
       LOG_TRACE ("@0x%zx ->", dat->byte);
       dat->byte = hdr_offset + (3 * 8);
@@ -3738,7 +3738,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                                &dwg->header.num_sections,
                                SECTION_THUMBNAIL_R13, SECTION_HANDLES_R13);
         }
-        SINCE (R_2004a)
+        SINCE (R_2004)
         {
           section_move_top ((Dwg_Section_Type_r13 *)&section_order,
                             &dwg->header.num_sections, SECTION_THUMBNAIL_R13);
@@ -3839,7 +3839,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   } // VERSIONS (R_13b1, R_2004)
 
   /* r2004 file header (compressed + encrypted) */
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
     LOG_INFO ("\n");
     // Preserve sec_dat entries already populated by the VERSIONS block
@@ -3871,7 +3871,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       /* End of the file */
       dat->size = dat->byte;
 
-  SINCE (R_2004a)
+  SINCE (R_2004)
   {
 #ifdef __cplusplus
     int type;
@@ -4995,7 +4995,7 @@ r2007_written:
   dat->size = dat->byte;
   LOG_INFO ("\nFinal DWG size: %u\n", (unsigned)dat->size);
 
-  UNTIL (R_2002)
+  UNTIL (R_2000i)
   {
     /* Patch section addresses */
     assert (section_address);
@@ -5577,7 +5577,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
           continue;
         }
       // check if block/extras or entity member
-      if (dat->version >= R_2_0b && section == ENTITIES_SECTION_INDEX)
+      if (dat->version >= R_2_20b && section == ENTITIES_SECTION_INDEX)
         {
           // but belongs to a block
           if (obj->fixedtype == DWG_TYPE_BLOCK)
@@ -5675,7 +5675,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                 }
             }
         }
-      else if (dat->version >= R_2_0b && section == BLOCKS_SECTION_INDEX)
+      else if (dat->version >= R_2_20b && section == BLOCKS_SECTION_INDEX)
         {
           if (obj->fixedtype == DWG_TYPE_BLOCK)
             {
@@ -5847,7 +5847,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       LOG_INFO ("===========================\n"
                 "Entity %s, number: %d, Addr: %" PRIuSIZE " (0x%zx)\n",
                 obj->name, obj->index, obj->address, dat->byte);
-      PRE (R_2_0b)
+      PRE (R_2_20b)
       {
         bit_write_RS (dat, obj->type);
         LOG_INFO ("type: %d [RS]\n", obj->type);
@@ -5874,7 +5874,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
 
       // Pre-r13 entities imported from DXF need opts_r11 and flag_r11 computed
       // from field values since they're not stored in DXF format.
-      SINCE (R_2_0b)
+      SINCE (R_2_20b)
       {
         PRE (R_13b1)
         {
@@ -6339,7 +6339,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       else if (!in_blocks && obj->fixedtype == DWG_TYPE_BLOCK)
         in_blocks = true;
 
-      SINCE (R_2_0b)
+      SINCE (R_2_20b)
       {
         // patchup size
         // Pre-R13 entity sizes are fixed. Still always recalculate after
@@ -6587,7 +6587,7 @@ dwg_encode_add_object (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   const bool raw_unknown = can_emit_raw_unknown (dwg, obj);
   BITCODE_BL raw_handlestream_size = 0;
 
-  PRE (R_2004a)
+  PRE (R_2004)
   {
     if (!address)
       return DWG_ERR_INVALIDDWG;
@@ -7309,7 +7309,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
                          data->u.eed_0.string);
             }
         }
-        SINCE (R_2007a)
+        SINCE (R_2007)
         {
           // from ASCII DWG or JSON, DXF
           if (!data->u.eed_0.is_tu)
@@ -7637,7 +7637,7 @@ dwg_encode_entity (Dwg_Object *restrict obj, Bit_Chain *dat,
   hdl_dat->version = dat->version;
   hdl_dat->opts = dat->opts;
 
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     // Only copy dat to str_dat if str_dat is the same buffer (pre-split).
     // With split streams, str_dat has its own allocated chain.
@@ -7656,7 +7656,7 @@ dwg_encode_entity (Dwg_Object *restrict obj, Bit_Chain *dat,
     {
       obj->hdlpos = (obj->address * 8) + obj->bitsize;
     }
-  SINCE (R_2007a)
+  SINCE (R_2007)
   {
     // The handle stream offset, i.e. end of the object, right after
     // the has_strings bit.
@@ -7884,7 +7884,7 @@ dwg_encode_object (Dwg_Object *restrict obj, Bit_Chain *dat,
     if (obj->bitsize)
       // the handle stream offset
       obj->hdlpos = (obj->address * 8) + obj->bitsize;
-    SINCE (R_2007a)
+    SINCE (R_2007)
     {
       if (obj->bitsize && str_dat != dat && str_dat->chain == dat->chain)
         obj_string_stream (dat, obj, str_dat);
@@ -7909,7 +7909,7 @@ dwg_encode_object (Dwg_Object *restrict obj, Bit_Chain *dat,
   {
     Dwg_Object_Object *_obj = obj->tio.object;
     FIELD_BL (num_reactors, 0);
-    SINCE (R_2004a)
+    SINCE (R_2004)
     {
       FIELD_B (is_xdic_missing, 0);
     }
@@ -8005,7 +8005,7 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
       switch (type)
         {
         case DWG_VT_STRING:
-          PRE (R_2007a)
+          PRE (R_2007)
           {
             if (dat->byte + 3 + rbuf->value.str.size > end)
               break;

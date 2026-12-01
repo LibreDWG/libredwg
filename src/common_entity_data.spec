@@ -19,12 +19,12 @@
   #include "spec.h"
   //Dwg_Object_Entity* _obj = _ent;
 
-  PRE (R_2_0b) {
+  PRE (R_2_20b) {
     FIELD_HANDLE (layer, 2, 8);
   }
   LATER_VERSIONS {
     PRE (R_13b1) {
-      SINCE (R_2_0b) {
+      SINCE (R_2_20b) {
         FIELD_RC (flag_r11, 0);
 #ifdef IS_DECODER
         if (_obj->flag_r11)
@@ -408,11 +408,11 @@
       FIELD_VALUE (ltype_flags) = FIELD_VALUE (isbylayerlt) ? 0 : 3;
 #endif
     }
-  SINCE (R_2004a) //ODA bug
+  SINCE (R_2004) //ODA bug
     {
       FIELD_B (is_xdic_missing, 0);
     }
-  VERSIONS (R_13b1, R_2002) //ODA bug
+  VERSIONS (R_13b1, R_2000i) //ODA bug
     {
       FIELD_B (nolinks, 0)
     }
@@ -429,7 +429,7 @@
 
   // no ENC type as it's only used once, here, and we would need to write
   // handlers for all 3 importers, and 3 exporters.
-  SINCE (R_2004a) // ENC (entity color encoding)
+  SINCE (R_2004) // ENC (entity color encoding)
     {
       BITCODE_BS flags;
 #ifdef IS_JSON
@@ -543,13 +543,13 @@
     {
       // 00 BYLAYER, 01 BYBLOCK, 10 CONTINUOUS, 11 ltype handle
       FIELD_BB (ltype_flags, 0);
-      PRE (R_2007a)
+      PRE (R_2007)
         {
           // 00 BYLAYER, 01 BYBLOCK, 10 CONTINUOUS, 11 plotstyle handle
           FIELD_BB (plotstyle_flags, 0);
         }
     }
-  SINCE (R_2007a)
+  SINCE (R_2007)
     {
 #ifndef DEBUG_CLASSES
 #ifdef IS_ENCODER

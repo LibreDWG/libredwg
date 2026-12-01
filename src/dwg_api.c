@@ -25029,9 +25029,9 @@ dwg_add_u8_input (Dwg_Data *restrict dwg, const char *restrict u8str)
 static void
 default_numheader_vars (Dwg_Data *dwg, const Dwg_Version_Type version)
 {
-  if (version < R_2_0b)
+  if (version < R_2_20b)
     ;
-  else if (version <= R_2_0b)
+  else if (version <= R_2_20b)
     dwg->header.numheader_vars = 74;
   else if (version <= R_2_22)
     dwg->header.numheader_vars = 83;
@@ -25257,7 +25257,7 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
       dwg->header_vars.PUCSYDIR = (BITCODE_3BD){ 0.0, 1.0, 0.0 };
       // PUCSNAME: (5.0.0) abs:0 [H 2]
     }
-  if (version > R_1_4 && version < R_13b1)
+  if (version > R_1_40 && version < R_13b1)
     dwg->header_vars.oldCECOLOR_lo = 15;
   if (version < R_10)
     {
@@ -26244,7 +26244,7 @@ dwg_add_ATTDEF (Dwg_Object_BLOCK_HEADER *restrict blkhdr, const double height,
                 const char *restrict default_value)
 {
   API_ADD_ENTITY (ATTDEF);
-  if (dwg->header.version < R_2_0b)
+  if (dwg->header.version < R_2_20b)
     {
       LOG_ERROR ("Invalid entity %s <r2.0b", "ATTDEF");
       API_UNADD_ENTITY;
@@ -26399,7 +26399,7 @@ dwg_add_INSERT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       LOG_ERROR ("block %s not found", name);
       return NULL;
     }
-  if (dwg->header.version < R_2_0b)
+  if (dwg->header.version < R_2_20b)
     _obj->block_name = strdup (name);
   if (dwg->header.version <= R_12)
     {

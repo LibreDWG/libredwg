@@ -281,63 +281,67 @@ typedef Dwg_Bitcode_3BD  BITCODE_BE;
 
 typedef enum DWG_VERSION_TYPE
 {
-  R_INVALID,
+  R_INVALID = -1,
   // Releases based on https://autodesk.blogs.com/between_the_lines/autocad-release-history.html
-  R_1_1,	/* MC0.0/1  MicroCAD Release 1 */
+  // and enum AcDbDwgVersion
+  R_MC0_0 = 0,	/* MC0.0/1  MicroCAD Release 1 */
+  R_1_1 = R_MC0_0,
   R_1_2,	/* AC1.2/2  AutoCAD Release 2 */
-  R_1_3,	/* AC1.3/?  AutoCAD Release 3 */
-  R_1_4,	/* AC1.40/3 AutoCAD Release 4 */
-  R_2_0b,	/* AC1.50/4 AutoCAD 2.0 beta */
-  R_2_0,	/* AC1.50/4 AutoCAD Release 5 */
-  R_2_10,	/* AC2.10/5 AutoCAD Release 6 */
-  R_2_21,	/* AC2.21/6 AutoCAD Release ? */
-  R_2_22,	/* AC2.22/7 AutoCAD Release ? */
-  R_2_4,	/* AC1001/8 AutoCAD Release ? */
-  R_2_5,	/* AC1002/9 AutoCAD Release 7 */
-  R_2_6,	/* AC1003/10 AutoCAD Release 8 */
-  R_9,		/* AC1004/0xb AutoCAD Release 9 */
-  R_9c1,	/* AC1005/0xc AutoCAD Release 9c1 */
-  R_10,		/* AC1006/0xd AutoCAD Release 10 */
-  R_11b1,	/* AC1007/0xe AutoCAD 11 beta 1 */
-  R_11b2,	/* AC1008/0xf AutoCAD 11 beta 2 */
-  R_11,		/* AC1009/0x10 AutoCAD Release 11/12 (LT R1/R2) */
+  //R_1_3,	/* AC1.3/?  AutoCAD Release 3 (unused) */
+  R_1_40 = 2,	/* AC1.40/3 AutoCAD Release 4 */
+  //R_2_20b,	/* AC1.50/4 AutoCAD 2.0 beta */
+  R_1_50 = 3,	/* AC1.50/4 AutoCAD Release 5 */
+  R_2_20b = R_1_50,
+  R_2_20 = 4,	/* AC2.20/4 AutoCAD 2.0? */
+  R_2_10 = 5,	/* AC2.10/5 AutoCAD Release 6 */
+  R_2_21 = 6,	/* AC2.21/6 AutoCAD Release ? */
+  R_2_22 = 7,	/* AC2.22/7 AutoCAD Release ? */
+  R_2_4 = 8,	/* AC1001/8 AutoCAD Release ? */
+  R_2_5 = 9,	/* AC1002/9 AutoCAD Release 7 */
+  R_2_6 = 10,	/* AC1003/10 AutoCAD Release 8 */
+  R_9 = 11,	/* AC1004/0xb AutoCAD Release 9 */
+  R_9c1 = 12,	/* AC1005/0xc AutoCAD Release 9c1 */
+  R_10 = 13,	/* AC1006/0xd AutoCAD Release 10 */
+  R_11b1 = 14,	/* AC1007/0xe AutoCAD 11 beta 1 */
+  R_11b2 = 15,	/* AC1008/0xf AutoCAD 11 beta 2 */
+  R_11 = 16,	/* AC1009/0x10 AutoCAD Release 11/12 (LT R1/R2) */
   R_12 = R_11,
   R_13b1,	/* AC1010/0x11 AutoCAD 13 beta 1 */
   R_13b2,	/* AC1011/0x12 AutoCAD 13 beta 2 */
   R_13,		/* AC1012/0x13 AutoCAD Release 13 */
   R_13c3,	/* AC1013/0x14 AutoCAD Release 13c3 */
   R_14,		/* AC1014/0x15 AutoCAD Release 14 */
-  R_2000b,	/* AC1500/0x16 AutoCAD 2000 beta */
-  R_2000,	/* AC1015/0x17 AutoCAD Release 2000 */
-  R_2000i,	/* AC1016/0x17 AutoCAD Release 2000i */
-  R_2002,	/* AC1017/0x17 AutoCAD Release 2002 */
-  R_2004a,	/* AC402a/0x18 AutoCAD 2004 alpha a */
-  R_2004b,	/* AC402b/0x18 AutoCAD 2004 alpha b */
-  R_2004c,	/* AC1018/0x18 AutoCAD 2004 beta */
-  R_2004,	/* AC1018/0x19 AutoCAD Release 2004 - 2006 */
-  //R_2005,	/* AC1019/0x19 AutoCAD 2005 */
-  //R_2006,	/* AC1020/0x19 AutoCAD 2006 */
-  R_2007a,	/* AC701a/0x19 AutoCAD 2007 alpha 1 */
-  R_2007b,	/* AC1021/0x19 AutoCAD 2007 beta */
-  R_2007,	/* AC1021/0x1b AutoCAD Release 2007 - 2009 */
-  //R_2008,	/* AC1022/0x1b AutoCAD 2008 */
-  //R_2009,	/* AC1023/0x1b AutoCAD 2009 */
-  R_2010b,	/* AC1024/0x1b AutoCAD 2009 */
-  R_2010,	/* AC1024/0x1c AutoCAD Release 2010 - 2012 */
-  //R_2011,	/* AC1025/0x1d AutoCAD 2011 */
-  //R_2012,	/* AC1026/0x1e AutoCAD 2012 */
-  R_2013b,	/* AC1027/0x1e AutoCAD 2013 beta */
-  R_2013,	/* AC1027/0x1f AutoCAD Release 2013 - 2017 */
+  R_2000b = 22,	/* AC1500/0x16 AutoCAD 2000 beta */
+  R_2000 = 23,	/* AC1015/0x17 AutoCAD 2000, Release 15 */
+  R_2000i = 24,	/* AC1800a/0x17 AutoCAD 2000i, Release 16 */
+  //R_2000i = ?,	/* AC1017/0x18 AutoCAD 2002, Release 17 */
+  //R_2004a,	/* AC402a/0x18 AutoCAD 2004 alpha a */
+  //R_2004b,	/* AC402b/0x18 AutoCAD 2004 alpha b */
+  //R_2004c,	/* AC1018/0x18 AutoCAD 2004 beta */
+  R_2004 = 25,	/* AC1018/0x19 AutoCAD Release 2004 - 2006, Release 18 */
+  R_2005 = 26,	/* AC1019/0x19 AutoCAD 2005, Release 19 */
+  //R_2006,	/* AC2100a/0x19 AutoCAD 2006, Release 20 */
+  //R_2007,	/* AC701a/0x19 AutoCAD 2007 alpha 1 */
+  //R_2007,	/* AC1021/0x19 AutoCAD 2007 beta */
+  R_2007 = 27,	/* AC1021/0x1b AutoCAD Release 2007 - 2009, Release 21 */
+  //R_2008,	/* AC1022/0x1b AutoCAD 2008, Release 22 */
+  //R_2009,	/* AC1023/0x1b AutoCAD 2009, Release 23 */
+  R_2010b = 28,	/* AC2400a/0x1b AutoCAD 2010 beta */
+  R_2010 = 29,	/* AC1024/0x1c AutoCAD 2010 - 2012, Release 24 */
+  //R_2011,	/* AC1025/0x1d AutoCAD 2011, Release 24 */
+  //R_2012,	/* AC1026/0x1e AutoCAD 2012, Release 24 */
+  R_2013b,	/* AC2700a/0x1e AutoCAD 2013 beta */
+  R_2013 = 31,	/* AC1027/0x1f AutoCAD Release 2013 - 2017, Release 25 */
   //R_2014,	/* AC1028/0x1f AutoCAD 2014 */
   //R_2015,	/* AC1029/0x1f AutoCAD 2015 */
   //R_2016,	/* AC1030/0x1f AutoCAD 2016 */
   //R_2017,	/* AC1031/0x20 AutoCAD 2017 */
-  R_2018b,	/* AC1032/0x20 AutoCAD 2018 beta */
-  R_2018,	/* AC1032/0x21 AutoCAD Release 2018 - 2021 */
-  //R_2019,	/* AC1033/0x22 AutoCAD 2019 */
-  //R_2020,	/* AC1034/0x23 AutoCAD 2020 */
-  //R_2021,	/* AC1035/0x24 AutoCAD 2021 */
-  R_2022b,	/* AC103-4 AutoCAD 2022 beta? */
+  R_2018b = 32,	/* AC3200a/0x20 AutoCAD 2018 beta */
+  R_2018 = 33,	/* AC1032/0x21 AutoCAD Release 2018 - 2021, Release 26 */
+  //R_2019,	/* AC1032/0x21 AutoCAD 2019 ? */
+  //R_2020,	/* AC1032/0x21 AutoCAD 2020 ? */
+  //R_2021,	/* AC1032/0x21 AutoCAD 2021 ?, level 2026 */
+  R_2022b,	/* AC103-4 AutoCAD 2022 beta?, seen only once */
   R_AFTER
 } Dwg_Version_Type;
 #define DWG_VERSIONS (int)(R_AFTER+1)

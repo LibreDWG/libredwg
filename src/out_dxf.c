@@ -319,7 +319,7 @@ static void dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
   if (dxf)                                                                    \
     {                                                                         \
       HEADER_9 (nam);                                                         \
-      PRE (R_2007a)                                                           \
+      PRE (R_2007)                                                           \
       VALUE_TV ((char *)value, dxf)                                           \
       LATER_VERSIONS                                                          \
       VALUE_T (value, dxf)                                                    \
@@ -329,7 +329,7 @@ static void dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
   if (dxf && !bit_empty_T (dat, (BITCODE_T)value))                            \
     {                                                                         \
       HEADER_9 (nam);                                                         \
-      PRE (R_2007a)                                                           \
+      PRE (R_2007)                                                           \
         VALUE_TV ((char *)value, dxf)                                         \
       LATER_VERSIONS                                                          \
         VALUE_T (value, dxf)                                                  \
@@ -4063,7 +4063,7 @@ dxf_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       else
         VALUE_T (dwg->dwg_class[j].appname, 3)
       VALUE_RL (dwg->dwg_class[j].proxyflag, 90);
-      SINCE (R_2004a)
+      SINCE (R_2004)
       {
         VALUE_RL (dwg->dwg_class[j].num_instances, 91);
       }
@@ -4363,7 +4363,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         ENDTAB ();
       }
   }
-  PRE (R_2004a) // nowhere found in DXF's (r11-r2000)
+  PRE (R_2004) // nowhere found in DXF's (r11-r2000)
   {
     Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_VX_CONTROL);
     if (ctrl && 0)
@@ -4526,7 +4526,7 @@ dxf_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
     }
   else
     {
-      SINCE (R_2004a)
+      SINCE (R_2004)
       {
         // first_owned_block: skip just the broken header (warn): one damaged
         // table entry must not throw away the model space. Same rationale as
@@ -5085,7 +5085,7 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           if (dxf_classes_write (dat, dwg) >= DWG_ERR_CRITICAL)
             goto fail;
         }
-      SINCE (R_2_0)
+      SINCE (R_2_20)
       {
         if (dxf_tables_write (dat, dwg) >= DWG_ERR_CRITICAL)
           goto fail;

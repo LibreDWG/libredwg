@@ -64,7 +64,7 @@ help (void)
   printf ("  -v[0-9], --verbose [0-9]  verbosity\n");
   printf ("  --as rNNNN                save as version\n");
   printf ("           Valid versions:\n");
-  printf ("             r1.4, r2.6, r2.10, r9, r10, r11, r13, r14, r2000, "
+  printf ("             r1.40, r2.6, r2.10, r9, r10, r11, r13, r14, r2000, "
           "r2004, r2007, r2010, r2013, r2018\n");
   printf ("  -o dwgfile, --file        \n");
   printf ("           --help           display this help and exit\n");
@@ -74,7 +74,7 @@ help (void)
   printf ("  -v[0-9]     verbosity\n");
   printf ("  -a rNNNN    save as version\n");
   printf ("              Valid versions:\n");
-  printf ("             r1.4, r2.6, r2.10, r9, r10, r11, r13, r14, r2000, "
+  printf ("             r1.40, r2.6, r2.10, r9, r10, r11, r13, r14, r2000, "
           "r2004, r2007, r2010, r2013, r2018\n");
   printf ("  -o dwgfile\n");
   printf ("  -h          display this help and exit\n");

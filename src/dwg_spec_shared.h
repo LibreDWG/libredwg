@@ -150,7 +150,7 @@
       FIELD_BD1 (lspace_factor, 41);                                          \
       FIELD_BD (act_measurement, 42);                                         \
     }                                                                         \
-    SINCE (R_2007a)                                                           \
+    SINCE (R_2007)                                                           \
     {                                                                         \
       FIELD_B (unknown, 73); /* always 0 */                                   \
       FIELD_B (flip_arrow1, 74);                                              \
@@ -428,7 +428,7 @@ decode_surface_extra_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *obj)
 }
 
 #  define DECODE_SURFACE_EXTRA_ACIS                                           \
-    if (SOLID_SURFACE && dat->version < R_2007a                               \
+    if (SOLID_SURFACE && dat->version < R_2007                               \
         && !FIELD_VALUE (acis_empty_bit))                                    \
       error |= decode_surface_extra_acis (dat, hdl_dat, obj);
 
@@ -772,7 +772,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
 /* ODA spec 20.4.41: the R2007+ BL and the history handle are also there for
    SAT v1. The other ACIS-like objects (ACSH_*, surfaces) do not have them. */
 #define SOLID_SAT1_R2007                                                      \
-  (dat->version >= R_2007a                                                    \
+  (dat->version >= R_2007                                                     \
    && (obj->fixedtype == DWG_TYPE_REGION                                      \
        || obj->fixedtype == DWG_TYPE__3DSOLID                                 \
        || obj->fixedtype == DWG_TYPE_BODY))
@@ -850,28 +850,28 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
           END_REPEAT (silhouettes);                                           \
         }                                                                     \
     }                                                                         \
-  ENCODER { /* AutoCAD has it set also for the surfaces with an inline SAB */           \
+  ENCODER { /* AutoCAD has it set also for the surfaces with an inline SAB */ \
     if (SOLID_SURFACE)                                                        \
       FIELD_VALUE (acis_empty_bit) = 1;                                       \
   }                                                                           \
-  /* r2004 surfaces without wireframe omit the secondary ACIS flag. */       \
-  if (!SOLID_SURFACE || dat->version != R_2004                               \
-      || FIELD_VALUE (wireframe_data_present))                               \
+  /* r2004 surfaces without wireframe omit the secondary ACIS flag. */        \
+  if (!SOLID_SURFACE || dat->version != R_2004                                \
+      || FIELD_VALUE (wireframe_data_present))                                \
     {                                                                         \
       FIELD_B (acis_empty_bit, 0);                                            \
     }                                                                         \
   else                                                                        \
-    FIELD_VALUE (acis_empty_bit) = 1;                                        \
+    FIELD_VALUE (acis_empty_bit) = 1;                                         \
   DECODE_SURFACE_EXTRA_ACIS                                                   \
   DECODE_3DSOLID_INLINE_R2013                                                 \
   if (SOLID_SURFACE_R2013 && !FIELD_VALUE (wireframe_data_present))           \
     {                                                                         \
       FIELD_B (acis_empty2, 0);                                               \
     }                                                                         \
-  else if (SOLID_VERSION2 || SOLID_SAT1_R2007                                \
-           || (SOLID_SURFACE && dat->version >= R_2007a))                    \
+  else if (SOLID_VERSION2 || SOLID_SAT1_R2007                                 \
+           || (SOLID_SURFACE && dat->version >= R_2007))                      \
     {                                                                         \
-      SINCE (R_2007a)                                                         \
+      SINCE (R_2007)                                                          \
       {                                                                       \
         FIELD_BL (num_materials, 0);                                          \
         REPEAT (num_materials, materials, Dwg_3DSOLID_material)               \
@@ -914,15 +914,15 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
       FIELD_VALUE (history_id) = NULL;                                        \
   }                                                                           \
   DXF {                                                                       \
-    SINCE (R_2007a) {                                                         \
+    SINCE (R_2007) {                                                          \
       if (!SOLID_SURFACE                                                      \
           && obj->fixedtype != DWG_TYPE_ASSOCASMBODYACTIONPARAM) {            \
         SUBCLASS (AcDb3dSolid);                                               \
         FIELD_HANDLE (history_id, 3, 350);                                    \
       }                                                                       \
     }                                                                         \
-  } else if (!SOLID_SURFACE                                             \
-             && ((IF_IS_ENCODER ? dat->version >= R_2007a : SOLID_VERSION2)  \
+  } else if (!SOLID_SURFACE                                                   \
+             && ((IF_IS_ENCODER ? dat->version >= R_2007 : SOLID_VERSION2)    \
                  || SOLID_SAT1_R2007)                                         \
              && (!IF_IS_DECODER || AVAIL_BITS (hdl_dat) >= 8)                 \
              && (!IF_IS_ENCODER || FIELD_VALUE (history_id))) {               \
@@ -983,7 +983,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   {                                                                           \
     /* kGeneral (512) also occurs before R2007, e.g. in example_2000.dwg      \
        TABLECONTENT, as written by AutoCAD. Keep it. */                       \
-    SINCE (R_2007a) { FIELD_BL (value.format_flags, 93); }                    \
+    SINCE (R_2007) { FIELD_BL (value.format_flags, 93); }                     \
     FIELD_BL (value.data_type, 90);                                           \
   if (!(dat->version >= R_2007 && (FIELD_VALUE (value.format_flags) & 1)))    \
     {                                                                         \
@@ -999,7 +999,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
           FIELD_BD (value.data_double, 140);                                  \
           break;                                                              \
         case 4: /* kString */                                                 \
-          SINCE (R_2007a)                                                     \
+          SINCE (R_2007)                                                      \
             {                                                                 \
               FIELD_BL (value.data_size, TABLE_VALUE_SIZE_DXF);               \
               FIELD_TABLE_STRING (value.data_date,                            \
@@ -1039,7 +1039,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
              round-trip data. */                                              \
           DXF {                                                               \
             /* AutoCAD writes it as string, empty before R2007 */             \
-            SINCE (R_2007a) {                                                 \
+            SINCE (R_2007) {                                                  \
               FIELD_TABLE_STRING (value.data_date,                            \
                                   FIELD_VALUE (value.data_size), 1);          \
             }                                                                 \
@@ -1058,7 +1058,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
           break; /*return DWG_ERR_INVALIDTYPE; */                             \
         }                                                                     \
     }                                                                         \
-  SINCE (R_2007a)                                                             \
+  SINCE (R_2007)                                                              \
   {                                                                           \
     FIELD_BL (value.unit_type, 94);                                           \
     FIELD_T (value.format_string, 300);                                       \
@@ -1111,12 +1111,12 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     {                                                        \
       Dwg_Handle htmp;                                       \
       for (vcount = 0; vcount <                              \
-               (BITCODE_BL)SUB_FIELD_VALUE (mtext,          \
+               (BITCODE_BL)SUB_FIELD_VALUE (mtext,           \
                                            num_reactors);    \
            vcount++)                                         \
         bit_read_H (hdl_dat, &htmp); /* reactors */          \
     }                                                        \
-  SINCE (R_2004a)                                            \
+  SINCE (R_2004)                                             \
     {                                                        \
       if (!SUB_FIELD_VALUE (mtext, is_xdic_missing))         \
         {                                                    \
@@ -1176,7 +1176,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   SUB_FIELD_BD (mtext, extents_height, 43);                  \
   SUB_FIELD_BD (mtext, extents_width, 42);                   \
   SUB_FIELD_T (mtext, text, 1);                              \
-  SUB_FIELD_HANDLE (mtext, style, 5, 7);                    \
+  SUB_FIELD_HANDLE (mtext, style, 5, 7);                     \
   SUB_FIELD_BS (mtext, linespace_style, 73);                 \
   SUB_FIELD_BD (mtext, linespace_factor, 44);                \
   SUB_FIELD_B (mtext, unknown_b0, 0);                        \
@@ -1233,27 +1233,6 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
       FIELD_BINARY (annotative_data,                         \
                     FIELD_VALUE (annotative_data_size), 310); \
     }
-
-// FIXME
-#if 0
-        SUB_FIELD_BL (mtext, column_type, 71);               \
-        SUB_VALUEOUTOFBOUNDS (mtext, column_type, 2)         \
-        if (SUB_FIELD_VALUE (mtext, column_type))            \
-          {                                                  \
-            SUB_FIELD_BL (mtext, num_column_heights, 72);    \
-            SUB_FIELD_BD (mtext, column_width, 44);          \
-            SUB_FIELD_BD (mtext, gutter, 45);                \
-            SUB_FIELD_B (mtext, auto_height, 73);            \
-            SUB_FIELD_B (mtext, flow_reversed, 74);          \
-            if (!SUB_FIELD_VALUE (mtext, auto_height) &&     \
-                 SUB_FIELD_VALUE (mtext, column_type) == 2)  \
-              {                                              \
-                SUB_FIELD_VECTOR (mtext, column_heights, BD, \
-                                  num_column_heights, 46);   \
-              }                                              \
-            }                                                \
-        FIELD_BS (annotative_flag, 0);
-#endif
 
 // clang-format on
 #endif /* DWG_SPEC_SHARED_H */

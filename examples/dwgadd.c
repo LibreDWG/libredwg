@@ -128,7 +128,7 @@ help (struct opt_s *opt)
   printf ("  -v[0-9], --verbose [0-9]  verbosity\n");
   printf ("  --as rNNNN                save as version\n");
   printf ("           Valid versions:\n");
-  printf ("             r1.1, r1.2, r1.4, r2.6, r2.10, r9, r10, r11, r13, "
+  printf ("             r1.1, r1.2, r1.40, r2.6, r2.10, r9, r10, r11, r13, "
           "r14, r2000, r2004, r2007, r2010, r2013, r2018 (default)\n");
   if (!opt->dxf && !opt->binary && !opt->json)
     printf ("           Planned versions:\n");
@@ -138,7 +138,7 @@ help (struct opt_s *opt)
   printf ("  -v[0-9]     verbosity\n");
   printf ("  -a rNNNN    save as version\n");
   printf ("              Valid versions:\n");
-  printf ("                r1.1, r1.2, r1.4, r2.6, r2.10, r9, r10, r11, r13, "
+  printf ("                r1.1, r1.2, r1.40, r2.6, r2.10, r9, r10, r11, r13, "
           "r14, r2000, r2004, r2007, r2010, r2013, r2018 (default)\n");
   printf ("                \n");
   printf ("  -o outfile (default: stdout)\n");
@@ -1094,7 +1094,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                             &height, &flags, prompt SZ, &pt1.x, &pt1.y, &pt1.z,
                             tag SZ, default_text SZ))
         {
-          if (version < R_2_0b)
+          if (version < R_2_20b)
             fn_error ("Invalid entity ATTDEF <r2.0b\n");
           LOG_TRACE ("add_ATTDEF %s %f %d \"%s\" (%f %f %f) %s \"%s\"\n",
                      hdr_s, height, flags, prompt, pt1.x, pt1.y, pt1.z, tag,
@@ -1116,7 +1116,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                    p, "attrib %lf %d (%lf %lf %lf) " FMT_TAG " " FMT_ANY,
                    &height, &flags, &pt1.x, &pt1.y, &pt1.z, tag SZ, text SZ))
       {
-        if (version < R_2_0b)
+        if (version < R_2_20b)
           fn_error ("Invalid entity ATTRIB <r2.0b\n");
         if (insert.type == DWG_TYPE_UNUSED || !insert.u.insert)
           {

@@ -157,7 +157,7 @@ upgrade_REPEAT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       goto done;
     }
   /* R1.x DXF output has no BLOCKS section. R2.10 supports arrayed INSERT. */
-  if (dat->version < R_2_0b)
+  if (dat->version < R_2_20b)
     {
       LOG_WARN ("Upgrading DXF to R2.10 to preserve REPEAT arrays");
       dat->version = dwg->header.version = R_2_10;

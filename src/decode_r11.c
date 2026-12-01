@@ -733,7 +733,7 @@ decode_preR13 (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     // clang-format on
   }
   LOG_TRACE ("@0x%zx\n", dat->byte); // 0x14
-  SINCE (R_2_0b)
+  SINCE (R_2_20b)
   {
     // Block entities
     blocks_start = dwg->header.blocks_start;
@@ -760,7 +760,7 @@ decode_preR13 (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (error >= DWG_ERR_CRITICAL)
     return error;
 
-  SINCE (R_2_0b)
+  SINCE (R_2_20b)
   {
     dwg->header.section[0].number = 0;
     dwg->header.section[0].type = (Dwg_Section_Type)SECTION_HEADER_R11;
@@ -824,7 +824,7 @@ decode_preR13 (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   {
     num_entities = 0;
   }
-  PRE (R_2_0b)
+  PRE (R_2_20b)
   {
     dwg->header.entities_start = dat->byte & 0xFFFFFFFF;
     dwg->header.entities_end = dwg->header_vars.dwg_size;
@@ -838,7 +838,7 @@ decode_preR13 (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (error >= DWG_ERR_CRITICAL)
     return error;
 
-  PRE (R_2_0b)
+  PRE (R_2_20b)
   {
     // this has usually some slack at the end.
     return error;

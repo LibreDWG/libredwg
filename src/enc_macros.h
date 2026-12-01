@@ -517,7 +517,7 @@
 
 #define XDICOBJHANDLE(code)                                                   \
   RESET_VER                                                                   \
-  SINCE (R_2004a)                                                             \
+  SINCE (R_2004)                                                             \
   {                                                                           \
     if (!obj->tio.object->is_xdic_missing)                                    \
       {                                                                       \
@@ -537,7 +537,7 @@
 
 #define ENT_XDICOBJHANDLE(code)                                               \
   RESET_VER                                                                   \
-  SINCE (R_2004a)                                                             \
+  SINCE (R_2004)                                                             \
   {                                                                           \
     if (!obj->tio.entity->is_xdic_missing)                                    \
       {                                                                       \

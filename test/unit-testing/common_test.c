@@ -56,7 +56,7 @@ common_versions_tests (void)
   assert (strEQc (dwg_versions[R_2000].type, "r2000"));
   assert (strEQc (dwg_versions[R_13].type, "r13"));
   assert (strEQc (dwg_versions[R_11].type, "r11"));
-  assert (strEQc (dwg_versions[R_2_0].type, "r2.0"));
+  assert (strEQc (dwg_versions[R_2_20].type, "r2.20"));
   assert (strEQc (dwg_versions[R_AFTER].type, "r>2022"));
   assert (!dwg_versions[R_AFTER].hdr);
   if (!failed)
@@ -88,12 +88,13 @@ common_versions_tests (void)
   assert (dwg_version_hdr_type ("AC1015") == R_2000);
   assert (dwg_version_hdr_type2 ("AC1500", 0x16) == R_2000b);
   assert (dwg_version_hdr_type2 ("AC1016", 0x17) == R_2000i);
-  assert (dwg_version_hdr_type2 ("AC1017", 0x17) == R_2002);
-  assert (dwg_version_hdr_type2 ("AC1018", 0x18) == R_2004c);
-  assert (dwg_version_hdr_type2 ("AC402b", 0) == R_2004b);
+  assert (dwg_version_hdr_type2 ("AC1017", 0x17) == R_2000i);
+  // R_2004a/b/c are disabled
+  assert (dwg_version_hdr_type2 ("AC1018", 0x18) == R_INVALID);
+  assert (dwg_version_hdr_type2 ("AC402b", 0) == R_INVALID);
   assert (dwg_version_hdr_type2 ("AC1018", 0x19) == R_2004);
   assert (dwg_version_hdr_type2 ("AC1019", 0x18) == R_INVALID);
-  assert (dwg_version_hdr_type2 ("AC1021", 0x1a) == R_2007b);
+  assert (dwg_version_hdr_type2 ("AC1021", 0x1a) == R_2007);
   assert (dwg_version_hdr_type2 ("AC1021", 0x1b) == R_2007);
   assert (dwg_version_hdr_type ("AC1018") == R_2004);
 
