@@ -4848,8 +4848,11 @@ dxf_objects_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       const Dwg_Object *restrict obj = &dwg->object[i];
       if (obj == nod)
         continue;
-      if (obj->supertype == DWG_SUPERTYPE_OBJECT
-          && obj->type != DWG_TYPE_BLOCK_HEADER && !dwg_obj_is_control (obj))
+      // LAYOUTPRINTCONFIG is an entity class without a block, written
+      // as OBJECT
+      if ((obj->supertype == DWG_SUPERTYPE_OBJECT
+           && obj->type != DWG_TYPE_BLOCK_HEADER && !dwg_obj_is_control (obj))
+          || obj->fixedtype == DWG_TYPE_LAYOUTPRINTCONFIG)
         error |= dwg_dxf_object (dat, obj, &i);
     }
   ENDSEC ();
