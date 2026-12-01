@@ -6,6 +6,8 @@ wget -q https://download.gnome.org/sources/libxslt/1.1/libxslt-$VER.tar.xz
 echo "$SHA256  libxslt-$VER.tar.xz" | sha256sum -c -
 tar xfJ libxslt-$VER.tar.xz
 cd libxslt-$VER
+# xmlParserMaxDepth is not an lvalue anymore with libxml2 >= 2.12
+sed -i 's/xmlParserMaxDepth = value;/(void) value;/' xsltproc/xsltproc.c
 ./configure
 make
 #make check
