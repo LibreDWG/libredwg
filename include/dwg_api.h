@@ -802,6 +802,7 @@ extern "C"
   typedef struct _dwg_object_DATALINK		dwg_obj_datalink;
   typedef struct _dwg_object_DATATABLE		dwg_obj_datatable;
   typedef struct _dwg_object_DBCOLOR		dwg_obj_dbcolor;
+  typedef struct _dwg_object_DYNAMICBLOCKPROXYNODE		dwg_obj_dynamicblockproxynode;
   typedef struct _dwg_object_FCFOBJECTCONTEXTDATA		dwg_obj_fcfobjectcontextdata;
   typedef struct _dwg_object_GRADIENT_BACKGROUND		dwg_obj_gradient_background;
   typedef struct _dwg_object_GROUND_PLANE_BACKGROUND		dwg_obj_ground_plane_background;
@@ -856,7 +857,6 @@ extern "C"
   typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
   typedef struct _dwg_object_CURVEPATH		dwg_obj_curvepath;
   typedef struct _dwg_object_DMDIMOBJECTCONTEXTDATA		dwg_obj_dmdimobjectcontextdata;
-  typedef struct _dwg_object_DYNAMICBLOCKPROXYNODE		dwg_obj_dynamicblockproxynode;
   typedef struct _dwg_object_GEOMAPIMAGE		dwg_obj_geomapimage;
   typedef struct _dwg_object_MOTIONPATH		dwg_obj_motionpath;
   typedef struct _dwg_object_NAVISWORKSMODELDEF		dwg_obj_navisworksmodeldef;
@@ -1928,6 +1928,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_datalink, DATALINK);
   dwg_get_OBJECT_DECL (obj_datatable, DATATABLE);
   dwg_get_OBJECT_DECL (obj_dbcolor, DBCOLOR);
+  dwg_get_OBJECT_DECL (obj_dynamicblockproxynode, DYNAMICBLOCKPROXYNODE);
   dwg_get_OBJECT_DECL (obj_fcfobjectcontextdata, FCFOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_gradient_background, GRADIENT_BACKGROUND);
   dwg_get_OBJECT_DECL (obj_ground_plane_background, GROUND_PLANE_BACKGROUND);
@@ -1982,7 +1983,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
     dwg_get_OBJECT_DECL (obj_curvepath, CURVEPATH);
     dwg_get_OBJECT_DECL (obj_dmdimobjectcontextdata, DMDIMOBJECTCONTEXTDATA);
-    dwg_get_OBJECT_DECL (obj_dynamicblockproxynode, DYNAMICBLOCKPROXYNODE);
     dwg_get_OBJECT_DECL (obj_geomapimage, GEOMAPIMAGE);
     dwg_get_OBJECT_DECL (obj_motionpath, MOTIONPATH);
     dwg_get_OBJECT_DECL (obj_navisworksmodeldef, NAVISWORKSMODELDEF);
@@ -3073,6 +3073,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (DATALINK);
   DWG_GETALL_OBJECT_DECL (DATATABLE);
   DWG_GETALL_OBJECT_DECL (DBCOLOR);
+  DWG_GETALL_OBJECT_DECL (DYNAMICBLOCKPROXYNODE);
   DWG_GETALL_OBJECT_DECL (FCFOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (GRADIENT_BACKGROUND);
   DWG_GETALL_OBJECT_DECL (GROUND_PLANE_BACKGROUND);
@@ -3127,7 +3128,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     DWG_GETALL_OBJECT_DECL (CURVEPATH);
     DWG_GETALL_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
-    DWG_GETALL_OBJECT_DECL (DYNAMICBLOCKPROXYNODE);
     DWG_GETALL_OBJECT_DECL (GEOMAPIMAGE);
     DWG_GETALL_OBJECT_DECL (MOTIONPATH);
     DWG_GETALL_OBJECT_DECL (NAVISWORKSMODELDEF);
@@ -4224,6 +4224,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATALINK);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATATABLE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DBCOLOR);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (DYNAMICBLOCKPROXYNODE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (FCFOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (GRADIENT_BACKGROUND);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (GROUND_PLANE_BACKGROUND);
@@ -4278,7 +4279,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CURVEPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (DYNAMICBLOCKPROXYNODE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (GEOMAPIMAGE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MOTIONPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (NAVISWORKSMODELDEF);

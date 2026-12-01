@@ -1618,7 +1618,7 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",                        /* 628 */
   "DWFDEFINITION",                                            /* 629 */
   "DWFUNDERLAY",                                              /* 630 */
-  "ACAD_DYNAMICBLOCKPROXYNODE",                               /* 631 */
+  "ACDB_DYNAMICBLOCKPROXYNODE",                               /* 631 */
   "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",                  /* 632 */
   "ACAD_EVALUATION_GRAPH",                                    /* 633 */
   "EXTRUDEDSURFACE",                                          /* 634 */
@@ -3066,6 +3066,8 @@ object_alias (char *restrict name)
     strcpy (name, "DYNAMICBLOCKPURGEPREVENTER");
   else if (strEQc (name, "ACDB_BLOCKREPRESENTATION_DATA"))
     strcpy (name, "BLOCKREPRESENTATION");
+  else if (strEQc (name, "ACDB_DYNAMICBLOCKPROXYNODE"))
+    strcpy (name, "DYNAMICBLOCKPROXYNODE");
   else if (strEQc (name, "EXACXREFPANELOBJECT"))
     strcpy (name, "XREFPANELOBJECT");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))

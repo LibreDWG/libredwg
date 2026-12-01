@@ -920,7 +920,7 @@ in_word_set (const char *str, size_t len)
 #line 341 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str110,                            "SCALE",                             DWG_TYPE_SCALE,	0,	STABLE},
 #line 283 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str111,            "ACAD_DYNAMICBLOCKPROXYNODE",        DWG_TYPE_DYNAMICBLOCKPROXYNODE,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str111,            "ACDB_DYNAMICBLOCKPROXYNODE",        DWG_TYPE_DYNAMICBLOCKPROXYNODE,	0,	UNSTABLE},
 #line 77 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str112,                   "ELLIPSE",                    DWG_TYPE_ELLIPSE,	1,	STABLE},
 #line 320 "src/objects.in"

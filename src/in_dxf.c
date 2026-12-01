@@ -11605,7 +11605,7 @@ add_AcDbEvalExpr (Dwg_Object *restrict obj, char *_obj,
   ee = (Dwg_EvalExpr *)&(_obj)[f1->offset];
   ee->parentid = -1;
   ee->value_code = -9999; // none, until a 70 selects the value member
-  while (pair && pair->code != 100)
+  while (pair && pair->code != 100 && pair->code != 0)
     {
       if (pair->code == 90)
         {
@@ -17366,7 +17366,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           else if (strEQc (subclass, "AcDbEvalExpr"))
             {
               pair = add_AcDbEvalExpr (obj, (char *)_obj, dat, pair);
-              if (pair && pair->code == 100) // success
+              // success: the next subclass, or the next object
+              if (pair && (pair->code == 100 || pair->code == 0))
                 goto start_loop;
               else
                 goto search_field;
