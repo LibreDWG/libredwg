@@ -139,12 +139,18 @@ DWG_ENTITY (TEXT)
         if (!(dataflags & 0x08))
           FIELD_RD (rotation, 0);
         FIELD_RD (height, 0);
+#ifdef IS_JSON
+        // the dataflags are recomputed by the encoder, the default 1.0 must
+        // not be lost with the flag
+        FIELD_RD (width_factor, 0);
+#else
         if (!(dataflags & 0x10)) {
           FIELD_RD (width_factor, 0);
         }
 #ifdef IS_DECODER
         else
           FIELD_VALUE (width_factor) = 1.0;
+#endif
 #endif
         FIELD_T (text_value, 0);
       }
@@ -324,12 +330,18 @@ DWG_ENTITY (ATTRIB)
         if (!(dataflags & 0x08))
           FIELD_RD (rotation, 50);
         FIELD_RD (height, 40);
+#ifdef IS_JSON
+        // the dataflags are recomputed by the encoder, the default 1.0 must
+        // not be lost with the flag
+        FIELD_RD (width_factor, 41);
+#else
         if (!(dataflags & 0x10)) {
           FIELD_RD (width_factor, 41);
         }
 #ifdef IS_DECODER
         else
           FIELD_VALUE (width_factor) = 1.0;
+#endif
 #endif
         FIELD_T (text_value, 1);
       }
@@ -548,12 +560,18 @@ DWG_ENTITY (ATTDEF)
         if (!(dataflags & 0x08))
           FIELD_RD0 (rotation, 50);
         FIELD_RD (height, 40);
+#ifdef IS_JSON
+        // the dataflags are recomputed by the encoder, the default 1.0 must
+        // not be lost with the flag
+        FIELD_RD (width_factor, 41);
+#else
         if (!(dataflags & 0x10)) {
           FIELD_RD (width_factor, 41);
         }
 #ifdef IS_DECODER
         else
           FIELD_VALUE (width_factor) = 1.0;
+#endif
 #endif
         FIELD_T (default_value, 1);
       }
