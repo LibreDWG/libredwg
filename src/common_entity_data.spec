@@ -448,7 +448,21 @@
         {
           // in the DWG it follows the xdic handle, see
           // common_entity_handle_data.spec
-#if !defined(IS_ENCODER) && !defined(IS_DECODER)
+#if defined(IS_DXF)
+          {
+            // a color book entry: AutoCAD writes its RGB and "BOOK$NAME",
+            // not the handle of the DBCOLOR object
+            BITCODE_BL book_rgb;
+            char book_name[256];
+            if (dxf_book_color (dat, dwg, _ent->color.handle, &book_rgb,
+                                book_name, sizeof (book_name)))
+              {
+                VALUE_BL (book_rgb, 420);
+                if (*book_name)
+                  VALUE_TV (book_name, 430);
+              }
+          }
+#elif !defined(IS_ENCODER) && !defined(IS_DECODER)
           FIELD_HANDLE (color.handle, 0, 430); // DBCOLOR 1E9F74 => 1F05B9 lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
 #endif
         }
