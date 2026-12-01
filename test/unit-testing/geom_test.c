@@ -793,6 +793,41 @@ ellipse_arc_tests (void)
     fail ("ellipse_arc_to_bezier accepted NaN or infinity");
 }
 
+// ellipse_param_of_angle of the polar angle a (degrees) must give the
+// parameter t (radians), and ellipse_angle_of_param back the angle
+static void
+check_angle_param (const char *name, const double a, const double ratio,
+                   const double t)
+{
+  const double p = ellipse_param_of_angle (a * M_PI / 180.0, ratio);
+  const double b = ellipse_angle_of_param (t, ratio) * 180.0 / M_PI;
+  if (fabs (p - t) < 1e-9 && fabs (b - a) < 1e-9)
+    ok ("ellipse_param_of_angle %s", name);
+  else
+    fail ("ellipse_param_of_angle %s: %.12g, expected %.12g; back %.12g, "
+          "expected %.12g",
+          name, p, t, b, a);
+}
+
+static void
+ellipse_angle_param_tests (void)
+{
+  // an elliptic arc HATCH edge saved by AutoCAD: DXF 50/51 and DWG
+  const double r = 0.3750001311328813;
+  check_angle_param ("AutoCAD start", 69.05784295901011, r, 1.42825476333641);
+  check_angle_param ("AutoCAD end", 339.5019620210961, r, 5.49932882421125);
+  check_angle_param ("AutoCAD next turn", 429.0578429590101, r,
+                     7.711440070516);
+  check_angle_param ("an axis", 90.0, 0.3, M_PI / 2);
+  check_angle_param ("negative", -90.0, 0.3, -M_PI / 2);
+  check_angle_param ("circle", 33.0, 1.0, 33.0 * M_PI / 180.0);
+  if (ellipse_param_of_angle (1.0, 0.0) == 1.0
+      && ellipse_angle_of_param (1.0, (double)NAN) == 1.0)
+    ok ("ellipse_param_of_angle keeps the value for a bad ratio");
+  else
+    fail ("ellipse_param_of_angle changed the value for a bad ratio");
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -804,6 +839,7 @@ main (int argc, char const *argv[])
   ocs_transform_tests ();
   ellipse_axes_tests ();
   ellipse_arc_tests ();
+  ellipse_angle_param_tests ();
   spline_eval_tests ();
   spline_to_bezier_tests ();
   spline_from_fit_points_tests ();
