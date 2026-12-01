@@ -2705,7 +2705,29 @@ DWG_OBJECT (LIGHTLIST)
   FIELD_BL (num_lights, 90);
   REPEAT (num_lights, lights, Dwg_LIGHTLIST_light)
   REPEAT_BLOCK
+      // ODA writes the handle in the main data stream, with the code 0
+#if defined(IS_DECODER)
+      {
+        Dwg_Object_Ref *_hr = dwg_decode_handleref (dat, obj, dwg);
+        _obj->lights[rcount1].handle = _hr;
+        if (_hr)
+          LOG_TRACE ("lights[%d].handle: " FORMAT_REF " [H 5]\n",
+                     (int)rcount1, ARGS_REF (_hr));
+      }
+#elif defined(IS_ENCODER)
+      {
+        Dwg_Object_Ref *_hr = _obj->lights[rcount1].handle;
+        Dwg_Handle _h = { 0, 0, 0UL, 0 };
+        if (_hr)
+          _h = _hr->handleref;
+        _h.code = 0;
+        bit_write_H (dat, &_h);
+        LOG_TRACE ("lights[%d].handle: " FORMAT_H " [H 5]\n", (int)rcount1,
+                   ARGS_H (_h));
+      }
+#else
       SUB_FIELD_HANDLE (lights[rcount1],handle, 5, 5)
+#endif
       SUB_FIELD_T (lights[rcount1],name, 1)
   END_REPEAT_BLOCK
   END_REPEAT (lights)
