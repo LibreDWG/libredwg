@@ -368,6 +368,30 @@ if test -f "./dxf2dwg${EXEEXT}" && test -f "${DATADIR}/sample_r14.dxf"; then
     fi
 fi
 
+# 2010/HatchDxf.dxf is made with ezdxf: the DXF import and export of HATCH
+# edges.  An elliptic arc edge has the polar angle in DXF, the parameter in
+# DWG, as AutoCAD writes them; a rational spline edge has its weights in
+# group 42; a spline edge of fit points with tangents is the first edge.
+if [ -z "$DISABLE_JSON" ] && [ -x "./dxf2dwg${EXEEXT}" ] &&
+   $TESTPROG "./dxf2dwg${EXEEXT}" -y -o HatchDxf.dwg \
+       "$DATADIR/2010/HatchDxf.dxf" >/dev/null 2>&1
+then
+    $TESTPROG "./dwgread${EXEEXT}" -O JSON -o HatchDxf.json HatchDxf.dwg 2>/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -o HatchDxf-back.dxf HatchDxf.dwg >/dev/null 2>&1
+    if grep -q '"start_angle": 1.42825476333641' HatchDxf.json &&
+       grep -q '"weight": 0.70710678118655' HatchDxf.json &&
+       grep -q '"fitpts"' HatchDxf.json &&
+       grep -q '^69.0578429590101' HatchDxf-back.dxf &&
+       tr -d '\r' <HatchDxf-back.dxf | grep -A1 '^ 42$' |
+           grep -q '^0.7071067811865'
+    then
+        rm -f HatchDxf.dwg HatchDxf.json HatchDxf-back.dxf
+    else
+        i=$((i+1))
+        echo "HatchDxf DXF import or export failure"
+    fi
+fi
+
 # dwgplot needs libplot, and is not built without
 if test -f "./dwgplot${EXEEXT}"; then
     test -z "$TESTPROG" && TESTPROG="@LTEXEC@"

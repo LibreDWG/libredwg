@@ -4759,8 +4759,23 @@ DWG_ENTITY (HATCH)
                       SUB_FIELD_2RD (segx[rcount2], center, 10);
                       SUB_FIELD_2RD (segx[rcount2], endpoint, 11);
                       SUB_FIELD_BD (segx[rcount2], minor_major_ratio, 40);
+#ifdef IS_DXF
+                      {
+                        // DXF has the polar angle of the elliptic arc, DWG
+                        // the parameter
+                        const BITCODE_BD r
+                            = _obj->segx[rcount2].minor_major_ratio;
+                        VALUE_BD (ellipse_angle_of_param (
+                                      _obj->segx[rcount2].start_angle, r),
+                                  50);
+                        VALUE_BD (ellipse_angle_of_param (
+                                      _obj->segx[rcount2].end_angle, r),
+                                  51);
+                      }
+#else
                       SUB_FIELD_BD (segx[rcount2], start_angle, 50);
                       SUB_FIELD_BD (segx[rcount2], end_angle, 51);
+#endif
                       SUB_FIELD_B (segx[rcount2], is_ccw, 73);
                       break;
                     case 4: /* SPLINE */
@@ -4801,7 +4816,7 @@ DWG_ENTITY (HATCH)
                       REPEAT_BLOCK
                           SUB_FIELD_2RD (control_points[rcount3], point, 10);
                           if (FIELD_VALUE (segx[rcount2].is_rational))
-                            SUB_FIELD_BD (control_points[rcount3], weight, 40)
+                            SUB_FIELD_BD (control_points[rcount3], weight, 42)
                           SET_PARENT (control_points[rcount3], &FIELD_VALUE (segx[rcount2]));
                       END_REPEAT_BLOCK
                       END_REPEAT (control_points);
@@ -5030,8 +5045,23 @@ DWG_ENTITY (MPOLYGON)
                       SUB_FIELD_2RD (segx[rcount2], center, 10);
                       SUB_FIELD_2RD (segx[rcount2], endpoint, 11);
                       SUB_FIELD_BD (segx[rcount2], minor_major_ratio, 40);
+#ifdef IS_DXF
+                      {
+                        // DXF has the polar angle of the elliptic arc, DWG
+                        // the parameter
+                        const BITCODE_BD r
+                            = _obj->segx[rcount2].minor_major_ratio;
+                        VALUE_BD (ellipse_angle_of_param (
+                                      _obj->segx[rcount2].start_angle, r),
+                                  50);
+                        VALUE_BD (ellipse_angle_of_param (
+                                      _obj->segx[rcount2].end_angle, r),
+                                  51);
+                      }
+#else
                       SUB_FIELD_BD (segx[rcount2], start_angle, 50);
                       SUB_FIELD_BD (segx[rcount2], end_angle, 51);
+#endif
                       SUB_FIELD_B (segx[rcount2], is_ccw, 73);
                       break;
                     case 4: /* SPLINE */
@@ -5072,7 +5102,7 @@ DWG_ENTITY (MPOLYGON)
                       REPEAT_BLOCK
                           SUB_FIELD_2RD (control_points[rcount3], point, 10);
                           if (FIELD_VALUE (segx[rcount2].is_rational))
-                            SUB_FIELD_BD (control_points[rcount3], weight, 40)
+                            SUB_FIELD_BD (control_points[rcount3], weight, 42)
                           SET_PARENT (control_points[rcount3], &FIELD_VALUE (segx[rcount2]));
                       END_REPEAT_BLOCK
                       END_REPEAT (control_points);
