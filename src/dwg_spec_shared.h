@@ -981,31 +981,9 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
 // clang-format off
 #define TABLE_value_fields(value)                                             \
   {                                                                           \
-    BITCODE_BL _tv_saved_data_type = 0;                                       \
-    int _tv_restore = 0;                                                      \
-    PRE (R_2007a) {                                                           \
-      /* The 0x200 (kGeneral) pre-clear only makes sense when the field is   \
-         read from or written to the file, where it is a no-op in decode     \
-         (the field is still zero). It must not re-run on the stored value   \
-         in free/JSON/DXF/print modes: kGeneral (512) would be rewritten to  \
-         kUnknown (0) and value.data_date would be neither emitted nor       \
-         freed. See example_2000.dwg TABLECONTENT object 467 (2-byte leak).  \
-         In encode it is intentional (kGeneral is not representable before   \
-         R2007), but must not persist: the stored data_type is the source    \
-         of truth for free/JSON/DXF afterwards, so save and restore it.      \
-         See example_2004.dwg TABLECONTENT (2-byte leak via dwgrewrite to    \
-         r2000: data_date no longer freed once data_type is 0). */           \
-      if (IF_IS_DECODER || IF_IS_ENCODER)                                    \
-        {                                                                     \
-          if (IF_IS_ENCODER)                                                  \
-            {                                                                 \
-              _tv_saved_data_type = FIELD_VALUE (value.data_type);            \
-              _tv_restore = 1;                                                \
-            }                                                                 \
-            FIELD_VALUE (value.data_type) &= ~0x200;                         \
-        }                                                                     \
-    }                                                                         \
-    LATER_VERSIONS { FIELD_BL (value.format_flags, 93); }                     \
+    /* kGeneral (512) also occurs before R2007, e.g. in example_2000.dwg      \
+       TABLECONTENT, as written by AutoCAD. Keep it. */                       \
+    SINCE (R_2007a) { FIELD_BL (value.format_flags, 93); }                    \
     FIELD_BL (value.data_type, 90);                                           \
   if (!(dat->version >= R_2007 && (FIELD_VALUE (value.format_flags) & 1)))    \
     {                                                                         \
@@ -1022,13 +1000,18 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
           break;                                                              \
         case 4: /* kString */                                                 \
           SINCE (R_2007a)                                                     \
-            {                                                                   \
+            {                                                                 \
               FIELD_BL (value.data_size, TABLE_VALUE_SIZE_DXF);               \
               FIELD_TABLE_STRING (value.data_date,                            \
                                   FIELD_VALUE (value.data_size), 310);        \
             }                                                                 \
           else                                                                \
-            FIELD_T (value.data_string, 1);                                       \
+            FIELD_T (value.data_string, 1);                                   \
+          /* the DXF importer stores it by the target version */              \
+          FREE {                                                              \
+            FIELD_T (value.data_string, 1);                                   \
+            FIELD_BINARY (value.data_date, FIELD_VALUE (value.data_size), 310); \
+          }                                                                   \
           break;                                                              \
         case 8: /* kDate */                                                   \
           FIELD_BL (value.data_size, 92);                                     \
@@ -1054,6 +1037,15 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
         case 512: /* kGeneral: BL byte count + UTF-16LE byte array. */        \
           /* Occurs since R2007, but also before R2007 in AutoCAD 2008        \
              round-trip data. */                                              \
+          DXF {                                                               \
+            /* AutoCAD writes it as string, empty before R2007 */             \
+            SINCE (R_2007a) {                                                 \
+              FIELD_TABLE_STRING (value.data_date,                            \
+                                  FIELD_VALUE (value.data_size), 1);          \
+            }                                                                 \
+            else { VALUE_TFF ("", 1); }                                       \
+            break;                                                            \
+          }                                                                   \
           FIELD_BL (value.data_size, 92);                                     \
           FIELD_BINARY (value.data_date, FIELD_VALUE (value.data_size), 310); \
           break;                                                              \
@@ -1073,8 +1065,6 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     if (FIELD_VALUE (value.unit_type) != 12)                                  \
       FIELD_T (value.value_string, 302);                                      \
   }                                                                           \
-    if (_tv_restore)                                                          \
-      FIELD_VALUE (value.data_type) = _tv_saved_data_type;                    \
   }
 // clang-format on
 

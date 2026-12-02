@@ -5969,7 +5969,15 @@ add_CellStyle (Dwg_Object *restrict obj, Dwg_CellStyle *o, const char *key,
         case 309:
           if (strEQc (pair->value.s.ptr, "TABLEFORMAT_END")
               || strEQc (pair->value.s.ptr, "CELLSTYLE_END"))
-            mode = NONE;
+            {
+              mode = NONE;
+              // the table content reader continues with the next marker
+              if (obj->fixedtype == DWG_TYPE_TABLECONTENT)
+                {
+                  dxf_free_pair (pair);
+                  return NULL;
+                }
+            }
           else if (strEQc (pair->value.s.ptr, "CONTENTFORMAT_END")
                    || strEQc (pair->value.s.ptr, "CELLMARGIN_END")
                    || strEQc (pair->value.s.ptr, "GRIDFORMAT_END"))
@@ -9236,6 +9244,548 @@ add_DATALINK (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   pair = NULL;
   return NULL;
 }
+
+/* The next pair must be the code with the string marker. */
+static int
+dxf_next_marker (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+                 const char *restrict name, const char *restrict marker)
+{
+  if (!dxf_next (pair, dat, code, name, marker))
+    return 0;
+  if (!(*pair)->value.s.ptr || strcmp ((*pair)->value.s.ptr, marker))
+    {
+      LOG_ERROR ("%s: Unexpected DXF %d \"%s\", expected \"%s\"", name, code,
+                 (*pair)->value.s.ptr ? (*pair)->value.s.ptr : "", marker);
+      return 0;
+    }
+  dxf_free_pair (*pair);
+  *pair = NULL;
+  return 1;
+}
+
+static int
+dxf_next_bl (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+             const char *restrict name, const char *restrict field,
+             BITCODE_BL *restrict v)
+{
+  if (!dxf_next (pair, dat, code, name, field))
+    return 0;
+  *v = (*pair)->value.u;
+  LOG_TRACE ("%s.%s = %u [BL %d]\n", name, field, *v, code);
+  dxf_free_pair (*pair);
+  *pair = NULL;
+  return 1;
+}
+
+static int
+dxf_next_bd (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+             const char *restrict name, const char *restrict field,
+             BITCODE_BD *restrict v)
+{
+  if (!dxf_next (pair, dat, code, name, field))
+    return 0;
+  *v = (*pair)->value.d;
+  LOG_TRACE ("%s.%s = %f [BD %d]\n", name, field, *v, code);
+  dxf_free_pair (*pair);
+  *pair = NULL;
+  return 1;
+}
+
+static int
+dxf_next_t (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+            Dwg_Data *restrict dwg, const char *restrict name,
+            const char *restrict field, BITCODE_T *restrict v)
+{
+  const char *s;
+  if (!dxf_next (pair, dat, code, name, field))
+    return 0;
+  s = (*pair)->value.s.ptr ? (*pair)->value.s.ptr : "";
+  *v = dxf_pair_string (dwg, s);
+  LOG_TRACE ("%s.%s = \"%s\" [T %d]\n", name, field, s, code);
+  dxf_free_pair (*pair);
+  *pair = NULL;
+  return 1;
+}
+
+static int
+dxf_next_h (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
+            Dwg_Object *restrict obj, int htype, const char *restrict field,
+            BITCODE_H *restrict v)
+{
+  if (!dxf_next (pair, dat, code, obj->name, field))
+    return 0;
+  if ((*pair)->value.u)
+    {
+      *v = dwg_add_handleref (obj->parent, htype, (*pair)->value.u, obj);
+      LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", obj->name, field,
+                 ARGS_REF (*v), code);
+    }
+  dxf_free_pair (*pair);
+  *pair = NULL;
+  return 1;
+}
+
+/* Reads size bytes of 310 chunks. */
+static int
+dxf_next_binary (Dxf_Pair **pair, Bit_Chain *restrict dat,
+                 const char *restrict name, const char *restrict field,
+                 BITCODE_BL size, BITCODE_TF *restrict v)
+{
+  BITCODE_BL got = 0;
+  if (size > 0x100000)
+    {
+      LOG_ERROR ("Invalid %s.%s size %u", name, field, size);
+      return 0;
+    }
+  *v = (BITCODE_TF)xcalloc (size + 1, 1);
+  if (!*v)
+    return 0;
+  while (got < size)
+    {
+      BITCODE_BL n;
+      if (!dxf_next (pair, dat, 310, name, field))
+        return 0;
+      // the 310 chunks are already decoded from hex
+      n = (*pair)->value.s.ptr ? (BITCODE_BL)(*pair)->value.s.len : 0;
+      if (n > size - got)
+        n = size - got;
+      memcpy (&(*v)[got], (*pair)->value.s.ptr, n);
+      got += n;
+      dxf_free_pair (*pair);
+      *pair = NULL;
+      if (!n)
+        break;
+    }
+  LOG_TRACE ("%s.%s = %u bytes [TF 310]\n", name, field, got);
+  return 1;
+}
+
+#define TC_MARKER(code, marker)                                               \
+  if (!dxf_next_marker (&pair, dat, code, obj->name, marker))                 \
+  return pair
+#define TC_BL(code, var, field)                                               \
+  if (!dxf_next_bl (&pair, dat, code, obj->name, field, &(var)))             \
+  return pair
+#define TC_BD(code, var, field)                                               \
+  if (!dxf_next_bd (&pair, dat, code, obj->name, field, &(var)))             \
+  return pair
+#define TC_T(code, var, field)                                                \
+  if (!dxf_next_t (&pair, dat, code, dwg, obj->name, field, &(var)))         \
+  return pair
+#define TC_H(code, htype, var, field)                                         \
+  if (!dxf_next_h (&pair, dat, code, obj, htype, field, &(var)))             \
+  return pair
+#define TC_ALLOC(num, items, type, field)                                     \
+  if ((num) > 100000)                                                         \
+    {                                                                         \
+      LOG_ERROR ("Invalid %s.%s %u", obj->name, field, (unsigned)(num));      \
+      (num) = 0;                                                              \
+      return NULL;                                                            \
+    }                                                                         \
+  if (num)                                                                    \
+    {                                                                         \
+      items = (type *)xcalloc (num, sizeof (type));                           \
+      if (!items)                                                             \
+        {                                                                     \
+          (num) = 0;                                                          \
+          return NULL;                                                        \
+        }                                                                     \
+    }
+
+/* 20.4.99 TABLE value, as written by TABLE_value_fields. r2007+ DXF values
+   have the format_flags (93), the unit type, the format string, the value
+   string and the ACVALUE_END marker. NULL for success. */
+static Dxf_Pair *
+add_TABLE_value (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                 Dwg_TABLE_value *restrict v)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  const int r2007 = dat->from_version >= R_2007;
+
+  if (r2007)
+    TC_BL (93, v->format_flags, "value.format_flags");
+  TC_BL (90, v->data_type, "value.data_type");
+  if (!(r2007 && (v->format_flags & 1)))
+    switch (v->data_type)
+      {
+      case 0: /* kUnknown */
+      case 1: /* kLong */
+        TC_BL (91, v->data_long, "value.data_long");
+        break;
+      case 2: /* kDouble */
+        TC_BD (140, v->data_double, "value.data_double");
+        break;
+      case 4:   /* kString */
+      case 512: /* kGeneral, also written as string */
+        if (!dxf_next (&pair, dat, 1, obj->name, "value.data_string"))
+          return pair;
+        if (v->data_type == 4 && dwg->header.version < R_2007)
+          {
+            v->data_string = dxf_pair_string (
+                dwg, pair->value.s.ptr ? pair->value.s.ptr : "");
+            LOG_TRACE ("%s.value.data_string = \"%s\" [T %d]\n", obj->name,
+                       pair->value.s.ptr ? pair->value.s.ptr : "", 1);
+          }
+        else if (dwg->header.version >= R_2007)
+          {
+            // stored as UTF-16LE bytes with the terminating zero
+            const char *s = pair->value.s.ptr ? pair->value.s.ptr : "";
+            BITCODE_TU wstr = bit_utf8_to_TU ((char *)s, 0);
+            BITCODE_BL i, len = wstr ? (BITCODE_BL)bit_wcs2len (wstr) : 0;
+            v->data_size = (len + 1) * 2;
+            v->data_date = (BITCODE_TF)xcalloc (v->data_size, 1);
+            for (i = 0; v->data_date && i < len; i++)
+              {
+                v->data_date[2 * i] = (BITCODE_RC)(wstr[i] & 0xff);
+                v->data_date[2 * i + 1] = (BITCODE_RC)(wstr[i] >> 8);
+              }
+            free (wstr);
+            if (!v->data_date)
+              v->data_size = 0;
+            LOG_TRACE ("%s.value.data_date = \"%s\" [TU %d]\n", obj->name, s,
+                       1);
+          }
+        else
+          {
+            // kGeneral before R2007: the bytes with the terminating zero
+            const char *s = pair->value.s.ptr ? pair->value.s.ptr : "";
+            v->data_size = (BITCODE_BL)strlen (s) + 1;
+            v->data_date = (BITCODE_TF)xcalloc (v->data_size, 1);
+            if (v->data_date)
+              memcpy (v->data_date, s, v->data_size);
+            else
+              v->data_size = 0;
+            LOG_TRACE ("%s.value.data_date = \"%s\" [TF %d]\n", obj->name, s,
+                       1);
+          }
+        dxf_free_pair (pair);
+        pair = NULL;
+        break;
+      case 8: /* kDate */
+        TC_BL (92, v->data_size, "value.data_size");
+        if (!dxf_next_binary (&pair, dat, obj->name, "value.data_date",
+                              v->data_size, &v->data_date))
+          return pair;
+        break;
+      case 16: /* kPoint */
+        TC_BL (92, v->data_size, "value.data_size");
+        TC_BD (11, v->data_point.x, "value.data_point.x");
+        TC_BD (21, v->data_point.y, "value.data_point.y");
+        break;
+      case 32: /* k3dPoint */
+        TC_BL (92, v->data_size, "value.data_size");
+        if (!dxf_next_xyz (&pair, dat, 11, (BITCODE_3BD *)&v->data_3dpoint,
+                           obj->name, "value.data_3dpoint"))
+          return pair;
+        break;
+      case 64: /* kObjectId */
+        TC_H (330, 5, v->data_handle, "value.data_handle");
+        break;
+      default:
+        LOG_ERROR ("Invalid %s.value.data_type %u", obj->name, v->data_type);
+        return NULL;
+      }
+  if (r2007)
+    {
+      TC_BL (94, v->unit_type, "value.unit_type");
+      TC_T (300, v->format_string, "value.format_string");
+      if (v->unit_type != 12)
+        TC_T (302, v->value_string, "value.value_string");
+      TC_MARKER (304, "ACVALUE_END");
+    }
+  return NULL;
+}
+
+/* 301 CUSTOMDATA with the DATAMAP of name/value items. NULL for success. */
+static Dxf_Pair *
+add_TABLE_customdata (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                      BITCODE_BL *restrict num,
+                      Dwg_TABLE_CustomDataItem **restrict items)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i;
+
+  TC_MARKER (301, "CUSTOMDATA");
+  TC_MARKER (1, "DATAMAP_BEGIN");
+  TC_BL (90, *num, "num_customdata_items");
+  TC_ALLOC (*num, *items, Dwg_TABLE_CustomDataItem, "num_customdata_items");
+  for (i = 0; i < *num; i++)
+    {
+      Dwg_TABLE_CustomDataItem *item = &(*items)[i];
+      TC_T (300, item->name, "customdata_items.name");
+      TC_MARKER (301, "DATAMAP_VALUE");
+      pair = add_TABLE_value (obj, dat, &item->value);
+      if (pair)
+        return pair;
+    }
+  TC_MARKER (309, "DATAMAP_END");
+  return NULL;
+}
+
+/* A cell style in TABLEFORMAT_BEGIN/END markers. NULL for success. */
+static Dxf_Pair *
+add_TABLE_cellstyle (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                     const char *restrict marker, Dwg_CellStyle *restrict cs)
+{
+  Dxf_Pair *pair = NULL;
+  TC_MARKER (300, marker);
+  if (!dxf_next (&pair, dat, 1, obj->name, "TABLEFORMAT_BEGIN"))
+    return pair;
+  // returns NULL after TABLEFORMAT_END
+  return add_CellStyle (obj, cs, marker, dat, pair);
+}
+
+static Dxf_Pair *
+add_TABLE_contentformat (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                         Dwg_ContentFormat *restrict cf)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  TC_MARKER (300, "CONTENTFORMAT");
+  TC_MARKER (1, "CONTENTFORMAT_BEGIN");
+  TC_BL (90, cf->property_override_flags,
+         "content_format.property_override_flags");
+  TC_BL (91, cf->property_flags, "content_format.property_flags");
+  TC_BL (92, cf->value_data_type, "content_format.value_data_type");
+  TC_BL (93, cf->value_unit_type, "content_format.value_unit_type");
+  TC_T (300, cf->value_format_string, "content_format.value_format_string");
+  TC_BD (40, cf->rotation, "content_format.rotation");
+  TC_BD (140, cf->block_scale, "content_format.block_scale");
+  TC_BL (94, cf->cell_alignment, "content_format.cell_alignment");
+  if (!dxf_next (&pair, dat, 62, obj->name, "content_format.content_color"))
+    return pair;
+  dxf_set_CMC_index (&cf->content_color, pair->value.i);
+  dxf_free_pair (pair);
+  pair = NULL;
+  TC_H (340, 5, cf->text_style, "content_format.text_style");
+  TC_BD (144, cf->text_height, "content_format.text_height");
+  TC_MARKER (309, "CONTENTFORMAT_END");
+  return NULL;
+}
+
+static Dxf_Pair *
+add_TABLE_cell (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                Dwg_TableRow *restrict row, Dwg_TableCell *restrict cell)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i, j;
+
+  cell->row_parent = row;
+  TC_MARKER (300, "CELL");
+  TC_MARKER (1, "LINKEDTABLEDATACELL_BEGIN");
+  TC_BL (90, cell->flag, "cell.flag");
+  TC_T (300, cell->tooltip, "cell.tooltip");
+  TC_BL (91, cell->customdata, "cell.customdata");
+  pair = add_TABLE_customdata (obj, dat, &cell->num_customdata_items,
+                               &cell->customdata_items);
+  if (pair)
+    return pair;
+  for (i = 0; i < cell->num_customdata_items; i++)
+    cell->customdata_items[i].cell_parent = cell;
+  TC_BL (92, cell->has_linked_data, "cell.has_linked_data");
+  if (cell->has_linked_data)
+    {
+      TC_H (340, 5, cell->data_link, "cell.data_link");
+      TC_BL (93, cell->num_rows, "cell.num_rows");
+      TC_BL (94, cell->num_cols, "cell.num_cols");
+      TC_BL (96, cell->unknown, "cell.unknown");
+    }
+  TC_BL (95, cell->num_cell_contents, "cell.num_cell_contents");
+  TC_ALLOC (cell->num_cell_contents, cell->cell_contents, Dwg_TableCellContent,
+            "cell.num_cell_contents");
+  for (i = 0; i < cell->num_cell_contents; i++)
+    {
+      Dwg_TableCellContent *content = &cell->cell_contents[i];
+      content->parent = cell;
+      TC_MARKER (302, "CONTENT");
+      TC_MARKER (1, "CELLCONTENT_BEGIN");
+      TC_BL (90, content->type, "content.type");
+      if (content->type == 1)
+        {
+          TC_MARKER (300, "VALUE");
+          pair = add_TABLE_value (obj, dat, &content->value);
+          if (pair)
+            return pair;
+        }
+      else if (content->type == 2 || content->type == 4)
+        TC_H (340, 3, content->handle, "content.handle");
+      TC_BL (91, content->num_attrs, "content.num_attrs");
+      TC_ALLOC (content->num_attrs, content->attrs, Dwg_TableCellContent_Attr,
+                "content.num_attrs");
+      for (j = 0; j < content->num_attrs; j++)
+        {
+          Dwg_TableCellContent_Attr *attr = &content->attrs[j];
+          attr->parent = content;
+          TC_H (330, 5, attr->attdef, "attr.attdef");
+          TC_T (301, attr->value, "attr.value");
+          TC_BL (92, attr->index, "attr.index");
+        }
+      TC_MARKER (309, "CELLCONTENT_END");
+      TC_MARKER (1, "FORMATTEDCELLCONTENT_BEGIN");
+      if (!dxf_next (&pair, dat, 170, obj->name,
+                     "content.has_content_format_overrides"))
+        return pair;
+      content->has_content_format_overrides = pair->value.u;
+      dxf_free_pair (pair);
+      pair = NULL;
+      if (content->has_content_format_overrides)
+        {
+          pair = add_TABLE_contentformat (obj, dat, &content->content_format);
+          if (pair)
+            return pair;
+        }
+      TC_MARKER (309, "FORMATTEDCELLCONTENT_END");
+    }
+  TC_MARKER (309, "LINKEDTABLEDATACELL_END");
+  TC_MARKER (1, "FORMATTEDTABLEDATACELL_BEGIN");
+  pair = add_TABLE_cellstyle (obj, dat, "CELLTABLEFORMAT", &cell->cellstyle);
+  if (pair)
+    return pair;
+  TC_MARKER (309, "FORMATTEDTABLEDATACELL_END");
+  TC_MARKER (1, "TABLECELL_BEGIN");
+  TC_BL (90, cell->style_id, "cell.style_id");
+  TC_BL (91, cell->has_geom_data, "cell.has_geom_data");
+  if (cell->has_geom_data)
+    {
+      TC_BL (91, cell->geom_data_flag, "cell.geom_data_flag");
+      TC_BD (40, cell->width_w_gap, "cell.width_w_gap");
+      TC_BD (41, cell->height_w_gap, "cell.height_w_gap");
+      TC_BL (94, cell->num_geometry, "cell.num_geometry");
+      TC_H (330, 4, cell->tablegeometry, "cell.tablegeometry");
+      TC_ALLOC (cell->num_geometry, cell->geometry, Dwg_CellContentGeometry,
+                "cell.num_geometry");
+      for (j = 0; j < cell->num_geometry; j++)
+        {
+          Dwg_CellContentGeometry *geom = &cell->geometry[j];
+          geom->cell_parent = cell;
+          if (!dxf_next_xyz (&pair, dat, 10, &geom->dist_top_left, obj->name,
+                             "geom.dist_top_left"))
+            return pair;
+          if (!dxf_next_xyz (&pair, dat, 11, &geom->dist_center, obj->name,
+                             "geom.dist_center"))
+            return pair;
+          TC_BD (43, geom->content_width, "geom.content_width");
+          TC_BD (44, geom->content_height, "geom.content_height");
+          TC_BD (45, geom->width, "geom.width");
+          TC_BD (46, geom->height, "geom.height");
+          TC_BL (95, geom->flags, "geom.flags");
+        }
+    }
+  TC_MARKER (309, "TABLECELL_END");
+  return NULL;
+}
+
+/* The table content of TABLECONTENT, and of the r2010+ TABLE, after the
+   AcDbLinkedData subclass marker, up to the merged cells of the
+   AcDbFormattedTableData. NULL for success. */
+static Dxf_Pair *
+add_TABLECONTENTs (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                   Dwg_LinkedData *restrict ldata,
+                   Dwg_LinkedTableData *restrict tdata,
+                   Dwg_FormattedTableData *restrict fdata)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i, j;
+
+  TC_T (1, ldata->name, "ldata.name");
+  TC_T (300, ldata->description, "ldata.description");
+  TC_MARKER (100, "AcDbLinkedTableData");
+  TC_BL (90, tdata->num_cols, "tdata.num_cols");
+  TC_ALLOC (tdata->num_cols, tdata->cols, Dwg_TableDataColumn,
+            "tdata.num_cols");
+  for (i = 0; i < tdata->num_cols; i++)
+    {
+      Dwg_TableDataColumn *col = &tdata->cols[i];
+      col->parent = tdata;
+      TC_MARKER (300, "COLUMN");
+      TC_MARKER (1, "LINKEDTABLEDATACOLUMN_BEGIN");
+      TC_T (300, col->name, "col.name");
+      TC_BL (91, col->custom_data, "col.custom_data");
+      pair = add_TABLE_customdata (obj, dat, &col->num_customdata_items,
+                                   &col->customdata_items);
+      if (pair)
+        return pair;
+      for (j = 0; j < col->num_customdata_items; j++)
+        col->customdata_items[j].col_parent = col;
+      TC_MARKER (309, "LINKEDTABLEDATACOLUMN_END");
+      TC_MARKER (1, "FORMATTEDTABLEDATACOLUMN_BEGIN");
+      pair = add_TABLE_cellstyle (obj, dat, "COLUMNTABLEFORMAT",
+                                  &col->cellstyle);
+      if (pair)
+        return pair;
+      TC_MARKER (309, "FORMATTEDTABLEDATACOLUMN_END");
+      TC_MARKER (1, "TABLECOLUMN_BEGIN");
+      TC_BL (90, col->cellstyle_id, "col.cellstyle_id");
+      TC_BD (40, col->width, "col.width");
+      TC_MARKER (309, "TABLECOLUMN_END");
+    }
+  TC_BL (91, tdata->num_rows, "tdata.num_rows");
+  TC_ALLOC (tdata->num_rows, tdata->rows, Dwg_TableRow, "tdata.num_rows");
+  for (i = 0; i < tdata->num_rows; i++)
+    {
+      Dwg_TableRow *row = &tdata->rows[i];
+      row->parent = tdata;
+      TC_MARKER (301, "ROW");
+      TC_MARKER (1, "LINKEDTABLEDATAROW_BEGIN");
+      TC_BL (90, row->num_cells, "row.num_cells");
+      TC_ALLOC (row->num_cells, row->cells, Dwg_TableCell, "row.num_cells");
+      for (j = 0; j < row->num_cells; j++)
+        {
+          pair = add_TABLE_cell (obj, dat, row, &row->cells[j]);
+          if (pair)
+            return pair;
+        }
+      TC_BL (91, row->custom_data, "row.custom_data");
+      pair = add_TABLE_customdata (obj, dat, &row->num_customdata_items,
+                                   &row->customdata_items);
+      if (pair)
+        return pair;
+      for (j = 0; j < row->num_customdata_items; j++)
+        row->customdata_items[j].row_parent = row;
+      TC_MARKER (309, "LINKEDTABLEDATAROW_END");
+      TC_MARKER (1, "FORMATTEDTABLEDATAROW_BEGIN");
+      pair = add_TABLE_cellstyle (obj, dat, "ROWTABLEFORMAT", &row->cellstyle);
+      if (pair)
+        return pair;
+      TC_MARKER (309, "FORMATTEDTABLEDATAROW_END");
+      TC_MARKER (1, "TABLEROW_BEGIN");
+      TC_BL (90, row->style_id, "row.style_id");
+      TC_BD (40, row->height, "row.height");
+      TC_MARKER (309, "TABLEROW_END");
+    }
+  TC_BL (92, tdata->num_field_refs, "tdata.num_field_refs");
+  TC_ALLOC (tdata->num_field_refs, tdata->field_refs, BITCODE_H,
+            "tdata.num_field_refs");
+  for (i = 0; i < tdata->num_field_refs; i++)
+    TC_H (360, 3, tdata->field_refs[i], "tdata.field_refs");
+  TC_MARKER (100, "AcDbFormattedTableData");
+  pair = add_TABLE_cellstyle (obj, dat, "TABLEFORMAT", &fdata->cellstyle);
+  if (pair)
+    return pair;
+  TC_BL (90, fdata->num_merged_cells, "fdata.num_merged_cells");
+  TC_ALLOC (fdata->num_merged_cells, fdata->merged_cells,
+            Dwg_FormattedTableMerged, "fdata.num_merged_cells");
+  for (i = 0; i < fdata->num_merged_cells; i++)
+    {
+      Dwg_FormattedTableMerged *merged = &fdata->merged_cells[i];
+      merged->parent = fdata;
+      TC_BL (91, merged->top_row, "merged.top_row");
+      TC_BL (92, merged->left_col, "merged.left_col");
+      TC_BL (93, merged->bottom_row, "merged.bottom_row");
+      TC_BL (94, merged->right_col, "merged.right_col");
+    }
+  return NULL;
+}
+#undef TC_MARKER
+#undef TC_BL
+#undef TC_BD
+#undef TC_T
+#undef TC_H
+#undef TC_ALLOC
 
 /* BLOCKUSERPARAMETER. The AcDbBlockUserParameter subclass was just read: flag
    (90), assocvariable (330), expr (301), the EvalVariant value and the type
@@ -15716,6 +16266,19 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   else
                     goto start_loop; /* failure */
                 }
+              else if (obj->fixedtype == DWG_TYPE_TABLECONTENT
+                       && strEQc (subclass, "AcDbLinkedData"))
+                {
+                  Dwg_Object_TABLECONTENT *_o
+                      = obj->tio.object->tio.TABLECONTENT;
+                  dxf_free_pair (pair);
+                  pair = add_TABLECONTENTs (obj, dat, &_o->ldata, &_o->tdata,
+                                            &_o->fdata);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
               else if (obj->fixedtype == DWG_TYPE_DATALINK
                        && strEQc (subclass, "AcDbDataLink"))
                 {
@@ -19765,13 +20328,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   LOG_WARN ("Skipped embedded-MTEXT DXF code %d for %s",
                             pair->code, name);
                 }
-              /* TABLECONTENT is not imported from DXF (see dwg2.spec: the
-                 object is written as a placeholder). Its nested ldata/tdata/
-                 fdata fields (name 1, description 300, num_cols 90, ...) are
-                 sub-fields of the embedded structs, not top-level fields, so
-                 the search_field loop cannot match them. Treat those unknown
-                 codes as non-fatal and skip past them so one unmodelled
-                 TABLECONTENT does not abort the whole file. */
+              /* A TABLECONTENT with a broken table content: the remaining
+                 nested fields are not top-level fields. */
               else if (obj->fixedtype == DWG_TYPE_TABLECONTENT)
                 {
                   LOG_WARN ("Skipped TABLECONTENT DXF code %d (%s)",

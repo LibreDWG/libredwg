@@ -167,6 +167,19 @@
       CHECK_OBJECT_TYPE (_name) \
       return DWG_FUNC_N(action,_name) (dat, obj); \
     }
+#define UNSTABLE_CLASS_CPP_ALLOW_DXF(action, _name, _dxfname, _cppname)  \
+  if (klass->cppname && strEQc (klass->cppname, #_cppname)) \
+    { \
+      WARN_UNSTABLE_CLASS; \
+      if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
+        obj->name = (char*) #_name; \
+        obj->dxfname = (char*) #_dxfname; \
+        obj->fixedtype = DWG_TYPE_##_name; \
+        obj->klass = klass; \
+      } \
+      CHECK_OBJECT_TYPE (_name) \
+      return DWG_FUNC_N(action,_name) (dat, obj); \
+    }
 #define UNSTABLE_CLASS_CPP(action, _name, _cppname) \
   if (klass->cppname && strEQc (klass->cppname, #_cppname)) \
     { \
@@ -324,6 +337,8 @@
   // almost stable. with DXF in/out
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, ARCALIGNEDTEXT)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, LARGE_RADIAL_DIMENSION) /* ent */
+  UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, TABLECONTENT, TABLE, AcDbTableContent)
+  //UNSTABLE_CLASS_ALLOW_DXF (ACTION, TABLECONTENT)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, HELIX) /* ent, with DXF in/out */
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, EXTRUDEDSURFACE) /* ent, with DXF in/out */
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, REVOLVEDSURFACE) /* ent, with DXF in/out */
@@ -332,6 +347,7 @@
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, SWEPTSURFACE)    /* ent, with DXF in/out */
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, PLANESURFACE)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, DATATABLE)
+  UNSTABLE_CLASS_ALLOW_DXF (ACTION, SPATIAL_INDEX)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, ACSH_BREP_CLASS)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, ACSH_CHAMFER_CLASS)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, ACSH_EXTRUSION_CLASS)
@@ -430,8 +446,6 @@
   // DXF output skipped
   UNSTABLE_CLASS     (ACTION, OBJECT_PTR)
   UNSTABLE_CLASS_CPP (ACTION, OBJECT_PTR, CAseDLPNTableRecord)
-  UNSTABLE_CLASS     (ACTION, SPATIAL_INDEX)
-  UNSTABLE_CLASS_CPP (ACTION, TABLECONTENT, AcDbTableContent) // dxfname: "TABLE"
   UNSTABLE_CLASS     (ACTION, SOLID_BACKGROUND)
   //UNSTABLE_CLASS     (ACTION, PARTIAL_VIEWING_FILTER)
   UNSTABLE_CLASS     (ACTION, PARTIAL_VIEWING_INDEX)

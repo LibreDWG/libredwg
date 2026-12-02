@@ -8103,7 +8103,17 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
                     for (i = 0; i < rbuf->value.str.size; i++)
                       bit_write_RS (dat, rbuf->value.str.u.wdata[i]);
                   }
-                LOG_TRACE_TU ("xdata", rbuf->value.str.u.wdata, rbuf->type);
+                // an empty string from a pre-R2007 import is a TV
+                if (rbuf->value.str.is_tu)
+                  {
+                    LOG_TRACE_TU ("xdata", rbuf->value.str.u.wdata,
+                                  rbuf->type);
+                  }
+                else
+                  {
+                    LOG_TRACE ("xdata: \"%s\" [TV %d]\n",
+                               rbuf->value.str.u.data, rbuf->type);
+                  }
               }
             LOG_POS;
           }

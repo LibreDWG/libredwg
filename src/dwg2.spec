@@ -321,14 +321,17 @@ DWG_OBJECT_END
   FIELD_BL (tdata.num_cols, 90);				\
   REPEAT (tdata.num_cols, tdata.cols, Dwg_TableDataColumn)	\
   REPEAT_BLOCK							\
+      DXF { VALUE_TFF ("COLUMN", 300); VALUE_TFF ("LINKEDTABLEDATACOLUMN_BEGIN", 1); } \
       SUB_FIELD_T (tdata.cols[rcount1],name, 300);		\
-      DXF { VALUE_TFF ("LINKEDTABLEDATACOLUMN_BEGIN", 1) }      \
       SUB_FIELD_BL (tdata.cols[rcount1],custom_data, 91);	\
+      DXF { VALUE_TFF ("CUSTOMDATA", 301); VALUE_TFF ("DATAMAP_BEGIN", 1); } \
       SUB_FIELD_BL (tdata.cols[rcount1],num_customdata_items, 90);	\
       REPEAT3 (tdata.cols[rcount1].num_customdata_items, tdata.cols[rcount1].customdata_items, Dwg_TABLE_CustomDataItem) \
       REPEAT_BLOCK						\
           SUB_FIELD_T (tdata.cols[rcount1].customdata_items[rcount3],name, 300); \
+          DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }		\
           TABLE_value_fields (tdata.cols[rcount1].customdata_items[rcount3].value); \
+          DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
           if (error & DWG_ERR_INVALIDTYPE)			\
             {							\
               JSON_END_REPEAT (tdata.cols[rcount1].customdata_items); \
@@ -338,29 +341,38 @@ DWG_OBJECT_END
           SET_PARENT_FIELD (tdata.cols[rcount1].customdata_items[rcount3], col_parent, &_obj->tdata.cols[rcount1]); \
       END_REPEAT_BLOCK						\
       END_REPEAT (tdata.cols[rcount1].customdata_items);	\
-      DXF { VALUE_TFF ("DATAMAP_BEGIN", 1) }                    \
+      DXF { VALUE_TFF ("DATAMAP_END", 309);			\
+            VALUE_TFF ("LINKEDTABLEDATACOLUMN_END", 309);	\
+            VALUE_TFF ("FORMATTEDTABLEDATACOLUMN_BEGIN", 1);	\
+            VALUE_TFF ("COLUMNTABLEFORMAT", 300); }		\
       CellStyle_fields (tdata.cols[rcount1].cellstyle);		\
+      DXF { VALUE_TFF ("FORMATTEDTABLEDATACOLUMN_END", 309);	\
+            VALUE_TFF ("TABLECOLUMN_BEGIN", 1); }		\
       SUB_FIELD_BL (tdata.cols[rcount1],cellstyle_id, 90);	\
       SUB_FIELD_BD (tdata.cols[rcount1],width, 40);		\
-      DXF { VALUE_TFF ("DATAMAP_END", 309) }                    \
-      DXF { VALUE_TFF ("LINKEDTABLEDATACOLUMN_END", 309) }      \
+      DXF { VALUE_TFF ("TABLECOLUMN_END", 309); }		\
       SET_PARENT (tdata.cols[rcount1], &_obj->tdata);		\
   END_REPEAT_BLOCK						\
   END_REPEAT (tdata.cols);					\
-  FIELD_BL (tdata.num_rows, 90);				\
+  FIELD_BL (tdata.num_rows, 91);				\
   REPEAT (tdata.num_rows, tdata.rows, Dwg_TableRow)		\
   REPEAT_BLOCK							\
+      DXF { VALUE_TFF ("ROW", 301); VALUE_TFF ("LINKEDTABLEDATAROW_BEGIN", 1); } \
       FIELD_BL (row.num_cells, 90);				\
       REPEAT2 (row.num_cells, row.cells, Dwg_TableCell)		\
       REPEAT_BLOCK						\
+          DXF { VALUE_TFF ("CELL", 300); VALUE_TFF ("LINKEDTABLEDATACELL_BEGIN", 1); } \
           SUB_FIELD_BL (cell,flag, 90);				\
           SUB_FIELD_T (cell,tooltip, 300);			\
           SUB_FIELD_BL (cell,customdata, 91);			\
+          DXF { VALUE_TFF ("CUSTOMDATA", 301); VALUE_TFF ("DATAMAP_BEGIN", 1); } \
           SUB_FIELD_BL (cell,num_customdata_items, 90);		\
           REPEAT3 (cell.num_customdata_items, cell.customdata_items, Dwg_TABLE_CustomDataItem) \
           REPEAT_BLOCK						\
               SUB_FIELD_T (cell.customdata_items[rcount3],name, 300);	 \
+              DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }	\
               TABLE_value_fields (cell.customdata_items[rcount3].value); \
+              DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
               if (error & DWG_ERR_INVALIDTYPE)			\
                 {						\
                   JSON_END_REPEAT (cell.customdata_items);	\
@@ -371,7 +383,10 @@ DWG_OBJECT_END
               SET_PARENT_FIELD (cell.customdata_items[rcount3], cell_parent, &_obj->cell);\
           END_REPEAT_BLOCK					\
           END_REPEAT (cell.customdata_items);			\
-          SUB_FIELD_BL (cell,has_linked_data, 92);		\
+          DXF { VALUE_TFF ("DATAMAP_END", 309); }		\
+          /* AutoCAD writes 1 for the DWG value 3 */		\
+          DXF { VALUE_BL (FIELD_VALUE (cell.has_linked_data) ? 1 : 0, 92); } \
+          else { SUB_FIELD_BL (cell,has_linked_data, 92); }	\
           if (FIELD_VALUE (cell.has_linked_data))		\
             {							\
               SUB_FIELD_HANDLE (cell,data_link, 5, 340);	\
@@ -380,16 +395,16 @@ DWG_OBJECT_END
               SUB_FIELD_BL (cell,unknown, 96);			\
             }							\
           SUB_FIELD_BL (cell,num_cell_contents, 95);		\
-          DXF { VALUE_TFF ("CONTENT", 302) }                    \
-          DXF { VALUE_TFF ("CELLCONTENT_BEGIN", 1) }            \
           REPEAT3 (cell.num_cell_contents, cell.cell_contents, Dwg_TableCellContent) \
           REPEAT_BLOCK						\
+              DXF { VALUE_TFF ("CONTENT", 302); VALUE_TFF ("CELLCONTENT_BEGIN", 1); } \
               SUB_FIELD_BL (content,type, 90);			\
               if (FIELD_VALUE (content.type) == 1)		\
                 {						\
                   DXF { VALUE_TFF ("VALUE", 300) }              \
                   /* 20.4.99 Value, page 241 */         	\
                   TABLE_value_fields (content.value)		\
+                  DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
                   if (error & DWG_ERR_INVALIDTYPE)		\
                     {						\
                       JSON_END_REPEAT (cell.cell_contents);	\
@@ -424,7 +439,12 @@ DWG_OBJECT_END
               SET_PARENT (content, &_obj->cell);                \
           END_REPEAT_BLOCK					\
           END_REPEAT (cell.cell_contents);			\
+          DXF { VALUE_TFF ("LINKEDTABLEDATACELL_END", 309);	\
+                VALUE_TFF ("FORMATTEDTABLEDATACELL_BEGIN", 1);	\
+                VALUE_TFF ("CELLTABLEFORMAT", 300); }		\
           CellStyle_fields (cell.cellstyle);			\
+          DXF { VALUE_TFF ("FORMATTEDTABLEDATACELL_END", 309);	\
+                VALUE_TFF ("TABLECELL_BEGIN", 1); }		\
           SUB_FIELD_BL (cell, style_id, 90);			\
           SUB_FIELD_BL (cell, has_geom_data, 91);		\
           if (FIELD_VALUE (cell.has_geom_data))			\
@@ -447,15 +467,19 @@ DWG_OBJECT_END
               END_REPEAT_BLOCK					\
               END_REPEAT (cell.geometry);			\
             }							\
+          DXF { VALUE_TFF ("TABLECELL_END", 309); }		\
           SET_PARENT_FIELD (cell, row_parent, &_obj->row);	\
       END_REPEAT_BLOCK						\
       END_REPEAT (row.cells);					\
       SUB_FIELD_BL (row,custom_data, 91);			\
+      DXF { VALUE_TFF ("CUSTOMDATA", 301); VALUE_TFF ("DATAMAP_BEGIN", 1); } \
       SUB_FIELD_BL (row,num_customdata_items, 90);		\
       REPEAT3 (row.num_customdata_items, row.customdata_items, Dwg_TABLE_CustomDataItem) \
       REPEAT_BLOCK						\
           SUB_FIELD_T (row.customdata_items[rcount3],name, 300);\
+          DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }		\
           TABLE_value_fields (row.customdata_items[rcount3].value);\
+          DXF { SINCE (R_2007a) { VALUE_TFF ("ACVALUE_END", 304); } } \
           if (error & DWG_ERR_INVALIDTYPE)			\
             {							\
               JSON_END_REPEAT (row.customdata_items);		\
@@ -465,16 +489,23 @@ DWG_OBJECT_END
           SET_PARENT_FIELD (row.customdata_items[rcount3], row_parent, &_obj->row); \
       END_REPEAT_BLOCK						\
       END_REPEAT (row.customdata_items);			\
-      {								\
-        CellStyle_fields (row.cellstyle);			\
-        SUB_FIELD_BL (row,style_id, 90);			\
-        SUB_FIELD_BD (row,height, 40);				\
-      }								\
+      DXF { VALUE_TFF ("DATAMAP_END", 309);			\
+            VALUE_TFF ("LINKEDTABLEDATAROW_END", 309);		\
+            VALUE_TFF ("FORMATTEDTABLEDATAROW_BEGIN", 1);	\
+            VALUE_TFF ("ROWTABLEFORMAT", 300); }		\
+      CellStyle_fields (row.cellstyle);				\
+      DXF { VALUE_TFF ("FORMATTEDTABLEDATAROW_END", 309);	\
+            VALUE_TFF ("TABLEROW_BEGIN", 1); }			\
+      SUB_FIELD_BL (row,style_id, 90);				\
+      SUB_FIELD_BD (row,height, 40);				\
+      DXF { VALUE_TFF ("TABLEROW_END", 309); }			\
       SET_PARENT (row, &_obj->tdata);				\
   END_REPEAT_BLOCK						\
   END_REPEAT (tdata.rows);					\
-  FIELD_BL (tdata.num_field_refs, 0);				\
-  HANDLE_VECTOR (tdata.field_refs, tdata.num_field_refs, 3, 0);	\
+  FIELD_BL (tdata.num_field_refs, 92);				\
+  HANDLE_VECTOR (tdata.field_refs, tdata.num_field_refs, 3, 360); \
+  SUBCLASS (AcDbFormattedTableData)				\
+  DXF { VALUE_TFF ("TABLEFORMAT", 300); }			\
   CellStyle_fields (fdata.cellstyle);				\
   FIELD_BL (fdata.num_merged_cells, 90);			\
   REPEAT (fdata.num_merged_cells, fdata.merged_cells, Dwg_FormattedTableMerged)	\
@@ -494,6 +525,7 @@ DWG_OBJECT (TABLECONTENT)
   TABLECONTENTs_fields;
 
   START_OBJECT_HANDLE_STREAM;
+  SUBCLASS (AcDbTableContent)
   FIELD_HANDLE (tablestyle, 3, 340);
 DWG_OBJECT_END
 

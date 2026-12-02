@@ -15099,11 +15099,11 @@ BL,	DXF 90
 @item cols
 Dwg_TableDataColumn*
 @item num_rows
-BL,	DXF 90
+BL,	DXF 91
 @item rows
 Dwg_TableRow*
 @item num_field_refs
-BL
+BL,	DXF 92
 @item field_refs
 H*
 
