@@ -423,6 +423,7 @@ EXPORT Dwg_Object_BLOCKUSERPARAMETER** dwg_getall_BLOCKUSERPARAMETER (Dwg_Data* 
 EXPORT Dwg_Object_BLOCKVISIBILITYPARAMETER** dwg_getall_BLOCKVISIBILITYPARAMETER (Dwg_Data* dwg);
 EXPORT Dwg_Object_BLOCKXYGRIP** dwg_getall_BLOCKXYGRIP (Dwg_Data* dwg);
 EXPORT Dwg_Object_BLOCKXYPARAMETER** dwg_getall_BLOCKXYPARAMETER (Dwg_Data* dwg);
+EXPORT Dwg_Object_BREAKDATA** dwg_getall_BREAKDATA (Dwg_Data* dwg);
 EXPORT Dwg_Object_DATALINK** dwg_getall_DATALINK (Dwg_Data* dwg);
 EXPORT Dwg_Object_DATATABLE** dwg_getall_DATATABLE (Dwg_Data* dwg);
 EXPORT Dwg_Object_DBCOLOR** dwg_getall_DBCOLOR (Dwg_Data* dwg);
@@ -474,7 +475,6 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   EXPORT Dwg_Object_ASSOCROTATEDDIMACTIONBODY** dwg_getall_ASSOCROTATEDDIMACTIONBODY (Dwg_Data* dwg);
   EXPORT Dwg_Object_BLOCKPROPERTIESTABLE** dwg_getall_BLOCKPROPERTIESTABLE (Dwg_Data* dwg);
   EXPORT Dwg_Object_BLOCKPROPERTIESTABLEGRIP** dwg_getall_BLOCKPROPERTIESTABLEGRIP (Dwg_Data* dwg);
-  EXPORT Dwg_Object_BREAKDATA** dwg_getall_BREAKDATA (Dwg_Data* dwg);
   EXPORT Dwg_Object_BREAKPOINTREF** dwg_getall_BREAKPOINTREF (Dwg_Data* dwg);
   EXPORT Dwg_Object_CONTEXTDATAMANAGER** dwg_getall_CONTEXTDATAMANAGER (Dwg_Data* dwg);
   EXPORT Dwg_Object_CSACDOCUMENTOPTIONS** dwg_getall_CSACDOCUMENTOPTIONS (Dwg_Data* dwg);
@@ -1552,6 +1552,7 @@ EXPORT Dwg_Object_BLOCKUSERPARAMETER* dwg_object_to_BLOCKUSERPARAMETER (Dwg_Obje
 EXPORT Dwg_Object_BLOCKVISIBILITYPARAMETER* dwg_object_to_BLOCKVISIBILITYPARAMETER (Dwg_Object* obj);
 EXPORT Dwg_Object_BLOCKXYGRIP* dwg_object_to_BLOCKXYGRIP (Dwg_Object* obj);
 EXPORT Dwg_Object_BLOCKXYPARAMETER* dwg_object_to_BLOCKXYPARAMETER (Dwg_Object* obj);
+EXPORT Dwg_Object_BREAKDATA* dwg_object_to_BREAKDATA (Dwg_Object* obj);
 EXPORT Dwg_Object_DATALINK* dwg_object_to_DATALINK (Dwg_Object* obj);
 EXPORT Dwg_Object_DATATABLE* dwg_object_to_DATATABLE (Dwg_Object* obj);
 EXPORT Dwg_Object_DBCOLOR* dwg_object_to_DBCOLOR (Dwg_Object* obj);
@@ -1603,7 +1604,6 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   EXPORT Dwg_Object_ASSOCROTATEDDIMACTIONBODY* dwg_object_to_ASSOCROTATEDDIMACTIONBODY (Dwg_Object* obj);
   EXPORT Dwg_Object_BLOCKPROPERTIESTABLE* dwg_object_to_BLOCKPROPERTIESTABLE (Dwg_Object* obj);
   EXPORT Dwg_Object_BLOCKPROPERTIESTABLEGRIP* dwg_object_to_BLOCKPROPERTIESTABLEGRIP (Dwg_Object* obj);
-  EXPORT Dwg_Object_BREAKDATA* dwg_object_to_BREAKDATA (Dwg_Object* obj);
   EXPORT Dwg_Object_BREAKPOINTREF* dwg_object_to_BREAKPOINTREF (Dwg_Object* obj);
   EXPORT Dwg_Object_CONTEXTDATAMANAGER* dwg_object_to_CONTEXTDATAMANAGER (Dwg_Object* obj);
   EXPORT Dwg_Object_CSACDOCUMENTOPTIONS* dwg_object_to_CSACDOCUMENTOPTIONS (Dwg_Object* obj);

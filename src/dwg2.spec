@@ -6969,23 +6969,82 @@ DWG_OBJECT (PARTIAL_VIEWING_INDEX)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// (varies) UNSTABLE
+// The pointrefs are embedded AcDbBreakPointRef. In the DWG their ids are in
+// the handle stream after the dimref.
+DWG_OBJECT (BREAKDATA)
+  SUBCLASS (AcDbBreakData)
+  FIELD_BS (flag, 70);
+  DXF { FIELD_HANDLE (dimref, 4, 330); }
+  FIELD_BL (num_pointrefs, 90);
+  REPEAT (num_pointrefs, pointrefs, Dwg_BREAKDATA_pointref)
+  REPEAT_BLOCK
+      DXF { SUBCLASS (AcDbBreakPointRef) }
+      SUB_FIELD_BL (pointrefs[rcount1], unknown1, 0);
+      SUB_FIELD_BL (pointrefs[rcount1], unknown2, 0);
+      SUB_FIELD_BS (pointrefs[rcount1], point_type, 71);
+      SUB_FIELD_BS (pointrefs[rcount1], unknown72, 72);
+      SUB_FIELD_BLd (pointrefs[rcount1], line_index, 91);
+      SUB_FIELD_3BD (pointrefs[rcount1], break_point, 10);
+      SUB_FIELD_3BD (pointrefs[rcount1], break_point2, 11);
+      SUB_FIELD_BL (pointrefs[rcount1], num_ids, 0);
+#if !defined(IS_DECODER) && !defined(IS_ENCODER)
+      SUB_FIELD_HANDLE (pointrefs[rcount1], unknown_ref, 4, 0);
+      SUB_HANDLE_VECTOR (pointrefs[rcount1], ids, num_ids, 4, 331);
+#endif
+      if (_obj->pointrefs[rcount1].num_ids)
+        {
+          SUB_FIELD_BL (pointrefs[rcount1], subent_type, 73);
+          SUB_FIELD_BL (pointrefs[rcount1], subent_index, 92);
+          SUB_FIELD_BL (pointrefs[rcount1], unknown3, 0);
+        }
+      SET_PARENT_OBJ (pointrefs[rcount1]);
+  END_REPEAT_BLOCK
+#if defined(IS_DECODER) || defined(IS_ENCODER)
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (dimref, 4, 0);
+  for (rcount1 = 0; rcount1 < _obj->num_pointrefs; rcount1++)
+    {
+      SUB_FIELD_HANDLE (pointrefs[rcount1], unknown_ref, 4, 0);
+      SUB_HANDLE_VECTOR (pointrefs[rcount1], ids, num_ids, 4, 0);
+    }
+  END_REPEAT (pointrefs);
+#else
+  END_REPEAT (pointrefs);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (dimref, 4, 0);
+#endif
+DWG_OBJECT_END
+
 #if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 // (varies) DEBUGGING
-DWG_OBJECT (BREAKDATA)
-  HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBreakData)
-  FIELD_BL (num_pointrefs, 90);
-  HANDLE_VECTOR (pointrefs, num_pointrefs, 5, 330);
-  START_OBJECT_HANDLE_STREAM;
-  FIELD_HANDLE (dimref, 5, 331);
-DWG_OBJECT_END
-
-// (varies) DEBUGGING
 DWG_OBJECT (BREAKPOINTREF)
-  HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbBreakPointRef)
-  // XrefFullSubendPath
+  // as the pointrefs embedded in BREAKDATA
+  FIELD_BL (unknown1, 0);
+  FIELD_BL (unknown2, 0);
+  FIELD_BS (point_type, 71);
+  FIELD_BS (unknown72, 72);
+  FIELD_BLd (line_index, 91);
+  FIELD_3BD (break_point, 10);
+  FIELD_3BD (break_point2, 11);
+  FIELD_BL (num_ids, 0);
+#if !defined(IS_DECODER) && !defined(IS_ENCODER)
+  FIELD_HANDLE (unknown_ref, 4, 0);
+  HANDLE_VECTOR (ids, num_ids, 4, 331);
+#endif
+  if (FIELD_VALUE (num_ids))
+    {
+      FIELD_BL (subent_type, 73);
+      FIELD_BL (subent_index, 92);
+      FIELD_BL (unknown3, 0);
+    }
+  START_OBJECT_HANDLE_STREAM;
+#if defined(IS_DECODER) || defined(IS_ENCODER)
+  FIELD_HANDLE (unknown_ref, 4, 0);
+  HANDLE_VECTOR (ids, num_ids, 4, 0);
+#endif
 DWG_OBJECT_END
 
 #endif // DEBUGGING

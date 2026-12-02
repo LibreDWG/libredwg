@@ -9005,12 +9005,14 @@ RL
 
 @item parent
 struct _dwg_object_object*
+@item flag
+BS,	DXF 70
 @item num_pointrefs
 BL,	DXF 90
 @item pointrefs
-H*,	DXF 330
+Dwg_BREAKDATA_pointref*
 @item dimref
-H,	DXF 331
+H,	DXF 330
 
 @end vtable
 @end indentedblock
@@ -9024,6 +9026,32 @@ H,	DXF 331
 
 @item parent
 struct _dwg_object_object*
+@item unknown1
+BL
+@item unknown2
+BL
+@item point_type
+BS,	DXF 71
+@item unknown72
+BS,	DXF 72
+@item line_index
+BLd,	DXF 91
+@item break_point
+3BD,	DXF 10
+@item break_point2
+3BD,	DXF 11
+@item unknown_ref
+H
+@item num_ids
+BL
+@item ids
+H*,	DXF 331
+@item subent_type
+BL,	DXF 73
+@item subent_index
+BL,	DXF 92
+@item unknown3
+BL
 
 @end vtable
 @end indentedblock
@@ -14076,6 +14104,44 @@ H*,	DXF 332
 BL,	DXF 95
 @item params
 H*,	DXF 333
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_BREAKDATA_pointref} @anchor{Dwg_BREAKDATA_pointref}
+@vindex Dwg_BREAKDATA_pointref
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_BREAKDATA*
+@item unknown1
+BL
+@item unknown2
+BL
+@item point_type
+BS,	DXF 71
+@item unknown72
+BS,	DXF 72
+@item line_index
+BLd,	DXF 91
+@item break_point
+3BD,	DXF 10
+@item break_point2
+3BD,	DXF 11
+@item unknown_ref
+H
+@item num_ids
+BL
+@item ids
+H*,	DXF 331
+@item subent_type
+BL,	DXF 73
+@item subent_index
+BL,	DXF 92
+@item unknown3
+BL
 
 @end vtable
 @end indentedblock

@@ -45261,6 +45261,21 @@ static int test_BREAKDATA (const Dwg_Object *obj)
         fail ("BREAKDATA.dimref [H]");
   }
   {
+    BITCODE_BS flag;
+    if (dwg_dynapi_entity_value (breakdata, "BREAKDATA", "flag", &flag, NULL)
+        && flag == breakdata->flag)
+      pass ();
+    else
+      fail ("BREAKDATA.flag [BS] %hu != %hu", breakdata->flag, flag);
+    flag++;
+    if (dwg_dynapi_entity_set_value (breakdata, "BREAKDATA", "flag", &flag, 0)
+        && flag == breakdata->flag)
+      pass ();
+    else
+      fail ("BREAKDATA.flag [BS] set+1 %hu != %hu", breakdata->flag, flag);
+    breakdata->flag--;
+  }
+  {
     BITCODE_BL num_pointrefs;
     if (dwg_dynapi_entity_value (breakdata, "BREAKDATA", "num_pointrefs", &num_pointrefs, NULL)
         && num_pointrefs == breakdata->num_pointrefs)
@@ -45284,14 +45299,14 @@ static int test_BREAKDATA (const Dwg_Object *obj)
         fail ("BREAKDATA.parent [struct _dwg_object_object*]");
   }
   {
-    BITCODE_H* pointrefs;
+    Dwg_BREAKDATA_pointref* pointrefs;
     BITCODE_BL count = 0;
     if (dwg_dynapi_entity_value (breakdata, "BREAKDATA", "num_pointrefs", &count, NULL)
         && dwg_dynapi_entity_value (breakdata, "BREAKDATA", "pointrefs", &pointrefs, NULL)
         && pointrefs == breakdata->pointrefs)
       pass ();
     else
-      fail ("BREAKDATA.pointrefs [H*] * %u num_pointrefs", count);
+      fail ("BREAKDATA.pointrefs [Dwg_BREAKDATA_pointref*] * %u num_pointrefs", count);
   }
   if (failed && (is_class_unstable ("BREAKDATA") || is_class_debugging ("BREAKDATA")))
     {
@@ -45312,12 +45327,180 @@ static int test_BREAKPOINTREF (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_3BD break_point;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "break_point", &break_point, NULL)
+        && !memcmp (&break_point, &breakpointref->break_point, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("BREAKPOINTREF.break_point [3BD]");
+  }
+  {
+    BITCODE_3BD break_point2;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "break_point2", &break_point2, NULL)
+        && !memcmp (&break_point2, &breakpointref->break_point2, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("BREAKPOINTREF.break_point2 [3BD]");
+  }
+  {
+    BITCODE_H* ids;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "num_ids", &count, NULL)
+        && dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "ids", &ids, NULL)
+        && ids == breakpointref->ids)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.ids [H*] * %u num_ids", count);
+  }
+  {
+    BITCODE_BLd line_index;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "line_index", &line_index, NULL)
+        && line_index == breakpointref->line_index)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.line_index [BLd] " FORMAT_BLd " != " FORMAT_BLd "", breakpointref->line_index, line_index);
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "line_index", &line_index, 0)
+        && line_index == breakpointref->line_index)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.line_index [BLd] set+1 " FORMAT_BLd " != " FORMAT_BLd "", breakpointref->line_index, line_index);
+    breakpointref->line_index--;
+  }
+  {
+    BITCODE_BL num_ids;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "num_ids", &num_ids, NULL)
+        && num_ids == breakpointref->num_ids)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.num_ids [BL] %u != %u", breakpointref->num_ids, num_ids);
+    num_ids++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "num_ids", &num_ids, 0)
+        && num_ids == breakpointref->num_ids)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.num_ids [BL] set+1 %u != %u", breakpointref->num_ids, num_ids);
+    breakpointref->num_ids--;
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "parent", &parent, NULL)
         && !memcmp (&parent, &breakpointref->parent, sizeof (struct _dwg_object_object*)))
         pass ();
     else
         fail ("BREAKPOINTREF.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BS point_type;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "point_type", &point_type, NULL)
+        && point_type == breakpointref->point_type)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.point_type [BS] %hu != %hu", breakpointref->point_type, point_type);
+    point_type++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "point_type", &point_type, 0)
+        && point_type == breakpointref->point_type)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.point_type [BS] set+1 %hu != %hu", breakpointref->point_type, point_type);
+    breakpointref->point_type--;
+  }
+  {
+    BITCODE_BL subent_index;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "subent_index", &subent_index, NULL)
+        && subent_index == breakpointref->subent_index)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.subent_index [BL] %u != %u", breakpointref->subent_index, subent_index);
+    subent_index++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "subent_index", &subent_index, 0)
+        && subent_index == breakpointref->subent_index)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.subent_index [BL] set+1 %u != %u", breakpointref->subent_index, subent_index);
+    breakpointref->subent_index--;
+  }
+  {
+    BITCODE_BL subent_type;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "subent_type", &subent_type, NULL)
+        && subent_type == breakpointref->subent_type)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.subent_type [BL] %u != %u", breakpointref->subent_type, subent_type);
+    subent_type++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "subent_type", &subent_type, 0)
+        && subent_type == breakpointref->subent_type)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.subent_type [BL] set+1 %u != %u", breakpointref->subent_type, subent_type);
+    breakpointref->subent_type--;
+  }
+  {
+    BITCODE_BL unknown1;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown1", &unknown1, NULL)
+        && unknown1 == breakpointref->unknown1)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown1 [BL] %u != %u", breakpointref->unknown1, unknown1);
+    unknown1++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "unknown1", &unknown1, 0)
+        && unknown1 == breakpointref->unknown1)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown1 [BL] set+1 %u != %u", breakpointref->unknown1, unknown1);
+    breakpointref->unknown1--;
+  }
+  {
+    BITCODE_BL unknown2;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown2", &unknown2, NULL)
+        && unknown2 == breakpointref->unknown2)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown2 [BL] %u != %u", breakpointref->unknown2, unknown2);
+    unknown2++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "unknown2", &unknown2, 0)
+        && unknown2 == breakpointref->unknown2)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown2 [BL] set+1 %u != %u", breakpointref->unknown2, unknown2);
+    breakpointref->unknown2--;
+  }
+  {
+    BITCODE_BL unknown3;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown3", &unknown3, NULL)
+        && unknown3 == breakpointref->unknown3)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown3 [BL] %u != %u", breakpointref->unknown3, unknown3);
+    unknown3++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "unknown3", &unknown3, 0)
+        && unknown3 == breakpointref->unknown3)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown3 [BL] set+1 %u != %u", breakpointref->unknown3, unknown3);
+    breakpointref->unknown3--;
+  }
+  {
+    BITCODE_BS unknown72;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown72", &unknown72, NULL)
+        && unknown72 == breakpointref->unknown72)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown72 [BS] %hu != %hu", breakpointref->unknown72, unknown72);
+    unknown72++;
+    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "unknown72", &unknown72, 0)
+        && unknown72 == breakpointref->unknown72)
+      pass ();
+    else
+      fail ("BREAKPOINTREF.unknown72 [BS] set+1 %hu != %hu", breakpointref->unknown72, unknown72);
+    breakpointref->unknown72--;
+  }
+  {
+    BITCODE_H unknown_ref;
+    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown_ref", &unknown_ref, NULL)
+        && !memcmp (&unknown_ref, &breakpointref->unknown_ref, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("BREAKPOINTREF.unknown_ref [H]");
   }
   if (failed && (is_class_unstable ("BREAKPOINTREF") || is_class_debugging ("BREAKPOINTREF")))
     {
@@ -69068,6 +69251,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_BLOCKVISIBILITYPARAMETER_state): %d != "
                "dwg_dynapi_fields_size (\"BLOCKVISIBILITYPARAMETER_state\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_BREAKDATA_pointref);
+  size2 = dwg_dynapi_fields_size ("BREAKDATA_pointref");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_BREAKDATA_pointref): %d != "
+               "dwg_dynapi_fields_size (\"BREAKDATA_pointref\"): %d\n",
                size1, size2);
       error++;
     }

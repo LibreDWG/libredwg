@@ -7962,6 +7962,141 @@ static BITCODE_TF dxf_read_binary_chunks (Bit_Chain *restrict dat,
                                           const int code,
                                           size_t *restrict plen);
 
+/* AcDbBreakData: flag 70, dimref 330, num_pointrefs 90 and the embedded
+   AcDbBreakPointRef: 71, 72, 91, 10, 11 and the subent path 331*, 73, 92.
+   PAIR is the first pair after the subclass marker. Returns the next pair
+   after the object, the 0, or NULL on OOM. */
+static Dxf_Pair *
+add_BREAKDATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+               Dxf_Pair *restrict pair)
+{
+  Dwg_Object_BREAKDATA *o = obj->tio.object->tio.BREAKDATA;
+  Dwg_Data *dwg = obj->parent;
+  Dwg_BREAKDATA_pointref *ref = NULL;
+  BITCODE_BL n = 0;
+
+  while (pair && pair->code != 0)
+    {
+      switch (pair->code)
+        {
+        case 70:
+          o->flag = (BITCODE_BS)pair->value.i;
+          LOG_TRACE ("%s.flag = %d [BS 70]\n", obj->name, pair->value.i);
+          break;
+        case 330:
+          o->dimref = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          LOG_TRACE ("%s.dimref = " FORMAT_REF " [H 330]\n", obj->name,
+                     ARGS_REF (o->dimref));
+          break;
+        case 90:
+          if (pair->value.u > 0xFFFF)
+            {
+              LOG_ERROR ("Invalid %s.num_pointrefs %u", obj->name,
+                         (unsigned)pair->value.u);
+              return pair;
+            }
+          o->num_pointrefs = pair->value.u;
+          free (o->pointrefs);
+          o->pointrefs = NULL;
+          if (o->num_pointrefs)
+            {
+              o->pointrefs = (Dwg_BREAKDATA_pointref *)xcalloc (
+                  o->num_pointrefs, sizeof (Dwg_BREAKDATA_pointref));
+              if (!o->pointrefs)
+                {
+                  o->num_pointrefs = 0;
+                  dxf_free_pair (pair);
+                  return NULL;
+                }
+            }
+          LOG_TRACE ("%s.num_pointrefs = %u [BL 90]\n", obj->name,
+                     (unsigned)o->num_pointrefs);
+          break;
+        case 100: // AcDbBreakPointRef: the next pointref
+          if (n >= o->num_pointrefs)
+            {
+              LOG_ERROR ("%s: too many pointrefs", obj->name);
+              return pair;
+            }
+          ref = &o->pointrefs[n++];
+          ref->parent = o;
+          ref->line_index = -1;
+          break;
+        default:
+          if (!ref)
+            return pair;
+          switch (pair->code)
+            {
+            case 71:
+              ref->point_type = (BITCODE_BS)pair->value.i;
+              break;
+            case 72:
+              ref->unknown72 = (BITCODE_BS)pair->value.i;
+              break;
+            case 91:
+              ref->line_index = (BITCODE_BLd)pair->value.l;
+              break;
+            case 10:
+              ref->break_point.x = pair->value.d;
+              break;
+            case 20:
+              ref->break_point.y = pair->value.d;
+              break;
+            case 30:
+              ref->break_point.z = pair->value.d;
+              break;
+            case 11:
+              ref->break_point2.x = pair->value.d;
+              break;
+            case 21:
+              ref->break_point2.y = pair->value.d;
+              break;
+            case 31:
+              ref->break_point2.z = pair->value.d;
+              break;
+            case 331:
+              {
+                BITCODE_H *ids = (BITCODE_H *)realloc (
+                    ref->ids, (ref->num_ids + 1) * sizeof (BITCODE_H));
+                if (!ids)
+                  {
+                    dxf_free_pair (pair);
+                    return NULL;
+                  }
+                ref->ids = ids;
+                ref->ids[ref->num_ids]
+                    = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                LOG_TRACE ("%s.pointrefs[%u].ids[%u] = " FORMAT_REF
+                           " [H 331]\n",
+                           obj->name, n - 1, (unsigned)ref->num_ids,
+                           ARGS_REF (ref->ids[ref->num_ids]));
+                ref->num_ids++;
+              }
+              break;
+            case 73:
+              ref->subent_type = pair->value.u;
+              break;
+            case 92:
+              ref->subent_index = pair->value.u;
+              break;
+            default:
+              return pair;
+            }
+          LOG_TRACE ("%s.pointrefs[%u]: %d [%d]\n", obj->name, n - 1,
+                     pair->value.i, pair->code);
+        }
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+    }
+  if (n != o->num_pointrefs)
+    {
+      LOG_WARN ("%s: %u of %u pointrefs", obj->name, (unsigned)n,
+                (unsigned)o->num_pointrefs);
+      o->num_pointrefs = n;
+    }
+  return pair;
+}
+
 /* AcDbSpatialIndex: the bounding box as 6 40, num_hdls 90 with its 330,
    tree_size 90, the tree_data 310 chunks and the END marker 1.
    PAIR is the first pair after the subclass marker. NULL for success. */
@@ -16124,6 +16259,18 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     goto next_pair;
                   else
                     goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_BREAKDATA
+                       && strEQc (subclass, "AcDbBreakData"))
+                {
+                  dxf_free_pair (pair);
+                  pair = dxf_read_pair (dat);
+                  pair = add_BREAKDATA (obj, dat, pair);
+                  if (!pair)
+                    goto fail;
+                  if (pair->code == 0)
+                    goto end_object_loop;
+                  goto start_loop; /* failure */
                 }
               else if (obj->fixedtype == DWG_TYPE_SPATIAL_INDEX
                        && strEQc (subclass, "AcDbSpatialIndex"))

@@ -1044,7 +1044,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str220,                     "MLINE",                      DWG_TYPE_MLINE,	1,	STABLE},
       {-1}, {-1}, {-1},
 #line 263 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str224,                        "BREAKDATA",                         DWG_TYPE_BREAKDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str224,                        "BREAKDATA",                         DWG_TYPE_BREAKDATA,	0,	UNSTABLE},
 #line 248 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str225,   "BLOCKRADIALCONSTRAINTPARAMETER",    DWG_TYPE_BLOCKRADIALCONSTRAINTPARAMETER,	0,	UNSTABLE},
       {-1},
