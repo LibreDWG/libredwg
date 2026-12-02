@@ -481,7 +481,9 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
   {                                                                           \
     Dwg_Object_Ref *ref = _obj->nam;                                          \
     Dwg_Object *o = ref ? dwg_ref_object ((Dwg_Data *)dwg, ref) : NULL;       \
-    if (o && o->dxfname && strEQc (o->dxfname, #table))                           \
+    /* GHSA-jcr7-9846-224r: the dxfname alone may be forged (JSON) */         \
+    if (o && o->fixedtype == DWG_TYPE_##table && o->dxfname                   \
+        && strEQc (o->dxfname, #table))                                       \
       {                                                                       \
         char *_name = o->tio.object->tio.table->name;                         \
         if (!_name || !*_name)                                                \
@@ -522,7 +524,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
   {                                                                           \
     Dwg_Object_Ref *ref = _obj->ob.nam;                                       \
     Dwg_Object *o = ref ? dwg_ref_object (dwg, ref) : NULL;                   \
-    if (o && strEQc (o->dxfname, #table))                                     \
+    if (o && o->fixedtype == DWG_TYPE_##table && o->dxfname                   \
+        && strEQc (o->dxfname, #table))                                       \
       dxf_cvt_tablerecord (                                                   \
           dat, o, o ? o->tio.object->tio.table->name : (char *)"0", dxf);     \
     else if (dat->from_version <= R_12)                                       \
@@ -551,7 +554,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
     Dwg_Object_Ref *_ref0 = _obj->nam;                                        \
     Dwg_Object *_o0                                                           \
         = _ref0 ? dwg_ref_object ((Dwg_Data *)dwg, _ref0) : NULL;            \
-    if (_o0 && strEQc (_o0->dxfname, #table))                                 \
+    if (_o0 && _o0->fixedtype == DWG_TYPE_##table && _o0->dxfname            \
+        && strEQc (_o0->dxfname, #table))                                     \
       {                                                                       \
         char *_n0 = _o0->tio.object->tio.table->name;                         \
         if (_n0 && *_n0)                                                      \
