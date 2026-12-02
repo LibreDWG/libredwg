@@ -8827,7 +8827,7 @@ typedef struct _dwg_object_BLOCKPOLARSTRETCHACTION
   BITCODE_BL num_pts;     /*!< DXF 73 */
   BITCODE_2RD *pts;       /*!< DXF 1011 */
   BITCODE_BL num_rotate_hdls; /*!< DXF 72 */
-  BITCODE_H *rotate_hdls; /*!< DXF 331, always 0 yet */
+  BITCODE_H *rotate_hdls; /*!< DXF 331, only handles */
   BITCODE_BL num_hdls;    /*!< DXF 74 */
   Dwg_BLOCKPOLARSTRETCHACTION_handles *hdls;
   BITCODE_BL bl78;        /*!< DXF 78 */
