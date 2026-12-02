@@ -29,8 +29,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, BLOCKUSERPARAMETER, chain_actions, B);
   // AcDbBlock1PtParameter
   CHK_ENTITY_3RD (_obj, BLOCKUSERPARAMETER, def_pt);
-  CHK_ENTITY_TYPE (_obj, BLOCKUSERPARAMETER, num_propinfos, BL);
-  CHK_ENTITY_MAX (_obj, BLOCKUSERPARAMETER, num_propinfos, BL, 2);
+  CHK_ENTITY_TYPE (_obj, BLOCKUSERPARAMETER, next_nodeid, BL);
   BLOCKPARAMETER_PropInfo (prop1) BLOCKPARAMETER_PropInfo (prop2)
       // AcDbBlockUserParameter
       CHK_ENTITY_TYPE (_obj, BLOCKUSERPARAMETER, flag, BS);

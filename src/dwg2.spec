@@ -3472,18 +3472,21 @@ DWG_OBJECT_END
   AcDbEvalExpr_fields;                          \
   SUBCLASS (AcDbBlockElement);                  \
   FIELD_T (name, 300);                          \
-  DECODER {                                     \
-    FIELD_BL (be_major, 98);                    \
-    FIELD_BL (be_minor, 99);                    \
-  } else {                                      \
-    PRE (R_2007a) {                             \
-      VALUE_BL (25, 98);                        \
-      VALUE_BL (104, 99);                       \
-    } LATER_VERSIONS {                          \
-      VALUE_BL (FIELD_VALUE (be_major) ? FIELD_VALUE (be_major) : 33, 98); \
-      VALUE_BL (FIELD_VALUE (be_minor) ? FIELD_VALUE (be_minor) : 29, 99); \
-    }                                           \
-  }                                             \
+  /* the version of the block element, as evalexpr.major/minor. Set the */ \
+  /* AutoCAD defaults when missing, e.g. from the add API */              \
+  ENCODER {                                                               \
+    if (!FIELD_VALUE (be_major) && !FIELD_VALUE (be_minor)) {             \
+      PRE (R_2007a) {                                                     \
+        FIELD_VALUE (be_major) = 25;                                      \
+        FIELD_VALUE (be_minor) = 104;                                     \
+      } LATER_VERSIONS {                                                  \
+        FIELD_VALUE (be_major) = 33;                                      \
+        FIELD_VALUE (be_minor) = 29;                                      \
+      }                                                                   \
+    }                                                                     \
+  }                                                                       \
+  FIELD_BL (be_major, 98);                                                \
+  FIELD_BL (be_minor, 99);                                                \
   FIELD_BL (eed1071, 1071)
 
 #define AcDbBlockGrip_fields                    \
@@ -3549,15 +3552,25 @@ DWG_OBJECT_END
     }                                                                         \
   }
 
+/* JSON with the var prefix, as two value sets in BLOCKXYPARAMETER and \
+   BLOCKPOLARPARAMETER would share the same keys */                           \
 #define AcDbBlockParamValueSet_fields(var, i_code, d_code, s_code, t_code)    \
-  DXF { SUB_FIELD_T (var, desc, t_code); }                                    \
-  JSON { SUB_FIELD_T (var, desc, t_code); }                                   \
-  SUB_FIELD_BL (var, flags, i_code);                                          \
-  SUB_FIELD_BD (var, minimum, d_code);                                        \
-  SUB_FIELD_BD (var, maximum, d_code + 1);                                    \
-  SUB_FIELD_BD (var, increment, d_code + 2);                                  \
-  SUB_FIELD_BS (var, num_valuelist, s_code);                                  \
-  SUB_FIELD_VECTOR (var, valuelist, BD, num_valuelist, d_code + 3)
+  JSON {                                                                      \
+    FIELD_T (var.desc, t_code);                                               \
+    FIELD_BL (var.flags, i_code);                                             \
+    FIELD_BD (var.minimum, d_code);                                           \
+    FIELD_BD (var.maximum, d_code + 1);                                       \
+    FIELD_BD (var.increment, d_code + 2);                                     \
+    FIELD_VECTOR (var.valuelist, BD, var.num_valuelist, d_code + 3);         \
+  } else {                                                                    \
+    DXF { SUB_FIELD_T (var, desc, t_code); }                                  \
+    SUB_FIELD_BL (var, flags, i_code);                                        \
+    SUB_FIELD_BD (var, minimum, d_code);                                      \
+    SUB_FIELD_BD (var, maximum, d_code + 1);                                  \
+    SUB_FIELD_BD (var, increment, d_code + 2);                                \
+    SUB_FIELD_BS (var, num_valuelist, s_code);                                \
+    SUB_FIELD_VECTOR (var, valuelist, BD, num_valuelist, d_code + 3);         \
+  }
 
 #define BlockParam_PropInfo(_prop, num_code, d_code, t_code)         \
   SUB_FIELD_BL (_prop, num_connections, num_code);                   \
@@ -3572,10 +3585,10 @@ DWG_OBJECT_END
   AcDbBlockParameter_fields;                      \
   SUBCLASS (AcDbBlock1PtParameter);               \
   FIELD_3BD (def_pt, 1010);                       \
-  DXF { FIELD_BL (num_propinfos, 93); } /* 2 */   \
+  DXF { FIELD_BL (next_nodeid, 93); }             \
   BlockParam_PropInfo (prop1, 170, 91, 301);      \
   BlockParam_PropInfo (prop2, 171, 92, 302);      \
-  FIELD_BL (num_propinfos, 0)
+  FIELD_BL (next_nodeid, 0)
 
 #define AcDbBlock2PtParameter_fields              \
   AcDbBlockParameter_fields;                      \

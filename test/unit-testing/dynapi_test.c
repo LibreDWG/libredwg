@@ -37878,19 +37878,19 @@ static int test_BLOCKBASEPOINTPARAMETER (const Dwg_Object *obj)
       fail ("BLOCKBASEPOINTPARAMETER.name [T] '%s' <> '%s'", name, blockbasepointparameter->name);
   }
   {
-    BITCODE_BL num_propinfos;
-    if (dwg_dynapi_entity_value (blockbasepointparameter, "BLOCKBASEPOINTPARAMETER", "num_propinfos", &num_propinfos, NULL)
-        && num_propinfos == blockbasepointparameter->num_propinfos)
+    BITCODE_BL next_nodeid;
+    if (dwg_dynapi_entity_value (blockbasepointparameter, "BLOCKBASEPOINTPARAMETER", "next_nodeid", &next_nodeid, NULL)
+        && next_nodeid == blockbasepointparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKBASEPOINTPARAMETER.num_propinfos [BL] %u != %u", blockbasepointparameter->num_propinfos, num_propinfos);
-    num_propinfos++;
-    if (dwg_dynapi_entity_set_value (blockbasepointparameter, "BLOCKBASEPOINTPARAMETER", "num_propinfos", &num_propinfos, 0)
-        && num_propinfos == blockbasepointparameter->num_propinfos)
+      fail ("BLOCKBASEPOINTPARAMETER.next_nodeid [BL] %u != %u", blockbasepointparameter->next_nodeid, next_nodeid);
+    next_nodeid++;
+    if (dwg_dynapi_entity_set_value (blockbasepointparameter, "BLOCKBASEPOINTPARAMETER", "next_nodeid", &next_nodeid, 0)
+        && next_nodeid == blockbasepointparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKBASEPOINTPARAMETER.num_propinfos [BL] set+1 %u != %u", blockbasepointparameter->num_propinfos, num_propinfos);
-    blockbasepointparameter->num_propinfos--;
+      fail ("BLOCKBASEPOINTPARAMETER.next_nodeid [BL] set+1 %u != %u", blockbasepointparameter->next_nodeid, next_nodeid);
+    blockbasepointparameter->next_nodeid--;
   }
   {
     struct _dwg_object_object* parent;
@@ -40498,19 +40498,19 @@ static int test_BLOCKLOOKUPPARAMETER (const Dwg_Object *obj)
       fail ("BLOCKLOOKUPPARAMETER.name [T] '%s' <> '%s'", name, blocklookupparameter->name);
   }
   {
-    BITCODE_BL num_propinfos;
-    if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "num_propinfos", &num_propinfos, NULL)
-        && num_propinfos == blocklookupparameter->num_propinfos)
+    BITCODE_BL next_nodeid;
+    if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "next_nodeid", &next_nodeid, NULL)
+        && next_nodeid == blocklookupparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKLOOKUPPARAMETER.num_propinfos [BL] %u != %u", blocklookupparameter->num_propinfos, num_propinfos);
-    num_propinfos++;
-    if (dwg_dynapi_entity_set_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "num_propinfos", &num_propinfos, 0)
-        && num_propinfos == blocklookupparameter->num_propinfos)
+      fail ("BLOCKLOOKUPPARAMETER.next_nodeid [BL] %u != %u", blocklookupparameter->next_nodeid, next_nodeid);
+    next_nodeid++;
+    if (dwg_dynapi_entity_set_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "next_nodeid", &next_nodeid, 0)
+        && next_nodeid == blocklookupparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKLOOKUPPARAMETER.num_propinfos [BL] set+1 %u != %u", blocklookupparameter->num_propinfos, num_propinfos);
-    blocklookupparameter->num_propinfos--;
+      fail ("BLOCKLOOKUPPARAMETER.next_nodeid [BL] set+1 %u != %u", blocklookupparameter->next_nodeid, next_nodeid);
+    blocklookupparameter->next_nodeid--;
   }
   {
     struct _dwg_object_object* parent;
@@ -40945,19 +40945,19 @@ static int test_BLOCKPOINTPARAMETER (const Dwg_Object *obj)
       fail ("BLOCKPOINTPARAMETER.name [T] '%s' <> '%s'", name, blockpointparameter->name);
   }
   {
-    BITCODE_BL num_propinfos;
-    if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "num_propinfos", &num_propinfos, NULL)
-        && num_propinfos == blockpointparameter->num_propinfos)
+    BITCODE_BL next_nodeid;
+    if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "next_nodeid", &next_nodeid, NULL)
+        && next_nodeid == blockpointparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKPOINTPARAMETER.num_propinfos [BL] %u != %u", blockpointparameter->num_propinfos, num_propinfos);
-    num_propinfos++;
-    if (dwg_dynapi_entity_set_value (blockpointparameter, "BLOCKPOINTPARAMETER", "num_propinfos", &num_propinfos, 0)
-        && num_propinfos == blockpointparameter->num_propinfos)
+      fail ("BLOCKPOINTPARAMETER.next_nodeid [BL] %u != %u", blockpointparameter->next_nodeid, next_nodeid);
+    next_nodeid++;
+    if (dwg_dynapi_entity_set_value (blockpointparameter, "BLOCKPOINTPARAMETER", "next_nodeid", &next_nodeid, 0)
+        && next_nodeid == blockpointparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKPOINTPARAMETER.num_propinfos [BL] set+1 %u != %u", blockpointparameter->num_propinfos, num_propinfos);
-    blockpointparameter->num_propinfos--;
+      fail ("BLOCKPOINTPARAMETER.next_nodeid [BL] set+1 %u != %u", blockpointparameter->next_nodeid, next_nodeid);
+    blockpointparameter->next_nodeid--;
   }
   {
     struct _dwg_object_object* parent;
@@ -43431,19 +43431,19 @@ static int test_BLOCKUSERPARAMETER (const Dwg_Object *obj)
       fail ("BLOCKUSERPARAMETER.name [T] '%s' <> '%s'", name, blockuserparameter->name);
   }
   {
-    BITCODE_BL num_propinfos;
-    if (dwg_dynapi_entity_value (blockuserparameter, "BLOCKUSERPARAMETER", "num_propinfos", &num_propinfos, NULL)
-        && num_propinfos == blockuserparameter->num_propinfos)
+    BITCODE_BL next_nodeid;
+    if (dwg_dynapi_entity_value (blockuserparameter, "BLOCKUSERPARAMETER", "next_nodeid", &next_nodeid, NULL)
+        && next_nodeid == blockuserparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKUSERPARAMETER.num_propinfos [BL] %u != %u", blockuserparameter->num_propinfos, num_propinfos);
-    num_propinfos++;
-    if (dwg_dynapi_entity_set_value (blockuserparameter, "BLOCKUSERPARAMETER", "num_propinfos", &num_propinfos, 0)
-        && num_propinfos == blockuserparameter->num_propinfos)
+      fail ("BLOCKUSERPARAMETER.next_nodeid [BL] %u != %u", blockuserparameter->next_nodeid, next_nodeid);
+    next_nodeid++;
+    if (dwg_dynapi_entity_set_value (blockuserparameter, "BLOCKUSERPARAMETER", "next_nodeid", &next_nodeid, 0)
+        && next_nodeid == blockuserparameter->next_nodeid)
       pass ();
     else
-      fail ("BLOCKUSERPARAMETER.num_propinfos [BL] set+1 %u != %u", blockuserparameter->num_propinfos, num_propinfos);
-    blockuserparameter->num_propinfos--;
+      fail ("BLOCKUSERPARAMETER.next_nodeid [BL] set+1 %u != %u", blockuserparameter->next_nodeid, next_nodeid);
+    blockuserparameter->next_nodeid--;
   }
   {
     struct _dwg_object_object* parent;
@@ -44088,6 +44088,21 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
       fail ("BLOCKVISIBILITYPARAMETER.name [T] '%s' <> '%s'", name, blockvisibilityparameter->name);
   }
   {
+    BITCODE_BL next_nodeid;
+    if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "next_nodeid", &next_nodeid, NULL)
+        && next_nodeid == blockvisibilityparameter->next_nodeid)
+      pass ();
+    else
+      fail ("BLOCKVISIBILITYPARAMETER.next_nodeid [BL] %u != %u", blockvisibilityparameter->next_nodeid, next_nodeid);
+    next_nodeid++;
+    if (dwg_dynapi_entity_set_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "next_nodeid", &next_nodeid, 0)
+        && next_nodeid == blockvisibilityparameter->next_nodeid)
+      pass ();
+    else
+      fail ("BLOCKVISIBILITYPARAMETER.next_nodeid [BL] set+1 %u != %u", blockvisibilityparameter->next_nodeid, next_nodeid);
+    blockvisibilityparameter->next_nodeid--;
+  }
+  {
     BITCODE_BL num_blocks;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "num_blocks", &num_blocks, NULL)
         && num_blocks == blockvisibilityparameter->num_blocks)
@@ -44101,21 +44116,6 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
     else
       fail ("BLOCKVISIBILITYPARAMETER.num_blocks [BL] set+1 %u != %u", blockvisibilityparameter->num_blocks, num_blocks);
     blockvisibilityparameter->num_blocks--;
-  }
-  {
-    BITCODE_BL num_propinfos;
-    if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "num_propinfos", &num_propinfos, NULL)
-        && num_propinfos == blockvisibilityparameter->num_propinfos)
-      pass ();
-    else
-      fail ("BLOCKVISIBILITYPARAMETER.num_propinfos [BL] %u != %u", blockvisibilityparameter->num_propinfos, num_propinfos);
-    num_propinfos++;
-    if (dwg_dynapi_entity_set_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "num_propinfos", &num_propinfos, 0)
-        && num_propinfos == blockvisibilityparameter->num_propinfos)
-      pass ();
-    else
-      fail ("BLOCKVISIBILITYPARAMETER.num_propinfos [BL] set+1 %u != %u", blockvisibilityparameter->num_propinfos, num_propinfos);
-    blockvisibilityparameter->num_propinfos--;
   }
   {
     BITCODE_BL num_states;

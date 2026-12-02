@@ -28,8 +28,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, BLOCKLOOKUPPARAMETER, chain_actions, B);
   // AcDbBlock1PtParameter
   CHK_ENTITY_3RD (_obj, BLOCKLOOKUPPARAMETER, def_pt);
-  CHK_ENTITY_TYPE (_obj, BLOCKLOOKUPPARAMETER, num_propinfos, BL);
-  CHK_ENTITY_MAX (_obj, BLOCKLOOKUPPARAMETER, num_propinfos, BL, 2);
+  CHK_ENTITY_TYPE (_obj, BLOCKLOOKUPPARAMETER, next_nodeid, BL);
   BLOCKPARAMETER_PropInfo (prop1) BLOCKPARAMETER_PropInfo (prop2)
       // AcDbBlockLookupParameter
       CHK_ENTITY_UTF8TEXT (_obj, BLOCKLOOKUPPARAMETER, lookup_name);

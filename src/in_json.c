@@ -3778,6 +3778,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   const char *section = "OBJECTS";
   const jsmntok_t *t = &tokens->tokens[tokens->index];
   int i, size;
+  bool saw_index = false;
   if (t->type != JSMN_ARRAY || dwg->num_objects)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
@@ -3882,6 +3883,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       LOG_HANDLE ("\n-keys: %d, object %d of %d\n", keys, i, size);
 
       tokens->index++;
+      saw_index = false;
       for (int j = 0; j < keys; j++)
         {
           bool saw_dxfname = false;
@@ -4136,8 +4138,11 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               // Some objects have various subtypes under one name.
               // TODO OBJECTCONTEXTDATA, ...
             }
+          // the 2nd index is the field of BLOCKLOOKUPPARAMETER or
+          // ASSOCFACEACTIONPARAM, written after the object index
           else if (strEQc (key, "index")
-                   && strNE (name, "TableCellContent_Attr"))
+                   && strNE (name, "TableCellContent_Attr")
+                   && !(saw_index && fields && find_field (fields, "index")))
             {
               BITCODE_RL index = json_long (dat, tokens);
               if (dat->from_version < R_13b1)
@@ -4150,6 +4155,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 LOG_WARN ("Ignore wrong %s.index %d, expected %d", name, index,
                           obj->index);
               LOG_TRACE ("index: %d\n", obj->index);
+              saw_index = true;
             }
           else if (strEQc (key, "type") && !obj->type)
             {

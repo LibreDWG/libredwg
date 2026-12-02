@@ -8409,7 +8409,7 @@ typedef  struct _dwg_BLOCKPARAMVALUESET {
 #define BLOCK1PTPARAMETER_fields                  \
   BLOCKPARAMETER_fields;                          \
   BITCODE_3BD def_pt;                             \
-  BITCODE_BL num_propinfos; /* 2 */               \
+  BITCODE_BL next_nodeid; /* DXF 93, evalexpr.nodeid + 1 */ \
   Dwg_BLOCKPARAMETER_PropInfo prop1;              \
   Dwg_BLOCKPARAMETER_PropInfo prop2
 

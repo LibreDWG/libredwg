@@ -7409,7 +7409,7 @@ B,	DXF 280
 B,	DXF 281
 @item def_pt
 3BD,	DXF 1010
-@item num_propinfos
+@item next_nodeid
 BL,	DXF 93
 @item prop1
 Dwg_BLOCKPARAMETER_PropInfo
@@ -7971,7 +7971,7 @@ B,	DXF 280
 B,	DXF 281
 @item def_pt
 3BD,	DXF 1010
-@item num_propinfos
+@item next_nodeid
 BL,	DXF 93
 @item prop1
 Dwg_BLOCKPARAMETER_PropInfo
@@ -8074,7 +8074,7 @@ B,	DXF 280
 B,	DXF 281
 @item def_pt
 3BD,	DXF 1010
-@item num_propinfos
+@item next_nodeid
 BL,	DXF 93
 @item prop1
 Dwg_BLOCKPARAMETER_PropInfo
@@ -8615,7 +8615,7 @@ B,	DXF 280
 B,	DXF 281
 @item def_pt
 3BD,	DXF 1010
-@item num_propinfos
+@item next_nodeid
 BL,	DXF 93
 @item prop1
 Dwg_BLOCKPARAMETER_PropInfo
@@ -8754,7 +8754,7 @@ B,	DXF 280
 B,	DXF 281
 @item def_pt
 3BD,	DXF 1010
-@item num_propinfos
+@item next_nodeid
 BL,	DXF 93
 @item prop1
 Dwg_BLOCKPARAMETER_PropInfo

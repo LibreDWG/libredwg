@@ -12534,9 +12534,9 @@ add_AcDbBlock1PtParameter (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   dxf_free_pair (pair);
 
   pair = dxf_read_pair (dat);
-  EXPECT_DXF (obj->name, "num_propinfos", 93); // 2
-  o->num_propinfos = pair->value.u;
-  LOG_TRACE ("%s.num_propinfos = %u [BL 93]\n", obj->name, pair->value.u);
+  EXPECT_DXF (obj->name, "next_nodeid", 93);
+  o->next_nodeid = pair->value.u;
+  LOG_TRACE ("%s.next_nodeid = %u [BL 93]\n", obj->name, pair->value.u);
   dxf_free_pair (pair);
 
   pair = add_BlockParam_PropInfo (obj, dat, &o->prop1, 1, 170, 91, 301);

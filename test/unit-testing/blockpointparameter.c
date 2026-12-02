@@ -27,8 +27,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, BLOCKPOINTPARAMETER, chain_actions, B);
   // AcDbBlock1PtParameter
   CHK_ENTITY_3RD (_obj, BLOCKPOINTPARAMETER, def_pt);
-  CHK_ENTITY_TYPE (_obj, BLOCKPOINTPARAMETER, num_propinfos, BL);
-  CHK_ENTITY_MAX (_obj, BLOCKPOINTPARAMETER, num_propinfos, BL, 2);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOINTPARAMETER, next_nodeid, BL);
   BLOCKPARAMETER_PropInfo (prop1) BLOCKPARAMETER_PropInfo (prop2)
       // AcDbBlockPointParameter
       CHK_ENTITY_UTF8TEXT (_obj, BLOCKPOINTPARAMETER, position_name);
