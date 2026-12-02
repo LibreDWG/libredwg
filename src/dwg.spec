@@ -1088,6 +1088,11 @@ DWG_ENTITY (VERTEX_3D)
   PRE (R_13b1)
   {
     FIELD_2RD (point, 10);
+    DXF {
+      /* Legacy DWG stores the WCS Z component in the entity elevation.
+         DXF 3D vertices express it as part of their coordinate triple. */
+      VALUE_RD (_ent->elevation_r11, 30);
+    }
     if (R11OPTS (8)) {
       FIELD_RC (flag, 0);
       LOG_FLAG_VERTEX
