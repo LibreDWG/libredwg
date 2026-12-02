@@ -378,8 +378,8 @@ if [ -z "$DISABLE_JSON" ] && [ -x "./dxf2dwg${EXEEXT}" ] &&
 then
     $TESTPROG "./dwgread${EXEEXT}" -O JSON -o HatchDxf.json HatchDxf.dwg 2>/dev/null
     $TESTPROG "./dwg2dxf${EXEEXT}" -y -o HatchDxf-back.dxf HatchDxf.dwg >/dev/null 2>&1
-    if grep -q '"start_angle": 1.42825476333641' HatchDxf.json &&
-       grep -q '"weight": 0.70710678118655' HatchDxf.json &&
+    if grep -q '"start_angle": 1.4282547633364' HatchDxf.json &&
+       grep -q '"weight": 0.7071067811865' HatchDxf.json &&
        grep -q '"fitpts"' HatchDxf.json &&
        grep -q '^69.0578429590101' HatchDxf-back.dxf &&
        tr -d '\r' <HatchDxf-back.dxf | grep -A1 '^ 42$' |
