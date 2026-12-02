@@ -5459,6 +5459,8 @@ json_VBAProject (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   memset (&dwg->vbaproject, 0, sizeof (Dwg_VBAProject));
   LOG_WARN ("Ignore VBAProject");
   json_advance_unknown (dat, tokens, t->type, 0);
+  // the caller advances to the next key
+  tokens->index--;
   return DWG_ERR_INVALIDTYPE;
 }
 

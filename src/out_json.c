@@ -2433,7 +2433,6 @@ json_section_vbaproject (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   int error = 0;
 
   RECORD (VBAProject); // single hash
-  HASH;
   // clang-format off
   //#include "vbaproject.spec"
   // clang-format on
