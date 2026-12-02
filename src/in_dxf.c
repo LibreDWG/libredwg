@@ -16777,7 +16777,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               inserts[curr_inserts++] = hdl;
               break;
             }
-          else if (pair->code == 331 && dwg->header.from_version >= R_2004a
+          else if (pair->code == 331 && dwg->header.from_version >= R_2000b
                    && strEQc (name, "VIEWPORT"))
             {
               Dwg_Entity_VIEWPORT *o = obj->tio.entity->tio.VIEWPORT;
@@ -16785,7 +16785,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               BITCODE_H hdl
                   = dwg_add_handleref (dwg, code, pair->value.u, obj);
               LOG_TRACE ("VIEWPORT.frozen_layers[%d] = " FORMAT_REF
-                         " [H* 341]\n",
+                         " [H* 331]\n",
                          o->num_frozen_layers, ARGS_REF (hdl));
               o->frozen_layers = (BITCODE_H *)realloc (
                   o->frozen_layers,
