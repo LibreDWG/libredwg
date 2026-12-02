@@ -6464,8 +6464,8 @@ DWG_OBJECT (BLOCKPOLARPARAMETER)
   SUBCLASS (AcDbBlockPolarParameter);
   FIELD_T (angle_name, 305);
   FIELD_T (angle_desc, 306);
-  FIELD_T (distance_name, 305);
-  FIELD_T (distance_desc, 306);
+  FIELD_T (distance_name, 307);
+  FIELD_T (distance_desc, 308);
   FIELD_BD (offset, 140);
   AcDbBlockParamValueSet_fields (angle_value_set,96,142,175,410);
   AcDbBlockParamValueSet_fields (distance_value_set,97,146,176,309);

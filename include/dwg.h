@@ -8804,8 +8804,8 @@ typedef struct _dwg_object_BLOCKPOLARPARAMETER
   BLOCK2PTPARAMETER_fields;
   BITCODE_T  angle_name;	/*!< DXF 305 */
   BITCODE_T  angle_desc;	/*!< DXF 306 */
-  BITCODE_T  distance_name;	/*!< DXF 305 */
-  BITCODE_T  distance_desc;	/*!< DXF 306 */
+  BITCODE_T  distance_name;	/*!< DXF 307 */
+  BITCODE_T  distance_desc;	/*!< DXF 308 */
   BITCODE_BD  offset;		/*!< DXF 140 */
   Dwg_BLOCKPARAMVALUESET angle_value_set;
   Dwg_BLOCKPARAMVALUESET distance_value_set;

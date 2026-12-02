@@ -4546,7 +4546,7 @@ H*
 @item seqend
 H
 @item title_row_style_override
-H,	DXF 7
+H
 @item header_row_style_override
 H
 @item data_row_style_override
@@ -8177,9 +8177,9 @@ T,	DXF 305
 @item angle_desc
 T,	DXF 306
 @item distance_name
-T,	DXF 305
+T,	DXF 307
 @item distance_desc
-T,	DXF 306
+T,	DXF 308
 @item offset
 BD,	DXF 140
 @item angle_value_set

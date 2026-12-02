@@ -2693,6 +2693,37 @@ add_eed (Dwg_Object *restrict obj, const char *restrict name,
   return;
 }
 
+// A field with a DXF code >= 1000, like the 3BD 1010 and 1011 of the BLOCK*
+// parameters, is no EED, as long as there was no 1001 before.
+static int
+dxf_is_field_code1000 (const Dwg_Object *restrict obj, const int code)
+{
+  const Dwg_DYNAPI_field *f;
+  const Dwg_DYNAPI_field *fields;
+  if (obj->supertype != DWG_SUPERTYPE_OBJECT || !obj->tio.object
+      || obj->tio.object->num_eed || obj->tio.object->eed)
+    return 0;
+  fields = dwg_dynapi_entity_fields (obj->name);
+  if (!fields)
+    return 0;
+  for (f = &fields[0]; f->name; f++)
+    {
+      if (f->dxf < 1000)
+        continue;
+      if (f->dxf == code)
+        return 1;
+      if ((strEQc (f->type, "3BD") || strEQc (f->type, "3RD")
+           || strEQc (f->type, "3DPOINT"))
+          && (f->dxf + 10 == code || f->dxf + 20 == code))
+        return 1;
+      if ((strEQc (f->type, "2BD") || strEQc (f->type, "2RD")
+           || strEQc (f->type, "2DPOINT"))
+          && f->dxf + 10 == code)
+        return 1;
+    }
+  return 0;
+}
+
 int
 is_table_name (const char *restrict name)
 {
@@ -11813,7 +11844,7 @@ add_AcDbBlockAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         }
     }
   FIELD_BL (num_deps, 71);
-  // HANDLE_VECTOR (deps, num_deps, 5, 330);
+  // HANDLE_VECTOR (deps, num_deps, 4, 330);
   if (o->num_deps)
     {
       o->deps = (BITCODE_H *)xcalloc (o->num_deps, sizeof (BITCODE_H));
@@ -11826,7 +11857,7 @@ add_AcDbBlockAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, o->deps[i], 330);
-          o->deps[i] = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+          o->deps[i] = dwg_add_handleref (dwg, 4, pair->value.u, obj);
           LOG_TRACE ("%s.deps[%d] = " FORMAT_REF " [H 330]\n", obj->name, i,
                      ARGS_REF (o->deps[i]));
           dxf_free_pair (pair);
@@ -11909,6 +11940,22 @@ add_AcDbBlockFlipAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   pair = add_BlockAction_ConnectionPts (obj, dat, 0, 4, 92, 301);
   if (pair)
     return pair;
+  return NULL;
+}
+
+// starts with 100
+// returns NULL on success
+static Dxf_Pair *
+add_AcDbBlockArrayAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object_BLOCKARRAYACTION *o = obj->tio.object->tio.BLOCKARRAYACTION;
+  Dxf_Pair *pair;
+  pair = add_BlockAction_ConnectionPts (obj, dat, 0, 4, 92, 301);
+  if (pair)
+    return pair;
+  FIELD_BD (column_offset, 140);
+  FIELD_BD (row_offset, 141);
   return NULL;
 }
 
@@ -15545,6 +15592,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else_do_strict_subclass (AcDbBlockAction)
               else_do_strict_subclass (AcDbBlockActionWithBasePt)
               else_do_strict_subclass (AcDbBlockFlipAction)
+              else_do_strict_subclass (AcDbBlockArrayAction)
               else_do_strict_subclass (AcDbBlockMoveAction)
               else_do_strict_subclass (AcDbBlockRotationAction)
               else_do_strict_subclass (AcDbBlockScaleAction)
@@ -16340,7 +16388,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           if (pair->code != 280 && strEQc (name, "XRECORD")
               && strEQc (subclass, "AcDbXrecord"))
             pair = add_xdata (dat, obj, pair);
-          else if (pair->code >= 1000 && pair->code < 1999)
+          else if (pair->code >= 1000 && pair->code < 1999
+                   && !dxf_is_field_code1000 (obj, pair->code))
             add_eed (obj, obj->name, pair);
           else if (pair->code == 91
                    && obj->fixedtype == DWG_TYPE_SECTION_SETTINGS
@@ -17538,7 +17587,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else
                 goto search_field;
             }
-          else if (pair->code == 91 && strEQc (subclass, "AcDbBlockgrip"))
+          else if (pair->code == 91 && strEQc (subclass, "AcDbBlockGrip"))
             {
               pair = add_AcDbBlockGrip (obj, (char *)_obj, dat, pair);
               if (!pair) // success
