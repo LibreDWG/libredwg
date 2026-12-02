@@ -11804,16 +11804,24 @@ BD*,	DXF 40
 struct _dwg_object_object*
 @item last_updated
 TIMEBLL,	DXF 40
-@item num1
-BD,	DXF 40
+@item maxx_minx
+2BD
+@item maxy_miny
+2BD
+@item maxz_minz
+2BD
+@item tree_size
+BL,	DXF 90
+@item tree_data
+TF,	DXF 310
 @item num_hdls
 BL,	DXF 90
+@item binary_size
+RC
+@item binary_data
+TF
 @item hdls
 H*,	DXF 330
-@item bindata_size
-BL,	DXF 90
-@item bindata
-TF,	DXF 310
 
 @end vtable
 @end indentedblock

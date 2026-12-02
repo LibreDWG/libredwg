@@ -201,33 +201,37 @@ DWG_OBJECT (SPATIAL_FILTER)
 
 DWG_OBJECT_END
 
-//pg.153, unstable, no coverage
+//pg.153, unstable
 DWG_OBJECT (SPATIAL_INDEX)
 
   SUBCLASS (AcDbIndex)
   FIELD_TIMEBLL (last_updated, 40);
   SUBCLASS (AcDbSpatialIndex)
-  FIELD_BD (num1, 40);
-  FIELD_BD (num2, 40);
-  FIELD_BD (num3, 40);
-  FIELD_BD (num4, 40);
-  FIELD_BD (num5, 40);
-  FIELD_BD (num6, 40);
+#ifdef IS_DXF
+  // as AutoCAD: the bounding box, the tree, but not the binary_data
+  VALUE_RD (_obj->maxx_minx.x, 40);
+  VALUE_RD (_obj->maxx_minx.y, 40);
+  VALUE_RD (_obj->maxy_miny.x, 40);
+  VALUE_RD (_obj->maxy_miny.y, 40);
+  VALUE_RD (_obj->maxz_minz.x, 40);
+  VALUE_RD (_obj->maxz_minz.y, 40);
   FIELD_BL (num_hdls, 90);
-  // probably in main dat, not hdl_dat
   HANDLE_VECTOR (hdls, num_hdls, 5, 330);
-  FIELD_BL (bindata_size, 90);
-  // not understood yet: the sizes may be wrong, keep it writable
-  DECODER {
-    if ((int64_t)_obj->bindata_size * 8 > AVAIL_BITS (dat))
-      {
-        LOG_ERROR ("Invalid bindata_size " FORMAT_BL ", set to 0",
-                   _obj->bindata_size);
-        _obj->bindata_size = 0;
-      }
-  }
-  FIELD_BINARY (bindata, FIELD_VALUE (bindata_size), 310);
-  DXF { VALUE_TFF ("END ACDBSPATIALINDEX BINARY DATA", 1); }
+  FIELD_BL (tree_size, 90);
+  FIELD_BINARY (tree_data, FIELD_VALUE (tree_size), 310);
+  VALUE_TFF ("END ACDBSPATIALINDEX BINARY DATA", 1);
+#else
+  // the bounding box of the index, each axis as (max, min)
+  FIELD_2BD (maxx_minx, 0);
+  FIELD_2BD (maxy_miny, 0);
+  FIELD_2BD (maxz_minz, 0);
+  FIELD_BL (tree_size, 90);
+  FIELD_BINARY (tree_data, FIELD_VALUE (tree_size), 310);
+  FIELD_BL (num_hdls, 90);
+  FIELD_RCu (binary_size, 0);
+  FIELD_BINARY (binary_data, FIELD_VALUE (binary_size), 0);
+  HANDLE_VECTOR (hdls, num_hdls, 5, 330);
+#endif
 
   START_OBJECT_HANDLE_STREAM;
 

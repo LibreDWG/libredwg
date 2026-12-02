@@ -5495,11 +5495,16 @@ typedef struct _dwg_object_SPATIAL_INDEX
   struct _dwg_object_object *parent;
 
   BITCODE_TIMEBLL last_updated;
-  BITCODE_BD num1, num2, num3, num4, num5, num6;
+  // the bounding box/rectangle of the x,y,z indices, each axis as (max, min)
+  BITCODE_2BD maxx_minx;
+  BITCODE_2BD maxy_miny;
+  BITCODE_2BD maxz_minz;
+  BITCODE_BL tree_size;
+  BITCODE_TF tree_data;
   BITCODE_BL num_hdls;
+  BITCODE_RC binary_size;
+  BITCODE_TF binary_data;
   BITCODE_H *hdls;
-  BITCODE_BL bindata_size;
-  BITCODE_TF bindata;
 } Dwg_Object_SPATIAL_INDEX;
 
 /**

@@ -7957,6 +7957,90 @@ add_PERSUBENTMGR (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                                    &o->history_ids);
 }
 
+static BITCODE_TF dxf_read_binary_chunks (Bit_Chain *restrict dat,
+                                          Dxf_Pair **restrict ppair,
+                                          const int code,
+                                          size_t *restrict plen);
+
+/* AcDbSpatialIndex: the bounding box as 6 40, num_hdls 90 with its 330,
+   tree_size 90, the tree_data 310 chunks and the END marker 1.
+   PAIR is the first pair after the subclass marker. NULL for success. */
+static Dxf_Pair *
+add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                   Dxf_Pair *restrict pair)
+{
+  Dwg_Object_SPATIAL_INDEX *o = obj->tio.object->tio.SPATIAL_INDEX;
+  Dwg_Data *dwg = obj->parent;
+  BITCODE_BD *box[6];
+  size_t len = 0;
+
+  box[0] = &o->maxx_minx.x;
+  box[1] = &o->maxx_minx.y;
+  box[2] = &o->maxy_miny.x;
+  box[3] = &o->maxy_miny.y;
+  box[4] = &o->maxz_minz.x;
+  box[5] = &o->maxz_minz.y;
+  for (unsigned i = 0; i < 6; i++)
+    {
+      if (i)
+        pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, "bounding box", 40);
+      *box[i] = pair->value.d;
+      LOG_TRACE ("%s.box[%u] = %f [BD 40]\n", obj->name, i, pair->value.d);
+      dxf_free_pair (pair);
+    }
+  FIELD_BL (num_hdls, 90);
+  free (o->hdls);
+  o->hdls = NULL;
+  if (o->num_hdls > 0xFFFFFF)
+    {
+      LOG_ERROR ("Invalid %s.num_hdls %u", obj->name, (unsigned)o->num_hdls);
+      o->num_hdls = 0;
+    }
+  if (o->num_hdls)
+    {
+      o->hdls = (BITCODE_H *)xcalloc (o->num_hdls, sizeof (BITCODE_H));
+      if (!o->hdls)
+        {
+          o->num_hdls = 0;
+          return NULL;
+        }
+      for (unsigned i = 0; i < o->num_hdls; i++)
+        {
+          pair = dxf_read_pair (dat);
+          EXPECT_DXF (obj->name, "hdls", 330);
+          o->hdls[i] = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+          LOG_TRACE ("%s.hdls[%u] = " FORMAT_REF " [H 330]\n", obj->name, i,
+                     ARGS_REF (o->hdls[i]));
+          dxf_free_pair (pair);
+        }
+    }
+  FIELD_BL (tree_size, 90);
+  free (o->tree_data);
+  {
+    Dxf_Pair *next = dxf_read_pair (dat);
+    o->tree_data = dxf_read_binary_chunks (dat, &next, 310, &len);
+    pair = next;
+  }
+  if (!o->tree_data)
+    {
+      o->tree_size = 0;
+      return pair;
+    }
+  if (len != o->tree_size)
+    {
+      LOG_WARN ("%s.tree_size %u != %" PRIuSIZE " bytes of tree_data",
+                obj->name, (unsigned)o->tree_size, len);
+      o->tree_size = (BITCODE_BL)len;
+    }
+  LOG_TRACE ("%s.tree_data: %" PRIuSIZE " bytes [TF 310]\n", obj->name, len);
+  // not stored in DXF
+  o->binary_size = 0;
+  EXPECT_DXF (obj->name, "END ACDBSPATIALINDEX BINARY DATA", 1);
+  dxf_free_pair (pair);
+  return NULL;
+}
+
 static Dxf_Pair *
 add_ASSOCPERSSUBENTMANAGER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                             Dxf_Pair *restrict pair)
@@ -16036,6 +16120,17 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   dxf_free_pair (pair);
                   pair = dxf_read_pair (dat);
                   pair = add_PERSUBENTMGR (obj, dat, pair); // NULL for success
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_SPATIAL_INDEX
+                       && strEQc (subclass, "AcDbSpatialIndex"))
+                {
+                  dxf_free_pair (pair);
+                  pair = dxf_read_pair (dat);
+                  pair = add_SPATIAL_INDEX (obj, dat, pair);
                   if (!pair)
                     goto next_pair;
                   else
