@@ -16108,6 +16108,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         case 100: // for nested structs
           if (pair->code == 100 && pair->value.s.ptr)
             {
+              /* SEQEND has no fields after its common entity data. */
+              if (obj->fixedtype == DWG_TYPE_SEQEND
+                  && strEQc (pair->value.s.ptr, "AcDbSequenceEnd"))
+                break;
               strncpy (subclass, pair->value.s.ptr, 79);
               subclass[79] = '\0';
               // set the real objname
