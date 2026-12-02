@@ -8,10 +8,9 @@ api_process (dwg_object *obj)
   int error, isnew;
   BITCODE_BL i;
   BLOCK1PTPARAMETER_fields;
-  BITCODE_T lookup_name; /*!< DXF 305 */
-  BITCODE_T lookup_desc; /*!< DXF 306 */
-  BITCODE_BL index;      /*!< DXF 94 ?? */
-  BITCODE_T unknown_t;
+  BITCODE_T lookup_name; /*!< DXF 303 */
+  BITCODE_T lookup_desc; /*!< DXF 304 */
+  BITCODE_BL index;      /*!< DXF 94 */
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
   // #ifdef DEBUG_CLASSES
@@ -36,6 +35,5 @@ api_process (dwg_object *obj)
       CHK_ENTITY_UTF8TEXT (_obj, BLOCKLOOKUPPARAMETER, lookup_name);
   CHK_ENTITY_UTF8TEXT (_obj, BLOCKLOOKUPPARAMETER, lookup_desc);
   CHK_ENTITY_TYPE (_obj, BLOCKLOOKUPPARAMETER, index, BL);
-  CHK_ENTITY_UTF8TEXT (_obj, BLOCKLOOKUPPARAMETER, unknown_t);
   // #endif
 }

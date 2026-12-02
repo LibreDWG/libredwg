@@ -40551,16 +40551,6 @@ static int test_BLOCKLOOKUPPARAMETER (const Dwg_Object *obj)
       fail ("BLOCKLOOKUPPARAMETER.show_properties [B] set+1 " FORMAT_B " != " FORMAT_B "", blocklookupparameter->show_properties, show_properties);
     blocklookupparameter->show_properties--;
   }
-  {
-    BITCODE_T unknown_t;
-    if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "unknown_t", &unknown_t, NULL)
-        && unknown_t
-           ? strEQ ((char *)unknown_t, (char *)blocklookupparameter->unknown_t)
-           : !blocklookupparameter->unknown_t)
-      pass ();
-    else
-      fail ("BLOCKLOOKUPPARAMETER.unknown_t [T] '%s' <> '%s'", unknown_t, blocklookupparameter->unknown_t);
-  }
   if (failed && (is_class_unstable ("BLOCKLOOKUPPARAMETER") || is_class_debugging ("BLOCKLOOKUPPARAMETER")))
     {
       ok ("%s failed %d tests (TODO unstable)", "BLOCKLOOKUPPARAMETER", failed);

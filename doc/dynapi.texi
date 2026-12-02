@@ -7983,8 +7983,6 @@ T,	DXF 303
 T,	DXF 304
 @item index
 BL,	DXF 94
-@item unknown_t
-T
 
 @end vtable
 @end indentedblock

@@ -8771,8 +8771,7 @@ typedef struct _dwg_object_BLOCKLOOKUPPARAMETER
   BLOCK1PTPARAMETER_fields;
   BITCODE_T lookup_name;	/*!< DXF 303 */
   BITCODE_T lookup_desc;	/*!< DXF 304 */
-  BITCODE_BL index;		/*!< DXF 94 ?? */
-  BITCODE_T unknown_t;
+  BITCODE_BL index;		/*!< DXF 94 */
 } Dwg_Object_BLOCKLOOKUPPARAMETER;
 
 typedef struct _dwg_object_BLOCKMOVEACTION
