@@ -45435,36 +45435,6 @@ static int test_BREAKPOINTREF (const Dwg_Object *obj)
     breakpointref->subent_type--;
   }
   {
-    BITCODE_BL unknown1;
-    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown1", &unknown1, NULL)
-        && unknown1 == breakpointref->unknown1)
-      pass ();
-    else
-      fail ("BREAKPOINTREF.unknown1 [BL] %u != %u", breakpointref->unknown1, unknown1);
-    unknown1++;
-    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "unknown1", &unknown1, 0)
-        && unknown1 == breakpointref->unknown1)
-      pass ();
-    else
-      fail ("BREAKPOINTREF.unknown1 [BL] set+1 %u != %u", breakpointref->unknown1, unknown1);
-    breakpointref->unknown1--;
-  }
-  {
-    BITCODE_BL unknown2;
-    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown2", &unknown2, NULL)
-        && unknown2 == breakpointref->unknown2)
-      pass ();
-    else
-      fail ("BREAKPOINTREF.unknown2 [BL] %u != %u", breakpointref->unknown2, unknown2);
-    unknown2++;
-    if (dwg_dynapi_entity_set_value (breakpointref, "BREAKPOINTREF", "unknown2", &unknown2, 0)
-        && unknown2 == breakpointref->unknown2)
-      pass ();
-    else
-      fail ("BREAKPOINTREF.unknown2 [BL] set+1 %u != %u", breakpointref->unknown2, unknown2);
-    breakpointref->unknown2--;
-  }
-  {
     BITCODE_BL unknown3;
     if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown3", &unknown3, NULL)
         && unknown3 == breakpointref->unknown3)
@@ -45493,14 +45463,6 @@ static int test_BREAKPOINTREF (const Dwg_Object *obj)
     else
       fail ("BREAKPOINTREF.unknown72 [BS] set+1 %hu != %hu", breakpointref->unknown72, unknown72);
     breakpointref->unknown72--;
-  }
-  {
-    BITCODE_H unknown_ref;
-    if (dwg_dynapi_entity_value (breakpointref, "BREAKPOINTREF", "unknown_ref", &unknown_ref, NULL)
-        && !memcmp (&unknown_ref, &breakpointref->unknown_ref, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("BREAKPOINTREF.unknown_ref [H]");
   }
   if (failed && (is_class_unstable ("BREAKPOINTREF") || is_class_debugging ("BREAKPOINTREF")))
     {

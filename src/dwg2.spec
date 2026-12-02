@@ -6980,8 +6980,8 @@ DWG_OBJECT (BREAKDATA)
   REPEAT (num_pointrefs, pointrefs, Dwg_BREAKDATA_pointref)
   REPEAT_BLOCK
       DXF { SUBCLASS (AcDbBreakPointRef) }
-      SUB_FIELD_BL (pointrefs[rcount1], unknown1, 0);
-      SUB_FIELD_BL (pointrefs[rcount1], unknown2, 0);
+      SUB_FIELD_BL (pointrefs[rcount1], class_version, 0);
+      SUB_FIELD_BL (pointrefs[rcount1], minor_version, 0);
       SUB_FIELD_BS (pointrefs[rcount1], point_type, 71);
       SUB_FIELD_BS (pointrefs[rcount1], unknown72, 72);
       SUB_FIELD_BLd (pointrefs[rcount1], line_index, 91);
@@ -7016,14 +7016,10 @@ DWG_OBJECT (BREAKDATA)
 #endif
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
-// (varies) DEBUGGING
+// (varies) UNSTABLE
 DWG_OBJECT (BREAKPOINTREF)
   SUBCLASS (AcDbBreakPointRef)
-  // as the pointrefs embedded in BREAKDATA
-  FIELD_BL (unknown1, 0);
-  FIELD_BL (unknown2, 0);
+  // as the pointrefs embedded in BREAKDATA, but without their 2 leading BLs
   FIELD_BS (point_type, 71);
   FIELD_BS (unknown72, 72);
   FIELD_BLd (line_index, 91);
@@ -7031,7 +7027,6 @@ DWG_OBJECT (BREAKPOINTREF)
   FIELD_3BD (break_point2, 11);
   FIELD_BL (num_ids, 0);
 #if !defined(IS_DECODER) && !defined(IS_ENCODER)
-  FIELD_HANDLE (unknown_ref, 4, 0);
   HANDLE_VECTOR (ids, num_ids, 4, 331);
 #endif
   if (FIELD_VALUE (num_ids))
@@ -7042,12 +7037,9 @@ DWG_OBJECT (BREAKPOINTREF)
     }
   START_OBJECT_HANDLE_STREAM;
 #if defined(IS_DECODER) || defined(IS_ENCODER)
-  FIELD_HANDLE (unknown_ref, 4, 0);
   HANDLE_VECTOR (ids, num_ids, 4, 0);
 #endif
 DWG_OBJECT_END
-
-#endif // DEBUGGING
 
 /* Those undocumented objects are also stored as raw UNKNOWN_OBJ */
 

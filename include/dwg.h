@@ -8507,8 +8507,8 @@ typedef struct _dwg_object_BLOCKGRIPLOCATIONCOMPONENT
 typedef struct _dwg_BREAKDATA_pointref
 {
   struct _dwg_object_BREAKDATA *parent;
-  BITCODE_BL unknown1;     /* 0 */
-  BITCODE_BL unknown2;     /* 0 */
+  BITCODE_BL class_version; /* 0 */
+  BITCODE_BL minor_version; /* 0 */
   BITCODE_BS point_type;   /*!< DXF 71: 0 kDynamic, 1 kStatic, 2 kStatic2Point */
   BITCODE_BS unknown72;    /*!< DXF 72, 0 */
   BITCODE_BLd line_index;  /*!< DXF 91, -1 */
@@ -8532,18 +8532,16 @@ typedef struct _dwg_object_BREAKDATA
   BITCODE_H dimref;          /*!< DXF 330, the dimension */
 } Dwg_Object_BREAKDATA;
 
-/* AcDbBreakPointRef, as the pointrefs embedded in BREAKDATA */
+/* AcDbBreakPointRef, as the pointrefs embedded in BREAKDATA, without their
+   2 leading BLs */
 typedef struct _dwg_object_BREAKPOINTREF
 {
   struct _dwg_object_object *parent;
-  BITCODE_BL unknown1;     /* 0 */
-  BITCODE_BL unknown2;     /* 0 */
   BITCODE_BS point_type;   /*!< DXF 71: 0 kDynamic, 1 kStatic, 2 kStatic2Point */
   BITCODE_BS unknown72;    /*!< DXF 72, 0 */
   BITCODE_BLd line_index;  /*!< DXF 91, -1 */
   BITCODE_3BD break_point; /*!< DXF 10 */
   BITCODE_3BD break_point2; /*!< DXF 11 */
-  BITCODE_H unknown_ref;   /* in the DWG only, always NULL */
   /* the break_pointid, a AcDbFullSubentPath */
   BITCODE_BL num_ids;
   BITCODE_H *ids;          /*!< DXF 331 */
@@ -10056,6 +10054,7 @@ typedef struct _dwg_object_object
     Dwg_Object_BLOCKXYGRIP *BLOCKXYGRIP;
     Dwg_Object_BLOCKXYPARAMETER *BLOCKXYPARAMETER;
     Dwg_Object_BREAKDATA *BREAKDATA;
+    Dwg_Object_BREAKPOINTREF *BREAKPOINTREF;
     Dwg_Object_DATALINK *DATALINK;
     Dwg_Object_DATATABLE *DATATABLE;
     Dwg_Object_DBCOLOR *DBCOLOR;
@@ -10107,7 +10106,6 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCROTATEDDIMACTIONBODY *ASSOCROTATEDDIMACTIONBODY;
     Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_BLOCKPROPERTIESTABLEGRIP *BLOCKPROPERTIESTABLEGRIP;
-    Dwg_Object_BREAKPOINTREF *BREAKPOINTREF;
     Dwg_Object_CONTEXTDATAMANAGER *CONTEXTDATAMANAGER;
     Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
     Dwg_Object_CURVEPATH *CURVEPATH;
@@ -12306,6 +12304,7 @@ EXPORT int dwg_setup_BLOCKVISIBILITYPARAMETER (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKXYGRIP (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKXYPARAMETER (Dwg_Object *obj);
 EXPORT int dwg_setup_BREAKDATA (Dwg_Object *obj);
+EXPORT int dwg_setup_BREAKPOINTREF (Dwg_Object *obj);
 EXPORT int dwg_setup_DATALINK (Dwg_Object *obj);
 EXPORT int dwg_setup_DATATABLE (Dwg_Object *obj);
 EXPORT int dwg_setup_DBCOLOR (Dwg_Object *obj);
@@ -12375,7 +12374,6 @@ EXPORT int dwg_setup_ASSOCARRAYRECTANGULARPARAMETERS (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCROTATEDDIMACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLEGRIP (Dwg_Object *obj);
-  EXPORT int dwg_setup_BREAKPOINTREF (Dwg_Object *obj);
   EXPORT int dwg_setup_CONTEXTDATAMANAGER (Dwg_Object *obj);
   EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);
   EXPORT int dwg_setup_CURVEPATH (Dwg_Object *obj);

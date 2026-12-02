@@ -7962,6 +7962,66 @@ static BITCODE_TF dxf_read_binary_chunks (Bit_Chain *restrict dat,
                                           const int code,
                                           size_t *restrict plen);
 
+/* One AcDbBreakPointRef pair into REF, a Dwg_BREAKDATA_pointref or a
+   Dwg_Object_BREAKPOINTREF with the same members. RES is 1 when consumed,
+   0 for an unknown code, -1 on OOM with the pair freed. */
+#define BREAKPOINTREF_PAIR(ref, res)                                          \
+  res = 1;                                                                    \
+  switch (pair->code)                                                         \
+    {                                                                         \
+    case 71:                                                                  \
+      ref->point_type = (BITCODE_BS)pair->value.i;                            \
+      break;                                                                  \
+    case 72:                                                                  \
+      ref->unknown72 = (BITCODE_BS)pair->value.i;                             \
+      break;                                                                  \
+    case 91:                                                                  \
+      ref->line_index = (BITCODE_BLd)pair->value.l;                           \
+      break;                                                                  \
+    case 10:                                                                  \
+      ref->break_point.x = pair->value.d;                                     \
+      break;                                                                  \
+    case 20:                                                                  \
+      ref->break_point.y = pair->value.d;                                     \
+      break;                                                                  \
+    case 30:                                                                  \
+      ref->break_point.z = pair->value.d;                                     \
+      break;                                                                  \
+    case 11:                                                                  \
+      ref->break_point2.x = pair->value.d;                                    \
+      break;                                                                  \
+    case 21:                                                                  \
+      ref->break_point2.y = pair->value.d;                                    \
+      break;                                                                  \
+    case 31:                                                                  \
+      ref->break_point2.z = pair->value.d;                                    \
+      break;                                                                  \
+    case 331:                                                                 \
+      {                                                                       \
+        BITCODE_H *_ids = (BITCODE_H *)realloc (                              \
+            ref->ids, (ref->num_ids + 1) * sizeof (BITCODE_H));               \
+        if (!_ids)                                                            \
+          {                                                                   \
+            dxf_free_pair (pair);                                             \
+            res = -1;                                                         \
+            break;                                                            \
+          }                                                                   \
+        ref->ids = _ids;                                                      \
+        ref->ids[ref->num_ids]                                                \
+            = dwg_add_handleref (dwg, 4, pair->value.u, NULL);                \
+        ref->num_ids++;                                                       \
+      }                                                                       \
+      break;                                                                  \
+    case 73:                                                                  \
+      ref->subent_type = pair->value.u;                                       \
+      break;                                                                  \
+    case 92:                                                                  \
+      ref->subent_index = pair->value.u;                                      \
+      break;                                                                  \
+    default:                                                                  \
+      res = 0;                                                                \
+    }
+
 /* AcDbBreakData: flag 70, dimref 330, num_pointrefs 90 and the embedded
    AcDbBreakPointRef: 71, 72, 91, 10, 11 and the subent path 331*, 73, 92.
    PAIR is the first pair after the subclass marker. Returns the next pair
@@ -8023,67 +8083,18 @@ add_BREAKDATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           ref->line_index = -1;
           break;
         default:
-          if (!ref)
-            return pair;
-          switch (pair->code)
-            {
-            case 71:
-              ref->point_type = (BITCODE_BS)pair->value.i;
-              break;
-            case 72:
-              ref->unknown72 = (BITCODE_BS)pair->value.i;
-              break;
-            case 91:
-              ref->line_index = (BITCODE_BLd)pair->value.l;
-              break;
-            case 10:
-              ref->break_point.x = pair->value.d;
-              break;
-            case 20:
-              ref->break_point.y = pair->value.d;
-              break;
-            case 30:
-              ref->break_point.z = pair->value.d;
-              break;
-            case 11:
-              ref->break_point2.x = pair->value.d;
-              break;
-            case 21:
-              ref->break_point2.y = pair->value.d;
-              break;
-            case 31:
-              ref->break_point2.z = pair->value.d;
-              break;
-            case 331:
-              {
-                BITCODE_H *ids = (BITCODE_H *)realloc (
-                    ref->ids, (ref->num_ids + 1) * sizeof (BITCODE_H));
-                if (!ids)
-                  {
-                    dxf_free_pair (pair);
-                    return NULL;
-                  }
-                ref->ids = ids;
-                ref->ids[ref->num_ids]
-                    = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
-                LOG_TRACE ("%s.pointrefs[%u].ids[%u] = " FORMAT_REF
-                           " [H 331]\n",
-                           obj->name, n - 1, (unsigned)ref->num_ids,
-                           ARGS_REF (ref->ids[ref->num_ids]));
-                ref->num_ids++;
-              }
-              break;
-            case 73:
-              ref->subent_type = pair->value.u;
-              break;
-            case 92:
-              ref->subent_index = pair->value.u;
-              break;
-            default:
+          {
+            int res;
+            if (!ref)
               return pair;
-            }
-          LOG_TRACE ("%s.pointrefs[%u]: %d [%d]\n", obj->name, n - 1,
-                     pair->value.i, pair->code);
+            BREAKPOINTREF_PAIR (ref, res);
+            if (res < 0)
+              return NULL;
+            if (!res)
+              return pair;
+            LOG_TRACE ("%s.pointrefs[%u]: %d [%d]\n", obj->name, n - 1,
+                       pair->value.i, pair->code);
+          }
         }
       dxf_free_pair (pair);
       pair = dxf_read_pair (dat);
@@ -8093,6 +8104,32 @@ add_BREAKDATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       LOG_WARN ("%s: %u of %u pointrefs", obj->name, (unsigned)n,
                 (unsigned)o->num_pointrefs);
       o->num_pointrefs = n;
+    }
+  return pair;
+}
+
+/* AcDbBreakPointRef as object: 71, 72, 91, 10, 11 and the subent path
+   331*, 73, 92. PAIR is the first pair after the subclass marker. Returns
+   the next pair after the object, the 0, or NULL on OOM. */
+static Dxf_Pair *
+add_BREAKPOINTREF (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                   Dxf_Pair *restrict pair)
+{
+  Dwg_Object_BREAKPOINTREF *ref = obj->tio.object->tio.BREAKPOINTREF;
+  Dwg_Data *dwg = obj->parent;
+  int res;
+
+  ref->line_index = -1;
+  while (pair && pair->code != 0)
+    {
+      BREAKPOINTREF_PAIR (ref, res);
+      if (res < 0)
+        return NULL;
+      if (!res)
+        return pair;
+      LOG_TRACE ("%s: %d [%d]\n", obj->name, pair->value.i, pair->code);
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
     }
   return pair;
 }
@@ -16259,6 +16296,18 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     goto next_pair;
                   else
                     goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_BREAKPOINTREF
+                       && strEQc (subclass, "AcDbBreakPointRef"))
+                {
+                  dxf_free_pair (pair);
+                  pair = dxf_read_pair (dat);
+                  pair = add_BREAKPOINTREF (obj, dat, pair);
+                  if (!pair)
+                    goto fail;
+                  if (pair->code == 0)
+                    goto end_object_loop;
+                  goto start_loop; /* failure */
                 }
               else if (obj->fixedtype == DWG_TYPE_BREAKDATA
                        && strEQc (subclass, "AcDbBreakData"))

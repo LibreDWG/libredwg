@@ -801,6 +801,7 @@ extern "C"
   typedef struct _dwg_object_BLOCKXYGRIP		dwg_obj_blockxygrip;
   typedef struct _dwg_object_BLOCKXYPARAMETER		dwg_obj_blockxyparameter;
   typedef struct _dwg_object_BREAKDATA		dwg_obj_breakdata;
+  typedef struct _dwg_object_BREAKPOINTREF		dwg_obj_breakpointref;
   typedef struct _dwg_object_DATALINK		dwg_obj_datalink;
   typedef struct _dwg_object_DATATABLE		dwg_obj_datatable;
   typedef struct _dwg_object_DBCOLOR		dwg_obj_dbcolor;
@@ -852,7 +853,6 @@ extern "C"
   typedef struct _dwg_object_ASSOCROTATEDDIMACTIONBODY		dwg_obj_assocrotateddimactionbody;
   typedef struct _dwg_object_BLOCKPROPERTIESTABLE		dwg_obj_blockpropertiestable;
   typedef struct _dwg_object_BLOCKPROPERTIESTABLEGRIP		dwg_obj_blockpropertiestablegrip;
-  typedef struct _dwg_object_BREAKPOINTREF		dwg_obj_breakpointref;
   typedef struct _dwg_object_CONTEXTDATAMANAGER		dwg_obj_contextdatamanager;
   typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
   typedef struct _dwg_object_CURVEPATH		dwg_obj_curvepath;
@@ -1927,6 +1927,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_blockxygrip, BLOCKXYGRIP);
   dwg_get_OBJECT_DECL (obj_blockxyparameter, BLOCKXYPARAMETER);
   dwg_get_OBJECT_DECL (obj_breakdata, BREAKDATA);
+  dwg_get_OBJECT_DECL (obj_breakpointref, BREAKPOINTREF);
   dwg_get_OBJECT_DECL (obj_datalink, DATALINK);
   dwg_get_OBJECT_DECL (obj_datatable, DATATABLE);
   dwg_get_OBJECT_DECL (obj_dbcolor, DBCOLOR);
@@ -1978,7 +1979,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_assocrotateddimactionbody, ASSOCROTATEDDIMACTIONBODY);
     dwg_get_OBJECT_DECL (obj_blockpropertiestable, BLOCKPROPERTIESTABLE);
     dwg_get_OBJECT_DECL (obj_blockpropertiestablegrip, BLOCKPROPERTIESTABLEGRIP);
-    dwg_get_OBJECT_DECL (obj_breakpointref, BREAKPOINTREF);
     dwg_get_OBJECT_DECL (obj_contextdatamanager, CONTEXTDATAMANAGER);
     dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
     dwg_get_OBJECT_DECL (obj_curvepath, CURVEPATH);
@@ -3072,6 +3072,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (BLOCKXYGRIP);
   DWG_GETALL_OBJECT_DECL (BLOCKXYPARAMETER);
   DWG_GETALL_OBJECT_DECL (BREAKDATA);
+  DWG_GETALL_OBJECT_DECL (BREAKPOINTREF);
   DWG_GETALL_OBJECT_DECL (DATALINK);
   DWG_GETALL_OBJECT_DECL (DATATABLE);
   DWG_GETALL_OBJECT_DECL (DBCOLOR);
@@ -3123,7 +3124,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ASSOCROTATEDDIMACTIONBODY);
     DWG_GETALL_OBJECT_DECL (BLOCKPROPERTIESTABLE);
     DWG_GETALL_OBJECT_DECL (BLOCKPROPERTIESTABLEGRIP);
-    DWG_GETALL_OBJECT_DECL (BREAKPOINTREF);
     DWG_GETALL_OBJECT_DECL (CONTEXTDATAMANAGER);
     DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     DWG_GETALL_OBJECT_DECL (CURVEPATH);
@@ -4223,6 +4223,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKXYGRIP);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKXYPARAMETER);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BREAKDATA);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (BREAKPOINTREF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATALINK);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATATABLE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DBCOLOR);
@@ -4274,7 +4275,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCROTATEDDIMACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPROPERTIESTABLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPROPERTIESTABLEGRIP);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (BREAKPOINTREF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CONTEXTDATAMANAGER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CURVEPATH);
