@@ -37,6 +37,7 @@
     DECODER { FIELD_VALUE (has_attribs) = R11FLAG (FLAG_R11_HAS_ATTRIBS) ? 1 : 0; }
     FIELD_HANDLE (block_header, 2, 2);
     FIELD_2RD (ins_pt, 10)
+    DXF { VALUE_RD (_ent->elevation_r11, 30); }
 #ifndef IS_JSON
     if (R11OPTS (1)) {
       FIELD_RD (scale.x, 41);

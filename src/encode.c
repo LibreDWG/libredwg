@@ -5879,6 +5879,19 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
         PRE (R_13b1)
         {
           Dwg_Object_Entity *_ent = obj->tio.entity;
+          if ((dat->opts & DWG_OPTS_INDXF)
+              && (obj->fixedtype == DWG_TYPE_TEXT
+                  || obj->fixedtype == DWG_TYPE_INSERT))
+            {
+              const double z = obj->fixedtype == DWG_TYPE_TEXT
+                                   ? _ent->tio.TEXT->elevation
+                                   : _ent->tio.INSERT->ins_pt.z;
+              if (z != 0.0)
+                {
+                  _ent->elevation_r11 = z;
+                  _ent->flag_r11 |= FLAG_R11_HAS_ELEVATION;
+                }
+            }
           if (!_ent->opts_r11)
             {
               switch (obj->fixedtype)
