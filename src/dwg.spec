@@ -31,6 +31,7 @@ DWG_ENTITY (TEXT)
   SUBCLASS (AcDbText);
   PRE (R_13b1) {
     FIELD_2RD (ins_pt, 10);
+    DXF { VALUE_RD (_ent->elevation_r11, 30); }
     FIELD_RD (height, 40);
     PRE (R_2_0)
       FIELD_RD (oblique_angle, 51);
