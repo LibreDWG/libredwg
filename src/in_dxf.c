@@ -11976,6 +11976,141 @@ free_BLOCKLOOKUPACTION_data (Dwg_Object_BLOCKLOOKUPACTION *restrict o)
   o->numelems = 0;
 }
 
+// starts with 100
+// returns NULL on success
+static Dxf_Pair *
+add_AcDbBlockPolarStretchAction (Dwg_Object *restrict obj,
+                                 Bit_Chain *restrict dat)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object_BLOCKPOLARSTRETCHACTION *o
+      = obj->tio.object->tio.BLOCKPOLARSTRETCHACTION;
+  Dxf_Pair *pair;
+
+  pair = add_BlockAction_ConnectionPts (obj, dat, 0, 6, 92, 301);
+  if (pair)
+    return pair;
+  if (o->hdls)
+    for (BITCODE_BL i = 0; i < o->num_hdls; i++)
+      free (o->hdls[i].indexes);
+  free (o->hdls);
+  o->hdls = NULL;
+  free (o->pts);
+  o->pts = NULL;
+  free (o->rotate_hdls);
+  o->rotate_hdls = NULL;
+  o->num_pts = o->num_hdls = o->num_rotate_hdls = 0;
+
+  FIELD_BL (num_pts, 73);
+  if (o->num_pts > 0xFFFF)
+    {
+      LOG_ERROR ("Invalid %s.num_pts %u", obj->name, (unsigned)o->num_pts);
+      o->num_pts = 0;
+      return dxf_read_pair (dat);
+    }
+  if (o->num_pts)
+    {
+      o->pts = (BITCODE_2RD *)xcalloc (o->num_pts, sizeof (BITCODE_2RD));
+      if (!o->pts)
+        {
+          o->num_pts = 0;
+          return NULL;
+        }
+    }
+  for (BITCODE_BL i = 0; i < o->num_pts; i++)
+    {
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, pts[i].x, 1011);
+      o->pts[i].x = pair->value.d;
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, pts[i].y, 1021);
+      o->pts[i].y = pair->value.d;
+      dxf_free_pair (pair);
+      LOG_TRACE ("%s.pts[%u] = (%f, %f) [2RD 1011]\n", obj->name,
+                 (unsigned)i, o->pts[i].x, o->pts[i].y);
+    }
+  FIELD_BL (num_rotate_hdls, 72);
+  if (o->num_rotate_hdls > 0xFFFF)
+    {
+      LOG_ERROR ("Invalid %s.num_rotate_hdls %u", obj->name,
+                 (unsigned)o->num_rotate_hdls);
+      o->num_rotate_hdls = 0;
+      return dxf_read_pair (dat);
+    }
+  if (o->num_rotate_hdls)
+    {
+      o->rotate_hdls
+          = (BITCODE_H *)xcalloc (o->num_rotate_hdls, sizeof (BITCODE_H));
+      if (!o->rotate_hdls)
+        {
+          o->num_rotate_hdls = 0;
+          return NULL;
+        }
+    }
+  for (BITCODE_BL i = 0; i < o->num_rotate_hdls; i++)
+    {
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, rotate_hdls[i], 331);
+      o->rotate_hdls[i] = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+      dxf_free_pair (pair);
+    }
+  FIELD_BL (num_hdls, 74);
+  if (o->num_hdls > 0xFFFF)
+    {
+      LOG_ERROR ("Invalid %s.num_hdls %u", obj->name, (unsigned)o->num_hdls);
+      o->num_hdls = 0;
+      return dxf_read_pair (dat);
+    }
+  if (o->num_hdls)
+    {
+      o->hdls = (Dwg_BLOCKPOLARSTRETCHACTION_handles *)xcalloc (
+          o->num_hdls, sizeof (Dwg_BLOCKPOLARSTRETCHACTION_handles));
+      if (!o->hdls)
+        {
+          o->num_hdls = 0;
+          return NULL;
+        }
+    }
+  for (BITCODE_BL i = 0; i < o->num_hdls; i++)
+    {
+      Dwg_BLOCKPOLARSTRETCHACTION_handles *h = &o->hdls[i];
+      h->parent = o;
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, hdls[i].hdl, 332);
+      h->hdl = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, hdls[i].num_indexes, 75);
+      h->num_indexes = (BITCODE_BS)pair->value.i;
+      dxf_free_pair (pair);
+      if (h->num_indexes)
+        {
+          h->indexes
+              = (BITCODE_BL *)xcalloc (h->num_indexes, sizeof (BITCODE_BL));
+          if (!h->indexes)
+            {
+              h->num_indexes = 0;
+              return NULL;
+            }
+        }
+      for (unsigned j = 0; j < h->num_indexes; j++)
+        {
+          pair = dxf_read_pair (dat);
+          EXPECT_DXF (obj->name, hdls[i].indexes[j], 76);
+          h->indexes[j] = pair->value.u;
+          dxf_free_pair (pair);
+        }
+      LOG_TRACE ("%s.hdls[%u] = " FORMAT_REF " with %u indexes\n", obj->name,
+                 (unsigned)i, ARGS_REF (h->hdl), (unsigned)h->num_indexes);
+    }
+  FIELD_BL (bl78, 78);
+  FIELD_BD (bd141, 141);
+  FIELD_BD (bd140, 140);
+  FIELD_BL (bl77, 77);
+  return NULL;
+}
+
 // starts with 100. numrows * numcols exprs, one lut per column.
 // returns NULL on success
 static Dxf_Pair *
@@ -15707,6 +15842,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else_do_strict_subclass (AcDbBlockFlipAction)
               else_do_strict_subclass (AcDbBlockArrayAction)
               else_do_strict_subclass (AcDbBlockLookupAction)
+              else_do_strict_subclass (AcDbBlockPolarStretchAction)
               else_do_strict_subclass (AcDbBlockMoveAction)
               else_do_strict_subclass (AcDbBlockRotationAction)
               else_do_strict_subclass (AcDbBlockScaleAction)

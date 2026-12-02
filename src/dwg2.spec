@@ -6817,17 +6817,23 @@ DWG_OBJECT (BLOCKPOLARSTRETCHACTION)
   AcDbBlockAction_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbBlockPolarStretchAction)
   BlockAction_ConnectionPts (conn_pts, 0, 6, 92, 301);
-  FIELD_BL (num_pts, 72);
-  FIELD_2RD_VECTOR (pts, num_pts, 10);
-  FIELD_BL (num_hdls, 73);
-  // TODO one struct
-  HANDLE_VECTOR (hdls, num_hdls, 0, 331);
-  FIELD_VECTOR (shorts, BS, num_hdls, 74);
-
-  FIELD_BL (num_codes, 75);
-  // FIXME 3x BL?
-  FIELD_VECTOR (codes, BL, num_codes, 76);
-  // ...
+  FIELD_BL (num_pts, 73);
+  FIELD_2RD_VECTOR (pts, num_pts, 1011);
+  FIELD_BL (num_rotate_hdls, 72);
+  HANDLE_VECTOR (rotate_hdls, num_rotate_hdls, 0, 331);
+  FIELD_BL (num_hdls, 74);
+  REPEAT (num_hdls, hdls, Dwg_BLOCKPOLARSTRETCHACTION_handles)
+  REPEAT_BLOCK
+    SUB_FIELD_HANDLE (hdls[rcount1], hdl, 0, 332);
+    SUB_FIELD_BS (hdls[rcount1], num_indexes, 75);
+    SUB_FIELD_VECTOR (hdls[rcount1], indexes, BL, num_indexes, 76);
+    SET_PARENT_OBJ (hdls[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (hdls)
+  FIELD_BL (bl78, 78);
+  FIELD_BD (bd141, 141);
+  FIELD_BD (bd140, 140);
+  FIELD_BL (bl77, 77);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 

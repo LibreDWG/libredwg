@@ -8811,19 +8811,29 @@ typedef struct _dwg_object_BLOCKPOLARPARAMETER
   //BITCODE_3BD base_angle_pt;
 } Dwg_Object_BLOCKPOLARPARAMETER;
 
+typedef struct _dwg_BLOCKPOLARSTRETCHACTION_handles
+{
+  struct _dwg_object_BLOCKPOLARSTRETCHACTION *parent;
+  BITCODE_H hdl;          /*!< DXF 332 */
+  BITCODE_BS num_indexes; /*!< DXF 75 */
+  BITCODE_BL *indexes;    /*!< DXF 76 */
+} Dwg_BLOCKPOLARSTRETCHACTION_handles;
+
 typedef struct _dwg_object_BLOCKPOLARSTRETCHACTION
 {
   struct _dwg_object_object *parent;
   BLOCKACTION_fields;
   Dwg_BLOCKACTION_connectionpts conn_pts[6]; /*!< DXF 92-97, 301-306 */
-  BITCODE_BL num_pts;   // 72
-  BITCODE_2RD *pts;     // 10
-  BITCODE_BL num_hdls;  // 72
-  BITCODE_H *hdls;      // 331
-  BITCODE_BS *shorts;   // 74
-  BITCODE_BL num_codes; // 75
-  BITCODE_BL *codes;    // 76
-  // ??
+  BITCODE_BL num_pts;     /*!< DXF 73 */
+  BITCODE_2RD *pts;       /*!< DXF 1011 */
+  BITCODE_BL num_rotate_hdls; /*!< DXF 72 */
+  BITCODE_H *rotate_hdls; /*!< DXF 331, always 0 yet */
+  BITCODE_BL num_hdls;    /*!< DXF 74 */
+  Dwg_BLOCKPOLARSTRETCHACTION_handles *hdls;
+  BITCODE_BL bl78;        /*!< DXF 78 */
+  BITCODE_BD bd141;       /*!< DXF 141 */
+  BITCODE_BD bd140;       /*!< DXF 140 */
+  BITCODE_BL bl77;        /*!< DXF 77 */
 } Dwg_Object_BLOCKPOLARSTRETCHACTION;
 
 typedef struct _dwg_object_BLOCKPROPERTIESTABLE

@@ -41498,6 +41498,36 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
       fail ("BLOCKPOLARSTRETCHACTION.actions [BL*] * %u num_actions", count);
   }
   {
+    BITCODE_BD bd140;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd140", &bd140, NULL)
+        && bd140 == blockpolarstretchaction->bd140)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bd140 [BD] %g != %g", blockpolarstretchaction->bd140, bd140);
+    bd140++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd140", &bd140, 0)
+        && bd140 == blockpolarstretchaction->bd140)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bd140 [BD] set+1 %g != %g", blockpolarstretchaction->bd140, bd140);
+    blockpolarstretchaction->bd140--;
+  }
+  {
+    BITCODE_BD bd141;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd141", &bd141, NULL)
+        && bd141 == blockpolarstretchaction->bd141)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bd141 [BD] %g != %g", blockpolarstretchaction->bd141, bd141);
+    bd141++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd141", &bd141, 0)
+        && bd141 == blockpolarstretchaction->bd141)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bd141 [BD] set+1 %g != %g", blockpolarstretchaction->bd141, bd141);
+    blockpolarstretchaction->bd141--;
+  }
+  {
     BITCODE_BL be_major;
     if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "be_major", &be_major, NULL)
         && be_major == blockpolarstretchaction->be_major)
@@ -41528,14 +41558,34 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
     blockpolarstretchaction->be_minor--;
   }
   {
-    BITCODE_BL* codes;
-    BITCODE_BL count = 0;
-    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_codes", &count, NULL)
-        && dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "codes", &codes, NULL)
-        && codes == blockpolarstretchaction->codes)
+    BITCODE_BL bl77;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bl77", &bl77, NULL)
+        && bl77 == blockpolarstretchaction->bl77)
       pass ();
     else
-      fail ("BLOCKPOLARSTRETCHACTION.codes [BL*] * %u num_codes", count);
+      fail ("BLOCKPOLARSTRETCHACTION.bl77 [BL] %u != %u", blockpolarstretchaction->bl77, bl77);
+    bl77++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bl77", &bl77, 0)
+        && bl77 == blockpolarstretchaction->bl77)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bl77 [BL] set+1 %u != %u", blockpolarstretchaction->bl77, bl77);
+    blockpolarstretchaction->bl77--;
+  }
+  {
+    BITCODE_BL bl78;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bl78", &bl78, NULL)
+        && bl78 == blockpolarstretchaction->bl78)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bl78 [BL] %u != %u", blockpolarstretchaction->bl78, bl78);
+    bl78++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bl78", &bl78, 0)
+        && bl78 == blockpolarstretchaction->bl78)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.bl78 [BL] set+1 %u != %u", blockpolarstretchaction->bl78, bl78);
+    blockpolarstretchaction->bl78--;
   }
   {
     Dwg_BLOCKACTION_connectionpts conn_pts[6];
@@ -41587,14 +41637,14 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
         fail ("BLOCKPOLARSTRETCHACTION.evalexpr [Dwg_EvalExpr]");
   }
   {
-    BITCODE_H* hdls;
+    Dwg_BLOCKPOLARSTRETCHACTION_handles* hdls;
     BITCODE_BL count = 0;
     if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_hdls", &count, NULL)
         && dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "hdls", &hdls, NULL)
         && hdls == blockpolarstretchaction->hdls)
       pass ();
     else
-      fail ("BLOCKPOLARSTRETCHACTION.hdls [H*] * %u num_hdls", count);
+      fail ("BLOCKPOLARSTRETCHACTION.hdls [Dwg_BLOCKPOLARSTRETCHACTION_handles*] * %u num_hdls", count);
   }
   {
     BITCODE_T name;
@@ -41620,21 +41670,6 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
     else
       fail ("BLOCKPOLARSTRETCHACTION.num_actions [BL] set+1 %u != %u", blockpolarstretchaction->num_actions, num_actions);
     blockpolarstretchaction->num_actions--;
-  }
-  {
-    BITCODE_BL num_codes;
-    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_codes", &num_codes, NULL)
-        && num_codes == blockpolarstretchaction->num_codes)
-      pass ();
-    else
-      fail ("BLOCKPOLARSTRETCHACTION.num_codes [BL] %u != %u", blockpolarstretchaction->num_codes, num_codes);
-    num_codes++;
-    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_codes", &num_codes, 0)
-        && num_codes == blockpolarstretchaction->num_codes)
-      pass ();
-    else
-      fail ("BLOCKPOLARSTRETCHACTION.num_codes [BL] set+1 %u != %u", blockpolarstretchaction->num_codes, num_codes);
-    blockpolarstretchaction->num_codes--;
   }
   {
     BITCODE_BL num_deps;
@@ -41682,6 +41717,21 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
     blockpolarstretchaction->num_pts--;
   }
   {
+    BITCODE_BL num_rotate_hdls;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_rotate_hdls", &num_rotate_hdls, NULL)
+        && num_rotate_hdls == blockpolarstretchaction->num_rotate_hdls)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.num_rotate_hdls [BL] %u != %u", blockpolarstretchaction->num_rotate_hdls, num_rotate_hdls);
+    num_rotate_hdls++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_rotate_hdls", &num_rotate_hdls, 0)
+        && num_rotate_hdls == blockpolarstretchaction->num_rotate_hdls)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.num_rotate_hdls [BL] set+1 %u != %u", blockpolarstretchaction->num_rotate_hdls, num_rotate_hdls);
+    blockpolarstretchaction->num_rotate_hdls--;
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "parent", &parent, NULL)
         && !memcmp (&parent, &blockpolarstretchaction->parent, sizeof (struct _dwg_object_object*)))
@@ -41700,14 +41750,14 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
       fail ("BLOCKPOLARSTRETCHACTION.pts [2RD*] * %u num_pts", count);
   }
   {
-    BITCODE_BS* shorts;
+    BITCODE_H* rotate_hdls;
     BITCODE_BL count = 0;
-    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_shorts", &count, NULL)
-        && dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "shorts", &shorts, NULL)
-        && shorts == blockpolarstretchaction->shorts)
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "num_rotate_hdls", &count, NULL)
+        && dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "rotate_hdls", &rotate_hdls, NULL)
+        && rotate_hdls == blockpolarstretchaction->rotate_hdls)
       pass ();
     else
-      fail ("BLOCKPOLARSTRETCHACTION.shorts [BS*] * %u num_shorts", count);
+      fail ("BLOCKPOLARSTRETCHACTION.rotate_hdls [H*] * %u num_rotate_hdls", count);
   }
   if (failed && (is_class_unstable ("BLOCKPOLARSTRETCHACTION") || is_class_debugging ("BLOCKPOLARSTRETCHACTION")))
     {
@@ -68946,6 +68996,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_BLOCKPARAMVALUESET): %d != "
                "dwg_dynapi_fields_size (\"BLOCKPARAMVALUESET\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_BLOCKPOLARSTRETCHACTION_handles);
+  size2 = dwg_dynapi_fields_size ("BLOCKPOLARSTRETCHACTION_handles");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_BLOCKPOLARSTRETCHACTION_handles): %d != "
+               "dwg_dynapi_fields_size (\"BLOCKPOLARSTRETCHACTION_handles\"): %d\n",
                size1, size2);
       error++;
     }

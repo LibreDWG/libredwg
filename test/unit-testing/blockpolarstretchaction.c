@@ -11,11 +11,13 @@ api_process (dwg_object *obj)
   BLOCKACTION_fields;
   BITCODE_BL num_pts;
   BITCODE_2RD *pts;
+  BITCODE_BL num_rotate_hdls;
+  BITCODE_H *rotate_hdls;
   BITCODE_BL num_hdls;
-  BITCODE_H *hdls;
-  BITCODE_BS *shorts;
-  BITCODE_BL num_codes;
-  BITCODE_BL *codes;
+  BITCODE_BL bl78;
+  BITCODE_BD bd141;
+  BITCODE_BD bd140;
+  BITCODE_BL bl77;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
   // #ifdef DEBUG_CLASSES
@@ -39,11 +41,21 @@ api_process (dwg_object *obj)
     }
   CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, num_pts, BL);
   CHK_ENTITY_2DPOINTS (_obj, BLOCKPOLARSTRETCHACTION, pts, num_pts);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, num_rotate_hdls, BL);
+  CHK_ENTITY_HV (_obj, BLOCKPOLARSTRETCHACTION, rotate_hdls, num_rotate_hdls);
   CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, num_hdls, BL);
-  CHK_ENTITY_HV (_obj, BLOCKPOLARSTRETCHACTION, hdls, num_hdls);
-  CHK_ENTITY_VECTOR_TYPE (_obj, BLOCKPOLARSTRETCHACTION, shorts, num_hdls, BS);
-  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, num_codes, BL);
-  CHK_ENTITY_VECTOR_TYPE (_obj, BLOCKPOLARSTRETCHACTION, codes, num_codes, BL);
+  if (num_hdls && !_obj->hdls)
+    fail ("BLOCKPOLARSTRETCHACTION.hdls[]: NULL");
+  for (i = 0; i < num_hdls; i++)
+    {
+      CHK_SUBCLASS_H (_obj->hdls[i], BLOCKPOLARSTRETCHACTION_handles, hdl);
+      CHK_SUBCLASS_TYPE (_obj->hdls[i], BLOCKPOLARSTRETCHACTION_handles,
+                         num_indexes, BS);
+    }
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bl78, BL);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bd141, BD);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bd140, BD);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bl77, BL);
   // ..
   // #endif
 }
