@@ -8742,7 +8742,7 @@ typedef struct _dwg_object_BLOCKLINEARPARAMETER
 typedef struct _dwg_BLOCKLOOKUPACTION_lut
 {
   struct _dwg_object_BLOCKLOOKUPACTION *parent;
-  Dwg_BLOCKACTION_connectionpts conn_pts[3]; /*!< DXF 94-96, 303-305*/
+  Dwg_BLOCKACTION_connectionpts conn_pts[3]; /*!< DXF 94-96, names 304,305 */
   BITCODE_B b282;
   BITCODE_B b281;
 } Dwg_BLOCKLOOKUPACTION_lut;

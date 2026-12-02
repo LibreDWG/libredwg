@@ -1420,7 +1420,7 @@ find_numfield (const Dwg_DYNAPI_field *restrict fields,
   else if (strEQc (key, "exprs"))
     strcpy (s, "numelems");
   else if (strEQc (key, "lut"))
-    strcpy (s, "numelems");
+    strcpy (s, "numcols");
   else if (strEQc (key, "entities"))
     strcpy (s, "num_owned");
   else if (strEQc (key, "sort_ents"))
@@ -11959,6 +11959,119 @@ add_AcDbBlockArrayAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   return NULL;
 }
 
+static void
+free_BLOCKLOOKUPACTION_data (Dwg_Object_BLOCKLOOKUPACTION *restrict o)
+{
+  if (o->exprs)
+    for (BITCODE_BL i = 0; i < o->numelems; i++)
+      free (o->exprs[i]);
+  free (o->exprs);
+  o->exprs = NULL;
+  if (o->lut)
+    for (BITCODE_BL i = 0; i < o->numcols; i++)
+      for (int j = 0; j < 3; j++)
+        free (o->lut[i].conn_pts[j].name);
+  free (o->lut);
+  o->lut = NULL;
+  o->numelems = 0;
+}
+
+// starts with 100. numrows * numcols exprs, one lut per column.
+// returns NULL on success
+static Dxf_Pair *
+add_AcDbBlockLookupAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object_BLOCKLOOKUPACTION *o = obj->tio.object->tio.BLOCKLOOKUPACTION;
+  Dxf_Pair *pair;
+  uint64_t numelems;
+
+  free_BLOCKLOOKUPACTION_data (o);
+  o->numrows = o->numcols = 0;
+  FIELD_BL (numrows, 92);
+  FIELD_BL (numcols, 93);
+  numelems = (uint64_t)o->numrows * o->numcols;
+  if (numelems > 0xFFFFF)
+    {
+      LOG_ERROR ("Invalid %s.numrows %u * numcols %u", obj->name,
+                 (unsigned)o->numrows, (unsigned)o->numcols);
+      o->numrows = o->numcols = 0;
+      return dxf_read_pair (dat);
+    }
+  pair = dxf_read_pair (dat); // 301 ""
+  EXPECT_DXF (obj->name, "301", 301);
+  dxf_free_pair (pair);
+  if (numelems)
+    {
+      o->exprs = (BITCODE_T *)xcalloc (numelems, sizeof (BITCODE_T));
+      if (!o->exprs)
+        {
+          o->numrows = o->numcols = 0;
+          return NULL;
+        }
+    }
+  o->numelems = (BITCODE_BL)numelems;
+  for (BITCODE_BL i = 0; i < o->numelems; i++)
+    {
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, exprs[i], 302);
+      o->exprs[i] = strdup (pair->value.s.ptr ? pair->value.s.ptr : "");
+      LOG_TRACE ("%s.exprs[%u] = \"%s\" [T 302]\n", obj->name, (unsigned)i,
+                 o->exprs[i]);
+      dxf_free_pair (pair);
+    }
+  if (o->numcols)
+    {
+      o->lut = (Dwg_BLOCKLOOKUPACTION_lut *)xcalloc (
+          o->numcols, sizeof (Dwg_BLOCKLOOKUPACTION_lut));
+      if (!o->lut)
+        {
+          free_BLOCKLOOKUPACTION_data (o);
+          o->numrows = o->numcols = 0;
+          return NULL;
+        }
+    }
+  for (BITCODE_BL i = 0; i < o->numcols; i++)
+    {
+      Dwg_BLOCKLOOKUPACTION_lut *l = &o->lut[i];
+      l->parent = o;
+      pair = dxf_read_pair (dat); // 303 ""
+      EXPECT_DXF (obj->name, lut[i].303, 303);
+      dxf_free_pair (pair);
+      for (int j = 0; j < 3; j++)
+        {
+          pair = dxf_read_pair (dat);
+          EXPECT_DXF (obj->name, lut[i].conn_pts[j].code, 94 + j);
+          l->conn_pts[j].code = pair->value.u;
+          dxf_free_pair (pair);
+        }
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, lut[i].b282, 282);
+      l->b282 = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, lut[i].conn_pts[2].name, 305);
+      l->conn_pts[2].name
+          = strdup (pair->value.s.ptr ? pair->value.s.ptr : "");
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, lut[i].b281, 281);
+      l->b281 = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, lut[i].conn_pts[1].name, 304);
+      l->conn_pts[1].name
+          = strdup (pair->value.s.ptr ? pair->value.s.ptr : "");
+      dxf_free_pair (pair);
+      LOG_TRACE ("%s.lut[%u] = (%u, %u, %u, %d, \"%s\", %d, \"%s\")\n",
+                 obj->name, (unsigned)i, l->conn_pts[0].code,
+                 l->conn_pts[1].code, l->conn_pts[2].code, l->b282,
+                 l->conn_pts[2].name, l->b281, l->conn_pts[1].name);
+    }
+  FIELD_B (b280, 280);
+  return NULL;
+}
+
 // starts with 100
 // returns NULL on success
 static Dxf_Pair *
@@ -15593,6 +15706,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else_do_strict_subclass (AcDbBlockActionWithBasePt)
               else_do_strict_subclass (AcDbBlockFlipAction)
               else_do_strict_subclass (AcDbBlockArrayAction)
+              else_do_strict_subclass (AcDbBlockLookupAction)
               else_do_strict_subclass (AcDbBlockMoveAction)
               else_do_strict_subclass (AcDbBlockRotationAction)
               else_do_strict_subclass (AcDbBlockScaleAction)
