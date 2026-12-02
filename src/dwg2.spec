@@ -4773,6 +4773,17 @@ DWG_OBJECT (ASSOCEDGEACTIONPARAM)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+DWG_OBJECT (ASSOC3POINTANGULARDIMACTIONBODY)
+  //HANDLE_UNKNOWN_BITS;
+  AcDbAssocAnnotationActionBody_fields;
+  SUBCLASS (AcDbAssoc3PointAngularDimActionBody);
+  FIELD_BL (class_version, 90);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (read_node, 4, 330);
+  FIELD_HANDLE (dimension_node, 4, 330);
+  FIELD_HANDLE (assocdep, 4, 330);
+DWG_OBJECT_END
+
 /* In work area:
    The following entities/objects are only stored as raw UNKNOWN_ENT/OBJ,
    unless enabled via --enable-debug/-DDEBUG_CLASSES */
@@ -4816,17 +4827,6 @@ DWG_OBJECT (ASSOCMLEADERACTIONBODY)
   END_REPEAT_BLOCK
   END_REPEAT (actions);
   START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (ASSOC3POINTANGULARDIMACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocAnnotationActionBody_fields;
-  SUBCLASS (Assoc3PointAngularDimActionBody);
-  FIELD_BS (class_version, 90);
-  START_OBJECT_HANDLE_STREAM;
-  FIELD_HANDLE (read_node, 4, 330);
-  FIELD_HANDLE (dimension_node, 4, 330);
-  FIELD_HANDLE (assocdep, 5, 330);
 DWG_OBJECT_END
 
 DWG_OBJECT (ASSOCORDINATEDIMACTIONBODY)

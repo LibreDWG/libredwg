@@ -5902,7 +5902,7 @@ H,	DXF 360
 @item pab
 Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
-BS,	DXF 90
+BL,	DXF 90
 @item read_node
 H,	DXF 330
 @item dimension_node

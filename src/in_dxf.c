@@ -8451,10 +8451,11 @@ dxf_read_pab (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                        &pab->assocdep, failpair);
 }
 
-/* ACDBASSOCALIGNEDDIMACTIONBODY. The first pair is the 90 after the
-   AcDbAssocActionBody subclass. Until r2010 the AcDbAssocParamBasedActionBody
-   follows, since r2013 just the assoc_dep, then the own subclass. NULL for
-   success. */
+/* ACDBASSOCALIGNEDDIMACTIONBODY and ACDBASSOC3POINTANGULARDIMACTIONBODY,
+   with the same layout up to the dimension_node. The first pair is the 90
+   after the AcDbAssocActionBody subclass. Until r2010 the
+   AcDbAssocParamBasedActionBody follows, since r2013 just the assoc_dep,
+   then the own subclass. NULL for success. */
 static Dxf_Pair *
 add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
                                Bit_Chain *restrict dat, Dxf_Pair *pair)
@@ -8516,6 +8517,14 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
   if (dxf_expect_H (dat, dwg, obj->name, "dimension_node", 330, 4,
                     &o->dimension_node, &pair))
     return pair;
+  if (obj->fixedtype == DWG_TYPE_ASSOC3POINTANGULARDIMACTIONBODY)
+    {
+      Dwg_Object_ASSOC3POINTANGULARDIMACTIONBODY *_o
+          = obj->tio.object->tio.ASSOC3POINTANGULARDIMACTIONBODY;
+      if (dxf_expect_H (dat, dwg, obj->name, "assocdep", 330, 4,
+                        &_o->assocdep, &pair))
+        return pair;
+    }
   return NULL;
 }
 
@@ -16367,7 +16376,9 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   pair = add_MULTILEADER (obj, dat, pair);
                   goto start_loop;
                 }
-              else if (obj->fixedtype == DWG_TYPE_ASSOCALIGNEDDIMACTIONBODY
+              else if ((obj->fixedtype == DWG_TYPE_ASSOCALIGNEDDIMACTIONBODY
+                        || obj->fixedtype
+                               == DWG_TYPE_ASSOC3POINTANGULARDIMACTIONBODY)
                        && strEQc (subclass, "AcDbAssocActionBody"))
                 {
                   dxf_free_pair (pair);

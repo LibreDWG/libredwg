@@ -31135,18 +31135,18 @@ static int test_ASSOC3POINTANGULARDIMACTIONBODY (const Dwg_Object *obj)
         fail ("ASSOC3POINTANGULARDIMACTIONBODY.assocdep [H]");
   }
   {
-    BITCODE_BS class_version;
+    BITCODE_BL class_version;
     if (dwg_dynapi_entity_value (assoc3pointangulardimactionbody, "ASSOC3POINTANGULARDIMACTIONBODY", "class_version", &class_version, NULL)
         && class_version == assoc3pointangulardimactionbody->class_version)
       pass ();
     else
-      fail ("ASSOC3POINTANGULARDIMACTIONBODY.class_version [BS] %hu != %hu", assoc3pointangulardimactionbody->class_version, class_version);
+      fail ("ASSOC3POINTANGULARDIMACTIONBODY.class_version [BL] %u != %u", assoc3pointangulardimactionbody->class_version, class_version);
     class_version++;
     if (dwg_dynapi_entity_set_value (assoc3pointangulardimactionbody, "ASSOC3POINTANGULARDIMACTIONBODY", "class_version", &class_version, 0)
         && class_version == assoc3pointangulardimactionbody->class_version)
       pass ();
     else
-      fail ("ASSOC3POINTANGULARDIMACTIONBODY.class_version [BS] set+1 %hu != %hu", assoc3pointangulardimactionbody->class_version, class_version);
+      fail ("ASSOC3POINTANGULARDIMACTIONBODY.class_version [BL] set+1 %u != %u", assoc3pointangulardimactionbody->class_version, class_version);
     assoc3pointangulardimactionbody->class_version--;
   }
   {
