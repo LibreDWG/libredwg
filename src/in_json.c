@@ -3007,9 +3007,20 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                    || strEQc (f->type, "3BD_1")))
         {
           BITCODE_3DPOINT pt;
-          json_3DPOINT (dat, tokens, name, key, f->type, &pt);
-          JSON_TOKENS_CHECK_OVERFLOW_ERR
-          dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
+          // GHSA-735q-q2r6-q243: e.g. workplane[3] is wider than one point
+          if (f->size != sizeof (pt))
+            {
+              LOG_ERROR ("%s.%s: invalid point for a [%s] field of size %d",
+                         name, key, f->type, (int)f->size);
+              json_advance_unknown (dat, tokens, t->type, 0);
+              error |= DWG_ERR_INVALIDTYPE;
+            }
+          else
+            {
+              json_3DPOINT (dat, tokens, name, key, f->type, &pt);
+              JSON_TOKENS_CHECK_OVERFLOW_ERR
+              dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
+            }
         }
       else if (t->type == JSMN_ARRAY
                && (strEQc (f->type, "2BD") || strEQc (f->type, "2RD")
@@ -3017,9 +3028,19 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                    || strEQc (f->type, "2BD_1")))
         {
           BITCODE_2DPOINT pt;
-          json_2DPOINT (dat, tokens, name, key, f->type, &pt);
-          JSON_TOKENS_CHECK_OVERFLOW_ERR
-          dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
+          if (f->size != sizeof (pt))
+            {
+              LOG_ERROR ("%s.%s: invalid point for a [%s] field of size %d",
+                         name, key, f->type, (int)f->size);
+              json_advance_unknown (dat, tokens, t->type, 0);
+              error |= DWG_ERR_INVALIDTYPE;
+            }
+          else
+            {
+              json_2DPOINT (dat, tokens, name, key, f->type, &pt);
+              JSON_TOKENS_CHECK_OVERFLOW_ERR
+              dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
+            }
         }
       else if (strEQc (f->type, "TIMEBLL") || strEQc (f->type, "TIMERLL"))
         {
