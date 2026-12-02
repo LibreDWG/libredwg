@@ -3007,17 +3007,19 @@ test_dxf_oleclient_ownership (void)
 /* PROXY_ENTITY: the DXF 92/310 graphics and the 93/310 entity data, with the
    last 9th bit MSB-first, are imported as proxy_graphics, preview and data. */
 static int
-test_dxf_proxy_entity (void)
+test_dxf_proxy_entity (int wide, int preview)
 {
-  static const char dxf[]
+  static const char format[]
       = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
-        "999\nPadding for a valid minimal DXF fixture.\n"
+        "999\nPadding for a minimal proxy without any graphics. The DXF reader\n"
+        "999\nrequires at least 256 bytes even when the entity has no preview.\n"
         "0\nENDSEC\n"
         "0\nSECTION\n2\nENTITIES\n0\nACAD_PROXY_ENTITY\n5\n255\n"
         "100\nAcDbEntity\n8\n0\n100\nAcDbProxyEntity\n90\n498\n91\n500\n"
-        "92\n16\n310\n1000000001000000080000001C000000\n"
-        "93\n9\n310\nAB80\n"
+        "%d\n%d\n%s"
+        "%d\n9\n310\nAB80\n"
         "0\nENDSEC\n0\nEOF\n";
+  char dxf[512];
   Dwg_Data dwg = { 0 };
   Bit_Chain dat = { 0 };
   Dwg_Object *obj;
@@ -3028,23 +3030,24 @@ test_dxf_proxy_entity (void)
   const int lvl = loglevel;
 
   failed = 0;
-  dat.chain = (unsigned char *)strdup (dxf);
-  if (!dat.chain)
-    {
-      fail ("dxf_proxy_entity: allocation failed");
-      return numfailed ();
-    }
-  dat.size = sizeof (dxf) - 1;
+  snprintf (dxf, sizeof (dxf), format, wide ? 160 : 92, preview ? 16 : 0,
+            preview ? "310\n1000000001000000080000001C000000\n" : "",
+            wide ? 161 : 93);
+  dat.chain = (unsigned char *)dxf;
+  dat.size = strlen (dxf);
   error = dwg_read_dxf (&dat, &dwg);
   loglevel = lvl;
   obj = first_object (&dwg, DWG_TYPE_PROXY_ENTITY);
   o = obj && obj->tio.entity ? obj->tio.entity->tio.PROXY_ENTITY : NULL;
   if (error >= DWG_ERR_CRITICAL || !o)
     fail ("dxf_proxy_entity: not imported (error 0x%x)", error);
-  else if (o->proxy_graphics_size != 16 || !o->proxy_graphics
+  else if (!preview && (o->proxy_graphics_size || o->proxy_graphics
+                        || obj->tio.entity->preview_exists || obj->tio.entity->preview))
+    fail ("dxf_proxy_entity: unexpected preview");
+  else if (preview && (o->proxy_graphics_size != 16 || !o->proxy_graphics
            || obj->tio.entity->preview_size != 16
            || !obj->tio.entity->preview_exists || !obj->tio.entity->preview
-           || memcmp (o->proxy_graphics, obj->tio.entity->preview, 16))
+           || memcmp (o->proxy_graphics, obj->tio.entity->preview, 16)))
     fail ("dxf_proxy_entity: graphics size %u, preview %u",
           (unsigned)o->proxy_graphics_size,
           (unsigned)obj->tio.entity->preview_size);
@@ -3052,14 +3055,13 @@ test_dxf_proxy_entity (void)
            || o->data[0] != 0xAB || o->data[1] != 0x80)
     fail ("dxf_proxy_entity: data_numbits %u, size %u", o->data_numbits,
           o->data_size);
-  else if (dwg_proxy_graphics (obj->tio.entity, &g, &ngfx) || ngfx != 1
-           || g[0].type != DWG_PROXY_GFX_POP_CLIP)
+  else if (preview && (dwg_proxy_graphics (obj->tio.entity, &g, &ngfx) || ngfx != 1
+           || g[0].type != DWG_PROXY_GFX_POP_CLIP))
     fail ("dxf_proxy_entity: graphics not decoded");
   else
     ok ("dxf_proxy_entity: graphics and data imported");
   dwg_free_proxy_graphics (g, ngfx);
   dwg_free (&dwg);
-  free (dat.chain);
   return numfailed ();
 }
 
@@ -4301,7 +4303,10 @@ main (int argc, char *argv[])
   error += test_dxf_reused_modelspace_error ();
   error += test_dxf_eval_node_missing_handle ();
   error += test_dxf_oleclient_ownership ();
-  error += test_dxf_proxy_entity ();
+  error += test_dxf_proxy_entity (0, 1);
+  error += test_dxf_proxy_entity (0, 0);
+  error += test_dxf_proxy_entity (1, 1);
+  error += test_dxf_proxy_entity (1, 0);
   error += test_dxf_header_angbase ();
 #endif
 #ifndef DISABLE_JSON
