@@ -113,6 +113,21 @@ static char *_path_field (const char *path);
     CLEARFIRST;                                                               \
   }
 
+// the fixed array of BLOCK*ACTION connection points
+#define JSON_CONNECTIONPTS(conn_pts, upto)                                    \
+  {                                                                           \
+    KEY (conn_pts);                                                           \
+    ARRAY;                                                                    \
+    for (vcount = 0; vcount < (BITCODE_BL)(upto); vcount++)                   \
+      {                                                                       \
+        FIRSTPREFIX HASH;                                                     \
+        SUB_FIELD_BL (conn_pts[vcount], code, 0);                             \
+        SUB_FIELD_T (conn_pts[vcount], name, 0);                              \
+        ENDHASH;                                                              \
+      }                                                                       \
+    ENDARRAY;                                                                 \
+  }
+
 #define TABLE(nam)                                                            \
   KEY (nam);                                                                  \
   HASH
@@ -136,6 +151,7 @@ static char *_path_field (const char *path);
 #undef FORMAT_BLL
 #undef FORMAT_RC
 #undef FORMAT_RSx
+#undef FORMAT_BSx
 #undef FORMAT_RLx
 #undef FORMAT_BLx
 #undef FORMAT_BLX
@@ -160,6 +176,7 @@ static char *_path_field (const char *path);
 #define ARGS_HREF11(ref) ref->handleref.size, ref->r11_idx, ref->absolute_ref
 #define FORMAT_RC "%d"
 #define FORMAT_RSx FORMAT_RS
+#define FORMAT_BSx FORMAT_BS
 #define FORMAT_RLx FORMAT_RL
 #define FORMAT_BLx FORMAT_BL
 #define FORMAT_BLX FORMAT_BL
@@ -564,6 +581,7 @@ static char *_path_field (const char *path);
 #define SUB_FIELD_BSd(o, nam, dxf) SUB_FIELD (o, nam, BSd, dxf)
 #define SUB_FIELD_BL(o, nam, dxf) SUB_FIELD (o, nam, BL, dxf)
 #define SUB_FIELD_BLx(o, nam, dxf) SUB_FIELD (o, nam, BLx, dxf)
+#define SUB_FIELD_BSx(o, nam, dxf) SUB_FIELD (o, nam, BSx, dxf)
 #define SUB_FIELD_BLd(o, nam, dxf) SUB_FIELD (o, nam, BLd, dxf)
 #define SUB_FIELD_RC(o, nam, dxf) SUB_FIELD (o, nam, RC, dxf)
 #define SUB_FIELD_RCd(o, nam, dxf) SUB_FIELD (o, nam, RCd, dxf)

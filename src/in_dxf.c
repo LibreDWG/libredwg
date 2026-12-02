@@ -10471,7 +10471,9 @@ find_tablehandle (Dwg_Data *restrict dwg, Dxf_Pair *restrict pair)
     ref = dwg_find_tablehandle_silent (dwg, pair->value.s.ptr, "LTYPE");
   else if (pair->code == 7)
     ref = dwg_find_tablehandle_silent (dwg, pair->value.s.ptr, "STYLE");
-  else if (pair->code == 345 || pair->code == 346)
+  // a UCS name, but a hex handle in the DIMSTYLE.DIMLTYPE 345 and VPORT
+  else if ((pair->code == 345 || pair->code == 346)
+           && pair->type == DWG_VT_STRING)
     ref = dwg_find_tablehandle_silent (dwg, pair->value.s.ptr, "UCS");
 
   if (ref) // turn a 2 (hardowner) into a 5 (softref)

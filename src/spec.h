@@ -173,6 +173,15 @@
 #ifndef KEY
 #  define KEY(nam)
 #endif
+#ifndef HASH
+#  define HASH
+#endif
+#ifndef JSON_CONNECTIONPTS
+#  define JSON_CONNECTIONPTS(conn_pts, upto)
+#endif
+#ifndef ENDHASH
+#  define ENDHASH
+#endif
 #ifndef BLOCK_NAME
 #  define BLOCK_NAME(nam, dxf) FIELD_T (nam, dxf)
 #endif

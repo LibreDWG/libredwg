@@ -2687,6 +2687,23 @@ json_union_key_ok (const Dwg_Object *restrict obj, const void *restrict _obj,
   return true;
 }
 
+// an inline fixed array of structs, as conn_pts[6]: the size of more than
+// one element
+static bool
+json_is_inline_struct_array (const Dwg_DYNAPI_field *restrict f)
+{
+  char *subclass;
+  int size_elem;
+  if (f->type[strlen (f->type) - 1] == '*')
+    return false;
+  subclass = dwg_dynapi_subclass_name (f->type);
+  if (!subclass)
+    return false;
+  size_elem = dwg_dynapi_fields_size (subclass);
+  free (subclass);
+  return size_elem > 0 && f->size > (unsigned)size_elem;
+}
+
 // needs to be recursive, for search in subclasses
 static int
 _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
@@ -3378,10 +3395,11 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
             }
           free (s);
         }
-      // the field decides, not the json: only a malloced field takes an
-      // array of structs, an embedded struct would get its pointer
+      // the field decides, not the json: only a malloced field or an inline
+      // fixed array (conn_pts[6]) takes an array of structs, an embedded
+      // struct would get its pointer
       else if (t->type == JSMN_ARRAY && memBEGINc (f->type, "Dwg_")
-               && !f->is_malloc)
+               && !f->is_malloc && !json_is_inline_struct_array (f))
         {
           LOG_ERROR ("%s.%s: Invalid %s for [%s], ignored", name, key,
                      t_typename[t->type], f->type);
@@ -3395,6 +3413,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           int size_elem;
           char *elems;
           const Dwg_DYNAPI_field *sfields;
+          int max_elems = 0;
           // strip off Dwg_ and final *
           // e.g. 'Dwg_MLINESTYLE_line*' => 'MLINESTYLE_line'
           char *subclass = dwg_dynapi_subclass_name (f->type);
@@ -3411,24 +3430,33 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               free (subclass);
               goto unknown_ent;
             }
+          // an inline fixed array of structs, as conn_pts[6]: in place
+          if (f->type[strlen (f->type) - 1] != '*')
+            max_elems = (int)(f->size / size_elem);
           LOG_TRACE ("new subclass %s %s [%d elems with size %d]\n", name,
                      subclass, num_elems, size_elem);
-          if (strEQc (key, "lut"))
-            json_blocklookupaction_check (fields, _obj, name, key, num_elems);
-          // the rows of a DATATABLE column share the object's num_rows
-          if (strEQc (name, "DATATABLE_column") && strEQc (key, "rows"))
-            json_datatable_num_rows (obj, num_elems);
+          if (max_elems)
+            elems = &((char *)_obj)[f->offset];
           else
-            json_set_numfield (_obj, fields, key, num_elems);
-          if (strEQc (subclass, "MLINE_line") && num_elems)
-            json_mline_num_lines (obj, num_elems);
-          // subclass arrays the specs walk a fixed number of times get
-          // at least that many elements, zero-filled; empty stays NULL
-          elems = num_elems ? (char *)calloc (json_subclass_num_alloc (
-                                                  num_elems, name, key),
-                                              size_elem)
-                            : NULL;
-          dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1);
+            {
+              if (strEQc (key, "lut"))
+                json_blocklookupaction_check (fields, _obj, name, key,
+                                              num_elems);
+              // the rows of a DATATABLE column share the object's num_rows
+              if (strEQc (name, "DATATABLE_column") && strEQc (key, "rows"))
+                json_datatable_num_rows (obj, num_elems);
+              else
+                json_set_numfield (_obj, fields, key, num_elems);
+              if (strEQc (subclass, "MLINE_line") && num_elems)
+                json_mline_num_lines (obj, num_elems);
+              // subclass arrays the specs walk a fixed number of times get
+              // at least that many elements, zero-filled; empty stays NULL
+              elems = num_elems ? (char *)calloc (json_subclass_num_alloc (
+                                                      num_elems, name, key),
+                                                  size_elem)
+                                : NULL;
+              dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1);
+            }
           tokens->index++;
           // array of structs
           if (!num_elems)
@@ -3438,6 +3466,14 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               int keys;
               JSON_TOKENS_CHECK_OVERFLOW_ERR
               t = &tokens->tokens[tokens->index];
+              if (max_elems && k >= max_elems)
+                {
+                  LOG_ERROR ("%s.%s[%d] above the fixed size %d, ignored",
+                             name, key, k, max_elems);
+                  json_advance_unknown (dat, tokens, t->type, 0);
+                  JSON_TOKENS_CHECK_OVERFLOW_ERR
+                  continue;
+                }
               if (t->type != JSMN_OBJECT)
                 {
                   LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected "
@@ -3538,7 +3574,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                     }
                 }
             }
-          if (dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1))
+          // an inline array is filled in place
+          if (max_elems || dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1))
             LOG_TRACE ("subclass %s.%s done\n", name, key);
           free (subclass);
         }

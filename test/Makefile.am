@@ -349,6 +349,7 @@ TESTDATA = \
     test-data/2018/blockangularconstraintparameter.dxf \
     test-data/2018/blockdiametricconstraintparameter.dxf \
     test-data/2018/blocklinearconstraintparameter.dxf \
+    test-data/2018/blockpolarstretchaction.dxf \
     test-data/2018/blockradialconstraintparameter.dxf \
     test-data/2018/blockuserparameter.dxf \
     test-data/2018/circle.dwg \

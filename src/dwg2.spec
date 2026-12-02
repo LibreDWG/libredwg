@@ -3537,8 +3537,11 @@ DWG_OBJECT_END
   FIELD_BL (conn_pt.code, dxf1);                                              \
   FIELD_T (conn_pt.name, dxf2)
 
+/* JSON writes all of them up to start + n as array, the first ones are \
+   written again by AcDbBlockActionWithBasePt */                              \
 #define BlockAction_ConnectionPts(conn_pts, start, n, dxf1, dxf2)             \
-  DXF {                                                                       \
+  JSON { JSON_CONNECTIONPTS (conn_pts, start + n); }                          \
+  else DXF {                                                                  \
     for (vcount = start; vcount < (start + n); vcount++) {                    \
       FIELD_BL (conn_pts[vcount].code, dxf1 + vcount);                        \
     }                                                                         \
@@ -3749,8 +3752,11 @@ DWG_OBJECT_END
 DWG_OBJECT (BLOCKMOVEACTION)
   AcDbBlockAction_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbBlockMoveAction);
-  BlockAction_ConnectionPt (conn_pts[0], 92, 301);
-  BlockAction_ConnectionPt (conn_pts[1], 93, 302);
+  JSON { JSON_CONNECTIONPTS (conn_pts, 2); }
+  else {
+    BlockAction_ConnectionPt (conn_pts[0], 92, 301);
+    BlockAction_ConnectionPt (conn_pts[1], 93, 302);
+  }
   AcDbBlockAction_doubles_fields;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
@@ -6744,14 +6750,20 @@ DWG_OBJECT (BLOCKLOOKUPACTION)
   // one per column
   REPEAT (numcols, lut, Dwg_BLOCKLOOKUPACTION_lut)
   REPEAT_BLOCK
-    DXF { VALUE_TFF ("", 303); }
-    SUB_FIELD_BL (lut[rcount1], conn_pts[0].code, 94);
-    SUB_FIELD_BL (lut[rcount1], conn_pts[1].code, 95);
-    SUB_FIELD_BL (lut[rcount1], conn_pts[2].code, 96);
-    SUB_FIELD_B (lut[rcount1], b282, 282);
-    SUB_FIELD_T (lut[rcount1], conn_pts[2].name, 305);
-    SUB_FIELD_B (lut[rcount1], b281, 281);
-    SUB_FIELD_T (lut[rcount1], conn_pts[1].name, 304);
+    JSON {
+      JSON_CONNECTIONPTS (lut[rcount1].conn_pts, 3);
+      SUB_FIELD_B (lut[rcount1], b282, 282);
+      SUB_FIELD_B (lut[rcount1], b281, 281);
+    } else {
+      DXF { VALUE_TFF ("", 303); }
+      SUB_FIELD_BL (lut[rcount1], conn_pts[0].code, 94);
+      SUB_FIELD_BL (lut[rcount1], conn_pts[1].code, 95);
+      SUB_FIELD_BL (lut[rcount1], conn_pts[2].code, 96);
+      SUB_FIELD_B (lut[rcount1], b282, 282);
+      SUB_FIELD_T (lut[rcount1], conn_pts[2].name, 305);
+      SUB_FIELD_B (lut[rcount1], b281, 281);
+      SUB_FIELD_T (lut[rcount1], conn_pts[1].name, 304);
+    }
     SET_PARENT_OBJ (lut[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (lut)
@@ -6786,8 +6798,11 @@ DWG_OBJECT (BLOCKSTRETCHACTION)
   HANDLE_UNKNOWN_BITS;
   AcDbBlockAction_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbBlockStretchAction)
-  BlockAction_ConnectionPt (conn_pts[0], 92, 301);
-  BlockAction_ConnectionPt (conn_pts[1], 93, 302);
+  JSON { JSON_CONNECTIONPTS (conn_pts, 2); }
+  else {
+    BlockAction_ConnectionPt (conn_pts[0], 92, 301);
+    BlockAction_ConnectionPt (conn_pts[1], 93, 302);
+  }
   FIELD_BL (num_pts, 72);
   FIELD_2RD_VECTOR (pts, num_pts, 1011);
   FIELD_BL (num_hdls, 73);

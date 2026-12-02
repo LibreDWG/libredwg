@@ -1090,6 +1090,11 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
 // dwg_##action##_MTEXT_private
 // clang-format off
 #define AcDbMTextObjectEmbedded_fields                       \
+  /* JSON: the fields have the same names as the parent's */ \
+  JSON {                                                     \
+    KEY (mtext);                                             \
+    HASH;                                                    \
+  }                                                          \
   /* the common entity part (data stream) */                 \
   SUB_FIELD_BB (mtext, entmode, 0);                          \
   SUB_FIELD_BL (mtext, num_reactors, 0);                     \
@@ -1230,6 +1235,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
                               num_column_heights, 46);       \
         }                                                    \
     }                                                        \
+  JSON { ENDHASH; }                                          \
   /* annotative data (data stream) */                        \
   FIELD_BS (annotative_data_size, 70);                       \
   if (FIELD_VALUE (annotative_data_size) > 0)                \
