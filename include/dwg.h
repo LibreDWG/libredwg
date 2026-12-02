@@ -2686,8 +2686,8 @@ typedef struct _dwg_entity_LARGE_RADIAL_DIMENSION
 {
   DIMENSION_COMMON;
   BITCODE_BD jog_angle;     /*!< DXF 40 */
-  BITCODE_3BD jog_pt;       /*!< DXF 13-33 */
-  BITCODE_3BD ovr_center;   /*!< DXF 14-34 Overridden center */
+  BITCODE_3BD jog_pt;       /*!< DXF 14-34 */
+  BITCODE_3BD ovr_center;   /*!< DXF 13-33 Overridden center */
   BITCODE_3BD chord_pt;     /*!< DXF 15-35 */
 } Dwg_Entity_LARGE_RADIAL_DIMENSION;
 

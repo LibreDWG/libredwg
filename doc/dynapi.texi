@@ -2405,9 +2405,9 @@ H,	DXF 2
 @item jog_angle
 BD,	DXF 40
 @item jog_pt
-3BD,	DXF 13
-@item ovr_center
 3BD,	DXF 14
+@item ovr_center
+3BD,	DXF 13
 @item chord_pt
 3BD,	DXF 15
 

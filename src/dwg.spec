@@ -1641,13 +1641,18 @@ DWG_ENTITY (DIMENSION_ORDINATE)
     FIELD_3BD (def_pt, 0);
     FIELD_3BD (feature_location_pt, 13);
     FIELD_3BD (leader_endpt, 14);
+    // from DXF: the flag bit 6 (X-type)
+    ENCODER {
+      if (FIELD_VALUE (flag) & 0x40)
+        FIELD_VALUE (flag2) |= 1;
+    }
     FIELD_RC (flag2, 0);
   }
   DECODER {
     SINCE (R_13b1) {
       BITCODE_RC flag = FIELD_VALUE (flag);
-      flag = (FIELD_VALUE (flag2) & 1)
-        ? flag | 0x80 : flag & 0xBF; /* set bit 6 */
+      /* the X-type is bit 6 */
+      flag = (FIELD_VALUE (flag2) & 1) ? flag | 0x40 : flag & 0xBF;
       FIELD_VALUE (flag) = flag;
     }
   }
@@ -1926,8 +1931,8 @@ DWG_ENTITY (LARGE_RADIAL_DIMENSION)
   COMMON_ENTITY_DIMENSION
   SUBCLASS (AcDbRadialDimensionLarge);
   DXF {
-    FIELD_3BD (jog_pt, 13);
-    FIELD_3BD (ovr_center, 14);
+    FIELD_3BD (ovr_center, 13);
+    FIELD_3BD (jog_pt, 14);
     FIELD_3BD (chord_pt, 15);
     FIELD_BD (jog_angle, 40);
   } else {

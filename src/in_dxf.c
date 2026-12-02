@@ -16448,17 +16448,30 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           else if (pair->code == 70
                    && (obj->fixedtype == DWG_TYPE_DIMENSION_ANG2LN
-                       || obj->fixedtype == DWG_TYPE_ARC_DIMENSION))
+                       || obj->fixedtype == DWG_TYPE_ARC_DIMENSION
+                       || obj->fixedtype == DWG_TYPE_LARGE_RADIAL_DIMENSION))
             {
               Dwg_DIMENSION_common *o
                   = (Dwg_DIMENSION_common *)
                         obj->tio.entity->tio.DIMENSION_ANG2LN;
-              o->flag = o->flag1 = pair->value.i;
+              o->flag = pair->value.i;
               LOG_TRACE ("DIMENSION.flag = %d [RC 70]\n", pair->value.i);
-              o->flag1 &= 0xE0; /* clear the upper flag bits, and fix them: */
-              o->flag1 = (o->flag1 & 0x80) ? o->flag1 & 0x7F : o->flag1 | 1;
-              o->flag1 = (o->flag1 & 0x20) ? o->flag1 | 2 : o->flag1 & 0xDF;
+              // the inverse of the decoder: flag1 bit 0 is the inverse of
+              // the flag bit 7 (non-default text position), bit 1 is bit 5
+              // (use block). bit 6 is the ORDINATE flag2. bit 3 is set in
+              // all DWGs.
+              o->flag1 = ((o->flag & 0x80) ? 0 : 1)
+                         | ((o->flag & 0x20) ? 2 : 0) | 8;
               LOG_TRACE ("DIMENSION.flag1 => %d [RC]\n", o->flag1);
+              // DWG only, not in the DXF
+              if (o->ins_scale.x == 0.0 && o->ins_scale.y == 0.0
+                  && o->ins_scale.z == 0.0)
+                o->ins_scale.x = o->ins_scale.y = o->ins_scale.z = 1.0;
+              // the DXF writes them only if not 1
+              if (!o->lspace_style)
+                o->lspace_style = 1;
+              if (o->lspace_factor == 0.0)
+                o->lspace_factor = 1.0;
               // For r11/pre-R13 there are no 100 AcDb* subclass markers to
               // detect the real subtype from, so the flag is the only
               // information we have. Unlike with R13+ DXF (where detecting
