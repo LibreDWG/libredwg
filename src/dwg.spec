@@ -2472,7 +2472,7 @@ DWG_ENTITY (VIEWPORT)
     FIELD_HANDLE (vport_entity_header, 5, 0); // => VX
   }
   VERSIONS (R_2000b, R_2002) {
-    HANDLE_VECTOR (frozen_layers, num_frozen_layers, 5, 341); // hard pointer
+    HANDLE_VECTOR (frozen_layers, num_frozen_layers, 5, 331); // hard pointer in DWG
     FIELD_HANDLE (clip_boundary, 5, 340);
   }
   SINCE (R_2004a) {
