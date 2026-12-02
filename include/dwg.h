@@ -7833,7 +7833,7 @@ typedef struct _dwg_object_SKYLIGHT_BACKGROUND
 typedef struct _dwg_object_SOLID_BACKGROUND
 {
   struct _dwg_object_object *parent;
-  BITCODE_BL class_version;     /*!< DXF 90, default 1 */
+  BITCODE_BL class_version;     /*!< no DXF, always 1 */
   BITCODE_BLx color;		/*!< DXF 90 */
 } Dwg_Object_SOLID_BACKGROUND;
 

@@ -9692,7 +9692,7 @@ static const Dwg_DYNAPI_field _dwg_SOLID_BACKGROUND_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_SOLID_BACKGROUND, parent),
     1,1,0, 0 },
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_SOLID_BACKGROUND, class_version),
-    0,0,0, 90 },
+    0,0,0, 0 },
   { "color",	"BLx", sizeof (BITCODE_BLx),  OFF (struct _dwg_object_SOLID_BACKGROUND, color),
     0,0,0, 90 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},

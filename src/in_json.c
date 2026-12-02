@@ -1306,7 +1306,8 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                    || strEQc (f->type, "BB") || strEQc (f->type, "RS")
                    || strEQc (f->type, "BS") || strEQc (f->type, "RL")
                    || strEQc (f->type, "BL") || strEQc (f->type, "RSd")
-                   || strEQc (f->type, "BLd") || strEQc (f->type, "BSd")))
+                   || strEQc (f->type, "BLd") || strEQc (f->type, "BSd")
+                   || strEQc (f->type, "BLx") || strEQc (f->type, "RLx")))
         {
           uint32_t num = json_long (dat, tokens);
           LOG_TRACE ("%s: " FORMAT_BL " [%s]\n", key, num, f->type);
@@ -2774,7 +2775,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                    || strEQc (f->type, "BS") || strEQc (f->type, "RL")
                    || strEQc (f->type, "BL") || strEQc (f->type, "BLd")
                    || strEQc (f->type, "BSd") || strEQc (f->type, "RCd")
-                   || strEQc (f->type, "RSd") || strEQc (f->type, "4BITS")))
+                   || strEQc (f->type, "RSd") || strEQc (f->type, "4BITS")
+                   || strEQc (f->type, "BLx") || strEQc (f->type, "RLx")))
         {
           if (f->size > sizeof (uint32_t))
             {

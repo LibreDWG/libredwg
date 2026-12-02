@@ -17961,6 +17961,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               LOG_TRACE ("LAYOUTPRINTCONFIG.class_version = 2 [BS 0]\n");
               goto search_field;
             }
+          else if (obj->fixedtype == DWG_TYPE_SOLID_BACKGROUND
+                   && pair->code == 90)
+            {
+              // the DXF has no class_version, AutoCAD/ODA writes 1
+              Dwg_Object_SOLID_BACKGROUND *o
+                  = obj->tio.object->tio.SOLID_BACKGROUND;
+              o->class_version = 1;
+              LOG_TRACE ("SOLID_BACKGROUND.class_version = 1 [BL 0]\n");
+              goto search_field;
+            }
           else if (obj->fixedtype == DWG_TYPE_MLEADERSTYLE)
             {
               Dwg_Object_MLEADERSTYLE *o = obj->tio.object->tio.MLEADERSTYLE;

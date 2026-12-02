@@ -5513,7 +5513,7 @@ DWG_OBJECT_END
 
 DWG_OBJECT (SOLID_BACKGROUND)
   SUBCLASS (AcDbSolidBackground);
-  FIELD_BL (class_version, 90); /* 1 */
+  FIELD_BL (class_version, 0); /* 1 */
   FIELD_BLx (color, 90);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
