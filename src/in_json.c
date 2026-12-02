@@ -2906,6 +2906,15 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                     bits = given;
                   memcpy (&((char *)_obj)[sf->offset], &bits, sf->size);
                   LOG_TRACE ("%s = " FORMAT_BL "\n", sf->name, bits);
+                  // the PROXY data_size are the imported bytes, checked
+                  // against a later data_numbits
+                  if (strEQc (sf->name, "data_numbits")
+                      && (sf = find_field (fields, "data_size"))
+                      && sf->size == sizeof (BITCODE_BL))
+                    {
+                      BITCODE_BL size = (BITCODE_BL)blen;
+                      memcpy (&((char *)_obj)[sf->offset], &size, sf->size);
+                    }
                 }
               // the OLE2FRAME data is written by cfb_size
               else if (strEQc (key, "data")
@@ -4706,6 +4715,41 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             LOG_WARN ("%s.sab_size declared %u..%u differs from acis_data "
                       "length %u; using actual length",
                       name, sab_min, sab_max, (unsigned)actual);
+        }
+      /* GHSA-h2j8-cqc6-2g7v: the writers read data_numbits bits of data,
+         which must not exceed the imported data_size bytes. */
+      if (dwg->object[i].fixedtype == DWG_TYPE_PROXY_ENTITY
+          || dwg->object[i].fixedtype == DWG_TYPE_PROXY_OBJECT)
+        {
+          Dwg_Object *pobj = &dwg->object[i];
+          BITCODE_BL *numbits, *dsize;
+          BITCODE_RC *data;
+          if (pobj->fixedtype == DWG_TYPE_PROXY_ENTITY)
+            {
+              Dwg_Entity_PROXY_ENTITY *p
+                  = pobj->tio.entity ? pobj->tio.entity->tio.PROXY_ENTITY
+                                     : NULL;
+              numbits = p ? &p->data_numbits : NULL;
+              dsize = p ? &p->data_size : NULL;
+              data = p ? p->data : NULL;
+            }
+          else
+            {
+              Dwg_Object_PROXY_OBJECT *p
+                  = pobj->tio.object ? pobj->tio.object->tio.PROXY_OBJECT
+                                     : NULL;
+              numbits = p ? &p->data_numbits : NULL;
+              dsize = p ? &p->data_size : NULL;
+              data = p ? p->data : NULL;
+            }
+          if (numbits && !data)
+            *dsize = 0;
+          if (numbits && ((uint64_t)*numbits + 7) / 8 > (uint64_t)*dsize)
+            {
+              LOG_ERROR ("Invalid %s.data_numbits %u for %u bytes", name,
+                         (unsigned)*numbits, (unsigned)*dsize);
+              *numbits = *dsize * 8;
+            }
         }
     }
   // the loop checks the previous object only at the start of the next one
