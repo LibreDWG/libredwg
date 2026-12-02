@@ -150,7 +150,7 @@ static void dxf_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color,
   {                                                                           \
     if (dxf)                                                                  \
       {                                                                       \
-        if (!value || !size)                                                  \
+        if (!(value) || !(size))                                              \
           {                                                                   \
             GROUP (dxf);                                                      \
             fprintf (dat->fh, "\r\n");                                        \

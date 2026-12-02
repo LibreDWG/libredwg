@@ -85,6 +85,18 @@ convert_year_dxf() {
 check_subentity() {
     if [ -f "$dwg" ] && [ -f "$dxf" ]; then
         $TESTPROG "./dwg2dxf${EXEEXT}" -y -v4 -o "$tgt" "$dwg" 2>/dev/null
+        if [ "$base" = example ] && [ "$year" = 2004 ]; then
+            # The DWG has a preview after the R2004 section sentinel.
+            if ! awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+                code == 0 { thumb = 0 }
+                code == 2 && $0 == "THUMBNAILIMAGE" { thumb = 1 }
+                thumb && code == 90 { size = $0 + 0 }
+                thumb && code == 310 { digits += length }
+                END { exit !(size > 0 && digits == 2 * size) }' "$tgt"; then
+                echo "$tgt: incomplete THUMBNAILIMAGE"
+                i=$((i+1))
+            fi
+        fi
         grep -A8 ^VERTEX "$dxf" >tmp1
         grep -A8 ^VERTEX "$tgt" >tmp2
         d="$(diff -b -U1 tmp1 tmp2)"
