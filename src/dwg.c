@@ -2264,7 +2264,12 @@ dwg_get_next_object (const Dwg_Data *dwg, const Dwg_Object_Type type,
 EXPORT int
 dwg_class_is_entity (const Dwg_Class *restrict klass)
 {
-  return (klass != NULL && (int)klass->item_class_id == 0x1f2) ? 1 : 0;
+  if (!klass)
+    return 0;
+  /* Some Express Tools drawings use 0x100 for the RTEXT entity class. */
+  return klass->item_class_id == DWG_TYPE_PROXY_ENTITY
+         || (klass->item_class_id == 0x100 && klass->dxfname
+             && strEQc (klass->dxfname, "RTEXT"));
 }
 
 /* The font of a STYLE as a new UTF-8 string, to be freed by the caller.
