@@ -17820,6 +17820,14 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               LOG_TRACE ("LAYER.flag = 0x%x [BS 70]\n", layer->flag);
               goto next_pair;
             }
+          else if (pair->code == 410 && obj->supertype == DWG_SUPERTYPE_ENTITY
+                   && strEQc (subclass, "AcDbEntity")
+                   && obj->tio.entity->ownerhandle
+                   && obj->tio.entity->ownerhandle->absolute_ref)
+            {
+              /* The block record in group 330 already gives the layout. */
+              goto next_pair;
+            }
           else if (pair->code == 370 && obj->supertype == DWG_SUPERTYPE_ENTITY
                    && strEQc (subclass, "AcDbEntity"))
             {

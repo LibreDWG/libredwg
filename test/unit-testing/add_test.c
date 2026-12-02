@@ -2837,7 +2837,8 @@ test_dxf_solid_elevation (void)
   static const char dxf[]
       = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n"
         "0\nSECTION\n2\nENTITIES\n"
-        "0\nSOLID\n5\n40\n100\nAcDbEntity\n8\n0\n100\nAcDbTrace\n"
+        "0\nSOLID\n5\n40\n330\n1F\n100\nAcDbEntity\n8\n0\n"
+        "410\nModel\n100\nAcDbTrace\n"
         "10\n0\n20\n0\n30\n2.5\n11\n2\n21\n0\n31\n2.5\n"
         "12\n0\n22\n1\n32\n2.5\n13\n2\n23\n1\n33\n2.5\n"
         "0\nTRACE\n5\n41\n100\nAcDbEntity\n8\n0\n100\nAcDbTrace\n"
