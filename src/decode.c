@@ -4734,6 +4734,7 @@ obj_handle_stream (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
   assert (dat != hdl_dat);
   // The handle stream offset, i.e. end of the object, right after
   // the has_strings bit.
+  obj->hdlpos = obj->bitsize; // relative to dat
   // Restrict it to 0 - end
   hdl_dat->byte = obj->hdlpos / 8;
   hdl_dat->bit = obj->hdlpos % 8;
@@ -4846,17 +4847,19 @@ int
 dwg_decode_entity (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
                    Dwg_Object_Entity *restrict ent)
 {
-  unsigned int i;
   int error = 0;
   Dwg_Data *dwg = ent->dwg;
   Dwg_Object *obj = &dwg->object[ent->objid];
   Dwg_Object_Entity *_obj = ent;
-  unsigned long objectpos = bit_position (dat);
+  Dwg_Object_Entity *_ent = ent;
+  size_t objectpos = bit_position (dat);
+  BITCODE_BL vcount = 0;
 
   obj->bitsize_pos = objectpos; // needed for encode
 
   error = dwg_decode_common (dat, hdl_dat, str_dat, obj);
-  if (has_wrong_bitsize)
+  // a wrong bitsize
+  if (error & DWG_ERR_VALUEOUTOFBOUNDS)
     LOG_WARN ("Skip eed");
   else
     error |= dwg_decode_eed (dat, (Dwg_Object_Object *)ent);
@@ -4898,7 +4901,8 @@ dwg_decode_object (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
   obj->bitsize_pos = objectpos; // needed for encode
 
   error = dwg_decode_common (dat, hdl_dat, str_dat, obj);
-  if (has_wrong_bitsize)
+  // a wrong bitsize
+  if (error & DWG_ERR_VALUEOUTOFBOUNDS)
     LOG_WARN ("Skip eed");
   else
     error |= dwg_decode_eed (dat, _obj);
@@ -5831,7 +5835,6 @@ dwg_decode_add_object (Dwg_Data *restrict dwg, Bit_Chain *dat,
       *dat = abs_dat;
       return DWG_ERR_VALUEOUTOFBOUNDS;
     }
-  dat->size = obj->size + (bit_position (dat) / 8);
 
   SINCE (R_2010b)
   {
@@ -5841,8 +5844,9 @@ dwg_decode_add_object (Dwg_Data *restrict dwg, Bit_Chain *dat,
     obj->bitsize = obj->size * 8 - obj->handlestream_size;
     // TODO boundscheck
   }
-  objpos = bit_rel2abs (dat, &abs_dat); // ???
-  obj->address = dat->byte;
+  // dat is relative to the object address here
+  objpos = (address * 8) + bit_position (dat); // absolute
+  obj->address = address + dat->byte; // absolute, after the size
 
   /* Until here dat is absolute. now restrict it */
   bit_reset_chain (dat);
