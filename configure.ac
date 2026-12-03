@@ -74,6 +74,8 @@ dnl Checks for programs
 PKG_PROG_PKG_CONFIG
 dnl AC_PROG_CC
 AM_PROG_CC_C_O
+dnl for the optional C++ bindings. automake needs it unconditionally.
+AC_PROG_CXX
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
 dnl GNU make only rules in Makefile.am are prefixed with @ifGNUmake@, which
@@ -583,6 +585,10 @@ dnl --disable-bindings
 AC_MSG_CHECKING([for --disable-bindings])
 AC_ARG_ENABLE([bindings],AS_HELP_STRING([--disable-bindings],[
     Disable SWIG bindings (default: no).]),[],[enable_bindings=yes])
+dnl the C++ bindings are work in progress: swig cannot parse dwg.h with -c++
+AC_ARG_ENABLE([cxx-bindings],AS_HELP_STRING([--enable-cxx-bindings],[
+    Enable the experimental C++ SWIG bindings (default: no).]),[],
+    [enable_cxx_bindings=no])
 AM_CONDITIONAL([DISABLE_BINDINGS], [test x$enable_bindings = xno])
 AS_IF([test x$enable_bindings = xno],
   AC_DEFINE([DISABLE_BINDINGS],1,[Define to disable bindings.])
@@ -789,22 +795,14 @@ if test x$cross_compiling = xno -a x$enable_bindings = xyes; then
       AX_SWIG_PYTHON
       AC_CHECK_PROGS([PATCH], [patch])
     fi
-    if test -n "$SWIG"; then
-      AM_CONDITIONAL([HAVE_SWIG], [true])
-
-      AC_PROG_CXX
+    dnl Not AX_SWIG_ENABLE_CXX nor SWIG_MULTI_MODULE_SUPPORT: they add -c++
+    dnl and -noruntime to $SWIG for all bindings, and swig 4 rejects
+    dnl -noruntime. bindings/cxx passes its own swig flags.
+    if test -n "$SWIG" && test x$enable_cxx_bindings = xyes; then
       AX_COMPILER_FLAGS_CXXFLAGS
-      AX_SWIG_ENABLE_CXX
-      SWIG_MULTI_MODULE_SUPPORT
-    else
-      AC_MSG_WARN([swig not found])
-      AM_CONDITIONAL([fastdepCXX], [false])
-      AM_CONDITIONAL([HAVE_SWIG], [false])
     fi
     dnl swig not required for perl, we ship swig_perl.c
 else
-    AM_CONDITIONAL([fastdepCXX], [false])
-    AM_CONDITIONAL([HAVE_SWIG], [false])
     AC_MSG_WARN([disabled swig bindings])
     if test x$enable_python != xno; then
       if test x$enable_python = xyes; then
@@ -882,6 +880,8 @@ if test -n "$PYTHON_VERSION" && test x$enable_python != xno; then
 fi
 AC_SUBST([PYTHON_SO_LDFLAGS])
 AM_CONDITIONAL([HAVE_SWIG_PERL], [test -n "$SWIG" && test -n "$PERL_VERSION"])
+AM_CONDITIONAL([HAVE_SWIG_CXX], [test -n "$SWIG" && test -n "$CXX" &&
+                                 test x$enable_cxx_bindings = xyes])
 AM_CONDITIONAL([HAVE_PERL], [test -n "$PERL"])
 dnl only needed with python bindings
 AM_CONDITIONAL([HAVE_PATCH], [test -n "$PATCH"])
