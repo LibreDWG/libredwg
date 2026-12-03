@@ -911,7 +911,12 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   ENCODER {                                                                   \
     if (FIELD_VALUE (history_id) && !FIELD_VALUE (history_id)->handleref.code \
         && !FIELD_VALUE (history_id)->absolute_ref)                           \
-      FIELD_VALUE (history_id) = NULL;                                        \
+      {                                                                       \
+        /* a decoded NULL handle belongs to the entity */                     \
+        if (!FIELD_VALUE (history_id)->handleref.is_global)                   \
+          free (FIELD_VALUE (history_id));                                    \
+        FIELD_VALUE (history_id) = NULL;                                      \
+      }                                                                       \
   }                                                                           \
   DXF {                                                                       \
     SINCE (R_2007) {                                                          \
