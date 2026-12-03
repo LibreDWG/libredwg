@@ -898,35 +898,37 @@ my %DXFALIAS =    # see also CLASS.dxfname
     ACDBDATATABLE                     => "DATATABLE",
     );
 my %DXFNAME = (
-    _3DLINE                    => "3DLINE",
-    POLYLINE_2D                => "POLYLINE",
-    POLYLINE_3D                => "POLYLINE",
-    POLYLINE_MESH              => "POLYLINE",
-    POLYLINE_PFACE             => "POLYLINE",
-    VERTEX_2D                  => "VERTEX",
-    VERTEX_3D                  => "VERTEX",
-    VERTEX_MESH                => "VERTEX",
-    VERTEX_PFACE               => "VERTEX",
-    VERTEX_PFACE_FACE          => "VERTEX",
-    DIMENSION_ALIGNED          => "DIMENSION",
-    DIMENSION_ANG2LN           => "DIMENSION",
-    DIMENSION_ANG3PT           => "DIMENSION",
-    DIMENSION_DIAMETER         => "DIMENSION",
-    DIMENSION_LINEAR           => "DIMENSION",
-    DIMENSION_ORDINATE         => "DIMENSION",
-    DIMENSION_RADIUS           => "DIMENSION",
-    TABLE                      => "ACAD_TABLE",
-    DETAILVIEWSTYLE            => "ACDBDETAILVIEWSTYLE",
-    SECTIONVIEWSTYLE           => "ACDBSECTIONVIEWSTYLE",
-    EVALUATION_GRAPH           => "ACAD_EVALUATION_GRAPH",
-    DICTIONARYWDFLT            => "ACDBDICTIONARYWDFLT",
-    PLACEHOLDER                => "ACDBPLACEHOLDER",
-    CURVEPATH                  => "ACDBCURVEPATH",
-    MOTIONPATH                 => "ACDBMOTIONPATH",
-    POINTPATH                  => "ACDBPOINTPATH",
-    IBL_BACKGROUND             => "RAPIDRTRENDERENVIRONMENT",
-    NAVISWORKSMODEL            => "COORDINATION_MODEL",                     #?
-    PERSUBENTMGR               => "ACDBPERSSUBENTMANAGER",
+    _3DLINE            => "3DLINE",
+    AEC_LIST_ITEM      => "AEC_LIST_DEF",
+    POLYLINE_2D        => "POLYLINE",
+    POLYLINE_3D        => "POLYLINE",
+    POLYLINE_MESH      => "POLYLINE",
+    POLYLINE_PFACE     => "POLYLINE",
+    VERTEX_2D          => "VERTEX",
+    VERTEX_3D          => "VERTEX",
+    VERTEX_MESH        => "VERTEX",
+    VERTEX_PFACE       => "VERTEX",
+    VERTEX_PFACE_FACE  => "VERTEX",
+    DIMENSION_ALIGNED  => "DIMENSION",
+    DIMENSION_ANG2LN   => "DIMENSION",
+    DIMENSION_ANG3PT   => "DIMENSION",
+    DIMENSION_DIAMETER => "DIMENSION",
+    DIMENSION_LINEAR   => "DIMENSION",
+    DIMENSION_ORDINATE => "DIMENSION",
+    DIMENSION_RADIUS   => "DIMENSION",
+    TABLE              => "ACAD_TABLE",
+    DETAILVIEWSTYLE    => "ACDBDETAILVIEWSTYLE",
+    SECTIONVIEWSTYLE   => "ACDBSECTIONVIEWSTYLE",
+    EVALUATION_GRAPH   => "ACAD_EVALUATION_GRAPH",
+    DICTIONARYWDFLT    => "ACDBDICTIONARYWDFLT",
+    PLACEHOLDER        => "ACDBPLACEHOLDER",
+    CURVEPATH          => "ACDBCURVEPATH",
+    MOTIONPATH         => "ACDBMOTIONPATH",
+    POINTPATH          => "ACDBPOINTPATH",
+    IBL_BACKGROUND     => "RAPIDRTRENDERENVIRONMENT",
+    NAVISWORKSMODEL    => "COORDINATION_MODEL",         #?
+    PERSUBENTMGR       => "ACDBPERSSUBENTMANAGER",
+
     # the other POINTCLOUD classes are named without the ACDB prefix
     POINTCLOUDCOLORMAP         => "ACDBPOINTCLOUDCOLORMAP",
     DYNAMICBLOCKPURGEPREVENTER => "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",
@@ -2177,7 +2179,9 @@ while (<$in>) {
     {
         $UNSTABLE{$1}++;
     }
-    elsif (/^\s*DEBUGGING_CLASS(?:_DXF|_CPP|)\s*\(ACTION,\s+(.+?)[,\)]/) {
+    elsif (
+        /^\s*DEBUGGING_CLASS(?:_CPP_DXF|_DXF|_CPP|)\s*\(ACTION,\s+(.+?)[,\)]/)
+    {
         $DEBUGGING{$1}++;
     }
     elsif (/^\s*UNHANDLED_CLASS(?:_DXF|_CPP|)\s+\(ACTION,\s+(\S+?)[,\)]/) {

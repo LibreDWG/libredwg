@@ -2602,7 +2602,16 @@ dwg_encode_get_class (Dwg_Data *dwg, Dwg_Object *obj)
   Dwg_Class *klass = NULL;
   if (!dwg || !dwg->dwg_class)
     return NULL;
-  // indxf has a different class order
+  // Several classes can have the same dxfname: keep the class of the type.
+  // Not with indxf, which has a different class order.
+  if (obj->dxfname && !(dwg->opts & DWG_OPTS_IN) && obj->type >= 500
+      && obj->type - 500 < dwg->num_classes)
+    {
+      klass = &dwg->dwg_class[obj->type - 500];
+      if (klass->dxfname && strEQ (obj->dxfname, klass->dxfname))
+        return klass;
+      klass = NULL;
+    }
   if (obj->dxfname) // search class by name, not offset
     {
       int invalid_klass = 0;
