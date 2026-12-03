@@ -7423,6 +7423,14 @@ BT,	DXF 39
 BD
 @item extrusion
 BE,	DXF 210
+@item extra_r11_size
+BL
+@item extra_r11_text
+TV
+@item num_m_verts
+BS
+@item num_n_verts
+BS
 
 @end vtable
 @end indentedblock
@@ -7539,6 +7547,8 @@ BS,	DXF 72
 
 @item parent
 struct _dwg_object_entity*
+@item has_vertex
+B,	DXF 66
 @item flag
 RS,	DXF 70
 @item start_width
@@ -7554,9 +7564,13 @@ RS,	DXF 71
 @item num_n_verts
 RS,	DXF 72
 @item m_density
-RS,	DXF 73
+RS
 @item n_density
-RS,	DXF 74
+RS
+@item extra_r11_size
+BL
+@item extra_r11_text
+TV
 
 @end vtable
 @end indentedblock

@@ -1311,9 +1311,11 @@ test_lwpolyline_to_preR13 (void)
           lwpolylines++;
           break;
         case DWG_TYPE_POLYLINE_2D:
+        case DWG_TYPE_POLYLINE_R11: // the preR13 decoder
           polylines++;
           break;
         case DWG_TYPE_VERTEX_2D:
+        case DWG_TYPE_VERTEX_R11:
           vertices++;
           break;
         case DWG_TYPE_LINE:
