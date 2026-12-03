@@ -43,7 +43,10 @@
   GEOPOSITIONMARKER
   SUNSTUDY
   NAVISWORKSMODELDEF
-  *OBJECTCONTEXTDATA (all but ALDIM, BLKREF, LEADER, MTEXT, MTEXTATTRIBUTE, TEXT) ...
+  *OBJECTCONTEXTDATA (all but ALDIM, BLKREF, FCF, LEADER, MLEADER, MTEXT,
+  MTEXTATTRIBUTE, TEXT) ...
+  Most have no test coverage, besides CSACDOCUMENTOPTIONS and the ACME*
+  objects, which have no DXF and no documented fields.
 * Unhandled (i.e. passed through, no DXF and fields):
   ACDSRECORD ACDSSCHEMA NPOCOLLECTION
   XREFPANELOBJECT
@@ -51,8 +54,7 @@
   for the following entities, which are in no test DWG: GEOPOSITIONMARKER
   PROXY_LWPOLYLINE DUMMY BACKGROUND
   (CAMERA is DXF only, there is never a DWG with it)
-* likewise for the following missing objects: CSACDOCUMENTOPTIONS
-  XREFPANELOBJECT NPOCOLLECTION UCS
+* likewise for the following missing objects: XREFPANELOBJECT UCS
 * convert XRECORD xdata linked-list ResBuf to array of eed[],
   same structure as common EED.
 * more dwgfilter examples, as from the osmctools, with keep and drop rules.
