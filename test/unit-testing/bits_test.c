@@ -1537,6 +1537,28 @@ bit_read_CMC_tests (void)
           "- red)",
           color.index, color.flag, color.method, color.rgb);
   bitfree (&bitchain);
+
+  /* R_2004 version. ACI 76: the low byte is the index, not a blue channel
+     (0x00004c is the rgb of palette entry 176) */
+  bitchain = strtobt ("10" // index BB
+                      "00" // rgb BB
+                      // index   0          0          method
+                      "01001100"
+                      "00000000"
+                      "00000000"
+                      "11000011"   // rgb RL
+                      "00000000"); // flag RC
+  bitchain.from_version = bitchain.version = R_2004;
+  result = bit_read_CMC (&bitchain, &bitchain, &color);
+  if (result == 0 && color.index == 76 && color.rgb == 0xc300004c
+      && color.method == 195 && color.flag == 0)
+
+    ok ("bit_read_CMC (R_2004 - ACI 76)");
+  else
+    fail ("bit_read_CMC: index=%d, flag=%d, method=0x%0x, rgb=0x%08x (R_2004 "
+          "- ACI 76)",
+          color.index, color.flag, color.method, color.rgb);
+  bitfree (&bitchain);
 }
 
 static void
