@@ -31,7 +31,9 @@ DWG_ENTITY (TEXT)
   SUBCLASS (AcDbText);
   PRE (R_13b1) {
     FIELD_2RD (ins_pt, 10);
-    DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    SINCE (R_10) {
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    }
     FIELD_RD (height, 40);
     PRE (R_2_20)
       FIELD_RD (oblique_angle, 51);
@@ -700,7 +702,7 @@ DWG_ENTITY (BLOCK)
     FIELD_TV (name, 2);
     FIELD_2RD (base_pt, 10);
   }
-  VERSIONS (R_2_20b, R_11) {
+  VERSIONS (R_2_20b, R_12) {
     FIELD_2RD (base_pt, 10);
     if (R11OPTS (2))
       FIELD_TV (xref_pname, 1);
@@ -716,7 +718,7 @@ DWG_ENTITY (BLOCK)
   }
 #endif
 #ifdef IS_DXF
-  VERSIONS (R_2_20b, R_11)
+  VERSIONS (R_2_20b, R_12)
   {
     Dwg_Object_BLOCK_HEADER *_hdr = NULL;
     Dwg_Object *hdr
@@ -1089,6 +1091,9 @@ DWG_ENTITY (VERTEX_3D)
   PRE (R_13b1)
   {
     FIELD_2RD (point, 10);
+    SINCE (R_10) {
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    }
     if (R11OPTS (8)) {
       FIELD_RC (flag, 0);
       LOG_FLAG_VERTEX
@@ -1113,6 +1118,9 @@ DWG_ENTITY (VERTEX_MESH)
   PRE (R_13b1)
   {
     FIELD_2RD (point, 10);
+    SINCE (R_10) {
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    }
     FIELD_RC (flag, 0);
     LOG_FLAG_VERTEX
   }
@@ -1135,6 +1143,9 @@ DWG_ENTITY (VERTEX_PFACE)
   PRE (R_13b1)
   {
     FIELD_2RD (point, 10);
+    SINCE (R_10) {
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    }
     if (R11OPTS (OPTS_R11_VERTEX_HAS_FLAG)) {
       FIELD_RC (flag, 0);
       LOG_FLAG_VERTEX
@@ -1314,6 +1325,9 @@ DWG_ENTITY (POLYLINE_3D)
   DXF {
     BITCODE_3RD pt = { 0.0, 0.0, 0.0 };
     BITCODE_RC flag = FIELD_VALUE (flag);
+    VERSIONS (R_10, R_12) {
+      pt.z = _ent->elevation_r11;
+    }
     FIELD_B (has_vertex, 66);
     KEY (elevation); VALUE_3BD (pt, 10);
     KEY (flag); VALUE_RS ((BITCODE_RS)(flag | 8), 70);
@@ -1374,6 +1388,9 @@ DWG_ENTITY (ARC)
   SUBCLASS (AcDbCircle);
   PRE (R_13b1) {
     FIELD_2RD (center, 10);
+    SINCE (R_10) {
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    }
     FIELD_RD (radius, 40);
     FIELD_RD (start_angle, 50);
     FIELD_RD (end_angle, 51);
@@ -1403,6 +1420,9 @@ DWG_ENTITY (CIRCLE)
   SUBCLASS (AcDbCircle);
   PRE (R_13b1) {
     FIELD_2RD (center, 10);
+    SINCE (R_10) {
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
+    }
     FIELD_RD (radius, 40);
     if (R11OPTS (1))
       FIELD_3RD (extrusion, 210);
@@ -1435,7 +1455,9 @@ DWG_ENTITY (LINE)
       FIELD_3RD (end, 11)
     } else {
       FIELD_2RD (start, 10)
+      DXF { VALUE_RD (_ent->elevation_r11, 30); }
       FIELD_2RD (end, 11)
+      DXF { VALUE_RD (_ent->elevation_r11, 31); }
       if (((! R11OPTS (1) && obj->size >= 56) || (R11OPTS (1) && obj->size >= 80))
         && _ent->flag_r11 == FLAG_R11_HAS_ELEVATION) // GH #586
         FIELD_2RD (unknown_r11, 0)
@@ -1594,7 +1616,7 @@ DWG_ENTITY_END
       FIELD_BD1 (lspace_factor, 41);                                          \
       FIELD_BD (act_measurement, 42);                                         \
     }                                                                         \
-    SINCE (R_2007)                                                           \
+    SINCE (R_2007)                                                            \
     {                                                                         \
       FIELD_B (unknown, 73); /* always 0 */                                   \
       FIELD_B (flip_arrow1, 74);                                              \
@@ -2006,13 +2028,17 @@ DWG_ENTITY (_3DFACE)
       FIELD_2RD (corner4, 13)
     }
   }
-  VERSIONS (R_10, R_11)
+  VERSIONS (R_10, R_12)
     {
       if (R11FLAG (FLAG_R11_HAS_ELEVATION)) {
         FIELD_2RD (corner1, 10)
+        DXF { VALUE_RD (_ent->elevation_r11, 30); }
         FIELD_2RD (corner2, 11)
+        DXF { VALUE_RD (_ent->elevation_r11, 31); }
         FIELD_2RD (corner3, 12)
+        DXF { VALUE_RD (_ent->elevation_r11, 32); }
         FIELD_2RD (corner4, 13)
+        DXF { VALUE_RD (_ent->elevation_r11, 33); }
       }
       else {
         FIELD_3RD (corner1, 10)
@@ -2259,7 +2285,7 @@ DWG_ENTITY (SHAPE)
     FIELD_RD (rotation, 50);
     FIELD_RS (style_id, 0); // => shapename
   }
-  VERSIONS (R_2_20, R_11) {
+  VERSIONS (R_2_20, R_12) {
     FIELD_2RD (ins_pt, 10);
     FIELD_RD (scale, 40);
     DXF {
