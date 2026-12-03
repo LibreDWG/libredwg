@@ -1360,6 +1360,29 @@ bit_read_TF_tests (void)
   bitfree (&bitchain);
 }
 
+// GHSA-9jqx-gmcr-wq26: one terminator inside the allocation, no wrap
+static void
+bit_read_TU_size_tests (void)
+{
+  Bit_Chain bitchain = strtobt ("01000111" "00000000"   // G
+                                "01001110" "00000000"); // N
+  BITCODE_TU result = bit_read_TU_size (&bitchain, 2);
+  if (result && result[0] == 'G' && result[1] == 'N' && result[2] == 0)
+    ok ("bit_read_TU_size");
+  else
+    fail ("bit_read_TU_size");
+  free (result);
+
+  bit_set_position (&bitchain, 0);
+  result = bit_read_TU_size (&bitchain, 0x80000000U);
+  if (!result)
+    ok ("bit_read_TU_size (len 2^31)");
+  else
+    fail ("bit_read_TU_size (len 2^31)");
+  free (result);
+  bitfree (&bitchain);
+}
+
 static void
 bit_write_TF_tests (void)
 {
@@ -1856,6 +1879,7 @@ main (int argc, char const *argv[])
   bit_read_TV_tests ();
   bit_write_TV_tests ();
   bit_read_TF_tests ();
+  bit_read_TU_size_tests ();
   bit_write_TF_tests ();
   bit_read_BE_tests ();
   bit_write_BE_tests ();

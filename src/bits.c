@@ -2377,8 +2377,9 @@ bit_read_TU_size (Bit_Chain *restrict dat, unsigned int len)
   unsigned int i;
   BITCODE_TU chain;
 
-  CHK_OVERFLOW_PLUS (len * 2, __FUNCTION__, NULL)
-  chain = (BITCODE_TU)malloc ((len + 1) * 2);
+  // size_t: len * 2 must not wrap for len >= 2^31
+  CHK_OVERFLOW_PLUS ((size_t)len * 2, __FUNCTION__, NULL)
+  chain = (BITCODE_TU)malloc (((size_t)len + 1) * 2);
   if (!chain)
     {
       loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
@@ -2390,7 +2391,6 @@ bit_read_TU_size (Bit_Chain *restrict dat, unsigned int len)
   // normally not needed, as the DWG itself contains the ending 0 as last char
   // but we enforce writing it.
   chain[len] = 0;
-  chain[len + 1] = 0;
   return chain;
 }
 
