@@ -23,8 +23,12 @@
 ACLOCAL_AMFLAGS = -I m4
 
 # The perl subdir is for the perl Makefile.PL tool and is driven from here
+SUBDIRS =
 if HAVE_SWIG_PYTHON
-SUBDIRS = python
+SUBDIRS += python
+endif
+if HAVE_SWIG_CXX
+SUBDIRS += cxx
 endif
 EXTRA_DIST     = Makefile.am Makefile.in
 
