@@ -22019,6 +22019,38 @@ static int test_POLYLINE_2D (const Dwg_Object *obj)
     polyline_2d->end_width--;
   }
   {
+    BITCODE_BL extra_r11_size;
+    if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_size", &extra_r11_size, NULL)
+        && extra_r11_size == polyline_2d->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_2D.extra_r11_size [BL] %u != %u", polyline_2d->extra_r11_size, extra_r11_size);
+    extra_r11_size++;
+    if (dwg_dynapi_entity_set_value (polyline_2d, "POLYLINE_2D", "extra_r11_size", &extra_r11_size, 0)
+        && extra_r11_size == polyline_2d->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_2D.extra_r11_size [BL] set+1 %u != %u", polyline_2d->extra_r11_size, extra_r11_size);
+    polyline_2d->extra_r11_size--;
+  }
+  {
+    BITCODE_TV extra_r11_text;
+    if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_text", &extra_r11_text, NULL)
+        && extra_r11_text
+           ? bit_eq_T_T (extra_r11_text, polyline_2d->extra_r11_text)
+           : !polyline_2d->extra_r11_text)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_2d->extra_r11_text);
+        fail ("POLYLINE_2D.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_2d->extra_r11_text);
+      }
+  }
+  {
     BITCODE_BE extrusion;
     if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extrusion", &extrusion, NULL)
         && !memcmp (&extrusion, &polyline_2d->extrusion, sizeof (BITCODE_BE)))
@@ -22251,6 +22283,38 @@ static int test_POLYLINE_3D (const Dwg_Object *obj)
     polyline_3d->end_width--;
   }
   {
+    BITCODE_BL extra_r11_size;
+    if (dwg_dynapi_entity_value (polyline_3d, "POLYLINE_3D", "extra_r11_size", &extra_r11_size, NULL)
+        && extra_r11_size == polyline_3d->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_3D.extra_r11_size [BL] %u != %u", polyline_3d->extra_r11_size, extra_r11_size);
+    extra_r11_size++;
+    if (dwg_dynapi_entity_set_value (polyline_3d, "POLYLINE_3D", "extra_r11_size", &extra_r11_size, 0)
+        && extra_r11_size == polyline_3d->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_3D.extra_r11_size [BL] set+1 %u != %u", polyline_3d->extra_r11_size, extra_r11_size);
+    polyline_3d->extra_r11_size--;
+  }
+  {
+    BITCODE_TV extra_r11_text;
+    if (dwg_dynapi_entity_value (polyline_3d, "POLYLINE_3D", "extra_r11_text", &extra_r11_text, NULL)
+        && extra_r11_text
+           ? bit_eq_T_T (extra_r11_text, polyline_3d->extra_r11_text)
+           : !polyline_3d->extra_r11_text)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_3d->extra_r11_text);
+        fail ("POLYLINE_3D.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_3d->extra_r11_text);
+      }
+  }
+  {
     BITCODE_BE extrusion;
     if (dwg_dynapi_entity_value (polyline_3d, "POLYLINE_3D", "extrusion", &extrusion, NULL)
         && !memcmp (&extrusion, &polyline_3d->extrusion, sizeof (BITCODE_BE)))
@@ -22469,6 +22533,38 @@ static int test_POLYLINE_MESH (const Dwg_Object *obj)
     polyline_mesh->end_width--;
   }
   {
+    BITCODE_BL extra_r11_size;
+    if (dwg_dynapi_entity_value (polyline_mesh, "POLYLINE_MESH", "extra_r11_size", &extra_r11_size, NULL)
+        && extra_r11_size == polyline_mesh->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_MESH.extra_r11_size [BL] %u != %u", polyline_mesh->extra_r11_size, extra_r11_size);
+    extra_r11_size++;
+    if (dwg_dynapi_entity_set_value (polyline_mesh, "POLYLINE_MESH", "extra_r11_size", &extra_r11_size, 0)
+        && extra_r11_size == polyline_mesh->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_MESH.extra_r11_size [BL] set+1 %u != %u", polyline_mesh->extra_r11_size, extra_r11_size);
+    polyline_mesh->extra_r11_size--;
+  }
+  {
+    BITCODE_TV extra_r11_text;
+    if (dwg_dynapi_entity_value (polyline_mesh, "POLYLINE_MESH", "extra_r11_text", &extra_r11_text, NULL)
+        && extra_r11_text
+           ? bit_eq_T_T (extra_r11_text, polyline_mesh->extra_r11_text)
+           : !polyline_mesh->extra_r11_text)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_mesh->extra_r11_text);
+        fail ("POLYLINE_MESH.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_mesh->extra_r11_text);
+      }
+  }
+  {
     BITCODE_BE extrusion;
     if (dwg_dynapi_entity_value (polyline_mesh, "POLYLINE_MESH", "extrusion", &extrusion, NULL)
         && !memcmp (&extrusion, &polyline_mesh->extrusion, sizeof (BITCODE_BE)))
@@ -22685,6 +22781,38 @@ static int test_POLYLINE_PFACE (const Dwg_Object *obj)
     else
       fail ("POLYLINE_PFACE.end_width [BD] set+1 %g != %g", polyline_pface->end_width, end_width);
     polyline_pface->end_width--;
+  }
+  {
+    BITCODE_BL extra_r11_size;
+    if (dwg_dynapi_entity_value (polyline_pface, "POLYLINE_PFACE", "extra_r11_size", &extra_r11_size, NULL)
+        && extra_r11_size == polyline_pface->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_PFACE.extra_r11_size [BL] %u != %u", polyline_pface->extra_r11_size, extra_r11_size);
+    extra_r11_size++;
+    if (dwg_dynapi_entity_set_value (polyline_pface, "POLYLINE_PFACE", "extra_r11_size", &extra_r11_size, 0)
+        && extra_r11_size == polyline_pface->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_PFACE.extra_r11_size [BL] set+1 %u != %u", polyline_pface->extra_r11_size, extra_r11_size);
+    polyline_pface->extra_r11_size--;
+  }
+  {
+    BITCODE_TV extra_r11_text;
+    if (dwg_dynapi_entity_value (polyline_pface, "POLYLINE_PFACE", "extra_r11_text", &extra_r11_text, NULL)
+        && extra_r11_text
+           ? bit_eq_T_T (extra_r11_text, polyline_pface->extra_r11_text)
+           : !polyline_pface->extra_r11_text)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_pface->extra_r11_text);
+        fail ("POLYLINE_PFACE.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_pface->extra_r11_text);
+      }
   }
   {
     BITCODE_BE extrusion;
