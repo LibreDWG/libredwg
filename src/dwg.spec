@@ -742,7 +742,9 @@ DWG_ENTITY (BLOCK)
       BLOCK_NAME (name, 2);
     }
     FIELD_2RD (base_pt, 10);
-    VALUE_RD (_ent->elevation_r11, 30);
+    SINCE (R_10) {
+      VALUE_RD (_ent->elevation_r11, 30);
+    }
   }
   SINCE (R_13b1)
   {
