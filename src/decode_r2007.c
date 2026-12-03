@@ -554,31 +554,47 @@ decompress_r2007 (Bit_Chain *in, Bit_Chain *out)
 
 // reed-solomon (255, 239) system pages, or (255, 251) data pages, with the
 // block_count blocks interleaved. Returns the data_size bytes of each block.
-ATTRIBUTE_MALLOC
-static BITCODE_RC *
-decode_rs (const BITCODE_RC *src, int block_count, int data_size,
-           const unsigned src_size)
+static bool
+decode_rs (Bit_Chain *restrict in, Bit_Chain *restrict out, int block_count,
+           int data_size, size_t src_size)
 {
   int i, j;
-  BITCODE_RC *dst_base, *dst;
+  BITCODE_RC *src, *dst;
+  const size_t avail = in->byte < in->size ? in->size - in->byte : 0;
+  const size_t dst_size = (size_t)block_count * data_size;
   // the parity bytes are only there when the page has all 255 bytes
   const bool has_parity = (size_t)block_count * 255 <= src_size;
   int corrected = 0, failed = 0;
-  assert (!src->bit);
 
-  if ((size_t)block_count * data_size > src->size)
+  assert (!in->bit);
+  if (block_count <= 0 || dst_size > src_size)
     {
-      LOG_ERROR ("decode_rs src overflow: %ld > %zu",
-                 (long)block_count * data_size, src->size);
+      LOG_ERROR ("decode_rs src overflow: %" PRIuSIZE " > %" PRIuSIZE,
+                 dst_size, src_size);
       return false;
     }
-  bit_chain_init_dat (out, block_count * data_size, in);
-  // dst_base = dst = (BITCODE_RC *)calloc (block_count, data_size);
-  if (!out->chain)
+  // the page may be cut off at the end of the file: pad it with zeros
+  src = (BITCODE_RC *)calloc (1, src_size);
+  if (!src)
     {
       LOG_ERROR ("Out of memory");
       return false;
     }
+  memcpy (src, &in->chain[in->byte], MIN (src_size, avail));
+  if (!out->chain || out->size < dst_size)
+    {
+      bit_chain_free (out);
+      bit_chain_init_dat (out, dst_size, in);
+    }
+  if (!out->chain)
+    {
+      free (src);
+      LOG_ERROR ("Out of memory");
+      return false;
+    }
+  out->byte = 0;
+  out->bit = 0;
+  dst = out->chain;
 
   for (i = 0; i < block_count; ++i)
     {
@@ -607,10 +623,10 @@ decode_rs (const BITCODE_RC *src, int block_count, int data_size,
         for (j = 0; j < data_size; ++j)
           *dst++ = src[i + (size_t)j * block_count];
     }
+  free (src);
   if (corrected || failed)
     LOG_HANDLE ("decode_rs: %d errors corrected, %d blocks uncorrectable\n",
                 corrected, failed);
-
   return true;
 }
 
@@ -623,7 +639,6 @@ read_system_page (Bit_Chain *out, Bit_Chain *dat, int64_t size_comp,
   int64_t pesize;      // Pre RS encoded size
   int64_t block_count; // Number of RS encoded blocks
   int64_t page_size;
-  long pedata_size;
   Bit_Chain pedat = { 0 };
 
   if (repeat_count < 0 || repeat_count > DBG_MAX_COUNT
@@ -671,13 +686,13 @@ read_system_page (Bit_Chain *out, Bit_Chain *dat, int64_t size_comp,
       LOG_ERROR ("Out of memory");
       return false;
     }
-  pedata_size = block_count * 239;
-  if (!decode_rs (dat, &pedat, block_count, 239))
+  if (!decode_rs (dat, &pedat, block_count, 239, page_size))
     {
       bit_chain_free (out);
       bit_chain_free (&pedat);
       return false;
     }
+  dat->byte += page_size;
   pedat.byte = 0;
   // Limit src to actual compressed data to avoid reading garbage past end
   if (pedat.size > (size_t)size_comp)
@@ -727,13 +742,11 @@ read_data_page (Bit_Chain *restrict dat, Bit_Chain *restrict out,
   int error = 0;
   int64_t pesize;      // Pre RS encoded size
   int64_t block_count; // Number of RS encoded blocks
-  Bit_Chain pedat;
-  long pedata_size;
+  Bit_Chain pedat = { 0 };
 
   // Round to a multiple of 8
   pesize = ((size_comp + 7) & ~7);
   block_count = (pesize + 0xFB - 1) / 0xFB;
-  pedata_size = block_count * 0xFB;
 
   bit_chain_init_dat (&pedat, page_size, dat);
   if (pedat.chain == NULL)
@@ -741,11 +754,12 @@ read_data_page (Bit_Chain *restrict dat, Bit_Chain *restrict out,
       LOG_ERROR ("Out of memory");
       return DWG_ERR_OUTOFMEM;
     }
-  if (!decode_rs (dat, &pedat, block_count, 0xFB))
+  if (!decode_rs (dat, &pedat, block_count, 0xFB, page_size))
     {
       bit_chain_free (&pedat);
       return DWG_ERR_OUTOFMEM;
     }
+  dat->byte += page_size;
   pedat.byte = 0;
   // Limit src to actual compressed data to avoid reading garbage
   if (pedat.size > (size_t)size_comp)
@@ -755,7 +769,7 @@ read_data_page (Bit_Chain *restrict dat, Bit_Chain *restrict out,
   else
     {
       if (out->byte + size_uncomp <= out->size)
-        memcpy (out->chain, pedat.chain, size_uncomp);
+        memcpy (&out->chain[out->byte], pedat.chain, size_uncomp);
       else
         {
           LOG_ERROR ("decomp overflow");
@@ -925,6 +939,7 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
                      (long)dat->size);
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
+      dat->byte = page->offset;
       sec_dat->byte = section_page->offset;
       /* Reed-Solomon coding is independent of compression: read_data_page()
          undoes the RS coding first and only then decompresses, when
@@ -967,6 +982,8 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
                   &dat->chain[dat->byte], section_page->uncomp_size);
         }
     }
+  sec_dat->byte = 0;
+  sec_dat->bit = 0;
   return 0;
 }
 
@@ -1335,12 +1352,11 @@ static int
 read_file_header (Bit_Chain *restrict dat,
                   Dwg_R2007_Header *restrict file_header)
 {
-  Bit_Chain pedat;
+  Bit_Chain pedat = { 0 };
   Bit_Chain header = { 0 };
   BITCODE_RLL seqence_crc, seqence_key, compr_crc;
   BITCODE_RL compr_len, len2;
   int error = 0;
-  const unsigned pedata_size = 3 * 239; // size of pedata
 
   dat->byte = 0x80;
   LOG_TRACE ("\n=== File header ===\n");
@@ -1348,7 +1364,7 @@ read_file_header (Bit_Chain *restrict dat,
   bit_chain_init_dat (&pedat, 0x3d8, dat);
   header.chain = (BITCODE_RC *)file_header;
   header.size = sizeof (Dwg_R2007_Header);
-  if (!decode_rs (dat, &pedat, 3, 239))
+  if (!decode_rs (dat, &pedat, 3, 239, 0x3d8))
     {
       bit_chain_free (&pedat);
       return DWG_ERR_OUTOFMEM;
