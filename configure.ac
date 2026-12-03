@@ -872,6 +872,7 @@ if test -n "$PYTHON_VERSION" && test x$enable_python != xno; then
 fi
 AC_SUBST([PYTHON_SO_LDFLAGS])
 AM_CONDITIONAL([HAVE_SWIG_PERL], [test -n "$SWIG" && test -n "$PERL_VERSION"])
+AM_CONDITIONAL([HAVE_SWIG_CSHARP], [test -n "$SWIG" && test -n "$DOTNETCORE"])
 AM_CONDITIONAL([HAVE_PERL], [test -n "$PERL"])
 dnl only needed with python bindings
 AM_CONDITIONAL([HAVE_PATCH], [test -n "$PATCH"])
