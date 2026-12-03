@@ -10623,6 +10623,7 @@ typedef struct _dwg_object_POINTCLOUDDEF
   struct _dwg_object_object *parent;
   BITCODE_BL class_version; 	// 1 or 2 r2013+, DXF 90
   BITCODE_T source_filename; 	/* DXF 1 */
+  BITCODE_T unknown_ver2_string; // only with class_version 2
   BITCODE_B is_loaded;		/* DXF 280 */
   BITCODE_RLL numpoints;	/*!< DXF 91 (hi) + 92 (lo) / 160 */
   BITCODE_3BD extents_min;	/*!< DXF 10 */

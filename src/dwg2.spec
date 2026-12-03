@@ -6833,6 +6833,8 @@ DWG_OBJECT (POINTCLOUDDEF)
   SUBCLASS (AcDbPointCloudDef);
   FIELD_BL (class_version, 90);
   FIELD_T (source_filename, 1); /* .pcg or .isd */
+  if (FIELD_VALUE (class_version) == 2)
+    FIELD_T (unknown_ver2_string, 0);
   FIELD_B (is_loaded, 280);
   DXF {
     // the DXF of any version has the hi and lo parts, as ODA writes it
