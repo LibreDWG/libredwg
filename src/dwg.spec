@@ -1019,7 +1019,7 @@ DWG_ENTITY (VERTEX_2D)
     FIELD_RC (flag, 0);
     LOG_FLAG_VERTEX
     FIELD_3BD (point, 10);
-  }
+
   /* Decoder and Encoder routines could be the same but then we
      wouldn't compress data when saving. So we explicitly implemented
      the encoder routine with the compression technique described in
@@ -1041,20 +1041,22 @@ DWG_ENTITY (VERTEX_2D)
           FIELD_BD (end_width, 41);
         }
     }
-  ENCODER {
-    if (FIELD_VALUE (start_width) && FIELD_VALUE (start_width) == FIELD_VALUE (end_width))
-      {
-        //TODO: This is ugly! We should have a better way of doing such things
-        FIELD_VALUE (start_width) = -FIELD_VALUE (start_width);
-        FIELD_BD (start_width, 40);
-        FIELD_VALUE (start_width) = -FIELD_VALUE (start_width);
-      }
-    else
-      {
-        FIELD_BD (start_width, 40);
-        FIELD_BD (end_width, 41);
-      }
-  }
+
+  ENCODER
+    {
+      if (FIELD_VALUE (start_width) && FIELD_VALUE (start_width) == FIELD_VALUE (end_width))
+        {
+          //TODO: This is ugly! We should have a better way of doing such things
+          FIELD_VALUE (start_width) = -FIELD_VALUE (start_width);
+          FIELD_BD (start_width, 40);
+          FIELD_VALUE (start_width) = -FIELD_VALUE (start_width);
+        }
+      else
+        {
+          FIELD_BD (start_width, 40);
+          FIELD_BD (end_width, 41);
+        }
+    }
 
     DXF {
       FIELD_BD0 (bulge, 42);
@@ -1070,8 +1072,7 @@ DWG_ENTITY (VERTEX_2D)
         FIELD_BD (tangent_dir, 50);
     } else {
       FIELD_BD (tangent_dir, 50);
-  } else {
-    FIELD_BD (tangent_dir, 50);
+    }
   }
 
   COMMON_ENTITY_HANDLE_DATA;

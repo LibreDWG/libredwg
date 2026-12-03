@@ -3227,6 +3227,10 @@ typedef struct _dwg_entity_POLYLINE_2D
   BITCODE_BT thickness;
   BITCODE_BD elevation;
   BITCODE_BE extrusion;
+  BITCODE_BL extra_r11_size;
+  BITCODE_TV extra_r11_text;
+  BITCODE_BS num_m_verts; // sometime used in preR13, to delete
+  BITCODE_BS num_n_verts; // sometime used in preR13, to delete
 } Dwg_Entity_POLYLINE_2D;
 
 /**
@@ -11221,6 +11225,7 @@ typedef struct _dwg_entity_POLYLINE_R11
 {
   struct _dwg_object_entity *parent;
 
+  BITCODE_B has_vertex;
   BITCODE_RS flag;
   BITCODE_RD start_width;
   BITCODE_RD end_width;
@@ -11232,6 +11237,8 @@ typedef struct _dwg_entity_POLYLINE_R11
   BITCODE_RS num_n_verts;
   BITCODE_RS m_density;
   BITCODE_RS n_density;
+  BITCODE_BL extra_r11_size;
+  BITCODE_TV extra_r11_text;
   //BITCODE_H seqend;
 } Dwg_Entity_POLYLINE_R11;
 

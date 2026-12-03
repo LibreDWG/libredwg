@@ -21979,6 +21979,31 @@ static int test_POLYLINE_2D (const Dwg_Object *obj)
     polyline_2d->end_width--;
   }
   {
+    BITCODE_BL extra_r11_size;
+    if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_size", &extra_r11_size, NULL)
+        && extra_r11_size == polyline_2d->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_2D.extra_r11_size [BL] %u != %u", polyline_2d->extra_r11_size, extra_r11_size);
+    extra_r11_size++;
+    if (dwg_dynapi_entity_set_value (polyline_2d, "POLYLINE_2D", "extra_r11_size", &extra_r11_size, 0)
+        && extra_r11_size == polyline_2d->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_2D.extra_r11_size [BL] set+1 %u != %u", polyline_2d->extra_r11_size, extra_r11_size);
+    polyline_2d->extra_r11_size--;
+  }
+  {
+    BITCODE_TV extra_r11_text;
+    if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_text", &extra_r11_text, NULL)
+        && extra_r11_text
+           ? strEQ ((char *)extra_r11_text, (char *)polyline_2d->extra_r11_text)
+           : !polyline_2d->extra_r11_text)
+      pass ();
+    else
+      fail ("POLYLINE_2D.extra_r11_text [TV] '%s' <> '%s'", extra_r11_text, polyline_2d->extra_r11_text);
+  }
+  {
     BITCODE_BE extrusion;
     if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extrusion", &extrusion, NULL)
         && !memcmp (&extrusion, &polyline_2d->extrusion, sizeof (BITCODE_BE)))
@@ -22031,6 +22056,36 @@ static int test_POLYLINE_2D (const Dwg_Object *obj)
         pass ();
     else
         fail ("POLYLINE_2D.last_vertex [H]");
+  }
+  {
+    BITCODE_BS num_m_verts;
+    if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "num_m_verts", &num_m_verts, NULL)
+        && num_m_verts == polyline_2d->num_m_verts)
+      pass ();
+    else
+      fail ("POLYLINE_2D.num_m_verts [BS] %hu != %hu", polyline_2d->num_m_verts, num_m_verts);
+    num_m_verts++;
+    if (dwg_dynapi_entity_set_value (polyline_2d, "POLYLINE_2D", "num_m_verts", &num_m_verts, 0)
+        && num_m_verts == polyline_2d->num_m_verts)
+      pass ();
+    else
+      fail ("POLYLINE_2D.num_m_verts [BS] set+1 %hu != %hu", polyline_2d->num_m_verts, num_m_verts);
+    polyline_2d->num_m_verts--;
+  }
+  {
+    BITCODE_BS num_n_verts;
+    if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "num_n_verts", &num_n_verts, NULL)
+        && num_n_verts == polyline_2d->num_n_verts)
+      pass ();
+    else
+      fail ("POLYLINE_2D.num_n_verts [BS] %hu != %hu", polyline_2d->num_n_verts, num_n_verts);
+    num_n_verts++;
+    if (dwg_dynapi_entity_set_value (polyline_2d, "POLYLINE_2D", "num_n_verts", &num_n_verts, 0)
+        && num_n_verts == polyline_2d->num_n_verts)
+      pass ();
+    else
+      fail ("POLYLINE_2D.num_n_verts [BS] set+1 %hu != %hu", polyline_2d->num_n_verts, num_n_verts);
+    polyline_2d->num_n_verts--;
   }
   {
     BITCODE_BL num_owned;
@@ -22624,6 +22679,31 @@ static int test_POLYLINE_R11 (const Dwg_Object *obj)
     polyline_r11->end_width--;
   }
   {
+    BITCODE_BL extra_r11_size;
+    if (dwg_dynapi_entity_value (polyline_r11, "POLYLINE_R11", "extra_r11_size", &extra_r11_size, NULL)
+        && extra_r11_size == polyline_r11->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_R11.extra_r11_size [BL] %u != %u", polyline_r11->extra_r11_size, extra_r11_size);
+    extra_r11_size++;
+    if (dwg_dynapi_entity_set_value (polyline_r11, "POLYLINE_R11", "extra_r11_size", &extra_r11_size, 0)
+        && extra_r11_size == polyline_r11->extra_r11_size)
+      pass ();
+    else
+      fail ("POLYLINE_R11.extra_r11_size [BL] set+1 %u != %u", polyline_r11->extra_r11_size, extra_r11_size);
+    polyline_r11->extra_r11_size--;
+  }
+  {
+    BITCODE_TV extra_r11_text;
+    if (dwg_dynapi_entity_value (polyline_r11, "POLYLINE_R11", "extra_r11_text", &extra_r11_text, NULL)
+        && extra_r11_text
+           ? strEQ ((char *)extra_r11_text, (char *)polyline_r11->extra_r11_text)
+           : !polyline_r11->extra_r11_text)
+      pass ();
+    else
+      fail ("POLYLINE_R11.extra_r11_text [TV] '%s' <> '%s'", extra_r11_text, polyline_r11->extra_r11_text);
+  }
+  {
     BITCODE_3RD extrusion;
     if (dwg_dynapi_entity_value (polyline_r11, "POLYLINE_R11", "extrusion", &extrusion, NULL)
         && !memcmp (&extrusion, &polyline_r11->extrusion, sizeof (BITCODE_3RD)))
@@ -22645,6 +22725,21 @@ static int test_POLYLINE_R11 (const Dwg_Object *obj)
     else
       fail ("POLYLINE_R11.flag [RS] set+1 %hu != %hu", polyline_r11->flag, flag);
     polyline_r11->flag--;
+  }
+  {
+    BITCODE_B has_vertex;
+    if (dwg_dynapi_entity_value (polyline_r11, "POLYLINE_R11", "has_vertex", &has_vertex, NULL)
+        && has_vertex == polyline_r11->has_vertex)
+      pass ();
+    else
+      fail ("POLYLINE_R11.has_vertex [B] " FORMAT_B " != " FORMAT_B "", polyline_r11->has_vertex, has_vertex);
+    has_vertex++;
+    if (dwg_dynapi_entity_set_value (polyline_r11, "POLYLINE_R11", "has_vertex", &has_vertex, 0)
+        && has_vertex == polyline_r11->has_vertex)
+      pass ();
+    else
+      fail ("POLYLINE_R11.has_vertex [B] set+1 " FORMAT_B " != " FORMAT_B "", polyline_r11->has_vertex, has_vertex);
+    polyline_r11->has_vertex--;
   }
   {
     BITCODE_RS m_density;
@@ -77316,8 +77411,10 @@ test_sizes (void)
   size2 = dwg_dynapi_fields_size ("POLYLINE_R11");
   if (size1 != size2)
     {
-      fprintf (stderr, "sizeof(Dwg_Entity_POLYLINE_R11): %d != "
-               "dwg_dynapi_fields_size (\"POLYLINE_R11\"): %d\n", size1, size2);
+      fprintf (stderr,
+               "sizeof(Dwg_Entity_POLYLINE_R11): %d != "
+               "dwg_dynapi_fields_size (\"POLYLINE_R11\"): %d\n",
+               size1, size2);
       error++;
     }
   size1 = sizeof (Dwg_Entity_PROXY_ENTITY);
@@ -77584,8 +77681,10 @@ test_sizes (void)
   size2 = dwg_dynapi_fields_size ("VERTEX_R11");
   if (size1 != size2)
     {
-      fprintf (stderr, "sizeof(Dwg_Entity_VERTEX_R11): %d != "
-               "dwg_dynapi_fields_size (\"VERTEX_R11\"): %d\n", size1, size2);
+      fprintf (stderr,
+               "sizeof(Dwg_Entity_VERTEX_R11): %d != "
+               "dwg_dynapi_fields_size (\"VERTEX_R11\"): %d\n",
+               size1, size2);
       error++;
     }
   size1 = sizeof (Dwg_Entity_VIEWPORT);
