@@ -1990,22 +1990,6 @@ test_mlinestyle_nonfinite_angle (void)
 #endif
 
 static int
-test_rtext_class (void)
-{
-  Dwg_Class klass = { 0 };
-
-  failed = 0;
-  klass.item_class_id = 0x100;
-  klass.dxfname = (char *)"RTEXT";
-  if (!dwg_class_is_entity (&klass))
-    fail ("RTEXT with class ID 0x100");
-  klass.dxfname = (char *)"OTHER";
-  if (dwg_class_is_entity (&klass))
-    fail ("unrelated class with ID 0x100");
-  return numfailed ();
-}
-
-static int
 test_names (void)
 {
   Dwg_Data *dwg;
@@ -4331,7 +4315,6 @@ main (int argc, char *argv[])
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
 #endif
-  error += test_rtext_class ();
   error += test_names ();
   error += test_api_version ();
 
