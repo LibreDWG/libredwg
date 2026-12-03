@@ -25955,6 +25955,13 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
                && !_owner->num_owned && !dwg_obj_is_subentity (obj))
         {
           BITCODE_H ref;
+          /* decoded, not shared refs belong to the block */
+          if (_owner->last_entity && _owner->last_entity != _owner->first_entity
+              && !_owner->last_entity->handleref.is_global)
+            free (_owner->last_entity);
+          if (_owner->first_entity
+              && !_owner->first_entity->handleref.is_global)
+            free (_owner->first_entity);
           _owner->first_entity = _owner->last_entity
               = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
           LOG_TRACE ("%s.{first,last}_entity = " FORMAT_REF "\n", owner->name,
@@ -25981,6 +25988,9 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
             {
               BITCODE_H ref = _owner->last_entity;
               prev = ref ? dwg_ref_object (dwg, ref) : NULL; // may fail!
+              if (ref && ref != _owner->first_entity
+                  && !ref->handleref.is_global)
+                free (ref);
               _owner->last_entity
                   = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
               LOG_TRACE ("%s.last_entity = " FORMAT_REF "\n", owner->name,
@@ -26027,6 +26037,9 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
                   && (!_owner->first_entity
                       || !_owner->first_entity->absolute_ref))
                 {
+                  if (_owner->first_entity
+                      && !_owner->first_entity->handleref.is_global)
+                    free (_owner->first_entity);
                   _owner->first_entity
                       = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
                   LOG_TRACE ("%s.first_entity = " FORMAT_REF "\n", owner->name,

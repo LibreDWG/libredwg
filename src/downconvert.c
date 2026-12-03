@@ -1362,14 +1362,24 @@ Dwg_Entity_POLYLINE_2D *
 dwg_add_POLYLINE_2D (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                      const int num_pts, const BITCODE_2RD *restrict pts);
 
-/* Copy the common entity properties which the pre-R13 formats know. */
+/* Copy the common entity properties which the pre-R13 formats know. The
+   source is freed afterwards, so share none of its pointers: the handles
+   become new global refs, the color drops its names and book handle. */
 static void
-copy_entity_props (Dwg_Object_Entity *restrict dst,
+copy_entity_props (Dwg_Data *restrict dwg, Dwg_Object_Entity *restrict dst,
                    const Dwg_Object_Entity *restrict src)
 {
-  dst->layer = src->layer;
-  dst->ltype = src->ltype;
+  dst->layer = src->layer ? dwg_add_handleref (dwg, 5, src->layer->absolute_ref,
+                                               NULL)
+                          : NULL;
+  dst->ltype = src->ltype ? dwg_add_handleref (dwg, 5, src->ltype->absolute_ref,
+                                               NULL)
+                          : NULL;
   dst->color = src->color;
+  dst->color.name = NULL;
+  dst->color.book_name = NULL;
+  dst->color.handle = NULL;
+  dst->color.flag &= ~(BITCODE_BS)0x43; // no names, no book handle
   dst->ltype_scale = src->ltype_scale;
   dst->ltype_flags = src->ltype_flags;
   dst->isbylayerlt = src->isbylayerlt;
@@ -1430,7 +1440,7 @@ lwpolyline_to_polyline (Dwg_Data *restrict dwg, const BITCODE_BL idx)
       m = dwg->num_objects - first_new; /* POLYLINE, n VERTEX, SEQEND */
       if (m != n + 2)
         return DWG_ERR_INVALIDDWG;
-      copy_entity_props (pobj->tio.entity, ent);
+      copy_entity_props (dwg, pobj->tio.entity, ent);
       pobj->tio.entity->entmode = ent->entmode;
       pl->flag &= ~1;
       if (_lw->flag & 512)
@@ -1445,7 +1455,7 @@ lwpolyline_to_polyline (Dwg_Data *restrict dwg, const BITCODE_BL idx)
           Dwg_Object *o = &dwg->object[first_new + j];
           if (j)
             {
-              copy_entity_props (o->tio.entity, ent);
+              copy_entity_props (dwg, o->tio.entity, ent);
               o->tio.entity->entmode = 0; /* owned by the POLYLINE */
             }
           if (j >= 1 && j <= n)
