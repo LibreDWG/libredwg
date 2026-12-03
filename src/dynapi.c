@@ -5554,6 +5554,10 @@ static const Dwg_DYNAPI_field _dwg_POLYLINE_2D_fields[] = {
     0,0,0, 0 },
   { "n_density",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_POLYLINE_2D, n_density),
     0,0,0, 0 },
+  { "extra_r11_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_POLYLINE_2D, extra_r11_size),
+    0,0,0, 0 },
+  { "extra_r11_text",	"TV", sizeof (BITCODE_TV),  OFF (struct _dwg_entity_POLYLINE_2D, extra_r11_text),
+    1,1,1, 0 },
   { "thickness",	"BT", sizeof (BITCODE_BT),  OFF (struct _dwg_entity_POLYLINE_2D, thickness),
     0,0,0, 39 },
   { "elevation",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_POLYLINE_2D, elevation),
@@ -5594,6 +5598,10 @@ static const Dwg_DYNAPI_field _dwg_POLYLINE_3D_fields[] = {
     0,0,0, 0 },
   { "n_density",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_POLYLINE_3D, n_density),
     0,0,0, 0 },
+  { "extra_r11_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_POLYLINE_3D, extra_r11_size),
+    0,0,0, 0 },
+  { "extra_r11_text",	"TV", sizeof (BITCODE_TV),  OFF (struct _dwg_entity_POLYLINE_3D, extra_r11_text),
+    1,1,1, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_POLYLINE_MESH: (sorted by offset) */
@@ -5630,6 +5638,10 @@ static const Dwg_DYNAPI_field _dwg_POLYLINE_MESH_fields[] = {
     0,0,0, 73 },
   { "n_density",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_POLYLINE_MESH, n_density),
     0,0,0, 74 },
+  { "extra_r11_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_POLYLINE_MESH, extra_r11_size),
+    0,0,0, 0 },
+  { "extra_r11_text",	"TV", sizeof (BITCODE_TV),  OFF (struct _dwg_entity_POLYLINE_MESH, extra_r11_text),
+    1,1,1, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_POLYLINE_PFACE: (sorted by offset) */
@@ -5666,6 +5678,10 @@ static const Dwg_DYNAPI_field _dwg_POLYLINE_PFACE_fields[] = {
     0,0,0, 0 },
   { "n_density",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_POLYLINE_PFACE, n_density),
     0,0,0, 0 },
+  { "extra_r11_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_POLYLINE_PFACE, extra_r11_size),
+    0,0,0, 0 },
+  { "extra_r11_text",	"TV", sizeof (BITCODE_TV),  OFF (struct _dwg_entity_POLYLINE_PFACE, extra_r11_text),
+    1,1,1, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_PROXY_ENTITY: (sorted by offset) */
