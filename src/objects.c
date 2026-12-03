@@ -1,6 +1,6 @@
 /* ANSI-C code produced by gperf version 3.2 */
 /* Command-line: gperf --output-file src/objects.tmp.c src/objects.in  */
-/* Computed positions: -k'1-2,4,6,8,10,$' */
+/* Computed positions: -k'1-3,6,8,10,13,15-17,25,27-28,$' */
 
 #if !((' ' == 32) && ('!' == 33) && ('"' == 34) && ('#' == 35) \
       && ('%' == 37) && ('&' == 38) && ('\'' == 39) && ('(' == 40) \
@@ -71,12 +71,12 @@ struct _dwg_dxfname {int name; const char *const dxfname; const Dwg_Object_Type 
 
 GCC46_DIAG_IGNORE(-Wmissing-field-initializers);
 
-#define TOTAL_KEYWORDS 321
+#define TOTAL_KEYWORDS 763
 #define MIN_WORD_LENGTH 3
-#define MAX_WORD_LENGTH 34
-#define MIN_HASH_VALUE 20
-#define MAX_HASH_VALUE 1374
-/* maximum key range = 1355, duplicates = 0 */
+#define MAX_WORD_LENGTH 47
+#define MIN_HASH_VALUE 37
+#define MAX_HASH_VALUE 5605
+/* maximum key range = 5569, duplicates = 0 */
 
 #ifdef __GNUC__
 __inline
@@ -90,25 +90,92 @@ hash (const char *str, size_t len)
 {
   static const unsigned short asso_values[] =
     {
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-        10,   65,    0, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375,   10,   70,   30,   10,   25,
-       265,  325,  210,    5,  420,    0,   50,   10,  130,    0,
-       105,   40,    5,    0,   10,  110,  455,  455,  280,   10,
-        20, 1375, 1375, 1375, 1375,  340,   40, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375,
-      1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375, 1375
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 1299,   25,
+         0,   75,    5,   10, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606,   15,  770,   60,   55,    0,
+       906, 1084,  956,   65,  911,  780,    0,  500,    5,   15,
+         5,  100,   25,   30,  475,  801, 1169,  771,  950,  445,
+        65, 5606, 5606, 5606, 5606,   95,    0, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606,
+      5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606, 5606
     };
   unsigned int hval = len & UINT_MAX;
 
   switch (hval)
     {
       default:
+        hval += asso_values[(unsigned char)str[27]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 27:
+        hval += asso_values[(unsigned char)str[26]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 26:
+      case 25:
+        hval += asso_values[(unsigned char)str[24]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 24:
+      case 23:
+      case 22:
+      case 21:
+      case 20:
+      case 19:
+      case 18:
+      case 17:
+        hval += asso_values[(unsigned char)str[16]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 16:
+        hval += asso_values[(unsigned char)str[15]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 15:
+        hval += asso_values[(unsigned char)str[14]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 14:
+      case 13:
+        hval += asso_values[(unsigned char)str[12]];
+#if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
+      [[fallthrough]];
+#elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
+      __attribute__ ((__fallthrough__));
+#endif
+      /*FALLTHROUGH*/
+      case 12:
+      case 11:
+      case 10:
         hval += asso_values[(unsigned char)str[9]];
 #if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
       [[fallthrough]];
@@ -136,14 +203,14 @@ hash (const char *str, size_t len)
       /*FALLTHROUGH*/
       case 5:
       case 4:
-        hval += asso_values[(unsigned char)str[3]];
+      case 3:
+        hval += asso_values[(unsigned char)str[2]];
 #if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
       [[fallthrough]];
 #elif (defined __GNUC__ && __GNUC__ >= 7) || (defined __clang__ && __clang_major__ >= 10)
       __attribute__ ((__fallthrough__));
 #endif
       /*FALLTHROUGH*/
-      case 3:
       case 2:
         hval += asso_values[(unsigned char)str[1]];
 #if (defined __cplusplus && (__cplusplus >= 201703L || (__cplusplus >= 201103L && defined __clang__ && __clang_major__ + (__clang_minor__ >= 9) > 3))) || (__STDC_VERSION__ >= 202000L && ((defined __GNUC__ && __GNUC__ >= 10) || (defined __clang__ && __clang_major__ >= 9)))
@@ -161,651 +228,1535 @@ hash (const char *str, size_t len)
 
 struct stringpool_t
   {
-    char stringpool_str20[sizeof("SOLID")];
-    char stringpool_str28[sizeof("RAY")];
-    char stringpool_str37[sizeof("MINSERT")];
-    char stringpool_str48[sizeof("ARC")];
-    char stringpool_str53[sizeof("ROTATIONGRIPENTITY")];
-    char stringpool_str54[sizeof("ASSOCARRAYPATHPARAMETERS")];
-    char stringpool_str55[sizeof("ASSOCARRAYPOLARPARAMETERS")];
-    char stringpool_str56[sizeof("ASSOCARRAYMODIFYPARAMETERS")];
-    char stringpool_str59[sizeof("TEXT")];
-    char stringpool_str60[sizeof("ASSOCARRAYACTIONBODY")];
-    char stringpool_str61[sizeof("ASSOCARRAYRECTANGULARPARAMETERS")];
-    char stringpool_str63[sizeof("ROTATIONPARAMETERENTITY")];
-    char stringpool_str64[sizeof("ARCALIGNEDTEXT")];
-    char stringpool_str66[sizeof("ASSOCARRAYMODIFYACTIONBODY")];
-    char stringpool_str68[sizeof("ASSOCRESTOREENTITYSTATEACTIONBODY")];
-    char stringpool_str71[sizeof("RENDERENTRY")];
-    char stringpool_str72[sizeof("ASSOCOBJECTACTIONPARAM")];
-    char stringpool_str73[sizeof("DIMASSOC")];
-    char stringpool_str74[sizeof("LOAD")];
-    char stringpool_str75[sizeof("TRACE")];
-    char stringpool_str76[sizeof("SEQEND")];
-    char stringpool_str77[sizeof("RENDERENVIRONMENT")];
-    char stringpool_str81[sizeof("REPEAT")];
-    char stringpool_str82[sizeof("RADIMOBJECTCONTEXTDATA")];
-    char stringpool_str84[sizeof("DATATABLE")];
-    char stringpool_str86[sizeof("LAYOUT")];
-    char stringpool_str87[sizeof("DMDIMOBJECTCONTEXTDATA")];
-    char stringpool_str89[sizeof("TOLERANCE")];
-    char stringpool_str90[sizeof("STYLE")];
-    char stringpool_str91[sizeof("CAMERA")];
-    char stringpool_str92[sizeof("DBCOLOR")];
-    char stringpool_str93[sizeof("DATALINK")];
-    char stringpool_str94[sizeof("BODY")];
-    char stringpool_str95[sizeof("LAYER")];
-    char stringpool_str96[sizeof("DYNAMICBLOCKPURGEPREVENTER")];
-    char stringpool_str97[sizeof("3DSOLID")];
-    char stringpool_str100[sizeof("TABLE")];
-    char stringpool_str101[sizeof("LEADER")];
-    char stringpool_str105[sizeof("SECTION_MANAGER")];
-    char stringpool_str109[sizeof("LINE")];
+    char stringpool_str37[sizeof("ELLIPSE")];
+    char stringpool_str41[sizeof("SPLINE")];
+    char stringpool_str54[sizeof("OLE2FRAME")];
+    char stringpool_str71[sizeof("LEADER")];
+    char stringpool_str74[sizeof("LINE")];
+    char stringpool_str76[sizeof("ENDREP")];
+    char stringpool_str85[sizeof("APPID")];
+    char stringpool_str89[sizeof("LOAD")];
+    char stringpool_str97[sizeof("AEC_GEO")];
+    char stringpool_str105[sizeof("SOLID")];
+    char stringpool_str107[sizeof("PLANESURFACE")];
     char stringpool_str110[sizeof("SCALE")];
-    char stringpool_str111[sizeof("DYNAMICBLOCKPROXYNODE")];
-    char stringpool_str112[sizeof("ELLIPSE")];
-    char stringpool_str113[sizeof("ORDDIMOBJECTCONTEXTDATA")];
-    char stringpool_str116[sizeof("SECTION_SETTINGS")];
-    char stringpool_str118[sizeof("MATERIAL")];
-    char stringpool_str120[sizeof("RASTERVARIABLES")];
-    char stringpool_str121[sizeof("CIRCLE")];
-    char stringpool_str123[sizeof("DICTIONARYVAR")];
-    char stringpool_str125[sizeof("DICTIONARY")];
-    char stringpool_str127[sizeof("ALDIMOBJECTCONTEXTDATA")];
-    char stringpool_str130[sizeof("DICTIONARYWDFLT")];
-    char stringpool_str135[sizeof("APPID")];
+    char stringpool_str130[sizeof("AEC_OPENINGBASE")];
     char stringpool_str136[sizeof("3DLINE")];
-    char stringpool_str141[sizeof("3DFACE")];
-    char stringpool_str142[sizeof("ASSOCPERSSUBENTMANAGER")];
-    char stringpool_str143[sizeof("UCS")];
-    char stringpool_str145[sizeof("DUMMY")];
-    char stringpool_str147[sizeof("TABLECONTENT")];
-    char stringpool_str150[sizeof("TABLESTYLE")];
-    char stringpool_str152[sizeof("MLEADERSTYLE")];
-    char stringpool_str154[sizeof("ASSOCOSNAPPOINTREFACTIONPARAM")];
-    char stringpool_str155[sizeof("BLOCK")];
-    char stringpool_str156[sizeof("ASSOCACTIONPARAM")];
-    char stringpool_str158[sizeof("ACIDBLOCKREFERENCE")];
-    char stringpool_str165[sizeof("OBJECT_PTR")];
-    char stringpool_str166[sizeof("SPLINE")];
-    char stringpool_str169[sizeof("ACMESCOPE")];
-    char stringpool_str170[sizeof("ASSOCROTATEDDIMACTIONBODY")];
-    char stringpool_str171[sizeof("ATTRIB")];
-    char stringpool_str176[sizeof("RAPIDRTRENDERSETTINGS")];
-    char stringpool_str178[sizeof("LEADEROBJECTCONTEXTDATA")];
-    char stringpool_str183[sizeof("ASSOCASMBODYACTIONPARAM")];
-    char stringpool_str186[sizeof("INSERT")];
-    char stringpool_str187[sizeof("RENDERGLOBAL")];
-    char stringpool_str189[sizeof("SPATIAL_FILTER")];
-    char stringpool_str193[sizeof("MENTALRAYRENDERSETTINGS")];
-    char stringpool_str195[sizeof("LTYPE")];
-    char stringpool_str196[sizeof("LINEARPARAMETERENTITY")];
-    char stringpool_str198[sizeof("SORTENTSTABLE")];
-    char stringpool_str201[sizeof("ASSOCORDINATEDIMACTIONBODY")];
-    char stringpool_str204[sizeof("ASSOCCOMPOUNDACTIONPARAM")];
-    char stringpool_str207[sizeof("ASSOCDIMDEPENDENCYBODY")];
-    char stringpool_str212[sizeof("ACMESTATEMGR")];
-    char stringpool_str215[sizeof("ASSOCDEPENDENCY")];
-    char stringpool_str216[sizeof("LINEARGRIPENTITY")];
-    char stringpool_str220[sizeof("MLINE")];
-    char stringpool_str224[sizeof("BREAKDATA")];
-    char stringpool_str225[sizeof("BLOCKRADIALCONSTRAINTPARAMETER")];
-    char stringpool_str227[sizeof("PERSUBENTMGR")];
-    char stringpool_str229[sizeof("OLE2FRAME")];
-    char stringpool_str231[sizeof("ENDBLK")];
-    char stringpool_str235[sizeof("BLOCKLINEARPARAMETER")];
-    char stringpool_str243[sizeof("SUN")];
-    char stringpool_str244[sizeof("BASEPOINTPARAMETERENTITY")];
-    char stringpool_str245[sizeof("BLOCKLINEARCONSTRAINTPARAMETER")];
-    char stringpool_str247[sizeof("ASSOCPLANESURFACEACTIONBODY")];
-    char stringpool_str248[sizeof("ANGDIMOBJECTCONTEXTDATA")];
-    char stringpool_str250[sizeof("POINT")];
-    char stringpool_str252[sizeof("CELLSTYLEMAP")];
-    char stringpool_str258[sizeof("SUNSTUDY")];
-    char stringpool_str262[sizeof("ASSOCNETWORK")];
-    char stringpool_str265[sizeof("ASSOCPATHACTIONPARAM")];
-    char stringpool_str266[sizeof("PDFUNDERLAY")];
-    char stringpool_str270[sizeof("MLINESTYLE")];
-    char stringpool_str271[sizeof("ASSOCACTION")];
-    char stringpool_str272[sizeof("ANNOTSCALEOBJECTCONTEXTDATA")];
-    char stringpool_str276[sizeof("ACSH_TORUS_CLASS")];
-    char stringpool_str277[sizeof("ACSH_SPHERE_CLASS")];
-    char stringpool_str280[sizeof("LIGHT")];
-    char stringpool_str285[sizeof("ASSOCEDGEACTIONPARAM")];
-    char stringpool_str287[sizeof("ASSOC2DCONSTRAINTGROUP")];
-    char stringpool_str289[sizeof("ASSOCNETWORKSURFACEACTIONBODY")];
-    char stringpool_str291[sizeof("MULTILEADER")];
-    char stringpool_str293[sizeof("BLOCKDIAMETRICCONSTRAINTPARAMETER")];
-    char stringpool_str294[sizeof("BLOCKPOLARPARAMETER")];
-    char stringpool_str295[sizeof("ASSOCEXTRUDEDSURFACEACTIONBODY")];
-    char stringpool_str299[sizeof("BLOCKPARAMDEPENDENCYBODY")];
-    char stringpool_str301[sizeof("REGION")];
-    char stringpool_str302[sizeof("BLOCKROTATIONPARAMETER")];
-    char stringpool_str308[sizeof("BLOCKSTRETCHACTION")];
-    char stringpool_str310[sizeof("RTEXT")];
-    char stringpool_str311[sizeof("ASSOCEDGECHAMFERACTIONBODY")];
-    char stringpool_str313[sizeof("ASSOCEXTENDSURFACEACTIONBODY")];
-    char stringpool_str315[sizeof("MTEXT")];
-    char stringpool_str316[sizeof("BLOCKARRAYACTION")];
-    char stringpool_str322[sizeof("ASSOCSWEPTSURFACEACTIONBODY")];
-    char stringpool_str323[sizeof("DIMSTYLE")];
-    char stringpool_str325[sizeof("ASSOCFACEACTIONPARAM")];
-    char stringpool_str327[sizeof("ASSOCMLEADERACTIONBODY")];
-    char stringpool_str330[sizeof("BLOCKLINEARGRIP")];
-    char stringpool_str332[sizeof("PLANESURFACE")];
-    char stringpool_str334[sizeof("RENDERSETTINGS")];
-    char stringpool_str335[sizeof("FIELD")];
-    char stringpool_str337[sizeof("XRECORD")];
-    char stringpool_str344[sizeof("LIGHTLIST")];
-    char stringpool_str345[sizeof("SHAPE")];
-    char stringpool_str348[sizeof("ASSOCFILLETSURFACEACTIONBODY")];
-    char stringpool_str351[sizeof("ASSOC3POINTANGULARDIMACTIONBODY")];
-    char stringpool_str353[sizeof("ACMECOMMANDHISTORY")];
-    char stringpool_str362[sizeof("MTEXTOBJECTCONTEXTDATA")];
-    char stringpool_str363[sizeof("BLOCKBASEPOINTPARAMETER")];
-    char stringpool_str369[sizeof("BLOCKREPRESENTATION")];
-    char stringpool_str370[sizeof("IMAGE")];
-    char stringpool_str374[sizeof("ACSH_BOX_CLASS")];
-    char stringpool_str376[sizeof("ENDREP")];
-    char stringpool_str378[sizeof("CONTEXTDATAMANAGER")];
-    char stringpool_str380[sizeof("POINTPARAMETERENTITY")];
-    char stringpool_str383[sizeof("ACSH_PYRAMID_CLASS")];
-    char stringpool_str386[sizeof("DIMSTYLE_CONTROL")];
-    char stringpool_str387[sizeof("GEODATA")];
-    char stringpool_str389[sizeof("BLOCKPOLARGRIP")];
-    char stringpool_str391[sizeof("BLOCKSCALEACTION")];
-    char stringpool_str392[sizeof("ASSOCBLENDSURFACEACTIONBODY")];
-    char stringpool_str397[sizeof("BLOCKROTATIONGRIP")];
-    char stringpool_str398[sizeof("ASSOCOFFSETSURFACEACTIONBODY")];
-    char stringpool_str399[sizeof("FIELDLIST")];
-    char stringpool_str400[sizeof("POINTCLOUD")];
-    char stringpool_str403[sizeof("IDBUFFER")];
-    char stringpool_str406[sizeof("POINTCLOUDDEF_REACTOR")];
-    char stringpool_str416[sizeof("POLYLINE_2D")];
-    char stringpool_str419[sizeof("BLOCKHORIZONTALCONSTRAINTPARAMETER")];
-    char stringpool_str421[sizeof("TEXTOBJECTCONTEXTDATA")];
-    char stringpool_str422[sizeof("BLOCKROTATEACTION")];
-    char stringpool_str423[sizeof("BLOCKPOLARSTRETCHACTION")];
-    char stringpool_str427[sizeof("XYGRIPENTITY")];
-    char stringpool_str430[sizeof("BLOCKPROPERTIESTABLE")];
-    char stringpool_str439[sizeof("ACSH_CYLINDER_CLASS")];
-    char stringpool_str440[sizeof("BLOCKLOOKUPPARAMETER")];
-    char stringpool_str441[sizeof("SOLID_BACKGROUND")];
-    char stringpool_str442[sizeof("PLOTSETTINGS")];
-    char stringpool_str445[sizeof("INDEX")];
-    char stringpool_str446[sizeof("PLACEHOLDER")];
-    char stringpool_str448[sizeof("ASSOCLOFTEDSURFACEACTIONBODY")];
-    char stringpool_str456[sizeof("BLOCKANGULARCONSTRAINTPARAMETER")];
-    char stringpool_str459[sizeof("MESH")];
-    char stringpool_str465[sizeof("HATCH")];
-    char stringpool_str466[sizeof("MTEXTATTRIBUTEOBJECTCONTEXTDATA")];
-    char stringpool_str468[sizeof("ACSH_BOOLEAN_CLASS")];
-    char stringpool_str471[sizeof("POLYLINE_3D")];
-    char stringpool_str472[sizeof("ASSOCPATCHSURFACEACTIONBODY")];
-    char stringpool_str476[sizeof("ASSOCTRIMSURFACEACTIONBODY")];
-    char stringpool_str478[sizeof("BLKREFOBJECTCONTEXTDATA")];
-    char stringpool_str479[sizeof("ASSOCGEOMDEPENDENCY")];
-    char stringpool_str481[sizeof("PARTIAL_VIEWING_INDEX")];
-    char stringpool_str486[sizeof("DGNUNDERLAY")];
-    char stringpool_str488[sizeof("ACSH_HISTORY_CLASS")];
-    char stringpool_str490[sizeof("XLINE")];
-    char stringpool_str495[sizeof("EXTRUDEDSURFACE")];
-    char stringpool_str496[sizeof("BLOCKXYPARAMETER")];
-    char stringpool_str498[sizeof("_3DSOLID")];
-    char stringpool_str501[sizeof("DIMENSION_RADIUS")];
-    char stringpool_str503[sizeof("POINTCLOUDCOLORMAP")];
-    char stringpool_str504[sizeof("IBL_BACKGROUND")];
-    char stringpool_str506[sizeof("DIMENSION_LINEAR")];
-    char stringpool_str508[sizeof("DIMENSION_DIAMETER")];
-    char stringpool_str511[sizeof("DIMENSION_ANG3PT")];
-    char stringpool_str512[sizeof("DIMENSION_ALIGNED")];
-    char stringpool_str513[sizeof("ASSOCVARIABLE")];
-    char stringpool_str514[sizeof("BLOCKPROPERTIESTABLEGRIP")];
-    char stringpool_str515[sizeof("ACSH_EXTRUSION_CLASS")];
-    char stringpool_str522[sizeof("ASSOCVERTEXACTIONPARAM")];
-    char stringpool_str525[sizeof("HELIX")];
-    char stringpool_str528[sizeof("DIMENSION_ORDINATE")];
-    char stringpool_str529[sizeof("POLYLINE_PFACE")];
-    char stringpool_str530[sizeof("ASSOCVALUEDEPENDENCY")];
-    char stringpool_str533[sizeof("GROUND_PLANE_BACKGROUND")];
-    char stringpool_str534[sizeof("ALIGNMENTPARAMETERENTITY")];
-    char stringpool_str535[sizeof("BLOCKLOOKUPGRIP")];
-    char stringpool_str542[sizeof("LAYOUTPRINTCONFIG")];
-    char stringpool_str543[sizeof("PDFDEFINITION")];
-    char stringpool_str545[sizeof("ASSOCEDGEFILLETACTIONBODY")];
-    char stringpool_str548[sizeof("TABLEGEOMETRY")];
-    char stringpool_str550[sizeof("GROUP")];
-    char stringpool_str554[sizeof("FLIPPARAMETERENTITY")];
-    char stringpool_str556[sizeof("SECTIONVIEWSTYLE")];
-    char stringpool_str559[sizeof("CSACDOCUMENTOPTIONS")];
-    char stringpool_str560[sizeof("ASSOCREVOLVEDSURFACEACTIONBODY")];
-    char stringpool_str562[sizeof("BLOCKLOOKUPACTION")];
-    char stringpool_str566[sizeof("ATTDEF")];
-    char stringpool_str567[sizeof("ACSH_FILLET_CLASS")];
-    char stringpool_str574[sizeof("GRADIENT_BACKGROUND")];
-    char stringpool_str578[sizeof("STYLE_CONTROL")];
-    char stringpool_str579[sizeof("ASSOCPOINTREFACTIONPARAM")];
-    char stringpool_str580[sizeof("VPORT")];
-    char stringpool_str583[sizeof("SECTIONOBJECT")];
-    char stringpool_str584[sizeof("SKYLIGHT_BACKGROUND")];
-    char stringpool_str587[sizeof("GEOPOSITIONMARKER")];
-    char stringpool_str588[sizeof("SPATIAL_INDEX")];
-    char stringpool_str601[sizeof("LONG_TRANSACTION")];
-    char stringpool_str603[sizeof("LAYER_CONTROL")];
-    char stringpool_str605[sizeof("ASSOCALIGNEDDIMACTIONBODY")];
-    char stringpool_str607[sizeof("SWEPTSURFACE")];
-    char stringpool_str612[sizeof("WIPEOUT")];
-    char stringpool_str616[sizeof("DWFUNDERLAY")];
-    char stringpool_str617[sizeof("_3DLINE")];
-    char stringpool_str618[sizeof("POLYLINE_MESH")];
-    char stringpool_str619[sizeof("FLIPGRIPENTITY")];
-    char stringpool_str623[sizeof("OLEFRAME")];
-    char stringpool_str627[sizeof("XYPARAMETERENTITY")];
-    char stringpool_str628[sizeof("MPOLYGON")];
-    char stringpool_str629[sizeof("RADIMLGOBJECTCONTEXTDATA")];
-    char stringpool_str631[sizeof("DIMENSION_ANG2LN")];
-    char stringpool_str633[sizeof("ACSH_CHAMFER_CLASS")];
-    char stringpool_str635[sizeof("ACSH_CONE_CLASS")];
-    char stringpool_str636[sizeof("ACSH_SWEEP_CLASS")];
-    char stringpool_str638[sizeof("APPID_CONTROL")];
-    char stringpool_str645[sizeof("MOTIONPATH")];
-    char stringpool_str647[sizeof("BLOCKVERTICALCONSTRAINTPARAMETER")];
-    char stringpool_str651[sizeof("UCS_CONTROL")];
-    char stringpool_str653[sizeof("BLOCKUSERPARAMETER")];
-    char stringpool_str654[sizeof("MLEADEROBJECTCONTEXTDATA")];
-    char stringpool_str658[sizeof("POINTCLOUDDEF")];
-    char stringpool_str660[sizeof("REVOLVEDSURFACE")];
-    char stringpool_str665[sizeof("NAVISWORKSMODEL")];
-    char stringpool_str668[sizeof("BLOCK_CONTROL")];
-    char stringpool_str669[sizeof("POINTPATH")];
-    char stringpool_str672[sizeof("POINTCLOUDEX")];
-    char stringpool_str675[sizeof("POINTCLOUDDEFEX")];
-    char stringpool_str683[sizeof("LTYPE_CONTROL")];
-    char stringpool_str684[sizeof("POINTCLOUDDEF_REACTOR_EX")];
-    char stringpool_str701[sizeof("IMAGEDEF_REACTOR")];
-    char stringpool_str709[sizeof("BLOCKPOINTPARAMETER")];
-    char stringpool_str714[sizeof("BLOCKVISIBILITYPARAMETER")];
-    char stringpool_str732[sizeof("_3DFACE")];
-    char stringpool_str738[sizeof("BLOCKALIGNMENTPARAMETER")];
-    char stringpool_str741[sizeof("LAYER_INDEX")];
-    char stringpool_str744[sizeof("JUMP")];
-    char stringpool_str746[sizeof("BLOCKALIGNEDCONSTRAINTPARAMETER")];
-    char stringpool_str757[sizeof("PROXY_ENTITY")];
-    char stringpool_str761[sizeof("BLOCKXYGRIP")];
-    char stringpool_str763[sizeof("DGNDEFINITION")];
-    char stringpool_str768[sizeof("ARC_DIMENSION")];
-    char stringpool_str770[sizeof("BLOCKMOVEACTION")];
-    char stringpool_str771[sizeof("ACSH_WEDGE_CLASS")];
-    char stringpool_str776[sizeof("IMAGE_BACKGROUND")];
-    char stringpool_str778[sizeof("ACSH_REVOLVE_CLASS")];
-    char stringpool_str782[sizeof("BLOCK_HEADER")];
-    char stringpool_str783[sizeof("TVDEVICEPROPERTIES")];
-    char stringpool_str785[sizeof("FCFOBJECTCONTEXTDATA")];
-    char stringpool_str789[sizeof("VERTEX_3D")];
-    char stringpool_str807[sizeof("PROXY_OBJECT")];
-    char stringpool_str809[sizeof("BLOCKVISIBILITYGRIP")];
-    char stringpool_str811[sizeof("NURBSURFACE")];
-    char stringpool_str816[sizeof("VISUALSTYLE")];
-    char stringpool_str828[sizeof("LOFTEDSURFACE")];
-    char stringpool_str833[sizeof("BLOCKALIGNMENTGRIP")];
-    char stringpool_str854[sizeof("VERTEX_2D")];
-    char stringpool_str857[sizeof("VERTEX_PFACE")];
-    char stringpool_str862[sizeof("VERTEX_PFACE_FACE")];
-    char stringpool_str872[sizeof("LAYER_FILTER")];
-    char stringpool_str883[sizeof("NAVISWORKSMODELDEF")];
-    char stringpool_str893[sizeof("DWFDEFINITION")];
-    char stringpool_str898[sizeof("BREAKPOINTREF")];
-    char stringpool_str910[sizeof("POLARGRIPENTITY")];
-    char stringpool_str921[sizeof("VBA_PROJECT")];
-    char stringpool_str930[sizeof("VISIBILITYGRIPENTITY")];
-    char stringpool_str935[sizeof("VISIBILITYPARAMETERENTITY")];
-    char stringpool_str940[sizeof("ACSH_BREP_CLASS")];
-    char stringpool_str948[sizeof("IMAGEDEF")];
-    char stringpool_str952[sizeof("LARGE_RADIAL_DIMENSION")];
-    char stringpool_str956[sizeof("GEOMAPIMAGE")];
-    char stringpool_str963[sizeof("BLOCKFLIPPARAMETER")];
-    char stringpool_str980[sizeof("ACSH_LOFT_CLASS")];
-    char stringpool_str981[sizeof("BLOCKGRIPLOCATIONCOMPONENT")];
-    char stringpool_str990[sizeof("BLOCKFLIPACTION")];
-    char stringpool_str995[sizeof("LWPOLYLINE")];
-    char stringpool_str1005[sizeof("VX_CONTROL")];
-    char stringpool_str1010[sizeof("DETAILVIEWSTYLE")];
-    char stringpool_str1012[sizeof("VIEW_CONTROL")];
-    char stringpool_str1016[sizeof("UNKNOWN_ENT")];
-    char stringpool_str1029[sizeof("CURVEPATH")];
-    char stringpool_str1043[sizeof("VIEWPORT")];
-    char stringpool_str1071[sizeof("WIPEOUTVARIABLES")];
-    char stringpool_str1083[sizeof("VPORT_CONTROL")];
-    char stringpool_str1110[sizeof("VX_TABLE_RECORD")];
-    char stringpool_str1121[sizeof("VERTEX_MESH")];
-    char stringpool_str1278[sizeof("BLOCKFLIPGRIP")];
-    char stringpool_str1316[sizeof("EVALUATION_GRAPH")];
-    char stringpool_str1366[sizeof("UNKNOWN_OBJ")];
-    char stringpool_str1374[sizeof("VIEW")];
+    char stringpool_str139[sizeof("AEC_SLICE")];
+    char stringpool_str144[sizeof("AEC_SPACE")];
+    char stringpool_str151[sizeof("AEC_BDG_ELEVLINE")];
+    char stringpool_str153[sizeof("AEC_DOOR")];
+    char stringpool_str156[sizeof("CIRCLE")];
+    char stringpool_str161[sizeof("AEC_REF_DOC")];
+    char stringpool_str162[sizeof("AEC_SLABBASE")];
+    char stringpool_str163[sizeof("ARC")];
+    char stringpool_str164[sizeof("AEC_DOOR_STYLE")];
+    char stringpool_str169[sizeof("SPATIAL_FILTER")];
+    char stringpool_str179[sizeof("AEC_SLAB_STYLE")];
+    char stringpool_str186[sizeof("AEC_POLYGON")];
+    char stringpool_str199[sizeof("AEC_OPENFILLER")];
+    char stringpool_str202[sizeof("AECC_CONTOUR")];
+    char stringpool_str205[sizeof("AEC_ANCHOR")];
+    char stringpool_str206[sizeof("AEC_AECDBAREAPROPOSALNAMES")];
+    char stringpool_str220[sizeof("AEC_BDG_SECTION")];
+    char stringpool_str237[sizeof("_3DLINE")];
+    char stringpool_str246[sizeof("SEQEND")];
+    char stringpool_str257[sizeof("AEC_AECDBDISPREPSPACEBOUNDARYXSECTION")];
+    char stringpool_str261[sizeof("AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION")];
+    char stringpool_str270[sizeof("POINTCLOUD")];
+    char stringpool_str282[sizeof("AEC_DISP_REP")];
+    char stringpool_str284[sizeof("AEC_BDG_SECTIONLINE")];
+    char stringpool_str286[sizeof("AEC_AECDBAREAMODIFIER")];
+    char stringpool_str287[sizeof("3DSOLID")];
+    char stringpool_str288[sizeof("_3DSOLID")];
+    char stringpool_str292[sizeof("_3DFACE")];
+    char stringpool_str294[sizeof("AEC_DISP_PROPS")];
+    char stringpool_str303[sizeof("ACIDBLOCKREFERENCE")];
+    char stringpool_str344[sizeof("AEC_AECDBDISPREPSPACEXSECTION")];
+    char stringpool_str347[sizeof("AEC_ANCHOR_RAILING_TO_STAIR")];
+    char stringpool_str362[sizeof("AEC_ANCHOR_LEAD_ENT_TO_NODE")];
+    char stringpool_str365[sizeof("ACSH_CONE_CLASS")];
+    char stringpool_str371[sizeof("AEC_DISPREPRAILINGXSECTION")];
+    char stringpool_str372[sizeof("AECMX_DB_DISP_REP_DIM_GROUP")];
+    char stringpool_str377[sizeof("AEC_DISPROPSOPENINGSILLPLAN")];
+    char stringpool_str392[sizeof("AEC_DISP_REP_WALL")];
+    char stringpool_str394[sizeof("AEC_DISP_REP_OPENINGBASE")];
+    char stringpool_str395[sizeof("AEC_DISP_PROPS_SLICE")];
+    char stringpool_str396[sizeof("AEC_DISP_REP_OPENING_MODEL")];
+    char stringpool_str397[sizeof("AEC_DISP_REP_ZONE")];
+    char stringpool_str398[sizeof("AEC_DISP_REP_WALL_MODEL")];
+    char stringpool_str401[sizeof("AEC_DISP_REP_WALL_RCP")];
+    char stringpool_str402[sizeof("AEC_DISP_REP_WALL_PLAN")];
+    char stringpool_str404[sizeof("AEC_DISP_PROPS_SLAB_PLAN")];
+    char stringpool_str406[sizeof("AEC_DISP_PROPS_SPACE_MODEL")];
+    char stringpool_str407[sizeof("ACSH_SPHERE_CLASS")];
+    char stringpool_str408[sizeof("AEC_DISP_PROPS_POLYGON_MODEL")];
+    char stringpool_str412[sizeof("AEC_DISP_PROPS_LAYOUT_CURVE")];
+    char stringpool_str414[sizeof("AEC_DISP_PROPS_AREAGROUP")];
+    char stringpool_str415[sizeof("AEC_DISP_PROPS_SPACE_PLAN")];
+    char stringpool_str419[sizeof("AEC_DISP_PROPS_AREA")];
+    char stringpool_str421[sizeof("AEC_DISP_PROPS_OPENINGBASE")];
+    char stringpool_str422[sizeof("AEC_DISP_PROPS_RAILING_PLAN")];
+    char stringpool_str427[sizeof("AEC_DISP_REP_AREAGROUP")];
+    char stringpool_str428[sizeof("AEC_DISP_PROPS_RAILING_MODEL")];
+    char stringpool_str432[sizeof("AEC_DISP_REP_AREA")];
+    char stringpool_str435[sizeof("AEC_DISP_PROPS_2D_SECTION")];
+    char stringpool_str438[sizeof("AEC_DISP_REP_DOOR_MODEL")];
+    char stringpool_str440[sizeof("AEC_DISP_REP_DOOR_NOMINAL")];
+    char stringpool_str441[sizeof("AEC_DISP_REP_DOOR_RCP")];
+    char stringpool_str442[sizeof("AEC_DISP_REP_DOOR_PLAN")];
+    char stringpool_str443[sizeof("AEC_DISP_PROPS_ROOFSLAB_PLAN")];
+    char stringpool_str444[sizeof("AEC_DISP_PROPS_ZONE")];
+    char stringpool_str447[sizeof("AEC_DISP_PROPS_DOOR_NOMINAL")];
+    char stringpool_str454[sizeof("AEC_DISP_REP_CLIP_VOLUME")];
+    char stringpool_str456[sizeof("AEC_DISP_PROPS_CAMERA")];
+    char stringpool_str457[sizeof("AEC_DISP_REP_DOOR")];
+    char stringpool_str458[sizeof("AEC_DISP_REP_SPACE")];
+    char stringpool_str459[sizeof("AEC_DISP_PROPS_DOOR")];
+    char stringpool_str463[sizeof("AEC_DISP_REP_MASS_GROUP")];
+    char stringpool_str464[sizeof("AEC_DISP_REP_SPACE_MODEL")];
+    char stringpool_str465[sizeof("AEC_DISP_REP_SPACE_VOLUME")];
+    char stringpool_str466[sizeof("AEC_DISP_REP_RAILING_MODEL")];
+    char stringpool_str467[sizeof("AEC_DISP_REP_SPACE_RCP")];
+    char stringpool_str468[sizeof("AEC_DISP_REP_SPACE_PLAN")];
+    char stringpool_str475[sizeof("AEC_DISP_REP_RAILING_PLAN")];
+    char stringpool_str478[sizeof("AEC_DISP_REP_MASS_ELEM_MODEL")];
+    char stringpool_str485[sizeof("AEC_DISP_REP_DISPLAYTHEME")];
+    char stringpool_str490[sizeof("LAYER")];
+    char stringpool_str492[sizeof("AEC_DISP_PROPS_DISPLAYTHEME")];
+    char stringpool_str493[sizeof("AEC_DISP_REP_MASS_GROUP_PLAN")];
+    char stringpool_str497[sizeof("AEC_DISP_REP_MASS_GROUP_RCP")];
+    char stringpool_str499[sizeof("AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN")];
+    char stringpool_str501[sizeof("AEC_DISP_PROPS_SPACE_DECOMPOSED")];
+    char stringpool_str503[sizeof("AEC_DISP_REP_SLICE")];
+    char stringpool_str506[sizeof("AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN")];
+    char stringpool_str508[sizeof("AEC_DISP_PROPS_POLYGON_TRUECOLOUR")];
+    char stringpool_str510[sizeof("AEC_DISP_REP_WINDOW_MODEL")];
+    char stringpool_str513[sizeof("AEC_DISP_REP_WINDOW_RCP")];
+    char stringpool_str514[sizeof("AEC_DISP_REP_WINDOW_PLAN")];
+    char stringpool_str517[sizeof("AEC_DISP_REP_WINDOW_NOMINAL")];
+    char stringpool_str520[sizeof("TRACE")];
+    char stringpool_str526[sizeof("AEC_DISP_REP_MASS_ELEM_RCP")];
+    char stringpool_str529[sizeof("AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL")];
+    char stringpool_str542[sizeof("AEC_DISP_PROPS_PROFILEBASED")];
+    char stringpool_str551[sizeof("RENDERENTRY")];
+    char stringpool_str553[sizeof("AEC_DISP_REP_AREA_DECOMPOSED")];
+    char stringpool_str557[sizeof("AEC_DISP_REP_RAILING_PLAN_COMMON")];
+    char stringpool_str559[sizeof("AEC_DISP_REP_SPACE_DECOMPOSED")];
+    char stringpool_str560[sizeof("AEC_DISP_REP_CEILING_GRID")];
+    char stringpool_str563[sizeof("AEC_DISP_PROPS_LAYOUT_GRID2D")];
+    char stringpool_str565[sizeof("POINT")];
+    char stringpool_str568[sizeof("AEC_DISP_REP_2D_SECTION")];
+    char stringpool_str569[sizeof("TOLERANCE")];
+    char stringpool_str570[sizeof("MLINE")];
+    char stringpool_str574[sizeof("AEC_DISP_REP_CLIP_VOLUME_PLAN")];
+    char stringpool_str578[sizeof("SORTENTSTABLE")];
+    char stringpool_str585[sizeof("IMAGE")];
+    char stringpool_str588[sizeof("AEC_DISP_PROPS_DOOR_PLAN_GER")];
+    char stringpool_str589[sizeof("AEC_POINT")];
+    char stringpool_str598[sizeof("AEC_WALL")];
+    char stringpool_str599[sizeof("AEC_DISP_REP_CEILING_GRID_RCP")];
+    char stringpool_str600[sizeof("AEC_LAYOUT_TOOL")];
+    char stringpool_str603[sizeof("AEC_VARS")];
+    char stringpool_str608[sizeof("AEC_DISP_ROPS_RAILING_PLAN_COMMON")];
+    char stringpool_str611[sizeof("CAMERA")];
+    char stringpool_str613[sizeof("APPID_CONTROL")];
+    char stringpool_str616[sizeof("AECS_MEMBER")];
+    char stringpool_str617[sizeof("AEC_DISP_REP_DOOR_THRESHOLD_PLAN")];
+    char stringpool_str624[sizeof("AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN")];
+    char stringpool_str625[sizeof("AEC_DISP_REP_CLIP_VOLUME_MODEL")];
+    char stringpool_str628[sizeof("AEC_DIM_STYLE")];
+    char stringpool_str629[sizeof("AEC_DISP_REP_WINDOW_SILL_PLAN")];
+    char stringpool_str631[sizeof("AEC_ENDCAP_STYLE")];
+    char stringpool_str634[sizeof("AEC_WALL_STYLE")];
+    char stringpool_str638[sizeof("AEC_DISP_PROPS_LAYOUT_GRID3D")];
+    char stringpool_str662[sizeof("AEC_POLYGON_STYLE")];
+    char stringpool_str670[sizeof("MLINESTYLE")];
+    char stringpool_str672[sizeof("ASSOCDIMDEPENDENCYBODY")];
+    char stringpool_str677[sizeof("PROXY_ENTITY")];
+    char stringpool_str678[sizeof("LEADEROBJECTCONTEXTDATA")];
+    char stringpool_str687[sizeof("PROXY_OBJECT")];
+    char stringpool_str689[sizeof("AEC_DC_CONTENT")];
+    char stringpool_str693[sizeof("AEC_AECDBDISPREPROOFXSECTION")];
+    char stringpool_str695[sizeof("ASSOCARRAYPOLARPARAMETERS")];
+    char stringpool_str698[sizeof("AEC_AECDBDISPREPSLABXSECTION")];
+    char stringpool_str699[sizeof("AEC_2D_SECTION")];
+    char stringpool_str723[sizeof("AEC_AECDBDISPREPDOORXSECTION")];
+    char stringpool_str732[sizeof("ASSOC2DCONSTRAINTGROUP")];
+    char stringpool_str744[sizeof("ACMESCOPE")];
+    char stringpool_str746[sizeof("ACSH_TORUS_CLASS")];
+    char stringpool_str751[sizeof("AEC_SPACE_STYLES")];
+    char stringpool_str757[sizeof("AECS_MEMBER_NODE_SHAPE")];
+    char stringpool_str768[sizeof("POINTCLOUDCOLORMAP")];
+    char stringpool_str773[sizeof("DIMASSOC")];
+    char stringpool_str777[sizeof("AEC_LAYOUT_GRID2D")];
+    char stringpool_str782[sizeof("AEC_ANCHOR_ENT_TO_WALL")];
+    char stringpool_str783[sizeof("AEC_ANCHOR_ENT_TO_CURVE")];
+    char stringpool_str819[sizeof("ACSH_CYLINDER_CLASS")];
+    char stringpool_str828[sizeof("ACSH_PYRAMID_CLASS")];
+    char stringpool_str836[sizeof("DIMENSION_LINEAR")];
+    char stringpool_str843[sizeof("AEC_DISP_PROPS_ENT")];
+    char stringpool_str844[sizeof("SUN")];
+    char stringpool_str845[sizeof("AEC_DISP_REP_POLYGON")];
+    char stringpool_str846[sizeof("AEC_DISP_REP_POLYGON_MODEL")];
+    char stringpool_str852[sizeof("AEC_LAYOUT_GRID3D")];
+    char stringpool_str860[sizeof("AEC_DISP_REP_LAYOUT_CURVE")];
+    char stringpool_str865[sizeof("BLOCKLINEARGRIP")];
+    char stringpool_str868[sizeof("PLOTSETTINGS")];
+    char stringpool_str871[sizeof("AEC_DISP_REP_MATERIAL")];
+    char stringpool_str876[sizeof("AEC_DISP_PROPS_STAIR_MODEL")];
+    char stringpool_str883[sizeof("AEC_DISP_PROPS_MATERIAL")];
+    char stringpool_str884[sizeof("AEC_ANCHOR_ENT_TO_LAYOUT_CELL")];
+    char stringpool_str885[sizeof("AEC_DISP_PROPS_STAIR_PLAN")];
+    char stringpool_str888[sizeof("SWEPTSURFACE")];
+    char stringpool_str891[sizeof("AEC_DISP_REP_POLYGON_TRUECOLOUR")];
+    char stringpool_str893[sizeof("AEC_AREA")];
+    char stringpool_str894[sizeof("AEC_TEXT_NOTE")];
+    char stringpool_str895[sizeof("AEC_DISP_PROPS_MASS_GROUP")];
+    char stringpool_str898[sizeof("AEC_DISP_REP_WALL_SCHEM")];
+    char stringpool_str899[sizeof("AEC_DISP_PROPS_SPACE_BOUNDARY")];
+    char stringpool_str901[sizeof("AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME")];
+    char stringpool_str904[sizeof("AEC_DISPROPSOPENINGPLANCOMMON")];
+    char stringpool_str909[sizeof("AEC_DISP_REP_CAMERA")];
+    char stringpool_str913[sizeof("AEC_SLAB")];
+    char stringpool_str916[sizeof("AEC_DISP_REP_LAYOUT_GRID2D")];
+    char stringpool_str918[sizeof("AEC_AREAGROUP")];
+    char stringpool_str922[sizeof("ASSOCACTION")];
+    char stringpool_str924[sizeof("UCS")];
+    char stringpool_str925[sizeof("LTYPE")];
+    char stringpool_str931[sizeof("AEC_DISP_PROPS_CLIP_VOLUME")];
+    char stringpool_str932[sizeof("DBCOLOR")];
+    char stringpool_str933[sizeof("RAY")];
+    char stringpool_str939[sizeof("AEC_DISP_REP_STAIR_MODEL")];
+    char stringpool_str942[sizeof("AEC_DISP_REP_STAIR_RCP")];
+    char stringpool_str943[sizeof("AEC_DISP_REP_STAIR_PLAN")];
+    char stringpool_str944[sizeof("OLEFRAME")];
+    char stringpool_str947[sizeof("DIMENSION_ALIGNED")];
+    char stringpool_str948[sizeof("AEC_DISP_REP_DOOR_PLAN_HEKTO")];
+    char stringpool_str949[sizeof("IBL_BACKGROUND")];
+    char stringpool_str954[sizeof("AEC_ANCHOR_ENT_TO_LAYOUT_NODE")];
+    char stringpool_str955[sizeof("STYLE")];
+    char stringpool_str957[sizeof("AEC_DISP_REP_MASS_ELEM")];
+    char stringpool_str958[sizeof("AEC_DISP_REP_STAIR")];
+    char stringpool_str961[sizeof("AEC_DISPROPSOPENINGPLANCOMMONHATCHED")];
+    char stringpool_str969[sizeof("AEC_AECDBAREAGROUPSTYLE")];
+    char stringpool_str972[sizeof("AEC_ANCHOR_FREE_RAILING_TO_STAIR")];
+    char stringpool_str976[sizeof("AEC_DISP_REP_GRID_ASSEMBLY")];
+    char stringpool_str980[sizeof("RTEXT")];
+    char stringpool_str982[sizeof("ACSH_WEDGE_CLASS")];
+    char stringpool_str983[sizeof("AEC_DISP_PROPS_DIM")];
+    char stringpool_str986[sizeof("REPEAT")];
+    char stringpool_str991[sizeof("AEC_DISP_REP_LAYOUT_GRID3D")];
+    char stringpool_str997[sizeof("AEC_ENT_REF")];
+    char stringpool_str1004[sizeof("AEC_ZONE")];
+    char stringpool_str1005[sizeof("RASTERVARIABLES")];
+    char stringpool_str1006[sizeof("SHAPE")];
+    char stringpool_str1015[sizeof("AEC_DISP_PROPS_AREA_DECOMPOSED")];
+    char stringpool_str1019[sizeof("AEC_DISP_REP_MASS_GROUP_MODEL")];
+    char stringpool_str1020[sizeof("XLINE")];
+    char stringpool_str1026[sizeof("AEC_DISP_REP_CEILING_GRID_MODEL")];
+    char stringpool_str1028[sizeof("AEC_DISP_REP_SPACE_BOUNDARY_MODEL")];
+    char stringpool_str1031[sizeof("FIELD")];
+    char stringpool_str1032[sizeof("AEC_DISP_REP_SPACE_BOUNDARY_PLAN")];
+    char stringpool_str1036[sizeof("AEC_CAMERA")];
+    char stringpool_str1042[sizeof("3DFACE")];
+    char stringpool_str1043[sizeof("AEC_AECDBAREASTYLE")];
+    char stringpool_str1048[sizeof("LAYER_CONTROL")];
+    char stringpool_str1055[sizeof("AEC_DISP_PROPS_MASS_ELEM_MODEL")];
+    char stringpool_str1056[sizeof("INSERT")];
+    char stringpool_str1057[sizeof("POLYLINE_2D")];
+    char stringpool_str1060[sizeof("AEC_AECDBDISPREPCURTAINWALLUNITXSECTION")];
+    char stringpool_str1061[sizeof("AEC_DISP_REP_CLIP_VOLUME_RESULT")];
+    char stringpool_str1062[sizeof("XRECORD")];
+    char stringpool_str1068[sizeof("ACSH_BOOLEAN_CLASS")];
+    char stringpool_str1069[sizeof("DATATABLE")];
+    char stringpool_str1070[sizeof("POLYLINE_PFACE")];
+    char stringpool_str1072[sizeof("AECS_MEMBER_STYLE")];
+    char stringpool_str1077[sizeof("MINSERT")];
+    char stringpool_str1078[sizeof("AEC_AECDBZONESTYLE")];
+    char stringpool_str1080[sizeof("INDEX")];
+    char stringpool_str1081[sizeof("AEC_ANCHOR_OPENINGBASE_TO_WALL")];
+    char stringpool_str1087[sizeof("AEC_RAILING_STYLE")];
+    char stringpool_str1089[sizeof("ACSH_REVOLVE_CLASS")];
+    char stringpool_str1097[sizeof("AEC_WALLMOD_STYLE")];
+    char stringpool_str1100[sizeof("AEC_DB_DISP_REP_DIM_GROUP_PLAN")];
+    char stringpool_str1106[sizeof("AEC_DICT_RECORD")];
+    char stringpool_str1112[sizeof("RENDERENVIRONMENT")];
+    char stringpool_str1124[sizeof("ARC_DIMENSION")];
+    char stringpool_str1125[sizeof("REGION")];
+    char stringpool_str1131[sizeof("RAPIDRTRENDERSETTINGS")];
+    char stringpool_str1132[sizeof("POLYLINE_3D")];
+    char stringpool_str1134[sizeof("GROUP")];
+    char stringpool_str1139[sizeof("ASSOCARRAYPATHPARAMETERS")];
+    char stringpool_str1141[sizeof("AEC_ANCHOR_WINASSEMBLY_TO_WALL")];
+    char stringpool_str1145[sizeof("ASSOCDEPENDENCY")];
+    char stringpool_str1150[sizeof("AEC_DISP_PROPS_WALL")];
+    char stringpool_str1152[sizeof("ACSH_SWEEP_CLASS")];
+    char stringpool_str1156[sizeof("AEC_DISP_PROPS_WALL_MODEL")];
+    char stringpool_str1160[sizeof("AEC_DISP_PROPS_WALL_PLAN")];
+    char stringpool_str1164[sizeof("AEC_DISP_PROPS_SLAB")];
+    char stringpool_str1167[sizeof("POINTCLOUDEX")];
+    char stringpool_str1168[sizeof("AEC_DISP_REP_SLAB_MODEL")];
+    char stringpool_str1172[sizeof("AEC_DISP_REP_SLAB_PLAN")];
+    char stringpool_str1177[sizeof("ASSOCPERSSUBENTMANAGER")];
+    char stringpool_str1178[sizeof("AEC_DISP_PROPS_ROOFSLAB")];
+    char stringpool_str1195[sizeof("AEC_OPENING")];
+    char stringpool_str1197[sizeof("POINTCLOUDDEF_REACTOR")];
+    char stringpool_str1198[sizeof("AECC_CONTOUR_STYLE")];
+    char stringpool_str1201[sizeof("ASSOCORDINATEDIMACTIONBODY")];
+    char stringpool_str1203[sizeof("ASSOCASMBODYACTIONPARAM")];
+    char stringpool_str1211[sizeof("AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON")];
+    char stringpool_str1212[sizeof("AEC_AECDBDISPREPROOFSLABXSECTION")];
+    char stringpool_str1215[sizeof("AEC_AECDBDISPREPMEMBERXSECTION")];
+    char stringpool_str1223[sizeof("AEC_SLABEDGE_STYLE")];
+    char stringpool_str1225[sizeof("AEC_STDSIZE_OPENINGS")];
+    char stringpool_str1233[sizeof("ORDDIMOBJECTCONTEXTDATA")];
+    char stringpool_str1235[sizeof("AEC_ANCHOR_TO_N_REF")];
+    char stringpool_str1238[sizeof("AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN")];
+    char stringpool_str1240[sizeof("AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON")];
+    char stringpool_str1249[sizeof("ASSOCOSNAPPOINTREFACTIONPARAM")];
+    char stringpool_str1255[sizeof("AEC_DISP_REP_COLUMN_GRID")];
+    char stringpool_str1256[sizeof("AEC_ANCHOR_ENT_TO_ENT")];
+    char stringpool_str1258[sizeof("AEC_ANCHOR_POINT_TO_ENT")];
+    char stringpool_str1263[sizeof("AEC_DISPREPWALLXSECTION")];
+    char stringpool_str1265[sizeof("TABLE")];
+    char stringpool_str1266[sizeof("AEC_ANCHOR_TAG_TO_ENT")];
+    char stringpool_str1269[sizeof("SECTION_MANAGER")];
+    char stringpool_str1275[sizeof("AEC_DISP_REP_WINDOW")];
+    char stringpool_str1278[sizeof("AEC_DISP_PROPS_ENT_REF")];
+    char stringpool_str1283[sizeof("DIMENSION_DIAMETER")];
+    char stringpool_str1289[sizeof("BODY")];
+    char stringpool_str1293[sizeof("AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED")];
+    char stringpool_str1297[sizeof("AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED")];
+    char stringpool_str1302[sizeof("ASSOCVARIABLE")];
+    char stringpool_str1310[sizeof("AEC_DISP_PROPS_ROOF")];
+    char stringpool_str1311[sizeof("AEC_ANCHOR_ENT_TO_SPACEBOUNDARY")];
+    char stringpool_str1317[sizeof("AEC_DISP_PROPS_WINDOW_SILL_PLAN")];
+    char stringpool_str1318[sizeof("DIMENSION_ORDINATE")];
+    char stringpool_str1319[sizeof("AEC_DISP_REP_ROOF_MODEL")];
+    char stringpool_str1322[sizeof("AEC_DISP_REP_ROOF_RCP")];
+    char stringpool_str1323[sizeof("AEC_DISP_REP_ROOF_PLAN")];
+    char stringpool_str1326[sizeof("AEC_DISP_REP_SET")];
+    char stringpool_str1330[sizeof("SECTION_SETTINGS")];
+    char stringpool_str1334[sizeof("ASSOCCOMPOUNDACTIONPARAM")];
+    char stringpool_str1337[sizeof("RENDERGLOBAL")];
+    char stringpool_str1340[sizeof("AEC_DISP_REP_MASKBLOCK_REF_RCP")];
+    char stringpool_str1342[sizeof("AEC_DISP_REP_ROOFSLAB_PLAN")];
+    char stringpool_str1346[sizeof("VIEW_CONTROL")];
+    char stringpool_str1352[sizeof("PERSUBENTMGR")];
+    char stringpool_str1353[sizeof("AEC_GRID_ASSEMBLY_STYLE")];
+    char stringpool_str1354[sizeof("AEC_DISP_REP_WALL_GRAPH")];
+    char stringpool_str1357[sizeof("AEC_ANCHOR_RAILING")];
+    char stringpool_str1365[sizeof("TABLESTYLE")];
+    char stringpool_str1367[sizeof("SECTIONVIEWSTYLE")];
+    char stringpool_str1369[sizeof("AEC_DISP_REP_COLUMN_GRID_RCP")];
+    char stringpool_str1371[sizeof("AEC_DISP_REP_COLUMN_GRID_MODEL")];
+    char stringpool_str1372[sizeof("AEC_DISP_REP_SPACE_BOUNDARY")];
+    char stringpool_str1373[sizeof("BLOCK_CONTROL")];
+    char stringpool_str1374[sizeof("ACSH_LOFT_CLASS")];
+    char stringpool_str1377[sizeof("AECS_DISP_PROPS_MEMBER_PLAN")];
+    char stringpool_str1378[sizeof("AEC_DISP_REP_ROOFSLAB_MODEL")];
+    char stringpool_str1387[sizeof("AECS_DISP_PROPS_MEMBER")];
+    char stringpool_str1390[sizeof("BLOCKLINEARPARAMETER")];
+    char stringpool_str1398[sizeof("DATALINK")];
+    char stringpool_str1399[sizeof("BLOCKPOLARGRIP")];
+    char stringpool_str1400[sizeof("BLOCKPROPERTIESTABLE")];
+    char stringpool_str1402[sizeof("AEC_WINDOW_STYLE")];
+    char stringpool_str1409[sizeof("BLOCKPROPERTIESTABLEGRIP")];
+    char stringpool_str1414[sizeof("AEC_COLUMN_GRID")];
+    char stringpool_str1416[sizeof("LAYOUT")];
+    char stringpool_str1425[sizeof("AEC_DISP_REP_ANCHOR")];
+    char stringpool_str1432[sizeof("MLEADERSTYLE")];
+    char stringpool_str1441[sizeof("AEC_DISP_REP_PROFILEBASED")];
+    char stringpool_str1454[sizeof("ACSH_BOX_CLASS")];
+    char stringpool_str1455[sizeof("MTEXT")];
+    char stringpool_str1461[sizeof("AEC_DISP_ROPS_STAIR_PLAN_COMMON")];
+    char stringpool_str1463[sizeof("MENTALRAYRENDERSETTINGS")];
+    char stringpool_str1464[sizeof("AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL")];
+    char stringpool_str1468[sizeof("AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN")];
+    char stringpool_str1471[sizeof("AEC_DISP_PROPS_OPENING")];
+    char stringpool_str1473[sizeof("DICTIONARYVAR")];
+    char stringpool_str1474[sizeof("AEC_DISP_REP_OPENING")];
+    char stringpool_str1476[sizeof("AEC_AECDBDISPREPAREA50")];
+    char stringpool_str1477[sizeof("AEC_AECDBDISPREPAREA100")];
+    char stringpool_str1486[sizeof("AEC_AECDBDISPREPWINDOWXSECTION")];
+    char stringpool_str1490[sizeof("MESH")];
+    char stringpool_str1494[sizeof("BLOCKREPRESENTATION")];
+    char stringpool_str1495[sizeof("AEC_STAIR")];
+    char stringpool_str1500[sizeof("AEC_AECDBDISPREPROOFPLAN50")];
+    char stringpool_str1505[sizeof("AEC_AECDBDISPREPSLABPLAN50")];
+    char stringpool_str1506[sizeof("ASSOCPATHACTIONPARAM")];
+    char stringpool_str1508[sizeof("LTYPE_CONTROL")];
+    char stringpool_str1510[sizeof("AECS_DISP_PROPS_MEMBER_LOGICAL")];
+    char stringpool_str1512[sizeof("PLACEHOLDER")];
+    char stringpool_str1519[sizeof("AEC_AECDBDISPREPROOFSLABPLAN50")];
+    char stringpool_str1520[sizeof("AEC_AECDBDISPREPROOFSLABPLAN100")];
+    char stringpool_str1522[sizeof("PDFUNDERLAY")];
+    char stringpool_str1523[sizeof("AEC_DISP_REP_MASS_ELEM_SCHEM")];
+    char stringpool_str1526[sizeof("AEC_AECDBDISPREPZONE50")];
+    char stringpool_str1527[sizeof("AEC_AECDBDISPREPZONE100")];
+    char stringpool_str1528[sizeof("AEC_DISP_REP_SPACE_BOUNDARY_SCHEM")];
+    char stringpool_str1530[sizeof("AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM")];
+    char stringpool_str1531[sizeof("LAYER_INDEX")];
+    char stringpool_str1533[sizeof("AEC_DISP_PROPS_CLIP_VOLUME_RESULT")];
+    char stringpool_str1538[sizeof("STYLE_CONTROL")];
+    char stringpool_str1544[sizeof("AEC_DISP_REP_RAILING")];
+    char stringpool_str1549[sizeof("AEC_AECDBDISPREPSPACEBOUNDARYPLAN50")];
+    char stringpool_str1550[sizeof("AEC_AECDBDISPREPSPACEBOUNDARYPLAN100")];
+    char stringpool_str1552[sizeof("CELLSTYLEMAP")];
+    char stringpool_str1553[sizeof("AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50")];
+    char stringpool_str1554[sizeof("AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100")];
+    char stringpool_str1559[sizeof("ALIGNMENTPARAMETERENTITY")];
+    char stringpool_str1563[sizeof("MATERIAL")];
+    char stringpool_str1565[sizeof("POINTPARAMETERENTITY")];
+    char stringpool_str1570[sizeof("BLOCK")];
+    char stringpool_str1578[sizeof("AEC_MASS_ELEM")];
+    char stringpool_str1589[sizeof("AEC_SPACE_BOUNDARY")];
+    char stringpool_str1596[sizeof("GEODATA")];
+    char stringpool_str1597[sizeof("ASSOCOBJECTACTIONPARAM")];
+    char stringpool_str1598[sizeof("AEC_VARS_ARCHBASE")];
+    char stringpool_str1601[sizeof("AEC_AECDBDISPREPCOLUMNGRIDPLAN50")];
+    char stringpool_str1602[sizeof("AEC_AECDBDISPREPCOLUMNGRIDPLAN100")];
+    char stringpool_str1606[sizeof("AEC_DISP_REP_DOOR_ELEV")];
+    char stringpool_str1617[sizeof("AEC_AECDBDISPREPCEILINGGRIDPLAN50")];
+    char stringpool_str1618[sizeof("AEC_AECDBDISPREPCEILINGGRIDPLAN100")];
+    char stringpool_str1626[sizeof("ENDBLK")];
+    char stringpool_str1629[sizeof("LIGHT")];
+    char stringpool_str1632[sizeof("MPOLYGON")];
+    char stringpool_str1633[sizeof("AEC_DISP_REP_BDG_SECTIONLINE_MODEL")];
+    char stringpool_str1634[sizeof("AEC_DISP_REP_BDG_ELEVLINE_PLAN")];
+    char stringpool_str1636[sizeof("AEC_DISP_REP_BDG_SECTIONLINE_RCP")];
+    char stringpool_str1637[sizeof("AEC_DISP_REP_BDG_SECTIONLINE_PLAN")];
+    char stringpool_str1641[sizeof("BLOCKLOOKUPGRIP")];
+    char stringpool_str1643[sizeof("ACMECOMMANDHISTORY")];
+    char stringpool_str1655[sizeof("AEC_CELL_LAYOUT_TOOL")];
+    char stringpool_str1656[sizeof("ASSOCEDGEACTIONPARAM")];
+    char stringpool_str1657[sizeof("LARGE_RADIAL_DIMENSION")];
+    char stringpool_str1660[sizeof("AEC_PROP_SET_OVERRIDE_CONTAINER")];
+    char stringpool_str1661[sizeof("ASSOCFACEACTIONPARAM")];
+    char stringpool_str1664[sizeof("AEC_DISP_PROPS_MASKBLOCK")];
+    char stringpool_str1669[sizeof("VPORT")];
+    char stringpool_str1674[sizeof("ARCALIGNEDTEXT")];
+    char stringpool_str1675[sizeof("BREAKDATA")];
+    char stringpool_str1678[sizeof("AEC_DISP_REP_WINDOW_ELEV")];
+    char stringpool_str1682[sizeof("DIMENSION_RADIUS")];
+    char stringpool_str1687[sizeof("AEC_AECDBDISPREPMASSELEMXSECTION")];
+    char stringpool_str1688[sizeof("ASSOCNETWORK")];
+    char stringpool_str1690[sizeof("AEC_RAILING")];
+    char stringpool_str1691[sizeof("AEC_ANCHOR_BUB_TO_COLGRID")];
+    char stringpool_str1692[sizeof("AEC_WINDOW")];
+    char stringpool_str1693[sizeof("ACSH_FILLET_CLASS")];
+    char stringpool_str1700[sizeof("DGNUNDERLAY")];
+    char stringpool_str1702[sizeof("AEC_STAIR_WINDER_TYPE")];
+    char stringpool_str1703[sizeof("AEC_STAIR_WINDER_STYLE")];
+    char stringpool_str1709[sizeof("AEC_DISP_PROPS_SCHEDULE_TABLE")];
+    char stringpool_str1713[sizeof("AEC_DISP_REP_BDG_ELEVLINE_RCP")];
+    char stringpool_str1714[sizeof("AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL")];
+    char stringpool_str1718[sizeof("AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN")];
+    char stringpool_str1727[sizeof("AEC_DISPLAYTHEME")];
+    char stringpool_str1729[sizeof("AEC_STAIR_WINDER_TYPE_MANUAL")];
+    char stringpool_str1730[sizeof("AEC_DISP_PROPS_WINDOW_NOMINAL")];
+    char stringpool_str1731[sizeof("AECS_DISP_REP_MEMBER_MODEL")];
+    char stringpool_str1733[sizeof("UCS_CONTROL")];
+    char stringpool_str1739[sizeof("ACSH_HISTORY_CLASS")];
+    char stringpool_str1740[sizeof("AECS_DISP_REP_MEMBER_PLAN")];
+    char stringpool_str1743[sizeof("ASSOCGEOMDEPENDENCY")];
+    char stringpool_str1750[sizeof("AECS_DISP_REP_MEMBER")];
+    char stringpool_str1758[sizeof("BLOCKLOOKUPACTION")];
+    char stringpool_str1762[sizeof("AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV")];
+    char stringpool_str1764[sizeof("AEC_DISPROPSXSECTIONWALL")];
+    char stringpool_str1766[sizeof("AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY")];
+    char stringpool_str1777[sizeof("VPORT_CONTROL")];
+    char stringpool_str1784[sizeof("AEC_DISPREPSTAIRXSECTION")];
+    char stringpool_str1786[sizeof("AEC_DISPROPSXSECTIONCOMMON")];
+    char stringpool_str1789[sizeof("AEC_DISP_REP_BDG_SECTION_MODEL")];
+    char stringpool_str1791[sizeof("BLOCKARRAYACTION")];
+    char stringpool_str1792[sizeof("AEC_GRID_ASSEMBLY")];
+    char stringpool_str1797[sizeof("AECS_DISP_REP_MEMBER_PLAN_DETAIL")];
+    char stringpool_str1798[sizeof("AEC_BLOCK_REF_PATH_DICT_REC")];
+    char stringpool_str1802[sizeof("AECS_DISP_REP_MEMBER_PLAN_DESIGN")];
+    char stringpool_str1806[sizeof("DUMMY")];
+    char stringpool_str1809[sizeof("BASEPOINTPARAMETERENTITY")];
+    char stringpool_str1810[sizeof("DYNAMICBLOCKPURGEPREVENTER")];
+    char stringpool_str1811[sizeof("LONG_TRANSACTION")];
+    char stringpool_str1813[sizeof("AECS_DISP_REP_MEMBER_LOGICAL")];
+    char stringpool_str1814[sizeof("BLOCKALIGNMENTPARAMETER")];
+    char stringpool_str1816[sizeof("AEC_PROPERTY_SET_DEF")];
+    char stringpool_str1822[sizeof("TABLECONTENT")];
+    char stringpool_str1828[sizeof("AEC_DISPLAYTHEME_STYLE")];
+    char stringpool_str1831[sizeof("AEC_STAIR_WINDER_TYPE_BALANCED")];
+    char stringpool_str1836[sizeof("SOLID_BACKGROUND")];
+    char stringpool_str1837[sizeof("AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN")];
+    char stringpool_str1848[sizeof("AEC_DISP_ROPS_RAILING_PLAN_50")];
+    char stringpool_str1851[sizeof("LINEARPARAMETERENTITY")];
+    char stringpool_str1854[sizeof("BLOCKPARAMDEPENDENCYBODY")];
+    char stringpool_str1855[sizeof("AEC_CEILING_GRID")];
+    char stringpool_str1856[sizeof("POINTPATH")];
+    char stringpool_str1858[sizeof("BLOCKDIAMETRICCONSTRAINTPARAMETER")];
+    char stringpool_str1859[sizeof("IDBUFFER")];
+    char stringpool_str1860[sizeof("DIMENSION_ANG2LN")];
+    char stringpool_str1861[sizeof("AEC_DISP_REP_ENT_REF")];
+    char stringpool_str1864[sizeof("AEC_DISP_ROPS_RAILING_PLAN_100")];
+    char stringpool_str1865[sizeof("DICTIONARY")];
+    char stringpool_str1873[sizeof("AEC_AECDBAREAGROUPDEF")];
+    char stringpool_str1878[sizeof("BLOCK_HEADER")];
+    char stringpool_str1882[sizeof("ASSOCPLANESURFACEACTIONBODY")];
+    char stringpool_str1885[sizeof("IMAGEDEF_REACTOR")];
+    char stringpool_str1888[sizeof("AECS_DISP_REP_MEMBER_MODEL_DETAIL")];
+    char stringpool_str1891[sizeof("AEC_ENTITY")];
+    char stringpool_str1893[sizeof("AECS_DISP_REP_MEMBER_MODEL_DESIGN")];
+    char stringpool_str1903[sizeof("AEC_DISP_REP_WINDOW_ASSEMBLY")];
+    char stringpool_str1904[sizeof("TEXT")];
+    char stringpool_str1905[sizeof("BLOCKLINEARCONSTRAINTPARAMETER")];
+    char stringpool_str1908[sizeof("CSACDOCUMENTOPTIONS")];
+    char stringpool_str1910[sizeof("AEC_DISPROPSMASSELEMPLANCOMMON")];
+    char stringpool_str1911[sizeof("HELIX")];
+    char stringpool_str1912[sizeof("AEC_DISP_REP_EDITINPLACEPROFILE")];
+    char stringpool_str1913[sizeof("BLOCKSTRETCHACTION")];
+    char stringpool_str1914[sizeof("AEC_LIST_DEF")];
+    char stringpool_str1915[sizeof("BLOCKRADIALCONSTRAINTPARAMETER")];
+    char stringpool_str1922[sizeof("AEC_DISPREPMASSGROUPXSECTION")];
+    char stringpool_str1926[sizeof("BLOCKXYPARAMETER")];
+    char stringpool_str1927[sizeof("ACSH_EXTRUSION_CLASS")];
+    char stringpool_str1930[sizeof("FIELDLIST")];
+    char stringpool_str1932[sizeof("AEC_DISP_REP_SLAB")];
+    char stringpool_str1935[sizeof("AEC_ANCHOR_ENT_TO_STAIR_LANDING")];
+    char stringpool_str1941[sizeof("ASSOCVERTEXACTIONPARAM")];
+    char stringpool_str1951[sizeof("AECC_POINT")];
+    char stringpool_str1952[sizeof("ASSOCACTIONPARAM")];
+    char stringpool_str1956[sizeof("AEC_ROOFSLAB")];
+    char stringpool_str1966[sizeof("ACSH_BREP_CLASS")];
+    char stringpool_str1968[sizeof("AEC_AECDBZONEDEF")];
+    char stringpool_str1973[sizeof("AEC_DISP_PROPS_WINDOW")];
+    char stringpool_str1975[sizeof("AEC_ANCHOR_MVB_TO_UCS")];
+    char stringpool_str1976[sizeof("AEC_AECDBDISPREPMVBLOCKREFPLAN50")];
+    char stringpool_str1977[sizeof("AEC_AECDBDISPREPMVBLOCKREFPLAN100")];
+    char stringpool_str1978[sizeof("LAYER_FILTER")];
+    char stringpool_str1979[sizeof("DIMSTYLE")];
+    char stringpool_str1983[sizeof("SPATIAL_INDEX")];
+    char stringpool_str1984[sizeof("SECTIONOBJECT")];
+    char stringpool_str1986[sizeof("LINEARGRIPENTITY")];
+    char stringpool_str1987[sizeof("AEC_DISP_REP_ANCHOR_ENT_TO_NODE")];
+    char stringpool_str2009[sizeof("VIEW")];
+    char stringpool_str2010[sizeof("AEC_DISP_REP_STAIR_PLAN_COMMON")];
+    char stringpool_str2014[sizeof("AEC_VARS_DWG_SETUP")];
+    char stringpool_str2016[sizeof("AEC_STAIR_STYLE")];
+    char stringpool_str2019[sizeof("AEC_LIST_ITEM")];
+    char stringpool_str2020[sizeof("RADIMLGOBJECTCONTEXTDATA")];
+    char stringpool_str2025[sizeof("AEC_FRAME_DEF")];
+    char stringpool_str2029[sizeof("ACSH_CHAMFER_CLASS")];
+    char stringpool_str2030[sizeof("POINTCLOUDDEF")];
+    char stringpool_str2034[sizeof("AEC_MASS_ELEM_STYLE")];
+    char stringpool_str2035[sizeof("FLIPGRIPENTITY")];
+    char stringpool_str2039[sizeof("AEC_ANCHOR_TO_REF")];
+    char stringpool_str2050[sizeof("AEC_BLOCK_REF")];
+    char stringpool_str2057[sizeof("ASSOCARRAYMODIFYPARAMETERS")];
+    char stringpool_str2074[sizeof("AEC_DISP_REP_STAIR_PLAN_OVERLAPPING")];
+    char stringpool_str2076[sizeof("VISUALSTYLE")];
+    char stringpool_str2078[sizeof("ROTATIONPARAMETERENTITY")];
+    char stringpool_str2081[sizeof("DYNAMICBLOCKPROXYNODE")];
+    char stringpool_str2086[sizeof("AEC_ANCHORTOREFFREETRANS")];
+    char stringpool_str2087[sizeof("AEC_DISP_REP_ROOFSLAB")];
+    char stringpool_str2088[sizeof("AEC_ROOF")];
+    char stringpool_str2090[sizeof("NAVISWORKSMODEL")];
+    char stringpool_str2098[sizeof("ROTATIONGRIPENTITY")];
+    char stringpool_str2101[sizeof("BLOCKSCALEACTION")];
+    char stringpool_str2107[sizeof("MULTILEADER")];
+    char stringpool_str2108[sizeof("LIGHTLIST")];
+    char stringpool_str2117[sizeof("AEC_DISP_REP_MASKBLOCK_REF")];
+    char stringpool_str2124[sizeof("WIPEOUT")];
+    char stringpool_str2125[sizeof("POINTCLOUDDEF_REACTOR_EX")];
+    char stringpool_str2133[sizeof("BLOCKBASEPOINTPARAMETER")];
+    char stringpool_str2140[sizeof("AEC_DISP_REP_BDG_ELEVLINE_MODEL")];
+    char stringpool_str2142[sizeof("LWPOLYLINE")];
+    char stringpool_str2155[sizeof("SUNSTUDY")];
+    char stringpool_str2156[sizeof("AEC_DISP_PROPS_WALL_SCHEM")];
+    char stringpool_str2157[sizeof("ASSOCEDGECHAMFERACTIONBODY")];
+    char stringpool_str2158[sizeof("AEC_CLASSIFICATION_DEF")];
+    char stringpool_str2160[sizeof("AEC_CLIP_VOLUME")];
+    char stringpool_str2161[sizeof("BLOCKMOVEACTION")];
+    char stringpool_str2166[sizeof("BLOCKLOOKUPPARAMETER")];
+    char stringpool_str2173[sizeof("AEC_DISP_REP_SCHEDULE_TABLE")];
+    char stringpool_str2183[sizeof("AEC_DISP_REP_CURTAIN_WALL_LAYOUT")];
+    char stringpool_str2193[sizeof("BLOCKROTATIONPARAMETER")];
+    char stringpool_str2195[sizeof("AEC_STAIR_WINDER_TYPE_SINGLE_POINT")];
+    char stringpool_str2204[sizeof("GEOMAPIMAGE")];
+    char stringpool_str2207[sizeof("AEC_ROOFSLAB_STYLE")];
+    char stringpool_str2208[sizeof("BLOCKROTATIONGRIP")];
+    char stringpool_str2213[sizeof("VERTEX_3D")];
+    char stringpool_str2219[sizeof("AEC_DISP_REP_ROOF")];
+    char stringpool_str2221[sizeof("JUMP")];
+    char stringpool_str2223[sizeof("ASSOCRESTOREENTITYSTATEACTIONBODY")];
+    char stringpool_str2229[sizeof("AEC_DIMENSION_GROUP")];
+    char stringpool_str2236[sizeof("AEC_WINDOW_ASSEMBLY_STYLE")];
+    char stringpool_str2242[sizeof("ANGDIMOBJECTCONTEXTDATA")];
+    char stringpool_str2246[sizeof("AEC_AECDBDISPREPWALLPLAN50")];
+    char stringpool_str2250[sizeof("AEC_DISP_REP_STAIR_PLAN_50")];
+    char stringpool_str2251[sizeof("AECC_POINTVIEW")];
+    char stringpool_str2253[sizeof("BLOCKROTATEACTION")];
+    char stringpool_str2254[sizeof("AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION")];
+    char stringpool_str2255[sizeof("AEC_ANCHOR_EXTENDED_TAG_TO_ENT")];
+    char stringpool_str2259[sizeof("VX_CONTROL")];
+    char stringpool_str2271[sizeof("VERTEX_PFACE")];
+    char stringpool_str2274[sizeof("ASSOCVALUEDEPENDENCY")];
+    char stringpool_str2280[sizeof("ASSOCARRAYRECTANGULARPARAMETERS")];
+    char stringpool_str2283[sizeof("VERTEX_2D")];
+    char stringpool_str2288[sizeof("DWFUNDERLAY")];
+    char stringpool_str2295[sizeof("ASSOCARRAYACTIONBODY")];
+    char stringpool_str2297[sizeof("ASSOC3POINTANGULARDIMACTIONBODY")];
+    char stringpool_str2311[sizeof("EXTRUDEDSURFACE")];
+    char stringpool_str2312[sizeof("AEC_AECDBDISPREPBDGELEVLINEPLAN50")];
+    char stringpool_str2313[sizeof("AEC_AECDBDISPREPBDGELEVLINEPLAN100")];
+    char stringpool_str2322[sizeof("GROUND_PLANE_BACKGROUND")];
+    char stringpool_str2325[sizeof("AEC_AECDBDISPREPBDGSECTIONLINEPLAN50")];
+    char stringpool_str2326[sizeof("AEC_AECDBDISPREPBDGSECTIONLINEPLAN100")];
+    char stringpool_str2331[sizeof("OBJECT_PTR")];
+    char stringpool_str2352[sizeof("AEC_AECDBDISPREPCURTAINWALLUNITPLAN50")];
+    char stringpool_str2353[sizeof("AEC_AECDBDISPREPCURTAINWALLUNITPLAN100")];
+    char stringpool_str2359[sizeof("BLOCKPOLARPARAMETER")];
+    char stringpool_str2363[sizeof("AECS_DISP_PROPS_MEMBER_PROJECTED")];
+    char stringpool_str2371[sizeof("IMAGE_BACKGROUND")];
+    char stringpool_str2375[sizeof("AEC_ROOFSLABEDGE_STYLE")];
+    char stringpool_str2385[sizeof("PDFDEFINITION")];
+    char stringpool_str2388[sizeof("ACMESTATEMGR")];
+    char stringpool_str2389[sizeof("AEC_DISP_REP_CONFIG")];
+    char stringpool_str2396[sizeof("AEC_DB_DISP_REP_DIM_GROUP_PLAN50")];
+    char stringpool_str2397[sizeof("AEC_DB_DISP_REP_DIM_GROUP_PLAN100")];
+    char stringpool_str2402[sizeof("ALDIMOBJECTCONTEXTDATA")];
+    char stringpool_str2403[sizeof("ANNOTSCALEOBJECTCONTEXTDATA")];
+    char stringpool_str2405[sizeof("PARTIAL_VIEWING_INDEX")];
+    char stringpool_str2407[sizeof("HATCH")];
+    char stringpool_str2421[sizeof("ASSOCNETWORKSURFACEACTIONBODY")];
+    char stringpool_str2425[sizeof("MLEADEROBJECTCONTEXTDATA")];
+    char stringpool_str2427[sizeof("RADIMOBJECTCONTEXTDATA")];
+    char stringpool_str2430[sizeof("AECS_DISP_PROPS_MEMBER_PLAN_SKETCH")];
+    char stringpool_str2433[sizeof("AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL")];
+    char stringpool_str2437[sizeof("AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN")];
+    char stringpool_str2446[sizeof("VERTEX_PFACE_FACE")];
+    char stringpool_str2455[sizeof("AEC_DISPROPSMASSGROUPPLANCOMMON")];
+    char stringpool_str2456[sizeof("AEC_DISP_REP_ANCHOR_TAG_TO_ENT")];
+    char stringpool_str2469[sizeof("AEC_MASS_GROUP")];
+    char stringpool_str2485[sizeof("AEC_2DSECTION_STYLE")];
+    char stringpool_str2492[sizeof("AEC_DISP_REP_MVBLOCK_REF_RCP")];
+    char stringpool_str2494[sizeof("AEC_DISP_REP_MVBLOCK_REF_MODEL")];
+    char stringpool_str2501[sizeof("AEC_DISPREPAECDBDISPREPMASSELEMPLAN50")];
+    char stringpool_str2502[sizeof("AEC_DISPREPAECDBDISPREPMASSELEMPLAN100")];
+    char stringpool_str2503[sizeof("AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL")];
+    char stringpool_str2507[sizeof("AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN")];
+    char stringpool_str2511[sizeof("ATTRIB")];
+    char stringpool_str2512[sizeof("ASSOCARRAYMODIFYACTIONBODY")];
+    char stringpool_str2518[sizeof("ASSOCSWEPTSURFACEACTIONBODY")];
+    char stringpool_str2526[sizeof("AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN")];
+    char stringpool_str2530[sizeof("AEC_DISPREPAECDBDISPREPOPENINGPLAN50")];
+    char stringpool_str2531[sizeof("AEC_DISPREPAECDBDISPREPOPENINGPLAN100")];
+    char stringpool_str2533[sizeof("VIEWPORT")];
+    char stringpool_str2537[sizeof("DIMSTYLE_CONTROL")];
+    char stringpool_str2541[sizeof("AEC_DIMGROUP_OVERRIDE_CONTAINER")];
+    char stringpool_str2551[sizeof("ASSOCALIGNEDDIMACTIONBODY")];
+    char stringpool_str2556[sizeof("AEC_LAYOUT_CURVE")];
+    char stringpool_str2563[sizeof("DGNDEFINITION")];
+    char stringpool_str2564[sizeof("RENDERSETTINGS")];
+    char stringpool_str2573[sizeof("ASSOCMLEADERACTIONBODY")];
+    char stringpool_str2587[sizeof("AEC_VOLUME_LAYOUT_TOOL")];
+    char stringpool_str2600[sizeof("AEC_BLOCK_REF_PATH")];
+    char stringpool_str2629[sizeof("AEC_DISP_PROPS_WINDOW_PLAN_50")];
+    char stringpool_str2633[sizeof("IMAGEDEF")];
+    char stringpool_str2645[sizeof("AEC_DISP_PROPS_WINDOW_PLAN_100")];
+    char stringpool_str2657[sizeof("CURVEPATH")];
+    char stringpool_str2662[sizeof("CONTEXTDATAMANAGER")];
+    char stringpool_str2672[sizeof("DETAILVIEWSTYLE")];
+    char stringpool_str2675[sizeof("AEC_WINDOW_ASSEMBLY")];
+    char stringpool_str2686[sizeof("BLOCKVERTICALCONSTRAINTPARAMETER")];
+    char stringpool_str2707[sizeof("BLOCKFLIPACTION")];
+    char stringpool_str2711[sizeof("AEC_OBJECT")];
+    char stringpool_str2714[sizeof("AECC_GRADEVIEW")];
+    char stringpool_str2719[sizeof("AEC_VARS_STRUCTUREBASE")];
+    char stringpool_str2720[sizeof("AEC_CLASSIFICATION_SYSTEM_DEF")];
+    char stringpool_str2723[sizeof("AEC_AECSDBDISPREPMEMBERPLAN50")];
+    char stringpool_str2724[sizeof("AEC_MASKBLOCK_REF")];
+    char stringpool_str2739[sizeof("AEC_AECSDBDISPREPMEMBERPLAN100")];
+    char stringpool_str2740[sizeof("AEC_SCHEDULE_TABLE")];
+    char stringpool_str2746[sizeof("AEC_SCHEDULE_TABLE_STYLE")];
+    char stringpool_str2754[sizeof("AEC_MASKBLOCK_DEF")];
+    char stringpool_str2762[sizeof("AEC_CLIP_VOLUME_RESULT")];
+    char stringpool_str2772[sizeof("BLOCKXYGRIP")];
+    char stringpool_str2783[sizeof("ATTDEF")];
+    char stringpool_str2785[sizeof("AEC_AECDBDISPREPAREAGROUP50")];
+    char stringpool_str2787[sizeof("NURBSURFACE")];
+    char stringpool_str2790[sizeof("FLIPPARAMETERENTITY")];
+    char stringpool_str2800[sizeof("AEC_AECDBDISPREPSPACEPLAN50")];
+    char stringpool_str2805[sizeof("DIMENSION_ANG3PT")];
+    char stringpool_str2807[sizeof("GEOPOSITIONMARKER")];
+    char stringpool_str2809[sizeof("AEC_LAYERKEY_STYLE")];
+    char stringpool_str2815[sizeof("AEC_AECDBDISPREPROOFPLAN100")];
+    char stringpool_str2820[sizeof("AEC_AECDBDISPREPSLABPLAN100")];
+    char stringpool_str2838[sizeof("ASSOCBLENDSURFACEACTIONBODY")];
+    char stringpool_str2848[sizeof("UNKNOWN_ENT")];
+    char stringpool_str2859[sizeof("BLOCKPOLARSTRETCHACTION")];
+    char stringpool_str2867[sizeof("BLOCKALIGNEDCONSTRAINTPARAMETER")];
+    char stringpool_str2869[sizeof("ASSOCPATCHSURFACEACTIONBODY")];
+    char stringpool_str2892[sizeof("AECC_CONTOURVIEW")];
+    char stringpool_str2907[sizeof("BLOCKANGULARCONSTRAINTPARAMETER")];
+    char stringpool_str2918[sizeof("BLOCKALIGNMENTGRIP")];
+    char stringpool_str2921[sizeof("ASSOCROTATEDDIMACTIONBODY")];
+    char stringpool_str2941[sizeof("AEC_SCHEDULE_DATA_FORMAT")];
+    char stringpool_str2942[sizeof("DMDIMOBJECTCONTEXTDATA")];
+    char stringpool_str2960[sizeof("BLOCKHORIZONTALCONSTRAINTPARAMETER")];
+    char stringpool_str2972[sizeof("AEC_DISP_REP_CURTAIN_WALL_UNIT")];
+    char stringpool_str2984[sizeof("AEC_MATERIAL_DEF")];
+    char stringpool_str2985[sizeof("POLARGRIPENTITY")];
+    char stringpool_str2998[sizeof("ASSOCTRIMSURFACEACTIONBODY")];
+    char stringpool_str3021[sizeof("XYGRIPENTITY")];
+    char stringpool_str3026[sizeof("POINTCLOUDDEFEX")];
+    char stringpool_str3030[sizeof("BLOCKUSERPARAMETER")];
+    char stringpool_str3038[sizeof("AEC_DISP_REP_DOOR_PLAN_50")];
+    char stringpool_str3054[sizeof("NAVISWORKSMODELDEF")];
+    char stringpool_str3057[sizeof("AEC_VARS_MUNICH")];
+    char stringpool_str3064[sizeof("LOFTEDSURFACE")];
+    char stringpool_str3066[sizeof("AEC_PROFILE_DEF")];
+    char stringpool_str3068[sizeof("AEC_DISP_PROPS_WALL_GRAPH")];
+    char stringpool_str3072[sizeof("AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL")];
+    char stringpool_str3075[sizeof("AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP")];
+    char stringpool_str3080[sizeof("AEC_CURTAIN_WALL_UNIT_STYLE")];
+    char stringpool_str3081[sizeof("AEC_DISP_REP_RAILING_PLAN_50")];
+    char stringpool_str3094[sizeof("BLKREFOBJECTCONTEXTDATA")];
+    char stringpool_str3097[sizeof("AEC_DISP_REP_RAILING_PLAN_100")];
+    char stringpool_str3104[sizeof("AEC_CURTAIN_WALL_UNIT")];
+    char stringpool_str3106[sizeof("AEC_CURTAIN_WALL_LAYOUT")];
+    char stringpool_str3112[sizeof("AEC_CURTAIN_WALL_LAYOUT_STYLE")];
+    char stringpool_str3121[sizeof("AEC_DISP_REP_ANCHOR_BUB_TO_GRID")];
+    char stringpool_str3135[sizeof("AEC_DISP_PROPS_DOOR_PLAN_50")];
+    char stringpool_str3140[sizeof("BLOCKFLIPPARAMETER")];
+    char stringpool_str3146[sizeof("VERTEX_MESH")];
+    char stringpool_str3151[sizeof("DWFDEFINITION")];
+    char stringpool_str3160[sizeof("AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING")];
+    char stringpool_str3167[sizeof("AEC_ANCHORTOREFFREETRANSOPENING")];
+    char stringpool_str3194[sizeof("REVOLVEDSURFACE")];
+    char stringpool_str3205[sizeof("AEC_DISP_REP_WINDOW_PLAN_50")];
+    char stringpool_str3220[sizeof("BLOCKPOINTPARAMETER")];
+    char stringpool_str3229[sizeof("AEC_DISP_REP_MVBLOCK_REF")];
+    char stringpool_str3236[sizeof("AECS_DISP_REP_MEMBER_PROJECTED")];
+    char stringpool_str3252[sizeof("TABLEGEOMETRY")];
+    char stringpool_str3281[sizeof("DICTIONARYWDFLT")];
+    char stringpool_str3283[sizeof("TVDEVICEPROPERTIES")];
+    char stringpool_str3284[sizeof("WIPEOUTVARIABLES")];
+    char stringpool_str3305[sizeof("VBA_PROJECT")];
+    char stringpool_str3307[sizeof("MTEXTOBJECTCONTEXTDATA")];
+    char stringpool_str3386[sizeof("BLOCKGRIPLOCATIONCOMPONENT")];
+    char stringpool_str3402[sizeof("ASSOCEDGEFILLETACTIONBODY")];
+    char stringpool_str3416[sizeof("POLYLINE_MESH")];
+    char stringpool_str3428[sizeof("AEC_OBJECT_GEOMETRY_VERSION_CONTAINER")];
+    char stringpool_str3451[sizeof("AECS_DISP_REP_MEMBER_ELEVATION_DETAIL")];
+    char stringpool_str3456[sizeof("AECS_DISP_REP_MEMBER_ELEVATION_DESIGN")];
+    char stringpool_str3496[sizeof("ASSOCPOINTREFACTIONPARAM")];
+    char stringpool_str3508[sizeof("AECS_DISP_REP_MEMBER_PLAN_SKETCH")];
+    char stringpool_str3535[sizeof("AEC_DISP_ROPS_STAIR_PLAN_50")];
+    char stringpool_str3544[sizeof("AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT")];
+    char stringpool_str3546[sizeof("AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50")];
+    char stringpool_str3547[sizeof("AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100")];
+    char stringpool_str3561[sizeof("AEC_AECDBDISPREPWALLPLAN100")];
+    char stringpool_str3565[sizeof("AEC_DISP_REP_STAIR_PLAN_100")];
+    char stringpool_str3586[sizeof("AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50")];
+    char stringpool_str3587[sizeof("AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100")];
+    char stringpool_str3656[sizeof("AEC_MVBLOCK_REF")];
+    char stringpool_str3686[sizeof("AEC_MVBLOCK_DEF")];
+    char stringpool_str3687[sizeof("MOTIONPATH")];
+    char stringpool_str3695[sizeof("VISIBILITYGRIPENTITY")];
+    char stringpool_str3709[sizeof("BLOCKFLIPGRIP")];
+    char stringpool_str3773[sizeof("XYPARAMETERENTITY")];
+    char stringpool_str3778[sizeof("BLOCKVISIBILITYPARAMETER")];
+    char stringpool_str3933[sizeof("ASSOCREVOLVEDSURFACEACTIONBODY")];
+    char stringpool_str4011[sizeof("BREAKPOINTREF")];
+    char stringpool_str4049[sizeof("UNKNOWN_OBJ")];
+    char stringpool_str4055[sizeof("VX_TABLE_RECORD")];
+    char stringpool_str4073[sizeof("EVALUATION_GRAPH")];
+    char stringpool_str4085[sizeof("AEC_AECDBDISPREPAREAGROUP100")];
+    char stringpool_str4100[sizeof("AEC_AECDBDISPREPSPACEPLAN100")];
+    char stringpool_str4141[sizeof("LAYOUTPRINTCONFIG")];
+    char stringpool_str4254[sizeof("AEC_CVSECTIONVIEW")];
+    char stringpool_str4390[sizeof("GRADIENT_BACKGROUND")];
+    char stringpool_str4406[sizeof("ASSOCEXTENDSURFACEACTIONBODY")];
+    char stringpool_str4435[sizeof("AEC_DISP_PROPS_DOOR_PLAN_100")];
+    char stringpool_str4460[sizeof("AEC_DISP_REP_BDG_SECTION_SUBDIV")];
+    char stringpool_str4478[sizeof("AEC_CLEANUP_GROUP_DEF")];
+    char stringpool_str4505[sizeof("AEC_DISP_REP_WINDOW_PLAN_100")];
+    char stringpool_str4600[sizeof("VISIBILITYPARAMETERENTITY")];
+    char stringpool_str4603[sizeof("MTEXTATTRIBUTEOBJECTCONTEXTDATA")];
+    char stringpool_str4684[sizeof("ASSOCLOFTEDSURFACEACTIONBODY")];
+    char stringpool_str4699[sizeof("ASSOCOFFSETSURFACEACTIONBODY")];
+    char stringpool_str4739[sizeof("ASSOCEXTRUDEDSURFACEACTIONBODY")];
+    char stringpool_str4835[sizeof("AEC_DISP_ROPS_STAIR_PLAN_100")];
+    char stringpool_str4842[sizeof("BLOCKVISIBILITYGRIP")];
+    char stringpool_str4888[sizeof("FCFOBJECTCONTEXTDATA")];
+    char stringpool_str5006[sizeof("ASSOCFILLETSURFACEACTIONBODY")];
+    char stringpool_str5042[sizeof("TEXTOBJECTCONTEXTDATA")];
+    char stringpool_str5605[sizeof("SKYLIGHT_BACKGROUND")];
   };
 static const struct stringpool_t stringpool_contents =
   {
-    "SOLID",
-    "RAY",
-    "MINSERT",
-    "ARC",
-    "ROTATIONGRIPENTITY",
-    "ASSOCARRAYPATHPARAMETERS",
-    "ASSOCARRAYPOLARPARAMETERS",
-    "ASSOCARRAYMODIFYPARAMETERS",
-    "TEXT",
-    "ASSOCARRAYACTIONBODY",
-    "ASSOCARRAYRECTANGULARPARAMETERS",
-    "ROTATIONPARAMETERENTITY",
-    "ARCALIGNEDTEXT",
-    "ASSOCARRAYMODIFYACTIONBODY",
-    "ASSOCRESTOREENTITYSTATEACTIONBODY",
-    "RENDERENTRY",
-    "ASSOCOBJECTACTIONPARAM",
-    "DIMASSOC",
-    "LOAD",
-    "TRACE",
-    "SEQEND",
-    "RENDERENVIRONMENT",
-    "REPEAT",
-    "RADIMOBJECTCONTEXTDATA",
-    "DATATABLE",
-    "LAYOUT",
-    "DMDIMOBJECTCONTEXTDATA",
-    "TOLERANCE",
-    "STYLE",
-    "CAMERA",
-    "DBCOLOR",
-    "DATALINK",
-    "BODY",
-    "LAYER",
-    "DYNAMICBLOCKPURGEPREVENTER",
-    "3DSOLID",
-    "TABLE",
-    "LEADER",
-    "SECTION_MANAGER",
-    "LINE",
-    "SCALE",
-    "DYNAMICBLOCKPROXYNODE",
     "ELLIPSE",
-    "ORDDIMOBJECTCONTEXTDATA",
-    "SECTION_SETTINGS",
-    "MATERIAL",
-    "RASTERVARIABLES",
-    "CIRCLE",
-    "DICTIONARYVAR",
-    "DICTIONARY",
-    "ALDIMOBJECTCONTEXTDATA",
-    "DICTIONARYWDFLT",
-    "APPID",
-    "3DLINE",
-    "3DFACE",
-    "ASSOCPERSSUBENTMANAGER",
-    "UCS",
-    "DUMMY",
-    "TABLECONTENT",
-    "TABLESTYLE",
-    "MLEADERSTYLE",
-    "ASSOCOSNAPPOINTREFACTIONPARAM",
-    "BLOCK",
-    "ASSOCACTIONPARAM",
-    "ACIDBLOCKREFERENCE",
-    "OBJECT_PTR",
     "SPLINE",
-    "ACMESCOPE",
-    "ASSOCROTATEDDIMACTIONBODY",
-    "ATTRIB",
-    "RAPIDRTRENDERSETTINGS",
-    "LEADEROBJECTCONTEXTDATA",
-    "ASSOCASMBODYACTIONPARAM",
-    "INSERT",
-    "RENDERGLOBAL",
-    "SPATIAL_FILTER",
-    "MENTALRAYRENDERSETTINGS",
-    "LTYPE",
-    "LINEARPARAMETERENTITY",
-    "SORTENTSTABLE",
-    "ASSOCORDINATEDIMACTIONBODY",
-    "ASSOCCOMPOUNDACTIONPARAM",
-    "ASSOCDIMDEPENDENCYBODY",
-    "ACMESTATEMGR",
-    "ASSOCDEPENDENCY",
-    "LINEARGRIPENTITY",
-    "MLINE",
-    "BREAKDATA",
-    "BLOCKRADIALCONSTRAINTPARAMETER",
-    "PERSUBENTMGR",
     "OLE2FRAME",
-    "ENDBLK",
-    "BLOCKLINEARPARAMETER",
-    "SUN",
-    "BASEPOINTPARAMETERENTITY",
-    "BLOCKLINEARCONSTRAINTPARAMETER",
-    "ASSOCPLANESURFACEACTIONBODY",
-    "ANGDIMOBJECTCONTEXTDATA",
-    "POINT",
-    "CELLSTYLEMAP",
-    "SUNSTUDY",
-    "ASSOCNETWORK",
-    "ASSOCPATHACTIONPARAM",
-    "PDFUNDERLAY",
-    "MLINESTYLE",
-    "ASSOCACTION",
-    "ANNOTSCALEOBJECTCONTEXTDATA",
-    "ACSH_TORUS_CLASS",
-    "ACSH_SPHERE_CLASS",
-    "LIGHT",
-    "ASSOCEDGEACTIONPARAM",
-    "ASSOC2DCONSTRAINTGROUP",
-    "ASSOCNETWORKSURFACEACTIONBODY",
-    "MULTILEADER",
-    "BLOCKDIAMETRICCONSTRAINTPARAMETER",
-    "BLOCKPOLARPARAMETER",
-    "ASSOCEXTRUDEDSURFACEACTIONBODY",
-    "BLOCKPARAMDEPENDENCYBODY",
-    "REGION",
-    "BLOCKROTATIONPARAMETER",
-    "BLOCKSTRETCHACTION",
-    "RTEXT",
-    "ASSOCEDGECHAMFERACTIONBODY",
-    "ASSOCEXTENDSURFACEACTIONBODY",
-    "MTEXT",
-    "BLOCKARRAYACTION",
-    "ASSOCSWEPTSURFACEACTIONBODY",
-    "DIMSTYLE",
-    "ASSOCFACEACTIONPARAM",
-    "ASSOCMLEADERACTIONBODY",
-    "BLOCKLINEARGRIP",
-    "PLANESURFACE",
-    "RENDERSETTINGS",
-    "FIELD",
-    "XRECORD",
-    "LIGHTLIST",
-    "SHAPE",
-    "ASSOCFILLETSURFACEACTIONBODY",
-    "ASSOC3POINTANGULARDIMACTIONBODY",
-    "ACMECOMMANDHISTORY",
-    "MTEXTOBJECTCONTEXTDATA",
-    "BLOCKBASEPOINTPARAMETER",
-    "BLOCKREPRESENTATION",
-    "IMAGE",
-    "ACSH_BOX_CLASS",
+    "LEADER",
+    "LINE",
     "ENDREP",
-    "CONTEXTDATAMANAGER",
-    "POINTPARAMETERENTITY",
-    "ACSH_PYRAMID_CLASS",
-    "DIMSTYLE_CONTROL",
-    "GEODATA",
-    "BLOCKPOLARGRIP",
-    "BLOCKSCALEACTION",
-    "ASSOCBLENDSURFACEACTIONBODY",
-    "BLOCKROTATIONGRIP",
-    "ASSOCOFFSETSURFACEACTIONBODY",
-    "FIELDLIST",
-    "POINTCLOUD",
-    "IDBUFFER",
-    "POINTCLOUDDEF_REACTOR",
-    "POLYLINE_2D",
-    "BLOCKHORIZONTALCONSTRAINTPARAMETER",
-    "TEXTOBJECTCONTEXTDATA",
-    "BLOCKROTATEACTION",
-    "BLOCKPOLARSTRETCHACTION",
-    "XYGRIPENTITY",
-    "BLOCKPROPERTIESTABLE",
-    "ACSH_CYLINDER_CLASS",
-    "BLOCKLOOKUPPARAMETER",
-    "SOLID_BACKGROUND",
-    "PLOTSETTINGS",
-    "INDEX",
-    "PLACEHOLDER",
-    "ASSOCLOFTEDSURFACEACTIONBODY",
-    "BLOCKANGULARCONSTRAINTPARAMETER",
-    "MESH",
-    "HATCH",
-    "MTEXTATTRIBUTEOBJECTCONTEXTDATA",
-    "ACSH_BOOLEAN_CLASS",
-    "POLYLINE_3D",
-    "ASSOCPATCHSURFACEACTIONBODY",
-    "ASSOCTRIMSURFACEACTIONBODY",
-    "BLKREFOBJECTCONTEXTDATA",
-    "ASSOCGEOMDEPENDENCY",
-    "PARTIAL_VIEWING_INDEX",
-    "DGNUNDERLAY",
-    "ACSH_HISTORY_CLASS",
-    "XLINE",
-    "EXTRUDEDSURFACE",
-    "BLOCKXYPARAMETER",
-    "_3DSOLID",
-    "DIMENSION_RADIUS",
-    "POINTCLOUDCOLORMAP",
-    "IBL_BACKGROUND",
-    "DIMENSION_LINEAR",
-    "DIMENSION_DIAMETER",
-    "DIMENSION_ANG3PT",
-    "DIMENSION_ALIGNED",
-    "ASSOCVARIABLE",
-    "BLOCKPROPERTIESTABLEGRIP",
-    "ACSH_EXTRUSION_CLASS",
-    "ASSOCVERTEXACTIONPARAM",
-    "HELIX",
-    "DIMENSION_ORDINATE",
-    "POLYLINE_PFACE",
-    "ASSOCVALUEDEPENDENCY",
-    "GROUND_PLANE_BACKGROUND",
-    "ALIGNMENTPARAMETERENTITY",
-    "BLOCKLOOKUPGRIP",
-    "LAYOUTPRINTCONFIG",
-    "PDFDEFINITION",
-    "ASSOCEDGEFILLETACTIONBODY",
-    "TABLEGEOMETRY",
-    "GROUP",
-    "FLIPPARAMETERENTITY",
-    "SECTIONVIEWSTYLE",
-    "CSACDOCUMENTOPTIONS",
-    "ASSOCREVOLVEDSURFACEACTIONBODY",
-    "BLOCKLOOKUPACTION",
-    "ATTDEF",
-    "ACSH_FILLET_CLASS",
-    "GRADIENT_BACKGROUND",
-    "STYLE_CONTROL",
-    "ASSOCPOINTREFACTIONPARAM",
-    "VPORT",
-    "SECTIONOBJECT",
-    "SKYLIGHT_BACKGROUND",
-    "GEOPOSITIONMARKER",
-    "SPATIAL_INDEX",
-    "LONG_TRANSACTION",
-    "LAYER_CONTROL",
-    "ASSOCALIGNEDDIMACTIONBODY",
-    "SWEPTSURFACE",
-    "WIPEOUT",
-    "DWFUNDERLAY",
+    "APPID",
+    "LOAD",
+    "AEC_GEO",
+    "SOLID",
+    "PLANESURFACE",
+    "SCALE",
+    "AEC_OPENINGBASE",
+    "3DLINE",
+    "AEC_SLICE",
+    "AEC_SPACE",
+    "AEC_BDG_ELEVLINE",
+    "AEC_DOOR",
+    "CIRCLE",
+    "AEC_REF_DOC",
+    "AEC_SLABBASE",
+    "ARC",
+    "AEC_DOOR_STYLE",
+    "SPATIAL_FILTER",
+    "AEC_SLAB_STYLE",
+    "AEC_POLYGON",
+    "AEC_OPENFILLER",
+    "AECC_CONTOUR",
+    "AEC_ANCHOR",
+    "AEC_AECDBAREAPROPOSALNAMES",
+    "AEC_BDG_SECTION",
     "_3DLINE",
-    "POLYLINE_MESH",
-    "FLIPGRIPENTITY",
-    "OLEFRAME",
-    "XYPARAMETERENTITY",
-    "MPOLYGON",
-    "RADIMLGOBJECTCONTEXTDATA",
-    "DIMENSION_ANG2LN",
-    "ACSH_CHAMFER_CLASS",
-    "ACSH_CONE_CLASS",
-    "ACSH_SWEEP_CLASS",
-    "APPID_CONTROL",
-    "MOTIONPATH",
-    "BLOCKVERTICALCONSTRAINTPARAMETER",
-    "UCS_CONTROL",
-    "BLOCKUSERPARAMETER",
-    "MLEADEROBJECTCONTEXTDATA",
-    "POINTCLOUDDEF",
-    "REVOLVEDSURFACE",
-    "NAVISWORKSMODEL",
-    "BLOCK_CONTROL",
-    "POINTPATH",
-    "POINTCLOUDEX",
-    "POINTCLOUDDEFEX",
-    "LTYPE_CONTROL",
-    "POINTCLOUDDEF_REACTOR_EX",
-    "IMAGEDEF_REACTOR",
-    "BLOCKPOINTPARAMETER",
-    "BLOCKVISIBILITYPARAMETER",
+    "SEQEND",
+    "AEC_AECDBDISPREPSPACEBOUNDARYXSECTION",
+    "AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION",
+    "POINTCLOUD",
+    "AEC_DISP_REP",
+    "AEC_BDG_SECTIONLINE",
+    "AEC_AECDBAREAMODIFIER",
+    "3DSOLID",
+    "_3DSOLID",
     "_3DFACE",
-    "BLOCKALIGNMENTPARAMETER",
-    "LAYER_INDEX",
-    "JUMP",
-    "BLOCKALIGNEDCONSTRAINTPARAMETER",
+    "AEC_DISP_PROPS",
+    "ACIDBLOCKREFERENCE",
+    "AEC_AECDBDISPREPSPACEXSECTION",
+    "AEC_ANCHOR_RAILING_TO_STAIR",
+    "AEC_ANCHOR_LEAD_ENT_TO_NODE",
+    "ACSH_CONE_CLASS",
+    "AEC_DISPREPRAILINGXSECTION",
+    "AECMX_DB_DISP_REP_DIM_GROUP",
+    "AEC_DISPROPSOPENINGSILLPLAN",
+    "AEC_DISP_REP_WALL",
+    "AEC_DISP_REP_OPENINGBASE",
+    "AEC_DISP_PROPS_SLICE",
+    "AEC_DISP_REP_OPENING_MODEL",
+    "AEC_DISP_REP_ZONE",
+    "AEC_DISP_REP_WALL_MODEL",
+    "AEC_DISP_REP_WALL_RCP",
+    "AEC_DISP_REP_WALL_PLAN",
+    "AEC_DISP_PROPS_SLAB_PLAN",
+    "AEC_DISP_PROPS_SPACE_MODEL",
+    "ACSH_SPHERE_CLASS",
+    "AEC_DISP_PROPS_POLYGON_MODEL",
+    "AEC_DISP_PROPS_LAYOUT_CURVE",
+    "AEC_DISP_PROPS_AREAGROUP",
+    "AEC_DISP_PROPS_SPACE_PLAN",
+    "AEC_DISP_PROPS_AREA",
+    "AEC_DISP_PROPS_OPENINGBASE",
+    "AEC_DISP_PROPS_RAILING_PLAN",
+    "AEC_DISP_REP_AREAGROUP",
+    "AEC_DISP_PROPS_RAILING_MODEL",
+    "AEC_DISP_REP_AREA",
+    "AEC_DISP_PROPS_2D_SECTION",
+    "AEC_DISP_REP_DOOR_MODEL",
+    "AEC_DISP_REP_DOOR_NOMINAL",
+    "AEC_DISP_REP_DOOR_RCP",
+    "AEC_DISP_REP_DOOR_PLAN",
+    "AEC_DISP_PROPS_ROOFSLAB_PLAN",
+    "AEC_DISP_PROPS_ZONE",
+    "AEC_DISP_PROPS_DOOR_NOMINAL",
+    "AEC_DISP_REP_CLIP_VOLUME",
+    "AEC_DISP_PROPS_CAMERA",
+    "AEC_DISP_REP_DOOR",
+    "AEC_DISP_REP_SPACE",
+    "AEC_DISP_PROPS_DOOR",
+    "AEC_DISP_REP_MASS_GROUP",
+    "AEC_DISP_REP_SPACE_MODEL",
+    "AEC_DISP_REP_SPACE_VOLUME",
+    "AEC_DISP_REP_RAILING_MODEL",
+    "AEC_DISP_REP_SPACE_RCP",
+    "AEC_DISP_REP_SPACE_PLAN",
+    "AEC_DISP_REP_RAILING_PLAN",
+    "AEC_DISP_REP_MASS_ELEM_MODEL",
+    "AEC_DISP_REP_DISPLAYTHEME",
+    "LAYER",
+    "AEC_DISP_PROPS_DISPLAYTHEME",
+    "AEC_DISP_REP_MASS_GROUP_PLAN",
+    "AEC_DISP_REP_MASS_GROUP_RCP",
+    "AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN",
+    "AEC_DISP_PROPS_SPACE_DECOMPOSED",
+    "AEC_DISP_REP_SLICE",
+    "AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN",
+    "AEC_DISP_PROPS_POLYGON_TRUECOLOUR",
+    "AEC_DISP_REP_WINDOW_MODEL",
+    "AEC_DISP_REP_WINDOW_RCP",
+    "AEC_DISP_REP_WINDOW_PLAN",
+    "AEC_DISP_REP_WINDOW_NOMINAL",
+    "TRACE",
+    "AEC_DISP_REP_MASS_ELEM_RCP",
+    "AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL",
+    "AEC_DISP_PROPS_PROFILEBASED",
+    "RENDERENTRY",
+    "AEC_DISP_REP_AREA_DECOMPOSED",
+    "AEC_DISP_REP_RAILING_PLAN_COMMON",
+    "AEC_DISP_REP_SPACE_DECOMPOSED",
+    "AEC_DISP_REP_CEILING_GRID",
+    "AEC_DISP_PROPS_LAYOUT_GRID2D",
+    "POINT",
+    "AEC_DISP_REP_2D_SECTION",
+    "TOLERANCE",
+    "MLINE",
+    "AEC_DISP_REP_CLIP_VOLUME_PLAN",
+    "SORTENTSTABLE",
+    "IMAGE",
+    "AEC_DISP_PROPS_DOOR_PLAN_GER",
+    "AEC_POINT",
+    "AEC_WALL",
+    "AEC_DISP_REP_CEILING_GRID_RCP",
+    "AEC_LAYOUT_TOOL",
+    "AEC_VARS",
+    "AEC_DISP_ROPS_RAILING_PLAN_COMMON",
+    "CAMERA",
+    "APPID_CONTROL",
+    "AECS_MEMBER",
+    "AEC_DISP_REP_DOOR_THRESHOLD_PLAN",
+    "AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN",
+    "AEC_DISP_REP_CLIP_VOLUME_MODEL",
+    "AEC_DIM_STYLE",
+    "AEC_DISP_REP_WINDOW_SILL_PLAN",
+    "AEC_ENDCAP_STYLE",
+    "AEC_WALL_STYLE",
+    "AEC_DISP_PROPS_LAYOUT_GRID3D",
+    "AEC_POLYGON_STYLE",
+    "MLINESTYLE",
+    "ASSOCDIMDEPENDENCYBODY",
     "PROXY_ENTITY",
-    "BLOCKXYGRIP",
-    "DGNDEFINITION",
-    "ARC_DIMENSION",
-    "BLOCKMOVEACTION",
-    "ACSH_WEDGE_CLASS",
-    "IMAGE_BACKGROUND",
-    "ACSH_REVOLVE_CLASS",
-    "BLOCK_HEADER",
-    "TVDEVICEPROPERTIES",
-    "FCFOBJECTCONTEXTDATA",
-    "VERTEX_3D",
+    "LEADEROBJECTCONTEXTDATA",
     "PROXY_OBJECT",
-    "BLOCKVISIBILITYGRIP",
-    "NURBSURFACE",
-    "VISUALSTYLE",
-    "LOFTEDSURFACE",
-    "BLOCKALIGNMENTGRIP",
-    "VERTEX_2D",
-    "VERTEX_PFACE",
-    "VERTEX_PFACE_FACE",
-    "LAYER_FILTER",
-    "NAVISWORKSMODELDEF",
-    "DWFDEFINITION",
-    "BREAKPOINTREF",
-    "POLARGRIPENTITY",
-    "VBA_PROJECT",
-    "VISIBILITYGRIPENTITY",
-    "VISIBILITYPARAMETERENTITY",
-    "ACSH_BREP_CLASS",
-    "IMAGEDEF",
-    "LARGE_RADIAL_DIMENSION",
-    "GEOMAPIMAGE",
-    "BLOCKFLIPPARAMETER",
-    "ACSH_LOFT_CLASS",
-    "BLOCKGRIPLOCATIONCOMPONENT",
-    "BLOCKFLIPACTION",
-    "LWPOLYLINE",
-    "VX_CONTROL",
-    "DETAILVIEWSTYLE",
+    "AEC_DC_CONTENT",
+    "AEC_AECDBDISPREPROOFXSECTION",
+    "ASSOCARRAYPOLARPARAMETERS",
+    "AEC_AECDBDISPREPSLABXSECTION",
+    "AEC_2D_SECTION",
+    "AEC_AECDBDISPREPDOORXSECTION",
+    "ASSOC2DCONSTRAINTGROUP",
+    "ACMESCOPE",
+    "ACSH_TORUS_CLASS",
+    "AEC_SPACE_STYLES",
+    "AECS_MEMBER_NODE_SHAPE",
+    "POINTCLOUDCOLORMAP",
+    "DIMASSOC",
+    "AEC_LAYOUT_GRID2D",
+    "AEC_ANCHOR_ENT_TO_WALL",
+    "AEC_ANCHOR_ENT_TO_CURVE",
+    "ACSH_CYLINDER_CLASS",
+    "ACSH_PYRAMID_CLASS",
+    "DIMENSION_LINEAR",
+    "AEC_DISP_PROPS_ENT",
+    "SUN",
+    "AEC_DISP_REP_POLYGON",
+    "AEC_DISP_REP_POLYGON_MODEL",
+    "AEC_LAYOUT_GRID3D",
+    "AEC_DISP_REP_LAYOUT_CURVE",
+    "BLOCKLINEARGRIP",
+    "PLOTSETTINGS",
+    "AEC_DISP_REP_MATERIAL",
+    "AEC_DISP_PROPS_STAIR_MODEL",
+    "AEC_DISP_PROPS_MATERIAL",
+    "AEC_ANCHOR_ENT_TO_LAYOUT_CELL",
+    "AEC_DISP_PROPS_STAIR_PLAN",
+    "SWEPTSURFACE",
+    "AEC_DISP_REP_POLYGON_TRUECOLOUR",
+    "AEC_AREA",
+    "AEC_TEXT_NOTE",
+    "AEC_DISP_PROPS_MASS_GROUP",
+    "AEC_DISP_REP_WALL_SCHEM",
+    "AEC_DISP_PROPS_SPACE_BOUNDARY",
+    "AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME",
+    "AEC_DISPROPSOPENINGPLANCOMMON",
+    "AEC_DISP_REP_CAMERA",
+    "AEC_SLAB",
+    "AEC_DISP_REP_LAYOUT_GRID2D",
+    "AEC_AREAGROUP",
+    "ASSOCACTION",
+    "UCS",
+    "LTYPE",
+    "AEC_DISP_PROPS_CLIP_VOLUME",
+    "DBCOLOR",
+    "RAY",
+    "AEC_DISP_REP_STAIR_MODEL",
+    "AEC_DISP_REP_STAIR_RCP",
+    "AEC_DISP_REP_STAIR_PLAN",
+    "OLEFRAME",
+    "DIMENSION_ALIGNED",
+    "AEC_DISP_REP_DOOR_PLAN_HEKTO",
+    "IBL_BACKGROUND",
+    "AEC_ANCHOR_ENT_TO_LAYOUT_NODE",
+    "STYLE",
+    "AEC_DISP_REP_MASS_ELEM",
+    "AEC_DISP_REP_STAIR",
+    "AEC_DISPROPSOPENINGPLANCOMMONHATCHED",
+    "AEC_AECDBAREAGROUPSTYLE",
+    "AEC_ANCHOR_FREE_RAILING_TO_STAIR",
+    "AEC_DISP_REP_GRID_ASSEMBLY",
+    "RTEXT",
+    "ACSH_WEDGE_CLASS",
+    "AEC_DISP_PROPS_DIM",
+    "REPEAT",
+    "AEC_DISP_REP_LAYOUT_GRID3D",
+    "AEC_ENT_REF",
+    "AEC_ZONE",
+    "RASTERVARIABLES",
+    "SHAPE",
+    "AEC_DISP_PROPS_AREA_DECOMPOSED",
+    "AEC_DISP_REP_MASS_GROUP_MODEL",
+    "XLINE",
+    "AEC_DISP_REP_CEILING_GRID_MODEL",
+    "AEC_DISP_REP_SPACE_BOUNDARY_MODEL",
+    "FIELD",
+    "AEC_DISP_REP_SPACE_BOUNDARY_PLAN",
+    "AEC_CAMERA",
+    "3DFACE",
+    "AEC_AECDBAREASTYLE",
+    "LAYER_CONTROL",
+    "AEC_DISP_PROPS_MASS_ELEM_MODEL",
+    "INSERT",
+    "POLYLINE_2D",
+    "AEC_AECDBDISPREPCURTAINWALLUNITXSECTION",
+    "AEC_DISP_REP_CLIP_VOLUME_RESULT",
+    "XRECORD",
+    "ACSH_BOOLEAN_CLASS",
+    "DATATABLE",
+    "POLYLINE_PFACE",
+    "AECS_MEMBER_STYLE",
+    "MINSERT",
+    "AEC_AECDBZONESTYLE",
+    "INDEX",
+    "AEC_ANCHOR_OPENINGBASE_TO_WALL",
+    "AEC_RAILING_STYLE",
+    "ACSH_REVOLVE_CLASS",
+    "AEC_WALLMOD_STYLE",
+    "AEC_DB_DISP_REP_DIM_GROUP_PLAN",
+    "AEC_DICT_RECORD",
+    "RENDERENVIRONMENT",
+    "ARC_DIMENSION",
+    "REGION",
+    "RAPIDRTRENDERSETTINGS",
+    "POLYLINE_3D",
+    "GROUP",
+    "ASSOCARRAYPATHPARAMETERS",
+    "AEC_ANCHOR_WINASSEMBLY_TO_WALL",
+    "ASSOCDEPENDENCY",
+    "AEC_DISP_PROPS_WALL",
+    "ACSH_SWEEP_CLASS",
+    "AEC_DISP_PROPS_WALL_MODEL",
+    "AEC_DISP_PROPS_WALL_PLAN",
+    "AEC_DISP_PROPS_SLAB",
+    "POINTCLOUDEX",
+    "AEC_DISP_REP_SLAB_MODEL",
+    "AEC_DISP_REP_SLAB_PLAN",
+    "ASSOCPERSSUBENTMANAGER",
+    "AEC_DISP_PROPS_ROOFSLAB",
+    "AEC_OPENING",
+    "POINTCLOUDDEF_REACTOR",
+    "AECC_CONTOUR_STYLE",
+    "ASSOCORDINATEDIMACTIONBODY",
+    "ASSOCASMBODYACTIONPARAM",
+    "AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON",
+    "AEC_AECDBDISPREPROOFSLABXSECTION",
+    "AEC_AECDBDISPREPMEMBERXSECTION",
+    "AEC_SLABEDGE_STYLE",
+    "AEC_STDSIZE_OPENINGS",
+    "ORDDIMOBJECTCONTEXTDATA",
+    "AEC_ANCHOR_TO_N_REF",
+    "AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN",
+    "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON",
+    "ASSOCOSNAPPOINTREFACTIONPARAM",
+    "AEC_DISP_REP_COLUMN_GRID",
+    "AEC_ANCHOR_ENT_TO_ENT",
+    "AEC_ANCHOR_POINT_TO_ENT",
+    "AEC_DISPREPWALLXSECTION",
+    "TABLE",
+    "AEC_ANCHOR_TAG_TO_ENT",
+    "SECTION_MANAGER",
+    "AEC_DISP_REP_WINDOW",
+    "AEC_DISP_PROPS_ENT_REF",
+    "DIMENSION_DIAMETER",
+    "BODY",
+    "AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED",
+    "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED",
+    "ASSOCVARIABLE",
+    "AEC_DISP_PROPS_ROOF",
+    "AEC_ANCHOR_ENT_TO_SPACEBOUNDARY",
+    "AEC_DISP_PROPS_WINDOW_SILL_PLAN",
+    "DIMENSION_ORDINATE",
+    "AEC_DISP_REP_ROOF_MODEL",
+    "AEC_DISP_REP_ROOF_RCP",
+    "AEC_DISP_REP_ROOF_PLAN",
+    "AEC_DISP_REP_SET",
+    "SECTION_SETTINGS",
+    "ASSOCCOMPOUNDACTIONPARAM",
+    "RENDERGLOBAL",
+    "AEC_DISP_REP_MASKBLOCK_REF_RCP",
+    "AEC_DISP_REP_ROOFSLAB_PLAN",
     "VIEW_CONTROL",
-    "UNKNOWN_ENT",
-    "CURVEPATH",
-    "VIEWPORT",
-    "WIPEOUTVARIABLES",
+    "PERSUBENTMGR",
+    "AEC_GRID_ASSEMBLY_STYLE",
+    "AEC_DISP_REP_WALL_GRAPH",
+    "AEC_ANCHOR_RAILING",
+    "TABLESTYLE",
+    "SECTIONVIEWSTYLE",
+    "AEC_DISP_REP_COLUMN_GRID_RCP",
+    "AEC_DISP_REP_COLUMN_GRID_MODEL",
+    "AEC_DISP_REP_SPACE_BOUNDARY",
+    "BLOCK_CONTROL",
+    "ACSH_LOFT_CLASS",
+    "AECS_DISP_PROPS_MEMBER_PLAN",
+    "AEC_DISP_REP_ROOFSLAB_MODEL",
+    "AECS_DISP_PROPS_MEMBER",
+    "BLOCKLINEARPARAMETER",
+    "DATALINK",
+    "BLOCKPOLARGRIP",
+    "BLOCKPROPERTIESTABLE",
+    "AEC_WINDOW_STYLE",
+    "BLOCKPROPERTIESTABLEGRIP",
+    "AEC_COLUMN_GRID",
+    "LAYOUT",
+    "AEC_DISP_REP_ANCHOR",
+    "MLEADERSTYLE",
+    "AEC_DISP_REP_PROFILEBASED",
+    "ACSH_BOX_CLASS",
+    "MTEXT",
+    "AEC_DISP_ROPS_STAIR_PLAN_COMMON",
+    "MENTALRAYRENDERSETTINGS",
+    "AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL",
+    "AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN",
+    "AEC_DISP_PROPS_OPENING",
+    "DICTIONARYVAR",
+    "AEC_DISP_REP_OPENING",
+    "AEC_AECDBDISPREPAREA50",
+    "AEC_AECDBDISPREPAREA100",
+    "AEC_AECDBDISPREPWINDOWXSECTION",
+    "MESH",
+    "BLOCKREPRESENTATION",
+    "AEC_STAIR",
+    "AEC_AECDBDISPREPROOFPLAN50",
+    "AEC_AECDBDISPREPSLABPLAN50",
+    "ASSOCPATHACTIONPARAM",
+    "LTYPE_CONTROL",
+    "AECS_DISP_PROPS_MEMBER_LOGICAL",
+    "PLACEHOLDER",
+    "AEC_AECDBDISPREPROOFSLABPLAN50",
+    "AEC_AECDBDISPREPROOFSLABPLAN100",
+    "PDFUNDERLAY",
+    "AEC_DISP_REP_MASS_ELEM_SCHEM",
+    "AEC_AECDBDISPREPZONE50",
+    "AEC_AECDBDISPREPZONE100",
+    "AEC_DISP_REP_SPACE_BOUNDARY_SCHEM",
+    "AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM",
+    "LAYER_INDEX",
+    "AEC_DISP_PROPS_CLIP_VOLUME_RESULT",
+    "STYLE_CONTROL",
+    "AEC_DISP_REP_RAILING",
+    "AEC_AECDBDISPREPSPACEBOUNDARYPLAN50",
+    "AEC_AECDBDISPREPSPACEBOUNDARYPLAN100",
+    "CELLSTYLEMAP",
+    "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50",
+    "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100",
+    "ALIGNMENTPARAMETERENTITY",
+    "MATERIAL",
+    "POINTPARAMETERENTITY",
+    "BLOCK",
+    "AEC_MASS_ELEM",
+    "AEC_SPACE_BOUNDARY",
+    "GEODATA",
+    "ASSOCOBJECTACTIONPARAM",
+    "AEC_VARS_ARCHBASE",
+    "AEC_AECDBDISPREPCOLUMNGRIDPLAN50",
+    "AEC_AECDBDISPREPCOLUMNGRIDPLAN100",
+    "AEC_DISP_REP_DOOR_ELEV",
+    "AEC_AECDBDISPREPCEILINGGRIDPLAN50",
+    "AEC_AECDBDISPREPCEILINGGRIDPLAN100",
+    "ENDBLK",
+    "LIGHT",
+    "MPOLYGON",
+    "AEC_DISP_REP_BDG_SECTIONLINE_MODEL",
+    "AEC_DISP_REP_BDG_ELEVLINE_PLAN",
+    "AEC_DISP_REP_BDG_SECTIONLINE_RCP",
+    "AEC_DISP_REP_BDG_SECTIONLINE_PLAN",
+    "BLOCKLOOKUPGRIP",
+    "ACMECOMMANDHISTORY",
+    "AEC_CELL_LAYOUT_TOOL",
+    "ASSOCEDGEACTIONPARAM",
+    "LARGE_RADIAL_DIMENSION",
+    "AEC_PROP_SET_OVERRIDE_CONTAINER",
+    "ASSOCFACEACTIONPARAM",
+    "AEC_DISP_PROPS_MASKBLOCK",
+    "VPORT",
+    "ARCALIGNEDTEXT",
+    "BREAKDATA",
+    "AEC_DISP_REP_WINDOW_ELEV",
+    "DIMENSION_RADIUS",
+    "AEC_AECDBDISPREPMASSELEMXSECTION",
+    "ASSOCNETWORK",
+    "AEC_RAILING",
+    "AEC_ANCHOR_BUB_TO_COLGRID",
+    "AEC_WINDOW",
+    "ACSH_FILLET_CLASS",
+    "DGNUNDERLAY",
+    "AEC_STAIR_WINDER_TYPE",
+    "AEC_STAIR_WINDER_STYLE",
+    "AEC_DISP_PROPS_SCHEDULE_TABLE",
+    "AEC_DISP_REP_BDG_ELEVLINE_RCP",
+    "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL",
+    "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN",
+    "AEC_DISPLAYTHEME",
+    "AEC_STAIR_WINDER_TYPE_MANUAL",
+    "AEC_DISP_PROPS_WINDOW_NOMINAL",
+    "AECS_DISP_REP_MEMBER_MODEL",
+    "UCS_CONTROL",
+    "ACSH_HISTORY_CLASS",
+    "AECS_DISP_REP_MEMBER_PLAN",
+    "ASSOCGEOMDEPENDENCY",
+    "AECS_DISP_REP_MEMBER",
+    "BLOCKLOOKUPACTION",
+    "AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV",
+    "AEC_DISPROPSXSECTIONWALL",
+    "AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY",
     "VPORT_CONTROL",
-    "VX_TABLE_RECORD",
+    "AEC_DISPREPSTAIRXSECTION",
+    "AEC_DISPROPSXSECTIONCOMMON",
+    "AEC_DISP_REP_BDG_SECTION_MODEL",
+    "BLOCKARRAYACTION",
+    "AEC_GRID_ASSEMBLY",
+    "AECS_DISP_REP_MEMBER_PLAN_DETAIL",
+    "AEC_BLOCK_REF_PATH_DICT_REC",
+    "AECS_DISP_REP_MEMBER_PLAN_DESIGN",
+    "DUMMY",
+    "BASEPOINTPARAMETERENTITY",
+    "DYNAMICBLOCKPURGEPREVENTER",
+    "LONG_TRANSACTION",
+    "AECS_DISP_REP_MEMBER_LOGICAL",
+    "BLOCKALIGNMENTPARAMETER",
+    "AEC_PROPERTY_SET_DEF",
+    "TABLECONTENT",
+    "AEC_DISPLAYTHEME_STYLE",
+    "AEC_STAIR_WINDER_TYPE_BALANCED",
+    "SOLID_BACKGROUND",
+    "AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN",
+    "AEC_DISP_ROPS_RAILING_PLAN_50",
+    "LINEARPARAMETERENTITY",
+    "BLOCKPARAMDEPENDENCYBODY",
+    "AEC_CEILING_GRID",
+    "POINTPATH",
+    "BLOCKDIAMETRICCONSTRAINTPARAMETER",
+    "IDBUFFER",
+    "DIMENSION_ANG2LN",
+    "AEC_DISP_REP_ENT_REF",
+    "AEC_DISP_ROPS_RAILING_PLAN_100",
+    "DICTIONARY",
+    "AEC_AECDBAREAGROUPDEF",
+    "BLOCK_HEADER",
+    "ASSOCPLANESURFACEACTIONBODY",
+    "IMAGEDEF_REACTOR",
+    "AECS_DISP_REP_MEMBER_MODEL_DETAIL",
+    "AEC_ENTITY",
+    "AECS_DISP_REP_MEMBER_MODEL_DESIGN",
+    "AEC_DISP_REP_WINDOW_ASSEMBLY",
+    "TEXT",
+    "BLOCKLINEARCONSTRAINTPARAMETER",
+    "CSACDOCUMENTOPTIONS",
+    "AEC_DISPROPSMASSELEMPLANCOMMON",
+    "HELIX",
+    "AEC_DISP_REP_EDITINPLACEPROFILE",
+    "BLOCKSTRETCHACTION",
+    "AEC_LIST_DEF",
+    "BLOCKRADIALCONSTRAINTPARAMETER",
+    "AEC_DISPREPMASSGROUPXSECTION",
+    "BLOCKXYPARAMETER",
+    "ACSH_EXTRUSION_CLASS",
+    "FIELDLIST",
+    "AEC_DISP_REP_SLAB",
+    "AEC_ANCHOR_ENT_TO_STAIR_LANDING",
+    "ASSOCVERTEXACTIONPARAM",
+    "AECC_POINT",
+    "ASSOCACTIONPARAM",
+    "AEC_ROOFSLAB",
+    "ACSH_BREP_CLASS",
+    "AEC_AECDBZONEDEF",
+    "AEC_DISP_PROPS_WINDOW",
+    "AEC_ANCHOR_MVB_TO_UCS",
+    "AEC_AECDBDISPREPMVBLOCKREFPLAN50",
+    "AEC_AECDBDISPREPMVBLOCKREFPLAN100",
+    "LAYER_FILTER",
+    "DIMSTYLE",
+    "SPATIAL_INDEX",
+    "SECTIONOBJECT",
+    "LINEARGRIPENTITY",
+    "AEC_DISP_REP_ANCHOR_ENT_TO_NODE",
+    "VIEW",
+    "AEC_DISP_REP_STAIR_PLAN_COMMON",
+    "AEC_VARS_DWG_SETUP",
+    "AEC_STAIR_STYLE",
+    "AEC_LIST_ITEM",
+    "RADIMLGOBJECTCONTEXTDATA",
+    "AEC_FRAME_DEF",
+    "ACSH_CHAMFER_CLASS",
+    "POINTCLOUDDEF",
+    "AEC_MASS_ELEM_STYLE",
+    "FLIPGRIPENTITY",
+    "AEC_ANCHOR_TO_REF",
+    "AEC_BLOCK_REF",
+    "ASSOCARRAYMODIFYPARAMETERS",
+    "AEC_DISP_REP_STAIR_PLAN_OVERLAPPING",
+    "VISUALSTYLE",
+    "ROTATIONPARAMETERENTITY",
+    "DYNAMICBLOCKPROXYNODE",
+    "AEC_ANCHORTOREFFREETRANS",
+    "AEC_DISP_REP_ROOFSLAB",
+    "AEC_ROOF",
+    "NAVISWORKSMODEL",
+    "ROTATIONGRIPENTITY",
+    "BLOCKSCALEACTION",
+    "MULTILEADER",
+    "LIGHTLIST",
+    "AEC_DISP_REP_MASKBLOCK_REF",
+    "WIPEOUT",
+    "POINTCLOUDDEF_REACTOR_EX",
+    "BLOCKBASEPOINTPARAMETER",
+    "AEC_DISP_REP_BDG_ELEVLINE_MODEL",
+    "LWPOLYLINE",
+    "SUNSTUDY",
+    "AEC_DISP_PROPS_WALL_SCHEM",
+    "ASSOCEDGECHAMFERACTIONBODY",
+    "AEC_CLASSIFICATION_DEF",
+    "AEC_CLIP_VOLUME",
+    "BLOCKMOVEACTION",
+    "BLOCKLOOKUPPARAMETER",
+    "AEC_DISP_REP_SCHEDULE_TABLE",
+    "AEC_DISP_REP_CURTAIN_WALL_LAYOUT",
+    "BLOCKROTATIONPARAMETER",
+    "AEC_STAIR_WINDER_TYPE_SINGLE_POINT",
+    "GEOMAPIMAGE",
+    "AEC_ROOFSLAB_STYLE",
+    "BLOCKROTATIONGRIP",
+    "VERTEX_3D",
+    "AEC_DISP_REP_ROOF",
+    "JUMP",
+    "ASSOCRESTOREENTITYSTATEACTIONBODY",
+    "AEC_DIMENSION_GROUP",
+    "AEC_WINDOW_ASSEMBLY_STYLE",
+    "ANGDIMOBJECTCONTEXTDATA",
+    "AEC_AECDBDISPREPWALLPLAN50",
+    "AEC_DISP_REP_STAIR_PLAN_50",
+    "AECC_POINTVIEW",
+    "BLOCKROTATEACTION",
+    "AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION",
+    "AEC_ANCHOR_EXTENDED_TAG_TO_ENT",
+    "VX_CONTROL",
+    "VERTEX_PFACE",
+    "ASSOCVALUEDEPENDENCY",
+    "ASSOCARRAYRECTANGULARPARAMETERS",
+    "VERTEX_2D",
+    "DWFUNDERLAY",
+    "ASSOCARRAYACTIONBODY",
+    "ASSOC3POINTANGULARDIMACTIONBODY",
+    "EXTRUDEDSURFACE",
+    "AEC_AECDBDISPREPBDGELEVLINEPLAN50",
+    "AEC_AECDBDISPREPBDGELEVLINEPLAN100",
+    "GROUND_PLANE_BACKGROUND",
+    "AEC_AECDBDISPREPBDGSECTIONLINEPLAN50",
+    "AEC_AECDBDISPREPBDGSECTIONLINEPLAN100",
+    "OBJECT_PTR",
+    "AEC_AECDBDISPREPCURTAINWALLUNITPLAN50",
+    "AEC_AECDBDISPREPCURTAINWALLUNITPLAN100",
+    "BLOCKPOLARPARAMETER",
+    "AECS_DISP_PROPS_MEMBER_PROJECTED",
+    "IMAGE_BACKGROUND",
+    "AEC_ROOFSLABEDGE_STYLE",
+    "PDFDEFINITION",
+    "ACMESTATEMGR",
+    "AEC_DISP_REP_CONFIG",
+    "AEC_DB_DISP_REP_DIM_GROUP_PLAN50",
+    "AEC_DB_DISP_REP_DIM_GROUP_PLAN100",
+    "ALDIMOBJECTCONTEXTDATA",
+    "ANNOTSCALEOBJECTCONTEXTDATA",
+    "PARTIAL_VIEWING_INDEX",
+    "HATCH",
+    "ASSOCNETWORKSURFACEACTIONBODY",
+    "MLEADEROBJECTCONTEXTDATA",
+    "RADIMOBJECTCONTEXTDATA",
+    "AECS_DISP_PROPS_MEMBER_PLAN_SKETCH",
+    "AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL",
+    "AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN",
+    "VERTEX_PFACE_FACE",
+    "AEC_DISPROPSMASSGROUPPLANCOMMON",
+    "AEC_DISP_REP_ANCHOR_TAG_TO_ENT",
+    "AEC_MASS_GROUP",
+    "AEC_2DSECTION_STYLE",
+    "AEC_DISP_REP_MVBLOCK_REF_RCP",
+    "AEC_DISP_REP_MVBLOCK_REF_MODEL",
+    "AEC_DISPREPAECDBDISPREPMASSELEMPLAN50",
+    "AEC_DISPREPAECDBDISPREPMASSELEMPLAN100",
+    "AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL",
+    "AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN",
+    "ATTRIB",
+    "ASSOCARRAYMODIFYACTIONBODY",
+    "ASSOCSWEPTSURFACEACTIONBODY",
+    "AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN",
+    "AEC_DISPREPAECDBDISPREPOPENINGPLAN50",
+    "AEC_DISPREPAECDBDISPREPOPENINGPLAN100",
+    "VIEWPORT",
+    "DIMSTYLE_CONTROL",
+    "AEC_DIMGROUP_OVERRIDE_CONTAINER",
+    "ASSOCALIGNEDDIMACTIONBODY",
+    "AEC_LAYOUT_CURVE",
+    "DGNDEFINITION",
+    "RENDERSETTINGS",
+    "ASSOCMLEADERACTIONBODY",
+    "AEC_VOLUME_LAYOUT_TOOL",
+    "AEC_BLOCK_REF_PATH",
+    "AEC_DISP_PROPS_WINDOW_PLAN_50",
+    "IMAGEDEF",
+    "AEC_DISP_PROPS_WINDOW_PLAN_100",
+    "CURVEPATH",
+    "CONTEXTDATAMANAGER",
+    "DETAILVIEWSTYLE",
+    "AEC_WINDOW_ASSEMBLY",
+    "BLOCKVERTICALCONSTRAINTPARAMETER",
+    "BLOCKFLIPACTION",
+    "AEC_OBJECT",
+    "AECC_GRADEVIEW",
+    "AEC_VARS_STRUCTUREBASE",
+    "AEC_CLASSIFICATION_SYSTEM_DEF",
+    "AEC_AECSDBDISPREPMEMBERPLAN50",
+    "AEC_MASKBLOCK_REF",
+    "AEC_AECSDBDISPREPMEMBERPLAN100",
+    "AEC_SCHEDULE_TABLE",
+    "AEC_SCHEDULE_TABLE_STYLE",
+    "AEC_MASKBLOCK_DEF",
+    "AEC_CLIP_VOLUME_RESULT",
+    "BLOCKXYGRIP",
+    "ATTDEF",
+    "AEC_AECDBDISPREPAREAGROUP50",
+    "NURBSURFACE",
+    "FLIPPARAMETERENTITY",
+    "AEC_AECDBDISPREPSPACEPLAN50",
+    "DIMENSION_ANG3PT",
+    "GEOPOSITIONMARKER",
+    "AEC_LAYERKEY_STYLE",
+    "AEC_AECDBDISPREPROOFPLAN100",
+    "AEC_AECDBDISPREPSLABPLAN100",
+    "ASSOCBLENDSURFACEACTIONBODY",
+    "UNKNOWN_ENT",
+    "BLOCKPOLARSTRETCHACTION",
+    "BLOCKALIGNEDCONSTRAINTPARAMETER",
+    "ASSOCPATCHSURFACEACTIONBODY",
+    "AECC_CONTOURVIEW",
+    "BLOCKANGULARCONSTRAINTPARAMETER",
+    "BLOCKALIGNMENTGRIP",
+    "ASSOCROTATEDDIMACTIONBODY",
+    "AEC_SCHEDULE_DATA_FORMAT",
+    "DMDIMOBJECTCONTEXTDATA",
+    "BLOCKHORIZONTALCONSTRAINTPARAMETER",
+    "AEC_DISP_REP_CURTAIN_WALL_UNIT",
+    "AEC_MATERIAL_DEF",
+    "POLARGRIPENTITY",
+    "ASSOCTRIMSURFACEACTIONBODY",
+    "XYGRIPENTITY",
+    "POINTCLOUDDEFEX",
+    "BLOCKUSERPARAMETER",
+    "AEC_DISP_REP_DOOR_PLAN_50",
+    "NAVISWORKSMODELDEF",
+    "AEC_VARS_MUNICH",
+    "LOFTEDSURFACE",
+    "AEC_PROFILE_DEF",
+    "AEC_DISP_PROPS_WALL_GRAPH",
+    "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL",
+    "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP",
+    "AEC_CURTAIN_WALL_UNIT_STYLE",
+    "AEC_DISP_REP_RAILING_PLAN_50",
+    "BLKREFOBJECTCONTEXTDATA",
+    "AEC_DISP_REP_RAILING_PLAN_100",
+    "AEC_CURTAIN_WALL_UNIT",
+    "AEC_CURTAIN_WALL_LAYOUT",
+    "AEC_CURTAIN_WALL_LAYOUT_STYLE",
+    "AEC_DISP_REP_ANCHOR_BUB_TO_GRID",
+    "AEC_DISP_PROPS_DOOR_PLAN_50",
+    "BLOCKFLIPPARAMETER",
     "VERTEX_MESH",
+    "DWFDEFINITION",
+    "AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING",
+    "AEC_ANCHORTOREFFREETRANSOPENING",
+    "REVOLVEDSURFACE",
+    "AEC_DISP_REP_WINDOW_PLAN_50",
+    "BLOCKPOINTPARAMETER",
+    "AEC_DISP_REP_MVBLOCK_REF",
+    "AECS_DISP_REP_MEMBER_PROJECTED",
+    "TABLEGEOMETRY",
+    "DICTIONARYWDFLT",
+    "TVDEVICEPROPERTIES",
+    "WIPEOUTVARIABLES",
+    "VBA_PROJECT",
+    "MTEXTOBJECTCONTEXTDATA",
+    "BLOCKGRIPLOCATIONCOMPONENT",
+    "ASSOCEDGEFILLETACTIONBODY",
+    "POLYLINE_MESH",
+    "AEC_OBJECT_GEOMETRY_VERSION_CONTAINER",
+    "AECS_DISP_REP_MEMBER_ELEVATION_DETAIL",
+    "AECS_DISP_REP_MEMBER_ELEVATION_DESIGN",
+    "ASSOCPOINTREFACTIONPARAM",
+    "AECS_DISP_REP_MEMBER_PLAN_SKETCH",
+    "AEC_DISP_ROPS_STAIR_PLAN_50",
+    "AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT",
+    "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50",
+    "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100",
+    "AEC_AECDBDISPREPWALLPLAN100",
+    "AEC_DISP_REP_STAIR_PLAN_100",
+    "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50",
+    "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100",
+    "AEC_MVBLOCK_REF",
+    "AEC_MVBLOCK_DEF",
+    "MOTIONPATH",
+    "VISIBILITYGRIPENTITY",
     "BLOCKFLIPGRIP",
-    "EVALUATION_GRAPH",
+    "XYPARAMETERENTITY",
+    "BLOCKVISIBILITYPARAMETER",
+    "ASSOCREVOLVEDSURFACEACTIONBODY",
+    "BREAKPOINTREF",
     "UNKNOWN_OBJ",
-    "VIEW"
+    "VX_TABLE_RECORD",
+    "EVALUATION_GRAPH",
+    "AEC_AECDBDISPREPAREAGROUP100",
+    "AEC_AECDBDISPREPSPACEPLAN100",
+    "LAYOUTPRINTCONFIG",
+    "AEC_CVSECTIONVIEW",
+    "GRADIENT_BACKGROUND",
+    "ASSOCEXTENDSURFACEACTIONBODY",
+    "AEC_DISP_PROPS_DOOR_PLAN_100",
+    "AEC_DISP_REP_BDG_SECTION_SUBDIV",
+    "AEC_CLEANUP_GROUP_DEF",
+    "AEC_DISP_REP_WINDOW_PLAN_100",
+    "VISIBILITYPARAMETERENTITY",
+    "MTEXTATTRIBUTEOBJECTCONTEXTDATA",
+    "ASSOCLOFTEDSURFACEACTIONBODY",
+    "ASSOCOFFSETSURFACEACTIONBODY",
+    "ASSOCEXTRUDEDSURFACEACTIONBODY",
+    "AEC_DISP_ROPS_STAIR_PLAN_100",
+    "BLOCKVISIBILITYGRIP",
+    "FCFOBJECTCONTEXTDATA",
+    "ASSOCFILLETSURFACEACTIONBODY",
+    "TEXTOBJECTCONTEXTDATA",
+    "SKYLIGHT_BACKGROUND"
   };
 #define stringpool ((const char *) &stringpool_contents)
 const struct _dwg_dxfname *
@@ -819,878 +1770,2043 @@ in_word_set (const char *str, size_t len)
     {
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1},
-#line 131 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str20,                     "SOLID",                      DWG_TYPE_SOLID,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 121 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str28,                       "RAY",                        DWG_TYPE_RAY,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 100 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str37,                   "MINSERT",                    DWG_TYPE_MINSERT,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
-#line 58 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str48,                       "ARC",                        DWG_TYPE_ARC,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 125 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str53,        "ROTATIONGRIPENTITY",         DWG_TYPE_ROTATIONGRIPENTITY,	1,	DEBUGGING},
-#line 184 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str54,         "ACDBASSOCARRAYPATHPARAMETERS",      DWG_TYPE_ASSOCARRAYPATHPARAMETERS,	0,	UNSTABLE},
-#line 185 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str55,        "ACDBASSOCARRAYPOLARPARAMETERS",     DWG_TYPE_ASSOCARRAYPOLARPARAMETERS,	0,	UNSTABLE},
-#line 183 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str56,       "ACDBASSOCARRAYMODIFYPARAMETERS",    DWG_TYPE_ASSOCARRAYMODIFYPARAMETERS,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 135 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str59,                      "TEXT",                       DWG_TYPE_TEXT,	1,	STABLE},
-#line 181 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str60,             "ACDBASSOCARRAYACTIONBODY",          DWG_TYPE_ASSOCARRAYACTIONBODY,	0,	UNSTABLE},
-#line 186 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str61,  "ACDBASSOCARRAYRECTANGULARPARAMETERS",  DWG_TYPE_ASSOCARRAYRECTANGULARPARAMETERS,	0,	UNSTABLE},
-      {-1},
-#line 126 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str63,   "ROTATIONPARAMETERENTITY",    DWG_TYPE_ROTATIONPARAMETERENTITY,	1,	DEBUGGING},
-#line 59 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str64,            "ARCALIGNEDTEXT",             DWG_TYPE_ARCALIGNEDTEXT,	1,	UNSTABLE},
-      {-1},
-#line 182 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str66,       "ACDBASSOCARRAYMODIFYACTIONBODY",    DWG_TYPE_ASSOCARRAYMODIFYACTIONBODY,	0,	DEBUGGING},
-      {-1},
-#line 213 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str68, "ACDBASSOCRESTOREENTITYSTATEACTIONBODY",  DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 337 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str71,                      "RENDERENTRY",                       DWG_TYPE_RENDERENTRY,	0,	UNSTABLE},
-#line 204 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str72,           "ACDBASSOCOBJECTACTIONPARAM",        DWG_TYPE_ASSOCOBJECTACTIONPARAM,	0,	UNSTABLE},
-#line 277 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str73,                         "DIMASSOC",                          DWG_TYPE_DIMASSOC,	0,	STABLE},
-#line 96 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str74,                      "LOAD",                       DWG_TYPE_LOAD,	1,	STABLE},
-#line 137 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str75,                     "TRACE",                      DWG_TYPE_TRACE,	1,	STABLE},
-#line 129 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str76,                    "SEQEND",                     DWG_TYPE_SEQEND,	1,	STABLE},
-#line 338 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str77,                "RENDERENVIRONMENT",                 DWG_TYPE_RENDERENVIRONMENT,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 123 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str81,                    "REPEAT",                     DWG_TYPE_REPEAT,	1,	STABLE},
-#line 334 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str82,           "ACDB_RADIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
-      {-1},
-#line 270 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str84,                        "DATATABLE",                         DWG_TYPE_DATATABLE,	0,	UNSTABLE},
-      {-1},
-#line 304 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str86,                           "LAYOUT",                            DWG_TYPE_LAYOUT,	0,	STABLE},
-#line 280 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str87,           "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_DMDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
-      {-1},
-#line 136 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str89,                 "TOLERANCE",                  DWG_TYPE_TOLERANCE,	1,	STABLE},
-#line 350 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str90,                            "STYLE",                             DWG_TYPE_STYLE,	0,	STABLE},
-#line 66 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str91,                    "CAMERA",                     DWG_TYPE_CAMERA,	1,	STABLE},
-#line 271 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str92,                          "DBCOLOR",                           DWG_TYPE_DBCOLOR,	0,	UNSTABLE},
-#line 269 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str93,                         "DATALINK",                          DWG_TYPE_DATALINK,	0,	UNSTABLE},
-#line 65 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str94,                      "BODY",                       DWG_TYPE_BODY,	1,	STABLE},
-#line 300 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str95,                            "LAYER",                             DWG_TYPE_LAYER,	0,	STABLE},
-#line 284 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str96,       "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",  DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER,	0,	STABLE},
-#line 54 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str97,                   "3DSOLID",                    DWG_TYPE__3DSOLID,	1,	STABLE},
-      {-1}, {-1},
-#line 134 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str100,                     "ACAD_TABLE",                 DWG_TYPE_TABLE,	1,	STABLE},
-#line 91 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str101,                    "LEADER",                     DWG_TYPE_LEADER,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 343 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str105,                  "SECTION_MANAGER",                   DWG_TYPE_SECTION_MANAGER,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 93 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str109,                      "LINE",                       DWG_TYPE_LINE,	1,	STABLE},
-#line 341 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str110,                            "SCALE",                             DWG_TYPE_SCALE,	0,	STABLE},
-#line 283 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str111,            "ACDB_DYNAMICBLOCKPROXYNODE",        DWG_TYPE_DYNAMICBLOCKPROXYNODE,	0,	UNSTABLE},
-#line 77 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str112,                   "ELLIPSE",                    DWG_TYPE_ELLIPSE,	1,	STABLE},
-#line 320 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str113,          "ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ORDDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 344 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str116,                 "SECTION_SETTINGS",                  DWG_TYPE_SECTION_SETTINGS,	0,	UNSTABLE},
-      {-1},
-#line 310 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str118,                         "MATERIAL",                          DWG_TYPE_MATERIAL,	0,	STABLE},
-      {-1},
-#line 336 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str120,                  "RASTERVARIABLES",                   DWG_TYPE_RASTERVARIABLES,	0,	STABLE},
-#line 67 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str121,                    "CIRCLE",                     DWG_TYPE_CIRCLE,	1,	STABLE},
-      {-1},
-#line 275 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str123,                    "DICTIONARYVAR",                     DWG_TYPE_DICTIONARYVAR,	0,	STABLE},
-      {-1},
-#line 274 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str125,                       "DICTIONARY",                        DWG_TYPE_DICTIONARY,	0,	STABLE},
-      {-1},
-#line 171 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str127,           "ACDB_ALDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ALDIMOBJECTCONTEXTDATA,	0,	STABLE},
-      {-1}, {-1},
-#line 276 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str130,                  "ACDBDICTIONARYWDFLT",               DWG_TYPE_DICTIONARYWDFLT,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 174 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str135,                            "APPID",                             DWG_TYPE_APPID,	0,	STABLE},
-#line 52 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str136,                    "3DLINE",                     DWG_TYPE__3DLINE,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 50 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str141,                    "3DFACE",                     DWG_TYPE__3DFACE,	1,	STABLE},
-#line 210 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str142,           "ACDBASSOCPERSSUBENTMANAGER",        DWG_TYPE_ASSOCPERSSUBENTMANAGER,	0,	UNSTABLE},
-#line 359 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str143,                              "UCS",                               DWG_TYPE_UCS,	0,	STABLE},
-      {-1},
-#line 281 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str145,                            "DUMMY",                             DWG_TYPE_DUMMY,	0,	STABLE},
-      {-1},
-#line 354 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str147,                     "TABLECONTENT",                      DWG_TYPE_TABLECONTENT,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 356 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str150,                       "TABLESTYLE",                        DWG_TYPE_TABLESTYLE,	0,	STABLE},
-      {-1},
-#line 313 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str152,                     "MLEADERSTYLE",                      DWG_TYPE_MLEADERSTYLE,	0,	STABLE},
-      {-1},
-#line 207 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str154,    "ACDBASSOCOSNAPPOINTREFACTIONPARAM",  DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM,	0,	UNSTABLE},
-#line 64 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str155,                     "BLOCK",                      DWG_TYPE_BLOCK,	1,	STABLE},
-#line 179 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str156,                 "ACDBASSOCACTIONPARAM",              DWG_TYPE_ASSOCACTIONPARAM,	0,	UNSTABLE},
-      {-1},
-#line 56 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str158,        "ACIDBLOCKREFERENCE",         DWG_TYPE_ACIDBLOCKREFERENCE,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 319 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str165,                       "OBJECT_PTR",                        DWG_TYPE_OBJECT_PTR,	0,	UNSTABLE},
-#line 132 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str166,                    "SPLINE",                     DWG_TYPE_SPLINE,	1,	STABLE},
-      {-1}, {-1},
-#line 153 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str169,                        "ACMESCOPE",                         DWG_TYPE_ACMESCOPE,	0,	DEBUGGING},
-#line 215 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str170,        "ACDBASSOCROTATEDDIMACTIONBODY",     DWG_TYPE_ASSOCROTATEDDIMACTIONBODY,	0,	DEBUGGING},
-#line 62 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str171,                    "ATTRIB",                     DWG_TYPE_ATTRIB,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 335 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str176,            "RAPIDRTRENDERSETTINGS",             DWG_TYPE_RAPIDRTRENDERSETTINGS,	0,	UNSTABLE},
-      {-1},
-#line 305 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str178,          "ACDB_LEADEROBJECTCONTEXTDATA_CLASS",  DWG_TYPE_LEADEROBJECTCONTEXTDATA,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 187 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str183,          "ACDBASSOCASMBODYACTIONPARAM",       DWG_TYPE_ASSOCASMBODYACTIONPARAM,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 87 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str186,                    "INSERT",                     DWG_TYPE_INSERT,	1,	STABLE},
-#line 339 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str187,                     "RENDERGLOBAL",                      DWG_TYPE_RENDERGLOBAL,	0,	UNSTABLE},
-      {-1},
-#line 348 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str189,                   "SPATIAL_FILTER",                    DWG_TYPE_SPATIAL_FILTER,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 311 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str193,          "MENTALRAYRENDERSETTINGS",           DWG_TYPE_MENTALRAYRENDERSETTINGS,	0,	UNSTABLE},
-      {-1},
-#line 308 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str195,                            "LTYPE",                             DWG_TYPE_LTYPE,	0,	STABLE},
-#line 95 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str196,     "LINEARPARAMETERENTITY",      DWG_TYPE_LINEARPARAMETERENTITY,	1,	DEBUGGING},
-      {-1},
-#line 347 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str198,                    "SORTENTSTABLE",                     DWG_TYPE_SORTENTSTABLE,	0,	STABLE},
-      {-1}, {-1},
-#line 206 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str201,       "ACDBASSOCORDINATEDIMACTIONBODY",    DWG_TYPE_ASSOCORDINATEDIMACTIONBODY,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 189 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str204,         "ACDBASSOCCOMPOUNDACTIONPARAM",      DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 191 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str207,           "ACDBASSOCDIMDEPENDENCYBODY",        DWG_TYPE_ASSOCDIMDEPENDENCYBODY,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 154 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str212,                     "ACMESTATEMGR",                      DWG_TYPE_ACMESTATEMGR,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 190 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str215,                  "ACDBASSOCDEPENDENCY",               DWG_TYPE_ASSOCDEPENDENCY,	0,	STABLE},
-#line 94 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str216,          "LINEARGRIPENTITY",           DWG_TYPE_LINEARGRIPENTITY,	1,	DEBUGGING},
-      {-1}, {-1}, {-1},
-#line 101 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str220,                     "MLINE",                      DWG_TYPE_MLINE,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 263 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str224,                        "BREAKDATA",                         DWG_TYPE_BREAKDATA,	0,	UNSTABLE},
-#line 248 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str225,   "BLOCKRADIALCONSTRAINTPARAMETER",    DWG_TYPE_BLOCKRADIALCONSTRAINTPARAMETER,	0,	UNSTABLE},
-      {-1},
-#line 323 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str227,                     "ACDBPERSSUBENTMANAGER",             DWG_TYPE_PERSUBENTMGR,	0,	UNSTABLE},
-      {-1},
-#line 107 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str229,                 "OLE2FRAME",                  DWG_TYPE_OLE2FRAME,	1,	STABLE},
-      {-1},
-#line 78 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str231,                    "ENDBLK",                     DWG_TYPE_ENDBLK,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 236 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str235,             "BLOCKLINEARPARAMETER",              DWG_TYPE_BLOCKLINEARPARAMETER,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 352 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str243,                              "SUN",                               DWG_TYPE_SUN,	0,	STABLE},
-#line 63 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str244,  "BASEPOINTPARAMETERENTITY",   DWG_TYPE_BASEPOINTPARAMETERENTITY,	1,	DEBUGGING},
-#line 234 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str245,   "BLOCKLINEARCONSTRAINTPARAMETER",    DWG_TYPE_BLOCKLINEARCONSTRAINTPARAMETER,	0,	UNSTABLE},
-      {-1},
-#line 211 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str247,      "ACDBASSOCPLANESURFACEACTIONBODY",   DWG_TYPE_ASSOCPLANESURFACEACTIONBODY,	0,	UNSTABLE},
-#line 172 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str248,          "ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANGDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
-      {-1},
-#line 111 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str250,                     "POINT",                      DWG_TYPE_POINT,	1,	STABLE},
-      {-1},
-#line 265 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str252,                     "CELLSTYLEMAP",                      DWG_TYPE_CELLSTYLEMAP,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 353 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str258,                         "SUNSTUDY",                          DWG_TYPE_SUNSTUDY,	0,	DEBUGGING},
-      {-1}, {-1}, {-1},
-#line 202 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str262,                     "ACDBASSOCNETWORK",                  DWG_TYPE_ASSOCNETWORK,	0,	STABLE},
-      {-1}, {-1},
-#line 209 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str265,             "ACDBASSOCPATHACTIONPARAM",          DWG_TYPE_ASSOCPATHACTIONPARAM,	0,	UNSTABLE},
-#line 109 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str266,               "PDFUNDERLAY",                DWG_TYPE_PDFUNDERLAY,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 314 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str270,                       "MLINESTYLE",                        DWG_TYPE_MLINESTYLE,	0,	STABLE},
-#line 178 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str271,                      "ACDBASSOCACTION",                   DWG_TYPE_ASSOCACTION,	0,	UNSTABLE},
-#line 173 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str272,      "ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANNOTSCALEOBJECTCONTEXTDATA,	0,	DEBUGGING},
-      {-1}, {-1}, {-1},
-#line 169 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str276,                 "ACSH_TORUS_CLASS",                  DWG_TYPE_ACSH_TORUS_CLASS,	0,	STABLE},
-#line 167 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str277,                "ACSH_SPHERE_CLASS",                 DWG_TYPE_ACSH_SPHERE_CLASS,	0,	STABLE},
-      {-1}, {-1},
-#line 92 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str280,                     "LIGHT",                      DWG_TYPE_LIGHT,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 192 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str285,             "ACDBASSOCEDGEACTIONPARAM",          DWG_TYPE_ASSOCEDGEACTIONPARAM,	0,	UNSTABLE},
-      {-1},
-#line 176 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str287,           "ACDBASSOC2DCONSTRAINTGROUP",        DWG_TYPE_ASSOC2DCONSTRAINTGROUP,	0,	STABLE},
-      {-1},
-#line 203 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str289,    "ACDBASSOCNETWORKSURFACEACTIONBODY",  DWG_TYPE_ASSOCNETWORKSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1},
-#line 104 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str291,               "MULTILEADER",                DWG_TYPE_MULTILEADER,	1,	STABLE},
-      {-1},
-#line 228 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str293, "BLOCKDIAMETRICCONSTRAINTPARAMETER",  DWG_TYPE_BLOCKDIAMETRICCONSTRAINTPARAMETER,	0,	UNSTABLE},
-#line 244 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str294,              "BLOCKPOLARPARAMETER",               DWG_TYPE_BLOCKPOLARPARAMETER,	0,	UNSTABLE},
-#line 196 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str295,   "ACDBASSOCEXTRUDEDSURFACEACTIONBODY",  DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 241 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str299,         "BLOCKPARAMDEPENDENCYBODY",          DWG_TYPE_BLOCKPARAMDEPENDENCYBODY,	0,	STABLE},
-      {-1},
-#line 122 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str301,                    "REGION",                     DWG_TYPE_REGION,	1,	STABLE},
-#line 252 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str302,           "BLOCKROTATIONPARAMETER",            DWG_TYPE_BLOCKROTATIONPARAMETER,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 254 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str308,               "BLOCKSTRETCHACTION",                DWG_TYPE_BLOCKSTRETCHACTION,	0,	UNSTABLE},
-      {-1},
-#line 127 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str310,                     "RTEXT",                      DWG_TYPE_RTEXT,	1,	DEBUGGING},
-#line 193 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str311,       "ACDBASSOCEDGECHAMFERACTIONBODY",    DWG_TYPE_ASSOCEDGECHAMFERACTIONBODY,	0,	DEBUGGING},
-      {-1},
-#line 195 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str313,     "ACDBASSOCEXTENDSURFACEACTIONBODY",  DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1},
-#line 103 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str315,                     "MTEXT",                      DWG_TYPE_MTEXT,	1,	STABLE},
-#line 226 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str316,                 "BLOCKARRAYACTION",                  DWG_TYPE_BLOCKARRAYACTION,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 216 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str322,      "ACDBASSOCSWEPTSURFACEACTIONBODY",   DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY,	0,	UNSTABLE},
-#line 278 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str323,                         "DIMSTYLE",                          DWG_TYPE_DIMSTYLE,	0,	STABLE},
-      {-1},
-#line 197 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str325,             "ACDBASSOCFACEACTIONPARAM",          DWG_TYPE_ASSOCFACEACTIONPARAM,	0,	UNSTABLE},
-      {-1},
-#line 201 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str327,           "ACDBASSOCMLEADERACTIONBODY",        DWG_TYPE_ASSOCMLEADERACTIONBODY,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 235 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str330,                  "BLOCKLINEARGRIP",                   DWG_TYPE_BLOCKLINEARGRIP,	0,	STABLE},
-      {-1},
-#line 110 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str332,              "PLANESURFACE",               DWG_TYPE_PLANESURFACE,	1,	UNSTABLE},
-      {-1},
-#line 340 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str334,                   "RENDERSETTINGS",                    DWG_TYPE_RENDERSETTINGS,	0,	UNSTABLE},
-#line 287 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str335,                            "FIELD",                             DWG_TYPE_FIELD,	0,	STABLE},
-      {-1},
-#line 371 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str337,                          "XRECORD",                           DWG_TYPE_XRECORD,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 306 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str344,                        "LIGHTLIST",                         DWG_TYPE_LIGHTLIST,	0,	UNSTABLE},
 #line 130 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str345,                     "SHAPE",                      DWG_TYPE_SHAPE,	1,	STABLE},
-      {-1}, {-1},
-#line 198 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str348,     "ACDBASSOCFILLETSURFACEACTIONBODY",  DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 177 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str351,  "ACDBASSOC3POINTANGULARDIMACTIONBODY",  DWG_TYPE_ASSOC3POINTANGULARDIMACTIONBODY,	0,	UNSTABLE},
-      {-1},
-#line 152 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str353,               "ACMECOMMANDHISTORY",                DWG_TYPE_ACMECOMMANDHISTORY,	0,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 317 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str362,           "ACDB_MTEXTOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MTEXTOBJECTCONTEXTDATA,	0,	STABLE},
-#line 227 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str363,          "BLOCKBASEPOINTPARAMETER",           DWG_TYPE_BLOCKBASEPOINTPARAMETER,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 249 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str369,              "ACDB_BLOCKREPRESENTATION_DATA",     DWG_TYPE_BLOCKREPRESENTATION,	0,	STABLE},
-#line 86 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str370,                     "IMAGE",                      DWG_TYPE_IMAGE,	1,	STABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str37,                   "ELLIPSE",                    DWG_TYPE_ELLIPSE,	1,	STABLE},
       {-1}, {-1}, {-1},
-#line 156 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str374,                   "ACSH_BOX_CLASS",                    DWG_TYPE_ACSH_BOX_CLASS,	0,	STABLE},
-      {-1},
-#line 79 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str376,                    "ENDREP",                     DWG_TYPE_ENDREP,	1,	STABLE},
-      {-1},
-#line 266 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str378,               "CONTEXTDATAMANAGER",                DWG_TYPE_CONTEXTDATAMANAGER,	0,	DEBUGGING},
-      {-1},
-#line 114 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str380,      "POINTPARAMETERENTITY",       DWG_TYPE_POINTPARAMETERENTITY,	1,	DEBUGGING},
-      {-1}, {-1},
-#line 165 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str383,               "ACSH_PYRAMID_CLASS",                DWG_TYPE_ACSH_PYRAMID_CLASS,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 279 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str386,                 "DIMSTYLE_CONTROL",                  DWG_TYPE_DIMSTYLE_CONTROL,	0,	STABLE},
-#line 289 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str387,                          "GEODATA",                           DWG_TYPE_GEODATA,	0,	STABLE},
-      {-1},
-#line 243 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str389,                   "BLOCKPOLARGRIP",                    DWG_TYPE_BLOCKPOLARGRIP,	0,	UNSTABLE},
-      {-1},
-#line 253 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str391,                 "BLOCKSCALEACTION",                  DWG_TYPE_BLOCKSCALEACTION,	0,	STABLE},
-#line 188 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str392,      "ACDBASSOCBLENDSURFACEACTIONBODY",   DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 251 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str397,                "BLOCKROTATIONGRIP",                 DWG_TYPE_BLOCKROTATIONGRIP,	0,	STABLE},
-#line 205 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str398,     "ACDBASSOCOFFSETSURFACEACTIONBODY",  DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY,	0,	UNSTABLE},
-#line 288 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str399,                        "FIELDLIST",                         DWG_TYPE_FIELDLIST,	0,	STABLE},
-#line 112 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str400,                "POINTCLOUD",                 DWG_TYPE_POINTCLOUD,	1,	UNSTABLE},
-      {-1}, {-1},
-#line 295 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str403,                         "IDBUFFER",                          DWG_TYPE_IDBUFFER,	0,	STABLE},
-      {-1}, {-1},
-#line 329 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str406,            "POINTCLOUDDEF_REACTOR",             DWG_TYPE_POINTCLOUDDEF_REACTOR,	0,	UNSTABLE},
+#line 185 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str41,                    "SPLINE",                     DWG_TYPE_SPLINE,	1,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 116 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str416,               "POLYLINE",                   DWG_TYPE_POLYLINE_2D,	1,	STABLE},
+      {-1}, {-1}, {-1},
+#line 160 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str54,                 "OLE2FRAME",                  DWG_TYPE_OLE2FRAME,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 144 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str71,                    "LEADER",                     DWG_TYPE_LEADER,	1,	STABLE},
       {-1}, {-1},
-#line 233 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str419, "BLOCKHORIZONTALCONSTRAINTPARAMETER",  DWG_TYPE_BLOCKHORIZONTALCONSTRAINTPARAMETER,	0,	STABLE},
+#line 146 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str74,                      "LINE",                       DWG_TYPE_LINE,	1,	STABLE},
       {-1},
-#line 357 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str421,            "ACDB_TEXTOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_TEXTOBJECTCONTEXTDATA,	0,	STABLE},
-#line 250 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str422,                "BLOCKROTATEACTION",                 DWG_TYPE_BLOCKROTATEACTION,	0,	STABLE},
-#line 245 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str423,          "BLOCKPOLARSTRETCHACTION",           DWG_TYPE_BLOCKPOLARSTRETCHACTION,	0,	UNSTABLE},
+#line 132 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str76,                    "ENDREP",                     DWG_TYPE_ENDREP,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 616 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str85,                            "APPID",                             DWG_TYPE_APPID,	0,	STABLE},
       {-1}, {-1}, {-1},
 #line 149 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str427,              "XYGRIPENTITY",               DWG_TYPE_XYGRIPENTITY,	1,	DEBUGGING},
-      {-1}, {-1},
-#line 246 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str430,             "BLOCKPROPERTIESTABLE",              DWG_TYPE_BLOCKPROPERTIESTABLE,	0,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 160 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str439,              "ACSH_CYLINDER_CLASS",               DWG_TYPE_ACSH_CYLINDER_CLASS,	0,	STABLE},
-#line 239 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str440,             "BLOCKLOOKUPPARAMETER",              DWG_TYPE_BLOCKLOOKUPPARAMETER,	0,	UNSTABLE},
-#line 346 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str441,                 "SOLID_BACKGROUND",                  DWG_TYPE_SOLID_BACKGROUND,	0,	UNSTABLE},
-#line 325 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str442,                     "PLOTSETTINGS",                      DWG_TYPE_PLOTSETTINGS,	0,	STABLE},
-      {-1}, {-1},
-#line 299 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str445,                            "INDEX",                             DWG_TYPE_INDEX,	0,	STABLE},
-#line 324 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str446,                      "ACDBPLACEHOLDER",                   DWG_TYPE_PLACEHOLDER,	0,	STABLE},
-      {-1},
-#line 200 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str448,     "ACDBASSOCLOFTEDSURFACEACTIONBODY",  DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str89,                      "LOAD",                       DWG_TYPE_LOAD,	1,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 225 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str456,  "BLOCKANGULARCONSTRAINTPARAMETER",   DWG_TYPE_BLOCKANGULARCONSTRAINTPARAMETER,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 99 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str459,                      "MESH",                       DWG_TYPE_MESH,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 84 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str465,                     "HATCH",                      DWG_TYPE_HATCH,	1,	STABLE},
-#line 316 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str466,  "ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA,	0,	UNSTABLE},
-      {-1},
-#line 155 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str468,               "ACSH_BOOLEAN_CLASS",                DWG_TYPE_ACSH_BOOLEAN_CLASS,	0,	STABLE},
-      {-1}, {-1},
-#line 117 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str471,               "POLYLINE",                   DWG_TYPE_POLYLINE_3D,	1,	STABLE},
-#line 208 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str472,      "ACDBASSOCPATCHSURFACEACTIONBODY",   DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 217 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str476,       "ACDBASSOCTRIMSURFACEACTIONBODY",    DWG_TYPE_ASSOCTRIMSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1},
-#line 221 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str478,          "ACDB_BLKREFOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_BLKREFOBJECTCONTEXTDATA,	0,	STABLE},
-#line 199 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str479,              "ACDBASSOCGEOMDEPENDENCY",           DWG_TYPE_ASSOCGEOMDEPENDENCY,	0,	STABLE},
-      {-1},
-#line 321 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str481,            "PARTIAL_VIEWING_INDEX",             DWG_TYPE_PARTIAL_VIEWING_INDEX,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 68 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str486,               "DGNUNDERLAY",                DWG_TYPE_DGNUNDERLAY,	1,	STABLE},
+#line 80 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str97,                   "AEC_GEO",                    DWG_TYPE_AEC_GEO,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 184 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str105,                     "SOLID",                      DWG_TYPE_SOLID,	1,	STABLE},
       {-1},
 #line 163 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str488,               "ACSH_HISTORY_CLASS",                DWG_TYPE_ACSH_HISTORY_CLASS,	0,	STABLE},
-      {-1},
-#line 148 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str490,                     "XLINE",                      DWG_TYPE_XLINE,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 80 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str495,           "EXTRUDEDSURFACE",            DWG_TYPE_EXTRUDEDSURFACE,	1,	UNSTABLE},
-#line 260 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str496,                 "BLOCKXYPARAMETER",                  DWG_TYPE_BLOCKXYPARAMETER,	0,	UNSTABLE},
-      {-1},
-#line 55 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str498,                  "3DSOLID",                    DWG_TYPE__3DSOLID,	1,	STABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str107,              "PLANESURFACE",               DWG_TYPE_PLANESURFACE,	1,	UNSTABLE},
       {-1}, {-1},
-#line 75 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str501,          "DIMENSION",                  DWG_TYPE_DIMENSION_RADIUS,	1,	STABLE},
-      {-1},
-#line 326 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str503,               "ACDBPOINTCLOUDCOLORMAP",            DWG_TYPE_POINTCLOUDCOLORMAP,	0,	UNSTABLE},
-#line 294 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str504,                   "RAPIDRTRENDERENVIRONMENT",          DWG_TYPE_IBL_BACKGROUND,	0,	UNSTABLE},
-      {-1},
-#line 73 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str506,          "DIMENSION",                  DWG_TYPE_DIMENSION_LINEAR,	1,	STABLE},
-      {-1},
-#line 72 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str508,        "DIMENSION",                  DWG_TYPE_DIMENSION_DIAMETER,	1,	STABLE},
-      {-1}, {-1},
-#line 71 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str511,          "DIMENSION",                  DWG_TYPE_DIMENSION_ANG3PT,	1,	STABLE},
-#line 69 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str512,         "DIMENSION",                  DWG_TYPE_DIMENSION_ALIGNED,	1,	STABLE},
-#line 219 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str513,                    "ACDBASSOCVARIABLE",                 DWG_TYPE_ASSOCVARIABLE,	0,	STABLE},
-#line 247 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str514,         "BLOCKPROPERTIESTABLEGRIP",          DWG_TYPE_BLOCKPROPERTIESTABLEGRIP,	0,	DEBUGGING},
-#line 161 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str515,             "ACSH_EXTRUSION_CLASS",              DWG_TYPE_ACSH_EXTRUSION_CLASS,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 220 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str522,           "ACDBASSOCVERTEXACTIONPARAM",        DWG_TYPE_ASSOCVERTEXACTIONPARAM,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 85 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str525,                     "HELIX",                      DWG_TYPE_HELIX,	1,	UNSTABLE},
-      {-1}, {-1},
-#line 74 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str528,        "DIMENSION",                  DWG_TYPE_DIMENSION_ORDINATE,	1,	STABLE},
-#line 119 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str529,            "POLYLINE",                   DWG_TYPE_POLYLINE_PFACE,	1,	STABLE},
-#line 218 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str530,             "ACDBASSOCVALUEDEPENDENCY",          DWG_TYPE_ASSOCVALUEDEPENDENCY,	0,	STABLE},
-      {-1}, {-1},
-#line 292 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str533,          "GROUND_PLANE_BACKGROUND",           DWG_TYPE_GROUND_PLANE_BACKGROUND,	0,	UNSTABLE},
-#line 57 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str534,  "ALIGNMENTPARAMETERENTITY",   DWG_TYPE_ALIGNMENTPARAMETERENTITY,	1,	DEBUGGING},
-#line 238 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str535,                  "BLOCKLOOKUPGRIP",                   DWG_TYPE_BLOCKLOOKUPGRIP,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 90 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str542,         "LAYOUTPRINTCONFIG",          DWG_TYPE_LAYOUTPRINTCONFIG,	1,	UNSTABLE},
-#line 322 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str543,                    "PDFDEFINITION",                     DWG_TYPE_PDFDEFINITION,	0,	STABLE},
-      {-1},
-#line 194 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str545,        "ACDBASSOCEDGEFILLETACTIONBODY",     DWG_TYPE_ASSOCEDGEFILLETACTIONBODY,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 355 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str548,                    "TABLEGEOMETRY",                     DWG_TYPE_TABLEGEOMETRY,	0,	STABLE},
-      {-1},
-#line 293 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str550,                            "GROUP",                             DWG_TYPE_GROUP,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 82 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str554,       "FLIPPARAMETERENTITY",        DWG_TYPE_FLIPPARAMETERENTITY,	1,	DEBUGGING},
-      {-1},
-#line 342 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str556,                 "ACDBSECTIONVIEWSTYLE",              DWG_TYPE_SECTIONVIEWSTYLE,	0,	STABLE},
-      {-1}, {-1},
-#line 267 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str559,              "CSACDOCUMENTOPTIONS",               DWG_TYPE_CSACDOCUMENTOPTIONS,	0,	DEBUGGING},
-#line 214 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str560,   "ACDBASSOCREVOLVEDSURFACEACTIONBODY",  DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY,	0,	UNSTABLE},
-      {-1},
-#line 237 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str562,                "BLOCKLOOKUPACTION",                 DWG_TYPE_BLOCKLOOKUPACTION,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 61 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str566,                    "ATTDEF",                     DWG_TYPE_ATTDEF,	1,	STABLE},
-#line 162 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str567,                "ACSH_FILLET_CLASS",                 DWG_TYPE_ACSH_FILLET_CLASS,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 291 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str574,              "GRADIENT_BACKGROUND",               DWG_TYPE_GRADIENT_BACKGROUND,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 351 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str578,                    "STYLE_CONTROL",                     DWG_TYPE_STYLE_CONTROL,	0,	STABLE},
-#line 212 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str579,         "ACDBASSOCPOINTREFACTIONPARAM",      DWG_TYPE_ASSOCPOINTREFACTIONPARAM,	0,	UNSTABLE},
-#line 366 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str580,                            "VPORT",                             DWG_TYPE_VPORT,	0,	STABLE},
-      {-1}, {-1},
-#line 128 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str583,             "SECTIONOBJECT",              DWG_TYPE_SECTIONOBJECT,	1,	STABLE},
-#line 345 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str584,              "SKYLIGHT_BACKGROUND",               DWG_TYPE_SKYLIGHT_BACKGROUND,	0,	UNSTABLE},
-      {-1}, {-1},
-#line 83 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str587,         "POSITIONMARKER",             DWG_TYPE_GEOPOSITIONMARKER,	1,	DEBUGGING},
-#line 349 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str588,                    "SPATIAL_INDEX",                     DWG_TYPE_SPATIAL_INDEX,	0,	UNSTABLE},
+#line 783 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str110,                            "SCALE",                             DWG_TYPE_SCALE,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1},
-#line 307 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str601,                 "LONG_TRANSACTION",                  DWG_TYPE_LONG_TRANSACTION,	0,	STABLE},
-      {-1},
-#line 301 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str603,                    "LAYER_CONTROL",                     DWG_TYPE_LAYER_CONTROL,	0,	STABLE},
-      {-1},
-#line 180 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str605,        "ACDBASSOCALIGNEDDIMACTIONBODY",     DWG_TYPE_ASSOCALIGNEDDIMACTIONBODY,	0,	UNSTABLE},
-      {-1},
-#line 133 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str607,              "SWEPTSURFACE",               DWG_TYPE_SWEPTSURFACE,	1,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 147 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str612,                   "WIPEOUT",                    DWG_TYPE_WIPEOUT,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 76 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str616,               "DWFUNDERLAY",                DWG_TYPE_DWFUNDERLAY,	1,	STABLE},
-#line 53 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str617,                   "3DLINE",                     DWG_TYPE__3DLINE,	1,	STABLE},
-#line 118 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str618,             "POLYLINE",                   DWG_TYPE_POLYLINE_MESH,	1,	STABLE},
-#line 81 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str619,            "FLIPGRIPENTITY",             DWG_TYPE_FLIPGRIPENTITY,	1,	DEBUGGING},
-      {-1}, {-1}, {-1},
-#line 108 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str623,                  "OLEFRAME",                   DWG_TYPE_OLEFRAME,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 150 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str627,         "XYPARAMETERENTITY",          DWG_TYPE_XYPARAMETERENTITY,	1,	DEBUGGING},
-#line 102 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str628,                  "MPOLYGON",                   DWG_TYPE_MPOLYGON,	1,	DEBUGGING},
-#line 333 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str629,         "ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMLGOBJECTCONTEXTDATA,	0,	DEBUGGING},
-      {-1},
-#line 70 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str631,          "DIMENSION",                  DWG_TYPE_DIMENSION_ANG2LN,	1,	STABLE},
-      {-1},
-#line 158 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str633,               "ACSH_CHAMFER_CLASS",                DWG_TYPE_ACSH_CHAMFER_CLASS,	0,	UNSTABLE},
-      {-1},
-#line 159 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str635,                  "ACSH_CONE_CLASS",                   DWG_TYPE_ACSH_CONE_CLASS,	0,	STABLE},
-#line 168 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str636,                 "ACSH_SWEEP_CLASS",                  DWG_TYPE_ACSH_SWEEP_CLASS,	0,	UNSTABLE},
-      {-1},
-#line 175 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str638,                    "APPID_CONTROL",                     DWG_TYPE_APPID_CONTROL,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 315 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str645,                       "ACDBMOTIONPATH",                    DWG_TYPE_MOTIONPATH,	0,	DEBUGGING},
-      {-1},
-#line 256 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str647, "BLOCKVERTICALCONSTRAINTPARAMETER",  DWG_TYPE_BLOCKVERTICALCONSTRAINTPARAMETER,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 360 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str651,                      "UCS_CONTROL",                       DWG_TYPE_UCS_CONTROL,	0,	STABLE},
-      {-1},
-#line 255 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str653,               "BLOCKUSERPARAMETER",                DWG_TYPE_BLOCKUSERPARAMETER,	0,	UNSTABLE},
-#line 312 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str654,         "ACDB_MLEADEROBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MLEADEROBJECTCONTEXTDATA,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 327 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str658,                    "POINTCLOUDDEF",                     DWG_TYPE_POINTCLOUDDEF,	0,	UNSTABLE},
-      {-1},
-#line 124 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str660,           "REVOLVEDSURFACE",            DWG_TYPE_REVOLVEDSURFACE,	1,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 105 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str665,           "COORDINATION_MODEL",         DWG_TYPE_NAVISWORKSMODEL,	1,	DEBUGGING},
-      {-1}, {-1},
-#line 261 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str668,                    "BLOCK_CONTROL",                     DWG_TYPE_BLOCK_CONTROL,	0,	STABLE},
-#line 331 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str669,                        "ACDBPOINTPATH",                     DWG_TYPE_POINTPATH,	0,	DEBUGGING},
-      {-1}, {-1},
-#line 113 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str672,              "POINTCLOUDEX",               DWG_TYPE_POINTCLOUDEX,	1,	UNSTABLE},
-      {-1}, {-1},
-#line 328 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str675,                  "POINTCLOUDDEFEX",                   DWG_TYPE_POINTCLOUDDEFEX,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 309 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str683,                    "LTYPE_CONTROL",                     DWG_TYPE_LTYPE_CONTROL,	0,	STABLE},
-#line 330 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str684,         "POINTCLOUDDEF_REACTOR_EX",          DWG_TYPE_POINTCLOUDDEF_REACTOR_EX,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 297 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str701,                 "IMAGEDEF_REACTOR",                  DWG_TYPE_IMAGEDEF_REACTOR,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 242 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str709,              "BLOCKPOINTPARAMETER",               DWG_TYPE_BLOCKPOINTPARAMETER,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 258 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str714,         "BLOCKVISIBILITYPARAMETER",          DWG_TYPE_BLOCKVISIBILITYPARAMETER,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 51 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str732,                   "3DFACE",                     DWG_TYPE__3DFACE,	1,	STABLE},
+      {-1},
+#line 92 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str130,           "AEC_OPENINGBASE",            DWG_TYPE_AEC_OPENINGBASE,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1},
-#line 224 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str738,          "BLOCKALIGNMENTPARAMETER",           DWG_TYPE_BLOCKALIGNMENTPARAMETER,	0,	STABLE},
+#line 52 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str136,                    "3DLINE",                     DWG_TYPE__3DLINE,	1,	STABLE},
       {-1}, {-1},
-#line 303 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str741,                      "LAYER_INDEX",                       DWG_TYPE_LAYER_INDEX,	0,	STABLE},
-      {-1}, {-1},
-#line 88 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str744,                      "JUMP",                       DWG_TYPE_JUMP,	1,	STABLE},
-      {-1},
-#line 222 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str746,  "BLOCKALIGNEDCONSTRAINTPARAMETER",   DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1},
-#line 120 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str757,              "ACAD_ENTITY_OBJECT",         DWG_TYPE_PROXY_ENTITY,	1,	STABLE},
-      {-1}, {-1}, {-1},
-#line 259 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str761,                      "BLOCKXYGRIP",                       DWG_TYPE_BLOCKXYGRIP,	0,	UNSTABLE},
-      {-1},
-#line 273 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str763,                    "DGNDEFINITION",                     DWG_TYPE_DGNDEFINITION,	0,	STABLE},
+#line 101 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str139,                 "AEC_SLICE",                  DWG_TYPE_AEC_SLICE,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1},
-#line 60 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str768,             "ARC_DIMENSION",              DWG_TYPE_ARC_DIMENSION,	1,	STABLE},
-      {-1},
-#line 240 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str770,                  "BLOCKMOVEACTION",                   DWG_TYPE_BLOCKMOVEACTION,	0,	STABLE},
-#line 170 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str771,                 "ACSH_WEDGE_CLASS",                  DWG_TYPE_ACSH_WEDGE_CLASS,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 298 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str776,                 "IMAGE_BACKGROUND",                  DWG_TYPE_IMAGE_BACKGROUND,	0,	UNSTABLE},
-      {-1},
-#line 166 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str778,               "ACSH_REVOLVE_CLASS",                DWG_TYPE_ACSH_REVOLVE_CLASS,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 262 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str782,                     "BLOCK_HEADER",                      DWG_TYPE_BLOCK_HEADER,	0,	STABLE},
-#line 358 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str783,               "TVDEVICEPROPERTIES",                DWG_TYPE_TVDEVICEPROPERTIES,	0,	DEBUGGING},
-      {-1},
-#line 286 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str785,             "ACDB_FCFOBJECTCONTEXTDATA_CLASS",   DWG_TYPE_FCFOBJECTCONTEXTDATA,	0,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 140 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str789,                 "VERTEX",                     DWG_TYPE_VERTEX_3D,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 332 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str807,                     "ACAD_PROXY_OBJECT",                 DWG_TYPE_PROXY_OBJECT,	0,	UNSTABLE},
-      {-1},
-#line 257 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str809,              "BLOCKVISIBILITYGRIP",               DWG_TYPE_BLOCKVISIBILITYGRIP,	0,	STABLE},
-      {-1},
-#line 106 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str811,               "NURBSURFACE",                DWG_TYPE_NURBSURFACE,	1,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 365 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str816,                      "VISUALSTYLE",                       DWG_TYPE_VISUALSTYLE,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1},
-#line 97 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str828,             "LOFTEDSURFACE",              DWG_TYPE_LOFTEDSURFACE,	1,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 223 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str833,               "BLOCKALIGNMENTGRIP",                DWG_TYPE_BLOCKALIGNMENTGRIP,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1},
-#line 139 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str854,                 "VERTEX",                     DWG_TYPE_VERTEX_2D,	1,	STABLE},
-      {-1}, {-1},
-#line 142 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str857,              "VERTEX",                     DWG_TYPE_VERTEX_PFACE,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 143 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str862,         "VERTEX",                     DWG_TYPE_VERTEX_PFACE_FACE,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 302 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str872,                     "LAYER_FILTER",                      DWG_TYPE_LAYER_FILTER,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1},
-#line 318 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str883,               "ACDBNAVISWORKSMODELDEF",            DWG_TYPE_NAVISWORKSMODELDEF,	0,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 282 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str893,                    "DWFDEFINITION",                     DWG_TYPE_DWFDEFINITION,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 264 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str898,                    "BREAKPOINTREF",                     DWG_TYPE_BREAKPOINTREF,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1},
-#line 115 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str910,           "POLARGRIPENTITY",            DWG_TYPE_POLARGRIPENTITY,	1,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1},
-#line 362 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str921,                      "VBA_PROJECT",                       DWG_TYPE_VBA_PROJECT,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 145 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str930,      "VISIBILITYGRIPENTITY",       DWG_TYPE_VISIBILITYGRIPENTITY,	1,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1},
-#line 146 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str935, "VISIBILITYPARAMETERENTITY",  DWG_TYPE_VISIBILITYPARAMETERENTITY,	1,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1},
-#line 157 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str940,                  "ACSH_BREP_CLASS",                   DWG_TYPE_ACSH_BREP_CLASS,	0,	UNSTABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 296 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str948,                         "IMAGEDEF",                          DWG_TYPE_IMAGEDEF,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 89 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str952,    "LARGE_RADIAL_DIMENSION",     DWG_TYPE_LARGE_RADIAL_DIMENSION,	1,	UNSTABLE},
-      {-1}, {-1}, {-1},
-#line 290 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str956,                      "GEOMAPIMAGE",                       DWG_TYPE_GEOMAPIMAGE,	0,	DEBUGGING},
+#line 102 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str144,                 "AEC_SPACE",                  DWG_TYPE_AEC_SPACE,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 231 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str963,               "BLOCKFLIPPARAMETER",                DWG_TYPE_BLOCKFLIPPARAMETER,	0,	STABLE},
+#line 63 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str151,          "AEC_BDG_ELEVLINE",           DWG_TYPE_AEC_BDG_ELEVLINE,	1,	DEBUGGING},
+      {-1},
+#line 77 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str153,                  "AEC_DOOR",                   DWG_TYPE_AEC_DOOR,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 120 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str156,                    "CIRCLE",                     DWG_TYPE_CIRCLE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 588 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str161,                      "AEC_REF_DOC",                       DWG_TYPE_AEC_REF_DOC,	0,	DEBUGGING},
+#line 100 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str162,              "AEC_SLABBASE",               DWG_TYPE_AEC_SLABBASE,	1,	DEBUGGING},
+#line 111 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str163,                       "ARC",                        DWG_TYPE_ARC,	1,	STABLE},
+#line 570 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str164,                   "AEC_DOOR_STYLE",                    DWG_TYPE_AEC_DOOR_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 790 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str169,                   "SPATIAL_FILTER",                    DWG_TYPE_SPATIAL_FILTER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 594 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str179,                   "AEC_SLAB_STYLE",                    DWG_TYPE_AEC_SLAB_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 94 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str186,               "AEC_POLYGON",                DWG_TYPE_AEC_POLYGON,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 90 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str199,            "AEC_OPENFILLER",             DWG_TYPE_AEC_OPENFILLER,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 57 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str202,              "AECC_CONTOUR",               DWG_TYPE_AECC_CONTOUR,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 304 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str205,                       "AEC_ANCHOR",                        DWG_TYPE_AEC_ANCHOR,	0,	DEBUGGING},
+#line 252 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str206,       "AEC_AECDBAREAPROPOSALNAMES",        DWG_TYPE_AEC_AECDBAREAPROPOSALNAMES,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 64 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str220,           "AEC_BDG_SECTION",            DWG_TYPE_AEC_BDG_SECTION,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 164 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str980,                  "ACSH_LOFT_CLASS",                   DWG_TYPE_ACSH_LOFT_CLASS,	0,	UNSTABLE},
-#line 232 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str981,       "BLOCKGRIPLOCATIONCOMPONENT",        DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,	0,	STABLE},
+#line 53 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str237,                   "3DLINE",                     DWG_TYPE__3DLINE,	1,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 229 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str990,                  "BLOCKFLIPACTION",                   DWG_TYPE_BLOCKFLIPACTION,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 98 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str995,                "LWPOLYLINE",                 DWG_TYPE_LWPOLYLINE,	1,	STABLE},
+#line 182 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str246,                    "SEQEND",                     DWG_TYPE_SEQEND,	1,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 368 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1005,                       "VX_CONTROL",                        DWG_TYPE_VX_CONTROL,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1},
-#line 272 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1010,                  "ACDBDETAILVIEWSTYLE",               DWG_TYPE_DETAILVIEWSTYLE,	0,	STABLE},
       {-1},
-#line 364 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1012,                     "VIEW_CONTROL",                      DWG_TYPE_VIEW_CONTROL,	0,	STABLE},
-      {-1}, {-1}, {-1},
-#line 138 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1016,               "UNKNOWN_ENT",                DWG_TYPE_UNKNOWN_ENT,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 288 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str257, "AEC_AECDBDISPREPSPACEBOUNDARYXSECTION",  DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION,	0,	DEBUGGING},
       {-1}, {-1}, {-1},
 #line 268 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1029,                        "ACDBCURVEPATH",                     DWG_TYPE_CURVEPATH,	0,	DEBUGGING},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1},
-#line 144 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1043,                  "VIEWPORT",                   DWG_TYPE_VIEWPORT,	1,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 370 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1071,                 "WIPEOUTVARIABLES",                  DWG_TYPE_WIPEOUTVARIABLES,	0,	STABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str261, "AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION",  DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 165 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str270,                "POINTCLOUD",                 DWG_TYPE_POINTCLOUD,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1},
+#line 429 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str282,                     "AEC_DISP_REP",                      DWG_TYPE_AEC_DISP_REP,	0,	DEBUGGING},
+      {-1},
+#line 65 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str284,       "AEC_BDG_SECTIONLINE",        DWG_TYPE_AEC_BDG_SECTIONLINE,	1,	DEBUGGING},
+      {-1},
+#line 251 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str286,            "AEC_AECDBAREAMODIFIER",             DWG_TYPE_AEC_AECDBAREAMODIFIER,	0,	DEBUGGING},
+#line 54 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str287,                   "3DSOLID",                    DWG_TYPE__3DSOLID,	1,	STABLE},
+#line 55 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str288,                  "3DSOLID",                    DWG_TYPE__3DSOLID,	1,	STABLE},
+      {-1}, {-1}, {-1},
+#line 51 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str292,                   "3DFACE",                     DWG_TYPE__3DFACE,	1,	STABLE},
+      {-1},
 #line 367 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1083,                    "VPORT_CONTROL",                     DWG_TYPE_VPORT_CONTROL,	0,	STABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str294,                   "AEC_DISP_PROPS",                    DWG_TYPE_AEC_DISP_PROPS,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 56 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str303,        "ACIDBLOCKREFERENCE",         DWG_TYPE_ACIDBLOCKREFERENCE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 291 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str344,    "AEC_AECDBDISPREPSPACEXSECTION",     DWG_TYPE_AEC_AECDBDISPREPSPACEXSECTION,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 324 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str347,      "AEC_ANCHOR_RAILING_TO_STAIR",       DWG_TYPE_AEC_ANCHOR_RAILING_TO_STAIR,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 319 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str362,      "AEC_ANCHOR_LEAD_ENT_TO_NODE",       DWG_TYPE_AEC_ANCHOR_LEAD_ENT_TO_NODE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 212 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str365,                  "ACSH_CONE_CLASS",                   DWG_TYPE_ACSH_CONE_CLASS,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 357 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str371,       "AEC_DISPREPRAILINGXSECTION",        DWG_TYPE_AEC_DISPREPRAILINGXSECTION,	0,	DEBUGGING},
+#line 228 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str372,      "AECMX_DB_DISP_REP_DIM_GROUP",       DWG_TYPE_AECMX_DB_DISP_REP_DIM_GROUP,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 364 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str377,      "AEC_DISPROPSOPENINGSILLPLAN",       DWG_TYPE_AEC_DISPROPSOPENINGSILLPLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 544 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str392,                "AEC_DISP_REP_WALL",                 DWG_TYPE_AEC_DISP_REP_WALL,	0,	DEBUGGING},
+      {-1},
+#line 500 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str394,         "AEC_DISP_REP_OPENINGBASE",          DWG_TYPE_AEC_DISP_REP_OPENINGBASE,	0,	DEBUGGING},
+#line 409 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str395,             "AEC_DISP_PROPS_SLICE",              DWG_TYPE_AEC_DISP_PROPS_SLICE,	0,	DEBUGGING},
+#line 501 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str396,       "AEC_DISP_REP_OPENING_MODEL",        DWG_TYPE_AEC_DISP_REP_OPENING_MODEL,	0,	DEBUGGING},
+#line 563 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str397,                "AEC_DISP_REP_ZONE",                 DWG_TYPE_AEC_DISP_REP_ZONE,	0,	DEBUGGING},
+#line 546 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str398,          "AEC_DISP_REP_WALL_MODEL",           DWG_TYPE_AEC_DISP_REP_WALL_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 548 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str401,            "AEC_DISP_REP_WALL_RCP",             DWG_TYPE_AEC_DISP_REP_WALL_RCP,	0,	DEBUGGING},
+#line 547 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str402,           "AEC_DISP_REP_WALL_PLAN",            DWG_TYPE_AEC_DISP_REP_WALL_PLAN,	0,	DEBUGGING},
+      {-1},
+#line 408 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str404,         "AEC_DISP_PROPS_SLAB_PLAN",          DWG_TYPE_AEC_DISP_PROPS_SLAB_PLAN,	0,	DEBUGGING},
+      {-1},
+#line 412 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str406,       "AEC_DISP_PROPS_SPACE_MODEL",        DWG_TYPE_AEC_DISP_PROPS_SPACE_MODEL,	0,	DEBUGGING},
+#line 220 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str407,                "ACSH_SPHERE_CLASS",                 DWG_TYPE_ACSH_SPHERE_CLASS,	0,	STABLE},
+#line 398 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str408,     "AEC_DISP_PROPS_POLYGON_MODEL",      DWG_TYPE_AEC_DISP_PROPS_POLYGON_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 389 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str412,      "AEC_DISP_PROPS_LAYOUT_CURVE",       DWG_TYPE_AEC_DISP_PROPS_LAYOUT_CURVE,	0,	DEBUGGING},
+      {-1},
+#line 370 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str414,         "AEC_DISP_PROPS_AREAGROUP",          DWG_TYPE_AEC_DISP_PROPS_AREAGROUP,	0,	DEBUGGING},
+#line 413 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str415,        "AEC_DISP_PROPS_SPACE_PLAN",         DWG_TYPE_AEC_DISP_PROPS_SPACE_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 369 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str419,              "AEC_DISP_PROPS_AREA",               DWG_TYPE_AEC_DISP_PROPS_AREA,	0,	DEBUGGING},
+      {-1},
+#line 397 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str421,       "AEC_DISP_PROPS_OPENINGBASE",        DWG_TYPE_AEC_DISP_PROPS_OPENINGBASE,	0,	DEBUGGING},
+#line 402 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str422,      "AEC_DISP_PROPS_RAILING_PLAN",       DWG_TYPE_AEC_DISP_PROPS_RAILING_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 439 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str427,           "AEC_DISP_REP_AREAGROUP",            DWG_TYPE_AEC_DISP_REP_AREAGROUP,	0,	DEBUGGING},
+#line 401 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str428,     "AEC_DISP_PROPS_RAILING_MODEL",      DWG_TYPE_AEC_DISP_PROPS_RAILING_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 438 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str432,                "AEC_DISP_REP_AREA",                 DWG_TYPE_AEC_DISP_REP_AREA,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 368 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str435,        "AEC_DISP_PROPS_2D_SECTION",         DWG_TYPE_AEC_DISP_PROPS_2D_SECTION,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 471 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str438,          "AEC_DISP_REP_DOOR_MODEL",           DWG_TYPE_AEC_DISP_REP_DOOR_MODEL,	0,	DEBUGGING},
+      {-1},
+#line 472 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str440,        "AEC_DISP_REP_DOOR_NOMINAL",         DWG_TYPE_AEC_DISP_REP_DOOR_NOMINAL,	0,	DEBUGGING},
+#line 476 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str441,            "AEC_DISP_REP_DOOR_RCP",             DWG_TYPE_AEC_DISP_REP_DOOR_RCP,	0,	DEBUGGING},
+#line 473 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str442,           "AEC_DISP_REP_DOOR_PLAN",            DWG_TYPE_AEC_DISP_REP_DOOR_PLAN,	0,	DEBUGGING},
+#line 405 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str443,     "AEC_DISP_PROPS_ROOFSLAB_PLAN",      DWG_TYPE_AEC_DISP_PROPS_ROOFSLAB_PLAN,	0,	DEBUGGING},
+#line 428 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str444,              "AEC_DISP_PROPS_ZONE",               DWG_TYPE_AEC_DISP_PROPS_ZONE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 378 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str447,      "AEC_DISP_PROPS_DOOR_NOMINAL",       DWG_TYPE_AEC_DISP_PROPS_DOOR_NOMINAL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 453 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str454,         "AEC_DISP_REP_CLIP_VOLUME",          DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME,	0,	DEBUGGING},
+      {-1},
+#line 372 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str456,            "AEC_DISP_PROPS_CAMERA",             DWG_TYPE_AEC_DISP_PROPS_CAMERA,	0,	DEBUGGING},
+#line 469 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str457,                "AEC_DISP_REP_DOOR",                 DWG_TYPE_AEC_DISP_REP_DOOR,	0,	DEBUGGING},
+#line 525 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str458,               "AEC_DISP_REP_SPACE",                DWG_TYPE_AEC_DISP_REP_SPACE,	0,	DEBUGGING},
+#line 377 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str459,              "AEC_DISP_PROPS_DOOR",               DWG_TYPE_AEC_DISP_PROPS_DOOR,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 491 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str463,          "AEC_DISP_REP_MASS_GROUP",           DWG_TYPE_AEC_DISP_REP_MASS_GROUP,	0,	DEBUGGING},
+#line 532 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str464,         "AEC_DISP_REP_SPACE_MODEL",          DWG_TYPE_AEC_DISP_REP_SPACE_MODEL,	0,	DEBUGGING},
+#line 535 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str465,        "AEC_DISP_REP_SPACE_VOLUME",         DWG_TYPE_AEC_DISP_REP_SPACE_VOLUME,	0,	DEBUGGING},
+#line 507 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str466,       "AEC_DISP_REP_RAILING_MODEL",        DWG_TYPE_AEC_DISP_REP_RAILING_MODEL,	0,	DEBUGGING},
+#line 534 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str467,           "AEC_DISP_REP_SPACE_RCP",            DWG_TYPE_AEC_DISP_REP_SPACE_RCP,	0,	DEBUGGING},
+#line 533 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str468,          "AEC_DISP_REP_SPACE_PLAN",           DWG_TYPE_AEC_DISP_REP_SPACE_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 508 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str475,        "AEC_DISP_REP_RAILING_PLAN",         DWG_TYPE_AEC_DISP_REP_RAILING_PLAN,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 488 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str478,     "AEC_DISP_REP_MASS_ELEM_MODEL",      DWG_TYPE_AEC_DISP_REP_MASS_ELEM_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 468 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str485,        "AEC_DISP_REP_DISPLAYTHEME",         DWG_TYPE_AEC_DISP_REP_DISPLAYTHEME,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 742 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str490,                            "LAYER",                             DWG_TYPE_LAYER,	0,	STABLE},
+      {-1},
+#line 376 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str492,      "AEC_DISP_PROPS_DISPLAYTHEME",       DWG_TYPE_AEC_DISP_PROPS_DISPLAYTHEME,	0,	DEBUGGING},
+#line 493 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str493,     "AEC_DISP_REP_MASS_GROUP_PLAN",      DWG_TYPE_AEC_DISP_REP_MASS_GROUP_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 494 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str497,      "AEC_DISP_REP_MASS_GROUP_RCP",       DWG_TYPE_AEC_DISP_REP_MASS_GROUP_RCP,	0,	DEBUGGING},
+      {-1},
+#line 382 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str499, "AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN",  DWG_TYPE_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN,	0,	DEBUGGING},
+      {-1},
+#line 411 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str501,  "AEC_DISP_PROPS_SPACE_DECOMPOSED",   DWG_TYPE_AEC_DISP_PROPS_SPACE_DECOMPOSED,	0,	DEBUGGING},
+      {-1},
+#line 524 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str503,               "AEC_DISP_REP_SLICE",                DWG_TYPE_AEC_DISP_REP_SLICE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 383 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str506, "AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN",  DWG_TYPE_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN,	0,	DEBUGGING},
+      {-1},
+#line 399 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str508, "AEC_DISP_PROPS_POLYGON_TRUECOLOUR",  DWG_TYPE_AEC_DISP_PROPS_POLYGON_TRUECOLOUR,	0,	DEBUGGING},
+      {-1},
+#line 556 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str510,        "AEC_DISP_REP_WINDOW_MODEL",         DWG_TYPE_AEC_DISP_REP_WINDOW_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 561 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str513,          "AEC_DISP_REP_WINDOW_RCP",           DWG_TYPE_AEC_DISP_REP_WINDOW_RCP,	0,	DEBUGGING},
+#line 558 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str514,         "AEC_DISP_REP_WINDOW_PLAN",          DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 557 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str517,      "AEC_DISP_REP_WINDOW_NOMINAL",       DWG_TYPE_AEC_DISP_REP_WINDOW_NOMINAL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 190 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str520,                     "TRACE",                      DWG_TYPE_TRACE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 489 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str526,       "AEC_DISP_REP_MASS_ELEM_RCP",        DWG_TYPE_AEC_DISP_REP_MASS_ELEM_RCP,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 384 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str529, "AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL",  DWG_TYPE_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 400 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str542,      "AEC_DISP_PROPS_PROFILEBASED",       DWG_TYPE_AEC_DISP_PROPS_PROFILEBASED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 779 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str551,                      "RENDERENTRY",                       DWG_TYPE_RENDERENTRY,	0,	UNSTABLE},
+      {-1},
+#line 440 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str553,     "AEC_DISP_REP_AREA_DECOMPOSED",      DWG_TYPE_AEC_DISP_REP_AREA_DECOMPOSED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 511 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str557, "AEC_DISP_REP_RAILING_PLAN_COMMON",  DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_COMMON,	0,	DEBUGGING},
+      {-1},
+#line 531 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str559,    "AEC_DISP_REP_SPACE_DECOMPOSED",     DWG_TYPE_AEC_DISP_REP_SPACE_DECOMPOSED,	0,	DEBUGGING},
+#line 450 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str560,        "AEC_DISP_REP_CEILING_GRID",         DWG_TYPE_AEC_DISP_REP_CEILING_GRID,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 390 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str563,     "AEC_DISP_PROPS_LAYOUT_GRID2D",      DWG_TYPE_AEC_DISP_PROPS_LAYOUT_GRID2D,	0,	DEBUGGING},
+      {-1},
+#line 164 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str565,                     "POINT",                      DWG_TYPE_POINT,	1,	STABLE},
+      {-1}, {-1},
+#line 430 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str568,          "AEC_DISP_REP_2D_SECTION",           DWG_TYPE_AEC_DISP_REP_2D_SECTION,	0,	DEBUGGING},
+#line 189 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str569,                 "TOLERANCE",                  DWG_TYPE_TOLERANCE,	1,	STABLE},
+#line 154 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str570,                     "MLINE",                      DWG_TYPE_MLINE,	1,	STABLE},
+      {-1}, {-1}, {-1},
+#line 455 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str574,    "AEC_DISP_REP_CLIP_VOLUME_PLAN",     DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 789 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str578,                    "SORTENTSTABLE",                     DWG_TYPE_SORTENTSTABLE,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 139 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str585,                     "IMAGE",                      DWG_TYPE_IMAGE,	1,	STABLE},
+      {-1}, {-1},
+#line 381 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str588,     "AEC_DISP_PROPS_DOOR_PLAN_GER",      DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_GER,	0,	DEBUGGING},
+#line 93 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str589,                 "AEC_POINT",                  DWG_TYPE_AEC_POINT,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 106 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str598,                  "AEC_WALL",                   DWG_TYPE_AEC_WALL,	1,	DEBUGGING},
+#line 452 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str599,    "AEC_DISP_REP_CEILING_GRID_RCP",     DWG_TYPE_AEC_DISP_REP_CEILING_GRID_RCP,	0,	DEBUGGING},
+#line 85 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str600,           "AEC_LAYOUT_TOOL",            DWG_TYPE_AEC_LAYOUT_TOOL,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 604 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str603,                         "AEC_VARS",                          DWG_TYPE_AEC_VARS,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 566 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str608, "AEC_DISP_ROPS_RAILING_PLAN_COMMON",  DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_COMMON,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 119 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str611,                    "CAMERA",                     DWG_TYPE_CAMERA,	1,	STABLE},
+      {-1},
+#line 617 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str613,                    "APPID_CONTROL",                     DWG_TYPE_APPID_CONTROL,	0,	STABLE},
+      {-1}, {-1},
+#line 59 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str616,               "AECS_MEMBER",                DWG_TYPE_AECS_MEMBER,	1,	DEBUGGING},
+#line 477 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str617, "AEC_DISP_REP_DOOR_THRESHOLD_PLAN",  DWG_TYPE_AEC_DISP_REP_DOOR_THRESHOLD_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 478 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str624, "AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN",  DWG_TYPE_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN,	0,	DEBUGGING},
+#line 454 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str625,   "AEC_DISP_REP_CLIP_VOLUME_MODEL",    DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 343 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str628,                    "AEC_DIM_STYLE",                     DWG_TYPE_AEC_DIM_STYLE,	0,	DEBUGGING},
+#line 562 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str629,    "AEC_DISP_REP_WINDOW_SILL_PLAN",     DWG_TYPE_AEC_DISP_REP_WINDOW_SILL_PLAN,	0,	DEBUGGING},
+      {-1},
+#line 571 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str631,                 "AEC_ENDCAP_STYLE",                  DWG_TYPE_AEC_ENDCAP_STYLE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 610 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str634,                   "AEC_WALL_STYLE",                    DWG_TYPE_AEC_WALL_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 391 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str638,     "AEC_DISP_PROPS_LAYOUT_GRID3D",      DWG_TYPE_AEC_DISP_PROPS_LAYOUT_GRID3D,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 583 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str662,                "AEC_POLYGON_STYLE",                 DWG_TYPE_AEC_POLYGON_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 756 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str670,                       "MLINESTYLE",                        DWG_TYPE_MLINESTYLE,	0,	STABLE},
+      {-1},
+#line 633 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str672,           "ACDBASSOCDIMDEPENDENCYBODY",        DWG_TYPE_ASSOCDIMDEPENDENCYBODY,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 173 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str677,              "ACAD_ENTITY_OBJECT",         DWG_TYPE_PROXY_ENTITY,	1,	STABLE},
+#line 747 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str678,          "ACDB_LEADEROBJECTCONTEXTDATA_CLASS",  DWG_TYPE_LEADEROBJECTCONTEXTDATA,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 774 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str687,                     "ACAD_PROXY_OBJECT",                 DWG_TYPE_PROXY_OBJECT,	0,	UNSTABLE},
+      {-1},
+#line 340 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str689,                   "AEC_DC_CONTENT",                    DWG_TYPE_AEC_DC_CONTENT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 282 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str693,     "AEC_AECDBDISPREPROOFXSECTION",      DWG_TYPE_AEC_AECDBDISPREPROOFXSECTION,	0,	DEBUGGING},
+      {-1},
+#line 627 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str695,        "ACDBASSOCARRAYPOLARPARAMETERS",     DWG_TYPE_ASSOCARRAYPOLARPARAMETERS,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 285 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str698,     "AEC_AECDBDISPREPSLABXSECTION",      DWG_TYPE_AEC_AECDBDISPREPSLABXSECTION,	0,	DEBUGGING},
+#line 60 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str699,            "AEC_2D_SECTION",             DWG_TYPE_AEC_2D_SECTION,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 272 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str723,     "AEC_AECDBDISPREPDOORXSECTION",      DWG_TYPE_AEC_AECDBDISPREPDOORXSECTION,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 618 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str732,           "ACDBASSOC2DCONSTRAINTGROUP",        DWG_TYPE_ASSOC2DCONSTRAINTGROUP,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 206 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str744,                        "ACMESCOPE",                         DWG_TYPE_ACMESCOPE,	0,	DEBUGGING},
+      {-1},
+#line 222 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str746,                 "ACSH_TORUS_CLASS",                  DWG_TYPE_ACSH_TORUS_CLASS,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 595 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str751,                 "AEC_SPACE_STYLES",                  DWG_TYPE_AEC_SPACE_STYLES,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 246 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str757,           "AECS_MEMBER_NODE_SHAPE",            DWG_TYPE_AECS_MEMBER_NODE_SHAPE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 768 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str768,               "ACDBPOINTCLOUDCOLORMAP",            DWG_TYPE_POINTCLOUDCOLORMAP,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 719 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str773,                         "DIMASSOC",                          DWG_TYPE_DIMASSOC,	0,	STABLE},
+      {-1}, {-1}, {-1},
+#line 83 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str777,         "AEC_LAYOUT_GRID2D",          DWG_TYPE_AEC_LAYOUT_GRID2D,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 316 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str782,           "AEC_ANCHOR_ENT_TO_WALL",            DWG_TYPE_AEC_ANCHOR_ENT_TO_WALL,	0,	DEBUGGING},
+#line 308 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str783,          "AEC_ANCHOR_ENT_TO_CURVE",           DWG_TYPE_AEC_ANCHOR_ENT_TO_CURVE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 369 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1110,                  "VX_TABLE_RECORD",                   DWG_TYPE_VX_TABLE_RECORD,	0,	STABLE},
+#line 213 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str819,              "ACSH_CYLINDER_CLASS",               DWG_TYPE_ACSH_CYLINDER_CLASS,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 218 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str828,               "ACSH_PYRAMID_CLASS",                DWG_TYPE_ACSH_PYRAMID_CLASS,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 126 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str836,          "DIMENSION",                  DWG_TYPE_DIMENSION_LINEAR,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 385 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str843,               "AEC_DISP_PROPS_ENT",                DWG_TYPE_AEC_DISP_PROPS_ENT,	0,	DEBUGGING},
+#line 794 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str844,                              "SUN",                               DWG_TYPE_SUN,	0,	STABLE},
+#line 502 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str845,             "AEC_DISP_REP_POLYGON",              DWG_TYPE_AEC_DISP_REP_POLYGON,	0,	DEBUGGING},
+#line 503 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str846,       "AEC_DISP_REP_POLYGON_MODEL",        DWG_TYPE_AEC_DISP_REP_POLYGON_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 84 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str852,         "AEC_LAYOUT_GRID3D",          DWG_TYPE_AEC_LAYOUT_GRID3D,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 482 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str860,        "AEC_DISP_REP_LAYOUT_CURVE",         DWG_TYPE_AEC_DISP_REP_LAYOUT_CURVE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 677 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str865,                  "BLOCKLINEARGRIP",                   DWG_TYPE_BLOCKLINEARGRIP,	0,	STABLE},
+      {-1}, {-1},
+#line 767 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str868,                     "PLOTSETTINGS",                      DWG_TYPE_PLOTSETTINGS,	0,	STABLE},
+      {-1}, {-1},
+#line 495 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str871,            "AEC_DISP_REP_MATERIAL",             DWG_TYPE_AEC_DISP_REP_MATERIAL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 414 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str876,       "AEC_DISP_PROPS_STAIR_MODEL",        DWG_TYPE_AEC_DISP_PROPS_STAIR_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 395 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str883,          "AEC_DISP_PROPS_MATERIAL",           DWG_TYPE_AEC_DISP_PROPS_MATERIAL,	0,	DEBUGGING},
+#line 311 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str884,    "AEC_ANCHOR_ENT_TO_LAYOUT_CELL",     DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_CELL,	0,	DEBUGGING},
+#line 415 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str885,        "AEC_DISP_PROPS_STAIR_PLAN",         DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 186 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str888,              "SWEPTSURFACE",               DWG_TYPE_SWEPTSURFACE,	1,	UNSTABLE},
+      {-1}, {-1},
+#line 504 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str891,  "AEC_DISP_REP_POLYGON_TRUECOLOUR",   DWG_TYPE_AEC_DISP_REP_POLYGON_TRUECOLOUR,	0,	DEBUGGING},
+      {-1},
+#line 61 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str893,                  "AEC_AREA",                   DWG_TYPE_AEC_AREA,	1,	DEBUGGING},
+#line 603 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str894,                    "AEC_TEXT_NOTE",                     DWG_TYPE_AEC_TEXT_NOTE,	0,	DEBUGGING},
+#line 394 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str895,        "AEC_DISP_PROPS_MASS_GROUP",         DWG_TYPE_AEC_DISP_PROPS_MASS_GROUP,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 549 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str898,          "AEC_DISP_REP_WALL_SCHEM",           DWG_TYPE_AEC_DISP_REP_WALL_SCHEM,	0,	DEBUGGING},
+#line 410 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str899,    "AEC_DISP_PROPS_SPACE_BOUNDARY",     DWG_TYPE_AEC_DISP_PROPS_SPACE_BOUNDARY,	0,	DEBUGGING},
+      {-1},
+#line 313 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str901,  "AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME",   DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 362 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str904,    "AEC_DISPROPSOPENINGPLANCOMMON",     DWG_TYPE_AEC_DISPROPSOPENINGPLANCOMMON,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 449 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str909,              "AEC_DISP_REP_CAMERA",               DWG_TYPE_AEC_DISP_REP_CAMERA,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 99 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str913,                  "AEC_SLAB",                   DWG_TYPE_AEC_SLAB,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 483 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str916,       "AEC_DISP_REP_LAYOUT_GRID2D",        DWG_TYPE_AEC_DISP_REP_LAYOUT_GRID2D,	0,	DEBUGGING},
+      {-1},
+#line 62 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str918,             "AEC_AREAGROUP",              DWG_TYPE_AEC_AREAGROUP,	1,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 620 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str922,                      "ACDBASSOCACTION",                   DWG_TYPE_ASSOCACTION,	0,	UNSTABLE},
+      {-1},
+#line 801 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str924,                              "UCS",                               DWG_TYPE_UCS,	0,	STABLE},
+#line 750 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str925,                            "LTYPE",                             DWG_TYPE_LTYPE,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 373 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str931,       "AEC_DISP_PROPS_CLIP_VOLUME",        DWG_TYPE_AEC_DISP_PROPS_CLIP_VOLUME,	0,	DEBUGGING},
+#line 713 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str932,                          "DBCOLOR",                           DWG_TYPE_DBCOLOR,	0,	UNSTABLE},
+#line 174 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str933,                       "RAY",                        DWG_TYPE_RAY,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 537 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str939,         "AEC_DISP_REP_STAIR_MODEL",          DWG_TYPE_AEC_DISP_REP_STAIR_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 543 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str942,           "AEC_DISP_REP_STAIR_RCP",            DWG_TYPE_AEC_DISP_REP_STAIR_RCP,	0,	DEBUGGING},
+#line 538 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str943,          "AEC_DISP_REP_STAIR_PLAN",           DWG_TYPE_AEC_DISP_REP_STAIR_PLAN,	0,	DEBUGGING},
+#line 161 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str944,                  "OLEFRAME",                   DWG_TYPE_OLEFRAME,	1,	STABLE},
+      {-1}, {-1},
+#line 122 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str947,         "DIMENSION",                  DWG_TYPE_DIMENSION_ALIGNED,	1,	STABLE},
+#line 475 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str948,     "AEC_DISP_REP_DOOR_PLAN_HEKTO",      DWG_TYPE_AEC_DISP_REP_DOOR_PLAN_HEKTO,	0,	DEBUGGING},
+#line 736 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str949,                   "RAPIDRTRENDERENVIRONMENT",          DWG_TYPE_IBL_BACKGROUND,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 312 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str954,    "AEC_ANCHOR_ENT_TO_LAYOUT_NODE",     DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_NODE,	0,	DEBUGGING},
+#line 792 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str955,                            "STYLE",                             DWG_TYPE_STYLE,	0,	STABLE},
+      {-1},
+#line 487 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str957,           "AEC_DISP_REP_MASS_ELEM",            DWG_TYPE_AEC_DISP_REP_MASS_ELEM,	0,	DEBUGGING},
+#line 536 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str958,               "AEC_DISP_REP_STAIR",                DWG_TYPE_AEC_DISP_REP_STAIR,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 363 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str961, "AEC_DISPROPSOPENINGPLANCOMMONHATCHED",  DWG_TYPE_AEC_DISPROPSOPENINGPLANCOMMONHATCHED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 250 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str969,          "AEC_AECDBAREAGROUPSTYLE",           DWG_TYPE_AEC_AECDBAREAGROUPSTYLE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 318 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str972, "AEC_ANCHOR_FREE_RAILING_TO_STAIR",  DWG_TYPE_AEC_ANCHOR_FREE_RAILING_TO_STAIR,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 481 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str976,       "AEC_DISP_REP_GRID_ASSEMBLY",        DWG_TYPE_AEC_DISP_REP_GRID_ASSEMBLY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 180 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str980,                     "RTEXT",                      DWG_TYPE_RTEXT,	1,	DEBUGGING},
+      {-1},
+#line 223 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str982,                 "ACSH_WEDGE_CLASS",                  DWG_TYPE_ACSH_WEDGE_CLASS,	0,	STABLE},
+#line 375 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str983,               "AEC_DISP_PROPS_DIM",                DWG_TYPE_AEC_DISP_PROPS_DIM,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 176 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str986,                    "REPEAT",                     DWG_TYPE_REPEAT,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 484 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str991,       "AEC_DISP_REP_LAYOUT_GRID3D",        DWG_TYPE_AEC_DISP_REP_LAYOUT_GRID3D,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 79 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str997,               "AEC_ENT_REF",                DWG_TYPE_AEC_ENT_REF,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 109 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1004,                  "AEC_ZONE",                   DWG_TYPE_AEC_ZONE,	1,	DEBUGGING},
+#line 778 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1005,                  "RASTERVARIABLES",                   DWG_TYPE_RASTERVARIABLES,	0,	STABLE},
+#line 183 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1006,                     "SHAPE",                      DWG_TYPE_SHAPE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 371 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1015,   "AEC_DISP_PROPS_AREA_DECOMPOSED",    DWG_TYPE_AEC_DISP_PROPS_AREA_DECOMPOSED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 492 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1019,    "AEC_DISP_REP_MASS_GROUP_MODEL",     DWG_TYPE_AEC_DISP_REP_MASS_GROUP_MODEL,	0,	DEBUGGING},
+#line 201 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1020,                     "XLINE",                      DWG_TYPE_XLINE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 451 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1026,  "AEC_DISP_REP_CEILING_GRID_MODEL",   DWG_TYPE_AEC_DISP_REP_CEILING_GRID_MODEL,	0,	DEBUGGING},
+      {-1},
+#line 528 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1028, "AEC_DISP_REP_SPACE_BOUNDARY_MODEL",  DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 729 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1031,                            "FIELD",                             DWG_TYPE_FIELD,	0,	STABLE},
+#line 529 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1032, "AEC_DISP_REP_SPACE_BOUNDARY_PLAN",  DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 67 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1036,                "AEC_CAMERA",                 DWG_TYPE_AEC_CAMERA,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 50 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1042,                    "3DFACE",                     DWG_TYPE__3DFACE,	1,	STABLE},
+#line 253 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1043,               "AEC_AECDBAREASTYLE",                DWG_TYPE_AEC_AECDBAREASTYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 743 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1048,                    "LAYER_CONTROL",                     DWG_TYPE_LAYER_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 393 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1055,   "AEC_DISP_PROPS_MASS_ELEM_MODEL",    DWG_TYPE_AEC_DISP_PROPS_MASS_ELEM_MODEL,	0,	DEBUGGING},
+#line 140 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1056,                    "INSERT",                     DWG_TYPE_INSERT,	1,	STABLE},
+#line 169 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1057,               "POLYLINE",                   DWG_TYPE_POLYLINE_2D,	1,	STABLE},
+      {-1}, {-1},
+#line 271 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1060, "AEC_AECDBDISPREPCURTAINWALLUNITXSECTION",  DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION,	0,	DEBUGGING},
+#line 456 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1061,  "AEC_DISP_REP_CLIP_VOLUME_RESULT",   DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_RESULT,	0,	DEBUGGING},
+#line 813 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1062,                          "XRECORD",                           DWG_TYPE_XRECORD,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 208 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1068,               "ACSH_BOOLEAN_CLASS",                DWG_TYPE_ACSH_BOOLEAN_CLASS,	0,	STABLE},
+#line 712 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1069,                        "DATATABLE",                         DWG_TYPE_DATATABLE,	0,	UNSTABLE},
+#line 172 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1070,            "POLYLINE",                   DWG_TYPE_POLYLINE_PFACE,	1,	STABLE},
+      {-1},
+#line 247 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1072,                "AECS_MEMBER_STYLE",                 DWG_TYPE_AECS_MEMBER_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 153 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1077,                   "MINSERT",                    DWG_TYPE_MINSERT,	1,	STABLE},
+#line 301 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1078,               "AEC_AECDBZONESTYLE",                DWG_TYPE_AEC_AECDBZONESTYLE,	0,	DEBUGGING},
+      {-1},
+#line 741 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1080,                            "INDEX",                             DWG_TYPE_INDEX,	0,	STABLE},
+#line 321 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1081,   "AEC_ANCHOR_OPENINGBASE_TO_WALL",    DWG_TYPE_AEC_ANCHOR_OPENINGBASE_TO_WALL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 587 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1087,                "AEC_RAILING_STYLE",                 DWG_TYPE_AEC_RAILING_STYLE,	0,	DEBUGGING},
+      {-1},
+#line 219 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1089,               "ACSH_REVOLVE_CLASS",                DWG_TYPE_ACSH_REVOLVE_CLASS,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 609 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1097,                "AEC_WALLMOD_STYLE",                 DWG_TYPE_AEC_WALLMOD_STYLE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 337 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1100,   "AEC_DB_DISP_REP_DIM_GROUP_PLAN",    DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 341 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1106,                  "AEC_DICT_RECORD",                   DWG_TYPE_AEC_DICT_RECORD,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 780 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1112,                "RENDERENVIRONMENT",                 DWG_TYPE_RENDERENVIRONMENT,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 113 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1124,             "ARC_DIMENSION",              DWG_TYPE_ARC_DIMENSION,	1,	STABLE},
+#line 175 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1125,                    "REGION",                     DWG_TYPE_REGION,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 777 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1131,            "RAPIDRTRENDERSETTINGS",             DWG_TYPE_RAPIDRTRENDERSETTINGS,	0,	UNSTABLE},
+#line 170 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1132,               "POLYLINE",                   DWG_TYPE_POLYLINE_3D,	1,	STABLE},
+      {-1},
+#line 735 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1134,                            "GROUP",                             DWG_TYPE_GROUP,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 626 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1139,         "ACDBASSOCARRAYPATHPARAMETERS",      DWG_TYPE_ASSOCARRAYPATHPARAMETERS,	0,	UNSTABLE},
+      {-1},
+#line 328 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1141,   "AEC_ANCHOR_WINASSEMBLY_TO_WALL",    DWG_TYPE_AEC_ANCHOR_WINASSEMBLY_TO_WALL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 632 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1145,                  "ACDBASSOCDEPENDENCY",               DWG_TYPE_ASSOCDEPENDENCY,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 417 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1150,              "AEC_DISP_PROPS_WALL",               DWG_TYPE_AEC_DISP_PROPS_WALL,	0,	DEBUGGING},
+      {-1},
+#line 221 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1152,                 "ACSH_SWEEP_CLASS",                  DWG_TYPE_ACSH_SWEEP_CLASS,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 419 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1156,        "AEC_DISP_PROPS_WALL_MODEL",         DWG_TYPE_AEC_DISP_PROPS_WALL_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 420 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1160,         "AEC_DISP_PROPS_WALL_PLAN",          DWG_TYPE_AEC_DISP_PROPS_WALL_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 407 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1164,              "AEC_DISP_PROPS_SLAB",               DWG_TYPE_AEC_DISP_PROPS_SLAB,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 166 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1167,              "POINTCLOUDEX",               DWG_TYPE_POINTCLOUDEX,	1,	UNSTABLE},
+#line 522 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1168,          "AEC_DISP_REP_SLAB_MODEL",           DWG_TYPE_AEC_DISP_REP_SLAB_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 523 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1172,           "AEC_DISP_REP_SLAB_PLAN",            DWG_TYPE_AEC_DISP_REP_SLAB_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 652 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1177,           "ACDBASSOCPERSSUBENTMANAGER",        DWG_TYPE_ASSOCPERSSUBENTMANAGER,	0,	UNSTABLE},
+#line 404 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1178,          "AEC_DISP_PROPS_ROOFSLAB",           DWG_TYPE_AEC_DISP_PROPS_ROOFSLAB,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 91 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1195,               "AEC_OPENING",                DWG_TYPE_AEC_OPENING,	1,	DEBUGGING},
+      {-1},
+#line 771 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1197,            "POINTCLOUDDEF_REACTOR",             DWG_TYPE_POINTCLOUDDEF_REACTOR,	0,	UNSTABLE},
+#line 225 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1198,               "AECC_CONTOUR_STYLE",                DWG_TYPE_AECC_CONTOUR_STYLE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 648 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1201,       "ACDBASSOCORDINATEDIMACTIONBODY",    DWG_TYPE_ASSOCORDINATEDIMACTIONBODY,	0,	DEBUGGING},
+      {-1},
+#line 629 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1203,          "ACDBASSOCASMBODYACTIONPARAM",       DWG_TYPE_ASSOCASMBODYACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 347 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1211, "AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON",  DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON,	0,	DEBUGGING},
+#line 281 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1212, "AEC_AECDBDISPREPROOFSLABXSECTION",  DWG_TYPE_AEC_AECDBDISPREPROOFSLABXSECTION,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 274 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1215,   "AEC_AECDBDISPREPMEMBERXSECTION",    DWG_TYPE_AEC_AECDBDISPREPMEMBERXSECTION,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 593 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1223,               "AEC_SLABEDGE_STYLE",                DWG_TYPE_AEC_SLABEDGE_STYLE,	0,	DEBUGGING},
+      {-1},
+#line 602 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1225,             "AEC_STDSIZE_OPENINGS",              DWG_TYPE_AEC_STDSIZE_OPENINGS,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 762 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1233,          "ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ORDDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {-1},
+#line 326 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1235,              "AEC_ANCHOR_TO_N_REF",               DWG_TYPE_AEC_ANCHOR_TO_N_REF,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 355 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1238, "AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN",  DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN,	0,	DEBUGGING},
+      {-1},
+#line 352 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1240, "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON",  DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 649 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1249,    "ACDBASSOCOSNAPPOINTREFACTIONPARAM",  DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 458 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1255,         "AEC_DISP_REP_COLUMN_GRID",          DWG_TYPE_AEC_DISP_REP_COLUMN_GRID,	0,	DEBUGGING},
+#line 309 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1256,            "AEC_ANCHOR_ENT_TO_ENT",             DWG_TYPE_AEC_ANCHOR_ENT_TO_ENT,	0,	DEBUGGING},
+      {-1},
+#line 322 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1258,          "AEC_ANCHOR_POINT_TO_ENT",           DWG_TYPE_AEC_ANCHOR_POINT_TO_ENT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 359 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1263,          "AEC_DISPREPWALLXSECTION",           DWG_TYPE_AEC_DISPREPWALLXSECTION,	0,	DEBUGGING},
+      {-1},
+#line 187 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1265,                     "ACAD_TABLE",                 DWG_TYPE_TABLE,	1,	STABLE},
+#line 325 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1266,            "AEC_ANCHOR_TAG_TO_ENT",             DWG_TYPE_AEC_ANCHOR_TAG_TO_ENT,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 785 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1269,                  "SECTION_MANAGER",                   DWG_TYPE_SECTION_MANAGER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 550 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1275,              "AEC_DISP_REP_WINDOW",               DWG_TYPE_AEC_DISP_REP_WINDOW,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 386 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1278,           "AEC_DISP_PROPS_ENT_REF",            DWG_TYPE_AEC_DISP_PROPS_ENT_REF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 125 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1283,        "DIMENSION",                  DWG_TYPE_DIMENSION_DIAMETER,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 118 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1289,                      "BODY",                       DWG_TYPE_BODY,	1,	STABLE},
+      {-1}, {-1}, {-1},
+#line 354 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1293, "AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED",  DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 353 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1297, "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED",  DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 661 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1302,                    "ACDBASSOCVARIABLE",                 DWG_TYPE_ASSOCVARIABLE,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 403 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1310,              "AEC_DISP_PROPS_ROOF",               DWG_TYPE_AEC_DISP_PROPS_ROOF,	0,	DEBUGGING},
+#line 314 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1311,  "AEC_ANCHOR_ENT_TO_SPACEBOUNDARY",   DWG_TYPE_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 427 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1317,  "AEC_DISP_PROPS_WINDOW_SILL_PLAN",   DWG_TYPE_AEC_DISP_PROPS_WINDOW_SILL_PLAN,	0,	DEBUGGING},
+#line 127 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1318,        "DIMENSION",                  DWG_TYPE_DIMENSION_ORDINATE,	1,	STABLE},
+#line 516 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1319,          "AEC_DISP_REP_ROOF_MODEL",           DWG_TYPE_AEC_DISP_REP_ROOF_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 518 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1322,            "AEC_DISP_REP_ROOF_RCP",             DWG_TYPE_AEC_DISP_REP_ROOF_RCP,	0,	DEBUGGING},
+#line 517 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1323,           "AEC_DISP_REP_ROOF_PLAN",            DWG_TYPE_AEC_DISP_REP_ROOF_PLAN,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 520 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1326,                 "AEC_DISP_REP_SET",                  DWG_TYPE_AEC_DISP_REP_SET,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 786 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1330,                 "SECTION_SETTINGS",                  DWG_TYPE_SECTION_SETTINGS,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 631 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1334,         "ACDBASSOCCOMPOUNDACTIONPARAM",      DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 781 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1337,                     "RENDERGLOBAL",                      DWG_TYPE_RENDERGLOBAL,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 486 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1340,   "AEC_DISP_REP_MASKBLOCK_REF_RCP",    DWG_TYPE_AEC_DISP_REP_MASKBLOCK_REF_RCP,	0,	DEBUGGING},
+      {-1},
+#line 515 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1342,       "AEC_DISP_REP_ROOFSLAB_PLAN",        DWG_TYPE_AEC_DISP_REP_ROOFSLAB_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 806 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1346,                     "VIEW_CONTROL",                      DWG_TYPE_VIEW_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 765 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1352,                     "ACDBPERSSUBENTMANAGER",             DWG_TYPE_PERSUBENTMGR,	0,	UNSTABLE},
+#line 573 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1353,          "AEC_GRID_ASSEMBLY_STYLE",           DWG_TYPE_AEC_GRID_ASSEMBLY_STYLE,	0,	DEBUGGING},
+#line 545 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1354,          "AEC_DISP_REP_WALL_GRAPH",           DWG_TYPE_AEC_DISP_REP_WALL_GRAPH,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 323 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1357,               "AEC_ANCHOR_RAILING",                DWG_TYPE_AEC_ANCHOR_RAILING,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 798 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1365,                       "TABLESTYLE",                        DWG_TYPE_TABLESTYLE,	0,	STABLE},
+      {-1},
+#line 784 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1367,                 "ACDBSECTIONVIEWSTYLE",              DWG_TYPE_SECTIONVIEWSTYLE,	0,	STABLE},
+      {-1},
+#line 460 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1369,     "AEC_DISP_REP_COLUMN_GRID_RCP",      DWG_TYPE_AEC_DISP_REP_COLUMN_GRID_RCP,	0,	DEBUGGING},
+      {-1},
+#line 459 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1371,   "AEC_DISP_REP_COLUMN_GRID_MODEL",    DWG_TYPE_AEC_DISP_REP_COLUMN_GRID_MODEL,	0,	DEBUGGING},
+#line 526 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1372,      "AEC_DISP_REP_SPACE_BOUNDARY",       DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY,	0,	DEBUGGING},
+#line 703 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1373,                    "BLOCK_CONTROL",                     DWG_TYPE_BLOCK_CONTROL,	0,	STABLE},
+#line 217 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1374,                  "ACSH_LOFT_CLASS",                   DWG_TYPE_ACSH_LOFT_CLASS,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 231 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1377,      "AECS_DISP_PROPS_MEMBER_PLAN",       DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN,	0,	DEBUGGING},
+#line 514 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1378,      "AEC_DISP_REP_ROOFSLAB_MODEL",       DWG_TYPE_AEC_DISP_REP_ROOFSLAB_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 229 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1387,           "AECS_DISP_PROPS_MEMBER",            DWG_TYPE_AECS_DISP_PROPS_MEMBER,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 678 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1390,             "BLOCKLINEARPARAMETER",              DWG_TYPE_BLOCKLINEARPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 711 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1398,                         "DATALINK",                          DWG_TYPE_DATALINK,	0,	UNSTABLE},
+#line 685 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1399,                   "BLOCKPOLARGRIP",                    DWG_TYPE_BLOCKPOLARGRIP,	0,	UNSTABLE},
+#line 688 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1400,             "BLOCKPROPERTIESTABLE",              DWG_TYPE_BLOCKPROPERTIESTABLE,	0,	DEBUGGING},
+      {-1},
+#line 612 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1402,                 "AEC_WINDOW_STYLE",                  DWG_TYPE_AEC_WINDOW_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 689 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1409,         "BLOCKPROPERTIESTABLEGRIP",          DWG_TYPE_BLOCKPROPERTIESTABLEGRIP,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 72 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1414,           "AEC_COLUMN_GRID",            DWG_TYPE_AEC_COLUMN_GRID,	1,	DEBUGGING},
+      {-1},
+#line 746 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1416,                           "LAYOUT",                            DWG_TYPE_LAYOUT,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 431 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1425,              "AEC_DISP_REP_ANCHOR",               DWG_TYPE_AEC_DISP_REP_ANCHOR,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 755 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1432,                     "MLEADERSTYLE",                      DWG_TYPE_MLEADERSTYLE,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 505 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1441,        "AEC_DISP_REP_PROFILEBASED",         DWG_TYPE_AEC_DISP_REP_PROFILEBASED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 209 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1454,                   "ACSH_BOX_CLASS",                    DWG_TYPE_ACSH_BOX_CLASS,	0,	STABLE},
+#line 156 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1455,                     "MTEXT",                      DWG_TYPE_MTEXT,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 569 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1461,  "AEC_DISP_ROPS_STAIR_PLAN_COMMON",   DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_COMMON,	0,	DEBUGGING},
+      {-1},
+#line 753 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1463,          "MENTALRAYRENDERSETTINGS",           DWG_TYPE_MENTALRAYRENDERSETTINGS,	0,	UNSTABLE},
+#line 553 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1464, "AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL",  DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 554 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1468, "AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN",  DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 396 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1471,           "AEC_DISP_PROPS_OPENING",            DWG_TYPE_AEC_DISP_PROPS_OPENING,	0,	DEBUGGING},
+      {-1},
+#line 717 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1473,                    "DICTIONARYVAR",                     DWG_TYPE_DICTIONARYVAR,	0,	STABLE},
+#line 499 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1474,             "AEC_DISP_REP_OPENING",              DWG_TYPE_AEC_DISP_REP_OPENING,	0,	DEBUGGING},
+      {-1},
+#line 255 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1476,           "AEC_AECDBDISPREPAREA50",            DWG_TYPE_AEC_AECDBDISPREPAREA50,	0,	DEBUGGING},
+#line 254 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1477,          "AEC_AECDBDISPREPAREA100",           DWG_TYPE_AEC_AECDBDISPREPAREA100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 297 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1486,   "AEC_AECDBDISPREPWINDOWXSECTION",    DWG_TYPE_AEC_AECDBDISPREPWINDOWXSECTION,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 152 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1490,                      "MESH",                       DWG_TYPE_MESH,	1,	STABLE},
+      {-1}, {-1}, {-1},
+#line 691 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1494,              "ACDB_BLOCKREPRESENTATION_DATA",     DWG_TYPE_BLOCKREPRESENTATION,	0,	STABLE},
+#line 104 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1495,                 "AEC_STAIR",                  DWG_TYPE_AEC_STAIR,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 278 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1500,       "AEC_AECDBDISPREPROOFPLAN50",        DWG_TYPE_AEC_AECDBDISPREPROOFPLAN50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 284 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1505,       "AEC_AECDBDISPREPSLABPLAN50",        DWG_TYPE_AEC_AECDBDISPREPSLABPLAN50,	0,	DEBUGGING},
+#line 651 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1506,             "ACDBASSOCPATHACTIONPARAM",          DWG_TYPE_ASSOCPATHACTIONPARAM,	0,	UNSTABLE},
+      {-1},
+#line 751 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1508,                    "LTYPE_CONTROL",                     DWG_TYPE_LTYPE_CONTROL,	0,	STABLE},
+      {-1},
+#line 230 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1510,   "AECS_DISP_PROPS_MEMBER_LOGICAL",    DWG_TYPE_AECS_DISP_PROPS_MEMBER_LOGICAL,	0,	DEBUGGING},
+      {-1},
+#line 766 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1512,                      "ACDBPLACEHOLDER",                   DWG_TYPE_PLACEHOLDER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 280 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1519,   "AEC_AECDBDISPREPROOFSLABPLAN50",    DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN50,	0,	DEBUGGING},
+#line 279 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1520,  "AEC_AECDBDISPREPROOFSLABPLAN100",   DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN100,	0,	DEBUGGING},
+      {-1},
+#line 162 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1522,               "PDFUNDERLAY",                DWG_TYPE_PDFUNDERLAY,	1,	STABLE},
+#line 490 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1523,     "AEC_DISP_REP_MASS_ELEM_SCHEM",      DWG_TYPE_AEC_DISP_REP_MASS_ELEM_SCHEM,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 299 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1526,           "AEC_AECDBDISPREPZONE50",            DWG_TYPE_AEC_AECDBDISPREPZONE50,	0,	DEBUGGING},
+#line 298 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1527,          "AEC_AECDBDISPREPZONE100",           DWG_TYPE_AEC_AECDBDISPREPZONE100,	0,	DEBUGGING},
+#line 530 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1528, "AEC_DISP_REP_SPACE_BOUNDARY_SCHEM",  DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM,	0,	DEBUGGING},
+      {-1},
+#line 527 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1530, "AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM",  DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM,	0,	DEBUGGING},
+#line 745 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1531,                      "LAYER_INDEX",                       DWG_TYPE_LAYER_INDEX,	0,	STABLE},
+      {-1},
+#line 374 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1533, "AEC_DISP_PROPS_CLIP_VOLUME_RESULT",  DWG_TYPE_AEC_DISP_PROPS_CLIP_VOLUME_RESULT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 793 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1538,                    "STYLE_CONTROL",                     DWG_TYPE_STYLE_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 506 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1544,             "AEC_DISP_REP_RAILING",              DWG_TYPE_AEC_DISP_REP_RAILING,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 287 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1549, "AEC_AECDBDISPREPSPACEBOUNDARYPLAN50",  DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50,	0,	DEBUGGING},
+#line 286 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1550, "AEC_AECDBDISPREPSPACEBOUNDARYPLAN100",  DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100,	0,	DEBUGGING},
+      {-1},
+#line 707 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1552,                     "CELLSTYLEMAP",                      DWG_TYPE_CELLSTYLEMAP,	0,	STABLE},
+#line 267 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1553, "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50",  DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50,	0,	DEBUGGING},
+#line 266 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1554, "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100",  DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 110 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1559,  "ALIGNMENTPARAMETERENTITY",   DWG_TYPE_ALIGNMENTPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 752 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1563,                         "MATERIAL",                          DWG_TYPE_MATERIAL,	0,	STABLE},
+      {-1},
+#line 167 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1565,      "POINTPARAMETERENTITY",       DWG_TYPE_POINTPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 117 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1570,                     "BLOCK",                      DWG_TYPE_BLOCK,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 87 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1578,             "AEC_MASS_ELEM",              DWG_TYPE_AEC_MASS_ELEM,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
+#line 103 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1589,        "AEC_SPACE_BOUNDARY",         DWG_TYPE_AEC_SPACE_BOUNDARY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 731 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1596,                          "GEODATA",                           DWG_TYPE_GEODATA,	0,	STABLE},
+#line 646 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1597,           "ACDBASSOCOBJECTACTIONPARAM",        DWG_TYPE_ASSOCOBJECTACTIONPARAM,	0,	UNSTABLE},
+#line 605 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1598,                "AEC_VARS_ARCHBASE",                 DWG_TYPE_AEC_VARS_ARCHBASE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 265 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1601, "AEC_AECDBDISPREPCOLUMNGRIDPLAN50",  DWG_TYPE_AEC_AECDBDISPREPCOLUMNGRIDPLAN50,	0,	DEBUGGING},
+#line 264 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1602, "AEC_AECDBDISPREPCOLUMNGRIDPLAN100",  DWG_TYPE_AEC_AECDBDISPREPCOLUMNGRIDPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 470 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1606,           "AEC_DISP_REP_DOOR_ELEV",            DWG_TYPE_AEC_DISP_REP_DOOR_ELEV,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 263 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1617, "AEC_AECDBDISPREPCEILINGGRIDPLAN50",  DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN50,	0,	DEBUGGING},
+#line 262 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1618, "AEC_AECDBDISPREPCEILINGGRIDPLAN100",  DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 131 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1626,                    "ENDBLK",                     DWG_TYPE_ENDBLK,	1,	STABLE},
+      {-1}, {-1},
+#line 145 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1629,                     "LIGHT",                      DWG_TYPE_LIGHT,	1,	STABLE},
+      {-1}, {-1},
+#line 155 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1632,                  "MPOLYGON",                   DWG_TYPE_MPOLYGON,	1,	DEBUGGING},
+#line 444 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1633, "AEC_DISP_REP_BDG_SECTIONLINE_MODEL",  DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_MODEL,	0,	DEBUGGING},
+#line 442 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1634,   "AEC_DISP_REP_BDG_ELEVLINE_PLAN",    DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_PLAN,	0,	DEBUGGING},
+      {-1},
+#line 446 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1636, "AEC_DISP_REP_BDG_SECTIONLINE_RCP",  DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_RCP,	0,	DEBUGGING},
+#line 445 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1637, "AEC_DISP_REP_BDG_SECTIONLINE_PLAN",  DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 680 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1641,                  "BLOCKLOOKUPGRIP",                   DWG_TYPE_BLOCKLOOKUPGRIP,	0,	STABLE},
+      {-1},
+#line 205 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1643,               "ACMECOMMANDHISTORY",                DWG_TYPE_ACMECOMMANDHISTORY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 69 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1655,      "AEC_CELL_LAYOUT_TOOL",       DWG_TYPE_AEC_CELL_LAYOUT_TOOL,	1,	DEBUGGING},
+#line 634 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1656,             "ACDBASSOCEDGEACTIONPARAM",          DWG_TYPE_ASSOCEDGEACTIONPARAM,	0,	UNSTABLE},
+#line 142 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1657,    "LARGE_RADIAL_DIMENSION",     DWG_TYPE_LARGE_RADIAL_DIMENSION,	1,	UNSTABLE},
+      {-1}, {-1},
+#line 586 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1660,  "AEC_PROP_SET_OVERRIDE_CONTAINER",   DWG_TYPE_AEC_PROP_SET_OVERRIDE_CONTAINER,	0,	DEBUGGING},
+#line 639 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1661,             "ACDBASSOCFACEACTIONPARAM",          DWG_TYPE_ASSOCFACEACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 392 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1664,         "AEC_DISP_PROPS_MASKBLOCK",          DWG_TYPE_AEC_DISP_PROPS_MASKBLOCK,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 808 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1669,                            "VPORT",                             DWG_TYPE_VPORT,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 112 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1674,            "ARCALIGNEDTEXT",             DWG_TYPE_ARCALIGNEDTEXT,	1,	UNSTABLE},
+#line 705 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1675,                        "BREAKDATA",                         DWG_TYPE_BREAKDATA,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 555 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1678,         "AEC_DISP_REP_WINDOW_ELEV",          DWG_TYPE_AEC_DISP_REP_WINDOW_ELEV,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 128 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1682,          "DIMENSION",                  DWG_TYPE_DIMENSION_RADIUS,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 273 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1687, "AEC_AECDBDISPREPMASSELEMXSECTION",  DWG_TYPE_AEC_AECDBDISPREPMASSELEMXSECTION,	0,	DEBUGGING},
+#line 644 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1688,                     "ACDBASSOCNETWORK",                  DWG_TYPE_ASSOCNETWORK,	0,	STABLE},
+      {-1},
+#line 95 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1690,               "AEC_RAILING",                DWG_TYPE_AEC_RAILING,	1,	DEBUGGING},
+#line 307 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1691,        "AEC_ANCHOR_BUB_TO_COLGRID",         DWG_TYPE_AEC_ANCHOR_BUB_TO_COLGRID,	0,	DEBUGGING},
+#line 107 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1692,                "AEC_WINDOW",                 DWG_TYPE_AEC_WINDOW,	1,	DEBUGGING},
+#line 215 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1693,                "ACSH_FILLET_CLASS",                 DWG_TYPE_ACSH_FILLET_CLASS,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 121 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1700,               "DGNUNDERLAY",                DWG_TYPE_DGNUNDERLAY,	1,	STABLE},
+      {-1},
+#line 598 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1702,            "AEC_STAIR_WINDER_TYPE",             DWG_TYPE_AEC_STAIR_WINDER_TYPE,	0,	DEBUGGING},
+#line 597 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1703,           "AEC_STAIR_WINDER_STYLE",            DWG_TYPE_AEC_STAIR_WINDER_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 406 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1709,    "AEC_DISP_PROPS_SCHEDULE_TABLE",     DWG_TYPE_AEC_DISP_PROPS_SCHEDULE_TABLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 443 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1713,    "AEC_DISP_REP_BDG_ELEVLINE_RCP",     DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_RCP,	0,	DEBUGGING},
+#line 463 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1714, "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL",  DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 464 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1718, "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN",  DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 76 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1727,          "AEC_DISPLAYTHEME",           DWG_TYPE_AEC_DISPLAYTHEME,	1,	DEBUGGING},
+      {-1},
+#line 600 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1729,     "AEC_STAIR_WINDER_TYPE_MANUAL",      DWG_TYPE_AEC_STAIR_WINDER_TYPE_MANUAL,	0,	DEBUGGING},
+#line 424 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1730,    "AEC_DISP_PROPS_WINDOW_NOMINAL",     DWG_TYPE_AEC_DISP_PROPS_WINDOW_NOMINAL,	0,	DEBUGGING},
+#line 238 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1731,       "AECS_DISP_REP_MEMBER_MODEL",        DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL,	0,	DEBUGGING},
+      {-1},
+#line 802 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1733,                      "UCS_CONTROL",                       DWG_TYPE_UCS_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 216 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1739,               "ACSH_HISTORY_CLASS",                DWG_TYPE_ACSH_HISTORY_CLASS,	0,	STABLE},
+#line 241 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1740,        "AECS_DISP_REP_MEMBER_PLAN",         DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 641 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1743,              "ACDBASSOCGEOMDEPENDENCY",           DWG_TYPE_ASSOCGEOMDEPENDENCY,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 234 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1750,             "AECS_DISP_REP_MEMBER",              DWG_TYPE_AECS_DISP_REP_MEMBER,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 679 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1758,                "BLOCKLOOKUPACTION",                 DWG_TYPE_BLOCKLOOKUPACTION,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 457 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1762, "AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV",  DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV,	0,	DEBUGGING},
+      {-1},
+#line 366 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1764,         "AEC_DISPROPSXSECTIONWALL",          DWG_TYPE_AEC_DISPROPSXSECTIONWALL,	0,	DEBUGGING},
+      {-1},
+#line 310 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1766,  "AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY",   DWG_TYPE_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 809 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1777,                    "VPORT_CONTROL",                     DWG_TYPE_VPORT_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 358 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1784,         "AEC_DISPREPSTAIRXSECTION",          DWG_TYPE_AEC_DISPREPSTAIRXSECTION,	0,	DEBUGGING},
+      {-1},
+#line 365 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1786,       "AEC_DISPROPSXSECTIONCOMMON",        DWG_TYPE_AEC_DISPROPSXSECTIONCOMMON,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 447 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1789,   "AEC_DISP_REP_BDG_SECTION_MODEL",    DWG_TYPE_AEC_DISP_REP_BDG_SECTION_MODEL,	0,	DEBUGGING},
+      {-1},
+#line 668 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1791,                 "BLOCKARRAYACTION",                  DWG_TYPE_BLOCKARRAYACTION,	0,	UNSTABLE},
+#line 81 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1792,         "AEC_GRID_ASSEMBLY",          DWG_TYPE_AEC_GRID_ASSEMBLY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 243 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1797, "AECS_DISP_REP_MEMBER_PLAN_DETAIL",  DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DETAIL,	0,	DEBUGGING},
+#line 330 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1798,      "AEC_BLOCK_REF_PATH_DICT_REC",       DWG_TYPE_AEC_BLOCK_REF_PATH_DICT_REC,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 242 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1802, "AECS_DISP_REP_MEMBER_PLAN_DESIGN",  DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DESIGN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 723 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1806,                            "DUMMY",                             DWG_TYPE_DUMMY,	0,	STABLE},
+      {-1}, {-1},
+#line 116 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1809,  "BASEPOINTPARAMETERENTITY",   DWG_TYPE_BASEPOINTPARAMETERENTITY,	1,	DEBUGGING},
+#line 726 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1810,       "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",  DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER,	0,	STABLE},
+#line 749 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1811,                 "LONG_TRANSACTION",                  DWG_TYPE_LONG_TRANSACTION,	0,	STABLE},
+      {-1},
+#line 237 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1813,     "AECS_DISP_REP_MEMBER_LOGICAL",      DWG_TYPE_AECS_DISP_REP_MEMBER_LOGICAL,	0,	DEBUGGING},
+#line 666 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1814,          "BLOCKALIGNMENTPARAMETER",           DWG_TYPE_BLOCKALIGNMENTPARAMETER,	0,	STABLE},
+      {-1},
+#line 585 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1816,             "AEC_PROPERTY_SET_DEF",              DWG_TYPE_AEC_PROPERTY_SET_DEF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 796 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1822,                     "TABLECONTENT",                      DWG_TYPE_TABLECONTENT,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 344 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1828,           "AEC_DISPLAYTHEME_STYLE",            DWG_TYPE_AEC_DISPLAYTHEME_STYLE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 599 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1831,   "AEC_STAIR_WINDER_TYPE_BALANCED",    DWG_TYPE_AEC_STAIR_WINDER_TYPE_BALANCED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 788 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1836,                 "SOLID_BACKGROUND",                  DWG_TYPE_SOLID_BACKGROUND,	0,	UNSTABLE},
+#line 551 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1837, "AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN",  DWG_TYPE_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 565 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1848,    "AEC_DISP_ROPS_RAILING_PLAN_50",     DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 148 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1851,     "LINEARPARAMETERENTITY",      DWG_TYPE_LINEARPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 683 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1854,         "BLOCKPARAMDEPENDENCYBODY",          DWG_TYPE_BLOCKPARAMDEPENDENCYBODY,	0,	STABLE},
+#line 68 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1855,          "AEC_CEILING_GRID",           DWG_TYPE_AEC_CEILING_GRID,	1,	DEBUGGING},
+#line 773 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1856,                        "ACDBPOINTPATH",                     DWG_TYPE_POINTPATH,	0,	DEBUGGING},
+      {-1},
+#line 670 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1858, "BLOCKDIAMETRICCONSTRAINTPARAMETER",  DWG_TYPE_BLOCKDIAMETRICCONSTRAINTPARAMETER,	0,	UNSTABLE},
+#line 737 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1859,                         "IDBUFFER",                          DWG_TYPE_IDBUFFER,	0,	STABLE},
+#line 123 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1860,          "DIMENSION",                  DWG_TYPE_DIMENSION_ANG2LN,	1,	STABLE},
+#line 480 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1861,             "AEC_DISP_REP_ENT_REF",              DWG_TYPE_AEC_DISP_REP_ENT_REF,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 564 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1864,   "AEC_DISP_ROPS_RAILING_PLAN_100",    DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_100,	0,	DEBUGGING},
+#line 716 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1865,                       "DICTIONARY",                        DWG_TYPE_DICTIONARY,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 249 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1873,            "AEC_AECDBAREAGROUPDEF",             DWG_TYPE_AEC_AECDBAREAGROUPDEF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 704 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1878,                     "BLOCK_HEADER",                      DWG_TYPE_BLOCK_HEADER,	0,	STABLE},
+      {-1}, {-1}, {-1},
+#line 653 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1882,      "ACDBASSOCPLANESURFACEACTIONBODY",   DWG_TYPE_ASSOCPLANESURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 739 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1885,                 "IMAGEDEF_REACTOR",                  DWG_TYPE_IMAGEDEF_REACTOR,	0,	STABLE},
+      {-1}, {-1},
+#line 240 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1888, "AECS_DISP_REP_MEMBER_MODEL_DETAIL",  DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DETAIL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 78 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1891,                "AEC_ENTITY",                 DWG_TYPE_AEC_ENTITY,	1,	DEBUGGING},
+      {-1},
+#line 239 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1893, "AECS_DISP_REP_MEMBER_MODEL_DESIGN",  DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DESIGN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 552 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1903,     "AEC_DISP_REP_WINDOW_ASSEMBLY",      DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY,	0,	DEBUGGING},
+#line 188 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1904,                      "TEXT",                       DWG_TYPE_TEXT,	1,	STABLE},
+#line 676 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1905,   "BLOCKLINEARCONSTRAINTPARAMETER",    DWG_TYPE_BLOCKLINEARCONSTRAINTPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 709 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1908,              "CSACDOCUMENTOPTIONS",               DWG_TYPE_CSACDOCUMENTOPTIONS,	0,	DEBUGGING},
+      {-1},
+#line 360 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1910,   "AEC_DISPROPSMASSELEMPLANCOMMON",    DWG_TYPE_AEC_DISPROPSMASSELEMPLANCOMMON,	0,	DEBUGGING},
+#line 138 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1911,                     "HELIX",                      DWG_TYPE_HELIX,	1,	UNSTABLE},
+#line 479 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1912,  "AEC_DISP_REP_EDITINPLACEPROFILE",   DWG_TYPE_AEC_DISP_REP_EDITINPLACEPROFILE,	0,	DEBUGGING},
+#line 696 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1913,               "BLOCKSTRETCHACTION",                DWG_TYPE_BLOCKSTRETCHACTION,	0,	UNSTABLE},
+#line 575 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1914,                     "AEC_LIST_DEF",                      DWG_TYPE_AEC_LIST_DEF,	0,	DEBUGGING},
+#line 690 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1915,   "BLOCKRADIALCONSTRAINTPARAMETER",    DWG_TYPE_BLOCKRADIALCONSTRAINTPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 356 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1922,     "AEC_DISPREPMASSGROUPXSECTION",      DWG_TYPE_AEC_DISPREPMASSGROUPXSECTION,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 702 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1926,                 "BLOCKXYPARAMETER",                  DWG_TYPE_BLOCKXYPARAMETER,	0,	UNSTABLE},
+#line 214 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1927,             "ACSH_EXTRUSION_CLASS",              DWG_TYPE_ACSH_EXTRUSION_CLASS,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 730 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1930,                        "FIELDLIST",                         DWG_TYPE_FIELDLIST,	0,	STABLE},
+      {-1},
+#line 521 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1932,                "AEC_DISP_REP_SLAB",                 DWG_TYPE_AEC_DISP_REP_SLAB,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 315 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1935,  "AEC_ANCHOR_ENT_TO_STAIR_LANDING",   DWG_TYPE_AEC_ANCHOR_ENT_TO_STAIR_LANDING,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 662 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1941,           "ACDBASSOCVERTEXACTIONPARAM",        DWG_TYPE_ASSOCVERTEXACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 58 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1951,                "AECC_POINT",                 DWG_TYPE_AECC_POINT,	1,	DEBUGGING},
+#line 621 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1952,                 "ACDBASSOCACTIONPARAM",              DWG_TYPE_ASSOCACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 97 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1956,              "AEC_ROOFSLAB",               DWG_TYPE_AEC_ROOFSLAB,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 210 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1966,                  "ACSH_BREP_CLASS",                   DWG_TYPE_ACSH_BREP_CLASS,	0,	UNSTABLE},
+      {-1},
+#line 300 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1968,                 "AEC_AECDBZONEDEF",                  DWG_TYPE_AEC_AECDBZONEDEF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 422 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1973,            "AEC_DISP_PROPS_WINDOW",             DWG_TYPE_AEC_DISP_PROPS_WINDOW,	0,	DEBUGGING},
+      {-1},
+#line 320 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1975,            "AEC_ANCHOR_MVB_TO_UCS",             DWG_TYPE_AEC_ANCHOR_MVB_TO_UCS,	0,	DEBUGGING},
+#line 276 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1976, "AEC_AECDBDISPREPMVBLOCKREFPLAN50",  DWG_TYPE_AEC_AECDBDISPREPMVBLOCKREFPLAN50,	0,	DEBUGGING},
+#line 275 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1977, "AEC_AECDBDISPREPMVBLOCKREFPLAN100",  DWG_TYPE_AEC_AECDBDISPREPMVBLOCKREFPLAN100,	0,	DEBUGGING},
+#line 744 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1978,                     "LAYER_FILTER",                      DWG_TYPE_LAYER_FILTER,	0,	STABLE},
+#line 720 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1979,                         "DIMSTYLE",                          DWG_TYPE_DIMSTYLE,	0,	STABLE},
+      {-1}, {-1}, {-1},
+#line 791 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1983,                    "SPATIAL_INDEX",                     DWG_TYPE_SPATIAL_INDEX,	0,	UNSTABLE},
+#line 181 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1984,             "SECTIONOBJECT",              DWG_TYPE_SECTIONOBJECT,	1,	STABLE},
+      {-1},
+#line 147 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1986,          "LINEARGRIPENTITY",           DWG_TYPE_LINEARGRIPENTITY,	1,	DEBUGGING},
+#line 435 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1987,  "AEC_DISP_REP_ANCHOR_ENT_TO_NODE",   DWG_TYPE_AEC_DISP_REP_ANCHOR_ENT_TO_NODE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 805 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2009,                             "VIEW",                              DWG_TYPE_VIEW,	0,	STABLE},
+#line 541 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2010,   "AEC_DISP_REP_STAIR_PLAN_COMMON",    DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_COMMON,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 606 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2014,               "AEC_VARS_DWG_SETUP",                DWG_TYPE_AEC_VARS_DWG_SETUP,	0,	DEBUGGING},
+      {-1},
+#line 596 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2016,                  "AEC_STAIR_STYLE",                   DWG_TYPE_AEC_STAIR_STYLE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 576 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2019,                    "AEC_LIST_DEF",                      DWG_TYPE_AEC_LIST_ITEM,	0,	DEBUGGING},
+#line 775 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2020,         "ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMLGOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 572 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2025,                    "AEC_FRAME_DEF",                     DWG_TYPE_AEC_FRAME_DEF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 211 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2029,               "ACSH_CHAMFER_CLASS",                DWG_TYPE_ACSH_CHAMFER_CLASS,	0,	UNSTABLE},
+#line 769 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2030,                    "POINTCLOUDDEF",                     DWG_TYPE_POINTCLOUDDEF,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 578 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2034,              "AEC_MASS_ELEM_STYLE",               DWG_TYPE_AEC_MASS_ELEM_STYLE,	0,	DEBUGGING},
+#line 134 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2035,            "FLIPGRIPENTITY",             DWG_TYPE_FLIPGRIPENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 327 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2039,                "AEC_ANCHOR_TO_REF",                 DWG_TYPE_AEC_ANCHOR_TO_REF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 66 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2050,             "AEC_BLOCK_REF",              DWG_TYPE_AEC_BLOCK_REF,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 625 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2057,       "ACDBASSOCARRAYMODIFYPARAMETERS",    DWG_TYPE_ASSOCARRAYMODIFYPARAMETERS,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 542 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2074, "AEC_DISP_REP_STAIR_PLAN_OVERLAPPING",  DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING,	0,	DEBUGGING},
+      {-1},
+#line 807 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2076,                      "VISUALSTYLE",                       DWG_TYPE_VISUALSTYLE,	0,	STABLE},
+      {-1},
+#line 179 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2078,   "ROTATIONPARAMETERENTITY",    DWG_TYPE_ROTATIONPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 725 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2081,            "ACDB_DYNAMICBLOCKPROXYNODE",        DWG_TYPE_DYNAMICBLOCKPROXYNODE,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 305 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2086,         "AEC_ANCHORTOREFFREETRANS",          DWG_TYPE_AEC_ANCHORTOREFFREETRANS,	0,	DEBUGGING},
+#line 513 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2087,            "AEC_DISP_REP_ROOFSLAB",             DWG_TYPE_AEC_DISP_REP_ROOFSLAB,	0,	DEBUGGING},
+#line 96 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2088,                  "AEC_ROOF",                   DWG_TYPE_AEC_ROOF,	1,	DEBUGGING},
+      {-1},
+#line 158 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2090,           "COORDINATION_MODEL",         DWG_TYPE_NAVISWORKSMODEL,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 178 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2098,        "ROTATIONGRIPENTITY",         DWG_TYPE_ROTATIONGRIPENTITY,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 695 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2101,                 "BLOCKSCALEACTION",                  DWG_TYPE_BLOCKSCALEACTION,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 157 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2107,               "MULTILEADER",                DWG_TYPE_MULTILEADER,	1,	STABLE},
+#line 748 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2108,                        "LIGHTLIST",                         DWG_TYPE_LIGHTLIST,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 485 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2117,       "AEC_DISP_REP_MASKBLOCK_REF",        DWG_TYPE_AEC_DISP_REP_MASKBLOCK_REF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 200 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2124,                   "WIPEOUT",                    DWG_TYPE_WIPEOUT,	1,	STABLE},
+#line 772 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2125,         "POINTCLOUDDEF_REACTOR_EX",          DWG_TYPE_POINTCLOUDDEF_REACTOR_EX,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 669 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2133,          "BLOCKBASEPOINTPARAMETER",           DWG_TYPE_BLOCKBASEPOINTPARAMETER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 441 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2140,  "AEC_DISP_REP_BDG_ELEVLINE_MODEL",   DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_MODEL,	0,	DEBUGGING},
+      {-1},
+#line 151 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2142,                "LWPOLYLINE",                 DWG_TYPE_LWPOLYLINE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 795 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2155,                         "SUNSTUDY",                          DWG_TYPE_SUNSTUDY,	0,	DEBUGGING},
+#line 421 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2156,        "AEC_DISP_PROPS_WALL_SCHEM",         DWG_TYPE_AEC_DISP_PROPS_WALL_SCHEM,	0,	DEBUGGING},
+#line 635 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2157,       "ACDBASSOCEDGECHAMFERACTIONBODY",    DWG_TYPE_ASSOCEDGECHAMFERACTIONBODY,	0,	DEBUGGING},
+#line 331 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2158,           "AEC_CLASSIFICATION_DEF",            DWG_TYPE_AEC_CLASSIFICATION_DEF,	0,	DEBUGGING},
+      {-1},
+#line 70 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2160,           "AEC_CLIP_VOLUME",            DWG_TYPE_AEC_CLIP_VOLUME,	1,	DEBUGGING},
+#line 682 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2161,                  "BLOCKMOVEACTION",                   DWG_TYPE_BLOCKMOVEACTION,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 681 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2166,             "BLOCKLOOKUPPARAMETER",              DWG_TYPE_BLOCKLOOKUPPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 519 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2173,      "AEC_DISP_REP_SCHEDULE_TABLE",       DWG_TYPE_AEC_DISP_REP_SCHEDULE_TABLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 462 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2183, "AEC_DISP_REP_CURTAIN_WALL_LAYOUT",  DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 694 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2193,           "BLOCKROTATIONPARAMETER",            DWG_TYPE_BLOCKROTATIONPARAMETER,	0,	UNSTABLE},
+      {-1},
+#line 601 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2195, "AEC_STAIR_WINDER_TYPE_SINGLE_POINT",  DWG_TYPE_AEC_STAIR_WINDER_TYPE_SINGLE_POINT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 732 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2204,                      "GEOMAPIMAGE",                       DWG_TYPE_GEOMAPIMAGE,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 590 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2207,               "AEC_ROOFSLAB_STYLE",                DWG_TYPE_AEC_ROOFSLAB_STYLE,	0,	DEBUGGING},
+#line 693 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2208,                "BLOCKROTATIONGRIP",                 DWG_TYPE_BLOCKROTATIONGRIP,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 193 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2213,                 "VERTEX",                     DWG_TYPE_VERTEX_3D,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 512 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2219,                "AEC_DISP_REP_ROOF",                 DWG_TYPE_AEC_DISP_REP_ROOF,	0,	DEBUGGING},
+      {-1},
 #line 141 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1121,               "VERTEX",                     DWG_TYPE_VERTEX_MESH,	1,	STABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2221,                      "JUMP",                       DWG_TYPE_JUMP,	1,	STABLE},
+      {-1},
+#line 655 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2223, "ACDBASSOCRESTOREENTITYSTATEACTIONBODY",  DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 75 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2229,       "AEC_DIMENSION_GROUP",        DWG_TYPE_AEC_DIMENSION_GROUP,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 611 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2236,        "AEC_WINDOW_ASSEMBLY_STYLE",         DWG_TYPE_AEC_WINDOW_ASSEMBLY_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 614 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2242,          "ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANGDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 293 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2246,       "AEC_AECDBDISPREPWALLPLAN50",        DWG_TYPE_AEC_AECDBDISPREPWALLPLAN50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 540 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2250,       "AEC_DISP_REP_STAIR_PLAN_50",        DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_50,	0,	DEBUGGING},
+#line 227 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2251,                   "AECC_POINTVIEW",                    DWG_TYPE_AECC_POINTVIEW,	0,	DEBUGGING},
+      {-1},
+#line 692 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2253,                "BLOCKROTATEACTION",                 DWG_TYPE_BLOCKROTATEACTION,	0,	STABLE},
+#line 296 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2254, "AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION",  DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION,	0,	DEBUGGING},
+#line 317 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2255,   "AEC_ANCHOR_EXTENDED_TAG_TO_ENT",    DWG_TYPE_AEC_ANCHOR_EXTENDED_TAG_TO_ENT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 810 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2259,                       "VX_CONTROL",                        DWG_TYPE_VX_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 195 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2271,              "VERTEX",                     DWG_TYPE_VERTEX_PFACE,	1,	STABLE},
+      {-1}, {-1},
+#line 660 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2274,             "ACDBASSOCVALUEDEPENDENCY",          DWG_TYPE_ASSOCVALUEDEPENDENCY,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 628 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2280,  "ACDBASSOCARRAYRECTANGULARPARAMETERS",  DWG_TYPE_ASSOCARRAYRECTANGULARPARAMETERS,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 192 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2283,                 "VERTEX",                     DWG_TYPE_VERTEX_2D,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 129 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2288,               "DWFUNDERLAY",                DWG_TYPE_DWFUNDERLAY,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 623 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2295,             "ACDBASSOCARRAYACTIONBODY",          DWG_TYPE_ASSOCARRAYACTIONBODY,	0,	UNSTABLE},
+      {-1},
+#line 619 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2297,  "ACDBASSOC3POINTANGULARDIMACTIONBODY",  DWG_TYPE_ASSOC3POINTANGULARDIMACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 133 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2311,           "EXTRUDEDSURFACE",            DWG_TYPE_EXTRUDEDSURFACE,	1,	UNSTABLE},
+#line 259 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2312, "AEC_AECDBDISPREPBDGELEVLINEPLAN50",  DWG_TYPE_AEC_AECDBDISPREPBDGELEVLINEPLAN50,	0,	DEBUGGING},
+#line 258 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2313, "AEC_AECDBDISPREPBDGELEVLINEPLAN100",  DWG_TYPE_AEC_AECDBDISPREPBDGELEVLINEPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 734 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2322,          "GROUND_PLANE_BACKGROUND",           DWG_TYPE_GROUND_PLANE_BACKGROUND,	0,	UNSTABLE},
+      {-1}, {-1},
+#line 261 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2325, "AEC_AECDBDISPREPBDGSECTIONLINEPLAN50",  DWG_TYPE_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50,	0,	DEBUGGING},
+#line 260 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2326, "AEC_AECDBDISPREPBDGSECTIONLINEPLAN100",  DWG_TYPE_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 761 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2331,                       "OBJECT_PTR",                        DWG_TYPE_OBJECT_PTR,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 270 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2352, "AEC_AECDBDISPREPCURTAINWALLUNITPLAN50",  DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50,	0,	DEBUGGING},
+#line 269 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2353, "AEC_AECDBDISPREPCURTAINWALLUNITPLAN100",  DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 686 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2359,              "BLOCKPOLARPARAMETER",               DWG_TYPE_BLOCKPOLARPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 233 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2363, "AECS_DISP_PROPS_MEMBER_PROJECTED",  DWG_TYPE_AECS_DISP_PROPS_MEMBER_PROJECTED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 740 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2371,                 "IMAGE_BACKGROUND",                  DWG_TYPE_IMAGE_BACKGROUND,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 589 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2375,           "AEC_ROOFSLABEDGE_STYLE",            DWG_TYPE_AEC_ROOFSLABEDGE_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 764 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2385,                    "PDFDEFINITION",                     DWG_TYPE_PDFDEFINITION,	0,	STABLE},
+      {-1}, {-1},
+#line 207 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2388,                     "ACMESTATEMGR",                      DWG_TYPE_ACMESTATEMGR,	0,	DEBUGGING},
+#line 461 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2389,              "AEC_DISP_REP_CONFIG",               DWG_TYPE_AEC_DISP_REP_CONFIG,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 339 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2396, "AEC_DB_DISP_REP_DIM_GROUP_PLAN50",  DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN50,	0,	DEBUGGING},
+#line 338 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2397, "AEC_DB_DISP_REP_DIM_GROUP_PLAN100",  DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 613 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2402,           "ACDB_ALDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ALDIMOBJECTCONTEXTDATA,	0,	STABLE},
+#line 615 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2403,      "ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANNOTSCALEOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {-1},
+#line 763 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2405,            "PARTIAL_VIEWING_INDEX",             DWG_TYPE_PARTIAL_VIEWING_INDEX,	0,	UNSTABLE},
+      {-1},
+#line 137 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2407,                     "HATCH",                      DWG_TYPE_HATCH,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 645 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2421,    "ACDBASSOCNETWORKSURFACEACTIONBODY",  DWG_TYPE_ASSOCNETWORKSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 754 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2425,         "ACDB_MLEADEROBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MLEADEROBJECTCONTEXTDATA,	0,	UNSTABLE},
+      {-1},
+#line 776 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2427,           "ACDB_RADIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 232 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2430, "AECS_DISP_PROPS_MEMBER_PLAN_SKETCH",  DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 387 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2433, "AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL",  DWG_TYPE_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 388 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2437, "AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN",  DWG_TYPE_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 196 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2446,         "VERTEX",                     DWG_TYPE_VERTEX_PFACE_FACE,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 361 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2455,  "AEC_DISPROPSMASSGROUPPLANCOMMON",   DWG_TYPE_AEC_DISPROPSMASSGROUPPLANCOMMON,	0,	DEBUGGING},
+#line 437 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2456,   "AEC_DISP_REP_ANCHOR_TAG_TO_ENT",    DWG_TYPE_AEC_DISP_REP_ANCHOR_TAG_TO_ENT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 88 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2469,            "AEC_MASS_GROUP",             DWG_TYPE_AEC_MASS_GROUP,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 248 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2485,              "AEC_2DSECTION_STYLE",               DWG_TYPE_AEC_2DSECTION_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 498 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2492,     "AEC_DISP_REP_MVBLOCK_REF_RCP",      DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF_RCP,	0,	DEBUGGING},
+      {-1},
+#line 497 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2494,   "AEC_DISP_REP_MVBLOCK_REF_MODEL",    DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 346 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2501, "AEC_DISPREPAECDBDISPREPMASSELEMPLAN50",  DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50,	0,	DEBUGGING},
+#line 345 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2502, "AEC_DISPREPAECDBDISPREPMASSELEMPLAN100",  DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100,	0,	DEBUGGING},
+#line 466 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2503, "AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL",  DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 467 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2507, "AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN",  DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 115 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2511,                    "ATTRIB",                     DWG_TYPE_ATTRIB,	1,	STABLE},
+#line 624 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2512,       "ACDBASSOCARRAYMODIFYACTIONBODY",    DWG_TYPE_ASSOCARRAYMODIFYACTIONBODY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 658 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2518,      "ACDBASSOCSWEPTSURFACEACTIONBODY",   DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 423 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2526, "AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN",  DWG_TYPE_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 351 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2530, "AEC_DISPREPAECDBDISPREPOPENINGPLAN50",  DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLAN50,	0,	DEBUGGING},
+#line 350 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2531, "AEC_DISPREPAECDBDISPREPOPENINGPLAN100",  DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLAN100,	0,	DEBUGGING},
+      {-1},
+#line 197 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2533,                  "VIEWPORT",                   DWG_TYPE_VIEWPORT,	1,	STABLE},
+      {-1}, {-1}, {-1},
+#line 721 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2537,                 "DIMSTYLE_CONTROL",                  DWG_TYPE_DIMSTYLE_CONTROL,	0,	STABLE},
+      {-1}, {-1}, {-1},
+#line 342 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2541,  "AEC_DIMGROUP_OVERRIDE_CONTAINER",   DWG_TYPE_AEC_DIMGROUP_OVERRIDE_CONTAINER,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 622 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2551,        "ACDBASSOCALIGNEDDIMACTIONBODY",     DWG_TYPE_ASSOCALIGNEDDIMACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 82 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2556,          "AEC_LAYOUT_CURVE",           DWG_TYPE_AEC_LAYOUT_CURVE,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 715 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2563,                    "DGNDEFINITION",                     DWG_TYPE_DGNDEFINITION,	0,	STABLE},
+#line 782 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2564,                   "RENDERSETTINGS",                    DWG_TYPE_RENDERSETTINGS,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 643 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2573,           "ACDBASSOCMLEADERACTIONBODY",        DWG_TYPE_ASSOCMLEADERACTIONBODY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 105 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2587,    "AEC_VOLUME_LAYOUT_TOOL",     DWG_TYPE_AEC_VOLUME_LAYOUT_TOOL,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 329 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2600,               "AEC_BLOCK_REF_PATH",                DWG_TYPE_AEC_BLOCK_REF_PATH,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 426 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2629,    "AEC_DISP_PROPS_WINDOW_PLAN_50",     DWG_TYPE_AEC_DISP_PROPS_WINDOW_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 738 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2633,                         "IMAGEDEF",                          DWG_TYPE_IMAGEDEF,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 425 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2645,   "AEC_DISP_PROPS_WINDOW_PLAN_100",    DWG_TYPE_AEC_DISP_PROPS_WINDOW_PLAN_100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 710 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2657,                        "ACDBCURVEPATH",                     DWG_TYPE_CURVEPATH,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 708 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2662,               "CONTEXTDATAMANAGER",                DWG_TYPE_CONTEXTDATAMANAGER,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 714 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2672,                  "ACDBDETAILVIEWSTYLE",               DWG_TYPE_DETAILVIEWSTYLE,	0,	STABLE},
+      {-1}, {-1},
+#line 108 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2675,       "AEC_WINDOW_ASSEMBLY",        DWG_TYPE_AEC_WINDOW_ASSEMBLY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 698 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2686, "BLOCKVERTICALCONSTRAINTPARAMETER",  DWG_TYPE_BLOCKVERTICALCONSTRAINTPARAMETER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 671 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2707,                  "BLOCKFLIPACTION",                   DWG_TYPE_BLOCKFLIPACTION,	0,	STABLE},
+      {-1}, {-1}, {-1},
+#line 581 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2711,                       "AEC_OBJECT",                        DWG_TYPE_AEC_OBJECT,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 226 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2714,                   "AECC_GRADEVIEW",                    DWG_TYPE_AECC_GRADEVIEW,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 608 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2719,           "AEC_VARS_STRUCTUREBASE",            DWG_TYPE_AEC_VARS_STRUCTUREBASE,	0,	DEBUGGING},
+#line 332 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2720,    "AEC_CLASSIFICATION_SYSTEM_DEF",     DWG_TYPE_AEC_CLASSIFICATION_SYSTEM_DEF,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 303 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2723,    "AEC_AECSDBDISPREPMEMBERPLAN50",     DWG_TYPE_AEC_AECSDBDISPREPMEMBERPLAN50,	0,	DEBUGGING},
+#line 86 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2724,         "AEC_MASKBLOCK_REF",          DWG_TYPE_AEC_MASKBLOCK_REF,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 302 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2739,   "AEC_AECSDBDISPREPMEMBERPLAN100",    DWG_TYPE_AEC_AECSDBDISPREPMEMBERPLAN100,	0,	DEBUGGING},
+#line 98 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2740,        "AEC_SCHEDULE_TABLE",         DWG_TYPE_AEC_SCHEDULE_TABLE,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 592 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2746,         "AEC_SCHEDULE_TABLE_STYLE",          DWG_TYPE_AEC_SCHEDULE_TABLE_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 577 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2754,                "AEC_MASKBLOCK_DEF",                 DWG_TYPE_AEC_MASKBLOCK_DEF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 71 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2762,    "AEC_CLIP_VOLUME_RESULT",     DWG_TYPE_AEC_CLIP_VOLUME_RESULT,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 701 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2772,                      "BLOCKXYGRIP",                       DWG_TYPE_BLOCKXYGRIP,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 114 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2783,                    "ATTDEF",                     DWG_TYPE_ATTDEF,	1,	STABLE},
+      {-1},
+#line 257 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2785,      "AEC_AECDBDISPREPAREAGROUP50",       DWG_TYPE_AEC_AECDBDISPREPAREAGROUP50,	0,	DEBUGGING},
+      {-1},
+#line 159 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2787,               "NURBSURFACE",                DWG_TYPE_NURBSURFACE,	1,	UNSTABLE},
+      {-1}, {-1},
+#line 135 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2790,       "FLIPPARAMETERENTITY",        DWG_TYPE_FLIPPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 290 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2800,      "AEC_AECDBDISPREPSPACEPLAN50",       DWG_TYPE_AEC_AECDBDISPREPSPACEPLAN50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 124 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2805,          "DIMENSION",                  DWG_TYPE_DIMENSION_ANG3PT,	1,	STABLE},
+      {-1},
+#line 136 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2807,         "POSITIONMARKER",             DWG_TYPE_GEOPOSITIONMARKER,	1,	DEBUGGING},
+      {-1},
+#line 574 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2809,               "AEC_LAYERKEY_STYLE",                DWG_TYPE_AEC_LAYERKEY_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 277 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2815,      "AEC_AECDBDISPREPROOFPLAN100",       DWG_TYPE_AEC_AECDBDISPREPROOFPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 283 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2820,      "AEC_AECDBDISPREPSLABPLAN100",       DWG_TYPE_AEC_AECDBDISPREPSLABPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 630 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2838,      "ACDBASSOCBLENDSURFACEACTIONBODY",   DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 191 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2848,               "UNKNOWN_ENT",                DWG_TYPE_UNKNOWN_ENT,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 687 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2859,          "BLOCKPOLARSTRETCHACTION",           DWG_TYPE_BLOCKPOLARSTRETCHACTION,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 664 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2867,  "BLOCKALIGNEDCONSTRAINTPARAMETER",   DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER,	0,	UNSTABLE},
+      {-1},
+#line 650 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2869,      "ACDBASSOCPATCHSURFACEACTIONBODY",   DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 224 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2892,                 "AECC_CONTOURVIEW",                  DWG_TYPE_AECC_CONTOURVIEW,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 667 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2907,  "BLOCKANGULARCONSTRAINTPARAMETER",   DWG_TYPE_BLOCKANGULARCONSTRAINTPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 665 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2918,               "BLOCKALIGNMENTGRIP",                DWG_TYPE_BLOCKALIGNMENTGRIP,	0,	STABLE},
+      {-1}, {-1},
+#line 657 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2921,        "ACDBASSOCROTATEDDIMACTIONBODY",     DWG_TYPE_ASSOCROTATEDDIMACTIONBODY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 591 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2941,         "AEC_SCHEDULE_DATA_FORMAT",          DWG_TYPE_AEC_SCHEDULE_DATA_FORMAT,	0,	DEBUGGING},
+#line 722 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2942,           "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_DMDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 675 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2960, "BLOCKHORIZONTALCONSTRAINTPARAMETER",  DWG_TYPE_BLOCKHORIZONTALCONSTRAINTPARAMETER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 465 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2972,   "AEC_DISP_REP_CURTAIN_WALL_UNIT",    DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 579 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2984,                 "AEC_MATERIAL_DEF",                  DWG_TYPE_AEC_MATERIAL_DEF,	0,	DEBUGGING},
+#line 168 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2985,           "POLARGRIPENTITY",            DWG_TYPE_POLARGRIPENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 659 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2998,       "ACDBASSOCTRIMSURFACEACTIONBODY",    DWG_TYPE_ASSOCTRIMSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 202 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3021,              "XYGRIPENTITY",               DWG_TYPE_XYGRIPENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 770 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3026,                  "POINTCLOUDDEFEX",                   DWG_TYPE_POINTCLOUDDEFEX,	0,	UNSTABLE},
+      {-1}, {-1}, {-1},
+#line 697 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3030,               "BLOCKUSERPARAMETER",                DWG_TYPE_BLOCKUSERPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 474 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3038,        "AEC_DISP_REP_DOOR_PLAN_50",         DWG_TYPE_AEC_DISP_REP_DOOR_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 760 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3054,               "ACDBNAVISWORKSMODELDEF",            DWG_TYPE_NAVISWORKSMODELDEF,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 607 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3057,                  "AEC_VARS_MUNICH",                   DWG_TYPE_AEC_VARS_MUNICH,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 150 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3064,             "LOFTEDSURFACE",              DWG_TYPE_LOFTEDSURFACE,	1,	UNSTABLE},
+      {-1},
+#line 584 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3066,                  "AEC_PROFILE_DEF",                   DWG_TYPE_AEC_PROFILE_DEF,	0,	DEBUGGING},
+      {-1},
+#line 418 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3068,        "AEC_DISP_PROPS_WALL_GRAPH",         DWG_TYPE_AEC_DISP_PROPS_WALL_GRAPH,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 433 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3072, "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL",  DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL,	0,	DEBUGGING},
+      {-1}, {-1},
+#line 434 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3075, "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP",  DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 335 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3080,      "AEC_CURTAIN_WALL_UNIT_STYLE",       DWG_TYPE_AEC_CURTAIN_WALL_UNIT_STYLE,	0,	DEBUGGING},
+#line 510 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3081,     "AEC_DISP_REP_RAILING_PLAN_50",      DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 663 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3094,          "ACDB_BLKREFOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_BLKREFOBJECTCONTEXTDATA,	0,	STABLE},
+      {-1}, {-1},
+#line 509 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3097,    "AEC_DISP_REP_RAILING_PLAN_100",     DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 74 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3104,     "AEC_CURTAIN_WALL_UNIT",      DWG_TYPE_AEC_CURTAIN_WALL_UNIT,	1,	DEBUGGING},
+      {-1},
+#line 73 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3106,   "AEC_CURTAIN_WALL_LAYOUT",    DWG_TYPE_AEC_CURTAIN_WALL_LAYOUT,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 334 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3112,    "AEC_CURTAIN_WALL_LAYOUT_STYLE",     DWG_TYPE_AEC_CURTAIN_WALL_LAYOUT_STYLE,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 432 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3121,  "AEC_DISP_REP_ANCHOR_BUB_TO_GRID",   DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 380 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3135,      "AEC_DISP_PROPS_DOOR_PLAN_50",       DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 673 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3140,               "BLOCKFLIPPARAMETER",                DWG_TYPE_BLOCKFLIPPARAMETER,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 194 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3146,               "VERTEX",                     DWG_TYPE_VERTEX_MESH,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1},
+#line 724 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3151,                    "DWFDEFINITION",                     DWG_TYPE_DWFDEFINITION,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 416 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3160, "AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING",  DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 306 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3167,  "AEC_ANCHORTOREFFREETRANSOPENING",   DWG_TYPE_AEC_ANCHORTOREFFREETRANSOPENING,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 177 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3194,           "REVOLVEDSURFACE",            DWG_TYPE_REVOLVEDSURFACE,	1,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 560 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3205,      "AEC_DISP_REP_WINDOW_PLAN_50",       DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 684 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3220,              "BLOCKPOINTPARAMETER",               DWG_TYPE_BLOCKPOINTPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 496 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3229,         "AEC_DISP_REP_MVBLOCK_REF",          DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 245 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3236,   "AECS_DISP_REP_MEMBER_PROJECTED",    DWG_TYPE_AECS_DISP_REP_MEMBER_PROJECTED,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 797 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3252,                    "TABLEGEOMETRY",                     DWG_TYPE_TABLEGEOMETRY,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 718 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3281,                  "ACDBDICTIONARYWDFLT",               DWG_TYPE_DICTIONARYWDFLT,	0,	STABLE},
+      {-1},
+#line 800 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3283,               "TVDEVICEPROPERTIES",                DWG_TYPE_TVDEVICEPROPERTIES,	0,	DEBUGGING},
+#line 812 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3284,                 "WIPEOUTVARIABLES",                  DWG_TYPE_WIPEOUTVARIABLES,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 804 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3305,                      "VBA_PROJECT",                       DWG_TYPE_VBA_PROJECT,	0,	STABLE},
+      {-1},
+#line 759 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3307,           "ACDB_MTEXTOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MTEXTOBJECTCONTEXTDATA,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -1699,36 +3815,367 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 674 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3386,       "BLOCKGRIPLOCATIONCOMPONENT",        DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 636 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3402,        "ACDBASSOCEDGEFILLETACTIONBODY",     DWG_TYPE_ASSOCEDGEFILLETACTIONBODY,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 171 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3416,             "POLYLINE",                   DWG_TYPE_POLYLINE_MESH,	1,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 582 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3428, "AEC_OBJECT_GEOMETRY_VERSION_CONTAINER",  DWG_TYPE_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER,	0,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 236 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3451, "AECS_DISP_REP_MEMBER_ELEVATION_DETAIL",  DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 235 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3456, "AECS_DISP_REP_MEMBER_ELEVATION_DESIGN",  DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN,	0,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
-#line 230 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1278,                    "BLOCKFLIPGRIP",                     DWG_TYPE_BLOCKFLIPGRIP,	0,	STABLE},
+#line 654 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3496,         "ACDBASSOCPOINTREFACTIONPARAM",      DWG_TYPE_ASSOCPOINTREFACTIONPARAM,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 244 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3508, "AECS_DISP_REP_MEMBER_PLAN_SKETCH",  DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_SKETCH,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 568 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3535,      "AEC_DISP_ROPS_STAIR_PLAN_50",       DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_50,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 436 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3544, "AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT",  DWG_TYPE_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT,	0,	DEBUGGING},
+      {-1},
+#line 295 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3546, "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50",  DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50,	0,	DEBUGGING},
+#line 294 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3547, "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100",  DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 292 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3561,      "AEC_AECDBDISPREPWALLPLAN100",       DWG_TYPE_AEC_AECDBDISPREPWALLPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1},
+#line 539 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3565,      "AEC_DISP_REP_STAIR_PLAN_100",       DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 349 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3586, "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50",  DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50,	0,	DEBUGGING},
+#line 348 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3587, "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100",  DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 89 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3656,           "AEC_MVBLOCK_REF",            DWG_TYPE_AEC_MVBLOCK_REF,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 580 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3686,                  "AEC_MVBLOCK_DEF",                   DWG_TYPE_AEC_MVBLOCK_DEF,	0,	DEBUGGING},
+#line 757 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3687,                       "ACDBMOTIONPATH",                    DWG_TYPE_MOTIONPATH,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 198 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3695,      "VISIBILITYGRIPENTITY",       DWG_TYPE_VISIBILITYGRIPENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 672 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3709,                    "BLOCKFLIPGRIP",                     DWG_TYPE_BLOCKFLIPGRIP,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 203 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3773,         "XYPARAMETERENTITY",          DWG_TYPE_XYPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1},
+#line 700 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3778,         "BLOCKVISIBILITYPARAMETER",          DWG_TYPE_BLOCKVISIBILITYPARAMETER,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
-#line 285 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1316,                 "ACAD_EVALUATION_GRAPH",             DWG_TYPE_EVALUATION_GRAPH,	0,	STABLE},
+#line 656 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3933,   "ACDBASSOCREVOLVEDSURFACEACTIONBODY",  DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 706 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4011,                    "BREAKPOINTREF",                     DWG_TYPE_BREAKPOINTREF,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 803 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4049,                      "UNKNOWN_OBJ",                       DWG_TYPE_UNKNOWN_OBJ,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 811 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4055,                  "VX_TABLE_RECORD",                   DWG_TYPE_VX_TABLE_RECORD,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 727 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4073,                 "ACAD_EVALUATION_GRAPH",             DWG_TYPE_EVALUATION_GRAPH,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 256 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4085,     "AEC_AECDBDISPREPAREAGROUP100",      DWG_TYPE_AEC_AECDBDISPREPAREAGROUP100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 289 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4100,     "AEC_AECDBDISPREPSPACEPLAN100",      DWG_TYPE_AEC_AECDBDISPREPSPACEPLAN100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 143 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4141,         "LAYOUTPRINTCONFIG",          DWG_TYPE_LAYOUTPRINTCONFIG,	1,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
-#line 361 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1366,                      "UNKNOWN_OBJ",                       DWG_TYPE_UNKNOWN_OBJ,	0,	STABLE},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 363 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1374,                             "VIEW",                              DWG_TYPE_VIEW,	0,	STABLE}
+#line 336 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4254,                "AEC_CVSECTIONVIEW",                 DWG_TYPE_AEC_CVSECTIONVIEW,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 733 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4390,              "GRADIENT_BACKGROUND",               DWG_TYPE_GRADIENT_BACKGROUND,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 637 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4406,     "ACDBASSOCEXTENDSURFACEACTIONBODY",  DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 379 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4435,     "AEC_DISP_PROPS_DOOR_PLAN_100",      DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 448 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4460,  "AEC_DISP_REP_BDG_SECTION_SUBDIV",   DWG_TYPE_AEC_DISP_REP_BDG_SECTION_SUBDIV,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 333 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4478,            "AEC_CLEANUP_GROUP_DEF",             DWG_TYPE_AEC_CLEANUP_GROUP_DEF,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 559 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4505,     "AEC_DISP_REP_WINDOW_PLAN_100",      DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN_100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 199 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4600, "VISIBILITYPARAMETERENTITY",  DWG_TYPE_VISIBILITYPARAMETERENTITY,	1,	DEBUGGING},
+      {-1}, {-1},
+#line 758 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4603,  "ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 642 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4684,     "ACDBASSOCLOFTEDSURFACEACTIONBODY",  DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 647 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4699,     "ACDBASSOCOFFSETSURFACEACTIONBODY",  DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 638 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4739,   "ACDBASSOCEXTRUDEDSURFACEACTIONBODY",  DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 567 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4835,     "AEC_DISP_ROPS_STAIR_PLAN_100",      DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_100,	0,	DEBUGGING},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 699 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4842,              "BLOCKVISIBILITYGRIP",               DWG_TYPE_BLOCKVISIBILITYGRIP,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 728 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4888,             "ACDB_FCFOBJECTCONTEXTDATA_CLASS",   DWG_TYPE_FCFOBJECTCONTEXTDATA,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 640 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5006,     "ACDBASSOCFILLETSURFACEACTIONBODY",  DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY,	0,	UNSTABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 799 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5042,            "ACDB_TEXTOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_TEXTOBJECTCONTEXTDATA,	0,	STABLE},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 787 "src/objects.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5605,              "SKYLIGHT_BACKGROUND",               DWG_TYPE_SKYLIGHT_BACKGROUND,	0,	UNSTABLE}
     };
 #if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
 #pragma GCC diagnostic pop
@@ -1752,7 +4199,7 @@ in_word_set (const char *str, size_t len)
     }
   return (struct _dwg_dxfname *) 0;
 }
-#line 372 "src/objects.in"
+#line 814 "src/objects.in"
 
 
 /* Find if an object name (our internal name, not anything used elsewhere)
