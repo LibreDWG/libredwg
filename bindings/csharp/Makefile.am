@@ -22,13 +22,13 @@
 
 ACLOCAL_AMFLAGS = -I $(top_srcdir)/m4
 
-if HAVE_SWIG
+if HAVE_SWIG_CSHARP
 
 BUILT_SOURCES = swig_csharp.c
 SWIG_SOURCES = $(srcdir)/../dwg.i $(top_srcdir)/include/dwg.h
 
-dist_sharp_LTLIBRARIES = LibreDWG.la
-dist_sharp_CSHARP = libredwg.csh
+sharpdir = $(pkglibdir)
+sharp_LTLIBRARIES = LibreDWG.la
 
 LibreDWG_la_SOURCES = $(BUILT_SOURCES)  $(SWIG_SOURCES)
 LibreDWG_la_CPPFLAGS = -I$(top_srcdir)/include $(CSHARP_CPPFLAGS)
