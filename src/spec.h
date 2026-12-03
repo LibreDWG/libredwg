@@ -56,15 +56,12 @@
 #  if defined IS_DECODER
 #    define _DWG_COMMON_N(ACTION, NAME) dwg_##ACTION##_##NAME##_common
 #    define _DWG_IMPL_N(ACTION, NAME) dwg_##ACTION##_##NAME##_impl
-#    define _DWG_SUBENT_N(ACTION) dwg_##ACTION##_subent
 #  else
 #    define _DWG_COMMON_N(ACTION, NAME) dwg_##ACTION##_##NAME
 #    define _DWG_IMPL_N(ACTION, NAME) dwg_##ACTION##_##NAME
-#    define _DWG_SUBENT_N(ACTION) dwg_##ACTION##_subent
 #  endif
 #  define DWG_COMMON_N(ACTION, NAME) _DWG_COMMON_N (ACTION, NAME)
 #  define DWG_IMPL_N(ACTION, NAME) _DWG_IMPL_N (ACTION, NAME)
-#  define DWG_SUBENT_N(ACTION) _DWG_SUBENT_N (ACTION)
 
 #  define SET_PARENT(field, obj)
 #  define SET_PARENT_OBJ(field)
@@ -935,10 +932,9 @@
     Dwg_Object *restrict obj, Dwg_Object_##parenttype *restrict _obj)
 #else
 #  define DWG_SUBCLASS_DECL(parenttype, subtype)                                \
-  int dwg_##ACTION (Bit_Chain *restrict dat, Dwg_Object *restrict obj);       \
   static int DWG_IMPL_N (ACTION, parenttype##_##subtype) (                    \
-      Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,                 \
-      Dwg_Object *restrict obj)
+      Dwg_Object_##parenttype *restrict _obj, Bit_Chain * dat,                \
+      Bit_Chain * hdl_dat, Bit_Chain * str_dat, Dwg_Object *restrict obj)
 #endif
 
 #if defined IS_DECODER
@@ -948,7 +944,6 @@
       Bit_Chain * hdl_dat, Bit_Chain * str_dat, Dwg_Object *restrict obj)
 #else
 #  define DWG_ENT_SUBCLASS_DECL(parenttype, subtype)                            \
-  int dwg_##ACTION (Bit_Chain *restrict dat, Dwg_Object *restrict obj);       \
   static int DWG_COMMON_N (ACTION, parenttype##_##subtype) (                  \
       Dwg_Entity_##parenttype *restrict _obj, Bit_Chain * dat,                \
       Bit_Chain * hdl_dat, Bit_Chain * str_dat, Dwg_Object *restrict obj)
@@ -963,7 +958,7 @@
      Dwg_Object *restrict obj,                                                \
      Dwg_Object_##parenttype *restrict _obj)                                  \
   {                                                                           \
-    BITCODE_BL vcount, rcount3, rcount4;                                      \
+    BITCODE_BL vcount = 0, rcount3, rcount4;                                  \
     Dwg_Data *dwg = obj->parent;                                              \
     int error = 0;                                                            \
     subtype##_fields;                                                         \
@@ -972,10 +967,15 @@
 #else
 #  define DWG_SUBCLASS(parenttype, subtype)                                     \
   static int DWG_IMPL_N (ACTION, parenttype##_##subtype) (                    \
-      Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,                 \
-      Dwg_Object *restrict obj)                                               \
+      Dwg_Object_##parenttype *restrict _obj, Bit_Chain * dat,                \
+      Bit_Chain * hdl_dat, Bit_Chain * str_dat, Dwg_Object *restrict obj)     \
   {                                                                           \
-    return dwg_##ACTION (dat, obj);                                           \
+    BITCODE_BL vcount = 0;                                                    \
+    BITCODE_BL rcount3, rcount4;                                              \
+    Dwg_Data *dwg = obj->parent;                                              \
+    int error = 0;                                                            \
+    subtype##_fields;                                                         \
+    return error;                                                             \
   }
 #endif
 
@@ -985,7 +985,7 @@
       Dwg_Entity_##parenttype *restrict _obj, Bit_Chain * dat,                \
       Bit_Chain * hdl_dat, Bit_Chain * str_dat, Dwg_Object *restrict obj)     \
   {                                                                           \
-    BITCODE_BL vcount, rcount3, rcount4;                                      \
+    BITCODE_BL vcount = 0, rcount3, rcount4;                                  \
     Dwg_Data *dwg = obj->parent;                                              \
     int error = 0;                                                            \
     subtype##_fields;                                                         \
@@ -997,7 +997,12 @@
       Dwg_Entity_##parenttype *restrict _obj, Bit_Chain * dat,                \
       Bit_Chain * hdl_dat, Bit_Chain * str_dat, Dwg_Object *restrict obj)     \
   {                                                                           \
-    return dwg_##ACTION (dat, obj);                                           \
+    BITCODE_BL vcount = 0;                                                    \
+    BITCODE_BL rcount3, rcount4;                                              \
+    Dwg_Data *dwg = obj->parent;                                              \
+    int error = 0;                                                            \
+    subtype##_fields;                                                         \
+    return error;                                                             \
   }
 #endif
 
@@ -1013,12 +1018,12 @@
   error |= DWG_COMMON_N (ACTION, parenttype##_##subtype) (                    \
       _xobj, dat, hdl_dat, str_dat, (Dwg_Object *)obj)
 #  else
-// Non-decoder subclass bodies share the wrapper signature; the wrapper is
-// already running, so emit the fields without entering it again.
 #    define CALL_SUBCLASS(_xobj, parenttype, subtype)                             \
-  subtype##_fields;
+  error |= DWG_IMPL_N (ACTION, parenttype##_##subtype) (                      \
+      _xobj, dat, hdl_dat, str_dat, (Dwg_Object *)obj)
 #    define CALL_ENT_SUBCLASS(_xobj, parenttype, subtype)                         \
-  subtype##_fields;
+  error |= DWG_COMMON_N (ACTION, parenttype##_##subtype) (                    \
+      _xobj, dat, hdl_dat, str_dat, (Dwg_Object *)obj)
 #  endif
 #endif
 // call the common and subclass
@@ -1030,20 +1035,6 @@
   error |= DWG_IMPL_N (ACTION, name) (dat, hdl_dat, str_dat,                  \
                                          (Dwg_Object *)xobj)
 // TODO: dispatch on the type
-// if the type is compile-time known, call the impl subclass directly
-#define CALL_SUBENT_TYPE(nam, xobj)                                           \
-  {                                                                           \
-    if ((Dwg_Object *)xobj->fixedtype == DWG_TYPE_##nam)                      \
-      error |= DWG_IMPL_N (ACTION, nam) (dat, hdl_dat, str_dat,               \
-                                         (Dwg_Object *)xobj);                 \
-  }
-// dispatch dynamically on the type
-#define CALL_SUBENT(hdl, dxf)                                           \
-    {                                                                   \
-        Dwg_Object *o = dwg_ref_object (dwg, hdl);                      \
-        if (o)                                                          \
-            error |= DWG_IMPL_N (ACTION, nam) (dat, hdl_dat, str_dat, o); \
-    }
 #ifndef CALL_SUBENT_TYPE
 #  define CALL_SUBENT_TYPE(nam, xobj)
 #endif
@@ -1556,10 +1547,12 @@
   error |= DWG_COMMON_N (ACTION, parenttype##_##subtype) (                    \
       _xobj, dat, hdl_dat, str_dat, (Dwg_Object *)obj)
 #else
-// Non-decoder subclass bodies emit the fields inline; the wrapper is already
-// running and would repeat its preamble if called again.
-#  define CALL_SUBCLASS(ptr, parenttype, subtype) subtype##_fields;
-#  define CALL_ENT_SUBCLASS(_xobj, parenttype, subtype) subtype##_fields;
+#  define CALL_SUBCLASS(_xobj, parenttype, subtype)                               \
+  error |= DWG_IMPL_N (ACTION, parenttype##_##subtype) (                      \
+      _xobj, dat, hdl_dat, str_dat, (Dwg_Object *)obj)
+#  define CALL_ENT_SUBCLASS(_xobj, parenttype, subtype)                           \
+  error |= DWG_COMMON_N (ACTION, parenttype##_##subtype) (                    \
+      _xobj, dat, hdl_dat, str_dat, (Dwg_Object *)obj)
 #endif
 
 #ifdef DWG_SPEC

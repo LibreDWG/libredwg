@@ -6642,42 +6642,6 @@ dwg_read_json (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
 /* Generic subclass dispatcher. Not yet used */
 #if 0
-/* Dispatch to the impl on the type dynamically */
-int dwg_injson_subent (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
-                      Dwg_Object *restrict obj)
-{
-
-#  undef DWG_ENTITY
-#  undef DWG_OBJECT
-#  define DISPATCH_TYPE(ENT, TOKEN)                                           \
-  case DWG_TYPE_##TOKEN:                                                      \
-    return dwg_injson_##TOKEN##_impl (dat, hdl_dat, str_dat,                  \
-                                      obj->tio.ENT->tio.TOKEN);
-#  define DWG_ENTITY(name) DISPATCH_TYPE (entity, name)
-#  define DWG_OBJECT(name) DISPATCH_TYPE (object, name)
-
-  switch (obj->fixedtype)
-    {
-    // clang-format off
-    #include "objects.inc"
-    // clang-format on
-    case DWG_TYPE_FREED: break;
-    case DWG_TYPE_UNUSED:
-    case DWG_TYPE_ACDSRECORD:
-    case DWG_TYPE_ACDSSCHEMA:
-    case DWG_TYPE_NPOCOLLECTION:
-    case DWG_TYPE_POINTCLOUD:
-    case DWG_TYPE_RAPIDRTRENDERENVIRONMENT:
-    case DWG_TYPE_XREFPANELOBJECT:
-    default: LOG_ERROR ("Unhandled subent %s, fixedtype %d in objects.inc",
-                        dwg_type_name (obj->fixedtype), (int)obj->fixedtype);
-    }
-
-#  undef DWG_ENTITY
-#  undef DWG_OBJECT
-
-  return DWG_ERR_UNHANDLEDCLASS;
-}
 #endif
 
 #undef IS_ENCODER

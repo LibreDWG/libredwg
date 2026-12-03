@@ -2939,7 +2939,8 @@ DWG_SUBCLASS_DECL (MATERIAL, Texture_diffusemap);
             _obj->gentextures[rcount1].material = _obj;                       \
             SUB_FIELD_T (gentextures[rcount1], genprocname, 300);             \
             LOG_WARN ("recursive MATERIAL.gentextures");                      \
-            MAT_TEXTURE (diffusemap, 0);                                     \
+            CALL_SUBCLASS (_obj->gentextures[rcount1].material, MATERIAL,     \
+                           Texture_diffusemap);                               \
             SET_PARENT_OBJ (gentextures[rcount1]);                            \
           END_REPEAT_BLOCK                                                    \
           END_REPEAT (gentextures)                                            \

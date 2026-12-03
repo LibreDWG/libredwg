@@ -8088,37 +8088,4 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
   return error;
 }
 
-/* Dispatch to the impl on the type dynamically */
-int
-dwg_decode_subent (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
-                   Dwg_Object *restrict obj)
-{
-
-#undef DWG_ENTITY
-#undef DWG_OBJECT
-#define DISPATCH_TYPE(ENT, TOKEN)                                             \
-  case DWG_TYPE_##TOKEN:                                                      \
-    return dwg_decode_##TOKEN (dat, obj);
-#define DWG_ENTITY(name) DISPATCH_TYPE (entity, name)
-#define DWG_OBJECT(name) DISPATCH_TYPE (object, name)
-
-  switch (obj->fixedtype)
-    {
-      // clang-format off
-    #include "objects.inc"
-    // clang-format on
-    case DWG_TYPE_UNUSED:
-    default:
-      LOG_ERROR ("Unhandled subent %s, fixedtype %d in objects.inc",
-                 dwg_type_name (obj->fixedtype), (int)obj->fixedtype);
-    }
-
-#undef DWG_ENTITY
-#undef DWG_OBJECT
-
-  return DWG_ERR_UNHANDLEDCLASS;
-}
-
-#pragma pack(pop)
-
 #undef IS_DECODER

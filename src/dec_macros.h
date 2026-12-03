@@ -1789,8 +1789,8 @@
                                                                               \
   /** Call dwg_setup_##token and write the fields from the bitstream dat      \
     * to the entity or object. */                                             \
-  static int dwg_decode_##token (Bit_Chain *restrict dat,                     \
-                                 Dwg_Object *restrict obj)                    \
+  DWG_DECODE_FUNC int dwg_decode_##token (Bit_Chain *restrict dat,            \
+                                          Dwg_Object *restrict obj)           \
   {                                                                           \
     int error = dwg_setup_##token (obj);                                      \
     Bit_Chain hdl_dat = *dat;                                                 \
