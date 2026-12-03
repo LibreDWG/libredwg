@@ -22,7 +22,7 @@
 
 ACLOCAL_AMFLAGS = -I $(top_srcdir)/m4
 
-if HAVE_SWIG
+if HAVE_SWIG_CXX
 
 BUILT_SOURCES = swig_cxx.hpp
 SWIG_SOURCES = $(srcdir)/../dwg.i $(top_srcdir)/include/dwg.h
