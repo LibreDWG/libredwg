@@ -638,7 +638,7 @@ classes_section:
           // minimal class size
           || dwg->header.section[SECTION_CLASSES_R13].size < 8)
         {
-          LOG_ERROR ("Invalid Classes section, skipped")
+          LOG_ERROR ("Invalid Classes section, skipped");
           error |= DWG_ERR_SECTIONNOTFOUND;
           goto handles_section;
         }
@@ -866,7 +866,8 @@ handles_section:
                           last_offset);
               LOG_TRACE ("\n");
             }
-          if (last_offset > section_size)
+          // the object addresses are absolute: within the file
+          if (last_offset >= dat->size)
             {
               LOG_ERROR ("offset overflow");
               break;
@@ -907,7 +908,7 @@ handles_section:
       LOG_TRACE ("\nHandles page crc: %04X [RSx_BE] (%" PRIuSIZE "-%" PRIuSIZE
                  " = %u)\n",
                  crc, secpos, secpos + section_size, section_size);
-      if (last_offset > section_size)
+      if (last_offset >= dat->size)
         break;
       crc2 = bit_calc_CRC (0xC0C1, dat->chain + secpos, section_size);
       if (crc != crc2)
