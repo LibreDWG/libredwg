@@ -1980,7 +1980,7 @@ output_POLYLINE_PFACE (Dwg_Object *obj)
 
   if (entity_invisible (obj))
     return;
-  n = pf->numverts;
+  n = pf->num_m_verts;
   num = polyline_vertices (obj, &verts);
   pts = (BITCODE_3BD *)calloc (n > 0 ? (size_t)n : 1, sizeof (BITCODE_3BD));
   if (!pts)

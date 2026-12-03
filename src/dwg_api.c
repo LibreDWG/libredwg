@@ -18482,7 +18482,7 @@ dwg_ent_polyline_pface_get_numfaces (
   if (pface)
     {
       *error = 0;
-      return pface->numfaces;
+      return pface->num_n_verts;
     }
   else
     {

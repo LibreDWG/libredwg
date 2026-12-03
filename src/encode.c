@@ -6041,28 +6041,9 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                     _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_FLAG;
                     if (_p->has_vertex)
                       _ent->flag_r11 |= FLAG_R11_HAS_ATTRIBS;
-                    // num_m_verts/num_n_verts live at different offsets
-                    // depending on the entity type (and PFACE calls them
-                    // numverts/numfaces).  3D has neither.
-                    if (obj->fixedtype == DWG_TYPE_POLYLINE_PFACE)
-                      {
-                        Dwg_Entity_POLYLINE_PFACE *_pf
-                            = _ent->tio.POLYLINE_PFACE;
-                        if (_pf->numverts)
-                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_M_VERTS;
-                        if (_pf->numfaces)
-                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_N_VERTS;
-                      }
-                    else if (obj->fixedtype == DWG_TYPE_POLYLINE_MESH)
-                      {
-                        Dwg_Entity_POLYLINE_MESH *_pm
-                            = _ent->tio.POLYLINE_MESH;
-                        if (_pm->num_m_verts)
-                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_M_VERTS;
-                        if (_pm->num_n_verts)
-                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_N_VERTS;
-                      }
-                    else if (obj->fixedtype == DWG_TYPE_POLYLINE_2D)
+                    // all polylines share num_m_verts/num_n_verts (PFACE:
+                    // numverts/numfaces). 3D has none.
+                    if (obj->fixedtype != DWG_TYPE_POLYLINE_3D)
                       {
                         if (_p->num_m_verts)
                           _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_M_VERTS;

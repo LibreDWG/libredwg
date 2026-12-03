@@ -7427,6 +7427,10 @@ BS
 BS
 @item n_density
 BS
+@item extra_r11_size
+BL
+@item extra_r11_text
+TV
 @item thickness
 BT,	DXF 39
 @item elevation
@@ -7474,6 +7478,10 @@ BS
 BS
 @item n_density
 BS
+@item extra_r11_size
+BL
+@item extra_r11_text
+TV
 
 @end vtable
 @end indentedblock
@@ -7517,6 +7525,10 @@ BS,	DXF 72
 BS,	DXF 73
 @item n_density
 BS,	DXF 74
+@item extra_r11_size
+BL
+@item extra_r11_text
+TV
 
 @end vtable
 @end indentedblock
@@ -7560,6 +7572,10 @@ BS,	DXF 72
 BS
 @item n_density
 BS
+@item extra_r11_size
+BL
+@item extra_r11_text
+TV
 
 @end vtable
 @end indentedblock

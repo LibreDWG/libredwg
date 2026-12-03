@@ -3090,7 +3090,9 @@ typedef struct _dwg_entity_VERTEX_PFACE_FACE
   BITCODE_BS num_m_verts;                                                     \
   BITCODE_BS num_n_verts;                                                     \
   BITCODE_BS m_density;                                                       \
-  BITCODE_BS n_density
+  BITCODE_BS n_density;                                                       \
+  BITCODE_BL extra_r11_size;                                                  \
+  BITCODE_TV extra_r11_text
 
 /**
  2D POLYLINE (15/19) entity
