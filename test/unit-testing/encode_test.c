@@ -1331,9 +1331,14 @@ compress_r2007_tests (void)
         bad++;
       else if (clen)
         {
+          Bit_Chain in_dat = { 0 }, out_dat = { 0 };
+          in_dat.chain = out;
+          in_dat.size = clen;
+          out_dat.chain = dst;
+          out_dat.size = n;
           compressed++;
           if (clen >= n
-              || decompress_r2007 (dst, (unsigned)n, out, (unsigned)clen, NULL)
+              || decompress_r2007 (&in_dat, &out_dat)
               || memcmp (src, dst, n))
             bad++;
         }
