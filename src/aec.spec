@@ -9064,6 +9064,9 @@ DWG_AEC_CLASS (AecCvViewSection)
   AEC_VERSION (AecCvViewSection, 1);
 DWG_AEC_CLASS_END
 
+/* The aecc plugin has the AEC classes, but not the AEC objects */
+#ifndef AEC_NO_OBJECTS
+
 // AecCivilBase
 DWG_ENTITY (AECC_CONTOUR)
   HANDLE_UNKNOWN_BITS;
@@ -12157,3 +12160,5 @@ DWG_ENTITY (AEC_ZONE)
   AEC_TOP (AECDbZone);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
+
+#endif /* AEC_NO_OBJECTS */

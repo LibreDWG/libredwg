@@ -46,12 +46,20 @@ void entity_alias (char *restrict name) __nonnull_all;
 bool has_entity_DD (const Dwg_Object *obj) __nonnull_all;
 bool obj_has_strings (const Dwg_Object *obj) __nonnull_all;
 
-/* aec.c: Loads the aec plugin once. Returns false if it is not installed,
-   or if the AEC classes are built in. */
-bool dwg_aec_load (void);
-/* Calls the action of the aec plugin: "decode", "encode", "free",
+/* plugin.c: the plugins with the classes of the verticals */
+typedef enum DWG_PLUGIN
+{
+  DWG_PLUGIN_AEC,  /* libredwg-aec, Architecture */
+  DWG_PLUGIN_AECC, /* libredwg-aecc, Civil 3D */
+  DWG_PLUGIN_MAX
+} Dwg_Plugin;
+/* Loads the plugin once. Returns false if it is not installed, or if its
+   classes are built in. */
+bool dwg_plugin_load (const Dwg_Plugin plugin);
+/* Calls the action of the plugin: "decode", "encode", "free",
    "free_private", "print", "json", "dxf" or "dxfb". */
-int dwg_aec_call (const char *restrict action, Bit_Chain *restrict dat,
-                  Dwg_Object *restrict obj) __nonnull_all;
+int dwg_plugin_call (const Dwg_Plugin plugin, const char *restrict action,
+                     Bit_Chain *restrict dat, Dwg_Object *restrict obj)
+    __nonnull ((2, 3, 4));
 
 #endif

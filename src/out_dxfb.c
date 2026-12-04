@@ -1077,8 +1077,8 @@ dxfb_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color, const int dxf,
 // forward-declare for the R2010+ TABLE path below.
 static int dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat,
                                   const Dwg_Object *restrict obj);
-#ifdef AEC_PLUGIN
-/* not in the aec plugin, and never called there */
+#ifdef DWG_PLUGIN_SPEC
+/* not in a plugin, and never called there */
 static int
 dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
 {
@@ -1575,8 +1575,8 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, char *restrict name,
     dxfb_cvt_tablerecord (dat, obj, _obj->name, 2);                           \
   FIELD_RS (flag, 70)
 
-#ifdef AEC_PLUGIN
-#  include "aec.c"
+#ifdef DWG_PLUGIN_SPEC
+#  include DWG_PLUGIN_SPEC
 #else
 
 #ifndef DISABLE_DXF
@@ -2114,7 +2114,7 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
   return DWG_ERR_UNHANDLEDCLASS;
 }
 
-#endif /* AEC_PLUGIN */
+#endif /* DWG_PLUGIN_SPEC */
 
 static int
 dxfb_common_entity_handle_data (Bit_Chain *restrict dat,
@@ -2137,7 +2137,7 @@ dxfb_common_entity_handle_data (Bit_Chain *restrict dat,
   return error;
 }
 
-#ifndef AEC_PLUGIN
+#ifndef DWG_PLUGIN_SPEC
 
 // see
 // https://www.autodesk.com/techpubs/autocad/acad2000/dxf/header_section_group_codes_dxf_02.htm
@@ -3002,4 +3002,4 @@ fail:
 #  undef IS_PRINT
 #  undef IS_DXF
 
-#endif /* AEC_PLUGIN */
+#endif /* DWG_PLUGIN_SPEC */

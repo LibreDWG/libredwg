@@ -168,9 +168,11 @@ customize the installation dirs.  Other options recognized by configure are:
   --enable-debug
 
     Activates support for unstable classes. For testing only.
-    With a shared library the AEC classes are then
-    in the plugin libredwg-aec (.so, .dylib or .dll), which is installed
-    beneath libredwg and loaded with the first AEC object of a DWG.
+    With a shared library the classes of the verticals are then in
+    plugins, which are installed beneath libredwg and loaded with the
+    first object of them in a DWG: libredwg-aec (.so, .dylib or .dll)
+    with the AEC classes (Architecture), libredwg-aecc with the AECC
+    classes (Civil 3D).
     The static library has them built in.
 
   --enable-gcov

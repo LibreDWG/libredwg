@@ -7089,7 +7089,10 @@ DWG_OBJECT_END
 
 #endif
 
-/* The AEC classes, when they are not in the aec plugin */
-#if defined (DEBUG_CLASSES) && !defined (USE_AEC_PLUGIN)
+/* The classes of the verticals, when they are not in plugins */
+#if defined (DEBUG_CLASSES) && !defined (USE_PLUGINS)
+/* the AECC classes extend the AEC classes */
+#  define AEC_WITH_AECC
 #  include "aec.c"
+#  include "aecc.c"
 #endif
