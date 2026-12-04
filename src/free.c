@@ -451,7 +451,7 @@ dwg_free_xdata (Dwg_Object_XRECORD *obj, int size)
   obj->xdata = NULL;
 }
 
-#ifndef AEC_PLUGIN
+#ifndef DWG_PLUGIN_SPEC
 EXPORT void
 dwg_free_eed (Dwg_Object *obj)
 {
@@ -484,24 +484,25 @@ dwg_free_eed (Dwg_Object *obj)
 
 #endif
 
-#ifdef AEC_PLUGIN
-#  include "aec.c"
+#ifdef DWG_PLUGIN_SPEC
+#  include DWG_PLUGIN_SPEC
 #else
 
 #  include "dwg.spec"
 #  include "dwg2.spec"
 
-/* The AEC classes are in the aec plugin, if not built in. See aec.c.
-   Without the plugin an AEC object has no owned data, it was only created
-   by an importer. */
-#  if !defined(DEBUG_CLASSES) || defined(USE_AEC_PLUGIN)
-#    define FREE_AEC_PLUGIN
+/* The classes of the verticals are in plugins, if not built in. See
+   plugin.c. Without the plugin such an object has no owned data, it was
+   only created by an importer. */
+#  if !defined(DEBUG_CLASSES) || defined(USE_PLUGINS)
+#    define FREE_PLUGIN
 static int
-dwg_free_AEC (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
+dwg_free_plugin (const Dwg_Plugin plugin, Bit_Chain *restrict dat,
+                 Dwg_Object *restrict obj)
 {
-#    ifdef USE_AEC_PLUGIN
-  if (dwg_aec_load ())
-    return dwg_aec_call ("free", dat, obj);
+#    ifdef USE_PLUGINS
+  if (dwg_plugin_load (plugin))
+    return dwg_plugin_call (plugin, "free", dat, obj);
 #    endif
   return obj->supertype == DWG_SUPERTYPE_ENTITY
              ? dwg_free_UNKNOWN_ENT (dat, obj)
@@ -509,11 +510,12 @@ dwg_free_AEC (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 }
 
 static int
-dwg_free_AEC_private (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
+dwg_free_plugin_private (const Dwg_Plugin plugin, Bit_Chain *restrict dat,
+                         Dwg_Object *restrict obj)
 {
-#    ifdef USE_AEC_PLUGIN
-  if (dwg_aec_load ())
-    return dwg_aec_call ("free_private", dat, obj);
+#    ifdef USE_PLUGINS
+  if (dwg_plugin_load (plugin))
+    return dwg_plugin_call (plugin, "free_private", dat, obj);
 #    endif
   return obj->supertype == DWG_SUPERTYPE_ENTITY
              ? dwg_free_UNKNOWN_ENT_private (dat, dat, dat, obj)
@@ -540,13 +542,20 @@ dwg_free_variable_no_class (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
   switch (obj->fixedtype)
     {
 #  include "objects.inc"
-#  ifdef FREE_AEC_PLUGIN
+#  ifdef FREE_PLUGIN
 #    undef FREE_NOCLASS
 #    define FREE_NOCLASS(name)                                                  \
     case DWG_TYPE_##name:                                                     \
-      return dwg_free_AEC (dat, obj);
+      return dwg_free_plugin (DWG_PLUGIN_AEC, dat, obj);
 #  endif
 #  include "aec.inc"
+#  ifdef FREE_PLUGIN
+#    undef FREE_NOCLASS
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_plugin (DWG_PLUGIN_AECC, dat, obj);
+#  endif
+#  include "aecc.inc"
 
     case DWG_TYPE_FREED:
       break; // already freed
@@ -659,13 +668,20 @@ dwg_free_variable_type_private (Dwg_Object *restrict obj)
   switch (obj->fixedtype)
     {
 #  include "objects.inc"
-#  ifdef FREE_AEC_PLUGIN
+#  ifdef FREE_PLUGIN
 #    undef FREE_NOCLASS
 #    define FREE_NOCLASS(name)                                                  \
     case DWG_TYPE_##name:                                                     \
-      return dwg_free_AEC_private (dat, obj);
+      return dwg_free_plugin_private (DWG_PLUGIN_AEC, dat, obj);
 #  endif
 #  include "aec.inc"
+#  ifdef FREE_PLUGIN
+#    undef FREE_NOCLASS
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_plugin_private (DWG_PLUGIN_AECC, dat, obj);
+#  endif
+#  include "aecc.inc"
 
     case DWG_TYPE_FREED:
       break; // already freed
@@ -1914,4 +1930,4 @@ dwg_free (Dwg_Data *dwg)
 
 #  undef IS_FREE
 
-#endif /* AEC_PLUGIN */
+#endif /* DWG_PLUGIN_SPEC */

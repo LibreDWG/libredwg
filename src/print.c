@@ -399,8 +399,8 @@ static BITCODE_BL rcount1, rcount2;
   return 0;                                                                   \
   }
 
-#ifdef AEC_PLUGIN
-#  include "aec.c"
+#ifdef DWG_PLUGIN_SPEC
+#  include DWG_PLUGIN_SPEC
 #else
 
 #  include "dwg.spec"
@@ -667,4 +667,4 @@ dwg_print_object (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 
 #  undef IS_PRINT
 
-#endif /* AEC_PLUGIN */
+#endif /* DWG_PLUGIN_SPEC */

@@ -17,247 +17,15 @@
  *
  * reverse engineered by Reini Urban, with the help of ghidra and Fable 5
  *
- * Compiled by itself this is the loader of the aec plugin, a part of
- * libredwg.
- * Else it has the macros for aec.spec, for all actions, and is included
- * as dwg2.spec by decode2.c, encode2.c, free.c, print.c, out_json.c,
+ * This has the macros for aec.spec, for all actions, and is included as
+ * dwg2.spec by decode2.c, encode2.c, free.c, print.c, out_json.c,
  * out_dxf.c and out_dxfb.c. With a shared libredwg these sources are also
  * compiled with AEC_PLUGIN, to the aec plugin: the shared library
- * libredwg-aec, which libredwg loads with the first AEC object.
- * The static libredwg has the AEC classes built in, via dwg2.spec.
+ * libredwg-aec, which libredwg loads with the first AEC object, see
+ * plugin.c. The static libredwg has the AEC classes built in, via
+ * dwg2.spec.
  */
 
-#ifndef ACTION
-
-#  include "config.h"
-#  if defined USE_AEC_PLUGIN && !defined _GNU_SOURCE
-#    define _GNU_SOURCE 1 /* for dladdr */
-#  endif
-#  include <stdio.h>
-#  include <stdlib.h>
-#  include <string.h>
-#  include <stdbool.h>
-#  include "common.h"
-#  include "bits.h"
-#  include "dwg.h"
-#  include "classes.h"
-#  define DWG_LOGLEVEL loglevel
-#  include "logging.h"
-
-#  ifdef USE_AEC_PLUGIN
-
-/* after codepages.h, windows.h defines CP_UTF8 */
-#    ifdef _WIN32
-#      define WIN32_LEAN_AND_MEAN
-#      include <windows.h>
-#    else
-#      include <dlfcn.h>
-#    endif
-
-/* The file name of the aec plugin */
-#    ifndef AEC_PLUGIN_NAME
-#      if defined __CYGWIN__
-#        define AEC_PLUGIN_NAME "cygredwg-aec.dll"
-#      elif defined __MSYS__
-#        define AEC_PLUGIN_NAME "msys-redwg-aec.dll"
-#      elif defined _WIN32
-#        define AEC_PLUGIN_NAME "libredwg-aec.dll"
-#      elif defined __APPLE__
-#        define AEC_PLUGIN_NAME "libredwg-aec.dylib"
-#      else
-#        define AEC_PLUGIN_NAME "libredwg-aec.so"
-#      endif
-#    endif
-
-typedef int (*aec_action_t) (Bit_Chain *restrict dat,
-                             Dwg_Object *restrict obj);
-typedef unsigned long (*aec_abi_t) (void);
-
-static struct
-{
-  const char *const name;
-  const char *const symbol;
-  aec_action_t func;
-} aec_actions[] = {
-  { "decode", "dwg_decode_AEC", NULL },
-  { "encode", "dwg_encode_AEC", NULL },
-  { "free", "dwg_free_AEC", NULL },
-  { "free_private", "dwg_free_AEC_private", NULL },
-  { "print", "dwg_print_AEC", NULL },
-  { "json", "dwg_json_AEC", NULL },
-  { "dxf", "dwg_dxf_AEC", NULL },
-  { "dxfb", "dwg_dxfb_AEC", NULL },
-};
-static void *aec_plugin = NULL;
-static bool aec_tried = false;
-
-#    ifdef _WIN32
-
-static void *
-aec_dlopen (const char *path)
-{
-  return (void *)LoadLibraryA (path);
-}
-
-static void
-aec_dlclose (void *lib)
-{
-  FreeLibrary ((HMODULE)lib);
-}
-
-/* A function of the plugin, or NULL */
-static void (*aec_dlsym (void *lib, const char *symbol)) (void)
-{
-  return (void (*) (void))GetProcAddress ((HMODULE)lib, symbol);
-}
-
-/* The path of this library */
-static size_t
-aec_self (char *path, const size_t size)
-{
-  HMODULE self;
-  DWORD len;
-  if (!GetModuleHandleExA (GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
-                               | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                           (LPCSTR)&aec_tried, &self))
-    return 0;
-  len = GetModuleFileNameA (self, path, (DWORD)size);
-  return len < size ? len : 0;
-}
-
-#    else
-
-static void *
-aec_dlopen (const char *path)
-{
-  return dlopen (path, RTLD_NOW | RTLD_LOCAL);
-}
-
-static void
-aec_dlclose (void *lib)
-{
-  dlclose (lib);
-}
-
-/* A function of the plugin, or NULL */
-static void (*aec_dlsym (void *lib, const char *symbol)) (void)
-{
-  void (*func) (void) = NULL;
-  void *sym = dlsym (lib, symbol);
-  /* ISO C forbids the cast of a pointer to a function */
-  memcpy (&func, &sym, sizeof (func));
-  return func;
-}
-
-/* The path of this library */
-static size_t
-aec_self (char *path, const size_t size)
-{
-#      ifdef HAVE_DLADDR
-  Dl_info info;
-  size_t len;
-  if (!dladdr (&aec_tried, &info) || !info.dli_fname)
-    return 0;
-  len = strlen (info.dli_fname);
-  if (len >= size)
-    return 0;
-  memcpy (path, info.dli_fname, len + 1);
-  return len;
-#      else
-  (void)path;
-  (void)size;
-  return 0;
-#      endif
-}
-
-#    endif
-
-/* Loads the aec plugin once, at first beneath this library, then from the
-   library search path. Returns false if it is not installed, or from
-   another libredwg. */
-bool
-dwg_aec_load (void)
-{
-  char path[4096];
-  size_t len;
-  aec_abi_t abi;
-
-  if (aec_tried)
-    return aec_plugin != NULL;
-  aec_tried = true;
-  len = aec_self (path, sizeof (path));
-  while (len && path[len - 1] != '/' && path[len - 1] != '\\')
-    len--;
-  if (len && len + sizeof (AEC_PLUGIN_NAME) <= sizeof (path))
-    {
-      memcpy (&path[len], AEC_PLUGIN_NAME, sizeof (AEC_PLUGIN_NAME));
-      aec_plugin = aec_dlopen (path);
-    }
-  if (!aec_plugin)
-    aec_plugin = aec_dlopen (AEC_PLUGIN_NAME);
-  if (!aec_plugin)
-    {
-      LOG_WARN ("The AEC plugin %s is not installed", AEC_PLUGIN_NAME);
-      return false;
-    }
-  abi = (aec_abi_t)aec_dlsym (aec_plugin, "dwg_abi_AEC");
-  if (!abi || abi () != DWG_AEC_ABI)
-    {
-      LOG_ERROR ("The AEC plugin %s is from another libredwg",
-                 AEC_PLUGIN_NAME);
-      aec_dlclose (aec_plugin);
-      aec_plugin = NULL;
-      return false;
-    }
-  LOG_INFO ("Loaded the AEC plugin %s\n", AEC_PLUGIN_NAME);
-  return true;
-}
-
-/* Calls the action of the aec plugin: "decode", "encode", "free",
-   "free_private", "print", "json", "dxf" or "dxfb". */
-int
-dwg_aec_call (const char *restrict action, Bit_Chain *restrict dat,
-              Dwg_Object *restrict obj)
-{
-  if (!dwg_aec_load ())
-    return DWG_ERR_UNHANDLEDCLASS;
-  for (unsigned i = 0; i < sizeof (aec_actions) / sizeof (aec_actions[0]); i++)
-    {
-      if (strEQ (aec_actions[i].name, action))
-        {
-          if (!aec_actions[i].func)
-            aec_actions[i].func
-                = (aec_action_t)aec_dlsym (aec_plugin, aec_actions[i].symbol);
-          if (aec_actions[i].func)
-            return aec_actions[i].func (dat, obj);
-          break;
-        }
-    }
-  return DWG_ERR_UNHANDLEDCLASS;
-}
-
-#  else /* !USE_AEC_PLUGIN */
-
-/* The AEC classes are built in, or not supported */
-bool
-dwg_aec_load (void)
-{
-  return false;
-}
-
-int
-dwg_aec_call (const char *restrict action, Bit_Chain *restrict dat,
-              Dwg_Object *restrict obj)
-{
-  (void)action;
-  (void)dat;
-  (void)obj;
-  return DWG_ERR_UNHANDLEDCLASS;
-}
-
-#  endif /* USE_AEC_PLUGIN */
-
-#else /* ACTION */
 // clang-format off
 
 #include "spec.h"
@@ -290,6 +58,30 @@ static unsigned aec_depth = 0;
 #  define AEC_RESET_DEPTH aec_depth = 0
 #else
 #  define AEC_RESET_DEPTH
+#endif
+
+/* The aecc classes extend the owned implementation objects with their
+   classes: aecc.c, which is then included after this, with AEC_WITH_AECC. */
+#ifdef AEC_WITH_AECC
+#  ifdef IS_DECODER
+static Dwg_AEC_Type aecc_type_of_classid (const BITCODE_BS classid);
+static Dwg_AEC_Type aecc_type_of_name (const char *name);
+static size_t aecc_sizeof (const Dwg_AEC_Type type);
+#  endif
+static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
+    Dwg_AEC_ImpObj *restrict _obj, Bit_Chain *dat, Bit_Chain *hdl_dat,
+    Bit_Chain *str_dat, Dwg_Object *restrict obj);
+#  define AEC_EXT_TYPE_OF_CLASSID(id) aecc_type_of_classid (id)
+#  define AEC_EXT_TYPE_OF_NAME(name) aecc_type_of_name (name)
+#  define AEC_EXT_SIZEOF(type) aecc_sizeof (type)
+#  define AEC_EXT_DISPATCH                                                    \
+    error |= DWG_PRIVATE_N (ACTION, AECC_ImpObj) (_obj, dat, hdl_dat,         \
+                                                  str_dat, (Dwg_Object *)obj)
+#else
+#  define AEC_EXT_TYPE_OF_CLASSID(id) DWG_AEC_TYPE_NONE
+#  define AEC_EXT_TYPE_OF_NAME(name) DWG_AEC_TYPE_NONE
+#  define AEC_EXT_SIZEOF(type) 0
+#  define AEC_EXT_DISPATCH
 #endif
 
 #define DWG_AEC_DECL(name)                                                    \
@@ -544,6 +336,8 @@ static unsigned aec_depth = 0;
                     break;                                                    \
                   }                                                           \
               }                                                               \
+            if (_name && _obj->type == DWG_AEC_TYPE_NONE)                     \
+              _obj->type = AEC_EXT_TYPE_OF_NAME (_name);                      \
             if (IS_FROM_TU (dat))                                             \
               free (_name);                                                   \
           }                                                                   \
@@ -2121,7 +1915,7 @@ aec_type_of_classid (const BITCODE_BS classid)
     case 20028:
       return DWG_AEC_TYPE_AECSMemberInterference;
     default:
-      return DWG_AEC_TYPE_NONE;
+      return AEC_EXT_TYPE_OF_CLASSID (classid);
     }
 }
 
@@ -4240,7 +4034,7 @@ aec_sizeof (const Dwg_AEC_Type type)
     case DWG_AEC_TYPE_AecCvViewSection:
       return sizeof (Dwg_AecCvViewSection);
     default:
-      return 0;
+      return AEC_EXT_SIZEOF (type);
     }
 }
 #endif /* IS_DECODER */
@@ -6825,6 +6619,7 @@ static int DWG_PRIVATE_N (ACTION, AEC_ImpObj) (
       AEC_DISPATCH (AecCvViewSection);
       break;
     default:
+      AEC_EXT_DISPATCH;
       break;
     }
   aec_leaf_class = leaf_class;
@@ -6892,11 +6687,9 @@ EXPORT unsigned long dwg_abi_AEC (void);
 EXPORT unsigned long
 dwg_abi_AEC (void)
 {
-  return DWG_AEC_ABI;
+  return DWG_PLUGIN_ABI;
 }
 #  endif
 
 #endif /* AEC_PLUGIN */
 // clang-format on
-
-#endif /* ACTION */

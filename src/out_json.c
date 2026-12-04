@@ -1319,8 +1319,8 @@ json_common_object_handle_data (Bit_Chain *restrict dat,
   return error;
 }
 
-#ifdef AEC_PLUGIN
-#  include "aec.c"
+#ifdef DWG_PLUGIN_SPEC
+#  include DWG_PLUGIN_SPEC
 #else
 
 #  include "dwg.spec"
@@ -1413,7 +1413,7 @@ print_wcquote (Bit_Chain *restrict dat, dwg_wchar_t *restrict wstr)
   fprintf (dat->fh, "\"");
 }
 
-#ifndef AEC_PLUGIN
+#ifndef DWG_PLUGIN_SPEC
 
 /* Don't write past the strlen.
    TODO: convert to utf8.
@@ -2733,4 +2733,4 @@ fail:
   return 1;
 }
 
-#endif /* AEC_PLUGIN */
+#endif /* DWG_PLUGIN_SPEC */

@@ -5129,6 +5129,7 @@ GCC46_DIAG_IGNORE (-Wredundant-decls)
 #define DWG_OBJECT_END
 #include "objects.inc"
 #include "aec.inc"
+#include "aecc.inc"
 GCC46_DIAG_RESTORE
 
 static int

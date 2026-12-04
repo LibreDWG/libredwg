@@ -17,8 +17,10 @@ my $makefile = dirname(__FILE__) . "/Makefile.am";
 my $fail;
 my %o;
 
-# with the AEC objects
-for my $f ( $objfile, dirname(__FILE__) . "/../../src/aec.inc" ) {
+# with the objects of the plugins
+for my $f ( $objfile,
+    map { dirname(__FILE__) . "/../../src/$_.inc" } qw(aec aecc) )
+{
     open my $fo, "<", $f or die "$f not found: $!";
     while (<$fo>) {
         if (/^DWG_(?:ENTITY|OBJECT)\s+\((.+)\)/) {

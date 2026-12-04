@@ -114,14 +114,14 @@ void bit_write_4BITS (Bit_Chain *dat, unsigned char value);
 EXPORT BITCODE_RC bit_read_RC (Bit_Chain *dat);
 EXPORT void bit_write_RC (Bit_Chain *dat, unsigned char value);
 
-BITCODE_RS bit_read_RS (Bit_Chain *dat);
+EXPORT BITCODE_RS bit_read_RS (Bit_Chain *dat);
 EXPORT void bit_write_RS (Bit_Chain *dat, BITCODE_RS value);
 BITCODE_BS bit_read_RS_BE (Bit_Chain *dat);
 void bit_write_RS_BE (Bit_Chain *dat, BITCODE_BS value);
 
-BITCODE_RL bit_read_RL (Bit_Chain *dat);
+EXPORT BITCODE_RL bit_read_RL (Bit_Chain *dat);
 BITCODE_RL bit_read_RL_BE (Bit_Chain *dat);
-void bit_write_RL (Bit_Chain *dat, BITCODE_RL value);
+EXPORT void bit_write_RL (Bit_Chain *dat, BITCODE_RL value);
 void bit_write_RL_BE (Bit_Chain *dat, BITCODE_RL value);
 
 BITCODE_RLL bit_read_RLL (Bit_Chain *dat);

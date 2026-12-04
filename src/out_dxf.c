@@ -2244,8 +2244,8 @@ dxf_cvt_blockname (Bit_Chain *restrict dat, char *restrict name, const int dxf)
     dxf_cvt_tablerecord (dat, obj, _obj->name, 2);                            \
   FIELD_RS (flag, 70)
 
-#ifdef AEC_PLUGIN
-#  include "aec.c"
+#ifdef DWG_PLUGIN_SPEC
+#  include DWG_PLUGIN_SPEC
 #else
 
 #  ifndef DISABLE_DXF
@@ -2255,10 +2255,10 @@ dxf_cvt_blockname (Bit_Chain *restrict dat, char *restrict name, const int dxf)
 
 #  endif
 
-#endif /* AEC_PLUGIN */
+#endif /* DWG_PLUGIN_SPEC */
 
 #ifndef DISABLE_DXF
-#  ifndef AEC_PLUGIN
+#  ifndef DWG_PLUGIN_SPEC
 
 static int
 new_encr_sat_data_line (Dwg_Entity_3DSOLID *restrict _obj, Bit_Chain *dest,
@@ -3894,7 +3894,7 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
   return DWG_ERR_UNHANDLEDCLASS;
 }
 
-#  endif /* AEC_PLUGIN */
+#  endif /* DWG_PLUGIN_SPEC */
 
 static int
 dxf_common_entity_handle_data (Bit_Chain *restrict dat,
@@ -3917,7 +3917,7 @@ dxf_common_entity_handle_data (Bit_Chain *restrict dat,
   return error;
 }
 
-#  ifndef AEC_PLUGIN
+#  ifndef DWG_PLUGIN_SPEC
 
 RETURNS_NONNULL
 const char *
@@ -5135,7 +5135,7 @@ fail:
 }
 AFL_GCC_POP
 
-#  endif /* AEC_PLUGIN */
+#  endif /* DWG_PLUGIN_SPEC */
 
 #endif // DISABLE_DXF
 #undef IS_PRINT

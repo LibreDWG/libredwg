@@ -36,18 +36,23 @@
 #include <time.h>
 #include "dwg.h"
 
-/* With a shared library the AEC classes are in the aec plugin, which is
-   loaded with the first AEC object. The static library has them built in.
-   See aec.c */
-#if defined USE_AEC_PLUGIN && !defined PIC && !defined AEC_PLUGIN
-#  undef USE_AEC_PLUGIN
+/* With a shared library the classes of the verticals are in plugins, which
+   are loaded with the first object of them. The static library has them
+   built in. See plugin.c */
+#if defined AEC_PLUGIN
+#  define DWG_PLUGIN_SPEC "aec.c"
+#elif defined AECC_PLUGIN
+#  define DWG_PLUGIN_SPEC "aecc.c"
 #endif
-/* The aec plugin only uses some of the helpers of each action */
-#if defined AEC_PLUGIN && defined __GNUC__
+#if defined USE_PLUGINS && !defined PIC && !defined DWG_PLUGIN_SPEC
+#  undef USE_PLUGINS
+#endif
+/* A plugin only uses some of the helpers of each action */
+#if defined DWG_PLUGIN_SPEC && defined __GNUC__
 #  pragma GCC diagnostic ignored "-Wunused-function"
 #endif
 /* Changes with the version and the size of the common structs */
-#define DWG_AEC_ABI                                                           \
+#define DWG_PLUGIN_ABI                                                        \
   (LIBREDWG_VERSION * 0x100000UL + sizeof (Dwg_Data) * 0x100UL               \
    + sizeof (Dwg_Object))
 

@@ -86,19 +86,27 @@ someone should probably think about and resolve them!
 
   The reverse-engineered AEC classes are unstable, and separate: the structs
   are in include/dwg-aec.h, the specs in src/aec.spec, its macros for all
-  actions and the loader of the plugin in src/aec.c, the list of them in
-  src/aec.inc.
+  actions in src/aec.c, the list of them in src/aec.inc.
   With --enable-debug and a shared library the sources with the specs are
   compiled a second time with -DAEC_PLUGIN, with src/aec.c only, to the
   plugin libredwg-aec. libredwg loads it with the first AEC object, via
-  dwg_aec_load in src/aec.c. The plugin may only use the functions of
+  dwg_plugin_load in src/plugin.c. The plugin may only use the functions of
   libredwg which are declared as EXPORT.
   The static library has the AEC classes built in.
 
-  The planned names for the future plugins, with the same layout
-  (src/NAME.c, src/NAME.inc, include/dwg-NAME.h,
-  libredwg-NAME, and NAME_CLASS in src/classes.inc):
-    aecc   Civil 3D
+  The AECC classes (Civil 3D) are the same with aecc: include/dwg-aecc.h,
+  src/aecc.spec, src/aecc.c, src/aecc.inc, -DAECC_PLUGIN and libredwg-aecc.
+  They extend the AEC classes, so src/aecc.c includes src/aec.c in its
+  plugin, without the AEC objects, and with AEC_WITH_AECC the owned objects
+  of an AEC class can be of an AECC class.
+
+  A new plugin NAME needs src/NAME.c, src/NAME.spec, include/dwg-NAME.h
+  (included by dwg.h), NAME_CLASS in src/classes.inc, an entry in the
+  plugins of src/plugin.c with its DWG_PLUGIN_NAME in src/classes.h,
+  NAME_PLUGIN in src/common.h, libredwg-NAME in src/Makefile.am, NAME in
+  the plugins of src/gen-dynapi.pl, which creates src/NAME.inc, and
+  src/NAME.inc included as src/aec.inc is.
+  The planned names for the future plugins:
     am     Mechanical
     mep    MEP
     map    Map 3D

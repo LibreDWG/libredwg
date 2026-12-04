@@ -73,6 +73,7 @@ GCC46_DIAG_IGNORE (-Wredundant-decls)
 #define DWG_OBJECT_END
 #include "objects.inc"
 #include "aec.inc"
+#include "aecc.inc"
 GCC46_DIAG_RESTORE
 #undef DWG_ENTITY
 #undef DWG_ENTITY_END
@@ -81,8 +82,8 @@ GCC46_DIAG_RESTORE
 
 #include "dec_macros.h"
 
-#ifdef AEC_PLUGIN
-#  include "aec.c"
+#ifdef DWG_PLUGIN_SPEC
+#  include DWG_PLUGIN_SPEC
 #else
 #  include "dwg2.spec"
 #endif

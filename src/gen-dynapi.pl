@@ -163,15 +163,17 @@ $structs{abstractobject_ASSOCARRAYPARAMETERS}++;
 
 @entity_names = sort @entity_names;
 
-# get BITCODE_ macro types for each struct field, also of the AEC classes
-my $aec_hdr = "$topdir/include/dwg-aec.h";
-my ( %AEC, $hdrs );
-for my $file ( $hdr, $aec_hdr ) {
+# get BITCODE_ macro types for each struct field, also of the classes of
+# the plugins, which are in their own headers: include/dwg-NAME.h
+my @plugins = qw(aec aecc);
+my ( %PLUGIN, $hdrs );
+for my $file ( $hdr, map {"$topdir/include/dwg-$_.h"} @plugins ) {
     open my $fh, "<", $file or die "$file: $!";
     my $s = do { local $/; <$fh> };
     close $fh;
-    if ( $file eq $aec_hdr ) {
-        $AEC{$1}++
+    if ( $file =~ /dwg-(\w+)\.h$/ ) {
+        my $plugin = $1;
+        $PLUGIN{$1} = $plugin
             while $s =~ /^typedef struct _dwg_(?:entity|object)_(\w+)$/mg;
     }
     $hdrs .= $s;
@@ -1652,14 +1654,14 @@ my %FMT = (
 
 # ---------------------------------------------------------------
 # The simple list of macro defs (linear search).
-# The AEC classes are split off to aec.inc: they are in the aec plugin, or
-# built in. See src/aec.c
+# The classes of a plugin are split off to NAME.inc: they are in the
+# plugin, or built in. See src/plugin.c
 my $inc;
-for my $aec ( 0, 1 ) {
-    my $base      = $aec ? "aec.inc"           : "objects.inc";
-    my $what      = $aec ? "all AEC object"    : "all object";
-    my $from      = $aec ? "include/dwg-aec.h" : "include/dwg.h";
-    my $years     = $aec ? "2026"              : "2019-2026";
+for my $plugin ( '', @plugins ) {
+    my $base  = $plugin ? "$plugin.inc"                    : "objects.inc";
+    my $what  = $plugin ? "all " . uc($plugin) . " object" : "all object";
+    my $from  = $plugin ? "include/dwg-$plugin.h"          : "include/dwg.h";
+    my $years = $plugin ? "2026"                           : "2019-2026";
     my $copyright = sprintf( "%-73s",
         "Copyright (C) $years Free Software Foundation, Inc." );
     my $objfile = "$srcdir/$base";
@@ -1692,12 +1694,12 @@ EOF
             = $name =~ /^3/ ? "_$name" : $name;    # 3DFACE, 3DSOLID, 3DLINE
         next if $name eq 'DIMENSION_';
         next if $name eq 'PROXY_LWPOLYLINE';
-        next if $aec xor exists $AEC{$name};
+        next if ( $PLUGIN{$name} // '' ) ne $plugin;
         print $inc "DWG_ENTITY ($xname)\n";
     }
     print $inc "\n";
     for my $name (@object_names) {
-        next if $aec xor exists $AEC{$name};
+        next if ( $PLUGIN{$name} // '' ) ne $plugin;
         print $inc "DWG_OBJECT ($name)\n";
     }
     close $inc;
@@ -2212,7 +2214,7 @@ while (<$in>) {
     }
     elsif (
         /^\s*DEBUGGING_CLASS(?:_CPP_DXF|_DXF|_CPP|)\s*\(ACTION,\s+(.+?)[,\)]/
-        or /^\s*AEC_CLASS(?:_CPP_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/ )
+        or /^\s*AECC?_CLASS(?:_CPP_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/ )
     {
         $DEBUGGING{$1}++;
     }
