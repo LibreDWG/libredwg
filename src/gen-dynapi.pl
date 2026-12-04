@@ -166,7 +166,7 @@ $structs{abstractobject_ASSOCARRAYPARAMETERS}++;
 # get BITCODE_ macro types for each struct field, also of the classes of
 # the plugins, which are in their own headers: include/dwg-NAME.h
 my @plugins = qw(aec aecc);
-my ( %PLUGIN, $hdrs );
+my ( %PLUGIN, %PLUGIN_STRUCT, $hdrs );
 for my $file ( $hdr, map {"$topdir/include/dwg-$_.h"} @plugins ) {
     open my $fh, "<", $file or die "$file: $!";
     my $s = do { local $/; <$fh> };
@@ -175,6 +175,8 @@ for my $file ( $hdr, map {"$topdir/include/dwg-$_.h"} @plugins ) {
         my $plugin = $1;
         $PLUGIN{$1} = $plugin
             while $s =~ /^typedef struct _dwg_(?:entity|object)_(\w+)$/mg;
+        $PLUGIN_STRUCT{$1} = $plugin
+            while $s =~ /^typedef struct (_dwg_\w+)$/mg;
     }
     $hdrs .= $s;
 }
@@ -1825,7 +1827,8 @@ EOF
         for my $name ( @entity_names, @object_names ) {
             my $xname = $name =~ /^3/ ? "_$name" : $name;    # 3DFACE, 3DSOLID
                 #next if $name eq 'DIMENSION_';
-            next if $name =~ /^(PROXY_LWPOLYLINE|UNKNOWN_)/;
+            next               if $name =~ /^(PROXY_LWPOLYLINE|UNKNOWN_)/;
+            next               if $PLUGIN{$name};   # no tests for the plugins
             print $fh "  else" if $name ne '3DFACE';    # for the first
             print $fh <<"EOF";
   if (obj->fixedtype == DWG_TYPE_$xname)
@@ -1841,6 +1844,7 @@ EOF
       #next if $name eq 'DIMENSION_';
       #TABLE is stored as fixedtype UNKNOWN_ENT, so the dynapi test would fail
             next if $name =~ /^(PROXY_LWPOLYLINE|UNKNOWN_)/;
+            next if $PLUGIN{$name};
             my $is_ent = grep { $name eq $_ } @entity_names;
             my ( $Entity, $lentity )
                 = $is_ent ? ( 'Entity', 'entity' ) : ( 'Object', 'object' );
@@ -2114,6 +2118,7 @@ EOF
             my $xname = $name =~ /^3/ ? "_$name" : $name;    # 3DFACE, 3DSOLID
             next               if $name eq 'DIMENSION_';
             next               if $name =~ /^(PROXY_LWPOLYLINE|UNKNOWN_)/;
+            next               if $PLUGIN{$name};
             print $fh "  else" if $name ne '3DFACE';         # for the first
             print $fh <<"EOF";
   if (obj->fixedtype == DWG_TYPE_$xname)
@@ -2125,6 +2130,7 @@ EOF
     if (m{/\* \@\@for test_SIZES\@\@ \*/}) {
         for my $name (@entity_names) {
             my $xname = $name =~ /^3/ ? "_$name" : $name;    # 3DFACE, 3DSOLID
+            next if $PLUGIN{$name};
             print $fh <<"EOF";
   size1 = sizeof (Dwg_Entity_$xname);
   size2 = dwg_dynapi_fields_size (\"$name\");
@@ -2146,6 +2152,7 @@ EOF
         }
         for my $name (@object_names) {
             my $xname = $name;
+            next if $PLUGIN{$name};
             print $fh <<"EOF";
   size1 = sizeof (Dwg_Object_$xname);
   size2 = dwg_dynapi_fields_size (\"$name\");
@@ -2162,6 +2169,7 @@ EOF
         for my $name (@subclasses) {
             my $xname  = $name;
             my $struct = "struct $name";
+            next if $PLUGIN_STRUCT{$name};
             if ( $unions{$name} ) {
                 $struct = "union $name";
             }
