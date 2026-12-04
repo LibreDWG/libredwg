@@ -22709,6 +22709,44 @@ dwg_object_polyline_2d_get_bulges (const dwg_object *restrict obj,
   return bulges;
 }
 
+/** Returns a copy of the start and end widths of the vertices, one pair per
+    vertex, in the order of dwg_object_polyline_2d_get_points.  The width
+    of the segment from a vertex to the next one goes from its start to its
+    end width.
+ */
+Dwg_LWPOLYLINE_width *
+dwg_object_polyline_2d_get_widths (const dwg_object *restrict obj,
+                                   int *restrict error)
+{
+  BITCODE_BL i, num_points;
+  Dwg_Entity_VERTEX_2D **verts;
+  Dwg_LWPOLYLINE_width *widths;
+
+  *error = 0;
+  if (!obj || obj->fixedtype != DWG_TYPE_POLYLINE_2D)
+    {
+      LOG_ERROR ("%s: empty arg", __FUNCTION__);
+      *error = 1;
+      return NULL;
+    }
+  verts = polyline_2d_vertices (obj, &num_points, error);
+  if (!verts)
+    return NULL;
+  widths = (Dwg_LWPOLYLINE_width *)calloc (num_points, sizeof (*widths));
+  if (!widths)
+    LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+  for (i = 0; widths && i < num_points; i++)
+    if (verts[i])
+      {
+        widths[i].start = verts[i]->start_width;
+        widths[i].end = verts[i]->end_width;
+      }
+  if (!widths)
+    *error = 1;
+  free (verts);
+  return widths;
+}
+
 /** Returns a copy of the vertex flags, one per vertex, in the order of
     dwg_object_polyline_2d_get_points.  E.g. a spline-fit POLYLINE_2D has
     the frame vertices with flag 16 and the fit vertices with flag 8.
