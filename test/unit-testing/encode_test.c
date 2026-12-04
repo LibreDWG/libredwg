@@ -1903,6 +1903,117 @@ json_tf_bounds_test (void)
   free (data);
 }
 
+/* add_DUMMY_eed must truncate an overlong dxfname to what the EED code-0
+   buffer holds: the length fields hold at most 8/16 bits, the size formulas
+   mask the length and the whole block must fit the 16-bit EED block size
+   (0x7FFF), so a dxfname longer than 255 bytes (pre-r2007 target) or
+   0x3FFD wchars (r2007+ target) overflowed the calloc'd buffer.
+   Found with an ASAN dwgrewrite of a class list with a 300-char dxfname. */
+static void
+dummy_eed_test (void)
+{
+  const unsigned saved_loglevel = loglevel;
+  Dwg_Data dwg;
+  Dwg_Object obj;
+  Dwg_Eed *eed;
+  Dwg_Eed_Data *data;
+  char *name;
+  char msg[128] = "";
+  int r;
+
+  memset (&dwg, 0, sizeof dwg);
+  memset (&obj, 0, sizeof obj);
+
+  /* TV branch: r2000 target, 300-char dxfname -> 255 survive */
+  dwg.header.version = R_2000;
+  dwg.header.from_version = R_2004;
+  if (dwg_add_Document (&dwg, 0))
+    snprintf (msg, sizeof msg, "no document");
+  if (!*msg && !add_LibreDWG_APPID (&dwg))
+    snprintf (msg, sizeof msg, "no APPID LibreDWG");
+  if (!*msg)
+    {
+      name = (char *)malloc (301);
+      memset (name, 'A', 300);
+      name[300] = '\0';
+      obj.parent = &dwg;
+      obj.supertype = DWG_SUPERTYPE_OBJECT;
+      obj.tio.object = (Dwg_Object_Object *)calloc (1,
+                                                     sizeof (Dwg_Object_Object));
+      obj.dxfname = name;
+      r = add_DUMMY_eed (&obj);
+      eed = obj.tio.object->eed;
+      data = eed ? eed[0].data : NULL;
+      if (r != 1 || !eed || !data)
+        snprintf (msg, sizeof msg, "no DUMMY EED");
+      else if (eed[0].size != 1 + 3 + 255 + 1)
+        snprintf (msg, sizeof msg, "TV size %" PRIu16 ", want 260",
+                  eed[0].size);
+      else if (data->u.eed_0.length != 255)
+        snprintf (msg, sizeof msg, "TV length %u, want 255",
+                  (unsigned)data->u.eed_0.length);
+      else if (memcmp (data->u.eed_0.string, name, 255))
+        snprintf (msg, sizeof msg, "TV string content");
+      if (data)
+        free (data);
+      free (eed);
+      free (obj.tio.object);
+      free (name);
+      obj.tio.object = NULL;
+    }
+
+  /* TU branch: r2018 target, 65535-char dxfname -> (len + 1) & 0xFFFF
+     wrapped to 0 and the memcpy overflowed the 8-byte buffer */
+  if (!*msg)
+    {
+      dwg_free (&dwg);
+      memset (&dwg, 0, sizeof dwg);
+      memset (&obj, 0, sizeof obj);
+      dwg.header.version = R_2018;
+      dwg.header.from_version = R_2000;
+      if (dwg_add_Document (&dwg, 0))
+        snprintf (msg, sizeof msg, "no r2018 document");
+      else if (!add_LibreDWG_APPID (&dwg))
+        snprintf (msg, sizeof msg, "no r2018 APPID LibreDWG");
+      else
+        {
+          name = (char *)malloc (65536);
+          memset (name, 'B', 65535);
+          name[65535] = '\0';
+          obj.parent = &dwg;
+          obj.supertype = DWG_SUPERTYPE_OBJECT;
+          obj.tio.object = (Dwg_Object_Object *)calloc (1,
+                                                       sizeof (Dwg_Object_Object));
+          obj.dxfname = name;
+          r = add_DUMMY_eed (&obj);
+          eed = obj.tio.object->eed;
+          data = eed ? eed[0].data : NULL;
+          if (r != 1 || !eed || !data)
+            snprintf (msg, sizeof msg, "no DUMMY EED (TU)");
+          else if (eed[0].size != 0x7FFF) /* 3 + (0x3FFD + 1) * 2 */
+            snprintf (msg, sizeof msg, "TU size %" PRIu16 ", want 32767",
+                      eed[0].size);
+          else if (data->u.eed_0_r2007.length != 0x3FFD)
+            snprintf (msg, sizeof msg, "TU length %u, want 16381",
+                      (unsigned)data->u.eed_0_r2007.length);
+          else if (data->u.eed_0_r2007.string[0] != 'B'
+                   || data->u.eed_0_r2007.string[0x3FFC] != 'B')
+            snprintf (msg, sizeof msg, "TU string content");
+          if (data)
+            free (data);
+          free (eed);
+          free (obj.tio.object);
+          free (name);
+        }
+    }
+  dwg_free (&dwg);
+  loglevel = saved_loglevel;
+  if (*msg)
+    fail ("dummy_eed: %s", msg);
+  else
+    ok ("dummy_eed: overlong dxfname truncated to the EED buffer");
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -1930,6 +2041,7 @@ main (int argc, char const *argv[])
   acds_sab_test ();
   acds_records_json_test ();
   large_class_strings_test ();
+  dummy_eed_test ();
   json_tf_bounds_test ();
   compress_r2007_tests ();
   encode_r2007_test ();
