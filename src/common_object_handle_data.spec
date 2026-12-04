@@ -22,7 +22,7 @@
   {
     FIELD_BL (num_reactors, 0); // max 15
 #ifdef IS_DECODER
-    if (FIELD_VALUE (num_reactors) * dwg_bits_size[BITS_HANDLE]
+    if (FIELD_VALUE (num_reactors) * dwg_type_bits_size (BITS_HANDLE)
         > AVAIL_BITS (hdl_dat))
       {
         LOG_ERROR ("num_reactors: " FORMAT_BL " > AVAIL_BITS(hdl_dat): %" PRId64 "\n",

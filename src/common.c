@@ -358,7 +358,7 @@ const char *dwg_bits_name[]
 // minimal size of type in bits
 // keep in sync with above
 // used by unit-tests
-EXPORT const unsigned char dwg_bits_size[] = {
+const unsigned char dwg_bits_size[] = {
   0,   //"UNKNOWN",
   8,   //"RC",
   16,  //"RS",
@@ -401,6 +401,14 @@ EXPORT const unsigned char dwg_bits_size[] = {
   64,  //"CRC64",
   64,  //"RLLd",
 };
+
+/* The table is not exported, as the unit-tests define it again. The plugins
+   need it for the VECTOR_CHKCOUNT checks of their decoders. */
+EXPORT unsigned char
+dwg_type_bits_size (const int bits)
+{
+  return dwg_bits_size[bits];
+}
 
 /* replace from ("[rcount1]") with to ("[%d]") in s (e.g.
    "ref[rcount1].classname"). s is a global constant (#nam), so we cannot

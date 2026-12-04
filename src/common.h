@@ -567,10 +567,11 @@ typedef enum DWG_BITS
 } Dwg_Bits;
 
 /* Globals inside the lib */
+EXPORT unsigned char dwg_type_bits_size (const int bits);
 #ifndef COMMON_C
 extern const char version_codes[DWG_VERSIONS][7];
 extern const char *dwg_bits_name[];
-EXPORT extern const unsigned char dwg_bits_size[];
+extern const unsigned char dwg_bits_size[];
 #  ifndef DYNAPI_TEST_C
 extern const struct dwg_versions dwg_versions[DWG_VERSIONS];
 #  endif

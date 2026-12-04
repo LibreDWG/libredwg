@@ -1039,7 +1039,7 @@
 // check for overflow into next object
 // (invalid num_elems)
 #define AVAIL_BITS(dat) (int64_t) ((dat->size * 8) - bit_position (dat))
-#define TYPE_MAXELEMSIZE(type) dwg_bits_size[BITS_##type]
+#define TYPE_MAXELEMSIZE(type) dwg_type_bits_size (BITS_##type)
 #define VECTOR_CHKCOUNT(nam, type, size, dat)                                 \
   if ((int64_t)(size) > AVAIL_BITS (dat)                                      \
       || (int64_t)(size) * TYPE_MAXELEMSIZE (type) > AVAIL_BITS (dat))        \
