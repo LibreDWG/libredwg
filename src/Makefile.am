@@ -30,7 +30,8 @@ libredwg_la_LDFLAGS += -lmimalloc
 endif
 
 # The classes of the verticals as plugins, which libredwg loads with the
-# first object of them. These sources only compile aec.c or aecc.c then.
+# first object of them. These sources only compile aec.c, aecc.c or
+# am.c then.
 if USE_PLUGINS
 lib_LTLIBRARIES += libredwg-aec.la
 libredwg_aec_la_SOURCES = decode2.c free.c print.c
@@ -53,6 +54,12 @@ libredwg_aecc_la_CPPFLAGS = -DAECC_PLUGIN $(AM_CPPFLAGS)
 libredwg_aecc_la_LIBTOOLFLAGS = --tag=disable-static
 libredwg_aecc_la_LDFLAGS = -avoid-version -no-undefined
 libredwg_aecc_la_LIBADD = libredwg.la -lm
+lib_LTLIBRARIES += libredwg-am.la
+libredwg_am_la_SOURCES = $(libredwg_aec_la_SOURCES)
+libredwg_am_la_CPPFLAGS = -DAM_PLUGIN $(AM_CPPFLAGS)
+libredwg_am_la_LIBTOOLFLAGS = --tag=disable-static
+libredwg_am_la_LDFLAGS = -avoid-version -no-undefined
+libredwg_am_la_LIBADD = libredwg.la -lm
 endif
 CPPCHECK = @CPPCHECK@
 
@@ -120,6 +127,7 @@ EXTRA_HEADERS = \
 	dwg2.spec \
 	aec.spec \
 	aecc.spec \
+	am.spec \
 	dwg_spec_shared.h \
 	mman.h \
 	enc_macros.h \
@@ -147,6 +155,7 @@ EXTRA_HEADERS = \
 	objects.inc \
 	aec.inc \
 	aecc.inc \
+	am.inc \
 	spec.h \
 	common.h \
 	importer.h \
@@ -191,6 +200,7 @@ EXTRA_DIST = \
 	version.c.in \
 	aec.c \
 	aecc.c \
+	am.c \
 	$(include_HEADERS) \
 	$(EXTRA_HEADERS) \
 	gen-dynapi.pl \
@@ -201,8 +211,9 @@ EXTRA_DIST = \
 # rebuild on changes of the included specs and headers
 if !AMDEP
 @ifGNUmake@SPEC_DEPS = $(addprefix $(srcdir)/,$(EXTRA_HEADERS)) $(srcdir)/aec.c \
-@ifGNUmake@	$(srcdir)/aecc.c $(top_srcdir)/include/dwg.h \
-@ifGNUmake@	$(top_srcdir)/include/dwg-aec.h $(top_srcdir)/include/dwg-aecc.h
+@ifGNUmake@	$(srcdir)/aecc.c $(srcdir)/am.c $(top_srcdir)/include/dwg.h \
+@ifGNUmake@	$(top_srcdir)/include/dwg-aec.h $(top_srcdir)/include/dwg-aecc.h \
+@ifGNUmake@	$(top_srcdir)/include/dwg-am.h
 @ifGNUmake@decode.lo: $(srcdir)/decode.c config.h $(SPEC_DEPS)
 @ifGNUmake@decode2.lo: $(srcdir)/decode2.c config.h $(SPEC_DEPS)
 @ifGNUmake@encode.lo: $(srcdir)/encode.c config.h $(SPEC_DEPS)
@@ -212,13 +223,15 @@ if !AMDEP
 if USE_PLUGINS
 @ifGNUmake@$(libredwg_aec_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_aecc_la_OBJECTS): config.h $(SPEC_DEPS)
+@ifGNUmake@$(libredwg_am_la_OBJECTS): config.h $(SPEC_DEPS)
 endif
 endif
 
 # maintainer only:
 $(srcdir)/dynapi.c: $(srcdir)/gen-dynapi.pl $(top_srcdir)/include/dwg.h \
 		     $(top_srcdir)/include/dwg-aec.h \
-		     $(top_srcdir)/include/dwg-aecc.h
+		     $(top_srcdir)/include/dwg-aecc.h \
+		     $(top_srcdir)/include/dwg-am.h
 	echo make regen-dynapi might be needed
 if HAVE_GPERF
 $(srcdir)/dxfclasses.c: $(srcdir)/dxfclasses.in

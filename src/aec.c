@@ -141,8 +141,46 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
 #  define AEC_ENDITEM
 #endif
 
+/* a handle in the data stream, as OdDbDwgFiler::rdDbHandle */
+#define AEC_DBHANDLE(name, dxf)                                               \
+  {                                                                           \
+    Bit_Chain *_hdl_dat = hdl_dat;                                            \
+    hdl_dat = dat;                                                            \
+    FIELD_HANDLE (name, ANYCODE, dxf);                                        \
+    hdl_dat = _hdl_dat;                                                       \
+  }
+
 /* a null id */
 #define AEC_ISNULL(hdl) (!(hdl) || !(hdl)->absolute_ref)
+
+/* A condition on a string is kept as flag, for its dependent fields */
+#ifdef IS_DECODER
+static bool
+aec_streq (const Bit_Chain *dat, const char *str, const char *text)
+{
+  if (!str)
+    return !*text;
+  if (IS_FROM_TU (dat))
+    {
+      BITCODE_TU wstr = (BITCODE_TU)str;
+      while (*wstr && *wstr == (BITCODE_RS)(unsigned char)*text)
+        {
+          wstr++;
+          text++;
+        }
+      return !*wstr && !*text;
+    }
+  return strEQ (str, text);
+}
+#  define AEC_STR_FLAG(flag, str) _obj->flag = !aec_streq (dat, _obj->str, "")
+#  define AEC_STREQ_FLAG(flag, str, text)                                     \
+    _obj->flag = aec_streq (dat, _obj->str, text)
+#  define AEC_NULL_FLAG(flag, hdl) _obj->flag = AEC_ISNULL (_obj->hdl)
+#else
+#  define AEC_NULL_FLAG(flag, hdl)
+#  define AEC_STR_FLAG(flag, str)
+#  define AEC_STREQ_FLAG(flag, str, text)
+#endif
 
 #define AEC_CALL(type, ptr)                                                   \
   error |= DWG_PRIVATE_N (ACTION, type) (ptr, dat, hdl_dat, str_dat, (Dwg_Object *)obj);    \
@@ -161,6 +199,24 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
                                          (Dwg_Object *)obj);                                \
   ENDRECORD ();                                                               \
   AEC_CHECK
+/* an embedded member of a class which can embed itself again */
+#ifdef IS_DECODER
+#  define AEC_SUB_REC(name, type)                                             \
+    if (aec_depth >= AEC_MAX_DEPTH)                                           \
+      {                                                                       \
+        LOG_ERROR ("AEC objects nested too deep");                            \
+        return error | DWG_ERR_VALUEOUTOFBOUNDS;                              \
+      }                                                                       \
+    aec_depth++;                                                              \
+    RECORD (name);                                                            \
+    error |= DWG_PRIVATE_N (ACTION, type) (&_obj->name, dat, hdl_dat,         \
+                                           str_dat, (Dwg_Object *)obj);       \
+    ENDRECORD ();                                                             \
+    aec_depth--;                                                              \
+    AEC_CHECK
+#else
+#  define AEC_SUB_REC(name, type) AEC_SUB (name, type)
+#endif
 /* an owned object of any class */
 #define AEC_OBJ(name)                                                         \
   RECORD (name);                                                              \
@@ -237,6 +293,62 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
 #define AEC_END_REPEAT(name)                                                  \
           AEC_ENDITEM;                                                        \
         }                                                                     \
+    AEC_ENDARRAY;                                                             \
+    AEC_FREE (name);                                                          \
+  }
+
+/* a group of fields, repeated until its first string is the text. The
+   last element has only this string. */
+#ifdef IS_DECODER
+#  define AEC_UNTIL_NEXT(name, numname, type, idx)                            \
+    if ((int64_t)idx > AVAIL_BITS (dat))                                      \
+      {                                                                       \
+        LOG_ERROR ("Invalid AEC " #name ", without end");                     \
+        return error | DWG_ERR_VALUEOUTOFBOUNDS;                              \
+      }                                                                       \
+    _obj->name = (type *)realloc (_obj->name, (idx + 1) * sizeof (type));     \
+    if (!_obj->name)                                                          \
+      return error | DWG_ERR_OUTOFMEM;                                        \
+    memset (&_obj->name[idx], 0, sizeof (type));                              \
+    _obj->numname = idx + 1
+#else
+#  define AEC_UNTIL_NEXT(name, numname, type, idx)                            \
+    if (idx >= _obj->numname)                                                 \
+      break
+#endif
+#define AEC_REPEAT_UNTIL(name, numname, type, idx)                            \
+  {                                                                           \
+    BITCODE_BL idx;                                                           \
+    AEC_ARRAY (name);                                                         \
+    for (idx = 0;; idx++)                                                     \
+      {                                                                       \
+        AEC_UNTIL_NEXT (name, numname, type, idx);                            \
+        AEC_ITEM;
+/* after the string: the end */
+#define AEC_UNTIL(flag, str, text)                                            \
+        AEC_STREQ_FLAG (flag, str, text);                                     \
+        if (_obj->flag)                                                       \
+          {                                                                   \
+            AEC_ENDITEM;                                                      \
+            break;                                                            \
+          }
+/* the same after a field of another type: the end by its value */
+#ifdef IS_DECODER
+#  define AEC_SET_FLAG(flag, cond) _obj->flag = (cond) ? 1 : 0
+#else
+#  define AEC_SET_FLAG(flag, cond)
+#endif
+#define AEC_UNTIL_IF(flag, cond)                                              \
+        AEC_SET_FLAG (flag, cond);                                            \
+        if (_obj->flag)                                                       \
+          {                                                                   \
+            AEC_ENDITEM;                                                      \
+            break;                                                            \
+          }
+#define AEC_END_REPEAT_UNTIL(name)                                            \
+        AEC_ENDITEM;                                                          \
+        AEC_CHECK;                                                            \
+      }                                                                       \
     AEC_ENDARRAY;                                                             \
     AEC_FREE (name);                                                          \
   }
@@ -395,6 +507,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
 #  define AEC_IMPOBJ_END
 #endif
 /* End of the AEC classes */
+
+/* The am plugin only uses the macros above */
+#ifndef AEC_MACROS_ONLY
 
 DWG_AEC_DECL (ACAECBinRecord);
 DWG_AEC_DECL (AECImpObj);
@@ -6692,4 +6807,5 @@ dwg_abi_AEC (void)
 #  endif
 
 #endif /* AEC_PLUGIN */
+#endif /* AEC_MACROS_ONLY */
 // clang-format on

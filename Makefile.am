@@ -40,6 +40,7 @@ include_HEADERS = \
 	include/dwg.h \
 	include/dwg-aec.h \
 	include/dwg-aecc.h \
+	include/dwg-am.h \
 	include/dwg_api.h
 
 pcdatadir = $(libdir)/pkgconfig

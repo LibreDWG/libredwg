@@ -172,7 +172,7 @@ customize the installation dirs.  Other options recognized by configure are:
     plugins, which are installed beneath libredwg and loaded with the
     first object of them in a DWG: libredwg-aec (.so, .dylib or .dll)
     with the AEC classes (Architecture), libredwg-aecc with the AECC
-    classes (Civil 3D).
+    classes (Civil 3D), libredwg-am with the AM classes (Mechanical).
     The static library has them built in.
 
   --enable-gcov

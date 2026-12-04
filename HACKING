@@ -100,6 +100,12 @@ someone should probably think about and resolve them!
   plugin, without the AEC objects, and with AEC_WITH_AECC the owned objects
   of an AEC class can be of an AECC class.
 
+  The AM classes (Mechanical) are the same with am: include/dwg-am.h,
+  src/am.spec, src/am.c, src/am.inc, -DAM_PLUGIN and libredwg-am. They only
+  use the class macros of src/aec.c, which src/am.c includes in its plugin
+  with AEC_MACROS_ONLY. A Mechanical object is its implementation class
+  (...Impl), with the chain of its base classes.
+
   A new plugin NAME needs src/NAME.c, src/NAME.spec, include/dwg-NAME.h
   (included by dwg.h), NAME_CLASS in src/classes.inc, an entry in the
   plugins of src/plugin.c with its DWG_PLUGIN_NAME in src/classes.h,
@@ -107,9 +113,8 @@ someone should probably think about and resolve them!
   the plugins of src/gen-dynapi.pl, which creates src/NAME.inc, and
   src/NAME.inc included as src/aec.inc is.
   The planned names for the future plugins:
-    am     Mechanical
-    mep    MEP
     map    Map 3D
+    mep    MEP
     plant  Plant 3D
     ace    Electrical
 
