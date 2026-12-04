@@ -7095,4 +7095,5 @@ DWG_OBJECT_END
 #  define AEC_WITH_AECC
 #  include "aec.c"
 #  include "aecc.c"
+#  include "am.c"
 #endif

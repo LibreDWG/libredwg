@@ -70,9 +70,9 @@ int dwg_decode_eed (Bit_Chain *restrict dat, Dwg_Object_Object *restrict obj);
 /*------------------------------------------------------------------------------
  * Functions reused with decode_r2007
  */
-Dwg_Object_Ref *dwg_decode_handleref (Bit_Chain *restrict hdl_dat,
-                                      Dwg_Object *restrict obj,
-                                      Dwg_Data *restrict dwg);
+EXPORT Dwg_Object_Ref *dwg_decode_handleref (Bit_Chain *restrict hdl_dat,
+                                             Dwg_Object *restrict obj,
+                                             Dwg_Data *restrict dwg);
 EXPORT Dwg_Object_Ref *
 dwg_decode_handleref_with_code (Bit_Chain *restrict hdl_dat,
                                 Dwg_Object *restrict obj,

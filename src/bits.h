@@ -147,8 +147,8 @@ void bit_write_BLd (Bit_Chain *dat, BITCODE_BLd value);
 BITCODE_BS bit_read_BOT (Bit_Chain *dat);
 void bit_write_BOT (Bit_Chain *dat, BITCODE_BS value);
 
-BITCODE_BLL bit_read_BLL (Bit_Chain *dat);
-void bit_write_BLL (Bit_Chain *dat, BITCODE_BLL value);
+EXPORT BITCODE_BLL bit_read_BLL (Bit_Chain *dat);
+EXPORT void bit_write_BLL (Bit_Chain *dat, BITCODE_BLL value);
 
 #if 0
 BITCODE_3B bit_read_3B (Bit_Chain *dat);

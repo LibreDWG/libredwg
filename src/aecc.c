@@ -65,35 +65,6 @@ static BITCODE_BS aecc_version = 0;
 #define AECC_TOP(type)                                                        \
   AECC_RESET_GLOBALS;                                                         \
   AEC_TOP (type)
-
-/* A condition on a string is kept as flag, for its dependent fields */
-#ifdef IS_DECODER
-static bool
-aecc_streq (const Bit_Chain *dat, const char *str, const char *text)
-{
-  if (!str)
-    return !*text;
-  if (IS_FROM_TU (dat))
-    {
-      BITCODE_TU wstr = (BITCODE_TU)str;
-      while (*wstr && *wstr == (BITCODE_RS)(unsigned char)*text)
-        {
-          wstr++;
-          text++;
-        }
-      return !*wstr && !*text;
-    }
-  return strEQ (str, text);
-}
-#  define AEC_STR_FLAG(flag, str) _obj->flag = !aecc_streq (dat, _obj->str, "")
-#  define AEC_STREQ_FLAG(flag, str, text)                                     \
-    _obj->flag = aecc_streq (dat, _obj->str, text)
-#  define AEC_NULL_FLAG(flag, hdl) _obj->flag = AEC_ISNULL (_obj->hdl)
-#else
-#  define AEC_NULL_FLAG(flag, hdl)
-#  define AEC_STR_FLAG(flag, str)
-#  define AEC_STREQ_FLAG(flag, str, text)
-#endif
 /* End of the AECC classes */
 
 /* The properties of the object, which later class levels depend on */

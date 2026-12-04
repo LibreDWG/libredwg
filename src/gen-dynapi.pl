@@ -165,7 +165,7 @@ $structs{abstractobject_ASSOCARRAYPARAMETERS}++;
 
 # get BITCODE_ macro types for each struct field, also of the classes of
 # the plugins, which are in their own headers: include/dwg-NAME.h
-my @plugins = qw(aec aecc);
+my @plugins = qw(aec aecc am);
 my ( %PLUGIN, %PLUGIN_STRUCT, $hdrs );
 for my $file ( $hdr, map {"$topdir/include/dwg-$_.h"} @plugins ) {
     open my $fh, "<", $file or die "$file: $!";
@@ -958,6 +958,18 @@ my %DXFNAME = (
     #PROXY_ENTITY => "ACAD_PROXY_ENTITY_WRAPPER",
     #PROXY_OBJECT => "ACAD_PROXY_OBJECT_WRAPPER",
 );
+
+# The classes of the plugins which are found by their C++ class name have
+# another dxfname, as AEC_LIST_ITEM
+{
+    open my $fh, "<", "$srcdir/classes.inc" or die "classes.inc: $!";
+    while (<$fh>) {
+        if (/^\s*(?:AECC?|AM)_CLASS_CPP_DXF\s*\(ACTION,\s*(\w+),\s*(\w+),/) {
+            $DXFNAME{$1} = $2 unless exists $DXFNAME{$1};
+        }
+    }
+    close $fh;
+}
 
 sub dxfname {
     $_ = shift;
@@ -2222,7 +2234,7 @@ while (<$in>) {
     }
     elsif (
         /^\s*DEBUGGING_CLASS(?:_CPP_DXF|_DXF|_CPP|)\s*\(ACTION,\s+(.+?)[,\)]/
-        or /^\s*AECC?_CLASS(?:_CPP_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/ )
+        or /^\s*(?:AECC?|AM)_CLASS(?:_CPP_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/ )
     {
         $DEBUGGING{$1}++;
     }

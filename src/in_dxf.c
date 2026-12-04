@@ -15518,6 +15518,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             #include "objects.inc"
             #include "aec.inc"
             #include "aecc.inc"
+            #include "am.inc"
             default:
               LOG_WARN ("Unknown object %s", name);
               break;
@@ -15556,6 +15557,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             #include "objects.inc"
             #include "aec.inc"
             #include "aecc.inc"
+            #include "am.inc"
             default:
               break;
             }
