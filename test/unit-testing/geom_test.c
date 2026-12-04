@@ -828,6 +828,191 @@ ellipse_angle_param_tests (void)
     fail ("ellipse_param_of_angle changed the value for a bad ratio");
 }
 
+// polyline_width_bands of n points, widths or w, must give k bands, the
+// corner c of the band b at (x, y)
+static void
+check_band_corner (const char *name, const BITCODE_2DPOINT *pts,
+                   const double *bulges, const Dwg_LWPOLYLINE_width *widths,
+                   const BITCODE_BL n, const int closed, const double w,
+                   const int k, const int b, const int c, const double x,
+                   const double y)
+{
+  Dwg_Polyline_Band *bands = NULL;
+  const int nb
+      = polyline_width_bands (pts, bulges, widths, n, closed, w, &bands);
+  if (nb == k
+      && (k == 0 || (NEAR (bands[b].q[c].x, x) && NEAR (bands[b].q[c].y, y))))
+    ok ("polyline_width_bands %s", name);
+  else
+    fail ("polyline_width_bands %s: %d bands, expected %d; corner (%g, %g), "
+          "expected (%g, %g)",
+          name, nb, k, nb > b ? bands[b].q[c].x : 0.0,
+          nb > b ? bands[b].q[c].y : 0.0, x, y);
+  free (bands);
+}
+
+// polyline_width_bands of the arc of chord with bulge and widths must give
+// one arc band of these left and right radii at its start and end
+static void
+check_band_radii (const char *name, const BITCODE_2DPOINT *chord,
+                  const double *bulge, const Dwg_LWPOLYLINE_width *widths,
+                  const double w, const double l0, const double l1,
+                  const double r0, const double r1)
+{
+  Dwg_Polyline_Band *b = NULL;
+  const int k = polyline_width_bands (chord, bulge, widths, 2, 0, w, &b);
+  if (k == 1 && b[0].is_arc && NEAR (b[0].left_radius[0], l0)
+      && NEAR (b[0].left_radius[1], l1) && NEAR (b[0].right_radius[0], r0)
+      && NEAR (b[0].right_radius[1], r1))
+    ok ("polyline_width_bands %s", name);
+  else
+    fail ("polyline_width_bands %s: %d bands, radii %g %g, %g %g", name, k,
+          k ? b[0].left_radius[0] : 0.0, k ? b[0].left_radius[1] : 0.0,
+          k ? b[0].right_radius[0] : 0.0, k ? b[0].right_radius[1] : 0.0);
+  free (b);
+}
+
+static void
+polyline_width_tests (void)
+{
+  const double t = 0.5 * tan (M_PI / 8);
+  const BITCODE_2DPOINT corner[] = { { 0, 0 }, { 20, 0 }, { 30, 10 } };
+  const BITCODE_2DPOINT square[]
+      = { { 40, 0 }, { 50, 0 }, { 50, 10 }, { 40, 10 } };
+  const BITCODE_2DPOINT line3[] = { { 0, 0 }, { 1, 0 }, { 2, 0 } };
+  const BITCODE_2DPOINT dup[] = { { 0, 0 }, { 0, 0 }, { 1, 0 } };
+
+  // the miter of a 45 degree corner, left and right
+  check_band_corner ("left miter", corner, NULL, NULL, 3, 0, 1.0, 2, 0, 1,
+                     20.0 - t, 0.5);
+  check_band_corner ("right miter", corner, NULL, NULL, 3, 0, 1.0, 2, 1, 3,
+                     20.0 + t, -0.5);
+  // the square end of an open polyline
+  check_band_corner ("square end", corner, NULL, NULL, 3, 0, 1.0, 2, 0, 0, 0.0,
+                     0.5);
+  // a closed square: the join of the last and the first band
+  check_band_corner ("closed inner", square, NULL, NULL, 4, 1, 0.5, 4, 0, 0,
+                     40.25, 0.25);
+  check_band_corner ("closed outer", square, NULL, NULL, 4, 1, 0.5, 4, 0, 3,
+                     39.75, -0.25);
+  // aligned segments keep their ends
+  check_band_corner ("aligned", line3, NULL, NULL, 3, 0, 1.0, 2, 0, 1, 1.0,
+                     0.5);
+  // a segment of length 0 has no band
+  check_band_corner ("length 0", dup, NULL, NULL, 3, 0, 1.0, 1, 0, 0, 0.0,
+                     0.5);
+  // no bands
+  check_band_corner ("width 0", corner, NULL, NULL, 3, 0, 0.0, 0, 0, 0, 0, 0);
+  check_band_corner ("width NaN", corner, NULL, NULL, 3, 0, (double)NAN, 0, 0,
+                     0, 0, 0);
+  check_band_corner ("one point", corner, NULL, NULL, 1, 0, 1.0, 0, 0, 0, 0,
+                     0);
+}
+
+// the miter limit 4 of AutoCAD: a turn of 150 degrees is mitered, of 170
+// degrees cut square, as in AutoCAD's plots of these corners of width 2
+static void
+polyline_width_limit_tests (void)
+{
+  const BITCODE_2DPOINT c150[]
+      = { { 0, 0 },
+          { 20, 0 },
+          { 20 + 20 * cos (5 * M_PI / 6), 20 * sin (5 * M_PI / 6) } };
+  const BITCODE_2DPOINT c170[]
+      = { { 0, 0 },
+          { 20, 0 },
+          { 20 + 20 * cos (17 * M_PI / 18), 20 * sin (17 * M_PI / 18) } };
+  check_band_corner ("miter at 150 degrees", c150, NULL, NULL, 3, 0, 2.0, 2, 0,
+                     1, 20.0 - tan (5 * M_PI / 12), 1.0);
+  check_band_corner ("square at 170 degrees", c170, NULL, NULL, 3, 0, 2.0, 2,
+                     0, 1, 20.0, 1.0);
+}
+
+// polyline_width_bands of arcs: the radii of the band of a semicircle, and
+// of one narrower than the width
+static void
+polyline_width_arc_tests (void)
+{
+  const BITCODE_2DPOINT chord[] = { { 0, 0 }, { 2, 0 } };
+  const double bulge1[] = { 1.0, 0.0 };
+  Dwg_Polyline_Band *b = NULL;
+  int k;
+  // bulge 1: the counter-clockwise semicircle around (1,0), left inner
+  check_band_radii ("arc", chord, bulge1, NULL, 0.5, 0.75, 0.75, 1.25, 1.25);
+  k = polyline_width_bands (chord, bulge1, NULL, 2, 0, 0.5, &b);
+  if (k == 1 && NEAR (b[0].center.x, 1.0) && NEAR (b[0].center.y, 0.0)
+      && NEAR (b[0].start_angle, M_PI) && NEAR (b[0].sweep, M_PI))
+    ok ("polyline_width_bands arc center and angles");
+  else
+    fail ("polyline_width_bands arc center and angles: %d bands", k);
+  free (b);
+  // wider than the diameter: the inner radius below 0
+  check_band_radii ("narrow arc", chord, bulge1, NULL, 3.0, -0.5, -0.5, 2.5,
+                    2.5);
+}
+
+// polyline_width_bands of varying widths: AutoCAD's arrow, width 2 then
+// from 3 to 0, the miter of the tapered edges as AutoCAD draws it and the
+// tip, and an arc from width 1 to 3, its radii linear
+static void
+polyline_width_varying_tests (void)
+{
+  const BITCODE_2DPOINT arrow[] = { { 0, 30 }, { 15, 60 }, { 40, 90 } };
+  const Dwg_LWPOLYLINE_width aw[] = { { 2, 2 }, { 3, 0 }, { 0, 0 } };
+  const BITCODE_2DPOINT chord[] = { { 0, 0 }, { 2, 0 } };
+  const double bulge1[] = { 1.0, 0.0 };
+  const Dwg_LWPOLYLINE_width cw[] = { { 1, 3 }, { 0, 0 } };
+  check_band_corner ("arrow left miter", arrow, NULL, aw, 3, 0, 0.0, 2, 0, 1,
+                     15.004233005782, 62.2445339890638);
+  check_band_corner ("arrow right miter", arrow, NULL, aw, 3, 0, 0.0, 2, 0, 2,
+                     14.6861758623056, 57.1362837471115);
+  check_band_corner ("arrow tip", arrow, NULL, aw, 3, 0, 0.0, 2, 1, 2, 40.0,
+                     90.0);
+  check_band_radii ("varying arc", chord, bulge1, cw, 0.0, 0.5, -0.5, 1.5,
+                    2.5);
+}
+
+// spiral_arc_to_bezier: the ends of the spiral, and its radius within
+// 1e-6 of the radius between them
+static void
+spiral_arc_tests (void)
+{
+  BITCODE_2DPOINT c, pts[3 * SPIRAL_MAX_CURVES + 1];
+  const double r0 = 15.5, r1 = 14.5, t0 = 0.3, sweep = -1.8;
+  double err = 0.0;
+  int k, i, j;
+  c.x = 2.0;
+  c.y = -1.0;
+  k = spiral_arc_to_bezier (c, r0, r1, t0, sweep, pts);
+  for (i = 0; i < k; i++)
+    for (j = 0; j <= 32; j++)
+      {
+        // a point of the curve, its angle in this piece, the spiral there
+        const BITCODE_2DPOINT *b = &pts[3 * i];
+        const double u = j / 32.0, v = 1 - u;
+        const double x = v * v * v * b[0].x + 3 * u * v * v * b[1].x
+                         + 3 * u * u * v * b[2].x + u * u * u * b[3].x - c.x;
+        const double y = v * v * v * b[0].y + 3 * u * v * v * b[1].y
+                         + 3 * u * u * v * b[2].y + u * u * u * b[3].y - c.y;
+        const double mid = t0 + sweep * (i + 0.5) / k;
+        double a = atan2 (y, x);
+        a += 2 * M_PI * floor ((mid - a) / (2 * M_PI) + 0.5);
+        if (fabs (hypot (x, y) - (r0 + (r1 - r0) * (a - t0) / sweep)) > err)
+          err = fabs (hypot (x, y) - (r0 + (r1 - r0) * (a - t0) / sweep));
+      }
+  if (k == 4 && NEAR (pts[0].x, c.x + r0 * cos (t0))
+      && NEAR (pts[0].y, c.y + r0 * sin (t0))
+      && NEAR (pts[3 * k].x, c.x + r1 * cos (t0 + sweep))
+      && NEAR (pts[3 * k].y, c.y + r1 * sin (t0 + sweep)) && err < 1e-6 * r0)
+    ok ("spiral_arc_to_bezier: error %g", err);
+  else
+    fail ("spiral_arc_to_bezier: %d curves, error %g", k, err);
+  if (!spiral_arc_to_bezier (c, r0, r1, (double)NAN, sweep, pts))
+    ok ("spiral_arc_to_bezier rejects NaN");
+  else
+    fail ("spiral_arc_to_bezier accepted NaN");
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -840,6 +1025,11 @@ main (int argc, char const *argv[])
   ellipse_axes_tests ();
   ellipse_arc_tests ();
   ellipse_angle_param_tests ();
+  polyline_width_tests ();
+  polyline_width_limit_tests ();
+  polyline_width_arc_tests ();
+  polyline_width_varying_tests ();
+  spiral_arc_tests ();
   spline_eval_tests ();
   spline_to_bezier_tests ();
   spline_from_fit_points_tests ();

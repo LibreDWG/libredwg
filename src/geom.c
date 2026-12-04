@@ -345,6 +345,225 @@ bulge_split (BITCODE_2BD *pts, const int num_pts, const BITCODE_2BD p1,
   return num_pts;
 }
 
+/* The band of the straight segment a -> b of a polyline of the half widths
+   h0 at a and h1 at b: the corners left start, left end, right end and
+   right start.  Returns 0 for a segment of length 0. */
+static int
+band_line (Dwg_Polyline_Band *band, const BITCODE_2DPOINT a,
+           const BITCODE_2DPOINT b, const double h0, const double h1)
+{
+  const double dx = b.x - a.x, dy = b.y - a.y, len = hypot (dx, dy);
+  double nx, ny;
+  memset (band, 0, sizeof (*band));
+  if (!(len > 0.0))
+    return 0;
+  band->dir.x = dx / len; // the unit direction
+  band->dir.y = dy / len;
+  nx = -band->dir.y; // the unit left normal
+  ny = band->dir.x;
+  band->q[0].x = a.x + h0 * nx;
+  band->q[0].y = a.y + h0 * ny;
+  band->q[1].x = b.x + h1 * nx;
+  band->q[1].y = b.y + h1 * ny;
+  band->q[2].x = b.x - h1 * nx;
+  band->q[2].y = b.y - h1 * ny;
+  band->q[3].x = a.x - h0 * nx;
+  band->q[3].y = a.y - h0 * ny;
+  return 1;
+}
+
+/* The band of the arc of center c, radius r, from the start angle by the
+   signed sweep, of the half widths h0 at the start and h1 at the end: its
+   edges have the radii r -+ h, h linear in the angle, as AutoCAD draws
+   them, spirals unless h0 = h1.  The corners as band_line, left being the
+   inner side of a counter-clockwise arc. */
+static void
+band_arc (Dwg_Polyline_Band *band, const BITCODE_2DPOINT c, const double r,
+          const double start, const double sweep, const double h0,
+          const double h1)
+{
+  const double s = sweep > 0.0 ? -1.0 : 1.0; // the side of the left edge
+  const double end = start + sweep;
+  memset (band, 0, sizeof (*band));
+  band->is_arc = 1;
+  band->center = c;
+  band->left_radius[0] = r + s * h0;
+  band->left_radius[1] = r + s * h1;
+  band->right_radius[0] = r - s * h0;
+  band->right_radius[1] = r - s * h1;
+  band->start_angle = start;
+  band->sweep = sweep;
+  band->q[0].x = c.x + band->left_radius[0] * cos (start);
+  band->q[0].y = c.y + band->left_radius[0] * sin (start);
+  band->q[1].x = c.x + band->left_radius[1] * cos (end);
+  band->q[1].y = c.y + band->left_radius[1] * sin (end);
+  band->q[2].x = c.x + band->right_radius[1] * cos (end);
+  band->q[2].y = c.y + band->right_radius[1] * sin (end);
+  band->q[3].x = c.x + band->right_radius[0] * cos (start);
+  band->q[3].y = c.y + band->right_radius[0] * sin (start);
+}
+
+/* The intersection of the line through p0 -> p1 with the line through
+   p2 -> p3, into *x.  Returns 0 if they are parallel. */
+static int
+line_intersection (BITCODE_2DPOINT *x, const BITCODE_2DPOINT p0,
+                   const BITCODE_2DPOINT p1, const BITCODE_2DPOINT p2,
+                   const BITCODE_2DPOINT p3)
+{
+  const double d1x = p1.x - p0.x, d1y = p1.y - p0.y;
+  const double d2x = p3.x - p2.x, d2y = p3.y - p2.y;
+  const double cross = d1x * d2y - d1y * d2x;
+  double t;
+  if (fabs (cross) <= 1e-12 * hypot (d1x, d1y) * hypot (d2x, d2y))
+    return 0;
+  t = ((p2.x - p0.x) * d2y - (p2.y - p0.y) * d2x) / cross;
+  x->x = p0.x + t * d1x;
+  x->y = p0.y + t * d1y;
+  return 1;
+}
+
+/* The miter of the straight bands a, then b: their left and their right
+   edges, also tapered ones, meet at their intersections.  Parallel edges
+   keep their ends, and so does a corner sharper than the miter limit 4,
+   as AutoCAD draws it: a miter longer than 4 times the half width, for an
+   inner angle t below 2 asin(1/4), 28.96 degrees, where the directions
+   have the dot product -cos(t) < -7/8. */
+static void
+band_miter (Dwg_Polyline_Band *a, Dwg_Polyline_Band *b)
+{
+  BITCODE_2DPOINT x;
+  if (a->dir.x * b->dir.x + a->dir.y * b->dir.y < -7.0 / 8.0)
+    return;
+  if (line_intersection (&x, a->q[0], a->q[1], b->q[0], b->q[1]))
+    a->q[1] = b->q[0] = x;
+  if (line_intersection (&x, a->q[3], a->q[2], b->q[3], b->q[2]))
+    a->q[2] = b->q[3] = x;
+}
+
+/* The band of the segment p -> q of a polyline of the half widths h0 at p
+   and h1 at q, straight or the arc of its bulge.  Returns 0 if it has
+   none: a segment of length 0 or of a value that is not finite. */
+static int
+band_segment (Dwg_Polyline_Band *band, const BITCODE_2DPOINT p,
+              const BITCODE_2DPOINT q, const double bulge, const double h0,
+              const double h1)
+{
+  BITCODE_2BD c;
+  double r, start, sweep;
+  if (!finite_2d (p) || !finite_2d (q) || !isfinite (h0) || !isfinite (h1))
+    return 0;
+  if (bulge_to_arc (p, q, bulge, &c, &r, &start, &sweep))
+    {
+      band_arc (band, c, r, start, sweep, h0, h1);
+      return 1;
+    }
+  return band_line (band, p, q, h0, h1);
+}
+
+// The miters of consecutive straight bands, and of the last and the first
+// band of a closed polyline
+static void
+band_miters (Dwg_Polyline_Band *b, const BITCODE_BL k, const int closed)
+{
+  BITCODE_BL i;
+  for (i = 0; k > 1 && i < (closed ? k : k - 1); i++)
+    if (!b[i].is_arc && !b[(i + 1) % k].is_arc)
+      band_miter (&b[i], &b[(i + 1) % k]);
+}
+
+// The half width of the segment i of a polyline at its start, or at its
+// end: from the widths of its vertices, else the constant width w
+static double
+half_width (const Dwg_LWPOLYLINE_width *widths, const double w,
+            const BITCODE_BL i, const int at_end)
+{
+  if (!widths)
+    return w / 2.0;
+  return (at_end ? widths[i].end : widths[i].start) / 2.0;
+}
+
+/* The bands of a wide polyline in its OCS: of the n vertices pts with their
+   bulges, or NULL, closed or not, the segment from a vertex to the next one
+   going from its start to its end width, widths[i], or of the constant
+   width w if widths is NULL.  A straight segment is a quadrilateral, a
+   bulged one the band of its arc.  Consecutive straight bands are joined
+   by their miter up to the miter limit 4, as AutoCAD does; the sharper
+   corners, the other joins and the ends of an open polyline are cut
+   square.  Segments of length 0 have no band.  Returns
+   the number of bands, in a malloc'ed array *bands, or 0. */
+int
+polyline_width_bands (const BITCODE_2DPOINT *pts, const double *bulges,
+                      const Dwg_LWPOLYLINE_width *widths, const BITCODE_BL n,
+                      const int closed, const double w,
+                      Dwg_Polyline_Band **bands)
+{
+  const BITCODE_BL m = closed ? n : n - 1;
+  Dwg_Polyline_Band *b;
+  BITCODE_BL i, k = 0;
+  *bands = NULL;
+  if (n < 2 || (!widths && !(w > 0.0 && isfinite (w)))
+      || !(b = (Dwg_Polyline_Band *)calloc (m, sizeof (*b))))
+    return 0;
+  for (i = 0; i < m; i++)
+    k += band_segment (&b[k], pts[i], pts[(i + 1) % n],
+                       bulges ? bulges[i] : 0.0, half_width (widths, w, i, 0),
+                       half_width (widths, w, i, 1));
+  band_miters (b, k, closed);
+  if (!k)
+    {
+      free (b);
+      return 0;
+    }
+  *bands = b;
+  return (int)k;
+}
+
+/* The arc of the spiral c + r(t) (cos t, sin t), r linear in t from r0 at
+   t0 to r1 at t0 + sweep, at most a full turn, as k cubic Bezier curves of
+   at most 30 degrees, each with the points and the tangents of the spiral
+   at its ends, the tangents scaled by 4/3 tan(d/4) as for a circle, which
+   it is for r0 = r1.  Writes the 3k+1 points to pts, room for
+   3 SPIRAL_MAX_CURVES + 1, and returns k, or 0 if a value is not finite. */
+int
+spiral_arc_to_bezier (const BITCODE_2DPOINT c, const double r0,
+                      const double r1, const double t0, double sweep,
+                      BITCODE_2DPOINT *pts)
+{
+  double d, h, dr;
+  int n, i;
+  if (!finite_2d (c) || !isfinite (r0) || !isfinite (r1) || !isfinite (t0)
+      || !isfinite (sweep))
+    return 0;
+  sweep = copysign (fmin (fabs (sweep), 2 * M_PI), sweep);
+  n = (int)ceil (fabs (sweep) / (M_PI / 6) - 1e-12);
+  if (n < 1)
+    n = 1;
+  d = sweep / n;
+  h = 4.0 / 3.0 * tan (d / 4); // of the sign of d, the direction
+  dr = sweep != 0.0 ? (r1 - r0) / sweep : 0.0; // dr/dt
+  for (i = 0; i <= n; i++)
+    {
+      const double t = t0 + i * d, r = r0 + dr * i * d;
+      const double ct = cos (t), st = sin (t);
+      // the point and the derivative of the spiral at t
+      const double px = c.x + r * ct, py = c.y + r * st;
+      const double vx = dr * ct - r * st, vy = dr * st + r * ct;
+      if (i)
+        {
+          pts[3 * i - 1].x = px - h * vx;
+          pts[3 * i - 1].y = py - h * vy;
+        }
+      pts[3 * i].x = px;
+      pts[3 * i].y = py;
+      if (i < n)
+        {
+          pts[3 * i + 1].x = px + h * vx;
+          pts[3 * i + 1].y = py + h * vy;
+        }
+    }
+  return n;
+}
+
 /*----------------------------------------------------------------------
  * V4 Residue Topology Spatial Transformations (Klein Four-Group V4)
  *
