@@ -461,6 +461,26 @@ if test -f "./dwgplot${EXEEXT}"; then
             echo "dwgplot HatchCurves failure"
         fi
     fi
+    # 2000/PlineWidths.dxf is made with ezdxf: wide polylines as filled
+    # bands, as ezdxf's TraceBuilder and AutoCAD: the miters of a corner
+    # and of a closed square, an arc narrower than the width, and the
+    # miter of an arrow, from width 2 to a taper from 3 to 0.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o PlineWidths.dwg \
+           "$DATADIR/2000/PlineWidths.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg PlineWidths.dwg >PlineWidths.svg 2>/dev/null
+        if grep -q '19.793,0.5 20.207,-0.5' PlineWidths.svg &&
+           grep -q '40.25,9.75 40.25,0.25 39.75,-0.25' PlineWidths.svg &&
+           grep -q 'd="M61.5,80 ' PlineWidths.svg &&
+           grep -q '15.004,142.24' PlineWidths.svg
+        then
+            rm -f PlineWidths.dwg PlineWidths.svg
+        else
+            i=$((i+1))
+            echo "dwgplot PlineWidths failure"
+        fi
+    fi
 fi
 
 #run dwgread r11/ACEL10
