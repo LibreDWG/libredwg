@@ -40,6 +40,7 @@ TESTDATA = \
     test-data/2000/Multiline.dwg \
     test-data/2000/Multiline.jpg \
     test-data/2000/Multiline.txt \
+    test-data/2000/PlineWidths.dxf \
     test-data/2000/Point.dwg \
     test-data/2000/Point.jpg \
     test-data/2000/Point.txt \

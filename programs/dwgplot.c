@@ -1131,6 +1131,128 @@ path_segment (const BITCODE_2DPOINT prev, const BITCODE_2DPOINT pt,
     }
 }
 
+// True if a segment of a polyline of n vertices with these widths has a
+// width, the segment from a vertex to the next one going from its start to
+// its end width.
+static int
+any_width (const Dwg_LWPOLYLINE_width *widths, const BITCODE_RL n,
+           const int closed)
+{
+  const BITCODE_RL m = closed ? n : n - 1; // the segments
+  BITCODE_RL i;
+  if (!widths || !n)
+    return 0;
+  for (i = 0; i < m; i++)
+    if (widths[i].start > 0.0 || widths[i].end > 0.0)
+      return 1;
+  return 0;
+}
+
+// One edge of the band of an arc, of the radii r0 at the start and r1 at
+// the end, from the angle t0 by the sweep: an arc of an ellipse in the top
+// view, else a spiral by Beziers
+static void
+path_band_edge (const BITCODE_2DPOINT c, const BITCODE_2DPOINT cw,
+                const double r0, const double r1, const double t0,
+                const double sweep, const double elevation,
+                const BITCODE_BE ext)
+{
+  BITCODE_2DPOINT p, q, b[3 * SPIRAL_MAX_CURVES + 1];
+  int k, i, j;
+  if (r0 == r1)
+    {
+      ocs_axes (&p, &q, ext, r0);
+      path_ellipse_arc (cw, p, q, t0, sweep);
+      return;
+    }
+  k = spiral_arc_to_bezier (c, r0, r1, t0, sweep, b);
+  for (i = 1; i <= 3 * k; i++)
+    transform_OCS_elevation (&b[i], b[i], elevation, ext);
+  for (j = 0; j < k; j++)
+    path_bezier3 (b[3 * j + 1].x, b[3 * j + 1].y, b[3 * j + 2].x,
+                  b[3 * j + 2].y, b[3 * j + 3].x, b[3 * j + 3].y);
+}
+
+// The band of an arc of a wide polyline: its left edge from the start,
+// then its right edge back
+static void
+path_arc_band (const Dwg_Polyline_Band *b, const double elevation,
+               const BITCODE_BE ext)
+{
+  BITCODE_2DPOINT c, e;
+  const double end = b->start_angle + b->sweep;
+  transform_OCS_elevation (&c, b->center, elevation, ext);
+  transform_OCS_elevation (&e, b->q[0], elevation, ext);
+  path_to (e.x, e.y, 1);
+  path_band_edge (b->center, c, b->left_radius[0], b->left_radius[1],
+                  b->start_angle, b->sweep, elevation, ext);
+  transform_OCS_elevation (&e, b->q[2], elevation, ext);
+  path_line (e.x, e.y);
+  path_band_edge (b->center, c, b->right_radius[1], b->right_radius[0], end,
+                  -b->sweep, elevation, ext);
+}
+
+// One closed band of a wide polyline
+static void
+path_band (const Dwg_Polyline_Band *b, const double elevation,
+           const BITCODE_BE ext)
+{
+  int i;
+  if (b->is_arc)
+    path_arc_band (b, elevation, ext);
+  else
+    for (i = 0; i < 4; i++)
+      {
+        BITCODE_2DPOINT p;
+        transform_OCS_elevation (&p, b->q[i], elevation, ext);
+        path_to (p.x, p.y, !i);
+      }
+  path_close ();
+  path_end ();
+}
+
+/* A wide polyline, of n OCS vertices pts with their bulges, or NULL, and
+   the widths of its vertices, or the constant width w if widths is NULL:
+   its bands filled with the color of the entity, nonzero so that the
+   overlaps of the joins are filled too.  Returns 0 if it has no bands, to
+   be drawn as lines. */
+static int
+draw_wide_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
+                    const BITCODE_RL n, const double *bulges,
+                    const Dwg_LWPOLYLINE_width *widths, const int closed,
+                    const double w, const double elevation,
+                    const BITCODE_BE ext)
+{
+  BITCODE_2DPOINT *v;
+  Dwg_Polyline_Band *b = NULL;
+  BITCODE_RL i;
+  int k, j;
+  if ((!widths && !(w > 0.0)) || n < 2
+      || !(v = (BITCODE_2DPOINT *)calloc (n, sizeof (*v))))
+    return 0;
+  for (i = 0; i < n; i++)
+    {
+      v[i].x = pts[i].x;
+      v[i].y = pts[i].y;
+    }
+  k = polyline_width_bands (v, bulges, widths, n, closed, w, &b);
+  free (v);
+  if (!k)
+    return 0;
+  set_pen (ent);
+  if (!measuring)
+    {
+      pl_filltype_r (plotter, 1);
+      pl_fillmod_r (plotter, "nonzero-winding");
+    }
+  for (j = 0; j < k; j++)
+    path_band (&b[j], elevation, ext);
+  if (!measuring)
+    pl_filltype_r (plotter, 0);
+  free (b);
+  return 1;
+}
+
 // A spline-fit POLYLINE_2D, flag 4: the exact curve of its frame vertices,
 // flag 16, as Bezier curves of degree 2 or 3.  Bezier curves are affine
 // invariant, so the frame is transformed first.  Returns 0 if not usable.
@@ -1222,6 +1344,43 @@ polyline_2d_spline_fit (const Dwg_Object *obj,
   return done;
 }
 
+// The widths of the vertices of a LWPOLYLINE drawn as bands, or NULL: if
+// it has a constant width, which overrides them, as in AutoCAD, or if no
+// segment has a width
+static const Dwg_LWPOLYLINE_width *
+lwpline_widths (const Dwg_Entity_LWPOLYLINE *pline, const BITCODE_RL numpts)
+{
+  if (pline->const_width > 0.0 || pline->num_widths != numpts
+      || !any_width (pline->widths, numpts, pline->flag & 512))
+    return NULL;
+  return pline->widths;
+}
+
+// A wide POLYLINE_2D as bands, not a curve or spline fit one, whose drawn
+// points are not its vertices.  Returns 0 if it has none.
+static int
+polyline_2d_wide (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
+                  const dwg_point_2d *pts, const BITCODE_RL numpts,
+                  const double *bulges)
+{
+  int error, done;
+  Dwg_LWPOLYLINE_width *widths;
+  if (pline->flag & 6) // curve or spline fit
+    return 0;
+  widths = dwg_object_polyline_2d_get_widths (obj, &error);
+  if (!widths || error)
+    {
+      free (widths);
+      return 0;
+    }
+  done = any_width (widths, numpts, pline->flag & 1)
+         && draw_wide_polyline (obj->tio.entity, pts, numpts, bulges, widths,
+                                pline->flag & 1, 0.0, pline->elevation,
+                                pline->extrusion);
+  free (widths);
+  return done;
+}
+
 static void
 output_POLYLINE_2D (Dwg_Object *obj)
 {
@@ -1251,6 +1410,12 @@ output_POLYLINE_2D (Dwg_Object *obj)
       // without bulges, all segments are straight, also the fit vertices
       bulges
           = straight ? NULL : dwg_object_polyline_2d_get_bulges (obj, &error);
+      if (!straight && polyline_2d_wide (obj, pline, pts, numpts, bulges))
+        {
+          free (bulges);
+          free (pts);
+          return;
+        }
       ptin.x = pts[0].x;
       ptin.y = pts[0].y;
       transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
@@ -1264,7 +1429,7 @@ output_POLYLINE_2D (Dwg_Object *obj)
           ptin.y = pts[j].y;
           if (isnan_2BD (ptin))
             continue;
-          // TODO widths
+          // TODO varying widths
           path_segment (prev, ptin, bulges ? bulges[prev_j] : 0.0,
                         pline->elevation, pline->extrusion);
           prev = ptin;
@@ -1310,6 +1475,14 @@ output_LWPOLYLINE (Dwg_Object *obj)
           free (pts);
           return;
         }
+      if (draw_wide_polyline (
+              obj->tio.entity, pts, numpts, has_bulges ? pline->bulges : NULL,
+              lwpline_widths (pline, numpts), pline->flag & 512,
+              pline->const_width, pline->elevation, pline->extrusion))
+        {
+          free (pts);
+          return;
+        }
       ptin.x = pts[0].x;
       ptin.y = pts[0].y;
       transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
@@ -1323,7 +1496,7 @@ output_LWPOLYLINE (Dwg_Object *obj)
           ptin.y = pts[j].y;
           if (isnan_2BD (ptin))
             continue;
-          // TODO widths
+          // TODO varying widths
           path_segment (prev, ptin, has_bulges ? pline->bulges[prev_j] : 0.0,
                         pline->elevation, pline->extrusion);
           prev = ptin;
