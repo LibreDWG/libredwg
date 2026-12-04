@@ -399,8 +399,9 @@
    backward compatibility; new code need not use it. */
 #undef STDC_HEADERS
 
-/* Define to 1 if the AEC classes are in the aec plugin libredwg-aec. */
-#undef USE_AEC_PLUGIN
+/* Define to 1 if the classes of the verticals are in plugins, as
+   libredwg-aec. */
+#undef USE_PLUGINS
 
 /* Define to 1 to enable runtime tracing support. */
 #undef USE_TRACING
