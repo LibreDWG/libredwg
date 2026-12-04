@@ -19,6 +19,11 @@
 
 WARN_CFLAGS = @WARN_CFLAGS@
 AM_CFLAGS = -I$(top_srcdir)/include -I$(top_srcdir)/src $(WARN_CFLAGS)
+if USE_AEC_PLUGIN
+# The tests link the PIC objects of src, with the AEC classes in the aec
+# plugin. So compile the included sources alike. See src/aec.c
+AM_CPPFLAGS = -DPIC
+endif
 LDADD = $(top_builddir)/src/libredwg.la \
 	$(top_builddir)/src/objects.lo \
 	$(top_builddir)/src/classes.lo
@@ -36,6 +41,7 @@ common_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/codepages.lo
 decode_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/acds.lo \
+	$(top_builddir)/src/aec.lo \
 	$(top_builddir)/src/bits.lo \
 	$(top_builddir)/src/codepages.lo \
 	$(top_builddir)/src/decode2.lo \
@@ -46,6 +52,7 @@ decode_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/mman.lo
 encode_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/acds.lo \
+	$(top_builddir)/src/aec.lo \
 	$(top_builddir)/src/bits.lo \
 	$(top_builddir)/src/codepages.lo \
 	$(top_builddir)/src/decode.lo \

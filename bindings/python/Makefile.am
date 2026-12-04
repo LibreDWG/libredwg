@@ -35,6 +35,7 @@ if HAVE_PYTHON
 BUILT_SOURCES = swig_python.c
 SWIG_SOURCES  = $(top_srcdir)/bindings/dwg.i \
 		$(top_srcdir)/include/dwg.h \
+		$(top_srcdir)/include/dwg-aec.h \
 		$(top_srcdir)/include/dwg_api.h
 
 dist_python_PYTHON = $(srcdir)/LibreDWG.py

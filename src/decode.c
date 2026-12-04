@@ -5591,6 +5591,7 @@ GCC46_DIAG_IGNORE (-Wredundant-decls)
                                  Dwg_Object *restrict obj);
 #define DWG_OBJECT_END
 #include "objects.inc"
+#include "aec.inc"
 GCC46_DIAG_RESTORE
 
 /*--------------------------------------------------------------------------------

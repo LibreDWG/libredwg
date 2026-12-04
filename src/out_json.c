@@ -32,6 +32,7 @@
 #include "bits.h"
 #include "dwg.h"
 #include "decode.h"
+#include "classes.h"
 #include "out_json.h"
 
 #define DWG_LOGLEVEL DWG_LOGLEVEL_NONE
@@ -47,8 +48,8 @@ static void print_wcquote (Bit_Chain *restrict dat,
 void json_write_TFv (Bit_Chain *restrict dat, const BITCODE_TF restrict src,
                      const size_t len);
 // write even past the \0, to keep existing slack
-void json_write_TF (Bit_Chain *restrict dat, const BITCODE_TF restrict src,
-                    const size_t len);
+EXPORT void json_write_TF (Bit_Chain *restrict dat,
+                           const BITCODE_TF restrict src, const size_t len);
 
 static int json_3dsolid (Bit_Chain *restrict dat,
                          const Dwg_Object *restrict obj,
@@ -158,7 +159,8 @@ static char *_path_field (const char *path);
 #undef FORMAT_4BITS
 #undef FORMAT_RD
 #undef FORMAT_BD
-/* Seventeen significant digits round-trip an IEEE-754 double through strtod. */
+/* Seventeen significant digits round-trip an IEEE-754 double through strtod.
+ */
 #define FORMAT_RD "%.17g"
 #define FORMAT_BD FORMAT_RD
 #define FORMAT_RLL "%" PRIu64
@@ -1317,8 +1319,14 @@ json_common_object_handle_data (Bit_Chain *restrict dat,
   return error;
 }
 
-#include "dwg.spec"
-#include "dwg2.spec"
+#ifdef AEC_PLUGIN
+#  include "aec.c"
+#else
+
+#  include "dwg.spec"
+#  include "dwg2.spec"
+
+#endif
 
 static int
 ishex (int c)
@@ -1404,6 +1412,8 @@ print_wcquote (Bit_Chain *restrict dat, dwg_wchar_t *restrict wstr)
     }
   fprintf (dat->fh, "\"");
 }
+
+#ifndef AEC_PLUGIN
 
 /* Don't write past the strlen.
    TODO: convert to utf8.
@@ -2306,7 +2316,7 @@ json_objects_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return 0;
 }
 
-#if 0
+#  if 0
 /* The object map/handles section */
 static int
 json_handles_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
@@ -2324,7 +2334,7 @@ json_handles_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   ENDSEC ();
   return 0;
 }
-#endif
+#  endif
 
 static int
 json_thumbnail_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
@@ -2593,7 +2603,7 @@ json_section_auxheader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return 0;
 }
 
-#if 0
+#  if 0
 static int
 json_section_signature (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
@@ -2609,7 +2619,7 @@ json_section_signature (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   ENDRECORD ();
   return 0;
 }
-#endif
+#  endif
 
 static int
 json_section_2ndheader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
@@ -2707,14 +2717,14 @@ dwg_write_json_dat (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         }
     }
 
-#if 0
+#  if 0
   /* object map */
   if (dat->version >= R_13b1)
     {
       if (json_handles_write (dat, dwg) >= DWG_ERR_CRITICAL)
         goto fail;
     }
-#endif
+#  endif
 
   dat->bit--;
   fprintf (dat->fh, "}%s", JSON_NL);
@@ -2722,3 +2732,5 @@ dwg_write_json_dat (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 fail:
   return 1;
 }
+
+#endif /* AEC_PLUGIN */

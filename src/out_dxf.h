@@ -31,7 +31,7 @@
 #define DXF_FORMAT_FLT "%0." _XSTR (DXF_PRECISION) "G"
 #define DXF_FLT_MAXLEN 18
 
-const char *dxf_format (int code) RETURNS_NONNULL;
+EXPORT const char *dxf_format (int code) RETURNS_NONNULL;
 const char *dxf_codepage (BITCODE_RS code, Dwg_Data *dwg) RETURNS_NONNULL;
 int dxf_is_sorted_INSERT (const Dwg_Object *restrict obj);
 int dxf_is_sorted_POLYLINE (const Dwg_Object *restrict obj);

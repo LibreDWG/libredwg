@@ -38,6 +38,7 @@
 #include "codepages.h"
 #include "dwg.h"
 #include "decode.h"
+#include "classes.h"
 #include "dynapi.h"
 #include "encode.h"
 #include "acds.h"
@@ -2243,20 +2244,27 @@ dxf_cvt_blockname (Bit_Chain *restrict dat, char *restrict name, const int dxf)
     dxf_cvt_tablerecord (dat, obj, _obj->name, 2);                            \
   FIELD_RS (flag, 70)
 
+#ifdef AEC_PLUGIN
+#  include "aec.c"
+#else
+
+#  ifndef DISABLE_DXF
+
+#    include "dwg.spec"
+#    include "dwg2.spec"
+
+#  endif
+
+#endif /* AEC_PLUGIN */
+
 #ifndef DISABLE_DXF
-
-#  include "dwg.spec"
-#  include "dwg2.spec"
-
-#endif
-
-#ifndef DISABLE_DXF
+#  ifndef AEC_PLUGIN
 
 static int
 new_encr_sat_data_line (Dwg_Entity_3DSOLID *restrict _obj, Bit_Chain *dest,
                         unsigned int i)
 {
-#  if 0
+#    if 0
   if (i + 1 >= _obj->num_blocks)
   {
     _obj->encr_sat_data
@@ -2273,7 +2281,7 @@ new_encr_sat_data_line (Dwg_Entity_3DSOLID *restrict _obj, Bit_Chain *dest,
   _obj->block_size[i] = dest->byte - 1; // dont count the final 0
   bit_set_position (dest, 0);
   i++;
-#  endif
+#    endif
   // ensure proper eol, dxf out relies on that
   bit_write_TF (dest, (BITCODE_TF) "\n", 1);
   return i;
@@ -2417,10 +2425,10 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   Dwg_Version_Type dwg_version = dwg ? dwg->header.version : R_2000;
   // Hack: For DXF dont write n the AcDs vs format. No history, no ASM, early
   // versions.
-#  ifndef CAN_ACIS_IN_DS_DATA
+#    ifndef CAN_ACIS_IN_DS_DATA
   if (dwg_version >= R_2013)
     dwg_version = R_2004;
-#  endif
+#    endif
 
   if (_obj->num_blocks)
     num_blocks = _obj->num_blocks;
@@ -2449,14 +2457,14 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   src.size = _obj->sab_size - 15;
 
 // header only
-#  define SAB_RD(key)                                                         \
+#    define SAB_RD(key)                                                         \
     c = bit_read_RC (&src); /* 6 */                                           \
     LOG_HANDLE (#key " [%d] ", c);                                            \
     key = bit_read_RD (&src);                                                 \
     dest.byte += sprintf ((char *)&dest.chain[dest.byte], "%.17g ", key);     \
     LOG_TRACE ("%.17g ", key)
 // record variant
-#  define SAB_RD1()                                                           \
+#    define SAB_RD1()                                                           \
     {                                                                         \
       double f = bit_read_RD (&src);                                          \
       int s;                                                                  \
@@ -2474,7 +2482,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
       LOG_TRACE ("%.17g ", f);                                                   \
     }
 // key is ignored here. header only
-#  define SAB_T(key)                                                          \
+#    define SAB_T(key)                                                          \
     {                                                                         \
       unsigned len;                                                           \
       int s;                                                                  \
@@ -2498,7 +2506,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
       l += len + 1;                                                           \
       src.byte += len;                                                        \
     }
-#  define SAB_TF(x)                                                           \
+#    define SAB_TF(x)                                                           \
     if (l + sizeof (x) > 255)                                                 \
       {                                                                       \
         bit_write_TF (&dest, (BITCODE_TF) "\n", 1);                           \
@@ -2509,7 +2517,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
     bit_write_TF (&dest, (BITCODE_TF) " ", 1);                                \
     l += sizeof (x);                                                          \
     LOG_TRACE ("%s ", x)
-#  define SAB_TV(x)                                                           \
+#    define SAB_TV(x)                                                           \
     if (l + strlen (x) > 255)                                                 \
       {                                                                       \
         bit_write_TF (&dest, (BITCODE_TF) "\n", 1);                           \
@@ -2536,11 +2544,11 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   has_history = bit_read_RL (&src);  // named as flags in the ACIS docs
   LOG_TRACE ("%d %d %d %d \n", version, num_records, num_entities,
              has_history);
-#  ifndef CAN_ACIS_HISTORY
+#    ifndef CAN_ACIS_HISTORY
   if (dwg_version < R_2010)
     has_history = 0; // FIXME: need to delete all
                      // persubent-acadSolidHistory-attrib lines then.
-#  endif
+#    endif
   if (dwg_version >= R_2013)
     version = 21800;
   else if (dwg_version >= R_2010)
@@ -2629,7 +2637,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
               }
             LOG_TRACE ("%.*s%s", len, &src.chain[src.byte],
                        c == 14 ? "-" : " ");
-#  ifndef CAN_ACIS_IN_DS_DATA
+#    ifndef CAN_ACIS_IN_DS_DATA
             // fixup End-of-ASM-data => End-of-ACIS-data if >= r2013
             // downconvert ASM (AcDs) to ACIS for DXF
             if (len == 3 && c == 14
@@ -2640,15 +2648,15 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 bit_write_TF (&dest, (BITCODE_TF) "ACIS", 4);
               }
             else
-#  endif
+#    endif
               bit_write_TF (&dest, &src.chain[src.byte], len);
-#  ifndef CAN_ACIS_HISTORY
+#    ifndef CAN_ACIS_HISTORY
             if (c == 14 && len == strlen ("acadSolidHistory")
                 && !memcmp (&src.chain[src.byte], "acadSolidHistory", len))
               {
                 skip_hist = 1; // skip the whole line
               }
-#  endif
+#    endif
             if (c == 13 && len < 80)
               {
                 memcpy (act_record, &src.chain[src.byte], len);
@@ -3415,7 +3423,7 @@ dwg_dxf_variable_type (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
 
 /* process unsorted vertices until SEQEND. A pre-R13 target uses the vertex
    list if there is one, else the links. */
-#  define decl_dxf_process_VERTEX(token)                                      \
+#    define decl_dxf_process_VERTEX(token)                                      \
     static int dxf_process_VERTEX_##token (Bit_Chain *restrict dat,           \
                                            const Dwg_Object *restrict obj,    \
                                            int *restrict i)                   \
@@ -3505,7 +3513,7 @@ decl_dxf_process_VERTEX (PFACE)
 /* process if seqend before attribs. A pre-R13 target uses the attribs list
    if there is one. Follow the entity links to the last attrib. The SEQEND may
    lie between the attribs. Without links the next object is next. */
-#  define decl_dxf_process_INSERT(token)                                      \
+#    define decl_dxf_process_INSERT(token)                                      \
     static int dxf_process_##token (Bit_Chain *restrict dat,                  \
                                     const Dwg_Object *restrict obj,           \
                                     int *restrict i)                          \
@@ -3748,16 +3756,16 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
     case DWG_TYPE_TOLERANCE:
       return dwg_dxf_TOLERANCE (dat, obj);
     case DWG_TYPE_MLINE:
-#  if 1 || defined DEBUG_CLASSES
+#    if 1 || defined DEBUG_CLASSES
       // TODO: looks good, but acad import crashes
       return dwg_dxf_MLINE (dat, obj);
-#  else
+#    else
       LOG_WARN ("Unhandled Entity MLINE in out_dxf %u/" FORMAT_HV, obj->index,
                 obj->handle.value)
       if (0)
         dwg_dxf_MLINE (dat, obj);
       return DWG_ERR_UNHANDLEDCLASS;
-#  endif
+#    endif
     case DWG_TYPE_BLOCK_CONTROL:
     case DWG_TYPE_BLOCK_HEADER:
     case DWG_TYPE_LAYER_CONTROL:
@@ -3844,9 +3852,9 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
         }
       else if (obj->fixedtype == DWG_TYPE_TABLESTYLE)
         {
-#  if defined DEBUG_CLASSES
+#    if defined DEBUG_CLASSES
           return dwg_dxf_TABLESTYLE (dat, obj);
-#  else
+#    else
           if (dat->version >= R_2000)
             return dwg_dxf_TABLESTYLE (dat, obj);
           else
@@ -3855,7 +3863,7 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
                         obj->index, obj->handle.value);
               return DWG_ERR_UNHANDLEDCLASS;
             }
-#  endif
+#    endif
         }
       else if (obj->fixedtype == DWG_TYPE_ACIDBLOCKREFERENCE)
         {
@@ -3886,6 +3894,8 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
   return DWG_ERR_UNHANDLEDCLASS;
 }
 
+#  endif /* AEC_PLUGIN */
+
 static int
 dxf_common_entity_handle_data (Bit_Chain *restrict dat,
                                const Dwg_Object *restrict obj)
@@ -3906,6 +3916,8 @@ dxf_common_entity_handle_data (Bit_Chain *restrict dat,
 
   return error;
 }
+
+#  ifndef AEC_PLUGIN
 
 RETURNS_NONNULL
 const char *
@@ -4076,7 +4088,7 @@ dxf_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 }
 
 // first pass to adjust num_entries
-#  define TABLE_WRITE_FIXUP_NUMENTRIES(name)                                  \
+#    define TABLE_WRITE_FIXUP_NUMENTRIES(name)                                  \
     num_entries = _ctrl->num_entries;                                         \
     _ctrl->num_entries = 0;                                                   \
     for (i = 0; i < num_entries; i++)                                         \
@@ -4417,7 +4429,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     COMMON_TABLE_CONTROL_FLAGS;
     error |= dwg_dxf_BLOCK_CONTROL (dat, ctrl);
 
-#  if 0 // unordered pspace
+#    if 0 // unordered pspace
     for (i = 0; i < dwg->num_objects; i++)
       {
         Dwg_Object *hdr = &dwg->object[i];
@@ -4429,7 +4441,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             error |= dwg_dxf_BLOCK_HEADER (dat, hdr);
           }
       }
-#  else
+#    else
     mspace = dwg_model_space_object (dwg);
     if (!mspace)
       return DWG_ERR_INVALIDDWG;
@@ -4458,7 +4470,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             error |= dwg_dxf_BLOCK_HEADER (dat, obj);
           }
       }
-#  endif
+#    endif
 
     ENDTAB ();
   }
@@ -5122,6 +5134,8 @@ fail:
   return 1;
 }
 AFL_GCC_POP
+
+#  endif /* AEC_PLUGIN */
 
 #endif // DISABLE_DXF
 #undef IS_PRINT

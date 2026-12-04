@@ -32,7 +32,7 @@ EXPORT int dwg_write_geojson_dat (Bit_Chain *restrict dat,
 
 // converts a TV to a UTF-8 string (with codepage conversion) and quoting
 // ", \n \r, U+XXXX
-char *json_cquote (char *restrict dest, const char *restrict src,
-                   const size_t len, const BITCODE_RS codepage);
+EXPORT char *json_cquote (char *restrict dest, const char *restrict src,
+                          const size_t len, const BITCODE_RS codepage);
 
 #endif

@@ -242,6 +242,7 @@ endif()
 
 set(libredwg_HEADERS
     include/dwg.h
+    include/dwg-aec.h
     include/dwg_api.h)
 
 if(NOT LIBREDWG_DISABLE_JSON)
@@ -266,6 +267,7 @@ endif()
 set(libredwg_SOURCES
     src/bits.c
     src/mman.c
+    src/aec.c
     src/codepages.c
     src/common.c
     src/logging.c
