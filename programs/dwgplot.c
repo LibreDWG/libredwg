@@ -1381,72 +1381,73 @@ polyline_2d_wide (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
   return done;
 }
 
+// The path of a polyline of n OCS vertices pts with their bulges, or NULL,
+// at elevation: its segments, straight or arcs, and closed or not
+static void
+path_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
+               const BITCODE_RL n, const double *bulges, const int closed,
+               const double elevation, const BITCODE_BE ext)
+{
+  BITCODE_2DPOINT pt, ptin, first, prev;
+  BITCODE_RL j, prev_j = 0;
+  ptin.x = pts[0].x;
+  ptin.y = pts[0].y;
+  transform_OCS_elevation (&pt, ptin, elevation, ext);
+  // the OCS points, for the arcs of the bulges
+  first = prev = ptin;
+  set_pen (ent);
+  path_move (pt.x, pt.y);
+  for (j = 1; j < n; j++)
+    {
+      ptin.x = pts[j].x;
+      ptin.y = pts[j].y;
+      if (isnan_2BD (ptin))
+        continue;
+      path_segment (prev, ptin, bulges ? bulges[prev_j] : 0.0, elevation, ext);
+      prev = ptin;
+      prev_j = j;
+    }
+  if (closed)
+    {
+      // the closing segment has the bulge of the last vertex
+      if (bulges)
+        path_segment (prev, first, bulges[prev_j], elevation, ext);
+      path_close ();
+    }
+  path_end ();
+}
+
 static void
 output_POLYLINE_2D (Dwg_Object *obj)
 {
   int error;
   Dwg_Entity_POLYLINE_2D *pline = obj->tio.entity->tio.POLYLINE_2D;
   BITCODE_RL numpts;
+  dwg_point_2d *pts;
+  double *bulges;
+  int straight = 0;
 
   if (entity_invisible (obj))
     return;
   numpts = dwg_object_polyline_2d_get_numpoints (obj, &error);
-  if (numpts && !error)
+  if (!numpts || error)
+    return;
+  pts = dwg_object_polyline_2d_get_points (obj, &error);
+  if (error || isnan_3BD (pline->extrusion)
+      || ((pline->flag & 4) // spline-fit, drawn as a curve
+          && polyline_2d_spline_fit (obj, pline, pts, &numpts, &straight))
+      || isnan_2pt (pts[0]))
     {
-      BITCODE_2DPOINT pt, ptin, first, prev;
-      dwg_point_2d *pts = dwg_object_polyline_2d_get_points (obj, &error);
-      double *bulges;
-      BITCODE_RL j, prev_j = 0;
-      int straight = 0;
-
-      if (error || isnan_3BD (pline->extrusion)
-          || ((pline->flag & 4) // spline-fit, drawn as a curve
-              && polyline_2d_spline_fit (obj, pline, pts, &numpts, &straight))
-          || isnan_2pt (pts[0]))
-        {
-          free (pts);
-          return;
-        }
-      // without bulges, all segments are straight, also the fit vertices
-      bulges
-          = straight ? NULL : dwg_object_polyline_2d_get_bulges (obj, &error);
-      if (!straight && polyline_2d_wide (obj, pline, pts, numpts, bulges))
-        {
-          free (bulges);
-          free (pts);
-          return;
-        }
-      ptin.x = pts[0].x;
-      ptin.y = pts[0].y;
-      transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
-      // the OCS points, for the arcs of the bulges
-      first = prev = ptin;
-      set_pen (obj->tio.entity);
-      path_move (pt.x, pt.y);
-      for (j = 1; j < numpts; j++)
-        {
-          ptin.x = pts[j].x;
-          ptin.y = pts[j].y;
-          if (isnan_2BD (ptin))
-            continue;
-          // TODO varying widths
-          path_segment (prev, ptin, bulges ? bulges[prev_j] : 0.0,
-                        pline->elevation, pline->extrusion);
-          prev = ptin;
-          prev_j = j;
-        }
-      if (pline->flag & 1) // closed
-        {
-          // the closing segment has the bulge of the last vertex
-          if (bulges)
-            path_segment (prev, first, bulges[prev_j], pline->elevation,
-                          pline->extrusion);
-          path_close ();
-        }
-      path_end ();
-      free (bulges);
       free (pts);
+      return;
     }
+  // without bulges, all segments are straight, also the fit vertices
+  bulges = straight ? NULL : dwg_object_polyline_2d_get_bulges (obj, &error);
+  if (straight || !polyline_2d_wide (obj, pline, pts, numpts, bulges))
+    path_polyline (obj->tio.entity, pts, numpts, bulges, pline->flag & 1,
+                   pline->elevation, pline->extrusion);
+  free (bulges);
+  free (pts);
 }
 
 static void
@@ -1455,64 +1456,30 @@ output_LWPOLYLINE (Dwg_Object *obj)
   int error;
   Dwg_Entity_LWPOLYLINE *pline = obj->tio.entity->tio.LWPOLYLINE;
   BITCODE_RL numpts;
+  dwg_point_2d *pts;
+  const double *bulges;
 
   if (entity_invisible (obj))
     return;
   numpts = dwg_ent_lwpline_get_numpoints (pline, &error);
-  if (numpts && !error)
+  if (!numpts || error)
+    return;
+  pts = dwg_ent_lwpline_get_points (pline, &error);
+  if (error || isnan_2pt (pts[0]) || isnan_3BD (pline->extrusion))
     {
-      BITCODE_2DPOINT pt, ptin;
-      dwg_point_2d *pts = dwg_ent_lwpline_get_points (pline, &error);
-      BITCODE_RL j;
-
-      BITCODE_2DPOINT first, prev;
-      BITCODE_RL prev_j = 0;
-      const int has_bulges
-          = pline->bulges && pline->num_bulges == pline->num_points;
-
-      if (error || isnan_2pt (pts[0]) || isnan_3BD (pline->extrusion))
-        {
-          free (pts);
-          return;
-        }
-      if (draw_wide_polyline (
-              obj->tio.entity, pts, numpts, has_bulges ? pline->bulges : NULL,
-              lwpline_widths (pline, numpts), pline->flag & 512,
-              pline->const_width, pline->elevation, pline->extrusion))
-        {
-          free (pts);
-          return;
-        }
-      ptin.x = pts[0].x;
-      ptin.y = pts[0].y;
-      transform_OCS_elevation (&pt, ptin, pline->elevation, pline->extrusion);
-      // the OCS points, for the arcs of the bulges
-      first = prev = ptin;
-      set_pen (obj->tio.entity);
-      path_move (pt.x, pt.y);
-      for (j = 1; j < numpts; j++)
-        {
-          ptin.x = pts[j].x;
-          ptin.y = pts[j].y;
-          if (isnan_2BD (ptin))
-            continue;
-          // TODO varying widths
-          path_segment (prev, ptin, has_bulges ? pline->bulges[prev_j] : 0.0,
-                        pline->elevation, pline->extrusion);
-          prev = ptin;
-          prev_j = j;
-        }
-      if (pline->flag & 512) // closed
-        {
-          // the closing segment has the bulge of the last vertex
-          if (has_bulges)
-            path_segment (prev, first, pline->bulges[prev_j], pline->elevation,
-                          pline->extrusion);
-          path_close ();
-        }
-      path_end ();
       free (pts);
+      return;
     }
+  bulges = pline->bulges && pline->num_bulges == pline->num_points
+               ? pline->bulges
+               : NULL;
+  if (!draw_wide_polyline (obj->tio.entity, pts, numpts, bulges,
+                           lwpline_widths (pline, numpts), pline->flag & 512,
+                           pline->const_width, pline->elevation,
+                           pline->extrusion))
+    path_polyline (obj->tio.entity, pts, numpts, bulges, pline->flag & 512,
+                   pline->elevation, pline->extrusion);
+  free (pts);
 }
 
 // The point of a SPLINE in the plane of the drawing: a SPLINE entity is in
