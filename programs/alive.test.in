@@ -481,6 +481,22 @@ if test -f "./dwgplot${EXEEXT}"; then
             echo "dwgplot PlineWidths failure"
         fi
     fi
+    # r11/ACEB10.dwg: before R13 an INSERT, a DIMENSION and an entity refer
+    # to their BLOCK and LAYER by its index in the table, an INSERT scale not
+    # stored is 1, and the block of a DIMENSION is drawn at its clone
+    # insertion point: the view EB10-TOP, the dimension *D1, and no text of
+    # the MOUNTING KIT layers, which are off.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/r11/ACEB10.dwg" \
+        >dwgplot-ACEB10.svg 2>/dev/null
+    if grep -q 'translate(26.153,15.94) scale(1) ' dwgplot-ACEB10.svg &&
+       grep -q 'translate(-6.917,-0.9276) scale(1) ' dwgplot-ACEB10.svg &&
+       ! grep -q 'MOUNTING KIT EB4' dwgplot-ACEB10.svg
+    then
+        rm -f dwgplot-ACEB10.svg
+    else
+        i=$((i+1))
+        echo "dwgplot ACEB10 failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10
