@@ -98,12 +98,12 @@ jobs:
         sudo sysctl vm.mmap_rnd_bits=28
     - run: ./configure ${{ matrix.CONFIGURE_ARGS }}
     - if: ${{ !contains(matrix.CONFIGURE_ARGS, '--enable-release') }}
-      run: make -j -s
+      run: make -j$(nproc) -s
     - if: ${{ !contains(matrix.CONFIGURE_ARGS, '--enable-gcov') &&
               !contains(matrix.CONFIGURE_ARGS, '--enable-release') &&
               !contains(matrix.CONFIGURE_ARGS, '--enable-debug') &&
               startsWith(github.ref, 'refs/heads/') }}
-      run: make -j -s check
+      run: make -j$(nproc) -s check
     #  run: |
     #    python -m pip install cpp-coveralls
     #    make gcov
