@@ -20904,16 +20904,12 @@ dxf_tables_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               // until 0 table or 0 ENDTAB
               pair = new_object (table, dxfname, dat, dwg, ctrl_id,
                                  (BITCODE_BL *)&i);
-              dxfname
-                  = NULL; /* new_object consumed dxfname (obj->dxfname), or
-                             freed it via UPGRADE_ENTITY / dwg_free_object */
+              // new_object owns dxfname now: it is obj->dxfname, or was freed
+              dxfname = NULL;
               obj = &dwg->object[idx];
               ctrl = &dwg->object[ctrl_id];
               if (!pair)
                 {
-                  free (dxfname);
-                  if (idx != dwg->num_objects)
-                    obj->dxfname = NULL;
                   LOG_WARN ("Skipping failed table entry \"%s\", "
                             "continuing\n",
                             table);
@@ -21251,14 +21247,11 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                     }
                 }
               pair = new_object (name, dxfname, dat, dwg, 0, &i);
-              dxfname = NULL; /* new_object may have freed dxfname via
-                                 UPGRADE_ENTITY */
+              // new_object owns dxfname now: it is obj->dxfname, or was freed
+              dxfname = NULL;
               obj = &dwg->object[idx];
               if (!pair)
                 {
-                  free (dxfname);
-                  if (idx != dwg->num_objects)
-                    obj->dxfname = NULL;
                   LOG_WARN ("Skipping failed object \"%s\", continuing\n",
                             name);
                   while ((pair = dxf_read_pair (dat)) && pair->code != 0)
@@ -21650,14 +21643,10 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             }
           dxf_free_pair (pair);
           pair = new_object (name, dxfname, dat, dwg, 0, NULL);
-          dxfname
-              = NULL; /* new_object may have freed dxfname (UPGRADE_ENTITY) */
+          // new_object owns dxfname now: it is obj->dxfname, or was freed
+          dxfname = NULL;
           if (!pair)
             {
-              Dwg_Object *obj = &dwg->object[idx];
-              free (dxfname);
-              if (idx != dwg->num_objects)
-                obj->dxfname = NULL;
               LOG_WARN ("Skipping failed entity \"%s\", continuing\n", name);
               // skip the rest of the object: read pairs until the next 0 code
               while ((pair = dxf_read_pair (dat)) && pair->code != 0)
@@ -21755,7 +21744,6 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       while (pair != NULL && pair->code == 0 && pair->value.s.ptr)
         {
-          BITCODE_BL idx = dwg->num_objects;
           strncpy (name, pair->value.s.ptr, 79);
           name[79] = '\0';
           object_alias (name);
@@ -21767,13 +21755,10 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               // LOG_HANDLE ("dxfname = strdup (%s)\n", dxfname);
               dxf_free_pair (pair);
               pair = new_object (name, dxfname, dat, dwg, 0, NULL);
-              dxfname = NULL; /* new_object may have freed dxfname via UPGRADE_ENTITY */
+              // new_object owns dxfname now: it is obj->dxfname, or was freed
+              dxfname = NULL;
               if (!pair)
                 {
-                  Dwg_Object *obj = &dwg->object[idx];
-                  free (dxfname);
-                  if (idx != dwg->num_objects)
-                    obj->dxfname = NULL;
                   LOG_WARN ("Skipping failed object \"%s\", continuing\n",
                            name);
                   while ((pair = dxf_read_pair (dat)) && pair->code != 0)
