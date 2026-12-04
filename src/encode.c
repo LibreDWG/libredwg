@@ -7299,17 +7299,25 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
             }
           else
             {
+              BITCODE_RS length = data->u.eed_0.length;
               if (!*data->u.eed_0.string)
-                data->u.eed_0.length = 0;
-              if (data->u.eed_0.length + 5 + dat->byte >= dat->size)
-                bit_chain_alloc_size (dat, data->u.eed_0.length + 5);
-              bit_write_RC (dat, data->u.eed_0.length);
+                length = 0;
+              /* the RC length field holds only 8 bits, but the TF below
+                 writes the full 16-bit length: cap it like the other
+                 branches do, or the emitted block desynchronizes */
+              if (length > 255)
+                {
+                  LOG_ERROR ("eed: overlong string %d stripped", (int)length);
+                  length = 255;
+                }
+              if (length + 5 + dat->byte >= dat->size)
+                bit_chain_alloc_size (dat, length + 5);
+              bit_write_RC (dat, length);
               bit_write_RS_BE (dat, data->u.eed_0.codepage);
-              bit_write_TF (dat, (BITCODE_TF)data->u.eed_0.string,
-                            data->u.eed_0.length);
+              bit_write_TF (dat, (BITCODE_TF)data->u.eed_0.string, length);
               LOG_TRACE ("string: len=" FORMAT_RS " [RC] cp=" FORMAT_RS
                          " [RS_BE] \"%s\" [TF]",
-                         data->u.eed_0.length, data->u.eed_0.codepage,
+                         length, data->u.eed_0.codepage,
                          data->u.eed_0.string);
             }
         }

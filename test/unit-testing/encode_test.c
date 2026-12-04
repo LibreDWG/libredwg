@@ -1903,6 +1903,58 @@ json_tf_bounds_test (void)
   free (data);
 }
 
+/* dwg_encode_eed_data's r13-r2004 ASCII code-0 branch wrote the 16-bit
+   length into the RC length field (truncated) but the full length as TF
+   data, desynchronizing the whole EED block for lengths > 255 (e.g. from
+   a JSON import, which stores strlen & 0xFFFF uncapped). The sibling
+   branches already cap at 255. */
+static void
+encode_eed_data_length_test (void)
+{
+  const unsigned saved_loglevel = loglevel;
+  Bit_Chain dat = { 0 };
+  Dwg_Eed_Data *data;
+  char msg[128] = "";
+  size_t start;
+  int r;
+
+  dat.version = dat.from_version = R_2000;
+  dat.chain = (unsigned char *)calloc (1024, 1);
+  dat.size = 1024;
+  data = (Dwg_Eed_Data *)calloc (1, sizeof (Dwg_Eed_Data) + 305);
+  if (!dat.chain || !data)
+    {
+      fail ("encode_eed_data: no test resources");
+      free (dat.chain);
+      free (data);
+      return;
+    }
+  data->code = 0;
+  data->u.eed_0.is_tu = 0;
+  data->u.eed_0.length = 300;
+  memset (data->u.eed_0.string, 'A', 300);
+
+  start = dat.byte;
+  r = dwg_encode_eed_data (&dat, data, 0);
+  /* RC code + RC length + RS codepage + TF string: 1 + 1 + 2 + 255 */
+  if (dat.chain[start + 1] != 255)
+    snprintf (msg, sizeof msg, "RC length field %u, want 255",
+              (unsigned)dat.chain[start + 1]);
+  else if (dat.byte - start != 1 + 1 + 2 + 255)
+    snprintf (msg, sizeof msg, "wrote %u bytes, want 259",
+              (unsigned)(dat.byte - start));
+  else if (r != 1 + 1 + 2 + 255)
+    snprintf (msg, sizeof msg, "block size %d, want 259", r);
+
+  free (dat.chain);
+  free (data);
+  loglevel = saved_loglevel;
+  if (*msg)
+    fail ("encode_eed_data: %s", msg);
+  else
+    ok ("encode_eed_data: code-0 length capped at 255 for the RC field");
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -1930,6 +1982,7 @@ main (int argc, char const *argv[])
   acds_sab_test ();
   acds_records_json_test ();
   large_class_strings_test ();
+  encode_eed_data_length_test ();
   json_tf_bounds_test ();
   compress_r2007_tests ();
   encode_r2007_test ();
