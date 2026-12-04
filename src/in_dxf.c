@@ -7965,7 +7965,7 @@ static BITCODE_TF dxf_read_binary_chunks (Bit_Chain *restrict dat,
 /* One AcDbBreakPointRef pair into REF, a Dwg_BREAKDATA_pointref or a
    Dwg_Object_BREAKPOINTREF with the same members. RES is 1 when consumed,
    0 for an unknown code, -1 on OOM with the pair freed. */
-#define BREAKPOINTREF_PAIR(ref, res)                                          \
+#  define BREAKPOINTREF_PAIR(ref, res)                                          \
   res = 1;                                                                    \
   switch (pair->code)                                                         \
     {                                                                         \
@@ -8521,8 +8521,8 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
     {
       Dwg_Object_ASSOC3POINTANGULARDIMACTIONBODY *_o
           = obj->tio.object->tio.ASSOC3POINTANGULARDIMACTIONBODY;
-      if (dxf_expect_H (dat, dwg, obj->name, "assocdep", 330, 4,
-                        &_o->assocdep, &pair))
+      if (dxf_expect_H (dat, dwg, obj->name, "assocdep", 330, 4, &_o->assocdep,
+                        &pair))
         return pair;
     }
   return NULL;
@@ -9625,22 +9625,22 @@ dxf_next_binary (Dxf_Pair **pair, Bit_Chain *restrict dat,
   return 1;
 }
 
-#define TC_MARKER(code, marker)                                               \
+#  define TC_MARKER(code, marker)                                               \
   if (!dxf_next_marker (&pair, dat, code, obj->name, marker))                 \
   return pair
-#define TC_BL(code, var, field)                                               \
+#  define TC_BL(code, var, field)                                               \
   if (!dxf_next_bl (&pair, dat, code, obj->name, field, &(var)))             \
   return pair
-#define TC_BD(code, var, field)                                               \
+#  define TC_BD(code, var, field)                                               \
   if (!dxf_next_bd (&pair, dat, code, obj->name, field, &(var)))             \
   return pair
-#define TC_T(code, var, field)                                                \
+#  define TC_T(code, var, field)                                                \
   if (!dxf_next_t (&pair, dat, code, dwg, obj->name, field, &(var)))         \
   return pair
-#define TC_H(code, htype, var, field)                                         \
+#  define TC_H(code, htype, var, field)                                         \
   if (!dxf_next_h (&pair, dat, code, obj, htype, field, &(var)))             \
   return pair
-#define TC_ALLOC(num, items, type, field)                                     \
+#  define TC_ALLOC(num, items, type, field)                                     \
   if ((num) > 100000)                                                         \
     {                                                                         \
       LOG_ERROR ("Invalid %s.%s %u", obj->name, field, (unsigned)(num));      \
@@ -10045,12 +10045,12 @@ add_TABLECONTENTs (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
     }
   return NULL;
 }
-#undef TC_MARKER
-#undef TC_BL
-#undef TC_BD
-#undef TC_T
-#undef TC_H
-#undef TC_ALLOC
+#  undef TC_MARKER
+#  undef TC_BL
+#  undef TC_BD
+#  undef TC_T
+#  undef TC_H
+#  undef TC_ALLOC
 
 /* BLOCKUSERPARAMETER. The AcDbBlockUserParameter subclass was just read: flag
    (90), assocvariable (330), expr (301), the EvalVariant value and the type
@@ -11380,7 +11380,7 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       if (!pair->value.s.ptr)
         goto invalid;
       PRE (R_2007) // TODO: nice would be the proper target version.
-                    // dat->version
+                   // dat->version
       {
         Dwg_Data *dwg = obj->parent;
         size_t length = strlen (pair->value.s.ptr);
@@ -12844,8 +12844,8 @@ add_AcDbBlockPolarStretchAction (Dwg_Object *restrict obj,
       EXPECT_DXF (obj->name, pts[i].y, 1021);
       o->pts[i].y = pair->value.d;
       dxf_free_pair (pair);
-      LOG_TRACE ("%s.pts[%u] = (%f, %f) [2RD 1011]\n", obj->name,
-                 (unsigned)i, o->pts[i].x, o->pts[i].y);
+      LOG_TRACE ("%s.pts[%u] = (%f, %f) [2RD 1011]\n", obj->name, (unsigned)i,
+                 o->pts[i].x, o->pts[i].y);
     }
   FIELD_BL (num_rotate_hdls, 72);
   if (o->num_rotate_hdls > 0xFFFF)
@@ -12988,7 +12988,7 @@ add_AcDbBlockLookupAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       Dwg_BLOCKLOOKUPACTION_lut *l = &o->lut[i];
       l->parent = o;
       pair = dxf_read_pair (dat); // 303 ""
-      EXPECT_DXF (obj->name, lut[i].303, 303);
+      EXPECT_DXF (obj->name, lut[i] .303, 303);
       dxf_free_pair (pair);
       for (int j = 0; j < 3; j++)
         {
@@ -15516,6 +15516,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           switch (otype)
             {
             #include "objects.inc"
+            #include "aec.inc"
             default:
               LOG_WARN ("Unknown object %s", name);
               break;
@@ -15552,6 +15553,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           switch (otype)
             {
             #include "objects.inc"
+            #include "aec.inc"
             default:
               break;
             }

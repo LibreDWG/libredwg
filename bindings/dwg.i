@@ -32,6 +32,8 @@
 // swig cpp parser error confusing an enum with a define
 #pragma SWIG nowarn=305
 %include "dwg.h"
+// the AEC classes, a part of dwg.h
+%include "dwg-aec.h"
 // too large. TODO ifdef there
 //%include "dwg_api.h"
 

@@ -26,6 +26,7 @@
 #include "bits.h"
 #include "dwg.h"
 #include "decode.h"
+#include "classes.h"
 #include "encode.h"
 #include "acds.h"
 // #include "decode_r11.h"
@@ -1076,6 +1077,16 @@ dxfb_CMC (Bit_Chain *restrict dat, Dwg_Color *restrict color, const int dxf,
 // forward-declare for the R2010+ TABLE path below.
 static int dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat,
                                   const Dwg_Object *restrict obj);
+#ifdef AEC_PLUGIN
+/* not in the aec plugin, and never called there */
+static int
+dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
+{
+  (void)dat;
+  (void)obj;
+  return DWG_ERR_UNHANDLEDCLASS;
+}
+#endif
 
 #define DWG_ENTITY(token)                                                     \
   static int dwg_dxfb_##token##_private (Bit_Chain *dat, Bit_Chain *hdl_dat,  \
@@ -1564,6 +1575,10 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, char *restrict name,
     dxfb_cvt_tablerecord (dat, obj, _obj->name, 2);                           \
   FIELD_RS (flag, 70)
 
+#ifdef AEC_PLUGIN
+#  include "aec.c"
+#else
+
 #ifndef DISABLE_DXF
 
 #  include "dwg.spec"
@@ -1714,7 +1729,7 @@ dwg_dxfb_variable_type (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
 }
 
 /* process unsorted vertices */
-#define decl_dxfb_process_VERTEX(token)                                       \
+#  define decl_dxfb_process_VERTEX(token)                                       \
   static int dxfb_process_VERTEX_##token (Bit_Chain *restrict dat,            \
                                           const Dwg_Object *restrict obj,     \
                                           int *restrict i)                    \
@@ -1790,7 +1805,7 @@ decl_dxfb_process_VERTEX (PFACE)
 // clang-format on
 
 /* process seqend before attribs */
-#define decl_dxfb_process_INSERT(token)                                       \
+#  define decl_dxfb_process_INSERT(token)                                       \
   static int dxfb_process_##token (Bit_Chain *restrict dat,                   \
                                    const Dwg_Object *restrict obj,            \
                                    int *restrict i)                           \
@@ -1984,17 +1999,17 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
     case DWG_TYPE_TOLERANCE:
       return dwg_dxfb_TOLERANCE (dat, obj);
     case DWG_TYPE_MLINE:
-#if 1 || defined DEBUG_CLASSES
+#  if 1 || defined DEBUG_CLASSES
       // TODO: looks good, but acad import crashes
       return dwg_dxfb_MLINE (dat, obj);
-#else
+#  else
       LOG_WARN ("Unhandled Entity MLINE in out_dxfb %u/" FMT_H, obj->index,
                 obj->handle.value)
       if (0)
         // bypass -Wunused-function
         dwg_dxfb_MLINE (dat, obj);
       return DWG_ERR_UNHANDLEDCLASS;
-#endif
+#  endif
     case DWG_TYPE_BLOCK_CONTROL:
     case DWG_TYPE_BLOCK_HEADER:
     case DWG_TYPE_LAYER_CONTROL:
@@ -2099,6 +2114,8 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
   return DWG_ERR_UNHANDLEDCLASS;
 }
 
+#endif /* AEC_PLUGIN */
+
 static int
 dxfb_common_entity_handle_data (Bit_Chain *restrict dat,
                                 const Dwg_Object *restrict obj)
@@ -2119,6 +2136,8 @@ dxfb_common_entity_handle_data (Bit_Chain *restrict dat,
 
   return error;
 }
+
+#ifndef AEC_PLUGIN
 
 // see
 // https://www.autodesk.com/techpubs/autocad/acad2000/dxf/header_section_group_codes_dxf_02.htm
@@ -2467,7 +2486,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     COMMON_TABLE_CONTROL_FLAGS;
     error |= dwg_dxfb_BLOCK_CONTROL (dat, ctrl);
 
-#if 0
+#  if 0
     for (i = 0; i < dwg->num_objects; i++)
       {
         Dwg_Object *hdr = &dwg->object[i];
@@ -2478,7 +2497,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             error |= dwg_dxfb_BLOCK_HEADER (dat, hdr);
           }
       }
-#else
+#  else
     mspace = dwg_model_space_object (dwg);
     if (!mspace)
       return DWG_ERR_INVALIDDWG;
@@ -2507,7 +2526,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             error |= dwg_dxfb_BLOCK_HEADER (dat, obj);
           }
       }
-#endif
+#  endif
 
     ENDTAB ();
   }
@@ -2980,5 +2999,7 @@ fail:
   return 1;
 }
 
-#undef IS_PRINT
-#undef IS_DXF
+#  undef IS_PRINT
+#  undef IS_DXF
+
+#endif /* AEC_PLUGIN */

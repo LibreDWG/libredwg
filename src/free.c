@@ -451,6 +451,7 @@ dwg_free_xdata (Dwg_Object_XRECORD *obj, int size)
   obj->xdata = NULL;
 }
 
+#ifndef AEC_PLUGIN
 EXPORT void
 dwg_free_eed (Dwg_Object *obj)
 {
@@ -481,8 +482,44 @@ dwg_free_eed (Dwg_Object *obj)
     }
 }
 
-#include "dwg.spec"
-#include "dwg2.spec"
+#endif
+
+#ifdef AEC_PLUGIN
+#  include "aec.c"
+#else
+
+#  include "dwg.spec"
+#  include "dwg2.spec"
+
+/* The AEC classes are in the aec plugin, if not built in. See aec.c.
+   Without the plugin an AEC object has no owned data, it was only created
+   by an importer. */
+#  if !defined(DEBUG_CLASSES) || defined(USE_AEC_PLUGIN)
+#    define FREE_AEC_PLUGIN
+static int
+dwg_free_AEC (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
+{
+#    ifdef USE_AEC_PLUGIN
+  if (dwg_aec_load ())
+    return dwg_aec_call ("free", dat, obj);
+#    endif
+  return obj->supertype == DWG_SUPERTYPE_ENTITY
+             ? dwg_free_UNKNOWN_ENT (dat, obj)
+             : dwg_free_UNKNOWN_OBJ (dat, obj);
+}
+
+static int
+dwg_free_AEC_private (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
+{
+#    ifdef USE_AEC_PLUGIN
+  if (dwg_aec_load ())
+    return dwg_aec_call ("free_private", dat, obj);
+#    endif
+  return obj->supertype == DWG_SUPERTYPE_ENTITY
+             ? dwg_free_UNKNOWN_ENT_private (dat, dat, dat, obj)
+             : dwg_free_UNKNOWN_OBJ_private (dat, dat, dat, obj);
+}
+#  endif
 
 // could be a hash or switch, but there are not that many DEBUGGING classes.
 // but a switch is fine, as we get all missing types in objects.inc, generated
@@ -492,17 +529,24 @@ dwg_free_variable_no_class (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
 {
   Bit_Chain *dat = &pdat;
 
-#undef DWG_ENTITY
-#undef DWG_OBJECT
-#define FREE_NOCLASS(name)                                                    \
+#  undef DWG_ENTITY
+#  undef DWG_OBJECT
+#  define FREE_NOCLASS(name)                                                    \
   case DWG_TYPE_##name:                                                       \
     return dwg_free_##name (dat, obj);
-#define DWG_ENTITY(name) FREE_NOCLASS (name)
-#define DWG_OBJECT(name) FREE_NOCLASS (name)
+#  define DWG_ENTITY(name) FREE_NOCLASS (name)
+#  define DWG_OBJECT(name) FREE_NOCLASS (name)
 
   switch (obj->fixedtype)
     {
-#include "objects.inc"
+#  include "objects.inc"
+#  ifdef FREE_AEC_PLUGIN
+#    undef FREE_NOCLASS
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_AEC (dat, obj);
+#  endif
+#  include "aec.inc"
 
     case DWG_TYPE_FREED:
       break; // already freed
@@ -516,9 +560,9 @@ dwg_free_variable_no_class (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
                  dwg_type_name (obj->fixedtype), (int)obj->fixedtype);
     }
 
-#undef DWG_ENTITY
-#undef DWG_OBJECT
-#undef FREE_NOCLASS
+#  undef DWG_ENTITY
+#  undef DWG_OBJECT
+#  undef FREE_NOCLASS
 
   return DWG_ERR_UNHANDLEDCLASS;
 }
@@ -604,17 +648,24 @@ dwg_free_variable_type_private (Dwg_Object *restrict obj)
   Dwg_Data *restrict dwg = obj->parent;
   Bit_Chain *dat = &pdat;
 
-#undef DWG_ENTITY
-#undef DWG_OBJECT
-#define FREE_NOCLASS(name)                                                    \
+#  undef DWG_ENTITY
+#  undef DWG_OBJECT
+#  define FREE_NOCLASS(name)                                                    \
   case DWG_TYPE_##name:                                                       \
     return dwg_free_##name##_private (dat, dat, dat, obj);
-#define DWG_ENTITY(name) FREE_NOCLASS (name)
-#define DWG_OBJECT(name) FREE_NOCLASS (name)
+#  define DWG_ENTITY(name) FREE_NOCLASS (name)
+#  define DWG_OBJECT(name) FREE_NOCLASS (name)
 
   switch (obj->fixedtype)
     {
-#include "objects.inc"
+#  include "objects.inc"
+#  ifdef FREE_AEC_PLUGIN
+#    undef FREE_NOCLASS
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_AEC_private (dat, obj);
+#  endif
+#  include "aec.inc"
 
     case DWG_TYPE_FREED:
       break; // already freed
@@ -628,9 +679,9 @@ dwg_free_variable_type_private (Dwg_Object *restrict obj)
                  dwg_type_name (obj->fixedtype), (int)obj->fixedtype);
     }
 
-#undef DWG_ENTITY
-#undef DWG_OBJECT
-#undef FREE_NOCLASS
+#  undef DWG_ENTITY
+#  undef DWG_OBJECT
+#  undef FREE_NOCLASS
 
   return DWG_ERR_UNHANDLEDCLASS;
 }
@@ -1741,7 +1792,7 @@ dwg_free_acds_private (Dwg_Data *dwg)
   BITCODE_RL rcount3 = 0, rcount4, vcount;
   int error = 0;
 
-#include "acds.spec"
+#  include "acds.spec"
   // clang-format on
   return error;
 }
@@ -1777,7 +1828,7 @@ dwg_free (Dwg_Data *dwg)
           loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
           pdat.opts = dwg->opts;
         }
-#ifdef USE_TRACING
+#  ifdef USE_TRACING
       /* Before starting, set the logging level, but only do so once.  */
       if (!env_var_checked_p)
         {
@@ -1786,7 +1837,7 @@ dwg_free (Dwg_Data *dwg)
             loglevel = atoi (probe);
           env_var_checked_p = 1;
         }
-#endif /* USE_TRACING */
+#  endif /* USE_TRACING */
       LOG_INFO ("\n============\ndwg_free\n");
       // copied table fields have duplicate pointers, but are freed only once
       for (i = 0; i < dwg->num_objects; ++i)
@@ -1857,8 +1908,10 @@ dwg_free (Dwg_Data *dwg)
       dwg->num_objects = dwg->num_classes = dwg->num_object_refs = 0;
       FREE_IF (dwg->object_ordered_ref);
       dwg->num_object_ordered_refs = 0;
-#undef FREE_IF
+#  undef FREE_IF
     }
 }
 
-#undef IS_FREE
+#  undef IS_FREE
+
+#endif /* AEC_PLUGIN */

@@ -26,6 +26,7 @@
 #include "bits.h"
 #include "dwg.h"
 #include "decode.h"
+#include "classes.h"
 #include "print.h"
 
 #define DWG_LOGLEVEL DWG_LOGLEVEL_TRACE
@@ -398,8 +399,12 @@ static BITCODE_BL rcount1, rcount2;
   return 0;                                                                   \
   }
 
-#include "dwg.spec"
-#include "dwg2.spec"
+#ifdef AEC_PLUGIN
+#  include "aec.c"
+#else
+
+#  include "dwg.spec"
+#  include "dwg2.spec"
 
 /* Returns 0 on success
    Dispatches on the variable types.
@@ -660,4 +665,6 @@ dwg_print_object (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
   return DWG_ERR_UNHANDLEDCLASS;
 }
 
-#undef IS_PRINT
+#  undef IS_PRINT
+
+#endif /* AEC_PLUGIN */

@@ -36,6 +36,21 @@
 #include <time.h>
 #include "dwg.h"
 
+/* With a shared library the AEC classes are in the aec plugin, which is
+   loaded with the first AEC object. The static library has them built in.
+   See aec.c */
+#if defined USE_AEC_PLUGIN && !defined PIC && !defined AEC_PLUGIN
+#  undef USE_AEC_PLUGIN
+#endif
+/* The aec plugin only uses some of the helpers of each action */
+#if defined AEC_PLUGIN && defined __GNUC__
+#  pragma GCC diagnostic ignored "-Wunused-function"
+#endif
+/* Changes with the version and the size of the common structs */
+#define DWG_AEC_ABI                                                           \
+  (LIBREDWG_VERSION * 0x100000UL + sizeof (Dwg_Data) * 0x100UL               \
+   + sizeof (Dwg_Object))
+
 // #pragma pack()
 //  use as printf("%" PRIuSIZE ", size)
 #ifndef PRI_SIZE_T_MODIFIER
@@ -548,7 +563,7 @@ typedef enum DWG_BITS
 #ifndef COMMON_C
 extern const char version_codes[DWG_VERSIONS][7];
 extern const char *dwg_bits_name[];
-extern const unsigned char dwg_bits_size[];
+EXPORT extern const unsigned char dwg_bits_size[];
 #  ifndef DYNAPI_TEST_C
 extern const struct dwg_versions dwg_versions[DWG_VERSIONS];
 #  endif
@@ -742,11 +757,12 @@ Dwg_Version_Type dwg_version_hdr_type2 (const char *hdr,
 struct tm *cvt_TIMEBLL (struct tm *tm, BITCODE_TIMEBLL date) __nonnull_all;
 
 /* Exported functions not in the API */
-const char *dwg_ref_tblname (const Dwg_Data *restrict dwg,
-                             Dwg_Object_Ref *restrict ref,
-                             int *alloced) __nonnull_all;
-const char *dwg_ref_objname (const Dwg_Data *restrict dwg,
-                             Dwg_Object_Ref *restrict ref) __nonnull_all;
+EXPORT const char *dwg_ref_tblname (const Dwg_Data *restrict dwg,
+                                    Dwg_Object_Ref *restrict ref,
+                                    int *alloced) __nonnull_all;
+EXPORT const char *
+dwg_ref_objname (const Dwg_Data *restrict dwg,
+                 Dwg_Object_Ref *restrict ref) __nonnull_all;
 
 int dwg_sections_init (Dwg_Data *dwg) __nonnull_all;
 

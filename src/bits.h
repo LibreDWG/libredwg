@@ -98,12 +98,12 @@ typedef struct _bit_chain
 /* Functions for raw data manipulations.
  */
 void bit_advance_position (Bit_Chain *dat, long advance);
-size_t bit_position (Bit_Chain *dat);
-void bit_set_position (Bit_Chain *dat, size_t bitpos);
+EXPORT size_t bit_position (Bit_Chain *dat);
+EXPORT void bit_set_position (Bit_Chain *dat, size_t bitpos);
 void bit_reset_chain (Bit_Chain *dat);
 
-BITCODE_B bit_read_B (Bit_Chain *dat);
-void bit_write_B (Bit_Chain *dat, unsigned char value);
+EXPORT BITCODE_B bit_read_B (Bit_Chain *dat);
+EXPORT void bit_write_B (Bit_Chain *dat, unsigned char value);
 
 BITCODE_BB bit_read_BB (Bit_Chain *dat);
 void bit_write_BB (Bit_Chain *dat, unsigned char value);
@@ -111,11 +111,11 @@ void bit_write_BB (Bit_Chain *dat, unsigned char value);
 BITCODE_4BITS bit_read_4BITS (Bit_Chain *dat);
 void bit_write_4BITS (Bit_Chain *dat, unsigned char value);
 
-BITCODE_RC bit_read_RC (Bit_Chain *dat);
-void bit_write_RC (Bit_Chain *dat, unsigned char value);
+EXPORT BITCODE_RC bit_read_RC (Bit_Chain *dat);
+EXPORT void bit_write_RC (Bit_Chain *dat, unsigned char value);
 
 BITCODE_RS bit_read_RS (Bit_Chain *dat);
-void bit_write_RS (Bit_Chain *dat, BITCODE_RS value);
+EXPORT void bit_write_RS (Bit_Chain *dat, BITCODE_RS value);
 BITCODE_BS bit_read_RS_BE (Bit_Chain *dat);
 void bit_write_RS_BE (Bit_Chain *dat, BITCODE_BS value);
 
@@ -127,20 +127,20 @@ void bit_write_RL_BE (Bit_Chain *dat, BITCODE_RL value);
 BITCODE_RLL bit_read_RLL (Bit_Chain *dat);
 BITCODE_RLL bit_read_RLL_BE (Bit_Chain *dat);
 #define bit_read_RLLd(dat) (BITCODE_RLLd) bit_read_RLL (dat)
-void bit_write_RLL (Bit_Chain *dat, BITCODE_RLL value);
+EXPORT void bit_write_RLL (Bit_Chain *dat, BITCODE_RLL value);
 #define bit_write_RLLd(dat, value) bit_write_RLL (dat, (BITCODE_RLL)value)
 void bit_write_RLL_BE (Bit_Chain *dat, BITCODE_RLL value);
 
-BITCODE_RD bit_read_RD (Bit_Chain *dat);
-void bit_write_RD (Bit_Chain *dat, BITCODE_RD value);
+EXPORT BITCODE_RD bit_read_RD (Bit_Chain *dat);
+EXPORT void bit_write_RD (Bit_Chain *dat, BITCODE_RD value);
 
 /* Functions for manipulating compacted data
  */
-BITCODE_BS bit_read_BS (Bit_Chain *dat);
-void bit_write_BS (Bit_Chain *dat, BITCODE_BS value);
+EXPORT BITCODE_BS bit_read_BS (Bit_Chain *dat);
+EXPORT void bit_write_BS (Bit_Chain *dat, BITCODE_BS value);
 
-BITCODE_BL bit_read_BL (Bit_Chain *dat);
-void bit_write_BL (Bit_Chain *dat, BITCODE_BL value);
+EXPORT BITCODE_BL bit_read_BL (Bit_Chain *dat);
+EXPORT void bit_write_BL (Bit_Chain *dat, BITCODE_BL value);
 #define bit_read_BLd(dat) (BITCODE_BLd) bit_read_BL (dat)
 void bit_write_BLd (Bit_Chain *dat, BITCODE_BLd value);
 
@@ -157,8 +157,8 @@ BITCODE_BLL bit_read_3BLL (Bit_Chain *dat); /*unused but as documented*/
 void bit_write_3BLL (Bit_Chain *dat, BITCODE_BLL value);
 #endif
 
-BITCODE_BD bit_read_BD (Bit_Chain *dat);
-void bit_write_BD (Bit_Chain *dat, BITCODE_BD value);
+EXPORT BITCODE_BD bit_read_BD (Bit_Chain *dat);
+EXPORT void bit_write_BD (Bit_Chain *dat, BITCODE_BD value);
 
 BITCODE_MC bit_read_MC (Bit_Chain *dat);
 void bit_write_MC (Bit_Chain *dat, BITCODE_MC value);
@@ -182,7 +182,7 @@ BITCODE_BT bit_read_BT (Bit_Chain *dat);
 void bit_write_BT (Bit_Chain *dat, double value);
 
 int bit_read_H (Bit_Chain *restrict dat, Dwg_Handle *restrict handle);
-void bit_write_H (Bit_Chain *restrict dat, Dwg_Handle *restrict handle);
+EXPORT void bit_write_H (Bit_Chain *restrict dat, Dwg_Handle *restrict handle);
 void bit_H_to_dat (Bit_Chain *restrict dat, Dwg_Handle *restrict handle);
 
 uint16_t bit_read_CRC (Bit_Chain *dat);
@@ -201,13 +201,13 @@ int bit_read_fixed (Bit_Chain *restrict dat, BITCODE_RC *restrict dest,
                     size_t length);
 
 /* read fixed-length ASCII string */
-BITCODE_TF bit_read_TF (Bit_Chain *dat, size_t length) ATTRIBUTE_MALLOC;
+EXPORT BITCODE_TF bit_read_TF (Bit_Chain *dat, size_t length) ATTRIBUTE_MALLOC;
 BITCODE_TF bit_read_bits (Bit_Chain *dat, size_t bits) ATTRIBUTE_MALLOC;
 void bit_write_bits (Bit_Chain *restrict dat, BITCODE_TF restrict bits,
                      size_t numbits);
 
-void bit_write_TF (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
-                   size_t length);
+EXPORT void bit_write_TF (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
+                          size_t length);
 /** Write fixed-length text from variable length string
     (possibly downgraded from shorter string).
  */
@@ -215,12 +215,12 @@ void bit_write_TFv (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
                     size_t length);
 
 /* read ASCII string, with length as BS */
-BITCODE_TV bit_read_TV (Bit_Chain *restrict dat);
+EXPORT BITCODE_TV bit_read_TV (Bit_Chain *restrict dat);
 
 void bit_write_TV (Bit_Chain *restrict dat, BITCODE_TV restrict value);
 
 /* read UCS-2 string, with length as BS */
-BITCODE_TU bit_read_TU (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+EXPORT BITCODE_TU bit_read_TU (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
 BITCODE_TU bit_read_TU_len (Bit_Chain *restrict dat,
                             unsigned int *lenp) ATTRIBUTE_MALLOC;
 BITCODE_TU bit_read_TU_size (Bit_Chain *restrict dat,
@@ -242,7 +242,7 @@ void bit_write_T32 (Bit_Chain *restrict dat, BITCODE_T32 restrict value);
 void bit_write_TU32 (Bit_Chain *restrict dat, BITCODE_TU32 restrict value);
 
 BITCODE_T bit_read_T (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
-void bit_write_T (Bit_Chain *restrict dat, BITCODE_T restrict chain);
+EXPORT void bit_write_T (Bit_Chain *restrict dat, BITCODE_T restrict chain);
 
 /* Converts UCS-2 to ASCII (with \U+XXXX), returning a copy. */
 EXPORT char *bit_embed_TU (BITCODE_TU restrict wstr) ATTRIBUTE_MALLOC;
@@ -323,8 +323,8 @@ EXPORT BITCODE_TU bit_utf8_to_TU (char *restrict str,
 EXPORT const char *bit_u_expand (const char *src);
 
 /* compare an ASCII/TU string to ASCII name */
-int bit_eq_T (Bit_Chain *restrict dat, const BITCODE_T restrict str1,
-              const char *restrict str2);
+EXPORT int bit_eq_T (Bit_Chain *restrict dat, const BITCODE_T restrict str1,
+                     const char *restrict str2);
 /* compare an ASCII/utf-8 string to a r2007+ name */
 int bit_eq_TU (const char *str, BITCODE_TU restrict wstr);
 /* check if the string (ascii or unicode) is empty */
@@ -337,15 +337,15 @@ void bit_write_TIMEBLL (Bit_Chain *dat, BITCODE_TIMEBLL date);
 BITCODE_TIMERLL bit_read_TIMERLL (Bit_Chain *dat);
 void bit_write_TIMERLL (Bit_Chain *dat, BITCODE_TIMERLL date);
 
-int bit_read_CMC (Bit_Chain *dat, Bit_Chain *str_dat,
-                  Dwg_Color *restrict color);
-void bit_write_CMC (Bit_Chain *dat, Bit_Chain *str_dat,
-                    Dwg_Color *restrict color);
+EXPORT int bit_read_CMC (Bit_Chain *dat, Bit_Chain *str_dat,
+                         Dwg_Color *restrict color);
+EXPORT void bit_write_CMC (Bit_Chain *dat, Bit_Chain *str_dat,
+                           Dwg_Color *restrict color);
 // The nearest ACI palette index 1-255 for a 24bit rgb
 BITCODE_BS bit_nearest_aci (const BITCODE_BL rgb);
 // Convert from truecolor (r2004+) to palette (-r2000)
-void bit_downconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color);
-void bit_upconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color);
+EXPORT void bit_downconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color);
+EXPORT void bit_upconvert_CMC (Bit_Chain *dat, Dwg_Color *restrict color);
 
 void bit_read_ENC (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
                    Dwg_Color *restrict color);
@@ -355,11 +355,11 @@ void bit_write_ENC (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
 int bit_search_sentinel (Bit_Chain *dat, const unsigned char sentinel[16]);
 
 void bit_chain_init (Bit_Chain *dat, const size_t size);
-void bit_chain_init_dat (Bit_Chain *restrict dat, const size_t size,
-                         const Bit_Chain *restrict from_dat);
+EXPORT void bit_chain_init_dat (Bit_Chain *restrict dat, const size_t size,
+                                const Bit_Chain *restrict from_dat);
 void bit_chain_alloc (Bit_Chain *dat);
 void bit_chain_alloc_size (Bit_Chain *dat, const size_t size);
-void bit_chain_free (Bit_Chain *dat);
+EXPORT void bit_chain_free (Bit_Chain *dat);
 // after bit_chain_init
 // The DWG_OPTS_MMAP bit is never inherited: only the top-level chain created
 // by dat_mmap_file() / the read path owns its mapping.  Sub-chains and
@@ -380,19 +380,19 @@ void bit_fprint_bits (FILE *fp, unsigned char *bits, size_t bitsize);
 void bit_explore_chain (Bit_Chain *dat, size_t from, size_t size);
 
 BITCODE_BD bit_nan (void);
-int bit_isnan (BITCODE_BD number);
+EXPORT int bit_isnan (BITCODE_BD number);
 
 // which would require different text sizes and recalc.
 bool does_cross_unicode_datversion (Bit_Chain *restrict dat);
 /* Copy the whole content of tmp_data to dat, and reset tmp_dat */
-void bit_copy_chain (Bit_Chain *restrict orig_dat,
-                     Bit_Chain *restrict tmp_dat);
+EXPORT void bit_copy_chain (Bit_Chain *restrict orig_dat,
+                            Bit_Chain *restrict tmp_dat);
 
 // for in_dxf and in_json
 size_t in_hex2bin (unsigned char *restrict dest, char *restrict src,
                    size_t destlen) __nonnull_all;
 
 // if there's a high char (> 0x7f)
-bool bit_TF_contains_high (char *s, size_t len);
+EXPORT bool bit_TF_contains_high (char *s, size_t len);
 
 #endif // BITS_H

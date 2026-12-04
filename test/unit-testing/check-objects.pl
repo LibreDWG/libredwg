@@ -15,20 +15,23 @@ $v++ if shift eq '-v';
 my $objfile  = dirname(__FILE__) . "/../../src/objects.inc";
 my $makefile = dirname(__FILE__) . "/Makefile.am";
 my $fail;
-open my $fo, "<", $objfile or die "$objfile not found: $!";
 my %o;
 
-while (<$fo>) {
-    if (/^DWG_(?:ENTITY|OBJECT)\s+\((.+)\)/) {
-        my $s = $1;
-        if ( $s =~ /^_/ ) {    # _3DFACE, ...
-            $s = substr( $s, 1 );
+# with the AEC objects
+for my $f ( $objfile, dirname(__FILE__) . "/../../src/aec.inc" ) {
+    open my $fo, "<", $f or die "$f not found: $!";
+    while (<$fo>) {
+        if (/^DWG_(?:ENTITY|OBJECT)\s+\((.+)\)/) {
+            my $s = $1;
+            if ( $s =~ /^_/ ) {    # _3DFACE, ...
+                $s = substr( $s, 1 );
+            }
+            warn "ok $s in objects.inc\n" if $v;
+            $o{$s}++;
         }
-        warn "ok $s in objects.inc\n" if $v;
-        $o{$s}++;
     }
+    close $fo;
 }
-close $fo;
 
 # there must be at least 100 objects and makefile keys
 my $len_o = scalar keys %o;

@@ -466,6 +466,25 @@ AC_ARG_ENABLE([debug],AS_HELP_STRING([--enable-debug],[
   AC_SUBST(DEBUG_CLASSES, 0)])
 AM_CONDITIONAL([ENABLE_DEBUG], [test x$enable_debug = xyes])
 
+dnl With a shared library the AEC classes are in the aec plugin, the
+dnl shared library libredwg-aec, which libredwg loads with the first AEC
+dnl object. The static library has them built in. See src/aec.c
+use_aec_plugin=no
+if test x$enable_debug = xyes && test x$enable_shared = xyes; then
+  case $host_os in
+    mingw*|cygwin*|msys*) use_aec_plugin=yes ;;
+    *) AC_SEARCH_LIBS([dlopen],[dl],[use_aec_plugin=yes])
+       AC_CHECK_FUNCS([dladdr]) ;;
+  esac
+fi
+AC_MSG_CHECKING([for the aec plugin])
+AC_MSG_RESULT([$use_aec_plugin])
+if test x$use_aec_plugin = xyes; then
+  AC_DEFINE([USE_AEC_PLUGIN],1,
+    [Define to 1 if the AEC classes are in the aec plugin libredwg-aec.])
+fi
+AM_CONDITIONAL([USE_AEC_PLUGIN], [test x$use_aec_plugin = xyes])
+
 AX_ADD_FORTIFY_SOURCE
 AX_C_RESTRICT
 
