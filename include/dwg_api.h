@@ -9066,6 +9066,11 @@ extern "C"
   dwg_object_polyline_2d_get_bulges (const dwg_object *restrict obj,
                                      int *restrict error) __nonnull ((2));
 
+  /// The start and end widths of the vertices of a 2D polyline.
+  EXPORT Dwg_LWPOLYLINE_width *
+  dwg_object_polyline_2d_get_widths (const dwg_object *restrict obj,
+                                     int *restrict error) __nonnull ((2));
+
   EXPORT BITCODE_RC *
   dwg_object_polyline_2d_get_flags (const dwg_object *restrict obj,
                                     int *restrict error) __nonnull ((2));
