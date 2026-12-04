@@ -79,6 +79,40 @@ EXPORT int bulge_split (BITCODE_2BD *pts, const int num_pts,
                         const BITCODE_2BD p1, const BITCODE_2BD p2,
                         const double bulge) __nonnull ((1));
 
+// A band of a wide polyline, in its OCS: a straight segment is the
+// quadrilateral q of its corners, left start, left end, right end and right
+// start; a bulged segment the band of its arc around the center, from the
+// start angle by the signed sweep, between its left and its right edge of
+// the radii radius -+ width/2 at its start [0] and at its end [1], linear
+// in the angle.  A radius below 0 is on the other side of the center.
+typedef struct _dwg_polyline_band
+{
+  int is_arc;
+  BITCODE_2DPOINT q[4];
+  BITCODE_2DPOINT dir; // the unit direction of a straight segment
+  BITCODE_2DPOINT center;
+  double left_radius[2], right_radius[2], start_angle, sweep;
+} Dwg_Polyline_Band;
+// The bands of a wide polyline, of the start and end widths of its
+// vertices, or of the constant width w if widths is NULL, straight bands
+// joined by their miter up to the limit 4, as AutoCAD.  Returns their
+// number, in a malloc'ed array, or 0.
+EXPORT int polyline_width_bands (const BITCODE_2DPOINT *pts,
+                                 const double *bulges,
+                                 const Dwg_LWPOLYLINE_width *widths,
+                                 const BITCODE_BL n, const int closed,
+                                 const double w, Dwg_Polyline_Band **bands)
+    __nonnull ((1, 7));
+// The most curves of spiral_arc_to_bezier: a full turn in 30 degrees
+#define SPIRAL_MAX_CURVES 12
+// The arc of the spiral c + r(t) (cos t, sin t), r linear in t from r0 at
+// t0 to r1 at t0 + sweep, as k <= SPIRAL_MAX_CURVES cubic Beziers, 3k+1
+// points.  Returns k.
+EXPORT int spiral_arc_to_bezier (const BITCODE_2DPOINT c, const double r0,
+                                 const double r1, const double t0,
+                                 double sweep, BITCODE_2DPOINT *pts)
+    __nonnull ((6));
+
 // The highest SPLINE degree the spline functions handle.
 #define SPLINE_MAX_DEGREE 15
 // True if the SPLINE has usable control points and knots.
