@@ -90,7 +90,7 @@ static double xf[6] = { 1, 0, 0, 1, 0, 0 };
 static double bb_xmin, bb_ymin, bb_xmax, bb_ymax;
 
 static void output_plot (Dwg_Data *dwg);
-static int output_BLOCK_HEADER (Dwg_Object_Ref *ref);
+static int output_BLOCK_HEADER (const Dwg_Object *blk);
 
 static int
 usage (void)
@@ -168,6 +168,18 @@ isnan_3RD (const BITCODE_3RD pt)
   return isnan (pt.x) || isnan (pt.y) || isnan (pt.z);
 }
 
+// The entry of a table, as the BLOCK of an INSERT or the LAYER of an
+// entity. Before R13 the reference is only its index in the table.
+static Dwg_Object *
+table_object (const BITCODE_H ref, const char *table)
+{
+  BITCODE_H hdl;
+  if (!ref || ref->obj || g_dwg.header.from_version >= R_13b1)
+    return ref ? ref->obj : NULL;
+  hdl = dwg_find_tablehandle_index (&g_dwg, ref->r11_idx, table);
+  return hdl ? dwg_ref_object (&g_dwg, hdl) : NULL;
+}
+
 static bool
 entity_invisible (Dwg_Object *obj)
 {
@@ -177,10 +189,8 @@ entity_invisible (Dwg_Object *obj)
   if (invisible)
     return true;
 
-  if (!obj->tio.entity->layer || !obj->tio.entity->layer->obj)
-    return false;
-  layer = obj->tio.entity->layer->obj;
-  if (layer->fixedtype != DWG_TYPE_LAYER)
+  layer = table_object (obj->tio.entity->layer, "LAYER");
+  if (!layer || layer->fixedtype != DWG_TYPE_LAYER)
     return false;
   _obj = layer->tio.object->tio.LAYER;
   // pre-r13 it is set if the layer color is negative
@@ -1723,6 +1733,39 @@ output_GRAPHICS (Dwg_Object *obj)
 
 static void output_attribs (Dwg_Object *obj);
 
+// The next shapes are drawn transformed by the matrix (a b c d e f) after
+// the current transformation: in libplot, or in xf while measuring the
+// bounding box. pop_transform undoes it.
+static void
+push_transform (const double a, const double b, const double c, const double d,
+                const double e, const double f, double saved[6])
+{
+  memcpy (saved, xf, sizeof xf);
+  if (measuring)
+    {
+      xf[0] = saved[0] * a + saved[2] * b;
+      xf[1] = saved[1] * a + saved[3] * b;
+      xf[2] = saved[0] * c + saved[2] * d;
+      xf[3] = saved[1] * c + saved[3] * d;
+      xf[4] = saved[0] * e + saved[2] * f + saved[4];
+      xf[5] = saved[1] * e + saved[3] * f + saved[5];
+    }
+  else
+    {
+      pl_savestate_r (plotter);
+      pl_fconcat_r (plotter, a, b, c, d, e, f);
+    }
+}
+
+static void
+pop_transform (const double saved[6])
+{
+  if (measuring)
+    memcpy (xf, saved, sizeof xf);
+  else
+    pl_restorestate_r (plotter);
+}
+
 // A block at its INSERT, or each of the cols x rows of a MINSERT: the block
 // coordinates are relative to its base point. The transformation of libplot
 // nests with savestate.
@@ -1740,8 +1783,7 @@ draw_insert (Dwg_Object *obj, const BITCODE_H block_header,
 
   if (entity_invisible (obj))
     return;
-  if (!block_header || !block_header->handleref.value
-      || !(blk = block_header->obj))
+  if (!(blk = table_object (block_header, "BLOCK")))
     return;
   if (isnan_3BD (ins) || isnan_3BD (extrusion) || isnan (rotation)
       || isnan_3BD (scale))
@@ -1777,28 +1819,11 @@ draw_insert (Dwg_Object *obj, const BITCODE_H block_header,
         const double f
             = ins_pt.y + sn * ox + cs * oy - b * base_x - d * base_y;
         double saved[6];
-        memcpy (saved, xf, sizeof xf);
-        if (measuring) // the new transformation is the local one after the old
-          {
-            xf[0] = saved[0] * a + saved[2] * b;
-            xf[1] = saved[1] * a + saved[3] * b;
-            xf[2] = saved[0] * c + saved[2] * d;
-            xf[3] = saved[1] * c + saved[3] * d;
-            xf[4] = saved[0] * e + saved[2] * f + saved[4];
-            xf[5] = saved[1] * e + saved[3] * f + saved[5];
-          }
-        else
-          {
-            pl_savestate_r (plotter);
-            pl_fconcat_r (plotter, a, b, c, d, e, f);
-          }
+        push_transform (a, b, c, d, e, f, saved);
         block_depth++;
-        output_BLOCK_HEADER (block_header);
+        output_BLOCK_HEADER (blk);
         block_depth--;
-        if (measuring)
-          memcpy (xf, saved, sizeof xf);
-        else
-          pl_restorestate_r (plotter);
+        pop_transform (saved);
       }
   output_attribs (obj);
 }
@@ -1807,8 +1832,20 @@ static void
 output_INSERT (Dwg_Object *obj)
 {
   Dwg_Entity_INSERT *insert = obj->tio.entity->tio.INSERT;
+  BITCODE_3DPOINT scale = insert->scale;
+  // before R13 a scale not stored in the DWG is 1
+  if (g_dwg.header.from_version < R_13b1)
+    {
+      const BITCODE_RS stored = obj->tio.entity->opts_r11;
+      if (!(stored & 1))
+        scale.x = 1.0;
+      if (!(stored & 2))
+        scale.y = 1.0;
+      if (!(stored & 8))
+        scale.z = 1.0;
+    }
   draw_insert (obj, insert->block_header, insert->ins_pt, insert->extrusion,
-               insert->scale, insert->rotation, 1, 1, 0.0, 0.0);
+               scale, insert->rotation, 1, 1, 0.0, 0.0);
 }
 
 static void
@@ -1847,13 +1884,28 @@ output_DIMENSION (Dwg_Object *obj)
 {
   // all DIMENSION_* have the same common fields first
   Dwg_Entity_DIMENSION_LINEAR *dim = obj->tio.entity->tio.DIMENSION_LINEAR;
+  BITCODE_3DPOINT clone, pt;
+  double saved[6];
+  int moved;
   if (entity_invisible (obj) || !dim || !dim->block)
     return;
   if (block_depth >= MAX_BLOCK_DEPTH)
     return;
+  // the block is drawn at the insertion point of the clones, in the OCS
+  clone.x = dim->clone_ins_pt.x;
+  clone.y = dim->clone_ins_pt.y;
+  clone.z = 0.0;
+  transform_OCS (&pt, clone, dim->extrusion);
+  if (isnan (pt.x) || isnan (pt.y))
+    return;
+  moved = pt.x != 0.0 || pt.y != 0.0;
+  if (moved)
+    push_transform (1.0, 0.0, 0.0, 1.0, pt.x, pt.y, saved);
   block_depth++;
-  output_BLOCK_HEADER (dim->block);
+  output_BLOCK_HEADER (table_object (dim->block, "BLOCK"));
   block_depth--;
+  if (moved)
+    pop_transform (saved);
 }
 
 /* Polylines of vertices */
@@ -2908,37 +2960,34 @@ output_object (Dwg_Object *obj)
 }
 
 static int
-output_BLOCK_HEADER (Dwg_Object_Ref *ref)
+output_BLOCK_HEADER (const Dwg_Object *blk)
 {
   Dwg_Object *obj;
   int num = 0;
 
-  if (!ref) // silently ignore empty pspaces
+  if (!blk) // silently ignore empty pspaces
     return 0;
-  if (!ref->obj)
-    return 0;
-  obj = ref->obj;
-  if (obj->type != DWG_TYPE_BLOCK_HEADER)
+  if (blk->type != DWG_TYPE_BLOCK_HEADER)
     {
       fprintf (stderr, "Argument not a BLOCK_HEADER reference\n");
       return 0;
     }
-  if (!obj->tio.object)
+  if (!blk->tio.object)
     {
       fprintf (stderr, "Found null obj->tio.object\n");
       return 0;
     }
-  if (!obj->tio.object->tio.BLOCK_HEADER)
+  if (!blk->tio.object->tio.BLOCK_HEADER)
     {
       fprintf (stderr, "Found null obj->tio.object->tio.BLOCK_HEADER\n");
       return 0;
     }
 
-  obj = get_first_owned_entity (ref->obj);
+  obj = get_first_owned_entity (blk);
   while (obj)
     {
       num += output_object (obj);
-      obj = get_next_owned_entity (ref->obj, obj);
+      obj = get_next_owned_entity (blk, obj);
     }
   return num;
 }
@@ -2951,9 +3000,9 @@ output_spaces (Dwg_Data *dwg)
   Dwg_Object_Ref *ref;
   if (!mspace && (ref = dwg_paper_space_ref (dwg)))
     num = output_BLOCK_HEADER (
-        ref); // how many paper-space entities we did print
+        ref->obj); // how many paper-space entities we did print
   if (!num && (ref = dwg_model_space_ref (dwg)))
-    output_BLOCK_HEADER (ref);
+    output_BLOCK_HEADER (ref->obj);
 }
 
 static void
