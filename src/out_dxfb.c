@@ -232,6 +232,23 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
     }                                                                           \
   }
 #define FIELD_BINARY(name, size, dxf) VALUE_BINARY (_obj->name, size, dxf)
+// R2007+ TABLE cell string values: UTF-16LE bytes, written as DXF 1, as in
+// out_dxf.c
+#define TABLE_VALUE_SIZE_DXF 0
+#define FIELD_TABLE_STRING(nam, size, dxf)                                    \
+  if (dxf)                                                                    \
+    {                                                                         \
+      const BITCODE_BL _tn = (size) / 2;                                      \
+      const unsigned char *_tb = (const unsigned char *)_obj->nam;            \
+      BITCODE_RS *_tu = (BITCODE_RS *)calloc (_tn + 1, sizeof (BITCODE_RS));  \
+      if (_tu)                                                                \
+        {                                                                     \
+          for (BITCODE_BL _ti = 0; _tb && _ti < _tn; _ti++)                   \
+            _tu[_ti] = (BITCODE_RS)(_tb[2 * _ti] | (_tb[2 * _ti + 1] << 8));  \
+          VALUE_TU (_tu, 1);                                                  \
+          free (_tu);                                                         \
+        }                                                                     \
+    }
 
 #define FIELD_VALUE(nam) _obj->nam
 #define ANYCODE -1
@@ -829,6 +846,14 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
     {                                                                         \
       for (vcount = 0; vcount < (BITCODE_BL)size; vcount++)                   \
         VALUE (_obj->nam[vcount], type, dxf);                                 \
+    }
+// with the DXF group incremented, as in out_dxf.c
+#define FIELD_VECTOR_N1(nam, type, size, dxf)                                 \
+  if (dxf && _obj->nam)                                                       \
+    {                                                                         \
+      int _dxf = dxf;                                                         \
+      for (vcount = 0; vcount < (BITCODE_BL)size; _dxf++, vcount++)           \
+        VALUE (_obj->nam[vcount], type, _dxf);                                \
     }
 #ifndef FIELD_VECTOR_TS
 #  define FIELD_VECTOR_TS(nam, type, size, dxf) FIELD_VECTOR_T (nam, type, size, dxf)
