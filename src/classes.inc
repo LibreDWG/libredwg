@@ -82,11 +82,12 @@
     UNHANDLED_CLASS_CPP(action, name, _cppname)
 #endif
 
-/* The classes of the verticals are debugging classes. With a shared library
-   they are in a plugin, which is loaded with the first of them. Without the
-   plugin they stay unhandled. See plugin.c */
-#if defined(DEBUG_CLASSES) && defined(USE_PLUGINS)
-# define PLUGIN_CLASS_IF(_plugin, _cond, action, _name, _dxfname) \
+/* The classes of the verticals. With a shared library they are in a plugin,
+   which is loaded with the first of them. Without the plugin they stay
+   unhandled. See plugin.c
+   _dxf is ALLOW_DXF, DISALLOW_DXF or DEBUGGING_DXF. */
+#ifdef USE_PLUGINS
+# define PLUGIN_CLASS_IF(_plugin, _cond, _dxf, action, _name, _dxfname) \
   if (_cond) \
     { \
       if (!dwg_plugin_load (DWG_PLUGIN_##_plugin)) \
@@ -107,19 +108,37 @@
         obj->klass = klass; \
       } \
       CHECK_OBJECT_TYPE (_name) \
-      return dwg_plugin_call (DWG_PLUGIN_##_plugin, _XSTR(action), dat, \
+      return _dxf (action, _name) \
+             dwg_plugin_call (DWG_PLUGIN_##_plugin, _XSTR(action), dat, \
                               (Dwg_Object *)obj); \
     }
+#endif
+/* Most of them are debugging classes */
+#if defined(DEBUG_CLASSES) && defined(USE_PLUGINS)
 # define PLUGIN_CLASS(_plugin, action, _name) \
     PLUGIN_CLASS_IF (_plugin, klass->dxfname && strEQc (klass->dxfname, #_name), \
-                     action, _name, _name)
+                     ALLOW_DXF, action, _name, _name)
 # define PLUGIN_CLASS_CPP_DXF(_plugin, action, _name, _dxfname, _cppname) \
-    PLUGIN_CLASS_IF (_plugin, CLASS_CPPNAME_EQ (#_cppname), action, _name, \
-                     _dxfname)
+    PLUGIN_CLASS_IF (_plugin, CLASS_CPPNAME_EQ (#_cppname), ALLOW_DXF, action, \
+                     _name, _dxfname)
 #else
 # define PLUGIN_CLASS(_plugin, action, name) DEBUGGING_CLASS(action, name)
 # define PLUGIN_CLASS_CPP_DXF(_plugin, action, name, _dxfname, _cppname) \
     DEBUGGING_CLASS_CPP_DXF(action, name, _dxfname, _cppname)
+#endif
+/* The unstable classes of a plugin are also in a release, and built in
+   without plugins. Only with all DXF groups known the DXF is allowed. */
+#ifdef USE_PLUGINS
+# define UNSTABLE_PLUGIN_CLASS(_plugin, action, _name) \
+    PLUGIN_CLASS_IF (_plugin, klass->dxfname && strEQc (klass->dxfname, #_name), \
+                     DEBUGGING_DXF, action, _name, _name)
+# define UNSTABLE_PLUGIN_CLASS_ALLOW_DXF(_plugin, action, _name) \
+    PLUGIN_CLASS_IF (_plugin, klass->dxfname && strEQc (klass->dxfname, #_name), \
+                     ALLOW_DXF, action, _name, _name)
+#else
+# define UNSTABLE_PLUGIN_CLASS(_plugin, action, name) UNSTABLE_CLASS(action, name)
+# define UNSTABLE_PLUGIN_CLASS_ALLOW_DXF(_plugin, action, name) \
+    UNSTABLE_CLASS_ALLOW_DXF(action, name)
 #endif
 /* libredwg-aec: Architecture */
 #define AEC_CLASS(action, name) PLUGIN_CLASS(AEC, action, name)
@@ -133,8 +152,10 @@
 #define AM_CLASS(action, name) PLUGIN_CLASS(AM, action, name)
 #define AM_CLASS_CPP_DXF(action, name, _dxfname, _cppname) \
     PLUGIN_CLASS_CPP_DXF(AM, action, name, _dxfname, _cppname)
-/* libredwg-acid: Inventor */
-#define ACID_CLASS(action, name) PLUGIN_CLASS(ACID, action, name)
+/* libredwg-acid: Inventor. Not only for debugging */
+#define ACID_CLASS(action, name) UNSTABLE_PLUGIN_CLASS(ACID, action, name)
+#define ACID_CLASS_ALLOW_DXF(action, name) \
+    UNSTABLE_PLUGIN_CLASS_ALLOW_DXF(ACID, action, name)
 
 /* The C++ class name is a string of any encoding (TU with r2007+) */
 #define CLASS_CPPNAME_EQ(name)                                                \
@@ -679,7 +700,7 @@ ACAD_PROXY_OBJECT_WRAPPER
   ACID_CLASS          (ACTION, ACIDINTERNALVERSION)
   ACID_CLASS          (ACTION, ACIDMAPPINGS)
   ACID_CLASS          (ACTION, ACIDOBJECTTONOTIFY)
-  ACID_CLASS          (ACTION, ACIDSTREAM)
+  ACID_CLASS_ALLOW_DXF (ACTION, ACIDSTREAM) /* the only one with DXF groups */
   ACID_CLASS          (ACTION, ACIDVERSION)
   AM_CLASS            (ACTION, ACIMDBLSTATICVAR)
   AM_CLASS            (ACTION, ACIMINTSTATICVAR)

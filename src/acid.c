@@ -22,6 +22,8 @@
  * shared library libredwg-acid, which libredwg loads with the first ACID
  * object, see plugin.c. The static libredwg has the ACID classes built in,
  * via dwg2.spec.
+ * The ACID classes are unstable, so this is also in a release, other than
+ * the plugins with debugging classes.
  * The ACID classes need no macros of their own, only the ones of the specs.
  */
 
