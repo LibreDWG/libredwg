@@ -237,7 +237,7 @@ BITCODE_TU bit_read_TU_size (Bit_Chain *restrict dat,
                              unsigned int len) ATTRIBUTE_MALLOC;
 
 /* read wide text, with length as BS */
-BITCODE_T bit_read_T_TU (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
+EXPORT BITCODE_T bit_read_T_TU (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
 /* read wide text, with length as RS */
 BITCODE_T bit_read_T_TU16 (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
 /* read text, with length as RS. wide since r2007 */
@@ -252,7 +252,8 @@ BITCODE_TU32 bit_read_TU32 (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
 void bit_write_TU (Bit_Chain *restrict dat, BITCODE_TU restrict value);
 void bit_write_TU16 (Bit_Chain *restrict dat, BITCODE_TU restrict value);
 /* These convert the string to the target encoding if needed */
-void bit_write_T_TU (Bit_Chain *restrict dat, const BITCODE_T restrict s);
+EXPORT void bit_write_T_TU (Bit_Chain *restrict dat,
+                            const BITCODE_T restrict s);
 void bit_write_T_TU16 (Bit_Chain *restrict dat, const BITCODE_T restrict s);
 void bit_write_T_TFv (Bit_Chain *restrict dat, const BITCODE_T restrict s,
                       size_t length);
