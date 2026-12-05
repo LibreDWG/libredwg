@@ -2383,14 +2383,14 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACAMCOMPENTCLONE",                                         /* 768 */
   "ACAMCONTEXT",                                              /* 769 */
   "ACAMCONTEXTMODELER",                                       /* 770 */
-  "ACAMGBOMSTANDARDANSI",                                     /* 771 */
-  "ACAMGBOMSTANDARDBSI",                                      /* 772 */
-  "ACAMGBOMSTANDARDCSN",                                      /* 773 */
-  "ACAMGBOMSTANDARDDIN",                                      /* 774 */
-  "ACAMGBOMSTANDARDGB",                                       /* 775 */
-  "ACAMGBOMSTANDARDGOST",                                     /* 776 */
-  "ACAMGBOMSTANDARDISO",                                      /* 777 */
-  "ACAMGBOMSTANDARDJIS",                                      /* 778 */
+  "ACMBOMSTANDARDANSI",                                       /* 771 */
+  "ACMBOMSTANDARDBSI",                                        /* 772 */
+  "ACMBOMSTANDARDCSN",                                        /* 773 */
+  "ACMBOMSTANDARDDIN",                                        /* 774 */
+  "ACMBOMSTANDARDGB",                                         /* 775 */
+  "ACMBOMSTANDARDGOST",                                       /* 776 */
+  "ACMBOMSTANDARDISO",                                        /* 777 */
+  "ACMBOMSTANDARDJIS",                                        /* 778 */
   "ACAMGDIMSTD",                                              /* 779 */
   "ACAMGFILTERDAT",                                           /* 780 */
   "ACAMGFILTEREDHOLECHART",                                   /* 781 */
@@ -2398,14 +2398,14 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACAMGHOLECHARTORIGIN",                                     /* 783 */
   "ACAMGHOLECHARTOVERVIEWTABLE",                              /* 784 */
   "ACAMGHOLECHARTPOINT",                                      /* 785 */
-  "ACAMGHOLECHARTSTANDARDANSI",                               /* 786 */
-  "ACAMGHOLECHARTSTANDARDBSI",                                /* 787 */
-  "ACAMGHOLECHARTSTANDARDCSN",                                /* 788 */
-  "ACAMGHOLECHARTSTANDARDDIN",                                /* 789 */
-  "ACAMGHOLECHARTSTANDARDGB",                                 /* 790 */
-  "ACAMGHOLECHARTSTANDARDGOST",                               /* 791 */
-  "ACAMGHOLECHARTSTANDARDISO",                                /* 792 */
-  "ACAMGHOLECHARTSTANDARDJIS",                                /* 793 */
+  "ACAMGHOLECHARTSTDANSI",                                    /* 786 */
+  "ACAMGHOLECHARTSTDBSI",                                     /* 787 */
+  "ACAMGHOLECHARTSTDCSN",                                     /* 788 */
+  "ACAMGHOLECHARTSTDDIN",                                     /* 789 */
+  "ACAMGHOLECHARTSTDGB",                                      /* 790 */
+  "ACAMGHOLECHARTSTDGOST",                                    /* 791 */
+  "ACAMGHOLECHARTSTDISO",                                     /* 792 */
+  "ACAMGHOLECHARTSTDJIS",                                     /* 793 */
   "ACAMGHOLECHARTSTDCSN",                                     /* 794 */
   "ACAMGHOLECHARTSTDDIN",                                     /* 795 */
   "ACAMGHOLECHARTSTDISO",                                     /* 796 */
@@ -2500,7 +2500,7 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACMDETAILSTANDARDANSI",                                    /* 885 */
   "ACMDETAILSTANDARDBSI",                                     /* 886 */
   "ACMDETAILSTANDARDCSN",                                     /* 887 */
-  "ACMDETAILSTANDARDCUSTOM",                                  /* 888 */
+  "ACMDETAILTANDARDCUSTOM",                                   /* 888 */
   "ACMDETAILSTANDARDDIN",                                     /* 889 */
   "ACMDETAILSTANDARDGB",                                      /* 890 */
   "ACMDETAILSTANDARDGOST",                                    /* 891 */
@@ -2572,19 +2572,19 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACMSECTIONSTANDARDDIN",                                    /* 957 */
   "ACMSECTIONSTANDARDISO",                                    /* 958 */
   "ACMSECTIONSTANDARDISO2001",                                /* 959 */
-  "ACMSECTIONSYMSTANDARDANSI",                                /* 960 */
-  "ACMSECTIONSYMSTANDARDBSI",                                 /* 961 */
-  "ACMSECTIONSYMSTANDARDBSI2001",                             /* 962 */
-  "ACMSECTIONSYMSTANDARDCSN",                                 /* 963 */
-  "ACMSECTIONSYMSTANDARDCSN2002",                             /* 964 */
-  "ACMSECTIONSYMSTANDARDCustom",                              /* 965 */
-  "ACMSECTIONSYMSTANDARDDIN",                                 /* 966 */
-  "ACMSECTIONSYMSTANDARDGB",                                  /* 967 */
-  "ACMSECTIONSYMSTANDARDGB1998",                              /* 968 */
-  "ACMSECTIONSYMSTANDARDGOST",                                /* 969 */
-  "ACMSECTIONSYMSTANDARDISO",                                 /* 970 */
-  "ACMSECTIONSYMSTANDARDISO2001",                             /* 971 */
-  "ACMSECTIONSYMSTANDARDJIS",                                 /* 972 */
+  "ACMSECTIONSTANDARDANSI",                                   /* 960 */
+  "ACMSECTIONSTANDARDBSI",                                    /* 961 */
+  "ACMSECTIONSTANDARDBSI2001",                                /* 962 */
+  "ACMSECTIONSTANDARDCSN",                                    /* 963 */
+  "ACMSECTIONSTANDARDCSN2002",                                /* 964 */
+  "ACMSECTIONSTANDARDCUSTOM",                                 /* 965 */
+  "ACMSECTIONSTANDARDDIN",                                    /* 966 */
+  "ACMSECTIONSTANDARDGB",                                     /* 967 */
+  "ACMSECTIONSTANDARDGB1998",                                 /* 968 */
+  "ACMSECTIONSTANDARDGOST",                                   /* 969 */
+  "ACMSECTIONSTANDARDISO",                                    /* 970 */
+  "ACMSECTIONSTANDARDISO2001",                                /* 971 */
+  "ACMSECTIONSTANDARDJIS",                                    /* 972 */
   "ACMSTANDARDANSI",                                          /* 973 */
   "ACMSTANDARDBSI",                                           /* 974 */
   "ACMSTANDARDCSN",                                           /* 975 */
@@ -2600,19 +2600,19 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACMSURFSTANDARDISO",                                       /* 985 */
   "ACMSURFSTANDARDISO2002",                                   /* 986 */
   "ACMSURFSYM",                                               /* 987 */
-  "ACMSURFTEXTSTANDARDANSI",                                  /* 988 */
-  "ACMSURFTEXTSTANDARDBSI",                                   /* 989 */
-  "ACMSURFTEXTSTANDARDBSI2002",                               /* 990 */
-  "ACMSURFTEXTSTANDARDCSN",                                   /* 991 */
-  "ACMSURFTEXTSTANDARDDIN",                                   /* 992 */
-  "ACMSURFTEXTSTANDARDDIN2002",                               /* 993 */
-  "ACMSURFTEXTSTANDARDGB",                                    /* 994 */
-  "ACMSURFTEXTSTANDARDGOST",                                  /* 995 */
-  "ACMSURFTEXTSTANDARDGOST2002",                              /* 996 */
-  "ACMSURFTEXTSTANDARDISO",                                   /* 997 */
-  "ACMSURFTEXTSTANDARDISO2002",                               /* 998 */
-  "ACMSURFTEXTSTANDARDJIS",                                   /* 999 */
-  "ACMSURFTEXTSTANDARDJIS2003",                               /* 1000 */
+  "ACMSURFSTANDARDANSI",                                      /* 988 */
+  "ACMSURFSTANDARDBSI",                                       /* 989 */
+  "ACMSURFSTANDARDBSI2002",                                   /* 990 */
+  "ACMSURFSTANDARDCSN",                                       /* 991 */
+  "ACMSURFSTANDARDDIN",                                       /* 992 */
+  "ACMSURFSTANDARDDIN2002",                                   /* 993 */
+  "ACMSURFSTANDARDGB",                                        /* 994 */
+  "ACMSURFSTANDARDGOST",                                      /* 995 */
+  "ACMSURFSTANDARDGOST2002",                                  /* 996 */
+  "ACMSURFSTANDARDISO",                                       /* 997 */
+  "ACMSURFSTANDARDISO2002",                                   /* 998 */
+  "ACMSURFSTANDARDJIS",                                       /* 999 */
+  "ACMSURFSTANDARDJIS2003",                                   /* 1000 */
   "ACMTAPERSTANDARDANSI",                                     /* 1001 */
   "ACMTAPERSTANDARDBSI",                                      /* 1002 */
   "ACMTAPERSTANDARDCSN",                                      /* 1003 */
@@ -2629,14 +2629,14 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACMTHREADLINESTANDARDGB",                                  /* 1014 */
   "ACMTHREADLINESTANDARDISO",                                 /* 1015 */
   "ACMTHREADLINESTANDARDJIS",                                 /* 1016 */
-  "ACMWELDINGSTANDARDANSI",                                   /* 1017 */
-  "ACMWELDINGSTANDARDBSI",                                    /* 1018 */
-  "ACMWELDINGSTANDARDCSN",                                    /* 1019 */
-  "ACMWELDINGSTANDARDDIN",                                    /* 1020 */
-  "ACMWELDINGSTANDARDGB",                                     /* 1021 */
-  "ACMWELDINGSTANDARDGOST",                                   /* 1022 */
-  "ACMWELDINGSTANDARDISO",                                    /* 1023 */
-  "ACMWELDINGSTANDARDJIS",                                    /* 1024 */
+  "ACMWELDSTANDARDANSI",                                      /* 1017 */
+  "ACMWELDSTANDARDBSI",                                       /* 1018 */
+  "ACMWELDSTANDARDCSN",                                       /* 1019 */
+  "ACMWELDSTANDARDDIN",                                       /* 1020 */
+  "ACMWELDSTANDARDGB",                                        /* 1021 */
+  "ACMWELDSTANDARDGOST",                                      /* 1022 */
+  "ACMWELDSTANDARDISO",                                       /* 1023 */
+  "ACMWELDSTANDARDJIS",                                       /* 1024 */
   "ACMWELDSTANDARDANSI",                                      /* 1025 */
   "ACMWELDSTANDARDCSN",                                       /* 1026 */
   "ACMWELDSTANDARDDIN",                                       /* 1027 */
@@ -3746,7 +3746,7 @@ static const char *_dwg_dxfnames_variable[] = {
   "IRD_OBJ_RECORD",                                           /* 2131 */
   "MAPFSMRVOBJECT",                                           /* 2132 */
   "MAPGWSUNDOOBJECT",                                         /* 2133 */
-  "MAPIAMMODULE",                                             /* 2134 */
+  "MAPIAMMOUDLE",                                             /* 2134 */
   "MAPIAMMOUDLE",                                             /* 2135 */
   "MAPMETADATAOBJECT",                                        /* 2136 */
   "MAPRESOURCEMANAGEROBJECT",                                 /* 2137 */
