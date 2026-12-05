@@ -86,6 +86,7 @@ PERL_sources =  $(top_srcdir)/bindings/dwg.i \
 		$(top_srcdir)/include/dwg-aec.h \
 		$(top_srcdir)/include/dwg-aecc.h \
 		$(top_srcdir)/include/dwg-am.h \
+		$(top_srcdir)/include/dwg-acid.h \
 		$(top_srcdir)/include/dwg_api.h \
 		$(top_srcdir)/src/dwg_api.c \
 		$(top_srcdir)/src/dwg.c

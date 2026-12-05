@@ -133,6 +133,8 @@
 #define AM_CLASS(action, name) PLUGIN_CLASS(AM, action, name)
 #define AM_CLASS_CPP_DXF(action, name, _dxfname, _cppname) \
     PLUGIN_CLASS_CPP_DXF(AM, action, name, _dxfname, _cppname)
+/* libredwg-acid: Inventor */
+#define ACID_CLASS(action, name) PLUGIN_CLASS(ACID, action, name)
 
 /* The C++ class name is a string of any encoding (TU with r2007+) */
 #define CLASS_CPPNAME_EQ(name)                                                \
@@ -673,6 +675,12 @@ ACAD_PROXY_OBJECT_WRAPPER
   UNHANDLED_CLASS     (ACTION, ACDB_PROXY_ENTITY_DATA)
   AM_CLASS            (ACTION, ACGREFACADMASTER)
   AM_CLASS            (ACTION, ACGREFMASTER)
+  ACID_CLASS          (ACTION, ACIDCOMPLEXENTITY)
+  ACID_CLASS          (ACTION, ACIDINTERNALVERSION)
+  ACID_CLASS          (ACTION, ACIDMAPPINGS)
+  ACID_CLASS          (ACTION, ACIDOBJECTTONOTIFY)
+  ACID_CLASS          (ACTION, ACIDSTREAM)
+  ACID_CLASS          (ACTION, ACIDVERSION)
   AM_CLASS            (ACTION, ACIMDBLSTATICVAR)
   AM_CLASS            (ACTION, ACIMINTSTATICVAR)
   AM_CLASS            (ACTION, ACIMINTSYSVAR)

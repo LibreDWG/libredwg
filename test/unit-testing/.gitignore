@@ -80,6 +80,12 @@
 /index
 /insert
 /acidblockreference
+/acidcomplexentity
+/acidinternalversion
+/acidmappings
+/acidobjecttonotify
+/acidstream
+/acidversion
 /large_radial_dimension
 /layer
 /layer_control

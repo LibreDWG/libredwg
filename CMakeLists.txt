@@ -245,6 +245,7 @@ set(libredwg_HEADERS
     include/dwg-aec.h
     include/dwg-aecc.h
     include/dwg-am.h
+    include/dwg-acid.h
     include/dwg_api.h)
 
 if(NOT LIBREDWG_DISABLE_JSON)

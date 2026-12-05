@@ -341,6 +341,12 @@ testobjects = \
 #     and include this directory's .gitignore in the commit.
 if ENABLE_DEBUG
 testdebug = \
+	acidcomplexentity \
+	acidinternalversion \
+	acidmappings \
+	acidobjecttonotify \
+	acidstream \
+	acidversion \
 	acmecommandhistory \
 	acmescope \
 	acmestatemgr \

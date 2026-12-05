@@ -38,6 +38,7 @@ SWIG_SOURCES  = $(top_srcdir)/bindings/dwg.i \
 		$(top_srcdir)/include/dwg-aec.h \
 		$(top_srcdir)/include/dwg-aecc.h \
 		$(top_srcdir)/include/dwg-am.h \
+		$(top_srcdir)/include/dwg-acid.h \
 		$(top_srcdir)/include/dwg_api.h
 
 dist_python_PYTHON = $(srcdir)/LibreDWG.py

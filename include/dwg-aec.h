@@ -25,7 +25,7 @@
 /* AEC: Architecture (ADT, ACA), with the ODA Architecture names.
    Every AecDb object or entity owns an implementation object (AecImp...)
    with the data, and every class level has its own version.
-   Generated from the BricsCAD v26 Aec*.tx modules. */
+   Generated from the Aec*.tx modules. */
 
 typedef enum DWG_AEC_TYPE
 {

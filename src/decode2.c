@@ -75,6 +75,7 @@ GCC46_DIAG_IGNORE (-Wredundant-decls)
 #include "aec.inc"
 #include "aecc.inc"
 #include "am.inc"
+#include "acid.inc"
 GCC46_DIAG_RESTORE
 #undef DWG_ENTITY
 #undef DWG_ENTITY_END

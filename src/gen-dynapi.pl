@@ -165,7 +165,7 @@ $structs{abstractobject_ASSOCARRAYPARAMETERS}++;
 
 # get BITCODE_ macro types for each struct field, also of the classes of
 # the plugins, which are in their own headers: include/dwg-NAME.h
-my @plugins = qw(aec aecc am);
+my @plugins = qw(aec aecc am acid);
 my ( %PLUGIN, %PLUGIN_STRUCT, $hdrs );
 for my $file ( $hdr, map {"$topdir/include/dwg-$_.h"} @plugins ) {
     open my $fh, "<", $file or die "$file: $!";
@@ -679,6 +679,7 @@ dxfin_spec "$srcdir/dwg.spec";
 }
 $DXF{'ACIDBLOCKREFERENCE'} = { %{ $DXF{'INSERT'} } };
 dxfin_spec "$srcdir/dwg2.spec";
+dxfin_spec "$srcdir/acid.spec";
 $DXF{'BLOCK'}->{'name'}                           = 2;     # and 3
 $DXF{'BLOCK'}->{'filename'}                       = 4;
 $DXF{'3DLINE'}->{'thickness'}                     = 39;
@@ -964,7 +965,9 @@ my %DXFNAME = (
 {
     open my $fh, "<", "$srcdir/classes.inc" or die "classes.inc: $!";
     while (<$fh>) {
-        if (/^\s*(?:AECC?|AM)_CLASS_CPP_DXF\s*\(ACTION,\s*(\w+),\s*(\w+),/) {
+        if (/^\s*(?:AECC?|AM|ACID)_CLASS_CPP_DXF\s*\(ACTION,\s*(\w+),\s*(\w+),/
+            )
+        {
             $DXFNAME{$1} = $2 unless exists $DXFNAME{$1};
         }
     }
@@ -2260,7 +2263,8 @@ while (<$in>) {
     }
     elsif (
         /^\s*DEBUGGING_CLASS(?:_CPP_DXF|_DXF|_CPP|)\s*\(ACTION,\s+(.+?)[,\)]/
-        or /^\s*(?:AECC?|AM)_CLASS(?:_CPP_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/ )
+        or
+        /^\s*(?:AECC?|AM|ACID)_CLASS(?:_CPP_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/ )
     {
         $DEBUGGING{$1}++;
     }
