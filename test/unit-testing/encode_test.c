@@ -788,6 +788,16 @@ downconvert_TABLE_test (void)
   c11.value.data_long = 42;
   row1[1].num_cell_contents = 1;
   row1[1].cell_contents = &c11;
+  row0[0].cellstyle.data_flags = 1;
+  row0[0].cellstyle.content_format.property_override_flags = 0x84;
+  row0[0].cellstyle.content_format.rotation = -0.75;
+  row0[0].cellstyle.content_format.text_height = 2.5;
+  c00.has_content_format_overrides = 1;
+  c00.content_format.property_override_flags = 4;
+  c00.content_format.rotation = 0.0;
+  c11.has_content_format_overrides = 1;
+  c11.content_format.property_override_flags = 4;
+  c11.content_format.rotation = 0.25;
   // merge the first row
   merged.top_row = 0;
   merged.left_col = 0;
@@ -806,6 +816,13 @@ downconvert_TABLE_test (void)
     }
   if (table.col_widths[1] != 20.0 || table.row_heights[1] != 5.0)
     fail ("downconvert_TABLE: widths/heights");
+  if (table.cells[0].rotation != 0.0 || table.cells[0].text_height != 2.5
+      || !(table.cells[0].cell_flag_override & 0x20)
+      || !table.cells[0].additional_data_flag)
+    fail ("downconvert_TABLE: content rotation and inherited text height");
+  if (table.cells[4].rotation != 0.25
+      || (table.cells[4].cell_flag_override & 0x20))
+    fail ("downconvert_TABLE: rotation-only content override");
   tu = (BITCODE_RS *)table.cells[0].text_value;
   if (!tu || tu[0] != 'a' || tu[1] != 'b' || tu[2] != 0)
     fail ("downconvert_TABLE: cell 0 text is not the UTF-16 \"ab\"");

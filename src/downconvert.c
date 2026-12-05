@@ -461,10 +461,25 @@ table_cell_string_value (const Dwg_Data *restrict dwg,
   free (tmp);
 }
 
+/* The content format inherits the cell format, then overrides individual
+   properties. The legacy grid stores rotation and size on the cell. */
+static void
+table_cell_geometry (Dwg_TABLE_Cell *cell, const Dwg_ContentFormat *fmt)
+{
+  if (fmt->property_override_flags & 4)
+    cell->rotation = fmt->rotation;
+  if (fmt->property_override_flags & 0x80)
+    {
+      cell->text_height = fmt->text_height;
+      cell->cell_flag_override |= 0x20;
+      cell->additional_data_flag = 1;
+    }
+}
+
 // from >2010 to 2000: build the pre-R2010 ACAD_TABLE fields from the
 // R2010+ TABLECONTENT (LinkedTableData).  Column widths, row heights, the
 // cell text (or block, with its attribute texts) of the first content of
-// each cell, and merged cells are kept. Cell styles, formats, borders and
+// each cell, and merged cells are kept. Other cell styles, formats, borders and
 // additional contents are lost.
 void
 downconvert_TABLE (Dwg_Object *restrict obj)
@@ -575,6 +590,10 @@ downconvert_TABLE (Dwg_Object *restrict obj)
               cell->text_value = table_value_text (dwg, &cc->value);
               table_cell_string_value (dwg, cell);
             }
+          if (tc->cellstyle.data_flags)
+            table_cell_geometry (cell, &tc->cellstyle.content_format);
+          if (cc->has_content_format_overrides)
+            table_cell_geometry (cell, &cc->content_format);
         }
     }
   // Merged regions: the top left cell has the extent, covered cells are
