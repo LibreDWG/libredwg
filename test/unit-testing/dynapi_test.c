@@ -21997,11 +21997,18 @@ static int test_POLYLINE_2D (const Dwg_Object *obj)
     BITCODE_TV extra_r11_text;
     if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_text", &extra_r11_text, NULL)
         && extra_r11_text
-           ? strEQ ((char *)extra_r11_text, (char *)polyline_2d->extra_r11_text)
+           ? bit_eq_T_T (extra_r11_text, polyline_2d->extra_r11_text)
            : !polyline_2d->extra_r11_text)
       pass ();
     else
-      fail ("POLYLINE_2D.extra_r11_text [TV] '%s' <> '%s'", extra_r11_text, polyline_2d->extra_r11_text);
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_2d->extra_r11_text);
+        fail ("POLYLINE_2D.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_2d->extra_r11_text);
+      }
   }
   {
     BITCODE_BE extrusion;
@@ -22697,11 +22704,18 @@ static int test_POLYLINE_R11 (const Dwg_Object *obj)
     BITCODE_TV extra_r11_text;
     if (dwg_dynapi_entity_value (polyline_r11, "POLYLINE_R11", "extra_r11_text", &extra_r11_text, NULL)
         && extra_r11_text
-           ? strEQ ((char *)extra_r11_text, (char *)polyline_r11->extra_r11_text)
+           ? bit_eq_T_T (extra_r11_text, polyline_r11->extra_r11_text)
            : !polyline_r11->extra_r11_text)
       pass ();
     else
-      fail ("POLYLINE_R11.extra_r11_text [TV] '%s' <> '%s'", extra_r11_text, polyline_r11->extra_r11_text);
+      {
+        char *_s1 = bit_T_to_utf8 (extra_r11_text);
+        char *_s2 = bit_T_to_utf8 (polyline_r11->extra_r11_text);
+        fail ("POLYLINE_R11.extra_r11_text [TV] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, extra_r11_text);
+        bit_free_T_utf8 (_s2, polyline_r11->extra_r11_text);
+      }
   }
   {
     BITCODE_3RD extrusion;

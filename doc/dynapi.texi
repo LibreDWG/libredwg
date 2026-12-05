@@ -9115,7 +9115,7 @@ BSd,	DXF 71
 @item parent
 struct _dwg_object_entity*
 @item flag
-RC
+RC,	DXF 70
 @item point
 2RD,	DXF 10
 @item start_width
