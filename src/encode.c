@@ -3334,6 +3334,11 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                     obj->handle.value = 0xB;
                   LOG_TRACE ("adding VX_CONTROL object " FORMAT_RLL "\n",
                              obj->handle.value);
+                  /* a decoded, not shared ref belongs to the header */
+                  if (dwg->header_vars.VX_TABLE_RECORD
+                      && !dwg->header_vars.VX_TABLE_RECORD->handleref
+                              .is_global)
+                    free (dwg->header_vars.VX_TABLE_RECORD);
                   dwg->header_vars.VX_TABLE_RECORD
                       = dwg_add_handleref (dwg, 5, 0, NULL);
                 }
