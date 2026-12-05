@@ -7359,8 +7359,10 @@ H,	DXF 340
 H,	DXF 360
 @item name
 T,	DXF 1
-@item show_intensity
+@item geolocate
 B,	DXF 291
+@item geo_coordsys_id
+T,	DXF 1
 @item stylization_type
 BS,	DXF 71
 @item intensity_colorscheme
@@ -7389,10 +7391,14 @@ B,	DXF 293
 B,	DXF 294
 @item show_cropping
 B,	DXF 295
-@item unknown_bl0
+@item num_invisible_scans
 BL,	DXF 93
-@item unknown_bl1
+@item invisible_scans
+T*,	DXF 1
+@item num_invisible_regions
 BL,	DXF 93
+@item invisible_regions
+BL*,	DXF 93
 @item num_croppings
 BL,	DXF 92
 @item croppings
@@ -25257,20 +25263,24 @@ Dwg_ASSOCSURFACEACTIONBODY
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
-@item b1
+@item simplify
 B,	DXF 290
 @item b2
 B,	DXF 291
-@item b3
+@item solid
 B,	DXF 292
-@item b4
+@item has_coplanar_point
 B,	DXF 293
-@item b5
+@item has_coplanar_direction
 B,	DXF 294
-@item blend_options
+@item quality
 BS,	DXF 72
-@item bs2
+@item drive_mode
 BS,	DXF 73
+@item coplanar_point
+3BD,	DXF 10
+@item coplanar_direction
+3BD,	DXF 210
 
 @end vtable
 @end indentedblock
@@ -25535,11 +25545,11 @@ Dwg_ASSOCSURFACEACTIONBODY
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
-@item status
+@item trim_mode
 BS,	DXF 70
-@item pt1
+@item hint_point1
 2RD,	DXF 10
-@item pt2
+@item hint_point2
 2RD,	DXF 10
 
 @end vtable
@@ -25744,7 +25754,7 @@ Dwg_ASSOCSURFACEACTIONBODY
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
-@item b1
+@item repair
 B,	DXF 290
 
 @end vtable
@@ -26088,9 +26098,9 @@ Dwg_ASSOCSURFACEACTIONBODY
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
-@item b1
+@item auto_extend
 B,	DXF 290
-@item b2
+@item untrimmed
 B,	DXF 290
 @item distance
 BD,	DXF 40
@@ -89920,9 +89930,9 @@ struct _dwg_TableDataColumn*
 struct _dwg_POINTCLOUDCOLORMAP_Ramp*
 @item colorscheme
 T,	DXF 1
-@item unknown_bl
+@item color
 BL,	DXF 91
-@item unknown_b
+@item visibility
 B,	DXF 290
 
 @end vtable
@@ -92467,7 +92477,7 @@ T,	DXF 1
 @item parent
 struct _dwg_entity_POINTCLOUDEX*
 @item type
-BS,	DXF 280
+RC,	DXF 280
 @item is_inside
 B,	DXF 290
 @item is_inverted
