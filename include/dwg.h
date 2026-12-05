@@ -13137,7 +13137,7 @@ EXPORT BITCODE_H dwg_find_dicthandle (Dwg_Data *restrict dwg, BITCODE_H dict,
  *  Search is case-insensitive */
 EXPORT BITCODE_H dwg_find_dicthandle_objname (Dwg_Data *restrict dwg, BITCODE_H dict,
                                               const char *restrict name);
-/* Search for a table EXTNAME */
+/* Search for a table EXTNAME. Returns a malloc'ed UTF-8 copy or NULL */
 EXPORT char *dwg_find_table_extname (Dwg_Data *restrict dwg,
                                      Dwg_Object *restrict obj);
 /* Returns the string value of the member of the AcDbVariableDictionary,

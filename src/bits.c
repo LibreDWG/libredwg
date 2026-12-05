@@ -2349,17 +2349,6 @@ ishex (int c)
           || (c >= 'A' && c <= 'F'));
 }
 
-// c must be ishex()
-static unsigned
-hexval (int c)
-{
-  if (c >= '0' && c <= '9')
-    return (unsigned)(c - '0');
-  if (c >= 'a' && c <= 'f')
-    return (unsigned)(c - 'a' + 10);
-  return (unsigned)(c - 'A' + 10);
-}
-
 /** Write wide text, with the length as BS. Converts to it if needed.
  */
 void

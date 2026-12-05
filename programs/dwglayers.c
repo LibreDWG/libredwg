@@ -161,6 +161,7 @@ main (int argc, char *argv[])
     {
       const char *name;
       char *utf8 = NULL;
+      char *extname = NULL;
       assert (_ctrl->entries);
       if (!_ctrl->entries[i]) // NULL BITCODE_H
         continue;
@@ -177,7 +178,7 @@ main (int argc, char *argv[])
       if (extnames && dwg.header.from_version >= R_13b1
           && dwg.header.from_version < R_2000)
         {
-          if (!(name = dwg_find_table_extname (&dwg, obj)))
+          if (!(name = extname = dwg_find_table_extname (&dwg, obj)))
             name = utf8 = bit_T_to_utf8 (layer->name);
         }
       else
@@ -192,6 +193,7 @@ main (int argc, char *argv[])
           // any encoding, converted to utf-8
           printf ("%s\n", name);
           bit_free_T_utf8 (utf8, layer->name);
+          free (extname);
         }
       fflush (stdout);
     }

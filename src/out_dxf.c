@@ -2939,7 +2939,13 @@ dxf_check_history_id (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
            TODO Check HISTORY_CLASS.owner (2, 360) */
         hdl = dwg_find_first_type_handle (dwg, DWG_TYPE_ACSH_HISTORY_CLASS);
       if (hdl)
-        _obj->history_id = dwg_add_handleref (dwg, 4, hdl->value, obj);
+        {
+          const BITCODE_RLL value = hdl->value;
+          /* a decoded NULL handle belongs to the entity, not to the dwg */
+          if (_obj->history_id && !_obj->history_id->handleref.is_global)
+            free (_obj->history_id);
+          _obj->history_id = dwg_add_handleref (dwg, 4, value, obj);
+        }
       if (_obj->history_id)
         LOG_TRACE ("Empty %s.history_id => " FORMAT_REF "\n", obj->name,
                    ARGS_REF (_obj->history_id));

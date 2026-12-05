@@ -962,11 +962,18 @@ dxf_read_binary (Bit_Chain *dat, char **string, BITCODE_BL *len)
     }
 }
 
+/* The last pair read by dxf_read_pair, while it is not freed. The add_*
+   readers return NULL on an error with the pair they hold, so the caller
+   frees it with dxf_free_last_pair. */
+static Dxf_Pair *dxf_last_pair = NULL;
+
 static void
 dxf_free_pair (Dxf_Pair *pair)
 {
   if (!pair)
     return;
+  if (pair == dxf_last_pair)
+    dxf_last_pair = NULL;
   if (pair->type == DWG_VT_STRING || pair->type == DWG_VT_BINARY)
     {
       free (pair->value.s.ptr);
@@ -981,8 +988,24 @@ dxf_free_pair (Dxf_Pair *pair)
   pair = NULL;
 }
 
+static void
+dxf_free_last_pair (void)
+{
+  dxf_free_pair (dxf_last_pair);
+}
+
+/* Returns the pair of a reader, or frees the one a failed reader still holds
+ */
+static Dxf_Pair *
+dxf_return_pair (Dxf_Pair *pair)
+{
+  if (!pair)
+    dxf_free_last_pair ();
+  return pair;
+}
+
 static Dxf_Pair *ATTRIBUTE_MALLOC
-dxf_read_pair (Bit_Chain *dat)
+dxf_read_pair_1 (Bit_Chain *dat)
 {
   Dxf_Pair *pair = (Dxf_Pair *)xcalloc (1, sizeof (Dxf_Pair));
   const int is_binary = dat->opts & DWG_OPTS_DXFB;
@@ -1105,6 +1128,14 @@ dxf_read_pair (Bit_Chain *dat)
       dxf_free_pair (pair);
       return NULL;
     }
+  return pair;
+}
+
+static Dxf_Pair *
+dxf_read_pair (Bit_Chain *dat)
+{
+  Dxf_Pair *pair = dxf_read_pair_1 (dat);
+  dxf_last_pair = pair;
   return pair;
 }
 
@@ -1738,6 +1769,7 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     (pair->code == 1 && strEQc (field, "$" #name) && pair->value.s.ptr != NULL)   \
     {                                                                         \
       LOG_TRACE ("SUMMARY.%s = %s [T16 1]\n", &field[1], pair->value.s.ptr);      \
+      free (dwg->summaryinfo.name); /* a repeated 9 */                        \
       dwg->summaryinfo.name = dxf_add_T (dwg, pair->value.s.ptr);                 \
     }
 
@@ -1773,6 +1805,7 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                   BITCODE_BL j = dwg->summaryinfo.num_props - 1;
                   LOG_TRACE ("SUMMARY.props[%u].value = %s [TU16 1]\n", j,
                              pair->value.s.ptr);
+                  free (dwg->summaryinfo.props[j].value); // a repeated 1
                   dwg->summaryinfo.props[j].value
                       = dxf_add_T (dwg, pair->value.s.ptr);
                 }
@@ -2870,10 +2903,13 @@ add_LTYPE_dashes (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           o->dashes[j].text = dxf_add_T (obj->parent, pair->value.s.ptr);
           LOG_TRACE ("LTYPE.dashes[%d].text = %s [T 9]\n", j,
                      pair->value.s.ptr);
-          // write into strings_area
+          // write into strings_area. Always with the r2007+ size, as the
+          // writers size it by their version, not by ours.
           strings_size = is_tu ? 512 : 256;
           if (!o->strings_area)
-            o->strings_area = (BITCODE_TF)xcalloc (strings_size, 1);
+            o->strings_area = (BITCODE_TF)xcalloc (512, 1);
+          if (!o->strings_area)
+            goto skip_overflow;
           if (is_tu)
             {
               // the r2007+ area is TU
@@ -3229,6 +3265,16 @@ add_3DSOLID_encr (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Entity_3DSOLID *o = obj->tio.entity->tio._3DSOLID;
   size_t i = 0;
   size_t total = 0;
+  // a repeated run of the codes 1 and 3 replaces the previous data
+  if (o->encr_sat_data)
+    for (BITCODE_BL b = 0; b < o->num_blocks; b++)
+      free (o->encr_sat_data[b]);
+  free (o->encr_sat_data);
+  free (o->block_size);
+  free (o->acis_data);
+  o->encr_sat_data = NULL;
+  o->block_size = NULL;
+  o->acis_data = NULL;
   o->num_blocks = 1;
   o->encr_sat_data = (char **)xcalloc (2, sizeof (char *));
   if (!o->encr_sat_data)
@@ -3616,9 +3662,25 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   int hdl_idx = -1;
   bool next_330_boundary_handles = false;
 
+  // a repeated count would overwrite its array. And the counts are limited
+  // by the spec, which does not free larger arrays.
+#  define HATCH_ONCE(ptr)                                                     \
+    if (ptr)                                                                  \
+      {                                                                       \
+        LOG_ERROR ("Repeated HATCH %s", #ptr);                                \
+        dxf_free_pair (pair);                                                 \
+        return NULL;                                                          \
+      }
+  if ((pair->code == 91 || pair->code == 93) && pair->value.u > 10000)
+    {
+      LOG_ERROR ("Invalid HATCH %d count %u", pair->code, pair->value.u);
+      dxf_free_pair (pair);
+      return NULL;
+    }
   // valid entry codes
   if (pair->code == 91)
     {
+      HATCH_ONCE (o->paths);
       o->num_paths = pair->value.u;
       LOG_TRACE ("HATCH.num_paths = %u [BS 91]\n", o->num_paths);
       o->paths
@@ -3632,6 +3694,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
     }
   else if (pair->code == 78)
     {
+      HATCH_ONCE (o->deflines);
       o->num_deflines = pair->value.l;
       LOG_TRACE ("HATCH.num_deflines = %ld [BS 78]\n", pair->value.l);
       o->deflines = (Dwg_HATCH_DefLine *)xcalloc (pair->value.l,
@@ -3645,6 +3708,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
     }
   if (pair->code == 453)
     {
+      HATCH_ONCE (o->colors);
       o->num_colors = pair->value.l;
       LOG_TRACE ("HATCH.num_colors = %ld [BL 453]\n", pair->value.l);
       o->colors = (Dwg_HATCH_Color *)xcalloc (pair->value.l,
@@ -3686,6 +3750,9 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
     assert (j < (int)o->num_paths)
 
           CHK_paths;
+          // the flag selects the segs or polyline_paths array, also to free
+          HATCH_ONCE (o->paths[j].segs);
+          HATCH_ONCE (o->paths[j].polyline_paths);
           o->paths[j].flag = pair->value.u;
           LOG_TRACE ("HATCH.paths[%d].flag = %u [BL 92]\n", j, pair->value.u);
           is_plpath = pair->value.u & 2;
@@ -3699,10 +3766,20 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       else if (pair->code == 93)
         {
           CHK_paths;
+          if (pair->value.u > 10000)
+            {
+              LOG_ERROR ("Invalid HATCH.paths[%d].num_segs_or_paths %u", j,
+                         pair->value.u);
+              dxf_free_pair (pair);
+              return NULL;
+            }
+          HATCH_ONCE (o->paths[j].segs);
+          HATCH_ONCE (o->paths[j].polyline_paths);
           o->paths[j].num_segs_or_paths = pair->value.u;
           LOG_TRACE ("HATCH.paths[%d].num_segs_or_paths = %u [BL 93]\n", j,
                      pair->value.u);
           k = -1;
+          is_plpath = o->paths[j].flag & 2;
           if (pair->value.u && !is_plpath)
             { /* segs */
               o->paths[j].segs = (Dwg_HATCH_PathSeg *)xcalloc (
@@ -3716,6 +3793,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             }
           else if (pair->value.u)
             { /* polyline path */
+              HATCH_ONCE (o->paths[j].polyline_paths);
               o->paths[j].polyline_paths = (Dwg_HATCH_PolylinePath *)xcalloc (
                   pair->value.u, sizeof (Dwg_HATCH_PolylinePath));
               if (!o->paths[j].polyline_paths)
@@ -3794,6 +3872,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         {
           CHK_paths;
           CHK_segs;
+          HATCH_ONCE (o->paths[j].segs[k].knots);
           o->paths[j].segs[k].num_knots = pair->value.l;
           knots_left = (int)pair->value.l;
           LOG_TRACE ("HATCH.paths[%d].segs[%d].num_knots = %ld [BL 95]\n", j,
@@ -3812,6 +3891,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         {
           CHK_paths;
           CHK_segs;
+          HATCH_ONCE (o->paths[j].segs[k].control_points);
           o->paths[j].segs[k].num_control_points = pair->value.l;
           LOG_TRACE (
               "HATCH.paths[%d].segs[%d].num_control_points = %ld [BL 96]\n", j,
@@ -4253,6 +4333,14 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                   && o->paths[j].segs[k].num_control_points))
             {
               next_330_boundary_handles = true;
+              if (pair->value.l < 0 || pair->value.l > 10000) /* as the spec */
+                {
+                  LOG_ERROR (
+                      "Invalid HATCH.paths[%d].num_boundary_handles %ld", j,
+                      pair->value.l);
+                  dxf_free_pair (pair);
+                  return NULL;
+                }
               o->paths[j].num_boundary_handles = pair->value.l;
               // o->num_boundary_handles += pair->value.l;
               // each path carries its own handle list; without this reset
@@ -4271,6 +4359,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               CHK_segs;
               next_330_boundary_handles = false;
               fit_read = 1;
+              HATCH_ONCE (o->paths[j].segs[k].fitpts);
               o->paths[j].segs[k].num_fitpts = pair->value.l;
               l = -1; // reset fitpts index
               LOG_TRACE (
@@ -4292,6 +4381,13 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       else if (pair->code == 97 && is_plpath)
         {
           CHK_paths;
+          if (pair->value.l < 0 || pair->value.l > 10000) /* as the spec */
+            {
+              LOG_ERROR ("Invalid HATCH.paths[%d].num_boundary_handles %ld", j,
+                         pair->value.l);
+              dxf_free_pair (pair);
+              return NULL;
+            }
           o->paths[j].num_boundary_handles = pair->value.l;
           next_330_boundary_handles = true;
           // o->num_boundary_handles += pair->value.l;
@@ -4303,6 +4399,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       else if (pair->code == 78)
         {
+          HATCH_ONCE (o->deflines);
           o->num_deflines = pair->value.l;
           LOG_TRACE ("HATCH.num_deflines = %ld [BS 78]\n", pair->value.l);
           o->deflines = (Dwg_HATCH_DefLine *)xcalloc (
@@ -4365,6 +4462,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       else if (pair->code == 79 && o->num_deflines)
         {
           CHK_deflines;
+          HATCH_ONCE (o->deflines[j].dashes);
           o->deflines[j].num_dashes = pair->value.u;
           LOG_TRACE ("HATCH.deflines[%d].num_dashes = %u [BS 79]\n", j,
                      pair->value.u);
@@ -4410,6 +4508,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       else if (pair->code == 98)
         {
+          HATCH_ONCE (o->seeds);
           o->num_seeds = pair->value.u;
           LOG_TRACE ("HATCH.num_seeds = %u [BL 98]\n", pair->value.u);
           if (pair->value.u)
@@ -4484,6 +4583,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       else if (pair->code == 453)
         {
+          HATCH_ONCE (o->colors);
           o->num_colors = pair->value.u;
           LOG_TRACE ("HATCH.num_colors = %u [BL 453]\n", pair->value.u);
           if (pair->value.u)
@@ -4551,6 +4651,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             }
           assert (j >= 0);
           assert (j < (int)o->num_colors);
+          free (o->colors[j].color.name); // a repeated 431
           o->colors[j].color.name = dxf_add_T (obj->parent, pair->value.s.ptr);
           LOG_TRACE ("HATCH.colors[%d].color.name = %s [CMC 431]\n", j,
                      pair->value.s.ptr);
@@ -4604,6 +4705,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
     }
   return pair;
 }
+#  undef HATCH_ONCE
 #  undef CHK_paths
 #  undef CHK_polyline_paths
 #  undef CHK_deflines
@@ -5124,6 +5226,7 @@ add_MULTILEADER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                 {
                   if (ctx->has_content_blk)
                     goto unknown_mleader;
+                  free (ctx->content.txt.default_text); // a repeated 304
                   ctx->content.txt.default_text
                       = dxf_add_T (obj->parent, pair->value.s.ptr);
                   LOG_TRACE ("%s.ctx.content.txt.default_text = %s [%d T]\n",
@@ -5685,6 +5788,7 @@ add_AcDbDataTable (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         break;
       else if (pair->code == 2)
         {
+          free (o->cols[c].text); // a repeated 2
           o->cols[c].text
               = dxf_add_T (dwg, pair->value.s.ptr ? pair->value.s.ptr : "");
           LOG_TRACE ("%s.cols[%ld].text = %s [T 2]\n", obj->name, c,
@@ -5886,6 +5990,7 @@ add_AcDbTableCells (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             c->block_scale = pair->value.d;
             break;
           case 1:
+            free (c->text_value); // a repeated 1
             c->text_value = dxf_add_T (dwg, pair->value.s.ptr);
             break;
           default:
@@ -5943,6 +6048,7 @@ add_CellStyle (Dwg_Object *restrict obj, Dwg_CellStyle *o, const char *key,
         case 300:
           if (mode == CONTENTFORMAT)
             {
+              free (o->content_format.value_format_string); // a repeated 300
               o->content_format.value_format_string
                   = dxf_add_T (obj->parent, pair->value.s.ptr);
               LOG_TRACE (
@@ -6107,6 +6213,7 @@ add_CellStyle (Dwg_Object *restrict obj, Dwg_CellStyle *o, const char *key,
               j = 0;
               LOG_TRACE ("%s.%s.num_borders = " FORMAT_BL " [BL %d]\n",
                          obj->name, key, pair->value.u, pair->code);
+              free (o->borders); // a repeated 94
               o->borders = (Dwg_GridFormat *)xcalloc (o->num_borders,
                                                       sizeof (Dwg_GridFormat));
               if (!o->borders)
@@ -6411,6 +6518,7 @@ add_TABLESTYLE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           break;
         case 1:
           CHK_rowstyles;
+          free (rowstyles[i]->format_string); // a repeated 1
           rowstyles[i]->format_string = dxf_add_T (dwg, pair->value.s.ptr);
           LOG_TRACE ("%s.rowstyles[%d].format_string = %s [T %d]\n", obj->name,
                      i, pair->value.s.ptr, pair->code);
@@ -6517,6 +6625,15 @@ add_TABLEGEOMETRY_Cell (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       free_TABLEGEOMETRY_cells (o);
       return NULL;
     }
+  // the spec limits these, and frees nothing above
+  if (num_cells > 10000 || o->numrows > 5000 || o->numcols > 5000)
+    {
+      LOG_ERROR ("Invalid TABLEGEOMETRY num_cells %u, numrows %u, numcols %u",
+                 num_cells, o->numrows, o->numcols);
+      free_TABLEGEOMETRY_cells (o);
+      o->num_cells = 0;
+      return NULL;
+    }
 
   free_TABLEGEOMETRY_cells (o);
   o->cells = (Dwg_TABLEGEOMETRY_Cell *)xcalloc (
@@ -6580,6 +6697,13 @@ add_TABLEGEOMETRY_Cell (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           CHK_cells;
           free (o->cells[i].geometry);
           o->cells[i].geometry = NULL;
+          if (pair->value.u > 10000)
+            {
+              LOG_ERROR ("Invalid TABLEGEOMETRY.cells[%d].num_geometry %u", i,
+                         pair->value.u);
+              o->cells[i].num_geometry = 0;
+              return NULL;
+            }
           o->cells[i].num_geometry = pair->value.i;
           LOG_TRACE ("%s.cells[%d].num_geometry = " FORMAT_BL " [BL %d]\n",
                      obj->name, i, o->cells[i].num_geometry, pair->code);
@@ -6886,6 +7010,10 @@ add_LAYER_entry (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Object_LAYER_INDEX *o = obj->tio.object->tio.LAYER_INDEX;
   Dwg_Data *dwg = obj->parent;
   int i = 0;
+  // a repeated run replaces the previous entries
+  for (BITCODE_BL e = 0; o->entries && e < o->num_entries; e++)
+    free (o->entries[e].name);
+  free (o->entries);
   o->entries = (Dwg_LAYER_entry *)xcalloc (1, sizeof (Dwg_LAYER_entry));
   o->num_entries = 1;
   if (!o->entries)
@@ -6907,6 +7035,7 @@ add_LAYER_entry (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         case 0:
           break;
         case 8:
+          free (o->entries[i].name);
           o->entries[i].name = dxf_add_T (dwg, pair->value.s.ptr);
           LOG_TRACE ("%s.entries[%d].name = %s [T %d]\n", obj->name, i,
                      pair->value.s.ptr, pair->code);
@@ -6938,6 +7067,9 @@ add_LAYER_entry (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             }
           break;
         default:
+          for (BITCODE_BL e = 0; e < o->num_entries; e++)
+            free (o->entries[e].name);
+          free (o->entries);
           o->entries = NULL;
           o->num_entries = 0;
           LOG_ERROR ("Unknown DXF code %d for %s", pair->code, "LAYER_INDEX");
@@ -6946,6 +7078,9 @@ add_LAYER_entry (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       dxf_free_pair (pair);
       pair = dxf_read_pair (dat);
     }
+  // the last entry is the one not closed by a 90
+  free (o->entries[o->num_entries - 1].name);
+  o->entries[o->num_entries - 1].name = NULL;
   o->num_entries--;
   LOG_TRACE ("%s.num_entries = %d [BL]\n", obj->name, o->num_entries);
   return pair;
@@ -11166,7 +11301,7 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
         case 70:
           if (pair->value.u)
             {
-              BITCODE_H *hdls;
+              BITCODE_H *hdls, *old = NULL;
               // can be -1
               BITCODE_BL num_entries = pair->value.i < 0 ? 0 : pair->value.i;
               BITCODE_BL zero_entries = 0;
@@ -11181,6 +11316,8 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
                 }
               // Pre-allocate for capacity but start at 0: entries are added
               // via PUSH_HV so they land at index 0, 1, ... not after NULLs
+              dwg_dynapi_entity_value (_obj, obj->name, "entries", &old, NULL);
+              free (old); // a repeated 70
               hdls = num_entries ? (BITCODE_H *)xcalloc (num_entries,
                                                          sizeof (BITCODE_H))
                                  : NULL;
@@ -11198,7 +11335,10 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
             {
               if (pair->value.u)
                 {
-                  BITCODE_H *hdls;
+                  BITCODE_H *hdls, *old = NULL;
+                  dwg_dynapi_entity_value (_obj, obj->name, "morehandles",
+                                           &old, NULL);
+                  free (old); // a repeated 71
                   hdls = (BITCODE_H *)xcalloc (pair->value.u,
                                                sizeof (BITCODE_H));
                   if (!hdls)
@@ -11625,6 +11765,7 @@ add_embedded_MTEXT (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
       m->extents_width = pair->value.d;
       break;
     case 1:
+      free (m->text); // a repeated 1
       m->text = dxf_add_T (dwg, pair->value.s.ptr);
       LOG_TRACE ("%s.mtext.text = %s [T 1]\n", obj->name,
                  pair->value.s.ptr ? pair->value.s.ptr : "");
@@ -12003,8 +12144,12 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
     {
       o->num_knots = pair->value.i;
       *jp = 0;
-      o->knots = (BITCODE_BD *)xcalloc (o->num_knots, sizeof (BITCODE_BD));
-      if (!o->knots)
+      free (o->knots); // a repeated 72
+      // nothing to allocate nor to free without knots
+      o->knots = o->num_knots ? (BITCODE_BD *)xcalloc (o->num_knots,
+                                                       sizeof (BITCODE_BD))
+                              : NULL;
+      if (o->num_knots && !o->knots)
         {
           o->num_knots = 0;
           return 0;
@@ -12016,9 +12161,12 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
     {
       o->num_ctrl_pts = pair->value.i;
       *jp = 0;
-      o->ctrl_pts = (Dwg_SPLINE_control_point *)xcalloc (
-          o->num_ctrl_pts, sizeof (Dwg_SPLINE_control_point));
-      if (!o->ctrl_pts)
+      free (o->ctrl_pts); // a repeated 73
+      o->ctrl_pts = o->num_ctrl_pts ? (Dwg_SPLINE_control_point *)xcalloc (
+                                          o->num_ctrl_pts,
+                                          sizeof (Dwg_SPLINE_control_point))
+                                    : NULL;
+      if (o->num_ctrl_pts && !o->ctrl_pts)
         {
           o->num_ctrl_pts = 0;
           return 0;
@@ -12030,9 +12178,12 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
     {
       o->num_fit_pts = pair->value.i;
       *jp = 0;
+      free (o->fit_pts); // a repeated 74
       o->fit_pts
-          = (BITCODE_3BD *)xcalloc (o->num_fit_pts, sizeof (BITCODE_3BD));
-      if (!o->fit_pts)
+          = o->num_fit_pts
+                ? (BITCODE_3BD *)xcalloc (o->num_fit_pts, sizeof (BITCODE_3BD))
+                : NULL;
+      if (o->num_fit_pts && !o->fit_pts)
         {
           o->num_fit_pts = 0;
           return 0;
@@ -12255,12 +12406,24 @@ add_MLINE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   int k = *kp;
   int l = *lp;
 
+  // the spec limits these counts, and frees nothing above
+  if ((pair->code == 72 || pair->code == 74 || pair->code == 75)
+      && (pair->value.i < 0 || pair->value.i > 5000))
+    {
+      LOG_ERROR ("Invalid MLINE %d count %d", pair->code, pair->value.i);
+      return 2;
+    }
   if (pair->code == 72)
     {
-      if (o->num_verts)
+      if (o->num_verts || o->verts)
         {
           LOG_ERROR ("MLINE.num_verts already set");
           return 2;
+        }
+      if (pair->value.i <= 0) // nothing to allocate, nothing to free
+        {
+          LOG_TRACE ("MLINE.num_verts = %d [BS 72]\n", pair->value.i);
+          return 0;
         }
       o->num_verts = pair->value.i;
       o->parent = obj->tio.entity;
@@ -12398,10 +12561,16 @@ add_MLINE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 
       CHK_lines;
       o->verts[j].lines[k].parent = &o->verts[j];
+      if (o->verts[j].lines[k].segparms) // a repeated 74
+        {
+          LOG_ERROR ("MLINE.v[%d].l[%d].num_segparms already set", j, k);
+          return 2;
+        }
       o->verts[j].lines[k].num_segparms = pair->value.i;
-      o->verts[j].lines[k].segparms
-          = (BITCODE_BD *)xcalloc (pair->value.i, sizeof (BITCODE_BD));
-      if (!o->verts[j].lines[k].segparms)
+      if (pair->value.i > 0)
+        o->verts[j].lines[k].segparms
+            = (BITCODE_BD *)xcalloc (pair->value.i, sizeof (BITCODE_BD));
+      if (pair->value.i > 0 && !o->verts[j].lines[k].segparms)
         {
           o->verts[j].lines[k].num_segparms = 0;
           return 2;
@@ -14125,6 +14294,7 @@ dxf_postprocess_LAYOUT (Dwg_Object *restrict obj)
     {
       char *name
           = dwg_handle_name (dwg, "PLOTSETTINGS", _obj->plotsettings.plotview);
+      free (_obj->plotsettings.plotview_name); // the one of the DXF
       _obj->plotsettings.plotview_name = bit_utf8_to_T (name);
       free (name);
     }
@@ -14167,6 +14337,7 @@ dxf_postprocess_PLOTSETTINGS (Dwg_Object *restrict obj)
   else
     {
       char *name = dwg_handle_name (dwg, "VIEW", _obj->plotview);
+      free (_obj->plotview_name); // the one of the DXF
       _obj->plotview_name = bit_utf8_to_T (name);
       free (name);
     }
@@ -17945,7 +18116,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               pair = add_LTYPE_dashes (obj, dat, pair);
               if (pair != NULL && pair->code == 0)
-                return pair;
+                return dxf_return_pair (pair);
               goto next_pair;
             }
           else if (pair->code == 71 && obj->fixedtype == DWG_TYPE_MLINESTYLE
@@ -17953,7 +18124,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               pair = add_MLINESTYLE_lines (obj, dat, pair);
               if (pair != NULL && pair->code == 0)
-                return pair;
+                return dxf_return_pair (pair);
               goto next_pair;
             }
           else if (pair->code == 74 && obj->fixedtype == DWG_TYPE_VPORT)
@@ -17984,7 +18155,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               pair = new_LWPOLYLINE (obj, dat, pair);
               if (pair != NULL && pair->code == 0)
-                return pair;
+                return dxf_return_pair (pair);
               goto next_pair;
             }
           else if (pair->code == 350 && strEQc (subclass, "AcDb3dSolid")
@@ -18112,7 +18283,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   pair = add_HATCH (obj, dat, pair);
                   if (!pair || pair->code == 0) // end or unknown
-                    return pair;
+                    return dxf_return_pair (pair);
                   goto search_field;
                 }
               else
@@ -18180,7 +18351,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   pair = add_MESH (obj, dat, pair);
                   if (!pair || pair->code == 0) // end or unknown
-                    return pair;
+                    return dxf_return_pair (pair);
                   goto search_field;
                 }
               else
@@ -18196,7 +18367,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 {
                   pair = add_MATERIAL (obj, dat, pair);
                   if (!pair || pair->code == 0) // end or unknown
-                    return pair;
+                    return dxf_return_pair (pair);
                   // reprocess the unconsumed pair from the top, so trailing
                   // xdata (>=1000) and handle codes are handled, not searched
                   goto start_loop;
@@ -18279,7 +18450,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair && pair->code != 0)
                 goto search_field;
               else
-                return pair;
+                return dxf_return_pair (pair);
             }
           else if (pair->code == 300 && obj->fixedtype == DWG_TYPE_CELLSTYLEMAP
                    && strEQc (pair->value.s.ptr, "CELLSTYLE"))
@@ -18343,6 +18514,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     }
                   if (tbl_sty && pair && pair->code == 300)
                     {
+                      free (tbl_sty->name); // a repeated TABLEFORMAT_BEGIN
                       tbl_sty->name = dxf_add_T (dwg, pair->value.s.ptr);
                       LOG_TRACE ("%s.%s.name = \"%s\" [BL %d]\n", obj->name,
                                  key, pair->value.s.ptr, pair->code);
@@ -18356,7 +18528,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     goto search_field;
                 }
               else
-                return pair;
+                return dxf_return_pair (pair);
             }
           else if (obj->fixedtype == DWG_TYPE_VPORT && pair->code == 41)
             {
@@ -18439,7 +18611,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       dxf_free_pair (pair);
                       pair = dxf_read_pair (dat);
                       if (!pair || pair->code == 0)
-                        return pair;
+                        return dxf_return_pair (pair);
                       if (pair->code == 62)
                         goto hn_color;
                       if (pair->code != j + 41)
@@ -19006,7 +19178,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair && pair->code != 0)
                 goto search_field;
               else
-                return pair;
+                return dxf_return_pair (pair);
             }
           else if (obj->fixedtype == DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA
                    && pair->code == 290
@@ -19025,7 +19197,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair && pair->code != 0)
                 goto search_field;
               else
-                return pair;
+                return dxf_return_pair (pair);
             }
           else if (obj->fixedtype == DWG_TYPE_ASSOCARRAYACTIONBODY
                    && strEQc (subclass, "AcDbAssocArrayActionBody")
@@ -20208,6 +20380,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       else if (pair->code == 430)
                         {
                           color.flag |= 0x10;
+                          free (color.name); // a repeated 430
                           color.name = dxf_add_T (dwg, pair->value.s.ptr);
                           // TODO: book_name or name?
                           LOG_TRACE ("COMMON.%s.name = %s [%s %d]\n", f->name,
@@ -20606,6 +20779,9 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   else if (pair->code == 430)
                     {
                       char *x = strchr (pair->value.s.ptr, '$');
+                      // a repeated 430
+                      free (o->color.name);
+                      free (o->color.book_name);
                       if (!x) // name only
                         {
                           o->color.name = dxf_add_T (dwg, pair->value.s.ptr);
@@ -20707,7 +20883,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
         }
     next_pair:
-      dxf_free_pair (pair);
+      if (pair)
+        dxf_free_pair (pair);
+      else // a reader returned NULL with the pair it was reading
+        dxf_free_last_pair ();
       pair = dxf_read_pair (dat);
       DXF_RETURN_EOF (pair);
     }
@@ -20852,6 +21031,8 @@ invalid_dxf:
   LOG_ERROR ("Invalid DXF code %d for %s", pair->code, name);
   dxf_free_pair (pair);
 fail:
+  // the pair of a reader which returned NULL
+  dxf_free_last_pair ();
   if (reused)
     return NULL;
   if (obj)
@@ -21054,7 +21235,8 @@ dxf_tables_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                     if (dwg->header.from_version <= R_2004
                         && !_obj->strings_area)
                       {
-                        _obj->strings_area = (BITCODE_TF)xcalloc (256, 1);
+                        // 512 as the writers may read the r2007+ size
+                        _obj->strings_area = (BITCODE_TF)xcalloc (512, 1);
                         if (!_obj->strings_area)
                           {
                             free (dxfname);
@@ -22316,6 +22498,7 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   // const int minimal = dwg->opts & DWG_OPTS_MINIMAL;
   Dxf_Pair *pair = NULL;
   int error = 0;
+  int seen_header = 0; // a repeated HEADER would overwrite its allocations
 
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
   if (!dat->chain && dat->fh)
@@ -22411,8 +22594,9 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               pair = NULL;
               break;
             }
-          else if (strEQc (pair->value.s.ptr, "HEADER"))
+          else if (strEQc (pair->value.s.ptr, "HEADER") && !seen_header)
             {
+              seen_header = 1;
               dxf_free_pair (pair);
               pair = NULL;
               error = dxf_header_read (dat, dwg);

@@ -3845,8 +3845,7 @@ is_extnames_xrecord (Dwg_Data *restrict dwg, Dwg_Object *restrict xrec,
 }
 
 // Return a table EXTNAME or NULL. extnames only exist for r13-r14 dwgs.
-// As UTF-8: the xdata string itself, or a malloc'ed copy if it had to be
-// converted.
+// As UTF-8, always a malloc'ed copy. Free it.
 EXPORT char *
 dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
 {
@@ -3911,13 +3910,16 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
       if (xdata->type == 2) // new name
         {
           char *data = xdata->value.str.u.data;
+          char *u8;
           if (xdata->value.str.is_tu)
             return bit_TU_to_utf8 (xdata->value.str.u.wdata);
-          // plain ASCII needs no conversion: the xdata string itself
-          else if (data && bit_TF_contains_high (data, strlen (data)))
-            return bit_TV_to_utf8 (data, xdata->value.str.codepage);
-          else
-            return data;
+          if (!data)
+            return NULL;
+          // plain ASCII needs no conversion
+          u8 = bit_TF_contains_high (data, strlen (data))
+                   ? bit_TV_to_utf8 (data, xdata->value.str.codepage)
+                   : data;
+          return u8 == data ? strdup (data) : u8;
         }
     }
 
