@@ -2570,6 +2570,63 @@ test_dxf_xrecord_refs (void)
   free (dat.chain);
   return numfailed ();
 }
+static int
+test_dxf_xrecord_payload_groups (void)
+{
+  static unsigned char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n"
+        "999\nSynthetic fixture for XRECORD payload groups.\n"
+        "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"
+        "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+        "3\nPROBE\n350\n40\n0\nXRECORD\n5\n40\n330\nC\n"
+        "100\nAcDbXrecord\n280\n1\n1\nbefore\n8\nPAYLOAD\n90\n123\n"
+        "280\n4\n330\nC\n1\nafter\n0\nXRECORD\n5\n41\n330\nC\n"
+        "100\nAcDbXrecord\n1\nnoflag\n280\n5\n0\nENDSEC\n0\nEOF\n";
+  const int groups[] = { 1, 8, 90, 280, 330, 1 };
+  Bit_Chain dat = { 0 };
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+  Dwg_Object_XRECORD *xrecord;
+  const Dwg_Resbuf *rb;
+
+  failed = 0;
+  dat.chain = dxf;
+  dat.size = sizeof (dxf) - 1;
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = 2;
+  obj = first_object (&dwg, DWG_TYPE_XRECORD);
+  xrecord = obj ? obj->tio.object->tio.XRECORD : NULL;
+  if (!xrecord || xrecord->cloning != 1)
+    fail ("dxf_xrecord_payload_groups: incorrect cloning flag");
+  rb = xrecord ? xrecord->xdata : NULL;
+  for (unsigned i = 0; i < ARRAY_SIZE (groups); i++)
+    {
+      if (!rb || rb->type != groups[i])
+        {
+          fail ("dxf_xrecord_payload_groups: expected group %d", groups[i]);
+          break;
+        }
+      if ((rb->type == 8 && rb->value.str.size != 7)
+          || (rb->type == 280 && rb->value.i8 != 4))
+        fail ("dxf_xrecord_payload_groups: wrong value for %d", rb->type);
+      rb = rb->nextrb;
+    }
+  if (!numfailed () && rb)
+    fail ("dxf_xrecord_payload_groups: extra payload groups");
+  xrecord = NULL;
+  for (BITCODE_BL i = 0; i < dwg.num_objects; i++)
+    if (dwg.object[i].fixedtype == DWG_TYPE_XRECORD
+        && dwg.object[i].handle.value == 0x41)
+      xrecord = dwg.object[i].tio.object->tio.XRECORD;
+  if (!xrecord || xrecord->cloning != 1 || !(rb = xrecord->xdata)
+      || !(rb = rb->nextrb) || rb->type != 280 || rb->value.i8 != 5)
+    fail ("dxf_xrecord_payload_groups: a 280 after the payload is payload");
+  if (!numfailed ())
+    ok ("dxf_xrecord_payload_groups");
+  dwg_free (&dwg);
+  return !!numfailed ();
+}
+
 // The DXF encrypts the SAT v1 text differently ("^ " for 'A', lines <= 255)
 // than the DWG. The importer must produce the DWG form: ACIS 4.0 header,
 // the text encrypted by 159 - c in blocks of 4096.
@@ -4525,6 +4582,7 @@ main (int argc, char *argv[])
   error += test_dxf_union_selectors ();
   error += test_dxf_empty_xdata_string ();
   error += test_dxf_xrecord_refs ();
+  error += test_dxf_xrecord_payload_groups ();
   error += test_dxf_sat_v1 ();
   error += test_dxf_spline_tolerances ();
   error += test_attrib_lock_flags ();

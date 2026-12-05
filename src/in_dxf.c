@@ -16083,6 +16083,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   int vertex_widths = 0;        // VERTEX_2D groups 40 (1) and 41 (2) seen
   int sf_front_done = 0, sf_back_done = 0;
   BITCODE_BL i = i_p ? *i_p : 0;
+  bool xrecord_has_cloning = false;
   int cur_cell = -1;
   size_t written = 0;
   BITCODE_RL curr_inserts = 0;
@@ -16402,6 +16403,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       // TODO better the layer of its owner
       obj->tio.entity->layer = dwg->header_vars.CLAYER; // default
     }
+  else if (obj->fixedtype == DWG_TYPE_XRECORD)
+    obj->tio.object->tio.XRECORD->cloning = 1; // keep existing
 
   // Some objects have various subtypes under one name, like DIMENSION.
   // TODO OBJECTCONTEXTDATA, ...
@@ -16744,6 +16747,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           }
           break;
         case 8:
+          if (obj->fixedtype == DWG_TYPE_XRECORD)
+            goto object_default;
           if (is_entity && pair->value.s.ptr)
             {
               BITCODE_H handle = find_tablehandle (dwg, pair);
@@ -18199,11 +18204,19 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           // fall through
         default:
         object_default:
-          if (pair->code != 280 && strEQc (name, "XRECORD")
+          if (obj->fixedtype == DWG_TYPE_XRECORD
               && strEQc (subclass, "AcDbXrecord"))
-            pair = add_xdata (dat, obj, pair);
-          else if (pair->code >= 1000 && pair->code < 1999
-                   && !dxf_is_field_code1000 (obj, pair->code))
+            {
+              if (pair->code != 280 || xrecord_has_cloning
+                  || obj->tio.object->tio.XRECORD->num_xdata)
+                {
+                  pair = add_xdata (dat, obj, pair);
+                  break;
+                }
+              xrecord_has_cloning = true;
+            }
+          if (pair->code >= 1000 && pair->code < 1999
+              && !dxf_is_field_code1000 (obj, pair->code))
             add_eed (obj, obj->name, pair);
           else if (pair->code == 91
                    && obj->fixedtype == DWG_TYPE_SECTION_SETTINGS
