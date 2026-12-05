@@ -4116,6 +4116,7 @@ in_postprocess_SEQEND (Dwg_Object *restrict obj, BITCODE_BL num_owned,
           LOG_TRACE ("%s[%u].%s = " FORMAT_REF "[H 0]\n", owner->name,
                      num_owned - 1, lastfield, ARGS_REF (hdl));
         }
+      dwg->dirty_refs = 1; // the new refs have no obj yet
       // link the list, because the children have entmode, different to the
       // owner.
       owned_obj = dwg_ref_object (dwg, owned[0]);
