@@ -15675,7 +15675,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       }
   }
   // more DXF defaults
-  if (obj->fixedtype == DWG_TYPE_LAYOUT)
+  if (obj->fixedtype == DWG_TYPE_SPLINE)
+    {
+      Dwg_Entity_SPLINE *o = obj->tio.entity->tio.SPLINE;
+      o->knot_tol = o->ctrl_tol = 1e-7;
+      o->fit_tol = 1e-10;
+    }
+  else if (obj->fixedtype == DWG_TYPE_LAYOUT)
     {
       Dwg_Object_LAYOUT *o = obj->tio.object->tio.LAYOUT;
       o->plotsettings.paper_units = 1.0; // default

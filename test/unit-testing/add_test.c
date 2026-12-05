@@ -2771,6 +2771,56 @@ test_multileader_vertices (void)
   return numfailed ();
 }
 
+static int
+test_dxf_spline_tolerances (void)
+{
+  static const char *const groups[]
+      = { "", "42\n0\n43\n0\n44\n0\n", "42\n0.125\n43\n0.25\n44\n0.5\n" };
+  static const double expected[][3]
+      = { { 1e-7, 1e-7, 1e-10 }, { 0, 0, 0 }, { 0.125, 0.25, 0.5 } };
+  const int level = loglevel;
+  failed = 0;
+  for (unsigned j = 0; j < 3; j++)
+    {
+      Dwg_Data dwg = { 0 };
+      Bit_Chain dat = { 0 };
+      unsigned char dxf[512];
+      bool found = false;
+      int size = snprintf (
+          (char *)dxf, sizeof (dxf),
+          "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n"
+          "999\nTest omitted, zero and nonzero DXF SPLINE tolerances.\n"
+          "0\nSECTION\n2\nENTITIES\n0\nSPLINE\n5\n40\n100\nAcDbEntity\n8\n0\n"
+          "100\nAcDbSpline\n70\n8\n71\n2\n72\n6\n73\n3\n74\n0\n%s"
+          "40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n"
+          "10\n0\n20\n0\n30\n0\n10\n1\n20\n2\n30\n0\n10\n2\n20\n0\n30\n0\n"
+          "0\nENDSEC\n0\nEOF\n",
+          groups[j]);
+      if (size > 0 && (size_t)size < sizeof (dxf))
+        {
+          dat.chain = dxf;
+          dat.size = (size_t)size;
+          if (dwg_read_dxf (&dat, &dwg) < DWG_ERR_CRITICAL)
+            for (BITCODE_BL i = 0; i < dwg.num_objects; i++)
+              if (dwg.object[i].fixedtype == DWG_TYPE_SPLINE)
+                {
+                  const Dwg_Entity_SPLINE *s
+                      = dwg.object[i].tio.entity->tio.SPLINE;
+                  found = s->knot_tol == expected[j][0]
+                          && s->ctrl_tol == expected[j][1]
+                          && s->fit_tol == expected[j][2];
+                }
+        }
+      dwg_free (&dwg);
+      loglevel = level;
+      if (found)
+        ok ("dxf_spline_tolerances: case %u", j);
+      else
+        fail ("dxf_spline_tolerances: case %u", j);
+    }
+  return numfailed ();
+}
+
 /* Both codes belong to AcDbAttribute, on opposite sides of the tag. */
 static int
 test_attrib_lock_flags (void)
@@ -4281,6 +4331,7 @@ main (int argc, char *argv[])
   error += test_dxf_union_selectors ();
   error += test_dxf_xrecord_refs ();
   error += test_dxf_sat_v1 ();
+  error += test_dxf_spline_tolerances ();
   error += test_attrib_lock_flags ();
   error += test_dxf_solid_elevation ();
   error += test_preR13_dxf_blocks_to_r2000 ();
