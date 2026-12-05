@@ -1384,6 +1384,38 @@ dxf_vertex_has (const char *file, const char *s, const size_t n)
   return 0;
 }
 
+static int
+test_write_solid_trace_elevation (void)
+{
+  const dwg_point_3d a = { 1, 2, 2.5 }, b = { 5, 6, -3 };
+  const dwg_point_2d pts[] = { { 3, 2 }, { 1, 4 }, { 3, 4 } };
+  const char file[] = "write_solid_trace_elevation.dxf";
+  Dwg_Data *dwg = dwg_new_Document (R_2013, 0, 0);
+  Dwg_Object *ms = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *block
+      = ms ? ms->tio.object->tio.BLOCK_HEADER : NULL;
+
+  failed = 0;
+  unlink (file);
+  if (!block || !dwg_add_SOLID (block, &a, &pts[0], &pts[1], &pts[2])
+      || !dwg_add_TRACE (block, &b, &pts[0], &pts[1], &pts[2])
+      || dxf_write_file (file, dwg, 1) >= DWG_ERR_CRITICAL)
+    fail ("write_solid_trace_elevation: cannot write binary DXF");
+  else
+    for (int code = 30; code <= 33; code++)
+      if (!dxfb_has_real (file, code, 2.5) || !dxfb_has_real (file, code, -3))
+        fail ("write_solid_trace_elevation: missing elevation at %d", code);
+  unlink (file);
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  if (!numfailed ())
+    ok ("write_solid_trace_elevation");
+  return numfailed ();
+}
+
 /* GH #992: public dxf_write_file(), ASCII and binary, roundtrips.
    The binary DXF angles are in degrees, as in ASCII DXF. The VERTEX
    widths 0 are written, as a reader takes the POLYLINE widths. */
@@ -4332,6 +4364,7 @@ main (int argc, char *argv[])
   error += test_preR13_dxf_blocks_to_r2000 ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
+  error += test_write_solid_trace_elevation ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();
   error += test_add_polyline_dxf_sequence ();
