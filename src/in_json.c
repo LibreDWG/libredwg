@@ -1184,6 +1184,7 @@ json_created_by (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
     }
+  free (created_by); // a repeated key
   created_by = json_string (dat, tokens);
   JSON_TOKENS_CHECK_OVERFLOW_ERR;
   LOG_TRACE ("created_by %s\n", created_by);
@@ -3921,6 +3922,22 @@ json_free_partial_object (Dwg_Object *restrict obj)
   dwg_free_object (obj);
 }
 
+// A repeated "object" or "entity" key: free the first, partial one.
+static void
+json_free_repeated_object (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
+{
+  if (!obj->tio.object)
+    return;
+  LOG_ERROR ("Repeated object key for %s [%u]", obj->name ? obj->name : "",
+             obj->index);
+  if (!obj->parent)
+    obj->parent = dwg;
+  json_free_partial_object (obj);
+  obj->tio.object = NULL;
+  obj->type = DWG_TYPE_UNUSED;
+  obj->fixedtype = DWG_TYPE_UNUSED;
+}
+
 static int
 json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               jsmntokens_t *restrict tokens)
@@ -4136,6 +4153,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               */
               LOG_TRACE ("\nnew object %s [%d] (size: %d)\n", name, i,
                          objsize);
+              json_free_repeated_object (dwg, obj);
               obj->tio.object = (Dwg_Object_Object *)calloc (
                   1, sizeof (Dwg_Object_Object));
               obj->tio.object->dwg = dwg;
@@ -4237,6 +4255,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 }
               LOG_TRACE ("\nnew entity %s [%d] (size: %d)\n", name, i,
                          objsize);
+              json_free_repeated_object (dwg, obj);
               obj->tio.entity = (Dwg_Object_Entity *)calloc (
                   1, sizeof (Dwg_Object_Entity));
               obj->tio.entity->dwg = dwg;
@@ -4518,7 +4537,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               if (!obj->type) // TODO: We could eventually relax this
                 {
                   LOG_ERROR ("Required %s.type missing", name);
-                  return DWG_ERR_INVALIDDWG;
+                  goto harderr;
                 }
             }
           // ignore subclass markers
@@ -4548,12 +4567,12 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               size_t read;
               BITCODE_TF buf;
               if (!hex)
-                return DWG_ERR_INVALIDDWG;
+                goto harderr;
               buf = (BITCODE_TF)malloc (blen + 1);
               if (!buf)
                 {
                   free (hex);
-                  return DWG_ERR_OUTOFMEM;
+                  goto harderr;
                 }
               if ((read = in_hex2bin (buf, hex, blen)) != blen)
                 LOG_ERROR ("in_hex2bin with key %s at pos %" PRIuSIZE
@@ -4830,6 +4849,23 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             }
         }
     }
+  // an object left by an early exit of the loop: its type or handle is not
+  // read yet, or it was cut off
+  if (dwg->object && i >= 0 && i < size)
+    {
+      Dwg_Object *cur = &dwg->object[i];
+      if (cur->tio.object)
+        {
+          LOG_ERROR ("Incomplete %s, skipped",
+                     cur->name ? cur->name : "object");
+          if (!cur->parent)
+            cur->parent = dwg;
+          json_free_partial_object (cur);
+          free (cur->name);
+          free (cur->dxfname);
+          memset (cur, 0, sizeof (Dwg_Object));
+        }
+    }
   // the loop checks the previous object only at the start of the next one
   if (i > 0 && dwg->object)
     {
@@ -4865,7 +4901,7 @@ harderr:
      (LSan). `obj` is loop-scoped, so use the current index. */
   if (dwg->object && i >= 0)
     {
-      Dwg_Object *err_obj = &dwg->object[i > 0 ? i - 1 : i];
+      Dwg_Object *err_obj = &dwg->object[i];
       if (err_obj->supertype == DWG_SUPERTYPE_ENTITY)
         {
           if (err_obj->tio.entity)
@@ -4906,7 +4942,7 @@ typeerr:
   LOG_TRACE ("End of %s (type error)\n", section);
   if (dwg->object && i >= 0)
     {
-      Dwg_Object *err_obj = &dwg->object[i > 0 ? i - 1 : i];
+      Dwg_Object *err_obj = &dwg->object[i];
       if (err_obj->supertype == DWG_SUPERTYPE_ENTITY)
         {
           if (err_obj->tio.entity)
@@ -5003,6 +5039,7 @@ json_THUMBNAILIMAGE (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       else if (strEQc (key, "chain"))
         {
           size_t len;
+          free (dwg->thumbnail.chain); // a repeated key
           dwg->thumbnail.chain = json_binary (dat, tokens, key, &len);
           JSON_TOKENS_CHECK_OVERFLOW_ERR
           dwg->thumbnail.size = len;
