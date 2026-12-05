@@ -33618,7 +33618,7 @@ T
 T
 @item unknown_28
 T
-@item unknown_30
+@item cant_pivot_method
 T
 @item unknown_38
 T
@@ -33638,9 +33638,9 @@ BL
 BL
 @item pivot_method
 BL
-@item unknown_100
+@item variant_expression1
 Dwg_AECCExpressionData
-@item unknown_138
+@item variant_expression2
 Dwg_AECCExpressionData
 @item unknown_5c
 BL
@@ -34318,11 +34318,11 @@ Dwg_AECCBFVAlignFixedParabolaImp
 
 @item base
 Dwg_AECCBFParabolaImp
-@item unknown_c0
+@item start_point
 2RD
 @item unknown_d0
 2RD
-@item unknown_e0
+@item end_point
 2RD
 @item unknown_f0
 BD
@@ -35976,7 +35976,7 @@ Dwg_AECCDbProfileBandLabeling
 BS
 @item unknown_20
 BL
-@item unknown_24
+@item is_nested
 B
 @item has_properties
 B
@@ -37100,7 +37100,7 @@ Dwg_AECCDbStyle
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_b8
+@item site
 Dwg_AECCSiteNode
 @item num_unknown_c0
 BL
@@ -37216,7 +37216,7 @@ Dwg_AECCDbStyle
 Dwg_AECCDbTreeNode
 @item unknown_r1
 Dwg_AECCSmartString
-@item unknown_b8
+@item file_type
 RC
 @item unknown_c0
 T
@@ -37324,23 +37324,23 @@ H*
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_b8
+@item owned_site
 H
 @item num_unknown_c0
 BL
 @item unknown_c0
 H*
-@item unknown_d8
+@item is_surface_automatic_created
 B
-@item unknown_e0
+@item surface
 H
-@item unknown_e8
+@item is_volume_base_surface
 B
-@item unknown_f0
+@item volume_base_surface
 H
-@item unknown_f8
+@item tesselation_spacing
 BD
-@item unknown_100
+@item tesselation_angle
 BD
 
 @end vtable
@@ -38664,7 +38664,7 @@ Dwg_AECCMapCheckSide
 Dwg_AECCDbStyle
 @item block_id
 H
-@item unknown_148
+@item symbol
 BS
 @item rotation_angle
 BD
@@ -38674,7 +38674,7 @@ BD
 RC
 @item marker_mode
 RC
-@item unknown_168
+@item fixed_scale
 BD
 @item unknown_170
 BD
@@ -39372,7 +39372,7 @@ Dwg_AECCDbXTreeNode
 T
 @item unknown_e0
 T
-@item unknown_e8
+@item type
 BL
 @item unknown_f0
 T
@@ -40996,11 +40996,11 @@ Dwg_AECCDbRoadwayStyleSet_Traits
 Dwg_AECCDbRoadwayStyleSet_Traits
 @item unknown_150
 Dwg_AECCDbRoadwayStyleSet_Traits
-@item unknown_188
+@item custom_point_code
 Dwg_AECCDbRoadwayStyleSet_CustomStyles
-@item unknown_170
+@item custom_link_code
 Dwg_AECCDbRoadwayStyleSet_CustomStyles
-@item unknown_1a0
+@item custom_shape_code
 Dwg_AECCDbRoadwayStyleSet_CustomStyles
 
 @end vtable
@@ -42398,7 +42398,7 @@ B
 T
 @item unknown_150
 T
-@item unknown_158
+@item udp_classification_name
 Dwg_AECCSmartString
 @item unknown_160
 BL
@@ -45010,7 +45010,7 @@ H
 H
 @item name
 T
-@item unknown_18c
+@item station_ref_point_entity_id
 BL
 @item station_ref_point_param
 BD
@@ -46608,9 +46608,9 @@ BL
 3BD
 @item flags
 BL
-@item unknown_168
+@item parcel_node
 H
-@item unknown_170
+@item feature_style
 H
 @item num_vertices
 BL
@@ -48288,7 +48288,7 @@ Dwg_AECCImpPointGroup
 
 @item base
 Dwg_AECCImpIntersectionBase
-@item unknown_130
+@item style
 H
 @item unknown_138
 BL
@@ -48904,7 +48904,7 @@ B
 
 @item base
 Dwg_AECCImpAutoFeatureLabeling
-@item unknown_290
+@item location
 BL
 
 @end vtable
@@ -50740,7 +50740,7 @@ BL
 Dwg_AECCImpSection_segments*
 @item unknown_r1_bl
 BL
-@item unknown_1b0
+@item update_mode
 BL
 @item num_profiles
 BL
@@ -52670,7 +52670,7 @@ BL
 
 @item base
 Dwg_AECCImpFeature
-@item unknown_2d8
+@item v_alignment_style
 H
 @item profile_type
 BL
@@ -52680,13 +52680,13 @@ T
 H
 @item unknown_2f8
 T
-@item unknown_300
+@item start_offset
 BD
-@item unknown_308
+@item end_offset
 BD
 @item unknown_310
 BD
-@item unknown_318
+@item sample_offset
 BD
 @item unknown_320
 BD
@@ -52694,9 +52694,9 @@ BD
 BD
 @item unknown_328
 B
-@item unknown_330
+@item base_surface
 H
-@item unknown_160
+@item start_entity_id
 BL
 @item unknown_380
 B
@@ -54824,14 +54824,14 @@ H
 BL
 @item num_unknown_38
 BL
-@item unknown_38
-Dwg_AECCSiteFace_unknown_38*
+@item contours
+Dwg_AECCSiteFace_contours*
 
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AECCSiteFace_unknown_38} @anchor{Dwg_AECCSiteFace_unknown_38}
-@vindex Dwg_AECCSiteFace_unknown_38
+@strong{Dwg_AECCSiteFace_contours} @anchor{Dwg_AECCSiteFace_contours}
+@vindex Dwg_AECCSiteFace_contours
 
 @indentedblock
 @vtable @code
@@ -55246,7 +55246,7 @@ H
 BL
 @item unknown_1c
 BL
-@item unknown_20
+@item sub_entry_data_type
 BL
 @item unknown_24
 BL
@@ -55804,7 +55804,7 @@ RL
 
 @item base
 Dwg_AECCSubassemblyEnt
-@item unknown_30
+@item automatic_property
 BL
 @item unknown_38
 BD
@@ -56580,7 +56580,7 @@ Dwg_AECCSurfaceDefReference
 
 @item base
 Dwg_AECCSurfaceDefFile
-@item unknown_48
+@item points
 H
 @item unknown_50
 B
@@ -57354,9 +57354,9 @@ Dwg_AECCVACurve2PtGradeImp
 
 @item base
 Dwg_AECCVACurveImp
-@item unknown_90
+@item start_point
 2RD
-@item unknown_a0
+@item end_point
 2RD
 @item unknown_b0
 BL
@@ -57392,9 +57392,9 @@ Dwg_AECCVACurve2PtParImp
 
 @item base
 Dwg_AECCVACurveImp
-@item unknown_90
+@item start_point
 2RD
-@item unknown_a0
+@item end_point
 2RD
 @item unknown_b0
 BL
@@ -57432,11 +57432,11 @@ Dwg_AECCVACurve3PtImp
 
 @item base
 Dwg_AECCVACurveImp
-@item unknown_90
+@item start_point
 2RD
 @item unknown_a0
 2RD
-@item unknown_b0
+@item end_point
 2RD
 @item unknown_58
 BD
@@ -57676,11 +57676,11 @@ Dwg_AECCVAEntityImp
 @indentedblock
 @vtable @code
 
-@item unknown_30
+@item id
 BL
-@item unknown_34
+@item prev_id
 BL
-@item unknown_38
+@item next_id
 BL
 
 @end vtable
@@ -57784,9 +57784,9 @@ Dwg_AECCVATangent2PtImp
 
 @item base
 Dwg_AECCVAEntityImp
-@item unknown_58
+@item start_point
 2RD
-@item unknown_68
+@item end_point
 2RD
 
 @end vtable
@@ -57850,9 +57850,9 @@ Dwg_AECCVAUnkEntityImp
 
 @item base
 Dwg_AECCVAEntityImp
-@item unknown_58
+@item start_point
 2RD
-@item unknown_68
+@item end_point
 2RD
 
 @end vtable
@@ -60004,7 +60004,7 @@ RC
 BD
 @item open_percent_rc
 RC
-@item unknown_e8
+@item muntins_blocks
 Dwg_AECImpArray
 @item unknown_128
 Dwg_AECImpArray
@@ -60436,7 +60436,7 @@ Dwg_AECDbDispPropsOpeningBase
 BS
 @item array_98
 Dwg_AECImpArray
-@item unknown_d8
+@item plan_components_status
 RC
 @item array_e0
 Dwg_AECImpArray
@@ -68870,17 +68870,17 @@ BS
 Dwg_AECImpLayoutTool
 @item version
 BS
-@item num_unknown_f0
+@item num_vertices
 BL
-@item unknown_f0
+@item vertices
 2RD*
-@item num_unknown_108
+@item num_entities
 BL
-@item unknown_108
+@item entities
 H*
-@item num_unknown_120
+@item num_subdivisions
 BL
-@item unknown_120
+@item subdivisions
 BD*
 @item start_angle
 BD
@@ -69278,9 +69278,9 @@ H
 Dwg_AECImpDictRecord
 @item version
 BS
-@item num_unknown_58
+@item num_disp_reps
 BL
-@item unknown_58
+@item disp_reps
 H*
 @item unknown_70
 RC
@@ -69458,7 +69458,7 @@ BS
 RC
 @item unknown_3a
 B
-@item unknown_40
+@item scaling_extents
 Dwg_AEC_ECS
 @item unknown_48
 Dwg_AEC_ImpObj
@@ -69560,7 +69560,7 @@ BD
 BD
 @item unknown_300
 BD
-@item unknown_320
+@item custom_profile
 Dwg_AEC_ImpObj
 @item unknown_328
 Dwg_AEC_ImpObj
@@ -69954,7 +69954,7 @@ BD
 BD
 @item height
 BD
-@item unknown_140
+@item embedded_profile
 Dwg_AEC_ImpObj
 
 @end vtable
@@ -74322,9 +74322,9 @@ BS
 BL
 @item unknown_20_28
 BL
-@item unknown_20_22
+@item linework_type
 BS
-@item unknown_20_50
+@item maintained_disp_comp_ent_id
 BL
 
 @end vtable
@@ -74988,11 +74988,11 @@ BS
 Dwg_AECImpObj
 @item version
 BS
-@item unknown_20_20
+@item length
 BD
-@item unknown_20_28
+@item start_component
 BS
-@item unknown_20_2a
+@item end_component
 BS
 @item num_vec_20_30
 BL
@@ -75000,19 +75000,19 @@ BL
 BS*
 @item unknown_20_48
 BS
-@item unknown_20_4a
+@item max_riser_count
 BS
-@item unknown_20_4c
+@item min_riser_count
 BS
 @item unknown_20_4e
 BS
-@item unknown_20_50
+@item landing_extension
 BD
-@item unknown_20_58
+@item tread
 BD
-@item unknown_20_60
+@item riser_count
 BS
-@item unknown_20_68
+@item start_extension
 BD
 
 @end vtable
@@ -75134,9 +75134,9 @@ Dwg_AEC_OdGeCurve3d
 Dwg_AECGraphicsStorage
 @item version
 BS
-@item num_unknown_40
+@item num_vertices
 BL
-@item unknown_40
+@item vertices
 3BD*
 @item unknown_48
 BL
@@ -75212,28 +75212,16 @@ BS
 Dwg_AECGraphicsStorage
 @item version
 BS
-@item num_unknown_20_80
+@item num_vertices
 BL
 @item num_unknown_20_98
 BL
-@item unknown_20_80s
-Dwg_AECStorageShell_unknown_20_80s*
+@item vertices
+Dwg_AECStorageShell_vertices*
 @item unknown_20_98s
 Dwg_AECStorageShell_unknown_20_98s*
 @item unknown_20_b0
 BL
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AECStorageShell_unknown_20_80s} @anchor{Dwg_AECStorageShell_unknown_20_80s}
-@vindex Dwg_AECStorageShell_unknown_20_80s
-
-@indentedblock
-@vtable @code
-
-@item unknown_20_80
-3BD
 
 @end vtable
 @end indentedblock
@@ -75246,6 +75234,18 @@ BL
 
 @item unknown_20_98
 BL
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECStorageShell_vertices} @anchor{Dwg_AECStorageShell_vertices}
+@vindex Dwg_AECStorageShell_vertices
+
+@indentedblock
+@vtable @code
+
+@item unknown_20_80
+3BD
 
 @end vtable
 @end indentedblock
@@ -75420,7 +75420,7 @@ B
 Dwg_AECImpObj
 @item version
 BS
-@item unknown_20_20
+@item component_index
 BS
 @item bs71
 BS
@@ -75574,7 +75574,7 @@ H
 Dwg_AECImpObj
 @item version
 BS
-@item unknown_20_28
+@item component_index
 BS
 @item h341
 H
@@ -76344,7 +76344,7 @@ TF
 BL
 @item refs_138
 Dwg_DbRefAcMeValArray
-@item unknown_148
+@item annot_view_std_id
 H
 
 @end vtable
@@ -76398,7 +76398,7 @@ BL
 H
 @item label_data
 Dwg_AcAmBasicViewImpl_AcAmLabelData
-@item unknown_1c0
+@item scale_string
 Dwg_AcMeDBString
 
 @end vtable
@@ -76446,9 +76446,9 @@ BD
 Dwg_AcMeObjectImpl
 @item name
 Dwg_AcMeDBString
-@item unknown_50
+@item properties
 BL
-@item unknown_54
+@item is_solution_up_to_date
 B
 @item ref_58
 Dwg_DbRef
@@ -76466,7 +76466,7 @@ Dwg_DbRefAcMeValList
 B
 @item guid
 TF
-@item unknown_e8
+@item phantom_state
 RC
 
 @end vtable
@@ -76850,7 +76850,7 @@ Dwg_AcAmGeomPath
 Dwg_DbRefAcMeValArray
 @item refs_38
 Dwg_DbRefAcMeValArray
-@item unknown_48
+@item flags
 BL
 @item unknown_4c
 BL
@@ -77196,7 +77196,7 @@ Dwg_DbRef
 BL
 @item mappers
 Dwg_AcAmMapperCacheImpl_mappers*
-@item unknown_60
+@item properties
 BL
 
 @end vtable
@@ -77698,11 +77698,11 @@ BS
 BD
 @item unknown_a8
 BD
-@item unknown_b0
+@item text_minus
 T
-@item unknown_b8
+@item text_plus
 T
-@item unknown_c0
+@item fit_grade
 T
 @item unknown_c8
 BS
@@ -77760,15 +77760,15 @@ B
 
 @item chart_version
 BS
-@item unknown_a
+@item unassigned
 BS
 @item unknown_10
 Dwg_DbRefAcMeValSet
 @item unknown_28
 Dwg_DbRefAcMeValSet
-@item unknown_40
+@item complete_table
 Dwg_DbRef
-@item unknown_60
+@item overview_table
 Dwg_DbRef
 @item num_column_data
 BL
@@ -77924,7 +77924,7 @@ Dwg_AcAmgHoleChartTableImpl
 
 @item base
 Dwg_AcAmgHoleChartPointImpl
-@item unknown_170
+@item horizontal_rotation
 BD
 @item flags_178
 RC
@@ -78062,7 +78062,7 @@ B
 Dwg_AcRfGeom
 @item unknown_140
 Dwg_DbRef
-@item unknown_110
+@item is_using_default_text_position
 B
 @item unknown_118
 2RD
@@ -78212,7 +78212,7 @@ Dwg_AcAmgHoleChartStdImpl
 Dwg_AcmSymbolStdImpl
 @item holechart_version
 BS
-@item unknown_9a
+@item coord_system_type
 RC
 @item num_strings
 BL
@@ -78458,35 +78458,35 @@ Dwg_AcAmgHoleChartStdImpl
 Dwg_AcmSymbolImpl
 @item holechart_version
 BS
-@item unknown_d8
+@item filtered_hc
 Dwg_DbRef
-@item unknown_f8
+@item show_caption
 B
-@item unknown_f9
+@item show_title
 B
 @item unknown_fa
 B
 @item unknown_fc
 RC
-@item unknown_100
+@item line_spacing
 RC
 @item unknown_104
 B
 @item unknown_108
 2RD
-@item unknown_118
+@item heading_text_gap
 BD
-@item unknown_120
+@item heading_text_height
 BD
 @item color_128
 CMC
-@item unknown_148
+@item row_text_gap
 BD
-@item unknown_150
+@item row_text_height
 BD
 @item color_158
 CMC
-@item unknown_178
+@item text_style_record_id
 H
 @item unknown_180
 Dwg_AcMeDBString
@@ -78748,7 +78748,7 @@ Dwg_AcDbCurveResImpl
 BS
 @item unknown_98
 RCd
-@item unknown_90
+@item offset
 BD
 
 @end vtable
@@ -79122,7 +79122,7 @@ Dwg_AcDmDwgViewImpl
 3BD
 @item unknown_350
 3BD
-@item unknown_368
+@item model_entities
 Dwg_DbRefAcMeValSet
 
 @end vtable
@@ -79412,11 +79412,11 @@ Dwg_AcDmDwgViewImpl_matrix*
 Dwg_AcMeDBString
 @item unknown_e1_old
 RC
-@item unknown_e0
+@item display_type
 RC
 @item unknown_e1
 RC
-@item unknown_e2
+@item interference_type
 RC
 @item unknown_e8
 Dwg_AcMeDBString
@@ -79432,7 +79432,7 @@ B
 RC
 @item unknown_104
 B
-@item unknown_108
+@item view_number
 BL
 @item unused_1
 Dwg_AcMeDBString
@@ -79446,23 +79446,23 @@ H
 H
 @item unknown_120
 H
-@item unknown_128
+@item sheet
 Dwg_DbRef
 @item unknown_148
 Dwg_DbRef
 @item unknown_168
 Dwg_DbRefAcMeValSet
-@item unknown_180
+@item all_annotations
 Dwg_DbRefAcMeValSet
-@item unknown_198
+@item view_orientation
 Dwg_DbRef
-@item unknown_1b8
+@item viewport
 Dwg_DbRef
-@item unknown_1d8
+@item display
 Dwg_DbRef
-@item unknown_1f8
+@item section
 Dwg_DbRef
-@item unknown_218
+@item view_filter
 Dwg_DbRef
 @item unknown_238
 Dwg_DbRefAcMeValSet
@@ -79480,7 +79480,7 @@ Dwg_DbRef
 Dwg_DbRef
 @item unknown_2c8
 Dwg_AcMeDBString
-@item unknown_2e0
+@item ctrline_dflts
 Dwg_DbRef
 @item unknown_300
 B
@@ -79488,7 +79488,7 @@ B
 B
 @item unknown_302
 B
-@item unknown_303
+@item automatic_resizing
 B
 @item num_unknown_308
 BL
@@ -79572,7 +79572,7 @@ B
 Dwg_AcDmDwgViewImpl
 @item unknown_331
 RC
-@item unknown_332
+@item side
 RC
 @item unknown_338
 BD
@@ -81522,7 +81522,7 @@ Dwg_AcMgHoleChartLayout
 Dwg_AcMgHoleChartLayout
 @item unknown_60
 B
-@item unknown_61
+@item text_color_by_standard
 B
 
 @end vtable
@@ -81608,7 +81608,7 @@ RC
 BL
 @item unknown_10
 Dwg_AcMeDBString
-@item unknown_28
+@item default_sort_order_value
 Dwg_AcMeDBString
 @item num_items
 BL
@@ -81648,7 +81648,7 @@ H
 RC
 @item unknown_58
 H
-@item unknown_8
+@item text_height
 BD
 @item color_index
 RC
@@ -82972,36 +82972,48 @@ Dwg_AcmBomImpl
 BL
 @item name
 Dwg_AcmCString
-@item unknown_28
+@item calc_num_item
 B
 @item num_rows
 BS
 @item rows
 Dwg_AcmBomImpl_rows*
-@item unknown_38
+@item data_entry_id
 H
-@item unknown_40
+@item block_ref_id
 H
 @item num_unknown_48
 BS
-@item unknown_48
-Dwg_AcmBomImpl_unknown_48*
-@item unknown_50
+@item assoc_sheet_ids
+Dwg_AcmBomImpl_assoc_sheet_ids*
+@item is_expanded_bom
 B
-@item unknown_58
+@item struct_separator
 Dwg_AcmCString
-@item unknown_70
+@item use_assembly_path
 B
 @item unknown_71
 B
-@item unknown_78
+@item item_number_start
 Dwg_AcmCString
-@item unknown_90
+@item item_number_step
 BS
 @item unknown_92
 B
-@item unknown_93
+@item single_acm_part_bom
 B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AcmBomImpl_assoc_sheet_ids} @anchor{Dwg_AcmBomImpl_assoc_sheet_ids}
+@vindex Dwg_AcmBomImpl_assoc_sheet_ids
+
+@indentedblock
+@vtable @code
+
+@item id
+H
 
 @end vtable
 @end indentedblock
@@ -83018,18 +83030,6 @@ H
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AcmBomImpl_unknown_48} @anchor{Dwg_AcmBomImpl_unknown_48}
-@vindex Dwg_AcmBomImpl_unknown_48
-
-@indentedblock
-@vtable @code
-
-@item id
-H
-
-@end vtable
-@end indentedblock
-
 @strong{Dwg_AcmBomRowImpl} @anchor{Dwg_AcmBomRowImpl}
 @vindex Dwg_AcmBomRowImpl
 
@@ -83038,17 +83038,17 @@ H
 
 @item class_version
 BL
-@item unknown_c
+@item rank
 BL
 @item name
 Dwg_AcmCString
-@item unknown_28
+@item no_item
 BL
-@item unknown_30
+@item data_entry_id
 H
-@item unknown_38
+@item calc_num_item
 B
-@item unknown_39
+@item is_expanded
 B
 @item num_parts
 BL
@@ -83056,12 +83056,12 @@ BL
 Dwg_AcmBomRowImpl_parts*
 @item num_unknown_50
 BS
-@item unknown_50
-Dwg_AcmBomRowImpl_unknown_50*
+@item all_balloons
+Dwg_AcmBomRowImpl_all_balloons*
 @item num_unknown_58
 BS
-@item unknown_58
-Dwg_AcmBomRowImpl_unknown_58*
+@item all_balloons_with_mirrors
+Dwg_AcmBomRowImpl_all_balloons_with_mirrors*
 @item num_unknown_48
 BS
 @item unknown_48
@@ -83080,7 +83080,7 @@ Dwg_DbRef
 BS
 @item unknown_90
 Dwg_AcmBomRowImpl_unknown_90*
-@item unknown_98
+@item predator
 H
 
 @end vtable
@@ -83160,6 +83160,30 @@ H
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AcmBomRowImpl_all_balloons} @anchor{Dwg_AcmBomRowImpl_all_balloons}
+@vindex Dwg_AcmBomRowImpl_all_balloons
+
+@indentedblock
+@vtable @code
+
+@item id_50
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AcmBomRowImpl_all_balloons_with_mirrors} @anchor{Dwg_AcmBomRowImpl_all_balloons_with_mirrors}
+@vindex Dwg_AcmBomRowImpl_all_balloons_with_mirrors
+
+@indentedblock
+@vtable @code
+
+@item id_58
+H
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AcmBomRowImpl_parts} @anchor{Dwg_AcmBomRowImpl_parts}
 @vindex Dwg_AcmBomRowImpl_parts
 
@@ -83179,30 +83203,6 @@ Dwg_AcmBomRowImpl_AcmCPartAssocItem
 @vtable @code
 
 @item id_48
-H
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AcmBomRowImpl_unknown_50} @anchor{Dwg_AcmBomRowImpl_unknown_50}
-@vindex Dwg_AcmBomRowImpl_unknown_50
-
-@indentedblock
-@vtable @code
-
-@item id_50
-H
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AcmBomRowImpl_unknown_58} @anchor{Dwg_AcmBomRowImpl_unknown_58}
-@vindex Dwg_AcmBomRowImpl_unknown_58
-
-@indentedblock
-@vtable @code
-
-@item id_58
 H
 
 @end vtable
@@ -83270,21 +83270,21 @@ H
 
 @item unknown_38
 3BD
-@item unknown_50
+@item type
 BL
-@item unknown_54
+@item collection_type
 BL
 @item num_ids
 BS
 @item ids
 Dwg_AcmCBalloonImp_ids*
-@item unknown_60
+@item user_type_id
 H
-@item unknown_68
+@item attach_type
 RCd
 @item unknown_6c
 B
-@item unknown_70
+@item arrow_inset
 BD
 @item unknown_78
 3BD
@@ -83602,7 +83602,7 @@ Dwg_AcmCFCFImp_segments*
 
 @item unknown_38
 3BD
-@item unknown_50
+@item type_id
 BS
 @item var_1e
 T
@@ -83638,7 +83638,7 @@ Dwg_AcmCLeaderGeneral
 
 @item base
 Dwg_AcmCLeaderGeneral
-@item unknown_98
+@item leader_type
 BL
 
 @end vtable
@@ -83650,21 +83650,21 @@ BL
 @indentedblock
 @vtable @code
 
-@item unknown_28
+@item arrow_type
 BL
-@item unknown_38
+@item line_type_id
 H
 @item color
 CMC
 @item unknown_10
 3BD
-@item unknown_60
+@item non_drawing_distance
 BD
 @item root
 Dwg_AcmCLeaderNode
-@item unknown_68
+@item snap_geometry
 B
-@item unknown_70
+@item arrow_scale
 BD
 
 @end vtable
@@ -83710,29 +83710,29 @@ Dwg_AcmCLeaderNode
 @indentedblock
 @vtable @code
 
-@item unknown_50
+@item is_reactored
 B
 @item unknown_38
 3BD
-@item unknown_54
+@item attach_point
 BS
-@item unknown_58
+@item is_heading_enabled
 B
-@item unknown_60
+@item width
 BD
-@item unknown_68
+@item height
 BD
-@item unknown_70
+@item title
 BL
-@item unknown_78
+@item title_text
 Dwg_AcmCString
-@item unknown_90
+@item multiple_row
 BL
 @item unknown_94
 BL
 @item unknown_98
 BL
-@item unknown_a0
+@item bom_id
 H
 @item unknown_a8_text
 T
@@ -83740,45 +83740,45 @@ T
 BS
 @item has_unknown_a8_text
 B
-@item unknown_c0
+@item filter_empty
 B
 @item num_unknown_c8
 BL
-@item unknown_c8
-Dwg_AcmCPartListImp_unknown_c8*
+@item custom_block_ids
+Dwg_AcmCPartListImp_custom_block_ids*
 @item unknown_d0
 Dwg_AcmCString
 @item num_unknown_e8
 BL
-@item unknown_e8
-Dwg_AcmCPartListImp_unknown_e8*
-@item unknown_f0
+@item filter_ids
+Dwg_AcmCPartListImp_filter_ids*
+@item pos_or_sum
 BL
 @item num_unknown_f8
 BL
 @item unknown_f8
 Dwg_AcmCPartListImp_unknown_f8*
-@item unknown_100
+@item should_redraw
 B
 @item num_columns
 BL
 @item columns
 Dwg_AcmCPartListImp_columns*
-@item unknown_110
+@item include_expanded_items
 B
 @item unknown_118
 H
-@item unknown_120
+@item is_grip_frame_enabled
 B
-@item unknown_121
+@item is_formula_bar_enabled
 B
-@item unknown_122
+@item is_result_bar_enabled
 B
 @item num_unknown_128
 BL
 @item unknown_128
 Dwg_AcmCPartListImp_unknown_128*
-@item unknown_130
+@item is_grid_lines_enabled
 B
 @item group
 Dwg_AcmPartListGroupObjectImpl
@@ -83786,21 +83786,21 @@ Dwg_AcmPartListGroupObjectImpl
 Dwg_DbRef
 @item unknown_168
 B
-@item unknown_16c
+@item column_split_wrap
 BL
-@item unknown_170
+@item column_split_style
 BL
-@item unknown_174
+@item column_split_rows
 BL
-@item unknown_178
+@item column_split_sections
 BL
 @item unknown_17c
 BL
 @item unknown_180
 B
-@item unknown_188
+@item title_id
 H
-@item unknown_190
+@item title_height
 BD
 
 @end vtable
@@ -83836,20 +83836,8 @@ BD
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AcmCPartListImp_unknown_128} @anchor{Dwg_AcmCPartListImp_unknown_128}
-@vindex Dwg_AcmCPartListImp_unknown_128
-
-@indentedblock
-@vtable @code
-
-@item struct_128
-Dwg_AcmCPartListImp_PartListImpStruct
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AcmCPartListImp_unknown_c8} @anchor{Dwg_AcmCPartListImp_unknown_c8}
-@vindex Dwg_AcmCPartListImp_unknown_c8
+@strong{Dwg_AcmCPartListImp_custom_block_ids} @anchor{Dwg_AcmCPartListImp_custom_block_ids}
+@vindex Dwg_AcmCPartListImp_custom_block_ids
 
 @indentedblock
 @vtable @code
@@ -83860,14 +83848,26 @@ H
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AcmCPartListImp_unknown_e8} @anchor{Dwg_AcmCPartListImp_unknown_e8}
-@vindex Dwg_AcmCPartListImp_unknown_e8
+@strong{Dwg_AcmCPartListImp_filter_ids} @anchor{Dwg_AcmCPartListImp_filter_ids}
+@vindex Dwg_AcmCPartListImp_filter_ids
 
 @indentedblock
 @vtable @code
 
 @item id_e8
 H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AcmCPartListImp_unknown_128} @anchor{Dwg_AcmCPartListImp_unknown_128}
+@vindex Dwg_AcmCPartListImp_unknown_128
+
+@indentedblock
+@vtable @code
+
+@item struct_128
+Dwg_AcmCPartListImp_PartListImpStruct
 
 @end vtable
 @end indentedblock
@@ -83892,9 +83892,9 @@ H
 
 @item base
 Dwg_AcmCPartListStdImpl
-@item unknown_200
+@item is_auto_sort
 B
-@item unknown_201
+@item is_export_skip_part_enable
 B
 @item unknown_202
 B
@@ -83902,13 +83902,13 @@ B
 B
 @item unknown_204
 B
-@item unknown_208
+@item layout_start_from
 BL
-@item unknown_20c
+@item layout_increase_by
 BL
-@item unknown_210
+@item layout_skip_category_lines
 BL
-@item unknown_214
+@item export_skip_category_lines
 BL
 @item unknown_218s
 Dwg_AcmCPartListStdGOSTImpl_unknown_218s*
@@ -83980,9 +83980,9 @@ B
 B
 @item has_unknown_f0
 B
-@item num_unknown_110
+@item num_blocks_ids
 BL
-@item unknown_110
+@item blocks_ids
 H*
 @item unknown_118
 H
@@ -84114,19 +84114,19 @@ B
 @indentedblock
 @vtable @code
 
-@item unknown_50
+@item new_symbol_rev
 B
 @item unknown_38
 3BD
-@item unknown_54
+@item area_desc_type
 BS
-@item unknown_58
+@item field_weld
 B
-@item unknown_5c
+@item identification_line
 BS
-@item unknown_60
+@item association_type
 BS
-@item unknown_64
+@item closed_tail
 B
 @item welds
 Dwg_AcmCSubWeldingImp_welds*
@@ -84164,7 +84164,7 @@ Dwg_AcmCWeldImpl
 
 @item unknown_38
 3BD
-@item unknown_58
+@item sub_type
 RCd
 @item unknown_52
 B
@@ -84202,9 +84202,9 @@ T
 T
 @item unknown_5e
 BS
-@item unknown_50
+@item auto_adjustment
 BS
-@item unknown_5c
+@item lay_from_curve
 RCd
 @item num_unknown_60
 BS
@@ -84212,8 +84212,8 @@ BS
 Dwg_AcmCSurfTextImp_unknown_60*
 @item num_unknown_68
 BS
-@item unknown_68
-Dwg_AcmCSurfTextImp_unknown_68*
+@item symbols
+Dwg_AcmCSurfTextImp_symbols*
 @item var_45
 T
 @item var_46
@@ -84222,6 +84222,18 @@ T
 T
 @item var_4a
 T
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AcmCSurfTextImp_symbols} @anchor{Dwg_AcmCSurfTextImp_symbols}
+@vindex Dwg_AcmCSurfTextImp_symbols
+
+@indentedblock
+@vtable @code
+
+@item id_68
+H
 
 @end vtable
 @end indentedblock
@@ -84238,18 +84250,6 @@ H
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AcmCSurfTextImp_unknown_68} @anchor{Dwg_AcmCSurfTextImp_unknown_68}
-@vindex Dwg_AcmCSurfTextImp_unknown_68
-
-@indentedblock
-@vtable @code
-
-@item id_68
-H
-
-@end vtable
-@end indentedblock
-
 @strong{Dwg_AcmCSurfaceExtensionLine} @anchor{Dwg_AcmCSurfaceExtensionLine}
 @vindex Dwg_AcmCSurfaceExtensionLine
 
@@ -84258,9 +84258,9 @@ H
 
 @item num_points
 BS
-@item unknown_8
+@item offset
 BD
-@item unknown_10
+@item over_shot
 BD
 @item points
 Dwg_AcmCSurfaceExtensionLine_points*
@@ -84296,11 +84296,11 @@ T
 B
 @item var_41
 T
-@item unknown_50
+@item sym_above_curve
 B
-@item unknown_58
+@item sub_sym_angle
 BD
-@item unknown_60
+@item dim_x
 BD
 
 @end vtable
@@ -84320,7 +84320,7 @@ T
 T
 @item unknown_60
 BL
-@item unknown_64
+@item orientation
 BL
 @item unknown_68
 RCd
@@ -84364,9 +84364,9 @@ BD
 Dwg_AcmCTargetImp
 @item unknown_60
 3BD
-@item unknown_78
+@item draw_line
 B
-@item unknown_80
+@item factor
 BD
 
 @end vtable
@@ -84380,7 +84380,7 @@ BD
 
 @item base
 Dwg_AcmCTargetImp
-@item unknown_60
+@item draw_point
 B
 
 @end vtable
@@ -84396,9 +84396,9 @@ B
 Dwg_AcmCTargetImp
 @item unknown_60
 BD
-@item unknown_68
+@item x_size
 BD
-@item unknown_70
+@item y_size
 BD
 
 @end vtable
@@ -84410,7 +84410,7 @@ BD
 @indentedblock
 @vtable @code
 
-@item unknown_50
+@item type
 BS
 @item var_2c
 BS
@@ -84440,7 +84440,7 @@ T
 T
 @item var_22
 T
-@item unknown_54
+@item iso_symbol
 B
 @item var_58
 BS
@@ -84566,7 +84566,7 @@ BS
 BL
 @item block
 Dwg_DbRef
-@item unknown_90
+@item name
 Dwg_AcmCString
 @item unknown_a8
 B
@@ -84584,7 +84584,7 @@ B
 BL
 @item class_version
 BL
-@item unknown_10
+@item index
 BL
 @item num_attributes
 BL
@@ -84596,12 +84596,12 @@ BL
 Dwg_AcmDataEntryImpl_assocs*
 @item num_unknown_28
 BL
-@item unknown_28
-Dwg_AcmDataEntryImpl_unknown_28*
+@item row_ids
+Dwg_AcmDataEntryImpl_row_ids*
 @item num_unknown_30
 BL
-@item unknown_30
-Dwg_AcmDataEntryImpl_unknown_30*
+@item part_references
+Dwg_AcmDataEntryImpl_part_references*
 @item num_unknown_38
 BL
 @item unknown_38
@@ -84610,7 +84610,7 @@ BL*
 BL
 @item unknown_44
 B
-@item unknown_45
+@item is_dependant
 B
 @item unknown_48
 H
@@ -84668,25 +84668,25 @@ Dwg_AcmDataEntryImpl_AcmCAttribute
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AcmDataEntryImpl_unknown_28} @anchor{Dwg_AcmDataEntryImpl_unknown_28}
-@vindex Dwg_AcmDataEntryImpl_unknown_28
-
-@indentedblock
-@vtable @code
-
-@item id_28
-H
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AcmDataEntryImpl_unknown_30} @anchor{Dwg_AcmDataEntryImpl_unknown_30}
-@vindex Dwg_AcmDataEntryImpl_unknown_30
+@strong{Dwg_AcmDataEntryImpl_part_references} @anchor{Dwg_AcmDataEntryImpl_part_references}
+@vindex Dwg_AcmDataEntryImpl_part_references
 
 @indentedblock
 @vtable @code
 
 @item id_30
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AcmDataEntryImpl_row_ids} @anchor{Dwg_AcmDataEntryImpl_row_ids}
+@vindex Dwg_AcmDataEntryImpl_row_ids
+
+@indentedblock
+@vtable @code
+
+@item id_28
 H
 
 @end vtable
@@ -85298,7 +85298,7 @@ Dwg_AcmSymbolImpl
 Dwg_AcmCIdImp
 @item extension_lines
 Dwg_AcmSymbolImpl_ExtensionLines
-@item unknown_e0
+@item far_side_status
 B
 @item has_sil_leader
 B
@@ -85710,7 +85710,7 @@ BS
 BL
 @item unknown_c
 BL
-@item unknown_10
+@item view_data
 BL
 @item unknown_14
 BL
@@ -85774,8 +85774,20 @@ BL
 Dwg_AcmPartListGroupObjectImpl_unknown_18*
 @item num_unknown_20
 BL
-@item unknown_20
-Dwg_AcmPartListGroupObjectImpl_unknown_20*
+@item group_ids
+Dwg_AcmPartListGroupObjectImpl_group_ids*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AcmPartListGroupObjectImpl_group_ids} @anchor{Dwg_AcmPartListGroupObjectImpl_group_ids}
+@vindex Dwg_AcmPartListGroupObjectImpl_group_ids
+
+@indentedblock
+@vtable @code
+
+@item id_20
+H
 
 @end vtable
 @end indentedblock
@@ -85787,18 +85799,6 @@ Dwg_AcmPartListGroupObjectImpl_unknown_20*
 @vtable @code
 
 @item id_18
-H
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AcmPartListGroupObjectImpl_unknown_20} @anchor{Dwg_AcmPartListGroupObjectImpl_unknown_20}
-@vindex Dwg_AcmPartListGroupObjectImpl_unknown_20
-
-@indentedblock
-@vtable @code
-
-@item id_20
 H
 
 @end vtable
@@ -85826,7 +85826,7 @@ Dwg_AcmCPartListImp
 
 @item base
 Dwg_AcmSymbolImpl
-@item unknown_d8
+@item data_entry_id
 H
 @item unknown_d0
 B
@@ -85966,13 +85966,13 @@ H
 BL
 @item arrow_block
 H
-@item unknown_100
+@item symbol_lt
 H
-@item unknown_108
+@item symbol_lw
 BS
-@item unknown_110
+@item leader_lt
 H
-@item unknown_118
+@item leader_lw
 BS
 
 @end vtable
@@ -86560,9 +86560,9 @@ Dwg_AcmTaperStdImpl
 
 @item base
 Dwg_AcmSymbolImpl
-@item unknown_d0
+@item orientation
 RCd
-@item unknown_d4
+@item text_align
 RCd
 @item num_sub_weldings
 RCd
@@ -86788,7 +86788,7 @@ BS
 @indentedblock
 @vtable @code
 
-@item unknown_8
+@item id
 BL
 @item unknown_c
 BL
@@ -86954,8 +86954,8 @@ BS
 Dwg_AmdtCEdgeImp_unknown_58*
 @item num_unknown_60
 BS
-@item unknown_60
-Dwg_AmdtCEdgeImp_unknown_60*
+@item corr_symbols
+Dwg_AmdtCEdgeImp_corr_symbols*
 @item is_all_around
 B
 @item new_symbol_rev
@@ -86972,6 +86972,18 @@ T
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AmdtCEdgeImp_corr_symbols} @anchor{Dwg_AmdtCEdgeImp_corr_symbols}
+@vindex Dwg_AmdtCEdgeImp_corr_symbols
+
+@indentedblock
+@vtable @code
+
+@item id_60
+H
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AmdtCEdgeImp_unknown_58} @anchor{Dwg_AmdtCEdgeImp_unknown_58}
 @vindex Dwg_AmdtCEdgeImp_unknown_58
 
@@ -86979,18 +86991,6 @@ T
 @vtable @code
 
 @item id_58
-H
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AmdtCEdgeImp_unknown_60} @anchor{Dwg_AmdtCEdgeImp_unknown_60}
-@vindex Dwg_AmdtCEdgeImp_unknown_60
-
-@indentedblock
-@vtable @code
-
-@item id_60
 H
 
 @end vtable
@@ -87156,15 +87156,15 @@ Dwg_AmdtCenterLineStdImpl
 
 @item unknown_38
 3BD
-@item unknown_50
+@item radius
 BD
 @item unknown_58
 3BD
 @item var_38
 BD
-@item unknown_70
+@item correction_scale_factor
 BD
-@item unknown_78
+@item base_view_scale
 BD
 @item var_36
 T
@@ -87176,11 +87176,11 @@ B
 B
 @item var_3b
 B
-@item unknown_80
+@item label_ent_id
 H
-@item unknown_88
+@item base_view_id
 H
-@item unknown_90
+@item detail_view_id
 H
 @item num_points
 BS
@@ -87196,11 +87196,11 @@ Dwg_OdDbCircle_Embedded
 B
 @item source_ellipse
 Dwg_OdDbEllipse_Embedded
-@item unknown_c0
+@item copy_label_ent_id
 H
-@item unknown_b0
+@item is_spec_by_abs_scale
 B
-@item unknown_b2
+@item detail_space
 BS
 @item unknown_b4
 B
@@ -87252,9 +87252,9 @@ BS
 3BD
 @item unknown_e8
 3BD
-@item unknown_100
+@item symbol_ent_id
 H
-@item unknown_108
+@item label_above
 BL
 
 @end vtable
@@ -91118,9 +91118,9 @@ BS
 BS
 @item focus_true_color
 CMC
-@item unknown_58
+@item lg_norm
 T
-@item unknown_60
+@item cur_lg
 T
 @item num_lineweights
 BS
@@ -91158,9 +91158,9 @@ BL
 @indentedblock
 @vtable @code
 
-@item unknown_10
+@item e_key
 T
-@item unknown_18
+@item l_key
 T
 @item true_color
 CMC

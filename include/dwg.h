@@ -13512,7 +13512,6 @@ EXPORT int dwg_setup_PDFDEFINITION (Dwg_Object *obj);
 EXPORT int dwg_setup_DGNDEFINITION (Dwg_Object *obj);
 EXPORT int dwg_setup_DWFDEFINITION (Dwg_Object *obj);
 /* unstable */
-EXPORT int dwg_setup_ACIDCOMPLEXENTITY (Dwg_Object *obj);
 EXPORT int dwg_setup_ARCALIGNEDTEXT (Dwg_Object *obj);
 EXPORT int dwg_setup_EXTRUDEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_HELIX (Dwg_Object *obj);
@@ -13525,11 +13524,6 @@ EXPORT int dwg_setup_POINTCLOUD (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDEX (Dwg_Object *obj);
 EXPORT int dwg_setup_REVOLVEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SWEPTSURFACE (Dwg_Object *obj);
-EXPORT int dwg_setup_ACIDINTERNALVERSION (Dwg_Object *obj);
-EXPORT int dwg_setup_ACIDMAPPINGS (Dwg_Object *obj);
-EXPORT int dwg_setup_ACIDOBJECTTONOTIFY (Dwg_Object *obj);
-EXPORT int dwg_setup_ACIDSTREAM (Dwg_Object *obj);
-EXPORT int dwg_setup_ACIDVERSION (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_BREP_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_CHAMFER_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_EXTRUSION_CLASS (Dwg_Object *obj);
@@ -13620,6 +13614,15 @@ EXPORT int dwg_setup_ASSOCARRAYMODIFYPARAMETERS (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCARRAYPATHPARAMETERS (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCARRAYPOLARPARAMETERS (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCARRAYRECTANGULARPARAMETERS (Dwg_Object *obj);
+/* in a plugin, not for the bindings */
+#ifndef SWIG
+EXPORT int dwg_setup_ACIDCOMPLEXENTITY (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDINTERNALVERSION (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDMAPPINGS (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDOBJECTTONOTIFY (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDSTREAM (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDVERSION (Dwg_Object *obj);
+#endif
 #ifdef DEBUG_CLASSES
   EXPORT int dwg_setup_ACAMCOMPENT (Dwg_Object *obj);
   EXPORT int dwg_setup_ACAMCOMPENTCLONE (Dwg_Object *obj);
