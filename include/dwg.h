@@ -7690,7 +7690,7 @@ typedef struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   // AcDbAssocOffsetSurfaceActionBody
   BITCODE_BL class_version;       /*!< DXF 90  */
-  BITCODE_B  b1;       /*!< DXF 290  */
+  BITCODE_B  repair;       /*!< DXF 290  */
 } Dwg_Object_ASSOCOFFSETSURFACEACTIONBODY;
 
 typedef struct _dwg_object_ASSOCREVOLVEDSURFACEACTIONBODY
@@ -7727,8 +7727,8 @@ typedef struct _dwg_object_ASSOCTRIMSURFACEACTIONBODY
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   // AcDbAssocTrimSurfaceActionBody
   BITCODE_BL class_version;     /*!< DXF 90  */
-  BITCODE_B b1;			/*!< DXF 290 */
-  BITCODE_B b2;			/*!< DXF 290 */
+  BITCODE_B auto_extend;	/*!< DXF 290 */
+  BITCODE_B untrimmed;		/*!< DXF 290 */
   BITCODE_BD distance;		/*!< DXF 40  */
 } Dwg_Object_ASSOCTRIMSURFACEACTIONBODY;
 
@@ -7738,13 +7738,15 @@ typedef struct _dwg_object_ASSOCBLENDSURFACEACTIONBODY
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   // AcDbAssocBlendSurfaceActionBody
   BITCODE_BL class_version;     /*!< DXF 90  */
-  BITCODE_B b1;			/*!< DXF 290 */
+  BITCODE_B simplify;		/*!< DXF 290 */
   BITCODE_B b2;			/*!< DXF 291 */
-  BITCODE_B b3;			/*!< DXF 292 */
-  BITCODE_B b4;			/*!< DXF 293 */
-  BITCODE_B b5;			/*!< DXF 294 */
-  BITCODE_BS blend_options;	/*!< DXF 72  */
-  BITCODE_BS bs2;		/*!< DXF 73  */
+  BITCODE_B solid;		/*!< DXF 292 */
+  BITCODE_B has_coplanar_point;	/*!< DXF 293 */
+  BITCODE_B has_coplanar_direction; /*!< DXF 294 */
+  BITCODE_BS quality;		/*!< DXF 72  */
+  BITCODE_BS drive_mode;	/*!< DXF 73  */
+  BITCODE_3BD coplanar_point;	/*!< DXF 10, with has_coplanar_point  */
+  BITCODE_3BD coplanar_direction; /*!< DXF 210, with has_coplanar_direction */
 } Dwg_Object_ASSOCBLENDSURFACEACTIONBODY;
 
 typedef struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY
@@ -7753,9 +7755,9 @@ typedef struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   // AcDbAssocFilletSurfaceActionBody
   BITCODE_BL class_version;	/*!< DXF 90  */
-  BITCODE_BS status;		/*!< DXF 70  */
-  BITCODE_2RD pt1;		/*!< DXF 10  */
-  BITCODE_2RD pt2;		/*!< DXF 10  */
+  BITCODE_BS trim_mode;		/*!< DXF 70  */
+  BITCODE_2RD hint_point1;	/*!< DXF 10  */
+  BITCODE_2RD hint_point2;	/*!< DXF 10  */
 } Dwg_Object_ASSOCFILLETSURFACEACTIONBODY;
 
 typedef struct _dwg_object_ASSOCPATCHSURFACEACTIONBODY
@@ -9671,7 +9673,7 @@ typedef struct _dwg_POINTCLOUD_Clippings
 typedef struct _dwg_POINTCLOUDEX_Croppings
 {
   struct _dwg_entity_POINTCLOUDEX *parent;
-  BITCODE_BS type;
+  BITCODE_RC type;
   BITCODE_B is_inside;
   BITCODE_B is_inverted;
   BITCODE_3BD crop_plane;
@@ -9722,7 +9724,8 @@ typedef struct _dwg_entity_POINTCLOUDEX
   BITCODE_H pointclouddefex;	/*!< DXF 330 */
   BITCODE_H reactor;		/*!< DXF 360 */
   BITCODE_T name; 		/* DXF 1 */
-  BITCODE_B show_intensity;	/*!< DXF 291 */
+  BITCODE_B geolocate;		/*!< DXF 291 */
+  BITCODE_T geo_coordsys_id;	/*!< DXF 1, with geolocate */
 
   BITCODE_BS stylization_type;	/*!< DXF 71 */
   BITCODE_T intensity_colorscheme;	/*!< ? DXF 1 */
@@ -9738,8 +9741,10 @@ typedef struct _dwg_entity_POINTCLOUDEX
   BITCODE_B intensity_as_gradient;	/* DXF 293 */
   BITCODE_B elevation_as_gradient;	/* DXF 294 */
   BITCODE_B show_cropping;	/*!< DXF 295 */
-  BITCODE_BL unknown_bl0;	/*!< ? DXF 93 */
-  BITCODE_BL unknown_bl1;	/*!< ? DXF 93 */
+  BITCODE_BL num_invisible_scans;	/*!< DXF 93 */
+  BITCODE_T *invisible_scans;		/*!< DXF 1 */
+  BITCODE_BL num_invisible_regions;	/*!< DXF 93 */
+  BITCODE_BL *invisible_regions;	/*!< DXF 93 */
   BITCODE_BL num_croppings;	/*!< DXF 92 */
   Dwg_POINTCLOUDEX_Croppings *croppings;
 } Dwg_Entity_POINTCLOUDEX;
@@ -9782,8 +9787,8 @@ typedef struct _dwg_ColorRamp
 {
   struct _dwg_POINTCLOUDCOLORMAP_Ramp *parent;
   BITCODE_T colorscheme;	// DXF 1, class versions before 4
-  BITCODE_BL unknown_bl;	// DXF 91, packed color
-  BITCODE_B unknown_b;		// DXF 290
+  BITCODE_BL color;		// DXF 91, RGBM
+  BITCODE_B visibility;		// DXF 290
 } Dwg_ColorRamp;
 
 typedef struct _dwg_POINTCLOUDCOLORMAP_Ramp

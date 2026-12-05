@@ -55,8 +55,8 @@ api_process (dwg_object *obj)
                 }
               else
                 {
-                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, unknown_bl, BL);
-                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, unknown_b, B);
+                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, color, BL);
+                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, visibility, B);
                 }
             }
       }
@@ -93,8 +93,8 @@ api_process (dwg_object *obj)
                 }
               else
                 {
-                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, unknown_bl, BL);
-                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, unknown_b, B);
+                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, color, BL);
+                  CHK_SUBCLASS_TYPE (ramps[j], ColorRamp, visibility, B);
                 }
             }
       }
