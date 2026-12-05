@@ -2615,7 +2615,8 @@ bit_read_TU32 (Bit_Chain *restrict dat)
       if (!s)
         return NULL;
       wstr = (BITCODE_TU)s->str;
-      rl1 = bit_read_RL (dat);
+      // too short for a UCS-4 char: an empty or one-char UCS-2 string
+      rl1 = size >= 4 ? bit_read_RL (dat) : 0x00ff0000;
       if (rl1 & 0x00ff0000) /* 00 xx 00 nn */
         {                   // only UCS-2
           bit_set_position (dat, pos);
@@ -2795,27 +2796,16 @@ bit_write_T32_TV (Bit_Chain *restrict dat, const BITCODE_T32 restrict s)
     free (str);
 }
 
-/** String32: Write ASCII/UCS-2 string with a RL size (not length).
-    Converted strings are written as TU32 since r2007.
+/** String32: Write ASCII/UCS-4 string with a RL size (not length).
+    Since r2007 it is read and written as TU32, with 4 bytes per char.
  */
 void
 bit_write_T32 (Bit_Chain *restrict dat, const BITCODE_T32 restrict s)
 {
-  size_t i, length;
   if (dat->version < R_2007)
     bit_write_T32_TV (dat, s);
-  else if (!s)
-    bit_write_RL (dat, 0);
-  else if (s->width != 2)
-    bit_write_TU32 (dat, s);
   else
-    {
-      const BITCODE_TU wstr = (BITCODE_TU)s->str;
-      length = (size_t)bit_T_len (s) + 1;
-      bit_write_RL (dat, (BITCODE_RL)(length * 2));
-      for (i = 0; i < length; i++)
-        bit_write_RS (dat, wstr[i]);
-    }
+    bit_write_TU32 (dat, s);
 }
 
 /** String32: Write ASCII/UCS-4 string with a RL size (not length).

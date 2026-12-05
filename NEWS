@@ -52,6 +52,18 @@ API breaking changes:
   * Changed field names and types of the promoted classes:
     BLOCK* num_propinfos -> next_nodeid, BLOCKLOOKUPPARAMETER no
     unknown_t, ASSOC3POINTANGULARDIMACTIONBODY.class_version is BL.
+  * All text fields (BITCODE_T, TV, T16, T32, TU32, D2T, and the CLASS
+    appname and cppname) are a Dwg_String* now, not a char* anymore. Each
+    string knows its length, its codepage (UTF-8, UTF-16 or a DWG codepage)
+    and its char width, and is converted on output only. Access the raw text
+    via ->str, or as UTF-8 via the new dwg_string_utf8 (). Create one from
+    UTF-8 with the new dwg_string_new () or dwg_add_u8_input (). A string is
+    one block, free it with free (). (GH #245)
+  * dwg_dynapi_*_value () returns a Dwg_String* for text fields.
+    dwg_dynapi_*_set_value () takes a UTF-8 char** with is_utf8, else a
+    Dwg_String**.
+  * dwg_variable_dict () returns a Dwg_String*.
+  * The SWIG bindings get and set text fields as native UTF-8 strings.
 
 Minor bugfixes / fuzzing fixes:
   *
