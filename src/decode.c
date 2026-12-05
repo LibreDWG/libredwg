@@ -6722,6 +6722,16 @@ dwg_validate_entity_links (Dwg_Data *restrict dwg)
   return changes;
 }
 
+/* Replace a decoded ref by a fixed up one. A decoded NULL or relative handle
+   is not in the global object_ref vector, so it must be freed here. */
+#define REPLACE_REF(field, newref)                                            \
+  {                                                                           \
+    Dwg_Object_Ref *_newref = newref;                                         \
+    if (field && field != _newref && !field->handleref.is_global)             \
+      free (field);                                                           \
+    field = _newref;                                                          \
+  }
+
 /* Set prev_ and next_entity handles from all block headers.
    Needed after decode or import from r2004+ to r13-r2000. */
 int
@@ -6754,8 +6764,10 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                      (unsigned)_obj->num_owned);
           if (!_obj->entities)
             {
-              _obj->first_entity = dwg_add_handleref (dwg, 4, 0, NULL);
-              _obj->last_entity = dwg_add_handleref (dwg, 4, 0, NULL);
+              REPLACE_REF (_obj->first_entity,
+                           dwg_add_handleref (dwg, 4, 0, NULL));
+              REPLACE_REF (_obj->last_entity,
+                           dwg_add_handleref (dwg, 4, 0, NULL));
               if (_obj->num_owned)
                 LOG_ERROR ("BLOCK_HEADER %s: %u => 0 num_owned\n", _objname,
                            (unsigned)_obj->num_owned);
@@ -6822,8 +6834,9 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                     {
                       LOG_TRACE ("first_entity: " FORMAT_HV "\n",
                                  hdl->absolute_ref);
-                      _obj->first_entity
-                          = dwg_add_handleref (dwg, 4, hdl->absolute_ref, o);
+                      REPLACE_REF (
+                          _obj->first_entity,
+                          dwg_add_handleref (dwg, 4, hdl->absolute_ref, o));
                     }
                   else if (_obj->first_entity->absolute_ref
                            != hdl->absolute_ref)
@@ -6833,8 +6846,9 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                                 _objname, _obj->first_entity->absolute_ref,
                                 hdl->absolute_ref);
                       changes++;
-                      _obj->first_entity
-                          = dwg_add_handleref (dwg, 4, hdl->absolute_ref, o);
+                      REPLACE_REF (
+                          _obj->first_entity,
+                          dwg_add_handleref (dwg, 4, hdl->absolute_ref, o));
                     }
                 }
               if (ent->prev_entity == NULL)
@@ -6846,7 +6860,8 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                     }
                   LOG_TRACE (" " FORMAT_HV ": prev_entity " FORMAT_RLLx ", ",
                              hdl->absolute_ref, prev_ref);
-                  ent->prev_entity = dwg_add_handleref (dwg, 4, prev_ref, o);
+                  REPLACE_REF (ent->prev_entity,
+                               dwg_add_handleref (dwg, 4, prev_ref, o));
                 }
               else if (ent->prev_entity->absolute_ref != prev_ref)
                 {
@@ -6856,12 +6871,14 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                             _objname, j, ent->prev_entity->absolute_ref,
                             prev_ref);
                   changes++;
-                  ent->prev_entity = dwg_add_handleref (dwg, 4, prev_ref, o);
+                  REPLACE_REF (ent->prev_entity,
+                               dwg_add_handleref (dwg, 4, prev_ref, o));
                 }
               if (ent->next_entity == NULL)
                 {
                   LOG_TRACE (" next_entity " FORMAT_HV "\n", next_ref);
-                  ent->next_entity = dwg_add_handleref (dwg, 4, next_ref, o);
+                  REPLACE_REF (ent->next_entity,
+                               dwg_add_handleref (dwg, 4, next_ref, o));
                   if (!next_ref)
                     {
                       LOG_TRACE ("    nolinks: 0\n");
@@ -6876,7 +6893,8 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                             _objname, j, ent->next_entity->absolute_ref,
                             next_ref);
                   changes++;
-                  ent->next_entity = dwg_add_handleref (dwg, 4, next_ref, o);
+                  REPLACE_REF (ent->next_entity,
+                               dwg_add_handleref (dwg, 4, next_ref, o));
                 }
               if (j == _obj->num_owned - 1) // last: next_entity must be NULL
                 {
@@ -6884,8 +6902,9 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                     {
                       LOG_TRACE ("last_entity: " FORMAT_HV "\n",
                                  hdl->absolute_ref);
-                      _obj->last_entity
-                          = dwg_add_handleref (dwg, 4, hdl->absolute_ref, o);
+                      REPLACE_REF (
+                          _obj->last_entity,
+                          dwg_add_handleref (dwg, 4, hdl->absolute_ref, o));
                     }
                   else if (_obj->last_entity->absolute_ref
                            != hdl->absolute_ref)
@@ -6895,8 +6914,9 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                                 _objname, _obj->last_entity->absolute_ref,
                                 hdl->absolute_ref);
                       changes++;
-                      _obj->last_entity
-                          = dwg_add_handleref (dwg, 4, hdl->absolute_ref, o);
+                      REPLACE_REF (
+                          _obj->last_entity,
+                          dwg_add_handleref (dwg, 4, hdl->absolute_ref, o));
                     }
                 }
             }
@@ -6947,6 +6967,7 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
   LOG_TRACE ("\n");
   return changes;
 }
+#undef REPLACE_REF
 
 // for DXF
 // length 38
