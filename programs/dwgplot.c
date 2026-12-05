@@ -88,6 +88,9 @@ static int block_depth = 0;
 static int measuring = 0;
 static double xf[6] = { 1, 0, 0, 1, 0, 0 };
 static double bb_xmin, bb_ymin, bb_xmax, bb_ymax;
+// AutoCAD never plots the layer DEFPOINTS, of the definition points of
+// the dimensions
+static Dwg_Object *defpoints;
 
 static void output_plot (Dwg_Data *dwg);
 static int output_BLOCK_HEADER (const Dwg_Object *blk);
@@ -192,6 +195,8 @@ entity_invisible (Dwg_Object *obj)
   layer = table_object (obj->tio.entity->layer, "LAYER");
   if (!layer || layer->fixedtype != DWG_TYPE_LAYER)
     return false;
+  if (layer == defpoints)
+    return true;
   _obj = layer->tio.object->tio.LAYER;
   // pre-r13 it is set if the layer color is negative
   return _obj->off == 1 ? true : false;
@@ -3177,6 +3182,10 @@ main (int argc, char *argv[])
                argv[i], error);
       return 1;
     }
+  {
+    BITCODE_H ref = dwg_find_tablehandle (&g_dwg, "DEFPOINTS", "LAYER");
+    defpoints = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
+  }
 
   if (!format)
     format = (char *)"meta"; // the plot(5) format
