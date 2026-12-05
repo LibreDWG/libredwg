@@ -9717,9 +9717,9 @@ RC,	DXF 70
 @item point
 3BD,	DXF 10
 @item start_width
-BD,	DXF 40
+BD
 @item end_width
-BD,	DXF 41
+BD
 
 @end vtable
 @end indentedblock
@@ -9767,7 +9767,7 @@ BSd,	DXF 71
 @item parent
 struct _dwg_object_entity*
 @item flag
-RC
+RC,	DXF 70
 @item point
 2RD,	DXF 10
 @item start_width
