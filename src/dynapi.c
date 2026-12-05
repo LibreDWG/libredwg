@@ -21986,7 +21986,7 @@ static const Dwg_DYNAPI_field _dwg_AECCAlignmentSECriteriaProps_fields[] = {
     1,1,1, 0 },
   { "unknown_28",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, unknown_28),
     1,1,1, 0 },
-  { "unknown_30",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, unknown_30),
+  { "cant_pivot_method",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, cant_pivot_method),
     1,1,1, 0 },
   { "unknown_38",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, unknown_38),
     1,1,1, 0 },
@@ -22006,9 +22006,9 @@ static const Dwg_DYNAPI_field _dwg_AECCAlignmentSECriteriaProps_fields[] = {
     0,0,0, 0 },
   { "pivot_method",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, pivot_method),
     0,0,0, 0 },
-  { "unknown_100",	"Dwg_AECCExpressionData", sizeof (Dwg_AECCExpressionData),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, unknown_100),
+  { "variant_expression1",	"Dwg_AECCExpressionData", sizeof (Dwg_AECCExpressionData),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, variant_expression1),
     0,0,0, 0 },
-  { "unknown_138",	"Dwg_AECCExpressionData", sizeof (Dwg_AECCExpressionData),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, unknown_138),
+  { "variant_expression2",	"Dwg_AECCExpressionData", sizeof (Dwg_AECCExpressionData),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, variant_expression2),
     0,0,0, 0 },
   { "unknown_5c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCAlignmentSECriteriaProps, unknown_5c),
     0,0,0, 0 },
@@ -22500,11 +22500,11 @@ static const Dwg_DYNAPI_field _dwg_AECCBFVAlignFixedParabola_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCBFVAlignFixedParabolaImp_fields[] = {
   { "base",	"Dwg_AECCBFParabolaImp", sizeof (Dwg_AECCBFParabolaImp),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, base),
     0,0,0, 0 },
-  { "unknown_c0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, unknown_c0),
+  { "start_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, start_point),
     1,0,0, 0 },
   { "unknown_d0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, unknown_d0),
     1,0,0, 0 },
-  { "unknown_e0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, unknown_e0),
+  { "end_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, end_point),
     1,0,0, 0 },
   { "unknown_f0",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCBFVAlignFixedParabolaImp, unknown_f0),
     0,0,0, 0 },
@@ -23636,7 +23636,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbCogoPoint_fields[] = {
     0,0,0, 0 },
   { "unknown_20",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCDbCogoPoint, unknown_20),
     0,0,0, 0 },
-  { "unknown_24",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbCogoPoint, unknown_24),
+  { "is_nested",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbCogoPoint, is_nested),
     0,0,0, 0 },
   { "has_properties",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbCogoPoint, has_properties),
     0,0,0, 0 },
@@ -24226,7 +24226,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbFeatureLineStyle_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCDbFeatureStyle_fields[] = {
   { "base",	"Dwg_AECCDbTreeNode", sizeof (Dwg_AECCDbTreeNode),  OFF (struct _dwg_AECCDbFeatureStyle, base),
     0,0,0, 0 },
-  { "unknown_b8",	"Dwg_AECCSiteNode", sizeof (Dwg_AECCSiteNode),  OFF (struct _dwg_AECCDbFeatureStyle, unknown_b8),
+  { "site",	"Dwg_AECCSiteNode", sizeof (Dwg_AECCSiteNode),  OFF (struct _dwg_AECCDbFeatureStyle, site),
     0,0,0, 0 },
   { "num_unknown_c0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCDbFeatureStyle, num_unknown_c0),
     0,0,0, 0 },
@@ -24312,7 +24312,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbFormatManagerObject_fields[] = {
     0,0,0, 0 },
   { "unknown_r1",	"Dwg_AECCSmartString", sizeof (Dwg_AECCSmartString),  OFF (struct _dwg_AECCDbFormatManagerObject, unknown_r1),
     0,0,0, 0 },
-  { "unknown_b8",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECCDbFormatManagerObject, unknown_b8),
+  { "file_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECCDbFormatManagerObject, file_type),
     0,0,0, 0 },
   { "unknown_c0",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCDbFormatManagerObject, unknown_c0),
     1,1,1, 0 },
@@ -24378,23 +24378,23 @@ static const Dwg_DYNAPI_field _dwg_AECCDbGradingCriteriaSet_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCDbGradingGroup_fields[] = {
   { "base",	"Dwg_AECCDbTreeNode", sizeof (Dwg_AECCDbTreeNode),  OFF (struct _dwg_AECCDbGradingGroup, base),
     0,0,0, 0 },
-  { "unknown_b8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbGradingGroup, unknown_b8),
+  { "owned_site",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbGradingGroup, owned_site),
     1,0,0, 0 },
   { "num_unknown_c0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCDbGradingGroup, num_unknown_c0),
     0,0,0, 0 },
   { "unknown_c0",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AECCDbGradingGroup, unknown_c0),
     1,1,0, 0 },
-  { "unknown_d8",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbGradingGroup, unknown_d8),
+  { "is_surface_automatic_created",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbGradingGroup, is_surface_automatic_created),
     0,0,0, 0 },
-  { "unknown_e0",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbGradingGroup, unknown_e0),
+  { "surface",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbGradingGroup, surface),
     1,0,0, 0 },
-  { "unknown_e8",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbGradingGroup, unknown_e8),
+  { "is_volume_base_surface",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCDbGradingGroup, is_volume_base_surface),
     0,0,0, 0 },
-  { "unknown_f0",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbGradingGroup, unknown_f0),
+  { "volume_base_surface",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbGradingGroup, volume_base_surface),
     1,0,0, 0 },
-  { "unknown_f8",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbGradingGroup, unknown_f8),
+  { "tesselation_spacing",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbGradingGroup, tesselation_spacing),
     0,0,0, 0 },
-  { "unknown_100",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbGradingGroup, unknown_100),
+  { "tesselation_angle",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbGradingGroup, tesselation_angle),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -25238,7 +25238,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbMarkerStyle_fields[] = {
     0,0,0, 0 },
   { "block_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCDbMarkerStyle, block_id),
     1,0,0, 0 },
-  { "unknown_148",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECCDbMarkerStyle, unknown_148),
+  { "symbol",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECCDbMarkerStyle, symbol),
     0,0,0, 0 },
   { "rotation_angle",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbMarkerStyle, rotation_angle),
     0,0,0, 0 },
@@ -25248,7 +25248,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbMarkerStyle_fields[] = {
     0,0,0, 0 },
   { "marker_mode",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECCDbMarkerStyle, marker_mode),
     0,0,0, 0 },
-  { "unknown_168",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbMarkerStyle, unknown_168),
+  { "fixed_scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbMarkerStyle, fixed_scale),
     0,0,0, 0 },
   { "unknown_170",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCDbMarkerStyle, unknown_170),
     0,0,0, 0 },
@@ -25694,7 +25694,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbPartFamilyItem_fields[] = {
     1,1,1, 0 },
   { "unknown_e0",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCDbPartFamilyItem, unknown_e0),
     1,1,1, 0 },
-  { "unknown_e8",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCDbPartFamilyItem, unknown_e8),
+  { "type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCDbPartFamilyItem, type),
     0,0,0, 0 },
   { "unknown_f0",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCDbPartFamilyItem, unknown_f0),
     1,1,1, 0 },
@@ -26718,11 +26718,11 @@ static const Dwg_DYNAPI_field _dwg_AECCDbRoadwayStyleSet_fields[] = {
     0,0,0, 0 },
   { "unknown_150",	"Dwg_AECCDbRoadwayStyleSet_Traits", sizeof (Dwg_AECCDbRoadwayStyleSet_Traits),  OFF (struct _dwg_AECCDbRoadwayStyleSet, unknown_150),
     0,0,0, 0 },
-  { "unknown_188",	"Dwg_AECCDbRoadwayStyleSet_CustomStyles", sizeof (Dwg_AECCDbRoadwayStyleSet_CustomStyles),  OFF (struct _dwg_AECCDbRoadwayStyleSet, unknown_188),
+  { "custom_point_code",	"Dwg_AECCDbRoadwayStyleSet_CustomStyles", sizeof (Dwg_AECCDbRoadwayStyleSet_CustomStyles),  OFF (struct _dwg_AECCDbRoadwayStyleSet, custom_point_code),
     0,0,0, 0 },
-  { "unknown_170",	"Dwg_AECCDbRoadwayStyleSet_CustomStyles", sizeof (Dwg_AECCDbRoadwayStyleSet_CustomStyles),  OFF (struct _dwg_AECCDbRoadwayStyleSet, unknown_170),
+  { "custom_link_code",	"Dwg_AECCDbRoadwayStyleSet_CustomStyles", sizeof (Dwg_AECCDbRoadwayStyleSet_CustomStyles),  OFF (struct _dwg_AECCDbRoadwayStyleSet, custom_link_code),
     0,0,0, 0 },
-  { "unknown_1a0",	"Dwg_AECCDbRoadwayStyleSet_CustomStyles", sizeof (Dwg_AECCDbRoadwayStyleSet_CustomStyles),  OFF (struct _dwg_AECCDbRoadwayStyleSet, unknown_1a0),
+  { "custom_shape_code",	"Dwg_AECCDbRoadwayStyleSet_CustomStyles", sizeof (Dwg_AECCDbRoadwayStyleSet_CustomStyles),  OFF (struct _dwg_AECCDbRoadwayStyleSet, custom_shape_code),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -27562,7 +27562,7 @@ static const Dwg_DYNAPI_field _dwg_AECCDbUserDefinedAttribute_fields[] = {
     1,1,1, 0 },
   { "unknown_150",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCDbUserDefinedAttribute, unknown_150),
     1,1,1, 0 },
-  { "unknown_158",	"Dwg_AECCSmartString", sizeof (Dwg_AECCSmartString),  OFF (struct _dwg_AECCDbUserDefinedAttribute, unknown_158),
+  { "udp_classification_name",	"Dwg_AECCSmartString", sizeof (Dwg_AECCSmartString),  OFF (struct _dwg_AECCDbUserDefinedAttribute, udp_classification_name),
     0,0,0, 0 },
   { "unknown_160",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCDbUserDefinedAttribute, unknown_160),
     0,0,0, 0 },
@@ -29172,7 +29172,7 @@ static const Dwg_DYNAPI_field _dwg_AECCImpAlignment_fields[] = {
     1,0,0, 0 },
   { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCImpAlignment, name),
     1,1,1, 0 },
-  { "unknown_18c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpAlignment, unknown_18c),
+  { "station_ref_point_entity_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpAlignment, station_ref_point_entity_id),
     0,0,0, 0 },
   { "station_ref_point_param",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpAlignment, station_ref_point_param),
     0,0,0, 0 },
@@ -30254,9 +30254,9 @@ static const Dwg_DYNAPI_field _dwg_AECCImpFace_fields[] = {
     1,0,0, 0 },
   { "flags",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpFace, flags),
     0,0,0, 0 },
-  { "unknown_168",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpFace, unknown_168),
+  { "parcel_node",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpFace, parcel_node),
     1,0,0, 0 },
-  { "unknown_170",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpFace, unknown_170),
+  { "feature_style",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpFace, feature_style),
     1,0,0, 0 },
   { "num_vertices",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpFace, num_vertices),
     0,0,0, 0 },
@@ -31430,7 +31430,7 @@ static const Dwg_DYNAPI_field _dwg_AECCImpInternalPointGroup_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCImpIntersection_fields[] = {
   { "base",	"Dwg_AECCImpIntersectionBase", sizeof (Dwg_AECCImpIntersectionBase),  OFF (struct _dwg_AECCImpIntersection, base),
     0,0,0, 0 },
-  { "unknown_130",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpIntersection, unknown_130),
+  { "style",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpIntersection, style),
     1,0,0, 0 },
   { "unknown_138",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpIntersection, unknown_138),
     0,0,0, 0 },
@@ -31866,7 +31866,7 @@ static const Dwg_DYNAPI_field _dwg_AECCImpMatchLine_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCImpMatchLineLabeling_fields[] = {
   { "base",	"Dwg_AECCImpAutoFeatureLabeling", sizeof (Dwg_AECCImpAutoFeatureLabeling),  OFF (struct _dwg_AECCImpMatchLineLabeling, base),
     0,0,0, 0 },
-  { "unknown_290",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpMatchLineLabeling, unknown_290),
+  { "location",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpMatchLineLabeling, location),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -33198,7 +33198,7 @@ static const Dwg_DYNAPI_field _dwg_AECCImpSection_fields[] = {
     1,1,0, 0 },
   { "unknown_r1_bl",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpSection, unknown_r1_bl),
     0,0,0, 0 },
-  { "unknown_1b0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpSection, unknown_1b0),
+  { "update_mode",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpSection, update_mode),
     0,0,0, 0 },
   { "num_profiles",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpSection, num_profiles),
     0,0,0, 0 },
@@ -34570,7 +34570,7 @@ static const Dwg_DYNAPI_field _dwg_AECCImpSvNetwork_unknown_270_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCImpVAlignment_fields[] = {
   { "base",	"Dwg_AECCImpFeature", sizeof (Dwg_AECCImpFeature),  OFF (struct _dwg_AECCImpVAlignment, base),
     0,0,0, 0 },
-  { "unknown_2d8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpVAlignment, unknown_2d8),
+  { "v_alignment_style",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpVAlignment, v_alignment_style),
     1,0,0, 0 },
   { "profile_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpVAlignment, profile_type),
     0,0,0, 0 },
@@ -34580,13 +34580,13 @@ static const Dwg_DYNAPI_field _dwg_AECCImpVAlignment_fields[] = {
     1,0,0, 0 },
   { "unknown_2f8",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AECCImpVAlignment, unknown_2f8),
     1,1,1, 0 },
-  { "unknown_300",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, unknown_300),
+  { "start_offset",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, start_offset),
     0,0,0, 0 },
-  { "unknown_308",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, unknown_308),
+  { "end_offset",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, end_offset),
     0,0,0, 0 },
   { "unknown_310",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, unknown_310),
     0,0,0, 0 },
-  { "unknown_318",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, unknown_318),
+  { "sample_offset",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, sample_offset),
     0,0,0, 0 },
   { "unknown_320",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCImpVAlignment, unknown_320),
     0,0,0, 0 },
@@ -34594,9 +34594,9 @@ static const Dwg_DYNAPI_field _dwg_AECCImpVAlignment_fields[] = {
     0,0,0, 0 },
   { "unknown_328",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCImpVAlignment, unknown_328),
     0,0,0, 0 },
-  { "unknown_330",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpVAlignment, unknown_330),
+  { "base_surface",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCImpVAlignment, base_surface),
     1,0,0, 0 },
-  { "unknown_160",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpVAlignment, unknown_160),
+  { "start_entity_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCImpVAlignment, start_entity_id),
     0,0,0, 0 },
   { "unknown_380",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCImpVAlignment, unknown_380),
     0,0,0, 0 },
@@ -36208,15 +36208,15 @@ static const Dwg_DYNAPI_field _dwg_AECCSiteFace_fields[] = {
     0,0,0, 0 },
   { "num_unknown_38",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteFace, num_unknown_38),
     0,0,0, 0 },
-  { "unknown_38",	"Dwg_AECCSiteFace_unknown_38*", sizeof (Dwg_AECCSiteFace_unknown_38*),  OFF (struct _dwg_AECCSiteFace, unknown_38),
+  { "contours",	"Dwg_AECCSiteFace_contours*", sizeof (Dwg_AECCSiteFace_contours*),  OFF (struct _dwg_AECCSiteFace, contours),
     1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AECCSiteFace_unknown_38: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AECCSiteFace_unknown_38_fields[] = {
-  { "unknown_0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteFace_unknown_38, unknown_0),
+/* from typedef struct _dwg_AECCSiteFace_contours: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AECCSiteFace_contours_fields[] = {
+  { "unknown_0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteFace_contours, unknown_0),
     0,0,0, 0 },
-  { "unknown_4",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteFace_unknown_38, unknown_4),
+  { "unknown_4",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteFace_contours, unknown_4),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -36510,7 +36510,7 @@ static const Dwg_DYNAPI_field _dwg_AECCSiteNode_fields[] = {
     0,0,0, 0 },
   { "unknown_1c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteNode, unknown_1c),
     0,0,0, 0 },
-  { "unknown_20",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteNode, unknown_20),
+  { "sub_entry_data_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteNode, sub_entry_data_type),
     0,0,0, 0 },
   { "unknown_24",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSiteNode, unknown_24),
     0,0,0, 0 },
@@ -36906,7 +36906,7 @@ static const Dwg_DYNAPI_field _dwg_AECCSubassemblyLink_point_indices_fields[] = 
 static const Dwg_DYNAPI_field _dwg_AECCSubassemblyPoint_fields[] = {
   { "base",	"Dwg_AECCSubassemblyEnt", sizeof (Dwg_AECCSubassemblyEnt),  OFF (struct _dwg_AECCSubassemblyPoint, base),
     0,0,0, 0 },
-  { "unknown_30",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSubassemblyPoint, unknown_30),
+  { "automatic_property",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCSubassemblyPoint, automatic_property),
     0,0,0, 0 },
   { "unknown_38",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCSubassemblyPoint, unknown_38),
     0,0,0, 0 },
@@ -37448,7 +37448,7 @@ static const Dwg_DYNAPI_field _dwg_AECCSurfaceDefPaste_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCSurfaceDefPointFile_fields[] = {
   { "base",	"Dwg_AECCSurfaceDefFile", sizeof (Dwg_AECCSurfaceDefFile),  OFF (struct _dwg_AECCSurfaceDefPointFile, base),
     0,0,0, 0 },
-  { "unknown_48",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCSurfaceDefPointFile, unknown_48),
+  { "points",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECCSurfaceDefPointFile, points),
     1,0,0, 0 },
   { "unknown_50",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECCSurfaceDefPointFile, unknown_50),
     0,0,0, 0 },
@@ -37952,9 +37952,9 @@ static const Dwg_DYNAPI_field _dwg_AECCVACurve2PtGrade_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCVACurve2PtGradeImp_fields[] = {
   { "base",	"Dwg_AECCVACurveImp", sizeof (Dwg_AECCVACurveImp),  OFF (struct _dwg_AECCVACurve2PtGradeImp, base),
     0,0,0, 0 },
-  { "unknown_90",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtGradeImp, unknown_90),
+  { "start_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtGradeImp, start_point),
     1,0,0, 0 },
-  { "unknown_a0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtGradeImp, unknown_a0),
+  { "end_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtGradeImp, end_point),
     1,0,0, 0 },
   { "unknown_b0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVACurve2PtGradeImp, unknown_b0),
     0,0,0, 0 },
@@ -37978,9 +37978,9 @@ static const Dwg_DYNAPI_field _dwg_AECCVACurve2PtPar_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCVACurve2PtParImp_fields[] = {
   { "base",	"Dwg_AECCVACurveImp", sizeof (Dwg_AECCVACurveImp),  OFF (struct _dwg_AECCVACurve2PtParImp, base),
     0,0,0, 0 },
-  { "unknown_90",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtParImp, unknown_90),
+  { "start_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtParImp, start_point),
     1,0,0, 0 },
-  { "unknown_a0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtParImp, unknown_a0),
+  { "end_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve2PtParImp, end_point),
     1,0,0, 0 },
   { "unknown_b0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVACurve2PtParImp, unknown_b0),
     0,0,0, 0 },
@@ -38006,11 +38006,11 @@ static const Dwg_DYNAPI_field _dwg_AECCVACurve3Pt_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCVACurve3PtImp_fields[] = {
   { "base",	"Dwg_AECCVACurveImp", sizeof (Dwg_AECCVACurveImp),  OFF (struct _dwg_AECCVACurve3PtImp, base),
     0,0,0, 0 },
-  { "unknown_90",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve3PtImp, unknown_90),
+  { "start_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve3PtImp, start_point),
     1,0,0, 0 },
   { "unknown_a0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve3PtImp, unknown_a0),
     1,0,0, 0 },
-  { "unknown_b0",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve3PtImp, unknown_b0),
+  { "end_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVACurve3PtImp, end_point),
     1,0,0, 0 },
   { "unknown_58",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECCVACurve3PtImp, unknown_58),
     0,0,0, 0 },
@@ -38160,11 +38160,11 @@ static const Dwg_DYNAPI_field _dwg_AECCVAEntity_fields[] = {
 };
 /* from typedef struct _dwg_AECCVAEntityImp: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AECCVAEntityImp_fields[] = {
-  { "unknown_30",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVAEntityImp, unknown_30),
+  { "id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVAEntityImp, id),
     0,0,0, 0 },
-  { "unknown_34",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVAEntityImp, unknown_34),
+  { "prev_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVAEntityImp, prev_id),
     0,0,0, 0 },
-  { "unknown_38",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVAEntityImp, unknown_38),
+  { "next_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECCVAEntityImp, next_id),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -38226,9 +38226,9 @@ static const Dwg_DYNAPI_field _dwg_AECCVATangent2Pt_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCVATangent2PtImp_fields[] = {
   { "base",	"Dwg_AECCVAEntityImp", sizeof (Dwg_AECCVAEntityImp),  OFF (struct _dwg_AECCVATangent2PtImp, base),
     0,0,0, 0 },
-  { "unknown_58",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVATangent2PtImp, unknown_58),
+  { "start_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVATangent2PtImp, start_point),
     1,0,0, 0 },
-  { "unknown_68",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVATangent2PtImp, unknown_68),
+  { "end_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVATangent2PtImp, end_point),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -38262,9 +38262,9 @@ static const Dwg_DYNAPI_field _dwg_AECCVAUnkEntity_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AECCVAUnkEntityImp_fields[] = {
   { "base",	"Dwg_AECCVAEntityImp", sizeof (Dwg_AECCVAEntityImp),  OFF (struct _dwg_AECCVAUnkEntityImp, base),
     0,0,0, 0 },
-  { "unknown_58",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVAUnkEntityImp, unknown_58),
+  { "start_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVAUnkEntityImp, start_point),
     1,0,0, 0 },
-  { "unknown_68",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVAUnkEntityImp, unknown_68),
+  { "end_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AECCVAUnkEntityImp, end_point),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -39714,7 +39714,7 @@ static const Dwg_DYNAPI_field _dwg_AECDbDispPropsDoor_fields[] = {
     0,0,0, 0 },
   { "open_percent_rc",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECDbDispPropsDoor, open_percent_rc),
     0,0,0, 0 },
-  { "unknown_e8",	"Dwg_AECImpArray", sizeof (Dwg_AECImpArray),  OFF (struct _dwg_AECDbDispPropsDoor, unknown_e8),
+  { "muntins_blocks",	"Dwg_AECImpArray", sizeof (Dwg_AECImpArray),  OFF (struct _dwg_AECDbDispPropsDoor, muntins_blocks),
     0,0,0, 0 },
   { "unknown_128",	"Dwg_AECImpArray", sizeof (Dwg_AECImpArray),  OFF (struct _dwg_AECDbDispPropsDoor, unknown_128),
     0,0,0, 0 },
@@ -40020,7 +40020,7 @@ static const Dwg_DYNAPI_field _dwg_AECDbDispPropsOpening_fields[] = {
     0,0,0, 0 },
   { "array_98",	"Dwg_AECImpArray", sizeof (Dwg_AECImpArray),  OFF (struct _dwg_AECDbDispPropsOpening, array_98),
     0,0,0, 0 },
-  { "unknown_d8",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECDbDispPropsOpening, unknown_d8),
+  { "plan_components_status",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECDbDispPropsOpening, plan_components_status),
     0,0,0, 0 },
   { "array_e0",	"Dwg_AECImpArray", sizeof (Dwg_AECImpArray),  OFF (struct _dwg_AECDbDispPropsOpening, array_e0),
     0,0,0, 0 },
@@ -45586,17 +45586,17 @@ static const Dwg_DYNAPI_field _dwg_AECImpClipVol_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECImpClipVol, version),
     0,0,0, 0 },
-  { "num_unknown_f0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpClipVol, num_unknown_f0),
+  { "num_vertices",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpClipVol, num_vertices),
     0,0,0, 0 },
-  { "unknown_f0",	"2RD*", sizeof (BITCODE_2RD*),  OFF (struct _dwg_AECImpClipVol, unknown_f0),
+  { "vertices",	"2RD*", sizeof (BITCODE_2RD*),  OFF (struct _dwg_AECImpClipVol, vertices),
     1,1,0, 0 },
-  { "num_unknown_108",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpClipVol, num_unknown_108),
+  { "num_entities",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpClipVol, num_entities),
     0,0,0, 0 },
-  { "unknown_108",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AECImpClipVol, unknown_108),
+  { "entities",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AECImpClipVol, entities),
     1,1,0, 0 },
-  { "num_unknown_120",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpClipVol, num_unknown_120),
+  { "num_subdivisions",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpClipVol, num_subdivisions),
     0,0,0, 0 },
-  { "unknown_120",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_AECImpClipVol, unknown_120),
+  { "subdivisions",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_AECImpClipVol, subdivisions),
     1,1,0, 0 },
   { "start_angle",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECImpClipVol, start_angle),
     0,0,0, 0 },
@@ -45904,9 +45904,9 @@ static const Dwg_DYNAPI_field _dwg_AECImpDispRepSet_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECImpDispRepSet, version),
     0,0,0, 0 },
-  { "num_unknown_58",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpDispRepSet, num_unknown_58),
+  { "num_disp_reps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECImpDispRepSet, num_disp_reps),
     0,0,0, 0 },
-  { "unknown_58",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AECImpDispRepSet, unknown_58),
+  { "disp_reps",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AECImpDispRepSet, disp_reps),
     1,1,0, 0 },
   { "unknown_70",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AECImpDispRepSet, unknown_70),
     0,0,0, 0 },
@@ -46042,7 +46042,7 @@ static const Dwg_DYNAPI_field _dwg_AECImpEnt_fields[] = {
     0,0,0, 0 },
   { "unknown_3a",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AECImpEnt, unknown_3a),
     0,0,0, 0 },
-  { "unknown_40",	"Dwg_AEC_ECS", sizeof (Dwg_AEC_ECS),  OFF (struct _dwg_AECImpEnt, unknown_40),
+  { "scaling_extents",	"Dwg_AEC_ECS", sizeof (Dwg_AEC_ECS),  OFF (struct _dwg_AECImpEnt, scaling_extents),
     0,0,0, 0 },
   { "unknown_48",	"Dwg_AEC_ImpObj", sizeof (Dwg_AEC_ImpObj),  OFF (struct _dwg_AECImpEnt, unknown_48),
     0,0,0, 0 },
@@ -46126,7 +46126,7 @@ static const Dwg_DYNAPI_field _dwg_AECImpGridAssembly_fields[] = {
     0,0,0, 0 },
   { "unknown_300",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECImpGridAssembly, unknown_300),
     0,0,0, 0 },
-  { "unknown_320",	"Dwg_AEC_ImpObj", sizeof (Dwg_AEC_ImpObj),  OFF (struct _dwg_AECImpGridAssembly, unknown_320),
+  { "custom_profile",	"Dwg_AEC_ImpObj", sizeof (Dwg_AEC_ImpObj),  OFF (struct _dwg_AECImpGridAssembly, custom_profile),
     0,0,0, 0 },
   { "unknown_328",	"Dwg_AEC_ImpObj", sizeof (Dwg_AEC_ImpObj),  OFF (struct _dwg_AECImpGridAssembly, unknown_328),
     0,0,0, 0 },
@@ -46400,7 +46400,7 @@ static const Dwg_DYNAPI_field _dwg_AECImpMassElemExtrusion_fields[] = {
     0,0,0, 0 },
   { "height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECImpMassElemExtrusion, height),
     0,0,0, 0 },
-  { "unknown_140",	"Dwg_AEC_ImpObj", sizeof (Dwg_AEC_ImpObj),  OFF (struct _dwg_AECImpMassElemExtrusion, unknown_140),
+  { "embedded_profile",	"Dwg_AEC_ImpObj", sizeof (Dwg_AEC_ImpObj),  OFF (struct _dwg_AECImpMassElemExtrusion, embedded_profile),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -49712,9 +49712,9 @@ static const Dwg_DYNAPI_field _dwg_AECSectionSegment_fields[] = {
     0,0,0, 0 },
   { "unknown_20_28",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECSectionSegment, unknown_20_28),
     0,0,0, 0 },
-  { "unknown_20_22",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECSectionSegment, unknown_20_22),
+  { "linework_type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECSectionSegment, linework_type),
     0,0,0, 0 },
-  { "unknown_20_50",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECSectionSegment, unknown_20_50),
+  { "maintained_disp_comp_ent_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECSectionSegment, maintained_disp_comp_ent_id),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -50186,11 +50186,11 @@ static const Dwg_DYNAPI_field _dwg_AECStairFlightSpan_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, version),
     0,0,0, 0 },
-  { "unknown_20_20",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_20),
+  { "length",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, length),
     0,0,0, 0 },
-  { "unknown_20_28",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_28),
+  { "start_component",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, start_component),
     0,0,0, 0 },
-  { "unknown_20_2a",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_2a),
+  { "end_component",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, end_component),
     0,0,0, 0 },
   { "num_vec_20_30",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStairFlightSpan, num_vec_20_30),
     0,0,0, 0 },
@@ -50198,19 +50198,19 @@ static const Dwg_DYNAPI_field _dwg_AECStairFlightSpan_fields[] = {
     1,1,0, 0 },
   { "unknown_20_48",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_48),
     0,0,0, 0 },
-  { "unknown_20_4a",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_4a),
+  { "max_riser_count",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, max_riser_count),
     0,0,0, 0 },
-  { "unknown_20_4c",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_4c),
+  { "min_riser_count",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, min_riser_count),
     0,0,0, 0 },
   { "unknown_20_4e",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_4e),
     0,0,0, 0 },
-  { "unknown_20_50",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_50),
+  { "landing_extension",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, landing_extension),
     0,0,0, 0 },
-  { "unknown_20_58",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_58),
+  { "tread",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, tread),
     0,0,0, 0 },
-  { "unknown_20_60",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_60),
+  { "riser_count",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStairFlightSpan, riser_count),
     0,0,0, 0 },
-  { "unknown_20_68",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, unknown_20_68),
+  { "start_extension",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AECStairFlightSpan, start_extension),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -50296,9 +50296,9 @@ static const Dwg_DYNAPI_field _dwg_AECStorageFace_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStorageFace, version),
     0,0,0, 0 },
-  { "num_unknown_40",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageFace, num_unknown_40),
+  { "num_vertices",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageFace, num_vertices),
     0,0,0, 0 },
-  { "unknown_40",	"3BD*", sizeof (BITCODE_3BD*),  OFF (struct _dwg_AECStorageFace, unknown_40),
+  { "vertices",	"3BD*", sizeof (BITCODE_3BD*),  OFF (struct _dwg_AECStorageFace, vertices),
     1,1,0, 0 },
   { "unknown_48",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageFace, unknown_48),
     0,0,0, 0 },
@@ -50350,11 +50350,11 @@ static const Dwg_DYNAPI_field _dwg_AECStorageShell_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECStorageShell, version),
     0,0,0, 0 },
-  { "num_unknown_20_80",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageShell, num_unknown_20_80),
+  { "num_vertices",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageShell, num_vertices),
     0,0,0, 0 },
   { "num_unknown_20_98",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageShell, num_unknown_20_98),
     0,0,0, 0 },
-  { "unknown_20_80s",	"Dwg_AECStorageShell_unknown_20_80s*", sizeof (Dwg_AECStorageShell_unknown_20_80s*),  OFF (struct _dwg_AECStorageShell, unknown_20_80s),
+  { "vertices",	"Dwg_AECStorageShell_vertices*", sizeof (Dwg_AECStorageShell_vertices*),  OFF (struct _dwg_AECStorageShell, vertices),
     1,1,0, 0 },
   { "unknown_20_98s",	"Dwg_AECStorageShell_unknown_20_98s*", sizeof (Dwg_AECStorageShell_unknown_20_98s*),  OFF (struct _dwg_AECStorageShell, unknown_20_98s),
     1,1,0, 0 },
@@ -50362,16 +50362,16 @@ static const Dwg_DYNAPI_field _dwg_AECStorageShell_fields[] = {
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AECStorageShell_unknown_20_80s: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AECStorageShell_unknown_20_80s_fields[] = {
-  { "unknown_20_80",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AECStorageShell_unknown_20_80s, unknown_20_80),
-    1,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
 /* from typedef struct _dwg_AECStorageShell_unknown_20_98s: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AECStorageShell_unknown_20_98s_fields[] = {
   { "unknown_20_98",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AECStorageShell_unknown_20_98s, unknown_20_98),
     0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_AECStorageShell_vertices: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AECStorageShell_vertices_fields[] = {
+  { "unknown_20_80",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AECStorageShell_vertices, unknown_20_80),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_AECSubObj: (sorted by offset) */
@@ -50498,7 +50498,7 @@ static const Dwg_DYNAPI_field _dwg_AECWallCustomGeometry_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallCustomGeometry, version),
     0,0,0, 0 },
-  { "unknown_20_20",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallCustomGeometry, unknown_20_20),
+  { "component_index",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallCustomGeometry, component_index),
     0,0,0, 0 },
   { "bs71",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallCustomGeometry, bs71),
     0,0,0, 0 },
@@ -50604,7 +50604,7 @@ static const Dwg_DYNAPI_field _dwg_AECWallModifier_fields[] = {
     0,0,0, 0 },
   { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallModifier, version),
     0,0,0, 0 },
-  { "unknown_20_28",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallModifier, unknown_20_28),
+  { "component_index",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AECWallModifier, component_index),
     0,0,0, 0 },
   { "h341",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AECWallModifier, h341),
     1,0,0, 0 },
@@ -51188,7 +51188,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmBasicViewDefImpl_fields[] = {
     0,0,0, 0 },
   { "refs_138",	"Dwg_DbRefAcMeValArray", sizeof (Dwg_DbRefAcMeValArray),  OFF (struct _dwg_AcAmBasicViewDefImpl, refs_138),
     0,0,0, 0 },
-  { "unknown_148",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcAmBasicViewDefImpl, unknown_148),
+  { "annot_view_std_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcAmBasicViewDefImpl, annot_view_std_id),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -51230,7 +51230,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmBasicViewImpl_fields[] = {
     1,0,0, 0 },
   { "label_data",	"Dwg_AcAmBasicViewImpl_AcAmLabelData", sizeof (Dwg_AcAmBasicViewImpl_AcAmLabelData),  OFF (struct _dwg_AcAmBasicViewImpl, label_data),
     0,0,0, 0 },
-  { "unknown_1c0",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcAmBasicViewImpl, unknown_1c0),
+  { "scale_string",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcAmBasicViewImpl, scale_string),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -51260,9 +51260,9 @@ static const Dwg_DYNAPI_field _dwg_AcAmCompDefImpl_fields[] = {
     0,0,0, 0 },
   { "name",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcAmCompDefImpl, name),
     0,0,0, 0 },
-  { "unknown_50",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmCompDefImpl, unknown_50),
+  { "properties",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmCompDefImpl, properties),
     0,0,0, 0 },
-  { "unknown_54",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmCompDefImpl, unknown_54),
+  { "is_solution_up_to_date",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmCompDefImpl, is_solution_up_to_date),
     0,0,0, 0 },
   { "ref_58",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmCompDefImpl, ref_58),
     0,0,0, 0 },
@@ -51280,7 +51280,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmCompDefImpl_fields[] = {
     0,0,0, 0 },
   { "guid",	"TF", sizeof (BITCODE_TF),  OFF (struct _dwg_AcAmCompDefImpl, guid),
     1,1,0, 0 },
-  { "unknown_e8",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmCompDefImpl, unknown_e8),
+  { "phantom_state",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmCompDefImpl, phantom_state),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -51568,7 +51568,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmGeomMapper_fields[] = {
     0,0,0, 0 },
   { "refs_38",	"Dwg_DbRefAcMeValArray", sizeof (Dwg_DbRefAcMeValArray),  OFF (struct _dwg_AcAmGeomMapper, refs_38),
     0,0,0, 0 },
-  { "unknown_48",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmGeomMapper, unknown_48),
+  { "flags",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmGeomMapper, flags),
     0,0,0, 0 },
   { "unknown_4c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmGeomMapper, unknown_4c),
     0,0,0, 0 },
@@ -51794,7 +51794,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmMapperCacheImpl_fields[] = {
     0,0,0, 0 },
   { "mappers",	"Dwg_AcAmMapperCacheImpl_mappers*", sizeof (Dwg_AcAmMapperCacheImpl_mappers*),  OFF (struct _dwg_AcAmMapperCacheImpl, mappers),
     1,1,0, 0 },
-  { "unknown_60",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmMapperCacheImpl, unknown_60),
+  { "properties",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmMapperCacheImpl, properties),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -52146,11 +52146,11 @@ static const Dwg_DYNAPI_field _dwg_AcAmgDimStdImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_a8",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgDimStdImpl, unknown_a8),
     0,0,0, 0 },
-  { "unknown_b0",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcAmgDimStdImpl, unknown_b0),
+  { "text_minus",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcAmgDimStdImpl, text_minus),
     1,1,1, 0 },
-  { "unknown_b8",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcAmgDimStdImpl, unknown_b8),
+  { "text_plus",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcAmgDimStdImpl, text_plus),
     1,1,1, 0 },
-  { "unknown_c0",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcAmgDimStdImpl, unknown_c0),
+  { "fit_grade",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcAmgDimStdImpl, fit_grade),
     1,1,1, 0 },
   { "unknown_c8",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcAmgDimStdImpl, unknown_c8),
     0,0,0, 0 },
@@ -52190,15 +52190,15 @@ static const Dwg_DYNAPI_field _dwg_AcAmgFilterDatImpl_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcAmgFilteredHoleChartImpl_fields[] = {
   { "chart_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, chart_version),
     0,0,0, 0 },
-  { "unknown_a",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, unknown_a),
+  { "unassigned",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, unassigned),
     0,0,0, 0 },
   { "unknown_10",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, unknown_10),
     0,0,0, 0 },
   { "unknown_28",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, unknown_28),
     0,0,0, 0 },
-  { "unknown_40",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, unknown_40),
+  { "complete_table",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, complete_table),
     0,0,0, 0 },
-  { "unknown_60",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, unknown_60),
+  { "overview_table",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, overview_table),
     0,0,0, 0 },
   { "num_column_data",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmgFilteredHoleChartImpl, num_column_data),
     0,0,0, 0 },
@@ -52300,7 +52300,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmgHoleChartCompleteTableImpl_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcAmgHoleChartOriginImpl_fields[] = {
   { "base",	"Dwg_AcAmgHoleChartPointImpl", sizeof (Dwg_AcAmgHoleChartPointImpl),  OFF (struct _dwg_AcAmgHoleChartOriginImpl, base),
     0,0,0, 0 },
-  { "unknown_170",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartOriginImpl, unknown_170),
+  { "horizontal_rotation",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartOriginImpl, horizontal_rotation),
     0,0,0, 0 },
   { "flags_178",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmgHoleChartOriginImpl, flags_178),
     0,0,0, 0 },
@@ -52396,7 +52396,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmgHoleChartPointImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_140",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgHoleChartPointImpl, unknown_140),
     0,0,0, 0 },
-  { "unknown_110",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartPointImpl, unknown_110),
+  { "is_using_default_text_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartPointImpl, is_using_default_text_position),
     0,0,0, 0 },
   { "unknown_118",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AcAmgHoleChartPointImpl, unknown_118),
     1,0,0, 0 },
@@ -52486,7 +52486,7 @@ static const Dwg_DYNAPI_field _dwg_AcAmgHoleChartStdImpl_fields[] = {
     0,0,0, 0 },
   { "holechart_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcAmgHoleChartStdImpl, holechart_version),
     0,0,0, 0 },
-  { "unknown_9a",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmgHoleChartStdImpl, unknown_9a),
+  { "coord_system_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmgHoleChartStdImpl, coord_system_type),
     0,0,0, 0 },
   { "num_strings",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcAmgHoleChartStdImpl, num_strings),
     0,0,0, 0 },
@@ -52666,35 +52666,35 @@ static const Dwg_DYNAPI_field _dwg_AcAmgHoleChartTableImpl_fields[] = {
     0,0,0, 0 },
   { "holechart_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcAmgHoleChartTableImpl, holechart_version),
     0,0,0, 0 },
-  { "unknown_d8",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_d8),
+  { "filtered_hc",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcAmgHoleChartTableImpl, filtered_hc),
     0,0,0, 0 },
-  { "unknown_f8",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_f8),
+  { "show_caption",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartTableImpl, show_caption),
     0,0,0, 0 },
-  { "unknown_f9",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_f9),
+  { "show_title",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartTableImpl, show_title),
     0,0,0, 0 },
   { "unknown_fa",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_fa),
     0,0,0, 0 },
   { "unknown_fc",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_fc),
     0,0,0, 0 },
-  { "unknown_100",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_100),
+  { "line_spacing",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcAmgHoleChartTableImpl, line_spacing),
     0,0,0, 0 },
   { "unknown_104",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_104),
     0,0,0, 0 },
   { "unknown_108",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_108),
     1,0,0, 0 },
-  { "unknown_118",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_118),
+  { "heading_text_gap",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, heading_text_gap),
     0,0,0, 0 },
-  { "unknown_120",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_120),
+  { "heading_text_height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, heading_text_height),
     0,0,0, 0 },
   { "color_128",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_AcAmgHoleChartTableImpl, color_128),
     0,0,0, 0 },
-  { "unknown_148",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_148),
+  { "row_text_gap",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, row_text_gap),
     0,0,0, 0 },
-  { "unknown_150",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_150),
+  { "row_text_height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcAmgHoleChartTableImpl, row_text_height),
     0,0,0, 0 },
   { "color_158",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_AcAmgHoleChartTableImpl, color_158),
     0,0,0, 0 },
-  { "unknown_178",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_178),
+  { "text_style_record_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcAmgHoleChartTableImpl, text_style_record_id),
     1,0,0, 0 },
   { "unknown_180",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcAmgHoleChartTableImpl, unknown_180),
     0,0,0, 0 },
@@ -52860,7 +52860,7 @@ static const Dwg_DYNAPI_field _dwg_AcDbFCFResImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_98",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcDbFCFResImpl, unknown_98),
     0,0,0, 0 },
-  { "unknown_90",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcDbFCFResImpl, unknown_90),
+  { "offset",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcDbFCFResImpl, offset),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -53108,7 +53108,7 @@ static const Dwg_DYNAPI_field _dwg_AcDmBaseViewImpl_fields[] = {
     1,0,0, 0 },
   { "unknown_350",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcDmBaseViewImpl, unknown_350),
     1,0,0, 0 },
-  { "unknown_368",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcDmBaseViewImpl, unknown_368),
+  { "model_entities",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcDmBaseViewImpl, model_entities),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -53326,11 +53326,11 @@ static const Dwg_DYNAPI_field _dwg_AcDmDwgViewImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_e1_old",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_e1_old),
     0,0,0, 0 },
-  { "unknown_e0",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_e0),
+  { "display_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmDwgViewImpl, display_type),
     0,0,0, 0 },
   { "unknown_e1",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_e1),
     0,0,0, 0 },
-  { "unknown_e2",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_e2),
+  { "interference_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmDwgViewImpl, interference_type),
     0,0,0, 0 },
   { "unknown_e8",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_e8),
     0,0,0, 0 },
@@ -53346,7 +53346,7 @@ static const Dwg_DYNAPI_field _dwg_AcDmDwgViewImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_104",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_104),
     0,0,0, 0 },
-  { "unknown_108",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_108),
+  { "view_number",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcDmDwgViewImpl, view_number),
     0,0,0, 0 },
   { "unused_1",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcDmDwgViewImpl, unused_1),
     0,0,0, 0 },
@@ -53360,23 +53360,23 @@ static const Dwg_DYNAPI_field _dwg_AcDmDwgViewImpl_fields[] = {
     1,0,0, 0 },
   { "unknown_120",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_120),
     1,0,0, 0 },
-  { "unknown_128",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_128),
+  { "sheet",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, sheet),
     0,0,0, 0 },
   { "unknown_148",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_148),
     0,0,0, 0 },
   { "unknown_168",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_168),
     0,0,0, 0 },
-  { "unknown_180",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_180),
+  { "all_annotations",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcDmDwgViewImpl, all_annotations),
     0,0,0, 0 },
-  { "unknown_198",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_198),
+  { "view_orientation",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, view_orientation),
     0,0,0, 0 },
-  { "unknown_1b8",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_1b8),
+  { "viewport",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, viewport),
     0,0,0, 0 },
-  { "unknown_1d8",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_1d8),
+  { "display",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, display),
     0,0,0, 0 },
-  { "unknown_1f8",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_1f8),
+  { "section",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, section),
     0,0,0, 0 },
-  { "unknown_218",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_218),
+  { "view_filter",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, view_filter),
     0,0,0, 0 },
   { "unknown_238",	"Dwg_DbRefAcMeValSet", sizeof (Dwg_DbRefAcMeValSet),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_238),
     0,0,0, 0 },
@@ -53394,7 +53394,7 @@ static const Dwg_DYNAPI_field _dwg_AcDmDwgViewImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_2c8",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_2c8),
     0,0,0, 0 },
-  { "unknown_2e0",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_2e0),
+  { "ctrline_dflts",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcDmDwgViewImpl, ctrline_dflts),
     0,0,0, 0 },
   { "unknown_300",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_300),
     0,0,0, 0 },
@@ -53402,7 +53402,7 @@ static const Dwg_DYNAPI_field _dwg_AcDmDwgViewImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_302",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_302),
     0,0,0, 0 },
-  { "unknown_303",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcDmDwgViewImpl, unknown_303),
+  { "automatic_resizing",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcDmDwgViewImpl, automatic_resizing),
     0,0,0, 0 },
   { "num_unknown_308",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcDmDwgViewImpl, num_unknown_308),
     0,0,0, 0 },
@@ -53462,7 +53462,7 @@ static const Dwg_DYNAPI_field _dwg_AcDmOrthoViewImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_331",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmOrthoViewImpl, unknown_331),
     0,0,0, 0 },
-  { "unknown_332",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmOrthoViewImpl, unknown_332),
+  { "side",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcDmOrthoViewImpl, side),
     0,0,0, 0 },
   { "unknown_338",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcDmOrthoViewImpl, unknown_338),
     0,0,0, 0 },
@@ -54800,7 +54800,7 @@ static const Dwg_DYNAPI_field _dwg_AcMgHCLayoutStandard_fields[] = {
     0,0,0, 0 },
   { "unknown_60",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcMgHCLayoutStandard, unknown_60),
     0,0,0, 0 },
-  { "unknown_61",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcMgHCLayoutStandard, unknown_61),
+  { "text_color_by_standard",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcMgHCLayoutStandard, text_color_by_standard),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -54862,7 +54862,7 @@ static const Dwg_DYNAPI_field _dwg_AcMgHc_SortOrder_fields[] = {
     0,0,0, 0 },
   { "unknown_10",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcMgHc_SortOrder, unknown_10),
     0,0,0, 0 },
-  { "unknown_28",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcMgHc_SortOrder, unknown_28),
+  { "default_sort_order_value",	"Dwg_AcMeDBString", sizeof (Dwg_AcMeDBString),  OFF (struct _dwg_AcMgHc_SortOrder, default_sort_order_value),
     0,0,0, 0 },
   { "num_items",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcMgHc_SortOrder, num_items),
     0,0,0, 0 },
@@ -54890,7 +54890,7 @@ static const Dwg_DYNAPI_field _dwg_AcMgHoleChartLayout_fields[] = {
     0,0,0, 0 },
   { "unknown_58",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcMgHoleChartLayout, unknown_58),
     1,0,0, 0 },
-  { "unknown_8",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcMgHoleChartLayout, unknown_8),
+  { "text_height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcMgHoleChartLayout, text_height),
     0,0,0, 0 },
   { "color_index",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_AcMgHoleChartLayout, color_index),
     0,0,0, 0 },
@@ -55848,36 +55848,42 @@ static const Dwg_DYNAPI_field _dwg_AcmBomImpl_fields[] = {
     0,0,0, 0 },
   { "name",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmBomImpl, name),
     0,0,0, 0 },
-  { "unknown_28",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, unknown_28),
+  { "calc_num_item",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, calc_num_item),
     0,0,0, 0 },
   { "num_rows",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomImpl, num_rows),
     0,0,0, 0 },
   { "rows",	"Dwg_AcmBomImpl_rows*", sizeof (Dwg_AcmBomImpl_rows*),  OFF (struct _dwg_AcmBomImpl, rows),
     1,1,0, 0 },
-  { "unknown_38",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomImpl, unknown_38),
+  { "data_entry_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomImpl, data_entry_id),
     1,0,0, 0 },
-  { "unknown_40",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomImpl, unknown_40),
+  { "block_ref_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomImpl, block_ref_id),
     1,0,0, 0 },
   { "num_unknown_48",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomImpl, num_unknown_48),
     0,0,0, 0 },
-  { "unknown_48",	"Dwg_AcmBomImpl_unknown_48*", sizeof (Dwg_AcmBomImpl_unknown_48*),  OFF (struct _dwg_AcmBomImpl, unknown_48),
+  { "assoc_sheet_ids",	"Dwg_AcmBomImpl_assoc_sheet_ids*", sizeof (Dwg_AcmBomImpl_assoc_sheet_ids*),  OFF (struct _dwg_AcmBomImpl, assoc_sheet_ids),
     1,1,0, 0 },
-  { "unknown_50",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, unknown_50),
+  { "is_expanded_bom",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, is_expanded_bom),
     0,0,0, 0 },
-  { "unknown_58",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmBomImpl, unknown_58),
+  { "struct_separator",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmBomImpl, struct_separator),
     0,0,0, 0 },
-  { "unknown_70",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, unknown_70),
+  { "use_assembly_path",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, use_assembly_path),
     0,0,0, 0 },
   { "unknown_71",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, unknown_71),
     0,0,0, 0 },
-  { "unknown_78",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmBomImpl, unknown_78),
+  { "item_number_start",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmBomImpl, item_number_start),
     0,0,0, 0 },
-  { "unknown_90",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomImpl, unknown_90),
+  { "item_number_step",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomImpl, item_number_step),
     0,0,0, 0 },
   { "unknown_92",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, unknown_92),
     0,0,0, 0 },
-  { "unknown_93",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, unknown_93),
+  { "single_acm_part_bom",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomImpl, single_acm_part_bom),
     0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_AcmBomImpl_assoc_sheet_ids: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmBomImpl_assoc_sheet_ids_fields[] = {
+  { "id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomImpl_assoc_sheet_ids, id),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_AcmBomImpl_rows: (sorted by offset) */
@@ -55886,27 +55892,21 @@ static const Dwg_DYNAPI_field _dwg_AcmBomImpl_rows_fields[] = {
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AcmBomImpl_unknown_48: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmBomImpl_unknown_48_fields[] = {
-  { "id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomImpl_unknown_48, id),
-    1,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
 /* from typedef struct _dwg_AcmBomRowImpl: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_fields[] = {
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmBomRowImpl, class_version),
     0,0,0, 0 },
-  { "unknown_c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmBomRowImpl, unknown_c),
+  { "rank",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmBomRowImpl, rank),
     0,0,0, 0 },
   { "name",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmBomRowImpl, name),
     0,0,0, 0 },
-  { "unknown_28",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmBomRowImpl, unknown_28),
+  { "no_item",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmBomRowImpl, no_item),
     0,0,0, 0 },
-  { "unknown_30",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl, unknown_30),
+  { "data_entry_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl, data_entry_id),
     1,0,0, 0 },
-  { "unknown_38",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomRowImpl, unknown_38),
+  { "calc_num_item",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomRowImpl, calc_num_item),
     0,0,0, 0 },
-  { "unknown_39",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomRowImpl, unknown_39),
+  { "is_expanded",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmBomRowImpl, is_expanded),
     0,0,0, 0 },
   { "num_parts",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmBomRowImpl, num_parts),
     0,0,0, 0 },
@@ -55914,11 +55914,11 @@ static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_fields[] = {
     1,1,0, 0 },
   { "num_unknown_50",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomRowImpl, num_unknown_50),
     0,0,0, 0 },
-  { "unknown_50",	"Dwg_AcmBomRowImpl_unknown_50*", sizeof (Dwg_AcmBomRowImpl_unknown_50*),  OFF (struct _dwg_AcmBomRowImpl, unknown_50),
+  { "all_balloons",	"Dwg_AcmBomRowImpl_all_balloons*", sizeof (Dwg_AcmBomRowImpl_all_balloons*),  OFF (struct _dwg_AcmBomRowImpl, all_balloons),
     1,1,0, 0 },
   { "num_unknown_58",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomRowImpl, num_unknown_58),
     0,0,0, 0 },
-  { "unknown_58",	"Dwg_AcmBomRowImpl_unknown_58*", sizeof (Dwg_AcmBomRowImpl_unknown_58*),  OFF (struct _dwg_AcmBomRowImpl, unknown_58),
+  { "all_balloons_with_mirrors",	"Dwg_AcmBomRowImpl_all_balloons_with_mirrors*", sizeof (Dwg_AcmBomRowImpl_all_balloons_with_mirrors*),  OFF (struct _dwg_AcmBomRowImpl, all_balloons_with_mirrors),
     1,1,0, 0 },
   { "num_unknown_48",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmBomRowImpl, num_unknown_48),
     0,0,0, 0 },
@@ -55938,7 +55938,7 @@ static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_90",	"Dwg_AcmBomRowImpl_unknown_90*", sizeof (Dwg_AcmBomRowImpl_unknown_90*),  OFF (struct _dwg_AcmBomRowImpl, unknown_90),
     1,1,0, 0 },
-  { "unknown_98",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl, unknown_98),
+  { "predator",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl, predator),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -55986,6 +55986,18 @@ static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_AcmCPartAssocItem_ids_fields[] 
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_AcmBomRowImpl_all_balloons: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_all_balloons_fields[] = {
+  { "id_50",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl_all_balloons, id_50),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_AcmBomRowImpl_all_balloons_with_mirrors: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_all_balloons_with_mirrors_fields[] = {
+  { "id_58",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl_all_balloons_with_mirrors, id_58),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_AcmBomRowImpl_parts: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_parts_fields[] = {
   { "part",	"Dwg_AcmBomRowImpl_AcmCPartAssocItem", sizeof (Dwg_AcmBomRowImpl_AcmCPartAssocItem),  OFF (struct _dwg_AcmBomRowImpl_parts, part),
@@ -55995,18 +56007,6 @@ static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_parts_fields[] = {
 /* from typedef struct _dwg_AcmBomRowImpl_unknown_48: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_unknown_48_fields[] = {
   { "id_48",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl_unknown_48, id_48),
-    1,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
-/* from typedef struct _dwg_AcmBomRowImpl_unknown_50: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_unknown_50_fields[] = {
-  { "id_50",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl_unknown_50, id_50),
-    1,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
-/* from typedef struct _dwg_AcmBomRowImpl_unknown_58: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmBomRowImpl_unknown_58_fields[] = {
-  { "id_58",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmBomRowImpl_unknown_58, id_58),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56044,21 +56044,21 @@ static const Dwg_DYNAPI_field _dwg_AcmBomRowStructImpl_unknown_d0_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCBalloonImp_fields[] = {
   { "unknown_38",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCBalloonImp, unknown_38),
     1,0,0, 0 },
-  { "unknown_50",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCBalloonImp, unknown_50),
+  { "type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCBalloonImp, type),
     0,0,0, 0 },
-  { "unknown_54",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCBalloonImp, unknown_54),
+  { "collection_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCBalloonImp, collection_type),
     0,0,0, 0 },
   { "num_ids",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCBalloonImp, num_ids),
     0,0,0, 0 },
   { "ids",	"Dwg_AcmCBalloonImp_ids*", sizeof (Dwg_AcmCBalloonImp_ids*),  OFF (struct _dwg_AcmCBalloonImp, ids),
     1,1,0, 0 },
-  { "unknown_60",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCBalloonImp, unknown_60),
+  { "user_type_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCBalloonImp, user_type_id),
     1,0,0, 0 },
-  { "unknown_68",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCBalloonImp, unknown_68),
+  { "attach_type",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCBalloonImp, attach_type),
     0,0,0, 0 },
   { "unknown_6c",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCBalloonImp, unknown_6c),
     0,0,0, 0 },
-  { "unknown_70",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCBalloonImp, unknown_70),
+  { "arrow_inset",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCBalloonImp, arrow_inset),
     0,0,0, 0 },
   { "unknown_78",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCBalloonImp, unknown_78),
     1,0,0, 0 },
@@ -56298,7 +56298,7 @@ static const Dwg_DYNAPI_field _dwg_AcmCFCFImp_segments_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCIdImp_fields[] = {
   { "unknown_38",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCIdImp, unknown_38),
     1,0,0, 0 },
-  { "unknown_50",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCIdImp, unknown_50),
+  { "type_id",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCIdImp, type_id),
     0,0,0, 0 },
   { "var_1e",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcmCIdImp, var_1e),
     1,1,1, 0 },
@@ -56322,27 +56322,27 @@ static const Dwg_DYNAPI_field _dwg_AcmCLeaderDatumId_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCLeaderFCF_fields[] = {
   { "base",	"Dwg_AcmCLeaderGeneral", sizeof (Dwg_AcmCLeaderGeneral),  OFF (struct _dwg_AcmCLeaderFCF, base),
     0,0,0, 0 },
-  { "unknown_98",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCLeaderFCF, unknown_98),
+  { "leader_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCLeaderFCF, leader_type),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_AcmCLeaderGeneral: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmCLeaderGeneral_fields[] = {
-  { "unknown_28",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCLeaderGeneral, unknown_28),
+  { "arrow_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCLeaderGeneral, arrow_type),
     0,0,0, 0 },
-  { "unknown_38",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCLeaderGeneral, unknown_38),
+  { "line_type_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCLeaderGeneral, line_type_id),
     1,0,0, 0 },
   { "color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_AcmCLeaderGeneral, color),
     0,0,0, 0 },
   { "unknown_10",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCLeaderGeneral, unknown_10),
     1,0,0, 0 },
-  { "unknown_60",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCLeaderGeneral, unknown_60),
+  { "non_drawing_distance",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCLeaderGeneral, non_drawing_distance),
     0,0,0, 0 },
   { "root",	"Dwg_AcmCLeaderNode", sizeof (Dwg_AcmCLeaderNode),  OFF (struct _dwg_AcmCLeaderGeneral, root),
     0,0,0, 0 },
-  { "unknown_68",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCLeaderGeneral, unknown_68),
+  { "snap_geometry",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCLeaderGeneral, snap_geometry),
     0,0,0, 0 },
-  { "unknown_70",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCLeaderGeneral, unknown_70),
+  { "arrow_scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCLeaderGeneral, arrow_scale),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56370,29 +56370,29 @@ static const Dwg_DYNAPI_field _dwg_AcmCLeaderNode_nodes_fields[] = {
 };
 /* from typedef struct _dwg_AcmCPartListImp: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_fields[] = {
-  { "unknown_50",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_50),
+  { "is_reactored",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, is_reactored),
     0,0,0, 0 },
   { "unknown_38",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCPartListImp, unknown_38),
     1,0,0, 0 },
-  { "unknown_54",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCPartListImp, unknown_54),
+  { "attach_point",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCPartListImp, attach_point),
     0,0,0, 0 },
-  { "unknown_58",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_58),
+  { "is_heading_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, is_heading_enabled),
     0,0,0, 0 },
-  { "unknown_60",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCPartListImp, unknown_60),
+  { "width",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCPartListImp, width),
     0,0,0, 0 },
-  { "unknown_68",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCPartListImp, unknown_68),
+  { "height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCPartListImp, height),
     0,0,0, 0 },
-  { "unknown_70",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_70),
+  { "title",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, title),
     0,0,0, 0 },
-  { "unknown_78",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmCPartListImp, unknown_78),
+  { "title_text",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmCPartListImp, title_text),
     0,0,0, 0 },
-  { "unknown_90",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_90),
+  { "multiple_row",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, multiple_row),
     0,0,0, 0 },
   { "unknown_94",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_94),
     0,0,0, 0 },
   { "unknown_98",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_98),
     0,0,0, 0 },
-  { "unknown_a0",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp, unknown_a0),
+  { "bom_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp, bom_id),
     1,0,0, 0 },
   { "unknown_a8_text",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcmCPartListImp, unknown_a8_text),
     1,1,1, 0 },
@@ -56400,45 +56400,45 @@ static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_fields[] = {
     0,0,0, 0 },
   { "has_unknown_a8_text",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, has_unknown_a8_text),
     0,0,0, 0 },
-  { "unknown_c0",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_c0),
+  { "filter_empty",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, filter_empty),
     0,0,0, 0 },
   { "num_unknown_c8",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, num_unknown_c8),
     0,0,0, 0 },
-  { "unknown_c8",	"Dwg_AcmCPartListImp_unknown_c8*", sizeof (Dwg_AcmCPartListImp_unknown_c8*),  OFF (struct _dwg_AcmCPartListImp, unknown_c8),
+  { "custom_block_ids",	"Dwg_AcmCPartListImp_custom_block_ids*", sizeof (Dwg_AcmCPartListImp_custom_block_ids*),  OFF (struct _dwg_AcmCPartListImp, custom_block_ids),
     1,1,0, 0 },
   { "unknown_d0",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmCPartListImp, unknown_d0),
     0,0,0, 0 },
   { "num_unknown_e8",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, num_unknown_e8),
     0,0,0, 0 },
-  { "unknown_e8",	"Dwg_AcmCPartListImp_unknown_e8*", sizeof (Dwg_AcmCPartListImp_unknown_e8*),  OFF (struct _dwg_AcmCPartListImp, unknown_e8),
+  { "filter_ids",	"Dwg_AcmCPartListImp_filter_ids*", sizeof (Dwg_AcmCPartListImp_filter_ids*),  OFF (struct _dwg_AcmCPartListImp, filter_ids),
     1,1,0, 0 },
-  { "unknown_f0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_f0),
+  { "pos_or_sum",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, pos_or_sum),
     0,0,0, 0 },
   { "num_unknown_f8",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, num_unknown_f8),
     0,0,0, 0 },
   { "unknown_f8",	"Dwg_AcmCPartListImp_unknown_f8*", sizeof (Dwg_AcmCPartListImp_unknown_f8*),  OFF (struct _dwg_AcmCPartListImp, unknown_f8),
     1,1,0, 0 },
-  { "unknown_100",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_100),
+  { "should_redraw",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, should_redraw),
     0,0,0, 0 },
   { "num_columns",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, num_columns),
     0,0,0, 0 },
   { "columns",	"Dwg_AcmCPartListImp_columns*", sizeof (Dwg_AcmCPartListImp_columns*),  OFF (struct _dwg_AcmCPartListImp, columns),
     1,1,0, 0 },
-  { "unknown_110",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_110),
+  { "include_expanded_items",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, include_expanded_items),
     0,0,0, 0 },
   { "unknown_118",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp, unknown_118),
     1,0,0, 0 },
-  { "unknown_120",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_120),
+  { "is_grip_frame_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, is_grip_frame_enabled),
     0,0,0, 0 },
-  { "unknown_121",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_121),
+  { "is_formula_bar_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, is_formula_bar_enabled),
     0,0,0, 0 },
-  { "unknown_122",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_122),
+  { "is_result_bar_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, is_result_bar_enabled),
     0,0,0, 0 },
   { "num_unknown_128",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, num_unknown_128),
     0,0,0, 0 },
   { "unknown_128",	"Dwg_AcmCPartListImp_unknown_128*", sizeof (Dwg_AcmCPartListImp_unknown_128*),  OFF (struct _dwg_AcmCPartListImp, unknown_128),
     1,1,0, 0 },
-  { "unknown_130",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_130),
+  { "is_grid_lines_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, is_grid_lines_enabled),
     0,0,0, 0 },
   { "group",	"Dwg_AcmPartListGroupObjectImpl", sizeof (Dwg_AcmPartListGroupObjectImpl),  OFF (struct _dwg_AcmCPartListImp, group),
     0,0,0, 0 },
@@ -56446,21 +56446,21 @@ static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_fields[] = {
     0,0,0, 0 },
   { "unknown_168",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_168),
     0,0,0, 0 },
-  { "unknown_16c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_16c),
+  { "column_split_wrap",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, column_split_wrap),
     0,0,0, 0 },
-  { "unknown_170",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_170),
+  { "column_split_style",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, column_split_style),
     0,0,0, 0 },
-  { "unknown_174",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_174),
+  { "column_split_rows",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, column_split_rows),
     0,0,0, 0 },
-  { "unknown_178",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_178),
+  { "column_split_sections",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, column_split_sections),
     0,0,0, 0 },
   { "unknown_17c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListImp, unknown_17c),
     0,0,0, 0 },
   { "unknown_180",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListImp, unknown_180),
     0,0,0, 0 },
-  { "unknown_188",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp, unknown_188),
+  { "title_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp, title_id),
     1,0,0, 0 },
-  { "unknown_190",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCPartListImp, unknown_190),
+  { "title_height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCPartListImp, title_height),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56482,22 +56482,22 @@ static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_columns_fields[] = {
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_AcmCPartListImp_custom_block_ids: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_custom_block_ids_fields[] = {
+  { "id_c8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp_custom_block_ids, id_c8),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_AcmCPartListImp_filter_ids: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_filter_ids_fields[] = {
+  { "id_e8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp_filter_ids, id_e8),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_AcmCPartListImp_unknown_128: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_unknown_128_fields[] = {
   { "struct_128",	"Dwg_AcmCPartListImp_PartListImpStruct", sizeof (Dwg_AcmCPartListImp_PartListImpStruct),  OFF (struct _dwg_AcmCPartListImp_unknown_128, struct_128),
     0,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
-/* from typedef struct _dwg_AcmCPartListImp_unknown_c8: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_unknown_c8_fields[] = {
-  { "id_c8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp_unknown_c8, id_c8),
-    1,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
-/* from typedef struct _dwg_AcmCPartListImp_unknown_e8: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_unknown_e8_fields[] = {
-  { "id_e8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListImp_unknown_e8, id_e8),
-    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_AcmCPartListImp_unknown_f8: (sorted by offset) */
@@ -56510,9 +56510,9 @@ static const Dwg_DYNAPI_field _dwg_AcmCPartListImp_unknown_f8_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCPartListStdGOSTImpl_fields[] = {
   { "base",	"Dwg_AcmCPartListStdImpl", sizeof (Dwg_AcmCPartListStdImpl),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, base),
     0,0,0, 0 },
-  { "unknown_200",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_200),
+  { "is_auto_sort",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, is_auto_sort),
     0,0,0, 0 },
-  { "unknown_201",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_201),
+  { "is_export_skip_part_enable",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, is_export_skip_part_enable),
     0,0,0, 0 },
   { "unknown_202",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_202),
     0,0,0, 0 },
@@ -56520,13 +56520,13 @@ static const Dwg_DYNAPI_field _dwg_AcmCPartListStdGOSTImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_204",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_204),
     0,0,0, 0 },
-  { "unknown_208",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_208),
+  { "layout_start_from",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, layout_start_from),
     0,0,0, 0 },
-  { "unknown_20c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_20c),
+  { "layout_increase_by",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, layout_increase_by),
     0,0,0, 0 },
-  { "unknown_210",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_210),
+  { "layout_skip_category_lines",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, layout_skip_category_lines),
     0,0,0, 0 },
-  { "unknown_214",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_214),
+  { "export_skip_category_lines",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, export_skip_category_lines),
     0,0,0, 0 },
   { "unknown_218s",	"Dwg_AcmCPartListStdGOSTImpl_unknown_218s*", sizeof (Dwg_AcmCPartListStdGOSTImpl_unknown_218s*),  OFF (struct _dwg_AcmCPartListStdGOSTImpl, unknown_218s),
     1,1,0, 0 },
@@ -56586,9 +56586,9 @@ static const Dwg_DYNAPI_field _dwg_AcmCPartListStdImpl_fields[] = {
     0,0,0, 0 },
   { "has_unknown_f0",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCPartListStdImpl, has_unknown_f0),
     0,0,0, 0 },
-  { "num_unknown_110",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdImpl, num_unknown_110),
+  { "num_blocks_ids",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCPartListStdImpl, num_blocks_ids),
     0,0,0, 0 },
-  { "unknown_110",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AcmCPartListStdImpl, unknown_110),
+  { "blocks_ids",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_AcmCPartListStdImpl, blocks_ids),
     1,1,0, 0 },
   { "unknown_118",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCPartListStdImpl, unknown_118),
     1,0,0, 0 },
@@ -56690,19 +56690,19 @@ static const Dwg_DYNAPI_field _dwg_AcmCSubJointImp_fields[] = {
 };
 /* from typedef struct _dwg_AcmCSubWeldingImp: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmCSubWeldingImp_fields[] = {
-  { "unknown_50",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_50),
+  { "new_symbol_rev",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSubWeldingImp, new_symbol_rev),
     0,0,0, 0 },
   { "unknown_38",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_38),
     1,0,0, 0 },
-  { "unknown_54",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_54),
+  { "area_desc_type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSubWeldingImp, area_desc_type),
     0,0,0, 0 },
-  { "unknown_58",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_58),
+  { "field_weld",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSubWeldingImp, field_weld),
     0,0,0, 0 },
-  { "unknown_5c",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_5c),
+  { "identification_line",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSubWeldingImp, identification_line),
     0,0,0, 0 },
-  { "unknown_60",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_60),
+  { "association_type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSubWeldingImp, association_type),
     0,0,0, 0 },
-  { "unknown_64",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSubWeldingImp, unknown_64),
+  { "closed_tail",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSubWeldingImp, closed_tail),
     0,0,0, 0 },
   { "welds",	"Dwg_AcmCSubWeldingImp_welds*", sizeof (Dwg_AcmCSubWeldingImp_welds*),  OFF (struct _dwg_AcmCSubWeldingImp, welds),
     1,1,0, 0 },
@@ -56728,7 +56728,7 @@ static const Dwg_DYNAPI_field _dwg_AcmCSubWeldingImp_welds_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_fields[] = {
   { "unknown_38",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCSurfTextImp, unknown_38),
     1,0,0, 0 },
-  { "unknown_58",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCSurfTextImp, unknown_58),
+  { "sub_type",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCSurfTextImp, sub_type),
     0,0,0, 0 },
   { "unknown_52",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCSurfTextImp, unknown_52),
     0,0,0, 0 },
@@ -56766,9 +56766,9 @@ static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_fields[] = {
     1,1,1, 0 },
   { "unknown_5e",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSurfTextImp, unknown_5e),
     0,0,0, 0 },
-  { "unknown_50",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSurfTextImp, unknown_50),
+  { "auto_adjustment",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSurfTextImp, auto_adjustment),
     0,0,0, 0 },
-  { "unknown_5c",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCSurfTextImp, unknown_5c),
+  { "lay_from_curve",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCSurfTextImp, lay_from_curve),
     0,0,0, 0 },
   { "num_unknown_60",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSurfTextImp, num_unknown_60),
     0,0,0, 0 },
@@ -56776,7 +56776,7 @@ static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_fields[] = {
     1,1,0, 0 },
   { "num_unknown_68",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSurfTextImp, num_unknown_68),
     0,0,0, 0 },
-  { "unknown_68",	"Dwg_AcmCSurfTextImp_unknown_68*", sizeof (Dwg_AcmCSurfTextImp_unknown_68*),  OFF (struct _dwg_AcmCSurfTextImp, unknown_68),
+  { "symbols",	"Dwg_AcmCSurfTextImp_symbols*", sizeof (Dwg_AcmCSurfTextImp_symbols*),  OFF (struct _dwg_AcmCSurfTextImp, symbols),
     1,1,0, 0 },
   { "var_45",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcmCSurfTextImp, var_45),
     1,1,1, 0 },
@@ -56788,15 +56788,15 @@ static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_fields[] = {
     1,1,1, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AcmCSurfTextImp_unknown_60: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_unknown_60_fields[] = {
-  { "id_60",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCSurfTextImp_unknown_60, id_60),
+/* from typedef struct _dwg_AcmCSurfTextImp_symbols: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_symbols_fields[] = {
+  { "id_68",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCSurfTextImp_symbols, id_68),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AcmCSurfTextImp_unknown_68: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_unknown_68_fields[] = {
-  { "id_68",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCSurfTextImp_unknown_68, id_68),
+/* from typedef struct _dwg_AcmCSurfTextImp_unknown_60: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_unknown_60_fields[] = {
+  { "id_60",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmCSurfTextImp_unknown_60, id_60),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56804,9 +56804,9 @@ static const Dwg_DYNAPI_field _dwg_AcmCSurfTextImp_unknown_68_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCSurfaceExtensionLine_fields[] = {
   { "num_points",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCSurfaceExtensionLine, num_points),
     0,0,0, 0 },
-  { "unknown_8",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCSurfaceExtensionLine, unknown_8),
+  { "offset",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCSurfaceExtensionLine, offset),
     0,0,0, 0 },
-  { "unknown_10",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCSurfaceExtensionLine, unknown_10),
+  { "over_shot",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCSurfaceExtensionLine, over_shot),
     0,0,0, 0 },
   { "points",	"Dwg_AcmCSurfaceExtensionLine_points*", sizeof (Dwg_AcmCSurfaceExtensionLine_points*),  OFF (struct _dwg_AcmCSurfaceExtensionLine, points),
     1,1,0, 0 },
@@ -56830,11 +56830,11 @@ static const Dwg_DYNAPI_field _dwg_AcmCTaperImp_fields[] = {
     0,0,0, 0 },
   { "var_41",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcmCTaperImp, var_41),
     1,1,1, 0 },
-  { "unknown_50",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCTaperImp, unknown_50),
+  { "sym_above_curve",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCTaperImp, sym_above_curve),
     0,0,0, 0 },
-  { "unknown_58",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTaperImp, unknown_58),
+  { "sub_sym_angle",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTaperImp, sub_sym_angle),
     0,0,0, 0 },
-  { "unknown_60",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTaperImp, unknown_60),
+  { "dim_x",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTaperImp, dim_x),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56848,7 +56848,7 @@ static const Dwg_DYNAPI_field _dwg_AcmCTargetBalloonImp_fields[] = {
     1,1,1, 0 },
   { "unknown_60",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCTargetBalloonImp, unknown_60),
     0,0,0, 0 },
-  { "unknown_64",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCTargetBalloonImp, unknown_64),
+  { "orientation",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmCTargetBalloonImp, orientation),
     0,0,0, 0 },
   { "unknown_68",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmCTargetBalloonImp, unknown_68),
     0,0,0, 0 },
@@ -56874,9 +56874,9 @@ static const Dwg_DYNAPI_field _dwg_AcmCTargetLineImp_fields[] = {
     0,0,0, 0 },
   { "unknown_60",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AcmCTargetLineImp, unknown_60),
     1,0,0, 0 },
-  { "unknown_78",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCTargetLineImp, unknown_78),
+  { "draw_line",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCTargetLineImp, draw_line),
     0,0,0, 0 },
-  { "unknown_80",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetLineImp, unknown_80),
+  { "factor",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetLineImp, factor),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56884,7 +56884,7 @@ static const Dwg_DYNAPI_field _dwg_AcmCTargetLineImp_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmCTargetPointImp_fields[] = {
   { "base",	"Dwg_AcmCTargetImp", sizeof (Dwg_AcmCTargetImp),  OFF (struct _dwg_AcmCTargetPointImp, base),
     0,0,0, 0 },
-  { "unknown_60",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCTargetPointImp, unknown_60),
+  { "draw_point",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCTargetPointImp, draw_point),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -56894,15 +56894,15 @@ static const Dwg_DYNAPI_field _dwg_AcmCTargetRectangularAreaImp_fields[] = {
     0,0,0, 0 },
   { "unknown_60",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetRectangularAreaImp, unknown_60),
     0,0,0, 0 },
-  { "unknown_68",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetRectangularAreaImp, unknown_68),
+  { "x_size",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetRectangularAreaImp, x_size),
     0,0,0, 0 },
-  { "unknown_70",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetRectangularAreaImp, unknown_70),
+  { "y_size",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AcmCTargetRectangularAreaImp, y_size),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_AcmCWeldImpl: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmCWeldImpl_fields[] = {
-  { "unknown_50",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCWeldImpl, unknown_50),
+  { "type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCWeldImpl, type),
     0,0,0, 0 },
   { "var_2c",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCWeldImpl, var_2c),
     0,0,0, 0 },
@@ -56932,7 +56932,7 @@ static const Dwg_DYNAPI_field _dwg_AcmCWeldImpl_fields[] = {
     1,1,1, 0 },
   { "var_22",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AcmCWeldImpl, var_22),
     1,1,1, 0 },
-  { "unknown_54",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCWeldImpl, unknown_54),
+  { "iso_symbol",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmCWeldImpl, iso_symbol),
     0,0,0, 0 },
   { "var_58",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmCWeldImpl, var_58),
     0,0,0, 0 },
@@ -57028,7 +57028,7 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryBlockImpl_fields[] = {
     0,0,0, 0 },
   { "block",	"Dwg_DbRef", sizeof (Dwg_DbRef),  OFF (struct _dwg_AcmDataEntryBlockImpl, block),
     0,0,0, 0 },
-  { "unknown_90",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmDataEntryBlockImpl, unknown_90),
+  { "name",	"Dwg_AcmCString", sizeof (Dwg_AcmCString),  OFF (struct _dwg_AcmDataEntryBlockImpl, name),
     0,0,0, 0 },
   { "unknown_a8",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmDataEntryBlockImpl, unknown_a8),
     0,0,0, 0 },
@@ -57040,7 +57040,7 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_fields[] = {
     0,0,0, 0 },
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, class_version),
     0,0,0, 0 },
-  { "unknown_10",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, unknown_10),
+  { "index",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, index),
     0,0,0, 0 },
   { "num_attributes",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, num_attributes),
     0,0,0, 0 },
@@ -57052,11 +57052,11 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_fields[] = {
     1,1,0, 0 },
   { "num_unknown_28",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, num_unknown_28),
     0,0,0, 0 },
-  { "unknown_28",	"Dwg_AcmDataEntryImpl_unknown_28*", sizeof (Dwg_AcmDataEntryImpl_unknown_28*),  OFF (struct _dwg_AcmDataEntryImpl, unknown_28),
+  { "row_ids",	"Dwg_AcmDataEntryImpl_row_ids*", sizeof (Dwg_AcmDataEntryImpl_row_ids*),  OFF (struct _dwg_AcmDataEntryImpl, row_ids),
     1,1,0, 0 },
   { "num_unknown_30",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, num_unknown_30),
     0,0,0, 0 },
-  { "unknown_30",	"Dwg_AcmDataEntryImpl_unknown_30*", sizeof (Dwg_AcmDataEntryImpl_unknown_30*),  OFF (struct _dwg_AcmDataEntryImpl, unknown_30),
+  { "part_references",	"Dwg_AcmDataEntryImpl_part_references*", sizeof (Dwg_AcmDataEntryImpl_part_references*),  OFF (struct _dwg_AcmDataEntryImpl, part_references),
     1,1,0, 0 },
   { "num_unknown_38",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, num_unknown_38),
     0,0,0, 0 },
@@ -57066,7 +57066,7 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_44",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmDataEntryImpl, unknown_44),
     0,0,0, 0 },
-  { "unknown_45",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmDataEntryImpl, unknown_45),
+  { "is_dependant",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmDataEntryImpl, is_dependant),
     0,0,0, 0 },
   { "unknown_48",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmDataEntryImpl, unknown_48),
     1,0,0, 0 },
@@ -57104,15 +57104,15 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_attributes_fields[] = {
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AcmDataEntryImpl_unknown_28: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_unknown_28_fields[] = {
-  { "id_28",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmDataEntryImpl_unknown_28, id_28),
+/* from typedef struct _dwg_AcmDataEntryImpl_part_references: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_part_references_fields[] = {
+  { "id_30",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmDataEntryImpl_part_references, id_30),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AcmDataEntryImpl_unknown_30: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_unknown_30_fields[] = {
-  { "id_30",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmDataEntryImpl_unknown_30, id_30),
+/* from typedef struct _dwg_AcmDataEntryImpl_row_ids: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_row_ids_fields[] = {
+  { "id_28",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmDataEntryImpl_row_ids, id_28),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -57472,7 +57472,7 @@ static const Dwg_DYNAPI_field _dwg_AcmIdImpl_fields[] = {
     0,0,0, 0 },
   { "extension_lines",	"Dwg_AcmSymbolImpl_ExtensionLines", sizeof (Dwg_AcmSymbolImpl_ExtensionLines),  OFF (struct _dwg_AcmIdImpl, extension_lines),
     0,0,0, 0 },
-  { "unknown_e0",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmIdImpl, unknown_e0),
+  { "far_side_status",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmIdImpl, far_side_status),
     0,0,0, 0 },
   { "has_sil_leader",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmIdImpl, has_sil_leader),
     0,0,0, 0 },
@@ -57704,7 +57704,7 @@ static const Dwg_DYNAPI_field _dwg_AcmPPViewDataFilerImpl_fields[] = {
     0,0,0, 0 },
   { "unknown_c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmPPViewDataFilerImpl, unknown_c),
     0,0,0, 0 },
-  { "unknown_10",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmPPViewDataFilerImpl, unknown_10),
+  { "view_data",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmPPViewDataFilerImpl, view_data),
     0,0,0, 0 },
   { "unknown_14",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmPPViewDataFilerImpl, unknown_14),
     0,0,0, 0 },
@@ -57750,19 +57750,19 @@ static const Dwg_DYNAPI_field _dwg_AcmPartListGroupObjectImpl_fields[] = {
     1,1,0, 0 },
   { "num_unknown_20",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmPartListGroupObjectImpl, num_unknown_20),
     0,0,0, 0 },
-  { "unknown_20",	"Dwg_AcmPartListGroupObjectImpl_unknown_20*", sizeof (Dwg_AcmPartListGroupObjectImpl_unknown_20*),  OFF (struct _dwg_AcmPartListGroupObjectImpl, unknown_20),
+  { "group_ids",	"Dwg_AcmPartListGroupObjectImpl_group_ids*", sizeof (Dwg_AcmPartListGroupObjectImpl_group_ids*),  OFF (struct _dwg_AcmPartListGroupObjectImpl, group_ids),
     1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_AcmPartListGroupObjectImpl_group_ids: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmPartListGroupObjectImpl_group_ids_fields[] = {
+  { "id_20",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmPartListGroupObjectImpl_group_ids, id_20),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_AcmPartListGroupObjectImpl_unknown_18: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AcmPartListGroupObjectImpl_unknown_18_fields[] = {
   { "id_18",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmPartListGroupObjectImpl_unknown_18, id_18),
-    1,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
-/* from typedef struct _dwg_AcmPartListGroupObjectImpl_unknown_20: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmPartListGroupObjectImpl_unknown_20_fields[] = {
-  { "id_20",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmPartListGroupObjectImpl_unknown_20, id_20),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -57778,7 +57778,7 @@ static const Dwg_DYNAPI_field _dwg_AcmPartListImpl_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmPartRefImpl_fields[] = {
   { "base",	"Dwg_AcmSymbolImpl", sizeof (Dwg_AcmSymbolImpl),  OFF (struct _dwg_AcmPartRefImpl, base),
     0,0,0, 0 },
-  { "unknown_d8",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmPartRefImpl, unknown_d8),
+  { "data_entry_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmPartRefImpl, data_entry_id),
     1,0,0, 0 },
   { "unknown_d0",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmPartRefImpl, unknown_d0),
     0,0,0, 0 },
@@ -57870,13 +57870,13 @@ static const Dwg_DYNAPI_field _dwg_AcmStandardImpl_fields[] = {
     0,0,0, 0 },
   { "arrow_block",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmStandardImpl, arrow_block),
     1,0,0, 0 },
-  { "unknown_100",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmStandardImpl, unknown_100),
+  { "symbol_lt",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmStandardImpl, symbol_lt),
     1,0,0, 0 },
-  { "unknown_108",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmStandardImpl, unknown_108),
+  { "symbol_lw",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmStandardImpl, symbol_lw),
     0,0,0, 0 },
-  { "unknown_110",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmStandardImpl, unknown_110),
+  { "leader_lt",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AcmStandardImpl, leader_lt),
     1,0,0, 0 },
-  { "unknown_118",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmStandardImpl, unknown_118),
+  { "leader_lw",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AcmStandardImpl, leader_lw),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -58248,9 +58248,9 @@ static const Dwg_DYNAPI_field _dwg_AcmTaperStdJISImpl_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AcmWeldingImpl_fields[] = {
   { "base",	"Dwg_AcmSymbolImpl", sizeof (Dwg_AcmSymbolImpl),  OFF (struct _dwg_AcmWeldingImpl, base),
     0,0,0, 0 },
-  { "unknown_d0",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmWeldingImpl, unknown_d0),
+  { "orientation",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmWeldingImpl, orientation),
     0,0,0, 0 },
-  { "unknown_d4",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmWeldingImpl, unknown_d4),
+  { "text_align",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmWeldingImpl, text_align),
     0,0,0, 0 },
   { "num_sub_weldings",	"RCd", sizeof (BITCODE_RCd),  OFF (struct _dwg_AcmWeldingImpl, num_sub_weldings),
     0,0,0, 0 },
@@ -58380,7 +58380,7 @@ static const Dwg_DYNAPI_field _dwg_AecCvViewSection_fields[] = {
 };
 /* from typedef struct _dwg_AmdtAcmWblockBomEntityImpl: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_AmdtAcmWblockBomEntityImpl_fields[] = {
-  { "unknown_8",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AmdtAcmWblockBomEntityImpl, unknown_8),
+  { "id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AmdtAcmWblockBomEntityImpl, id),
     0,0,0, 0 },
   { "unknown_c",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AmdtAcmWblockBomEntityImpl, unknown_c),
     0,0,0, 0 },
@@ -58480,7 +58480,7 @@ static const Dwg_DYNAPI_field _dwg_AmdtCEdgeImp_fields[] = {
     1,1,0, 0 },
   { "num_unknown_60",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AmdtCEdgeImp, num_unknown_60),
     0,0,0, 0 },
-  { "unknown_60",	"Dwg_AmdtCEdgeImp_unknown_60*", sizeof (Dwg_AmdtCEdgeImp_unknown_60*),  OFF (struct _dwg_AmdtCEdgeImp, unknown_60),
+  { "corr_symbols",	"Dwg_AmdtCEdgeImp_corr_symbols*", sizeof (Dwg_AmdtCEdgeImp_corr_symbols*),  OFF (struct _dwg_AmdtCEdgeImp, corr_symbols),
     1,1,0, 0 },
   { "is_all_around",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtCEdgeImp, is_all_around),
     0,0,0, 0 },
@@ -58496,15 +58496,15 @@ static const Dwg_DYNAPI_field _dwg_AmdtCEdgeImp_fields[] = {
     1,1,1, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AmdtCEdgeImp_unknown_58: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AmdtCEdgeImp_unknown_58_fields[] = {
-  { "id_58",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtCEdgeImp_unknown_58, id_58),
+/* from typedef struct _dwg_AmdtCEdgeImp_corr_symbols: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AmdtCEdgeImp_corr_symbols_fields[] = {
+  { "id_60",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtCEdgeImp_corr_symbols, id_60),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AmdtCEdgeImp_unknown_60: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AmdtCEdgeImp_unknown_60_fields[] = {
-  { "id_60",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtCEdgeImp_unknown_60, id_60),
+/* from typedef struct _dwg_AmdtCEdgeImp_unknown_58: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AmdtCEdgeImp_unknown_58_fields[] = {
+  { "id_58",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtCEdgeImp_unknown_58, id_58),
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -58610,15 +58610,15 @@ static const Dwg_DYNAPI_field _dwg_AmdtCenterLineStdJISImpl_fields[] = {
 static const Dwg_DYNAPI_field _dwg_AmdtDetailSymCImp_fields[] = {
   { "unknown_38",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_38),
     1,0,0, 0 },
-  { "unknown_50",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_50),
+  { "radius",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, radius),
     0,0,0, 0 },
   { "unknown_58",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_58),
     1,0,0, 0 },
   { "var_38",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, var_38),
     0,0,0, 0 },
-  { "unknown_70",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_70),
+  { "correction_scale_factor",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, correction_scale_factor),
     0,0,0, 0 },
-  { "unknown_78",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_78),
+  { "base_view_scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_AmdtDetailSymCImp, base_view_scale),
     0,0,0, 0 },
   { "var_36",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AmdtDetailSymCImp, var_36),
     1,1,1, 0 },
@@ -58630,11 +58630,11 @@ static const Dwg_DYNAPI_field _dwg_AmdtDetailSymCImp_fields[] = {
     0,0,0, 0 },
   { "var_3b",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtDetailSymCImp, var_3b),
     0,0,0, 0 },
-  { "unknown_80",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_80),
+  { "label_ent_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, label_ent_id),
     1,0,0, 0 },
-  { "unknown_88",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_88),
+  { "base_view_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, base_view_id),
     1,0,0, 0 },
-  { "unknown_90",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_90),
+  { "detail_view_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, detail_view_id),
     1,0,0, 0 },
   { "num_points",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AmdtDetailSymCImp, num_points),
     0,0,0, 0 },
@@ -58650,11 +58650,11 @@ static const Dwg_DYNAPI_field _dwg_AmdtDetailSymCImp_fields[] = {
     0,0,0, 0 },
   { "source_ellipse",	"Dwg_OdDbEllipse_Embedded", sizeof (Dwg_OdDbEllipse_Embedded),  OFF (struct _dwg_AmdtDetailSymCImp, source_ellipse),
     0,0,0, 0 },
-  { "unknown_c0",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_c0),
+  { "copy_label_ent_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymCImp, copy_label_ent_id),
     1,0,0, 0 },
-  { "unknown_b0",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_b0),
+  { "is_spec_by_abs_scale",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtDetailSymCImp, is_spec_by_abs_scale),
     0,0,0, 0 },
-  { "unknown_b2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_b2),
+  { "detail_space",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_AmdtDetailSymCImp, detail_space),
     0,0,0, 0 },
   { "unknown_b4",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtDetailSymCImp, unknown_b4),
     0,0,0, 0 },
@@ -58688,9 +58688,9 @@ static const Dwg_DYNAPI_field _dwg_AmdtDetailSymLabelImpl_fields[] = {
     1,0,0, 0 },
   { "unknown_e8",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_AmdtDetailSymLabelImpl, unknown_e8),
     1,0,0, 0 },
-  { "unknown_100",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymLabelImpl, unknown_100),
+  { "symbol_ent_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_AmdtDetailSymLabelImpl, symbol_ent_id),
     1,0,0, 0 },
-  { "unknown_108",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AmdtDetailSymLabelImpl, unknown_108),
+  { "label_above",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AmdtDetailSymLabelImpl, label_above),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -61228,9 +61228,9 @@ static const Dwg_DYNAPI_field _dwg_GenLayCfg_fields[] = {
     0,0,0, 0 },
   { "focus_true_color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_GenLayCfg, focus_true_color),
     0,0,0, 0 },
-  { "unknown_58",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayCfg, unknown_58),
+  { "lg_norm",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayCfg, lg_norm),
     1,1,1, 0 },
-  { "unknown_60",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayCfg, unknown_60),
+  { "cur_lg",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayCfg, cur_lg),
     1,1,1, 0 },
   { "num_lineweights",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_GenLayCfg, num_lineweights),
     0,0,0, 0 },
@@ -61256,9 +61256,9 @@ static const Dwg_DYNAPI_field _dwg_GenLayCfg_lineweights_fields[] = {
 };
 /* from typedef struct _dwg_GenLayEskCfg: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_GenLayEskCfg_fields[] = {
-  { "unknown_10",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayEskCfg, unknown_10),
+  { "e_key",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayEskCfg, e_key),
     1,1,1, 0 },
-  { "unknown_18",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayEskCfg, unknown_18),
+  { "l_key",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_GenLayEskCfg, l_key),
     1,1,1, 0 },
   { "true_color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_GenLayEskCfg, true_color),
     0,0,0, 0 },
@@ -66134,7 +66134,7 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AECCSectionViewGroup_volume_tables", 0, NULL, _dwg_AECCSectionViewGroup_volume_tables_fields, sizeof (Dwg_AECCSectionViewGroup_volume_tables) },	/* 1226 */
   { "AECCSiteEdge", 0, NULL, _dwg_AECCSiteEdge_fields, sizeof (Dwg_AECCSiteEdge) },	/* 1227 */
   { "AECCSiteFace", 0, NULL, _dwg_AECCSiteFace_fields, sizeof (Dwg_AECCSiteFace) },	/* 1228 */
-  { "AECCSiteFace_unknown_38", 0, NULL, _dwg_AECCSiteFace_unknown_38_fields, sizeof (Dwg_AECCSiteFace_unknown_38) },	/* 1229 */
+  { "AECCSiteFace_contours", 0, NULL, _dwg_AECCSiteFace_contours_fields, sizeof (Dwg_AECCSiteFace_contours) },	/* 1229 */
   { "AECCSiteFeature", 0, NULL, _dwg_AECCSiteFeature_fields, sizeof (Dwg_AECCSiteFeature) },	/* 1230 */
   { "AECCSiteFeature_Grading", 0, NULL, _dwg_AECCSiteFeature_Grading_fields, sizeof (Dwg_AECCSiteFeature_Grading) },	/* 1231 */
   { "AECCSiteFeature_Item", 0, NULL, _dwg_AECCSiteFeature_Item_fields, sizeof (Dwg_AECCSiteFeature_Item) },	/* 1232 */
@@ -67175,8 +67175,8 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AECStoragePline", 0, NULL, _dwg_AECStoragePline_fields, sizeof (Dwg_AECStoragePline) },	/* 2267 */
   { "AECStoragePoint", 0, NULL, _dwg_AECStoragePoint_fields, sizeof (Dwg_AECStoragePoint) },	/* 2268 */
   { "AECStorageShell", 0, NULL, _dwg_AECStorageShell_fields, sizeof (Dwg_AECStorageShell) },	/* 2269 */
-  { "AECStorageShell_unknown_20_80s", 0, NULL, _dwg_AECStorageShell_unknown_20_80s_fields, sizeof (Dwg_AECStorageShell_unknown_20_80s) },	/* 2270 */
-  { "AECStorageShell_unknown_20_98s", 0, NULL, _dwg_AECStorageShell_unknown_20_98s_fields, sizeof (Dwg_AECStorageShell_unknown_20_98s) },	/* 2271 */
+  { "AECStorageShell_unknown_20_98s", 0, NULL, _dwg_AECStorageShell_unknown_20_98s_fields, sizeof (Dwg_AECStorageShell_unknown_20_98s) },	/* 2270 */
+  { "AECStorageShell_vertices", 0, NULL, _dwg_AECStorageShell_vertices_fields, sizeof (Dwg_AECStorageShell_vertices) },	/* 2271 */
   { "AECSubObj", 0, NULL, _dwg_AECSubObj_fields, sizeof (Dwg_AECSubObj) },	/* 2272 */
   { "AECUnitType", 0, NULL, _dwg_AECUnitType_fields, sizeof (Dwg_AECUnitType) },	/* 2273 */
   { "AECUnitType_factors", 0, NULL, _dwg_AECUnitType_factors_fields, sizeof (Dwg_AECUnitType_factors) },	/* 2274 */
@@ -67552,18 +67552,18 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AcmBalloonImpl", 0, NULL, _dwg_AcmBalloonImpl_fields, sizeof (Dwg_AcmBalloonImpl) },	/* 2644 */
   { "AcmBom", 0, NULL, _dwg_AcmBom_fields, sizeof (Dwg_AcmBom) },	/* 2645 */
   { "AcmBomImpl", 0, NULL, _dwg_AcmBomImpl_fields, sizeof (Dwg_AcmBomImpl) },	/* 2646 */
-  { "AcmBomImpl_rows", 0, NULL, _dwg_AcmBomImpl_rows_fields, sizeof (Dwg_AcmBomImpl_rows) },	/* 2647 */
-  { "AcmBomImpl_unknown_48", 0, NULL, _dwg_AcmBomImpl_unknown_48_fields, sizeof (Dwg_AcmBomImpl_unknown_48) },	/* 2648 */
+  { "AcmBomImpl_assoc_sheet_ids", 0, NULL, _dwg_AcmBomImpl_assoc_sheet_ids_fields, sizeof (Dwg_AcmBomImpl_assoc_sheet_ids) },	/* 2647 */
+  { "AcmBomImpl_rows", 0, NULL, _dwg_AcmBomImpl_rows_fields, sizeof (Dwg_AcmBomImpl_rows) },	/* 2648 */
   { "AcmBomRowImpl", 0, NULL, _dwg_AcmBomRowImpl_fields, sizeof (Dwg_AcmBomRowImpl) },	/* 2649 */
   { "AcmBomRowImpl_AcmCBalloonAssocItem", 0, NULL, _dwg_AcmBomRowImpl_AcmCBalloonAssocItem_fields, sizeof (Dwg_AcmBomRowImpl_AcmCBalloonAssocItem) },	/* 2650 */
   { "AcmBomRowImpl_AcmCBalloonAssocItem_ids", 0, NULL, _dwg_AcmBomRowImpl_AcmCBalloonAssocItem_ids_fields, sizeof (Dwg_AcmBomRowImpl_AcmCBalloonAssocItem_ids) },	/* 2651 */
   { "AcmBomRowImpl_AcmCPartAssocItem", 0, NULL, _dwg_AcmBomRowImpl_AcmCPartAssocItem_fields, sizeof (Dwg_AcmBomRowImpl_AcmCPartAssocItem) },	/* 2652 */
   { "AcmBomRowImpl_AcmCPartAssocItem_balloons", 0, NULL, _dwg_AcmBomRowImpl_AcmCPartAssocItem_balloons_fields, sizeof (Dwg_AcmBomRowImpl_AcmCPartAssocItem_balloons) },	/* 2653 */
   { "AcmBomRowImpl_AcmCPartAssocItem_ids", 0, NULL, _dwg_AcmBomRowImpl_AcmCPartAssocItem_ids_fields, sizeof (Dwg_AcmBomRowImpl_AcmCPartAssocItem_ids) },	/* 2654 */
-  { "AcmBomRowImpl_parts", 0, NULL, _dwg_AcmBomRowImpl_parts_fields, sizeof (Dwg_AcmBomRowImpl_parts) },	/* 2655 */
-  { "AcmBomRowImpl_unknown_48", 0, NULL, _dwg_AcmBomRowImpl_unknown_48_fields, sizeof (Dwg_AcmBomRowImpl_unknown_48) },	/* 2656 */
-  { "AcmBomRowImpl_unknown_50", 0, NULL, _dwg_AcmBomRowImpl_unknown_50_fields, sizeof (Dwg_AcmBomRowImpl_unknown_50) },	/* 2657 */
-  { "AcmBomRowImpl_unknown_58", 0, NULL, _dwg_AcmBomRowImpl_unknown_58_fields, sizeof (Dwg_AcmBomRowImpl_unknown_58) },	/* 2658 */
+  { "AcmBomRowImpl_all_balloons", 0, NULL, _dwg_AcmBomRowImpl_all_balloons_fields, sizeof (Dwg_AcmBomRowImpl_all_balloons) },	/* 2655 */
+  { "AcmBomRowImpl_all_balloons_with_mirrors", 0, NULL, _dwg_AcmBomRowImpl_all_balloons_with_mirrors_fields, sizeof (Dwg_AcmBomRowImpl_all_balloons_with_mirrors) },	/* 2656 */
+  { "AcmBomRowImpl_parts", 0, NULL, _dwg_AcmBomRowImpl_parts_fields, sizeof (Dwg_AcmBomRowImpl_parts) },	/* 2657 */
+  { "AcmBomRowImpl_unknown_48", 0, NULL, _dwg_AcmBomRowImpl_unknown_48_fields, sizeof (Dwg_AcmBomRowImpl_unknown_48) },	/* 2658 */
   { "AcmBomRowImpl_unknown_68", 0, NULL, _dwg_AcmBomRowImpl_unknown_68_fields, sizeof (Dwg_AcmBomRowImpl_unknown_68) },	/* 2659 */
   { "AcmBomRowImpl_unknown_90", 0, NULL, _dwg_AcmBomRowImpl_unknown_90_fields, sizeof (Dwg_AcmBomRowImpl_unknown_90) },	/* 2660 */
   { "AcmBomRowStructImpl", 0, NULL, _dwg_AcmBomRowStructImpl_fields, sizeof (Dwg_AcmBomRowStructImpl) },	/* 2661 */
@@ -67590,9 +67590,9 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AcmCPartListImp", 0, NULL, _dwg_AcmCPartListImp_fields, sizeof (Dwg_AcmCPartListImp) },	/* 2682 */
   { "AcmCPartListImp_PartListImpStruct", 0, NULL, _dwg_AcmCPartListImp_PartListImpStruct_fields, sizeof (Dwg_AcmCPartListImp_PartListImpStruct) },	/* 2683 */
   { "AcmCPartListImp_columns", 0, NULL, _dwg_AcmCPartListImp_columns_fields, sizeof (Dwg_AcmCPartListImp_columns) },	/* 2684 */
-  { "AcmCPartListImp_unknown_128", 0, NULL, _dwg_AcmCPartListImp_unknown_128_fields, sizeof (Dwg_AcmCPartListImp_unknown_128) },	/* 2685 */
-  { "AcmCPartListImp_unknown_c8", 0, NULL, _dwg_AcmCPartListImp_unknown_c8_fields, sizeof (Dwg_AcmCPartListImp_unknown_c8) },	/* 2686 */
-  { "AcmCPartListImp_unknown_e8", 0, NULL, _dwg_AcmCPartListImp_unknown_e8_fields, sizeof (Dwg_AcmCPartListImp_unknown_e8) },	/* 2687 */
+  { "AcmCPartListImp_custom_block_ids", 0, NULL, _dwg_AcmCPartListImp_custom_block_ids_fields, sizeof (Dwg_AcmCPartListImp_custom_block_ids) },	/* 2685 */
+  { "AcmCPartListImp_filter_ids", 0, NULL, _dwg_AcmCPartListImp_filter_ids_fields, sizeof (Dwg_AcmCPartListImp_filter_ids) },	/* 2686 */
+  { "AcmCPartListImp_unknown_128", 0, NULL, _dwg_AcmCPartListImp_unknown_128_fields, sizeof (Dwg_AcmCPartListImp_unknown_128) },	/* 2687 */
   { "AcmCPartListImp_unknown_f8", 0, NULL, _dwg_AcmCPartListImp_unknown_f8_fields, sizeof (Dwg_AcmCPartListImp_unknown_f8) },	/* 2688 */
   { "AcmCPartListStdGOSTImpl", 0, NULL, _dwg_AcmCPartListStdGOSTImpl_fields, sizeof (Dwg_AcmCPartListStdGOSTImpl) },	/* 2689 */
   { "AcmCPartListStdGOSTImpl_unknown_218s", 0, NULL, _dwg_AcmCPartListStdGOSTImpl_unknown_218s_fields, sizeof (Dwg_AcmCPartListStdGOSTImpl_unknown_218s) },	/* 2690 */
@@ -67604,8 +67604,8 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AcmCSubWeldingImp", 0, NULL, _dwg_AcmCSubWeldingImp_fields, sizeof (Dwg_AcmCSubWeldingImp) },	/* 2696 */
   { "AcmCSubWeldingImp_welds", 0, NULL, _dwg_AcmCSubWeldingImp_welds_fields, sizeof (Dwg_AcmCSubWeldingImp_welds) },	/* 2697 */
   { "AcmCSurfTextImp", 0, NULL, _dwg_AcmCSurfTextImp_fields, sizeof (Dwg_AcmCSurfTextImp) },	/* 2698 */
-  { "AcmCSurfTextImp_unknown_60", 0, NULL, _dwg_AcmCSurfTextImp_unknown_60_fields, sizeof (Dwg_AcmCSurfTextImp_unknown_60) },	/* 2699 */
-  { "AcmCSurfTextImp_unknown_68", 0, NULL, _dwg_AcmCSurfTextImp_unknown_68_fields, sizeof (Dwg_AcmCSurfTextImp_unknown_68) },	/* 2700 */
+  { "AcmCSurfTextImp_symbols", 0, NULL, _dwg_AcmCSurfTextImp_symbols_fields, sizeof (Dwg_AcmCSurfTextImp_symbols) },	/* 2699 */
+  { "AcmCSurfTextImp_unknown_60", 0, NULL, _dwg_AcmCSurfTextImp_unknown_60_fields, sizeof (Dwg_AcmCSurfTextImp_unknown_60) },	/* 2700 */
   { "AcmCSurfaceExtensionLine", 0, NULL, _dwg_AcmCSurfaceExtensionLine_fields, sizeof (Dwg_AcmCSurfaceExtensionLine) },	/* 2701 */
   { "AcmCSurfaceExtensionLine_points", 0, NULL, _dwg_AcmCSurfaceExtensionLine_points_fields, sizeof (Dwg_AcmCSurfaceExtensionLine_points) },	/* 2702 */
   { "AcmCTaperImp", 0, NULL, _dwg_AcmCTaperImp_fields, sizeof (Dwg_AcmCTaperImp) },	/* 2703 */
@@ -67625,8 +67625,8 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AcmDataEntryImpl_AcmCAttribute", 0, NULL, _dwg_AcmDataEntryImpl_AcmCAttribute_fields, sizeof (Dwg_AcmDataEntryImpl_AcmCAttribute) },	/* 2717 */
   { "AcmDataEntryImpl_assocs", 0, NULL, _dwg_AcmDataEntryImpl_assocs_fields, sizeof (Dwg_AcmDataEntryImpl_assocs) },	/* 2718 */
   { "AcmDataEntryImpl_attributes", 0, NULL, _dwg_AcmDataEntryImpl_attributes_fields, sizeof (Dwg_AcmDataEntryImpl_attributes) },	/* 2719 */
-  { "AcmDataEntryImpl_unknown_28", 0, NULL, _dwg_AcmDataEntryImpl_unknown_28_fields, sizeof (Dwg_AcmDataEntryImpl_unknown_28) },	/* 2720 */
-  { "AcmDataEntryImpl_unknown_30", 0, NULL, _dwg_AcmDataEntryImpl_unknown_30_fields, sizeof (Dwg_AcmDataEntryImpl_unknown_30) },	/* 2721 */
+  { "AcmDataEntryImpl_part_references", 0, NULL, _dwg_AcmDataEntryImpl_part_references_fields, sizeof (Dwg_AcmDataEntryImpl_part_references) },	/* 2720 */
+  { "AcmDataEntryImpl_row_ids", 0, NULL, _dwg_AcmDataEntryImpl_row_ids_fields, sizeof (Dwg_AcmDataEntryImpl_row_ids) },	/* 2721 */
   { "AcmDataEntryImpl_unknown_58", 0, NULL, _dwg_AcmDataEntryImpl_unknown_58_fields, sizeof (Dwg_AcmDataEntryImpl_unknown_58) },	/* 2722 */
   { "AcmDataEntryPartImpl", 0, NULL, _dwg_AcmDataEntryPartImpl_fields, sizeof (Dwg_AcmDataEntryPartImpl) },	/* 2723 */
   { "AcmDatumId", 0, NULL, _dwg_AcmDatumId_fields, sizeof (Dwg_AcmDatumId) },	/* 2724 */
@@ -67702,8 +67702,8 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AcmParamPropMgrImpl", 0, NULL, _dwg_AcmParamPropMgrImpl_fields, sizeof (Dwg_AcmParamPropMgrImpl) },	/* 2794 */
   { "AcmParamPropMgrImpl_properties", 0, NULL, _dwg_AcmParamPropMgrImpl_properties_fields, sizeof (Dwg_AcmParamPropMgrImpl_properties) },	/* 2795 */
   { "AcmPartListGroupObjectImpl", 0, NULL, _dwg_AcmPartListGroupObjectImpl_fields, sizeof (Dwg_AcmPartListGroupObjectImpl) },	/* 2796 */
-  { "AcmPartListGroupObjectImpl_unknown_18", 0, NULL, _dwg_AcmPartListGroupObjectImpl_unknown_18_fields, sizeof (Dwg_AcmPartListGroupObjectImpl_unknown_18) },	/* 2797 */
-  { "AcmPartListGroupObjectImpl_unknown_20", 0, NULL, _dwg_AcmPartListGroupObjectImpl_unknown_20_fields, sizeof (Dwg_AcmPartListGroupObjectImpl_unknown_20) },	/* 2798 */
+  { "AcmPartListGroupObjectImpl_group_ids", 0, NULL, _dwg_AcmPartListGroupObjectImpl_group_ids_fields, sizeof (Dwg_AcmPartListGroupObjectImpl_group_ids) },	/* 2797 */
+  { "AcmPartListGroupObjectImpl_unknown_18", 0, NULL, _dwg_AcmPartListGroupObjectImpl_unknown_18_fields, sizeof (Dwg_AcmPartListGroupObjectImpl_unknown_18) },	/* 2798 */
   { "AcmPartListImpl", 0, NULL, _dwg_AcmPartListImpl_fields, sizeof (Dwg_AcmPartListImpl) },	/* 2799 */
   { "AcmPartRefImpl", 0, NULL, _dwg_AcmPartRefImpl_fields, sizeof (Dwg_AcmPartRefImpl) },	/* 2800 */
   { "AcmStandardANSIImpl", 0, NULL, _dwg_AcmStandardANSIImpl_fields, sizeof (Dwg_AcmStandardANSIImpl) },	/* 2801 */
@@ -67777,8 +67777,8 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AmdtAnnotationLabelImpl", 0, NULL, _dwg_AmdtAnnotationLabelImpl_fields, sizeof (Dwg_AmdtAnnotationLabelImpl) },	/* 2869 */
   { "AmdtCAnnotationLabelImp", 0, NULL, _dwg_AmdtCAnnotationLabelImp_fields, sizeof (Dwg_AmdtCAnnotationLabelImp) },	/* 2870 */
   { "AmdtCEdgeImp", 0, NULL, _dwg_AmdtCEdgeImp_fields, sizeof (Dwg_AmdtCEdgeImp) },	/* 2871 */
-  { "AmdtCEdgeImp_unknown_58", 0, NULL, _dwg_AmdtCEdgeImp_unknown_58_fields, sizeof (Dwg_AmdtCEdgeImp_unknown_58) },	/* 2872 */
-  { "AmdtCEdgeImp_unknown_60", 0, NULL, _dwg_AmdtCEdgeImp_unknown_60_fields, sizeof (Dwg_AmdtCEdgeImp_unknown_60) },	/* 2873 */
+  { "AmdtCEdgeImp_corr_symbols", 0, NULL, _dwg_AmdtCEdgeImp_corr_symbols_fields, sizeof (Dwg_AmdtCEdgeImp_corr_symbols) },	/* 2872 */
+  { "AmdtCEdgeImp_unknown_58", 0, NULL, _dwg_AmdtCEdgeImp_unknown_58_fields, sizeof (Dwg_AmdtCEdgeImp_unknown_58) },	/* 2873 */
   { "AmdtCNoteImp", 0, NULL, _dwg_AmdtCNoteImp_fields, sizeof (Dwg_AmdtCNoteImp) },	/* 2874 */
   { "AmdtCenterLineStdANSIImpl", 0, NULL, _dwg_AmdtCenterLineStdANSIImpl_fields, sizeof (Dwg_AmdtCenterLineStdANSIImpl) },	/* 2875 */
   { "AmdtCenterLineStdBSIImpl", 0, NULL, _dwg_AmdtCenterLineStdBSIImpl_fields, sizeof (Dwg_AmdtCenterLineStdBSIImpl) },	/* 2876 */
