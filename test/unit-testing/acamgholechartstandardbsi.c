@@ -25,7 +25,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolStdImpl,
                      leader_color_by_standard, B);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, holechart_version, BS);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, unknown_9a, RC);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, coord_system_type, RC);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, num_strings, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, num_column_data, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, num_column_layouts_370,

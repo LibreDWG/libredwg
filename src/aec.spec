@@ -291,7 +291,7 @@ DWG_AEC_CLASS (AECImpEnt)
       if ((_obj->flags & 1) == 0)
         {
           FIELD_B (unknown_3a, 0);
-          AEC_ECS (unknown_40);
+          AEC_ECS (scaling_extents);
         }
       if (_obj->version >= 50)
         {
@@ -1251,7 +1251,7 @@ DWG_AEC_CLASS (AECDbDispPropsDoor)
     }
   if (_obj->version >= 40)
     {
-      AEC_SUB (unknown_e8, AECImpArray);
+      AEC_SUB (muntins_blocks, AECImpArray);
       if ((_obj->unknown_d8 & 16) == 0)
         {
           AEC_SUB (unknown_128, AECImpArray);
@@ -1462,8 +1462,8 @@ DWG_AEC_CLASS (AECDbDispPropsOpening)
   AEC_SUB (array_98, AECImpArray);
   if (_obj->version >= 40)
     {
-      FIELD_RC (unknown_d8, 0);
-      if ((_obj->unknown_d8 & 1) == 0)
+      FIELD_RC (plan_components_status, 0);
+      if ((_obj->plan_components_status & 1) == 0)
         {
           AEC_SUB (array_e0, AECImpArray);
           FIELD_RC (fill_type, 0);
@@ -5527,12 +5527,12 @@ DWG_AEC_CLASS (AECImpClipVol)
   AEC_BASE (AECImpLayoutTool);
   SUBCLASS (AecImpClipVol)
   AEC_VERSION (AECImpClipVol, 1);
-  FIELD_BL (num_unknown_f0, 0);
-  AEC_2RD_VECTOR (unknown_f0, num_unknown_f0, 10);
-  FIELD_BL (num_unknown_108, 0);
-  HANDLE_VECTOR (unknown_108, num_unknown_108, 4, 331);
-  FIELD_BL (num_unknown_120, 0);
-  FIELD_VECTOR (unknown_120, BD, num_unknown_120, 45);
+  FIELD_BL (num_vertices, 0);
+  AEC_2RD_VECTOR (vertices, num_vertices, 10);
+  FIELD_BL (num_entities, 0);
+  HANDLE_VECTOR (entities, num_entities, 4, 331);
+  FIELD_BL (num_subdivisions, 0);
+  FIELD_VECTOR (subdivisions, BD, num_subdivisions, 45);
   FIELD_BD (start_angle, 50);
   FIELD_BD (end_angle, 51);
   FIELD_BD (start_height, 40);
@@ -5593,7 +5593,7 @@ DWG_AEC_CLASS (AECImpGridAssembly)
       FIELD_BD (unknown_2f8, 44);
       FIELD_BD (unknown_300, 45);
     }
-  AEC_OBJ (unknown_320);
+  AEC_OBJ (custom_profile);
   if ((_obj->flags & 2) != 0)
     {
       AEC_OBJ (unknown_328);
@@ -5749,8 +5749,8 @@ DWG_AEC_CLASS (AECImpDispRepSet)
   AEC_BASE (AECImpDictRecord);
   SUBCLASS (AecImpDispRepSet)
   AEC_VERSION (AECImpDispRepSet, 1);
-  FIELD_BL (num_unknown_58, 0);
-  HANDLE_VECTOR (unknown_58, num_unknown_58, 5, 340);
+  FIELD_BL (num_disp_reps, 0);
+  HANDLE_VECTOR (disp_reps, num_disp_reps, 5, 340);
   if (_obj->version >= 2)
     {
       FIELD_RC (unknown_70, 280);
@@ -6033,7 +6033,7 @@ DWG_AEC_CLASS (AECImpMassElemExtrusion)
   FIELD_BD (height, 41);
   if (_obj->version >= 40 && AEC_ISNULL (_obj->profile))
     {
-      AEC_OBJ (unknown_140);
+      AEC_OBJ (embedded_profile);
     }
 DWG_AEC_CLASS_END
 
@@ -8426,10 +8426,10 @@ DWG_AEC_CLASS (AECSectionSegment)
       FIELD_BL (unknown_20_24, 90);
       FIELD_BL (unknown_20_28, 91);
     }
-  FIELD_BS (unknown_20_22, 71);
+  FIELD_BS (linework_type, 71);
   if (_obj->version >= 50)
     {
-      FIELD_BL (unknown_20_50, 0);
+      FIELD_BL (maintained_disp_comp_ent_id, 0);
     }
 DWG_AEC_CLASS_END
 
@@ -8693,19 +8693,19 @@ DWG_AEC_CLASS (AECStairFlightSpan)
   AEC_BASE (AECImpObj);
   SUBCLASS (AecStairFlightSpan)
   AEC_VERSION (AECStairFlightSpan, 1);
-  FIELD_BD (unknown_20_20, 0);
-  FIELD_BS (unknown_20_28, 0);
-  FIELD_BS (unknown_20_2a, 0);
+  FIELD_BD (length, 0);
+  FIELD_BS (start_component, 0);
+  FIELD_BS (end_component, 0);
   FIELD_BL (num_vec_20_30, 0);
   FIELD_VECTOR (vec_20_30, BS, num_vec_20_30, 0);
   FIELD_BS (unknown_20_48, 0);
-  FIELD_BS (unknown_20_4a, 0);
-  FIELD_BS (unknown_20_4c, 0);
+  FIELD_BS (max_riser_count, 0);
+  FIELD_BS (min_riser_count, 0);
   FIELD_BS (unknown_20_4e, 0);
-  FIELD_BD (unknown_20_50, 0);
-  FIELD_BD (unknown_20_58, 0);
-  FIELD_BS (unknown_20_60, 0);
-  FIELD_BD (unknown_20_68, 0);
+  FIELD_BD (landing_extension, 0);
+  FIELD_BD (tread, 0);
+  FIELD_BS (riser_count, 0);
+  FIELD_BD (start_extension, 0);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECStairInterference)
@@ -8773,8 +8773,8 @@ DWG_AEC_CLASS (AECStorageFace)
   AEC_BASE (AECGraphicsStorage);
   SUBCLASS (AecStorageFace)
   AEC_VERSION (AECStorageFace, 1);
-  FIELD_BL (num_unknown_40, 0);
-  AEC_3BD_VECTOR (unknown_40, num_unknown_40, 0);
+  FIELD_BL (num_vertices, 0);
+  AEC_3BD_VECTOR (vertices, num_vertices, 0);
   FIELD_BL (unknown_48, 92);
 DWG_AEC_CLASS_END
 
@@ -8808,11 +8808,11 @@ DWG_AEC_CLASS (AECStorageShell)
   AEC_BASE (AECGraphicsStorage);
   SUBCLASS (AecStorageShell)
   AEC_VERSION (AECStorageShell, 1);
-  FIELD_BL (num_unknown_20_80, 92);
+  FIELD_BL (num_vertices, 92);
   FIELD_BL (num_unknown_20_98, 94);
-  AEC_REPEAT (_obj->num_unknown_20_80, unknown_20_80s, Dwg_AECStorageShell_unknown_20_80s, i1)
-      FIELD_3BD (unknown_20_80s[i1].unknown_20_80, 10);
-  AEC_END_REPEAT (unknown_20_80s)
+  AEC_REPEAT (_obj->num_vertices, vertices, Dwg_AECStorageShell_vertices, i1)
+      FIELD_3BD (vertices[i1].unknown_20_80, 10);
+  AEC_END_REPEAT (vertices)
   AEC_REPEAT (_obj->num_unknown_20_98, unknown_20_98s, Dwg_AECStorageShell_unknown_20_98s, i1)
       FIELD_BL (unknown_20_98s[i1].unknown_20_98, 95);
   AEC_END_REPEAT (unknown_20_98s)
@@ -8890,7 +8890,7 @@ DWG_AEC_CLASS (AECWallCustomGeometry)
   AEC_BASE (AECImpObj);
   SUBCLASS (AecWallCustomGeometry)
   AEC_VERSION (AECWallCustomGeometry, 40);
-  FIELD_BS (unknown_20_20, 0);
+  FIELD_BS (component_index, 0);
   FIELD_BS (bs71, 71);
 DWG_AEC_CLASS_END
 
@@ -8965,7 +8965,7 @@ DWG_AEC_CLASS (AECWallModifier)
   AEC_BASE (AECImpObj);
   SUBCLASS (AecWallModifier)
   AEC_VERSION (AECWallModifier, 40);
-  FIELD_BS (unknown_20_28, 0);
+  FIELD_BS (component_index, 0);
   FIELD_HANDLE (h341, 5, 341);
   FIELD_BD (bd40, 40);
   FIELD_BD (bd41, 41);

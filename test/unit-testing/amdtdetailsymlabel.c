@@ -16,6 +16,6 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, is_attached, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, force_lineweight, BS);
   CHK_SUBCLASS_TYPE ((*aec), AmdtDetailSymLabelImpl, label_version, BS);
-  CHK_SUBCLASS_TYPE ((*aec), AmdtDetailSymLabelImpl, unknown_108, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AmdtDetailSymLabelImpl, label_above, BL);
 #endif
 }

@@ -11,7 +11,7 @@ api_process (dwg_object *obj)
   Dwg_AcAmgFilteredHoleChartImpl *aec = &_obj->am;
 
   CHK_SUBCLASS_TYPE ((*aec), AcAmgFilteredHoleChartImpl, chart_version, BS);
-  CHK_SUBCLASS_TYPE ((*aec), AcAmgFilteredHoleChartImpl, unknown_a, BS);
+  CHK_SUBCLASS_TYPE ((*aec), AcAmgFilteredHoleChartImpl, unassigned, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgFilteredHoleChartImpl, num_column_data, BL);
 #endif
 }

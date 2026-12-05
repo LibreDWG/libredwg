@@ -15,7 +15,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_ref_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_unknown_refs, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbFormatManagerObject, unknown_b8, RC);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbFormatManagerObject, file_type, RC);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbFormatManagerObject, unknown_e8, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbFormatManagerObject, unknown_e9, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbFormatManagerObject, unknown_ea, B);

@@ -20,7 +20,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, projection_type, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, list_insert_point, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, dim_style_mode, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, unknown_108, BS);
-  CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, unknown_118, BS);
+  CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, symbol_lw, BS);
+  CHK_SUBCLASS_TYPE (aec->base, AcmStandardImpl, leader_lw, BS);
 #endif
 }

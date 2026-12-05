@@ -10,8 +10,8 @@ api_process (dwg_object *obj)
   Dwg_AcAmStdpCompDefImpl *aec = &_obj->am;
 
   CHK_SUBCLASS_TYPE (aec->base.base, AcMeObjectImpl, flags, RC);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmCompDefImpl, unknown_50, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmCompDefImpl, unknown_54, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmCompDefImpl, properties, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmCompDefImpl, is_solution_up_to_date, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAmStdpCompDefImpl, unknown_ec, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmStdpCompDefImpl, unknown_f0, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmStdpCompDefImpl, unknown_f2, RC);
