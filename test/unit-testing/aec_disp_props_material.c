@@ -18,6 +18,6 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDispProps, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsMaterial, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispPropsMaterial, version, BS, 80);
-  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsMaterial, unknown_c8, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsMaterial, shp_flags, BL);
 #endif
 }

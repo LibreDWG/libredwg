@@ -25,7 +25,7 @@ api_process (dwg_object *obj)
                      is_container_cut_plane_used, RC);
   CHK_SUBCLASS_TYPE (aec->base, AECDbDispPropsDoor, version, BS);
   CHK_SUBCLASS_MAX (aec->base, AECDbDispPropsDoor, version, BS, 80);
-  CHK_SUBCLASS_TYPE (aec->base, AECDbDispPropsDoor, unknown_d8, RC);
+  CHK_SUBCLASS_TYPE (aec->base, AECDbDispPropsDoor, flags, RC);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorPlanGer, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispPropsDoorPlanGer, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorPlanGer, num_bifold_chains, RC);

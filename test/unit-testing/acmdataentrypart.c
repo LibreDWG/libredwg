@@ -14,14 +14,15 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, index, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_attributes, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_assocs, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_unknown_28, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_unknown_30, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, unknown_40, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, unknown_44, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_row_ids, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_part_references, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, external_index, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, external_flag, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, is_dependant, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, unknown_50, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, unknown_51, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_unknown_58, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, is_hidden, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, exclude_from_part_list, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl,
+                     num_standard_part_attribute_tags, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryPartImpl, part_version, BS);
 #endif
 }

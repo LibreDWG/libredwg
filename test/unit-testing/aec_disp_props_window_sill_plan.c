@@ -24,6 +24,7 @@ api_process (dwg_object *obj)
                      BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWindowSillPlan, sill_a_depth, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWindowSillPlan, sill_b_depth, BD);
-  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWindowSillPlan, unknown_f8, RC);
+  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWindowSillPlan,
+                     is_container_cut_plane_used, RC);
 #endif
 }

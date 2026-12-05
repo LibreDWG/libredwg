@@ -15,12 +15,12 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, calc_num_item, B);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, is_expanded, B);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_parts, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_50, BS);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_balloons, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_58, BS);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_48, BS);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, unknown_60, B);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, unknown_61, B);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_68, BS);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_90, BS);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_struct_rows, BS);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, is_hidden, B);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, is_phantomed, B);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_nm_rows, BS);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_nm_owner_rows, BS);
 #endif
 }

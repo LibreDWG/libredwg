@@ -18,6 +18,6 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPointDescKey2, fixed_scale_factor, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPointDescKey2, marker_rotate_parameter, BS);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPointDescKey2, scale_parameter, BS);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbPointDescKey2, unknown_80, BS);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbPointDescKey2, applied_flags, BS);
 #endif
 }
