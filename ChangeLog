@@ -5884,7 +5884,7 @@
 2026-11-04  Reini Urban  <reini.urban@gmail.com>
 
 	decode: read Inventor ACIDBLOCKREFERENCE entities as INSERT
-	Inventor drawings (R2007-R2018) place their sheet content with
+	Inventor (R2007-R2018) place their sheet content with
 	ACIDBLOCKREFERENCE entities (class AcIdBlockReference). LibreDWG read
 	them as UNKNOWN_ENT and out_dxf skipped them, so dwg2dxf dropped the
 	whole sheet (paper space kept only its VIEWPORTs, and the *I<n> blocks
