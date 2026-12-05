@@ -9,7 +9,7 @@ api_process (dwg_object *obj)
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   BITCODE_H *deps;
   BITCODE_BL class_version;
-  BITCODE_B b1;
+  BITCODE_B repair;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
   dwg_obj_assocoffsetsurfaceactionbody *_obj
@@ -30,5 +30,5 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCOFFSETSURFACEACTIONBODY, pbsab_status, BL);
 
   CHK_ENTITY_TYPE (_obj, ASSOCOFFSETSURFACEACTIONBODY, class_version, BL);
-  CHK_ENTITY_TYPE (_obj, ASSOCOFFSETSURFACEACTIONBODY, b1, B);
+  CHK_ENTITY_TYPE (_obj, ASSOCOFFSETSURFACEACTIONBODY, repair, B);
 }

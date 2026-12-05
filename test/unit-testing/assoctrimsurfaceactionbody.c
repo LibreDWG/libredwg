@@ -9,8 +9,8 @@ api_process (dwg_object *obj)
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   BITCODE_H *deps;
   BITCODE_BL class_version;
-  BITCODE_B b1;
-  BITCODE_B b2;
+  BITCODE_B auto_extend;
+  BITCODE_B untrimmed;
   BITCODE_BD distance;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
@@ -32,7 +32,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, pbsab_status, BL);
 
   CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, class_version, BL);
-  CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, b1, B);
-  CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, b2, B);
+  CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, auto_extend, B);
+  CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, untrimmed, B);
   CHK_ENTITY_TYPE (_obj, ASSOCTRIMSURFACEACTIONBODY, distance, BD);
 }

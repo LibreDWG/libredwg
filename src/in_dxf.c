@@ -8794,22 +8794,30 @@ add_ASSOCSURFACEACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             continue;
           used |= 1U << idx;
           found = 1;
-          if (strEQc (f->type, "2RD"))
+          if (strEQc (f->type, "2RD") || strEQc (f->type, "3BD"))
             {
-              BITCODE_2RD *pt = (BITCODE_2RD *)((char *)o + f->offset);
-              pt->x = pair->value.d;
-              dxf_free_pair (pair);
-              pair = dxf_read_pair (dat);
-              if (!pair || pair->code != f->dxf + 10)
+              double *pt = (double *)((char *)o + f->offset);
+              const int n = *f->type - '0';
+              int k;
+              pt[0] = pair->value.d;
+              for (k = 1; k < n; k++)
                 {
-                  LOG_ERROR ("%s: Unexpected DXF code %d, expected %d for %s",
-                             obj->name, pair ? pair->code : -1, f->dxf + 10,
-                             f->name);
-                  return pair;
+                  dxf_free_pair (pair);
+                  pair = dxf_read_pair (dat);
+                  if (!pair || pair->code != f->dxf + 10 * k)
+                    {
+                      LOG_ERROR (
+                          "%s: Unexpected DXF code %d, expected %d for %s",
+                          obj->name, pair ? pair->code : -1, f->dxf + 10 * k,
+                          f->name);
+                      return pair;
+                    }
+                  pt[k] = pair->value.d;
                 }
-              pt->y = pair->value.d;
-              LOG_TRACE ("%s.%s = (%f, %f) [2RD %d]\n", obj->name, f->name,
-                         pt->x, pt->y, f->dxf);
+              LOG_TRACE ("%s.%s = (%f, %f", obj->name, f->name, pt[0], pt[1]);
+              if (n == 3)
+                LOG_TRACE (", %f", pt[2]);
+              LOG_TRACE (") [%s %d]\n", f->type, f->dxf);
             }
           else
             {
@@ -9258,7 +9266,11 @@ add_POINTCLOUDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_HANDLE (pointclouddefex, 5, 340);
   FIELD_HANDLE (reactor, 3, 360);
   FIELD_T (name, 1);
-  FIELD_B (show_intensity, 291);
+  FIELD_B (geolocate, 291);
+  if (o->geolocate)
+    {
+      FIELD_T (geo_coordsys_id, 1);
+    }
   FIELD_BS (stylization_type, 71);
   FIELD_T (intensity_colorscheme, 1);
   FIELD_T (cur_colorscheme, 1);
@@ -9274,24 +9286,21 @@ add_POINTCLOUDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_B (elevation_as_gradient, 294);
   FIELD_B (show_cropping, 295);
   FIELD_BL (num_croppings, 92);
-  if (!o->num_croppings)
-    {
-      FIELD_BL (unknown_bl0, 93);
-      FIELD_BL (unknown_bl1, 93);
-      return NULL;
-    }
   if (o->num_croppings > 100000)
     {
       LOG_ERROR ("Invalid %s.num_croppings %u", obj->name, o->num_croppings);
       o->num_croppings = 0;
       return NULL;
     }
-  o->croppings = (Dwg_POINTCLOUDEX_Croppings *)xcalloc (
-      o->num_croppings, sizeof (Dwg_POINTCLOUDEX_Croppings));
-  if (!o->croppings)
+  if (o->num_croppings)
     {
-      o->num_croppings = 0;
-      return NULL;
+      o->croppings = (Dwg_POINTCLOUDEX_Croppings *)xcalloc (
+          o->num_croppings, sizeof (Dwg_POINTCLOUDEX_Croppings));
+      if (!o->croppings)
+        {
+          o->num_croppings = 0;
+          return NULL;
+        }
     }
   for (i = 0; i < o->num_croppings; i++)
     {
@@ -9342,6 +9351,59 @@ add_POINTCLOUDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         if (!dxf_next_xyz (&pair, dat, 13, &c->pts[j], obj->name,
                            "croppings.pts"))
           return pair;
+    }
+  // the scans and regions which are switched off
+  FIELD_BL (num_invisible_scans, 93);
+  if (o->num_invisible_scans > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_invisible_scans %u", obj->name,
+                 o->num_invisible_scans);
+      o->num_invisible_scans = 0;
+      return NULL;
+    }
+  if (o->num_invisible_scans)
+    {
+      o->invisible_scans
+          = (BITCODE_T *)xcalloc (o->num_invisible_scans, sizeof (BITCODE_T));
+      if (!o->invisible_scans)
+        {
+          o->num_invisible_scans = 0;
+          return NULL;
+        }
+    }
+  for (i = 0; i < o->num_invisible_scans; i++)
+    {
+      if (!dxf_next (&pair, dat, 1, obj->name, "invisible_scans"))
+        return pair;
+      o->invisible_scans[i] = dxf_add_T (dwg, pair->value.s.ptr);
+      dxf_free_pair (pair);
+      pair = NULL;
+    }
+  FIELD_BL (num_invisible_regions, 93);
+  if (o->num_invisible_regions > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_invisible_regions %u", obj->name,
+                 o->num_invisible_regions);
+      o->num_invisible_regions = 0;
+      return NULL;
+    }
+  if (o->num_invisible_regions)
+    {
+      o->invisible_regions = (BITCODE_BL *)xcalloc (o->num_invisible_regions,
+                                                    sizeof (BITCODE_BL));
+      if (!o->invisible_regions)
+        {
+          o->num_invisible_regions = 0;
+          return NULL;
+        }
+    }
+  for (i = 0; i < o->num_invisible_regions; i++)
+    {
+      if (!dxf_next (&pair, dat, 93, obj->name, "invisible_regions"))
+        return pair;
+      o->invisible_regions[i] = pair->value.u;
+      dxf_free_pair (pair);
+      pair = NULL;
     }
   return NULL;
 }
@@ -9456,13 +9518,13 @@ add_POINTCLOUDCOLORMAP_ramps (Dwg_Object *restrict obj,
           c->parent = r;
           if (o->class_version >= 4)
             {
-              if (!dxf_next (&pair, dat, 91, obj->name, "ramps.unknown_bl"))
+              if (!dxf_next (&pair, dat, 91, obj->name, "ramps.color"))
                 return pair;
-              c->unknown_bl = pair->value.u;
+              c->color = pair->value.u;
               dxf_free_pair (pair);
-              if (!dxf_next (&pair, dat, 290, obj->name, "ramps.unknown_b"))
+              if (!dxf_next (&pair, dat, 290, obj->name, "ramps.visibility"))
                 return pair;
-              c->unknown_b = pair->value.i;
+              c->visibility = pair->value.i;
               dxf_free_pair (pair);
             }
           else

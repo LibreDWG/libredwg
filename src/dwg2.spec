@@ -2207,7 +2207,7 @@ DWG_OBJECT (ASSOCOFFSETSURFACEACTIONBODY)
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocOffsetSurfaceActionBody)
   FIELD_BL (class_version, 90);
-  FIELD_B (b1, 290);
+  FIELD_B (repair, 290);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -2227,8 +2227,8 @@ DWG_OBJECT (ASSOCTRIMSURFACEACTIONBODY)
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocTrimSurfaceActionBody)
   FIELD_BL (class_version, 90);
-  FIELD_B (b1, 290);
-  FIELD_B (b2, 290);
+  FIELD_B (auto_extend, 290);
+  FIELD_B (untrimmed, 290);
   FIELD_BD (distance, 40);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
@@ -2239,13 +2239,22 @@ DWG_OBJECT (ASSOCBLENDSURFACEACTIONBODY)
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocBlendSurfaceActionBody)
   FIELD_BL (class_version, 90);
-  FIELD_B (b1, 290);
+  // the AcDbBlendOptions
+  FIELD_B (simplify, 290);
   FIELD_B (b2, 291);
-  FIELD_B (b3, 292);
-  FIELD_BS (blend_options, 72);
-  FIELD_B (b4, 293);
-  FIELD_B (b5, 294);
-  FIELD_BS (bs2, 73);
+  FIELD_B (solid, 292);
+  FIELD_BS (quality, 72);
+  FIELD_B (has_coplanar_point, 293);
+  if (FIELD_VALUE (has_coplanar_point))
+    {
+      FIELD_3BD (coplanar_point, 10);
+    }
+  FIELD_B (has_coplanar_direction, 294);
+  if (FIELD_VALUE (has_coplanar_direction))
+    {
+      FIELD_3BD (coplanar_direction, 210);
+    }
+  FIELD_BS (drive_mode, 73);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -2265,9 +2274,9 @@ DWG_OBJECT (ASSOCFILLETSURFACEACTIONBODY)
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocFilletSurfaceActionBody)
   FIELD_BL (class_version, 90);
-  FIELD_BS (status, 70);
-  FIELD_2RD (pt1, 10);
-  FIELD_2RD (pt2, 10);
+  FIELD_BS (trim_mode, 70);
+  FIELD_2RD (hint_point1, 10);
+  FIELD_2RD (hint_point2, 10);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -5993,7 +6002,33 @@ DWG_ENTITY (POINTCLOUDEX)
   FIELD_HANDLE (pointclouddefex, 5, 340);
   FIELD_HANDLE (reactor, 3, 360);
   FIELD_T (name, 1);
-  FIELD_B (show_intensity, 291);
+  FIELD_B (geolocate, 291);
+  if (FIELD_VALUE (geolocate))
+    {
+      FIELD_T (geo_coordsys_id, 1);
+    }
+
+  // The layout of the object enabler AcDbPointCloudObj.dbx
+  #define POINTCLOUDEX_croppings                                              \
+    REPEAT (num_croppings, croppings, Dwg_POINTCLOUDEX_Croppings)             \
+    REPEAT_BLOCK                                                              \
+        SUB_FIELD_RC (croppings[rcount1], type, 280);                         \
+        SUB_FIELD_B (croppings[rcount1], is_inside, 290);                     \
+        SUB_FIELD_B (croppings[rcount1], is_inverted, 290);                   \
+        SUB_FIELD_3BD (croppings[rcount1], crop_plane, 13);                   \
+        SUB_FIELD_3BD (croppings[rcount1], crop_x_dir, 213);                  \
+        SUB_FIELD_3BD (croppings[rcount1], crop_y_dir, 213);                  \
+        SUB_FIELD_BL (croppings[rcount1], num_pts, 93);                       \
+        SUB_FIELD_3BD_VECTOR (croppings[rcount1], pts, num_pts, 13);          \
+        SET_PARENT_OBJ (croppings[rcount1]);                                  \
+    END_REPEAT_BLOCK                                                          \
+    END_REPEAT (croppings)
+  // the scans and regions which are switched off
+  #define POINTCLOUDEX_invisible                                              \
+    FIELD_BL (num_invisible_scans, 93);                                       \
+    FIELD_VECTOR_TS (invisible_scans, T, num_invisible_scans, 1);             \
+    FIELD_BL (num_invisible_regions, 93);                                     \
+    FIELD_VECTOR (invisible_regions, BL, num_invisible_regions, 93)
 
   DXF {
     FIELD_BS (stylization_type, 71);
@@ -6011,52 +6046,30 @@ DWG_ENTITY (POINTCLOUDEX)
     FIELD_B (elevation_as_gradient, 294);
     FIELD_B (show_cropping, 295);
     FIELD_BL (num_croppings, 92);
-    if (!_obj->num_croppings)
-      {
-        FIELD_BL (unknown_bl0, 93);
-        FIELD_BL (unknown_bl1, 93);
-      }
+    POINTCLOUDEX_croppings;
+    POINTCLOUDEX_invisible;
   }
   else { // DWG
     FIELD_B (show_cropping, 295);
     FIELD_BL (num_croppings, 92);
-    if (!_obj->num_croppings)
-      {
-        FIELD_BL (unknown_bl0, 93);
-        FIELD_BL (unknown_bl1, 93);
-        FIELD_BS (stylization_type, 71);
-        FIELD_T (intensity_colorscheme, 1);
-        FIELD_T (cur_colorscheme, 1);
-        FIELD_T (classification_colorscheme, 1);
-        FIELD_BD (elevation_min, 40);
-        FIELD_BD (elevation_max, 41);
-        FIELD_BL (intensity_min, 90);
-        FIELD_BL (intensity_max, 91);
-        FIELD_BS (intensity_out_of_range_behavior, 71);
-        FIELD_BS (elevation_out_of_range_behavior, 72);
-        FIELD_B (elevation_apply_to_fixed_range, 292);
-        FIELD_B (intensity_as_gradient, 293);
-        FIELD_B (elevation_as_gradient, 294);
-      }
-  }
-  FREE { // the DXF has them with croppings also
+    POINTCLOUDEX_croppings;
+    POINTCLOUDEX_invisible;
+    FIELD_BS (stylization_type, 71);
     FIELD_T (intensity_colorscheme, 1);
     FIELD_T (cur_colorscheme, 1);
     FIELD_T (classification_colorscheme, 1);
+    FIELD_BD (elevation_min, 40);
+    FIELD_BD (elevation_max, 41);
+    FIELD_BL (intensity_min, 90);
+    FIELD_BL (intensity_max, 91);
+    FIELD_BS (intensity_out_of_range_behavior, 71);
+    FIELD_BS (elevation_out_of_range_behavior, 72);
+    FIELD_B (elevation_apply_to_fixed_range, 292);
+    FIELD_B (intensity_as_gradient, 293);
+    FIELD_B (elevation_as_gradient, 294);
   }
-  REPEAT (num_croppings, croppings, Dwg_POINTCLOUDEX_Croppings)
-  REPEAT_BLOCK
-      SUB_FIELD_BS (croppings[rcount1], type, 280);
-      SUB_FIELD_B (croppings[rcount1], is_inside, 290);
-      SUB_FIELD_B (croppings[rcount1], is_inverted, 290);
-      SUB_FIELD_3BD (croppings[rcount1], crop_plane, 13);
-      SUB_FIELD_3BD (croppings[rcount1], crop_x_dir, 213);
-      SUB_FIELD_3BD (croppings[rcount1], crop_y_dir, 213);
-      SUB_FIELD_BL (croppings[rcount1], num_pts, 93);
-      SUB_FIELD_3BD_VECTOR (croppings[rcount1], pts, num_pts, 13);
-      SET_PARENT_OBJ (croppings[rcount1]);
-  END_REPEAT_BLOCK
-  END_REPEAT (croppings)
+  #undef POINTCLOUDEX_croppings
+  #undef POINTCLOUDEX_invisible
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
@@ -6214,8 +6227,8 @@ DWG_OBJECT (POINTCLOUDCOLORMAP)
     REPEAT_BLOCK
       if (_obj->class_version >= 4)
         {
-          SUB_FIELD_BL (ramp.ramps[rcount2], unknown_bl, 91);
-          SUB_FIELD_B (ramp.ramps[rcount2], unknown_b, 290);
+          SUB_FIELD_BL (ramp.ramps[rcount2], color, 91);
+          SUB_FIELD_B (ramp.ramps[rcount2], visibility, 290);
         }
       else
         {
@@ -6247,8 +6260,8 @@ DWG_OBJECT (POINTCLOUDCOLORMAP)
     REPEAT_BLOCK
       if (_obj->class_version >= 4)
         {
-          SUB_FIELD_BL (ramp.ramps[rcount2], unknown_bl, 91);
-          SUB_FIELD_B (ramp.ramps[rcount2], unknown_b, 290);
+          SUB_FIELD_BL (ramp.ramps[rcount2], color, 91);
+          SUB_FIELD_B (ramp.ramps[rcount2], visibility, 290);
         }
       else
         {

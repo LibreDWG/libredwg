@@ -18,7 +18,8 @@ api_process (dwg_object *obj)
   BITCODE_H pointclouddefex;
   BITCODE_H reactor;
   BITCODE_T name;
-  BITCODE_B show_intensity;
+  BITCODE_B geolocate;
+  BITCODE_T geo_coordsys_id;
 
   BITCODE_BS stylization_type;
   BITCODE_T intensity_colorscheme;
@@ -34,8 +35,8 @@ api_process (dwg_object *obj)
   BITCODE_B intensity_as_gradient;
   BITCODE_B elevation_as_gradient;
   BITCODE_B show_cropping;
-  BITCODE_BL unknown_bl0;
-  BITCODE_BL unknown_bl1;
+  BITCODE_BL num_invisible_scans;
+  BITCODE_BL num_invisible_regions;
   BITCODE_BL num_croppings;
   Dwg_POINTCLOUDEX_Croppings *croppings;
   BITCODE_3BD *vertices;
@@ -56,7 +57,8 @@ api_process (dwg_object *obj)
   CHK_ENTITY_H (_obj, POINTCLOUDEX, pointclouddefex);
   CHK_ENTITY_H (_obj, POINTCLOUDEX, reactor);
   CHK_ENTITY_UTF8TEXT (_obj, POINTCLOUDEX, name);
-  CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, show_intensity, B);
+  CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, geolocate, B);
+  CHK_ENTITY_UTF8TEXT (_obj, POINTCLOUDEX, geo_coordsys_id);
 
   CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, stylization_type, BS);
   CHK_ENTITY_UTF8TEXT (_obj, POINTCLOUDEX, intensity_colorscheme);
@@ -72,8 +74,8 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, intensity_as_gradient, B);
   CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, elevation_as_gradient, B);
   CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, show_cropping, B);
-  CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, unknown_bl0, BL);
-  CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, unknown_bl1, BL);
+  CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, num_invisible_scans, BL);
+  CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, num_invisible_regions, BL);
   CHK_ENTITY_TYPE (_obj, POINTCLOUDEX, num_croppings, BL);
   if (!dwg_dynapi_entity_value (_obj, "POINTCLOUDEX", "croppings", &croppings,
                                 NULL))
@@ -81,7 +83,7 @@ api_process (dwg_object *obj)
   else
     for (i = 0; i < num_croppings; i++)
       {
-        CHK_SUBCLASS_TYPE (croppings[i], POINTCLOUDEX_Croppings, type, BS);
+        CHK_SUBCLASS_TYPE (croppings[i], POINTCLOUDEX_Croppings, type, RC);
         CHK_SUBCLASS_TYPE (croppings[i], POINTCLOUDEX_Croppings, is_inside, B);
         CHK_SUBCLASS_TYPE (croppings[i], POINTCLOUDEX_Croppings, is_inverted,
                            B);
