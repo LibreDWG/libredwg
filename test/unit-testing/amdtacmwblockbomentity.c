@@ -10,6 +10,6 @@ api_process (dwg_object *obj)
       = dwg_object_to_AMDTACMWBLOCKBOMENTITY (obj);
   Dwg_AmdtAcmWblockBomEntityImpl *aec = &_obj->am;
 
-  CHK_SUBCLASS_TYPE ((*aec), AmdtAcmWblockBomEntityImpl, unknown_8, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AmdtAcmWblockBomEntityImpl, id, BL);
 #endif
 }

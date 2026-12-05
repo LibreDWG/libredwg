@@ -18,16 +18,17 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolImpl, force_lineweight, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, holechart_version,
                      BS);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_f8, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_f9, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, show_caption, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, show_title, B);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_fa, B);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_fc, RC);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_100, RC);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, line_spacing, RC);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_104, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_118, BD);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_120, BD);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_148, BD);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, unknown_150, BD);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, heading_text_gap, BD);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, heading_text_height,
+                     BD);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, row_text_gap, BD);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, row_text_height, BD);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, num_column_layouts,
                      BL);
 #endif

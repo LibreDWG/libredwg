@@ -19,12 +19,14 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, holechart_version,
                      BS);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, has_geom, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, unknown_110, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl,
+                     is_using_default_text_position, B);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, unknown_160, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, unknown_164, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, num_datums, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartPointImpl, unknown_168, B);
-  CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, unknown_170, BD);
+  CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, horizontal_rotation,
+                     BD);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, flags_178, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, num_ext_2b8, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, num_ext_310, BS);

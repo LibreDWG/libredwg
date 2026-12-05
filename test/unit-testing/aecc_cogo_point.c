@@ -12,7 +12,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, c3d_version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECCDbCogoPoint, c3d_version, BS, 0x4be);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, unknown_20, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, unknown_24, B);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, is_nested, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, has_properties, B);
 #endif
 }

@@ -18,7 +18,8 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, force_lineweight, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, holechart_version, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, has_geom, B);
-  CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, unknown_110, B);
+  CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl,
+                     is_using_default_text_position, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, unknown_160, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, unknown_164, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, num_datums, BL);

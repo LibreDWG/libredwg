@@ -1069,7 +1069,7 @@ typedef struct _dwg_AECCAlignmentSECriteriaProps
   BITCODE_T unknown_18;
   BITCODE_T unknown_20;
   BITCODE_T unknown_28;
-  BITCODE_T unknown_30;
+  BITCODE_T cant_pivot_method;
   BITCODE_T unknown_38;
   BITCODE_BL unknown_40;
   BITCODE_BL unknown_44;
@@ -1079,8 +1079,8 @@ typedef struct _dwg_AECCAlignmentSECriteriaProps
   BITCODE_BL unknown_54;
   BITCODE_BL unknown_58;
   BITCODE_BL pivot_method;
-  Dwg_AECCExpressionData unknown_100;
-  Dwg_AECCExpressionData unknown_138;
+  Dwg_AECCExpressionData variant_expression1;
+  Dwg_AECCExpressionData variant_expression2;
   BITCODE_BL unknown_5c;
   BITCODE_BL unknown_60;
   BITCODE_BD normal_lane_width;
@@ -1894,9 +1894,9 @@ typedef struct _dwg_AECCAssemblyOffsetNode
 /* AECCVAEntityImp (AecBase.tx) */
 typedef struct _dwg_AECCVAEntityImp
 {
-  BITCODE_BL unknown_30;
-  BITCODE_BL unknown_34;
-  BITCODE_BL unknown_38;
+  BITCODE_BL id;
+  BITCODE_BL prev_id;
+  BITCODE_BL next_id;
 } Dwg_AECCVAEntityImp;
 
 /* AECCVACurveImp (AecBase.tx) */
@@ -1946,9 +1946,9 @@ typedef struct _dwg_AECCBFParabola
 typedef struct _dwg_AECCBFVAlignFixedParabolaImp
 {
   Dwg_AECCBFParabolaImp base;
-  BITCODE_2RD unknown_c0;
+  BITCODE_2RD start_point;
   BITCODE_2RD unknown_d0;
-  BITCODE_2RD unknown_e0;
+  BITCODE_2RD end_point;
   BITCODE_BD unknown_f0;
   BITCODE_BD unknown_f8;
   BITCODE_B unknown_100;
@@ -2042,7 +2042,7 @@ typedef struct _dwg_AECCSubassemblyEnt
 typedef struct _dwg_AECCSubassemblyPoint
 {
   Dwg_AECCSubassemblyEnt base;
-  BITCODE_BL unknown_30;
+  BITCODE_BL automatic_property;
   BITCODE_BD unknown_38;
   BITCODE_BD location;
   BITCODE_BD unknown_48;
@@ -3149,7 +3149,7 @@ typedef struct _dwg_AECCDbCogoPoint
 {
   BITCODE_BS c3d_version;
   BITCODE_BL unknown_20;
-  BITCODE_B unknown_24;
+  BITCODE_B is_nested;
   BITCODE_B has_properties;
   Dwg_AECCVariantArray properties;
   BITCODE_B unknown_40;
@@ -3884,11 +3884,11 @@ typedef struct _dwg_AECCSiteFeature
   BITCODE_2RD unknown_b8;
 } Dwg_AECCSiteFeature;
 
-typedef struct _dwg_AECCSiteFace_unknown_38
+typedef struct _dwg_AECCSiteFace_contours
 {
   BITCODE_BL unknown_0;
   BITCODE_BL unknown_4;
-} Dwg_AECCSiteFace_unknown_38;
+} Dwg_AECCSiteFace_contours;
 
 /* AECCSiteFace (AeccLand.tx) */
 typedef struct _dwg_AECCSiteFace
@@ -3899,7 +3899,7 @@ typedef struct _dwg_AECCSiteFace
   BITCODE_H grading;
   BITCODE_BL unknown_30;
   BITCODE_BL num_unknown_38;
-  Dwg_AECCSiteFace_unknown_38 *unknown_38;
+  Dwg_AECCSiteFace_contours *contours;
 } Dwg_AECCSiteFace;
 
 typedef struct _dwg_AECCSiteNode_items
@@ -3937,7 +3937,7 @@ typedef struct _dwg_AECCSiteNode
 {
   BITCODE_BL unknown_18;
   BITCODE_BL unknown_1c;
-  BITCODE_BL unknown_20;
+  BITCODE_BL sub_entry_data_type;
   BITCODE_BL unknown_24;
   BITCODE_BL num_items;
   Dwg_AECCSiteNode_items *items;
@@ -3961,7 +3961,7 @@ typedef struct _dwg_AECCSiteNode
 typedef struct _dwg_AECCDbFeatureStyle
 {
   Dwg_AECCDbTreeNode base;
-  Dwg_AECCSiteNode unknown_b8;
+  Dwg_AECCSiteNode site;
   BITCODE_BL num_unknown_c0;
   BITCODE_H *unknown_c0;
   BITCODE_BL unknown_d8;
@@ -4019,7 +4019,7 @@ typedef struct _dwg_AECCDbFormatManagerObject
 {
   Dwg_AECCDbTreeNode base;
   Dwg_AECCSmartString unknown_r1;
-  BITCODE_RC unknown_b8;
+  BITCODE_RC file_type;
   BITCODE_T unknown_c0;
   BITCODE_T unknown_c8;
   BITCODE_T unknown_d0;
@@ -4061,15 +4061,15 @@ typedef struct _dwg_AECCDbGradingCriteriaSet
 typedef struct _dwg_AECCDbGradingGroup
 {
   Dwg_AECCDbTreeNode base;
-  BITCODE_H unknown_b8;
+  BITCODE_H owned_site;
   BITCODE_BL num_unknown_c0;
   BITCODE_H *unknown_c0;
-  BITCODE_B unknown_d8;
-  BITCODE_H unknown_e0;
-  BITCODE_B unknown_e8;
-  BITCODE_H unknown_f0;
-  BITCODE_BD unknown_f8;
-  BITCODE_BD unknown_100;
+  BITCODE_B is_surface_automatic_created;
+  BITCODE_H surface;
+  BITCODE_B is_volume_base_surface;
+  BITCODE_H volume_base_surface;
+  BITCODE_BD tesselation_spacing;
+  BITCODE_BD tesselation_angle;
 } Dwg_AECCDbGradingGroup;
 
 /* AeccDbGradingStyle, AECC_GRADING_STYLE (AeccLand.tx) */
@@ -4787,12 +4787,12 @@ typedef struct _dwg_AECCDbMarkerStyle
 {
   Dwg_AECCDbStyle base;
   BITCODE_H block_id;
-  BITCODE_BS unknown_148;
+  BITCODE_BS symbol;
   BITCODE_BD rotation_angle;
   BITCODE_BD size;
   BITCODE_RC scaling_method;
   BITCODE_RC marker_mode;
-  BITCODE_BD unknown_168;
+  BITCODE_BD fixed_scale;
   BITCODE_BD unknown_170;
   BITCODE_BD unknown_178;
   BITCODE_RC orientation_reference;
@@ -5194,7 +5194,7 @@ typedef struct _dwg_AECCDbPartFamilyItem
   Dwg_AECCDbXTreeNode base;
   BITCODE_T unknown_d8;
   BITCODE_T unknown_e0;
-  BITCODE_BL unknown_e8;
+  BITCODE_BL type;
   BITCODE_T unknown_f0;
   BITCODE_T unknown_f8;
   BITCODE_BL unknown_100;
@@ -5986,9 +5986,9 @@ typedef struct _dwg_AECCDbRoadwayStyleSet
   Dwg_AECCDbRoadwayStyleSet_Traits unknown_148;
   Dwg_AECCDbRoadwayStyleSet_Traits unknown_140;
   Dwg_AECCDbRoadwayStyleSet_Traits unknown_150;
-  Dwg_AECCDbRoadwayStyleSet_CustomStyles unknown_188;
-  Dwg_AECCDbRoadwayStyleSet_CustomStyles unknown_170;
-  Dwg_AECCDbRoadwayStyleSet_CustomStyles unknown_1a0;
+  Dwg_AECCDbRoadwayStyleSet_CustomStyles custom_point_code;
+  Dwg_AECCDbRoadwayStyleSet_CustomStyles custom_link_code;
+  Dwg_AECCDbRoadwayStyleSet_CustomStyles custom_shape_code;
 } Dwg_AECCDbRoadwayStyleSet;
 
 /* AeccDbSettingsNode, AECC_SETTINGS_NODE (AeccvBase.tx) */
@@ -6534,7 +6534,7 @@ typedef struct _dwg_AECCDbUserDefinedAttribute
   BITCODE_B unknown_140;
   BITCODE_T unknown_148;
   BITCODE_T unknown_150;
-  Dwg_AECCSmartString unknown_158;
+  Dwg_AECCSmartString udp_classification_name;
   BITCODE_BL unknown_160;
 } Dwg_AECCDbUserDefinedAttribute;
 
@@ -8017,7 +8017,7 @@ typedef struct _dwg_AECCImpAlignment
   BITCODE_H unknown_170;
   BITCODE_H style;
   BITCODE_T name;
-  BITCODE_BL unknown_18c;
+  BITCODE_BL station_ref_point_entity_id;
   BITCODE_BD station_ref_point_param;
   BITCODE_BD reference_point_station;
   BITCODE_B unknown_1a0;
@@ -9136,8 +9136,8 @@ typedef struct _dwg_AECCImpFace
   BITCODE_3BD unknown_130;
   BITCODE_3BD unknown_148;
   BITCODE_BL flags;
-  BITCODE_H unknown_168;
-  BITCODE_H unknown_170;
+  BITCODE_H parcel_node;
+  BITCODE_H feature_style;
   BITCODE_BL num_vertices;
   Dwg_AECCImpFace_vertices *vertices;
   BITCODE_BL unknown_190;
@@ -9908,7 +9908,7 @@ typedef struct _dwg_AECCImpIntersection_unknown_188
 typedef struct _dwg_AECCImpIntersection
 {
   Dwg_AECCImpIntersectionBase base;
-  BITCODE_H unknown_130;
+  BITCODE_H style;
   BITCODE_BL unknown_138;
   BITCODE_BL unknown_13c;
   BITCODE_BL num_alignments;
@@ -10100,7 +10100,7 @@ typedef struct _dwg_AECCImpMatchLine
 typedef struct _dwg_AECCImpMatchLineLabeling
 {
   Dwg_AECCImpAutoFeatureLabeling base;
-  BITCODE_BL unknown_290;
+  BITCODE_BL location;
 } Dwg_AECCImpMatchLineLabeling;
 
 typedef struct _dwg_AECCImpSection_points
@@ -10142,7 +10142,7 @@ typedef struct _dwg_AECCImpSection
   BITCODE_BL num_segments;
   Dwg_AECCImpSection_segments *segments;
   BITCODE_BL unknown_r1_bl;
-  BITCODE_BL unknown_1b0;
+  BITCODE_BL update_mode;
   BITCODE_BL num_profiles;
   Dwg_AECCImpSection_profiles *profiles;
   BITCODE_BL unknown_200;
@@ -11649,7 +11649,7 @@ typedef struct _dwg_AECCSurfaceDefGradingGroup
 typedef struct _dwg_AECCSurfaceDefPointFile
 {
   Dwg_AECCSurfaceDefFile base;
-  BITCODE_H unknown_48;
+  BITCODE_H points;
   BITCODE_B unknown_50;
   BITCODE_B unknown_51;
   BITCODE_B unknown_52;
@@ -12543,8 +12543,8 @@ typedef struct _dwg_AECCImpSvNetwork
 typedef struct _dwg_AECCVATangent2PtImp
 {
   Dwg_AECCVAEntityImp base;
-  BITCODE_2RD unknown_58;
-  BITCODE_2RD unknown_68;
+  BITCODE_2RD start_point;
+  BITCODE_2RD end_point;
 } Dwg_AECCVATangent2PtImp;
 
 /* AECCVATangentThrPtImp (AecBase.tx) */
@@ -12619,9 +12619,9 @@ typedef struct _dwg_AECCVACurveFreePointImp
 typedef struct _dwg_AECCVACurve3PtImp
 {
   Dwg_AECCVACurveImp base;
-  BITCODE_2RD unknown_90;
+  BITCODE_2RD start_point;
   BITCODE_2RD unknown_a0;
-  BITCODE_2RD unknown_b0;
+  BITCODE_2RD end_point;
   BITCODE_BD unknown_58;
   BITCODE_BD unknown_60;
   Dwg_AECCVACurveImp_Curve2009Data unknown_68;
@@ -12631,8 +12631,8 @@ typedef struct _dwg_AECCVACurve3PtImp
 typedef struct _dwg_AECCVACurve2PtGradeImp
 {
   Dwg_AECCVACurveImp base;
-  BITCODE_2RD unknown_90;
-  BITCODE_2RD unknown_a0;
+  BITCODE_2RD start_point;
+  BITCODE_2RD end_point;
   BITCODE_BL unknown_b0;
   BITCODE_BD unknown_b8;
   BITCODE_BD unknown_58;
@@ -12644,8 +12644,8 @@ typedef struct _dwg_AECCVACurve2PtGradeImp
 typedef struct _dwg_AECCVACurve2PtParImp
 {
   Dwg_AECCVACurveImp base;
-  BITCODE_2RD unknown_90;
-  BITCODE_2RD unknown_a0;
+  BITCODE_2RD start_point;
+  BITCODE_2RD end_point;
   BITCODE_BL unknown_b0;
   BITCODE_BL unknown_b4;
   BITCODE_BD unknown_b8;
@@ -12691,8 +12691,8 @@ typedef struct _dwg_AECCVAAsymmetricParabolaImp
 typedef struct _dwg_AECCVAUnkEntityImp
 {
   Dwg_AECCVAEntityImp base;
-  BITCODE_2RD unknown_58;
-  BITCODE_2RD unknown_68;
+  BITCODE_2RD start_point;
+  BITCODE_2RD end_point;
 } Dwg_AECCVAUnkEntityImp;
 
 /* AECCImpVAlignment_Entity (AecBase.tx) */
@@ -12808,20 +12808,20 @@ typedef struct _dwg_AECCImpVAlignment_unknown_578
 typedef struct _dwg_AECCImpVAlignment
 {
   Dwg_AECCImpFeature base;
-  BITCODE_H unknown_2d8;
+  BITCODE_H v_alignment_style;
   BITCODE_BL profile_type;
   BITCODE_T unknown_2e8;
   BITCODE_H unknown_2f0;
   BITCODE_T unknown_2f8;
-  BITCODE_BD unknown_300;
-  BITCODE_BD unknown_308;
+  BITCODE_BD start_offset;
+  BITCODE_BD end_offset;
   BITCODE_BD unknown_310;
-  BITCODE_BD unknown_318;
+  BITCODE_BD sample_offset;
   BITCODE_BD unknown_320;
   BITCODE_BD unknown_548;
   BITCODE_B unknown_328;
-  BITCODE_H unknown_330;
-  BITCODE_BL unknown_160;
+  BITCODE_H base_surface;
+  BITCODE_BL start_entity_id;
   BITCODE_B unknown_380;
   BITCODE_T unknown_388;
   BITCODE_T unknown_390;

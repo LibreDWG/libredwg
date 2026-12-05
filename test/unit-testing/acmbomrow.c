@@ -10,10 +10,10 @@ api_process (dwg_object *obj)
   Dwg_AcmBomRowImpl *aec = &_obj->am;
 
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, class_version, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, unknown_c, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, unknown_28, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, unknown_38, B);
-  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, unknown_39, B);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, rank, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, no_item, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, calc_num_item, B);
+  CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, is_expanded, B);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_parts, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_50, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_unknown_58, BS);

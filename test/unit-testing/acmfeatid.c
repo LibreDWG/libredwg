@@ -15,7 +15,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolImpl, attach_index, BL);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolImpl, is_attached, BS);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolImpl, force_lineweight, BS);
-  CHK_SUBCLASS_TYPE (aec->base, AcmIdImpl, unknown_e0, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcmIdImpl, far_side_status, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmIdImpl, has_sil_leader, B);
 #endif
 }
