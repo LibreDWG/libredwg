@@ -116,6 +116,7 @@ static BITCODE_BL rcount1, rcount2;
 #define FIELD_DATAHANDLE(name, code, dxf) FIELD_HANDLE (name, code, dxf)
 #define FIELD_HANDLE_N(name, vcount, code, dxf) FIELD_HANDLE (name, code, dxf)
 #define FIELD_VECTOR_INL(nam, type, size, dxf)
+#define SUB_FIELD_VECTOR_INL(o, nam, type, size, dxf)
 #define VALUE_H(hdl, dxf)
 
 #define FIELD_B(name, dxf) FIELD (name, B)
@@ -251,6 +252,13 @@ static BITCODE_BL rcount1, rcount2;
   if (_obj->o.sizefield && _obj->o.nam)                                       \
     {                                                                         \
       for (vcount = 0; vcount < (BITCODE_BL)(_obj->o.sizefield); vcount++)    \
+        SUB_FIELD_##type (o, nam[vcount], dxf);                               \
+    }                                                                         \
+  FREE_IF (_obj->o.nam)
+#define SUB_FIELD_VECTOR_N(o, nam, type, size, dxf)                           \
+  if ((size) && _obj->o.nam)                                                  \
+    {                                                                         \
+      for (vcount = 0; vcount < (BITCODE_BL)(size); vcount++)                 \
         SUB_FIELD_##type (o, nam[vcount], dxf);                               \
     }                                                                         \
   FREE_IF (_obj->o.nam)

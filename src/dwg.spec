@@ -3672,7 +3672,8 @@ DWG_TABLE (LTYPE)
       }
     }
   }
-  SINCE (R_13b1)
+  // the DXF importer has the dashes with all versions
+  IF_FREE_OR_SINCE (R_13b1)
   {
     REPEAT (numdashes, dashes, Dwg_LTYPE_dash)
     REPEAT_BLOCK
@@ -4892,7 +4893,8 @@ DWG_ENTITY (HATCH)
                       END_REPEAT_BLOCK
                       END_REPEAT (control_points);
 #undef control_points
-                      SINCE (R_2010)
+                      // a pre-r2010 DXF may have fit points also
+                      IF_FREE_OR_SINCE (R_2010)
                         {
 #define seg segx[rcount2]
                           SUB_FIELD_BL (seg, num_fitpts, 97);
@@ -5178,7 +5180,7 @@ DWG_ENTITY (MPOLYGON)
                       END_REPEAT_BLOCK
                       END_REPEAT (control_points);
 #undef control_points
-                      SINCE (R_2013) // r2014 really
+                      IF_FREE_OR_SINCE (R_2013) // r2014 really
                         {
 #define seg segx[rcount2]
                           SUB_FIELD_BL (seg, num_fitpts, 97);

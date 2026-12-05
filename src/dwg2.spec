@@ -2678,6 +2678,13 @@ DWG_ENTITY (HELIX)
     FIELD_3DPOINT_VECTOR (fit_pts, num_fit_pts, 11);
   }
 
+  // DXF and JSON imports may have all the arrays, with any scenario
+#ifdef IS_FREE
+  FREE_IF (_obj->knots);
+  FREE_IF (_obj->ctrl_pts);
+  FREE_IF (_obj->fit_pts);
+#endif
+
   SUBCLASS (AcDbHelix)
   FIELD_BL (major_version, 90);
   FIELD_BL (maint_version, 91);
@@ -3604,7 +3611,8 @@ DWG_OBJECT_END
     FIELD_BD (var.increment, d_code + 2);                                     \
     FIELD_VECTOR (var.valuelist, BD, var.num_valuelist, d_code + 3);         \
   } else {                                                                    \
-    DXF { SUB_FIELD_T (var, desc, t_code); }                                  \
+    /* not in the DWG, but imported from DXF or JSON */                       \
+    DXF_OR_FREE { SUB_FIELD_T (var, desc, t_code); }                          \
     SUB_FIELD_BL (var, flags, i_code);                                        \
     SUB_FIELD_BD (var, minimum, d_code);                                      \
     SUB_FIELD_BD (var, maximum, d_code + 1);                                  \
@@ -5188,10 +5196,15 @@ DWG_OBJECT (DATALINK)
           SUB_FIELD_TF (customdata[rcount1], data, data_size, 310);
           break;
         default:
+#ifdef IS_FREE
+          // free the rest also
+          break;
+#else
           LOG_ERROR ("Unhandled DATALINK.customdata[%d].type %u", (int)rcount1,
                      _obj->customdata[rcount1].type);
           DEBUG_HERE_OBJ
           return DWG_ERR_VALUEOUTOFBOUNDS;
+#endif
         }
       SET_PARENT_OBJ (customdata[rcount1]);
   END_REPEAT_BLOCK
@@ -6026,6 +6039,11 @@ DWG_ENTITY (POINTCLOUDEX)
         FIELD_B (elevation_as_gradient, 294);
       }
   }
+  FREE { // the DXF has them with croppings also
+    FIELD_T (intensity_colorscheme, 1);
+    FIELD_T (cur_colorscheme, 1);
+    FIELD_T (classification_colorscheme, 1);
+  }
   REPEAT (num_croppings, croppings, Dwg_POINTCLOUDEX_Croppings)
   REPEAT_BLOCK
       SUB_FIELD_BS (croppings[rcount1], type, 280);
@@ -6660,7 +6678,12 @@ DWG_OBJECT_END
   if (FIELD_VALUE (item.has_h1))                                 \
     SUB_FIELD_HANDLE (item, h1, 4, 330);                         \
   if (FIELD_VALUE (item.flags) & 0x10)                           \
-    SUB_FIELD_HANDLE (item, h2, 4, 330)
+    SUB_FIELD_HANDLE (item, h2, 4, 330);                         \
+  /* the DXF importer has the transmatrix with the x_dir also */ \
+  FREE {                                                         \
+    SUB_FIELD_VECTOR_N (item, transmatrix, BD, 16, 40);          \
+    SUB_FIELD_VECTOR_N (item, rel_transform, BD, 16, 40);        \
+  }
 
 #define AcDbAssocArrayParameters_fields                          \
   FIELD_BL (aap_version, 90);                                    \
