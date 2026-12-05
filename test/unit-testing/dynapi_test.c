@@ -13670,6 +13670,14 @@ static int test_INSERT (const Dwg_Object *obj)
     else
         fail ("INSERT.seqend [H]");
   }
+  {
+    BITCODE_H viewport;
+    if (dwg_dynapi_entity_value (insert, "INSERT", "viewport", &viewport, NULL)
+        && !memcmp (&viewport, &insert->viewport, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("INSERT.viewport [H]");
+  }
   if (failed && (is_class_unstable ("INSERT") || is_class_debugging ("INSERT")))
     {
       ok ("%s failed %d tests (TODO unstable)", "INSERT", failed);

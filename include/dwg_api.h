@@ -645,6 +645,7 @@ extern "C"
   typedef struct _dwg_entity_ACDMVWEDELLIPSE		dwg_ent_acdmvwedellipse;
   typedef struct _dwg_entity_ACDMVWEDLINE		dwg_ent_acdmvwedline;
   typedef struct _dwg_entity_ACDMVWEDSPLINE		dwg_ent_acdmvwedspline;
+  typedef struct _dwg_entity_ACIDCOMPLEXENTITY		dwg_ent_acidcomplexentity;
   typedef struct _dwg_entity_ACMBALLOON		dwg_ent_acmballoon;
   typedef struct _dwg_entity_ACMDATUMID		dwg_ent_acmdatumid;
   typedef struct _dwg_entity_ACMDATUMTARGET		dwg_ent_acmdatumtarget;
@@ -1154,6 +1155,11 @@ extern "C"
   typedef struct _dwg_object_ACDMPARTVIEWDATA		dwg_obj_acdmpartviewdata;
   typedef struct _dwg_object_ACGREFACADMASTER		dwg_obj_acgrefacadmaster;
   typedef struct _dwg_object_ACGREFMASTER		dwg_obj_acgrefmaster;
+  typedef struct _dwg_object_ACIDINTERNALVERSION		dwg_obj_acidinternalversion;
+  typedef struct _dwg_object_ACIDMAPPINGS		dwg_obj_acidmappings;
+  typedef struct _dwg_object_ACIDOBJECTTONOTIFY		dwg_obj_acidobjecttonotify;
+  typedef struct _dwg_object_ACIDSTREAM		dwg_obj_acidstream;
+  typedef struct _dwg_object_ACIDVERSION		dwg_obj_acidversion;
   typedef struct _dwg_object_ACIMDBLSTATICVAR		dwg_obj_acimdblstaticvar;
   typedef struct _dwg_object_ACIMINTSTATICVAR		dwg_obj_acimintstaticvar;
   typedef struct _dwg_object_ACIMINTSYSVAR		dwg_obj_acimintsysvar;
@@ -2370,6 +2376,7 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_acdmvwedellipse, ACDMVWEDELLIPSE);
     dwg_get_OBJECT_DECL (ent_acdmvwedline, ACDMVWEDLINE);
     dwg_get_OBJECT_DECL (ent_acdmvwedspline, ACDMVWEDSPLINE);
+    dwg_get_OBJECT_DECL (ent_acidcomplexentity, ACIDCOMPLEXENTITY);
     dwg_get_OBJECT_DECL (ent_acmballoon, ACMBALLOON);
     dwg_get_OBJECT_DECL (ent_acmdatumid, ACMDATUMID);
     dwg_get_OBJECT_DECL (ent_acmdatumtarget, ACMDATUMTARGET);
@@ -2881,6 +2888,11 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_acdmpartviewdata, ACDMPARTVIEWDATA);
     dwg_get_OBJECT_DECL (obj_acgrefacadmaster, ACGREFACADMASTER);
     dwg_get_OBJECT_DECL (obj_acgrefmaster, ACGREFMASTER);
+    dwg_get_OBJECT_DECL (obj_acidinternalversion, ACIDINTERNALVERSION);
+    dwg_get_OBJECT_DECL (obj_acidmappings, ACIDMAPPINGS);
+    dwg_get_OBJECT_DECL (obj_acidobjecttonotify, ACIDOBJECTTONOTIFY);
+    dwg_get_OBJECT_DECL (obj_acidstream, ACIDSTREAM);
+    dwg_get_OBJECT_DECL (obj_acidversion, ACIDVERSION);
     dwg_get_OBJECT_DECL (obj_acimdblstaticvar, ACIMDBLSTATICVAR);
     dwg_get_OBJECT_DECL (obj_acimintstaticvar, ACIMINTSTATICVAR);
     dwg_get_OBJECT_DECL (obj_acimintsysvar, ACIMINTSYSVAR);
@@ -4107,6 +4119,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (ACDMVWEDELLIPSE);
   DWG_GETALL_ENTITY_DECL (ACDMVWEDLINE);
   DWG_GETALL_ENTITY_DECL (ACDMVWEDSPLINE);
+  DWG_GETALL_ENTITY_DECL (ACIDCOMPLEXENTITY);
   DWG_GETALL_ENTITY_DECL (ACMBALLOON);
   DWG_GETALL_ENTITY_DECL (ACMDATUMID);
   DWG_GETALL_ENTITY_DECL (ACMDATUMTARGET);
@@ -4627,6 +4640,11 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ACDMPARTVIEWDATA);
     DWG_GETALL_OBJECT_DECL (ACGREFACADMASTER);
     DWG_GETALL_OBJECT_DECL (ACGREFMASTER);
+    DWG_GETALL_OBJECT_DECL (ACIDINTERNALVERSION);
+    DWG_GETALL_OBJECT_DECL (ACIDMAPPINGS);
+    DWG_GETALL_OBJECT_DECL (ACIDOBJECTTONOTIFY);
+    DWG_GETALL_OBJECT_DECL (ACIDSTREAM);
+    DWG_GETALL_OBJECT_DECL (ACIDVERSION);
     DWG_GETALL_OBJECT_DECL (ACIMDBLSTATICVAR);
     DWG_GETALL_OBJECT_DECL (ACIMINTSTATICVAR);
     DWG_GETALL_OBJECT_DECL (ACIMINTSYSVAR);
@@ -5859,6 +5877,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACDMVWEDELLIPSE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACDMVWEDLINE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACDMVWEDSPLINE);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACIDCOMPLEXENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACMBALLOON);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACMDATUMID);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACMDATUMTARGET);
@@ -6379,6 +6398,11 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDMPARTVIEWDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACGREFACADMASTER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACGREFMASTER);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDINTERNALVERSION);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDMAPPINGS);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDOBJECTTONOTIFY);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDSTREAM);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDVERSION);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIMDBLSTATICVAR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIMINTSTATICVAR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIMINTSYSVAR);

@@ -1168,6 +1168,45 @@ RD,	DXF 44
 RD,	DXF 45
 @item block_name
 TV,	DXF 2
+@item viewport
+H
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDCOMPLEXENTITY} @anchor{ACIDCOMPLEXENTITY}
+@cindex entity, ACIDCOMPLEXENTITY
+@vindex ACIDCOMPLEXENTITY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item num_lines
+BL
+@item lines
+Dwg_ACIDCOMPLEXENTITY_line*
+@item num_circles
+BL
+@item circles
+Dwg_ACIDCOMPLEXENTITY_circle*
+@item num_arcs
+BL
+@item arcs
+Dwg_ACIDCOMPLEXENTITY_arc*
+@item num_seg_lines
+BL
+@item seg_lines
+Dwg_ACIDCOMPLEXENTITY_line*
+@item num_seg_circles
+BL
+@item seg_circles
+Dwg_ACIDCOMPLEXENTITY_circle*
+@item num_seg_arcs
+BL
+@item seg_arcs
+Dwg_ACIDCOMPLEXENTITY_arc*
 
 @end vtable
 @end indentedblock
@@ -9584,6 +9623,93 @@ Dwg_AcGrefacadMasterImpl
 struct _dwg_object_object*
 @item am
 Dwg_AcGrefMasterImpl
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDINTERNALVERSION} @anchor{ACIDINTERNALVERSION}
+@cindex object, ACIDINTERNALVERSION
+@vindex ACIDINTERNALVERSION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item version
+BL
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDMAPPINGS} @anchor{ACIDMAPPINGS}
+@cindex object, ACIDMAPPINGS
+@vindex ACIDMAPPINGS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item num_maps
+BL
+@item maps
+Dwg_ACIDMAPPINGS_map*
+@item num_sheets
+BL
+@item sheets
+Dwg_ACIDMAPPINGS_sheet*
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDOBJECTTONOTIFY} @anchor{ACIDOBJECTTONOTIFY}
+@cindex object, ACIDOBJECTTONOTIFY
+@vindex ACIDOBJECTTONOTIFY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item num_objects
+BL
+@item objects
+Dwg_ACIDOBJECTTONOTIFY_object*
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDSTREAM} @anchor{ACIDSTREAM}
+@cindex object, ACIDSTREAM
+@vindex ACIDSTREAM
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item class_version
+BL,	DXF 90
+@item data_size
+BL,	DXF 90
+@item data
+TF,	DXF 310
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDVERSION} @anchor{ACIDVERSION}
+@cindex object, ACIDVERSION
+@vindex ACIDVERSION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item version
+BL
 
 @end vtable
 @end indentedblock
@@ -32152,6 +32278,190 @@ BL
 BS
 @item data
 TF
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDCOMPLEXENTITY_arc} @anchor{Dwg_ACIDCOMPLEXENTITY_arc}
+@vindex Dwg_ACIDCOMPLEXENTITY_arc
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_ACIDCOMPLEXENTITY*
+@item center
+3BD
+@item normal
+3BD
+@item radius
+BD
+@item ref_vector
+3BD
+@item angle
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDCOMPLEXENTITY_circle} @anchor{Dwg_ACIDCOMPLEXENTITY_circle}
+@vindex Dwg_ACIDCOMPLEXENTITY_circle
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_ACIDCOMPLEXENTITY*
+@item center
+3BD
+@item normal
+3BD
+@item radius
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDCOMPLEXENTITY_line} @anchor{Dwg_ACIDCOMPLEXENTITY_line}
+@vindex Dwg_ACIDCOMPLEXENTITY_line
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_ACIDCOMPLEXENTITY*
+@item start
+3BD
+@item end
+3BD
+@item ref
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDMAPPINGS_entry} @anchor{Dwg_ACIDMAPPINGS_entry}
+@vindex Dwg_ACIDMAPPINGS_entry
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACIDMAPPINGS*
+@item key
+T
+@item ref
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDMAPPINGS_map} @anchor{Dwg_ACIDMAPPINGS_map}
+@vindex Dwg_ACIDMAPPINGS_map
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACIDMAPPINGS*
+@item num_entries
+BL
+@item entries
+Dwg_ACIDMAPPINGS_entry*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDMAPPINGS_sheet} @anchor{Dwg_ACIDMAPPINGS_sheet}
+@vindex Dwg_ACIDMAPPINGS_sheet
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACIDMAPPINGS*
+@item flags
+BL
+@item name
+T
+@item name2
+T
+@item num_maps
+BL
+@item maps
+Dwg_ACIDMAPPINGS_map*
+@item num_views
+BL
+@item views
+Dwg_ACIDMAPPINGS_view*
+@item num_subviews
+BL
+@item subviews
+Dwg_ACIDMAPPINGS_subview*
+@item num_unknown
+BL
+@item layer_key
+T
+@item layer
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDMAPPINGS_subview} @anchor{Dwg_ACIDMAPPINGS_subview}
+@vindex Dwg_ACIDMAPPINGS_subview
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACIDMAPPINGS*
+@item key
+T
+@item blockref
+H
+@item flag
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDMAPPINGS_view} @anchor{Dwg_ACIDMAPPINGS_view}
+@vindex Dwg_ACIDMAPPINGS_view
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACIDMAPPINGS*
+@item key
+T
+@item insert
+H
+@item blockref
+H
+@item flag1
+B
+@item has_blockref
+B
+@item flag3
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACIDOBJECTTONOTIFY_object} @anchor{Dwg_ACIDOBJECTTONOTIFY_object}
+@vindex Dwg_ACIDOBJECTTONOTIFY_object
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACIDOBJECTTONOTIFY*
+@item object
+H
+@item flags
+BL
 
 @end vtable
 @end indentedblock
