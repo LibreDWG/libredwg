@@ -111,6 +111,12 @@ someone should probably think about and resolve them!
   -DACID_PLUGIN and libredwg-acid. They only use the macros of the specs.
   Their layouts are from the Inventor drawing enabler AcIdViewObj.dbx. The
   object enablers Aecb*.dbx beside it have the classes for the mep plugin.
+  They are unstable, not debugging: UNSTABLE_PLUGIN_CLASS in
+  src/classes.inc. So libredwg-acid is also built without --enable-debug,
+  with any shared library, and without plugins the ACID classes are
+  always built in. Only the classes with a dxfOutFields in the enabler have
+  DXF groups, and are of UNSTABLE_PLUGIN_CLASS_ALLOW_DXF: the ACIDSTREAM.
+  The others are only written to a DXF with --enable-debug, without fields.
 
   A new plugin NAME needs src/NAME.c, src/NAME.spec, include/dwg-NAME.h
   (included by dwg.h), NAME_CLASS in src/classes.inc, an entry in the

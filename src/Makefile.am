@@ -31,41 +31,45 @@ endif
 
 # The classes of the verticals as plugins, which libredwg loads with the
 # first object of them. These sources only compile aec.c, aecc.c, am.c or
-# acid.c then.
+# acid.c then. The plugins with debugging classes are only built with
+# --enable-debug, libredwg-acid with its unstable classes always.
 if USE_PLUGINS
-lib_LTLIBRARIES += libredwg-aec.la
-libredwg_aec_la_SOURCES = decode2.c free.c print.c
+plugin_srcs = decode2.c free.c print.c
 if !DISABLE_DXF
-libredwg_aec_la_SOURCES += out_dxf.c out_dxfb.c
+plugin_srcs += out_dxf.c out_dxfb.c
 if !DISABLE_JSON
-libredwg_aec_la_SOURCES += out_json.c
+plugin_srcs += out_json.c
 endif
 endif
 if USE_WRITE
-libredwg_aec_la_SOURCES += encode2.c
+plugin_srcs += encode2.c
 endif
+lib_LTLIBRARIES += libredwg-acid.la
+libredwg_acid_la_SOURCES = $(plugin_srcs)
+libredwg_acid_la_CPPFLAGS = -DACID_PLUGIN $(AM_CPPFLAGS)
+libredwg_acid_la_LIBTOOLFLAGS = --tag=disable-static
+libredwg_acid_la_LDFLAGS = -avoid-version -no-undefined
+libredwg_acid_la_LIBADD = libredwg.la -lm
+if ENABLE_DEBUG
+lib_LTLIBRARIES += libredwg-aec.la
+libredwg_aec_la_SOURCES = $(plugin_srcs)
 libredwg_aec_la_CPPFLAGS = -DAEC_PLUGIN $(AM_CPPFLAGS)
 libredwg_aec_la_LIBTOOLFLAGS = --tag=disable-static
 libredwg_aec_la_LDFLAGS = -avoid-version -no-undefined
 libredwg_aec_la_LIBADD = libredwg.la -lm
 lib_LTLIBRARIES += libredwg-aecc.la
-libredwg_aecc_la_SOURCES = $(libredwg_aec_la_SOURCES)
+libredwg_aecc_la_SOURCES = $(plugin_srcs)
 libredwg_aecc_la_CPPFLAGS = -DAECC_PLUGIN $(AM_CPPFLAGS)
 libredwg_aecc_la_LIBTOOLFLAGS = --tag=disable-static
 libredwg_aecc_la_LDFLAGS = -avoid-version -no-undefined
 libredwg_aecc_la_LIBADD = libredwg.la -lm
 lib_LTLIBRARIES += libredwg-am.la
-libredwg_am_la_SOURCES = $(libredwg_aec_la_SOURCES)
+libredwg_am_la_SOURCES = $(plugin_srcs)
 libredwg_am_la_CPPFLAGS = -DAM_PLUGIN $(AM_CPPFLAGS)
 libredwg_am_la_LIBTOOLFLAGS = --tag=disable-static
 libredwg_am_la_LDFLAGS = -avoid-version -no-undefined
 libredwg_am_la_LIBADD = libredwg.la -lm
-lib_LTLIBRARIES += libredwg-acid.la
-libredwg_acid_la_SOURCES = $(libredwg_aec_la_SOURCES)
-libredwg_acid_la_CPPFLAGS = -DACID_PLUGIN $(AM_CPPFLAGS)
-libredwg_acid_la_LIBTOOLFLAGS = --tag=disable-static
-libredwg_acid_la_LDFLAGS = -avoid-version -no-undefined
-libredwg_acid_la_LIBADD = libredwg.la -lm
+endif
 endif
 CPPCHECK = @CPPCHECK@
 
@@ -231,10 +235,12 @@ if !AMDEP
 @ifGNUmake@out_dxf.lo: $(srcdir)/out_dxf.c config.h $(SPEC_DEPS)
 @ifGNUmake@out_json.lo: $(srcdir)/out_json.c config.h $(SPEC_DEPS)
 if USE_PLUGINS
+@ifGNUmake@$(libredwg_acid_la_OBJECTS): config.h $(SPEC_DEPS)
+if ENABLE_DEBUG
 @ifGNUmake@$(libredwg_aec_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_aecc_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_am_la_OBJECTS): config.h $(SPEC_DEPS)
-@ifGNUmake@$(libredwg_acid_la_OBJECTS): config.h $(SPEC_DEPS)
+endif
 endif
 endif
 

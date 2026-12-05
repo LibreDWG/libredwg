@@ -10216,6 +10216,62 @@ add_BLOCKUSERPARAMETER (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   return NULL;
 }
 
+/* ACIDSTREAM. The AcIdStream subclass was just read: class_version,
+   data_size (90) and the data in binary chunks (310).
+   Returns the next pair. */
+static Dxf_Pair *
+add_ACIDSTREAM (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_ACIDSTREAM *o = obj->tio.object->tio.ACIDSTREAM;
+  Dxf_Pair *pair;
+  BITCODE_BL written = 0;
+
+  FIELD_BL (class_version, 90);
+  FIELD_BL (data_size, 90);
+  free (o->data);
+  o->data = NULL;
+  // the data is in the document, so it is never larger
+  if (o->data_size > dat->size)
+    {
+      LOG_ERROR ("Invalid %s.data_size " FORMAT_BL, obj->name, o->data_size);
+      o->data_size = 0;
+    }
+  if (o->data_size)
+    {
+      o->data = (BITCODE_TF)xcalloc (o->data_size, 1);
+      if (!o->data)
+        o->data_size = 0;
+    }
+  pair = dxf_read_pair (dat);
+  while (pair != NULL && pair->code == 310)
+    {
+      // dxf_read_binary already decoded hex to binary for text DXF
+      const size_t blen = pair->value.s.ptr ? pair->value.s.len : 0;
+      if (blen > (size_t)(o->data_size - written))
+        {
+          LOG_ERROR ("%s.data overflow: %" PRIuSIZE " + written " FORMAT_BL
+                     " > data_size " FORMAT_BL,
+                     obj->name, blen, written, o->data_size);
+        }
+      else if (blen)
+        {
+          memcpy (&o->data[written], pair->value.s.ptr, blen);
+          written += (BITCODE_BL)blen;
+        }
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+    }
+  if (written != o->data_size)
+    {
+      LOG_WARN ("%s.data_size " FORMAT_BL " with " FORMAT_BL " bytes of data",
+                obj->name, o->data_size, written);
+      o->data_size = written;
+    }
+  LOG_TRACE ("%s.data = TF " FORMAT_BL " bytes [TF 310]\n", obj->name,
+             o->data_size);
+  return pair;
+}
+
 /* LIGHTLIST. The AcDbLightList subclass was just read: class_version,
    num_lights (90) and the lights, each with the handle (5) and the name (1).
    NULL for success. */
@@ -16678,6 +16734,14 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     goto next_pair;
                   else
                     goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype == DWG_TYPE_ACIDSTREAM
+                       && strEQc (subclass, "AcIdStream"))
+                {
+                  dxf_free_pair (pair);
+                  // returns with the next pair
+                  pair = add_ACIDSTREAM (obj, dat);
+                  goto start_loop;
                 }
               else if (obj->fixedtype == DWG_TYPE_LIGHTLIST
                        && strEQc (subclass, "AcDbLightList"))

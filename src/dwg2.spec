@@ -7121,5 +7121,8 @@ DWG_OBJECT_END
 #  include "aec.c"
 #  include "aecc.c"
 #  include "am.c"
+#endif
+/* The unstable ACID classes are also in a release */
+#ifndef USE_PLUGINS
 #  include "acid.c"
 #endif
