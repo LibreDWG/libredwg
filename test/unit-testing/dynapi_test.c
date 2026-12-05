@@ -6893,7 +6893,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T bigfont_name;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "bigfont_name", &bigfont_name, NULL)
-        && bit_eq_T_T (bigfont_name, arcalignedtext->bigfont_name))
+        && bigfont_name
+           ? bit_eq_T_T (bigfont_name, arcalignedtext->bigfont_name)
+           : !arcalignedtext->bigfont_name)
       pass ();
     else
       {
@@ -6916,7 +6918,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T char_spacing;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "char_spacing", &char_spacing, NULL)
-        && bit_eq_T_T (char_spacing, arcalignedtext->char_spacing))
+        && char_spacing
+           ? bit_eq_T_T (char_spacing, arcalignedtext->char_spacing)
+           : !arcalignedtext->char_spacing)
       pass ();
     else
       {
@@ -6969,7 +6973,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T font_name;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "font_name", &font_name, NULL)
-        && bit_eq_T_T (font_name, arcalignedtext->font_name))
+        && font_name
+           ? bit_eq_T_T (font_name, arcalignedtext->font_name)
+           : !arcalignedtext->font_name)
       pass ();
     else
       {
@@ -7059,7 +7065,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T left_offset;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "left_offset", &left_offset, NULL)
-        && bit_eq_T_T (left_offset, arcalignedtext->left_offset))
+        && left_offset
+           ? bit_eq_T_T (left_offset, arcalignedtext->left_offset)
+           : !arcalignedtext->left_offset)
       pass ();
     else
       {
@@ -7074,7 +7082,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T offset_from_arc;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "offset_from_arc", &offset_from_arc, NULL)
-        && bit_eq_T_T (offset_from_arc, arcalignedtext->offset_from_arc))
+        && offset_from_arc
+           ? bit_eq_T_T (offset_from_arc, arcalignedtext->offset_from_arc)
+           : !arcalignedtext->offset_from_arc)
       pass ();
     else
       {
@@ -7127,7 +7137,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T right_offset;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "right_offset", &right_offset, NULL)
-        && bit_eq_T_T (right_offset, arcalignedtext->right_offset))
+        && right_offset
+           ? bit_eq_T_T (right_offset, arcalignedtext->right_offset)
+           : !arcalignedtext->right_offset)
       pass ();
     else
       {
@@ -7157,7 +7169,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T style;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "style", &style, NULL)
-        && bit_eq_T_T (style, arcalignedtext->style))
+        && style
+           ? bit_eq_T_T (style, arcalignedtext->style)
+           : !arcalignedtext->style)
       pass ();
     else
       {
@@ -7202,7 +7216,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T text_size;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "text_size", &text_size, NULL)
-        && bit_eq_T_T (text_size, arcalignedtext->text_size))
+        && text_size
+           ? bit_eq_T_T (text_size, arcalignedtext->text_size)
+           : !arcalignedtext->text_size)
       pass ();
     else
       {
@@ -7217,7 +7233,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "text_value", &text_value, NULL)
-        && bit_eq_T_T (text_value, arcalignedtext->text_value))
+        && text_value
+           ? bit_eq_T_T (text_value, arcalignedtext->text_value)
+           : !arcalignedtext->text_value)
       pass ();
     else
       {
@@ -7247,7 +7265,9 @@ static int test_ARCALIGNEDTEXT (const Dwg_Object *obj)
   {
     BITCODE_D2T xscale;
     if (dwg_dynapi_entity_value (arcalignedtext, "ARCALIGNEDTEXT", "xscale", &xscale, NULL)
-        && bit_eq_T_T (xscale, arcalignedtext->xscale))
+        && xscale
+           ? bit_eq_T_T (xscale, arcalignedtext->xscale)
+           : !arcalignedtext->xscale)
       pass ();
     else
       {
@@ -7638,7 +7658,9 @@ static int test_ARC_DIMENSION (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (arc_dimension, "ARC_DIMENSION", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, arc_dimension->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, arc_dimension->user_text)
+           : !arc_dimension->user_text)
       pass ();
     else
       {
@@ -7758,7 +7780,9 @@ static int test_ATTDEF (const Dwg_Object *obj)
   {
     BITCODE_T default_value;
     if (dwg_dynapi_entity_value (attdef, "ATTDEF", "default_value", &default_value, NULL)
-        && bit_eq_T_T (default_value, attdef->default_value))
+        && default_value
+           ? bit_eq_T_T (default_value, attdef->default_value)
+           : !attdef->default_value)
       pass ();
     else
       {
@@ -7985,7 +8009,9 @@ static int test_ATTDEF (const Dwg_Object *obj)
   {
     BITCODE_T prompt;
     if (dwg_dynapi_entity_value (attdef, "ATTDEF", "prompt", &prompt, NULL)
-        && bit_eq_T_T (prompt, attdef->prompt))
+        && prompt
+           ? bit_eq_T_T (prompt, attdef->prompt)
+           : !attdef->prompt)
       pass ();
     else
       {
@@ -8023,7 +8049,9 @@ static int test_ATTDEF (const Dwg_Object *obj)
   {
     BITCODE_T tag;
     if (dwg_dynapi_entity_value (attdef, "ATTDEF", "tag", &tag, NULL)
-        && bit_eq_T_T (tag, attdef->tag))
+        && tag
+           ? bit_eq_T_T (tag, attdef->tag)
+           : !attdef->tag)
       pass ();
     else
       {
@@ -8407,7 +8435,9 @@ static int test_ATTRIB (const Dwg_Object *obj)
   {
     BITCODE_T tag;
     if (dwg_dynapi_entity_value (attrib, "ATTRIB", "tag", &tag, NULL)
-        && bit_eq_T_T (tag, attrib->tag))
+        && tag
+           ? bit_eq_T_T (tag, attrib->tag)
+           : !attrib->tag)
       pass ();
     else
       {
@@ -8422,7 +8452,9 @@ static int test_ATTRIB (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (attrib, "ATTRIB", "text_value", &text_value, NULL)
-        && bit_eq_T_T (text_value, attrib->text_value))
+        && text_value
+           ? bit_eq_T_T (text_value, attrib->text_value)
+           : !attrib->text_value)
       pass ();
     else
       {
@@ -8534,7 +8566,9 @@ static int test_BLOCK (const Dwg_Object *obj)
   {
     BITCODE_TV name;
     if (dwg_dynapi_entity_value (block, "BLOCK", "name", &name, NULL)
-        && bit_eq_T_T (name, block->name))
+        && name
+           ? bit_eq_T_T (name, block->name)
+           : !block->name)
       pass ();
     else
       {
@@ -8557,7 +8591,9 @@ static int test_BLOCK (const Dwg_Object *obj)
   {
     BITCODE_TV xref_pname;
     if (dwg_dynapi_entity_value (block, "BLOCK", "xref_pname", &xref_pname, NULL)
-        && bit_eq_T_T (xref_pname, block->xref_pname))
+        && xref_pname
+           ? bit_eq_T_T (xref_pname, block->xref_pname)
+           : !block->xref_pname)
       pass ();
     else
       {
@@ -9020,7 +9056,9 @@ static int test_DIMENSION_ALIGNED (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_aligned, "DIMENSION_ALIGNED", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_aligned->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_aligned->user_text)
+           : !dimension_aligned->user_text)
       pass ();
     else
       {
@@ -9343,7 +9381,9 @@ static int test_DIMENSION_ANG2LN (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_ang2ln, "DIMENSION_ANG2LN", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_ang2ln->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_ang2ln->user_text)
+           : !dimension_ang2ln->user_text)
       pass ();
     else
       {
@@ -9690,7 +9730,9 @@ static int test_DIMENSION_ANG3PT (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_ang3pt, "DIMENSION_ANG3PT", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_ang3pt->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_ang3pt->user_text)
+           : !dimension_ang3pt->user_text)
       pass ();
     else
       {
@@ -10044,7 +10086,9 @@ static int test_DIMENSION_DIAMETER (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_diameter, "DIMENSION_DIAMETER", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_diameter->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_diameter->user_text)
+           : !dimension_diameter->user_text)
       pass ();
     else
       {
@@ -10381,7 +10425,9 @@ static int test_DIMENSION_LINEAR (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_linear, "DIMENSION_LINEAR", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_linear->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_linear->user_text)
+           : !dimension_linear->user_text)
       pass ();
     else
       {
@@ -10735,7 +10781,9 @@ static int test_DIMENSION_ORDINATE (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_ordinate, "DIMENSION_ORDINATE", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_ordinate->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_ordinate->user_text)
+           : !dimension_ordinate->user_text)
       pass ();
     else
       {
@@ -11065,7 +11113,9 @@ static int test_DIMENSION_RADIUS (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (dimension_radius, "DIMENSION_RADIUS", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, dimension_radius->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, dimension_radius->user_text)
+           : !dimension_radius->user_text)
       pass ();
     else
       {
@@ -12278,7 +12328,9 @@ static int test_GEOPOSITIONMARKER (const Dwg_Object *obj)
   {
     BITCODE_T notes;
     if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "notes", &notes, NULL)
-        && bit_eq_T_T (notes, geopositionmarker->notes))
+        && notes
+           ? bit_eq_T_T (notes, geopositionmarker->notes)
+           : !geopositionmarker->notes)
       pass ();
     else
       {
@@ -12445,7 +12497,9 @@ static int test_HATCH (const Dwg_Object *obj)
   {
     BITCODE_T gradient_name;
     if (dwg_dynapi_entity_value (hatch, "HATCH", "gradient_name", &gradient_name, NULL)
-        && bit_eq_T_T (gradient_name, hatch->gradient_name))
+        && gradient_name
+           ? bit_eq_T_T (gradient_name, hatch->gradient_name)
+           : !hatch->gradient_name)
       pass ();
     else
       {
@@ -12550,7 +12604,9 @@ static int test_HATCH (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (hatch, "HATCH", "name", &name, NULL)
-        && bit_eq_T_T (name, hatch->name))
+        && name
+           ? bit_eq_T_T (name, hatch->name)
+           : !hatch->name)
       pass ();
     else
       {
@@ -13424,7 +13480,9 @@ static int test_INSERT (const Dwg_Object *obj)
   {
     BITCODE_TV block_name;
     if (dwg_dynapi_entity_value (insert, "INSERT", "block_name", &block_name, NULL)
-        && bit_eq_T_T (block_name, insert->block_name))
+        && block_name
+           ? bit_eq_T_T (block_name, insert->block_name)
+           : !insert->block_name)
       pass ();
     else
       {
@@ -14010,7 +14068,9 @@ static int test_LARGE_RADIAL_DIMENSION (const Dwg_Object *obj)
   {
     BITCODE_T user_text;
     if (dwg_dynapi_entity_value (large_radial_dimension, "LARGE_RADIAL_DIMENSION", "user_text", &user_text, NULL)
-        && bit_eq_T_T (user_text, large_radial_dimension->user_text))
+        && user_text
+           ? bit_eq_T_T (user_text, large_radial_dimension->user_text)
+           : !large_radial_dimension->user_text)
       pass ();
     else
       {
@@ -14799,7 +14859,9 @@ static int test_LIGHT (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (light, "LIGHT", "name", &name, NULL)
-        && bit_eq_T_T (name, light->name))
+        && name
+           ? bit_eq_T_T (name, light->name)
+           : !light->name)
       pass ();
     else
       {
@@ -15086,7 +15148,9 @@ static int test_LIGHT (const Dwg_Object *obj)
   {
     BITCODE_T webfile;
     if (dwg_dynapi_entity_value (light, "LIGHT", "webfile", &webfile, NULL)
-        && bit_eq_T_T (webfile, light->webfile))
+        && webfile
+           ? bit_eq_T_T (webfile, light->webfile)
+           : !light->webfile)
       pass ();
     else
       {
@@ -15273,7 +15337,9 @@ static int test_LOAD (const Dwg_Object *obj)
   {
     BITCODE_TV file_name;
     if (dwg_dynapi_entity_value (load, "LOAD", "file_name", &file_name, NULL)
-        && bit_eq_T_T (file_name, load->file_name))
+        && file_name
+           ? bit_eq_T_T (file_name, load->file_name)
+           : !load->file_name)
       pass ();
     else
       {
@@ -16874,7 +16940,9 @@ static int test_MPOLYGON (const Dwg_Object *obj)
   {
     BITCODE_T gradient_name;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "gradient_name", &gradient_name, NULL)
-        && bit_eq_T_T (gradient_name, mpolygon->gradient_name))
+        && gradient_name
+           ? bit_eq_T_T (gradient_name, mpolygon->gradient_name)
+           : !mpolygon->gradient_name)
       pass ();
     else
       {
@@ -16972,7 +17040,9 @@ static int test_MPOLYGON (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "name", &name, NULL)
-        && bit_eq_T_T (name, mpolygon->name))
+        && name
+           ? bit_eq_T_T (name, mpolygon->name)
+           : !mpolygon->name)
       pass ();
     else
       {
@@ -17554,7 +17624,9 @@ static int test_MTEXT (const Dwg_Object *obj)
   {
     BITCODE_T text;
     if (dwg_dynapi_entity_value (mtext, "MTEXT", "text", &text, NULL)
-        && bit_eq_T_T (text, mtext->text))
+        && text
+           ? bit_eq_T_T (text, mtext->text)
+           : !mtext->text)
       pass ();
     else
       {
@@ -18811,7 +18883,9 @@ static int test_OLE2FRAME (const Dwg_Object *obj)
   {
     BITCODE_T oleclient;
     if (dwg_dynapi_entity_value (ole2frame, "OLE2FRAME", "oleclient", &oleclient, NULL)
-        && bit_eq_T_T (oleclient, ole2frame->oleclient))
+        && oleclient
+           ? bit_eq_T_T (oleclient, ole2frame->oleclient)
+           : !ole2frame->oleclient)
       pass ();
     else
       {
@@ -19832,7 +19906,9 @@ static int test_POINTCLOUD (const Dwg_Object *obj)
   {
     BITCODE_T saved_filename;
     if (dwg_dynapi_entity_value (pointcloud, "POINTCLOUD", "saved_filename", &saved_filename, NULL)
-        && bit_eq_T_T (saved_filename, pointcloud->saved_filename))
+        && saved_filename
+           ? bit_eq_T_T (saved_filename, pointcloud->saved_filename)
+           : !pointcloud->saved_filename)
       pass ();
     else
       {
@@ -19887,7 +19963,9 @@ static int test_POINTCLOUD (const Dwg_Object *obj)
   {
     BITCODE_T ucs_name;
     if (dwg_dynapi_entity_value (pointcloud, "POINTCLOUD", "ucs_name", &ucs_name, NULL)
-        && bit_eq_T_T (ucs_name, pointcloud->ucs_name))
+        && ucs_name
+           ? bit_eq_T_T (ucs_name, pointcloud->ucs_name)
+           : !pointcloud->ucs_name)
       pass ();
     else
       {
@@ -19967,7 +20045,9 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T classification_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "classification_colorscheme", &classification_colorscheme, NULL)
-        && bit_eq_T_T (classification_colorscheme, pointcloudex->classification_colorscheme))
+        && classification_colorscheme
+           ? bit_eq_T_T (classification_colorscheme, pointcloudex->classification_colorscheme)
+           : !pointcloudex->classification_colorscheme)
       pass ();
     else
       {
@@ -19992,7 +20072,9 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T cur_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "cur_colorscheme", &cur_colorscheme, NULL)
-        && bit_eq_T_T (cur_colorscheme, pointcloudex->cur_colorscheme))
+        && cur_colorscheme
+           ? bit_eq_T_T (cur_colorscheme, pointcloudex->cur_colorscheme)
+           : !pointcloudex->cur_colorscheme)
       pass ();
     else
       {
@@ -20113,7 +20195,9 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T intensity_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "intensity_colorscheme", &intensity_colorscheme, NULL)
-        && bit_eq_T_T (intensity_colorscheme, pointcloudex->intensity_colorscheme))
+        && intensity_colorscheme
+           ? bit_eq_T_T (intensity_colorscheme, pointcloudex->intensity_colorscheme)
+           : !pointcloudex->intensity_colorscheme)
       pass ();
     else
       {
@@ -20188,7 +20272,9 @@ static int test_POINTCLOUDEX (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (pointcloudex, "POINTCLOUDEX", "name", &name, NULL)
-        && bit_eq_T_T (name, pointcloudex->name))
+        && name
+           ? bit_eq_T_T (name, pointcloudex->name)
+           : !pointcloudex->name)
       pass ();
     else
       {
@@ -20479,7 +20565,9 @@ static int test_POLYLINE_2D (const Dwg_Object *obj)
   {
     BITCODE_TV extra_r11_text;
     if (dwg_dynapi_entity_value (polyline_2d, "POLYLINE_2D", "extra_r11_text", &extra_r11_text, NULL)
-        && bit_eq_T_T (extra_r11_text, polyline_2d->extra_r11_text))
+        && extra_r11_text
+           ? bit_eq_T_T (extra_r11_text, polyline_2d->extra_r11_text)
+           : !polyline_2d->extra_r11_text)
       pass ();
     else
       {
@@ -22190,7 +22278,9 @@ static int test_RTEXT (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (rtext, "RTEXT", "text_value", &text_value, NULL)
-        && bit_eq_T_T (text_value, rtext->text_value))
+        && text_value
+           ? bit_eq_T_T (text_value, rtext->text_value)
+           : !rtext->text_value)
       pass ();
     else
       {
@@ -22286,7 +22376,9 @@ static int test_SECTIONOBJECT (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (sectionobject, "SECTIONOBJECT", "name", &name, NULL)
-        && bit_eq_T_T (name, sectionobject->name))
+        && name
+           ? bit_eq_T_T (name, sectionobject->name)
+           : !sectionobject->name)
       pass ();
     else
       {
@@ -25548,7 +25640,9 @@ static int test_TEXT (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (text, "TEXT", "text_value", &text_value, NULL)
-        && bit_eq_T_T (text_value, text->text_value))
+        && text_value
+           ? bit_eq_T_T (text_value, text->text_value)
+           : !text->text_value)
       pass ();
     else
       {
@@ -25688,7 +25782,9 @@ static int test_TOLERANCE (const Dwg_Object *obj)
   {
     BITCODE_T text_value;
     if (dwg_dynapi_entity_value (tolerance, "TOLERANCE", "text_value", &text_value, NULL)
-        && bit_eq_T_T (text_value, tolerance->text_value))
+        && text_value
+           ? bit_eq_T_T (text_value, tolerance->text_value)
+           : !tolerance->text_value)
       pass ();
     else
       {
@@ -26511,7 +26607,9 @@ static int test_VIEWPORT (const Dwg_Object *obj)
   {
     BITCODE_T style_sheet;
     if (dwg_dynapi_entity_value (viewport, "VIEWPORT", "style_sheet", &style_sheet, NULL)
-        && bit_eq_T_T (style_sheet, viewport->style_sheet))
+        && style_sheet
+           ? bit_eq_T_T (style_sheet, viewport->style_sheet)
+           : !viewport->style_sheet)
       pass ();
     else
       {
@@ -30797,7 +30895,9 @@ static int test_APPID (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (appid, "APPID", "name", &name, NULL)
-        && bit_eq_T_T (name, appid->name))
+        && name
+           ? bit_eq_T_T (name, appid->name)
+           : !appid->name)
       pass ();
     else
       {
@@ -31636,7 +31736,9 @@ static int test_ASSOCACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocactionparam, "ASSOCACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocactionparam->name)
+           : !assocactionparam->name)
       pass ();
     else
       {
@@ -31826,7 +31928,9 @@ static int test_ASSOCARRAYACTIONBODY (const Dwg_Object *obj)
   {
     BITCODE_T paramblock;
     if (dwg_dynapi_entity_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "paramblock", &paramblock, NULL)
-        && bit_eq_T_T (paramblock, assocarrayactionbody->paramblock))
+        && paramblock
+           ? bit_eq_T_T (paramblock, assocarrayactionbody->paramblock)
+           : !assocarrayactionbody->paramblock)
       pass ();
     else
       {
@@ -31940,7 +32044,9 @@ static int test_ASSOCARRAYMODIFYACTIONBODY (const Dwg_Object *obj)
   {
     BITCODE_T paramblock;
     if (dwg_dynapi_entity_value (assocarraymodifyactionbody, "ASSOCARRAYMODIFYACTIONBODY", "paramblock", &paramblock, NULL)
-        && bit_eq_T_T (paramblock, assocarraymodifyactionbody->paramblock))
+        && paramblock
+           ? bit_eq_T_T (paramblock, assocarraymodifyactionbody->paramblock)
+           : !assocarraymodifyactionbody->paramblock)
       pass ();
     else
       {
@@ -32244,7 +32350,9 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocasmbodyactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocasmbodyactionparam->name)
+           : !assocasmbodyactionparam->name)
       pass ();
     else
       {
@@ -32761,7 +32869,9 @@ static int test_ASSOCCOMPOUNDACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assoccompoundactionparam, "ASSOCCOMPOUNDACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assoccompoundactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assoccompoundactionparam->name)
+           : !assoccompoundactionparam->name)
       pass ();
     else
       {
@@ -32947,7 +33057,9 @@ static int test_ASSOCDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocdependency, "ASSOCDEPENDENCY", "name", &name, NULL)
-        && bit_eq_T_T (name, assocdependency->name))
+        && name
+           ? bit_eq_T_T (name, assocdependency->name)
+           : !assocdependency->name)
       pass ();
     else
       {
@@ -33078,7 +33190,9 @@ static int test_ASSOCDIMDEPENDENCYBODY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocdimdependencybody, "ASSOCDIMDEPENDENCYBODY", "name", &name, NULL)
-        && bit_eq_T_T (name, assocdimdependencybody->name))
+        && name
+           ? bit_eq_T_T (name, assocdimdependencybody->name)
+           : !assocdimdependencybody->name)
       pass ();
     else
       {
@@ -33227,7 +33341,9 @@ static int test_ASSOCEDGEACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocedgeactionparam, "ASSOCEDGEACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocedgeactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocedgeactionparam->name)
+           : !assocedgeactionparam->name)
       pass ();
     else
       {
@@ -33707,7 +33823,9 @@ static int test_ASSOCFACEACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocfaceactionparam, "ASSOCFACEACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocfaceactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocfaceactionparam->name)
+           : !assocfaceactionparam->name)
       pass ();
     else
       {
@@ -33874,7 +33992,9 @@ static int test_ASSOCGEOMDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T assocdep_name;
     if (dwg_dynapi_entity_value (assocgeomdependency, "ASSOCGEOMDEPENDENCY", "assocdep.name", &assocdep_name, NULL)
-        && bit_eq_T_T (assocdep_name, assocgeomdependency->assocdep.name))
+        && assocdep_name
+           ? bit_eq_T_T (assocdep_name, assocgeomdependency->assocdep.name)
+           : !assocgeomdependency->assocdep.name)
       pass ();
     else
       {
@@ -33919,7 +34039,9 @@ static int test_ASSOCGEOMDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocgeomdependency, "ASSOCGEOMDEPENDENCY", "classname", &classname, NULL)
-        && bit_eq_T_T (classname, assocgeomdependency->classname))
+        && classname
+           ? bit_eq_T_T (classname, assocgeomdependency->classname)
+           : !assocgeomdependency->classname)
       pass ();
     else
       {
@@ -34649,7 +34771,9 @@ static int test_ASSOCOBJECTACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocobjectactionparam, "ASSOCOBJECTACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocobjectactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocobjectactionparam->name)
+           : !assocobjectactionparam->name)
       pass ();
     else
       {
@@ -35032,7 +35156,9 @@ static int test_ASSOCOSNAPPOINTREFACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocosnappointrefactionparam, "ASSOCOSNAPPOINTREFACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocosnappointrefactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocosnappointrefactionparam->name)
+           : !assocosnappointrefactionparam->name)
       pass ();
     else
       {
@@ -35305,7 +35431,9 @@ static int test_ASSOCPATHACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocpathactionparam, "ASSOCPATHACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocpathactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocpathactionparam->name)
+           : !assocpathactionparam->name)
       pass ();
     else
       {
@@ -35783,7 +35911,9 @@ static int test_ASSOCPOINTREFACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocpointrefactionparam, "ASSOCPOINTREFACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocpointrefactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocpointrefactionparam->name)
+           : !assocpointrefactionparam->name)
       pass ();
     else
       {
@@ -36338,7 +36468,9 @@ static int test_ASSOCVALUEDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T assocdep_name;
     if (dwg_dynapi_entity_value (assocvaluedependency, "ASSOCVALUEDEPENDENCY", "assocdep.name", &assocdep_name, NULL)
-        && bit_eq_T_T (assocdep_name, assocvaluedependency->assocdep.name))
+        && assocdep_name
+           ? bit_eq_T_T (assocdep_name, assocvaluedependency->assocdep.name)
+           : !assocvaluedependency->assocdep.name)
       pass ();
     else
       {
@@ -36368,7 +36500,9 @@ static int test_ASSOCVALUEDEPENDENCY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocvaluedependency, "ASSOCVALUEDEPENDENCY", "name", &name, NULL)
-        && bit_eq_T_T (name, assocvaluedependency->name))
+        && name
+           ? bit_eq_T_T (name, assocvaluedependency->name)
+           : !assocvaluedependency->name)
       pass ();
     else
       {
@@ -36455,7 +36589,9 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T cached_value;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "cached_value", &cached_value, NULL)
-        && bit_eq_T_T (cached_value, assocvariable->cached_value))
+        && cached_value
+           ? bit_eq_T_T (cached_value, assocvariable->cached_value)
+           : !assocvariable->cached_value)
       pass ();
     else
       {
@@ -36495,7 +36631,9 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T desc;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "desc", &desc, NULL)
-        && bit_eq_T_T (desc, assocvariable->desc))
+        && desc
+           ? bit_eq_T_T (desc, assocvariable->desc)
+           : !assocvariable->desc)
       pass ();
     else
       {
@@ -36510,7 +36648,9 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T evaluator;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "evaluator", &evaluator, NULL)
-        && bit_eq_T_T (evaluator, assocvariable->evaluator))
+        && evaluator
+           ? bit_eq_T_T (evaluator, assocvariable->evaluator)
+           : !assocvariable->evaluator)
       pass ();
     else
       {
@@ -36525,7 +36665,9 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T expression;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "expression", &expression, NULL)
-        && bit_eq_T_T (expression, assocvariable->expression))
+        && expression
+           ? bit_eq_T_T (expression, assocvariable->expression)
+           : !assocvariable->expression)
       pass ();
     else
       {
@@ -36600,7 +36742,9 @@ static int test_ASSOCVARIABLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocvariable, "ASSOCVARIABLE", "name", &name, NULL)
-        && bit_eq_T_T (name, assocvariable->name))
+        && name
+           ? bit_eq_T_T (name, assocvariable->name)
+           : !assocvariable->name)
       pass ();
     else
       {
@@ -36815,7 +36959,9 @@ static int test_ASSOCVERTEXACTIONPARAM (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (assocvertexactionparam, "ASSOCVERTEXACTIONPARAM", "name", &name, NULL)
-        && bit_eq_T_T (name, assocvertexactionparam->name))
+        && name
+           ? bit_eq_T_T (name, assocvertexactionparam->name)
+           : !assocvertexactionparam->name)
       pass ();
     else
       {
@@ -37067,7 +37213,9 @@ static int test_BLOCKALIGNEDCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockalignedconstraintparameter, "BLOCKALIGNEDCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blockalignedconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blockalignedconstraintparameter->expr_description)
+           : !blockalignedconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -37082,7 +37230,9 @@ static int test_BLOCKALIGNEDCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockalignedconstraintparameter, "BLOCKALIGNEDCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blockalignedconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blockalignedconstraintparameter->expr_name)
+           : !blockalignedconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -37097,7 +37247,9 @@ static int test_BLOCKALIGNEDCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockalignedconstraintparameter, "BLOCKALIGNEDCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockalignedconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockalignedconstraintparameter->name)
+           : !blockalignedconstraintparameter->name)
       pass ();
     else
       {
@@ -37369,7 +37521,9 @@ static int test_BLOCKALIGNMENTGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockalignmentgrip, "BLOCKALIGNMENTGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockalignmentgrip->name))
+        && name
+           ? bit_eq_T_T (name, blockalignmentgrip->name)
+           : !blockalignmentgrip->name)
       pass ();
     else
       {
@@ -37533,7 +37687,9 @@ static int test_BLOCKALIGNMENTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockalignmentparameter, "BLOCKALIGNMENTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockalignmentparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockalignmentparameter->name)
+           : !blockalignmentparameter->name)
       pass ();
     else
       {
@@ -37801,7 +37957,9 @@ static int test_BLOCKANGULARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockangularconstraintparameter, "BLOCKANGULARCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blockangularconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blockangularconstraintparameter->expr_description)
+           : !blockangularconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -37816,7 +37974,9 @@ static int test_BLOCKANGULARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockangularconstraintparameter, "BLOCKANGULARCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blockangularconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blockangularconstraintparameter->expr_name)
+           : !blockangularconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -37831,7 +37991,9 @@ static int test_BLOCKANGULARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockangularconstraintparameter, "BLOCKANGULARCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockangularconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockangularconstraintparameter->name)
+           : !blockangularconstraintparameter->name)
       pass ();
     else
       {
@@ -38087,7 +38249,9 @@ static int test_BLOCKARRAYACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockarrayaction, "BLOCKARRAYACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockarrayaction->name))
+        && name
+           ? bit_eq_T_T (name, blockarrayaction->name)
+           : !blockarrayaction->name)
       pass ();
     else
       {
@@ -38257,7 +38421,9 @@ static int test_BLOCKBASEPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockbasepointparameter, "BLOCKBASEPOINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockbasepointparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockbasepointparameter->name)
+           : !blockbasepointparameter->name)
       pass ();
     else
       {
@@ -38475,7 +38641,9 @@ static int test_BLOCKDIAMETRICCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockdiametricconstraintparameter, "BLOCKDIAMETRICCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blockdiametricconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blockdiametricconstraintparameter->expr_description)
+           : !blockdiametricconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -38490,7 +38658,9 @@ static int test_BLOCKDIAMETRICCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockdiametricconstraintparameter, "BLOCKDIAMETRICCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blockdiametricconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blockdiametricconstraintparameter->expr_name)
+           : !blockdiametricconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -38505,7 +38675,9 @@ static int test_BLOCKDIAMETRICCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockdiametricconstraintparameter, "BLOCKDIAMETRICCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockdiametricconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockdiametricconstraintparameter->name)
+           : !blockdiametricconstraintparameter->name)
       pass ();
     else
       {
@@ -38791,7 +38963,9 @@ static int test_BLOCKFLIPACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockflipaction, "BLOCKFLIPACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockflipaction->name))
+        && name
+           ? bit_eq_T_T (name, blockflipaction->name)
+           : !blockflipaction->name)
       pass ();
     else
       {
@@ -38997,7 +39171,9 @@ static int test_BLOCKFLIPGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockflipgrip, "BLOCKFLIPGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockflipgrip->name))
+        && name
+           ? bit_eq_T_T (name, blockflipgrip->name)
+           : !blockflipgrip->name)
       pass ();
     else
       {
@@ -39076,7 +39252,9 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T base_state_label;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "base_state_label", &base_state_label, NULL)
-        && bit_eq_T_T (base_state_label, blockflipparameter->base_state_label))
+        && base_state_label
+           ? bit_eq_T_T (base_state_label, blockflipparameter->base_state_label)
+           : !blockflipparameter->base_state_label)
       pass ();
     else
       {
@@ -39214,7 +39392,9 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T flip_label;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "flip_label", &flip_label, NULL)
-        && bit_eq_T_T (flip_label, blockflipparameter->flip_label))
+        && flip_label
+           ? bit_eq_T_T (flip_label, blockflipparameter->flip_label)
+           : !blockflipparameter->flip_label)
       pass ();
     else
       {
@@ -39229,7 +39409,9 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T flip_label_desc;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "flip_label_desc", &flip_label_desc, NULL)
-        && bit_eq_T_T (flip_label_desc, blockflipparameter->flip_label_desc))
+        && flip_label_desc
+           ? bit_eq_T_T (flip_label_desc, blockflipparameter->flip_label_desc)
+           : !blockflipparameter->flip_label_desc)
       pass ();
     else
       {
@@ -39244,7 +39426,9 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T flipped_state_label;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "flipped_state_label", &flipped_state_label, NULL)
-        && bit_eq_T_T (flipped_state_label, blockflipparameter->flipped_state_label))
+        && flipped_state_label
+           ? bit_eq_T_T (flipped_state_label, blockflipparameter->flipped_state_label)
+           : !blockflipparameter->flipped_state_label)
       pass ();
     else
       {
@@ -39259,7 +39443,9 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockflipparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockflipparameter->name)
+           : !blockflipparameter->name)
       pass ();
     else
       {
@@ -39354,7 +39540,9 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T tooltip;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "tooltip", &tooltip, NULL)
-        && bit_eq_T_T (tooltip, blockflipparameter->tooltip))
+        && tooltip
+           ? bit_eq_T_T (tooltip, blockflipparameter->tooltip)
+           : !blockflipparameter->tooltip)
       pass ();
     else
       {
@@ -39411,7 +39599,9 @@ static int test_BLOCKGRIPLOCATIONCOMPONENT (const Dwg_Object *obj)
   {
     BITCODE_T grip_expr;
     if (dwg_dynapi_entity_value (blockgriplocationcomponent, "BLOCKGRIPLOCATIONCOMPONENT", "grip_expr", &grip_expr, NULL)
-        && bit_eq_T_T (grip_expr, blockgriplocationcomponent->grip_expr))
+        && grip_expr
+           ? bit_eq_T_T (grip_expr, blockgriplocationcomponent->grip_expr)
+           : !blockgriplocationcomponent->grip_expr)
       pass ();
     else
       {
@@ -39575,7 +39765,9 @@ static int test_BLOCKHORIZONTALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockhorizontalconstraintparameter, "BLOCKHORIZONTALCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blockhorizontalconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blockhorizontalconstraintparameter->expr_description)
+           : !blockhorizontalconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -39590,7 +39782,9 @@ static int test_BLOCKHORIZONTALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockhorizontalconstraintparameter, "BLOCKHORIZONTALCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blockhorizontalconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blockhorizontalconstraintparameter->expr_name)
+           : !blockhorizontalconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -39605,7 +39799,9 @@ static int test_BLOCKHORIZONTALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockhorizontalconstraintparameter, "BLOCKHORIZONTALCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockhorizontalconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockhorizontalconstraintparameter->name)
+           : !blockhorizontalconstraintparameter->name)
       pass ();
     else
       {
@@ -39865,7 +40061,9 @@ static int test_BLOCKLINEARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blocklinearconstraintparameter, "BLOCKLINEARCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blocklinearconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blocklinearconstraintparameter->expr_description)
+           : !blocklinearconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -39880,7 +40078,9 @@ static int test_BLOCKLINEARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blocklinearconstraintparameter, "BLOCKLINEARCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blocklinearconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blocklinearconstraintparameter->expr_name)
+           : !blocklinearconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -39895,7 +40095,9 @@ static int test_BLOCKLINEARCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklinearconstraintparameter, "BLOCKLINEARCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blocklinearconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blocklinearconstraintparameter->name)
+           : !blocklinearconstraintparameter->name)
       pass ();
     else
       {
@@ -40167,7 +40369,9 @@ static int test_BLOCKLINEARGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklineargrip, "BLOCKLINEARGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blocklineargrip->name))
+        && name
+           ? bit_eq_T_T (name, blocklineargrip->name)
+           : !blocklineargrip->name)
       pass ();
     else
       {
@@ -40300,7 +40504,9 @@ static int test_BLOCKLINEARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T distance_desc;
     if (dwg_dynapi_entity_value (blocklinearparameter, "BLOCKLINEARPARAMETER", "distance_desc", &distance_desc, NULL)
-        && bit_eq_T_T (distance_desc, blocklinearparameter->distance_desc))
+        && distance_desc
+           ? bit_eq_T_T (distance_desc, blocklinearparameter->distance_desc)
+           : !blocklinearparameter->distance_desc)
       pass ();
     else
       {
@@ -40315,7 +40521,9 @@ static int test_BLOCKLINEARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T distance_name;
     if (dwg_dynapi_entity_value (blocklinearparameter, "BLOCKLINEARPARAMETER", "distance_name", &distance_name, NULL)
-        && bit_eq_T_T (distance_name, blocklinearparameter->distance_name))
+        && distance_name
+           ? bit_eq_T_T (distance_name, blocklinearparameter->distance_name)
+           : !blocklinearparameter->distance_name)
       pass ();
     else
       {
@@ -40361,7 +40569,9 @@ static int test_BLOCKLINEARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklinearparameter, "BLOCKLINEARPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blocklinearparameter->name))
+        && name
+           ? bit_eq_T_T (name, blocklinearparameter->name)
+           : !blocklinearparameter->name)
       pass ();
     else
       {
@@ -40614,7 +40824,9 @@ static int test_BLOCKLOOKUPACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklookupaction, "BLOCKLOOKUPACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blocklookupaction->name))
+        && name
+           ? bit_eq_T_T (name, blocklookupaction->name)
+           : !blocklookupaction->name)
       pass ();
     else
       {
@@ -40850,7 +41062,9 @@ static int test_BLOCKLOOKUPGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklookupgrip, "BLOCKLOOKUPGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blocklookupgrip->name))
+        && name
+           ? bit_eq_T_T (name, blocklookupgrip->name)
+           : !blocklookupgrip->name)
       pass ();
     else
       {
@@ -40982,7 +41196,9 @@ static int test_BLOCKLOOKUPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T lookup_desc;
     if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "lookup_desc", &lookup_desc, NULL)
-        && bit_eq_T_T (lookup_desc, blocklookupparameter->lookup_desc))
+        && lookup_desc
+           ? bit_eq_T_T (lookup_desc, blocklookupparameter->lookup_desc)
+           : !blocklookupparameter->lookup_desc)
       pass ();
     else
       {
@@ -40997,7 +41213,9 @@ static int test_BLOCKLOOKUPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T lookup_name;
     if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "lookup_name", &lookup_name, NULL)
-        && bit_eq_T_T (lookup_name, blocklookupparameter->lookup_name))
+        && lookup_name
+           ? bit_eq_T_T (lookup_name, blocklookupparameter->lookup_name)
+           : !blocklookupparameter->lookup_name)
       pass ();
     else
       {
@@ -41012,7 +41230,9 @@ static int test_BLOCKLOOKUPPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blocklookupparameter, "BLOCKLOOKUPPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blocklookupparameter->name))
+        && name
+           ? bit_eq_T_T (name, blocklookupparameter->name)
+           : !blocklookupparameter->name)
       pass ();
     else
       {
@@ -41233,7 +41453,9 @@ static int test_BLOCKMOVEACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockmoveaction, "BLOCKMOVEACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockmoveaction->name))
+        && name
+           ? bit_eq_T_T (name, blockmoveaction->name)
+           : !blockmoveaction->name)
       pass ();
     else
       {
@@ -41349,7 +41571,9 @@ static int test_BLOCKPARAMDEPENDENCYBODY (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockparamdependencybody, "BLOCKPARAMDEPENDENCYBODY", "name", &name, NULL)
-        && bit_eq_T_T (name, blockparamdependencybody->name))
+        && name
+           ? bit_eq_T_T (name, blockparamdependencybody->name)
+           : !blockparamdependencybody->name)
       pass ();
     else
       {
@@ -41474,7 +41698,9 @@ static int test_BLOCKPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockpointparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockpointparameter->name)
+           : !blockpointparameter->name)
       pass ();
     else
       {
@@ -41512,7 +41738,9 @@ static int test_BLOCKPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T position_desc;
     if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "position_desc", &position_desc, NULL)
-        && bit_eq_T_T (position_desc, blockpointparameter->position_desc))
+        && position_desc
+           ? bit_eq_T_T (position_desc, blockpointparameter->position_desc)
+           : !blockpointparameter->position_desc)
       pass ();
     else
       {
@@ -41527,7 +41755,9 @@ static int test_BLOCKPOINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T position_name;
     if (dwg_dynapi_entity_value (blockpointparameter, "BLOCKPOINTPARAMETER", "position_name", &position_name, NULL)
-        && bit_eq_T_T (position_name, blockpointparameter->position_name))
+        && position_name
+           ? bit_eq_T_T (position_name, blockpointparameter->position_name)
+           : !blockpointparameter->position_name)
       pass ();
     else
       {
@@ -41711,7 +41941,9 @@ static int test_BLOCKPOLARGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpolargrip, "BLOCKPOLARGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockpolargrip->name))
+        && name
+           ? bit_eq_T_T (name, blockpolargrip->name)
+           : !blockpolargrip->name)
       pass ();
     else
       {
@@ -41752,7 +41984,9 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T angle_desc;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "angle_desc", &angle_desc, NULL)
-        && bit_eq_T_T (angle_desc, blockpolarparameter->angle_desc))
+        && angle_desc
+           ? bit_eq_T_T (angle_desc, blockpolarparameter->angle_desc)
+           : !blockpolarparameter->angle_desc)
       pass ();
     else
       {
@@ -41767,7 +42001,9 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T angle_name;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "angle_name", &angle_name, NULL)
-        && bit_eq_T_T (angle_name, blockpolarparameter->angle_name))
+        && angle_name
+           ? bit_eq_T_T (angle_name, blockpolarparameter->angle_name)
+           : !blockpolarparameter->angle_name)
       pass ();
     else
       {
@@ -41859,7 +42095,9 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T distance_desc;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "distance_desc", &distance_desc, NULL)
-        && bit_eq_T_T (distance_desc, blockpolarparameter->distance_desc))
+        && distance_desc
+           ? bit_eq_T_T (distance_desc, blockpolarparameter->distance_desc)
+           : !blockpolarparameter->distance_desc)
       pass ();
     else
       {
@@ -41874,7 +42112,9 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T distance_name;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "distance_name", &distance_name, NULL)
-        && bit_eq_T_T (distance_name, blockpolarparameter->distance_name))
+        && distance_name
+           ? bit_eq_T_T (distance_name, blockpolarparameter->distance_name)
+           : !blockpolarparameter->distance_name)
       pass ();
     else
       {
@@ -41928,7 +42168,9 @@ static int test_BLOCKPOLARPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpolarparameter, "BLOCKPOLARPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockpolarparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockpolarparameter->name)
+           : !blockpolarparameter->name)
       pass ();
     else
       {
@@ -42231,7 +42473,9 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockpolarstretchaction->name))
+        && name
+           ? bit_eq_T_T (name, blockpolarstretchaction->name)
+           : !blockpolarstretchaction->name)
       pass ();
     else
       {
@@ -42513,7 +42757,9 @@ static int test_BLOCKPROPERTIESTABLEGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockpropertiestablegrip, "BLOCKPROPERTIESTABLEGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockpropertiestablegrip->name))
+        && name
+           ? bit_eq_T_T (name, blockpropertiestablegrip->name)
+           : !blockpropertiestablegrip->name)
       pass ();
     else
       {
@@ -42677,7 +42923,9 @@ static int test_BLOCKRADIALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockradialconstraintparameter, "BLOCKRADIALCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blockradialconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blockradialconstraintparameter->expr_description)
+           : !blockradialconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -42692,7 +42940,9 @@ static int test_BLOCKRADIALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockradialconstraintparameter, "BLOCKRADIALCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blockradialconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blockradialconstraintparameter->expr_name)
+           : !blockradialconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -42707,7 +42957,9 @@ static int test_BLOCKRADIALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockradialconstraintparameter, "BLOCKRADIALCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockradialconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockradialconstraintparameter->name)
+           : !blockradialconstraintparameter->name)
       pass ();
     else
       {
@@ -43005,7 +43257,9 @@ static int test_BLOCKROTATEACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockrotateaction, "BLOCKROTATEACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockrotateaction->name))
+        && name
+           ? bit_eq_T_T (name, blockrotateaction->name)
+           : !blockrotateaction->name)
       pass ();
     else
       {
@@ -43204,7 +43458,9 @@ static int test_BLOCKROTATIONGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockrotationgrip, "BLOCKROTATIONGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockrotationgrip->name))
+        && name
+           ? bit_eq_T_T (name, blockrotationgrip->name)
+           : !blockrotationgrip->name)
       pass ();
     else
       {
@@ -43260,7 +43516,9 @@ static int test_BLOCKROTATIONPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T angle_desc;
     if (dwg_dynapi_entity_value (blockrotationparameter, "BLOCKROTATIONPARAMETER", "angle_desc", &angle_desc, NULL)
-        && bit_eq_T_T (angle_desc, blockrotationparameter->angle_desc))
+        && angle_desc
+           ? bit_eq_T_T (angle_desc, blockrotationparameter->angle_desc)
+           : !blockrotationparameter->angle_desc)
       pass ();
     else
       {
@@ -43275,7 +43533,9 @@ static int test_BLOCKROTATIONPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T angle_name;
     if (dwg_dynapi_entity_value (blockrotationparameter, "BLOCKROTATIONPARAMETER", "angle_name", &angle_name, NULL)
-        && bit_eq_T_T (angle_name, blockrotationparameter->angle_name))
+        && angle_name
+           ? bit_eq_T_T (angle_name, blockrotationparameter->angle_name)
+           : !blockrotationparameter->angle_name)
       pass ();
     else
       {
@@ -43406,7 +43666,9 @@ static int test_BLOCKROTATIONPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockrotationparameter, "BLOCKROTATIONPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockrotationparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockrotationparameter->name)
+           : !blockrotationparameter->name)
       pass ();
     else
       {
@@ -43647,7 +43909,9 @@ static int test_BLOCKSCALEACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockscaleaction, "BLOCKSCALEACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockscaleaction->name))
+        && name
+           ? bit_eq_T_T (name, blockscaleaction->name)
+           : !blockscaleaction->name)
       pass ();
     else
       {
@@ -43880,7 +44144,9 @@ static int test_BLOCKSTRETCHACTION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockstretchaction, "BLOCKSTRETCHACTION", "name", &name, NULL)
-        && bit_eq_T_T (name, blockstretchaction->name))
+        && name
+           ? bit_eq_T_T (name, blockstretchaction->name)
+           : !blockstretchaction->name)
       pass ();
     else
       {
@@ -44090,7 +44356,9 @@ static int test_BLOCKUSERPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr;
     if (dwg_dynapi_entity_value (blockuserparameter, "BLOCKUSERPARAMETER", "expr", &expr, NULL)
-        && bit_eq_T_T (expr, blockuserparameter->expr))
+        && expr
+           ? bit_eq_T_T (expr, blockuserparameter->expr)
+           : !blockuserparameter->expr)
       pass ();
     else
       {
@@ -44120,7 +44388,9 @@ static int test_BLOCKUSERPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockuserparameter, "BLOCKUSERPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockuserparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockuserparameter->name)
+           : !blockuserparameter->name)
       pass ();
     else
       {
@@ -44338,7 +44608,9 @@ static int test_BLOCKVERTICALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_description;
     if (dwg_dynapi_entity_value (blockverticalconstraintparameter, "BLOCKVERTICALCONSTRAINTPARAMETER", "expr_description", &expr_description, NULL)
-        && bit_eq_T_T (expr_description, blockverticalconstraintparameter->expr_description))
+        && expr_description
+           ? bit_eq_T_T (expr_description, blockverticalconstraintparameter->expr_description)
+           : !blockverticalconstraintparameter->expr_description)
       pass ();
     else
       {
@@ -44353,7 +44625,9 @@ static int test_BLOCKVERTICALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T expr_name;
     if (dwg_dynapi_entity_value (blockverticalconstraintparameter, "BLOCKVERTICALCONSTRAINTPARAMETER", "expr_name", &expr_name, NULL)
-        && bit_eq_T_T (expr_name, blockverticalconstraintparameter->expr_name))
+        && expr_name
+           ? bit_eq_T_T (expr_name, blockverticalconstraintparameter->expr_name)
+           : !blockverticalconstraintparameter->expr_name)
       pass ();
     else
       {
@@ -44368,7 +44642,9 @@ static int test_BLOCKVERTICALCONSTRAINTPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockverticalconstraintparameter, "BLOCKVERTICALCONSTRAINTPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockverticalconstraintparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockverticalconstraintparameter->name)
+           : !blockverticalconstraintparameter->name)
       pass ();
     else
       {
@@ -44640,7 +44916,9 @@ static int test_BLOCKVISIBILITYGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockvisibilitygrip, "BLOCKVISIBILITYGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockvisibilitygrip->name))
+        && name
+           ? bit_eq_T_T (name, blockvisibilitygrip->name)
+           : !blockvisibilitygrip->name)
       pass ();
     else
       {
@@ -44721,7 +44999,9 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T blockvisi_desc;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "blockvisi_desc", &blockvisi_desc, NULL)
-        && bit_eq_T_T (blockvisi_desc, blockvisibilityparameter->blockvisi_desc))
+        && blockvisi_desc
+           ? bit_eq_T_T (blockvisi_desc, blockvisibilityparameter->blockvisi_desc)
+           : !blockvisibilityparameter->blockvisi_desc)
       pass ();
     else
       {
@@ -44736,7 +45016,9 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T blockvisi_name;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "blockvisi_name", &blockvisi_name, NULL)
-        && bit_eq_T_T (blockvisi_name, blockvisibilityparameter->blockvisi_name))
+        && blockvisi_name
+           ? bit_eq_T_T (blockvisi_name, blockvisibilityparameter->blockvisi_name)
+           : !blockvisibilityparameter->blockvisi_name)
       pass ();
     else
       {
@@ -44812,7 +45094,9 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockvisibilityparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockvisibilityparameter->name)
+           : !blockvisibilityparameter->name)
       pass ();
     else
       {
@@ -45074,7 +45358,9 @@ static int test_BLOCKXYGRIP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockxygrip, "BLOCKXYGRIP", "name", &name, NULL)
-        && bit_eq_T_T (name, blockxygrip->name))
+        && name
+           ? bit_eq_T_T (name, blockxygrip->name)
+           : !blockxygrip->name)
       pass ();
     else
       {
@@ -45215,7 +45501,9 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "name", &name, NULL)
-        && bit_eq_T_T (name, blockxyparameter->name))
+        && name
+           ? bit_eq_T_T (name, blockxyparameter->name)
+           : !blockxyparameter->name)
       pass ();
     else
       {
@@ -45326,7 +45614,9 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T x_label;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "x_label", &x_label, NULL)
-        && bit_eq_T_T (x_label, blockxyparameter->x_label))
+        && x_label
+           ? bit_eq_T_T (x_label, blockxyparameter->x_label)
+           : !blockxyparameter->x_label)
       pass ();
     else
       {
@@ -45341,7 +45631,9 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T x_label_desc;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "x_label_desc", &x_label_desc, NULL)
-        && bit_eq_T_T (x_label_desc, blockxyparameter->x_label_desc))
+        && x_label_desc
+           ? bit_eq_T_T (x_label_desc, blockxyparameter->x_label_desc)
+           : !blockxyparameter->x_label_desc)
       pass ();
     else
       {
@@ -45379,7 +45671,9 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T y_label;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "y_label", &y_label, NULL)
-        && bit_eq_T_T (y_label, blockxyparameter->y_label))
+        && y_label
+           ? bit_eq_T_T (y_label, blockxyparameter->y_label)
+           : !blockxyparameter->y_label)
       pass ();
     else
       {
@@ -45394,7 +45688,9 @@ static int test_BLOCKXYPARAMETER (const Dwg_Object *obj)
   {
     BITCODE_T y_label_desc;
     if (dwg_dynapi_entity_value (blockxyparameter, "BLOCKXYPARAMETER", "y_label_desc", &y_label_desc, NULL)
-        && bit_eq_T_T (y_label_desc, blockxyparameter->y_label_desc))
+        && y_label_desc
+           ? bit_eq_T_T (y_label_desc, blockxyparameter->y_label_desc)
+           : !blockxyparameter->y_label_desc)
       pass ();
     else
       {
@@ -45623,7 +45919,9 @@ static int test_BLOCK_HEADER (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (block_header, "BLOCK_HEADER", "description", &description, NULL)
-        && bit_eq_T_T (description, block_header->description))
+        && description
+           ? bit_eq_T_T (description, block_header->description)
+           : !block_header->description)
       pass ();
     else
       {
@@ -45810,7 +46108,9 @@ static int test_BLOCK_HEADER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (block_header, "BLOCK_HEADER", "name", &name, NULL)
-        && bit_eq_T_T (name, block_header->name))
+        && name
+           ? bit_eq_T_T (name, block_header->name)
+           : !block_header->name)
       pass ();
     else
       {
@@ -45939,7 +46239,9 @@ static int test_BLOCK_HEADER (const Dwg_Object *obj)
   {
     BITCODE_T xref_pname;
     if (dwg_dynapi_entity_value (block_header, "BLOCK_HEADER", "xref_pname", &xref_pname, NULL)
-        && bit_eq_T_T (xref_pname, block_header->xref_pname))
+        && xref_pname
+           ? bit_eq_T_T (xref_pname, block_header->xref_pname)
+           : !block_header->xref_pname)
       pass ();
     else
       {
@@ -46447,7 +46749,9 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T connection_string;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "connection_string", &connection_string, NULL)
-        && bit_eq_T_T (connection_string, datalink->connection_string))
+        && connection_string
+           ? bit_eq_T_T (connection_string, datalink->connection_string)
+           : !datalink->connection_string)
       pass ();
     else
       {
@@ -46472,7 +46776,9 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T data_adapter;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "data_adapter", &data_adapter, NULL)
-        && bit_eq_T_T (data_adapter, datalink->data_adapter))
+        && data_adapter
+           ? bit_eq_T_T (data_adapter, datalink->data_adapter)
+           : !datalink->data_adapter)
       pass ();
     else
       {
@@ -46502,7 +46808,9 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "description", &description, NULL)
-        && bit_eq_T_T (description, datalink->description))
+        && description
+           ? bit_eq_T_T (description, datalink->description)
+           : !datalink->description)
       pass ();
     else
       {
@@ -46683,7 +46991,9 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T tooltip;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "tooltip", &tooltip, NULL)
-        && bit_eq_T_T (tooltip, datalink->tooltip))
+        && tooltip
+           ? bit_eq_T_T (tooltip, datalink->tooltip)
+           : !datalink->tooltip)
       pass ();
     else
       {
@@ -46713,7 +47023,9 @@ static int test_DATALINK (const Dwg_Object *obj)
   {
     BITCODE_T update_status;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "update_status", &update_status, NULL)
-        && bit_eq_T_T (update_status, datalink->update_status))
+        && update_status
+           ? bit_eq_T_T (update_status, datalink->update_status)
+           : !datalink->update_status)
       pass ();
     else
       {
@@ -46824,7 +47136,9 @@ static int test_DATATABLE (const Dwg_Object *obj)
   {
     BITCODE_T table_name;
     if (dwg_dynapi_entity_value (datatable, "DATATABLE", "table_name", &table_name, NULL)
-        && bit_eq_T_T (table_name, datatable->table_name))
+        && table_name
+           ? bit_eq_T_T (table_name, datatable->table_name)
+           : !datatable->table_name)
       pass ();
     else
       {
@@ -47027,7 +47341,9 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T desc;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "desc", &desc, NULL)
-        && bit_eq_T_T (desc, detailviewstyle->desc))
+        && desc
+           ? bit_eq_T_T (desc, detailviewstyle->desc)
+           : !detailviewstyle->desc)
       pass ();
     else
       {
@@ -47042,7 +47358,9 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T display_name;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "display_name", &display_name, NULL)
-        && bit_eq_T_T (display_name, detailviewstyle->display_name))
+        && display_name
+           ? bit_eq_T_T (display_name, detailviewstyle->display_name)
+           : !detailviewstyle->display_name)
       pass ();
     else
       {
@@ -47080,7 +47398,9 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T identifier_exclude_characters;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "identifier_exclude_characters", &identifier_exclude_characters, NULL)
-        && bit_eq_T_T (identifier_exclude_characters, detailviewstyle->identifier_exclude_characters))
+        && identifier_exclude_characters
+           ? bit_eq_T_T (identifier_exclude_characters, detailviewstyle->identifier_exclude_characters)
+           : !detailviewstyle->identifier_exclude_characters)
       pass ();
     else
       {
@@ -47246,7 +47566,9 @@ static int test_DETAILVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T viewlabel_pattern;
     if (dwg_dynapi_entity_value (detailviewstyle, "DETAILVIEWSTYLE", "viewlabel_pattern", &viewlabel_pattern, NULL)
-        && bit_eq_T_T (viewlabel_pattern, detailviewstyle->viewlabel_pattern))
+        && viewlabel_pattern
+           ? bit_eq_T_T (viewlabel_pattern, detailviewstyle->viewlabel_pattern)
+           : !detailviewstyle->viewlabel_pattern)
       pass ();
     else
       {
@@ -47439,7 +47761,9 @@ static int test_DICTIONARYVAR (const Dwg_Object *obj)
   {
     BITCODE_T strvalue;
     if (dwg_dynapi_entity_value (dictionaryvar, "DICTIONARYVAR", "strvalue", &strvalue, NULL)
-        && bit_eq_T_T (strvalue, dictionaryvar->strvalue))
+        && strvalue
+           ? bit_eq_T_T (strvalue, dictionaryvar->strvalue)
+           : !dictionaryvar->strvalue)
       pass ();
     else
       {
@@ -47748,7 +48072,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMALTMZS;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMALTMZS", &DIMALTMZS, NULL)
-        && bit_eq_T_T (DIMALTMZS, dimstyle->DIMALTMZS))
+        && DIMALTMZS
+           ? bit_eq_T_T (DIMALTMZS, dimstyle->DIMALTMZS)
+           : !dimstyle->DIMALTMZS)
       pass ();
     else
       {
@@ -47838,7 +48164,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMAPOST;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMAPOST", &DIMAPOST, NULL)
-        && bit_eq_T_T (DIMAPOST, dimstyle->DIMAPOST))
+        && DIMAPOST
+           ? bit_eq_T_T (DIMAPOST, dimstyle->DIMAPOST)
+           : !dimstyle->DIMAPOST)
       pass ();
     else
       {
@@ -47944,7 +48272,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_TV DIMBLK1_T;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMBLK1_T", &DIMBLK1_T, NULL)
-        && bit_eq_T_T (DIMBLK1_T, dimstyle->DIMBLK1_T))
+        && DIMBLK1_T
+           ? bit_eq_T_T (DIMBLK1_T, dimstyle->DIMBLK1_T)
+           : !dimstyle->DIMBLK1_T)
       pass ();
     else
       {
@@ -47967,7 +48297,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_TV DIMBLK2_T;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMBLK2_T", &DIMBLK2_T, NULL)
-        && bit_eq_T_T (DIMBLK2_T, dimstyle->DIMBLK2_T))
+        && DIMBLK2_T
+           ? bit_eq_T_T (DIMBLK2_T, dimstyle->DIMBLK2_T)
+           : !dimstyle->DIMBLK2_T)
       pass ();
     else
       {
@@ -47982,7 +48314,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_TV DIMBLK_T;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMBLK_T", &DIMBLK_T, NULL)
-        && bit_eq_T_T (DIMBLK_T, dimstyle->DIMBLK_T))
+        && DIMBLK_T
+           ? bit_eq_T_T (DIMBLK_T, dimstyle->DIMBLK_T)
+           : !dimstyle->DIMBLK_T)
       pass ();
     else
       {
@@ -48351,7 +48685,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMMZS;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMMZS", &DIMMZS, NULL)
-        && bit_eq_T_T (DIMMZS, dimstyle->DIMMZS))
+        && DIMMZS
+           ? bit_eq_T_T (DIMMZS, dimstyle->DIMMZS)
+           : !dimstyle->DIMMZS)
       pass ();
     else
       {
@@ -48366,7 +48702,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T DIMPOST;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "DIMPOST", &DIMPOST, NULL)
-        && bit_eq_T_T (DIMPOST, dimstyle->DIMPOST))
+        && DIMPOST
+           ? bit_eq_T_T (DIMPOST, dimstyle->DIMPOST)
+           : !dimstyle->DIMPOST)
       pass ();
     else
       {
@@ -48907,7 +49245,9 @@ static int test_DIMSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (dimstyle, "DIMSTYLE", "name", &name, NULL)
-        && bit_eq_T_T (name, dimstyle->name))
+        && name
+           ? bit_eq_T_T (name, dimstyle->name)
+           : !dimstyle->name)
       pass ();
     else
       {
@@ -49508,7 +49848,9 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T code;
     if (dwg_dynapi_entity_value (field, "FIELD", "code", &code, NULL)
-        && bit_eq_T_T (code, field->code))
+        && code
+           ? bit_eq_T_T (code, field->code)
+           : !field->code)
       pass ();
     else
       {
@@ -49538,7 +49880,9 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T evaluation_error_msg;
     if (dwg_dynapi_entity_value (field, "FIELD", "evaluation_error_msg", &evaluation_error_msg, NULL)
-        && bit_eq_T_T (evaluation_error_msg, field->evaluation_error_msg))
+        && evaluation_error_msg
+           ? bit_eq_T_T (evaluation_error_msg, field->evaluation_error_msg)
+           : !field->evaluation_error_msg)
       pass ();
     else
       {
@@ -49613,7 +49957,9 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_TV format;
     if (dwg_dynapi_entity_value (field, "FIELD", "format", &format, NULL)
-        && bit_eq_T_T (format, field->format))
+        && format
+           ? bit_eq_T_T (format, field->format)
+           : !field->format)
       pass ();
     else
       {
@@ -49628,7 +49974,9 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T id;
     if (dwg_dynapi_entity_value (field, "FIELD", "id", &id, NULL)
-        && bit_eq_T_T (id, field->id))
+        && id
+           ? bit_eq_T_T (id, field->id)
+           : !field->id)
       pass ();
     else
       {
@@ -49714,7 +50062,9 @@ static int test_FIELD (const Dwg_Object *obj)
   {
     BITCODE_T value_string;
     if (dwg_dynapi_entity_value (field, "FIELD", "value_string", &value_string, NULL)
-        && bit_eq_T_T (value_string, field->value_string))
+        && value_string
+           ? bit_eq_T_T (value_string, field->value_string)
+           : !field->value_string)
       pass ();
     else
       {
@@ -49858,7 +50208,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T coord_system_datum;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "coord_system_datum", &coord_system_datum, NULL)
-        && bit_eq_T_T (coord_system_datum, geodata->coord_system_datum))
+        && coord_system_datum
+           ? bit_eq_T_T (coord_system_datum, geodata->coord_system_datum)
+           : !geodata->coord_system_datum)
       pass ();
     else
       {
@@ -49873,7 +50225,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T coord_system_def;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "coord_system_def", &coord_system_def, NULL)
-        && bit_eq_T_T (coord_system_def, geodata->coord_system_def))
+        && coord_system_def
+           ? bit_eq_T_T (coord_system_def, geodata->coord_system_def)
+           : !geodata->coord_system_def)
       pass ();
     else
       {
@@ -49888,7 +50242,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T coord_system_wkt;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "coord_system_wkt", &coord_system_wkt, NULL)
-        && bit_eq_T_T (coord_system_wkt, geodata->coord_system_wkt))
+        && coord_system_wkt
+           ? bit_eq_T_T (coord_system_wkt, geodata->coord_system_wkt)
+           : !geodata->coord_system_wkt)
       pass ();
     else
       {
@@ -49941,7 +50297,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T geo_rss_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "geo_rss_tag", &geo_rss_tag, NULL)
-        && bit_eq_T_T (geo_rss_tag, geodata->geo_rss_tag))
+        && geo_rss_tag
+           ? bit_eq_T_T (geo_rss_tag, geodata->geo_rss_tag)
+           : !geodata->geo_rss_tag)
       pass ();
     else
       {
@@ -50075,7 +50433,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T observation_coverage_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "observation_coverage_tag", &observation_coverage_tag, NULL)
-        && bit_eq_T_T (observation_coverage_tag, geodata->observation_coverage_tag))
+        && observation_coverage_tag
+           ? bit_eq_T_T (observation_coverage_tag, geodata->observation_coverage_tag)
+           : !geodata->observation_coverage_tag)
       pass ();
     else
       {
@@ -50090,7 +50450,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T observation_from_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "observation_from_tag", &observation_from_tag, NULL)
-        && bit_eq_T_T (observation_from_tag, geodata->observation_from_tag))
+        && observation_from_tag
+           ? bit_eq_T_T (observation_from_tag, geodata->observation_from_tag)
+           : !geodata->observation_from_tag)
       pass ();
     else
       {
@@ -50105,7 +50467,9 @@ static int test_GEODATA (const Dwg_Object *obj)
   {
     BITCODE_T observation_to_tag;
     if (dwg_dynapi_entity_value (geodata, "GEODATA", "observation_to_tag", &observation_to_tag, NULL)
-        && bit_eq_T_T (observation_to_tag, geodata->observation_to_tag))
+        && observation_to_tag
+           ? bit_eq_T_T (observation_to_tag, geodata->observation_to_tag)
+           : !geodata->observation_to_tag)
       pass ();
     else
       {
@@ -50614,7 +50978,9 @@ static int test_GEOMAPIMAGE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "name", &name, NULL)
-        && bit_eq_T_T (name, geomapimage->name))
+        && name
+           ? bit_eq_T_T (name, geomapimage->name)
+           : !geomapimage->name)
       pass ();
     else
       {
@@ -51001,7 +51367,9 @@ static int test_GROUP (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (group, "GROUP", "name", &name, NULL)
-        && bit_eq_T_T (name, group->name))
+        && name
+           ? bit_eq_T_T (name, group->name)
+           : !group->name)
       pass ();
     else
       {
@@ -51132,7 +51500,9 @@ static int test_IBL_BACKGROUND (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (ibl_background, "IBL_BACKGROUND", "name", &name, NULL)
-        && bit_eq_T_T (name, ibl_background->name))
+        && name
+           ? bit_eq_T_T (name, ibl_background->name)
+           : !ibl_background->name)
       pass ();
     else
       {
@@ -51277,7 +51647,9 @@ static int test_IMAGEDEF (const Dwg_Object *obj)
   {
     BITCODE_T file_path;
     if (dwg_dynapi_entity_value (imagedef, "IMAGEDEF", "file_path", &file_path, NULL)
-        && bit_eq_T_T (file_path, imagedef->file_path))
+        && file_path
+           ? bit_eq_T_T (file_path, imagedef->file_path)
+           : !imagedef->file_path)
       pass ();
     else
       {
@@ -51420,7 +51792,9 @@ static int test_IMAGE_BACKGROUND (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (image_background, "IMAGE_BACKGROUND", "filename", &filename, NULL)
-        && bit_eq_T_T (filename, image_background->filename))
+        && filename
+           ? bit_eq_T_T (filename, image_background->filename)
+           : !image_background->filename)
       pass ();
     else
       {
@@ -51700,7 +52074,9 @@ static int test_LAYER (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (layer, "LAYER", "name", &name, NULL)
-        && bit_eq_T_T (name, layer->name))
+        && name
+           ? bit_eq_T_T (name, layer->name)
+           : !layer->name)
       pass ();
     else
       {
@@ -52104,7 +52480,9 @@ static int test_LAYOUT (const Dwg_Object *obj)
   {
     BITCODE_T layout_name;
     if (dwg_dynapi_entity_value (layout, "LAYOUT", "layout_name", &layout_name, NULL)
-        && bit_eq_T_T (layout_name, layout->layout_name))
+        && layout_name
+           ? bit_eq_T_T (layout_name, layout->layout_name)
+           : !layout->layout_name)
       pass ();
     else
       {
@@ -52469,7 +52847,9 @@ static int test_LTYPE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (ltype, "LTYPE", "description", &description, NULL)
-        && bit_eq_T_T (description, ltype->description))
+        && description
+           ? bit_eq_T_T (description, ltype->description)
+           : !ltype->description)
       pass ();
     else
       {
@@ -52559,7 +52939,9 @@ static int test_LTYPE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (ltype, "LTYPE", "name", &name, NULL)
-        && bit_eq_T_T (name, ltype->name))
+        && name
+           ? bit_eq_T_T (name, ltype->name)
+           : !ltype->name)
       pass ();
     else
       {
@@ -52804,7 +53186,9 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "description", &description, NULL)
-        && bit_eq_T_T (description, material->description))
+        && description
+           ? bit_eq_T_T (description, material->description)
+           : !material->description)
       pass ();
     else
       {
@@ -52835,7 +53219,9 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T genprocname;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "genprocname", &genprocname, NULL)
-        && bit_eq_T_T (genprocname, material->genprocname))
+        && genprocname
+           ? bit_eq_T_T (genprocname, material->genprocname)
+           : !material->genprocname)
       pass ();
     else
       {
@@ -52933,7 +53319,9 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T genprocvaltext;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "genprocvaltext", &genprocvaltext, NULL)
-        && bit_eq_T_T (genprocvaltext, material->genprocvaltext))
+        && genprocvaltext
+           ? bit_eq_T_T (genprocvaltext, material->genprocvaltext)
+           : !material->genprocvaltext)
       pass ();
     else
       {
@@ -53033,7 +53421,9 @@ static int test_MATERIAL (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (material, "MATERIAL", "name", &name, NULL)
-        && bit_eq_T_T (name, material->name))
+        && name
+           ? bit_eq_T_T (name, material->name)
+           : !material->name)
       pass ();
     else
       {
@@ -53294,7 +53684,9 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "description", &description, NULL)
-        && bit_eq_T_T (description, mentalrayrendersettings->description))
+        && description
+           ? bit_eq_T_T (description, mentalrayrendersettings->description)
+           : !mentalrayrendersettings->description)
       pass ();
     else
       {
@@ -53444,7 +53836,9 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && bit_eq_T_T (environ_image_filename, mentalrayrendersettings->environ_image_filename))
+        && environ_image_filename
+           ? bit_eq_T_T (environ_image_filename, mentalrayrendersettings->environ_image_filename)
+           : !mentalrayrendersettings->environ_image_filename)
       pass ();
     else
       {
@@ -53714,7 +54108,9 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T mr_description;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "mr_description", &mr_description, NULL)
-        && bit_eq_T_T (mr_description, mentalrayrendersettings->mr_description))
+        && mr_description
+           ? bit_eq_T_T (mr_description, mentalrayrendersettings->mr_description)
+           : !mentalrayrendersettings->mr_description)
       pass ();
     else
       {
@@ -53744,7 +54140,9 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "name", &name, NULL)
-        && bit_eq_T_T (name, mentalrayrendersettings->name))
+        && name
+           ? bit_eq_T_T (name, mentalrayrendersettings->name)
+           : !mentalrayrendersettings->name)
       pass ();
     else
       {
@@ -54369,7 +54767,9 @@ static int test_MLEADERSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (mleaderstyle, "MLEADERSTYLE", "description", &description, NULL)
-        && bit_eq_T_T (description, mleaderstyle->description))
+        && description
+           ? bit_eq_T_T (description, mleaderstyle->description)
+           : !mleaderstyle->description)
       pass ();
     else
       {
@@ -54670,7 +55070,9 @@ static int test_MLEADERSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T text_default;
     if (dwg_dynapi_entity_value (mleaderstyle, "MLEADERSTYLE", "text_default", &text_default, NULL)
-        && bit_eq_T_T (text_default, mleaderstyle->text_default))
+        && text_default
+           ? bit_eq_T_T (text_default, mleaderstyle->text_default)
+           : !mleaderstyle->text_default)
       pass ();
     else
       {
@@ -54786,7 +55188,9 @@ static int test_MLINESTYLE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (mlinestyle, "MLINESTYLE", "description", &description, NULL)
-        && bit_eq_T_T (description, mlinestyle->description))
+        && description
+           ? bit_eq_T_T (description, mlinestyle->description)
+           : !mlinestyle->description)
       pass ();
     else
       {
@@ -54849,7 +55253,9 @@ static int test_MLINESTYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mlinestyle, "MLINESTYLE", "name", &name, NULL)
-        && bit_eq_T_T (name, mlinestyle->name))
+        && name
+           ? bit_eq_T_T (name, mlinestyle->name)
+           : !mlinestyle->name)
       pass ();
     else
       {
@@ -55472,7 +55878,9 @@ static int test_NAVISWORKSMODELDEF (const Dwg_Object *obj)
   {
     BITCODE_T path;
     if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "path", &path, NULL)
-        && bit_eq_T_T (path, navisworksmodeldef->path))
+        && path
+           ? bit_eq_T_T (path, navisworksmodeldef->path)
+           : !navisworksmodeldef->path)
       pass ();
     else
       {
@@ -55877,7 +56285,9 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T canonical_media_name;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "canonical_media_name", &canonical_media_name, NULL)
-        && bit_eq_T_T (canonical_media_name, plotsettings->canonical_media_name))
+        && canonical_media_name
+           ? bit_eq_T_T (canonical_media_name, plotsettings->canonical_media_name)
+           : !plotsettings->canonical_media_name)
       pass ();
     else
       {
@@ -55945,7 +56355,9 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T paper_size;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "paper_size", &paper_size, NULL)
-        && bit_eq_T_T (paper_size, plotsettings->paper_size))
+        && paper_size
+           ? bit_eq_T_T (paper_size, plotsettings->paper_size)
+           : !plotsettings->paper_size)
       pass ();
     else
       {
@@ -56090,7 +56502,9 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T plotview_name;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "plotview_name", &plotview_name, NULL)
-        && bit_eq_T_T (plotview_name, plotsettings->plotview_name))
+        && plotview_name
+           ? bit_eq_T_T (plotview_name, plotsettings->plotview_name)
+           : !plotsettings->plotview_name)
       pass ();
     else
       {
@@ -56105,7 +56519,9 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T printer_cfg_file;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "printer_cfg_file", &printer_cfg_file, NULL)
-        && bit_eq_T_T (printer_cfg_file, plotsettings->printer_cfg_file))
+        && printer_cfg_file
+           ? bit_eq_T_T (printer_cfg_file, plotsettings->printer_cfg_file)
+           : !plotsettings->printer_cfg_file)
       pass ();
     else
       {
@@ -56218,7 +56634,9 @@ static int test_PLOTSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T stylesheet;
     if (dwg_dynapi_entity_value (plotsettings, "PLOTSETTINGS", "stylesheet", &stylesheet, NULL)
-        && bit_eq_T_T (stylesheet, plotsettings->stylesheet))
+        && stylesheet
+           ? bit_eq_T_T (stylesheet, plotsettings->stylesheet)
+           : !plotsettings->stylesheet)
       pass ();
     else
       {
@@ -56301,7 +56719,9 @@ static int test_POINTCLOUDCOLORMAP (const Dwg_Object *obj)
   {
     BITCODE_T def_classification_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudcolormap, "POINTCLOUDCOLORMAP", "def_classification_colorscheme", &def_classification_colorscheme, NULL)
-        && bit_eq_T_T (def_classification_colorscheme, pointcloudcolormap->def_classification_colorscheme))
+        && def_classification_colorscheme
+           ? bit_eq_T_T (def_classification_colorscheme, pointcloudcolormap->def_classification_colorscheme)
+           : !pointcloudcolormap->def_classification_colorscheme)
       pass ();
     else
       {
@@ -56316,7 +56736,9 @@ static int test_POINTCLOUDCOLORMAP (const Dwg_Object *obj)
   {
     BITCODE_T def_elevation_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudcolormap, "POINTCLOUDCOLORMAP", "def_elevation_colorscheme", &def_elevation_colorscheme, NULL)
-        && bit_eq_T_T (def_elevation_colorscheme, pointcloudcolormap->def_elevation_colorscheme))
+        && def_elevation_colorscheme
+           ? bit_eq_T_T (def_elevation_colorscheme, pointcloudcolormap->def_elevation_colorscheme)
+           : !pointcloudcolormap->def_elevation_colorscheme)
       pass ();
     else
       {
@@ -56331,7 +56753,9 @@ static int test_POINTCLOUDCOLORMAP (const Dwg_Object *obj)
   {
     BITCODE_T def_intensity_colorscheme;
     if (dwg_dynapi_entity_value (pointcloudcolormap, "POINTCLOUDCOLORMAP", "def_intensity_colorscheme", &def_intensity_colorscheme, NULL)
-        && bit_eq_T_T (def_intensity_colorscheme, pointcloudcolormap->def_intensity_colorscheme))
+        && def_intensity_colorscheme
+           ? bit_eq_T_T (def_intensity_colorscheme, pointcloudcolormap->def_intensity_colorscheme)
+           : !pointcloudcolormap->def_intensity_colorscheme)
       pass ();
     else
       {
@@ -56471,7 +56895,9 @@ static int test_POINTCLOUDDEF (const Dwg_Object *obj)
   {
     BITCODE_T source_filename;
     if (dwg_dynapi_entity_value (pointclouddef, "POINTCLOUDDEF", "source_filename", &source_filename, NULL)
-        && bit_eq_T_T (source_filename, pointclouddef->source_filename))
+        && source_filename
+           ? bit_eq_T_T (source_filename, pointclouddef->source_filename)
+           : !pointclouddef->source_filename)
       pass ();
     else
       {
@@ -56573,7 +56999,9 @@ static int test_POINTCLOUDDEFEX (const Dwg_Object *obj)
   {
     BITCODE_T source_filename;
     if (dwg_dynapi_entity_value (pointclouddefex, "POINTCLOUDDEFEX", "source_filename", &source_filename, NULL)
-        && bit_eq_T_T (source_filename, pointclouddefex->source_filename))
+        && source_filename
+           ? bit_eq_T_T (source_filename, pointclouddefex->source_filename)
+           : !pointclouddefex->source_filename)
       pass ();
     else
       {
@@ -57129,7 +57557,9 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "description", &description, NULL)
-        && bit_eq_T_T (description, rapidrtrendersettings->description))
+        && description
+           ? bit_eq_T_T (description, rapidrtrendersettings->description)
+           : !rapidrtrendersettings->description)
       pass ();
     else
       {
@@ -57174,7 +57604,9 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && bit_eq_T_T (environ_image_filename, rapidrtrendersettings->environ_image_filename))
+        && environ_image_filename
+           ? bit_eq_T_T (environ_image_filename, rapidrtrendersettings->environ_image_filename)
+           : !rapidrtrendersettings->environ_image_filename)
       pass ();
     else
       {
@@ -57294,7 +57726,9 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "name", &name, NULL)
-        && bit_eq_T_T (name, rapidrtrendersettings->name))
+        && name
+           ? bit_eq_T_T (name, rapidrtrendersettings->name)
+           : !rapidrtrendersettings->name)
       pass ();
     else
       {
@@ -57646,7 +58080,9 @@ static int test_RENDERENTRY (const Dwg_Object *obj)
   {
     BITCODE_T image_file_name;
     if (dwg_dynapi_entity_value (renderentry, "RENDERENTRY", "image_file_name", &image_file_name, NULL)
-        && bit_eq_T_T (image_file_name, renderentry->image_file_name))
+        && image_file_name
+           ? bit_eq_T_T (image_file_name, renderentry->image_file_name)
+           : !renderentry->image_file_name)
       pass ();
     else
       {
@@ -57714,7 +58150,9 @@ static int test_RENDERENTRY (const Dwg_Object *obj)
   {
     BITCODE_T preset_name;
     if (dwg_dynapi_entity_value (renderentry, "RENDERENTRY", "preset_name", &preset_name, NULL)
-        && bit_eq_T_T (preset_name, renderentry->preset_name))
+        && preset_name
+           ? bit_eq_T_T (preset_name, renderentry->preset_name)
+           : !renderentry->preset_name)
       pass ();
     else
       {
@@ -57864,7 +58302,9 @@ static int test_RENDERENTRY (const Dwg_Object *obj)
   {
     BITCODE_T view_name;
     if (dwg_dynapi_entity_value (renderentry, "RENDERENTRY", "view_name", &view_name, NULL)
-        && bit_eq_T_T (view_name, renderentry->view_name))
+        && view_name
+           ? bit_eq_T_T (view_name, renderentry->view_name)
+           : !renderentry->view_name)
       pass ();
     else
       {
@@ -57927,7 +58367,9 @@ static int test_RENDERENVIRONMENT (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (renderenvironment, "RENDERENVIRONMENT", "environ_image_filename", &environ_image_filename, NULL)
-        && bit_eq_T_T (environ_image_filename, renderenvironment->environ_image_filename))
+        && environ_image_filename
+           ? bit_eq_T_T (environ_image_filename, renderenvironment->environ_image_filename)
+           : !renderenvironment->environ_image_filename)
       pass ();
     else
       {
@@ -58231,7 +58673,9 @@ static int test_RENDERGLOBAL (const Dwg_Object *obj)
   {
     BITCODE_T save_filename;
     if (dwg_dynapi_entity_value (renderglobal, "RENDERGLOBAL", "save_filename", &save_filename, NULL)
-        && bit_eq_T_T (save_filename, renderglobal->save_filename))
+        && save_filename
+           ? bit_eq_T_T (save_filename, renderglobal->save_filename)
+           : !renderglobal->save_filename)
       pass ();
     else
       {
@@ -58294,7 +58738,9 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "description", &description, NULL)
-        && bit_eq_T_T (description, rendersettings->description))
+        && description
+           ? bit_eq_T_T (description, rendersettings->description)
+           : !rendersettings->description)
       pass ();
     else
       {
@@ -58339,7 +58785,9 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T environ_image_filename;
     if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && bit_eq_T_T (environ_image_filename, rendersettings->environ_image_filename))
+        && environ_image_filename
+           ? bit_eq_T_T (environ_image_filename, rendersettings->environ_image_filename)
+           : !rendersettings->environ_image_filename)
       pass ();
     else
       {
@@ -58399,7 +58847,9 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "name", &name, NULL)
-        && bit_eq_T_T (name, rendersettings->name))
+        && name
+           ? bit_eq_T_T (name, rendersettings->name)
+           : !rendersettings->name)
       pass ();
     else
       {
@@ -58485,7 +58935,9 @@ static int test_SCALE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (scale, "SCALE", "name", &name, NULL)
-        && bit_eq_T_T (name, scale->name))
+        && name
+           ? bit_eq_T_T (name, scale->name)
+           : !scale->name)
       pass ();
     else
       {
@@ -58669,7 +59121,9 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T desc;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "desc", &desc, NULL)
-        && bit_eq_T_T (desc, sectionviewstyle->desc))
+        && desc
+           ? bit_eq_T_T (desc, sectionviewstyle->desc)
+           : !sectionviewstyle->desc)
       pass ();
     else
       {
@@ -58684,7 +59138,9 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T display_name;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "display_name", &display_name, NULL)
-        && bit_eq_T_T (display_name, sectionviewstyle->display_name))
+        && display_name
+           ? bit_eq_T_T (display_name, sectionviewstyle->display_name)
+           : !sectionviewstyle->display_name)
       pass ();
     else
       {
@@ -58770,7 +59226,9 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T hatch_pattern;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "hatch_pattern", &hatch_pattern, NULL)
-        && bit_eq_T_T (hatch_pattern, sectionviewstyle->hatch_pattern))
+        && hatch_pattern
+           ? bit_eq_T_T (hatch_pattern, sectionviewstyle->hatch_pattern)
+           : !sectionviewstyle->hatch_pattern)
       pass ();
     else
       {
@@ -58822,7 +59280,9 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T identifier_exclude_characters;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "identifier_exclude_characters", &identifier_exclude_characters, NULL)
-        && bit_eq_T_T (identifier_exclude_characters, sectionviewstyle->identifier_exclude_characters))
+        && identifier_exclude_characters
+           ? bit_eq_T_T (identifier_exclude_characters, sectionviewstyle->identifier_exclude_characters)
+           : !sectionviewstyle->identifier_exclude_characters)
       pass ();
     else
       {
@@ -59047,7 +59507,9 @@ static int test_SECTIONVIEWSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T viewlabel_pattern;
     if (dwg_dynapi_entity_value (sectionviewstyle, "SECTIONVIEWSTYLE", "viewlabel_pattern", &viewlabel_pattern, NULL)
-        && bit_eq_T_T (viewlabel_pattern, sectionviewstyle->viewlabel_pattern))
+        && viewlabel_pattern
+           ? bit_eq_T_T (viewlabel_pattern, sectionviewstyle->viewlabel_pattern)
+           : !sectionviewstyle->viewlabel_pattern)
       pass ();
     else
       {
@@ -59720,7 +60182,9 @@ static int test_STYLE (const Dwg_Object *obj)
   {
     BITCODE_T bigfont_file;
     if (dwg_dynapi_entity_value (style, "STYLE", "bigfont_file", &bigfont_file, NULL)
-        && bit_eq_T_T (bigfont_file, style->bigfont_file))
+        && bigfont_file
+           ? bit_eq_T_T (bigfont_file, style->bigfont_file)
+           : !style->bigfont_file)
       pass ();
     else
       {
@@ -59750,7 +60214,9 @@ static int test_STYLE (const Dwg_Object *obj)
   {
     BITCODE_T font_file;
     if (dwg_dynapi_entity_value (style, "STYLE", "font_file", &font_file, NULL)
-        && bit_eq_T_T (font_file, style->font_file))
+        && font_file
+           ? bit_eq_T_T (font_file, style->font_file)
+           : !style->font_file)
       pass ();
     else
       {
@@ -59870,7 +60336,9 @@ static int test_STYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (style, "STYLE", "name", &name, NULL)
-        && bit_eq_T_T (name, style->name))
+        && name
+           ? bit_eq_T_T (name, style->name)
+           : !style->name)
       pass ();
     else
       {
@@ -60254,7 +60722,9 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "description", &description, NULL)
-        && bit_eq_T_T (description, sunstudy->description))
+        && description
+           ? bit_eq_T_T (description, sunstudy->description)
+           : !sunstudy->description)
       pass ();
     else
       {
@@ -60475,7 +60945,9 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T setup_name;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "setup_name", &setup_name, NULL)
-        && bit_eq_T_T (setup_name, sunstudy->setup_name))
+        && setup_name
+           ? bit_eq_T_T (setup_name, sunstudy->setup_name)
+           : !sunstudy->setup_name)
       pass ();
     else
       {
@@ -60505,7 +60977,9 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T sheet_set_name;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "sheet_set_name", &sheet_set_name, NULL)
-        && bit_eq_T_T (sheet_set_name, sunstudy->sheet_set_name))
+        && sheet_set_name
+           ? bit_eq_T_T (sheet_set_name, sunstudy->sheet_set_name)
+           : !sunstudy->sheet_set_name)
       pass ();
     else
       {
@@ -60520,7 +60994,9 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   {
     BITCODE_T sheet_subset_name;
     if (dwg_dynapi_entity_value (sunstudy, "SUNSTUDY", "sheet_subset_name", &sheet_subset_name, NULL)
-        && bit_eq_T_T (sheet_subset_name, sunstudy->sheet_subset_name))
+        && sheet_subset_name
+           ? bit_eq_T_T (sheet_subset_name, sunstudy->sheet_subset_name)
+           : !sunstudy->sheet_subset_name)
       pass ();
     else
       {
@@ -60870,7 +61346,9 @@ static int test_TABLESTYLE (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (tablestyle, "TABLESTYLE", "name", &name, NULL)
-        && bit_eq_T_T (name, tablestyle->name))
+        && name
+           ? bit_eq_T_T (name, tablestyle->name)
+           : !tablestyle->name)
       pass ();
     else
       {
@@ -61391,7 +61869,9 @@ static int test_UCS (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (ucs, "UCS", "name", &name, NULL)
-        && bit_eq_T_T (name, ucs->name))
+        && name
+           ? bit_eq_T_T (name, ucs->name)
+           : !ucs->name)
       pass ();
     else
       {
@@ -61974,7 +62454,9 @@ static int test_VIEW (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (view, "VIEW", "name", &name, NULL)
-        && bit_eq_T_T (name, view->name))
+        && name
+           ? bit_eq_T_T (name, view->name)
+           : !view->name)
       pass ();
     else
       {
@@ -63084,7 +63566,9 @@ static int test_VISUALSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T description;
     if (dwg_dynapi_entity_value (visualstyle, "VISUALSTYLE", "description", &description, NULL)
-        && bit_eq_T_T (description, visualstyle->description))
+        && description
+           ? bit_eq_T_T (description, visualstyle->description)
+           : !visualstyle->description)
       pass ();
     else
       {
@@ -64031,7 +64515,9 @@ static int test_VISUALSTYLE (const Dwg_Object *obj)
   {
     BITCODE_T strokes;
     if (dwg_dynapi_entity_value (visualstyle, "VISUALSTYLE", "strokes", &strokes, NULL)
-        && bit_eq_T_T (strokes, visualstyle->strokes))
+        && strokes
+           ? bit_eq_T_T (strokes, visualstyle->strokes)
+           : !visualstyle->strokes)
       pass ();
     else
       {
@@ -64570,7 +65056,9 @@ static int test_VPORT (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (vport, "VPORT", "name", &name, NULL)
-        && bit_eq_T_T (name, vport->name))
+        && name
+           ? bit_eq_T_T (name, vport->name)
+           : !vport->name)
       pass ();
     else
       {
@@ -64980,7 +65468,9 @@ static int test_VX_TABLE_RECORD (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (vx_table_record, "VX_TABLE_RECORD", "name", &name, NULL)
-        && bit_eq_T_T (name, vx_table_record->name))
+        && name
+           ? bit_eq_T_T (name, vx_table_record->name)
+           : !vx_table_record->name)
       pass ();
     else
       {
@@ -65252,7 +65742,9 @@ static int test_PDFDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (pdfdefinition, "PDFDEFINITION", "filename", &filename, NULL)
-        && bit_eq_T_T (filename, pdfdefinition->filename))
+        && filename
+           ? bit_eq_T_T (filename, pdfdefinition->filename)
+           : !pdfdefinition->filename)
       pass ();
     else
       {
@@ -65267,7 +65759,9 @@ static int test_PDFDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (pdfdefinition, "PDFDEFINITION", "name", &name, NULL)
-        && bit_eq_T_T (name, pdfdefinition->name))
+        && name
+           ? bit_eq_T_T (name, pdfdefinition->name)
+           : !pdfdefinition->name)
       pass ();
     else
       {
@@ -65300,7 +65794,9 @@ static int test_DGNDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (dgndefinition, "DGNDEFINITION", "filename", &filename, NULL)
-        && bit_eq_T_T (filename, dgndefinition->filename))
+        && filename
+           ? bit_eq_T_T (filename, dgndefinition->filename)
+           : !dgndefinition->filename)
       pass ();
     else
       {
@@ -65315,7 +65811,9 @@ static int test_DGNDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (dgndefinition, "DGNDEFINITION", "name", &name, NULL)
-        && bit_eq_T_T (name, dgndefinition->name))
+        && name
+           ? bit_eq_T_T (name, dgndefinition->name)
+           : !dgndefinition->name)
       pass ();
     else
       {
@@ -65348,7 +65846,9 @@ static int test_DWFDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T filename;
     if (dwg_dynapi_entity_value (dwfdefinition, "DWFDEFINITION", "filename", &filename, NULL)
-        && bit_eq_T_T (filename, dwfdefinition->filename))
+        && filename
+           ? bit_eq_T_T (filename, dwfdefinition->filename)
+           : !dwfdefinition->filename)
       pass ();
     else
       {
@@ -65363,7 +65863,9 @@ static int test_DWFDEFINITION (const Dwg_Object *obj)
   {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (dwfdefinition, "DWFDEFINITION", "name", &name, NULL)
-        && bit_eq_T_T (name, dwfdefinition->name))
+        && name
+           ? bit_eq_T_T (name, dwfdefinition->name)
+           : !dwfdefinition->name)
       pass ();
     else
       {
@@ -65396,7 +65898,9 @@ static int test_ASSOCARRAYMODIFYPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarraymodifyparameters, "ASSOCARRAYMODIFYPARAMETERS", "classname", &classname, NULL)
-        && bit_eq_T_T (classname, assocarraymodifyparameters->classname))
+        && classname
+           ? bit_eq_T_T (classname, assocarraymodifyparameters->classname)
+           : !assocarraymodifyparameters->classname)
       pass ();
     else
       {
@@ -65429,7 +65933,9 @@ static int test_ASSOCARRAYPATHPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarraypathparameters, "ASSOCARRAYPATHPARAMETERS", "classname", &classname, NULL)
-        && bit_eq_T_T (classname, assocarraypathparameters->classname))
+        && classname
+           ? bit_eq_T_T (classname, assocarraypathparameters->classname)
+           : !assocarraypathparameters->classname)
       pass ();
     else
       {
@@ -65462,7 +65968,9 @@ static int test_ASSOCARRAYPOLARPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarraypolarparameters, "ASSOCARRAYPOLARPARAMETERS", "classname", &classname, NULL)
-        && bit_eq_T_T (classname, assocarraypolarparameters->classname))
+        && classname
+           ? bit_eq_T_T (classname, assocarraypolarparameters->classname)
+           : !assocarraypolarparameters->classname)
       pass ();
     else
       {
@@ -65495,7 +66003,9 @@ static int test_ASSOCARRAYRECTANGULARPARAMETERS (const Dwg_Object *obj)
   {
     BITCODE_T classname;
     if (dwg_dynapi_entity_value (assocarrayrectangularparameters, "ASSOCARRAYRECTANGULARPARAMETERS", "classname", &classname, NULL)
-        && bit_eq_T_T (classname, assocarrayrectangularparameters->classname))
+        && classname
+           ? bit_eq_T_T (classname, assocarrayrectangularparameters->classname)
+           : !assocarrayrectangularparameters->classname)
       pass ();
     else
       {
