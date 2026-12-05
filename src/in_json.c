@@ -1528,11 +1528,14 @@ json_CLASSES (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   LOG_TRACE ("\n%s pos:%d [%d members]\n--------------------\n", section,
              tokens->index, size);
   tokens->index++;
-  if (dwg->num_classes == 0)
-    dwg->dwg_class = (Dwg_Class *)calloc (size, sizeof (Dwg_Class));
-  else
-    dwg->dwg_class = (Dwg_Class *)realloc (
-        dwg->dwg_class, (dwg->num_classes + size) * sizeof (Dwg_Class));
+  // no classes yet. But a previous empty CLASSES section, or one with only
+  // invalid classes left its array
+  if (dwg->dwg_class)
+    {
+      free (dwg->dwg_class);
+      dwg->dwg_class = NULL;
+    }
+  dwg->dwg_class = (Dwg_Class *)calloc (size, sizeof (Dwg_Class));
   if (!dwg->dwg_class)
     {
       LOG_ERROR ("Out of memory");
