@@ -3017,8 +3017,9 @@ typedef struct _dwg_entity_INSERT
   BITCODE_RD  col_spacing;
   BITCODE_RD  row_spacing;
   BITCODE_TV  block_name; /* pre-R2.0 */
+  BITCODE_H   viewport;   /* only with an ACIDBLOCKREFERENCE */
 } Dwg_Entity_INSERT;
-/* Inventor's AcIdBlockReference. Same layout as INSERT */
+/* Inventor's AcIdBlockReference. An INSERT with the viewport of its view */
 typedef struct _dwg_entity_INSERT Dwg_Entity_ACIDBLOCKREFERENCE;
 
 /**

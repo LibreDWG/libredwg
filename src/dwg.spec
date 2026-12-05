@@ -819,10 +819,14 @@ DWG_ENTITY (INSERT)
   #include "insert.spec"
 DWG_ENTITY_END
 
-/* Inventor's AcIdBlockReference: an AcDbBlockReference, same layout as INSERT.
-   It also has the INSERT attribs chain. */
+/* Inventor's AcIdBlockReference: an AcDbBlockReference, with the layout of
+   an INSERT, and its viewport as last handle. It also has the INSERT attribs
+   chain. */
 DWG_ENTITY (ACIDBLOCKREFERENCE)
   #include "insert.spec"
+  SINCE (R_13b1) {
+    FIELD_HANDLE (viewport, 4, 0);
+  }
 DWG_ENTITY_END
 
 /* (8) 20.4.10 */

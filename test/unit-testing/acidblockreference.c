@@ -1,7 +1,8 @@
 #define DWG_TYPE DWG_TYPE_ACIDBLOCKREFERENCE
 #include "tests_common.c"
 
-/* Inventor's AcIdBlockReference. An INSERT with its own class name. */
+/* Inventor's AcIdBlockReference. An INSERT with its own class name, and the
+   viewport of its view. */
 void
 api_process (dwg_object *obj)
 {
@@ -12,6 +13,7 @@ api_process (dwg_object *obj)
   BITCODE_B has_attribs;
   BITCODE_BL num_owned;
   BITCODE_H block_header, first_attrib, last_attrib, seqend, *attribs;
+  BITCODE_H viewport;
 
   Dwg_Version_Type version = obj->parent->header.version;
   Dwg_Entity_ACIDBLOCKREFERENCE *acid = dwg_object_to_ACIDBLOCKREFERENCE (obj);
@@ -42,4 +44,5 @@ api_process (dwg_object *obj)
         }
       CHK_ENTITY_H (acid, ACIDBLOCKREFERENCE, seqend);
     }
+  CHK_ENTITY_H (acid, ACIDBLOCKREFERENCE, viewport);
 }
