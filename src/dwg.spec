@@ -2239,11 +2239,19 @@ DWG_ENTITY (SOLID)
   }
   LATER_VERSIONS {
     FIELD_BT0 (thickness, 39);
-    FIELD_BD (elevation, 38);
+    DXF {
+      // the elevation is the z of the corners, as AutoCAD writes it
+    } else {
+      FIELD_BD (elevation, 38);
+    }
     FIELD_2RD (corner1, 10);
+    DXF { VALUE_RD (_obj->elevation, 30); }
     FIELD_2RD (corner2, 11);
+    DXF { VALUE_RD (_obj->elevation, 31); }
     FIELD_2RD (corner3, 12);
+    DXF { VALUE_RD (_obj->elevation, 32); }
     FIELD_2RD (corner4, 13);
+    DXF { VALUE_RD (_obj->elevation, 33); }
     FIELD_BE (extrusion, 210);
 
     COMMON_ENTITY_HANDLE_DATA;
@@ -2267,11 +2275,19 @@ DWG_ENTITY (TRACE)
   }
   LATER_VERSIONS {
     FIELD_BT0 (thickness, 39);
-    FIELD_BD (elevation, 38);
+    DXF {
+      // the elevation is the z of the corners, as AutoCAD writes it
+    } else {
+      FIELD_BD (elevation, 38);
+    }
     FIELD_2RD (corner1, 10);
+    DXF { VALUE_RD (_obj->elevation, 30); }
     FIELD_2RD (corner2, 11);
+    DXF { VALUE_RD (_obj->elevation, 31); }
     FIELD_2RD (corner3, 12);
+    DXF { VALUE_RD (_obj->elevation, 32); }
     FIELD_2RD (corner4, 13);
+    DXF { VALUE_RD (_obj->elevation, 33); }
     FIELD_BE (extrusion, 210);
 
     COMMON_ENTITY_HANDLE_DATA;
