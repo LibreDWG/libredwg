@@ -2083,8 +2083,10 @@ EOF
 EOF
                     if ( $stype =~ /^(TV?|T16|T32|TU32|D2T)$/ ) {
                         $is_str = 2;    # Dwg_String
+                        print $fh "        && $svar\n";
                         print $fh
-                            "        && bit_eq_T_T ($svar, $lname->$key))\n";
+                            "           ? bit_eq_T_T ($svar, $lname->$key)\n";
+                        print $fh "           : !$lname->$key)\n";
                     }
                     elsif ( $stype =~ /^(RC\*|unsigned char\*|char\*)$/ ) {
                         $is_str = 1;

@@ -29,10 +29,11 @@
 %include "stdint.i"
 %array_functions(Dwg_Object, Dwg_Object_Array);
 
-/* All text fields are Dwg_String, with any encoding.
+/* All text fields are Dwg_String, with any encoding. BITCODE_TV, _T16,
+   _T32, _TU32 and _D2T are typedefs of BITCODE_T.
    Get them as native UTF-8 strings, and set them from native strings. */
 #if defined(SWIGPYTHON) || defined(SWIGPERL)
-%typemap(out, fragment="SWIG_FromCharPtr") BITCODE_T, BITCODE_TV, BITCODE_D2T
+%typemap(out, fragment="SWIG_FromCharPtr") BITCODE_T
 {
   int isnew = 0;
   char *u8 = dwg_string_utf8 ($1, &isnew);
@@ -40,7 +41,7 @@
   if (isnew)
     free (u8);
 }
-%typemap(in, fragment="SWIG_AsCharPtrAndSize") BITCODE_T, BITCODE_TV, BITCODE_D2T
+%typemap(in, fragment="SWIG_AsCharPtrAndSize") BITCODE_T
   (int res, char *buf = 0, int alloc = 0)
 {
   res = SWIG_AsCharPtrAndSize ($input, &buf, NULL, &alloc);
@@ -52,7 +53,7 @@
   if (alloc == SWIG_NEWOBJ)
     %delete_array (buf);
 }
-%typemap(memberin) BITCODE_T, BITCODE_TV, BITCODE_D2T
+%typemap(memberin) BITCODE_T
 {
   free ($1);
   $1 = $input;
