@@ -504,7 +504,8 @@ dwg_free_eed (Dwg_Object *obj)
 
 /* The classes of the verticals are in plugins, if not built in. See
    plugin.c. Without the plugin such an object has no owned data, it was
-   only created by an importer. */
+   only created by an importer. The ACID classes are always there, in
+   their plugin or built in. */
 #  if !defined(DEBUG_CLASSES) || defined(USE_PLUGINS)
 #    define FREE_PLUGIN
 static int
@@ -574,11 +575,15 @@ dwg_free_variable_no_class (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
       return dwg_free_plugin (DWG_PLUGIN_AM, dat, obj);
 #  endif
 #  include "am.inc"
-#  ifdef FREE_PLUGIN
-#    undef FREE_NOCLASS
+#  undef FREE_NOCLASS
+#  ifdef USE_PLUGINS
 #    define FREE_NOCLASS(name)                                                  \
     case DWG_TYPE_##name:                                                     \
       return dwg_free_plugin (DWG_PLUGIN_ACID, dat, obj);
+#  else
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_##name (dat, obj);
 #  endif
 #  include "acid.inc"
 
@@ -714,11 +719,15 @@ dwg_free_variable_type_private (Dwg_Object *restrict obj)
       return dwg_free_plugin_private (DWG_PLUGIN_AM, dat, obj);
 #  endif
 #  include "am.inc"
-#  ifdef FREE_PLUGIN
-#    undef FREE_NOCLASS
+#  undef FREE_NOCLASS
+#  ifdef USE_PLUGINS
 #    define FREE_NOCLASS(name)                                                  \
     case DWG_TYPE_##name:                                                     \
       return dwg_free_plugin_private (DWG_PLUGIN_ACID, dat, obj);
+#  else
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_##name##_private (dat, dat, dat, obj);
 #  endif
 #  include "acid.inc"
 

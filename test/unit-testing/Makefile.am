@@ -69,6 +69,7 @@ encode_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/mman.lo
 encode_r2007_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/acds.lo \
+	$(top_builddir)/src/plugin.lo \
 	$(top_builddir)/src/bits.lo \
 	$(top_builddir)/src/codepages.lo \
 	$(top_builddir)/src/decode.lo \
@@ -202,6 +203,12 @@ testobjects = \
 	index \
 	insert \
 	acidblockreference \
+	acidcomplexentity \
+	acidinternalversion \
+	acidmappings \
+	acidobjecttonotify \
+	acidstream \
+	acidversion \
 	large_radial_dimension \
 	layer \
 	layer_control \
@@ -341,12 +348,6 @@ testobjects = \
 #     and include this directory's .gitignore in the commit.
 if ENABLE_DEBUG
 testdebug = \
-	acidcomplexentity \
-	acidinternalversion \
-	acidmappings \
-	acidobjecttonotify \
-	acidstream \
-	acidversion \
 	acmecommandhistory \
 	acmescope \
 	acmestatemgr \
