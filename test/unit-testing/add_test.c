@@ -1425,7 +1425,6 @@ test_dxf_write_file (void)
       pline
           = dwg_add_POLYLINE_2D (mspace->tio.object->tio.BLOCK_HEADER, 2, pts);
       pline->start_width = pline->end_width = 2.5;
-      dwg->dirty_refs = 1; // resolve the new VERTEX handles
       unlink (file);
       error = dxf_write_file (file, dwg, binary);
       if (error >= DWG_ERR_CRITICAL)
@@ -1462,6 +1461,55 @@ test_dxf_write_file (void)
         ok ("dxf_write_file binary=%d", binary);
     }
   return ret;
+}
+
+/* The DXF writers find the VERTEX and SEQEND of the polylines added by
+   the API. */
+static int
+test_add_polyline_dxf_sequence (void)
+{
+  const dwg_point_2d p2[] = { { 1, 2 }, { 3, 4 } };
+  const dwg_point_3d p3[]
+      = { { 1, 2, 0 }, { 3, 4, 1 }, { 5, 6, 2 }, { 7, 8, 3 } };
+  const dwg_face faces[] = { { 1, 2, 3, 0 } };
+  const char file[] = "add_polyline_dxf_sequence.dxf";
+
+  failed = 0;
+  for (int k = 0; k < 4; k++)
+    {
+      Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+      Dwg_Object_BLOCK_HEADER *ms
+          = dwg_model_space_object (dwg)->tio.object->tio.BLOCK_HEADER;
+      Dwg_Data in = { 0 };
+      unsigned vertices = 0, seqends = 0;
+
+      if (k == 0)
+        dwg_add_POLYLINE_2D (ms, 2, p2);
+      else if (k == 1)
+        dwg_add_POLYLINE_3D (ms, 2, p3);
+      else if (k == 2)
+        dwg_add_POLYLINE_PFACE (ms, 4, 1, p3, faces);
+      else
+        dwg_add_POLYLINE_MESH (ms, 2, 2, p3);
+      unlink (file);
+      dxf_write_file (file, dwg, 0);
+      dwg_free (dwg);
+      free (dwg);
+      dxf_read_file (file, &in);
+      unlink (file);
+      for (BITCODE_BL i = 0; i < in.num_objects; i++)
+        {
+          vertices += !strncmp (in.object[i].name, "VERTEX", 6);
+          seqends += in.object[i].fixedtype == DWG_TYPE_SEQEND;
+        }
+      dwg_free (&in);
+      if (!vertices || seqends != 1)
+        fail ("add_polyline_dxf_sequence %d: %u VERTEX, %u SEQEND", k,
+              vertices, seqends);
+    }
+  if (!numfailed ())
+    ok ("add_polyline_dxf_sequence");
+  return numfailed ();
 }
 
 /* GHSA-vj62-wp5x-vw7v: a BLOCK_HEADER reconstructed from JSON or DXF may lack
@@ -4288,6 +4336,7 @@ main (int argc, char *argv[])
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();
+  error += test_add_polyline_dxf_sequence ();
 #  ifndef DISABLE_JSON
   error += test_json_write_file ();
 #  endif
