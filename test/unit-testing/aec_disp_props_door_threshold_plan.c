@@ -24,6 +24,7 @@ api_process (dwg_object *obj)
                      BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorThresholdPlan, swing_depth, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorThresholdPlan, other_depth, BD);
-  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorThresholdPlan, unknown_f8, RC);
+  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorThresholdPlan,
+                     is_container_cut_plane_used, RC);
 #endif
 }

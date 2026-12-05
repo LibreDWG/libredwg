@@ -12,7 +12,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcMeObjectImpl, flags, RC);
   CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, unknown_38, BD);
   CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, unknown_100, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, unknown_101, B);
+  CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, in_limbo, B);
   CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, unknown_102, B);
   CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, unknown_104, B);
   CHK_SUBCLASS_TYPE (aec->base, AcDmDwgViewImpl, view_number, BL);

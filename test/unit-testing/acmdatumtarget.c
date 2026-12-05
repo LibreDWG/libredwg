@@ -16,6 +16,6 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, is_attached, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, force_lineweight, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcmDatumTargetImpl, target_type, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcmDatumTargetImpl, unknown_148, B);
+  CHK_SUBCLASS_TYPE ((*aec), AcmDatumTargetImpl, is_hidden, B);
 #endif
 }

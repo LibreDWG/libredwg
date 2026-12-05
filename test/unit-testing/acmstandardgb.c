@@ -15,7 +15,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, text_height, BD);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, is_metric, B);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, ref_count, BL);
-  CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, unknown_d0, BL);
+  CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, arrow_type, BL);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, num_elements, BS);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, projection_type, BL);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmStandardImpl, list_insert_point, BL);

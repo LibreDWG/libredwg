@@ -22,6 +22,6 @@ api_process (dwg_object *obj)
                      is_container_cut_plane_used, RC);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoor, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispPropsDoor, version, BS, 80);
-  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoor, unknown_d8, RC);
+  CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoor, flags, RC);
 #endif
 }

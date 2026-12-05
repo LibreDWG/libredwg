@@ -23,10 +23,10 @@ api_process (dwg_object *obj)
                      B);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolStdImpl,
                      leader_color_by_standard, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl, unknown_98, BS);
+  CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl, surf_ind_leader_arw_type, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl,
                      surf_ind_leader_arw_type_by_standard, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl, unknown_a0, BD);
+  CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl, surf_ind_leader_arw_scale, BD);
   CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl,
                      surf_ind_leader_arw_scale_by_standard, B);
 #endif
