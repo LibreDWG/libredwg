@@ -497,6 +497,19 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot ACEB10 failure"
     fi
+    # example_2000.dwg: the points of the layer Defpoints, of the
+    # dimensions, are not plotted, as in AutoCAD, but the points of the
+    # other layers are.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/example_2000.dwg" \
+        >dwgplot-defpoints.svg 2>/dev/null
+    if grep -q 'cx="3385.4" cy="3206.1" r=' dwgplot-defpoints.svg &&
+       ! grep -q 'cx="-473.76" cy="10345" r=' dwgplot-defpoints.svg
+    then
+        rm -f dwgplot-defpoints.svg
+    else
+        i=$((i+1))
+        echo "dwgplot defpoints failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10
