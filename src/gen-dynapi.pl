@@ -2906,8 +2906,17 @@ while (<$in>) {
         out_classes( $out, \@entity_names, \%STABLEVAR, $tmpl );
         out_classes( $out, \@object_names, \%STABLEVAR, $tmpl );
         print $out "/* unstable */\n";
-        out_classes( $out, \@entity_names, \%UNSTABLE, $tmpl );
-        out_classes( $out, \@object_names, \%UNSTABLE, $tmpl );
+        my %UNSTABLE_CORE
+            = map { $_ => 1 } grep { !$PLUGIN{$_} } keys %UNSTABLE;
+        my %UNSTABLE_PLUGIN
+            = map { $_ => 1 } grep { $PLUGIN{$_} } keys %UNSTABLE;
+        out_classes( $out, \@entity_names, \%UNSTABLE_CORE, $tmpl );
+        out_classes( $out, \@object_names, \%UNSTABLE_CORE, $tmpl );
+        print $out "/* in a plugin, not for the bindings */\n";
+        print $out "#ifndef SWIG\n";
+        out_classes( $out, \@entity_names, \%UNSTABLE_PLUGIN, $tmpl );
+        out_classes( $out, \@object_names, \%UNSTABLE_PLUGIN, $tmpl );
+        print $out "#endif\n";
         print $out "#ifdef DEBUG_CLASSES\n";
         out_classes( $out, \@entity_names,    \%DEBUGGING, "  " . $tmpl );
         out_classes( $out, \@object_names,    \%DEBUGGING, "  " . $tmpl );
