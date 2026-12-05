@@ -599,6 +599,18 @@ add_DUMMY_eed (Dwg_Object *obj)
   ent->num_eed = 1;
   ent->eed = (Dwg_Eed *)calloc (2, sizeof (Dwg_Eed));
   len = (int)strlen (name);
+  /* The EED code-0 length fields hold at most 8/16 bits, the size formulas
+     below mask the length ((len & 0xFF) resp. ((len + 1) & 0xFFFF)), and
+     the whole block must fit the 16-bit EED block size (0x7FFF), so an
+     overlong dxfname overflows the calloc'd buffer (a 65535-char name even
+     wraps (len + 1) & 0xFFFF to 0 and sizes the buffer to 3 bytes).
+     Truncate to what fits: 255 bytes pre-r2007, 0x3FFD wchars for r2007+
+     (3 + (len + 1) * 2 == 0x7FFF). */
+  if (len > (is_tu ? 0x3FFD : 0xFF))
+    {
+      LOG_WARN ("Overlong dxfname truncated (len=%zu)", len);
+      len = is_tu ? 0x3FFD : 0xFF;
+    }
   size = is_tu ? 1 + 2 + (((len + 1) & 0xFFFF) * 2) // RC + RS_BE + wstr
                : 1 + 3 + (len & 0xFF) + 1;          // RC + RC+RS + str
   data = ent->eed[0].data = (Dwg_Eed_Data *)calloc (size + 3, 1);
