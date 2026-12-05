@@ -7936,45 +7936,38 @@ dwg_encode_header_variables (Bit_Chain *dat, Bit_Chain *hdl_dat,
   Dwg_Header_Variables *_obj = &dwg->header_vars;
   Dwg_Object *obj = NULL;
   Dwg_Version_Type old_from = dat->from_version;
-  BITCODE_H last_hdl;
-  BITCODE_RLL seed = 0;
+  BITCODE_RLL highest = 0;
 
   if (!_obj->HANDSEED) // minimal or broken DXF
     {
+      _obj->HANDSEED = (Dwg_Object_Ref *)calloc (1, sizeof (Dwg_Object_Ref));
+      if (!_obj->HANDSEED)
+        return DWG_ERR_OUTOFMEM;
       dwg->opts |= DWG_OPTS_MINIMAL;
       dat->from_version = (Dwg_Version_Type)((int)dat->version - 1);
       LOG_TRACE ("encode from minimal DXF\n");
-      _obj->HANDSEED = (Dwg_Object_Ref *)calloc (1, sizeof (Dwg_Object_Ref));
     }
-  // check the object map for the next available handle
-  last_hdl = dwg->num_object_refs ? dwg->object_ref[dwg->num_object_refs - 1]
-                                  : NULL;
-  if (last_hdl)
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    if (dwg->object[i].handle.value > highest)
+      highest = dwg->object[i].handle.value;
+  for (BITCODE_BL i = 0; i < dwg->num_object_refs; i++)
     {
-      // find the largest handle
-      seed = _obj->HANDSEED ? _obj->HANDSEED->absolute_ref : 0;
-      LOG_TRACE ("compute HANDSEED: version=%d, seed=" FORMAT_HV
-                 ", last_hdl=" FORMAT_HV "\n",
-                 (int)dat->version, seed,
-                 last_hdl ? last_hdl->absolute_ref : 0);
-      if (dat->version <= R_12 && seed > 0xFFFFFFFF)
-        seed = 0;
-      for (unsigned i = 0; i < dwg->num_object_refs; i++)
-        {
-          Dwg_Object_Ref *ref = dwg->object_ref[i];
-          if (ref->absolute_ref > seed)
-            {
-              // ignore corrupted handles (e.g. from EED data)
-              if (dat->version <= R_12 && ref->absolute_ref > 0xFFFFFFFF)
-                continue;
-              seed = ref->absolute_ref;
-            }
-        }
-      _obj->HANDSEED->absolute_ref = seed + 1;
-      LOG_TRACE ("-> " FORMAT_HV "\n", seed);
+      const Dwg_Object_Ref *ref = dwg->object_ref[i];
+      if (ref && ref != _obj->HANDSEED && ref->absolute_ref > highest)
+        highest = ref->absolute_ref;
     }
-  else
+  if (highest == UINT64_MAX)
+    {
+      dat->from_version = old_from;
+      return DWG_ERR_INVALIDHANDLE;
+    }
+  if (!highest && !_obj->HANDSEED->absolute_ref)
     _obj->HANDSEED->absolute_ref = 0x72E;
+  else if (_obj->HANDSEED->absolute_ref <= highest)
+    _obj->HANDSEED->absolute_ref = highest + 1;
+  /* FIELD_DATAHANDLE writes the encoded handle, including its byte count. */
+  dwg_add_handle (&_obj->HANDSEED->handleref, 0, _obj->HANDSEED->absolute_ref,
+                  NULL);
 
   // clang-format off
   #include "header_variables.spec"
