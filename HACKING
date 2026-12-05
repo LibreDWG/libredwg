@@ -106,6 +106,12 @@ someone should probably think about and resolve them!
   with AEC_MACROS_ONLY. A Mechanical object is its implementation class
   (...Impl), with the chain of its base classes.
 
+  The ACID classes (Inventor) are the same with acid:
+  include/dwg-acid.h, src/acid.spec, src/acid.c, src/acid.inc,
+  -DACID_PLUGIN and libredwg-acid. They only use the macros of the specs.
+  Their layouts are from the Inventor drawing enabler AcIdViewObj.dbx. The
+  object enablers Aecb*.dbx beside it have the classes for the mep plugin.
+
   A new plugin NAME needs src/NAME.c, src/NAME.spec, include/dwg-NAME.h
   (included by dwg.h), NAME_CLASS in src/classes.inc, an entry in the
   plugins of src/plugin.c with its DWG_PLUGIN_NAME in src/classes.h,

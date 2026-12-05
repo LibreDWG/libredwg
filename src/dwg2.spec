@@ -7121,4 +7121,5 @@ DWG_OBJECT_END
 #  include "aec.c"
 #  include "aecc.c"
 #  include "am.c"
+#  include "acid.c"
 #endif

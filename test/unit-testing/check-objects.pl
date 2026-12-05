@@ -19,7 +19,7 @@ my %o;
 
 # with the objects of the plugins
 for my $f ( $objfile,
-    map { dirname(__FILE__) . "/../../src/$_.inc" } qw(aec aecc am) )
+    map { dirname(__FILE__) . "/../../src/$_.inc" } qw(aec aecc am acid) )
 {
     open my $fo, "<", $f or die "$f not found: $!";
     while (<$fo>) {

@@ -25,7 +25,7 @@
 /* AM: Mechanical, with the ODA Mechanical names.
    A database object reads its implementation class (...Impl), which reads its
    base implementation class first.
-   Generated from the BricsCAD v26 TM_AcMeOE.tx module. */
+   Generated from the TM_AcMeOE.tx module. */
 
 /* DbRef (TM_AcMeOE.tx) */
 typedef struct _dwg_DbRef

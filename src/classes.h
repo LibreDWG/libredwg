@@ -52,6 +52,7 @@ typedef enum DWG_PLUGIN
   DWG_PLUGIN_AEC,  /* libredwg-aec, Architecture */
   DWG_PLUGIN_AECC, /* libredwg-aecc, Civil 3D */
   DWG_PLUGIN_AM,   /* libredwg-am, Mechanical */
+  DWG_PLUGIN_ACID, /* libredwg-acid, Inventor */
   DWG_PLUGIN_MAX
 } Dwg_Plugin;
 /* Loads the plugin once. Returns false if it is not installed, or if its

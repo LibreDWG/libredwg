@@ -45,6 +45,8 @@
 #  define DWG_PLUGIN_SPEC "aecc.c"
 #elif defined AM_PLUGIN
 #  define DWG_PLUGIN_SPEC "am.c"
+#elif defined ACID_PLUGIN
+#  define DWG_PLUGIN_SPEC "acid.c"
 #endif
 #if defined USE_PLUGINS && !defined PIC && !defined DWG_PLUGIN_SPEC
 #  undef USE_PLUGINS

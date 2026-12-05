@@ -574,6 +574,13 @@ dwg_free_variable_no_class (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
       return dwg_free_plugin (DWG_PLUGIN_AM, dat, obj);
 #  endif
 #  include "am.inc"
+#  ifdef FREE_PLUGIN
+#    undef FREE_NOCLASS
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_plugin (DWG_PLUGIN_ACID, dat, obj);
+#  endif
+#  include "acid.inc"
 
     case DWG_TYPE_FREED:
       break; // already freed
@@ -707,6 +714,13 @@ dwg_free_variable_type_private (Dwg_Object *restrict obj)
       return dwg_free_plugin_private (DWG_PLUGIN_AM, dat, obj);
 #  endif
 #  include "am.inc"
+#  ifdef FREE_PLUGIN
+#    undef FREE_NOCLASS
+#    define FREE_NOCLASS(name)                                                  \
+    case DWG_TYPE_##name:                                                     \
+      return dwg_free_plugin_private (DWG_PLUGIN_ACID, dat, obj);
+#  endif
+#  include "acid.inc"
 
     case DWG_TYPE_FREED:
       break; // already freed

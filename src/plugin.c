@@ -16,7 +16,7 @@
  *
  * With a shared libredwg the unstable classes of a vertical are in a
  * plugin, the shared library libredwg-NAME: libredwg-aec, libredwg-aecc,
- * libredwg-am.
+ * libredwg-am, libredwg-acid.
  * It is loaded with the first object of its classes.
  * The plugin is compiled from the sources with the specs, decode2.c,
  * encode2.c, free.c, print.c, out_json.c, out_dxf.c and out_dxfb.c with
@@ -90,6 +90,7 @@ static struct
   { "aec", "AEC", NULL, false, { NULL } },   /* DWG_PLUGIN_AEC */
   { "aecc", "AECC", NULL, false, { NULL } }, /* DWG_PLUGIN_AECC */
   { "am", "AM", NULL, false, { NULL } },     /* DWG_PLUGIN_AM */
+  { "acid", "ACID", NULL, false, { NULL } }, /* DWG_PLUGIN_ACID */
 };
 
 #  ifdef _WIN32

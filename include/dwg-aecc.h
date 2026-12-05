@@ -26,7 +26,7 @@
    The classes extend the AEC classes of dwg-aec.h: the types of the owned
    implementation objects continue the Dwg_AEC_Type, and with a Civil 3D
    version.
-   Generated from the BricsCAD v26 Aecc*.tx modules. */
+   Generated from the Aecc*.tx modules. */
 
 typedef enum DWG_AECC_TYPE
 {

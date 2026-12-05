@@ -5169,6 +5169,7 @@ GCC46_DIAG_IGNORE (-Wredundant-decls)
 #include "aec.inc"
 #include "aecc.inc"
 #include "am.inc"
+#include "acid.inc"
 GCC46_DIAG_RESTORE
 
 static int
