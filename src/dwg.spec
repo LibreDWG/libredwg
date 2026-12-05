@@ -3258,6 +3258,19 @@ DWG_TABLE (BLOCK_HEADER)
       VALUEOUTOFBOUNDS (preview_size, 0xa00000)
       else
         {
+          DECODER {
+            // The preview is stored in the object, so it cannot be larger than
+            // the rest of it. Kept without its data the encoder would write
+            // megabytes of zeros for it (oss-fuzz 592586996).
+            if ((int64_t)FIELD_VALUE (preview_size) * 8 > AVAIL_BITS (dat))
+              {
+                LOG_ERROR ("Invalid BLOCK_HEADER.preview_size " FORMAT_BL
+                           " > %" PRId64 " bits",
+                           FIELD_VALUE (preview_size), AVAIL_BITS (dat));
+                FIELD_VALUE (preview_size) = 0;
+                error |= DWG_ERR_VALUEOUTOFBOUNDS;
+              }
+          }
           FIELD_BINARY (preview, FIELD_VALUE (preview_size), 310);
         }
     }
