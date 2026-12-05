@@ -3593,7 +3593,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str184,                   "AEC_DC_CONTENT",                    DWG_TYPE_AEC_DC_CONTENT,	0,	DEBUGGING},
       {-1},
 #line 464 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str186,                      "ACIDVERSION",                       DWG_TYPE_ACIDVERSION,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str186,                      "ACIDVERSION",                       DWG_TYPE_ACIDVERSION,	0,	UNSTABLE},
       {-1}, {-1},
 #line 499 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str189,              "ACMDATUMSTANDARDDIN",               DWG_TYPE_ACMDATUMSTANDARDDIN,	0,	DEBUGGING},
@@ -3685,7 +3685,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str325,                     "SOLID",                      DWG_TYPE_SOLID,	1,	STABLE},
       {-1},
 #line 461 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str327,                     "ACIDMAPPINGS",                      DWG_TYPE_ACIDMAPPINGS,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str327,                     "ACIDMAPPINGS",                      DWG_TYPE_ACIDMAPPINGS,	0,	UNSTABLE},
       {-1},
 #line 503 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str329,              "ACMDATUMSTANDARDISO",               DWG_TYPE_ACMDATUMSTANDARDISO,	0,	DEBUGGING},
@@ -3943,7 +3943,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
 #line 463 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str860,                       "ACIDSTREAM",                        DWG_TYPE_ACIDSTREAM,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str860,                       "ACIDSTREAM",                        DWG_TYPE_ACIDSTREAM,	0,	UNSTABLE},
 #line 1439 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str861,                 "AM_VIEWDIMPARMAP",                  DWG_TYPE_AM_VIEWDIMPARMAP,	0,	DEBUGGING},
 #line 642 "src/objects.in"
@@ -6516,7 +6516,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6490,               "AEC_LAYERKEY_STYLE",                DWG_TYPE_AEC_LAYERKEY_STYLE,	0,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 460 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6500,              "ACIDINTERNALVERSION",               DWG_TYPE_ACIDINTERNALVERSION,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6500,              "ACIDINTERNALVERSION",               DWG_TYPE_ACIDINTERNALVERSION,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1457 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6509,  "ACDBASSOCARRAYRECTANGULARPARAMETERS",  DWG_TYPE_ASSOCARRAYRECTANGULARPARAMETERS,	0,	UNSTABLE},
@@ -6764,7 +6764,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7152, "AECC_VALIGNMENT_STATION_LABEL_GROUP",  DWG_TYPE_AECC_VALIGNMENT_STATION_LABEL_GROUP,	1,	DEBUGGING},
       {-1}, {-1}, {-1},
 #line 462 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7156,               "ACIDOBJECTTONOTIFY",                DWG_TYPE_ACIDOBJECTTONOTIFY,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7156,               "ACIDOBJECTTONOTIFY",                DWG_TYPE_ACIDOBJECTTONOTIFY,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 769 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7162,       "AECC_DISP_REP_MASSHAULLINE",        DWG_TYPE_AECC_DISP_REP_MASSHAULLINE,	0,	DEBUGGING},
@@ -7000,7 +7000,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7726,                    "TABLEGEOMETRY",                     DWG_TYPE_TABLEGEOMETRY,	0,	STABLE},
       {-1},
 #line 69 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7728,         "ACIDCOMPLEXENTITY",          DWG_TYPE_ACIDCOMPLEXENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7728,         "ACIDCOMPLEXENTITY",          DWG_TYPE_ACIDCOMPLEXENTITY,	1,	UNSTABLE},
       {-1},
 #line 594 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7730,       "ACMSURFSTANDARDDIN2002",            DWG_TYPE_ACMSURFTEXTSTANDARDDIN2002,	0,	DEBUGGING},
