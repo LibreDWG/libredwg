@@ -762,6 +762,7 @@ read_data_page (Bit_Chain *restrict dat, BITCODE_RC *restrict decomp,
         {
           LOG_ERROR ("decomp overflow");
           free (pedata);
+          free (rsdata);
           return DWG_ERR_INTERNALERROR;
         }
     }
@@ -937,6 +938,14 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
           free (decomp);
           LOG_ERROR ("Invalid page->offset %ld >= %ld", (long)page->offset,
                      (long)dat->size);
+          return DWG_ERR_VALUEOUTOFBOUNDS;
+        }
+      // the page on disk must fit into the file, it is allocated
+      if (page->size > dat->size - page->offset)
+        {
+          free (decomp);
+          LOG_ERROR ("Invalid page->size %ld > %ld", (long)page->size,
+                     (long)(dat->size - page->offset));
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
       dat->byte = page->offset;
@@ -1859,6 +1868,9 @@ read_2007_section_handles (Bit_Chain *dat, Bit_Chain *hdl,
       if (section_size > 2050)
         {
           LOG_ERROR ("Object-map/handles section size greater than 2050!");
+          free (obj_dat.chain);
+          free (hdl_dat.chain);
+          obj_dat.chain = hdl_dat.chain = NULL;
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
 
@@ -2523,6 +2535,7 @@ read_2007_section_preview (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (memcmp (sentinel, sec_dat.chain, 16))
     {
       LOG_WARN ("thumbnail sentinel mismatch");
+      free (sec_dat.chain);
       return error |= DWG_ERR_WRONGCRC;
     }
 
