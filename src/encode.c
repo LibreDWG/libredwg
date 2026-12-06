@@ -2986,20 +2986,16 @@ encode_objfreespace_2ndheader (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
 
 #define SET_HDL(i, NAM)                                                       \
   _obj->handles[i].nr = i;                                                    \
-  if (dwg->header_vars.NAM                                                    \
-      && _obj->handles[i].num_hdl != dwg->header_vars.NAM->handleref.size)    \
-    {                                                                         \
-      _obj->handles[i].num_hdl                                                \
-          = MAX (dwg->header_vars.NAM->handleref.size, 8);                    \
-    }                                                                         \
   if (dwg->header_vars.NAM)                                                   \
     {                                                                         \
-      unsigned char chain[8];                                                 \
+      unsigned char chain[8] = { 0 };                                         \
       Bit_Chain hdat                                                          \
-        = { chain, 8L, 8L, 0L, 0, 0, R_INVALID, R_INVALID, NULL, 30 };        \
+        = { chain, 8L, 0L, 0L, 0, 0, R_INVALID, R_INVALID, NULL, 30 };        \
       bit_H_to_dat (&hdat, &dwg->header_vars.NAM->handleref);                 \
+      /* num_hdl is the size: just the bytes bit_H_to_dat wrote */            \
+      _obj->handles[i].num_hdl = (BITCODE_RC)MIN (hdat.byte, (size_t)8);      \
       _obj->handles[i].name = #NAM;                                           \
-      for (int k = 0; k < MIN ((int)_obj->handles[i].num_hdl, 8); k++)        \
+      for (int k = 0; k < (int)_obj->handles[i].num_hdl; k++)                 \
         _obj->handles[i].hdl[k] = hdat.chain[k];                              \
     }
 
