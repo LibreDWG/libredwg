@@ -1175,10 +1175,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     KEY (mtext);                                             \
     HASH;                                                    \
   }                                                          \
-  /* the common entity part (data stream). Not in DXF:       \
-     AutoCAD writes none of it before the 101, and the raw   \
-     linewt (370 29) is rejected ("ATTDEF: Bad lineweight    \
-     value 29"). */                                          \
+  /* the common entity part (data stream) */                 \
   SUB_FIELD_BB (mtext, entmode, 0);                          \
   SUB_FIELD_BL (mtext, num_reactors, 0);                     \
   SUB_FIELD_B (mtext, is_xdic_missing, 0);                   \
@@ -1290,8 +1287,6 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     {                                                        \
       FIELD_BINARY (annotative_data,                         \
                     FIELD_VALUE (annotative_data_size), 310); \
-      /* ODA: registered application H, then an unknown      \
-         BS (0), before tag/flags/lock. */                   \
       FIELD_HANDLE (annotative_style, 5, 0);                 \
       FIELD_BS (annotative_flag, 0);                         \
     }
