@@ -510,6 +510,24 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot defpoints failure"
     fi
+    # sample_2000.dwg and example_2018.dwg: the ByLayer color is the one of
+    # the layer, as index before R2004 and in rgb since. Dynblocks.dwg: the
+    # ByLayer lineweight is the one of the layer, here 0.40 mm.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/sample_2000.dwg" \
+        >dwgplot-bylayer1.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/example_2018.dwg" \
+        >dwgplot-bylayer2.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2018/Dynblocks.dwg" \
+        >dwgplot-bylayer3.svg 2>/dev/null
+    if grep -q 'fill="yellow" >Jen teksto simpla' dwgplot-bylayer1.svg &&
+       grep -q 'fill="aqua" >Teksto granda nur por testi' dwgplot-bylayer2.svg &&
+       grep -q 'x1="1987.2" y1="609.44" x2="2107.2" y2="609.44" stroke="#ff7f00" stroke-width="2.9742"' dwgplot-bylayer3.svg
+    then
+        rm -f dwgplot-bylayer1.svg dwgplot-bylayer2.svg dwgplot-bylayer3.svg
+    else
+        i=$((i+1))
+        echo "dwgplot bylayer failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10
