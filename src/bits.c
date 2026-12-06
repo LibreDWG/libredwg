@@ -4233,7 +4233,17 @@ bit_read_CMC (Bit_Chain *dat, Bit_Chain *str_dat, Dwg_Color *restrict color)
       // 0xc3 it IS the colour, and for 0xc2 the lookup can only guess.
       // Same reasoning as 9263d72d in bit_downconvert_CMC.
       if (!(color->index > 0 && color->index < 256))
-        color->index = dwg_find_color_index (color->rgb);
+        {
+          // An ACI color (method 0xc3) has its index in the low byte of
+          // the rgb word, the other two bytes are 0. A palette lookup
+          // reads that byte as a blue channel: 0xc300004c (ACI 76) matches
+          // rgb_palette[176] = 0x00004c and the layer is recolored to 176
+          // (GH #1415).
+          if (color->method == 0xc3 && !(color->rgb & 0x00ffff00))
+            color->index = color->rgb & 0xff;
+          else
+            color->index = dwg_find_color_index (color->rgb);
+        }
     }
   return 0;
 }
