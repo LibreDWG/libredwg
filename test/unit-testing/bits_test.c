@@ -1054,7 +1054,7 @@ bit_TV_to_utf8_tests (void)
     ok ("bit_TV_to_utf8_tests 8859-1");
   else
     {
-      // on ppc64 it was U+3402	㐂 instead of U+0234
+      // on ppc64 it was U+3402 㐂 instead of U+0234
       fail ("bit_TV_to_utf8 %s ISO_8859_1, not Testȴ", p);
       for (size_t i = 0; i < strlen (p); i++)
         printf ("\\x%02x", (unsigned char)p[i]);
@@ -2266,6 +2266,48 @@ in_hexbin_tests (void)
   free (dat.chain);
 }
 
+static void
+bit_write_TF_overflow_tests (void)
+{
+  Bit_Chain dat = { 0 };
+  unsigned char src[8] = { 'T', 'F', 'S', 'R', 'C', '0', '8', 0 };
+  const size_t huge = (size_t)-4;
+
+  dat.chain = (unsigned char *)calloc (1, 32);
+  dat.size = 32;
+  dat.bit = 0;
+  if (!dat.chain)
+    {
+      fail ("bit_write_TF overflow: no test resources");
+      return;
+    }
+  /* with dat->byte == (size_t)-4 and length 8 the old unchecked
+     dat->byte + length wraps to 3, passes both bounds checks and
+     memcpy's to chain + huge */
+  dat.byte = huge;
+  bit_write_TF (&dat, src, 8);
+  if (dat.byte != huge)
+    fail ("bit_write_TF overflow guard");
+  else
+    pass ();
+
+  dat.byte = huge;
+  bit_write_TFv (&dat, src, 8);
+  if (dat.byte != huge)
+    fail ("bit_write_TFv overflow guard");
+  else
+    pass ();
+
+  /* sanity: a normal write still works */
+  dat.byte = 0;
+  bit_write_TF (&dat, src, 8);
+  if (dat.byte == 8 && !memcmp (dat.chain, src, 8))
+    ok ("bit_write_TF overflow guard (TF and TFv)");
+  else
+    fail ("bit_write_TF normal write broken");
+  free (dat.chain);
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -2314,6 +2356,7 @@ main (int argc, char const *argv[])
   bit_read_H_tests ();
   bit_write_H_tests ();
   bit_UMC_bug_tests ();
+  bit_write_TF_overflow_tests ();
   bit_read_TV_tests ();
   bit_write_TV_tests ();
   bit_T_tests ();
