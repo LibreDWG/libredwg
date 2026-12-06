@@ -2493,6 +2493,45 @@ test_dxf_union_selectors (void)
   free (dat.chain);
   return numfailed ();
 }
+static int
+test_dxf_empty_xdata_string (void)
+{
+  unsigned char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n"
+        "999\nTest an empty Unicode XDATA string between two nonempty "
+        "values.\n"
+        "0\nSECTION\n2\nENTITIES\n0\nLINE\n5\n40\n100\nAcDbEntity\n8\n0\n"
+        "100\nAcDbLine\n10\n1\n20\n2\n30\n0\n11\n3\n21\n4\n31\n0\n"
+        "1001\nACAD\n1000\nbefore\n1000\n\n1000\nafter\n0\nENDSEC\n0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  int level = loglevel;
+  bool found = false;
+  failed = 0;
+  dwg.header.version = R_2013;
+  dat.chain = dxf;
+  dat.size = sizeof (dxf) - 1;
+  if (dwg_read_dxf (&dat, &dwg) < DWG_ERR_CRITICAL)
+    for (BITCODE_BL i = 0; i < dwg.num_objects; i++)
+      if (dwg.object[i].fixedtype == DWG_TYPE_LINE)
+        {
+          const Dwg_Object_Entity *e = dwg.object[i].tio.entity;
+          found = e->num_eed == 3 && e->eed[0].data && e->eed[1].data
+                  && e->eed[2].data && e->eed[1].data->code == 0
+                  && e->eed[1].data->u.eed_0.is_tu
+                  && e->eed[1].data->u.eed_0_r2007.length == 0
+                  && e->eed[0].data->u.eed_0_r2007.length == 6
+                  && e->eed[2].data->u.eed_0_r2007.length == 5;
+        }
+  dwg_free (&dwg);
+  loglevel = level;
+  if (found)
+    ok ("dxf_empty_xdata_string: kept the empty Unicode value");
+  else
+    fail ("dxf_empty_xdata_string: missing the empty Unicode value");
+  return numfailed ();
+}
+
 // The 330 and 331 of the AcDbXrecord payload stay in the payload, apart
 // from the owner and the reactor.
 static int
@@ -4357,6 +4396,7 @@ main (int argc, char *argv[])
 #endif
 #ifndef DISABLE_DXF
   error += test_dxf_union_selectors ();
+  error += test_dxf_empty_xdata_string ();
   error += test_dxf_xrecord_refs ();
   error += test_dxf_sat_v1 ();
   error += test_attrib_lock_flags ();
