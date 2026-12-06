@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGDIMSTD
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACAMGDIMSTD *_obj = dwg_object_to_ACAMGDIMSTD (obj);
   Dwg_AcAmgDimStdImpl *aec = &_obj->am;
 
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmgDimStdImpl, unknown_c8, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgDimStdImpl, unknown_ca, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgDimStdImpl, unknown_d8, B);
-#endif
 }

@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_DIM
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_DIM *_obj = dwg_object_to_AEC_DISP_PROPS_DIM (obj);
   Dwg_AECDbDispPropsDimGroup *aec = &_obj->aec;
 
@@ -26,5 +25,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDimGroup, num_chain_settings, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDimGroup,
                      is_use_fixed_length_extension_lines, B);
-#endif
 }

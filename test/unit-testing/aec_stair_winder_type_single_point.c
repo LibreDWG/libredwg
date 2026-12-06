@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_STAIR_WINDER_TYPE_SINGLE_POINT
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_STAIR_WINDER_TYPE_SINGLE_POINT *_obj
       = dwg_object_to_AEC_STAIR_WINDER_TYPE_SINGLE_POINT (obj);
   Dwg_AECDbStairWinderTypeSinglePoint *aec = &_obj->aec;
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECDbStairWinderType, bs70, BS);
   CHK_SUBCLASS_TYPE ((*aec), AECDbStairWinderTypeSinglePoint, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbStairWinderTypeSinglePoint, version, BS, 80);
-#endif
 }

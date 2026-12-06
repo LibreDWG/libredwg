@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_AREA_DECOMPOSED
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_AREA_DECOMPOSED *_obj
       = dwg_object_to_AEC_DISP_PROPS_AREA_DECOMPOSED (obj);
   Dwg_AECDbDispPropsAreaDecomposed *aec = &_obj->aec;
@@ -25,5 +24,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsAreaDecomposed, tag_height, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsAreaDecomposed, dimension_height,
                      BD);
-#endif
 }

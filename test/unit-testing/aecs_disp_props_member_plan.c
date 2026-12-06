@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECS_DISP_PROPS_MEMBER_PLAN *_obj
       = dwg_object_to_AECS_DISP_PROPS_MEMBER_PLAN (obj);
   Dwg_AECSDbDispPropsMemberPlan *aec = &_obj->aec;
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX ((*aec), AECSDbDispPropsMemberPlan, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECSDbDispPropsMemberPlan, cut_plane, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECSDbDispPropsMemberPlan, rc72, RC);
-#endif
 }

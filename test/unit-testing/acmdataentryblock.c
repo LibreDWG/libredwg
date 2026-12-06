@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMDATAENTRYBLOCK
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMDATAENTRYBLOCK *_obj = dwg_object_to_ACMDATAENTRYBLOCK (obj);
   Dwg_AcmDataEntryBlockImpl *aec = &_obj->am;
 
@@ -26,5 +25,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryBlockImpl, block_version, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryBlockImpl, unknown_68, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryBlockImpl, is_name_locked, B);
-#endif
 }

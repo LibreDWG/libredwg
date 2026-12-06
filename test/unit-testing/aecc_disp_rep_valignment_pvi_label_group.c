@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP *_obj
       = dwg_object_to_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP (obj);
   Dwg_AECCDbViewVAlignmentPVILabeling *aec = &_obj->aec;
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base.base, AECCDbDispRep, c3d_version, BS, 0x4be);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbViewVAlignmentPVILabeling, class_version,
                      BS);
-#endif
 }

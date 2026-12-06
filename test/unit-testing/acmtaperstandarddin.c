@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMTAPERSTANDARDDIN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMTAPERSTANDARDDIN *_obj
       = dwg_object_to_ACMTAPERSTANDARDDIN (obj);
   Dwg_AcmTaperStdDINImpl *aec = &_obj->am;
@@ -26,5 +25,4 @@ api_process (dwg_object *obj)
                      leader_color_by_standard, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmTaperStdImpl, dimension_type, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmTaperStdImpl, ratio_format, BS);
-#endif
 }

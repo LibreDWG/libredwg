@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMDATUMSTANDARDDIN2008
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMDATUMSTANDARDDIN2008 *_obj
       = dwg_object_to_ACMDATUMSTANDARDDIN2008 (obj);
   Dwg_AcmDatumStdDIN2008Impl *aec = &_obj->am;
@@ -35,5 +34,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base.base, AcmDatumStdImpl, unknown_e0, BD);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AcmDatumStdImpl, unknown_e8, BD);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AcmDatumStdImpl, point_size, BD);
-#endif
 }

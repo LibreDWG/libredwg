@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_50
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_DOOR_PLAN_50 *_obj
       = dwg_object_to_AEC_DISP_PROPS_DOOR_PLAN_50 (obj);
   Dwg_AECDbDispPropsDoorPlan50 *aec = &_obj->aec;
@@ -43,5 +42,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorPlan50,
                      is_draw_panel_as_single_line, B);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorPlan50, width_extension, BD);
-#endif
 }

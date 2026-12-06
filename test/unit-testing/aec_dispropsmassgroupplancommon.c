@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISPROPSMASSGROUPPLANCOMMON
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISPROPSMASSGROUPPLANCOMMON *_obj
       = dwg_object_to_AEC_DISPROPSMASSGROUPPLANCOMMON (obj);
   Dwg_AECDbDispPropsMassGroupPlanCommon *aec = &_obj->aec;
@@ -26,5 +25,4 @@ api_process (dwg_object *obj)
                      BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsMassGroupPlanCommon, unknown_e0,
                      RC);
-#endif
 }

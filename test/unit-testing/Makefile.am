@@ -344,6 +344,713 @@ testobjects = \
 	blockuserparameter \
 	blockxygrip
 
+# The unstable classes of the plugins
+testobjects += \
+	ac_am_2d_xref_mgr \
+	ac_am_comp_view_def \
+	ac_am_comp_view_inst \
+	ac_am_hide_situation \
+	ac_am_mapper_cache \
+	ac_am_master_view_def \
+	ac_am_mvd_dep_mgr \
+	ac_am_override_filter \
+	ac_am_props_override \
+	ac_am_shaft_hide_situation \
+	ac_am_stdp_view_def \
+	acamcomp \
+	acamcompdef \
+	acamcompdefmgr \
+	acamgbomstandardansi \
+	acamgbomstandardcsn \
+	acamgbomstandarddin \
+	acamgbomstandardiso \
+	acamgdimstd \
+	acamgholechartstandardcsn \
+	acamgholechartstandarddin \
+	acamgholechartstandardiso \
+	acamglaystd \
+	acamgrcompdef \
+	acamgtitlestd \
+	acamproject \
+	acamshaftcompdef \
+	acamstdpcompdef \
+	accmcontext \
+	acdbcircarcres \
+	acdbdimensionres \
+	acdblineres \
+	acdbstdpartres_arc \
+	acdbstdpartres_line \
+	acgrefmaster \
+	acimintsysvar \
+	acimrealsysvar \
+	acimstrsysvar \
+	acimsysvarman \
+	acmanootationviewstandardansi \
+	acmanootationviewstandardcsn \
+	acmanootationviewstandarddin \
+	acmanootationviewstandardiso \
+	acmballoon \
+	acmbom \
+	acmbomrow \
+	acmbomrowstruct \
+	acmcenterlinestandardansi \
+	acmcenterlinestandardcsn \
+	acmcenterlinestandarddin \
+	acmcenterlinestandardiso \
+	acmdatadictionary \
+	acmdataentryblock \
+	acmdatumstandardansi \
+	acmdatumstandardcsn \
+	acmdatumstandarddin \
+	acmdatumstandarddin2008 \
+	acmdatumstandardiso \
+	acmdetailstandardansi \
+	acmdetailstandardcsn \
+	acmdetailstandardcustom \
+	acmdetailstandarddin \
+	acmdetailstandardiso \
+	acmfcfstandardansi \
+	acmfcfstandardcsn \
+	acmfcfstandarddin \
+	acmfcfstandarddin2008 \
+	acmfcfstandardiso \
+	acmfcfstandardiso2004 \
+	acmidstandardansi \
+	acmidstandardcsn \
+	acmidstandarddin \
+	acmidstandarddin2012 \
+	acmidstandardiso \
+	acmidstandardiso2004 \
+	acmnotestandardansi \
+	acmnotestandardcsn \
+	acmnotestandarddin \
+	acmnotestandardiso \
+	acmpartlist \
+	acmsectionsymstandardansi \
+	acmsectionsymstandardcsn2002 \
+	acmsectionsymstandardcustom \
+	acmsectionsymstandarddin \
+	acmsectionsymstandardiso \
+	acmsectionsymstandardiso2001 \
+	acmstandardansi \
+	acmstandardcsn \
+	acmstandarddin \
+	acmstandardiso \
+	acmsurfsym \
+	acmtaperstandardansi \
+	acmtaperstandardcsn \
+	acmtaperstandarddin \
+	acmtaperstandardiso \
+	acmthreadlinestandardansi \
+	acmthreadlinestandardcsn \
+	acmthreadlinestandarddin \
+	acmthreadlinestandardiso \
+	acmweldingstandardansi \
+	acmweldingstandardcsn \
+	acmweldingstandarddin \
+	acmweldingstandardiso \
+	acmweldstandarddin2014 \
+	acrfattgenmgr \
+	acrfinsadj \
+	acrfmcadapiattholder \
+	acrfobjattmgr \
+	aec_2dsection_style \
+	aec_aecdbareagroupstyle \
+	aec_aecdbareaproposalnames \
+	aec_aecdbareastyle \
+	aec_aecdbdispreparea100 \
+	aec_aecdbdispreparea50 \
+	aec_aecdbdisprepareagroup100 \
+	aec_aecdbdisprepareagroup50 \
+	aec_aecdbdisprepbdgelevlineplan100 \
+	aec_aecdbdisprepbdgelevlineplan50 \
+	aec_aecdbdisprepbdgsectionlineplan100 \
+	aec_aecdbdisprepbdgsectionlineplan50 \
+	aec_aecdbdisprepceilinggridplan100 \
+	aec_aecdbdisprepceilinggridplan50 \
+	aec_aecdbdisprepcolumngridplan100 \
+	aec_aecdbdisprepcolumngridplan50 \
+	aec_aecdbdisprepcurtainwalllayoutplan100 \
+	aec_aecdbdisprepcurtainwalllayoutplan50 \
+	aec_aecdbdisprepcurtainwalllayoutxsection \
+	aec_aecdbdisprepcurtainwallunitplan100 \
+	aec_aecdbdisprepcurtainwallunitplan50 \
+	aec_aecdbdisprepcurtainwallunitxsection \
+	aec_aecdbdisprepdoorxsection \
+	aec_aecdbdisprepmasselemxsection \
+	aec_aecdbdisprepmemberxsection \
+	aec_aecdbdisprepmvblockrefplan100 \
+	aec_aecdbdisprepmvblockrefplan50 \
+	aec_aecdbdispreproofplan100 \
+	aec_aecdbdispreproofplan50 \
+	aec_aecdbdispreproofslabplan100 \
+	aec_aecdbdispreproofslabplan50 \
+	aec_aecdbdispreproofslabxsection \
+	aec_aecdbdispreproofxsection \
+	aec_aecdbdisprepslabplan100 \
+	aec_aecdbdisprepslabplan50 \
+	aec_aecdbdisprepslabxsection \
+	aec_aecdbdisprepspaceboundaryplan100 \
+	aec_aecdbdisprepspaceboundaryplan50 \
+	aec_aecdbdisprepspaceboundaryxsection \
+	aec_aecdbdisprepspaceplan100 \
+	aec_aecdbdisprepspaceplan50 \
+	aec_aecdbdisprepspacexsection \
+	aec_aecdbdisprepwallplan100 \
+	aec_aecdbdisprepwallplan50 \
+	aec_aecdbdisprepwindowassemblyplan100 \
+	aec_aecdbdisprepwindowassemblyplan50 \
+	aec_aecdbdisprepwindowassemblyxsection \
+	aec_aecdbdisprepwindowxsection \
+	aec_aecdbdisprepzone100 \
+	aec_aecdbdisprepzone50 \
+	aec_aecdbzonedef \
+	aec_aecdbzonestyle \
+	aec_anchor_openingbase_to_wall \
+	aec_classification_def \
+	aec_classification_system_def \
+	aec_cleanup_group_def \
+	aec_curtain_wall_layout_style \
+	aec_curtain_wall_unit_style \
+	aec_cvsectionview \
+	aec_db_disp_rep_dim_group_plan \
+	aec_db_disp_rep_dim_group_plan100 \
+	aec_db_disp_rep_dim_group_plan50 \
+	aec_dc_content \
+	aec_dim_style \
+	aec_disp_props_2d_section \
+	aec_disp_props_area \
+	aec_disp_props_area_decomposed \
+	aec_disp_props_areagroup \
+	aec_disp_props_camera \
+	aec_disp_props_clip_volume \
+	aec_disp_props_clip_volume_result \
+	aec_disp_props_dim \
+	aec_disp_props_displaytheme \
+	aec_disp_props_door \
+	aec_disp_props_door_nominal \
+	aec_disp_props_door_plan_100 \
+	aec_disp_props_door_plan_50 \
+	aec_disp_props_door_threshold_plan \
+	aec_disp_props_door_threshold_symbol_plan \
+	aec_disp_props_editinplaceprofile_model \
+	aec_disp_props_ent \
+	aec_disp_props_ent_ref \
+	aec_disp_props_grid_assembly_model \
+	aec_disp_props_grid_assembly_plan \
+	aec_disp_props_layout_curve \
+	aec_disp_props_layout_grid2d \
+	aec_disp_props_layout_grid3d \
+	aec_disp_props_maskblock \
+	aec_disp_props_mass_elem_model \
+	aec_disp_props_mass_group \
+	aec_disp_props_material \
+	aec_disp_props_opening \
+	aec_disp_props_polygon_model \
+	aec_disp_props_polygon_truecolour \
+	aec_disp_props_railing_model \
+	aec_disp_props_railing_plan \
+	aec_disp_props_roof \
+	aec_disp_props_roofslab \
+	aec_disp_props_roofslab_plan \
+	aec_disp_props_schedule_table \
+	aec_disp_props_slab \
+	aec_disp_props_slab_plan \
+	aec_disp_props_slice \
+	aec_disp_props_space_boundary \
+	aec_disp_props_space_decomposed \
+	aec_disp_props_space_model \
+	aec_disp_props_space_plan \
+	aec_disp_props_stair_model \
+	aec_disp_props_stair_plan \
+	aec_disp_props_stair_plan_overlapping \
+	aec_disp_props_wall \
+	aec_disp_props_wall_graph \
+	aec_disp_props_wall_model \
+	aec_disp_props_wall_plan \
+	aec_disp_props_wall_schem \
+	aec_disp_props_window \
+	aec_disp_props_window_assembly_sill_plan \
+	aec_disp_props_window_nominal \
+	aec_disp_props_window_plan_100 \
+	aec_disp_props_window_plan_50 \
+	aec_disp_props_window_sill_plan \
+	aec_disp_props_zone \
+	aec_disp_rep_2d_section \
+	aec_disp_rep_anchor \
+	aec_disp_rep_anchor_bub_to_grid \
+	aec_disp_rep_anchor_bub_to_grid_model \
+	aec_disp_rep_anchor_bub_to_grid_rcp \
+	aec_disp_rep_anchor_ent_to_node \
+	aec_disp_rep_anchor_ext_tag_to_ent \
+	aec_disp_rep_anchor_tag_to_ent \
+	aec_disp_rep_area \
+	aec_disp_rep_area_decomposed \
+	aec_disp_rep_areagroup \
+	aec_disp_rep_bdg_elevline_model \
+	aec_disp_rep_bdg_elevline_plan \
+	aec_disp_rep_bdg_elevline_rcp \
+	aec_disp_rep_bdg_section_model \
+	aec_disp_rep_bdg_section_subdiv \
+	aec_disp_rep_bdg_sectionline_model \
+	aec_disp_rep_bdg_sectionline_plan \
+	aec_disp_rep_bdg_sectionline_rcp \
+	aec_disp_rep_camera \
+	aec_disp_rep_ceiling_grid \
+	aec_disp_rep_ceiling_grid_model \
+	aec_disp_rep_ceiling_grid_rcp \
+	aec_disp_rep_clip_volume_model \
+	aec_disp_rep_clip_volume_plan \
+	aec_disp_rep_clip_volume_result \
+	aec_disp_rep_clip_volume_result_subdiv \
+	aec_disp_rep_column_grid \
+	aec_disp_rep_column_grid_model \
+	aec_disp_rep_column_grid_rcp \
+	aec_disp_rep_config \
+	aec_disp_rep_curtain_wall_layout_model \
+	aec_disp_rep_curtain_wall_layout_plan \
+	aec_disp_rep_curtain_wall_unit_model \
+	aec_disp_rep_curtain_wall_unit_plan \
+	aec_disp_rep_displaytheme \
+	aec_disp_rep_door_elev \
+	aec_disp_rep_door_model \
+	aec_disp_rep_door_nominal \
+	aec_disp_rep_door_plan \
+	aec_disp_rep_door_plan_50 \
+	aec_disp_rep_door_plan_hekto \
+	aec_disp_rep_door_rcp \
+	aec_disp_rep_door_threshold_plan \
+	aec_disp_rep_door_threshold_symbol_plan \
+	aec_disp_rep_editinplaceprofile \
+	aec_disp_rep_ent_ref \
+	aec_disp_rep_layout_curve \
+	aec_disp_rep_layout_grid2d \
+	aec_disp_rep_layout_grid3d \
+	aec_disp_rep_maskblock_ref \
+	aec_disp_rep_maskblock_ref_rcp \
+	aec_disp_rep_mass_elem_model \
+	aec_disp_rep_mass_elem_rcp \
+	aec_disp_rep_mass_elem_schem \
+	aec_disp_rep_mass_group_model \
+	aec_disp_rep_mass_group_plan \
+	aec_disp_rep_mass_group_rcp \
+	aec_disp_rep_material \
+	aec_disp_rep_mvblock_ref \
+	aec_disp_rep_mvblock_ref_model \
+	aec_disp_rep_mvblock_ref_rcp \
+	aec_disp_rep_opening \
+	aec_disp_rep_opening_model \
+	aec_disp_rep_polygon_model \
+	aec_disp_rep_polygon_truecolour \
+	aec_disp_rep_railing_model \
+	aec_disp_rep_railing_plan \
+	aec_disp_rep_railing_plan_100 \
+	aec_disp_rep_railing_plan_50 \
+	aec_disp_rep_roof_model \
+	aec_disp_rep_roof_plan \
+	aec_disp_rep_roof_rcp \
+	aec_disp_rep_roofslab_model \
+	aec_disp_rep_roofslab_plan \
+	aec_disp_rep_schedule_table \
+	aec_disp_rep_set \
+	aec_disp_rep_slab_model \
+	aec_disp_rep_slab_plan \
+	aec_disp_rep_slice \
+	aec_disp_rep_space_boundary_diagram \
+	aec_disp_rep_space_boundary_model \
+	aec_disp_rep_space_boundary_plan \
+	aec_disp_rep_space_boundary_schem \
+	aec_disp_rep_space_decomposed \
+	aec_disp_rep_space_model \
+	aec_disp_rep_space_plan \
+	aec_disp_rep_space_rcp \
+	aec_disp_rep_space_volume \
+	aec_disp_rep_stair_model \
+	aec_disp_rep_stair_plan \
+	aec_disp_rep_stair_plan_100 \
+	aec_disp_rep_stair_plan_50 \
+	aec_disp_rep_stair_plan_overlapping \
+	aec_disp_rep_stair_rcp \
+	aec_disp_rep_wall_graph \
+	aec_disp_rep_wall_model \
+	aec_disp_rep_wall_plan \
+	aec_disp_rep_wall_rcp \
+	aec_disp_rep_wall_schem \
+	aec_disp_rep_window_assembly_model \
+	aec_disp_rep_window_assembly_plan \
+	aec_disp_rep_window_elev \
+	aec_disp_rep_window_model \
+	aec_disp_rep_window_nominal \
+	aec_disp_rep_window_plan \
+	aec_disp_rep_window_plan_100 \
+	aec_disp_rep_window_plan_50 \
+	aec_disp_rep_window_rcp \
+	aec_disp_rep_window_sill_plan \
+	aec_disp_rep_windowassembly_sill_plan \
+	aec_disp_rep_zone \
+	aec_disp_rops_railing_plan_100 \
+	aec_disp_rops_railing_plan_50 \
+	aec_disp_rops_railing_plan_common \
+	aec_disp_rops_stair_plan_100 \
+	aec_disp_rops_stair_plan_50 \
+	aec_displaytheme_style \
+	aec_disprepaecdbdisprepmasselemplan100 \
+	aec_disprepaecdbdisprepmasselemplan50 \
+	aec_disprepaecdbdisprepmassgroupplan100 \
+	aec_disprepaecdbdisprepmassgroupplan50 \
+	aec_disprepaecdbdisprepopeningplan100 \
+	aec_disprepaecdbdisprepopeningplan50 \
+	aec_disprepaecdbdisprepopeningplanreflected \
+	aec_disprepaecdbdisprepopeningsillplan \
+	aec_disprepmassgroupxsection \
+	aec_dispreprailingxsection \
+	aec_disprepstairxsection \
+	aec_disprepwallxsection \
+	aec_dispropsmasselemplancommon \
+	aec_dispropsmassgroupplancommon \
+	aec_dispropsopeningplancommon \
+	aec_dispropsopeningplancommonhatched \
+	aec_dispropsopeningsillplan \
+	aec_dispropsxsectioncommon \
+	aec_dispropsxsectionwall \
+	aec_door \
+	aec_door_style \
+	aec_endcap_style \
+	aec_frame_def \
+	aec_layerkey_style \
+	aec_list_def \
+	aec_list_item \
+	aec_maskblock_def \
+	aec_mass_elem_style \
+	aec_material_def \
+	aec_mvblock_def \
+	aec_polygon \
+	aec_polygon_style \
+	aec_profile_def \
+	aec_property_set_def \
+	aec_railing_style \
+	aec_roofslab_style \
+	aec_roofslabedge_style \
+	aec_schedule_data_format \
+	aec_schedule_table_style \
+	aec_slab_style \
+	aec_slabedge_style \
+	aec_space_styles \
+	aec_stair_style \
+	aec_stair_winder_style \
+	aec_stair_winder_type_balanced \
+	aec_stair_winder_type_manual \
+	aec_stair_winder_type_single_point \
+	aec_stdsize_openings \
+	aec_text_note \
+	aec_vars_archbase \
+	aec_vars_dwg_setup \
+	aec_vars_munich \
+	aec_vars_structurebase \
+	aec_wall \
+	aec_wall_style \
+	aec_wallmod_style \
+	aec_window \
+	aec_window_assembly_style \
+	aec_window_style \
+	aecc_alignment_design_check_set \
+	aecc_alignment_label_set \
+	aecc_alignment_label_set_ext \
+	aecc_alignment_parcel_node \
+	aecc_alignment_style \
+	aecc_appurtenance_style \
+	aecc_assembly_style \
+	aecc_building_site_style \
+	aecc_cant_diagram_view_style \
+	aecc_catchment_style \
+	aecc_class_folder_node \
+	aecc_class_node \
+	aecc_contourview \
+	aecc_corridor_style \
+	aecc_disp_rep_alignment \
+	aecc_disp_rep_alignment_cant_label_group \
+	aecc_disp_rep_alignment_csv \
+	aecc_disp_rep_alignment_curve_label \
+	aecc_disp_rep_alignment_designspeed_label_group \
+	aecc_disp_rep_alignment_geompt_label_group \
+	aecc_disp_rep_alignment_indexed_pi_label \
+	aecc_disp_rep_alignment_minor_station_label_group \
+	aecc_disp_rep_alignment_pi_label \
+	aecc_disp_rep_alignment_spiral_label \
+	aecc_disp_rep_alignment_staequ_label_group \
+	aecc_disp_rep_alignment_station_label_group \
+	aecc_disp_rep_alignment_station_offset_label \
+	aecc_disp_rep_alignment_superelevation_label_group \
+	aecc_disp_rep_alignment_table \
+	aecc_disp_rep_alignment_tangent_label \
+	aecc_disp_rep_alignment_vertical_geompt_labeling \
+	aecc_disp_rep_appurtenance \
+	aecc_disp_rep_appurtenance_csv \
+	aecc_disp_rep_appurtenance_labeling \
+	aecc_disp_rep_appurtenance_profile_labeling \
+	aecc_disp_rep_assembly \
+	aecc_disp_rep_auto_corridor_feature_line \
+	aecc_disp_rep_auto_corridor_feature_line_profile \
+	aecc_disp_rep_auto_corridor_feature_line_section \
+	aecc_disp_rep_auto_feature_line \
+	aecc_disp_rep_auto_feature_line_csv \
+	aecc_disp_rep_auto_feature_line_profile \
+	aecc_disp_rep_auto_feature_line_section \
+	aecc_disp_rep_buildingsite \
+	aecc_disp_rep_buildingutil_connector \
+	aecc_disp_rep_cant_diagram_view \
+	aecc_disp_rep_catchment_area \
+	aecc_disp_rep_catchment_area_label \
+	aecc_disp_rep_corridor \
+	aecc_disp_rep_crossing_pipe_profile_labeling \
+	aecc_disp_rep_crossing_pressure_pipe_profile_labeling \
+	aecc_disp_rep_csvstationslider \
+	aecc_disp_rep_face \
+	aecc_disp_rep_feature \
+	aecc_disp_rep_feature_label \
+	aecc_disp_rep_feature_line \
+	aecc_disp_rep_feature_line_csv \
+	aecc_disp_rep_feature_line_profile \
+	aecc_disp_rep_feature_line_section \
+	aecc_disp_rep_fitting \
+	aecc_disp_rep_fitting_csv \
+	aecc_disp_rep_fitting_labeling \
+	aecc_disp_rep_fitting_profile_labeling \
+	aecc_disp_rep_flow_segment_label \
+	aecc_disp_rep_general_segment_label \
+	aecc_disp_rep_grading \
+	aecc_disp_rep_graph \
+	aecc_disp_rep_graphprofile_networkpart \
+	aecc_disp_rep_graphprofile_pressurepart \
+	aecc_disp_rep_grid_surface \
+	aecc_disp_rep_grid_surface_csv \
+	aecc_disp_rep_horgeometry_band_label_group \
+	aecc_disp_rep_hydro_region \
+	aecc_disp_rep_interference_check \
+	aecc_disp_rep_interference_part \
+	aecc_disp_rep_interference_part_section \
+	aecc_disp_rep_intersection \
+	aecc_disp_rep_intersection_location_labeling \
+	aecc_disp_rep_labeling \
+	aecc_disp_rep_legend_table \
+	aecc_disp_rep_line_between_points_label \
+	aecc_disp_rep_lotline_csv \
+	aecc_disp_rep_mass_haul_view \
+	aecc_disp_rep_masshaulline \
+	aecc_disp_rep_match_line \
+	aecc_disp_rep_matchline_labeling \
+	aecc_disp_rep_material_section \
+	aecc_disp_rep_network \
+	aecc_disp_rep_note_label \
+	aecc_disp_rep_offset_elev_label \
+	aecc_disp_rep_parcel_boundary \
+	aecc_disp_rep_parcel_face_label \
+	aecc_disp_rep_parcel_segment \
+	aecc_disp_rep_parcel_segment_label \
+	aecc_disp_rep_parcel_segment_table \
+	aecc_disp_rep_parcel_table \
+	aecc_disp_rep_pipe \
+	aecc_disp_rep_pipe_csv \
+	aecc_disp_rep_pipe_labeling \
+	aecc_disp_rep_pipe_profile_labeling \
+	aecc_disp_rep_pipe_section_labeling \
+	aecc_disp_rep_pipe_table \
+	aecc_disp_rep_pipenetwork_band_label_group \
+	aecc_disp_rep_point_ent \
+	aecc_disp_rep_point_group \
+	aecc_disp_rep_point_table \
+	aecc_disp_rep_pressure_part_table \
+	aecc_disp_rep_pressure_pipe \
+	aecc_disp_rep_pressure_pipe_csv \
+	aecc_disp_rep_pressure_pipe_labeling \
+	aecc_disp_rep_pressure_pipe_profile_labeling \
+	aecc_disp_rep_pressure_pipe_section_labeling \
+	aecc_disp_rep_pressurepipenetwork \
+	aecc_disp_rep_profile \
+	aecc_disp_rep_profile_crossing \
+	aecc_disp_rep_profile_crossing_label \
+	aecc_disp_rep_profile_projection \
+	aecc_disp_rep_profile_projection_label \
+	aecc_disp_rep_profile_view \
+	aecc_disp_rep_profile_view_depth_label \
+	aecc_disp_rep_profiledata_band_label_group \
+	aecc_disp_rep_quantity_takeoff_aggregate_earthwork_table \
+	aecc_disp_rep_rehab_warning_marker \
+	aecc_disp_rep_right_of_way \
+	aecc_disp_rep_sample_line \
+	aecc_disp_rep_sample_line_group \
+	aecc_disp_rep_sampleline_labeling \
+	aecc_disp_rep_section \
+	aecc_disp_rep_section_corridor \
+	aecc_disp_rep_section_corridor_point_label_group \
+	aecc_disp_rep_section_crossing_label \
+	aecc_disp_rep_section_gradebreak_label_group \
+	aecc_disp_rep_section_minor_offset_label_group \
+	aecc_disp_rep_section_offset_label_group \
+	aecc_disp_rep_section_pipenetwork \
+	aecc_disp_rep_section_pressurepipenetwork \
+	aecc_disp_rep_section_projection \
+	aecc_disp_rep_section_projection_label \
+	aecc_disp_rep_section_segment_label_group \
+	aecc_disp_rep_section_view \
+	aecc_disp_rep_section_view_depth_label \
+	aecc_disp_rep_section_view_quantity_takeoff_table \
+	aecc_disp_rep_sectionaldata_band_label_group \
+	aecc_disp_rep_sectiondata_band_label_group \
+	aecc_disp_rep_sectionsegment_band_label_group \
+	aecc_disp_rep_sheet \
+	aecc_disp_rep_spanning_pipe_labeling \
+	aecc_disp_rep_spanning_pipe_profile_labeling \
+	aecc_disp_rep_station_elev_label \
+	aecc_disp_rep_structure \
+	aecc_disp_rep_structure_csv \
+	aecc_disp_rep_structure_labeling \
+	aecc_disp_rep_structure_profile_labeling \
+	aecc_disp_rep_structure_section_labeling \
+	aecc_disp_rep_subassembly \
+	aecc_disp_rep_superelevation_band_label_group \
+	aecc_disp_rep_superelevation_diagram_view \
+	aecc_disp_rep_surface_contour_label_group \
+	aecc_disp_rep_surface_elevation_label \
+	aecc_disp_rep_surface_slope_label \
+	aecc_disp_rep_survey_figure_label_group \
+	aecc_disp_rep_svfigure \
+	aecc_disp_rep_svfigure_csv \
+	aecc_disp_rep_svfigure_profile \
+	aecc_disp_rep_svfigure_section \
+	aecc_disp_rep_svfigure_segment_label \
+	aecc_disp_rep_svnetwork \
+	aecc_disp_rep_tangent_intersection_table \
+	aecc_disp_rep_tin_surface \
+	aecc_disp_rep_tin_surface_csv \
+	aecc_disp_rep_valignment_crestcurve_label_group \
+	aecc_disp_rep_valignment_csv \
+	aecc_disp_rep_valignment_hageompt_label_group \
+	aecc_disp_rep_valignment_line_label_group \
+	aecc_disp_rep_valignment_minor_station_label_group \
+	aecc_disp_rep_valignment_pvi_label_group \
+	aecc_disp_rep_valignment_sagcurve_label_group \
+	aecc_disp_rep_valignment_station_label_group \
+	aecc_disp_rep_verticalgeometry_band_label_group \
+	aecc_disp_rep_view_frame \
+	aecc_disp_rep_viewframe_labeling \
+	aecc_feature_style \
+	aecc_featureline_style \
+	aecc_fitting_style \
+	aecc_format_manager_object \
+	aecc_gradeview \
+	aecc_grading_criteria \
+	aecc_grading_criteria_set \
+	aecc_grading_group \
+	aecc_grading_style \
+	aecc_import_storm_sewer_defaults \
+	aecc_interference_style \
+	aecc_intersection_style \
+	aecc_label_node \
+	aecc_label_radial_line_style \
+	aecc_label_text_iterator_curve_or_spiral_style \
+	aecc_label_text_iterator_style \
+	aecc_label_vector_arrow_style \
+	aecc_legend_table_style \
+	aecc_mass_haul_line_style \
+	aecc_mass_haul_view_style \
+	aecc_matchline_style \
+	aecc_material_style \
+	aecc_network_part_catalog_def_node \
+	aecc_network_part_family_item \
+	aecc_network_part_list \
+	aecc_network_rule \
+	aecc_parcel_node \
+	aecc_parcel_style \
+	aecc_part_property_mappings \
+	aecc_part_size_filter \
+	aecc_pipe_rules \
+	aecc_pipe_style \
+	aecc_pipe_style_extension \
+	aecc_point_style \
+	aecc_pointcloud_style \
+	aecc_pointview \
+	aecc_pressure_part_list \
+	aecc_pressure_pipe_style \
+	aecc_profile_design_check_set \
+	aecc_profile_label_set \
+	aecc_profile_style \
+	aecc_profile_view_band_style_set \
+	aecc_profile_view_cant_band_style \
+	aecc_profile_view_data_band_style \
+	aecc_profile_view_horizontal_geometry_band_style \
+	aecc_profile_view_pipe_network_band_style \
+	aecc_profile_view_pressure_network_band_style \
+	aecc_profile_view_sectional_data_band_style \
+	aecc_profile_view_style \
+	aecc_profile_view_superelevation_diagram_band_style \
+	aecc_profile_view_vertical_geometry_band_style \
+	aecc_profilesectionentity_style \
+	aecc_quantity_takeoff_criteria \
+	aecc_roadway_style_set \
+	aecc_roadwaylink_style \
+	aecc_roadwaymarker_style \
+	aecc_roadwayshape_style \
+	aecc_root_settings_node \
+	aecc_sample_line_group_style \
+	aecc_sample_line_style \
+	aecc_section_label_set \
+	aecc_section_style \
+	aecc_section_view_band_style_set \
+	aecc_section_view_data_band_style \
+	aecc_section_view_road_surface_band_style \
+	aecc_section_view_style \
+	aecc_settings_node \
+	aecc_sheet_style \
+	aecc_slope_pattern_style \
+	aecc_station_format_style \
+	aecc_structure_rules \
+	aecc_stucture_style \
+	aecc_superelevation_diagram_view_style \
+	aecc_surface_style \
+	aecc_svfigure_style \
+	aecc_svnetwork_style \
+	aecc_table_style \
+	aecc_tag_manager \
+	aecc_tree_node \
+	aecc_user_defined_attribute_classification \
+	aecc_valignment_style_extension \
+	aecc_view_frame_style \
+	aecs_disp_props_member \
+	aecs_disp_props_member_logical \
+	aecs_disp_props_member_plan \
+	aecs_disp_props_member_plan_sketch \
+	aecs_disp_props_member_projected \
+	aecs_disp_rep_member_elevation_design \
+	aecs_disp_rep_member_elevation_detail \
+	aecs_disp_rep_member_logical \
+	aecs_disp_rep_member_model_design \
+	aecs_disp_rep_member_model_detail \
+	aecs_disp_rep_member_plan_design \
+	aecs_disp_rep_member_plan_detail \
+	aecs_disp_rep_member_plan_sketch \
+	aecs_member_node_shape \
+	aecs_member_style \
+	am_drawing_mgr \
+	am_dwg_document \
+	am_dwg_sheet \
+	am_dwgmgr_name \
+	am_viewdimparmap \
+	amcontextmgr \
+	amdtedgestandarddin \
+	amdtedgestandarddin13715 \
+	amdtedgestandardiso \
+	amdtedgestandardiso13715 \
+	amdtformulaupdatedispatcher \
+	amdtnotetemplatedb \
+	amdtsysattr \
+	amgobjpropcfg \
+	amgsettingsobj \
+	amimaster \
+	camsstructbtnstate \
+	newstdpartparlist \
+	stdpart2d
+
 # NB: After you modify this list, do "make update-ignorance"
 #     and include this directory's .gitignore in the commit.
 if ENABLE_DEBUG
@@ -421,87 +1128,17 @@ testdebug = \
 	rotationparameterentity \
 	xyparameterentity \
 	aecc_contour \
-	aecc_contourview \
 	aecc_contour_style \
-	aecc_gradeview \
 	aecc_point \
-	aecc_pointview \
 	aecmx_db_disp_rep_dim_group \
-	aecs_disp_props_member \
-	aecs_disp_props_member_logical \
-	aecs_disp_props_member_plan \
-	aecs_disp_props_member_plan_sketch \
-	aecs_disp_props_member_projected \
 	aecs_disp_rep_member \
-	aecs_disp_rep_member_elevation_design \
-	aecs_disp_rep_member_elevation_detail \
-	aecs_disp_rep_member_logical \
 	aecs_disp_rep_member_model \
-	aecs_disp_rep_member_model_design \
-	aecs_disp_rep_member_model_detail \
 	aecs_disp_rep_member_plan \
-	aecs_disp_rep_member_plan_design \
-	aecs_disp_rep_member_plan_detail \
-	aecs_disp_rep_member_plan_sketch \
 	aecs_disp_rep_member_projected \
 	aecs_member \
-	aecs_member_node_shape \
-	aecs_member_style \
-	aec_2dsection_style \
 	aec_2d_section \
 	aec_aecdbareagroupdef \
-	aec_aecdbareagroupstyle \
 	aec_aecdbareamodifier \
-	aec_aecdbareaproposalnames \
-	aec_aecdbareastyle \
-	aec_aecdbdispreparea100 \
-	aec_aecdbdispreparea50 \
-	aec_aecdbdisprepareagroup100 \
-	aec_aecdbdisprepareagroup50 \
-	aec_aecdbdisprepbdgelevlineplan100 \
-	aec_aecdbdisprepbdgelevlineplan50 \
-	aec_aecdbdisprepbdgsectionlineplan100 \
-	aec_aecdbdisprepbdgsectionlineplan50 \
-	aec_aecdbdisprepceilinggridplan100 \
-	aec_aecdbdisprepceilinggridplan50 \
-	aec_aecdbdisprepcolumngridplan100 \
-	aec_aecdbdisprepcolumngridplan50 \
-	aec_aecdbdisprepcurtainwalllayoutplan100 \
-	aec_aecdbdisprepcurtainwalllayoutplan50 \
-	aec_aecdbdisprepcurtainwalllayoutxsection \
-	aec_aecdbdisprepcurtainwallunitplan100 \
-	aec_aecdbdisprepcurtainwallunitplan50 \
-	aec_aecdbdisprepcurtainwallunitxsection \
-	aec_aecdbdisprepdoorxsection \
-	aec_aecdbdisprepmasselemxsection \
-	aec_aecdbdisprepmemberxsection \
-	aec_aecdbdisprepmvblockrefplan100 \
-	aec_aecdbdisprepmvblockrefplan50 \
-	aec_aecdbdispreproofplan100 \
-	aec_aecdbdispreproofplan50 \
-	aec_aecdbdispreproofslabplan100 \
-	aec_aecdbdispreproofslabplan50 \
-	aec_aecdbdispreproofslabxsection \
-	aec_aecdbdispreproofxsection \
-	aec_aecdbdisprepslabplan100 \
-	aec_aecdbdisprepslabplan50 \
-	aec_aecdbdisprepslabxsection \
-	aec_aecdbdisprepspaceboundaryplan100 \
-	aec_aecdbdisprepspaceboundaryplan50 \
-	aec_aecdbdisprepspaceboundaryxsection \
-	aec_aecdbdisprepspaceplan100 \
-	aec_aecdbdisprepspaceplan50 \
-	aec_aecdbdisprepspacexsection \
-	aec_aecdbdisprepwallplan100 \
-	aec_aecdbdisprepwallplan50 \
-	aec_aecdbdisprepwindowassemblyplan100 \
-	aec_aecdbdisprepwindowassemblyplan50 \
-	aec_aecdbdisprepwindowassemblyxsection \
-	aec_aecdbdisprepwindowxsection \
-	aec_aecdbdisprepzone100 \
-	aec_aecdbdisprepzone50 \
-	aec_aecdbzonedef \
-	aec_aecdbzonestyle \
 	aec_aecsdbdisprepmemberplan100 \
 	aec_aecsdbdisprepmemberplan50 \
 	aec_anchor \
@@ -521,7 +1158,6 @@ testdebug = \
 	aec_anchor_free_railing_to_stair \
 	aec_anchor_lead_ent_to_node \
 	aec_anchor_mvb_to_ucs \
-	aec_anchor_openingbase_to_wall \
 	aec_anchor_point_to_ent \
 	aec_anchor_railing \
 	aec_anchor_railing_to_stair \
@@ -540,275 +1176,58 @@ testdebug = \
 	aec_camera \
 	aec_ceiling_grid \
 	aec_cell_layout_tool \
-	aec_classification_def \
-	aec_classification_system_def \
-	aec_cleanup_group_def \
 	aec_clip_volume \
 	aec_clip_volume_result \
 	aec_column_grid \
 	aec_curtain_wall_layout \
-	aec_curtain_wall_layout_style \
 	aec_curtain_wall_unit \
-	aec_curtain_wall_unit_style \
-	aec_cvsectionview \
-	aec_db_disp_rep_dim_group_plan \
-	aec_db_disp_rep_dim_group_plan100 \
-	aec_db_disp_rep_dim_group_plan50 \
-	aec_dc_content \
 	aec_dict_record \
 	aec_dimension_group \
 	aec_dimgroup_override_container \
-	aec_dim_style \
 	aec_displaytheme \
-	aec_displaytheme_style \
-	aec_disprepaecdbdisprepmasselemplan100 \
-	aec_disprepaecdbdisprepmasselemplan50 \
 	aec_disprepaecdbdisprepmasselemplancommon \
-	aec_disprepaecdbdisprepmassgroupplan100 \
-	aec_disprepaecdbdisprepmassgroupplan50 \
-	aec_disprepaecdbdisprepopeningplan100 \
-	aec_disprepaecdbdisprepopeningplan50 \
 	aec_disprepaecdbdisprepopeningplancommon \
 	aec_disprepaecdbdisprepopeningplancommonhatched \
-	aec_disprepaecdbdisprepopeningplanreflected \
-	aec_disprepaecdbdisprepopeningsillplan \
-	aec_disprepmassgroupxsection \
-	aec_dispreprailingxsection \
-	aec_disprepstairxsection \
-	aec_disprepwallxsection \
-	aec_dispropsmasselemplancommon \
-	aec_dispropsmassgroupplancommon \
-	aec_dispropsopeningplancommon \
-	aec_dispropsopeningplancommonhatched \
-	aec_dispropsopeningsillplan \
-	aec_dispropsxsectioncommon \
-	aec_dispropsxsectionwall \
 	aec_disp_props \
-	aec_disp_props_2d_section \
-	aec_disp_props_area \
-	aec_disp_props_areagroup \
-	aec_disp_props_area_decomposed \
-	aec_disp_props_camera \
-	aec_disp_props_clip_volume \
-	aec_disp_props_clip_volume_result \
-	aec_disp_props_dim \
-	aec_disp_props_displaytheme \
-	aec_disp_props_door \
-	aec_disp_props_door_nominal \
-	aec_disp_props_door_plan_100 \
-	aec_disp_props_door_plan_50 \
 	aec_disp_props_door_plan_ger \
-	aec_disp_props_door_threshold_plan \
-	aec_disp_props_door_threshold_symbol_plan \
-	aec_disp_props_editinplaceprofile_model \
-	aec_disp_props_ent \
-	aec_disp_props_ent_ref \
-	aec_disp_props_grid_assembly_model \
-	aec_disp_props_grid_assembly_plan \
-	aec_disp_props_layout_curve \
-	aec_disp_props_layout_grid2d \
-	aec_disp_props_layout_grid3d \
-	aec_disp_props_maskblock \
-	aec_disp_props_mass_elem_model \
-	aec_disp_props_mass_group \
-	aec_disp_props_material \
-	aec_disp_props_opening \
 	aec_disp_props_openingbase \
-	aec_disp_props_polygon_model \
-	aec_disp_props_polygon_truecolour \
 	aec_disp_props_profilebased \
-	aec_disp_props_railing_model \
-	aec_disp_props_railing_plan \
-	aec_disp_props_roof \
-	aec_disp_props_roofslab \
-	aec_disp_props_roofslab_plan \
-	aec_disp_props_schedule_table \
-	aec_disp_props_slab \
-	aec_disp_props_slab_plan \
-	aec_disp_props_slice \
-	aec_disp_props_space_boundary \
-	aec_disp_props_space_decomposed \
-	aec_disp_props_space_model \
-	aec_disp_props_space_plan \
-	aec_disp_props_stair_model \
-	aec_disp_props_stair_plan \
-	aec_disp_props_stair_plan_overlapping \
-	aec_disp_props_wall \
-	aec_disp_props_wall_graph \
-	aec_disp_props_wall_model \
-	aec_disp_props_wall_plan \
-	aec_disp_props_wall_schem \
-	aec_disp_props_window \
-	aec_disp_props_window_assembly_sill_plan \
-	aec_disp_props_window_nominal \
-	aec_disp_props_window_plan_100 \
-	aec_disp_props_window_plan_50 \
-	aec_disp_props_window_sill_plan \
-	aec_disp_props_zone \
 	aec_disp_rep \
-	aec_disp_rep_2d_section \
-	aec_disp_rep_anchor \
-	aec_disp_rep_anchor_bub_to_grid \
-	aec_disp_rep_anchor_bub_to_grid_model \
-	aec_disp_rep_anchor_bub_to_grid_rcp \
-	aec_disp_rep_anchor_ent_to_node \
-	aec_disp_rep_anchor_ext_tag_to_ent \
-	aec_disp_rep_anchor_tag_to_ent \
-	aec_disp_rep_area \
-	aec_disp_rep_areagroup \
-	aec_disp_rep_area_decomposed \
-	aec_disp_rep_bdg_elevline_model \
-	aec_disp_rep_bdg_elevline_plan \
-	aec_disp_rep_bdg_elevline_rcp \
-	aec_disp_rep_bdg_sectionline_model \
-	aec_disp_rep_bdg_sectionline_plan \
-	aec_disp_rep_bdg_sectionline_rcp \
-	aec_disp_rep_bdg_section_model \
-	aec_disp_rep_bdg_section_subdiv \
-	aec_disp_rep_camera \
-	aec_disp_rep_ceiling_grid \
-	aec_disp_rep_ceiling_grid_model \
-	aec_disp_rep_ceiling_grid_rcp \
 	aec_disp_rep_clip_volume \
-	aec_disp_rep_clip_volume_model \
-	aec_disp_rep_clip_volume_plan \
-	aec_disp_rep_clip_volume_result \
-	aec_disp_rep_clip_volume_result_subdiv \
-	aec_disp_rep_column_grid \
-	aec_disp_rep_column_grid_model \
-	aec_disp_rep_column_grid_rcp \
-	aec_disp_rep_config \
 	aec_disp_rep_curtain_wall_layout \
-	aec_disp_rep_curtain_wall_layout_model \
-	aec_disp_rep_curtain_wall_layout_plan \
 	aec_disp_rep_curtain_wall_unit \
-	aec_disp_rep_curtain_wall_unit_model \
-	aec_disp_rep_curtain_wall_unit_plan \
-	aec_disp_rep_displaytheme \
 	aec_disp_rep_door \
-	aec_disp_rep_door_elev \
-	aec_disp_rep_door_model \
-	aec_disp_rep_door_nominal \
-	aec_disp_rep_door_plan \
-	aec_disp_rep_door_plan_50 \
-	aec_disp_rep_door_plan_hekto \
-	aec_disp_rep_door_rcp \
-	aec_disp_rep_door_threshold_plan \
-	aec_disp_rep_door_threshold_symbol_plan \
-	aec_disp_rep_editinplaceprofile \
-	aec_disp_rep_ent_ref \
 	aec_disp_rep_grid_assembly \
-	aec_disp_rep_layout_curve \
-	aec_disp_rep_layout_grid2d \
-	aec_disp_rep_layout_grid3d \
-	aec_disp_rep_maskblock_ref \
-	aec_disp_rep_maskblock_ref_rcp \
 	aec_disp_rep_mass_elem \
-	aec_disp_rep_mass_elem_model \
-	aec_disp_rep_mass_elem_rcp \
-	aec_disp_rep_mass_elem_schem \
 	aec_disp_rep_mass_group \
-	aec_disp_rep_mass_group_model \
-	aec_disp_rep_mass_group_plan \
-	aec_disp_rep_mass_group_rcp \
-	aec_disp_rep_material \
-	aec_disp_rep_mvblock_ref \
-	aec_disp_rep_mvblock_ref_model \
-	aec_disp_rep_mvblock_ref_rcp \
-	aec_disp_rep_opening \
 	aec_disp_rep_openingbase \
-	aec_disp_rep_opening_model \
 	aec_disp_rep_polygon \
-	aec_disp_rep_polygon_model \
-	aec_disp_rep_polygon_truecolour \
 	aec_disp_rep_profilebased \
 	aec_disp_rep_railing \
-	aec_disp_rep_railing_model \
-	aec_disp_rep_railing_plan \
-	aec_disp_rep_railing_plan_100 \
-	aec_disp_rep_railing_plan_50 \
 	aec_disp_rep_railing_plan_common \
 	aec_disp_rep_roof \
 	aec_disp_rep_roofslab \
-	aec_disp_rep_roofslab_model \
-	aec_disp_rep_roofslab_plan \
-	aec_disp_rep_roof_model \
-	aec_disp_rep_roof_plan \
-	aec_disp_rep_roof_rcp \
-	aec_disp_rep_schedule_table \
-	aec_disp_rep_set \
 	aec_disp_rep_slab \
-	aec_disp_rep_slab_model \
-	aec_disp_rep_slab_plan \
-	aec_disp_rep_slice \
 	aec_disp_rep_space \
 	aec_disp_rep_space_boundary \
-	aec_disp_rep_space_boundary_diagram \
-	aec_disp_rep_space_boundary_model \
-	aec_disp_rep_space_boundary_plan \
-	aec_disp_rep_space_boundary_schem \
-	aec_disp_rep_space_decomposed \
-	aec_disp_rep_space_model \
-	aec_disp_rep_space_plan \
-	aec_disp_rep_space_rcp \
-	aec_disp_rep_space_volume \
 	aec_disp_rep_stair \
-	aec_disp_rep_stair_model \
-	aec_disp_rep_stair_plan \
-	aec_disp_rep_stair_plan_100 \
-	aec_disp_rep_stair_plan_50 \
 	aec_disp_rep_stair_plan_common \
-	aec_disp_rep_stair_plan_overlapping \
-	aec_disp_rep_stair_rcp \
 	aec_disp_rep_wall \
-	aec_disp_rep_wall_graph \
-	aec_disp_rep_wall_model \
-	aec_disp_rep_wall_plan \
-	aec_disp_rep_wall_rcp \
-	aec_disp_rep_wall_schem \
 	aec_disp_rep_window \
-	aec_disp_rep_windowassembly_sill_plan \
 	aec_disp_rep_window_assembly \
-	aec_disp_rep_window_assembly_model \
-	aec_disp_rep_window_assembly_plan \
-	aec_disp_rep_window_elev \
-	aec_disp_rep_window_model \
-	aec_disp_rep_window_nominal \
-	aec_disp_rep_window_plan \
-	aec_disp_rep_window_plan_100 \
-	aec_disp_rep_window_plan_50 \
-	aec_disp_rep_window_rcp \
-	aec_disp_rep_window_sill_plan \
-	aec_disp_rep_zone \
-	aec_disp_rops_railing_plan_100 \
-	aec_disp_rops_railing_plan_50 \
-	aec_disp_rops_railing_plan_common \
-	aec_disp_rops_stair_plan_100 \
-	aec_disp_rops_stair_plan_50 \
 	aec_disp_rops_stair_plan_common \
-	aec_door \
-	aec_door_style \
-	aec_endcap_style \
 	aec_entity \
 	aec_ent_ref \
-	aec_frame_def \
 	aec_geo \
 	aec_grid_assembly \
 	aec_grid_assembly_style \
-	aec_layerkey_style \
 	aec_layout_curve \
 	aec_layout_grid2d \
 	aec_layout_grid3d \
 	aec_layout_tool \
-	aec_list_def \
-	aec_list_item \
-	aec_maskblock_def \
 	aec_maskblock_ref \
 	aec_mass_elem \
-	aec_mass_elem_style \
 	aec_mass_group \
-	aec_material_def \
-	aec_mvblock_def \
 	aec_mvblock_ref \
 	aec_object \
 	aec_object_geometry_version_container \
@@ -816,70 +1235,36 @@ testdebug = \
 	aec_opening \
 	aec_openingbase \
 	aec_point \
-	aec_polygon \
-	aec_polygon_style \
-	aec_profile_def \
-	aec_property_set_def \
 	aec_prop_set_override_container \
 	aec_railing \
-	aec_railing_style \
 	aec_ref_doc \
 	aec_roof \
 	aec_roofslab \
-	aec_roofslabedge_style \
-	aec_roofslab_style \
-	aec_schedule_data_format \
 	aec_schedule_table \
-	aec_schedule_table_style \
 	aec_slab \
 	aec_slabbase \
-	aec_slabedge_style \
-	aec_slab_style \
 	aec_slice \
 	aec_space \
 	aec_space_boundary \
-	aec_space_styles \
 	aec_stair \
-	aec_stair_style \
-	aec_stair_winder_style \
 	aec_stair_winder_type \
-	aec_stair_winder_type_balanced \
-	aec_stair_winder_type_manual \
-	aec_stair_winder_type_single_point \
-	aec_stdsize_openings \
-	aec_text_note \
 	aec_vars \
-	aec_vars_archbase \
-	aec_vars_dwg_setup \
-	aec_vars_munich \
-	aec_vars_structurebase \
 	aec_volume_layout_tool \
-	aec_wall \
-	aec_wallmod_style \
-	aec_wall_style \
-	aec_window \
 	aec_window_assembly \
-	aec_window_assembly_style \
-	aec_window_style \
 	aec_zone \
 	aecc_alignment \
 	aecc_alignment_cant_label_group \
 	aecc_alignment_curve_label \
 	aecc_alignment_designspeed_labeling \
-	aecc_alignment_design_check_set \
 	aecc_alignment_geompoint_labeling \
 	aecc_alignment_indexed_pi_label \
 	aecc_alignment_labeling \
-	aecc_alignment_label_set \
-	aecc_alignment_label_set_ext \
 	aecc_alignment_minor_station_labeling \
-	aecc_alignment_parcel_node \
 	aecc_alignment_pi_label \
 	aecc_alignment_pi_labeling \
 	aecc_alignment_spiral_label \
 	aecc_alignment_staequ_labeling \
 	aecc_alignment_station_labeling \
-	aecc_alignment_style \
 	aecc_alignment_superelevation_label_group \
 	aecc_alignment_table \
 	aecc_alignment_tangent_label \
@@ -888,27 +1273,19 @@ testdebug = \
 	aecc_appurtenance \
 	aecc_appurtenance_label \
 	aecc_appurtenance_profile_label \
-	aecc_appurtenance_style \
 	aecc_assembly \
-	aecc_assembly_style \
 	aecc_auto_corridor_feature_line \
 	aecc_auto_feature_labeling \
 	aecc_auto_feature_line \
 	aecc_band_style \
 	aecc_band_style_set \
-	aecc_building_site_style \
 	aecc_cant_band_labelgroup \
 	aecc_cant_diagram_view \
-	aecc_cant_diagram_view_style \
-	aecc_catchment_style \
 	aecc_civilbasestate \
 	aecc_civil_viewport_config \
-	aecc_class_folder_node \
-	aecc_class_node \
 	aecc_cogo_band_labelgroup \
 	aecc_cogo_point \
 	aecc_corridor \
-	aecc_corridor_style \
 	aecc_crossing_pressure_pipe_profile_label \
 	aecc_crossing__pipe_profile_label \
 	aecc_csv_viewport_config \
@@ -924,178 +1301,11 @@ testdebug = \
 	aecc_db_float_tangent_gradelen \
 	aecc_dict_record \
 	aecc_disp_rep \
-	aecc_disp_rep_alignment \
-	aecc_disp_rep_alignment_cant_label_group \
-	aecc_disp_rep_alignment_csv \
-	aecc_disp_rep_alignment_curve_label \
-	aecc_disp_rep_alignment_designspeed_label_group \
-	aecc_disp_rep_alignment_geompt_label_group \
-	aecc_disp_rep_alignment_indexed_pi_label \
-	aecc_disp_rep_alignment_minor_station_label_group \
-	aecc_disp_rep_alignment_pi_label \
 	aecc_disp_rep_alignment_pi_labeling \
-	aecc_disp_rep_alignment_spiral_label \
-	aecc_disp_rep_alignment_staequ_label_group \
-	aecc_disp_rep_alignment_station_label_group \
-	aecc_disp_rep_alignment_station_offset_label \
-	aecc_disp_rep_alignment_superelevation_label_group \
-	aecc_disp_rep_alignment_table \
-	aecc_disp_rep_alignment_tangent_label \
-	aecc_disp_rep_alignment_vertical_geompt_labeling \
-	aecc_disp_rep_appurtenance \
-	aecc_disp_rep_appurtenance_csv \
-	aecc_disp_rep_appurtenance_labeling \
-	aecc_disp_rep_appurtenance_profile_labeling \
-	aecc_disp_rep_assembly \
-	aecc_disp_rep_auto_corridor_feature_line \
-	aecc_disp_rep_auto_corridor_feature_line_profile \
-	aecc_disp_rep_auto_corridor_feature_line_section \
-	aecc_disp_rep_auto_feature_line \
-	aecc_disp_rep_auto_feature_line_csv \
-	aecc_disp_rep_auto_feature_line_profile \
-	aecc_disp_rep_auto_feature_line_section \
-	aecc_disp_rep_buildingsite \
-	aecc_disp_rep_buildingutil_connector \
-	aecc_disp_rep_cant_diagram_view \
-	aecc_disp_rep_catchment_area \
-	aecc_disp_rep_catchment_area_label \
-	aecc_disp_rep_corridor \
-	aecc_disp_rep_crossing_pipe_profile_labeling \
-	aecc_disp_rep_crossing_pressure_pipe_profile_labeling \
-	aecc_disp_rep_csvstationslider \
 	aecc_disp_rep_curve_table \
-	aecc_disp_rep_face \
-	aecc_disp_rep_feature \
-	aecc_disp_rep_feature_label \
-	aecc_disp_rep_feature_line \
-	aecc_disp_rep_feature_line_csv \
-	aecc_disp_rep_feature_line_profile \
-	aecc_disp_rep_feature_line_section \
-	aecc_disp_rep_fitting \
-	aecc_disp_rep_fitting_csv \
-	aecc_disp_rep_fitting_labeling \
-	aecc_disp_rep_fitting_profile_labeling \
-	aecc_disp_rep_flow_segment_label \
-	aecc_disp_rep_general_segment_label \
-	aecc_disp_rep_grading \
-	aecc_disp_rep_graph \
-	aecc_disp_rep_graphprofile_networkpart \
-	aecc_disp_rep_graphprofile_pressurepart \
-	aecc_disp_rep_grid_surface \
-	aecc_disp_rep_grid_surface_csv \
-	aecc_disp_rep_horgeometry_band_label_group \
-	aecc_disp_rep_hydro_region \
-	aecc_disp_rep_interference_check \
-	aecc_disp_rep_interference_part \
-	aecc_disp_rep_interference_part_section \
-	aecc_disp_rep_intersection \
-	aecc_disp_rep_intersection_location_labeling \
-	aecc_disp_rep_labeling \
-	aecc_disp_rep_legend_table \
-	aecc_disp_rep_line_between_points_label \
 	aecc_disp_rep_line_table \
-	aecc_disp_rep_lotline_csv \
-	aecc_disp_rep_masshaulline \
-	aecc_disp_rep_mass_haul_view \
-	aecc_disp_rep_matchline_labeling \
-	aecc_disp_rep_match_line \
-	aecc_disp_rep_material_section \
-	aecc_disp_rep_network \
-	aecc_disp_rep_note_label \
-	aecc_disp_rep_offset_elev_label \
-	aecc_disp_rep_parcel_boundary \
-	aecc_disp_rep_parcel_face_label \
-	aecc_disp_rep_parcel_segment \
-	aecc_disp_rep_parcel_segment_label \
-	aecc_disp_rep_parcel_segment_table \
-	aecc_disp_rep_parcel_table \
-	aecc_disp_rep_pipe \
-	aecc_disp_rep_pipenetwork_band_label_group \
-	aecc_disp_rep_pipe_csv \
-	aecc_disp_rep_pipe_labeling \
-	aecc_disp_rep_pipe_profile_labeling \
-	aecc_disp_rep_pipe_section_labeling \
-	aecc_disp_rep_pipe_table \
-	aecc_disp_rep_point_ent \
-	aecc_disp_rep_point_group \
-	aecc_disp_rep_point_table \
-	aecc_disp_rep_pressurepipenetwork \
 	aecc_disp_rep_pressure_part_csv \
-	aecc_disp_rep_pressure_part_table \
-	aecc_disp_rep_pressure_pipe \
-	aecc_disp_rep_pressure_pipe_csv \
-	aecc_disp_rep_pressure_pipe_labeling \
-	aecc_disp_rep_pressure_pipe_profile_labeling \
-	aecc_disp_rep_pressure_pipe_section_labeling \
-	aecc_disp_rep_profile \
-	aecc_disp_rep_profiledata_band_label_group \
-	aecc_disp_rep_profile_crossing \
-	aecc_disp_rep_profile_crossing_label \
-	aecc_disp_rep_profile_projection \
-	aecc_disp_rep_profile_projection_label \
-	aecc_disp_rep_profile_view \
-	aecc_disp_rep_profile_view_depth_label \
-	aecc_disp_rep_quantity_takeoff_aggregate_earthwork_table \
-	aecc_disp_rep_rehab_warning_marker \
-	aecc_disp_rep_right_of_way \
-	aecc_disp_rep_sampleline_labeling \
-	aecc_disp_rep_sample_line \
-	aecc_disp_rep_sample_line_group \
-	aecc_disp_rep_section \
-	aecc_disp_rep_sectionaldata_band_label_group \
-	aecc_disp_rep_sectiondata_band_label_group \
-	aecc_disp_rep_sectionsegment_band_label_group \
-	aecc_disp_rep_section_corridor \
-	aecc_disp_rep_section_corridor_point_label_group \
-	aecc_disp_rep_section_crossing_label \
-	aecc_disp_rep_section_gradebreak_label_group \
-	aecc_disp_rep_section_minor_offset_label_group \
-	aecc_disp_rep_section_offset_label_group \
-	aecc_disp_rep_section_pipenetwork \
-	aecc_disp_rep_section_pressurepipenetwork \
-	aecc_disp_rep_section_projection \
-	aecc_disp_rep_section_projection_label \
-	aecc_disp_rep_section_segment_label_group \
-	aecc_disp_rep_section_view \
-	aecc_disp_rep_section_view_depth_label \
-	aecc_disp_rep_section_view_quantity_takeoff_table \
-	aecc_disp_rep_sheet \
-	aecc_disp_rep_spanning_pipe_labeling \
-	aecc_disp_rep_spanning_pipe_profile_labeling \
-	aecc_disp_rep_station_elev_label \
-	aecc_disp_rep_structure \
-	aecc_disp_rep_structure_csv \
-	aecc_disp_rep_structure_labeling \
-	aecc_disp_rep_structure_profile_labeling \
-	aecc_disp_rep_structure_section_labeling \
-	aecc_disp_rep_subassembly \
-	aecc_disp_rep_superelevation_band_label_group \
-	aecc_disp_rep_superelevation_diagram_view \
 	aecc_disp_rep_surface \
-	aecc_disp_rep_surface_contour_label_group \
-	aecc_disp_rep_surface_elevation_label \
-	aecc_disp_rep_surface_slope_label \
-	aecc_disp_rep_survey_figure_label_group \
-	aecc_disp_rep_svfigure \
-	aecc_disp_rep_svfigure_csv \
-	aecc_disp_rep_svfigure_profile \
-	aecc_disp_rep_svfigure_section \
-	aecc_disp_rep_svfigure_segment_label \
-	aecc_disp_rep_svnetwork \
-	aecc_disp_rep_tangent_intersection_table \
-	aecc_disp_rep_tin_surface \
-	aecc_disp_rep_tin_surface_csv \
-	aecc_disp_rep_valignment_crestcurve_label_group \
-	aecc_disp_rep_valignment_csv \
-	aecc_disp_rep_valignment_hageompt_label_group \
-	aecc_disp_rep_valignment_line_label_group \
-	aecc_disp_rep_valignment_minor_station_label_group \
-	aecc_disp_rep_valignment_pvi_label_group \
-	aecc_disp_rep_valignment_sagcurve_label_group \
-	aecc_disp_rep_valignment_station_label_group \
-	aecc_disp_rep_verticalgeometry_band_label_group \
-	aecc_disp_rep_viewframe_labeling \
-	aecc_disp_rep_view_frame \
 	aecc_distance_band_labelgroup \
 	aecc_entity \
 	aecc_entitycircleinfos \
@@ -1105,24 +1315,16 @@ testdebug = \
 	aecc_extrapolate_surface_op_object \
 	aecc_fccl_infos \
 	aecc_feature \
-	aecc_featureline_style \
 	aecc_feature_label \
 	aecc_feature_line \
-	aecc_feature_style \
 	aecc_fitting \
 	aecc_fitting_label \
 	aecc_fitting_profile_label \
-	aecc_fitting_style \
-	aecc_format_manager_object \
 	aecc_general_note_label \
 	aecc_general_segment_label \
 	aecc_geo \
 	aecc_geo_aec \
 	aecc_grading \
-	aecc_grading_criteria \
-	aecc_grading_criteria_set \
-	aecc_grading_group \
-	aecc_grading_style \
 	aecc_graph \
 	aecc_graph_profile_network_part \
 	aecc_graph_profile_pressure_part \
@@ -1130,82 +1332,57 @@ testdebug = \
 	aecc_graph_style \
 	aecc_grid_surface \
 	aecc_horizontalgeometryband_labelgroup \
-	aecc_import_storm_sewer_defaults \
 	aecc_interference \
 	aecc_interference_check \
-	aecc_interference_style \
 	aecc_intersection \
 	aecc_intersection_base \
 	aecc_intersection_location_label \
-	aecc_intersection_style \
 	aecc_label \
 	aecc_labeling \
 	aecc_label_block_style \
 	aecc_label_collector_style \
-	aecc_label_node \
-	aecc_label_radial_line_style \
 	aecc_label_style \
-	aecc_label_text_iterator_curve_or_spiral_style \
-	aecc_label_text_iterator_style \
 	aecc_label_text_propfieldobject_style \
 	aecc_label_text_style \
 	aecc_label_tick_style \
-	aecc_label_vector_arrow_style \
 	aecc_legend_table \
-	aecc_legend_table_style \
 	aecc_line_table \
 	aecc_local_coordinate_system \
 	aecc_mapcheck \
 	aecc_marker_style \
 	aecc_masshaulline \
-	aecc_mass_haul_line_style \
 	aecc_mass_haul_view \
-	aecc_mass_haul_view_style \
 	aecc_matchline \
 	aecc_matchline_label_group \
-	aecc_matchline_style \
-	aecc_material_style \
 	aecc_name_templates_node \
 	aecc_name_templates_root \
 	aecc_network \
 	aecc_network_base \
 	aecc_network_part \
-	aecc_network_part_catalog_def_node \
 	aecc_network_part_connector \
 	aecc_network_part_def \
-	aecc_network_part_family_item \
-	aecc_network_part_list \
 	aecc_network_part_rules \
 	aecc_network_pipe_runs \
-	aecc_network_rule \
 	aecc_notificationinfos \
 	aecc_object \
 	aecc_offset_elevation_label \
 	aecc_parcel \
 	aecc_parcel_face_label \
-	aecc_parcel_node \
 	aecc_parcel_segment \
 	aecc_parcel_segment_label \
 	aecc_parcel_segment_table \
-	aecc_parcel_style \
 	aecc_parcel_table \
 	aecc_part_profile_label \
-	aecc_part_property_mappings \
 	aecc_part_section_label \
-	aecc_part_size_filter \
 	aecc_pipe \
 	aecc_pipe_label \
 	aecc_pipe_profile_label \
-	aecc_pipe_rules \
 	aecc_pipe_section_label \
 	aecc_pipe_structure_table \
-	aecc_pipe_style \
 	aecc_pipe_style_base \
-	aecc_pipe_style_extension \
 	aecc_planprod \
 	aecc_pointcloud_data \
 	aecc_pointcloud_data_impl \
-	aecc_pointcloud_style \
 	aecc_point_description_key2 \
 	aecc_point_description_key_set \
 	aecc_point_description_key_set_node \
@@ -1213,7 +1390,6 @@ testdebug = \
 	aecc_point_group_node \
 	aecc_point_node \
 	aecc_point_pg \
-	aecc_point_style \
 	aecc_point_table \
 	aecc_ppressurenetworkband_labelgroup \
 	aecc_pressurepart_label \
@@ -1221,57 +1397,33 @@ testdebug = \
 	aecc_pressurepipes_network \
 	aecc_pressurepipe_label \
 	aecc_pressure_part \
-	aecc_pressure_part_list \
 	aecc_pressure_part_section_label \
 	aecc_pressure_part_table \
 	aecc_pressure_pipe_profile_label \
 	aecc_pressure_pipe_section_label \
-	aecc_pressure_pipe_style \
 	aecc_profile \
 	aecc_profileband_labelgroup \
 	aecc_profiledataband_labelgroup \
 	aecc_profileprojection_label \
-	aecc_profilesectionentity_style \
 	aecc_profile_crossing \
 	aecc_profile_crossing_label \
-	aecc_profile_design_check_set \
-	aecc_profile_label_set \
 	aecc_profile_projection \
-	aecc_profile_style \
 	aecc_profile_view \
 	aecc_profile_view_band_style \
-	aecc_profile_view_band_style_set \
-	aecc_profile_view_cant_band_style \
 	aecc_profile_view_cogo_band_style \
-	aecc_profile_view_data_band_style \
 	aecc_profile_view_depth_label \
 	aecc_profile_view_distance_band_style \
-	aecc_profile_view_horizontal_geometry_band_style \
-	aecc_profile_view_pipe_network_band_style \
-	aecc_profile_view_pressure_network_band_style \
 	aecc_profile_view_road_design_band_style \
-	aecc_profile_view_sectional_data_band_style \
 	aecc_profile_view_speed_band_style \
-	aecc_profile_view_style \
-	aecc_profile_view_superelevation_diagram_band_style \
-	aecc_profile_view_vertical_geometry_band_style \
 	aecc_quantity_takeoff_aggregate_table \
-	aecc_quantity_takeoff_criteria \
 	aecc_quantity_takeoff_material_section \
 	aecc_query_statement \
 	aecc_region_persistent_reactor \
-	aecc_roadwaylink_style \
-	aecc_roadwaymarker_style \
-	aecc_roadwayshape_style \
 	aecc_roadwaystate \
-	aecc_roadway_style_set \
-	aecc_root_settings_node \
 	aecc_runtimestate \
 	aecc_sampleline_labeling \
 	aecc_sample_line \
 	aecc_sample_line_group \
-	aecc_sample_line_group_style \
-	aecc_sample_line_style \
 	aecc_section \
 	aecc_sectionband_labelgroup \
 	aecc_sectiondataband_labelgroup \
@@ -1280,7 +1432,6 @@ testdebug = \
 	aecc_section_crossing_label \
 	aecc_section_gradebreak_label_group \
 	aecc_section_label_group \
-	aecc_section_label_set \
 	aecc_section_minor_offset_label_group \
 	aecc_section_offset_label_group \
 	aecc_section_pipe_network \
@@ -1288,56 +1439,37 @@ testdebug = \
 	aecc_section_projection \
 	aecc_section_projection_label \
 	aecc_section_segment_label_group \
-	aecc_section_style \
 	aecc_section_view_band_style \
-	aecc_section_view_band_style_set \
-	aecc_section_view_data_band_style \
 	aecc_section_view_depth_label \
 	aecc_section_view_quantity_takeoff_table \
-	aecc_section_view_road_surface_band_style \
-	aecc_section_view_style \
-	aecc_settings_node \
 	aecc_sheet \
-	aecc_sheet_style \
-	aecc_slope_pattern_style \
 	aecc_spanning_pipe_label \
 	aecc_spanning_pipe_profile_label \
 	aecc_speed_band_labelgroup \
 	aecc_station_elevation_label \
-	aecc_station_format_style \
 	aecc_station_offset_label \
 	aecc_structure \
 	aecc_structure_label \
 	aecc_structure_profile_label \
-	aecc_structure_rules \
 	aecc_structure_section_label \
-	aecc_stucture_style \
 	aecc_style \
 	aecc_subassembly \
 	aecc_subassembly_style \
 	aecc_superelevationband_labelgroup \
 	aecc_superelevation_diagram_view \
-	aecc_superelevation_diagram_view_style \
 	aecc_surface \
 	aecc_surface_contour_labeling \
 	aecc_surface_elevation_label \
 	aecc_surface_slope_label \
-	aecc_surface_style \
 	aecc_survery_figure_label \
 	aecc_svfigure \
 	aecc_svfigure_segment_label \
-	aecc_svfigure_style \
 	aecc_svnetwork \
-	aecc_svnetwork_style \
 	aecc_table \
-	aecc_table_style \
-	aecc_tag_manager \
 	aecc_tin_surface \
-	aecc_tree_node \
 	aecc_tree_node_clone_helper \
 	aecc_used_propertyset_path_host \
 	aecc_user_defined_attribute \
-	aecc_user_defined_attribute_classification \
 	aecc_valignment_crestcurve_label_group \
 	aecc_valignment_labelgroup \
 	aecc_valignment_labeling \
@@ -1346,30 +1478,20 @@ testdebug = \
 	aecc_valignment_pvi_label_group \
 	aecc_valignment_sagcurve_label_group \
 	aecc_valignment_station_label_group \
-	aecc_valignment_style_extension \
 	aecc_verticalgeometryband_labelgroup \
 	aecc_viewframe \
 	aecc_viewframe_label_group \
 	aecc_viewport_config \
 	aecc_viewport_node \
-	aecc_view_frame_style \
 	aecc_xtree_node \
-	acamcomp \
-	acamcompdef \
-	acamcompdefmgr \
 	acamcompent \
 	acamcompentclone \
 	acamcontext \
 	acamcontextmodeler \
-	acamgbomstandardansi \
 	acamgbomstandardbsi \
-	acamgbomstandardcsn \
-	acamgbomstandarddin \
 	acamgbomstandardgb \
 	acamgbomstandardgost \
-	acamgbomstandardiso \
 	acamgbomstandardjis \
-	acamgdimstd \
 	acamgfilterdat \
 	acamgfilteredholechart \
 	acamgholechartcompletetable \
@@ -1378,26 +1500,13 @@ testdebug = \
 	acamgholechartpoint \
 	acamgholechartstandardansi \
 	acamgholechartstandardbsi \
-	acamgholechartstandardcsn \
-	acamgholechartstandarddin \
 	acamgholechartstandardgb \
 	acamgholechartstandardgost \
-	acamgholechartstandardiso \
 	acamgholechartstandardjis \
-	acamglaystd \
-	acamgrcompdef \
-	acamgtitlestd \
-	acamproject \
-	acamshaftcompdef \
-	acamstdpcompdef \
-	accmcontext \
-	acdbcircarcres \
 	acdbcylinderres \
 	acdbdattgtres \
-	acdbdimensionres \
 	acdbellipseres \
 	acdbfcfres \
-	acdblineres \
 	acdbnurbcurveres \
 	acdboppolylineres \
 	acdbpointres \
@@ -1408,8 +1517,6 @@ testdebug = \
 	acdbsollinedgres \
 	acdbsolplaneres \
 	acdbsolsplineedgeres \
-	acdbstdpartres_arc \
-	acdbstdpartres_line \
 	acdmbodyinstancedata \
 	acdmdisplayattribs \
 	acdmpartviewdata \
@@ -1420,137 +1527,80 @@ testdebug = \
 	acdmvwedline \
 	acdmvwedspline \
 	acgrefacadmaster \
-	acgrefmaster \
 	acimdblstaticvar \
 	acimintstaticvar \
-	acimintsysvar \
-	acimrealsysvar \
 	acimstaticvar \
 	acimstrstaticvar \
-	acimstrsysvar \
-	acimsysvarman \
-	acmanootationviewstandardansi \
 	acmanootationviewstandardbsi \
-	acmanootationviewstandardcsn \
-	acmanootationviewstandarddin \
 	acmanootationviewstandardgb \
-	acmanootationviewstandardiso \
 	acmanootationviewstandardjis \
-	acmballoon \
-	acmbom \
-	acmbomrow \
-	acmbomrowstruct \
-	acmcenterlinestandardansi \
 	acmcenterlinestandardbsi \
-	acmcenterlinestandardcsn \
-	acmcenterlinestandarddin \
 	acmcenterlinestandardgb \
-	acmcenterlinestandardiso \
 	acmcenterlinestandardjis \
-	acmdatadictionary \
 	acmdataentry \
-	acmdataentryblock \
 	acmdataentrypart \
 	acmdatumid \
-	acmdatumstandardansi \
 	acmdatumstandardbsi \
 	acmdatumstandardbsi2013 \
-	acmdatumstandardcsn \
 	acmdatumstandardcsn2013 \
-	acmdatumstandarddin \
-	acmdatumstandarddin2008 \
 	acmdatumstandardgb \
 	acmdatumstandardgost \
-	acmdatumstandardiso \
 	acmdatumstandardiso2012 \
 	acmdatumstandardjis \
 	acmdatumtarget \
-	acmdetailstandardansi \
 	acmdetailstandardbsi \
-	acmdetailstandardcsn \
-	acmdetailstandardcustom \
-	acmdetailstandarddin \
 	acmdetailstandardgb \
 	acmdetailstandardgost \
-	acmdetailstandardiso \
 	acmdetailstandardjis \
 	acmdimbreakpersreactor \
 	acmedgraph \
 	acmedgrnode \
 	acmfcframe \
-	acmfcfstandardansi \
 	acmfcfstandardansi82 \
 	acmfcfstandardbsi \
 	acmfcfstandardbsi2013 \
-	acmfcfstandardcsn \
 	acmfcfstandardcsn2013 \
-	acmfcfstandarddin \
-	acmfcfstandarddin2008 \
 	acmfcfstandardgb \
 	acmfcfstandardgb2008 \
 	acmfcfstandardgost \
-	acmfcfstandardiso \
-	acmfcfstandardiso2004 \
 	acmfcfstandardiso2012 \
 	acmfcfstandardjis \
 	acmfcfstandardjis98 \
 	acmfeatid \
-	acmidstandardansi \
 	acmidstandardansi82 \
 	acmidstandardbsi \
 	acmidstandardbsi2013 \
-	acmidstandardcsn \
 	acmidstandardcsn2013 \
-	acmidstandarddin \
 	acmidstandarddin2008 \
-	acmidstandarddin2012 \
 	acmidstandardgb \
 	acmidstandardgb2008 \
 	acmidstandardgost \
-	acmidstandardiso \
-	acmidstandardiso2004 \
 	acmidstandardiso2012 \
 	acmidstandardjis \
 	acmidstdjis \
 	acmjoint \
 	acmjointstandardgost \
 	acmmarkstampstandardgost \
-	acmnotestandardansi \
 	acmnotestandardbsi \
-	acmnotestandardcsn \
-	acmnotestandarddin \
 	acmnotestandardgb \
 	acmnotestandardgost \
-	acmnotestandardiso \
 	acmnotestandardjis \
 	acmparampropmgr \
-	acmpartlist \
 	acmpartref \
 	acmpptemplatemgr \
 	acmppviewdatafiler \
-	acmsectionsymstandardansi \
 	acmsectionsymstandardbsi \
 	acmsectionsymstandardbsi2001 \
 	acmsectionsymstandardcsn \
-	acmsectionsymstandardcsn2002 \
-	acmsectionsymstandardcustom \
-	acmsectionsymstandarddin \
 	acmsectionsymstandardgb \
 	acmsectionsymstandardgb1998 \
 	acmsectionsymstandardgost \
-	acmsectionsymstandardiso \
-	acmsectionsymstandardiso2001 \
 	acmsectionsymstandardjis \
-	acmstandardansi \
 	acmstandardbsi \
-	acmstandardcsn \
-	acmstandarddin \
 	acmstandardgb \
 	acmstandardgost \
-	acmstandardiso \
 	acmstandardjis \
 	acmsurfstandardgb2006 \
-	acmsurfsym \
 	acmsurftextstandardansi \
 	acmsurftextstandardbsi \
 	acmsurftextstandardbsi2002 \
@@ -1564,76 +1614,42 @@ testdebug = \
 	acmsurftextstandardiso2002 \
 	acmsurftextstandardjis \
 	acmsurftextstandardjis2003 \
-	acmtaperstandardansi \
 	acmtaperstandardbsi \
-	acmtaperstandardcsn \
-	acmtaperstandarddin \
 	acmtaperstandardgb \
 	acmtaperstandardgost \
-	acmtaperstandardiso \
 	acmtaperstandardjis \
 	acmtapersym \
-	acmthreadlinestandardansi \
 	acmthreadlinestandardbsi \
-	acmthreadlinestandardcsn \
-	acmthreadlinestandarddin \
 	acmthreadlinestandardgb \
-	acmthreadlinestandardiso \
 	acmthreadlinestandardjis \
-	acmweldingstandardansi \
 	acmweldingstandardbsi \
-	acmweldingstandardcsn \
-	acmweldingstandarddin \
 	acmweldingstandardgb \
 	acmweldingstandardgost \
-	acmweldingstandardiso \
 	acmweldingstandardjis \
-	acmweldstandarddin2014 \
 	acmweldstandardiso2013 \
 	acmweldstandardiso2019 \
 	acmweldstandardjis2016 \
 	acmweldsym \
-	acrfattgenmgr \
-	acrfinsadj \
 	acrfinsadjustermgr \
-	acrfmcadapiattholder \
-	acrfobjattmgr \
 	acrfvportinsadj \
-	ac_am_2d_xref_mgr \
 	ac_am_basic_view \
 	ac_am_basic_view_def \
 	ac_am_complex_hide_situation \
-	ac_am_comp_view_def \
-	ac_am_comp_view_inst \
 	ac_am_detail_view \
 	ac_am_detail_view_def \
-	ac_am_hide_situation \
-	ac_am_mapper_cache \
-	ac_am_master_view_def \
-	ac_am_mvd_dep_mgr \
-	ac_am_override_filter \
-	ac_am_props_override \
-	ac_am_shaft_hide_situation \
-	ac_am_stdp_view_def \
-	amcontextmgr \
 	amdtacmwblockbomentity \
 	amdtannotationlabel \
 	amdtdetailsym \
 	amdtdetailsymlabel \
 	amdtedgelibobject \
 	amdtedgelibrary \
-	amdtedgestandarddin \
-	amdtedgestandarddin13715 \
 	amdtedgestandardgb \
 	amdtedgestandardgost \
 	amdtedgestandardgost13715 \
-	amdtedgestandardiso \
-	amdtedgestandardiso13715 \
 	amdtedgestandardjis \
 	amdtedgesym \
 	amdtfcflibobject \
 	amdtfcflibrary \
-	amdtformulaupdatedispatcher \
 	amdtgroupobject \
 	amdtinternalreactor \
 	amdtitemfilter \
@@ -1645,7 +1661,6 @@ testdebug = \
 	amdtjointlibrary \
 	amdtnamedattr \
 	amdtnote \
-	amdtnotetemplatedb \
 	amdtrangefltr \
 	amdtsectionsym \
 	amdtsectionsymlabel \
@@ -1653,7 +1668,6 @@ testdebug = \
 	amdtsurfprocess \
 	amdtsurftextlibobject \
 	amdtsurftextlibrary \
-	amdtsysattr \
 	amdtviewfltr \
 	amdtweldinglibobject \
 	amdtweldinglibrary \
@@ -1661,18 +1675,11 @@ testdebug = \
 	amgcamsymflatcam \
 	amgcamsymfollower \
 	amgcamsymtable \
-	amgobjpropcfg \
-	amgsettingsobj \
-	amimaster \
 	am_adcirctrline \
 	am_adlinctrline \
 	am_base_view \
 	am_base_view_orient \
 	am_cldflts \
-	am_drawing_mgr \
-	am_dwgmgr_name \
-	am_dwg_document \
-	am_dwg_sheet \
 	am_dwg_viewport \
 	am_gref_axis \
 	am_gref_plane \
@@ -1680,15 +1687,11 @@ testdebug = \
 	am_ortho_view_orient \
 	am_viewdimdiameter \
 	am_viewdimlinear \
-	am_viewdimparmap \
 	am_view_display \
 	am_view_select_filter \
 	am_vwnoteadapter \
-	camsstructbtnstate \
 	im_static_man \
 	mapiammodule \
-	newstdpartparlist \
-	stdpart2d \
 	system_var_base
 
 testobjects += $(testdebug)

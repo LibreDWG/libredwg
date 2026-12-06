@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMNOTESTANDARDISO
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMNOTESTANDARDISO *_obj = dwg_object_to_ACMNOTESTANDARDISO (obj);
   Dwg_AmdtNoteStdISOImpl *aec = &_obj->am;
 
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AmdtNoteStdImpl, most_recent_attach_point, BS);
   CHK_SUBCLASS_TYPE (aec->base, AmdtNoteStdImpl, landing, B);
   CHK_SUBCLASS_TYPE (aec->base, AmdtNoteStdImpl, leader_attach_point, BS);
-#endif
 }

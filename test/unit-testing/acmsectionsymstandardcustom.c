@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMSECTIONSYMSTANDARDCUSTOM
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMSECTIONSYMSTANDARDCUSTOM *_obj
       = dwg_object_to_ACMSECTIONSYMSTANDARDCUSTOM (obj);
   Dwg_AmdtSectionSymStdCustomImpl *aec = &_obj->am;
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
                      B);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolStdImpl,
                      leader_color_by_standard, B);
-#endif
 }

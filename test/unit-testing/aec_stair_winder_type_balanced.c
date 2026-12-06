@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_STAIR_WINDER_TYPE_BALANCED
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_STAIR_WINDER_TYPE_BALANCED *_obj
       = dwg_object_to_AEC_STAIR_WINDER_TYPE_BALANCED (obj);
   Dwg_AECDbStairWinderTypeBalanced *aec = &_obj->aec;
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECDbStairWinderType, bs70, BS);
   CHK_SUBCLASS_TYPE ((*aec), AECDbStairWinderTypeBalanced, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbStairWinderTypeBalanced, version, BS, 80);
-#endif
 }

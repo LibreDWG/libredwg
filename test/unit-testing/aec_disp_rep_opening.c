@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_REP_OPENING
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_REP_OPENING *_obj
       = dwg_object_to_AEC_DISP_REP_OPENING (obj);
   Dwg_AECDbDispRepOpening *aec = &_obj->aec;
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDispRepOpeningBase, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepOpening, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepOpening, version, BS, 80);
-#endif
 }

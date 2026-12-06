@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_VIEW_FRAME_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_VIEW_FRAME_STYLE *_obj
       = dwg_object_to_AECC_VIEW_FRAME_STYLE (obj);
   Dwg_AECCDbViewFrameStyle *aec = &_obj->aec;
@@ -18,5 +17,4 @@ api_process (dwg_object *obj)
                      BL);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode, num_unknown_refs,
                      BL);
-#endif
 }

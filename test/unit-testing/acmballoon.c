@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMBALLOON
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Entity_ACMBALLOON *_obj = dwg_object_to_ACMBALLOON (obj);
   Dwg_AcmBalloonImpl *aec = &_obj->am;
 
@@ -15,5 +14,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, attach_index, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, is_attached, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolImpl, force_lineweight, BS);
-#endif
 }

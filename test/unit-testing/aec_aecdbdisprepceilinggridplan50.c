@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN50
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_AECDBDISPREPCEILINGGRIDPLAN50 *_obj
       = dwg_object_to_AEC_AECDBDISPREPCEILINGGRIDPLAN50 (obj);
   Dwg_AECDbDispRepCeilingGridPlan50 *aec = &_obj->aec;
@@ -26,5 +25,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDispRepCeilingGrid, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepCeilingGridPlan50, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepCeilingGridPlan50, version, BS, 80);
-#endif
 }

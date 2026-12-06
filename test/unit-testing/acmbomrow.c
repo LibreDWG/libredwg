@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMBOMROW
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMBOMROW *_obj = dwg_object_to_ACMBOMROW (obj);
   Dwg_AcmBomRowImpl *aec = &_obj->am;
 
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, is_phantomed, B);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_nm_rows, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcmBomRowImpl, num_nm_owner_rows, BS);
-#endif
 }

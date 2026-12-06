@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN50
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_AECDBDISPREPROOFSLABPLAN50 *_obj
       = dwg_object_to_AEC_AECDBDISPREPROOFSLABPLAN50 (obj);
   Dwg_AECDbDispRepRoofSlabPlan50 *aec = &_obj->aec;
@@ -30,5 +29,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDispRepRoofSlabPlan, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepRoofSlabPlan50, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepRoofSlabPlan50, version, BS, 80);
-#endif
 }

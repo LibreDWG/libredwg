@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_CVSECTIONVIEW
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_CVSECTIONVIEW *_obj = dwg_object_to_AEC_CVSECTIONVIEW (obj);
   Dwg_AecCvViewSection *aec = &_obj->aec;
 
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECDbDispRep, is_background, B);
   CHK_SUBCLASS_TYPE ((*aec), AecCvViewSection, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AecCvViewSection, version, BS, 80);
-#endif
 }

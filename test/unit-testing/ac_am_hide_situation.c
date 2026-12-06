@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AC_AM_HIDE_SITUATION
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AC_AM_HIDE_SITUATION *_obj
       = dwg_object_to_AC_AM_HIDE_SITUATION (obj);
   Dwg_AcAmHideSituationImpl *aec = &_obj->am;
@@ -23,5 +22,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmHideSituationImpl, num_paths_140, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmHideSituationImpl, num_paths_148, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmHideSituationImpl, num_paths_150, BL);
-#endif
 }

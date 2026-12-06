@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AMDTEDGESTANDARDISO13715
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AMDTEDGESTANDARDISO13715 *_obj
       = dwg_object_to_AMDTEDGESTANDARDISO13715 (obj);
   Dwg_AmdtEdgeStdISO13715Impl *aec = &_obj->am;
@@ -28,5 +27,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AmdtEdgeStdImpl, full_list, B);
   CHK_SUBCLASS_TYPE (aec->base.base, AmdtEdgeStdImpl, all_around_allowed, B);
   CHK_SUBCLASS_TYPE (aec->base.base, AmdtEdgeStdImpl, std_num_allowed, B);
-#endif
 }

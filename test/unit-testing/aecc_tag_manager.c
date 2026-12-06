@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_TAG_MANAGER
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_TAG_MANAGER *_obj = dwg_object_to_AECC_TAG_MANAGER (obj);
   Dwg_AECCDbTagManager *aec = &_obj->aec;
 
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbTagManager, num_tags_108, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbTagManager, num_tags_138, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbTagManager, num_tags_168, BL);
-#endif
 }

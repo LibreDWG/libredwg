@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMFCFSTANDARDANSI
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMFCFSTANDARDANSI *_obj = dwg_object_to_ACMFCFSTANDARDANSI (obj);
   Dwg_AcmFCFStdANSIImpl *aec = &_obj->am;
 
@@ -30,5 +29,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmFCFStdImpl, merge_datum, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmFCFStdImpl, end_padding, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmFCFStdImpl, frame_gap, BD);
-#endif
 }

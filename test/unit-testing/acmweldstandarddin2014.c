@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMWELDSTANDARDDIN2014
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMWELDSTANDARDDIN2014 *_obj
       = dwg_object_to_ACMWELDSTANDARDDIN2014 (obj);
   Dwg_AcmWeldingStdDIN2014Impl *aec = &_obj->am;
@@ -38,5 +37,4 @@ api_process (dwg_object *obj)
                      allowed_closed_tail, B);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AcmWeldingStdImpl,
                      allowed_iso_symbols, B);
-#endif
 }

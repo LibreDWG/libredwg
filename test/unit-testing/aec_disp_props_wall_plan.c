@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_WALL_PLAN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_WALL_PLAN *_obj
       = dwg_object_to_AEC_DISP_PROPS_WALL_PLAN (obj);
   Dwg_AECDbDispPropsWallPlan *aec = &_obj->aec;
@@ -28,5 +27,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWallPlan, miter_draw_for_comp_size,
                      BL);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWallPlan, flags, BS);
-#endif
 }

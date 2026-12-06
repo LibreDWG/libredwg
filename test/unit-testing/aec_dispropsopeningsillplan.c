@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISPROPSOPENINGSILLPLAN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISPROPSOPENINGSILLPLAN *_obj
       = dwg_object_to_AEC_DISPROPSOPENINGSILLPLAN (obj);
   Dwg_AECDbDispPropsOpeningSillPlan *aec = &_obj->aec;
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
                      BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsOpeningSillPlan, sill_a_depth, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsOpeningSillPlan, sill_b_depth, BD);
-#endif
 }

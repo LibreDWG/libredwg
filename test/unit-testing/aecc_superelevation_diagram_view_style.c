@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE *_obj
       = dwg_object_to_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE (obj);
   Dwg_AECCDbGraphStyleSuperelevation *aec = &_obj->aec;
@@ -18,5 +17,4 @@ api_process (dwg_object *obj)
                      BL);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode, num_unknown_refs,
                      BL);
-#endif
 }

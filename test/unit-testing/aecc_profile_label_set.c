@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_PROFILE_LABEL_SET
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_PROFILE_LABEL_SET *_obj
       = dwg_object_to_AECC_PROFILE_LABEL_SET (obj);
   Dwg_AECCDbVAlignStnLabelsDlgTemplate *aec = &_obj->aec;
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
                      num_unknown_refs, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbAlignStnLabelsDlgTemplate, num_labels,
                      BL);
-#endif
 }

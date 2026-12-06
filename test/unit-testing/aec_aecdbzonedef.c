@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_AECDBZONEDEF
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_AECDBZONEDEF *_obj = dwg_object_to_AEC_AECDBZONEDEF (obj);
   Dwg_AECDbZoneDef *aec = &_obj->aec;
 
@@ -15,5 +14,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDictRecord, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbZoneDef, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbZoneDef, version, BS, 80);
-#endif
 }

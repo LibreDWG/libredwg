@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMANOOTATIONVIEWSTANDARDANSI
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMANOOTATIONVIEWSTANDARDANSI *_obj
       = dwg_object_to_ACMANOOTATIONVIEWSTANDARDANSI (obj);
   Dwg_AmdtAnViewStdANSIImpl *aec = &_obj->am;
@@ -27,5 +26,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AmdtAnViewStdImpl, label_position, BS);
   CHK_SUBCLASS_TYPE (aec->base, AmdtAnViewStdImpl, margin, BD);
   CHK_SUBCLASS_TYPE (aec->base, AmdtAnViewStdImpl, text_style_by_standard, B);
-#endif
 }

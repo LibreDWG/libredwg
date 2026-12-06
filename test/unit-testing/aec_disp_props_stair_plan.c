@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_STAIR_PLAN *_obj
       = dwg_object_to_AEC_DISP_PROPS_STAIR_PLAN (obj);
   Dwg_AECDbDispPropsStairPlan *aec = &_obj->aec;
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsStairPlan, path_shape, BS);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsStairPlan, path_applied_to, BS);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsStairPlan, standart_arrow, B);
-#endif
 }

@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_ROADWAYMARKER_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_ROADWAYMARKER_STYLE *_obj
       = dwg_object_to_AECC_ROADWAYMARKER_STYLE (obj);
   Dwg_AECCDbRoadwayMarkerStyle *aec = &_obj->aec;
@@ -30,5 +29,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECCDbMarkerStyle, unknown_178, BD);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbMarkerStyle, orientation_reference, RC);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbMarkerStyle, block, BL);
-#endif
 }
