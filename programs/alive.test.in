@@ -528,6 +528,21 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot bylayer failure"
     fi
+    # 2013/gh109_1.dwg: the lines of a dimension, ByBlock, take the color
+    # of its layer. 2018/Dynblocks.dwg: a line in a block takes the color
+    # and lineweight of its INSERT.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh109_1.dwg" \
+        >dwgplot-byblock1.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2018/Dynblocks.dwg" \
+        >dwgplot-byblock2.svg 2>/dev/null
+    if grep -q 'x1="18111" y1="-420" x2="18111" y2="-2325.2" stroke="lime"' dwgplot-byblock1.svg &&
+       grep -q 'x1="-1.129" y1="6.734" x2="9.014" y2="26.704" stroke="#004c13" stroke-width="1.1153"' dwgplot-byblock2.svg
+    then
+        rm -f dwgplot-byblock1.svg dwgplot-byblock2.svg
+    else
+        i=$((i+1))
+        echo "dwgplot byblock failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10
