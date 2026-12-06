@@ -1004,6 +1004,9 @@ dxf_return_pair (Dxf_Pair *pair)
   return pair;
 }
 
+// The index of the POLYLINE_2D of the VERTEX being read, or 0.
+static BITCODE_BL dxf_polyline_2d = 0;
+
 static Dxf_Pair *ATTRIBUTE_MALLOC
 dxf_read_pair_1 (Bit_Chain *dat)
 {
@@ -16060,6 +16063,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   BITCODE_BL sf_idx = 0;        // SPATIAL_FILTER matrix values (40)
   BITCODE_BS sf_nv = 0;         // SPATIAL_FILTER clip vertices
   int emb_phase = 0;            // embedded MTEXT: 0 fields, 1 the rest
+  int vertex_widths = 0;        // VERTEX_2D groups 40 (1) and 41 (2) seen
   int sf_front_done = 0, sf_back_done = 0;
   BITCODE_BL i = i_p ? *i_p : 0;
   int cur_cell = -1;
@@ -16405,6 +16409,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                pair->value.l == 0L)
         goto next_pair;
 #  endif
+      if (pair->code == 40 || pair->code == 41)
+        vertex_widths |= pair->code - 39;
       // The ATTRIB attribute type (1 single, 2 multi-line, 4 constant) is 71
       // in the AcDbXrecord subclass, not the text generation.
       if (pair->code == 71 && obj->fixedtype == DWG_TYPE_ATTRIB && !in_embedobj
@@ -21379,6 +21385,21 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
     }
 
 end_object_loop:
+  // A VERTEX without 40 or 41 has the width of its POLYLINE.
+  if (obj->fixedtype == DWG_TYPE_POLYLINE_2D)
+    dxf_polyline_2d = obj->index;
+  else if (obj->fixedtype != DWG_TYPE_VERTEX_2D)
+    dxf_polyline_2d = 0;
+  else if (dxf_polyline_2d)
+    {
+      const Dwg_Entity_POLYLINE_2D *pl
+          = dwg->object[dxf_polyline_2d].tio.entity->tio.POLYLINE_2D;
+      Dwg_Entity_VERTEX_2D *v = obj->tio.entity->tio.VERTEX_2D;
+      if (!(vertex_widths & 1))
+        v->start_width = pl->start_width;
+      if (!(vertex_widths & 2))
+        v->end_width = pl->end_width;
+    }
   if (bin_f)
     dxf_reconcile_binary_size (_obj, obj->name, bin_f, bin_len);
   if (obj->fixedtype == DWG_TYPE_SEQEND)
