@@ -2330,8 +2330,9 @@ bit_write_TV_cstr (Bit_Chain *restrict dat, const char *restrict chain)
 }
 
 /** Write single-byte text in the DWG codepage. Converts to it if needed.
-    With the terminating zero since r2004, and for the texts of an r2007+
-    DWG also before, as AutoCAD saves them as r2000 and older.
+    A non-empty text gets a terminating zero, counted in its length, when
+    written as r2004 or later, or when it comes from an r2007+ DWG: AutoCAD
+    also writes the zero when it saves such a drawing as r2000 or older.
  */
 void
 bit_write_TV (Bit_Chain *restrict dat, const BITCODE_TV restrict s)
