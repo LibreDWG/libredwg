@@ -2745,6 +2745,12 @@ DWG_OBJECT (DICTIONARY)
      REPEAT (numitems, texts, T)
       {
         int dxf = FIELD_VALUE (is_hardowner) & 1 ? 360 : 350;
+        // Skip an entry without name and without object. DXF readers
+        // pair the 3 and 350/360 tags, and an empty name can shift them.
+        if (bit_empty_T (dat, _obj->texts[rcount1])
+            && (!_obj->itemhandles[rcount1]
+                || !_obj->itemhandles[rcount1]->absolute_ref))
+          continue;
         // ACAD_SORTENTS, ACAD_FILTER and SPATIAL are always hard 360
         if (dxf == 350)
           {
