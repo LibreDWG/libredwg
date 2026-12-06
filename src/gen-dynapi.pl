@@ -2912,21 +2912,25 @@ while (<$in>) {
         print $out "/* unstable */\n";
         my %UNSTABLE_CORE
             = map { $_ => 1 } grep { !$PLUGIN{$_} } keys %UNSTABLE;
-        my %UNSTABLE_PLUGIN
-            = map { $_ => 1 } grep { $PLUGIN{$_} } keys %UNSTABLE;
+        my %DEBUGGING_CORE
+            = map { $_ => 1 } grep { !$PLUGIN{$_} } keys %DEBUGGING;
+        my %IN_PLUGIN = map { $_ => 1 }
+            grep { $PLUGIN{$_} } keys %UNSTABLE, keys %DEBUGGING;
         out_classes( $out, \@entity_names, \%UNSTABLE_CORE, $tmpl );
         out_classes( $out, \@object_names, \%UNSTABLE_CORE, $tmpl );
-        print $out "/* in a plugin, not for the bindings */\n";
+        print $out "/* in a plugin, not for the bindings. The debugging\n";
+        print $out
+            "   classes of a plugin are also compiled in a release */\n";
         print $out "#ifndef SWIG\n";
-        out_classes( $out, \@entity_names, \%UNSTABLE_PLUGIN, $tmpl );
-        out_classes( $out, \@object_names, \%UNSTABLE_PLUGIN, $tmpl );
+        out_classes( $out, \@entity_names, \%IN_PLUGIN, $tmpl );
+        out_classes( $out, \@object_names, \%IN_PLUGIN, $tmpl );
         print $out "#endif\n";
         print $out "#ifdef DEBUG_CLASSES\n";
-        out_classes( $out, \@entity_names,    \%DEBUGGING, "  " . $tmpl );
-        out_classes( $out, \@object_names,    \%DEBUGGING, "  " . $tmpl );
-        out_classes( $out, \@entity_names,    \%UNHANDLED, "  //" . $tmpl );
-        out_classes( $out, \@object_names,    \%UNHANDLED, "  //" . $tmpl );
-        out_classes( $out, \@unhandled_names, \%UNHANDLED, "  //" . $tmpl );
+        out_classes( $out, \@entity_names, \%DEBUGGING_CORE, "  " . $tmpl );
+        out_classes( $out, \@object_names, \%DEBUGGING_CORE, "  " . $tmpl );
+        out_classes( $out, \@entity_names, \%UNHANDLED,      "  //" . $tmpl );
+        out_classes( $out, \@object_names, \%UNHANDLED,      "  //" . $tmpl );
+        out_classes( $out, \@unhandled_names, \%UNHANDLED,   "  //" . $tmpl );
         print $out "#endif\n";
 
         print $out "// clang-format: on\n";

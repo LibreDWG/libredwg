@@ -51,10 +51,6 @@
 #if defined USE_PLUGINS && !defined PIC && !defined DWG_PLUGIN_SPEC
 #  undef USE_PLUGINS
 #endif
-/* A plugin only uses some of the helpers of each action */
-#if defined DWG_PLUGIN_SPEC && defined __GNUC__
-#  pragma GCC diagnostic ignored "-Wunused-function"
-#endif
 /* Changes with the version and the size of the common structs */
 #define DWG_PLUGIN_ABI                                                        \
   (LIBREDWG_VERSION * 0x100000UL + sizeof (Dwg_Data) * 0x100UL               \
@@ -343,6 +339,10 @@ EXPORT int my_strncasecmp (const char *a, const char *b, size_t n);
 #  undef HAVE_CC_DIAG_STACK
 #  define GCC46_DIAG_IGNORE(w)
 #  define GCC46_DIAG_RESTORE
+#endif
+/* A plugin only uses some of the helpers of each action */
+#ifdef DWG_PLUGIN_SPEC
+GCC46_DIAG_IGNORE (-Wunused-function)
 #endif
 
 /* For GCC30_DIAG_IGNORE (-Wformat-nonliteral) outside functions */

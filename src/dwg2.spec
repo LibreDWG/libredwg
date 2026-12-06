@@ -7130,10 +7130,17 @@ DWG_OBJECT_END
 /* The classes of the verticals, when they are not in plugins. Also in a
    release, as many of them are unstable. */
 #ifndef USE_PLUGINS
+/* In a release the debugging classes are not used */
+#  ifndef DEBUG_CLASSES
+GCC46_DIAG_IGNORE (-Wunused-function)
+#  endif
 /* the AECC classes extend the AEC classes */
 #  define AEC_WITH_AECC
 #  include "aec.c"
 #  include "aecc.c"
 #  include "am.c"
 #  include "acid.c"
+#  ifndef DEBUG_CLASSES
+GCC46_DIAG_RESTORE
+#  endif
 #endif
