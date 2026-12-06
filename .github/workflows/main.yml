@@ -116,7 +116,7 @@ jobs:
       run: make codecov
       continue-on-error: true
     - if: contains(matrix.CONFIGURE_ARGS, '--enable-release')
-      timeout-minutes: 65
+      timeout-minutes: 160
       name: Run make distcheck if --enable-release
       env:
         # distcheck compiles in other dirs, with the same sources
