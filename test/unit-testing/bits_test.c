@@ -1724,10 +1724,16 @@ bit_T_tests (void)
     fail ("bit_read_T (R_2007) @%" PRIuSIZE ".%u", dat.byte, dat.bit);
   free (s);
 
-  // UTF-16 down to r2000
+  // UTF-16 down to r2000, from r2007: with the final zero. BS 10, 10 RC
   bit_set_position (&dat, 0);
   dat.version = R_2000;
   bit_write_T (&dat, tu);
+  if (dat.byte == 11 && dat.bit == 2)
+    ok ("bit_write_T (UTF16 to R_2000) with the final zero");
+  else
+    fail ("bit_write_T (UTF16 to R_2000) with the final zero @%" PRIuSIZE
+          ".%u",
+          dat.byte, dat.bit);
   bit_set_position (&dat, 0);
   dat.from_version = R_2000;
   s = bit_read_T (&dat);
