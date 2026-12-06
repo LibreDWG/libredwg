@@ -1822,8 +1822,8 @@ dxf_write_eed (Bit_Chain *restrict dat, const Dwg_Object_Object *restrict obj)
               /* likewise 1071, a signed int32 */
               VALUE_RLd ((int32_t)data->u.eed_71.rl, dxf);
               break;
-            default:
-              VALUE_RC (0, dxf);
+            default: // no value: the format might be a string
+              LOG_WARN ("Unknown EED code %d skipped", data->code);
             }
         }
     }

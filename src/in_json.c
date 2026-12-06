@@ -1228,6 +1228,15 @@ json_FILEHEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
         {
           version[0] = '\0';
           json_fixed_key (version, dat, tokens);
+          // the objects are imported by the version: their types, sizes
+          // and strings
+          if (dwg->num_objects
+              && dwg_version_hdr_type (version) != dwg->header.from_version)
+            {
+              LOG_ERROR ("Invalid FILEHEADER.version %s after the OBJECTS",
+                         version);
+              return DWG_ERR_INVALIDDWG;
+            }
           dat->from_version = dwg->header.from_version
               = dwg_version_hdr_type (version);
           // is_tu = dat->from_version >= R_2007;
@@ -1751,6 +1760,7 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                   LOG_TRACE ("eed[%u].size " FORMAT_BS "\n", i,
                              obj->eed[i].size);
                   have = size + 1; // we overallocate by 1 for the ending NUL
+                  free (obj->eed[i].data); // a repeated size
                   obj->eed[i].data = (Dwg_Eed_Data *)calloc (have, 1);
                   alloc = have;
                   LOG_INSANE (" alloc eed[%u].data: %d\n", i, have);
@@ -1779,14 +1789,14 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                   uint32_t code = json_long (dat, tokens);
                   if (isize != (int)i)
                     {
-                      if (have > 0)
+                      // without a size: its own block, as large as the
+                      // previous one
+                      if (obj->eed[i].data)
                         {
-                          obj->eed[i - 1].data = (Dwg_Eed_Data *)realloc (
-                              obj->eed[i - 1].data, size - have);
-                          LOG_INSANE (" realloc eed[%u].data: %d\n", i - 1,
-                                      (int)(size - have));
+                          LOG_ERROR ("Repeated eed[%u].code", i);
+                          break;
                         }
-                      have = size - have - 1;
+                      have = size - 1;
                       if (have <= 0)
                         {
                           LOG_ERROR ("Invalid eed[%u] size %d", i, have);
@@ -2304,7 +2314,7 @@ json_fixed_array_elem (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
   *p = '\0';
   f1 = dwg_dynapi_subclass_field (subclass, key1);
   if (f1 && (strEQc (f1->type, "BLd") || strEQc (f1->type, "BL")) && idx >= 0
-      && (size_t)(idx + 1) * sizeof (BITCODE_BL) <= f1->size
+      && (size_t)idx < f1->size / sizeof (BITCODE_BL)
       && tokens->tokens[tokens->index].type == JSMN_PRIMITIVE)
     {
       BITCODE_BL v = (BITCODE_BL)json_longlong (dat, tokens);
@@ -2423,6 +2433,8 @@ json_fixed_vector_size (const char *restrict name, const char *restrict key)
   // 4x4 matrices: trans, *transform, *transmatrix
   if (len >= 9 && !memcmp (key + len - 9, "transform", 9))
     return 16;
+  if (strEQc (key, "transform_after_initial_creation"))
+    return 16;
   if (len >= 11 && !memcmp (key + len - 11, "transmatrix", 11))
     return 16;
   return 0;
@@ -2511,16 +2523,30 @@ json_blocklookupaction_check (const Dwg_DYNAPI_field *restrict fields,
     }
 }
 
-// The columns of a DATATABLE all have the DATATABLE.num_rows rows.
+// The columns of a DATATABLE all have the DATATABLE.num_rows rows: the most
+// rows of any column. Grow the columns read so far, zero-filled, when a
+// later column has more.
 static void
 json_datatable_num_rows (const Dwg_Object *restrict obj, const int num_rows)
 {
   Dwg_Object_DATATABLE *o = obj->tio.object->tio.DATATABLE;
-  if (o && (BITCODE_BL)num_rows > o->num_rows)
-    {
-      o->num_rows = (BITCODE_BL)num_rows;
-      LOG_TRACE ("DATATABLE.num_rows = %d\n", num_rows);
-    }
+  BITCODE_BL i;
+  if (obj->fixedtype != DWG_TYPE_DATATABLE || !o
+      || (BITCODE_BL)num_rows <= o->num_rows)
+    return;
+  for (i = 0; o->cols && i < o->num_cols; i++)
+    if (o->cols[i].rows)
+      {
+        Dwg_DATATABLE_row *nr = (Dwg_DATATABLE_row *)calloc (
+            num_rows, sizeof (Dwg_DATATABLE_row));
+        if (!nr)
+          return; // keep the smaller num_rows
+        memcpy (nr, o->cols[i].rows, o->num_rows * sizeof (Dwg_DATATABLE_row));
+        free (o->cols[i].rows);
+        o->cols[i].rows = nr;
+      }
+  o->num_rows = (BITCODE_BL)num_rows;
+  LOG_TRACE ("DATATABLE.num_rows = %d\n", num_rows);
 }
 
 static void
@@ -2795,6 +2821,16 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
     {
       LOG_INSANE ("-found %s [%s] %s\n", f->name, f->type,
                   t_typename[t->type]);
+      // a repeated key of an allocated string, vector or array: keep the
+      // first, it would leak
+      if (f->is_malloc && f->size == sizeof (void *) && strNE (f->type, "H")
+          && *(void **)((char *)_obj + f->offset) != NULL)
+        {
+          LOG_ERROR ("%s.%s repeated, ignored", name, key);
+          json_advance_unknown (dat, tokens, t->type, 0);
+          JSON_TOKENS_CHECK_OVERFLOW_ERR;
+          return 1; // found
+        }
       if (t->type == JSMN_PRIMITIVE
           && (strEQc (f->type, "BD") || strEQc (f->type, "RD")
               || strEQc (f->type, "BT")))
@@ -2991,6 +3027,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           // is r11 fixed size string? (tables and controls,
           // marked as TV, not TF)
           else if (dwg->header.from_version <= R_12
+                   && strNE (key, "strings_area") // the 256 byte hex below
                    && (dwg_obj_is_table (obj) || dwg_obj_is_control (obj)))
             {
               // sizes:
@@ -3563,11 +3600,23 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               if (strEQc (subclass, "MLINE_line") && num_elems)
                 json_mline_num_lines (obj, num_elems);
               // subclass arrays the specs walk a fixed number of times get
-              // at least that many elements, zero-filled; empty stays NULL
-              elems = num_elems ? (char *)calloc (json_subclass_num_alloc (
-                                                      num_elems, name, key),
-                                                  size_elem)
-                                : NULL;
+              // at least that many elements, zero-filled; empty stays NULL.
+              // Also the lines and rows walked by the shared count.
+              {
+                int num_alloc = json_subclass_num_alloc (num_elems, name, key);
+                if (strEQc (subclass, "MLINE_line")
+                    && obj->fixedtype == DWG_TYPE_MLINE
+                    && num_alloc < obj->tio.entity->tio.MLINE->num_lines)
+                  num_alloc = obj->tio.entity->tio.MLINE->num_lines;
+                else if (strEQc (name, "DATATABLE_column")
+                         && strEQc (key, "rows")
+                         && obj->fixedtype == DWG_TYPE_DATATABLE
+                         && (BITCODE_BL)num_alloc
+                                < obj->tio.object->tio.DATATABLE->num_rows)
+                  num_alloc = (int)obj->tio.object->tio.DATATABLE->num_rows;
+                elems
+                    = num_elems ? (char *)calloc (num_alloc, size_elem) : NULL;
+              }
               dwg_dynapi_field_set_value (dwg, _obj, f, &elems, 1);
             }
           tokens->index++;
@@ -4061,8 +4110,10 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           json_fixed_key (key, dat, tokens);
           JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
           t = &tokens->tokens[tokens->index];
+          // not repeated: the preR13 type stays 0
           if (strEQc (key, "object") && t->type == JSMN_STRING
-              && i < (int)dwg->num_objects && !dwg->object[i].type)
+              && i < (int)dwg->num_objects && !dwg->object[i].type
+              && !dwg->object[i].tio.object)
             {
               int len = t->end - t->start;
               int objsize = 16;
@@ -4175,7 +4226,8 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
             }
           else if (strEQc (key, "entity") && t->type == JSMN_STRING
-                   && i < (int)dwg->num_objects && !dwg->object[i].type)
+                   && i < (int)dwg->num_objects && !dwg->object[i].type
+                   && !dwg->object[i].tio.object)
             {
               int len = t->end - t->start;
               int objsize;
@@ -4423,8 +4475,11 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                   // a fixed type number below 500, as PROXY_OBJECT,
                   // selects that type's struct, also 498/499 in
                   // dwg_free_object (GHSA-v9c2-69pf-gwr5)
+                  // without a FILEHEADER the version is unknown (0), and
+                  // freed as r2018
                   if (obj->type < 500 && obj->fixedtype != obj->type
-                      && dwg->header.from_version >= R_13b1)
+                      && (dwg->header.from_version >= R_13b1
+                          || !dwg->header.from_version))
                     {
                       LOG_WARN ("Changed wrong type %d => %d", obj->type,
                                 obj->fixedtype);

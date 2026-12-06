@@ -1168,7 +1168,8 @@ json_xdata (Bit_Chain *restrict dat, const Dwg_Object_XRECORD *restrict obj)
   Dwg_Resbuf *rbuf = obj->xdata;
   KEY (xdata);
   ARRAY;
-  for (BITCODE_BL i = 0; i < obj->num_xdata; i++)
+  // an importer counts also the skipped invalid pairs
+  for (BITCODE_BL i = 0; rbuf && i < obj->num_xdata; i++)
     {
       enum RESBUF_VALUE_TYPE type;
       FIRSTPREFIX ARRAY;
@@ -1653,7 +1654,8 @@ json_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               FIRSTPREFIX VALUE_TEXT (s);
             }
         }
-      else // version 2, SAB. split into two lines for easier identification
+      // version 2, SAB. split into two lines for easier identification
+      else if (_obj->sab_size >= 15)
         {
           FIRSTPREFIX fprintf (dat->fh, "\"%.*s\"", 15, _obj->acis_data);
           FIRSTPREFIX VALUE_BINARY (&_obj->acis_data[15], _obj->sab_size - 15,

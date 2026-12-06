@@ -26344,7 +26344,7 @@ dwg_obj_generic_to_object (const void *restrict _vobj, int *restrict error)
     {
       dwg_data *dwg = _obj->parent->dwg;
       dwg_object *retval = dwg ? &dwg->object[_obj->parent->objid] : NULL;
-      if (!dwg || _obj->parent->objid > dwg->num_objects
+      if (!dwg || _obj->parent->objid >= dwg->num_objects
           || dwg->header.version > R_AFTER)
         {
           *error = 1;
