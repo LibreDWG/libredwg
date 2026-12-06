@@ -3172,6 +3172,41 @@ test_dxf_oleclient_ownership (void)
   return numfailed ();
 }
 
+static int
+test_dxf_spline_grouped_weights (void)
+{
+  static unsigned char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n"
+        "999\nSynthetic fixture for grouped SPLINE weights.\n"
+        "0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+        "0\nSPLINE\n5\n40\n100\nAcDbEntity\n8\n0\n100\nAcDbSpline\n"
+        "70\n4\n71\n2\n72\n6\n73\n3\n74\n0\n"
+        "40\n0\n40\n0\n40\n0\n40\n1\n40\n1\n40\n1\n"
+        "41\n1\n41\n0.5\n41\n1\n"
+        "10\n0\n20\n0\n30\n0\n10\n1\n20\n2\n30\n0\n10\n3\n20\n4\n30\n0\n"
+        "0\nENDSEC\n0\nEOF\n";
+  Bit_Chain dat = { 0 };
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+  Dwg_Entity_SPLINE *s;
+
+  failed = 0;
+  dat.chain = dxf;
+  dat.size = sizeof (dxf) - 1;
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = 2;
+  obj = first_object (&dwg, DWG_TYPE_SPLINE);
+  s = obj ? obj->tio.entity->tio.SPLINE : NULL;
+  if (!s || !s->rational || !s->weighted || s->num_ctrl_pts != 3
+      || !s->ctrl_pts || s->ctrl_pts[0].w != 1.0 || s->ctrl_pts[1].w != 0.5
+      || s->ctrl_pts[2].w != 1.0 || s->ctrl_pts[1].y != 2.0)
+    fail ("dxf_spline_grouped_weights: expected weights 1, 0.5, 1");
+  else
+    ok ("dxf_spline_grouped_weights");
+  dwg_free (&dwg);
+  return !!numfailed ();
+}
+
 /* PROXY_ENTITY: the DXF 92/310 graphics and the 93/310 entity data, with the
    last 9th bit MSB-first, are imported as proxy_graphics, preview and data. */
 static int
@@ -4473,6 +4508,7 @@ main (int argc, char *argv[])
   error += test_dxf_reused_modelspace_error ();
   error += test_dxf_eval_node_missing_handle ();
   error += test_dxf_oleclient_ownership ();
+  error += test_dxf_spline_grouped_weights ();
   error += test_dxf_proxy_entity ();
   error += test_dxf_header_angbase ();
 #endif

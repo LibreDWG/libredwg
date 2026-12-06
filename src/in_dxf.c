@@ -12514,7 +12514,7 @@ add_block_preview (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 static int
 add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
             Dxf_Pair *restrict pair, int *restrict jp,
-            BITCODE_RS *restrict flagp)
+            BITCODE_RS *restrict flagp, BITCODE_BL *restrict weight_idx)
 {
   int j = *jp;
   if (pair->code == 210 || pair->code == 220 || pair->code == 230)
@@ -12539,11 +12539,6 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
         {
           o->rational = 1;
           LOG_TRACE ("=> SPLINE.rational = 1 [B 0] (bit 2)\n");
-        }
-      if (flag & 16)
-        {
-          o->weighted = 1;
-          LOG_TRACE ("=> SPLINE.weighted = 1 [B 0] (bit 4)\n");
         }
       if (flag & 32)
         o->scenario = 2; // bezier: planar
@@ -12579,6 +12574,8 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
     {
       o->num_ctrl_pts = pair->value.i;
       *jp = 0;
+      *weight_idx = 0;
+      o->weighted = 0;
       free (o->ctrl_pts); // a repeated 73
       o->ctrl_pts = o->num_ctrl_pts ? (Dwg_SPLINE_control_point *)xcalloc (
                                           o->num_ctrl_pts,
@@ -12674,25 +12671,26 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
         *jp = 0;
       return 1; // found
     }
-  else if (pair->code == 41) // ctrl_pts[].w 3BD
+  else if (pair->code == 41) // ctrl_pts[].w
     {
-      if (j == 0)
-        j = (int)o->num_ctrl_pts;
-      j--;
-      if (!o->ctrl_pts || j < 0 || j >= (int)o->num_ctrl_pts)
+      const BITCODE_BL idx = *weight_idx;
+      if (!o->ctrl_pts || idx >= o->num_ctrl_pts)
         {
-          LOG_ERROR ("SPLINE.ctrl_pts[%d] overflow, max %d", j,
-                     o->num_ctrl_pts);
-          return 1; // found
+          LOG_ERROR ("SPLINE weight[" FORMAT_BL "] overflow, max " FORMAT_BL,
+                     idx, o->num_ctrl_pts);
+          return 1;
         }
-      o->ctrl_pts[j].w = pair->value.d;
-      LOG_TRACE ("SPLINE.ctrl_pts[%d].w = %f [BD* 41]\n", *jp,
-                 o->ctrl_pts[j].w);
-      j++;
-      *jp = j;
-      if (j == (int)o->num_ctrl_pts)
-        *jp = 0;
-      return 1; // found
+      if (!idx)
+        {
+          for (BITCODE_BL i = 0; i < o->num_ctrl_pts; i++)
+            o->ctrl_pts[i].w = 1.0;
+          o->weighted = 1;
+        }
+      o->ctrl_pts[idx].w = pair->value.d;
+      ++*weight_idx;
+      LOG_TRACE ("SPLINE.ctrl_pts[" FORMAT_BL "].w = %f [BD* 41]\n", idx,
+                 o->ctrl_pts[idx].w);
+      return 1;
     }
   else if (pair->code == 11) // fit_pts[].x 3BD
     {
@@ -12738,7 +12736,7 @@ add_SPLINE (Dwg_Entity_SPLINE *restrict o, Bit_Chain *restrict dat,
 static int
 add_HELIX_SPLINE (Dwg_Entity_HELIX *restrict o, Bit_Chain *restrict dat,
                   Dxf_Pair *restrict pair, int *restrict jp,
-                  BITCODE_RS *restrict flagp)
+                  BITCODE_RS *restrict flagp, BITCODE_BL *restrict weight_idx)
 {
   Dwg_Entity_SPLINE s;
   int found;
@@ -12765,7 +12763,7 @@ add_HELIX_SPLINE (Dwg_Entity_HELIX *restrict o, Bit_Chain *restrict dat,
   s.knots = o->knots;
   s.num_ctrl_pts = o->num_ctrl_pts;
   s.ctrl_pts = o->ctrl_pts;
-  found = add_SPLINE (&s, dat, pair, jp, flagp);
+  found = add_SPLINE (&s, dat, pair, jp, flagp, weight_idx);
   o->flag = s.flag;
   o->scenario = s.scenario;
   o->degree = s.degree;
@@ -16049,6 +16047,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   // BITCODE_BL rcount1, rcount2, rcount3, vcount;
   // Bit_Chain *hdl_dat, *str_dat;
   int j = 0, k = 0, l = 0, error = 0;
+  BITCODE_BL spline_weight_idx = 0;
   int es_idx[5]
       = { 0, 0, 0, 0, 0 };      // sweep surface matrices 40, 46, 47, 41, 42
   int surf_bin = 0;             // sweep surface 310 data run
@@ -18653,7 +18652,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair->code == 210 || pair->code == 220 || pair->code == 230)
                 break; // ignore extrusion in the dwg (planar only)
               if (add_HELIX_SPLINE (obj->tio.entity->tio.HELIX, dat, pair, &j,
-                                    &flag))
+                                    &flag, &spline_weight_idx))
                 goto next_pair;
               else
                 goto search_field;
@@ -18728,7 +18727,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair->code == 210 || pair->code == 220 || pair->code == 230)
                 break; // ignore extrusion in the dwg (planar only)
               if (add_SPLINE (obj->tio.entity->tio.SPLINE, dat, pair, &j,
-                              &flag))
+                              &flag, &spline_weight_idx))
                 goto next_pair;
               else
                 goto search_field;
