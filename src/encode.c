@@ -6047,8 +6047,19 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                 case DWG_TYPE_VERTEX_PFACE:
                   {
                     Dwg_Entity_VERTEX_2D *_v = _ent->tio.VERTEX_2D;
+                    if (obj->fixedtype == DWG_TYPE_VERTEX_2D)
+                      {
+                        if (_v->start_width)
+                          _ent->opts_r11 |= OPTS_R11_VERTEX_HAS_START_WIDTH;
+                        if (_v->end_width)
+                          _ent->opts_r11 |= OPTS_R11_VERTEX_HAS_END_WIDTH;
+                        if (_v->bulge)
+                          _ent->opts_r11 |= OPTS_R11_VERTEX_HAS_BULGE;
+                        if (_v->tangent_dir)
+                          _ent->opts_r11 |= OPTS_R11_VERTEX_HAS_TANGENT_DIR;
+                      }
                     if (_v->flag)
-                      _ent->opts_r11 |= 8; // HAS_FLAG
+                      _ent->opts_r11 |= OPTS_R11_VERTEX_HAS_FLAG;
                     if (!_ent->elevation_r11 && _v->point.z != 0.0)
                       {
                         _ent->elevation_r11 = _v->point.z;
@@ -6107,6 +6118,15 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                       }
                     else if (obj->fixedtype == DWG_TYPE_POLYLINE_2D)
                       {
+                        if (_p->start_width)
+                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_START_WIDTH;
+                        if (_p->end_width)
+                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_END_WIDTH;
+                        if (_p->extrusion.x || _p->extrusion.y
+                            || (_p->extrusion.z && _p->extrusion.z != 1.0))
+                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_EXTRUSION;
+                        if (_p->curve_type)
+                          _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_CURVETYPE;
                         if (_p->num_m_verts)
                           _ent->opts_r11 |= OPTS_R11_POLYLINE_HAS_M_VERTS;
                         if (_p->num_n_verts)
