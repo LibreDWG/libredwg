@@ -1598,10 +1598,10 @@ bit_read_fixed (Bit_Chain *restrict dat, BITCODE_RC *restrict dest,
       loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
       LOG_ERROR ("%s buffer overflow at pos %" PRIuSIZE " > size %" PRIuSIZE,
                  __FUNCTION__, dat->byte + length, dat->size);
-      if (length < dat->size - dat->byte)
+      if (dat->byte < dat->size && length < dat->size - dat->byte)
         memset (dest, 0, length);
-      *dest = 0;
-      dest[1] = 0;
+      else
+        memset (dest, 0, MIN (length, (size_t)2));
       return 1;
     }
   if (dat->bit == 0)
