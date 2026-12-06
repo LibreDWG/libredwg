@@ -7580,8 +7580,8 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 // FIXME DXF import of ACAD EED crashes (GH #244)
 // on BLOCK_HEADER with 0 . "DesignCenter Data"
 #define EED_ALLOWED                                                           \
-  !(dat->opts & DWG_OPTS_INDXF) || last_handle->value != 0x12                 \
-      || obj->fixedtype != DWG_TYPE_BLOCK_HEADER
+  !(dat->opts & DWG_OPTS_INDXF) || !last_handle                              \
+      || last_handle->value != 0x12 || obj->fixedtype != DWG_TYPE_BLOCK_HEADER
 
                   if (EED_ALLOWED)
                     {
@@ -7599,8 +7599,9 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
                                      new_size);
                           LOG_POS;
                           bit_write_H (dat, last_handle);
-                          LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]",
-                                     last_size, ARGS_H (*last_handle));
+                          if (last_handle)
+                            LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]",
+                                       last_size, ARGS_H (*last_handle));
                         }
                       LOG_POS;
                       LOG_TRACE ("flush eed_data %" PRIuSIZE ".%d\n",
