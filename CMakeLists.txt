@@ -3,6 +3,7 @@ project(libredwg C)
 # Supported options -DLIBREDWG_LIBONLY=On
 #                   -DLIBREDWG_DISABLE_WRITE=On
 #                   -DLIBREDWG_DISABLE_JSON=On
+#                   -DLIBREDWG_DISABLE_PLUGINS=On
 #                   -DENABLE_MIMALLOC=On
 #                   -DENABLE_LTO=Off
 #                   -DDXF_PRECISION=6
@@ -52,6 +53,11 @@ endif()
 if (LIBREDWG_DISABLE_WRITE)
   set(BUILD_SHARED_LIBS OFF)
 endif()
+# With a shared library the classes of the verticals are in plugins, the
+# shared libraries libredwg-aec, -aecc, -am and -acid beneath libredwg, which
+# loads them with the first object of them. Else they are built in.
+# See src/plugin.c
+option(LIBREDWG_DISABLE_PLUGINS "the classes of the verticals built in, not in plugins" OFF)
 option(DXF_PRECISION "number of DXF after-comma places" 16)
 option(GEOJSON_PRECISION "number of GeoJSON after-comma places (6 recoomended by RFC)" 16)
 
@@ -144,6 +150,23 @@ endif()
 if (ENABLE_MIMALLOC)
   SET(LIBS "${LIBS} -lmimalloc")
 endif()
+set(USE_PLUGINS OFF)
+if (BUILD_SHARED_LIBS AND NOT LIBREDWG_DISABLE_PLUGINS)
+  if (WIN32 OR CYGWIN OR MSYS)
+    set(USE_PLUGINS ON)
+  else()
+    set(CMAKE_REQUIRED_LIBRARIES ${CMAKE_DL_LIBS})
+    set(CMAKE_REQUIRED_DEFINITIONS -D_GNU_SOURCE -D_DARWIN_C_SOURCE)
+    check_symbol_exists("dlopen" "dlfcn.h" HAVE_DLOPEN)
+    check_symbol_exists("dladdr" "dlfcn.h" HAVE_DLADDR)
+    unset(CMAKE_REQUIRED_LIBRARIES)
+    unset(CMAKE_REQUIRED_DEFINITIONS)
+    if (HAVE_DLOPEN)
+      set(USE_PLUGINS ON)
+    endif()
+  endif()
+endif()
+message(STATUS "USE_PLUGINS: ${USE_PLUGINS}")
 FIND_PACKAGE(Iconv)
 if (Iconv_FOUND)
   SET(HAVE_ICONV TRUE)
@@ -308,6 +331,11 @@ set_target_properties(${redwg} PROPERTIES
 if (BUILD_SHARED_LIBS)
   target_compile_definitions(${redwg} PUBLIC DLL_EXPORT;ENABLE_SHARED)
 endif()
+if (USE_PLUGINS)
+  # as libtool does for the shared objects. See src/common.h
+  target_compile_definitions(${redwg} PRIVATE PIC)
+  target_link_libraries(${redwg} ${CMAKE_DL_LIBS})
+endif()
 target_include_directories(${redwg} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_BINARY_DIR}/src)
@@ -315,6 +343,31 @@ target_include_directories(${redwg} PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 link_libraries(${redwg} ${LIBS} ${CMAKE_THREAD_LIBS_INIT})
+
+if (USE_PLUGINS)
+  # The sources with the specs again, which only compile src/NAME.c then.
+  # A shared library has always JSON and write support.
+  set(plugin_SOURCES
+      src/decode2.c
+      src/encode2.c
+      src/free.c
+      src/print.c
+      src/out_dxf.c
+      src/out_dxfb.c
+      src/out_json.c)
+  foreach (plugin aec aecc am acid)
+    string(TOUPPER ${plugin} PLUGIN)
+    # libredwg-aec.so, .dylib or .dll, without a version
+    add_library(${redwg}-${plugin} SHARED ${plugin_SOURCES})
+    set_property(TARGET ${redwg}-${plugin} PROPERTY C_STANDARD 99)
+    set_property(TARGET ${redwg}-${plugin} PROPERTY C_STANDARD_REQUIRED ON)
+    target_compile_definitions(${redwg}-${plugin} PRIVATE ${PLUGIN}_PLUGIN)
+    target_include_directories(${redwg}-${plugin} PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+        ${CMAKE_CURRENT_BINARY_DIR}/src)
+    list(APPEND plugins_TARGETS ${redwg}-${plugin})
+  endforeach()
+endif()
 
 if(NOT LIBREDWG_LIBONLY)
   if(NOT HAVE_GETOPT_H)
@@ -461,6 +514,10 @@ if(MSVC)
     install(TARGETS ${executables_TARGETS}
           DESTINATION libredwg-${PACKAGE_VERSION})
   endif()
+  if (USE_PLUGINS)
+    install(TARGETS ${plugins_TARGETS} RUNTIME
+            DESTINATION libredwg-${PACKAGE_VERSION})
+  endif()
   install(TARGETS ${redwg}
           LIBRARY
           COMPONENT ${redwg}
@@ -472,6 +529,12 @@ else()
   if(NOT LIBREDWG_LIBONLY)
     install(TARGETS ${executables_TARGETS}
             DESTINATION "${CMAKE_INSTALL_BINDIR}")
+  endif()
+  if (USE_PLUGINS)
+    # beneath libredwg
+    install(TARGETS ${plugins_TARGETS}
+            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+            RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
   endif()
 endif()
 install(TARGETS RUNTIME)

@@ -36,6 +36,10 @@
 /* Define if a shared library will be built */
 #cmakedefine ENABLE_SHARED
 
+/* Define to 1 if the classes of the verticals are in plugins, as
+   libredwg-aec. */
+#cmakedefine USE_PLUGINS 1
+
 /* Define to 1 if mimalloc-override.h should be used. */
 #cmakedefine ENABLE_MIMALLOC
 
@@ -144,6 +148,9 @@
 
 /* Define to 1 if you have the `gettimeofday' function. */
 #cmakedefine HAVE_GETTIMEOFDAY
+
+/* Define to 1 if you have the `dladdr' function. */
+#cmakedefine HAVE_DLADDR 1
 
 /* Define if you have the iconv() function. */
 #cmakedefine HAVE_ICONV

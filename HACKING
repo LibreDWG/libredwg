@@ -127,9 +127,9 @@ someone should probably think about and resolve them!
   A new plugin NAME needs src/NAME.c, src/NAME.spec, include/dwg-NAME.h
   (included by dwg.h), NAME_CLASS in src/classes.inc, an entry in the
   plugins of src/plugin.c with its DWG_PLUGIN_NAME in src/classes.h,
-  NAME_PLUGIN in src/common.h, libredwg-NAME in src/Makefile.am, NAME in
-  the plugins of src/gen-dynapi.pl, which creates src/NAME.inc, and
-  src/NAME.inc included as src/aec.inc is.
+  NAME_PLUGIN in src/common.h, libredwg-NAME in src/Makefile.am and
+  CMakeLists.txt, NAME in the plugins of src/gen-dynapi.pl, which creates
+  src/NAME.inc, and src/NAME.inc included as src/aec.inc is.
   The planned names for the future plugins:
     map    Map 3D
     mep    MEP

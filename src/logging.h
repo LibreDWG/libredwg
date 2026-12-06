@@ -54,7 +54,12 @@
 
 #if !defined COMMON_C && !defined COMMON_TEST_C && !defined DECODE_TEST_C     \
     && !defined ENCODE_TEST_C
+#  if defined _WIN32 && defined ENABLE_SHARED && defined DWG_PLUGIN_SPEC
+/* a plugin imports it from libredwg */
+__declspec (dllimport) extern unsigned int loglevel;
+#  else
 EXPORT extern unsigned int loglevel;
+#  endif
 #endif
 
 /* Logging functions defined in logging.c (use runtime loglevel from common.c)
