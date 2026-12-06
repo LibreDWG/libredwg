@@ -23,8 +23,9 @@ concurrency:
 jobs:
   linux:
     runs-on: ubuntu-latest
-    # --enable-release also runs distcheck, which builds twice
-    timeout-minutes: ${{ contains(matrix.CONFIGURE_ARGS, '--enable-release') && 90 || 50 }}
+    # --enable-release also runs distcheck, which builds twice. With the
+    # three vertical plugins every build has about twice the work.
+    timeout-minutes: ${{ contains(matrix.CONFIGURE_ARGS, '--enable-release') && 180 || 100 }}
     strategy:
       fail-fast: true
       matrix:
@@ -35,7 +36,9 @@ jobs:
           - --enable-gcov --disable-bindings --disable-docs CFLAGS="-O0 -g"
           - --disable-write --disable-docs
           - --host=i686-linux-gnu --disable-bindings --disable-docs
-          - CFLAGS="-O2 -fno-omit-frame-pointer -fsanitize=undefined -fno-var-tracking" --disable-bindings --disable-docs --enable-check-less
+          # -O1, only the shared lib and 2 jobs: one of the big source files
+          # with all classes of the static lib needs 12 GB with -O2
+          - CFLAGS="-O1 -fno-omit-frame-pointer -fsanitize=undefined -fno-var-tracking" --disable-static --disable-bindings --disable-docs --enable-check-less
           - --enable-debug
     steps:
     - if: ${{ startsWith(github.ref, 'refs/tags/') }}
@@ -98,12 +101,12 @@ jobs:
         sudo sysctl vm.mmap_rnd_bits=28
     - run: ./configure ${{ matrix.CONFIGURE_ARGS }}
     - if: ${{ !contains(matrix.CONFIGURE_ARGS, '--enable-release') }}
-      run: make -j$(nproc) -s
+      run: make -j${{ contains(matrix.CONFIGURE_ARGS, '-fsanitize=undefined') && '2' || '$(nproc)' }} -s
     - if: ${{ !contains(matrix.CONFIGURE_ARGS, '--enable-gcov') &&
               !contains(matrix.CONFIGURE_ARGS, '--enable-release') &&
               !contains(matrix.CONFIGURE_ARGS, '--enable-debug') &&
               startsWith(github.ref, 'refs/heads/') }}
-      run: make -j$(nproc) -s check
+      run: make -j${{ contains(matrix.CONFIGURE_ARGS, '-fsanitize=undefined') && '2' || '$(nproc)' }} -s check
     #  run: |
     #    python -m pip install cpp-coveralls
     #    make gcov
