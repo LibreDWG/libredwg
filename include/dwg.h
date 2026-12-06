@@ -4795,7 +4795,25 @@ typedef struct _dwg_entity_HATCH
   //BITCODE_H* boundary_handles;
 } Dwg_Entity_HATCH;
 
-// derived from Hatch
+/* A polyline loop of a MPOLYGON. The closing point is not stored. */
+typedef struct _dwg_MPOLYGON_Vertex
+{
+  struct _dwg_MPOLYGON_Loop *parent;
+  BITCODE_2RD point; /*!< DXF 10 */
+  BITCODE_BD bulge;  /*!< DXF 42 */
+} Dwg_MPOLYGON_Vertex;
+
+typedef struct _dwg_MPOLYGON_Loop
+{
+  struct _dwg_entity_MPOLYGON *parent;
+  BITCODE_B closed;         /*!< DXF 73 */
+  BITCODE_B unknown_b74;    /*!< DXF 74, degenerate loops only */
+  BITCODE_B bulges_present; /*!< DXF 72 */
+  BITCODE_BL num_verts;     /*!< DXF 93 */
+  Dwg_MPOLYGON_Vertex *verts;
+} Dwg_MPOLYGON_Loop;
+
+// with an embedded Hatch: the first fields as there
 typedef struct _dwg_entity_MPOLYGON
 {
   struct _dwg_object_entity *parent;
@@ -4810,14 +4828,13 @@ typedef struct _dwg_entity_MPOLYGON
   Dwg_HATCH_Color* colors;
   BITCODE_T gradient_name; /* 1: SPHERICAL, 2: HEMISPHERICAL, 3: CURVED, 4: LINEAR, 5: CYLINDER */
 
+  BITCODE_BS class_version; /* DXF 70 */
   BITCODE_BD elevation;
   BITCODE_BE extrusion;
   BITCODE_T name;
-  BITCODE_B is_solid_fill;
-  BITCODE_B is_associative;
-  BITCODE_BL num_paths;
-  Dwg_HATCH_Path* paths; // also named loop
-  BITCODE_BS style;
+  BITCODE_B is_solid_fill;  /* DXF 71 */
+  BITCODE_BL num_loops;     /* DXF 91, of the hatch */
+  Dwg_MPOLYGON_Loop *loops;
   BITCODE_BS pattern_type;
   BITCODE_BD angle;
   BITCODE_BD scale_spacing;
@@ -4825,11 +4842,10 @@ typedef struct _dwg_entity_MPOLYGON
   BITCODE_BS num_deflines;
   Dwg_HATCH_DefLine * deflines;
 
-  BITCODE_CMC hatch_color; /* DXF 62 */
-  BITCODE_2RD x_dir;  /* DXF 11 (ocs) */
-  BITCODE_BL num_boundary_handles; /* DXF 99 */
-  //BITCODE_H* boundary_handles;
-
+  BITCODE_CMC pattern_color; /* DXF 63 */
+  BITCODE_2RD offset_vector; /* DXF 11 */
+  BITCODE_BL num_degenerate_loops; /* DXF 99 */
+  Dwg_MPOLYGON_Loop *degenerate_loops; /* not in the hatch */
 } Dwg_Entity_MPOLYGON;
 
 /**
@@ -6579,40 +6595,60 @@ typedef struct _dwg_entity_GEOPOSITIONMARKER
 } Dwg_Entity_GEOPOSITIONMARKER;
 
 /**
- Object GEOMAPIMAGE (varies), LiveMap image overlay.
- yet unsorted, and unused.
+ Entity GEOMAPIMAGE (varies), LiveMap image overlay.
+ A raster image, with the map data of AcDbGeoMap.
 */
-typedef struct _dwg_object_GEOMAPIMAGE
+typedef struct _dwg_entity_GEOMAPIMAGE
 {
-  struct _dwg_object_object *parent;
-  BITCODE_BL class_version; // 90
-  BITCODE_3BD pt0; // 10
-  BITCODE_2RD image_size; // 13
-  BITCODE_BS display_props; // 70
-  BITCODE_B clipping; // 280 i.e. clipping_enabled
-  BITCODE_RC brightness; // 281
-  BITCODE_RC contrast; // 282
-  BITCODE_RC fade; // 283
-  BITCODE_BD rotation;
-  //?
-  //BITCODE_3BD origin;
-  BITCODE_BD image_width;
-  BITCODE_BD image_height;
-  BITCODE_T name;
-  BITCODE_BD image_file;
-  BITCODE_BD image_visibility;
-  BITCODE_BS transparency;
-  BITCODE_BD height;
-  BITCODE_BD width;
-  BITCODE_B show_rotation;
-  BITCODE_BD scale_factor;
-  BITCODE_BS geoimage_brightness;
-  BITCODE_BS geoimage_contrast;
-  BITCODE_BS geoimage_fade;
-  BITCODE_BS geoimage_position;
-  BITCODE_BS geoimage_width;
-  BITCODE_BS geoimage_height;
-} Dwg_Object_GEOMAPIMAGE;
+  struct _dwg_object_entity *parent;
+  // AcDbRasterImage, as IMAGE. Not in the DXF
+  BITCODE_BL class_version;
+  BITCODE_3BD pt0;
+  BITCODE_3BD uvec;
+  BITCODE_3BD vvec;
+  BITCODE_2RD image_size;
+  BITCODE_BS display_props;
+  BITCODE_B clipping;
+  BITCODE_RC brightness;
+  BITCODE_RC contrast;
+  BITCODE_RC fade;
+  BITCODE_B clip_mode;
+  BITCODE_BS clip_boundary_type; // 1 rect, 2 polygon
+  BITCODE_BL num_clip_verts;
+  BITCODE_2RD *clip_verts;
+  BITCODE_H imagedef;
+  BITCODE_H imagedefreactor;
+  // AcDbGeoMap
+  BITCODE_BS geomap_class_version;  /*!< DXF 70 */
+  BITCODE_H viewport;               /*!< DXF 330 */
+  BITCODE_3BD image_bottom_left_pt; /*!< DXF 10 */
+  BITCODE_3BD attribution_pt;       /*!< DXF 10 */
+  BITCODE_BD image_width;           /*!< DXF 40 */
+  BITCODE_BD image_height;          /*!< DXF 40 */
+  BITCODE_RC lod;                   /*!< DXF 280 */
+  BITCODE_RC resolution;            /*!< DXF 280 */
+  BITCODE_RC map_type;              /*!< DXF 280 */
+  BITCODE_3BD u_pixel;              /*!< DXF 10 */
+  BITCODE_3BD v_pixel;              /*!< DXF 10 */
+  BITCODE_RC geoimage_brightness;   /*!< DXF 280 */
+  BITCODE_RC geoimage_contrast;     /*!< DXF 280 */
+  BITCODE_RC geoimage_fade;         /*!< DXF 280 */
+  BITCODE_B is_out_of_date;         /*!< DXF 290 */
+  BITCODE_BL image_pixel_width;     /*!< DXF 90 */
+  BITCODE_BL image_pixel_height;    /*!< DXF 90 */
+  BITCODE_BL image_data_size;       /* computed: width * height * 4 */
+  BITCODE_TF image_data;            /*!< DXF 310, BGRA */
+  BITCODE_BL num_vertices;
+  BITCODE_3BD *vertices;            /* the 4 corners */
+  BITCODE_BL num_attribution_strings; /*!< DXF 90 */
+  BITCODE_T *attribution_strings;   /*!< DXF 1 */
+  BITCODE_CMC attribution_color;    /*!< DXF 63 */
+  BITCODE_BD attribution_text_size; /*!< DXF 40 */
+  BITCODE_BS geomap_clip_boundary_type; /*!< DXF 71, 1 rect, 2 polygon */
+  BITCODE_BL num_geomap_clip_verts; /*!< DXF 91 */
+  BITCODE_2RD *geomap_clip_verts;   /*!< DXF 14 */
+  BITCODE_H geomap_imagedef;        /* hard owner */
+} Dwg_Entity_GEOMAPIMAGE;
 
 /**
  Entity HELIX (varies) UNSTABLE
@@ -6834,6 +6870,30 @@ typedef struct _dwg_MESH_edge
   BITCODE_BL idxto; // index to
 } Dwg_MESH_edge;
 
+/* One overridden property of a face, edge or vertex of a MESH */
+typedef struct _dwg_MESH_subent_prop
+{
+  struct _dwg_MESH_subent_override *parent;
+  BITCODE_BL type;      /*!< DXF 90: 0 color, 1 material, 2 value, 3 mapper */
+  BITCODE_CMC color;    /*!< DXF 62, type 0 */
+  BITCODE_H material;   /*!< DXF 330, type 1 */
+  BITCODE_BL value;     /*!< DXF 90, type 2 */
+  /* type 3, the material mapper. Not in the DXF */
+  BITCODE_BS mapper_projection;
+  BITCODE_BS mapper_autotransform;
+  BITCODE_BS mapper_u_tiling;
+  BITCODE_BS mapper_v_tiling;
+  BITCODE_BD *mapper_transmatrix; /*!< 16x BD */
+} Dwg_MESH_subent_prop;
+
+typedef struct _dwg_MESH_subent_override
+{
+  struct _dwg_entity_MESH *parent;
+  BITCODE_BL subent;    /*!< DXF 91: the subent type | index << 3 */
+  BITCODE_BL num_props; /*!< DXF 92 */
+  Dwg_MESH_subent_prop *props;
+} Dwg_MESH_subent_override;
+
 typedef struct _dwg_entity_MESH
 {
   struct _dwg_object_entity *parent;
@@ -6849,8 +6909,8 @@ typedef struct _dwg_entity_MESH
   Dwg_MESH_edge* edges;   	/*!< DXF 90 */
   BITCODE_BL num_crease;  	/*!< DXF 95 (19) */
   BITCODE_BD* crease;   	/*!< DXF 140 */
-  BITCODE_B unknown_b1;
-  BITCODE_B unknown_b2;
+  BITCODE_BL num_subent_overrides; /*!< DXF 90 */
+  Dwg_MESH_subent_override *subent_overrides;
 } Dwg_Entity_MESH;
 
 /**
@@ -7631,15 +7691,20 @@ typedef struct _dwg_ASSOCSURFACEACTIONBODY
   BITCODE_BL version;		/*!< DXF 90 */
   BITCODE_B  is_semi_assoc;	/*!< DXF 290 */
   BITCODE_BL action_step_id; /*!< DXF 90 */
-  BITCODE_B  is_semi_ovr;	/*!< DXF 290 is_semi_associativity_satisfied_override */
-  BITCODE_BS grip_status;	/*!< DXF 70 */
+  BITCODE_B  has_transform_after_initial_creation; /*!< DXF 290 */
+  BITCODE_BD *transform_after_initial_creation; /*!< DXF 40, 16x BD */
+  BITCODE_BS previous_evaluation_status; /*!< DXF 70 */
   BITCODE_H  assocdep;		/* ASSOCDEPENDENCY */
 } Dwg_ASSOCSURFACEACTIONBODY;
 
-#define ASSOCPATHBASEDSURFACEACTIONBODY_fields \
+/* The fillet and the offset surface have no path */
+#define ASSOCSURFACEACTIONBODY_fields          \
   ASSOCACTIONBODY_fields;                      \
   Dwg_ASSOCPARAMBASEDACTIONBODY pab;           \
-  Dwg_ASSOCSURFACEACTIONBODY sab;              \
+  Dwg_ASSOCSURFACEACTIONBODY sab
+
+#define ASSOCPATHBASEDSURFACEACTIONBODY_fields \
+  ASSOCSURFACEACTIONBODY_fields;               \
   /* AcDbAssocPathBasedSurfaceActionBody */    \
   BITCODE_BL pbsab_status /*!< DXF 90 */
 
@@ -7687,7 +7752,7 @@ typedef struct _dwg_object_ASSOCNETWORKSURFACEACTIONBODY
 typedef struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY
 {
   struct _dwg_object_object *parent;
-  ASSOCPATHBASEDSURFACEACTIONBODY_fields;
+  ASSOCSURFACEACTIONBODY_fields;
   // AcDbAssocOffsetSurfaceActionBody
   BITCODE_BL class_version;       /*!< DXF 90  */
   BITCODE_B  repair;       /*!< DXF 290  */
@@ -7699,6 +7764,7 @@ typedef struct _dwg_object_ASSOCREVOLVEDSURFACEACTIONBODY
   ASSOCPATHBASEDSURFACEACTIONBODY_fields;
   // AcDbAssocRevolvedSurfaceActionBody
   BITCODE_BL class_version;       /*!< DXF 90  */
+  BITCODE_B reverse_axis;         /*!< DXF 290 */
 } Dwg_Object_ASSOCREVOLVEDSURFACEACTIONBODY;
 
 typedef struct _dwg_object_ASSOCSWEPTSURFACEACTIONBODY
@@ -7709,16 +7775,31 @@ typedef struct _dwg_object_ASSOCSWEPTSURFACEACTIONBODY
   BITCODE_BL class_version;       /*!< DXF 90  */
 } Dwg_Object_ASSOCSWEPTSURFACEACTIONBODY;
 
+/* AcDbAssocEdgeFilletChamferActionBody: the radius, or the base and the
+   other distance are the value params of the pab */
+#define ASSOCEDGEFILLETCHAMFERACTIONBODY_fields                               \
+  ASSOCPATHBASEDSURFACEACTIONBODY_fields;                                     \
+  BITCODE_BS class_version;         /*!< DXF 90, 1 */                         \
+  BITCODE_B has_base_face;          /*!< DXF 290 */                           \
+  ASSOCPERSSUBENTID_fields;         /* the base face, with has_base_face */   \
+  /* per input edge */                                                        \
+  BITCODE_BL num_handle_points;     /*!< DXF 90 */                            \
+  BITCODE_3DPOINT *handle_points;   /*!< DXF 10 */                            \
+  BITCODE_BL num_handle_vectors1;   /*!< DXF 90 */                            \
+  BITCODE_3DPOINT *handle_vectors1; /*!< DXF 10 */                            \
+  BITCODE_BL num_handle_vectors2;   /*!< DXF 90 */                            \
+  BITCODE_3DPOINT *handle_vectors2  /*!< DXF 10 */
+
 typedef struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY
 {
   struct _dwg_object_object *parent;
-  ASSOCPATHBASEDSURFACEACTIONBODY_fields;
+  ASSOCEDGEFILLETCHAMFERACTIONBODY_fields;
 } Dwg_Object_ASSOCEDGECHAMFERACTIONBODY;
 
 typedef struct _dwg_object_ASSOCEDGEFILLETACTIONBODY
 {
   struct _dwg_object_object *parent;
-  ASSOCPATHBASEDSURFACEACTIONBODY_fields;
+  ASSOCEDGEFILLETCHAMFERACTIONBODY_fields;
 } Dwg_Object_ASSOCEDGEFILLETACTIONBODY;
 
 typedef struct _dwg_object_ASSOCTRIMSURFACEACTIONBODY
@@ -7752,7 +7833,7 @@ typedef struct _dwg_object_ASSOCBLENDSURFACEACTIONBODY
 typedef struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY
 {
   struct _dwg_object_object *parent;
-  ASSOCPATHBASEDSURFACEACTIONBODY_fields;
+  ASSOCSURFACEACTIONBODY_fields;
   // AcDbAssocFilletSurfaceActionBody
   BITCODE_BL class_version;	/*!< DXF 90  */
   BITCODE_BS trim_mode;		/*!< DXF 70  */
@@ -8286,14 +8367,14 @@ typedef struct _dwg_object_MENTALRAYRENDERSETTINGS
   BITCODE_BL mr_version;		/*!< DXF 90, always 2 */
   BITCODE_BL sampling_min;			/*!< DXF 90 */
   BITCODE_BL sampling_max;			/*!< DXF 90 */
-  BITCODE_BS sampling_mr_filter;	/*!< DXF 70 */
+  BITCODE_BL sampling_mr_filter;	/*!< DXF 70 */
   BITCODE_BD sampling_filter1;		/*!< DXF 40 */
   BITCODE_BD sampling_filter2;		/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color1;	/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color2;	/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color3;	/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color4;	/*!< DXF 40 */
-  BITCODE_BS shadow_mode;		/*!< DXF 70 */
+  BITCODE_BL shadow_mode;		/*!< DXF 70 */
   BITCODE_B  shadow_maps_enabled;	/*!< DXF 290 */
   BITCODE_B  ray_tracing_enabled;	/*!< DXF 290 */
   BITCODE_BL ray_trace_depth1;		/*!< DXF 90 */
@@ -8315,15 +8396,15 @@ typedef struct _dwg_object_MENTALRAYRENDERSETTINGS
   BITCODE_BD fg_sample_radius1;		/*!< DXF 40 */
   BITCODE_BD fg_sample_radius2;		/*!< DXF 40 */
   BITCODE_BD light_luminance_scale;		/*!< DXF 40 */
-  BITCODE_BS diagnostics_mode;		/*!< DXF 70 */
-  BITCODE_BS diagnostics_grid_mode;	/*!< DXF 70 */
+  BITCODE_BL diagnostics_mode;		/*!< DXF 70 */
+  BITCODE_BL diagnostics_grid_mode;	/*!< DXF 70 */
   BITCODE_BD diagnostics_grid_float;	/*!< DXF 40 */
-  BITCODE_BS diagnostics_photon_mode;	/*!< DXF 70 */
-  BITCODE_BS diagnostics_bsp_mode;	/*!< DXF 70 */
+  BITCODE_BL diagnostics_photon_mode;	/*!< DXF 70 */
+  BITCODE_BL diagnostics_bsp_mode;	/*!< DXF 70 */
   BITCODE_B  export_mi_enabled;		/*!< DXF 290 */
   BITCODE_T  export_mi_file_name;		/*!< DXF 1 */
   BITCODE_BL tile_size;			/*!< DXF 90 */
-  BITCODE_BS tile_order;		/*!< DXF 70 */
+  BITCODE_BL tile_order;		/*!< DXF 70 */
   BITCODE_BL memory_limit;		/*!< DXF 90 */
   BITCODE_B  diagnostics_samples_mode;	/*!< DXF 290 */
   BITCODE_BD energy_multiplier;		/*!< DXF 40 */
@@ -9693,20 +9774,20 @@ typedef struct _dwg_entity_POINTCLOUD
   BITCODE_T *source_files;	/*!< DXF 2 */
   BITCODE_3BD extents_min;	/*!< DXF 11 */
   BITCODE_3BD extents_max;	/*!< DXF 12 */
-  BITCODE_RLL numpoints;	/*!< DXF 92 */
+  BITCODE_RLL numpoints;	/*!< DXF 160, until r2007 91 (hi) + 92 (lo) */
   BITCODE_T  ucs_name;		/*!< DXF 3 */
   BITCODE_3BD ucs_origin;	/*!< DXF 13 */
   BITCODE_3BD ucs_x_dir;	/*!< DXF 210 */
   BITCODE_3BD ucs_y_dir;	/*!< DXF 211 */
   BITCODE_3BD ucs_z_dir;	/*!< DXF 212 */
   // r2013+:
-  BITCODE_H pointclouddef;	/*!< DXF 330 */
+  BITCODE_H pointclouddef;	/*!< DXF 340 */
   BITCODE_H reactor;		/*!< DXF 360 */
   BITCODE_B show_intensity;	/*!< DXF ? */
   BITCODE_BS intensity_scheme;	/*!< DXF 71 */
   Dwg_POINTCLOUD_IntensityStyle intensity_style;
-  BITCODE_B show_clipping;	/*!< DXF ? */
-  BITCODE_BL num_clippings;	/*!< DXF ? */
+  BITCODE_B show_clipping;	/*!< DXF 291 */
+  BITCODE_BL num_clippings;	/*!< DXF 93 */
   Dwg_POINTCLOUD_Clippings *clippings;
 } Dwg_Entity_POINTCLOUD;
 
@@ -10731,6 +10812,7 @@ typedef struct _dwg_object_entity
       Dwg_Entity_BASEPOINTPARAMETERENTITY *BASEPOINTPARAMETERENTITY;
       Dwg_Entity_FLIPGRIPENTITY *FLIPGRIPENTITY;
       Dwg_Entity_FLIPPARAMETERENTITY *FLIPPARAMETERENTITY;
+      Dwg_Entity_GEOMAPIMAGE *GEOMAPIMAGE;
       Dwg_Entity_GEOPOSITIONMARKER *GEOPOSITIONMARKER;
       Dwg_Entity_LINEARGRIPENTITY *LINEARGRIPENTITY;
       Dwg_Entity_LINEARPARAMETERENTITY *LINEARPARAMETERENTITY;
@@ -12053,7 +12135,6 @@ typedef struct _dwg_object_object
     Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
     Dwg_Object_CURVEPATH *CURVEPATH;
     Dwg_Object_DMDIMOBJECTCONTEXTDATA *DMDIMOBJECTCONTEXTDATA;
-    Dwg_Object_GEOMAPIMAGE *GEOMAPIMAGE;
     Dwg_Object_IM_STATIC_MAN *IM_STATIC_MAN;
     Dwg_Object_MAPIAMMODULE *MAPIAMMODULE;
     Dwg_Object_MOTIONPATH *MOTIONPATH;
@@ -14904,6 +14985,7 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_BASEPOINTPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPPARAMETERENTITY (Dwg_Object *obj);
+  EXPORT int dwg_setup_GEOMAPIMAGE (Dwg_Object *obj);
   EXPORT int dwg_setup_GEOPOSITIONMARKER (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARPARAMETERENTITY (Dwg_Object *obj);
@@ -14936,7 +15018,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);
   EXPORT int dwg_setup_CURVEPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_DMDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
-  EXPORT int dwg_setup_GEOMAPIMAGE (Dwg_Object *obj);
   EXPORT int dwg_setup_MOTIONPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_NAVISWORKSMODELDEF (Dwg_Object *obj);
   EXPORT int dwg_setup_ORDDIMOBJECTCONTEXTDATA (Dwg_Object *obj);

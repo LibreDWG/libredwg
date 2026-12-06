@@ -5071,7 +5071,7 @@ DWG_ENTITY (MPOLYGON)
 
   SUBCLASS (AcDbMPolygon)
 
-  FIELD_BS (style, 75); // 0=normal (odd parity); 1=outer; 2=whole //??
+  FIELD_BS (class_version, 70); // 1
 
 #if !defined (IS_DXF) && !defined (IS_INDXF)
   SINCE (R_2004)
@@ -5099,168 +5099,33 @@ DWG_ENTITY (MPOLYGON)
   } else {
     FIELD_T (name, 2); //default: SOLID
    }
-  FIELD_B (is_solid_fill, 70); //default: 1, pattern_fill: 0
-  FIELD_B (is_associative, 71);
-  FIELD_BL (num_paths, 91);
-  VALUEOUTOFBOUNDS (num_paths, 10000)
-  REPEAT (num_paths, paths, Dwg_HATCH_Path)
+  FIELD_B (is_solid_fill, 71); //default: 1, pattern_fill: 0
+  // the loops of the embedded hatch, all polylines. The closing point is
+  // not stored.
+  FIELD_BL (num_loops, 91);
+  VALUEOUTOFBOUNDS (num_loops, 10000)
+  REPEAT (num_loops, loops, Dwg_MPOLYGON_Loop)
   REPEAT_BLOCK
-      SUB_FIELD_BL (paths[rcount1], flag, 92);
-      if (!(FIELD_VALUE (paths[rcount1].flag) & 2))
-        {
-          SUB_FIELD_BL (paths[rcount1], num_segs_or_paths, 93);
-          if (FIELD_VALUE (paths[rcount1].num_segs_or_paths > 10000))
+      SUB_FIELD_B (loops[rcount1], closed, 73);
+      SUB_FIELD_B (loops[rcount1], bulges_present, 72);
+      SUB_FIELD_BL (loops[rcount1], num_verts, 93);
+      VALUEOUTOFBOUNDS (loops[rcount1].num_verts, 100000)
+      REPEAT2 (loops[rcount1].num_verts, loops[rcount1].verts,
+               Dwg_MPOLYGON_Vertex)
+      REPEAT_BLOCK
+          SUB_FIELD_2RD (loops[rcount1].verts[rcount2], point, 10);
+          if (FIELD_VALUE (loops[rcount1].bulges_present))
             {
-              LOG_ERROR ("Invalid HATCH.num_segs_or_paths " FORMAT_BL,
-                        _obj->paths[rcount1].num_segs_or_paths);
-              FIELD_VALUE (paths[rcount1].num_segs_or_paths) = 0;
-              JSON_END_REPEAT (paths);
-              return DWG_ERR_VALUEOUTOFBOUNDS;
+              SUB_FIELD_BD (loops[rcount1].verts[rcount2], bulge, 42);
             }
-#define segx paths[rcount1].segs
-          REPEAT2 (paths[rcount1].num_segs_or_paths, segx, Dwg_HATCH_PathSeg)
-          REPEAT_BLOCK
-              SUB_FIELD_RC (segx[rcount2],curve_type, 72); // 1-4
-              switch (FIELD_VALUE (segx[rcount2].curve_type))
-                {
-                    case 1: /* LINE */
-                      SUB_FIELD_2RD (segx[rcount2],first_endpoint, 10);
-                      SUB_FIELD_2RD (segx[rcount2],second_endpoint, 11);
-                      break;
-                    case 2: /* CIRCULAR ARC */
-                      SUB_FIELD_2RD (segx[rcount2], center, 10);
-                      SUB_FIELD_BD (segx[rcount2], radius, 40);
-                      SUB_FIELD_BD (segx[rcount2], start_angle, 50);
-                      SUB_FIELD_BD (segx[rcount2], end_angle, 51);
-                      SUB_FIELD_B (segx[rcount2], is_ccw, 73);
-                      break;
-                    case 3: /* ELLIPTICAL ARC */
-                      SUB_FIELD_2RD (segx[rcount2], center, 10);
-                      SUB_FIELD_2RD (segx[rcount2], endpoint, 11);
-                      SUB_FIELD_BD (segx[rcount2], minor_major_ratio, 40);
-#ifdef IS_DXF
-                      {
-                        // DXF has the polar angle of the elliptic arc, DWG
-                        // the parameter
-                        const BITCODE_BD r
-                            = _obj->segx[rcount2].minor_major_ratio;
-                        VALUE_BD (ellipse_angle_of_param (
-                                      _obj->segx[rcount2].start_angle, r),
-                                  50);
-                        VALUE_BD (ellipse_angle_of_param (
-                                      _obj->segx[rcount2].end_angle, r),
-                                  51);
-                      }
-#else
-                      SUB_FIELD_BD (segx[rcount2], start_angle, 50);
-                      SUB_FIELD_BD (segx[rcount2], end_angle, 51);
-#endif
-                      SUB_FIELD_B (segx[rcount2], is_ccw, 73);
-                      break;
-                    case 4: /* SPLINE */
-                      SUB_FIELD_BL (segx[rcount2], degree, 94);
-                      SUB_FIELD_B (segx[rcount2], is_rational, 73);
-                      SUB_FIELD_B (segx[rcount2], is_periodic, 74);
-                      SUB_FIELD_BL (segx[rcount2], num_knots, 95);
-                      SUB_FIELD_BL (segx[rcount2], num_control_points, 96);
-                      if (FIELD_VALUE (segx[rcount2].num_knots) > 10000)
-                        {
-                          LOG_ERROR ("Invalid HATCH.paths[" FORMAT_BL
-                                     "].segs[" FORMAT_BL
-                                     "].num_knots " FORMAT_BL,
-                                     rcount1, rcount2,
-                                     FIELD_VALUE (segx[rcount2].num_knots));
-                          FIELD_VALUE (segx[rcount2].num_knots) = 0;
-                          JSON_END_REPEAT (segx);
-                          JSON_END_REPEAT (paths);
-                          return DWG_ERR_VALUEOUTOFBOUNDS;
-                        }
-                      FIELD_VECTOR (segx[rcount2].knots, BD,
-                                    segx[rcount2].num_knots, 40);
-                      if (FIELD_VALUE (segx[rcount2].num_control_points) > 10000)
-                        {
-                          LOG_ERROR (
-                              "Invalid HATCH.paths[" FORMAT_BL
-                              "].segs[" FORMAT_BL
-                              "].num_control_points " FORMAT_BL,
-                              rcount1, rcount2,
-                              FIELD_VALUE (segx[rcount2].num_control_points));
-                          FIELD_VALUE (segx[rcount2].num_control_points) = 0;
-                          JSON_END_REPEAT (segx);
-                          JSON_END_REPEAT (paths);
-                          return DWG_ERR_VALUEOUTOFBOUNDS;
-                        }
-#define control_points segx[rcount2].control_points
-                      REPEAT3 (segx[rcount2].num_control_points, control_points, Dwg_HATCH_ControlPoint)
-                      REPEAT_BLOCK
-                          SUB_FIELD_2RD (control_points[rcount3], point, 10);
-                          if (FIELD_VALUE (segx[rcount2].is_rational))
-                            SUB_FIELD_BD (control_points[rcount3], weight, 42)
-                          SET_PARENT (control_points[rcount3], &FIELD_VALUE (segx[rcount2]));
-                      END_REPEAT_BLOCK
-                      END_REPEAT (control_points);
-#undef control_points
-                      IF_FREE_OR_SINCE (R_2013) // r2014 really
-                        {
-#define seg segx[rcount2]
-                          SUB_FIELD_BL (seg, num_fitpts, 97);
-                          /* Same as HATCH: fitpts/tangents only when
-                             num_fitpts > 0. FIELD_2RD_VECTOR aborts with
-                             VALUEOUTOFBOUNDS on size 0; reading tangents
-                             unconditionally overruns the remaining edges. */
-                          if (FIELD_VALUE (seg.num_fitpts))
-                            {
-                              FIELD_2RD_VECTOR (seg.fitpts, seg.num_fitpts, 11);
-                              SUB_FIELD_2RD (seg, start_tangent, 12);
-                              SUB_FIELD_2RD (seg, end_tangent, 13);
-                            }
-                        }
-                      break;
-                    default:
-                      LOG_WARN ("Invalid HATCH.curve_type %d\n",
-                                FIELD_VALUE (segx[rcount2].curve_type));
-                      DEBUG_HERE_OBJ
-                      FIELD_VALUE (segx[rcount2].curve_type) = 0;
-                      JSON_END_REPEAT (segx);
-                      JSON_END_REPEAT (paths);
-                      return 0;
-                }
-              SET_PARENT (seg, &_obj->paths[rcount1]);
-#undef seg
-          END_REPEAT_BLOCK
-          END_REPEAT (segx);
-#undef segx
-        }
-      else
-        { /* POLYLINE PATH */
-          SUB_FIELD_B (paths[rcount1],bulges_present, 72);
-          SUB_FIELD_B (paths[rcount1],closed, 73);
-          SUB_FIELD_BL (paths[rcount1],num_segs_or_paths, 93);
-#define pline_paths paths[rcount1].polyline_paths
-          REPEAT2 (paths[rcount1].num_segs_or_paths, pline_paths, Dwg_HATCH_PolylinePath)
-          REPEAT_BLOCK
-              SUB_FIELD_2RD (pline_paths[rcount2],point, 10);
-              if (FIELD_VALUE (paths[rcount1].bulges_present))
-                {
-                  SUB_FIELD_BD (pline_paths[rcount2],bulge, 42);
-                }
-              SET_PARENT (pline_paths[rcount2], &_obj->paths[rcount1]);
-          END_REPEAT_BLOCK
-          END_REPEAT (pline_paths);
-#undef pline_paths
-        }
-      SUB_FIELD_BL (paths[rcount1],num_boundary_handles, 97);
-      //DECODER {
-      //  FIELD_VALUE (has_derived) =
-      //        FIELD_VALUE (has_derived) || (FIELD_VALUE (paths[rcount1].flag) & 0x4);
-      //}
-      VALUEOUTOFBOUNDS (paths[rcount1].num_boundary_handles, 10000)
-      SUB_HANDLE_VECTOR (paths[rcount1], boundary_handles, num_boundary_handles, 4, 330);
-      SET_PARENT (paths[rcount1], (Dwg_Entity_HATCH *)_obj);
+          SET_PARENT (loops[rcount1].verts[rcount2],
+                      &_obj->loops[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (loops[rcount1].verts);
+      SET_PARENT_OBJ (loops[rcount1]);
   END_REPEAT_BLOCK
-  END_REPEAT (paths);
+  END_REPEAT (loops);
 
-  FIELD_BS (style, 75);        // 0=normal (odd parity); 1=outer; 2=whole
   FIELD_BS (pattern_type, 76); // 0=user; 1=predefined; 2=custom
   if (!FIELD_VALUE (is_solid_fill))
     {
@@ -5294,9 +5159,34 @@ DWG_ENTITY (MPOLYGON)
     }
 #endif
 
-  FIELD_CMC (hatch_color, 62);
-  FIELD_2RD (x_dir, 11);
-  FIELD_BL (num_boundary_handles, 99);
+  FIELD_CMC (pattern_color, 63);
+  FIELD_2RD (offset_vector, 11);
+  // the loops which are not in the hatch
+  FIELD_BL (num_degenerate_loops, 99);
+  VALUEOUTOFBOUNDS (num_degenerate_loops, 10000)
+  REPEAT (num_degenerate_loops, degenerate_loops, Dwg_MPOLYGON_Loop)
+  REPEAT_BLOCK
+      SUB_FIELD_B (degenerate_loops[rcount1], closed, 73);
+      SUB_FIELD_B (degenerate_loops[rcount1], unknown_b74, 74);
+      SUB_FIELD_B (degenerate_loops[rcount1], bulges_present, 72);
+      SUB_FIELD_BL (degenerate_loops[rcount1], num_verts, 93);
+      VALUEOUTOFBOUNDS (degenerate_loops[rcount1].num_verts, 100000)
+      REPEAT2 (degenerate_loops[rcount1].num_verts,
+               degenerate_loops[rcount1].verts, Dwg_MPOLYGON_Vertex)
+      REPEAT_BLOCK
+          SUB_FIELD_2RD (degenerate_loops[rcount1].verts[rcount2], point, 10);
+          if (FIELD_VALUE (degenerate_loops[rcount1].bulges_present))
+            {
+              SUB_FIELD_BD (degenerate_loops[rcount1].verts[rcount2], bulge,
+                            42);
+            }
+          SET_PARENT (degenerate_loops[rcount1].verts[rcount2],
+                      &_obj->degenerate_loops[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (degenerate_loops[rcount1].verts);
+      SET_PARENT_OBJ (degenerate_loops[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (degenerate_loops);
 
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END

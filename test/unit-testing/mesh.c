@@ -16,6 +16,7 @@ api_process (dwg_object *obj)
   Dwg_MESH_edge *edges;
   BITCODE_BL num_crease;
   BITCODE_BD *crease;
+  BITCODE_BL num_subent_overrides;
 
   // Dwg_Version_Type dwg_version = obj->parent->header.version;
   dwg_ent_mesh *_obj = dwg_object_to_MESH (obj);
@@ -53,4 +54,5 @@ api_process (dwg_object *obj)
     {
       ok ("MESH.crease[%u]: %f", i, crease[i]);
     }
+  CHK_ENTITY_TYPE (_obj, MESH, num_subent_overrides, BL);
 }

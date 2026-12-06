@@ -19,22 +19,21 @@ api_process (dwg_object *obj)
   BITCODE_BE extrusion;
   BITCODE_TV name;
   BITCODE_B is_solid_fill;
-  BITCODE_B is_associative;
-  BITCODE_BL num_paths;
-  BITCODE_BS style;
+  BITCODE_BL num_loops;
+  BITCODE_BS class_version;
   BITCODE_BS pattern_type;
   BITCODE_BD angle;
   BITCODE_BD scale_spacing;
   BITCODE_B double_flag;
   BITCODE_BS num_deflines;
-  BITCODE_BL num_boundary_handles;
-  BITCODE_H *boundary_handles;
+  BITCODE_BL num_degenerate_loops;
   Dwg_HATCH_Color *colors;
-  Dwg_HATCH_Path *paths;
+  Dwg_MPOLYGON_Loop *loops;
+  Dwg_MPOLYGON_Loop *degenerate_loops;
   Dwg_HATCH_DefLine *deflines;
 
-  BITCODE_CMC hatch_color;
-  BITCODE_2RD x_dir;
+  BITCODE_CMC pattern_color;
+  BITCODE_2RD offset_vector;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
 #ifdef DEBUG_CLASSES
@@ -56,11 +55,8 @@ api_process (dwg_object *obj)
   CHK_ENTITY_3RD (_obj, MPOLYGON, extrusion);
   CHK_ENTITY_UTF8TEXT (_obj, MPOLYGON, name);
   CHK_ENTITY_TYPE (_obj, MPOLYGON, is_solid_fill, B);
-  CHK_ENTITY_TYPE (_obj, MPOLYGON, is_associative, B);
-  CHK_ENTITY_TYPE (_obj, MPOLYGON, num_paths, BL);
-  CHK_ENTITY_TYPE (_obj, MPOLYGON, style, BS);
-  if (_obj->style > 2)
-    fail ("Invalid MPOLYGON.style " FORMAT_BS " > 2", _obj->style);
+  CHK_ENTITY_TYPE (_obj, MPOLYGON, num_loops, BL);
+  CHK_ENTITY_TYPE (_obj, MPOLYGON, class_version, BS);
   CHK_ENTITY_TYPE (_obj, MPOLYGON, pattern_type, BS);
   if (_obj->pattern_type > 2)
     fail ("Invalid MPOLYGON.pattern_type " FORMAT_BS " > 2",
@@ -86,110 +82,30 @@ api_process (dwg_object *obj)
           }
     }
 
-  if (!dwg_dynapi_entity_value (_obj, "MPOLYGON", "paths", &paths, NULL))
-    fail ("MPOLYGON.paths");
-  if (num_paths)
-    {
-      if (!paths)
-        fail ("MPOLYGON.paths");
-      else
-        for (i = 0; i < num_paths; i++)
-          {
-            CHK_SUBCLASS_TYPE (paths[i], HATCH_Path, flag, BLx);
-            CHK_SUBCLASS_MAX (paths[i], HATCH_Path, flag, BL, 0x400);
-            CHK_SUBCLASS_TYPE (paths[i], HATCH_Path, num_segs_or_paths, BL);
-            if (!(paths[i].flag & 2))
-              {
-                for (BITCODE_BL j = 0; j < paths[i].num_segs_or_paths; j++)
-                  {
-                    CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                       curve_type, RC);
-                    if (paths[i].segs[j].curve_type > 4)
-                      fail ("Invalid MPOLYGON.paths[%d].segs[%d].curve_type "
-                            "%d > 4",
-                            i, j, paths[i].segs[j].curve_type);
-                    if (paths[i].segs[j].curve_type == 1)
-                      {
-                        CHK_SUBCLASS_2RD (paths[i].segs[j], HATCH_PathSeg,
-                                          first_endpoint);
-                        CHK_SUBCLASS_2RD (paths[i].segs[j], HATCH_PathSeg,
-                                          second_endpoint);
-                      }
-                    else if (paths[i].segs[j].curve_type == 2)
-                      { /* CIRCULAR ARC */
-                        CHK_SUBCLASS_2RD (paths[i].segs[j], HATCH_PathSeg,
-                                          center);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           radius, BD);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           start_angle, BD);
-                        // CHK_ENTITY_MAX (_obj, HATCH_PathSeg, start_angle,
-                        // BD, MAX_ANGLE);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           end_angle, BD);
-                        // CHK_ENTITY_MAX (_obj, HATCH_PathSeg, end_angle, BD,
-                        // MAX_ANGLE);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           is_ccw, B);
-                      }
-                    else if (paths[i].segs[j].curve_type == 3)
-                      { /* ELLIPTICAL ARC */
-                        CHK_SUBCLASS_2RD (paths[i].segs[j], HATCH_PathSeg,
-                                          center);
-                        CHK_SUBCLASS_2RD (paths[i].segs[j], HATCH_PathSeg,
-                                          endpoint);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           minor_major_ratio, BD);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           start_angle, BD);
-                        // CHK_ENTITY_MAX (_obj, HATCH_PathSeg, start_angle,
-                        // BD, MAX_ANGLE);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           end_angle, BD);
-                        // CHK_ENTITY_MAX (_obj, HATCH_PathSeg, end_angle, BD,
-                        // MAX_ANGLE);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           is_ccw, B);
-                      }
-                    else if (paths[i].segs[j].curve_type == 4)
-                      { /* SPLINE */
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           degree, BL);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           is_rational, B);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           is_periodic, B);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           num_knots, BL);
-                        CHK_SUBCLASS_TYPE (paths[i].segs[j], HATCH_PathSeg,
-                                           num_control_points, BL);
-                        // knots: BD vector
-                        // control_points: HATCH_ControlPoint
-                      }
-                  }
-              }
-            else
-              {
-                CHK_SUBCLASS_TYPE (paths[i], HATCH_Path, bulges_present, B);
-                CHK_SUBCLASS_TYPE (paths[i], HATCH_Path, closed, B);
-                CHK_SUBCLASS_TYPE (paths[i], HATCH_Path, num_segs_or_paths,
-                                   BL);
-                for (BITCODE_BL j = 0; j < paths[i].num_segs_or_paths; j++)
-                  {
-                    CHK_SUBCLASS_2RD (paths[i].polyline_paths[j],
-                                      HATCH_PolylinePath, point);
-                    CHK_SUBCLASS_TYPE (paths[i].polyline_paths[j],
-                                       HATCH_PolylinePath, bulge, BD);
-                    if (paths[i].polyline_paths[j].bulge != 0.0
-                        && paths[i].bulges_present)
-                      fail ("Illegal HATCH_PolylinePath.bulge %f without "
-                            "paths[i].bulges_present",
-                            paths[i].polyline_paths[j].bulge);
-                  }
-              }
-            CHK_SUBCLASS_TYPE (paths[i], HATCH_Path, num_boundary_handles, BL);
-          }
+#  define CHK_LOOPS(loops, num_loops)                                           \
+  if (!dwg_dynapi_entity_value (_obj, "MPOLYGON", #loops, &loops, NULL))       \
+    fail ("MPOLYGON." #loops);                                                \
+  if (num_loops)                                                              \
+    {                                                                         \
+      if (!loops)                                                             \
+        fail ("MPOLYGON." #loops);                                            \
+      else                                                                    \
+        for (i = 0; i < num_loops; i++)                                       \
+          {                                                                   \
+            CHK_SUBCLASS_TYPE (loops[i], MPOLYGON_Loop, closed, B);           \
+            CHK_SUBCLASS_TYPE (loops[i], MPOLYGON_Loop, unknown_b74, B);      \
+            CHK_SUBCLASS_TYPE (loops[i], MPOLYGON_Loop, bulges_present, B);   \
+            CHK_SUBCLASS_TYPE (loops[i], MPOLYGON_Loop, num_verts, BL);       \
+            for (BITCODE_BL j = 0; j < loops[i].num_verts; j++)               \
+              {                                                               \
+                CHK_SUBCLASS_2RD (loops[i].verts[j], MPOLYGON_Vertex, point); \
+                CHK_SUBCLASS_TYPE (loops[i].verts[j], MPOLYGON_Vertex, bulge, \
+                                   BD);                                       \
+              }                                                               \
+          }                                                                   \
     }
+
+  CHK_LOOPS (loops, num_loops);
 
   if (!dwg_dynapi_entity_value (_obj, "MPOLYGON", "deflines", &deflines, NULL))
     fail ("MPOLYGON.deflines");
@@ -217,26 +133,9 @@ api_process (dwg_object *obj)
         }
     }
 
-  CHK_ENTITY_TYPE (_obj, MPOLYGON, num_boundary_handles, BL);
-  if (!dwg_dynapi_entity_value (_obj, "MPOLYGON", "boundary_handles",
-                                &boundary_handles, NULL))
-    fail ("MPOLYGON.boundary_handles");
-  if (num_boundary_handles)
-    {
-      if (!boundary_handles)
-        fail ("MPOLYGON.boundary_handles");
-      else
-        for (i = 0; i < num_boundary_handles; i++)
-          {
-            ok ("MPOLYGON.boundary_handles[%d]: " FORMAT_REF, i,
-                ARGS_REF (boundary_handles[i]));
-          }
-    }
-  else if (boundary_handles)
-    fail ("MPOLYGON.boundary_handles with !num_boundary_handles");
-
-  CHK_ENTITY_CMC (_obj, MPOLYGON, hatch_color);
-  CHK_ENTITY_2RD (_obj, MPOLYGON, x_dir);
-  CHK_ENTITY_TYPE (_obj, MPOLYGON, num_boundary_handles, BL);
+  CHK_ENTITY_CMC (_obj, MPOLYGON, pattern_color);
+  CHK_ENTITY_2RD (_obj, MPOLYGON, offset_vector);
+  CHK_ENTITY_TYPE (_obj, MPOLYGON, num_degenerate_loops, BL);
+  CHK_LOOPS (degenerate_loops, num_degenerate_loops);
 #endif
 }

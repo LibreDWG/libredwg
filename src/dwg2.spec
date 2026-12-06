@@ -2135,19 +2135,28 @@ DWG_OBJECT_END
     END_REPEAT (pab.values)                                 \
   }
 
-#define AcDbAssocSurfaceActionBody_fields(sab)              \
-  SUBCLASS (AcDbAssocSurfaceActionBody)                     \
-  SUB_FIELD_BL (sab,version, 90);                           \
-  SUB_FIELD_HANDLE (sab,assocdep, 5, 330);                  \
-  SUB_FIELD_B  (sab,is_semi_assoc, 290);                    \
-  SUB_FIELD_BL (sab,action_step_id, 90);                    \
-  SUB_FIELD_B  (sab,is_semi_ovr, 290);                      \
-  SUB_FIELD_BS (sab,grip_status, 70)
+#define AcDbAssocSurfaceActionBody_fields(sab)                          \
+  SUBCLASS (AcDbAssocSurfaceActionBody)                                 \
+  SUB_FIELD_BL (sab,version, 90);                                       \
+  SUB_FIELD_HANDLE (sab,assocdep, 5, 330);                              \
+  SUB_FIELD_B  (sab,is_semi_assoc, 290);                                \
+  SUB_FIELD_BL (sab,action_step_id, 90);                                \
+  SUB_FIELD_B  (sab,has_transform_after_initial_creation, 290);         \
+  if (FIELD_VALUE (sab.has_transform_after_initial_creation))           \
+    {                                                                   \
+      SUB_FIELD_VECTOR_N (sab, transform_after_initial_creation, BD,    \
+                          16, 40);                                      \
+    }                                                                   \
+  SUB_FIELD_BS (sab,previous_evaluation_status, 70)
 
-#define AcDbAssocPathBasedSurfaceActionBody_fields          \
+/* The fillet and the offset surface have no path */
+#define AcDbAssocSurfaceActionBodyBase_fields               \
   AcDbAssocActionBody_fields;                               \
   AcDbAssocParamBasedActionBody_fields_dep (pab, 0);        \
-  AcDbAssocSurfaceActionBody_fields (sab);                  \
+  AcDbAssocSurfaceActionBody_fields (sab)
+
+#define AcDbAssocPathBasedSurfaceActionBody_fields          \
+  AcDbAssocSurfaceActionBodyBase_fields;                    \
   SUBCLASS (AcDbAssocPathBasedSurfaceActionBody)            \
   FIELD_BL (pbsab_status, 90)
 
@@ -2197,14 +2206,14 @@ DWG_OBJECT (ASSOCNETWORKSURFACEACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocNetworkSurfaceActionBody)
-  DXF { FIELD_BL (class_version, 90); }
+  FIELD_BL (class_version, 90);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 // (varies) UNSTABLE
 DWG_OBJECT (ASSOCOFFSETSURFACEACTIONBODY)
   HANDLE_UNKNOWN_BITS;
-  AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
+  AcDbAssocSurfaceActionBodyBase_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocOffsetSurfaceActionBody)
   FIELD_BL (class_version, 90);
   FIELD_B (repair, 290);
@@ -2218,6 +2227,7 @@ DWG_OBJECT (ASSOCREVOLVEDSURFACEACTIONBODY)
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocRevolvedSurfaceActionBody)
   FIELD_BL (class_version, 90);
+  FIELD_B (reverse_axis, 290);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -2264,14 +2274,14 @@ DWG_OBJECT (ASSOCPATCHSURFACEACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocPatchSurfaceActionBody)
-  DXF { FIELD_BL (class_version, 90); }
+  FIELD_BL (class_version, 90);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 // (varies) UNSTABLE
 DWG_OBJECT (ASSOCFILLETSURFACEACTIONBODY)
   HANDLE_UNKNOWN_BITS;
-  AcDbAssocPathBasedSurfaceActionBody_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
+  AcDbAssocSurfaceActionBodyBase_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAssocFilletSurfaceActionBody)
   FIELD_BL (class_version, 90);
   FIELD_BS (trim_mode, 70);
@@ -2746,8 +2756,51 @@ DWG_ENTITY (MESH)
   // or FIELD_VECTOR (edges, BL, num_edges * 2, 90);
   FIELD_BL (num_crease, 95); // edge creases 19
   FIELD_VECTOR (crease, BD, num_crease, 140);
-  FIELD_B (unknown_b1, 0);
-  FIELD_B (unknown_b2, 0);
+  // the color, material and mapper overrides of single faces, edges or
+  // vertices
+  FIELD_BL (num_subent_overrides, 90);
+  VALUEOUTOFBOUNDS (num_subent_overrides, 50000);
+  REPEAT (num_subent_overrides, subent_overrides, Dwg_MESH_subent_override)
+  REPEAT_BLOCK
+      SUB_FIELD_BL (subent_overrides[rcount1], subent, 91);
+      SUB_FIELD_BL (subent_overrides[rcount1], num_props, 92);
+      SET_PARENT_OBJ (subent_overrides[rcount1]);
+      VALUEOUTOFBOUNDS (subent_overrides[rcount1].num_props, 4);
+      REPEAT2 (subent_overrides[rcount1].num_props,
+               subent_overrides[rcount1].props, Dwg_MESH_subent_prop)
+      REPEAT_BLOCK
+#define prop subent_overrides[rcount1].props[rcount2]
+          SUB_FIELD_BL (prop, type, 90);
+          SET_PARENT (prop, &_obj->subent_overrides[rcount1]);
+          switch (FIELD_VALUE (prop.type))
+            {
+            case 0:
+              SUB_FIELD_CMC (prop, color, 62);
+              break;
+            case 1:
+              SUB_FIELD_HANDLE (prop, material, 5, 330);
+              break;
+            case 2:
+              SUB_FIELD_BL (prop, value, 90);
+              break;
+            case 3: // the mapper is not in the DXF
+              SUB_FIELD_BS (prop, mapper_projection, 0);
+              SUB_FIELD_BS (prop, mapper_autotransform, 0);
+              SUB_FIELD_BS (prop, mapper_u_tiling, 0);
+              SUB_FIELD_BS (prop, mapper_v_tiling, 0);
+              SUB_FIELD_VECTOR_N (prop, mapper_transmatrix, BD, 16, 0);
+              break;
+            default:
+              LOG_ERROR ("Invalid MESH subent prop type " FORMAT_BL,
+                         FIELD_VALUE (prop.type));
+              error |= DWG_ERR_INVALIDTYPE;
+              break;
+            }
+      END_REPEAT_BLOCK
+      END_REPEAT (subent_overrides[rcount1].props);
+  END_REPEAT_BLOCK
+  END_REPEAT (subent_overrides);
+#undef prop
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
@@ -2836,14 +2889,14 @@ DWG_OBJECT (MENTALRAYRENDERSETTINGS)
   FIELD_BL (mr_version, 90); /* = 2 */
   FIELD_BL (sampling_min, 90);
   FIELD_BL (sampling_max, 90);
-  FIELD_BS (sampling_mr_filter, 70);
+  FIELD_BL (sampling_mr_filter, 70);
   FIELD_BD (sampling_filter1, 40);
   FIELD_BD (sampling_filter2, 40);
   FIELD_BD (sampling_contrast_color1, 40);
   FIELD_BD (sampling_contrast_color2, 40);
   FIELD_BD (sampling_contrast_color3, 40);
   FIELD_BD (sampling_contrast_color4, 40);
-  FIELD_BS (shadow_mode, 70);
+  FIELD_BL (shadow_mode, 70);
   FIELD_B  (shadow_maps_enabled, 290);
   FIELD_B  (ray_tracing_enabled, 290);
   FIELD_BL (ray_trace_depth1, 90);
@@ -2865,15 +2918,15 @@ DWG_OBJECT (MENTALRAYRENDERSETTINGS)
   FIELD_BD (fg_sample_radius1, 40);
   FIELD_BD (fg_sample_radius2, 40);
   FIELD_BD (light_luminance_scale, 40);
-  FIELD_BS (diagnostics_mode, 70);
-  FIELD_BS (diagnostics_grid_mode, 70);
+  FIELD_BL (diagnostics_mode, 70);
+  FIELD_BL (diagnostics_grid_mode, 70);
   FIELD_BD (diagnostics_grid_float, 40);
-  FIELD_BS (diagnostics_photon_mode, 70);
-  FIELD_BS (diagnostics_bsp_mode, 70);
+  FIELD_BL (diagnostics_photon_mode, 70);
+  FIELD_BL (diagnostics_bsp_mode, 70);
   FIELD_B  (export_mi_enabled, 290);
   FIELD_T  (export_mi_file_name, 1);
   FIELD_BL (tile_size, 90);
-  FIELD_BS (tile_order, 70);
+  FIELD_BL (tile_order, 70);
   FIELD_BL (memory_limit, 90);
   FIELD_B  (diagnostics_samples_mode, 290);
   FIELD_BD (energy_multiplier, 40);
@@ -4809,17 +4862,38 @@ DWG_OBJECT_END
 
 #if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
+/* Both have the same body. The radius, or the base and the other distance
+   are the value params of the pab. */
+#define AcDbAssocEdgeFilletChamferActionBody_fields                    \
+  SUBCLASS (AcDbAssocEdgeFilletChamferActionBody);                     \
+  FIELD_BS (class_version, 90);                                        \
+  FIELD_B (has_base_face, 290);                                        \
+  if (FIELD_VALUE (has_base_face))                                     \
+    {                                                                  \
+      AcDbAssocPersSubentId_fields;                                    \
+    }                                                                  \
+  if (FIELD_VALUE (class_version) >= 1)                                \
+    {                                                                  \
+      /* a point and two vectors per input edge */                     \
+      FIELD_BL (num_handle_points, 90);                                \
+      FIELD_3DPOINT_VECTOR (handle_points, num_handle_points, 10);     \
+      FIELD_BL (num_handle_vectors1, 90);                              \
+      FIELD_3DPOINT_VECTOR (handle_vectors1, num_handle_vectors1, 10); \
+      FIELD_BL (num_handle_vectors2, 90);                              \
+      FIELD_3DPOINT_VECTOR (handle_vectors2, num_handle_vectors2, 10); \
+    }
+
 DWG_OBJECT (ASSOCEDGECHAMFERACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocPathBasedSurfaceActionBody_fields;
-  SUBCLASS (AcDbAssocEdgeChamferActionBody);
+  AcDbAssocEdgeFilletChamferActionBody_fields;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 DWG_OBJECT (ASSOCEDGEFILLETACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocPathBasedSurfaceActionBody_fields;
-  SUBCLASS (AcDbAssocEdgeFilletActionBody);
+  AcDbAssocEdgeFilletChamferActionBody_fields;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -5061,47 +5135,105 @@ DWG_OBJECT (NAVISWORKSMODELDEF)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// LiveMap raster image underlay r2015+
-DWG_OBJECT (GEOMAPIMAGE)
+// LiveMap raster image underlay r2015+. A raster image with the map data.
+DWG_ENTITY (GEOMAPIMAGE)
   HANDLE_UNKNOWN_BITS;
-
-  //SUBCLASS (AcDbImage);
-  //SUBCLASS (AcDbRasterImage);
-  SUBCLASS (AcDbGeomapImage);
+  // an exact copy of AcDbRasterImage. Not in the DXF.
+#ifndef IS_DXF
+  SUBCLASS (AcDbRasterImage);
   FIELD_BL (class_version, 90);
   VALUEOUTOFBOUNDS (class_version, 10);
   FIELD_3DPOINT (pt0, 10);
-  //FIELD_3DPOINT (uvec, 11);
-  //FIELD_3DPOINT (vvec, 12);
+  FIELD_3DPOINT (uvec, 11);
+  FIELD_3DPOINT (vvec, 12);
   FIELD_2RD (image_size, 13);
+  FIELD_HANDLE (imagedef, 5, 340);
   FIELD_BS (display_props, 70);
-  FIELD_B (clipping, 280); // i.e. clipping_enabled
+  FIELD_B (clipping, 280);
   FIELD_RC (brightness, 281);
   FIELD_RC (contrast, 282);
   FIELD_RC (fade, 283);
+  FIELD_HANDLE (imagedefreactor, 3, 360);
+  SINCE (R_2010b) {
+    FIELD_B (clip_mode, 0);
+  }
+  ENCODER {
+    if (FIELD_VALUE (clip_boundary_type) == 1
+        && FIELD_VALUE (num_clip_verts) != 2)
+      {
+        LOG_WARN ("GEOMAPIMAGE: a rect clip boundary has " FORMAT_BL
+                  " verts, written as a polygon",
+                  FIELD_VALUE (num_clip_verts));
+        FIELD_VALUE (clip_boundary_type) = 2;
+      }
+  }
+  FIELD_BS (clip_boundary_type, 71); // 1 rect, 2 polygon
+  if (FIELD_VALUE (clip_boundary_type) == 1)
+    FIELD_VALUE (num_clip_verts) = 2;
+  else
+    FIELD_BL (num_clip_verts, 91);
+  VALUEOUTOFBOUNDS (num_clip_verts, 5000);
+  FIELD_2RD_VECTOR (clip_verts, num_clip_verts, 14);
+#endif
 
-/* VBA props:
-origin
-  FIELD_BD (rotation, 0);
-image_width
-image_height
-name
-image_file
-image_visibility
-transparency
-height
-width
-  FIELD_B (show_rotation, 0);
-  FIELD_BD (scale_factor, 0);
-geoimage_brightness
-geoimage_contrast
-geoimage_fade
-geoimage_position
-geoimage_width
-geoimage_height
-*/
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
+  SUBCLASS (AcDbGeoMap);
+  FIELD_BS (geomap_class_version, 70);
+  FIELD_HANDLE (viewport, 5, 330);
+  FIELD_3BD (image_bottom_left_pt, 10);
+  FIELD_3BD (attribution_pt, 10);
+  FIELD_BD (image_width, 40);
+  FIELD_BD (image_height, 40);
+  FIELD_RC (lod, 280);
+  FIELD_RC (resolution, 280);
+  FIELD_RC (map_type, 280);
+  FIELD_3BD (u_pixel, 10);
+  FIELD_3BD (v_pixel, 10);
+  FIELD_RC (geoimage_brightness, 280);
+  FIELD_RC (geoimage_contrast, 280);
+  FIELD_RC (geoimage_fade, 280);
+  FIELD_B (is_out_of_date, 290);
+  // the BGRA image
+  FIELD_BL (image_pixel_width, 90);
+  FIELD_BL (image_pixel_height, 90);
+  VALUEOUTOFBOUNDS (image_pixel_width, 16384);
+  VALUEOUTOFBOUNDS (image_pixel_height, 16384);
+  DECODER_OR_ENCODER {
+    FIELD_VALUE (image_data_size) = FIELD_VALUE (image_pixel_width)
+                                    * FIELD_VALUE (image_pixel_height) * 4;
+  }
+  FIELD_BINARY (image_data, FIELD_VALUE (image_data_size), 310);
+  // the 4 corners
+  FIELD_BL (num_vertices, 0);
+  VALUEOUTOFBOUNDS (num_vertices, 5000);
+  FIELD_3DPOINT_VECTOR (vertices, num_vertices, 0);
+  FIELD_BL (num_attribution_strings, 90);
+  VALUEOUTOFBOUNDS (num_attribution_strings, 5000);
+  FIELD_VECTOR_T (attribution_strings, T, num_attribution_strings, 1);
+  FIELD_CMC (attribution_color, 63);
+  FIELD_BD (attribution_text_size, 40);
+  ENCODER {
+    if (FIELD_VALUE (geomap_clip_boundary_type) == 1
+        && FIELD_VALUE (num_geomap_clip_verts) != 2)
+      FIELD_VALUE (geomap_clip_boundary_type) = 2;
+  }
+  DXF {
+    if (FIELD_VALUE (geomap_clip_boundary_type) == 1
+        && FIELD_VALUE (num_geomap_clip_verts) != 2)
+      FIELD_VALUE (geomap_clip_boundary_type) = 2;
+  }
+  FIELD_BS (geomap_clip_boundary_type, 71); // 1 rect, 2 polygon
+  if (FIELD_VALUE (geomap_clip_boundary_type) == 1)
+    {
+      DXF { FIELD_BL (num_geomap_clip_verts, 91); }
+      else { FIELD_VALUE (num_geomap_clip_verts) = 2; }
+    }
+  else
+    FIELD_BL (num_geomap_clip_verts, 91);
+  VALUEOUTOFBOUNDS (num_geomap_clip_verts, 5000);
+  FIELD_2RD_VECTOR (geomap_clip_verts, num_geomap_clip_verts, 14);
+  FIELD_HANDLE (geomap_imagedef, 3, 0); // hard owner, not in the DXF
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
 
 DWG_OBJECT (ANNOTSCALEOBJECTCONTEXTDATA)
   HANDLE_UNKNOWN_BITS;
@@ -5908,18 +6040,33 @@ DWG_ENTITY (POINTCLOUD)
   FIELD_3BD (origin, 10);
   FIELD_T (saved_filename, 1);
   FIELD_BL (num_source_files, 90);
-  if (!FIELD_VALUE (num_source_files))
+  // the source files follow their count, the rest is always there
+  FIELD_VECTOR_T (source_files, T, num_source_files, 2);
+  FIELD_3BD (extents_min, 11);
+  FIELD_3BD (extents_max, 12);
+#ifdef IS_DXF
+  if (dat->version < R_2010)
     {
-      FIELD_3BD (extents_min, 11);
-      FIELD_3BD (extents_max, 12);
-      FIELD_RLL (numpoints, 92);
-      FIELD_T (ucs_name, 3);
-      FIELD_3BD (ucs_origin, 13);
-      FIELD_3BD (ucs_x_dir, 210);
-      FIELD_3BD (ucs_y_dir, 211);
-      FIELD_3BD (ucs_z_dir, 212);
-      SINCE (R_2013b) {
-        FIELD_HANDLE (pointclouddef, 5, 330);
+      VALUE_RL ((BITCODE_RL)(FIELD_VALUE (numpoints) >> 32), 91);
+      VALUE_RL ((BITCODE_RL)(FIELD_VALUE (numpoints) & 0xFFFFFFFF), 92);
+    }
+  else
+    {
+      FIELD_RLL (numpoints, 160);
+    }
+#else
+  FIELD_RLL (numpoints, 160);
+#endif
+  FIELD_T (ucs_name, 3);
+  FIELD_3BD (ucs_origin, 13);
+  FIELD_3BD (ucs_x_dir, 210);
+  FIELD_3BD (ucs_y_dir, 211);
+  FIELD_3BD (ucs_z_dir, 212);
+  // written with class_version 2 since r2013
+  if (FIELD_VALUE (class_version) > 1)
+    {
+      {
+        FIELD_HANDLE (pointclouddef, 4, 340);
         FIELD_HANDLE (reactor, 3, 360);
         FIELD_B (show_intensity, 290);
         FIELD_BS (intensity_scheme, 71);
@@ -5927,8 +6074,8 @@ DWG_ENTITY (POINTCLOUD)
         SUB_FIELD_BD (intensity_style, max_intensity, 41);
         SUB_FIELD_BD (intensity_style, intensity_low_treshold, 42);
         SUB_FIELD_BD (intensity_style, intensity_high_treshold, 43);
-        FIELD_B (show_clipping, 0);
-        FIELD_BL (num_clippings, 0);
+        FIELD_B (show_clipping, 291);
+        FIELD_BL (num_clippings, 93);
         REPEAT (num_clippings, clippings, Dwg_POINTCLOUD_Clippings)
         REPEAT_BLOCK
           SUB_FIELD_B (clippings[rcount1], is_inverted, 0);
@@ -5967,14 +6114,16 @@ DWG_ENTITY (POINTCLOUD)
                 _obj->clippings[rcount1].type = 3;
               }
           }
-          SUB_FIELD_BS (clippings[rcount1], type, 0);
+          // in the DXF with the codes 72, 94 and 14 plus the index
+          SUB_FIELD_BS (clippings[rcount1], type, 72 + rcount1);
           if (_obj->clippings[rcount1].type == 3) // polygon
             {
-              SUB_FIELD_BL (clippings[rcount1], num_vertices, 0);
+              SUB_FIELD_BL (clippings[rcount1], num_vertices, 94 + rcount1);
             }
           else // box or rectangle
             _obj->clippings[rcount1].num_vertices = 2;
-          SUB_FIELD_2RD_VECTOR (clippings[rcount1], vertices, num_vertices, 0);
+          SUB_FIELD_2RD_VECTOR (clippings[rcount1], vertices, num_vertices,
+                                14 + rcount1);
           if (_obj->clippings[rcount1].type == 1) // box
             {
               SUB_FIELD_BD (clippings[rcount1], z_min, 0);
@@ -5985,7 +6134,6 @@ DWG_ENTITY (POINTCLOUD)
         END_REPEAT (clippings)
       }
     }
-  FIELD_VECTOR_T (source_files, T, num_source_files, 2);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
