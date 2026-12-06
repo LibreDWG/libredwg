@@ -2436,7 +2436,7 @@ add_eed (Dwg_Object *restrict obj, const char *restrict name,
         else
           {
             /* code [RC] + length [RS] + 2*len [TU] */
-            if (len && len < 32767)
+            if (str && len < 32767)
               {
                 BITCODE_TU tu = bit_utf8_to_TU (str, 0);
                 len = bit_wcs2len (tu) & 0x0FFFFFFF;
