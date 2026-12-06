@@ -15590,6 +15590,21 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
       fail ("LOFTEDSURFACE.guide_curves [Dwg_LOFTEDSURFACE_Profile*] * %u num_guide_curves", count);
   }
   {
+    BITCODE_B has_path_entity;
+    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "has_path_entity", &has_path_entity, NULL)
+        && has_path_entity == loftedsurface->has_path_entity)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.has_path_entity [B] " FORMAT_B " != " FORMAT_B "", loftedsurface->has_path_entity, has_path_entity);
+    has_path_entity++;
+    if (dwg_dynapi_entity_set_value (loftedsurface, "LOFTEDSURFACE", "has_path_entity", &has_path_entity, 0)
+        && has_path_entity == loftedsurface->has_path_entity)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.has_path_entity [B] set+1 " FORMAT_B " != " FORMAT_B "", loftedsurface->has_path_entity, has_path_entity);
+    loftedsurface->has_path_entity--;
+  }
+  {
     BITCODE_B has_revision_guid;
     if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "has_revision_guid", &has_revision_guid, NULL)
         && has_revision_guid == loftedsurface->has_revision_guid)
@@ -16001,21 +16016,6 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
     else
       fail ("LOFTEDSURFACE.unknown [B] set+1 " FORMAT_B " != " FORMAT_B "", loftedsurface->unknown, unknown);
     loftedsurface->unknown--;
-  }
-  {
-    BITCODE_B unknown_b1;
-    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "unknown_b1", &unknown_b1, NULL)
-        && unknown_b1 == loftedsurface->unknown_b1)
-      pass ();
-    else
-      fail ("LOFTEDSURFACE.unknown_b1 [B] " FORMAT_B " != " FORMAT_B "", loftedsurface->unknown_b1, unknown_b1);
-    unknown_b1++;
-    if (dwg_dynapi_entity_set_value (loftedsurface, "LOFTEDSURFACE", "unknown_b1", &unknown_b1, 0)
-        && unknown_b1 == loftedsurface->unknown_b1)
-      pass ();
-    else
-      fail ("LOFTEDSURFACE.unknown_b1 [B] set+1 " FORMAT_B " != " FORMAT_B "", loftedsurface->unknown_b1, unknown_b1);
-    loftedsurface->unknown_b1--;
   }
   {
     BITCODE_BS v_isolines;
@@ -18233,6 +18233,21 @@ static int test_NAVISWORKSMODEL (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "class_version", &class_version, NULL)
+        && class_version == navisworksmodel->class_version)
+      pass ();
+    else
+      fail ("NAVISWORKSMODEL.class_version [BS] %hu != %hu", navisworksmodel->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (navisworksmodel, "NAVISWORKSMODEL", "class_version", &class_version, 0)
+        && class_version == navisworksmodel->class_version)
+      pass ();
+    else
+      fail ("NAVISWORKSMODEL.class_version [BS] set+1 %hu != %hu", navisworksmodel->class_version, class_version);
+    navisworksmodel->class_version--;
+  }
+  {
     BITCODE_H definition;
     if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "definition", &definition, NULL)
         && !memcmp (&definition, &navisworksmodel->definition, sizeof (BITCODE_H)))
@@ -18241,19 +18256,19 @@ static int test_NAVISWORKSMODEL (const Dwg_Object *obj)
         fail ("NAVISWORKSMODEL.definition [H]");
   }
   {
-    BITCODE_BS flags;
-    if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "flags", &flags, NULL)
-        && flags == navisworksmodel->flags)
+    BITCODE_BD insertion_unit_scale_factor;
+    if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "insertion_unit_scale_factor", &insertion_unit_scale_factor, NULL)
+        && insertion_unit_scale_factor == navisworksmodel->insertion_unit_scale_factor)
       pass ();
     else
-      fail ("NAVISWORKSMODEL.flags [BS] %hu != %hu", navisworksmodel->flags, flags);
-    flags++;
-    if (dwg_dynapi_entity_set_value (navisworksmodel, "NAVISWORKSMODEL", "flags", &flags, 0)
-        && flags == navisworksmodel->flags)
+      fail ("NAVISWORKSMODEL.insertion_unit_scale_factor [BD] %g != %g", navisworksmodel->insertion_unit_scale_factor, insertion_unit_scale_factor);
+    insertion_unit_scale_factor++;
+    if (dwg_dynapi_entity_set_value (navisworksmodel, "NAVISWORKSMODEL", "insertion_unit_scale_factor", &insertion_unit_scale_factor, 0)
+        && insertion_unit_scale_factor == navisworksmodel->insertion_unit_scale_factor)
       pass ();
     else
-      fail ("NAVISWORKSMODEL.flags [BS] set+1 %hu != %hu", navisworksmodel->flags, flags);
-    navisworksmodel->flags--;
+      fail ("NAVISWORKSMODEL.insertion_unit_scale_factor [BD] set+1 %g != %g", navisworksmodel->insertion_unit_scale_factor, insertion_unit_scale_factor);
+    navisworksmodel->insertion_unit_scale_factor--;
   }
   {
     struct _dwg_object_entity* parent;
@@ -18264,29 +18279,14 @@ static int test_NAVISWORKSMODEL (const Dwg_Object *obj)
         fail ("NAVISWORKSMODEL.parent [struct _dwg_object_entity*]");
   }
   {
-    BITCODE_BD* transmatrix;
+    BITCODE_BD* transformation;
     BITCODE_BL count = 0;
-    if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "num_transmatrix", &count, NULL)
-        && dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "transmatrix", &transmatrix, NULL)
-        && transmatrix == navisworksmodel->transmatrix)
+    if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "num_transformation", &count, NULL)
+        && dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "transformation", &transformation, NULL)
+        && transformation == navisworksmodel->transformation)
       pass ();
     else
-      fail ("NAVISWORKSMODEL.transmatrix [BD*] * %u num_transmatrix", count);
-  }
-  {
-    BITCODE_BD unitfactor;
-    if (dwg_dynapi_entity_value (navisworksmodel, "NAVISWORKSMODEL", "unitfactor", &unitfactor, NULL)
-        && unitfactor == navisworksmodel->unitfactor)
-      pass ();
-    else
-      fail ("NAVISWORKSMODEL.unitfactor [BD] %g != %g", navisworksmodel->unitfactor, unitfactor);
-    unitfactor++;
-    if (dwg_dynapi_entity_set_value (navisworksmodel, "NAVISWORKSMODEL", "unitfactor", &unitfactor, 0)
-        && unitfactor == navisworksmodel->unitfactor)
-      pass ();
-    else
-      fail ("NAVISWORKSMODEL.unitfactor [BD] set+1 %g != %g", navisworksmodel->unitfactor, unitfactor);
-    navisworksmodel->unitfactor--;
+      fail ("NAVISWORKSMODEL.transformation [BD*] * %u num_transformation", count);
   }
   if (failed && (is_class_unstable ("NAVISWORKSMODEL") || is_class_debugging ("NAVISWORKSMODEL")))
     {
@@ -35573,6 +35573,51 @@ static int test_ASSOCPERSSUBENTMANAGER (const Dwg_Object *obj)
     assocperssubentmanager->class_version--;
   }
   {
+    BITCODE_B is_created_in_hammer_beta2;
+    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "is_created_in_hammer_beta2", &is_created_in_hammer_beta2, NULL)
+        && is_created_in_hammer_beta2 == assocperssubentmanager->is_created_in_hammer_beta2)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.is_created_in_hammer_beta2 [B] " FORMAT_B " != " FORMAT_B "", assocperssubentmanager->is_created_in_hammer_beta2, is_created_in_hammer_beta2);
+    is_created_in_hammer_beta2++;
+    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "is_created_in_hammer_beta2", &is_created_in_hammer_beta2, 0)
+        && is_created_in_hammer_beta2 == assocperssubentmanager->is_created_in_hammer_beta2)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.is_created_in_hammer_beta2 [B] set+1 " FORMAT_B " != " FORMAT_B "", assocperssubentmanager->is_created_in_hammer_beta2, is_created_in_hammer_beta2);
+    assocperssubentmanager->is_created_in_hammer_beta2--;
+  }
+  {
+    BITCODE_BL naming_version;
+    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "naming_version", &naming_version, NULL)
+        && naming_version == assocperssubentmanager->naming_version)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.naming_version [BL] %u != %u", assocperssubentmanager->naming_version, naming_version);
+    naming_version++;
+    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "naming_version", &naming_version, 0)
+        && naming_version == assocperssubentmanager->naming_version)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.naming_version [BL] set+1 %u != %u", assocperssubentmanager->naming_version, naming_version);
+    assocperssubentmanager->naming_version--;
+  }
+  {
+    BITCODE_BL num_records;
+    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "num_records", &num_records, NULL)
+        && num_records == assocperssubentmanager->num_records)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.num_records [BL] %u != %u", assocperssubentmanager->num_records, num_records);
+    num_records++;
+    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "num_records", &num_records, 0)
+        && num_records == assocperssubentmanager->num_records)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.num_records [BL] set+1 %u != %u", assocperssubentmanager->num_records, num_records);
+    assocperssubentmanager->num_records--;
+  }
+  {
     BITCODE_BL num_steps;
     if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "num_steps", &num_steps, NULL)
         && num_steps == assocperssubentmanager->num_steps)
@@ -35601,6 +35646,21 @@ static int test_ASSOCPERSSUBENTMANAGER (const Dwg_Object *obj)
     else
       fail ("ASSOCPERSSUBENTMANAGER.num_subents [BL] set+1 %u != %u", assocperssubentmanager->num_subents, num_subents);
     assocperssubentmanager->num_subents--;
+  }
+  {
+    BITCODE_BL num_used_ids;
+    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "num_used_ids", &num_used_ids, NULL)
+        && num_used_ids == assocperssubentmanager->num_used_ids)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.num_used_ids [BL] %u != %u", assocperssubentmanager->num_used_ids, num_used_ids);
+    num_used_ids++;
+    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "num_used_ids", &num_used_ids, 0)
+        && num_used_ids == assocperssubentmanager->num_used_ids)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.num_used_ids [BL] set+1 %u != %u", assocperssubentmanager->num_used_ids, num_used_ids);
+    assocperssubentmanager->num_used_ids--;
   }
   {
     struct _dwg_object_object* parent;
@@ -35661,36 +35721,6 @@ static int test_ASSOCPERSSUBENTMANAGER (const Dwg_Object *obj)
     assocperssubentmanager->unknown_2--;
   }
   {
-    BITCODE_BL unknown_3;
-    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_3", &unknown_3, NULL)
-        && unknown_3 == assocperssubentmanager->unknown_3)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_3 [BL] %u != %u", assocperssubentmanager->unknown_3, unknown_3);
-    unknown_3++;
-    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_3", &unknown_3, 0)
-        && unknown_3 == assocperssubentmanager->unknown_3)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_3 [BL] set+1 %u != %u", assocperssubentmanager->unknown_3, unknown_3);
-    assocperssubentmanager->unknown_3--;
-  }
-  {
-    BITCODE_B unknown_b4;
-    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_b4", &unknown_b4, NULL)
-        && unknown_b4 == assocperssubentmanager->unknown_b4)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_b4 [B] " FORMAT_B " != " FORMAT_B "", assocperssubentmanager->unknown_b4, unknown_b4);
-    unknown_b4++;
-    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_b4", &unknown_b4, 0)
-        && unknown_b4 == assocperssubentmanager->unknown_b4)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_b4 [B] set+1 " FORMAT_B " != " FORMAT_B "", assocperssubentmanager->unknown_b4, unknown_b4);
-    assocperssubentmanager->unknown_b4--;
-  }
-  {
     BITCODE_BL unknown_bl1;
     if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl1", &unknown_bl1, NULL)
         && unknown_bl1 == assocperssubentmanager->unknown_bl1)
@@ -35704,36 +35734,6 @@ static int test_ASSOCPERSSUBENTMANAGER (const Dwg_Object *obj)
     else
       fail ("ASSOCPERSSUBENTMANAGER.unknown_bl1 [BL] set+1 %u != %u", assocperssubentmanager->unknown_bl1, unknown_bl1);
     assocperssubentmanager->unknown_bl1--;
-  }
-  {
-    BITCODE_BL unknown_bl2;
-    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl2", &unknown_bl2, NULL)
-        && unknown_bl2 == assocperssubentmanager->unknown_bl2)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_bl2 [BL] %u != %u", assocperssubentmanager->unknown_bl2, unknown_bl2);
-    unknown_bl2++;
-    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl2", &unknown_bl2, 0)
-        && unknown_bl2 == assocperssubentmanager->unknown_bl2)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_bl2 [BL] set+1 %u != %u", assocperssubentmanager->unknown_bl2, unknown_bl2);
-    assocperssubentmanager->unknown_bl2--;
-  }
-  {
-    BITCODE_BL unknown_bl3;
-    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl3", &unknown_bl3, NULL)
-        && unknown_bl3 == assocperssubentmanager->unknown_bl3)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_bl3 [BL] %u != %u", assocperssubentmanager->unknown_bl3, unknown_bl3);
-    unknown_bl3++;
-    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl3", &unknown_bl3, 0)
-        && unknown_bl3 == assocperssubentmanager->unknown_bl3)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_bl3 [BL] set+1 %u != %u", assocperssubentmanager->unknown_bl3, unknown_bl3);
-    assocperssubentmanager->unknown_bl3--;
   }
   if (failed && (is_class_unstable ("ASSOCPERSSUBENTMANAGER") || is_class_debugging ("ASSOCPERSSUBENTMANAGER")))
     {
@@ -36053,6 +36053,14 @@ static int test_ASSOCRESTOREENTITYSTATEACTIONBODY (const Dwg_Object *obj)
     assocrestoreentitystateactionbody->aab_version--;
   }
   {
+    BITCODE_H backup_entity;
+    if (dwg_dynapi_entity_value (assocrestoreentitystateactionbody, "ASSOCRESTOREENTITYSTATEACTIONBODY", "backup_entity", &backup_entity, NULL)
+        && !memcmp (&backup_entity, &assocrestoreentitystateactionbody->backup_entity, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCRESTOREENTITYSTATEACTIONBODY.backup_entity [H]");
+  }
+  {
     BITCODE_BL class_version;
     if (dwg_dynapi_entity_value (assocrestoreentitystateactionbody, "ASSOCRESTOREENTITYSTATEACTIONBODY", "class_version", &class_version, NULL)
         && class_version == assocrestoreentitystateactionbody->class_version)
@@ -36066,14 +36074,6 @@ static int test_ASSOCRESTOREENTITYSTATEACTIONBODY (const Dwg_Object *obj)
     else
       fail ("ASSOCRESTOREENTITYSTATEACTIONBODY.class_version [BL] set+1 %u != %u", assocrestoreentitystateactionbody->class_version, class_version);
     assocrestoreentitystateactionbody->class_version--;
-  }
-  {
-    BITCODE_H entity;
-    if (dwg_dynapi_entity_value (assocrestoreentitystateactionbody, "ASSOCRESTOREENTITYSTATEACTIONBODY", "entity", &entity, NULL)
-        && !memcmp (&entity, &assocrestoreentitystateactionbody->entity, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("ASSOCRESTOREENTITYSTATEACTIONBODY.entity [H]");
   }
   {
     struct _dwg_object_object* parent;
@@ -46729,18 +46729,18 @@ static int test_CURVEPATH (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS class_version;
+    BITCODE_BL class_version;
     if (dwg_dynapi_entity_value (curvepath, "CURVEPATH", "class_version", &class_version, NULL)
         && class_version == curvepath->class_version)
       pass ();
     else
-      fail ("CURVEPATH.class_version [BS] %hu != %hu", curvepath->class_version, class_version);
+      fail ("CURVEPATH.class_version [BL] %u != %u", curvepath->class_version, class_version);
     class_version++;
     if (dwg_dynapi_entity_set_value (curvepath, "CURVEPATH", "class_version", &class_version, 0)
         && class_version == curvepath->class_version)
       pass ();
     else
-      fail ("CURVEPATH.class_version [BS] set+1 %hu != %hu", curvepath->class_version, class_version);
+      fail ("CURVEPATH.class_version [BL] set+1 %u != %u", curvepath->class_version, class_version);
     curvepath->class_version--;
   }
   {
@@ -53880,38 +53880,6 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->energy_multiplier--;
   }
   {
-    BITCODE_B environ_image_enabled;
-    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "environ_image_enabled", &environ_image_enabled, NULL)
-        && environ_image_enabled == mentalrayrendersettings->environ_image_enabled)
-      pass ();
-    else
-      fail ("MENTALRAYRENDERSETTINGS.environ_image_enabled [B] " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->environ_image_enabled, environ_image_enabled);
-    environ_image_enabled++;
-    if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "environ_image_enabled", &environ_image_enabled, 0)
-        && environ_image_enabled == mentalrayrendersettings->environ_image_enabled)
-      pass ();
-    else
-      fail ("MENTALRAYRENDERSETTINGS.environ_image_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->environ_image_enabled, environ_image_enabled);
-    mentalrayrendersettings->environ_image_enabled--;
-  }
-  {
-    BITCODE_T environ_image_filename;
-    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? bit_eq_T_T (environ_image_filename, mentalrayrendersettings->environ_image_filename)
-           : !mentalrayrendersettings->environ_image_filename)
-      pass ();
-    else
-      {
-        char *_s1 = bit_T_to_utf8 (environ_image_filename);
-        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->environ_image_filename);
-        fail ("MENTALRAYRENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, environ_image_filename);
-        bit_free_T_utf8 (_s2, mentalrayrendersettings->environ_image_filename);
-      }
-  }
-  {
     BITCODE_B export_mi_enabled;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "export_mi_enabled", &export_mi_enabled, NULL)
         && export_mi_enabled == mentalrayrendersettings->export_mi_enabled)
@@ -53925,6 +53893,23 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     else
       fail ("MENTALRAYRENDERSETTINGS.export_mi_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->export_mi_enabled, export_mi_enabled);
     mentalrayrendersettings->export_mi_enabled--;
+  }
+  {
+    BITCODE_T export_mi_file_name;
+    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "export_mi_file_name", &export_mi_file_name, NULL)
+        && export_mi_file_name
+           ? bit_eq_T_T (export_mi_file_name, mentalrayrendersettings->export_mi_file_name)
+           : !mentalrayrendersettings->export_mi_file_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (export_mi_file_name);
+        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->export_mi_file_name);
+        fail ("MENTALRAYRENDERSETTINGS.export_mi_file_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, export_mi_file_name);
+        bit_free_T_utf8 (_s2, mentalrayrendersettings->export_mi_file_name);
+      }
   }
   {
     BITCODE_BL fg_ray_count;
@@ -54032,36 +54017,6 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->final_gathering_enabled--;
   }
   {
-    BITCODE_B fog_background_enabled;
-    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "fog_background_enabled", &fog_background_enabled, NULL)
-        && fog_background_enabled == mentalrayrendersettings->fog_background_enabled)
-      pass ();
-    else
-      fail ("MENTALRAYRENDERSETTINGS.fog_background_enabled [B] " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->fog_background_enabled, fog_background_enabled);
-    fog_background_enabled++;
-    if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "fog_background_enabled", &fog_background_enabled, 0)
-        && fog_background_enabled == mentalrayrendersettings->fog_background_enabled)
-      pass ();
-    else
-      fail ("MENTALRAYRENDERSETTINGS.fog_background_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->fog_background_enabled, fog_background_enabled);
-    mentalrayrendersettings->fog_background_enabled--;
-  }
-  {
-    BITCODE_B fog_enabled;
-    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "fog_enabled", &fog_enabled, NULL)
-        && fog_enabled == mentalrayrendersettings->fog_enabled)
-      pass ();
-    else
-      fail ("MENTALRAYRENDERSETTINGS.fog_enabled [B] " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->fog_enabled, fog_enabled);
-    fog_enabled++;
-    if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "fog_enabled", &fog_enabled, 0)
-        && fog_enabled == mentalrayrendersettings->fog_enabled)
-      pass ();
-    else
-      fail ("MENTALRAYRENDERSETTINGS.fog_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->fog_enabled, fog_enabled);
-    mentalrayrendersettings->fog_enabled--;
-  }
-  {
     BITCODE_BL gi_photons_per_light;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "gi_photons_per_light", &gi_photons_per_light, NULL)
         && gi_photons_per_light == mentalrayrendersettings->gi_photons_per_light)
@@ -54152,6 +54107,21 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->light_luminance_scale--;
   }
   {
+    BITCODE_B materials_enabled;
+    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "materials_enabled", &materials_enabled, NULL)
+        && materials_enabled == mentalrayrendersettings->materials_enabled)
+      pass ();
+    else
+      fail ("MENTALRAYRENDERSETTINGS.materials_enabled [B] " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->materials_enabled, materials_enabled);
+    materials_enabled++;
+    if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "materials_enabled", &materials_enabled, 0)
+        && materials_enabled == mentalrayrendersettings->materials_enabled)
+      pass ();
+    else
+      fail ("MENTALRAYRENDERSETTINGS.materials_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->materials_enabled, materials_enabled);
+    mentalrayrendersettings->materials_enabled--;
+  }
+  {
     BITCODE_BL memory_limit;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "memory_limit", &memory_limit, NULL)
         && memory_limit == mentalrayrendersettings->memory_limit)
@@ -54165,23 +54135,6 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     else
       fail ("MENTALRAYRENDERSETTINGS.memory_limit [BL] set+1 %u != %u", mentalrayrendersettings->memory_limit, memory_limit);
     mentalrayrendersettings->memory_limit--;
-  }
-  {
-    BITCODE_T mr_description;
-    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "mr_description", &mr_description, NULL)
-        && mr_description
-           ? bit_eq_T_T (mr_description, mentalrayrendersettings->mr_description)
-           : !mentalrayrendersettings->mr_description)
-      pass ();
-    else
-      {
-        char *_s1 = bit_T_to_utf8 (mr_description);
-        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->mr_description);
-        fail ("MENTALRAYRENDERSETTINGS.mr_description [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, mr_description);
-        bit_free_T_utf8 (_s2, mentalrayrendersettings->mr_description);
-      }
   }
   {
     BITCODE_BL mr_version;
@@ -54267,6 +54220,23 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     else
       fail ("MENTALRAYRENDERSETTINGS.photon_trace_depth3 [BL] set+1 %u != %u", mentalrayrendersettings->photon_trace_depth3, photon_trace_depth3);
     mentalrayrendersettings->photon_trace_depth3--;
+  }
+  {
+    BITCODE_T preview_image_file_name;
+    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "preview_image_file_name", &preview_image_file_name, NULL)
+        && preview_image_file_name
+           ? bit_eq_T_T (preview_image_file_name, mentalrayrendersettings->preview_image_file_name)
+           : !mentalrayrendersettings->preview_image_file_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (preview_image_file_name);
+        char *_s2 = bit_T_to_utf8 (mentalrayrendersettings->preview_image_file_name);
+        fail ("MENTALRAYRENDERSETTINGS.preview_image_file_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, preview_image_file_name);
+        bit_free_T_utf8 (_s2, mentalrayrendersettings->preview_image_file_name);
+      }
   }
   {
     BITCODE_BL ray_trace_depth1;
@@ -54492,6 +54462,36 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     else
       fail ("MENTALRAYRENDERSETTINGS.shadow_mode [BS] set+1 %hu != %hu", mentalrayrendersettings->shadow_mode, shadow_mode);
     mentalrayrendersettings->shadow_mode--;
+  }
+  {
+    BITCODE_B shadows_enabled;
+    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "shadows_enabled", &shadows_enabled, NULL)
+        && shadows_enabled == mentalrayrendersettings->shadows_enabled)
+      pass ();
+    else
+      fail ("MENTALRAYRENDERSETTINGS.shadows_enabled [B] " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->shadows_enabled, shadows_enabled);
+    shadows_enabled++;
+    if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "shadows_enabled", &shadows_enabled, 0)
+        && shadows_enabled == mentalrayrendersettings->shadows_enabled)
+      pass ();
+    else
+      fail ("MENTALRAYRENDERSETTINGS.shadows_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->shadows_enabled, shadows_enabled);
+    mentalrayrendersettings->shadows_enabled--;
+  }
+  {
+    BITCODE_B texture_sampling;
+    if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "texture_sampling", &texture_sampling, NULL)
+        && texture_sampling == mentalrayrendersettings->texture_sampling)
+      pass ();
+    else
+      fail ("MENTALRAYRENDERSETTINGS.texture_sampling [B] " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->texture_sampling, texture_sampling);
+    texture_sampling++;
+    if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "texture_sampling", &texture_sampling, 0)
+        && texture_sampling == mentalrayrendersettings->texture_sampling)
+      pass ();
+    else
+      fail ("MENTALRAYRENDERSETTINGS.texture_sampling [B] set+1 " FORMAT_B " != " FORMAT_B "", mentalrayrendersettings->texture_sampling, texture_sampling);
+    mentalrayrendersettings->texture_sampling--;
   }
   {
     BITCODE_BS tile_order;
@@ -55393,18 +55393,18 @@ static int test_MOTIONPATH (const Dwg_Object *obj)
         fail ("MOTIONPATH.camera_path [H]");
   }
   {
-    BITCODE_BS class_version;
+    BITCODE_BL class_version;
     if (dwg_dynapi_entity_value (motionpath, "MOTIONPATH", "class_version", &class_version, NULL)
         && class_version == motionpath->class_version)
       pass ();
     else
-      fail ("MOTIONPATH.class_version [BS] %hu != %hu", motionpath->class_version, class_version);
+      fail ("MOTIONPATH.class_version [BL] %u != %u", motionpath->class_version, class_version);
     class_version++;
     if (dwg_dynapi_entity_set_value (motionpath, "MOTIONPATH", "class_version", &class_version, 0)
         && class_version == motionpath->class_version)
       pass ();
     else
-      fail ("MOTIONPATH.class_version [BS] set+1 %hu != %hu", motionpath->class_version, class_version);
+      fail ("MOTIONPATH.class_version [BL] set+1 %u != %u", motionpath->class_version, class_version);
     motionpath->class_version--;
   }
   {
@@ -55423,33 +55423,33 @@ static int test_MOTIONPATH (const Dwg_Object *obj)
     motionpath->corner_decel--;
   }
   {
-    BITCODE_BS frame_rate;
+    BITCODE_BL frame_rate;
     if (dwg_dynapi_entity_value (motionpath, "MOTIONPATH", "frame_rate", &frame_rate, NULL)
         && frame_rate == motionpath->frame_rate)
       pass ();
     else
-      fail ("MOTIONPATH.frame_rate [BS] %hu != %hu", motionpath->frame_rate, frame_rate);
+      fail ("MOTIONPATH.frame_rate [BL] %u != %u", motionpath->frame_rate, frame_rate);
     frame_rate++;
     if (dwg_dynapi_entity_set_value (motionpath, "MOTIONPATH", "frame_rate", &frame_rate, 0)
         && frame_rate == motionpath->frame_rate)
       pass ();
     else
-      fail ("MOTIONPATH.frame_rate [BS] set+1 %hu != %hu", motionpath->frame_rate, frame_rate);
+      fail ("MOTIONPATH.frame_rate [BL] set+1 %u != %u", motionpath->frame_rate, frame_rate);
     motionpath->frame_rate--;
   }
   {
-    BITCODE_BS frames;
+    BITCODE_BL frames;
     if (dwg_dynapi_entity_value (motionpath, "MOTIONPATH", "frames", &frames, NULL)
         && frames == motionpath->frames)
       pass ();
     else
-      fail ("MOTIONPATH.frames [BS] %hu != %hu", motionpath->frames, frames);
+      fail ("MOTIONPATH.frames [BL] %u != %u", motionpath->frames, frames);
     frames++;
     if (dwg_dynapi_entity_set_value (motionpath, "MOTIONPATH", "frames", &frames, 0)
         && frames == motionpath->frames)
       pass ();
     else
-      fail ("MOTIONPATH.frames [BS] set+1 %hu != %hu", motionpath->frames, frames);
+      fail ("MOTIONPATH.frames [BL] set+1 %u != %u", motionpath->frames, frames);
     motionpath->frames--;
   }
   {
@@ -55469,12 +55469,12 @@ static int test_MOTIONPATH (const Dwg_Object *obj)
         fail ("MOTIONPATH.target_path [H]");
   }
   {
-    BITCODE_H viewtable;
-    if (dwg_dynapi_entity_value (motionpath, "MOTIONPATH", "viewtable", &viewtable, NULL)
-        && !memcmp (&viewtable, &motionpath->viewtable, sizeof (BITCODE_H)))
+    BITCODE_H view_table_record;
+    if (dwg_dynapi_entity_value (motionpath, "MOTIONPATH", "view_table_record", &view_table_record, NULL)
+        && !memcmp (&view_table_record, &motionpath->view_table_record, sizeof (BITCODE_H)))
         pass ();
     else
-        fail ("MOTIONPATH.viewtable [H]");
+        fail ("MOTIONPATH.view_table_record [H]");
   }
   if (failed && (is_class_unstable ("MOTIONPATH") || is_class_debugging ("MOTIONPATH")))
     {
@@ -55883,34 +55883,49 @@ static int test_NAVISWORKSMODELDEF (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS flags;
-    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "flags", &flags, NULL)
-        && flags == navisworksmodeldef->flags)
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "class_version", &class_version, NULL)
+        && class_version == navisworksmodeldef->class_version)
       pass ();
     else
-      fail ("NAVISWORKSMODELDEF.flags [BS] %hu != %hu", navisworksmodeldef->flags, flags);
-    flags++;
-    if (dwg_dynapi_entity_set_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "flags", &flags, 0)
-        && flags == navisworksmodeldef->flags)
+      fail ("NAVISWORKSMODELDEF.class_version [BS] %hu != %hu", navisworksmodeldef->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "class_version", &class_version, 0)
+        && class_version == navisworksmodeldef->class_version)
       pass ();
     else
-      fail ("NAVISWORKSMODELDEF.flags [BS] set+1 %hu != %hu", navisworksmodeldef->flags, flags);
-    navisworksmodeldef->flags--;
+      fail ("NAVISWORKSMODELDEF.class_version [BS] set+1 %hu != %hu", navisworksmodeldef->class_version, class_version);
+    navisworksmodeldef->class_version--;
   }
   {
-    BITCODE_B host_drawing_visibility;
-    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "host_drawing_visibility", &host_drawing_visibility, NULL)
-        && host_drawing_visibility == navisworksmodeldef->host_drawing_visibility)
+    BITCODE_B dwg_model_item_visible;
+    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "dwg_model_item_visible", &dwg_model_item_visible, NULL)
+        && dwg_model_item_visible == navisworksmodeldef->dwg_model_item_visible)
       pass ();
     else
-      fail ("NAVISWORKSMODELDEF.host_drawing_visibility [B] " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->host_drawing_visibility, host_drawing_visibility);
-    host_drawing_visibility++;
-    if (dwg_dynapi_entity_set_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "host_drawing_visibility", &host_drawing_visibility, 0)
-        && host_drawing_visibility == navisworksmodeldef->host_drawing_visibility)
+      fail ("NAVISWORKSMODELDEF.dwg_model_item_visible [B] " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->dwg_model_item_visible, dwg_model_item_visible);
+    dwg_model_item_visible++;
+    if (dwg_dynapi_entity_set_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "dwg_model_item_visible", &dwg_model_item_visible, 0)
+        && dwg_model_item_visible == navisworksmodeldef->dwg_model_item_visible)
       pass ();
     else
-      fail ("NAVISWORKSMODELDEF.host_drawing_visibility [B] set+1 " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->host_drawing_visibility, host_drawing_visibility);
-    navisworksmodeldef->host_drawing_visibility--;
+      fail ("NAVISWORKSMODELDEF.dwg_model_item_visible [B] set+1 " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->dwg_model_item_visible, dwg_model_item_visible);
+    navisworksmodeldef->dwg_model_item_visible--;
+  }
+  {
+    BITCODE_B loaded;
+    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "loaded", &loaded, NULL)
+        && loaded == navisworksmodeldef->loaded)
+      pass ();
+    else
+      fail ("NAVISWORKSMODELDEF.loaded [B] " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->loaded, loaded);
+    loaded++;
+    if (dwg_dynapi_entity_set_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "loaded", &loaded, 0)
+        && loaded == navisworksmodeldef->loaded)
+      pass ();
+    else
+      fail ("NAVISWORKSMODELDEF.loaded [B] set+1 " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->loaded, loaded);
+    navisworksmodeldef->loaded--;
   }
   {
     BITCODE_3BD max_extent;
@@ -55937,36 +55952,21 @@ static int test_NAVISWORKSMODELDEF (const Dwg_Object *obj)
         fail ("NAVISWORKSMODELDEF.parent [struct _dwg_object_object*]");
   }
   {
-    BITCODE_T path;
-    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "path", &path, NULL)
-        && path
-           ? bit_eq_T_T (path, navisworksmodeldef->path)
-           : !navisworksmodeldef->path)
+    BITCODE_T source_file_name;
+    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "source_file_name", &source_file_name, NULL)
+        && source_file_name
+           ? bit_eq_T_T (source_file_name, navisworksmodeldef->source_file_name)
+           : !navisworksmodeldef->source_file_name)
       pass ();
     else
       {
-        char *_s1 = bit_T_to_utf8 (path);
-        char *_s2 = bit_T_to_utf8 (navisworksmodeldef->path);
-        fail ("NAVISWORKSMODELDEF.path [T] '%s' <> '%s'", _s1 ? _s1 : "",
+        char *_s1 = bit_T_to_utf8 (source_file_name);
+        char *_s2 = bit_T_to_utf8 (navisworksmodeldef->source_file_name);
+        fail ("NAVISWORKSMODELDEF.source_file_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
               _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, path);
-        bit_free_T_utf8 (_s2, navisworksmodeldef->path);
+        bit_free_T_utf8 (_s1, source_file_name);
+        bit_free_T_utf8 (_s2, navisworksmodeldef->source_file_name);
       }
-  }
-  {
-    BITCODE_B status;
-    if (dwg_dynapi_entity_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "status", &status, NULL)
-        && status == navisworksmodeldef->status)
-      pass ();
-    else
-      fail ("NAVISWORKSMODELDEF.status [B] " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->status, status);
-    status++;
-    if (dwg_dynapi_entity_set_value (navisworksmodeldef, "NAVISWORKSMODELDEF", "status", &status, 0)
-        && status == navisworksmodeldef->status)
-      pass ();
-    else
-      fail ("NAVISWORKSMODELDEF.status [B] set+1 " FORMAT_B " != " FORMAT_B "", navisworksmodeldef->status, status);
-    navisworksmodeldef->status--;
   }
   if (failed && (is_class_unstable ("NAVISWORKSMODELDEF") || is_class_debugging ("NAVISWORKSMODELDEF")))
     {
@@ -57175,19 +57175,27 @@ static int test_POINTPATH (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS class_version;
+    BITCODE_BL class_version;
     if (dwg_dynapi_entity_value (pointpath, "POINTPATH", "class_version", &class_version, NULL)
         && class_version == pointpath->class_version)
       pass ();
     else
-      fail ("POINTPATH.class_version [BS] %hu != %hu", pointpath->class_version, class_version);
+      fail ("POINTPATH.class_version [BL] %u != %u", pointpath->class_version, class_version);
     class_version++;
     if (dwg_dynapi_entity_set_value (pointpath, "POINTPATH", "class_version", &class_version, 0)
         && class_version == pointpath->class_version)
       pass ();
     else
-      fail ("POINTPATH.class_version [BS] set+1 %hu != %hu", pointpath->class_version, class_version);
+      fail ("POINTPATH.class_version [BL] set+1 %u != %u", pointpath->class_version, class_version);
     pointpath->class_version--;
+  }
+  {
+    BITCODE_3BD geometry;
+    if (dwg_dynapi_entity_value (pointpath, "POINTPATH", "geometry", &geometry, NULL)
+        && !memcmp (&geometry, &pointpath->geometry, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("POINTPATH.geometry [3BD]");
   }
   {
     struct _dwg_object_object* parent;
@@ -57196,14 +57204,6 @@ static int test_POINTPATH (const Dwg_Object *obj)
         pass ();
     else
         fail ("POINTPATH.parent [struct _dwg_object_object*]");
-  }
-  {
-    BITCODE_3BD point;
-    if (dwg_dynapi_entity_value (pointpath, "POINTPATH", "point", &point, NULL)
-        && !memcmp (&point, &pointpath->point, sizeof (BITCODE_3BD)))
-        pass ();
-    else
-        fail ("POINTPATH.point [3BD]");
   }
   if (failed && (is_class_unstable ("POINTPATH") || is_class_debugging ("POINTPATH")))
     {
@@ -57648,38 +57648,6 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
     rapidrtrendersettings->display_index--;
   }
   {
-    BITCODE_B environ_image_enabled;
-    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "environ_image_enabled", &environ_image_enabled, NULL)
-        && environ_image_enabled == rapidrtrendersettings->environ_image_enabled)
-      pass ();
-    else
-      fail ("RAPIDRTRENDERSETTINGS.environ_image_enabled [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->environ_image_enabled, environ_image_enabled);
-    environ_image_enabled++;
-    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "environ_image_enabled", &environ_image_enabled, 0)
-        && environ_image_enabled == rapidrtrendersettings->environ_image_enabled)
-      pass ();
-    else
-      fail ("RAPIDRTRENDERSETTINGS.environ_image_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->environ_image_enabled, environ_image_enabled);
-    rapidrtrendersettings->environ_image_enabled--;
-  }
-  {
-    BITCODE_T environ_image_filename;
-    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? bit_eq_T_T (environ_image_filename, rapidrtrendersettings->environ_image_filename)
-           : !rapidrtrendersettings->environ_image_filename)
-      pass ();
-    else
-      {
-        char *_s1 = bit_T_to_utf8 (environ_image_filename);
-        char *_s2 = bit_T_to_utf8 (rapidrtrendersettings->environ_image_filename);
-        fail ("RAPIDRTRENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, environ_image_filename);
-        bit_free_T_utf8 (_s2, rapidrtrendersettings->environ_image_filename);
-      }
-  }
-  {
     BITCODE_BD filter_height;
     if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "filter_height", &filter_height, NULL)
         && filter_height == rapidrtrendersettings->filter_height)
@@ -57725,49 +57693,19 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
     rapidrtrendersettings->filter_width--;
   }
   {
-    BITCODE_B fog_background_enabled;
-    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "fog_background_enabled", &fog_background_enabled, NULL)
-        && fog_background_enabled == rapidrtrendersettings->fog_background_enabled)
+    BITCODE_B is_predefined;
+    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "is_predefined", &is_predefined, NULL)
+        && is_predefined == rapidrtrendersettings->is_predefined)
       pass ();
     else
-      fail ("RAPIDRTRENDERSETTINGS.fog_background_enabled [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->fog_background_enabled, fog_background_enabled);
-    fog_background_enabled++;
-    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "fog_background_enabled", &fog_background_enabled, 0)
-        && fog_background_enabled == rapidrtrendersettings->fog_background_enabled)
+      fail ("RAPIDRTRENDERSETTINGS.is_predefined [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->is_predefined, is_predefined);
+    is_predefined++;
+    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "is_predefined", &is_predefined, 0)
+        && is_predefined == rapidrtrendersettings->is_predefined)
       pass ();
     else
-      fail ("RAPIDRTRENDERSETTINGS.fog_background_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->fog_background_enabled, fog_background_enabled);
-    rapidrtrendersettings->fog_background_enabled--;
-  }
-  {
-    BITCODE_B fog_enabled;
-    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "fog_enabled", &fog_enabled, NULL)
-        && fog_enabled == rapidrtrendersettings->fog_enabled)
-      pass ();
-    else
-      fail ("RAPIDRTRENDERSETTINGS.fog_enabled [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->fog_enabled, fog_enabled);
-    fog_enabled++;
-    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "fog_enabled", &fog_enabled, 0)
-        && fog_enabled == rapidrtrendersettings->fog_enabled)
-      pass ();
-    else
-      fail ("RAPIDRTRENDERSETTINGS.fog_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->fog_enabled, fog_enabled);
-    rapidrtrendersettings->fog_enabled--;
-  }
-  {
-    BITCODE_B has_predefined;
-    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "has_predefined", &has_predefined, NULL)
-        && has_predefined == rapidrtrendersettings->has_predefined)
-      pass ();
-    else
-      fail ("RAPIDRTRENDERSETTINGS.has_predefined [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->has_predefined, has_predefined);
-    has_predefined++;
-    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "has_predefined", &has_predefined, 0)
-        && has_predefined == rapidrtrendersettings->has_predefined)
-      pass ();
-    else
-      fail ("RAPIDRTRENDERSETTINGS.has_predefined [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->has_predefined, has_predefined);
-    rapidrtrendersettings->has_predefined--;
+      fail ("RAPIDRTRENDERSETTINGS.is_predefined [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->is_predefined, is_predefined);
+    rapidrtrendersettings->is_predefined--;
   }
   {
     BITCODE_BL lighting_model;
@@ -57783,6 +57721,21 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
     else
       fail ("RAPIDRTRENDERSETTINGS.lighting_model [BL] set+1 %u != %u", rapidrtrendersettings->lighting_model, lighting_model);
     rapidrtrendersettings->lighting_model--;
+  }
+  {
+    BITCODE_B materials_enabled;
+    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "materials_enabled", &materials_enabled, NULL)
+        && materials_enabled == rapidrtrendersettings->materials_enabled)
+      pass ();
+    else
+      fail ("RAPIDRTRENDERSETTINGS.materials_enabled [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->materials_enabled, materials_enabled);
+    materials_enabled++;
+    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "materials_enabled", &materials_enabled, 0)
+        && materials_enabled == rapidrtrendersettings->materials_enabled)
+      pass ();
+    else
+      fail ("RAPIDRTRENDERSETTINGS.materials_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->materials_enabled, materials_enabled);
+    rapidrtrendersettings->materials_enabled--;
   }
   {
     BITCODE_T name;
@@ -57808,6 +57761,23 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
         pass ();
     else
         fail ("RAPIDRTRENDERSETTINGS.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_T preview_image_file_name;
+    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "preview_image_file_name", &preview_image_file_name, NULL)
+        && preview_image_file_name
+           ? bit_eq_T_T (preview_image_file_name, rapidrtrendersettings->preview_image_file_name)
+           : !rapidrtrendersettings->preview_image_file_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (preview_image_file_name);
+        char *_s2 = bit_T_to_utf8 (rapidrtrendersettings->preview_image_file_name);
+        fail ("RAPIDRTRENDERSETTINGS.preview_image_file_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, preview_image_file_name);
+        bit_free_T_utf8 (_s2, rapidrtrendersettings->preview_image_file_name);
+      }
   }
   {
     BITCODE_BL rapidrt_version;
@@ -57868,6 +57838,36 @@ static int test_RAPIDRTRENDERSETTINGS (const Dwg_Object *obj)
     else
       fail ("RAPIDRTRENDERSETTINGS.render_time [BL] set+1 %u != %u", rapidrtrendersettings->render_time, render_time);
     rapidrtrendersettings->render_time--;
+  }
+  {
+    BITCODE_B shadows_enabled;
+    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "shadows_enabled", &shadows_enabled, NULL)
+        && shadows_enabled == rapidrtrendersettings->shadows_enabled)
+      pass ();
+    else
+      fail ("RAPIDRTRENDERSETTINGS.shadows_enabled [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->shadows_enabled, shadows_enabled);
+    shadows_enabled++;
+    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "shadows_enabled", &shadows_enabled, 0)
+        && shadows_enabled == rapidrtrendersettings->shadows_enabled)
+      pass ();
+    else
+      fail ("RAPIDRTRENDERSETTINGS.shadows_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->shadows_enabled, shadows_enabled);
+    rapidrtrendersettings->shadows_enabled--;
+  }
+  {
+    BITCODE_B texture_sampling;
+    if (dwg_dynapi_entity_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "texture_sampling", &texture_sampling, NULL)
+        && texture_sampling == rapidrtrendersettings->texture_sampling)
+      pass ();
+    else
+      fail ("RAPIDRTRENDERSETTINGS.texture_sampling [B] " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->texture_sampling, texture_sampling);
+    texture_sampling++;
+    if (dwg_dynapi_entity_set_value (rapidrtrendersettings, "RAPIDRTRENDERSETTINGS", "texture_sampling", &texture_sampling, 0)
+        && texture_sampling == rapidrtrendersettings->texture_sampling)
+      pass ();
+    else
+      fail ("RAPIDRTRENDERSETTINGS.texture_sampling [B] set+1 " FORMAT_B " != " FORMAT_B "", rapidrtrendersettings->texture_sampling, texture_sampling);
+    rapidrtrendersettings->texture_sampling--;
   }
   if (failed && (is_class_unstable ("RAPIDRTRENDERSETTINGS") || is_class_debugging ("RAPIDRTRENDERSETTINGS")))
     {
@@ -58829,81 +58829,34 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
     rendersettings->display_index--;
   }
   {
-    BITCODE_B environ_image_enabled;
-    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "environ_image_enabled", &environ_image_enabled, NULL)
-        && environ_image_enabled == rendersettings->environ_image_enabled)
+    BITCODE_B is_predefined;
+    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "is_predefined", &is_predefined, NULL)
+        && is_predefined == rendersettings->is_predefined)
       pass ();
     else
-      fail ("RENDERSETTINGS.environ_image_enabled [B] " FORMAT_B " != " FORMAT_B "", rendersettings->environ_image_enabled, environ_image_enabled);
-    environ_image_enabled++;
-    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "environ_image_enabled", &environ_image_enabled, 0)
-        && environ_image_enabled == rendersettings->environ_image_enabled)
+      fail ("RENDERSETTINGS.is_predefined [B] " FORMAT_B " != " FORMAT_B "", rendersettings->is_predefined, is_predefined);
+    is_predefined++;
+    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "is_predefined", &is_predefined, 0)
+        && is_predefined == rendersettings->is_predefined)
       pass ();
     else
-      fail ("RENDERSETTINGS.environ_image_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->environ_image_enabled, environ_image_enabled);
-    rendersettings->environ_image_enabled--;
+      fail ("RENDERSETTINGS.is_predefined [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->is_predefined, is_predefined);
+    rendersettings->is_predefined--;
   }
   {
-    BITCODE_T environ_image_filename;
-    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "environ_image_filename", &environ_image_filename, NULL)
-        && environ_image_filename
-           ? bit_eq_T_T (environ_image_filename, rendersettings->environ_image_filename)
-           : !rendersettings->environ_image_filename)
+    BITCODE_B materials_enabled;
+    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "materials_enabled", &materials_enabled, NULL)
+        && materials_enabled == rendersettings->materials_enabled)
       pass ();
     else
-      {
-        char *_s1 = bit_T_to_utf8 (environ_image_filename);
-        char *_s2 = bit_T_to_utf8 (rendersettings->environ_image_filename);
-        fail ("RENDERSETTINGS.environ_image_filename [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, environ_image_filename);
-        bit_free_T_utf8 (_s2, rendersettings->environ_image_filename);
-      }
-  }
-  {
-    BITCODE_B fog_background_enabled;
-    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "fog_background_enabled", &fog_background_enabled, NULL)
-        && fog_background_enabled == rendersettings->fog_background_enabled)
+      fail ("RENDERSETTINGS.materials_enabled [B] " FORMAT_B " != " FORMAT_B "", rendersettings->materials_enabled, materials_enabled);
+    materials_enabled++;
+    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "materials_enabled", &materials_enabled, 0)
+        && materials_enabled == rendersettings->materials_enabled)
       pass ();
     else
-      fail ("RENDERSETTINGS.fog_background_enabled [B] " FORMAT_B " != " FORMAT_B "", rendersettings->fog_background_enabled, fog_background_enabled);
-    fog_background_enabled++;
-    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "fog_background_enabled", &fog_background_enabled, 0)
-        && fog_background_enabled == rendersettings->fog_background_enabled)
-      pass ();
-    else
-      fail ("RENDERSETTINGS.fog_background_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->fog_background_enabled, fog_background_enabled);
-    rendersettings->fog_background_enabled--;
-  }
-  {
-    BITCODE_B fog_enabled;
-    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "fog_enabled", &fog_enabled, NULL)
-        && fog_enabled == rendersettings->fog_enabled)
-      pass ();
-    else
-      fail ("RENDERSETTINGS.fog_enabled [B] " FORMAT_B " != " FORMAT_B "", rendersettings->fog_enabled, fog_enabled);
-    fog_enabled++;
-    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "fog_enabled", &fog_enabled, 0)
-        && fog_enabled == rendersettings->fog_enabled)
-      pass ();
-    else
-      fail ("RENDERSETTINGS.fog_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->fog_enabled, fog_enabled);
-    rendersettings->fog_enabled--;
-  }
-  {
-    BITCODE_B has_predefined;
-    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "has_predefined", &has_predefined, NULL)
-        && has_predefined == rendersettings->has_predefined)
-      pass ();
-    else
-      fail ("RENDERSETTINGS.has_predefined [B] " FORMAT_B " != " FORMAT_B "", rendersettings->has_predefined, has_predefined);
-    has_predefined++;
-    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "has_predefined", &has_predefined, 0)
-        && has_predefined == rendersettings->has_predefined)
-      pass ();
-    else
-      fail ("RENDERSETTINGS.has_predefined [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->has_predefined, has_predefined);
-    rendersettings->has_predefined--;
+      fail ("RENDERSETTINGS.materials_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->materials_enabled, materials_enabled);
+    rendersettings->materials_enabled--;
   }
   {
     BITCODE_T name;
@@ -58929,6 +58882,53 @@ static int test_RENDERSETTINGS (const Dwg_Object *obj)
         pass ();
     else
         fail ("RENDERSETTINGS.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_T preview_image_file_name;
+    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "preview_image_file_name", &preview_image_file_name, NULL)
+        && preview_image_file_name
+           ? bit_eq_T_T (preview_image_file_name, rendersettings->preview_image_file_name)
+           : !rendersettings->preview_image_file_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (preview_image_file_name);
+        char *_s2 = bit_T_to_utf8 (rendersettings->preview_image_file_name);
+        fail ("RENDERSETTINGS.preview_image_file_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, preview_image_file_name);
+        bit_free_T_utf8 (_s2, rendersettings->preview_image_file_name);
+      }
+  }
+  {
+    BITCODE_B shadows_enabled;
+    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "shadows_enabled", &shadows_enabled, NULL)
+        && shadows_enabled == rendersettings->shadows_enabled)
+      pass ();
+    else
+      fail ("RENDERSETTINGS.shadows_enabled [B] " FORMAT_B " != " FORMAT_B "", rendersettings->shadows_enabled, shadows_enabled);
+    shadows_enabled++;
+    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "shadows_enabled", &shadows_enabled, 0)
+        && shadows_enabled == rendersettings->shadows_enabled)
+      pass ();
+    else
+      fail ("RENDERSETTINGS.shadows_enabled [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->shadows_enabled, shadows_enabled);
+    rendersettings->shadows_enabled--;
+  }
+  {
+    BITCODE_B texture_sampling;
+    if (dwg_dynapi_entity_value (rendersettings, "RENDERSETTINGS", "texture_sampling", &texture_sampling, NULL)
+        && texture_sampling == rendersettings->texture_sampling)
+      pass ();
+    else
+      fail ("RENDERSETTINGS.texture_sampling [B] " FORMAT_B " != " FORMAT_B "", rendersettings->texture_sampling, texture_sampling);
+    texture_sampling++;
+    if (dwg_dynapi_entity_set_value (rendersettings, "RENDERSETTINGS", "texture_sampling", &texture_sampling, 0)
+        && texture_sampling == rendersettings->texture_sampling)
+      pass ();
+    else
+      fail ("RENDERSETTINGS.texture_sampling [B] set+1 " FORMAT_B " != " FORMAT_B "", rendersettings->texture_sampling, texture_sampling);
+    rendersettings->texture_sampling--;
   }
   if (failed && (is_class_unstable ("RENDERSETTINGS") || is_class_debugging ("RENDERSETTINGS")))
     {

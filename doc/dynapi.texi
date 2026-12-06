@@ -6550,7 +6550,7 @@ BD*,	DXF 40
 BS
 @item num_guide_curves
 BS
-@item unknown_b1
+@item has_path_entity
 B
 @item start_draft_angle
 BD,	DXF 41
@@ -6984,13 +6984,13 @@ B,	DXF 295
 
 @item parent
 struct _dwg_object_entity*
-@item flags
+@item class_version
 BS,	DXF 70
 @item definition
 H,	DXF 340
-@item transmatrix
+@item transformation
 BD*,	DXF 40
-@item unitfactor
+@item insertion_unit_scale_factor
 BD,	DXF 40
 
 @end vtable
@@ -25897,7 +25897,7 @@ BL,	DXF 90
 struct _dwg_object_object*
 @item class_version
 BL,	DXF 90
-@item unknown_3
+@item naming_version
 BL,	DXF 90
 @item unknown_0
 BL,	DXF 90
@@ -25905,7 +25905,7 @@ BL,	DXF 90
 BL,	DXF 90
 @item unknown_bl1
 BL,	DXF 90
-@item unknown_bl2
+@item num_records
 BL,	DXF 90
 @item num_steps
 BL,	DXF 90
@@ -25915,9 +25915,9 @@ BL*,	DXF 90
 BL,	DXF 90
 @item subents
 BL*,	DXF 90
-@item unknown_bl3
+@item num_used_ids
 BL,	DXF 90
-@item unknown_b4
+@item is_created_in_hammer_beta2
 B,	DXF 290
 
 @end vtable
@@ -25998,7 +25998,7 @@ struct _dwg_object_object*
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
-@item entity
+@item backup_entity
 H,	DXF 330
 
 @end vtable
@@ -28237,7 +28237,7 @@ BS
 @item parent
 struct _dwg_object_object*
 @item class_version
-BS,	DXF 90
+BL,	DXF 90
 @item entity
 H,	DXF 340
 
@@ -29717,15 +29717,15 @@ struct _dwg_object_object*
 BL,	DXF 90
 @item name
 T,	DXF 1
-@item fog_enabled
+@item materials_enabled
 B,	DXF 290
-@item fog_background_enabled
+@item texture_sampling
 B,	DXF 290
 @item backfaces_enabled
 B,	DXF 290
-@item environ_image_enabled
+@item shadows_enabled
 B,	DXF 290
-@item environ_image_filename
+@item preview_image_file_name
 T,	DXF 1
 @item description
 T,	DXF 1
@@ -29807,7 +29807,7 @@ BS,	DXF 70
 BS,	DXF 70
 @item export_mi_enabled
 B,	DXF 290
-@item mr_description
+@item export_mi_file_name
 T,	DXF 1
 @item tile_size
 BL,	DXF 90
@@ -29984,17 +29984,17 @@ Dwg_MLINESTYLE_line*
 @item parent
 struct _dwg_object_object*
 @item class_version
-BS,	DXF 90
+BL,	DXF 90
 @item camera_path
 H,	DXF 340
 @item target_path
 H,	DXF 340
-@item viewtable
+@item view_table_record
 H,	DXF 340
 @item frames
-BS,	DXF 90
+BL,	DXF 90
 @item frame_rate
-BS,	DXF 90
+BL,	DXF 90
 @item corner_decel
 B,	DXF 290
 
@@ -30088,17 +30088,17 @@ BD*,	DXF 46
 
 @item parent
 struct _dwg_object_object*
-@item flags
+@item class_version
 BS,	DXF 70
-@item path
+@item source_file_name
 T,	DXF 1
-@item status
+@item loaded
 B,	DXF 290
 @item min_extent
 3BD,	DXF 10
 @item max_extent
 3BD,	DXF 11
-@item host_drawing_visibility
+@item dwg_model_item_visible
 B,	DXF 290
 
 @end vtable
@@ -30406,8 +30406,8 @@ BL,	DXF 90
 @item parent
 struct _dwg_object_object*
 @item class_version
-BS,	DXF 90
-@item point
+BL,	DXF 90
+@item geometry
 3BD,	DXF 10
 
 @end vtable
@@ -30511,21 +30511,21 @@ struct _dwg_object_object*
 BL,	DXF 90
 @item name
 T,	DXF 1
-@item fog_enabled
+@item materials_enabled
 B,	DXF 290
-@item fog_background_enabled
+@item texture_sampling
 B,	DXF 290
 @item backfaces_enabled
 B,	DXF 290
-@item environ_image_enabled
+@item shadows_enabled
 B,	DXF 290
-@item environ_image_filename
+@item preview_image_file_name
 T,	DXF 1
 @item description
 T,	DXF 1
 @item display_index
 BL,	DXF 90
-@item has_predefined
+@item is_predefined
 B,	DXF 290
 @item rapidrt_version
 BL,	DXF 90
@@ -30714,21 +30714,21 @@ struct _dwg_object_object*
 BL,	DXF 90
 @item name
 T,	DXF 1
-@item fog_enabled
+@item materials_enabled
 B,	DXF 290
-@item fog_background_enabled
+@item texture_sampling
 B,	DXF 290
 @item backfaces_enabled
 B,	DXF 290
-@item environ_image_enabled
+@item shadows_enabled
 B,	DXF 290
-@item environ_image_filename
+@item preview_image_file_name
 T,	DXF 1
 @item description
 T,	DXF 1
 @item display_index
 BL,	DXF 90
-@item has_predefined
+@item is_predefined
 B,	DXF 290
 
 @end vtable
@@ -76064,7 +76064,7 @@ struct _dwg_object_object*
 BL
 @item is_semi_assoc
 B
-@item l2
+@item action_step_id
 BL
 @item is_semi_ovr
 B
