@@ -7454,8 +7454,9 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
                                      new_size);
                           LOG_POS;
                           bit_write_H (dat, last_handle);
-                          LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]",
-                                     last_size, ARGS_H (*last_handle));
+                          if (last_handle)
+                            LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]",
+                                       last_size, ARGS_H (*last_handle));
                         }
                       LOG_POS;
                       LOG_TRACE ("flush eed_data %" PRIuSIZE ".%d\n",
