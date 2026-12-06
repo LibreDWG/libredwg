@@ -144,7 +144,7 @@ jobs:
           libredwg-*.tar.*
   ppc64-big-endian:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -156,12 +156,12 @@ jobs:
         key: ${{ github.job }}
     - run: sh autogen.sh
     - run: CC="ccache powerpc64-linux-gnu-gcc" ./configure --host=powerpc64-linux-gnu --disable-bindings --disable-python
-    - run: make -j
+    - run: make -j$(nproc)
     - run: cd /lib64 && sudo ln -s /usr/powerpc64-linux-gnu/lib/ld64.so.1
-    - run: make -j check-minimal
+    - run: make -j$(nproc) check-minimal
   s390x-big-endian:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       # qemu-user finds the s390x loader and libc here
       QEMU_LD_PREFIX: /usr/s390x-linux-gnu
@@ -176,11 +176,11 @@ jobs:
         key: ${{ github.job }}
     - run: sh autogen.sh
     - run: CC="ccache s390x-linux-gnu-gcc" ./configure --host=s390x-linux-gnu --disable-bindings --disable-python --disable-docs
-    - run: make -j
-    - run: make -j check-minimal
+    - run: make -j$(nproc)
+    - run: make -j$(nproc) check-minimal
   linux-cmake:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     #strategy:
     #  fail-fast: true
     #  matrix:
@@ -208,8 +208,8 @@ jobs:
         sudo apt-get -y install libplot-dev plotutils
     # also the programs and the examples
     - run: cmake -DCMAKE_C_COMPILER_LAUNCHER=ccache .
-    - run: make -j
-    - run: make -j test
+    - run: make -j$(nproc)
+    - run: make -j$(nproc) test
     - if: failure()
       run: tar cfz cmake-failure.tgz Testing/Temporary/LastTest.log src/config.h
     - if: failure()
@@ -307,7 +307,7 @@ jobs:
     - shell: msys2 {0}
       run: |
         export CCACHE_DIR=~/.ccache CCACHE_BASEDIR="$PWD" CCACHE_MAXSIZE=500M
-        make -j
+        make -j$(nproc)
         ccache -s
     - if: failure()
       shell: msys2 {0}
@@ -318,10 +318,10 @@ jobs:
         name: mingw-failure.tgz
         path: mingw-failure.tgz
     - shell: msys2 {0}
-      run: make -j check
+      run: make -j$(nproc) check
   mingw-cmake:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
     - name: setup-msys2
       uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
@@ -336,7 +336,7 @@ jobs:
       with:
         key: ${{ github.job }}
     - run: cmake -G "MinGW Makefiles" -DDISABLE_WERROR=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache .
-    - run: mingw32-make -j VERBOSE=1 | tee make.log
+    - run: mingw32-make -j $env:NUMBER_OF_PROCESSORS VERBOSE=1 | tee make.log
     - if: failure()
       run: tar cfz msys-failure.tgz make.log src/config.h
     - if: failure()
@@ -346,7 +346,7 @@ jobs:
         path: msys-failure.tgz
   vs2019:
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
     - name: checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -366,7 +366,7 @@ jobs:
         path: msvc-failure.tgz
   vs2019-ninja:
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 30
     #env:
     #  ACTIONS_ALLOW_UNSECURE_COMMANDS: true
     steps:
