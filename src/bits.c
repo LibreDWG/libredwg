@@ -2292,7 +2292,8 @@ bit_embed_TU (BITCODE_TU restrict wstr)
 /* Write single-byte text of a known length.
    Starting with r2004 as writer (not target version) acad always
    writes a terminating zero, and includes it in the length. With zero,
-   since r13 a non-empty string is written so. */
+   a non-empty r13+ string is written so. The pre-r13 RS length has no
+   zero. */
 static void
 bit_write_TV_len (Bit_Chain *restrict dat, const char *restrict chain,
                   size_t length, const bool zero)
@@ -2308,8 +2309,7 @@ bit_write_TV_len (Bit_Chain *restrict dat, const char *restrict chain,
   // the length format follows the target version, not the source
   if (dat->version < R_13b1)
     bit_write_RS (dat, (BITCODE_RS)length);
-  // r2004+ writer apps include the trailing NUL in the length;
-  // pre-r2004 (incl. r2000) lengths must equal strlen exactly
+  // with the trailing NUL in the length, else the length is the strlen
   else if (zero && length)
     bit_write_BS (dat, (BITCODE_BS)(length + 1)); // TV-ZERO
   else
@@ -2330,8 +2330,8 @@ bit_write_TV_cstr (Bit_Chain *restrict dat, const char *restrict chain)
 }
 
 /** Write single-byte text in the DWG codepage. Converts to it if needed.
-    The texts of an r2007+ DWG are written with the terminating zero, also
-    to r2000 and older, as AutoCAD saves them.
+    With the terminating zero since r2004, and for the texts of an r2007+
+    DWG also before, as AutoCAD saves them as r2000 and older.
  */
 void
 bit_write_TV (Bit_Chain *restrict dat, const BITCODE_TV restrict s)
