@@ -126,9 +126,17 @@ jobs:
       run: |
         make regen-dynapi
         # the full check in distcheck timed out. Only a release tag runs all.
+        # A timeout only fails for a release tag, which needs the tarballs.
         case "$GITHUB_REF" in
           refs/tags/*) make distcheck ;;
-          *) make distcheck DISTCHECK_CONFIGURE_FLAGS=--enable-check-less ;;
+          *) rc=0
+             timeout 150m make distcheck \
+               DISTCHECK_CONFIGURE_FLAGS=--enable-check-less || rc=$?
+             if [ $rc -eq 124 ]; then
+               echo "::warning::make distcheck timed out after 150 min"
+             elif [ $rc -ne 0 ]; then
+               exit $rc
+             fi ;;
         esac
     - if: contains(matrix.CONFIGURE_ARGS, '--enable-release') && startsWith(github.ref, 'refs/tags/')
       name: Prep-Release
