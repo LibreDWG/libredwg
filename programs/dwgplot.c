@@ -30,8 +30,7 @@
  *   OLE2FRAME as frames, the wireframe cache of 3DSOLID, REGION, BODY and
  *   the *SURFACEs, and the proxy graphics of all others.
  * TODO: SHAPE (needs its shx), HATCH patterns, VIEWPORT contents, block
- *       MULTILEADERs, merged TABLE cells, rich text, ltype, ltype_scale,
- *       BYBLOCK colors.
+ *       MULTILEADERs, merged TABLE cells, rich text, ltype, ltype_scale.
  */
 
 #define _GNU_SOURCE /* make musl expose strcasestr */
@@ -91,6 +90,18 @@ static double bb_xmin, bb_ymin, bb_xmax, bb_ymax;
 // AutoCAD never plots the layer DEFPOINTS, of the definition points of
 // the dimensions
 static Dwg_Object *defpoints;
+// The layer 0. In a block, its entities are on the layer of the INSERT.
+static Dwg_Object *layer0;
+// The INSERT or DIMENSION whose block is drawn: the color, lineweight and
+// layer of the entities ByBlock, and of the ones on the layer 0 ByLayer
+typedef struct
+{
+  int set;
+  int r, g, b;
+  double lw;
+  const Dwg_Object *layer;
+} Byblock;
+static Byblock byblock;
 
 static void output_plot (Dwg_Data *dwg);
 static int output_BLOCK_HEADER (const Dwg_Object *blk);
@@ -202,6 +213,16 @@ entity_invisible (Dwg_Object *obj)
   return _obj->off == 1 ? true : false;
 }
 
+// The layer of an entity. In a block the layer 0 is the one of the INSERT.
+static const Dwg_Object *
+entity_layer (Dwg_Object_Entity *ent)
+{
+  const Dwg_Object *layer = table_object (ent->layer, "LAYER");
+  if (byblock.set && layer && layer == layer0)
+    return byblock.layer;
+  return layer;
+}
+
 // The line width in mm
 static double
 entity_lweight (Dwg_Object_Entity *ent)
@@ -211,10 +232,12 @@ entity_lweight (Dwg_Object_Entity *ent)
   // ByLayer, since R2000
   if (lw == -1 && g_dwg.header.from_version >= R_2000)
     {
-      const Dwg_Object *layer = table_object (ent->layer, "LAYER");
+      const Dwg_Object *layer = entity_layer (ent);
       if (layer && layer->fixedtype == DWG_TYPE_LAYER)
         lw = dxf_cvt_lweight (layer->tio.object->tio.LAYER->linewt);
     }
+  if (lw == -2 && byblock.set)
+    return byblock.lw;
   if (lw < 0)
     return 0.25; // BYBLOCK and the default: reasonable default
   if (lw == 0)
@@ -256,8 +279,15 @@ static void
 entity_rgb (Dwg_Object_Entity *ent, int *r, int *g, int *b)
 {
   const Dwg_Object *layer = NULL;
+  if (ent->color.index == 0 && !(ent->color.flag & 0x80) && byblock.set)
+    {
+      *r = byblock.r;
+      *g = byblock.g;
+      *b = byblock.b;
+      return;
+    }
   if (ent->color.index == 256 && !(ent->color.flag & 0x80))
-    layer = table_object (ent->layer, "LAYER");
+    layer = entity_layer (ent);
   if (layer && layer->fixedtype == DWG_TYPE_LAYER)
     color_rgb (&layer->tio.object->tio.LAYER->color, r, g, b);
   else
@@ -1752,6 +1782,21 @@ output_GRAPHICS (Dwg_Object *obj)
 
 static void output_attribs (Dwg_Object *obj);
 
+// Its block is drawn with the color, lineweight and layer of obj, saved
+// before in *saved.
+static void
+push_byblock (Dwg_Object *obj, Byblock *saved)
+{
+  Dwg_Object_Entity *ent = obj->tio.entity;
+  Byblock next;
+  *saved = byblock;
+  entity_rgb (ent, &next.r, &next.g, &next.b);
+  next.lw = entity_lweight (ent);
+  next.layer = entity_layer (ent);
+  next.set = 1;
+  byblock = next;
+}
+
 // The next shapes are drawn transformed by the matrix (a b c d e f) after
 // the current transformation: in libplot, or in xf while measuring the
 // bounding box. pop_transform undoes it.
@@ -1799,6 +1844,7 @@ draw_insert (Dwg_Object *obj, const BITCODE_H block_header,
   BITCODE_3DPOINT ins_pt;
   double base_x = 0.0, base_y = 0.0, a, b, c, d, k, sn, cs;
   int row, col;
+  Byblock saved_byblock;
 
   if (entity_invisible (obj))
     return;
@@ -1828,6 +1874,7 @@ draw_insert (Dwg_Object *obj, const BITCODE_H block_header,
   b = sn * scale.x;
   c = -k * sn * scale.y;
   d = cs * scale.y;
+  push_byblock (obj, &saved_byblock);
   for (row = 0; row < rows; row++)
     for (col = 0; col < cols; col++)
       {
@@ -1845,6 +1892,7 @@ draw_insert (Dwg_Object *obj, const BITCODE_H block_header,
         pop_transform (saved);
       }
   output_attribs (obj);
+  byblock = saved_byblock;
 }
 
 static void
@@ -1905,6 +1953,7 @@ output_DIMENSION (Dwg_Object *obj)
   Dwg_Entity_DIMENSION_LINEAR *dim = obj->tio.entity->tio.DIMENSION_LINEAR;
   BITCODE_3DPOINT clone, pt;
   double saved[6];
+  Byblock saved_byblock;
   int moved;
   if (entity_invisible (obj) || !dim || !dim->block)
     return;
@@ -1920,9 +1969,11 @@ output_DIMENSION (Dwg_Object *obj)
   moved = pt.x != 0.0 || pt.y != 0.0;
   if (moved)
     push_transform (1.0, 0.0, 0.0, 1.0, pt.x, pt.y, saved);
+  push_byblock (obj, &saved_byblock);
   block_depth++;
   output_BLOCK_HEADER (table_object (dim->block, "BLOCK"));
   block_depth--;
+  byblock = saved_byblock;
   if (moved)
     pop_transform (saved);
 }
@@ -2201,7 +2252,6 @@ output_MLINE (Dwg_Object *obj)
 static void
 output_TOLERANCE (Dwg_Object *obj)
 {
-  Dwg_Data *dwg = obj->parent;
   Dwg_Entity_TOLERANCE *tol = obj->tio.entity->tio.TOLERANCE;
   char *utf8, *plain, *line;
   double angle = 0.0;
@@ -2729,7 +2779,6 @@ output_MULTILEADER (Dwg_Object *obj)
 static void
 output_TABLE (Dwg_Object *obj)
 {
-  Dwg_Data *dwg = obj->parent;
   Dwg_Entity_TABLE *tbl = obj->tio.entity->tio.TABLE;
   double ux = 1.0, uy = 0.0, vx, vy, width = 0.0, height = 0.0, x0, y0;
   BITCODE_BL r, c;
@@ -3209,6 +3258,8 @@ main (int argc, char *argv[])
   {
     BITCODE_H ref = dwg_find_tablehandle (&g_dwg, "DEFPOINTS", "LAYER");
     defpoints = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
+    ref = dwg_find_tablehandle (&g_dwg, "0", "LAYER");
+    layer0 = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
   }
 
   if (!format)
