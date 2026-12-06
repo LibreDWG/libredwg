@@ -4442,7 +4442,10 @@ bit_write_ENC (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
       if ((flag & 0x42) == 0x42)
         bit_write_T (str_dat, color->book_name);
       if (flag & 0x40)
-        bit_write_H (hdl_dat, &(color->handle->handleref)); // => DBCOLOR
+        // json_CMC can set flag 0x40 without a "handle" key, leaving
+        // color->handle NULL (bit_read_ENC always allocates it)
+        bit_write_H (hdl_dat,
+                     color->handle ? &color->handle->handleref : NULL); // => DBCOLOR
     }
 }
 
@@ -5003,7 +5006,7 @@ bit_copy_chain (Bit_Chain *restrict dat, Bit_Chain *restrict tmp_dat)
     benchmarks:
       checked hex2bin:   0.624826 sec (if < >)...
        sscanf hex2bin:	20.150780 sec
-      lookup2 hex2bin:	 0.162167 sec (124x faster)
+      lookup2 hex2bin: 	0.162167 sec (124x faster)
  */
 size_t
 in_hex2bin (unsigned char *restrict dest, char *restrict src, size_t destlen)
