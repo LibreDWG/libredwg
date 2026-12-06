@@ -64,6 +64,7 @@ EXPORT bool dwg_encode_unknown_bits (Bit_Chain *restrict dat,
 void downconvert_TABLE (Dwg_Object *restrict obj);
 void downconvert_TABLESTYLE (Dwg_Object *restrict obj);
 void upconvert_TABLESTYLE (Dwg_Object *restrict obj);
+bool dwg_tablestyle_static_name (const void *restrict name);
 void downconvert_MLEADERSTYLE (Dwg_Object *restrict obj);
 void downconvert_DIMSTYLE (Bit_Chain *restrict dat, Dwg_Object *restrict obj);
 void fix_mtext_hatch (Dwg_Data *restrict dwg);

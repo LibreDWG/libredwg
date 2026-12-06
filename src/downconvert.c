@@ -584,6 +584,16 @@ STATIC_T (cellstyle_name_header, "_HEADER");
 STATIC_T (cellstyle_name_data, "_DATA");
 #undef STATIC_T
 
+// The names set by upconvert_TABLESTYLE are static, and must not be freed.
+bool
+dwg_tablestyle_static_name (const void *restrict name)
+{
+  return name == (const void *)&cellstyle_name_table
+         || name == (const void *)&cellstyle_name_title
+         || name == (const void *)&cellstyle_name_header
+         || name == (const void *)&cellstyle_name_data;
+}
+
 // The cell style borders by edge flags 1: top, 2: right, 4: bottom, 8: left,
 // 0x10: inside vertical, 0x20: inside horizontal. The pre-R2010 rowstyle
 // borders are: top, horizontal inside, bottom, left, vertical inside, right.

@@ -87,13 +87,20 @@
 #    define RETURN_VALUEOUTOFBOUNDS return DWG_ERR_VALUEOUTOFBOUNDS
 #  endif
 
+// The decoder resets the count before the array is allocated. With an
+// importer the array exists already, and must be freed with its count.
+#  ifdef IS_DECODER
+#    define _RESET_OUTOFBOUNDS(lvalue) lvalue = 0
+#  else
+#    define _RESET_OUTOFBOUNDS(lvalue)
+#  endif
 #  ifndef IS_FREE
 #    define VALUEOUTOFBOUNDS(field, maxvalue)                                 \
       if (_IN_RANGE (_obj->field, maxvalue) && _obj->field > maxvalue)        \
         {                                                                     \
           LOG_ERROR ("Invalid %s." #field " %lu", obj ? obj->name : "",       \
                      (unsigned long)_obj->field);                             \
-          _obj->field = 0;                                                    \
+          _RESET_OUTOFBOUNDS (_obj->field);                                   \
           RETURN_VALUEOUTOFBOUNDS;                                            \
         }
 #    define SUB_VALUEOUTOFBOUNDS(o, field, maxvalue)                          \
@@ -101,19 +108,18 @@
         {                                                                     \
           LOG_ERROR ("Invalid %s." #field " %lu", obj ? obj->name : "",       \
                      (unsigned long)_obj->o.field);                           \
-          _obj->o.field = 0;                                                  \
+          _RESET_OUTOFBOUNDS (_obj->o.field);                                 \
           RETURN_VALUEOUTOFBOUNDS;                                            \
         }
 #  else
+/* free all, also what the decoder or an importer accepted above a limit */
 #    define VALUEOUTOFBOUNDS(field, maxvalue)                                 \
-      if (_IN_RANGE (_obj->field, maxvalue) && _obj->field > maxvalue)        \
+      if (0)                                                                  \
         {                                                                     \
-          RETURN_VALUEOUTOFBOUNDS;                                            \
         }
 #    define SUB_VALUEOUTOFBOUNDS(o, field, maxvalue)                          \
-      if (_IN_RANGE (_obj->o.field, maxvalue) && _obj->o.field > maxvalue)    \
+      if (0)                                                                  \
         {                                                                     \
-          RETURN_VALUEOUTOFBOUNDS;                                            \
         }
 #  endif
 
@@ -286,7 +292,7 @@
 #endif
 #ifndef SUB_FIELD_2RD_VECTOR
 #  define SUB_FIELD_2RD_VECTOR(o, name, size, dxf)                            \
-    if (_obj->o.size > 0)                                                     \
+    if (_obj->o.size > 0 && _obj->o.name != NULL)                             \
       {                                                                       \
         for (vcount = 0; vcount < (BITCODE_BL)_obj->o.size; vcount++)         \
           {                                                                   \
@@ -296,7 +302,7 @@
 #endif
 #ifndef SUB_FIELD_3BD_VECTOR
 #  define SUB_FIELD_3BD_VECTOR(o, name, size, dxf)                            \
-    if (_obj->o.size > 0)                                                     \
+    if (_obj->o.size > 0 && _obj->o.name != NULL)                             \
       {                                                                       \
         for (vcount = 0; vcount < (BITCODE_BL)_obj->o.size; vcount++)         \
           {                                                                   \
@@ -841,25 +847,27 @@
 #  define REPEAT_CN(times, name, type)                                        \
     if (_obj->name != NULL)                                                   \
       for (rcount1 = 0; rcount1 < (BITCODE_BL)times; rcount1++)
-// checked with constant times
+// checked with constant times. free does not stop at a count the decoder
+// accepted, it would leak the rest of the object.
+#  ifdef IS_FREE
+#    define _REPEAT_CHKTIMES(times, name, idx)
+#  else
+#    define _REPEAT_CHKTIMES(times, name, idx)                                \
+      if (dat->version >= R_2000 && (BITCODE_BL)(times) > 20000)              \
+        {                                                                     \
+          LOG_ERROR ("Invalid %s." #name " rcount" #idx " %ld", SAFEDXFNAME,  \
+                     (long)(times));                                          \
+          RETURN_VALUEOUTOFBOUNDS;                                            \
+        }
+#  endif
 #  define REPEAT_N(times, name, type)                                         \
-    if (dat->version >= R_2000 && (BITCODE_BL)times > 20000)                  \
-      {                                                                       \
-        LOG_ERROR ("Invalid %s." #name " rcount1 %ld", SAFEDXFNAME,           \
-                   (long)times);                                              \
-        RETURN_VALUEOUTOFBOUNDS;                                              \
-      }                                                                       \
+    _REPEAT_CHKTIMES (times, name, 1)                                         \
     if (_obj->name != NULL)                                                   \
       for (rcount1 = 0; rcount1 < (BITCODE_BL)times; rcount1++)
 
 // checked with var. times
 #  define _REPEAT(times, name, type, idx)                                     \
-    if (dat->version >= R_2000 && (BITCODE_BL)_obj->times > 20000)            \
-      {                                                                       \
-        LOG_ERROR ("Invalid %s." #name " rcount" #idx " %ld", SAFEDXFNAME,    \
-                   (long)_obj->times);                                        \
-        RETURN_VALUEOUTOFBOUNDS;                                              \
-      }                                                                       \
+    _REPEAT_CHKTIMES (_obj->times, name, idx)                                 \
     if (_obj->times > 0 && _obj->name != NULL)                                \
       for (rcount##idx = 0; rcount##idx < (BITCODE_BL)_obj->times;            \
            rcount##idx++)

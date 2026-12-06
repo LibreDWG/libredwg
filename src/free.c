@@ -771,6 +771,9 @@ free_TABLESTYLE_r2010 (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
   FIELD_TV (sty.name, 300);
 }
 
+// in downconvert.c
+bool dwg_tablestyle_static_name (const void *restrict name);
+
 // after upconvert_TABLESTYLE(), from <=R2007: the spec free does not know the
 // r2010 cell styles. Their names are static, the colors have no strings and
 // the text styles are shared with the rowstyles.
@@ -779,7 +782,12 @@ free_TABLESTYLE_upconverted (Dwg_Object *restrict obj)
 {
   Dwg_Object_TABLESTYLE *_obj
       = obj->tio.object ? obj->tio.object->tio.TABLESTYLE : NULL;
-  if (!_obj || !_obj->cellstyles)
+  if (!_obj)
+    return;
+  // With an unknown from_version the spec frees the r2010 fields
+  if (dwg_tablestyle_static_name (_obj->sty.name))
+    _obj->sty.name = NULL;
+  if (!_obj->cellstyles)
     return;
   SUB_FIELD_HANDLE (sty.cellstyle.content_format, text_style, 5, 340);
   for (BITCODE_BL i = 0; i < _obj->num_cellstyles; i++)
@@ -1158,6 +1166,14 @@ free_preR13_object (Dwg_Object *obj)
   return 1;
 }
 
+// The destructor is selected by the type of the allocated struct
+#  define FREE_DISPATCH_TYPE(obj)                                              \
+  (((obj)->fixedtype > 0 && (obj)->fixedtype < 500)                          \
+       ? (int)(obj)->fixedtype                                               \
+       : ((obj)->fixedtype >= 500 && (obj)->type < 500)                      \
+             ? (int)(obj)->fixedtype                                         \
+             : (int)(obj)->type)
+
 // using the global dat
 EXPORT void
 dwg_free_object (Dwg_Object *obj)
@@ -1194,7 +1210,10 @@ dwg_free_object (Dwg_Object *obj)
     free_TABLESTYLE_upconverted (obj);
   if (obj->fixedtype == DWG_TYPE_TABLE && dwg->header.from_version >= R_2010b)
     free_TABLE_r2010 (obj);
-  switch (obj->type)
+  // The struct was allocated by the fixedtype. An imported type may differ:
+  // preR13 types, or a wrong JSON type. A fixed type of a variable class
+  // is freed by the default.
+  switch (FREE_DISPATCH_TYPE (obj))
     {
     case DWG_TYPE_TEXT:
       dwg_free_TEXT (dat, obj);
@@ -1484,7 +1503,7 @@ dwg_free_object_private (Dwg_Object *obj)
   if (obj->tio.object == NULL) // freed or empty
     return;
 
-  switch (obj->type)
+  switch (FREE_DISPATCH_TYPE (obj))
     {
     case DWG_TYPE_TEXT:
       dwg_free_TEXT_private (dat, dat, dat, obj);
