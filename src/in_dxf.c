@@ -9348,6 +9348,24 @@ add_POINTCLOUD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   Dxf_Pair *pair = NULL;
   BITCODE_BL i;
 
+  // a re-read replaces the arrays
+  if (o->source_files)
+    {
+      for (i = 0; i < o->num_source_files; i++)
+        free (o->source_files[i]);
+      free (o->source_files);
+      o->source_files = NULL;
+      o->num_source_files = 0;
+    }
+  if (o->clippings)
+    {
+      for (i = 0; i < o->num_clippings; i++)
+        free (o->clippings[i].vertices);
+      free (o->clippings);
+      o->clippings = NULL;
+      o->num_clippings = 0;
+    }
+
 #  define NEXT_BD(field, dxf)                                                   \
   if (!dxf_next (&pair, dat, dxf, obj->name, #field))                         \
     return pair;                                                              \
@@ -9520,6 +9538,22 @@ add_POINTCLOUDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   Dwg_Data *dwg = obj->parent;
   Dxf_Pair *pair = NULL;
   BITCODE_BL i;
+
+  // a re-read replaces the arrays
+  if (o->croppings)
+    {
+      for (i = 0; i < o->num_croppings; i++)
+        free (o->croppings[i].pts);
+      free (o->croppings);
+      o->croppings = NULL;
+      o->num_croppings = 0;
+    }
+  free (o->invisible_scans);
+  o->invisible_scans = NULL;
+  o->num_invisible_scans = 0;
+  free (o->invisible_regions);
+  o->invisible_regions = NULL;
+  o->num_invisible_regions = 0;
 
   FIELD_BS (class_version, 70);
   FIELD_3BD (extents_min, 10);
@@ -17258,9 +17292,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   else
                     goto start_loop; /* failure */
                 }
-              // with ASSOC2DCONSTRAINTGROUP, ASSOCNETWORK, ASSOCACTION
+              // with ASSOC2DCONSTRAINTGROUP, ASSOCNETWORK, ASSOCACTION.
+              // These free their lists first, a re-read replaces them.
               else if (strstr (obj->name, "ASSOC")
-                       && SUBCLASS_ONCE ("AcDbAssocAction"))
+                       && strEQc (subclass, "AcDbAssocAction"))
                 {
                   dxf_free_pair (pair);
                   pair = dxf_read_pair (dat);
@@ -17277,7 +17312,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     goto start_loop; /* failure */
                 }
               else if (strstr (obj->name, "ASSOC")
-                       && SUBCLASS_ONCE ("AcDbAssocNetwork"))
+                       && strEQc (subclass, "AcDbAssocNetwork"))
                 {
                   dxf_free_pair (pair);
                   pair = dxf_read_pair (dat);

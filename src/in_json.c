@@ -2821,15 +2821,13 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
     {
       LOG_INSANE ("-found %s [%s] %s\n", f->name, f->type,
                   t_typename[t->type]);
-      // a repeated key of an allocated string, vector or array: keep the
-      // first, it would leak
+      // A repeated key of an allocated string, vector or array replaces it:
+      // free the previous so it does not leak. The field is set again below.
       if (f->is_malloc && f->size == sizeof (void *) && strNE (f->type, "H")
           && *(void **)((char *)_obj + f->offset) != NULL)
         {
-          LOG_ERROR ("%s.%s repeated, ignored", name, key);
-          json_advance_unknown (dat, tokens, t->type, 0);
-          JSON_TOKENS_CHECK_OVERFLOW_ERR;
-          return 1; // found
+          free (*(void **)((char *)_obj + f->offset));
+          *(void **)((char *)_obj + f->offset) = NULL;
         }
       if (t->type == JSMN_PRIMITIVE
           && (strEQc (f->type, "BD") || strEQc (f->type, "RD")
