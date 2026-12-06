@@ -2997,6 +2997,48 @@ test_attrib_lock_flags (void)
   free (dat.chain);
   return numfailed ();
 }
+static int
+test_dxf_inherit_polyline_widths (void)
+{
+  static unsigned char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n"
+        "0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+        "0\nPOLYLINE\n5\n40\n100\nAcDbEntity\n8\n0\n100\nAcDb2dPolyline\n"
+        "66\n1\n10\n0\n20\n0\n30\n0\n40\n2.5\n41\n3.5\n"
+        "0\nVERTEX\n5\n41\n330\n40\n100\nAcDbEntity\n8\n0\n"
+        "100\nAcDbVertex\n100\nAcDb2dVertex\n10\n0\n20\n2\n30\n0\n"
+        "0\nVERTEX\n5\n42\n330\n40\n100\nAcDbEntity\n8\n0\n"
+        "100\nAcDbVertex\n100\nAcDb2dVertex\n10\n2\n20\n2\n30\n0\n40\n0\n"
+        "0\nSEQEND\n5\n45\n330\n40\n100\nAcDbEntity\n8\n0\n0\nENDSEC\n0\nEOF"
+        "\n";
+  const double start[2] = { 2.5, 0.0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Data dwg = { 0 };
+  unsigned n = 0;
+
+  failed = 0;
+  dat.chain = dxf;
+  dat.size = sizeof (dxf) - 1;
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = 2;
+  for (BITCODE_BL i = 0; i < dwg.num_objects; i++)
+    if (dwg.object[i].fixedtype == DWG_TYPE_VERTEX_2D)
+      {
+        const Dwg_Entity_VERTEX_2D *v
+            = dwg.object[i].tio.entity->tio.VERTEX_2D;
+        if (n >= ARRAY_SIZE (start) || v->start_width != start[n]
+            || v->end_width != 3.5)
+          fail ("dxf_inherit_polyline_widths: vertex %u got %f, %f", n,
+                v->start_width, v->end_width);
+        n++;
+      }
+  if (n != ARRAY_SIZE (start))
+    fail ("dxf_inherit_polyline_widths: got %u vertices", n);
+  if (!numfailed ())
+    ok ("dxf_inherit_polyline_widths");
+  dwg_free (&dwg);
+  return !!numfailed ();
+}
 
 // The z (30) of the first corner of a SOLID or TRACE is its elevation.
 static int
@@ -4453,6 +4495,7 @@ main (int argc, char *argv[])
   error += test_attrib_lock_flags ();
   error += test_dxf_solid_elevation ();
   error += test_preR13_dxf_blocks_to_r2000 ();
+  error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_write_solid_trace_elevation ();
