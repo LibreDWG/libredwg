@@ -1,5 +1,8 @@
 /* src/config.h.  Generated from cmakeconfig.h.in by cmake.  */
 
+#ifndef CONFIG_H
+#define CONFIG_H 1
+
 /* Defined to 1 on a cmake build */
 #define CMAKE_BUILD 1
 
@@ -413,3 +416,5 @@
 /* Define to the type of an unsigned integer type of width exactly 64 bits if
    such a type exists and the standard includes do not define it. */
 /* #undef uint64_t */
+
+#endif /* CONFIG_H */
