@@ -9625,12 +9625,12 @@ typedef struct _dwg_object_BLOCKXYPARAMETER
 {
   struct _dwg_object_object *parent;
   BLOCK2PTPARAMETER_fields;
-  BITCODE_T x_label;		// DXF 305
-  BITCODE_T x_label_desc;	// DXF 306
-  BITCODE_T y_label;		// DXF 307
-  BITCODE_T y_label_desc;	// DXF 308
-  BITCODE_BD x_value;		// DXF 141
-  BITCODE_BD y_value;		// DXF 142
+  BITCODE_T x_label;		// DXF 306
+  BITCODE_T x_label_desc;	// DXF 308
+  BITCODE_T y_label;		// DXF 305
+  BITCODE_T y_label_desc;	// DXF 307
+  BITCODE_BD x_value;		// DXF 141, horizontal label offset
+  BITCODE_BD y_value;		// DXF 140, vertical label offset
   Dwg_BLOCKPARAMVALUESET x_value_set;
   Dwg_BLOCKPARAMVALUESET y_value_set;
 } Dwg_Object_BLOCKXYPARAMETER;

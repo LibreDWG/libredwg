@@ -3779,12 +3779,12 @@ DWG_OBJECT_END
 DWG_OBJECT (BLOCKXYPARAMETER)
   AcDbBlock2PtParameter_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbBlockXYParameter);
-  FIELD_T (x_label, 305);
-  FIELD_T (x_label_desc, 306);
-  FIELD_T (y_label, 307);
-  FIELD_T (y_label_desc, 308);
-  FIELD_BD (x_value, 142);
-  FIELD_BD (y_value, 141);
+  FIELD_T (y_label, 305);
+  FIELD_T (x_label, 306);
+  FIELD_T (y_label_desc, 307);
+  FIELD_T (x_label_desc, 308);
+  FIELD_BD (x_value, 141);
+  FIELD_BD (y_value, 140);
   DXF {
     AcDbBlockParamValueSet_fields (y_value_set,97,146,176,309);
     AcDbBlockParamValueSet_fields (x_value_set,96,142,175,410);
