@@ -128,9 +128,9 @@ jobs:
         # the full check in distcheck timed out. Only a release tag runs all.
         # A timeout only fails for a release tag, which needs the tarballs.
         case "$GITHUB_REF" in
-          refs/tags/*) make distcheck ;;
+          refs/tags/*) make -j$(nproc) distcheck ;;
           *) rc=0
-             timeout 150m make distcheck \
+             timeout 150m make -j$(nproc) distcheck \
                DISTCHECK_CONFIGURE_FLAGS=--enable-check-less || rc=$?
              if [ $rc -eq 124 ]; then
                echo "::warning::make distcheck timed out after 150 min"
