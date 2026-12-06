@@ -2036,7 +2036,7 @@ encode_template (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   dwg->header.section[sec_id].address = dat->byte;
   dwg->header.section[sec_id].size = 4; // always empty description
   // Template description. Before r2007 AutoCAD writes an empty one as RS 0,
-  // without the zero of the empty SummaryInfo texts.
+  // unlike the empty r2004 SummaryInfo texts (RS 1 and the zero).
   if (dat->version < R_2007 && bit_empty_T (_obj->description))
     bit_write_RS (dat, 0);
   else
