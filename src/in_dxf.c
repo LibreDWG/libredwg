@@ -11544,16 +11544,10 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       LATER_VERSIONS
       {
         Dwg_Data *dwg = obj->parent;
-        size_t length = strlen (pair->value.s.ptr);
-        if (length > 0)
-          {
-            char *u8 = dxf_to_utf8 (dwg, pair->value.s.ptr);
-            rbuf->value.str.u.wdata = bit_utf8_to_TU (u8, 0);
-            dxf_free_utf8 (u8, pair->value.s.ptr);
-          }
-        else // an empty string (AutoCAD r2007+ DXF): not NULL, for
-             // bit_wcs2len
-          rbuf->value.str.u.wdata = (BITCODE_TU)calloc (1, sizeof (uint16_t));
+        size_t length;
+        char *u8 = dxf_to_utf8 (dwg, pair->value.s.ptr);
+        rbuf->value.str.u.wdata = bit_utf8_to_TU (u8, 0);
+        dxf_free_utf8 (u8, pair->value.s.ptr);
         if (!rbuf->value.str.u.wdata)
           goto invalid;
         // the chars, not the UTF-8 bytes
