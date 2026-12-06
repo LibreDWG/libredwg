@@ -31,7 +31,7 @@
  *   the *SURFACEs, and the proxy graphics of all others.
  * TODO: SHAPE (needs its shx), HATCH patterns, VIEWPORT contents, block
  *       MULTILEADERs, merged TABLE cells, rich text, ltype, ltype_scale,
- *       BYLAYER and BYBLOCK colors, PLINE widths.
+ *       BYBLOCK colors.
  */
 
 #define _GNU_SOURCE /* make musl expose strcasestr */
@@ -206,38 +206,62 @@ entity_invisible (Dwg_Object *obj)
 static double
 entity_lweight (Dwg_Object_Entity *ent)
 {
-  // TODO: resolve BYLAYER 256, see above.
   // dxf_cvt_lweight gives 100ths of a mm; mm is lw/100, not lw/1000.
   int lw = dxf_cvt_lweight (ent->linewt);
+  // ByLayer, since R2000
+  if (lw == -1 && g_dwg.header.from_version >= R_2000)
+    {
+      const Dwg_Object *layer = table_object (ent->layer, "LAYER");
+      if (layer && layer->fixedtype == DWG_TYPE_LAYER)
+        lw = dxf_cvt_lweight (layer->tio.object->tio.LAYER->linewt);
+    }
   if (lw < 0)
-    return 0.25; // BYLAYER/BYBLOCK: reasonable default
+    return 0.25; // BYBLOCK and the default: reasonable default
   if (lw == 0)
     return 0.13; // thinnest line
   return (double)lw * 0.01;
 }
 
-// The color of an entity as 0..255 r, g, b. White (7) is black on paper.
+// A color as 0..255 r, g, b. White (7) is black on paper. Since R2004 the
+// color of a layer is in rgb: 0xc3 and its index, or 0xc2 and a true color.
 static void
-entity_rgb (Dwg_Object_Entity *ent, int *r, int *g, int *b)
+color_rgb (const Dwg_Color *color, int *r, int *g, int *b)
 {
+  int index = color->index;
   // TODO: alpha?
   *r = *g = *b = 0;
-  if (ent->color.flag & 0x80 && !(ent->color.flag & 0x40))
+  if ((color->flag & 0x80 && !(color->flag & 0x40)) || color->method == 0xc2)
     {
-      *r = (ent->color.rgb >> 16) & 0xff;
-      *g = (ent->color.rgb >> 8) & 0xff;
-      *b = ent->color.rgb & 0xff;
+      *r = (color->rgb >> 16) & 0xff;
+      *g = (color->rgb >> 8) & 0xff;
+      *b = color->rgb & 0xff;
+      return;
     }
-  else if (ent->color.index >= 1 && ent->color.index < 256
-           && ent->color.index != 7)
+  if (color->method == 0xc3)
+    index = color->rgb & 0xff;
+  if (index < 0) // the color of a layer that is off
+    index = -index;
+  if (index >= 1 && index < 256 && index != 7)
     {
-      const Dwg_RGB_Palette *palette = dwg_rgb_palette ();
-      const Dwg_RGB_Palette *rgb = &palette[ent->color.index];
+      const Dwg_RGB_Palette *rgb = &dwg_rgb_palette ()[index];
       *r = rgb->r;
       *g = rgb->g;
       *b = rgb->b;
     }
   // 0 ByBlock, 256 ByLayer, 7: black
+}
+
+// The color of an entity: its own, or ByLayer the one of its layer
+static void
+entity_rgb (Dwg_Object_Entity *ent, int *r, int *g, int *b)
+{
+  const Dwg_Object *layer = NULL;
+  if (ent->color.index == 256 && !(ent->color.flag & 0x80))
+    layer = table_object (ent->layer, "LAYER");
+  if (layer && layer->fixedtype == DWG_TYPE_LAYER)
+    color_rgb (&layer->tio.object->tio.LAYER->color, r, g, b);
+  else
+    color_rgb (&ent->color, r, g, b);
 }
 
 static void
