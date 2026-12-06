@@ -2291,10 +2291,11 @@ bit_embed_TU (BITCODE_TU restrict wstr)
 
 /* Write single-byte text of a known length.
    Starting with r2004 as writer (not target version) acad always
-   writes a terminating zero, and includes it in the length. */
+   writes a terminating zero, and includes it in the length. With zero,
+   since r13 a non-empty string is written so. */
 static void
 bit_write_TV_len (Bit_Chain *restrict dat, const char *restrict chain,
-                  size_t length)
+                  size_t length, const bool zero)
 {
   size_t i;
   if (length > UINT16_MAX - 1)
@@ -2309,13 +2310,13 @@ bit_write_TV_len (Bit_Chain *restrict dat, const char *restrict chain,
     bit_write_RS (dat, (BITCODE_RS)length);
   // r2004+ writer apps include the trailing NUL in the length;
   // pre-r2004 (incl. r2000) lengths must equal strlen exactly
-  else if (dat->version >= R_2004 && length)
+  else if (zero && length)
     bit_write_BS (dat, (BITCODE_BS)(length + 1)); // TV-ZERO
   else
     bit_write_BS (dat, (BITCODE_BS)length);
   for (i = 0; i < length; i++)
     bit_write_RC (dat, (unsigned char)chain[i]);
-  if (dat->version >= R_2004 && length)
+  if (dat->version >= R_13b1 && zero && length)
     bit_write_RC (dat, 0);
 }
 
@@ -2324,20 +2325,26 @@ bit_write_TV_len (Bit_Chain *restrict dat, const char *restrict chain,
 void
 bit_write_TV_cstr (Bit_Chain *restrict dat, const char *restrict chain)
 {
-  bit_write_TV_len (dat, chain, chain ? strlen (chain) : 0);
+  bit_write_TV_len (dat, chain, chain ? strlen (chain) : 0,
+                    dat->version >= R_2004);
 }
 
 /** Write single-byte text in the DWG codepage. Converts to it if needed.
+    The texts of an r2007+ DWG are written with the terminating zero, also
+    to r2000 and older, as AutoCAD saves them.
  */
 void
 bit_write_TV (Bit_Chain *restrict dat, const BITCODE_TV restrict s)
 {
+  const bool zero
+      = dat->version >= R_2004
+        || (dat->from_version >= R_2007 && !(dat->opts & DWG_OPTS_IN));
   char *tv = bit_T_to_TV (s, dat->codepage);
   if (s && tv == s->str)
-    bit_write_TV_len (dat, tv, s->len);
+    bit_write_TV_len (dat, tv, s->len, zero);
   else
     {
-      bit_write_TV_cstr (dat, tv);
+      bit_write_TV_len (dat, tv, tv ? strlen (tv) : 0, zero);
       free (tv);
     }
 }
