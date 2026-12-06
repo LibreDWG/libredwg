@@ -17527,6 +17527,8 @@ static const Dwg_DYNAPI_field _dwg_BLOCKSCALEACTION_fields[] = {
     0,0,0, 280 },
   { "base_pt",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_object_BLOCKSCALEACTION, base_pt),
     1,0,0, 1012 },
+  { "scale_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_BLOCKSCALEACTION, scale_type),
+    0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_BLOCKSTRETCHACTION: (sorted by offset) */

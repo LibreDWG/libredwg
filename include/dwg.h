@@ -9663,6 +9663,7 @@ typedef struct _dwg_object_BLOCKSCALEACTION
 {
   struct _dwg_object_object *parent;
   BLOCKACTION_WITHBASEPT_fields(5);
+  BITCODE_RC scale_type; // 0 XY, 1 X, 2 Y
 } Dwg_Object_BLOCKSCALEACTION;
 
 typedef struct _dwg_BLOCKSTRETCHACTION_handles {

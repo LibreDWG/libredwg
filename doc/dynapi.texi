@@ -27807,6 +27807,8 @@ Dwg_BLOCKACTION_connectionpts
 B,	DXF 280
 @item base_pt
 3BD,	DXF 1012
+@item scale_type
+RC
 
 @end vtable
 @end indentedblock

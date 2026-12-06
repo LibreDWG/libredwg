@@ -44972,6 +44972,21 @@ static int test_BLOCKSCALEACTION (const Dwg_Object *obj)
     else
         fail ("BLOCKSCALEACTION.parent [struct _dwg_object_object*]");
   }
+  {
+    BITCODE_RC scale_type;
+    if (dwg_dynapi_entity_value (blockscaleaction, "BLOCKSCALEACTION", "scale_type", &scale_type, NULL)
+        && scale_type == blockscaleaction->scale_type)
+      pass ();
+    else
+      fail ("BLOCKSCALEACTION.scale_type [RC] %u != %u", blockscaleaction->scale_type, scale_type);
+    scale_type++;
+    if (dwg_dynapi_entity_set_value (blockscaleaction, "BLOCKSCALEACTION", "scale_type", &scale_type, 0)
+        && scale_type == blockscaleaction->scale_type)
+      pass ();
+    else
+      fail ("BLOCKSCALEACTION.scale_type [RC] set+1 %u != %u", blockscaleaction->scale_type, scale_type);
+    blockscaleaction->scale_type--;
+  }
   if (failed && (is_class_unstable ("BLOCKSCALEACTION") || is_class_debugging ("BLOCKSCALEACTION")))
     {
       ok ("%s failed %d tests (TODO unstable)", "BLOCKSCALEACTION", failed);
