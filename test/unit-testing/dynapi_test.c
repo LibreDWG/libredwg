@@ -12167,6 +12167,589 @@ static int test_FLIPPARAMETERENTITY (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_GEOMAPIMAGE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Entity *restrict obj_obj = obj->tio.entity;
+  Dwg_Entity_GEOMAPIMAGE *restrict geomapimage = obj->tio.entity->tio.GEOMAPIMAGE;
+  failed = 0;
+  if (!obj_obj || !geomapimage)
+    {
+      fail ("NULL GEOMAPIMAGE");
+      return 1;
+    }
+  {
+    BITCODE_CMC attribution_color;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "attribution_color", &attribution_color, NULL)
+        && !memcmp (&attribution_color, &geomapimage->attribution_color, sizeof (BITCODE_CMC)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.attribution_color [CMC]");
+  }
+  {
+    BITCODE_3BD attribution_pt;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "attribution_pt", &attribution_pt, NULL)
+        && !memcmp (&attribution_pt, &geomapimage->attribution_pt, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.attribution_pt [3BD]");
+  }
+  {
+    BITCODE_T* attribution_strings;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_attribution_strings", &count, NULL)
+        && dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "attribution_strings", &attribution_strings, NULL)
+        && attribution_strings == geomapimage->attribution_strings)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.attribution_strings [T*] * %u num_attribution_strings", count);
+  }
+  {
+    BITCODE_BD attribution_text_size;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "attribution_text_size", &attribution_text_size, NULL)
+        && attribution_text_size == geomapimage->attribution_text_size)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.attribution_text_size [BD] %g != %g", geomapimage->attribution_text_size, attribution_text_size);
+    attribution_text_size++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "attribution_text_size", &attribution_text_size, 0)
+        && attribution_text_size == geomapimage->attribution_text_size)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.attribution_text_size [BD] set+1 %g != %g", geomapimage->attribution_text_size, attribution_text_size);
+    geomapimage->attribution_text_size--;
+  }
+  {
+    BITCODE_RC brightness;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "brightness", &brightness, NULL)
+        && brightness == geomapimage->brightness)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.brightness [RC] %u != %u", geomapimage->brightness, brightness);
+    brightness++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "brightness", &brightness, 0)
+        && brightness == geomapimage->brightness)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.brightness [RC] set+1 %u != %u", geomapimage->brightness, brightness);
+    geomapimage->brightness--;
+  }
+  {
+    BITCODE_BL class_version;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "class_version", &class_version, NULL)
+        && class_version == geomapimage->class_version)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.class_version [BL] %u != %u", geomapimage->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "class_version", &class_version, 0)
+        && class_version == geomapimage->class_version)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.class_version [BL] set+1 %u != %u", geomapimage->class_version, class_version);
+    geomapimage->class_version--;
+  }
+  {
+    BITCODE_BS clip_boundary_type;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "clip_boundary_type", &clip_boundary_type, NULL)
+        && clip_boundary_type == geomapimage->clip_boundary_type)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clip_boundary_type [BS] %hu != %hu", geomapimage->clip_boundary_type, clip_boundary_type);
+    clip_boundary_type++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "clip_boundary_type", &clip_boundary_type, 0)
+        && clip_boundary_type == geomapimage->clip_boundary_type)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clip_boundary_type [BS] set+1 %hu != %hu", geomapimage->clip_boundary_type, clip_boundary_type);
+    geomapimage->clip_boundary_type--;
+  }
+  {
+    BITCODE_B clip_mode;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "clip_mode", &clip_mode, NULL)
+        && clip_mode == geomapimage->clip_mode)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clip_mode [B] " FORMAT_B " != " FORMAT_B "", geomapimage->clip_mode, clip_mode);
+    clip_mode++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "clip_mode", &clip_mode, 0)
+        && clip_mode == geomapimage->clip_mode)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clip_mode [B] set+1 " FORMAT_B " != " FORMAT_B "", geomapimage->clip_mode, clip_mode);
+    geomapimage->clip_mode--;
+  }
+  {
+    BITCODE_2RD* clip_verts;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_clip_verts", &count, NULL)
+        && dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "clip_verts", &clip_verts, NULL)
+        && clip_verts == geomapimage->clip_verts)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clip_verts [2RD*] * %u num_clip_verts", count);
+  }
+  {
+    BITCODE_B clipping;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "clipping", &clipping, NULL)
+        && clipping == geomapimage->clipping)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clipping [B] " FORMAT_B " != " FORMAT_B "", geomapimage->clipping, clipping);
+    clipping++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "clipping", &clipping, 0)
+        && clipping == geomapimage->clipping)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.clipping [B] set+1 " FORMAT_B " != " FORMAT_B "", geomapimage->clipping, clipping);
+    geomapimage->clipping--;
+  }
+  {
+    BITCODE_RC contrast;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "contrast", &contrast, NULL)
+        && contrast == geomapimage->contrast)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.contrast [RC] %u != %u", geomapimage->contrast, contrast);
+    contrast++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "contrast", &contrast, 0)
+        && contrast == geomapimage->contrast)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.contrast [RC] set+1 %u != %u", geomapimage->contrast, contrast);
+    geomapimage->contrast--;
+  }
+  {
+    BITCODE_BS display_props;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "display_props", &display_props, NULL)
+        && display_props == geomapimage->display_props)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.display_props [BS] %hu != %hu", geomapimage->display_props, display_props);
+    display_props++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "display_props", &display_props, 0)
+        && display_props == geomapimage->display_props)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.display_props [BS] set+1 %hu != %hu", geomapimage->display_props, display_props);
+    geomapimage->display_props--;
+  }
+  {
+    BITCODE_RC fade;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "fade", &fade, NULL)
+        && fade == geomapimage->fade)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.fade [RC] %u != %u", geomapimage->fade, fade);
+    fade++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "fade", &fade, 0)
+        && fade == geomapimage->fade)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.fade [RC] set+1 %u != %u", geomapimage->fade, fade);
+    geomapimage->fade--;
+  }
+  {
+    BITCODE_RC geoimage_brightness;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_brightness", &geoimage_brightness, NULL)
+        && geoimage_brightness == geomapimage->geoimage_brightness)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geoimage_brightness [RC] %u != %u", geomapimage->geoimage_brightness, geoimage_brightness);
+    geoimage_brightness++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_brightness", &geoimage_brightness, 0)
+        && geoimage_brightness == geomapimage->geoimage_brightness)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geoimage_brightness [RC] set+1 %u != %u", geomapimage->geoimage_brightness, geoimage_brightness);
+    geomapimage->geoimage_brightness--;
+  }
+  {
+    BITCODE_RC geoimage_contrast;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_contrast", &geoimage_contrast, NULL)
+        && geoimage_contrast == geomapimage->geoimage_contrast)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geoimage_contrast [RC] %u != %u", geomapimage->geoimage_contrast, geoimage_contrast);
+    geoimage_contrast++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_contrast", &geoimage_contrast, 0)
+        && geoimage_contrast == geomapimage->geoimage_contrast)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geoimage_contrast [RC] set+1 %u != %u", geomapimage->geoimage_contrast, geoimage_contrast);
+    geomapimage->geoimage_contrast--;
+  }
+  {
+    BITCODE_RC geoimage_fade;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_fade", &geoimage_fade, NULL)
+        && geoimage_fade == geomapimage->geoimage_fade)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geoimage_fade [RC] %u != %u", geomapimage->geoimage_fade, geoimage_fade);
+    geoimage_fade++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_fade", &geoimage_fade, 0)
+        && geoimage_fade == geomapimage->geoimage_fade)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geoimage_fade [RC] set+1 %u != %u", geomapimage->geoimage_fade, geoimage_fade);
+    geomapimage->geoimage_fade--;
+  }
+  {
+    BITCODE_BS geomap_class_version;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geomap_class_version", &geomap_class_version, NULL)
+        && geomap_class_version == geomapimage->geomap_class_version)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geomap_class_version [BS] %hu != %hu", geomapimage->geomap_class_version, geomap_class_version);
+    geomap_class_version++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geomap_class_version", &geomap_class_version, 0)
+        && geomap_class_version == geomapimage->geomap_class_version)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geomap_class_version [BS] set+1 %hu != %hu", geomapimage->geomap_class_version, geomap_class_version);
+    geomapimage->geomap_class_version--;
+  }
+  {
+    BITCODE_BS geomap_clip_boundary_type;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geomap_clip_boundary_type", &geomap_clip_boundary_type, NULL)
+        && geomap_clip_boundary_type == geomapimage->geomap_clip_boundary_type)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geomap_clip_boundary_type [BS] %hu != %hu", geomapimage->geomap_clip_boundary_type, geomap_clip_boundary_type);
+    geomap_clip_boundary_type++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geomap_clip_boundary_type", &geomap_clip_boundary_type, 0)
+        && geomap_clip_boundary_type == geomapimage->geomap_clip_boundary_type)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geomap_clip_boundary_type [BS] set+1 %hu != %hu", geomapimage->geomap_clip_boundary_type, geomap_clip_boundary_type);
+    geomapimage->geomap_clip_boundary_type--;
+  }
+  {
+    BITCODE_2RD* geomap_clip_verts;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_geomap_clip_verts", &count, NULL)
+        && dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geomap_clip_verts", &geomap_clip_verts, NULL)
+        && geomap_clip_verts == geomapimage->geomap_clip_verts)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.geomap_clip_verts [2RD*] * %u num_geomap_clip_verts", count);
+  }
+  {
+    BITCODE_H geomap_imagedef;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geomap_imagedef", &geomap_imagedef, NULL)
+        && !memcmp (&geomap_imagedef, &geomapimage->geomap_imagedef, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.geomap_imagedef [H]");
+  }
+  {
+    BITCODE_3BD image_bottom_left_pt;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_bottom_left_pt", &image_bottom_left_pt, NULL)
+        && !memcmp (&image_bottom_left_pt, &geomapimage->image_bottom_left_pt, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.image_bottom_left_pt [3BD]");
+  }
+  {
+    BITCODE_TF image_data;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_data", &image_data, NULL)
+        && !memcmp (&image_data, &geomapimage->image_data, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.image_data [TF]");
+  }
+  {
+    BITCODE_BL image_data_size;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_data_size", &image_data_size, NULL)
+        && image_data_size == geomapimage->image_data_size)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_data_size [BL] %u != %u", geomapimage->image_data_size, image_data_size);
+    image_data_size++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_data_size", &image_data_size, 0)
+        && image_data_size == geomapimage->image_data_size)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_data_size [BL] set+1 %u != %u", geomapimage->image_data_size, image_data_size);
+    geomapimage->image_data_size--;
+  }
+  {
+    BITCODE_BD image_height;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_height", &image_height, NULL)
+        && image_height == geomapimage->image_height)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_height [BD] %g != %g", geomapimage->image_height, image_height);
+    image_height++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_height", &image_height, 0)
+        && image_height == geomapimage->image_height)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_height [BD] set+1 %g != %g", geomapimage->image_height, image_height);
+    geomapimage->image_height--;
+  }
+  {
+    BITCODE_BL image_pixel_height;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_pixel_height", &image_pixel_height, NULL)
+        && image_pixel_height == geomapimage->image_pixel_height)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_pixel_height [BL] %u != %u", geomapimage->image_pixel_height, image_pixel_height);
+    image_pixel_height++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_pixel_height", &image_pixel_height, 0)
+        && image_pixel_height == geomapimage->image_pixel_height)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_pixel_height [BL] set+1 %u != %u", geomapimage->image_pixel_height, image_pixel_height);
+    geomapimage->image_pixel_height--;
+  }
+  {
+    BITCODE_BL image_pixel_width;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_pixel_width", &image_pixel_width, NULL)
+        && image_pixel_width == geomapimage->image_pixel_width)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_pixel_width [BL] %u != %u", geomapimage->image_pixel_width, image_pixel_width);
+    image_pixel_width++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_pixel_width", &image_pixel_width, 0)
+        && image_pixel_width == geomapimage->image_pixel_width)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_pixel_width [BL] set+1 %u != %u", geomapimage->image_pixel_width, image_pixel_width);
+    geomapimage->image_pixel_width--;
+  }
+  {
+    BITCODE_2RD image_size;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_size", &image_size, NULL)
+        && !memcmp (&image_size, &geomapimage->image_size, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.image_size [2RD]");
+  }
+  {
+    BITCODE_BD image_width;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_width", &image_width, NULL)
+        && image_width == geomapimage->image_width)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_width [BD] %g != %g", geomapimage->image_width, image_width);
+    image_width++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_width", &image_width, 0)
+        && image_width == geomapimage->image_width)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.image_width [BD] set+1 %g != %g", geomapimage->image_width, image_width);
+    geomapimage->image_width--;
+  }
+  {
+    BITCODE_H imagedef;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "imagedef", &imagedef, NULL)
+        && !memcmp (&imagedef, &geomapimage->imagedef, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.imagedef [H]");
+  }
+  {
+    BITCODE_H imagedefreactor;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "imagedefreactor", &imagedefreactor, NULL)
+        && !memcmp (&imagedefreactor, &geomapimage->imagedefreactor, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.imagedefreactor [H]");
+  }
+  {
+    BITCODE_B is_out_of_date;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "is_out_of_date", &is_out_of_date, NULL)
+        && is_out_of_date == geomapimage->is_out_of_date)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.is_out_of_date [B] " FORMAT_B " != " FORMAT_B "", geomapimage->is_out_of_date, is_out_of_date);
+    is_out_of_date++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "is_out_of_date", &is_out_of_date, 0)
+        && is_out_of_date == geomapimage->is_out_of_date)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.is_out_of_date [B] set+1 " FORMAT_B " != " FORMAT_B "", geomapimage->is_out_of_date, is_out_of_date);
+    geomapimage->is_out_of_date--;
+  }
+  {
+    BITCODE_RC lod;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "lod", &lod, NULL)
+        && lod == geomapimage->lod)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.lod [RC] %u != %u", geomapimage->lod, lod);
+    lod++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "lod", &lod, 0)
+        && lod == geomapimage->lod)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.lod [RC] set+1 %u != %u", geomapimage->lod, lod);
+    geomapimage->lod--;
+  }
+  {
+    BITCODE_RC map_type;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "map_type", &map_type, NULL)
+        && map_type == geomapimage->map_type)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.map_type [RC] %u != %u", geomapimage->map_type, map_type);
+    map_type++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "map_type", &map_type, 0)
+        && map_type == geomapimage->map_type)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.map_type [RC] set+1 %u != %u", geomapimage->map_type, map_type);
+    geomapimage->map_type--;
+  }
+  {
+    BITCODE_BL num_attribution_strings;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_attribution_strings", &num_attribution_strings, NULL)
+        && num_attribution_strings == geomapimage->num_attribution_strings)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_attribution_strings [BL] %u != %u", geomapimage->num_attribution_strings, num_attribution_strings);
+    num_attribution_strings++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "num_attribution_strings", &num_attribution_strings, 0)
+        && num_attribution_strings == geomapimage->num_attribution_strings)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_attribution_strings [BL] set+1 %u != %u", geomapimage->num_attribution_strings, num_attribution_strings);
+    geomapimage->num_attribution_strings--;
+  }
+  {
+    BITCODE_BL num_clip_verts;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_clip_verts", &num_clip_verts, NULL)
+        && num_clip_verts == geomapimage->num_clip_verts)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_clip_verts [BL] %u != %u", geomapimage->num_clip_verts, num_clip_verts);
+    num_clip_verts++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "num_clip_verts", &num_clip_verts, 0)
+        && num_clip_verts == geomapimage->num_clip_verts)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_clip_verts [BL] set+1 %u != %u", geomapimage->num_clip_verts, num_clip_verts);
+    geomapimage->num_clip_verts--;
+  }
+  {
+    BITCODE_BL num_geomap_clip_verts;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_geomap_clip_verts", &num_geomap_clip_verts, NULL)
+        && num_geomap_clip_verts == geomapimage->num_geomap_clip_verts)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_geomap_clip_verts [BL] %u != %u", geomapimage->num_geomap_clip_verts, num_geomap_clip_verts);
+    num_geomap_clip_verts++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "num_geomap_clip_verts", &num_geomap_clip_verts, 0)
+        && num_geomap_clip_verts == geomapimage->num_geomap_clip_verts)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_geomap_clip_verts [BL] set+1 %u != %u", geomapimage->num_geomap_clip_verts, num_geomap_clip_verts);
+    geomapimage->num_geomap_clip_verts--;
+  }
+  {
+    BITCODE_BL num_vertices;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_vertices", &num_vertices, NULL)
+        && num_vertices == geomapimage->num_vertices)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_vertices [BL] %u != %u", geomapimage->num_vertices, num_vertices);
+    num_vertices++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "num_vertices", &num_vertices, 0)
+        && num_vertices == geomapimage->num_vertices)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.num_vertices [BL] set+1 %u != %u", geomapimage->num_vertices, num_vertices);
+    geomapimage->num_vertices--;
+  }
+  {
+    struct _dwg_object_entity* parent;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "parent", &parent, NULL)
+        && !memcmp (&parent, &geomapimage->parent, sizeof (struct _dwg_object_entity*)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.parent [struct _dwg_object_entity*]");
+  }
+  {
+    BITCODE_3BD pt0;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "pt0", &pt0, NULL)
+        && !memcmp (&pt0, &geomapimage->pt0, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.pt0 [3BD]");
+  }
+  {
+    BITCODE_RC resolution;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "resolution", &resolution, NULL)
+        && resolution == geomapimage->resolution)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.resolution [RC] %u != %u", geomapimage->resolution, resolution);
+    resolution++;
+    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "resolution", &resolution, 0)
+        && resolution == geomapimage->resolution)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.resolution [RC] set+1 %u != %u", geomapimage->resolution, resolution);
+    geomapimage->resolution--;
+  }
+  {
+    BITCODE_3BD u_pixel;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "u_pixel", &u_pixel, NULL)
+        && !memcmp (&u_pixel, &geomapimage->u_pixel, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.u_pixel [3BD]");
+  }
+  {
+    BITCODE_3BD uvec;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "uvec", &uvec, NULL)
+        && !memcmp (&uvec, &geomapimage->uvec, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.uvec [3BD]");
+  }
+  {
+    BITCODE_3BD v_pixel;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "v_pixel", &v_pixel, NULL)
+        && !memcmp (&v_pixel, &geomapimage->v_pixel, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.v_pixel [3BD]");
+  }
+  {
+    BITCODE_3BD* vertices;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "num_vertices", &count, NULL)
+        && dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "vertices", &vertices, NULL)
+        && vertices == geomapimage->vertices)
+      pass ();
+    else
+      fail ("GEOMAPIMAGE.vertices [3BD*] * %u num_vertices", count);
+  }
+  {
+    BITCODE_H viewport;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "viewport", &viewport, NULL)
+        && !memcmp (&viewport, &geomapimage->viewport, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.viewport [H]");
+  }
+  {
+    BITCODE_3BD vvec;
+    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "vvec", &vvec, NULL)
+        && !memcmp (&vvec, &geomapimage->vvec, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("GEOMAPIMAGE.vvec [3BD]");
+  }
+  if (failed && (is_class_unstable ("GEOMAPIMAGE") || is_class_debugging ("GEOMAPIMAGE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "GEOMAPIMAGE", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_GEOPOSITIONMARKER (const Dwg_Object *obj)
 {
   int error = 0;
@@ -16420,6 +17003,21 @@ static int test_MESH (const Dwg_Object *obj)
     mesh->num_subdiv_vertex--;
   }
   {
+    BITCODE_BL num_subent_overrides;
+    if (dwg_dynapi_entity_value (mesh, "MESH", "num_subent_overrides", &num_subent_overrides, NULL)
+        && num_subent_overrides == mesh->num_subent_overrides)
+      pass ();
+    else
+      fail ("MESH.num_subent_overrides [BL] %u != %u", mesh->num_subent_overrides, num_subent_overrides);
+    num_subent_overrides++;
+    if (dwg_dynapi_entity_set_value (mesh, "MESH", "num_subent_overrides", &num_subent_overrides, 0)
+        && num_subent_overrides == mesh->num_subent_overrides)
+      pass ();
+    else
+      fail ("MESH.num_subent_overrides [BL] set+1 %u != %u", mesh->num_subent_overrides, num_subent_overrides);
+    mesh->num_subent_overrides--;
+  }
+  {
     BITCODE_BL num_vertex;
     if (dwg_dynapi_entity_value (mesh, "MESH", "num_vertex", &num_vertex, NULL)
         && num_vertex == mesh->num_vertex)
@@ -16453,34 +17051,14 @@ static int test_MESH (const Dwg_Object *obj)
       fail ("MESH.subdiv_vertex [3DPOINT*] * %u num_subdiv_vertex", count);
   }
   {
-    BITCODE_B unknown_b1;
-    if (dwg_dynapi_entity_value (mesh, "MESH", "unknown_b1", &unknown_b1, NULL)
-        && unknown_b1 == mesh->unknown_b1)
+    Dwg_MESH_subent_override* subent_overrides;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (mesh, "MESH", "num_subent_overrides", &count, NULL)
+        && dwg_dynapi_entity_value (mesh, "MESH", "subent_overrides", &subent_overrides, NULL)
+        && subent_overrides == mesh->subent_overrides)
       pass ();
     else
-      fail ("MESH.unknown_b1 [B] " FORMAT_B " != " FORMAT_B "", mesh->unknown_b1, unknown_b1);
-    unknown_b1++;
-    if (dwg_dynapi_entity_set_value (mesh, "MESH", "unknown_b1", &unknown_b1, 0)
-        && unknown_b1 == mesh->unknown_b1)
-      pass ();
-    else
-      fail ("MESH.unknown_b1 [B] set+1 " FORMAT_B " != " FORMAT_B "", mesh->unknown_b1, unknown_b1);
-    mesh->unknown_b1--;
-  }
-  {
-    BITCODE_B unknown_b2;
-    if (dwg_dynapi_entity_value (mesh, "MESH", "unknown_b2", &unknown_b2, NULL)
-        && unknown_b2 == mesh->unknown_b2)
-      pass ();
-    else
-      fail ("MESH.unknown_b2 [B] " FORMAT_B " != " FORMAT_B "", mesh->unknown_b2, unknown_b2);
-    unknown_b2++;
-    if (dwg_dynapi_entity_set_value (mesh, "MESH", "unknown_b2", &unknown_b2, 0)
-        && unknown_b2 == mesh->unknown_b2)
-      pass ();
-    else
-      fail ("MESH.unknown_b2 [B] set+1 " FORMAT_B " != " FORMAT_B "", mesh->unknown_b2, unknown_b2);
-    mesh->unknown_b2--;
+      fail ("MESH.subent_overrides [Dwg_MESH_subent_override*] * %u num_subent_overrides", count);
   }
   {
     BITCODE_3DPOINT* vertex;
@@ -16873,6 +17451,21 @@ static int test_MPOLYGON (const Dwg_Object *obj)
     mpolygon->angle--;
   }
   {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "class_version", &class_version, NULL)
+        && class_version == mpolygon->class_version)
+      pass ();
+    else
+      fail ("MPOLYGON.class_version [BS] %hu != %hu", mpolygon->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "class_version", &class_version, 0)
+        && class_version == mpolygon->class_version)
+      pass ();
+    else
+      fail ("MPOLYGON.class_version [BS] set+1 %hu != %hu", mpolygon->class_version, class_version);
+    mpolygon->class_version--;
+  }
+  {
     Dwg_HATCH_Color* colors;
     BITCODE_BL count = 0;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_colors", &count, NULL)
@@ -16891,6 +17484,16 @@ static int test_MPOLYGON (const Dwg_Object *obj)
       pass ();
     else
       fail ("MPOLYGON.deflines [Dwg_HATCH_DefLine*] * %u num_deflines", count);
+  }
+  {
+    Dwg_MPOLYGON_Loop* degenerate_loops;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_degenerate_loops", &count, NULL)
+        && dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "degenerate_loops", &degenerate_loops, NULL)
+        && degenerate_loops == mpolygon->degenerate_loops)
+      pass ();
+    else
+      fail ("MPOLYGON.degenerate_loops [Dwg_MPOLYGON_Loop*] * %u num_degenerate_loops", count);
   }
   {
     BITCODE_B double_flag;
@@ -16993,29 +17596,6 @@ static int test_MPOLYGON (const Dwg_Object *obj)
     mpolygon->gradient_tint--;
   }
   {
-    BITCODE_CMC hatch_color;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "hatch_color", &hatch_color, NULL)
-        && !memcmp (&hatch_color, &mpolygon->hatch_color, sizeof (BITCODE_CMC)))
-        pass ();
-    else
-        fail ("MPOLYGON.hatch_color [CMC]");
-  }
-  {
-    BITCODE_B is_associative;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "is_associative", &is_associative, NULL)
-        && is_associative == mpolygon->is_associative)
-      pass ();
-    else
-      fail ("MPOLYGON.is_associative [B] " FORMAT_B " != " FORMAT_B "", mpolygon->is_associative, is_associative);
-    is_associative++;
-    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "is_associative", &is_associative, 0)
-        && is_associative == mpolygon->is_associative)
-      pass ();
-    else
-      fail ("MPOLYGON.is_associative [B] set+1 " FORMAT_B " != " FORMAT_B "", mpolygon->is_associative, is_associative);
-    mpolygon->is_associative--;
-  }
-  {
     BITCODE_BL is_gradient_fill;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "is_gradient_fill", &is_gradient_fill, NULL)
         && is_gradient_fill == mpolygon->is_gradient_fill)
@@ -17046,6 +17626,16 @@ static int test_MPOLYGON (const Dwg_Object *obj)
     mpolygon->is_solid_fill--;
   }
   {
+    Dwg_MPOLYGON_Loop* loops;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_loops", &count, NULL)
+        && dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "loops", &loops, NULL)
+        && loops == mpolygon->loops)
+      pass ();
+    else
+      fail ("MPOLYGON.loops [Dwg_MPOLYGON_Loop*] * %u num_loops", count);
+  }
+  {
     BITCODE_T name;
     if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "name", &name, NULL)
         && name
@@ -17061,21 +17651,6 @@ static int test_MPOLYGON (const Dwg_Object *obj)
         bit_free_T_utf8 (_s1, name);
         bit_free_T_utf8 (_s2, mpolygon->name);
       }
-  }
-  {
-    BITCODE_BL num_boundary_handles;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_boundary_handles", &num_boundary_handles, NULL)
-        && num_boundary_handles == mpolygon->num_boundary_handles)
-      pass ();
-    else
-      fail ("MPOLYGON.num_boundary_handles [BL] %u != %u", mpolygon->num_boundary_handles, num_boundary_handles);
-    num_boundary_handles++;
-    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "num_boundary_handles", &num_boundary_handles, 0)
-        && num_boundary_handles == mpolygon->num_boundary_handles)
-      pass ();
-    else
-      fail ("MPOLYGON.num_boundary_handles [BL] set+1 %u != %u", mpolygon->num_boundary_handles, num_boundary_handles);
-    mpolygon->num_boundary_handles--;
   }
   {
     BITCODE_BL num_colors;
@@ -17108,19 +17683,42 @@ static int test_MPOLYGON (const Dwg_Object *obj)
     mpolygon->num_deflines--;
   }
   {
-    BITCODE_BL num_paths;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_paths", &num_paths, NULL)
-        && num_paths == mpolygon->num_paths)
+    BITCODE_BL num_degenerate_loops;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_degenerate_loops", &num_degenerate_loops, NULL)
+        && num_degenerate_loops == mpolygon->num_degenerate_loops)
       pass ();
     else
-      fail ("MPOLYGON.num_paths [BL] %u != %u", mpolygon->num_paths, num_paths);
-    num_paths++;
-    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "num_paths", &num_paths, 0)
-        && num_paths == mpolygon->num_paths)
+      fail ("MPOLYGON.num_degenerate_loops [BL] %u != %u", mpolygon->num_degenerate_loops, num_degenerate_loops);
+    num_degenerate_loops++;
+    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "num_degenerate_loops", &num_degenerate_loops, 0)
+        && num_degenerate_loops == mpolygon->num_degenerate_loops)
       pass ();
     else
-      fail ("MPOLYGON.num_paths [BL] set+1 %u != %u", mpolygon->num_paths, num_paths);
-    mpolygon->num_paths--;
+      fail ("MPOLYGON.num_degenerate_loops [BL] set+1 %u != %u", mpolygon->num_degenerate_loops, num_degenerate_loops);
+    mpolygon->num_degenerate_loops--;
+  }
+  {
+    BITCODE_BL num_loops;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_loops", &num_loops, NULL)
+        && num_loops == mpolygon->num_loops)
+      pass ();
+    else
+      fail ("MPOLYGON.num_loops [BL] %u != %u", mpolygon->num_loops, num_loops);
+    num_loops++;
+    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "num_loops", &num_loops, 0)
+        && num_loops == mpolygon->num_loops)
+      pass ();
+    else
+      fail ("MPOLYGON.num_loops [BL] set+1 %u != %u", mpolygon->num_loops, num_loops);
+    mpolygon->num_loops--;
+  }
+  {
+    BITCODE_2RD offset_vector;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "offset_vector", &offset_vector, NULL)
+        && !memcmp (&offset_vector, &mpolygon->offset_vector, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("MPOLYGON.offset_vector [2RD]");
   }
   {
     struct _dwg_object_entity* parent;
@@ -17131,14 +17729,12 @@ static int test_MPOLYGON (const Dwg_Object *obj)
         fail ("MPOLYGON.parent [struct _dwg_object_entity*]");
   }
   {
-    Dwg_HATCH_Path* paths;
-    BITCODE_BL count = 0;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "num_paths", &count, NULL)
-        && dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "paths", &paths, NULL)
-        && paths == mpolygon->paths)
-      pass ();
+    BITCODE_CMC pattern_color;
+    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "pattern_color", &pattern_color, NULL)
+        && !memcmp (&pattern_color, &mpolygon->pattern_color, sizeof (BITCODE_CMC)))
+        pass ();
     else
-      fail ("MPOLYGON.paths [Dwg_HATCH_Path*] * %u num_paths", count);
+        fail ("MPOLYGON.pattern_color [CMC]");
   }
   {
     BITCODE_BS pattern_type;
@@ -17199,29 +17795,6 @@ static int test_MPOLYGON (const Dwg_Object *obj)
     else
       fail ("MPOLYGON.single_color_gradient [BL] set+1 %u != %u", mpolygon->single_color_gradient, single_color_gradient);
     mpolygon->single_color_gradient--;
-  }
-  {
-    BITCODE_BS style;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "style", &style, NULL)
-        && style == mpolygon->style)
-      pass ();
-    else
-      fail ("MPOLYGON.style [BS] %hu != %hu", mpolygon->style, style);
-    style++;
-    if (dwg_dynapi_entity_set_value (mpolygon, "MPOLYGON", "style", &style, 0)
-        && style == mpolygon->style)
-      pass ();
-    else
-      fail ("MPOLYGON.style [BS] set+1 %hu != %hu", mpolygon->style, style);
-    mpolygon->style--;
-  }
-  {
-    BITCODE_2RD x_dir;
-    if (dwg_dynapi_entity_value (mpolygon, "MPOLYGON", "x_dir", &x_dir, NULL)
-        && !memcmp (&x_dir, &mpolygon->x_dir, sizeof (BITCODE_2RD)))
-        pass ();
-    else
-        fail ("MPOLYGON.x_dir [2RD]");
   }
   if (failed && (is_class_unstable ("MPOLYGON") || is_class_debugging ("MPOLYGON")))
     {
@@ -33481,6 +34054,188 @@ static int test_ASSOCEDGECHAMFERACTIONBODY (const Dwg_Object *obj)
     assocedgechamferactionbody->aab_version--;
   }
   {
+    BITCODE_BL class_code;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "class_code", &class_code, NULL)
+        && class_code == assocedgechamferactionbody->class_code)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.class_code [BL] %u != %u", assocedgechamferactionbody->class_code, class_code);
+    class_code++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "class_code", &class_code, 0)
+        && class_code == assocedgechamferactionbody->class_code)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.class_code [BL] set+1 %u != %u", assocedgechamferactionbody->class_code, class_code);
+    assocedgechamferactionbody->class_code--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocedgechamferactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.class_version [BS] %hu != %hu", assocedgechamferactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocedgechamferactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.class_version [BS] set+1 %hu != %hu", assocedgechamferactionbody->class_version, class_version);
+    assocedgechamferactionbody->class_version--;
+  }
+  {
+    BITCODE_T classname;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "classname", &classname, NULL)
+        && classname
+           ? bit_eq_T_T (classname, assocedgechamferactionbody->classname)
+           : !assocedgechamferactionbody->classname)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocedgechamferactionbody->classname);
+        fail ("ASSOCEDGECHAMFERACTIONBODY.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocedgechamferactionbody->classname);
+      }
+  }
+  {
+    BITCODE_B dependent_on_compound_object;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "dependent_on_compound_object", &dependent_on_compound_object, NULL)
+        && dependent_on_compound_object == assocedgechamferactionbody->dependent_on_compound_object)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.dependent_on_compound_object [B] " FORMAT_B " != " FORMAT_B "", assocedgechamferactionbody->dependent_on_compound_object, dependent_on_compound_object);
+    dependent_on_compound_object++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "dependent_on_compound_object", &dependent_on_compound_object, 0)
+        && dependent_on_compound_object == assocedgechamferactionbody->dependent_on_compound_object)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.dependent_on_compound_object [B] set+1 " FORMAT_B " != " FORMAT_B "", assocedgechamferactionbody->dependent_on_compound_object, dependent_on_compound_object);
+    assocedgechamferactionbody->dependent_on_compound_object--;
+  }
+  {
+    BITCODE_3DPOINT* handle_points;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_points", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "handle_points", &handle_points, NULL)
+        && handle_points == assocedgechamferactionbody->handle_points)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.handle_points [3DPOINT*] * %u num_handle_points", count);
+  }
+  {
+    BITCODE_3DPOINT* handle_vectors1;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_vectors1", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "handle_vectors1", &handle_vectors1, NULL)
+        && handle_vectors1 == assocedgechamferactionbody->handle_vectors1)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.handle_vectors1 [3DPOINT*] * %u num_handle_vectors1", count);
+  }
+  {
+    BITCODE_3DPOINT* handle_vectors2;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_vectors2", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "handle_vectors2", &handle_vectors2, NULL)
+        && handle_vectors2 == assocedgechamferactionbody->handle_vectors2)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.handle_vectors2 [3DPOINT*] * %u num_handle_vectors2", count);
+  }
+  {
+    BITCODE_B has_base_face;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "has_base_face", &has_base_face, NULL)
+        && has_base_face == assocedgechamferactionbody->has_base_face)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.has_base_face [B] " FORMAT_B " != " FORMAT_B "", assocedgechamferactionbody->has_base_face, has_base_face);
+    has_base_face++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "has_base_face", &has_base_face, 0)
+        && has_base_face == assocedgechamferactionbody->has_base_face)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.has_base_face [B] set+1 " FORMAT_B " != " FORMAT_B "", assocedgechamferactionbody->has_base_face, has_base_face);
+    assocedgechamferactionbody->has_base_face--;
+  }
+  {
+    BITCODE_B has_classname;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "has_classname", &has_classname, NULL)
+        && has_classname == assocedgechamferactionbody->has_classname)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.has_classname [B] " FORMAT_B " != " FORMAT_B "", assocedgechamferactionbody->has_classname, has_classname);
+    has_classname++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "has_classname", &has_classname, 0)
+        && has_classname == assocedgechamferactionbody->has_classname)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.has_classname [B] set+1 " FORMAT_B " != " FORMAT_B "", assocedgechamferactionbody->has_classname, has_classname);
+    assocedgechamferactionbody->has_classname--;
+  }
+  {
+    BITCODE_BL num_handle_points;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_points", &num_handle_points, NULL)
+        && num_handle_points == assocedgechamferactionbody->num_handle_points)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_handle_points [BL] %u != %u", assocedgechamferactionbody->num_handle_points, num_handle_points);
+    num_handle_points++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_points", &num_handle_points, 0)
+        && num_handle_points == assocedgechamferactionbody->num_handle_points)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_handle_points [BL] set+1 %u != %u", assocedgechamferactionbody->num_handle_points, num_handle_points);
+    assocedgechamferactionbody->num_handle_points--;
+  }
+  {
+    BITCODE_BL num_handle_vectors1;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_vectors1", &num_handle_vectors1, NULL)
+        && num_handle_vectors1 == assocedgechamferactionbody->num_handle_vectors1)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_handle_vectors1 [BL] %u != %u", assocedgechamferactionbody->num_handle_vectors1, num_handle_vectors1);
+    num_handle_vectors1++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_vectors1", &num_handle_vectors1, 0)
+        && num_handle_vectors1 == assocedgechamferactionbody->num_handle_vectors1)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_handle_vectors1 [BL] set+1 %u != %u", assocedgechamferactionbody->num_handle_vectors1, num_handle_vectors1);
+    assocedgechamferactionbody->num_handle_vectors1--;
+  }
+  {
+    BITCODE_BL num_handle_vectors2;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_vectors2", &num_handle_vectors2, NULL)
+        && num_handle_vectors2 == assocedgechamferactionbody->num_handle_vectors2)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_handle_vectors2 [BL] %u != %u", assocedgechamferactionbody->num_handle_vectors2, num_handle_vectors2);
+    num_handle_vectors2++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_handle_vectors2", &num_handle_vectors2, 0)
+        && num_handle_vectors2 == assocedgechamferactionbody->num_handle_vectors2)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_handle_vectors2 [BL] set+1 %u != %u", assocedgechamferactionbody->num_handle_vectors2, num_handle_vectors2);
+    assocedgechamferactionbody->num_handle_vectors2--;
+  }
+  {
+    BITCODE_BL num_values;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_values", &num_values, NULL)
+        && num_values == assocedgechamferactionbody->num_values)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_values [BL] %u != %u", assocedgechamferactionbody->num_values, num_values);
+    num_values++;
+    if (dwg_dynapi_entity_set_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_values", &num_values, 0)
+        && num_values == assocedgechamferactionbody->num_values)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.num_values [BL] set+1 %u != %u", assocedgechamferactionbody->num_values, num_values);
+    assocedgechamferactionbody->num_values--;
+  }
+  {
     Dwg_ASSOCPARAMBASEDACTIONBODY pab;
     if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "pab", &pab, NULL)
         && !memcmp (&pab, &assocedgechamferactionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
@@ -33519,6 +34274,16 @@ static int test_ASSOCEDGECHAMFERACTIONBODY (const Dwg_Object *obj)
     else
         fail ("ASSOCEDGECHAMFERACTIONBODY.sab [Dwg_ASSOCSURFACEACTIONBODY]");
   }
+  {
+    BITCODE_BL* values;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "num_values", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgechamferactionbody, "ASSOCEDGECHAMFERACTIONBODY", "values", &values, NULL)
+        && values == assocedgechamferactionbody->values)
+      pass ();
+    else
+      fail ("ASSOCEDGECHAMFERACTIONBODY.values [BL*] * %u num_values", count);
+  }
   if (failed && (is_class_unstable ("ASSOCEDGECHAMFERACTIONBODY") || is_class_debugging ("ASSOCEDGECHAMFERACTIONBODY")))
     {
       ok ("%s failed %d tests (TODO unstable)", "ASSOCEDGECHAMFERACTIONBODY", failed);
@@ -33551,6 +34316,188 @@ static int test_ASSOCEDGEFILLETACTIONBODY (const Dwg_Object *obj)
     else
       fail ("ASSOCEDGEFILLETACTIONBODY.aab_version [BL] set+1 %u != %u", assocedgefilletactionbody->aab_version, aab_version);
     assocedgefilletactionbody->aab_version--;
+  }
+  {
+    BITCODE_BL class_code;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "class_code", &class_code, NULL)
+        && class_code == assocedgefilletactionbody->class_code)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.class_code [BL] %u != %u", assocedgefilletactionbody->class_code, class_code);
+    class_code++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "class_code", &class_code, 0)
+        && class_code == assocedgefilletactionbody->class_code)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.class_code [BL] set+1 %u != %u", assocedgefilletactionbody->class_code, class_code);
+    assocedgefilletactionbody->class_code--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocedgefilletactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.class_version [BS] %hu != %hu", assocedgefilletactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocedgefilletactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.class_version [BS] set+1 %hu != %hu", assocedgefilletactionbody->class_version, class_version);
+    assocedgefilletactionbody->class_version--;
+  }
+  {
+    BITCODE_T classname;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "classname", &classname, NULL)
+        && classname
+           ? bit_eq_T_T (classname, assocedgefilletactionbody->classname)
+           : !assocedgefilletactionbody->classname)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (classname);
+        char *_s2 = bit_T_to_utf8 (assocedgefilletactionbody->classname);
+        fail ("ASSOCEDGEFILLETACTIONBODY.classname [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, classname);
+        bit_free_T_utf8 (_s2, assocedgefilletactionbody->classname);
+      }
+  }
+  {
+    BITCODE_B dependent_on_compound_object;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "dependent_on_compound_object", &dependent_on_compound_object, NULL)
+        && dependent_on_compound_object == assocedgefilletactionbody->dependent_on_compound_object)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.dependent_on_compound_object [B] " FORMAT_B " != " FORMAT_B "", assocedgefilletactionbody->dependent_on_compound_object, dependent_on_compound_object);
+    dependent_on_compound_object++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "dependent_on_compound_object", &dependent_on_compound_object, 0)
+        && dependent_on_compound_object == assocedgefilletactionbody->dependent_on_compound_object)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.dependent_on_compound_object [B] set+1 " FORMAT_B " != " FORMAT_B "", assocedgefilletactionbody->dependent_on_compound_object, dependent_on_compound_object);
+    assocedgefilletactionbody->dependent_on_compound_object--;
+  }
+  {
+    BITCODE_3DPOINT* handle_points;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_points", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "handle_points", &handle_points, NULL)
+        && handle_points == assocedgefilletactionbody->handle_points)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.handle_points [3DPOINT*] * %u num_handle_points", count);
+  }
+  {
+    BITCODE_3DPOINT* handle_vectors1;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_vectors1", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "handle_vectors1", &handle_vectors1, NULL)
+        && handle_vectors1 == assocedgefilletactionbody->handle_vectors1)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.handle_vectors1 [3DPOINT*] * %u num_handle_vectors1", count);
+  }
+  {
+    BITCODE_3DPOINT* handle_vectors2;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_vectors2", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "handle_vectors2", &handle_vectors2, NULL)
+        && handle_vectors2 == assocedgefilletactionbody->handle_vectors2)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.handle_vectors2 [3DPOINT*] * %u num_handle_vectors2", count);
+  }
+  {
+    BITCODE_B has_base_face;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "has_base_face", &has_base_face, NULL)
+        && has_base_face == assocedgefilletactionbody->has_base_face)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.has_base_face [B] " FORMAT_B " != " FORMAT_B "", assocedgefilletactionbody->has_base_face, has_base_face);
+    has_base_face++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "has_base_face", &has_base_face, 0)
+        && has_base_face == assocedgefilletactionbody->has_base_face)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.has_base_face [B] set+1 " FORMAT_B " != " FORMAT_B "", assocedgefilletactionbody->has_base_face, has_base_face);
+    assocedgefilletactionbody->has_base_face--;
+  }
+  {
+    BITCODE_B has_classname;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "has_classname", &has_classname, NULL)
+        && has_classname == assocedgefilletactionbody->has_classname)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.has_classname [B] " FORMAT_B " != " FORMAT_B "", assocedgefilletactionbody->has_classname, has_classname);
+    has_classname++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "has_classname", &has_classname, 0)
+        && has_classname == assocedgefilletactionbody->has_classname)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.has_classname [B] set+1 " FORMAT_B " != " FORMAT_B "", assocedgefilletactionbody->has_classname, has_classname);
+    assocedgefilletactionbody->has_classname--;
+  }
+  {
+    BITCODE_BL num_handle_points;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_points", &num_handle_points, NULL)
+        && num_handle_points == assocedgefilletactionbody->num_handle_points)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_handle_points [BL] %u != %u", assocedgefilletactionbody->num_handle_points, num_handle_points);
+    num_handle_points++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_points", &num_handle_points, 0)
+        && num_handle_points == assocedgefilletactionbody->num_handle_points)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_handle_points [BL] set+1 %u != %u", assocedgefilletactionbody->num_handle_points, num_handle_points);
+    assocedgefilletactionbody->num_handle_points--;
+  }
+  {
+    BITCODE_BL num_handle_vectors1;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_vectors1", &num_handle_vectors1, NULL)
+        && num_handle_vectors1 == assocedgefilletactionbody->num_handle_vectors1)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_handle_vectors1 [BL] %u != %u", assocedgefilletactionbody->num_handle_vectors1, num_handle_vectors1);
+    num_handle_vectors1++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_vectors1", &num_handle_vectors1, 0)
+        && num_handle_vectors1 == assocedgefilletactionbody->num_handle_vectors1)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_handle_vectors1 [BL] set+1 %u != %u", assocedgefilletactionbody->num_handle_vectors1, num_handle_vectors1);
+    assocedgefilletactionbody->num_handle_vectors1--;
+  }
+  {
+    BITCODE_BL num_handle_vectors2;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_vectors2", &num_handle_vectors2, NULL)
+        && num_handle_vectors2 == assocedgefilletactionbody->num_handle_vectors2)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_handle_vectors2 [BL] %u != %u", assocedgefilletactionbody->num_handle_vectors2, num_handle_vectors2);
+    num_handle_vectors2++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_handle_vectors2", &num_handle_vectors2, 0)
+        && num_handle_vectors2 == assocedgefilletactionbody->num_handle_vectors2)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_handle_vectors2 [BL] set+1 %u != %u", assocedgefilletactionbody->num_handle_vectors2, num_handle_vectors2);
+    assocedgefilletactionbody->num_handle_vectors2--;
+  }
+  {
+    BITCODE_BL num_values;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_values", &num_values, NULL)
+        && num_values == assocedgefilletactionbody->num_values)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_values [BL] %u != %u", assocedgefilletactionbody->num_values, num_values);
+    num_values++;
+    if (dwg_dynapi_entity_set_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_values", &num_values, 0)
+        && num_values == assocedgefilletactionbody->num_values)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.num_values [BL] set+1 %u != %u", assocedgefilletactionbody->num_values, num_values);
+    assocedgefilletactionbody->num_values--;
   }
   {
     Dwg_ASSOCPARAMBASEDACTIONBODY pab;
@@ -33590,6 +34537,16 @@ static int test_ASSOCEDGEFILLETACTIONBODY (const Dwg_Object *obj)
         pass ();
     else
         fail ("ASSOCEDGEFILLETACTIONBODY.sab [Dwg_ASSOCSURFACEACTIONBODY]");
+  }
+  {
+    BITCODE_BL* values;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "num_values", &count, NULL)
+        && dwg_dynapi_entity_value (assocedgefilletactionbody, "ASSOCEDGEFILLETACTIONBODY", "values", &values, NULL)
+        && values == assocedgefilletactionbody->values)
+      pass ();
+    else
+      fail ("ASSOCEDGEFILLETACTIONBODY.values [BL*] * %u num_values", count);
   }
   if (failed && (is_class_unstable ("ASSOCEDGEFILLETACTIONBODY") || is_class_debugging ("ASSOCEDGEFILLETACTIONBODY")))
     {
@@ -33985,21 +34942,6 @@ static int test_ASSOCFILLETSURFACEACTIONBODY (const Dwg_Object *obj)
         pass ();
     else
         fail ("ASSOCFILLETSURFACEACTIONBODY.parent [struct _dwg_object_object*]");
-  }
-  {
-    BITCODE_BL pbsab_status;
-    if (dwg_dynapi_entity_value (assocfilletsurfaceactionbody, "ASSOCFILLETSURFACEACTIONBODY", "pbsab_status", &pbsab_status, NULL)
-        && pbsab_status == assocfilletsurfaceactionbody->pbsab_status)
-      pass ();
-    else
-      fail ("ASSOCFILLETSURFACEACTIONBODY.pbsab_status [BL] %u != %u", assocfilletsurfaceactionbody->pbsab_status, pbsab_status);
-    pbsab_status++;
-    if (dwg_dynapi_entity_set_value (assocfilletsurfaceactionbody, "ASSOCFILLETSURFACEACTIONBODY", "pbsab_status", &pbsab_status, 0)
-        && pbsab_status == assocfilletsurfaceactionbody->pbsab_status)
-      pass ();
-    else
-      fail ("ASSOCFILLETSURFACEACTIONBODY.pbsab_status [BL] set+1 %u != %u", assocfilletsurfaceactionbody->pbsab_status, pbsab_status);
-    assocfilletsurfaceactionbody->pbsab_status--;
   }
   {
     Dwg_ASSOCSURFACEACTIONBODY sab;
@@ -34917,21 +35859,6 @@ static int test_ASSOCOFFSETSURFACEACTIONBODY (const Dwg_Object *obj)
         pass ();
     else
         fail ("ASSOCOFFSETSURFACEACTIONBODY.parent [struct _dwg_object_object*]");
-  }
-  {
-    BITCODE_BL pbsab_status;
-    if (dwg_dynapi_entity_value (assocoffsetsurfaceactionbody, "ASSOCOFFSETSURFACEACTIONBODY", "pbsab_status", &pbsab_status, NULL)
-        && pbsab_status == assocoffsetsurfaceactionbody->pbsab_status)
-      pass ();
-    else
-      fail ("ASSOCOFFSETSURFACEACTIONBODY.pbsab_status [BL] %u != %u", assocoffsetsurfaceactionbody->pbsab_status, pbsab_status);
-    pbsab_status++;
-    if (dwg_dynapi_entity_set_value (assocoffsetsurfaceactionbody, "ASSOCOFFSETSURFACEACTIONBODY", "pbsab_status", &pbsab_status, 0)
-        && pbsab_status == assocoffsetsurfaceactionbody->pbsab_status)
-      pass ();
-    else
-      fail ("ASSOCOFFSETSURFACEACTIONBODY.pbsab_status [BL] set+1 %u != %u", assocoffsetsurfaceactionbody->pbsab_status, pbsab_status);
-    assocoffsetsurfaceactionbody->pbsab_status--;
   }
   {
     BITCODE_B repair;
@@ -36161,6 +37088,21 @@ static int test_ASSOCREVOLVEDSURFACEACTIONBODY (const Dwg_Object *obj)
     else
       fail ("ASSOCREVOLVEDSURFACEACTIONBODY.pbsab_status [BL] set+1 %u != %u", assocrevolvedsurfaceactionbody->pbsab_status, pbsab_status);
     assocrevolvedsurfaceactionbody->pbsab_status--;
+  }
+  {
+    BITCODE_B reverse_axis;
+    if (dwg_dynapi_entity_value (assocrevolvedsurfaceactionbody, "ASSOCREVOLVEDSURFACEACTIONBODY", "reverse_axis", &reverse_axis, NULL)
+        && reverse_axis == assocrevolvedsurfaceactionbody->reverse_axis)
+      pass ();
+    else
+      fail ("ASSOCREVOLVEDSURFACEACTIONBODY.reverse_axis [B] " FORMAT_B " != " FORMAT_B "", assocrevolvedsurfaceactionbody->reverse_axis, reverse_axis);
+    reverse_axis++;
+    if (dwg_dynapi_entity_set_value (assocrevolvedsurfaceactionbody, "ASSOCREVOLVEDSURFACEACTIONBODY", "reverse_axis", &reverse_axis, 0)
+        && reverse_axis == assocrevolvedsurfaceactionbody->reverse_axis)
+      pass ();
+    else
+      fail ("ASSOCREVOLVEDSURFACEACTIONBODY.reverse_axis [B] set+1 " FORMAT_B " != " FORMAT_B "", assocrevolvedsurfaceactionbody->reverse_axis, reverse_axis);
+    assocrevolvedsurfaceactionbody->reverse_axis--;
   }
   {
     Dwg_ASSOCSURFACEACTIONBODY sab;
@@ -50762,395 +51704,6 @@ static int test_GEODATA (const Dwg_Object *obj)
     }
   return failed;
 }
-static int test_GEOMAPIMAGE (const Dwg_Object *obj)
-{
-  int error = 0;
-  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
-  Dwg_Object_GEOMAPIMAGE *restrict geomapimage = obj->tio.object->tio.GEOMAPIMAGE;
-  failed = 0;
-  if (!obj_obj || !geomapimage)
-    {
-      fail ("NULL GEOMAPIMAGE");
-      return 1;
-    }
-  {
-    BITCODE_RC brightness;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "brightness", &brightness, NULL)
-        && brightness == geomapimage->brightness)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.brightness [RC] %u != %u", geomapimage->brightness, brightness);
-    brightness++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "brightness", &brightness, 0)
-        && brightness == geomapimage->brightness)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.brightness [RC] set+1 %u != %u", geomapimage->brightness, brightness);
-    geomapimage->brightness--;
-  }
-  {
-    BITCODE_BL class_version;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "class_version", &class_version, NULL)
-        && class_version == geomapimage->class_version)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.class_version [BL] %u != %u", geomapimage->class_version, class_version);
-    class_version++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "class_version", &class_version, 0)
-        && class_version == geomapimage->class_version)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.class_version [BL] set+1 %u != %u", geomapimage->class_version, class_version);
-    geomapimage->class_version--;
-  }
-  {
-    BITCODE_B clipping;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "clipping", &clipping, NULL)
-        && clipping == geomapimage->clipping)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.clipping [B] " FORMAT_B " != " FORMAT_B "", geomapimage->clipping, clipping);
-    clipping++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "clipping", &clipping, 0)
-        && clipping == geomapimage->clipping)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.clipping [B] set+1 " FORMAT_B " != " FORMAT_B "", geomapimage->clipping, clipping);
-    geomapimage->clipping--;
-  }
-  {
-    BITCODE_RC contrast;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "contrast", &contrast, NULL)
-        && contrast == geomapimage->contrast)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.contrast [RC] %u != %u", geomapimage->contrast, contrast);
-    contrast++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "contrast", &contrast, 0)
-        && contrast == geomapimage->contrast)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.contrast [RC] set+1 %u != %u", geomapimage->contrast, contrast);
-    geomapimage->contrast--;
-  }
-  {
-    BITCODE_BS display_props;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "display_props", &display_props, NULL)
-        && display_props == geomapimage->display_props)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.display_props [BS] %hu != %hu", geomapimage->display_props, display_props);
-    display_props++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "display_props", &display_props, 0)
-        && display_props == geomapimage->display_props)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.display_props [BS] set+1 %hu != %hu", geomapimage->display_props, display_props);
-    geomapimage->display_props--;
-  }
-  {
-    BITCODE_RC fade;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "fade", &fade, NULL)
-        && fade == geomapimage->fade)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.fade [RC] %u != %u", geomapimage->fade, fade);
-    fade++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "fade", &fade, 0)
-        && fade == geomapimage->fade)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.fade [RC] set+1 %u != %u", geomapimage->fade, fade);
-    geomapimage->fade--;
-  }
-  {
-    BITCODE_BS geoimage_brightness;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_brightness", &geoimage_brightness, NULL)
-        && geoimage_brightness == geomapimage->geoimage_brightness)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_brightness [BS] %hu != %hu", geomapimage->geoimage_brightness, geoimage_brightness);
-    geoimage_brightness++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_brightness", &geoimage_brightness, 0)
-        && geoimage_brightness == geomapimage->geoimage_brightness)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_brightness [BS] set+1 %hu != %hu", geomapimage->geoimage_brightness, geoimage_brightness);
-    geomapimage->geoimage_brightness--;
-  }
-  {
-    BITCODE_BS geoimage_contrast;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_contrast", &geoimage_contrast, NULL)
-        && geoimage_contrast == geomapimage->geoimage_contrast)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_contrast [BS] %hu != %hu", geomapimage->geoimage_contrast, geoimage_contrast);
-    geoimage_contrast++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_contrast", &geoimage_contrast, 0)
-        && geoimage_contrast == geomapimage->geoimage_contrast)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_contrast [BS] set+1 %hu != %hu", geomapimage->geoimage_contrast, geoimage_contrast);
-    geomapimage->geoimage_contrast--;
-  }
-  {
-    BITCODE_BS geoimage_fade;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_fade", &geoimage_fade, NULL)
-        && geoimage_fade == geomapimage->geoimage_fade)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_fade [BS] %hu != %hu", geomapimage->geoimage_fade, geoimage_fade);
-    geoimage_fade++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_fade", &geoimage_fade, 0)
-        && geoimage_fade == geomapimage->geoimage_fade)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_fade [BS] set+1 %hu != %hu", geomapimage->geoimage_fade, geoimage_fade);
-    geomapimage->geoimage_fade--;
-  }
-  {
-    BITCODE_BS geoimage_height;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_height", &geoimage_height, NULL)
-        && geoimage_height == geomapimage->geoimage_height)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_height [BS] %hu != %hu", geomapimage->geoimage_height, geoimage_height);
-    geoimage_height++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_height", &geoimage_height, 0)
-        && geoimage_height == geomapimage->geoimage_height)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_height [BS] set+1 %hu != %hu", geomapimage->geoimage_height, geoimage_height);
-    geomapimage->geoimage_height--;
-  }
-  {
-    BITCODE_BS geoimage_position;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_position", &geoimage_position, NULL)
-        && geoimage_position == geomapimage->geoimage_position)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_position [BS] %hu != %hu", geomapimage->geoimage_position, geoimage_position);
-    geoimage_position++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_position", &geoimage_position, 0)
-        && geoimage_position == geomapimage->geoimage_position)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_position [BS] set+1 %hu != %hu", geomapimage->geoimage_position, geoimage_position);
-    geomapimage->geoimage_position--;
-  }
-  {
-    BITCODE_BS geoimage_width;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "geoimage_width", &geoimage_width, NULL)
-        && geoimage_width == geomapimage->geoimage_width)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_width [BS] %hu != %hu", geomapimage->geoimage_width, geoimage_width);
-    geoimage_width++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "geoimage_width", &geoimage_width, 0)
-        && geoimage_width == geomapimage->geoimage_width)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.geoimage_width [BS] set+1 %hu != %hu", geomapimage->geoimage_width, geoimage_width);
-    geomapimage->geoimage_width--;
-  }
-  {
-    BITCODE_BD height;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "height", &height, NULL)
-        && height == geomapimage->height)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.height [BD] %g != %g", geomapimage->height, height);
-    height++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "height", &height, 0)
-        && height == geomapimage->height)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.height [BD] set+1 %g != %g", geomapimage->height, height);
-    geomapimage->height--;
-  }
-  {
-    BITCODE_BD image_file;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_file", &image_file, NULL)
-        && image_file == geomapimage->image_file)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_file [BD] %g != %g", geomapimage->image_file, image_file);
-    image_file++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_file", &image_file, 0)
-        && image_file == geomapimage->image_file)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_file [BD] set+1 %g != %g", geomapimage->image_file, image_file);
-    geomapimage->image_file--;
-  }
-  {
-    BITCODE_BD image_height;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_height", &image_height, NULL)
-        && image_height == geomapimage->image_height)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_height [BD] %g != %g", geomapimage->image_height, image_height);
-    image_height++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_height", &image_height, 0)
-        && image_height == geomapimage->image_height)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_height [BD] set+1 %g != %g", geomapimage->image_height, image_height);
-    geomapimage->image_height--;
-  }
-  {
-    BITCODE_2RD image_size;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_size", &image_size, NULL)
-        && !memcmp (&image_size, &geomapimage->image_size, sizeof (BITCODE_2RD)))
-        pass ();
-    else
-        fail ("GEOMAPIMAGE.image_size [2RD]");
-  }
-  {
-    BITCODE_BD image_visibility;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_visibility", &image_visibility, NULL)
-        && image_visibility == geomapimage->image_visibility)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_visibility [BD] %g != %g", geomapimage->image_visibility, image_visibility);
-    image_visibility++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_visibility", &image_visibility, 0)
-        && image_visibility == geomapimage->image_visibility)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_visibility [BD] set+1 %g != %g", geomapimage->image_visibility, image_visibility);
-    geomapimage->image_visibility--;
-  }
-  {
-    BITCODE_BD image_width;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "image_width", &image_width, NULL)
-        && image_width == geomapimage->image_width)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_width [BD] %g != %g", geomapimage->image_width, image_width);
-    image_width++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "image_width", &image_width, 0)
-        && image_width == geomapimage->image_width)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.image_width [BD] set+1 %g != %g", geomapimage->image_width, image_width);
-    geomapimage->image_width--;
-  }
-  {
-    BITCODE_T name;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "name", &name, NULL)
-        && name
-           ? bit_eq_T_T (name, geomapimage->name)
-           : !geomapimage->name)
-      pass ();
-    else
-      {
-        char *_s1 = bit_T_to_utf8 (name);
-        char *_s2 = bit_T_to_utf8 (geomapimage->name);
-        fail ("GEOMAPIMAGE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, name);
-        bit_free_T_utf8 (_s2, geomapimage->name);
-      }
-  }
-  {
-    struct _dwg_object_object* parent;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "parent", &parent, NULL)
-        && !memcmp (&parent, &geomapimage->parent, sizeof (struct _dwg_object_object*)))
-        pass ();
-    else
-        fail ("GEOMAPIMAGE.parent [struct _dwg_object_object*]");
-  }
-  {
-    BITCODE_3BD pt0;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "pt0", &pt0, NULL)
-        && !memcmp (&pt0, &geomapimage->pt0, sizeof (BITCODE_3BD)))
-        pass ();
-    else
-        fail ("GEOMAPIMAGE.pt0 [3BD]");
-  }
-  {
-    BITCODE_BD rotation;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "rotation", &rotation, NULL)
-        && rotation == geomapimage->rotation)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.rotation [BD] %g != %g", geomapimage->rotation, rotation);
-    rotation++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "rotation", &rotation, 0)
-        && rotation == geomapimage->rotation)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.rotation [BD] set+1 %g != %g", geomapimage->rotation, rotation);
-    geomapimage->rotation--;
-  }
-  {
-    BITCODE_BD scale_factor;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "scale_factor", &scale_factor, NULL)
-        && scale_factor == geomapimage->scale_factor)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.scale_factor [BD] %g != %g", geomapimage->scale_factor, scale_factor);
-    scale_factor++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "scale_factor", &scale_factor, 0)
-        && scale_factor == geomapimage->scale_factor)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.scale_factor [BD] set+1 %g != %g", geomapimage->scale_factor, scale_factor);
-    geomapimage->scale_factor--;
-  }
-  {
-    BITCODE_B show_rotation;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "show_rotation", &show_rotation, NULL)
-        && show_rotation == geomapimage->show_rotation)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.show_rotation [B] " FORMAT_B " != " FORMAT_B "", geomapimage->show_rotation, show_rotation);
-    show_rotation++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "show_rotation", &show_rotation, 0)
-        && show_rotation == geomapimage->show_rotation)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.show_rotation [B] set+1 " FORMAT_B " != " FORMAT_B "", geomapimage->show_rotation, show_rotation);
-    geomapimage->show_rotation--;
-  }
-  {
-    BITCODE_BS transparency;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "transparency", &transparency, NULL)
-        && transparency == geomapimage->transparency)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.transparency [BS] %hu != %hu", geomapimage->transparency, transparency);
-    transparency++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "transparency", &transparency, 0)
-        && transparency == geomapimage->transparency)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.transparency [BS] set+1 %hu != %hu", geomapimage->transparency, transparency);
-    geomapimage->transparency--;
-  }
-  {
-    BITCODE_BD width;
-    if (dwg_dynapi_entity_value (geomapimage, "GEOMAPIMAGE", "width", &width, NULL)
-        && width == geomapimage->width)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.width [BD] %g != %g", geomapimage->width, width);
-    width++;
-    if (dwg_dynapi_entity_set_value (geomapimage, "GEOMAPIMAGE", "width", &width, 0)
-        && width == geomapimage->width)
-      pass ();
-    else
-      fail ("GEOMAPIMAGE.width [BD] set+1 %g != %g", geomapimage->width, width);
-    geomapimage->width--;
-  }
-  if (failed && (is_class_unstable ("GEOMAPIMAGE") || is_class_debugging ("GEOMAPIMAGE")))
-    {
-      ok ("%s failed %d tests (TODO unstable)", "GEOMAPIMAGE", failed);
-      failed = 0;
-    }
-  return failed;
-}
 static int test_GRADIENT_BACKGROUND (const Dwg_Object *obj)
 {
   int error = 0;
@@ -53760,18 +54313,18 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
       }
   }
   {
-    BITCODE_BS diagnostics_bsp_mode;
+    BITCODE_BL diagnostics_bsp_mode;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_bsp_mode", &diagnostics_bsp_mode, NULL)
         && diagnostics_bsp_mode == mentalrayrendersettings->diagnostics_bsp_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_bsp_mode [BS] %hu != %hu", mentalrayrendersettings->diagnostics_bsp_mode, diagnostics_bsp_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_bsp_mode [BL] %u != %u", mentalrayrendersettings->diagnostics_bsp_mode, diagnostics_bsp_mode);
     diagnostics_bsp_mode++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_bsp_mode", &diagnostics_bsp_mode, 0)
         && diagnostics_bsp_mode == mentalrayrendersettings->diagnostics_bsp_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_bsp_mode [BS] set+1 %hu != %hu", mentalrayrendersettings->diagnostics_bsp_mode, diagnostics_bsp_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_bsp_mode [BL] set+1 %u != %u", mentalrayrendersettings->diagnostics_bsp_mode, diagnostics_bsp_mode);
     mentalrayrendersettings->diagnostics_bsp_mode--;
   }
   {
@@ -53790,48 +54343,48 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->diagnostics_grid_float--;
   }
   {
-    BITCODE_BS diagnostics_grid_mode;
+    BITCODE_BL diagnostics_grid_mode;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_grid_mode", &diagnostics_grid_mode, NULL)
         && diagnostics_grid_mode == mentalrayrendersettings->diagnostics_grid_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_grid_mode [BS] %hu != %hu", mentalrayrendersettings->diagnostics_grid_mode, diagnostics_grid_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_grid_mode [BL] %u != %u", mentalrayrendersettings->diagnostics_grid_mode, diagnostics_grid_mode);
     diagnostics_grid_mode++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_grid_mode", &diagnostics_grid_mode, 0)
         && diagnostics_grid_mode == mentalrayrendersettings->diagnostics_grid_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_grid_mode [BS] set+1 %hu != %hu", mentalrayrendersettings->diagnostics_grid_mode, diagnostics_grid_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_grid_mode [BL] set+1 %u != %u", mentalrayrendersettings->diagnostics_grid_mode, diagnostics_grid_mode);
     mentalrayrendersettings->diagnostics_grid_mode--;
   }
   {
-    BITCODE_BS diagnostics_mode;
+    BITCODE_BL diagnostics_mode;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_mode", &diagnostics_mode, NULL)
         && diagnostics_mode == mentalrayrendersettings->diagnostics_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_mode [BS] %hu != %hu", mentalrayrendersettings->diagnostics_mode, diagnostics_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_mode [BL] %u != %u", mentalrayrendersettings->diagnostics_mode, diagnostics_mode);
     diagnostics_mode++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_mode", &diagnostics_mode, 0)
         && diagnostics_mode == mentalrayrendersettings->diagnostics_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_mode [BS] set+1 %hu != %hu", mentalrayrendersettings->diagnostics_mode, diagnostics_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_mode [BL] set+1 %u != %u", mentalrayrendersettings->diagnostics_mode, diagnostics_mode);
     mentalrayrendersettings->diagnostics_mode--;
   }
   {
-    BITCODE_BS diagnostics_photon_mode;
+    BITCODE_BL diagnostics_photon_mode;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_photon_mode", &diagnostics_photon_mode, NULL)
         && diagnostics_photon_mode == mentalrayrendersettings->diagnostics_photon_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_photon_mode [BS] %hu != %hu", mentalrayrendersettings->diagnostics_photon_mode, diagnostics_photon_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_photon_mode [BL] %u != %u", mentalrayrendersettings->diagnostics_photon_mode, diagnostics_photon_mode);
     diagnostics_photon_mode++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "diagnostics_photon_mode", &diagnostics_photon_mode, 0)
         && diagnostics_photon_mode == mentalrayrendersettings->diagnostics_photon_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.diagnostics_photon_mode [BS] set+1 %hu != %hu", mentalrayrendersettings->diagnostics_photon_mode, diagnostics_photon_mode);
+      fail ("MENTALRAYRENDERSETTINGS.diagnostics_photon_mode [BL] set+1 %u != %u", mentalrayrendersettings->diagnostics_photon_mode, diagnostics_photon_mode);
     mentalrayrendersettings->diagnostics_photon_mode--;
   }
   {
@@ -54419,18 +54972,18 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->sampling_min--;
   }
   {
-    BITCODE_BS sampling_mr_filter;
+    BITCODE_BL sampling_mr_filter;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "sampling_mr_filter", &sampling_mr_filter, NULL)
         && sampling_mr_filter == mentalrayrendersettings->sampling_mr_filter)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.sampling_mr_filter [BS] %hu != %hu", mentalrayrendersettings->sampling_mr_filter, sampling_mr_filter);
+      fail ("MENTALRAYRENDERSETTINGS.sampling_mr_filter [BL] %u != %u", mentalrayrendersettings->sampling_mr_filter, sampling_mr_filter);
     sampling_mr_filter++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "sampling_mr_filter", &sampling_mr_filter, 0)
         && sampling_mr_filter == mentalrayrendersettings->sampling_mr_filter)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.sampling_mr_filter [BS] set+1 %hu != %hu", mentalrayrendersettings->sampling_mr_filter, sampling_mr_filter);
+      fail ("MENTALRAYRENDERSETTINGS.sampling_mr_filter [BL] set+1 %u != %u", mentalrayrendersettings->sampling_mr_filter, sampling_mr_filter);
     mentalrayrendersettings->sampling_mr_filter--;
   }
   {
@@ -54449,18 +55002,18 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->shadow_maps_enabled--;
   }
   {
-    BITCODE_BS shadow_mode;
+    BITCODE_BL shadow_mode;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "shadow_mode", &shadow_mode, NULL)
         && shadow_mode == mentalrayrendersettings->shadow_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.shadow_mode [BS] %hu != %hu", mentalrayrendersettings->shadow_mode, shadow_mode);
+      fail ("MENTALRAYRENDERSETTINGS.shadow_mode [BL] %u != %u", mentalrayrendersettings->shadow_mode, shadow_mode);
     shadow_mode++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "shadow_mode", &shadow_mode, 0)
         && shadow_mode == mentalrayrendersettings->shadow_mode)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.shadow_mode [BS] set+1 %hu != %hu", mentalrayrendersettings->shadow_mode, shadow_mode);
+      fail ("MENTALRAYRENDERSETTINGS.shadow_mode [BL] set+1 %u != %u", mentalrayrendersettings->shadow_mode, shadow_mode);
     mentalrayrendersettings->shadow_mode--;
   }
   {
@@ -54494,18 +55047,18 @@ static int test_MENTALRAYRENDERSETTINGS (const Dwg_Object *obj)
     mentalrayrendersettings->texture_sampling--;
   }
   {
-    BITCODE_BS tile_order;
+    BITCODE_BL tile_order;
     if (dwg_dynapi_entity_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "tile_order", &tile_order, NULL)
         && tile_order == mentalrayrendersettings->tile_order)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.tile_order [BS] %hu != %hu", mentalrayrendersettings->tile_order, tile_order);
+      fail ("MENTALRAYRENDERSETTINGS.tile_order [BL] %u != %u", mentalrayrendersettings->tile_order, tile_order);
     tile_order++;
     if (dwg_dynapi_entity_set_value (mentalrayrendersettings, "MENTALRAYRENDERSETTINGS", "tile_order", &tile_order, 0)
         && tile_order == mentalrayrendersettings->tile_order)
       pass ();
     else
-      fail ("MENTALRAYRENDERSETTINGS.tile_order [BS] set+1 %hu != %hu", mentalrayrendersettings->tile_order, tile_order);
+      fail ("MENTALRAYRENDERSETTINGS.tile_order [BL] set+1 %u != %u", mentalrayrendersettings->tile_order, tile_order);
     mentalrayrendersettings->tile_order--;
   }
   {
@@ -66153,6 +66706,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_FLIPGRIPENTITY(obj);
   else  if (obj->fixedtype == DWG_TYPE_FLIPPARAMETERENTITY)
     error += test_FLIPPARAMETERENTITY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_GEOMAPIMAGE)
+    error += test_GEOMAPIMAGE(obj);
   else  if (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)
     error += test_GEOPOSITIONMARKER(obj);
   else  if (obj->fixedtype == DWG_TYPE_HATCH)
@@ -66551,8 +67106,6 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_FIELDLIST(obj);
   else  if (obj->fixedtype == DWG_TYPE_GEODATA)
     error += test_GEODATA(obj);
-  else  if (obj->fixedtype == DWG_TYPE_GEOMAPIMAGE)
-    error += test_GEOMAPIMAGE(obj);
   else  if (obj->fixedtype == DWG_TYPE_GRADIENT_BACKGROUND)
     error += test_GRADIENT_BACKGROUND(obj);
   else  if (obj->fixedtype == DWG_TYPE_GROUND_PLANE_BACKGROUND)
@@ -66785,6 +67338,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_FLIPGRIPENTITY (obj);
   else  if (obj->fixedtype == DWG_TYPE_FLIPPARAMETERENTITY)
     error += test_FLIPPARAMETERENTITY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_GEOMAPIMAGE)
+    error += test_GEOMAPIMAGE (obj);
   else  if (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)
     error += test_GEOPOSITIONMARKER (obj);
   else  if (obj->fixedtype == DWG_TYPE_HATCH)
@@ -67183,8 +67738,6 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_FIELDLIST (obj);
   else  if (obj->fixedtype == DWG_TYPE_GEODATA)
     error += test_GEODATA (obj);
-  else  if (obj->fixedtype == DWG_TYPE_GEOMAPIMAGE)
-    error += test_GEOMAPIMAGE (obj);
   else  if (obj->fixedtype == DWG_TYPE_GRADIENT_BACKGROUND)
     error += test_GRADIENT_BACKGROUND (obj);
   else  if (obj->fixedtype == DWG_TYPE_GROUND_PLANE_BACKGROUND)
@@ -67666,6 +68219,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Entity_FLIPPARAMETERENTITY): %d != "
                "dwg_dynapi_fields_size (\"FLIPPARAMETERENTITY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Entity_GEOMAPIMAGE);
+  size2 = dwg_dynapi_fields_size ("GEOMAPIMAGE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Entity_GEOMAPIMAGE): %d != "
+               "dwg_dynapi_fields_size (\"GEOMAPIMAGE\"): %d\n",
                size1, size2);
       error++;
     }
@@ -69669,16 +70232,6 @@ test_sizes (void)
                size1, size2);
       error++;
     }
-  size1 = sizeof (Dwg_Object_GEOMAPIMAGE);
-  size2 = dwg_dynapi_fields_size ("GEOMAPIMAGE");
-  if (size1 != size2)
-    {
-      fprintf (stderr,
-               "sizeof(Dwg_Object_GEOMAPIMAGE): %d != "
-               "dwg_dynapi_fields_size (\"GEOMAPIMAGE\"): %d\n",
-               size1, size2);
-      error++;
-    }
   size1 = sizeof (Dwg_Object_GRADIENT_BACKGROUND);
   size2 = dwg_dynapi_fields_size ("GRADIENT_BACKGROUND");
   if (size1 != size2)
@@ -71529,6 +72082,26 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (struct _dwg_MESH_subent_override);
+  size2 = dwg_dynapi_fields_size ("MESH_subent_override");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_MESH_subent_override): %d != "
+               "dwg_dynapi_fields_size (\"MESH_subent_override\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_MESH_subent_prop);
+  size2 = dwg_dynapi_fields_size ("MESH_subent_prop");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_MESH_subent_prop): %d != "
+               "dwg_dynapi_fields_size (\"MESH_subent_prop\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (struct _dwg_MLEADER_AnnotContext);
   size2 = dwg_dynapi_fields_size ("MLEADER_AnnotContext");
   if (size1 != size2)
@@ -71586,6 +72159,26 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_MLINE_vertex): %d != "
                "dwg_dynapi_fields_size (\"MLINE_vertex\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_MPOLYGON_Loop);
+  size2 = dwg_dynapi_fields_size ("MPOLYGON_Loop");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_MPOLYGON_Loop): %d != "
+               "dwg_dynapi_fields_size (\"MPOLYGON_Loop\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_MPOLYGON_Vertex);
+  size2 = dwg_dynapi_fields_size ("MPOLYGON_Vertex");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_MPOLYGON_Vertex): %d != "
+               "dwg_dynapi_fields_size (\"MPOLYGON_Vertex\"): %d\n",
                size1, size2);
       error++;
     }

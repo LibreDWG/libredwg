@@ -3936,6 +3936,102 @@ static const Dwg_DYNAPI_field _dwg_FLIPPARAMETERENTITY_fields[] = {
     1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_entity_GEOMAPIMAGE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_GEOMAPIMAGE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_GEOMAPIMAGE, parent),
+    1,1,0, 0 },
+  { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, class_version),
+    0,0,0, 90 },
+  { "pt0",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, pt0),
+    1,0,0, 10 },
+  { "uvec",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, uvec),
+    1,0,0, 11 },
+  { "vvec",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, vvec),
+    1,0,0, 12 },
+  { "image_size",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_size),
+    1,0,0, 13 },
+  { "display_props",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_GEOMAPIMAGE, display_props),
+    0,0,0, 70 },
+  { "clipping",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_GEOMAPIMAGE, clipping),
+    0,0,0, 280 },
+  { "brightness",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, brightness),
+    0,0,0, 281 },
+  { "contrast",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, contrast),
+    0,0,0, 282 },
+  { "fade",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, fade),
+    0,0,0, 283 },
+  { "clip_mode",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_GEOMAPIMAGE, clip_mode),
+    0,0,0, 0 },
+  { "clip_boundary_type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_GEOMAPIMAGE, clip_boundary_type),
+    0,0,0, 71 },
+  { "num_clip_verts",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, num_clip_verts),
+    0,0,0, 91 },
+  { "clip_verts",	"2RD*", sizeof (BITCODE_2RD*),  OFF (struct _dwg_entity_GEOMAPIMAGE, clip_verts),
+    1,1,0, 14 },
+  { "imagedef",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_GEOMAPIMAGE, imagedef),
+    1,0,0, 340 },
+  { "imagedefreactor",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_GEOMAPIMAGE, imagedefreactor),
+    1,0,0, 360 },
+  { "geomap_class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_GEOMAPIMAGE, geomap_class_version),
+    0,0,0, 70 },
+  { "viewport",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_GEOMAPIMAGE, viewport),
+    1,0,0, 330 },
+  { "image_bottom_left_pt",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_bottom_left_pt),
+    1,0,0, 10 },
+  { "attribution_pt",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, attribution_pt),
+    1,0,0, 10 },
+  { "image_width",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_width),
+    0,0,0, 40 },
+  { "image_height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_height),
+    0,0,0, 40 },
+  { "lod",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, lod),
+    0,0,0, 280 },
+  { "resolution",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, resolution),
+    0,0,0, 280 },
+  { "map_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, map_type),
+    0,0,0, 280 },
+  { "u_pixel",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, u_pixel),
+    1,0,0, 10 },
+  { "v_pixel",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, v_pixel),
+    1,0,0, 10 },
+  { "geoimage_brightness",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, geoimage_brightness),
+    0,0,0, 280 },
+  { "geoimage_contrast",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, geoimage_contrast),
+    0,0,0, 280 },
+  { "geoimage_fade",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_GEOMAPIMAGE, geoimage_fade),
+    0,0,0, 280 },
+  { "is_out_of_date",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_GEOMAPIMAGE, is_out_of_date),
+    0,0,0, 290 },
+  { "image_pixel_width",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_pixel_width),
+    0,0,0, 90 },
+  { "image_pixel_height",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_pixel_height),
+    0,0,0, 90 },
+  { "image_data_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_data_size),
+    0,0,0, 0 },
+  { "image_data",	"TF", sizeof (BITCODE_TF),  OFF (struct _dwg_entity_GEOMAPIMAGE, image_data),
+    1,1,0, 310 },
+  { "num_vertices",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, num_vertices),
+    0,0,0, 0 },
+  { "vertices",	"3BD*", sizeof (BITCODE_3BD*),  OFF (struct _dwg_entity_GEOMAPIMAGE, vertices),
+    1,1,0, 0 },
+  { "num_attribution_strings",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, num_attribution_strings),
+    0,0,0, 90 },
+  { "attribution_strings",	"T*", sizeof (BITCODE_T*),  OFF (struct _dwg_entity_GEOMAPIMAGE, attribution_strings),
+    1,1,0, 1 },
+  { "attribution_color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_entity_GEOMAPIMAGE, attribution_color),
+    0,0,0, 63 },
+  { "attribution_text_size",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_GEOMAPIMAGE, attribution_text_size),
+    0,0,0, 40 },
+  { "geomap_clip_boundary_type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_GEOMAPIMAGE, geomap_clip_boundary_type),
+    0,0,0, 71 },
+  { "num_geomap_clip_verts",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_GEOMAPIMAGE, num_geomap_clip_verts),
+    0,0,0, 91 },
+  { "geomap_clip_verts",	"2RD*", sizeof (BITCODE_2RD*),  OFF (struct _dwg_entity_GEOMAPIMAGE, geomap_clip_verts),
+    1,1,0, 14 },
+  { "geomap_imagedef",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_GEOMAPIMAGE, geomap_imagedef),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_entity_GEOPOSITIONMARKER: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_GEOPOSITIONMARKER_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_GEOPOSITIONMARKER, parent),
@@ -4580,10 +4676,10 @@ static const Dwg_DYNAPI_field _dwg_MESH_fields[] = {
     0,0,0, 95 },
   { "crease",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_entity_MESH, crease),
     1,1,0, 140 },
-  { "unknown_b1",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_MESH, unknown_b1),
-    0,0,0, 0 },
-  { "unknown_b2",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_MESH, unknown_b2),
-    0,0,0, 0 },
+  { "num_subent_overrides",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_MESH, num_subent_overrides),
+    0,0,0, 90 },
+  { "subent_overrides",	"Dwg_MESH_subent_override*", sizeof (Dwg_MESH_subent_override*),  OFF (struct _dwg_entity_MESH, subent_overrides),
+    1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_MINSERT: (sorted by offset) */
@@ -4670,6 +4766,8 @@ static const Dwg_DYNAPI_field _dwg_MPOLYGON_fields[] = {
     1,1,0, 0 },
   { "gradient_name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_entity_MPOLYGON, gradient_name),
     1,1,1, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_MPOLYGON, class_version),
+    0,0,0, 70 },
   { "elevation",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_MPOLYGON, elevation),
     0,0,0, 30 },
   { "extrusion",	"BE", sizeof (BITCODE_BE),  OFF (struct _dwg_entity_MPOLYGON, extrusion),
@@ -4677,15 +4775,11 @@ static const Dwg_DYNAPI_field _dwg_MPOLYGON_fields[] = {
   { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_entity_MPOLYGON, name),
     1,1,1, 2 },
   { "is_solid_fill",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_MPOLYGON, is_solid_fill),
-    0,0,0, 70 },
-  { "is_associative",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_MPOLYGON, is_associative),
     0,0,0, 71 },
-  { "num_paths",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_MPOLYGON, num_paths),
+  { "num_loops",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_MPOLYGON, num_loops),
     0,0,0, 91 },
-  { "paths",	"Dwg_HATCH_Path*", sizeof (Dwg_HATCH_Path*),  OFF (struct _dwg_entity_MPOLYGON, paths),
+  { "loops",	"Dwg_MPOLYGON_Loop*", sizeof (Dwg_MPOLYGON_Loop*),  OFF (struct _dwg_entity_MPOLYGON, loops),
     1,1,0, 0 },
-  { "style",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_MPOLYGON, style),
-    0,0,0, 75 },
   { "pattern_type",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_MPOLYGON, pattern_type),
     0,0,0, 76 },
   { "angle",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_MPOLYGON, angle),
@@ -4698,12 +4792,14 @@ static const Dwg_DYNAPI_field _dwg_MPOLYGON_fields[] = {
     0,0,0, 78 },
   { "deflines",	"Dwg_HATCH_DefLine*", sizeof (Dwg_HATCH_DefLine*),  OFF (struct _dwg_entity_MPOLYGON, deflines),
     1,1,0, 0 },
-  { "hatch_color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_entity_MPOLYGON, hatch_color),
-    0,0,0, 62 },
-  { "x_dir",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_entity_MPOLYGON, x_dir),
+  { "pattern_color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_entity_MPOLYGON, pattern_color),
+    0,0,0, 63 },
+  { "offset_vector",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_entity_MPOLYGON, offset_vector),
     1,0,0, 11 },
-  { "num_boundary_handles",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_MPOLYGON, num_boundary_handles),
+  { "num_degenerate_loops",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_MPOLYGON, num_degenerate_loops),
     0,0,0, 99 },
+  { "degenerate_loops",	"Dwg_MPOLYGON_Loop*", sizeof (Dwg_MPOLYGON_Loop*),  OFF (struct _dwg_entity_MPOLYGON, degenerate_loops),
+    1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_MTEXT: (sorted by offset) */
@@ -5127,7 +5223,7 @@ static const Dwg_DYNAPI_field _dwg_POINTCLOUD_fields[] = {
   { "extents_max",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_POINTCLOUD, extents_max),
     1,0,0, 12 },
   { "numpoints",	"RLL", sizeof (BITCODE_RLL),  OFF (struct _dwg_entity_POINTCLOUD, numpoints),
-    0,0,0, 92 },
+    0,0,0, 160 },
   { "ucs_name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_entity_POINTCLOUD, ucs_name),
     1,1,1, 3 },
   { "ucs_origin",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_POINTCLOUD, ucs_origin),
@@ -5139,7 +5235,7 @@ static const Dwg_DYNAPI_field _dwg_POINTCLOUD_fields[] = {
   { "ucs_z_dir",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_POINTCLOUD, ucs_z_dir),
     1,0,0, 212 },
   { "pointclouddef",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_POINTCLOUD, pointclouddef),
-    1,0,0, 330 },
+    1,0,0, 340 },
   { "reactor",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_POINTCLOUD, reactor),
     1,0,0, 360 },
   { "show_intensity",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_POINTCLOUD, show_intensity),
@@ -5149,9 +5245,9 @@ static const Dwg_DYNAPI_field _dwg_POINTCLOUD_fields[] = {
   { "intensity_style",	"Dwg_POINTCLOUD_IntensityStyle", sizeof (Dwg_POINTCLOUD_IntensityStyle),  OFF (struct _dwg_entity_POINTCLOUD, intensity_style),
     0,0,0, 0 },
   { "show_clipping",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_POINTCLOUD, show_clipping),
-    0,0,0, 0 },
+    0,0,0, 291 },
   { "num_clippings",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_POINTCLOUD, num_clippings),
-    0,0,0, 0 },
+    0,0,0, 93 },
   { "clippings",	"Dwg_POINTCLOUD_Clippings*", sizeof (Dwg_POINTCLOUD_Clippings*),  OFF (struct _dwg_entity_POINTCLOUD, clippings),
     1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
@@ -15573,6 +15669,34 @@ static const Dwg_DYNAPI_field _dwg_ASSOCEDGECHAMFERACTIONBODY_fields[] = {
     0,0,0, 0 },
   { "pbsab_status",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, pbsab_status),
     0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, class_version),
+    0,0,0, 90 },
+  { "has_base_face",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, has_base_face),
+    0,0,0, 290 },
+  { "classname",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, classname),
+    1,1,1, 1 },
+  { "has_classname",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, has_classname),
+    0,0,0, 0 },
+  { "class_code",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, class_code),
+    0,0,0, 0 },
+  { "num_values",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, num_values),
+    0,0,0, 0 },
+  { "values",	"BL*", sizeof (BITCODE_BL*),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, values),
+    1,1,0, 0 },
+  { "dependent_on_compound_object",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, dependent_on_compound_object),
+    0,0,0, 290 },
+  { "num_handle_points",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, num_handle_points),
+    0,0,0, 90 },
+  { "handle_points",	"3DPOINT*", sizeof (BITCODE_3DPOINT*),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, handle_points),
+    1,1,0, 10 },
+  { "num_handle_vectors1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, num_handle_vectors1),
+    0,0,0, 90 },
+  { "handle_vectors1",	"3DPOINT*", sizeof (BITCODE_3DPOINT*),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, handle_vectors1),
+    1,1,0, 10 },
+  { "num_handle_vectors2",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, num_handle_vectors2),
+    0,0,0, 90 },
+  { "handle_vectors2",	"3DPOINT*", sizeof (BITCODE_3DPOINT*),  OFF (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY, handle_vectors2),
+    1,1,0, 10 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_ASSOCEDGEFILLETACTIONBODY: (sorted by offset) */
@@ -15587,6 +15711,34 @@ static const Dwg_DYNAPI_field _dwg_ASSOCEDGEFILLETACTIONBODY_fields[] = {
     0,0,0, 0 },
   { "pbsab_status",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, pbsab_status),
     0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, class_version),
+    0,0,0, 90 },
+  { "has_base_face",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, has_base_face),
+    0,0,0, 290 },
+  { "classname",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, classname),
+    1,1,1, 1 },
+  { "has_classname",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, has_classname),
+    0,0,0, 0 },
+  { "class_code",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, class_code),
+    0,0,0, 0 },
+  { "num_values",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, num_values),
+    0,0,0, 0 },
+  { "values",	"BL*", sizeof (BITCODE_BL*),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, values),
+    1,1,0, 0 },
+  { "dependent_on_compound_object",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, dependent_on_compound_object),
+    0,0,0, 290 },
+  { "num_handle_points",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, num_handle_points),
+    0,0,0, 90 },
+  { "handle_points",	"3DPOINT*", sizeof (BITCODE_3DPOINT*),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, handle_points),
+    1,1,0, 10 },
+  { "num_handle_vectors1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, num_handle_vectors1),
+    0,0,0, 90 },
+  { "handle_vectors1",	"3DPOINT*", sizeof (BITCODE_3DPOINT*),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, handle_vectors1),
+    1,1,0, 10 },
+  { "num_handle_vectors2",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, num_handle_vectors2),
+    0,0,0, 90 },
+  { "handle_vectors2",	"3DPOINT*", sizeof (BITCODE_3DPOINT*),  OFF (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY, handle_vectors2),
+    1,1,0, 10 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_ASSOCEXTENDSURFACEACTIONBODY: (sorted by offset) */
@@ -15653,8 +15805,6 @@ static const Dwg_DYNAPI_field _dwg_ASSOCFILLETSURFACEACTIONBODY_fields[] = {
     0,0,0, 0 },
   { "sab",	"Dwg_ASSOCSURFACEACTIONBODY", sizeof (Dwg_ASSOCSURFACEACTIONBODY),  OFF (struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY, sab),
     0,0,0, 0 },
-  { "pbsab_status",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY, pbsab_status),
-    0,0,0, 90 },
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY, class_version),
     0,0,0, 90 },
   { "trim_mode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY, trim_mode),
@@ -15813,8 +15963,6 @@ static const Dwg_DYNAPI_field _dwg_ASSOCOFFSETSURFACEACTIONBODY_fields[] = {
     0,0,0, 0 },
   { "sab",	"Dwg_ASSOCSURFACEACTIONBODY", sizeof (Dwg_ASSOCSURFACEACTIONBODY),  OFF (struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY, sab),
     0,0,0, 0 },
-  { "pbsab_status",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY, pbsab_status),
-    0,0,0, 90 },
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY, class_version),
     0,0,0, 90 },
   { "repair",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY, repair),
@@ -16023,6 +16171,8 @@ static const Dwg_DYNAPI_field _dwg_ASSOCREVOLVEDSURFACEACTIONBODY_fields[] = {
     0,0,0, 90 },
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCREVOLVEDSURFACEACTIONBODY, class_version),
     0,0,0, 90 },
+  { "reverse_axis",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCREVOLVEDSURFACEACTIONBODY, reverse_axis),
+    0,0,0, 290 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_ASSOCROTATEDDIMACTIONBODY: (sorted by offset) */
@@ -18479,62 +18629,6 @@ static const Dwg_DYNAPI_field _dwg_GEODATA_fields[] = {
     0,0,0, 140 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_object_GEOMAPIMAGE: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_GEOMAPIMAGE_fields[] = {
-  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_GEOMAPIMAGE, parent),
-    1,1,0, 0 },
-  { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_GEOMAPIMAGE, class_version),
-    0,0,0, 90 },
-  { "pt0",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_object_GEOMAPIMAGE, pt0),
-    1,0,0, 10 },
-  { "image_size",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_object_GEOMAPIMAGE, image_size),
-    1,0,0, 13 },
-  { "display_props",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, display_props),
-    0,0,0, 70 },
-  { "clipping",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_GEOMAPIMAGE, clipping),
-    0,0,0, 280 },
-  { "brightness",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_GEOMAPIMAGE, brightness),
-    0,0,0, 281 },
-  { "contrast",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_GEOMAPIMAGE, contrast),
-    0,0,0, 282 },
-  { "fade",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_GEOMAPIMAGE, fade),
-    0,0,0, 283 },
-  { "rotation",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, rotation),
-    0,0,0, 0 },
-  { "image_width",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, image_width),
-    0,0,0, 0 },
-  { "image_height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, image_height),
-    0,0,0, 0 },
-  { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_GEOMAPIMAGE, name),
-    1,1,1, 0 },
-  { "image_file",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, image_file),
-    0,0,0, 0 },
-  { "image_visibility",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, image_visibility),
-    0,0,0, 0 },
-  { "transparency",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, transparency),
-    0,0,0, 0 },
-  { "height",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, height),
-    0,0,0, 0 },
-  { "width",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, width),
-    0,0,0, 0 },
-  { "show_rotation",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_GEOMAPIMAGE, show_rotation),
-    0,0,0, 0 },
-  { "scale_factor",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_GEOMAPIMAGE, scale_factor),
-    0,0,0, 0 },
-  { "geoimage_brightness",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, geoimage_brightness),
-    0,0,0, 0 },
-  { "geoimage_contrast",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, geoimage_contrast),
-    0,0,0, 0 },
-  { "geoimage_fade",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, geoimage_fade),
-    0,0,0, 0 },
-  { "geoimage_position",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, geoimage_position),
-    0,0,0, 0 },
-  { "geoimage_width",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, geoimage_width),
-    0,0,0, 0 },
-  { "geoimage_height",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPIMAGE, geoimage_height),
-    0,0,0, 0 },
-  {NULL,	NULL,	0,	0,	0,0,0, 0},
-};
 /* from typedef struct _dwg_object_GRADIENT_BACKGROUND: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_GRADIENT_BACKGROUND_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_GRADIENT_BACKGROUND, parent),
@@ -19019,7 +19113,7 @@ static const Dwg_DYNAPI_field _dwg_MENTALRAYRENDERSETTINGS_fields[] = {
     0,0,0, 90 },
   { "sampling_max",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, sampling_max),
     0,0,0, 90 },
-  { "sampling_mr_filter",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, sampling_mr_filter),
+  { "sampling_mr_filter",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, sampling_mr_filter),
     0,0,0, 70 },
   { "sampling_filter1",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, sampling_filter1),
     0,0,0, 40 },
@@ -19033,7 +19127,7 @@ static const Dwg_DYNAPI_field _dwg_MENTALRAYRENDERSETTINGS_fields[] = {
     0,0,0, 40 },
   { "sampling_contrast_color4",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, sampling_contrast_color4),
     0,0,0, 40 },
-  { "shadow_mode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, shadow_mode),
+  { "shadow_mode",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, shadow_mode),
     0,0,0, 70 },
   { "shadow_maps_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, shadow_maps_enabled),
     0,0,0, 290 },
@@ -19077,15 +19171,15 @@ static const Dwg_DYNAPI_field _dwg_MENTALRAYRENDERSETTINGS_fields[] = {
     0,0,0, 40 },
   { "light_luminance_scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, light_luminance_scale),
     0,0,0, 40 },
-  { "diagnostics_mode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_mode),
+  { "diagnostics_mode",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_mode),
     0,0,0, 70 },
-  { "diagnostics_grid_mode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_grid_mode),
+  { "diagnostics_grid_mode",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_grid_mode),
     0,0,0, 70 },
   { "diagnostics_grid_float",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_grid_float),
     0,0,0, 40 },
-  { "diagnostics_photon_mode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_photon_mode),
+  { "diagnostics_photon_mode",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_photon_mode),
     0,0,0, 70 },
-  { "diagnostics_bsp_mode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_bsp_mode),
+  { "diagnostics_bsp_mode",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, diagnostics_bsp_mode),
     0,0,0, 70 },
   { "export_mi_enabled",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, export_mi_enabled),
     0,0,0, 290 },
@@ -19093,7 +19187,7 @@ static const Dwg_DYNAPI_field _dwg_MENTALRAYRENDERSETTINGS_fields[] = {
     1,1,1, 1 },
   { "tile_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, tile_size),
     0,0,0, 90 },
-  { "tile_order",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, tile_order),
+  { "tile_order",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, tile_order),
     0,0,0, 70 },
   { "memory_limit",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_MENTALRAYRENDERSETTINGS, memory_limit),
     0,0,0, 90 },
@@ -50970,9 +51064,11 @@ static const Dwg_DYNAPI_field _dwg_ASSOCSURFACEACTIONBODY_fields[] = {
     0,0,0, 0 },
   { "action_step_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, action_step_id),
     0,0,0, 0 },
-  { "is_semi_ovr",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, is_semi_ovr),
+  { "has_transform_after_initial_creation",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, has_transform_after_initial_creation),
     0,0,0, 0 },
-  { "grip_status",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, grip_status),
+  { "transform_after_initial_creation",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, transform_after_initial_creation),
+    1,1,0, 0 },
+  { "previous_evaluation_status",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, previous_evaluation_status),
     0,0,0, 0 },
   { "assocdep",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_ASSOCSURFACEACTIONBODY, assocdep),
     1,0,0, 0 },
@@ -61696,6 +61792,42 @@ static const Dwg_DYNAPI_field _dwg_MESH_edge_fields[] = {
     0,0,0, 90 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_MESH_subent_override: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_MESH_subent_override_fields[] = {
+  { "parent",	"struct _dwg_entity_MESH*", sizeof (void *),  OFF (struct _dwg_MESH_subent_override, parent),
+    1,1,0, 0 },
+  { "subent",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_MESH_subent_override, subent),
+    0,0,0, 91 },
+  { "num_props",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_MESH_subent_override, num_props),
+    0,0,0, 92 },
+  { "props",	"Dwg_MESH_subent_prop*", sizeof (Dwg_MESH_subent_prop*),  OFF (struct _dwg_MESH_subent_override, props),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_MESH_subent_prop: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_MESH_subent_prop_fields[] = {
+  { "parent",	"struct _dwg_MESH_subent_override*", sizeof (void *),  OFF (struct _dwg_MESH_subent_prop, parent),
+    1,1,0, 0 },
+  { "type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_MESH_subent_prop, type),
+    0,0,0, 0 },
+  { "color",	"CMC", sizeof (BITCODE_CMC),  OFF (struct _dwg_MESH_subent_prop, color),
+    0,0,0, 0 },
+  { "material",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_MESH_subent_prop, material),
+    1,0,0, 0 },
+  { "value",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_MESH_subent_prop, value),
+    0,0,0, 0 },
+  { "mapper_projection",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_MESH_subent_prop, mapper_projection),
+    0,0,0, 0 },
+  { "mapper_autotransform",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_MESH_subent_prop, mapper_autotransform),
+    0,0,0, 0 },
+  { "mapper_u_tiling",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_MESH_subent_prop, mapper_u_tiling),
+    0,0,0, 0 },
+  { "mapper_v_tiling",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_MESH_subent_prop, mapper_v_tiling),
+    0,0,0, 0 },
+  { "mapper_transmatrix",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_MESH_subent_prop, mapper_transmatrix),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_MLEADER_AnnotContext: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_MLEADER_AnnotContext_fields[] = {
   { "num_leaders",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_MLEADER_AnnotContext, num_leaders),
@@ -61864,6 +61996,32 @@ static const Dwg_DYNAPI_field _dwg_MLINE_vertex_fields[] = {
     0,0,0, 0 },
   { "lines",	"Dwg_MLINE_line*", sizeof (Dwg_MLINE_line*),  OFF (struct _dwg_MLINE_vertex, lines),
     1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_MPOLYGON_Loop: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_MPOLYGON_Loop_fields[] = {
+  { "parent",	"struct _dwg_entity_MPOLYGON*", sizeof (void *),  OFF (struct _dwg_MPOLYGON_Loop, parent),
+    1,1,0, 0 },
+  { "closed",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_MPOLYGON_Loop, closed),
+    0,0,0, 73 },
+  { "unknown_b74",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_MPOLYGON_Loop, unknown_b74),
+    0,0,0, 74 },
+  { "bulges_present",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_MPOLYGON_Loop, bulges_present),
+    0,0,0, 72 },
+  { "num_verts",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_MPOLYGON_Loop, num_verts),
+    0,0,0, 93 },
+  { "verts",	"Dwg_MPOLYGON_Vertex*", sizeof (Dwg_MPOLYGON_Vertex*),  OFF (struct _dwg_MPOLYGON_Loop, verts),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_MPOLYGON_Vertex: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_MPOLYGON_Vertex_fields[] = {
+  { "parent",	"struct _dwg_MPOLYGON_Loop*", sizeof (void *),  OFF (struct _dwg_MPOLYGON_Vertex, parent),
+    1,1,0, 0 },
+  { "point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_MPOLYGON_Vertex, point),
+    1,0,0, 10 },
+  { "bulge",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_MPOLYGON_Vertex, bulge),
+    0,0,0, 42 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_OCD_Dimension: (sorted by offset) */
@@ -64713,7 +64871,7 @@ static const struct _name_type_fields dwg_name_types[] = {
   { "FLIPPARAMETERENTITY", DWG_TYPE_FLIPPARAMETERENTITY /*(657)*/, _dwg_FLIPPARAMETERENTITY_fields, sizeof (struct _dwg_entity_FLIPPARAMETERENTITY) },	/* 1555 */
   { "FREED", DWG_TYPE_FREED /*(65533)*/, NULL, 0 },	/* 1556 */
   { "GEODATA", DWG_TYPE_GEODATA /*(659)*/, _dwg_GEODATA_fields, sizeof (struct _dwg_object_GEODATA) },	/* 1557 */
-  { "GEOMAPIMAGE", DWG_TYPE_GEOMAPIMAGE /*(660)*/, _dwg_GEOMAPIMAGE_fields, sizeof (struct _dwg_object_GEOMAPIMAGE) },	/* 1558 */
+  { "GEOMAPIMAGE", DWG_TYPE_GEOMAPIMAGE /*(660)*/, _dwg_GEOMAPIMAGE_fields, sizeof (struct _dwg_entity_GEOMAPIMAGE) },	/* 1558 */
   { "GEOPOSITIONMARKER", DWG_TYPE_GEOPOSITIONMARKER /*(661)*/, _dwg_GEOPOSITIONMARKER_fields, sizeof (struct _dwg_entity_GEOPOSITIONMARKER) },	/* 1559 */
   { "GRADIENT_BACKGROUND", DWG_TYPE_GRADIENT_BACKGROUND /*(662)*/, _dwg_GRADIENT_BACKGROUND_fields, sizeof (struct _dwg_object_GRADIENT_BACKGROUND) },	/* 1560 */
   { "GROUND_PLANE_BACKGROUND", DWG_TYPE_GROUND_PLANE_BACKGROUND /*(663)*/, _dwg_GROUND_PLANE_BACKGROUND_fields, sizeof (struct _dwg_object_GROUND_PLANE_BACKGROUND) },	/* 1561 */
@@ -68052,60 +68210,64 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "MATERIAL_mapper", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_mapper_fields, sizeof (Dwg_MATERIAL_mapper) },	/* 3134 */
   { "MApiAmModuleImpl", 0, NULL, _dwg_MApiAmModuleImpl_fields, sizeof (Dwg_MApiAmModuleImpl) },	/* 3135 */
   { "MESH_edge", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_edge_fields, sizeof (Dwg_MESH_edge) },	/* 3136 */
-  { "MLEADER_AnnotContext", 0, "AcDbMLeaderAnnotContext", _dwg_MLEADER_AnnotContext_fields, sizeof (Dwg_MLEADER_AnnotContext) },	/* 3137 */
-  { "MLEADER_Content", 0, NULL, _dwg_MLEADER_Content_fields, sizeof (Dwg_MLEADER_Content) },	/* 3138 */
-  { "MLEADER_Content_Block", 0, NULL, _dwg_MLEADER_Content_Block_fields, sizeof (Dwg_MLEADER_Content_Block) },	/* 3139 */
-  { "MLEADER_Content_MText", 0, NULL, _dwg_MLEADER_Content_MText_fields, sizeof (Dwg_MLEADER_Content_MText) },	/* 3140 */
-  { "MLINESTYLE_line", (int)DWG_TYPE_MLINESTYLE, NULL, _dwg_MLINESTYLE_line_fields, sizeof (Dwg_MLINESTYLE_line) },	/* 3141 */
-  { "MLINE_line", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_line_fields, sizeof (Dwg_MLINE_line) },	/* 3142 */
-  { "MLINE_vertex", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_vertex_fields, sizeof (Dwg_MLINE_vertex) },	/* 3143 */
-  { "OCD_Dimension", 0, "AcDbDimensionObjectContextData", _dwg_OCD_Dimension_fields, sizeof (Dwg_OCD_Dimension) },	/* 3144 */
-  { "OdDbCircle_Embedded", 0, NULL, _dwg_OdDbCircle_Embedded_fields, sizeof (Dwg_OdDbCircle_Embedded) },	/* 3145 */
-  { "OdDbDictionary", 0, NULL, _dwg_OdDbDictionary_fields, sizeof (Dwg_OdDbDictionary) },	/* 3146 */
-  { "OdDbDictionary_items", 0, NULL, _dwg_OdDbDictionary_items_fields, sizeof (Dwg_OdDbDictionary_items) },	/* 3147 */
-  { "OdDbEllipse_Embedded", 0, NULL, _dwg_OdDbEllipse_Embedded_fields, sizeof (Dwg_OdDbEllipse_Embedded) },	/* 3148 */
-  { "OdDbEntity_Embedded", 0, NULL, _dwg_OdDbEntity_Embedded_fields, sizeof (Dwg_OdDbEntity_Embedded) },	/* 3149 */
-  { "OdDbLine_Embedded", 0, NULL, _dwg_OdDbLine_Embedded_fields, sizeof (Dwg_OdDbLine_Embedded) },	/* 3150 */
-  { "OdDbMText_Embedded", 0, NULL, _dwg_OdDbMText_Embedded_fields, sizeof (Dwg_OdDbMText_Embedded) },	/* 3151 */
-  { "OdDbMText_Embedded_column_heights", 0, NULL, _dwg_OdDbMText_Embedded_column_heights_fields, sizeof (Dwg_OdDbMText_Embedded_column_heights) },	/* 3152 */
-  { "OdDbSpline_Embedded", 0, NULL, _dwg_OdDbSpline_Embedded_fields, sizeof (Dwg_OdDbSpline_Embedded) },	/* 3153 */
-  { "OdDbSpline_Embedded_ctrl_pts", 0, NULL, _dwg_OdDbSpline_Embedded_ctrl_pts_fields, sizeof (Dwg_OdDbSpline_Embedded_ctrl_pts) },	/* 3154 */
-  { "OdDbSpline_Embedded_knots", 0, NULL, _dwg_OdDbSpline_Embedded_knots_fields, sizeof (Dwg_OdDbSpline_Embedded_knots) },	/* 3155 */
-  { "PARTIAL_VIEWING_INDEX_Entry", (int)DWG_TYPE_PARTIAL_VIEWING_INDEX, NULL, _dwg_PARTIAL_VIEWING_INDEX_Entry_fields, sizeof (Dwg_PARTIAL_VIEWING_INDEX_Entry) },	/* 3156 */
-  { "PERSUBENTMGR_Record", (int)DWG_TYPE_PERSUBENTMGR, NULL, _dwg_PERSUBENTMGR_Record_fields, sizeof (Dwg_PERSUBENTMGR_Record) },	/* 3157 */
-  { "POINTCLOUDCOLORMAP_Ramp", (int)DWG_TYPE_POINTCLOUDCOLORMAP, NULL, _dwg_POINTCLOUDCOLORMAP_Ramp_fields, sizeof (Dwg_POINTCLOUDCOLORMAP_Ramp) },	/* 3158 */
-  { "POINTCLOUDEX_Croppings", (int)DWG_TYPE_POINTCLOUDEX, NULL, _dwg_POINTCLOUDEX_Croppings_fields, sizeof (Dwg_POINTCLOUDEX_Croppings) },	/* 3159 */
-  { "POINTCLOUD_Clippings", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_Clippings_fields, sizeof (Dwg_POINTCLOUD_Clippings) },	/* 3160 */
-  { "POINTCLOUD_IntensityStyle", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_IntensityStyle_fields, sizeof (Dwg_POINTCLOUD_IntensityStyle) },	/* 3161 */
-  { "PROXY_LWPOLYLINE", 0, NULL, _dwg_PROXY_LWPOLYLINE_fields, sizeof (Dwg_PROXY_LWPOLYLINE) },	/* 3162 */
-  { "R2004_Header", 0, NULL, _dwg_R2004_Header_fields, sizeof (Dwg_R2004_Header) },	/* 3163 */
-  { "ResBufList", 0, NULL, _dwg_ResBufList_fields, sizeof (Dwg_ResBufList) },	/* 3164 */
-  { "ResBufList_Item", 0, NULL, _dwg_ResBufList_Item_fields, sizeof (Dwg_ResBufList_Item) },	/* 3165 */
-  { "ResBufList_items", 0, NULL, _dwg_ResBufList_items_fields, sizeof (Dwg_ResBufList_items) },	/* 3166 */
-  { "SECTION_geometrysettings", 0, NULL, _dwg_SECTION_geometrysettings_fields, sizeof (Dwg_SECTION_geometrysettings) },	/* 3167 */
-  { "SECTION_typesettings", 0, NULL, _dwg_SECTION_typesettings_fields, sizeof (Dwg_SECTION_typesettings) },	/* 3168 */
-  { "SPLINE_control_point", (int)DWG_TYPE_SPLINE, NULL, _dwg_SPLINE_control_point_fields, sizeof (Dwg_SPLINE_control_point) },	/* 3169 */
-  { "SUNSTUDY_Dates", (int)DWG_TYPE_SUNSTUDY, NULL, _dwg_SUNSTUDY_Dates_fields, sizeof (Dwg_SUNSTUDY_Dates) },	/* 3170 */
-  { "StructBtnStateImpl", 0, NULL, _dwg_StructBtnStateImpl_fields, sizeof (Dwg_StructBtnStateImpl) },	/* 3171 */
-  { "SummaryInfo_Property", 0, NULL, _dwg_SummaryInfo_Property_fields, sizeof (Dwg_SummaryInfo_Property) },	/* 3172 */
-  { "TABLEGEOMETRY_Cell", (int)DWG_TYPE_TABLEGEOMETRY, NULL, _dwg_TABLEGEOMETRY_Cell_fields, sizeof (Dwg_TABLEGEOMETRY_Cell) },	/* 3173 */
-  { "TABLESTYLE_border", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_border_fields, sizeof (Dwg_TABLESTYLE_border) },	/* 3174 */
-  { "TABLESTYLE_cellstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_cellstyle_fields, sizeof (Dwg_TABLESTYLE_cellstyle) },	/* 3175 */
-  { "TABLESTYLE_rowstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_rowstyle_fields, sizeof (Dwg_TABLESTYLE_rowstyle) },	/* 3176 */
-  { "TABLE_AttrDef", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_AttrDef_fields, sizeof (Dwg_TABLE_AttrDef) },	/* 3177 */
-  { "TABLE_BreakHeight", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakHeight_fields, sizeof (Dwg_TABLE_BreakHeight) },	/* 3178 */
-  { "TABLE_BreakRow", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakRow_fields, sizeof (Dwg_TABLE_BreakRow) },	/* 3179 */
-  { "TABLE_Cell", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_Cell_fields, sizeof (Dwg_TABLE_Cell) },	/* 3180 */
-  { "TABLE_CustomDataItem", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_CustomDataItem_fields, sizeof (Dwg_TABLE_CustomDataItem) },	/* 3181 */
-  { "TABLE_value", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_value_fields, sizeof (Dwg_TABLE_value) },	/* 3182 */
-  { "TableCell", 0, NULL, _dwg_TableCell_fields, sizeof (Dwg_TableCell) },	/* 3183 */
-  { "TableCellContent", 0, NULL, _dwg_TableCellContent_fields, sizeof (Dwg_TableCellContent) },	/* 3184 */
-  { "TableCellContent_Attr", 0, NULL, _dwg_TableCellContent_Attr_fields, sizeof (Dwg_TableCellContent_Attr) },	/* 3185 */
-  { "TableDataColumn", 0, NULL, _dwg_TableDataColumn_fields, sizeof (Dwg_TableDataColumn) },	/* 3186 */
-  { "TableRow", 0, NULL, _dwg_TableRow_fields, sizeof (Dwg_TableRow) },	/* 3187 */
-  { "UCS_orthopts", (int)DWG_TYPE_UCS, NULL, _dwg_UCS_orthopts_fields, sizeof (Dwg_UCS_orthopts) },	/* 3188 */
-  { "VALUEPARAM", 0, NULL, _dwg_VALUEPARAM_fields, sizeof (Dwg_VALUEPARAM) },	/* 3189 */
-  { "VALUEPARAM_vars", 0, NULL, _dwg_VALUEPARAM_vars_fields, sizeof (Dwg_VALUEPARAM_vars) },	/* 3190 */
+  { "MESH_subent_override", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_subent_override_fields, sizeof (Dwg_MESH_subent_override) },	/* 3137 */
+  { "MESH_subent_prop", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_subent_prop_fields, sizeof (Dwg_MESH_subent_prop) },	/* 3138 */
+  { "MLEADER_AnnotContext", 0, "AcDbMLeaderAnnotContext", _dwg_MLEADER_AnnotContext_fields, sizeof (Dwg_MLEADER_AnnotContext) },	/* 3139 */
+  { "MLEADER_Content", 0, NULL, _dwg_MLEADER_Content_fields, sizeof (Dwg_MLEADER_Content) },	/* 3140 */
+  { "MLEADER_Content_Block", 0, NULL, _dwg_MLEADER_Content_Block_fields, sizeof (Dwg_MLEADER_Content_Block) },	/* 3141 */
+  { "MLEADER_Content_MText", 0, NULL, _dwg_MLEADER_Content_MText_fields, sizeof (Dwg_MLEADER_Content_MText) },	/* 3142 */
+  { "MLINESTYLE_line", (int)DWG_TYPE_MLINESTYLE, NULL, _dwg_MLINESTYLE_line_fields, sizeof (Dwg_MLINESTYLE_line) },	/* 3143 */
+  { "MLINE_line", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_line_fields, sizeof (Dwg_MLINE_line) },	/* 3144 */
+  { "MLINE_vertex", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_vertex_fields, sizeof (Dwg_MLINE_vertex) },	/* 3145 */
+  { "MPOLYGON_Loop", (int)DWG_TYPE_MPOLYGON, NULL, _dwg_MPOLYGON_Loop_fields, sizeof (Dwg_MPOLYGON_Loop) },	/* 3146 */
+  { "MPOLYGON_Vertex", (int)DWG_TYPE_MPOLYGON, NULL, _dwg_MPOLYGON_Vertex_fields, sizeof (Dwg_MPOLYGON_Vertex) },	/* 3147 */
+  { "OCD_Dimension", 0, "AcDbDimensionObjectContextData", _dwg_OCD_Dimension_fields, sizeof (Dwg_OCD_Dimension) },	/* 3148 */
+  { "OdDbCircle_Embedded", 0, NULL, _dwg_OdDbCircle_Embedded_fields, sizeof (Dwg_OdDbCircle_Embedded) },	/* 3149 */
+  { "OdDbDictionary", 0, NULL, _dwg_OdDbDictionary_fields, sizeof (Dwg_OdDbDictionary) },	/* 3150 */
+  { "OdDbDictionary_items", 0, NULL, _dwg_OdDbDictionary_items_fields, sizeof (Dwg_OdDbDictionary_items) },	/* 3151 */
+  { "OdDbEllipse_Embedded", 0, NULL, _dwg_OdDbEllipse_Embedded_fields, sizeof (Dwg_OdDbEllipse_Embedded) },	/* 3152 */
+  { "OdDbEntity_Embedded", 0, NULL, _dwg_OdDbEntity_Embedded_fields, sizeof (Dwg_OdDbEntity_Embedded) },	/* 3153 */
+  { "OdDbLine_Embedded", 0, NULL, _dwg_OdDbLine_Embedded_fields, sizeof (Dwg_OdDbLine_Embedded) },	/* 3154 */
+  { "OdDbMText_Embedded", 0, NULL, _dwg_OdDbMText_Embedded_fields, sizeof (Dwg_OdDbMText_Embedded) },	/* 3155 */
+  { "OdDbMText_Embedded_column_heights", 0, NULL, _dwg_OdDbMText_Embedded_column_heights_fields, sizeof (Dwg_OdDbMText_Embedded_column_heights) },	/* 3156 */
+  { "OdDbSpline_Embedded", 0, NULL, _dwg_OdDbSpline_Embedded_fields, sizeof (Dwg_OdDbSpline_Embedded) },	/* 3157 */
+  { "OdDbSpline_Embedded_ctrl_pts", 0, NULL, _dwg_OdDbSpline_Embedded_ctrl_pts_fields, sizeof (Dwg_OdDbSpline_Embedded_ctrl_pts) },	/* 3158 */
+  { "OdDbSpline_Embedded_knots", 0, NULL, _dwg_OdDbSpline_Embedded_knots_fields, sizeof (Dwg_OdDbSpline_Embedded_knots) },	/* 3159 */
+  { "PARTIAL_VIEWING_INDEX_Entry", (int)DWG_TYPE_PARTIAL_VIEWING_INDEX, NULL, _dwg_PARTIAL_VIEWING_INDEX_Entry_fields, sizeof (Dwg_PARTIAL_VIEWING_INDEX_Entry) },	/* 3160 */
+  { "PERSUBENTMGR_Record", (int)DWG_TYPE_PERSUBENTMGR, NULL, _dwg_PERSUBENTMGR_Record_fields, sizeof (Dwg_PERSUBENTMGR_Record) },	/* 3161 */
+  { "POINTCLOUDCOLORMAP_Ramp", (int)DWG_TYPE_POINTCLOUDCOLORMAP, NULL, _dwg_POINTCLOUDCOLORMAP_Ramp_fields, sizeof (Dwg_POINTCLOUDCOLORMAP_Ramp) },	/* 3162 */
+  { "POINTCLOUDEX_Croppings", (int)DWG_TYPE_POINTCLOUDEX, NULL, _dwg_POINTCLOUDEX_Croppings_fields, sizeof (Dwg_POINTCLOUDEX_Croppings) },	/* 3163 */
+  { "POINTCLOUD_Clippings", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_Clippings_fields, sizeof (Dwg_POINTCLOUD_Clippings) },	/* 3164 */
+  { "POINTCLOUD_IntensityStyle", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_IntensityStyle_fields, sizeof (Dwg_POINTCLOUD_IntensityStyle) },	/* 3165 */
+  { "PROXY_LWPOLYLINE", 0, NULL, _dwg_PROXY_LWPOLYLINE_fields, sizeof (Dwg_PROXY_LWPOLYLINE) },	/* 3166 */
+  { "R2004_Header", 0, NULL, _dwg_R2004_Header_fields, sizeof (Dwg_R2004_Header) },	/* 3167 */
+  { "ResBufList", 0, NULL, _dwg_ResBufList_fields, sizeof (Dwg_ResBufList) },	/* 3168 */
+  { "ResBufList_Item", 0, NULL, _dwg_ResBufList_Item_fields, sizeof (Dwg_ResBufList_Item) },	/* 3169 */
+  { "ResBufList_items", 0, NULL, _dwg_ResBufList_items_fields, sizeof (Dwg_ResBufList_items) },	/* 3170 */
+  { "SECTION_geometrysettings", 0, NULL, _dwg_SECTION_geometrysettings_fields, sizeof (Dwg_SECTION_geometrysettings) },	/* 3171 */
+  { "SECTION_typesettings", 0, NULL, _dwg_SECTION_typesettings_fields, sizeof (Dwg_SECTION_typesettings) },	/* 3172 */
+  { "SPLINE_control_point", (int)DWG_TYPE_SPLINE, NULL, _dwg_SPLINE_control_point_fields, sizeof (Dwg_SPLINE_control_point) },	/* 3173 */
+  { "SUNSTUDY_Dates", (int)DWG_TYPE_SUNSTUDY, NULL, _dwg_SUNSTUDY_Dates_fields, sizeof (Dwg_SUNSTUDY_Dates) },	/* 3174 */
+  { "StructBtnStateImpl", 0, NULL, _dwg_StructBtnStateImpl_fields, sizeof (Dwg_StructBtnStateImpl) },	/* 3175 */
+  { "SummaryInfo_Property", 0, NULL, _dwg_SummaryInfo_Property_fields, sizeof (Dwg_SummaryInfo_Property) },	/* 3176 */
+  { "TABLEGEOMETRY_Cell", (int)DWG_TYPE_TABLEGEOMETRY, NULL, _dwg_TABLEGEOMETRY_Cell_fields, sizeof (Dwg_TABLEGEOMETRY_Cell) },	/* 3177 */
+  { "TABLESTYLE_border", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_border_fields, sizeof (Dwg_TABLESTYLE_border) },	/* 3178 */
+  { "TABLESTYLE_cellstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_cellstyle_fields, sizeof (Dwg_TABLESTYLE_cellstyle) },	/* 3179 */
+  { "TABLESTYLE_rowstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_rowstyle_fields, sizeof (Dwg_TABLESTYLE_rowstyle) },	/* 3180 */
+  { "TABLE_AttrDef", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_AttrDef_fields, sizeof (Dwg_TABLE_AttrDef) },	/* 3181 */
+  { "TABLE_BreakHeight", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakHeight_fields, sizeof (Dwg_TABLE_BreakHeight) },	/* 3182 */
+  { "TABLE_BreakRow", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakRow_fields, sizeof (Dwg_TABLE_BreakRow) },	/* 3183 */
+  { "TABLE_Cell", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_Cell_fields, sizeof (Dwg_TABLE_Cell) },	/* 3184 */
+  { "TABLE_CustomDataItem", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_CustomDataItem_fields, sizeof (Dwg_TABLE_CustomDataItem) },	/* 3185 */
+  { "TABLE_value", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_value_fields, sizeof (Dwg_TABLE_value) },	/* 3186 */
+  { "TableCell", 0, NULL, _dwg_TableCell_fields, sizeof (Dwg_TableCell) },	/* 3187 */
+  { "TableCellContent", 0, NULL, _dwg_TableCellContent_fields, sizeof (Dwg_TableCellContent) },	/* 3188 */
+  { "TableCellContent_Attr", 0, NULL, _dwg_TableCellContent_Attr_fields, sizeof (Dwg_TableCellContent_Attr) },	/* 3189 */
+  { "TableDataColumn", 0, NULL, _dwg_TableDataColumn_fields, sizeof (Dwg_TableDataColumn) },	/* 3190 */
+  { "TableRow", 0, NULL, _dwg_TableRow_fields, sizeof (Dwg_TableRow) },	/* 3191 */
+  { "UCS_orthopts", (int)DWG_TYPE_UCS, NULL, _dwg_UCS_orthopts_fields, sizeof (Dwg_UCS_orthopts) },	/* 3192 */
+  { "VALUEPARAM", 0, NULL, _dwg_VALUEPARAM_fields, sizeof (Dwg_VALUEPARAM) },	/* 3193 */
+  { "VALUEPARAM_vars", 0, NULL, _dwg_VALUEPARAM_vars_fields, sizeof (Dwg_VALUEPARAM_vars) },	/* 3194 */
 
 };
 
@@ -69435,19 +69597,19 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ASSOCDEPENDENCY", {"AcDbObject", "AcDbAssocDependency", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCDIMDEPENDENCYBODY", {"AcDbObject", "AcDbAssocDependencyBody", "AcDbImpAssocDimDependencyBodyBase", "AcDbAssocDimDependencyBody", NULL, NULL, NULL, NULL} },
   { "ASSOCEDGEACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocEdgeActionParam", NULL, NULL, NULL, NULL} },
-  { "ASSOCEDGECHAMFERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocEdgeChamferActionBody", NULL, NULL, NULL} },
-  { "ASSOCEDGEFILLETACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocEdgeFilletActionBody", NULL, NULL, NULL} },
+  { "ASSOCEDGECHAMFERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocEdgeFilletChamferActionBody", "AcDbAssocPersSubentId", NULL, NULL} },
+  { "ASSOCEDGEFILLETACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocEdgeFilletChamferActionBody", "AcDbAssocPersSubentId", NULL, NULL} },
   { "ASSOCEXTENDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocExtendSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCEXTRUDEDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocExtrudedSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCFACEACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocFaceActionParam", NULL, NULL, NULL, NULL} },
-  { "ASSOCFILLETSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocFilletSurfaceActionBody", NULL, NULL, NULL} },
+  { "ASSOCFILLETSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocFilletSurfaceActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCGEOMDEPENDENCY", {"AcDbObject", "AcDbAssocDependency", "AcDbAssocGeomDependency", "AcDbAssocPersSubentId", NULL, NULL, NULL, NULL} },
   { "ASSOCLOFTEDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocLoftedSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCMLEADERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocParamBasedActionBody", "AcDbAssocMLeaderActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCNETWORK", {"AcDbObject", "AcDbAssocAction", "AcDbAssocNetwork", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCNETWORKSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocNetworkSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCOBJECTACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocObjectActionParam", NULL, NULL, NULL, NULL} },
-  { "ASSOCOFFSETSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocOffsetSurfaceActionBody", NULL, NULL, NULL} },
+  { "ASSOCOFFSETSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocOffsetSurfaceActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCORDINATEDIMACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocParamBasedActionBody", "AssocOrdinatedDimActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCOSNAPPOINTREFACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocCompoundActionParam", "ACDBASSOCOSNAPPOINTREFACTIONPARAM", NULL, NULL, NULL, NULL} },
   { "ASSOCPATCHSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocPatchSurfaceActionBody", NULL, NULL, NULL} },
@@ -69555,7 +69717,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "FLIPGRIPENTITY", {"AcDbEntity", "AcDbBlockFlipGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "FLIPPARAMETERENTITY", {"AcDbEntity", "AcDbBlockFlipParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GEODATA", {"AcDbObject", "AcDbGeoData", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "GEOMAPIMAGE", {"AcDbObject", "AcDbGeomapImage", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "GEOMAPIMAGE", {"AcDbEntity", "AcDbRasterImage", "AcDbGeoMap", NULL, NULL, NULL, NULL, NULL} },
   { "GEOPOSITIONMARKER", {"AcDbEntity", "AcDbGeoPositionMarker", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GRADIENT_BACKGROUND", {"AcDbObject", "AcDbGradientBackground", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GROUND_PLANE_BACKGROUND", {"AcDbObject", "AcDbGroundPlaneBackground", NULL, NULL, NULL, NULL, NULL, NULL} },

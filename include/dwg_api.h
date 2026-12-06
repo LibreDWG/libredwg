@@ -890,6 +890,7 @@ extern "C"
   typedef struct _dwg_entity_BASEPOINTPARAMETERENTITY		dwg_ent_basepointparameterentity;
   typedef struct _dwg_entity_FLIPGRIPENTITY		dwg_ent_flipgripentity;
   typedef struct _dwg_entity_FLIPPARAMETERENTITY		dwg_ent_flipparameterentity;
+  typedef struct _dwg_entity_GEOMAPIMAGE		dwg_ent_geomapimage;
   typedef struct _dwg_entity_GEOPOSITIONMARKER		dwg_ent_geopositionmarker;
   typedef struct _dwg_entity_LINEARGRIPENTITY		dwg_ent_lineargripentity;
   typedef struct _dwg_entity_LINEARPARAMETERENTITY		dwg_ent_linearparameterentity;
@@ -2138,7 +2139,6 @@ extern "C"
   typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
   typedef struct _dwg_object_CURVEPATH		dwg_obj_curvepath;
   typedef struct _dwg_object_DMDIMOBJECTCONTEXTDATA		dwg_obj_dmdimobjectcontextdata;
-  typedef struct _dwg_object_GEOMAPIMAGE		dwg_obj_geomapimage;
   typedef struct _dwg_object_IM_STATIC_MAN		dwg_obj_im_static_man;
   typedef struct _dwg_object_MAPIAMMODULE		dwg_obj_mapiammodule;
   typedef struct _dwg_object_MOTIONPATH		dwg_obj_motionpath;
@@ -2621,6 +2621,7 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_basepointparameterentity, BASEPOINTPARAMETERENTITY);
     dwg_get_OBJECT_DECL (ent_flipgripentity, FLIPGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_flipparameterentity, FLIPPARAMETERENTITY);
+    dwg_get_OBJECT_DECL (ent_geomapimage, GEOMAPIMAGE);
     dwg_get_OBJECT_DECL (ent_geopositionmarker, GEOPOSITIONMARKER);
     dwg_get_OBJECT_DECL (ent_lineargripentity, LINEARGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_linearparameterentity, LINEARPARAMETERENTITY);
@@ -3871,7 +3872,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
     dwg_get_OBJECT_DECL (obj_curvepath, CURVEPATH);
     dwg_get_OBJECT_DECL (obj_dmdimobjectcontextdata, DMDIMOBJECTCONTEXTDATA);
-    dwg_get_OBJECT_DECL (obj_geomapimage, GEOMAPIMAGE);
     dwg_get_OBJECT_DECL (obj_im_static_man, IM_STATIC_MAN);
     dwg_get_OBJECT_DECL (obj_mapiammodule, MAPIAMMODULE);
     dwg_get_OBJECT_DECL (obj_motionpath, MOTIONPATH);
@@ -4364,6 +4364,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (BASEPOINTPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (FLIPGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (FLIPPARAMETERENTITY);
+  DWG_GETALL_ENTITY_DECL (GEOMAPIMAGE);
   DWG_GETALL_ENTITY_DECL (GEOPOSITIONMARKER);
   DWG_GETALL_ENTITY_DECL (LINEARGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (LINEARPARAMETERENTITY);
@@ -5623,7 +5624,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     DWG_GETALL_OBJECT_DECL (CURVEPATH);
     DWG_GETALL_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
-    DWG_GETALL_OBJECT_DECL (GEOMAPIMAGE);
     DWG_GETALL_OBJECT_DECL (IM_STATIC_MAN);
     DWG_GETALL_OBJECT_DECL (MAPIAMMODULE);
     DWG_GETALL_OBJECT_DECL (MOTIONPATH);
@@ -6122,6 +6122,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (BASEPOINTPARAMETERENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (FLIPGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (FLIPPARAMETERENTITY);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOMAPIMAGE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOPOSITIONMARKER);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARPARAMETERENTITY);
@@ -7381,7 +7382,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CURVEPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (GEOMAPIMAGE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (IM_STATIC_MAN);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MAPIAMMODULE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MOTIONPATH);

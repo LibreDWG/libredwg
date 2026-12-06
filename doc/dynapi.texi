@@ -5896,6 +5896,109 @@ struct _dwg_object_entity*
 @end vtable
 @end indentedblock
 
+@strong{GEOMAPIMAGE} @anchor{GEOMAPIMAGE}
+@cindex entity, GEOMAPIMAGE
+@vindex GEOMAPIMAGE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item class_version
+BL,	DXF 90
+@item pt0
+3BD,	DXF 10
+@item uvec
+3BD,	DXF 11
+@item vvec
+3BD,	DXF 12
+@item image_size
+2RD,	DXF 13
+@item display_props
+BS,	DXF 70
+@item clipping
+B,	DXF 280
+@item brightness
+RC,	DXF 281
+@item contrast
+RC,	DXF 282
+@item fade
+RC,	DXF 283
+@item clip_mode
+B
+@item clip_boundary_type
+BS,	DXF 71
+@item num_clip_verts
+BL,	DXF 91
+@item clip_verts
+2RD*,	DXF 14
+@item imagedef
+H,	DXF 340
+@item imagedefreactor
+H,	DXF 360
+@item geomap_class_version
+BS,	DXF 70
+@item viewport
+H,	DXF 330
+@item image_bottom_left_pt
+3BD,	DXF 10
+@item attribution_pt
+3BD,	DXF 10
+@item image_width
+BD,	DXF 40
+@item image_height
+BD,	DXF 40
+@item lod
+RC,	DXF 280
+@item resolution
+RC,	DXF 280
+@item map_type
+RC,	DXF 280
+@item u_pixel
+3BD,	DXF 10
+@item v_pixel
+3BD,	DXF 10
+@item geoimage_brightness
+RC,	DXF 280
+@item geoimage_contrast
+RC,	DXF 280
+@item geoimage_fade
+RC,	DXF 280
+@item is_out_of_date
+B,	DXF 290
+@item image_pixel_width
+BL,	DXF 90
+@item image_pixel_height
+BL,	DXF 90
+@item image_data_size
+BL
+@item image_data
+TF,	DXF 310
+@item num_vertices
+BL
+@item vertices
+3BD*
+@item num_attribution_strings
+BL,	DXF 90
+@item attribution_strings
+T*,	DXF 1
+@item attribution_color
+CMC,	DXF 63
+@item attribution_text_size
+BD,	DXF 40
+@item geomap_clip_boundary_type
+BS,	DXF 71
+@item num_geomap_clip_verts
+BL,	DXF 91
+@item geomap_clip_verts
+2RD*,	DXF 14
+@item geomap_imagedef
+H
+
+@end vtable
+@end indentedblock
+
 @strong{GEOPOSITIONMARKER} @anchor{GEOPOSITIONMARKER}
 @cindex entity, GEOPOSITIONMARKER
 @vindex GEOPOSITIONMARKER
@@ -6658,10 +6761,10 @@ Dwg_MESH_edge*
 BL,	DXF 95
 @item crease
 BD*,	DXF 140
-@item unknown_b1
-B
-@item unknown_b2
-B
+@item num_subent_overrides
+BL,	DXF 90
+@item subent_overrides
+Dwg_MESH_subent_override*
 
 @end vtable
 @end indentedblock
@@ -6769,6 +6872,8 @@ BL
 Dwg_HATCH_Color*
 @item gradient_name
 T
+@item class_version
+BS,	DXF 70
 @item elevation
 BD,	DXF 30
 @item extrusion
@@ -6776,15 +6881,11 @@ BE,	DXF 210
 @item name
 T,	DXF 2
 @item is_solid_fill
-B,	DXF 70
-@item is_associative
 B,	DXF 71
-@item num_paths
+@item num_loops
 BL,	DXF 91
-@item paths
-Dwg_HATCH_Path*
-@item style
-BS,	DXF 75
+@item loops
+Dwg_MPOLYGON_Loop*
 @item pattern_type
 BS,	DXF 76
 @item angle
@@ -6797,12 +6898,14 @@ B,	DXF 77
 BS,	DXF 78
 @item deflines
 Dwg_HATCH_DefLine*
-@item hatch_color
-CMC,	DXF 62
-@item x_dir
+@item pattern_color
+CMC,	DXF 63
+@item offset_vector
 2RD,	DXF 11
-@item num_boundary_handles
+@item num_degenerate_loops
 BL,	DXF 99
+@item degenerate_loops
+Dwg_MPOLYGON_Loop*
 
 @end vtable
 @end indentedblock
@@ -7297,7 +7400,7 @@ T*,	DXF 2
 @item extents_max
 3BD,	DXF 12
 @item numpoints
-RLL,	DXF 92
+RLL,	DXF 160
 @item ucs_name
 T,	DXF 3
 @item ucs_origin
@@ -7309,7 +7412,7 @@ T,	DXF 3
 @item ucs_z_dir
 3BD,	DXF 212
 @item pointclouddef
-H,	DXF 330
+H,	DXF 340
 @item reactor
 H,	DXF 360
 @item show_intensity
@@ -7319,9 +7422,9 @@ BS,	DXF 71
 @item intensity_style
 Dwg_POINTCLOUD_IntensityStyle
 @item show_clipping
-B
+B,	DXF 291
 @item num_clippings
-BL
+BL,	DXF 93
 @item clippings
 Dwg_POINTCLOUD_Clippings*
 
@@ -25426,6 +25529,34 @@ Dwg_ASSOCPARAMBASEDACTIONBODY
 Dwg_ASSOCSURFACEACTIONBODY
 @item pbsab_status
 BL,	DXF 90
+@item class_version
+BS,	DXF 90
+@item has_base_face
+B,	DXF 290
+@item classname
+T,	DXF 1
+@item has_classname
+B
+@item class_code
+BL
+@item num_values
+BL
+@item values
+BL*
+@item dependent_on_compound_object
+B,	DXF 290
+@item num_handle_points
+BL,	DXF 90
+@item handle_points
+3DPOINT*,	DXF 10
+@item num_handle_vectors1
+BL,	DXF 90
+@item handle_vectors1
+3DPOINT*,	DXF 10
+@item num_handle_vectors2
+BL,	DXF 90
+@item handle_vectors2
+3DPOINT*,	DXF 10
 
 @end vtable
 @end indentedblock
@@ -25447,6 +25578,34 @@ Dwg_ASSOCPARAMBASEDACTIONBODY
 Dwg_ASSOCSURFACEACTIONBODY
 @item pbsab_status
 BL,	DXF 90
+@item class_version
+BS,	DXF 90
+@item has_base_face
+B,	DXF 290
+@item classname
+T,	DXF 1
+@item has_classname
+B
+@item class_code
+BL
+@item num_values
+BL
+@item values
+BL*
+@item dependent_on_compound_object
+B,	DXF 290
+@item num_handle_points
+BL,	DXF 90
+@item handle_points
+3DPOINT*,	DXF 10
+@item num_handle_vectors1
+BL,	DXF 90
+@item handle_vectors1
+3DPOINT*,	DXF 10
+@item num_handle_vectors2
+BL,	DXF 90
+@item handle_vectors2
+3DPOINT*,	DXF 10
 
 @end vtable
 @end indentedblock
@@ -25541,8 +25700,6 @@ BL,	DXF 90
 Dwg_ASSOCPARAMBASEDACTIONBODY
 @item sab
 Dwg_ASSOCSURFACEACTIONBODY
-@item pbsab_status
-BL,	DXF 90
 @item class_version
 BL,	DXF 90
 @item trim_mode
@@ -25750,8 +25907,6 @@ BL,	DXF 90
 Dwg_ASSOCPARAMBASEDACTIONBODY
 @item sab
 Dwg_ASSOCSURFACEACTIONBODY
-@item pbsab_status
-BL,	DXF 90
 @item class_version
 BL,	DXF 90
 @item repair
@@ -26023,6 +26178,8 @@ Dwg_ASSOCSURFACEACTIONBODY
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
+@item reverse_axis
+B,	DXF 290
 
 @end vtable
 @end indentedblock
@@ -29015,69 +29172,6 @@ BD,	DXF 140
 @end vtable
 @end indentedblock
 
-@strong{GEOMAPIMAGE} @anchor{GEOMAPIMAGE}
-@cindex object, GEOMAPIMAGE
-@vindex GEOMAPIMAGE
-
-@indentedblock
-@vtable @code
-
-@item parent
-struct _dwg_object_object*
-@item class_version
-BL,	DXF 90
-@item pt0
-3BD,	DXF 10
-@item image_size
-2RD,	DXF 13
-@item display_props
-BS,	DXF 70
-@item clipping
-B,	DXF 280
-@item brightness
-RC,	DXF 281
-@item contrast
-RC,	DXF 282
-@item fade
-RC,	DXF 283
-@item rotation
-BD
-@item image_width
-BD
-@item image_height
-BD
-@item name
-T
-@item image_file
-BD
-@item image_visibility
-BD
-@item transparency
-BS
-@item height
-BD
-@item width
-BD
-@item show_rotation
-B
-@item scale_factor
-BD
-@item geoimage_brightness
-BS
-@item geoimage_contrast
-BS
-@item geoimage_fade
-BS
-@item geoimage_position
-BS
-@item geoimage_width
-BS
-@item geoimage_height
-BS
-
-@end vtable
-@end indentedblock
-
 @strong{GRADIENT_BACKGROUND} @anchor{GRADIENT_BACKGROUND}
 @cindex object, GRADIENT_BACKGROUND
 @vindex GRADIENT_BACKGROUND
@@ -29738,7 +29832,7 @@ BL,	DXF 90
 @item sampling_max
 BL,	DXF 90
 @item sampling_mr_filter
-BS,	DXF 70
+BL,	DXF 70
 @item sampling_filter1
 BD,	DXF 40
 @item sampling_filter2
@@ -29752,7 +29846,7 @@ BD,	DXF 40
 @item sampling_contrast_color4
 BD,	DXF 40
 @item shadow_mode
-BS,	DXF 70
+BL,	DXF 70
 @item shadow_maps_enabled
 B,	DXF 290
 @item ray_tracing_enabled
@@ -29796,15 +29890,15 @@ BD,	DXF 40
 @item light_luminance_scale
 BD,	DXF 40
 @item diagnostics_mode
-BS,	DXF 70
+BL,	DXF 70
 @item diagnostics_grid_mode
-BS,	DXF 70
+BL,	DXF 70
 @item diagnostics_grid_float
 BD,	DXF 40
 @item diagnostics_photon_mode
-BS,	DXF 70
+BL,	DXF 70
 @item diagnostics_bsp_mode
-BS,	DXF 70
+BL,	DXF 70
 @item export_mi_enabled
 B,	DXF 290
 @item export_mi_file_name
@@ -29812,7 +29906,7 @@ T,	DXF 1
 @item tile_size
 BL,	DXF 90
 @item tile_order
-BS,	DXF 70
+BL,	DXF 70
 @item memory_limit
 BL,	DXF 90
 @item diagnostics_samples_mode
@@ -76066,9 +76160,11 @@ BL
 B
 @item action_step_id
 BL
-@item is_semi_ovr
+@item has_transform_after_initial_creation
 B
-@item grip_status
+@item transform_after_initial_creation
+BD*
+@item previous_evaluation_status
 BS
 @item assocdep
 H
@@ -91762,6 +91858,54 @@ BL,	DXF 90
 @end vtable
 @end indentedblock
 
+@strong{Dwg_MESH_subent_override} @anchor{Dwg_MESH_subent_override}
+@vindex Dwg_MESH_subent_override
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_MESH*
+@item subent
+BL,	DXF 91
+@item num_props
+BL,	DXF 92
+@item props
+Dwg_MESH_subent_prop*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_MESH_subent_prop} @anchor{Dwg_MESH_subent_prop}
+@vindex Dwg_MESH_subent_prop
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_MESH_subent_override*
+@item type
+BL
+@item color
+CMC
+@item material
+H
+@item value
+BL
+@item mapper_projection
+BS
+@item mapper_autotransform
+BS
+@item mapper_u_tiling
+BS
+@item mapper_v_tiling
+BS
+@item mapper_transmatrix
+BD*
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_MLEADER_AnnotContext} @anchor{Dwg_MLEADER_AnnotContext}
 @vindex Dwg_MLEADER_AnnotContext
 
@@ -91964,6 +92108,44 @@ struct _dwg_entity_MLINE*
 RC
 @item lines
 Dwg_MLINE_line*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_MPOLYGON_Loop} @anchor{Dwg_MPOLYGON_Loop}
+@vindex Dwg_MPOLYGON_Loop
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_MPOLYGON*
+@item closed
+B,	DXF 73
+@item unknown_b74
+B,	DXF 74
+@item bulges_present
+B,	DXF 72
+@item num_verts
+BL,	DXF 93
+@item verts
+Dwg_MPOLYGON_Vertex*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_MPOLYGON_Vertex} @anchor{Dwg_MPOLYGON_Vertex}
+@vindex Dwg_MPOLYGON_Vertex
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_MPOLYGON_Loop*
+@item point
+2RD,	DXF 10
+@item bulge
+BD,	DXF 42
 
 @end vtable
 @end indentedblock
