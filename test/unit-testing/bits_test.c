@@ -2266,6 +2266,41 @@ in_hexbin_tests (void)
   free (dat.chain);
 }
 
+/* bit_write_H must not deref a NULL handle in the pre-R13 branch */
+static void
+bit_write_H_null_handle_tests (void)
+{
+  Bit_Chain dat = { 0 };
+  char msg[128] = "";
+
+  dat.chain = (unsigned char *)calloc (1, 64);
+  dat.size = 64;
+  if (!dat.chain)
+    {
+      fail ("bit_write_H null handle: no test resources");
+      return;
+    }
+  /* R_13b1 target: the pre-R13 branch used to deref handle->size
+     before the NULL guard */
+  dat.version = dat.from_version = R_13b1;
+  bit_write_H (&dat, NULL);
+  if (dat.byte != 1)
+    snprintf (msg, sizeof msg, "R_13b1: wrote %" PRIuSIZE " bytes, want 1",
+              dat.byte);
+  /* R_2018 target: the existing guard */
+  dat.version = dat.from_version = R_2018;
+  dat.byte = 0;
+  bit_write_H (&dat, NULL);
+  if (dat.byte != 1)
+    snprintf (msg, sizeof msg, "R_2018: wrote %" PRIuSIZE " bytes, want 1",
+              dat.byte);
+  if (*msg)
+    fail ("bit_write_H null handle: %s", msg);
+  else
+    ok ("bit_write_H null handle (R_13b1 and R_2018)");
+  free (dat.chain);
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -2313,6 +2348,7 @@ main (int argc, char const *argv[])
   codepage_bounds_tests ();
   bit_read_H_tests ();
   bit_write_H_tests ();
+  bit_write_H_null_handle_tests ();
   bit_UMC_bug_tests ();
   bit_read_TV_tests ();
   bit_write_TV_tests ();

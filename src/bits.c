@@ -1394,15 +1394,15 @@ bit_write_H (Bit_Chain *restrict dat, Dwg_Handle *restrict handle)
   } val;
   unsigned char size;
 
+  if (!handle)
+    {
+      bit_write_RC (dat, 0);
+      return;
+    }
   if (dat->version <= R_13b1)
     {
       bit_write_RC (dat, handle->size);
       bit_H_to_dat (dat, handle);
-      return;
-    }
-  if (!handle)
-    {
-      bit_write_RC (dat, 0);
       return;
     }
   if (handle->value == 0)
