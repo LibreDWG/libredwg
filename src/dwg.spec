@@ -3272,6 +3272,10 @@ DWG_TABLE (BLOCK_HEADER)
       FIELD_NUM_INSERTS (num_inserts, RL, 0);
       FIELD_T (description, 4);
 
+      ENCODER {
+        if (!FIELD_VALUE (preview)) // an imported size without its data
+          FIELD_VALUE (preview_size) = 0;
+      }
 #ifndef IS_JSON
       FIELD_BL (preview_size, 0);
 #endif
@@ -5253,7 +5257,9 @@ DWG_ENTITY (IMAGE)
   }
   FIELD_BS (clip_boundary_type, 71); // 1 rect, 2 polygon
   if (FIELD_VALUE (clip_boundary_type) == 1)
-    FIELD_VALUE (num_clip_verts) = 2;
+    {
+      DECODER { FIELD_VALUE (num_clip_verts) = 2; }
+    }
   else
     FIELD_BL (num_clip_verts, 91);
   FIELD_2RD_VECTOR (clip_verts, num_clip_verts, 14);

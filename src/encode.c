@@ -599,6 +599,8 @@ add_DUMMY_eed (Dwg_Object *obj)
   ent->num_eed = 1;
   ent->eed = (Dwg_Eed *)calloc (2, sizeof (Dwg_Eed));
   len = (int)strlen (name);
+  if (len > 255) // the length is a RC
+    len = 255;
   size = is_tu ? 1 + 2 + (((len + 1) & 0xFFFF) * 2) // RC + RS_BE + wstr
                : 1 + 3 + (len & 0xFF) + 1;          // RC + RC+RS + str
   data = ent->eed[0].data = (Dwg_Eed_Data *)calloc (size + 3, 1);
@@ -866,6 +868,8 @@ fixup_NOD (Dwg_Data *restrict dwg,
   if (obj->handle.value != 0xC)
     return;
   _obj = obj->tio.object->tio.DICTIONARY;
+  if (!_obj || !_obj->texts || !_obj->itemhandles)
+    return;
   // => DICTIONARY with name of current style, and link to it.
   // If the link target is disabled (unstable, unhandled or such), remove it
   // from the NOD.
@@ -3296,10 +3300,20 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
       if (!_obj->r2004_header_address)
         _obj->r2004_header_address = 128;
     }
-    if (!_obj->num_sections || !_obj->sections)
-      dwg_sections_init (dwg);
+    if (!_obj->num_sections || !_obj->sections
+        || (!dwg->header.section && dwg->header.version >= R_13b1))
+      {
+        // invalid imported sections: take the defaults
+        if (dwg_sections_init (dwg) >= DWG_ERR_CRITICAL)
+          {
+            _obj->num_sections = 0;
+            _obj->sections = 0;
+            if (dwg_sections_init (dwg) >= DWG_ERR_CRITICAL)
+              return DWG_ERR_INVALIDDWG;
+          }
+      }
 
-    // clang-format off
+      // clang-format off
     #include "header.spec"
     // clang-format on
   }
@@ -7252,7 +7266,7 @@ dwg_encode_add_object (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 int
 dwg_encode_unknown_rest (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 {
-  if (obj->num_unknown_rest)
+  if (obj->num_unknown_rest && obj->unknown_rest)
     {
       unsigned len = obj->num_unknown_rest / 8;
       const int mod = obj->num_unknown_rest % 8;
@@ -7581,7 +7595,7 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 // FIXME DXF import of ACAD EED crashes (GH #244)
 // on BLOCK_HEADER with 0 . "DesignCenter Data"
 #define EED_ALLOWED                                                           \
-  !(dat->opts & DWG_OPTS_INDXF) || last_handle->value != 0x12                 \
+  !(dat->opts & DWG_OPTS_INDXF) || !last_handle || last_handle->value != 0x12 \
       || obj->fixedtype != DWG_TYPE_BLOCK_HEADER
 
                   if (EED_ALLOWED)
@@ -8053,22 +8067,30 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
                 if (rbuf->value.str.size > 0 && rbuf->value.str.u.data
                     && dat->opts & DWG_OPTS_INJSON)
                   {
-                    BITCODE_RS destlen = rbuf->value.str.size * 2;
+                    // the RS size * 2 might overflow
+                    size_t destlen = (size_t)rbuf->value.str.size * 2 + 1;
                     char *dest = (char *)malloc (destlen);
-                    while (!bit_utf8_to_TV (
-                        dest, (BITCODE_TF)rbuf->value.str.u.data, destlen,
-                        rbuf->value.str.size, 0, rbuf->value.str.codepage))
+                    while (dest
+                           && !bit_utf8_to_TV (
+                               dest, (BITCODE_TF)rbuf->value.str.u.data,
+                               destlen, rbuf->value.str.size, 0,
+                               rbuf->value.str.codepage))
                       {
+                        char *tmp = NULL;
                         destlen *= 2;
-                        dest = (char *)realloc (dest, destlen);
+                        if (destlen <= 0x100000)
+                          tmp = (char *)realloc (dest, destlen);
+                        if (!tmp)
+                          free (dest);
+                        dest = tmp;
                       }
-                    destlen = (BITCODE_RS)strlen (dest);
-                    bit_write_RS (dat, destlen);
+                    destlen = dest ? strlen (dest) : 0;
+                    if (destlen > 0xFFFF)
+                      destlen = 0xFFFF;
+                    bit_write_RS (dat, (BITCODE_RS)destlen);
                     bit_write_RC (dat, rbuf->value.str.codepage);
                     if (dest)
                       bit_write_TF (dat, (BITCODE_TF)dest, destlen);
-                    else
-                      bit_write_TF (dat, (BITCODE_TF) "", 0);
                     free (dest);
                   }
                 else

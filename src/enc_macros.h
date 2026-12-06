@@ -179,9 +179,17 @@
     if (len > 0)                                                              \
       {                                                                       \
         if (!_obj->nam)                                                       \
-          { /* empty field, write zeros */                                    \
-            for (int _i = 0; _i < (int)(len); _i++)                           \
-              bit_write_RC (dat, 0);                                          \
+          { /* empty fixed field, write zeros. With a size of an importer */  \
+            /* without its data only an error. */                             \
+            if ((size_t)(len) > 512)                                          \
+              {                                                               \
+                LOG_ERROR ("%s." #nam " with size %ld without data",          \
+                           obj ? obj->name : "", (long)(len));                \
+                error |= DWG_ERR_VALUEOUTOFBOUNDS;                            \
+              }                                                               \
+            else                                                              \
+              for (int _i = 0; _i < (int)(len); _i++)                         \
+                bit_write_RC (dat, 0);                                        \
           }                                                                   \
          /* The source might not be long enough. or it is, just with a zero */\
          /* Luckily TFF's are only preR13 */                                  \

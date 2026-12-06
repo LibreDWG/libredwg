@@ -1320,6 +1320,10 @@ DWG_OBJECT (VBA_PROJECT)
 
   SINCE (R_2000b) {
     SUBCLASS (AcDbVbaProject)
+    ENCODER {
+      if (!FIELD_VALUE (data)) // an imported size without its data
+        FIELD_VALUE (data_size) = 0;
+    }
 #ifndef IS_JSON
     FIELD_BL (data_size, 90);
 #endif
@@ -5169,7 +5173,9 @@ DWG_ENTITY (GEOMAPIMAGE)
   }
   FIELD_BS (clip_boundary_type, 71); // 1 rect, 2 polygon
   if (FIELD_VALUE (clip_boundary_type) == 1)
-    FIELD_VALUE (num_clip_verts) = 2;
+    {
+      DECODER { FIELD_VALUE (num_clip_verts) = 2; }
+    }
   else
     FIELD_BL (num_clip_verts, 91);
   VALUEOUTOFBOUNDS (num_clip_verts, 5000);
@@ -5193,11 +5199,29 @@ DWG_ENTITY (GEOMAPIMAGE)
   FIELD_RC (geoimage_fade, 280);
   FIELD_B (is_out_of_date, 290);
   // the BGRA image
+  ENCODER {
+    // the importers set image_data_size by the data
+    if (!FIELD_VALUE (image_data)
+        || FIELD_VALUE (image_data_size)
+               != FIELD_VALUE (image_pixel_width)
+                      * FIELD_VALUE (image_pixel_height) * 4)
+      {
+        LOG_WARN ("GEOMAPIMAGE: image_data_size " FORMAT_BL
+                  " does not match " FORMAT_BL " x " FORMAT_BL
+                  " pixels, written without",
+                  FIELD_VALUE (image_data_size),
+                  FIELD_VALUE (image_pixel_width),
+                  FIELD_VALUE (image_pixel_height));
+        FIELD_VALUE (image_pixel_width) = 0;
+        FIELD_VALUE (image_pixel_height) = 0;
+        FIELD_VALUE (image_data_size) = 0;
+      }
+  }
   FIELD_BL (image_pixel_width, 90);
   FIELD_BL (image_pixel_height, 90);
   VALUEOUTOFBOUNDS (image_pixel_width, 16384);
   VALUEOUTOFBOUNDS (image_pixel_height, 16384);
-  DECODER_OR_ENCODER {
+  DECODER {
     FIELD_VALUE (image_data_size) = FIELD_VALUE (image_pixel_width)
                                     * FIELD_VALUE (image_pixel_height) * 4;
   }
@@ -5225,7 +5249,7 @@ DWG_ENTITY (GEOMAPIMAGE)
   if (FIELD_VALUE (geomap_clip_boundary_type) == 1)
     {
       DXF { FIELD_BL (num_geomap_clip_verts, 91); }
-      else { FIELD_VALUE (num_geomap_clip_verts) = 2; }
+      DECODER { FIELD_VALUE (num_geomap_clip_verts) = 2; }
     }
   else
     FIELD_BL (num_geomap_clip_verts, 91);
