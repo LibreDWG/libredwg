@@ -1123,6 +1123,9 @@ sub out_declarator {
         $name = $prefix . "." . $name;
     }
 
+    # The spatial index tree is derived from tree_data and owned by the object.
+    return if $ns eq '_dwg_object_SPATIAL_INDEX' && $name eq 'root';
+
     # unexpand BITCODE_ macros: e.g. unsigned int -> BITCODE_BL
     my $bc = exists $h{$ns} ? $h{$ns}{$name} : undef;
     if ( !$bc && $ns =~ /_CONTROL$/ ) {

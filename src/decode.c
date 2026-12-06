@@ -8329,3 +8329,221 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
 }
 
 #undef IS_DECODER
+
+/* SPATIAL_INDEX tree_data is byte-aligned within its own buffer, even
+   when DWG stores that buffer at a bit offset in the enclosing object. */
+static BITCODE_RS
+spatial_index_read_rs (unsigned char **pos)
+{
+  const unsigned char *p = *pos;
+  *pos += 2;
+  return (BITCODE_RS)(p[0] | (p[1] << 8));
+}
+
+static int
+spatial_index_read_section (Dwg_SPATIAL_INDEX_Section *section,
+                            BITCODE_RS count, unsigned char **pos,
+                            const unsigned char *end, int indent)
+{
+  size_t size;
+  Bit_Chain entries = { 0 };
+  BITCODE_UMC handle = 0;
+
+  (void)indent; // Logging is compiled out with AFL.
+  if (end - *pos < 4)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  size = ((size_t)(*pos)[0] << 8) | (*pos)[1];
+  /* The size includes its own field. The trailer is outside that span. */
+  if (size < 2 + 2 * (size_t)count || size > (size_t)(end - *pos) - 2)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  *pos += 2;
+  entries.chain = *pos;
+  entries.size = size - 2;
+  entries.opts = (unsigned short)DWG_LOGLEVEL;
+
+  section->entries = calloc (count, sizeof (*section->entries));
+  if (!section->entries)
+    return DWG_ERR_OUTOFMEM;
+  section->num_entries = count;
+  for (unsigned i = 0; i < count; i++)
+    {
+      BITCODE_UMC delta;
+      BITCODE_MC unknown;
+
+      // The entry field is provisionally interpreted as a signed modular
+      // value of up to four bytes.
+      if (!bit_read_UMC_checked (&entries, &delta)
+          || delta > UINT64_MAX - handle
+          || !bit_read_MC_checked (&entries, &unknown))
+        {
+          *pos += entries.byte;
+          return DWG_ERR_VALUEOUTOFBOUNDS;
+        }
+      handle += delta;
+      section->entries[i].handle = handle;
+      section->entries[i].unknown = unknown;
+      LOG_TRACE ("%*sentry[%u]: handle=" FORMAT_UMC ", unknown=" FORMAT_MC
+                 "\n",
+                 indent, "", i, handle, section->entries[i].unknown);
+    }
+  *pos += entries.byte;
+  if (entries.byte != entries.size)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  section->unknown_rs = spatial_index_read_rs (pos);
+  LOG_TRACE ("%*sunknown_rs=0x%04X\n", indent, "",
+             (unsigned)section->unknown_rs);
+  return 0;
+}
+
+static void *
+spatial_index_grow (void *array, size_t *capacity, size_t elem_size)
+{
+  size_t cap = *capacity ? *capacity : 1;
+  void *next;
+
+  if (cap > SIZE_MAX / elem_size / 2)
+    return NULL;
+  cap *= 2;
+  next = realloc (array, cap * elem_size);
+  if (next)
+    *capacity = cap;
+  return next;
+}
+
+static int
+spatial_index_read_node (Dwg_SPATIAL_INDEX_Node *node, unsigned char **pos,
+                         const unsigned char *end, unsigned depth, bool compact)
+{
+  size_t section_capacity = 0, child_capacity = 0;
+  const int indent = 2 + 2 * (int)depth;
+
+  *node = (Dwg_SPATIAL_INDEX_Node){ 0 };
+  if (depth > 64 || end - *pos < 2 || *(*pos)++ != 0x01)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  node->flags = *(*pos)++;
+  if (!depth)
+    compact = node->flags == 0xff;
+  node->has_bounds = !depth || !compact;
+  if (node->has_bounds && end - *pos < 12)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  LOG_TRACE ("%*snode flags=0x%02X", indent, "", (unsigned)node->flags);
+  if (node->has_bounds)
+    {
+      for (unsigned axis = 0; axis < 3; axis++)
+        {
+          node->min[axis] = spatial_index_read_rs (pos);
+          node->max[axis] = spatial_index_read_rs (pos);
+        }
+      LOG_TRACE (", X=[" FORMAT_RS ", " FORMAT_RS "], Y=[" FORMAT_RS
+                 ", " FORMAT_RS "], Z=[" FORMAT_RS ", " FORMAT_RS "]",
+                 node->min[0], node->max[0], node->min[1], node->max[1],
+                 node->min[2], node->max[2]);
+    }
+  LOG_TRACE ("\n");
+
+  for (;;)
+    {
+      BITCODE_RS count;
+      Dwg_SPATIAL_INDEX_Section *section;
+      int error;
+
+      if (end - *pos < 2)
+        return DWG_ERR_VALUEOUTOFBOUNDS;
+      count = spatial_index_read_rs (pos);
+      if (!count)
+        break;
+      if (node->num_sections == section_capacity)
+        {
+          Dwg_SPATIAL_INDEX_Section *sections = spatial_index_grow (
+              node->sections, &section_capacity, sizeof (*node->sections));
+          if (!sections)
+            return DWG_ERR_OUTOFMEM;
+          node->sections = sections;
+        }
+      LOG_TRACE ("%*ssection[%" PRIuSIZE "]: entries=" FORMAT_RS "\n",
+                 indent + 2, "", node->num_sections, count);
+      section = &node->sections[node->num_sections++];
+      *section = (Dwg_SPATIAL_INDEX_Section){ 0 };
+      error = spatial_index_read_section (section, count, pos, end, indent + 4);
+      if (error)
+        return error;
+    }
+
+  while (*pos < end && **pos == 0x01)
+    {
+      int error;
+      if (node->num_children == child_capacity)
+        {
+          Dwg_SPATIAL_INDEX_Node *children = spatial_index_grow (
+              node->children, &child_capacity, sizeof (*node->children));
+          if (!children)
+            return DWG_ERR_OUTOFMEM;
+          node->children = children;
+        }
+      error = spatial_index_read_node (&node->children[node->num_children++],
+                                       pos, end, depth + 1, compact);
+      if (error)
+        return error;
+    }
+  if (*pos == end || *(*pos)++ != 0x02)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  LOG_TRACE ("%*send node: sections=%" PRIuSIZE ", children=%" PRIuSIZE "\n",
+             indent, "", node->num_sections, node->num_children);
+  return 0;
+}
+
+static void
+spatial_index_free_node (Dwg_SPATIAL_INDEX_Node *node)
+{
+  for (size_t i = 0; i < node->num_children; i++)
+    spatial_index_free_node (&node->children[i]);
+  free (node->children);
+  for (size_t i = 0; i < node->num_sections; i++)
+    free (node->sections[i].entries);
+  free (node->sections);
+}
+
+void
+dwg_free_spatial_index_tree (Dwg_Object_SPATIAL_INDEX *index)
+{
+  if (index->root)
+    {
+      spatial_index_free_node (index->root);
+      free (index->root);
+      index->root = NULL;
+    }
+}
+
+int
+dwg_decode_spatial_index_tree (Dwg_Object_SPATIAL_INDEX *index)
+{
+  unsigned char *pos = index->tree_data;
+  const unsigned char *end;
+  Dwg_SPATIAL_INDEX_Node *root;
+  int error;
+
+  dwg_free_spatial_index_tree (index);
+  if (!index->tree_size)
+    return 0;
+  if (!pos || index->tree_size < 18)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+
+  end = pos + index->tree_size;
+  root = malloc (sizeof (*root));
+  if (!root)
+    return DWG_ERR_OUTOFMEM;
+  LOG_TRACE ("SPATIAL_INDEX tree:\n");
+  error = spatial_index_read_node (root, &pos, end, 0, false);
+  if (!error && (end - pos != 1 || *pos != 0x00))
+    error = DWG_ERR_VALUEOUTOFBOUNDS;
+  if (error)
+    {
+      LOG_TRACE ("SPATIAL_INDEX tree stopped at byte offset %" PRIuSIZE "\n",
+                 (size_t)(pos - index->tree_data));
+      spatial_index_free_node (root);
+      free (root);
+      return error;
+    }
+  index->root = root;
+  return 0;
+}

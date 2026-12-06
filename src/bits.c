@@ -969,56 +969,67 @@ bit_write_BD (Bit_Chain *dat, double value)
     }
 }
 
-/** Read 1 modular char (max 5 bytes, signed).
-    Read bytes until the high bit of the byte is 0, drop the highest bit and
- pad with 0. If the last byte has 0x40 set, it's negative. Since the result is
- int32_t (4 byte), but there needs to be the high/follow bit set, the stream
- can be max 5 byte long (5*7 = 35 bit) 10000000 10000000 10000000 10000000
- 00000100
- =>  0000000  0000000  0000000  0000000  0000100 (5*7 = 35)
- => 00001000 00000000 00000000 00000000          (4*8 = 32)
+/** Read a signed modular char.
+    Bit 7 marks a continuation byte. Each continuation byte contributes
+    seven magnitude bits, starting with the least significant group.
+    The final byte has bit 7 clear and contributes six magnitude bits.
+    Its bit 6 (0x40) is set for negative values.
+
+    A 31-bit magnitude can require five encoded bytes. For example,
+    80 80 80 80 04 encodes 4 << 28, or 0x40000000. The first four
+    bytes each contribute seven zero bits before the final group.
  */
+static bool
+bit_read_MC_impl (Bit_Chain *dat, unsigned max_bytes, bool checked,
+                  BITCODE_MC *value)
+{
+  BITCODE_UMC result = 0;
+  int i, shift;
+
+  for (i = (int)max_bytes - 1, shift = 0; i >= 0; i--, shift += 7)
+    {
+      const size_t pos = dat->byte;
+      const unsigned char byte = bit_read_RC (dat);
+      if (checked && dat->byte == pos)
+        return false;
+      if (!(byte & 0x80))
+        {
+          result |= (BITCODE_UMC)(byte & 0x3f) << shift;
+          if (result > (BITCODE_UMC)INT32_MAX)
+            break;
+          *value = byte & 0x40 ? -(BITCODE_MC)result : (BITCODE_MC)result;
+          return true;
+        }
+      result |= (BITCODE_UMC)(byte & 0x7f) << shift;
+    }
+
+  if (!checked)
+    {
+      loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
+      LOG_ERROR (
+          "bit_read_MC: error parsing modular char. i=%d, j=%d, result="
+          FORMAT_UMC ",\n"
+          " @%" PRIuSIZE ".@%u: [0x%x 0x%x 0x%x 0x%x 0x%x]",
+          i, shift, result, dat->byte - 5, dat->bit, dat->chain[dat->byte - 5],
+          dat->chain[dat->byte - 4], dat->chain[dat->byte - 3],
+          dat->chain[dat->byte - 2], dat->chain[dat->byte - 1]);
+    }
+  return false;
+}
+
 BITCODE_MC
 bit_read_MC (Bit_Chain *dat)
 {
-  int i, j;
-  int negative;
-  unsigned char byte[8];
-  BITCODE_UMC result;
+  BITCODE_MC value = 0;
+  /* Retain the legacy reader's handling of an exhausted chain. */
+  bit_read_MC_impl (dat, 5, false, &value);
+  return value;
+}
 
-  negative = 0;
-  result = 0;
-  for (i = 4, j = 0; i >= 0; i--, j += 7)
-    {
-      byte[i] = bit_read_RC (dat);
-      if (!(byte[i] & 0x80))
-        {
-          if ((byte[i] & 0x40))
-            {
-              negative = 1;
-              byte[i] &= 0xbf;
-            }
-          result |= (((BITCODE_UMC)byte[i]) << j);
-          if (result > (BITCODE_UMC)INT32_MAX) // GH #1153 negation overflow
-            goto err_mc;
-          return (negative ? -(BITCODE_MC)result : (BITCODE_MC)result);
-        }
-      else
-        byte[i] &= 0x7f;
-
-      result |= ((BITCODE_UMC)byte[i]) << j;
-    }
-
-err_mc:
-  loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
-  LOG_ERROR (
-      "bit_read_MC: error parsing modular char. i=%d, j=%d, result=" FORMAT_UMC
-      ",\n"
-      " @%" PRIuSIZE ".@%u: [0x%x 0x%x 0x%x 0x%x 0x%x]",
-      i, j, result, dat->byte - 5, dat->bit, dat->chain[dat->byte - 5],
-      dat->chain[dat->byte - 4], dat->chain[dat->byte - 3],
-      dat->chain[dat->byte - 2], dat->chain[dat->byte - 1]);
-  return 0; /* error... */
+bool
+bit_read_MC_checked (Bit_Chain *dat, BITCODE_MC *value)
+{
+  return bit_read_MC_impl (dat, 4, true, value);
 }
 
 /** Write 1 modular char (max 5 bytes, signed).
@@ -1059,8 +1070,8 @@ bit_write_MC (Bit_Chain *dat, BITCODE_MC val)
 /** Read unsigned modular char (max 10 bytes).
     Can be quite large if there are many deleted handles.
  */
-BITCODE_UMC
-bit_read_UMC (Bit_Chain *dat)
+bool
+bit_read_UMC_checked (Bit_Chain *dat, BITCODE_UMC *value)
 {
   unsigned int shift;
   BITCODE_UMC result = 0;
@@ -1071,11 +1082,23 @@ bit_read_UMC (Bit_Chain *dat)
       const unsigned char byte = bit_read_RC (dat);
       // The tenth byte may only contain bit 63, with no continuation.
       if (dat->byte == pos || (shift == 63 && byte > 1))
-        break;
+        return false;
       result |= (BITCODE_UMC)(byte & 0x7f) << shift;
       if (!(byte & 0x80))
-        return result;
+        {
+          *value = result;
+          return true;
+        }
     }
+  return false;
+}
+
+BITCODE_UMC
+bit_read_UMC (Bit_Chain *dat)
+{
+  BITCODE_UMC value;
+  if (bit_read_UMC_checked (dat, &value))
+    return value;
 
   loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
   LOG_ERROR ("bit_read_UMC: invalid modular char at %" PRIuSIZE ".%u",
