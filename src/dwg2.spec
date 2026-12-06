@@ -2140,7 +2140,7 @@ DWG_OBJECT_END
   SUB_FIELD_BL (sab,version, 90);                           \
   SUB_FIELD_HANDLE (sab,assocdep, 5, 330);                  \
   SUB_FIELD_B  (sab,is_semi_assoc, 290);                    \
-  SUB_FIELD_BL (sab,l2, 90);                                \
+  SUB_FIELD_BL (sab,action_step_id, 90);                    \
   SUB_FIELD_B  (sab,is_semi_ovr, 290);                      \
   SUB_FIELD_BS (sab,grip_status, 70)
 
@@ -2814,18 +2814,18 @@ DWG_OBJECT_END
     SUBCLASS (AcDbRenderSettings)                                             \
     FIELD_BL (class_version, 90);                                             \
     FIELD_T (name, 1);                                                        \
-    FIELD_B (fog_enabled, 290);                                               \
-    FIELD_B (fog_background_enabled, 290);                                    \
+    FIELD_B (materials_enabled, 290);                                               \
+    FIELD_B (texture_sampling, 290);                                    \
     FIELD_B (backfaces_enabled, 290);                                         \
-    FIELD_B (environ_image_enabled, 290);                                     \
-    FIELD_T (environ_image_filename, 1);                                      \
+    FIELD_B (shadows_enabled, 290);                                     \
+    FIELD_T (preview_image_file_name, 1);                                      \
     FIELD_T (description, 1);                                                 \
     FIELD_BL (display_index, 90);
 
 DWG_OBJECT (RENDERSETTINGS)
   AcDbRenderSettings_fields;
   SINCE (R_2013) {
-    FIELD_B (has_predefined, 290);
+    FIELD_B (is_predefined, 290);
   }
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
@@ -2871,7 +2871,7 @@ DWG_OBJECT (MENTALRAYRENDERSETTINGS)
   FIELD_BS (diagnostics_photon_mode, 70);
   FIELD_BS (diagnostics_bsp_mode, 70);
   FIELD_B  (export_mi_enabled, 290);
-  FIELD_T  (mr_description, 1);
+  FIELD_T  (export_mi_file_name, 1);
   FIELD_BL (tile_size, 90);
   FIELD_BS (tile_order, 70);
   FIELD_BL (memory_limit, 90);
@@ -2891,7 +2891,7 @@ DWG_OBJECT (RAPIDRTRENDERSETTINGS)
   FIELD_BL (filter_type, 70);
   FIELD_BD (filter_width, 40);
   FIELD_BD (filter_height, 40);
-  FIELD_B (has_predefined, 290);
+  FIELD_B (is_predefined, 290);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -4692,7 +4692,7 @@ DWG_ENTITY (LOFTEDSURFACE)
   FIELD_BS (num_guide_curves, 0);
   VALUEOUTOFBOUNDS (num_cross_sections, 5000);
   VALUEOUTOFBOUNDS (num_guide_curves, 5000);
-  FIELD_B (unknown_b1, 0);
+  FIELD_B (has_path_entity, 0);
   FIELD_BD (start_draft_angle, 41);
   FIELD_BD (end_draft_angle, 42);
   FIELD_BD (start_draft_magnitude, 43);
@@ -4828,7 +4828,7 @@ DWG_OBJECT (ASSOCRESTOREENTITYSTATEACTIONBODY)
   AcDbAssocActionBody_fields;
   SUBCLASS (AcDbAssocRestoreEntityStateActionBody);
   FIELD_BL (class_version, 90);
-  FIELD_HANDLE (entity, 5, 330); // hardptr
+  FIELD_HANDLE (backup_entity, 5, 330); // hardptr
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -4996,19 +4996,19 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbAssocPersSubentManager);
   FIELD_BL (class_version, 90); //1 or 2 (r2013+)
-  FIELD_BL (unknown_3, 90); //3
+  FIELD_BL (naming_version, 90); //3
   FIELD_BL (unknown_0, 90); //0
   FIELD_BL (unknown_2, 90); //2
 
   FIELD_BL (unknown_bl1, 90); // numassocsteps?
-  FIELD_BL (unknown_bl2, 90); // numassocsubents?
+  FIELD_BL (num_records, 90); // numassocsubents?
   FIELD_BL (num_steps, 90);
   FIELD_VECTOR (steps, BL, num_steps, 90);
   FIELD_BL (num_subents, 90);
   FIELD_VECTOR (subents, BL, num_subents, 90);
   if (FIELD_VALUE (class_version) == 2) {
-    FIELD_BL (unknown_bl3, 90); //0
-    FIELD_B  (unknown_b4, 290); //0
+    FIELD_BL (num_used_ids, 90); //0
+    FIELD_B  (is_created_in_hammer_beta2, 290); //0
   }
 
   START_OBJECT_HANDLE_STREAM;
@@ -5040,10 +5040,10 @@ DWG_OBJECT_END
 DWG_ENTITY (NAVISWORKSMODEL)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbNavisworksModel);
-  FIELD_BS (flags, 70);
-  FIELD_HANDLE (definition, 2, 340);
-  FIELD_VECTOR_N (transmatrix, BD, 16, 40);
-  FIELD_BD (unitfactor, 40);
+  FIELD_BS (class_version, 70);
+  FIELD_HANDLE (definition, 4, 340);
+  FIELD_VECTOR_N (transformation, BD, 16, 40);
+  FIELD_BD (insertion_unit_scale_factor, 40);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
@@ -5052,12 +5052,12 @@ DWG_ENTITY_END
 DWG_OBJECT (NAVISWORKSMODELDEF)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbNavisworksModelDef);
-  FIELD_BS (flags, 70);
-  FIELD_T (path, 1);
-  FIELD_B (status, 290);
+  FIELD_BS (class_version, 70);
+  FIELD_T (source_file_name, 1);
+  FIELD_B (loaded, 290);
   FIELD_3BD (min_extent, 10);
   FIELD_3BD (max_extent, 11);
-  FIELD_B (host_drawing_visibility, 290); // DWG_model_item_visible
+  FIELD_B (dwg_model_item_visible, 290); // DWG_model_item_visible
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -5701,13 +5701,15 @@ DWG_OBJECT (ACMESTATEMGR)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// dxfname: ACDBMOTIONPATH
 DWG_OBJECT (MOTIONPATH)
+  SUBCLASS (AcDbMotionPath);
   FIELD_BL (class_version, 90);
-  FIELD_HANDLE (camera_path, 5, 340);
-  FIELD_HANDLE (target_path, 5, 340);
-  FIELD_HANDLE (viewtable, 5, 340);
-  FIELD_BS (frames, 90);
-  FIELD_BS (frame_rate, 90);
+  FIELD_HANDLE (camera_path, 4, 340);
+  FIELD_HANDLE (target_path, 4, 340);
+  FIELD_HANDLE (view_table_record, 4, 340);
+  FIELD_BL (frames, 90);
+  FIELD_BL (frame_rate, 90);
   FIELD_B (corner_decel, 290);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
@@ -5717,15 +5719,15 @@ DWG_OBJECT (CURVEPATH)
   //SUBCLASS (AcDbNamedPath);
   SUBCLASS (AcDbCurvePath);
   FIELD_BL (class_version, 90);
-  FIELD_HANDLE (entity, 5, 340);
+  FIELD_HANDLE (entity, 4, 340);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 DWG_OBJECT (POINTPATH)
   //SUBCLASS (AcDbNamedPath);
   SUBCLASS (AcDbPointPath);
-  FIELD_BS (class_version, 90);
-  FIELD_3BD (point, 10);
+  FIELD_BL (class_version, 90);
+  FIELD_3BD (geometry, 10);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 

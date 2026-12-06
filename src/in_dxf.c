@@ -7790,16 +7790,16 @@ add_RENDERSETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
 
   FIELD_BL (class_version, 90);
   FIELD_T (name, 1);
-  FIELD_B (fog_enabled, 290);
-  FIELD_B (fog_background_enabled, 290);
+  FIELD_B (materials_enabled, 290);
+  FIELD_B (texture_sampling, 290);
   FIELD_B (backfaces_enabled, 290);
-  FIELD_B (environ_image_enabled, 290);
-  FIELD_T (environ_image_filename, 1);
+  FIELD_B (shadows_enabled, 290);
+  FIELD_T (preview_image_file_name, 1);
   FIELD_T (description, 1);
   FIELD_BL (display_index, 90);
   SINCE (R_2013)
   {
-    FIELD_B (has_predefined, 290);
+    FIELD_B (is_predefined, 290);
   }
   return NULL;
 }
@@ -7906,7 +7906,7 @@ add_MENTALRAYRENDERSETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_BS (diagnostics_photon_mode, 70);
   FIELD_BS (diagnostics_bsp_mode, 70);
   FIELD_B (export_mi_enabled, 290);
-  FIELD_T (mr_description, 1);
+  FIELD_T (export_mi_file_name, 1);
   FIELD_BL (tile_size, 90);
   FIELD_BS (tile_order, 70);
   FIELD_BL (memory_limit, 90);
@@ -7931,7 +7931,7 @@ add_RAPIDRTRENDERSETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_BL (filter_type, 70);
   FIELD_BD (filter_width, 40);
   FIELD_BD (filter_height, 40);
-  FIELD_B (has_predefined, 290);
+  FIELD_B (is_predefined, 290);
   return NULL;
 }
 
@@ -8360,12 +8360,12 @@ add_ASSOCPERSSUBENTMANAGER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Data *dwg = obj->parent;
 
   EXPECT_UINT_DXF ("class_version", 90, BL);
-  FIELD_BL (unknown_3, 90);
+  FIELD_BL (naming_version, 90);
   FIELD_BL (unknown_0, 90);
   FIELD_BL (unknown_2, 90);
 
   FIELD_BL (unknown_bl1, 90);
-  FIELD_BL (unknown_bl2, 90);
+  FIELD_BL (num_records, 90);
   FIELD_BL (num_steps, 90);
   free (o->steps);
   o->steps = NULL;
@@ -8412,14 +8412,14 @@ add_ASSOCPERSSUBENTMANAGER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
     }
 
-  FIELD_BL (unknown_bl3, 90);
+  FIELD_BL (num_used_ids, 90);
 
   pair = dxf_read_pair (dat);
   if (!pair || pair->code != 290)
     return pair;
-  o->unknown_b4 = pair->value.i ? 1 : 0;
-  LOG_TRACE ("%s.unknown_b4 = %d [B %d]\n", obj->name, o->unknown_b4,
-             pair->code);
+  o->is_created_in_hammer_beta2 = pair->value.i ? 1 : 0;
+  LOG_TRACE ("%s.is_created_in_hammer_beta2 = %d [B %d]\n", obj->name,
+             o->is_created_in_hammer_beta2, pair->code);
   dxf_free_pair (pair);
   return NULL;
 }
@@ -8745,7 +8745,8 @@ add_ASSOCSURFACEACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       || dxf_expect_int (dat, obj->name, "sab.is_semi_assoc", 290, &v, &pair))
     return pair;
   sab->is_semi_assoc = v ? 1 : 0;
-  if (dxf_expect_BL (dat, obj->name, "sab.l2", 90, &sab->l2, &pair)
+  if (dxf_expect_BL (dat, obj->name, "sab.action_step_id", 90,
+                     &sab->action_step_id, &pair)
       || dxf_expect_int (dat, obj->name, "sab.is_semi_ovr", 290, &v, &pair))
     return pair;
   sab->is_semi_ovr = v ? 1 : 0;

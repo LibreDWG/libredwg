@@ -1429,7 +1429,7 @@ match_NAVISWORKSMODELDEF (const char *restrict filename,
                           const Dwg_Object *restrict obj)
 {
   int found = 0;
-  MATCH_OBJECT (NAVISWORKSMODELDEF, path, 1);
+  MATCH_OBJECT (NAVISWORKSMODELDEF, source_file_name, 1);
   return found;
 }
 

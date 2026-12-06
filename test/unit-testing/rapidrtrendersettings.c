@@ -8,14 +8,14 @@ api_process (dwg_object *obj)
   // AcDbRenderSettings
   BITCODE_BL class_version;
   BITCODE_T name;
-  BITCODE_B fog_enabled;
-  BITCODE_B fog_background_enabled;
+  BITCODE_B materials_enabled;
+  BITCODE_B texture_sampling;
   BITCODE_B backfaces_enabled;
-  BITCODE_B environ_image_enabled;
-  BITCODE_T environ_image_filename;
+  BITCODE_B shadows_enabled;
+  BITCODE_T preview_image_file_name;
   BITCODE_T description;
   BITCODE_BL display_index;
-  BITCODE_B has_predefined; /*!< DXF 290, r2013 only */
+  BITCODE_B is_predefined; /*!< DXF 290, r2013 only */
   // AcDbRapidRTRenderSettings
   BITCODE_BL rapidrt_version; /*!< DXF 90 */
   BITCODE_BL render_target;   /*!< DXF 70, 0-2 */
@@ -32,14 +32,14 @@ api_process (dwg_object *obj)
 
   CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, class_version, BL);
   CHK_ENTITY_UTF8TEXT (_obj, RAPIDRTRENDERSETTINGS, name);
-  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, fog_enabled, B);
-  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, fog_background_enabled, B);
+  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, materials_enabled, B);
+  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, texture_sampling, B);
   CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, backfaces_enabled, B);
-  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, environ_image_enabled, B);
-  CHK_ENTITY_UTF8TEXT (_obj, RAPIDRTRENDERSETTINGS, environ_image_filename);
+  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, shadows_enabled, B);
+  CHK_ENTITY_UTF8TEXT (_obj, RAPIDRTRENDERSETTINGS, preview_image_file_name);
   CHK_ENTITY_UTF8TEXT (_obj, RAPIDRTRENDERSETTINGS, description);
   CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, display_index, BL);
-  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, has_predefined, B);
+  CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, is_predefined, B);
 
   CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, rapidrt_version, BL);
   CHK_ENTITY_TYPE (_obj, RAPIDRTRENDERSETTINGS, render_target, BL);

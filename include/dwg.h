@@ -6748,7 +6748,7 @@ typedef struct _dwg_entity_LOFTEDSURFACE
   BITCODE_BD* loft_entity_transmatrix; /*!< DXF 40: 16x BD */
   BITCODE_BS num_cross_sections;
   BITCODE_BS num_guide_curves;
-  BITCODE_B unknown_b1;
+  BITCODE_B has_path_entity;
   BITCODE_BD start_draft_angle;     /*!< DXF 41 */
   BITCODE_BD end_draft_angle;       /*!< DXF 42 */
   BITCODE_BD start_draft_magnitude; /*!< DXF 43 */
@@ -7410,17 +7410,17 @@ typedef struct _dwg_object_ASSOCPERSSUBENTMANAGER
 {
   struct _dwg_object_object *parent;
   BITCODE_BL class_version; /*!< DXF 90 1 or r2013+ 2 */
-  BITCODE_BL unknown_3;     /*!< DXF 90 always 3 */
+  BITCODE_BL naming_version;     /*!< DXF 90 always 3 */
   BITCODE_BL unknown_0;     /*!< DXF 90 always 0 */
   BITCODE_BL unknown_2;     /*!< DXF 90 always 2 */
   BITCODE_BL unknown_bl1;    /*!< DXF 90, numassocsteps? */
-  BITCODE_BL unknown_bl2;    /*!< DXF 90, numassocsubents? */
+  BITCODE_BL num_records;    /*!< DXF 90, numassocsubents? */
   BITCODE_BL num_steps;      /*!< DXF 90 */
   BITCODE_BL *steps;         /*!< DXF 90 */
   BITCODE_BL num_subents;    /*!< DXF 90 */
   BITCODE_BL *subents;       /*!< DXF 90 */
-  BITCODE_BL unknown_bl3;    /*!< DXF 90, class_version >= 2 */
-  BITCODE_B unknown_b4;      /*!< DXF 290, class_version >= 2 */
+  BITCODE_BL num_used_ids;    /*!< DXF 90, class_version >= 2 */
+  BITCODE_B is_created_in_hammer_beta2;      /*!< DXF 290, class_version >= 2 */
 } Dwg_Object_ASSOCPERSSUBENTMANAGER;
 
 
@@ -7621,7 +7621,7 @@ typedef struct _dwg_object_ASSOCRESTOREENTITYSTATEACTIONBODY
   ASSOCACTIONBODY_fields;
   /* AcDbAssocRestoreEntityStateActionBody */
   BITCODE_BL class_version;
-  BITCODE_H entity;
+  BITCODE_H backup_entity;
 } Dwg_Object_ASSOCRESTOREENTITYSTATEACTIONBODY;
 
 /* AcDbAssocSurfaceActionBody */
@@ -7630,7 +7630,7 @@ typedef struct _dwg_ASSOCSURFACEACTIONBODY
   struct _dwg_object_object *parent;
   BITCODE_BL version;		/*!< DXF 90 */
   BITCODE_B  is_semi_assoc;	/*!< DXF 290 */
-  BITCODE_BL l2;		/*!< DXF 90 */
+  BITCODE_BL action_step_id; /*!< DXF 90 */
   BITCODE_B  is_semi_ovr;	/*!< DXF 290 is_semi_associativity_satisfied_override */
   BITCODE_BS grip_status;	/*!< DXF 70 */
   BITCODE_H  assocdep;		/* ASSOCDEPENDENCY */
@@ -8234,33 +8234,33 @@ typedef struct _dwg_entity_NAVISWORKSMODEL
 {
   struct _dwg_object_entity *parent;
   // AcDbNavisworksModel
-  BITCODE_BS flags;		/*!< DXF 70 */
+  BITCODE_BS class_version;		/*!< DXF 70 */
   BITCODE_H definition;		/*!< DXF 340 */
-  BITCODE_BD *transmatrix;	/*!< DXF 40 */
-  BITCODE_BD unitfactor;	/*!< DXF 40 */
+  BITCODE_BD *transformation;	/*!< DXF 40 */
+  BITCODE_BD insertion_unit_scale_factor;	/*!< DXF 40 */
 } Dwg_Entity_NAVISWORKSMODEL;
 
 typedef struct _dwg_object_NAVISWORKSMODELDEF
 {
   struct _dwg_object_object *parent;
   // AcDbNavisworksModelDef
-  BITCODE_BS flags;     /*!< DXF 70 */
-  BITCODE_T path;       /*!< DXF 1 */
-  BITCODE_B status;     /*!< DXF 290 */
+  BITCODE_BS class_version;     /*!< DXF 70 */
+  BITCODE_T source_file_name;       /*!< DXF 1 */
+  BITCODE_B loaded;     /*!< DXF 290 */
   BITCODE_3BD min_extent; /*!< DXF 10 */
   BITCODE_3BD max_extent; /*!< DXF 11 */
-  BITCODE_B host_drawing_visibility; /*!< DXF 290 */
+  BITCODE_B dwg_model_item_visible; /*!< DXF 290 */
 } Dwg_Object_NAVISWORKSMODELDEF;
 
 #define RENDERSETTINGS_fields                                                 \
   /* AcDbRenderSettings */                                                    \
   BITCODE_BL class_version;         /*!< DXF 90, default: 1 */                \
   BITCODE_T name;                   /*!< DXF 1 */                             \
-  BITCODE_B fog_enabled;            /*!< DXF 290 */                           \
-  BITCODE_B fog_background_enabled; /*!< DXF 290 */                           \
+  BITCODE_B materials_enabled;            /*!< DXF 290 */                           \
+  BITCODE_B texture_sampling; /*!< DXF 290 */                           \
   BITCODE_B backfaces_enabled;      /*!< DXF 290 */                           \
-  BITCODE_B environ_image_enabled;  /*!< DXF 290 */                           \
-  BITCODE_T environ_image_filename; /*!< DXF 1 */                             \
+  BITCODE_B shadows_enabled;  /*!< DXF 290 */                           \
+  BITCODE_T preview_image_file_name; /*!< DXF 1 */                             \
   BITCODE_T description;            /*!< DXF 1 */                             \
   BITCODE_BL display_index          /*!< DXF 290 */
 
@@ -8271,7 +8271,7 @@ typedef struct _dwg_object_RENDERSETTINGS
 {
   struct _dwg_object_object *parent;
   RENDERSETTINGS_fields;
-  BITCODE_B has_predefined;          /*!< DXF 290, r2013+ RENDERSETTINGS and RAPIDRT only */
+  BITCODE_B is_predefined;          /*!< DXF 290, r2013+ RENDERSETTINGS and RAPIDRT only */
 } Dwg_Object_RENDERSETTINGS;
 
 /**
@@ -8321,7 +8321,7 @@ typedef struct _dwg_object_MENTALRAYRENDERSETTINGS
   BITCODE_BS diagnostics_photon_mode;	/*!< DXF 70 */
   BITCODE_BS diagnostics_bsp_mode;	/*!< DXF 70 */
   BITCODE_B  export_mi_enabled;		/*!< DXF 290 */
-  BITCODE_T  mr_description;		/*!< DXF 1 */
+  BITCODE_T  export_mi_file_name;		/*!< DXF 1 */
   BITCODE_BL tile_size;			/*!< DXF 90 */
   BITCODE_BS tile_order;		/*!< DXF 70 */
   BITCODE_BL memory_limit;		/*!< DXF 90 */
@@ -8336,7 +8336,7 @@ typedef struct _dwg_object_RAPIDRTRENDERSETTINGS
 {
   struct _dwg_object_object *parent;
   RENDERSETTINGS_fields;
-  BITCODE_B has_predefined;     /*!< DXF 290, r2013+ RENDERSETTINGS and RAPIDRT only */
+  BITCODE_B is_predefined;     /*!< DXF 290, r2013+ RENDERSETTINGS and RAPIDRT only */
   // AcDbRapidRTRenderSettings
   BITCODE_BL rapidrt_version;   /*!< DXF 90 */
   BITCODE_BL render_target;	/*!< DXF 70,
@@ -8431,12 +8431,12 @@ typedef struct _dwg_object_MOTIONPATH
 {
   struct _dwg_object_object *parent;
   // AcDbMotionPath
-  BITCODE_BS class_version;     /*!< DXF 90, default: 1 */
+  BITCODE_BL class_version;     /*!< DXF 90, default: 1 */
   BITCODE_H camera_path;        /*!< DXF 340 */
   BITCODE_H target_path;        /*!< DXF 340 */
-  BITCODE_H viewtable;          /*!< DXF 340 */
-  BITCODE_BS frames;            /*!< DXF 90  number of frames? default 30 */
-  BITCODE_BS frame_rate;        /*!< DXF 90  per second, default 30 */
+  BITCODE_H view_table_record;  /*!< DXF 340 */
+  BITCODE_BL frames;            /*!< DXF 90  default 30 */
+  BITCODE_BL frame_rate;        /*!< DXF 90  per second, default 30 */
   BITCODE_B corner_decel;       /*!< DXF 290 */
 } Dwg_Object_MOTIONPATH;
 
@@ -8447,7 +8447,7 @@ typedef struct _dwg_object_CURVEPATH
 {
   struct _dwg_object_object *parent;
   // AcDbCurvePath, child of AcDbNamedPath
-  BITCODE_BS class_version;     /*!< DXF 90, default: 1 */
+  BITCODE_BL class_version;     /*!< DXF 90, default: 1 */
   BITCODE_H entity;             /*!< DXF 340 */
 } Dwg_Object_CURVEPATH;
 
@@ -8458,8 +8458,8 @@ typedef struct _dwg_object_POINTPATH
 {
   struct _dwg_object_object *parent;
   // AcDbPointPath, child of AcDbNamedPath
-  BITCODE_BS class_version;     /*!< DXF 90, default: 1 */
-  BITCODE_3BD point;            /*!< DXF 10 */
+  BITCODE_BL class_version;     /*!< DXF 90, default: 1 */
+  BITCODE_3BD geometry;         /*!< DXF 10 */
 } Dwg_Object_POINTPATH;
 
 // not in DXF

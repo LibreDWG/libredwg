@@ -8,11 +8,11 @@ api_process (dwg_object *obj)
   // AcDbRenderSettings
   BITCODE_BL class_version;
   BITCODE_T name;
-  BITCODE_B fog_enabled;
-  BITCODE_B fog_background_enabled;
+  BITCODE_B materials_enabled;
+  BITCODE_B texture_sampling;
   BITCODE_B backfaces_enabled;
-  BITCODE_B environ_image_enabled;
-  BITCODE_T environ_image_filename;
+  BITCODE_B shadows_enabled;
+  BITCODE_T preview_image_file_name;
   BITCODE_T description;
   BITCODE_BL display_index;
   // AcDbMentalRayRenderSettings
@@ -54,7 +54,7 @@ api_process (dwg_object *obj)
   BITCODE_BS diagnostics_photon_mode;    /*!< DXF 70 */
   BITCODE_BS diagnostics_bsp_mode;       /*!< DXF 70 */
   BITCODE_B export_mi_enabled;           /*!< DXF 290 */
-  BITCODE_T mr_description;              /*!< DXF 1 */
+  BITCODE_T export_mi_file_name;         /*!< DXF 1 */
   BITCODE_BL tile_size;                  /*!< DXF 90 */
   BITCODE_BS tile_order;                 /*!< DXF 70 */
   BITCODE_BL memory_limit;               /*!< DXF 90 */
@@ -68,11 +68,11 @@ api_process (dwg_object *obj)
   // AcDbRenderSettings
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, class_version, BL);
   CHK_ENTITY_UTF8TEXT (_obj, MENTALRAYRENDERSETTINGS, name);
-  CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, fog_enabled, B);
-  CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, fog_background_enabled, B);
+  CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, materials_enabled, B);
+  CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, texture_sampling, B);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, backfaces_enabled, B);
-  CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, environ_image_enabled, B);
-  CHK_ENTITY_UTF8TEXT (_obj, MENTALRAYRENDERSETTINGS, environ_image_filename);
+  CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, shadows_enabled, B);
+  CHK_ENTITY_UTF8TEXT (_obj, MENTALRAYRENDERSETTINGS, preview_image_file_name);
   CHK_ENTITY_UTF8TEXT (_obj, MENTALRAYRENDERSETTINGS, description);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, display_index, BL);
 
@@ -122,7 +122,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, diagnostics_photon_mode, BS);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, diagnostics_bsp_mode, BS);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, export_mi_enabled, B);
-  CHK_ENTITY_UTF8TEXT (_obj, MENTALRAYRENDERSETTINGS, mr_description);
+  CHK_ENTITY_UTF8TEXT (_obj, MENTALRAYRENDERSETTINGS, export_mi_file_name);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, tile_size, BL);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, tile_order, BS);
   CHK_ENTITY_TYPE (_obj, MENTALRAYRENDERSETTINGS, memory_limit, BL);

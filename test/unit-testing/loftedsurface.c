@@ -13,7 +13,7 @@ api_process (dwg_object *obj)
   BITCODE_BD *loft_entity_transmatrix;
   BITCODE_BS num_cross_sections;
   BITCODE_BS num_guide_curves;
-  BITCODE_B unknown_b1;
+  BITCODE_B has_path_entity;
   BITCODE_BL plane_normal_lofting_type;
   BITCODE_BD start_draft_angle;
   BITCODE_BD end_draft_angle;
@@ -81,7 +81,7 @@ api_process (dwg_object *obj)
       }
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, num_cross_sections, BS);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, num_guide_curves, BS);
-  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, unknown_b1, B);
+  CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, has_path_entity, B);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, start_draft_angle, BD);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, end_draft_angle, BD);
   CHK_ENTITY_TYPE (_obj, LOFTEDSURFACE, start_draft_magnitude, BD);
