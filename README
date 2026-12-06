@@ -167,15 +167,16 @@ customize the installation dirs.  Other options recognized by configure are:
 
   --enable-debug
 
-    Activates support for unstable classes. For testing only.
-    With a shared library the classes of the verticals are then in
+    Activates support for the debugging classes. For testing only.
+
+    With a shared library the classes of the verticals are in
     plugins, which are installed beneath libredwg and loaded with the
     first object of them in a DWG: libredwg-aec (.so, .dylib or .dll)
     with the AEC classes (Architecture), libredwg-aecc with the AECC
-    classes (Civil 3D), libredwg-am with the AM classes (Mechanical).
-    The static library has them built in.
-    The plugin libredwg-acid with the unstable ACID classes (Inventor)
-    is always built with a shared library, also without --enable-debug.
+    classes (Civil 3D), libredwg-am with the AM classes (Mechanical),
+    libredwg-acid with the ACID classes (Inventor).
+    The static library has them built in. Their unstable classes are
+    always supported, their debugging classes only with --enable-debug.
 
   --enable-gcov
 

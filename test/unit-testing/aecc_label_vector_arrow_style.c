@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_LABEL_VECTOR_ARROW_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_LABEL_VECTOR_ARROW_STYLE *_obj
       = dwg_object_to_AECC_LABEL_VECTOR_ARROW_STYLE (obj);
   Dwg_AECCDbLabelStyleVectorArrow *aec = &_obj->aec;
@@ -61,5 +60,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleVectorArrow, fixed_length, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleVectorArrow, length, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleVectorArrow, arrow_head_size, BD);
-#endif
 }

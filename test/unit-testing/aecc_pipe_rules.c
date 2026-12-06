@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_PIPE_RULES
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_PIPE_RULES *_obj = dwg_object_to_AECC_PIPE_RULES (obj);
   Dwg_AECCDbPipeRules *aec = &_obj->aec;
 
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
                      num_ref_children, BL);
   CHK_SUBCLASS_TYPE (aec->base.base.base.base, AECCDbTreeNode,
                      num_unknown_refs, BL);
-#endif
 }

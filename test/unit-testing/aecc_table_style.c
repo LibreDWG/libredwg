@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_TABLE_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_TABLE_STYLE *_obj = dwg_object_to_AECC_TABLE_STYLE (obj);
   Dwg_AECCDbScheduleTableStyle *aec = &_obj->aec;
 
@@ -32,5 +31,4 @@ api_process (dwg_object *obj)
                      is_maintain_view_orientation, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbScheduleTableStyle,
                      is_repeat_title_in_split_tables, B);
-#endif
 }

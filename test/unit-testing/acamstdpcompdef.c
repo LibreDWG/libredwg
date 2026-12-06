@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMSTDPCOMPDEF
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACAMSTDPCOMPDEF *_obj = dwg_object_to_ACAMSTDPCOMPDEF (obj);
   Dwg_AcAmStdpCompDefImpl *aec = &_obj->am;
 
@@ -18,5 +17,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmStdpCompDefImpl, unknown_f4, BS);
   CHK_SUBCLASS_TYPE ((*aec), AcAmStdpCompDefImpl, num_values, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmStdpCompDefImpl, has_unknown_110, RC);
-#endif
 }

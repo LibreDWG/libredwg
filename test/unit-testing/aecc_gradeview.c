@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_GRADEVIEW
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_GRADEVIEW *_obj = dwg_object_to_AECC_GRADEVIEW (obj);
   Dwg_AECCViewGrade *aec = &_obj->aec;
 
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECDbDispRep, is_background, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCViewGrade, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECCViewGrade, version, BS, 80);
-#endif
 }

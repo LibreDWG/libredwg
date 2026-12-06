@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_ZONE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_ZONE *_obj
       = dwg_object_to_AEC_DISP_PROPS_ZONE (obj);
   Dwg_AECDbDispPropsZone *aec = &_obj->aec;
@@ -23,5 +22,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsZone, is_draw_all_zones, B);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsZone, arrow_size, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsZone, unknown_c8, BD);
-#endif
 }

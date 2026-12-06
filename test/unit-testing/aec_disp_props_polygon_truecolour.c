@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_POLYGON_TRUECOLOUR
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_POLYGON_TRUECOLOUR *_obj
       = dwg_object_to_AEC_DISP_PROPS_POLYGON_TRUECOLOUR (obj);
   Dwg_AECDbDispPropsPolygonTrueColour *aec = &_obj->aec;
@@ -34,5 +33,4 @@ api_process (dwg_object *obj)
                      exterior_fill_type, BS);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsPolygonTrueColour,
                      interior_fill_type, BS);
-#endif
 }

@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100 *_obj
       = dwg_object_to_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100 (obj);
   Dwg_AECDbDispRepCurtainWallLayoutPlan100 *aec = &_obj->aec;
@@ -38,5 +37,4 @@ api_process (dwg_object *obj)
                      BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepCurtainWallLayoutPlan100, version, BS,
                     80);
-#endif
 }

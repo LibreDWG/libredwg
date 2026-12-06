@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_ALIGNMENT_DESIGN_CHECK_SET
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_ALIGNMENT_DESIGN_CHECK_SET *_obj
       = dwg_object_to_AECC_ALIGNMENT_DESIGN_CHECK_SET (obj);
   Dwg_AECCDbAlignmentDesignCheckSet *aec = &_obj->aec;
@@ -20,5 +19,4 @@ api_process (dwg_object *obj)
                      BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbAlignmentDesignCheckSet, num_design_checks,
                      BL);
-#endif
 }

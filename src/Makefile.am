@@ -31,8 +31,7 @@ endif
 
 # The classes of the verticals as plugins, which libredwg loads with the
 # first object of them. These sources only compile aec.c, aecc.c, am.c or
-# acid.c then. The plugins with debugging classes are only built with
-# --enable-debug, libredwg-acid with its unstable classes always.
+# acid.c then. Their debugging classes are only used with --enable-debug.
 if USE_PLUGINS
 plugin_srcs = decode2.c free.c print.c
 if !DISABLE_DXF
@@ -50,7 +49,6 @@ libredwg_acid_la_CPPFLAGS = -DACID_PLUGIN $(AM_CPPFLAGS)
 libredwg_acid_la_LIBTOOLFLAGS = --tag=disable-static
 libredwg_acid_la_LDFLAGS = -avoid-version -no-undefined
 libredwg_acid_la_LIBADD = libredwg.la -lm
-if ENABLE_DEBUG
 lib_LTLIBRARIES += libredwg-aec.la
 libredwg_aec_la_SOURCES = $(plugin_srcs)
 libredwg_aec_la_CPPFLAGS = -DAEC_PLUGIN $(AM_CPPFLAGS)
@@ -69,7 +67,6 @@ libredwg_am_la_CPPFLAGS = -DAM_PLUGIN $(AM_CPPFLAGS)
 libredwg_am_la_LIBTOOLFLAGS = --tag=disable-static
 libredwg_am_la_LDFLAGS = -avoid-version -no-undefined
 libredwg_am_la_LIBADD = libredwg.la -lm
-endif
 endif
 CPPCHECK = @CPPCHECK@
 
@@ -236,11 +233,9 @@ if !AMDEP
 @ifGNUmake@out_json.lo: $(srcdir)/out_json.c config.h $(SPEC_DEPS)
 if USE_PLUGINS
 @ifGNUmake@$(libredwg_acid_la_OBJECTS): config.h $(SPEC_DEPS)
-if ENABLE_DEBUG
 @ifGNUmake@$(libredwg_aec_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_aecc_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_am_la_OBJECTS): config.h $(SPEC_DEPS)
-endif
 endif
 endif
 

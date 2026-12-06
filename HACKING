@@ -87,12 +87,20 @@ someone should probably think about and resolve them!
   The reverse-engineered AEC classes are debugging/unstable, and
   separate: the structs are in include/dwg-aec.h, the specs in
   src/aec.spec, its macros for all actions in src/aec.c, the list of
-  them in src/aec.inc. With --enable-debug and a shared library the
+  them in src/aec.inc. With a shared library the
   sources with the specs are compiled a second time with -DAEC_PLUGIN,
   with src/aec.c only, to the plugin libredwg-aec. libredwg loads it
   with the first AEC object, via dwg_plugin_load in src/plugin.c. The
   plugin may only use the functions of libredwg which are declared as
   EXPORT. The static library has the AEC classes built in.
+  A class is unstable, AEC_UNSTABLE_CLASS in src/classes.inc, when the
+  test drawings have objects of it, which are read, written and read
+  again with the same fields, and when most of its fields have a name.
+  The others are debugging classes, AEC_CLASS, which are only used with
+  --enable-debug. No class has DXF groups, and the JSON importer cannot
+  read their nested structs. So without --enable-debug their objects are
+  not written to a DXF, and to JSON as unknown objects with their raw
+  bits, which the importer writes back unchanged.
 
   The AECC classes (Civil 3D) are the same with aecc: include/dwg-aecc.h,
   src/aecc.spec, src/aecc.c, src/aecc.inc, -DAECC_PLUGIN and libredwg-aecc.
@@ -111,10 +119,8 @@ someone should probably think about and resolve them!
   -DACID_PLUGIN and libredwg-acid. They only use the macros of the specs.
   Their layouts are from the Inventor drawing enabler AcIdViewObj.dbx. The
   object enablers Aecb*.dbx beside it have the classes for the mep plugin.
-  They are unstable, not debugging: UNSTABLE_PLUGIN_CLASS in
-  src/classes.inc. So libredwg-acid is also built without --enable-debug,
-  with any shared library, and without plugins the ACID classes are
-  always built in. Only the classes with a dxfOutFields in the enabler have
+  They are all unstable: UNSTABLE_PLUGIN_CLASS in src/classes.inc.
+  Only the classes with a dxfOutFields in the enabler have
   DXF groups, and are of UNSTABLE_PLUGIN_CLASS_ALLOW_DXF: the ACIDSTREAM.
   The others are only written to a DXF with --enable-debug, without fields.
 

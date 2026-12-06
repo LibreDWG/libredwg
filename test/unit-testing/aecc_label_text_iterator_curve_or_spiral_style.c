@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE *_obj
       = dwg_object_to_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE (obj);
   Dwg_AECCDbLabelStyleTextIteratorCurveOrSpiral *aec = &_obj->aec;
@@ -94,5 +93,4 @@ api_process (dwg_object *obj)
                      unknown_368, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleTextIteratorCurveOrSpiral,
                      unknown_36c, BL);
-#endif
 }

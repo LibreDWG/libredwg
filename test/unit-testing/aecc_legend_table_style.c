@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_LEGEND_TABLE_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_LEGEND_TABLE_STYLE *_obj
       = dwg_object_to_AECC_LEGEND_TABLE_STYLE (obj);
   Dwg_AECCDbLegendScheduleTableStyle *aec = &_obj->aec;
@@ -62,5 +61,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLegendScheduleTableStyle, unknown_238, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLegendScheduleTableStyle, num_unknown_258,
                      RC);
-#endif
 }

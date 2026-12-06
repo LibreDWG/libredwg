@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_LABEL_NODE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_LABEL_NODE *_obj = dwg_object_to_AECC_LABEL_NODE (obj);
   Dwg_AECCDbLabelNode *aec = &_obj->aec;
 
@@ -84,5 +83,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECCDbLabelStyleCollector,
                      collector_border_lineweight, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbLabelStyleCollector, num_components, BL);
-#endif
 }

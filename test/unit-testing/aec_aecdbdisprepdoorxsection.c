@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_AECDBDISPREPDOORXSECTION
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_AECDBDISPREPDOORXSECTION *_obj
       = dwg_object_to_AEC_AECDBDISPREPDOORXSECTION (obj);
   Dwg_AECDbDispRepDoorXSection *aec = &_obj->aec;
@@ -26,5 +25,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDispRepDoor, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepDoorXSection, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepDoorXSection, version, BS, 80);
-#endif
 }

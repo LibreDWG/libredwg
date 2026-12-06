@@ -7127,15 +7127,13 @@ DWG_OBJECT_END
 
 #endif
 
-/* The classes of the verticals, when they are not in plugins */
-#if defined (DEBUG_CLASSES) && !defined (USE_PLUGINS)
+/* The classes of the verticals, when they are not in plugins. Also in a
+   release, as many of them are unstable. */
+#ifndef USE_PLUGINS
 /* the AECC classes extend the AEC classes */
 #  define AEC_WITH_AECC
 #  include "aec.c"
 #  include "aecc.c"
 #  include "am.c"
-#endif
-/* The unstable ACID classes are also in a release */
-#ifndef USE_PLUGINS
 #  include "acid.c"
 #endif

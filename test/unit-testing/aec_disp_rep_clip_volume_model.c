@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_MODEL
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_REP_CLIP_VOLUME_MODEL *_obj
       = dwg_object_to_AEC_DISP_REP_CLIP_VOLUME_MODEL (obj);
   Dwg_AECDbDispRepClipVolModel *aec = &_obj->aec;
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECDbDispRepClipVol, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepClipVolModel, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepClipVolModel, version, BS, 80);
-#endif
 }

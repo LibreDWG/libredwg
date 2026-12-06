@@ -504,18 +504,15 @@ dwg_free_eed (Dwg_Object *obj)
 
 /* The classes of the verticals are in plugins, if not built in. See
    plugin.c. Without the plugin such an object has no owned data, it was
-   only created by an importer. The ACID classes are always there, in
-   their plugin or built in. */
-#  if !defined(DEBUG_CLASSES) || defined(USE_PLUGINS)
+   only created by an importer. */
+#  ifdef USE_PLUGINS
 #    define FREE_PLUGIN
 static int
 dwg_free_plugin (const Dwg_Plugin plugin, Bit_Chain *restrict dat,
                  Dwg_Object *restrict obj)
 {
-#    ifdef USE_PLUGINS
   if (dwg_plugin_load (plugin))
     return dwg_plugin_call (plugin, "free", dat, obj);
-#    endif
   return obj->supertype == DWG_SUPERTYPE_ENTITY
              ? dwg_free_UNKNOWN_ENT (dat, obj)
              : dwg_free_UNKNOWN_OBJ (dat, obj);
@@ -525,10 +522,8 @@ static int
 dwg_free_plugin_private (const Dwg_Plugin plugin, Bit_Chain *restrict dat,
                          Dwg_Object *restrict obj)
 {
-#    ifdef USE_PLUGINS
   if (dwg_plugin_load (plugin))
     return dwg_plugin_call (plugin, "free_private", dat, obj);
-#    endif
   return obj->supertype == DWG_SUPERTYPE_ENTITY
              ? dwg_free_UNKNOWN_ENT_private (dat, dat, dat, obj)
              : dwg_free_UNKNOWN_OBJ_private (dat, dat, dat, obj);
@@ -575,15 +570,11 @@ dwg_free_variable_no_class (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
       return dwg_free_plugin (DWG_PLUGIN_AM, dat, obj);
 #  endif
 #  include "am.inc"
-#  undef FREE_NOCLASS
-#  ifdef USE_PLUGINS
+#  ifdef FREE_PLUGIN
+#    undef FREE_NOCLASS
 #    define FREE_NOCLASS(name)                                                  \
     case DWG_TYPE_##name:                                                     \
       return dwg_free_plugin (DWG_PLUGIN_ACID, dat, obj);
-#  else
-#    define FREE_NOCLASS(name)                                                  \
-    case DWG_TYPE_##name:                                                     \
-      return dwg_free_##name (dat, obj);
 #  endif
 #  include "acid.inc"
 
@@ -719,15 +710,11 @@ dwg_free_variable_type_private (Dwg_Object *restrict obj)
       return dwg_free_plugin_private (DWG_PLUGIN_AM, dat, obj);
 #  endif
 #  include "am.inc"
-#  undef FREE_NOCLASS
-#  ifdef USE_PLUGINS
+#  ifdef FREE_PLUGIN
+#    undef FREE_NOCLASS
 #    define FREE_NOCLASS(name)                                                  \
     case DWG_TYPE_##name:                                                     \
       return dwg_free_plugin_private (DWG_PLUGIN_ACID, dat, obj);
-#  else
-#    define FREE_NOCLASS(name)                                                  \
-    case DWG_TYPE_##name:                                                     \
-      return dwg_free_##name##_private (dat, dat, dat, obj);
 #  endif
 #  include "acid.inc"
 

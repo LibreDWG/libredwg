@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_DOOR_NOMINAL
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_DOOR_NOMINAL *_obj
       = dwg_object_to_AEC_DISP_PROPS_DOOR_NOMINAL (obj);
   Dwg_AECDbDispPropsDoorNominal *aec = &_obj->aec;
@@ -23,5 +22,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorNominal, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispPropsDoorNominal, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsDoorNominal, flags, RC);
-#endif
 }

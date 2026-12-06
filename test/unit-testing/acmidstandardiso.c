@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMIDSTANDARDISO
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMIDSTANDARDISO *_obj = dwg_object_to_ACMIDSTANDARDISO (obj);
   Dwg_AcmIdStdISOImpl *aec = &_obj->am;
 
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl, surf_ind_leader_arw_scale, BD);
   CHK_SUBCLASS_TYPE (aec->base, AcmIdStdImpl,
                      surf_ind_leader_arw_scale_by_standard, B);
-#endif
 }

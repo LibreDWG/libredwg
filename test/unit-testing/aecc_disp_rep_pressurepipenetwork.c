@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_DISP_REP_PRESSUREPIPENETWORK
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_DISP_REP_PRESSUREPIPENETWORK *_obj
       = dwg_object_to_AECC_DISP_REP_PRESSUREPIPENETWORK (obj);
   Dwg_AECCDbDispRepPressurePipeNetwork *aec = &_obj->aec;
@@ -20,5 +19,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AECDbDispRep, is_background, B);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbDispRep, c3d_version, BS);
   CHK_SUBCLASS_MAX (aec->base, AECCDbDispRep, c3d_version, BS, 0x4be);
-#endif
 }

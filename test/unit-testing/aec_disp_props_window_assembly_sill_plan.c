@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN *_obj
       = dwg_object_to_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN (obj);
   Dwg_AECDbDispPropsWindowAssemblySillPlan *aec = &_obj->aec;
@@ -28,5 +27,4 @@ api_process (dwg_object *obj)
                      sill_a_depth, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsWindowAssemblySillPlan,
                      sill_b_depth, BD);
-#endif
 }

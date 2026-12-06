@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_SETTINGS_NODE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_SETTINGS_NODE *_obj = dwg_object_to_AECC_SETTINGS_NODE (obj);
   Dwg_AECCDbSettingsNode *aec = &_obj->aec;
 
@@ -14,5 +13,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_ref_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_unknown_refs, BL);
-#endif
 }

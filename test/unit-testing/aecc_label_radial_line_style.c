@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_LABEL_RADIAL_LINE_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_LABEL_RADIAL_LINE_STYLE *_obj
       = dwg_object_to_AECC_LABEL_RADIAL_LINE_STYLE (obj);
   Dwg_AECCDbLabelStyleRadialLine *aec = &_obj->aec;
@@ -72,5 +71,4 @@ api_process (dwg_object *obj)
                      BD);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleRadialLine, length, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleRadialLine, angle, BD);
-#endif
 }

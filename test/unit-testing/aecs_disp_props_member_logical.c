@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECS_DISP_PROPS_MEMBER_LOGICAL
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECS_DISP_PROPS_MEMBER_LOGICAL *_obj
       = dwg_object_to_AECS_DISP_PROPS_MEMBER_LOGICAL (obj);
   Dwg_AECSDbDispPropsMemberLogical *aec = &_obj->aec;
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
                      RC);
   CHK_SUBCLASS_TYPE ((*aec), AECSDbDispPropsMemberLogical, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECSDbDispPropsMemberLogical, version, BS, 80);
-#endif
 }

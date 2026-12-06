@@ -17,8 +17,8 @@
  * With a shared libredwg the classes of a vertical are in a plugin, the
  * shared library libredwg-NAME: libredwg-aec, libredwg-aecc, libredwg-am,
  * libredwg-acid.
- * The plugins with debugging classes are only built with --enable-debug,
- * the ones with unstable classes, as libredwg-acid, also in a release.
+ * They have unstable and debugging classes. The debugging classes are only
+ * used with --enable-debug.
  * It is loaded with the first object of its classes.
  * The plugin is compiled from the sources with the specs, decode2.c,
  * encode2.c, free.c, print.c, out_json.c, out_dxf.c and out_dxfb.c with
@@ -84,13 +84,6 @@ static const char *const plugin_actions[]
         "print",  "json",   "dxf",  "dxfb" };
 #  define NUM_ACTIONS (sizeof (plugin_actions) / sizeof (plugin_actions[0]))
 
-/* The plugins of the debugging classes are not tried in a release */
-#  ifdef DEBUG_CLASSES
-#    define DEBUG_ONLY false
-#  else
-#    define DEBUG_ONLY true
-#  endif
-
 static struct
 {
   const char *const file; /* libredwg-FILE */
@@ -99,10 +92,10 @@ static struct
   bool tried;
   plugin_action_t funcs[NUM_ACTIONS];
 } plugins[DWG_PLUGIN_MAX] = {
-  { "aec", "AEC", NULL, DEBUG_ONLY, { NULL } },   /* DWG_PLUGIN_AEC */
-  { "aecc", "AECC", NULL, DEBUG_ONLY, { NULL } }, /* DWG_PLUGIN_AECC */
-  { "am", "AM", NULL, DEBUG_ONLY, { NULL } },     /* DWG_PLUGIN_AM */
-  { "acid", "ACID", NULL, false, { NULL } },      /* DWG_PLUGIN_ACID */
+  { "aec", "AEC", NULL, false, { NULL } },   /* DWG_PLUGIN_AEC */
+  { "aecc", "AECC", NULL, false, { NULL } }, /* DWG_PLUGIN_AECC */
+  { "am", "AM", NULL, false, { NULL } },     /* DWG_PLUGIN_AM */
+  { "acid", "ACID", NULL, false, { NULL } }, /* DWG_PLUGIN_ACID */
 };
 
 #  ifdef _WIN32

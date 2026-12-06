@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGLAYSTD
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACAMGLAYSTD *_obj = dwg_object_to_ACAMGLAYSTD (obj);
   Dwg_AcAmgLayStdImpl *aec = &_obj->am;
 
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolStdImpl, arw_scale_by_standard, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmSymbolStdImpl, leader_color_by_standard, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgLayStdImpl, laystd_version, BS);
-#endif
 }

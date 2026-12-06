@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AC_AM_SHAFT_HIDE_SITUATION
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AC_AM_SHAFT_HIDE_SITUATION *_obj
       = dwg_object_to_AC_AM_SHAFT_HIDE_SITUATION (obj);
   Dwg_AcAmShaftHideSituationImpl *aec = &_obj->am;
@@ -35,5 +34,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmShaftHideSituationImpl, unknown_1cc, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcAmShaftHideSituationImpl, unknown_1cd, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcAmShaftHideSituationImpl, num_internals, BL);
-#endif
 }

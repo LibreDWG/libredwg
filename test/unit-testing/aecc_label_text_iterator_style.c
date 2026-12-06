@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_LABEL_TEXT_ITERATOR_STYLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_LABEL_TEXT_ITERATOR_STYLE *_obj
       = dwg_object_to_AECC_LABEL_TEXT_ITERATOR_STYLE (obj);
   Dwg_AECCDbLabelStyleTextIterator *aec = &_obj->aec;
@@ -75,5 +74,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECCDbLabelStyleText, justification, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbLabelStyleText, is_allow_curved_text, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbLabelStyleTextIterator, vector_id, BL);
-#endif
 }

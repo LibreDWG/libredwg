@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION *_obj
       = dwg_object_to_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION (obj);
   Dwg_AECDbDispRepSpaceBoundaryXSection *aec = &_obj->aec;
@@ -23,5 +22,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepSpaceBoundaryXSection, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepSpaceBoundaryXSection, version, BS,
                     80);
-#endif
 }

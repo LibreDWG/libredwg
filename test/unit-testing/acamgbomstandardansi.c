@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGBOMSTANDARDANSI
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACAMGBOMSTANDARDANSI *_obj
       = dwg_object_to_ACAMGBOMSTANDARDANSI (obj);
   Dwg_AcmBOMStdANSIImpl *aec = &_obj->am;
@@ -54,5 +53,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmBOMStdImpl, num_unknown_150, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmBOMStdImpl, default_bom_view_type, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmBOMStdImpl, default_bom_view_flag, B);
-#endif
 }

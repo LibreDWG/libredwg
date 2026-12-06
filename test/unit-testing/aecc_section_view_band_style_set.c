@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_SECTION_VIEW_BAND_STYLE_SET
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_SECTION_VIEW_BAND_STYLE_SET *_obj
       = dwg_object_to_AECC_SECTION_VIEW_BAND_STYLE_SET (obj);
   Dwg_AECCDbGraphSectionBandStyleSet *aec = &_obj->aec;
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode, num_unknown_refs,
                      BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbGraphSectionBandStyleSet, num_bands, BL);
-#endif
 }

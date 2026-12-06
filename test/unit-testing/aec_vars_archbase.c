@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_VARS_ARCHBASE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_VARS_ARCHBASE *_obj = dwg_object_to_AEC_VARS_ARCHBASE (obj);
   Dwg_AECDbVarsArchBase *aec = &_obj->aec;
 
@@ -69,5 +68,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbVarsArchBase, is_autosnap_wall_baselines, B);
   CHK_SUBCLASS_TYPE ((*aec), AECDbVarsArchBase,
                      is_autosnap_grid_edited_baselines, B);
-#endif
 }

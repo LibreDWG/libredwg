@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMSECTIONSYMSTANDARDISO2001
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMSECTIONSYMSTANDARDISO2001 *_obj
       = dwg_object_to_ACMSECTIONSYMSTANDARDISO2001 (obj);
   Dwg_AmdtSectionSymStdISO2001Impl *aec = &_obj->am;
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
                      arw_scale_by_standard, B);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AcmSymbolStdImpl,
                      leader_color_by_standard, B);
-#endif
 }

@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_CSV
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_DISP_REP_PRESSURE_PIPE_CSV *_obj
       = dwg_object_to_AECC_DISP_REP_PRESSURE_PIPE_CSV (obj);
   Dwg_AECCDbDispRepPressurePipeCSV *aec = &_obj->aec;
@@ -25,5 +24,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbDispRepPressurePipeCSV, c3d_version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECCDbDispRepPressurePipeCSV, c3d_version, BS,
                     0x4be);
-#endif
 }

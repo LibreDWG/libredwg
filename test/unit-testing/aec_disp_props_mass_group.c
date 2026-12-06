@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_PROPS_MASS_GROUP
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_PROPS_MASS_GROUP *_obj
       = dwg_object_to_AEC_DISP_PROPS_MASS_GROUP (obj);
   Dwg_AECDbDispPropsMassGroup *aec = &_obj->aec;
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsMassGroup, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispPropsMassGroup, version, BS, 80);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispPropsMassGroup, marker_size, BD);
-#endif
 }

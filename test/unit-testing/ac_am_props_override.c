@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AC_AM_PROPS_OVERRIDE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AC_AM_PROPS_OVERRIDE *_obj
       = dwg_object_to_AC_AM_PROPS_OVERRIDE (obj);
   Dwg_AcAmPropertiesOverrideImpl *aec = &_obj->am;
@@ -20,5 +19,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmPropertiesOverrideImpl, num_ids_60, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmPropertiesOverrideImpl, unknown_54, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmPropertiesOverrideImpl, unknown_58, BL);
-#endif
 }

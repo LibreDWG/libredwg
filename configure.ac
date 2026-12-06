@@ -469,8 +469,7 @@ AM_CONDITIONAL([ENABLE_DEBUG], [test x$enable_debug = xyes])
 dnl With a shared library the classes of the verticals are in plugins, the
 dnl shared libraries libredwg-aec, ..., which libredwg loads with the first
 dnl object of them. The static library has them built in. See src/plugin.c
-dnl The plugins with debugging classes are only built with --enable-debug,
-dnl libredwg-acid with its unstable classes always.
+dnl Their debugging classes are only used with --enable-debug.
 use_plugins=no
 if test x$enable_shared = xyes; then
   case $host_os in

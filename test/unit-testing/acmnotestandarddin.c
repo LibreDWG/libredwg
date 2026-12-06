@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMNOTESTANDARDDIN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMNOTESTANDARDDIN *_obj = dwg_object_to_ACMNOTESTANDARDDIN (obj);
   Dwg_AmdtNoteStdDINImpl *aec = &_obj->am;
 
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AmdtNoteStdImpl, most_recent_attach_point, BS);
   CHK_SUBCLASS_TYPE (aec->base, AmdtNoteStdImpl, landing, B);
   CHK_SUBCLASS_TYPE (aec->base, AmdtNoteStdImpl, leader_attach_point, BS);
-#endif
 }

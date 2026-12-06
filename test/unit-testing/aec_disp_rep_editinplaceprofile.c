@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AEC_DISP_REP_EDITINPLACEPROFILE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AEC_DISP_REP_EDITINPLACEPROFILE *_obj
       = dwg_object_to_AEC_DISP_REP_EDITINPLACEPROFILE (obj);
   Dwg_AECDbDispRepEditInPlaceProfile *aec = &_obj->aec;
@@ -20,5 +19,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECDbDispRep, is_background, B);
   CHK_SUBCLASS_TYPE ((*aec), AECDbDispRepEditInPlaceProfile, version, BS);
   CHK_SUBCLASS_MAX ((*aec), AECDbDispRepEditInPlaceProfile, version, BS, 80);
-#endif
 }
