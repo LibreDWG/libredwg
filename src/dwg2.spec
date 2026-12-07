@@ -6083,6 +6083,278 @@ DWG_OBJECT (MOTIONPATH)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+/* AcModelDocObj: the model documentation, drawing views of 3d models.
+   The view rep objects and entities. */
+
+// AcDbViewBorder
+DWG_ENTITY (DRAWINGVIEW)
+  SUBCLASS (AcDbViewBorder);
+  FIELD_BS (class_version, 70); // 0 or 1
+  FIELD_2RD (min_point, 10);
+  FIELD_2RD (max_point, 10);
+  FIELD_2RD (scaled_direction, 40); // rotation angle and scale
+  if (FIELD_VALUE (class_version) >= 1)
+    {
+      FIELD_2RD (insertion_point, 40);
+    }
+  COMMON_ENTITY_HANDLE_DATA;
+  FIELD_HANDLE (viewport_id, 4, 330);
+  if (FIELD_VALUE (class_version) >= 1)
+    {
+      NOT_VERSION (R_2013b)
+        {
+          FIELD_HANDLE (scale_id, 5, 340);
+        }
+    }
+DWG_ENTITY_END
+
+// dxfname: ACDBVIEWREPIMAGE
+DWG_ENTITY (VIEWREPIMAGE)
+  SUBCLASS (AcDbViewRepImage);
+  FIELD_BS (class_version, 90);
+  FIELD_3BD (center_point, 10);
+  FIELD_BD (width, 40);
+  FIELD_BD (height, 40);
+  FIELD_BL (image_size1, 90); // pixels
+  FIELD_BL (image_size2, 90); // pixels
+  COMMON_ENTITY_HANDLE_DATA;
+  FIELD_HANDLE (ref, 4, 330);
+DWG_ENTITY_END
+
+// dxfname: ACDBVIEWREPSTANDARD
+DWG_OBJECT (VIEWREPSTANDARD)
+  SUBCLASS (AcDbViewRepStandard);
+  FIELD_BL (dpi_resolution_type, 90);
+  FIELD_BL (projection_type, 90);
+  FIELD_BL (section_thread_end_display_type, 90);
+  FIELD_BL (circular_thread_edge_display_type, 90);
+  FIELD_BL (preview_display_type, 90);
+  SINCE (R_2013b)
+    {
+      FIELD_BL (synergy_version, 90);
+    }
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPSOURCE
+DWG_OBJECT (VIEWREPSOURCE)
+  SUBCLASS (AcDbViewRepSource);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPINVENTORSOURCE
+DWG_OBJECT (VIEWREPINVENTORSOURCE)
+  SUBCLASS (AcDbViewRepSource);
+  SUBCLASS (AcDbViewRepInventorSource);
+  FIELD_T (text_18, 1);
+  FIELD_T (presentation_view, 1);
+  FIELD_T (positional_name, 1);
+  FIELD_T (lod, 1);
+  FIELD_T (weldment_instance, 1);
+  FIELD_T (member_name, 1);
+  FIELD_BL (inventor_source_flags, 90);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPFUSIONSOURCE
+// its data is in the xrecord ACAD_ROUNDTRIP_2014_VIEWREP_FUSIONSRC
+DWG_OBJECT (VIEWREPFUSIONSOURCE)
+  SUBCLASS (AcDbViewRepSource);
+  SUBCLASS (AcDbViewRepFusionSource);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// a raw handle in the data stream
+#define VIEWREPMODELSPACE_DATAHANDLE(o, nam, dxf)                             \
+  {                                                                           \
+    Bit_Chain *_hdl_dat = hdl_dat;                                            \
+    hdl_dat = dat;                                                            \
+    SUB_FIELD_HANDLE (o, nam, 0, dxf);                                        \
+    hdl_dat = _hdl_dat;                                                       \
+  }
+#define VIEWREPMODELSPACE_GUID(o, nam)                                        \
+  SUB_FIELD_BL (o, nam##_data1, 90);                                          \
+  SUB_FIELD_BS (o, nam##_data2, 70);                                          \
+  SUB_FIELD_BS (o, nam##_data3, 70);                                          \
+  SUB_FIELD_VECTOR_INL (o, nam##_data4, RC, 8, 280)
+
+// dxfname: ACDBVIEWREPMODELSPACESOURCE
+DWG_OBJECT (VIEWREPMODELSPACESOURCE)
+  SUBCLASS (AcDbViewRepSource);
+  SUBCLASS (AcDbViewRepModelSpaceSource);
+  FIELD_B (has_body_occ_snapshot, 290);
+  if (FIELD_VALUE (has_body_occ_snapshot))
+    {
+      // AcDbViewRepModelSpaceBodyOccurrenceSnapshot
+      FIELD_BS (version_num, 90);
+      FIELD_BL (num_occurrences, 90);
+      REPEAT (num_occurrences, occurrences,
+              Dwg_VIEWREPMODELSPACESOURCE_occurrence)
+      REPEAT_BLOCK
+          SUB_FIELD_BS (occurrences[rcount1], class_version, 90); // 0
+          SUB_FIELD_BS (occurrences[rcount1], path_version, 90);  // 0
+          SUB_FIELD_BL (occurrences[rcount1], num_path, 90);
+          REPEAT2 (occurrences[rcount1].num_path, occurrences[rcount1].path,
+                   Dwg_VIEWREPMODELSPACESOURCE_pathnode)
+          REPEAT_BLOCK
+              SUB_FIELD_BS (occurrences[rcount1].path[rcount2],
+                            class_version, 90); // 1
+              VIEWREPMODELSPACE_DATAHANDLE (
+                  occurrences[rcount1].path[rcount2], handle, 5);
+              PRE (R_2013b)
+                {
+                  SUB_FIELD_HANDLE (occurrences[rcount1].path[rcount2],
+                                    null_id, 4, 330);
+                  SUB_FIELD_B (occurrences[rcount1].path[rcount2],
+                               has_block_id, 290);
+                  SUB_FIELD_HANDLE (occurrences[rcount1].path[rcount2],
+                                    block_id, 4, 330);
+                  SUB_FIELD_B (occurrences[rcount1].path[rcount2], flag,
+                               290); // 0
+                }
+              LATER_VERSIONS
+                {
+                  SUB_FIELD_HANDLE (occurrences[rcount1].path[rcount2],
+                                    block_id, 4, 330);
+                }
+              // the object only with a null block
+              if (!_obj->occurrences[rcount1].path[rcount2].block_id
+                  || !_obj->occurrences[rcount1]
+                          .path[rcount2]
+                          .block_id->absolute_ref)
+                {
+                  SUB_FIELD_HANDLE (occurrences[rcount1].path[rcount2],
+                                    obj_id, 4, 330);
+                }
+              SET_PARENT (occurrences[rcount1].path[rcount2],
+                          &_obj->occurrences[rcount1]);
+          END_REPEAT_BLOCK
+          END_REPEAT (occurrences[rcount1].path)
+          SUB_FIELD_BL (occurrences[rcount1], body_record_index, 90);
+          SUB_FIELD_VECTOR_N (occurrences[rcount1], transform, BD, 16, 40);
+          SET_PARENT_OBJ (occurrences[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (occurrences)
+      FIELD_BL (num_body_records, 90);
+      REPEAT (num_body_records, body_records,
+              Dwg_VIEWREPMODELSPACESOURCE_bodyrecord)
+      REPEAT_BLOCK
+          SUB_FIELD_BS (body_records[rcount1], class_version, 90); // 0
+          VIEWREPMODELSPACE_DATAHANDLE (body_records[rcount1], body_handle,
+                                        5);
+          VIEWREPMODELSPACE_GUID (body_records[rcount1], body_ver_guid);
+          SUB_FIELD_HANDLE (body_records[rcount1], block_def_obj_id, 4, 330);
+          PRE (R_2013b)
+            {
+              SUB_FIELD_B (body_records[rcount1], has_block_def, 290);
+            }
+          // the object only with a null block
+          if (!_obj->body_records[rcount1].block_def_obj_id
+              || !_obj->body_records[rcount1].block_def_obj_id->absolute_ref)
+            {
+              SUB_FIELD_HANDLE (body_records[rcount1], obj_id, 4, 330);
+            }
+          SET_PARENT_OBJ (body_records[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (body_records)
+      FIELD_BL (num_items, 90);
+      REPEAT (num_items, items, Dwg_VIEWREPMODELSPACESOURCE_item)
+      REPEAT_BLOCK
+          SUB_FIELD_BS (items[rcount1], class_version, 90); // 0
+          SUB_FIELD_HANDLE (items[rcount1], ref, 4, 330);
+          SUB_FIELD_T (items[rcount1], text, 1);
+          VIEWREPMODELSPACE_GUID (items[rcount1], guid);
+          SET_PARENT_OBJ (items[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (items)
+    }
+  SINCE (R_2013b)
+    {
+      FIELD_BL (num_sel_sets, 90);
+      HANDLE_VECTOR (sel_sets, num_sel_sets, 2, 350);
+    }
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPSOURCEMGR
+// the fusion sources are in the xrecords ACAD_ROUNDTRIP_2014_VIEWREP_SOURCEMGR
+// and ACAD_ROUNDTRIP_2016_VIEWREP_SOURCEMGR
+DWG_OBJECT (VIEWREPSOURCEMGR)
+  SUBCLASS (AcDbViewRepSourceMgr);
+  FIELD_B (has_model_space_source, 290);
+  FIELD_BL (num_inventor_source_ids, 90);
+  START_OBJECT_HANDLE_STREAM;
+  if (FIELD_VALUE (has_model_space_source))
+    {
+      FIELD_HANDLE (model_space_source_id, 2, 350);
+    }
+  HANDLE_VECTOR (inventor_source_ids, num_inventor_source_ids, 2, 350);
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPORIENTATION
+DWG_OBJECT (VIEWREPORIENTATION)
+  SUBCLASS (AcDbViewRepOrientation);
+  FIELD_3BD (eye, 10);
+  FIELD_3BD (point_18, 10);
+  FIELD_3BD (up_vector, 210);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPORIENTATIONDEF
+DWG_OBJECT (VIEWREPORIENTATIONDEF)
+  SUBCLASS (AcDbViewRepOrientationDef);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPPROJECTIONDEF
+DWG_OBJECT (VIEWREPPROJECTIONDEF)
+  SUBCLASS (AcDbViewRepOrientationDef);
+  SUBCLASS (AcDbViewRepProjectionDef);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPMODELPLANEDEF
+DWG_OBJECT (VIEWREPMODELPLANEDEF)
+  SUBCLASS (AcDbViewRepOrientationDef);
+  SUBCLASS (AcDbViewRepModelPlaneDef);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPCUTDEFINITION
+DWG_OBJECT (VIEWREPCUTDEFINITION)
+  SUBCLASS (AcDbViewRepCutDefinition);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPSECTIONDEFINITION
+DWG_OBJECT (VIEWREPSECTIONDEFINITION)
+  SUBCLASS (AcDbViewRepCutDefinition);
+  SUBCLASS (AcDbViewRepSectionDefinition);
+  FIELD_BL (unknown_18, 90); // 2
+  FIELD_BD (depth, 40);
+  FIELD_BL (participation, 90);
+  FIELD_BL (constrain_to, 90);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBVIEWREPDETAILDEFINITION
+DWG_OBJECT (VIEWREPDETAILDEFINITION)
+  SUBCLASS (AcDbViewRepCutDefinition);
+  SUBCLASS (AcDbViewRepDetailDefinition);
+  FIELD_BL (flags, 90);
+  FIELD_BL (boundary_type, 90);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBSYMODELSPACEVIEWSELSET
+DWG_OBJECT (SYMODELSPACEVIEWSELSET)
+  SUBCLASS (AcDbViewRepModelSpaceViewSelSet);
+  FIELD_BS (class_version, 90);
+  FIELD_BL (num_selected_obj_ids, 90);
+  START_OBJECT_HANDLE_STREAM;
+  HANDLE_VECTOR (selected_obj_ids, num_selected_obj_ids, 4, 330);
+DWG_OBJECT_END
+
 // dxfname: ACDBCURVEPATH
 DWG_OBJECT (CURVEPATH)
   //SUBCLASS (AcDbNamedPath);

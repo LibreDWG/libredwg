@@ -1096,6 +1096,7 @@ testdebug = \
 	smartcenteractionbodybase \
 	datatable \
 	dmdimobjectcontextdata \
+	drawingview \
 	dimassoc \
 	extrudedsurface \
 	geomapimage \
@@ -1119,9 +1120,24 @@ testdebug = \
 	rtext \
 	sunstudy \
 	sweptsurface \
+	symodelspaceviewselset \
 	table \
 	tablecontent \
 	tvdeviceproperties \
+	viewrepcutdefinition \
+	viewrepdetaildefinition \
+	viewrepfusionsource \
+	viewrepimage \
+	viewrepinventorsource \
+	viewrepmodelplanedef \
+	viewrepmodelspacesource \
+	viewreporientation \
+	viewreporientationdef \
+	viewrepprojectiondef \
+	viewrepsectiondefinition \
+	viewrepsource \
+	viewrepsourcemgr \
+	viewrepstandard \
 	breakdata \
 	breakpointref \
 	flipgripentity \
