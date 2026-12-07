@@ -7059,14 +7059,14 @@ typedef struct _dwg_object_LSCOMPOUNDCOMPONENT
 typedef struct _dwg_LSSTROKEPATTERNCOMPONENT_stroke
 {
   struct _dwg_object_LSSTROKEPATTERNCOMPONENT *parent;
-  BITCODE_B b1;                 /*!< DXF 0 */
-  BITCODE_B b2;                 /*!< DXF 0 */
-  BITCODE_B b3;                 /*!< DXF 0 */
-  BITCODE_B b4;                 /*!< DXF 0 */
-  BITCODE_B b5;                 /*!< DXF 0 */
-  BITCODE_BD bd1;               /*!< DXF 0. default 1.0 */
-  BITCODE_BD bd2;               /*!< DXF 0 */
-  BITCODE_BD bd3;               /*!< DXF 0 */
+  BITCODE_B is_dash;            /*!< DXF 0. dash or gap */
+  BITCODE_B no_invert_at_origin;/*!< DXF 0. a dash which is not inverted in the first repetition */
+  BITCODE_B no_invert_at_end;   /*!< DXF 0. a dash which is not inverted in the last repetition */
+  BITCODE_B can_be_scaled;      /*!< DXF 0. variable length */
+  BITCODE_B bypass_corner;      /*!< DXF 0 */
+  BITCODE_BD length;            /*!< DXF 0. default 1.0 */
+  BITCODE_BD start_width;       /*!< DXF 0 */
+  BITCODE_BD end_width;         /*!< DXF 0 */
   BITCODE_BS cap_mode;          /*!< DXF 0 */
   BITCODE_BS width_mode;        /*!< DXF 0 */
 } Dwg_LSSTROKEPATTERNCOMPONENT_stroke;
@@ -7095,18 +7095,18 @@ typedef struct _dwg_object_LSINTERNALCOMPONENT
 typedef struct _dwg_LSPOINTCOMPONENT_symbol
 {
   struct _dwg_object_LSPOINTCOMPONENT *parent;
-  BITCODE_B b1;                 /*!< DXF 0 */
-  BITCODE_B b2;                 /*!< DXF 0 */
-  BITCODE_B b3;                 /*!< DXF 0 */
-  BITCODE_B b4;                 /*!< DXF 0 */
-  BITCODE_B b5;                 /*!< DXF 0 */
-  BITCODE_B b6;                 /*!< DXF 0 */
-  BITCODE_BS bs1;               /*!< DXF 0 */
-  BITCODE_BS bs2;               /*!< DXF 0. default 1 */
+  BITCODE_B partial_strokes;    /*!< DXF 0. symbols on partial strokes */
+  BITCODE_B clip_partial;       /*!< DXF 0. clip the symbol on a partial stroke */
+  BITCODE_B allow_stretch;      /*!< DXF 0. scaled with a variable stroke */
+  BITCODE_B partial_projected;  /*!< DXF 0. project the partial origin beyond the end */
+  BITCODE_B use_symbol_color;   /*!< DXF 0 */
+  BITCODE_B use_symbol_weight;  /*!< DXF 0 */
+  BITCODE_BS justification;     /*!< DXF 0. position on the stroke: 1 origin, 2 end, 3 center */
+  BITCODE_BS rotation_type;     /*!< DXF 0. default 1: absolute, else relative to the line */
   BITCODE_BS vertex_mask;       /*!< DXF 0. 0 for a symbol on a stroke */
-  BITCODE_BD bd1;               /*!< DXF 0 */
-  BITCODE_BD bd2;               /*!< DXF 0 */
-  BITCODE_BD bd3;               /*!< DXF 0 */
+  BITCODE_BD x_offset;          /*!< DXF 0 */
+  BITCODE_BD y_offset;          /*!< DXF 0 */
+  BITCODE_BD angle;             /*!< DXF 0. rotation */
   BITCODE_BLd stroke_number;    /*!< DXF 0. -1: none */
   BITCODE_H symbol_component;   /*!< DXF 0. hard pointer to a
                                      LSSYMBOLCOMPONENT */
@@ -8852,7 +8852,7 @@ typedef struct _dwg_object_VIEWREPSOURCE
 typedef struct _dwg_object_VIEWREPINVENTORSOURCE
 {
   struct _dwg_object_object *parent;
-  BITCODE_T text_18;                /*!< DXF 1, no accessor name */
+  BITCODE_T path;           /*!< DXF 1 */
   BITCODE_T presentation_view;      /*!< DXF 1 */
   BITCODE_T positional_name;        /*!< DXF 1 */
   BITCODE_T lod;                    /*!< DXF 1 */
@@ -8964,7 +8964,7 @@ typedef struct _dwg_object_VIEWREPORIENTATION
 {
   struct _dwg_object_object *parent;
   BITCODE_3BD eye;       /*!< DXF 10 */
-  BITCODE_3BD point_18;  /*!< DXF 10, no accessor name */
+  BITCODE_3BD target;       /*!< DXF 10 */
   BITCODE_3BD up_vector; /*!< DXF 210 */
 } Dwg_Object_VIEWREPORIENTATION;
 
@@ -9010,9 +9010,9 @@ typedef struct _dwg_object_VIEWREPCUTDEFINITION
 typedef struct _dwg_object_VIEWREPSECTIONDEFINITION
 {
   struct _dwg_object_object *parent;
-  BITCODE_BL unknown_18;    /*!< DXF 90, 2. no accessor name */
+  BITCODE_BL flags;         /*!< DXF 90. 1: method aligned, 2: full depth */
   BITCODE_BD depth;         /*!< DXF 40 */
-  BITCODE_BL participation; /*!< DXF 90 */
+  BITCODE_BL participation; /*!< DXF 90. 1: slice */
   BITCODE_BL constrain_to;  /*!< DXF 90 */
 } Dwg_Object_VIEWREPSECTIONDEFINITION;
 
@@ -9022,8 +9022,8 @@ typedef struct _dwg_object_VIEWREPSECTIONDEFINITION
 typedef struct _dwg_object_VIEWREPDETAILDEFINITION
 {
   struct _dwg_object_object *parent;
-  BITCODE_BL flags;         /*!< DXF 90. display the connect line, the
-                                 full boundary, jagged */
+  BITCODE_BL edge_type;     /*!< DXF 90. 1: jagged, 2: display the full boundary,
+                                 6: display the connect line */
   BITCODE_BL boundary_type; /*!< DXF 90 */
 } Dwg_Object_VIEWREPDETAILDEFINITION;
 
@@ -9628,7 +9628,7 @@ typedef struct _dwg_object_ASSOCVIEWREPACTIONBODY
   BITCODE_BS class_version;   /*!< DXF 70, 0 or 1 */
   BITCODE_H view_rep_id;      /*!< DXF 360 */
   BITCODE_BL alignment_type;  /*!< DXF 90, only with class_version 0 */
-  BITCODE_BL flag;            /*!< DXF 90 */
+  BITCODE_BL flags;         /*!< DXF 90 */
   BITCODE_BD alignment_angle; /*!< DXF 40, class_version 1 */
 } Dwg_Object_ASSOCVIEWREPACTIONBODY;
 

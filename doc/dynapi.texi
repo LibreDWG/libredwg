@@ -26762,7 +26762,7 @@ BS,	DXF 70
 H,	DXF 360
 @item alignment_type
 BL,	DXF 90
-@item flag
+@item flags
 BL,	DXF 90
 @item alignment_angle
 BD,	DXF 40
@@ -32666,7 +32666,7 @@ struct _dwg_object_object*
 
 @item parent
 struct _dwg_object_object*
-@item flags
+@item edge_type
 BL,	DXF 90
 @item boundary_type
 BL,	DXF 90
@@ -32696,7 +32696,7 @@ struct _dwg_object_object*
 
 @item parent
 struct _dwg_object_object*
-@item text_18
+@item path
 T,	DXF 1
 @item presentation_view
 T,	DXF 1
@@ -32771,7 +32771,7 @@ H*,	DXF 350
 struct _dwg_object_object*
 @item eye
 3BD,	DXF 10
-@item point_18
+@item target
 3BD,	DXF 10
 @item up_vector
 3BD,	DXF 210
@@ -32814,7 +32814,7 @@ struct _dwg_object_object*
 
 @item parent
 struct _dwg_object_object*
-@item unknown_18
+@item flags
 BL,	DXF 90
 @item depth
 BD,	DXF 40
@@ -92933,29 +92933,29 @@ H
 
 @item parent
 struct _dwg_object_LSPOINTCOMPONENT*
-@item b1
+@item partial_strokes
 B
-@item b2
+@item clip_partial
 B
-@item b3
+@item allow_stretch
 B
-@item b4
+@item partial_projected
 B
-@item b5
+@item use_symbol_color
 B
-@item b6
+@item use_symbol_weight
 B
-@item bs1
+@item justification
 BS
-@item bs2
+@item rotation_type
 BS
 @item vertex_mask
 BS
-@item bd1
+@item x_offset
 BD
-@item bd2
+@item y_offset
 BD
-@item bd3
+@item angle
 BD
 @item stroke_number
 BLd
@@ -92973,21 +92973,21 @@ H
 
 @item parent
 struct _dwg_object_LSSTROKEPATTERNCOMPONENT*
-@item b1
+@item is_dash
 B
-@item b2
+@item no_invert_at_origin
 B
-@item b3
+@item no_invert_at_end
 B
-@item b4
+@item can_be_scaled
 B
-@item b5
+@item bypass_corner
 B
-@item bd1
+@item length
 BD
-@item bd2
+@item start_width
 BD
-@item bd3
+@item end_width
 BD
 @item cap_mode
 BS

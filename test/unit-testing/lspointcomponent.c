@@ -15,18 +15,18 @@ api_process (dwg_object *obj)
   BITCODE_BL num_symbols;
   BITCODE_BL i;
   Dwg_LSPOINTCOMPONENT_symbol *symbols;
-  BITCODE_B b1;
-  BITCODE_B b2;
-  BITCODE_B b3;
-  BITCODE_B b4;
-  BITCODE_B b5;
-  BITCODE_B b6;
-  BITCODE_BS bs1;
-  BITCODE_BS bs2;
+  BITCODE_B partial_strokes;
+  BITCODE_B clip_partial;
+  BITCODE_B allow_stretch;
+  BITCODE_B partial_projected;
+  BITCODE_B use_symbol_color;
+  BITCODE_B use_symbol_weight;
+  BITCODE_BS justification;
+  BITCODE_BS rotation_type;
   BITCODE_BS vertex_mask;
-  BITCODE_BD bd1;
-  BITCODE_BD bd2;
-  BITCODE_BD bd3;
+  BITCODE_BD x_offset;
+  BITCODE_BD y_offset;
+  BITCODE_BD angle;
   BITCODE_BLd stroke_number;
   BITCODE_H symbol_component;
 
@@ -48,19 +48,27 @@ api_process (dwg_object *obj)
     for (i = 0; i < num_symbols; i++)
       {
         ok ("LSPOINTCOMPONENT.symbols[%d]", i);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, b1, B);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, b2, B);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, b3, B);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, b4, B);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, b5, B);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, b6, B);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, bs1, BS);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, bs2, BS);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol,
+                           partial_strokes, B);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, clip_partial,
+                           B);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, allow_stretch,
+                           B);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol,
+                           partial_projected, B);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol,
+                           use_symbol_color, B);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol,
+                           use_symbol_weight, B);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, justification,
+                           BS);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, rotation_type,
+                           BS);
         CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, vertex_mask,
                            BS);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, bd1, BD);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, bd2, BD);
-        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, bd3, BD);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, x_offset, BD);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, y_offset, BD);
+        CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, angle, BD);
         CHK_SUBCLASS_TYPE (symbols[i], LSPOINTCOMPONENT_symbol, stroke_number,
                            BLd);
         CHK_SUBCLASS_H (symbols[i], LSPOINTCOMPONENT_symbol, symbol_component);

@@ -24,14 +24,14 @@ api_process (dwg_object *obj)
   BITCODE_BL line_code;
   BITCODE_BL i;
   Dwg_LSSTROKEPATTERNCOMPONENT_stroke *strokes;
-  BITCODE_B b1;
-  BITCODE_B b2;
-  BITCODE_B b3;
-  BITCODE_B b4;
-  BITCODE_B b5;
-  BITCODE_BD bd1;
-  BITCODE_BD bd2;
-  BITCODE_BD bd3;
+  BITCODE_B is_dash;
+  BITCODE_B no_invert_at_origin;
+  BITCODE_B no_invert_at_end;
+  BITCODE_B can_be_scaled;
+  BITCODE_B bypass_corner;
+  BITCODE_BD length;
+  BITCODE_BD start_width;
+  BITCODE_BD end_width;
   BITCODE_BS cap_mode;
   BITCODE_BS width_mode;
 
@@ -58,17 +58,22 @@ api_process (dwg_object *obj)
     for (i = 0; i < num_strokes; i++)
       {
         ok ("LSINTERNALCOMPONENT.strokes[%d]", i);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, b1, B);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, b2, B);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, b3, B);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, b4, B);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, b5, B);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, bd1,
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           is_dash, B);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           no_invert_at_origin, B);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           no_invert_at_end, B);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           can_be_scaled, B);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           bypass_corner, B);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, length,
                            BD);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, bd2,
-                           BD);
-        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke, bd3,
-                           BD);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           start_width, BD);
+        CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
+                           end_width, BD);
         CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
                            cap_mode, BS);
         CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,

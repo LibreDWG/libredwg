@@ -6,7 +6,7 @@ void
 api_process (dwg_object *obj)
 {
   int error, isnew;
-  BITCODE_BL unknown_18, participation, constrain_to;
+  BITCODE_BL flags, participation, constrain_to;
   BITCODE_BD depth;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
@@ -14,7 +14,7 @@ api_process (dwg_object *obj)
   dwg_obj_viewrepsectiondefinition *_obj
       = dwg_object_to_VIEWREPSECTIONDEFINITION (obj);
 
-  CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, unknown_18, BL);
+  CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, flags, BL);
   CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, depth, BD);
   CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, participation, BL);
   CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, constrain_to, BL);

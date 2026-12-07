@@ -5032,14 +5032,14 @@ DWG_OBJECT_END
   FIELD_BL (num_strokes, 0);                                                  \
   REPEAT (num_strokes, strokes, Dwg_LSSTROKEPATTERNCOMPONENT_stroke)          \
   REPEAT_BLOCK                                                                \
-      SUB_FIELD_B (strokes[rcount1], b1, 0);                                  \
-      SUB_FIELD_B (strokes[rcount1], b2, 0);                                  \
-      SUB_FIELD_B (strokes[rcount1], b3, 0);                                  \
-      SUB_FIELD_B (strokes[rcount1], b4, 0);                                  \
-      SUB_FIELD_B (strokes[rcount1], b5, 0);                                  \
-      SUB_FIELD_BD (strokes[rcount1], bd1, 0);                                \
-      SUB_FIELD_BD (strokes[rcount1], bd2, 0);                                \
-      SUB_FIELD_BD (strokes[rcount1], bd3, 0);                                \
+      SUB_FIELD_B (strokes[rcount1], is_dash, 0);                             \
+      SUB_FIELD_B (strokes[rcount1], no_invert_at_origin, 0);                 \
+      SUB_FIELD_B (strokes[rcount1], no_invert_at_end, 0);                    \
+      SUB_FIELD_B (strokes[rcount1], can_be_scaled, 0);                       \
+      SUB_FIELD_B (strokes[rcount1], bypass_corner, 0);                       \
+      SUB_FIELD_BD (strokes[rcount1], length, 0);                             \
+      SUB_FIELD_BD (strokes[rcount1], start_width, 0);                        \
+      SUB_FIELD_BD (strokes[rcount1], end_width, 0);                          \
       SUB_FIELD_BS (strokes[rcount1], cap_mode, 0);                           \
       SUB_FIELD_BS (strokes[rcount1], width_mode, 0);                         \
       SET_PARENT (strokes[rcount1],                                           \
@@ -5102,18 +5102,18 @@ DWG_OBJECT (LSPOINTCOMPONENT)
   FIELD_BL (num_symbols, 0);
   REPEAT (num_symbols, symbols, Dwg_LSPOINTCOMPONENT_symbol)
   REPEAT_BLOCK
-      SUB_FIELD_B (symbols[rcount1], b1, 0);
-      SUB_FIELD_B (symbols[rcount1], b2, 0);
-      SUB_FIELD_B (symbols[rcount1], b3, 0);
-      SUB_FIELD_B (symbols[rcount1], b4, 0);
-      SUB_FIELD_B (symbols[rcount1], b5, 0);
-      SUB_FIELD_B (symbols[rcount1], b6, 0);
-      SUB_FIELD_BS (symbols[rcount1], bs1, 0);
-      SUB_FIELD_BS (symbols[rcount1], bs2, 0);
+      SUB_FIELD_B (symbols[rcount1], partial_strokes, 0);
+      SUB_FIELD_B (symbols[rcount1], clip_partial, 0);
+      SUB_FIELD_B (symbols[rcount1], allow_stretch, 0);
+      SUB_FIELD_B (symbols[rcount1], partial_projected, 0);
+      SUB_FIELD_B (symbols[rcount1], use_symbol_color, 0);
+      SUB_FIELD_B (symbols[rcount1], use_symbol_weight, 0);
+      SUB_FIELD_BS (symbols[rcount1], justification, 0);
+      SUB_FIELD_BS (symbols[rcount1], rotation_type, 0);
       SUB_FIELD_BS (symbols[rcount1], vertex_mask, 0);
-      SUB_FIELD_BD (symbols[rcount1], bd1, 0);
-      SUB_FIELD_BD (symbols[rcount1], bd2, 0);
-      SUB_FIELD_BD (symbols[rcount1], bd3, 0);
+      SUB_FIELD_BD (symbols[rcount1], x_offset, 0);
+      SUB_FIELD_BD (symbols[rcount1], y_offset, 0);
+      SUB_FIELD_BD (symbols[rcount1], angle, 0);
       SUB_FIELD_BLd (symbols[rcount1], stroke_number, 0);
       SUB_FIELD_HANDLE (symbols[rcount1], symbol_component, 5, 0);
       SET_PARENT_OBJ (symbols[rcount1]);
@@ -6147,7 +6147,7 @@ DWG_OBJECT_END
 DWG_OBJECT (VIEWREPINVENTORSOURCE)
   SUBCLASS (AcDbViewRepSource);
   SUBCLASS (AcDbViewRepInventorSource);
-  FIELD_T (text_18, 1);
+  FIELD_T (path, 1);
   FIELD_T (presentation_view, 1);
   FIELD_T (positional_name, 1);
   FIELD_T (lod, 1);
@@ -6305,7 +6305,7 @@ DWG_OBJECT_END
 DWG_OBJECT (VIEWREPORIENTATION)
   SUBCLASS (AcDbViewRepOrientation);
   FIELD_3BD (eye, 10);
-  FIELD_3BD (point_18, 10);
+  FIELD_3BD (target, 10);
   FIELD_3BD (up_vector, 210);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
@@ -6340,7 +6340,7 @@ DWG_OBJECT_END
 DWG_OBJECT (VIEWREPSECTIONDEFINITION)
   SUBCLASS (AcDbViewRepCutDefinition);
   SUBCLASS (AcDbViewRepSectionDefinition);
-  FIELD_BL (unknown_18, 90); // 2
+  FIELD_BL (flags, 90); // 2
   FIELD_BD (depth, 40);
   FIELD_BL (participation, 90);
   FIELD_BL (constrain_to, 90);
@@ -6351,7 +6351,7 @@ DWG_OBJECT_END
 DWG_OBJECT (VIEWREPDETAILDEFINITION)
   SUBCLASS (AcDbViewRepCutDefinition);
   SUBCLASS (AcDbViewRepDetailDefinition);
-  FIELD_BL (flags, 90);
+  FIELD_BL (edge_type, 90);
   FIELD_BL (boundary_type, 90);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
@@ -7650,11 +7650,11 @@ DWG_OBJECT (ASSOCVIEWREPACTIONBODY)
     {
       // 0: sets bit 4 of flag, 1: angle 0, 2: angle pi/2
       FIELD_BL (alignment_type, 90);
-      FIELD_BL (flag, 90);
+      FIELD_BL (flags, 90);
     }
   else
     {
-      FIELD_BL (flag, 90);
+      FIELD_BL (flags, 90);
       FIELD_BD (alignment_angle, 40);
     }
   START_OBJECT_HANDLE_STREAM;

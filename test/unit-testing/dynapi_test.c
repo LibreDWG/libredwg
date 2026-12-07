@@ -39669,19 +39669,19 @@ static int test_ASSOCVIEWREPACTIONBODY (const Dwg_Object *obj)
     assocviewrepactionbody->class_version--;
   }
   {
-    BITCODE_BL flag;
-    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "flag", &flag, NULL)
-        && flag == assocviewrepactionbody->flag)
+    BITCODE_BL flags;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "flags", &flags, NULL)
+        && flags == assocviewrepactionbody->flags)
       pass ();
     else
-      fail ("ASSOCVIEWREPACTIONBODY.flag [BL] %u != %u", assocviewrepactionbody->flag, flag);
-    flag++;
-    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "flag", &flag, 0)
-        && flag == assocviewrepactionbody->flag)
+      fail ("ASSOCVIEWREPACTIONBODY.flags [BL] %u != %u", assocviewrepactionbody->flags, flags);
+    flags++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "flags", &flags, 0)
+        && flags == assocviewrepactionbody->flags)
       pass ();
     else
-      fail ("ASSOCVIEWREPACTIONBODY.flag [BL] set+1 %u != %u", assocviewrepactionbody->flag, flag);
-    assocviewrepactionbody->flag--;
+      fail ("ASSOCVIEWREPACTIONBODY.flags [BL] set+1 %u != %u", assocviewrepactionbody->flags, flags);
+    assocviewrepactionbody->flags--;
   }
   {
     Dwg_ASSOCPARAMBASEDACTIONBODY pab;
@@ -67611,19 +67611,19 @@ static int test_VIEWREPDETAILDEFINITION (const Dwg_Object *obj)
     viewrepdetaildefinition->boundary_type--;
   }
   {
-    BITCODE_BL flags;
-    if (dwg_dynapi_entity_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "flags", &flags, NULL)
-        && flags == viewrepdetaildefinition->flags)
+    BITCODE_BL edge_type;
+    if (dwg_dynapi_entity_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "edge_type", &edge_type, NULL)
+        && edge_type == viewrepdetaildefinition->edge_type)
       pass ();
     else
-      fail ("VIEWREPDETAILDEFINITION.flags [BL] %u != %u", viewrepdetaildefinition->flags, flags);
-    flags++;
-    if (dwg_dynapi_entity_set_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "flags", &flags, 0)
-        && flags == viewrepdetaildefinition->flags)
+      fail ("VIEWREPDETAILDEFINITION.edge_type [BL] %u != %u", viewrepdetaildefinition->edge_type, edge_type);
+    edge_type++;
+    if (dwg_dynapi_entity_set_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "edge_type", &edge_type, 0)
+        && edge_type == viewrepdetaildefinition->edge_type)
       pass ();
     else
-      fail ("VIEWREPDETAILDEFINITION.flags [BL] set+1 %u != %u", viewrepdetaildefinition->flags, flags);
-    viewrepdetaildefinition->flags--;
+      fail ("VIEWREPDETAILDEFINITION.edge_type [BL] set+1 %u != %u", viewrepdetaildefinition->edge_type, edge_type);
+    viewrepdetaildefinition->edge_type--;
   }
   {
     struct _dwg_object_object* parent;
@@ -67735,6 +67735,23 @@ static int test_VIEWREPINVENTORSOURCE (const Dwg_Object *obj)
         fail ("VIEWREPINVENTORSOURCE.parent [struct _dwg_object_object*]");
   }
   {
+    BITCODE_T path;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "path", &path, NULL)
+        && path
+           ? bit_eq_T_T (path, viewrepinventorsource->path)
+           : !viewrepinventorsource->path)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (path);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->path);
+        fail ("VIEWREPINVENTORSOURCE.path [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, path);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->path);
+      }
+  }
+  {
     BITCODE_T positional_name;
     if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "positional_name", &positional_name, NULL)
         && positional_name
@@ -67766,23 +67783,6 @@ static int test_VIEWREPINVENTORSOURCE (const Dwg_Object *obj)
               _s2 ? _s2 : "");
         bit_free_T_utf8 (_s1, presentation_view);
         bit_free_T_utf8 (_s2, viewrepinventorsource->presentation_view);
-      }
-  }
-  {
-    BITCODE_T text_18;
-    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "text_18", &text_18, NULL)
-        && text_18
-           ? bit_eq_T_T (text_18, viewrepinventorsource->text_18)
-           : !viewrepinventorsource->text_18)
-      pass ();
-    else
-      {
-        char *_s1 = bit_T_to_utf8 (text_18);
-        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->text_18);
-        fail ("VIEWREPINVENTORSOURCE.text_18 [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, text_18);
-        bit_free_T_utf8 (_s2, viewrepinventorsource->text_18);
       }
   }
   {
@@ -68019,12 +68019,12 @@ static int test_VIEWREPORIENTATION (const Dwg_Object *obj)
         fail ("VIEWREPORIENTATION.parent [struct _dwg_object_object*]");
   }
   {
-    BITCODE_3BD point_18;
-    if (dwg_dynapi_entity_value (viewreporientation, "VIEWREPORIENTATION", "point_18", &point_18, NULL)
-        && !memcmp (&point_18, &viewreporientation->point_18, sizeof (BITCODE_3BD)))
+    BITCODE_3BD target;
+    if (dwg_dynapi_entity_value (viewreporientation, "VIEWREPORIENTATION", "target", &target, NULL)
+        && !memcmp (&target, &viewreporientation->target, sizeof (BITCODE_3BD)))
         pass ();
     else
-        fail ("VIEWREPORIENTATION.point_18 [3BD]");
+        fail ("VIEWREPORIENTATION.target [3BD]");
   }
   {
     BITCODE_3BD up_vector;
@@ -68135,6 +68135,21 @@ static int test_VIEWREPSECTIONDEFINITION (const Dwg_Object *obj)
     viewrepsectiondefinition->depth--;
   }
   {
+    BITCODE_BL flags;
+    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "flags", &flags, NULL)
+        && flags == viewrepsectiondefinition->flags)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.flags [BL] %u != %u", viewrepsectiondefinition->flags, flags);
+    flags++;
+    if (dwg_dynapi_entity_set_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "flags", &flags, 0)
+        && flags == viewrepsectiondefinition->flags)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.flags [BL] set+1 %u != %u", viewrepsectiondefinition->flags, flags);
+    viewrepsectiondefinition->flags--;
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "parent", &parent, NULL)
         && !memcmp (&parent, &viewrepsectiondefinition->parent, sizeof (struct _dwg_object_object*)))
@@ -68156,21 +68171,6 @@ static int test_VIEWREPSECTIONDEFINITION (const Dwg_Object *obj)
     else
       fail ("VIEWREPSECTIONDEFINITION.participation [BL] set+1 %u != %u", viewrepsectiondefinition->participation, participation);
     viewrepsectiondefinition->participation--;
-  }
-  {
-    BITCODE_BL unknown_18;
-    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "unknown_18", &unknown_18, NULL)
-        && unknown_18 == viewrepsectiondefinition->unknown_18)
-      pass ();
-    else
-      fail ("VIEWREPSECTIONDEFINITION.unknown_18 [BL] %u != %u", viewrepsectiondefinition->unknown_18, unknown_18);
-    unknown_18++;
-    if (dwg_dynapi_entity_set_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "unknown_18", &unknown_18, 0)
-        && unknown_18 == viewrepsectiondefinition->unknown_18)
-      pass ();
-    else
-      fail ("VIEWREPSECTIONDEFINITION.unknown_18 [BL] set+1 %u != %u", viewrepsectiondefinition->unknown_18, unknown_18);
-    viewrepsectiondefinition->unknown_18--;
   }
   if (failed && (is_class_unstable ("VIEWREPSECTIONDEFINITION") || is_class_debugging ("VIEWREPSECTIONDEFINITION")))
     {

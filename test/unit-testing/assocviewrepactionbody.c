@@ -12,7 +12,7 @@ api_process (dwg_object *obj)
   BITCODE_BS class_version;
   BITCODE_H view_rep_id;
   BITCODE_BL alignment_type;
-  BITCODE_BL flag;
+  BITCODE_BL flags;
   BITCODE_BD alignment_angle;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
 #ifdef DEBUG_CLASSES
@@ -25,7 +25,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_MAX (_obj, ASSOCVIEWREPACTIONBODY, class_version, BS, 1);
   CHK_ENTITY_H (_obj, ASSOCVIEWREPACTIONBODY, view_rep_id);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, alignment_type, BL);
-  CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, flag, BL);
+  CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, flags, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, alignment_angle, BD);
 
 #endif
