@@ -11144,6 +11144,95 @@ static int test_DIMENSION_RADIUS (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_DRAWINGVIEW (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Entity *restrict obj_obj = obj->tio.entity;
+  Dwg_Entity_DRAWINGVIEW *restrict drawingview = obj->tio.entity->tio.DRAWINGVIEW;
+  failed = 0;
+  if (!obj_obj || !drawingview)
+    {
+      fail ("NULL DRAWINGVIEW");
+      return 1;
+    }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "class_version", &class_version, NULL)
+        && class_version == drawingview->class_version)
+      pass ();
+    else
+      fail ("DRAWINGVIEW.class_version [BS] %hu != %hu", drawingview->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (drawingview, "DRAWINGVIEW", "class_version", &class_version, 0)
+        && class_version == drawingview->class_version)
+      pass ();
+    else
+      fail ("DRAWINGVIEW.class_version [BS] set+1 %hu != %hu", drawingview->class_version, class_version);
+    drawingview->class_version--;
+  }
+  {
+    BITCODE_2RD insertion_point;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "insertion_point", &insertion_point, NULL)
+        && !memcmp (&insertion_point, &drawingview->insertion_point, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.insertion_point [2RD]");
+  }
+  {
+    BITCODE_2RD max_point;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "max_point", &max_point, NULL)
+        && !memcmp (&max_point, &drawingview->max_point, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.max_point [2RD]");
+  }
+  {
+    BITCODE_2RD min_point;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "min_point", &min_point, NULL)
+        && !memcmp (&min_point, &drawingview->min_point, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.min_point [2RD]");
+  }
+  {
+    struct _dwg_object_entity* parent;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "parent", &parent, NULL)
+        && !memcmp (&parent, &drawingview->parent, sizeof (struct _dwg_object_entity*)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.parent [struct _dwg_object_entity*]");
+  }
+  {
+    BITCODE_H scale_id;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "scale_id", &scale_id, NULL)
+        && !memcmp (&scale_id, &drawingview->scale_id, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.scale_id [H]");
+  }
+  {
+    BITCODE_2RD scaled_direction;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "scaled_direction", &scaled_direction, NULL)
+        && !memcmp (&scaled_direction, &drawingview->scaled_direction, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.scaled_direction [2RD]");
+  }
+  {
+    BITCODE_H viewport_id;
+    if (dwg_dynapi_entity_value (drawingview, "DRAWINGVIEW", "viewport_id", &viewport_id, NULL)
+        && !memcmp (&viewport_id, &drawingview->viewport_id, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("DRAWINGVIEW.viewport_id [H]");
+  }
+  if (failed && (is_class_unstable ("DRAWINGVIEW") || is_class_debugging ("DRAWINGVIEW")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "DRAWINGVIEW", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_DWFUNDERLAY (const Dwg_Object *obj)
 {
   int error = 0;
@@ -27432,6 +27521,123 @@ static int test_VIEWPORT (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_VIEWREPIMAGE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Entity *restrict obj_obj = obj->tio.entity;
+  Dwg_Entity_VIEWREPIMAGE *restrict viewrepimage = obj->tio.entity->tio.VIEWREPIMAGE;
+  failed = 0;
+  if (!obj_obj || !viewrepimage)
+    {
+      fail ("NULL VIEWREPIMAGE");
+      return 1;
+    }
+  {
+    BITCODE_3BD center_point;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "center_point", &center_point, NULL)
+        && !memcmp (&center_point, &viewrepimage->center_point, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("VIEWREPIMAGE.center_point [3BD]");
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "class_version", &class_version, NULL)
+        && class_version == viewrepimage->class_version)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.class_version [BS] %hu != %hu", viewrepimage->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (viewrepimage, "VIEWREPIMAGE", "class_version", &class_version, 0)
+        && class_version == viewrepimage->class_version)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.class_version [BS] set+1 %hu != %hu", viewrepimage->class_version, class_version);
+    viewrepimage->class_version--;
+  }
+  {
+    BITCODE_BD height;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "height", &height, NULL)
+        && height == viewrepimage->height)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.height [BD] %g != %g", viewrepimage->height, height);
+    height++;
+    if (dwg_dynapi_entity_set_value (viewrepimage, "VIEWREPIMAGE", "height", &height, 0)
+        && height == viewrepimage->height)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.height [BD] set+1 %g != %g", viewrepimage->height, height);
+    viewrepimage->height--;
+  }
+  {
+    BITCODE_BL image_size1;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "image_size1", &image_size1, NULL)
+        && image_size1 == viewrepimage->image_size1)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.image_size1 [BL] %u != %u", viewrepimage->image_size1, image_size1);
+    image_size1++;
+    if (dwg_dynapi_entity_set_value (viewrepimage, "VIEWREPIMAGE", "image_size1", &image_size1, 0)
+        && image_size1 == viewrepimage->image_size1)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.image_size1 [BL] set+1 %u != %u", viewrepimage->image_size1, image_size1);
+    viewrepimage->image_size1--;
+  }
+  {
+    BITCODE_BL image_size2;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "image_size2", &image_size2, NULL)
+        && image_size2 == viewrepimage->image_size2)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.image_size2 [BL] %u != %u", viewrepimage->image_size2, image_size2);
+    image_size2++;
+    if (dwg_dynapi_entity_set_value (viewrepimage, "VIEWREPIMAGE", "image_size2", &image_size2, 0)
+        && image_size2 == viewrepimage->image_size2)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.image_size2 [BL] set+1 %u != %u", viewrepimage->image_size2, image_size2);
+    viewrepimage->image_size2--;
+  }
+  {
+    struct _dwg_object_entity* parent;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepimage->parent, sizeof (struct _dwg_object_entity*)))
+        pass ();
+    else
+        fail ("VIEWREPIMAGE.parent [struct _dwg_object_entity*]");
+  }
+  {
+    BITCODE_H ref;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "ref", &ref, NULL)
+        && !memcmp (&ref, &viewrepimage->ref, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("VIEWREPIMAGE.ref [H]");
+  }
+  {
+    BITCODE_BD width;
+    if (dwg_dynapi_entity_value (viewrepimage, "VIEWREPIMAGE", "width", &width, NULL)
+        && width == viewrepimage->width)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.width [BD] %g != %g", viewrepimage->width, width);
+    width++;
+    if (dwg_dynapi_entity_set_value (viewrepimage, "VIEWREPIMAGE", "width", &width, 0)
+        && width == viewrepimage->width)
+      pass ();
+    else
+      fail ("VIEWREPIMAGE.width [BD] set+1 %g != %g", viewrepimage->width, width);
+    viewrepimage->width--;
+  }
+  if (failed && (is_class_unstable ("VIEWREPIMAGE") || is_class_debugging ("VIEWREPIMAGE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPIMAGE", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_VISIBILITYGRIPENTITY (const Dwg_Object *obj)
 {
   int error = 0;
@@ -33677,6 +33883,385 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_ASSOCBALLOONACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCBALLOONACTIONBODY *restrict assocballoonactionbody = obj->tio.object->tio.ASSOCBALLOONACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocballoonactionbody)
+    {
+      fail ("NULL ASSOCBALLOONACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocballoonactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.aab_version [BL] %u != %u", assocballoonactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocballoonactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.aab_version [BL] set+1 %u != %u", assocballoonactionbody->aab_version, aab_version);
+    assocballoonactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocballoonactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.class_version [BS] %hu != %hu", assocballoonactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocballoonactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.class_version [BS] set+1 %hu != %hu", assocballoonactionbody->class_version, class_version);
+    assocballoonactionbody->class_version--;
+  }
+  {
+    BITCODE_BLL* ids;
+    BITCODE_BLL count = 0;
+    if (dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "num_ids", &count, NULL)
+        && dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "ids", &ids, NULL)
+        && ids == assocballoonactionbody->ids)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.ids [BLL*] * %" PRIu64 " num_ids", count);
+  }
+  {
+    BITCODE_H mleader;
+    if (dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "mleader", &mleader, NULL)
+        && !memcmp (&mleader, &assocballoonactionbody->mleader, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCBALLOONACTIONBODY.mleader [H]");
+  }
+  {
+    BITCODE_BLL num_ids;
+    if (dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "num_ids", &num_ids, NULL)
+        && num_ids == assocballoonactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.num_ids [BLL] " FORMAT_BLL " != " FORMAT_BLL "", assocballoonactionbody->num_ids, num_ids);
+    if (dwg_dynapi_entity_set_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "num_ids", &num_ids, 0)
+        && num_ids == assocballoonactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCBALLOONACTIONBODY.num_ids [BLL] set+1 " FORMAT_BLL " != " FORMAT_BLL "", assocballoonactionbody->num_ids, num_ids);
+    assocballoonactionbody->num_ids--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocballoonactionbody, "ASSOCBALLOONACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocballoonactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCBALLOONACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCBALLOONACTIONBODY") || is_class_debugging ("ASSOCBALLOONACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCBALLOONACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCBENDIDACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCBENDIDACTIONBODY *restrict assocbendidactionbody = obj->tio.object->tio.ASSOCBENDIDACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocbendidactionbody)
+    {
+      fail ("NULL ASSOCBENDIDACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocbendidactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.aab_version [BL] %u != %u", assocbendidactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocbendidactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.aab_version [BL] set+1 %u != %u", assocbendidactionbody->aab_version, aab_version);
+    assocbendidactionbody->aab_version--;
+  }
+  {
+    BITCODE_T bind_tag;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "bind_tag", &bind_tag, NULL)
+        && bind_tag
+           ? bit_eq_T_T (bind_tag, assocbendidactionbody->bind_tag)
+           : !assocbendidactionbody->bind_tag)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (bind_tag);
+        char *_s2 = bit_T_to_utf8 (assocbendidactionbody->bind_tag);
+        fail ("ASSOCBENDIDACTIONBODY.bind_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, bind_tag);
+        bit_free_T_utf8 (_s2, assocbendidactionbody->bind_tag);
+      }
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocbendidactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.class_version [BS] %hu != %hu", assocbendidactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocbendidactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.class_version [BS] set+1 %hu != %hu", assocbendidactionbody->class_version, class_version);
+    assocbendidactionbody->class_version--;
+  }
+  {
+    BITCODE_BLL* ids;
+    BITCODE_BLL count = 0;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "num_ids", &count, NULL)
+        && dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "ids", &ids, NULL)
+        && ids == assocbendidactionbody->ids)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.ids [BLL*] * %" PRIu64 " num_ids", count);
+  }
+  {
+    BITCODE_H mleader;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "mleader", &mleader, NULL)
+        && !memcmp (&mleader, &assocbendidactionbody->mleader, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCBENDIDACTIONBODY.mleader [H]");
+  }
+  {
+    BITCODE_BLL num_ids;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "num_ids", &num_ids, NULL)
+        && num_ids == assocbendidactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.num_ids [BLL] " FORMAT_BLL " != " FORMAT_BLL "", assocbendidactionbody->num_ids, num_ids);
+    if (dwg_dynapi_entity_set_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "num_ids", &num_ids, 0)
+        && num_ids == assocbendidactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCBENDIDACTIONBODY.num_ids [BLL] set+1 " FORMAT_BLL " != " FORMAT_BLL "", assocbendidactionbody->num_ids, num_ids);
+    assocbendidactionbody->num_ids--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocbendidactionbody, "ASSOCBENDIDACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocbendidactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCBENDIDACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCBENDIDACTIONBODY") || is_class_debugging ("ASSOCBENDIDACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCBENDIDACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCBENDNODEACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCBENDNODEACTIONBODY *restrict assocbendnodeactionbody = obj->tio.object->tio.ASSOCBENDNODEACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocbendnodeactionbody)
+    {
+      fail ("NULL ASSOCBENDNODEACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocbendnodeactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.aab_version [BL] %u != %u", assocbendnodeactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocbendnodeactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.aab_version [BL] set+1 %u != %u", assocbendnodeactionbody->aab_version, aab_version);
+    assocbendnodeactionbody->aab_version--;
+  }
+  {
+    BITCODE_T bind_tag;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "bind_tag", &bind_tag, NULL)
+        && bind_tag
+           ? bit_eq_T_T (bind_tag, assocbendnodeactionbody->bind_tag)
+           : !assocbendnodeactionbody->bind_tag)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (bind_tag);
+        char *_s2 = bit_T_to_utf8 (assocbendnodeactionbody->bind_tag);
+        fail ("ASSOCBENDNODEACTIONBODY.bind_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, bind_tag);
+        bit_free_T_utf8 (_s2, assocbendnodeactionbody->bind_tag);
+      }
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocbendnodeactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.class_version [BS] %hu != %hu", assocbendnodeactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocbendnodeactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.class_version [BS] set+1 %hu != %hu", assocbendnodeactionbody->class_version, class_version);
+    assocbendnodeactionbody->class_version--;
+  }
+  {
+    BITCODE_BLL* ids;
+    BITCODE_BLL count = 0;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "num_ids", &count, NULL)
+        && dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "ids", &ids, NULL)
+        && ids == assocbendnodeactionbody->ids)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.ids [BLL*] * %" PRIu64 " num_ids", count);
+  }
+  {
+    BITCODE_H mleader;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "mleader", &mleader, NULL)
+        && !memcmp (&mleader, &assocbendnodeactionbody->mleader, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCBENDNODEACTIONBODY.mleader [H]");
+  }
+  {
+    BITCODE_BLL num_ids;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "num_ids", &num_ids, NULL)
+        && num_ids == assocbendnodeactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.num_ids [BLL] " FORMAT_BLL " != " FORMAT_BLL "", assocbendnodeactionbody->num_ids, num_ids);
+    if (dwg_dynapi_entity_set_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "num_ids", &num_ids, 0)
+        && num_ids == assocbendnodeactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCBENDNODEACTIONBODY.num_ids [BLL] set+1 " FORMAT_BLL " != " FORMAT_BLL "", assocbendnodeactionbody->num_ids, num_ids);
+    assocbendnodeactionbody->num_ids--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocbendnodeactionbody, "ASSOCBENDNODEACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocbendnodeactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCBENDNODEACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCBENDNODEACTIONBODY") || is_class_debugging ("ASSOCBENDNODEACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCBENDNODEACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCBENDTABLEACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCBENDTABLEACTIONBODY *restrict assocbendtableactionbody = obj->tio.object->tio.ASSOCBENDTABLEACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocbendtableactionbody)
+    {
+      fail ("NULL ASSOCBENDTABLEACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocbendtableactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBENDTABLEACTIONBODY.aab_version [BL] %u != %u", assocbendtableactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocbendtableactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCBENDTABLEACTIONBODY.aab_version [BL] set+1 %u != %u", assocbendtableactionbody->aab_version, aab_version);
+    assocbendtableactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocbendtableactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBENDTABLEACTIONBODY.class_version [BS] %hu != %hu", assocbendtableactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocbendtableactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCBENDTABLEACTIONBODY.class_version [BS] set+1 %hu != %hu", assocbendtableactionbody->class_version, class_version);
+    assocbendtableactionbody->class_version--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocbendtableactionbody->name)
+           : !assocbendtableactionbody->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocbendtableactionbody->name);
+        fail ("ASSOCBENDTABLEACTIONBODY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocbendtableactionbody->name);
+      }
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocbendtableactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCBENDTABLEACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H table;
+    if (dwg_dynapi_entity_value (assocbendtableactionbody, "ASSOCBENDTABLEACTIONBODY", "table", &table, NULL)
+        && !memcmp (&table, &assocbendtableactionbody->table, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCBENDTABLEACTIONBODY.table [H]");
+  }
+  if (failed && (is_class_unstable ("ASSOCBENDTABLEACTIONBODY") || is_class_debugging ("ASSOCBENDTABLEACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCBENDTABLEACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_ASSOCBLENDSURFACEACTIONBODY (const Dwg_Object *obj)
 {
   int error = 0;
@@ -35326,6 +35911,111 @@ static int test_ASSOCFACEACTIONPARAM (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_ASSOCFDMLEADERACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCFDMLEADERACTIONBODY *restrict assocfdmleaderactionbody = obj->tio.object->tio.ASSOCFDMLEADERACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocfdmleaderactionbody)
+    {
+      fail ("NULL ASSOCFDMLEADERACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocfdmleaderactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.aab_version [BL] %u != %u", assocfdmleaderactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocfdmleaderactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.aab_version [BL] set+1 %u != %u", assocfdmleaderactionbody->aab_version, aab_version);
+    assocfdmleaderactionbody->aab_version--;
+  }
+  {
+    BITCODE_T bind_tag;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "bind_tag", &bind_tag, NULL)
+        && bind_tag
+           ? bit_eq_T_T (bind_tag, assocfdmleaderactionbody->bind_tag)
+           : !assocfdmleaderactionbody->bind_tag)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (bind_tag);
+        char *_s2 = bit_T_to_utf8 (assocfdmleaderactionbody->bind_tag);
+        fail ("ASSOCFDMLEADERACTIONBODY.bind_tag [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, bind_tag);
+        bit_free_T_utf8 (_s2, assocfdmleaderactionbody->bind_tag);
+      }
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocfdmleaderactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.class_version [BS] %hu != %hu", assocfdmleaderactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocfdmleaderactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.class_version [BS] set+1 %hu != %hu", assocfdmleaderactionbody->class_version, class_version);
+    assocfdmleaderactionbody->class_version--;
+  }
+  {
+    BITCODE_BLL* ids;
+    BITCODE_BLL count = 0;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "num_ids", &count, NULL)
+        && dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "ids", &ids, NULL)
+        && ids == assocfdmleaderactionbody->ids)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.ids [BLL*] * %" PRIu64 " num_ids", count);
+  }
+  {
+    BITCODE_H mleader;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "mleader", &mleader, NULL)
+        && !memcmp (&mleader, &assocfdmleaderactionbody->mleader, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCFDMLEADERACTIONBODY.mleader [H]");
+  }
+  {
+    BITCODE_BLL num_ids;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "num_ids", &num_ids, NULL)
+        && num_ids == assocfdmleaderactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.num_ids [BLL] " FORMAT_BLL " != " FORMAT_BLL "", assocfdmleaderactionbody->num_ids, num_ids);
+    if (dwg_dynapi_entity_set_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "num_ids", &num_ids, 0)
+        && num_ids == assocfdmleaderactionbody->num_ids)
+      pass ();
+    else
+      fail ("ASSOCFDMLEADERACTIONBODY.num_ids [BLL] set+1 " FORMAT_BLL " != " FORMAT_BLL "", assocfdmleaderactionbody->num_ids, num_ids);
+    assocfdmleaderactionbody->num_ids--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocfdmleaderactionbody, "ASSOCFDMLEADERACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocfdmleaderactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCFDMLEADERACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCFDMLEADERACTIONBODY") || is_class_debugging ("ASSOCFDMLEADERACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCFDMLEADERACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_ASSOCFILLETSURFACEACTIONBODY (const Dwg_Object *obj)
 {
   int error = 0;
@@ -36699,6 +37389,87 @@ static int test_ASSOCOSNAPPOINTREFACTIONPARAM (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_ASSOCPARTSLISTACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCPARTSLISTACTIONBODY *restrict assocpartslistactionbody = obj->tio.object->tio.ASSOCPARTSLISTACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocpartslistactionbody)
+    {
+      fail ("NULL ASSOCPARTSLISTACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocpartslistactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCPARTSLISTACTIONBODY.aab_version [BL] %u != %u", assocpartslistactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocpartslistactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCPARTSLISTACTIONBODY.aab_version [BL] set+1 %u != %u", assocpartslistactionbody->aab_version, aab_version);
+    assocpartslistactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocpartslistactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCPARTSLISTACTIONBODY.class_version [BS] %hu != %hu", assocpartslistactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocpartslistactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCPARTSLISTACTIONBODY.class_version [BS] set+1 %hu != %hu", assocpartslistactionbody->class_version, class_version);
+    assocpartslistactionbody->class_version--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocpartslistactionbody->name)
+           : !assocpartslistactionbody->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocpartslistactionbody->name);
+        fail ("ASSOCPARTSLISTACTIONBODY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocpartslistactionbody->name);
+      }
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocpartslistactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCPARTSLISTACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H table;
+    if (dwg_dynapi_entity_value (assocpartslistactionbody, "ASSOCPARTSLISTACTIONBODY", "table", &table, NULL)
+        && !memcmp (&table, &assocpartslistactionbody->table, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCPARTSLISTACTIONBODY.table [H]");
+  }
+  if (failed && (is_class_unstable ("ASSOCPARTSLISTACTIONBODY") || is_class_debugging ("ASSOCPARTSLISTACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCPARTSLISTACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_ASSOCPATCHSURFACEACTIONBODY (const Dwg_Object *obj)
 {
   int error = 0;
@@ -37405,6 +38176,87 @@ static int test_ASSOCPOINTREFACTIONPARAM (const Dwg_Object *obj)
   if (failed && (is_class_unstable ("ASSOCPOINTREFACTIONPARAM") || is_class_debugging ("ASSOCPOINTREFACTIONPARAM")))
     {
       ok ("%s failed %d tests (TODO unstable)", "ASSOCPOINTREFACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCREFTABLEACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCREFTABLEACTIONBODY *restrict assocreftableactionbody = obj->tio.object->tio.ASSOCREFTABLEACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocreftableactionbody)
+    {
+      fail ("NULL ASSOCREFTABLEACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocreftableactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCREFTABLEACTIONBODY.aab_version [BL] %u != %u", assocreftableactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocreftableactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCREFTABLEACTIONBODY.aab_version [BL] set+1 %u != %u", assocreftableactionbody->aab_version, aab_version);
+    assocreftableactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocreftableactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCREFTABLEACTIONBODY.class_version [BS] %hu != %hu", assocreftableactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocreftableactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCREFTABLEACTIONBODY.class_version [BS] set+1 %hu != %hu", assocreftableactionbody->class_version, class_version);
+    assocreftableactionbody->class_version--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocreftableactionbody->name)
+           : !assocreftableactionbody->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocreftableactionbody->name);
+        fail ("ASSOCREFTABLEACTIONBODY.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocreftableactionbody->name);
+      }
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocreftableactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCREFTABLEACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H table;
+    if (dwg_dynapi_entity_value (assocreftableactionbody, "ASSOCREFTABLEACTIONBODY", "table", &table, NULL)
+        && !memcmp (&table, &assocreftableactionbody->table, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCREFTABLEACTIONBODY.table [H]");
+  }
+  if (failed && (is_class_unstable ("ASSOCREFTABLEACTIONBODY") || is_class_debugging ("ASSOCREFTABLEACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCREFTABLEACTIONBODY", failed);
       failed = 0;
     }
   return failed;
@@ -38451,6 +39303,1123 @@ static int test_ASSOCVERTEXACTIONPARAM (const Dwg_Object *obj)
   if (failed && (is_class_unstable ("ASSOCVERTEXACTIONPARAM") || is_class_debugging ("ASSOCVERTEXACTIONPARAM")))
     {
       ok ("%s failed %d tests (TODO unstable)", "ASSOCVERTEXACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWBORDERACTIONPARAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWBORDERACTIONPARAM *restrict assocviewborderactionparam = obj->tio.object->tio.ASSOCVIEWBORDERACTIONPARAM;
+  failed = 0;
+  if (!obj_obj || !assocviewborderactionparam)
+    {
+      fail ("NULL ASSOCVIEWBORDERACTIONPARAM");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewborderactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.aap_version [BL] %u != %u", assocviewborderactionparam->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "aap_version", &aap_version, 0)
+        && aap_version == assocviewborderactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.aap_version [BL] set+1 %u != %u", assocviewborderactionparam->aap_version, aap_version);
+    assocviewborderactionparam->aap_version--;
+  }
+  {
+    BITCODE_BL asdap_class_version;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "asdap_class_version", &asdap_class_version, NULL)
+        && asdap_class_version == assocviewborderactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.asdap_class_version [BL] %u != %u", assocviewborderactionparam->asdap_class_version, asdap_class_version);
+    asdap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "asdap_class_version", &asdap_class_version, 0)
+        && asdap_class_version == assocviewborderactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.asdap_class_version [BL] set+1 %u != %u", assocviewborderactionparam->asdap_class_version, asdap_class_version);
+    assocviewborderactionparam->asdap_class_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "class_version", &class_version, NULL)
+        && class_version == assocviewborderactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.class_version [BS] %hu != %hu", assocviewborderactionparam->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "class_version", &class_version, 0)
+        && class_version == assocviewborderactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.class_version [BS] set+1 %hu != %hu", assocviewborderactionparam->class_version, class_version);
+    assocviewborderactionparam->class_version--;
+  }
+  {
+    BITCODE_H dep;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "dep", &dep, NULL)
+        && !memcmp (&dep, &assocviewborderactionparam->dep, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWBORDERACTIONPARAM.dep [H]");
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewborderactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.is_r2013 [BS] %hu != %hu", assocviewborderactionparam->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewborderactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.is_r2013 [BS] set+1 %hu != %hu", assocviewborderactionparam->is_r2013, is_r2013);
+    assocviewborderactionparam->is_r2013--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewborderactionparam->name)
+           : !assocviewborderactionparam->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewborderactionparam->name);
+        fail ("ASSOCVIEWBORDERACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewborderactionparam->name);
+      }
+  }
+  {
+    BITCODE_BS oap_class_version;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "oap_class_version", &oap_class_version, NULL)
+        && oap_class_version == assocviewborderactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.oap_class_version [BS] %hu != %hu", assocviewborderactionparam->oap_class_version, oap_class_version);
+    oap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "oap_class_version", &oap_class_version, 0)
+        && oap_class_version == assocviewborderactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWBORDERACTIONPARAM.oap_class_version [BS] set+1 %hu != %hu", assocviewborderactionparam->oap_class_version, oap_class_version);
+    assocviewborderactionparam->oap_class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewborderactionparam, "ASSOCVIEWBORDERACTIONPARAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewborderactionparam->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWBORDERACTIONPARAM.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWBORDERACTIONPARAM") || is_class_debugging ("ASSOCVIEWBORDERACTIONPARAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWBORDERACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWLABELACTIONPARAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWLABELACTIONPARAM *restrict assocviewlabelactionparam = obj->tio.object->tio.ASSOCVIEWLABELACTIONPARAM;
+  failed = 0;
+  if (!obj_obj || !assocviewlabelactionparam)
+    {
+      fail ("NULL ASSOCVIEWLABELACTIONPARAM");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewlabelactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.aap_version [BL] %u != %u", assocviewlabelactionparam->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "aap_version", &aap_version, 0)
+        && aap_version == assocviewlabelactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.aap_version [BL] set+1 %u != %u", assocviewlabelactionparam->aap_version, aap_version);
+    assocviewlabelactionparam->aap_version--;
+  }
+  {
+    BITCODE_BL asdap_class_version;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "asdap_class_version", &asdap_class_version, NULL)
+        && asdap_class_version == assocviewlabelactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.asdap_class_version [BL] %u != %u", assocviewlabelactionparam->asdap_class_version, asdap_class_version);
+    asdap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "asdap_class_version", &asdap_class_version, 0)
+        && asdap_class_version == assocviewlabelactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.asdap_class_version [BL] set+1 %u != %u", assocviewlabelactionparam->asdap_class_version, asdap_class_version);
+    assocviewlabelactionparam->asdap_class_version--;
+  }
+  {
+    BITCODE_RC attachment_point;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "attachment_point", &attachment_point, NULL)
+        && attachment_point == assocviewlabelactionparam->attachment_point)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.attachment_point [RC] %u != %u", assocviewlabelactionparam->attachment_point, attachment_point);
+    attachment_point++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "attachment_point", &attachment_point, 0)
+        && attachment_point == assocviewlabelactionparam->attachment_point)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.attachment_point [RC] set+1 %u != %u", assocviewlabelactionparam->attachment_point, attachment_point);
+    assocviewlabelactionparam->attachment_point--;
+  }
+  {
+    BITCODE_BS attachment_point_override;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "attachment_point_override", &attachment_point_override, NULL)
+        && attachment_point_override == assocviewlabelactionparam->attachment_point_override)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.attachment_point_override [BS] %hu != %hu", assocviewlabelactionparam->attachment_point_override, attachment_point_override);
+    attachment_point_override++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "attachment_point_override", &attachment_point_override, 0)
+        && attachment_point_override == assocviewlabelactionparam->attachment_point_override)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.attachment_point_override [BS] set+1 %hu != %hu", assocviewlabelactionparam->attachment_point_override, attachment_point_override);
+    assocviewlabelactionparam->attachment_point_override--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "class_version", &class_version, NULL)
+        && class_version == assocviewlabelactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.class_version [BS] %hu != %hu", assocviewlabelactionparam->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "class_version", &class_version, 0)
+        && class_version == assocviewlabelactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.class_version [BS] set+1 %hu != %hu", assocviewlabelactionparam->class_version, class_version);
+    assocviewlabelactionparam->class_version--;
+  }
+  {
+    BITCODE_H dep;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "dep", &dep, NULL)
+        && !memcmp (&dep, &assocviewlabelactionparam->dep, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWLABELACTIONPARAM.dep [H]");
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewlabelactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.is_r2013 [BS] %hu != %hu", assocviewlabelactionparam->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewlabelactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.is_r2013 [BS] set+1 %hu != %hu", assocviewlabelactionparam->is_r2013, is_r2013);
+    assocviewlabelactionparam->is_r2013--;
+  }
+  {
+    BITCODE_2RD label_offset;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "label_offset", &label_offset, NULL)
+        && !memcmp (&label_offset, &assocviewlabelactionparam->label_offset, sizeof (BITCODE_2RD)))
+        pass ();
+    else
+        fail ("ASSOCVIEWLABELACTIONPARAM.label_offset [2RD]");
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewlabelactionparam->name)
+           : !assocviewlabelactionparam->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewlabelactionparam->name);
+        fail ("ASSOCVIEWLABELACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewlabelactionparam->name);
+      }
+  }
+  {
+    BITCODE_BS oap_class_version;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "oap_class_version", &oap_class_version, NULL)
+        && oap_class_version == assocviewlabelactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.oap_class_version [BS] %hu != %hu", assocviewlabelactionparam->oap_class_version, oap_class_version);
+    oap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "oap_class_version", &oap_class_version, 0)
+        && oap_class_version == assocviewlabelactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWLABELACTIONPARAM.oap_class_version [BS] set+1 %hu != %hu", assocviewlabelactionparam->oap_class_version, oap_class_version);
+    assocviewlabelactionparam->oap_class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewlabelactionparam, "ASSOCVIEWLABELACTIONPARAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewlabelactionparam->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWLABELACTIONPARAM.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWLABELACTIONPARAM") || is_class_debugging ("ASSOCVIEWLABELACTIONPARAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWLABELACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWREPACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWREPACTIONBODY *restrict assocviewrepactionbody = obj->tio.object->tio.ASSOCVIEWREPACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !assocviewrepactionbody)
+    {
+      fail ("NULL ASSOCVIEWREPACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == assocviewrepactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.aab_version [BL] %u != %u", assocviewrepactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == assocviewrepactionbody->aab_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.aab_version [BL] set+1 %u != %u", assocviewrepactionbody->aab_version, aab_version);
+    assocviewrepactionbody->aab_version--;
+  }
+  {
+    BITCODE_BD alignment_angle;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "alignment_angle", &alignment_angle, NULL)
+        && alignment_angle == assocviewrepactionbody->alignment_angle)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.alignment_angle [BD] %g != %g", assocviewrepactionbody->alignment_angle, alignment_angle);
+    alignment_angle++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "alignment_angle", &alignment_angle, 0)
+        && alignment_angle == assocviewrepactionbody->alignment_angle)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.alignment_angle [BD] set+1 %g != %g", assocviewrepactionbody->alignment_angle, alignment_angle);
+    assocviewrepactionbody->alignment_angle--;
+  }
+  {
+    BITCODE_BL alignment_type;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "alignment_type", &alignment_type, NULL)
+        && alignment_type == assocviewrepactionbody->alignment_type)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.alignment_type [BL] %u != %u", assocviewrepactionbody->alignment_type, alignment_type);
+    alignment_type++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "alignment_type", &alignment_type, 0)
+        && alignment_type == assocviewrepactionbody->alignment_type)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.alignment_type [BL] set+1 %u != %u", assocviewrepactionbody->alignment_type, alignment_type);
+    assocviewrepactionbody->alignment_type--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == assocviewrepactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.class_version [BS] %hu != %hu", assocviewrepactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "class_version", &class_version, 0)
+        && class_version == assocviewrepactionbody->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.class_version [BS] set+1 %hu != %hu", assocviewrepactionbody->class_version, class_version);
+    assocviewrepactionbody->class_version--;
+  }
+  {
+    BITCODE_BL flag;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "flag", &flag, NULL)
+        && flag == assocviewrepactionbody->flag)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.flag [BL] %u != %u", assocviewrepactionbody->flag, flag);
+    flag++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "flag", &flag, 0)
+        && flag == assocviewrepactionbody->flag)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONBODY.flag [BL] set+1 %u != %u", assocviewrepactionbody->flag, flag);
+    assocviewrepactionbody->flag--;
+  }
+  {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "pab", &pab, NULL)
+        && !memcmp (&pab, &assocviewrepactionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPACTIONBODY.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewrepactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H view_rep_id;
+    if (dwg_dynapi_entity_value (assocviewrepactionbody, "ASSOCVIEWREPACTIONBODY", "view_rep_id", &view_rep_id, NULL)
+        && !memcmp (&view_rep_id, &assocviewrepactionbody->view_rep_id, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPACTIONBODY.view_rep_id [H]");
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWREPACTIONBODY") || is_class_debugging ("ASSOCVIEWREPACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWREPACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWREPACTIONPARAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWREPACTIONPARAM *restrict assocviewrepactionparam = obj->tio.object->tio.ASSOCVIEWREPACTIONPARAM;
+  failed = 0;
+  if (!obj_obj || !assocviewrepactionparam)
+    {
+      fail ("NULL ASSOCVIEWREPACTIONPARAM");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewrepactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.aap_version [BL] %u != %u", assocviewrepactionparam->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "aap_version", &aap_version, 0)
+        && aap_version == assocviewrepactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.aap_version [BL] set+1 %u != %u", assocviewrepactionparam->aap_version, aap_version);
+    assocviewrepactionparam->aap_version--;
+  }
+  {
+    BITCODE_BL asdap_class_version;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "asdap_class_version", &asdap_class_version, NULL)
+        && asdap_class_version == assocviewrepactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.asdap_class_version [BL] %u != %u", assocviewrepactionparam->asdap_class_version, asdap_class_version);
+    asdap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "asdap_class_version", &asdap_class_version, 0)
+        && asdap_class_version == assocviewrepactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.asdap_class_version [BL] set+1 %u != %u", assocviewrepactionparam->asdap_class_version, asdap_class_version);
+    assocviewrepactionparam->asdap_class_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "class_version", &class_version, NULL)
+        && class_version == assocviewrepactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.class_version [BS] %hu != %hu", assocviewrepactionparam->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "class_version", &class_version, 0)
+        && class_version == assocviewrepactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.class_version [BS] set+1 %hu != %hu", assocviewrepactionparam->class_version, class_version);
+    assocviewrepactionparam->class_version--;
+  }
+  {
+    BITCODE_H dep;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "dep", &dep, NULL)
+        && !memcmp (&dep, &assocviewrepactionparam->dep, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPACTIONPARAM.dep [H]");
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewrepactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.is_r2013 [BS] %hu != %hu", assocviewrepactionparam->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewrepactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.is_r2013 [BS] set+1 %hu != %hu", assocviewrepactionparam->is_r2013, is_r2013);
+    assocviewrepactionparam->is_r2013--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewrepactionparam->name)
+           : !assocviewrepactionparam->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewrepactionparam->name);
+        fail ("ASSOCVIEWREPACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewrepactionparam->name);
+      }
+  }
+  {
+    BITCODE_BS oap_class_version;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "oap_class_version", &oap_class_version, NULL)
+        && oap_class_version == assocviewrepactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.oap_class_version [BS] %hu != %hu", assocviewrepactionparam->oap_class_version, oap_class_version);
+    oap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "oap_class_version", &oap_class_version, 0)
+        && oap_class_version == assocviewrepactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPACTIONPARAM.oap_class_version [BS] set+1 %hu != %hu", assocviewrepactionparam->oap_class_version, oap_class_version);
+    assocviewrepactionparam->oap_class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewrepactionparam, "ASSOCVIEWREPACTIONPARAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewrepactionparam->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPACTIONPARAM.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWREPACTIONPARAM") || is_class_debugging ("ASSOCVIEWREPACTIONPARAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWREPACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWREPHATCHACTIONPARAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWREPHATCHACTIONPARAM *restrict assocviewrephatchactionparam = obj->tio.object->tio.ASSOCVIEWREPHATCHACTIONPARAM;
+  failed = 0;
+  if (!obj_obj || !assocviewrephatchactionparam)
+    {
+      fail ("NULL ASSOCVIEWREPHATCHACTIONPARAM");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewrephatchactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.aap_version [BL] %u != %u", assocviewrephatchactionparam->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "aap_version", &aap_version, 0)
+        && aap_version == assocviewrephatchactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.aap_version [BL] set+1 %u != %u", assocviewrephatchactionparam->aap_version, aap_version);
+    assocviewrephatchactionparam->aap_version--;
+  }
+  {
+    BITCODE_BL asdap_class_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "asdap_class_version", &asdap_class_version, NULL)
+        && asdap_class_version == assocviewrephatchactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.asdap_class_version [BL] %u != %u", assocviewrephatchactionparam->asdap_class_version, asdap_class_version);
+    asdap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "asdap_class_version", &asdap_class_version, 0)
+        && asdap_class_version == assocviewrephatchactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.asdap_class_version [BL] set+1 %u != %u", assocviewrephatchactionparam->asdap_class_version, asdap_class_version);
+    assocviewrephatchactionparam->asdap_class_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "class_version", &class_version, NULL)
+        && class_version == assocviewrephatchactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.class_version [BS] %hu != %hu", assocviewrephatchactionparam->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "class_version", &class_version, 0)
+        && class_version == assocviewrephatchactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.class_version [BS] set+1 %hu != %hu", assocviewrephatchactionparam->class_version, class_version);
+    assocviewrephatchactionparam->class_version--;
+  }
+  {
+    BITCODE_H dep;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "dep", &dep, NULL)
+        && !memcmp (&dep, &assocviewrephatchactionparam->dep, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPHATCHACTIONPARAM.dep [H]");
+  }
+  {
+    BITCODE_BL hatch_index;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "hatch_index", &hatch_index, NULL)
+        && hatch_index == assocviewrephatchactionparam->hatch_index)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.hatch_index [BL] %u != %u", assocviewrephatchactionparam->hatch_index, hatch_index);
+    hatch_index++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "hatch_index", &hatch_index, 0)
+        && hatch_index == assocviewrephatchactionparam->hatch_index)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.hatch_index [BL] set+1 %u != %u", assocviewrephatchactionparam->hatch_index, hatch_index);
+    assocviewrephatchactionparam->hatch_index--;
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewrephatchactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.is_r2013 [BS] %hu != %hu", assocviewrephatchactionparam->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewrephatchactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.is_r2013 [BS] set+1 %hu != %hu", assocviewrephatchactionparam->is_r2013, is_r2013);
+    assocviewrephatchactionparam->is_r2013--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewrephatchactionparam->name)
+           : !assocviewrephatchactionparam->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewrephatchactionparam->name);
+        fail ("ASSOCVIEWREPHATCHACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewrephatchactionparam->name);
+      }
+  }
+  {
+    BITCODE_3BD normal;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "normal", &normal, NULL)
+        && !memcmp (&normal, &assocviewrephatchactionparam->normal, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPHATCHACTIONPARAM.normal [3BD]");
+  }
+  {
+    BITCODE_BS oap_class_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "oap_class_version", &oap_class_version, NULL)
+        && oap_class_version == assocviewrephatchactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.oap_class_version [BS] %hu != %hu", assocviewrephatchactionparam->oap_class_version, oap_class_version);
+    oap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "oap_class_version", &oap_class_version, 0)
+        && oap_class_version == assocviewrephatchactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.oap_class_version [BS] set+1 %hu != %hu", assocviewrephatchactionparam->oap_class_version, oap_class_version);
+    assocviewrephatchactionparam->oap_class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewrephatchactionparam->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPHATCHACTIONPARAM.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BL property_overrides;
+    if (dwg_dynapi_entity_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "property_overrides", &property_overrides, NULL)
+        && property_overrides == assocviewrephatchactionparam->property_overrides)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.property_overrides [BL] %u != %u", assocviewrephatchactionparam->property_overrides, property_overrides);
+    property_overrides++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchactionparam, "ASSOCVIEWREPHATCHACTIONPARAM", "property_overrides", &property_overrides, 0)
+        && property_overrides == assocviewrephatchactionparam->property_overrides)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHACTIONPARAM.property_overrides [BL] set+1 %u != %u", assocviewrephatchactionparam->property_overrides, property_overrides);
+    assocviewrephatchactionparam->property_overrides--;
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWREPHATCHACTIONPARAM") || is_class_debugging ("ASSOCVIEWREPHATCHACTIONPARAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWREPHATCHACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWREPHATCHMANAGER (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWREPHATCHMANAGER *restrict assocviewrephatchmanager = obj->tio.object->tio.ASSOCVIEWREPHATCHMANAGER;
+  failed = 0;
+  if (!obj_obj || !assocviewrephatchmanager)
+    {
+      fail ("NULL ASSOCVIEWREPHATCHMANAGER");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewrephatchmanager->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.aap_version [BL] %u != %u", assocviewrephatchmanager->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "aap_version", &aap_version, 0)
+        && aap_version == assocviewrephatchmanager->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.aap_version [BL] set+1 %u != %u", assocviewrephatchmanager->aap_version, aap_version);
+    assocviewrephatchmanager->aap_version--;
+  }
+  {
+    BITCODE_BS acap_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "acap_version", &acap_version, NULL)
+        && acap_version == assocviewrephatchmanager->acap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.acap_version [BS] %hu != %hu", assocviewrephatchmanager->acap_version, acap_version);
+    acap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "acap_version", &acap_version, 0)
+        && acap_version == assocviewrephatchmanager->acap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.acap_version [BS] set+1 %hu != %hu", assocviewrephatchmanager->acap_version, acap_version);
+    assocviewrephatchmanager->acap_version--;
+  }
+  {
+    BITCODE_BS bs1;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "bs1", &bs1, NULL)
+        && bs1 == assocviewrephatchmanager->bs1)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.bs1 [BS] %hu != %hu", assocviewrephatchmanager->bs1, bs1);
+    bs1++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "bs1", &bs1, 0)
+        && bs1 == assocviewrephatchmanager->bs1)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.bs1 [BS] set+1 %hu != %hu", assocviewrephatchmanager->bs1, bs1);
+    assocviewrephatchmanager->bs1--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "class_version", &class_version, NULL)
+        && class_version == assocviewrephatchmanager->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.class_version [BS] %hu != %hu", assocviewrephatchmanager->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "class_version", &class_version, 0)
+        && class_version == assocviewrephatchmanager->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.class_version [BS] set+1 %hu != %hu", assocviewrephatchmanager->class_version, class_version);
+    assocviewrephatchmanager->class_version--;
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewrephatchmanager->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.is_r2013 [BS] %hu != %hu", assocviewrephatchmanager->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewrephatchmanager->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.is_r2013 [BS] set+1 %hu != %hu", assocviewrephatchmanager->is_r2013, is_r2013);
+    assocviewrephatchmanager->is_r2013--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewrephatchmanager->name)
+           : !assocviewrephatchmanager->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewrephatchmanager->name);
+        fail ("ASSOCVIEWREPHATCHMANAGER.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewrephatchmanager->name);
+      }
+  }
+  {
+    BITCODE_BL num_params;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "num_params", &num_params, NULL)
+        && num_params == assocviewrephatchmanager->num_params)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.num_params [BL] %u != %u", assocviewrephatchmanager->num_params, num_params);
+    num_params++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "num_params", &num_params, 0)
+        && num_params == assocviewrephatchmanager->num_params)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.num_params [BL] set+1 %u != %u", assocviewrephatchmanager->num_params, num_params);
+    assocviewrephatchmanager->num_params--;
+  }
+  {
+    BITCODE_BL num_view_rep_hatches;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "num_view_rep_hatches", &num_view_rep_hatches, NULL)
+        && num_view_rep_hatches == assocviewrephatchmanager->num_view_rep_hatches)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.num_view_rep_hatches [BL] %u != %u", assocviewrephatchmanager->num_view_rep_hatches, num_view_rep_hatches);
+    num_view_rep_hatches++;
+    if (dwg_dynapi_entity_set_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "num_view_rep_hatches", &num_view_rep_hatches, 0)
+        && num_view_rep_hatches == assocviewrephatchmanager->num_view_rep_hatches)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.num_view_rep_hatches [BL] set+1 %u != %u", assocviewrephatchmanager->num_view_rep_hatches, num_view_rep_hatches);
+    assocviewrephatchmanager->num_view_rep_hatches--;
+  }
+  {
+    BITCODE_H* params;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "num_params", &count, NULL)
+        && dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "params", &params, NULL)
+        && params == assocviewrephatchmanager->params)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.params [H*] * %u num_params", count);
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewrephatchmanager->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWREPHATCHMANAGER.parent [struct _dwg_object_object*]");
+  }
+  {
+    Dwg_ASSOCVIEWREPHATCHMANAGER_hatch* view_rep_hatches;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "num_view_rep_hatches", &count, NULL)
+        && dwg_dynapi_entity_value (assocviewrephatchmanager, "ASSOCVIEWREPHATCHMANAGER", "view_rep_hatches", &view_rep_hatches, NULL)
+        && view_rep_hatches == assocviewrephatchmanager->view_rep_hatches)
+      pass ();
+    else
+      fail ("ASSOCVIEWREPHATCHMANAGER.view_rep_hatches [Dwg_ASSOCVIEWREPHATCHMANAGER_hatch*] * %u num_view_rep_hatches", count);
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWREPHATCHMANAGER") || is_class_debugging ("ASSOCVIEWREPHATCHMANAGER")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWREPHATCHMANAGER", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWSTYLEACTIONPARAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWSTYLEACTIONPARAM *restrict assocviewstyleactionparam = obj->tio.object->tio.ASSOCVIEWSTYLEACTIONPARAM;
+  failed = 0;
+  if (!obj_obj || !assocviewstyleactionparam)
+    {
+      fail ("NULL ASSOCVIEWSTYLEACTIONPARAM");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewstyleactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.aap_version [BL] %u != %u", assocviewstyleactionparam->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "aap_version", &aap_version, 0)
+        && aap_version == assocviewstyleactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.aap_version [BL] set+1 %u != %u", assocviewstyleactionparam->aap_version, aap_version);
+    assocviewstyleactionparam->aap_version--;
+  }
+  {
+    BITCODE_BL asdap_class_version;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "asdap_class_version", &asdap_class_version, NULL)
+        && asdap_class_version == assocviewstyleactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.asdap_class_version [BL] %u != %u", assocviewstyleactionparam->asdap_class_version, asdap_class_version);
+    asdap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "asdap_class_version", &asdap_class_version, 0)
+        && asdap_class_version == assocviewstyleactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.asdap_class_version [BL] set+1 %u != %u", assocviewstyleactionparam->asdap_class_version, asdap_class_version);
+    assocviewstyleactionparam->asdap_class_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "class_version", &class_version, NULL)
+        && class_version == assocviewstyleactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.class_version [BS] %hu != %hu", assocviewstyleactionparam->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "class_version", &class_version, 0)
+        && class_version == assocviewstyleactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.class_version [BS] set+1 %hu != %hu", assocviewstyleactionparam->class_version, class_version);
+    assocviewstyleactionparam->class_version--;
+  }
+  {
+    BITCODE_H dep;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "dep", &dep, NULL)
+        && !memcmp (&dep, &assocviewstyleactionparam->dep, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWSTYLEACTIONPARAM.dep [H]");
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewstyleactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.is_r2013 [BS] %hu != %hu", assocviewstyleactionparam->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewstyleactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.is_r2013 [BS] set+1 %hu != %hu", assocviewstyleactionparam->is_r2013, is_r2013);
+    assocviewstyleactionparam->is_r2013--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewstyleactionparam->name)
+           : !assocviewstyleactionparam->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewstyleactionparam->name);
+        fail ("ASSOCVIEWSTYLEACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewstyleactionparam->name);
+      }
+  }
+  {
+    BITCODE_BS oap_class_version;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "oap_class_version", &oap_class_version, NULL)
+        && oap_class_version == assocviewstyleactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.oap_class_version [BS] %hu != %hu", assocviewstyleactionparam->oap_class_version, oap_class_version);
+    oap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "oap_class_version", &oap_class_version, 0)
+        && oap_class_version == assocviewstyleactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSTYLEACTIONPARAM.oap_class_version [BS] set+1 %hu != %hu", assocviewstyleactionparam->oap_class_version, oap_class_version);
+    assocviewstyleactionparam->oap_class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewstyleactionparam, "ASSOCVIEWSTYLEACTIONPARAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewstyleactionparam->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWSTYLEACTIONPARAM.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWSTYLEACTIONPARAM") || is_class_debugging ("ASSOCVIEWSTYLEACTIONPARAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWSTYLEACTIONPARAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_ASSOCVIEWSYMBOLACTIONPARAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ASSOCVIEWSYMBOLACTIONPARAM *restrict assocviewsymbolactionparam = obj->tio.object->tio.ASSOCVIEWSYMBOLACTIONPARAM;
+  failed = 0;
+  if (!obj_obj || !assocviewsymbolactionparam)
+    {
+      fail ("NULL ASSOCVIEWSYMBOLACTIONPARAM");
+      return 1;
+    }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "aap_version", &aap_version, NULL)
+        && aap_version == assocviewsymbolactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.aap_version [BL] %u != %u", assocviewsymbolactionparam->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "aap_version", &aap_version, 0)
+        && aap_version == assocviewsymbolactionparam->aap_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.aap_version [BL] set+1 %u != %u", assocviewsymbolactionparam->aap_version, aap_version);
+    assocviewsymbolactionparam->aap_version--;
+  }
+  {
+    BITCODE_BL asdap_class_version;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "asdap_class_version", &asdap_class_version, NULL)
+        && asdap_class_version == assocviewsymbolactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.asdap_class_version [BL] %u != %u", assocviewsymbolactionparam->asdap_class_version, asdap_class_version);
+    asdap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "asdap_class_version", &asdap_class_version, 0)
+        && asdap_class_version == assocviewsymbolactionparam->asdap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.asdap_class_version [BL] set+1 %u != %u", assocviewsymbolactionparam->asdap_class_version, asdap_class_version);
+    assocviewsymbolactionparam->asdap_class_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "class_version", &class_version, NULL)
+        && class_version == assocviewsymbolactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.class_version [BS] %hu != %hu", assocviewsymbolactionparam->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "class_version", &class_version, 0)
+        && class_version == assocviewsymbolactionparam->class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.class_version [BS] set+1 %hu != %hu", assocviewsymbolactionparam->class_version, class_version);
+    assocviewsymbolactionparam->class_version--;
+  }
+  {
+    BITCODE_H dep;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "dep", &dep, NULL)
+        && !memcmp (&dep, &assocviewsymbolactionparam->dep, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ASSOCVIEWSYMBOLACTIONPARAM.dep [H]");
+  }
+  {
+    BITCODE_BS is_r2013;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "is_r2013", &is_r2013, NULL)
+        && is_r2013 == assocviewsymbolactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.is_r2013 [BS] %hu != %hu", assocviewsymbolactionparam->is_r2013, is_r2013);
+    is_r2013++;
+    if (dwg_dynapi_entity_set_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "is_r2013", &is_r2013, 0)
+        && is_r2013 == assocviewsymbolactionparam->is_r2013)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.is_r2013 [BS] set+1 %hu != %hu", assocviewsymbolactionparam->is_r2013, is_r2013);
+    assocviewsymbolactionparam->is_r2013--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, assocviewsymbolactionparam->name)
+           : !assocviewsymbolactionparam->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (assocviewsymbolactionparam->name);
+        fail ("ASSOCVIEWSYMBOLACTIONPARAM.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, assocviewsymbolactionparam->name);
+      }
+  }
+  {
+    BITCODE_BS oap_class_version;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "oap_class_version", &oap_class_version, NULL)
+        && oap_class_version == assocviewsymbolactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.oap_class_version [BS] %hu != %hu", assocviewsymbolactionparam->oap_class_version, oap_class_version);
+    oap_class_version++;
+    if (dwg_dynapi_entity_set_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "oap_class_version", &oap_class_version, 0)
+        && oap_class_version == assocviewsymbolactionparam->oap_class_version)
+      pass ();
+    else
+      fail ("ASSOCVIEWSYMBOLACTIONPARAM.oap_class_version [BS] set+1 %hu != %hu", assocviewsymbolactionparam->oap_class_version, oap_class_version);
+    assocviewsymbolactionparam->oap_class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (assocviewsymbolactionparam, "ASSOCVIEWSYMBOLACTIONPARAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &assocviewsymbolactionparam->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ASSOCVIEWSYMBOLACTIONPARAM.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ASSOCVIEWSYMBOLACTIONPARAM") || is_class_debugging ("ASSOCVIEWSYMBOLACTIONPARAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ASSOCVIEWSYMBOLACTIONPARAM", failed);
       failed = 0;
     }
   return failed;
@@ -48030,6 +49999,174 @@ static int test_CELLSTYLEMAP (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_CENTERLINEACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_CENTERLINEACTIONBODY *restrict centerlineactionbody = obj->tio.object->tio.CENTERLINEACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !centerlineactionbody)
+    {
+      fail ("NULL CENTERLINEACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (centerlineactionbody, "CENTERLINEACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == centerlineactionbody->aab_version)
+      pass ();
+    else
+      fail ("CENTERLINEACTIONBODY.aab_version [BL] %u != %u", centerlineactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (centerlineactionbody, "CENTERLINEACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == centerlineactionbody->aab_version)
+      pass ();
+    else
+      fail ("CENTERLINEACTIONBODY.aab_version [BL] set+1 %u != %u", centerlineactionbody->aab_version, aab_version);
+    centerlineactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (centerlineactionbody, "CENTERLINEACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == centerlineactionbody->class_version)
+      pass ();
+    else
+      fail ("CENTERLINEACTIONBODY.class_version [BS] %hu != %hu", centerlineactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (centerlineactionbody, "CENTERLINEACTIONBODY", "class_version", &class_version, 0)
+        && class_version == centerlineactionbody->class_version)
+      pass ();
+    else
+      fail ("CENTERLINEACTIONBODY.class_version [BS] set+1 %hu != %hu", centerlineactionbody->class_version, class_version);
+    centerlineactionbody->class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (centerlineactionbody, "CENTERLINEACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &centerlineactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("CENTERLINEACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("CENTERLINEACTIONBODY") || is_class_debugging ("CENTERLINEACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "CENTERLINEACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_CENTERMARKACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_CENTERMARKACTIONBODY *restrict centermarkactionbody = obj->tio.object->tio.CENTERMARKACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !centermarkactionbody)
+    {
+      fail ("NULL CENTERMARKACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (centermarkactionbody, "CENTERMARKACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == centermarkactionbody->aab_version)
+      pass ();
+    else
+      fail ("CENTERMARKACTIONBODY.aab_version [BL] %u != %u", centermarkactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (centermarkactionbody, "CENTERMARKACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == centermarkactionbody->aab_version)
+      pass ();
+    else
+      fail ("CENTERMARKACTIONBODY.aab_version [BL] set+1 %u != %u", centermarkactionbody->aab_version, aab_version);
+    centermarkactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (centermarkactionbody, "CENTERMARKACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == centermarkactionbody->class_version)
+      pass ();
+    else
+      fail ("CENTERMARKACTIONBODY.class_version [BS] %hu != %hu", centermarkactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (centermarkactionbody, "CENTERMARKACTIONBODY", "class_version", &class_version, 0)
+        && class_version == centermarkactionbody->class_version)
+      pass ();
+    else
+      fail ("CENTERMARKACTIONBODY.class_version [BS] set+1 %hu != %hu", centermarkactionbody->class_version, class_version);
+    centermarkactionbody->class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (centermarkactionbody, "CENTERMARKACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &centermarkactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("CENTERMARKACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("CENTERMARKACTIONBODY") || is_class_debugging ("CENTERMARKACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "CENTERMARKACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_CENTERMARKPATTERNACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_CENTERMARKPATTERNACTIONBODY *restrict centermarkpatternactionbody = obj->tio.object->tio.CENTERMARKPATTERNACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !centermarkpatternactionbody)
+    {
+      fail ("NULL CENTERMARKPATTERNACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (centermarkpatternactionbody, "CENTERMARKPATTERNACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == centermarkpatternactionbody->aab_version)
+      pass ();
+    else
+      fail ("CENTERMARKPATTERNACTIONBODY.aab_version [BL] %u != %u", centermarkpatternactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (centermarkpatternactionbody, "CENTERMARKPATTERNACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == centermarkpatternactionbody->aab_version)
+      pass ();
+    else
+      fail ("CENTERMARKPATTERNACTIONBODY.aab_version [BL] set+1 %u != %u", centermarkpatternactionbody->aab_version, aab_version);
+    centermarkpatternactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (centermarkpatternactionbody, "CENTERMARKPATTERNACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == centermarkpatternactionbody->class_version)
+      pass ();
+    else
+      fail ("CENTERMARKPATTERNACTIONBODY.class_version [BS] %hu != %hu", centermarkpatternactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (centermarkpatternactionbody, "CENTERMARKPATTERNACTIONBODY", "class_version", &class_version, 0)
+        && class_version == centermarkpatternactionbody->class_version)
+      pass ();
+    else
+      fail ("CENTERMARKPATTERNACTIONBODY.class_version [BS] set+1 %hu != %hu", centermarkpatternactionbody->class_version, class_version);
+    centermarkpatternactionbody->class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (centermarkpatternactionbody, "CENTERMARKPATTERNACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &centermarkpatternactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("CENTERMARKPATTERNACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("CENTERMARKPATTERNACTIONBODY") || is_class_debugging ("CENTERMARKPATTERNACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "CENTERMARKPATTERNACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_CONTEXTDATAMANAGER (const Dwg_Object *obj)
 {
   int error = 0;
@@ -51059,6 +53196,62 @@ static int test_DYNAMICBLOCKPURGEPREVENTER (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_EDGEEXTENSIONACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_EDGEEXTENSIONACTIONBODY *restrict edgeextensionactionbody = obj->tio.object->tio.EDGEEXTENSIONACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !edgeextensionactionbody)
+    {
+      fail ("NULL EDGEEXTENSIONACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (edgeextensionactionbody, "EDGEEXTENSIONACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == edgeextensionactionbody->aab_version)
+      pass ();
+    else
+      fail ("EDGEEXTENSIONACTIONBODY.aab_version [BL] %u != %u", edgeextensionactionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (edgeextensionactionbody, "EDGEEXTENSIONACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == edgeextensionactionbody->aab_version)
+      pass ();
+    else
+      fail ("EDGEEXTENSIONACTIONBODY.aab_version [BL] set+1 %u != %u", edgeextensionactionbody->aab_version, aab_version);
+    edgeextensionactionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (edgeextensionactionbody, "EDGEEXTENSIONACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == edgeextensionactionbody->class_version)
+      pass ();
+    else
+      fail ("EDGEEXTENSIONACTIONBODY.class_version [BS] %hu != %hu", edgeextensionactionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (edgeextensionactionbody, "EDGEEXTENSIONACTIONBODY", "class_version", &class_version, 0)
+        && class_version == edgeextensionactionbody->class_version)
+      pass ();
+    else
+      fail ("EDGEEXTENSIONACTIONBODY.class_version [BS] set+1 %hu != %hu", edgeextensionactionbody->class_version, class_version);
+    edgeextensionactionbody->class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (edgeextensionactionbody, "EDGEEXTENSIONACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &edgeextensionactionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("EDGEEXTENSIONACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("EDGEEXTENSIONACTIONBODY") || is_class_debugging ("EDGEEXTENSIONACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "EDGEEXTENSIONACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_EVALUATION_GRAPH (const Dwg_Object *obj)
 {
   int error = 0;
@@ -51634,6 +53827,32 @@ static int test_FIELDLIST (const Dwg_Object *obj)
   if (failed && (is_class_unstable ("FIELDLIST") || is_class_debugging ("FIELDLIST")))
     {
       ok ("%s failed %d tests (TODO unstable)", "FIELDLIST", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_FUSIONBULLETIN (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_FUSIONBULLETIN *restrict fusionbulletin = obj->tio.object->tio.FUSIONBULLETIN;
+  failed = 0;
+  if (!obj_obj || !fusionbulletin)
+    {
+      fail ("NULL FUSIONBULLETIN");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (fusionbulletin, "FUSIONBULLETIN", "parent", &parent, NULL)
+        && !memcmp (&parent, &fusionbulletin->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("FUSIONBULLETIN.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("FUSIONBULLETIN") || is_class_debugging ("FUSIONBULLETIN")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "FUSIONBULLETIN", failed);
       failed = 0;
     }
   return failed;
@@ -53881,6 +56100,1108 @@ static int test_LONG_TRANSACTION (const Dwg_Object *obj)
   if (failed && (is_class_unstable ("LONG_TRANSACTION") || is_class_debugging ("LONG_TRANSACTION")))
     {
       ok ("%s failed %d tests (TODO unstable)", "LONG_TRANSACTION", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_LSCOMPOUNDCOMPONENT (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_LSCOMPOUNDCOMPONENT *restrict lscompoundcomponent = obj->tio.object->tio.LSCOMPOUNDCOMPONENT;
+  failed = 0;
+  if (!obj_obj || !lscompoundcomponent)
+    {
+      fail ("NULL LSCOMPOUNDCOMPONENT");
+      return 1;
+    }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "class_version", &class_version, NULL)
+        && class_version == lscompoundcomponent->class_version)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.class_version [BS] %hu != %hu", lscompoundcomponent->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "class_version", &class_version, 0)
+        && class_version == lscompoundcomponent->class_version)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.class_version [BS] set+1 %hu != %hu", lscompoundcomponent->class_version, class_version);
+    lscompoundcomponent->class_version--;
+  }
+  {
+    BITCODE_BS component_type;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "component_type", &component_type, NULL)
+        && component_type == lscompoundcomponent->component_type)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.component_type [BS] %hu != %hu", lscompoundcomponent->component_type, component_type);
+    component_type++;
+    if (dwg_dynapi_entity_set_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "component_type", &component_type, 0)
+        && component_type == lscompoundcomponent->component_type)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.component_type [BS] set+1 %hu != %hu", lscompoundcomponent->component_type, component_type);
+    lscompoundcomponent->component_type--;
+  }
+  {
+    BITCODE_TF component_uid;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "component_uid", &component_uid, NULL)
+        && !memcmp (&component_uid, &lscompoundcomponent->component_uid, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("LSCOMPOUNDCOMPONENT.component_uid [TF]");
+  }
+  {
+    BITCODE_BS component_version;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "component_version", &component_version, NULL)
+        && component_version == lscompoundcomponent->component_version)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.component_version [BS] %hu != %hu", lscompoundcomponent->component_version, component_version);
+    component_version++;
+    if (dwg_dynapi_entity_set_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "component_version", &component_version, 0)
+        && component_version == lscompoundcomponent->component_version)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.component_version [BS] set+1 %hu != %hu", lscompoundcomponent->component_version, component_version);
+    lscompoundcomponent->component_version--;
+  }
+  {
+    Dwg_LSCOMPOUNDCOMPONENT_component* components;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "num_components", &count, NULL)
+        && dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "components", &components, NULL)
+        && components == lscompoundcomponent->components)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.components [Dwg_LSCOMPOUNDCOMPONENT_component*] * %u num_components", count);
+  }
+  {
+    BITCODE_T description;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "description", &description, NULL)
+        && description
+           ? bit_eq_T_T (description, lscompoundcomponent->description)
+           : !lscompoundcomponent->description)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (lscompoundcomponent->description);
+        fail ("LSCOMPOUNDCOMPONENT.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, lscompoundcomponent->description);
+      }
+  }
+  {
+    BITCODE_BL num_components;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "num_components", &num_components, NULL)
+        && num_components == lscompoundcomponent->num_components)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.num_components [BL] %u != %u", lscompoundcomponent->num_components, num_components);
+    num_components++;
+    if (dwg_dynapi_entity_set_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "num_components", &num_components, 0)
+        && num_components == lscompoundcomponent->num_components)
+      pass ();
+    else
+      fail ("LSCOMPOUNDCOMPONENT.num_components [BL] set+1 %u != %u", lscompoundcomponent->num_components, num_components);
+    lscompoundcomponent->num_components--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (lscompoundcomponent, "LSCOMPOUNDCOMPONENT", "parent", &parent, NULL)
+        && !memcmp (&parent, &lscompoundcomponent->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("LSCOMPOUNDCOMPONENT.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("LSCOMPOUNDCOMPONENT") || is_class_debugging ("LSCOMPOUNDCOMPONENT")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "LSCOMPOUNDCOMPONENT", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_LSDEFINITION (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_LSDEFINITION *restrict lsdefinition = obj->tio.object->tio.LSDEFINITION;
+  failed = 0;
+  if (!obj_obj || !lsdefinition)
+    {
+      fail ("NULL LSDEFINITION");
+      return 1;
+    }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "class_version", &class_version, NULL)
+        && class_version == lsdefinition->class_version)
+      pass ();
+    else
+      fail ("LSDEFINITION.class_version [BS] %hu != %hu", lsdefinition->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "class_version", &class_version, 0)
+        && class_version == lsdefinition->class_version)
+      pass ();
+    else
+      fail ("LSDEFINITION.class_version [BS] set+1 %hu != %hu", lsdefinition->class_version, class_version);
+    lsdefinition->class_version--;
+  }
+  {
+    BITCODE_H component;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "component", &component, NULL)
+        && !memcmp (&component, &lsdefinition->component, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("LSDEFINITION.component [H]");
+  }
+  {
+    BITCODE_TF component_uid;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "component_uid", &component_uid, NULL)
+        && !memcmp (&component_uid, &lsdefinition->component_uid, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("LSDEFINITION.component_uid [TF]");
+  }
+  {
+    BITCODE_B is_continuous;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "is_continuous", &is_continuous, NULL)
+        && is_continuous == lsdefinition->is_continuous)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_continuous [B] " FORMAT_B " != " FORMAT_B "", lsdefinition->is_continuous, is_continuous);
+    is_continuous++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "is_continuous", &is_continuous, 0)
+        && is_continuous == lsdefinition->is_continuous)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_continuous [B] set+1 " FORMAT_B " != " FORMAT_B "", lsdefinition->is_continuous, is_continuous);
+    lsdefinition->is_continuous--;
+  }
+  {
+    BITCODE_B is_element;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "is_element", &is_element, NULL)
+        && is_element == lsdefinition->is_element)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_element [B] " FORMAT_B " != " FORMAT_B "", lsdefinition->is_element, is_element);
+    is_element++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "is_element", &is_element, 0)
+        && is_element == lsdefinition->is_element)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_element [B] set+1 " FORMAT_B " != " FORMAT_B "", lsdefinition->is_element, is_element);
+    lsdefinition->is_element--;
+  }
+  {
+    BITCODE_B is_physical;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "is_physical", &is_physical, NULL)
+        && is_physical == lsdefinition->is_physical)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_physical [B] " FORMAT_B " != " FORMAT_B "", lsdefinition->is_physical, is_physical);
+    is_physical++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "is_physical", &is_physical, 0)
+        && is_physical == lsdefinition->is_physical)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_physical [B] set+1 " FORMAT_B " != " FORMAT_B "", lsdefinition->is_physical, is_physical);
+    lsdefinition->is_physical--;
+  }
+  {
+    BITCODE_B is_sc_scale_independent;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "is_sc_scale_independent", &is_sc_scale_independent, NULL)
+        && is_sc_scale_independent == lsdefinition->is_sc_scale_independent)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_sc_scale_independent [B] " FORMAT_B " != " FORMAT_B "", lsdefinition->is_sc_scale_independent, is_sc_scale_independent);
+    is_sc_scale_independent++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "is_sc_scale_independent", &is_sc_scale_independent, 0)
+        && is_sc_scale_independent == lsdefinition->is_sc_scale_independent)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_sc_scale_independent [B] set+1 " FORMAT_B " != " FORMAT_B "", lsdefinition->is_sc_scale_independent, is_sc_scale_independent);
+    lsdefinition->is_sc_scale_independent--;
+  }
+  {
+    BITCODE_B is_snappable;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "is_snappable", &is_snappable, NULL)
+        && is_snappable == lsdefinition->is_snappable)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_snappable [B] " FORMAT_B " != " FORMAT_B "", lsdefinition->is_snappable, is_snappable);
+    is_snappable++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "is_snappable", &is_snappable, 0)
+        && is_snappable == lsdefinition->is_snappable)
+      pass ();
+    else
+      fail ("LSDEFINITION.is_snappable [B] set+1 " FORMAT_B " != " FORMAT_B "", lsdefinition->is_snappable, is_snappable);
+    lsdefinition->is_snappable--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, lsdefinition->name)
+           : !lsdefinition->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (lsdefinition->name);
+        fail ("LSDEFINITION.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, lsdefinition->name);
+      }
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "parent", &parent, NULL)
+        && !memcmp (&parent, &lsdefinition->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("LSDEFINITION.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BLd style_number;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "style_number", &style_number, NULL)
+        && style_number == lsdefinition->style_number)
+      pass ();
+    else
+      fail ("LSDEFINITION.style_number [BLd] " FORMAT_BLd " != " FORMAT_BLd "", lsdefinition->style_number, style_number);
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "style_number", &style_number, 0)
+        && style_number == lsdefinition->style_number)
+      pass ();
+    else
+      fail ("LSDEFINITION.style_number [BLd] set+1 " FORMAT_BLd " != " FORMAT_BLd "", lsdefinition->style_number, style_number);
+    lsdefinition->style_number--;
+  }
+  {
+    BITCODE_BD unit_def;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "unit_def", &unit_def, NULL)
+        && unit_def == lsdefinition->unit_def)
+      pass ();
+    else
+      fail ("LSDEFINITION.unit_def [BD] %g != %g", lsdefinition->unit_def, unit_def);
+    unit_def++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "unit_def", &unit_def, 0)
+        && unit_def == lsdefinition->unit_def)
+      pass ();
+    else
+      fail ("LSDEFINITION.unit_def [BD] set+1 %g != %g", lsdefinition->unit_def, unit_def);
+    lsdefinition->unit_def--;
+  }
+  {
+    BITCODE_BD unit_scale;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "unit_scale", &unit_scale, NULL)
+        && unit_scale == lsdefinition->unit_scale)
+      pass ();
+    else
+      fail ("LSDEFINITION.unit_scale [BD] %g != %g", lsdefinition->unit_scale, unit_scale);
+    unit_scale++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "unit_scale", &unit_scale, 0)
+        && unit_scale == lsdefinition->unit_scale)
+      pass ();
+    else
+      fail ("LSDEFINITION.unit_scale [BD] set+1 %g != %g", lsdefinition->unit_scale, unit_scale);
+    lsdefinition->unit_scale--;
+  }
+  {
+    BITCODE_BS units_type;
+    if (dwg_dynapi_entity_value (lsdefinition, "LSDEFINITION", "units_type", &units_type, NULL)
+        && units_type == lsdefinition->units_type)
+      pass ();
+    else
+      fail ("LSDEFINITION.units_type [BS] %hu != %hu", lsdefinition->units_type, units_type);
+    units_type++;
+    if (dwg_dynapi_entity_set_value (lsdefinition, "LSDEFINITION", "units_type", &units_type, 0)
+        && units_type == lsdefinition->units_type)
+      pass ();
+    else
+      fail ("LSDEFINITION.units_type [BS] set+1 %hu != %hu", lsdefinition->units_type, units_type);
+    lsdefinition->units_type--;
+  }
+  if (failed && (is_class_unstable ("LSDEFINITION") || is_class_debugging ("LSDEFINITION")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "LSDEFINITION", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_LSINTERNALCOMPONENT (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_LSINTERNALCOMPONENT *restrict lsinternalcomponent = obj->tio.object->tio.LSINTERNALCOMPONENT;
+  failed = 0;
+  if (!obj_obj || !lsinternalcomponent)
+    {
+      fail ("NULL LSINTERNALCOMPONENT");
+      return 1;
+    }
+  {
+    BITCODE_BD auto_phase;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "auto_phase", &auto_phase, NULL)
+        && auto_phase == lsinternalcomponent->auto_phase)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.auto_phase [BD] %g != %g", lsinternalcomponent->auto_phase, auto_phase);
+    auto_phase++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "auto_phase", &auto_phase, 0)
+        && auto_phase == lsinternalcomponent->auto_phase)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.auto_phase [BD] set+1 %g != %g", lsinternalcomponent->auto_phase, auto_phase);
+    lsinternalcomponent->auto_phase--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "class_version", &class_version, NULL)
+        && class_version == lsinternalcomponent->class_version)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.class_version [BS] %hu != %hu", lsinternalcomponent->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "class_version", &class_version, 0)
+        && class_version == lsinternalcomponent->class_version)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.class_version [BS] set+1 %hu != %hu", lsinternalcomponent->class_version, class_version);
+    lsinternalcomponent->class_version--;
+  }
+  {
+    BITCODE_BS component_type;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "component_type", &component_type, NULL)
+        && component_type == lsinternalcomponent->component_type)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.component_type [BS] %hu != %hu", lsinternalcomponent->component_type, component_type);
+    component_type++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "component_type", &component_type, 0)
+        && component_type == lsinternalcomponent->component_type)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.component_type [BS] set+1 %hu != %hu", lsinternalcomponent->component_type, component_type);
+    lsinternalcomponent->component_type--;
+  }
+  {
+    BITCODE_TF component_uid;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "component_uid", &component_uid, NULL)
+        && !memcmp (&component_uid, &lsinternalcomponent->component_uid, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("LSINTERNALCOMPONENT.component_uid [TF]");
+  }
+  {
+    BITCODE_BS component_version;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "component_version", &component_version, NULL)
+        && component_version == lsinternalcomponent->component_version)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.component_version [BS] %hu != %hu", lsinternalcomponent->component_version, component_version);
+    component_version++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "component_version", &component_version, 0)
+        && component_version == lsinternalcomponent->component_version)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.component_version [BS] set+1 %hu != %hu", lsinternalcomponent->component_version, component_version);
+    lsinternalcomponent->component_version--;
+  }
+  {
+    BITCODE_T description;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "description", &description, NULL)
+        && description
+           ? bit_eq_T_T (description, lsinternalcomponent->description)
+           : !lsinternalcomponent->description)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (lsinternalcomponent->description);
+        fail ("LSINTERNALCOMPONENT.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, lsinternalcomponent->description);
+      }
+  }
+  {
+    BITCODE_BL hardware_style;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "hardware_style", &hardware_style, NULL)
+        && hardware_style == lsinternalcomponent->hardware_style)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.hardware_style [BL] %u != %u", lsinternalcomponent->hardware_style, hardware_style);
+    hardware_style++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "hardware_style", &hardware_style, 0)
+        && hardware_style == lsinternalcomponent->hardware_style)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.hardware_style [BL] set+1 %u != %u", lsinternalcomponent->hardware_style, hardware_style);
+    lsinternalcomponent->hardware_style--;
+  }
+  {
+    BITCODE_B has_iteration_limit;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "has_iteration_limit", &has_iteration_limit, NULL)
+        && has_iteration_limit == lsinternalcomponent->has_iteration_limit)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.has_iteration_limit [B] " FORMAT_B " != " FORMAT_B "", lsinternalcomponent->has_iteration_limit, has_iteration_limit);
+    has_iteration_limit++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "has_iteration_limit", &has_iteration_limit, 0)
+        && has_iteration_limit == lsinternalcomponent->has_iteration_limit)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.has_iteration_limit [B] set+1 " FORMAT_B " != " FORMAT_B "", lsinternalcomponent->has_iteration_limit, has_iteration_limit);
+    lsinternalcomponent->has_iteration_limit--;
+  }
+  {
+    BITCODE_B is_hardware_style;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "is_hardware_style", &is_hardware_style, NULL)
+        && is_hardware_style == lsinternalcomponent->is_hardware_style)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.is_hardware_style [B] " FORMAT_B " != " FORMAT_B "", lsinternalcomponent->is_hardware_style, is_hardware_style);
+    is_hardware_style++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "is_hardware_style", &is_hardware_style, 0)
+        && is_hardware_style == lsinternalcomponent->is_hardware_style)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.is_hardware_style [B] set+1 " FORMAT_B " != " FORMAT_B "", lsinternalcomponent->is_hardware_style, is_hardware_style);
+    lsinternalcomponent->is_hardware_style--;
+  }
+  {
+    BITCODE_B is_single_segment;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "is_single_segment", &is_single_segment, NULL)
+        && is_single_segment == lsinternalcomponent->is_single_segment)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.is_single_segment [B] " FORMAT_B " != " FORMAT_B "", lsinternalcomponent->is_single_segment, is_single_segment);
+    is_single_segment++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "is_single_segment", &is_single_segment, 0)
+        && is_single_segment == lsinternalcomponent->is_single_segment)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.is_single_segment [B] set+1 " FORMAT_B " != " FORMAT_B "", lsinternalcomponent->is_single_segment, is_single_segment);
+    lsinternalcomponent->is_single_segment--;
+  }
+  {
+    BITCODE_BLd iteration_limit;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "iteration_limit", &iteration_limit, NULL)
+        && iteration_limit == lsinternalcomponent->iteration_limit)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.iteration_limit [BLd] " FORMAT_BLd " != " FORMAT_BLd "", lsinternalcomponent->iteration_limit, iteration_limit);
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "iteration_limit", &iteration_limit, 0)
+        && iteration_limit == lsinternalcomponent->iteration_limit)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.iteration_limit [BLd] set+1 " FORMAT_BLd " != " FORMAT_BLd "", lsinternalcomponent->iteration_limit, iteration_limit);
+    lsinternalcomponent->iteration_limit--;
+  }
+  {
+    BITCODE_BL line_code;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "line_code", &line_code, NULL)
+        && line_code == lsinternalcomponent->line_code)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.line_code [BL] %u != %u", lsinternalcomponent->line_code, line_code);
+    line_code++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "line_code", &line_code, 0)
+        && line_code == lsinternalcomponent->line_code)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.line_code [BL] set+1 %u != %u", lsinternalcomponent->line_code, line_code);
+    lsinternalcomponent->line_code--;
+  }
+  {
+    BITCODE_BL num_strokes;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "num_strokes", &num_strokes, NULL)
+        && num_strokes == lsinternalcomponent->num_strokes)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.num_strokes [BL] %u != %u", lsinternalcomponent->num_strokes, num_strokes);
+    num_strokes++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "num_strokes", &num_strokes, 0)
+        && num_strokes == lsinternalcomponent->num_strokes)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.num_strokes [BL] set+1 %u != %u", lsinternalcomponent->num_strokes, num_strokes);
+    lsinternalcomponent->num_strokes--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "parent", &parent, NULL)
+        && !memcmp (&parent, &lsinternalcomponent->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("LSINTERNALCOMPONENT.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BS pattern_version;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "pattern_version", &pattern_version, NULL)
+        && pattern_version == lsinternalcomponent->pattern_version)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.pattern_version [BS] %hu != %hu", lsinternalcomponent->pattern_version, pattern_version);
+    pattern_version++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "pattern_version", &pattern_version, 0)
+        && pattern_version == lsinternalcomponent->pattern_version)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.pattern_version [BS] set+1 %hu != %hu", lsinternalcomponent->pattern_version, pattern_version);
+    lsinternalcomponent->pattern_version--;
+  }
+  {
+    BITCODE_BD phase;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "phase", &phase, NULL)
+        && phase == lsinternalcomponent->phase)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.phase [BD] %g != %g", lsinternalcomponent->phase, phase);
+    phase++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "phase", &phase, 0)
+        && phase == lsinternalcomponent->phase)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.phase [BD] set+1 %g != %g", lsinternalcomponent->phase, phase);
+    lsinternalcomponent->phase--;
+  }
+  {
+    BITCODE_BS phase_mode;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "phase_mode", &phase_mode, NULL)
+        && phase_mode == lsinternalcomponent->phase_mode)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.phase_mode [BS] %hu != %hu", lsinternalcomponent->phase_mode, phase_mode);
+    phase_mode++;
+    if (dwg_dynapi_entity_set_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "phase_mode", &phase_mode, 0)
+        && phase_mode == lsinternalcomponent->phase_mode)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.phase_mode [BS] set+1 %hu != %hu", lsinternalcomponent->phase_mode, phase_mode);
+    lsinternalcomponent->phase_mode--;
+  }
+  {
+    Dwg_LSSTROKEPATTERNCOMPONENT_stroke* strokes;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "num_strokes", &count, NULL)
+        && dwg_dynapi_entity_value (lsinternalcomponent, "LSINTERNALCOMPONENT", "strokes", &strokes, NULL)
+        && strokes == lsinternalcomponent->strokes)
+      pass ();
+    else
+      fail ("LSINTERNALCOMPONENT.strokes [Dwg_LSSTROKEPATTERNCOMPONENT_stroke*] * %u num_strokes", count);
+  }
+  if (failed && (is_class_unstable ("LSINTERNALCOMPONENT") || is_class_debugging ("LSINTERNALCOMPONENT")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "LSINTERNALCOMPONENT", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_LSPOINTCOMPONENT (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_LSPOINTCOMPONENT *restrict lspointcomponent = obj->tio.object->tio.LSPOINTCOMPONENT;
+  failed = 0;
+  if (!obj_obj || !lspointcomponent)
+    {
+      fail ("NULL LSPOINTCOMPONENT");
+      return 1;
+    }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "class_version", &class_version, NULL)
+        && class_version == lspointcomponent->class_version)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.class_version [BS] %hu != %hu", lspointcomponent->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (lspointcomponent, "LSPOINTCOMPONENT", "class_version", &class_version, 0)
+        && class_version == lspointcomponent->class_version)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.class_version [BS] set+1 %hu != %hu", lspointcomponent->class_version, class_version);
+    lspointcomponent->class_version--;
+  }
+  {
+    BITCODE_BS component_type;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "component_type", &component_type, NULL)
+        && component_type == lspointcomponent->component_type)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.component_type [BS] %hu != %hu", lspointcomponent->component_type, component_type);
+    component_type++;
+    if (dwg_dynapi_entity_set_value (lspointcomponent, "LSPOINTCOMPONENT", "component_type", &component_type, 0)
+        && component_type == lspointcomponent->component_type)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.component_type [BS] set+1 %hu != %hu", lspointcomponent->component_type, component_type);
+    lspointcomponent->component_type--;
+  }
+  {
+    BITCODE_TF component_uid;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "component_uid", &component_uid, NULL)
+        && !memcmp (&component_uid, &lspointcomponent->component_uid, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("LSPOINTCOMPONENT.component_uid [TF]");
+  }
+  {
+    BITCODE_BS component_version;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "component_version", &component_version, NULL)
+        && component_version == lspointcomponent->component_version)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.component_version [BS] %hu != %hu", lspointcomponent->component_version, component_version);
+    component_version++;
+    if (dwg_dynapi_entity_set_value (lspointcomponent, "LSPOINTCOMPONENT", "component_version", &component_version, 0)
+        && component_version == lspointcomponent->component_version)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.component_version [BS] set+1 %hu != %hu", lspointcomponent->component_version, component_version);
+    lspointcomponent->component_version--;
+  }
+  {
+    BITCODE_T description;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "description", &description, NULL)
+        && description
+           ? bit_eq_T_T (description, lspointcomponent->description)
+           : !lspointcomponent->description)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (lspointcomponent->description);
+        fail ("LSPOINTCOMPONENT.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, lspointcomponent->description);
+      }
+  }
+  {
+    BITCODE_BL num_symbols;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "num_symbols", &num_symbols, NULL)
+        && num_symbols == lspointcomponent->num_symbols)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.num_symbols [BL] %u != %u", lspointcomponent->num_symbols, num_symbols);
+    num_symbols++;
+    if (dwg_dynapi_entity_set_value (lspointcomponent, "LSPOINTCOMPONENT", "num_symbols", &num_symbols, 0)
+        && num_symbols == lspointcomponent->num_symbols)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.num_symbols [BL] set+1 %u != %u", lspointcomponent->num_symbols, num_symbols);
+    lspointcomponent->num_symbols--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "parent", &parent, NULL)
+        && !memcmp (&parent, &lspointcomponent->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("LSPOINTCOMPONENT.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H stroke_component;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "stroke_component", &stroke_component, NULL)
+        && !memcmp (&stroke_component, &lspointcomponent->stroke_component, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("LSPOINTCOMPONENT.stroke_component [H]");
+  }
+  {
+    Dwg_LSPOINTCOMPONENT_symbol* symbols;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "num_symbols", &count, NULL)
+        && dwg_dynapi_entity_value (lspointcomponent, "LSPOINTCOMPONENT", "symbols", &symbols, NULL)
+        && symbols == lspointcomponent->symbols)
+      pass ();
+    else
+      fail ("LSPOINTCOMPONENT.symbols [Dwg_LSPOINTCOMPONENT_symbol*] * %u num_symbols", count);
+  }
+  if (failed && (is_class_unstable ("LSPOINTCOMPONENT") || is_class_debugging ("LSPOINTCOMPONENT")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "LSPOINTCOMPONENT", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_LSSTROKEPATTERNCOMPONENT (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_LSSTROKEPATTERNCOMPONENT *restrict lsstrokepatterncomponent = obj->tio.object->tio.LSSTROKEPATTERNCOMPONENT;
+  failed = 0;
+  if (!obj_obj || !lsstrokepatterncomponent)
+    {
+      fail ("NULL LSSTROKEPATTERNCOMPONENT");
+      return 1;
+    }
+  {
+    BITCODE_BD auto_phase;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "auto_phase", &auto_phase, NULL)
+        && auto_phase == lsstrokepatterncomponent->auto_phase)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.auto_phase [BD] %g != %g", lsstrokepatterncomponent->auto_phase, auto_phase);
+    auto_phase++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "auto_phase", &auto_phase, 0)
+        && auto_phase == lsstrokepatterncomponent->auto_phase)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.auto_phase [BD] set+1 %g != %g", lsstrokepatterncomponent->auto_phase, auto_phase);
+    lsstrokepatterncomponent->auto_phase--;
+  }
+  {
+    BITCODE_BS component_type;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "component_type", &component_type, NULL)
+        && component_type == lsstrokepatterncomponent->component_type)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.component_type [BS] %hu != %hu", lsstrokepatterncomponent->component_type, component_type);
+    component_type++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "component_type", &component_type, 0)
+        && component_type == lsstrokepatterncomponent->component_type)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.component_type [BS] set+1 %hu != %hu", lsstrokepatterncomponent->component_type, component_type);
+    lsstrokepatterncomponent->component_type--;
+  }
+  {
+    BITCODE_TF component_uid;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "component_uid", &component_uid, NULL)
+        && !memcmp (&component_uid, &lsstrokepatterncomponent->component_uid, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("LSSTROKEPATTERNCOMPONENT.component_uid [TF]");
+  }
+  {
+    BITCODE_BS component_version;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "component_version", &component_version, NULL)
+        && component_version == lsstrokepatterncomponent->component_version)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.component_version [BS] %hu != %hu", lsstrokepatterncomponent->component_version, component_version);
+    component_version++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "component_version", &component_version, 0)
+        && component_version == lsstrokepatterncomponent->component_version)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.component_version [BS] set+1 %hu != %hu", lsstrokepatterncomponent->component_version, component_version);
+    lsstrokepatterncomponent->component_version--;
+  }
+  {
+    BITCODE_T description;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "description", &description, NULL)
+        && description
+           ? bit_eq_T_T (description, lsstrokepatterncomponent->description)
+           : !lsstrokepatterncomponent->description)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (lsstrokepatterncomponent->description);
+        fail ("LSSTROKEPATTERNCOMPONENT.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, lsstrokepatterncomponent->description);
+      }
+  }
+  {
+    BITCODE_B has_iteration_limit;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "has_iteration_limit", &has_iteration_limit, NULL)
+        && has_iteration_limit == lsstrokepatterncomponent->has_iteration_limit)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.has_iteration_limit [B] " FORMAT_B " != " FORMAT_B "", lsstrokepatterncomponent->has_iteration_limit, has_iteration_limit);
+    has_iteration_limit++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "has_iteration_limit", &has_iteration_limit, 0)
+        && has_iteration_limit == lsstrokepatterncomponent->has_iteration_limit)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.has_iteration_limit [B] set+1 " FORMAT_B " != " FORMAT_B "", lsstrokepatterncomponent->has_iteration_limit, has_iteration_limit);
+    lsstrokepatterncomponent->has_iteration_limit--;
+  }
+  {
+    BITCODE_B is_single_segment;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "is_single_segment", &is_single_segment, NULL)
+        && is_single_segment == lsstrokepatterncomponent->is_single_segment)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.is_single_segment [B] " FORMAT_B " != " FORMAT_B "", lsstrokepatterncomponent->is_single_segment, is_single_segment);
+    is_single_segment++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "is_single_segment", &is_single_segment, 0)
+        && is_single_segment == lsstrokepatterncomponent->is_single_segment)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.is_single_segment [B] set+1 " FORMAT_B " != " FORMAT_B "", lsstrokepatterncomponent->is_single_segment, is_single_segment);
+    lsstrokepatterncomponent->is_single_segment--;
+  }
+  {
+    BITCODE_BLd iteration_limit;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "iteration_limit", &iteration_limit, NULL)
+        && iteration_limit == lsstrokepatterncomponent->iteration_limit)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.iteration_limit [BLd] " FORMAT_BLd " != " FORMAT_BLd "", lsstrokepatterncomponent->iteration_limit, iteration_limit);
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "iteration_limit", &iteration_limit, 0)
+        && iteration_limit == lsstrokepatterncomponent->iteration_limit)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.iteration_limit [BLd] set+1 " FORMAT_BLd " != " FORMAT_BLd "", lsstrokepatterncomponent->iteration_limit, iteration_limit);
+    lsstrokepatterncomponent->iteration_limit--;
+  }
+  {
+    BITCODE_BL num_strokes;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "num_strokes", &num_strokes, NULL)
+        && num_strokes == lsstrokepatterncomponent->num_strokes)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.num_strokes [BL] %u != %u", lsstrokepatterncomponent->num_strokes, num_strokes);
+    num_strokes++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "num_strokes", &num_strokes, 0)
+        && num_strokes == lsstrokepatterncomponent->num_strokes)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.num_strokes [BL] set+1 %u != %u", lsstrokepatterncomponent->num_strokes, num_strokes);
+    lsstrokepatterncomponent->num_strokes--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "parent", &parent, NULL)
+        && !memcmp (&parent, &lsstrokepatterncomponent->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("LSSTROKEPATTERNCOMPONENT.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BS pattern_version;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "pattern_version", &pattern_version, NULL)
+        && pattern_version == lsstrokepatterncomponent->pattern_version)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.pattern_version [BS] %hu != %hu", lsstrokepatterncomponent->pattern_version, pattern_version);
+    pattern_version++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "pattern_version", &pattern_version, 0)
+        && pattern_version == lsstrokepatterncomponent->pattern_version)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.pattern_version [BS] set+1 %hu != %hu", lsstrokepatterncomponent->pattern_version, pattern_version);
+    lsstrokepatterncomponent->pattern_version--;
+  }
+  {
+    BITCODE_BD phase;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "phase", &phase, NULL)
+        && phase == lsstrokepatterncomponent->phase)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.phase [BD] %g != %g", lsstrokepatterncomponent->phase, phase);
+    phase++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "phase", &phase, 0)
+        && phase == lsstrokepatterncomponent->phase)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.phase [BD] set+1 %g != %g", lsstrokepatterncomponent->phase, phase);
+    lsstrokepatterncomponent->phase--;
+  }
+  {
+    BITCODE_BS phase_mode;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "phase_mode", &phase_mode, NULL)
+        && phase_mode == lsstrokepatterncomponent->phase_mode)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.phase_mode [BS] %hu != %hu", lsstrokepatterncomponent->phase_mode, phase_mode);
+    phase_mode++;
+    if (dwg_dynapi_entity_set_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "phase_mode", &phase_mode, 0)
+        && phase_mode == lsstrokepatterncomponent->phase_mode)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.phase_mode [BS] set+1 %hu != %hu", lsstrokepatterncomponent->phase_mode, phase_mode);
+    lsstrokepatterncomponent->phase_mode--;
+  }
+  {
+    Dwg_LSSTROKEPATTERNCOMPONENT_stroke* strokes;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "num_strokes", &count, NULL)
+        && dwg_dynapi_entity_value (lsstrokepatterncomponent, "LSSTROKEPATTERNCOMPONENT", "strokes", &strokes, NULL)
+        && strokes == lsstrokepatterncomponent->strokes)
+      pass ();
+    else
+      fail ("LSSTROKEPATTERNCOMPONENT.strokes [Dwg_LSSTROKEPATTERNCOMPONENT_stroke*] * %u num_strokes", count);
+  }
+  if (failed && (is_class_unstable ("LSSTROKEPATTERNCOMPONENT") || is_class_debugging ("LSSTROKEPATTERNCOMPONENT")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "LSSTROKEPATTERNCOMPONENT", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_LSSYMBOLCOMPONENT (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_LSSYMBOLCOMPONENT *restrict lssymbolcomponent = obj->tio.object->tio.LSSYMBOLCOMPONENT;
+  failed = 0;
+  if (!obj_obj || !lssymbolcomponent)
+    {
+      fail ("NULL LSSYMBOLCOMPONENT");
+      return 1;
+    }
+  {
+    BITCODE_H block_table_record;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "block_table_record", &block_table_record, NULL)
+        && !memcmp (&block_table_record, &lssymbolcomponent->block_table_record, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("LSSYMBOLCOMPONENT.block_table_record [H]");
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "class_version", &class_version, NULL)
+        && class_version == lssymbolcomponent->class_version)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.class_version [BS] %hu != %hu", lssymbolcomponent->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "class_version", &class_version, 0)
+        && class_version == lssymbolcomponent->class_version)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.class_version [BS] set+1 %hu != %hu", lssymbolcomponent->class_version, class_version);
+    lssymbolcomponent->class_version--;
+  }
+  {
+    BITCODE_BS component_type;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "component_type", &component_type, NULL)
+        && component_type == lssymbolcomponent->component_type)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.component_type [BS] %hu != %hu", lssymbolcomponent->component_type, component_type);
+    component_type++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "component_type", &component_type, 0)
+        && component_type == lssymbolcomponent->component_type)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.component_type [BS] set+1 %hu != %hu", lssymbolcomponent->component_type, component_type);
+    lssymbolcomponent->component_type--;
+  }
+  {
+    BITCODE_TF component_uid;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "component_uid", &component_uid, NULL)
+        && !memcmp (&component_uid, &lssymbolcomponent->component_uid, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("LSSYMBOLCOMPONENT.component_uid [TF]");
+  }
+  {
+    BITCODE_BS component_version;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "component_version", &component_version, NULL)
+        && component_version == lssymbolcomponent->component_version)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.component_version [BS] %hu != %hu", lssymbolcomponent->component_version, component_version);
+    component_version++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "component_version", &component_version, 0)
+        && component_version == lssymbolcomponent->component_version)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.component_version [BS] set+1 %hu != %hu", lssymbolcomponent->component_version, component_version);
+    lssymbolcomponent->component_version--;
+  }
+  {
+    BITCODE_T description;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "description", &description, NULL)
+        && description
+           ? bit_eq_T_T (description, lssymbolcomponent->description)
+           : !lssymbolcomponent->description)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (description);
+        char *_s2 = bit_T_to_utf8 (lssymbolcomponent->description);
+        fail ("LSSYMBOLCOMPONENT.description [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, description);
+        bit_free_T_utf8 (_s2, lssymbolcomponent->description);
+      }
+  }
+  {
+    BITCODE_B has_unit_scale;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "has_unit_scale", &has_unit_scale, NULL)
+        && has_unit_scale == lssymbolcomponent->has_unit_scale)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.has_unit_scale [B] " FORMAT_B " != " FORMAT_B "", lssymbolcomponent->has_unit_scale, has_unit_scale);
+    has_unit_scale++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "has_unit_scale", &has_unit_scale, 0)
+        && has_unit_scale == lssymbolcomponent->has_unit_scale)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.has_unit_scale [B] set+1 " FORMAT_B " != " FORMAT_B "", lssymbolcomponent->has_unit_scale, has_unit_scale);
+    lssymbolcomponent->has_unit_scale--;
+  }
+  {
+    BITCODE_B is3d;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "is3d", &is3d, NULL)
+        && is3d == lssymbolcomponent->is3d)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.is3d [B] " FORMAT_B " != " FORMAT_B "", lssymbolcomponent->is3d, is3d);
+    is3d++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "is3d", &is3d, 0)
+        && is3d == lssymbolcomponent->is3d)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.is3d [B] set+1 " FORMAT_B " != " FORMAT_B "", lssymbolcomponent->is3d, is3d);
+    lssymbolcomponent->is3d--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "parent", &parent, NULL)
+        && !memcmp (&parent, &lssymbolcomponent->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("LSSYMBOLCOMPONENT.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BD stored_unit_scale;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "stored_unit_scale", &stored_unit_scale, NULL)
+        && stored_unit_scale == lssymbolcomponent->stored_unit_scale)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.stored_unit_scale [BD] %g != %g", lssymbolcomponent->stored_unit_scale, stored_unit_scale);
+    stored_unit_scale++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "stored_unit_scale", &stored_unit_scale, 0)
+        && stored_unit_scale == lssymbolcomponent->stored_unit_scale)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.stored_unit_scale [BD] set+1 %g != %g", lssymbolcomponent->stored_unit_scale, stored_unit_scale);
+    lssymbolcomponent->stored_unit_scale--;
+  }
+  {
+    BITCODE_BD unit_scale;
+    if (dwg_dynapi_entity_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "unit_scale", &unit_scale, NULL)
+        && unit_scale == lssymbolcomponent->unit_scale)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.unit_scale [BD] %g != %g", lssymbolcomponent->unit_scale, unit_scale);
+    unit_scale++;
+    if (dwg_dynapi_entity_set_value (lssymbolcomponent, "LSSYMBOLCOMPONENT", "unit_scale", &unit_scale, 0)
+        && unit_scale == lssymbolcomponent->unit_scale)
+      pass ();
+    else
+      fail ("LSSYMBOLCOMPONENT.unit_scale [BD] set+1 %g != %g", lssymbolcomponent->unit_scale, unit_scale);
+    lssymbolcomponent->unit_scale--;
+  }
+  if (failed && (is_class_unstable ("LSSYMBOLCOMPONENT") || is_class_debugging ("LSSYMBOLCOMPONENT")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "LSSYMBOLCOMPONENT", failed);
       failed = 0;
     }
   return failed;
@@ -56999,6 +60320,72 @@ static int test_NAVISWORKSMODELDEF (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_NOTETEMPLATEDATA (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_NOTETEMPLATEDATA *restrict notetemplatedata = obj->tio.object->tio.NOTETEMPLATEDATA;
+  failed = 0;
+  if (!obj_obj || !notetemplatedata)
+    {
+      fail ("NULL NOTETEMPLATEDATA");
+      return 1;
+    }
+  {
+    BITCODE_BL num_templates;
+    if (dwg_dynapi_entity_value (notetemplatedata, "NOTETEMPLATEDATA", "num_templates", &num_templates, NULL)
+        && num_templates == notetemplatedata->num_templates)
+      pass ();
+    else
+      fail ("NOTETEMPLATEDATA.num_templates [BL] %u != %u", notetemplatedata->num_templates, num_templates);
+    num_templates++;
+    if (dwg_dynapi_entity_set_value (notetemplatedata, "NOTETEMPLATEDATA", "num_templates", &num_templates, 0)
+        && num_templates == notetemplatedata->num_templates)
+      pass ();
+    else
+      fail ("NOTETEMPLATEDATA.num_templates [BL] set+1 %u != %u", notetemplatedata->num_templates, num_templates);
+    notetemplatedata->num_templates--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (notetemplatedata, "NOTETEMPLATEDATA", "parent", &parent, NULL)
+        && !memcmp (&parent, &notetemplatedata->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("NOTETEMPLATEDATA.parent [struct _dwg_object_object*]");
+  }
+  {
+    Dwg_NOTETEMPLATEDATA_template* templates;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (notetemplatedata, "NOTETEMPLATEDATA", "num_templates", &count, NULL)
+        && dwg_dynapi_entity_value (notetemplatedata, "NOTETEMPLATEDATA", "templates", &templates, NULL)
+        && templates == notetemplatedata->templates)
+      pass ();
+    else
+      fail ("NOTETEMPLATEDATA.templates [Dwg_NOTETEMPLATEDATA_template*] * %u num_templates", count);
+  }
+  {
+    BITCODE_BL unknown_28;
+    if (dwg_dynapi_entity_value (notetemplatedata, "NOTETEMPLATEDATA", "unknown_28", &unknown_28, NULL)
+        && unknown_28 == notetemplatedata->unknown_28)
+      pass ();
+    else
+      fail ("NOTETEMPLATEDATA.unknown_28 [BL] %u != %u", notetemplatedata->unknown_28, unknown_28);
+    unknown_28++;
+    if (dwg_dynapi_entity_set_value (notetemplatedata, "NOTETEMPLATEDATA", "unknown_28", &unknown_28, 0)
+        && unknown_28 == notetemplatedata->unknown_28)
+      pass ();
+    else
+      fail ("NOTETEMPLATEDATA.unknown_28 [BL] set+1 %u != %u", notetemplatedata->unknown_28, unknown_28);
+    notetemplatedata->unknown_28--;
+  }
+  if (failed && (is_class_unstable ("NOTETEMPLATEDATA") || is_class_debugging ("NOTETEMPLATEDATA")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "NOTETEMPLATEDATA", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_OBJECT_PTR (const Dwg_Object *obj)
 {
   int error = 0;
@@ -58986,6 +62373,160 @@ static int test_RASTERVARIABLES (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_REDIRECTIONSSTREAM (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_REDIRECTIONSSTREAM *restrict redirectionsstream = obj->tio.object->tio.REDIRECTIONSSTREAM;
+  failed = 0;
+  if (!obj_obj || !redirectionsstream)
+    {
+      fail ("NULL REDIRECTIONSSTREAM");
+      return 1;
+    }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (redirectionsstream, "REDIRECTIONSSTREAM", "class_version", &class_version, NULL)
+        && class_version == redirectionsstream->class_version)
+      pass ();
+    else
+      fail ("REDIRECTIONSSTREAM.class_version [BS] %hu != %hu", redirectionsstream->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (redirectionsstream, "REDIRECTIONSSTREAM", "class_version", &class_version, 0)
+        && class_version == redirectionsstream->class_version)
+      pass ();
+    else
+      fail ("REDIRECTIONSSTREAM.class_version [BS] set+1 %hu != %hu", redirectionsstream->class_version, class_version);
+    redirectionsstream->class_version--;
+  }
+  {
+    BITCODE_B flag;
+    if (dwg_dynapi_entity_value (redirectionsstream, "REDIRECTIONSSTREAM", "flag", &flag, NULL)
+        && flag == redirectionsstream->flag)
+      pass ();
+    else
+      fail ("REDIRECTIONSSTREAM.flag [B] " FORMAT_B " != " FORMAT_B "", redirectionsstream->flag, flag);
+    flag++;
+    if (dwg_dynapi_entity_set_value (redirectionsstream, "REDIRECTIONSSTREAM", "flag", &flag, 0)
+        && flag == redirectionsstream->flag)
+      pass ();
+    else
+      fail ("REDIRECTIONSSTREAM.flag [B] set+1 " FORMAT_B " != " FORMAT_B "", redirectionsstream->flag, flag);
+    redirectionsstream->flag--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (redirectionsstream, "REDIRECTIONSSTREAM", "parent", &parent, NULL)
+        && !memcmp (&parent, &redirectionsstream->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("REDIRECTIONSSTREAM.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_T text;
+    if (dwg_dynapi_entity_value (redirectionsstream, "REDIRECTIONSSTREAM", "text", &text, NULL)
+        && text
+           ? bit_eq_T_T (text, redirectionsstream->text)
+           : !redirectionsstream->text)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (text);
+        char *_s2 = bit_T_to_utf8 (redirectionsstream->text);
+        fail ("REDIRECTIONSSTREAM.text [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text);
+        bit_free_T_utf8 (_s2, redirectionsstream->text);
+      }
+  }
+  if (failed && (is_class_unstable ("REDIRECTIONSSTREAM") || is_class_debugging ("REDIRECTIONSSTREAM")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "REDIRECTIONSSTREAM", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_REFERENCEDATA (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_REFERENCEDATA *restrict referencedata = obj->tio.object->tio.REFERENCEDATA;
+  failed = 0;
+  if (!obj_obj || !referencedata)
+    {
+      fail ("NULL REFERENCEDATA");
+      return 1;
+    }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (referencedata, "REFERENCEDATA", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, referencedata->name)
+           : !referencedata->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (referencedata->name);
+        fail ("REFERENCEDATA.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, referencedata->name);
+      }
+  }
+  {
+    BITCODE_BLL num_tables;
+    if (dwg_dynapi_entity_value (referencedata, "REFERENCEDATA", "num_tables", &num_tables, NULL)
+        && num_tables == referencedata->num_tables)
+      pass ();
+    else
+      fail ("REFERENCEDATA.num_tables [BLL] " FORMAT_BLL " != " FORMAT_BLL "", referencedata->num_tables, num_tables);
+    if (dwg_dynapi_entity_set_value (referencedata, "REFERENCEDATA", "num_tables", &num_tables, 0)
+        && num_tables == referencedata->num_tables)
+      pass ();
+    else
+      fail ("REFERENCEDATA.num_tables [BLL] set+1 " FORMAT_BLL " != " FORMAT_BLL "", referencedata->num_tables, num_tables);
+    referencedata->num_tables--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (referencedata, "REFERENCEDATA", "parent", &parent, NULL)
+        && !memcmp (&parent, &referencedata->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("REFERENCEDATA.parent [struct _dwg_object_object*]");
+  }
+  {
+    Dwg_REFERENCEDATA_table* tables;
+    BITCODE_BLL count = 0;
+    if (dwg_dynapi_entity_value (referencedata, "REFERENCEDATA", "num_tables", &count, NULL)
+        && dwg_dynapi_entity_value (referencedata, "REFERENCEDATA", "tables", &tables, NULL)
+        && tables == referencedata->tables)
+      pass ();
+    else
+      fail ("REFERENCEDATA.tables [Dwg_REFERENCEDATA_table*] * %" PRIu64 " num_tables", count);
+  }
+  {
+    BITCODE_BLL value;
+    if (dwg_dynapi_entity_value (referencedata, "REFERENCEDATA", "value", &value, NULL)
+        && value == referencedata->value)
+      pass ();
+    else
+      fail ("REFERENCEDATA.value [BLL] " FORMAT_BLL " != " FORMAT_BLL "", referencedata->value, value);
+    if (dwg_dynapi_entity_set_value (referencedata, "REFERENCEDATA", "value", &value, 0)
+        && value == referencedata->value)
+      pass ();
+    else
+      fail ("REFERENCEDATA.value [BLL] set+1 " FORMAT_BLL " != " FORMAT_BLL "", referencedata->value, value);
+    referencedata->value--;
+  }
+  if (failed && (is_class_unstable ("REFERENCEDATA") || is_class_debugging ("REFERENCEDATA")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "REFERENCEDATA", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_RENDERENTRY (const Dwg_Object *obj)
 {
   int error = 0;
@@ -60840,6 +64381,118 @@ static int test_SKYLIGHT_BACKGROUND (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_SMARTCENTERACTIONBODY (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_SMARTCENTERACTIONBODY *restrict smartcenteractionbody = obj->tio.object->tio.SMARTCENTERACTIONBODY;
+  failed = 0;
+  if (!obj_obj || !smartcenteractionbody)
+    {
+      fail ("NULL SMARTCENTERACTIONBODY");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "aab_version", &aab_version, NULL)
+        && aab_version == smartcenteractionbody->aab_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODY.aab_version [BL] %u != %u", smartcenteractionbody->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "aab_version", &aab_version, 0)
+        && aab_version == smartcenteractionbody->aab_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODY.aab_version [BL] set+1 %u != %u", smartcenteractionbody->aab_version, aab_version);
+    smartcenteractionbody->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "class_version", &class_version, NULL)
+        && class_version == smartcenteractionbody->class_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODY.class_version [BS] %hu != %hu", smartcenteractionbody->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "class_version", &class_version, 0)
+        && class_version == smartcenteractionbody->class_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODY.class_version [BS] set+1 %hu != %hu", smartcenteractionbody->class_version, class_version);
+    smartcenteractionbody->class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "parent", &parent, NULL)
+        && !memcmp (&parent, &smartcenteractionbody->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("SMARTCENTERACTIONBODY.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("SMARTCENTERACTIONBODY") || is_class_debugging ("SMARTCENTERACTIONBODY")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "SMARTCENTERACTIONBODY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_SMARTCENTERACTIONBODYBASE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_SMARTCENTERACTIONBODYBASE *restrict smartcenteractionbodybase = obj->tio.object->tio.SMARTCENTERACTIONBODYBASE;
+  failed = 0;
+  if (!obj_obj || !smartcenteractionbodybase)
+    {
+      fail ("NULL SMARTCENTERACTIONBODYBASE");
+      return 1;
+    }
+  {
+    BITCODE_BL aab_version;
+    if (dwg_dynapi_entity_value (smartcenteractionbodybase, "SMARTCENTERACTIONBODYBASE", "aab_version", &aab_version, NULL)
+        && aab_version == smartcenteractionbodybase->aab_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODYBASE.aab_version [BL] %u != %u", smartcenteractionbodybase->aab_version, aab_version);
+    aab_version++;
+    if (dwg_dynapi_entity_set_value (smartcenteractionbodybase, "SMARTCENTERACTIONBODYBASE", "aab_version", &aab_version, 0)
+        && aab_version == smartcenteractionbodybase->aab_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODYBASE.aab_version [BL] set+1 %u != %u", smartcenteractionbodybase->aab_version, aab_version);
+    smartcenteractionbodybase->aab_version--;
+  }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (smartcenteractionbodybase, "SMARTCENTERACTIONBODYBASE", "class_version", &class_version, NULL)
+        && class_version == smartcenteractionbodybase->class_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODYBASE.class_version [BS] %hu != %hu", smartcenteractionbodybase->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (smartcenteractionbodybase, "SMARTCENTERACTIONBODYBASE", "class_version", &class_version, 0)
+        && class_version == smartcenteractionbodybase->class_version)
+      pass ();
+    else
+      fail ("SMARTCENTERACTIONBODYBASE.class_version [BS] set+1 %hu != %hu", smartcenteractionbodybase->class_version, class_version);
+    smartcenteractionbodybase->class_version--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (smartcenteractionbodybase, "SMARTCENTERACTIONBODYBASE", "parent", &parent, NULL)
+        && !memcmp (&parent, &smartcenteractionbodybase->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("SMARTCENTERACTIONBODYBASE.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("SMARTCENTERACTIONBODYBASE") || is_class_debugging ("SMARTCENTERACTIONBODYBASE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "SMARTCENTERACTIONBODYBASE", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_SOLID_BACKGROUND (const Dwg_Object *obj)
 {
   int error = 0;
@@ -62165,6 +65818,174 @@ static int test_SUNSTUDY (const Dwg_Object *obj)
   if (failed && (is_class_unstable ("SUNSTUDY") || is_class_debugging ("SUNSTUDY")))
     {
       ok ("%s failed %d tests (TODO unstable)", "SUNSTUDY", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_SYMODELSPACEVIEWSELSET (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_SYMODELSPACEVIEWSELSET *restrict symodelspaceviewselset = obj->tio.object->tio.SYMODELSPACEVIEWSELSET;
+  failed = 0;
+  if (!obj_obj || !symodelspaceviewselset)
+    {
+      fail ("NULL SYMODELSPACEVIEWSELSET");
+      return 1;
+    }
+  {
+    BITCODE_BS class_version;
+    if (dwg_dynapi_entity_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "class_version", &class_version, NULL)
+        && class_version == symodelspaceviewselset->class_version)
+      pass ();
+    else
+      fail ("SYMODELSPACEVIEWSELSET.class_version [BS] %hu != %hu", symodelspaceviewselset->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "class_version", &class_version, 0)
+        && class_version == symodelspaceviewselset->class_version)
+      pass ();
+    else
+      fail ("SYMODELSPACEVIEWSELSET.class_version [BS] set+1 %hu != %hu", symodelspaceviewselset->class_version, class_version);
+    symodelspaceviewselset->class_version--;
+  }
+  {
+    BITCODE_BL num_selected_obj_ids;
+    if (dwg_dynapi_entity_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "num_selected_obj_ids", &num_selected_obj_ids, NULL)
+        && num_selected_obj_ids == symodelspaceviewselset->num_selected_obj_ids)
+      pass ();
+    else
+      fail ("SYMODELSPACEVIEWSELSET.num_selected_obj_ids [BL] %u != %u", symodelspaceviewselset->num_selected_obj_ids, num_selected_obj_ids);
+    num_selected_obj_ids++;
+    if (dwg_dynapi_entity_set_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "num_selected_obj_ids", &num_selected_obj_ids, 0)
+        && num_selected_obj_ids == symodelspaceviewselset->num_selected_obj_ids)
+      pass ();
+    else
+      fail ("SYMODELSPACEVIEWSELSET.num_selected_obj_ids [BL] set+1 %u != %u", symodelspaceviewselset->num_selected_obj_ids, num_selected_obj_ids);
+    symodelspaceviewselset->num_selected_obj_ids--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "parent", &parent, NULL)
+        && !memcmp (&parent, &symodelspaceviewselset->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("SYMODELSPACEVIEWSELSET.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H* selected_obj_ids;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "num_selected_obj_ids", &count, NULL)
+        && dwg_dynapi_entity_value (symodelspaceviewselset, "SYMODELSPACEVIEWSELSET", "selected_obj_ids", &selected_obj_ids, NULL)
+        && selected_obj_ids == symodelspaceviewselset->selected_obj_ids)
+      pass ();
+    else
+      fail ("SYMODELSPACEVIEWSELSET.selected_obj_ids [H*] * %u num_selected_obj_ids", count);
+  }
+  if (failed && (is_class_unstable ("SYMODELSPACEVIEWSELSET") || is_class_debugging ("SYMODELSPACEVIEWSELSET")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "SYMODELSPACEVIEWSELSET", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_SYNERGYBULLETIN (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_SYNERGYBULLETIN *restrict synergybulletin = obj->tio.object->tio.SYNERGYBULLETIN;
+  failed = 0;
+  if (!obj_obj || !synergybulletin)
+    {
+      fail ("NULL SYNERGYBULLETIN");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (synergybulletin, "SYNERGYBULLETIN", "parent", &parent, NULL)
+        && !memcmp (&parent, &synergybulletin->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("SYNERGYBULLETIN.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("SYNERGYBULLETIN") || is_class_debugging ("SYNERGYBULLETIN")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "SYNERGYBULLETIN", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_SYNERGYMAPPINGS (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_SYNERGYMAPPINGS *restrict synergymappings = obj->tio.object->tio.SYNERGYMAPPINGS;
+  failed = 0;
+  if (!obj_obj || !synergymappings)
+    {
+      fail ("NULL SYNERGYMAPPINGS");
+      return 1;
+    }
+  {
+    Dwg_SYNERGYMAPPINGS_layer* layer_mappings;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "num_layer_mappings", &count, NULL)
+        && dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "layer_mappings", &layer_mappings, NULL)
+        && layer_mappings == synergymappings->layer_mappings)
+      pass ();
+    else
+      fail ("SYNERGYMAPPINGS.layer_mappings [Dwg_SYNERGYMAPPINGS_layer*] * %u num_layer_mappings", count);
+  }
+  {
+    BITCODE_BL num_layer_mappings;
+    if (dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "num_layer_mappings", &num_layer_mappings, NULL)
+        && num_layer_mappings == synergymappings->num_layer_mappings)
+      pass ();
+    else
+      fail ("SYNERGYMAPPINGS.num_layer_mappings [BL] %u != %u", synergymappings->num_layer_mappings, num_layer_mappings);
+    num_layer_mappings++;
+    if (dwg_dynapi_entity_set_value (synergymappings, "SYNERGYMAPPINGS", "num_layer_mappings", &num_layer_mappings, 0)
+        && num_layer_mappings == synergymappings->num_layer_mappings)
+      pass ();
+    else
+      fail ("SYNERGYMAPPINGS.num_layer_mappings [BL] set+1 %u != %u", synergymappings->num_layer_mappings, num_layer_mappings);
+    synergymappings->num_layer_mappings--;
+  }
+  {
+    BITCODE_BL num_sheet_mappings;
+    if (dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "num_sheet_mappings", &num_sheet_mappings, NULL)
+        && num_sheet_mappings == synergymappings->num_sheet_mappings)
+      pass ();
+    else
+      fail ("SYNERGYMAPPINGS.num_sheet_mappings [BL] %u != %u", synergymappings->num_sheet_mappings, num_sheet_mappings);
+    num_sheet_mappings++;
+    if (dwg_dynapi_entity_set_value (synergymappings, "SYNERGYMAPPINGS", "num_sheet_mappings", &num_sheet_mappings, 0)
+        && num_sheet_mappings == synergymappings->num_sheet_mappings)
+      pass ();
+    else
+      fail ("SYNERGYMAPPINGS.num_sheet_mappings [BL] set+1 %u != %u", synergymappings->num_sheet_mappings, num_sheet_mappings);
+    synergymappings->num_sheet_mappings--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "parent", &parent, NULL)
+        && !memcmp (&parent, &synergymappings->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("SYNERGYMAPPINGS.parent [struct _dwg_object_object*]");
+  }
+  {
+    Dwg_SYNERGYMAPPINGS_sheet* sheet_mappings;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "num_sheet_mappings", &count, NULL)
+        && dwg_dynapi_entity_value (synergymappings, "SYNERGYMAPPINGS", "sheet_mappings", &sheet_mappings, NULL)
+        && sheet_mappings == synergymappings->sheet_mappings)
+      pass ();
+    else
+      fail ("SYNERGYMAPPINGS.sheet_mappings [Dwg_SYNERGYMAPPINGS_sheet*] * %u num_sheet_mappings", count);
+  }
+  if (failed && (is_class_unstable ("SYNERGYMAPPINGS") || is_class_debugging ("SYNERGYMAPPINGS")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "SYNERGYMAPPINGS", failed);
       failed = 0;
     }
   return failed;
@@ -63733,6 +67554,843 @@ static int test_VIEW (const Dwg_Object *obj)
   if (failed && (is_class_unstable ("VIEW") || is_class_debugging ("VIEW")))
     {
       ok ("%s failed %d tests (TODO unstable)", "VIEW", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPCUTDEFINITION (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPCUTDEFINITION *restrict viewrepcutdefinition = obj->tio.object->tio.VIEWREPCUTDEFINITION;
+  failed = 0;
+  if (!obj_obj || !viewrepcutdefinition)
+    {
+      fail ("NULL VIEWREPCUTDEFINITION");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepcutdefinition, "VIEWREPCUTDEFINITION", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepcutdefinition->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPCUTDEFINITION.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPCUTDEFINITION") || is_class_debugging ("VIEWREPCUTDEFINITION")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPCUTDEFINITION", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPDETAILDEFINITION (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPDETAILDEFINITION *restrict viewrepdetaildefinition = obj->tio.object->tio.VIEWREPDETAILDEFINITION;
+  failed = 0;
+  if (!obj_obj || !viewrepdetaildefinition)
+    {
+      fail ("NULL VIEWREPDETAILDEFINITION");
+      return 1;
+    }
+  {
+    BITCODE_BL boundary_type;
+    if (dwg_dynapi_entity_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "boundary_type", &boundary_type, NULL)
+        && boundary_type == viewrepdetaildefinition->boundary_type)
+      pass ();
+    else
+      fail ("VIEWREPDETAILDEFINITION.boundary_type [BL] %u != %u", viewrepdetaildefinition->boundary_type, boundary_type);
+    boundary_type++;
+    if (dwg_dynapi_entity_set_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "boundary_type", &boundary_type, 0)
+        && boundary_type == viewrepdetaildefinition->boundary_type)
+      pass ();
+    else
+      fail ("VIEWREPDETAILDEFINITION.boundary_type [BL] set+1 %u != %u", viewrepdetaildefinition->boundary_type, boundary_type);
+    viewrepdetaildefinition->boundary_type--;
+  }
+  {
+    BITCODE_BL flags;
+    if (dwg_dynapi_entity_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "flags", &flags, NULL)
+        && flags == viewrepdetaildefinition->flags)
+      pass ();
+    else
+      fail ("VIEWREPDETAILDEFINITION.flags [BL] %u != %u", viewrepdetaildefinition->flags, flags);
+    flags++;
+    if (dwg_dynapi_entity_set_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "flags", &flags, 0)
+        && flags == viewrepdetaildefinition->flags)
+      pass ();
+    else
+      fail ("VIEWREPDETAILDEFINITION.flags [BL] set+1 %u != %u", viewrepdetaildefinition->flags, flags);
+    viewrepdetaildefinition->flags--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepdetaildefinition, "VIEWREPDETAILDEFINITION", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepdetaildefinition->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPDETAILDEFINITION.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPDETAILDEFINITION") || is_class_debugging ("VIEWREPDETAILDEFINITION")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPDETAILDEFINITION", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPFUSIONSOURCE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPFUSIONSOURCE *restrict viewrepfusionsource = obj->tio.object->tio.VIEWREPFUSIONSOURCE;
+  failed = 0;
+  if (!obj_obj || !viewrepfusionsource)
+    {
+      fail ("NULL VIEWREPFUSIONSOURCE");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepfusionsource, "VIEWREPFUSIONSOURCE", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepfusionsource->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPFUSIONSOURCE.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPFUSIONSOURCE") || is_class_debugging ("VIEWREPFUSIONSOURCE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPFUSIONSOURCE", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPINVENTORSOURCE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPINVENTORSOURCE *restrict viewrepinventorsource = obj->tio.object->tio.VIEWREPINVENTORSOURCE;
+  failed = 0;
+  if (!obj_obj || !viewrepinventorsource)
+    {
+      fail ("NULL VIEWREPINVENTORSOURCE");
+      return 1;
+    }
+  {
+    BITCODE_BL inventor_source_flags;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "inventor_source_flags", &inventor_source_flags, NULL)
+        && inventor_source_flags == viewrepinventorsource->inventor_source_flags)
+      pass ();
+    else
+      fail ("VIEWREPINVENTORSOURCE.inventor_source_flags [BL] %u != %u", viewrepinventorsource->inventor_source_flags, inventor_source_flags);
+    inventor_source_flags++;
+    if (dwg_dynapi_entity_set_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "inventor_source_flags", &inventor_source_flags, 0)
+        && inventor_source_flags == viewrepinventorsource->inventor_source_flags)
+      pass ();
+    else
+      fail ("VIEWREPINVENTORSOURCE.inventor_source_flags [BL] set+1 %u != %u", viewrepinventorsource->inventor_source_flags, inventor_source_flags);
+    viewrepinventorsource->inventor_source_flags--;
+  }
+  {
+    BITCODE_T lod;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "lod", &lod, NULL)
+        && lod
+           ? bit_eq_T_T (lod, viewrepinventorsource->lod)
+           : !viewrepinventorsource->lod)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (lod);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->lod);
+        fail ("VIEWREPINVENTORSOURCE.lod [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, lod);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->lod);
+      }
+  }
+  {
+    BITCODE_T member_name;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "member_name", &member_name, NULL)
+        && member_name
+           ? bit_eq_T_T (member_name, viewrepinventorsource->member_name)
+           : !viewrepinventorsource->member_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (member_name);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->member_name);
+        fail ("VIEWREPINVENTORSOURCE.member_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, member_name);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->member_name);
+      }
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepinventorsource->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPINVENTORSOURCE.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_T positional_name;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "positional_name", &positional_name, NULL)
+        && positional_name
+           ? bit_eq_T_T (positional_name, viewrepinventorsource->positional_name)
+           : !viewrepinventorsource->positional_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (positional_name);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->positional_name);
+        fail ("VIEWREPINVENTORSOURCE.positional_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, positional_name);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->positional_name);
+      }
+  }
+  {
+    BITCODE_T presentation_view;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "presentation_view", &presentation_view, NULL)
+        && presentation_view
+           ? bit_eq_T_T (presentation_view, viewrepinventorsource->presentation_view)
+           : !viewrepinventorsource->presentation_view)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (presentation_view);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->presentation_view);
+        fail ("VIEWREPINVENTORSOURCE.presentation_view [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, presentation_view);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->presentation_view);
+      }
+  }
+  {
+    BITCODE_T text_18;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "text_18", &text_18, NULL)
+        && text_18
+           ? bit_eq_T_T (text_18, viewrepinventorsource->text_18)
+           : !viewrepinventorsource->text_18)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (text_18);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->text_18);
+        fail ("VIEWREPINVENTORSOURCE.text_18 [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, text_18);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->text_18);
+      }
+  }
+  {
+    BITCODE_T weldment_instance;
+    if (dwg_dynapi_entity_value (viewrepinventorsource, "VIEWREPINVENTORSOURCE", "weldment_instance", &weldment_instance, NULL)
+        && weldment_instance
+           ? bit_eq_T_T (weldment_instance, viewrepinventorsource->weldment_instance)
+           : !viewrepinventorsource->weldment_instance)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (weldment_instance);
+        char *_s2 = bit_T_to_utf8 (viewrepinventorsource->weldment_instance);
+        fail ("VIEWREPINVENTORSOURCE.weldment_instance [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, weldment_instance);
+        bit_free_T_utf8 (_s2, viewrepinventorsource->weldment_instance);
+      }
+  }
+  if (failed && (is_class_unstable ("VIEWREPINVENTORSOURCE") || is_class_debugging ("VIEWREPINVENTORSOURCE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPINVENTORSOURCE", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPMODELPLANEDEF (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPMODELPLANEDEF *restrict viewrepmodelplanedef = obj->tio.object->tio.VIEWREPMODELPLANEDEF;
+  failed = 0;
+  if (!obj_obj || !viewrepmodelplanedef)
+    {
+      fail ("NULL VIEWREPMODELPLANEDEF");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepmodelplanedef, "VIEWREPMODELPLANEDEF", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepmodelplanedef->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPMODELPLANEDEF.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPMODELPLANEDEF") || is_class_debugging ("VIEWREPMODELPLANEDEF")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPMODELPLANEDEF", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPMODELSPACESOURCE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPMODELSPACESOURCE *restrict viewrepmodelspacesource = obj->tio.object->tio.VIEWREPMODELSPACESOURCE;
+  failed = 0;
+  if (!obj_obj || !viewrepmodelspacesource)
+    {
+      fail ("NULL VIEWREPMODELSPACESOURCE");
+      return 1;
+    }
+  {
+    Dwg_VIEWREPMODELSPACESOURCE_bodyrecord* body_records;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_body_records", &count, NULL)
+        && dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "body_records", &body_records, NULL)
+        && body_records == viewrepmodelspacesource->body_records)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.body_records [Dwg_VIEWREPMODELSPACESOURCE_bodyrecord*] * %u num_body_records", count);
+  }
+  {
+    BITCODE_B has_body_occ_snapshot;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "has_body_occ_snapshot", &has_body_occ_snapshot, NULL)
+        && has_body_occ_snapshot == viewrepmodelspacesource->has_body_occ_snapshot)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.has_body_occ_snapshot [B] " FORMAT_B " != " FORMAT_B "", viewrepmodelspacesource->has_body_occ_snapshot, has_body_occ_snapshot);
+    has_body_occ_snapshot++;
+    if (dwg_dynapi_entity_set_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "has_body_occ_snapshot", &has_body_occ_snapshot, 0)
+        && has_body_occ_snapshot == viewrepmodelspacesource->has_body_occ_snapshot)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.has_body_occ_snapshot [B] set+1 " FORMAT_B " != " FORMAT_B "", viewrepmodelspacesource->has_body_occ_snapshot, has_body_occ_snapshot);
+    viewrepmodelspacesource->has_body_occ_snapshot--;
+  }
+  {
+    Dwg_VIEWREPMODELSPACESOURCE_item* items;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_items", &count, NULL)
+        && dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "items", &items, NULL)
+        && items == viewrepmodelspacesource->items)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.items [Dwg_VIEWREPMODELSPACESOURCE_item*] * %u num_items", count);
+  }
+  {
+    BITCODE_BL num_body_records;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_body_records", &num_body_records, NULL)
+        && num_body_records == viewrepmodelspacesource->num_body_records)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_body_records [BL] %u != %u", viewrepmodelspacesource->num_body_records, num_body_records);
+    num_body_records++;
+    if (dwg_dynapi_entity_set_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_body_records", &num_body_records, 0)
+        && num_body_records == viewrepmodelspacesource->num_body_records)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_body_records [BL] set+1 %u != %u", viewrepmodelspacesource->num_body_records, num_body_records);
+    viewrepmodelspacesource->num_body_records--;
+  }
+  {
+    BITCODE_BL num_items;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_items", &num_items, NULL)
+        && num_items == viewrepmodelspacesource->num_items)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_items [BL] %u != %u", viewrepmodelspacesource->num_items, num_items);
+    num_items++;
+    if (dwg_dynapi_entity_set_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_items", &num_items, 0)
+        && num_items == viewrepmodelspacesource->num_items)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_items [BL] set+1 %u != %u", viewrepmodelspacesource->num_items, num_items);
+    viewrepmodelspacesource->num_items--;
+  }
+  {
+    BITCODE_BL num_occurrences;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_occurrences", &num_occurrences, NULL)
+        && num_occurrences == viewrepmodelspacesource->num_occurrences)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_occurrences [BL] %u != %u", viewrepmodelspacesource->num_occurrences, num_occurrences);
+    num_occurrences++;
+    if (dwg_dynapi_entity_set_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_occurrences", &num_occurrences, 0)
+        && num_occurrences == viewrepmodelspacesource->num_occurrences)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_occurrences [BL] set+1 %u != %u", viewrepmodelspacesource->num_occurrences, num_occurrences);
+    viewrepmodelspacesource->num_occurrences--;
+  }
+  {
+    BITCODE_BL num_sel_sets;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_sel_sets", &num_sel_sets, NULL)
+        && num_sel_sets == viewrepmodelspacesource->num_sel_sets)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_sel_sets [BL] %u != %u", viewrepmodelspacesource->num_sel_sets, num_sel_sets);
+    num_sel_sets++;
+    if (dwg_dynapi_entity_set_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_sel_sets", &num_sel_sets, 0)
+        && num_sel_sets == viewrepmodelspacesource->num_sel_sets)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.num_sel_sets [BL] set+1 %u != %u", viewrepmodelspacesource->num_sel_sets, num_sel_sets);
+    viewrepmodelspacesource->num_sel_sets--;
+  }
+  {
+    Dwg_VIEWREPMODELSPACESOURCE_occurrence* occurrences;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_occurrences", &count, NULL)
+        && dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "occurrences", &occurrences, NULL)
+        && occurrences == viewrepmodelspacesource->occurrences)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.occurrences [Dwg_VIEWREPMODELSPACESOURCE_occurrence*] * %u num_occurrences", count);
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepmodelspacesource->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPMODELSPACESOURCE.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_H* sel_sets;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "num_sel_sets", &count, NULL)
+        && dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "sel_sets", &sel_sets, NULL)
+        && sel_sets == viewrepmodelspacesource->sel_sets)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.sel_sets [H*] * %u num_sel_sets", count);
+  }
+  {
+    BITCODE_BS version_num;
+    if (dwg_dynapi_entity_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "version_num", &version_num, NULL)
+        && version_num == viewrepmodelspacesource->version_num)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.version_num [BS] %hu != %hu", viewrepmodelspacesource->version_num, version_num);
+    version_num++;
+    if (dwg_dynapi_entity_set_value (viewrepmodelspacesource, "VIEWREPMODELSPACESOURCE", "version_num", &version_num, 0)
+        && version_num == viewrepmodelspacesource->version_num)
+      pass ();
+    else
+      fail ("VIEWREPMODELSPACESOURCE.version_num [BS] set+1 %hu != %hu", viewrepmodelspacesource->version_num, version_num);
+    viewrepmodelspacesource->version_num--;
+  }
+  if (failed && (is_class_unstable ("VIEWREPMODELSPACESOURCE") || is_class_debugging ("VIEWREPMODELSPACESOURCE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPMODELSPACESOURCE", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPORIENTATION (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPORIENTATION *restrict viewreporientation = obj->tio.object->tio.VIEWREPORIENTATION;
+  failed = 0;
+  if (!obj_obj || !viewreporientation)
+    {
+      fail ("NULL VIEWREPORIENTATION");
+      return 1;
+    }
+  {
+    BITCODE_3BD eye;
+    if (dwg_dynapi_entity_value (viewreporientation, "VIEWREPORIENTATION", "eye", &eye, NULL)
+        && !memcmp (&eye, &viewreporientation->eye, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("VIEWREPORIENTATION.eye [3BD]");
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewreporientation, "VIEWREPORIENTATION", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewreporientation->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPORIENTATION.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_3BD point_18;
+    if (dwg_dynapi_entity_value (viewreporientation, "VIEWREPORIENTATION", "point_18", &point_18, NULL)
+        && !memcmp (&point_18, &viewreporientation->point_18, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("VIEWREPORIENTATION.point_18 [3BD]");
+  }
+  {
+    BITCODE_3BD up_vector;
+    if (dwg_dynapi_entity_value (viewreporientation, "VIEWREPORIENTATION", "up_vector", &up_vector, NULL)
+        && !memcmp (&up_vector, &viewreporientation->up_vector, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("VIEWREPORIENTATION.up_vector [3BD]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPORIENTATION") || is_class_debugging ("VIEWREPORIENTATION")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPORIENTATION", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPORIENTATIONDEF (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPORIENTATIONDEF *restrict viewreporientationdef = obj->tio.object->tio.VIEWREPORIENTATIONDEF;
+  failed = 0;
+  if (!obj_obj || !viewreporientationdef)
+    {
+      fail ("NULL VIEWREPORIENTATIONDEF");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewreporientationdef, "VIEWREPORIENTATIONDEF", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewreporientationdef->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPORIENTATIONDEF.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPORIENTATIONDEF") || is_class_debugging ("VIEWREPORIENTATIONDEF")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPORIENTATIONDEF", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPPROJECTIONDEF (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPPROJECTIONDEF *restrict viewrepprojectiondef = obj->tio.object->tio.VIEWREPPROJECTIONDEF;
+  failed = 0;
+  if (!obj_obj || !viewrepprojectiondef)
+    {
+      fail ("NULL VIEWREPPROJECTIONDEF");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepprojectiondef, "VIEWREPPROJECTIONDEF", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepprojectiondef->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPPROJECTIONDEF.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPPROJECTIONDEF") || is_class_debugging ("VIEWREPPROJECTIONDEF")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPPROJECTIONDEF", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPSECTIONDEFINITION (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPSECTIONDEFINITION *restrict viewrepsectiondefinition = obj->tio.object->tio.VIEWREPSECTIONDEFINITION;
+  failed = 0;
+  if (!obj_obj || !viewrepsectiondefinition)
+    {
+      fail ("NULL VIEWREPSECTIONDEFINITION");
+      return 1;
+    }
+  {
+    BITCODE_BL constrain_to;
+    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "constrain_to", &constrain_to, NULL)
+        && constrain_to == viewrepsectiondefinition->constrain_to)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.constrain_to [BL] %u != %u", viewrepsectiondefinition->constrain_to, constrain_to);
+    constrain_to++;
+    if (dwg_dynapi_entity_set_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "constrain_to", &constrain_to, 0)
+        && constrain_to == viewrepsectiondefinition->constrain_to)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.constrain_to [BL] set+1 %u != %u", viewrepsectiondefinition->constrain_to, constrain_to);
+    viewrepsectiondefinition->constrain_to--;
+  }
+  {
+    BITCODE_BD depth;
+    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "depth", &depth, NULL)
+        && depth == viewrepsectiondefinition->depth)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.depth [BD] %g != %g", viewrepsectiondefinition->depth, depth);
+    depth++;
+    if (dwg_dynapi_entity_set_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "depth", &depth, 0)
+        && depth == viewrepsectiondefinition->depth)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.depth [BD] set+1 %g != %g", viewrepsectiondefinition->depth, depth);
+    viewrepsectiondefinition->depth--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepsectiondefinition->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPSECTIONDEFINITION.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BL participation;
+    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "participation", &participation, NULL)
+        && participation == viewrepsectiondefinition->participation)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.participation [BL] %u != %u", viewrepsectiondefinition->participation, participation);
+    participation++;
+    if (dwg_dynapi_entity_set_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "participation", &participation, 0)
+        && participation == viewrepsectiondefinition->participation)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.participation [BL] set+1 %u != %u", viewrepsectiondefinition->participation, participation);
+    viewrepsectiondefinition->participation--;
+  }
+  {
+    BITCODE_BL unknown_18;
+    if (dwg_dynapi_entity_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "unknown_18", &unknown_18, NULL)
+        && unknown_18 == viewrepsectiondefinition->unknown_18)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.unknown_18 [BL] %u != %u", viewrepsectiondefinition->unknown_18, unknown_18);
+    unknown_18++;
+    if (dwg_dynapi_entity_set_value (viewrepsectiondefinition, "VIEWREPSECTIONDEFINITION", "unknown_18", &unknown_18, 0)
+        && unknown_18 == viewrepsectiondefinition->unknown_18)
+      pass ();
+    else
+      fail ("VIEWREPSECTIONDEFINITION.unknown_18 [BL] set+1 %u != %u", viewrepsectiondefinition->unknown_18, unknown_18);
+    viewrepsectiondefinition->unknown_18--;
+  }
+  if (failed && (is_class_unstable ("VIEWREPSECTIONDEFINITION") || is_class_debugging ("VIEWREPSECTIONDEFINITION")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPSECTIONDEFINITION", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPSOURCE (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPSOURCE *restrict viewrepsource = obj->tio.object->tio.VIEWREPSOURCE;
+  failed = 0;
+  if (!obj_obj || !viewrepsource)
+    {
+      fail ("NULL VIEWREPSOURCE");
+      return 1;
+    }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepsource, "VIEWREPSOURCE", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepsource->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPSOURCE.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPSOURCE") || is_class_debugging ("VIEWREPSOURCE")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPSOURCE", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPSOURCEMGR (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPSOURCEMGR *restrict viewrepsourcemgr = obj->tio.object->tio.VIEWREPSOURCEMGR;
+  failed = 0;
+  if (!obj_obj || !viewrepsourcemgr)
+    {
+      fail ("NULL VIEWREPSOURCEMGR");
+      return 1;
+    }
+  {
+    BITCODE_B has_model_space_source;
+    if (dwg_dynapi_entity_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "has_model_space_source", &has_model_space_source, NULL)
+        && has_model_space_source == viewrepsourcemgr->has_model_space_source)
+      pass ();
+    else
+      fail ("VIEWREPSOURCEMGR.has_model_space_source [B] " FORMAT_B " != " FORMAT_B "", viewrepsourcemgr->has_model_space_source, has_model_space_source);
+    has_model_space_source++;
+    if (dwg_dynapi_entity_set_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "has_model_space_source", &has_model_space_source, 0)
+        && has_model_space_source == viewrepsourcemgr->has_model_space_source)
+      pass ();
+    else
+      fail ("VIEWREPSOURCEMGR.has_model_space_source [B] set+1 " FORMAT_B " != " FORMAT_B "", viewrepsourcemgr->has_model_space_source, has_model_space_source);
+    viewrepsourcemgr->has_model_space_source--;
+  }
+  {
+    BITCODE_H* inventor_source_ids;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "num_inventor_source_ids", &count, NULL)
+        && dwg_dynapi_entity_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "inventor_source_ids", &inventor_source_ids, NULL)
+        && inventor_source_ids == viewrepsourcemgr->inventor_source_ids)
+      pass ();
+    else
+      fail ("VIEWREPSOURCEMGR.inventor_source_ids [H*] * %u num_inventor_source_ids", count);
+  }
+  {
+    BITCODE_H model_space_source_id;
+    if (dwg_dynapi_entity_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "model_space_source_id", &model_space_source_id, NULL)
+        && !memcmp (&model_space_source_id, &viewrepsourcemgr->model_space_source_id, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("VIEWREPSOURCEMGR.model_space_source_id [H]");
+  }
+  {
+    BITCODE_BL num_inventor_source_ids;
+    if (dwg_dynapi_entity_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "num_inventor_source_ids", &num_inventor_source_ids, NULL)
+        && num_inventor_source_ids == viewrepsourcemgr->num_inventor_source_ids)
+      pass ();
+    else
+      fail ("VIEWREPSOURCEMGR.num_inventor_source_ids [BL] %u != %u", viewrepsourcemgr->num_inventor_source_ids, num_inventor_source_ids);
+    num_inventor_source_ids++;
+    if (dwg_dynapi_entity_set_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "num_inventor_source_ids", &num_inventor_source_ids, 0)
+        && num_inventor_source_ids == viewrepsourcemgr->num_inventor_source_ids)
+      pass ();
+    else
+      fail ("VIEWREPSOURCEMGR.num_inventor_source_ids [BL] set+1 %u != %u", viewrepsourcemgr->num_inventor_source_ids, num_inventor_source_ids);
+    viewrepsourcemgr->num_inventor_source_ids--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepsourcemgr, "VIEWREPSOURCEMGR", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepsourcemgr->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPSOURCEMGR.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("VIEWREPSOURCEMGR") || is_class_debugging ("VIEWREPSOURCEMGR")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPSOURCEMGR", failed);
+      failed = 0;
+    }
+  return failed;
+}
+static int test_VIEWREPSTANDARD (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_VIEWREPSTANDARD *restrict viewrepstandard = obj->tio.object->tio.VIEWREPSTANDARD;
+  failed = 0;
+  if (!obj_obj || !viewrepstandard)
+    {
+      fail ("NULL VIEWREPSTANDARD");
+      return 1;
+    }
+  {
+    BITCODE_BL circular_thread_edge_display_type;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "circular_thread_edge_display_type", &circular_thread_edge_display_type, NULL)
+        && circular_thread_edge_display_type == viewrepstandard->circular_thread_edge_display_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.circular_thread_edge_display_type [BL] %u != %u", viewrepstandard->circular_thread_edge_display_type, circular_thread_edge_display_type);
+    circular_thread_edge_display_type++;
+    if (dwg_dynapi_entity_set_value (viewrepstandard, "VIEWREPSTANDARD", "circular_thread_edge_display_type", &circular_thread_edge_display_type, 0)
+        && circular_thread_edge_display_type == viewrepstandard->circular_thread_edge_display_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.circular_thread_edge_display_type [BL] set+1 %u != %u", viewrepstandard->circular_thread_edge_display_type, circular_thread_edge_display_type);
+    viewrepstandard->circular_thread_edge_display_type--;
+  }
+  {
+    BITCODE_BL dpi_resolution_type;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "dpi_resolution_type", &dpi_resolution_type, NULL)
+        && dpi_resolution_type == viewrepstandard->dpi_resolution_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.dpi_resolution_type [BL] %u != %u", viewrepstandard->dpi_resolution_type, dpi_resolution_type);
+    dpi_resolution_type++;
+    if (dwg_dynapi_entity_set_value (viewrepstandard, "VIEWREPSTANDARD", "dpi_resolution_type", &dpi_resolution_type, 0)
+        && dpi_resolution_type == viewrepstandard->dpi_resolution_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.dpi_resolution_type [BL] set+1 %u != %u", viewrepstandard->dpi_resolution_type, dpi_resolution_type);
+    viewrepstandard->dpi_resolution_type--;
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "parent", &parent, NULL)
+        && !memcmp (&parent, &viewrepstandard->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("VIEWREPSTANDARD.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BL preview_display_type;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "preview_display_type", &preview_display_type, NULL)
+        && preview_display_type == viewrepstandard->preview_display_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.preview_display_type [BL] %u != %u", viewrepstandard->preview_display_type, preview_display_type);
+    preview_display_type++;
+    if (dwg_dynapi_entity_set_value (viewrepstandard, "VIEWREPSTANDARD", "preview_display_type", &preview_display_type, 0)
+        && preview_display_type == viewrepstandard->preview_display_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.preview_display_type [BL] set+1 %u != %u", viewrepstandard->preview_display_type, preview_display_type);
+    viewrepstandard->preview_display_type--;
+  }
+  {
+    BITCODE_BL projection_type;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "projection_type", &projection_type, NULL)
+        && projection_type == viewrepstandard->projection_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.projection_type [BL] %u != %u", viewrepstandard->projection_type, projection_type);
+    projection_type++;
+    if (dwg_dynapi_entity_set_value (viewrepstandard, "VIEWREPSTANDARD", "projection_type", &projection_type, 0)
+        && projection_type == viewrepstandard->projection_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.projection_type [BL] set+1 %u != %u", viewrepstandard->projection_type, projection_type);
+    viewrepstandard->projection_type--;
+  }
+  {
+    BITCODE_BL section_thread_end_display_type;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "section_thread_end_display_type", &section_thread_end_display_type, NULL)
+        && section_thread_end_display_type == viewrepstandard->section_thread_end_display_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.section_thread_end_display_type [BL] %u != %u", viewrepstandard->section_thread_end_display_type, section_thread_end_display_type);
+    section_thread_end_display_type++;
+    if (dwg_dynapi_entity_set_value (viewrepstandard, "VIEWREPSTANDARD", "section_thread_end_display_type", &section_thread_end_display_type, 0)
+        && section_thread_end_display_type == viewrepstandard->section_thread_end_display_type)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.section_thread_end_display_type [BL] set+1 %u != %u", viewrepstandard->section_thread_end_display_type, section_thread_end_display_type);
+    viewrepstandard->section_thread_end_display_type--;
+  }
+  {
+    BITCODE_BL synergy_version;
+    if (dwg_dynapi_entity_value (viewrepstandard, "VIEWREPSTANDARD", "synergy_version", &synergy_version, NULL)
+        && synergy_version == viewrepstandard->synergy_version)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.synergy_version [BL] %u != %u", viewrepstandard->synergy_version, synergy_version);
+    synergy_version++;
+    if (dwg_dynapi_entity_set_value (viewrepstandard, "VIEWREPSTANDARD", "synergy_version", &synergy_version, 0)
+        && synergy_version == viewrepstandard->synergy_version)
+      pass ();
+    else
+      fail ("VIEWREPSTANDARD.synergy_version [BL] set+1 %u != %u", viewrepstandard->synergy_version, synergy_version);
+    viewrepstandard->synergy_version--;
+  }
+  if (failed && (is_class_unstable ("VIEWREPSTANDARD") || is_class_debugging ("VIEWREPSTANDARD")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "VIEWREPSTANDARD", failed);
       failed = 0;
     }
   return failed;
@@ -67163,6 +71821,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_DIMENSION_ORDINATE(obj);
   else  if (obj->fixedtype == DWG_TYPE_DIMENSION_RADIUS)
     error += test_DIMENSION_RADIUS(obj);
+  else  if (obj->fixedtype == DWG_TYPE_DRAWINGVIEW)
+    error += test_DRAWINGVIEW(obj);
   else  if (obj->fixedtype == DWG_TYPE_DWFUNDERLAY)
     error += test_DWFUNDERLAY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ELLIPSE)
@@ -67301,6 +71961,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_VERTEX_PFACE_FACE(obj);
   else  if (obj->fixedtype == DWG_TYPE_VIEWPORT)
     error += test_VIEWPORT(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPIMAGE)
+    error += test_VIEWREPIMAGE(obj);
   else  if (obj->fixedtype == DWG_TYPE_VISIBILITYGRIPENTITY)
     error += test_VISIBILITYGRIPENTITY(obj);
   else  if (obj->fixedtype == DWG_TYPE_VISIBILITYPARAMETERENTITY)
@@ -67381,6 +72043,14 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCARRAYMODIFYACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCASMBODYACTIONPARAM)
     error += test_ASSOCASMBODYACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBALLOONACTIONBODY)
+    error += test_ASSOCBALLOONACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBENDIDACTIONBODY)
+    error += test_ASSOCBENDIDACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBENDNODEACTIONBODY)
+    error += test_ASSOCBENDNODEACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBENDTABLEACTIONBODY)
+    error += test_ASSOCBENDTABLEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY)
     error += test_ASSOCBLENDSURFACEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM)
@@ -67401,6 +72071,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCEXTRUDEDSURFACEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCFACEACTIONPARAM)
     error += test_ASSOCFACEACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCFDMLEADERACTIONBODY)
+    error += test_ASSOCFDMLEADERACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY)
     error += test_ASSOCFILLETSURFACEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCGEOMDEPENDENCY)
@@ -67421,6 +72093,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCORDINATEDIMACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM)
     error += test_ASSOCOSNAPPOINTREFACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCPARTSLISTACTIONBODY)
+    error += test_ASSOCPARTSLISTACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY)
     error += test_ASSOCPATCHSURFACEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCPATHACTIONPARAM)
@@ -67431,6 +72105,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCPLANESURFACEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCPOINTREFACTIONPARAM)
     error += test_ASSOCPOINTREFACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCREFTABLEACTIONBODY)
+    error += test_ASSOCREFTABLEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY)
     error += test_ASSOCRESTOREENTITYSTATEACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY)
@@ -67447,6 +72123,22 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCVARIABLE(obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCVERTEXACTIONPARAM)
     error += test_ASSOCVERTEXACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWBORDERACTIONPARAM)
+    error += test_ASSOCVIEWBORDERACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWLABELACTIONPARAM)
+    error += test_ASSOCVIEWLABELACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPACTIONBODY)
+    error += test_ASSOCVIEWREPACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPACTIONPARAM)
+    error += test_ASSOCVIEWREPACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM)
+    error += test_ASSOCVIEWREPHATCHACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPHATCHMANAGER)
+    error += test_ASSOCVIEWREPHATCHMANAGER(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM)
+    error += test_ASSOCVIEWSTYLEACTIONPARAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM)
+    error += test_ASSOCVIEWSYMBOLACTIONPARAM(obj);
   else  if (obj->fixedtype == DWG_TYPE_BLKREFOBJECTCONTEXTDATA)
     error += test_BLKREFOBJECTCONTEXTDATA(obj);
   else  if (obj->fixedtype == DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER)
@@ -67537,6 +72229,12 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_BREAKPOINTREF(obj);
   else  if (obj->fixedtype == DWG_TYPE_CELLSTYLEMAP)
     error += test_CELLSTYLEMAP(obj);
+  else  if (obj->fixedtype == DWG_TYPE_CENTERLINEACTIONBODY)
+    error += test_CENTERLINEACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_CENTERMARKACTIONBODY)
+    error += test_CENTERMARKACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_CENTERMARKPATTERNACTIONBODY)
+    error += test_CENTERMARKPATTERNACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_CONTEXTDATAMANAGER)
     error += test_CONTEXTDATAMANAGER(obj);
   else  if (obj->fixedtype == DWG_TYPE_CSACDOCUMENTOPTIONS)
@@ -67571,6 +72269,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_DYNAMICBLOCKPROXYNODE(obj);
   else  if (obj->fixedtype == DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER)
     error += test_DYNAMICBLOCKPURGEPREVENTER(obj);
+  else  if (obj->fixedtype == DWG_TYPE_EDGEEXTENSIONACTIONBODY)
+    error += test_EDGEEXTENSIONACTIONBODY(obj);
   else  if (obj->fixedtype == DWG_TYPE_EVALUATION_GRAPH)
     error += test_EVALUATION_GRAPH(obj);
   else  if (obj->fixedtype == DWG_TYPE_FCFOBJECTCONTEXTDATA)
@@ -67579,6 +72279,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_FIELD(obj);
   else  if (obj->fixedtype == DWG_TYPE_FIELDLIST)
     error += test_FIELDLIST(obj);
+  else  if (obj->fixedtype == DWG_TYPE_FUSIONBULLETIN)
+    error += test_FUSIONBULLETIN(obj);
   else  if (obj->fixedtype == DWG_TYPE_GEODATA)
     error += test_GEODATA(obj);
   else  if (obj->fixedtype == DWG_TYPE_GRADIENT_BACKGROUND)
@@ -67615,6 +72317,18 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_LIGHTLIST(obj);
   else  if (obj->fixedtype == DWG_TYPE_LONG_TRANSACTION)
     error += test_LONG_TRANSACTION(obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSCOMPOUNDCOMPONENT)
+    error += test_LSCOMPOUNDCOMPONENT(obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSDEFINITION)
+    error += test_LSDEFINITION(obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSINTERNALCOMPONENT)
+    error += test_LSINTERNALCOMPONENT(obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSPOINTCOMPONENT)
+    error += test_LSPOINTCOMPONENT(obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSSTROKEPATTERNCOMPONENT)
+    error += test_LSSTROKEPATTERNCOMPONENT(obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSSYMBOLCOMPONENT)
+    error += test_LSSYMBOLCOMPONENT(obj);
   else  if (obj->fixedtype == DWG_TYPE_LTYPE)
     error += test_LTYPE(obj);
   else  if (obj->fixedtype == DWG_TYPE_LTYPE_CONTROL)
@@ -67637,6 +72351,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_MTEXTOBJECTCONTEXTDATA(obj);
   else  if (obj->fixedtype == DWG_TYPE_NAVISWORKSMODELDEF)
     error += test_NAVISWORKSMODELDEF(obj);
+  else  if (obj->fixedtype == DWG_TYPE_NOTETEMPLATEDATA)
+    error += test_NOTETEMPLATEDATA(obj);
   else  if (obj->fixedtype == DWG_TYPE_OBJECT_PTR)
     error += test_OBJECT_PTR(obj);
   else  if (obj->fixedtype == DWG_TYPE_ORDDIMOBJECTCONTEXTDATA)
@@ -67671,6 +72387,10 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_RAPIDRTRENDERSETTINGS(obj);
   else  if (obj->fixedtype == DWG_TYPE_RASTERVARIABLES)
     error += test_RASTERVARIABLES(obj);
+  else  if (obj->fixedtype == DWG_TYPE_REDIRECTIONSSTREAM)
+    error += test_REDIRECTIONSSTREAM(obj);
+  else  if (obj->fixedtype == DWG_TYPE_REFERENCEDATA)
+    error += test_REFERENCEDATA(obj);
   else  if (obj->fixedtype == DWG_TYPE_RENDERENTRY)
     error += test_RENDERENTRY(obj);
   else  if (obj->fixedtype == DWG_TYPE_RENDERENVIRONMENT)
@@ -67689,6 +72409,10 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_SECTION_SETTINGS(obj);
   else  if (obj->fixedtype == DWG_TYPE_SKYLIGHT_BACKGROUND)
     error += test_SKYLIGHT_BACKGROUND(obj);
+  else  if (obj->fixedtype == DWG_TYPE_SMARTCENTERACTIONBODY)
+    error += test_SMARTCENTERACTIONBODY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_SMARTCENTERACTIONBODYBASE)
+    error += test_SMARTCENTERACTIONBODYBASE(obj);
   else  if (obj->fixedtype == DWG_TYPE_SOLID_BACKGROUND)
     error += test_SOLID_BACKGROUND(obj);
   else  if (obj->fixedtype == DWG_TYPE_SORTENTSTABLE)
@@ -67705,6 +72429,12 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_SUN(obj);
   else  if (obj->fixedtype == DWG_TYPE_SUNSTUDY)
     error += test_SUNSTUDY(obj);
+  else  if (obj->fixedtype == DWG_TYPE_SYMODELSPACEVIEWSELSET)
+    error += test_SYMODELSPACEVIEWSELSET(obj);
+  else  if (obj->fixedtype == DWG_TYPE_SYNERGYBULLETIN)
+    error += test_SYNERGYBULLETIN(obj);
+  else  if (obj->fixedtype == DWG_TYPE_SYNERGYMAPPINGS)
+    error += test_SYNERGYMAPPINGS(obj);
   else  if (obj->fixedtype == DWG_TYPE_TABLECONTENT)
     error += test_TABLECONTENT(obj);
   else  if (obj->fixedtype == DWG_TYPE_TABLEGEOMETRY)
@@ -67723,6 +72453,32 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_VBA_PROJECT(obj);
   else  if (obj->fixedtype == DWG_TYPE_VIEW)
     error += test_VIEW(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPCUTDEFINITION)
+    error += test_VIEWREPCUTDEFINITION(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPDETAILDEFINITION)
+    error += test_VIEWREPDETAILDEFINITION(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPFUSIONSOURCE)
+    error += test_VIEWREPFUSIONSOURCE(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPINVENTORSOURCE)
+    error += test_VIEWREPINVENTORSOURCE(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPMODELPLANEDEF)
+    error += test_VIEWREPMODELPLANEDEF(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPMODELSPACESOURCE)
+    error += test_VIEWREPMODELSPACESOURCE(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPORIENTATION)
+    error += test_VIEWREPORIENTATION(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPORIENTATIONDEF)
+    error += test_VIEWREPORIENTATIONDEF(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPPROJECTIONDEF)
+    error += test_VIEWREPPROJECTIONDEF(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSECTIONDEFINITION)
+    error += test_VIEWREPSECTIONDEFINITION(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSOURCE)
+    error += test_VIEWREPSOURCE(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSOURCEMGR)
+    error += test_VIEWREPSOURCEMGR(obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSTANDARD)
+    error += test_VIEWREPSTANDARD(obj);
   else  if (obj->fixedtype == DWG_TYPE_VIEW_CONTROL)
     error += test_VIEW_CONTROL(obj);
   else  if (obj->fixedtype == DWG_TYPE_VISUALSTYLE)
@@ -67799,6 +72555,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_DIMENSION_ORDINATE (obj);
   else  if (obj->fixedtype == DWG_TYPE_DIMENSION_RADIUS)
     error += test_DIMENSION_RADIUS (obj);
+  else  if (obj->fixedtype == DWG_TYPE_DRAWINGVIEW)
+    error += test_DRAWINGVIEW (obj);
   else  if (obj->fixedtype == DWG_TYPE_DWFUNDERLAY)
     error += test_DWFUNDERLAY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ELLIPSE)
@@ -67937,6 +72695,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_VERTEX_PFACE_FACE (obj);
   else  if (obj->fixedtype == DWG_TYPE_VIEWPORT)
     error += test_VIEWPORT (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPIMAGE)
+    error += test_VIEWREPIMAGE (obj);
   else  if (obj->fixedtype == DWG_TYPE_VISIBILITYGRIPENTITY)
     error += test_VISIBILITYGRIPENTITY (obj);
   else  if (obj->fixedtype == DWG_TYPE_VISIBILITYPARAMETERENTITY)
@@ -68017,6 +72777,14 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCARRAYMODIFYACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCASMBODYACTIONPARAM)
     error += test_ASSOCASMBODYACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBALLOONACTIONBODY)
+    error += test_ASSOCBALLOONACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBENDIDACTIONBODY)
+    error += test_ASSOCBENDIDACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBENDNODEACTIONBODY)
+    error += test_ASSOCBENDNODEACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCBENDTABLEACTIONBODY)
+    error += test_ASSOCBENDTABLEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY)
     error += test_ASSOCBLENDSURFACEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM)
@@ -68037,6 +72805,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCEXTRUDEDSURFACEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCFACEACTIONPARAM)
     error += test_ASSOCFACEACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCFDMLEADERACTIONBODY)
+    error += test_ASSOCFDMLEADERACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY)
     error += test_ASSOCFILLETSURFACEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCGEOMDEPENDENCY)
@@ -68057,6 +72827,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCORDINATEDIMACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM)
     error += test_ASSOCOSNAPPOINTREFACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCPARTSLISTACTIONBODY)
+    error += test_ASSOCPARTSLISTACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY)
     error += test_ASSOCPATCHSURFACEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCPATHACTIONPARAM)
@@ -68067,6 +72839,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCPLANESURFACEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCPOINTREFACTIONPARAM)
     error += test_ASSOCPOINTREFACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCREFTABLEACTIONBODY)
+    error += test_ASSOCREFTABLEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY)
     error += test_ASSOCRESTOREENTITYSTATEACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY)
@@ -68083,6 +72857,22 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ASSOCVARIABLE (obj);
   else  if (obj->fixedtype == DWG_TYPE_ASSOCVERTEXACTIONPARAM)
     error += test_ASSOCVERTEXACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWBORDERACTIONPARAM)
+    error += test_ASSOCVIEWBORDERACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWLABELACTIONPARAM)
+    error += test_ASSOCVIEWLABELACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPACTIONBODY)
+    error += test_ASSOCVIEWREPACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPACTIONPARAM)
+    error += test_ASSOCVIEWREPACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM)
+    error += test_ASSOCVIEWREPHATCHACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPHATCHMANAGER)
+    error += test_ASSOCVIEWREPHATCHMANAGER (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM)
+    error += test_ASSOCVIEWSTYLEACTIONPARAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM)
+    error += test_ASSOCVIEWSYMBOLACTIONPARAM (obj);
   else  if (obj->fixedtype == DWG_TYPE_BLKREFOBJECTCONTEXTDATA)
     error += test_BLKREFOBJECTCONTEXTDATA (obj);
   else  if (obj->fixedtype == DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER)
@@ -68173,6 +72963,12 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_BREAKPOINTREF (obj);
   else  if (obj->fixedtype == DWG_TYPE_CELLSTYLEMAP)
     error += test_CELLSTYLEMAP (obj);
+  else  if (obj->fixedtype == DWG_TYPE_CENTERLINEACTIONBODY)
+    error += test_CENTERLINEACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_CENTERMARKACTIONBODY)
+    error += test_CENTERMARKACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_CENTERMARKPATTERNACTIONBODY)
+    error += test_CENTERMARKPATTERNACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_CONTEXTDATAMANAGER)
     error += test_CONTEXTDATAMANAGER (obj);
   else  if (obj->fixedtype == DWG_TYPE_CSACDOCUMENTOPTIONS)
@@ -68207,6 +73003,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_DYNAMICBLOCKPROXYNODE (obj);
   else  if (obj->fixedtype == DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER)
     error += test_DYNAMICBLOCKPURGEPREVENTER (obj);
+  else  if (obj->fixedtype == DWG_TYPE_EDGEEXTENSIONACTIONBODY)
+    error += test_EDGEEXTENSIONACTIONBODY (obj);
   else  if (obj->fixedtype == DWG_TYPE_EVALUATION_GRAPH)
     error += test_EVALUATION_GRAPH (obj);
   else  if (obj->fixedtype == DWG_TYPE_FCFOBJECTCONTEXTDATA)
@@ -68215,6 +73013,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_FIELD (obj);
   else  if (obj->fixedtype == DWG_TYPE_FIELDLIST)
     error += test_FIELDLIST (obj);
+  else  if (obj->fixedtype == DWG_TYPE_FUSIONBULLETIN)
+    error += test_FUSIONBULLETIN (obj);
   else  if (obj->fixedtype == DWG_TYPE_GEODATA)
     error += test_GEODATA (obj);
   else  if (obj->fixedtype == DWG_TYPE_GRADIENT_BACKGROUND)
@@ -68251,6 +73051,18 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_LIGHTLIST (obj);
   else  if (obj->fixedtype == DWG_TYPE_LONG_TRANSACTION)
     error += test_LONG_TRANSACTION (obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSCOMPOUNDCOMPONENT)
+    error += test_LSCOMPOUNDCOMPONENT (obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSDEFINITION)
+    error += test_LSDEFINITION (obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSINTERNALCOMPONENT)
+    error += test_LSINTERNALCOMPONENT (obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSPOINTCOMPONENT)
+    error += test_LSPOINTCOMPONENT (obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSSTROKEPATTERNCOMPONENT)
+    error += test_LSSTROKEPATTERNCOMPONENT (obj);
+  else  if (obj->fixedtype == DWG_TYPE_LSSYMBOLCOMPONENT)
+    error += test_LSSYMBOLCOMPONENT (obj);
   else  if (obj->fixedtype == DWG_TYPE_LTYPE)
     error += test_LTYPE (obj);
   else  if (obj->fixedtype == DWG_TYPE_LTYPE_CONTROL)
@@ -68273,6 +73085,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_MTEXTOBJECTCONTEXTDATA (obj);
   else  if (obj->fixedtype == DWG_TYPE_NAVISWORKSMODELDEF)
     error += test_NAVISWORKSMODELDEF (obj);
+  else  if (obj->fixedtype == DWG_TYPE_NOTETEMPLATEDATA)
+    error += test_NOTETEMPLATEDATA (obj);
   else  if (obj->fixedtype == DWG_TYPE_OBJECT_PTR)
     error += test_OBJECT_PTR (obj);
   else  if (obj->fixedtype == DWG_TYPE_ORDDIMOBJECTCONTEXTDATA)
@@ -68307,6 +73121,10 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_RAPIDRTRENDERSETTINGS (obj);
   else  if (obj->fixedtype == DWG_TYPE_RASTERVARIABLES)
     error += test_RASTERVARIABLES (obj);
+  else  if (obj->fixedtype == DWG_TYPE_REDIRECTIONSSTREAM)
+    error += test_REDIRECTIONSSTREAM (obj);
+  else  if (obj->fixedtype == DWG_TYPE_REFERENCEDATA)
+    error += test_REFERENCEDATA (obj);
   else  if (obj->fixedtype == DWG_TYPE_RENDERENTRY)
     error += test_RENDERENTRY (obj);
   else  if (obj->fixedtype == DWG_TYPE_RENDERENVIRONMENT)
@@ -68325,6 +73143,10 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_SECTION_SETTINGS (obj);
   else  if (obj->fixedtype == DWG_TYPE_SKYLIGHT_BACKGROUND)
     error += test_SKYLIGHT_BACKGROUND (obj);
+  else  if (obj->fixedtype == DWG_TYPE_SMARTCENTERACTIONBODY)
+    error += test_SMARTCENTERACTIONBODY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_SMARTCENTERACTIONBODYBASE)
+    error += test_SMARTCENTERACTIONBODYBASE (obj);
   else  if (obj->fixedtype == DWG_TYPE_SOLID_BACKGROUND)
     error += test_SOLID_BACKGROUND (obj);
   else  if (obj->fixedtype == DWG_TYPE_SORTENTSTABLE)
@@ -68341,6 +73163,12 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_SUN (obj);
   else  if (obj->fixedtype == DWG_TYPE_SUNSTUDY)
     error += test_SUNSTUDY (obj);
+  else  if (obj->fixedtype == DWG_TYPE_SYMODELSPACEVIEWSELSET)
+    error += test_SYMODELSPACEVIEWSELSET (obj);
+  else  if (obj->fixedtype == DWG_TYPE_SYNERGYBULLETIN)
+    error += test_SYNERGYBULLETIN (obj);
+  else  if (obj->fixedtype == DWG_TYPE_SYNERGYMAPPINGS)
+    error += test_SYNERGYMAPPINGS (obj);
   else  if (obj->fixedtype == DWG_TYPE_TABLECONTENT)
     error += test_TABLECONTENT (obj);
   else  if (obj->fixedtype == DWG_TYPE_TABLEGEOMETRY)
@@ -68359,6 +73187,32 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_VBA_PROJECT (obj);
   else  if (obj->fixedtype == DWG_TYPE_VIEW)
     error += test_VIEW (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPCUTDEFINITION)
+    error += test_VIEWREPCUTDEFINITION (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPDETAILDEFINITION)
+    error += test_VIEWREPDETAILDEFINITION (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPFUSIONSOURCE)
+    error += test_VIEWREPFUSIONSOURCE (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPINVENTORSOURCE)
+    error += test_VIEWREPINVENTORSOURCE (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPMODELPLANEDEF)
+    error += test_VIEWREPMODELPLANEDEF (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPMODELSPACESOURCE)
+    error += test_VIEWREPMODELSPACESOURCE (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPORIENTATION)
+    error += test_VIEWREPORIENTATION (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPORIENTATIONDEF)
+    error += test_VIEWREPORIENTATIONDEF (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPPROJECTIONDEF)
+    error += test_VIEWREPPROJECTIONDEF (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSECTIONDEFINITION)
+    error += test_VIEWREPSECTIONDEFINITION (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSOURCE)
+    error += test_VIEWREPSOURCE (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSOURCEMGR)
+    error += test_VIEWREPSOURCEMGR (obj);
+  else  if (obj->fixedtype == DWG_TYPE_VIEWREPSTANDARD)
+    error += test_VIEWREPSTANDARD (obj);
   else  if (obj->fixedtype == DWG_TYPE_VIEW_CONTROL)
     error += test_VIEW_CONTROL (obj);
   else  if (obj->fixedtype == DWG_TYPE_VISUALSTYLE)
@@ -68628,6 +73482,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Entity_DIMENSION_RADIUS): %d != "
                "dwg_dynapi_fields_size (\"DIMENSION_RADIUS\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Entity_DRAWINGVIEW);
+  size2 = dwg_dynapi_fields_size ("DRAWINGVIEW");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Entity_DRAWINGVIEW): %d != "
+               "dwg_dynapi_fields_size (\"DRAWINGVIEW\"): %d\n",
                size1, size2);
       error++;
     }
@@ -69331,6 +74195,16 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Entity_VIEWREPIMAGE);
+  size2 = dwg_dynapi_fields_size ("VIEWREPIMAGE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Entity_VIEWREPIMAGE): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPIMAGE\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Entity_VISIBILITYGRIPENTITY);
   size2 = dwg_dynapi_fields_size ("VISIBILITYGRIPENTITY");
   if (size1 != size2)
@@ -69731,6 +74605,46 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_ASSOCBALLOONACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCBALLOONACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCBALLOONACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCBALLOONACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCBENDIDACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCBENDIDACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCBENDIDACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCBENDIDACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCBENDNODEACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCBENDNODEACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCBENDNODEACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCBENDNODEACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCBENDTABLEACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCBENDTABLEACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCBENDTABLEACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCBENDTABLEACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_ASSOCBLENDSURFACEACTIONBODY);
   size2 = dwg_dynapi_fields_size ("ASSOCBLENDSURFACEACTIONBODY");
   if (size1 != size2)
@@ -69828,6 +74742,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_ASSOCFACEACTIONPARAM): %d != "
                "dwg_dynapi_fields_size (\"ASSOCFACEACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCFDMLEADERACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCFDMLEADERACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCFDMLEADERACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCFDMLEADERACTIONBODY\"): %d\n",
                size1, size2);
       error++;
     }
@@ -69931,6 +74855,16 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_ASSOCPARTSLISTACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCPARTSLISTACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCPARTSLISTACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCPARTSLISTACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_ASSOCPATCHSURFACEACTIONBODY);
   size2 = dwg_dynapi_fields_size ("ASSOCPATCHSURFACEACTIONBODY");
   if (size1 != size2)
@@ -69978,6 +74912,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_ASSOCPOINTREFACTIONPARAM): %d != "
                "dwg_dynapi_fields_size (\"ASSOCPOINTREFACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCREFTABLEACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCREFTABLEACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCREFTABLEACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCREFTABLEACTIONBODY\"): %d\n",
                size1, size2);
       error++;
     }
@@ -70058,6 +75002,86 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_ASSOCVERTEXACTIONPARAM): %d != "
                "dwg_dynapi_fields_size (\"ASSOCVERTEXACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWBORDERACTIONPARAM);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWBORDERACTIONPARAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWBORDERACTIONPARAM): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWBORDERACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWLABELACTIONPARAM);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWLABELACTIONPARAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWLABELACTIONPARAM): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWLABELACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWREPACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWREPACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWREPACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWREPACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWREPACTIONPARAM);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWREPACTIONPARAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWREPACTIONPARAM): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWREPACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWREPHATCHACTIONPARAM);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWREPHATCHACTIONPARAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWREPHATCHACTIONPARAM): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWREPHATCHACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWREPHATCHMANAGER);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWREPHATCHMANAGER");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWREPHATCHMANAGER): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWREPHATCHMANAGER\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWSTYLEACTIONPARAM);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWSTYLEACTIONPARAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWSTYLEACTIONPARAM): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWSTYLEACTIONPARAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ASSOCVIEWSYMBOLACTIONPARAM);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWSYMBOLACTIONPARAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ASSOCVIEWSYMBOLACTIONPARAM): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWSYMBOLACTIONPARAM\"): %d\n",
                size1, size2);
       error++;
     }
@@ -70511,6 +75535,36 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_CENTERLINEACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("CENTERLINEACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_CENTERLINEACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"CENTERLINEACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_CENTERMARKACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("CENTERMARKACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_CENTERMARKACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"CENTERMARKACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_CENTERMARKPATTERNACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("CENTERMARKPATTERNACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_CENTERMARKPATTERNACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"CENTERMARKPATTERNACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_CONTEXTDATAMANAGER);
   size2 = dwg_dynapi_fields_size ("CONTEXTDATAMANAGER");
   if (size1 != size2)
@@ -70681,6 +75735,16 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_EDGEEXTENSIONACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("EDGEEXTENSIONACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_EDGEEXTENSIONACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"EDGEEXTENSIONACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_EVALUATION_GRAPH);
   size2 = dwg_dynapi_fields_size ("EVALUATION_GRAPH");
   if (size1 != size2)
@@ -70718,6 +75782,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_FIELDLIST): %d != "
                "dwg_dynapi_fields_size (\"FIELDLIST\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_FUSIONBULLETIN);
+  size2 = dwg_dynapi_fields_size ("FUSIONBULLETIN");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_FUSIONBULLETIN): %d != "
+               "dwg_dynapi_fields_size (\"FUSIONBULLETIN\"): %d\n",
                size1, size2);
       error++;
     }
@@ -70901,6 +75975,66 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_LSCOMPOUNDCOMPONENT);
+  size2 = dwg_dynapi_fields_size ("LSCOMPOUNDCOMPONENT");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_LSCOMPOUNDCOMPONENT): %d != "
+               "dwg_dynapi_fields_size (\"LSCOMPOUNDCOMPONENT\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_LSDEFINITION);
+  size2 = dwg_dynapi_fields_size ("LSDEFINITION");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_LSDEFINITION): %d != "
+               "dwg_dynapi_fields_size (\"LSDEFINITION\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_LSINTERNALCOMPONENT);
+  size2 = dwg_dynapi_fields_size ("LSINTERNALCOMPONENT");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_LSINTERNALCOMPONENT): %d != "
+               "dwg_dynapi_fields_size (\"LSINTERNALCOMPONENT\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_LSPOINTCOMPONENT);
+  size2 = dwg_dynapi_fields_size ("LSPOINTCOMPONENT");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_LSPOINTCOMPONENT): %d != "
+               "dwg_dynapi_fields_size (\"LSPOINTCOMPONENT\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_LSSTROKEPATTERNCOMPONENT);
+  size2 = dwg_dynapi_fields_size ("LSSTROKEPATTERNCOMPONENT");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_LSSTROKEPATTERNCOMPONENT): %d != "
+               "dwg_dynapi_fields_size (\"LSSTROKEPATTERNCOMPONENT\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_LSSYMBOLCOMPONENT);
+  size2 = dwg_dynapi_fields_size ("LSSYMBOLCOMPONENT");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_LSSYMBOLCOMPONENT): %d != "
+               "dwg_dynapi_fields_size (\"LSSYMBOLCOMPONENT\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_LTYPE);
   size2 = dwg_dynapi_fields_size ("LTYPE");
   if (size1 != size2)
@@ -71008,6 +76142,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_NAVISWORKSMODELDEF): %d != "
                "dwg_dynapi_fields_size (\"NAVISWORKSMODELDEF\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_NOTETEMPLATEDATA);
+  size2 = dwg_dynapi_fields_size ("NOTETEMPLATEDATA");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_NOTETEMPLATEDATA): %d != "
+               "dwg_dynapi_fields_size (\"NOTETEMPLATEDATA\"): %d\n",
                size1, size2);
       error++;
     }
@@ -71181,6 +76325,26 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_REDIRECTIONSSTREAM);
+  size2 = dwg_dynapi_fields_size ("REDIRECTIONSSTREAM");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_REDIRECTIONSSTREAM): %d != "
+               "dwg_dynapi_fields_size (\"REDIRECTIONSSTREAM\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_REFERENCEDATA);
+  size2 = dwg_dynapi_fields_size ("REFERENCEDATA");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_REFERENCEDATA): %d != "
+               "dwg_dynapi_fields_size (\"REFERENCEDATA\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_RENDERENTRY);
   size2 = dwg_dynapi_fields_size ("RENDERENTRY");
   if (size1 != size2)
@@ -71271,6 +76435,26 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (Dwg_Object_SMARTCENTERACTIONBODY);
+  size2 = dwg_dynapi_fields_size ("SMARTCENTERACTIONBODY");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_SMARTCENTERACTIONBODY): %d != "
+               "dwg_dynapi_fields_size (\"SMARTCENTERACTIONBODY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_SMARTCENTERACTIONBODYBASE);
+  size2 = dwg_dynapi_fields_size ("SMARTCENTERACTIONBODYBASE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_SMARTCENTERACTIONBODYBASE): %d != "
+               "dwg_dynapi_fields_size (\"SMARTCENTERACTIONBODYBASE\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (Dwg_Object_SOLID_BACKGROUND);
   size2 = dwg_dynapi_fields_size ("SOLID_BACKGROUND");
   if (size1 != size2)
@@ -71348,6 +76532,36 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_SUNSTUDY): %d != "
                "dwg_dynapi_fields_size (\"SUNSTUDY\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_SYMODELSPACEVIEWSELSET);
+  size2 = dwg_dynapi_fields_size ("SYMODELSPACEVIEWSELSET");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_SYMODELSPACEVIEWSELSET): %d != "
+               "dwg_dynapi_fields_size (\"SYMODELSPACEVIEWSELSET\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_SYNERGYBULLETIN);
+  size2 = dwg_dynapi_fields_size ("SYNERGYBULLETIN");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_SYNERGYBULLETIN): %d != "
+               "dwg_dynapi_fields_size (\"SYNERGYBULLETIN\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_SYNERGYMAPPINGS);
+  size2 = dwg_dynapi_fields_size ("SYNERGYMAPPINGS");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_SYNERGYMAPPINGS): %d != "
+               "dwg_dynapi_fields_size (\"SYNERGYMAPPINGS\"): %d\n",
                size1, size2);
       error++;
     }
@@ -71448,6 +76662,136 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_VIEW): %d != "
                "dwg_dynapi_fields_size (\"VIEW\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPCUTDEFINITION);
+  size2 = dwg_dynapi_fields_size ("VIEWREPCUTDEFINITION");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPCUTDEFINITION): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPCUTDEFINITION\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPDETAILDEFINITION);
+  size2 = dwg_dynapi_fields_size ("VIEWREPDETAILDEFINITION");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPDETAILDEFINITION): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPDETAILDEFINITION\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPFUSIONSOURCE);
+  size2 = dwg_dynapi_fields_size ("VIEWREPFUSIONSOURCE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPFUSIONSOURCE): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPFUSIONSOURCE\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPINVENTORSOURCE);
+  size2 = dwg_dynapi_fields_size ("VIEWREPINVENTORSOURCE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPINVENTORSOURCE): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPINVENTORSOURCE\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPMODELPLANEDEF);
+  size2 = dwg_dynapi_fields_size ("VIEWREPMODELPLANEDEF");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPMODELPLANEDEF): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPMODELPLANEDEF\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPMODELSPACESOURCE);
+  size2 = dwg_dynapi_fields_size ("VIEWREPMODELSPACESOURCE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPMODELSPACESOURCE): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPMODELSPACESOURCE\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPORIENTATION);
+  size2 = dwg_dynapi_fields_size ("VIEWREPORIENTATION");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPORIENTATION): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPORIENTATION\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPORIENTATIONDEF);
+  size2 = dwg_dynapi_fields_size ("VIEWREPORIENTATIONDEF");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPORIENTATIONDEF): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPORIENTATIONDEF\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPPROJECTIONDEF);
+  size2 = dwg_dynapi_fields_size ("VIEWREPPROJECTIONDEF");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPPROJECTIONDEF): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPPROJECTIONDEF\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPSECTIONDEFINITION);
+  size2 = dwg_dynapi_fields_size ("VIEWREPSECTIONDEFINITION");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPSECTIONDEFINITION): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPSECTIONDEFINITION\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPSOURCE);
+  size2 = dwg_dynapi_fields_size ("VIEWREPSOURCE");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPSOURCE): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPSOURCE\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPSOURCEMGR);
+  size2 = dwg_dynapi_fields_size ("VIEWREPSOURCEMGR");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPSOURCEMGR): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPSOURCEMGR\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_VIEWREPSTANDARD);
+  size2 = dwg_dynapi_fields_size ("VIEWREPSTANDARD");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_VIEWREPSTANDARD): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPSTANDARD\"): %d\n",
                size1, size2);
       error++;
     }
@@ -71758,6 +77102,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_ASSOCVARIABLE_Dep): %d != "
                "dwg_dynapi_fields_size (\"ASSOCVARIABLE_Dep\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_ASSOCVIEWREPHATCHMANAGER_hatch);
+  size2 = dwg_dynapi_fields_size ("ASSOCVIEWREPHATCHMANAGER_hatch");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_ASSOCVIEWREPHATCHMANAGER_hatch): %d != "
+               "dwg_dynapi_fields_size (\"ASSOCVIEWREPHATCHMANAGER_hatch\"): %d\n",
                size1, size2);
       error++;
     }
@@ -72501,6 +77855,36 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (struct _dwg_LSCOMPOUNDCOMPONENT_component);
+  size2 = dwg_dynapi_fields_size ("LSCOMPOUNDCOMPONENT_component");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_LSCOMPOUNDCOMPONENT_component): %d != "
+               "dwg_dynapi_fields_size (\"LSCOMPOUNDCOMPONENT_component\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_LSPOINTCOMPONENT_symbol);
+  size2 = dwg_dynapi_fields_size ("LSPOINTCOMPONENT_symbol");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_LSPOINTCOMPONENT_symbol): %d != "
+               "dwg_dynapi_fields_size (\"LSPOINTCOMPONENT_symbol\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_LSSTROKEPATTERNCOMPONENT_stroke);
+  size2 = dwg_dynapi_fields_size ("LSSTROKEPATTERNCOMPONENT_stroke");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_LSSTROKEPATTERNCOMPONENT_stroke): %d != "
+               "dwg_dynapi_fields_size (\"LSSTROKEPATTERNCOMPONENT_stroke\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (struct _dwg_LTYPE_dash);
   size2 = dwg_dynapi_fields_size ("LTYPE_dash");
   if (size1 != size2)
@@ -72681,6 +78065,36 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (struct _dwg_NOTETEMPLATEDATA_group);
+  size2 = dwg_dynapi_fields_size ("NOTETEMPLATEDATA_group");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_NOTETEMPLATEDATA_group): %d != "
+               "dwg_dynapi_fields_size (\"NOTETEMPLATEDATA_group\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_NOTETEMPLATEDATA_template);
+  size2 = dwg_dynapi_fields_size ("NOTETEMPLATEDATA_template");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_NOTETEMPLATEDATA_template): %d != "
+               "dwg_dynapi_fields_size (\"NOTETEMPLATEDATA_template\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_NOTETEMPLATEDATA_text);
+  size2 = dwg_dynapi_fields_size ("NOTETEMPLATEDATA_text");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_NOTETEMPLATEDATA_text): %d != "
+               "dwg_dynapi_fields_size (\"NOTETEMPLATEDATA_text\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (struct _dwg_OCD_Dimension);
   size2 = dwg_dynapi_fields_size ("OCD_Dimension");
   if (size1 != size2)
@@ -72771,6 +78185,26 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (struct _dwg_REFERENCEDATA_row);
+  size2 = dwg_dynapi_fields_size ("REFERENCEDATA_row");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_REFERENCEDATA_row): %d != "
+               "dwg_dynapi_fields_size (\"REFERENCEDATA_row\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_REFERENCEDATA_table);
+  size2 = dwg_dynapi_fields_size ("REFERENCEDATA_table");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_REFERENCEDATA_table): %d != "
+               "dwg_dynapi_fields_size (\"REFERENCEDATA_table\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (struct _dwg_SECTION_geometrysettings);
   size2 = dwg_dynapi_fields_size ("SECTION_geometrysettings");
   if (size1 != size2)
@@ -72808,6 +78242,36 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_SUNSTUDY_Dates): %d != "
                "dwg_dynapi_fields_size (\"SUNSTUDY_Dates\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_SYNERGYMAPPINGS_layer);
+  size2 = dwg_dynapi_fields_size ("SYNERGYMAPPINGS_layer");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_SYNERGYMAPPINGS_layer): %d != "
+               "dwg_dynapi_fields_size (\"SYNERGYMAPPINGS_layer\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_SYNERGYMAPPINGS_sheet);
+  size2 = dwg_dynapi_fields_size ("SYNERGYMAPPINGS_sheet");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_SYNERGYMAPPINGS_sheet): %d != "
+               "dwg_dynapi_fields_size (\"SYNERGYMAPPINGS_sheet\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_SYNERGYMAPPINGS_view);
+  size2 = dwg_dynapi_fields_size ("SYNERGYMAPPINGS_view");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_SYNERGYMAPPINGS_view): %d != "
+               "dwg_dynapi_fields_size (\"SYNERGYMAPPINGS_view\"): %d\n",
                size1, size2);
       error++;
     }
@@ -72998,6 +78462,46 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_VALUEPARAM_vars): %d != "
                "dwg_dynapi_fields_size (\"VALUEPARAM_vars\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_VIEWREPMODELSPACESOURCE_bodyrecord);
+  size2 = dwg_dynapi_fields_size ("VIEWREPMODELSPACESOURCE_bodyrecord");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_VIEWREPMODELSPACESOURCE_bodyrecord): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPMODELSPACESOURCE_bodyrecord\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_VIEWREPMODELSPACESOURCE_item);
+  size2 = dwg_dynapi_fields_size ("VIEWREPMODELSPACESOURCE_item");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_VIEWREPMODELSPACESOURCE_item): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPMODELSPACESOURCE_item\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_VIEWREPMODELSPACESOURCE_occurrence);
+  size2 = dwg_dynapi_fields_size ("VIEWREPMODELSPACESOURCE_occurrence");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_VIEWREPMODELSPACESOURCE_occurrence): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPMODELSPACESOURCE_occurrence\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_VIEWREPMODELSPACESOURCE_pathnode);
+  size2 = dwg_dynapi_fields_size ("VIEWREPMODELSPACESOURCE_pathnode");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_VIEWREPMODELSPACESOURCE_pathnode): %d != "
+               "dwg_dynapi_fields_size (\"VIEWREPMODELSPACESOURCE_pathnode\"): %d\n",
                size1, size2);
       error++;
     }
