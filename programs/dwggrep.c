@@ -1322,7 +1322,7 @@ match_BLOCKFLIPPARAMETER (const char *restrict filename,
   MATCH_OBJECT (BLOCKFLIPPARAMETER, flip_label_desc, 306);
   MATCH_OBJECT (BLOCKFLIPPARAMETER, base_state_label, 307);
   MATCH_OBJECT (BLOCKFLIPPARAMETER, flipped_state_label, 308);
-  MATCH_OBJECT (BLOCKFLIPPARAMETER, tooltip, 309);
+  MATCH_OBJECT (BLOCKFLIPPARAMETER, updated_flip_name, 309);
   return found;
 }
 static int
