@@ -12,11 +12,23 @@ Major features:
     ASSOCEDGEACTIONPARAM, ASSOC3POINTANGULARDIMACTIONBODY,
     ASSOCPERSSUBENTMANAGER, BREAKDATA, BREAKPOINTREF, DYNAMICBLOCKPROXYNODE
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
-  * new debugging classes by the filers of their object enablers, without a
-    test drawing yet: ACSH_SUBENT_COLOR_CLASS, the linestyle components LS*,
-    the center mark and center line action bodies, and the model
-    documentation classes VIEWREP*, DRAWINGVIEW and ASSOCVIEW*. See
-    doc/LibreDWG.texi
+  * new unstable classes by the filers of their object enablers, without
+    DXF output: the linestyle components LS*, ACSH_SUBENT_COLOR_CLASS,
+    IDWSTREAM, IDWVERSION, GEOMAPDEF, SURFACE, ACIDVIEW{ARC,CIRCLE,
+    ELLIPSE,LINE,SPLINE}, the model documentation classes VIEWREP*,
+    DRAWINGVIEW, ASSOCVIEW*ACTIONPARAM, SYNERGY* and more ASSOC* action
+    bodies and params. New debugging classes: VIEWREP,
+    VIEWREPBLOCKREFERENCE, SECTIONLINE, DETAILBOUNDARY, the center mark
+    and center line action bodies and more. See doc/LibreDWG.texi
+  * A proxy which was made from a DXF keeps the DXF groups of its object
+    as data. Read and write them with the new dwg_decode_proxy_dxf,
+    dwg_encode_proxy_dxf, dwg_proxy_dxf_data and dwg_free_proxy_dxf.
+    Such a proxy is written to DXF as the object it was, and a DXF object
+    of a class we do not have, or cannot encode, is imported as such a
+    proxy.
+  * Fixed the proxies since r2004: the name of the class before the
+    version was missed, so the version, from_dxf and the data were wrong.
+    New field class_name.
   * DXF in/out for the unstable classes (with their DXF importers):
     ACSH_BREP_CLASS ACSH_CHAMFER_CLASS ACSH_PYRAMID_CLASS ARCALIGNEDTEXT
     ASSOCACTION ASSOCACTIONPARAM ASSOCARRAYACTIONBODY
