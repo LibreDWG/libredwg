@@ -543,6 +543,26 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot byblock failure"
     fi
+    # 2013/gh44-error.dwg: a line of the linetype HIDDEN of its layer, and an
+    # arc of CENTER with its own scale. 2013/gh109_1.dwg: DOTE of its layer,
+    # with LTSCALE 1000. 2018/Dynblocks.dwg: the dot of DASHDOT as a short
+    # dash.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh44-error.dwg" \
+        >dwgplot-ltype1.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh109_1.dwg" \
+        >dwgplot-ltype2.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2018/Dynblocks.dwg" \
+        >dwgplot-ltype3.svg 2>/dev/null
+    if grep -q 'x1="317.72" y1="521.62" x2="310.75" y2="521.62" stroke="lime" stroke-width="0.87317" stroke-dasharray="5, 2.5"' dwgplot-ltype1.svg &&
+       grep -q 'stroke-dasharray="0.15875, 0.03175, 0.03175, 0.03175"' dwgplot-ltype1.svg &&
+       grep -q 'stroke-dasharray="2000, 200, 20, 200"' dwgplot-ltype2.svg &&
+       grep -q 'stroke-dasharray="7.5, 3.75, 1.8589, 3.75"' dwgplot-ltype3.svg
+    then
+        rm -f dwgplot-ltype1.svg dwgplot-ltype2.svg dwgplot-ltype3.svg
+    else
+        i=$((i+1))
+        echo "dwgplot ltype failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10

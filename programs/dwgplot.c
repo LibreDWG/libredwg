@@ -30,7 +30,8 @@
  *   OLE2FRAME as frames, the wireframe cache of 3DSOLID, REGION, BODY and
  *   the *SURFACEs, and the proxy graphics of all others.
  * TODO: SHAPE (needs its shx), HATCH patterns, VIEWPORT contents, block
- *       MULTILEADERs, merged TABLE cells, rich text, ltype, ltype_scale.
+ *       MULTILEADERs, merged TABLE cells, rich text, the shapes and texts of
+ *       complex linetypes.
  */
 
 #define _GNU_SOURCE /* make musl expose strcasestr */
@@ -100,8 +101,11 @@ typedef struct
   int r, g, b;
   double lw;
   const Dwg_Object *layer;
+  const Dwg_Object *ltype;
 } Byblock;
 static Byblock byblock;
+// The linetypes BYLAYER and BYBLOCK
+static Dwg_Object *ltype_bylayer, *ltype_byblock;
 
 static void output_plot (Dwg_Data *dwg);
 static int output_BLOCK_HEADER (const Dwg_Object *blk);
@@ -294,6 +298,142 @@ entity_rgb (Dwg_Object_Entity *ent, int *r, int *g, int *b)
     color_rgb (&ent->color, r, g, b);
 }
 
+// The ltype_flags of an entity, 0: ByLayer, 1: ByBlock, 2: Continuous,
+// 3: its ltype. Before R13 by the index of its ltype
+static int
+entity_ltype_flags (const Dwg_Object_Entity *ent)
+{
+  int idx;
+  if (g_dwg.header.from_version >= R_13b1)
+    return ent->ltype_flags;
+  // an index: 32767, or 255 (-1) before R11, is ByLayer
+  idx = ent->ltype ? ent->ltype->r11_idx : 32767;
+  return idx == 32767 || idx < 0 ? 0 : idx == 32766 ? 1 : 3;
+}
+
+// The LTYPE of the layer of an entity, or NULL
+static const Dwg_Object *
+layer_ltype (Dwg_Object_Entity *ent)
+{
+  const Dwg_Object *layer = entity_layer (ent);
+  return layer && layer->fixedtype == DWG_TYPE_LAYER
+             ? table_object (layer->tio.object->tio.LAYER->ltype, "LTYPE")
+             : NULL;
+}
+
+// The LTYPE of the line of an entity, ByLayer the one of its layer and
+// ByBlock the one of its INSERT, or NULL
+static const Dwg_Object *
+entity_ltype (Dwg_Object_Entity *ent)
+{
+  const Dwg_Object *ltype = NULL;
+  int flags = entity_ltype_flags (ent);
+  if (flags == 3)
+    {
+      ltype = table_object (ent->ltype, "LTYPE");
+      if (ltype && ltype == ltype_bylayer)
+        flags = 0;
+      else if (ltype && ltype == ltype_byblock)
+        flags = 1;
+    }
+  if (flags == 0)
+    ltype = layer_ltype (ent);
+  else if (flags == 1)
+    ltype = byblock.set ? byblock.ltype : NULL;
+  return ltype && ltype->fixedtype == DWG_TYPE_LTYPE ? ltype : NULL;
+}
+
+// The lengths of the dashes of a linetype, negative for a gap. Before R13
+// all 12 are stored, only numdashes are valid
+static int
+ltype_lengths (const Dwg_Object_LTYPE *lt, double len[12])
+{
+  int i, n = 0;
+  if (g_dwg.header.from_version < R_13b1)
+    for (i = 0; i < lt->numdashes && i < 12; i++)
+      len[n++] = lt->dashes_r11[i];
+  else if (lt->dashes)
+    for (i = 0; i < lt->numdashes && i < 12; i++)
+      len[n++] = lt->dashes[i].length;
+  return n;
+}
+
+// The scale of the linetype of an entity: LTSCALE and its ltype_scale
+static double
+ltype_scale (const Dwg_Object_Entity *ent)
+{
+  double scale = g_dwg.header_vars.LTSCALE;
+  if (!(scale > 0.0 && isfinite (scale)))
+    scale = 1.0;
+  if (g_dwg.header.from_version >= R_13b1 && ent->ltype_scale > 0.0
+      && isfinite (ent->ltype_scale))
+    scale *= ent->ltype_scale;
+  return scale;
+}
+
+// The m alternating dashes and gaps, as pl_flinedash wants them: an even
+// number starting with a dash, and in *offset where the pattern starts
+static int
+dashes_start_on (double dashes[12], int m, const double total,
+                 const int first_on, double *offset)
+{
+  int i;
+  // an odd number: the last and the first are both dashes or gaps
+  if (m % 2)
+    {
+      *offset = dashes[m - 1];
+      dashes[0] += dashes[--m];
+    }
+  // start with a dash
+  if (!first_on)
+    {
+      const double gap = dashes[0];
+      for (i = 0; i < m - 1; i++)
+        dashes[i] = dashes[i + 1];
+      dashes[m - 1] = gap;
+      *offset = fmod (*offset + total - gap, total);
+    }
+  return m;
+}
+
+// The dashes of the line of an entity for pl_flinedash, in the DWG units:
+// on, off, on, off..., and in *offset where the pattern starts. Returns
+// their number, 0 for a continuous line. A dot is a short dash, and the
+// shapes and texts of a complex linetype are left out, as gaps.
+static int
+entity_dashes (Dwg_Object_Entity *ent, double dashes[12], double *offset)
+{
+  const Dwg_Object *obj = entity_ltype (ent);
+  double len[12], scale, total = 0.0;
+  int n, m = 0, i, last_on = 0;
+  *offset = 0.0;
+  if (!obj)
+    return 0;
+  n = ltype_lengths (obj->tio.object->tio.LTYPE, len);
+  scale = ltype_scale (ent);
+  // a negative length is a gap, else a dash: alternate them
+  for (i = 0; i < n; i++)
+    {
+      const int on = len[i] >= 0.0;
+      double d = fabs (len[i]) * scale;
+      if (!isfinite (d))
+        return 0;
+      if (on && d == 0.0)
+        d = line_unit;
+      if (m > 0 && on == last_on)
+        dashes[m - 1] += d;
+      else
+        {
+          dashes[m++] = d;
+          last_on = on;
+        }
+      total += d;
+    }
+  if (m < 2 || !(total > 0.0))
+    return 0;
+  return dashes_start_on (dashes, m, total, len[0] >= 0.0, offset);
+}
+
 static void
 bbox_add (const double x, const double y)
 {
@@ -358,18 +498,26 @@ draw_point (const double x, const double y)
     pl_fpoint_r (plotter, x, y);
 }
 
-// The pen color and width of the entity, no fill
-static void
+// The pen color, width and dashes of the entity, no fill. Returns whether
+// the line is dashed.
+static int
 set_pen (Dwg_Object_Entity *ent)
 {
-  int r, g, b;
+  int r, g, b, n;
+  double dashes[12], offset;
   if (measuring)
-    return;
+    return 0;
   entity_rgb (ent, &r, &g, &b);
   pl_pencolor_r (plotter, r * 257, g * 257, b * 257);
   pl_fillcolor_r (plotter, r * 257, g * 257, b * 257);
   pl_flinewidth_r (plotter, line_unit * entity_lweight (ent) / 0.25);
   pl_filltype_r (plotter, 0);
+  n = entity_dashes (ent, dashes, &offset);
+  if (n)
+    pl_flinedash_r (plotter, n, dashes, offset);
+  else
+    pl_linemod_r (plotter, "solid");
+  return n > 0;
 }
 
 /* The path: arcs, lines and Bezier curves, as in the SVG path syntax. */
@@ -1301,6 +1449,8 @@ draw_wide_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
   set_pen (ent);
   if (!measuring)
     {
+      // the bands are filled, not dashed
+      pl_linemod_r (plotter, "solid");
       pl_filltype_r (plotter, 1);
       pl_fillmod_r (plotter, "nonzero-winding");
     }
@@ -1793,6 +1943,7 @@ push_byblock (Dwg_Object *obj, Byblock *saved)
   entity_rgb (ent, &next.r, &next.g, &next.b);
   next.lw = entity_lweight (ent);
   next.layer = entity_layer (ent);
+  next.ltype = entity_ltype (ent);
   next.set = 1;
   byblock = next;
 }
@@ -2517,6 +2668,8 @@ output_HATCH (Dwg_Object *obj)
   if (entity_invisible (obj) || !hatch->paths || isnan_3BD (hatch->extrusion))
     return;
   set_pen (obj->tio.entity);
+  if (!measuring) // the boundary of a HATCH is not dashed
+    pl_linemod_r (plotter, "solid");
   if (solid)
     {
       pl_filltype_r (plotter, 1);
@@ -3260,6 +3413,10 @@ main (int argc, char *argv[])
     defpoints = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
     ref = dwg_find_tablehandle (&g_dwg, "0", "LAYER");
     layer0 = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
+    ref = dwg_find_tablehandle (&g_dwg, "BYLAYER", "LTYPE");
+    ltype_bylayer = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
+    ref = dwg_find_tablehandle (&g_dwg, "BYBLOCK", "LTYPE");
+    ltype_byblock = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
   }
 
   if (!format)
