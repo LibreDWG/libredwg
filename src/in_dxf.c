@@ -18083,7 +18083,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair->code == 420 && strEQc (name, "LAYER"))
                 fname = "color";
               else if (pair->code == 421 && strEQc (name, "LIGHT"))
-                fname = "color";
+                fname = "light_color";
               else if (pair->code == 421
                        && (strEQc (name, "VPORT") || strEQc (name, "VIEWPORT")
                            || strEQc (name, "VIEW")))
