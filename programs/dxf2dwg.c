@@ -71,7 +71,8 @@ help (void)
   printf ("Converts the DXF to a DWG. Accepts ascii and binary DXF.\n");
   printf ("Default DWGFILE: DXFFILE with .dwg extension in the current "
           "directory.\n"
-          "Existing files are not overwritten, unless -y is given.\n"
+          "Existing files are not overwritten, unless -y is given,\n"
+          "and never symlinks or directories.\n"
           "\n");
 #ifdef HAVE_GETOPT_LONG
   printf ("  -v[0-9], --verbose [0-9]  verbosity\n");
@@ -355,51 +356,14 @@ main (int argc, char *argv[])
         }
 
 #ifdef USE_WRITE
-      {
-        struct stat attrib;
-        if (!stat (filename_out, &attrib)) // exists
-          {
-            if (!overwrite)
-              {
-                LOG_ERROR ("File not overwritten: %s, use -y.\n",
-                           filename_out);
-                error |= DWG_ERR_IOERROR;
-              }
-            else
-              {
-                if (S_ISREG (attrib.st_mode) && // refuse to remove a directory
-                    (access (filename_out, W_OK) == 0) // writable
-#  ifndef _WIN32
-                    // refuse to remove a symlink. even with overwrite.
-                    // security
-                    && !S_ISLNK (attrib.st_mode)
-#  endif
-                )
-                  {
-                    unlink (filename_out);
-                    error = dwg_write_file (filename_out, &dwg);
-                  }
-                else if (
-#  ifdef _WIN32
-                    strEQc (filename_out, "NUL")
-#  else
-                    strEQc (filename_out, "/dev/null")
-#  endif
-                )
-                  {
-                    error = dwg_write_file (filename_out, &dwg);
-                  }
-                else
-                  {
-                    LOG_ERROR ("Not writable file or symlink: %s\n",
-                               filename_out);
-                    error |= DWG_ERR_IOERROR;
-                  }
-              }
-          }
-        else
-          error = dwg_write_file (filename_out, &dwg);
-      }
+      /* dwg_write_file creates it, never following a planted symlink */
+      if (remove_output (filename_out, overwrite))
+        {
+          LOG_ERROR ("%s: %s\n", filename_out, output_error ());
+          error |= DWG_ERR_IOERROR;
+        }
+      else
+        error = dwg_write_file (filename_out, &dwg);
 #else
       error = DWG_ERR_IOERROR;
 #  error no DWG write support

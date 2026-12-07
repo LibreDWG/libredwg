@@ -440,26 +440,19 @@ dwg_read_file (const char *restrict filename, Dwg_Data *restrict dwg)
     }
   else
     {
-      if (stat (filename, &attrib))
+      /* open first, then check what was opened: the path may change */
+      fp = fopen (filename, "rb");
+      if (!fp)
         {
-          LOG_ERROR ("File not found: %s\n", filename);
+          LOG_ERROR ("Could not open file: %s\n", filename);
           return DWG_ERR_IOERROR;
         }
-      if (!(S_ISREG (attrib.st_mode)
-#ifndef _WIN32
-            || S_ISLNK (attrib.st_mode)
-#endif
-                ))
+      if (fstat (fileno (fp), &attrib) || !S_ISREG (attrib.st_mode))
         {
           LOG_ERROR ("Illegal input file %s\n", filename);
+          fclose (fp);
           return DWG_ERR_IOERROR;
         }
-      fp = fopen (filename, "rb");
-    }
-  if (!fp)
-    {
-      LOG_ERROR ("Could not open file: %s\n", filename);
-      return DWG_ERR_IOERROR;
     }
 
   /* Load whole file into memory, even if streamed (for now)
@@ -534,24 +527,16 @@ dxf_read_file (const char *restrict filename, Dwg_Data *restrict dwg)
 
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
 
-  if (!filename || stat (filename, &attrib))
+  if (!filename || !(fp = fopen (filename, "rb")))
     {
-      LOG_ERROR ("File not found: %s", filename ? filename : "(null)");
+      LOG_ERROR ("Could not open file: %s", filename ? filename : "(null)");
       return DWG_ERR_IOERROR;
     }
-  if (!(S_ISREG (attrib.st_mode)
-#  ifndef _WIN32
-        || S_ISLNK (attrib.st_mode)
-#  endif
-            ))
+  /* check what was opened, the path may change */
+  if (fstat (fileno (fp), &attrib) || !S_ISREG (attrib.st_mode))
     {
       LOG_ERROR ("%s", filename);
-      return DWG_ERR_IOERROR;
-    }
-  fp = fopen (filename, "rb");
-  if (!fp)
-    {
-      LOG_ERROR ("Could not open file: %s", filename);
+      fclose (fp);
       return DWG_ERR_IOERROR;
     }
 
@@ -683,7 +668,6 @@ EXPORT int
 dwg_write_file (const char *restrict filename, const Dwg_Data *restrict dwg)
 {
   FILE *fh;
-  struct_stat_t attrib;
   Bit_Chain dat = { 0 };
   int error = 0;
 
@@ -704,26 +688,18 @@ dwg_write_file (const char *restrict filename, const Dwg_Data *restrict dwg)
 
   dat.size = 0;
 
+  // create the output file, never overwrite it (nor follow a symlink)
+  fh = fopen_new (filename, "w+b");
+  if (!fh)
+    {
+      if (errno == EEXIST)
+        LOG_ERROR ("The file already exists. We won't overwrite it.");
+      else
+        LOG_ERROR ("Failed to create the file: %s", filename);
+      return error | DWG_ERR_IOERROR;
+    }
 #  ifdef DWG_HAVE_MMAP
-  // try opening the output file in write mode
-  if (!stat (filename, &attrib)
-#    ifdef _WIN32
-      && strNE (filename, "NUL")
-#    else
-      && strNE (filename, "/dev/null")
-#    endif
-  )
-    {
-      LOG_ERROR ("The file already exists. We won't overwrite it.");
-      return error | DWG_ERR_IOERROR;
-    }
-
-  dat.fh = fopen (filename, "w+b");
-  if (!dat.fh)
-    {
-      LOG_ERROR ("Failed to create the file: %s", filename);
-      return error | DWG_ERR_IOERROR;
-    }
+  dat.fh = fh;
   error = dat_mmap_file (&dat, PROT_READ | PROT_WRITE);
   if (error)
     return error;
@@ -737,24 +713,12 @@ dwg_write_file (const char *restrict filename, const Dwg_Data *restrict dwg)
 #  ifdef IS_RELEASE
       if (dat.size > 0)
         error |= dat_unmap_file (&dat);
+#    ifndef DWG_HAVE_MMAP
+      fclose (fh);
+#    endif
       return error;
 #  endif
     }
-
-#  ifndef DWG_HAVE_MMAP
-  // try opening the output file in write mode
-  if (!stat (filename, &attrib)
-#    ifdef _WIN32
-      && strNE (filename, "NUL") && strNE (filename, "CON")
-#    else
-      && strNE (filename, "/dev/null") && strNE (filename, "/dev/stdout")
-#    endif
-  )
-    {
-      LOG_ERROR ("The file already exists. We won't overwrite it.");
-      return error | DWG_ERR_IOERROR;
-    }
-#  endif
 
 #  ifdef DWG_HAVE_MMAP
   // shrink the file to the final size, like the heap fwrite() did: the
@@ -775,10 +739,10 @@ dwg_write_file (const char *restrict filename, const Dwg_Data *restrict dwg)
     }
   dat_unmap_file (&dat);
 #  else
-  fh = fopen (filename, "wb");
-  if (!fh || !dat.chain)
+  if (!dat.chain)
     {
       LOG_ERROR ("Failed to create the file: %s", filename);
+      fclose (fh);
       return error | DWG_ERR_IOERROR;
     }
   // Write the data into the file
@@ -811,7 +775,6 @@ static int
 dwg_write_stream_file (const char *restrict filename,
                        const Dwg_Data *restrict dwg, const int fmt)
 {
-  struct_stat_t attrib;
   Bit_Chain dat = { 0 };
   int error;
 
@@ -823,21 +786,13 @@ dwg_write_stream_file (const char *restrict filename,
   dat.from_version = (Dwg_Version_Type)dwg->header.from_version;
   dat.codepage = dwg->header.codepage;
 
-  if (!stat (filename, &attrib)
-#  ifdef _WIN32
-      && strNE (filename, "NUL") && strNE (filename, "CON")
-#  else
-      && strNE (filename, "/dev/null") && strNE (filename, "/dev/stdout")
-#  endif
-  )
-    {
-      LOG_ERROR ("The file already exists. We won't overwrite it.");
-      return DWG_ERR_IOERROR;
-    }
-  dat.fh = fopen (filename, "wb");
+  dat.fh = fopen_new (filename, "wb");
   if (!dat.fh)
     {
-      LOG_ERROR ("Failed to create the file: %s", filename);
+      if (errno == EEXIST)
+        LOG_ERROR ("The file already exists. We won't overwrite it.");
+      else
+        LOG_ERROR ("Failed to create the file: %s", filename);
       return DWG_ERR_IOERROR;
     }
 

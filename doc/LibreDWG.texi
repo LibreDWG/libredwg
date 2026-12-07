@@ -1475,6 +1475,7 @@ minJSON is minimized JSON, without whitespace.
 Create a DWG from a given input file (@pxref{DXF}, @pxref{DXFB, Binary DXF}, @pxref{JSON}),
 optionally via @code{--as=rNNNN} as another version.
 r2007 DWG files are now written natively, with RS-coded compressed pages.
+The output file is handled as with @code{dxf2dwg}.
 
 @item @file{dxfwrite}
 @cindex dxfwrite
@@ -1482,7 +1483,8 @@ r2007 DWG files are now written natively, with RS-coded compressed pages.
 
 Create a DXF from a given input file (@code{DWG}, @pxref{DXF}, @pxref{DXFB, Binary DXF}, @pxref{JSON}),
 optionally via @code{--as=rNNNN} as another version.
-Supports the same options as @code{dwg2dxf}.
+Supports the same options as @code{dwg2dxf}, and handles the output file
+the same way.
 
 @item @file{dxfread}
 @cindex dxfread
@@ -1524,7 +1526,12 @@ Use @code{--binary} or @code{-b} for a binary DXF file, with full precision.
 
 The DXF files are created without @code{-o} in the current directory
 and not overwritten, unless the option @code{--overwrite} or @code{-y}
-is given.
+is given. Even then only a writable regular file is replaced, never a
+symlink, directory or other special file. The output is always created
+as a new file, without following a symlink, so a symlink placed there
+meanwhile makes the write fail instead of writing to its target.
+The null device (@file{/dev/null}, @file{NUL}) and @file{/dev/stdout}
+(@file{CON}) are accepted without @code{-y}.
 
 @item @file{dxf2dwg}
 @cindex dxf2dwg
@@ -1535,7 +1542,7 @@ version, an earlier or later version.
 
 The DWG files are created without @code{-o} in the current directory
 and not overwritten, unless the option @code{--overwrite} or @code{-y}
-is given.
+is given. The output file is handled as with @code{dwg2dxf}.
 
 AutoCAD @registeredsymbol{} may fail to import it or comes up with a RECOVERY dialog.
 
@@ -1545,6 +1552,8 @@ AutoCAD @registeredsymbol{} may fail to import it or comes up with a RECOVERY di
 
 Read and write the DWG, optionally via @code{--as=rNNNN} as another
 version, an earlier or later version.
+An existing output file is always replaced, if it is a writable regular
+file, never a symlink or directory.
 
 @item @file{dwglayers}
 @cindex dwglayers

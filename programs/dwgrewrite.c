@@ -330,26 +330,12 @@ main (int argc, char *argv[])
           printf ("\n");
         }
 
-      {
-        struct stat attrib;
-        if (!stat (filename_out, &attrib)) // exists
-          {
-            if (S_ISREG (attrib.st_mode) && // refuse to remove a directory
-                (access (filename_out, W_OK) == 0) // is writable
-#ifndef _WIN32
-                // refuse to remove a symlink. even with overwrite. security
-                && !S_ISLNK (attrib.st_mode)
-#endif
-            )
-              unlink (filename_out);
-            else
-              {
-                fprintf (stderr, "ERROR: Not writable file or symlink: %s\n",
-                         filename_out);
-                error |= DWG_ERR_IOERROR;
-              }
-          }
-      }
+      /* dwg_write_file creates it, never following a planted symlink */
+      if (remove_output (filename_out, 1))
+        {
+          fprintf (stderr, "ERROR: %s: %s\n", filename_out, output_error ());
+          error |= DWG_ERR_IOERROR;
+        }
 
       if (opts)
         fprintf (stderr, "\n==========================================\n");

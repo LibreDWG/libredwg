@@ -82,7 +82,8 @@ help (void)
   printf ("  -I fmt,  --format fmt     DXF, DXFB\n");
 #  endif
   printf ("  -o dwgfile, --file        \n");
-  printf ("  -y, --overwrite           overwrite existing files\n");
+  printf ("  -y, --overwrite           overwrite existing regular files,\n"
+          "                            never symlinks\n");
   printf ("           --help           display this help and exit\n");
   printf ("           --version        output version information and exit\n"
           "\n");
@@ -100,7 +101,7 @@ help (void)
   printf ("  -I fmt      fmt: DXF, DXFB\n");
 #  endif
   printf ("  -o dwgfile\n");
-  printf ("  -y          overwrite existing files\n");
+  printf ("  -y          overwrite existing regular files, never symlinks\n");
   printf ("  -h          display this help and exit\n");
   printf ("  -i          output version information and exit\n"
           "\n");
@@ -329,13 +330,8 @@ main (int argc, char *argv[])
   if (infile)
     {
       struct stat attrib;
-      if (stat (infile, &attrib)) // not exists
-        {
-          fprintf (stderr, "Missing input file '%s'\n", infile);
-          exit (1);
-        }
       dat.fh = fopen (infile, "rb");
-      if (!dat.fh)
+      if (!dat.fh || fstat (fileno (dat.fh), &attrib))
         {
           fprintf (stderr, "Could not read file '%s'\n", infile);
           exit (1);
@@ -427,54 +423,17 @@ main (int argc, char *argv[])
   if (opts > 1)
     fprintf (stderr, "Writing DWG file %s\n", outfile);
 
-  {
-    struct stat attrib;
-    if (!stat (outfile, &attrib)) // exists
-      {
-        if (!overwrite)
-          {
-            fprintf (stderr, "File not overwritten: %s, use -y.\n", outfile);
-            error |= DWG_ERR_IOERROR;
-          }
-        else
-          {
-            if (S_ISREG (attrib.st_mode) &&   // refuse to remove a directory
-                (access (outfile, W_OK) == 0) // writable
-#ifndef _WIN32
-                // refuse to remove a symlink. even with overwrite. security
-                && !S_ISLNK (attrib.st_mode)
-#endif
-            )
-              {
-                unlink (outfile);
-                dwg.opts |= opts;
-                error = dwg_write_file (outfile, &dwg);
-              }
-            else if ( // for fuzzing mainly
-#ifdef _WIN32
-                strEQc (outfile, "NUL")
-#else
-                strEQc (outfile, "/dev/null")
-#endif
-            )
-              {
-                dwg.opts |= opts;
-                error = dwg_write_file (outfile, &dwg);
-              }
-            else
-              {
-                fprintf (stderr, "Not writable file or symlink: %s\n",
-                         outfile);
-                error |= DWG_ERR_IOERROR;
-              }
-          }
-      }
-    else
-      {
-        dwg.opts |= opts;
-        error = dwg_write_file (outfile, &dwg);
-      }
-  }
+  /* dwg_write_file creates it, never following a planted symlink */
+  if (remove_output (outfile, overwrite))
+    {
+      fprintf (stderr, "%s: %s\n", outfile, output_error ());
+      error |= DWG_ERR_IOERROR;
+    }
+  else
+    {
+      dwg.opts |= opts;
+      error = dwg_write_file (outfile, &dwg);
+    }
 
 free:
 #if defined __SANITIZE_ADDRESS__ || defined HAVE_ASAN                         \

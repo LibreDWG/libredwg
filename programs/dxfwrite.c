@@ -85,7 +85,8 @@ help (void)
   printf ("  -m, --minimal             only $ACADVER, HANDSEED and "
           "ENTITIES\n");
   printf ("  -b, --binary              create a binary DXF\n");
-  printf ("  -y, --overwrite           overwrite existing files\n");
+  printf ("  -y, --overwrite           overwrite existing regular files,\n"
+          "                            never symlinks\n");
   printf ("           --help           display this help and exit\n");
   printf ("           --version        output version information and exit\n"
           "\n");
@@ -103,7 +104,7 @@ help (void)
   printf ("  -o dxffile\n");
   printf ("  -m          minimal, only $ACADVER, HANDSEED and ENTITIES\n");
   printf ("  -b          create a binary DXF\n");
-  printf ("  -y          overwrite existing files\n");
+  printf ("  -y          overwrite existing regular files, never symlinks\n");
   printf ("  -h          display this help and exit\n");
   printf ("  -i          output version information and exit\n"
           "\n");
@@ -297,13 +298,8 @@ main (int argc, char *argv[])
       if (infile)
         {
           struct stat attrib;
-          if (stat (infile, &attrib)) // not exists
-            {
-              fprintf (stderr, "Missing input file '%s'\n", infile);
-              exit (1);
-            }
           dat.fh = fopen (infile, "r");
-          if (!dat.fh)
+          if (!dat.fh || fstat (fileno (dat.fh), &attrib))
             {
               fprintf (stderr, "Could not read file '%s'\n", infile);
               exit (1);
@@ -401,54 +397,10 @@ main (int argc, char *argv[])
             fprintf (stderr, " (%s)\n", dwg_version_type (dwg.header.version));
         }
 
-      {
-        struct stat attrib;
-        if (stat (outfile, &attrib))
-          dat.fh = fopen (outfile, "wb");
-        else // exists
-          {
-            if (!overwrite)
-              {
-                fprintf (stderr, "File not overwritten: %s, use -y.\n",
-                         outfile);
-                error |= DWG_ERR_IOERROR;
-              }
-            else
-              {
-                if (S_ISREG (attrib.st_mode) && // refuse to remove a directory
-                    (access (outfile, W_OK) == 0) // writable
-#ifndef _WIN32
-                    // refuse to remove a symlink. even with overwrite.
-                    // security
-                    && !S_ISLNK (attrib.st_mode)
-#endif
-                )
-                  {
-                    unlink (outfile);
-                    dat.fh = fopen (outfile, "wb");
-                  }
-                else if ( // for fuzzing mainly
-#ifdef _WIN32
-                    strEQc (outfile, "NUL")
-#else
-                strEQc (outfile, "/dev/null")
-#endif
-                )
-                  {
-                    dat.fh = fopen (outfile, "wb");
-                  }
-                else
-                  {
-                    fprintf (stderr, "Not writable file or symlink: %s\n",
-                             outfile);
-                    error |= DWG_ERR_IOERROR;
-                  }
-              }
-          }
-      }
+      dat.fh = fopen_output (outfile, overwrite);
       if (!dat.fh)
         {
-          fprintf (stderr, "WRITE ERROR %s\n", outfile);
+          fprintf (stderr, "WRITE ERROR %s: %s\n", outfile, output_error ());
           error |= DWG_ERR_IOERROR;
         }
       else

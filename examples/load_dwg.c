@@ -180,8 +180,7 @@ load_dwg (char *filename, unsigned int opts)
     }
 
 #ifdef USE_WRITE
-  if (0 == stat (new_filename, &st))
-    unlink (new_filename);
+  unlink (new_filename); // may not exist
   if (dwg.header.version > R_2000)
     dwg.header.version = R_2000;
   success = dwg_write_file (new_filename, &dwg);

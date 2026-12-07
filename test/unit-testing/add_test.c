@@ -837,8 +837,7 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
     strcat (dwgfile, ".dxf");
   else
     strcat (dwgfile, ".dwg");
-  if (!stat (dwgfile, &attrib))
-    unlink (dwgfile);
+  unlink (dwgfile); // may not exist
   if (as_dxf)
     {
 #ifndef DISABLE_DXF
