@@ -2214,6 +2214,11 @@ extern "C"
 //  typedef struct _dwg_object_ACDB_PROXY_ENTITY_DATA		dwg_obj_acdb_proxy_entity_data;
 //  typedef struct _dwg_object_ACDSRECORD		dwg_obj_acdsrecord;
 //  typedef struct _dwg_object_ACDSSCHEMA		dwg_obj_acdsschema;
+//  typedef struct _dwg_object_ACIDVIEWARC		dwg_obj_acidviewarc;
+//  typedef struct _dwg_object_ACIDVIEWCIRCLE		dwg_obj_acidviewcircle;
+//  typedef struct _dwg_object_ACIDVIEWELLIPSE		dwg_obj_acidviewellipse;
+//  typedef struct _dwg_object_ACIDVIEWLINE		dwg_obj_acidviewline;
+//  typedef struct _dwg_object_ACIDVIEWSPLINE		dwg_obj_acidviewspline;
 //  typedef struct _dwg_object_ACMAPLEGENDDBOBJECT		dwg_obj_acmaplegenddbobject;
 //  typedef struct _dwg_object_ACMAPLEGENDITEMDBOBJECT		dwg_obj_acmaplegenditemdbobject;
 //  typedef struct _dwg_object_ACMAPMAPVIEWPORTDBOBJECT		dwg_obj_acmapmapviewportdbobject;
@@ -2226,6 +2231,12 @@ extern "C"
 //  typedef struct _dwg_object_AC_AM_DIRTY_NODES		dwg_obj_ac_am_dirty_nodes;
 //  typedef struct _dwg_object_AC_AM_TRANSFORM_GHOST		dwg_obj_ac_am_transform_ghost;
 //  typedef struct _dwg_object_ADAPPL		dwg_obj_adappl;
+//  typedef struct _dwg_object_AECIDBCOLOR		dwg_obj_aecidbcolor;
+//  typedef struct _dwg_object_AECIDBCOLORMAP		dwg_obj_aecidbcolormap;
+//  typedef struct _dwg_object_AECIDBEMBEDDEDIMAGEDATA		dwg_obj_aecidbembeddedimagedata;
+//  typedef struct _dwg_object_AECIDBEMBEDDEDRASTERIMAGE		dwg_obj_aecidbembeddedrasterimage;
+//  typedef struct _dwg_object_AECIDBEMBEDDEDRASTERIMAGEDEF		dwg_obj_aecidbembeddedrasterimagedef;
+//  typedef struct _dwg_object_AECIDBRASTERIMAGEDEF		dwg_obj_aecidbrasterimagedef;
 //  typedef struct _dwg_object_AEC_DISP_REP_COL_BLOCK		dwg_obj_aec_disp_rep_col_block;
 //  typedef struct _dwg_object_AEC_DISP_REP_COL_CIRCARC2D		dwg_obj_aec_disp_rep_col_circarc2d;
 //  typedef struct _dwg_object_AEC_DISP_REP_COL_CONCOINCIDENT		dwg_obj_aec_disp_rep_col_concoincident;
@@ -2271,6 +2282,12 @@ extern "C"
 //  typedef struct _dwg_object_AMDTDMMENUSTATE		dwg_obj_amdtdmmenustate;
 //  typedef struct _dwg_object_AMDTMCOMMENUSTATE		dwg_obj_amdtmcommenustate;
 //  typedef struct _dwg_object_AMDTMENUSTATEMGR		dwg_obj_amdtmenustatemgr;
+//  typedef struct _dwg_object_ASSOCBOOLOPERACTIONBODY		dwg_obj_assocbooloperactionbody;
+//  typedef struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY		dwg_obj_assoccloneandpositionentityactionbody;
+//  typedef struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY		dwg_obj_associmpliedsurfaceorsolidactionbody;
+//  typedef struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER		dwg_obj_associnventorperssubentidmanager;
+//  typedef struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY		dwg_obj_assocpositionentityactionbody;
+//  typedef struct _dwg_object_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER		dwg_obj_assocprojectedentityperssubentidholder;
 //  typedef struct _dwg_object_BINRECORD		dwg_obj_binrecord;
 //  typedef struct _dwg_object_CAMSCATALOGAPPOBJECT		dwg_obj_camscatalogappobject;
 //  typedef struct _dwg_object_CATALOGSTATE		dwg_obj_catalogstate;
@@ -2296,6 +2313,8 @@ extern "C"
 //  typedef struct _dwg_object_EXPO_NOTIFYSTANDNOPOLY		dwg_obj_expo_notifystandnopoly;
 //  typedef struct _dwg_object_FLIPACTIONENTITY		dwg_obj_flipactionentity;
 //  typedef struct _dwg_object_GSMANAGER		dwg_obj_gsmanager;
+//  typedef struct _dwg_object_IDWSTREAM		dwg_obj_idwstream;
+//  typedef struct _dwg_object_IDWVERSION		dwg_obj_idwversion;
 //  typedef struct _dwg_object_IRD_DSC_DICT		dwg_obj_ird_dsc_dict;
 //  typedef struct _dwg_object_IRD_DSC_RECORD		dwg_obj_ird_dsc_record;
 //  typedef struct _dwg_object_IRD_OBJ_RECORD		dwg_obj_ird_obj_record;
@@ -2333,6 +2352,8 @@ extern "C"
 //  typedef struct _dwg_object_TGrupoPuntos		dwg_obj_tgrupopuntos;
 //  typedef struct _dwg_object_VAACIMAGEINVENTORY		dwg_obj_vaacimageinventory;
 //  typedef struct _dwg_object_VAACXREFPANELOBJECT		dwg_obj_vaacxrefpanelobject;
+//  typedef struct _dwg_object_VIEWREP		dwg_obj_viewrep;
+//  typedef struct _dwg_object_VIEWREPBLOCKREFERENCE		dwg_obj_viewrepblockreference;
 //  typedef struct _dwg_object_XREFPANELOBJECT		dwg_obj_xrefpanelobject;
 
 
@@ -3997,6 +4018,11 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_acdb_proxy_entity_data, ACDB_PROXY_ENTITY_DATA);
 //     dwg_get_OBJECT_DECL (obj_acdsrecord, ACDSRECORD);
 //     dwg_get_OBJECT_DECL (obj_acdsschema, ACDSSCHEMA);
+//     dwg_get_OBJECT_DECL (obj_acidviewarc, ACIDVIEWARC);
+//     dwg_get_OBJECT_DECL (obj_acidviewcircle, ACIDVIEWCIRCLE);
+//     dwg_get_OBJECT_DECL (obj_acidviewellipse, ACIDVIEWELLIPSE);
+//     dwg_get_OBJECT_DECL (obj_acidviewline, ACIDVIEWLINE);
+//     dwg_get_OBJECT_DECL (obj_acidviewspline, ACIDVIEWSPLINE);
 //     dwg_get_OBJECT_DECL (obj_acmaplegenddbobject, ACMAPLEGENDDBOBJECT);
 //     dwg_get_OBJECT_DECL (obj_acmaplegenditemdbobject, ACMAPLEGENDITEMDBOBJECT);
 //     dwg_get_OBJECT_DECL (obj_acmapmapviewportdbobject, ACMAPMAPVIEWPORTDBOBJECT);
@@ -4009,6 +4035,12 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_ac_am_dirty_nodes, AC_AM_DIRTY_NODES);
 //     dwg_get_OBJECT_DECL (obj_ac_am_transform_ghost, AC_AM_TRANSFORM_GHOST);
 //     dwg_get_OBJECT_DECL (obj_adappl, ADAPPL);
+//     dwg_get_OBJECT_DECL (obj_aecidbcolor, AECIDBCOLOR);
+//     dwg_get_OBJECT_DECL (obj_aecidbcolormap, AECIDBCOLORMAP);
+//     dwg_get_OBJECT_DECL (obj_aecidbembeddedimagedata, AECIDBEMBEDDEDIMAGEDATA);
+//     dwg_get_OBJECT_DECL (obj_aecidbembeddedrasterimage, AECIDBEMBEDDEDRASTERIMAGE);
+//     dwg_get_OBJECT_DECL (obj_aecidbembeddedrasterimagedef, AECIDBEMBEDDEDRASTERIMAGEDEF);
+//     dwg_get_OBJECT_DECL (obj_aecidbrasterimagedef, AECIDBRASTERIMAGEDEF);
 //     dwg_get_OBJECT_DECL (obj_aec_disp_rep_col_block, AEC_DISP_REP_COL_BLOCK);
 //     dwg_get_OBJECT_DECL (obj_aec_disp_rep_col_circarc2d, AEC_DISP_REP_COL_CIRCARC2D);
 //     dwg_get_OBJECT_DECL (obj_aec_disp_rep_col_concoincident, AEC_DISP_REP_COL_CONCOINCIDENT);
@@ -4054,6 +4086,12 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_amdtdmmenustate, AMDTDMMENUSTATE);
 //     dwg_get_OBJECT_DECL (obj_amdtmcommenustate, AMDTMCOMMENUSTATE);
 //     dwg_get_OBJECT_DECL (obj_amdtmenustatemgr, AMDTMENUSTATEMGR);
+//     dwg_get_OBJECT_DECL (obj_assocbooloperactionbody, ASSOCBOOLOPERACTIONBODY);
+//     dwg_get_OBJECT_DECL (obj_assoccloneandpositionentityactionbody, ASSOCCLONEANDPOSITIONENTITYACTIONBODY);
+//     dwg_get_OBJECT_DECL (obj_associmpliedsurfaceorsolidactionbody, ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY);
+//     dwg_get_OBJECT_DECL (obj_associnventorperssubentidmanager, ASSOCINVENTORPERSSUBENTIDMANAGER);
+//     dwg_get_OBJECT_DECL (obj_assocpositionentityactionbody, ASSOCPOSITIONENTITYACTIONBODY);
+//     dwg_get_OBJECT_DECL (obj_assocprojectedentityperssubentidholder, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER);
 //     dwg_get_OBJECT_DECL (obj_binrecord, BINRECORD);
 //     dwg_get_OBJECT_DECL (obj_camscatalogappobject, CAMSCATALOGAPPOBJECT);
 //     dwg_get_OBJECT_DECL (obj_catalogstate, CATALOGSTATE);
@@ -4079,6 +4117,8 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_expo_notifystandnopoly, EXPO_NOTIFYSTANDNOPOLY);
 //     dwg_get_OBJECT_DECL (obj_flipactionentity, FLIPACTIONENTITY);
 //     dwg_get_OBJECT_DECL (obj_gsmanager, GSMANAGER);
+//     dwg_get_OBJECT_DECL (obj_idwstream, IDWSTREAM);
+//     dwg_get_OBJECT_DECL (obj_idwversion, IDWVERSION);
 //     dwg_get_OBJECT_DECL (obj_ird_dsc_dict, IRD_DSC_DICT);
 //     dwg_get_OBJECT_DECL (obj_ird_dsc_record, IRD_DSC_RECORD);
 //     dwg_get_OBJECT_DECL (obj_ird_obj_record, IRD_OBJ_RECORD);
@@ -4116,6 +4156,8 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_tgrupopuntos, TGrupoPuntos);
 //     dwg_get_OBJECT_DECL (obj_vaacimageinventory, VAACIMAGEINVENTORY);
 //     dwg_get_OBJECT_DECL (obj_vaacxrefpanelobject, VAACXREFPANELOBJECT);
+//     dwg_get_OBJECT_DECL (obj_viewrep, VIEWREP);
+//     dwg_get_OBJECT_DECL (obj_viewrepblockreference, VIEWREPBLOCKREFERENCE);
 //     dwg_get_OBJECT_DECL (obj_xrefpanelobject, XREFPANELOBJECT);
 #endif
 
@@ -5799,6 +5841,11 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (ACDB_PROXY_ENTITY_DATA);
 //  DWG_GETALL_OBJECT_DECL (ACDSRECORD);
 //  DWG_GETALL_OBJECT_DECL (ACDSSCHEMA);
+//  DWG_GETALL_OBJECT_DECL (ACIDVIEWARC);
+//  DWG_GETALL_OBJECT_DECL (ACIDVIEWCIRCLE);
+//  DWG_GETALL_OBJECT_DECL (ACIDVIEWELLIPSE);
+//  DWG_GETALL_OBJECT_DECL (ACIDVIEWLINE);
+//  DWG_GETALL_OBJECT_DECL (ACIDVIEWSPLINE);
 //  DWG_GETALL_OBJECT_DECL (ACMAPLEGENDDBOBJECT);
 //  DWG_GETALL_OBJECT_DECL (ACMAPLEGENDITEMDBOBJECT);
 //  DWG_GETALL_OBJECT_DECL (ACMAPMAPVIEWPORTDBOBJECT);
@@ -5811,6 +5858,12 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (AC_AM_DIRTY_NODES);
 //  DWG_GETALL_OBJECT_DECL (AC_AM_TRANSFORM_GHOST);
 //  DWG_GETALL_OBJECT_DECL (ADAPPL);
+//  DWG_GETALL_OBJECT_DECL (AECIDBCOLOR);
+//  DWG_GETALL_OBJECT_DECL (AECIDBCOLORMAP);
+//  DWG_GETALL_OBJECT_DECL (AECIDBEMBEDDEDIMAGEDATA);
+//  DWG_GETALL_OBJECT_DECL (AECIDBEMBEDDEDRASTERIMAGE);
+//  DWG_GETALL_OBJECT_DECL (AECIDBEMBEDDEDRASTERIMAGEDEF);
+//  DWG_GETALL_OBJECT_DECL (AECIDBRASTERIMAGEDEF);
 //  DWG_GETALL_OBJECT_DECL (AEC_DISP_REP_COL_BLOCK);
 //  DWG_GETALL_OBJECT_DECL (AEC_DISP_REP_COL_CIRCARC2D);
 //  DWG_GETALL_OBJECT_DECL (AEC_DISP_REP_COL_CONCOINCIDENT);
@@ -5856,6 +5909,12 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (AMDTDMMENUSTATE);
 //  DWG_GETALL_OBJECT_DECL (AMDTMCOMMENUSTATE);
 //  DWG_GETALL_OBJECT_DECL (AMDTMENUSTATEMGR);
+//  DWG_GETALL_OBJECT_DECL (ASSOCBOOLOPERACTIONBODY);
+//  DWG_GETALL_OBJECT_DECL (ASSOCCLONEANDPOSITIONENTITYACTIONBODY);
+//  DWG_GETALL_OBJECT_DECL (ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY);
+//  DWG_GETALL_OBJECT_DECL (ASSOCINVENTORPERSSUBENTIDMANAGER);
+//  DWG_GETALL_OBJECT_DECL (ASSOCPOSITIONENTITYACTIONBODY);
+//  DWG_GETALL_OBJECT_DECL (ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER);
 //  DWG_GETALL_OBJECT_DECL (BINRECORD);
 //  DWG_GETALL_OBJECT_DECL (CAMSCATALOGAPPOBJECT);
 //  DWG_GETALL_OBJECT_DECL (CATALOGSTATE);
@@ -5881,6 +5940,8 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (EXPO_NOTIFYSTANDNOPOLY);
 //  DWG_GETALL_OBJECT_DECL (FLIPACTIONENTITY);
 //  DWG_GETALL_OBJECT_DECL (GSMANAGER);
+//  DWG_GETALL_OBJECT_DECL (IDWSTREAM);
+//  DWG_GETALL_OBJECT_DECL (IDWVERSION);
 //  DWG_GETALL_OBJECT_DECL (IRD_DSC_DICT);
 //  DWG_GETALL_OBJECT_DECL (IRD_DSC_RECORD);
 //  DWG_GETALL_OBJECT_DECL (IRD_OBJ_RECORD);
@@ -5918,6 +5979,8 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (TGrupoPuntos);
 //  DWG_GETALL_OBJECT_DECL (VAACIMAGEINVENTORY);
 //  DWG_GETALL_OBJECT_DECL (VAACXREFPANELOBJECT);
+//  DWG_GETALL_OBJECT_DECL (VIEWREP);
+//  DWG_GETALL_OBJECT_DECL (VIEWREPBLOCKREFERENCE);
 //  DWG_GETALL_OBJECT_DECL (XREFPANELOBJECT);
 #  endif
 
@@ -7607,6 +7670,11 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDB_PROXY_ENTITY_DATA);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDSRECORD);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDSSCHEMA);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDVIEWARC);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDVIEWCIRCLE);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDVIEWELLIPSE);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDVIEWLINE);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDVIEWSPLINE);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMAPLEGENDDBOBJECT);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMAPLEGENDITEMDBOBJECT);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMAPMAPVIEWPORTDBOBJECT);
@@ -7619,6 +7687,12 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DIRTY_NODES);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_TRANSFORM_GHOST);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ADAPPL);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBCOLOR);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBCOLORMAP);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBEMBEDDEDIMAGEDATA);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBEMBEDDEDRASTERIMAGE);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBEMBEDDEDRASTERIMAGEDEF);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBRASTERIMAGEDEF);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AEC_DISP_REP_COL_BLOCK);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AEC_DISP_REP_COL_CIRCARC2D);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AEC_DISP_REP_COL_CONCOINCIDENT);
@@ -7664,6 +7738,12 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AMDTDMMENUSTATE);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AMDTMCOMMENUSTATE);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AMDTMENUSTATEMGR);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCBOOLOPERACTIONBODY);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCCLONEANDPOSITIONENTITYACTIONBODY);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCINVENTORPERSSUBENTIDMANAGER);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCPOSITIONENTITYACTIONBODY);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (BINRECORD);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (CAMSCATALOGAPPOBJECT);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (CATALOGSTATE);
@@ -7689,6 +7769,8 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (EXPO_NOTIFYSTANDNOPOLY);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (FLIPACTIONENTITY);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (GSMANAGER);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (IDWSTREAM);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (IDWVERSION);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (IRD_DSC_DICT);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (IRD_DSC_RECORD);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (IRD_OBJ_RECORD);
@@ -7726,6 +7808,8 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (TGrupoPuntos);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (VAACIMAGEINVENTORY);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (VAACXREFPANELOBJECT);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (VIEWREP);
+  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (VIEWREPBLOCKREFERENCE);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (XREFPANELOBJECT);
 #  endif
   // clang-format: on

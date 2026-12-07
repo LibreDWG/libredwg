@@ -1862,6 +1862,11 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   //EXPORT Dwg_Object_ACDB_PROXY_ENTITY_DATA** dwg_getall_ACDB_PROXY_ENTITY_DATA (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACDSRECORD** dwg_getall_ACDSRECORD (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACDSSCHEMA** dwg_getall_ACDSSCHEMA (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ACIDVIEWARC** dwg_getall_ACIDVIEWARC (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ACIDVIEWCIRCLE** dwg_getall_ACIDVIEWCIRCLE (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ACIDVIEWELLIPSE** dwg_getall_ACIDVIEWELLIPSE (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ACIDVIEWLINE** dwg_getall_ACIDVIEWLINE (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ACIDVIEWSPLINE** dwg_getall_ACIDVIEWSPLINE (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACMAPLEGENDDBOBJECT** dwg_getall_ACMAPLEGENDDBOBJECT (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACMAPLEGENDITEMDBOBJECT** dwg_getall_ACMAPLEGENDITEMDBOBJECT (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACMAPMAPVIEWPORTDBOBJECT** dwg_getall_ACMAPMAPVIEWPORTDBOBJECT (Dwg_Data* dwg);
@@ -1874,6 +1879,12 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   //EXPORT Dwg_Object_AC_AM_DIRTY_NODES** dwg_getall_AC_AM_DIRTY_NODES (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AC_AM_TRANSFORM_GHOST** dwg_getall_AC_AM_TRANSFORM_GHOST (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ADAPPL** dwg_getall_ADAPPL (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_AECIDBCOLOR** dwg_getall_AECIDBCOLOR (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_AECIDBCOLORMAP** dwg_getall_AECIDBCOLORMAP (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_AECIDBEMBEDDEDIMAGEDATA** dwg_getall_AECIDBEMBEDDEDIMAGEDATA (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_AECIDBEMBEDDEDRASTERIMAGE** dwg_getall_AECIDBEMBEDDEDRASTERIMAGE (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_AECIDBEMBEDDEDRASTERIMAGEDEF** dwg_getall_AECIDBEMBEDDEDRASTERIMAGEDEF (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_AECIDBRASTERIMAGEDEF** dwg_getall_AECIDBRASTERIMAGEDEF (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AEC_DISP_REP_COL_BLOCK** dwg_getall_AEC_DISP_REP_COL_BLOCK (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AEC_DISP_REP_COL_CIRCARC2D** dwg_getall_AEC_DISP_REP_COL_CIRCARC2D (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AEC_DISP_REP_COL_CONCOINCIDENT** dwg_getall_AEC_DISP_REP_COL_CONCOINCIDENT (Dwg_Data* dwg);
@@ -1919,6 +1930,12 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   //EXPORT Dwg_Object_AMDTDMMENUSTATE** dwg_getall_AMDTDMMENUSTATE (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AMDTMCOMMENUSTATE** dwg_getall_AMDTMCOMMENUSTATE (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AMDTMENUSTATEMGR** dwg_getall_AMDTMENUSTATEMGR (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ASSOCBOOLOPERACTIONBODY** dwg_getall_ASSOCBOOLOPERACTIONBODY (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY** dwg_getall_ASSOCCLONEANDPOSITIONENTITYACTIONBODY (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY** dwg_getall_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ASSOCINVENTORPERSSUBENTIDMANAGER** dwg_getall_ASSOCINVENTORPERSSUBENTIDMANAGER (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ASSOCPOSITIONENTITYACTIONBODY** dwg_getall_ASSOCPOSITIONENTITYACTIONBODY (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER** dwg_getall_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER (Dwg_Data* dwg);
   //EXPORT Dwg_Object_BINRECORD** dwg_getall_BINRECORD (Dwg_Data* dwg);
   //EXPORT Dwg_Object_CAMSCATALOGAPPOBJECT** dwg_getall_CAMSCATALOGAPPOBJECT (Dwg_Data* dwg);
   //EXPORT Dwg_Object_CATALOGSTATE** dwg_getall_CATALOGSTATE (Dwg_Data* dwg);
@@ -1944,6 +1961,8 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   //EXPORT Dwg_Object_EXPO_NOTIFYSTANDNOPOLY** dwg_getall_EXPO_NOTIFYSTANDNOPOLY (Dwg_Data* dwg);
   //EXPORT Dwg_Object_FLIPACTIONENTITY** dwg_getall_FLIPACTIONENTITY (Dwg_Data* dwg);
   //EXPORT Dwg_Object_GSMANAGER** dwg_getall_GSMANAGER (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_IDWSTREAM** dwg_getall_IDWSTREAM (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_IDWVERSION** dwg_getall_IDWVERSION (Dwg_Data* dwg);
   //EXPORT Dwg_Object_IRD_DSC_DICT** dwg_getall_IRD_DSC_DICT (Dwg_Data* dwg);
   //EXPORT Dwg_Object_IRD_DSC_RECORD** dwg_getall_IRD_DSC_RECORD (Dwg_Data* dwg);
   //EXPORT Dwg_Object_IRD_OBJ_RECORD** dwg_getall_IRD_OBJ_RECORD (Dwg_Data* dwg);
@@ -1981,6 +2000,8 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   //EXPORT Dwg_Object_TGrupoPuntos** dwg_getall_TGrupoPuntos (Dwg_Data* dwg);
   //EXPORT Dwg_Object_VAACIMAGEINVENTORY** dwg_getall_VAACIMAGEINVENTORY (Dwg_Data* dwg);
   //EXPORT Dwg_Object_VAACXREFPANELOBJECT** dwg_getall_VAACXREFPANELOBJECT (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_VIEWREP** dwg_getall_VIEWREP (Dwg_Data* dwg);
+  //EXPORT Dwg_Object_VIEWREPBLOCKREFERENCE** dwg_getall_VIEWREPBLOCKREFERENCE (Dwg_Data* dwg);
   //EXPORT Dwg_Object_XREFPANELOBJECT** dwg_getall_XREFPANELOBJECT (Dwg_Data* dwg);
 #endif
 
@@ -3648,6 +3669,11 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   //EXPORT Dwg_Object_ACDB_PROXY_ENTITY_DATA* dwg_object_to_ACDB_PROXY_ENTITY_DATA (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACDSRECORD* dwg_object_to_ACDSRECORD (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACDSSCHEMA* dwg_object_to_ACDSSCHEMA (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ACIDVIEWARC* dwg_object_to_ACIDVIEWARC (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ACIDVIEWCIRCLE* dwg_object_to_ACIDVIEWCIRCLE (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ACIDVIEWELLIPSE* dwg_object_to_ACIDVIEWELLIPSE (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ACIDVIEWLINE* dwg_object_to_ACIDVIEWLINE (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ACIDVIEWSPLINE* dwg_object_to_ACIDVIEWSPLINE (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACMAPLEGENDDBOBJECT* dwg_object_to_ACMAPLEGENDDBOBJECT (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACMAPLEGENDITEMDBOBJECT* dwg_object_to_ACMAPLEGENDITEMDBOBJECT (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACMAPMAPVIEWPORTDBOBJECT* dwg_object_to_ACMAPMAPVIEWPORTDBOBJECT (Dwg_Object* obj);
@@ -3660,6 +3686,12 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   //EXPORT Dwg_Object_AC_AM_DIRTY_NODES* dwg_object_to_AC_AM_DIRTY_NODES (Dwg_Object* obj);
   //EXPORT Dwg_Object_AC_AM_TRANSFORM_GHOST* dwg_object_to_AC_AM_TRANSFORM_GHOST (Dwg_Object* obj);
   //EXPORT Dwg_Object_ADAPPL* dwg_object_to_ADAPPL (Dwg_Object* obj);
+  //EXPORT Dwg_Object_AECIDBCOLOR* dwg_object_to_AECIDBCOLOR (Dwg_Object* obj);
+  //EXPORT Dwg_Object_AECIDBCOLORMAP* dwg_object_to_AECIDBCOLORMAP (Dwg_Object* obj);
+  //EXPORT Dwg_Object_AECIDBEMBEDDEDIMAGEDATA* dwg_object_to_AECIDBEMBEDDEDIMAGEDATA (Dwg_Object* obj);
+  //EXPORT Dwg_Object_AECIDBEMBEDDEDRASTERIMAGE* dwg_object_to_AECIDBEMBEDDEDRASTERIMAGE (Dwg_Object* obj);
+  //EXPORT Dwg_Object_AECIDBEMBEDDEDRASTERIMAGEDEF* dwg_object_to_AECIDBEMBEDDEDRASTERIMAGEDEF (Dwg_Object* obj);
+  //EXPORT Dwg_Object_AECIDBRASTERIMAGEDEF* dwg_object_to_AECIDBRASTERIMAGEDEF (Dwg_Object* obj);
   //EXPORT Dwg_Object_AEC_DISP_REP_COL_BLOCK* dwg_object_to_AEC_DISP_REP_COL_BLOCK (Dwg_Object* obj);
   //EXPORT Dwg_Object_AEC_DISP_REP_COL_CIRCARC2D* dwg_object_to_AEC_DISP_REP_COL_CIRCARC2D (Dwg_Object* obj);
   //EXPORT Dwg_Object_AEC_DISP_REP_COL_CONCOINCIDENT* dwg_object_to_AEC_DISP_REP_COL_CONCOINCIDENT (Dwg_Object* obj);
@@ -3705,6 +3737,12 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   //EXPORT Dwg_Object_AMDTDMMENUSTATE* dwg_object_to_AMDTDMMENUSTATE (Dwg_Object* obj);
   //EXPORT Dwg_Object_AMDTMCOMMENUSTATE* dwg_object_to_AMDTMCOMMENUSTATE (Dwg_Object* obj);
   //EXPORT Dwg_Object_AMDTMENUSTATEMGR* dwg_object_to_AMDTMENUSTATEMGR (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ASSOCBOOLOPERACTIONBODY* dwg_object_to_ASSOCBOOLOPERACTIONBODY (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY* dwg_object_to_ASSOCCLONEANDPOSITIONENTITYACTIONBODY (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY* dwg_object_to_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ASSOCINVENTORPERSSUBENTIDMANAGER* dwg_object_to_ASSOCINVENTORPERSSUBENTIDMANAGER (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ASSOCPOSITIONENTITYACTIONBODY* dwg_object_to_ASSOCPOSITIONENTITYACTIONBODY (Dwg_Object* obj);
+  //EXPORT Dwg_Object_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER* dwg_object_to_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER (Dwg_Object* obj);
   //EXPORT Dwg_Object_BINRECORD* dwg_object_to_BINRECORD (Dwg_Object* obj);
   //EXPORT Dwg_Object_CAMSCATALOGAPPOBJECT* dwg_object_to_CAMSCATALOGAPPOBJECT (Dwg_Object* obj);
   //EXPORT Dwg_Object_CATALOGSTATE* dwg_object_to_CATALOGSTATE (Dwg_Object* obj);
@@ -3730,6 +3768,8 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   //EXPORT Dwg_Object_EXPO_NOTIFYSTANDNOPOLY* dwg_object_to_EXPO_NOTIFYSTANDNOPOLY (Dwg_Object* obj);
   //EXPORT Dwg_Object_FLIPACTIONENTITY* dwg_object_to_FLIPACTIONENTITY (Dwg_Object* obj);
   //EXPORT Dwg_Object_GSMANAGER* dwg_object_to_GSMANAGER (Dwg_Object* obj);
+  //EXPORT Dwg_Object_IDWSTREAM* dwg_object_to_IDWSTREAM (Dwg_Object* obj);
+  //EXPORT Dwg_Object_IDWVERSION* dwg_object_to_IDWVERSION (Dwg_Object* obj);
   //EXPORT Dwg_Object_IRD_DSC_DICT* dwg_object_to_IRD_DSC_DICT (Dwg_Object* obj);
   //EXPORT Dwg_Object_IRD_DSC_RECORD* dwg_object_to_IRD_DSC_RECORD (Dwg_Object* obj);
   //EXPORT Dwg_Object_IRD_OBJ_RECORD* dwg_object_to_IRD_OBJ_RECORD (Dwg_Object* obj);
@@ -3767,6 +3807,8 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   //EXPORT Dwg_Object_TGrupoPuntos* dwg_object_to_TGrupoPuntos (Dwg_Object* obj);
   //EXPORT Dwg_Object_VAACIMAGEINVENTORY* dwg_object_to_VAACIMAGEINVENTORY (Dwg_Object* obj);
   //EXPORT Dwg_Object_VAACXREFPANELOBJECT* dwg_object_to_VAACXREFPANELOBJECT (Dwg_Object* obj);
+  //EXPORT Dwg_Object_VIEWREP* dwg_object_to_VIEWREP (Dwg_Object* obj);
+  //EXPORT Dwg_Object_VIEWREPBLOCKREFERENCE* dwg_object_to_VIEWREPBLOCKREFERENCE (Dwg_Object* obj);
   //EXPORT Dwg_Object_XREFPANELOBJECT* dwg_object_to_XREFPANELOBJECT (Dwg_Object* obj);
 #endif
 // clang-format: on
