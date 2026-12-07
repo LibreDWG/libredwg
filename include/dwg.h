@@ -6004,7 +6004,7 @@ typedef struct _dwg_entity_IMAGE
   struct _dwg_object_entity *parent;
   // also used in WIPEOUT
   BITCODE_BL class_version;
-  BITCODE_3BD pt0;
+  BITCODE_3BD origin;
   BITCODE_3BD uvec;
   BITCODE_3BD vvec;
   BITCODE_2RD image_size; 	/*!< DXF 13/23; width, height in pixel */
@@ -6191,7 +6191,7 @@ typedef struct _dwg_entity_WIPEOUT
   struct _dwg_object_entity *parent;
 
   BITCODE_BL class_version;
-  BITCODE_3BD pt0;
+  BITCODE_3BD origin;
   BITCODE_3BD uvec;
   BITCODE_3BD vvec;
   BITCODE_2RD image_size;
@@ -6226,11 +6226,8 @@ typedef struct _dwg_entity_SECTIONOBJECT
 {
   struct _dwg_object_entity *parent;
   BITCODE_BL state;		/*!< DXF 90. Plane=1, Boundary=2, Volume=4 */
-  BITCODE_BL flags;		/*!< DXF 91. hitflags: sectionline=1, sectionlinetop=2, sectionlinebottom=4,
-                                  backline=8, backlinetop=16, backlinebottom=32, verticallinetop=64,
-                                  verticallinebottom=128.
-                                  heightflags: HeightAboveSectionLine=1, HeightBelowSectionLine=2
-                                 */
+  BITCODE_BL flags;		/*!< DXF 91. 1: the live section is enabled,
+                                  4: the side of the viewing direction */
   BITCODE_T name;		/*!< DXF 1 */
   //BITCODE_3BD viewing_dir;	/*!< normal of the 1st segment plane */
   BITCODE_3BD vert_dir;	        /*!< DXF 10. normal to the segment line, on the plane */
@@ -6603,7 +6600,7 @@ typedef struct _dwg_entity_GEOMAPIMAGE
   struct _dwg_object_entity *parent;
   // AcDbRasterImage, as IMAGE. Not in the DXF
   BITCODE_BL class_version;
-  BITCODE_3BD pt0;
+  BITCODE_3BD origin;
   BITCODE_3BD uvec;
   BITCODE_3BD vvec;
   BITCODE_2RD image_size;
@@ -7979,24 +7976,6 @@ typedef struct _dwg_EvalExpr
   BITCODE_BL nodeid;
 } Dwg_EvalExpr;
 
-typedef struct _dwg_ACSH_SubentMaterial
-{
-  BITCODE_BL major;
-  BITCODE_BL minor;
-  BITCODE_BL reflectance;
-  BITCODE_BL displacement;
-} Dwg_ACSH_SubentMaterial;
-
-// on body, face or edge
-typedef struct _dwg_ACSH_SubentColor
-{
-  BITCODE_BL major;
-  BITCODE_BL minor;
-  BITCODE_BL transparency;
-  BITCODE_BL bl93;
-  BITCODE_B  is_face_variable;
-} Dwg_ACSH_SubentColor;
-
 typedef struct _dwg_ACSH_HistoryNode
 {
   BITCODE_BL major;    //33
@@ -8085,11 +8064,11 @@ typedef struct _dwg_object_ACSH_BREP_CLASS
   BITCODE_BL minor;           /*!< DXF 91 */ \
   BITCODE_3BD direction;      /*!< DXF 10 */ \
   BITCODE_BL method;          /*!< DXF 92 */ \
-  BITCODE_BL shsw_text_size;  /*!< DXF 90 */ \
-  BITCODE_TF shsw_text;       /*!< DXF 310 */ \
-  BITCODE_BL shsw_bl93;       /*!< DXF 93 */ \
-  BITCODE_BL shsw_text2_size; /*!< DXF 90 */ \
-  BITCODE_TF shsw_text2;      /*!< DXF 310 */ \
+  BITCODE_BL sweep_entity_size;  /*!< DXF 90 */ \
+  BITCODE_TF sweep_entity;       /*!< DXF 310 */ \
+  BITCODE_BL path_entity_type;       /*!< DXF 93 */ \
+  BITCODE_BL path_entity_size; /*!< DXF 90 */ \
+  BITCODE_TF path_entity;      /*!< DXF 310 */ \
   /* the method 37 has an ACIS (the 3DSOLID header, the SAB or SAT) */ \
   BITCODE_B shsw_acis_empty;       /*!< no DXF */ \
   BITCODE_B shsw_acis_unknown;     /*!< no DXF */ \
@@ -8110,13 +8089,13 @@ typedef struct _dwg_object_ACSH_BREP_CLASS
   BITCODE_BD* pathentity_transform;  /*!< DXF 47 16x */ \
   BITCODE_BS align_option;      /*!< DXF 70 2 */ \
   BITCODE_BS miter_option;      /*!< DXF 71 2 */ \
-  BITCODE_B has_align_start;    /*!< DXF 290 1 */ \
-  BITCODE_B bank;       /*!< DXF 292 1 */ \
-  BITCODE_B check_intersections; /*!< DXF 293 0 */ \
-  BITCODE_B shsw_b294;  /*!< DXF 294  1 */ \
-  BITCODE_B shsw_b295;  /*!< DXF 295  1 */ \
-  BITCODE_B shsw_b296;  /*!< DXF 296  1 */ \
-  BITCODE_3BD pt2      /*!< DXF 11 0,0,0 */
+  BITCODE_B is_solid;    /*!< DXF 290 1 */ \
+  BITCODE_B align_start;       /*!< DXF 292 1 */ \
+  BITCODE_B bank; /*!< DXF 293 0 */ \
+  BITCODE_B base_point_set;  /*!< DXF 294  1 */ \
+  BITCODE_B sweep_entity_transform_computed;  /*!< DXF 295  1 */ \
+  BITCODE_B path_entity_transform_computed;  /*!< DXF 296  1 */ \
+  BITCODE_3BD reference_vector_for_controlling_twist      /*!< DXF 11 0,0,0 */
 
 typedef struct _dwg_object_ACSH_SWEEP_CLASS
 {
@@ -8159,7 +8138,7 @@ typedef struct _dwg_object_ACSH_LOFT_CLASS
   Dwg_ACSH_LOFT_profile *crosssects;
   BITCODE_BL num_guides; /*!< DXF 95 */
   Dwg_ACSH_LOFT_profile *guides; /* DXF unverified, as the crosssects */
-  BITCODE_BL shlf_bl98;               /*!< DXF 98 */
+  BITCODE_BL path_entity_type;        /*!< DXF 98, the class id of the path entity */
   BITCODE_BD start_draft_angle;       /*!< DXF 41 */
   BITCODE_BD end_draft_angle;         /*!< DXF 42 */
   BITCODE_BD start_draft_magnitude;   /*!< DXF 43 */
@@ -8212,6 +8191,20 @@ typedef struct _dwg_object_ACSH_CHAMFER_CLASS
   BITCODE_BL *edges;    /*!< DXF 94 */
   BITCODE_BL base_face;	/*!< DXF 95 guessed. the face next to the chamfered edge */
 } Dwg_Object_ACSH_CHAMFER_CLASS;
+
+/* The material of a subentity of a solid, in the history */
+typedef struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS
+{
+  struct _dwg_object_object *parent;
+  Dwg_EvalExpr evalexpr;
+  Dwg_ACSH_HistoryNode history_node;
+  // AcDbShSubentMaterial
+  BITCODE_BL major;     /*!< DXF 90 */
+  BITCODE_BL minor;     /*!< DXF 91 */
+  BITCODE_BL operand;   /*!< DXF 92, the node id of the operand */
+  BITCODE_BL subent;    /*!< DXF 93, the persistent id of the subentity */
+  BITCODE_H material;   /*!< DXF 331 */
+} Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS;
 
 typedef struct _dwg_object_ACSH_CYLINDER_CLASS
 {
@@ -8953,17 +8946,20 @@ typedef struct _dwg_object_SECTIONVIEWSTYLE
 typedef struct _dwg_object_SECTION_MANAGER
 {
   struct _dwg_object_object *parent;
-  BITCODE_B is_live; 		/*!< DXF 70 */
-  BITCODE_BS num_sections; 	/*!< DXF 90 */
+  BITCODE_B is_live; 		/*!< DXF 70. set when the sections are not stored */
+  BITCODE_BL num_sections; 	/*!< DXF 90 */
   BITCODE_H *sections; 		/*!< DXF 330 */
 } Dwg_Object_SECTION_MANAGER;
 
 typedef struct _dwg_SECTION_geometrysettings
 {
   struct _dwg_SECTION_typesettings *parent;
-  BITCODE_BL num_geoms;         /* DXF 90 */
-  BITCODE_BL hexindex;          /* DXF 91 */
-  BITCODE_BL flags; 		/* DXF 92. 2: hatchvisible, 4: is_hiddenline, 8: has_division_lines */
+  BITCODE_BL section_type;      /* DXF 90, the type of the owning type settings */
+  BITCODE_BL geometry;          /* DXF 91. 1: intersection boundary, 2: intersection fill,
+                                   4: background lines, 8: foreground lines,
+                                   16: curve tangency lines */
+  BITCODE_BL flags; 		/* DXF 92. 1: visible, 2: hidden line, 4: hatch visible,
+                                   8: division lines */
   BITCODE_CMC color;		/* DXF 62 */
   BITCODE_T layer;		/* DXF 8 Default: 0 */
   BITCODE_T ltype;		/* DXF 6 Default: Continuous */
@@ -8972,18 +8968,18 @@ typedef struct _dwg_SECTION_geometrysettings
   BITCODE_BLd linewt;		/* DXF 370 */
   BITCODE_BS face_transparency;	/* DXF 70 */
   BITCODE_BS edge_transparency;	/* DXF 71 */
-  BITCODE_BS hatch_type;	/* DXF 72 */
+  BITCODE_BL hatch_type;	/* DXF 72 */
   BITCODE_T hatch_pattern;	/* DXF 2 */
   BITCODE_BD hatch_angle;	/* DXF 41 */
-  BITCODE_BD hatch_spacing;	/* DXF 42 */
-  BITCODE_BD hatch_scale;	/* DXF 43 */
+  BITCODE_BD hatch_scale;	/* DXF 42 */
+  BITCODE_BD hatch_spacing;	/* DXF 43 */
 } Dwg_SECTION_geometrysettings;
 
 typedef struct _dwg_SECTION_typesettings
 {
   struct _dwg_object_SECTION_SETTINGS *parent;
-  BITCODE_BS type;      	/*!< DXF 90: type: live=1, 2d=2, 3d=4 */
-  BITCODE_BS generation;  	/*!< DXF 91: source and destination flags.
+  BITCODE_BL type;      	/*!< DXF 90: type: live=1, 2d=2, 3d=4 */
+  BITCODE_BL generation;  	/*!< DXF 91: source and destination flags.
                                      sourceall=1, sourceselected=2.
                                      destnewblock=16, destreplaceblock=32, destfile=64
                                  */
@@ -9001,7 +8997,7 @@ typedef struct _dwg_SECTION_typesettings
 typedef struct _dwg_object_SECTION_SETTINGS
 {
   struct _dwg_object_object *parent;
-  BITCODE_BS curr_type;       /* DXF 90 */
+  BITCODE_BL curr_type;       /* DXF 90 */
   BITCODE_BL num_types;       /* DXF 91 */
   Dwg_SECTION_typesettings *types;
 } Dwg_Object_SECTION_SETTINGS;
@@ -11112,6 +11108,7 @@ typedef struct _dwg_object_object
     Dwg_Object_ACSH_LOFT_CLASS *ACSH_LOFT_CLASS;
     Dwg_Object_ACSH_PYRAMID_CLASS *ACSH_PYRAMID_CLASS;
     Dwg_Object_ACSH_REVOLVE_CLASS *ACSH_REVOLVE_CLASS;
+    Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS *ACSH_SUBENT_MATERIAL_CLASS;
     Dwg_Object_ACSH_SWEEP_CLASS *ACSH_SWEEP_CLASS;
     Dwg_Object_AC_AM_2D_XREF_MGR *AC_AM_2D_XREF_MGR;
     Dwg_Object_AC_AM_COMP_VIEW_DEF *AC_AM_COMP_VIEW_DEF;
@@ -12169,7 +12166,6 @@ typedef struct _dwg_object_object
 //    Dwg_Object_ACME_DATABASE *ACME_DATABASE;
 //    Dwg_Object_ACME_DOCUMENT *ACME_DOCUMENT;
 //    Dwg_Object_ACMPICKOBJ *ACMPICKOBJ;
-//    Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS *ACSH_SUBENT_MATERIAL_CLASS;
 //    Dwg_Object_AC_AM_DIRTY_NODES *AC_AM_DIRTY_NODES;
 //    Dwg_Object_AC_AM_TRANSFORM_GHOST *AC_AM_TRANSFORM_GHOST;
 //    Dwg_Object_ADAPPL *ADAPPL;
@@ -13617,6 +13613,7 @@ EXPORT int dwg_setup_ACSH_EXTRUSION_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_LOFT_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_PYRAMID_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_REVOLVE_CLASS (Dwg_Object *obj);
+EXPORT int dwg_setup_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_SWEEP_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOC3POINTANGULARDIMACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCACTION (Dwg_Object *obj);
@@ -15049,7 +15046,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACME_DATABASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACME_DOCUMENT (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACMPICKOBJ (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Object *obj);
   //EXPORT int dwg_setup_AC_AM_DIRTY_NODES (Dwg_Object *obj);
   //EXPORT int dwg_setup_AC_AM_TRANSFORM_GHOST (Dwg_Object *obj);
   //EXPORT int dwg_setup_ADAPPL (Dwg_Object *obj);

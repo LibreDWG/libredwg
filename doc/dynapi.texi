@@ -1183,29 +1183,29 @@ H
 
 @item parent
 struct _dwg_object_entity*
-@item num_lines
+@item num_logical_lines
 BL
-@item lines
+@item logical_lines
 Dwg_ACIDCOMPLEXENTITY_line*
-@item num_circles
+@item num_logical_circles
 BL
-@item circles
+@item logical_circles
 Dwg_ACIDCOMPLEXENTITY_circle*
-@item num_arcs
+@item num_logical_arcs
 BL
-@item arcs
+@item logical_arcs
 Dwg_ACIDCOMPLEXENTITY_arc*
-@item num_seg_lines
+@item num_graphical_lines
 BL
-@item seg_lines
+@item graphical_lines
 Dwg_ACIDCOMPLEXENTITY_line*
-@item num_seg_circles
+@item num_graphical_circles
 BL
-@item seg_circles
+@item graphical_circles
 Dwg_ACIDCOMPLEXENTITY_circle*
-@item num_seg_arcs
+@item num_graphical_arcs
 BL
-@item seg_arcs
+@item graphical_arcs
 Dwg_ACIDCOMPLEXENTITY_arc*
 
 @end vtable
@@ -5907,7 +5907,7 @@ struct _dwg_object_entity*
 struct _dwg_object_entity*
 @item class_version
 BL,	DXF 90
-@item pt0
+@item origin
 3BD,	DXF 10
 @item uvec
 3BD,	DXF 11
@@ -6195,7 +6195,7 @@ RC,	DXF 280
 struct _dwg_object_entity*
 @item class_version
 BL,	DXF 90
-@item pt0
+@item origin
 3BD,	DXF 10
 @item uvec
 3BD,	DXF 11
@@ -8836,7 +8836,7 @@ struct _dwg_object_entity*
 struct _dwg_object_entity*
 @item class_version
 BL,	DXF 90
-@item pt0
+@item origin
 3BD,	DXF 10
 @item uvec
 3BD,	DXF 11
@@ -12622,15 +12622,15 @@ BL,	DXF 91
 3BD,	DXF 10
 @item method
 BL,	DXF 92
-@item shsw_text_size
+@item sweep_entity_size
 BL,	DXF 90
-@item shsw_text
+@item sweep_entity
 TF
-@item shsw_bl93
+@item path_entity_type
 BL,	DXF 93
-@item shsw_text2_size
+@item path_entity_size
 BL,	DXF 90
-@item shsw_text2
+@item path_entity
 TF
 @item shsw_acis_empty
 B
@@ -12668,19 +12668,19 @@ BD*,	DXF 47
 BS,	DXF 70
 @item miter_option
 BS,	DXF 71
-@item has_align_start
+@item is_solid
 B,	DXF 290
-@item bank
+@item align_start
 B,	DXF 292
-@item check_intersections
+@item bank
 B,	DXF 293
-@item shsw_b294
+@item base_point_set
 B,	DXF 294
-@item shsw_b295
+@item sweep_entity_transform_computed
 B,	DXF 295
-@item shsw_b296
+@item path_entity_transform_computed
 B,	DXF 296
-@item pt2
+@item reference_vector_for_controlling_twist
 3BD,	DXF 11
 
 @end vtable
@@ -12771,7 +12771,7 @@ Dwg_ACSH_LOFT_profile*
 BL,	DXF 95
 @item guides
 Dwg_ACSH_LOFT_profile*
-@item shlf_bl98
+@item path_entity_type
 BL,	DXF 98
 @item start_draft_angle
 BD,	DXF 41
@@ -12902,6 +12902,33 @@ BD,	DXF 40
 @end vtable
 @end indentedblock
 
+@strong{ACSH_SUBENT_MATERIAL_CLASS} @anchor{ACSH_SUBENT_MATERIAL_CLASS}
+@cindex object, ACSH_SUBENT_MATERIAL_CLASS
+@vindex ACSH_SUBENT_MATERIAL_CLASS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item evalexpr
+Dwg_EvalExpr
+@item history_node
+Dwg_ACSH_HistoryNode
+@item major
+BL,	DXF 90
+@item minor
+BL,	DXF 91
+@item operand
+BL,	DXF 92
+@item subent
+BL,	DXF 93
+@item material
+H,	DXF 331
+
+@end vtable
+@end indentedblock
+
 @strong{ACSH_SWEEP_CLASS} @anchor{ACSH_SWEEP_CLASS}
 @cindex object, ACSH_SWEEP_CLASS
 @vindex ACSH_SWEEP_CLASS
@@ -12923,15 +12950,15 @@ BL,	DXF 91
 3BD,	DXF 10
 @item method
 BL,	DXF 92
-@item shsw_text_size
+@item sweep_entity_size
 BL,	DXF 90
-@item shsw_text
+@item sweep_entity
 TF
-@item shsw_bl93
+@item path_entity_type
 BL,	DXF 93
-@item shsw_text2_size
+@item path_entity_size
 BL,	DXF 90
-@item shsw_text2
+@item path_entity
 TF
 @item shsw_acis_empty
 B
@@ -12969,19 +12996,19 @@ BD*,	DXF 47
 BS,	DXF 70
 @item miter_option
 BS,	DXF 71
-@item has_align_start
+@item is_solid
 B,	DXF 290
-@item bank
+@item align_start
 B,	DXF 292
-@item check_intersections
+@item bank
 B,	DXF 293
-@item shsw_b294
+@item base_point_set
 B,	DXF 294
-@item shsw_b295
+@item sweep_entity_transform_computed
 B,	DXF 295
-@item shsw_b296
+@item path_entity_transform_computed
 B,	DXF 296
-@item pt2
+@item reference_vector_for_controlling_twist
 3BD,	DXF 11
 
 @end vtable
@@ -30966,7 +30993,7 @@ struct _dwg_object_object*
 @item is_live
 B,	DXF 70
 @item num_sections
-BS,	DXF 90
+BL,	DXF 90
 @item sections
 H*,	DXF 330
 
@@ -30983,7 +31010,7 @@ H*,	DXF 330
 @item parent
 struct _dwg_object_object*
 @item curr_type
-BS,	DXF 90
+BL,	DXF 90
 @item num_types
 BL,	DXF 91
 @item types
@@ -32566,7 +32593,7 @@ B
 struct _dwg_object_ACIDOBJECTTONOTIFY*
 @item object
 H
-@item flags
+@item status
 BL
 
 @end vtable
@@ -32608,44 +32635,6 @@ BL
 BL
 @item data
 TF
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_ACSH_SubentColor} @anchor{Dwg_ACSH_SubentColor}
-@vindex Dwg_ACSH_SubentColor
-
-@indentedblock
-@vtable @code
-
-@item major
-BL
-@item minor
-BL
-@item transparency
-BL
-@item bl93
-BL
-@item is_face_variable
-B
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_ACSH_SubentMaterial} @anchor{Dwg_ACSH_SubentMaterial}
-@vindex Dwg_ACSH_SubentMaterial
-
-@indentedblock
-@vtable @code
-
-@item major
-BL
-@item minor
-BL
-@item reflectance
-BL
-@item displacement
-BL
 
 @end vtable
 @end indentedblock
@@ -92900,9 +92889,9 @@ Dwg_ResBufList_Item
 
 @item parent
 struct _dwg_SECTION_typesettings*
-@item num_geoms
+@item section_type
 BL,	DXF 90
-@item hexindex
+@item geometry
 BL,	DXF 91
 @item flags
 BL,	DXF 92
@@ -92923,14 +92912,14 @@ BS,	DXF 70
 @item edge_transparency
 BS,	DXF 71
 @item hatch_type
-BS,	DXF 72
+BL,	DXF 72
 @item hatch_pattern
 T,	DXF 2
 @item hatch_angle
 BD,	DXF 41
-@item hatch_spacing
-BD,	DXF 42
 @item hatch_scale
+BD,	DXF 42
+@item hatch_spacing
 BD,	DXF 43
 
 @end vtable
@@ -92945,9 +92934,9 @@ BD,	DXF 43
 @item parent
 struct _dwg_object_SECTION_SETTINGS*
 @item type
-BS,	DXF 90
+BL,	DXF 90
 @item generation
-BS,	DXF 91
+BL,	DXF 91
 @item num_sources
 BL,	DXF 92
 @item sources

@@ -1722,7 +1722,7 @@ DWG_ENTITY (WIPEOUT)
   // this must be an exact copy of AcDbRasterImage
   FIELD_BL (class_version, 90);
   VALUEOUTOFBOUNDS (class_version, 10)
-  FIELD_3DPOINT (pt0, 10);
+  FIELD_3DPOINT (origin, 10);
   FIELD_3DPOINT (uvec, 11);
   FIELD_3DPOINT (vvec, 12);
   FIELD_2RD (image_size, 13); //2RD or 2BD? unknown says 2BD
@@ -1867,16 +1867,23 @@ DWG_ENTITY (SECTIONOBJECT)
   FIELD_3DPOINT_VECTOR (blverts, num_blverts, 12);
 
   COMMON_ENTITY_HANDLE_DATA;
-  FIELD_HANDLE (section_settings, 5, 360);
+  FIELD_HANDLE (section_settings, 3, 360); // hard owner
 DWG_ENTITY_END
 
 DWG_OBJECT (SECTION_MANAGER)
   //HANDLE_UNKNOWN_BITS
   SUBCLASS (AcDbSectionManager)
+  // set when the list of sections is not stored
   FIELD_B (is_live, 70);
-  FIELD_BS (num_sections, 90);
+  if (!FIELD_VALUE (is_live))
+    {
+      FIELD_BL (num_sections, 90);
+    }
   START_OBJECT_HANDLE_STREAM;
-  HANDLE_VECTOR (sections, num_sections, 5, 330);
+  if (!FIELD_VALUE (is_live))
+    {
+      HANDLE_VECTOR (sections, num_sections, 4, 330);
+    }
 DWG_OBJECT_END
 
 // Unstable
@@ -1899,25 +1906,25 @@ DWG_OBJECT (SECTION_SETTINGS)
       REPEAT2 (types[rcount1].num_geom, types[rcount1].geom, Dwg_SECTION_geometrysettings)
       REPEAT_BLOCK
           DXF { VALUE_TFF ("SectionGeometrySettings", 2); }
-          SUB_FIELD_BL (types[rcount1].geom[rcount2], num_geoms, 90);
-          SUB_FIELD_BL (types[rcount1].geom[rcount2], hexindex, 91);
+          // the type of the owning type settings, and which geometry: 1 the
+          // intersection boundary, 2 the intersection fill, 4 the background
+          // lines, 8 the foreground lines, 16 the curve tangency lines
+          SUB_FIELD_BL (types[rcount1].geom[rcount2], section_type, 90);
+          SUB_FIELD_BL (types[rcount1].geom[rcount2], geometry, 91);
           SUB_FIELD_BL (types[rcount1].geom[rcount2], flags, 92);
-          SUB_FIELD_CMC (types[rcount1].geom[rcount2], color, 62);
+          SUB_FIELD_CMTC (types[rcount1].geom[rcount2], color, 62);
           SUB_FIELD_T (types[rcount1].geom[rcount2], layer, 8);
           SUB_FIELD_T (types[rcount1].geom[rcount2], ltype, 6);
           SUB_FIELD_BD (types[rcount1].geom[rcount2], ltype_scale, 40);
           SUB_FIELD_T (types[rcount1].geom[rcount2], plotstyle, 1);
-          SINCE (R_2000b)
-            {
 #ifdef IS_DXF
-              VALUE_RSd ((BITCODE_BSd)_obj->types[rcount1].geom[rcount2].linewt, 370);
+          VALUE_RSd ((BITCODE_BSd)_obj->types[rcount1].geom[rcount2].linewt, 370);
 #else
-              SUB_FIELD_BLd (types[rcount1].geom[rcount2], linewt, 370);
+          SUB_FIELD_BLd (types[rcount1].geom[rcount2], linewt, 370);
 #endif
-            }
           SUB_FIELD_BS (types[rcount1].geom[rcount2], face_transparency, 70);
           SUB_FIELD_BS (types[rcount1].geom[rcount2], edge_transparency, 71);
-          SUB_FIELD_BS (types[rcount1].geom[rcount2], hatch_type, 72);
+          SUB_FIELD_BL (types[rcount1].geom[rcount2], hatch_type, 72);
           ENCODER {
             if (bit_empty_T (_obj->types[rcount1].geom[rcount2].hatch_pattern))
               {
@@ -1934,8 +1941,8 @@ DWG_OBJECT (SECTION_SETTINGS)
               }
           }
           SUB_FIELD_BD (types[rcount1].geom[rcount2], hatch_angle, 41);
-          SUB_FIELD_BD (types[rcount1].geom[rcount2], hatch_spacing, 42);
-          SUB_FIELD_BD (types[rcount1].geom[rcount2], hatch_scale, 43);
+          SUB_FIELD_BD (types[rcount1].geom[rcount2], hatch_scale, 42);
+          SUB_FIELD_BD (types[rcount1].geom[rcount2], hatch_spacing, 43);
           DXF { VALUE_TFF ("SectionGeometrySettingsEnd", 3); }
           SET_PARENT (types[rcount1].geom[rcount2], &_obj->types[rcount1]);
       END_REPEAT_BLOCK
@@ -3327,9 +3334,9 @@ DWG_OBJECT (ACSH_FILLET_CLASS)
   FIELD_BL (num_radiuses, 95);
   FIELD_VECTOR (radiuses, BD, num_radiuses, 41)
   FIELD_BL (num_startsetbacks, 96);
+  FIELD_VECTOR (startsetbacks, BD, num_startsetbacks, 42)
   FIELD_BL (num_endsetbacks, 97);
   FIELD_VECTOR (endsetbacks, BD, num_endsetbacks, 43)
-  FIELD_VECTOR (startsetbacks, BD, num_startsetbacks, 42)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -4421,19 +4428,19 @@ DWG_OBJECT_END
       ACSH_DECODE_ACIS; \
       ACSH_ENCODE_ACIS; \
       ACSH_DXF_ACIS; \
-      FIELD_BL (shsw_bl93, 93); \
+      FIELD_BL (path_entity_type, 93); \
     } \
   else \
     { \
-      FIELD_BL (shsw_text_size, 90); /* 744 */ \
-      VALUEOUTOFBOUNDS (shsw_text_size, 8 * 65536); \
-      SurfaceBits (shsw_text, shsw_text_size); \
-      FIELD_BL (shsw_bl93, 93); /* 77 */ \
-      if (FIELD_VALUE (shsw_bl93)) \
+      FIELD_BL (sweep_entity_size, 90); /* 744 */ \
+      VALUEOUTOFBOUNDS (sweep_entity_size, 8 * 65536); \
+      SurfaceBits (sweep_entity, sweep_entity_size); \
+      FIELD_BL (path_entity_type, 93); /* 77 */ \
+      if (FIELD_VALUE (path_entity_type)) \
         { \
-          FIELD_BL (shsw_text2_size, 90); /* 480 */ \
-          VALUEOUTOFBOUNDS (shsw_text2_size, 8 * 65536); \
-          SurfaceBits (shsw_text2, shsw_text2_size); \
+          FIELD_BL (path_entity_size, 90); /* 480 */ \
+          VALUEOUTOFBOUNDS (path_entity_size, 8 * 65536); \
+          SurfaceBits (path_entity, path_entity_size); \
         } \
     }
 #define ACSH_SWEEP_free_acis \
@@ -4460,13 +4467,13 @@ DWG_OBJECT_END
   FIELD_VECTOR_N (pathentity_transform, BD, 16, 47); \
   FIELD_BS (align_option, 70); /* 2 */ \
   FIELD_BS (miter_option, 71); /* 2 */ \
-  FIELD_B (has_align_start, 290); /* 1 */ \
-  FIELD_B (bank, 292); /* 1 */ \
-  FIELD_B (check_intersections, 293); /* 0 */ \
-  FIELD_B (shsw_b294, 294); /* 1 */ \
-  FIELD_B (shsw_b295, 295); /* 1 */ \
-  FIELD_B (shsw_b296, 296); /* 1 */ \
-  FIELD_3BD (pt2, 11) /* 0,0,0 */
+  FIELD_B (is_solid, 290); /* 1 */ \
+  FIELD_B (align_start, 292); /* 1 */ \
+  FIELD_B (bank, 293); /* 0 */ \
+  FIELD_B (base_point_set, 294); /* 1 */ \
+  FIELD_B (sweep_entity_transform_computed, 295); /* 1 */ \
+  FIELD_B (path_entity_transform_computed, 296); /* 1 */ \
+  FIELD_3BD (reference_vector_for_controlling_twist, 11) /* 0,0,0 */
 // and in the DWG order, as with the SWEPTSURFACE (verified with
 // example_2010.dwg and JW.dwg), with the profile last
 #define ACSH_SWEEP_dwg_fields \
@@ -4476,15 +4483,15 @@ DWG_OBJECT_END
   FIELD_BD (twist_angle, 45); /* 0.0 */ \
   FIELD_BD (scale_factor, 48); /* 1.0 */ \
   FIELD_BD (align_angle, 49); /* 0.0 */ \
-  FIELD_B (has_align_start, 290); /* 1 */ \
+  FIELD_B (is_solid, 290); /* 1 */ \
   FIELD_BS (align_option, 70); /* 2 */ \
   FIELD_BS (miter_option, 71); /* 2 */ \
-  FIELD_B (bank, 292); /* 1 */ \
-  FIELD_B (check_intersections, 293); /* 0 */ \
-  FIELD_B (shsw_b294, 294); /* 1 */ \
-  FIELD_3BD (pt2, 11); /* 0,0,0 */ \
-  FIELD_B (shsw_b295, 295); /* 1 */ \
-  FIELD_B (shsw_b296, 296); /* 1 */ \
+  FIELD_B (align_start, 292); /* 1 */ \
+  FIELD_B (bank, 293); /* 0 */ \
+  FIELD_B (base_point_set, 294); /* 1 */ \
+  FIELD_3BD (reference_vector_for_controlling_twist, 11); /* 0,0,0 */ \
+  FIELD_B (sweep_entity_transform_computed, 295); /* 1 */ \
+  FIELD_B (path_entity_transform_computed, 296); /* 1 */ \
   FIELD_VECTOR_N (sweepentity_transform, BD, 16, 46); \
   FIELD_VECTOR_N (pathentity_transform, BD, 16, 47)
 
@@ -4598,7 +4605,9 @@ DWG_OBJECT (ACSH_LOFT_CLASS)
     SET_PARENT_OBJ (guides[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (guides);
-  FIELD_BL (shlf_bl98, 98);
+  // the class id of the path entity. TODO when not 0 its size (99) and
+  // data (310) follow, as with the profiles
+  FIELD_BL (path_entity_type, 98);
 #ifdef IS_DXF
   FIELD_BL (plane_normal_lofting_type, 70);
 #endif
@@ -4907,7 +4916,7 @@ DWG_OBJECT (ASSOCRESTOREENTITYSTATEACTIONBODY)
   AcDbAssocActionBody_fields;
   SUBCLASS (AcDbAssocRestoreEntityStateActionBody);
   FIELD_BL (class_version, 90);
-  FIELD_HANDLE (backup_entity, 5, 330); // hardptr
+  FIELD_HANDLE (backup_entity, 4, 330); // soft pointer
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -5093,23 +5102,22 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-#define AcDbShSubentMaterial_fields                                           \
-    SUBCLASS (AcDbShSubentMaterial)                                           \
-    FIELD_BL (material.major, 90);                                            \
-    FIELD_BL (material.minor, 91);                                            \
-    FIELD_BL (material.reflectance, 92);                                      \
-    FIELD_BL (material.displacement, 93);                                     \
-    FIELD_HANDLE (material.material, 5, 331)
+// The material of a face of a solid, a node of the history.
+// AcDbShSubentColor is alike, but with a B 290 and a CMC 63 (only since the
+// history_node version 26.11) instead of the handle.
+DWG_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
+  AcDbEvalExpr_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
+  AcDbShHistoryNode_fields (history_node); // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
+  SUBCLASS (AcDbShSubentMaterial);
+  FIELD_BL (major, 90); //33
+  FIELD_BL (minor, 91); //29
+  FIELD_BL (operand, 92);
+  FIELD_BL (subent, 93);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (material, 4, 331);
+DWG_OBJECT_END
 
-#define AcDbShSubentColor_fields                                              \
-    SUBCLASS (AcDbShSubentColor)                                              \
-    FIELD_BL (color.major, 90); /* 33 */                                      \
-    FIELD_BL (color.minor, 91); /* 1 */                                       \
-    FIELD_BL (color.transparency, 92);                                        \
-    FIELD_BL (color.bl93, 93);                                                \
-    FIELD_BL (color.is_face_variable, 290);                                   \
-    FIELD_CMC (color.color,62)
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 #define CLASS_HAS(x) 1
 
@@ -5120,7 +5128,7 @@ DWG_ENTITY (NAVISWORKSMODEL)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbNavisworksModel);
   FIELD_BS (class_version, 70);
-  FIELD_HANDLE (definition, 4, 340);
+  FIELD_HANDLE (definition, 5, 340);
   FIELD_VECTOR_N (transformation, BD, 16, 40);
   FIELD_BD (insertion_unit_scale_factor, 40);
   COMMON_ENTITY_HANDLE_DATA;
@@ -5148,7 +5156,7 @@ DWG_ENTITY (GEOMAPIMAGE)
   SUBCLASS (AcDbRasterImage);
   FIELD_BL (class_version, 90);
   VALUEOUTOFBOUNDS (class_version, 10);
-  FIELD_3DPOINT (pt0, 10);
+  FIELD_3DPOINT (origin, 10);
   FIELD_3DPOINT (uvec, 11);
   FIELD_3DPOINT (vvec, 12);
   FIELD_2RD (image_size, 13);
@@ -5185,7 +5193,7 @@ DWG_ENTITY (GEOMAPIMAGE)
 
   SUBCLASS (AcDbGeoMap);
   FIELD_BS (geomap_class_version, 70);
-  FIELD_HANDLE (viewport, 5, 330);
+  FIELD_HANDLE (viewport, 4, 330);
   FIELD_3BD (image_bottom_left_pt, 10);
   FIELD_3BD (attribution_pt, 10);
   FIELD_BD (image_width, 40);
@@ -5862,9 +5870,9 @@ DWG_OBJECT_END
 DWG_OBJECT (MOTIONPATH)
   SUBCLASS (AcDbMotionPath);
   FIELD_BL (class_version, 90);
-  FIELD_HANDLE (camera_path, 4, 340);
-  FIELD_HANDLE (target_path, 4, 340);
-  FIELD_HANDLE (view_table_record, 4, 340);
+  FIELD_HANDLE (camera_path, 5, 340);
+  FIELD_HANDLE (target_path, 5, 340);
+  FIELD_HANDLE (view_table_record, 5, 340);
   FIELD_BL (frames, 90);
   FIELD_BL (frame_rate, 90);
   FIELD_B (corner_decel, 290);
@@ -5876,7 +5884,7 @@ DWG_OBJECT (CURVEPATH)
   //SUBCLASS (AcDbNamedPath);
   SUBCLASS (AcDbCurvePath);
   FIELD_BL (class_version, 90);
-  FIELD_HANDLE (entity, 4, 340);
+  FIELD_HANDLE (entity, 5, 340);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -6091,7 +6099,7 @@ DWG_ENTITY (POINTCLOUD)
   if (FIELD_VALUE (class_version) > 1)
     {
       {
-        FIELD_HANDLE (pointclouddef, 4, 340);
+        FIELD_HANDLE (pointclouddef, 5, 340);
         FIELD_HANDLE (reactor, 3, 360);
         FIELD_B (show_intensity, 290);
         FIELD_BS (intensity_scheme, 71);

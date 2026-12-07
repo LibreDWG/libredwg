@@ -68,7 +68,7 @@ DWG_OBJECT (ACIDOBJECTTONOTIFY)
   REPEAT_C (num_objects, objects, Dwg_ACIDOBJECTTONOTIFY_object)
   REPEAT_BLOCK
       SUB_FIELD_HANDLE (objects[rcount1], object, 4, 0);
-      SUB_FIELD_BL (objects[rcount1], flags, 0);
+      SUB_FIELD_BL (objects[rcount1], status, 0);
       SET_PARENT_OBJ (objects[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (objects);
@@ -194,15 +194,16 @@ DWG_OBJECT_END
   END_REPEAT_BLOCK                                                            \
   END_REPEAT (arcs)
 
-/* AcIdComplexEntity: three lists of curves, and three of their segments */
+/* AcIdComplexEntity: three lists of logical curves, and three of the
+   graphical curves, their drawn segments */
 DWG_ENTITY (ACIDCOMPLEXENTITY)
   SUBCLASS (AcIdComplexEntity);
-  ACID_LINES (num_lines, lines);
-  ACID_CIRCLES (num_circles, circles);
-  ACID_ARCS (num_arcs, arcs);
-  ACID_LINES (num_seg_lines, seg_lines);
-  ACID_CIRCLES (num_seg_circles, seg_circles);
-  ACID_ARCS (num_seg_arcs, seg_arcs);
+  ACID_LINES (num_logical_lines, logical_lines);
+  ACID_CIRCLES (num_logical_circles, logical_circles);
+  ACID_ARCS (num_logical_arcs, logical_arcs);
+  ACID_LINES (num_graphical_lines, graphical_lines);
+  ACID_CIRCLES (num_graphical_circles, graphical_circles);
+  ACID_ARCS (num_graphical_arcs, graphical_arcs);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 

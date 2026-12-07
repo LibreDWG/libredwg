@@ -769,6 +769,7 @@ dwg_get_OBJECT (obj_acsh_extrusion_class, ACSH_EXTRUSION_CLASS)
 dwg_get_OBJECT (obj_acsh_loft_class, ACSH_LOFT_CLASS)
 dwg_get_OBJECT (obj_acsh_pyramid_class, ACSH_PYRAMID_CLASS)
 dwg_get_OBJECT (obj_acsh_revolve_class, ACSH_REVOLVE_CLASS)
+dwg_get_OBJECT (obj_acsh_subent_material_class, ACSH_SUBENT_MATERIAL_CLASS)
 dwg_get_OBJECT (obj_acsh_sweep_class, ACSH_SWEEP_CLASS)
 dwg_get_OBJECT (obj_ac_am_2d_xref_mgr, AC_AM_2D_XREF_MGR)
 dwg_get_OBJECT (obj_ac_am_comp_view_def, AC_AM_COMP_VIEW_DEF)
@@ -1826,7 +1827,6 @@ dwg_get_OBJECT (obj_assocarrayrectangularparameters, ASSOCARRAYRECTANGULARPARAME
   //dwg_get_OBJECT (obj_acme_database, ACME_DATABASE)
   //dwg_get_OBJECT (obj_acme_document, ACME_DOCUMENT)
   //dwg_get_OBJECT (obj_acmpickobj, ACMPICKOBJ)
-  //dwg_get_OBJECT (obj_acsh_subent_material_class, ACSH_SUBENT_MATERIAL_CLASS)
   //dwg_get_OBJECT (obj_ac_am_dirty_nodes, AC_AM_DIRTY_NODES)
   //dwg_get_OBJECT (obj_ac_am_transform_ghost, AC_AM_TRANSFORM_GHOST)
   //dwg_get_OBJECT (obj_adappl, ADAPPL)
@@ -2536,6 +2536,7 @@ DWG_GETALL_OBJECT (ACSH_EXTRUSION_CLASS)
 DWG_GETALL_OBJECT (ACSH_LOFT_CLASS)
 DWG_GETALL_OBJECT (ACSH_PYRAMID_CLASS)
 DWG_GETALL_OBJECT (ACSH_REVOLVE_CLASS)
+DWG_GETALL_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
 DWG_GETALL_OBJECT (ACSH_SWEEP_CLASS)
 DWG_GETALL_OBJECT (AC_AM_2D_XREF_MGR)
 DWG_GETALL_OBJECT (AC_AM_COMP_VIEW_DEF)
@@ -3593,7 +3594,6 @@ DWG_GETALL_OBJECT (ASSOCARRAYRECTANGULARPARAMETERS)
   //DWG_GETALL_OBJECT (ACME_DATABASE)
   //DWG_GETALL_OBJECT (ACME_DOCUMENT)
   //DWG_GETALL_OBJECT (ACMPICKOBJ)
-  //DWG_GETALL_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
   //DWG_GETALL_OBJECT (AC_AM_DIRTY_NODES)
   //DWG_GETALL_OBJECT (AC_AM_TRANSFORM_GHOST)
   //DWG_GETALL_OBJECT (ADAPPL)
@@ -4297,6 +4297,7 @@ CAST_DWG_OBJECT_TO_OBJECT (ACSH_EXTRUSION_CLASS)
 CAST_DWG_OBJECT_TO_OBJECT (ACSH_LOFT_CLASS)
 CAST_DWG_OBJECT_TO_OBJECT (ACSH_PYRAMID_CLASS)
 CAST_DWG_OBJECT_TO_OBJECT (ACSH_REVOLVE_CLASS)
+CAST_DWG_OBJECT_TO_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
 CAST_DWG_OBJECT_TO_OBJECT (ACSH_SWEEP_CLASS)
 CAST_DWG_OBJECT_TO_OBJECT (AC_AM_2D_XREF_MGR)
 CAST_DWG_OBJECT_TO_OBJECT (AC_AM_COMP_VIEW_DEF)
@@ -5354,7 +5355,6 @@ CAST_DWG_OBJECT_TO_OBJECT (TVDEVICEPROPERTIES)
 // CAST_DWG_OBJECT_TO_OBJECT (ACME_DATABASE)
 // CAST_DWG_OBJECT_TO_OBJECT (ACME_DOCUMENT)
 // CAST_DWG_OBJECT_TO_OBJECT (ACMPICKOBJ)
-// CAST_DWG_OBJECT_TO_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
 // CAST_DWG_OBJECT_TO_OBJECT (AC_AM_DIRTY_NODES)
 // CAST_DWG_OBJECT_TO_OBJECT (AC_AM_TRANSFORM_GHOST)
 // CAST_DWG_OBJECT_TO_OBJECT (ADAPPL)
@@ -19390,9 +19390,9 @@ dwg_ent_image_get_pt0 (const dwg_ent_image *restrict image,
   )
     {
       *error = 0;
-      point->x = image->pt0.x;
-      point->y = image->pt0.y;
-      point->z = image->pt0.z;
+      point->x = image->origin.x;
+      point->y = image->origin.y;
+      point->z = image->origin.z;
     }
   else
     {
@@ -19414,9 +19414,9 @@ dwg_ent_image_set_pt0 (dwg_ent_image *restrict image,
   )
     {
       *error = 0;
-      image->pt0.x = point->x;
-      image->pt0.y = point->y;
-      image->pt0.z = point->z;
+      image->origin.x = point->x;
+      image->origin.y = point->y;
+      image->origin.z = point->z;
     }
   else
     {
@@ -32891,9 +32891,9 @@ dwg_add_IMAGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       return NULL;
     _img = _obj;
     ADD_CHECK_3DPOINT (ins_pt);
-    _obj->pt0.x = ins_pt->x;
-    _obj->pt0.y = ins_pt->y;
-    _obj->pt0.z = ins_pt->z;
+    _obj->origin.x = ins_pt->x;
+    _obj->origin.y = ins_pt->y;
+    _obj->origin.z = ins_pt->z;
     ADD_CHECK_DOUBLE (scale_factor);
     // TODO rotation cos()
     // ADD_CHECK_ANGLE (_obj->rotation);

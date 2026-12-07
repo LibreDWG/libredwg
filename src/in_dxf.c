@@ -15253,10 +15253,10 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         goto invalid;
       SECTION_NEXT ();
       SECTION_EXPECT (90);
-      t->type = (BITCODE_BS)pair->value.l;
+      t->type = (BITCODE_BL)pair->value.l;
       SECTION_NEXT ();
       SECTION_EXPECT (91);
-      t->generation = (BITCODE_BS)pair->value.l;
+      t->generation = (BITCODE_BL)pair->value.l;
       SECTION_NEXT ();
       SECTION_EXPECT (92);
       if (pair->value.l < 0 || (size_t)pair->value.l > dat->size - dat->byte)
@@ -15307,10 +15307,10 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               switch (pair->code)
                 {
                 case 90:
-                  g->num_geoms = (BITCODE_BL)pair->value.l;
+                  g->section_type = (BITCODE_BL)pair->value.l;
                   break;
                 case 91:
-                  g->hexindex = (BITCODE_BL)pair->value.l;
+                  g->geometry = (BITCODE_BL)pair->value.l;
                   break;
                 case 92:
                   g->flags = (BITCODE_BL)pair->value.l;
@@ -15379,10 +15379,10 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                   g->hatch_angle = pair->value.d;
                   break;
                 case 42:
-                  g->hatch_spacing = pair->value.d;
+                  g->hatch_scale = pair->value.d;
                   break;
                 case 43:
-                  g->hatch_scale = pair->value.d;
+                  g->hatch_spacing = pair->value.d;
                   break;
                 default:
                   goto invalid;
@@ -15662,8 +15662,8 @@ dxf_acsh_sweep_bl (Dwg_Object *restrict obj, const int code,
   if (IS_ACSH_SWEEPLIKE (obj))
     {
       Dwg_Object_ACSH_SWEEP_CLASS *o = ACSH_SWEEPLIKE (obj);
-      p = code == 92 ? &o->method : &o->shsw_bl93;
-      field = code == 92 ? "method" : "shsw_bl93";
+      p = code == 92 ? &o->method : &o->path_entity_type;
+      field = code == 92 ? "method" : "path_entity_type";
     }
   else if (obj->fixedtype == DWG_TYPE_ACSH_REVOLVE_CLASS && code == 92)
     p = &obj->tio.object->tio.ACSH_REVOLVE_CLASS->method;
@@ -15683,9 +15683,9 @@ dxf_acsh_sweep_size (Dwg_Object *restrict obj, const int idx,
   if (IS_ACSH_SWEEPLIKE (obj))
     {
       Dwg_Object_ACSH_SWEEP_CLASS *o = ACSH_SWEEPLIKE (obj);
-      p = idx == 1 ? &o->shsw_text_size : &o->shsw_text2_size;
-      data = idx == 1 ? o->shsw_text : o->shsw_text2;
-      field = idx == 1 ? "shsw_text_size" : "shsw_text2_size";
+      p = idx == 1 ? &o->sweep_entity_size : &o->path_entity_size;
+      data = idx == 1 ? o->sweep_entity : o->path_entity;
+      field = idx == 1 ? "sweep_entity_size" : "path_entity_size";
     }
   else if (obj->fixedtype == DWG_TYPE_ACSH_REVOLVE_CLASS && idx == 1)
     {
@@ -15710,9 +15710,9 @@ dxf_acsh_sweep_data (Dwg_Object *restrict obj, const int run, BITCODE_TF data,
   if (IS_ACSH_SWEEPLIKE (obj))
     {
       Dwg_Object_ACSH_SWEEP_CLASS *o = ACSH_SWEEPLIKE (obj);
-      pdata = run == 0 ? &o->shsw_text : &o->shsw_text2;
-      psize = run == 0 ? &o->shsw_text_size : &o->shsw_text2_size;
-      field = run == 0 ? "shsw_text" : "shsw_text2";
+      pdata = run == 0 ? &o->sweep_entity : &o->path_entity;
+      psize = run == 0 ? &o->sweep_entity_size : &o->path_entity_size;
+      field = run == 0 ? "sweep_entity" : "path_entity";
     }
   else if (obj->fixedtype == DWG_TYPE_ACSH_REVOLVE_CLASS && run == 0)
     {
@@ -15978,7 +15978,7 @@ dxf_reconcile_binary_size (void *restrict _obj, const char *restrict name,
 /* For tables, entities and objects.
  */
 /* The handle code of a generic object field, by DXF group and field name.
-   Defaults to a soft pointer. */
+   Defaults to a hard pointer. 4 is a soft pointer, 3 a hard owner. */
 static int
 dxf_field_hdl_code (const Dwg_Object *restrict obj, const char *restrict name,
                     const char *restrict fname, const int dxf)
@@ -16018,6 +16018,13 @@ dxf_field_hdl_code (const Dwg_Object *restrict obj, const char *restrict name,
   else if (strEQc (fname, "sun"))
     code = 3;
   else if (strEQc (fname, "shadeplot"))
+    code = 4;
+  else if (strEQc (fname, "section_settings"))
+    code = 3;
+  else if (strEQc (fname, "backup_entity"))
+    code = 4;
+  else if (strEQc (fname, "viewport")
+           && obj->fixedtype == DWG_TYPE_GEOMAPIMAGE)
     code = 4;
   return code;
 }

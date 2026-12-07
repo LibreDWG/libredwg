@@ -10,7 +10,7 @@ api_process (dwg_object *obj)
   Dwg_ACSH_LOFT_profile *crosssects;
   BITCODE_BL num_guides;
   Dwg_ACSH_LOFT_profile *guides;
-  BITCODE_BL shlf_bl98;
+  BITCODE_BL path_entity_type;
   BITCODE_BD start_draft_angle, end_draft_angle;
   BITCODE_BD start_draft_magnitude, end_draft_magnitude;
   BITCODE_B arc_length_parameterization, no_twist, align_direction;
@@ -43,7 +43,7 @@ api_process (dwg_object *obj)
   if (!dwg_dynapi_entity_value (_obj, "ACSH_LOFT_CLASS", "guides", &guides,
                                 NULL))
     fail ("ACSH_LOFT_CLASS.guides");
-  CHK_ENTITY_TYPE (_obj, ACSH_LOFT_CLASS, shlf_bl98, BL);
+  CHK_ENTITY_TYPE (_obj, ACSH_LOFT_CLASS, path_entity_type, BL);
   CHK_ENTITY_TYPE (_obj, ACSH_LOFT_CLASS, start_draft_angle, BD);
   CHK_ENTITY_TYPE (_obj, ACSH_LOFT_CLASS, end_draft_angle, BD);
   CHK_ENTITY_TYPE (_obj, ACSH_LOFT_CLASS, start_draft_magnitude, BD);

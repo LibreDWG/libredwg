@@ -23,7 +23,7 @@ api_process (dwg_object *obj)
     for (i = 0; i < num_objects; i++)
       {
         CHK_SUBCLASS_H (objects[i], ACIDOBJECTTONOTIFY_object, object);
-        CHK_SUBCLASS_TYPE (objects[i], ACIDOBJECTTONOTIFY_object, flags, BL);
+        CHK_SUBCLASS_TYPE (objects[i], ACIDOBJECTTONOTIFY_object, status, BL);
       }
 #endif
 }

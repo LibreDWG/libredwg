@@ -5217,7 +5217,7 @@ DWG_ENTITY (IMAGE)
   FIELD_BL (class_version, 90);
   if (FIELD_VALUE (class_version) > 10)
     return DWG_ERR_VALUEOUTOFBOUNDS;
-  FIELD_3DPOINT (pt0, 10);
+  FIELD_3DPOINT (origin, 10);
   FIELD_3DPOINT (uvec, 11);
   FIELD_3DPOINT (vvec, 12);
   FIELD_2RD (image_size, 13);

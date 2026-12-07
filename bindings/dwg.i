@@ -763,6 +763,7 @@ EXPORT Dwg_Object_ACSH_EXTRUSION_CLASS** dwg_getall_ACSH_EXTRUSION_CLASS (Dwg_Da
 EXPORT Dwg_Object_ACSH_LOFT_CLASS** dwg_getall_ACSH_LOFT_CLASS (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACSH_PYRAMID_CLASS** dwg_getall_ACSH_PYRAMID_CLASS (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACSH_REVOLVE_CLASS** dwg_getall_ACSH_REVOLVE_CLASS (Dwg_Data* dwg);
+EXPORT Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS** dwg_getall_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACSH_SWEEP_CLASS** dwg_getall_ACSH_SWEEP_CLASS (Dwg_Data* dwg);
 EXPORT Dwg_Object_AC_AM_2D_XREF_MGR** dwg_getall_AC_AM_2D_XREF_MGR (Dwg_Data* dwg);
 EXPORT Dwg_Object_AC_AM_COMP_VIEW_DEF** dwg_getall_AC_AM_COMP_VIEW_DEF (Dwg_Data* dwg);
@@ -1820,7 +1821,6 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   //EXPORT Dwg_Object_ACME_DATABASE** dwg_getall_ACME_DATABASE (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACME_DOCUMENT** dwg_getall_ACME_DOCUMENT (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ACMPICKOBJ** dwg_getall_ACMPICKOBJ (Dwg_Data* dwg);
-  //EXPORT Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS** dwg_getall_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AC_AM_DIRTY_NODES** dwg_getall_AC_AM_DIRTY_NODES (Dwg_Data* dwg);
   //EXPORT Dwg_Object_AC_AM_TRANSFORM_GHOST** dwg_getall_AC_AM_TRANSFORM_GHOST (Dwg_Data* dwg);
   //EXPORT Dwg_Object_ADAPPL** dwg_getall_ADAPPL (Dwg_Data* dwg);
@@ -2499,6 +2499,7 @@ EXPORT Dwg_Object_ACSH_EXTRUSION_CLASS* dwg_object_to_ACSH_EXTRUSION_CLASS (Dwg_
 EXPORT Dwg_Object_ACSH_LOFT_CLASS* dwg_object_to_ACSH_LOFT_CLASS (Dwg_Object* obj);
 EXPORT Dwg_Object_ACSH_PYRAMID_CLASS* dwg_object_to_ACSH_PYRAMID_CLASS (Dwg_Object* obj);
 EXPORT Dwg_Object_ACSH_REVOLVE_CLASS* dwg_object_to_ACSH_REVOLVE_CLASS (Dwg_Object* obj);
+EXPORT Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS* dwg_object_to_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Object* obj);
 EXPORT Dwg_Object_ACSH_SWEEP_CLASS* dwg_object_to_ACSH_SWEEP_CLASS (Dwg_Object* obj);
 EXPORT Dwg_Object_AC_AM_2D_XREF_MGR* dwg_object_to_AC_AM_2D_XREF_MGR (Dwg_Object* obj);
 EXPORT Dwg_Object_AC_AM_COMP_VIEW_DEF* dwg_object_to_AC_AM_COMP_VIEW_DEF (Dwg_Object* obj);
@@ -3556,7 +3557,6 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   //EXPORT Dwg_Object_ACME_DATABASE* dwg_object_to_ACME_DATABASE (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACME_DOCUMENT* dwg_object_to_ACME_DOCUMENT (Dwg_Object* obj);
   //EXPORT Dwg_Object_ACMPICKOBJ* dwg_object_to_ACMPICKOBJ (Dwg_Object* obj);
-  //EXPORT Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS* dwg_object_to_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Object* obj);
   //EXPORT Dwg_Object_AC_AM_DIRTY_NODES* dwg_object_to_AC_AM_DIRTY_NODES (Dwg_Object* obj);
   //EXPORT Dwg_Object_AC_AM_TRANSFORM_GHOST* dwg_object_to_AC_AM_TRANSFORM_GHOST (Dwg_Object* obj);
   //EXPORT Dwg_Object_ADAPPL* dwg_object_to_ADAPPL (Dwg_Object* obj);

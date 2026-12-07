@@ -2308,7 +2308,7 @@ static void
 output_IMAGE (Dwg_Object *obj)
 {
   Dwg_Entity_IMAGE *img = obj->tio.entity->tio.IMAGE;
-  output_IMAGE_frame (obj, img->pt0, img->uvec, img->vvec, img->image_size,
+  output_IMAGE_frame (obj, img->origin, img->uvec, img->vvec, img->image_size,
                       img->clip_boundary_type, img->num_clip_verts,
                       img->clip_verts);
 }
@@ -2317,7 +2317,7 @@ static void
 output_WIPEOUT (Dwg_Object *obj)
 {
   Dwg_Entity_WIPEOUT *img = obj->tio.entity->tio.WIPEOUT;
-  output_IMAGE_frame (obj, img->pt0, img->uvec, img->vvec, img->image_size,
+  output_IMAGE_frame (obj, img->origin, img->uvec, img->vvec, img->image_size,
                       img->clip_boundary_type, img->num_clip_verts,
                       img->clip_verts);
 }

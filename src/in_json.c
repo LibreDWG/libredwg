@@ -2338,10 +2338,10 @@ json_surface_sizename (const char *restrict name, const char *restrict key)
   if (strEQc (name, "ACSH_EXTRUSION_CLASS")
       || strEQc (name, "ACSH_SWEEP_CLASS"))
     {
-      if (strEQc (key, "shsw_text"))
-        return "shsw_text_size";
-      if (strEQc (key, "shsw_text2"))
-        return "shsw_text2_size";
+      if (strEQc (key, "sweep_entity"))
+        return "sweep_entity_size";
+      if (strEQc (key, "path_entity"))
+        return "path_entity_size";
     }
   if (strEQc (name, "SWEPTSURFACE"))
     {
@@ -2373,10 +2373,10 @@ json_count_key_buffered (const Dwg_DYNAPI_field *restrict fields,
     b1 = "sweepdata";
   else if (strEQc (key, "pathdata_size"))
     b1 = "pathdata";
-  else if (strEQc (key, "shsw_text_size"))
-    b1 = "shsw_text";
-  else if (strEQc (key, "shsw_text2_size"))
-    b1 = "shsw_text2";
+  else if (strEQc (key, "sweep_entity_size"))
+    b1 = "sweep_entity";
+  else if (strEQc (key, "path_entity_size"))
+    b1 = "path_entity";
   else if (strEQc (key, "data_size"))
     {
       b1 = "data";

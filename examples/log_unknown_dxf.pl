@@ -2043,7 +2043,7 @@ my $known = {
 
         # 100 => AcDbGeomapImage
         90  => 'class_version',
-        10  => 'pt0',
+        10  => 'origin',
         13  => 'size',
         70  => 'display_props',
         280 => 'clipping',

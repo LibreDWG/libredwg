@@ -8,7 +8,7 @@ api_process (dwg_object *obj)
   int error, isnew;
   BITCODE_BL i;
   BITCODE_BL class_version;
-  BITCODE_3BD pt0;
+  BITCODE_3BD origin;
   BITCODE_3BD uvec;
   BITCODE_3BD vvec;
   BITCODE_2RD image_size;
@@ -55,7 +55,7 @@ api_process (dwg_object *obj)
 
   // AcDbRasterImage
   CHK_ENTITY_TYPE (_obj, GEOMAPIMAGE, class_version, BL);
-  CHK_ENTITY_3RD (_obj, GEOMAPIMAGE, pt0);
+  CHK_ENTITY_3RD (_obj, GEOMAPIMAGE, origin);
   CHK_ENTITY_3RD (_obj, GEOMAPIMAGE, uvec);
   CHK_ENTITY_3RD (_obj, GEOMAPIMAGE, vvec);
   CHK_ENTITY_2RD (_obj, GEOMAPIMAGE, image_size);

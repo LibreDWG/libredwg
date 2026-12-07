@@ -11,6 +11,7 @@ Major features:
   * debugging -> unstable, with DXF in/out: LOFTEDSURFACE,
     ASSOCEDGEACTIONPARAM, ASSOC3POINTANGULARDIMACTIONBODY,
     ASSOCPERSSUBENTMANAGER, BREAKDATA, BREAKPOINTREF, DYNAMICBLOCKPROXYNODE
+  * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * DXF in/out for the unstable classes (with their DXF importers):
     ACSH_BREP_CLASS ACSH_CHAMFER_CLASS ACSH_PYRAMID_CLASS ARCALIGNEDTEXT
     ASSOCACTION ASSOCACTIONPARAM ASSOCARRAYACTIONBODY
@@ -52,6 +53,19 @@ API breaking changes:
   * Changed field names and types of the promoted classes:
     BLOCK* num_propinfos -> next_nodeid, BLOCKLOOKUPPARAMETER no
     unknown_t, ASSOC3POINTANGULARDIMACTIONBODY.class_version is BL.
+  * Renamed fields: IMAGE, WIPEOUT pt0 -> origin. SECTION_SETTINGS geometry
+    num_geoms -> section_type, hexindex -> geometry, and the names of
+    hatch_scale (DXF 42) and hatch_spacing (43) were swapped.
+    ACSH_SWEEP_CLASS, ACSH_EXTRUSION_CLASS: shsw_text -> sweep_entity,
+    shsw_text2 -> path_entity (and their _size), shsw_bl93 ->
+    path_entity_type, has_align_start -> is_solid, bank -> align_start,
+    check_intersections -> bank, shsw_b294 -> base_point_set, shsw_b295,
+    shsw_b296 -> sweep_entity_transform_computed,
+    path_entity_transform_computed, pt2 ->
+    reference_vector_for_controlling_twist, as in the SWEPTSURFACE.
+    ACSH_LOFT_CLASS shlf_bl98 -> path_entity_type.
+    SECTION_MANAGER.num_sections, SECTION_SETTINGS.curr_type and the type
+    and generation of its types are BL.
   * All text fields (BITCODE_T, TV, T16, T32, TU32, D2T, and the CLASS
     appname and cppname) are a Dwg_String* now, not a char* anymore. Each
     string knows its length, its codepage (UTF-8, UTF-16 or a DWG codepage)

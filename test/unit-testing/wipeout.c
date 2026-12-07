@@ -6,7 +6,7 @@ api_process (dwg_object *obj)
 {
   int error;
   BITCODE_BL class_version;
-  dwg_point_3d pt0, uvec, vvec;
+  dwg_point_3d origin, uvec, vvec;
   dwg_point_2d image_size; /*!< DXF 13/23; width, height in pixel */
   BITCODE_BS display_props;
   BITCODE_B clipping;
@@ -23,7 +23,7 @@ api_process (dwg_object *obj)
 
   dwg_ent_wipeout *wipeout = dwg_object_to_WIPEOUT (obj);
 
-  CHK_ENTITY_3RD (wipeout, WIPEOUT, pt0);
+  CHK_ENTITY_3RD (wipeout, WIPEOUT, origin);
   CHK_ENTITY_3RD (wipeout, WIPEOUT, uvec);
   CHK_ENTITY_3RD (wipeout, WIPEOUT, vvec);
   CHK_ENTITY_2RD (wipeout, WIPEOUT, image_size);

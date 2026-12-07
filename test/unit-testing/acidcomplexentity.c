@@ -46,22 +46,22 @@ api_process (dwg_object *obj)
 {
 #ifdef DEBUG_CLASSES
   int error;
-  BITCODE_BL num_lines, num_circles, num_arcs;
-  BITCODE_BL num_seg_lines, num_seg_circles, num_seg_arcs;
+  BITCODE_BL num_logical_lines, num_logical_circles, num_logical_arcs;
+  BITCODE_BL num_graphical_lines, num_graphical_circles, num_graphical_arcs;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
   Dwg_Entity_ACIDCOMPLEXENTITY *_obj = dwg_object_to_ACIDCOMPLEXENTITY (obj);
 
-  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_lines, BL);
-  check_lines (obj, _obj->lines, num_lines);
-  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_circles, BL);
-  check_circles (obj, _obj->circles, num_circles);
-  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_arcs, BL);
-  check_arcs (obj, _obj->arcs, num_arcs);
-  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_seg_lines, BL);
-  check_lines (obj, _obj->seg_lines, num_seg_lines);
-  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_seg_circles, BL);
-  check_circles (obj, _obj->seg_circles, num_seg_circles);
-  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_seg_arcs, BL);
-  check_arcs (obj, _obj->seg_arcs, num_seg_arcs);
+  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_logical_lines, BL);
+  check_lines (obj, _obj->logical_lines, num_logical_lines);
+  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_logical_circles, BL);
+  check_circles (obj, _obj->logical_circles, num_logical_circles);
+  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_logical_arcs, BL);
+  check_arcs (obj, _obj->logical_arcs, num_logical_arcs);
+  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_graphical_lines, BL);
+  check_lines (obj, _obj->graphical_lines, num_graphical_lines);
+  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_graphical_circles, BL);
+  check_circles (obj, _obj->graphical_circles, num_graphical_circles);
+  CHK_ENTITY_TYPE (_obj, ACIDCOMPLEXENTITY, num_graphical_arcs, BL);
+  check_arcs (obj, _obj->graphical_arcs, num_graphical_arcs);
 #endif
 }

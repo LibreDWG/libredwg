@@ -6,11 +6,11 @@ void
 api_process (dwg_object *obj)
 {
   int error, isnew;
-  BITCODE_BS curr_type;
+  BITCODE_BL curr_type;
   BITCODE_BL i, j, num_types, num_geom;
   Dwg_SECTION_typesettings *types;
   Dwg_SECTION_geometrysettings *geom;
-  BITCODE_BS type, generation;
+  BITCODE_BL type, generation, section_type, geometry;
   BITCODE_BL num_sources;
   BITCODE_H *sources;
   BITCODE_H destblock;
@@ -23,7 +23,7 @@ api_process (dwg_object *obj)
   BITCODE_BLd linewt;
   BITCODE_BS face_transparency;
   BITCODE_BS edge_transparency;
-  BITCODE_BS hatch_type;
+  BITCODE_BL hatch_type;
   BITCODE_T hatch_pattern;
   BITCODE_BD hatch_angle;
   BITCODE_BD hatch_spacing;
@@ -32,8 +32,8 @@ api_process (dwg_object *obj)
   Dwg_Version_Type dwg_version = obj->parent->header.version;
   dwg_obj_section_settings *_obj = dwg_object_to_SECTION_SETTINGS (obj);
 
-  CHK_ENTITY_TYPE (_obj, SECTION_SETTINGS, curr_type, BS);
-  CHK_ENTITY_MAX (_obj, SECTION_SETTINGS, curr_type, BS, 8);
+  CHK_ENTITY_TYPE (_obj, SECTION_SETTINGS, curr_type, BL);
+  CHK_ENTITY_MAX (_obj, SECTION_SETTINGS, curr_type, BL, 8);
   CHK_ENTITY_TYPE (_obj, SECTION_SETTINGS, num_types, BL);
   CHK_ENTITY_MAX (_obj, SECTION_SETTINGS, num_types, BL, 8);
   if (!dwg_dynapi_entity_value (_obj, "SECTION_SETTINGS", "types", &types,
@@ -43,10 +43,10 @@ api_process (dwg_object *obj)
     for (i = 0; i < num_types; i++)
       {
         ok ("SECTION_SETTINGS.types[%d]", i);
-        CHK_SUBCLASS_TYPE (types[i], SECTION_typesettings, type, BS);
-        CHK_SUBCLASS_MAX (types[i], SECTION_typesettings, type, BS, 8);
-        CHK_SUBCLASS_TYPE (types[i], SECTION_typesettings, generation, BS);
-        CHK_SUBCLASS_MAX (types[i], SECTION_typesettings, generation, BS, 128);
+        CHK_SUBCLASS_TYPE (types[i], SECTION_typesettings, type, BL);
+        CHK_SUBCLASS_MAX (types[i], SECTION_typesettings, type, BL, 8);
+        CHK_SUBCLASS_TYPE (types[i], SECTION_typesettings, generation, BL);
+        CHK_SUBCLASS_MAX (types[i], SECTION_typesettings, generation, BL, 128);
         CHK_SUBCLASS_TYPE (types[i], SECTION_typesettings, num_sources, BL);
         CHK_SUBCLASS_MAX (types[i], SECTION_typesettings, num_sources, BL,
                           5000);
@@ -62,13 +62,13 @@ api_process (dwg_object *obj)
           for (j = 0; j < types[i].num_geom; j++)
             {
               ok ("SECTION_SETTINGS.types[%d].geom[%d]", i, j);
-              CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings, num_geoms,
-                                 BL);
-              CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings, num_geoms,
-                                BL, 8);
-              CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings, hexindex,
+              CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings,
+                                 section_type, BL);
+              CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings,
+                                section_type, BL, 8);
+              CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings, geometry,
                                  BLx);
-              CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings, hexindex,
+              CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings, geometry,
                                 BL, 32);
               CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings, flags, BL);
               CHK_SUBCLASS_CMC (geom[j], SECTION_geometrysettings, color);
@@ -90,9 +90,9 @@ api_process (dwg_object *obj)
               CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings,
                                 edge_transparency, BS, 100);
               CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings, hatch_type,
-                                 BS);
+                                 BL);
               CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings, hatch_type,
-                                BS, 8);
+                                BL, 8);
               CHK_SUBCLASS_UTF8TEXT (geom[j], SECTION_geometrysettings,
                                      hatch_pattern);
               CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings,
@@ -100,9 +100,9 @@ api_process (dwg_object *obj)
               CHK_SUBCLASS_MAX (geom[j], SECTION_geometrysettings, hatch_angle,
                                 BD, MAX_ANGLE);
               CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings,
-                                 hatch_spacing, BD);
-              CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings,
                                  hatch_scale, BD);
+              CHK_SUBCLASS_TYPE (geom[j], SECTION_geometrysettings,
+                                 hatch_spacing, BD);
             }
       }
 }

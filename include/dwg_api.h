@@ -1115,6 +1115,7 @@ extern "C"
   typedef struct _dwg_object_ACSH_LOFT_CLASS		dwg_obj_acsh_loft_class;
   typedef struct _dwg_object_ACSH_PYRAMID_CLASS		dwg_obj_acsh_pyramid_class;
   typedef struct _dwg_object_ACSH_REVOLVE_CLASS		dwg_obj_acsh_revolve_class;
+  typedef struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS		dwg_obj_acsh_subent_material_class;
   typedef struct _dwg_object_ACSH_SWEEP_CLASS		dwg_obj_acsh_sweep_class;
   typedef struct _dwg_object_AC_AM_2D_XREF_MGR		dwg_obj_ac_am_2d_xref_mgr;
   typedef struct _dwg_object_AC_AM_COMP_VIEW_DEF		dwg_obj_ac_am_comp_view_def;
@@ -2172,7 +2173,6 @@ extern "C"
 //  typedef struct _dwg_object_ACME_DATABASE		dwg_obj_acme_database;
 //  typedef struct _dwg_object_ACME_DOCUMENT		dwg_obj_acme_document;
 //  typedef struct _dwg_object_ACMPICKOBJ		dwg_obj_acmpickobj;
-//  typedef struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS		dwg_obj_acsh_subent_material_class;
 //  typedef struct _dwg_object_AC_AM_DIRTY_NODES		dwg_obj_ac_am_dirty_nodes;
 //  typedef struct _dwg_object_AC_AM_TRANSFORM_GHOST		dwg_obj_ac_am_transform_ghost;
 //  typedef struct _dwg_object_ADAPPL		dwg_obj_adappl;
@@ -2848,6 +2848,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_acsh_loft_class, ACSH_LOFT_CLASS);
   dwg_get_OBJECT_DECL (obj_acsh_pyramid_class, ACSH_PYRAMID_CLASS);
   dwg_get_OBJECT_DECL (obj_acsh_revolve_class, ACSH_REVOLVE_CLASS);
+  dwg_get_OBJECT_DECL (obj_acsh_subent_material_class, ACSH_SUBENT_MATERIAL_CLASS);
   dwg_get_OBJECT_DECL (obj_acsh_sweep_class, ACSH_SWEEP_CLASS);
   dwg_get_OBJECT_DECL (obj_ac_am_2d_xref_mgr, AC_AM_2D_XREF_MGR);
   dwg_get_OBJECT_DECL (obj_ac_am_comp_view_def, AC_AM_COMP_VIEW_DEF);
@@ -3905,7 +3906,6 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_acme_database, ACME_DATABASE);
 //     dwg_get_OBJECT_DECL (obj_acme_document, ACME_DOCUMENT);
 //     dwg_get_OBJECT_DECL (obj_acmpickobj, ACMPICKOBJ);
-//     dwg_get_OBJECT_DECL (obj_acsh_subent_material_class, ACSH_SUBENT_MATERIAL_CLASS);
 //     dwg_get_OBJECT_DECL (obj_ac_am_dirty_nodes, AC_AM_DIRTY_NODES);
 //     dwg_get_OBJECT_DECL (obj_ac_am_transform_ghost, AC_AM_TRANSFORM_GHOST);
 //     dwg_get_OBJECT_DECL (obj_adappl, ADAPPL);
@@ -4600,6 +4600,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ACSH_LOFT_CLASS);
   DWG_GETALL_OBJECT_DECL (ACSH_PYRAMID_CLASS);
   DWG_GETALL_OBJECT_DECL (ACSH_REVOLVE_CLASS);
+  DWG_GETALL_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   DWG_GETALL_OBJECT_DECL (ACSH_SWEEP_CLASS);
   DWG_GETALL_OBJECT_DECL (AC_AM_2D_XREF_MGR);
   DWG_GETALL_OBJECT_DECL (AC_AM_COMP_VIEW_DEF);
@@ -5657,7 +5658,6 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (ACME_DATABASE);
 //  DWG_GETALL_OBJECT_DECL (ACME_DOCUMENT);
 //  DWG_GETALL_OBJECT_DECL (ACMPICKOBJ);
-//  DWG_GETALL_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
 //  DWG_GETALL_OBJECT_DECL (AC_AM_DIRTY_NODES);
 //  DWG_GETALL_OBJECT_DECL (AC_AM_TRANSFORM_GHOST);
 //  DWG_GETALL_OBJECT_DECL (ADAPPL);
@@ -6358,6 +6358,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_LOFT_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_PYRAMID_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_REVOLVE_CLASS);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SWEEP_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_2D_XREF_MGR);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMP_VIEW_DEF);
@@ -7415,7 +7416,6 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACME_DATABASE);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACME_DOCUMENT);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMPICKOBJ);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DIRTY_NODES);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_TRANSFORM_GHOST);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (ADAPPL);
