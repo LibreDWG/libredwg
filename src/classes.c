@@ -4502,6 +4502,11 @@ object_alias (char *restrict name)
     strcpy (name, "DYNAMICBLOCKPROXYNODE");
   else if (strEQc (name, "EXACXREFPANELOBJECT"))
     strcpy (name, "XREFPANELOBJECT");
+  // sic: without the D of SOLID
+  else if (strEQc (name, "ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY"))
+    strcpy (name, "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY");
+  else if (strEQc (name, "AcDbGeoMapDef"))
+    strcpy (name, "GEOMAPDEF");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))
     strcpy (name, "IBL_BACKGROUND");
   // ACDB_*OBJECTCONTEXTDATA_CLASS => *OBJECTCONTEXTDATA
@@ -4539,9 +4544,7 @@ entity_alias (char *restrict name)
   else if (strEQc (name, "POLYLINE"))
     strcpy (name, "POLYLINE_2D"); // other POLYLINE_* by flag or subclass?
   else if (strEQc (name, "VERTEX"))
-    strcpy (name, "VERTEX_2D"); // other VERTEX_* by flag?
-  else if (strEQc (name, "SURFACE"))
-    strcpy (name, "PLANESURFACE");
+    strcpy (name, "VERTEX_2D");                 // other VERTEX_* by flag?
   else if (strEQc (name, "COORDINATION_MODEL")) //??
     strcpy (name, "NAVISWORKSMODEL");
   else if (strEQc (name, "POSITIONMARKER"))

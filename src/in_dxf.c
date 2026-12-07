@@ -22542,6 +22542,20 @@ add_to_BLOCK_HEADER (Dwg_Object *restrict obj,
   }
 }
 
+/* If we can encode the class. Not without its spec: only read by the
+   importer by its name. */
+static bool
+dxf_class_is_encoded (const char *name)
+{
+  if (is_class_unhandled (name))
+    return false;
+#  ifndef DEBUG_CLASSES
+  if (is_class_debugging (name))
+    return false;
+#  endif
+  return true;
+}
+
 static int
 dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
@@ -22568,7 +22582,8 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       entity_alias (name);
       // until 0 ENDSEC
       while (pair != NULL && pair->code == 0 && pair->value.s.ptr
-             && (is_dwg_entity (name) || strEQc (name, "DIMENSION")))
+             && ((is_dwg_entity (name) && dxf_class_is_encoded (name))
+                 || strEQc (name, "DIMENSION")))
         {
           char *dxfname = strdup (pair->value.s.ptr);
           BITCODE_BL idx = dwg->num_objects;
@@ -22596,7 +22611,14 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                 dxf_free_pair (pair);
               if (!pair)
                 return DWG_ERR_INVALIDDWG; // EOF
-              continue; // re-check the while condition with the new 0 code
+              // re-check the while condition with the new 0 code
+              if (pair->value.s.ptr)
+                {
+                  strncpy (name, pair->value.s.ptr, 79);
+                  name[79] = '\0';
+                  entity_alias (name);
+                }
+              continue;
             }
           if (pair->code == 0 && pair->value.s.ptr)
             {
@@ -22669,9 +22691,14 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         }
       DXF_RETURN_ENDSEC (0)
       else LOG_WARN ("Unhandled 0 %s (%s)", name, "entities");
-      dxf_free_pair (pair);
-      pair = dxf_read_pair (dat);
-      DXF_CHECK_EOF;
+      // skip the groups of this entity
+      do
+        {
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          DXF_CHECK_EOF;
+        }
+      while (pair->code != 0);
     }
   dxf_free_pair (pair);
   return 0;
@@ -22730,7 +22757,10 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           object_alias (name);
           // LAYOUTPRINTCONFIG is an entity class, but its object is in the
           // OBJECTS section
-          if (is_dwg_object (name) || strEQc (name, "LAYOUTPRINTCONFIG"))
+          // An object of a class which we cannot encode is kept as proxy
+          // with its DXF groups, as the object of a class we do not have.
+          if ((is_dwg_object (name) && dxf_class_is_encoded (name))
+              || strEQc (name, "LAYOUTPRINTCONFIG"))
             {
               char *dxfname = strdup (pair->value.s.ptr);
               // LOG_HANDLE ("dxfname = strdup (%s)\n", dxfname);
