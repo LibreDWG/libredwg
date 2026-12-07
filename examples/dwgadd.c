@@ -63,9 +63,17 @@ struct opt_s
   unsigned force_free : 1;
 };
 
+/* sscanf returns EOF on an input failure before the first conversion,
+   which must not count as a match */
+static inline int
+scanned (const int n)
+{
+  return n == EOF ? 0 : n;
+}
+
 // accepts only ASCII strings, for fuzzing only
 #ifdef HAVE_SSCANF_S
-#  define SSCANF_S sscanf_s
+#  define SSCANF_S(...) scanned (sscanf_s (__VA_ARGS__))
 // clang-format off
 #  define SZ ,119
 // clang-format on
@@ -75,7 +83,7 @@ struct opt_s
 #  define FMT_PATH "\"%[a-zA-Z0-9_. \\-/]\""
 #  define FMT_ANY "\"%[^\"]\""
 #else
-#  define SSCANF_S sscanf
+#  define SSCANF_S(...) scanned (sscanf (__VA_ARGS__))
 #  define SZ
 #  define FMT_NAME "%119[a-zA-Z0-9_]"
 #  define FMT_TAG "%119[^ !]"
@@ -2266,5 +2274,5 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
   if (repeat_open)
     fn_error ("Missing ENDREP for REPEAT\n");
   // if we added at least one object
-  return (dwg->num_objects - orig_num > 0 ? 0 : 1);
+  return (dwg->num_objects > orig_num ? 0 : 1);
 }

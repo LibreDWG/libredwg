@@ -70,6 +70,15 @@
 
 int dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat);
 
+/* sscanf returns EOF on an input failure before the first conversion,
+   which must not count as a match */
+static inline int
+scanned (const int n)
+{
+  return n == EOF ? 0 : n;
+}
+#define SCANF(...) scanned (sscanf (__VA_ARGS__))
+
 static int
 version (void)
 {
@@ -423,7 +432,7 @@ scan_pts2d (unsigned num_pts, char **pp)
     exit (0);
   for (unsigned i = 0; i < num_pts; i++)
     {
-      if (sscanf (p, "(%lf %lf)", &pts[i].x, &pts[i].y))
+      if (SCANF (p, "(%lf %lf)", &pts[i].x, &pts[i].y))
         {
           p = strchr (p, ')');
           if (!p)
@@ -467,7 +476,7 @@ scan_pts3d (unsigned num_pts, char **pp)
     exit (0);
   for (unsigned i = 0; i < num_pts; i++)
     {
-      if (sscanf (p, "(%lf %lf %lf)", &pts[i].x, &pts[i].y, &pts[i].z))
+      if (SCANF (p, "(%lf %lf %lf)", &pts[i].x, &pts[i].y, &pts[i].z))
         {
           p = strchr (p, ')');
           if (!p)
@@ -553,7 +562,7 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
     {
       int i_ver;
       char s_ver[16];
-      i = sscanf (p, "version %d", &i_ver);
+      i = SCANF (p, "version %d", &i_ver);
       if (i)
         {
           snprintf (s_ver, 16, "r%d", i_ver);
@@ -595,14 +604,14 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
 
 // accepts only ASCII strings, for fuzzing only
 #  ifdef HAVE_SSCANF_S
-#    define SSCANF_S sscanf_s
+#    define SSCANF_S(...) scanned (sscanf_s (__VA_ARGS__))
 #    define SZ , 119
 #    define FMT_NAME "%[a-zA-Z0-9_]"
 #    define FMT_TBL "\"%[a-zA-Z0-9._ -]\""
 #    define FMT_PATH "\"%[a-zA-Z0-9_. \\-]\""
 #    define FMT_ANY "\"%s\""
 #  else
-#    define SSCANF_S sscanf
+#    define SSCANF_S SCANF
 #    define SZ
 #    define FMT_NAME "%119[a-zA-Z0-9_]"
 #    define FMT_TBL "\"%119[a-zA-Z0-9._ -]\""
@@ -768,7 +777,7 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
       {
         dwg_point_3d *fitpts = scan_pts3d (i1, &p);
         if (i1 && fitpts
-            && sscanf (p, ") (%lf %lf %lf) (%lf %lf %lf)", &pt2.x, &pt2.y,
+            && SCANF (p, ") (%lf %lf %lf) (%lf %lf %lf)", &pt2.x, &pt2.y,
                        &pt2.z, &pt3.x, &pt3.y, &pt3.z))
           {
             dwg_add_SPLINE (hdr, i1, fitpts, &pt2, &pt3);
@@ -776,11 +785,11 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
         free (fitpts);
       }
       else if (mtext
-               && sscanf (p, "leader %d ((%lf %lf %lf)", &i1, &pt1.x, &pt1.y,
+               && SCANF (p, "leader %d ((%lf %lf %lf)", &i1, &pt1.x, &pt1.y,
                           &pt1.z))
       {
         dwg_point_3d *pts = scan_pts3d (i1, &p);
-        if (i1 && pts && sscanf (p, ") mtext %d", &i2))
+        if (i1 && pts && SCANF (p, ") mtext %d", &i2))
           {
             dwg_add_LEADER (hdr, i1, pts, mtext, i2);
           }
