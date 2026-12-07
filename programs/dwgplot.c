@@ -1591,20 +1591,23 @@ polyline_2d_wide (const Dwg_Object *obj, const Dwg_Entity_POLYLINE_2D *pline,
 }
 
 // The path of a polyline of n OCS vertices pts with their bulges, or NULL,
-// at elevation: its segments, straight or arcs, and closed or not
+// at elevation: its segments, straight or arcs, and closed or not. Without
+// plinegen, the linetype pattern starts again at each vertex.
 static void
 path_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
                const BITCODE_RL n, const double *bulges, const int closed,
-               const double elevation, const BITCODE_BE ext)
+               const int plinegen, const double elevation,
+               const BITCODE_BE ext)
 {
   BITCODE_2DPOINT pt, ptin, first, prev;
   BITCODE_RL j, prev_j = 0;
+  int restart;
   ptin.x = pts[0].x;
   ptin.y = pts[0].y;
   transform_OCS_elevation (&pt, ptin, elevation, ext);
   // the OCS points, for the arcs of the bulges
   first = prev = ptin;
-  set_pen (ent);
+  restart = set_pen (ent) && !plinegen;
   path_move (pt.x, pt.y);
   for (j = 1; j < n; j++)
     {
@@ -1612,11 +1615,19 @@ path_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
       ptin.y = pts[j].y;
       if (isnan_2BD (ptin))
         continue;
+      if (restart && prev_j > 0)
+        path_move (cur_x, cur_y);
       path_segment (prev, ptin, bulges ? bulges[prev_j] : 0.0, elevation, ext);
       prev = ptin;
       prev_j = j;
     }
-  if (closed)
+  if (closed && restart)
+    {
+      path_move (cur_x, cur_y);
+      path_segment (prev, first, bulges ? bulges[prev_j] : 0.0, elevation,
+                    ext);
+    }
+  else if (closed)
     {
       // the closing segment has the bulge of the last vertex
       if (bulges)
@@ -1654,7 +1665,7 @@ output_POLYLINE_2D (Dwg_Object *obj)
   bulges = straight ? NULL : dwg_object_polyline_2d_get_bulges (obj, &error);
   if (straight || !polyline_2d_wide (obj, pline, pts, numpts, bulges))
     path_polyline (obj->tio.entity, pts, numpts, bulges, pline->flag & 1,
-                   pline->elevation, pline->extrusion);
+                   pline->flag & 128, pline->elevation, pline->extrusion);
   free (bulges);
   free (pts);
 }
@@ -1687,7 +1698,7 @@ output_LWPOLYLINE (Dwg_Object *obj)
                            pline->const_width, pline->elevation,
                            pline->extrusion))
     path_polyline (obj->tio.entity, pts, numpts, bulges, pline->flag & 512,
-                   pline->elevation, pline->extrusion);
+                   pline->flag & 256, pline->elevation, pline->extrusion);
   free (pts);
 }
 

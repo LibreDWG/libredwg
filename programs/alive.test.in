@@ -563,6 +563,25 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot ltype failure"
     fi
+    # 2000/PlineLinetypes.dxf is made with ezdxf: dashed polylines. Without
+    # PLINEGEN the pattern starts again at each vertex, also of the closing
+    # segment, with it the pattern goes on, also in an old style POLYLINE.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o PlineLinetypes.dwg \
+           "$DATADIR/2000/PlineLinetypes.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg PlineLinetypes.dwg >PlineLinetypes.svg 2>/dev/null
+        if grep -q '<line x1="10" y1="0" x2="10" y2="10" .*stroke-dasharray="2, 1"' PlineLinetypes.svg &&
+           grep -q '<line x1="45" y1="10" x2="40" y2="0" .*stroke-dasharray="2, 1"' PlineLinetypes.svg &&
+           grep -q '<polyline points="20,0 30,0 30,10 " .*stroke-dasharray="2, 1"' PlineLinetypes.svg &&
+           grep -q '<polyline points="60,0 70,0 70,10 " .*stroke-dasharray="2, 1"' PlineLinetypes.svg
+        then
+            rm -f PlineLinetypes.dwg PlineLinetypes.svg
+        else
+            i=$((i+1))
+            echo "dwgplot PlineLinetypes failure"
+        fi
+    fi
 fi
 
 #run dwgread r11/ACEL10
