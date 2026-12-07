@@ -355,13 +355,33 @@ TESTDATA = \
     test-data/2018/blockuserparameter.dxf \
     test-data/2018/circle.dwg \
     test-data/2018/circle.txt \
+    test-data/2018/acidviewarc.dxf \
+    test-data/2018/acidviewcircle.dxf \
+    test-data/2018/acidviewellipse.dxf \
+    test-data/2018/acidviewline.dxf \
+    test-data/2018/acidviewspline.dxf \
+    test-data/2018/assocbooloperactionbody.dxf \
+    test-data/2018/assoccloneandpositionentityactionbody.dxf \
+    test-data/2018/assoccoordsystemactionparam.dxf \
+    test-data/2018/assocexternalperssubentidholder.dxf \
+    test-data/2018/associmpliedsurfaceorsolidactionbody.dxf \
+    test-data/2018/associnventorperssubentidmanager.dxf \
+    test-data/2018/assocpositionentityactionbody.dxf \
+    test-data/2018/assocprojectedentityperssubentidholder.dxf \
+    test-data/2018/assoctrimmingbodyactionparam.dxf \
+    test-data/2018/assoctrimmingpathactionparam.dxf \
+    test-data/2018/assocviewrepprovisionalperssubentidmanager.dxf \
+    test-data/2018/detailboundary.dxf \
     test-data/2018/dgnunderlay.dxf \
     test-data/2018/dwfdefinition.dxf \
     test-data/2018/dwfunderlay.dxf \
     test-data/2018/fcfobjectcontextdata.dxf \
+    test-data/2018/geomapdef.dxf \
     test-data/2018/gradient_background.dxf \
     test-data/2018/ground_plane_background.dxf \
     test-data/2018/ibl_background.dxf \
+    test-data/2018/idwstream.dxf \
+    test-data/2018/idwversion.dxf \
     test-data/2018/image_background.dxf \
     test-data/2018/index.dxf \
     test-data/2018/layer_filter.dxf \
@@ -377,9 +397,13 @@ TESTDATA = \
     test-data/2018/pointclouddefex.dxf \
     test-data/2018/pointcloudex.dxf \
     test-data/2018/rendersettings.dxf \
+    test-data/2018/sectionline.dxf \
+    test-data/2018/surface.dxf \
     test-data/2018/symodelspaceviewselset.dxf \
     test-data/2018/synergymappings.dxf \
     test-data/2018/vba_project.dxf \
+    test-data/2018/viewrep.dxf \
+    test-data/2018/viewrepblockreference.dxf \
     test-data/2018/viewrepcutdefinition.dxf \
     test-data/2018/viewrepdetaildefinition.dxf \
     test-data/2018/viewrepinventorsource.dxf \
