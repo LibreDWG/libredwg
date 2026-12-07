@@ -8550,7 +8550,11 @@ add_ASSOCPERSSUBENTMANAGER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
     }
 
-  FIELD_BL (num_used_ids, 90);
+  // only with the version 2, the 290 with every version
+  if (o->class_version == 2)
+    {
+      FIELD_BL (num_used_ids, 90);
+    }
 
   pair = dxf_read_pair (dat);
   if (!pair || pair->code != 290)
@@ -19060,6 +19064,15 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                                     : 0);
                   LOG_TRACE ("%s.%s.%s.index = %u [CMC %d]\n", name,
                              "history_node", "color", pair->value.u,
+                             pair->code);
+                }
+              else if (pair->code == 420)
+                {
+                  // a true color follows its nearest index
+                  hn->color.method = 0xc2;
+                  hn->color.rgb = 0xc2000000 | (pair->value.u & 0xffffff);
+                  LOG_TRACE ("%s.%s.%s.rgb = 0x%06x [CMC %d]\n", name,
+                             "history_node", "color", hn->color.rgb,
                              pair->code);
                 }
               else if (pair->code == 347)

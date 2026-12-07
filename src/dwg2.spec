@@ -5281,8 +5281,9 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
   FIELD_VECTOR (subents, BL, num_subents, 90);
   if (FIELD_VALUE (class_version) == 2) {
     FIELD_BL (num_used_ids, 90); //0
-    FIELD_B  (is_created_in_hammer_beta2, 290); //0
   }
+  // with every version, also in the DXF
+  FIELD_B  (is_created_in_hammer_beta2, 290); //0
 
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
