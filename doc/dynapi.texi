@@ -12902,6 +12902,25 @@ BD,	DXF 40
 @end vtable
 @end indentedblock
 
+@strong{ACSH_SUBENT_COLOR_CLASS} @anchor{ACSH_SUBENT_COLOR_CLASS}
+@cindex object, ACSH_SUBENT_COLOR_CLASS
+@vindex ACSH_SUBENT_COLOR_CLASS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item evalexpr
+Dwg_EvalExpr
+@item history_node
+Dwg_ACSH_HistoryNode
+@item color
+Dwg_ACSH_SubentColor
+
+@end vtable
+@end indentedblock
+
 @strong{ACSH_SUBENT_MATERIAL_CLASS} @anchor{ACSH_SUBENT_MATERIAL_CLASS}
 @cindex object, ACSH_SUBENT_MATERIAL_CLASS
 @vindex ACSH_SUBENT_MATERIAL_CLASS

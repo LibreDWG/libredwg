@@ -1934,6 +1934,7 @@ extern "C"
   typedef struct _dwg_object_ACMWELDSTANDARDJIS2016		dwg_obj_acmweldstandardjis2016;
   typedef struct _dwg_object_ACRFINSADJUSTERMGR		dwg_obj_acrfinsadjustermgr;
   typedef struct _dwg_object_ACRFVPORTINSADJ		dwg_obj_acrfvportinsadj;
+  typedef struct _dwg_object_ACSH_SUBENT_COLOR_CLASS		dwg_obj_acsh_subent_color_class;
   typedef struct _dwg_object_AC_AM_BASIC_VIEW		dwg_obj_ac_am_basic_view;
   typedef struct _dwg_object_AC_AM_BASIC_VIEW_DEF		dwg_obj_ac_am_basic_view_def;
   typedef struct _dwg_object_AC_AM_COMPLEX_HIDE_SITUATION		dwg_obj_ac_am_complex_hide_situation;
@@ -3667,6 +3668,7 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_acmweldstandardjis2016, ACMWELDSTANDARDJIS2016);
     dwg_get_OBJECT_DECL (obj_acrfinsadjustermgr, ACRFINSADJUSTERMGR);
     dwg_get_OBJECT_DECL (obj_acrfvportinsadj, ACRFVPORTINSADJ);
+    dwg_get_OBJECT_DECL (obj_acsh_subent_color_class, ACSH_SUBENT_COLOR_CLASS);
     dwg_get_OBJECT_DECL (obj_ac_am_basic_view, AC_AM_BASIC_VIEW);
     dwg_get_OBJECT_DECL (obj_ac_am_basic_view_def, AC_AM_BASIC_VIEW_DEF);
     dwg_get_OBJECT_DECL (obj_ac_am_complex_hide_situation, AC_AM_COMPLEX_HIDE_SITUATION);
@@ -5419,6 +5421,7 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ACMWELDSTANDARDJIS2016);
     DWG_GETALL_OBJECT_DECL (ACRFINSADJUSTERMGR);
     DWG_GETALL_OBJECT_DECL (ACRFVPORTINSADJ);
+    DWG_GETALL_OBJECT_DECL (ACSH_SUBENT_COLOR_CLASS);
     DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW);
     DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
     DWG_GETALL_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
@@ -7177,6 +7180,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMWELDSTANDARDJIS2016);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACRFINSADJUSTERMGR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACRFVPORTINSADJ);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SUBENT_COLOR_CLASS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);

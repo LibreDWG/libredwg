@@ -2468,6 +2468,7 @@ dwg_obj_is_acsh (const Dwg_Object *obj)
               || type == DWG_TYPE_ACSH_PYRAMID_CLASS
               || type == DWG_TYPE_ACSH_REVOLVE_CLASS
               || type == DWG_TYPE_ACSH_SPHERE_CLASS
+              || type == DWG_TYPE_ACSH_SUBENT_COLOR_CLASS
               || type == DWG_TYPE_ACSH_SUBENT_MATERIAL_CLASS
               || type == DWG_TYPE_ACSH_SWEEP_CLASS
               || type == DWG_TYPE_ACSH_TORUS_CLASS

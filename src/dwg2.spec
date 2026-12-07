@@ -5131,6 +5131,13 @@ DWG_OBJECT_END
             && FIELD_VALUE (history_node.minor) >= 11))                       \
       FIELD_CMC (color.color_value, 63)
 
+DWG_OBJECT (ACSH_SUBENT_COLOR_CLASS)
+  AcDbEvalExpr_fields;
+  AcDbShHistoryNode_fields (history_node);
+  AcDbShSubentColor_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 #define CLASS_HAS(x) 1
 
 

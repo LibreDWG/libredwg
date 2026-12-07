@@ -1061,6 +1061,7 @@ testdebug = \
 	acsh_extrusion_class \
 	acsh_loft_class \
 	acsh_revolve_class \
+	acsh_subent_color_class \
 	acsh_subent_material_class \
 	acsh_sweep_class \
 	angdimobjectcontextdata \

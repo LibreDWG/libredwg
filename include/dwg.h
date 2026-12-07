@@ -528,6 +528,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ACSH_PYRAMID_CLASS,
   DWG_TYPE_ACSH_REVOLVE_CLASS,
   DWG_TYPE_ACSH_SPHERE_CLASS,
+  DWG_TYPE_ACSH_SUBENT_COLOR_CLASS,
   DWG_TYPE_ACSH_SWEEP_CLASS,
   DWG_TYPE_ACSH_TORUS_CLASS,
   DWG_TYPE_ACSH_WEDGE_CLASS,
@@ -8217,6 +8218,15 @@ typedef struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS
   BITCODE_H material;   /*!< DXF 331 */
 } Dwg_Object_ACSH_SUBENT_MATERIAL_CLASS;
 
+/* The color of a subentity of a solid, in the history */
+typedef struct _dwg_object_ACSH_SUBENT_COLOR_CLASS
+{
+  struct _dwg_object_object *parent;
+  Dwg_EvalExpr evalexpr;
+  Dwg_ACSH_HistoryNode history_node;
+  Dwg_ACSH_SubentColor color;
+} Dwg_Object_ACSH_SUBENT_COLOR_CLASS;
+
 typedef struct _dwg_object_ACSH_CYLINDER_CLASS
 {
   struct _dwg_object_object *parent;
@@ -11938,6 +11948,7 @@ typedef struct _dwg_object_object
     Dwg_Object_ACMWELDSTANDARDJIS2016 *ACMWELDSTANDARDJIS2016;
     Dwg_Object_ACRFINSADJUSTERMGR *ACRFINSADJUSTERMGR;
     Dwg_Object_ACRFVPORTINSADJ *ACRFVPORTINSADJ;
+    Dwg_Object_ACSH_SUBENT_COLOR_CLASS *ACSH_SUBENT_COLOR_CLASS;
     Dwg_Object_AC_AM_BASIC_VIEW *AC_AM_BASIC_VIEW;
     Dwg_Object_AC_AM_BASIC_VIEW_DEF *AC_AM_BASIC_VIEW_DEF;
     Dwg_Object_AC_AM_COMPLEX_HIDE_SITUATION *AC_AM_COMPLEX_HIDE_SITUATION;
@@ -15012,6 +15023,7 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ACMECOMMANDHISTORY (Dwg_Object *obj);
   EXPORT int dwg_setup_ACMESCOPE (Dwg_Object *obj);
   EXPORT int dwg_setup_ACMESTATEMGR (Dwg_Object *obj);
+  EXPORT int dwg_setup_ACSH_SUBENT_COLOR_CLASS (Dwg_Object *obj);
   EXPORT int dwg_setup_ANGDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ANNOTSCALEOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCARRAYMODIFYACTIONBODY (Dwg_Object *obj);

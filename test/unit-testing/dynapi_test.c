@@ -30503,6 +30503,56 @@ static int test_ACSH_SPHERE_CLASS (const Dwg_Object *obj)
     }
   return failed;
 }
+static int test_ACSH_SUBENT_COLOR_CLASS (const Dwg_Object *obj)
+{
+  int error = 0;
+  const Dwg_Object_Object *restrict obj_obj = obj->tio.object;
+  Dwg_Object_ACSH_SUBENT_COLOR_CLASS *restrict acsh_subent_color_class = obj->tio.object->tio.ACSH_SUBENT_COLOR_CLASS;
+  failed = 0;
+  if (!obj_obj || !acsh_subent_color_class)
+    {
+      fail ("NULL ACSH_SUBENT_COLOR_CLASS");
+      return 1;
+    }
+  {
+    Dwg_ACSH_SubentColor color;
+    if (dwg_dynapi_entity_value (acsh_subent_color_class, "ACSH_SUBENT_COLOR_CLASS", "color", &color, NULL)
+        && !memcmp (&color, &acsh_subent_color_class->color, sizeof (Dwg_ACSH_SubentColor)))
+        pass ();
+    else
+        fail ("ACSH_SUBENT_COLOR_CLASS.color [Dwg_ACSH_SubentColor]");
+  }
+  {
+    Dwg_EvalExpr evalexpr;
+    if (dwg_dynapi_entity_value (acsh_subent_color_class, "ACSH_SUBENT_COLOR_CLASS", "evalexpr", &evalexpr, NULL)
+        && !memcmp (&evalexpr, &acsh_subent_color_class->evalexpr, sizeof (Dwg_EvalExpr)))
+        pass ();
+    else
+        fail ("ACSH_SUBENT_COLOR_CLASS.evalexpr [Dwg_EvalExpr]");
+  }
+  {
+    Dwg_ACSH_HistoryNode history_node;
+    if (dwg_dynapi_entity_value (acsh_subent_color_class, "ACSH_SUBENT_COLOR_CLASS", "history_node", &history_node, NULL)
+        && !memcmp (&history_node, &acsh_subent_color_class->history_node, sizeof (Dwg_ACSH_HistoryNode)))
+        pass ();
+    else
+        fail ("ACSH_SUBENT_COLOR_CLASS.history_node [Dwg_ACSH_HistoryNode]");
+  }
+  {
+    struct _dwg_object_object* parent;
+    if (dwg_dynapi_entity_value (acsh_subent_color_class, "ACSH_SUBENT_COLOR_CLASS", "parent", &parent, NULL)
+        && !memcmp (&parent, &acsh_subent_color_class->parent, sizeof (struct _dwg_object_object*)))
+        pass ();
+    else
+        fail ("ACSH_SUBENT_COLOR_CLASS.parent [struct _dwg_object_object*]");
+  }
+  if (failed && (is_class_unstable ("ACSH_SUBENT_COLOR_CLASS") || is_class_debugging ("ACSH_SUBENT_COLOR_CLASS")))
+    {
+      ok ("%s failed %d tests (TODO unstable)", "ACSH_SUBENT_COLOR_CLASS", failed);
+      failed = 0;
+    }
+  return failed;
+}
 static int test_ACSH_SUBENT_MATERIAL_CLASS (const Dwg_Object *obj)
 {
   int error = 0;
@@ -66999,6 +67049,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ACSH_REVOLVE_CLASS(obj);
   else  if (obj->fixedtype == DWG_TYPE_ACSH_SPHERE_CLASS)
     error += test_ACSH_SPHERE_CLASS(obj);
+  else  if (obj->fixedtype == DWG_TYPE_ACSH_SUBENT_COLOR_CLASS)
+    error += test_ACSH_SUBENT_COLOR_CLASS(obj);
   else  if (obj->fixedtype == DWG_TYPE_ACSH_SUBENT_MATERIAL_CLASS)
     error += test_ACSH_SUBENT_MATERIAL_CLASS(obj);
   else  if (obj->fixedtype == DWG_TYPE_ACSH_SWEEP_CLASS)
@@ -67633,6 +67685,8 @@ test_object (const Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
     error += test_ACSH_REVOLVE_CLASS (obj);
   else  if (obj->fixedtype == DWG_TYPE_ACSH_SPHERE_CLASS)
     error += test_ACSH_SPHERE_CLASS (obj);
+  else  if (obj->fixedtype == DWG_TYPE_ACSH_SUBENT_COLOR_CLASS)
+    error += test_ACSH_SUBENT_COLOR_CLASS (obj);
   else  if (obj->fixedtype == DWG_TYPE_ACSH_SUBENT_MATERIAL_CLASS)
     error += test_ACSH_SUBENT_MATERIAL_CLASS (obj);
   else  if (obj->fixedtype == DWG_TYPE_ACSH_SWEEP_CLASS)
@@ -69198,6 +69252,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(Dwg_Object_ACSH_SPHERE_CLASS): %d != "
                "dwg_dynapi_fields_size (\"ACSH_SPHERE_CLASS\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (Dwg_Object_ACSH_SUBENT_COLOR_CLASS);
+  size2 = dwg_dynapi_fields_size ("ACSH_SUBENT_COLOR_CLASS");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(Dwg_Object_ACSH_SUBENT_COLOR_CLASS): %d != "
+               "dwg_dynapi_fields_size (\"ACSH_SUBENT_COLOR_CLASS\"): %d\n",
                size1, size2);
       error++;
     }
