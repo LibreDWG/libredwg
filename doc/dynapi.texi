@@ -7736,6 +7736,8 @@ struct _dwg_object_entity*
 BL,	DXF 90
 @item class_id
 BL,	DXF 91
+@item class_name
+T
 @item version
 BL,	DXF 95
 @item maint_version
@@ -31381,6 +31383,8 @@ struct _dwg_object_object*
 BL,	DXF 90
 @item class_id
 BL,	DXF 91
+@item class_name
+T
 @item version
 BL,	DXF 95
 @item maint_version

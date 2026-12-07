@@ -3364,6 +3364,186 @@ test_dxf_proxy_entity (void)
   return numfailed ();
 }
 
+/* The same DXF groups? */
+static int
+proxy_dxf_eq (const Dwg_Resbuf *a, const Dwg_Resbuf *b)
+{
+  for (; a && b; a = a->nextrb, b = b->nextrb)
+    {
+      if (a->type != b->type)
+        return 0;
+      switch (dwg_proxy_dxf_value_type (a->type))
+        {
+        case DWG_VT_STRING:
+          {
+            char *sa = a->value.str.is_tu
+                           ? bit_TU_to_utf8 (a->value.str.u.wdata)
+                           : strdup (a->value.str.u.data ? a->value.str.u.data
+                                                         : "");
+            char *sb = b->value.str.is_tu
+                           ? bit_TU_to_utf8 (b->value.str.u.wdata)
+                           : strdup (b->value.str.u.data ? b->value.str.u.data
+                                                         : "");
+            const int eq = sa && sb && !strcmp (sa, sb);
+            free (sa);
+            free (sb);
+            if (!eq)
+              return 0;
+          }
+          break;
+        case DWG_VT_POINT3D:
+          if (memcmp (a->value.pt, b->value.pt, sizeof (a->value.pt)))
+            return 0;
+          break;
+        case DWG_VT_REAL:
+          if (fabs (a->value.dbl - b->value.dbl) > 1e-9)
+            return 0;
+          break;
+        case DWG_VT_INT16:
+          if (a->value.i16 != b->value.i16)
+            return 0;
+          break;
+        case DWG_VT_INT8:
+        case DWG_VT_BOOL:
+          if (a->value.i8 != b->value.i8)
+            return 0;
+          break;
+        case DWG_VT_INT32:
+          if (a->value.i32 != b->value.i32)
+            return 0;
+          break;
+        case DWG_VT_INT64:
+          if (a->value.i64 != b->value.i64)
+            return 0;
+          break;
+        case DWG_VT_BINARY:
+          if (a->value.str.size != b->value.str.size
+              || (a->value.str.size
+                  && memcmp (a->value.str.u.data, b->value.str.u.data,
+                             a->value.str.size)))
+            return 0;
+          break;
+        default:
+          if (a->value.absref != b->value.absref)
+            return 0;
+        }
+    }
+  return !a && !b;
+}
+
+/* An object of a class we do not have is imported as proxy with its DXF
+   groups as data (from_dxf), in the format of the DWG version: the texts in
+   the data until r2004, in a string stream since r2007. */
+static int
+test_dxf_proxy_from_dxf (const char *acadver)
+{
+  static const char fmt[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\n%s\n"
+        "999\nPadding for a valid minimal DXF fixture.\n"
+        "0\nENDSEC\n"
+        "0\nSECTION\n2\nCLASSES\n0\nCLASS\n1\nACDBFOOBAR\n2\nAcDbFooBar\n"
+        "3\nTestApp\n90\n1153\n91\n1\n280\n0\n281\n0\n0\nENDSEC\n"
+        "0\nSECTION\n2\nOBJECTS\n0\nACDBFOOBAR\n5\n2A\n330\n0\n"
+        "100\nAcDbFooBar\n1\nfirst text\n10\n1.5\n20\n2.5\n30\n3.5\n"
+        "11\n4.5\n21\n5.5\n40\n6.5\n50\n90.0\n70\n-3\n90\n70000\n"
+        "160\n5000000000\n280\n-56\n290\n1\n310\n0102AB\n330\n1F\n340\n2B\n"
+        "350\n2C\n360\n2D\n100\nAcDbFooBar2\n3\n\n1\nlast\n"
+        "0\nENDSEC\n0\nEOF\n";
+  static const Dwg_Version_Type versions[]
+      = { R_2000, R_2004, R_2007, R_2018 };
+  char dxf[1024];
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Object *obj;
+  Dwg_Object_PROXY_OBJECT *o;
+  Dwg_Resbuf *rbuf = NULL, *rb;
+  int error, n = 0;
+  const int lvl = loglevel;
+
+  failed = 0;
+  snprintf (dxf, sizeof (dxf), fmt, acadver);
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_proxy_from_dxf: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  error = dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  obj = first_object (&dwg, DWG_TYPE_PROXY_OBJECT);
+  o = obj && obj->tio.object ? obj->tio.object->tio.PROXY_OBJECT : NULL;
+  if (error >= DWG_ERR_CRITICAL || !o)
+    {
+      fail ("dxf_proxy_from_dxf %s: not imported (error 0x%x)", acadver,
+            error);
+      goto done;
+    }
+  rbuf = dwg_decode_proxy_dxf (obj, &error);
+  for (rb = rbuf; rb; rb = rb->nextrb)
+    n++;
+  // rbuf: 100 1 10 11 40 50 70 90 160 280 290 310 330 340 350 360 100 3 1
+  if (!o->from_dxf || o->class_id != 500 || obj->handle.value != 0x2A || error
+      || n != 19 || o->num_objids != 4)
+    fail ("dxf_proxy_from_dxf %s: from_dxf %d, class_id %u, %d groups, %u "
+          "objids, error 0x%x",
+          acadver, o->from_dxf, o->class_id, n, o->num_objids, error);
+  else
+    {
+      const Dwg_Resbuf *r[19];
+      n = 0;
+      for (rb = rbuf; rb; rb = rb->nextrb)
+        r[n++] = rb;
+      if (r[0]->type != 100 || r[2]->type != 10 || r[2]->value.pt[0] != 1.5
+          || r[2]->value.pt[1] != 2.5 || r[2]->value.pt[2] != 3.5
+          || r[3]->type != 11 || r[3]->value.pt[1] != 5.5
+          || r[3]->value.pt[2] != 0.0 || r[4]->value.dbl != 6.5
+          || r[5]->type != 50 || fabs (r[5]->value.dbl - 90.0) > 1e-9
+          || r[6]->value.i16 != -3 || r[7]->value.i32 != 70000
+          || r[8]->value.i64 != 5000000000ULL || r[9]->value.i8 != -56
+          || r[10]->value.i8 != 1 || r[11]->type != 310
+          || r[11]->value.str.size != 3
+          || memcmp (r[11]->value.str.u.data, "\x01\x02\xAB", 3)
+          || r[12]->value.absref != 0x1F || r[13]->value.absref != 0x2B
+          || r[14]->value.absref != 0x2C || r[15]->value.absref != 0x2D
+          || o->objids[0]->handleref.code != 4
+          || o->objids[1]->handleref.code != 5
+          || o->objids[2]->handleref.code != 2
+          || o->objids[3]->handleref.code != 3 || r[17]->type != 3
+          || r[18]->type != 1)
+        fail ("dxf_proxy_from_dxf %s: wrong DXF groups", acadver);
+      else
+        {
+          // every data format keeps the groups
+          for (unsigned i = 0; i < 4; i++)
+            {
+              Dwg_Resbuf *rbuf2;
+              BITCODE_RC *data = NULL;
+              BITCODE_BL numbits = 0;
+              if (dwg_proxy_dxf_data (obj, versions[i], &data, &numbits)
+                  || !data || !numbits)
+                fail ("dxf_proxy_from_dxf %s: no data as %s", acadver,
+                      dwg_version_type (versions[i]));
+              free (data);
+              dwg.header.from_version = versions[i];
+              error = dwg_encode_proxy_dxf (obj, rbuf);
+              rbuf2 = dwg_decode_proxy_dxf (obj, NULL);
+              if (error || !proxy_dxf_eq (rbuf, rbuf2))
+                fail ("dxf_proxy_from_dxf %s: other groups as %s", acadver,
+                      dwg_version_type (versions[i]));
+              dwg_free_proxy_dxf (rbuf2);
+            }
+          if (!failed)
+            ok ("dxf_proxy_from_dxf %s: the DXF groups are kept", acadver);
+        }
+    }
+done:
+  dwg_free_proxy_dxf (rbuf);
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
 /* $ANGBASE is in degrees in the DXF HEADER, in radians in the DWG header.
    ASCII and binary DXF share the header reader. */
 #  define ANGBASE_COMMENT                                                     \
@@ -4610,6 +4790,8 @@ main (int argc, char *argv[])
   error += test_dxf_oleclient_ownership ();
   error += test_dxf_spline_grouped_weights ();
   error += test_dxf_proxy_entity ();
+  error += test_dxf_proxy_from_dxf ("AC1015");
+  error += test_dxf_proxy_from_dxf ("AC1032");
   error += test_dxf_header_angbase ();
 #endif
 #ifndef DISABLE_JSON

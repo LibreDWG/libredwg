@@ -21997,6 +21997,23 @@ static int test_PROXY_ENTITY (const Dwg_Object *obj)
     proxy_entity->class_id--;
   }
   {
+    BITCODE_T class_name;
+    if (dwg_dynapi_entity_value (proxy_entity, "PROXY_ENTITY", "class_name", &class_name, NULL)
+        && class_name
+           ? bit_eq_T_T (class_name, proxy_entity->class_name)
+           : !proxy_entity->class_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (class_name);
+        char *_s2 = bit_T_to_utf8 (proxy_entity->class_name);
+        fail ("PROXY_ENTITY.class_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, class_name);
+        bit_free_T_utf8 (_s2, proxy_entity->class_name);
+      }
+  }
+  {
     BITCODE_TF data;
     if (dwg_dynapi_entity_value (proxy_entity, "PROXY_ENTITY", "data", &data, NULL)
         && !memcmp (&data, &proxy_entity->data, sizeof (BITCODE_TF)))
@@ -61648,6 +61665,23 @@ static int test_PROXY_OBJECT (const Dwg_Object *obj)
     else
       fail ("PROXY_OBJECT.class_id [BL] set+1 %u != %u", proxy_object->class_id, class_id);
     proxy_object->class_id--;
+  }
+  {
+    BITCODE_T class_name;
+    if (dwg_dynapi_entity_value (proxy_object, "PROXY_OBJECT", "class_name", &class_name, NULL)
+        && class_name
+           ? bit_eq_T_T (class_name, proxy_object->class_name)
+           : !proxy_object->class_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (class_name);
+        char *_s2 = bit_T_to_utf8 (proxy_object->class_name);
+        fail ("PROXY_OBJECT.class_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, class_name);
+        bit_free_T_utf8 (_s2, proxy_object->class_name);
+      }
   }
   {
     BITCODE_TF data;

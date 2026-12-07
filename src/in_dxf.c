@@ -16039,6 +16039,133 @@ dxf_field_hdl_code (const Dwg_Object *restrict obj, const char *restrict name,
   return code;
 }
 
+/* The DXF groups of an object of a class we do not have: it is kept as a
+   proxy with them as its data, as others do. 0: off, 1: its handle, owner,
+   reactors and xdictionary, as with every object, 2: its groups, from the
+   first subclass on, 3: its EED. */
+static int dxf_proxy_state = 0;
+static Dwg_Resbuf *dxf_proxy_root = NULL, *dxf_proxy_last = NULL;
+
+static void
+dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
+                    const Dxf_Pair *restrict pair)
+{
+  const Dwg_Resbuf_Value_Type type = dwg_proxy_dxf_value_type (pair->code);
+  Dwg_Resbuf *rb;
+  double num = 0.0;
+
+  // the number of the pair, as read by its own type
+  switch (pair->type)
+    {
+    case DWG_VT_BOOL:
+    case DWG_VT_INT8:
+    case DWG_VT_INT16:
+      num = (double)pair->value.i;
+      break;
+    case DWG_VT_INT32:
+      num = (double)pair->value.l;
+      break;
+    case DWG_VT_INT64:
+      num = (double)pair->value.rll;
+      break;
+    case DWG_VT_REAL:
+    case DWG_VT_POINT3D:
+      num = pair->value.d;
+      break;
+    case DWG_VT_HANDLE:
+    case DWG_VT_OBJECTID:
+      num = (double)pair->value.u;
+      break;
+    default:
+      break;
+    }
+  // the y and z of a point are no groups of their own
+  if (dxf_proxy_last && type == DWG_VT_REAL
+      && dwg_proxy_dxf_value_type (dxf_proxy_last->type) == DWG_VT_POINT3D
+      && (pair->code == dxf_proxy_last->type + 10
+          || pair->code == dxf_proxy_last->type + 20))
+    {
+      dxf_proxy_last->value.pt[(pair->code - dxf_proxy_last->type) / 10] = num;
+      return;
+    }
+  if (type == DWG_VT_INVALID)
+    {
+      LOG_WARN ("Skip the DXF code %d of a proxy", pair->code);
+      return;
+    }
+  rb = (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
+  if (!rb)
+    return;
+  rb->type = pair->code;
+  if (dxf_proxy_last)
+    dxf_proxy_last->nextrb = rb;
+  else
+    dxf_proxy_root = rb;
+  dxf_proxy_last = rb;
+  switch (type)
+    {
+    case DWG_VT_STRING:
+      if (pair->type == DWG_VT_STRING && pair->value.s.ptr)
+        {
+          const size_t len = strlen (pair->value.s.ptr);
+          rb->value.str.u.data = strdup (pair->value.s.ptr);
+          rb->value.str.size = len > 0xffff ? 0xffff : (unsigned short)len;
+          // UTF-8 since r2007, else in the codepage of the drawing
+          if (dwg->header.from_version < R_2007)
+            rb->value.str.codepage = dwg->header.codepage & 0x7fff;
+        }
+      else if (pair->type == DWG_VT_HANDLE || pair->type == DWG_VT_OBJECTID)
+        { // 105
+          char hdl[16];
+          snprintf (hdl, sizeof (hdl), "%X", pair->value.u);
+          rb->value.str.u.data = strdup (hdl);
+          rb->value.str.size = (unsigned short)strlen (hdl);
+        }
+      break;
+    case DWG_VT_POINT3D:
+      rb->value.pt[0] = num;
+      break;
+    case DWG_VT_REAL:
+      rb->value.dbl = num;
+      break;
+    case DWG_VT_INT16:
+      rb->value.i16 = (short)num;
+      break;
+    case DWG_VT_INT8:
+    case DWG_VT_BOOL:
+      rb->value.i8 = (char)num;
+      break;
+    case DWG_VT_INT32:
+      rb->value.i32
+          = pair->type == DWG_VT_INT32 ? (int)pair->value.l : (int)num;
+      break;
+    case DWG_VT_INT64:
+      rb->value.i64
+          = pair->type == DWG_VT_INT64 ? pair->value.rll : (BITCODE_BLL)num;
+      break;
+    case DWG_VT_BINARY:
+      if (pair->type == DWG_VT_BINARY && pair->value.s.ptr
+          && pair->value.s.len)
+        {
+          const size_t len
+              = pair->value.s.len > 0xffff ? 0xffff : pair->value.s.len;
+          rb->value.str.u.data = (char *)malloc (len);
+          if (rb->value.str.u.data)
+            {
+              memcpy (rb->value.str.u.data, pair->value.s.ptr, len);
+              rb->value.str.size = (unsigned short)len;
+            }
+        }
+      break;
+    case DWG_VT_HANDLE:
+    case DWG_VT_OBJECTID:
+      rb->value.absref = pair->value.u;
+      break;
+    default:
+      break;
+    }
+}
+
 static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
     char *restrict name, char *restrict dxfname, Bit_Chain *restrict dat,
     Dwg_Data *restrict dwg, BITCODE_BL ctrl_id, BITCODE_BL *i_p)
@@ -16429,6 +16556,19 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                pair->value.l == 0L)
         goto next_pair;
 #  endif
+      // The groups of an object of an unknown class, kept as proxy.
+      if (dxf_proxy_state && obj->fixedtype == DWG_TYPE_PROXY_OBJECT)
+        {
+          if (pair->code == 1001)
+            dxf_proxy_state = 3;
+          else if (pair->code == 100 && dxf_proxy_state == 1)
+            dxf_proxy_state = 2;
+          if (dxf_proxy_state == 2)
+            {
+              dxf_proxy_add_pair (dwg, pair);
+              goto next_pair;
+            }
+        }
       if (pair->code == 40 || pair->code == 41)
         vertex_widths |= pair->code - 39;
       // The ATTRIB attribute type (1 single, 2 multi-line, 4 constant) is 71
@@ -16476,8 +16616,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               break;
             case 95:
               o->version = pair->value.u;
-              o->maint_version = pair->value.u >> 8;
-              o->dwg_version = pair->value.u & 0xff;
+              o->maint_version = pair->value.u >> 16;
+              o->dwg_version = pair->value.u & 0xffff;
               LOG_TRACE ("PROXY_OBJECT.version = 0x%x [BLx 95]\n", o->version);
               break;
             case 70:
@@ -21302,29 +21442,30 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     o->data_size = pair->value.i;
                   else if (pair->code == 95)
                     {
-                      o->dwg_version = pair->value.u >> 16;
-                      o->maint_version = pair->value.u & 0xff;
+                      o->version = pair->value.u;
+                      o->maint_version = pair->value.u >> 16;
+                      o->dwg_version = pair->value.u & 0xffff;
                     }
                   else if (pair->code == 70)
                     o->from_dxf = pair->value.i;
                   else if (pair->code == 330)
                     {
-                      ref = dwg_add_handleref (dwg, 2, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 4, pair->value.u, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                   else if (pair->code == 340)
                     {
-                      ref = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 5, pair->value.u, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                   else if (pair->code == 350)
                     {
-                      ref = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 2, pair->value.u, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                   else if (pair->code == 360)
                     {
-                      ref = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 3, pair->value.u, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                 }
@@ -22536,6 +22677,44 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return 0;
 }
 
+/* An object of a class of this DXF which we do not have: add it as proxy
+   object, with its DXF groups as data. Returns the next pair, or NULL. */
+static Dxf_Pair *
+new_proxy_object (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
+                  const BITCODE_BL klass_i)
+{
+  char name[80] = "PROXY_OBJECT";
+  const BITCODE_BL num_objects = dwg->num_objects;
+  Dxf_Pair *pair;
+
+  dxf_proxy_state = 1;
+  dxf_proxy_root = dxf_proxy_last = NULL;
+  pair = new_object (name, strdup ("ACAD_PROXY_OBJECT"), dat, dwg, 0, NULL);
+  dxf_proxy_state = 0;
+  if (dwg->num_objects > num_objects)
+    {
+      Dwg_Object *obj = &dwg->object[dwg->num_objects - 1];
+      if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT && obj->tio.object
+          && obj->tio.object->tio.PROXY_OBJECT)
+        {
+          Dwg_Object_PROXY_OBJECT *o = obj->tio.object->tio.PROXY_OBJECT;
+          const struct dwg_versions *v
+              = dwg_version_struct (dwg->header.from_version);
+          o->proxy_id = DWG_TYPE_PROXY_OBJECT;
+          o->class_id = 500 + klass_i;
+          o->dwg_version = v ? v->dwg_version : 0;
+          o->maint_version = dwg->header.maint_version;
+          o->version = (o->maint_version << 16) + o->dwg_version;
+          if (dwg_encode_proxy_dxf (obj, dxf_proxy_root))
+            LOG_ERROR ("Failed to add the DXF groups to the proxy of %s",
+                       dwg->dwg_class[klass_i].dxfname);
+        }
+    }
+  dwg_free_proxy_dxf (dxf_proxy_root);
+  dxf_proxy_root = dxf_proxy_last = NULL;
+  return pair;
+}
+
 // clang-format off
 static int
 dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
@@ -22572,7 +22751,32 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             }
           else
             {
+              BITCODE_BL ci;
               DXF_RETURN_ENDSEC (0);
+              // an object class of this DXF, which we do not have
+              for (ci = 0; ci < dwg->num_classes; ci++)
+                {
+                  const Dwg_Class *klass = &dwg->dwg_class[ci];
+                  if (klass->dxfname && klass->item_class_id == 0x1f3
+                      && strEQ (klass->dxfname, pair->value.s.ptr))
+                    break;
+                }
+              if (ci < dwg->num_classes)
+                {
+                  LOG_TRACE ("add %s as proxy object\n", name);
+                  dxf_free_pair (pair);
+                  pair = new_proxy_object (dat, dwg, ci);
+                  if (!pair)
+                    {
+                      LOG_WARN ("Skipping failed object \"%s\", continuing\n",
+                               name);
+                      while ((pair = dxf_read_pair (dat)) && pair->code != 0)
+                        dxf_free_pair (pair);
+                      if (!pair)
+                        return DWG_ERR_INVALIDDWG;
+                    }
+                  continue;
+                }
               LOG_WARN ("Unhandled 0 %s (%s)", name, "objects");
               dxf_free_pair (pair);
               pair = dxf_read_pair (dat);

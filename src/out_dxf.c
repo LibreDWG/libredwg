@@ -2054,6 +2054,100 @@ dxf_write_xdata (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
   return 0;
 }
 
+/* A proxy made from a DXF (from_dxf) holds the DXF groups of its object,
+   not the DWG data of the class. Write the object back as it was, by the
+   DXF name of its class: as ACAD_PROXY_OBJECT with this data nobody could
+   read it.
+ */
+static int
+dxf_proxy_from_dxf (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
+{
+  const Dwg_Data *dwg = obj->parent;
+  const bool is_entity = obj->supertype == DWG_SUPERTYPE_ENTITY;
+  const BITCODE_BL class_id
+      = is_entity ? obj->tio.entity->tio.PROXY_ENTITY->class_id
+                  : obj->tio.object->tio.PROXY_OBJECT->class_id;
+  const Dwg_Class *klass;
+  Dwg_Resbuf *rbuf, *rb;
+  BITCODE_BL vcount;
+  int error = 0;
+
+  if (class_id < 500 || class_id - 500 >= dwg->num_classes)
+    return DWG_ERR_UNHANDLEDCLASS;
+  klass = &dwg->dwg_class[class_id - 500];
+  if (!klass->dxfname || !*klass->dxfname)
+    return DWG_ERR_UNHANDLEDCLASS;
+  rbuf = dwg_decode_proxy_dxf (obj, &error);
+  if (error)
+    return DWG_ERR_UNHANDLEDCLASS;
+
+  LOG_INFO ("%s %s from the DXF proxy\n", is_entity ? "Entity" : "Object",
+            klass->dxfname);
+  fprintf (dat->fh, "  0\r\n%s\r\n", klass->dxfname);
+  if (!obj->handle.value)
+    dxf_fixup_zero_handle (obj);
+  fprintf (dat->fh, "%3i\r\n" FMT_H "\r\n", 5, obj->handle.value);
+  if (is_entity)
+    error |= dxf_common_entity_handle_data (dat, obj);
+  else
+    {
+      _XDICOBJHANDLE (3);
+      _REACTORS (4);
+      VALUE_HANDLE (obj->tio.object->ownerhandle, ownerhandle, 3, 330);
+    }
+  for (rb = rbuf; rb; rb = rb->nextrb)
+    {
+      const int dxf = rb->type;
+      switch (dwg_proxy_dxf_value_type (rb->type))
+        {
+        case DWG_VT_STRING:
+          if (rb->value.str.is_tu) // in the width it is stored in
+            {
+              VALUE_TEXT_TU (rb->value.str.u.wdata, dxf);
+            }
+          else
+            {
+              VALUE_TEXT (rb->value.str.u.data, dxf);
+            }
+          break;
+        case DWG_VT_REAL:
+          VALUE_RD (rb->value.dbl, dxf);
+          break;
+        case DWG_VT_BOOL:
+        case DWG_VT_INT8:
+          VALUE_RC (rb->value.i8, dxf);
+          break;
+        case DWG_VT_INT16:
+          VALUE_RSd (rb->value.i16, dxf);
+          break;
+        case DWG_VT_INT32:
+          VALUE_RLd (rb->value.i32, dxf);
+          break;
+        case DWG_VT_INT64:
+          VALUE_RLLd (rb->value.i64, dxf);
+          break;
+        case DWG_VT_POINT3D:
+          VALUE_RD (rb->value.pt[0], dxf);
+          VALUE_RD (rb->value.pt[1], dxf + 10);
+          VALUE_RD (rb->value.pt[2], dxf + 20);
+          break;
+        case DWG_VT_BINARY:
+          VALUE_BINARY (rb->value.str.u.data, rb->value.str.size, dxf);
+          break;
+        case DWG_VT_HANDLE:
+        case DWG_VT_OBJECTID:
+          fprintf (dat->fh, "%3i\r\n" FMT_H "\r\n", dxf, rb->value.absref);
+          break;
+        case DWG_VT_INVALID:
+        default:
+          break;
+        }
+    }
+  dwg_free_proxy_dxf (rbuf);
+  error |= dxf_write_eed (dat, obj->tio.object);
+  return error;
+}
+
 // r2000+ converts STANDARD to Standard, BYLAYER to ByLayer, BYBLOCK to ByBlock
 static void
 dxf_cvt_tablerecord (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
@@ -3819,14 +3913,19 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
     case DWG_TYPE_PLACEHOLDER:
       return minimal ? 0 : dwg_dxf_PLACEHOLDER (dat, obj);
     case DWG_TYPE_PROXY_ENTITY:
+      // from a DXF (70 1): the original entity
+      if (obj->tio.entity->tio.PROXY_ENTITY->from_dxf
+          && !dxf_proxy_from_dxf (dat, obj))
+        return 0;
       // avoid unused warnings
       error |= dwg_dxf_PROXY_ENTITY (dat, obj);
       return DWG_ERR_UNHANDLEDCLASS;
     case DWG_TYPE_PROXY_OBJECT:
       // The data of a proxy from a DXF (70 1) is in the DXF format, which
-      // ODA tries to parse as DXF: "premature end of file".
+      // ODA tries to parse as DXF: "premature end of file". Write the
+      // original object instead.
       if (obj->tio.object->tio.PROXY_OBJECT->from_dxf)
-        return DWG_ERR_UNHANDLEDCLASS;
+        return dxf_proxy_from_dxf (dat, obj);
       return dwg_dxf_PROXY_OBJECT (dat, obj);
     case DWG_TYPE_OLEFRAME:
       return minimal ? 0 : dwg_dxf_OLEFRAME (dat, obj);

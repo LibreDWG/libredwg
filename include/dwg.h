@@ -4615,7 +4615,8 @@ typedef struct _dwg_entity_PROXY_ENTITY
 
   BITCODE_BL proxy_id;      /*!< DXF 90 always 498, same as obj->type */
   BITCODE_BL class_id;      /*!< DXF 91 class index */
-  BITCODE_BL version;       /*!< DXF 95, combination of maint_version<<8 + maint_version */
+  BITCODE_T class_name;     /*!< r2004+: "cn:" and the C++ name of the class */
+  BITCODE_BL version;       /*!< DXF 95, maint_version<<16 + dwg_version */
   BITCODE_BL maint_version; /*!< DXF hiword of 95 */
   BITCODE_BL dwg_version;   /*!< DXF loword of 95 */
   BITCODE_B from_dxf;       /*!< DXF 70 */
@@ -4733,7 +4734,8 @@ typedef struct _dwg_object_PROXY_OBJECT
 
   BITCODE_BL proxy_id;      /*!< DXF 90 always 499, same as obj->type */
   BITCODE_BL class_id;      /*!< DXF 91 class index */
-  BITCODE_BL version;  /*!< DXF 95, combination of maint_version<<8 + maint_version */
+  BITCODE_T class_name;     /*!< r2004+: "cn:" and the C++ name of the class */
+  BITCODE_BL version;       /*!< DXF 95, maint_version<<16 + dwg_version */
   BITCODE_BL maint_version; /*!< DXF hiword of 95 */
   BITCODE_BL dwg_version;   /*!< DXF loword of 95 */
   BITCODE_B from_dxf;       /*!< DXF 70 */
@@ -14222,6 +14224,36 @@ EXPORT int dwg_proxy_graphics (const Dwg_Object_Entity *restrict ent,
                                BITCODE_BL *restrict num);
 EXPORT void dwg_free_proxy_graphics (Dwg_Proxy_Graphic *graphics,
                                      const BITCODE_BL num);
+
+/** The DXF groups of a proxy object or entity which was made from a DXF
+    (from_dxf 1, DXF 70): such a proxy has no DWG data of its class, but the
+    DXF groups of the object in a binary form.
+    Returns the groups after the handle and the owner as a list, to be freed
+    with dwg_free_proxy_dxf(), or NULL with an error. The type of each is its
+    DXF code, the value is by dwg_proxy_dxf_value_type(): a text in str, wide
+    with is_tu (r2007+) or in its codepage; a point in pt, with its 3
+    coordinates in the one group; an angle (50-59) in degrees; int8 and bool
+    in i8; a binary chunk in str with its size; a handle in absref.
+ */
+EXPORT Dwg_Resbuf *dwg_decode_proxy_dxf (const Dwg_Object *restrict obj,
+                                         int *restrict error);
+/** Sets the data and the object ids of the proxy object or entity to the DXF
+    groups, as returned by dwg_decode_proxy_dxf(), and from_dxf to 1.
+    A text is wide with is_tu, or in its codepage, or UTF-8 with codepage 0.
+    Returns 0 or an error.
+ */
+EXPORT int dwg_encode_proxy_dxf (Dwg_Object *restrict obj,
+                                 const Dwg_Resbuf *restrict rbuf);
+/** The DXF format data of the proxy in the format of another DWG version,
+    as needed to write it as this version. *datap is to be freed.
+ */
+EXPORT int dwg_proxy_dxf_data (const Dwg_Object *restrict obj,
+                               const Dwg_Version_Type version,
+                               BITCODE_RC **restrict datap,
+                               BITCODE_BL *restrict numbitsp);
+EXPORT void dwg_free_proxy_dxf (Dwg_Resbuf *rbuf);
+/** The value type of a DXF group in the DXF format data of a proxy. */
+EXPORT enum RESBUF_VALUE_TYPE dwg_proxy_dxf_value_type (short gc);
 
 /** Add the empty ref to the DWG (freshly malloc'ed), or NULL.
 */
