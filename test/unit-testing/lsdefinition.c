@@ -21,7 +21,6 @@ api_process (dwg_object *obj)
   BITCODE_TF component_uid;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_lsdefinition *_obj = dwg_object_to_LSDEFINITION (obj);
 
   CHK_ENTITY_TYPE (_obj, LSDEFINITION, class_version, BS);
@@ -37,5 +36,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_H (_obj, LSDEFINITION, component);
   CHK_ENTITY_UTF8TEXT (_obj, LSDEFINITION, name);
   CHK_ENTITY_TYPE (_obj, LSDEFINITION, component_uid, TF);
-#endif
 }

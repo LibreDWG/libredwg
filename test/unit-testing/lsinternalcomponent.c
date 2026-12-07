@@ -36,7 +36,6 @@ api_process (dwg_object *obj)
   BITCODE_BS width_mode;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_lsinternalcomponent *_obj = dwg_object_to_LSINTERNALCOMPONENT (obj);
 
   CHK_ENTITY_TYPE (_obj, LSINTERNALCOMPONENT, component_version, BS);
@@ -83,5 +82,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, LSINTERNALCOMPONENT, hardware_style, BL);
   CHK_ENTITY_TYPE (_obj, LSINTERNALCOMPONENT, is_hardware_style, B);
   CHK_ENTITY_TYPE (_obj, LSINTERNALCOMPONENT, line_code, BL);
-#endif
 }

@@ -31,7 +31,6 @@ api_process (dwg_object *obj)
   BITCODE_H symbol_component;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_lspointcomponent *_obj = dwg_object_to_LSPOINTCOMPONENT (obj);
 
   CHK_ENTITY_TYPE (_obj, LSPOINTCOMPONENT, component_version, BS);
@@ -73,5 +72,4 @@ api_process (dwg_object *obj)
                            BLd);
         CHK_SUBCLASS_H (symbols[i], LSPOINTCOMPONENT_symbol, symbol_component);
       }
-#endif
 }

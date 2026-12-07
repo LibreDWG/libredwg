@@ -11,7 +11,6 @@ api_process (dwg_object *obj)
       preview_display_type, synergy_version;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_viewrepstandard *_obj = dwg_object_to_VIEWREPSTANDARD (obj);
 
   CHK_ENTITY_TYPE (_obj, VIEWREPSTANDARD, dpi_resolution_type, BL);
@@ -21,5 +20,4 @@ api_process (dwg_object *obj)
                    BL);
   CHK_ENTITY_TYPE (_obj, VIEWREPSTANDARD, preview_display_type, BL);
   CHK_ENTITY_TYPE (_obj, VIEWREPSTANDARD, synergy_version, BL);
-#endif
 }

@@ -13,7 +13,6 @@ api_process (dwg_object *obj)
   BITCODE_H *hatches;
   Dwg_ASSOCVIEWREPHATCHMANAGER_hatch *view_rep_hatches;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_assocviewrephatchmanager *_obj
       = dwg_object_to_ASSOCVIEWREPHATCHMANAGER (obj);
 
@@ -41,6 +40,4 @@ api_process (dwg_object *obj)
         CHK_SUBCLASS_HV (view_rep_hatches[i], ASSOCVIEWREPHATCHMANAGER_hatch,
                          hatches, view_rep_hatches[i].num_hatches);
       }
-
-#endif
 }

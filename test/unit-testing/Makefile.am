@@ -363,6 +363,42 @@ testobjects = \
 
 # The unstable classes of the plugins
 testobjects += \
+	acsh_subent_color_class \
+	assocviewborderactionparam \
+	assocviewlabelactionparam \
+	assocviewrepactionparam \
+	assocviewrephatchactionparam \
+	assocviewrephatchmanager \
+	assocviewstyleactionparam \
+	assocviewsymbolactionparam \
+	drawingview \
+	fusionbulletin \
+	lscompoundcomponent \
+	lsdefinition \
+	lsinternalcomponent \
+	lspointcomponent \
+	lsstrokepatterncomponent \
+	lssymbolcomponent \
+	notetemplatedata \
+	redirectionsstream \
+	referencedata \
+	symodelspaceviewselset \
+	synergybulletin \
+	synergymappings \
+	viewrepcutdefinition \
+	viewrepdetaildefinition \
+	viewrepfusionsource \
+	viewrepimage \
+	viewrepinventorsource \
+	viewrepmodelplanedef \
+	viewrepmodelspacesource \
+	viewreporientation \
+	viewreporientationdef \
+	viewrepprojectiondef \
+	viewrepsectiondefinition \
+	viewrepsource \
+	viewrepsourcemgr \
+	viewrepstandard \
 	ac_am_2d_xref_mgr \
 	ac_am_comp_view_def \
 	ac_am_comp_view_inst \
@@ -1078,7 +1114,6 @@ testdebug = \
 	acsh_extrusion_class \
 	acsh_loft_class \
 	acsh_revolve_class \
-	acsh_subent_color_class \
 	acsh_subent_material_class \
 	acsh_sweep_class \
 	angdimobjectcontextdata \
@@ -1103,22 +1138,9 @@ testdebug = \
 	centermarkactionbody \
 	centermarkpatternactionbody \
 	edgeextensionactionbody \
-	lscompoundcomponent \
-	lsdefinition \
-	lsinternalcomponent \
-	lspointcomponent \
-	lsstrokepatterncomponent \
-	lssymbolcomponent \
 	smartcenteractionbody \
 	smartcenteractionbodybase \
 	assocviewrepactionbody \
-	assocviewrepactionparam \
-	assocviewborderactionparam \
-	assocviewsymbolactionparam \
-	assocviewstyleactionparam \
-	assocviewlabelactionparam \
-	assocviewrephatchactionparam \
-	assocviewrephatchmanager \
 	assocballoonactionbody \
 	assocfdmleaderactionbody \
 	assocbendidactionbody \
@@ -1126,15 +1148,8 @@ testdebug = \
 	assocreftableactionbody \
 	assocbendtableactionbody \
 	assocpartslistactionbody \
-	synergymappings \
-	notetemplatedata \
-	redirectionsstream \
-	referencedata \
-	fusionbulletin \
-	synergybulletin \
 	datatable \
 	dmdimobjectcontextdata \
-	drawingview \
 	dimassoc \
 	extrudedsurface \
 	geomapimage \
@@ -1158,24 +1173,9 @@ testdebug = \
 	rtext \
 	sunstudy \
 	sweptsurface \
-	symodelspaceviewselset \
 	table \
 	tablecontent \
 	tvdeviceproperties \
-	viewrepcutdefinition \
-	viewrepdetaildefinition \
-	viewrepfusionsource \
-	viewrepimage \
-	viewrepinventorsource \
-	viewrepmodelplanedef \
-	viewrepmodelspacesource \
-	viewreporientation \
-	viewreporientationdef \
-	viewrepprojectiondef \
-	viewrepsectiondefinition \
-	viewrepsource \
-	viewrepsourcemgr \
-	viewrepstandard \
 	viewrep \
 	viewrepblockreference \
 	sectionline \

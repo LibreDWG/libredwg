@@ -18,7 +18,6 @@ api_process (dwg_object *obj)
   BITCODE_B is3d;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_lssymbolcomponent *_obj = dwg_object_to_LSSYMBOLCOMPONENT (obj);
 
   CHK_ENTITY_TYPE (_obj, LSSYMBOLCOMPONENT, component_version, BS);
@@ -31,5 +30,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, LSSYMBOLCOMPONENT, unit_scale, BD);
   CHK_ENTITY_TYPE (_obj, LSSYMBOLCOMPONENT, has_unit_scale, B);
   CHK_ENTITY_TYPE (_obj, LSSYMBOLCOMPONENT, is3d, B);
-#endif
 }

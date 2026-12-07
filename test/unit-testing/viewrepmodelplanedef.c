@@ -8,11 +8,9 @@ api_process (dwg_object *obj)
   int error, isnew;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_viewrepmodelplanedef *_obj
       = dwg_object_to_VIEWREPMODELPLANEDEF (obj);
 
   if (!_obj)
     fail ("VIEWREPMODELPLANEDEF");
-#endif
 }

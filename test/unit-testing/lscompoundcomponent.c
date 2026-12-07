@@ -18,7 +18,6 @@ api_process (dwg_object *obj)
   BITCODE_H component;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_lscompoundcomponent *_obj = dwg_object_to_LSCOMPOUNDCOMPONENT (obj);
 
   CHK_ENTITY_TYPE (_obj, LSCOMPOUNDCOMPONENT, component_version, BS);
@@ -39,5 +38,4 @@ api_process (dwg_object *obj)
         CHK_SUBCLASS_H (components[i], LSCOMPOUNDCOMPONENT_component,
                         component);
       }
-#endif
 }

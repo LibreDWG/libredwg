@@ -13,7 +13,6 @@ api_process (dwg_object *obj)
   BITCODE_BL num_layer_mappings;
   Dwg_SYNERGYMAPPINGS_layer *layer_mappings;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_synergymappings *_obj = dwg_object_to_SYNERGYMAPPINGS (obj);
 
   CHK_ENTITY_TYPE (_obj, SYNERGYMAPPINGS, num_sheet_mappings, BL);
@@ -53,6 +52,4 @@ api_process (dwg_object *obj)
         CHK_SUBCLASS_TYPE (layer_mappings[i], SYNERGYMAPPINGS_layer, key, BS);
         CHK_SUBCLASS_H (layer_mappings[i], SYNERGYMAPPINGS_layer, layer_id);
       }
-
-#endif
 }

@@ -13,7 +13,6 @@ api_process (dwg_object *obj)
   Dwg_REFERENCEDATA_table *tables;
   Dwg_REFERENCEDATA_row *rows;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_referencedata *_obj = dwg_object_to_REFERENCEDATA (obj);
 
   CHK_ENTITY_UTF8TEXT (_obj, REFERENCEDATA, name);
@@ -40,6 +39,4 @@ api_process (dwg_object *obj)
             CHK_SUBCLASS_UTF8TEXT (rows[j], REFERENCEDATA_row, text3);
           }
       }
-
-#endif
 }

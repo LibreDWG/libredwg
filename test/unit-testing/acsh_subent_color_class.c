@@ -11,7 +11,6 @@ api_process (dwg_object *obj)
   BITCODE_BD *trans;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_acsh_subent_color_class *_obj
       = dwg_object_to_ACSH_SUBENT_COLOR_CLASS (obj);
 
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (_obj->color, ACSH_SubentColor, subent, BL);
   CHK_SUBCLASS_TYPE (_obj->color, ACSH_SubentColor, is_face_variable, B);
   CHK_SUBCLASS_CMC (_obj->color, ACSH_SubentColor, color_value);
-#endif
 }

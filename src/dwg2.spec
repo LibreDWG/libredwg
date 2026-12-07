@@ -5020,6 +5020,8 @@ DWG_OBJECT (CONTEXTDATAMANAGER)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+#endif /* DEBUG_CLASSES || IS_FREE */
+
 /* The linestyle components of the AcDgnLS module. No DXF groups, no
    subclass markers. Every class level starts with a version, which must
    be 1. All ids are hard pointers, in the order as filed. */
@@ -5141,6 +5143,8 @@ DWG_OBJECT (LSSYMBOLCOMPONENT)
   START_OBJECT_HANDLE_STREAM;
   FIELD_HANDLE (block_table_record, 5, 0);
 DWG_OBJECT_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 /* The center marks and center lines of the AcDbSmartCenter module. One
    filer for all six classes, the version must be 0. Their data are the
@@ -5310,7 +5314,6 @@ DWG_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
   FIELD_HANDLE (material, 4, 331);
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 // The color of a face or an edge of a solid, a node of the history as the
 // ACSH_SUBENT_MATERIAL_CLASS. For an ACSH_SUBENT_COLOR_CLASS, not yet seen
 // in a drawing. The color is there since the history_node version 26.11.
@@ -5336,6 +5339,7 @@ DWG_OBJECT_END
 #define CLASS_HAS(x) 1
 
 
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 // called COORDINATION_MODEL in the DXF docs
 // also called NAVISWORKSREFERENCE
 DWG_ENTITY (NAVISWORKSMODEL)
@@ -6093,6 +6097,8 @@ DWG_OBJECT (MOTIONPATH)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+#endif /* DEBUG_CLASSES || IS_FREE */
+
 /* AcModelDocObj: the model documentation, drawing views of 3d models.
    The view rep objects and entities. */
 
@@ -6373,6 +6379,8 @@ DWG_OBJECT (SYMODELSPACEVIEWSELSET)
   START_OBJECT_HANDLE_STREAM;
   HANDLE_VECTOR (selected_obj_ids, num_selected_obj_ids, 4, 330);
 DWG_OBJECT_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 // dxfname: ACDBCURVEPATH
 DWG_OBJECT (CURVEPATH)
@@ -7795,8 +7803,6 @@ DWG_OBJECT (GEOMAPDEF)
   FIELD_HANDLE (geomap, 4, 330);
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
 /* The assoc classes and helper objects of AcModelDocObj, the model
    documentation (drawing views of 3d models). From the filers, not yet seen
    in a drawing. */
@@ -7834,6 +7840,7 @@ DWG_OBJECT_END
   SUBCLASS (AcDbAssocObjectActionParam);                                      \
   FIELD_BS (oap_class_version, 90)
 
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 DWG_OBJECT (ASSOCVIEWREPACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocActionBody_fields;
@@ -7854,6 +7861,8 @@ DWG_OBJECT (ASSOCVIEWREPACTIONBODY)
   START_OBJECT_HANDLE_STREAM;
   FIELD_HANDLE (view_rep_id, 3, 360);
 DWG_OBJECT_END
+
+#endif /* DEBUG_CLASSES || IS_FREE */
 
 // the DWG layout is the one of the ASSOCVIEWBORDERACTIONPARAM, by its DXF
 DWG_OBJECT (ASSOCVIEWREPACTIONPARAM)
@@ -7929,6 +7938,8 @@ DWG_OBJECT (ASSOCVIEWREPHATCHMANAGER)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+
 // no DXF groups
 DWG_OBJECT (ASSOCBALLOONACTIONBODY)
   HANDLE_UNKNOWN_BITS;
@@ -7993,6 +8004,8 @@ DWG_OBJECT (ASSOCPARTSLISTACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocRefTableActionBody_fields;
 DWG_OBJECT_END
+
+#endif /* DEBUG_CLASSES || IS_FREE */
 
 /* The SY_MAPPINGS of the NOD. Not as ACIDMAPPINGS */
 DWG_OBJECT (SYNERGYMAPPINGS)
@@ -8099,6 +8112,8 @@ DWG_OBJECT (SYNERGYBULLETIN)
   SUBCLASS (AcDbSynergyBulletin);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 /* The view rep of AcModelDocObj, with its entities and the holders of the
    pers subent ids. */

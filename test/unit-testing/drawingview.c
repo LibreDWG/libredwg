@@ -11,7 +11,6 @@ api_process (dwg_object *obj)
   BITCODE_H viewport_id, scale_id;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_ent_drawingview *_obj = dwg_object_to_DRAWINGVIEW (obj);
 
   CHK_ENTITY_TYPE (_obj, DRAWINGVIEW, class_version, BS);
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_2RD (_obj, DRAWINGVIEW, scaled_direction);
   CHK_ENTITY_2RD (_obj, DRAWINGVIEW, insertion_point);
   CHK_ENTITY_H (_obj, DRAWINGVIEW, scale_id);
-#endif
 }

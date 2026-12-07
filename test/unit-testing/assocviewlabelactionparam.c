@@ -12,7 +12,6 @@ api_process (dwg_object *obj)
   BITCODE_2RD label_offset;
   BITCODE_RC attachment_point;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_assocviewlabelactionparam *_obj
       = dwg_object_to_ASSOCVIEWLABELACTIONPARAM (obj);
 
@@ -27,6 +26,4 @@ api_process (dwg_object *obj)
                    BS);
   CHK_ENTITY_2RD (_obj, ASSOCVIEWLABELACTIONPARAM, label_offset);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWLABELACTIONPARAM, attachment_point, RC);
-
-#endif
 }

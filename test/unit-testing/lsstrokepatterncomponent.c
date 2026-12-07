@@ -32,7 +32,6 @@ api_process (dwg_object *obj)
   BITCODE_BS width_mode;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_lsstrokepatterncomponent *_obj
       = dwg_object_to_LSSTROKEPATTERNCOMPONENT (obj);
 
@@ -76,5 +75,4 @@ api_process (dwg_object *obj)
         CHK_SUBCLASS_TYPE (strokes[i], LSSTROKEPATTERNCOMPONENT_stroke,
                            width_mode, BS);
       }
-#endif
 }

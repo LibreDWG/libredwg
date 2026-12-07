@@ -10,7 +10,6 @@ api_process (dwg_object *obj)
   BITCODE_BD depth;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_viewrepsectiondefinition *_obj
       = dwg_object_to_VIEWREPSECTIONDEFINITION (obj);
 
@@ -18,5 +17,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, depth, BD);
   CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, participation, BL);
   CHK_ENTITY_TYPE (_obj, VIEWREPSECTIONDEFINITION, constrain_to, BL);
-#endif
 }

@@ -12,7 +12,6 @@ api_process (dwg_object *obj)
   BITCODE_BL property_overrides;
   BITCODE_BL hatch_index;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_assocviewrephatchactionparam *_obj
       = dwg_object_to_ASSOCVIEWREPHATCHACTIONPARAM (obj);
 
@@ -27,6 +26,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_3RD (_obj, ASSOCVIEWREPHATCHACTIONPARAM, normal);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPHATCHACTIONPARAM, property_overrides, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPHATCHACTIONPARAM, hatch_index, BL);
-
-#endif
 }

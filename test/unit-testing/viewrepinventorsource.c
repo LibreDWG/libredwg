@@ -11,7 +11,6 @@ api_process (dwg_object *obj)
   BITCODE_BL inventor_source_flags;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_viewrepinventorsource *_obj
       = dwg_object_to_VIEWREPINVENTORSOURCE (obj);
 
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_UTF8TEXT (_obj, VIEWREPINVENTORSOURCE, weldment_instance);
   CHK_ENTITY_UTF8TEXT (_obj, VIEWREPINVENTORSOURCE, member_name);
   CHK_ENTITY_TYPE (_obj, VIEWREPINVENTORSOURCE, inventor_source_flags, BL);
-#endif
 }

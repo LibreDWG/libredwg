@@ -16,7 +16,6 @@ api_process (dwg_object *obj)
   BITCODE_H *sel_sets;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_viewrepmodelspacesource *_obj
       = dwg_object_to_VIEWREPMODELSPACESOURCE (obj);
 
@@ -107,5 +106,4 @@ api_process (dwg_object *obj)
       }
   CHK_ENTITY_TYPE (_obj, VIEWREPMODELSPACESOURCE, num_sel_sets, BL);
   CHK_ENTITY_HV (_obj, VIEWREPMODELSPACESOURCE, sel_sets, num_sel_sets);
-#endif
 }

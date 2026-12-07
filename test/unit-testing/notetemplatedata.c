@@ -13,7 +13,6 @@ api_process (dwg_object *obj)
   Dwg_NOTETEMPLATEDATA_group *groups;
   Dwg_NOTETEMPLATEDATA_text *texts;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_notetemplatedata *_obj = dwg_object_to_NOTETEMPLATEDATA (obj);
 
   CHK_ENTITY_TYPE (_obj, NOTETEMPLATEDATA, unknown_28, BL);
@@ -54,6 +53,4 @@ api_process (dwg_object *obj)
               }
           }
       }
-
-#endif
 }

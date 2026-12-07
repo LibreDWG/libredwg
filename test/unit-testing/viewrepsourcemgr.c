@@ -12,7 +12,6 @@ api_process (dwg_object *obj)
   BITCODE_H *inventor_source_ids;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_viewrepsourcemgr *_obj = dwg_object_to_VIEWREPSOURCEMGR (obj);
 
   CHK_ENTITY_TYPE (_obj, VIEWREPSOURCEMGR, has_model_space_source, B);
@@ -20,5 +19,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, VIEWREPSOURCEMGR, num_inventor_source_ids, BL);
   CHK_ENTITY_HV (_obj, VIEWREPSOURCEMGR, inventor_source_ids,
                  num_inventor_source_ids);
-#endif
 }

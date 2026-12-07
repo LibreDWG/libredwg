@@ -13,7 +13,6 @@ api_process (dwg_object *obj)
   BITCODE_BL image_size1, image_size2;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_ent_viewrepimage *_obj = dwg_object_to_VIEWREPIMAGE (obj);
 
   CHK_ENTITY_TYPE (_obj, VIEWREPIMAGE, class_version, BS);
@@ -23,5 +22,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, VIEWREPIMAGE, height, BD);
   CHK_ENTITY_TYPE (_obj, VIEWREPIMAGE, image_size1, BL);
   CHK_ENTITY_TYPE (_obj, VIEWREPIMAGE, image_size2, BL);
-#endif
 }
