@@ -1082,6 +1082,18 @@ testdebug = \
 	contextdatamanager \
 	csacdocumentoptions \
 	curvepath \
+	centerlineactionbody \
+	centermarkactionbody \
+	centermarkpatternactionbody \
+	edgeextensionactionbody \
+	lscompoundcomponent \
+	lsdefinition \
+	lsinternalcomponent \
+	lspointcomponent \
+	lsstrokepatterncomponent \
+	lssymbolcomponent \
+	smartcenteractionbody \
+	smartcenteractionbodybase \
 	datatable \
 	dmdimobjectcontextdata \
 	dimassoc \

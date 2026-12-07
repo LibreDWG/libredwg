@@ -5011,6 +5011,178 @@ DWG_OBJECT (CONTEXTDATAMANAGER)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+/* The linestyle components of the AcDgnLS module. No DXF groups, no
+   subclass markers. Every class level starts with a version, which must
+   be 1. All ids are hard pointers, in the order as filed. */
+#define AcDbLSComponent_fields                                                \
+  FIELD_BS (component_version, 0);                                            \
+  FIELD_BS (component_type, 0);                                               \
+  FIELD_T (description, 0);                                                   \
+  FIELD_BINARY (component_uid, 16, 0)
+
+/* LSINTERNALCOMPONENT starts with the same members */
+#define AcDbLSStrokePatternComponent_fields                                   \
+  FIELD_BS (pattern_version, 0);                                              \
+  FIELD_B (has_iteration_limit, 0);                                           \
+  FIELD_B (is_single_segment, 0);                                             \
+  FIELD_BS (phase_mode, 0);                                                   \
+  FIELD_BLd (iteration_limit, 0);                                             \
+  FIELD_BD (phase, 0);                                                        \
+  FIELD_BD (auto_phase, 0);                                                   \
+  FIELD_BL (num_strokes, 0);                                                  \
+  REPEAT (num_strokes, strokes, Dwg_LSSTROKEPATTERNCOMPONENT_stroke)          \
+  REPEAT_BLOCK                                                                \
+      SUB_FIELD_B (strokes[rcount1], b1, 0);                                  \
+      SUB_FIELD_B (strokes[rcount1], b2, 0);                                  \
+      SUB_FIELD_B (strokes[rcount1], b3, 0);                                  \
+      SUB_FIELD_B (strokes[rcount1], b4, 0);                                  \
+      SUB_FIELD_B (strokes[rcount1], b5, 0);                                  \
+      SUB_FIELD_BD (strokes[rcount1], bd1, 0);                                \
+      SUB_FIELD_BD (strokes[rcount1], bd2, 0);                                \
+      SUB_FIELD_BD (strokes[rcount1], bd3, 0);                                \
+      SUB_FIELD_BS (strokes[rcount1], cap_mode, 0);                           \
+      SUB_FIELD_BS (strokes[rcount1], width_mode, 0);                         \
+      SET_PARENT (strokes[rcount1],                                           \
+                  (struct _dwg_object_LSSTROKEPATTERNCOMPONENT *)_obj);       \
+  END_REPEAT_BLOCK                                                            \
+  END_REPEAT (strokes)
+
+DWG_OBJECT (LSDEFINITION)
+  FIELD_BS (class_version, 0);
+  FIELD_BD (unit_def, 0);
+  FIELD_BD (unit_scale, 0);
+  FIELD_BS (units_type, 0);
+  FIELD_B (is_physical, 0);
+  FIELD_BLd (style_number, 0);
+  FIELD_B (is_snappable, 0);
+  FIELD_B (is_continuous, 0);
+  FIELD_B (is_element, 0);
+  FIELD_B (is_sc_scale_independent, 0);
+  FIELD_T (name, 0);
+  FIELD_BINARY (component_uid, 16, 0);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (component, 5, 0);
+DWG_OBJECT_END
+
+DWG_OBJECT (LSCOMPOUNDCOMPONENT)
+  AcDbLSComponent_fields;
+  FIELD_BS (class_version, 0);
+  FIELD_BL (num_components, 0);
+  REPEAT (num_components, components, Dwg_LSCOMPOUNDCOMPONENT_component)
+  REPEAT_BLOCK
+      SUB_FIELD_BD (components[rcount1], offset_to_component, 0);
+      SUB_FIELD_HANDLE (components[rcount1], component, 5, 0);
+      SET_PARENT_OBJ (components[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (components)
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (LSSTROKEPATTERNCOMPONENT)
+  AcDbLSComponent_fields;
+  AcDbLSStrokePatternComponent_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (LSINTERNALCOMPONENT)
+  AcDbLSComponent_fields;
+  AcDbLSStrokePatternComponent_fields;
+  FIELD_BS (class_version, 0);
+  FIELD_BL (hardware_style, 0);
+  FIELD_B (is_hardware_style, 0);
+  FIELD_BL (line_code, 0);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (LSPOINTCOMPONENT)
+  AcDbLSComponent_fields;
+  FIELD_BS (class_version, 0);
+  // filed before the ids of the symbols
+  FIELD_HANDLE (stroke_component, 5, 0);
+  FIELD_BL (num_symbols, 0);
+  REPEAT (num_symbols, symbols, Dwg_LSPOINTCOMPONENT_symbol)
+  REPEAT_BLOCK
+      SUB_FIELD_B (symbols[rcount1], b1, 0);
+      SUB_FIELD_B (symbols[rcount1], b2, 0);
+      SUB_FIELD_B (symbols[rcount1], b3, 0);
+      SUB_FIELD_B (symbols[rcount1], b4, 0);
+      SUB_FIELD_B (symbols[rcount1], b5, 0);
+      SUB_FIELD_B (symbols[rcount1], b6, 0);
+      SUB_FIELD_BS (symbols[rcount1], bs1, 0);
+      SUB_FIELD_BS (symbols[rcount1], bs2, 0);
+      SUB_FIELD_BS (symbols[rcount1], vertex_mask, 0);
+      SUB_FIELD_BD (symbols[rcount1], bd1, 0);
+      SUB_FIELD_BD (symbols[rcount1], bd2, 0);
+      SUB_FIELD_BD (symbols[rcount1], bd3, 0);
+      SUB_FIELD_BLd (symbols[rcount1], stroke_number, 0);
+      SUB_FIELD_HANDLE (symbols[rcount1], symbol_component, 5, 0);
+      SET_PARENT_OBJ (symbols[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (symbols)
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (LSSYMBOLCOMPONENT)
+  AcDbLSComponent_fields;
+  FIELD_BS (class_version, 0);
+  FIELD_BD (stored_unit_scale, 0);
+  FIELD_BD (unit_scale, 0);
+  FIELD_B (has_unit_scale, 0);
+  FIELD_B (is3d, 0);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (block_table_record, 5, 0);
+DWG_OBJECT_END
+
+/* The center marks and center lines of the AcDbSmartCenter module. One
+   filer for all six classes, the version must be 0. Their data are the
+   params of the owning ASSOCACTION. */
+#define AcDbSmartCenterActionBody_fields                                      \
+  AcDbAssocActionBody_fields;                                                 \
+  SUBCLASS (AcDbSmartCenterActionBody)                                        \
+  FIELD_BS (class_version, 90)
+
+// dxfname: ACDBSMARTCENTERACTIONBODYBASE
+DWG_OBJECT (SMARTCENTERACTIONBODYBASE)
+  HANDLE_UNKNOWN_BITS;
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBSMARTCENTERACTIONBODY
+DWG_OBJECT (SMARTCENTERACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBCENTERMARKACTIONBODY
+DWG_OBJECT (CENTERMARKACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBCENTERLINEACTIONBODY
+DWG_OBJECT (CENTERLINEACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBCENTERMARKPATTERNACTIONBODY
+DWG_OBJECT (CENTERMARKPATTERNACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: ACDBEDGEEXTENSIONACTIONBODY
+DWG_OBJECT (EDGEEXTENSIONACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 // (varies) DEBUGGING
 DWG_OBJECT (SUNSTUDY)
 

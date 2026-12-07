@@ -629,6 +629,9 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_BLOCKXYPARAMETER,
   DWG_TYPE_CAMERA,
   DWG_TYPE_CELLSTYLEMAP,
+  DWG_TYPE_CENTERLINEACTIONBODY,
+  DWG_TYPE_CENTERMARKACTIONBODY,
+  DWG_TYPE_CENTERMARKPATTERNACTIONBODY,
   DWG_TYPE_CONTEXTDATAMANAGER,
   DWG_TYPE_CSACDOCUMENTOPTIONS,
   DWG_TYPE_CURVEPATH,
@@ -646,6 +649,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_DWFUNDERLAY,
   DWG_TYPE_DYNAMICBLOCKPROXYNODE,
   DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER,
+  DWG_TYPE_EDGEEXTENSIONACTIONBODY,
   DWG_TYPE_EVALUATION_GRAPH,
   DWG_TYPE_EXTRUDEDSURFACE,
   DWG_TYPE_FCFOBJECTCONTEXTDATA,
@@ -676,6 +680,12 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_LIGHTLIST,
   DWG_TYPE_LINEARPARAMETERENTITY,
   DWG_TYPE_LOFTEDSURFACE,
+  DWG_TYPE_LSCOMPOUNDCOMPONENT,
+  DWG_TYPE_LSDEFINITION,
+  DWG_TYPE_LSINTERNALCOMPONENT,
+  DWG_TYPE_LSPOINTCOMPONENT,
+  DWG_TYPE_LSSTROKEPATTERNCOMPONENT,
+  DWG_TYPE_LSSYMBOLCOMPONENT,
   DWG_TYPE_MATERIAL,
   DWG_TYPE_MENTALRAYRENDERSETTINGS,
   DWG_TYPE_MESH,
@@ -729,6 +739,8 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_SECTION_MANAGER,
   DWG_TYPE_SECTION_SETTINGS,
   DWG_TYPE_SKYLIGHT_BACKGROUND,
+  DWG_TYPE_SMARTCENTERACTIONBODY,
+  DWG_TYPE_SMARTCENTERACTIONBODYBASE,
   DWG_TYPE_SOLID_BACKGROUND,
   DWG_TYPE_SORTENTSTABLE,
   DWG_TYPE_SPATIAL_FILTER,
@@ -6948,6 +6960,189 @@ typedef struct _dwg_SUNSTUDY_Dates
   BITCODE_BL msecs;           //seconds past midnight
 } Dwg_SUNSTUDY_Dates;
 
+/* The linestyle components of the AcDgnLS module. --enable-debug only.
+   No DXF groups. Every class level starts with a version, always 1. */
+
+/* AcDbLSComponent, the common level of all components */
+#define LSCOMPONENT_fields                                                    \
+  BITCODE_BS component_version; /*!< DXF 0. always 1 */                      \
+  BITCODE_BS component_type; /*!< DXF 0. 1 symbol, 2 compound,               \
+                                3 stroke pattern, 4 point, 6 internal */     \
+  BITCODE_T description;     /*!< DXF 0 */                                    \
+  BITCODE_TF component_uid   /*!< DXF 0. 16 bytes */
+
+/* AcDbLSStrokePatternComponent, shared with LSINTERNALCOMPONENT */
+#define LSSTROKEPATTERNCOMPONENT_fields                                       \
+  BITCODE_BS pattern_version;   /*!< DXF 0. always 1 */                      \
+  BITCODE_B has_iteration_limit; /*!< DXF 0 */                                \
+  BITCODE_B is_single_segment;  /*!< DXF 0 */                                 \
+  BITCODE_BS phase_mode;        /*!< DXF 0 */                                 \
+  BITCODE_BLd iteration_limit;  /*!< DXF 0 */                                 \
+  BITCODE_BD phase;             /*!< DXF 0 */                                 \
+  BITCODE_BD auto_phase;        /*!< DXF 0 */                                 \
+  BITCODE_BL num_strokes;       /*!< DXF 0 */                                 \
+  Dwg_LSSTROKEPATTERNCOMPONENT_stroke *strokes
+
+typedef struct _dwg_object_LSDEFINITION
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_BD unit_def;          /*!< DXF 0 */
+  BITCODE_BD unit_scale;        /*!< DXF 0 */
+  BITCODE_BS units_type;        /*!< DXF 0 */
+  BITCODE_B is_physical;        /*!< DXF 0 */
+  BITCODE_BLd style_number;     /*!< DXF 0 */
+  BITCODE_B is_snappable;       /*!< DXF 0 */
+  BITCODE_B is_continuous;      /*!< DXF 0 */
+  BITCODE_B is_element;         /*!< DXF 0 */
+  BITCODE_B is_sc_scale_independent; /*!< DXF 0 */
+  BITCODE_H component;          /*!< DXF 0. hard pointer to a component */
+  BITCODE_T name;               /*!< DXF 0 */
+  BITCODE_TF component_uid;     /*!< DXF 0. 16 bytes, the uid of the
+                                     component */
+} Dwg_Object_LSDEFINITION;
+
+typedef struct _dwg_LSCOMPOUNDCOMPONENT_component
+{
+  struct _dwg_object_LSCOMPOUNDCOMPONENT *parent;
+  BITCODE_BD offset_to_component; /*!< DXF 0 */
+  BITCODE_H component;          /*!< DXF 0. hard pointer */
+} Dwg_LSCOMPOUNDCOMPONENT_component;
+
+typedef struct _dwg_object_LSCOMPOUNDCOMPONENT
+{
+  struct _dwg_object_object *parent;
+  LSCOMPONENT_fields;
+  BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_BL num_components;    /*!< DXF 0 */
+  Dwg_LSCOMPOUNDCOMPONENT_component *components;
+} Dwg_Object_LSCOMPOUNDCOMPONENT;
+
+/* AcDbLSStroke. Only the two modes are named. */
+typedef struct _dwg_LSSTROKEPATTERNCOMPONENT_stroke
+{
+  struct _dwg_object_LSSTROKEPATTERNCOMPONENT *parent;
+  BITCODE_B b1;                 /*!< DXF 0 */
+  BITCODE_B b2;                 /*!< DXF 0 */
+  BITCODE_B b3;                 /*!< DXF 0 */
+  BITCODE_B b4;                 /*!< DXF 0 */
+  BITCODE_B b5;                 /*!< DXF 0 */
+  BITCODE_BD bd1;               /*!< DXF 0. default 1.0 */
+  BITCODE_BD bd2;               /*!< DXF 0 */
+  BITCODE_BD bd3;               /*!< DXF 0 */
+  BITCODE_BS cap_mode;          /*!< DXF 0 */
+  BITCODE_BS width_mode;        /*!< DXF 0 */
+} Dwg_LSSTROKEPATTERNCOMPONENT_stroke;
+
+typedef struct _dwg_object_LSSTROKEPATTERNCOMPONENT
+{
+  struct _dwg_object_object *parent;
+  LSCOMPONENT_fields;
+  LSSTROKEPATTERNCOMPONENT_fields;
+} Dwg_Object_LSSTROKEPATTERNCOMPONENT;
+
+/* The first members must match LSSTROKEPATTERNCOMPONENT, the parent of the
+   strokes */
+typedef struct _dwg_object_LSINTERNALCOMPONENT
+{
+  struct _dwg_object_object *parent;
+  LSCOMPONENT_fields;
+  LSSTROKEPATTERNCOMPONENT_fields;
+  BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_BL hardware_style;    /*!< DXF 0 */
+  BITCODE_B is_hardware_style;  /*!< DXF 0 */
+  BITCODE_BL line_code;         /*!< DXF 0 */
+} Dwg_Object_LSINTERNALCOMPONENT;
+
+/* AcDbLSSymbolReference. Only the last three and vertex_mask are named. */
+typedef struct _dwg_LSPOINTCOMPONENT_symbol
+{
+  struct _dwg_object_LSPOINTCOMPONENT *parent;
+  BITCODE_B b1;                 /*!< DXF 0 */
+  BITCODE_B b2;                 /*!< DXF 0 */
+  BITCODE_B b3;                 /*!< DXF 0 */
+  BITCODE_B b4;                 /*!< DXF 0 */
+  BITCODE_B b5;                 /*!< DXF 0 */
+  BITCODE_B b6;                 /*!< DXF 0 */
+  BITCODE_BS bs1;               /*!< DXF 0 */
+  BITCODE_BS bs2;               /*!< DXF 0. default 1 */
+  BITCODE_BS vertex_mask;       /*!< DXF 0. 0 for a symbol on a stroke */
+  BITCODE_BD bd1;               /*!< DXF 0 */
+  BITCODE_BD bd2;               /*!< DXF 0 */
+  BITCODE_BD bd3;               /*!< DXF 0 */
+  BITCODE_BLd stroke_number;    /*!< DXF 0. -1: none */
+  BITCODE_H symbol_component;   /*!< DXF 0. hard pointer to a
+                                     LSSYMBOLCOMPONENT */
+} Dwg_LSPOINTCOMPONENT_symbol;
+
+typedef struct _dwg_object_LSPOINTCOMPONENT
+{
+  struct _dwg_object_object *parent;
+  LSCOMPONENT_fields;
+  BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_H stroke_component;   /*!< DXF 0. hard pointer to a
+                                     LSSTROKEPATTERNCOMPONENT */
+  BITCODE_BL num_symbols;       /*!< DXF 0 */
+  Dwg_LSPOINTCOMPONENT_symbol *symbols;
+} Dwg_Object_LSPOINTCOMPONENT;
+
+typedef struct _dwg_object_LSSYMBOLCOMPONENT
+{
+  struct _dwg_object_object *parent;
+  LSCOMPONENT_fields;
+  BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_H block_table_record; /*!< DXF 0. hard pointer */
+  BITCODE_BD stored_unit_scale; /*!< DXF 0 */
+  BITCODE_BD unit_scale;        /*!< DXF 0 */
+  BITCODE_B has_unit_scale;     /*!< DXF 0 */
+  BITCODE_B is3d;               /*!< DXF 0 */
+} Dwg_Object_LSSYMBOLCOMPONENT;
+
+/* The center marks and center lines of the AcDbSmartCenter module.
+   --enable-debug only. All six classes have the same body, their data are
+   the params of the owning ASSOCACTION. */
+#define SMARTCENTERACTIONBODY_fields                                          \
+  /* as ASSOCACTIONBODY_fields, which is defined below */                     \
+  BITCODE_BL aab_version; /*!< DXF 90 */                                      \
+  /* AcDbSmartCenterActionBody */                                             \
+  BITCODE_BS class_version /*!< DXF 90. always 0 */
+
+typedef struct _dwg_object_SMARTCENTERACTIONBODYBASE
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_SMARTCENTERACTIONBODYBASE;
+
+typedef struct _dwg_object_SMARTCENTERACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_SMARTCENTERACTIONBODY;
+
+typedef struct _dwg_object_CENTERMARKACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_CENTERMARKACTIONBODY;
+
+typedef struct _dwg_object_CENTERLINEACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_CENTERLINEACTIONBODY;
+
+typedef struct _dwg_object_CENTERMARKPATTERNACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_CENTERMARKPATTERNACTIONBODY;
+
+typedef struct _dwg_object_EDGEEXTENSIONACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_EDGEEXTENSIONACTIONBODY;
+
 /**
  Object SUNSTUDY (varies)
  --enable-debug only
@@ -12171,11 +12366,21 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCROTATEDDIMACTIONBODY *ASSOCROTATEDDIMACTIONBODY;
     Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_BLOCKPROPERTIESTABLEGRIP *BLOCKPROPERTIESTABLEGRIP;
+    Dwg_Object_CENTERLINEACTIONBODY *CENTERLINEACTIONBODY;
+    Dwg_Object_CENTERMARKACTIONBODY *CENTERMARKACTIONBODY;
+    Dwg_Object_CENTERMARKPATTERNACTIONBODY *CENTERMARKPATTERNACTIONBODY;
     Dwg_Object_CONTEXTDATAMANAGER *CONTEXTDATAMANAGER;
     Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
     Dwg_Object_CURVEPATH *CURVEPATH;
     Dwg_Object_DMDIMOBJECTCONTEXTDATA *DMDIMOBJECTCONTEXTDATA;
+    Dwg_Object_EDGEEXTENSIONACTIONBODY *EDGEEXTENSIONACTIONBODY;
     Dwg_Object_IM_STATIC_MAN *IM_STATIC_MAN;
+    Dwg_Object_LSCOMPOUNDCOMPONENT *LSCOMPOUNDCOMPONENT;
+    Dwg_Object_LSDEFINITION *LSDEFINITION;
+    Dwg_Object_LSINTERNALCOMPONENT *LSINTERNALCOMPONENT;
+    Dwg_Object_LSPOINTCOMPONENT *LSPOINTCOMPONENT;
+    Dwg_Object_LSSTROKEPATTERNCOMPONENT *LSSTROKEPATTERNCOMPONENT;
+    Dwg_Object_LSSYMBOLCOMPONENT *LSSYMBOLCOMPONENT;
     Dwg_Object_MAPIAMMODULE *MAPIAMMODULE;
     Dwg_Object_MOTIONPATH *MOTIONPATH;
     Dwg_Object_NAVISWORKSMODELDEF *NAVISWORKSMODELDEF;
@@ -12183,6 +12388,8 @@ typedef struct _dwg_object_object
     Dwg_Object_POINTPATH *POINTPATH;
     Dwg_Object_RADIMLGOBJECTCONTEXTDATA *RADIMLGOBJECTCONTEXTDATA;
     Dwg_Object_RADIMOBJECTCONTEXTDATA *RADIMOBJECTCONTEXTDATA;
+    Dwg_Object_SMARTCENTERACTIONBODY *SMARTCENTERACTIONBODY;
+    Dwg_Object_SMARTCENTERACTIONBODYBASE *SMARTCENTERACTIONBODYBASE;
     Dwg_Object_SUNSTUDY *SUNSTUDY;
     Dwg_Object_SYSTEM_VAR_BASE *SYSTEM_VAR_BASE;
     Dwg_Object_TVDEVICEPROPERTIES *TVDEVICEPROPERTIES;
@@ -15055,16 +15262,28 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCROTATEDDIMACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLEGRIP (Dwg_Object *obj);
+  EXPORT int dwg_setup_CENTERLINEACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_CENTERMARKACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_CENTERMARKPATTERNACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_CONTEXTDATAMANAGER (Dwg_Object *obj);
   EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);
   EXPORT int dwg_setup_CURVEPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_DMDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
+  EXPORT int dwg_setup_EDGEEXTENSIONACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_LSCOMPOUNDCOMPONENT (Dwg_Object *obj);
+  EXPORT int dwg_setup_LSDEFINITION (Dwg_Object *obj);
+  EXPORT int dwg_setup_LSINTERNALCOMPONENT (Dwg_Object *obj);
+  EXPORT int dwg_setup_LSPOINTCOMPONENT (Dwg_Object *obj);
+  EXPORT int dwg_setup_LSSTROKEPATTERNCOMPONENT (Dwg_Object *obj);
+  EXPORT int dwg_setup_LSSYMBOLCOMPONENT (Dwg_Object *obj);
   EXPORT int dwg_setup_MOTIONPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_NAVISWORKSMODELDEF (Dwg_Object *obj);
   EXPORT int dwg_setup_ORDDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_POINTPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_RADIMLGOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_RADIMOBJECTCONTEXTDATA (Dwg_Object *obj);
+  EXPORT int dwg_setup_SMARTCENTERACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_SMARTCENTERACTIONBODYBASE (Dwg_Object *obj);
   EXPORT int dwg_setup_SUNSTUDY (Dwg_Object *obj);
   EXPORT int dwg_setup_TVDEVICEPROPERTIES (Dwg_Object *obj);
   //EXPORT int dwg_setup_ABSHDRAWINGSETTINGS (Dwg_Object *obj);
