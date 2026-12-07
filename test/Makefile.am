@@ -377,7 +377,17 @@ TESTDATA = \
     test-data/2018/pointclouddefex.dxf \
     test-data/2018/pointcloudex.dxf \
     test-data/2018/rendersettings.dxf \
+    test-data/2018/symodelspaceviewselset.dxf \
+    test-data/2018/synergymappings.dxf \
     test-data/2018/vba_project.dxf \
+    test-data/2018/viewrepcutdefinition.dxf \
+    test-data/2018/viewrepdetaildefinition.dxf \
+    test-data/2018/viewrepinventorsource.dxf \
+    test-data/2018/viewreporientation.dxf \
+    test-data/2018/viewreporientationdef.dxf \
+    test-data/2018/viewrepsectiondefinition.dxf \
+    test-data/2018/viewrepsourcemgr.dxf \
+    test-data/2018/viewrepstandard.dxf \
     test-data/example_2000.dwg \
     test-data/example_2000.dxf \
     test-data/example_2000.dxfb \

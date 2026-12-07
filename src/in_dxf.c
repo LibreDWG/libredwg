@@ -19916,6 +19916,44 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   goto next_pair;
                 }
             }
+          else if (obj->fixedtype == DWG_TYPE_VIEWREPSOURCEMGR
+                   && pair->code == 350)
+            {
+              // the model space source comes before the count
+              Dwg_Object_VIEWREPSOURCEMGR *o
+                  = obj->tio.object->tio.VIEWREPSOURCEMGR;
+              BITCODE_H ref
+                  = dwg_add_handleref (obj->parent, 2, pair->value.u, obj);
+              if (o->has_model_space_source && !o->model_space_source_id
+                  && !o->num_inventor_source_ids)
+                {
+                  o->model_space_source_id = ref;
+                  LOG_TRACE ("%s.model_space_source_id = " FORMAT_REF
+                             " [H %d]\n",
+                             name, ARGS_REF (ref), pair->code);
+                }
+              else
+                {
+                  BITCODE_BL idx = 0;
+                  if (!o->inventor_source_ids && o->num_inventor_source_ids)
+                    o->inventor_source_ids = (BITCODE_H *)calloc (
+                        o->num_inventor_source_ids, sizeof (BITCODE_H));
+                  if (!o->inventor_source_ids)
+                    goto next_pair;
+                  while (idx < o->num_inventor_source_ids
+                         && o->inventor_source_ids[idx])
+                    idx++;
+                  if (idx < o->num_inventor_source_ids)
+                    {
+                      o->inventor_source_ids[idx] = ref;
+                      LOG_TRACE ("%s.inventor_source_ids[%u] = " FORMAT_REF
+                                 " [H* %d]\n",
+                                 name, (unsigned)idx, ARGS_REF (ref),
+                                 pair->code);
+                    }
+                }
+              goto next_pair;
+            }
           else
           search_field:
             { // search all specific fields and common fields for the DXF

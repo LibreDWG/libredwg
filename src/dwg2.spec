@@ -6283,12 +6283,21 @@ DWG_OBJECT_END
 DWG_OBJECT (VIEWREPSOURCEMGR)
   SUBCLASS (AcDbViewRepSourceMgr);
   FIELD_B (has_model_space_source, 290);
-  FIELD_BL (num_inventor_source_ids, 90);
-  START_OBJECT_HANDLE_STREAM;
+#ifdef IS_DXF
+  // the DXF has it before the count
   if (FIELD_VALUE (has_model_space_source))
     {
       FIELD_HANDLE (model_space_source_id, 2, 350);
     }
+#endif
+  FIELD_BL (num_inventor_source_ids, 90);
+  START_OBJECT_HANDLE_STREAM;
+#ifndef IS_DXF
+  if (FIELD_VALUE (has_model_space_source))
+    {
+      FIELD_HANDLE (model_space_source_id, 2, 350);
+    }
+#endif
   HANDLE_VECTOR (inventor_source_ids, num_inventor_source_ids, 2, 350);
 DWG_OBJECT_END
 
