@@ -578,6 +578,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
         dxfb_write_rll (dat->fh, _s);                                         \
       }                                                                       \
   }
+#define VALUE_BLL(value, dxf) VALUE_RLL (value, dxf)
 // most DXFB FIELD_RC are written as int16 actually
 // we need to check dwg_resbuf_value_type()
 #define FIELD_RC(nam, dxf) VALUE_INT (_obj->nam, dxf)

@@ -7593,6 +7593,309 @@ DWG_OBJECT_END
 
 #if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
+/* The assoc classes and helper objects of AcModelDocObj, the model
+   documentation (drawing views of 3d models). From the filers, not yet seen
+   in a drawing. */
+
+// a 64bit id: before r2010 as high and low part
+#define MODELDOC_ASSOC_SUB_ID64(o, nam)                                       \
+  PRE (R_2010b)                                                               \
+  {                                                                           \
+    DECODER                                                                   \
+    {                                                                         \
+      _obj->o.nam = (BITCODE_BLL)bit_read_BL (dat) << 32;                     \
+      _obj->o.nam |= (BITCODE_BLL)bit_read_BL (dat);                          \
+      LOG_TRACE (#o "." #nam ": " FORMAT_BLL " [2BL 91,92]\n", _obj->o.nam);  \
+    }                                                                         \
+    ENCODER                                                                   \
+    {                                                                         \
+      bit_write_BL (dat, (BITCODE_BL)(_obj->o.nam >> 32));                    \
+      bit_write_BL (dat, (BITCODE_BL)(_obj->o.nam & 0xffffffff));             \
+    }                                                                         \
+    DXF                                                                       \
+    {                                                                         \
+      VALUE_BL ((BITCODE_BL)(_obj->o.nam >> 32), 91);                         \
+      VALUE_BL ((BITCODE_BL)(_obj->o.nam & 0xffffffff), 92);                  \
+    }                                                                         \
+    JSON { SUB_FIELD_BLL (o, nam, 0); }                                       \
+  }                                                                           \
+  LATER_VERSIONS { SUB_FIELD_BLL (o, nam, 160); }
+
+// as ASSOCOBJECTACTIONPARAM, for its subclasses
+#define AcDbAssocObjectActionParam_fields                                     \
+  AcDbAssocActionParam_fields;                                                \
+  SUBCLASS (AcDbAssocSingleDependencyActionParam);                            \
+  FIELD_BL (asdap_class_version, 90);                                         \
+  FIELD_HANDLE (dep, 4, 330);                                                 \
+  SUBCLASS (AcDbAssocObjectActionParam);                                      \
+  FIELD_BS (oap_class_version, 90)
+
+DWG_OBJECT (ASSOCVIEWREPACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocActionBody_fields;
+  AcDbAssocParamBasedActionBody_fields (pab);
+  SUBCLASS (AcDbAssocViewRepActionBody);
+  FIELD_BS (class_version, 70);
+  if (FIELD_VALUE (class_version) == 0)
+    {
+      // 0: sets bit 4 of flag, 1: angle 0, 2: angle pi/2
+      FIELD_BL (alignment_type, 90);
+      FIELD_BL (flag, 90);
+    }
+  else
+    {
+      FIELD_BL (flag, 90);
+      FIELD_BD (alignment_angle, 40);
+    }
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (view_rep_id, 3, 360);
+DWG_OBJECT_END
+
+// the DWG layout is the one of the ASSOCVIEWBORDERACTIONPARAM, by its DXF
+DWG_OBJECT (ASSOCVIEWREPACTIONPARAM)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocObjectActionParam_fields;
+  SUBCLASS (AcDbAssocViewRepActionParam);
+  FIELD_BS (class_version, 70);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ASSOCVIEWBORDERACTIONPARAM)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocObjectActionParam_fields;
+  SUBCLASS (AcDbAssocViewBorderActionParam);
+  FIELD_BS (class_version, 70);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ASSOCVIEWSYMBOLACTIONPARAM)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocObjectActionParam_fields;
+  SUBCLASS (AcDbAssocViewSymbolActionParam);
+  FIELD_BS (class_version, 70);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ASSOCVIEWSTYLEACTIONPARAM)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocObjectActionParam_fields;
+  SUBCLASS (AcDbAssocViewStyleActionParam);
+  FIELD_BS (class_version, 70);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ASSOCVIEWLABELACTIONPARAM)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocObjectActionParam_fields;
+  SUBCLASS (AcDbAssocViewLabelActionParam);
+  FIELD_BS (class_version, 70);
+  FIELD_BS (attachment_point_override, 70);
+  FIELD_2RD (label_offset, 210);
+  FIELD_RC (attachment_point, 280);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ASSOCVIEWREPHATCHACTIONPARAM)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocObjectActionParam_fields;
+  SUBCLASS (AcDbAssocViewRepHatchActionParam);
+  FIELD_BS (class_version, 70);
+  FIELD_3BD (normal, 210);
+  FIELD_BL (property_overrides, 90);
+  FIELD_BL (hatch_index, 90);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ASSOCVIEWREPHATCHMANAGER)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocActionParam_fields;
+  AcDbAssocCompoundActionParam_fields;
+  SUBCLASS (AcDbAssocViewRepHatchManager);
+  FIELD_BS (class_version, 70);
+  FIELD_BL (num_view_rep_hatches, 90);
+  REPEAT (num_view_rep_hatches, view_rep_hatches, Dwg_ASSOCVIEWREPHATCHMANAGER_hatch)
+  REPEAT_BLOCK
+      MODELDOC_ASSOC_SUB_ID64 (view_rep_hatches[rcount1], key);
+      MODELDOC_ASSOC_SUB_ID64 (view_rep_hatches[rcount1], id);
+      SUB_FIELD_BL (view_rep_hatches[rcount1], num_hatches, 90);
+      SUB_HANDLE_VECTOR (view_rep_hatches[rcount1], hatches, num_hatches, 4, 330);
+      SET_PARENT_OBJ (view_rep_hatches[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (view_rep_hatches);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// no DXF groups
+DWG_OBJECT (ASSOCBALLOONACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocActionBody_fields;
+  SUBCLASS (AcDbAssocBalloonActionBody);
+  FIELD_BS (class_version, 0);
+  FIELD_BLL (num_ids, 0);
+  FIELD_VECTOR (ids, BLL, num_ids, 0);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (mleader, 4, 0);
+DWG_OBJECT_END
+
+// no DXF groups
+#define AcDbAssocFdMLeaderActionBody_fields                                   \
+  AcDbAssocActionBody_fields;                                                 \
+  SUBCLASS (AcDbAssocFdMLeaderActionBody);                                    \
+  FIELD_BS (class_version, 0);                                                \
+  FIELD_BLL (num_ids, 0);                                                     \
+  FIELD_VECTOR (ids, BLL, num_ids, 0);                                        \
+  FIELD_T (bind_tag, 0);                                                      \
+  START_OBJECT_HANDLE_STREAM;                                                 \
+  FIELD_HANDLE (mleader, 4, 0)
+
+DWG_OBJECT (ASSOCFDMLEADERACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocFdMLeaderActionBody_fields;
+DWG_OBJECT_END
+
+// no fields of its own
+DWG_OBJECT (ASSOCBENDIDACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocFdMLeaderActionBody_fields;
+DWG_OBJECT_END
+
+// no fields of its own
+DWG_OBJECT (ASSOCBENDNODEACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocFdMLeaderActionBody_fields;
+DWG_OBJECT_END
+
+#define AcDbAssocRefTableActionBody_fields                                    \
+  AcDbAssocActionBody_fields;                                                 \
+  SUBCLASS (AcDbAssocRefTableActionBody);                                     \
+  FIELD_BS (class_version, 70);                                               \
+  FIELD_T (name, 1);                                                          \
+  START_OBJECT_HANDLE_STREAM;                                                 \
+  FIELD_HANDLE (table, 4, 330)
+
+DWG_OBJECT (ASSOCREFTABLEACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocRefTableActionBody_fields;
+DWG_OBJECT_END
+
+// no fields of its own
+DWG_OBJECT (ASSOCBENDTABLEACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocRefTableActionBody_fields;
+DWG_OBJECT_END
+
+// no fields of its own
+DWG_OBJECT (ASSOCPARTSLISTACTIONBODY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAssocRefTableActionBody_fields;
+DWG_OBJECT_END
+
+/* The SY_MAPPINGS of the NOD. Not as ACIDMAPPINGS */
+DWG_OBJECT (SYNERGYMAPPINGS)
+  SUBCLASS (AcDbSynergyMappings);
+  FIELD_BL (num_sheet_mappings, 90);
+  REPEAT (num_sheet_mappings, sheet_mappings, Dwg_SYNERGYMAPPINGS_sheet)
+  REPEAT_BLOCK
+      SUB_FIELD_BL (sheet_mappings[rcount1], idw_sheet_id, 90);
+      SUB_FIELD_HANDLE (sheet_mappings[rcount1], layout_id, 4, 330);
+      SUB_FIELD_BL (sheet_mappings[rcount1], num_view_mappings, 90);
+      REPEAT2 (sheet_mappings[rcount1].num_view_mappings, sheet_mappings[rcount1].view_mappings, Dwg_SYNERGYMAPPINGS_view)
+      REPEAT_BLOCK
+          MODELDOC_ASSOC_SUB_ID64 (sheet_mappings[rcount1].view_mappings[rcount2], idw_view_id);
+          SUB_FIELD_HANDLE (sheet_mappings[rcount1].view_mappings[rcount2], viewport_id, 4, 330);
+          SUB_FIELD_HANDLE (sheet_mappings[rcount1].view_mappings[rcount2], view_rep_id, 4, 330);
+          SET_PARENT_OBJ (sheet_mappings[rcount1].view_mappings[rcount2]);
+      END_REPEAT_BLOCK
+      END_REPEAT (sheet_mappings[rcount1].view_mappings);
+      SET_PARENT_OBJ (sheet_mappings[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (sheet_mappings);
+  FIELD_BL (num_layer_mappings, 90);
+  REPEAT (num_layer_mappings, layer_mappings, Dwg_SYNERGYMAPPINGS_layer)
+  REPEAT_BLOCK
+      SUB_FIELD_BS (layer_mappings[rcount1], key, 90);
+      SUB_FIELD_HANDLE (layer_mappings[rcount1], layer_id, 4, 330);
+      SET_PARENT_OBJ (layer_mappings[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (layer_mappings);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+/* The SY_NOTETEMPLATEDATA of the NOD */
+DWG_OBJECT (NOTETEMPLATEDATA)
+  SUBCLASS (AcDbNoteTemplateData);
+  FIELD_BL (unknown_28, 90);
+  FIELD_BL (num_templates, 90);
+  REPEAT (num_templates, templates, Dwg_NOTETEMPLATEDATA_template)
+  REPEAT_BLOCK
+      SUB_FIELD_HANDLE (templates[rcount1], key, 4, 330);
+      SUB_FIELD_BL (templates[rcount1], num_groups, 90);
+      REPEAT2 (templates[rcount1].num_groups, templates[rcount1].groups, Dwg_NOTETEMPLATEDATA_group)
+      REPEAT_BLOCK
+          SUB_FIELD_BL (templates[rcount1].groups[rcount2], key, 90);
+          SUB_FIELD_BL (templates[rcount1].groups[rcount2], num_texts, 90);
+          REPEAT3 (templates[rcount1].groups[rcount2].num_texts, templates[rcount1].groups[rcount2].texts, Dwg_NOTETEMPLATEDATA_text)
+          REPEAT_BLOCK
+              SUB_FIELD_BL (templates[rcount1].groups[rcount2].texts[rcount3], template_type, 90);
+              SUB_FIELD_T (templates[rcount1].groups[rcount2].texts[rcount3], text, 1);
+              SET_PARENT_OBJ (templates[rcount1].groups[rcount2].texts[rcount3]);
+          END_REPEAT_BLOCK
+          END_REPEAT (templates[rcount1].groups[rcount2].texts);
+          SET_PARENT_OBJ (templates[rcount1].groups[rcount2]);
+      END_REPEAT_BLOCK
+      END_REPEAT (templates[rcount1].groups);
+      SET_PARENT_OBJ (templates[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (templates);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+/* The SY_REDIRECTIONSSTREAM of the NOD. The DXF has the length of the text
+   as 90 before, and the text in chunks of 127 chars. */
+DWG_OBJECT (REDIRECTIONSSTREAM)
+  SUBCLASS (AcDbRedirectionsStream);
+  FIELD_BS (class_version, 70);
+  FIELD_T (text, 1);
+  FIELD_B (flag, 290);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+/* The SY_REFERENCEDATA of the NOD */
+DWG_OBJECT (REFERENCEDATA)
+  SUBCLASS (AcDbReferenceData);
+  FIELD_T (name, 1);
+  FIELD_BLL (value, 160);
+  FIELD_BLL (num_tables, 160);
+  REPEAT (num_tables, tables, Dwg_REFERENCEDATA_table)
+  REPEAT_BLOCK
+      SUB_FIELD_T (tables[rcount1], key, 1);
+      SUB_FIELD_BLL (tables[rcount1], num_rows, 160);
+      REPEAT2 (tables[rcount1].num_rows, tables[rcount1].rows, Dwg_REFERENCEDATA_row)
+      REPEAT_BLOCK
+          SUB_FIELD_T (tables[rcount1].rows[rcount2], text1, 1);
+          SUB_FIELD_T (tables[rcount1].rows[rcount2], text2, 1);
+          SUB_FIELD_T (tables[rcount1].rows[rcount2], text3, 1);
+          SET_PARENT_OBJ (tables[rcount1].rows[rcount2]);
+      END_REPEAT_BLOCK
+      END_REPEAT (tables[rcount1].rows);
+      SET_PARENT_OBJ (tables[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (tables);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// without any data
+DWG_OBJECT (FUSIONBULLETIN)
+  SUBCLASS (AcDbFusionBulletin);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// without any data
+DWG_OBJECT (SYNERGYBULLETIN)
+  SUBCLASS (AcDbSynergyBulletin);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 // no coverage yet
 DWG_OBJECT (ASSOCARRAYMODIFYACTIONBODY)
   HANDLE_UNKNOWN_BITS;

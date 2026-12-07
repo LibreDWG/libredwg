@@ -942,6 +942,12 @@ my %DXFNAME = (
     CURVEPATH          => "ACDBCURVEPATH",
     MOTIONPATH         => "ACDBMOTIONPATH",
     POINTPATH          => "ACDBPOINTPATH",
+    SYNERGYMAPPINGS    => "ACDBSYNERGYMAPPINGS",
+    NOTETEMPLATEDATA   => "ACDBNOTETEMPLATEDATA",
+    REDIRECTIONSSTREAM => "ACDBREDIRECTIONSSTREAM",
+    REFERENCEDATA      => "ACDBREFERENCEDATA",
+    FUSIONBULLETIN     => "ACDBFUSIONBULLETIN",
+    SYNERGYBULLETIN    => "ACDBSYNERGYBULLETIN",
     IBL_BACKGROUND     => "RAPIDRTRENDERENVIRONMENT",
     NAVISWORKSMODEL    => "COORDINATION_MODEL",         #?
     PERSUBENTMGR       => "ACDBPERSSUBENTMANAGER",
@@ -2053,7 +2059,11 @@ EOF
                         $ctype = 'BITCODE_' . $ctype
                             unless ( $ctype =~ /^(struct|Dwg_)/
                             or $ctype =~ /^[a-z]/ );
-                        my $cfmt = $ctype eq 'unsigned long' ? '%lu' : '%u';
+                        my $cfmt
+                            = $ctype eq 'unsigned long' ? '%lu'
+                            : $ctype =~ /^BITCODE_(?:BLL|RLL)$/
+                            ? '%" PRIu64 "'
+                            : '%u';
                         print $fh <<"EOF";
   {
     $type $var;

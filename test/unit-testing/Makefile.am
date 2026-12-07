@@ -1094,6 +1094,27 @@ testdebug = \
 	lssymbolcomponent \
 	smartcenteractionbody \
 	smartcenteractionbodybase \
+	assocviewrepactionbody \
+	assocviewrepactionparam \
+	assocviewborderactionparam \
+	assocviewsymbolactionparam \
+	assocviewstyleactionparam \
+	assocviewlabelactionparam \
+	assocviewrephatchactionparam \
+	assocviewrephatchmanager \
+	assocballoonactionbody \
+	assocfdmleaderactionbody \
+	assocbendidactionbody \
+	assocbendnodeactionbody \
+	assocreftableactionbody \
+	assocbendtableactionbody \
+	assocpartslistactionbody \
+	synergymappings \
+	notetemplatedata \
+	redirectionsstream \
+	referencedata \
+	fusionbulletin \
+	synergybulletin \
 	datatable \
 	dmdimobjectcontextdata \
 	drawingview \

@@ -553,6 +553,10 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCARRAYPOLARPARAMETERS,
   DWG_TYPE_ASSOCARRAYRECTANGULARPARAMETERS,
   DWG_TYPE_ASSOCASMBODYACTIONPARAM,
+  DWG_TYPE_ASSOCBALLOONACTIONBODY,
+  DWG_TYPE_ASSOCBENDIDACTIONBODY,
+  DWG_TYPE_ASSOCBENDNODEACTIONBODY,
+  DWG_TYPE_ASSOCBENDTABLEACTIONBODY,
   DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM,
   DWG_TYPE_ASSOCDEPENDENCY,
@@ -563,6 +567,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCFACEACTIONPARAM,
+  DWG_TYPE_ASSOCFDMLEADERACTIONBODY,
   DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY,
   DWG_TYPE_ASSOCGEOMDEPENDENCY,
   DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY,
@@ -573,11 +578,13 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY,
   DWG_TYPE_ASSOCORDINATEDIMACTIONBODY,
   DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM,
+  DWG_TYPE_ASSOCPARTSLISTACTIONBODY,
   DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY,
   DWG_TYPE_ASSOCPATHACTIONPARAM,
   DWG_TYPE_ASSOCPERSSUBENTMANAGER,
   DWG_TYPE_ASSOCPLANESURFACEACTIONBODY,
   DWG_TYPE_ASSOCPOINTREFACTIONPARAM,
+  DWG_TYPE_ASSOCREFTABLEACTIONBODY,
   DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY,
   DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCROTATEDDIMACTIONBODY,
@@ -586,6 +593,14 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCVALUEDEPENDENCY,
   DWG_TYPE_ASSOCVARIABLE,
   DWG_TYPE_ASSOCVERTEXACTIONPARAM,
+  DWG_TYPE_ASSOCVIEWBORDERACTIONPARAM,
+  DWG_TYPE_ASSOCVIEWLABELACTIONPARAM,
+  DWG_TYPE_ASSOCVIEWREPACTIONBODY,
+  DWG_TYPE_ASSOCVIEWREPACTIONPARAM,
+  DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM,
+  DWG_TYPE_ASSOCVIEWREPHATCHMANAGER,
+  DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM,
+  DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM,
   DWG_TYPE_BASEPOINTPARAMETERENTITY,
   DWG_TYPE_BLKREFOBJECTCONTEXTDATA,
   DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER,
@@ -658,6 +673,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_FIELDLIST,
   DWG_TYPE_FLIPPARAMETERENTITY,
   DWG_TYPE_FLIPACTIONENTITY, // AcDbBlockFlipActionEntity,
+  DWG_TYPE_FUSIONBULLETIN,
   DWG_TYPE_GEODATA,
   DWG_TYPE_GEOMAPIMAGE,
   DWG_TYPE_GEOPOSITIONMARKER,
@@ -700,6 +716,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_MULTILEADER,
   DWG_TYPE_NAVISWORKSMODEL,
   DWG_TYPE_NAVISWORKSMODELDEF,
+  DWG_TYPE_NOTETEMPLATEDATA,
   DWG_TYPE_NPOCOLLECTION,
   DWG_TYPE_NURBSURFACE,
   DWG_TYPE_OBJECT_PTR,
@@ -725,6 +742,8 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_RADIMOBJECTCONTEXTDATA,
   DWG_TYPE_RAPIDRTRENDERSETTINGS,
   DWG_TYPE_RASTERVARIABLES,
+  DWG_TYPE_REDIRECTIONSSTREAM,
+  DWG_TYPE_REFERENCEDATA,
   DWG_TYPE_RENDERENTRY,
   DWG_TYPE_RENDERENVIRONMENT,
   DWG_TYPE_RENDERGLOBAL,
@@ -751,6 +770,8 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_SUNSTUDY,
   DWG_TYPE_SWEPTSURFACE,
   DWG_TYPE_SYMODELSPACEVIEWSELSET,
+  DWG_TYPE_SYNERGYBULLETIN,
+  DWG_TYPE_SYNERGYMAPPINGS,
   DWG_TYPE_SYSTEM_VAR_BASE,
   DWG_TYPE_TABLE,
   DWG_TYPE_TABLECONTENT,
@@ -9587,6 +9608,273 @@ typedef struct _dwg_object_ACMESTATEMGR
   //?
 } Dwg_Object_ACMESTATEMGR;
 
+/* The assoc classes and helper objects of AcModelDocObj, the model
+   documentation (drawing views of 3d models). Not yet seen in a drawing. */
+
+/* AcDbAssocActionParam, AcDbAssocSingleDependencyActionParam and
+   AcDbAssocObjectActionParam, as Dwg_Object_ASSOCOBJECTACTIONPARAM, for its
+   subclasses */
+#define ASSOCOBJECTACTIONPARAM_fields                                         \
+  ASSOCACTIONPARAM_fields;                                                    \
+  BITCODE_BL asdap_class_version; /*!< DXF 90 */                              \
+  BITCODE_H dep;                  /*!< DXF 330 */                             \
+  BITCODE_BS oap_class_version    /*!< DXF 90 */
+
+typedef struct _dwg_object_ASSOCVIEWREPACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONBODY_fields;
+  ASSOCPARAMBASEDACTIONBODY_fields;
+  BITCODE_BS class_version;   /*!< DXF 70, 0 or 1 */
+  BITCODE_H view_rep_id;      /*!< DXF 360 */
+  BITCODE_BL alignment_type;  /*!< DXF 90, only with class_version 0 */
+  BITCODE_BL flag;            /*!< DXF 90 */
+  BITCODE_BD alignment_angle; /*!< DXF 40, class_version 1 */
+} Dwg_Object_ASSOCVIEWREPACTIONBODY;
+
+typedef struct _dwg_object_ASSOCVIEWREPACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCOBJECTACTIONPARAM_fields;
+  BITCODE_BS class_version; /*!< DXF 70 */
+} Dwg_Object_ASSOCVIEWREPACTIONPARAM;
+
+typedef struct _dwg_object_ASSOCVIEWBORDERACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCOBJECTACTIONPARAM_fields;
+  BITCODE_BS class_version; /*!< DXF 70 */
+} Dwg_Object_ASSOCVIEWBORDERACTIONPARAM;
+
+typedef struct _dwg_object_ASSOCVIEWSYMBOLACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCOBJECTACTIONPARAM_fields;
+  BITCODE_BS class_version; /*!< DXF 70 */
+} Dwg_Object_ASSOCVIEWSYMBOLACTIONPARAM;
+
+typedef struct _dwg_object_ASSOCVIEWSTYLEACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCOBJECTACTIONPARAM_fields;
+  BITCODE_BS class_version; /*!< DXF 70 */
+} Dwg_Object_ASSOCVIEWSTYLEACTIONPARAM;
+
+typedef struct _dwg_object_ASSOCVIEWLABELACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCOBJECTACTIONPARAM_fields;
+  BITCODE_BS class_version;             /*!< DXF 70 */
+  BITCODE_BS attachment_point_override; /*!< DXF 70, the overridden label
+                                             properties */
+  BITCODE_2RD label_offset;             /*!< DXF 210 */
+  BITCODE_RC attachment_point;          /*!< DXF 280 */
+} Dwg_Object_ASSOCVIEWLABELACTIONPARAM;
+
+typedef struct _dwg_object_ASSOCVIEWREPHATCHACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCOBJECTACTIONPARAM_fields;
+  BITCODE_BS class_version;      /*!< DXF 70 */
+  BITCODE_3BD normal;            /*!< DXF 210 */
+  BITCODE_BL property_overrides; /*!< DXF 90 */
+  BITCODE_BL hatch_index;        /*!< DXF 90 */
+} Dwg_Object_ASSOCVIEWREPHATCHACTIONPARAM;
+
+typedef struct _dwg_ASSOCVIEWREPHATCHMANAGER_hatch
+{
+  struct _dwg_object_ASSOCVIEWREPHATCHMANAGER *parent;
+  BITCODE_BLL key;        /*!< DXF 160, or 91 and 92 */
+  BITCODE_BLL id;         /*!< DXF 160, or 91 and 92 */
+  BITCODE_BL num_hatches; /*!< DXF 90 */
+  BITCODE_H *hatches;     /*!< DXF 330 */
+} Dwg_ASSOCVIEWREPHATCHMANAGER_hatch;
+
+typedef struct _dwg_object_ASSOCVIEWREPHATCHMANAGER
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONPARAM_fields;
+  ASSOCCOMPOUNDACTIONPARAM_fields;
+  BITCODE_BS class_version;        /*!< DXF 70 */
+  BITCODE_BL num_view_rep_hatches; /*!< DXF 90 */
+  Dwg_ASSOCVIEWREPHATCHMANAGER_hatch *view_rep_hatches;
+} Dwg_Object_ASSOCVIEWREPHATCHMANAGER;
+
+typedef struct _dwg_object_ASSOCBALLOONACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONBODY_fields;
+  BITCODE_BS class_version; /*!< DXF 0 */
+  BITCODE_H mleader;        /*!< DXF 0 */
+  BITCODE_BLL num_ids;      /*!< DXF 0 */
+  BITCODE_BLL *ids;         /*!< DXF 0 */
+} Dwg_Object_ASSOCBALLOONACTIONBODY;
+
+/* AcDbAssocFdMLeaderActionBody, also for its subclasses */
+#define ASSOCFDMLEADERACTIONBODY_fields                                       \
+  ASSOCACTIONBODY_fields;                                                     \
+  BITCODE_BS class_version; /*!< DXF 0 */                                     \
+  BITCODE_H mleader;        /*!< DXF 0 */                                     \
+  BITCODE_BLL num_ids;      /*!< DXF 0 */                                     \
+  BITCODE_BLL *ids;         /*!< DXF 0 */                                     \
+  BITCODE_T bind_tag        /*!< DXF 0 */
+
+typedef struct _dwg_object_ASSOCFDMLEADERACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCFDMLEADERACTIONBODY_fields;
+} Dwg_Object_ASSOCFDMLEADERACTIONBODY;
+
+typedef struct _dwg_object_ASSOCBENDIDACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCFDMLEADERACTIONBODY_fields;
+} Dwg_Object_ASSOCBENDIDACTIONBODY;
+
+typedef struct _dwg_object_ASSOCBENDNODEACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCFDMLEADERACTIONBODY_fields;
+} Dwg_Object_ASSOCBENDNODEACTIONBODY;
+
+/* AcDbAssocRefTableActionBody, also for its subclasses */
+#define ASSOCREFTABLEACTIONBODY_fields                                        \
+  ASSOCACTIONBODY_fields;                                                     \
+  BITCODE_BS class_version; /*!< DXF 70 */                                    \
+  BITCODE_H table;          /*!< DXF 330 */                                   \
+  BITCODE_T name            /*!< DXF 1 */
+
+typedef struct _dwg_object_ASSOCREFTABLEACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCREFTABLEACTIONBODY_fields;
+} Dwg_Object_ASSOCREFTABLEACTIONBODY;
+
+typedef struct _dwg_object_ASSOCBENDTABLEACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCREFTABLEACTIONBODY_fields;
+} Dwg_Object_ASSOCBENDTABLEACTIONBODY;
+
+typedef struct _dwg_object_ASSOCPARTSLISTACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCREFTABLEACTIONBODY_fields;
+} Dwg_Object_ASSOCPARTSLISTACTIONBODY;
+
+typedef struct _dwg_SYNERGYMAPPINGS_view
+{
+  struct _dwg_object_SYNERGYMAPPINGS *parent;
+  BITCODE_BLL idw_view_id; /*!< DXF 160, or 91 and 92 */
+  BITCODE_H viewport_id;   /*!< DXF 330 */
+  BITCODE_H view_rep_id;   /*!< DXF 330 */
+} Dwg_SYNERGYMAPPINGS_view;
+
+typedef struct _dwg_SYNERGYMAPPINGS_sheet
+{
+  struct _dwg_object_SYNERGYMAPPINGS *parent;
+  BITCODE_BL idw_sheet_id;      /*!< DXF 90 */
+  BITCODE_H layout_id;          /*!< DXF 330 */
+  BITCODE_BL num_view_mappings; /*!< DXF 90 */
+  Dwg_SYNERGYMAPPINGS_view *view_mappings;
+} Dwg_SYNERGYMAPPINGS_sheet;
+
+typedef struct _dwg_SYNERGYMAPPINGS_layer
+{
+  struct _dwg_object_SYNERGYMAPPINGS *parent;
+  BITCODE_BS key;     /*!< DXF 90 */
+  BITCODE_H layer_id; /*!< DXF 330 */
+} Dwg_SYNERGYMAPPINGS_layer;
+
+/* The SY_MAPPINGS of the NOD */
+typedef struct _dwg_object_SYNERGYMAPPINGS
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BL num_sheet_mappings; /*!< DXF 90 */
+  Dwg_SYNERGYMAPPINGS_sheet *sheet_mappings;
+  BITCODE_BL num_layer_mappings; /*!< DXF 90 */
+  Dwg_SYNERGYMAPPINGS_layer *layer_mappings;
+} Dwg_Object_SYNERGYMAPPINGS;
+
+typedef struct _dwg_NOTETEMPLATEDATA_text
+{
+  struct _dwg_object_NOTETEMPLATEDATA *parent;
+  BITCODE_BL template_type; /*!< DXF 90 */
+  BITCODE_T text;           /*!< DXF 1 */
+} Dwg_NOTETEMPLATEDATA_text;
+
+typedef struct _dwg_NOTETEMPLATEDATA_group
+{
+  struct _dwg_object_NOTETEMPLATEDATA *parent;
+  BITCODE_BL key;       /*!< DXF 90 */
+  BITCODE_BL num_texts; /*!< DXF 90 */
+  Dwg_NOTETEMPLATEDATA_text *texts;
+} Dwg_NOTETEMPLATEDATA_group;
+
+typedef struct _dwg_NOTETEMPLATEDATA_template
+{
+  struct _dwg_object_NOTETEMPLATEDATA *parent;
+  BITCODE_H key;         /*!< DXF 330 */
+  BITCODE_BL num_groups; /*!< DXF 90 */
+  Dwg_NOTETEMPLATEDATA_group *groups;
+} Dwg_NOTETEMPLATEDATA_template;
+
+/* The SY_NOTETEMPLATEDATA of the NOD */
+typedef struct _dwg_object_NOTETEMPLATEDATA
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BL unknown_28;    /*!< DXF 90 */
+  BITCODE_BL num_templates; /*!< DXF 90 */
+  Dwg_NOTETEMPLATEDATA_template *templates;
+} Dwg_Object_NOTETEMPLATEDATA;
+
+/* The SY_REDIRECTIONSSTREAM of the NOD */
+typedef struct _dwg_object_REDIRECTIONSSTREAM
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BS class_version; /*!< DXF 70 */
+  BITCODE_T text;           /*!< DXF 1 */
+  BITCODE_B flag;           /*!< DXF 290 */
+} Dwg_Object_REDIRECTIONSSTREAM;
+
+typedef struct _dwg_REFERENCEDATA_row
+{
+  struct _dwg_object_REFERENCEDATA *parent;
+  BITCODE_T text1; /*!< DXF 1 */
+  BITCODE_T text2; /*!< DXF 1 */
+  BITCODE_T text3; /*!< DXF 1 */
+} Dwg_REFERENCEDATA_row;
+
+typedef struct _dwg_REFERENCEDATA_table
+{
+  struct _dwg_object_REFERENCEDATA *parent;
+  BITCODE_T key;        /*!< DXF 1 */
+  BITCODE_BLL num_rows; /*!< DXF 160 */
+  Dwg_REFERENCEDATA_row *rows;
+} Dwg_REFERENCEDATA_table;
+
+/* The SY_REFERENCEDATA of the NOD */
+typedef struct _dwg_object_REFERENCEDATA
+{
+  struct _dwg_object_object *parent;
+  BITCODE_T name;         /*!< DXF 1 */
+  BITCODE_BLL value;      /*!< DXF 160 */
+  BITCODE_BLL num_tables; /*!< DXF 160 */
+  Dwg_REFERENCEDATA_table *tables;
+} Dwg_Object_REFERENCEDATA;
+
+/* without any data */
+typedef struct _dwg_object_FUSIONBULLETIN
+{
+  struct _dwg_object_object *parent;
+} Dwg_Object_FUSIONBULLETIN;
+
+/* without any data */
+typedef struct _dwg_object_SYNERGYBULLETIN
+{
+  struct _dwg_object_object *parent;
+} Dwg_Object_SYNERGYBULLETIN;
+
 typedef struct _dwg_object_CSACDOCUMENTOPTIONS
 {
   struct _dwg_object_object *parent;
@@ -12627,12 +12915,27 @@ typedef struct _dwg_object_object
     Dwg_Object_ANGDIMOBJECTCONTEXTDATA *ANGDIMOBJECTCONTEXTDATA;
     Dwg_Object_ANNOTSCALEOBJECTCONTEXTDATA *ANNOTSCALEOBJECTCONTEXTDATA;
     Dwg_Object_ASSOCARRAYMODIFYACTIONBODY *ASSOCARRAYMODIFYACTIONBODY;
+    Dwg_Object_ASSOCBALLOONACTIONBODY *ASSOCBALLOONACTIONBODY;
+    Dwg_Object_ASSOCBENDIDACTIONBODY *ASSOCBENDIDACTIONBODY;
+    Dwg_Object_ASSOCBENDNODEACTIONBODY *ASSOCBENDNODEACTIONBODY;
+    Dwg_Object_ASSOCBENDTABLEACTIONBODY *ASSOCBENDTABLEACTIONBODY;
     Dwg_Object_ASSOCEDGECHAMFERACTIONBODY *ASSOCEDGECHAMFERACTIONBODY;
     Dwg_Object_ASSOCEDGEFILLETACTIONBODY *ASSOCEDGEFILLETACTIONBODY;
+    Dwg_Object_ASSOCFDMLEADERACTIONBODY *ASSOCFDMLEADERACTIONBODY;
     Dwg_Object_ASSOCMLEADERACTIONBODY *ASSOCMLEADERACTIONBODY;
     Dwg_Object_ASSOCORDINATEDIMACTIONBODY *ASSOCORDINATEDIMACTIONBODY;
+    Dwg_Object_ASSOCPARTSLISTACTIONBODY *ASSOCPARTSLISTACTIONBODY;
+    Dwg_Object_ASSOCREFTABLEACTIONBODY *ASSOCREFTABLEACTIONBODY;
     Dwg_Object_ASSOCRESTOREENTITYSTATEACTIONBODY *ASSOCRESTOREENTITYSTATEACTIONBODY;
     Dwg_Object_ASSOCROTATEDDIMACTIONBODY *ASSOCROTATEDDIMACTIONBODY;
+    Dwg_Object_ASSOCVIEWBORDERACTIONPARAM *ASSOCVIEWBORDERACTIONPARAM;
+    Dwg_Object_ASSOCVIEWLABELACTIONPARAM *ASSOCVIEWLABELACTIONPARAM;
+    Dwg_Object_ASSOCVIEWREPACTIONBODY *ASSOCVIEWREPACTIONBODY;
+    Dwg_Object_ASSOCVIEWREPACTIONPARAM *ASSOCVIEWREPACTIONPARAM;
+    Dwg_Object_ASSOCVIEWREPHATCHACTIONPARAM *ASSOCVIEWREPHATCHACTIONPARAM;
+    Dwg_Object_ASSOCVIEWREPHATCHMANAGER *ASSOCVIEWREPHATCHMANAGER;
+    Dwg_Object_ASSOCVIEWSTYLEACTIONPARAM *ASSOCVIEWSTYLEACTIONPARAM;
+    Dwg_Object_ASSOCVIEWSYMBOLACTIONPARAM *ASSOCVIEWSYMBOLACTIONPARAM;
     Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_BLOCKPROPERTIESTABLEGRIP *BLOCKPROPERTIESTABLEGRIP;
     Dwg_Object_CENTERLINEACTIONBODY *CENTERLINEACTIONBODY;
@@ -12643,6 +12946,7 @@ typedef struct _dwg_object_object
     Dwg_Object_CURVEPATH *CURVEPATH;
     Dwg_Object_DMDIMOBJECTCONTEXTDATA *DMDIMOBJECTCONTEXTDATA;
     Dwg_Object_EDGEEXTENSIONACTIONBODY *EDGEEXTENSIONACTIONBODY;
+    Dwg_Object_FUSIONBULLETIN *FUSIONBULLETIN;
     Dwg_Object_IM_STATIC_MAN *IM_STATIC_MAN;
     Dwg_Object_LSCOMPOUNDCOMPONENT *LSCOMPOUNDCOMPONENT;
     Dwg_Object_LSDEFINITION *LSDEFINITION;
@@ -12653,14 +12957,19 @@ typedef struct _dwg_object_object
     Dwg_Object_MAPIAMMODULE *MAPIAMMODULE;
     Dwg_Object_MOTIONPATH *MOTIONPATH;
     Dwg_Object_NAVISWORKSMODELDEF *NAVISWORKSMODELDEF;
+    Dwg_Object_NOTETEMPLATEDATA *NOTETEMPLATEDATA;
     Dwg_Object_ORDDIMOBJECTCONTEXTDATA *ORDDIMOBJECTCONTEXTDATA;
     Dwg_Object_POINTPATH *POINTPATH;
     Dwg_Object_RADIMLGOBJECTCONTEXTDATA *RADIMLGOBJECTCONTEXTDATA;
     Dwg_Object_RADIMOBJECTCONTEXTDATA *RADIMOBJECTCONTEXTDATA;
     Dwg_Object_SMARTCENTERACTIONBODY *SMARTCENTERACTIONBODY;
     Dwg_Object_SMARTCENTERACTIONBODYBASE *SMARTCENTERACTIONBODYBASE;
+    Dwg_Object_REDIRECTIONSSTREAM *REDIRECTIONSSTREAM;
+    Dwg_Object_REFERENCEDATA *REFERENCEDATA;
     Dwg_Object_SUNSTUDY *SUNSTUDY;
     Dwg_Object_SYMODELSPACEVIEWSELSET *SYMODELSPACEVIEWSELSET;
+    Dwg_Object_SYNERGYBULLETIN *SYNERGYBULLETIN;
+    Dwg_Object_SYNERGYMAPPINGS *SYNERGYMAPPINGS;
     Dwg_Object_SYSTEM_VAR_BASE *SYSTEM_VAR_BASE;
     Dwg_Object_TVDEVICEPROPERTIES *TVDEVICEPROPERTIES;
     Dwg_Object_VIEWREPCUTDEFINITION *VIEWREPCUTDEFINITION;
@@ -15539,12 +15848,27 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ANGDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ANNOTSCALEOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCARRAYMODIFYACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCBALLOONACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCBENDIDACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCBENDNODEACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCBENDTABLEACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCEDGECHAMFERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCEDGEFILLETACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCFDMLEADERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCMLEADERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCORDINATEDIMACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCPARTSLISTACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCREFTABLEACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCRESTOREENTITYSTATEACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCROTATEDDIMACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWBORDERACTIONPARAM (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWLABELACTIONPARAM (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWREPACTIONBODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWREPACTIONPARAM (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWREPHATCHACTIONPARAM (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWREPHATCHMANAGER (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWSTYLEACTIONPARAM (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWSYMBOLACTIONPARAM (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLEGRIP (Dwg_Object *obj);
   EXPORT int dwg_setup_CENTERLINEACTIONBODY (Dwg_Object *obj);
@@ -15561,16 +15885,22 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_LSPOINTCOMPONENT (Dwg_Object *obj);
   EXPORT int dwg_setup_LSSTROKEPATTERNCOMPONENT (Dwg_Object *obj);
   EXPORT int dwg_setup_LSSYMBOLCOMPONENT (Dwg_Object *obj);
+  EXPORT int dwg_setup_FUSIONBULLETIN (Dwg_Object *obj);
   EXPORT int dwg_setup_MOTIONPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_NAVISWORKSMODELDEF (Dwg_Object *obj);
+  EXPORT int dwg_setup_NOTETEMPLATEDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ORDDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_POINTPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_RADIMLGOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_RADIMOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODYBASE (Dwg_Object *obj);
+  EXPORT int dwg_setup_REDIRECTIONSSTREAM (Dwg_Object *obj);
+  EXPORT int dwg_setup_REFERENCEDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_SUNSTUDY (Dwg_Object *obj);
   EXPORT int dwg_setup_SYMODELSPACEVIEWSELSET (Dwg_Object *obj);
+  EXPORT int dwg_setup_SYNERGYBULLETIN (Dwg_Object *obj);
+  EXPORT int dwg_setup_SYNERGYMAPPINGS (Dwg_Object *obj);
   EXPORT int dwg_setup_TVDEVICEPROPERTIES (Dwg_Object *obj);
   EXPORT int dwg_setup_VIEWREPCUTDEFINITION (Dwg_Object *obj);
   EXPORT int dwg_setup_VIEWREPDETAILDEFINITION (Dwg_Object *obj);
