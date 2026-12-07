@@ -1112,6 +1112,46 @@ static const Dwg_DYNAPI_field _dwg_ACIDCOMPLEXENTITY_fields[] = {
     1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_entity_ACIDVIEWARC: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ACIDVIEWARC_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ACIDVIEWARC, parent),
+    1,1,0, 0 },
+  { "viewport",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ACIDVIEWARC, viewport),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_ACIDVIEWCIRCLE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ACIDVIEWCIRCLE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ACIDVIEWCIRCLE, parent),
+    1,1,0, 0 },
+  { "viewport",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ACIDVIEWCIRCLE, viewport),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_ACIDVIEWELLIPSE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ACIDVIEWELLIPSE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ACIDVIEWELLIPSE, parent),
+    1,1,0, 0 },
+  { "viewport",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ACIDVIEWELLIPSE, viewport),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_ACIDVIEWLINE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ACIDVIEWLINE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ACIDVIEWLINE, parent),
+    1,1,0, 0 },
+  { "viewport",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ACIDVIEWLINE, viewport),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_ACIDVIEWSPLINE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ACIDVIEWSPLINE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ACIDVIEWSPLINE, parent),
+    1,1,0, 0 },
+  { "viewport",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ACIDVIEWSPLINE, viewport),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_entity_ACMBALLOON: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_ACMBALLOON_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ACMBALLOON, parent),
@@ -3178,6 +3218,78 @@ static const Dwg_DYNAPI_field _dwg_ARC_DIMENSION_fields[] = {
     1,0,0, 17 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCEXTERNALPERSSUBENTIDHOLDER_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, parent),
+    1,1,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, class_version),
+    0,0,0, 90 },
+  { "manager",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, manager),
+    1,0,0, 360 },
+  { "revision_guid_data1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, revision_guid_data1),
+    0,0,0, 90 },
+  { "revision_guid_data2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, revision_guid_data2),
+    0,0,0, 70 },
+  { "revision_guid_data3",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, revision_guid_data3),
+    0,0,0, 70 },
+  { "revision_guid_data4",	"RC", 8 * sizeof (BITCODE_RC),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, revision_guid_data4),
+    0,0,0, 280 },
+  { "has_transform",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, has_transform),
+    0,0,0, 290 },
+  { "transform",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER, transform),
+    1,1,0, 40 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, parent),
+    1,1,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, class_version),
+    0,0,0, 90 },
+  { "num_sources",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, num_sources),
+    0,0,0, 90 },
+  { "current_source_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, current_source_id),
+    0,0,0, 90 },
+  { "projection_provider",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, projection_provider),
+    1,0,0, 330 },
+  { "revision_guid_data1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, revision_guid_data1),
+    0,0,0, 90 },
+  { "revision_guid_data2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, revision_guid_data2),
+    0,0,0, 70 },
+  { "revision_guid_data3",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, revision_guid_data3),
+    0,0,0, 70 },
+  { "revision_guid_data4",	"RC", 8 * sizeof (BITCODE_RC),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, revision_guid_data4),
+    0,0,0, 280 },
+  { "has_transform3d",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, has_transform3d),
+    0,0,0, 290 },
+  { "transform3d",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, transform3d),
+    1,1,0, 40 },
+  { "has_transform",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, has_transform),
+    0,0,0, 290 },
+  { "transform",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, transform),
+    1,1,0, 40 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, parent),
+    1,1,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, class_version),
+    0,0,0, 90 },
+  { "ref",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, ref),
+    1,0,0, 330 },
+  { "id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, id),
+    0,0,0, 0 },
+  { "revision_guid_data1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, revision_guid_data1),
+    0,0,0, 90 },
+  { "revision_guid_data2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, revision_guid_data2),
+    0,0,0, 70 },
+  { "revision_guid_data3",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, revision_guid_data3),
+    0,0,0, 70 },
+  { "revision_guid_data4",	"RC", 8 * sizeof (BITCODE_RC),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, revision_guid_data4),
+    0,0,0, 280 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_entity_ATTDEF: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_ATTDEF_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ATTDEF, parent),
@@ -3342,6 +3454,48 @@ static const Dwg_DYNAPI_field _dwg_CIRCLE_fields[] = {
     0,0,0, 39 },
   { "extrusion",	"BE", sizeof (BITCODE_BE),  OFF (struct _dwg_entity_CIRCLE, extrusion),
     0,0,0, 210 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_DETAILBOUNDARY: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_DETAILBOUNDARY_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_DETAILBOUNDARY, parent),
+    1,1,0, 0 },
+  { "vs_class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_DETAILBOUNDARY, vs_class_version),
+    0,0,0, 70 },
+  { "symbol_style_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_DETAILBOUNDARY, symbol_style_id),
+    1,0,0, 340 },
+  { "scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, scale),
+    0,0,0, 40 },
+  { "owning_view_rep",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_DETAILBOUNDARY, owning_view_rep),
+    1,0,0, 330 },
+  { "sketch_tag",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_DETAILBOUNDARY, sketch_tag),
+    0,0,0, 70 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_DETAILBOUNDARY, class_version),
+    0,0,0, 70 },
+  { "model_edge_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_DETAILBOUNDARY, model_edge_type),
+    0,0,0, 280 },
+  { "boundary_type",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_entity_DETAILBOUNDARY, boundary_type),
+    0,0,0, 280 },
+  { "origin",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, origin),
+    1,0,0, 10 },
+  { "boundary_size",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_entity_DETAILBOUNDARY, boundary_size),
+    1,0,0, 10 },
+  { "identifier",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_entity_DETAILBOUNDARY, identifier),
+    1,1,1, 1 },
+  { "overridden_properties",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_DETAILBOUNDARY, overridden_properties),
+    0,0,0, 90 },
+  { "model_edge_origin",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, model_edge_origin),
+    1,0,0, 10 },
+  { "detail_view_scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, detail_view_scale),
+    0,0,0, 40 },
+  { "owning_view_scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, owning_view_scale),
+    0,0,0, 40 },
+  { "unknown_50",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, unknown_50),
+    1,0,0, 10 },
+  { "model_edge_direction",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_DETAILBOUNDARY, model_edge_direction),
+    1,0,0, 10 },
+  { "num_vertices",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_DETAILBOUNDARY, num_vertices),
+    0,0,0, 90 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_abstractentity_UNDERLAY: (sorted by offset) */
@@ -5672,6 +5826,30 @@ static const Dwg_DYNAPI_field _dwg_RTEXT_fields[] = {
     1,0,0, 7 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_entity_SECTIONLINE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_SECTIONLINE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_SECTIONLINE, parent),
+    1,1,0, 0 },
+  { "vs_class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SECTIONLINE, vs_class_version),
+    0,0,0, 70 },
+  { "symbol_style_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_SECTIONLINE, symbol_style_id),
+    1,0,0, 340 },
+  { "scale",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_SECTIONLINE, scale),
+    0,0,0, 40 },
+  { "owning_view_rep",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_SECTIONLINE, owning_view_rep),
+    1,0,0, 330 },
+  { "sketch_tag",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SECTIONLINE, sketch_tag),
+    0,0,0, 70 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SECTIONLINE, class_version),
+    0,0,0, 70 },
+  { "flags",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SECTIONLINE, flags),
+    0,0,0, 90 },
+  { "unknown_54",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SECTIONLINE, unknown_54),
+    0,0,0, 90 },
+  { "num_section_points",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SECTIONLINE, num_section_points),
+    0,0,0, 90 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_entity_SECTIONOBJECT: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_SECTIONOBJECT_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_SECTIONOBJECT, parent),
@@ -5808,6 +5986,80 @@ static const Dwg_DYNAPI_field _dwg_STDPART2D_fields[] = {
     1,1,0, 0 },
   { "am",	"Dwg_AmgStdPart", sizeof (Dwg_AmgStdPart),  OFF (struct _dwg_entity_STDPART2D, am),
     0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_entity_SURFACE: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_SURFACE_fields[] = {
+  { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_SURFACE, parent),
+    1,1,0, 0 },
+  { "acis_empty",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, acis_empty),
+    0,0,0, 290 },
+  { "unknown",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, unknown),
+    0,0,0, 0 },
+  { "version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SURFACE, version),
+    0,0,0, 70 },
+  { "num_blocks",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, num_blocks),
+    0,0,0, 0 },
+  { "block_size",	"BL*", sizeof (BITCODE_BL*),  OFF (struct _dwg_entity_SURFACE, block_size),
+    1,1,0, 0 },
+  { "encr_sat_data",	"char **", sizeof (char **),  OFF (struct _dwg_entity_SURFACE, encr_sat_data),
+    1,1,0, 1 },
+  { "sab_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, sab_size),
+    0,0,0, 0 },
+  { "acis_data",	"RC*", sizeof (BITCODE_RC*),  OFF (struct _dwg_entity_SURFACE, acis_data),
+    1,1,0, 0 },
+  { "wireframe_data_present",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, wireframe_data_present),
+    0,0,0, 0 },
+  { "point_present",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, point_present),
+    0,0,0, 0 },
+  { "point",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_SURFACE, point),
+    1,0,0, 0 },
+  { "isolines",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, isolines),
+    0,0,0, 0 },
+  { "isoline_present",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, isoline_present),
+    0,0,0, 0 },
+  { "num_wires",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, num_wires),
+    0,0,0, 0 },
+  { "wires",	"Dwg_3DSOLID_wire*", sizeof (Dwg_3DSOLID_wire*),  OFF (struct _dwg_entity_SURFACE, wires),
+    1,1,0, 0 },
+  { "num_silhouettes",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, num_silhouettes),
+    0,0,0, 0 },
+  { "silhouettes",	"Dwg_3DSOLID_silhouette*", sizeof (Dwg_3DSOLID_silhouette*),  OFF (struct _dwg_entity_SURFACE, silhouettes),
+    1,1,0, 0 },
+  { "_dxf_sab_converted",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, _dxf_sab_converted),
+    0,0,0, 0 },
+  { "acis_empty2",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, acis_empty2),
+    0,0,0, 0 },
+  { "extra_acis_data",	"struct _dwg_entity_3DSOLID*", sizeof (void *),  OFF (struct _dwg_entity_SURFACE, extra_acis_data),
+    1,1,0, 0 },
+  { "num_materials",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, num_materials),
+    0,0,0, 0 },
+  { "materials",	"Dwg_3DSOLID_material*", sizeof (Dwg_3DSOLID_material*),  OFF (struct _dwg_entity_SURFACE, materials),
+    1,1,0, 0 },
+  { "revision_guid",	"RC", 39 * sizeof (BITCODE_RC),  OFF (struct _dwg_entity_SURFACE, revision_guid),
+    0,0,0, 2 },
+  { "revision_major",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, revision_major),
+    0,0,0, 0 },
+  { "revision_minor1",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SURFACE, revision_minor1),
+    0,0,0, 0 },
+  { "revision_minor2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SURFACE, revision_minor2),
+    0,0,0, 0 },
+  { "revision_bytes",	"RC", 9 * sizeof (BITCODE_RC),  OFF (struct _dwg_entity_SURFACE, revision_bytes),
+    0,0,0, 0 },
+  { "num_visualstyles",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_SURFACE, num_visualstyles),
+    0,0,0, 0 },
+  { "visualstyles",	"Dwg_3DSOLID_visualstyle*", sizeof (Dwg_3DSOLID_visualstyle*),  OFF (struct _dwg_entity_SURFACE, visualstyles),
+    1,1,0, 0 },
+  { "history_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_SURFACE, history_id),
+    1,0,0, 350 },
+  { "has_revision_guid",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, has_revision_guid),
+    0,0,0, 0 },
+  { "acis_empty_bit",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_SURFACE, acis_empty_bit),
+    0,0,0, 0 },
+  { "u_isolines",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SURFACE, u_isolines),
+    0,0,0, 71 },
+  { "v_isolines",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_SURFACE, v_isolines),
+    0,0,0, 72 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_SWEPTSURFACE: (sorted by offset) */
@@ -15751,6 +16003,44 @@ static const Dwg_DYNAPI_field _dwg_ASSOCBLENDSURFACEACTIONBODY_fields[] = {
     1,0,0, 210 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_object_ASSOCBOOLOPERACTIONBODY: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCBOOLOPERACTIONBODY_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCBOOLOPERACTIONBODY, parent),
+    1,1,0, 0 },
+  { "aab_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCBOOLOPERACTIONBODY, aab_version),
+    0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCBOOLOPERACTIONBODY, class_version),
+    0,0,0, 90 },
+  { "bool_oper_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCBOOLOPERACTIONBODY, bool_oper_type),
+    0,0,0, 90 },
+  { "num_set0",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCBOOLOPERACTIONBODY, num_set0),
+    0,0,0, 90 },
+  { "num_set1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCBOOLOPERACTIONBODY, num_set1),
+    0,0,0, 90 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCCLONEANDPOSITIONENTITYACTIONBODY_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, parent),
+    1,1,0, 0 },
+  { "aab_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, aab_version),
+    0,0,0, 90 },
+  { "position_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, position_version),
+    0,0,0, 0 },
+  { "num_positioned_entity_deps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, num_positioned_entity_deps),
+    0,0,0, 0 },
+  { "positioned_entity_deps",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, positioned_entity_deps),
+    1,1,0, 0 },
+  { "is_mirror",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, is_mirror),
+    0,0,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, class_version),
+    0,0,0, 90 },
+  { "num_source_entity_deps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, num_source_entity_deps),
+    0,0,0, 0 },
+  { "source_entity_deps",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY, source_entity_deps),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_object_ASSOCCOMPOUNDACTIONPARAM: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_ASSOCCOMPOUNDACTIONPARAM_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCCOMPOUNDACTIONPARAM, parent),
@@ -15769,6 +16059,40 @@ static const Dwg_DYNAPI_field _dwg_ASSOCCOMPOUNDACTIONPARAM_fields[] = {
     0,0,0, 90 },
   { "params",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_ASSOCCOMPOUNDACTIONPARAM, params),
     1,1,0, 360 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCCOORDSYSTEMACTIONPARAM_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, parent),
+    1,1,0, 0 },
+  { "is_r2013",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, is_r2013),
+    0,0,0, 90 },
+  { "aap_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, aap_version),
+    0,0,0, 90 },
+  { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, name),
+    1,1,1, 1 },
+  { "acap_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, acap_version),
+    0,0,0, 90 },
+  { "bs1",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, bs1),
+    0,0,0, 90 },
+  { "num_params",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, num_params),
+    0,0,0, 90 },
+  { "params",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, params),
+    1,1,0, 360 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, class_version),
+    0,0,0, 90 },
+  { "has_coord_system",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, has_coord_system),
+    0,0,0, 0 },
+  { "coord_system",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, coord_system),
+    1,1,0, 0 },
+  { "has_evaluated_coord_system",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, has_evaluated_coord_system),
+    0,0,0, 0 },
+  { "evaluated_coord_system",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, evaluated_coord_system),
+    1,1,0, 0 },
+  { "has_object_coord_system",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, has_object_coord_system),
+    0,0,0, 0 },
+  { "object_coord_system",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM, object_coord_system),
+    1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_ASSOCDEPENDENCY: (sorted by offset) */
@@ -16045,6 +16369,28 @@ static const Dwg_DYNAPI_field _dwg_ASSOCGEOMDEPENDENCY_fields[] = {
     1,1,0, 0 },
   { "dependent_on_compound_object",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCGEOMDEPENDENCY, dependent_on_compound_object),
     0,0,0, 290 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY, parent),
+    1,1,0, 0 },
+  { "aab_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY, aab_version),
+    0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY, class_version),
+    0,0,0, 90 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCINVENTORPERSSUBENTIDMANAGER_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER, parent),
+    1,1,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER, class_version),
+    0,0,0, 90 },
+  { "view_rep_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER, view_rep_id),
+    1,0,0, 330 },
+  { "body_id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER, body_id),
+    0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_ASSOCLOFTEDSURFACEACTIONBODY: (sorted by offset) */
@@ -16367,6 +16713,22 @@ static const Dwg_DYNAPI_field _dwg_ASSOCPOINTREFACTIONPARAM_fields[] = {
     1,0,0, 330 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCPOSITIONENTITYACTIONBODY_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY, parent),
+    1,1,0, 0 },
+  { "aab_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY, aab_version),
+    0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY, class_version),
+    0,0,0, 90 },
+  { "num_positioned_entity_deps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY, num_positioned_entity_deps),
+    0,0,0, 0 },
+  { "positioned_entity_deps",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY, positioned_entity_deps),
+    1,1,0, 0 },
+  { "is_mirror",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY, is_mirror),
+    0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_object_ASSOCREFTABLEACTIONBODY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_ASSOCREFTABLEACTIONBODY_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCREFTABLEACTIONBODY, parent),
@@ -16446,6 +16808,62 @@ static const Dwg_DYNAPI_field _dwg_ASSOCSWEPTSURFACEACTIONBODY_fields[] = {
   { "pbsab_status",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCSWEPTSURFACEACTIONBODY, pbsab_status),
     0,0,0, 90 },
   { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCSWEPTSURFACEACTIONBODY, class_version),
+    0,0,0, 90 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCTRIMMINGBODYACTIONPARAM_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, parent),
+    1,1,0, 0 },
+  { "is_r2013",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, is_r2013),
+    0,0,0, 90 },
+  { "aap_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, aap_version),
+    0,0,0, 90 },
+  { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, name),
+    1,1,1, 1 },
+  { "asdap_class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, asdap_class_version),
+    0,0,0, 90 },
+  { "dep",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, dep),
+    1,0,0, 330 },
+  { "abap_class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, abap_class_version),
+    0,0,0, 90 },
+  { "has_body",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, has_body),
+    0,0,0, 290 },
+  { "afap_class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, afap_class_version),
+    0,0,0, 90 },
+  { "index",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, index),
+    0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, class_version),
+    0,0,0, 90 },
+  { "relation",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM, relation),
+    0,0,0, 280 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_ASSOCTRIMMINGPATHACTIONPARAM_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, parent),
+    1,1,0, 0 },
+  { "is_r2013",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, is_r2013),
+    0,0,0, 90 },
+  { "aap_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, aap_version),
+    0,0,0, 90 },
+  { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, name),
+    1,1,1, 1 },
+  { "acap_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, acap_version),
+    0,0,0, 90 },
+  { "bs1",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, bs1),
+    0,0,0, 90 },
+  { "num_params",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, num_params),
+    0,0,0, 90 },
+  { "params",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, params),
+    1,1,0, 360 },
+  { "apap_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, apap_version),
+    0,0,0, 90 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, class_version),
+    0,0,0, 90 },
+  { "proj_vector",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, proj_vector),
+    1,0,0, 10 },
+  { "relation",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM, relation),
     0,0,0, 90 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -19091,6 +19509,16 @@ static const Dwg_DYNAPI_field _dwg_GEODATA_fields[] = {
     0,0,0, 140 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_object_GEOMAPDEF: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_GEOMAPDEF_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_GEOMAPDEF, parent),
+    1,1,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_GEOMAPDEF, class_version),
+    0,0,0, 70 },
+  { "geomap",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_GEOMAPDEF, geomap),
+    1,0,0, 330 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_object_GRADIENT_BACKGROUND: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_GRADIENT_BACKGROUND_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_GRADIENT_BACKGROUND, parent),
@@ -19175,6 +19603,26 @@ static const Dwg_DYNAPI_field _dwg_IDBUFFER_fields[] = {
     0,0,0, 0 },
   { "obj_ids",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_IDBUFFER, obj_ids),
     1,1,0, 330 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_IDWSTREAM: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_IDWSTREAM_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_IDWSTREAM, parent),
+    1,1,0, 0 },
+  { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_IDWSTREAM, class_version),
+    0,0,0, 90 },
+  { "data_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_IDWSTREAM, data_size),
+    0,0,0, 90 },
+  { "data",	"TF", sizeof (BITCODE_TF),  OFF (struct _dwg_object_IDWSTREAM, data),
+    1,1,0, 310 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_IDWVERSION: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_IDWVERSION_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_IDWVERSION, parent),
+    1,1,0, 0 },
+  { "version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_IDWVERSION, version),
+    0,0,0, 90 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_IMAGEDEF: (sorted by offset) */
@@ -21269,6 +21717,88 @@ static const Dwg_DYNAPI_field _dwg_VIEW_fields[] = {
     0,0,0, 0 },
   { "unknown_r11",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_VIEW, unknown_r11),
     0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_object_VIEWREP: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_fields[] = {
+  { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_VIEWREP, parent),
+    1,1,0, 0 },
+  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_VIEWREP, class_version),
+    0,0,0, 90 },
+  { "view_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, view_type),
+    0,0,0, 90 },
+  { "inherit_view_style",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, inherit_view_style),
+    0,0,0, 90 },
+  { "reference_edge_line_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, reference_edge_line_type),
+    0,0,0, 90 },
+  { "automatic_scale",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, automatic_scale),
+    0,0,0, 90 },
+  { "label",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_VIEWREP, label),
+    1,1,1, 1 },
+  { "dpi_resolution_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, dpi_resolution_type),
+    0,0,0, 90 },
+  { "projection_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, projection_type),
+    0,0,0, 90 },
+  { "design_view",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_VIEWREP, design_view),
+    1,1,1, 1 },
+  { "inventor_drawing_view_id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_object_VIEWREP, inventor_drawing_view_id),
+    0,0,0, 0 },
+  { "has_logical",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_VIEWREP, has_logical),
+    0,0,0, 290 },
+  { "num_body_instance_reps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, num_body_instance_reps),
+    0,0,0, 90 },
+  { "body_instance_reps",	"Dwg_VIEWREP_bodyinstancerep*", sizeof (Dwg_VIEWREP_bodyinstancerep*),  OFF (struct _dwg_object_VIEWREP, body_instance_reps),
+    1,1,0, 0 },
+  { "view_block_reference",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, view_block_reference),
+    1,0,0, 330 },
+  { "view_border_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, view_border_id),
+    1,0,0, 330 },
+  { "source_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, source_id),
+    1,0,0, 340 },
+  { "orientation_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, orientation_id),
+    1,0,0, 360 },
+  { "orientation_def_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, orientation_def_id),
+    1,0,0, 360 },
+  { "image_entity_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, image_entity_id),
+    1,0,0, 330 },
+  { "image_viewport_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, image_viewport_id),
+    1,0,0, 330 },
+  { "local_view_base_point",	"2RD", sizeof (BITCODE_2RD),  OFF (struct _dwg_object_VIEWREP, local_view_base_point),
+    1,0,0, 10 },
+  { "local_rotation_angle",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_object_VIEWREP, local_rotation_angle),
+    0,0,0, 40 },
+  { "sel_set_obj_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, sel_set_obj_id),
+    1,0,0, 340 },
+  { "has_sketch_manager",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_VIEWREP, has_sketch_manager),
+    0,0,0, 290 },
+  { "last_sketch_tag",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_VIEWREP, last_sketch_tag),
+    0,0,0, 70 },
+  { "sketch_owning_view_rep",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, sketch_owning_view_rep),
+    1,0,0, 330 },
+  { "sketch_block_reference",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, sketch_block_reference),
+    1,0,0, 330 },
+  { "num_sketches",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, num_sketches),
+    0,0,0, 90 },
+  { "sketches",	"Dwg_VIEWREP_sketch*", sizeof (Dwg_VIEWREP_sketch*),  OFF (struct _dwg_object_VIEWREP, sketches),
+    1,1,0, 0 },
+  { "num_cut_definitions",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, num_cut_definitions),
+    0,0,0, 90 },
+  { "cut_definitions",	"H*", sizeof (BITCODE_H*),  OFF (struct _dwg_object_VIEWREP, cut_definitions),
+    1,1,0, 360 },
+  { "has_body_manager",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_VIEWREP, has_body_manager),
+    0,0,0, 290 },
+  { "body_manager_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, body_manager_id),
+    1,0,0, 330 },
+  { "num_bodies",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, num_bodies),
+    0,0,0, 90 },
+  { "bodies",	"Dwg_VIEWREP_bodyref*", sizeof (Dwg_VIEWREP_bodyref*),  OFF (struct _dwg_object_VIEWREP, bodies),
+    1,1,0, 0 },
+  { "num_body_overrides",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, num_body_overrides),
+    0,0,0, 90 },
+  { "body_overrides",	"Dwg_VIEWREP_bodyoverride*", sizeof (Dwg_VIEWREP_bodyoverride*),  OFF (struct _dwg_object_VIEWREP, body_overrides),
+    1,1,0, 0 },
+  { "view_style_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_VIEWREP, view_style_id),
+    1,0,0, 340 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_VIEWREPCUTDEFINITION: (sorted by offset) */
@@ -64294,6 +64824,138 @@ static const Dwg_DYNAPI_field _dwg_VIEWREPMODELSPACESOURCE_pathnode_fields[] = {
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_VIEWREP_bodyinstancerep: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_bodyinstancerep_fields[] = {
+  { "parent",	"struct _dwg_object_VIEWREP*", sizeof (void *),  OFF (struct _dwg_VIEWREP_bodyinstancerep, parent),
+    1,1,0, 0 },
+  { "id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_VIEWREP_bodyinstancerep, id),
+    0,0,0, 0 },
+  { "guid_data1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_bodyinstancerep, guid_data1),
+    0,0,0, 0 },
+  { "guid_data2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_VIEWREP_bodyinstancerep, guid_data2),
+    0,0,0, 0 },
+  { "guid_data3",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_VIEWREP_bodyinstancerep, guid_data3),
+    0,0,0, 0 },
+  { "guid_data4",	"RC", 8 * sizeof (BITCODE_RC),  OFF (struct _dwg_VIEWREP_bodyinstancerep, guid_data4),
+    0,0,0, 0 },
+  { "flags",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_VIEWREP_bodyinstancerep, flags),
+    0,0,0, 280 },
+  { "transform",	"BD*", sizeof (BITCODE_BD*),  OFF (struct _dwg_VIEWREP_bodyinstancerep, transform),
+    1,1,0, 40 },
+  { "num_occ_path",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_bodyinstancerep, num_occ_path),
+    0,0,0, 0 },
+  { "occ_path",	"BLL*", sizeof (BITCODE_BLL*),  OFF (struct _dwg_VIEWREP_bodyinstancerep, occ_path),
+    1,1,0, 0 },
+  { "num_feature_reps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_bodyinstancerep, num_feature_reps),
+    0,0,0, 90 },
+  { "feature_reps",	"Dwg_VIEWREP_featurerep*", sizeof (Dwg_VIEWREP_featurerep*),  OFF (struct _dwg_VIEWREP_bodyinstancerep, feature_reps),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_bodyoverride: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_bodyoverride_fields[] = {
+  { "parent",	"struct _dwg_object_VIEWREP*", sizeof (void *),  OFF (struct _dwg_VIEWREP_bodyoverride, parent),
+    1,1,0, 0 },
+  { "id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_VIEWREP_bodyoverride, id),
+    0,0,0, 0 },
+  { "flags",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_bodyoverride, flags),
+    0,0,0, 90 },
+  { "num_occ_path",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_bodyoverride, num_occ_path),
+    0,0,0, 0 },
+  { "occ_path",	"BLL*", sizeof (BITCODE_BLL*),  OFF (struct _dwg_VIEWREP_bodyoverride, occ_path),
+    1,1,0, 0 },
+  { "has_object",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_VIEWREP_bodyoverride, has_object),
+    0,0,0, 290 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_bodyref: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_bodyref_fields[] = {
+  { "parent",	"struct _dwg_object_VIEWREP*", sizeof (void *),  OFF (struct _dwg_VIEWREP_bodyref, parent),
+    1,1,0, 0 },
+  { "id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_VIEWREP_bodyref, id),
+    0,0,0, 0 },
+  { "ref",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_VIEWREP_bodyref, ref),
+    1,0,0, 330 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_edgeentity: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_edgeentity_fields[] = {
+  { "parent",	"struct _dwg_VIEWREP_edgerep*", sizeof (void *),  OFF (struct _dwg_VIEWREP_edgeentity, parent),
+    1,1,0, 0 },
+  { "entity",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_VIEWREP_edgeentity, entity),
+    1,0,0, 0 },
+  { "flag",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_VIEWREP_edgeentity, flag),
+    0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_edgerep: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_edgerep_fields[] = {
+  { "parent",	"struct _dwg_VIEWREP_featurerep*", sizeof (void *),  OFF (struct _dwg_VIEWREP_edgerep, parent),
+    1,1,0, 0 },
+  { "id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_edgerep, id),
+    0,0,0, 90 },
+  { "edge_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_edgerep, edge_type),
+    0,0,0, 90 },
+  { "num_view_entities",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_edgerep, num_view_entities),
+    0,0,0, 90 },
+  { "view_entities",	"Dwg_VIEWREP_edgeentity*", sizeof (Dwg_VIEWREP_edgeentity*),  OFF (struct _dwg_VIEWREP_edgerep, view_entities),
+    1,1,0, 0 },
+  { "edge_feature_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_edgerep, edge_feature_type),
+    0,0,0, 90 },
+  { "has_full_edge_curve",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_VIEWREP_edgerep, has_full_edge_curve),
+    0,0,0, 290 },
+  { "has_thread_info",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_VIEWREP_edgerep, has_thread_info),
+    0,0,0, 290 },
+  { "thread_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_edgerep, thread_id),
+    0,0,0, 90 },
+  { "num_thread_pairs",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_edgerep, num_thread_pairs),
+    0,0,0, 90 },
+  { "thread_pairs",	"Dwg_VIEWREP_threadpair*", sizeof (Dwg_VIEWREP_threadpair*),  OFF (struct _dwg_VIEWREP_edgerep, thread_pairs),
+    1,1,0, 0 },
+  { "thread_point",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_VIEWREP_edgerep, thread_point),
+    1,0,0, 10 },
+  { "thread_direction",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_VIEWREP_edgerep, thread_direction),
+    1,0,0, 10 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_featurerep: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_featurerep_fields[] = {
+  { "parent",	"struct _dwg_VIEWREP_bodyinstancerep*", sizeof (void *),  OFF (struct _dwg_VIEWREP_featurerep, parent),
+    1,1,0, 0 },
+  { "id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_featurerep, id),
+    0,0,0, 90 },
+  { "num_edge_reps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_featurerep, num_edge_reps),
+    0,0,0, 90 },
+  { "edge_reps",	"Dwg_VIEWREP_edgerep*", sizeof (Dwg_VIEWREP_edgerep*),  OFF (struct _dwg_VIEWREP_featurerep, edge_reps),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_sketch: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_sketch_fields[] = {
+  { "parent",	"struct _dwg_object_VIEWREP*", sizeof (void *),  OFF (struct _dwg_VIEWREP_sketch, parent),
+    1,1,0, 0 },
+  { "classname",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_VIEWREP_sketch, classname),
+    1,1,1, 1 },
+  { "sketch_tag",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_VIEWREP_sketch, sketch_tag),
+    0,0,0, 70 },
+  { "symbol_obj_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_VIEWREP_sketch, symbol_obj_id),
+    1,0,0, 0 },
+  { "child_view_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_VIEWREP_sketch, child_view_id),
+    1,0,0, 0 },
+  { "definition_entity_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_VIEWREP_sketch, definition_entity_id),
+    1,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_VIEWREP_threadpair: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_VIEWREP_threadpair_fields[] = {
+  { "parent",	"struct _dwg_VIEWREP_edgerep*", sizeof (void *),  OFF (struct _dwg_VIEWREP_threadpair, parent),
+    1,1,0, 0 },
+  { "first",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_threadpair, first),
+    0,0,0, 0 },
+  { "second",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_VIEWREP_threadpair, second),
+    0,0,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef union _dwg_MLEADER_Content: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_MLEADER_Content_fields[] = {
   { "txt",	"Dwg_MLEADER_Content_MText", sizeof (Dwg_MLEADER_Content_MText),  OFF (union _dwg_MLEADER_Content, txt),
@@ -64452,78 +65114,78 @@ struct _name_subclass_fields {
  */
 static const struct _name_type_fields dwg_name_types[] = {
   { "3DFACE", DWG_TYPE__3DFACE /*(28)*/, _dwg_3DFACE_fields, sizeof (struct _dwg_entity_3DFACE) },	/* 0 */
-  { "3DLINE", DWG_TYPE__3DLINE /*(812)*/, _dwg_3DLINE_fields, sizeof (struct _dwg_entity_3DLINE) },	/* 1 */
+  { "3DLINE", DWG_TYPE__3DLINE /*(821)*/, _dwg_3DLINE_fields, sizeof (struct _dwg_entity_3DLINE) },	/* 1 */
   { "3DSOLID", DWG_TYPE__3DSOLID /*(38)*/, _dwg_3DSOLID_fields, sizeof (struct _dwg_entity_3DSOLID) },	/* 2 */
-  { "ABSHDRAWINGSETTINGS", DWG_TYPE_ABSHDRAWINGSETTINGS /*(817)*/, NULL, 0 },	/* 3 */
-  { "ACAECUSTOBJ", DWG_TYPE_ACAECUSTOBJ /*(818)*/, NULL, 0 },	/* 4 */
-  { "ACAEEEMGROBJ", DWG_TYPE_ACAEEEMGROBJ /*(819)*/, NULL, 0 },	/* 5 */
-  { "ACAMCOMP", DWG_TYPE_ACAMCOMP /*(820)*/, _dwg_ACAMCOMP_fields, sizeof (struct _dwg_object_ACAMCOMP) },	/* 6 */
-  { "ACAMCOMPDEF", DWG_TYPE_ACAMCOMPDEF /*(821)*/, _dwg_ACAMCOMPDEF_fields, sizeof (struct _dwg_object_ACAMCOMPDEF) },	/* 7 */
-  { "ACAMCOMPDEFMGR", DWG_TYPE_ACAMCOMPDEFMGR /*(822)*/, _dwg_ACAMCOMPDEFMGR_fields, sizeof (struct _dwg_object_ACAMCOMPDEFMGR) },	/* 8 */
-  { "ACAMCOMPENT", DWG_TYPE_ACAMCOMPENT /*(823)*/, _dwg_ACAMCOMPENT_fields, sizeof (struct _dwg_entity_ACAMCOMPENT) },	/* 9 */
-  { "ACAMCOMPENTCLONE", DWG_TYPE_ACAMCOMPENTCLONE /*(824)*/, _dwg_ACAMCOMPENTCLONE_fields, sizeof (struct _dwg_entity_ACAMCOMPENTCLONE) },	/* 10 */
-  { "ACAMCONTEXT", DWG_TYPE_ACAMCONTEXT /*(825)*/, _dwg_ACAMCONTEXT_fields, sizeof (struct _dwg_object_ACAMCONTEXT) },	/* 11 */
-  { "ACAMCONTEXTMODELER", DWG_TYPE_ACAMCONTEXTMODELER /*(826)*/, _dwg_ACAMCONTEXTMODELER_fields, sizeof (struct _dwg_object_ACAMCONTEXTMODELER) },	/* 12 */
-  { "ACAMGBOMSTANDARDANSI", DWG_TYPE_ACAMGBOMSTANDARDANSI /*(827)*/, _dwg_ACAMGBOMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDANSI) },	/* 13 */
-  { "ACAMGBOMSTANDARDBSI", DWG_TYPE_ACAMGBOMSTANDARDBSI /*(828)*/, _dwg_ACAMGBOMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDBSI) },	/* 14 */
-  { "ACAMGBOMSTANDARDCSN", DWG_TYPE_ACAMGBOMSTANDARDCSN /*(829)*/, _dwg_ACAMGBOMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDCSN) },	/* 15 */
-  { "ACAMGBOMSTANDARDDIN", DWG_TYPE_ACAMGBOMSTANDARDDIN /*(830)*/, _dwg_ACAMGBOMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDDIN) },	/* 16 */
-  { "ACAMGBOMSTANDARDGB", DWG_TYPE_ACAMGBOMSTANDARDGB /*(831)*/, _dwg_ACAMGBOMSTANDARDGB_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDGB) },	/* 17 */
-  { "ACAMGBOMSTANDARDGOST", DWG_TYPE_ACAMGBOMSTANDARDGOST /*(832)*/, _dwg_ACAMGBOMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDGOST) },	/* 18 */
-  { "ACAMGBOMSTANDARDISO", DWG_TYPE_ACAMGBOMSTANDARDISO /*(833)*/, _dwg_ACAMGBOMSTANDARDISO_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDISO) },	/* 19 */
-  { "ACAMGBOMSTANDARDJIS", DWG_TYPE_ACAMGBOMSTANDARDJIS /*(834)*/, _dwg_ACAMGBOMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDJIS) },	/* 20 */
-  { "ACAMGDIMSTD", DWG_TYPE_ACAMGDIMSTD /*(835)*/, _dwg_ACAMGDIMSTD_fields, sizeof (struct _dwg_object_ACAMGDIMSTD) },	/* 21 */
-  { "ACAMGFILTERDAT", DWG_TYPE_ACAMGFILTERDAT /*(836)*/, _dwg_ACAMGFILTERDAT_fields, sizeof (struct _dwg_object_ACAMGFILTERDAT) },	/* 22 */
-  { "ACAMGFILTEREDHOLECHART", DWG_TYPE_ACAMGFILTEREDHOLECHART /*(837)*/, _dwg_ACAMGFILTEREDHOLECHART_fields, sizeof (struct _dwg_object_ACAMGFILTEREDHOLECHART) },	/* 23 */
-  { "ACAMGHOLECHARTCOMPLETETABLE", DWG_TYPE_ACAMGHOLECHARTCOMPLETETABLE /*(838)*/, _dwg_ACAMGHOLECHARTCOMPLETETABLE_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTCOMPLETETABLE) },	/* 24 */
-  { "ACAMGHOLECHARTORIGIN", DWG_TYPE_ACAMGHOLECHARTORIGIN /*(839)*/, _dwg_ACAMGHOLECHARTORIGIN_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTORIGIN) },	/* 25 */
-  { "ACAMGHOLECHARTOVERVIEWTABLE", DWG_TYPE_ACAMGHOLECHARTOVERVIEWTABLE /*(840)*/, _dwg_ACAMGHOLECHARTOVERVIEWTABLE_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTOVERVIEWTABLE) },	/* 26 */
-  { "ACAMGHOLECHARTPOINT", DWG_TYPE_ACAMGHOLECHARTPOINT /*(841)*/, _dwg_ACAMGHOLECHARTPOINT_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTPOINT) },	/* 27 */
-  { "ACAMGHOLECHARTSTANDARDANSI", DWG_TYPE_ACAMGHOLECHARTSTANDARDANSI /*(842)*/, _dwg_ACAMGHOLECHARTSTANDARDANSI_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDANSI) },	/* 28 */
-  { "ACAMGHOLECHARTSTANDARDBSI", DWG_TYPE_ACAMGHOLECHARTSTANDARDBSI /*(843)*/, _dwg_ACAMGHOLECHARTSTANDARDBSI_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDBSI) },	/* 29 */
-  { "ACAMGHOLECHARTSTANDARDCSN", DWG_TYPE_ACAMGHOLECHARTSTANDARDCSN /*(844)*/, _dwg_ACAMGHOLECHARTSTANDARDCSN_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDCSN) },	/* 30 */
-  { "ACAMGHOLECHARTSTANDARDDIN", DWG_TYPE_ACAMGHOLECHARTSTANDARDDIN /*(845)*/, _dwg_ACAMGHOLECHARTSTANDARDDIN_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDDIN) },	/* 31 */
-  { "ACAMGHOLECHARTSTANDARDGB", DWG_TYPE_ACAMGHOLECHARTSTANDARDGB /*(846)*/, _dwg_ACAMGHOLECHARTSTANDARDGB_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDGB) },	/* 32 */
-  { "ACAMGHOLECHARTSTANDARDGOST", DWG_TYPE_ACAMGHOLECHARTSTANDARDGOST /*(847)*/, _dwg_ACAMGHOLECHARTSTANDARDGOST_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDGOST) },	/* 33 */
-  { "ACAMGHOLECHARTSTANDARDISO", DWG_TYPE_ACAMGHOLECHARTSTANDARDISO /*(848)*/, _dwg_ACAMGHOLECHARTSTANDARDISO_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDISO) },	/* 34 */
-  { "ACAMGHOLECHARTSTANDARDJIS", DWG_TYPE_ACAMGHOLECHARTSTANDARDJIS /*(849)*/, _dwg_ACAMGHOLECHARTSTANDARDJIS_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDJIS) },	/* 35 */
-  { "ACAMGHOLECHARTSTDCSN", DWG_TYPE_ACAMGHOLECHARTSTDCSN /*(850)*/, NULL, 0 },	/* 36 */
-  { "ACAMGHOLECHARTSTDDIN", DWG_TYPE_ACAMGHOLECHARTSTDDIN /*(851)*/, NULL, 0 },	/* 37 */
-  { "ACAMGHOLECHARTSTDISO", DWG_TYPE_ACAMGHOLECHARTSTDISO /*(852)*/, NULL, 0 },	/* 38 */
-  { "ACAMGLAYSTD", DWG_TYPE_ACAMGLAYSTD /*(853)*/, _dwg_ACAMGLAYSTD_fields, sizeof (struct _dwg_object_ACAMGLAYSTD) },	/* 39 */
-  { "ACAMGRCOMPDEF", DWG_TYPE_ACAMGRCOMPDEF /*(854)*/, _dwg_ACAMGRCOMPDEF_fields, sizeof (struct _dwg_object_ACAMGRCOMPDEF) },	/* 40 */
-  { "ACAMGRCOMPDEFSET", DWG_TYPE_ACAMGRCOMPDEFSET /*(855)*/, NULL, 0 },	/* 41 */
-  { "ACAMGTITLESTD", DWG_TYPE_ACAMGTITLESTD /*(856)*/, _dwg_ACAMGTITLESTD_fields, sizeof (struct _dwg_object_ACAMGTITLESTD) },	/* 42 */
-  { "ACAMMVDBACKUPOBJECT", DWG_TYPE_ACAMMVDBACKUPOBJECT /*(857)*/, NULL, 0 },	/* 43 */
-  { "ACAMPROJECT", DWG_TYPE_ACAMPROJECT /*(858)*/, _dwg_ACAMPROJECT_fields, sizeof (struct _dwg_object_ACAMPROJECT) },	/* 44 */
-  { "ACAMSHAFTCOMPDEF", DWG_TYPE_ACAMSHAFTCOMPDEF /*(859)*/, _dwg_ACAMSHAFTCOMPDEF_fields, sizeof (struct _dwg_object_ACAMSHAFTCOMPDEF) },	/* 45 */
-  { "ACAMSTDPCOMPDEF", DWG_TYPE_ACAMSTDPCOMPDEF /*(860)*/, _dwg_ACAMSTDPCOMPDEF_fields, sizeof (struct _dwg_object_ACAMSTDPCOMPDEF) },	/* 46 */
-  { "ACAMWBLOCKTEMPENTS", DWG_TYPE_ACAMWBLOCKTEMPENTS /*(861)*/, NULL, 0 },	/* 47 */
-  { "ACARRAYJIGENTITY", DWG_TYPE_ACARRAYJIGENTITY /*(862)*/, NULL, 0 },	/* 48 */
-  { "ACCMCONTEXT", DWG_TYPE_ACCMCONTEXT /*(863)*/, _dwg_ACCMCONTEXT_fields, sizeof (struct _dwg_object_ACCMCONTEXT) },	/* 49 */
-  { "ACDBCIRCARCRES", DWG_TYPE_ACDBCIRCARCRES /*(864)*/, _dwg_ACDBCIRCARCRES_fields, sizeof (struct _dwg_object_ACDBCIRCARCRES) },	/* 50 */
-  { "ACDBCYLINDERRES", DWG_TYPE_ACDBCYLINDERRES /*(865)*/, _dwg_ACDBCYLINDERRES_fields, sizeof (struct _dwg_object_ACDBCYLINDERRES) },	/* 51 */
-  { "ACDBDATTGTRES", DWG_TYPE_ACDBDATTGTRES /*(866)*/, _dwg_ACDBDATTGTRES_fields, sizeof (struct _dwg_object_ACDBDATTGTRES) },	/* 52 */
-  { "ACDBDIMENSIONRES", DWG_TYPE_ACDBDIMENSIONRES /*(867)*/, _dwg_ACDBDIMENSIONRES_fields, sizeof (struct _dwg_object_ACDBDIMENSIONRES) },	/* 53 */
-  { "ACDBELLIPSERES", DWG_TYPE_ACDBELLIPSERES /*(868)*/, _dwg_ACDBELLIPSERES_fields, sizeof (struct _dwg_object_ACDBELLIPSERES) },	/* 54 */
-  { "ACDBENTITYCACHE", DWG_TYPE_ACDBENTITYCACHE /*(869)*/, NULL, 0 },	/* 55 */
-  { "ACDBFCFRES", DWG_TYPE_ACDBFCFRES /*(870)*/, _dwg_ACDBFCFRES_fields, sizeof (struct _dwg_object_ACDBFCFRES) },	/* 56 */
-  { "ACDBLINERES", DWG_TYPE_ACDBLINERES /*(871)*/, _dwg_ACDBLINERES_fields, sizeof (struct _dwg_object_ACDBLINERES) },	/* 57 */
-  { "ACDBNURBCURVERES", DWG_TYPE_ACDBNURBCURVERES /*(872)*/, _dwg_ACDBNURBCURVERES_fields, sizeof (struct _dwg_object_ACDBNURBCURVERES) },	/* 58 */
-  { "ACDBOPPOLYLINERES", DWG_TYPE_ACDBOPPOLYLINERES /*(873)*/, _dwg_ACDBOPPOLYLINERES_fields, sizeof (struct _dwg_object_ACDBOPPOLYLINERES) },	/* 59 */
-  { "ACDBPOINTRES", DWG_TYPE_ACDBPOINTRES /*(874)*/, _dwg_ACDBPOINTRES_fields, sizeof (struct _dwg_object_ACDBPOINTRES) },	/* 60 */
-  { "ACDBPOLYLINERES", DWG_TYPE_ACDBPOLYLINERES /*(875)*/, _dwg_ACDBPOLYLINERES_fields, sizeof (struct _dwg_object_ACDBPOLYLINERES) },	/* 61 */
-  { "ACDBRESOBJECT", DWG_TYPE_ACDBRESOBJECT /*(876)*/, _dwg_ACDBRESOBJECT_fields, sizeof (struct _dwg_object_ACDBRESOBJECT) },	/* 62 */
-  { "ACDBSOLCIRCARCRES", DWG_TYPE_ACDBSOLCIRCARCRES /*(877)*/, _dwg_ACDBSOLCIRCARCRES_fields, sizeof (struct _dwg_object_ACDBSOLCIRCARCRES) },	/* 63 */
-  { "ACDBSOLELLIPEDGERES", DWG_TYPE_ACDBSOLELLIPEDGERES /*(878)*/, _dwg_ACDBSOLELLIPEDGERES_fields, sizeof (struct _dwg_object_ACDBSOLELLIPEDGERES) },	/* 64 */
-  { "ACDBSOLLINEDGRES", DWG_TYPE_ACDBSOLLINEDGRES /*(879)*/, _dwg_ACDBSOLLINEDGRES_fields, sizeof (struct _dwg_object_ACDBSOLLINEDGRES) },	/* 65 */
-  { "ACDBSOLPLANERES", DWG_TYPE_ACDBSOLPLANERES /*(880)*/, _dwg_ACDBSOLPLANERES_fields, sizeof (struct _dwg_object_ACDBSOLPLANERES) },	/* 66 */
-  { "ACDBSOLSPLINEEDGERES", DWG_TYPE_ACDBSOLSPLINEEDGERES /*(881)*/, _dwg_ACDBSOLSPLINEEDGERES_fields, sizeof (struct _dwg_object_ACDBSOLSPLINEEDGERES) },	/* 67 */
-  { "ACDBSTDPARTRES_ARC", DWG_TYPE_ACDBSTDPARTRES_ARC /*(882)*/, _dwg_ACDBSTDPARTRES_ARC_fields, sizeof (struct _dwg_object_ACDBSTDPARTRES_ARC) },	/* 68 */
-  { "ACDBSTDPARTRES_LINE", DWG_TYPE_ACDBSTDPARTRES_LINE /*(883)*/, _dwg_ACDBSTDPARTRES_LINE_fields, sizeof (struct _dwg_object_ACDBSTDPARTRES_LINE) },	/* 69 */
-  { "ACDB_HATCHSCALECONTEXTDATA_CLASS", DWG_TYPE_ACDB_HATCHSCALECONTEXTDATA_CLASS /*(884)*/, NULL, 0 },	/* 70 */
-  { "ACDB_HATCHVIEWCONTEXTDATA_CLASS", DWG_TYPE_ACDB_HATCHVIEWCONTEXTDATA_CLASS /*(885)*/, NULL, 0 },	/* 71 */
-  { "ACDB_PROXY_ENTITY_DATA", DWG_TYPE_ACDB_PROXY_ENTITY_DATA /*(886)*/, NULL, 0 },	/* 72 */
+  { "ABSHDRAWINGSETTINGS", DWG_TYPE_ABSHDRAWINGSETTINGS /*(826)*/, NULL, 0 },	/* 3 */
+  { "ACAECUSTOBJ", DWG_TYPE_ACAECUSTOBJ /*(827)*/, NULL, 0 },	/* 4 */
+  { "ACAEEEMGROBJ", DWG_TYPE_ACAEEEMGROBJ /*(828)*/, NULL, 0 },	/* 5 */
+  { "ACAMCOMP", DWG_TYPE_ACAMCOMP /*(829)*/, _dwg_ACAMCOMP_fields, sizeof (struct _dwg_object_ACAMCOMP) },	/* 6 */
+  { "ACAMCOMPDEF", DWG_TYPE_ACAMCOMPDEF /*(830)*/, _dwg_ACAMCOMPDEF_fields, sizeof (struct _dwg_object_ACAMCOMPDEF) },	/* 7 */
+  { "ACAMCOMPDEFMGR", DWG_TYPE_ACAMCOMPDEFMGR /*(831)*/, _dwg_ACAMCOMPDEFMGR_fields, sizeof (struct _dwg_object_ACAMCOMPDEFMGR) },	/* 8 */
+  { "ACAMCOMPENT", DWG_TYPE_ACAMCOMPENT /*(832)*/, _dwg_ACAMCOMPENT_fields, sizeof (struct _dwg_entity_ACAMCOMPENT) },	/* 9 */
+  { "ACAMCOMPENTCLONE", DWG_TYPE_ACAMCOMPENTCLONE /*(833)*/, _dwg_ACAMCOMPENTCLONE_fields, sizeof (struct _dwg_entity_ACAMCOMPENTCLONE) },	/* 10 */
+  { "ACAMCONTEXT", DWG_TYPE_ACAMCONTEXT /*(834)*/, _dwg_ACAMCONTEXT_fields, sizeof (struct _dwg_object_ACAMCONTEXT) },	/* 11 */
+  { "ACAMCONTEXTMODELER", DWG_TYPE_ACAMCONTEXTMODELER /*(835)*/, _dwg_ACAMCONTEXTMODELER_fields, sizeof (struct _dwg_object_ACAMCONTEXTMODELER) },	/* 12 */
+  { "ACAMGBOMSTANDARDANSI", DWG_TYPE_ACAMGBOMSTANDARDANSI /*(836)*/, _dwg_ACAMGBOMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDANSI) },	/* 13 */
+  { "ACAMGBOMSTANDARDBSI", DWG_TYPE_ACAMGBOMSTANDARDBSI /*(837)*/, _dwg_ACAMGBOMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDBSI) },	/* 14 */
+  { "ACAMGBOMSTANDARDCSN", DWG_TYPE_ACAMGBOMSTANDARDCSN /*(838)*/, _dwg_ACAMGBOMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDCSN) },	/* 15 */
+  { "ACAMGBOMSTANDARDDIN", DWG_TYPE_ACAMGBOMSTANDARDDIN /*(839)*/, _dwg_ACAMGBOMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDDIN) },	/* 16 */
+  { "ACAMGBOMSTANDARDGB", DWG_TYPE_ACAMGBOMSTANDARDGB /*(840)*/, _dwg_ACAMGBOMSTANDARDGB_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDGB) },	/* 17 */
+  { "ACAMGBOMSTANDARDGOST", DWG_TYPE_ACAMGBOMSTANDARDGOST /*(841)*/, _dwg_ACAMGBOMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDGOST) },	/* 18 */
+  { "ACAMGBOMSTANDARDISO", DWG_TYPE_ACAMGBOMSTANDARDISO /*(842)*/, _dwg_ACAMGBOMSTANDARDISO_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDISO) },	/* 19 */
+  { "ACAMGBOMSTANDARDJIS", DWG_TYPE_ACAMGBOMSTANDARDJIS /*(843)*/, _dwg_ACAMGBOMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACAMGBOMSTANDARDJIS) },	/* 20 */
+  { "ACAMGDIMSTD", DWG_TYPE_ACAMGDIMSTD /*(844)*/, _dwg_ACAMGDIMSTD_fields, sizeof (struct _dwg_object_ACAMGDIMSTD) },	/* 21 */
+  { "ACAMGFILTERDAT", DWG_TYPE_ACAMGFILTERDAT /*(845)*/, _dwg_ACAMGFILTERDAT_fields, sizeof (struct _dwg_object_ACAMGFILTERDAT) },	/* 22 */
+  { "ACAMGFILTEREDHOLECHART", DWG_TYPE_ACAMGFILTEREDHOLECHART /*(846)*/, _dwg_ACAMGFILTEREDHOLECHART_fields, sizeof (struct _dwg_object_ACAMGFILTEREDHOLECHART) },	/* 23 */
+  { "ACAMGHOLECHARTCOMPLETETABLE", DWG_TYPE_ACAMGHOLECHARTCOMPLETETABLE /*(847)*/, _dwg_ACAMGHOLECHARTCOMPLETETABLE_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTCOMPLETETABLE) },	/* 24 */
+  { "ACAMGHOLECHARTORIGIN", DWG_TYPE_ACAMGHOLECHARTORIGIN /*(848)*/, _dwg_ACAMGHOLECHARTORIGIN_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTORIGIN) },	/* 25 */
+  { "ACAMGHOLECHARTOVERVIEWTABLE", DWG_TYPE_ACAMGHOLECHARTOVERVIEWTABLE /*(849)*/, _dwg_ACAMGHOLECHARTOVERVIEWTABLE_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTOVERVIEWTABLE) },	/* 26 */
+  { "ACAMGHOLECHARTPOINT", DWG_TYPE_ACAMGHOLECHARTPOINT /*(850)*/, _dwg_ACAMGHOLECHARTPOINT_fields, sizeof (struct _dwg_entity_ACAMGHOLECHARTPOINT) },	/* 27 */
+  { "ACAMGHOLECHARTSTANDARDANSI", DWG_TYPE_ACAMGHOLECHARTSTANDARDANSI /*(851)*/, _dwg_ACAMGHOLECHARTSTANDARDANSI_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDANSI) },	/* 28 */
+  { "ACAMGHOLECHARTSTANDARDBSI", DWG_TYPE_ACAMGHOLECHARTSTANDARDBSI /*(852)*/, _dwg_ACAMGHOLECHARTSTANDARDBSI_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDBSI) },	/* 29 */
+  { "ACAMGHOLECHARTSTANDARDCSN", DWG_TYPE_ACAMGHOLECHARTSTANDARDCSN /*(853)*/, _dwg_ACAMGHOLECHARTSTANDARDCSN_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDCSN) },	/* 30 */
+  { "ACAMGHOLECHARTSTANDARDDIN", DWG_TYPE_ACAMGHOLECHARTSTANDARDDIN /*(854)*/, _dwg_ACAMGHOLECHARTSTANDARDDIN_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDDIN) },	/* 31 */
+  { "ACAMGHOLECHARTSTANDARDGB", DWG_TYPE_ACAMGHOLECHARTSTANDARDGB /*(855)*/, _dwg_ACAMGHOLECHARTSTANDARDGB_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDGB) },	/* 32 */
+  { "ACAMGHOLECHARTSTANDARDGOST", DWG_TYPE_ACAMGHOLECHARTSTANDARDGOST /*(856)*/, _dwg_ACAMGHOLECHARTSTANDARDGOST_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDGOST) },	/* 33 */
+  { "ACAMGHOLECHARTSTANDARDISO", DWG_TYPE_ACAMGHOLECHARTSTANDARDISO /*(857)*/, _dwg_ACAMGHOLECHARTSTANDARDISO_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDISO) },	/* 34 */
+  { "ACAMGHOLECHARTSTANDARDJIS", DWG_TYPE_ACAMGHOLECHARTSTANDARDJIS /*(858)*/, _dwg_ACAMGHOLECHARTSTANDARDJIS_fields, sizeof (struct _dwg_object_ACAMGHOLECHARTSTANDARDJIS) },	/* 35 */
+  { "ACAMGHOLECHARTSTDCSN", DWG_TYPE_ACAMGHOLECHARTSTDCSN /*(859)*/, NULL, 0 },	/* 36 */
+  { "ACAMGHOLECHARTSTDDIN", DWG_TYPE_ACAMGHOLECHARTSTDDIN /*(860)*/, NULL, 0 },	/* 37 */
+  { "ACAMGHOLECHARTSTDISO", DWG_TYPE_ACAMGHOLECHARTSTDISO /*(861)*/, NULL, 0 },	/* 38 */
+  { "ACAMGLAYSTD", DWG_TYPE_ACAMGLAYSTD /*(862)*/, _dwg_ACAMGLAYSTD_fields, sizeof (struct _dwg_object_ACAMGLAYSTD) },	/* 39 */
+  { "ACAMGRCOMPDEF", DWG_TYPE_ACAMGRCOMPDEF /*(863)*/, _dwg_ACAMGRCOMPDEF_fields, sizeof (struct _dwg_object_ACAMGRCOMPDEF) },	/* 40 */
+  { "ACAMGRCOMPDEFSET", DWG_TYPE_ACAMGRCOMPDEFSET /*(864)*/, NULL, 0 },	/* 41 */
+  { "ACAMGTITLESTD", DWG_TYPE_ACAMGTITLESTD /*(865)*/, _dwg_ACAMGTITLESTD_fields, sizeof (struct _dwg_object_ACAMGTITLESTD) },	/* 42 */
+  { "ACAMMVDBACKUPOBJECT", DWG_TYPE_ACAMMVDBACKUPOBJECT /*(866)*/, NULL, 0 },	/* 43 */
+  { "ACAMPROJECT", DWG_TYPE_ACAMPROJECT /*(867)*/, _dwg_ACAMPROJECT_fields, sizeof (struct _dwg_object_ACAMPROJECT) },	/* 44 */
+  { "ACAMSHAFTCOMPDEF", DWG_TYPE_ACAMSHAFTCOMPDEF /*(868)*/, _dwg_ACAMSHAFTCOMPDEF_fields, sizeof (struct _dwg_object_ACAMSHAFTCOMPDEF) },	/* 45 */
+  { "ACAMSTDPCOMPDEF", DWG_TYPE_ACAMSTDPCOMPDEF /*(869)*/, _dwg_ACAMSTDPCOMPDEF_fields, sizeof (struct _dwg_object_ACAMSTDPCOMPDEF) },	/* 46 */
+  { "ACAMWBLOCKTEMPENTS", DWG_TYPE_ACAMWBLOCKTEMPENTS /*(870)*/, NULL, 0 },	/* 47 */
+  { "ACARRAYJIGENTITY", DWG_TYPE_ACARRAYJIGENTITY /*(871)*/, NULL, 0 },	/* 48 */
+  { "ACCMCONTEXT", DWG_TYPE_ACCMCONTEXT /*(872)*/, _dwg_ACCMCONTEXT_fields, sizeof (struct _dwg_object_ACCMCONTEXT) },	/* 49 */
+  { "ACDBCIRCARCRES", DWG_TYPE_ACDBCIRCARCRES /*(873)*/, _dwg_ACDBCIRCARCRES_fields, sizeof (struct _dwg_object_ACDBCIRCARCRES) },	/* 50 */
+  { "ACDBCYLINDERRES", DWG_TYPE_ACDBCYLINDERRES /*(874)*/, _dwg_ACDBCYLINDERRES_fields, sizeof (struct _dwg_object_ACDBCYLINDERRES) },	/* 51 */
+  { "ACDBDATTGTRES", DWG_TYPE_ACDBDATTGTRES /*(875)*/, _dwg_ACDBDATTGTRES_fields, sizeof (struct _dwg_object_ACDBDATTGTRES) },	/* 52 */
+  { "ACDBDIMENSIONRES", DWG_TYPE_ACDBDIMENSIONRES /*(876)*/, _dwg_ACDBDIMENSIONRES_fields, sizeof (struct _dwg_object_ACDBDIMENSIONRES) },	/* 53 */
+  { "ACDBELLIPSERES", DWG_TYPE_ACDBELLIPSERES /*(877)*/, _dwg_ACDBELLIPSERES_fields, sizeof (struct _dwg_object_ACDBELLIPSERES) },	/* 54 */
+  { "ACDBENTITYCACHE", DWG_TYPE_ACDBENTITYCACHE /*(878)*/, NULL, 0 },	/* 55 */
+  { "ACDBFCFRES", DWG_TYPE_ACDBFCFRES /*(879)*/, _dwg_ACDBFCFRES_fields, sizeof (struct _dwg_object_ACDBFCFRES) },	/* 56 */
+  { "ACDBLINERES", DWG_TYPE_ACDBLINERES /*(880)*/, _dwg_ACDBLINERES_fields, sizeof (struct _dwg_object_ACDBLINERES) },	/* 57 */
+  { "ACDBNURBCURVERES", DWG_TYPE_ACDBNURBCURVERES /*(881)*/, _dwg_ACDBNURBCURVERES_fields, sizeof (struct _dwg_object_ACDBNURBCURVERES) },	/* 58 */
+  { "ACDBOPPOLYLINERES", DWG_TYPE_ACDBOPPOLYLINERES /*(882)*/, _dwg_ACDBOPPOLYLINERES_fields, sizeof (struct _dwg_object_ACDBOPPOLYLINERES) },	/* 59 */
+  { "ACDBPOINTRES", DWG_TYPE_ACDBPOINTRES /*(883)*/, _dwg_ACDBPOINTRES_fields, sizeof (struct _dwg_object_ACDBPOINTRES) },	/* 60 */
+  { "ACDBPOLYLINERES", DWG_TYPE_ACDBPOLYLINERES /*(884)*/, _dwg_ACDBPOLYLINERES_fields, sizeof (struct _dwg_object_ACDBPOLYLINERES) },	/* 61 */
+  { "ACDBRESOBJECT", DWG_TYPE_ACDBRESOBJECT /*(885)*/, _dwg_ACDBRESOBJECT_fields, sizeof (struct _dwg_object_ACDBRESOBJECT) },	/* 62 */
+  { "ACDBSOLCIRCARCRES", DWG_TYPE_ACDBSOLCIRCARCRES /*(886)*/, _dwg_ACDBSOLCIRCARCRES_fields, sizeof (struct _dwg_object_ACDBSOLCIRCARCRES) },	/* 63 */
+  { "ACDBSOLELLIPEDGERES", DWG_TYPE_ACDBSOLELLIPEDGERES /*(887)*/, _dwg_ACDBSOLELLIPEDGERES_fields, sizeof (struct _dwg_object_ACDBSOLELLIPEDGERES) },	/* 64 */
+  { "ACDBSOLLINEDGRES", DWG_TYPE_ACDBSOLLINEDGRES /*(888)*/, _dwg_ACDBSOLLINEDGRES_fields, sizeof (struct _dwg_object_ACDBSOLLINEDGRES) },	/* 65 */
+  { "ACDBSOLPLANERES", DWG_TYPE_ACDBSOLPLANERES /*(889)*/, _dwg_ACDBSOLPLANERES_fields, sizeof (struct _dwg_object_ACDBSOLPLANERES) },	/* 66 */
+  { "ACDBSOLSPLINEEDGERES", DWG_TYPE_ACDBSOLSPLINEEDGERES /*(890)*/, _dwg_ACDBSOLSPLINEEDGERES_fields, sizeof (struct _dwg_object_ACDBSOLSPLINEEDGERES) },	/* 67 */
+  { "ACDBSTDPARTRES_ARC", DWG_TYPE_ACDBSTDPARTRES_ARC /*(891)*/, _dwg_ACDBSTDPARTRES_ARC_fields, sizeof (struct _dwg_object_ACDBSTDPARTRES_ARC) },	/* 68 */
+  { "ACDBSTDPARTRES_LINE", DWG_TYPE_ACDBSTDPARTRES_LINE /*(892)*/, _dwg_ACDBSTDPARTRES_LINE_fields, sizeof (struct _dwg_object_ACDBSTDPARTRES_LINE) },	/* 69 */
+  { "ACDB_HATCHSCALECONTEXTDATA_CLASS", DWG_TYPE_ACDB_HATCHSCALECONTEXTDATA_CLASS /*(893)*/, NULL, 0 },	/* 70 */
+  { "ACDB_HATCHVIEWCONTEXTDATA_CLASS", DWG_TYPE_ACDB_HATCHVIEWCONTEXTDATA_CLASS /*(894)*/, NULL, 0 },	/* 71 */
+  { "ACDB_PROXY_ENTITY_DATA", DWG_TYPE_ACDB_PROXY_ENTITY_DATA /*(895)*/, NULL, 0 },	/* 72 */
   { "ACDMBODYINSTANCEDATA", DWG_TYPE_ACDMBODYINSTANCEDATA /*(501)*/, _dwg_ACDMBODYINSTANCEDATA_fields, sizeof (struct _dwg_object_ACDMBODYINSTANCEDATA) },	/* 73 */
   { "ACDMDISPLAYATTRIBS", DWG_TYPE_ACDMDISPLAYATTRIBS /*(502)*/, _dwg_ACDMDISPLAYATTRIBS_fields, sizeof (struct _dwg_object_ACDMDISPLAYATTRIBS) },	/* 74 */
   { "ACDMPARTVIEWDATA", DWG_TYPE_ACDMPARTVIEWDATA /*(503)*/, _dwg_ACDMPARTVIEWDATA_fields, sizeof (struct _dwg_object_ACDMPARTVIEWDATA) },	/* 75 */
@@ -64535,8 +65197,8 @@ static const struct _name_type_fields dwg_name_types[] = {
   { "ACDMVWEDSPLINE", DWG_TYPE_ACDMVWEDSPLINE /*(509)*/, _dwg_ACDMVWEDSPLINE_fields, sizeof (struct _dwg_entity_ACDMVWEDSPLINE) },	/* 81 */
   { "ACDSRECORD", DWG_TYPE_ACDSRECORD /*(500)*/, NULL, 0 },	/* 82 */
   { "ACDSSCHEMA", DWG_TYPE_ACDSSCHEMA /*(510)*/, NULL, 0 },	/* 83 */
-  { "ACGREFACADMASTER", DWG_TYPE_ACGREFACADMASTER /*(887)*/, _dwg_ACGREFACADMASTER_fields, sizeof (struct _dwg_object_ACGREFACADMASTER) },	/* 84 */
-  { "ACGREFMASTER", DWG_TYPE_ACGREFMASTER /*(888)*/, _dwg_ACGREFMASTER_fields, sizeof (struct _dwg_object_ACGREFMASTER) },	/* 85 */
+  { "ACGREFACADMASTER", DWG_TYPE_ACGREFACADMASTER /*(896)*/, _dwg_ACGREFACADMASTER_fields, sizeof (struct _dwg_object_ACGREFACADMASTER) },	/* 84 */
+  { "ACGREFMASTER", DWG_TYPE_ACGREFMASTER /*(897)*/, _dwg_ACGREFMASTER_fields, sizeof (struct _dwg_object_ACGREFMASTER) },	/* 85 */
   { "ACIDBLOCKREFERENCE", DWG_TYPE_ACIDBLOCKREFERENCE /*(511)*/, _dwg_INSERT_fields, sizeof (struct _dwg_entity_INSERT) },	/* 86 */
   { "ACIDCOMPLEXENTITY", DWG_TYPE_ACIDCOMPLEXENTITY /*(512)*/, _dwg_ACIDCOMPLEXENTITY_fields, sizeof (struct _dwg_entity_ACIDCOMPLEXENTITY) },	/* 87 */
   { "ACIDINTERNALVERSION", DWG_TYPE_ACIDINTERNALVERSION /*(513)*/, _dwg_ACIDINTERNALVERSION_fields, sizeof (struct _dwg_object_ACIDINTERNALVERSION) },	/* 88 */
@@ -64544,220 +65206,220 @@ static const struct _name_type_fields dwg_name_types[] = {
   { "ACIDOBJECTTONOTIFY", DWG_TYPE_ACIDOBJECTTONOTIFY /*(515)*/, _dwg_ACIDOBJECTTONOTIFY_fields, sizeof (struct _dwg_object_ACIDOBJECTTONOTIFY) },	/* 90 */
   { "ACIDSTREAM", DWG_TYPE_ACIDSTREAM /*(516)*/, _dwg_ACIDSTREAM_fields, sizeof (struct _dwg_object_ACIDSTREAM) },	/* 91 */
   { "ACIDVERSION", DWG_TYPE_ACIDVERSION /*(517)*/, _dwg_ACIDVERSION_fields, sizeof (struct _dwg_object_ACIDVERSION) },	/* 92 */
-  { "ACIDVIEWARC", DWG_TYPE_ACIDVIEWARC /*(889)*/, NULL, 0 },	/* 93 */
-  { "ACIDVIEWCIRCLE", DWG_TYPE_ACIDVIEWCIRCLE /*(890)*/, NULL, 0 },	/* 94 */
-  { "ACIDVIEWELLIPSE", DWG_TYPE_ACIDVIEWELLIPSE /*(891)*/, NULL, 0 },	/* 95 */
-  { "ACIDVIEWLINE", DWG_TYPE_ACIDVIEWLINE /*(892)*/, NULL, 0 },	/* 96 */
-  { "ACIDVIEWSPLINE", DWG_TYPE_ACIDVIEWSPLINE /*(893)*/, NULL, 0 },	/* 97 */
-  { "ACIMDBLSTATICVAR", DWG_TYPE_ACIMDBLSTATICVAR /*(894)*/, _dwg_ACIMDBLSTATICVAR_fields, sizeof (struct _dwg_object_ACIMDBLSTATICVAR) },	/* 98 */
-  { "ACIMINTSTATICVAR", DWG_TYPE_ACIMINTSTATICVAR /*(895)*/, _dwg_ACIMINTSTATICVAR_fields, sizeof (struct _dwg_object_ACIMINTSTATICVAR) },	/* 99 */
-  { "ACIMINTSYSVAR", DWG_TYPE_ACIMINTSYSVAR /*(896)*/, _dwg_ACIMINTSYSVAR_fields, sizeof (struct _dwg_object_ACIMINTSYSVAR) },	/* 100 */
-  { "ACIMREALSYSVAR", DWG_TYPE_ACIMREALSYSVAR /*(897)*/, _dwg_ACIMREALSYSVAR_fields, sizeof (struct _dwg_object_ACIMREALSYSVAR) },	/* 101 */
-  { "ACIMSTATICVAR", DWG_TYPE_ACIMSTATICVAR /*(898)*/, _dwg_ACIMSTATICVAR_fields, sizeof (struct _dwg_object_ACIMSTATICVAR) },	/* 102 */
-  { "ACIMSTRSTATICVAR", DWG_TYPE_ACIMSTRSTATICVAR /*(899)*/, _dwg_ACIMSTRSTATICVAR_fields, sizeof (struct _dwg_object_ACIMSTRSTATICVAR) },	/* 103 */
-  { "ACIMSTRSYSVAR", DWG_TYPE_ACIMSTRSYSVAR /*(900)*/, _dwg_ACIMSTRSYSVAR_fields, sizeof (struct _dwg_object_ACIMSTRSYSVAR) },	/* 104 */
-  { "ACIMSYSVARMAN", DWG_TYPE_ACIMSYSVARMAN /*(901)*/, _dwg_ACIMSYSVARMAN_fields, sizeof (struct _dwg_object_ACIMSYSVARMAN) },	/* 105 */
-  { "ACMANOOTATIONVIEWSTANDARDANSI", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDANSI /*(902)*/, _dwg_ACMANOOTATIONVIEWSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDANSI) },	/* 106 */
-  { "ACMANOOTATIONVIEWSTANDARDBSI", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDBSI /*(903)*/, _dwg_ACMANOOTATIONVIEWSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDBSI) },	/* 107 */
-  { "ACMANOOTATIONVIEWSTANDARDCSN", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDCSN /*(904)*/, _dwg_ACMANOOTATIONVIEWSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDCSN) },	/* 108 */
-  { "ACMANOOTATIONVIEWSTANDARDDIN", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDDIN /*(905)*/, _dwg_ACMANOOTATIONVIEWSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDDIN) },	/* 109 */
-  { "ACMANOOTATIONVIEWSTANDARDGB", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDGB /*(906)*/, _dwg_ACMANOOTATIONVIEWSTANDARDGB_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDGB) },	/* 110 */
-  { "ACMANOOTATIONVIEWSTANDARDISO", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDISO /*(907)*/, _dwg_ACMANOOTATIONVIEWSTANDARDISO_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDISO) },	/* 111 */
-  { "ACMANOOTATIONVIEWSTANDARDJIS", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDJIS /*(908)*/, _dwg_ACMANOOTATIONVIEWSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDJIS) },	/* 112 */
-  { "ACMAPLEGENDDBOBJECT", DWG_TYPE_ACMAPLEGENDDBOBJECT /*(909)*/, NULL, 0 },	/* 113 */
-  { "ACMAPLEGENDITEMDBOBJECT", DWG_TYPE_ACMAPLEGENDITEMDBOBJECT /*(910)*/, NULL, 0 },	/* 114 */
-  { "ACMAPMAPVIEWPORTDBOBJECT", DWG_TYPE_ACMAPMAPVIEWPORTDBOBJECT /*(911)*/, NULL, 0 },	/* 115 */
-  { "ACMAPPRINTLAYOUTELEMENTDBOBJECTCONTAINER", DWG_TYPE_ACMAPPRINTLAYOUTELEMENTDBOBJECTCONTAINER /*(912)*/, NULL, 0 },	/* 116 */
-  { "ACMBALLOON", DWG_TYPE_ACMBALLOON /*(913)*/, _dwg_ACMBALLOON_fields, sizeof (struct _dwg_entity_ACMBALLOON) },	/* 117 */
-  { "ACMBOM", DWG_TYPE_ACMBOM /*(914)*/, _dwg_ACMBOM_fields, sizeof (struct _dwg_object_ACMBOM) },	/* 118 */
-  { "ACMBOMROW", DWG_TYPE_ACMBOMROW /*(915)*/, _dwg_ACMBOMROW_fields, sizeof (struct _dwg_object_ACMBOMROW) },	/* 119 */
-  { "ACMBOMROWSTRUCT", DWG_TYPE_ACMBOMROWSTRUCT /*(916)*/, _dwg_ACMBOMROWSTRUCT_fields, sizeof (struct _dwg_object_ACMBOMROWSTRUCT) },	/* 120 */
-  { "ACMBOMSTANDARDANSI", DWG_TYPE_ACMBOMSTANDARDANSI /*(917)*/, NULL, 0 },	/* 121 */
-  { "ACMBOMSTANDARDCSN", DWG_TYPE_ACMBOMSTANDARDCSN /*(918)*/, NULL, 0 },	/* 122 */
-  { "ACMBOMSTANDARDDIN", DWG_TYPE_ACMBOMSTANDARDDIN /*(919)*/, NULL, 0 },	/* 123 */
-  { "ACMBOMSTANDARDISO", DWG_TYPE_ACMBOMSTANDARDISO /*(920)*/, NULL, 0 },	/* 124 */
-  { "ACMCENTERLINESTANDARDANSI", DWG_TYPE_ACMCENTERLINESTANDARDANSI /*(921)*/, _dwg_ACMCENTERLINESTANDARDANSI_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDANSI) },	/* 125 */
-  { "ACMCENTERLINESTANDARDBSI", DWG_TYPE_ACMCENTERLINESTANDARDBSI /*(922)*/, _dwg_ACMCENTERLINESTANDARDBSI_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDBSI) },	/* 126 */
-  { "ACMCENTERLINESTANDARDCSN", DWG_TYPE_ACMCENTERLINESTANDARDCSN /*(923)*/, _dwg_ACMCENTERLINESTANDARDCSN_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDCSN) },	/* 127 */
-  { "ACMCENTERLINESTANDARDDIN", DWG_TYPE_ACMCENTERLINESTANDARDDIN /*(924)*/, _dwg_ACMCENTERLINESTANDARDDIN_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDDIN) },	/* 128 */
-  { "ACMCENTERLINESTANDARDGB", DWG_TYPE_ACMCENTERLINESTANDARDGB /*(925)*/, _dwg_ACMCENTERLINESTANDARDGB_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDGB) },	/* 129 */
-  { "ACMCENTERLINESTANDARDISO", DWG_TYPE_ACMCENTERLINESTANDARDISO /*(926)*/, _dwg_ACMCENTERLINESTANDARDISO_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDISO) },	/* 130 */
-  { "ACMCENTERLINESTANDARDJIS", DWG_TYPE_ACMCENTERLINESTANDARDJIS /*(927)*/, _dwg_ACMCENTERLINESTANDARDJIS_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDJIS) },	/* 131 */
-  { "ACMDATADICTIONARY", DWG_TYPE_ACMDATADICTIONARY /*(928)*/, _dwg_ACMDATADICTIONARY_fields, sizeof (struct _dwg_object_ACMDATADICTIONARY) },	/* 132 */
-  { "ACMDATAENTRY", DWG_TYPE_ACMDATAENTRY /*(929)*/, _dwg_ACMDATAENTRY_fields, sizeof (struct _dwg_object_ACMDATAENTRY) },	/* 133 */
-  { "ACMDATAENTRYBLOCK", DWG_TYPE_ACMDATAENTRYBLOCK /*(930)*/, _dwg_ACMDATAENTRYBLOCK_fields, sizeof (struct _dwg_object_ACMDATAENTRYBLOCK) },	/* 134 */
-  { "ACMDATAENTRYPART", DWG_TYPE_ACMDATAENTRYPART /*(931)*/, _dwg_ACMDATAENTRYPART_fields, sizeof (struct _dwg_object_ACMDATAENTRYPART) },	/* 135 */
-  { "ACMDATUMID", DWG_TYPE_ACMDATUMID /*(932)*/, _dwg_ACMDATUMID_fields, sizeof (struct _dwg_entity_ACMDATUMID) },	/* 136 */
-  { "ACMDATUMSTANDARDANSI", DWG_TYPE_ACMDATUMSTANDARDANSI /*(933)*/, _dwg_ACMDATUMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDANSI) },	/* 137 */
-  { "ACMDATUMSTANDARDBSI", DWG_TYPE_ACMDATUMSTANDARDBSI /*(934)*/, _dwg_ACMDATUMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDBSI) },	/* 138 */
-  { "ACMDATUMSTANDARDBSI2013", DWG_TYPE_ACMDATUMSTANDARDBSI2013 /*(935)*/, _dwg_ACMDATUMSTANDARDBSI2013_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDBSI2013) },	/* 139 */
-  { "ACMDATUMSTANDARDCSN", DWG_TYPE_ACMDATUMSTANDARDCSN /*(936)*/, _dwg_ACMDATUMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDCSN) },	/* 140 */
-  { "ACMDATUMSTANDARDCSN2013", DWG_TYPE_ACMDATUMSTANDARDCSN2013 /*(937)*/, _dwg_ACMDATUMSTANDARDCSN2013_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDCSN2013) },	/* 141 */
-  { "ACMDATUMSTANDARDDIN", DWG_TYPE_ACMDATUMSTANDARDDIN /*(938)*/, _dwg_ACMDATUMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDDIN) },	/* 142 */
-  { "ACMDATUMSTANDARDDIN2008", DWG_TYPE_ACMDATUMSTANDARDDIN2008 /*(939)*/, _dwg_ACMDATUMSTANDARDDIN2008_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDDIN2008) },	/* 143 */
-  { "ACMDATUMSTANDARDGB", DWG_TYPE_ACMDATUMSTANDARDGB /*(940)*/, _dwg_ACMDATUMSTANDARDGB_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDGB) },	/* 144 */
-  { "ACMDATUMSTANDARDGOST", DWG_TYPE_ACMDATUMSTANDARDGOST /*(941)*/, _dwg_ACMDATUMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDGOST) },	/* 145 */
-  { "ACMDATUMSTANDARDISO", DWG_TYPE_ACMDATUMSTANDARDISO /*(942)*/, _dwg_ACMDATUMSTANDARDISO_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDISO) },	/* 146 */
-  { "ACMDATUMSTANDARDISO2012", DWG_TYPE_ACMDATUMSTANDARDISO2012 /*(943)*/, _dwg_ACMDATUMSTANDARDISO2012_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDISO2012) },	/* 147 */
-  { "ACMDATUMSTANDARDJIS", DWG_TYPE_ACMDATUMSTANDARDJIS /*(944)*/, _dwg_ACMDATUMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDJIS) },	/* 148 */
-  { "ACMDATUMTARGET", DWG_TYPE_ACMDATUMTARGET /*(945)*/, _dwg_ACMDATUMTARGET_fields, sizeof (struct _dwg_entity_ACMDATUMTARGET) },	/* 149 */
-  { "ACMDETAILSTANDARDANSI", DWG_TYPE_ACMDETAILSTANDARDANSI /*(946)*/, _dwg_ACMDETAILSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDANSI) },	/* 150 */
-  { "ACMDETAILSTANDARDBSI", DWG_TYPE_ACMDETAILSTANDARDBSI /*(947)*/, _dwg_ACMDETAILSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDBSI) },	/* 151 */
-  { "ACMDETAILSTANDARDCSN", DWG_TYPE_ACMDETAILSTANDARDCSN /*(948)*/, _dwg_ACMDETAILSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDCSN) },	/* 152 */
-  { "ACMDETAILSTANDARDCUSTOM", DWG_TYPE_ACMDETAILSTANDARDCUSTOM /*(949)*/, _dwg_ACMDETAILSTANDARDCUSTOM_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDCUSTOM) },	/* 153 */
-  { "ACMDETAILSTANDARDDIN", DWG_TYPE_ACMDETAILSTANDARDDIN /*(950)*/, _dwg_ACMDETAILSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDDIN) },	/* 154 */
-  { "ACMDETAILSTANDARDGB", DWG_TYPE_ACMDETAILSTANDARDGB /*(951)*/, _dwg_ACMDETAILSTANDARDGB_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDGB) },	/* 155 */
-  { "ACMDETAILSTANDARDGOST", DWG_TYPE_ACMDETAILSTANDARDGOST /*(952)*/, _dwg_ACMDETAILSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDGOST) },	/* 156 */
-  { "ACMDETAILSTANDARDISO", DWG_TYPE_ACMDETAILSTANDARDISO /*(953)*/, _dwg_ACMDETAILSTANDARDISO_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDISO) },	/* 157 */
-  { "ACMDETAILSTANDARDJIS", DWG_TYPE_ACMDETAILSTANDARDJIS /*(954)*/, _dwg_ACMDETAILSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDJIS) },	/* 158 */
-  { "ACMDETAILTANDARDCUSTOM", DWG_TYPE_ACMDETAILTANDARDCUSTOM /*(955)*/, NULL, 0 },	/* 159 */
-  { "ACMDIMBREAKPERSREACTOR", DWG_TYPE_ACMDIMBREAKPERSREACTOR /*(956)*/, _dwg_ACMDIMBREAKPERSREACTOR_fields, sizeof (struct _dwg_object_ACMDIMBREAKPERSREACTOR) },	/* 160 */
+  { "ACIDVIEWARC", DWG_TYPE_ACIDVIEWARC /*(898)*/, _dwg_ACIDVIEWARC_fields, sizeof (struct _dwg_entity_ACIDVIEWARC) },	/* 93 */
+  { "ACIDVIEWCIRCLE", DWG_TYPE_ACIDVIEWCIRCLE /*(899)*/, _dwg_ACIDVIEWCIRCLE_fields, sizeof (struct _dwg_entity_ACIDVIEWCIRCLE) },	/* 94 */
+  { "ACIDVIEWELLIPSE", DWG_TYPE_ACIDVIEWELLIPSE /*(900)*/, _dwg_ACIDVIEWELLIPSE_fields, sizeof (struct _dwg_entity_ACIDVIEWELLIPSE) },	/* 95 */
+  { "ACIDVIEWLINE", DWG_TYPE_ACIDVIEWLINE /*(901)*/, _dwg_ACIDVIEWLINE_fields, sizeof (struct _dwg_entity_ACIDVIEWLINE) },	/* 96 */
+  { "ACIDVIEWSPLINE", DWG_TYPE_ACIDVIEWSPLINE /*(902)*/, _dwg_ACIDVIEWSPLINE_fields, sizeof (struct _dwg_entity_ACIDVIEWSPLINE) },	/* 97 */
+  { "ACIMDBLSTATICVAR", DWG_TYPE_ACIMDBLSTATICVAR /*(903)*/, _dwg_ACIMDBLSTATICVAR_fields, sizeof (struct _dwg_object_ACIMDBLSTATICVAR) },	/* 98 */
+  { "ACIMINTSTATICVAR", DWG_TYPE_ACIMINTSTATICVAR /*(904)*/, _dwg_ACIMINTSTATICVAR_fields, sizeof (struct _dwg_object_ACIMINTSTATICVAR) },	/* 99 */
+  { "ACIMINTSYSVAR", DWG_TYPE_ACIMINTSYSVAR /*(905)*/, _dwg_ACIMINTSYSVAR_fields, sizeof (struct _dwg_object_ACIMINTSYSVAR) },	/* 100 */
+  { "ACIMREALSYSVAR", DWG_TYPE_ACIMREALSYSVAR /*(906)*/, _dwg_ACIMREALSYSVAR_fields, sizeof (struct _dwg_object_ACIMREALSYSVAR) },	/* 101 */
+  { "ACIMSTATICVAR", DWG_TYPE_ACIMSTATICVAR /*(907)*/, _dwg_ACIMSTATICVAR_fields, sizeof (struct _dwg_object_ACIMSTATICVAR) },	/* 102 */
+  { "ACIMSTRSTATICVAR", DWG_TYPE_ACIMSTRSTATICVAR /*(908)*/, _dwg_ACIMSTRSTATICVAR_fields, sizeof (struct _dwg_object_ACIMSTRSTATICVAR) },	/* 103 */
+  { "ACIMSTRSYSVAR", DWG_TYPE_ACIMSTRSYSVAR /*(909)*/, _dwg_ACIMSTRSYSVAR_fields, sizeof (struct _dwg_object_ACIMSTRSYSVAR) },	/* 104 */
+  { "ACIMSYSVARMAN", DWG_TYPE_ACIMSYSVARMAN /*(910)*/, _dwg_ACIMSYSVARMAN_fields, sizeof (struct _dwg_object_ACIMSYSVARMAN) },	/* 105 */
+  { "ACMANOOTATIONVIEWSTANDARDANSI", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDANSI /*(911)*/, _dwg_ACMANOOTATIONVIEWSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDANSI) },	/* 106 */
+  { "ACMANOOTATIONVIEWSTANDARDBSI", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDBSI /*(912)*/, _dwg_ACMANOOTATIONVIEWSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDBSI) },	/* 107 */
+  { "ACMANOOTATIONVIEWSTANDARDCSN", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDCSN /*(913)*/, _dwg_ACMANOOTATIONVIEWSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDCSN) },	/* 108 */
+  { "ACMANOOTATIONVIEWSTANDARDDIN", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDDIN /*(914)*/, _dwg_ACMANOOTATIONVIEWSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDDIN) },	/* 109 */
+  { "ACMANOOTATIONVIEWSTANDARDGB", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDGB /*(915)*/, _dwg_ACMANOOTATIONVIEWSTANDARDGB_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDGB) },	/* 110 */
+  { "ACMANOOTATIONVIEWSTANDARDISO", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDISO /*(916)*/, _dwg_ACMANOOTATIONVIEWSTANDARDISO_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDISO) },	/* 111 */
+  { "ACMANOOTATIONVIEWSTANDARDJIS", DWG_TYPE_ACMANOOTATIONVIEWSTANDARDJIS /*(917)*/, _dwg_ACMANOOTATIONVIEWSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMANOOTATIONVIEWSTANDARDJIS) },	/* 112 */
+  { "ACMAPLEGENDDBOBJECT", DWG_TYPE_ACMAPLEGENDDBOBJECT /*(918)*/, NULL, 0 },	/* 113 */
+  { "ACMAPLEGENDITEMDBOBJECT", DWG_TYPE_ACMAPLEGENDITEMDBOBJECT /*(919)*/, NULL, 0 },	/* 114 */
+  { "ACMAPMAPVIEWPORTDBOBJECT", DWG_TYPE_ACMAPMAPVIEWPORTDBOBJECT /*(920)*/, NULL, 0 },	/* 115 */
+  { "ACMAPPRINTLAYOUTELEMENTDBOBJECTCONTAINER", DWG_TYPE_ACMAPPRINTLAYOUTELEMENTDBOBJECTCONTAINER /*(921)*/, NULL, 0 },	/* 116 */
+  { "ACMBALLOON", DWG_TYPE_ACMBALLOON /*(922)*/, _dwg_ACMBALLOON_fields, sizeof (struct _dwg_entity_ACMBALLOON) },	/* 117 */
+  { "ACMBOM", DWG_TYPE_ACMBOM /*(923)*/, _dwg_ACMBOM_fields, sizeof (struct _dwg_object_ACMBOM) },	/* 118 */
+  { "ACMBOMROW", DWG_TYPE_ACMBOMROW /*(924)*/, _dwg_ACMBOMROW_fields, sizeof (struct _dwg_object_ACMBOMROW) },	/* 119 */
+  { "ACMBOMROWSTRUCT", DWG_TYPE_ACMBOMROWSTRUCT /*(925)*/, _dwg_ACMBOMROWSTRUCT_fields, sizeof (struct _dwg_object_ACMBOMROWSTRUCT) },	/* 120 */
+  { "ACMBOMSTANDARDANSI", DWG_TYPE_ACMBOMSTANDARDANSI /*(926)*/, NULL, 0 },	/* 121 */
+  { "ACMBOMSTANDARDCSN", DWG_TYPE_ACMBOMSTANDARDCSN /*(927)*/, NULL, 0 },	/* 122 */
+  { "ACMBOMSTANDARDDIN", DWG_TYPE_ACMBOMSTANDARDDIN /*(928)*/, NULL, 0 },	/* 123 */
+  { "ACMBOMSTANDARDISO", DWG_TYPE_ACMBOMSTANDARDISO /*(929)*/, NULL, 0 },	/* 124 */
+  { "ACMCENTERLINESTANDARDANSI", DWG_TYPE_ACMCENTERLINESTANDARDANSI /*(930)*/, _dwg_ACMCENTERLINESTANDARDANSI_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDANSI) },	/* 125 */
+  { "ACMCENTERLINESTANDARDBSI", DWG_TYPE_ACMCENTERLINESTANDARDBSI /*(931)*/, _dwg_ACMCENTERLINESTANDARDBSI_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDBSI) },	/* 126 */
+  { "ACMCENTERLINESTANDARDCSN", DWG_TYPE_ACMCENTERLINESTANDARDCSN /*(932)*/, _dwg_ACMCENTERLINESTANDARDCSN_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDCSN) },	/* 127 */
+  { "ACMCENTERLINESTANDARDDIN", DWG_TYPE_ACMCENTERLINESTANDARDDIN /*(933)*/, _dwg_ACMCENTERLINESTANDARDDIN_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDDIN) },	/* 128 */
+  { "ACMCENTERLINESTANDARDGB", DWG_TYPE_ACMCENTERLINESTANDARDGB /*(934)*/, _dwg_ACMCENTERLINESTANDARDGB_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDGB) },	/* 129 */
+  { "ACMCENTERLINESTANDARDISO", DWG_TYPE_ACMCENTERLINESTANDARDISO /*(935)*/, _dwg_ACMCENTERLINESTANDARDISO_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDISO) },	/* 130 */
+  { "ACMCENTERLINESTANDARDJIS", DWG_TYPE_ACMCENTERLINESTANDARDJIS /*(936)*/, _dwg_ACMCENTERLINESTANDARDJIS_fields, sizeof (struct _dwg_object_ACMCENTERLINESTANDARDJIS) },	/* 131 */
+  { "ACMDATADICTIONARY", DWG_TYPE_ACMDATADICTIONARY /*(937)*/, _dwg_ACMDATADICTIONARY_fields, sizeof (struct _dwg_object_ACMDATADICTIONARY) },	/* 132 */
+  { "ACMDATAENTRY", DWG_TYPE_ACMDATAENTRY /*(938)*/, _dwg_ACMDATAENTRY_fields, sizeof (struct _dwg_object_ACMDATAENTRY) },	/* 133 */
+  { "ACMDATAENTRYBLOCK", DWG_TYPE_ACMDATAENTRYBLOCK /*(939)*/, _dwg_ACMDATAENTRYBLOCK_fields, sizeof (struct _dwg_object_ACMDATAENTRYBLOCK) },	/* 134 */
+  { "ACMDATAENTRYPART", DWG_TYPE_ACMDATAENTRYPART /*(940)*/, _dwg_ACMDATAENTRYPART_fields, sizeof (struct _dwg_object_ACMDATAENTRYPART) },	/* 135 */
+  { "ACMDATUMID", DWG_TYPE_ACMDATUMID /*(941)*/, _dwg_ACMDATUMID_fields, sizeof (struct _dwg_entity_ACMDATUMID) },	/* 136 */
+  { "ACMDATUMSTANDARDANSI", DWG_TYPE_ACMDATUMSTANDARDANSI /*(942)*/, _dwg_ACMDATUMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDANSI) },	/* 137 */
+  { "ACMDATUMSTANDARDBSI", DWG_TYPE_ACMDATUMSTANDARDBSI /*(943)*/, _dwg_ACMDATUMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDBSI) },	/* 138 */
+  { "ACMDATUMSTANDARDBSI2013", DWG_TYPE_ACMDATUMSTANDARDBSI2013 /*(944)*/, _dwg_ACMDATUMSTANDARDBSI2013_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDBSI2013) },	/* 139 */
+  { "ACMDATUMSTANDARDCSN", DWG_TYPE_ACMDATUMSTANDARDCSN /*(945)*/, _dwg_ACMDATUMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDCSN) },	/* 140 */
+  { "ACMDATUMSTANDARDCSN2013", DWG_TYPE_ACMDATUMSTANDARDCSN2013 /*(946)*/, _dwg_ACMDATUMSTANDARDCSN2013_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDCSN2013) },	/* 141 */
+  { "ACMDATUMSTANDARDDIN", DWG_TYPE_ACMDATUMSTANDARDDIN /*(947)*/, _dwg_ACMDATUMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDDIN) },	/* 142 */
+  { "ACMDATUMSTANDARDDIN2008", DWG_TYPE_ACMDATUMSTANDARDDIN2008 /*(948)*/, _dwg_ACMDATUMSTANDARDDIN2008_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDDIN2008) },	/* 143 */
+  { "ACMDATUMSTANDARDGB", DWG_TYPE_ACMDATUMSTANDARDGB /*(949)*/, _dwg_ACMDATUMSTANDARDGB_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDGB) },	/* 144 */
+  { "ACMDATUMSTANDARDGOST", DWG_TYPE_ACMDATUMSTANDARDGOST /*(950)*/, _dwg_ACMDATUMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDGOST) },	/* 145 */
+  { "ACMDATUMSTANDARDISO", DWG_TYPE_ACMDATUMSTANDARDISO /*(951)*/, _dwg_ACMDATUMSTANDARDISO_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDISO) },	/* 146 */
+  { "ACMDATUMSTANDARDISO2012", DWG_TYPE_ACMDATUMSTANDARDISO2012 /*(952)*/, _dwg_ACMDATUMSTANDARDISO2012_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDISO2012) },	/* 147 */
+  { "ACMDATUMSTANDARDJIS", DWG_TYPE_ACMDATUMSTANDARDJIS /*(953)*/, _dwg_ACMDATUMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMDATUMSTANDARDJIS) },	/* 148 */
+  { "ACMDATUMTARGET", DWG_TYPE_ACMDATUMTARGET /*(954)*/, _dwg_ACMDATUMTARGET_fields, sizeof (struct _dwg_entity_ACMDATUMTARGET) },	/* 149 */
+  { "ACMDETAILSTANDARDANSI", DWG_TYPE_ACMDETAILSTANDARDANSI /*(955)*/, _dwg_ACMDETAILSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDANSI) },	/* 150 */
+  { "ACMDETAILSTANDARDBSI", DWG_TYPE_ACMDETAILSTANDARDBSI /*(956)*/, _dwg_ACMDETAILSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDBSI) },	/* 151 */
+  { "ACMDETAILSTANDARDCSN", DWG_TYPE_ACMDETAILSTANDARDCSN /*(957)*/, _dwg_ACMDETAILSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDCSN) },	/* 152 */
+  { "ACMDETAILSTANDARDCUSTOM", DWG_TYPE_ACMDETAILSTANDARDCUSTOM /*(958)*/, _dwg_ACMDETAILSTANDARDCUSTOM_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDCUSTOM) },	/* 153 */
+  { "ACMDETAILSTANDARDDIN", DWG_TYPE_ACMDETAILSTANDARDDIN /*(959)*/, _dwg_ACMDETAILSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDDIN) },	/* 154 */
+  { "ACMDETAILSTANDARDGB", DWG_TYPE_ACMDETAILSTANDARDGB /*(960)*/, _dwg_ACMDETAILSTANDARDGB_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDGB) },	/* 155 */
+  { "ACMDETAILSTANDARDGOST", DWG_TYPE_ACMDETAILSTANDARDGOST /*(961)*/, _dwg_ACMDETAILSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDGOST) },	/* 156 */
+  { "ACMDETAILSTANDARDISO", DWG_TYPE_ACMDETAILSTANDARDISO /*(962)*/, _dwg_ACMDETAILSTANDARDISO_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDISO) },	/* 157 */
+  { "ACMDETAILSTANDARDJIS", DWG_TYPE_ACMDETAILSTANDARDJIS /*(963)*/, _dwg_ACMDETAILSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMDETAILSTANDARDJIS) },	/* 158 */
+  { "ACMDETAILTANDARDCUSTOM", DWG_TYPE_ACMDETAILTANDARDCUSTOM /*(964)*/, NULL, 0 },	/* 159 */
+  { "ACMDIMBREAKPERSREACTOR", DWG_TYPE_ACMDIMBREAKPERSREACTOR /*(965)*/, _dwg_ACMDIMBREAKPERSREACTOR_fields, sizeof (struct _dwg_object_ACMDIMBREAKPERSREACTOR) },	/* 160 */
   { "ACMECOMMANDHISTORY", DWG_TYPE_ACMECOMMANDHISTORY /*(518)*/, _dwg_ACMECOMMANDHISTORY_fields, sizeof (struct _dwg_object_ACMECOMMANDHISTORY) },	/* 161 */
-  { "ACMEDGRAPH", DWG_TYPE_ACMEDGRAPH /*(957)*/, _dwg_ACMEDGRAPH_fields, sizeof (struct _dwg_object_ACMEDGRAPH) },	/* 162 */
-  { "ACMEDGRNODE", DWG_TYPE_ACMEDGRNODE /*(958)*/, _dwg_ACMEDGRNODE_fields, sizeof (struct _dwg_object_ACMEDGRNODE) },	/* 163 */
-  { "ACMEDRAWINGMAN", DWG_TYPE_ACMEDRAWINGMAN /*(959)*/, NULL, 0 },	/* 164 */
+  { "ACMEDGRAPH", DWG_TYPE_ACMEDGRAPH /*(966)*/, _dwg_ACMEDGRAPH_fields, sizeof (struct _dwg_object_ACMEDGRAPH) },	/* 162 */
+  { "ACMEDGRNODE", DWG_TYPE_ACMEDGRNODE /*(967)*/, _dwg_ACMEDGRNODE_fields, sizeof (struct _dwg_object_ACMEDGRNODE) },	/* 163 */
+  { "ACMEDRAWINGMAN", DWG_TYPE_ACMEDRAWINGMAN /*(968)*/, NULL, 0 },	/* 164 */
   { "ACMESCOPE", DWG_TYPE_ACMESCOPE /*(519)*/, _dwg_ACMESCOPE_fields, sizeof (struct _dwg_object_ACMESCOPE) },	/* 165 */
   { "ACMESTATEMGR", DWG_TYPE_ACMESTATEMGR /*(520)*/, _dwg_ACMESTATEMGR_fields, sizeof (struct _dwg_object_ACMESTATEMGR) },	/* 166 */
-  { "ACMEVIEW", DWG_TYPE_ACMEVIEW /*(960)*/, NULL, 0 },	/* 167 */
-  { "ACME_DATABASE", DWG_TYPE_ACME_DATABASE /*(961)*/, NULL, 0 },	/* 168 */
-  { "ACME_DOCUMENT", DWG_TYPE_ACME_DOCUMENT /*(962)*/, NULL, 0 },	/* 169 */
-  { "ACMFCFRAME", DWG_TYPE_ACMFCFRAME /*(963)*/, _dwg_ACMFCFRAME_fields, sizeof (struct _dwg_entity_ACMFCFRAME) },	/* 170 */
-  { "ACMFCFSTANDARDANSI", DWG_TYPE_ACMFCFSTANDARDANSI /*(964)*/, _dwg_ACMFCFSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDANSI) },	/* 171 */
-  { "ACMFCFSTANDARDANSI82", DWG_TYPE_ACMFCFSTANDARDANSI82 /*(965)*/, _dwg_ACMFCFSTANDARDANSI82_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDANSI82) },	/* 172 */
-  { "ACMFCFSTANDARDBSI", DWG_TYPE_ACMFCFSTANDARDBSI /*(966)*/, _dwg_ACMFCFSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDBSI) },	/* 173 */
-  { "ACMFCFSTANDARDBSI2013", DWG_TYPE_ACMFCFSTANDARDBSI2013 /*(967)*/, _dwg_ACMFCFSTANDARDBSI2013_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDBSI2013) },	/* 174 */
-  { "ACMFCFSTANDARDCSN", DWG_TYPE_ACMFCFSTANDARDCSN /*(968)*/, _dwg_ACMFCFSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDCSN) },	/* 175 */
-  { "ACMFCFSTANDARDCSN2013", DWG_TYPE_ACMFCFSTANDARDCSN2013 /*(969)*/, _dwg_ACMFCFSTANDARDCSN2013_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDCSN2013) },	/* 176 */
-  { "ACMFCFSTANDARDDIN", DWG_TYPE_ACMFCFSTANDARDDIN /*(970)*/, _dwg_ACMFCFSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDDIN) },	/* 177 */
-  { "ACMFCFSTANDARDDIN2008", DWG_TYPE_ACMFCFSTANDARDDIN2008 /*(971)*/, _dwg_ACMFCFSTANDARDDIN2008_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDDIN2008) },	/* 178 */
-  { "ACMFCFSTANDARDGB", DWG_TYPE_ACMFCFSTANDARDGB /*(972)*/, _dwg_ACMFCFSTANDARDGB_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDGB) },	/* 179 */
-  { "ACMFCFSTANDARDGB2008", DWG_TYPE_ACMFCFSTANDARDGB2008 /*(973)*/, _dwg_ACMFCFSTANDARDGB2008_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDGB2008) },	/* 180 */
-  { "ACMFCFSTANDARDGOST", DWG_TYPE_ACMFCFSTANDARDGOST /*(974)*/, _dwg_ACMFCFSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDGOST) },	/* 181 */
-  { "ACMFCFSTANDARDISO", DWG_TYPE_ACMFCFSTANDARDISO /*(975)*/, _dwg_ACMFCFSTANDARDISO_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDISO) },	/* 182 */
-  { "ACMFCFSTANDARDISO2004", DWG_TYPE_ACMFCFSTANDARDISO2004 /*(976)*/, _dwg_ACMFCFSTANDARDISO2004_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDISO2004) },	/* 183 */
-  { "ACMFCFSTANDARDISO2012", DWG_TYPE_ACMFCFSTANDARDISO2012 /*(977)*/, _dwg_ACMFCFSTANDARDISO2012_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDISO2012) },	/* 184 */
-  { "ACMFCFSTANDARDJIS", DWG_TYPE_ACMFCFSTANDARDJIS /*(978)*/, _dwg_ACMFCFSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDJIS) },	/* 185 */
-  { "ACMFCFSTANDARDJIS98", DWG_TYPE_ACMFCFSTANDARDJIS98 /*(979)*/, _dwg_ACMFCFSTANDARDJIS98_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDJIS98) },	/* 186 */
-  { "ACMFEATID", DWG_TYPE_ACMFEATID /*(980)*/, _dwg_ACMFEATID_fields, sizeof (struct _dwg_entity_ACMFEATID) },	/* 187 */
-  { "ACMIDSTANDARDANSI", DWG_TYPE_ACMIDSTANDARDANSI /*(981)*/, _dwg_ACMIDSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMIDSTANDARDANSI) },	/* 188 */
-  { "ACMIDSTANDARDANSI82", DWG_TYPE_ACMIDSTANDARDANSI82 /*(982)*/, _dwg_ACMIDSTANDARDANSI82_fields, sizeof (struct _dwg_object_ACMIDSTANDARDANSI82) },	/* 189 */
-  { "ACMIDSTANDARDBSI", DWG_TYPE_ACMIDSTANDARDBSI /*(983)*/, _dwg_ACMIDSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMIDSTANDARDBSI) },	/* 190 */
-  { "ACMIDSTANDARDBSI2013", DWG_TYPE_ACMIDSTANDARDBSI2013 /*(984)*/, _dwg_ACMIDSTANDARDBSI2013_fields, sizeof (struct _dwg_object_ACMIDSTANDARDBSI2013) },	/* 191 */
-  { "ACMIDSTANDARDCSN", DWG_TYPE_ACMIDSTANDARDCSN /*(985)*/, _dwg_ACMIDSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMIDSTANDARDCSN) },	/* 192 */
-  { "ACMIDSTANDARDCSN2013", DWG_TYPE_ACMIDSTANDARDCSN2013 /*(986)*/, _dwg_ACMIDSTANDARDCSN2013_fields, sizeof (struct _dwg_object_ACMIDSTANDARDCSN2013) },	/* 193 */
-  { "ACMIDSTANDARDDIN", DWG_TYPE_ACMIDSTANDARDDIN /*(987)*/, _dwg_ACMIDSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMIDSTANDARDDIN) },	/* 194 */
-  { "ACMIDSTANDARDDIN2008", DWG_TYPE_ACMIDSTANDARDDIN2008 /*(988)*/, _dwg_ACMIDSTANDARDDIN2008_fields, sizeof (struct _dwg_object_ACMIDSTANDARDDIN2008) },	/* 195 */
-  { "ACMIDSTANDARDDIN2012", DWG_TYPE_ACMIDSTANDARDDIN2012 /*(989)*/, _dwg_ACMIDSTANDARDDIN2012_fields, sizeof (struct _dwg_object_ACMIDSTANDARDDIN2012) },	/* 196 */
-  { "ACMIDSTANDARDGB", DWG_TYPE_ACMIDSTANDARDGB /*(990)*/, _dwg_ACMIDSTANDARDGB_fields, sizeof (struct _dwg_object_ACMIDSTANDARDGB) },	/* 197 */
-  { "ACMIDSTANDARDGB2008", DWG_TYPE_ACMIDSTANDARDGB2008 /*(991)*/, _dwg_ACMIDSTANDARDGB2008_fields, sizeof (struct _dwg_object_ACMIDSTANDARDGB2008) },	/* 198 */
-  { "ACMIDSTANDARDGOST", DWG_TYPE_ACMIDSTANDARDGOST /*(992)*/, _dwg_ACMIDSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMIDSTANDARDGOST) },	/* 199 */
-  { "ACMIDSTANDARDISO", DWG_TYPE_ACMIDSTANDARDISO /*(993)*/, _dwg_ACMIDSTANDARDISO_fields, sizeof (struct _dwg_object_ACMIDSTANDARDISO) },	/* 200 */
-  { "ACMIDSTANDARDISO2004", DWG_TYPE_ACMIDSTANDARDISO2004 /*(994)*/, _dwg_ACMIDSTANDARDISO2004_fields, sizeof (struct _dwg_object_ACMIDSTANDARDISO2004) },	/* 201 */
-  { "ACMIDSTANDARDISO2012", DWG_TYPE_ACMIDSTANDARDISO2012 /*(995)*/, _dwg_ACMIDSTANDARDISO2012_fields, sizeof (struct _dwg_object_ACMIDSTANDARDISO2012) },	/* 202 */
-  { "ACMIDSTANDARDJIS", DWG_TYPE_ACMIDSTANDARDJIS /*(996)*/, _dwg_ACMIDSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMIDSTANDARDJIS) },	/* 203 */
-  { "ACMIDSTDJIS", DWG_TYPE_ACMIDSTDJIS /*(997)*/, _dwg_ACMIDSTDJIS_fields, sizeof (struct _dwg_object_ACMIDSTDJIS) },	/* 204 */
-  { "ACMJOINT", DWG_TYPE_ACMJOINT /*(998)*/, _dwg_ACMJOINT_fields, sizeof (struct _dwg_entity_ACMJOINT) },	/* 205 */
-  { "ACMJOINTSTANDARDGOST", DWG_TYPE_ACMJOINTSTANDARDGOST /*(999)*/, _dwg_ACMJOINTSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMJOINTSTANDARDGOST) },	/* 206 */
-  { "ACMMARKSTAMPSTANDARDGOST", DWG_TYPE_ACMMARKSTAMPSTANDARDGOST /*(1000)*/, _dwg_ACMMARKSTAMPSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMMARKSTAMPSTANDARDGOST) },	/* 207 */
-  { "ACMNOTESTANDARDANSI", DWG_TYPE_ACMNOTESTANDARDANSI /*(1001)*/, _dwg_ACMNOTESTANDARDANSI_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDANSI) },	/* 208 */
-  { "ACMNOTESTANDARDBSI", DWG_TYPE_ACMNOTESTANDARDBSI /*(1002)*/, _dwg_ACMNOTESTANDARDBSI_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDBSI) },	/* 209 */
-  { "ACMNOTESTANDARDCSN", DWG_TYPE_ACMNOTESTANDARDCSN /*(1003)*/, _dwg_ACMNOTESTANDARDCSN_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDCSN) },	/* 210 */
-  { "ACMNOTESTANDARDDIN", DWG_TYPE_ACMNOTESTANDARDDIN /*(1004)*/, _dwg_ACMNOTESTANDARDDIN_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDDIN) },	/* 211 */
-  { "ACMNOTESTANDARDGB", DWG_TYPE_ACMNOTESTANDARDGB /*(1005)*/, _dwg_ACMNOTESTANDARDGB_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDGB) },	/* 212 */
-  { "ACMNOTESTANDARDGOST", DWG_TYPE_ACMNOTESTANDARDGOST /*(1006)*/, _dwg_ACMNOTESTANDARDGOST_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDGOST) },	/* 213 */
-  { "ACMNOTESTANDARDISO", DWG_TYPE_ACMNOTESTANDARDISO /*(1007)*/, _dwg_ACMNOTESTANDARDISO_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDISO) },	/* 214 */
-  { "ACMNOTESTANDARDJIS", DWG_TYPE_ACMNOTESTANDARDJIS /*(1008)*/, _dwg_ACMNOTESTANDARDJIS_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDJIS) },	/* 215 */
-  { "ACMPARAMPROPMGR", DWG_TYPE_ACMPARAMPROPMGR /*(1009)*/, _dwg_ACMPARAMPROPMGR_fields, sizeof (struct _dwg_object_ACMPARAMPROPMGR) },	/* 216 */
-  { "ACMPARTLIST", DWG_TYPE_ACMPARTLIST /*(1010)*/, _dwg_ACMPARTLIST_fields, sizeof (struct _dwg_entity_ACMPARTLIST) },	/* 217 */
-  { "ACMPARTREF", DWG_TYPE_ACMPARTREF /*(1011)*/, _dwg_ACMPARTREF_fields, sizeof (struct _dwg_entity_ACMPARTREF) },	/* 218 */
-  { "ACMPICKOBJ", DWG_TYPE_ACMPICKOBJ /*(1012)*/, NULL, 0 },	/* 219 */
-  { "ACMPPTEMPLATEMGR", DWG_TYPE_ACMPPTEMPLATEMGR /*(1013)*/, _dwg_ACMPPTEMPLATEMGR_fields, sizeof (struct _dwg_object_ACMPPTEMPLATEMGR) },	/* 220 */
-  { "ACMPPVIEWDATAFILER", DWG_TYPE_ACMPPVIEWDATAFILER /*(1014)*/, _dwg_ACMPPVIEWDATAFILER_fields, sizeof (struct _dwg_object_ACMPPVIEWDATAFILER) },	/* 221 */
-  { "ACMSECTIONSTANDARDANSI", DWG_TYPE_ACMSECTIONSTANDARDANSI /*(1015)*/, NULL, 0 },	/* 222 */
-  { "ACMSECTIONSTANDARDCSN2002", DWG_TYPE_ACMSECTIONSTANDARDCSN2002 /*(1016)*/, NULL, 0 },	/* 223 */
-  { "ACMSECTIONSTANDARDCUSTOM", DWG_TYPE_ACMSECTIONSTANDARDCUSTOM /*(1017)*/, NULL, 0 },	/* 224 */
-  { "ACMSECTIONSTANDARDDIN", DWG_TYPE_ACMSECTIONSTANDARDDIN /*(1018)*/, NULL, 0 },	/* 225 */
-  { "ACMSECTIONSTANDARDISO", DWG_TYPE_ACMSECTIONSTANDARDISO /*(1019)*/, NULL, 0 },	/* 226 */
-  { "ACMSECTIONSTANDARDISO2001", DWG_TYPE_ACMSECTIONSTANDARDISO2001 /*(1020)*/, NULL, 0 },	/* 227 */
-  { "ACMSECTIONSYMSTANDARDANSI", DWG_TYPE_ACMSECTIONSYMSTANDARDANSI /*(1021)*/, _dwg_ACMSECTIONSYMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDANSI) },	/* 228 */
-  { "ACMSECTIONSYMSTANDARDBSI", DWG_TYPE_ACMSECTIONSYMSTANDARDBSI /*(1022)*/, _dwg_ACMSECTIONSYMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDBSI) },	/* 229 */
-  { "ACMSECTIONSYMSTANDARDBSI2001", DWG_TYPE_ACMSECTIONSYMSTANDARDBSI2001 /*(1023)*/, _dwg_ACMSECTIONSYMSTANDARDBSI2001_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDBSI2001) },	/* 230 */
-  { "ACMSECTIONSYMSTANDARDCSN", DWG_TYPE_ACMSECTIONSYMSTANDARDCSN /*(1024)*/, _dwg_ACMSECTIONSYMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDCSN) },	/* 231 */
-  { "ACMSECTIONSYMSTANDARDCSN2002", DWG_TYPE_ACMSECTIONSYMSTANDARDCSN2002 /*(1025)*/, _dwg_ACMSECTIONSYMSTANDARDCSN2002_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDCSN2002) },	/* 232 */
-  { "ACMSECTIONSYMSTANDARDCUSTOM", DWG_TYPE_ACMSECTIONSYMSTANDARDCUSTOM /*(1026)*/, _dwg_ACMSECTIONSYMSTANDARDCUSTOM_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDCUSTOM) },	/* 233 */
-  { "ACMSECTIONSYMSTANDARDDIN", DWG_TYPE_ACMSECTIONSYMSTANDARDDIN /*(1027)*/, _dwg_ACMSECTIONSYMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDDIN) },	/* 234 */
-  { "ACMSECTIONSYMSTANDARDGB", DWG_TYPE_ACMSECTIONSYMSTANDARDGB /*(1028)*/, _dwg_ACMSECTIONSYMSTANDARDGB_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDGB) },	/* 235 */
-  { "ACMSECTIONSYMSTANDARDGB1998", DWG_TYPE_ACMSECTIONSYMSTANDARDGB1998 /*(1029)*/, _dwg_ACMSECTIONSYMSTANDARDGB1998_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDGB1998) },	/* 236 */
-  { "ACMSECTIONSYMSTANDARDGOST", DWG_TYPE_ACMSECTIONSYMSTANDARDGOST /*(1030)*/, _dwg_ACMSECTIONSYMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDGOST) },	/* 237 */
-  { "ACMSECTIONSYMSTANDARDISO", DWG_TYPE_ACMSECTIONSYMSTANDARDISO /*(1031)*/, _dwg_ACMSECTIONSYMSTANDARDISO_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDISO) },	/* 238 */
-  { "ACMSECTIONSYMSTANDARDISO2001", DWG_TYPE_ACMSECTIONSYMSTANDARDISO2001 /*(1032)*/, _dwg_ACMSECTIONSYMSTANDARDISO2001_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDISO2001) },	/* 239 */
-  { "ACMSECTIONSYMSTANDARDJIS", DWG_TYPE_ACMSECTIONSYMSTANDARDJIS /*(1033)*/, _dwg_ACMSECTIONSYMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDJIS) },	/* 240 */
-  { "ACMSTANDARDANSI", DWG_TYPE_ACMSTANDARDANSI /*(1034)*/, _dwg_ACMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMSTANDARDANSI) },	/* 241 */
-  { "ACMSTANDARDBSI", DWG_TYPE_ACMSTANDARDBSI /*(1035)*/, _dwg_ACMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMSTANDARDBSI) },	/* 242 */
-  { "ACMSTANDARDCSN", DWG_TYPE_ACMSTANDARDCSN /*(1036)*/, _dwg_ACMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMSTANDARDCSN) },	/* 243 */
-  { "ACMSTANDARDDIN", DWG_TYPE_ACMSTANDARDDIN /*(1037)*/, _dwg_ACMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMSTANDARDDIN) },	/* 244 */
-  { "ACMSTANDARDGB", DWG_TYPE_ACMSTANDARDGB /*(1038)*/, _dwg_ACMSTANDARDGB_fields, sizeof (struct _dwg_object_ACMSTANDARDGB) },	/* 245 */
-  { "ACMSTANDARDGOST", DWG_TYPE_ACMSTANDARDGOST /*(1039)*/, _dwg_ACMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMSTANDARDGOST) },	/* 246 */
-  { "ACMSTANDARDISO", DWG_TYPE_ACMSTANDARDISO /*(1040)*/, _dwg_ACMSTANDARDISO_fields, sizeof (struct _dwg_object_ACMSTANDARDISO) },	/* 247 */
-  { "ACMSTANDARDJIS", DWG_TYPE_ACMSTANDARDJIS /*(1041)*/, _dwg_ACMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMSTANDARDJIS) },	/* 248 */
-  { "ACMSURFSTANDARDANSI", DWG_TYPE_ACMSURFSTANDARDANSI /*(1042)*/, NULL, 0 },	/* 249 */
-  { "ACMSURFSTANDARDCSN", DWG_TYPE_ACMSURFSTANDARDCSN /*(1043)*/, NULL, 0 },	/* 250 */
-  { "ACMSURFSTANDARDDIN", DWG_TYPE_ACMSURFSTANDARDDIN /*(1044)*/, NULL, 0 },	/* 251 */
-  { "ACMSURFSTANDARDGB2006", DWG_TYPE_ACMSURFSTANDARDGB2006 /*(1045)*/, _dwg_ACMSURFSTANDARDGB2006_fields, sizeof (struct _dwg_object_ACMSURFSTANDARDGB2006) },	/* 252 */
-  { "ACMSURFSTANDARDISO", DWG_TYPE_ACMSURFSTANDARDISO /*(1046)*/, NULL, 0 },	/* 253 */
-  { "ACMSURFSTANDARDISO2002", DWG_TYPE_ACMSURFSTANDARDISO2002 /*(1047)*/, NULL, 0 },	/* 254 */
-  { "ACMSURFSYM", DWG_TYPE_ACMSURFSYM /*(1048)*/, _dwg_ACMSURFSYM_fields, sizeof (struct _dwg_entity_ACMSURFSYM) },	/* 255 */
-  { "ACMSURFTEXTSTANDARDANSI", DWG_TYPE_ACMSURFTEXTSTANDARDANSI /*(1049)*/, _dwg_ACMSURFTEXTSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDANSI) },	/* 256 */
-  { "ACMSURFTEXTSTANDARDBSI", DWG_TYPE_ACMSURFTEXTSTANDARDBSI /*(1050)*/, _dwg_ACMSURFTEXTSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDBSI) },	/* 257 */
-  { "ACMSURFTEXTSTANDARDBSI2002", DWG_TYPE_ACMSURFTEXTSTANDARDBSI2002 /*(1051)*/, _dwg_ACMSURFTEXTSTANDARDBSI2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDBSI2002) },	/* 258 */
-  { "ACMSURFTEXTSTANDARDCSN", DWG_TYPE_ACMSURFTEXTSTANDARDCSN /*(1052)*/, _dwg_ACMSURFTEXTSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDCSN) },	/* 259 */
-  { "ACMSURFTEXTSTANDARDDIN", DWG_TYPE_ACMSURFTEXTSTANDARDDIN /*(1053)*/, _dwg_ACMSURFTEXTSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDDIN) },	/* 260 */
-  { "ACMSURFTEXTSTANDARDDIN2002", DWG_TYPE_ACMSURFTEXTSTANDARDDIN2002 /*(1054)*/, _dwg_ACMSURFTEXTSTANDARDDIN2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDDIN2002) },	/* 261 */
-  { "ACMSURFTEXTSTANDARDGB", DWG_TYPE_ACMSURFTEXTSTANDARDGB /*(1055)*/, _dwg_ACMSURFTEXTSTANDARDGB_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDGB) },	/* 262 */
-  { "ACMSURFTEXTSTANDARDGOST", DWG_TYPE_ACMSURFTEXTSTANDARDGOST /*(1056)*/, _dwg_ACMSURFTEXTSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDGOST) },	/* 263 */
-  { "ACMSURFTEXTSTANDARDGOST2002", DWG_TYPE_ACMSURFTEXTSTANDARDGOST2002 /*(1057)*/, _dwg_ACMSURFTEXTSTANDARDGOST2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDGOST2002) },	/* 264 */
-  { "ACMSURFTEXTSTANDARDISO", DWG_TYPE_ACMSURFTEXTSTANDARDISO /*(1058)*/, _dwg_ACMSURFTEXTSTANDARDISO_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDISO) },	/* 265 */
-  { "ACMSURFTEXTSTANDARDISO2002", DWG_TYPE_ACMSURFTEXTSTANDARDISO2002 /*(1059)*/, _dwg_ACMSURFTEXTSTANDARDISO2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDISO2002) },	/* 266 */
-  { "ACMSURFTEXTSTANDARDJIS", DWG_TYPE_ACMSURFTEXTSTANDARDJIS /*(1060)*/, _dwg_ACMSURFTEXTSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDJIS) },	/* 267 */
-  { "ACMSURFTEXTSTANDARDJIS2003", DWG_TYPE_ACMSURFTEXTSTANDARDJIS2003 /*(1061)*/, _dwg_ACMSURFTEXTSTANDARDJIS2003_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDJIS2003) },	/* 268 */
-  { "ACMTAPERSTANDARDANSI", DWG_TYPE_ACMTAPERSTANDARDANSI /*(1062)*/, _dwg_ACMTAPERSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDANSI) },	/* 269 */
-  { "ACMTAPERSTANDARDBSI", DWG_TYPE_ACMTAPERSTANDARDBSI /*(1063)*/, _dwg_ACMTAPERSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDBSI) },	/* 270 */
-  { "ACMTAPERSTANDARDCSN", DWG_TYPE_ACMTAPERSTANDARDCSN /*(1064)*/, _dwg_ACMTAPERSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDCSN) },	/* 271 */
-  { "ACMTAPERSTANDARDDIN", DWG_TYPE_ACMTAPERSTANDARDDIN /*(1065)*/, _dwg_ACMTAPERSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDDIN) },	/* 272 */
-  { "ACMTAPERSTANDARDGB", DWG_TYPE_ACMTAPERSTANDARDGB /*(1066)*/, _dwg_ACMTAPERSTANDARDGB_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDGB) },	/* 273 */
-  { "ACMTAPERSTANDARDGOST", DWG_TYPE_ACMTAPERSTANDARDGOST /*(1067)*/, _dwg_ACMTAPERSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDGOST) },	/* 274 */
-  { "ACMTAPERSTANDARDISO", DWG_TYPE_ACMTAPERSTANDARDISO /*(1068)*/, _dwg_ACMTAPERSTANDARDISO_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDISO) },	/* 275 */
-  { "ACMTAPERSTANDARDJIS", DWG_TYPE_ACMTAPERSTANDARDJIS /*(1069)*/, _dwg_ACMTAPERSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDJIS) },	/* 276 */
-  { "ACMTAPERSYM", DWG_TYPE_ACMTAPERSYM /*(1070)*/, _dwg_ACMTAPERSYM_fields, sizeof (struct _dwg_entity_ACMTAPERSYM) },	/* 277 */
-  { "ACMTHREADLINESTANDARDANSI", DWG_TYPE_ACMTHREADLINESTANDARDANSI /*(1071)*/, _dwg_ACMTHREADLINESTANDARDANSI_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDANSI) },	/* 278 */
-  { "ACMTHREADLINESTANDARDBSI", DWG_TYPE_ACMTHREADLINESTANDARDBSI /*(1072)*/, _dwg_ACMTHREADLINESTANDARDBSI_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDBSI) },	/* 279 */
-  { "ACMTHREADLINESTANDARDCSN", DWG_TYPE_ACMTHREADLINESTANDARDCSN /*(1073)*/, _dwg_ACMTHREADLINESTANDARDCSN_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDCSN) },	/* 280 */
-  { "ACMTHREADLINESTANDARDDIN", DWG_TYPE_ACMTHREADLINESTANDARDDIN /*(1074)*/, _dwg_ACMTHREADLINESTANDARDDIN_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDDIN) },	/* 281 */
-  { "ACMTHREADLINESTANDARDGB", DWG_TYPE_ACMTHREADLINESTANDARDGB /*(1075)*/, _dwg_ACMTHREADLINESTANDARDGB_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDGB) },	/* 282 */
-  { "ACMTHREADLINESTANDARDISO", DWG_TYPE_ACMTHREADLINESTANDARDISO /*(1076)*/, _dwg_ACMTHREADLINESTANDARDISO_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDISO) },	/* 283 */
-  { "ACMTHREADLINESTANDARDJIS", DWG_TYPE_ACMTHREADLINESTANDARDJIS /*(1077)*/, _dwg_ACMTHREADLINESTANDARDJIS_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDJIS) },	/* 284 */
-  { "ACMWELDINGSTANDARDANSI", DWG_TYPE_ACMWELDINGSTANDARDANSI /*(1078)*/, _dwg_ACMWELDINGSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDANSI) },	/* 285 */
-  { "ACMWELDINGSTANDARDBSI", DWG_TYPE_ACMWELDINGSTANDARDBSI /*(1079)*/, _dwg_ACMWELDINGSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDBSI) },	/* 286 */
-  { "ACMWELDINGSTANDARDCSN", DWG_TYPE_ACMWELDINGSTANDARDCSN /*(1080)*/, _dwg_ACMWELDINGSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDCSN) },	/* 287 */
-  { "ACMWELDINGSTANDARDDIN", DWG_TYPE_ACMWELDINGSTANDARDDIN /*(1081)*/, _dwg_ACMWELDINGSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDDIN) },	/* 288 */
-  { "ACMWELDINGSTANDARDGB", DWG_TYPE_ACMWELDINGSTANDARDGB /*(1082)*/, _dwg_ACMWELDINGSTANDARDGB_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDGB) },	/* 289 */
-  { "ACMWELDINGSTANDARDGOST", DWG_TYPE_ACMWELDINGSTANDARDGOST /*(1083)*/, _dwg_ACMWELDINGSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDGOST) },	/* 290 */
-  { "ACMWELDINGSTANDARDISO", DWG_TYPE_ACMWELDINGSTANDARDISO /*(1084)*/, _dwg_ACMWELDINGSTANDARDISO_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDISO) },	/* 291 */
-  { "ACMWELDINGSTANDARDJIS", DWG_TYPE_ACMWELDINGSTANDARDJIS /*(1085)*/, _dwg_ACMWELDINGSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDJIS) },	/* 292 */
-  { "ACMWELDSTANDARDANSI", DWG_TYPE_ACMWELDSTANDARDANSI /*(1086)*/, NULL, 0 },	/* 293 */
-  { "ACMWELDSTANDARDCSN", DWG_TYPE_ACMWELDSTANDARDCSN /*(1087)*/, NULL, 0 },	/* 294 */
-  { "ACMWELDSTANDARDDIN", DWG_TYPE_ACMWELDSTANDARDDIN /*(1088)*/, NULL, 0 },	/* 295 */
-  { "ACMWELDSTANDARDDIN2014", DWG_TYPE_ACMWELDSTANDARDDIN2014 /*(1089)*/, _dwg_ACMWELDSTANDARDDIN2014_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDDIN2014) },	/* 296 */
-  { "ACMWELDSTANDARDISO", DWG_TYPE_ACMWELDSTANDARDISO /*(1090)*/, NULL, 0 },	/* 297 */
-  { "ACMWELDSTANDARDISO2013", DWG_TYPE_ACMWELDSTANDARDISO2013 /*(1091)*/, _dwg_ACMWELDSTANDARDISO2013_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDISO2013) },	/* 298 */
-  { "ACMWELDSTANDARDISO2019", DWG_TYPE_ACMWELDSTANDARDISO2019 /*(1092)*/, _dwg_ACMWELDSTANDARDISO2019_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDISO2019) },	/* 299 */
-  { "ACMWELDSTANDARDJIS2016", DWG_TYPE_ACMWELDSTANDARDJIS2016 /*(1093)*/, _dwg_ACMWELDSTANDARDJIS2016_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDJIS2016) },	/* 300 */
-  { "ACMWELDSYM", DWG_TYPE_ACMWELDSYM /*(1094)*/, _dwg_ACMWELDSYM_fields, sizeof (struct _dwg_entity_ACMWELDSYM) },	/* 301 */
-  { "ACRFATTGENMGR", DWG_TYPE_ACRFATTGENMGR /*(1095)*/, _dwg_ACRFATTGENMGR_fields, sizeof (struct _dwg_object_ACRFATTGENMGR) },	/* 302 */
-  { "ACRFINSADJ", DWG_TYPE_ACRFINSADJ /*(1096)*/, _dwg_ACRFINSADJ_fields, sizeof (struct _dwg_object_ACRFINSADJ) },	/* 303 */
-  { "ACRFINSADJUSTERMGR", DWG_TYPE_ACRFINSADJUSTERMGR /*(1097)*/, _dwg_ACRFINSADJUSTERMGR_fields, sizeof (struct _dwg_object_ACRFINSADJUSTERMGR) },	/* 304 */
-  { "ACRFMCADAPIATTHOLDER", DWG_TYPE_ACRFMCADAPIATTHOLDER /*(1098)*/, _dwg_ACRFMCADAPIATTHOLDER_fields, sizeof (struct _dwg_object_ACRFMCADAPIATTHOLDER) },	/* 305 */
-  { "ACRFOBJATTMGR", DWG_TYPE_ACRFOBJATTMGR /*(1099)*/, _dwg_ACRFOBJATTMGR_fields, sizeof (struct _dwg_object_ACRFOBJATTMGR) },	/* 306 */
+  { "ACMEVIEW", DWG_TYPE_ACMEVIEW /*(969)*/, NULL, 0 },	/* 167 */
+  { "ACME_DATABASE", DWG_TYPE_ACME_DATABASE /*(970)*/, NULL, 0 },	/* 168 */
+  { "ACME_DOCUMENT", DWG_TYPE_ACME_DOCUMENT /*(971)*/, NULL, 0 },	/* 169 */
+  { "ACMFCFRAME", DWG_TYPE_ACMFCFRAME /*(972)*/, _dwg_ACMFCFRAME_fields, sizeof (struct _dwg_entity_ACMFCFRAME) },	/* 170 */
+  { "ACMFCFSTANDARDANSI", DWG_TYPE_ACMFCFSTANDARDANSI /*(973)*/, _dwg_ACMFCFSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDANSI) },	/* 171 */
+  { "ACMFCFSTANDARDANSI82", DWG_TYPE_ACMFCFSTANDARDANSI82 /*(974)*/, _dwg_ACMFCFSTANDARDANSI82_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDANSI82) },	/* 172 */
+  { "ACMFCFSTANDARDBSI", DWG_TYPE_ACMFCFSTANDARDBSI /*(975)*/, _dwg_ACMFCFSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDBSI) },	/* 173 */
+  { "ACMFCFSTANDARDBSI2013", DWG_TYPE_ACMFCFSTANDARDBSI2013 /*(976)*/, _dwg_ACMFCFSTANDARDBSI2013_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDBSI2013) },	/* 174 */
+  { "ACMFCFSTANDARDCSN", DWG_TYPE_ACMFCFSTANDARDCSN /*(977)*/, _dwg_ACMFCFSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDCSN) },	/* 175 */
+  { "ACMFCFSTANDARDCSN2013", DWG_TYPE_ACMFCFSTANDARDCSN2013 /*(978)*/, _dwg_ACMFCFSTANDARDCSN2013_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDCSN2013) },	/* 176 */
+  { "ACMFCFSTANDARDDIN", DWG_TYPE_ACMFCFSTANDARDDIN /*(979)*/, _dwg_ACMFCFSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDDIN) },	/* 177 */
+  { "ACMFCFSTANDARDDIN2008", DWG_TYPE_ACMFCFSTANDARDDIN2008 /*(980)*/, _dwg_ACMFCFSTANDARDDIN2008_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDDIN2008) },	/* 178 */
+  { "ACMFCFSTANDARDGB", DWG_TYPE_ACMFCFSTANDARDGB /*(981)*/, _dwg_ACMFCFSTANDARDGB_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDGB) },	/* 179 */
+  { "ACMFCFSTANDARDGB2008", DWG_TYPE_ACMFCFSTANDARDGB2008 /*(982)*/, _dwg_ACMFCFSTANDARDGB2008_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDGB2008) },	/* 180 */
+  { "ACMFCFSTANDARDGOST", DWG_TYPE_ACMFCFSTANDARDGOST /*(983)*/, _dwg_ACMFCFSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDGOST) },	/* 181 */
+  { "ACMFCFSTANDARDISO", DWG_TYPE_ACMFCFSTANDARDISO /*(984)*/, _dwg_ACMFCFSTANDARDISO_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDISO) },	/* 182 */
+  { "ACMFCFSTANDARDISO2004", DWG_TYPE_ACMFCFSTANDARDISO2004 /*(985)*/, _dwg_ACMFCFSTANDARDISO2004_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDISO2004) },	/* 183 */
+  { "ACMFCFSTANDARDISO2012", DWG_TYPE_ACMFCFSTANDARDISO2012 /*(986)*/, _dwg_ACMFCFSTANDARDISO2012_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDISO2012) },	/* 184 */
+  { "ACMFCFSTANDARDJIS", DWG_TYPE_ACMFCFSTANDARDJIS /*(987)*/, _dwg_ACMFCFSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDJIS) },	/* 185 */
+  { "ACMFCFSTANDARDJIS98", DWG_TYPE_ACMFCFSTANDARDJIS98 /*(988)*/, _dwg_ACMFCFSTANDARDJIS98_fields, sizeof (struct _dwg_object_ACMFCFSTANDARDJIS98) },	/* 186 */
+  { "ACMFEATID", DWG_TYPE_ACMFEATID /*(989)*/, _dwg_ACMFEATID_fields, sizeof (struct _dwg_entity_ACMFEATID) },	/* 187 */
+  { "ACMIDSTANDARDANSI", DWG_TYPE_ACMIDSTANDARDANSI /*(990)*/, _dwg_ACMIDSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMIDSTANDARDANSI) },	/* 188 */
+  { "ACMIDSTANDARDANSI82", DWG_TYPE_ACMIDSTANDARDANSI82 /*(991)*/, _dwg_ACMIDSTANDARDANSI82_fields, sizeof (struct _dwg_object_ACMIDSTANDARDANSI82) },	/* 189 */
+  { "ACMIDSTANDARDBSI", DWG_TYPE_ACMIDSTANDARDBSI /*(992)*/, _dwg_ACMIDSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMIDSTANDARDBSI) },	/* 190 */
+  { "ACMIDSTANDARDBSI2013", DWG_TYPE_ACMIDSTANDARDBSI2013 /*(993)*/, _dwg_ACMIDSTANDARDBSI2013_fields, sizeof (struct _dwg_object_ACMIDSTANDARDBSI2013) },	/* 191 */
+  { "ACMIDSTANDARDCSN", DWG_TYPE_ACMIDSTANDARDCSN /*(994)*/, _dwg_ACMIDSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMIDSTANDARDCSN) },	/* 192 */
+  { "ACMIDSTANDARDCSN2013", DWG_TYPE_ACMIDSTANDARDCSN2013 /*(995)*/, _dwg_ACMIDSTANDARDCSN2013_fields, sizeof (struct _dwg_object_ACMIDSTANDARDCSN2013) },	/* 193 */
+  { "ACMIDSTANDARDDIN", DWG_TYPE_ACMIDSTANDARDDIN /*(996)*/, _dwg_ACMIDSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMIDSTANDARDDIN) },	/* 194 */
+  { "ACMIDSTANDARDDIN2008", DWG_TYPE_ACMIDSTANDARDDIN2008 /*(997)*/, _dwg_ACMIDSTANDARDDIN2008_fields, sizeof (struct _dwg_object_ACMIDSTANDARDDIN2008) },	/* 195 */
+  { "ACMIDSTANDARDDIN2012", DWG_TYPE_ACMIDSTANDARDDIN2012 /*(998)*/, _dwg_ACMIDSTANDARDDIN2012_fields, sizeof (struct _dwg_object_ACMIDSTANDARDDIN2012) },	/* 196 */
+  { "ACMIDSTANDARDGB", DWG_TYPE_ACMIDSTANDARDGB /*(999)*/, _dwg_ACMIDSTANDARDGB_fields, sizeof (struct _dwg_object_ACMIDSTANDARDGB) },	/* 197 */
+  { "ACMIDSTANDARDGB2008", DWG_TYPE_ACMIDSTANDARDGB2008 /*(1000)*/, _dwg_ACMIDSTANDARDGB2008_fields, sizeof (struct _dwg_object_ACMIDSTANDARDGB2008) },	/* 198 */
+  { "ACMIDSTANDARDGOST", DWG_TYPE_ACMIDSTANDARDGOST /*(1001)*/, _dwg_ACMIDSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMIDSTANDARDGOST) },	/* 199 */
+  { "ACMIDSTANDARDISO", DWG_TYPE_ACMIDSTANDARDISO /*(1002)*/, _dwg_ACMIDSTANDARDISO_fields, sizeof (struct _dwg_object_ACMIDSTANDARDISO) },	/* 200 */
+  { "ACMIDSTANDARDISO2004", DWG_TYPE_ACMIDSTANDARDISO2004 /*(1003)*/, _dwg_ACMIDSTANDARDISO2004_fields, sizeof (struct _dwg_object_ACMIDSTANDARDISO2004) },	/* 201 */
+  { "ACMIDSTANDARDISO2012", DWG_TYPE_ACMIDSTANDARDISO2012 /*(1004)*/, _dwg_ACMIDSTANDARDISO2012_fields, sizeof (struct _dwg_object_ACMIDSTANDARDISO2012) },	/* 202 */
+  { "ACMIDSTANDARDJIS", DWG_TYPE_ACMIDSTANDARDJIS /*(1005)*/, _dwg_ACMIDSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMIDSTANDARDJIS) },	/* 203 */
+  { "ACMIDSTDJIS", DWG_TYPE_ACMIDSTDJIS /*(1006)*/, _dwg_ACMIDSTDJIS_fields, sizeof (struct _dwg_object_ACMIDSTDJIS) },	/* 204 */
+  { "ACMJOINT", DWG_TYPE_ACMJOINT /*(1007)*/, _dwg_ACMJOINT_fields, sizeof (struct _dwg_entity_ACMJOINT) },	/* 205 */
+  { "ACMJOINTSTANDARDGOST", DWG_TYPE_ACMJOINTSTANDARDGOST /*(1008)*/, _dwg_ACMJOINTSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMJOINTSTANDARDGOST) },	/* 206 */
+  { "ACMMARKSTAMPSTANDARDGOST", DWG_TYPE_ACMMARKSTAMPSTANDARDGOST /*(1009)*/, _dwg_ACMMARKSTAMPSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMMARKSTAMPSTANDARDGOST) },	/* 207 */
+  { "ACMNOTESTANDARDANSI", DWG_TYPE_ACMNOTESTANDARDANSI /*(1010)*/, _dwg_ACMNOTESTANDARDANSI_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDANSI) },	/* 208 */
+  { "ACMNOTESTANDARDBSI", DWG_TYPE_ACMNOTESTANDARDBSI /*(1011)*/, _dwg_ACMNOTESTANDARDBSI_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDBSI) },	/* 209 */
+  { "ACMNOTESTANDARDCSN", DWG_TYPE_ACMNOTESTANDARDCSN /*(1012)*/, _dwg_ACMNOTESTANDARDCSN_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDCSN) },	/* 210 */
+  { "ACMNOTESTANDARDDIN", DWG_TYPE_ACMNOTESTANDARDDIN /*(1013)*/, _dwg_ACMNOTESTANDARDDIN_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDDIN) },	/* 211 */
+  { "ACMNOTESTANDARDGB", DWG_TYPE_ACMNOTESTANDARDGB /*(1014)*/, _dwg_ACMNOTESTANDARDGB_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDGB) },	/* 212 */
+  { "ACMNOTESTANDARDGOST", DWG_TYPE_ACMNOTESTANDARDGOST /*(1015)*/, _dwg_ACMNOTESTANDARDGOST_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDGOST) },	/* 213 */
+  { "ACMNOTESTANDARDISO", DWG_TYPE_ACMNOTESTANDARDISO /*(1016)*/, _dwg_ACMNOTESTANDARDISO_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDISO) },	/* 214 */
+  { "ACMNOTESTANDARDJIS", DWG_TYPE_ACMNOTESTANDARDJIS /*(1017)*/, _dwg_ACMNOTESTANDARDJIS_fields, sizeof (struct _dwg_object_ACMNOTESTANDARDJIS) },	/* 215 */
+  { "ACMPARAMPROPMGR", DWG_TYPE_ACMPARAMPROPMGR /*(1018)*/, _dwg_ACMPARAMPROPMGR_fields, sizeof (struct _dwg_object_ACMPARAMPROPMGR) },	/* 216 */
+  { "ACMPARTLIST", DWG_TYPE_ACMPARTLIST /*(1019)*/, _dwg_ACMPARTLIST_fields, sizeof (struct _dwg_entity_ACMPARTLIST) },	/* 217 */
+  { "ACMPARTREF", DWG_TYPE_ACMPARTREF /*(1020)*/, _dwg_ACMPARTREF_fields, sizeof (struct _dwg_entity_ACMPARTREF) },	/* 218 */
+  { "ACMPICKOBJ", DWG_TYPE_ACMPICKOBJ /*(1021)*/, NULL, 0 },	/* 219 */
+  { "ACMPPTEMPLATEMGR", DWG_TYPE_ACMPPTEMPLATEMGR /*(1022)*/, _dwg_ACMPPTEMPLATEMGR_fields, sizeof (struct _dwg_object_ACMPPTEMPLATEMGR) },	/* 220 */
+  { "ACMPPVIEWDATAFILER", DWG_TYPE_ACMPPVIEWDATAFILER /*(1023)*/, _dwg_ACMPPVIEWDATAFILER_fields, sizeof (struct _dwg_object_ACMPPVIEWDATAFILER) },	/* 221 */
+  { "ACMSECTIONSTANDARDANSI", DWG_TYPE_ACMSECTIONSTANDARDANSI /*(1024)*/, NULL, 0 },	/* 222 */
+  { "ACMSECTIONSTANDARDCSN2002", DWG_TYPE_ACMSECTIONSTANDARDCSN2002 /*(1025)*/, NULL, 0 },	/* 223 */
+  { "ACMSECTIONSTANDARDCUSTOM", DWG_TYPE_ACMSECTIONSTANDARDCUSTOM /*(1026)*/, NULL, 0 },	/* 224 */
+  { "ACMSECTIONSTANDARDDIN", DWG_TYPE_ACMSECTIONSTANDARDDIN /*(1027)*/, NULL, 0 },	/* 225 */
+  { "ACMSECTIONSTANDARDISO", DWG_TYPE_ACMSECTIONSTANDARDISO /*(1028)*/, NULL, 0 },	/* 226 */
+  { "ACMSECTIONSTANDARDISO2001", DWG_TYPE_ACMSECTIONSTANDARDISO2001 /*(1029)*/, NULL, 0 },	/* 227 */
+  { "ACMSECTIONSYMSTANDARDANSI", DWG_TYPE_ACMSECTIONSYMSTANDARDANSI /*(1030)*/, _dwg_ACMSECTIONSYMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDANSI) },	/* 228 */
+  { "ACMSECTIONSYMSTANDARDBSI", DWG_TYPE_ACMSECTIONSYMSTANDARDBSI /*(1031)*/, _dwg_ACMSECTIONSYMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDBSI) },	/* 229 */
+  { "ACMSECTIONSYMSTANDARDBSI2001", DWG_TYPE_ACMSECTIONSYMSTANDARDBSI2001 /*(1032)*/, _dwg_ACMSECTIONSYMSTANDARDBSI2001_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDBSI2001) },	/* 230 */
+  { "ACMSECTIONSYMSTANDARDCSN", DWG_TYPE_ACMSECTIONSYMSTANDARDCSN /*(1033)*/, _dwg_ACMSECTIONSYMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDCSN) },	/* 231 */
+  { "ACMSECTIONSYMSTANDARDCSN2002", DWG_TYPE_ACMSECTIONSYMSTANDARDCSN2002 /*(1034)*/, _dwg_ACMSECTIONSYMSTANDARDCSN2002_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDCSN2002) },	/* 232 */
+  { "ACMSECTIONSYMSTANDARDCUSTOM", DWG_TYPE_ACMSECTIONSYMSTANDARDCUSTOM /*(1035)*/, _dwg_ACMSECTIONSYMSTANDARDCUSTOM_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDCUSTOM) },	/* 233 */
+  { "ACMSECTIONSYMSTANDARDDIN", DWG_TYPE_ACMSECTIONSYMSTANDARDDIN /*(1036)*/, _dwg_ACMSECTIONSYMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDDIN) },	/* 234 */
+  { "ACMSECTIONSYMSTANDARDGB", DWG_TYPE_ACMSECTIONSYMSTANDARDGB /*(1037)*/, _dwg_ACMSECTIONSYMSTANDARDGB_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDGB) },	/* 235 */
+  { "ACMSECTIONSYMSTANDARDGB1998", DWG_TYPE_ACMSECTIONSYMSTANDARDGB1998 /*(1038)*/, _dwg_ACMSECTIONSYMSTANDARDGB1998_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDGB1998) },	/* 236 */
+  { "ACMSECTIONSYMSTANDARDGOST", DWG_TYPE_ACMSECTIONSYMSTANDARDGOST /*(1039)*/, _dwg_ACMSECTIONSYMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDGOST) },	/* 237 */
+  { "ACMSECTIONSYMSTANDARDISO", DWG_TYPE_ACMSECTIONSYMSTANDARDISO /*(1040)*/, _dwg_ACMSECTIONSYMSTANDARDISO_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDISO) },	/* 238 */
+  { "ACMSECTIONSYMSTANDARDISO2001", DWG_TYPE_ACMSECTIONSYMSTANDARDISO2001 /*(1041)*/, _dwg_ACMSECTIONSYMSTANDARDISO2001_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDISO2001) },	/* 239 */
+  { "ACMSECTIONSYMSTANDARDJIS", DWG_TYPE_ACMSECTIONSYMSTANDARDJIS /*(1042)*/, _dwg_ACMSECTIONSYMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMSECTIONSYMSTANDARDJIS) },	/* 240 */
+  { "ACMSTANDARDANSI", DWG_TYPE_ACMSTANDARDANSI /*(1043)*/, _dwg_ACMSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMSTANDARDANSI) },	/* 241 */
+  { "ACMSTANDARDBSI", DWG_TYPE_ACMSTANDARDBSI /*(1044)*/, _dwg_ACMSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMSTANDARDBSI) },	/* 242 */
+  { "ACMSTANDARDCSN", DWG_TYPE_ACMSTANDARDCSN /*(1045)*/, _dwg_ACMSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMSTANDARDCSN) },	/* 243 */
+  { "ACMSTANDARDDIN", DWG_TYPE_ACMSTANDARDDIN /*(1046)*/, _dwg_ACMSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMSTANDARDDIN) },	/* 244 */
+  { "ACMSTANDARDGB", DWG_TYPE_ACMSTANDARDGB /*(1047)*/, _dwg_ACMSTANDARDGB_fields, sizeof (struct _dwg_object_ACMSTANDARDGB) },	/* 245 */
+  { "ACMSTANDARDGOST", DWG_TYPE_ACMSTANDARDGOST /*(1048)*/, _dwg_ACMSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMSTANDARDGOST) },	/* 246 */
+  { "ACMSTANDARDISO", DWG_TYPE_ACMSTANDARDISO /*(1049)*/, _dwg_ACMSTANDARDISO_fields, sizeof (struct _dwg_object_ACMSTANDARDISO) },	/* 247 */
+  { "ACMSTANDARDJIS", DWG_TYPE_ACMSTANDARDJIS /*(1050)*/, _dwg_ACMSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMSTANDARDJIS) },	/* 248 */
+  { "ACMSURFSTANDARDANSI", DWG_TYPE_ACMSURFSTANDARDANSI /*(1051)*/, NULL, 0 },	/* 249 */
+  { "ACMSURFSTANDARDCSN", DWG_TYPE_ACMSURFSTANDARDCSN /*(1052)*/, NULL, 0 },	/* 250 */
+  { "ACMSURFSTANDARDDIN", DWG_TYPE_ACMSURFSTANDARDDIN /*(1053)*/, NULL, 0 },	/* 251 */
+  { "ACMSURFSTANDARDGB2006", DWG_TYPE_ACMSURFSTANDARDGB2006 /*(1054)*/, _dwg_ACMSURFSTANDARDGB2006_fields, sizeof (struct _dwg_object_ACMSURFSTANDARDGB2006) },	/* 252 */
+  { "ACMSURFSTANDARDISO", DWG_TYPE_ACMSURFSTANDARDISO /*(1055)*/, NULL, 0 },	/* 253 */
+  { "ACMSURFSTANDARDISO2002", DWG_TYPE_ACMSURFSTANDARDISO2002 /*(1056)*/, NULL, 0 },	/* 254 */
+  { "ACMSURFSYM", DWG_TYPE_ACMSURFSYM /*(1057)*/, _dwg_ACMSURFSYM_fields, sizeof (struct _dwg_entity_ACMSURFSYM) },	/* 255 */
+  { "ACMSURFTEXTSTANDARDANSI", DWG_TYPE_ACMSURFTEXTSTANDARDANSI /*(1058)*/, _dwg_ACMSURFTEXTSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDANSI) },	/* 256 */
+  { "ACMSURFTEXTSTANDARDBSI", DWG_TYPE_ACMSURFTEXTSTANDARDBSI /*(1059)*/, _dwg_ACMSURFTEXTSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDBSI) },	/* 257 */
+  { "ACMSURFTEXTSTANDARDBSI2002", DWG_TYPE_ACMSURFTEXTSTANDARDBSI2002 /*(1060)*/, _dwg_ACMSURFTEXTSTANDARDBSI2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDBSI2002) },	/* 258 */
+  { "ACMSURFTEXTSTANDARDCSN", DWG_TYPE_ACMSURFTEXTSTANDARDCSN /*(1061)*/, _dwg_ACMSURFTEXTSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDCSN) },	/* 259 */
+  { "ACMSURFTEXTSTANDARDDIN", DWG_TYPE_ACMSURFTEXTSTANDARDDIN /*(1062)*/, _dwg_ACMSURFTEXTSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDDIN) },	/* 260 */
+  { "ACMSURFTEXTSTANDARDDIN2002", DWG_TYPE_ACMSURFTEXTSTANDARDDIN2002 /*(1063)*/, _dwg_ACMSURFTEXTSTANDARDDIN2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDDIN2002) },	/* 261 */
+  { "ACMSURFTEXTSTANDARDGB", DWG_TYPE_ACMSURFTEXTSTANDARDGB /*(1064)*/, _dwg_ACMSURFTEXTSTANDARDGB_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDGB) },	/* 262 */
+  { "ACMSURFTEXTSTANDARDGOST", DWG_TYPE_ACMSURFTEXTSTANDARDGOST /*(1065)*/, _dwg_ACMSURFTEXTSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDGOST) },	/* 263 */
+  { "ACMSURFTEXTSTANDARDGOST2002", DWG_TYPE_ACMSURFTEXTSTANDARDGOST2002 /*(1066)*/, _dwg_ACMSURFTEXTSTANDARDGOST2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDGOST2002) },	/* 264 */
+  { "ACMSURFTEXTSTANDARDISO", DWG_TYPE_ACMSURFTEXTSTANDARDISO /*(1067)*/, _dwg_ACMSURFTEXTSTANDARDISO_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDISO) },	/* 265 */
+  { "ACMSURFTEXTSTANDARDISO2002", DWG_TYPE_ACMSURFTEXTSTANDARDISO2002 /*(1068)*/, _dwg_ACMSURFTEXTSTANDARDISO2002_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDISO2002) },	/* 266 */
+  { "ACMSURFTEXTSTANDARDJIS", DWG_TYPE_ACMSURFTEXTSTANDARDJIS /*(1069)*/, _dwg_ACMSURFTEXTSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDJIS) },	/* 267 */
+  { "ACMSURFTEXTSTANDARDJIS2003", DWG_TYPE_ACMSURFTEXTSTANDARDJIS2003 /*(1070)*/, _dwg_ACMSURFTEXTSTANDARDJIS2003_fields, sizeof (struct _dwg_object_ACMSURFTEXTSTANDARDJIS2003) },	/* 268 */
+  { "ACMTAPERSTANDARDANSI", DWG_TYPE_ACMTAPERSTANDARDANSI /*(1071)*/, _dwg_ACMTAPERSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDANSI) },	/* 269 */
+  { "ACMTAPERSTANDARDBSI", DWG_TYPE_ACMTAPERSTANDARDBSI /*(1072)*/, _dwg_ACMTAPERSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDBSI) },	/* 270 */
+  { "ACMTAPERSTANDARDCSN", DWG_TYPE_ACMTAPERSTANDARDCSN /*(1073)*/, _dwg_ACMTAPERSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDCSN) },	/* 271 */
+  { "ACMTAPERSTANDARDDIN", DWG_TYPE_ACMTAPERSTANDARDDIN /*(1074)*/, _dwg_ACMTAPERSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDDIN) },	/* 272 */
+  { "ACMTAPERSTANDARDGB", DWG_TYPE_ACMTAPERSTANDARDGB /*(1075)*/, _dwg_ACMTAPERSTANDARDGB_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDGB) },	/* 273 */
+  { "ACMTAPERSTANDARDGOST", DWG_TYPE_ACMTAPERSTANDARDGOST /*(1076)*/, _dwg_ACMTAPERSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDGOST) },	/* 274 */
+  { "ACMTAPERSTANDARDISO", DWG_TYPE_ACMTAPERSTANDARDISO /*(1077)*/, _dwg_ACMTAPERSTANDARDISO_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDISO) },	/* 275 */
+  { "ACMTAPERSTANDARDJIS", DWG_TYPE_ACMTAPERSTANDARDJIS /*(1078)*/, _dwg_ACMTAPERSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMTAPERSTANDARDJIS) },	/* 276 */
+  { "ACMTAPERSYM", DWG_TYPE_ACMTAPERSYM /*(1079)*/, _dwg_ACMTAPERSYM_fields, sizeof (struct _dwg_entity_ACMTAPERSYM) },	/* 277 */
+  { "ACMTHREADLINESTANDARDANSI", DWG_TYPE_ACMTHREADLINESTANDARDANSI /*(1080)*/, _dwg_ACMTHREADLINESTANDARDANSI_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDANSI) },	/* 278 */
+  { "ACMTHREADLINESTANDARDBSI", DWG_TYPE_ACMTHREADLINESTANDARDBSI /*(1081)*/, _dwg_ACMTHREADLINESTANDARDBSI_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDBSI) },	/* 279 */
+  { "ACMTHREADLINESTANDARDCSN", DWG_TYPE_ACMTHREADLINESTANDARDCSN /*(1082)*/, _dwg_ACMTHREADLINESTANDARDCSN_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDCSN) },	/* 280 */
+  { "ACMTHREADLINESTANDARDDIN", DWG_TYPE_ACMTHREADLINESTANDARDDIN /*(1083)*/, _dwg_ACMTHREADLINESTANDARDDIN_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDDIN) },	/* 281 */
+  { "ACMTHREADLINESTANDARDGB", DWG_TYPE_ACMTHREADLINESTANDARDGB /*(1084)*/, _dwg_ACMTHREADLINESTANDARDGB_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDGB) },	/* 282 */
+  { "ACMTHREADLINESTANDARDISO", DWG_TYPE_ACMTHREADLINESTANDARDISO /*(1085)*/, _dwg_ACMTHREADLINESTANDARDISO_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDISO) },	/* 283 */
+  { "ACMTHREADLINESTANDARDJIS", DWG_TYPE_ACMTHREADLINESTANDARDJIS /*(1086)*/, _dwg_ACMTHREADLINESTANDARDJIS_fields, sizeof (struct _dwg_object_ACMTHREADLINESTANDARDJIS) },	/* 284 */
+  { "ACMWELDINGSTANDARDANSI", DWG_TYPE_ACMWELDINGSTANDARDANSI /*(1087)*/, _dwg_ACMWELDINGSTANDARDANSI_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDANSI) },	/* 285 */
+  { "ACMWELDINGSTANDARDBSI", DWG_TYPE_ACMWELDINGSTANDARDBSI /*(1088)*/, _dwg_ACMWELDINGSTANDARDBSI_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDBSI) },	/* 286 */
+  { "ACMWELDINGSTANDARDCSN", DWG_TYPE_ACMWELDINGSTANDARDCSN /*(1089)*/, _dwg_ACMWELDINGSTANDARDCSN_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDCSN) },	/* 287 */
+  { "ACMWELDINGSTANDARDDIN", DWG_TYPE_ACMWELDINGSTANDARDDIN /*(1090)*/, _dwg_ACMWELDINGSTANDARDDIN_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDDIN) },	/* 288 */
+  { "ACMWELDINGSTANDARDGB", DWG_TYPE_ACMWELDINGSTANDARDGB /*(1091)*/, _dwg_ACMWELDINGSTANDARDGB_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDGB) },	/* 289 */
+  { "ACMWELDINGSTANDARDGOST", DWG_TYPE_ACMWELDINGSTANDARDGOST /*(1092)*/, _dwg_ACMWELDINGSTANDARDGOST_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDGOST) },	/* 290 */
+  { "ACMWELDINGSTANDARDISO", DWG_TYPE_ACMWELDINGSTANDARDISO /*(1093)*/, _dwg_ACMWELDINGSTANDARDISO_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDISO) },	/* 291 */
+  { "ACMWELDINGSTANDARDJIS", DWG_TYPE_ACMWELDINGSTANDARDJIS /*(1094)*/, _dwg_ACMWELDINGSTANDARDJIS_fields, sizeof (struct _dwg_object_ACMWELDINGSTANDARDJIS) },	/* 292 */
+  { "ACMWELDSTANDARDANSI", DWG_TYPE_ACMWELDSTANDARDANSI /*(1095)*/, NULL, 0 },	/* 293 */
+  { "ACMWELDSTANDARDCSN", DWG_TYPE_ACMWELDSTANDARDCSN /*(1096)*/, NULL, 0 },	/* 294 */
+  { "ACMWELDSTANDARDDIN", DWG_TYPE_ACMWELDSTANDARDDIN /*(1097)*/, NULL, 0 },	/* 295 */
+  { "ACMWELDSTANDARDDIN2014", DWG_TYPE_ACMWELDSTANDARDDIN2014 /*(1098)*/, _dwg_ACMWELDSTANDARDDIN2014_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDDIN2014) },	/* 296 */
+  { "ACMWELDSTANDARDISO", DWG_TYPE_ACMWELDSTANDARDISO /*(1099)*/, NULL, 0 },	/* 297 */
+  { "ACMWELDSTANDARDISO2013", DWG_TYPE_ACMWELDSTANDARDISO2013 /*(1100)*/, _dwg_ACMWELDSTANDARDISO2013_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDISO2013) },	/* 298 */
+  { "ACMWELDSTANDARDISO2019", DWG_TYPE_ACMWELDSTANDARDISO2019 /*(1101)*/, _dwg_ACMWELDSTANDARDISO2019_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDISO2019) },	/* 299 */
+  { "ACMWELDSTANDARDJIS2016", DWG_TYPE_ACMWELDSTANDARDJIS2016 /*(1102)*/, _dwg_ACMWELDSTANDARDJIS2016_fields, sizeof (struct _dwg_object_ACMWELDSTANDARDJIS2016) },	/* 300 */
+  { "ACMWELDSYM", DWG_TYPE_ACMWELDSYM /*(1103)*/, _dwg_ACMWELDSYM_fields, sizeof (struct _dwg_entity_ACMWELDSYM) },	/* 301 */
+  { "ACRFATTGENMGR", DWG_TYPE_ACRFATTGENMGR /*(1104)*/, _dwg_ACRFATTGENMGR_fields, sizeof (struct _dwg_object_ACRFATTGENMGR) },	/* 302 */
+  { "ACRFINSADJ", DWG_TYPE_ACRFINSADJ /*(1105)*/, _dwg_ACRFINSADJ_fields, sizeof (struct _dwg_object_ACRFINSADJ) },	/* 303 */
+  { "ACRFINSADJUSTERMGR", DWG_TYPE_ACRFINSADJUSTERMGR /*(1106)*/, _dwg_ACRFINSADJUSTERMGR_fields, sizeof (struct _dwg_object_ACRFINSADJUSTERMGR) },	/* 304 */
+  { "ACRFMCADAPIATTHOLDER", DWG_TYPE_ACRFMCADAPIATTHOLDER /*(1107)*/, _dwg_ACRFMCADAPIATTHOLDER_fields, sizeof (struct _dwg_object_ACRFMCADAPIATTHOLDER) },	/* 305 */
+  { "ACRFOBJATTMGR", DWG_TYPE_ACRFOBJATTMGR /*(1108)*/, _dwg_ACRFOBJATTMGR_fields, sizeof (struct _dwg_object_ACRFOBJATTMGR) },	/* 306 */
   { "ACRFVPORTINSADJ", DWG_TYPE_ACRFVPORTINSADJ /*(521)*/, _dwg_ACRFVPORTINSADJ_fields, sizeof (struct _dwg_object_ACRFVPORTINSADJ) },	/* 307 */
   { "ACSH_BOOLEAN_CLASS", DWG_TYPE_ACSH_BOOLEAN_CLASS /*(522)*/, _dwg_ACSH_BOOLEAN_CLASS_fields, sizeof (struct _dwg_object_ACSH_BOOLEAN_CLASS) },	/* 308 */
   { "ACSH_BOX_CLASS", DWG_TYPE_ACSH_BOX_CLASS /*(523)*/, _dwg_ACSH_BOX_CLASS_fields, sizeof (struct _dwg_object_ACSH_BOX_CLASS) },	/* 309 */
@@ -64773,1082 +65435,1082 @@ static const struct _name_type_fields dwg_name_types[] = {
   { "ACSH_REVOLVE_CLASS", DWG_TYPE_ACSH_REVOLVE_CLASS /*(533)*/, _dwg_ACSH_REVOLVE_CLASS_fields, sizeof (struct _dwg_object_ACSH_REVOLVE_CLASS) },	/* 319 */
   { "ACSH_SPHERE_CLASS", DWG_TYPE_ACSH_SPHERE_CLASS /*(534)*/, _dwg_ACSH_SPHERE_CLASS_fields, sizeof (struct _dwg_object_ACSH_SPHERE_CLASS) },	/* 320 */
   { "ACSH_SUBENT_COLOR_CLASS", DWG_TYPE_ACSH_SUBENT_COLOR_CLASS /*(535)*/, _dwg_ACSH_SUBENT_COLOR_CLASS_fields, sizeof (struct _dwg_object_ACSH_SUBENT_COLOR_CLASS) },	/* 321 */
-  { "ACSH_SUBENT_MATERIAL_CLASS", DWG_TYPE_ACSH_SUBENT_MATERIAL_CLASS /*(1100)*/, _dwg_ACSH_SUBENT_MATERIAL_CLASS_fields, sizeof (struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS) },	/* 322 */
+  { "ACSH_SUBENT_MATERIAL_CLASS", DWG_TYPE_ACSH_SUBENT_MATERIAL_CLASS /*(1109)*/, _dwg_ACSH_SUBENT_MATERIAL_CLASS_fields, sizeof (struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS) },	/* 322 */
   { "ACSH_SWEEP_CLASS", DWG_TYPE_ACSH_SWEEP_CLASS /*(536)*/, _dwg_ACSH_SWEEP_CLASS_fields, sizeof (struct _dwg_object_ACSH_SWEEP_CLASS) },	/* 323 */
   { "ACSH_TORUS_CLASS", DWG_TYPE_ACSH_TORUS_CLASS /*(537)*/, _dwg_ACSH_TORUS_CLASS_fields, sizeof (struct _dwg_object_ACSH_TORUS_CLASS) },	/* 324 */
   { "ACSH_WEDGE_CLASS", DWG_TYPE_ACSH_WEDGE_CLASS /*(538)*/, _dwg_ACSH_WEDGE_CLASS_fields, sizeof (struct _dwg_object_ACSH_WEDGE_CLASS) },	/* 325 */
-  { "AC_AM_2D_XREF_MGR", DWG_TYPE_AC_AM_2D_XREF_MGR /*(1101)*/, _dwg_AC_AM_2D_XREF_MGR_fields, sizeof (struct _dwg_object_AC_AM_2D_XREF_MGR) },	/* 326 */
-  { "AC_AM_BASIC_VIEW", DWG_TYPE_AC_AM_BASIC_VIEW /*(1102)*/, _dwg_AC_AM_BASIC_VIEW_fields, sizeof (struct _dwg_object_AC_AM_BASIC_VIEW) },	/* 327 */
-  { "AC_AM_BASIC_VIEW_DEF", DWG_TYPE_AC_AM_BASIC_VIEW_DEF /*(1103)*/, _dwg_AC_AM_BASIC_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_BASIC_VIEW_DEF) },	/* 328 */
-  { "AC_AM_COMPLEX_HIDE_SITUATION", DWG_TYPE_AC_AM_COMPLEX_HIDE_SITUATION /*(1104)*/, _dwg_AC_AM_COMPLEX_HIDE_SITUATION_fields, sizeof (struct _dwg_object_AC_AM_COMPLEX_HIDE_SITUATION) },	/* 329 */
-  { "AC_AM_COMP_VIEW_DEF", DWG_TYPE_AC_AM_COMP_VIEW_DEF /*(1105)*/, _dwg_AC_AM_COMP_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_COMP_VIEW_DEF) },	/* 330 */
-  { "AC_AM_COMP_VIEW_INST", DWG_TYPE_AC_AM_COMP_VIEW_INST /*(1106)*/, _dwg_AC_AM_COMP_VIEW_INST_fields, sizeof (struct _dwg_object_AC_AM_COMP_VIEW_INST) },	/* 331 */
-  { "AC_AM_DETAIL_VIEW", DWG_TYPE_AC_AM_DETAIL_VIEW /*(1107)*/, _dwg_AC_AM_DETAIL_VIEW_fields, sizeof (struct _dwg_object_AC_AM_DETAIL_VIEW) },	/* 332 */
-  { "AC_AM_DETAIL_VIEW_DEF", DWG_TYPE_AC_AM_DETAIL_VIEW_DEF /*(1108)*/, _dwg_AC_AM_DETAIL_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_DETAIL_VIEW_DEF) },	/* 333 */
-  { "AC_AM_DIRTY_NODES", DWG_TYPE_AC_AM_DIRTY_NODES /*(1109)*/, NULL, 0 },	/* 334 */
-  { "AC_AM_HIDE_SITUATION", DWG_TYPE_AC_AM_HIDE_SITUATION /*(1110)*/, _dwg_AC_AM_HIDE_SITUATION_fields, sizeof (struct _dwg_object_AC_AM_HIDE_SITUATION) },	/* 335 */
-  { "AC_AM_MAPPER_CACHE", DWG_TYPE_AC_AM_MAPPER_CACHE /*(1111)*/, _dwg_AC_AM_MAPPER_CACHE_fields, sizeof (struct _dwg_object_AC_AM_MAPPER_CACHE) },	/* 336 */
-  { "AC_AM_MASTER_VIEW_DEF", DWG_TYPE_AC_AM_MASTER_VIEW_DEF /*(1112)*/, _dwg_AC_AM_MASTER_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_MASTER_VIEW_DEF) },	/* 337 */
-  { "AC_AM_MVD_DEP_MGR", DWG_TYPE_AC_AM_MVD_DEP_MGR /*(1113)*/, _dwg_AC_AM_MVD_DEP_MGR_fields, sizeof (struct _dwg_object_AC_AM_MVD_DEP_MGR) },	/* 338 */
-  { "AC_AM_OVERRIDE_FILTER", DWG_TYPE_AC_AM_OVERRIDE_FILTER /*(1114)*/, _dwg_AC_AM_OVERRIDE_FILTER_fields, sizeof (struct _dwg_object_AC_AM_OVERRIDE_FILTER) },	/* 339 */
-  { "AC_AM_PROPS_OVERRIDE", DWG_TYPE_AC_AM_PROPS_OVERRIDE /*(1115)*/, _dwg_AC_AM_PROPS_OVERRIDE_fields, sizeof (struct _dwg_object_AC_AM_PROPS_OVERRIDE) },	/* 340 */
-  { "AC_AM_SHAFT_HIDE_SITUATION", DWG_TYPE_AC_AM_SHAFT_HIDE_SITUATION /*(1116)*/, _dwg_AC_AM_SHAFT_HIDE_SITUATION_fields, sizeof (struct _dwg_object_AC_AM_SHAFT_HIDE_SITUATION) },	/* 341 */
-  { "AC_AM_STDP_VIEW_DEF", DWG_TYPE_AC_AM_STDP_VIEW_DEF /*(1117)*/, _dwg_AC_AM_STDP_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_STDP_VIEW_DEF) },	/* 342 */
-  { "AC_AM_TRANSFORM_GHOST", DWG_TYPE_AC_AM_TRANSFORM_GHOST /*(1118)*/, NULL, 0 },	/* 343 */
-  { "ADAPPL", DWG_TYPE_ADAPPL /*(1119)*/, NULL, 0 },	/* 344 */
-  { "AECC_ALIGNMENT", DWG_TYPE_AECC_ALIGNMENT /*(1120)*/, _dwg_AECC_ALIGNMENT_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT) },	/* 345 */
-  { "AECC_ALIGNMENT_CANT_LABEL_GROUP", DWG_TYPE_AECC_ALIGNMENT_CANT_LABEL_GROUP /*(1121)*/, _dwg_AECC_ALIGNMENT_CANT_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_CANT_LABEL_GROUP) },	/* 346 */
-  { "AECC_ALIGNMENT_CURVE_LABEL", DWG_TYPE_AECC_ALIGNMENT_CURVE_LABEL /*(1122)*/, _dwg_AECC_ALIGNMENT_CURVE_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_CURVE_LABEL) },	/* 347 */
-  { "AECC_ALIGNMENT_DESIGNSPEED_LABELING", DWG_TYPE_AECC_ALIGNMENT_DESIGNSPEED_LABELING /*(1123)*/, _dwg_AECC_ALIGNMENT_DESIGNSPEED_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_DESIGNSPEED_LABELING) },	/* 348 */
-  { "AECC_ALIGNMENT_DESIGN_CHECK_SET", DWG_TYPE_AECC_ALIGNMENT_DESIGN_CHECK_SET /*(1124)*/, _dwg_AECC_ALIGNMENT_DESIGN_CHECK_SET_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_DESIGN_CHECK_SET) },	/* 349 */
-  { "AECC_ALIGNMENT_GEOMPOINT_LABELING", DWG_TYPE_AECC_ALIGNMENT_GEOMPOINT_LABELING /*(1125)*/, _dwg_AECC_ALIGNMENT_GEOMPOINT_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_GEOMPOINT_LABELING) },	/* 350 */
-  { "AECC_ALIGNMENT_INDEXED_PI_LABEL", DWG_TYPE_AECC_ALIGNMENT_INDEXED_PI_LABEL /*(1126)*/, _dwg_AECC_ALIGNMENT_INDEXED_PI_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_INDEXED_PI_LABEL) },	/* 351 */
-  { "AECC_ALIGNMENT_LABELING", DWG_TYPE_AECC_ALIGNMENT_LABELING /*(1127)*/, _dwg_AECC_ALIGNMENT_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_LABELING) },	/* 352 */
-  { "AECC_ALIGNMENT_LABEL_SET", DWG_TYPE_AECC_ALIGNMENT_LABEL_SET /*(1128)*/, _dwg_AECC_ALIGNMENT_LABEL_SET_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_LABEL_SET) },	/* 353 */
-  { "AECC_ALIGNMENT_LABEL_SET_EXT", DWG_TYPE_AECC_ALIGNMENT_LABEL_SET_EXT /*(1129)*/, _dwg_AECC_ALIGNMENT_LABEL_SET_EXT_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_LABEL_SET_EXT) },	/* 354 */
-  { "AECC_ALIGNMENT_MINOR_STATION_LABELING", DWG_TYPE_AECC_ALIGNMENT_MINOR_STATION_LABELING /*(1130)*/, _dwg_AECC_ALIGNMENT_MINOR_STATION_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_MINOR_STATION_LABELING) },	/* 355 */
-  { "AECC_ALIGNMENT_PARCEL_NODE", DWG_TYPE_AECC_ALIGNMENT_PARCEL_NODE /*(1131)*/, _dwg_AECC_ALIGNMENT_PARCEL_NODE_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_PARCEL_NODE) },	/* 356 */
-  { "AECC_ALIGNMENT_PI_LABEL", DWG_TYPE_AECC_ALIGNMENT_PI_LABEL /*(1132)*/, _dwg_AECC_ALIGNMENT_PI_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_PI_LABEL) },	/* 357 */
-  { "AECC_ALIGNMENT_PI_LABELING", DWG_TYPE_AECC_ALIGNMENT_PI_LABELING /*(1133)*/, _dwg_AECC_ALIGNMENT_PI_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_PI_LABELING) },	/* 358 */
-  { "AECC_ALIGNMENT_SPIRAL_LABEL", DWG_TYPE_AECC_ALIGNMENT_SPIRAL_LABEL /*(1134)*/, _dwg_AECC_ALIGNMENT_SPIRAL_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_SPIRAL_LABEL) },	/* 359 */
-  { "AECC_ALIGNMENT_STAEQU_LABELING", DWG_TYPE_AECC_ALIGNMENT_STAEQU_LABELING /*(1135)*/, _dwg_AECC_ALIGNMENT_STAEQU_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_STAEQU_LABELING) },	/* 360 */
-  { "AECC_ALIGNMENT_STATION_LABELING", DWG_TYPE_AECC_ALIGNMENT_STATION_LABELING /*(1136)*/, _dwg_AECC_ALIGNMENT_STATION_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_STATION_LABELING) },	/* 361 */
-  { "AECC_ALIGNMENT_STYLE", DWG_TYPE_AECC_ALIGNMENT_STYLE /*(1137)*/, _dwg_AECC_ALIGNMENT_STYLE_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_STYLE) },	/* 362 */
-  { "AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP", DWG_TYPE_AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP /*(1138)*/, _dwg_AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP) },	/* 363 */
-  { "AECC_ALIGNMENT_TABLE", DWG_TYPE_AECC_ALIGNMENT_TABLE /*(1139)*/, _dwg_AECC_ALIGNMENT_TABLE_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_TABLE) },	/* 364 */
-  { "AECC_ALIGNMENT_TANGENT_LABEL", DWG_TYPE_AECC_ALIGNMENT_TANGENT_LABEL /*(1140)*/, _dwg_AECC_ALIGNMENT_TANGENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_TANGENT_LABEL) },	/* 365 */
-  { "AECC_ALIGNMENT_VAGEOMPOINT_LABELING", DWG_TYPE_AECC_ALIGNMENT_VAGEOMPOINT_LABELING /*(1141)*/, _dwg_AECC_ALIGNMENT_VAGEOMPOINT_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_VAGEOMPOINT_LABELING) },	/* 366 */
-  { "AECC_ANNOTATION", DWG_TYPE_AECC_ANNOTATION /*(1142)*/, _dwg_AECC_ANNOTATION_fields, sizeof (struct _dwg_object_AECC_ANNOTATION) },	/* 367 */
-  { "AECC_APPURTENANCE", DWG_TYPE_AECC_APPURTENANCE /*(1143)*/, _dwg_AECC_APPURTENANCE_fields, sizeof (struct _dwg_entity_AECC_APPURTENANCE) },	/* 368 */
-  { "AECC_APPURTENANCE_LABEL", DWG_TYPE_AECC_APPURTENANCE_LABEL /*(1144)*/, _dwg_AECC_APPURTENANCE_LABEL_fields, sizeof (struct _dwg_entity_AECC_APPURTENANCE_LABEL) },	/* 369 */
-  { "AECC_APPURTENANCE_PROFILE_LABEL", DWG_TYPE_AECC_APPURTENANCE_PROFILE_LABEL /*(1145)*/, _dwg_AECC_APPURTENANCE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_APPURTENANCE_PROFILE_LABEL) },	/* 370 */
-  { "AECC_APPURTENANCE_STYLE", DWG_TYPE_AECC_APPURTENANCE_STYLE /*(1146)*/, _dwg_AECC_APPURTENANCE_STYLE_fields, sizeof (struct _dwg_object_AECC_APPURTENANCE_STYLE) },	/* 371 */
-  { "AECC_ASSEMBLY", DWG_TYPE_AECC_ASSEMBLY /*(1147)*/, _dwg_AECC_ASSEMBLY_fields, sizeof (struct _dwg_entity_AECC_ASSEMBLY) },	/* 372 */
-  { "AECC_ASSEMBLY_STYLE", DWG_TYPE_AECC_ASSEMBLY_STYLE /*(1148)*/, _dwg_AECC_ASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AECC_ASSEMBLY_STYLE) },	/* 373 */
-  { "AECC_AUTO_CORRIDOR_FEATURE_LINE", DWG_TYPE_AECC_AUTO_CORRIDOR_FEATURE_LINE /*(1149)*/, _dwg_AECC_AUTO_CORRIDOR_FEATURE_LINE_fields, sizeof (struct _dwg_entity_AECC_AUTO_CORRIDOR_FEATURE_LINE) },	/* 374 */
-  { "AECC_AUTO_FEATURE_LABELING", DWG_TYPE_AECC_AUTO_FEATURE_LABELING /*(1150)*/, _dwg_AECC_AUTO_FEATURE_LABELING_fields, sizeof (struct _dwg_entity_AECC_AUTO_FEATURE_LABELING) },	/* 375 */
-  { "AECC_AUTO_FEATURE_LINE", DWG_TYPE_AECC_AUTO_FEATURE_LINE /*(1151)*/, _dwg_AECC_AUTO_FEATURE_LINE_fields, sizeof (struct _dwg_entity_AECC_AUTO_FEATURE_LINE) },	/* 376 */
-  { "AECC_BAND_STYLE", DWG_TYPE_AECC_BAND_STYLE /*(1152)*/, _dwg_AECC_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_BAND_STYLE) },	/* 377 */
-  { "AECC_BAND_STYLE_SET", DWG_TYPE_AECC_BAND_STYLE_SET /*(1153)*/, _dwg_AECC_BAND_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_BAND_STYLE_SET) },	/* 378 */
-  { "AECC_BUILDING_SITE_STYLE", DWG_TYPE_AECC_BUILDING_SITE_STYLE /*(1154)*/, _dwg_AECC_BUILDING_SITE_STYLE_fields, sizeof (struct _dwg_object_AECC_BUILDING_SITE_STYLE) },	/* 379 */
-  { "AECC_CANT_BAND_LABELGROUP", DWG_TYPE_AECC_CANT_BAND_LABELGROUP /*(1155)*/, _dwg_AECC_CANT_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_CANT_BAND_LABELGROUP) },	/* 380 */
-  { "AECC_CANT_DIAGRAM_VIEW", DWG_TYPE_AECC_CANT_DIAGRAM_VIEW /*(1156)*/, _dwg_AECC_CANT_DIAGRAM_VIEW_fields, sizeof (struct _dwg_entity_AECC_CANT_DIAGRAM_VIEW) },	/* 381 */
-  { "AECC_CANT_DIAGRAM_VIEW_STYLE", DWG_TYPE_AECC_CANT_DIAGRAM_VIEW_STYLE /*(1157)*/, _dwg_AECC_CANT_DIAGRAM_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_CANT_DIAGRAM_VIEW_STYLE) },	/* 382 */
-  { "AECC_CATCHMENT_STYLE", DWG_TYPE_AECC_CATCHMENT_STYLE /*(1158)*/, _dwg_AECC_CATCHMENT_STYLE_fields, sizeof (struct _dwg_object_AECC_CATCHMENT_STYLE) },	/* 383 */
-  { "AECC_CIVILBASESTATE", DWG_TYPE_AECC_CIVILBASESTATE /*(1159)*/, _dwg_AECC_CIVILBASESTATE_fields, sizeof (struct _dwg_entity_AECC_CIVILBASESTATE) },	/* 384 */
-  { "AECC_CIVIL_VIEWPORT_CONFIG", DWG_TYPE_AECC_CIVIL_VIEWPORT_CONFIG /*(1160)*/, _dwg_AECC_CIVIL_VIEWPORT_CONFIG_fields, sizeof (struct _dwg_object_AECC_CIVIL_VIEWPORT_CONFIG) },	/* 385 */
-  { "AECC_CLASS_FOLDER_NODE", DWG_TYPE_AECC_CLASS_FOLDER_NODE /*(1161)*/, _dwg_AECC_CLASS_FOLDER_NODE_fields, sizeof (struct _dwg_object_AECC_CLASS_FOLDER_NODE) },	/* 386 */
-  { "AECC_CLASS_NODE", DWG_TYPE_AECC_CLASS_NODE /*(1162)*/, _dwg_AECC_CLASS_NODE_fields, sizeof (struct _dwg_object_AECC_CLASS_NODE) },	/* 387 */
-  { "AECC_COGO_BAND_LABELGROUP", DWG_TYPE_AECC_COGO_BAND_LABELGROUP /*(1163)*/, _dwg_AECC_COGO_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_COGO_BAND_LABELGROUP) },	/* 388 */
-  { "AECC_COGO_POINT", DWG_TYPE_AECC_COGO_POINT /*(1164)*/, _dwg_AECC_COGO_POINT_fields, sizeof (struct _dwg_entity_AECC_COGO_POINT) },	/* 389 */
-  { "AECC_CONTOUR", DWG_TYPE_AECC_CONTOUR /*(1165)*/, _dwg_AECC_CONTOUR_fields, sizeof (struct _dwg_entity_AECC_CONTOUR) },	/* 390 */
-  { "AECC_CONTOURVIEW", DWG_TYPE_AECC_CONTOURVIEW /*(1166)*/, _dwg_AECC_CONTOURVIEW_fields, sizeof (struct _dwg_object_AECC_CONTOURVIEW) },	/* 391 */
-  { "AECC_CONTOUR_STYLE", DWG_TYPE_AECC_CONTOUR_STYLE /*(1167)*/, _dwg_AECC_CONTOUR_STYLE_fields, sizeof (struct _dwg_object_AECC_CONTOUR_STYLE) },	/* 392 */
-  { "AECC_CORRIDOR", DWG_TYPE_AECC_CORRIDOR /*(1168)*/, _dwg_AECC_CORRIDOR_fields, sizeof (struct _dwg_entity_AECC_CORRIDOR) },	/* 393 */
-  { "AECC_CORRIDOR_STYLE", DWG_TYPE_AECC_CORRIDOR_STYLE /*(1169)*/, _dwg_AECC_CORRIDOR_STYLE_fields, sizeof (struct _dwg_object_AECC_CORRIDOR_STYLE) },	/* 394 */
-  { "AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL /*(1170)*/, _dwg_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL) },	/* 395 */
-  { "AECC_CROSSING__PIPE_PROFILE_LABEL", DWG_TYPE_AECC_CROSSING__PIPE_PROFILE_LABEL /*(1171)*/, _dwg_AECC_CROSSING__PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_CROSSING__PIPE_PROFILE_LABEL) },	/* 396 */
-  { "AECC_CSV_VIEWPORT_CONFIG", DWG_TYPE_AECC_CSV_VIEWPORT_CONFIG /*(1172)*/, _dwg_AECC_CSV_VIEWPORT_CONFIG_fields, sizeof (struct _dwg_object_AECC_CSV_VIEWPORT_CONFIG) },	/* 397 */
-  { "AECC_CURVE_TABLE", DWG_TYPE_AECC_CURVE_TABLE /*(1173)*/, _dwg_AECC_CURVE_TABLE_fields, sizeof (struct _dwg_entity_AECC_CURVE_TABLE) },	/* 398 */
-  { "AECC_DBMARKER_STYLE_BLOCK_MAP", DWG_TYPE_AECC_DBMARKER_STYLE_BLOCK_MAP /*(1174)*/, _dwg_AECC_DBMARKER_STYLE_BLOCK_MAP_fields, sizeof (struct _dwg_object_AECC_DBMARKER_STYLE_BLOCK_MAP) },	/* 399 */
-  { "AECC_DB_CFDBDATA", DWG_TYPE_AECC_DB_CFDBDATA /*(1175)*/, _dwg_AECC_DB_CFDBDATA_fields, sizeof (struct _dwg_object_AECC_DB_CFDBDATA) },	/* 400 */
-  { "AECC_DB_CFDB_BOUNDED_VOL_SURFACE", DWG_TYPE_AECC_DB_CFDB_BOUNDED_VOL_SURFACE /*(1176)*/, _dwg_AECC_DB_CFDB_BOUNDED_VOL_SURFACE_fields, sizeof (struct _dwg_object_AECC_DB_CFDB_BOUNDED_VOL_SURFACE) },	/* 401 */
-  { "AECC_DB_CFDB_VOLUME_SET", DWG_TYPE_AECC_DB_CFDB_VOLUME_SET /*(1177)*/, _dwg_AECC_DB_CFDB_VOLUME_SET_fields, sizeof (struct _dwg_object_AECC_DB_CFDB_VOLUME_SET) },	/* 402 */
-  { "AECC_DB_CFDB_VOLUME_SURFACE", DWG_TYPE_AECC_DB_CFDB_VOLUME_SURFACE /*(1178)*/, _dwg_AECC_DB_CFDB_VOLUME_SURFACE_fields, sizeof (struct _dwg_object_AECC_DB_CFDB_VOLUME_SURFACE) },	/* 403 */
-  { "AECC_DB_FIXED_ARC_HLPT", DWG_TYPE_AECC_DB_FIXED_ARC_HLPT /*(1179)*/, _dwg_AECC_DB_FIXED_ARC_HLPT_fields, sizeof (struct _dwg_object_AECC_DB_FIXED_ARC_HLPT) },	/* 404 */
-  { "AECC_DB_FIXED_PARABOLA_HLPT", DWG_TYPE_AECC_DB_FIXED_PARABOLA_HLPT /*(1180)*/, _dwg_AECC_DB_FIXED_PARABOLA_HLPT_fields, sizeof (struct _dwg_object_AECC_DB_FIXED_PARABOLA_HLPT) },	/* 405 */
-  { "AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK", DWG_TYPE_AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK /*(1181)*/, _dwg_AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK_fields, sizeof (struct _dwg_object_AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK) },	/* 406 */
-  { "AECC_DB_FLOAT_TANGENT_GRADELEN", DWG_TYPE_AECC_DB_FLOAT_TANGENT_GRADELEN /*(1182)*/, _dwg_AECC_DB_FLOAT_TANGENT_GRADELEN_fields, sizeof (struct _dwg_object_AECC_DB_FLOAT_TANGENT_GRADELEN) },	/* 407 */
-  { "AECC_DICT_RECORD", DWG_TYPE_AECC_DICT_RECORD /*(1183)*/, _dwg_AECC_DICT_RECORD_fields, sizeof (struct _dwg_object_AECC_DICT_RECORD) },	/* 408 */
-  { "AECC_DISP_REP", DWG_TYPE_AECC_DISP_REP /*(1184)*/, _dwg_AECC_DISP_REP_fields, sizeof (struct _dwg_object_AECC_DISP_REP) },	/* 409 */
-  { "AECC_DISP_REP_ALIGNMENT", DWG_TYPE_AECC_DISP_REP_ALIGNMENT /*(1185)*/, _dwg_AECC_DISP_REP_ALIGNMENT_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT) },	/* 410 */
-  { "AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP /*(1186)*/, _dwg_AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP) },	/* 411 */
-  { "AECC_DISP_REP_ALIGNMENT_CSV", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_CSV /*(1187)*/, _dwg_AECC_DISP_REP_ALIGNMENT_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_CSV) },	/* 412 */
-  { "AECC_DISP_REP_ALIGNMENT_CURVE_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_CURVE_LABEL /*(1188)*/, _dwg_AECC_DISP_REP_ALIGNMENT_CURVE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_CURVE_LABEL) },	/* 413 */
-  { "AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP /*(1189)*/, _dwg_AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP) },	/* 414 */
-  { "AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP /*(1190)*/, _dwg_AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP) },	/* 415 */
-  { "AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL /*(1191)*/, _dwg_AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL) },	/* 416 */
-  { "AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP /*(1192)*/, _dwg_AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP) },	/* 417 */
-  { "AECC_DISP_REP_ALIGNMENT_PI_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_PI_LABEL /*(1193)*/, _dwg_AECC_DISP_REP_ALIGNMENT_PI_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_PI_LABEL) },	/* 418 */
-  { "AECC_DISP_REP_ALIGNMENT_PI_LABELING", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_PI_LABELING /*(1194)*/, _dwg_AECC_DISP_REP_ALIGNMENT_PI_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_PI_LABELING) },	/* 419 */
-  { "AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL /*(1195)*/, _dwg_AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL) },	/* 420 */
-  { "AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP /*(1196)*/, _dwg_AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP) },	/* 421 */
-  { "AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP /*(1197)*/, _dwg_AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP) },	/* 422 */
-  { "AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL /*(1198)*/, _dwg_AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL) },	/* 423 */
-  { "AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP /*(1199)*/, _dwg_AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP) },	/* 424 */
-  { "AECC_DISP_REP_ALIGNMENT_TABLE", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_TABLE /*(1200)*/, _dwg_AECC_DISP_REP_ALIGNMENT_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_TABLE) },	/* 425 */
-  { "AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL /*(1201)*/, _dwg_AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL) },	/* 426 */
-  { "AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING /*(1202)*/, _dwg_AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING) },	/* 427 */
-  { "AECC_DISP_REP_APPURTENANCE", DWG_TYPE_AECC_DISP_REP_APPURTENANCE /*(1203)*/, _dwg_AECC_DISP_REP_APPURTENANCE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE) },	/* 428 */
-  { "AECC_DISP_REP_APPURTENANCE_CSV", DWG_TYPE_AECC_DISP_REP_APPURTENANCE_CSV /*(1204)*/, _dwg_AECC_DISP_REP_APPURTENANCE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE_CSV) },	/* 429 */
-  { "AECC_DISP_REP_APPURTENANCE_LABELING", DWG_TYPE_AECC_DISP_REP_APPURTENANCE_LABELING /*(1205)*/, _dwg_AECC_DISP_REP_APPURTENANCE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE_LABELING) },	/* 430 */
-  { "AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING /*(1206)*/, _dwg_AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING) },	/* 431 */
-  { "AECC_DISP_REP_ASSEMBLY", DWG_TYPE_AECC_DISP_REP_ASSEMBLY /*(1207)*/, _dwg_AECC_DISP_REP_ASSEMBLY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ASSEMBLY) },	/* 432 */
-  { "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE", DWG_TYPE_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE /*(1208)*/, _dwg_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE) },	/* 433 */
-  { "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE", DWG_TYPE_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE /*(1209)*/, _dwg_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE) },	/* 434 */
-  { "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION", DWG_TYPE_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION /*(1210)*/, _dwg_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION) },	/* 435 */
-  { "AECC_DISP_REP_AUTO_FEATURE_LINE", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE /*(1211)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE) },	/* 436 */
-  { "AECC_DISP_REP_AUTO_FEATURE_LINE_CSV", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE_CSV /*(1212)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE_CSV) },	/* 437 */
-  { "AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE /*(1213)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE) },	/* 438 */
-  { "AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION /*(1214)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION) },	/* 439 */
-  { "AECC_DISP_REP_BUILDINGSITE", DWG_TYPE_AECC_DISP_REP_BUILDINGSITE /*(1215)*/, _dwg_AECC_DISP_REP_BUILDINGSITE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_BUILDINGSITE) },	/* 440 */
-  { "AECC_DISP_REP_BUILDINGUTIL_CONNECTOR", DWG_TYPE_AECC_DISP_REP_BUILDINGUTIL_CONNECTOR /*(1216)*/, _dwg_AECC_DISP_REP_BUILDINGUTIL_CONNECTOR_fields, sizeof (struct _dwg_object_AECC_DISP_REP_BUILDINGUTIL_CONNECTOR) },	/* 441 */
-  { "AECC_DISP_REP_CANT_DIAGRAM_VIEW", DWG_TYPE_AECC_DISP_REP_CANT_DIAGRAM_VIEW /*(1217)*/, _dwg_AECC_DISP_REP_CANT_DIAGRAM_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CANT_DIAGRAM_VIEW) },	/* 442 */
-  { "AECC_DISP_REP_CATCHMENT_AREA", DWG_TYPE_AECC_DISP_REP_CATCHMENT_AREA /*(1218)*/, _dwg_AECC_DISP_REP_CATCHMENT_AREA_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CATCHMENT_AREA) },	/* 443 */
-  { "AECC_DISP_REP_CATCHMENT_AREA_LABEL", DWG_TYPE_AECC_DISP_REP_CATCHMENT_AREA_LABEL /*(1219)*/, _dwg_AECC_DISP_REP_CATCHMENT_AREA_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CATCHMENT_AREA_LABEL) },	/* 444 */
-  { "AECC_DISP_REP_CORRIDOR", DWG_TYPE_AECC_DISP_REP_CORRIDOR /*(1220)*/, _dwg_AECC_DISP_REP_CORRIDOR_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CORRIDOR) },	/* 445 */
-  { "AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING /*(1221)*/, _dwg_AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING) },	/* 446 */
-  { "AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING /*(1222)*/, _dwg_AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING) },	/* 447 */
-  { "AECC_DISP_REP_CSVSTATIONSLIDER", DWG_TYPE_AECC_DISP_REP_CSVSTATIONSLIDER /*(1223)*/, _dwg_AECC_DISP_REP_CSVSTATIONSLIDER_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CSVSTATIONSLIDER) },	/* 448 */
-  { "AECC_DISP_REP_CURVE_TABLE", DWG_TYPE_AECC_DISP_REP_CURVE_TABLE /*(1224)*/, _dwg_AECC_DISP_REP_CURVE_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CURVE_TABLE) },	/* 449 */
-  { "AECC_DISP_REP_FACE", DWG_TYPE_AECC_DISP_REP_FACE /*(1225)*/, _dwg_AECC_DISP_REP_FACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FACE) },	/* 450 */
-  { "AECC_DISP_REP_FEATURE", DWG_TYPE_AECC_DISP_REP_FEATURE /*(1226)*/, _dwg_AECC_DISP_REP_FEATURE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE) },	/* 451 */
-  { "AECC_DISP_REP_FEATURE_LABEL", DWG_TYPE_AECC_DISP_REP_FEATURE_LABEL /*(1227)*/, _dwg_AECC_DISP_REP_FEATURE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LABEL) },	/* 452 */
-  { "AECC_DISP_REP_FEATURE_LINE", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE /*(1228)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE) },	/* 453 */
-  { "AECC_DISP_REP_FEATURE_LINE_CSV", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE_CSV /*(1229)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE_CSV) },	/* 454 */
-  { "AECC_DISP_REP_FEATURE_LINE_PROFILE", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE_PROFILE /*(1230)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE_PROFILE) },	/* 455 */
-  { "AECC_DISP_REP_FEATURE_LINE_SECTION", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE_SECTION /*(1231)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE_SECTION) },	/* 456 */
-  { "AECC_DISP_REP_FITTING", DWG_TYPE_AECC_DISP_REP_FITTING /*(1232)*/, _dwg_AECC_DISP_REP_FITTING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING) },	/* 457 */
-  { "AECC_DISP_REP_FITTING_CSV", DWG_TYPE_AECC_DISP_REP_FITTING_CSV /*(1233)*/, _dwg_AECC_DISP_REP_FITTING_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING_CSV) },	/* 458 */
-  { "AECC_DISP_REP_FITTING_LABELING", DWG_TYPE_AECC_DISP_REP_FITTING_LABELING /*(1234)*/, _dwg_AECC_DISP_REP_FITTING_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING_LABELING) },	/* 459 */
-  { "AECC_DISP_REP_FITTING_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_FITTING_PROFILE_LABELING /*(1235)*/, _dwg_AECC_DISP_REP_FITTING_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING_PROFILE_LABELING) },	/* 460 */
-  { "AECC_DISP_REP_FLOW_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_FLOW_SEGMENT_LABEL /*(1236)*/, _dwg_AECC_DISP_REP_FLOW_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FLOW_SEGMENT_LABEL) },	/* 461 */
-  { "AECC_DISP_REP_GENERAL_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_GENERAL_SEGMENT_LABEL /*(1237)*/, _dwg_AECC_DISP_REP_GENERAL_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GENERAL_SEGMENT_LABEL) },	/* 462 */
-  { "AECC_DISP_REP_GRADING", DWG_TYPE_AECC_DISP_REP_GRADING /*(1238)*/, _dwg_AECC_DISP_REP_GRADING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRADING) },	/* 463 */
-  { "AECC_DISP_REP_GRAPH", DWG_TYPE_AECC_DISP_REP_GRAPH /*(1239)*/, _dwg_AECC_DISP_REP_GRAPH_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRAPH) },	/* 464 */
-  { "AECC_DISP_REP_GRAPHPROFILE_NETWORKPART", DWG_TYPE_AECC_DISP_REP_GRAPHPROFILE_NETWORKPART /*(1240)*/, _dwg_AECC_DISP_REP_GRAPHPROFILE_NETWORKPART_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRAPHPROFILE_NETWORKPART) },	/* 465 */
-  { "AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART", DWG_TYPE_AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART /*(1241)*/, _dwg_AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART) },	/* 466 */
-  { "AECC_DISP_REP_GRID_SURFACE", DWG_TYPE_AECC_DISP_REP_GRID_SURFACE /*(1242)*/, _dwg_AECC_DISP_REP_GRID_SURFACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRID_SURFACE) },	/* 467 */
-  { "AECC_DISP_REP_GRID_SURFACE_CSV", DWG_TYPE_AECC_DISP_REP_GRID_SURFACE_CSV /*(1243)*/, _dwg_AECC_DISP_REP_GRID_SURFACE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRID_SURFACE_CSV) },	/* 468 */
-  { "AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP /*(1244)*/, _dwg_AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP) },	/* 469 */
-  { "AECC_DISP_REP_HYDRO_REGION", DWG_TYPE_AECC_DISP_REP_HYDRO_REGION /*(1245)*/, _dwg_AECC_DISP_REP_HYDRO_REGION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_HYDRO_REGION) },	/* 470 */
-  { "AECC_DISP_REP_INTERFERENCE_CHECK", DWG_TYPE_AECC_DISP_REP_INTERFERENCE_CHECK /*(1246)*/, _dwg_AECC_DISP_REP_INTERFERENCE_CHECK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERFERENCE_CHECK) },	/* 471 */
-  { "AECC_DISP_REP_INTERFERENCE_PART", DWG_TYPE_AECC_DISP_REP_INTERFERENCE_PART /*(1247)*/, _dwg_AECC_DISP_REP_INTERFERENCE_PART_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERFERENCE_PART) },	/* 472 */
-  { "AECC_DISP_REP_INTERFERENCE_PART_SECTION", DWG_TYPE_AECC_DISP_REP_INTERFERENCE_PART_SECTION /*(1248)*/, _dwg_AECC_DISP_REP_INTERFERENCE_PART_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERFERENCE_PART_SECTION) },	/* 473 */
-  { "AECC_DISP_REP_INTERSECTION", DWG_TYPE_AECC_DISP_REP_INTERSECTION /*(1249)*/, _dwg_AECC_DISP_REP_INTERSECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERSECTION) },	/* 474 */
-  { "AECC_DISP_REP_INTERSECTION_LOCATION_LABELING", DWG_TYPE_AECC_DISP_REP_INTERSECTION_LOCATION_LABELING /*(1250)*/, _dwg_AECC_DISP_REP_INTERSECTION_LOCATION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERSECTION_LOCATION_LABELING) },	/* 475 */
-  { "AECC_DISP_REP_LABELING", DWG_TYPE_AECC_DISP_REP_LABELING /*(1251)*/, _dwg_AECC_DISP_REP_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LABELING) },	/* 476 */
-  { "AECC_DISP_REP_LEGEND_TABLE", DWG_TYPE_AECC_DISP_REP_LEGEND_TABLE /*(1252)*/, _dwg_AECC_DISP_REP_LEGEND_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LEGEND_TABLE) },	/* 477 */
-  { "AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL", DWG_TYPE_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL /*(1253)*/, _dwg_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL) },	/* 478 */
-  { "AECC_DISP_REP_LINE_TABLE", DWG_TYPE_AECC_DISP_REP_LINE_TABLE /*(1254)*/, _dwg_AECC_DISP_REP_LINE_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LINE_TABLE) },	/* 479 */
-  { "AECC_DISP_REP_LOTLINE_CSV", DWG_TYPE_AECC_DISP_REP_LOTLINE_CSV /*(1255)*/, _dwg_AECC_DISP_REP_LOTLINE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LOTLINE_CSV) },	/* 480 */
-  { "AECC_DISP_REP_MASSHAULLINE", DWG_TYPE_AECC_DISP_REP_MASSHAULLINE /*(1256)*/, _dwg_AECC_DISP_REP_MASSHAULLINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MASSHAULLINE) },	/* 481 */
-  { "AECC_DISP_REP_MASS_HAUL_VIEW", DWG_TYPE_AECC_DISP_REP_MASS_HAUL_VIEW /*(1257)*/, _dwg_AECC_DISP_REP_MASS_HAUL_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MASS_HAUL_VIEW) },	/* 482 */
-  { "AECC_DISP_REP_MATCHLINE_LABELING", DWG_TYPE_AECC_DISP_REP_MATCHLINE_LABELING /*(1258)*/, _dwg_AECC_DISP_REP_MATCHLINE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MATCHLINE_LABELING) },	/* 483 */
-  { "AECC_DISP_REP_MATCH_LINE", DWG_TYPE_AECC_DISP_REP_MATCH_LINE /*(1259)*/, _dwg_AECC_DISP_REP_MATCH_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MATCH_LINE) },	/* 484 */
-  { "AECC_DISP_REP_MATERIAL_SECTION", DWG_TYPE_AECC_DISP_REP_MATERIAL_SECTION /*(1260)*/, _dwg_AECC_DISP_REP_MATERIAL_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MATERIAL_SECTION) },	/* 485 */
-  { "AECC_DISP_REP_NETWORK", DWG_TYPE_AECC_DISP_REP_NETWORK /*(1261)*/, _dwg_AECC_DISP_REP_NETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_NETWORK) },	/* 486 */
-  { "AECC_DISP_REP_NOTE_LABEL", DWG_TYPE_AECC_DISP_REP_NOTE_LABEL /*(1262)*/, _dwg_AECC_DISP_REP_NOTE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_NOTE_LABEL) },	/* 487 */
-  { "AECC_DISP_REP_OFFSET_ELEV_LABEL", DWG_TYPE_AECC_DISP_REP_OFFSET_ELEV_LABEL /*(1263)*/, _dwg_AECC_DISP_REP_OFFSET_ELEV_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_OFFSET_ELEV_LABEL) },	/* 488 */
-  { "AECC_DISP_REP_PARCEL_BOUNDARY", DWG_TYPE_AECC_DISP_REP_PARCEL_BOUNDARY /*(1264)*/, _dwg_AECC_DISP_REP_PARCEL_BOUNDARY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_BOUNDARY) },	/* 489 */
-  { "AECC_DISP_REP_PARCEL_FACE_LABEL", DWG_TYPE_AECC_DISP_REP_PARCEL_FACE_LABEL /*(1265)*/, _dwg_AECC_DISP_REP_PARCEL_FACE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_FACE_LABEL) },	/* 490 */
-  { "AECC_DISP_REP_PARCEL_SEGMENT", DWG_TYPE_AECC_DISP_REP_PARCEL_SEGMENT /*(1266)*/, _dwg_AECC_DISP_REP_PARCEL_SEGMENT_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_SEGMENT) },	/* 491 */
-  { "AECC_DISP_REP_PARCEL_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_PARCEL_SEGMENT_LABEL /*(1267)*/, _dwg_AECC_DISP_REP_PARCEL_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_SEGMENT_LABEL) },	/* 492 */
-  { "AECC_DISP_REP_PARCEL_SEGMENT_TABLE", DWG_TYPE_AECC_DISP_REP_PARCEL_SEGMENT_TABLE /*(1268)*/, _dwg_AECC_DISP_REP_PARCEL_SEGMENT_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_SEGMENT_TABLE) },	/* 493 */
-  { "AECC_DISP_REP_PARCEL_TABLE", DWG_TYPE_AECC_DISP_REP_PARCEL_TABLE /*(1269)*/, _dwg_AECC_DISP_REP_PARCEL_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_TABLE) },	/* 494 */
-  { "AECC_DISP_REP_PIPE", DWG_TYPE_AECC_DISP_REP_PIPE /*(1270)*/, _dwg_AECC_DISP_REP_PIPE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE) },	/* 495 */
-  { "AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP /*(1271)*/, _dwg_AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP) },	/* 496 */
-  { "AECC_DISP_REP_PIPE_CSV", DWG_TYPE_AECC_DISP_REP_PIPE_CSV /*(1272)*/, _dwg_AECC_DISP_REP_PIPE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_CSV) },	/* 497 */
-  { "AECC_DISP_REP_PIPE_LABELING", DWG_TYPE_AECC_DISP_REP_PIPE_LABELING /*(1273)*/, _dwg_AECC_DISP_REP_PIPE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_LABELING) },	/* 498 */
-  { "AECC_DISP_REP_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_PIPE_PROFILE_LABELING /*(1274)*/, _dwg_AECC_DISP_REP_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_PROFILE_LABELING) },	/* 499 */
-  { "AECC_DISP_REP_PIPE_SECTION_LABELING", DWG_TYPE_AECC_DISP_REP_PIPE_SECTION_LABELING /*(1275)*/, _dwg_AECC_DISP_REP_PIPE_SECTION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_SECTION_LABELING) },	/* 500 */
-  { "AECC_DISP_REP_PIPE_TABLE", DWG_TYPE_AECC_DISP_REP_PIPE_TABLE /*(1276)*/, _dwg_AECC_DISP_REP_PIPE_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_TABLE) },	/* 501 */
-  { "AECC_DISP_REP_POINT_ENT", DWG_TYPE_AECC_DISP_REP_POINT_ENT /*(1277)*/, _dwg_AECC_DISP_REP_POINT_ENT_fields, sizeof (struct _dwg_object_AECC_DISP_REP_POINT_ENT) },	/* 502 */
-  { "AECC_DISP_REP_POINT_GROUP", DWG_TYPE_AECC_DISP_REP_POINT_GROUP /*(1278)*/, _dwg_AECC_DISP_REP_POINT_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_POINT_GROUP) },	/* 503 */
-  { "AECC_DISP_REP_POINT_TABLE", DWG_TYPE_AECC_DISP_REP_POINT_TABLE /*(1279)*/, _dwg_AECC_DISP_REP_POINT_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_POINT_TABLE) },	/* 504 */
-  { "AECC_DISP_REP_PRESSUREPIPENETWORK", DWG_TYPE_AECC_DISP_REP_PRESSUREPIPENETWORK /*(1280)*/, _dwg_AECC_DISP_REP_PRESSUREPIPENETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSUREPIPENETWORK) },	/* 505 */
-  { "AECC_DISP_REP_PRESSURE_PART_CSV", DWG_TYPE_AECC_DISP_REP_PRESSURE_PART_CSV /*(1281)*/, _dwg_AECC_DISP_REP_PRESSURE_PART_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PART_CSV) },	/* 506 */
-  { "AECC_DISP_REP_PRESSURE_PART_TABLE", DWG_TYPE_AECC_DISP_REP_PRESSURE_PART_TABLE /*(1282)*/, _dwg_AECC_DISP_REP_PRESSURE_PART_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PART_TABLE) },	/* 507 */
-  { "AECC_DISP_REP_PRESSURE_PIPE", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE /*(1283)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE) },	/* 508 */
-  { "AECC_DISP_REP_PRESSURE_PIPE_CSV", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_CSV /*(1284)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_CSV) },	/* 509 */
-  { "AECC_DISP_REP_PRESSURE_PIPE_LABELING", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_LABELING /*(1285)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_LABELING) },	/* 510 */
-  { "AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING /*(1286)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING) },	/* 511 */
-  { "AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING /*(1287)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING) },	/* 512 */
-  { "AECC_DISP_REP_PROFILE", DWG_TYPE_AECC_DISP_REP_PROFILE /*(1288)*/, _dwg_AECC_DISP_REP_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE) },	/* 513 */
-  { "AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP /*(1289)*/, _dwg_AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP) },	/* 514 */
-  { "AECC_DISP_REP_PROFILE_CROSSING", DWG_TYPE_AECC_DISP_REP_PROFILE_CROSSING /*(1290)*/, _dwg_AECC_DISP_REP_PROFILE_CROSSING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_CROSSING) },	/* 515 */
-  { "AECC_DISP_REP_PROFILE_CROSSING_LABEL", DWG_TYPE_AECC_DISP_REP_PROFILE_CROSSING_LABEL /*(1291)*/, _dwg_AECC_DISP_REP_PROFILE_CROSSING_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_CROSSING_LABEL) },	/* 516 */
-  { "AECC_DISP_REP_PROFILE_PROJECTION", DWG_TYPE_AECC_DISP_REP_PROFILE_PROJECTION /*(1292)*/, _dwg_AECC_DISP_REP_PROFILE_PROJECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_PROJECTION) },	/* 517 */
-  { "AECC_DISP_REP_PROFILE_PROJECTION_LABEL", DWG_TYPE_AECC_DISP_REP_PROFILE_PROJECTION_LABEL /*(1293)*/, _dwg_AECC_DISP_REP_PROFILE_PROJECTION_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_PROJECTION_LABEL) },	/* 518 */
-  { "AECC_DISP_REP_PROFILE_VIEW", DWG_TYPE_AECC_DISP_REP_PROFILE_VIEW /*(1294)*/, _dwg_AECC_DISP_REP_PROFILE_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_VIEW) },	/* 519 */
-  { "AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL /*(1295)*/, _dwg_AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL) },	/* 520 */
-  { "AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE", DWG_TYPE_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE /*(1296)*/, _dwg_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE) },	/* 521 */
-  { "AECC_DISP_REP_REHAB_WARNING_MARKER", DWG_TYPE_AECC_DISP_REP_REHAB_WARNING_MARKER /*(1297)*/, _dwg_AECC_DISP_REP_REHAB_WARNING_MARKER_fields, sizeof (struct _dwg_object_AECC_DISP_REP_REHAB_WARNING_MARKER) },	/* 522 */
-  { "AECC_DISP_REP_RIGHT_OF_WAY", DWG_TYPE_AECC_DISP_REP_RIGHT_OF_WAY /*(1298)*/, _dwg_AECC_DISP_REP_RIGHT_OF_WAY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_RIGHT_OF_WAY) },	/* 523 */
-  { "AECC_DISP_REP_SAMPLELINE_LABELING", DWG_TYPE_AECC_DISP_REP_SAMPLELINE_LABELING /*(1299)*/, _dwg_AECC_DISP_REP_SAMPLELINE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SAMPLELINE_LABELING) },	/* 524 */
-  { "AECC_DISP_REP_SAMPLE_LINE", DWG_TYPE_AECC_DISP_REP_SAMPLE_LINE /*(1300)*/, _dwg_AECC_DISP_REP_SAMPLE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SAMPLE_LINE) },	/* 525 */
-  { "AECC_DISP_REP_SAMPLE_LINE_GROUP", DWG_TYPE_AECC_DISP_REP_SAMPLE_LINE_GROUP /*(1301)*/, _dwg_AECC_DISP_REP_SAMPLE_LINE_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SAMPLE_LINE_GROUP) },	/* 526 */
-  { "AECC_DISP_REP_SECTION", DWG_TYPE_AECC_DISP_REP_SECTION /*(1302)*/, _dwg_AECC_DISP_REP_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION) },	/* 527 */
-  { "AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP /*(1303)*/, _dwg_AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP) },	/* 528 */
-  { "AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP /*(1304)*/, _dwg_AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP) },	/* 529 */
-  { "AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP /*(1305)*/, _dwg_AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP) },	/* 530 */
-  { "AECC_DISP_REP_SECTION_CORRIDOR", DWG_TYPE_AECC_DISP_REP_SECTION_CORRIDOR /*(1306)*/, _dwg_AECC_DISP_REP_SECTION_CORRIDOR_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_CORRIDOR) },	/* 531 */
-  { "AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP /*(1307)*/, _dwg_AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP) },	/* 532 */
-  { "AECC_DISP_REP_SECTION_CROSSING_LABEL", DWG_TYPE_AECC_DISP_REP_SECTION_CROSSING_LABEL /*(1308)*/, _dwg_AECC_DISP_REP_SECTION_CROSSING_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_CROSSING_LABEL) },	/* 533 */
-  { "AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP /*(1309)*/, _dwg_AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP) },	/* 534 */
-  { "AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP /*(1310)*/, _dwg_AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP) },	/* 535 */
-  { "AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP /*(1311)*/, _dwg_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP) },	/* 536 */
-  { "AECC_DISP_REP_SECTION_PIPENETWORK", DWG_TYPE_AECC_DISP_REP_SECTION_PIPENETWORK /*(1312)*/, _dwg_AECC_DISP_REP_SECTION_PIPENETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PIPENETWORK) },	/* 537 */
-  { "AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK", DWG_TYPE_AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK /*(1313)*/, _dwg_AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK) },	/* 538 */
-  { "AECC_DISP_REP_SECTION_PROJECTION", DWG_TYPE_AECC_DISP_REP_SECTION_PROJECTION /*(1314)*/, _dwg_AECC_DISP_REP_SECTION_PROJECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PROJECTION) },	/* 539 */
-  { "AECC_DISP_REP_SECTION_PROJECTION_LABEL", DWG_TYPE_AECC_DISP_REP_SECTION_PROJECTION_LABEL /*(1315)*/, _dwg_AECC_DISP_REP_SECTION_PROJECTION_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PROJECTION_LABEL) },	/* 540 */
-  { "AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP /*(1316)*/, _dwg_AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP) },	/* 541 */
-  { "AECC_DISP_REP_SECTION_VIEW", DWG_TYPE_AECC_DISP_REP_SECTION_VIEW /*(1317)*/, _dwg_AECC_DISP_REP_SECTION_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_VIEW) },	/* 542 */
-  { "AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL /*(1318)*/, _dwg_AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL) },	/* 543 */
-  { "AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE", DWG_TYPE_AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE /*(1319)*/, _dwg_AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE) },	/* 544 */
-  { "AECC_DISP_REP_SHEET", DWG_TYPE_AECC_DISP_REP_SHEET /*(1320)*/, _dwg_AECC_DISP_REP_SHEET_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SHEET) },	/* 545 */
-  { "AECC_DISP_REP_SPANNING_PIPE_LABELING", DWG_TYPE_AECC_DISP_REP_SPANNING_PIPE_LABELING /*(1321)*/, _dwg_AECC_DISP_REP_SPANNING_PIPE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SPANNING_PIPE_LABELING) },	/* 546 */
-  { "AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING /*(1322)*/, _dwg_AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING) },	/* 547 */
-  { "AECC_DISP_REP_STATION_ELEV_LABEL", DWG_TYPE_AECC_DISP_REP_STATION_ELEV_LABEL /*(1323)*/, _dwg_AECC_DISP_REP_STATION_ELEV_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STATION_ELEV_LABEL) },	/* 548 */
-  { "AECC_DISP_REP_STRUCTURE", DWG_TYPE_AECC_DISP_REP_STRUCTURE /*(1324)*/, _dwg_AECC_DISP_REP_STRUCTURE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE) },	/* 549 */
-  { "AECC_DISP_REP_STRUCTURE_CSV", DWG_TYPE_AECC_DISP_REP_STRUCTURE_CSV /*(1325)*/, _dwg_AECC_DISP_REP_STRUCTURE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_CSV) },	/* 550 */
-  { "AECC_DISP_REP_STRUCTURE_LABELING", DWG_TYPE_AECC_DISP_REP_STRUCTURE_LABELING /*(1326)*/, _dwg_AECC_DISP_REP_STRUCTURE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_LABELING) },	/* 551 */
-  { "AECC_DISP_REP_STRUCTURE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_STRUCTURE_PROFILE_LABELING /*(1327)*/, _dwg_AECC_DISP_REP_STRUCTURE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_PROFILE_LABELING) },	/* 552 */
-  { "AECC_DISP_REP_STRUCTURE_SECTION_LABELING", DWG_TYPE_AECC_DISP_REP_STRUCTURE_SECTION_LABELING /*(1328)*/, _dwg_AECC_DISP_REP_STRUCTURE_SECTION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_SECTION_LABELING) },	/* 553 */
-  { "AECC_DISP_REP_SUBASSEMBLY", DWG_TYPE_AECC_DISP_REP_SUBASSEMBLY /*(1329)*/, _dwg_AECC_DISP_REP_SUBASSEMBLY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SUBASSEMBLY) },	/* 554 */
-  { "AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP /*(1330)*/, _dwg_AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP) },	/* 555 */
-  { "AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW", DWG_TYPE_AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW /*(1331)*/, _dwg_AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW) },	/* 556 */
-  { "AECC_DISP_REP_SURFACE", DWG_TYPE_AECC_DISP_REP_SURFACE /*(1332)*/, _dwg_AECC_DISP_REP_SURFACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE) },	/* 557 */
-  { "AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP /*(1333)*/, _dwg_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP) },	/* 558 */
-  { "AECC_DISP_REP_SURFACE_ELEVATION_LABEL", DWG_TYPE_AECC_DISP_REP_SURFACE_ELEVATION_LABEL /*(1334)*/, _dwg_AECC_DISP_REP_SURFACE_ELEVATION_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE_ELEVATION_LABEL) },	/* 559 */
-  { "AECC_DISP_REP_SURFACE_SLOPE_LABEL", DWG_TYPE_AECC_DISP_REP_SURFACE_SLOPE_LABEL /*(1335)*/, _dwg_AECC_DISP_REP_SURFACE_SLOPE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE_SLOPE_LABEL) },	/* 560 */
-  { "AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP /*(1336)*/, _dwg_AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP) },	/* 561 */
-  { "AECC_DISP_REP_SVFIGURE", DWG_TYPE_AECC_DISP_REP_SVFIGURE /*(1337)*/, _dwg_AECC_DISP_REP_SVFIGURE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE) },	/* 562 */
-  { "AECC_DISP_REP_SVFIGURE_CSV", DWG_TYPE_AECC_DISP_REP_SVFIGURE_CSV /*(1338)*/, _dwg_AECC_DISP_REP_SVFIGURE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_CSV) },	/* 563 */
-  { "AECC_DISP_REP_SVFIGURE_PROFILE", DWG_TYPE_AECC_DISP_REP_SVFIGURE_PROFILE /*(1339)*/, _dwg_AECC_DISP_REP_SVFIGURE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_PROFILE) },	/* 564 */
-  { "AECC_DISP_REP_SVFIGURE_SECTION", DWG_TYPE_AECC_DISP_REP_SVFIGURE_SECTION /*(1340)*/, _dwg_AECC_DISP_REP_SVFIGURE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_SECTION) },	/* 565 */
-  { "AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL /*(1341)*/, _dwg_AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL) },	/* 566 */
-  { "AECC_DISP_REP_SVNETWORK", DWG_TYPE_AECC_DISP_REP_SVNETWORK /*(1342)*/, _dwg_AECC_DISP_REP_SVNETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVNETWORK) },	/* 567 */
-  { "AECC_DISP_REP_TANGENT_INTERSECTION_TABLE", DWG_TYPE_AECC_DISP_REP_TANGENT_INTERSECTION_TABLE /*(1343)*/, _dwg_AECC_DISP_REP_TANGENT_INTERSECTION_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_TANGENT_INTERSECTION_TABLE) },	/* 568 */
-  { "AECC_DISP_REP_TIN_SURFACE", DWG_TYPE_AECC_DISP_REP_TIN_SURFACE /*(1344)*/, _dwg_AECC_DISP_REP_TIN_SURFACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_TIN_SURFACE) },	/* 569 */
-  { "AECC_DISP_REP_TIN_SURFACE_CSV", DWG_TYPE_AECC_DISP_REP_TIN_SURFACE_CSV /*(1345)*/, _dwg_AECC_DISP_REP_TIN_SURFACE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_TIN_SURFACE_CSV) },	/* 570 */
-  { "AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP /*(1346)*/, _dwg_AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP) },	/* 571 */
-  { "AECC_DISP_REP_VALIGNMENT_CSV", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_CSV /*(1347)*/, _dwg_AECC_DISP_REP_VALIGNMENT_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_CSV) },	/* 572 */
-  { "AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP /*(1348)*/, _dwg_AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP) },	/* 573 */
-  { "AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP /*(1349)*/, _dwg_AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP) },	/* 574 */
-  { "AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP /*(1350)*/, _dwg_AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP) },	/* 575 */
-  { "AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP /*(1351)*/, _dwg_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP) },	/* 576 */
-  { "AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP /*(1352)*/, _dwg_AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP) },	/* 577 */
-  { "AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP /*(1353)*/, _dwg_AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP) },	/* 578 */
-  { "AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP /*(1354)*/, _dwg_AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP) },	/* 579 */
-  { "AECC_DISP_REP_VIEWFRAME_LABELING", DWG_TYPE_AECC_DISP_REP_VIEWFRAME_LABELING /*(1355)*/, _dwg_AECC_DISP_REP_VIEWFRAME_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VIEWFRAME_LABELING) },	/* 580 */
-  { "AECC_DISP_REP_VIEW_FRAME", DWG_TYPE_AECC_DISP_REP_VIEW_FRAME /*(1356)*/, _dwg_AECC_DISP_REP_VIEW_FRAME_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VIEW_FRAME) },	/* 581 */
-  { "AECC_DISTANCE_BAND_LABELGROUP", DWG_TYPE_AECC_DISTANCE_BAND_LABELGROUP /*(1357)*/, _dwg_AECC_DISTANCE_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_DISTANCE_BAND_LABELGROUP) },	/* 582 */
-  { "AECC_ENTITY", DWG_TYPE_AECC_ENTITY /*(1358)*/, _dwg_AECC_ENTITY_fields, sizeof (struct _dwg_entity_AECC_ENTITY) },	/* 583 */
-  { "AECC_ENTITYCIRCLEINFOS", DWG_TYPE_AECC_ENTITYCIRCLEINFOS /*(1359)*/, _dwg_AECC_ENTITYCIRCLEINFOS_fields, sizeof (struct _dwg_object_AECC_ENTITYCIRCLEINFOS) },	/* 584 */
-  { "AECC_ENTITYEXTENDPARAM", DWG_TYPE_AECC_ENTITYEXTENDPARAM /*(1360)*/, _dwg_AECC_ENTITYEXTENDPARAM_fields, sizeof (struct _dwg_object_AECC_ENTITYEXTENDPARAM) },	/* 585 */
-  { "AECC_EXTERNAL_REFERENCE", DWG_TYPE_AECC_EXTERNAL_REFERENCE /*(1361)*/, _dwg_AECC_EXTERNAL_REFERENCE_fields, sizeof (struct _dwg_object_AECC_EXTERNAL_REFERENCE) },	/* 586 */
-  { "AECC_EXTERNAL_REFERENCE_NODE", DWG_TYPE_AECC_EXTERNAL_REFERENCE_NODE /*(1362)*/, _dwg_AECC_EXTERNAL_REFERENCE_NODE_fields, sizeof (struct _dwg_object_AECC_EXTERNAL_REFERENCE_NODE) },	/* 587 */
-  { "AECC_EXTRAPOLATE_SURFACE_OP_OBJECT", DWG_TYPE_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT /*(1363)*/, _dwg_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT_fields, sizeof (struct _dwg_object_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT) },	/* 588 */
-  { "AECC_FCCL_INFOS", DWG_TYPE_AECC_FCCL_INFOS /*(1364)*/, _dwg_AECC_FCCL_INFOS_fields, sizeof (struct _dwg_object_AECC_FCCL_INFOS) },	/* 589 */
-  { "AECC_FEATURE", DWG_TYPE_AECC_FEATURE /*(1365)*/, _dwg_AECC_FEATURE_fields, sizeof (struct _dwg_entity_AECC_FEATURE) },	/* 590 */
-  { "AECC_FEATURELINE_STYLE", DWG_TYPE_AECC_FEATURELINE_STYLE /*(1366)*/, _dwg_AECC_FEATURELINE_STYLE_fields, sizeof (struct _dwg_object_AECC_FEATURELINE_STYLE) },	/* 591 */
-  { "AECC_FEATURE_LABEL", DWG_TYPE_AECC_FEATURE_LABEL /*(1367)*/, _dwg_AECC_FEATURE_LABEL_fields, sizeof (struct _dwg_entity_AECC_FEATURE_LABEL) },	/* 592 */
-  { "AECC_FEATURE_LINE", DWG_TYPE_AECC_FEATURE_LINE /*(1368)*/, _dwg_AECC_FEATURE_LINE_fields, sizeof (struct _dwg_entity_AECC_FEATURE_LINE) },	/* 593 */
-  { "AECC_FEATURE_STYLE", DWG_TYPE_AECC_FEATURE_STYLE /*(1369)*/, _dwg_AECC_FEATURE_STYLE_fields, sizeof (struct _dwg_object_AECC_FEATURE_STYLE) },	/* 594 */
-  { "AECC_FITTING", DWG_TYPE_AECC_FITTING /*(1370)*/, _dwg_AECC_FITTING_fields, sizeof (struct _dwg_entity_AECC_FITTING) },	/* 595 */
-  { "AECC_FITTING_LABEL", DWG_TYPE_AECC_FITTING_LABEL /*(1371)*/, _dwg_AECC_FITTING_LABEL_fields, sizeof (struct _dwg_entity_AECC_FITTING_LABEL) },	/* 596 */
-  { "AECC_FITTING_PROFILE_LABEL", DWG_TYPE_AECC_FITTING_PROFILE_LABEL /*(1372)*/, _dwg_AECC_FITTING_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_FITTING_PROFILE_LABEL) },	/* 597 */
-  { "AECC_FITTING_STYLE", DWG_TYPE_AECC_FITTING_STYLE /*(1373)*/, _dwg_AECC_FITTING_STYLE_fields, sizeof (struct _dwg_object_AECC_FITTING_STYLE) },	/* 598 */
-  { "AECC_FORMAT_MANAGER_OBJECT", DWG_TYPE_AECC_FORMAT_MANAGER_OBJECT /*(1374)*/, _dwg_AECC_FORMAT_MANAGER_OBJECT_fields, sizeof (struct _dwg_object_AECC_FORMAT_MANAGER_OBJECT) },	/* 599 */
-  { "AECC_GENERAL_NOTE_LABEL", DWG_TYPE_AECC_GENERAL_NOTE_LABEL /*(1375)*/, _dwg_AECC_GENERAL_NOTE_LABEL_fields, sizeof (struct _dwg_entity_AECC_GENERAL_NOTE_LABEL) },	/* 600 */
-  { "AECC_GENERAL_SEGMENT_LABEL", DWG_TYPE_AECC_GENERAL_SEGMENT_LABEL /*(1376)*/, _dwg_AECC_GENERAL_SEGMENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_GENERAL_SEGMENT_LABEL) },	/* 601 */
-  { "AECC_GEO", DWG_TYPE_AECC_GEO /*(1377)*/, _dwg_AECC_GEO_fields, sizeof (struct _dwg_entity_AECC_GEO) },	/* 602 */
-  { "AECC_GEO_AEC", DWG_TYPE_AECC_GEO_AEC /*(1378)*/, _dwg_AECC_GEO_AEC_fields, sizeof (struct _dwg_entity_AECC_GEO_AEC) },	/* 603 */
-  { "AECC_GRADEVIEW", DWG_TYPE_AECC_GRADEVIEW /*(1379)*/, _dwg_AECC_GRADEVIEW_fields, sizeof (struct _dwg_object_AECC_GRADEVIEW) },	/* 604 */
-  { "AECC_GRADING", DWG_TYPE_AECC_GRADING /*(1380)*/, _dwg_AECC_GRADING_fields, sizeof (struct _dwg_entity_AECC_GRADING) },	/* 605 */
-  { "AECC_GRADING_CRITERIA", DWG_TYPE_AECC_GRADING_CRITERIA /*(1381)*/, _dwg_AECC_GRADING_CRITERIA_fields, sizeof (struct _dwg_object_AECC_GRADING_CRITERIA) },	/* 606 */
-  { "AECC_GRADING_CRITERIA_SET", DWG_TYPE_AECC_GRADING_CRITERIA_SET /*(1382)*/, _dwg_AECC_GRADING_CRITERIA_SET_fields, sizeof (struct _dwg_object_AECC_GRADING_CRITERIA_SET) },	/* 607 */
-  { "AECC_GRADING_GROUP", DWG_TYPE_AECC_GRADING_GROUP /*(1383)*/, _dwg_AECC_GRADING_GROUP_fields, sizeof (struct _dwg_object_AECC_GRADING_GROUP) },	/* 608 */
-  { "AECC_GRADING_STYLE", DWG_TYPE_AECC_GRADING_STYLE /*(1384)*/, _dwg_AECC_GRADING_STYLE_fields, sizeof (struct _dwg_object_AECC_GRADING_STYLE) },	/* 609 */
-  { "AECC_GRAPH", DWG_TYPE_AECC_GRAPH /*(1385)*/, _dwg_AECC_GRAPH_fields, sizeof (struct _dwg_entity_AECC_GRAPH) },	/* 610 */
-  { "AECC_GRAPH_PROFILE_NETWORK_PART", DWG_TYPE_AECC_GRAPH_PROFILE_NETWORK_PART /*(1386)*/, _dwg_AECC_GRAPH_PROFILE_NETWORK_PART_fields, sizeof (struct _dwg_entity_AECC_GRAPH_PROFILE_NETWORK_PART) },	/* 611 */
-  { "AECC_GRAPH_PROFILE_PRESSURE_PART", DWG_TYPE_AECC_GRAPH_PROFILE_PRESSURE_PART /*(1387)*/, _dwg_AECC_GRAPH_PROFILE_PRESSURE_PART_fields, sizeof (struct _dwg_entity_AECC_GRAPH_PROFILE_PRESSURE_PART) },	/* 612 */
-  { "AECC_GRAPH_SECTION_VIEW", DWG_TYPE_AECC_GRAPH_SECTION_VIEW /*(1388)*/, _dwg_AECC_GRAPH_SECTION_VIEW_fields, sizeof (struct _dwg_entity_AECC_GRAPH_SECTION_VIEW) },	/* 613 */
-  { "AECC_GRAPH_STYLE", DWG_TYPE_AECC_GRAPH_STYLE /*(1389)*/, _dwg_AECC_GRAPH_STYLE_fields, sizeof (struct _dwg_object_AECC_GRAPH_STYLE) },	/* 614 */
-  { "AECC_GRID_SURFACE", DWG_TYPE_AECC_GRID_SURFACE /*(1390)*/, _dwg_AECC_GRID_SURFACE_fields, sizeof (struct _dwg_entity_AECC_GRID_SURFACE) },	/* 615 */
-  { "AECC_HORIZONTALGEOMETRYBAND_LABELGROUP", DWG_TYPE_AECC_HORIZONTALGEOMETRYBAND_LABELGROUP /*(1391)*/, _dwg_AECC_HORIZONTALGEOMETRYBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_HORIZONTALGEOMETRYBAND_LABELGROUP) },	/* 616 */
-  { "AECC_IMPORT_STORM_SEWER_DEFAULTS", DWG_TYPE_AECC_IMPORT_STORM_SEWER_DEFAULTS /*(1392)*/, _dwg_AECC_IMPORT_STORM_SEWER_DEFAULTS_fields, sizeof (struct _dwg_object_AECC_IMPORT_STORM_SEWER_DEFAULTS) },	/* 617 */
-  { "AECC_INTERFERENCE", DWG_TYPE_AECC_INTERFERENCE /*(1393)*/, _dwg_AECC_INTERFERENCE_fields, sizeof (struct _dwg_entity_AECC_INTERFERENCE) },	/* 618 */
-  { "AECC_INTERFERENCE_CHECK", DWG_TYPE_AECC_INTERFERENCE_CHECK /*(1394)*/, _dwg_AECC_INTERFERENCE_CHECK_fields, sizeof (struct _dwg_entity_AECC_INTERFERENCE_CHECK) },	/* 619 */
-  { "AECC_INTERFERENCE_STYLE", DWG_TYPE_AECC_INTERFERENCE_STYLE /*(1395)*/, _dwg_AECC_INTERFERENCE_STYLE_fields, sizeof (struct _dwg_object_AECC_INTERFERENCE_STYLE) },	/* 620 */
-  { "AECC_INTERSECTION", DWG_TYPE_AECC_INTERSECTION /*(1396)*/, _dwg_AECC_INTERSECTION_fields, sizeof (struct _dwg_entity_AECC_INTERSECTION) },	/* 621 */
-  { "AECC_INTERSECTION_BASE", DWG_TYPE_AECC_INTERSECTION_BASE /*(1397)*/, _dwg_AECC_INTERSECTION_BASE_fields, sizeof (struct _dwg_entity_AECC_INTERSECTION_BASE) },	/* 622 */
-  { "AECC_INTERSECTION_LOCATION_LABEL", DWG_TYPE_AECC_INTERSECTION_LOCATION_LABEL /*(1398)*/, _dwg_AECC_INTERSECTION_LOCATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_INTERSECTION_LOCATION_LABEL) },	/* 623 */
-  { "AECC_INTERSECTION_STYLE", DWG_TYPE_AECC_INTERSECTION_STYLE /*(1399)*/, _dwg_AECC_INTERSECTION_STYLE_fields, sizeof (struct _dwg_object_AECC_INTERSECTION_STYLE) },	/* 624 */
-  { "AECC_LABEL", DWG_TYPE_AECC_LABEL /*(1400)*/, _dwg_AECC_LABEL_fields, sizeof (struct _dwg_entity_AECC_LABEL) },	/* 625 */
-  { "AECC_LABELING", DWG_TYPE_AECC_LABELING /*(1401)*/, _dwg_AECC_LABELING_fields, sizeof (struct _dwg_entity_AECC_LABELING) },	/* 626 */
-  { "AECC_LABEL_BLOCK_STYLE", DWG_TYPE_AECC_LABEL_BLOCK_STYLE /*(1402)*/, _dwg_AECC_LABEL_BLOCK_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_BLOCK_STYLE) },	/* 627 */
-  { "AECC_LABEL_COLLECTOR_STYLE", DWG_TYPE_AECC_LABEL_COLLECTOR_STYLE /*(1403)*/, _dwg_AECC_LABEL_COLLECTOR_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_COLLECTOR_STYLE) },	/* 628 */
-  { "AECC_LABEL_NODE", DWG_TYPE_AECC_LABEL_NODE /*(1404)*/, _dwg_AECC_LABEL_NODE_fields, sizeof (struct _dwg_object_AECC_LABEL_NODE) },	/* 629 */
-  { "AECC_LABEL_RADIAL_LINE_STYLE", DWG_TYPE_AECC_LABEL_RADIAL_LINE_STYLE /*(1405)*/, _dwg_AECC_LABEL_RADIAL_LINE_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_RADIAL_LINE_STYLE) },	/* 630 */
-  { "AECC_LABEL_STYLE", DWG_TYPE_AECC_LABEL_STYLE /*(1406)*/, _dwg_AECC_LABEL_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_STYLE) },	/* 631 */
-  { "AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE", DWG_TYPE_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE /*(1407)*/, _dwg_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE) },	/* 632 */
-  { "AECC_LABEL_TEXT_ITERATOR_STYLE", DWG_TYPE_AECC_LABEL_TEXT_ITERATOR_STYLE /*(1408)*/, _dwg_AECC_LABEL_TEXT_ITERATOR_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_ITERATOR_STYLE) },	/* 633 */
-  { "AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE", DWG_TYPE_AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE /*(1409)*/, _dwg_AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE) },	/* 634 */
-  { "AECC_LABEL_TEXT_STYLE", DWG_TYPE_AECC_LABEL_TEXT_STYLE /*(1410)*/, _dwg_AECC_LABEL_TEXT_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_STYLE) },	/* 635 */
-  { "AECC_LABEL_TICK_STYLE", DWG_TYPE_AECC_LABEL_TICK_STYLE /*(1411)*/, _dwg_AECC_LABEL_TICK_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TICK_STYLE) },	/* 636 */
-  { "AECC_LABEL_VECTOR_ARROW_STYLE", DWG_TYPE_AECC_LABEL_VECTOR_ARROW_STYLE /*(1412)*/, _dwg_AECC_LABEL_VECTOR_ARROW_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_VECTOR_ARROW_STYLE) },	/* 637 */
-  { "AECC_LEGEND_TABLE", DWG_TYPE_AECC_LEGEND_TABLE /*(1413)*/, _dwg_AECC_LEGEND_TABLE_fields, sizeof (struct _dwg_entity_AECC_LEGEND_TABLE) },	/* 638 */
-  { "AECC_LEGEND_TABLE_STYLE", DWG_TYPE_AECC_LEGEND_TABLE_STYLE /*(1414)*/, _dwg_AECC_LEGEND_TABLE_STYLE_fields, sizeof (struct _dwg_object_AECC_LEGEND_TABLE_STYLE) },	/* 639 */
-  { "AECC_LINE_TABLE", DWG_TYPE_AECC_LINE_TABLE /*(1415)*/, _dwg_AECC_LINE_TABLE_fields, sizeof (struct _dwg_entity_AECC_LINE_TABLE) },	/* 640 */
-  { "AECC_LOCAL_COORDINATE_SYSTEM", DWG_TYPE_AECC_LOCAL_COORDINATE_SYSTEM /*(1416)*/, _dwg_AECC_LOCAL_COORDINATE_SYSTEM_fields, sizeof (struct _dwg_object_AECC_LOCAL_COORDINATE_SYSTEM) },	/* 641 */
-  { "AECC_MAPCHECK", DWG_TYPE_AECC_MAPCHECK /*(1417)*/, _dwg_AECC_MAPCHECK_fields, sizeof (struct _dwg_object_AECC_MAPCHECK) },	/* 642 */
-  { "AECC_MARKER_STYLE", DWG_TYPE_AECC_MARKER_STYLE /*(1418)*/, _dwg_AECC_MARKER_STYLE_fields, sizeof (struct _dwg_object_AECC_MARKER_STYLE) },	/* 643 */
-  { "AECC_MASSHAULLINE", DWG_TYPE_AECC_MASSHAULLINE /*(1419)*/, _dwg_AECC_MASSHAULLINE_fields, sizeof (struct _dwg_entity_AECC_MASSHAULLINE) },	/* 644 */
-  { "AECC_MASS_HAUL_LINE_STYLE", DWG_TYPE_AECC_MASS_HAUL_LINE_STYLE /*(1420)*/, _dwg_AECC_MASS_HAUL_LINE_STYLE_fields, sizeof (struct _dwg_object_AECC_MASS_HAUL_LINE_STYLE) },	/* 645 */
-  { "AECC_MASS_HAUL_VIEW", DWG_TYPE_AECC_MASS_HAUL_VIEW /*(1421)*/, _dwg_AECC_MASS_HAUL_VIEW_fields, sizeof (struct _dwg_entity_AECC_MASS_HAUL_VIEW) },	/* 646 */
-  { "AECC_MASS_HAUL_VIEW_STYLE", DWG_TYPE_AECC_MASS_HAUL_VIEW_STYLE /*(1422)*/, _dwg_AECC_MASS_HAUL_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_MASS_HAUL_VIEW_STYLE) },	/* 647 */
-  { "AECC_MATCHLINE", DWG_TYPE_AECC_MATCHLINE /*(1423)*/, _dwg_AECC_MATCHLINE_fields, sizeof (struct _dwg_entity_AECC_MATCHLINE) },	/* 648 */
-  { "AECC_MATCHLINE_LABEL_GROUP", DWG_TYPE_AECC_MATCHLINE_LABEL_GROUP /*(1424)*/, _dwg_AECC_MATCHLINE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_MATCHLINE_LABEL_GROUP) },	/* 649 */
-  { "AECC_MATCHLINE_STYLE", DWG_TYPE_AECC_MATCHLINE_STYLE /*(1425)*/, _dwg_AECC_MATCHLINE_STYLE_fields, sizeof (struct _dwg_object_AECC_MATCHLINE_STYLE) },	/* 650 */
-  { "AECC_MATERIAL_STYLE", DWG_TYPE_AECC_MATERIAL_STYLE /*(1426)*/, _dwg_AECC_MATERIAL_STYLE_fields, sizeof (struct _dwg_object_AECC_MATERIAL_STYLE) },	/* 651 */
-  { "AECC_NAME_TEMPLATES_NODE", DWG_TYPE_AECC_NAME_TEMPLATES_NODE /*(1427)*/, _dwg_AECC_NAME_TEMPLATES_NODE_fields, sizeof (struct _dwg_object_AECC_NAME_TEMPLATES_NODE) },	/* 652 */
-  { "AECC_NAME_TEMPLATES_ROOT", DWG_TYPE_AECC_NAME_TEMPLATES_ROOT /*(1428)*/, _dwg_AECC_NAME_TEMPLATES_ROOT_fields, sizeof (struct _dwg_object_AECC_NAME_TEMPLATES_ROOT) },	/* 653 */
-  { "AECC_NETWORK", DWG_TYPE_AECC_NETWORK /*(1429)*/, _dwg_AECC_NETWORK_fields, sizeof (struct _dwg_entity_AECC_NETWORK) },	/* 654 */
-  { "AECC_NETWORK_BASE", DWG_TYPE_AECC_NETWORK_BASE /*(1430)*/, _dwg_AECC_NETWORK_BASE_fields, sizeof (struct _dwg_entity_AECC_NETWORK_BASE) },	/* 655 */
-  { "AECC_NETWORK_PART", DWG_TYPE_AECC_NETWORK_PART /*(1431)*/, _dwg_AECC_NETWORK_PART_fields, sizeof (struct _dwg_entity_AECC_NETWORK_PART) },	/* 656 */
-  { "AECC_NETWORK_PART_CATALOG_DEF_NODE", DWG_TYPE_AECC_NETWORK_PART_CATALOG_DEF_NODE /*(1432)*/, _dwg_AECC_NETWORK_PART_CATALOG_DEF_NODE_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_CATALOG_DEF_NODE) },	/* 657 */
-  { "AECC_NETWORK_PART_CONNECTOR", DWG_TYPE_AECC_NETWORK_PART_CONNECTOR /*(1433)*/, _dwg_AECC_NETWORK_PART_CONNECTOR_fields, sizeof (struct _dwg_entity_AECC_NETWORK_PART_CONNECTOR) },	/* 658 */
-  { "AECC_NETWORK_PART_DEF", DWG_TYPE_AECC_NETWORK_PART_DEF /*(1434)*/, _dwg_AECC_NETWORK_PART_DEF_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_DEF) },	/* 659 */
-  { "AECC_NETWORK_PART_FAMILY_ITEM", DWG_TYPE_AECC_NETWORK_PART_FAMILY_ITEM /*(1435)*/, _dwg_AECC_NETWORK_PART_FAMILY_ITEM_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_FAMILY_ITEM) },	/* 660 */
-  { "AECC_NETWORK_PART_LIST", DWG_TYPE_AECC_NETWORK_PART_LIST /*(1436)*/, _dwg_AECC_NETWORK_PART_LIST_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_LIST) },	/* 661 */
-  { "AECC_NETWORK_PART_RULES", DWG_TYPE_AECC_NETWORK_PART_RULES /*(1437)*/, _dwg_AECC_NETWORK_PART_RULES_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_RULES) },	/* 662 */
-  { "AECC_NETWORK_PIPE_RUNS", DWG_TYPE_AECC_NETWORK_PIPE_RUNS /*(1438)*/, _dwg_AECC_NETWORK_PIPE_RUNS_fields, sizeof (struct _dwg_object_AECC_NETWORK_PIPE_RUNS) },	/* 663 */
-  { "AECC_NETWORK_RULE", DWG_TYPE_AECC_NETWORK_RULE /*(1439)*/, _dwg_AECC_NETWORK_RULE_fields, sizeof (struct _dwg_object_AECC_NETWORK_RULE) },	/* 664 */
-  { "AECC_NOTIFICATIONINFOS", DWG_TYPE_AECC_NOTIFICATIONINFOS /*(1440)*/, _dwg_AECC_NOTIFICATIONINFOS_fields, sizeof (struct _dwg_object_AECC_NOTIFICATIONINFOS) },	/* 665 */
-  { "AECC_OBJECT", DWG_TYPE_AECC_OBJECT /*(1441)*/, _dwg_AECC_OBJECT_fields, sizeof (struct _dwg_object_AECC_OBJECT) },	/* 666 */
-  { "AECC_OFFSET_ELEVATION_LABEL", DWG_TYPE_AECC_OFFSET_ELEVATION_LABEL /*(1442)*/, _dwg_AECC_OFFSET_ELEVATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_OFFSET_ELEVATION_LABEL) },	/* 667 */
-  { "AECC_PARCEL", DWG_TYPE_AECC_PARCEL /*(1443)*/, _dwg_AECC_PARCEL_fields, sizeof (struct _dwg_entity_AECC_PARCEL) },	/* 668 */
-  { "AECC_PARCEL_FACE_LABEL", DWG_TYPE_AECC_PARCEL_FACE_LABEL /*(1444)*/, _dwg_AECC_PARCEL_FACE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PARCEL_FACE_LABEL) },	/* 669 */
-  { "AECC_PARCEL_NODE", DWG_TYPE_AECC_PARCEL_NODE /*(1445)*/, _dwg_AECC_PARCEL_NODE_fields, sizeof (struct _dwg_object_AECC_PARCEL_NODE) },	/* 670 */
-  { "AECC_PARCEL_SEGMENT", DWG_TYPE_AECC_PARCEL_SEGMENT /*(1446)*/, _dwg_AECC_PARCEL_SEGMENT_fields, sizeof (struct _dwg_entity_AECC_PARCEL_SEGMENT) },	/* 671 */
-  { "AECC_PARCEL_SEGMENT_LABEL", DWG_TYPE_AECC_PARCEL_SEGMENT_LABEL /*(1447)*/, _dwg_AECC_PARCEL_SEGMENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_PARCEL_SEGMENT_LABEL) },	/* 672 */
-  { "AECC_PARCEL_SEGMENT_TABLE", DWG_TYPE_AECC_PARCEL_SEGMENT_TABLE /*(1448)*/, _dwg_AECC_PARCEL_SEGMENT_TABLE_fields, sizeof (struct _dwg_entity_AECC_PARCEL_SEGMENT_TABLE) },	/* 673 */
-  { "AECC_PARCEL_STYLE", DWG_TYPE_AECC_PARCEL_STYLE /*(1449)*/, _dwg_AECC_PARCEL_STYLE_fields, sizeof (struct _dwg_object_AECC_PARCEL_STYLE) },	/* 674 */
-  { "AECC_PARCEL_TABLE", DWG_TYPE_AECC_PARCEL_TABLE /*(1450)*/, _dwg_AECC_PARCEL_TABLE_fields, sizeof (struct _dwg_entity_AECC_PARCEL_TABLE) },	/* 675 */
-  { "AECC_PART_PROFILE_LABEL", DWG_TYPE_AECC_PART_PROFILE_LABEL /*(1451)*/, _dwg_AECC_PART_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PART_PROFILE_LABEL) },	/* 676 */
-  { "AECC_PART_PROPERTY_MAPPINGS", DWG_TYPE_AECC_PART_PROPERTY_MAPPINGS /*(1452)*/, _dwg_AECC_PART_PROPERTY_MAPPINGS_fields, sizeof (struct _dwg_object_AECC_PART_PROPERTY_MAPPINGS) },	/* 677 */
-  { "AECC_PART_SECTION_LABEL", DWG_TYPE_AECC_PART_SECTION_LABEL /*(1453)*/, _dwg_AECC_PART_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PART_SECTION_LABEL) },	/* 678 */
-  { "AECC_PART_SIZE_FILTER", DWG_TYPE_AECC_PART_SIZE_FILTER /*(1454)*/, _dwg_AECC_PART_SIZE_FILTER_fields, sizeof (struct _dwg_object_AECC_PART_SIZE_FILTER) },	/* 679 */
-  { "AECC_PIPE", DWG_TYPE_AECC_PIPE /*(1455)*/, _dwg_AECC_PIPE_fields, sizeof (struct _dwg_entity_AECC_PIPE) },	/* 680 */
-  { "AECC_PIPE_LABEL", DWG_TYPE_AECC_PIPE_LABEL /*(1456)*/, _dwg_AECC_PIPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PIPE_LABEL) },	/* 681 */
-  { "AECC_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_PIPE_PROFILE_LABEL /*(1457)*/, _dwg_AECC_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PIPE_PROFILE_LABEL) },	/* 682 */
-  { "AECC_PIPE_RULES", DWG_TYPE_AECC_PIPE_RULES /*(1458)*/, _dwg_AECC_PIPE_RULES_fields, sizeof (struct _dwg_object_AECC_PIPE_RULES) },	/* 683 */
-  { "AECC_PIPE_SECTION_LABEL", DWG_TYPE_AECC_PIPE_SECTION_LABEL /*(1459)*/, _dwg_AECC_PIPE_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PIPE_SECTION_LABEL) },	/* 684 */
-  { "AECC_PIPE_STRUCTURE_TABLE", DWG_TYPE_AECC_PIPE_STRUCTURE_TABLE /*(1460)*/, _dwg_AECC_PIPE_STRUCTURE_TABLE_fields, sizeof (struct _dwg_entity_AECC_PIPE_STRUCTURE_TABLE) },	/* 685 */
-  { "AECC_PIPE_STYLE", DWG_TYPE_AECC_PIPE_STYLE /*(1461)*/, _dwg_AECC_PIPE_STYLE_fields, sizeof (struct _dwg_object_AECC_PIPE_STYLE) },	/* 686 */
-  { "AECC_PIPE_STYLE_BASE", DWG_TYPE_AECC_PIPE_STYLE_BASE /*(1462)*/, _dwg_AECC_PIPE_STYLE_BASE_fields, sizeof (struct _dwg_object_AECC_PIPE_STYLE_BASE) },	/* 687 */
-  { "AECC_PIPE_STYLE_EXTENSION", DWG_TYPE_AECC_PIPE_STYLE_EXTENSION /*(1463)*/, _dwg_AECC_PIPE_STYLE_EXTENSION_fields, sizeof (struct _dwg_object_AECC_PIPE_STYLE_EXTENSION) },	/* 688 */
-  { "AECC_PLANPROD", DWG_TYPE_AECC_PLANPROD /*(1464)*/, _dwg_AECC_PLANPROD_fields, sizeof (struct _dwg_entity_AECC_PLANPROD) },	/* 689 */
-  { "AECC_POINT", DWG_TYPE_AECC_POINT /*(1465)*/, _dwg_AECC_POINT_fields, sizeof (struct _dwg_entity_AECC_POINT) },	/* 690 */
-  { "AECC_POINTCLOUD_DATA", DWG_TYPE_AECC_POINTCLOUD_DATA /*(1466)*/, _dwg_AECC_POINTCLOUD_DATA_fields, sizeof (struct _dwg_object_AECC_POINTCLOUD_DATA) },	/* 691 */
-  { "AECC_POINTCLOUD_DATA_IMPL", DWG_TYPE_AECC_POINTCLOUD_DATA_IMPL /*(1467)*/, _dwg_AECC_POINTCLOUD_DATA_IMPL_fields, sizeof (struct _dwg_object_AECC_POINTCLOUD_DATA_IMPL) },	/* 692 */
-  { "AECC_POINTCLOUD_STYLE", DWG_TYPE_AECC_POINTCLOUD_STYLE /*(1468)*/, _dwg_AECC_POINTCLOUD_STYLE_fields, sizeof (struct _dwg_object_AECC_POINTCLOUD_STYLE) },	/* 693 */
-  { "AECC_POINTVIEW", DWG_TYPE_AECC_POINTVIEW /*(1469)*/, _dwg_AECC_POINTVIEW_fields, sizeof (struct _dwg_object_AECC_POINTVIEW) },	/* 694 */
-  { "AECC_POINT_DESCRIPTION_KEY2", DWG_TYPE_AECC_POINT_DESCRIPTION_KEY2 /*(1470)*/, _dwg_AECC_POINT_DESCRIPTION_KEY2_fields, sizeof (struct _dwg_object_AECC_POINT_DESCRIPTION_KEY2) },	/* 695 */
-  { "AECC_POINT_DESCRIPTION_KEY_SET", DWG_TYPE_AECC_POINT_DESCRIPTION_KEY_SET /*(1471)*/, _dwg_AECC_POINT_DESCRIPTION_KEY_SET_fields, sizeof (struct _dwg_object_AECC_POINT_DESCRIPTION_KEY_SET) },	/* 696 */
-  { "AECC_POINT_DESCRIPTION_KEY_SET_NODE", DWG_TYPE_AECC_POINT_DESCRIPTION_KEY_SET_NODE /*(1472)*/, _dwg_AECC_POINT_DESCRIPTION_KEY_SET_NODE_fields, sizeof (struct _dwg_object_AECC_POINT_DESCRIPTION_KEY_SET_NODE) },	/* 697 */
-  { "AECC_POINT_GROUP", DWG_TYPE_AECC_POINT_GROUP /*(1473)*/, _dwg_AECC_POINT_GROUP_fields, sizeof (struct _dwg_entity_AECC_POINT_GROUP) },	/* 698 */
-  { "AECC_POINT_GROUP_NODE", DWG_TYPE_AECC_POINT_GROUP_NODE /*(1474)*/, _dwg_AECC_POINT_GROUP_NODE_fields, sizeof (struct _dwg_object_AECC_POINT_GROUP_NODE) },	/* 699 */
-  { "AECC_POINT_NODE", DWG_TYPE_AECC_POINT_NODE /*(1475)*/, _dwg_AECC_POINT_NODE_fields, sizeof (struct _dwg_object_AECC_POINT_NODE) },	/* 700 */
-  { "AECC_POINT_PG", DWG_TYPE_AECC_POINT_PG /*(1476)*/, _dwg_AECC_POINT_PG_fields, sizeof (struct _dwg_object_AECC_POINT_PG) },	/* 701 */
-  { "AECC_POINT_STYLE", DWG_TYPE_AECC_POINT_STYLE /*(1477)*/, _dwg_AECC_POINT_STYLE_fields, sizeof (struct _dwg_object_AECC_POINT_STYLE) },	/* 702 */
-  { "AECC_POINT_TABLE", DWG_TYPE_AECC_POINT_TABLE /*(1478)*/, _dwg_AECC_POINT_TABLE_fields, sizeof (struct _dwg_entity_AECC_POINT_TABLE) },	/* 703 */
-  { "AECC_PPRESSURENETWORKBAND_LABELGROUP", DWG_TYPE_AECC_PPRESSURENETWORKBAND_LABELGROUP /*(1479)*/, _dwg_AECC_PPRESSURENETWORKBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_PPRESSURENETWORKBAND_LABELGROUP) },	/* 704 */
-  { "AECC_PRESSUREPART_LABEL", DWG_TYPE_AECC_PRESSUREPART_LABEL /*(1480)*/, _dwg_AECC_PRESSUREPART_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPART_LABEL) },	/* 705 */
-  { "AECC_PRESSUREPIPE", DWG_TYPE_AECC_PRESSUREPIPE /*(1481)*/, _dwg_AECC_PRESSUREPIPE_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPIPE) },	/* 706 */
-  { "AECC_PRESSUREPIPES_NETWORK", DWG_TYPE_AECC_PRESSUREPIPES_NETWORK /*(1482)*/, _dwg_AECC_PRESSUREPIPES_NETWORK_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPIPES_NETWORK) },	/* 707 */
-  { "AECC_PRESSUREPIPE_LABEL", DWG_TYPE_AECC_PRESSUREPIPE_LABEL /*(1483)*/, _dwg_AECC_PRESSUREPIPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPIPE_LABEL) },	/* 708 */
-  { "AECC_PRESSURE_PART", DWG_TYPE_AECC_PRESSURE_PART /*(1484)*/, _dwg_AECC_PRESSURE_PART_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PART) },	/* 709 */
-  { "AECC_PRESSURE_PART_LIST", DWG_TYPE_AECC_PRESSURE_PART_LIST /*(1485)*/, _dwg_AECC_PRESSURE_PART_LIST_fields, sizeof (struct _dwg_object_AECC_PRESSURE_PART_LIST) },	/* 710 */
-  { "AECC_PRESSURE_PART_SECTION_LABEL", DWG_TYPE_AECC_PRESSURE_PART_SECTION_LABEL /*(1486)*/, _dwg_AECC_PRESSURE_PART_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PART_SECTION_LABEL) },	/* 711 */
-  { "AECC_PRESSURE_PART_TABLE", DWG_TYPE_AECC_PRESSURE_PART_TABLE /*(1487)*/, _dwg_AECC_PRESSURE_PART_TABLE_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PART_TABLE) },	/* 712 */
-  { "AECC_PRESSURE_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_PRESSURE_PIPE_PROFILE_LABEL /*(1488)*/, _dwg_AECC_PRESSURE_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PIPE_PROFILE_LABEL) },	/* 713 */
-  { "AECC_PRESSURE_PIPE_SECTION_LABEL", DWG_TYPE_AECC_PRESSURE_PIPE_SECTION_LABEL /*(1489)*/, _dwg_AECC_PRESSURE_PIPE_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PIPE_SECTION_LABEL) },	/* 714 */
-  { "AECC_PRESSURE_PIPE_STYLE", DWG_TYPE_AECC_PRESSURE_PIPE_STYLE /*(1490)*/, _dwg_AECC_PRESSURE_PIPE_STYLE_fields, sizeof (struct _dwg_object_AECC_PRESSURE_PIPE_STYLE) },	/* 715 */
-  { "AECC_PROFILE", DWG_TYPE_AECC_PROFILE /*(1491)*/, _dwg_AECC_PROFILE_fields, sizeof (struct _dwg_entity_AECC_PROFILE) },	/* 716 */
-  { "AECC_PROFILEBAND_LABELGROUP", DWG_TYPE_AECC_PROFILEBAND_LABELGROUP /*(1492)*/, _dwg_AECC_PROFILEBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_PROFILEBAND_LABELGROUP) },	/* 717 */
-  { "AECC_PROFILEDATABAND_LABELGROUP", DWG_TYPE_AECC_PROFILEDATABAND_LABELGROUP /*(1493)*/, _dwg_AECC_PROFILEDATABAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_PROFILEDATABAND_LABELGROUP) },	/* 718 */
-  { "AECC_PROFILEPROJECTION_LABEL", DWG_TYPE_AECC_PROFILEPROJECTION_LABEL /*(1494)*/, _dwg_AECC_PROFILEPROJECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PROFILEPROJECTION_LABEL) },	/* 719 */
-  { "AECC_PROFILESECTIONENTITY_STYLE", DWG_TYPE_AECC_PROFILESECTIONENTITY_STYLE /*(1495)*/, _dwg_AECC_PROFILESECTIONENTITY_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILESECTIONENTITY_STYLE) },	/* 720 */
-  { "AECC_PROFILE_CROSSING", DWG_TYPE_AECC_PROFILE_CROSSING /*(1496)*/, _dwg_AECC_PROFILE_CROSSING_fields, sizeof (struct _dwg_entity_AECC_PROFILE_CROSSING) },	/* 721 */
-  { "AECC_PROFILE_CROSSING_LABEL", DWG_TYPE_AECC_PROFILE_CROSSING_LABEL /*(1497)*/, _dwg_AECC_PROFILE_CROSSING_LABEL_fields, sizeof (struct _dwg_entity_AECC_PROFILE_CROSSING_LABEL) },	/* 722 */
-  { "AECC_PROFILE_DESIGN_CHECK_SET", DWG_TYPE_AECC_PROFILE_DESIGN_CHECK_SET /*(1498)*/, _dwg_AECC_PROFILE_DESIGN_CHECK_SET_fields, sizeof (struct _dwg_object_AECC_PROFILE_DESIGN_CHECK_SET) },	/* 723 */
-  { "AECC_PROFILE_LABEL_SET", DWG_TYPE_AECC_PROFILE_LABEL_SET /*(1499)*/, _dwg_AECC_PROFILE_LABEL_SET_fields, sizeof (struct _dwg_object_AECC_PROFILE_LABEL_SET) },	/* 724 */
-  { "AECC_PROFILE_PROJECTION", DWG_TYPE_AECC_PROFILE_PROJECTION /*(1500)*/, _dwg_AECC_PROFILE_PROJECTION_fields, sizeof (struct _dwg_entity_AECC_PROFILE_PROJECTION) },	/* 725 */
-  { "AECC_PROFILE_STYLE", DWG_TYPE_AECC_PROFILE_STYLE /*(1501)*/, _dwg_AECC_PROFILE_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_STYLE) },	/* 726 */
-  { "AECC_PROFILE_VIEW", DWG_TYPE_AECC_PROFILE_VIEW /*(1502)*/, _dwg_AECC_PROFILE_VIEW_fields, sizeof (struct _dwg_entity_AECC_PROFILE_VIEW) },	/* 727 */
-  { "AECC_PROFILE_VIEW_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_BAND_STYLE /*(1503)*/, _dwg_AECC_PROFILE_VIEW_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_BAND_STYLE) },	/* 728 */
-  { "AECC_PROFILE_VIEW_BAND_STYLE_SET", DWG_TYPE_AECC_PROFILE_VIEW_BAND_STYLE_SET /*(1504)*/, _dwg_AECC_PROFILE_VIEW_BAND_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_BAND_STYLE_SET) },	/* 729 */
-  { "AECC_PROFILE_VIEW_CANT_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_CANT_BAND_STYLE /*(1505)*/, _dwg_AECC_PROFILE_VIEW_CANT_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_CANT_BAND_STYLE) },	/* 730 */
-  { "AECC_PROFILE_VIEW_COGO_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_COGO_BAND_STYLE /*(1506)*/, _dwg_AECC_PROFILE_VIEW_COGO_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_COGO_BAND_STYLE) },	/* 731 */
-  { "AECC_PROFILE_VIEW_DATA_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_DATA_BAND_STYLE /*(1507)*/, _dwg_AECC_PROFILE_VIEW_DATA_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_DATA_BAND_STYLE) },	/* 732 */
-  { "AECC_PROFILE_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_PROFILE_VIEW_DEPTH_LABEL /*(1508)*/, _dwg_AECC_PROFILE_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_entity_AECC_PROFILE_VIEW_DEPTH_LABEL) },	/* 733 */
-  { "AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE /*(1509)*/, _dwg_AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE) },	/* 734 */
-  { "AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE /*(1510)*/, _dwg_AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE) },	/* 735 */
-  { "AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE /*(1511)*/, _dwg_AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE) },	/* 736 */
-  { "AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE /*(1512)*/, _dwg_AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE) },	/* 737 */
-  { "AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE /*(1513)*/, _dwg_AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE) },	/* 738 */
-  { "AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE /*(1514)*/, _dwg_AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE) },	/* 739 */
-  { "AECC_PROFILE_VIEW_SPEED_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_SPEED_BAND_STYLE /*(1515)*/, _dwg_AECC_PROFILE_VIEW_SPEED_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_SPEED_BAND_STYLE) },	/* 740 */
-  { "AECC_PROFILE_VIEW_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_STYLE /*(1516)*/, _dwg_AECC_PROFILE_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_STYLE) },	/* 741 */
-  { "AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE /*(1517)*/, _dwg_AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE) },	/* 742 */
-  { "AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE /*(1518)*/, _dwg_AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE) },	/* 743 */
-  { "AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE", DWG_TYPE_AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE /*(1519)*/, _dwg_AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE_fields, sizeof (struct _dwg_entity_AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE) },	/* 744 */
-  { "AECC_QUANTITY_TAKEOFF_CRITERIA", DWG_TYPE_AECC_QUANTITY_TAKEOFF_CRITERIA /*(1520)*/, _dwg_AECC_QUANTITY_TAKEOFF_CRITERIA_fields, sizeof (struct _dwg_object_AECC_QUANTITY_TAKEOFF_CRITERIA) },	/* 745 */
-  { "AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION", DWG_TYPE_AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION /*(1521)*/, _dwg_AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION_fields, sizeof (struct _dwg_entity_AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION) },	/* 746 */
-  { "AECC_QUERY_STATEMENT", DWG_TYPE_AECC_QUERY_STATEMENT /*(1522)*/, _dwg_AECC_QUERY_STATEMENT_fields, sizeof (struct _dwg_object_AECC_QUERY_STATEMENT) },	/* 747 */
-  { "AECC_REGION_PERSISTENT_REACTOR", DWG_TYPE_AECC_REGION_PERSISTENT_REACTOR /*(1523)*/, _dwg_AECC_REGION_PERSISTENT_REACTOR_fields, sizeof (struct _dwg_object_AECC_REGION_PERSISTENT_REACTOR) },	/* 748 */
-  { "AECC_ROADWAYLINK_STYLE", DWG_TYPE_AECC_ROADWAYLINK_STYLE /*(1524)*/, _dwg_AECC_ROADWAYLINK_STYLE_fields, sizeof (struct _dwg_object_AECC_ROADWAYLINK_STYLE) },	/* 749 */
-  { "AECC_ROADWAYMARKER_STYLE", DWG_TYPE_AECC_ROADWAYMARKER_STYLE /*(1525)*/, _dwg_AECC_ROADWAYMARKER_STYLE_fields, sizeof (struct _dwg_object_AECC_ROADWAYMARKER_STYLE) },	/* 750 */
-  { "AECC_ROADWAYSHAPE_STYLE", DWG_TYPE_AECC_ROADWAYSHAPE_STYLE /*(1526)*/, _dwg_AECC_ROADWAYSHAPE_STYLE_fields, sizeof (struct _dwg_object_AECC_ROADWAYSHAPE_STYLE) },	/* 751 */
-  { "AECC_ROADWAYSTATE", DWG_TYPE_AECC_ROADWAYSTATE /*(1527)*/, _dwg_AECC_ROADWAYSTATE_fields, sizeof (struct _dwg_entity_AECC_ROADWAYSTATE) },	/* 752 */
-  { "AECC_ROADWAY_STYLE_SET", DWG_TYPE_AECC_ROADWAY_STYLE_SET /*(1528)*/, _dwg_AECC_ROADWAY_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_ROADWAY_STYLE_SET) },	/* 753 */
-  { "AECC_ROOT_SETTINGS_NODE", DWG_TYPE_AECC_ROOT_SETTINGS_NODE /*(1529)*/, _dwg_AECC_ROOT_SETTINGS_NODE_fields, sizeof (struct _dwg_object_AECC_ROOT_SETTINGS_NODE) },	/* 754 */
-  { "AECC_RUNTIMESTATE", DWG_TYPE_AECC_RUNTIMESTATE /*(1530)*/, _dwg_AECC_RUNTIMESTATE_fields, sizeof (struct _dwg_entity_AECC_RUNTIMESTATE) },	/* 755 */
-  { "AECC_SAMPLELINE_LABELING", DWG_TYPE_AECC_SAMPLELINE_LABELING /*(1531)*/, _dwg_AECC_SAMPLELINE_LABELING_fields, sizeof (struct _dwg_entity_AECC_SAMPLELINE_LABELING) },	/* 756 */
-  { "AECC_SAMPLE_LINE", DWG_TYPE_AECC_SAMPLE_LINE /*(1532)*/, _dwg_AECC_SAMPLE_LINE_fields, sizeof (struct _dwg_entity_AECC_SAMPLE_LINE) },	/* 757 */
-  { "AECC_SAMPLE_LINE_GROUP", DWG_TYPE_AECC_SAMPLE_LINE_GROUP /*(1533)*/, _dwg_AECC_SAMPLE_LINE_GROUP_fields, sizeof (struct _dwg_entity_AECC_SAMPLE_LINE_GROUP) },	/* 758 */
-  { "AECC_SAMPLE_LINE_GROUP_STYLE", DWG_TYPE_AECC_SAMPLE_LINE_GROUP_STYLE /*(1534)*/, _dwg_AECC_SAMPLE_LINE_GROUP_STYLE_fields, sizeof (struct _dwg_object_AECC_SAMPLE_LINE_GROUP_STYLE) },	/* 759 */
-  { "AECC_SAMPLE_LINE_STYLE", DWG_TYPE_AECC_SAMPLE_LINE_STYLE /*(1535)*/, _dwg_AECC_SAMPLE_LINE_STYLE_fields, sizeof (struct _dwg_object_AECC_SAMPLE_LINE_STYLE) },	/* 760 */
-  { "AECC_SECTION", DWG_TYPE_AECC_SECTION /*(1536)*/, _dwg_AECC_SECTION_fields, sizeof (struct _dwg_entity_AECC_SECTION) },	/* 761 */
-  { "AECC_SECTIONBAND_LABELGROUP", DWG_TYPE_AECC_SECTIONBAND_LABELGROUP /*(1537)*/, _dwg_AECC_SECTIONBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SECTIONBAND_LABELGROUP) },	/* 762 */
-  { "AECC_SECTIONDATABAND_LABELGROUP", DWG_TYPE_AECC_SECTIONDATABAND_LABELGROUP /*(1538)*/, _dwg_AECC_SECTIONDATABAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SECTIONDATABAND_LABELGROUP) },	/* 763 */
-  { "AECC_SECTIONSEGMENTBAND_LABELGROUP", DWG_TYPE_AECC_SECTIONSEGMENTBAND_LABELGROUP /*(1539)*/, _dwg_AECC_SECTIONSEGMENTBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SECTIONSEGMENTBAND_LABELGROUP) },	/* 764 */
-  { "AECC_SECTION_CORRIDOR", DWG_TYPE_AECC_SECTION_CORRIDOR /*(1540)*/, _dwg_AECC_SECTION_CORRIDOR_fields, sizeof (struct _dwg_entity_AECC_SECTION_CORRIDOR) },	/* 765 */
-  { "AECC_SECTION_CROSSING_LABEL", DWG_TYPE_AECC_SECTION_CROSSING_LABEL /*(1541)*/, _dwg_AECC_SECTION_CROSSING_LABEL_fields, sizeof (struct _dwg_entity_AECC_SECTION_CROSSING_LABEL) },	/* 766 */
-  { "AECC_SECTION_GRADEBREAK_LABEL_GROUP", DWG_TYPE_AECC_SECTION_GRADEBREAK_LABEL_GROUP /*(1542)*/, _dwg_AECC_SECTION_GRADEBREAK_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_GRADEBREAK_LABEL_GROUP) },	/* 767 */
-  { "AECC_SECTION_LABEL_GROUP", DWG_TYPE_AECC_SECTION_LABEL_GROUP /*(1543)*/, _dwg_AECC_SECTION_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_LABEL_GROUP) },	/* 768 */
-  { "AECC_SECTION_LABEL_SET", DWG_TYPE_AECC_SECTION_LABEL_SET /*(1544)*/, _dwg_AECC_SECTION_LABEL_SET_fields, sizeof (struct _dwg_object_AECC_SECTION_LABEL_SET) },	/* 769 */
-  { "AECC_SECTION_MINOR_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_SECTION_MINOR_OFFSET_LABEL_GROUP /*(1545)*/, _dwg_AECC_SECTION_MINOR_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_MINOR_OFFSET_LABEL_GROUP) },	/* 770 */
-  { "AECC_SECTION_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_SECTION_OFFSET_LABEL_GROUP /*(1546)*/, _dwg_AECC_SECTION_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_OFFSET_LABEL_GROUP) },	/* 771 */
-  { "AECC_SECTION_PIPE_NETWORK", DWG_TYPE_AECC_SECTION_PIPE_NETWORK /*(1547)*/, _dwg_AECC_SECTION_PIPE_NETWORK_fields, sizeof (struct _dwg_entity_AECC_SECTION_PIPE_NETWORK) },	/* 772 */
-  { "AECC_SECTION_PRESSUREPIPE_NETWORK", DWG_TYPE_AECC_SECTION_PRESSUREPIPE_NETWORK /*(1548)*/, _dwg_AECC_SECTION_PRESSUREPIPE_NETWORK_fields, sizeof (struct _dwg_entity_AECC_SECTION_PRESSUREPIPE_NETWORK) },	/* 773 */
-  { "AECC_SECTION_PROJECTION", DWG_TYPE_AECC_SECTION_PROJECTION /*(1549)*/, _dwg_AECC_SECTION_PROJECTION_fields, sizeof (struct _dwg_entity_AECC_SECTION_PROJECTION) },	/* 774 */
-  { "AECC_SECTION_PROJECTION_LABEL", DWG_TYPE_AECC_SECTION_PROJECTION_LABEL /*(1550)*/, _dwg_AECC_SECTION_PROJECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_SECTION_PROJECTION_LABEL) },	/* 775 */
-  { "AECC_SECTION_SEGMENT_LABEL_GROUP", DWG_TYPE_AECC_SECTION_SEGMENT_LABEL_GROUP /*(1551)*/, _dwg_AECC_SECTION_SEGMENT_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_SEGMENT_LABEL_GROUP) },	/* 776 */
-  { "AECC_SECTION_STYLE", DWG_TYPE_AECC_SECTION_STYLE /*(1552)*/, _dwg_AECC_SECTION_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_STYLE) },	/* 777 */
-  { "AECC_SECTION_VIEW_BAND_STYLE", DWG_TYPE_AECC_SECTION_VIEW_BAND_STYLE /*(1553)*/, _dwg_AECC_SECTION_VIEW_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_BAND_STYLE) },	/* 778 */
-  { "AECC_SECTION_VIEW_BAND_STYLE_SET", DWG_TYPE_AECC_SECTION_VIEW_BAND_STYLE_SET /*(1554)*/, _dwg_AECC_SECTION_VIEW_BAND_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_BAND_STYLE_SET) },	/* 779 */
-  { "AECC_SECTION_VIEW_DATA_BAND_STYLE", DWG_TYPE_AECC_SECTION_VIEW_DATA_BAND_STYLE /*(1555)*/, _dwg_AECC_SECTION_VIEW_DATA_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_DATA_BAND_STYLE) },	/* 780 */
-  { "AECC_SECTION_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_SECTION_VIEW_DEPTH_LABEL /*(1556)*/, _dwg_AECC_SECTION_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_entity_AECC_SECTION_VIEW_DEPTH_LABEL) },	/* 781 */
-  { "AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE", DWG_TYPE_AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE /*(1557)*/, _dwg_AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE_fields, sizeof (struct _dwg_entity_AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE) },	/* 782 */
-  { "AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE", DWG_TYPE_AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE /*(1558)*/, _dwg_AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE) },	/* 783 */
-  { "AECC_SECTION_VIEW_STYLE", DWG_TYPE_AECC_SECTION_VIEW_STYLE /*(1559)*/, _dwg_AECC_SECTION_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_STYLE) },	/* 784 */
-  { "AECC_SETTINGS_NODE", DWG_TYPE_AECC_SETTINGS_NODE /*(1560)*/, _dwg_AECC_SETTINGS_NODE_fields, sizeof (struct _dwg_object_AECC_SETTINGS_NODE) },	/* 785 */
-  { "AECC_SHEET", DWG_TYPE_AECC_SHEET /*(1561)*/, _dwg_AECC_SHEET_fields, sizeof (struct _dwg_entity_AECC_SHEET) },	/* 786 */
-  { "AECC_SHEET_STYLE", DWG_TYPE_AECC_SHEET_STYLE /*(1562)*/, _dwg_AECC_SHEET_STYLE_fields, sizeof (struct _dwg_object_AECC_SHEET_STYLE) },	/* 787 */
-  { "AECC_SLOPE_PATTERN_STYLE", DWG_TYPE_AECC_SLOPE_PATTERN_STYLE /*(1563)*/, _dwg_AECC_SLOPE_PATTERN_STYLE_fields, sizeof (struct _dwg_object_AECC_SLOPE_PATTERN_STYLE) },	/* 788 */
-  { "AECC_SPANNING_PIPE_LABEL", DWG_TYPE_AECC_SPANNING_PIPE_LABEL /*(1564)*/, _dwg_AECC_SPANNING_PIPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SPANNING_PIPE_LABEL) },	/* 789 */
-  { "AECC_SPANNING_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_SPANNING_PIPE_PROFILE_LABEL /*(1565)*/, _dwg_AECC_SPANNING_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SPANNING_PIPE_PROFILE_LABEL) },	/* 790 */
-  { "AECC_SPEED_BAND_LABELGROUP", DWG_TYPE_AECC_SPEED_BAND_LABELGROUP /*(1566)*/, _dwg_AECC_SPEED_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SPEED_BAND_LABELGROUP) },	/* 791 */
-  { "AECC_STATION_ELEVATION_LABEL", DWG_TYPE_AECC_STATION_ELEVATION_LABEL /*(1567)*/, _dwg_AECC_STATION_ELEVATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_STATION_ELEVATION_LABEL) },	/* 792 */
-  { "AECC_STATION_FORMAT_STYLE", DWG_TYPE_AECC_STATION_FORMAT_STYLE /*(1568)*/, _dwg_AECC_STATION_FORMAT_STYLE_fields, sizeof (struct _dwg_object_AECC_STATION_FORMAT_STYLE) },	/* 793 */
-  { "AECC_STATION_OFFSET_LABEL", DWG_TYPE_AECC_STATION_OFFSET_LABEL /*(1569)*/, _dwg_AECC_STATION_OFFSET_LABEL_fields, sizeof (struct _dwg_entity_AECC_STATION_OFFSET_LABEL) },	/* 794 */
-  { "AECC_STRUCTURE", DWG_TYPE_AECC_STRUCTURE /*(1570)*/, _dwg_AECC_STRUCTURE_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE) },	/* 795 */
-  { "AECC_STRUCTURE_LABEL", DWG_TYPE_AECC_STRUCTURE_LABEL /*(1571)*/, _dwg_AECC_STRUCTURE_LABEL_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE_LABEL) },	/* 796 */
-  { "AECC_STRUCTURE_PROFILE_LABEL", DWG_TYPE_AECC_STRUCTURE_PROFILE_LABEL /*(1572)*/, _dwg_AECC_STRUCTURE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE_PROFILE_LABEL) },	/* 797 */
-  { "AECC_STRUCTURE_RULES", DWG_TYPE_AECC_STRUCTURE_RULES /*(1573)*/, _dwg_AECC_STRUCTURE_RULES_fields, sizeof (struct _dwg_object_AECC_STRUCTURE_RULES) },	/* 798 */
-  { "AECC_STRUCTURE_SECTION_LABEL", DWG_TYPE_AECC_STRUCTURE_SECTION_LABEL /*(1574)*/, _dwg_AECC_STRUCTURE_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE_SECTION_LABEL) },	/* 799 */
-  { "AECC_STUCTURE_STYLE", DWG_TYPE_AECC_STUCTURE_STYLE /*(1575)*/, _dwg_AECC_STUCTURE_STYLE_fields, sizeof (struct _dwg_object_AECC_STUCTURE_STYLE) },	/* 800 */
-  { "AECC_STYLE", DWG_TYPE_AECC_STYLE /*(1576)*/, _dwg_AECC_STYLE_fields, sizeof (struct _dwg_object_AECC_STYLE) },	/* 801 */
-  { "AECC_SUBASSEMBLY", DWG_TYPE_AECC_SUBASSEMBLY /*(1577)*/, _dwg_AECC_SUBASSEMBLY_fields, sizeof (struct _dwg_entity_AECC_SUBASSEMBLY) },	/* 802 */
-  { "AECC_SUBASSEMBLY_STYLE", DWG_TYPE_AECC_SUBASSEMBLY_STYLE /*(1578)*/, _dwg_AECC_SUBASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AECC_SUBASSEMBLY_STYLE) },	/* 803 */
-  { "AECC_SUPERELEVATIONBAND_LABELGROUP", DWG_TYPE_AECC_SUPERELEVATIONBAND_LABELGROUP /*(1579)*/, _dwg_AECC_SUPERELEVATIONBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SUPERELEVATIONBAND_LABELGROUP) },	/* 804 */
-  { "AECC_SUPERELEVATION_DIAGRAM_VIEW", DWG_TYPE_AECC_SUPERELEVATION_DIAGRAM_VIEW /*(1580)*/, _dwg_AECC_SUPERELEVATION_DIAGRAM_VIEW_fields, sizeof (struct _dwg_entity_AECC_SUPERELEVATION_DIAGRAM_VIEW) },	/* 805 */
-  { "AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE", DWG_TYPE_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE /*(1581)*/, _dwg_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE) },	/* 806 */
-  { "AECC_SURFACE", DWG_TYPE_AECC_SURFACE /*(1582)*/, _dwg_AECC_SURFACE_fields, sizeof (struct _dwg_entity_AECC_SURFACE) },	/* 807 */
-  { "AECC_SURFACE_CONTOUR_LABELING", DWG_TYPE_AECC_SURFACE_CONTOUR_LABELING /*(1583)*/, _dwg_AECC_SURFACE_CONTOUR_LABELING_fields, sizeof (struct _dwg_entity_AECC_SURFACE_CONTOUR_LABELING) },	/* 808 */
-  { "AECC_SURFACE_ELEVATION_LABEL", DWG_TYPE_AECC_SURFACE_ELEVATION_LABEL /*(1584)*/, _dwg_AECC_SURFACE_ELEVATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_SURFACE_ELEVATION_LABEL) },	/* 809 */
-  { "AECC_SURFACE_SLOPE_LABEL", DWG_TYPE_AECC_SURFACE_SLOPE_LABEL /*(1585)*/, _dwg_AECC_SURFACE_SLOPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SURFACE_SLOPE_LABEL) },	/* 810 */
-  { "AECC_SURFACE_STYLE", DWG_TYPE_AECC_SURFACE_STYLE /*(1586)*/, _dwg_AECC_SURFACE_STYLE_fields, sizeof (struct _dwg_object_AECC_SURFACE_STYLE) },	/* 811 */
-  { "AECC_SURVERY_FIGURE_LABEL", DWG_TYPE_AECC_SURVERY_FIGURE_LABEL /*(1587)*/, _dwg_AECC_SURVERY_FIGURE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SURVERY_FIGURE_LABEL) },	/* 812 */
-  { "AECC_SVFIGURE", DWG_TYPE_AECC_SVFIGURE /*(1588)*/, _dwg_AECC_SVFIGURE_fields, sizeof (struct _dwg_entity_AECC_SVFIGURE) },	/* 813 */
-  { "AECC_SVFIGURE_SEGMENT_LABEL", DWG_TYPE_AECC_SVFIGURE_SEGMENT_LABEL /*(1589)*/, _dwg_AECC_SVFIGURE_SEGMENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_SVFIGURE_SEGMENT_LABEL) },	/* 814 */
-  { "AECC_SVFIGURE_STYLE", DWG_TYPE_AECC_SVFIGURE_STYLE /*(1590)*/, _dwg_AECC_SVFIGURE_STYLE_fields, sizeof (struct _dwg_object_AECC_SVFIGURE_STYLE) },	/* 815 */
-  { "AECC_SVNETWORK", DWG_TYPE_AECC_SVNETWORK /*(1591)*/, _dwg_AECC_SVNETWORK_fields, sizeof (struct _dwg_entity_AECC_SVNETWORK) },	/* 816 */
-  { "AECC_SVNETWORK_STYLE", DWG_TYPE_AECC_SVNETWORK_STYLE /*(1592)*/, _dwg_AECC_SVNETWORK_STYLE_fields, sizeof (struct _dwg_object_AECC_SVNETWORK_STYLE) },	/* 817 */
-  { "AECC_TABLE", DWG_TYPE_AECC_TABLE /*(1593)*/, _dwg_AECC_TABLE_fields, sizeof (struct _dwg_entity_AECC_TABLE) },	/* 818 */
-  { "AECC_TABLE_STYLE", DWG_TYPE_AECC_TABLE_STYLE /*(1594)*/, _dwg_AECC_TABLE_STYLE_fields, sizeof (struct _dwg_object_AECC_TABLE_STYLE) },	/* 819 */
-  { "AECC_TAG_MANAGER", DWG_TYPE_AECC_TAG_MANAGER /*(1595)*/, _dwg_AECC_TAG_MANAGER_fields, sizeof (struct _dwg_object_AECC_TAG_MANAGER) },	/* 820 */
-  { "AECC_TIN_SURFACE", DWG_TYPE_AECC_TIN_SURFACE /*(1596)*/, _dwg_AECC_TIN_SURFACE_fields, sizeof (struct _dwg_entity_AECC_TIN_SURFACE) },	/* 821 */
-  { "AECC_TREE_NODE", DWG_TYPE_AECC_TREE_NODE /*(1597)*/, _dwg_AECC_TREE_NODE_fields, sizeof (struct _dwg_object_AECC_TREE_NODE) },	/* 822 */
-  { "AECC_TREE_NODE_CLONE_HELPER", DWG_TYPE_AECC_TREE_NODE_CLONE_HELPER /*(1598)*/, _dwg_AECC_TREE_NODE_CLONE_HELPER_fields, sizeof (struct _dwg_object_AECC_TREE_NODE_CLONE_HELPER) },	/* 823 */
-  { "AECC_USED_PROPERTYSET_PATH_HOST", DWG_TYPE_AECC_USED_PROPERTYSET_PATH_HOST /*(1599)*/, _dwg_AECC_USED_PROPERTYSET_PATH_HOST_fields, sizeof (struct _dwg_object_AECC_USED_PROPERTYSET_PATH_HOST) },	/* 824 */
-  { "AECC_USER_DEFINED_ATTRIBUTE", DWG_TYPE_AECC_USER_DEFINED_ATTRIBUTE /*(1600)*/, _dwg_AECC_USER_DEFINED_ATTRIBUTE_fields, sizeof (struct _dwg_object_AECC_USER_DEFINED_ATTRIBUTE) },	/* 825 */
-  { "AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION", DWG_TYPE_AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION /*(1601)*/, _dwg_AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION_fields, sizeof (struct _dwg_object_AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION) },	/* 826 */
-  { "AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP /*(1602)*/, _dwg_AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP) },	/* 827 */
-  { "AECC_VALIGNMENT_LABELGROUP", DWG_TYPE_AECC_VALIGNMENT_LABELGROUP /*(1603)*/, _dwg_AECC_VALIGNMENT_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_LABELGROUP) },	/* 828 */
-  { "AECC_VALIGNMENT_LABELING", DWG_TYPE_AECC_VALIGNMENT_LABELING /*(1604)*/, _dwg_AECC_VALIGNMENT_LABELING_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_LABELING) },	/* 829 */
-  { "AECC_VALIGNMENT_LINE_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_LINE_LABEL_GROUP /*(1605)*/, _dwg_AECC_VALIGNMENT_LINE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_LINE_LABEL_GROUP) },	/* 830 */
-  { "AECC_VALIGNMENT_MINOR_STATION_LABELGROUP", DWG_TYPE_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP /*(1606)*/, _dwg_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP) },	/* 831 */
-  { "AECC_VALIGNMENT_PVI_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_PVI_LABEL_GROUP /*(1607)*/, _dwg_AECC_VALIGNMENT_PVI_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_PVI_LABEL_GROUP) },	/* 832 */
-  { "AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP /*(1608)*/, _dwg_AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP) },	/* 833 */
-  { "AECC_VALIGNMENT_STATION_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_STATION_LABEL_GROUP /*(1609)*/, _dwg_AECC_VALIGNMENT_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_STATION_LABEL_GROUP) },	/* 834 */
-  { "AECC_VALIGNMENT_STYLE_EXTENSION", DWG_TYPE_AECC_VALIGNMENT_STYLE_EXTENSION /*(1610)*/, _dwg_AECC_VALIGNMENT_STYLE_EXTENSION_fields, sizeof (struct _dwg_object_AECC_VALIGNMENT_STYLE_EXTENSION) },	/* 835 */
-  { "AECC_VERTICALGEOMETRYBAND_LABELGROUP", DWG_TYPE_AECC_VERTICALGEOMETRYBAND_LABELGROUP /*(1611)*/, _dwg_AECC_VERTICALGEOMETRYBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_VERTICALGEOMETRYBAND_LABELGROUP) },	/* 836 */
-  { "AECC_VIEWFRAME", DWG_TYPE_AECC_VIEWFRAME /*(1612)*/, _dwg_AECC_VIEWFRAME_fields, sizeof (struct _dwg_entity_AECC_VIEWFRAME) },	/* 837 */
-  { "AECC_VIEWFRAME_LABEL_GROUP", DWG_TYPE_AECC_VIEWFRAME_LABEL_GROUP /*(1613)*/, _dwg_AECC_VIEWFRAME_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VIEWFRAME_LABEL_GROUP) },	/* 838 */
-  { "AECC_VIEWPORT_CONFIG", DWG_TYPE_AECC_VIEWPORT_CONFIG /*(1614)*/, _dwg_AECC_VIEWPORT_CONFIG_fields, sizeof (struct _dwg_object_AECC_VIEWPORT_CONFIG) },	/* 839 */
-  { "AECC_VIEWPORT_NODE", DWG_TYPE_AECC_VIEWPORT_NODE /*(1615)*/, _dwg_AECC_VIEWPORT_NODE_fields, sizeof (struct _dwg_object_AECC_VIEWPORT_NODE) },	/* 840 */
-  { "AECC_VIEW_FRAME_STYLE", DWG_TYPE_AECC_VIEW_FRAME_STYLE /*(1616)*/, _dwg_AECC_VIEW_FRAME_STYLE_fields, sizeof (struct _dwg_object_AECC_VIEW_FRAME_STYLE) },	/* 841 */
-  { "AECC_XTREE_NODE", DWG_TYPE_AECC_XTREE_NODE /*(1617)*/, _dwg_AECC_XTREE_NODE_fields, sizeof (struct _dwg_object_AECC_XTREE_NODE) },	/* 842 */
-  { "AECIDBCOLOR", DWG_TYPE_AECIDBCOLOR /*(1618)*/, NULL, 0 },	/* 843 */
-  { "AECIDBCOLORMAP", DWG_TYPE_AECIDBCOLORMAP /*(1619)*/, NULL, 0 },	/* 844 */
-  { "AECIDBEMBEDDEDIMAGEDATA", DWG_TYPE_AECIDBEMBEDDEDIMAGEDATA /*(1620)*/, NULL, 0 },	/* 845 */
-  { "AECIDBEMBEDDEDRASTERIMAGE", DWG_TYPE_AECIDBEMBEDDEDRASTERIMAGE /*(1621)*/, NULL, 0 },	/* 846 */
-  { "AECIDBEMBEDDEDRASTERIMAGEDEF", DWG_TYPE_AECIDBEMBEDDEDRASTERIMAGEDEF /*(1622)*/, NULL, 0 },	/* 847 */
-  { "AECIDBRASTERIMAGEDEF", DWG_TYPE_AECIDBRASTERIMAGEDEF /*(1623)*/, NULL, 0 },	/* 848 */
-  { "AECMX_DB_DISP_REP_DIM_GROUP", DWG_TYPE_AECMX_DB_DISP_REP_DIM_GROUP /*(1624)*/, _dwg_AECMX_DB_DISP_REP_DIM_GROUP_fields, sizeof (struct _dwg_object_AECMX_DB_DISP_REP_DIM_GROUP) },	/* 849 */
-  { "AECS_DISP_PROPS_MEMBER", DWG_TYPE_AECS_DISP_PROPS_MEMBER /*(1625)*/, _dwg_AECS_DISP_PROPS_MEMBER_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER) },	/* 850 */
-  { "AECS_DISP_PROPS_MEMBER_LOGICAL", DWG_TYPE_AECS_DISP_PROPS_MEMBER_LOGICAL /*(1626)*/, _dwg_AECS_DISP_PROPS_MEMBER_LOGICAL_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_LOGICAL) },	/* 851 */
-  { "AECS_DISP_PROPS_MEMBER_PLAN", DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN /*(1627)*/, _dwg_AECS_DISP_PROPS_MEMBER_PLAN_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_PLAN) },	/* 852 */
-  { "AECS_DISP_PROPS_MEMBER_PLAN_SKETCH", DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH /*(1628)*/, _dwg_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH) },	/* 853 */
-  { "AECS_DISP_PROPS_MEMBER_PROJECTED", DWG_TYPE_AECS_DISP_PROPS_MEMBER_PROJECTED /*(1629)*/, _dwg_AECS_DISP_PROPS_MEMBER_PROJECTED_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_PROJECTED) },	/* 854 */
-  { "AECS_DISP_REP_MEMBER", DWG_TYPE_AECS_DISP_REP_MEMBER /*(1630)*/, _dwg_AECS_DISP_REP_MEMBER_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER) },	/* 855 */
-  { "AECS_DISP_REP_MEMBER_ELEVATION_DESIGN", DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN /*(1631)*/, _dwg_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN) },	/* 856 */
-  { "AECS_DISP_REP_MEMBER_ELEVATION_DETAIL", DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL /*(1632)*/, _dwg_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL) },	/* 857 */
-  { "AECS_DISP_REP_MEMBER_LOGICAL", DWG_TYPE_AECS_DISP_REP_MEMBER_LOGICAL /*(1633)*/, _dwg_AECS_DISP_REP_MEMBER_LOGICAL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_LOGICAL) },	/* 858 */
-  { "AECS_DISP_REP_MEMBER_MODEL", DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL /*(1634)*/, _dwg_AECS_DISP_REP_MEMBER_MODEL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_MODEL) },	/* 859 */
-  { "AECS_DISP_REP_MEMBER_MODEL_DESIGN", DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DESIGN /*(1635)*/, _dwg_AECS_DISP_REP_MEMBER_MODEL_DESIGN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_MODEL_DESIGN) },	/* 860 */
-  { "AECS_DISP_REP_MEMBER_MODEL_DETAIL", DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DETAIL /*(1636)*/, _dwg_AECS_DISP_REP_MEMBER_MODEL_DETAIL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_MODEL_DETAIL) },	/* 861 */
-  { "AECS_DISP_REP_MEMBER_PLAN", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN /*(1637)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN) },	/* 862 */
-  { "AECS_DISP_REP_MEMBER_PLAN_DESIGN", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DESIGN /*(1638)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_DESIGN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN_DESIGN) },	/* 863 */
-  { "AECS_DISP_REP_MEMBER_PLAN_DETAIL", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DETAIL /*(1639)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_DETAIL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN_DETAIL) },	/* 864 */
-  { "AECS_DISP_REP_MEMBER_PLAN_SKETCH", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_SKETCH /*(1640)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_SKETCH_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN_SKETCH) },	/* 865 */
-  { "AECS_DISP_REP_MEMBER_PROJECTED", DWG_TYPE_AECS_DISP_REP_MEMBER_PROJECTED /*(1641)*/, _dwg_AECS_DISP_REP_MEMBER_PROJECTED_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PROJECTED) },	/* 866 */
-  { "AECS_MEMBER", DWG_TYPE_AECS_MEMBER /*(1642)*/, _dwg_AECS_MEMBER_fields, sizeof (struct _dwg_entity_AECS_MEMBER) },	/* 867 */
-  { "AECS_MEMBER_NODE_SHAPE", DWG_TYPE_AECS_MEMBER_NODE_SHAPE /*(1643)*/, _dwg_AECS_MEMBER_NODE_SHAPE_fields, sizeof (struct _dwg_object_AECS_MEMBER_NODE_SHAPE) },	/* 868 */
-  { "AECS_MEMBER_STYLE", DWG_TYPE_AECS_MEMBER_STYLE /*(1644)*/, _dwg_AECS_MEMBER_STYLE_fields, sizeof (struct _dwg_object_AECS_MEMBER_STYLE) },	/* 869 */
-  { "AEC_2DSECTION_STYLE", DWG_TYPE_AEC_2DSECTION_STYLE /*(1645)*/, _dwg_AEC_2DSECTION_STYLE_fields, sizeof (struct _dwg_object_AEC_2DSECTION_STYLE) },	/* 870 */
-  { "AEC_2D_SECTION", DWG_TYPE_AEC_2D_SECTION /*(1646)*/, _dwg_AEC_2D_SECTION_fields, sizeof (struct _dwg_entity_AEC_2D_SECTION) },	/* 871 */
-  { "AEC_AECDBAREAGROUPDEF", DWG_TYPE_AEC_AECDBAREAGROUPDEF /*(1647)*/, _dwg_AEC_AECDBAREAGROUPDEF_fields, sizeof (struct _dwg_object_AEC_AECDBAREAGROUPDEF) },	/* 872 */
-  { "AEC_AECDBAREAGROUPSTYLE", DWG_TYPE_AEC_AECDBAREAGROUPSTYLE /*(1648)*/, _dwg_AEC_AECDBAREAGROUPSTYLE_fields, sizeof (struct _dwg_object_AEC_AECDBAREAGROUPSTYLE) },	/* 873 */
-  { "AEC_AECDBAREAMODIFIER", DWG_TYPE_AEC_AECDBAREAMODIFIER /*(1649)*/, _dwg_AEC_AECDBAREAMODIFIER_fields, sizeof (struct _dwg_object_AEC_AECDBAREAMODIFIER) },	/* 874 */
-  { "AEC_AECDBAREAPROPOSALNAMES", DWG_TYPE_AEC_AECDBAREAPROPOSALNAMES /*(1650)*/, _dwg_AEC_AECDBAREAPROPOSALNAMES_fields, sizeof (struct _dwg_object_AEC_AECDBAREAPROPOSALNAMES) },	/* 875 */
-  { "AEC_AECDBAREASTYLE", DWG_TYPE_AEC_AECDBAREASTYLE /*(1651)*/, _dwg_AEC_AECDBAREASTYLE_fields, sizeof (struct _dwg_object_AEC_AECDBAREASTYLE) },	/* 876 */
-  { "AEC_AECDBDISPREPAREA100", DWG_TYPE_AEC_AECDBDISPREPAREA100 /*(1652)*/, _dwg_AEC_AECDBDISPREPAREA100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREA100) },	/* 877 */
-  { "AEC_AECDBDISPREPAREA50", DWG_TYPE_AEC_AECDBDISPREPAREA50 /*(1653)*/, _dwg_AEC_AECDBDISPREPAREA50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREA50) },	/* 878 */
-  { "AEC_AECDBDISPREPAREAGROUP100", DWG_TYPE_AEC_AECDBDISPREPAREAGROUP100 /*(1654)*/, _dwg_AEC_AECDBDISPREPAREAGROUP100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREAGROUP100) },	/* 879 */
-  { "AEC_AECDBDISPREPAREAGROUP50", DWG_TYPE_AEC_AECDBDISPREPAREAGROUP50 /*(1655)*/, _dwg_AEC_AECDBDISPREPAREAGROUP50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREAGROUP50) },	/* 880 */
-  { "AEC_AECDBDISPREPBDGELEVLINEPLAN100", DWG_TYPE_AEC_AECDBDISPREPBDGELEVLINEPLAN100 /*(1656)*/, _dwg_AEC_AECDBDISPREPBDGELEVLINEPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGELEVLINEPLAN100) },	/* 881 */
-  { "AEC_AECDBDISPREPBDGELEVLINEPLAN50", DWG_TYPE_AEC_AECDBDISPREPBDGELEVLINEPLAN50 /*(1657)*/, _dwg_AEC_AECDBDISPREPBDGELEVLINEPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGELEVLINEPLAN50) },	/* 882 */
-  { "AEC_AECDBDISPREPBDGSECTIONLINEPLAN100", DWG_TYPE_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100 /*(1658)*/, _dwg_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100) },	/* 883 */
-  { "AEC_AECDBDISPREPBDGSECTIONLINEPLAN50", DWG_TYPE_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50 /*(1659)*/, _dwg_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50) },	/* 884 */
-  { "AEC_AECDBDISPREPCEILINGGRIDPLAN100", DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN100 /*(1660)*/, _dwg_AEC_AECDBDISPREPCEILINGGRIDPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCEILINGGRIDPLAN100) },	/* 885 */
-  { "AEC_AECDBDISPREPCEILINGGRIDPLAN50", DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN50 /*(1661)*/, _dwg_AEC_AECDBDISPREPCEILINGGRIDPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCEILINGGRIDPLAN50) },	/* 886 */
-  { "AEC_AECDBDISPREPCOLUMNGRIDPLAN100", DWG_TYPE_AEC_AECDBDISPREPCOLUMNGRIDPLAN100 /*(1662)*/, _dwg_AEC_AECDBDISPREPCOLUMNGRIDPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCOLUMNGRIDPLAN100) },	/* 887 */
-  { "AEC_AECDBDISPREPCOLUMNGRIDPLAN50", DWG_TYPE_AEC_AECDBDISPREPCOLUMNGRIDPLAN50 /*(1663)*/, _dwg_AEC_AECDBDISPREPCOLUMNGRIDPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCOLUMNGRIDPLAN50) },	/* 888 */
-  { "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100 /*(1664)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100) },	/* 889 */
-  { "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50 /*(1665)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50) },	/* 890 */
-  { "AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION /*(1666)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION) },	/* 891 */
-  { "AEC_AECDBDISPREPCURTAINWALLUNITPLAN100", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100 /*(1667)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100) },	/* 892 */
-  { "AEC_AECDBDISPREPCURTAINWALLUNITPLAN50", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50 /*(1668)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50) },	/* 893 */
-  { "AEC_AECDBDISPREPCURTAINWALLUNITXSECTION", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION /*(1669)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION) },	/* 894 */
-  { "AEC_AECDBDISPREPDOORXSECTION", DWG_TYPE_AEC_AECDBDISPREPDOORXSECTION /*(1670)*/, _dwg_AEC_AECDBDISPREPDOORXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPDOORXSECTION) },	/* 895 */
-  { "AEC_AECDBDISPREPMASSELEMXSECTION", DWG_TYPE_AEC_AECDBDISPREPMASSELEMXSECTION /*(1671)*/, _dwg_AEC_AECDBDISPREPMASSELEMXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMASSELEMXSECTION) },	/* 896 */
-  { "AEC_AECDBDISPREPMEMBERXSECTION", DWG_TYPE_AEC_AECDBDISPREPMEMBERXSECTION /*(1672)*/, _dwg_AEC_AECDBDISPREPMEMBERXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMEMBERXSECTION) },	/* 897 */
-  { "AEC_AECDBDISPREPMVBLOCKREFPLAN100", DWG_TYPE_AEC_AECDBDISPREPMVBLOCKREFPLAN100 /*(1673)*/, _dwg_AEC_AECDBDISPREPMVBLOCKREFPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMVBLOCKREFPLAN100) },	/* 898 */
-  { "AEC_AECDBDISPREPMVBLOCKREFPLAN50", DWG_TYPE_AEC_AECDBDISPREPMVBLOCKREFPLAN50 /*(1674)*/, _dwg_AEC_AECDBDISPREPMVBLOCKREFPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMVBLOCKREFPLAN50) },	/* 899 */
-  { "AEC_AECDBDISPREPROOFPLAN100", DWG_TYPE_AEC_AECDBDISPREPROOFPLAN100 /*(1675)*/, _dwg_AEC_AECDBDISPREPROOFPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFPLAN100) },	/* 900 */
-  { "AEC_AECDBDISPREPROOFPLAN50", DWG_TYPE_AEC_AECDBDISPREPROOFPLAN50 /*(1676)*/, _dwg_AEC_AECDBDISPREPROOFPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFPLAN50) },	/* 901 */
-  { "AEC_AECDBDISPREPROOFSLABPLAN100", DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN100 /*(1677)*/, _dwg_AEC_AECDBDISPREPROOFSLABPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFSLABPLAN100) },	/* 902 */
-  { "AEC_AECDBDISPREPROOFSLABPLAN50", DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN50 /*(1678)*/, _dwg_AEC_AECDBDISPREPROOFSLABPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFSLABPLAN50) },	/* 903 */
-  { "AEC_AECDBDISPREPROOFSLABXSECTION", DWG_TYPE_AEC_AECDBDISPREPROOFSLABXSECTION /*(1679)*/, _dwg_AEC_AECDBDISPREPROOFSLABXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFSLABXSECTION) },	/* 904 */
-  { "AEC_AECDBDISPREPROOFXSECTION", DWG_TYPE_AEC_AECDBDISPREPROOFXSECTION /*(1680)*/, _dwg_AEC_AECDBDISPREPROOFXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFXSECTION) },	/* 905 */
-  { "AEC_AECDBDISPREPSLABPLAN100", DWG_TYPE_AEC_AECDBDISPREPSLABPLAN100 /*(1681)*/, _dwg_AEC_AECDBDISPREPSLABPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSLABPLAN100) },	/* 906 */
-  { "AEC_AECDBDISPREPSLABPLAN50", DWG_TYPE_AEC_AECDBDISPREPSLABPLAN50 /*(1682)*/, _dwg_AEC_AECDBDISPREPSLABPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSLABPLAN50) },	/* 907 */
-  { "AEC_AECDBDISPREPSLABXSECTION", DWG_TYPE_AEC_AECDBDISPREPSLABXSECTION /*(1683)*/, _dwg_AEC_AECDBDISPREPSLABXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSLABXSECTION) },	/* 908 */
-  { "AEC_AECDBDISPREPSPACEBOUNDARYPLAN100", DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100 /*(1684)*/, _dwg_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100) },	/* 909 */
-  { "AEC_AECDBDISPREPSPACEBOUNDARYPLAN50", DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50 /*(1685)*/, _dwg_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50) },	/* 910 */
-  { "AEC_AECDBDISPREPSPACEBOUNDARYXSECTION", DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION /*(1686)*/, _dwg_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION) },	/* 911 */
-  { "AEC_AECDBDISPREPSPACEPLAN100", DWG_TYPE_AEC_AECDBDISPREPSPACEPLAN100 /*(1687)*/, _dwg_AEC_AECDBDISPREPSPACEPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEPLAN100) },	/* 912 */
-  { "AEC_AECDBDISPREPSPACEPLAN50", DWG_TYPE_AEC_AECDBDISPREPSPACEPLAN50 /*(1688)*/, _dwg_AEC_AECDBDISPREPSPACEPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEPLAN50) },	/* 913 */
-  { "AEC_AECDBDISPREPSPACEXSECTION", DWG_TYPE_AEC_AECDBDISPREPSPACEXSECTION /*(1689)*/, _dwg_AEC_AECDBDISPREPSPACEXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEXSECTION) },	/* 914 */
-  { "AEC_AECDBDISPREPWALLPLAN100", DWG_TYPE_AEC_AECDBDISPREPWALLPLAN100 /*(1690)*/, _dwg_AEC_AECDBDISPREPWALLPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWALLPLAN100) },	/* 915 */
-  { "AEC_AECDBDISPREPWALLPLAN50", DWG_TYPE_AEC_AECDBDISPREPWALLPLAN50 /*(1691)*/, _dwg_AEC_AECDBDISPREPWALLPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWALLPLAN50) },	/* 916 */
-  { "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100", DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100 /*(1692)*/, _dwg_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100) },	/* 917 */
-  { "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50", DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50 /*(1693)*/, _dwg_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50) },	/* 918 */
-  { "AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION", DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION /*(1694)*/, _dwg_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION) },	/* 919 */
-  { "AEC_AECDBDISPREPWINDOWXSECTION", DWG_TYPE_AEC_AECDBDISPREPWINDOWXSECTION /*(1695)*/, _dwg_AEC_AECDBDISPREPWINDOWXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWXSECTION) },	/* 920 */
-  { "AEC_AECDBDISPREPZONE100", DWG_TYPE_AEC_AECDBDISPREPZONE100 /*(1696)*/, _dwg_AEC_AECDBDISPREPZONE100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPZONE100) },	/* 921 */
-  { "AEC_AECDBDISPREPZONE50", DWG_TYPE_AEC_AECDBDISPREPZONE50 /*(1697)*/, _dwg_AEC_AECDBDISPREPZONE50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPZONE50) },	/* 922 */
-  { "AEC_AECDBZONEDEF", DWG_TYPE_AEC_AECDBZONEDEF /*(1698)*/, _dwg_AEC_AECDBZONEDEF_fields, sizeof (struct _dwg_object_AEC_AECDBZONEDEF) },	/* 923 */
-  { "AEC_AECDBZONESTYLE", DWG_TYPE_AEC_AECDBZONESTYLE /*(1699)*/, _dwg_AEC_AECDBZONESTYLE_fields, sizeof (struct _dwg_object_AEC_AECDBZONESTYLE) },	/* 924 */
-  { "AEC_AECSDBDISPREPMEMBERPLAN100", DWG_TYPE_AEC_AECSDBDISPREPMEMBERPLAN100 /*(1700)*/, _dwg_AEC_AECSDBDISPREPMEMBERPLAN100_fields, sizeof (struct _dwg_object_AEC_AECSDBDISPREPMEMBERPLAN100) },	/* 925 */
-  { "AEC_AECSDBDISPREPMEMBERPLAN50", DWG_TYPE_AEC_AECSDBDISPREPMEMBERPLAN50 /*(1701)*/, _dwg_AEC_AECSDBDISPREPMEMBERPLAN50_fields, sizeof (struct _dwg_object_AEC_AECSDBDISPREPMEMBERPLAN50) },	/* 926 */
-  { "AEC_ANCHOR", DWG_TYPE_AEC_ANCHOR /*(1702)*/, _dwg_AEC_ANCHOR_fields, sizeof (struct _dwg_object_AEC_ANCHOR) },	/* 927 */
-  { "AEC_ANCHORTOREFFREETRANS", DWG_TYPE_AEC_ANCHORTOREFFREETRANS /*(1703)*/, _dwg_AEC_ANCHORTOREFFREETRANS_fields, sizeof (struct _dwg_object_AEC_ANCHORTOREFFREETRANS) },	/* 928 */
-  { "AEC_ANCHORTOREFFREETRANSOPENING", DWG_TYPE_AEC_ANCHORTOREFFREETRANSOPENING /*(1704)*/, _dwg_AEC_ANCHORTOREFFREETRANSOPENING_fields, sizeof (struct _dwg_object_AEC_ANCHORTOREFFREETRANSOPENING) },	/* 929 */
-  { "AEC_ANCHOR_BUB_TO_COLGRID", DWG_TYPE_AEC_ANCHOR_BUB_TO_COLGRID /*(1705)*/, _dwg_AEC_ANCHOR_BUB_TO_COLGRID_fields, sizeof (struct _dwg_object_AEC_ANCHOR_BUB_TO_COLGRID) },	/* 930 */
-  { "AEC_ANCHOR_ENT_TO_CURVE", DWG_TYPE_AEC_ANCHOR_ENT_TO_CURVE /*(1706)*/, _dwg_AEC_ANCHOR_ENT_TO_CURVE_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_CURVE) },	/* 931 */
-  { "AEC_ANCHOR_ENT_TO_ENT", DWG_TYPE_AEC_ANCHOR_ENT_TO_ENT /*(1707)*/, _dwg_AEC_ANCHOR_ENT_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_ENT) },	/* 932 */
-  { "AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY", DWG_TYPE_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY /*(1708)*/, _dwg_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY) },	/* 933 */
-  { "AEC_ANCHOR_ENT_TO_LAYOUT_CELL", DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_CELL /*(1709)*/, _dwg_AEC_ANCHOR_ENT_TO_LAYOUT_CELL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_LAYOUT_CELL) },	/* 934 */
-  { "AEC_ANCHOR_ENT_TO_LAYOUT_NODE", DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_NODE /*(1710)*/, _dwg_AEC_ANCHOR_ENT_TO_LAYOUT_NODE_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_LAYOUT_NODE) },	/* 935 */
-  { "AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME", DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME /*(1711)*/, _dwg_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME) },	/* 936 */
-  { "AEC_ANCHOR_ENT_TO_SPACEBOUNDARY", DWG_TYPE_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY /*(1712)*/, _dwg_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY) },	/* 937 */
-  { "AEC_ANCHOR_ENT_TO_STAIR_LANDING", DWG_TYPE_AEC_ANCHOR_ENT_TO_STAIR_LANDING /*(1713)*/, _dwg_AEC_ANCHOR_ENT_TO_STAIR_LANDING_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_STAIR_LANDING) },	/* 938 */
-  { "AEC_ANCHOR_ENT_TO_WALL", DWG_TYPE_AEC_ANCHOR_ENT_TO_WALL /*(1714)*/, _dwg_AEC_ANCHOR_ENT_TO_WALL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_WALL) },	/* 939 */
-  { "AEC_ANCHOR_EXTENDED_TAG_TO_ENT", DWG_TYPE_AEC_ANCHOR_EXTENDED_TAG_TO_ENT /*(1715)*/, _dwg_AEC_ANCHOR_EXTENDED_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_EXTENDED_TAG_TO_ENT) },	/* 940 */
-  { "AEC_ANCHOR_FREE_RAILING_TO_STAIR", DWG_TYPE_AEC_ANCHOR_FREE_RAILING_TO_STAIR /*(1716)*/, _dwg_AEC_ANCHOR_FREE_RAILING_TO_STAIR_fields, sizeof (struct _dwg_object_AEC_ANCHOR_FREE_RAILING_TO_STAIR) },	/* 941 */
-  { "AEC_ANCHOR_LEAD_ENT_TO_NODE", DWG_TYPE_AEC_ANCHOR_LEAD_ENT_TO_NODE /*(1717)*/, _dwg_AEC_ANCHOR_LEAD_ENT_TO_NODE_fields, sizeof (struct _dwg_object_AEC_ANCHOR_LEAD_ENT_TO_NODE) },	/* 942 */
-  { "AEC_ANCHOR_MVB_TO_UCS", DWG_TYPE_AEC_ANCHOR_MVB_TO_UCS /*(1718)*/, _dwg_AEC_ANCHOR_MVB_TO_UCS_fields, sizeof (struct _dwg_object_AEC_ANCHOR_MVB_TO_UCS) },	/* 943 */
-  { "AEC_ANCHOR_OPENINGBASE_TO_WALL", DWG_TYPE_AEC_ANCHOR_OPENINGBASE_TO_WALL /*(1719)*/, _dwg_AEC_ANCHOR_OPENINGBASE_TO_WALL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_OPENINGBASE_TO_WALL) },	/* 944 */
-  { "AEC_ANCHOR_POINT_TO_ENT", DWG_TYPE_AEC_ANCHOR_POINT_TO_ENT /*(1720)*/, _dwg_AEC_ANCHOR_POINT_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_POINT_TO_ENT) },	/* 945 */
-  { "AEC_ANCHOR_RAILING", DWG_TYPE_AEC_ANCHOR_RAILING /*(1721)*/, _dwg_AEC_ANCHOR_RAILING_fields, sizeof (struct _dwg_object_AEC_ANCHOR_RAILING) },	/* 946 */
-  { "AEC_ANCHOR_RAILING_TO_STAIR", DWG_TYPE_AEC_ANCHOR_RAILING_TO_STAIR /*(1722)*/, _dwg_AEC_ANCHOR_RAILING_TO_STAIR_fields, sizeof (struct _dwg_object_AEC_ANCHOR_RAILING_TO_STAIR) },	/* 947 */
-  { "AEC_ANCHOR_TAG_TO_ENT", DWG_TYPE_AEC_ANCHOR_TAG_TO_ENT /*(1723)*/, _dwg_AEC_ANCHOR_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_TAG_TO_ENT) },	/* 948 */
-  { "AEC_ANCHOR_TO_N_REF", DWG_TYPE_AEC_ANCHOR_TO_N_REF /*(1724)*/, _dwg_AEC_ANCHOR_TO_N_REF_fields, sizeof (struct _dwg_object_AEC_ANCHOR_TO_N_REF) },	/* 949 */
-  { "AEC_ANCHOR_TO_REF", DWG_TYPE_AEC_ANCHOR_TO_REF /*(1725)*/, _dwg_AEC_ANCHOR_TO_REF_fields, sizeof (struct _dwg_object_AEC_ANCHOR_TO_REF) },	/* 950 */
-  { "AEC_ANCHOR_WINASSEMBLY_TO_WALL", DWG_TYPE_AEC_ANCHOR_WINASSEMBLY_TO_WALL /*(1726)*/, _dwg_AEC_ANCHOR_WINASSEMBLY_TO_WALL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_WINASSEMBLY_TO_WALL) },	/* 951 */
-  { "AEC_AREA", DWG_TYPE_AEC_AREA /*(1727)*/, _dwg_AEC_AREA_fields, sizeof (struct _dwg_entity_AEC_AREA) },	/* 952 */
-  { "AEC_AREAGROUP", DWG_TYPE_AEC_AREAGROUP /*(1728)*/, _dwg_AEC_AREAGROUP_fields, sizeof (struct _dwg_entity_AEC_AREAGROUP) },	/* 953 */
-  { "AEC_BDG_ELEVLINE", DWG_TYPE_AEC_BDG_ELEVLINE /*(1729)*/, _dwg_AEC_BDG_ELEVLINE_fields, sizeof (struct _dwg_entity_AEC_BDG_ELEVLINE) },	/* 954 */
-  { "AEC_BDG_SECTION", DWG_TYPE_AEC_BDG_SECTION /*(1730)*/, _dwg_AEC_BDG_SECTION_fields, sizeof (struct _dwg_entity_AEC_BDG_SECTION) },	/* 955 */
-  { "AEC_BDG_SECTIONLINE", DWG_TYPE_AEC_BDG_SECTIONLINE /*(1731)*/, _dwg_AEC_BDG_SECTIONLINE_fields, sizeof (struct _dwg_entity_AEC_BDG_SECTIONLINE) },	/* 956 */
-  { "AEC_BLOCK_REF", DWG_TYPE_AEC_BLOCK_REF /*(1732)*/, _dwg_AEC_BLOCK_REF_fields, sizeof (struct _dwg_entity_AEC_BLOCK_REF) },	/* 957 */
-  { "AEC_BLOCK_REF_PATH", DWG_TYPE_AEC_BLOCK_REF_PATH /*(1733)*/, _dwg_AEC_BLOCK_REF_PATH_fields, sizeof (struct _dwg_object_AEC_BLOCK_REF_PATH) },	/* 958 */
-  { "AEC_BLOCK_REF_PATH_DICT_REC", DWG_TYPE_AEC_BLOCK_REF_PATH_DICT_REC /*(1734)*/, _dwg_AEC_BLOCK_REF_PATH_DICT_REC_fields, sizeof (struct _dwg_object_AEC_BLOCK_REF_PATH_DICT_REC) },	/* 959 */
-  { "AEC_CAMERA", DWG_TYPE_AEC_CAMERA /*(1735)*/, _dwg_AEC_CAMERA_fields, sizeof (struct _dwg_entity_AEC_CAMERA) },	/* 960 */
-  { "AEC_CEILING_GRID", DWG_TYPE_AEC_CEILING_GRID /*(1736)*/, _dwg_AEC_CEILING_GRID_fields, sizeof (struct _dwg_entity_AEC_CEILING_GRID) },	/* 961 */
-  { "AEC_CELL_LAYOUT_TOOL", DWG_TYPE_AEC_CELL_LAYOUT_TOOL /*(1737)*/, _dwg_AEC_CELL_LAYOUT_TOOL_fields, sizeof (struct _dwg_entity_AEC_CELL_LAYOUT_TOOL) },	/* 962 */
-  { "AEC_CLASSIFICATION_DEF", DWG_TYPE_AEC_CLASSIFICATION_DEF /*(1738)*/, _dwg_AEC_CLASSIFICATION_DEF_fields, sizeof (struct _dwg_object_AEC_CLASSIFICATION_DEF) },	/* 963 */
-  { "AEC_CLASSIFICATION_SYSTEM_DEF", DWG_TYPE_AEC_CLASSIFICATION_SYSTEM_DEF /*(1739)*/, _dwg_AEC_CLASSIFICATION_SYSTEM_DEF_fields, sizeof (struct _dwg_object_AEC_CLASSIFICATION_SYSTEM_DEF) },	/* 964 */
-  { "AEC_CLEANUP_GROUP_DEF", DWG_TYPE_AEC_CLEANUP_GROUP_DEF /*(1740)*/, _dwg_AEC_CLEANUP_GROUP_DEF_fields, sizeof (struct _dwg_object_AEC_CLEANUP_GROUP_DEF) },	/* 965 */
-  { "AEC_CLIP_VOLUME", DWG_TYPE_AEC_CLIP_VOLUME /*(1741)*/, _dwg_AEC_CLIP_VOLUME_fields, sizeof (struct _dwg_entity_AEC_CLIP_VOLUME) },	/* 966 */
-  { "AEC_CLIP_VOLUME_RESULT", DWG_TYPE_AEC_CLIP_VOLUME_RESULT /*(1742)*/, _dwg_AEC_CLIP_VOLUME_RESULT_fields, sizeof (struct _dwg_entity_AEC_CLIP_VOLUME_RESULT) },	/* 967 */
-  { "AEC_COLUMN_GRID", DWG_TYPE_AEC_COLUMN_GRID /*(1743)*/, _dwg_AEC_COLUMN_GRID_fields, sizeof (struct _dwg_entity_AEC_COLUMN_GRID) },	/* 968 */
-  { "AEC_CURTAIN_WALL_LAYOUT", DWG_TYPE_AEC_CURTAIN_WALL_LAYOUT /*(1744)*/, _dwg_AEC_CURTAIN_WALL_LAYOUT_fields, sizeof (struct _dwg_entity_AEC_CURTAIN_WALL_LAYOUT) },	/* 969 */
-  { "AEC_CURTAIN_WALL_LAYOUT_STYLE", DWG_TYPE_AEC_CURTAIN_WALL_LAYOUT_STYLE /*(1745)*/, _dwg_AEC_CURTAIN_WALL_LAYOUT_STYLE_fields, sizeof (struct _dwg_object_AEC_CURTAIN_WALL_LAYOUT_STYLE) },	/* 970 */
-  { "AEC_CURTAIN_WALL_UNIT", DWG_TYPE_AEC_CURTAIN_WALL_UNIT /*(1746)*/, _dwg_AEC_CURTAIN_WALL_UNIT_fields, sizeof (struct _dwg_entity_AEC_CURTAIN_WALL_UNIT) },	/* 971 */
-  { "AEC_CURTAIN_WALL_UNIT_STYLE", DWG_TYPE_AEC_CURTAIN_WALL_UNIT_STYLE /*(1747)*/, _dwg_AEC_CURTAIN_WALL_UNIT_STYLE_fields, sizeof (struct _dwg_object_AEC_CURTAIN_WALL_UNIT_STYLE) },	/* 972 */
-  { "AEC_CVSECTIONVIEW", DWG_TYPE_AEC_CVSECTIONVIEW /*(1748)*/, _dwg_AEC_CVSECTIONVIEW_fields, sizeof (struct _dwg_object_AEC_CVSECTIONVIEW) },	/* 973 */
-  { "AEC_DB_DISP_REP_DIM_GROUP_PLAN", DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN /*(1749)*/, _dwg_AEC_DB_DISP_REP_DIM_GROUP_PLAN_fields, sizeof (struct _dwg_object_AEC_DB_DISP_REP_DIM_GROUP_PLAN) },	/* 974 */
-  { "AEC_DB_DISP_REP_DIM_GROUP_PLAN100", DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN100 /*(1750)*/, _dwg_AEC_DB_DISP_REP_DIM_GROUP_PLAN100_fields, sizeof (struct _dwg_object_AEC_DB_DISP_REP_DIM_GROUP_PLAN100) },	/* 975 */
-  { "AEC_DB_DISP_REP_DIM_GROUP_PLAN50", DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN50 /*(1751)*/, _dwg_AEC_DB_DISP_REP_DIM_GROUP_PLAN50_fields, sizeof (struct _dwg_object_AEC_DB_DISP_REP_DIM_GROUP_PLAN50) },	/* 976 */
-  { "AEC_DC_CONTENT", DWG_TYPE_AEC_DC_CONTENT /*(1752)*/, _dwg_AEC_DC_CONTENT_fields, sizeof (struct _dwg_object_AEC_DC_CONTENT) },	/* 977 */
-  { "AEC_DICT_RECORD", DWG_TYPE_AEC_DICT_RECORD /*(1753)*/, _dwg_AEC_DICT_RECORD_fields, sizeof (struct _dwg_object_AEC_DICT_RECORD) },	/* 978 */
-  { "AEC_DIMENSION_GROUP", DWG_TYPE_AEC_DIMENSION_GROUP /*(1754)*/, _dwg_AEC_DIMENSION_GROUP_fields, sizeof (struct _dwg_entity_AEC_DIMENSION_GROUP) },	/* 979 */
-  { "AEC_DIMGROUP_OVERRIDE_CONTAINER", DWG_TYPE_AEC_DIMGROUP_OVERRIDE_CONTAINER /*(1755)*/, _dwg_AEC_DIMGROUP_OVERRIDE_CONTAINER_fields, sizeof (struct _dwg_object_AEC_DIMGROUP_OVERRIDE_CONTAINER) },	/* 980 */
-  { "AEC_DIM_STYLE", DWG_TYPE_AEC_DIM_STYLE /*(1756)*/, _dwg_AEC_DIM_STYLE_fields, sizeof (struct _dwg_object_AEC_DIM_STYLE) },	/* 981 */
-  { "AEC_DISPLAYTHEME", DWG_TYPE_AEC_DISPLAYTHEME /*(1757)*/, _dwg_AEC_DISPLAYTHEME_fields, sizeof (struct _dwg_entity_AEC_DISPLAYTHEME) },	/* 982 */
-  { "AEC_DISPLAYTHEME_STYLE", DWG_TYPE_AEC_DISPLAYTHEME_STYLE /*(1758)*/, _dwg_AEC_DISPLAYTHEME_STYLE_fields, sizeof (struct _dwg_object_AEC_DISPLAYTHEME_STYLE) },	/* 983 */
-  { "AEC_DISPREPAECDBDISPREPMASSELEMPLAN100", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100 /*(1825)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100) },	/* 984 */
-  { "AEC_DISPREPAECDBDISPREPMASSELEMPLAN50", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50 /*(1826)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50) },	/* 985 */
-  { "AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON /*(1827)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON) },	/* 986 */
-  { "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100 /*(1828)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100) },	/* 987 */
-  { "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50 /*(1829)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50) },	/* 988 */
-  { "AEC_DISPREPAECDBDISPREPOPENINGPLAN100", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLAN100 /*(1830)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLAN100_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLAN100) },	/* 989 */
-  { "AEC_DISPREPAECDBDISPREPOPENINGPLAN50", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLAN50 /*(1831)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLAN50_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLAN50) },	/* 990 */
-  { "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON /*(1832)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON) },	/* 991 */
-  { "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED /*(1833)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED) },	/* 992 */
-  { "AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED /*(1834)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED) },	/* 993 */
-  { "AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN /*(1835)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN) },	/* 994 */
-  { "AEC_DISPREPMASSGROUPXSECTION", DWG_TYPE_AEC_DISPREPMASSGROUPXSECTION /*(2004)*/, _dwg_AEC_DISPREPMASSGROUPXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPMASSGROUPXSECTION) },	/* 995 */
-  { "AEC_DISPREPRAILINGXSECTION", DWG_TYPE_AEC_DISPREPRAILINGXSECTION /*(2005)*/, _dwg_AEC_DISPREPRAILINGXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPRAILINGXSECTION) },	/* 996 */
-  { "AEC_DISPREPSTAIRXSECTION", DWG_TYPE_AEC_DISPREPSTAIRXSECTION /*(2006)*/, _dwg_AEC_DISPREPSTAIRXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPSTAIRXSECTION) },	/* 997 */
-  { "AEC_DISPREPWALLXSECTION", DWG_TYPE_AEC_DISPREPWALLXSECTION /*(2007)*/, _dwg_AEC_DISPREPWALLXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPWALLXSECTION) },	/* 998 */
-  { "AEC_DISPROPSMASSELEMPLANCOMMON", DWG_TYPE_AEC_DISPROPSMASSELEMPLANCOMMON /*(2008)*/, _dwg_AEC_DISPROPSMASSELEMPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSMASSELEMPLANCOMMON) },	/* 999 */
-  { "AEC_DISPROPSMASSGROUPPLANCOMMON", DWG_TYPE_AEC_DISPROPSMASSGROUPPLANCOMMON /*(2009)*/, _dwg_AEC_DISPROPSMASSGROUPPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSMASSGROUPPLANCOMMON) },	/* 1000 */
-  { "AEC_DISPROPSOPENINGPLANCOMMON", DWG_TYPE_AEC_DISPROPSOPENINGPLANCOMMON /*(2010)*/, _dwg_AEC_DISPROPSOPENINGPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSOPENINGPLANCOMMON) },	/* 1001 */
-  { "AEC_DISPROPSOPENINGPLANCOMMONHATCHED", DWG_TYPE_AEC_DISPROPSOPENINGPLANCOMMONHATCHED /*(2011)*/, _dwg_AEC_DISPROPSOPENINGPLANCOMMONHATCHED_fields, sizeof (struct _dwg_object_AEC_DISPROPSOPENINGPLANCOMMONHATCHED) },	/* 1002 */
-  { "AEC_DISPROPSOPENINGSILLPLAN", DWG_TYPE_AEC_DISPROPSOPENINGSILLPLAN /*(2012)*/, _dwg_AEC_DISPROPSOPENINGSILLPLAN_fields, sizeof (struct _dwg_object_AEC_DISPROPSOPENINGSILLPLAN) },	/* 1003 */
-  { "AEC_DISPROPSXSECTIONCOMMON", DWG_TYPE_AEC_DISPROPSXSECTIONCOMMON /*(1759)*/, _dwg_AEC_DISPROPSXSECTIONCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSXSECTIONCOMMON) },	/* 1004 */
-  { "AEC_DISPROPSXSECTIONWALL", DWG_TYPE_AEC_DISPROPSXSECTIONWALL /*(1760)*/, _dwg_AEC_DISPROPSXSECTIONWALL_fields, sizeof (struct _dwg_object_AEC_DISPROPSXSECTIONWALL) },	/* 1005 */
-  { "AEC_DISP_PROPS", DWG_TYPE_AEC_DISP_PROPS /*(1761)*/, _dwg_AEC_DISP_PROPS_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS) },	/* 1006 */
-  { "AEC_DISP_PROPS_2D_SECTION", DWG_TYPE_AEC_DISP_PROPS_2D_SECTION /*(1762)*/, _dwg_AEC_DISP_PROPS_2D_SECTION_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_2D_SECTION) },	/* 1007 */
-  { "AEC_DISP_PROPS_AREA", DWG_TYPE_AEC_DISP_PROPS_AREA /*(1763)*/, _dwg_AEC_DISP_PROPS_AREA_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_AREA) },	/* 1008 */
-  { "AEC_DISP_PROPS_AREAGROUP", DWG_TYPE_AEC_DISP_PROPS_AREAGROUP /*(1764)*/, _dwg_AEC_DISP_PROPS_AREAGROUP_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_AREAGROUP) },	/* 1009 */
-  { "AEC_DISP_PROPS_AREA_DECOMPOSED", DWG_TYPE_AEC_DISP_PROPS_AREA_DECOMPOSED /*(1765)*/, _dwg_AEC_DISP_PROPS_AREA_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_AREA_DECOMPOSED) },	/* 1010 */
-  { "AEC_DISP_PROPS_CAMERA", DWG_TYPE_AEC_DISP_PROPS_CAMERA /*(1766)*/, _dwg_AEC_DISP_PROPS_CAMERA_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_CAMERA) },	/* 1011 */
-  { "AEC_DISP_PROPS_CLIP_VOLUME", DWG_TYPE_AEC_DISP_PROPS_CLIP_VOLUME /*(1767)*/, _dwg_AEC_DISP_PROPS_CLIP_VOLUME_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_CLIP_VOLUME) },	/* 1012 */
-  { "AEC_DISP_PROPS_CLIP_VOLUME_RESULT", DWG_TYPE_AEC_DISP_PROPS_CLIP_VOLUME_RESULT /*(1768)*/, _dwg_AEC_DISP_PROPS_CLIP_VOLUME_RESULT_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_CLIP_VOLUME_RESULT) },	/* 1013 */
-  { "AEC_DISP_PROPS_DIM", DWG_TYPE_AEC_DISP_PROPS_DIM /*(1769)*/, _dwg_AEC_DISP_PROPS_DIM_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DIM) },	/* 1014 */
-  { "AEC_DISP_PROPS_DISPLAYTHEME", DWG_TYPE_AEC_DISP_PROPS_DISPLAYTHEME /*(1770)*/, _dwg_AEC_DISP_PROPS_DISPLAYTHEME_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DISPLAYTHEME) },	/* 1015 */
-  { "AEC_DISP_PROPS_DOOR", DWG_TYPE_AEC_DISP_PROPS_DOOR /*(1771)*/, _dwg_AEC_DISP_PROPS_DOOR_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR) },	/* 1016 */
-  { "AEC_DISP_PROPS_DOOR_NOMINAL", DWG_TYPE_AEC_DISP_PROPS_DOOR_NOMINAL /*(1772)*/, _dwg_AEC_DISP_PROPS_DOOR_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_NOMINAL) },	/* 1017 */
-  { "AEC_DISP_PROPS_DOOR_PLAN_100", DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_100 /*(1773)*/, _dwg_AEC_DISP_PROPS_DOOR_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_PLAN_100) },	/* 1018 */
-  { "AEC_DISP_PROPS_DOOR_PLAN_50", DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_50 /*(1774)*/, _dwg_AEC_DISP_PROPS_DOOR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_PLAN_50) },	/* 1019 */
-  { "AEC_DISP_PROPS_DOOR_PLAN_GER", DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_GER /*(1775)*/, _dwg_AEC_DISP_PROPS_DOOR_PLAN_GER_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_PLAN_GER) },	/* 1020 */
-  { "AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN", DWG_TYPE_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN /*(1776)*/, _dwg_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN) },	/* 1021 */
-  { "AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN", DWG_TYPE_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN /*(1777)*/, _dwg_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN) },	/* 1022 */
-  { "AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL", DWG_TYPE_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL /*(1778)*/, _dwg_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL) },	/* 1023 */
-  { "AEC_DISP_PROPS_ENT", DWG_TYPE_AEC_DISP_PROPS_ENT /*(1779)*/, _dwg_AEC_DISP_PROPS_ENT_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ENT) },	/* 1024 */
-  { "AEC_DISP_PROPS_ENT_REF", DWG_TYPE_AEC_DISP_PROPS_ENT_REF /*(1780)*/, _dwg_AEC_DISP_PROPS_ENT_REF_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ENT_REF) },	/* 1025 */
-  { "AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL", DWG_TYPE_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL /*(1781)*/, _dwg_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL) },	/* 1026 */
-  { "AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN", DWG_TYPE_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN /*(1782)*/, _dwg_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN) },	/* 1027 */
-  { "AEC_DISP_PROPS_LAYOUT_CURVE", DWG_TYPE_AEC_DISP_PROPS_LAYOUT_CURVE /*(1783)*/, _dwg_AEC_DISP_PROPS_LAYOUT_CURVE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_LAYOUT_CURVE) },	/* 1028 */
-  { "AEC_DISP_PROPS_LAYOUT_GRID2D", DWG_TYPE_AEC_DISP_PROPS_LAYOUT_GRID2D /*(1784)*/, _dwg_AEC_DISP_PROPS_LAYOUT_GRID2D_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_LAYOUT_GRID2D) },	/* 1029 */
-  { "AEC_DISP_PROPS_LAYOUT_GRID3D", DWG_TYPE_AEC_DISP_PROPS_LAYOUT_GRID3D /*(1785)*/, _dwg_AEC_DISP_PROPS_LAYOUT_GRID3D_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_LAYOUT_GRID3D) },	/* 1030 */
-  { "AEC_DISP_PROPS_MASKBLOCK", DWG_TYPE_AEC_DISP_PROPS_MASKBLOCK /*(1786)*/, _dwg_AEC_DISP_PROPS_MASKBLOCK_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MASKBLOCK) },	/* 1031 */
-  { "AEC_DISP_PROPS_MASS_ELEM_MODEL", DWG_TYPE_AEC_DISP_PROPS_MASS_ELEM_MODEL /*(1787)*/, _dwg_AEC_DISP_PROPS_MASS_ELEM_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MASS_ELEM_MODEL) },	/* 1032 */
-  { "AEC_DISP_PROPS_MASS_GROUP", DWG_TYPE_AEC_DISP_PROPS_MASS_GROUP /*(1788)*/, _dwg_AEC_DISP_PROPS_MASS_GROUP_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MASS_GROUP) },	/* 1033 */
-  { "AEC_DISP_PROPS_MATERIAL", DWG_TYPE_AEC_DISP_PROPS_MATERIAL /*(1789)*/, _dwg_AEC_DISP_PROPS_MATERIAL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MATERIAL) },	/* 1034 */
-  { "AEC_DISP_PROPS_OPENING", DWG_TYPE_AEC_DISP_PROPS_OPENING /*(1790)*/, _dwg_AEC_DISP_PROPS_OPENING_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_OPENING) },	/* 1035 */
-  { "AEC_DISP_PROPS_OPENINGBASE", DWG_TYPE_AEC_DISP_PROPS_OPENINGBASE /*(1791)*/, _dwg_AEC_DISP_PROPS_OPENINGBASE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_OPENINGBASE) },	/* 1036 */
-  { "AEC_DISP_PROPS_POLYGON_MODEL", DWG_TYPE_AEC_DISP_PROPS_POLYGON_MODEL /*(1792)*/, _dwg_AEC_DISP_PROPS_POLYGON_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_POLYGON_MODEL) },	/* 1037 */
-  { "AEC_DISP_PROPS_POLYGON_TRUECOLOUR", DWG_TYPE_AEC_DISP_PROPS_POLYGON_TRUECOLOUR /*(1793)*/, _dwg_AEC_DISP_PROPS_POLYGON_TRUECOLOUR_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_POLYGON_TRUECOLOUR) },	/* 1038 */
-  { "AEC_DISP_PROPS_PROFILEBASED", DWG_TYPE_AEC_DISP_PROPS_PROFILEBASED /*(1794)*/, _dwg_AEC_DISP_PROPS_PROFILEBASED_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_PROFILEBASED) },	/* 1039 */
-  { "AEC_DISP_PROPS_RAILING_MODEL", DWG_TYPE_AEC_DISP_PROPS_RAILING_MODEL /*(1795)*/, _dwg_AEC_DISP_PROPS_RAILING_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_RAILING_MODEL) },	/* 1040 */
-  { "AEC_DISP_PROPS_RAILING_PLAN", DWG_TYPE_AEC_DISP_PROPS_RAILING_PLAN /*(1796)*/, _dwg_AEC_DISP_PROPS_RAILING_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_RAILING_PLAN) },	/* 1041 */
-  { "AEC_DISP_PROPS_ROOF", DWG_TYPE_AEC_DISP_PROPS_ROOF /*(1797)*/, _dwg_AEC_DISP_PROPS_ROOF_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ROOF) },	/* 1042 */
-  { "AEC_DISP_PROPS_ROOFSLAB", DWG_TYPE_AEC_DISP_PROPS_ROOFSLAB /*(1798)*/, _dwg_AEC_DISP_PROPS_ROOFSLAB_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ROOFSLAB) },	/* 1043 */
-  { "AEC_DISP_PROPS_ROOFSLAB_PLAN", DWG_TYPE_AEC_DISP_PROPS_ROOFSLAB_PLAN /*(1799)*/, _dwg_AEC_DISP_PROPS_ROOFSLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ROOFSLAB_PLAN) },	/* 1044 */
-  { "AEC_DISP_PROPS_SCHEDULE_TABLE", DWG_TYPE_AEC_DISP_PROPS_SCHEDULE_TABLE /*(1800)*/, _dwg_AEC_DISP_PROPS_SCHEDULE_TABLE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SCHEDULE_TABLE) },	/* 1045 */
-  { "AEC_DISP_PROPS_SLAB", DWG_TYPE_AEC_DISP_PROPS_SLAB /*(1801)*/, _dwg_AEC_DISP_PROPS_SLAB_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SLAB) },	/* 1046 */
-  { "AEC_DISP_PROPS_SLAB_PLAN", DWG_TYPE_AEC_DISP_PROPS_SLAB_PLAN /*(1802)*/, _dwg_AEC_DISP_PROPS_SLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SLAB_PLAN) },	/* 1047 */
-  { "AEC_DISP_PROPS_SLICE", DWG_TYPE_AEC_DISP_PROPS_SLICE /*(1803)*/, _dwg_AEC_DISP_PROPS_SLICE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SLICE) },	/* 1048 */
-  { "AEC_DISP_PROPS_SPACE_BOUNDARY", DWG_TYPE_AEC_DISP_PROPS_SPACE_BOUNDARY /*(1804)*/, _dwg_AEC_DISP_PROPS_SPACE_BOUNDARY_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_BOUNDARY) },	/* 1049 */
-  { "AEC_DISP_PROPS_SPACE_DECOMPOSED", DWG_TYPE_AEC_DISP_PROPS_SPACE_DECOMPOSED /*(1805)*/, _dwg_AEC_DISP_PROPS_SPACE_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_DECOMPOSED) },	/* 1050 */
-  { "AEC_DISP_PROPS_SPACE_MODEL", DWG_TYPE_AEC_DISP_PROPS_SPACE_MODEL /*(1806)*/, _dwg_AEC_DISP_PROPS_SPACE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_MODEL) },	/* 1051 */
-  { "AEC_DISP_PROPS_SPACE_PLAN", DWG_TYPE_AEC_DISP_PROPS_SPACE_PLAN /*(1807)*/, _dwg_AEC_DISP_PROPS_SPACE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_PLAN) },	/* 1052 */
-  { "AEC_DISP_PROPS_STAIR_MODEL", DWG_TYPE_AEC_DISP_PROPS_STAIR_MODEL /*(1808)*/, _dwg_AEC_DISP_PROPS_STAIR_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_STAIR_MODEL) },	/* 1053 */
-  { "AEC_DISP_PROPS_STAIR_PLAN", DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN /*(1809)*/, _dwg_AEC_DISP_PROPS_STAIR_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_STAIR_PLAN) },	/* 1054 */
-  { "AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING", DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING /*(1810)*/, _dwg_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING) },	/* 1055 */
-  { "AEC_DISP_PROPS_WALL", DWG_TYPE_AEC_DISP_PROPS_WALL /*(1811)*/, _dwg_AEC_DISP_PROPS_WALL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL) },	/* 1056 */
-  { "AEC_DISP_PROPS_WALL_GRAPH", DWG_TYPE_AEC_DISP_PROPS_WALL_GRAPH /*(1812)*/, _dwg_AEC_DISP_PROPS_WALL_GRAPH_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_GRAPH) },	/* 1057 */
-  { "AEC_DISP_PROPS_WALL_MODEL", DWG_TYPE_AEC_DISP_PROPS_WALL_MODEL /*(1813)*/, _dwg_AEC_DISP_PROPS_WALL_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_MODEL) },	/* 1058 */
-  { "AEC_DISP_PROPS_WALL_PLAN", DWG_TYPE_AEC_DISP_PROPS_WALL_PLAN /*(1814)*/, _dwg_AEC_DISP_PROPS_WALL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_PLAN) },	/* 1059 */
-  { "AEC_DISP_PROPS_WALL_SCHEM", DWG_TYPE_AEC_DISP_PROPS_WALL_SCHEM /*(1815)*/, _dwg_AEC_DISP_PROPS_WALL_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_SCHEM) },	/* 1060 */
-  { "AEC_DISP_PROPS_WINDOW", DWG_TYPE_AEC_DISP_PROPS_WINDOW /*(1816)*/, _dwg_AEC_DISP_PROPS_WINDOW_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW) },	/* 1061 */
-  { "AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN", DWG_TYPE_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN /*(1817)*/, _dwg_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN) },	/* 1062 */
-  { "AEC_DISP_PROPS_WINDOW_NOMINAL", DWG_TYPE_AEC_DISP_PROPS_WINDOW_NOMINAL /*(1818)*/, _dwg_AEC_DISP_PROPS_WINDOW_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_NOMINAL) },	/* 1063 */
-  { "AEC_DISP_PROPS_WINDOW_PLAN_100", DWG_TYPE_AEC_DISP_PROPS_WINDOW_PLAN_100 /*(1819)*/, _dwg_AEC_DISP_PROPS_WINDOW_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_PLAN_100) },	/* 1064 */
-  { "AEC_DISP_PROPS_WINDOW_PLAN_50", DWG_TYPE_AEC_DISP_PROPS_WINDOW_PLAN_50 /*(1820)*/, _dwg_AEC_DISP_PROPS_WINDOW_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_PLAN_50) },	/* 1065 */
-  { "AEC_DISP_PROPS_WINDOW_SILL_PLAN", DWG_TYPE_AEC_DISP_PROPS_WINDOW_SILL_PLAN /*(1821)*/, _dwg_AEC_DISP_PROPS_WINDOW_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_SILL_PLAN) },	/* 1066 */
-  { "AEC_DISP_PROPS_ZONE", DWG_TYPE_AEC_DISP_PROPS_ZONE /*(1822)*/, _dwg_AEC_DISP_PROPS_ZONE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ZONE) },	/* 1067 */
-  { "AEC_DISP_REP", DWG_TYPE_AEC_DISP_REP /*(1823)*/, _dwg_AEC_DISP_REP_fields, sizeof (struct _dwg_object_AEC_DISP_REP) },	/* 1068 */
-  { "AEC_DISP_REP_2D_SECTION", DWG_TYPE_AEC_DISP_REP_2D_SECTION /*(1824)*/, _dwg_AEC_DISP_REP_2D_SECTION_fields, sizeof (struct _dwg_object_AEC_DISP_REP_2D_SECTION) },	/* 1069 */
-  { "AEC_DISP_REP_ANCHOR", DWG_TYPE_AEC_DISP_REP_ANCHOR /*(1836)*/, _dwg_AEC_DISP_REP_ANCHOR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR) },	/* 1070 */
-  { "AEC_DISP_REP_ANCHOR_BUB_TO_GRID", DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID /*(1837)*/, _dwg_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_BUB_TO_GRID) },	/* 1071 */
-  { "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL", DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL /*(1838)*/, _dwg_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL) },	/* 1072 */
-  { "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP", DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP /*(1839)*/, _dwg_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP) },	/* 1073 */
-  { "AEC_DISP_REP_ANCHOR_ENT_TO_NODE", DWG_TYPE_AEC_DISP_REP_ANCHOR_ENT_TO_NODE /*(1840)*/, _dwg_AEC_DISP_REP_ANCHOR_ENT_TO_NODE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_ENT_TO_NODE) },	/* 1074 */
-  { "AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT", DWG_TYPE_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT /*(1841)*/, _dwg_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT) },	/* 1075 */
-  { "AEC_DISP_REP_ANCHOR_TAG_TO_ENT", DWG_TYPE_AEC_DISP_REP_ANCHOR_TAG_TO_ENT /*(1842)*/, _dwg_AEC_DISP_REP_ANCHOR_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_TAG_TO_ENT) },	/* 1076 */
-  { "AEC_DISP_REP_AREA", DWG_TYPE_AEC_DISP_REP_AREA /*(1843)*/, _dwg_AEC_DISP_REP_AREA_fields, sizeof (struct _dwg_object_AEC_DISP_REP_AREA) },	/* 1077 */
-  { "AEC_DISP_REP_AREAGROUP", DWG_TYPE_AEC_DISP_REP_AREAGROUP /*(1844)*/, _dwg_AEC_DISP_REP_AREAGROUP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_AREAGROUP) },	/* 1078 */
-  { "AEC_DISP_REP_AREA_DECOMPOSED", DWG_TYPE_AEC_DISP_REP_AREA_DECOMPOSED /*(1845)*/, _dwg_AEC_DISP_REP_AREA_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_REP_AREA_DECOMPOSED) },	/* 1079 */
-  { "AEC_DISP_REP_BDG_ELEVLINE_MODEL", DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_MODEL /*(1846)*/, _dwg_AEC_DISP_REP_BDG_ELEVLINE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_ELEVLINE_MODEL) },	/* 1080 */
-  { "AEC_DISP_REP_BDG_ELEVLINE_PLAN", DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_PLAN /*(1847)*/, _dwg_AEC_DISP_REP_BDG_ELEVLINE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_ELEVLINE_PLAN) },	/* 1081 */
-  { "AEC_DISP_REP_BDG_ELEVLINE_RCP", DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_RCP /*(1848)*/, _dwg_AEC_DISP_REP_BDG_ELEVLINE_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_ELEVLINE_RCP) },	/* 1082 */
-  { "AEC_DISP_REP_BDG_SECTIONLINE_MODEL", DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_MODEL /*(1849)*/, _dwg_AEC_DISP_REP_BDG_SECTIONLINE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTIONLINE_MODEL) },	/* 1083 */
-  { "AEC_DISP_REP_BDG_SECTIONLINE_PLAN", DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_PLAN /*(1850)*/, _dwg_AEC_DISP_REP_BDG_SECTIONLINE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTIONLINE_PLAN) },	/* 1084 */
-  { "AEC_DISP_REP_BDG_SECTIONLINE_RCP", DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_RCP /*(1851)*/, _dwg_AEC_DISP_REP_BDG_SECTIONLINE_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTIONLINE_RCP) },	/* 1085 */
-  { "AEC_DISP_REP_BDG_SECTION_MODEL", DWG_TYPE_AEC_DISP_REP_BDG_SECTION_MODEL /*(1852)*/, _dwg_AEC_DISP_REP_BDG_SECTION_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTION_MODEL) },	/* 1086 */
-  { "AEC_DISP_REP_BDG_SECTION_SUBDIV", DWG_TYPE_AEC_DISP_REP_BDG_SECTION_SUBDIV /*(1853)*/, _dwg_AEC_DISP_REP_BDG_SECTION_SUBDIV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTION_SUBDIV) },	/* 1087 */
-  { "AEC_DISP_REP_CAMERA", DWG_TYPE_AEC_DISP_REP_CAMERA /*(1854)*/, _dwg_AEC_DISP_REP_CAMERA_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CAMERA) },	/* 1088 */
-  { "AEC_DISP_REP_CEILING_GRID", DWG_TYPE_AEC_DISP_REP_CEILING_GRID /*(1855)*/, _dwg_AEC_DISP_REP_CEILING_GRID_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CEILING_GRID) },	/* 1089 */
-  { "AEC_DISP_REP_CEILING_GRID_MODEL", DWG_TYPE_AEC_DISP_REP_CEILING_GRID_MODEL /*(1856)*/, _dwg_AEC_DISP_REP_CEILING_GRID_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CEILING_GRID_MODEL) },	/* 1090 */
-  { "AEC_DISP_REP_CEILING_GRID_RCP", DWG_TYPE_AEC_DISP_REP_CEILING_GRID_RCP /*(1857)*/, _dwg_AEC_DISP_REP_CEILING_GRID_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CEILING_GRID_RCP) },	/* 1091 */
-  { "AEC_DISP_REP_CLIP_VOLUME", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME /*(1858)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME) },	/* 1092 */
-  { "AEC_DISP_REP_CLIP_VOLUME_MODEL", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_MODEL /*(1859)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_MODEL) },	/* 1093 */
-  { "AEC_DISP_REP_CLIP_VOLUME_PLAN", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_PLAN /*(1860)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_PLAN) },	/* 1094 */
-  { "AEC_DISP_REP_CLIP_VOLUME_RESULT", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_RESULT /*(1861)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_RESULT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_RESULT) },	/* 1095 */
-  { "AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV /*(1862)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV) },	/* 1096 */
-  { "AEC_DISP_REP_COLUMN_GRID", DWG_TYPE_AEC_DISP_REP_COLUMN_GRID /*(1895)*/, _dwg_AEC_DISP_REP_COLUMN_GRID_fields, sizeof (struct _dwg_object_AEC_DISP_REP_COLUMN_GRID) },	/* 1097 */
-  { "AEC_DISP_REP_COLUMN_GRID_MODEL", DWG_TYPE_AEC_DISP_REP_COLUMN_GRID_MODEL /*(1896)*/, _dwg_AEC_DISP_REP_COLUMN_GRID_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_COLUMN_GRID_MODEL) },	/* 1098 */
-  { "AEC_DISP_REP_COLUMN_GRID_RCP", DWG_TYPE_AEC_DISP_REP_COLUMN_GRID_RCP /*(1897)*/, _dwg_AEC_DISP_REP_COLUMN_GRID_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_COLUMN_GRID_RCP) },	/* 1099 */
-  { "AEC_DISP_REP_COL_BLOCK", DWG_TYPE_AEC_DISP_REP_COL_BLOCK /*(1863)*/, NULL, 0 },	/* 1100 */
-  { "AEC_DISP_REP_COL_CIRCARC2D", DWG_TYPE_AEC_DISP_REP_COL_CIRCARC2D /*(1864)*/, NULL, 0 },	/* 1101 */
-  { "AEC_DISP_REP_COL_CONCOINCIDENT", DWG_TYPE_AEC_DISP_REP_COL_CONCOINCIDENT /*(1865)*/, NULL, 0 },	/* 1102 */
-  { "AEC_DISP_REP_COL_CONCONCENTRIC", DWG_TYPE_AEC_DISP_REP_COL_CONCONCENTRIC /*(1866)*/, NULL, 0 },	/* 1103 */
-  { "AEC_DISP_REP_COL_CONEQUALDISTANCE", DWG_TYPE_AEC_DISP_REP_COL_CONEQUALDISTANCE /*(1867)*/, NULL, 0 },	/* 1104 */
-  { "AEC_DISP_REP_COL_CONMIDPOINT", DWG_TYPE_AEC_DISP_REP_COL_CONMIDPOINT /*(1868)*/, NULL, 0 },	/* 1105 */
-  { "AEC_DISP_REP_COL_CONNECTOR", DWG_TYPE_AEC_DISP_REP_COL_CONNECTOR /*(1869)*/, NULL, 0 },	/* 1106 */
-  { "AEC_DISP_REP_COL_CONNORMAL", DWG_TYPE_AEC_DISP_REP_COL_CONNORMAL /*(1870)*/, NULL, 0 },	/* 1107 */
-  { "AEC_DISP_REP_COL_CONPARALLEL", DWG_TYPE_AEC_DISP_REP_COL_CONPARALLEL /*(1871)*/, NULL, 0 },	/* 1108 */
-  { "AEC_DISP_REP_COL_CONPERPENDICULAR", DWG_TYPE_AEC_DISP_REP_COL_CONPERPENDICULAR /*(1872)*/, NULL, 0 },	/* 1109 */
-  { "AEC_DISP_REP_COL_CONSYMMETRIC", DWG_TYPE_AEC_DISP_REP_COL_CONSYMMETRIC /*(1873)*/, NULL, 0 },	/* 1110 */
-  { "AEC_DISP_REP_COL_CONTANGENT", DWG_TYPE_AEC_DISP_REP_COL_CONTANGENT /*(1874)*/, NULL, 0 },	/* 1111 */
-  { "AEC_DISP_REP_COL_DIMANGLE", DWG_TYPE_AEC_DISP_REP_COL_DIMANGLE /*(1875)*/, NULL, 0 },	/* 1112 */
-  { "AEC_DISP_REP_COL_DIMDIAMETER", DWG_TYPE_AEC_DISP_REP_COL_DIMDIAMETER /*(1876)*/, NULL, 0 },	/* 1113 */
-  { "AEC_DISP_REP_COL_DIMDISTANCE", DWG_TYPE_AEC_DISP_REP_COL_DIMDISTANCE /*(1877)*/, NULL, 0 },	/* 1114 */
-  { "AEC_DISP_REP_COL_DIMLENGTH", DWG_TYPE_AEC_DISP_REP_COL_DIMLENGTH /*(1878)*/, NULL, 0 },	/* 1115 */
-  { "AEC_DISP_REP_COL_DIMMAJORRADIUS", DWG_TYPE_AEC_DISP_REP_COL_DIMMAJORRADIUS /*(1879)*/, NULL, 0 },	/* 1116 */
-  { "AEC_DISP_REP_COL_DIMMINORRADIUS", DWG_TYPE_AEC_DISP_REP_COL_DIMMINORRADIUS /*(1880)*/, NULL, 0 },	/* 1117 */
-  { "AEC_DISP_REP_COL_ELLIPARC2D", DWG_TYPE_AEC_DISP_REP_COL_ELLIPARC2D /*(1881)*/, NULL, 0 },	/* 1118 */
-  { "AEC_DISP_REP_COL_LAYOUTDATA", DWG_TYPE_AEC_DISP_REP_COL_LAYOUTDATA /*(1882)*/, NULL, 0 },	/* 1119 */
-  { "AEC_DISP_REP_COL_LINE2D", DWG_TYPE_AEC_DISP_REP_COL_LINE2D /*(1883)*/, NULL, 0 },	/* 1120 */
-  { "AEC_DISP_REP_COL_MODIFIER_ADD", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_ADD /*(1884)*/, NULL, 0 },	/* 1121 */
-  { "AEC_DISP_REP_COL_MODIFIER_CUTPLANE", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_CUTPLANE /*(1885)*/, NULL, 0 },	/* 1122 */
-  { "AEC_DISP_REP_COL_MODIFIER_EXTRUSION", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_EXTRUSION /*(1886)*/, NULL, 0 },	/* 1123 */
-  { "AEC_DISP_REP_COL_MODIFIER_GROUP", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_GROUP /*(1887)*/, NULL, 0 },	/* 1124 */
-  { "AEC_DISP_REP_COL_MODIFIER_LOFT", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_LOFT /*(1888)*/, NULL, 0 },	/* 1125 */
-  { "AEC_DISP_REP_COL_MODIFIER_PATH", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_PATH /*(1889)*/, NULL, 0 },	/* 1126 */
-  { "AEC_DISP_REP_COL_MODIFIER_REVOLVE", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_REVOLVE /*(1890)*/, NULL, 0 },	/* 1127 */
-  { "AEC_DISP_REP_COL_MODIFIER_SUBTRACT", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_SUBTRACT /*(1891)*/, NULL, 0 },	/* 1128 */
-  { "AEC_DISP_REP_COL_MODIFIER_TRANSITION", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_TRANSITION /*(1892)*/, NULL, 0 },	/* 1129 */
-  { "AEC_DISP_REP_COL_POINT2D", DWG_TYPE_AEC_DISP_REP_COL_POINT2D /*(1893)*/, NULL, 0 },	/* 1130 */
-  { "AEC_DISP_REP_COL_PROFILE", DWG_TYPE_AEC_DISP_REP_COL_PROFILE /*(1894)*/, NULL, 0 },	/* 1131 */
-  { "AEC_DISP_REP_COL_WORKPLANE", DWG_TYPE_AEC_DISP_REP_COL_WORKPLANE /*(1898)*/, NULL, 0 },	/* 1132 */
-  { "AEC_DISP_REP_COL_WORKPLANE_REF", DWG_TYPE_AEC_DISP_REP_COL_WORKPLANE_REF /*(1899)*/, NULL, 0 },	/* 1133 */
-  { "AEC_DISP_REP_CONFIG", DWG_TYPE_AEC_DISP_REP_CONFIG /*(1900)*/, _dwg_AEC_DISP_REP_CONFIG_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CONFIG) },	/* 1134 */
-  { "AEC_DISP_REP_CURTAIN_WALL_LAYOUT", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT /*(1901)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_LAYOUT) },	/* 1135 */
-  { "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL /*(1902)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL) },	/* 1136 */
-  { "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN /*(1903)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN) },	/* 1137 */
-  { "AEC_DISP_REP_CURTAIN_WALL_UNIT", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT /*(1904)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_UNIT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_UNIT) },	/* 1138 */
-  { "AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL /*(1905)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL) },	/* 1139 */
-  { "AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN /*(1906)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN) },	/* 1140 */
-  { "AEC_DISP_REP_DCM_DIMRADIUS", DWG_TYPE_AEC_DISP_REP_DCM_DIMRADIUS /*(1907)*/, NULL, 0 },	/* 1141 */
-  { "AEC_DISP_REP_DISPLAYTHEME", DWG_TYPE_AEC_DISP_REP_DISPLAYTHEME /*(1908)*/, _dwg_AEC_DISP_REP_DISPLAYTHEME_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DISPLAYTHEME) },	/* 1142 */
-  { "AEC_DISP_REP_DOOR", DWG_TYPE_AEC_DISP_REP_DOOR /*(1909)*/, _dwg_AEC_DISP_REP_DOOR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR) },	/* 1143 */
-  { "AEC_DISP_REP_DOOR_ELEV", DWG_TYPE_AEC_DISP_REP_DOOR_ELEV /*(1910)*/, _dwg_AEC_DISP_REP_DOOR_ELEV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_ELEV) },	/* 1144 */
-  { "AEC_DISP_REP_DOOR_MODEL", DWG_TYPE_AEC_DISP_REP_DOOR_MODEL /*(1911)*/, _dwg_AEC_DISP_REP_DOOR_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_MODEL) },	/* 1145 */
-  { "AEC_DISP_REP_DOOR_NOMINAL", DWG_TYPE_AEC_DISP_REP_DOOR_NOMINAL /*(1912)*/, _dwg_AEC_DISP_REP_DOOR_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_NOMINAL) },	/* 1146 */
-  { "AEC_DISP_REP_DOOR_PLAN", DWG_TYPE_AEC_DISP_REP_DOOR_PLAN /*(1913)*/, _dwg_AEC_DISP_REP_DOOR_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_PLAN) },	/* 1147 */
-  { "AEC_DISP_REP_DOOR_PLAN_50", DWG_TYPE_AEC_DISP_REP_DOOR_PLAN_50 /*(1914)*/, _dwg_AEC_DISP_REP_DOOR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_PLAN_50) },	/* 1148 */
-  { "AEC_DISP_REP_DOOR_PLAN_HEKTO", DWG_TYPE_AEC_DISP_REP_DOOR_PLAN_HEKTO /*(1915)*/, _dwg_AEC_DISP_REP_DOOR_PLAN_HEKTO_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_PLAN_HEKTO) },	/* 1149 */
-  { "AEC_DISP_REP_DOOR_RCP", DWG_TYPE_AEC_DISP_REP_DOOR_RCP /*(1916)*/, _dwg_AEC_DISP_REP_DOOR_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_RCP) },	/* 1150 */
-  { "AEC_DISP_REP_DOOR_THRESHOLD_PLAN", DWG_TYPE_AEC_DISP_REP_DOOR_THRESHOLD_PLAN /*(1917)*/, _dwg_AEC_DISP_REP_DOOR_THRESHOLD_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_THRESHOLD_PLAN) },	/* 1151 */
-  { "AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN", DWG_TYPE_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN /*(1918)*/, _dwg_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN) },	/* 1152 */
-  { "AEC_DISP_REP_EDITINPLACEPROFILE", DWG_TYPE_AEC_DISP_REP_EDITINPLACEPROFILE /*(1919)*/, _dwg_AEC_DISP_REP_EDITINPLACEPROFILE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_EDITINPLACEPROFILE) },	/* 1153 */
-  { "AEC_DISP_REP_ENT_REF", DWG_TYPE_AEC_DISP_REP_ENT_REF /*(1920)*/, _dwg_AEC_DISP_REP_ENT_REF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ENT_REF) },	/* 1154 */
-  { "AEC_DISP_REP_GRID_ASSEMBLY", DWG_TYPE_AEC_DISP_REP_GRID_ASSEMBLY /*(1921)*/, _dwg_AEC_DISP_REP_GRID_ASSEMBLY_fields, sizeof (struct _dwg_object_AEC_DISP_REP_GRID_ASSEMBLY) },	/* 1155 */
-  { "AEC_DISP_REP_LAYOUT_CURVE", DWG_TYPE_AEC_DISP_REP_LAYOUT_CURVE /*(1922)*/, _dwg_AEC_DISP_REP_LAYOUT_CURVE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_LAYOUT_CURVE) },	/* 1156 */
-  { "AEC_DISP_REP_LAYOUT_GRID2D", DWG_TYPE_AEC_DISP_REP_LAYOUT_GRID2D /*(1923)*/, _dwg_AEC_DISP_REP_LAYOUT_GRID2D_fields, sizeof (struct _dwg_object_AEC_DISP_REP_LAYOUT_GRID2D) },	/* 1157 */
-  { "AEC_DISP_REP_LAYOUT_GRID3D", DWG_TYPE_AEC_DISP_REP_LAYOUT_GRID3D /*(1924)*/, _dwg_AEC_DISP_REP_LAYOUT_GRID3D_fields, sizeof (struct _dwg_object_AEC_DISP_REP_LAYOUT_GRID3D) },	/* 1158 */
-  { "AEC_DISP_REP_MASKBLOCK_REF", DWG_TYPE_AEC_DISP_REP_MASKBLOCK_REF /*(1925)*/, _dwg_AEC_DISP_REP_MASKBLOCK_REF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASKBLOCK_REF) },	/* 1159 */
-  { "AEC_DISP_REP_MASKBLOCK_REF_RCP", DWG_TYPE_AEC_DISP_REP_MASKBLOCK_REF_RCP /*(1926)*/, _dwg_AEC_DISP_REP_MASKBLOCK_REF_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASKBLOCK_REF_RCP) },	/* 1160 */
-  { "AEC_DISP_REP_MASS_ELEM", DWG_TYPE_AEC_DISP_REP_MASS_ELEM /*(1927)*/, _dwg_AEC_DISP_REP_MASS_ELEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM) },	/* 1161 */
-  { "AEC_DISP_REP_MASS_ELEM_MODEL", DWG_TYPE_AEC_DISP_REP_MASS_ELEM_MODEL /*(1928)*/, _dwg_AEC_DISP_REP_MASS_ELEM_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM_MODEL) },	/* 1162 */
-  { "AEC_DISP_REP_MASS_ELEM_RCP", DWG_TYPE_AEC_DISP_REP_MASS_ELEM_RCP /*(1929)*/, _dwg_AEC_DISP_REP_MASS_ELEM_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM_RCP) },	/* 1163 */
-  { "AEC_DISP_REP_MASS_ELEM_SCHEM", DWG_TYPE_AEC_DISP_REP_MASS_ELEM_SCHEM /*(1930)*/, _dwg_AEC_DISP_REP_MASS_ELEM_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM_SCHEM) },	/* 1164 */
-  { "AEC_DISP_REP_MASS_GROUP", DWG_TYPE_AEC_DISP_REP_MASS_GROUP /*(1931)*/, _dwg_AEC_DISP_REP_MASS_GROUP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP) },	/* 1165 */
-  { "AEC_DISP_REP_MASS_GROUP_MODEL", DWG_TYPE_AEC_DISP_REP_MASS_GROUP_MODEL /*(1932)*/, _dwg_AEC_DISP_REP_MASS_GROUP_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP_MODEL) },	/* 1166 */
-  { "AEC_DISP_REP_MASS_GROUP_PLAN", DWG_TYPE_AEC_DISP_REP_MASS_GROUP_PLAN /*(1933)*/, _dwg_AEC_DISP_REP_MASS_GROUP_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP_PLAN) },	/* 1167 */
-  { "AEC_DISP_REP_MASS_GROUP_RCP", DWG_TYPE_AEC_DISP_REP_MASS_GROUP_RCP /*(1934)*/, _dwg_AEC_DISP_REP_MASS_GROUP_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP_RCP) },	/* 1168 */
-  { "AEC_DISP_REP_MATERIAL", DWG_TYPE_AEC_DISP_REP_MATERIAL /*(1935)*/, _dwg_AEC_DISP_REP_MATERIAL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MATERIAL) },	/* 1169 */
-  { "AEC_DISP_REP_MVBLOCK_REF", DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF /*(1936)*/, _dwg_AEC_DISP_REP_MVBLOCK_REF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MVBLOCK_REF) },	/* 1170 */
-  { "AEC_DISP_REP_MVBLOCK_REF_MODEL", DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF_MODEL /*(1937)*/, _dwg_AEC_DISP_REP_MVBLOCK_REF_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MVBLOCK_REF_MODEL) },	/* 1171 */
-  { "AEC_DISP_REP_MVBLOCK_REF_RCP", DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF_RCP /*(1938)*/, _dwg_AEC_DISP_REP_MVBLOCK_REF_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MVBLOCK_REF_RCP) },	/* 1172 */
-  { "AEC_DISP_REP_OPENING", DWG_TYPE_AEC_DISP_REP_OPENING /*(1939)*/, _dwg_AEC_DISP_REP_OPENING_fields, sizeof (struct _dwg_object_AEC_DISP_REP_OPENING) },	/* 1173 */
-  { "AEC_DISP_REP_OPENINGBASE", DWG_TYPE_AEC_DISP_REP_OPENINGBASE /*(1940)*/, _dwg_AEC_DISP_REP_OPENINGBASE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_OPENINGBASE) },	/* 1174 */
-  { "AEC_DISP_REP_OPENING_MODEL", DWG_TYPE_AEC_DISP_REP_OPENING_MODEL /*(1941)*/, _dwg_AEC_DISP_REP_OPENING_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_OPENING_MODEL) },	/* 1175 */
-  { "AEC_DISP_REP_POLYGON", DWG_TYPE_AEC_DISP_REP_POLYGON /*(1942)*/, _dwg_AEC_DISP_REP_POLYGON_fields, sizeof (struct _dwg_object_AEC_DISP_REP_POLYGON) },	/* 1176 */
-  { "AEC_DISP_REP_POLYGON_MODEL", DWG_TYPE_AEC_DISP_REP_POLYGON_MODEL /*(1943)*/, _dwg_AEC_DISP_REP_POLYGON_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_POLYGON_MODEL) },	/* 1177 */
-  { "AEC_DISP_REP_POLYGON_TRUECOLOUR", DWG_TYPE_AEC_DISP_REP_POLYGON_TRUECOLOUR /*(1944)*/, _dwg_AEC_DISP_REP_POLYGON_TRUECOLOUR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_POLYGON_TRUECOLOUR) },	/* 1178 */
-  { "AEC_DISP_REP_PROFILEBASED", DWG_TYPE_AEC_DISP_REP_PROFILEBASED /*(1945)*/, _dwg_AEC_DISP_REP_PROFILEBASED_fields, sizeof (struct _dwg_object_AEC_DISP_REP_PROFILEBASED) },	/* 1179 */
-  { "AEC_DISP_REP_RAILING", DWG_TYPE_AEC_DISP_REP_RAILING /*(1946)*/, _dwg_AEC_DISP_REP_RAILING_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING) },	/* 1180 */
-  { "AEC_DISP_REP_RAILING_MODEL", DWG_TYPE_AEC_DISP_REP_RAILING_MODEL /*(1947)*/, _dwg_AEC_DISP_REP_RAILING_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_MODEL) },	/* 1181 */
-  { "AEC_DISP_REP_RAILING_PLAN", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN /*(1948)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN) },	/* 1182 */
-  { "AEC_DISP_REP_RAILING_PLAN_100", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_100 /*(1949)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN_100) },	/* 1183 */
-  { "AEC_DISP_REP_RAILING_PLAN_50", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_50 /*(1950)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN_50) },	/* 1184 */
-  { "AEC_DISP_REP_RAILING_PLAN_COMMON", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_COMMON /*(1954)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN_COMMON) },	/* 1185 */
-  { "AEC_DISP_REP_ROOF", DWG_TYPE_AEC_DISP_REP_ROOF /*(1955)*/, _dwg_AEC_DISP_REP_ROOF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF) },	/* 1186 */
-  { "AEC_DISP_REP_ROOFSLAB", DWG_TYPE_AEC_DISP_REP_ROOFSLAB /*(1956)*/, _dwg_AEC_DISP_REP_ROOFSLAB_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOFSLAB) },	/* 1187 */
-  { "AEC_DISP_REP_ROOFSLAB_MODEL", DWG_TYPE_AEC_DISP_REP_ROOFSLAB_MODEL /*(1957)*/, _dwg_AEC_DISP_REP_ROOFSLAB_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOFSLAB_MODEL) },	/* 1188 */
-  { "AEC_DISP_REP_ROOFSLAB_PLAN", DWG_TYPE_AEC_DISP_REP_ROOFSLAB_PLAN /*(1958)*/, _dwg_AEC_DISP_REP_ROOFSLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOFSLAB_PLAN) },	/* 1189 */
-  { "AEC_DISP_REP_ROOF_MODEL", DWG_TYPE_AEC_DISP_REP_ROOF_MODEL /*(1951)*/, _dwg_AEC_DISP_REP_ROOF_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF_MODEL) },	/* 1190 */
-  { "AEC_DISP_REP_ROOF_PLAN", DWG_TYPE_AEC_DISP_REP_ROOF_PLAN /*(1952)*/, _dwg_AEC_DISP_REP_ROOF_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF_PLAN) },	/* 1191 */
-  { "AEC_DISP_REP_ROOF_RCP", DWG_TYPE_AEC_DISP_REP_ROOF_RCP /*(1953)*/, _dwg_AEC_DISP_REP_ROOF_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF_RCP) },	/* 1192 */
-  { "AEC_DISP_REP_SCHEDULE_TABLE", DWG_TYPE_AEC_DISP_REP_SCHEDULE_TABLE /*(1959)*/, _dwg_AEC_DISP_REP_SCHEDULE_TABLE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SCHEDULE_TABLE) },	/* 1193 */
-  { "AEC_DISP_REP_SET", DWG_TYPE_AEC_DISP_REP_SET /*(1960)*/, _dwg_AEC_DISP_REP_SET_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SET) },	/* 1194 */
-  { "AEC_DISP_REP_SLAB", DWG_TYPE_AEC_DISP_REP_SLAB /*(1961)*/, _dwg_AEC_DISP_REP_SLAB_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLAB) },	/* 1195 */
-  { "AEC_DISP_REP_SLAB_MODEL", DWG_TYPE_AEC_DISP_REP_SLAB_MODEL /*(1962)*/, _dwg_AEC_DISP_REP_SLAB_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLAB_MODEL) },	/* 1196 */
-  { "AEC_DISP_REP_SLAB_PLAN", DWG_TYPE_AEC_DISP_REP_SLAB_PLAN /*(1963)*/, _dwg_AEC_DISP_REP_SLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLAB_PLAN) },	/* 1197 */
-  { "AEC_DISP_REP_SLICE", DWG_TYPE_AEC_DISP_REP_SLICE /*(1964)*/, _dwg_AEC_DISP_REP_SLICE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLICE) },	/* 1198 */
-  { "AEC_DISP_REP_SPACE", DWG_TYPE_AEC_DISP_REP_SPACE /*(1965)*/, _dwg_AEC_DISP_REP_SPACE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE) },	/* 1199 */
-  { "AEC_DISP_REP_SPACE_BOUNDARY", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY /*(1966)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY) },	/* 1200 */
-  { "AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM /*(1967)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM) },	/* 1201 */
-  { "AEC_DISP_REP_SPACE_BOUNDARY_MODEL", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_MODEL /*(1968)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_MODEL) },	/* 1202 */
-  { "AEC_DISP_REP_SPACE_BOUNDARY_PLAN", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_PLAN /*(1969)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_PLAN) },	/* 1203 */
-  { "AEC_DISP_REP_SPACE_BOUNDARY_SCHEM", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM /*(1970)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM) },	/* 1204 */
-  { "AEC_DISP_REP_SPACE_DECOMPOSED", DWG_TYPE_AEC_DISP_REP_SPACE_DECOMPOSED /*(1971)*/, _dwg_AEC_DISP_REP_SPACE_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_DECOMPOSED) },	/* 1205 */
-  { "AEC_DISP_REP_SPACE_MODEL", DWG_TYPE_AEC_DISP_REP_SPACE_MODEL /*(1972)*/, _dwg_AEC_DISP_REP_SPACE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_MODEL) },	/* 1206 */
-  { "AEC_DISP_REP_SPACE_PLAN", DWG_TYPE_AEC_DISP_REP_SPACE_PLAN /*(1973)*/, _dwg_AEC_DISP_REP_SPACE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_PLAN) },	/* 1207 */
-  { "AEC_DISP_REP_SPACE_RCP", DWG_TYPE_AEC_DISP_REP_SPACE_RCP /*(1974)*/, _dwg_AEC_DISP_REP_SPACE_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_RCP) },	/* 1208 */
-  { "AEC_DISP_REP_SPACE_VOLUME", DWG_TYPE_AEC_DISP_REP_SPACE_VOLUME /*(1975)*/, _dwg_AEC_DISP_REP_SPACE_VOLUME_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_VOLUME) },	/* 1209 */
-  { "AEC_DISP_REP_STAIR", DWG_TYPE_AEC_DISP_REP_STAIR /*(1976)*/, _dwg_AEC_DISP_REP_STAIR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR) },	/* 1210 */
-  { "AEC_DISP_REP_STAIR_MODEL", DWG_TYPE_AEC_DISP_REP_STAIR_MODEL /*(1977)*/, _dwg_AEC_DISP_REP_STAIR_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_MODEL) },	/* 1211 */
-  { "AEC_DISP_REP_STAIR_PLAN", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN /*(1978)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN) },	/* 1212 */
-  { "AEC_DISP_REP_STAIR_PLAN_100", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_100 /*(1979)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_100) },	/* 1213 */
-  { "AEC_DISP_REP_STAIR_PLAN_50", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_50 /*(1980)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_50) },	/* 1214 */
-  { "AEC_DISP_REP_STAIR_PLAN_COMMON", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_COMMON /*(1981)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_COMMON) },	/* 1215 */
-  { "AEC_DISP_REP_STAIR_PLAN_OVERLAPPING", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING /*(1982)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING) },	/* 1216 */
-  { "AEC_DISP_REP_STAIR_RCP", DWG_TYPE_AEC_DISP_REP_STAIR_RCP /*(1983)*/, _dwg_AEC_DISP_REP_STAIR_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_RCP) },	/* 1217 */
-  { "AEC_DISP_REP_WALL", DWG_TYPE_AEC_DISP_REP_WALL /*(1984)*/, _dwg_AEC_DISP_REP_WALL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL) },	/* 1218 */
-  { "AEC_DISP_REP_WALL_GRAPH", DWG_TYPE_AEC_DISP_REP_WALL_GRAPH /*(1985)*/, _dwg_AEC_DISP_REP_WALL_GRAPH_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_GRAPH) },	/* 1219 */
-  { "AEC_DISP_REP_WALL_MODEL", DWG_TYPE_AEC_DISP_REP_WALL_MODEL /*(1986)*/, _dwg_AEC_DISP_REP_WALL_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_MODEL) },	/* 1220 */
-  { "AEC_DISP_REP_WALL_PLAN", DWG_TYPE_AEC_DISP_REP_WALL_PLAN /*(1987)*/, _dwg_AEC_DISP_REP_WALL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_PLAN) },	/* 1221 */
-  { "AEC_DISP_REP_WALL_RCP", DWG_TYPE_AEC_DISP_REP_WALL_RCP /*(1988)*/, _dwg_AEC_DISP_REP_WALL_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_RCP) },	/* 1222 */
-  { "AEC_DISP_REP_WALL_SCHEM", DWG_TYPE_AEC_DISP_REP_WALL_SCHEM /*(1989)*/, _dwg_AEC_DISP_REP_WALL_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_SCHEM) },	/* 1223 */
-  { "AEC_DISP_REP_WINDOW", DWG_TYPE_AEC_DISP_REP_WINDOW /*(1993)*/, _dwg_AEC_DISP_REP_WINDOW_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW) },	/* 1224 */
-  { "AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN /*(1994)*/, _dwg_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN) },	/* 1225 */
-  { "AEC_DISP_REP_WINDOW_ASSEMBLY", DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY /*(1990)*/, _dwg_AEC_DISP_REP_WINDOW_ASSEMBLY_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ASSEMBLY) },	/* 1226 */
-  { "AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL", DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL /*(1991)*/, _dwg_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL) },	/* 1227 */
-  { "AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN /*(1992)*/, _dwg_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN) },	/* 1228 */
-  { "AEC_DISP_REP_WINDOW_ELEV", DWG_TYPE_AEC_DISP_REP_WINDOW_ELEV /*(1995)*/, _dwg_AEC_DISP_REP_WINDOW_ELEV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ELEV) },	/* 1229 */
-  { "AEC_DISP_REP_WINDOW_MODEL", DWG_TYPE_AEC_DISP_REP_WINDOW_MODEL /*(1996)*/, _dwg_AEC_DISP_REP_WINDOW_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_MODEL) },	/* 1230 */
-  { "AEC_DISP_REP_WINDOW_NOMINAL", DWG_TYPE_AEC_DISP_REP_WINDOW_NOMINAL /*(1997)*/, _dwg_AEC_DISP_REP_WINDOW_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_NOMINAL) },	/* 1231 */
-  { "AEC_DISP_REP_WINDOW_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN /*(1998)*/, _dwg_AEC_DISP_REP_WINDOW_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_PLAN) },	/* 1232 */
-  { "AEC_DISP_REP_WINDOW_PLAN_100", DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN_100 /*(1999)*/, _dwg_AEC_DISP_REP_WINDOW_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_PLAN_100) },	/* 1233 */
-  { "AEC_DISP_REP_WINDOW_PLAN_50", DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN_50 /*(2000)*/, _dwg_AEC_DISP_REP_WINDOW_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_PLAN_50) },	/* 1234 */
-  { "AEC_DISP_REP_WINDOW_RCP", DWG_TYPE_AEC_DISP_REP_WINDOW_RCP /*(2001)*/, _dwg_AEC_DISP_REP_WINDOW_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_RCP) },	/* 1235 */
-  { "AEC_DISP_REP_WINDOW_SILL_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOW_SILL_PLAN /*(2002)*/, _dwg_AEC_DISP_REP_WINDOW_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_SILL_PLAN) },	/* 1236 */
-  { "AEC_DISP_REP_ZONE", DWG_TYPE_AEC_DISP_REP_ZONE /*(2003)*/, _dwg_AEC_DISP_REP_ZONE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ZONE) },	/* 1237 */
-  { "AEC_DISP_ROPS_RAILING_PLAN_100", DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_100 /*(2013)*/, _dwg_AEC_DISP_ROPS_RAILING_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_RAILING_PLAN_100) },	/* 1238 */
-  { "AEC_DISP_ROPS_RAILING_PLAN_50", DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_50 /*(2014)*/, _dwg_AEC_DISP_ROPS_RAILING_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_RAILING_PLAN_50) },	/* 1239 */
-  { "AEC_DISP_ROPS_RAILING_PLAN_COMMON", DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_COMMON /*(2015)*/, _dwg_AEC_DISP_ROPS_RAILING_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_RAILING_PLAN_COMMON) },	/* 1240 */
-  { "AEC_DISP_ROPS_STAIR_PLAN_100", DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_100 /*(2016)*/, _dwg_AEC_DISP_ROPS_STAIR_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_STAIR_PLAN_100) },	/* 1241 */
-  { "AEC_DISP_ROPS_STAIR_PLAN_50", DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_50 /*(2017)*/, _dwg_AEC_DISP_ROPS_STAIR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_STAIR_PLAN_50) },	/* 1242 */
-  { "AEC_DISP_ROPS_STAIR_PLAN_COMMON", DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_COMMON /*(2018)*/, _dwg_AEC_DISP_ROPS_STAIR_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_STAIR_PLAN_COMMON) },	/* 1243 */
-  { "AEC_DOOR", DWG_TYPE_AEC_DOOR /*(2019)*/, _dwg_AEC_DOOR_fields, sizeof (struct _dwg_entity_AEC_DOOR) },	/* 1244 */
-  { "AEC_DOOR_STYLE", DWG_TYPE_AEC_DOOR_STYLE /*(2020)*/, _dwg_AEC_DOOR_STYLE_fields, sizeof (struct _dwg_object_AEC_DOOR_STYLE) },	/* 1245 */
-  { "AEC_ENDCAP_STYLE", DWG_TYPE_AEC_ENDCAP_STYLE /*(2021)*/, _dwg_AEC_ENDCAP_STYLE_fields, sizeof (struct _dwg_object_AEC_ENDCAP_STYLE) },	/* 1246 */
-  { "AEC_ENTITY", DWG_TYPE_AEC_ENTITY /*(2022)*/, _dwg_AEC_ENTITY_fields, sizeof (struct _dwg_entity_AEC_ENTITY) },	/* 1247 */
-  { "AEC_ENT_REF", DWG_TYPE_AEC_ENT_REF /*(2023)*/, _dwg_AEC_ENT_REF_fields, sizeof (struct _dwg_entity_AEC_ENT_REF) },	/* 1248 */
-  { "AEC_FRAME_DEF", DWG_TYPE_AEC_FRAME_DEF /*(2024)*/, _dwg_AEC_FRAME_DEF_fields, sizeof (struct _dwg_object_AEC_FRAME_DEF) },	/* 1249 */
-  { "AEC_GEO", DWG_TYPE_AEC_GEO /*(2025)*/, _dwg_AEC_GEO_fields, sizeof (struct _dwg_entity_AEC_GEO) },	/* 1250 */
-  { "AEC_GRID_ASSEMBLY", DWG_TYPE_AEC_GRID_ASSEMBLY /*(2026)*/, _dwg_AEC_GRID_ASSEMBLY_fields, sizeof (struct _dwg_entity_AEC_GRID_ASSEMBLY) },	/* 1251 */
-  { "AEC_GRID_ASSEMBLY_STYLE", DWG_TYPE_AEC_GRID_ASSEMBLY_STYLE /*(2027)*/, _dwg_AEC_GRID_ASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AEC_GRID_ASSEMBLY_STYLE) },	/* 1252 */
-  { "AEC_LAYERKEY_STYLE", DWG_TYPE_AEC_LAYERKEY_STYLE /*(2028)*/, _dwg_AEC_LAYERKEY_STYLE_fields, sizeof (struct _dwg_object_AEC_LAYERKEY_STYLE) },	/* 1253 */
-  { "AEC_LAYOUT_CURVE", DWG_TYPE_AEC_LAYOUT_CURVE /*(2029)*/, _dwg_AEC_LAYOUT_CURVE_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_CURVE) },	/* 1254 */
-  { "AEC_LAYOUT_GRID2D", DWG_TYPE_AEC_LAYOUT_GRID2D /*(2030)*/, _dwg_AEC_LAYOUT_GRID2D_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_GRID2D) },	/* 1255 */
-  { "AEC_LAYOUT_GRID3D", DWG_TYPE_AEC_LAYOUT_GRID3D /*(2031)*/, _dwg_AEC_LAYOUT_GRID3D_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_GRID3D) },	/* 1256 */
-  { "AEC_LAYOUT_TOOL", DWG_TYPE_AEC_LAYOUT_TOOL /*(2032)*/, _dwg_AEC_LAYOUT_TOOL_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_TOOL) },	/* 1257 */
-  { "AEC_LIST_DEF", DWG_TYPE_AEC_LIST_DEF /*(2033)*/, _dwg_AEC_LIST_DEF_fields, sizeof (struct _dwg_object_AEC_LIST_DEF) },	/* 1258 */
-  { "AEC_LIST_ITEM", DWG_TYPE_AEC_LIST_ITEM /*(2034)*/, _dwg_AEC_LIST_ITEM_fields, sizeof (struct _dwg_object_AEC_LIST_ITEM) },	/* 1259 */
-  { "AEC_MASKBLOCK_DEF", DWG_TYPE_AEC_MASKBLOCK_DEF /*(2035)*/, _dwg_AEC_MASKBLOCK_DEF_fields, sizeof (struct _dwg_object_AEC_MASKBLOCK_DEF) },	/* 1260 */
-  { "AEC_MASKBLOCK_REF", DWG_TYPE_AEC_MASKBLOCK_REF /*(2036)*/, _dwg_AEC_MASKBLOCK_REF_fields, sizeof (struct _dwg_entity_AEC_MASKBLOCK_REF) },	/* 1261 */
-  { "AEC_MASS_ELEM", DWG_TYPE_AEC_MASS_ELEM /*(2037)*/, _dwg_AEC_MASS_ELEM_fields, sizeof (struct _dwg_entity_AEC_MASS_ELEM) },	/* 1262 */
-  { "AEC_MASS_ELEM_STYLE", DWG_TYPE_AEC_MASS_ELEM_STYLE /*(2038)*/, _dwg_AEC_MASS_ELEM_STYLE_fields, sizeof (struct _dwg_object_AEC_MASS_ELEM_STYLE) },	/* 1263 */
-  { "AEC_MASS_GROUP", DWG_TYPE_AEC_MASS_GROUP /*(2039)*/, _dwg_AEC_MASS_GROUP_fields, sizeof (struct _dwg_entity_AEC_MASS_GROUP) },	/* 1264 */
-  { "AEC_MATERIAL_DEF", DWG_TYPE_AEC_MATERIAL_DEF /*(2040)*/, _dwg_AEC_MATERIAL_DEF_fields, sizeof (struct _dwg_object_AEC_MATERIAL_DEF) },	/* 1265 */
-  { "AEC_MVBLOCK_DEF", DWG_TYPE_AEC_MVBLOCK_DEF /*(2041)*/, _dwg_AEC_MVBLOCK_DEF_fields, sizeof (struct _dwg_object_AEC_MVBLOCK_DEF) },	/* 1266 */
-  { "AEC_MVBLOCK_REF", DWG_TYPE_AEC_MVBLOCK_REF /*(2042)*/, _dwg_AEC_MVBLOCK_REF_fields, sizeof (struct _dwg_entity_AEC_MVBLOCK_REF) },	/* 1267 */
-  { "AEC_NOTIFICATION_TRACKER", DWG_TYPE_AEC_NOTIFICATION_TRACKER /*(2043)*/, NULL, 0 },	/* 1268 */
-  { "AEC_OBJECT", DWG_TYPE_AEC_OBJECT /*(2044)*/, _dwg_AEC_OBJECT_fields, sizeof (struct _dwg_object_AEC_OBJECT) },	/* 1269 */
-  { "AEC_OBJECT_GEOMETRY_VERSION_CONTAINER", DWG_TYPE_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER /*(2045)*/, _dwg_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER_fields, sizeof (struct _dwg_object_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER) },	/* 1270 */
-  { "AEC_OPENFILLER", DWG_TYPE_AEC_OPENFILLER /*(2046)*/, _dwg_AEC_OPENFILLER_fields, sizeof (struct _dwg_entity_AEC_OPENFILLER) },	/* 1271 */
-  { "AEC_OPENING", DWG_TYPE_AEC_OPENING /*(2047)*/, _dwg_AEC_OPENING_fields, sizeof (struct _dwg_entity_AEC_OPENING) },	/* 1272 */
-  { "AEC_OPENINGBASE", DWG_TYPE_AEC_OPENINGBASE /*(2048)*/, _dwg_AEC_OPENINGBASE_fields, sizeof (struct _dwg_entity_AEC_OPENINGBASE) },	/* 1273 */
-  { "AEC_POINT", DWG_TYPE_AEC_POINT /*(2049)*/, _dwg_AEC_POINT_fields, sizeof (struct _dwg_entity_AEC_POINT) },	/* 1274 */
-  { "AEC_POLYGON", DWG_TYPE_AEC_POLYGON /*(2050)*/, _dwg_AEC_POLYGON_fields, sizeof (struct _dwg_entity_AEC_POLYGON) },	/* 1275 */
-  { "AEC_POLYGON_STYLE", DWG_TYPE_AEC_POLYGON_STYLE /*(2051)*/, _dwg_AEC_POLYGON_STYLE_fields, sizeof (struct _dwg_object_AEC_POLYGON_STYLE) },	/* 1276 */
-  { "AEC_PROFILE_DEF", DWG_TYPE_AEC_PROFILE_DEF /*(2052)*/, _dwg_AEC_PROFILE_DEF_fields, sizeof (struct _dwg_object_AEC_PROFILE_DEF) },	/* 1277 */
-  { "AEC_PROPERTY_SET_DEF", DWG_TYPE_AEC_PROPERTY_SET_DEF /*(2053)*/, _dwg_AEC_PROPERTY_SET_DEF_fields, sizeof (struct _dwg_object_AEC_PROPERTY_SET_DEF) },	/* 1278 */
-  { "AEC_PROP_SET_OVERRIDE_CONTAINER", DWG_TYPE_AEC_PROP_SET_OVERRIDE_CONTAINER /*(2054)*/, _dwg_AEC_PROP_SET_OVERRIDE_CONTAINER_fields, sizeof (struct _dwg_object_AEC_PROP_SET_OVERRIDE_CONTAINER) },	/* 1279 */
-  { "AEC_RAILING", DWG_TYPE_AEC_RAILING /*(2055)*/, _dwg_AEC_RAILING_fields, sizeof (struct _dwg_entity_AEC_RAILING) },	/* 1280 */
-  { "AEC_RAILING_STYLE", DWG_TYPE_AEC_RAILING_STYLE /*(2056)*/, _dwg_AEC_RAILING_STYLE_fields, sizeof (struct _dwg_object_AEC_RAILING_STYLE) },	/* 1281 */
-  { "AEC_REFEDIT_STATUS_TRACKER", DWG_TYPE_AEC_REFEDIT_STATUS_TRACKER /*(2057)*/, NULL, 0 },	/* 1282 */
-  { "AEC_REF_DOC", DWG_TYPE_AEC_REF_DOC /*(2058)*/, _dwg_AEC_REF_DOC_fields, sizeof (struct _dwg_object_AEC_REF_DOC) },	/* 1283 */
-  { "AEC_ROOF", DWG_TYPE_AEC_ROOF /*(2059)*/, _dwg_AEC_ROOF_fields, sizeof (struct _dwg_entity_AEC_ROOF) },	/* 1284 */
-  { "AEC_ROOFSLAB", DWG_TYPE_AEC_ROOFSLAB /*(2060)*/, _dwg_AEC_ROOFSLAB_fields, sizeof (struct _dwg_entity_AEC_ROOFSLAB) },	/* 1285 */
-  { "AEC_ROOFSLABEDGE_STYLE", DWG_TYPE_AEC_ROOFSLABEDGE_STYLE /*(2061)*/, _dwg_AEC_ROOFSLABEDGE_STYLE_fields, sizeof (struct _dwg_object_AEC_ROOFSLABEDGE_STYLE) },	/* 1286 */
-  { "AEC_ROOFSLAB_STYLE", DWG_TYPE_AEC_ROOFSLAB_STYLE /*(2062)*/, _dwg_AEC_ROOFSLAB_STYLE_fields, sizeof (struct _dwg_object_AEC_ROOFSLAB_STYLE) },	/* 1287 */
-  { "AEC_SCHEDULE_DATA_FORMAT", DWG_TYPE_AEC_SCHEDULE_DATA_FORMAT /*(2063)*/, _dwg_AEC_SCHEDULE_DATA_FORMAT_fields, sizeof (struct _dwg_object_AEC_SCHEDULE_DATA_FORMAT) },	/* 1288 */
-  { "AEC_SCHEDULE_TABLE", DWG_TYPE_AEC_SCHEDULE_TABLE /*(2064)*/, _dwg_AEC_SCHEDULE_TABLE_fields, sizeof (struct _dwg_entity_AEC_SCHEDULE_TABLE) },	/* 1289 */
-  { "AEC_SCHEDULE_TABLE_STYLE", DWG_TYPE_AEC_SCHEDULE_TABLE_STYLE /*(2065)*/, _dwg_AEC_SCHEDULE_TABLE_STYLE_fields, sizeof (struct _dwg_object_AEC_SCHEDULE_TABLE_STYLE) },	/* 1290 */
-  { "AEC_SLAB", DWG_TYPE_AEC_SLAB /*(2066)*/, _dwg_AEC_SLAB_fields, sizeof (struct _dwg_entity_AEC_SLAB) },	/* 1291 */
-  { "AEC_SLABBASE", DWG_TYPE_AEC_SLABBASE /*(2067)*/, _dwg_AEC_SLABBASE_fields, sizeof (struct _dwg_entity_AEC_SLABBASE) },	/* 1292 */
-  { "AEC_SLABEDGE_STYLE", DWG_TYPE_AEC_SLABEDGE_STYLE /*(2068)*/, _dwg_AEC_SLABEDGE_STYLE_fields, sizeof (struct _dwg_object_AEC_SLABEDGE_STYLE) },	/* 1293 */
-  { "AEC_SLAB_STYLE", DWG_TYPE_AEC_SLAB_STYLE /*(2069)*/, _dwg_AEC_SLAB_STYLE_fields, sizeof (struct _dwg_object_AEC_SLAB_STYLE) },	/* 1294 */
-  { "AEC_SLICE", DWG_TYPE_AEC_SLICE /*(2070)*/, _dwg_AEC_SLICE_fields, sizeof (struct _dwg_entity_AEC_SLICE) },	/* 1295 */
-  { "AEC_SPACE", DWG_TYPE_AEC_SPACE /*(2071)*/, _dwg_AEC_SPACE_fields, sizeof (struct _dwg_entity_AEC_SPACE) },	/* 1296 */
-  { "AEC_SPACE_BOUNDARY", DWG_TYPE_AEC_SPACE_BOUNDARY /*(2072)*/, _dwg_AEC_SPACE_BOUNDARY_fields, sizeof (struct _dwg_entity_AEC_SPACE_BOUNDARY) },	/* 1297 */
-  { "AEC_SPACE_STYLES", DWG_TYPE_AEC_SPACE_STYLES /*(2073)*/, _dwg_AEC_SPACE_STYLES_fields, sizeof (struct _dwg_object_AEC_SPACE_STYLES) },	/* 1298 */
-  { "AEC_STAIR", DWG_TYPE_AEC_STAIR /*(2074)*/, _dwg_AEC_STAIR_fields, sizeof (struct _dwg_entity_AEC_STAIR) },	/* 1299 */
-  { "AEC_STAIR_STYLE", DWG_TYPE_AEC_STAIR_STYLE /*(2075)*/, _dwg_AEC_STAIR_STYLE_fields, sizeof (struct _dwg_object_AEC_STAIR_STYLE) },	/* 1300 */
-  { "AEC_STAIR_WINDER_STYLE", DWG_TYPE_AEC_STAIR_WINDER_STYLE /*(2076)*/, _dwg_AEC_STAIR_WINDER_STYLE_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_STYLE) },	/* 1301 */
-  { "AEC_STAIR_WINDER_TYPE", DWG_TYPE_AEC_STAIR_WINDER_TYPE /*(2077)*/, _dwg_AEC_STAIR_WINDER_TYPE_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE) },	/* 1302 */
-  { "AEC_STAIR_WINDER_TYPE_BALANCED", DWG_TYPE_AEC_STAIR_WINDER_TYPE_BALANCED /*(2078)*/, _dwg_AEC_STAIR_WINDER_TYPE_BALANCED_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE_BALANCED) },	/* 1303 */
-  { "AEC_STAIR_WINDER_TYPE_MANUAL", DWG_TYPE_AEC_STAIR_WINDER_TYPE_MANUAL /*(2079)*/, _dwg_AEC_STAIR_WINDER_TYPE_MANUAL_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE_MANUAL) },	/* 1304 */
-  { "AEC_STAIR_WINDER_TYPE_SINGLE_POINT", DWG_TYPE_AEC_STAIR_WINDER_TYPE_SINGLE_POINT /*(2080)*/, _dwg_AEC_STAIR_WINDER_TYPE_SINGLE_POINT_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE_SINGLE_POINT) },	/* 1305 */
-  { "AEC_STDSIZE_OPENINGS", DWG_TYPE_AEC_STDSIZE_OPENINGS /*(2081)*/, _dwg_AEC_STDSIZE_OPENINGS_fields, sizeof (struct _dwg_object_AEC_STDSIZE_OPENINGS) },	/* 1306 */
-  { "AEC_TEXT_NOTE", DWG_TYPE_AEC_TEXT_NOTE /*(2082)*/, _dwg_AEC_TEXT_NOTE_fields, sizeof (struct _dwg_object_AEC_TEXT_NOTE) },	/* 1307 */
-  { "AEC_VARS", DWG_TYPE_AEC_VARS /*(2083)*/, _dwg_AEC_VARS_fields, sizeof (struct _dwg_object_AEC_VARS) },	/* 1308 */
-  { "AEC_VARS_AECBBLDSRV", DWG_TYPE_AEC_VARS_AECBBLDSRV /*(2084)*/, NULL, 0 },	/* 1309 */
-  { "AEC_VARS_ARCHBASE", DWG_TYPE_AEC_VARS_ARCHBASE /*(2085)*/, _dwg_AEC_VARS_ARCHBASE_fields, sizeof (struct _dwg_object_AEC_VARS_ARCHBASE) },	/* 1310 */
-  { "AEC_VARS_DWG_SETUP", DWG_TYPE_AEC_VARS_DWG_SETUP /*(2086)*/, _dwg_AEC_VARS_DWG_SETUP_fields, sizeof (struct _dwg_object_AEC_VARS_DWG_SETUP) },	/* 1311 */
-  { "AEC_VARS_MUNICH", DWG_TYPE_AEC_VARS_MUNICH /*(2087)*/, _dwg_AEC_VARS_MUNICH_fields, sizeof (struct _dwg_object_AEC_VARS_MUNICH) },	/* 1312 */
-  { "AEC_VARS_STRUCTUREBASE", DWG_TYPE_AEC_VARS_STRUCTUREBASE /*(2088)*/, _dwg_AEC_VARS_STRUCTUREBASE_fields, sizeof (struct _dwg_object_AEC_VARS_STRUCTUREBASE) },	/* 1313 */
-  { "AEC_VOLUME_LAYOUT_TOOL", DWG_TYPE_AEC_VOLUME_LAYOUT_TOOL /*(2089)*/, _dwg_AEC_VOLUME_LAYOUT_TOOL_fields, sizeof (struct _dwg_entity_AEC_VOLUME_LAYOUT_TOOL) },	/* 1314 */
-  { "AEC_WALL", DWG_TYPE_AEC_WALL /*(2090)*/, _dwg_AEC_WALL_fields, sizeof (struct _dwg_entity_AEC_WALL) },	/* 1315 */
-  { "AEC_WALLMOD_STYLE", DWG_TYPE_AEC_WALLMOD_STYLE /*(2091)*/, _dwg_AEC_WALLMOD_STYLE_fields, sizeof (struct _dwg_object_AEC_WALLMOD_STYLE) },	/* 1316 */
-  { "AEC_WALL_STYLE", DWG_TYPE_AEC_WALL_STYLE /*(2092)*/, _dwg_AEC_WALL_STYLE_fields, sizeof (struct _dwg_object_AEC_WALL_STYLE) },	/* 1317 */
-  { "AEC_WINDOW", DWG_TYPE_AEC_WINDOW /*(2093)*/, _dwg_AEC_WINDOW_fields, sizeof (struct _dwg_entity_AEC_WINDOW) },	/* 1318 */
-  { "AEC_WINDOW_ASSEMBLY", DWG_TYPE_AEC_WINDOW_ASSEMBLY /*(2094)*/, _dwg_AEC_WINDOW_ASSEMBLY_fields, sizeof (struct _dwg_entity_AEC_WINDOW_ASSEMBLY) },	/* 1319 */
-  { "AEC_WINDOW_ASSEMBLY_STYLE", DWG_TYPE_AEC_WINDOW_ASSEMBLY_STYLE /*(2095)*/, _dwg_AEC_WINDOW_ASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AEC_WINDOW_ASSEMBLY_STYLE) },	/* 1320 */
-  { "AEC_WINDOW_STYLE", DWG_TYPE_AEC_WINDOW_STYLE /*(2096)*/, _dwg_AEC_WINDOW_STYLE_fields, sizeof (struct _dwg_object_AEC_WINDOW_STYLE) },	/* 1321 */
-  { "AEC_ZONE", DWG_TYPE_AEC_ZONE /*(2097)*/, _dwg_AEC_ZONE_fields, sizeof (struct _dwg_entity_AEC_ZONE) },	/* 1322 */
+  { "AC_AM_2D_XREF_MGR", DWG_TYPE_AC_AM_2D_XREF_MGR /*(1110)*/, _dwg_AC_AM_2D_XREF_MGR_fields, sizeof (struct _dwg_object_AC_AM_2D_XREF_MGR) },	/* 326 */
+  { "AC_AM_BASIC_VIEW", DWG_TYPE_AC_AM_BASIC_VIEW /*(1111)*/, _dwg_AC_AM_BASIC_VIEW_fields, sizeof (struct _dwg_object_AC_AM_BASIC_VIEW) },	/* 327 */
+  { "AC_AM_BASIC_VIEW_DEF", DWG_TYPE_AC_AM_BASIC_VIEW_DEF /*(1112)*/, _dwg_AC_AM_BASIC_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_BASIC_VIEW_DEF) },	/* 328 */
+  { "AC_AM_COMPLEX_HIDE_SITUATION", DWG_TYPE_AC_AM_COMPLEX_HIDE_SITUATION /*(1113)*/, _dwg_AC_AM_COMPLEX_HIDE_SITUATION_fields, sizeof (struct _dwg_object_AC_AM_COMPLEX_HIDE_SITUATION) },	/* 329 */
+  { "AC_AM_COMP_VIEW_DEF", DWG_TYPE_AC_AM_COMP_VIEW_DEF /*(1114)*/, _dwg_AC_AM_COMP_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_COMP_VIEW_DEF) },	/* 330 */
+  { "AC_AM_COMP_VIEW_INST", DWG_TYPE_AC_AM_COMP_VIEW_INST /*(1115)*/, _dwg_AC_AM_COMP_VIEW_INST_fields, sizeof (struct _dwg_object_AC_AM_COMP_VIEW_INST) },	/* 331 */
+  { "AC_AM_DETAIL_VIEW", DWG_TYPE_AC_AM_DETAIL_VIEW /*(1116)*/, _dwg_AC_AM_DETAIL_VIEW_fields, sizeof (struct _dwg_object_AC_AM_DETAIL_VIEW) },	/* 332 */
+  { "AC_AM_DETAIL_VIEW_DEF", DWG_TYPE_AC_AM_DETAIL_VIEW_DEF /*(1117)*/, _dwg_AC_AM_DETAIL_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_DETAIL_VIEW_DEF) },	/* 333 */
+  { "AC_AM_DIRTY_NODES", DWG_TYPE_AC_AM_DIRTY_NODES /*(1118)*/, NULL, 0 },	/* 334 */
+  { "AC_AM_HIDE_SITUATION", DWG_TYPE_AC_AM_HIDE_SITUATION /*(1119)*/, _dwg_AC_AM_HIDE_SITUATION_fields, sizeof (struct _dwg_object_AC_AM_HIDE_SITUATION) },	/* 335 */
+  { "AC_AM_MAPPER_CACHE", DWG_TYPE_AC_AM_MAPPER_CACHE /*(1120)*/, _dwg_AC_AM_MAPPER_CACHE_fields, sizeof (struct _dwg_object_AC_AM_MAPPER_CACHE) },	/* 336 */
+  { "AC_AM_MASTER_VIEW_DEF", DWG_TYPE_AC_AM_MASTER_VIEW_DEF /*(1121)*/, _dwg_AC_AM_MASTER_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_MASTER_VIEW_DEF) },	/* 337 */
+  { "AC_AM_MVD_DEP_MGR", DWG_TYPE_AC_AM_MVD_DEP_MGR /*(1122)*/, _dwg_AC_AM_MVD_DEP_MGR_fields, sizeof (struct _dwg_object_AC_AM_MVD_DEP_MGR) },	/* 338 */
+  { "AC_AM_OVERRIDE_FILTER", DWG_TYPE_AC_AM_OVERRIDE_FILTER /*(1123)*/, _dwg_AC_AM_OVERRIDE_FILTER_fields, sizeof (struct _dwg_object_AC_AM_OVERRIDE_FILTER) },	/* 339 */
+  { "AC_AM_PROPS_OVERRIDE", DWG_TYPE_AC_AM_PROPS_OVERRIDE /*(1124)*/, _dwg_AC_AM_PROPS_OVERRIDE_fields, sizeof (struct _dwg_object_AC_AM_PROPS_OVERRIDE) },	/* 340 */
+  { "AC_AM_SHAFT_HIDE_SITUATION", DWG_TYPE_AC_AM_SHAFT_HIDE_SITUATION /*(1125)*/, _dwg_AC_AM_SHAFT_HIDE_SITUATION_fields, sizeof (struct _dwg_object_AC_AM_SHAFT_HIDE_SITUATION) },	/* 341 */
+  { "AC_AM_STDP_VIEW_DEF", DWG_TYPE_AC_AM_STDP_VIEW_DEF /*(1126)*/, _dwg_AC_AM_STDP_VIEW_DEF_fields, sizeof (struct _dwg_object_AC_AM_STDP_VIEW_DEF) },	/* 342 */
+  { "AC_AM_TRANSFORM_GHOST", DWG_TYPE_AC_AM_TRANSFORM_GHOST /*(1127)*/, NULL, 0 },	/* 343 */
+  { "ADAPPL", DWG_TYPE_ADAPPL /*(1128)*/, NULL, 0 },	/* 344 */
+  { "AECC_ALIGNMENT", DWG_TYPE_AECC_ALIGNMENT /*(1129)*/, _dwg_AECC_ALIGNMENT_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT) },	/* 345 */
+  { "AECC_ALIGNMENT_CANT_LABEL_GROUP", DWG_TYPE_AECC_ALIGNMENT_CANT_LABEL_GROUP /*(1130)*/, _dwg_AECC_ALIGNMENT_CANT_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_CANT_LABEL_GROUP) },	/* 346 */
+  { "AECC_ALIGNMENT_CURVE_LABEL", DWG_TYPE_AECC_ALIGNMENT_CURVE_LABEL /*(1131)*/, _dwg_AECC_ALIGNMENT_CURVE_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_CURVE_LABEL) },	/* 347 */
+  { "AECC_ALIGNMENT_DESIGNSPEED_LABELING", DWG_TYPE_AECC_ALIGNMENT_DESIGNSPEED_LABELING /*(1132)*/, _dwg_AECC_ALIGNMENT_DESIGNSPEED_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_DESIGNSPEED_LABELING) },	/* 348 */
+  { "AECC_ALIGNMENT_DESIGN_CHECK_SET", DWG_TYPE_AECC_ALIGNMENT_DESIGN_CHECK_SET /*(1133)*/, _dwg_AECC_ALIGNMENT_DESIGN_CHECK_SET_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_DESIGN_CHECK_SET) },	/* 349 */
+  { "AECC_ALIGNMENT_GEOMPOINT_LABELING", DWG_TYPE_AECC_ALIGNMENT_GEOMPOINT_LABELING /*(1134)*/, _dwg_AECC_ALIGNMENT_GEOMPOINT_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_GEOMPOINT_LABELING) },	/* 350 */
+  { "AECC_ALIGNMENT_INDEXED_PI_LABEL", DWG_TYPE_AECC_ALIGNMENT_INDEXED_PI_LABEL /*(1135)*/, _dwg_AECC_ALIGNMENT_INDEXED_PI_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_INDEXED_PI_LABEL) },	/* 351 */
+  { "AECC_ALIGNMENT_LABELING", DWG_TYPE_AECC_ALIGNMENT_LABELING /*(1136)*/, _dwg_AECC_ALIGNMENT_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_LABELING) },	/* 352 */
+  { "AECC_ALIGNMENT_LABEL_SET", DWG_TYPE_AECC_ALIGNMENT_LABEL_SET /*(1137)*/, _dwg_AECC_ALIGNMENT_LABEL_SET_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_LABEL_SET) },	/* 353 */
+  { "AECC_ALIGNMENT_LABEL_SET_EXT", DWG_TYPE_AECC_ALIGNMENT_LABEL_SET_EXT /*(1138)*/, _dwg_AECC_ALIGNMENT_LABEL_SET_EXT_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_LABEL_SET_EXT) },	/* 354 */
+  { "AECC_ALIGNMENT_MINOR_STATION_LABELING", DWG_TYPE_AECC_ALIGNMENT_MINOR_STATION_LABELING /*(1139)*/, _dwg_AECC_ALIGNMENT_MINOR_STATION_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_MINOR_STATION_LABELING) },	/* 355 */
+  { "AECC_ALIGNMENT_PARCEL_NODE", DWG_TYPE_AECC_ALIGNMENT_PARCEL_NODE /*(1140)*/, _dwg_AECC_ALIGNMENT_PARCEL_NODE_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_PARCEL_NODE) },	/* 356 */
+  { "AECC_ALIGNMENT_PI_LABEL", DWG_TYPE_AECC_ALIGNMENT_PI_LABEL /*(1141)*/, _dwg_AECC_ALIGNMENT_PI_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_PI_LABEL) },	/* 357 */
+  { "AECC_ALIGNMENT_PI_LABELING", DWG_TYPE_AECC_ALIGNMENT_PI_LABELING /*(1142)*/, _dwg_AECC_ALIGNMENT_PI_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_PI_LABELING) },	/* 358 */
+  { "AECC_ALIGNMENT_SPIRAL_LABEL", DWG_TYPE_AECC_ALIGNMENT_SPIRAL_LABEL /*(1143)*/, _dwg_AECC_ALIGNMENT_SPIRAL_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_SPIRAL_LABEL) },	/* 359 */
+  { "AECC_ALIGNMENT_STAEQU_LABELING", DWG_TYPE_AECC_ALIGNMENT_STAEQU_LABELING /*(1144)*/, _dwg_AECC_ALIGNMENT_STAEQU_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_STAEQU_LABELING) },	/* 360 */
+  { "AECC_ALIGNMENT_STATION_LABELING", DWG_TYPE_AECC_ALIGNMENT_STATION_LABELING /*(1145)*/, _dwg_AECC_ALIGNMENT_STATION_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_STATION_LABELING) },	/* 361 */
+  { "AECC_ALIGNMENT_STYLE", DWG_TYPE_AECC_ALIGNMENT_STYLE /*(1146)*/, _dwg_AECC_ALIGNMENT_STYLE_fields, sizeof (struct _dwg_object_AECC_ALIGNMENT_STYLE) },	/* 362 */
+  { "AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP", DWG_TYPE_AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP /*(1147)*/, _dwg_AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_SUPERELEVATION_LABEL_GROUP) },	/* 363 */
+  { "AECC_ALIGNMENT_TABLE", DWG_TYPE_AECC_ALIGNMENT_TABLE /*(1148)*/, _dwg_AECC_ALIGNMENT_TABLE_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_TABLE) },	/* 364 */
+  { "AECC_ALIGNMENT_TANGENT_LABEL", DWG_TYPE_AECC_ALIGNMENT_TANGENT_LABEL /*(1149)*/, _dwg_AECC_ALIGNMENT_TANGENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_TANGENT_LABEL) },	/* 365 */
+  { "AECC_ALIGNMENT_VAGEOMPOINT_LABELING", DWG_TYPE_AECC_ALIGNMENT_VAGEOMPOINT_LABELING /*(1150)*/, _dwg_AECC_ALIGNMENT_VAGEOMPOINT_LABELING_fields, sizeof (struct _dwg_entity_AECC_ALIGNMENT_VAGEOMPOINT_LABELING) },	/* 366 */
+  { "AECC_ANNOTATION", DWG_TYPE_AECC_ANNOTATION /*(1151)*/, _dwg_AECC_ANNOTATION_fields, sizeof (struct _dwg_object_AECC_ANNOTATION) },	/* 367 */
+  { "AECC_APPURTENANCE", DWG_TYPE_AECC_APPURTENANCE /*(1152)*/, _dwg_AECC_APPURTENANCE_fields, sizeof (struct _dwg_entity_AECC_APPURTENANCE) },	/* 368 */
+  { "AECC_APPURTENANCE_LABEL", DWG_TYPE_AECC_APPURTENANCE_LABEL /*(1153)*/, _dwg_AECC_APPURTENANCE_LABEL_fields, sizeof (struct _dwg_entity_AECC_APPURTENANCE_LABEL) },	/* 369 */
+  { "AECC_APPURTENANCE_PROFILE_LABEL", DWG_TYPE_AECC_APPURTENANCE_PROFILE_LABEL /*(1154)*/, _dwg_AECC_APPURTENANCE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_APPURTENANCE_PROFILE_LABEL) },	/* 370 */
+  { "AECC_APPURTENANCE_STYLE", DWG_TYPE_AECC_APPURTENANCE_STYLE /*(1155)*/, _dwg_AECC_APPURTENANCE_STYLE_fields, sizeof (struct _dwg_object_AECC_APPURTENANCE_STYLE) },	/* 371 */
+  { "AECC_ASSEMBLY", DWG_TYPE_AECC_ASSEMBLY /*(1156)*/, _dwg_AECC_ASSEMBLY_fields, sizeof (struct _dwg_entity_AECC_ASSEMBLY) },	/* 372 */
+  { "AECC_ASSEMBLY_STYLE", DWG_TYPE_AECC_ASSEMBLY_STYLE /*(1157)*/, _dwg_AECC_ASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AECC_ASSEMBLY_STYLE) },	/* 373 */
+  { "AECC_AUTO_CORRIDOR_FEATURE_LINE", DWG_TYPE_AECC_AUTO_CORRIDOR_FEATURE_LINE /*(1158)*/, _dwg_AECC_AUTO_CORRIDOR_FEATURE_LINE_fields, sizeof (struct _dwg_entity_AECC_AUTO_CORRIDOR_FEATURE_LINE) },	/* 374 */
+  { "AECC_AUTO_FEATURE_LABELING", DWG_TYPE_AECC_AUTO_FEATURE_LABELING /*(1159)*/, _dwg_AECC_AUTO_FEATURE_LABELING_fields, sizeof (struct _dwg_entity_AECC_AUTO_FEATURE_LABELING) },	/* 375 */
+  { "AECC_AUTO_FEATURE_LINE", DWG_TYPE_AECC_AUTO_FEATURE_LINE /*(1160)*/, _dwg_AECC_AUTO_FEATURE_LINE_fields, sizeof (struct _dwg_entity_AECC_AUTO_FEATURE_LINE) },	/* 376 */
+  { "AECC_BAND_STYLE", DWG_TYPE_AECC_BAND_STYLE /*(1161)*/, _dwg_AECC_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_BAND_STYLE) },	/* 377 */
+  { "AECC_BAND_STYLE_SET", DWG_TYPE_AECC_BAND_STYLE_SET /*(1162)*/, _dwg_AECC_BAND_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_BAND_STYLE_SET) },	/* 378 */
+  { "AECC_BUILDING_SITE_STYLE", DWG_TYPE_AECC_BUILDING_SITE_STYLE /*(1163)*/, _dwg_AECC_BUILDING_SITE_STYLE_fields, sizeof (struct _dwg_object_AECC_BUILDING_SITE_STYLE) },	/* 379 */
+  { "AECC_CANT_BAND_LABELGROUP", DWG_TYPE_AECC_CANT_BAND_LABELGROUP /*(1164)*/, _dwg_AECC_CANT_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_CANT_BAND_LABELGROUP) },	/* 380 */
+  { "AECC_CANT_DIAGRAM_VIEW", DWG_TYPE_AECC_CANT_DIAGRAM_VIEW /*(1165)*/, _dwg_AECC_CANT_DIAGRAM_VIEW_fields, sizeof (struct _dwg_entity_AECC_CANT_DIAGRAM_VIEW) },	/* 381 */
+  { "AECC_CANT_DIAGRAM_VIEW_STYLE", DWG_TYPE_AECC_CANT_DIAGRAM_VIEW_STYLE /*(1166)*/, _dwg_AECC_CANT_DIAGRAM_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_CANT_DIAGRAM_VIEW_STYLE) },	/* 382 */
+  { "AECC_CATCHMENT_STYLE", DWG_TYPE_AECC_CATCHMENT_STYLE /*(1167)*/, _dwg_AECC_CATCHMENT_STYLE_fields, sizeof (struct _dwg_object_AECC_CATCHMENT_STYLE) },	/* 383 */
+  { "AECC_CIVILBASESTATE", DWG_TYPE_AECC_CIVILBASESTATE /*(1168)*/, _dwg_AECC_CIVILBASESTATE_fields, sizeof (struct _dwg_entity_AECC_CIVILBASESTATE) },	/* 384 */
+  { "AECC_CIVIL_VIEWPORT_CONFIG", DWG_TYPE_AECC_CIVIL_VIEWPORT_CONFIG /*(1169)*/, _dwg_AECC_CIVIL_VIEWPORT_CONFIG_fields, sizeof (struct _dwg_object_AECC_CIVIL_VIEWPORT_CONFIG) },	/* 385 */
+  { "AECC_CLASS_FOLDER_NODE", DWG_TYPE_AECC_CLASS_FOLDER_NODE /*(1170)*/, _dwg_AECC_CLASS_FOLDER_NODE_fields, sizeof (struct _dwg_object_AECC_CLASS_FOLDER_NODE) },	/* 386 */
+  { "AECC_CLASS_NODE", DWG_TYPE_AECC_CLASS_NODE /*(1171)*/, _dwg_AECC_CLASS_NODE_fields, sizeof (struct _dwg_object_AECC_CLASS_NODE) },	/* 387 */
+  { "AECC_COGO_BAND_LABELGROUP", DWG_TYPE_AECC_COGO_BAND_LABELGROUP /*(1172)*/, _dwg_AECC_COGO_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_COGO_BAND_LABELGROUP) },	/* 388 */
+  { "AECC_COGO_POINT", DWG_TYPE_AECC_COGO_POINT /*(1173)*/, _dwg_AECC_COGO_POINT_fields, sizeof (struct _dwg_entity_AECC_COGO_POINT) },	/* 389 */
+  { "AECC_CONTOUR", DWG_TYPE_AECC_CONTOUR /*(1174)*/, _dwg_AECC_CONTOUR_fields, sizeof (struct _dwg_entity_AECC_CONTOUR) },	/* 390 */
+  { "AECC_CONTOURVIEW", DWG_TYPE_AECC_CONTOURVIEW /*(1175)*/, _dwg_AECC_CONTOURVIEW_fields, sizeof (struct _dwg_object_AECC_CONTOURVIEW) },	/* 391 */
+  { "AECC_CONTOUR_STYLE", DWG_TYPE_AECC_CONTOUR_STYLE /*(1176)*/, _dwg_AECC_CONTOUR_STYLE_fields, sizeof (struct _dwg_object_AECC_CONTOUR_STYLE) },	/* 392 */
+  { "AECC_CORRIDOR", DWG_TYPE_AECC_CORRIDOR /*(1177)*/, _dwg_AECC_CORRIDOR_fields, sizeof (struct _dwg_entity_AECC_CORRIDOR) },	/* 393 */
+  { "AECC_CORRIDOR_STYLE", DWG_TYPE_AECC_CORRIDOR_STYLE /*(1178)*/, _dwg_AECC_CORRIDOR_STYLE_fields, sizeof (struct _dwg_object_AECC_CORRIDOR_STYLE) },	/* 394 */
+  { "AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL /*(1179)*/, _dwg_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL) },	/* 395 */
+  { "AECC_CROSSING__PIPE_PROFILE_LABEL", DWG_TYPE_AECC_CROSSING__PIPE_PROFILE_LABEL /*(1180)*/, _dwg_AECC_CROSSING__PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_CROSSING__PIPE_PROFILE_LABEL) },	/* 396 */
+  { "AECC_CSV_VIEWPORT_CONFIG", DWG_TYPE_AECC_CSV_VIEWPORT_CONFIG /*(1181)*/, _dwg_AECC_CSV_VIEWPORT_CONFIG_fields, sizeof (struct _dwg_object_AECC_CSV_VIEWPORT_CONFIG) },	/* 397 */
+  { "AECC_CURVE_TABLE", DWG_TYPE_AECC_CURVE_TABLE /*(1182)*/, _dwg_AECC_CURVE_TABLE_fields, sizeof (struct _dwg_entity_AECC_CURVE_TABLE) },	/* 398 */
+  { "AECC_DBMARKER_STYLE_BLOCK_MAP", DWG_TYPE_AECC_DBMARKER_STYLE_BLOCK_MAP /*(1183)*/, _dwg_AECC_DBMARKER_STYLE_BLOCK_MAP_fields, sizeof (struct _dwg_object_AECC_DBMARKER_STYLE_BLOCK_MAP) },	/* 399 */
+  { "AECC_DB_CFDBDATA", DWG_TYPE_AECC_DB_CFDBDATA /*(1184)*/, _dwg_AECC_DB_CFDBDATA_fields, sizeof (struct _dwg_object_AECC_DB_CFDBDATA) },	/* 400 */
+  { "AECC_DB_CFDB_BOUNDED_VOL_SURFACE", DWG_TYPE_AECC_DB_CFDB_BOUNDED_VOL_SURFACE /*(1185)*/, _dwg_AECC_DB_CFDB_BOUNDED_VOL_SURFACE_fields, sizeof (struct _dwg_object_AECC_DB_CFDB_BOUNDED_VOL_SURFACE) },	/* 401 */
+  { "AECC_DB_CFDB_VOLUME_SET", DWG_TYPE_AECC_DB_CFDB_VOLUME_SET /*(1186)*/, _dwg_AECC_DB_CFDB_VOLUME_SET_fields, sizeof (struct _dwg_object_AECC_DB_CFDB_VOLUME_SET) },	/* 402 */
+  { "AECC_DB_CFDB_VOLUME_SURFACE", DWG_TYPE_AECC_DB_CFDB_VOLUME_SURFACE /*(1187)*/, _dwg_AECC_DB_CFDB_VOLUME_SURFACE_fields, sizeof (struct _dwg_object_AECC_DB_CFDB_VOLUME_SURFACE) },	/* 403 */
+  { "AECC_DB_FIXED_ARC_HLPT", DWG_TYPE_AECC_DB_FIXED_ARC_HLPT /*(1188)*/, _dwg_AECC_DB_FIXED_ARC_HLPT_fields, sizeof (struct _dwg_object_AECC_DB_FIXED_ARC_HLPT) },	/* 404 */
+  { "AECC_DB_FIXED_PARABOLA_HLPT", DWG_TYPE_AECC_DB_FIXED_PARABOLA_HLPT /*(1189)*/, _dwg_AECC_DB_FIXED_PARABOLA_HLPT_fields, sizeof (struct _dwg_object_AECC_DB_FIXED_PARABOLA_HLPT) },	/* 405 */
+  { "AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK", DWG_TYPE_AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK /*(1190)*/, _dwg_AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK_fields, sizeof (struct _dwg_object_AECC_DB_FIXED_PARABOLA_HLPTPATSPEAK) },	/* 406 */
+  { "AECC_DB_FLOAT_TANGENT_GRADELEN", DWG_TYPE_AECC_DB_FLOAT_TANGENT_GRADELEN /*(1191)*/, _dwg_AECC_DB_FLOAT_TANGENT_GRADELEN_fields, sizeof (struct _dwg_object_AECC_DB_FLOAT_TANGENT_GRADELEN) },	/* 407 */
+  { "AECC_DICT_RECORD", DWG_TYPE_AECC_DICT_RECORD /*(1192)*/, _dwg_AECC_DICT_RECORD_fields, sizeof (struct _dwg_object_AECC_DICT_RECORD) },	/* 408 */
+  { "AECC_DISP_REP", DWG_TYPE_AECC_DISP_REP /*(1193)*/, _dwg_AECC_DISP_REP_fields, sizeof (struct _dwg_object_AECC_DISP_REP) },	/* 409 */
+  { "AECC_DISP_REP_ALIGNMENT", DWG_TYPE_AECC_DISP_REP_ALIGNMENT /*(1194)*/, _dwg_AECC_DISP_REP_ALIGNMENT_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT) },	/* 410 */
+  { "AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP /*(1195)*/, _dwg_AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP) },	/* 411 */
+  { "AECC_DISP_REP_ALIGNMENT_CSV", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_CSV /*(1196)*/, _dwg_AECC_DISP_REP_ALIGNMENT_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_CSV) },	/* 412 */
+  { "AECC_DISP_REP_ALIGNMENT_CURVE_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_CURVE_LABEL /*(1197)*/, _dwg_AECC_DISP_REP_ALIGNMENT_CURVE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_CURVE_LABEL) },	/* 413 */
+  { "AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP /*(1198)*/, _dwg_AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP) },	/* 414 */
+  { "AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP /*(1199)*/, _dwg_AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP) },	/* 415 */
+  { "AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL /*(1200)*/, _dwg_AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL) },	/* 416 */
+  { "AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP /*(1201)*/, _dwg_AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP) },	/* 417 */
+  { "AECC_DISP_REP_ALIGNMENT_PI_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_PI_LABEL /*(1202)*/, _dwg_AECC_DISP_REP_ALIGNMENT_PI_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_PI_LABEL) },	/* 418 */
+  { "AECC_DISP_REP_ALIGNMENT_PI_LABELING", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_PI_LABELING /*(1203)*/, _dwg_AECC_DISP_REP_ALIGNMENT_PI_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_PI_LABELING) },	/* 419 */
+  { "AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL /*(1204)*/, _dwg_AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL) },	/* 420 */
+  { "AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP /*(1205)*/, _dwg_AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP) },	/* 421 */
+  { "AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP /*(1206)*/, _dwg_AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP) },	/* 422 */
+  { "AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL /*(1207)*/, _dwg_AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL) },	/* 423 */
+  { "AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP /*(1208)*/, _dwg_AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP) },	/* 424 */
+  { "AECC_DISP_REP_ALIGNMENT_TABLE", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_TABLE /*(1209)*/, _dwg_AECC_DISP_REP_ALIGNMENT_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_TABLE) },	/* 425 */
+  { "AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL /*(1210)*/, _dwg_AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL) },	/* 426 */
+  { "AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING", DWG_TYPE_AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING /*(1211)*/, _dwg_AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING) },	/* 427 */
+  { "AECC_DISP_REP_APPURTENANCE", DWG_TYPE_AECC_DISP_REP_APPURTENANCE /*(1212)*/, _dwg_AECC_DISP_REP_APPURTENANCE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE) },	/* 428 */
+  { "AECC_DISP_REP_APPURTENANCE_CSV", DWG_TYPE_AECC_DISP_REP_APPURTENANCE_CSV /*(1213)*/, _dwg_AECC_DISP_REP_APPURTENANCE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE_CSV) },	/* 429 */
+  { "AECC_DISP_REP_APPURTENANCE_LABELING", DWG_TYPE_AECC_DISP_REP_APPURTENANCE_LABELING /*(1214)*/, _dwg_AECC_DISP_REP_APPURTENANCE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE_LABELING) },	/* 430 */
+  { "AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING /*(1215)*/, _dwg_AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING) },	/* 431 */
+  { "AECC_DISP_REP_ASSEMBLY", DWG_TYPE_AECC_DISP_REP_ASSEMBLY /*(1216)*/, _dwg_AECC_DISP_REP_ASSEMBLY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_ASSEMBLY) },	/* 432 */
+  { "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE", DWG_TYPE_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE /*(1217)*/, _dwg_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE) },	/* 433 */
+  { "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE", DWG_TYPE_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE /*(1218)*/, _dwg_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE) },	/* 434 */
+  { "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION", DWG_TYPE_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION /*(1219)*/, _dwg_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION) },	/* 435 */
+  { "AECC_DISP_REP_AUTO_FEATURE_LINE", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE /*(1220)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE) },	/* 436 */
+  { "AECC_DISP_REP_AUTO_FEATURE_LINE_CSV", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE_CSV /*(1221)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE_CSV) },	/* 437 */
+  { "AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE /*(1222)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE) },	/* 438 */
+  { "AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION", DWG_TYPE_AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION /*(1223)*/, _dwg_AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION) },	/* 439 */
+  { "AECC_DISP_REP_BUILDINGSITE", DWG_TYPE_AECC_DISP_REP_BUILDINGSITE /*(1224)*/, _dwg_AECC_DISP_REP_BUILDINGSITE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_BUILDINGSITE) },	/* 440 */
+  { "AECC_DISP_REP_BUILDINGUTIL_CONNECTOR", DWG_TYPE_AECC_DISP_REP_BUILDINGUTIL_CONNECTOR /*(1225)*/, _dwg_AECC_DISP_REP_BUILDINGUTIL_CONNECTOR_fields, sizeof (struct _dwg_object_AECC_DISP_REP_BUILDINGUTIL_CONNECTOR) },	/* 441 */
+  { "AECC_DISP_REP_CANT_DIAGRAM_VIEW", DWG_TYPE_AECC_DISP_REP_CANT_DIAGRAM_VIEW /*(1226)*/, _dwg_AECC_DISP_REP_CANT_DIAGRAM_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CANT_DIAGRAM_VIEW) },	/* 442 */
+  { "AECC_DISP_REP_CATCHMENT_AREA", DWG_TYPE_AECC_DISP_REP_CATCHMENT_AREA /*(1227)*/, _dwg_AECC_DISP_REP_CATCHMENT_AREA_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CATCHMENT_AREA) },	/* 443 */
+  { "AECC_DISP_REP_CATCHMENT_AREA_LABEL", DWG_TYPE_AECC_DISP_REP_CATCHMENT_AREA_LABEL /*(1228)*/, _dwg_AECC_DISP_REP_CATCHMENT_AREA_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CATCHMENT_AREA_LABEL) },	/* 444 */
+  { "AECC_DISP_REP_CORRIDOR", DWG_TYPE_AECC_DISP_REP_CORRIDOR /*(1229)*/, _dwg_AECC_DISP_REP_CORRIDOR_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CORRIDOR) },	/* 445 */
+  { "AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING /*(1230)*/, _dwg_AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING) },	/* 446 */
+  { "AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING /*(1231)*/, _dwg_AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING) },	/* 447 */
+  { "AECC_DISP_REP_CSVSTATIONSLIDER", DWG_TYPE_AECC_DISP_REP_CSVSTATIONSLIDER /*(1232)*/, _dwg_AECC_DISP_REP_CSVSTATIONSLIDER_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CSVSTATIONSLIDER) },	/* 448 */
+  { "AECC_DISP_REP_CURVE_TABLE", DWG_TYPE_AECC_DISP_REP_CURVE_TABLE /*(1233)*/, _dwg_AECC_DISP_REP_CURVE_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_CURVE_TABLE) },	/* 449 */
+  { "AECC_DISP_REP_FACE", DWG_TYPE_AECC_DISP_REP_FACE /*(1234)*/, _dwg_AECC_DISP_REP_FACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FACE) },	/* 450 */
+  { "AECC_DISP_REP_FEATURE", DWG_TYPE_AECC_DISP_REP_FEATURE /*(1235)*/, _dwg_AECC_DISP_REP_FEATURE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE) },	/* 451 */
+  { "AECC_DISP_REP_FEATURE_LABEL", DWG_TYPE_AECC_DISP_REP_FEATURE_LABEL /*(1236)*/, _dwg_AECC_DISP_REP_FEATURE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LABEL) },	/* 452 */
+  { "AECC_DISP_REP_FEATURE_LINE", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE /*(1237)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE) },	/* 453 */
+  { "AECC_DISP_REP_FEATURE_LINE_CSV", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE_CSV /*(1238)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE_CSV) },	/* 454 */
+  { "AECC_DISP_REP_FEATURE_LINE_PROFILE", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE_PROFILE /*(1239)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE_PROFILE) },	/* 455 */
+  { "AECC_DISP_REP_FEATURE_LINE_SECTION", DWG_TYPE_AECC_DISP_REP_FEATURE_LINE_SECTION /*(1240)*/, _dwg_AECC_DISP_REP_FEATURE_LINE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FEATURE_LINE_SECTION) },	/* 456 */
+  { "AECC_DISP_REP_FITTING", DWG_TYPE_AECC_DISP_REP_FITTING /*(1241)*/, _dwg_AECC_DISP_REP_FITTING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING) },	/* 457 */
+  { "AECC_DISP_REP_FITTING_CSV", DWG_TYPE_AECC_DISP_REP_FITTING_CSV /*(1242)*/, _dwg_AECC_DISP_REP_FITTING_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING_CSV) },	/* 458 */
+  { "AECC_DISP_REP_FITTING_LABELING", DWG_TYPE_AECC_DISP_REP_FITTING_LABELING /*(1243)*/, _dwg_AECC_DISP_REP_FITTING_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING_LABELING) },	/* 459 */
+  { "AECC_DISP_REP_FITTING_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_FITTING_PROFILE_LABELING /*(1244)*/, _dwg_AECC_DISP_REP_FITTING_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FITTING_PROFILE_LABELING) },	/* 460 */
+  { "AECC_DISP_REP_FLOW_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_FLOW_SEGMENT_LABEL /*(1245)*/, _dwg_AECC_DISP_REP_FLOW_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_FLOW_SEGMENT_LABEL) },	/* 461 */
+  { "AECC_DISP_REP_GENERAL_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_GENERAL_SEGMENT_LABEL /*(1246)*/, _dwg_AECC_DISP_REP_GENERAL_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GENERAL_SEGMENT_LABEL) },	/* 462 */
+  { "AECC_DISP_REP_GRADING", DWG_TYPE_AECC_DISP_REP_GRADING /*(1247)*/, _dwg_AECC_DISP_REP_GRADING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRADING) },	/* 463 */
+  { "AECC_DISP_REP_GRAPH", DWG_TYPE_AECC_DISP_REP_GRAPH /*(1248)*/, _dwg_AECC_DISP_REP_GRAPH_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRAPH) },	/* 464 */
+  { "AECC_DISP_REP_GRAPHPROFILE_NETWORKPART", DWG_TYPE_AECC_DISP_REP_GRAPHPROFILE_NETWORKPART /*(1249)*/, _dwg_AECC_DISP_REP_GRAPHPROFILE_NETWORKPART_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRAPHPROFILE_NETWORKPART) },	/* 465 */
+  { "AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART", DWG_TYPE_AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART /*(1250)*/, _dwg_AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART) },	/* 466 */
+  { "AECC_DISP_REP_GRID_SURFACE", DWG_TYPE_AECC_DISP_REP_GRID_SURFACE /*(1251)*/, _dwg_AECC_DISP_REP_GRID_SURFACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRID_SURFACE) },	/* 467 */
+  { "AECC_DISP_REP_GRID_SURFACE_CSV", DWG_TYPE_AECC_DISP_REP_GRID_SURFACE_CSV /*(1252)*/, _dwg_AECC_DISP_REP_GRID_SURFACE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_GRID_SURFACE_CSV) },	/* 468 */
+  { "AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP /*(1253)*/, _dwg_AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP) },	/* 469 */
+  { "AECC_DISP_REP_HYDRO_REGION", DWG_TYPE_AECC_DISP_REP_HYDRO_REGION /*(1254)*/, _dwg_AECC_DISP_REP_HYDRO_REGION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_HYDRO_REGION) },	/* 470 */
+  { "AECC_DISP_REP_INTERFERENCE_CHECK", DWG_TYPE_AECC_DISP_REP_INTERFERENCE_CHECK /*(1255)*/, _dwg_AECC_DISP_REP_INTERFERENCE_CHECK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERFERENCE_CHECK) },	/* 471 */
+  { "AECC_DISP_REP_INTERFERENCE_PART", DWG_TYPE_AECC_DISP_REP_INTERFERENCE_PART /*(1256)*/, _dwg_AECC_DISP_REP_INTERFERENCE_PART_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERFERENCE_PART) },	/* 472 */
+  { "AECC_DISP_REP_INTERFERENCE_PART_SECTION", DWG_TYPE_AECC_DISP_REP_INTERFERENCE_PART_SECTION /*(1257)*/, _dwg_AECC_DISP_REP_INTERFERENCE_PART_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERFERENCE_PART_SECTION) },	/* 473 */
+  { "AECC_DISP_REP_INTERSECTION", DWG_TYPE_AECC_DISP_REP_INTERSECTION /*(1258)*/, _dwg_AECC_DISP_REP_INTERSECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERSECTION) },	/* 474 */
+  { "AECC_DISP_REP_INTERSECTION_LOCATION_LABELING", DWG_TYPE_AECC_DISP_REP_INTERSECTION_LOCATION_LABELING /*(1259)*/, _dwg_AECC_DISP_REP_INTERSECTION_LOCATION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_INTERSECTION_LOCATION_LABELING) },	/* 475 */
+  { "AECC_DISP_REP_LABELING", DWG_TYPE_AECC_DISP_REP_LABELING /*(1260)*/, _dwg_AECC_DISP_REP_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LABELING) },	/* 476 */
+  { "AECC_DISP_REP_LEGEND_TABLE", DWG_TYPE_AECC_DISP_REP_LEGEND_TABLE /*(1261)*/, _dwg_AECC_DISP_REP_LEGEND_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LEGEND_TABLE) },	/* 477 */
+  { "AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL", DWG_TYPE_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL /*(1262)*/, _dwg_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL) },	/* 478 */
+  { "AECC_DISP_REP_LINE_TABLE", DWG_TYPE_AECC_DISP_REP_LINE_TABLE /*(1263)*/, _dwg_AECC_DISP_REP_LINE_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LINE_TABLE) },	/* 479 */
+  { "AECC_DISP_REP_LOTLINE_CSV", DWG_TYPE_AECC_DISP_REP_LOTLINE_CSV /*(1264)*/, _dwg_AECC_DISP_REP_LOTLINE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_LOTLINE_CSV) },	/* 480 */
+  { "AECC_DISP_REP_MASSHAULLINE", DWG_TYPE_AECC_DISP_REP_MASSHAULLINE /*(1265)*/, _dwg_AECC_DISP_REP_MASSHAULLINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MASSHAULLINE) },	/* 481 */
+  { "AECC_DISP_REP_MASS_HAUL_VIEW", DWG_TYPE_AECC_DISP_REP_MASS_HAUL_VIEW /*(1266)*/, _dwg_AECC_DISP_REP_MASS_HAUL_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MASS_HAUL_VIEW) },	/* 482 */
+  { "AECC_DISP_REP_MATCHLINE_LABELING", DWG_TYPE_AECC_DISP_REP_MATCHLINE_LABELING /*(1267)*/, _dwg_AECC_DISP_REP_MATCHLINE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MATCHLINE_LABELING) },	/* 483 */
+  { "AECC_DISP_REP_MATCH_LINE", DWG_TYPE_AECC_DISP_REP_MATCH_LINE /*(1268)*/, _dwg_AECC_DISP_REP_MATCH_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MATCH_LINE) },	/* 484 */
+  { "AECC_DISP_REP_MATERIAL_SECTION", DWG_TYPE_AECC_DISP_REP_MATERIAL_SECTION /*(1269)*/, _dwg_AECC_DISP_REP_MATERIAL_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_MATERIAL_SECTION) },	/* 485 */
+  { "AECC_DISP_REP_NETWORK", DWG_TYPE_AECC_DISP_REP_NETWORK /*(1270)*/, _dwg_AECC_DISP_REP_NETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_NETWORK) },	/* 486 */
+  { "AECC_DISP_REP_NOTE_LABEL", DWG_TYPE_AECC_DISP_REP_NOTE_LABEL /*(1271)*/, _dwg_AECC_DISP_REP_NOTE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_NOTE_LABEL) },	/* 487 */
+  { "AECC_DISP_REP_OFFSET_ELEV_LABEL", DWG_TYPE_AECC_DISP_REP_OFFSET_ELEV_LABEL /*(1272)*/, _dwg_AECC_DISP_REP_OFFSET_ELEV_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_OFFSET_ELEV_LABEL) },	/* 488 */
+  { "AECC_DISP_REP_PARCEL_BOUNDARY", DWG_TYPE_AECC_DISP_REP_PARCEL_BOUNDARY /*(1273)*/, _dwg_AECC_DISP_REP_PARCEL_BOUNDARY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_BOUNDARY) },	/* 489 */
+  { "AECC_DISP_REP_PARCEL_FACE_LABEL", DWG_TYPE_AECC_DISP_REP_PARCEL_FACE_LABEL /*(1274)*/, _dwg_AECC_DISP_REP_PARCEL_FACE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_FACE_LABEL) },	/* 490 */
+  { "AECC_DISP_REP_PARCEL_SEGMENT", DWG_TYPE_AECC_DISP_REP_PARCEL_SEGMENT /*(1275)*/, _dwg_AECC_DISP_REP_PARCEL_SEGMENT_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_SEGMENT) },	/* 491 */
+  { "AECC_DISP_REP_PARCEL_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_PARCEL_SEGMENT_LABEL /*(1276)*/, _dwg_AECC_DISP_REP_PARCEL_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_SEGMENT_LABEL) },	/* 492 */
+  { "AECC_DISP_REP_PARCEL_SEGMENT_TABLE", DWG_TYPE_AECC_DISP_REP_PARCEL_SEGMENT_TABLE /*(1277)*/, _dwg_AECC_DISP_REP_PARCEL_SEGMENT_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_SEGMENT_TABLE) },	/* 493 */
+  { "AECC_DISP_REP_PARCEL_TABLE", DWG_TYPE_AECC_DISP_REP_PARCEL_TABLE /*(1278)*/, _dwg_AECC_DISP_REP_PARCEL_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PARCEL_TABLE) },	/* 494 */
+  { "AECC_DISP_REP_PIPE", DWG_TYPE_AECC_DISP_REP_PIPE /*(1279)*/, _dwg_AECC_DISP_REP_PIPE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE) },	/* 495 */
+  { "AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP /*(1280)*/, _dwg_AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP) },	/* 496 */
+  { "AECC_DISP_REP_PIPE_CSV", DWG_TYPE_AECC_DISP_REP_PIPE_CSV /*(1281)*/, _dwg_AECC_DISP_REP_PIPE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_CSV) },	/* 497 */
+  { "AECC_DISP_REP_PIPE_LABELING", DWG_TYPE_AECC_DISP_REP_PIPE_LABELING /*(1282)*/, _dwg_AECC_DISP_REP_PIPE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_LABELING) },	/* 498 */
+  { "AECC_DISP_REP_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_PIPE_PROFILE_LABELING /*(1283)*/, _dwg_AECC_DISP_REP_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_PROFILE_LABELING) },	/* 499 */
+  { "AECC_DISP_REP_PIPE_SECTION_LABELING", DWG_TYPE_AECC_DISP_REP_PIPE_SECTION_LABELING /*(1284)*/, _dwg_AECC_DISP_REP_PIPE_SECTION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_SECTION_LABELING) },	/* 500 */
+  { "AECC_DISP_REP_PIPE_TABLE", DWG_TYPE_AECC_DISP_REP_PIPE_TABLE /*(1285)*/, _dwg_AECC_DISP_REP_PIPE_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PIPE_TABLE) },	/* 501 */
+  { "AECC_DISP_REP_POINT_ENT", DWG_TYPE_AECC_DISP_REP_POINT_ENT /*(1286)*/, _dwg_AECC_DISP_REP_POINT_ENT_fields, sizeof (struct _dwg_object_AECC_DISP_REP_POINT_ENT) },	/* 502 */
+  { "AECC_DISP_REP_POINT_GROUP", DWG_TYPE_AECC_DISP_REP_POINT_GROUP /*(1287)*/, _dwg_AECC_DISP_REP_POINT_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_POINT_GROUP) },	/* 503 */
+  { "AECC_DISP_REP_POINT_TABLE", DWG_TYPE_AECC_DISP_REP_POINT_TABLE /*(1288)*/, _dwg_AECC_DISP_REP_POINT_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_POINT_TABLE) },	/* 504 */
+  { "AECC_DISP_REP_PRESSUREPIPENETWORK", DWG_TYPE_AECC_DISP_REP_PRESSUREPIPENETWORK /*(1289)*/, _dwg_AECC_DISP_REP_PRESSUREPIPENETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSUREPIPENETWORK) },	/* 505 */
+  { "AECC_DISP_REP_PRESSURE_PART_CSV", DWG_TYPE_AECC_DISP_REP_PRESSURE_PART_CSV /*(1290)*/, _dwg_AECC_DISP_REP_PRESSURE_PART_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PART_CSV) },	/* 506 */
+  { "AECC_DISP_REP_PRESSURE_PART_TABLE", DWG_TYPE_AECC_DISP_REP_PRESSURE_PART_TABLE /*(1291)*/, _dwg_AECC_DISP_REP_PRESSURE_PART_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PART_TABLE) },	/* 507 */
+  { "AECC_DISP_REP_PRESSURE_PIPE", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE /*(1292)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE) },	/* 508 */
+  { "AECC_DISP_REP_PRESSURE_PIPE_CSV", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_CSV /*(1293)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_CSV) },	/* 509 */
+  { "AECC_DISP_REP_PRESSURE_PIPE_LABELING", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_LABELING /*(1294)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_LABELING) },	/* 510 */
+  { "AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING /*(1295)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING) },	/* 511 */
+  { "AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING", DWG_TYPE_AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING /*(1296)*/, _dwg_AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING) },	/* 512 */
+  { "AECC_DISP_REP_PROFILE", DWG_TYPE_AECC_DISP_REP_PROFILE /*(1297)*/, _dwg_AECC_DISP_REP_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE) },	/* 513 */
+  { "AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP /*(1298)*/, _dwg_AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP) },	/* 514 */
+  { "AECC_DISP_REP_PROFILE_CROSSING", DWG_TYPE_AECC_DISP_REP_PROFILE_CROSSING /*(1299)*/, _dwg_AECC_DISP_REP_PROFILE_CROSSING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_CROSSING) },	/* 515 */
+  { "AECC_DISP_REP_PROFILE_CROSSING_LABEL", DWG_TYPE_AECC_DISP_REP_PROFILE_CROSSING_LABEL /*(1300)*/, _dwg_AECC_DISP_REP_PROFILE_CROSSING_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_CROSSING_LABEL) },	/* 516 */
+  { "AECC_DISP_REP_PROFILE_PROJECTION", DWG_TYPE_AECC_DISP_REP_PROFILE_PROJECTION /*(1301)*/, _dwg_AECC_DISP_REP_PROFILE_PROJECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_PROJECTION) },	/* 517 */
+  { "AECC_DISP_REP_PROFILE_PROJECTION_LABEL", DWG_TYPE_AECC_DISP_REP_PROFILE_PROJECTION_LABEL /*(1302)*/, _dwg_AECC_DISP_REP_PROFILE_PROJECTION_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_PROJECTION_LABEL) },	/* 518 */
+  { "AECC_DISP_REP_PROFILE_VIEW", DWG_TYPE_AECC_DISP_REP_PROFILE_VIEW /*(1303)*/, _dwg_AECC_DISP_REP_PROFILE_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_VIEW) },	/* 519 */
+  { "AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL /*(1304)*/, _dwg_AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL) },	/* 520 */
+  { "AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE", DWG_TYPE_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE /*(1305)*/, _dwg_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE) },	/* 521 */
+  { "AECC_DISP_REP_REHAB_WARNING_MARKER", DWG_TYPE_AECC_DISP_REP_REHAB_WARNING_MARKER /*(1306)*/, _dwg_AECC_DISP_REP_REHAB_WARNING_MARKER_fields, sizeof (struct _dwg_object_AECC_DISP_REP_REHAB_WARNING_MARKER) },	/* 522 */
+  { "AECC_DISP_REP_RIGHT_OF_WAY", DWG_TYPE_AECC_DISP_REP_RIGHT_OF_WAY /*(1307)*/, _dwg_AECC_DISP_REP_RIGHT_OF_WAY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_RIGHT_OF_WAY) },	/* 523 */
+  { "AECC_DISP_REP_SAMPLELINE_LABELING", DWG_TYPE_AECC_DISP_REP_SAMPLELINE_LABELING /*(1308)*/, _dwg_AECC_DISP_REP_SAMPLELINE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SAMPLELINE_LABELING) },	/* 524 */
+  { "AECC_DISP_REP_SAMPLE_LINE", DWG_TYPE_AECC_DISP_REP_SAMPLE_LINE /*(1309)*/, _dwg_AECC_DISP_REP_SAMPLE_LINE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SAMPLE_LINE) },	/* 525 */
+  { "AECC_DISP_REP_SAMPLE_LINE_GROUP", DWG_TYPE_AECC_DISP_REP_SAMPLE_LINE_GROUP /*(1310)*/, _dwg_AECC_DISP_REP_SAMPLE_LINE_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SAMPLE_LINE_GROUP) },	/* 526 */
+  { "AECC_DISP_REP_SECTION", DWG_TYPE_AECC_DISP_REP_SECTION /*(1311)*/, _dwg_AECC_DISP_REP_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION) },	/* 527 */
+  { "AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP /*(1312)*/, _dwg_AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP) },	/* 528 */
+  { "AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP /*(1313)*/, _dwg_AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP) },	/* 529 */
+  { "AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP /*(1314)*/, _dwg_AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP) },	/* 530 */
+  { "AECC_DISP_REP_SECTION_CORRIDOR", DWG_TYPE_AECC_DISP_REP_SECTION_CORRIDOR /*(1315)*/, _dwg_AECC_DISP_REP_SECTION_CORRIDOR_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_CORRIDOR) },	/* 531 */
+  { "AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP /*(1316)*/, _dwg_AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP) },	/* 532 */
+  { "AECC_DISP_REP_SECTION_CROSSING_LABEL", DWG_TYPE_AECC_DISP_REP_SECTION_CROSSING_LABEL /*(1317)*/, _dwg_AECC_DISP_REP_SECTION_CROSSING_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_CROSSING_LABEL) },	/* 533 */
+  { "AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP /*(1318)*/, _dwg_AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP) },	/* 534 */
+  { "AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP /*(1319)*/, _dwg_AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP) },	/* 535 */
+  { "AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP /*(1320)*/, _dwg_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP) },	/* 536 */
+  { "AECC_DISP_REP_SECTION_PIPENETWORK", DWG_TYPE_AECC_DISP_REP_SECTION_PIPENETWORK /*(1321)*/, _dwg_AECC_DISP_REP_SECTION_PIPENETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PIPENETWORK) },	/* 537 */
+  { "AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK", DWG_TYPE_AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK /*(1322)*/, _dwg_AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK) },	/* 538 */
+  { "AECC_DISP_REP_SECTION_PROJECTION", DWG_TYPE_AECC_DISP_REP_SECTION_PROJECTION /*(1323)*/, _dwg_AECC_DISP_REP_SECTION_PROJECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PROJECTION) },	/* 539 */
+  { "AECC_DISP_REP_SECTION_PROJECTION_LABEL", DWG_TYPE_AECC_DISP_REP_SECTION_PROJECTION_LABEL /*(1324)*/, _dwg_AECC_DISP_REP_SECTION_PROJECTION_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_PROJECTION_LABEL) },	/* 540 */
+  { "AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP /*(1325)*/, _dwg_AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP) },	/* 541 */
+  { "AECC_DISP_REP_SECTION_VIEW", DWG_TYPE_AECC_DISP_REP_SECTION_VIEW /*(1326)*/, _dwg_AECC_DISP_REP_SECTION_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_VIEW) },	/* 542 */
+  { "AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL /*(1327)*/, _dwg_AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL) },	/* 543 */
+  { "AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE", DWG_TYPE_AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE /*(1328)*/, _dwg_AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE) },	/* 544 */
+  { "AECC_DISP_REP_SHEET", DWG_TYPE_AECC_DISP_REP_SHEET /*(1329)*/, _dwg_AECC_DISP_REP_SHEET_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SHEET) },	/* 545 */
+  { "AECC_DISP_REP_SPANNING_PIPE_LABELING", DWG_TYPE_AECC_DISP_REP_SPANNING_PIPE_LABELING /*(1330)*/, _dwg_AECC_DISP_REP_SPANNING_PIPE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SPANNING_PIPE_LABELING) },	/* 546 */
+  { "AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING /*(1331)*/, _dwg_AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING) },	/* 547 */
+  { "AECC_DISP_REP_STATION_ELEV_LABEL", DWG_TYPE_AECC_DISP_REP_STATION_ELEV_LABEL /*(1332)*/, _dwg_AECC_DISP_REP_STATION_ELEV_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STATION_ELEV_LABEL) },	/* 548 */
+  { "AECC_DISP_REP_STRUCTURE", DWG_TYPE_AECC_DISP_REP_STRUCTURE /*(1333)*/, _dwg_AECC_DISP_REP_STRUCTURE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE) },	/* 549 */
+  { "AECC_DISP_REP_STRUCTURE_CSV", DWG_TYPE_AECC_DISP_REP_STRUCTURE_CSV /*(1334)*/, _dwg_AECC_DISP_REP_STRUCTURE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_CSV) },	/* 550 */
+  { "AECC_DISP_REP_STRUCTURE_LABELING", DWG_TYPE_AECC_DISP_REP_STRUCTURE_LABELING /*(1335)*/, _dwg_AECC_DISP_REP_STRUCTURE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_LABELING) },	/* 551 */
+  { "AECC_DISP_REP_STRUCTURE_PROFILE_LABELING", DWG_TYPE_AECC_DISP_REP_STRUCTURE_PROFILE_LABELING /*(1336)*/, _dwg_AECC_DISP_REP_STRUCTURE_PROFILE_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_PROFILE_LABELING) },	/* 552 */
+  { "AECC_DISP_REP_STRUCTURE_SECTION_LABELING", DWG_TYPE_AECC_DISP_REP_STRUCTURE_SECTION_LABELING /*(1337)*/, _dwg_AECC_DISP_REP_STRUCTURE_SECTION_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_STRUCTURE_SECTION_LABELING) },	/* 553 */
+  { "AECC_DISP_REP_SUBASSEMBLY", DWG_TYPE_AECC_DISP_REP_SUBASSEMBLY /*(1338)*/, _dwg_AECC_DISP_REP_SUBASSEMBLY_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SUBASSEMBLY) },	/* 554 */
+  { "AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP /*(1339)*/, _dwg_AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP) },	/* 555 */
+  { "AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW", DWG_TYPE_AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW /*(1340)*/, _dwg_AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW) },	/* 556 */
+  { "AECC_DISP_REP_SURFACE", DWG_TYPE_AECC_DISP_REP_SURFACE /*(1341)*/, _dwg_AECC_DISP_REP_SURFACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE) },	/* 557 */
+  { "AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP /*(1342)*/, _dwg_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP) },	/* 558 */
+  { "AECC_DISP_REP_SURFACE_ELEVATION_LABEL", DWG_TYPE_AECC_DISP_REP_SURFACE_ELEVATION_LABEL /*(1343)*/, _dwg_AECC_DISP_REP_SURFACE_ELEVATION_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE_ELEVATION_LABEL) },	/* 559 */
+  { "AECC_DISP_REP_SURFACE_SLOPE_LABEL", DWG_TYPE_AECC_DISP_REP_SURFACE_SLOPE_LABEL /*(1344)*/, _dwg_AECC_DISP_REP_SURFACE_SLOPE_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURFACE_SLOPE_LABEL) },	/* 560 */
+  { "AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP /*(1345)*/, _dwg_AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP) },	/* 561 */
+  { "AECC_DISP_REP_SVFIGURE", DWG_TYPE_AECC_DISP_REP_SVFIGURE /*(1346)*/, _dwg_AECC_DISP_REP_SVFIGURE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE) },	/* 562 */
+  { "AECC_DISP_REP_SVFIGURE_CSV", DWG_TYPE_AECC_DISP_REP_SVFIGURE_CSV /*(1347)*/, _dwg_AECC_DISP_REP_SVFIGURE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_CSV) },	/* 563 */
+  { "AECC_DISP_REP_SVFIGURE_PROFILE", DWG_TYPE_AECC_DISP_REP_SVFIGURE_PROFILE /*(1348)*/, _dwg_AECC_DISP_REP_SVFIGURE_PROFILE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_PROFILE) },	/* 564 */
+  { "AECC_DISP_REP_SVFIGURE_SECTION", DWG_TYPE_AECC_DISP_REP_SVFIGURE_SECTION /*(1349)*/, _dwg_AECC_DISP_REP_SVFIGURE_SECTION_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_SECTION) },	/* 565 */
+  { "AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL", DWG_TYPE_AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL /*(1350)*/, _dwg_AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL) },	/* 566 */
+  { "AECC_DISP_REP_SVNETWORK", DWG_TYPE_AECC_DISP_REP_SVNETWORK /*(1351)*/, _dwg_AECC_DISP_REP_SVNETWORK_fields, sizeof (struct _dwg_object_AECC_DISP_REP_SVNETWORK) },	/* 567 */
+  { "AECC_DISP_REP_TANGENT_INTERSECTION_TABLE", DWG_TYPE_AECC_DISP_REP_TANGENT_INTERSECTION_TABLE /*(1352)*/, _dwg_AECC_DISP_REP_TANGENT_INTERSECTION_TABLE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_TANGENT_INTERSECTION_TABLE) },	/* 568 */
+  { "AECC_DISP_REP_TIN_SURFACE", DWG_TYPE_AECC_DISP_REP_TIN_SURFACE /*(1353)*/, _dwg_AECC_DISP_REP_TIN_SURFACE_fields, sizeof (struct _dwg_object_AECC_DISP_REP_TIN_SURFACE) },	/* 569 */
+  { "AECC_DISP_REP_TIN_SURFACE_CSV", DWG_TYPE_AECC_DISP_REP_TIN_SURFACE_CSV /*(1354)*/, _dwg_AECC_DISP_REP_TIN_SURFACE_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_TIN_SURFACE_CSV) },	/* 570 */
+  { "AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP /*(1355)*/, _dwg_AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP) },	/* 571 */
+  { "AECC_DISP_REP_VALIGNMENT_CSV", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_CSV /*(1356)*/, _dwg_AECC_DISP_REP_VALIGNMENT_CSV_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_CSV) },	/* 572 */
+  { "AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP /*(1357)*/, _dwg_AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP) },	/* 573 */
+  { "AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP /*(1358)*/, _dwg_AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP) },	/* 574 */
+  { "AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP /*(1359)*/, _dwg_AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP) },	/* 575 */
+  { "AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP /*(1360)*/, _dwg_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP) },	/* 576 */
+  { "AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP /*(1361)*/, _dwg_AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP) },	/* 577 */
+  { "AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP /*(1362)*/, _dwg_AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP) },	/* 578 */
+  { "AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP", DWG_TYPE_AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP /*(1363)*/, _dwg_AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP) },	/* 579 */
+  { "AECC_DISP_REP_VIEWFRAME_LABELING", DWG_TYPE_AECC_DISP_REP_VIEWFRAME_LABELING /*(1364)*/, _dwg_AECC_DISP_REP_VIEWFRAME_LABELING_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VIEWFRAME_LABELING) },	/* 580 */
+  { "AECC_DISP_REP_VIEW_FRAME", DWG_TYPE_AECC_DISP_REP_VIEW_FRAME /*(1365)*/, _dwg_AECC_DISP_REP_VIEW_FRAME_fields, sizeof (struct _dwg_object_AECC_DISP_REP_VIEW_FRAME) },	/* 581 */
+  { "AECC_DISTANCE_BAND_LABELGROUP", DWG_TYPE_AECC_DISTANCE_BAND_LABELGROUP /*(1366)*/, _dwg_AECC_DISTANCE_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_DISTANCE_BAND_LABELGROUP) },	/* 582 */
+  { "AECC_ENTITY", DWG_TYPE_AECC_ENTITY /*(1367)*/, _dwg_AECC_ENTITY_fields, sizeof (struct _dwg_entity_AECC_ENTITY) },	/* 583 */
+  { "AECC_ENTITYCIRCLEINFOS", DWG_TYPE_AECC_ENTITYCIRCLEINFOS /*(1368)*/, _dwg_AECC_ENTITYCIRCLEINFOS_fields, sizeof (struct _dwg_object_AECC_ENTITYCIRCLEINFOS) },	/* 584 */
+  { "AECC_ENTITYEXTENDPARAM", DWG_TYPE_AECC_ENTITYEXTENDPARAM /*(1369)*/, _dwg_AECC_ENTITYEXTENDPARAM_fields, sizeof (struct _dwg_object_AECC_ENTITYEXTENDPARAM) },	/* 585 */
+  { "AECC_EXTERNAL_REFERENCE", DWG_TYPE_AECC_EXTERNAL_REFERENCE /*(1370)*/, _dwg_AECC_EXTERNAL_REFERENCE_fields, sizeof (struct _dwg_object_AECC_EXTERNAL_REFERENCE) },	/* 586 */
+  { "AECC_EXTERNAL_REFERENCE_NODE", DWG_TYPE_AECC_EXTERNAL_REFERENCE_NODE /*(1371)*/, _dwg_AECC_EXTERNAL_REFERENCE_NODE_fields, sizeof (struct _dwg_object_AECC_EXTERNAL_REFERENCE_NODE) },	/* 587 */
+  { "AECC_EXTRAPOLATE_SURFACE_OP_OBJECT", DWG_TYPE_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT /*(1372)*/, _dwg_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT_fields, sizeof (struct _dwg_object_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT) },	/* 588 */
+  { "AECC_FCCL_INFOS", DWG_TYPE_AECC_FCCL_INFOS /*(1373)*/, _dwg_AECC_FCCL_INFOS_fields, sizeof (struct _dwg_object_AECC_FCCL_INFOS) },	/* 589 */
+  { "AECC_FEATURE", DWG_TYPE_AECC_FEATURE /*(1374)*/, _dwg_AECC_FEATURE_fields, sizeof (struct _dwg_entity_AECC_FEATURE) },	/* 590 */
+  { "AECC_FEATURELINE_STYLE", DWG_TYPE_AECC_FEATURELINE_STYLE /*(1375)*/, _dwg_AECC_FEATURELINE_STYLE_fields, sizeof (struct _dwg_object_AECC_FEATURELINE_STYLE) },	/* 591 */
+  { "AECC_FEATURE_LABEL", DWG_TYPE_AECC_FEATURE_LABEL /*(1376)*/, _dwg_AECC_FEATURE_LABEL_fields, sizeof (struct _dwg_entity_AECC_FEATURE_LABEL) },	/* 592 */
+  { "AECC_FEATURE_LINE", DWG_TYPE_AECC_FEATURE_LINE /*(1377)*/, _dwg_AECC_FEATURE_LINE_fields, sizeof (struct _dwg_entity_AECC_FEATURE_LINE) },	/* 593 */
+  { "AECC_FEATURE_STYLE", DWG_TYPE_AECC_FEATURE_STYLE /*(1378)*/, _dwg_AECC_FEATURE_STYLE_fields, sizeof (struct _dwg_object_AECC_FEATURE_STYLE) },	/* 594 */
+  { "AECC_FITTING", DWG_TYPE_AECC_FITTING /*(1379)*/, _dwg_AECC_FITTING_fields, sizeof (struct _dwg_entity_AECC_FITTING) },	/* 595 */
+  { "AECC_FITTING_LABEL", DWG_TYPE_AECC_FITTING_LABEL /*(1380)*/, _dwg_AECC_FITTING_LABEL_fields, sizeof (struct _dwg_entity_AECC_FITTING_LABEL) },	/* 596 */
+  { "AECC_FITTING_PROFILE_LABEL", DWG_TYPE_AECC_FITTING_PROFILE_LABEL /*(1381)*/, _dwg_AECC_FITTING_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_FITTING_PROFILE_LABEL) },	/* 597 */
+  { "AECC_FITTING_STYLE", DWG_TYPE_AECC_FITTING_STYLE /*(1382)*/, _dwg_AECC_FITTING_STYLE_fields, sizeof (struct _dwg_object_AECC_FITTING_STYLE) },	/* 598 */
+  { "AECC_FORMAT_MANAGER_OBJECT", DWG_TYPE_AECC_FORMAT_MANAGER_OBJECT /*(1383)*/, _dwg_AECC_FORMAT_MANAGER_OBJECT_fields, sizeof (struct _dwg_object_AECC_FORMAT_MANAGER_OBJECT) },	/* 599 */
+  { "AECC_GENERAL_NOTE_LABEL", DWG_TYPE_AECC_GENERAL_NOTE_LABEL /*(1384)*/, _dwg_AECC_GENERAL_NOTE_LABEL_fields, sizeof (struct _dwg_entity_AECC_GENERAL_NOTE_LABEL) },	/* 600 */
+  { "AECC_GENERAL_SEGMENT_LABEL", DWG_TYPE_AECC_GENERAL_SEGMENT_LABEL /*(1385)*/, _dwg_AECC_GENERAL_SEGMENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_GENERAL_SEGMENT_LABEL) },	/* 601 */
+  { "AECC_GEO", DWG_TYPE_AECC_GEO /*(1386)*/, _dwg_AECC_GEO_fields, sizeof (struct _dwg_entity_AECC_GEO) },	/* 602 */
+  { "AECC_GEO_AEC", DWG_TYPE_AECC_GEO_AEC /*(1387)*/, _dwg_AECC_GEO_AEC_fields, sizeof (struct _dwg_entity_AECC_GEO_AEC) },	/* 603 */
+  { "AECC_GRADEVIEW", DWG_TYPE_AECC_GRADEVIEW /*(1388)*/, _dwg_AECC_GRADEVIEW_fields, sizeof (struct _dwg_object_AECC_GRADEVIEW) },	/* 604 */
+  { "AECC_GRADING", DWG_TYPE_AECC_GRADING /*(1389)*/, _dwg_AECC_GRADING_fields, sizeof (struct _dwg_entity_AECC_GRADING) },	/* 605 */
+  { "AECC_GRADING_CRITERIA", DWG_TYPE_AECC_GRADING_CRITERIA /*(1390)*/, _dwg_AECC_GRADING_CRITERIA_fields, sizeof (struct _dwg_object_AECC_GRADING_CRITERIA) },	/* 606 */
+  { "AECC_GRADING_CRITERIA_SET", DWG_TYPE_AECC_GRADING_CRITERIA_SET /*(1391)*/, _dwg_AECC_GRADING_CRITERIA_SET_fields, sizeof (struct _dwg_object_AECC_GRADING_CRITERIA_SET) },	/* 607 */
+  { "AECC_GRADING_GROUP", DWG_TYPE_AECC_GRADING_GROUP /*(1392)*/, _dwg_AECC_GRADING_GROUP_fields, sizeof (struct _dwg_object_AECC_GRADING_GROUP) },	/* 608 */
+  { "AECC_GRADING_STYLE", DWG_TYPE_AECC_GRADING_STYLE /*(1393)*/, _dwg_AECC_GRADING_STYLE_fields, sizeof (struct _dwg_object_AECC_GRADING_STYLE) },	/* 609 */
+  { "AECC_GRAPH", DWG_TYPE_AECC_GRAPH /*(1394)*/, _dwg_AECC_GRAPH_fields, sizeof (struct _dwg_entity_AECC_GRAPH) },	/* 610 */
+  { "AECC_GRAPH_PROFILE_NETWORK_PART", DWG_TYPE_AECC_GRAPH_PROFILE_NETWORK_PART /*(1395)*/, _dwg_AECC_GRAPH_PROFILE_NETWORK_PART_fields, sizeof (struct _dwg_entity_AECC_GRAPH_PROFILE_NETWORK_PART) },	/* 611 */
+  { "AECC_GRAPH_PROFILE_PRESSURE_PART", DWG_TYPE_AECC_GRAPH_PROFILE_PRESSURE_PART /*(1396)*/, _dwg_AECC_GRAPH_PROFILE_PRESSURE_PART_fields, sizeof (struct _dwg_entity_AECC_GRAPH_PROFILE_PRESSURE_PART) },	/* 612 */
+  { "AECC_GRAPH_SECTION_VIEW", DWG_TYPE_AECC_GRAPH_SECTION_VIEW /*(1397)*/, _dwg_AECC_GRAPH_SECTION_VIEW_fields, sizeof (struct _dwg_entity_AECC_GRAPH_SECTION_VIEW) },	/* 613 */
+  { "AECC_GRAPH_STYLE", DWG_TYPE_AECC_GRAPH_STYLE /*(1398)*/, _dwg_AECC_GRAPH_STYLE_fields, sizeof (struct _dwg_object_AECC_GRAPH_STYLE) },	/* 614 */
+  { "AECC_GRID_SURFACE", DWG_TYPE_AECC_GRID_SURFACE /*(1399)*/, _dwg_AECC_GRID_SURFACE_fields, sizeof (struct _dwg_entity_AECC_GRID_SURFACE) },	/* 615 */
+  { "AECC_HORIZONTALGEOMETRYBAND_LABELGROUP", DWG_TYPE_AECC_HORIZONTALGEOMETRYBAND_LABELGROUP /*(1400)*/, _dwg_AECC_HORIZONTALGEOMETRYBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_HORIZONTALGEOMETRYBAND_LABELGROUP) },	/* 616 */
+  { "AECC_IMPORT_STORM_SEWER_DEFAULTS", DWG_TYPE_AECC_IMPORT_STORM_SEWER_DEFAULTS /*(1401)*/, _dwg_AECC_IMPORT_STORM_SEWER_DEFAULTS_fields, sizeof (struct _dwg_object_AECC_IMPORT_STORM_SEWER_DEFAULTS) },	/* 617 */
+  { "AECC_INTERFERENCE", DWG_TYPE_AECC_INTERFERENCE /*(1402)*/, _dwg_AECC_INTERFERENCE_fields, sizeof (struct _dwg_entity_AECC_INTERFERENCE) },	/* 618 */
+  { "AECC_INTERFERENCE_CHECK", DWG_TYPE_AECC_INTERFERENCE_CHECK /*(1403)*/, _dwg_AECC_INTERFERENCE_CHECK_fields, sizeof (struct _dwg_entity_AECC_INTERFERENCE_CHECK) },	/* 619 */
+  { "AECC_INTERFERENCE_STYLE", DWG_TYPE_AECC_INTERFERENCE_STYLE /*(1404)*/, _dwg_AECC_INTERFERENCE_STYLE_fields, sizeof (struct _dwg_object_AECC_INTERFERENCE_STYLE) },	/* 620 */
+  { "AECC_INTERSECTION", DWG_TYPE_AECC_INTERSECTION /*(1405)*/, _dwg_AECC_INTERSECTION_fields, sizeof (struct _dwg_entity_AECC_INTERSECTION) },	/* 621 */
+  { "AECC_INTERSECTION_BASE", DWG_TYPE_AECC_INTERSECTION_BASE /*(1406)*/, _dwg_AECC_INTERSECTION_BASE_fields, sizeof (struct _dwg_entity_AECC_INTERSECTION_BASE) },	/* 622 */
+  { "AECC_INTERSECTION_LOCATION_LABEL", DWG_TYPE_AECC_INTERSECTION_LOCATION_LABEL /*(1407)*/, _dwg_AECC_INTERSECTION_LOCATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_INTERSECTION_LOCATION_LABEL) },	/* 623 */
+  { "AECC_INTERSECTION_STYLE", DWG_TYPE_AECC_INTERSECTION_STYLE /*(1408)*/, _dwg_AECC_INTERSECTION_STYLE_fields, sizeof (struct _dwg_object_AECC_INTERSECTION_STYLE) },	/* 624 */
+  { "AECC_LABEL", DWG_TYPE_AECC_LABEL /*(1409)*/, _dwg_AECC_LABEL_fields, sizeof (struct _dwg_entity_AECC_LABEL) },	/* 625 */
+  { "AECC_LABELING", DWG_TYPE_AECC_LABELING /*(1410)*/, _dwg_AECC_LABELING_fields, sizeof (struct _dwg_entity_AECC_LABELING) },	/* 626 */
+  { "AECC_LABEL_BLOCK_STYLE", DWG_TYPE_AECC_LABEL_BLOCK_STYLE /*(1411)*/, _dwg_AECC_LABEL_BLOCK_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_BLOCK_STYLE) },	/* 627 */
+  { "AECC_LABEL_COLLECTOR_STYLE", DWG_TYPE_AECC_LABEL_COLLECTOR_STYLE /*(1412)*/, _dwg_AECC_LABEL_COLLECTOR_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_COLLECTOR_STYLE) },	/* 628 */
+  { "AECC_LABEL_NODE", DWG_TYPE_AECC_LABEL_NODE /*(1413)*/, _dwg_AECC_LABEL_NODE_fields, sizeof (struct _dwg_object_AECC_LABEL_NODE) },	/* 629 */
+  { "AECC_LABEL_RADIAL_LINE_STYLE", DWG_TYPE_AECC_LABEL_RADIAL_LINE_STYLE /*(1414)*/, _dwg_AECC_LABEL_RADIAL_LINE_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_RADIAL_LINE_STYLE) },	/* 630 */
+  { "AECC_LABEL_STYLE", DWG_TYPE_AECC_LABEL_STYLE /*(1415)*/, _dwg_AECC_LABEL_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_STYLE) },	/* 631 */
+  { "AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE", DWG_TYPE_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE /*(1416)*/, _dwg_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE) },	/* 632 */
+  { "AECC_LABEL_TEXT_ITERATOR_STYLE", DWG_TYPE_AECC_LABEL_TEXT_ITERATOR_STYLE /*(1417)*/, _dwg_AECC_LABEL_TEXT_ITERATOR_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_ITERATOR_STYLE) },	/* 633 */
+  { "AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE", DWG_TYPE_AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE /*(1418)*/, _dwg_AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_PROPFIELDOBJECT_STYLE) },	/* 634 */
+  { "AECC_LABEL_TEXT_STYLE", DWG_TYPE_AECC_LABEL_TEXT_STYLE /*(1419)*/, _dwg_AECC_LABEL_TEXT_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TEXT_STYLE) },	/* 635 */
+  { "AECC_LABEL_TICK_STYLE", DWG_TYPE_AECC_LABEL_TICK_STYLE /*(1420)*/, _dwg_AECC_LABEL_TICK_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_TICK_STYLE) },	/* 636 */
+  { "AECC_LABEL_VECTOR_ARROW_STYLE", DWG_TYPE_AECC_LABEL_VECTOR_ARROW_STYLE /*(1421)*/, _dwg_AECC_LABEL_VECTOR_ARROW_STYLE_fields, sizeof (struct _dwg_object_AECC_LABEL_VECTOR_ARROW_STYLE) },	/* 637 */
+  { "AECC_LEGEND_TABLE", DWG_TYPE_AECC_LEGEND_TABLE /*(1422)*/, _dwg_AECC_LEGEND_TABLE_fields, sizeof (struct _dwg_entity_AECC_LEGEND_TABLE) },	/* 638 */
+  { "AECC_LEGEND_TABLE_STYLE", DWG_TYPE_AECC_LEGEND_TABLE_STYLE /*(1423)*/, _dwg_AECC_LEGEND_TABLE_STYLE_fields, sizeof (struct _dwg_object_AECC_LEGEND_TABLE_STYLE) },	/* 639 */
+  { "AECC_LINE_TABLE", DWG_TYPE_AECC_LINE_TABLE /*(1424)*/, _dwg_AECC_LINE_TABLE_fields, sizeof (struct _dwg_entity_AECC_LINE_TABLE) },	/* 640 */
+  { "AECC_LOCAL_COORDINATE_SYSTEM", DWG_TYPE_AECC_LOCAL_COORDINATE_SYSTEM /*(1425)*/, _dwg_AECC_LOCAL_COORDINATE_SYSTEM_fields, sizeof (struct _dwg_object_AECC_LOCAL_COORDINATE_SYSTEM) },	/* 641 */
+  { "AECC_MAPCHECK", DWG_TYPE_AECC_MAPCHECK /*(1426)*/, _dwg_AECC_MAPCHECK_fields, sizeof (struct _dwg_object_AECC_MAPCHECK) },	/* 642 */
+  { "AECC_MARKER_STYLE", DWG_TYPE_AECC_MARKER_STYLE /*(1427)*/, _dwg_AECC_MARKER_STYLE_fields, sizeof (struct _dwg_object_AECC_MARKER_STYLE) },	/* 643 */
+  { "AECC_MASSHAULLINE", DWG_TYPE_AECC_MASSHAULLINE /*(1428)*/, _dwg_AECC_MASSHAULLINE_fields, sizeof (struct _dwg_entity_AECC_MASSHAULLINE) },	/* 644 */
+  { "AECC_MASS_HAUL_LINE_STYLE", DWG_TYPE_AECC_MASS_HAUL_LINE_STYLE /*(1429)*/, _dwg_AECC_MASS_HAUL_LINE_STYLE_fields, sizeof (struct _dwg_object_AECC_MASS_HAUL_LINE_STYLE) },	/* 645 */
+  { "AECC_MASS_HAUL_VIEW", DWG_TYPE_AECC_MASS_HAUL_VIEW /*(1430)*/, _dwg_AECC_MASS_HAUL_VIEW_fields, sizeof (struct _dwg_entity_AECC_MASS_HAUL_VIEW) },	/* 646 */
+  { "AECC_MASS_HAUL_VIEW_STYLE", DWG_TYPE_AECC_MASS_HAUL_VIEW_STYLE /*(1431)*/, _dwg_AECC_MASS_HAUL_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_MASS_HAUL_VIEW_STYLE) },	/* 647 */
+  { "AECC_MATCHLINE", DWG_TYPE_AECC_MATCHLINE /*(1432)*/, _dwg_AECC_MATCHLINE_fields, sizeof (struct _dwg_entity_AECC_MATCHLINE) },	/* 648 */
+  { "AECC_MATCHLINE_LABEL_GROUP", DWG_TYPE_AECC_MATCHLINE_LABEL_GROUP /*(1433)*/, _dwg_AECC_MATCHLINE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_MATCHLINE_LABEL_GROUP) },	/* 649 */
+  { "AECC_MATCHLINE_STYLE", DWG_TYPE_AECC_MATCHLINE_STYLE /*(1434)*/, _dwg_AECC_MATCHLINE_STYLE_fields, sizeof (struct _dwg_object_AECC_MATCHLINE_STYLE) },	/* 650 */
+  { "AECC_MATERIAL_STYLE", DWG_TYPE_AECC_MATERIAL_STYLE /*(1435)*/, _dwg_AECC_MATERIAL_STYLE_fields, sizeof (struct _dwg_object_AECC_MATERIAL_STYLE) },	/* 651 */
+  { "AECC_NAME_TEMPLATES_NODE", DWG_TYPE_AECC_NAME_TEMPLATES_NODE /*(1436)*/, _dwg_AECC_NAME_TEMPLATES_NODE_fields, sizeof (struct _dwg_object_AECC_NAME_TEMPLATES_NODE) },	/* 652 */
+  { "AECC_NAME_TEMPLATES_ROOT", DWG_TYPE_AECC_NAME_TEMPLATES_ROOT /*(1437)*/, _dwg_AECC_NAME_TEMPLATES_ROOT_fields, sizeof (struct _dwg_object_AECC_NAME_TEMPLATES_ROOT) },	/* 653 */
+  { "AECC_NETWORK", DWG_TYPE_AECC_NETWORK /*(1438)*/, _dwg_AECC_NETWORK_fields, sizeof (struct _dwg_entity_AECC_NETWORK) },	/* 654 */
+  { "AECC_NETWORK_BASE", DWG_TYPE_AECC_NETWORK_BASE /*(1439)*/, _dwg_AECC_NETWORK_BASE_fields, sizeof (struct _dwg_entity_AECC_NETWORK_BASE) },	/* 655 */
+  { "AECC_NETWORK_PART", DWG_TYPE_AECC_NETWORK_PART /*(1440)*/, _dwg_AECC_NETWORK_PART_fields, sizeof (struct _dwg_entity_AECC_NETWORK_PART) },	/* 656 */
+  { "AECC_NETWORK_PART_CATALOG_DEF_NODE", DWG_TYPE_AECC_NETWORK_PART_CATALOG_DEF_NODE /*(1441)*/, _dwg_AECC_NETWORK_PART_CATALOG_DEF_NODE_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_CATALOG_DEF_NODE) },	/* 657 */
+  { "AECC_NETWORK_PART_CONNECTOR", DWG_TYPE_AECC_NETWORK_PART_CONNECTOR /*(1442)*/, _dwg_AECC_NETWORK_PART_CONNECTOR_fields, sizeof (struct _dwg_entity_AECC_NETWORK_PART_CONNECTOR) },	/* 658 */
+  { "AECC_NETWORK_PART_DEF", DWG_TYPE_AECC_NETWORK_PART_DEF /*(1443)*/, _dwg_AECC_NETWORK_PART_DEF_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_DEF) },	/* 659 */
+  { "AECC_NETWORK_PART_FAMILY_ITEM", DWG_TYPE_AECC_NETWORK_PART_FAMILY_ITEM /*(1444)*/, _dwg_AECC_NETWORK_PART_FAMILY_ITEM_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_FAMILY_ITEM) },	/* 660 */
+  { "AECC_NETWORK_PART_LIST", DWG_TYPE_AECC_NETWORK_PART_LIST /*(1445)*/, _dwg_AECC_NETWORK_PART_LIST_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_LIST) },	/* 661 */
+  { "AECC_NETWORK_PART_RULES", DWG_TYPE_AECC_NETWORK_PART_RULES /*(1446)*/, _dwg_AECC_NETWORK_PART_RULES_fields, sizeof (struct _dwg_object_AECC_NETWORK_PART_RULES) },	/* 662 */
+  { "AECC_NETWORK_PIPE_RUNS", DWG_TYPE_AECC_NETWORK_PIPE_RUNS /*(1447)*/, _dwg_AECC_NETWORK_PIPE_RUNS_fields, sizeof (struct _dwg_object_AECC_NETWORK_PIPE_RUNS) },	/* 663 */
+  { "AECC_NETWORK_RULE", DWG_TYPE_AECC_NETWORK_RULE /*(1448)*/, _dwg_AECC_NETWORK_RULE_fields, sizeof (struct _dwg_object_AECC_NETWORK_RULE) },	/* 664 */
+  { "AECC_NOTIFICATIONINFOS", DWG_TYPE_AECC_NOTIFICATIONINFOS /*(1449)*/, _dwg_AECC_NOTIFICATIONINFOS_fields, sizeof (struct _dwg_object_AECC_NOTIFICATIONINFOS) },	/* 665 */
+  { "AECC_OBJECT", DWG_TYPE_AECC_OBJECT /*(1450)*/, _dwg_AECC_OBJECT_fields, sizeof (struct _dwg_object_AECC_OBJECT) },	/* 666 */
+  { "AECC_OFFSET_ELEVATION_LABEL", DWG_TYPE_AECC_OFFSET_ELEVATION_LABEL /*(1451)*/, _dwg_AECC_OFFSET_ELEVATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_OFFSET_ELEVATION_LABEL) },	/* 667 */
+  { "AECC_PARCEL", DWG_TYPE_AECC_PARCEL /*(1452)*/, _dwg_AECC_PARCEL_fields, sizeof (struct _dwg_entity_AECC_PARCEL) },	/* 668 */
+  { "AECC_PARCEL_FACE_LABEL", DWG_TYPE_AECC_PARCEL_FACE_LABEL /*(1453)*/, _dwg_AECC_PARCEL_FACE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PARCEL_FACE_LABEL) },	/* 669 */
+  { "AECC_PARCEL_NODE", DWG_TYPE_AECC_PARCEL_NODE /*(1454)*/, _dwg_AECC_PARCEL_NODE_fields, sizeof (struct _dwg_object_AECC_PARCEL_NODE) },	/* 670 */
+  { "AECC_PARCEL_SEGMENT", DWG_TYPE_AECC_PARCEL_SEGMENT /*(1455)*/, _dwg_AECC_PARCEL_SEGMENT_fields, sizeof (struct _dwg_entity_AECC_PARCEL_SEGMENT) },	/* 671 */
+  { "AECC_PARCEL_SEGMENT_LABEL", DWG_TYPE_AECC_PARCEL_SEGMENT_LABEL /*(1456)*/, _dwg_AECC_PARCEL_SEGMENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_PARCEL_SEGMENT_LABEL) },	/* 672 */
+  { "AECC_PARCEL_SEGMENT_TABLE", DWG_TYPE_AECC_PARCEL_SEGMENT_TABLE /*(1457)*/, _dwg_AECC_PARCEL_SEGMENT_TABLE_fields, sizeof (struct _dwg_entity_AECC_PARCEL_SEGMENT_TABLE) },	/* 673 */
+  { "AECC_PARCEL_STYLE", DWG_TYPE_AECC_PARCEL_STYLE /*(1458)*/, _dwg_AECC_PARCEL_STYLE_fields, sizeof (struct _dwg_object_AECC_PARCEL_STYLE) },	/* 674 */
+  { "AECC_PARCEL_TABLE", DWG_TYPE_AECC_PARCEL_TABLE /*(1459)*/, _dwg_AECC_PARCEL_TABLE_fields, sizeof (struct _dwg_entity_AECC_PARCEL_TABLE) },	/* 675 */
+  { "AECC_PART_PROFILE_LABEL", DWG_TYPE_AECC_PART_PROFILE_LABEL /*(1460)*/, _dwg_AECC_PART_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PART_PROFILE_LABEL) },	/* 676 */
+  { "AECC_PART_PROPERTY_MAPPINGS", DWG_TYPE_AECC_PART_PROPERTY_MAPPINGS /*(1461)*/, _dwg_AECC_PART_PROPERTY_MAPPINGS_fields, sizeof (struct _dwg_object_AECC_PART_PROPERTY_MAPPINGS) },	/* 677 */
+  { "AECC_PART_SECTION_LABEL", DWG_TYPE_AECC_PART_SECTION_LABEL /*(1462)*/, _dwg_AECC_PART_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PART_SECTION_LABEL) },	/* 678 */
+  { "AECC_PART_SIZE_FILTER", DWG_TYPE_AECC_PART_SIZE_FILTER /*(1463)*/, _dwg_AECC_PART_SIZE_FILTER_fields, sizeof (struct _dwg_object_AECC_PART_SIZE_FILTER) },	/* 679 */
+  { "AECC_PIPE", DWG_TYPE_AECC_PIPE /*(1464)*/, _dwg_AECC_PIPE_fields, sizeof (struct _dwg_entity_AECC_PIPE) },	/* 680 */
+  { "AECC_PIPE_LABEL", DWG_TYPE_AECC_PIPE_LABEL /*(1465)*/, _dwg_AECC_PIPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PIPE_LABEL) },	/* 681 */
+  { "AECC_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_PIPE_PROFILE_LABEL /*(1466)*/, _dwg_AECC_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PIPE_PROFILE_LABEL) },	/* 682 */
+  { "AECC_PIPE_RULES", DWG_TYPE_AECC_PIPE_RULES /*(1467)*/, _dwg_AECC_PIPE_RULES_fields, sizeof (struct _dwg_object_AECC_PIPE_RULES) },	/* 683 */
+  { "AECC_PIPE_SECTION_LABEL", DWG_TYPE_AECC_PIPE_SECTION_LABEL /*(1468)*/, _dwg_AECC_PIPE_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PIPE_SECTION_LABEL) },	/* 684 */
+  { "AECC_PIPE_STRUCTURE_TABLE", DWG_TYPE_AECC_PIPE_STRUCTURE_TABLE /*(1469)*/, _dwg_AECC_PIPE_STRUCTURE_TABLE_fields, sizeof (struct _dwg_entity_AECC_PIPE_STRUCTURE_TABLE) },	/* 685 */
+  { "AECC_PIPE_STYLE", DWG_TYPE_AECC_PIPE_STYLE /*(1470)*/, _dwg_AECC_PIPE_STYLE_fields, sizeof (struct _dwg_object_AECC_PIPE_STYLE) },	/* 686 */
+  { "AECC_PIPE_STYLE_BASE", DWG_TYPE_AECC_PIPE_STYLE_BASE /*(1471)*/, _dwg_AECC_PIPE_STYLE_BASE_fields, sizeof (struct _dwg_object_AECC_PIPE_STYLE_BASE) },	/* 687 */
+  { "AECC_PIPE_STYLE_EXTENSION", DWG_TYPE_AECC_PIPE_STYLE_EXTENSION /*(1472)*/, _dwg_AECC_PIPE_STYLE_EXTENSION_fields, sizeof (struct _dwg_object_AECC_PIPE_STYLE_EXTENSION) },	/* 688 */
+  { "AECC_PLANPROD", DWG_TYPE_AECC_PLANPROD /*(1473)*/, _dwg_AECC_PLANPROD_fields, sizeof (struct _dwg_entity_AECC_PLANPROD) },	/* 689 */
+  { "AECC_POINT", DWG_TYPE_AECC_POINT /*(1474)*/, _dwg_AECC_POINT_fields, sizeof (struct _dwg_entity_AECC_POINT) },	/* 690 */
+  { "AECC_POINTCLOUD_DATA", DWG_TYPE_AECC_POINTCLOUD_DATA /*(1475)*/, _dwg_AECC_POINTCLOUD_DATA_fields, sizeof (struct _dwg_object_AECC_POINTCLOUD_DATA) },	/* 691 */
+  { "AECC_POINTCLOUD_DATA_IMPL", DWG_TYPE_AECC_POINTCLOUD_DATA_IMPL /*(1476)*/, _dwg_AECC_POINTCLOUD_DATA_IMPL_fields, sizeof (struct _dwg_object_AECC_POINTCLOUD_DATA_IMPL) },	/* 692 */
+  { "AECC_POINTCLOUD_STYLE", DWG_TYPE_AECC_POINTCLOUD_STYLE /*(1477)*/, _dwg_AECC_POINTCLOUD_STYLE_fields, sizeof (struct _dwg_object_AECC_POINTCLOUD_STYLE) },	/* 693 */
+  { "AECC_POINTVIEW", DWG_TYPE_AECC_POINTVIEW /*(1478)*/, _dwg_AECC_POINTVIEW_fields, sizeof (struct _dwg_object_AECC_POINTVIEW) },	/* 694 */
+  { "AECC_POINT_DESCRIPTION_KEY2", DWG_TYPE_AECC_POINT_DESCRIPTION_KEY2 /*(1479)*/, _dwg_AECC_POINT_DESCRIPTION_KEY2_fields, sizeof (struct _dwg_object_AECC_POINT_DESCRIPTION_KEY2) },	/* 695 */
+  { "AECC_POINT_DESCRIPTION_KEY_SET", DWG_TYPE_AECC_POINT_DESCRIPTION_KEY_SET /*(1480)*/, _dwg_AECC_POINT_DESCRIPTION_KEY_SET_fields, sizeof (struct _dwg_object_AECC_POINT_DESCRIPTION_KEY_SET) },	/* 696 */
+  { "AECC_POINT_DESCRIPTION_KEY_SET_NODE", DWG_TYPE_AECC_POINT_DESCRIPTION_KEY_SET_NODE /*(1481)*/, _dwg_AECC_POINT_DESCRIPTION_KEY_SET_NODE_fields, sizeof (struct _dwg_object_AECC_POINT_DESCRIPTION_KEY_SET_NODE) },	/* 697 */
+  { "AECC_POINT_GROUP", DWG_TYPE_AECC_POINT_GROUP /*(1482)*/, _dwg_AECC_POINT_GROUP_fields, sizeof (struct _dwg_entity_AECC_POINT_GROUP) },	/* 698 */
+  { "AECC_POINT_GROUP_NODE", DWG_TYPE_AECC_POINT_GROUP_NODE /*(1483)*/, _dwg_AECC_POINT_GROUP_NODE_fields, sizeof (struct _dwg_object_AECC_POINT_GROUP_NODE) },	/* 699 */
+  { "AECC_POINT_NODE", DWG_TYPE_AECC_POINT_NODE /*(1484)*/, _dwg_AECC_POINT_NODE_fields, sizeof (struct _dwg_object_AECC_POINT_NODE) },	/* 700 */
+  { "AECC_POINT_PG", DWG_TYPE_AECC_POINT_PG /*(1485)*/, _dwg_AECC_POINT_PG_fields, sizeof (struct _dwg_object_AECC_POINT_PG) },	/* 701 */
+  { "AECC_POINT_STYLE", DWG_TYPE_AECC_POINT_STYLE /*(1486)*/, _dwg_AECC_POINT_STYLE_fields, sizeof (struct _dwg_object_AECC_POINT_STYLE) },	/* 702 */
+  { "AECC_POINT_TABLE", DWG_TYPE_AECC_POINT_TABLE /*(1487)*/, _dwg_AECC_POINT_TABLE_fields, sizeof (struct _dwg_entity_AECC_POINT_TABLE) },	/* 703 */
+  { "AECC_PPRESSURENETWORKBAND_LABELGROUP", DWG_TYPE_AECC_PPRESSURENETWORKBAND_LABELGROUP /*(1488)*/, _dwg_AECC_PPRESSURENETWORKBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_PPRESSURENETWORKBAND_LABELGROUP) },	/* 704 */
+  { "AECC_PRESSUREPART_LABEL", DWG_TYPE_AECC_PRESSUREPART_LABEL /*(1489)*/, _dwg_AECC_PRESSUREPART_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPART_LABEL) },	/* 705 */
+  { "AECC_PRESSUREPIPE", DWG_TYPE_AECC_PRESSUREPIPE /*(1490)*/, _dwg_AECC_PRESSUREPIPE_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPIPE) },	/* 706 */
+  { "AECC_PRESSUREPIPES_NETWORK", DWG_TYPE_AECC_PRESSUREPIPES_NETWORK /*(1491)*/, _dwg_AECC_PRESSUREPIPES_NETWORK_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPIPES_NETWORK) },	/* 707 */
+  { "AECC_PRESSUREPIPE_LABEL", DWG_TYPE_AECC_PRESSUREPIPE_LABEL /*(1492)*/, _dwg_AECC_PRESSUREPIPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSUREPIPE_LABEL) },	/* 708 */
+  { "AECC_PRESSURE_PART", DWG_TYPE_AECC_PRESSURE_PART /*(1493)*/, _dwg_AECC_PRESSURE_PART_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PART) },	/* 709 */
+  { "AECC_PRESSURE_PART_LIST", DWG_TYPE_AECC_PRESSURE_PART_LIST /*(1494)*/, _dwg_AECC_PRESSURE_PART_LIST_fields, sizeof (struct _dwg_object_AECC_PRESSURE_PART_LIST) },	/* 710 */
+  { "AECC_PRESSURE_PART_SECTION_LABEL", DWG_TYPE_AECC_PRESSURE_PART_SECTION_LABEL /*(1495)*/, _dwg_AECC_PRESSURE_PART_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PART_SECTION_LABEL) },	/* 711 */
+  { "AECC_PRESSURE_PART_TABLE", DWG_TYPE_AECC_PRESSURE_PART_TABLE /*(1496)*/, _dwg_AECC_PRESSURE_PART_TABLE_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PART_TABLE) },	/* 712 */
+  { "AECC_PRESSURE_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_PRESSURE_PIPE_PROFILE_LABEL /*(1497)*/, _dwg_AECC_PRESSURE_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PIPE_PROFILE_LABEL) },	/* 713 */
+  { "AECC_PRESSURE_PIPE_SECTION_LABEL", DWG_TYPE_AECC_PRESSURE_PIPE_SECTION_LABEL /*(1498)*/, _dwg_AECC_PRESSURE_PIPE_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PRESSURE_PIPE_SECTION_LABEL) },	/* 714 */
+  { "AECC_PRESSURE_PIPE_STYLE", DWG_TYPE_AECC_PRESSURE_PIPE_STYLE /*(1499)*/, _dwg_AECC_PRESSURE_PIPE_STYLE_fields, sizeof (struct _dwg_object_AECC_PRESSURE_PIPE_STYLE) },	/* 715 */
+  { "AECC_PROFILE", DWG_TYPE_AECC_PROFILE /*(1500)*/, _dwg_AECC_PROFILE_fields, sizeof (struct _dwg_entity_AECC_PROFILE) },	/* 716 */
+  { "AECC_PROFILEBAND_LABELGROUP", DWG_TYPE_AECC_PROFILEBAND_LABELGROUP /*(1501)*/, _dwg_AECC_PROFILEBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_PROFILEBAND_LABELGROUP) },	/* 717 */
+  { "AECC_PROFILEDATABAND_LABELGROUP", DWG_TYPE_AECC_PROFILEDATABAND_LABELGROUP /*(1502)*/, _dwg_AECC_PROFILEDATABAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_PROFILEDATABAND_LABELGROUP) },	/* 718 */
+  { "AECC_PROFILEPROJECTION_LABEL", DWG_TYPE_AECC_PROFILEPROJECTION_LABEL /*(1503)*/, _dwg_AECC_PROFILEPROJECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_PROFILEPROJECTION_LABEL) },	/* 719 */
+  { "AECC_PROFILESECTIONENTITY_STYLE", DWG_TYPE_AECC_PROFILESECTIONENTITY_STYLE /*(1504)*/, _dwg_AECC_PROFILESECTIONENTITY_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILESECTIONENTITY_STYLE) },	/* 720 */
+  { "AECC_PROFILE_CROSSING", DWG_TYPE_AECC_PROFILE_CROSSING /*(1505)*/, _dwg_AECC_PROFILE_CROSSING_fields, sizeof (struct _dwg_entity_AECC_PROFILE_CROSSING) },	/* 721 */
+  { "AECC_PROFILE_CROSSING_LABEL", DWG_TYPE_AECC_PROFILE_CROSSING_LABEL /*(1506)*/, _dwg_AECC_PROFILE_CROSSING_LABEL_fields, sizeof (struct _dwg_entity_AECC_PROFILE_CROSSING_LABEL) },	/* 722 */
+  { "AECC_PROFILE_DESIGN_CHECK_SET", DWG_TYPE_AECC_PROFILE_DESIGN_CHECK_SET /*(1507)*/, _dwg_AECC_PROFILE_DESIGN_CHECK_SET_fields, sizeof (struct _dwg_object_AECC_PROFILE_DESIGN_CHECK_SET) },	/* 723 */
+  { "AECC_PROFILE_LABEL_SET", DWG_TYPE_AECC_PROFILE_LABEL_SET /*(1508)*/, _dwg_AECC_PROFILE_LABEL_SET_fields, sizeof (struct _dwg_object_AECC_PROFILE_LABEL_SET) },	/* 724 */
+  { "AECC_PROFILE_PROJECTION", DWG_TYPE_AECC_PROFILE_PROJECTION /*(1509)*/, _dwg_AECC_PROFILE_PROJECTION_fields, sizeof (struct _dwg_entity_AECC_PROFILE_PROJECTION) },	/* 725 */
+  { "AECC_PROFILE_STYLE", DWG_TYPE_AECC_PROFILE_STYLE /*(1510)*/, _dwg_AECC_PROFILE_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_STYLE) },	/* 726 */
+  { "AECC_PROFILE_VIEW", DWG_TYPE_AECC_PROFILE_VIEW /*(1511)*/, _dwg_AECC_PROFILE_VIEW_fields, sizeof (struct _dwg_entity_AECC_PROFILE_VIEW) },	/* 727 */
+  { "AECC_PROFILE_VIEW_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_BAND_STYLE /*(1512)*/, _dwg_AECC_PROFILE_VIEW_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_BAND_STYLE) },	/* 728 */
+  { "AECC_PROFILE_VIEW_BAND_STYLE_SET", DWG_TYPE_AECC_PROFILE_VIEW_BAND_STYLE_SET /*(1513)*/, _dwg_AECC_PROFILE_VIEW_BAND_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_BAND_STYLE_SET) },	/* 729 */
+  { "AECC_PROFILE_VIEW_CANT_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_CANT_BAND_STYLE /*(1514)*/, _dwg_AECC_PROFILE_VIEW_CANT_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_CANT_BAND_STYLE) },	/* 730 */
+  { "AECC_PROFILE_VIEW_COGO_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_COGO_BAND_STYLE /*(1515)*/, _dwg_AECC_PROFILE_VIEW_COGO_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_COGO_BAND_STYLE) },	/* 731 */
+  { "AECC_PROFILE_VIEW_DATA_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_DATA_BAND_STYLE /*(1516)*/, _dwg_AECC_PROFILE_VIEW_DATA_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_DATA_BAND_STYLE) },	/* 732 */
+  { "AECC_PROFILE_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_PROFILE_VIEW_DEPTH_LABEL /*(1517)*/, _dwg_AECC_PROFILE_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_entity_AECC_PROFILE_VIEW_DEPTH_LABEL) },	/* 733 */
+  { "AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE /*(1518)*/, _dwg_AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_DISTANCE_BAND_STYLE) },	/* 734 */
+  { "AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE /*(1519)*/, _dwg_AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE) },	/* 735 */
+  { "AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE /*(1520)*/, _dwg_AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE) },	/* 736 */
+  { "AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE /*(1521)*/, _dwg_AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE) },	/* 737 */
+  { "AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE /*(1522)*/, _dwg_AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_ROAD_DESIGN_BAND_STYLE) },	/* 738 */
+  { "AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE /*(1523)*/, _dwg_AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE) },	/* 739 */
+  { "AECC_PROFILE_VIEW_SPEED_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_SPEED_BAND_STYLE /*(1524)*/, _dwg_AECC_PROFILE_VIEW_SPEED_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_SPEED_BAND_STYLE) },	/* 740 */
+  { "AECC_PROFILE_VIEW_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_STYLE /*(1525)*/, _dwg_AECC_PROFILE_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_STYLE) },	/* 741 */
+  { "AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE /*(1526)*/, _dwg_AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE) },	/* 742 */
+  { "AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE", DWG_TYPE_AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE /*(1527)*/, _dwg_AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE) },	/* 743 */
+  { "AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE", DWG_TYPE_AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE /*(1528)*/, _dwg_AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE_fields, sizeof (struct _dwg_entity_AECC_QUANTITY_TAKEOFF_AGGREGATE_TABLE) },	/* 744 */
+  { "AECC_QUANTITY_TAKEOFF_CRITERIA", DWG_TYPE_AECC_QUANTITY_TAKEOFF_CRITERIA /*(1529)*/, _dwg_AECC_QUANTITY_TAKEOFF_CRITERIA_fields, sizeof (struct _dwg_object_AECC_QUANTITY_TAKEOFF_CRITERIA) },	/* 745 */
+  { "AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION", DWG_TYPE_AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION /*(1530)*/, _dwg_AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION_fields, sizeof (struct _dwg_entity_AECC_QUANTITY_TAKEOFF_MATERIAL_SECTION) },	/* 746 */
+  { "AECC_QUERY_STATEMENT", DWG_TYPE_AECC_QUERY_STATEMENT /*(1531)*/, _dwg_AECC_QUERY_STATEMENT_fields, sizeof (struct _dwg_object_AECC_QUERY_STATEMENT) },	/* 747 */
+  { "AECC_REGION_PERSISTENT_REACTOR", DWG_TYPE_AECC_REGION_PERSISTENT_REACTOR /*(1532)*/, _dwg_AECC_REGION_PERSISTENT_REACTOR_fields, sizeof (struct _dwg_object_AECC_REGION_PERSISTENT_REACTOR) },	/* 748 */
+  { "AECC_ROADWAYLINK_STYLE", DWG_TYPE_AECC_ROADWAYLINK_STYLE /*(1533)*/, _dwg_AECC_ROADWAYLINK_STYLE_fields, sizeof (struct _dwg_object_AECC_ROADWAYLINK_STYLE) },	/* 749 */
+  { "AECC_ROADWAYMARKER_STYLE", DWG_TYPE_AECC_ROADWAYMARKER_STYLE /*(1534)*/, _dwg_AECC_ROADWAYMARKER_STYLE_fields, sizeof (struct _dwg_object_AECC_ROADWAYMARKER_STYLE) },	/* 750 */
+  { "AECC_ROADWAYSHAPE_STYLE", DWG_TYPE_AECC_ROADWAYSHAPE_STYLE /*(1535)*/, _dwg_AECC_ROADWAYSHAPE_STYLE_fields, sizeof (struct _dwg_object_AECC_ROADWAYSHAPE_STYLE) },	/* 751 */
+  { "AECC_ROADWAYSTATE", DWG_TYPE_AECC_ROADWAYSTATE /*(1536)*/, _dwg_AECC_ROADWAYSTATE_fields, sizeof (struct _dwg_entity_AECC_ROADWAYSTATE) },	/* 752 */
+  { "AECC_ROADWAY_STYLE_SET", DWG_TYPE_AECC_ROADWAY_STYLE_SET /*(1537)*/, _dwg_AECC_ROADWAY_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_ROADWAY_STYLE_SET) },	/* 753 */
+  { "AECC_ROOT_SETTINGS_NODE", DWG_TYPE_AECC_ROOT_SETTINGS_NODE /*(1538)*/, _dwg_AECC_ROOT_SETTINGS_NODE_fields, sizeof (struct _dwg_object_AECC_ROOT_SETTINGS_NODE) },	/* 754 */
+  { "AECC_RUNTIMESTATE", DWG_TYPE_AECC_RUNTIMESTATE /*(1539)*/, _dwg_AECC_RUNTIMESTATE_fields, sizeof (struct _dwg_entity_AECC_RUNTIMESTATE) },	/* 755 */
+  { "AECC_SAMPLELINE_LABELING", DWG_TYPE_AECC_SAMPLELINE_LABELING /*(1540)*/, _dwg_AECC_SAMPLELINE_LABELING_fields, sizeof (struct _dwg_entity_AECC_SAMPLELINE_LABELING) },	/* 756 */
+  { "AECC_SAMPLE_LINE", DWG_TYPE_AECC_SAMPLE_LINE /*(1541)*/, _dwg_AECC_SAMPLE_LINE_fields, sizeof (struct _dwg_entity_AECC_SAMPLE_LINE) },	/* 757 */
+  { "AECC_SAMPLE_LINE_GROUP", DWG_TYPE_AECC_SAMPLE_LINE_GROUP /*(1542)*/, _dwg_AECC_SAMPLE_LINE_GROUP_fields, sizeof (struct _dwg_entity_AECC_SAMPLE_LINE_GROUP) },	/* 758 */
+  { "AECC_SAMPLE_LINE_GROUP_STYLE", DWG_TYPE_AECC_SAMPLE_LINE_GROUP_STYLE /*(1543)*/, _dwg_AECC_SAMPLE_LINE_GROUP_STYLE_fields, sizeof (struct _dwg_object_AECC_SAMPLE_LINE_GROUP_STYLE) },	/* 759 */
+  { "AECC_SAMPLE_LINE_STYLE", DWG_TYPE_AECC_SAMPLE_LINE_STYLE /*(1544)*/, _dwg_AECC_SAMPLE_LINE_STYLE_fields, sizeof (struct _dwg_object_AECC_SAMPLE_LINE_STYLE) },	/* 760 */
+  { "AECC_SECTION", DWG_TYPE_AECC_SECTION /*(1545)*/, _dwg_AECC_SECTION_fields, sizeof (struct _dwg_entity_AECC_SECTION) },	/* 761 */
+  { "AECC_SECTIONBAND_LABELGROUP", DWG_TYPE_AECC_SECTIONBAND_LABELGROUP /*(1546)*/, _dwg_AECC_SECTIONBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SECTIONBAND_LABELGROUP) },	/* 762 */
+  { "AECC_SECTIONDATABAND_LABELGROUP", DWG_TYPE_AECC_SECTIONDATABAND_LABELGROUP /*(1547)*/, _dwg_AECC_SECTIONDATABAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SECTIONDATABAND_LABELGROUP) },	/* 763 */
+  { "AECC_SECTIONSEGMENTBAND_LABELGROUP", DWG_TYPE_AECC_SECTIONSEGMENTBAND_LABELGROUP /*(1548)*/, _dwg_AECC_SECTIONSEGMENTBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SECTIONSEGMENTBAND_LABELGROUP) },	/* 764 */
+  { "AECC_SECTION_CORRIDOR", DWG_TYPE_AECC_SECTION_CORRIDOR /*(1549)*/, _dwg_AECC_SECTION_CORRIDOR_fields, sizeof (struct _dwg_entity_AECC_SECTION_CORRIDOR) },	/* 765 */
+  { "AECC_SECTION_CROSSING_LABEL", DWG_TYPE_AECC_SECTION_CROSSING_LABEL /*(1550)*/, _dwg_AECC_SECTION_CROSSING_LABEL_fields, sizeof (struct _dwg_entity_AECC_SECTION_CROSSING_LABEL) },	/* 766 */
+  { "AECC_SECTION_GRADEBREAK_LABEL_GROUP", DWG_TYPE_AECC_SECTION_GRADEBREAK_LABEL_GROUP /*(1551)*/, _dwg_AECC_SECTION_GRADEBREAK_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_GRADEBREAK_LABEL_GROUP) },	/* 767 */
+  { "AECC_SECTION_LABEL_GROUP", DWG_TYPE_AECC_SECTION_LABEL_GROUP /*(1552)*/, _dwg_AECC_SECTION_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_LABEL_GROUP) },	/* 768 */
+  { "AECC_SECTION_LABEL_SET", DWG_TYPE_AECC_SECTION_LABEL_SET /*(1553)*/, _dwg_AECC_SECTION_LABEL_SET_fields, sizeof (struct _dwg_object_AECC_SECTION_LABEL_SET) },	/* 769 */
+  { "AECC_SECTION_MINOR_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_SECTION_MINOR_OFFSET_LABEL_GROUP /*(1554)*/, _dwg_AECC_SECTION_MINOR_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_MINOR_OFFSET_LABEL_GROUP) },	/* 770 */
+  { "AECC_SECTION_OFFSET_LABEL_GROUP", DWG_TYPE_AECC_SECTION_OFFSET_LABEL_GROUP /*(1555)*/, _dwg_AECC_SECTION_OFFSET_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_OFFSET_LABEL_GROUP) },	/* 771 */
+  { "AECC_SECTION_PIPE_NETWORK", DWG_TYPE_AECC_SECTION_PIPE_NETWORK /*(1556)*/, _dwg_AECC_SECTION_PIPE_NETWORK_fields, sizeof (struct _dwg_entity_AECC_SECTION_PIPE_NETWORK) },	/* 772 */
+  { "AECC_SECTION_PRESSUREPIPE_NETWORK", DWG_TYPE_AECC_SECTION_PRESSUREPIPE_NETWORK /*(1557)*/, _dwg_AECC_SECTION_PRESSUREPIPE_NETWORK_fields, sizeof (struct _dwg_entity_AECC_SECTION_PRESSUREPIPE_NETWORK) },	/* 773 */
+  { "AECC_SECTION_PROJECTION", DWG_TYPE_AECC_SECTION_PROJECTION /*(1558)*/, _dwg_AECC_SECTION_PROJECTION_fields, sizeof (struct _dwg_entity_AECC_SECTION_PROJECTION) },	/* 774 */
+  { "AECC_SECTION_PROJECTION_LABEL", DWG_TYPE_AECC_SECTION_PROJECTION_LABEL /*(1559)*/, _dwg_AECC_SECTION_PROJECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_SECTION_PROJECTION_LABEL) },	/* 775 */
+  { "AECC_SECTION_SEGMENT_LABEL_GROUP", DWG_TYPE_AECC_SECTION_SEGMENT_LABEL_GROUP /*(1560)*/, _dwg_AECC_SECTION_SEGMENT_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_SECTION_SEGMENT_LABEL_GROUP) },	/* 776 */
+  { "AECC_SECTION_STYLE", DWG_TYPE_AECC_SECTION_STYLE /*(1561)*/, _dwg_AECC_SECTION_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_STYLE) },	/* 777 */
+  { "AECC_SECTION_VIEW_BAND_STYLE", DWG_TYPE_AECC_SECTION_VIEW_BAND_STYLE /*(1562)*/, _dwg_AECC_SECTION_VIEW_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_BAND_STYLE) },	/* 778 */
+  { "AECC_SECTION_VIEW_BAND_STYLE_SET", DWG_TYPE_AECC_SECTION_VIEW_BAND_STYLE_SET /*(1563)*/, _dwg_AECC_SECTION_VIEW_BAND_STYLE_SET_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_BAND_STYLE_SET) },	/* 779 */
+  { "AECC_SECTION_VIEW_DATA_BAND_STYLE", DWG_TYPE_AECC_SECTION_VIEW_DATA_BAND_STYLE /*(1564)*/, _dwg_AECC_SECTION_VIEW_DATA_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_DATA_BAND_STYLE) },	/* 780 */
+  { "AECC_SECTION_VIEW_DEPTH_LABEL", DWG_TYPE_AECC_SECTION_VIEW_DEPTH_LABEL /*(1565)*/, _dwg_AECC_SECTION_VIEW_DEPTH_LABEL_fields, sizeof (struct _dwg_entity_AECC_SECTION_VIEW_DEPTH_LABEL) },	/* 781 */
+  { "AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE", DWG_TYPE_AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE /*(1566)*/, _dwg_AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE_fields, sizeof (struct _dwg_entity_AECC_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE) },	/* 782 */
+  { "AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE", DWG_TYPE_AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE /*(1567)*/, _dwg_AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE) },	/* 783 */
+  { "AECC_SECTION_VIEW_STYLE", DWG_TYPE_AECC_SECTION_VIEW_STYLE /*(1568)*/, _dwg_AECC_SECTION_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_SECTION_VIEW_STYLE) },	/* 784 */
+  { "AECC_SETTINGS_NODE", DWG_TYPE_AECC_SETTINGS_NODE /*(1569)*/, _dwg_AECC_SETTINGS_NODE_fields, sizeof (struct _dwg_object_AECC_SETTINGS_NODE) },	/* 785 */
+  { "AECC_SHEET", DWG_TYPE_AECC_SHEET /*(1570)*/, _dwg_AECC_SHEET_fields, sizeof (struct _dwg_entity_AECC_SHEET) },	/* 786 */
+  { "AECC_SHEET_STYLE", DWG_TYPE_AECC_SHEET_STYLE /*(1571)*/, _dwg_AECC_SHEET_STYLE_fields, sizeof (struct _dwg_object_AECC_SHEET_STYLE) },	/* 787 */
+  { "AECC_SLOPE_PATTERN_STYLE", DWG_TYPE_AECC_SLOPE_PATTERN_STYLE /*(1572)*/, _dwg_AECC_SLOPE_PATTERN_STYLE_fields, sizeof (struct _dwg_object_AECC_SLOPE_PATTERN_STYLE) },	/* 788 */
+  { "AECC_SPANNING_PIPE_LABEL", DWG_TYPE_AECC_SPANNING_PIPE_LABEL /*(1573)*/, _dwg_AECC_SPANNING_PIPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SPANNING_PIPE_LABEL) },	/* 789 */
+  { "AECC_SPANNING_PIPE_PROFILE_LABEL", DWG_TYPE_AECC_SPANNING_PIPE_PROFILE_LABEL /*(1574)*/, _dwg_AECC_SPANNING_PIPE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SPANNING_PIPE_PROFILE_LABEL) },	/* 790 */
+  { "AECC_SPEED_BAND_LABELGROUP", DWG_TYPE_AECC_SPEED_BAND_LABELGROUP /*(1575)*/, _dwg_AECC_SPEED_BAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SPEED_BAND_LABELGROUP) },	/* 791 */
+  { "AECC_STATION_ELEVATION_LABEL", DWG_TYPE_AECC_STATION_ELEVATION_LABEL /*(1576)*/, _dwg_AECC_STATION_ELEVATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_STATION_ELEVATION_LABEL) },	/* 792 */
+  { "AECC_STATION_FORMAT_STYLE", DWG_TYPE_AECC_STATION_FORMAT_STYLE /*(1577)*/, _dwg_AECC_STATION_FORMAT_STYLE_fields, sizeof (struct _dwg_object_AECC_STATION_FORMAT_STYLE) },	/* 793 */
+  { "AECC_STATION_OFFSET_LABEL", DWG_TYPE_AECC_STATION_OFFSET_LABEL /*(1578)*/, _dwg_AECC_STATION_OFFSET_LABEL_fields, sizeof (struct _dwg_entity_AECC_STATION_OFFSET_LABEL) },	/* 794 */
+  { "AECC_STRUCTURE", DWG_TYPE_AECC_STRUCTURE /*(1579)*/, _dwg_AECC_STRUCTURE_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE) },	/* 795 */
+  { "AECC_STRUCTURE_LABEL", DWG_TYPE_AECC_STRUCTURE_LABEL /*(1580)*/, _dwg_AECC_STRUCTURE_LABEL_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE_LABEL) },	/* 796 */
+  { "AECC_STRUCTURE_PROFILE_LABEL", DWG_TYPE_AECC_STRUCTURE_PROFILE_LABEL /*(1581)*/, _dwg_AECC_STRUCTURE_PROFILE_LABEL_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE_PROFILE_LABEL) },	/* 797 */
+  { "AECC_STRUCTURE_RULES", DWG_TYPE_AECC_STRUCTURE_RULES /*(1582)*/, _dwg_AECC_STRUCTURE_RULES_fields, sizeof (struct _dwg_object_AECC_STRUCTURE_RULES) },	/* 798 */
+  { "AECC_STRUCTURE_SECTION_LABEL", DWG_TYPE_AECC_STRUCTURE_SECTION_LABEL /*(1583)*/, _dwg_AECC_STRUCTURE_SECTION_LABEL_fields, sizeof (struct _dwg_entity_AECC_STRUCTURE_SECTION_LABEL) },	/* 799 */
+  { "AECC_STUCTURE_STYLE", DWG_TYPE_AECC_STUCTURE_STYLE /*(1584)*/, _dwg_AECC_STUCTURE_STYLE_fields, sizeof (struct _dwg_object_AECC_STUCTURE_STYLE) },	/* 800 */
+  { "AECC_STYLE", DWG_TYPE_AECC_STYLE /*(1585)*/, _dwg_AECC_STYLE_fields, sizeof (struct _dwg_object_AECC_STYLE) },	/* 801 */
+  { "AECC_SUBASSEMBLY", DWG_TYPE_AECC_SUBASSEMBLY /*(1586)*/, _dwg_AECC_SUBASSEMBLY_fields, sizeof (struct _dwg_entity_AECC_SUBASSEMBLY) },	/* 802 */
+  { "AECC_SUBASSEMBLY_STYLE", DWG_TYPE_AECC_SUBASSEMBLY_STYLE /*(1587)*/, _dwg_AECC_SUBASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AECC_SUBASSEMBLY_STYLE) },	/* 803 */
+  { "AECC_SUPERELEVATIONBAND_LABELGROUP", DWG_TYPE_AECC_SUPERELEVATIONBAND_LABELGROUP /*(1588)*/, _dwg_AECC_SUPERELEVATIONBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_SUPERELEVATIONBAND_LABELGROUP) },	/* 804 */
+  { "AECC_SUPERELEVATION_DIAGRAM_VIEW", DWG_TYPE_AECC_SUPERELEVATION_DIAGRAM_VIEW /*(1589)*/, _dwg_AECC_SUPERELEVATION_DIAGRAM_VIEW_fields, sizeof (struct _dwg_entity_AECC_SUPERELEVATION_DIAGRAM_VIEW) },	/* 805 */
+  { "AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE", DWG_TYPE_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE /*(1590)*/, _dwg_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE_fields, sizeof (struct _dwg_object_AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE) },	/* 806 */
+  { "AECC_SURFACE", DWG_TYPE_AECC_SURFACE /*(1591)*/, _dwg_AECC_SURFACE_fields, sizeof (struct _dwg_entity_AECC_SURFACE) },	/* 807 */
+  { "AECC_SURFACE_CONTOUR_LABELING", DWG_TYPE_AECC_SURFACE_CONTOUR_LABELING /*(1592)*/, _dwg_AECC_SURFACE_CONTOUR_LABELING_fields, sizeof (struct _dwg_entity_AECC_SURFACE_CONTOUR_LABELING) },	/* 808 */
+  { "AECC_SURFACE_ELEVATION_LABEL", DWG_TYPE_AECC_SURFACE_ELEVATION_LABEL /*(1593)*/, _dwg_AECC_SURFACE_ELEVATION_LABEL_fields, sizeof (struct _dwg_entity_AECC_SURFACE_ELEVATION_LABEL) },	/* 809 */
+  { "AECC_SURFACE_SLOPE_LABEL", DWG_TYPE_AECC_SURFACE_SLOPE_LABEL /*(1594)*/, _dwg_AECC_SURFACE_SLOPE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SURFACE_SLOPE_LABEL) },	/* 810 */
+  { "AECC_SURFACE_STYLE", DWG_TYPE_AECC_SURFACE_STYLE /*(1595)*/, _dwg_AECC_SURFACE_STYLE_fields, sizeof (struct _dwg_object_AECC_SURFACE_STYLE) },	/* 811 */
+  { "AECC_SURVERY_FIGURE_LABEL", DWG_TYPE_AECC_SURVERY_FIGURE_LABEL /*(1596)*/, _dwg_AECC_SURVERY_FIGURE_LABEL_fields, sizeof (struct _dwg_entity_AECC_SURVERY_FIGURE_LABEL) },	/* 812 */
+  { "AECC_SVFIGURE", DWG_TYPE_AECC_SVFIGURE /*(1597)*/, _dwg_AECC_SVFIGURE_fields, sizeof (struct _dwg_entity_AECC_SVFIGURE) },	/* 813 */
+  { "AECC_SVFIGURE_SEGMENT_LABEL", DWG_TYPE_AECC_SVFIGURE_SEGMENT_LABEL /*(1598)*/, _dwg_AECC_SVFIGURE_SEGMENT_LABEL_fields, sizeof (struct _dwg_entity_AECC_SVFIGURE_SEGMENT_LABEL) },	/* 814 */
+  { "AECC_SVFIGURE_STYLE", DWG_TYPE_AECC_SVFIGURE_STYLE /*(1599)*/, _dwg_AECC_SVFIGURE_STYLE_fields, sizeof (struct _dwg_object_AECC_SVFIGURE_STYLE) },	/* 815 */
+  { "AECC_SVNETWORK", DWG_TYPE_AECC_SVNETWORK /*(1600)*/, _dwg_AECC_SVNETWORK_fields, sizeof (struct _dwg_entity_AECC_SVNETWORK) },	/* 816 */
+  { "AECC_SVNETWORK_STYLE", DWG_TYPE_AECC_SVNETWORK_STYLE /*(1601)*/, _dwg_AECC_SVNETWORK_STYLE_fields, sizeof (struct _dwg_object_AECC_SVNETWORK_STYLE) },	/* 817 */
+  { "AECC_TABLE", DWG_TYPE_AECC_TABLE /*(1602)*/, _dwg_AECC_TABLE_fields, sizeof (struct _dwg_entity_AECC_TABLE) },	/* 818 */
+  { "AECC_TABLE_STYLE", DWG_TYPE_AECC_TABLE_STYLE /*(1603)*/, _dwg_AECC_TABLE_STYLE_fields, sizeof (struct _dwg_object_AECC_TABLE_STYLE) },	/* 819 */
+  { "AECC_TAG_MANAGER", DWG_TYPE_AECC_TAG_MANAGER /*(1604)*/, _dwg_AECC_TAG_MANAGER_fields, sizeof (struct _dwg_object_AECC_TAG_MANAGER) },	/* 820 */
+  { "AECC_TIN_SURFACE", DWG_TYPE_AECC_TIN_SURFACE /*(1605)*/, _dwg_AECC_TIN_SURFACE_fields, sizeof (struct _dwg_entity_AECC_TIN_SURFACE) },	/* 821 */
+  { "AECC_TREE_NODE", DWG_TYPE_AECC_TREE_NODE /*(1606)*/, _dwg_AECC_TREE_NODE_fields, sizeof (struct _dwg_object_AECC_TREE_NODE) },	/* 822 */
+  { "AECC_TREE_NODE_CLONE_HELPER", DWG_TYPE_AECC_TREE_NODE_CLONE_HELPER /*(1607)*/, _dwg_AECC_TREE_NODE_CLONE_HELPER_fields, sizeof (struct _dwg_object_AECC_TREE_NODE_CLONE_HELPER) },	/* 823 */
+  { "AECC_USED_PROPERTYSET_PATH_HOST", DWG_TYPE_AECC_USED_PROPERTYSET_PATH_HOST /*(1608)*/, _dwg_AECC_USED_PROPERTYSET_PATH_HOST_fields, sizeof (struct _dwg_object_AECC_USED_PROPERTYSET_PATH_HOST) },	/* 824 */
+  { "AECC_USER_DEFINED_ATTRIBUTE", DWG_TYPE_AECC_USER_DEFINED_ATTRIBUTE /*(1609)*/, _dwg_AECC_USER_DEFINED_ATTRIBUTE_fields, sizeof (struct _dwg_object_AECC_USER_DEFINED_ATTRIBUTE) },	/* 825 */
+  { "AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION", DWG_TYPE_AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION /*(1610)*/, _dwg_AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION_fields, sizeof (struct _dwg_object_AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION) },	/* 826 */
+  { "AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP /*(1611)*/, _dwg_AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_CRESTCURVE_LABEL_GROUP) },	/* 827 */
+  { "AECC_VALIGNMENT_LABELGROUP", DWG_TYPE_AECC_VALIGNMENT_LABELGROUP /*(1612)*/, _dwg_AECC_VALIGNMENT_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_LABELGROUP) },	/* 828 */
+  { "AECC_VALIGNMENT_LABELING", DWG_TYPE_AECC_VALIGNMENT_LABELING /*(1613)*/, _dwg_AECC_VALIGNMENT_LABELING_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_LABELING) },	/* 829 */
+  { "AECC_VALIGNMENT_LINE_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_LINE_LABEL_GROUP /*(1614)*/, _dwg_AECC_VALIGNMENT_LINE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_LINE_LABEL_GROUP) },	/* 830 */
+  { "AECC_VALIGNMENT_MINOR_STATION_LABELGROUP", DWG_TYPE_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP /*(1615)*/, _dwg_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP) },	/* 831 */
+  { "AECC_VALIGNMENT_PVI_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_PVI_LABEL_GROUP /*(1616)*/, _dwg_AECC_VALIGNMENT_PVI_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_PVI_LABEL_GROUP) },	/* 832 */
+  { "AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP /*(1617)*/, _dwg_AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_SAGCURVE_LABEL_GROUP) },	/* 833 */
+  { "AECC_VALIGNMENT_STATION_LABEL_GROUP", DWG_TYPE_AECC_VALIGNMENT_STATION_LABEL_GROUP /*(1618)*/, _dwg_AECC_VALIGNMENT_STATION_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VALIGNMENT_STATION_LABEL_GROUP) },	/* 834 */
+  { "AECC_VALIGNMENT_STYLE_EXTENSION", DWG_TYPE_AECC_VALIGNMENT_STYLE_EXTENSION /*(1619)*/, _dwg_AECC_VALIGNMENT_STYLE_EXTENSION_fields, sizeof (struct _dwg_object_AECC_VALIGNMENT_STYLE_EXTENSION) },	/* 835 */
+  { "AECC_VERTICALGEOMETRYBAND_LABELGROUP", DWG_TYPE_AECC_VERTICALGEOMETRYBAND_LABELGROUP /*(1620)*/, _dwg_AECC_VERTICALGEOMETRYBAND_LABELGROUP_fields, sizeof (struct _dwg_entity_AECC_VERTICALGEOMETRYBAND_LABELGROUP) },	/* 836 */
+  { "AECC_VIEWFRAME", DWG_TYPE_AECC_VIEWFRAME /*(1621)*/, _dwg_AECC_VIEWFRAME_fields, sizeof (struct _dwg_entity_AECC_VIEWFRAME) },	/* 837 */
+  { "AECC_VIEWFRAME_LABEL_GROUP", DWG_TYPE_AECC_VIEWFRAME_LABEL_GROUP /*(1622)*/, _dwg_AECC_VIEWFRAME_LABEL_GROUP_fields, sizeof (struct _dwg_entity_AECC_VIEWFRAME_LABEL_GROUP) },	/* 838 */
+  { "AECC_VIEWPORT_CONFIG", DWG_TYPE_AECC_VIEWPORT_CONFIG /*(1623)*/, _dwg_AECC_VIEWPORT_CONFIG_fields, sizeof (struct _dwg_object_AECC_VIEWPORT_CONFIG) },	/* 839 */
+  { "AECC_VIEWPORT_NODE", DWG_TYPE_AECC_VIEWPORT_NODE /*(1624)*/, _dwg_AECC_VIEWPORT_NODE_fields, sizeof (struct _dwg_object_AECC_VIEWPORT_NODE) },	/* 840 */
+  { "AECC_VIEW_FRAME_STYLE", DWG_TYPE_AECC_VIEW_FRAME_STYLE /*(1625)*/, _dwg_AECC_VIEW_FRAME_STYLE_fields, sizeof (struct _dwg_object_AECC_VIEW_FRAME_STYLE) },	/* 841 */
+  { "AECC_XTREE_NODE", DWG_TYPE_AECC_XTREE_NODE /*(1626)*/, _dwg_AECC_XTREE_NODE_fields, sizeof (struct _dwg_object_AECC_XTREE_NODE) },	/* 842 */
+  { "AECIDBCOLOR", DWG_TYPE_AECIDBCOLOR /*(1627)*/, NULL, 0 },	/* 843 */
+  { "AECIDBCOLORMAP", DWG_TYPE_AECIDBCOLORMAP /*(1628)*/, NULL, 0 },	/* 844 */
+  { "AECIDBEMBEDDEDIMAGEDATA", DWG_TYPE_AECIDBEMBEDDEDIMAGEDATA /*(1629)*/, NULL, 0 },	/* 845 */
+  { "AECIDBEMBEDDEDRASTERIMAGE", DWG_TYPE_AECIDBEMBEDDEDRASTERIMAGE /*(1630)*/, NULL, 0 },	/* 846 */
+  { "AECIDBEMBEDDEDRASTERIMAGEDEF", DWG_TYPE_AECIDBEMBEDDEDRASTERIMAGEDEF /*(1631)*/, NULL, 0 },	/* 847 */
+  { "AECIDBRASTERIMAGEDEF", DWG_TYPE_AECIDBRASTERIMAGEDEF /*(1632)*/, NULL, 0 },	/* 848 */
+  { "AECMX_DB_DISP_REP_DIM_GROUP", DWG_TYPE_AECMX_DB_DISP_REP_DIM_GROUP /*(1633)*/, _dwg_AECMX_DB_DISP_REP_DIM_GROUP_fields, sizeof (struct _dwg_object_AECMX_DB_DISP_REP_DIM_GROUP) },	/* 849 */
+  { "AECS_DISP_PROPS_MEMBER", DWG_TYPE_AECS_DISP_PROPS_MEMBER /*(1634)*/, _dwg_AECS_DISP_PROPS_MEMBER_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER) },	/* 850 */
+  { "AECS_DISP_PROPS_MEMBER_LOGICAL", DWG_TYPE_AECS_DISP_PROPS_MEMBER_LOGICAL /*(1635)*/, _dwg_AECS_DISP_PROPS_MEMBER_LOGICAL_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_LOGICAL) },	/* 851 */
+  { "AECS_DISP_PROPS_MEMBER_PLAN", DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN /*(1636)*/, _dwg_AECS_DISP_PROPS_MEMBER_PLAN_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_PLAN) },	/* 852 */
+  { "AECS_DISP_PROPS_MEMBER_PLAN_SKETCH", DWG_TYPE_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH /*(1637)*/, _dwg_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_PLAN_SKETCH) },	/* 853 */
+  { "AECS_DISP_PROPS_MEMBER_PROJECTED", DWG_TYPE_AECS_DISP_PROPS_MEMBER_PROJECTED /*(1638)*/, _dwg_AECS_DISP_PROPS_MEMBER_PROJECTED_fields, sizeof (struct _dwg_object_AECS_DISP_PROPS_MEMBER_PROJECTED) },	/* 854 */
+  { "AECS_DISP_REP_MEMBER", DWG_TYPE_AECS_DISP_REP_MEMBER /*(1639)*/, _dwg_AECS_DISP_REP_MEMBER_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER) },	/* 855 */
+  { "AECS_DISP_REP_MEMBER_ELEVATION_DESIGN", DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN /*(1640)*/, _dwg_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_ELEVATION_DESIGN) },	/* 856 */
+  { "AECS_DISP_REP_MEMBER_ELEVATION_DETAIL", DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL /*(1641)*/, _dwg_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL) },	/* 857 */
+  { "AECS_DISP_REP_MEMBER_LOGICAL", DWG_TYPE_AECS_DISP_REP_MEMBER_LOGICAL /*(1642)*/, _dwg_AECS_DISP_REP_MEMBER_LOGICAL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_LOGICAL) },	/* 858 */
+  { "AECS_DISP_REP_MEMBER_MODEL", DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL /*(1643)*/, _dwg_AECS_DISP_REP_MEMBER_MODEL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_MODEL) },	/* 859 */
+  { "AECS_DISP_REP_MEMBER_MODEL_DESIGN", DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DESIGN /*(1644)*/, _dwg_AECS_DISP_REP_MEMBER_MODEL_DESIGN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_MODEL_DESIGN) },	/* 860 */
+  { "AECS_DISP_REP_MEMBER_MODEL_DETAIL", DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DETAIL /*(1645)*/, _dwg_AECS_DISP_REP_MEMBER_MODEL_DETAIL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_MODEL_DETAIL) },	/* 861 */
+  { "AECS_DISP_REP_MEMBER_PLAN", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN /*(1646)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN) },	/* 862 */
+  { "AECS_DISP_REP_MEMBER_PLAN_DESIGN", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DESIGN /*(1647)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_DESIGN_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN_DESIGN) },	/* 863 */
+  { "AECS_DISP_REP_MEMBER_PLAN_DETAIL", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DETAIL /*(1648)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_DETAIL_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN_DETAIL) },	/* 864 */
+  { "AECS_DISP_REP_MEMBER_PLAN_SKETCH", DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_SKETCH /*(1649)*/, _dwg_AECS_DISP_REP_MEMBER_PLAN_SKETCH_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PLAN_SKETCH) },	/* 865 */
+  { "AECS_DISP_REP_MEMBER_PROJECTED", DWG_TYPE_AECS_DISP_REP_MEMBER_PROJECTED /*(1650)*/, _dwg_AECS_DISP_REP_MEMBER_PROJECTED_fields, sizeof (struct _dwg_object_AECS_DISP_REP_MEMBER_PROJECTED) },	/* 866 */
+  { "AECS_MEMBER", DWG_TYPE_AECS_MEMBER /*(1651)*/, _dwg_AECS_MEMBER_fields, sizeof (struct _dwg_entity_AECS_MEMBER) },	/* 867 */
+  { "AECS_MEMBER_NODE_SHAPE", DWG_TYPE_AECS_MEMBER_NODE_SHAPE /*(1652)*/, _dwg_AECS_MEMBER_NODE_SHAPE_fields, sizeof (struct _dwg_object_AECS_MEMBER_NODE_SHAPE) },	/* 868 */
+  { "AECS_MEMBER_STYLE", DWG_TYPE_AECS_MEMBER_STYLE /*(1653)*/, _dwg_AECS_MEMBER_STYLE_fields, sizeof (struct _dwg_object_AECS_MEMBER_STYLE) },	/* 869 */
+  { "AEC_2DSECTION_STYLE", DWG_TYPE_AEC_2DSECTION_STYLE /*(1654)*/, _dwg_AEC_2DSECTION_STYLE_fields, sizeof (struct _dwg_object_AEC_2DSECTION_STYLE) },	/* 870 */
+  { "AEC_2D_SECTION", DWG_TYPE_AEC_2D_SECTION /*(1655)*/, _dwg_AEC_2D_SECTION_fields, sizeof (struct _dwg_entity_AEC_2D_SECTION) },	/* 871 */
+  { "AEC_AECDBAREAGROUPDEF", DWG_TYPE_AEC_AECDBAREAGROUPDEF /*(1656)*/, _dwg_AEC_AECDBAREAGROUPDEF_fields, sizeof (struct _dwg_object_AEC_AECDBAREAGROUPDEF) },	/* 872 */
+  { "AEC_AECDBAREAGROUPSTYLE", DWG_TYPE_AEC_AECDBAREAGROUPSTYLE /*(1657)*/, _dwg_AEC_AECDBAREAGROUPSTYLE_fields, sizeof (struct _dwg_object_AEC_AECDBAREAGROUPSTYLE) },	/* 873 */
+  { "AEC_AECDBAREAMODIFIER", DWG_TYPE_AEC_AECDBAREAMODIFIER /*(1658)*/, _dwg_AEC_AECDBAREAMODIFIER_fields, sizeof (struct _dwg_object_AEC_AECDBAREAMODIFIER) },	/* 874 */
+  { "AEC_AECDBAREAPROPOSALNAMES", DWG_TYPE_AEC_AECDBAREAPROPOSALNAMES /*(1659)*/, _dwg_AEC_AECDBAREAPROPOSALNAMES_fields, sizeof (struct _dwg_object_AEC_AECDBAREAPROPOSALNAMES) },	/* 875 */
+  { "AEC_AECDBAREASTYLE", DWG_TYPE_AEC_AECDBAREASTYLE /*(1660)*/, _dwg_AEC_AECDBAREASTYLE_fields, sizeof (struct _dwg_object_AEC_AECDBAREASTYLE) },	/* 876 */
+  { "AEC_AECDBDISPREPAREA100", DWG_TYPE_AEC_AECDBDISPREPAREA100 /*(1661)*/, _dwg_AEC_AECDBDISPREPAREA100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREA100) },	/* 877 */
+  { "AEC_AECDBDISPREPAREA50", DWG_TYPE_AEC_AECDBDISPREPAREA50 /*(1662)*/, _dwg_AEC_AECDBDISPREPAREA50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREA50) },	/* 878 */
+  { "AEC_AECDBDISPREPAREAGROUP100", DWG_TYPE_AEC_AECDBDISPREPAREAGROUP100 /*(1663)*/, _dwg_AEC_AECDBDISPREPAREAGROUP100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREAGROUP100) },	/* 879 */
+  { "AEC_AECDBDISPREPAREAGROUP50", DWG_TYPE_AEC_AECDBDISPREPAREAGROUP50 /*(1664)*/, _dwg_AEC_AECDBDISPREPAREAGROUP50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPAREAGROUP50) },	/* 880 */
+  { "AEC_AECDBDISPREPBDGELEVLINEPLAN100", DWG_TYPE_AEC_AECDBDISPREPBDGELEVLINEPLAN100 /*(1665)*/, _dwg_AEC_AECDBDISPREPBDGELEVLINEPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGELEVLINEPLAN100) },	/* 881 */
+  { "AEC_AECDBDISPREPBDGELEVLINEPLAN50", DWG_TYPE_AEC_AECDBDISPREPBDGELEVLINEPLAN50 /*(1666)*/, _dwg_AEC_AECDBDISPREPBDGELEVLINEPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGELEVLINEPLAN50) },	/* 882 */
+  { "AEC_AECDBDISPREPBDGSECTIONLINEPLAN100", DWG_TYPE_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100 /*(1667)*/, _dwg_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGSECTIONLINEPLAN100) },	/* 883 */
+  { "AEC_AECDBDISPREPBDGSECTIONLINEPLAN50", DWG_TYPE_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50 /*(1668)*/, _dwg_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPBDGSECTIONLINEPLAN50) },	/* 884 */
+  { "AEC_AECDBDISPREPCEILINGGRIDPLAN100", DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN100 /*(1669)*/, _dwg_AEC_AECDBDISPREPCEILINGGRIDPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCEILINGGRIDPLAN100) },	/* 885 */
+  { "AEC_AECDBDISPREPCEILINGGRIDPLAN50", DWG_TYPE_AEC_AECDBDISPREPCEILINGGRIDPLAN50 /*(1670)*/, _dwg_AEC_AECDBDISPREPCEILINGGRIDPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCEILINGGRIDPLAN50) },	/* 886 */
+  { "AEC_AECDBDISPREPCOLUMNGRIDPLAN100", DWG_TYPE_AEC_AECDBDISPREPCOLUMNGRIDPLAN100 /*(1671)*/, _dwg_AEC_AECDBDISPREPCOLUMNGRIDPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCOLUMNGRIDPLAN100) },	/* 887 */
+  { "AEC_AECDBDISPREPCOLUMNGRIDPLAN50", DWG_TYPE_AEC_AECDBDISPREPCOLUMNGRIDPLAN50 /*(1672)*/, _dwg_AEC_AECDBDISPREPCOLUMNGRIDPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCOLUMNGRIDPLAN50) },	/* 888 */
+  { "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100 /*(1673)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100) },	/* 889 */
+  { "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50 /*(1674)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50) },	/* 890 */
+  { "AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION /*(1675)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLLAYOUTXSECTION) },	/* 891 */
+  { "AEC_AECDBDISPREPCURTAINWALLUNITPLAN100", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100 /*(1676)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLUNITPLAN100) },	/* 892 */
+  { "AEC_AECDBDISPREPCURTAINWALLUNITPLAN50", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50 /*(1677)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLUNITPLAN50) },	/* 893 */
+  { "AEC_AECDBDISPREPCURTAINWALLUNITXSECTION", DWG_TYPE_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION /*(1678)*/, _dwg_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPCURTAINWALLUNITXSECTION) },	/* 894 */
+  { "AEC_AECDBDISPREPDOORXSECTION", DWG_TYPE_AEC_AECDBDISPREPDOORXSECTION /*(1679)*/, _dwg_AEC_AECDBDISPREPDOORXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPDOORXSECTION) },	/* 895 */
+  { "AEC_AECDBDISPREPMASSELEMXSECTION", DWG_TYPE_AEC_AECDBDISPREPMASSELEMXSECTION /*(1680)*/, _dwg_AEC_AECDBDISPREPMASSELEMXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMASSELEMXSECTION) },	/* 896 */
+  { "AEC_AECDBDISPREPMEMBERXSECTION", DWG_TYPE_AEC_AECDBDISPREPMEMBERXSECTION /*(1681)*/, _dwg_AEC_AECDBDISPREPMEMBERXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMEMBERXSECTION) },	/* 897 */
+  { "AEC_AECDBDISPREPMVBLOCKREFPLAN100", DWG_TYPE_AEC_AECDBDISPREPMVBLOCKREFPLAN100 /*(1682)*/, _dwg_AEC_AECDBDISPREPMVBLOCKREFPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMVBLOCKREFPLAN100) },	/* 898 */
+  { "AEC_AECDBDISPREPMVBLOCKREFPLAN50", DWG_TYPE_AEC_AECDBDISPREPMVBLOCKREFPLAN50 /*(1683)*/, _dwg_AEC_AECDBDISPREPMVBLOCKREFPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPMVBLOCKREFPLAN50) },	/* 899 */
+  { "AEC_AECDBDISPREPROOFPLAN100", DWG_TYPE_AEC_AECDBDISPREPROOFPLAN100 /*(1684)*/, _dwg_AEC_AECDBDISPREPROOFPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFPLAN100) },	/* 900 */
+  { "AEC_AECDBDISPREPROOFPLAN50", DWG_TYPE_AEC_AECDBDISPREPROOFPLAN50 /*(1685)*/, _dwg_AEC_AECDBDISPREPROOFPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFPLAN50) },	/* 901 */
+  { "AEC_AECDBDISPREPROOFSLABPLAN100", DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN100 /*(1686)*/, _dwg_AEC_AECDBDISPREPROOFSLABPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFSLABPLAN100) },	/* 902 */
+  { "AEC_AECDBDISPREPROOFSLABPLAN50", DWG_TYPE_AEC_AECDBDISPREPROOFSLABPLAN50 /*(1687)*/, _dwg_AEC_AECDBDISPREPROOFSLABPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFSLABPLAN50) },	/* 903 */
+  { "AEC_AECDBDISPREPROOFSLABXSECTION", DWG_TYPE_AEC_AECDBDISPREPROOFSLABXSECTION /*(1688)*/, _dwg_AEC_AECDBDISPREPROOFSLABXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFSLABXSECTION) },	/* 904 */
+  { "AEC_AECDBDISPREPROOFXSECTION", DWG_TYPE_AEC_AECDBDISPREPROOFXSECTION /*(1689)*/, _dwg_AEC_AECDBDISPREPROOFXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPROOFXSECTION) },	/* 905 */
+  { "AEC_AECDBDISPREPSLABPLAN100", DWG_TYPE_AEC_AECDBDISPREPSLABPLAN100 /*(1690)*/, _dwg_AEC_AECDBDISPREPSLABPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSLABPLAN100) },	/* 906 */
+  { "AEC_AECDBDISPREPSLABPLAN50", DWG_TYPE_AEC_AECDBDISPREPSLABPLAN50 /*(1691)*/, _dwg_AEC_AECDBDISPREPSLABPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSLABPLAN50) },	/* 907 */
+  { "AEC_AECDBDISPREPSLABXSECTION", DWG_TYPE_AEC_AECDBDISPREPSLABXSECTION /*(1692)*/, _dwg_AEC_AECDBDISPREPSLABXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSLABXSECTION) },	/* 908 */
+  { "AEC_AECDBDISPREPSPACEBOUNDARYPLAN100", DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100 /*(1693)*/, _dwg_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEBOUNDARYPLAN100) },	/* 909 */
+  { "AEC_AECDBDISPREPSPACEBOUNDARYPLAN50", DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50 /*(1694)*/, _dwg_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEBOUNDARYPLAN50) },	/* 910 */
+  { "AEC_AECDBDISPREPSPACEBOUNDARYXSECTION", DWG_TYPE_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION /*(1695)*/, _dwg_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEBOUNDARYXSECTION) },	/* 911 */
+  { "AEC_AECDBDISPREPSPACEPLAN100", DWG_TYPE_AEC_AECDBDISPREPSPACEPLAN100 /*(1696)*/, _dwg_AEC_AECDBDISPREPSPACEPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEPLAN100) },	/* 912 */
+  { "AEC_AECDBDISPREPSPACEPLAN50", DWG_TYPE_AEC_AECDBDISPREPSPACEPLAN50 /*(1697)*/, _dwg_AEC_AECDBDISPREPSPACEPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEPLAN50) },	/* 913 */
+  { "AEC_AECDBDISPREPSPACEXSECTION", DWG_TYPE_AEC_AECDBDISPREPSPACEXSECTION /*(1698)*/, _dwg_AEC_AECDBDISPREPSPACEXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPSPACEXSECTION) },	/* 914 */
+  { "AEC_AECDBDISPREPWALLPLAN100", DWG_TYPE_AEC_AECDBDISPREPWALLPLAN100 /*(1699)*/, _dwg_AEC_AECDBDISPREPWALLPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWALLPLAN100) },	/* 915 */
+  { "AEC_AECDBDISPREPWALLPLAN50", DWG_TYPE_AEC_AECDBDISPREPWALLPLAN50 /*(1700)*/, _dwg_AEC_AECDBDISPREPWALLPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWALLPLAN50) },	/* 916 */
+  { "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100", DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100 /*(1701)*/, _dwg_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100) },	/* 917 */
+  { "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50", DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50 /*(1702)*/, _dwg_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50) },	/* 918 */
+  { "AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION", DWG_TYPE_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION /*(1703)*/, _dwg_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWASSEMBLYXSECTION) },	/* 919 */
+  { "AEC_AECDBDISPREPWINDOWXSECTION", DWG_TYPE_AEC_AECDBDISPREPWINDOWXSECTION /*(1704)*/, _dwg_AEC_AECDBDISPREPWINDOWXSECTION_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPWINDOWXSECTION) },	/* 920 */
+  { "AEC_AECDBDISPREPZONE100", DWG_TYPE_AEC_AECDBDISPREPZONE100 /*(1705)*/, _dwg_AEC_AECDBDISPREPZONE100_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPZONE100) },	/* 921 */
+  { "AEC_AECDBDISPREPZONE50", DWG_TYPE_AEC_AECDBDISPREPZONE50 /*(1706)*/, _dwg_AEC_AECDBDISPREPZONE50_fields, sizeof (struct _dwg_object_AEC_AECDBDISPREPZONE50) },	/* 922 */
+  { "AEC_AECDBZONEDEF", DWG_TYPE_AEC_AECDBZONEDEF /*(1707)*/, _dwg_AEC_AECDBZONEDEF_fields, sizeof (struct _dwg_object_AEC_AECDBZONEDEF) },	/* 923 */
+  { "AEC_AECDBZONESTYLE", DWG_TYPE_AEC_AECDBZONESTYLE /*(1708)*/, _dwg_AEC_AECDBZONESTYLE_fields, sizeof (struct _dwg_object_AEC_AECDBZONESTYLE) },	/* 924 */
+  { "AEC_AECSDBDISPREPMEMBERPLAN100", DWG_TYPE_AEC_AECSDBDISPREPMEMBERPLAN100 /*(1709)*/, _dwg_AEC_AECSDBDISPREPMEMBERPLAN100_fields, sizeof (struct _dwg_object_AEC_AECSDBDISPREPMEMBERPLAN100) },	/* 925 */
+  { "AEC_AECSDBDISPREPMEMBERPLAN50", DWG_TYPE_AEC_AECSDBDISPREPMEMBERPLAN50 /*(1710)*/, _dwg_AEC_AECSDBDISPREPMEMBERPLAN50_fields, sizeof (struct _dwg_object_AEC_AECSDBDISPREPMEMBERPLAN50) },	/* 926 */
+  { "AEC_ANCHOR", DWG_TYPE_AEC_ANCHOR /*(1711)*/, _dwg_AEC_ANCHOR_fields, sizeof (struct _dwg_object_AEC_ANCHOR) },	/* 927 */
+  { "AEC_ANCHORTOREFFREETRANS", DWG_TYPE_AEC_ANCHORTOREFFREETRANS /*(1712)*/, _dwg_AEC_ANCHORTOREFFREETRANS_fields, sizeof (struct _dwg_object_AEC_ANCHORTOREFFREETRANS) },	/* 928 */
+  { "AEC_ANCHORTOREFFREETRANSOPENING", DWG_TYPE_AEC_ANCHORTOREFFREETRANSOPENING /*(1713)*/, _dwg_AEC_ANCHORTOREFFREETRANSOPENING_fields, sizeof (struct _dwg_object_AEC_ANCHORTOREFFREETRANSOPENING) },	/* 929 */
+  { "AEC_ANCHOR_BUB_TO_COLGRID", DWG_TYPE_AEC_ANCHOR_BUB_TO_COLGRID /*(1714)*/, _dwg_AEC_ANCHOR_BUB_TO_COLGRID_fields, sizeof (struct _dwg_object_AEC_ANCHOR_BUB_TO_COLGRID) },	/* 930 */
+  { "AEC_ANCHOR_ENT_TO_CURVE", DWG_TYPE_AEC_ANCHOR_ENT_TO_CURVE /*(1715)*/, _dwg_AEC_ANCHOR_ENT_TO_CURVE_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_CURVE) },	/* 931 */
+  { "AEC_ANCHOR_ENT_TO_ENT", DWG_TYPE_AEC_ANCHOR_ENT_TO_ENT /*(1716)*/, _dwg_AEC_ANCHOR_ENT_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_ENT) },	/* 932 */
+  { "AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY", DWG_TYPE_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY /*(1717)*/, _dwg_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY) },	/* 933 */
+  { "AEC_ANCHOR_ENT_TO_LAYOUT_CELL", DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_CELL /*(1718)*/, _dwg_AEC_ANCHOR_ENT_TO_LAYOUT_CELL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_LAYOUT_CELL) },	/* 934 */
+  { "AEC_ANCHOR_ENT_TO_LAYOUT_NODE", DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_NODE /*(1719)*/, _dwg_AEC_ANCHOR_ENT_TO_LAYOUT_NODE_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_LAYOUT_NODE) },	/* 935 */
+  { "AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME", DWG_TYPE_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME /*(1720)*/, _dwg_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_LAYOUT_VOLUME) },	/* 936 */
+  { "AEC_ANCHOR_ENT_TO_SPACEBOUNDARY", DWG_TYPE_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY /*(1721)*/, _dwg_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_SPACEBOUNDARY) },	/* 937 */
+  { "AEC_ANCHOR_ENT_TO_STAIR_LANDING", DWG_TYPE_AEC_ANCHOR_ENT_TO_STAIR_LANDING /*(1722)*/, _dwg_AEC_ANCHOR_ENT_TO_STAIR_LANDING_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_STAIR_LANDING) },	/* 938 */
+  { "AEC_ANCHOR_ENT_TO_WALL", DWG_TYPE_AEC_ANCHOR_ENT_TO_WALL /*(1723)*/, _dwg_AEC_ANCHOR_ENT_TO_WALL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_ENT_TO_WALL) },	/* 939 */
+  { "AEC_ANCHOR_EXTENDED_TAG_TO_ENT", DWG_TYPE_AEC_ANCHOR_EXTENDED_TAG_TO_ENT /*(1724)*/, _dwg_AEC_ANCHOR_EXTENDED_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_EXTENDED_TAG_TO_ENT) },	/* 940 */
+  { "AEC_ANCHOR_FREE_RAILING_TO_STAIR", DWG_TYPE_AEC_ANCHOR_FREE_RAILING_TO_STAIR /*(1725)*/, _dwg_AEC_ANCHOR_FREE_RAILING_TO_STAIR_fields, sizeof (struct _dwg_object_AEC_ANCHOR_FREE_RAILING_TO_STAIR) },	/* 941 */
+  { "AEC_ANCHOR_LEAD_ENT_TO_NODE", DWG_TYPE_AEC_ANCHOR_LEAD_ENT_TO_NODE /*(1726)*/, _dwg_AEC_ANCHOR_LEAD_ENT_TO_NODE_fields, sizeof (struct _dwg_object_AEC_ANCHOR_LEAD_ENT_TO_NODE) },	/* 942 */
+  { "AEC_ANCHOR_MVB_TO_UCS", DWG_TYPE_AEC_ANCHOR_MVB_TO_UCS /*(1727)*/, _dwg_AEC_ANCHOR_MVB_TO_UCS_fields, sizeof (struct _dwg_object_AEC_ANCHOR_MVB_TO_UCS) },	/* 943 */
+  { "AEC_ANCHOR_OPENINGBASE_TO_WALL", DWG_TYPE_AEC_ANCHOR_OPENINGBASE_TO_WALL /*(1728)*/, _dwg_AEC_ANCHOR_OPENINGBASE_TO_WALL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_OPENINGBASE_TO_WALL) },	/* 944 */
+  { "AEC_ANCHOR_POINT_TO_ENT", DWG_TYPE_AEC_ANCHOR_POINT_TO_ENT /*(1729)*/, _dwg_AEC_ANCHOR_POINT_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_POINT_TO_ENT) },	/* 945 */
+  { "AEC_ANCHOR_RAILING", DWG_TYPE_AEC_ANCHOR_RAILING /*(1730)*/, _dwg_AEC_ANCHOR_RAILING_fields, sizeof (struct _dwg_object_AEC_ANCHOR_RAILING) },	/* 946 */
+  { "AEC_ANCHOR_RAILING_TO_STAIR", DWG_TYPE_AEC_ANCHOR_RAILING_TO_STAIR /*(1731)*/, _dwg_AEC_ANCHOR_RAILING_TO_STAIR_fields, sizeof (struct _dwg_object_AEC_ANCHOR_RAILING_TO_STAIR) },	/* 947 */
+  { "AEC_ANCHOR_TAG_TO_ENT", DWG_TYPE_AEC_ANCHOR_TAG_TO_ENT /*(1732)*/, _dwg_AEC_ANCHOR_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_ANCHOR_TAG_TO_ENT) },	/* 948 */
+  { "AEC_ANCHOR_TO_N_REF", DWG_TYPE_AEC_ANCHOR_TO_N_REF /*(1733)*/, _dwg_AEC_ANCHOR_TO_N_REF_fields, sizeof (struct _dwg_object_AEC_ANCHOR_TO_N_REF) },	/* 949 */
+  { "AEC_ANCHOR_TO_REF", DWG_TYPE_AEC_ANCHOR_TO_REF /*(1734)*/, _dwg_AEC_ANCHOR_TO_REF_fields, sizeof (struct _dwg_object_AEC_ANCHOR_TO_REF) },	/* 950 */
+  { "AEC_ANCHOR_WINASSEMBLY_TO_WALL", DWG_TYPE_AEC_ANCHOR_WINASSEMBLY_TO_WALL /*(1735)*/, _dwg_AEC_ANCHOR_WINASSEMBLY_TO_WALL_fields, sizeof (struct _dwg_object_AEC_ANCHOR_WINASSEMBLY_TO_WALL) },	/* 951 */
+  { "AEC_AREA", DWG_TYPE_AEC_AREA /*(1736)*/, _dwg_AEC_AREA_fields, sizeof (struct _dwg_entity_AEC_AREA) },	/* 952 */
+  { "AEC_AREAGROUP", DWG_TYPE_AEC_AREAGROUP /*(1737)*/, _dwg_AEC_AREAGROUP_fields, sizeof (struct _dwg_entity_AEC_AREAGROUP) },	/* 953 */
+  { "AEC_BDG_ELEVLINE", DWG_TYPE_AEC_BDG_ELEVLINE /*(1738)*/, _dwg_AEC_BDG_ELEVLINE_fields, sizeof (struct _dwg_entity_AEC_BDG_ELEVLINE) },	/* 954 */
+  { "AEC_BDG_SECTION", DWG_TYPE_AEC_BDG_SECTION /*(1739)*/, _dwg_AEC_BDG_SECTION_fields, sizeof (struct _dwg_entity_AEC_BDG_SECTION) },	/* 955 */
+  { "AEC_BDG_SECTIONLINE", DWG_TYPE_AEC_BDG_SECTIONLINE /*(1740)*/, _dwg_AEC_BDG_SECTIONLINE_fields, sizeof (struct _dwg_entity_AEC_BDG_SECTIONLINE) },	/* 956 */
+  { "AEC_BLOCK_REF", DWG_TYPE_AEC_BLOCK_REF /*(1741)*/, _dwg_AEC_BLOCK_REF_fields, sizeof (struct _dwg_entity_AEC_BLOCK_REF) },	/* 957 */
+  { "AEC_BLOCK_REF_PATH", DWG_TYPE_AEC_BLOCK_REF_PATH /*(1742)*/, _dwg_AEC_BLOCK_REF_PATH_fields, sizeof (struct _dwg_object_AEC_BLOCK_REF_PATH) },	/* 958 */
+  { "AEC_BLOCK_REF_PATH_DICT_REC", DWG_TYPE_AEC_BLOCK_REF_PATH_DICT_REC /*(1743)*/, _dwg_AEC_BLOCK_REF_PATH_DICT_REC_fields, sizeof (struct _dwg_object_AEC_BLOCK_REF_PATH_DICT_REC) },	/* 959 */
+  { "AEC_CAMERA", DWG_TYPE_AEC_CAMERA /*(1744)*/, _dwg_AEC_CAMERA_fields, sizeof (struct _dwg_entity_AEC_CAMERA) },	/* 960 */
+  { "AEC_CEILING_GRID", DWG_TYPE_AEC_CEILING_GRID /*(1745)*/, _dwg_AEC_CEILING_GRID_fields, sizeof (struct _dwg_entity_AEC_CEILING_GRID) },	/* 961 */
+  { "AEC_CELL_LAYOUT_TOOL", DWG_TYPE_AEC_CELL_LAYOUT_TOOL /*(1746)*/, _dwg_AEC_CELL_LAYOUT_TOOL_fields, sizeof (struct _dwg_entity_AEC_CELL_LAYOUT_TOOL) },	/* 962 */
+  { "AEC_CLASSIFICATION_DEF", DWG_TYPE_AEC_CLASSIFICATION_DEF /*(1747)*/, _dwg_AEC_CLASSIFICATION_DEF_fields, sizeof (struct _dwg_object_AEC_CLASSIFICATION_DEF) },	/* 963 */
+  { "AEC_CLASSIFICATION_SYSTEM_DEF", DWG_TYPE_AEC_CLASSIFICATION_SYSTEM_DEF /*(1748)*/, _dwg_AEC_CLASSIFICATION_SYSTEM_DEF_fields, sizeof (struct _dwg_object_AEC_CLASSIFICATION_SYSTEM_DEF) },	/* 964 */
+  { "AEC_CLEANUP_GROUP_DEF", DWG_TYPE_AEC_CLEANUP_GROUP_DEF /*(1749)*/, _dwg_AEC_CLEANUP_GROUP_DEF_fields, sizeof (struct _dwg_object_AEC_CLEANUP_GROUP_DEF) },	/* 965 */
+  { "AEC_CLIP_VOLUME", DWG_TYPE_AEC_CLIP_VOLUME /*(1750)*/, _dwg_AEC_CLIP_VOLUME_fields, sizeof (struct _dwg_entity_AEC_CLIP_VOLUME) },	/* 966 */
+  { "AEC_CLIP_VOLUME_RESULT", DWG_TYPE_AEC_CLIP_VOLUME_RESULT /*(1751)*/, _dwg_AEC_CLIP_VOLUME_RESULT_fields, sizeof (struct _dwg_entity_AEC_CLIP_VOLUME_RESULT) },	/* 967 */
+  { "AEC_COLUMN_GRID", DWG_TYPE_AEC_COLUMN_GRID /*(1752)*/, _dwg_AEC_COLUMN_GRID_fields, sizeof (struct _dwg_entity_AEC_COLUMN_GRID) },	/* 968 */
+  { "AEC_CURTAIN_WALL_LAYOUT", DWG_TYPE_AEC_CURTAIN_WALL_LAYOUT /*(1753)*/, _dwg_AEC_CURTAIN_WALL_LAYOUT_fields, sizeof (struct _dwg_entity_AEC_CURTAIN_WALL_LAYOUT) },	/* 969 */
+  { "AEC_CURTAIN_WALL_LAYOUT_STYLE", DWG_TYPE_AEC_CURTAIN_WALL_LAYOUT_STYLE /*(1754)*/, _dwg_AEC_CURTAIN_WALL_LAYOUT_STYLE_fields, sizeof (struct _dwg_object_AEC_CURTAIN_WALL_LAYOUT_STYLE) },	/* 970 */
+  { "AEC_CURTAIN_WALL_UNIT", DWG_TYPE_AEC_CURTAIN_WALL_UNIT /*(1755)*/, _dwg_AEC_CURTAIN_WALL_UNIT_fields, sizeof (struct _dwg_entity_AEC_CURTAIN_WALL_UNIT) },	/* 971 */
+  { "AEC_CURTAIN_WALL_UNIT_STYLE", DWG_TYPE_AEC_CURTAIN_WALL_UNIT_STYLE /*(1756)*/, _dwg_AEC_CURTAIN_WALL_UNIT_STYLE_fields, sizeof (struct _dwg_object_AEC_CURTAIN_WALL_UNIT_STYLE) },	/* 972 */
+  { "AEC_CVSECTIONVIEW", DWG_TYPE_AEC_CVSECTIONVIEW /*(1757)*/, _dwg_AEC_CVSECTIONVIEW_fields, sizeof (struct _dwg_object_AEC_CVSECTIONVIEW) },	/* 973 */
+  { "AEC_DB_DISP_REP_DIM_GROUP_PLAN", DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN /*(1758)*/, _dwg_AEC_DB_DISP_REP_DIM_GROUP_PLAN_fields, sizeof (struct _dwg_object_AEC_DB_DISP_REP_DIM_GROUP_PLAN) },	/* 974 */
+  { "AEC_DB_DISP_REP_DIM_GROUP_PLAN100", DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN100 /*(1759)*/, _dwg_AEC_DB_DISP_REP_DIM_GROUP_PLAN100_fields, sizeof (struct _dwg_object_AEC_DB_DISP_REP_DIM_GROUP_PLAN100) },	/* 975 */
+  { "AEC_DB_DISP_REP_DIM_GROUP_PLAN50", DWG_TYPE_AEC_DB_DISP_REP_DIM_GROUP_PLAN50 /*(1760)*/, _dwg_AEC_DB_DISP_REP_DIM_GROUP_PLAN50_fields, sizeof (struct _dwg_object_AEC_DB_DISP_REP_DIM_GROUP_PLAN50) },	/* 976 */
+  { "AEC_DC_CONTENT", DWG_TYPE_AEC_DC_CONTENT /*(1761)*/, _dwg_AEC_DC_CONTENT_fields, sizeof (struct _dwg_object_AEC_DC_CONTENT) },	/* 977 */
+  { "AEC_DICT_RECORD", DWG_TYPE_AEC_DICT_RECORD /*(1762)*/, _dwg_AEC_DICT_RECORD_fields, sizeof (struct _dwg_object_AEC_DICT_RECORD) },	/* 978 */
+  { "AEC_DIMENSION_GROUP", DWG_TYPE_AEC_DIMENSION_GROUP /*(1763)*/, _dwg_AEC_DIMENSION_GROUP_fields, sizeof (struct _dwg_entity_AEC_DIMENSION_GROUP) },	/* 979 */
+  { "AEC_DIMGROUP_OVERRIDE_CONTAINER", DWG_TYPE_AEC_DIMGROUP_OVERRIDE_CONTAINER /*(1764)*/, _dwg_AEC_DIMGROUP_OVERRIDE_CONTAINER_fields, sizeof (struct _dwg_object_AEC_DIMGROUP_OVERRIDE_CONTAINER) },	/* 980 */
+  { "AEC_DIM_STYLE", DWG_TYPE_AEC_DIM_STYLE /*(1765)*/, _dwg_AEC_DIM_STYLE_fields, sizeof (struct _dwg_object_AEC_DIM_STYLE) },	/* 981 */
+  { "AEC_DISPLAYTHEME", DWG_TYPE_AEC_DISPLAYTHEME /*(1766)*/, _dwg_AEC_DISPLAYTHEME_fields, sizeof (struct _dwg_entity_AEC_DISPLAYTHEME) },	/* 982 */
+  { "AEC_DISPLAYTHEME_STYLE", DWG_TYPE_AEC_DISPLAYTHEME_STYLE /*(1767)*/, _dwg_AEC_DISPLAYTHEME_STYLE_fields, sizeof (struct _dwg_object_AEC_DISPLAYTHEME_STYLE) },	/* 983 */
+  { "AEC_DISPREPAECDBDISPREPMASSELEMPLAN100", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100 /*(1834)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSELEMPLAN100) },	/* 984 */
+  { "AEC_DISPREPAECDBDISPREPMASSELEMPLAN50", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50 /*(1835)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSELEMPLAN50) },	/* 985 */
+  { "AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON /*(1836)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSELEMPLANCOMMON) },	/* 986 */
+  { "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100 /*(1837)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100) },	/* 987 */
+  { "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50", DWG_TYPE_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50 /*(1838)*/, _dwg_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50) },	/* 988 */
+  { "AEC_DISPREPAECDBDISPREPOPENINGPLAN100", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLAN100 /*(1839)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLAN100_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLAN100) },	/* 989 */
+  { "AEC_DISPREPAECDBDISPREPOPENINGPLAN50", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLAN50 /*(1840)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLAN50_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLAN50) },	/* 990 */
+  { "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON /*(1841)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMON) },	/* 991 */
+  { "AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED /*(1842)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLANCOMMONHATCHED) },	/* 992 */
+  { "AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED /*(1843)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED) },	/* 993 */
+  { "AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN", DWG_TYPE_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN /*(1844)*/, _dwg_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN_fields, sizeof (struct _dwg_object_AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN) },	/* 994 */
+  { "AEC_DISPREPMASSGROUPXSECTION", DWG_TYPE_AEC_DISPREPMASSGROUPXSECTION /*(2013)*/, _dwg_AEC_DISPREPMASSGROUPXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPMASSGROUPXSECTION) },	/* 995 */
+  { "AEC_DISPREPRAILINGXSECTION", DWG_TYPE_AEC_DISPREPRAILINGXSECTION /*(2014)*/, _dwg_AEC_DISPREPRAILINGXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPRAILINGXSECTION) },	/* 996 */
+  { "AEC_DISPREPSTAIRXSECTION", DWG_TYPE_AEC_DISPREPSTAIRXSECTION /*(2015)*/, _dwg_AEC_DISPREPSTAIRXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPSTAIRXSECTION) },	/* 997 */
+  { "AEC_DISPREPWALLXSECTION", DWG_TYPE_AEC_DISPREPWALLXSECTION /*(2016)*/, _dwg_AEC_DISPREPWALLXSECTION_fields, sizeof (struct _dwg_object_AEC_DISPREPWALLXSECTION) },	/* 998 */
+  { "AEC_DISPROPSMASSELEMPLANCOMMON", DWG_TYPE_AEC_DISPROPSMASSELEMPLANCOMMON /*(2017)*/, _dwg_AEC_DISPROPSMASSELEMPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSMASSELEMPLANCOMMON) },	/* 999 */
+  { "AEC_DISPROPSMASSGROUPPLANCOMMON", DWG_TYPE_AEC_DISPROPSMASSGROUPPLANCOMMON /*(2018)*/, _dwg_AEC_DISPROPSMASSGROUPPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSMASSGROUPPLANCOMMON) },	/* 1000 */
+  { "AEC_DISPROPSOPENINGPLANCOMMON", DWG_TYPE_AEC_DISPROPSOPENINGPLANCOMMON /*(2019)*/, _dwg_AEC_DISPROPSOPENINGPLANCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSOPENINGPLANCOMMON) },	/* 1001 */
+  { "AEC_DISPROPSOPENINGPLANCOMMONHATCHED", DWG_TYPE_AEC_DISPROPSOPENINGPLANCOMMONHATCHED /*(2020)*/, _dwg_AEC_DISPROPSOPENINGPLANCOMMONHATCHED_fields, sizeof (struct _dwg_object_AEC_DISPROPSOPENINGPLANCOMMONHATCHED) },	/* 1002 */
+  { "AEC_DISPROPSOPENINGSILLPLAN", DWG_TYPE_AEC_DISPROPSOPENINGSILLPLAN /*(2021)*/, _dwg_AEC_DISPROPSOPENINGSILLPLAN_fields, sizeof (struct _dwg_object_AEC_DISPROPSOPENINGSILLPLAN) },	/* 1003 */
+  { "AEC_DISPROPSXSECTIONCOMMON", DWG_TYPE_AEC_DISPROPSXSECTIONCOMMON /*(1768)*/, _dwg_AEC_DISPROPSXSECTIONCOMMON_fields, sizeof (struct _dwg_object_AEC_DISPROPSXSECTIONCOMMON) },	/* 1004 */
+  { "AEC_DISPROPSXSECTIONWALL", DWG_TYPE_AEC_DISPROPSXSECTIONWALL /*(1769)*/, _dwg_AEC_DISPROPSXSECTIONWALL_fields, sizeof (struct _dwg_object_AEC_DISPROPSXSECTIONWALL) },	/* 1005 */
+  { "AEC_DISP_PROPS", DWG_TYPE_AEC_DISP_PROPS /*(1770)*/, _dwg_AEC_DISP_PROPS_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS) },	/* 1006 */
+  { "AEC_DISP_PROPS_2D_SECTION", DWG_TYPE_AEC_DISP_PROPS_2D_SECTION /*(1771)*/, _dwg_AEC_DISP_PROPS_2D_SECTION_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_2D_SECTION) },	/* 1007 */
+  { "AEC_DISP_PROPS_AREA", DWG_TYPE_AEC_DISP_PROPS_AREA /*(1772)*/, _dwg_AEC_DISP_PROPS_AREA_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_AREA) },	/* 1008 */
+  { "AEC_DISP_PROPS_AREAGROUP", DWG_TYPE_AEC_DISP_PROPS_AREAGROUP /*(1773)*/, _dwg_AEC_DISP_PROPS_AREAGROUP_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_AREAGROUP) },	/* 1009 */
+  { "AEC_DISP_PROPS_AREA_DECOMPOSED", DWG_TYPE_AEC_DISP_PROPS_AREA_DECOMPOSED /*(1774)*/, _dwg_AEC_DISP_PROPS_AREA_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_AREA_DECOMPOSED) },	/* 1010 */
+  { "AEC_DISP_PROPS_CAMERA", DWG_TYPE_AEC_DISP_PROPS_CAMERA /*(1775)*/, _dwg_AEC_DISP_PROPS_CAMERA_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_CAMERA) },	/* 1011 */
+  { "AEC_DISP_PROPS_CLIP_VOLUME", DWG_TYPE_AEC_DISP_PROPS_CLIP_VOLUME /*(1776)*/, _dwg_AEC_DISP_PROPS_CLIP_VOLUME_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_CLIP_VOLUME) },	/* 1012 */
+  { "AEC_DISP_PROPS_CLIP_VOLUME_RESULT", DWG_TYPE_AEC_DISP_PROPS_CLIP_VOLUME_RESULT /*(1777)*/, _dwg_AEC_DISP_PROPS_CLIP_VOLUME_RESULT_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_CLIP_VOLUME_RESULT) },	/* 1013 */
+  { "AEC_DISP_PROPS_DIM", DWG_TYPE_AEC_DISP_PROPS_DIM /*(1778)*/, _dwg_AEC_DISP_PROPS_DIM_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DIM) },	/* 1014 */
+  { "AEC_DISP_PROPS_DISPLAYTHEME", DWG_TYPE_AEC_DISP_PROPS_DISPLAYTHEME /*(1779)*/, _dwg_AEC_DISP_PROPS_DISPLAYTHEME_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DISPLAYTHEME) },	/* 1015 */
+  { "AEC_DISP_PROPS_DOOR", DWG_TYPE_AEC_DISP_PROPS_DOOR /*(1780)*/, _dwg_AEC_DISP_PROPS_DOOR_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR) },	/* 1016 */
+  { "AEC_DISP_PROPS_DOOR_NOMINAL", DWG_TYPE_AEC_DISP_PROPS_DOOR_NOMINAL /*(1781)*/, _dwg_AEC_DISP_PROPS_DOOR_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_NOMINAL) },	/* 1017 */
+  { "AEC_DISP_PROPS_DOOR_PLAN_100", DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_100 /*(1782)*/, _dwg_AEC_DISP_PROPS_DOOR_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_PLAN_100) },	/* 1018 */
+  { "AEC_DISP_PROPS_DOOR_PLAN_50", DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_50 /*(1783)*/, _dwg_AEC_DISP_PROPS_DOOR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_PLAN_50) },	/* 1019 */
+  { "AEC_DISP_PROPS_DOOR_PLAN_GER", DWG_TYPE_AEC_DISP_PROPS_DOOR_PLAN_GER /*(1784)*/, _dwg_AEC_DISP_PROPS_DOOR_PLAN_GER_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_PLAN_GER) },	/* 1020 */
+  { "AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN", DWG_TYPE_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN /*(1785)*/, _dwg_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN) },	/* 1021 */
+  { "AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN", DWG_TYPE_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN /*(1786)*/, _dwg_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN) },	/* 1022 */
+  { "AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL", DWG_TYPE_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL /*(1787)*/, _dwg_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL) },	/* 1023 */
+  { "AEC_DISP_PROPS_ENT", DWG_TYPE_AEC_DISP_PROPS_ENT /*(1788)*/, _dwg_AEC_DISP_PROPS_ENT_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ENT) },	/* 1024 */
+  { "AEC_DISP_PROPS_ENT_REF", DWG_TYPE_AEC_DISP_PROPS_ENT_REF /*(1789)*/, _dwg_AEC_DISP_PROPS_ENT_REF_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ENT_REF) },	/* 1025 */
+  { "AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL", DWG_TYPE_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL /*(1790)*/, _dwg_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL) },	/* 1026 */
+  { "AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN", DWG_TYPE_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN /*(1791)*/, _dwg_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN) },	/* 1027 */
+  { "AEC_DISP_PROPS_LAYOUT_CURVE", DWG_TYPE_AEC_DISP_PROPS_LAYOUT_CURVE /*(1792)*/, _dwg_AEC_DISP_PROPS_LAYOUT_CURVE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_LAYOUT_CURVE) },	/* 1028 */
+  { "AEC_DISP_PROPS_LAYOUT_GRID2D", DWG_TYPE_AEC_DISP_PROPS_LAYOUT_GRID2D /*(1793)*/, _dwg_AEC_DISP_PROPS_LAYOUT_GRID2D_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_LAYOUT_GRID2D) },	/* 1029 */
+  { "AEC_DISP_PROPS_LAYOUT_GRID3D", DWG_TYPE_AEC_DISP_PROPS_LAYOUT_GRID3D /*(1794)*/, _dwg_AEC_DISP_PROPS_LAYOUT_GRID3D_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_LAYOUT_GRID3D) },	/* 1030 */
+  { "AEC_DISP_PROPS_MASKBLOCK", DWG_TYPE_AEC_DISP_PROPS_MASKBLOCK /*(1795)*/, _dwg_AEC_DISP_PROPS_MASKBLOCK_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MASKBLOCK) },	/* 1031 */
+  { "AEC_DISP_PROPS_MASS_ELEM_MODEL", DWG_TYPE_AEC_DISP_PROPS_MASS_ELEM_MODEL /*(1796)*/, _dwg_AEC_DISP_PROPS_MASS_ELEM_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MASS_ELEM_MODEL) },	/* 1032 */
+  { "AEC_DISP_PROPS_MASS_GROUP", DWG_TYPE_AEC_DISP_PROPS_MASS_GROUP /*(1797)*/, _dwg_AEC_DISP_PROPS_MASS_GROUP_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MASS_GROUP) },	/* 1033 */
+  { "AEC_DISP_PROPS_MATERIAL", DWG_TYPE_AEC_DISP_PROPS_MATERIAL /*(1798)*/, _dwg_AEC_DISP_PROPS_MATERIAL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_MATERIAL) },	/* 1034 */
+  { "AEC_DISP_PROPS_OPENING", DWG_TYPE_AEC_DISP_PROPS_OPENING /*(1799)*/, _dwg_AEC_DISP_PROPS_OPENING_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_OPENING) },	/* 1035 */
+  { "AEC_DISP_PROPS_OPENINGBASE", DWG_TYPE_AEC_DISP_PROPS_OPENINGBASE /*(1800)*/, _dwg_AEC_DISP_PROPS_OPENINGBASE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_OPENINGBASE) },	/* 1036 */
+  { "AEC_DISP_PROPS_POLYGON_MODEL", DWG_TYPE_AEC_DISP_PROPS_POLYGON_MODEL /*(1801)*/, _dwg_AEC_DISP_PROPS_POLYGON_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_POLYGON_MODEL) },	/* 1037 */
+  { "AEC_DISP_PROPS_POLYGON_TRUECOLOUR", DWG_TYPE_AEC_DISP_PROPS_POLYGON_TRUECOLOUR /*(1802)*/, _dwg_AEC_DISP_PROPS_POLYGON_TRUECOLOUR_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_POLYGON_TRUECOLOUR) },	/* 1038 */
+  { "AEC_DISP_PROPS_PROFILEBASED", DWG_TYPE_AEC_DISP_PROPS_PROFILEBASED /*(1803)*/, _dwg_AEC_DISP_PROPS_PROFILEBASED_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_PROFILEBASED) },	/* 1039 */
+  { "AEC_DISP_PROPS_RAILING_MODEL", DWG_TYPE_AEC_DISP_PROPS_RAILING_MODEL /*(1804)*/, _dwg_AEC_DISP_PROPS_RAILING_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_RAILING_MODEL) },	/* 1040 */
+  { "AEC_DISP_PROPS_RAILING_PLAN", DWG_TYPE_AEC_DISP_PROPS_RAILING_PLAN /*(1805)*/, _dwg_AEC_DISP_PROPS_RAILING_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_RAILING_PLAN) },	/* 1041 */
+  { "AEC_DISP_PROPS_ROOF", DWG_TYPE_AEC_DISP_PROPS_ROOF /*(1806)*/, _dwg_AEC_DISP_PROPS_ROOF_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ROOF) },	/* 1042 */
+  { "AEC_DISP_PROPS_ROOFSLAB", DWG_TYPE_AEC_DISP_PROPS_ROOFSLAB /*(1807)*/, _dwg_AEC_DISP_PROPS_ROOFSLAB_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ROOFSLAB) },	/* 1043 */
+  { "AEC_DISP_PROPS_ROOFSLAB_PLAN", DWG_TYPE_AEC_DISP_PROPS_ROOFSLAB_PLAN /*(1808)*/, _dwg_AEC_DISP_PROPS_ROOFSLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ROOFSLAB_PLAN) },	/* 1044 */
+  { "AEC_DISP_PROPS_SCHEDULE_TABLE", DWG_TYPE_AEC_DISP_PROPS_SCHEDULE_TABLE /*(1809)*/, _dwg_AEC_DISP_PROPS_SCHEDULE_TABLE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SCHEDULE_TABLE) },	/* 1045 */
+  { "AEC_DISP_PROPS_SLAB", DWG_TYPE_AEC_DISP_PROPS_SLAB /*(1810)*/, _dwg_AEC_DISP_PROPS_SLAB_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SLAB) },	/* 1046 */
+  { "AEC_DISP_PROPS_SLAB_PLAN", DWG_TYPE_AEC_DISP_PROPS_SLAB_PLAN /*(1811)*/, _dwg_AEC_DISP_PROPS_SLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SLAB_PLAN) },	/* 1047 */
+  { "AEC_DISP_PROPS_SLICE", DWG_TYPE_AEC_DISP_PROPS_SLICE /*(1812)*/, _dwg_AEC_DISP_PROPS_SLICE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SLICE) },	/* 1048 */
+  { "AEC_DISP_PROPS_SPACE_BOUNDARY", DWG_TYPE_AEC_DISP_PROPS_SPACE_BOUNDARY /*(1813)*/, _dwg_AEC_DISP_PROPS_SPACE_BOUNDARY_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_BOUNDARY) },	/* 1049 */
+  { "AEC_DISP_PROPS_SPACE_DECOMPOSED", DWG_TYPE_AEC_DISP_PROPS_SPACE_DECOMPOSED /*(1814)*/, _dwg_AEC_DISP_PROPS_SPACE_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_DECOMPOSED) },	/* 1050 */
+  { "AEC_DISP_PROPS_SPACE_MODEL", DWG_TYPE_AEC_DISP_PROPS_SPACE_MODEL /*(1815)*/, _dwg_AEC_DISP_PROPS_SPACE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_MODEL) },	/* 1051 */
+  { "AEC_DISP_PROPS_SPACE_PLAN", DWG_TYPE_AEC_DISP_PROPS_SPACE_PLAN /*(1816)*/, _dwg_AEC_DISP_PROPS_SPACE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_SPACE_PLAN) },	/* 1052 */
+  { "AEC_DISP_PROPS_STAIR_MODEL", DWG_TYPE_AEC_DISP_PROPS_STAIR_MODEL /*(1817)*/, _dwg_AEC_DISP_PROPS_STAIR_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_STAIR_MODEL) },	/* 1053 */
+  { "AEC_DISP_PROPS_STAIR_PLAN", DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN /*(1818)*/, _dwg_AEC_DISP_PROPS_STAIR_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_STAIR_PLAN) },	/* 1054 */
+  { "AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING", DWG_TYPE_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING /*(1819)*/, _dwg_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING) },	/* 1055 */
+  { "AEC_DISP_PROPS_WALL", DWG_TYPE_AEC_DISP_PROPS_WALL /*(1820)*/, _dwg_AEC_DISP_PROPS_WALL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL) },	/* 1056 */
+  { "AEC_DISP_PROPS_WALL_GRAPH", DWG_TYPE_AEC_DISP_PROPS_WALL_GRAPH /*(1821)*/, _dwg_AEC_DISP_PROPS_WALL_GRAPH_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_GRAPH) },	/* 1057 */
+  { "AEC_DISP_PROPS_WALL_MODEL", DWG_TYPE_AEC_DISP_PROPS_WALL_MODEL /*(1822)*/, _dwg_AEC_DISP_PROPS_WALL_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_MODEL) },	/* 1058 */
+  { "AEC_DISP_PROPS_WALL_PLAN", DWG_TYPE_AEC_DISP_PROPS_WALL_PLAN /*(1823)*/, _dwg_AEC_DISP_PROPS_WALL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_PLAN) },	/* 1059 */
+  { "AEC_DISP_PROPS_WALL_SCHEM", DWG_TYPE_AEC_DISP_PROPS_WALL_SCHEM /*(1824)*/, _dwg_AEC_DISP_PROPS_WALL_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WALL_SCHEM) },	/* 1060 */
+  { "AEC_DISP_PROPS_WINDOW", DWG_TYPE_AEC_DISP_PROPS_WINDOW /*(1825)*/, _dwg_AEC_DISP_PROPS_WINDOW_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW) },	/* 1061 */
+  { "AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN", DWG_TYPE_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN /*(1826)*/, _dwg_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN) },	/* 1062 */
+  { "AEC_DISP_PROPS_WINDOW_NOMINAL", DWG_TYPE_AEC_DISP_PROPS_WINDOW_NOMINAL /*(1827)*/, _dwg_AEC_DISP_PROPS_WINDOW_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_NOMINAL) },	/* 1063 */
+  { "AEC_DISP_PROPS_WINDOW_PLAN_100", DWG_TYPE_AEC_DISP_PROPS_WINDOW_PLAN_100 /*(1828)*/, _dwg_AEC_DISP_PROPS_WINDOW_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_PLAN_100) },	/* 1064 */
+  { "AEC_DISP_PROPS_WINDOW_PLAN_50", DWG_TYPE_AEC_DISP_PROPS_WINDOW_PLAN_50 /*(1829)*/, _dwg_AEC_DISP_PROPS_WINDOW_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_PLAN_50) },	/* 1065 */
+  { "AEC_DISP_PROPS_WINDOW_SILL_PLAN", DWG_TYPE_AEC_DISP_PROPS_WINDOW_SILL_PLAN /*(1830)*/, _dwg_AEC_DISP_PROPS_WINDOW_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_WINDOW_SILL_PLAN) },	/* 1066 */
+  { "AEC_DISP_PROPS_ZONE", DWG_TYPE_AEC_DISP_PROPS_ZONE /*(1831)*/, _dwg_AEC_DISP_PROPS_ZONE_fields, sizeof (struct _dwg_object_AEC_DISP_PROPS_ZONE) },	/* 1067 */
+  { "AEC_DISP_REP", DWG_TYPE_AEC_DISP_REP /*(1832)*/, _dwg_AEC_DISP_REP_fields, sizeof (struct _dwg_object_AEC_DISP_REP) },	/* 1068 */
+  { "AEC_DISP_REP_2D_SECTION", DWG_TYPE_AEC_DISP_REP_2D_SECTION /*(1833)*/, _dwg_AEC_DISP_REP_2D_SECTION_fields, sizeof (struct _dwg_object_AEC_DISP_REP_2D_SECTION) },	/* 1069 */
+  { "AEC_DISP_REP_ANCHOR", DWG_TYPE_AEC_DISP_REP_ANCHOR /*(1845)*/, _dwg_AEC_DISP_REP_ANCHOR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR) },	/* 1070 */
+  { "AEC_DISP_REP_ANCHOR_BUB_TO_GRID", DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID /*(1846)*/, _dwg_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_BUB_TO_GRID) },	/* 1071 */
+  { "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL", DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL /*(1847)*/, _dwg_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL) },	/* 1072 */
+  { "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP", DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP /*(1848)*/, _dwg_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP) },	/* 1073 */
+  { "AEC_DISP_REP_ANCHOR_ENT_TO_NODE", DWG_TYPE_AEC_DISP_REP_ANCHOR_ENT_TO_NODE /*(1849)*/, _dwg_AEC_DISP_REP_ANCHOR_ENT_TO_NODE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_ENT_TO_NODE) },	/* 1074 */
+  { "AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT", DWG_TYPE_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT /*(1850)*/, _dwg_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT) },	/* 1075 */
+  { "AEC_DISP_REP_ANCHOR_TAG_TO_ENT", DWG_TYPE_AEC_DISP_REP_ANCHOR_TAG_TO_ENT /*(1851)*/, _dwg_AEC_DISP_REP_ANCHOR_TAG_TO_ENT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ANCHOR_TAG_TO_ENT) },	/* 1076 */
+  { "AEC_DISP_REP_AREA", DWG_TYPE_AEC_DISP_REP_AREA /*(1852)*/, _dwg_AEC_DISP_REP_AREA_fields, sizeof (struct _dwg_object_AEC_DISP_REP_AREA) },	/* 1077 */
+  { "AEC_DISP_REP_AREAGROUP", DWG_TYPE_AEC_DISP_REP_AREAGROUP /*(1853)*/, _dwg_AEC_DISP_REP_AREAGROUP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_AREAGROUP) },	/* 1078 */
+  { "AEC_DISP_REP_AREA_DECOMPOSED", DWG_TYPE_AEC_DISP_REP_AREA_DECOMPOSED /*(1854)*/, _dwg_AEC_DISP_REP_AREA_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_REP_AREA_DECOMPOSED) },	/* 1079 */
+  { "AEC_DISP_REP_BDG_ELEVLINE_MODEL", DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_MODEL /*(1855)*/, _dwg_AEC_DISP_REP_BDG_ELEVLINE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_ELEVLINE_MODEL) },	/* 1080 */
+  { "AEC_DISP_REP_BDG_ELEVLINE_PLAN", DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_PLAN /*(1856)*/, _dwg_AEC_DISP_REP_BDG_ELEVLINE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_ELEVLINE_PLAN) },	/* 1081 */
+  { "AEC_DISP_REP_BDG_ELEVLINE_RCP", DWG_TYPE_AEC_DISP_REP_BDG_ELEVLINE_RCP /*(1857)*/, _dwg_AEC_DISP_REP_BDG_ELEVLINE_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_ELEVLINE_RCP) },	/* 1082 */
+  { "AEC_DISP_REP_BDG_SECTIONLINE_MODEL", DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_MODEL /*(1858)*/, _dwg_AEC_DISP_REP_BDG_SECTIONLINE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTIONLINE_MODEL) },	/* 1083 */
+  { "AEC_DISP_REP_BDG_SECTIONLINE_PLAN", DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_PLAN /*(1859)*/, _dwg_AEC_DISP_REP_BDG_SECTIONLINE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTIONLINE_PLAN) },	/* 1084 */
+  { "AEC_DISP_REP_BDG_SECTIONLINE_RCP", DWG_TYPE_AEC_DISP_REP_BDG_SECTIONLINE_RCP /*(1860)*/, _dwg_AEC_DISP_REP_BDG_SECTIONLINE_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTIONLINE_RCP) },	/* 1085 */
+  { "AEC_DISP_REP_BDG_SECTION_MODEL", DWG_TYPE_AEC_DISP_REP_BDG_SECTION_MODEL /*(1861)*/, _dwg_AEC_DISP_REP_BDG_SECTION_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTION_MODEL) },	/* 1086 */
+  { "AEC_DISP_REP_BDG_SECTION_SUBDIV", DWG_TYPE_AEC_DISP_REP_BDG_SECTION_SUBDIV /*(1862)*/, _dwg_AEC_DISP_REP_BDG_SECTION_SUBDIV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_BDG_SECTION_SUBDIV) },	/* 1087 */
+  { "AEC_DISP_REP_CAMERA", DWG_TYPE_AEC_DISP_REP_CAMERA /*(1863)*/, _dwg_AEC_DISP_REP_CAMERA_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CAMERA) },	/* 1088 */
+  { "AEC_DISP_REP_CEILING_GRID", DWG_TYPE_AEC_DISP_REP_CEILING_GRID /*(1864)*/, _dwg_AEC_DISP_REP_CEILING_GRID_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CEILING_GRID) },	/* 1089 */
+  { "AEC_DISP_REP_CEILING_GRID_MODEL", DWG_TYPE_AEC_DISP_REP_CEILING_GRID_MODEL /*(1865)*/, _dwg_AEC_DISP_REP_CEILING_GRID_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CEILING_GRID_MODEL) },	/* 1090 */
+  { "AEC_DISP_REP_CEILING_GRID_RCP", DWG_TYPE_AEC_DISP_REP_CEILING_GRID_RCP /*(1866)*/, _dwg_AEC_DISP_REP_CEILING_GRID_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CEILING_GRID_RCP) },	/* 1091 */
+  { "AEC_DISP_REP_CLIP_VOLUME", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME /*(1867)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME) },	/* 1092 */
+  { "AEC_DISP_REP_CLIP_VOLUME_MODEL", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_MODEL /*(1868)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_MODEL) },	/* 1093 */
+  { "AEC_DISP_REP_CLIP_VOLUME_PLAN", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_PLAN /*(1869)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_PLAN) },	/* 1094 */
+  { "AEC_DISP_REP_CLIP_VOLUME_RESULT", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_RESULT /*(1870)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_RESULT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_RESULT) },	/* 1095 */
+  { "AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV", DWG_TYPE_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV /*(1871)*/, _dwg_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV) },	/* 1096 */
+  { "AEC_DISP_REP_COLUMN_GRID", DWG_TYPE_AEC_DISP_REP_COLUMN_GRID /*(1904)*/, _dwg_AEC_DISP_REP_COLUMN_GRID_fields, sizeof (struct _dwg_object_AEC_DISP_REP_COLUMN_GRID) },	/* 1097 */
+  { "AEC_DISP_REP_COLUMN_GRID_MODEL", DWG_TYPE_AEC_DISP_REP_COLUMN_GRID_MODEL /*(1905)*/, _dwg_AEC_DISP_REP_COLUMN_GRID_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_COLUMN_GRID_MODEL) },	/* 1098 */
+  { "AEC_DISP_REP_COLUMN_GRID_RCP", DWG_TYPE_AEC_DISP_REP_COLUMN_GRID_RCP /*(1906)*/, _dwg_AEC_DISP_REP_COLUMN_GRID_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_COLUMN_GRID_RCP) },	/* 1099 */
+  { "AEC_DISP_REP_COL_BLOCK", DWG_TYPE_AEC_DISP_REP_COL_BLOCK /*(1872)*/, NULL, 0 },	/* 1100 */
+  { "AEC_DISP_REP_COL_CIRCARC2D", DWG_TYPE_AEC_DISP_REP_COL_CIRCARC2D /*(1873)*/, NULL, 0 },	/* 1101 */
+  { "AEC_DISP_REP_COL_CONCOINCIDENT", DWG_TYPE_AEC_DISP_REP_COL_CONCOINCIDENT /*(1874)*/, NULL, 0 },	/* 1102 */
+  { "AEC_DISP_REP_COL_CONCONCENTRIC", DWG_TYPE_AEC_DISP_REP_COL_CONCONCENTRIC /*(1875)*/, NULL, 0 },	/* 1103 */
+  { "AEC_DISP_REP_COL_CONEQUALDISTANCE", DWG_TYPE_AEC_DISP_REP_COL_CONEQUALDISTANCE /*(1876)*/, NULL, 0 },	/* 1104 */
+  { "AEC_DISP_REP_COL_CONMIDPOINT", DWG_TYPE_AEC_DISP_REP_COL_CONMIDPOINT /*(1877)*/, NULL, 0 },	/* 1105 */
+  { "AEC_DISP_REP_COL_CONNECTOR", DWG_TYPE_AEC_DISP_REP_COL_CONNECTOR /*(1878)*/, NULL, 0 },	/* 1106 */
+  { "AEC_DISP_REP_COL_CONNORMAL", DWG_TYPE_AEC_DISP_REP_COL_CONNORMAL /*(1879)*/, NULL, 0 },	/* 1107 */
+  { "AEC_DISP_REP_COL_CONPARALLEL", DWG_TYPE_AEC_DISP_REP_COL_CONPARALLEL /*(1880)*/, NULL, 0 },	/* 1108 */
+  { "AEC_DISP_REP_COL_CONPERPENDICULAR", DWG_TYPE_AEC_DISP_REP_COL_CONPERPENDICULAR /*(1881)*/, NULL, 0 },	/* 1109 */
+  { "AEC_DISP_REP_COL_CONSYMMETRIC", DWG_TYPE_AEC_DISP_REP_COL_CONSYMMETRIC /*(1882)*/, NULL, 0 },	/* 1110 */
+  { "AEC_DISP_REP_COL_CONTANGENT", DWG_TYPE_AEC_DISP_REP_COL_CONTANGENT /*(1883)*/, NULL, 0 },	/* 1111 */
+  { "AEC_DISP_REP_COL_DIMANGLE", DWG_TYPE_AEC_DISP_REP_COL_DIMANGLE /*(1884)*/, NULL, 0 },	/* 1112 */
+  { "AEC_DISP_REP_COL_DIMDIAMETER", DWG_TYPE_AEC_DISP_REP_COL_DIMDIAMETER /*(1885)*/, NULL, 0 },	/* 1113 */
+  { "AEC_DISP_REP_COL_DIMDISTANCE", DWG_TYPE_AEC_DISP_REP_COL_DIMDISTANCE /*(1886)*/, NULL, 0 },	/* 1114 */
+  { "AEC_DISP_REP_COL_DIMLENGTH", DWG_TYPE_AEC_DISP_REP_COL_DIMLENGTH /*(1887)*/, NULL, 0 },	/* 1115 */
+  { "AEC_DISP_REP_COL_DIMMAJORRADIUS", DWG_TYPE_AEC_DISP_REP_COL_DIMMAJORRADIUS /*(1888)*/, NULL, 0 },	/* 1116 */
+  { "AEC_DISP_REP_COL_DIMMINORRADIUS", DWG_TYPE_AEC_DISP_REP_COL_DIMMINORRADIUS /*(1889)*/, NULL, 0 },	/* 1117 */
+  { "AEC_DISP_REP_COL_ELLIPARC2D", DWG_TYPE_AEC_DISP_REP_COL_ELLIPARC2D /*(1890)*/, NULL, 0 },	/* 1118 */
+  { "AEC_DISP_REP_COL_LAYOUTDATA", DWG_TYPE_AEC_DISP_REP_COL_LAYOUTDATA /*(1891)*/, NULL, 0 },	/* 1119 */
+  { "AEC_DISP_REP_COL_LINE2D", DWG_TYPE_AEC_DISP_REP_COL_LINE2D /*(1892)*/, NULL, 0 },	/* 1120 */
+  { "AEC_DISP_REP_COL_MODIFIER_ADD", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_ADD /*(1893)*/, NULL, 0 },	/* 1121 */
+  { "AEC_DISP_REP_COL_MODIFIER_CUTPLANE", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_CUTPLANE /*(1894)*/, NULL, 0 },	/* 1122 */
+  { "AEC_DISP_REP_COL_MODIFIER_EXTRUSION", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_EXTRUSION /*(1895)*/, NULL, 0 },	/* 1123 */
+  { "AEC_DISP_REP_COL_MODIFIER_GROUP", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_GROUP /*(1896)*/, NULL, 0 },	/* 1124 */
+  { "AEC_DISP_REP_COL_MODIFIER_LOFT", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_LOFT /*(1897)*/, NULL, 0 },	/* 1125 */
+  { "AEC_DISP_REP_COL_MODIFIER_PATH", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_PATH /*(1898)*/, NULL, 0 },	/* 1126 */
+  { "AEC_DISP_REP_COL_MODIFIER_REVOLVE", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_REVOLVE /*(1899)*/, NULL, 0 },	/* 1127 */
+  { "AEC_DISP_REP_COL_MODIFIER_SUBTRACT", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_SUBTRACT /*(1900)*/, NULL, 0 },	/* 1128 */
+  { "AEC_DISP_REP_COL_MODIFIER_TRANSITION", DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_TRANSITION /*(1901)*/, NULL, 0 },	/* 1129 */
+  { "AEC_DISP_REP_COL_POINT2D", DWG_TYPE_AEC_DISP_REP_COL_POINT2D /*(1902)*/, NULL, 0 },	/* 1130 */
+  { "AEC_DISP_REP_COL_PROFILE", DWG_TYPE_AEC_DISP_REP_COL_PROFILE /*(1903)*/, NULL, 0 },	/* 1131 */
+  { "AEC_DISP_REP_COL_WORKPLANE", DWG_TYPE_AEC_DISP_REP_COL_WORKPLANE /*(1907)*/, NULL, 0 },	/* 1132 */
+  { "AEC_DISP_REP_COL_WORKPLANE_REF", DWG_TYPE_AEC_DISP_REP_COL_WORKPLANE_REF /*(1908)*/, NULL, 0 },	/* 1133 */
+  { "AEC_DISP_REP_CONFIG", DWG_TYPE_AEC_DISP_REP_CONFIG /*(1909)*/, _dwg_AEC_DISP_REP_CONFIG_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CONFIG) },	/* 1134 */
+  { "AEC_DISP_REP_CURTAIN_WALL_LAYOUT", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT /*(1910)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_LAYOUT) },	/* 1135 */
+  { "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL /*(1911)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL) },	/* 1136 */
+  { "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN /*(1912)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN) },	/* 1137 */
+  { "AEC_DISP_REP_CURTAIN_WALL_UNIT", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT /*(1913)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_UNIT_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_UNIT) },	/* 1138 */
+  { "AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL /*(1914)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL) },	/* 1139 */
+  { "AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN", DWG_TYPE_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN /*(1915)*/, _dwg_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN) },	/* 1140 */
+  { "AEC_DISP_REP_DCM_DIMRADIUS", DWG_TYPE_AEC_DISP_REP_DCM_DIMRADIUS /*(1916)*/, NULL, 0 },	/* 1141 */
+  { "AEC_DISP_REP_DISPLAYTHEME", DWG_TYPE_AEC_DISP_REP_DISPLAYTHEME /*(1917)*/, _dwg_AEC_DISP_REP_DISPLAYTHEME_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DISPLAYTHEME) },	/* 1142 */
+  { "AEC_DISP_REP_DOOR", DWG_TYPE_AEC_DISP_REP_DOOR /*(1918)*/, _dwg_AEC_DISP_REP_DOOR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR) },	/* 1143 */
+  { "AEC_DISP_REP_DOOR_ELEV", DWG_TYPE_AEC_DISP_REP_DOOR_ELEV /*(1919)*/, _dwg_AEC_DISP_REP_DOOR_ELEV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_ELEV) },	/* 1144 */
+  { "AEC_DISP_REP_DOOR_MODEL", DWG_TYPE_AEC_DISP_REP_DOOR_MODEL /*(1920)*/, _dwg_AEC_DISP_REP_DOOR_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_MODEL) },	/* 1145 */
+  { "AEC_DISP_REP_DOOR_NOMINAL", DWG_TYPE_AEC_DISP_REP_DOOR_NOMINAL /*(1921)*/, _dwg_AEC_DISP_REP_DOOR_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_NOMINAL) },	/* 1146 */
+  { "AEC_DISP_REP_DOOR_PLAN", DWG_TYPE_AEC_DISP_REP_DOOR_PLAN /*(1922)*/, _dwg_AEC_DISP_REP_DOOR_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_PLAN) },	/* 1147 */
+  { "AEC_DISP_REP_DOOR_PLAN_50", DWG_TYPE_AEC_DISP_REP_DOOR_PLAN_50 /*(1923)*/, _dwg_AEC_DISP_REP_DOOR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_PLAN_50) },	/* 1148 */
+  { "AEC_DISP_REP_DOOR_PLAN_HEKTO", DWG_TYPE_AEC_DISP_REP_DOOR_PLAN_HEKTO /*(1924)*/, _dwg_AEC_DISP_REP_DOOR_PLAN_HEKTO_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_PLAN_HEKTO) },	/* 1149 */
+  { "AEC_DISP_REP_DOOR_RCP", DWG_TYPE_AEC_DISP_REP_DOOR_RCP /*(1925)*/, _dwg_AEC_DISP_REP_DOOR_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_RCP) },	/* 1150 */
+  { "AEC_DISP_REP_DOOR_THRESHOLD_PLAN", DWG_TYPE_AEC_DISP_REP_DOOR_THRESHOLD_PLAN /*(1926)*/, _dwg_AEC_DISP_REP_DOOR_THRESHOLD_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_THRESHOLD_PLAN) },	/* 1151 */
+  { "AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN", DWG_TYPE_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN /*(1927)*/, _dwg_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN) },	/* 1152 */
+  { "AEC_DISP_REP_EDITINPLACEPROFILE", DWG_TYPE_AEC_DISP_REP_EDITINPLACEPROFILE /*(1928)*/, _dwg_AEC_DISP_REP_EDITINPLACEPROFILE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_EDITINPLACEPROFILE) },	/* 1153 */
+  { "AEC_DISP_REP_ENT_REF", DWG_TYPE_AEC_DISP_REP_ENT_REF /*(1929)*/, _dwg_AEC_DISP_REP_ENT_REF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ENT_REF) },	/* 1154 */
+  { "AEC_DISP_REP_GRID_ASSEMBLY", DWG_TYPE_AEC_DISP_REP_GRID_ASSEMBLY /*(1930)*/, _dwg_AEC_DISP_REP_GRID_ASSEMBLY_fields, sizeof (struct _dwg_object_AEC_DISP_REP_GRID_ASSEMBLY) },	/* 1155 */
+  { "AEC_DISP_REP_LAYOUT_CURVE", DWG_TYPE_AEC_DISP_REP_LAYOUT_CURVE /*(1931)*/, _dwg_AEC_DISP_REP_LAYOUT_CURVE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_LAYOUT_CURVE) },	/* 1156 */
+  { "AEC_DISP_REP_LAYOUT_GRID2D", DWG_TYPE_AEC_DISP_REP_LAYOUT_GRID2D /*(1932)*/, _dwg_AEC_DISP_REP_LAYOUT_GRID2D_fields, sizeof (struct _dwg_object_AEC_DISP_REP_LAYOUT_GRID2D) },	/* 1157 */
+  { "AEC_DISP_REP_LAYOUT_GRID3D", DWG_TYPE_AEC_DISP_REP_LAYOUT_GRID3D /*(1933)*/, _dwg_AEC_DISP_REP_LAYOUT_GRID3D_fields, sizeof (struct _dwg_object_AEC_DISP_REP_LAYOUT_GRID3D) },	/* 1158 */
+  { "AEC_DISP_REP_MASKBLOCK_REF", DWG_TYPE_AEC_DISP_REP_MASKBLOCK_REF /*(1934)*/, _dwg_AEC_DISP_REP_MASKBLOCK_REF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASKBLOCK_REF) },	/* 1159 */
+  { "AEC_DISP_REP_MASKBLOCK_REF_RCP", DWG_TYPE_AEC_DISP_REP_MASKBLOCK_REF_RCP /*(1935)*/, _dwg_AEC_DISP_REP_MASKBLOCK_REF_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASKBLOCK_REF_RCP) },	/* 1160 */
+  { "AEC_DISP_REP_MASS_ELEM", DWG_TYPE_AEC_DISP_REP_MASS_ELEM /*(1936)*/, _dwg_AEC_DISP_REP_MASS_ELEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM) },	/* 1161 */
+  { "AEC_DISP_REP_MASS_ELEM_MODEL", DWG_TYPE_AEC_DISP_REP_MASS_ELEM_MODEL /*(1937)*/, _dwg_AEC_DISP_REP_MASS_ELEM_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM_MODEL) },	/* 1162 */
+  { "AEC_DISP_REP_MASS_ELEM_RCP", DWG_TYPE_AEC_DISP_REP_MASS_ELEM_RCP /*(1938)*/, _dwg_AEC_DISP_REP_MASS_ELEM_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM_RCP) },	/* 1163 */
+  { "AEC_DISP_REP_MASS_ELEM_SCHEM", DWG_TYPE_AEC_DISP_REP_MASS_ELEM_SCHEM /*(1939)*/, _dwg_AEC_DISP_REP_MASS_ELEM_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_ELEM_SCHEM) },	/* 1164 */
+  { "AEC_DISP_REP_MASS_GROUP", DWG_TYPE_AEC_DISP_REP_MASS_GROUP /*(1940)*/, _dwg_AEC_DISP_REP_MASS_GROUP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP) },	/* 1165 */
+  { "AEC_DISP_REP_MASS_GROUP_MODEL", DWG_TYPE_AEC_DISP_REP_MASS_GROUP_MODEL /*(1941)*/, _dwg_AEC_DISP_REP_MASS_GROUP_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP_MODEL) },	/* 1166 */
+  { "AEC_DISP_REP_MASS_GROUP_PLAN", DWG_TYPE_AEC_DISP_REP_MASS_GROUP_PLAN /*(1942)*/, _dwg_AEC_DISP_REP_MASS_GROUP_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP_PLAN) },	/* 1167 */
+  { "AEC_DISP_REP_MASS_GROUP_RCP", DWG_TYPE_AEC_DISP_REP_MASS_GROUP_RCP /*(1943)*/, _dwg_AEC_DISP_REP_MASS_GROUP_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MASS_GROUP_RCP) },	/* 1168 */
+  { "AEC_DISP_REP_MATERIAL", DWG_TYPE_AEC_DISP_REP_MATERIAL /*(1944)*/, _dwg_AEC_DISP_REP_MATERIAL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MATERIAL) },	/* 1169 */
+  { "AEC_DISP_REP_MVBLOCK_REF", DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF /*(1945)*/, _dwg_AEC_DISP_REP_MVBLOCK_REF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MVBLOCK_REF) },	/* 1170 */
+  { "AEC_DISP_REP_MVBLOCK_REF_MODEL", DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF_MODEL /*(1946)*/, _dwg_AEC_DISP_REP_MVBLOCK_REF_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MVBLOCK_REF_MODEL) },	/* 1171 */
+  { "AEC_DISP_REP_MVBLOCK_REF_RCP", DWG_TYPE_AEC_DISP_REP_MVBLOCK_REF_RCP /*(1947)*/, _dwg_AEC_DISP_REP_MVBLOCK_REF_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_MVBLOCK_REF_RCP) },	/* 1172 */
+  { "AEC_DISP_REP_OPENING", DWG_TYPE_AEC_DISP_REP_OPENING /*(1948)*/, _dwg_AEC_DISP_REP_OPENING_fields, sizeof (struct _dwg_object_AEC_DISP_REP_OPENING) },	/* 1173 */
+  { "AEC_DISP_REP_OPENINGBASE", DWG_TYPE_AEC_DISP_REP_OPENINGBASE /*(1949)*/, _dwg_AEC_DISP_REP_OPENINGBASE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_OPENINGBASE) },	/* 1174 */
+  { "AEC_DISP_REP_OPENING_MODEL", DWG_TYPE_AEC_DISP_REP_OPENING_MODEL /*(1950)*/, _dwg_AEC_DISP_REP_OPENING_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_OPENING_MODEL) },	/* 1175 */
+  { "AEC_DISP_REP_POLYGON", DWG_TYPE_AEC_DISP_REP_POLYGON /*(1951)*/, _dwg_AEC_DISP_REP_POLYGON_fields, sizeof (struct _dwg_object_AEC_DISP_REP_POLYGON) },	/* 1176 */
+  { "AEC_DISP_REP_POLYGON_MODEL", DWG_TYPE_AEC_DISP_REP_POLYGON_MODEL /*(1952)*/, _dwg_AEC_DISP_REP_POLYGON_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_POLYGON_MODEL) },	/* 1177 */
+  { "AEC_DISP_REP_POLYGON_TRUECOLOUR", DWG_TYPE_AEC_DISP_REP_POLYGON_TRUECOLOUR /*(1953)*/, _dwg_AEC_DISP_REP_POLYGON_TRUECOLOUR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_POLYGON_TRUECOLOUR) },	/* 1178 */
+  { "AEC_DISP_REP_PROFILEBASED", DWG_TYPE_AEC_DISP_REP_PROFILEBASED /*(1954)*/, _dwg_AEC_DISP_REP_PROFILEBASED_fields, sizeof (struct _dwg_object_AEC_DISP_REP_PROFILEBASED) },	/* 1179 */
+  { "AEC_DISP_REP_RAILING", DWG_TYPE_AEC_DISP_REP_RAILING /*(1955)*/, _dwg_AEC_DISP_REP_RAILING_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING) },	/* 1180 */
+  { "AEC_DISP_REP_RAILING_MODEL", DWG_TYPE_AEC_DISP_REP_RAILING_MODEL /*(1956)*/, _dwg_AEC_DISP_REP_RAILING_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_MODEL) },	/* 1181 */
+  { "AEC_DISP_REP_RAILING_PLAN", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN /*(1957)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN) },	/* 1182 */
+  { "AEC_DISP_REP_RAILING_PLAN_100", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_100 /*(1958)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN_100) },	/* 1183 */
+  { "AEC_DISP_REP_RAILING_PLAN_50", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_50 /*(1959)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN_50) },	/* 1184 */
+  { "AEC_DISP_REP_RAILING_PLAN_COMMON", DWG_TYPE_AEC_DISP_REP_RAILING_PLAN_COMMON /*(1963)*/, _dwg_AEC_DISP_REP_RAILING_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_REP_RAILING_PLAN_COMMON) },	/* 1185 */
+  { "AEC_DISP_REP_ROOF", DWG_TYPE_AEC_DISP_REP_ROOF /*(1964)*/, _dwg_AEC_DISP_REP_ROOF_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF) },	/* 1186 */
+  { "AEC_DISP_REP_ROOFSLAB", DWG_TYPE_AEC_DISP_REP_ROOFSLAB /*(1965)*/, _dwg_AEC_DISP_REP_ROOFSLAB_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOFSLAB) },	/* 1187 */
+  { "AEC_DISP_REP_ROOFSLAB_MODEL", DWG_TYPE_AEC_DISP_REP_ROOFSLAB_MODEL /*(1966)*/, _dwg_AEC_DISP_REP_ROOFSLAB_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOFSLAB_MODEL) },	/* 1188 */
+  { "AEC_DISP_REP_ROOFSLAB_PLAN", DWG_TYPE_AEC_DISP_REP_ROOFSLAB_PLAN /*(1967)*/, _dwg_AEC_DISP_REP_ROOFSLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOFSLAB_PLAN) },	/* 1189 */
+  { "AEC_DISP_REP_ROOF_MODEL", DWG_TYPE_AEC_DISP_REP_ROOF_MODEL /*(1960)*/, _dwg_AEC_DISP_REP_ROOF_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF_MODEL) },	/* 1190 */
+  { "AEC_DISP_REP_ROOF_PLAN", DWG_TYPE_AEC_DISP_REP_ROOF_PLAN /*(1961)*/, _dwg_AEC_DISP_REP_ROOF_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF_PLAN) },	/* 1191 */
+  { "AEC_DISP_REP_ROOF_RCP", DWG_TYPE_AEC_DISP_REP_ROOF_RCP /*(1962)*/, _dwg_AEC_DISP_REP_ROOF_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ROOF_RCP) },	/* 1192 */
+  { "AEC_DISP_REP_SCHEDULE_TABLE", DWG_TYPE_AEC_DISP_REP_SCHEDULE_TABLE /*(1968)*/, _dwg_AEC_DISP_REP_SCHEDULE_TABLE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SCHEDULE_TABLE) },	/* 1193 */
+  { "AEC_DISP_REP_SET", DWG_TYPE_AEC_DISP_REP_SET /*(1969)*/, _dwg_AEC_DISP_REP_SET_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SET) },	/* 1194 */
+  { "AEC_DISP_REP_SLAB", DWG_TYPE_AEC_DISP_REP_SLAB /*(1970)*/, _dwg_AEC_DISP_REP_SLAB_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLAB) },	/* 1195 */
+  { "AEC_DISP_REP_SLAB_MODEL", DWG_TYPE_AEC_DISP_REP_SLAB_MODEL /*(1971)*/, _dwg_AEC_DISP_REP_SLAB_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLAB_MODEL) },	/* 1196 */
+  { "AEC_DISP_REP_SLAB_PLAN", DWG_TYPE_AEC_DISP_REP_SLAB_PLAN /*(1972)*/, _dwg_AEC_DISP_REP_SLAB_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLAB_PLAN) },	/* 1197 */
+  { "AEC_DISP_REP_SLICE", DWG_TYPE_AEC_DISP_REP_SLICE /*(1973)*/, _dwg_AEC_DISP_REP_SLICE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SLICE) },	/* 1198 */
+  { "AEC_DISP_REP_SPACE", DWG_TYPE_AEC_DISP_REP_SPACE /*(1974)*/, _dwg_AEC_DISP_REP_SPACE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE) },	/* 1199 */
+  { "AEC_DISP_REP_SPACE_BOUNDARY", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY /*(1975)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY) },	/* 1200 */
+  { "AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM /*(1976)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_DIAGRAM) },	/* 1201 */
+  { "AEC_DISP_REP_SPACE_BOUNDARY_MODEL", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_MODEL /*(1977)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_MODEL) },	/* 1202 */
+  { "AEC_DISP_REP_SPACE_BOUNDARY_PLAN", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_PLAN /*(1978)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_PLAN) },	/* 1203 */
+  { "AEC_DISP_REP_SPACE_BOUNDARY_SCHEM", DWG_TYPE_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM /*(1979)*/, _dwg_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_BOUNDARY_SCHEM) },	/* 1204 */
+  { "AEC_DISP_REP_SPACE_DECOMPOSED", DWG_TYPE_AEC_DISP_REP_SPACE_DECOMPOSED /*(1980)*/, _dwg_AEC_DISP_REP_SPACE_DECOMPOSED_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_DECOMPOSED) },	/* 1205 */
+  { "AEC_DISP_REP_SPACE_MODEL", DWG_TYPE_AEC_DISP_REP_SPACE_MODEL /*(1981)*/, _dwg_AEC_DISP_REP_SPACE_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_MODEL) },	/* 1206 */
+  { "AEC_DISP_REP_SPACE_PLAN", DWG_TYPE_AEC_DISP_REP_SPACE_PLAN /*(1982)*/, _dwg_AEC_DISP_REP_SPACE_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_PLAN) },	/* 1207 */
+  { "AEC_DISP_REP_SPACE_RCP", DWG_TYPE_AEC_DISP_REP_SPACE_RCP /*(1983)*/, _dwg_AEC_DISP_REP_SPACE_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_RCP) },	/* 1208 */
+  { "AEC_DISP_REP_SPACE_VOLUME", DWG_TYPE_AEC_DISP_REP_SPACE_VOLUME /*(1984)*/, _dwg_AEC_DISP_REP_SPACE_VOLUME_fields, sizeof (struct _dwg_object_AEC_DISP_REP_SPACE_VOLUME) },	/* 1209 */
+  { "AEC_DISP_REP_STAIR", DWG_TYPE_AEC_DISP_REP_STAIR /*(1985)*/, _dwg_AEC_DISP_REP_STAIR_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR) },	/* 1210 */
+  { "AEC_DISP_REP_STAIR_MODEL", DWG_TYPE_AEC_DISP_REP_STAIR_MODEL /*(1986)*/, _dwg_AEC_DISP_REP_STAIR_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_MODEL) },	/* 1211 */
+  { "AEC_DISP_REP_STAIR_PLAN", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN /*(1987)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN) },	/* 1212 */
+  { "AEC_DISP_REP_STAIR_PLAN_100", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_100 /*(1988)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_100) },	/* 1213 */
+  { "AEC_DISP_REP_STAIR_PLAN_50", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_50 /*(1989)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_50) },	/* 1214 */
+  { "AEC_DISP_REP_STAIR_PLAN_COMMON", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_COMMON /*(1990)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_COMMON) },	/* 1215 */
+  { "AEC_DISP_REP_STAIR_PLAN_OVERLAPPING", DWG_TYPE_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING /*(1991)*/, _dwg_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_PLAN_OVERLAPPING) },	/* 1216 */
+  { "AEC_DISP_REP_STAIR_RCP", DWG_TYPE_AEC_DISP_REP_STAIR_RCP /*(1992)*/, _dwg_AEC_DISP_REP_STAIR_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_STAIR_RCP) },	/* 1217 */
+  { "AEC_DISP_REP_WALL", DWG_TYPE_AEC_DISP_REP_WALL /*(1993)*/, _dwg_AEC_DISP_REP_WALL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL) },	/* 1218 */
+  { "AEC_DISP_REP_WALL_GRAPH", DWG_TYPE_AEC_DISP_REP_WALL_GRAPH /*(1994)*/, _dwg_AEC_DISP_REP_WALL_GRAPH_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_GRAPH) },	/* 1219 */
+  { "AEC_DISP_REP_WALL_MODEL", DWG_TYPE_AEC_DISP_REP_WALL_MODEL /*(1995)*/, _dwg_AEC_DISP_REP_WALL_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_MODEL) },	/* 1220 */
+  { "AEC_DISP_REP_WALL_PLAN", DWG_TYPE_AEC_DISP_REP_WALL_PLAN /*(1996)*/, _dwg_AEC_DISP_REP_WALL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_PLAN) },	/* 1221 */
+  { "AEC_DISP_REP_WALL_RCP", DWG_TYPE_AEC_DISP_REP_WALL_RCP /*(1997)*/, _dwg_AEC_DISP_REP_WALL_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_RCP) },	/* 1222 */
+  { "AEC_DISP_REP_WALL_SCHEM", DWG_TYPE_AEC_DISP_REP_WALL_SCHEM /*(1998)*/, _dwg_AEC_DISP_REP_WALL_SCHEM_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WALL_SCHEM) },	/* 1223 */
+  { "AEC_DISP_REP_WINDOW", DWG_TYPE_AEC_DISP_REP_WINDOW /*(2002)*/, _dwg_AEC_DISP_REP_WINDOW_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW) },	/* 1224 */
+  { "AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN /*(2003)*/, _dwg_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN) },	/* 1225 */
+  { "AEC_DISP_REP_WINDOW_ASSEMBLY", DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY /*(1999)*/, _dwg_AEC_DISP_REP_WINDOW_ASSEMBLY_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ASSEMBLY) },	/* 1226 */
+  { "AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL", DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL /*(2000)*/, _dwg_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL) },	/* 1227 */
+  { "AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN /*(2001)*/, _dwg_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN) },	/* 1228 */
+  { "AEC_DISP_REP_WINDOW_ELEV", DWG_TYPE_AEC_DISP_REP_WINDOW_ELEV /*(2004)*/, _dwg_AEC_DISP_REP_WINDOW_ELEV_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_ELEV) },	/* 1229 */
+  { "AEC_DISP_REP_WINDOW_MODEL", DWG_TYPE_AEC_DISP_REP_WINDOW_MODEL /*(2005)*/, _dwg_AEC_DISP_REP_WINDOW_MODEL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_MODEL) },	/* 1230 */
+  { "AEC_DISP_REP_WINDOW_NOMINAL", DWG_TYPE_AEC_DISP_REP_WINDOW_NOMINAL /*(2006)*/, _dwg_AEC_DISP_REP_WINDOW_NOMINAL_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_NOMINAL) },	/* 1231 */
+  { "AEC_DISP_REP_WINDOW_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN /*(2007)*/, _dwg_AEC_DISP_REP_WINDOW_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_PLAN) },	/* 1232 */
+  { "AEC_DISP_REP_WINDOW_PLAN_100", DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN_100 /*(2008)*/, _dwg_AEC_DISP_REP_WINDOW_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_PLAN_100) },	/* 1233 */
+  { "AEC_DISP_REP_WINDOW_PLAN_50", DWG_TYPE_AEC_DISP_REP_WINDOW_PLAN_50 /*(2009)*/, _dwg_AEC_DISP_REP_WINDOW_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_PLAN_50) },	/* 1234 */
+  { "AEC_DISP_REP_WINDOW_RCP", DWG_TYPE_AEC_DISP_REP_WINDOW_RCP /*(2010)*/, _dwg_AEC_DISP_REP_WINDOW_RCP_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_RCP) },	/* 1235 */
+  { "AEC_DISP_REP_WINDOW_SILL_PLAN", DWG_TYPE_AEC_DISP_REP_WINDOW_SILL_PLAN /*(2011)*/, _dwg_AEC_DISP_REP_WINDOW_SILL_PLAN_fields, sizeof (struct _dwg_object_AEC_DISP_REP_WINDOW_SILL_PLAN) },	/* 1236 */
+  { "AEC_DISP_REP_ZONE", DWG_TYPE_AEC_DISP_REP_ZONE /*(2012)*/, _dwg_AEC_DISP_REP_ZONE_fields, sizeof (struct _dwg_object_AEC_DISP_REP_ZONE) },	/* 1237 */
+  { "AEC_DISP_ROPS_RAILING_PLAN_100", DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_100 /*(2022)*/, _dwg_AEC_DISP_ROPS_RAILING_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_RAILING_PLAN_100) },	/* 1238 */
+  { "AEC_DISP_ROPS_RAILING_PLAN_50", DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_50 /*(2023)*/, _dwg_AEC_DISP_ROPS_RAILING_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_RAILING_PLAN_50) },	/* 1239 */
+  { "AEC_DISP_ROPS_RAILING_PLAN_COMMON", DWG_TYPE_AEC_DISP_ROPS_RAILING_PLAN_COMMON /*(2024)*/, _dwg_AEC_DISP_ROPS_RAILING_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_RAILING_PLAN_COMMON) },	/* 1240 */
+  { "AEC_DISP_ROPS_STAIR_PLAN_100", DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_100 /*(2025)*/, _dwg_AEC_DISP_ROPS_STAIR_PLAN_100_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_STAIR_PLAN_100) },	/* 1241 */
+  { "AEC_DISP_ROPS_STAIR_PLAN_50", DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_50 /*(2026)*/, _dwg_AEC_DISP_ROPS_STAIR_PLAN_50_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_STAIR_PLAN_50) },	/* 1242 */
+  { "AEC_DISP_ROPS_STAIR_PLAN_COMMON", DWG_TYPE_AEC_DISP_ROPS_STAIR_PLAN_COMMON /*(2027)*/, _dwg_AEC_DISP_ROPS_STAIR_PLAN_COMMON_fields, sizeof (struct _dwg_object_AEC_DISP_ROPS_STAIR_PLAN_COMMON) },	/* 1243 */
+  { "AEC_DOOR", DWG_TYPE_AEC_DOOR /*(2028)*/, _dwg_AEC_DOOR_fields, sizeof (struct _dwg_entity_AEC_DOOR) },	/* 1244 */
+  { "AEC_DOOR_STYLE", DWG_TYPE_AEC_DOOR_STYLE /*(2029)*/, _dwg_AEC_DOOR_STYLE_fields, sizeof (struct _dwg_object_AEC_DOOR_STYLE) },	/* 1245 */
+  { "AEC_ENDCAP_STYLE", DWG_TYPE_AEC_ENDCAP_STYLE /*(2030)*/, _dwg_AEC_ENDCAP_STYLE_fields, sizeof (struct _dwg_object_AEC_ENDCAP_STYLE) },	/* 1246 */
+  { "AEC_ENTITY", DWG_TYPE_AEC_ENTITY /*(2031)*/, _dwg_AEC_ENTITY_fields, sizeof (struct _dwg_entity_AEC_ENTITY) },	/* 1247 */
+  { "AEC_ENT_REF", DWG_TYPE_AEC_ENT_REF /*(2032)*/, _dwg_AEC_ENT_REF_fields, sizeof (struct _dwg_entity_AEC_ENT_REF) },	/* 1248 */
+  { "AEC_FRAME_DEF", DWG_TYPE_AEC_FRAME_DEF /*(2033)*/, _dwg_AEC_FRAME_DEF_fields, sizeof (struct _dwg_object_AEC_FRAME_DEF) },	/* 1249 */
+  { "AEC_GEO", DWG_TYPE_AEC_GEO /*(2034)*/, _dwg_AEC_GEO_fields, sizeof (struct _dwg_entity_AEC_GEO) },	/* 1250 */
+  { "AEC_GRID_ASSEMBLY", DWG_TYPE_AEC_GRID_ASSEMBLY /*(2035)*/, _dwg_AEC_GRID_ASSEMBLY_fields, sizeof (struct _dwg_entity_AEC_GRID_ASSEMBLY) },	/* 1251 */
+  { "AEC_GRID_ASSEMBLY_STYLE", DWG_TYPE_AEC_GRID_ASSEMBLY_STYLE /*(2036)*/, _dwg_AEC_GRID_ASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AEC_GRID_ASSEMBLY_STYLE) },	/* 1252 */
+  { "AEC_LAYERKEY_STYLE", DWG_TYPE_AEC_LAYERKEY_STYLE /*(2037)*/, _dwg_AEC_LAYERKEY_STYLE_fields, sizeof (struct _dwg_object_AEC_LAYERKEY_STYLE) },	/* 1253 */
+  { "AEC_LAYOUT_CURVE", DWG_TYPE_AEC_LAYOUT_CURVE /*(2038)*/, _dwg_AEC_LAYOUT_CURVE_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_CURVE) },	/* 1254 */
+  { "AEC_LAYOUT_GRID2D", DWG_TYPE_AEC_LAYOUT_GRID2D /*(2039)*/, _dwg_AEC_LAYOUT_GRID2D_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_GRID2D) },	/* 1255 */
+  { "AEC_LAYOUT_GRID3D", DWG_TYPE_AEC_LAYOUT_GRID3D /*(2040)*/, _dwg_AEC_LAYOUT_GRID3D_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_GRID3D) },	/* 1256 */
+  { "AEC_LAYOUT_TOOL", DWG_TYPE_AEC_LAYOUT_TOOL /*(2041)*/, _dwg_AEC_LAYOUT_TOOL_fields, sizeof (struct _dwg_entity_AEC_LAYOUT_TOOL) },	/* 1257 */
+  { "AEC_LIST_DEF", DWG_TYPE_AEC_LIST_DEF /*(2042)*/, _dwg_AEC_LIST_DEF_fields, sizeof (struct _dwg_object_AEC_LIST_DEF) },	/* 1258 */
+  { "AEC_LIST_ITEM", DWG_TYPE_AEC_LIST_ITEM /*(2043)*/, _dwg_AEC_LIST_ITEM_fields, sizeof (struct _dwg_object_AEC_LIST_ITEM) },	/* 1259 */
+  { "AEC_MASKBLOCK_DEF", DWG_TYPE_AEC_MASKBLOCK_DEF /*(2044)*/, _dwg_AEC_MASKBLOCK_DEF_fields, sizeof (struct _dwg_object_AEC_MASKBLOCK_DEF) },	/* 1260 */
+  { "AEC_MASKBLOCK_REF", DWG_TYPE_AEC_MASKBLOCK_REF /*(2045)*/, _dwg_AEC_MASKBLOCK_REF_fields, sizeof (struct _dwg_entity_AEC_MASKBLOCK_REF) },	/* 1261 */
+  { "AEC_MASS_ELEM", DWG_TYPE_AEC_MASS_ELEM /*(2046)*/, _dwg_AEC_MASS_ELEM_fields, sizeof (struct _dwg_entity_AEC_MASS_ELEM) },	/* 1262 */
+  { "AEC_MASS_ELEM_STYLE", DWG_TYPE_AEC_MASS_ELEM_STYLE /*(2047)*/, _dwg_AEC_MASS_ELEM_STYLE_fields, sizeof (struct _dwg_object_AEC_MASS_ELEM_STYLE) },	/* 1263 */
+  { "AEC_MASS_GROUP", DWG_TYPE_AEC_MASS_GROUP /*(2048)*/, _dwg_AEC_MASS_GROUP_fields, sizeof (struct _dwg_entity_AEC_MASS_GROUP) },	/* 1264 */
+  { "AEC_MATERIAL_DEF", DWG_TYPE_AEC_MATERIAL_DEF /*(2049)*/, _dwg_AEC_MATERIAL_DEF_fields, sizeof (struct _dwg_object_AEC_MATERIAL_DEF) },	/* 1265 */
+  { "AEC_MVBLOCK_DEF", DWG_TYPE_AEC_MVBLOCK_DEF /*(2050)*/, _dwg_AEC_MVBLOCK_DEF_fields, sizeof (struct _dwg_object_AEC_MVBLOCK_DEF) },	/* 1266 */
+  { "AEC_MVBLOCK_REF", DWG_TYPE_AEC_MVBLOCK_REF /*(2051)*/, _dwg_AEC_MVBLOCK_REF_fields, sizeof (struct _dwg_entity_AEC_MVBLOCK_REF) },	/* 1267 */
+  { "AEC_NOTIFICATION_TRACKER", DWG_TYPE_AEC_NOTIFICATION_TRACKER /*(2052)*/, NULL, 0 },	/* 1268 */
+  { "AEC_OBJECT", DWG_TYPE_AEC_OBJECT /*(2053)*/, _dwg_AEC_OBJECT_fields, sizeof (struct _dwg_object_AEC_OBJECT) },	/* 1269 */
+  { "AEC_OBJECT_GEOMETRY_VERSION_CONTAINER", DWG_TYPE_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER /*(2054)*/, _dwg_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER_fields, sizeof (struct _dwg_object_AEC_OBJECT_GEOMETRY_VERSION_CONTAINER) },	/* 1270 */
+  { "AEC_OPENFILLER", DWG_TYPE_AEC_OPENFILLER /*(2055)*/, _dwg_AEC_OPENFILLER_fields, sizeof (struct _dwg_entity_AEC_OPENFILLER) },	/* 1271 */
+  { "AEC_OPENING", DWG_TYPE_AEC_OPENING /*(2056)*/, _dwg_AEC_OPENING_fields, sizeof (struct _dwg_entity_AEC_OPENING) },	/* 1272 */
+  { "AEC_OPENINGBASE", DWG_TYPE_AEC_OPENINGBASE /*(2057)*/, _dwg_AEC_OPENINGBASE_fields, sizeof (struct _dwg_entity_AEC_OPENINGBASE) },	/* 1273 */
+  { "AEC_POINT", DWG_TYPE_AEC_POINT /*(2058)*/, _dwg_AEC_POINT_fields, sizeof (struct _dwg_entity_AEC_POINT) },	/* 1274 */
+  { "AEC_POLYGON", DWG_TYPE_AEC_POLYGON /*(2059)*/, _dwg_AEC_POLYGON_fields, sizeof (struct _dwg_entity_AEC_POLYGON) },	/* 1275 */
+  { "AEC_POLYGON_STYLE", DWG_TYPE_AEC_POLYGON_STYLE /*(2060)*/, _dwg_AEC_POLYGON_STYLE_fields, sizeof (struct _dwg_object_AEC_POLYGON_STYLE) },	/* 1276 */
+  { "AEC_PROFILE_DEF", DWG_TYPE_AEC_PROFILE_DEF /*(2061)*/, _dwg_AEC_PROFILE_DEF_fields, sizeof (struct _dwg_object_AEC_PROFILE_DEF) },	/* 1277 */
+  { "AEC_PROPERTY_SET_DEF", DWG_TYPE_AEC_PROPERTY_SET_DEF /*(2062)*/, _dwg_AEC_PROPERTY_SET_DEF_fields, sizeof (struct _dwg_object_AEC_PROPERTY_SET_DEF) },	/* 1278 */
+  { "AEC_PROP_SET_OVERRIDE_CONTAINER", DWG_TYPE_AEC_PROP_SET_OVERRIDE_CONTAINER /*(2063)*/, _dwg_AEC_PROP_SET_OVERRIDE_CONTAINER_fields, sizeof (struct _dwg_object_AEC_PROP_SET_OVERRIDE_CONTAINER) },	/* 1279 */
+  { "AEC_RAILING", DWG_TYPE_AEC_RAILING /*(2064)*/, _dwg_AEC_RAILING_fields, sizeof (struct _dwg_entity_AEC_RAILING) },	/* 1280 */
+  { "AEC_RAILING_STYLE", DWG_TYPE_AEC_RAILING_STYLE /*(2065)*/, _dwg_AEC_RAILING_STYLE_fields, sizeof (struct _dwg_object_AEC_RAILING_STYLE) },	/* 1281 */
+  { "AEC_REFEDIT_STATUS_TRACKER", DWG_TYPE_AEC_REFEDIT_STATUS_TRACKER /*(2066)*/, NULL, 0 },	/* 1282 */
+  { "AEC_REF_DOC", DWG_TYPE_AEC_REF_DOC /*(2067)*/, _dwg_AEC_REF_DOC_fields, sizeof (struct _dwg_object_AEC_REF_DOC) },	/* 1283 */
+  { "AEC_ROOF", DWG_TYPE_AEC_ROOF /*(2068)*/, _dwg_AEC_ROOF_fields, sizeof (struct _dwg_entity_AEC_ROOF) },	/* 1284 */
+  { "AEC_ROOFSLAB", DWG_TYPE_AEC_ROOFSLAB /*(2069)*/, _dwg_AEC_ROOFSLAB_fields, sizeof (struct _dwg_entity_AEC_ROOFSLAB) },	/* 1285 */
+  { "AEC_ROOFSLABEDGE_STYLE", DWG_TYPE_AEC_ROOFSLABEDGE_STYLE /*(2070)*/, _dwg_AEC_ROOFSLABEDGE_STYLE_fields, sizeof (struct _dwg_object_AEC_ROOFSLABEDGE_STYLE) },	/* 1286 */
+  { "AEC_ROOFSLAB_STYLE", DWG_TYPE_AEC_ROOFSLAB_STYLE /*(2071)*/, _dwg_AEC_ROOFSLAB_STYLE_fields, sizeof (struct _dwg_object_AEC_ROOFSLAB_STYLE) },	/* 1287 */
+  { "AEC_SCHEDULE_DATA_FORMAT", DWG_TYPE_AEC_SCHEDULE_DATA_FORMAT /*(2072)*/, _dwg_AEC_SCHEDULE_DATA_FORMAT_fields, sizeof (struct _dwg_object_AEC_SCHEDULE_DATA_FORMAT) },	/* 1288 */
+  { "AEC_SCHEDULE_TABLE", DWG_TYPE_AEC_SCHEDULE_TABLE /*(2073)*/, _dwg_AEC_SCHEDULE_TABLE_fields, sizeof (struct _dwg_entity_AEC_SCHEDULE_TABLE) },	/* 1289 */
+  { "AEC_SCHEDULE_TABLE_STYLE", DWG_TYPE_AEC_SCHEDULE_TABLE_STYLE /*(2074)*/, _dwg_AEC_SCHEDULE_TABLE_STYLE_fields, sizeof (struct _dwg_object_AEC_SCHEDULE_TABLE_STYLE) },	/* 1290 */
+  { "AEC_SLAB", DWG_TYPE_AEC_SLAB /*(2075)*/, _dwg_AEC_SLAB_fields, sizeof (struct _dwg_entity_AEC_SLAB) },	/* 1291 */
+  { "AEC_SLABBASE", DWG_TYPE_AEC_SLABBASE /*(2076)*/, _dwg_AEC_SLABBASE_fields, sizeof (struct _dwg_entity_AEC_SLABBASE) },	/* 1292 */
+  { "AEC_SLABEDGE_STYLE", DWG_TYPE_AEC_SLABEDGE_STYLE /*(2077)*/, _dwg_AEC_SLABEDGE_STYLE_fields, sizeof (struct _dwg_object_AEC_SLABEDGE_STYLE) },	/* 1293 */
+  { "AEC_SLAB_STYLE", DWG_TYPE_AEC_SLAB_STYLE /*(2078)*/, _dwg_AEC_SLAB_STYLE_fields, sizeof (struct _dwg_object_AEC_SLAB_STYLE) },	/* 1294 */
+  { "AEC_SLICE", DWG_TYPE_AEC_SLICE /*(2079)*/, _dwg_AEC_SLICE_fields, sizeof (struct _dwg_entity_AEC_SLICE) },	/* 1295 */
+  { "AEC_SPACE", DWG_TYPE_AEC_SPACE /*(2080)*/, _dwg_AEC_SPACE_fields, sizeof (struct _dwg_entity_AEC_SPACE) },	/* 1296 */
+  { "AEC_SPACE_BOUNDARY", DWG_TYPE_AEC_SPACE_BOUNDARY /*(2081)*/, _dwg_AEC_SPACE_BOUNDARY_fields, sizeof (struct _dwg_entity_AEC_SPACE_BOUNDARY) },	/* 1297 */
+  { "AEC_SPACE_STYLES", DWG_TYPE_AEC_SPACE_STYLES /*(2082)*/, _dwg_AEC_SPACE_STYLES_fields, sizeof (struct _dwg_object_AEC_SPACE_STYLES) },	/* 1298 */
+  { "AEC_STAIR", DWG_TYPE_AEC_STAIR /*(2083)*/, _dwg_AEC_STAIR_fields, sizeof (struct _dwg_entity_AEC_STAIR) },	/* 1299 */
+  { "AEC_STAIR_STYLE", DWG_TYPE_AEC_STAIR_STYLE /*(2084)*/, _dwg_AEC_STAIR_STYLE_fields, sizeof (struct _dwg_object_AEC_STAIR_STYLE) },	/* 1300 */
+  { "AEC_STAIR_WINDER_STYLE", DWG_TYPE_AEC_STAIR_WINDER_STYLE /*(2085)*/, _dwg_AEC_STAIR_WINDER_STYLE_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_STYLE) },	/* 1301 */
+  { "AEC_STAIR_WINDER_TYPE", DWG_TYPE_AEC_STAIR_WINDER_TYPE /*(2086)*/, _dwg_AEC_STAIR_WINDER_TYPE_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE) },	/* 1302 */
+  { "AEC_STAIR_WINDER_TYPE_BALANCED", DWG_TYPE_AEC_STAIR_WINDER_TYPE_BALANCED /*(2087)*/, _dwg_AEC_STAIR_WINDER_TYPE_BALANCED_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE_BALANCED) },	/* 1303 */
+  { "AEC_STAIR_WINDER_TYPE_MANUAL", DWG_TYPE_AEC_STAIR_WINDER_TYPE_MANUAL /*(2088)*/, _dwg_AEC_STAIR_WINDER_TYPE_MANUAL_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE_MANUAL) },	/* 1304 */
+  { "AEC_STAIR_WINDER_TYPE_SINGLE_POINT", DWG_TYPE_AEC_STAIR_WINDER_TYPE_SINGLE_POINT /*(2089)*/, _dwg_AEC_STAIR_WINDER_TYPE_SINGLE_POINT_fields, sizeof (struct _dwg_object_AEC_STAIR_WINDER_TYPE_SINGLE_POINT) },	/* 1305 */
+  { "AEC_STDSIZE_OPENINGS", DWG_TYPE_AEC_STDSIZE_OPENINGS /*(2090)*/, _dwg_AEC_STDSIZE_OPENINGS_fields, sizeof (struct _dwg_object_AEC_STDSIZE_OPENINGS) },	/* 1306 */
+  { "AEC_TEXT_NOTE", DWG_TYPE_AEC_TEXT_NOTE /*(2091)*/, _dwg_AEC_TEXT_NOTE_fields, sizeof (struct _dwg_object_AEC_TEXT_NOTE) },	/* 1307 */
+  { "AEC_VARS", DWG_TYPE_AEC_VARS /*(2092)*/, _dwg_AEC_VARS_fields, sizeof (struct _dwg_object_AEC_VARS) },	/* 1308 */
+  { "AEC_VARS_AECBBLDSRV", DWG_TYPE_AEC_VARS_AECBBLDSRV /*(2093)*/, NULL, 0 },	/* 1309 */
+  { "AEC_VARS_ARCHBASE", DWG_TYPE_AEC_VARS_ARCHBASE /*(2094)*/, _dwg_AEC_VARS_ARCHBASE_fields, sizeof (struct _dwg_object_AEC_VARS_ARCHBASE) },	/* 1310 */
+  { "AEC_VARS_DWG_SETUP", DWG_TYPE_AEC_VARS_DWG_SETUP /*(2095)*/, _dwg_AEC_VARS_DWG_SETUP_fields, sizeof (struct _dwg_object_AEC_VARS_DWG_SETUP) },	/* 1311 */
+  { "AEC_VARS_MUNICH", DWG_TYPE_AEC_VARS_MUNICH /*(2096)*/, _dwg_AEC_VARS_MUNICH_fields, sizeof (struct _dwg_object_AEC_VARS_MUNICH) },	/* 1312 */
+  { "AEC_VARS_STRUCTUREBASE", DWG_TYPE_AEC_VARS_STRUCTUREBASE /*(2097)*/, _dwg_AEC_VARS_STRUCTUREBASE_fields, sizeof (struct _dwg_object_AEC_VARS_STRUCTUREBASE) },	/* 1313 */
+  { "AEC_VOLUME_LAYOUT_TOOL", DWG_TYPE_AEC_VOLUME_LAYOUT_TOOL /*(2098)*/, _dwg_AEC_VOLUME_LAYOUT_TOOL_fields, sizeof (struct _dwg_entity_AEC_VOLUME_LAYOUT_TOOL) },	/* 1314 */
+  { "AEC_WALL", DWG_TYPE_AEC_WALL /*(2099)*/, _dwg_AEC_WALL_fields, sizeof (struct _dwg_entity_AEC_WALL) },	/* 1315 */
+  { "AEC_WALLMOD_STYLE", DWG_TYPE_AEC_WALLMOD_STYLE /*(2100)*/, _dwg_AEC_WALLMOD_STYLE_fields, sizeof (struct _dwg_object_AEC_WALLMOD_STYLE) },	/* 1316 */
+  { "AEC_WALL_STYLE", DWG_TYPE_AEC_WALL_STYLE /*(2101)*/, _dwg_AEC_WALL_STYLE_fields, sizeof (struct _dwg_object_AEC_WALL_STYLE) },	/* 1317 */
+  { "AEC_WINDOW", DWG_TYPE_AEC_WINDOW /*(2102)*/, _dwg_AEC_WINDOW_fields, sizeof (struct _dwg_entity_AEC_WINDOW) },	/* 1318 */
+  { "AEC_WINDOW_ASSEMBLY", DWG_TYPE_AEC_WINDOW_ASSEMBLY /*(2103)*/, _dwg_AEC_WINDOW_ASSEMBLY_fields, sizeof (struct _dwg_entity_AEC_WINDOW_ASSEMBLY) },	/* 1319 */
+  { "AEC_WINDOW_ASSEMBLY_STYLE", DWG_TYPE_AEC_WINDOW_ASSEMBLY_STYLE /*(2104)*/, _dwg_AEC_WINDOW_ASSEMBLY_STYLE_fields, sizeof (struct _dwg_object_AEC_WINDOW_ASSEMBLY_STYLE) },	/* 1320 */
+  { "AEC_WINDOW_STYLE", DWG_TYPE_AEC_WINDOW_STYLE /*(2105)*/, _dwg_AEC_WINDOW_STYLE_fields, sizeof (struct _dwg_object_AEC_WINDOW_STYLE) },	/* 1321 */
+  { "AEC_ZONE", DWG_TYPE_AEC_ZONE /*(2106)*/, _dwg_AEC_ZONE_fields, sizeof (struct _dwg_entity_AEC_ZONE) },	/* 1322 */
   { "ALDIMOBJECTCONTEXTDATA", DWG_TYPE_ALDIMOBJECTCONTEXTDATA /*(539)*/, _dwg_ALDIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_ALDIMOBJECTCONTEXTDATA) },	/* 1323 */
-  { "ALIGNMENTGRIPENTITY", DWG_TYPE_ALIGNMENTGRIPENTITY /*(2098)*/, NULL, 0 },	/* 1324 */
+  { "ALIGNMENTGRIPENTITY", DWG_TYPE_ALIGNMENTGRIPENTITY /*(2107)*/, NULL, 0 },	/* 1324 */
   { "ALIGNMENTPARAMETERENTITY", DWG_TYPE_ALIGNMENTPARAMETERENTITY /*(540)*/, _dwg_ALIGNMENTPARAMETERENTITY_fields, sizeof (struct _dwg_entity_ALIGNMENTPARAMETERENTITY) },	/* 1325 */
-  { "AMCONTEXTMGR", DWG_TYPE_AMCONTEXTMGR /*(2099)*/, _dwg_AMCONTEXTMGR_fields, sizeof (struct _dwg_object_AMCONTEXTMGR) },	/* 1326 */
-  { "AMDTACMWBLOCKBOMENTITY", DWG_TYPE_AMDTACMWBLOCKBOMENTITY /*(2100)*/, _dwg_AMDTACMWBLOCKBOMENTITY_fields, sizeof (struct _dwg_entity_AMDTACMWBLOCKBOMENTITY) },	/* 1327 */
-  { "AMDTADMENUSTATE", DWG_TYPE_AMDTADMENUSTATE /*(2101)*/, NULL, 0 },	/* 1328 */
-  { "AMDTAMMENUSTATE", DWG_TYPE_AMDTAMMENUSTATE /*(2102)*/, NULL, 0 },	/* 1329 */
-  { "AMDTANNOTATIONLABEL", DWG_TYPE_AMDTANNOTATIONLABEL /*(2103)*/, _dwg_AMDTANNOTATIONLABEL_fields, sizeof (struct _dwg_entity_AMDTANNOTATIONLABEL) },	/* 1330 */
-  { "AMDTBROWSERDBTAB", DWG_TYPE_AMDTBROWSERDBTAB /*(2104)*/, NULL, 0 },	/* 1331 */
-  { "AMDTDETAILSYM", DWG_TYPE_AMDTDETAILSYM /*(2105)*/, _dwg_AMDTDETAILSYM_fields, sizeof (struct _dwg_entity_AMDTDETAILSYM) },	/* 1332 */
-  { "AMDTDETAILSYMLABEL", DWG_TYPE_AMDTDETAILSYMLABEL /*(2106)*/, _dwg_AMDTDETAILSYMLABEL_fields, sizeof (struct _dwg_entity_AMDTDETAILSYMLABEL) },	/* 1333 */
-  { "AMDTDMMENUSTATE", DWG_TYPE_AMDTDMMENUSTATE /*(2107)*/, NULL, 0 },	/* 1334 */
-  { "AMDTEDGELIBOBJECT", DWG_TYPE_AMDTEDGELIBOBJECT /*(2108)*/, _dwg_AMDTEDGELIBOBJECT_fields, sizeof (struct _dwg_object_AMDTEDGELIBOBJECT) },	/* 1335 */
-  { "AMDTEDGELIBRARY", DWG_TYPE_AMDTEDGELIBRARY /*(2109)*/, _dwg_AMDTEDGELIBRARY_fields, sizeof (struct _dwg_object_AMDTEDGELIBRARY) },	/* 1336 */
-  { "AMDTEDGESTANDARDDIN", DWG_TYPE_AMDTEDGESTANDARDDIN /*(2110)*/, _dwg_AMDTEDGESTANDARDDIN_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDDIN) },	/* 1337 */
-  { "AMDTEDGESTANDARDDIN13715", DWG_TYPE_AMDTEDGESTANDARDDIN13715 /*(2111)*/, _dwg_AMDTEDGESTANDARDDIN13715_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDDIN13715) },	/* 1338 */
-  { "AMDTEDGESTANDARDGB", DWG_TYPE_AMDTEDGESTANDARDGB /*(2112)*/, _dwg_AMDTEDGESTANDARDGB_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDGB) },	/* 1339 */
-  { "AMDTEDGESTANDARDGOST", DWG_TYPE_AMDTEDGESTANDARDGOST /*(2113)*/, _dwg_AMDTEDGESTANDARDGOST_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDGOST) },	/* 1340 */
-  { "AMDTEDGESTANDARDGOST13715", DWG_TYPE_AMDTEDGESTANDARDGOST13715 /*(2114)*/, _dwg_AMDTEDGESTANDARDGOST13715_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDGOST13715) },	/* 1341 */
-  { "AMDTEDGESTANDARDISO", DWG_TYPE_AMDTEDGESTANDARDISO /*(2115)*/, _dwg_AMDTEDGESTANDARDISO_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDISO) },	/* 1342 */
-  { "AMDTEDGESTANDARDISO13715", DWG_TYPE_AMDTEDGESTANDARDISO13715 /*(2116)*/, _dwg_AMDTEDGESTANDARDISO13715_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDISO13715) },	/* 1343 */
-  { "AMDTEDGESTANDARDJIS", DWG_TYPE_AMDTEDGESTANDARDJIS /*(2117)*/, _dwg_AMDTEDGESTANDARDJIS_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDJIS) },	/* 1344 */
-  { "AMDTEDGESYM", DWG_TYPE_AMDTEDGESYM /*(2118)*/, _dwg_AMDTEDGESYM_fields, sizeof (struct _dwg_entity_AMDTEDGESYM) },	/* 1345 */
-  { "AMDTFCFLIBOBJECT", DWG_TYPE_AMDTFCFLIBOBJECT /*(2119)*/, _dwg_AMDTFCFLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTFCFLIBOBJECT) },	/* 1346 */
-  { "AMDTFCFLIBRARY", DWG_TYPE_AMDTFCFLIBRARY /*(2120)*/, _dwg_AMDTFCFLIBRARY_fields, sizeof (struct _dwg_object_AMDTFCFLIBRARY) },	/* 1347 */
-  { "AMDTFORMULAUPDATEDISPATCHER", DWG_TYPE_AMDTFORMULAUPDATEDISPATCHER /*(2121)*/, _dwg_AMDTFORMULAUPDATEDISPATCHER_fields, sizeof (struct _dwg_object_AMDTFORMULAUPDATEDISPATCHER) },	/* 1348 */
-  { "AMDTGROUPOBJECT", DWG_TYPE_AMDTGROUPOBJECT /*(2122)*/, _dwg_AMDTGROUPOBJECT_fields, sizeof (struct _dwg_object_AMDTGROUPOBJECT) },	/* 1349 */
-  { "AMDTINTERNALREACTOR", DWG_TYPE_AMDTINTERNALREACTOR /*(2123)*/, _dwg_AMDTINTERNALREACTOR_fields, sizeof (struct _dwg_object_AMDTINTERNALREACTOR) },	/* 1350 */
-  { "AMDTITEMFILTER", DWG_TYPE_AMDTITEMFILTER /*(2124)*/, _dwg_AMDTITEMFILTER_fields, sizeof (struct _dwg_object_AMDTITEMFILTER) },	/* 1351 */
-  { "AMDTITEMFILTERBALLOONEDONLY", DWG_TYPE_AMDTITEMFILTERBALLOONEDONLY /*(2125)*/, _dwg_AMDTITEMFILTERBALLOONEDONLY_fields, sizeof (struct _dwg_object_AMDTITEMFILTERBALLOONEDONLY) },	/* 1352 */
-  { "AMDTITEMFILTERCUSTOM", DWG_TYPE_AMDTITEMFILTERCUSTOM /*(2126)*/, _dwg_AMDTITEMFILTERCUSTOM_fields, sizeof (struct _dwg_object_AMDTITEMFILTERCUSTOM) },	/* 1353 */
-  { "AMDTITEMFILTERPARTS", DWG_TYPE_AMDTITEMFILTERPARTS /*(2127)*/, _dwg_AMDTITEMFILTERPARTS_fields, sizeof (struct _dwg_object_AMDTITEMFILTERPARTS) },	/* 1354 */
-  { "AMDTITEMFILTERSTDPARTS", DWG_TYPE_AMDTITEMFILTERSTDPARTS /*(2128)*/, _dwg_AMDTITEMFILTERSTDPARTS_fields, sizeof (struct _dwg_object_AMDTITEMFILTERSTDPARTS) },	/* 1355 */
-  { "AMDTJOINTLIBOBJECT", DWG_TYPE_AMDTJOINTLIBOBJECT /*(2129)*/, _dwg_AMDTJOINTLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTJOINTLIBOBJECT) },	/* 1356 */
-  { "AMDTJOINTLIBRARY", DWG_TYPE_AMDTJOINTLIBRARY /*(2130)*/, _dwg_AMDTJOINTLIBRARY_fields, sizeof (struct _dwg_object_AMDTJOINTLIBRARY) },	/* 1357 */
-  { "AMDTMCOMMENUSTATE", DWG_TYPE_AMDTMCOMMENUSTATE /*(2131)*/, NULL, 0 },	/* 1358 */
-  { "AMDTMENUSTATEMGR", DWG_TYPE_AMDTMENUSTATEMGR /*(2132)*/, NULL, 0 },	/* 1359 */
-  { "AMDTNAMEDATTR", DWG_TYPE_AMDTNAMEDATTR /*(2133)*/, _dwg_AMDTNAMEDATTR_fields, sizeof (struct _dwg_object_AMDTNAMEDATTR) },	/* 1360 */
-  { "AMDTNOTE", DWG_TYPE_AMDTNOTE /*(2134)*/, _dwg_AMDTNOTE_fields, sizeof (struct _dwg_entity_AMDTNOTE) },	/* 1361 */
-  { "AMDTNOTETEMPLATEDB", DWG_TYPE_AMDTNOTETEMPLATEDB /*(2135)*/, _dwg_AMDTNOTETEMPLATEDB_fields, sizeof (struct _dwg_object_AMDTNOTETEMPLATEDB) },	/* 1362 */
-  { "AMDTRANGEFLTR", DWG_TYPE_AMDTRANGEFLTR /*(2136)*/, _dwg_AMDTRANGEFLTR_fields, sizeof (struct _dwg_object_AMDTRANGEFLTR) },	/* 1363 */
-  { "AMDTSECTIONSYM", DWG_TYPE_AMDTSECTIONSYM /*(2137)*/, _dwg_AMDTSECTIONSYM_fields, sizeof (struct _dwg_entity_AMDTSECTIONSYM) },	/* 1364 */
-  { "AMDTSECTIONSYMLABEL", DWG_TYPE_AMDTSECTIONSYMLABEL /*(2138)*/, _dwg_AMDTSECTIONSYMLABEL_fields, sizeof (struct _dwg_entity_AMDTSECTIONSYMLABEL) },	/* 1365 */
-  { "AMDTSHEETFLTR", DWG_TYPE_AMDTSHEETFLTR /*(2139)*/, _dwg_AMDTSHEETFLTR_fields, sizeof (struct _dwg_object_AMDTSHEETFLTR) },	/* 1366 */
-  { "AMDTSURFPROCESS", DWG_TYPE_AMDTSURFPROCESS /*(2140)*/, _dwg_AMDTSURFPROCESS_fields, sizeof (struct _dwg_object_AMDTSURFPROCESS) },	/* 1367 */
-  { "AMDTSURFTEXTLIBOBJECT", DWG_TYPE_AMDTSURFTEXTLIBOBJECT /*(2141)*/, _dwg_AMDTSURFTEXTLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTSURFTEXTLIBOBJECT) },	/* 1368 */
-  { "AMDTSURFTEXTLIBRARY", DWG_TYPE_AMDTSURFTEXTLIBRARY /*(2142)*/, _dwg_AMDTSURFTEXTLIBRARY_fields, sizeof (struct _dwg_object_AMDTSURFTEXTLIBRARY) },	/* 1369 */
-  { "AMDTSYSATTR", DWG_TYPE_AMDTSYSATTR /*(2143)*/, _dwg_AMDTSYSATTR_fields, sizeof (struct _dwg_object_AMDTSYSATTR) },	/* 1370 */
-  { "AMDTVIEWFLTR", DWG_TYPE_AMDTVIEWFLTR /*(2144)*/, _dwg_AMDTVIEWFLTR_fields, sizeof (struct _dwg_object_AMDTVIEWFLTR) },	/* 1371 */
-  { "AMDTWELDINGLIBOBJECT", DWG_TYPE_AMDTWELDINGLIBOBJECT /*(2145)*/, _dwg_AMDTWELDINGLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTWELDINGLIBOBJECT) },	/* 1372 */
-  { "AMDTWELDINGLIBRARY", DWG_TYPE_AMDTWELDINGLIBRARY /*(2146)*/, _dwg_AMDTWELDINGLIBRARY_fields, sizeof (struct _dwg_object_AMDTWELDINGLIBRARY) },	/* 1373 */
-  { "AMGCAMSYMDIAGRAM", DWG_TYPE_AMGCAMSYMDIAGRAM /*(2147)*/, _dwg_AMGCAMSYMDIAGRAM_fields, sizeof (struct _dwg_entity_AMGCAMSYMDIAGRAM) },	/* 1374 */
-  { "AMGCAMSYMFLATCAM", DWG_TYPE_AMGCAMSYMFLATCAM /*(2148)*/, _dwg_AMGCAMSYMFLATCAM_fields, sizeof (struct _dwg_entity_AMGCAMSYMFLATCAM) },	/* 1375 */
-  { "AMGCAMSYMFOLLOWER", DWG_TYPE_AMGCAMSYMFOLLOWER /*(2149)*/, _dwg_AMGCAMSYMFOLLOWER_fields, sizeof (struct _dwg_entity_AMGCAMSYMFOLLOWER) },	/* 1376 */
-  { "AMGCAMSYMTABLE", DWG_TYPE_AMGCAMSYMTABLE /*(2150)*/, _dwg_AMGCAMSYMTABLE_fields, sizeof (struct _dwg_entity_AMGCAMSYMTABLE) },	/* 1377 */
-  { "AMGOBJPROPCFG", DWG_TYPE_AMGOBJPROPCFG /*(2151)*/, _dwg_AMGOBJPROPCFG_fields, sizeof (struct _dwg_object_AMGOBJPROPCFG) },	/* 1378 */
-  { "AMGSETTINGSOBJ", DWG_TYPE_AMGSETTINGSOBJ /*(2152)*/, _dwg_AMGSETTINGSOBJ_fields, sizeof (struct _dwg_object_AMGSETTINGSOBJ) },	/* 1379 */
-  { "AMIMASTER", DWG_TYPE_AMIMASTER /*(2153)*/, _dwg_AMIMASTER_fields, sizeof (struct _dwg_object_AMIMASTER) },	/* 1380 */
-  { "AM_ADCIRCTRLINE", DWG_TYPE_AM_ADCIRCTRLINE /*(2154)*/, _dwg_AM_ADCIRCTRLINE_fields, sizeof (struct _dwg_object_AM_ADCIRCTRLINE) },	/* 1381 */
-  { "AM_ADLINCTRLINE", DWG_TYPE_AM_ADLINCTRLINE /*(2155)*/, _dwg_AM_ADLINCTRLINE_fields, sizeof (struct _dwg_object_AM_ADLINCTRLINE) },	/* 1382 */
-  { "AM_BASE_VIEW", DWG_TYPE_AM_BASE_VIEW /*(2156)*/, _dwg_AM_BASE_VIEW_fields, sizeof (struct _dwg_object_AM_BASE_VIEW) },	/* 1383 */
-  { "AM_BASE_VIEW_ORIENT", DWG_TYPE_AM_BASE_VIEW_ORIENT /*(2157)*/, _dwg_AM_BASE_VIEW_ORIENT_fields, sizeof (struct _dwg_object_AM_BASE_VIEW_ORIENT) },	/* 1384 */
-  { "AM_CLDFLTS", DWG_TYPE_AM_CLDFLTS /*(2158)*/, _dwg_AM_CLDFLTS_fields, sizeof (struct _dwg_object_AM_CLDFLTS) },	/* 1385 */
-  { "AM_DRAWING_MGR", DWG_TYPE_AM_DRAWING_MGR /*(2159)*/, _dwg_AM_DRAWING_MGR_fields, sizeof (struct _dwg_object_AM_DRAWING_MGR) },	/* 1386 */
-  { "AM_DWGMGR_NAME", DWG_TYPE_AM_DWGMGR_NAME /*(2160)*/, _dwg_AM_DWGMGR_NAME_fields, sizeof (struct _dwg_object_AM_DWGMGR_NAME) },	/* 1387 */
-  { "AM_DWG_DOCUMENT", DWG_TYPE_AM_DWG_DOCUMENT /*(2161)*/, _dwg_AM_DWG_DOCUMENT_fields, sizeof (struct _dwg_object_AM_DWG_DOCUMENT) },	/* 1388 */
-  { "AM_DWG_SHEET", DWG_TYPE_AM_DWG_SHEET /*(2162)*/, _dwg_AM_DWG_SHEET_fields, sizeof (struct _dwg_object_AM_DWG_SHEET) },	/* 1389 */
-  { "AM_DWG_VIEWPORT", DWG_TYPE_AM_DWG_VIEWPORT /*(2163)*/, _dwg_AM_DWG_VIEWPORT_fields, sizeof (struct _dwg_object_AM_DWG_VIEWPORT) },	/* 1390 */
-  { "AM_GREF_AXIS", DWG_TYPE_AM_GREF_AXIS /*(2164)*/, _dwg_AM_GREF_AXIS_fields, sizeof (struct _dwg_object_AM_GREF_AXIS) },	/* 1391 */
-  { "AM_GREF_PLANE", DWG_TYPE_AM_GREF_PLANE /*(2165)*/, _dwg_AM_GREF_PLANE_fields, sizeof (struct _dwg_object_AM_GREF_PLANE) },	/* 1392 */
-  { "AM_ORTHO_VIEW", DWG_TYPE_AM_ORTHO_VIEW /*(2166)*/, _dwg_AM_ORTHO_VIEW_fields, sizeof (struct _dwg_object_AM_ORTHO_VIEW) },	/* 1393 */
-  { "AM_ORTHO_VIEW_ORIENT", DWG_TYPE_AM_ORTHO_VIEW_ORIENT /*(2167)*/, _dwg_AM_ORTHO_VIEW_ORIENT_fields, sizeof (struct _dwg_object_AM_ORTHO_VIEW_ORIENT) },	/* 1394 */
-  { "AM_VIEWDIMDIAMETER", DWG_TYPE_AM_VIEWDIMDIAMETER /*(2168)*/, _dwg_AM_VIEWDIMDIAMETER_fields, sizeof (struct _dwg_object_AM_VIEWDIMDIAMETER) },	/* 1395 */
-  { "AM_VIEWDIMLINEAR", DWG_TYPE_AM_VIEWDIMLINEAR /*(2169)*/, _dwg_AM_VIEWDIMLINEAR_fields, sizeof (struct _dwg_object_AM_VIEWDIMLINEAR) },	/* 1396 */
-  { "AM_VIEWDIMPARMAP", DWG_TYPE_AM_VIEWDIMPARMAP /*(2170)*/, _dwg_AM_VIEWDIMPARMAP_fields, sizeof (struct _dwg_object_AM_VIEWDIMPARMAP) },	/* 1397 */
+  { "AMCONTEXTMGR", DWG_TYPE_AMCONTEXTMGR /*(2108)*/, _dwg_AMCONTEXTMGR_fields, sizeof (struct _dwg_object_AMCONTEXTMGR) },	/* 1326 */
+  { "AMDTACMWBLOCKBOMENTITY", DWG_TYPE_AMDTACMWBLOCKBOMENTITY /*(2109)*/, _dwg_AMDTACMWBLOCKBOMENTITY_fields, sizeof (struct _dwg_entity_AMDTACMWBLOCKBOMENTITY) },	/* 1327 */
+  { "AMDTADMENUSTATE", DWG_TYPE_AMDTADMENUSTATE /*(2110)*/, NULL, 0 },	/* 1328 */
+  { "AMDTAMMENUSTATE", DWG_TYPE_AMDTAMMENUSTATE /*(2111)*/, NULL, 0 },	/* 1329 */
+  { "AMDTANNOTATIONLABEL", DWG_TYPE_AMDTANNOTATIONLABEL /*(2112)*/, _dwg_AMDTANNOTATIONLABEL_fields, sizeof (struct _dwg_entity_AMDTANNOTATIONLABEL) },	/* 1330 */
+  { "AMDTBROWSERDBTAB", DWG_TYPE_AMDTBROWSERDBTAB /*(2113)*/, NULL, 0 },	/* 1331 */
+  { "AMDTDETAILSYM", DWG_TYPE_AMDTDETAILSYM /*(2114)*/, _dwg_AMDTDETAILSYM_fields, sizeof (struct _dwg_entity_AMDTDETAILSYM) },	/* 1332 */
+  { "AMDTDETAILSYMLABEL", DWG_TYPE_AMDTDETAILSYMLABEL /*(2115)*/, _dwg_AMDTDETAILSYMLABEL_fields, sizeof (struct _dwg_entity_AMDTDETAILSYMLABEL) },	/* 1333 */
+  { "AMDTDMMENUSTATE", DWG_TYPE_AMDTDMMENUSTATE /*(2116)*/, NULL, 0 },	/* 1334 */
+  { "AMDTEDGELIBOBJECT", DWG_TYPE_AMDTEDGELIBOBJECT /*(2117)*/, _dwg_AMDTEDGELIBOBJECT_fields, sizeof (struct _dwg_object_AMDTEDGELIBOBJECT) },	/* 1335 */
+  { "AMDTEDGELIBRARY", DWG_TYPE_AMDTEDGELIBRARY /*(2118)*/, _dwg_AMDTEDGELIBRARY_fields, sizeof (struct _dwg_object_AMDTEDGELIBRARY) },	/* 1336 */
+  { "AMDTEDGESTANDARDDIN", DWG_TYPE_AMDTEDGESTANDARDDIN /*(2119)*/, _dwg_AMDTEDGESTANDARDDIN_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDDIN) },	/* 1337 */
+  { "AMDTEDGESTANDARDDIN13715", DWG_TYPE_AMDTEDGESTANDARDDIN13715 /*(2120)*/, _dwg_AMDTEDGESTANDARDDIN13715_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDDIN13715) },	/* 1338 */
+  { "AMDTEDGESTANDARDGB", DWG_TYPE_AMDTEDGESTANDARDGB /*(2121)*/, _dwg_AMDTEDGESTANDARDGB_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDGB) },	/* 1339 */
+  { "AMDTEDGESTANDARDGOST", DWG_TYPE_AMDTEDGESTANDARDGOST /*(2122)*/, _dwg_AMDTEDGESTANDARDGOST_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDGOST) },	/* 1340 */
+  { "AMDTEDGESTANDARDGOST13715", DWG_TYPE_AMDTEDGESTANDARDGOST13715 /*(2123)*/, _dwg_AMDTEDGESTANDARDGOST13715_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDGOST13715) },	/* 1341 */
+  { "AMDTEDGESTANDARDISO", DWG_TYPE_AMDTEDGESTANDARDISO /*(2124)*/, _dwg_AMDTEDGESTANDARDISO_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDISO) },	/* 1342 */
+  { "AMDTEDGESTANDARDISO13715", DWG_TYPE_AMDTEDGESTANDARDISO13715 /*(2125)*/, _dwg_AMDTEDGESTANDARDISO13715_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDISO13715) },	/* 1343 */
+  { "AMDTEDGESTANDARDJIS", DWG_TYPE_AMDTEDGESTANDARDJIS /*(2126)*/, _dwg_AMDTEDGESTANDARDJIS_fields, sizeof (struct _dwg_object_AMDTEDGESTANDARDJIS) },	/* 1344 */
+  { "AMDTEDGESYM", DWG_TYPE_AMDTEDGESYM /*(2127)*/, _dwg_AMDTEDGESYM_fields, sizeof (struct _dwg_entity_AMDTEDGESYM) },	/* 1345 */
+  { "AMDTFCFLIBOBJECT", DWG_TYPE_AMDTFCFLIBOBJECT /*(2128)*/, _dwg_AMDTFCFLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTFCFLIBOBJECT) },	/* 1346 */
+  { "AMDTFCFLIBRARY", DWG_TYPE_AMDTFCFLIBRARY /*(2129)*/, _dwg_AMDTFCFLIBRARY_fields, sizeof (struct _dwg_object_AMDTFCFLIBRARY) },	/* 1347 */
+  { "AMDTFORMULAUPDATEDISPATCHER", DWG_TYPE_AMDTFORMULAUPDATEDISPATCHER /*(2130)*/, _dwg_AMDTFORMULAUPDATEDISPATCHER_fields, sizeof (struct _dwg_object_AMDTFORMULAUPDATEDISPATCHER) },	/* 1348 */
+  { "AMDTGROUPOBJECT", DWG_TYPE_AMDTGROUPOBJECT /*(2131)*/, _dwg_AMDTGROUPOBJECT_fields, sizeof (struct _dwg_object_AMDTGROUPOBJECT) },	/* 1349 */
+  { "AMDTINTERNALREACTOR", DWG_TYPE_AMDTINTERNALREACTOR /*(2132)*/, _dwg_AMDTINTERNALREACTOR_fields, sizeof (struct _dwg_object_AMDTINTERNALREACTOR) },	/* 1350 */
+  { "AMDTITEMFILTER", DWG_TYPE_AMDTITEMFILTER /*(2133)*/, _dwg_AMDTITEMFILTER_fields, sizeof (struct _dwg_object_AMDTITEMFILTER) },	/* 1351 */
+  { "AMDTITEMFILTERBALLOONEDONLY", DWG_TYPE_AMDTITEMFILTERBALLOONEDONLY /*(2134)*/, _dwg_AMDTITEMFILTERBALLOONEDONLY_fields, sizeof (struct _dwg_object_AMDTITEMFILTERBALLOONEDONLY) },	/* 1352 */
+  { "AMDTITEMFILTERCUSTOM", DWG_TYPE_AMDTITEMFILTERCUSTOM /*(2135)*/, _dwg_AMDTITEMFILTERCUSTOM_fields, sizeof (struct _dwg_object_AMDTITEMFILTERCUSTOM) },	/* 1353 */
+  { "AMDTITEMFILTERPARTS", DWG_TYPE_AMDTITEMFILTERPARTS /*(2136)*/, _dwg_AMDTITEMFILTERPARTS_fields, sizeof (struct _dwg_object_AMDTITEMFILTERPARTS) },	/* 1354 */
+  { "AMDTITEMFILTERSTDPARTS", DWG_TYPE_AMDTITEMFILTERSTDPARTS /*(2137)*/, _dwg_AMDTITEMFILTERSTDPARTS_fields, sizeof (struct _dwg_object_AMDTITEMFILTERSTDPARTS) },	/* 1355 */
+  { "AMDTJOINTLIBOBJECT", DWG_TYPE_AMDTJOINTLIBOBJECT /*(2138)*/, _dwg_AMDTJOINTLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTJOINTLIBOBJECT) },	/* 1356 */
+  { "AMDTJOINTLIBRARY", DWG_TYPE_AMDTJOINTLIBRARY /*(2139)*/, _dwg_AMDTJOINTLIBRARY_fields, sizeof (struct _dwg_object_AMDTJOINTLIBRARY) },	/* 1357 */
+  { "AMDTMCOMMENUSTATE", DWG_TYPE_AMDTMCOMMENUSTATE /*(2140)*/, NULL, 0 },	/* 1358 */
+  { "AMDTMENUSTATEMGR", DWG_TYPE_AMDTMENUSTATEMGR /*(2141)*/, NULL, 0 },	/* 1359 */
+  { "AMDTNAMEDATTR", DWG_TYPE_AMDTNAMEDATTR /*(2142)*/, _dwg_AMDTNAMEDATTR_fields, sizeof (struct _dwg_object_AMDTNAMEDATTR) },	/* 1360 */
+  { "AMDTNOTE", DWG_TYPE_AMDTNOTE /*(2143)*/, _dwg_AMDTNOTE_fields, sizeof (struct _dwg_entity_AMDTNOTE) },	/* 1361 */
+  { "AMDTNOTETEMPLATEDB", DWG_TYPE_AMDTNOTETEMPLATEDB /*(2144)*/, _dwg_AMDTNOTETEMPLATEDB_fields, sizeof (struct _dwg_object_AMDTNOTETEMPLATEDB) },	/* 1362 */
+  { "AMDTRANGEFLTR", DWG_TYPE_AMDTRANGEFLTR /*(2145)*/, _dwg_AMDTRANGEFLTR_fields, sizeof (struct _dwg_object_AMDTRANGEFLTR) },	/* 1363 */
+  { "AMDTSECTIONSYM", DWG_TYPE_AMDTSECTIONSYM /*(2146)*/, _dwg_AMDTSECTIONSYM_fields, sizeof (struct _dwg_entity_AMDTSECTIONSYM) },	/* 1364 */
+  { "AMDTSECTIONSYMLABEL", DWG_TYPE_AMDTSECTIONSYMLABEL /*(2147)*/, _dwg_AMDTSECTIONSYMLABEL_fields, sizeof (struct _dwg_entity_AMDTSECTIONSYMLABEL) },	/* 1365 */
+  { "AMDTSHEETFLTR", DWG_TYPE_AMDTSHEETFLTR /*(2148)*/, _dwg_AMDTSHEETFLTR_fields, sizeof (struct _dwg_object_AMDTSHEETFLTR) },	/* 1366 */
+  { "AMDTSURFPROCESS", DWG_TYPE_AMDTSURFPROCESS /*(2149)*/, _dwg_AMDTSURFPROCESS_fields, sizeof (struct _dwg_object_AMDTSURFPROCESS) },	/* 1367 */
+  { "AMDTSURFTEXTLIBOBJECT", DWG_TYPE_AMDTSURFTEXTLIBOBJECT /*(2150)*/, _dwg_AMDTSURFTEXTLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTSURFTEXTLIBOBJECT) },	/* 1368 */
+  { "AMDTSURFTEXTLIBRARY", DWG_TYPE_AMDTSURFTEXTLIBRARY /*(2151)*/, _dwg_AMDTSURFTEXTLIBRARY_fields, sizeof (struct _dwg_object_AMDTSURFTEXTLIBRARY) },	/* 1369 */
+  { "AMDTSYSATTR", DWG_TYPE_AMDTSYSATTR /*(2152)*/, _dwg_AMDTSYSATTR_fields, sizeof (struct _dwg_object_AMDTSYSATTR) },	/* 1370 */
+  { "AMDTVIEWFLTR", DWG_TYPE_AMDTVIEWFLTR /*(2153)*/, _dwg_AMDTVIEWFLTR_fields, sizeof (struct _dwg_object_AMDTVIEWFLTR) },	/* 1371 */
+  { "AMDTWELDINGLIBOBJECT", DWG_TYPE_AMDTWELDINGLIBOBJECT /*(2154)*/, _dwg_AMDTWELDINGLIBOBJECT_fields, sizeof (struct _dwg_object_AMDTWELDINGLIBOBJECT) },	/* 1372 */
+  { "AMDTWELDINGLIBRARY", DWG_TYPE_AMDTWELDINGLIBRARY /*(2155)*/, _dwg_AMDTWELDINGLIBRARY_fields, sizeof (struct _dwg_object_AMDTWELDINGLIBRARY) },	/* 1373 */
+  { "AMGCAMSYMDIAGRAM", DWG_TYPE_AMGCAMSYMDIAGRAM /*(2156)*/, _dwg_AMGCAMSYMDIAGRAM_fields, sizeof (struct _dwg_entity_AMGCAMSYMDIAGRAM) },	/* 1374 */
+  { "AMGCAMSYMFLATCAM", DWG_TYPE_AMGCAMSYMFLATCAM /*(2157)*/, _dwg_AMGCAMSYMFLATCAM_fields, sizeof (struct _dwg_entity_AMGCAMSYMFLATCAM) },	/* 1375 */
+  { "AMGCAMSYMFOLLOWER", DWG_TYPE_AMGCAMSYMFOLLOWER /*(2158)*/, _dwg_AMGCAMSYMFOLLOWER_fields, sizeof (struct _dwg_entity_AMGCAMSYMFOLLOWER) },	/* 1376 */
+  { "AMGCAMSYMTABLE", DWG_TYPE_AMGCAMSYMTABLE /*(2159)*/, _dwg_AMGCAMSYMTABLE_fields, sizeof (struct _dwg_entity_AMGCAMSYMTABLE) },	/* 1377 */
+  { "AMGOBJPROPCFG", DWG_TYPE_AMGOBJPROPCFG /*(2160)*/, _dwg_AMGOBJPROPCFG_fields, sizeof (struct _dwg_object_AMGOBJPROPCFG) },	/* 1378 */
+  { "AMGSETTINGSOBJ", DWG_TYPE_AMGSETTINGSOBJ /*(2161)*/, _dwg_AMGSETTINGSOBJ_fields, sizeof (struct _dwg_object_AMGSETTINGSOBJ) },	/* 1379 */
+  { "AMIMASTER", DWG_TYPE_AMIMASTER /*(2162)*/, _dwg_AMIMASTER_fields, sizeof (struct _dwg_object_AMIMASTER) },	/* 1380 */
+  { "AM_ADCIRCTRLINE", DWG_TYPE_AM_ADCIRCTRLINE /*(2163)*/, _dwg_AM_ADCIRCTRLINE_fields, sizeof (struct _dwg_object_AM_ADCIRCTRLINE) },	/* 1381 */
+  { "AM_ADLINCTRLINE", DWG_TYPE_AM_ADLINCTRLINE /*(2164)*/, _dwg_AM_ADLINCTRLINE_fields, sizeof (struct _dwg_object_AM_ADLINCTRLINE) },	/* 1382 */
+  { "AM_BASE_VIEW", DWG_TYPE_AM_BASE_VIEW /*(2165)*/, _dwg_AM_BASE_VIEW_fields, sizeof (struct _dwg_object_AM_BASE_VIEW) },	/* 1383 */
+  { "AM_BASE_VIEW_ORIENT", DWG_TYPE_AM_BASE_VIEW_ORIENT /*(2166)*/, _dwg_AM_BASE_VIEW_ORIENT_fields, sizeof (struct _dwg_object_AM_BASE_VIEW_ORIENT) },	/* 1384 */
+  { "AM_CLDFLTS", DWG_TYPE_AM_CLDFLTS /*(2167)*/, _dwg_AM_CLDFLTS_fields, sizeof (struct _dwg_object_AM_CLDFLTS) },	/* 1385 */
+  { "AM_DRAWING_MGR", DWG_TYPE_AM_DRAWING_MGR /*(2168)*/, _dwg_AM_DRAWING_MGR_fields, sizeof (struct _dwg_object_AM_DRAWING_MGR) },	/* 1386 */
+  { "AM_DWGMGR_NAME", DWG_TYPE_AM_DWGMGR_NAME /*(2169)*/, _dwg_AM_DWGMGR_NAME_fields, sizeof (struct _dwg_object_AM_DWGMGR_NAME) },	/* 1387 */
+  { "AM_DWG_DOCUMENT", DWG_TYPE_AM_DWG_DOCUMENT /*(2170)*/, _dwg_AM_DWG_DOCUMENT_fields, sizeof (struct _dwg_object_AM_DWG_DOCUMENT) },	/* 1388 */
+  { "AM_DWG_SHEET", DWG_TYPE_AM_DWG_SHEET /*(2171)*/, _dwg_AM_DWG_SHEET_fields, sizeof (struct _dwg_object_AM_DWG_SHEET) },	/* 1389 */
+  { "AM_DWG_VIEWPORT", DWG_TYPE_AM_DWG_VIEWPORT /*(2172)*/, _dwg_AM_DWG_VIEWPORT_fields, sizeof (struct _dwg_object_AM_DWG_VIEWPORT) },	/* 1390 */
+  { "AM_GREF_AXIS", DWG_TYPE_AM_GREF_AXIS /*(2173)*/, _dwg_AM_GREF_AXIS_fields, sizeof (struct _dwg_object_AM_GREF_AXIS) },	/* 1391 */
+  { "AM_GREF_PLANE", DWG_TYPE_AM_GREF_PLANE /*(2174)*/, _dwg_AM_GREF_PLANE_fields, sizeof (struct _dwg_object_AM_GREF_PLANE) },	/* 1392 */
+  { "AM_ORTHO_VIEW", DWG_TYPE_AM_ORTHO_VIEW /*(2175)*/, _dwg_AM_ORTHO_VIEW_fields, sizeof (struct _dwg_object_AM_ORTHO_VIEW) },	/* 1393 */
+  { "AM_ORTHO_VIEW_ORIENT", DWG_TYPE_AM_ORTHO_VIEW_ORIENT /*(2176)*/, _dwg_AM_ORTHO_VIEW_ORIENT_fields, sizeof (struct _dwg_object_AM_ORTHO_VIEW_ORIENT) },	/* 1394 */
+  { "AM_VIEWDIMDIAMETER", DWG_TYPE_AM_VIEWDIMDIAMETER /*(2177)*/, _dwg_AM_VIEWDIMDIAMETER_fields, sizeof (struct _dwg_object_AM_VIEWDIMDIAMETER) },	/* 1395 */
+  { "AM_VIEWDIMLINEAR", DWG_TYPE_AM_VIEWDIMLINEAR /*(2178)*/, _dwg_AM_VIEWDIMLINEAR_fields, sizeof (struct _dwg_object_AM_VIEWDIMLINEAR) },	/* 1396 */
+  { "AM_VIEWDIMPARMAP", DWG_TYPE_AM_VIEWDIMPARMAP /*(2179)*/, _dwg_AM_VIEWDIMPARMAP_fields, sizeof (struct _dwg_object_AM_VIEWDIMPARMAP) },	/* 1397 */
   { "AM_VIEW_DISPLAY", DWG_TYPE_AM_VIEW_DISPLAY /*(541)*/, _dwg_AM_VIEW_DISPLAY_fields, sizeof (struct _dwg_object_AM_VIEW_DISPLAY) },	/* 1398 */
   { "AM_VIEW_SELECT_FILTER", DWG_TYPE_AM_VIEW_SELECT_FILTER /*(542)*/, _dwg_AM_VIEW_SELECT_FILTER_fields, sizeof (struct _dwg_object_AM_VIEW_SELECT_FILTER) },	/* 1399 */
   { "AM_VWNOTEADAPTER", DWG_TYPE_AM_VWNOTEADAPTER /*(543)*/, _dwg_AM_VWNOTEADAPTER_fields, sizeof (struct _dwg_object_AM_VWNOTEADAPTER) },	/* 1400 */
@@ -65876,407 +66538,416 @@ static const struct _name_type_fields dwg_name_types[] = {
   { "ASSOCBENDNODEACTIONBODY", DWG_TYPE_ASSOCBENDNODEACTIONBODY /*(562)*/, _dwg_ASSOCBENDNODEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCBENDNODEACTIONBODY) },	/* 1422 */
   { "ASSOCBENDTABLEACTIONBODY", DWG_TYPE_ASSOCBENDTABLEACTIONBODY /*(563)*/, _dwg_ASSOCBENDTABLEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCBENDTABLEACTIONBODY) },	/* 1423 */
   { "ASSOCBLENDSURFACEACTIONBODY", DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY /*(564)*/, _dwg_ASSOCBLENDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCBLENDSURFACEACTIONBODY) },	/* 1424 */
-  { "ASSOCBOOLOPERACTIONBODY", DWG_TYPE_ASSOCBOOLOPERACTIONBODY /*(2171)*/, NULL, 0 },	/* 1425 */
-  { "ASSOCCLONEANDPOSITIONENTITYACTIONBODY", DWG_TYPE_ASSOCCLONEANDPOSITIONENTITYACTIONBODY /*(2172)*/, NULL, 0 },	/* 1426 */
+  { "ASSOCBOOLOPERACTIONBODY", DWG_TYPE_ASSOCBOOLOPERACTIONBODY /*(2180)*/, _dwg_ASSOCBOOLOPERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCBOOLOPERACTIONBODY) },	/* 1425 */
+  { "ASSOCCLONEANDPOSITIONENTITYACTIONBODY", DWG_TYPE_ASSOCCLONEANDPOSITIONENTITYACTIONBODY /*(2181)*/, _dwg_ASSOCCLONEANDPOSITIONENTITYACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY) },	/* 1426 */
   { "ASSOCCOMPOUNDACTIONPARAM", DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM /*(565)*/, _dwg_ASSOCCOMPOUNDACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCCOMPOUNDACTIONPARAM) },	/* 1427 */
-  { "ASSOCDEPENDENCY", DWG_TYPE_ASSOCDEPENDENCY /*(566)*/, _dwg_ASSOCDEPENDENCY_fields, sizeof (struct _dwg_object_ASSOCDEPENDENCY) },	/* 1428 */
-  { "ASSOCDIMDEPENDENCYBODY", DWG_TYPE_ASSOCDIMDEPENDENCYBODY /*(567)*/, _dwg_ASSOCDIMDEPENDENCYBODY_fields, sizeof (struct _dwg_object_ASSOCDIMDEPENDENCYBODY) },	/* 1429 */
-  { "ASSOCEDGEACTIONPARAM", DWG_TYPE_ASSOCEDGEACTIONPARAM /*(568)*/, _dwg_ASSOCEDGEACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCEDGEACTIONPARAM) },	/* 1430 */
-  { "ASSOCEDGECHAMFERACTIONBODY", DWG_TYPE_ASSOCEDGECHAMFERACTIONBODY /*(569)*/, _dwg_ASSOCEDGECHAMFERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY) },	/* 1431 */
-  { "ASSOCEDGEFILLETACTIONBODY", DWG_TYPE_ASSOCEDGEFILLETACTIONBODY /*(570)*/, _dwg_ASSOCEDGEFILLETACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY) },	/* 1432 */
-  { "ASSOCEXTENDSURFACEACTIONBODY", DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY /*(571)*/, _dwg_ASSOCEXTENDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEXTENDSURFACEACTIONBODY) },	/* 1433 */
-  { "ASSOCEXTRUDEDSURFACEACTIONBODY", DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY /*(572)*/, _dwg_ASSOCEXTRUDEDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEXTRUDEDSURFACEACTIONBODY) },	/* 1434 */
-  { "ASSOCFACEACTIONPARAM", DWG_TYPE_ASSOCFACEACTIONPARAM /*(573)*/, _dwg_ASSOCFACEACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCFACEACTIONPARAM) },	/* 1435 */
-  { "ASSOCFDMLEADERACTIONBODY", DWG_TYPE_ASSOCFDMLEADERACTIONBODY /*(574)*/, _dwg_ASSOCFDMLEADERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCFDMLEADERACTIONBODY) },	/* 1436 */
-  { "ASSOCFILLETSURFACEACTIONBODY", DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY /*(575)*/, _dwg_ASSOCFILLETSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY) },	/* 1437 */
-  { "ASSOCGEOMDEPENDENCY", DWG_TYPE_ASSOCGEOMDEPENDENCY /*(576)*/, _dwg_ASSOCGEOMDEPENDENCY_fields, sizeof (struct _dwg_object_ASSOCGEOMDEPENDENCY) },	/* 1438 */
-  { "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY", DWG_TYPE_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY /*(2173)*/, NULL, 0 },	/* 1439 */
-  { "ASSOCINVENTORPERSSUBENTIDMANAGER", DWG_TYPE_ASSOCINVENTORPERSSUBENTIDMANAGER /*(2174)*/, NULL, 0 },	/* 1440 */
-  { "ASSOCLOFTEDSURFACEACTIONBODY", DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY /*(577)*/, _dwg_ASSOCLOFTEDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCLOFTEDSURFACEACTIONBODY) },	/* 1441 */
-  { "ASSOCMLEADERACTIONBODY", DWG_TYPE_ASSOCMLEADERACTIONBODY /*(578)*/, _dwg_ASSOCMLEADERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCMLEADERACTIONBODY) },	/* 1442 */
-  { "ASSOCNETWORK", DWG_TYPE_ASSOCNETWORK /*(579)*/, _dwg_ASSOCNETWORK_fields, sizeof (struct _dwg_object_ASSOCNETWORK) },	/* 1443 */
-  { "ASSOCNETWORKSURFACEACTIONBODY", DWG_TYPE_ASSOCNETWORKSURFACEACTIONBODY /*(580)*/, _dwg_ASSOCNETWORKSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCNETWORKSURFACEACTIONBODY) },	/* 1444 */
-  { "ASSOCOBJECTACTIONPARAM", DWG_TYPE_ASSOCOBJECTACTIONPARAM /*(581)*/, _dwg_ASSOCOBJECTACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCOBJECTACTIONPARAM) },	/* 1445 */
-  { "ASSOCOFFSETSURFACEACTIONBODY", DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY /*(582)*/, _dwg_ASSOCOFFSETSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY) },	/* 1446 */
-  { "ASSOCORDINATEDIMACTIONBODY", DWG_TYPE_ASSOCORDINATEDIMACTIONBODY /*(583)*/, _dwg_ASSOCORDINATEDIMACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCORDINATEDIMACTIONBODY) },	/* 1447 */
-  { "ASSOCOSNAPPOINTREFACTIONPARAM", DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM /*(584)*/, _dwg_ASSOCOSNAPPOINTREFACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCOSNAPPOINTREFACTIONPARAM) },	/* 1448 */
-  { "ASSOCPARTSLISTACTIONBODY", DWG_TYPE_ASSOCPARTSLISTACTIONBODY /*(585)*/, _dwg_ASSOCPARTSLISTACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPARTSLISTACTIONBODY) },	/* 1449 */
-  { "ASSOCPATCHSURFACEACTIONBODY", DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY /*(586)*/, _dwg_ASSOCPATCHSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPATCHSURFACEACTIONBODY) },	/* 1450 */
-  { "ASSOCPATHACTIONPARAM", DWG_TYPE_ASSOCPATHACTIONPARAM /*(587)*/, _dwg_ASSOCPATHACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCPATHACTIONPARAM) },	/* 1451 */
-  { "ASSOCPERSSUBENTMANAGER", DWG_TYPE_ASSOCPERSSUBENTMANAGER /*(588)*/, _dwg_ASSOCPERSSUBENTMANAGER_fields, sizeof (struct _dwg_object_ASSOCPERSSUBENTMANAGER) },	/* 1452 */
-  { "ASSOCPLANESURFACEACTIONBODY", DWG_TYPE_ASSOCPLANESURFACEACTIONBODY /*(589)*/, _dwg_ASSOCPLANESURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPLANESURFACEACTIONBODY) },	/* 1453 */
-  { "ASSOCPOINTREFACTIONPARAM", DWG_TYPE_ASSOCPOINTREFACTIONPARAM /*(590)*/, _dwg_ASSOCPOINTREFACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCPOINTREFACTIONPARAM) },	/* 1454 */
-  { "ASSOCPOSITIONENTITYACTIONBODY", DWG_TYPE_ASSOCPOSITIONENTITYACTIONBODY /*(2175)*/, NULL, 0 },	/* 1455 */
-  { "ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER", DWG_TYPE_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER /*(2176)*/, NULL, 0 },	/* 1456 */
-  { "ASSOCREFTABLEACTIONBODY", DWG_TYPE_ASSOCREFTABLEACTIONBODY /*(591)*/, _dwg_ASSOCREFTABLEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCREFTABLEACTIONBODY) },	/* 1457 */
-  { "ASSOCRESTOREENTITYSTATEACTIONBODY", DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY /*(592)*/, _dwg_ASSOCRESTOREENTITYSTATEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCRESTOREENTITYSTATEACTIONBODY) },	/* 1458 */
-  { "ASSOCREVOLVEDSURFACEACTIONBODY", DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY /*(593)*/, _dwg_ASSOCREVOLVEDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCREVOLVEDSURFACEACTIONBODY) },	/* 1459 */
-  { "ASSOCROTATEDDIMACTIONBODY", DWG_TYPE_ASSOCROTATEDDIMACTIONBODY /*(594)*/, _dwg_ASSOCROTATEDDIMACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCROTATEDDIMACTIONBODY) },	/* 1460 */
-  { "ASSOCSWEPTSURFACEACTIONBODY", DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY /*(595)*/, _dwg_ASSOCSWEPTSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCSWEPTSURFACEACTIONBODY) },	/* 1461 */
-  { "ASSOCTRIMSURFACEACTIONBODY", DWG_TYPE_ASSOCTRIMSURFACEACTIONBODY /*(596)*/, _dwg_ASSOCTRIMSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCTRIMSURFACEACTIONBODY) },	/* 1462 */
-  { "ASSOCVALUEDEPENDENCY", DWG_TYPE_ASSOCVALUEDEPENDENCY /*(597)*/, _dwg_ASSOCVALUEDEPENDENCY_fields, sizeof (struct _dwg_object_ASSOCVALUEDEPENDENCY) },	/* 1463 */
-  { "ASSOCVARIABLE", DWG_TYPE_ASSOCVARIABLE /*(598)*/, _dwg_ASSOCVARIABLE_fields, sizeof (struct _dwg_object_ASSOCVARIABLE) },	/* 1464 */
-  { "ASSOCVERTEXACTIONPARAM", DWG_TYPE_ASSOCVERTEXACTIONPARAM /*(599)*/, _dwg_ASSOCVERTEXACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVERTEXACTIONPARAM) },	/* 1465 */
-  { "ASSOCVIEWBORDERACTIONPARAM", DWG_TYPE_ASSOCVIEWBORDERACTIONPARAM /*(600)*/, _dwg_ASSOCVIEWBORDERACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWBORDERACTIONPARAM) },	/* 1466 */
-  { "ASSOCVIEWLABELACTIONPARAM", DWG_TYPE_ASSOCVIEWLABELACTIONPARAM /*(601)*/, _dwg_ASSOCVIEWLABELACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWLABELACTIONPARAM) },	/* 1467 */
-  { "ASSOCVIEWREPACTIONBODY", DWG_TYPE_ASSOCVIEWREPACTIONBODY /*(602)*/, _dwg_ASSOCVIEWREPACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCVIEWREPACTIONBODY) },	/* 1468 */
-  { "ASSOCVIEWREPACTIONPARAM", DWG_TYPE_ASSOCVIEWREPACTIONPARAM /*(603)*/, _dwg_ASSOCVIEWREPACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWREPACTIONPARAM) },	/* 1469 */
-  { "ASSOCVIEWREPHATCHACTIONPARAM", DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM /*(604)*/, _dwg_ASSOCVIEWREPHATCHACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWREPHATCHACTIONPARAM) },	/* 1470 */
-  { "ASSOCVIEWREPHATCHMANAGER", DWG_TYPE_ASSOCVIEWREPHATCHMANAGER /*(605)*/, _dwg_ASSOCVIEWREPHATCHMANAGER_fields, sizeof (struct _dwg_object_ASSOCVIEWREPHATCHMANAGER) },	/* 1471 */
-  { "ASSOCVIEWSTYLEACTIONPARAM", DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM /*(606)*/, _dwg_ASSOCVIEWSTYLEACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWSTYLEACTIONPARAM) },	/* 1472 */
-  { "ASSOCVIEWSYMBOLACTIONPARAM", DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM /*(607)*/, _dwg_ASSOCVIEWSYMBOLACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWSYMBOLACTIONPARAM) },	/* 1473 */
-  { "ATTDEF", DWG_TYPE_ATTDEF /*(3)*/, _dwg_ATTDEF_fields, sizeof (struct _dwg_entity_ATTDEF) },	/* 1474 */
-  { "ATTRIB", DWG_TYPE_ATTRIB /*(2)*/, _dwg_ATTRIB_fields, sizeof (struct _dwg_entity_ATTRIB) },	/* 1475 */
-  { "BASEPOINTPARAMETERENTITY", DWG_TYPE_BASEPOINTPARAMETERENTITY /*(608)*/, _dwg_BASEPOINTPARAMETERENTITY_fields, sizeof (struct _dwg_entity_BASEPOINTPARAMETERENTITY) },	/* 1476 */
-  { "BINRECORD", DWG_TYPE_BINRECORD /*(2177)*/, NULL, 0 },	/* 1477 */
-  { "BLKREFOBJECTCONTEXTDATA", DWG_TYPE_BLKREFOBJECTCONTEXTDATA /*(609)*/, _dwg_BLKREFOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_BLKREFOBJECTCONTEXTDATA) },	/* 1478 */
-  { "BLOCK", DWG_TYPE_BLOCK /*(4)*/, _dwg_BLOCK_fields, sizeof (struct _dwg_entity_BLOCK) },	/* 1479 */
-  { "BLOCKALIGNEDCONSTRAINTPARAMETER", DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER /*(610)*/, _dwg_BLOCKALIGNEDCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKALIGNEDCONSTRAINTPARAMETER) },	/* 1480 */
-  { "BLOCKALIGNMENTGRIP", DWG_TYPE_BLOCKALIGNMENTGRIP /*(611)*/, _dwg_BLOCKALIGNMENTGRIP_fields, sizeof (struct _dwg_object_BLOCKALIGNMENTGRIP) },	/* 1481 */
-  { "BLOCKALIGNMENTPARAMETER", DWG_TYPE_BLOCKALIGNMENTPARAMETER /*(612)*/, _dwg_BLOCKALIGNMENTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKALIGNMENTPARAMETER) },	/* 1482 */
-  { "BLOCKANGULARCONSTRAINTPARAMETER", DWG_TYPE_BLOCKANGULARCONSTRAINTPARAMETER /*(613)*/, _dwg_BLOCKANGULARCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKANGULARCONSTRAINTPARAMETER) },	/* 1483 */
-  { "BLOCKARRAYACTION", DWG_TYPE_BLOCKARRAYACTION /*(614)*/, _dwg_BLOCKARRAYACTION_fields, sizeof (struct _dwg_object_BLOCKARRAYACTION) },	/* 1484 */
-  { "BLOCKBASEPOINTPARAMETER", DWG_TYPE_BLOCKBASEPOINTPARAMETER /*(615)*/, _dwg_BLOCKBASEPOINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKBASEPOINTPARAMETER) },	/* 1485 */
-  { "BLOCKDIAMETRICCONSTRAINTPARAMETER", DWG_TYPE_BLOCKDIAMETRICCONSTRAINTPARAMETER /*(616)*/, _dwg_BLOCKDIAMETRICCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKDIAMETRICCONSTRAINTPARAMETER) },	/* 1486 */
-  { "BLOCKFLIPACTION", DWG_TYPE_BLOCKFLIPACTION /*(617)*/, _dwg_BLOCKFLIPACTION_fields, sizeof (struct _dwg_object_BLOCKFLIPACTION) },	/* 1487 */
-  { "BLOCKFLIPGRIP", DWG_TYPE_BLOCKFLIPGRIP /*(618)*/, _dwg_BLOCKFLIPGRIP_fields, sizeof (struct _dwg_object_BLOCKFLIPGRIP) },	/* 1488 */
-  { "BLOCKFLIPPARAMETER", DWG_TYPE_BLOCKFLIPPARAMETER /*(619)*/, _dwg_BLOCKFLIPPARAMETER_fields, sizeof (struct _dwg_object_BLOCKFLIPPARAMETER) },	/* 1489 */
-  { "BLOCKGRIPLOCATIONCOMPONENT", DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT /*(620)*/, _dwg_BLOCKGRIPLOCATIONCOMPONENT_fields, sizeof (struct _dwg_object_BLOCKGRIPLOCATIONCOMPONENT) },	/* 1490 */
-  { "BLOCKHORIZONTALCONSTRAINTPARAMETER", DWG_TYPE_BLOCKHORIZONTALCONSTRAINTPARAMETER /*(621)*/, _dwg_BLOCKHORIZONTALCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKHORIZONTALCONSTRAINTPARAMETER) },	/* 1491 */
-  { "BLOCKLINEARCONSTRAINTPARAMETER", DWG_TYPE_BLOCKLINEARCONSTRAINTPARAMETER /*(622)*/, _dwg_BLOCKLINEARCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKLINEARCONSTRAINTPARAMETER) },	/* 1492 */
-  { "BLOCKLINEARGRIP", DWG_TYPE_BLOCKLINEARGRIP /*(623)*/, _dwg_BLOCKLINEARGRIP_fields, sizeof (struct _dwg_object_BLOCKLINEARGRIP) },	/* 1493 */
-  { "BLOCKLINEARPARAMETER", DWG_TYPE_BLOCKLINEARPARAMETER /*(624)*/, _dwg_BLOCKLINEARPARAMETER_fields, sizeof (struct _dwg_object_BLOCKLINEARPARAMETER) },	/* 1494 */
-  { "BLOCKLOOKUPACTION", DWG_TYPE_BLOCKLOOKUPACTION /*(625)*/, _dwg_BLOCKLOOKUPACTION_fields, sizeof (struct _dwg_object_BLOCKLOOKUPACTION) },	/* 1495 */
-  { "BLOCKLOOKUPGRIP", DWG_TYPE_BLOCKLOOKUPGRIP /*(626)*/, _dwg_BLOCKLOOKUPGRIP_fields, sizeof (struct _dwg_object_BLOCKLOOKUPGRIP) },	/* 1496 */
-  { "BLOCKLOOKUPPARAMETER", DWG_TYPE_BLOCKLOOKUPPARAMETER /*(627)*/, _dwg_BLOCKLOOKUPPARAMETER_fields, sizeof (struct _dwg_object_BLOCKLOOKUPPARAMETER) },	/* 1497 */
-  { "BLOCKMOVEACTION", DWG_TYPE_BLOCKMOVEACTION /*(628)*/, _dwg_BLOCKMOVEACTION_fields, sizeof (struct _dwg_object_BLOCKMOVEACTION) },	/* 1498 */
-  { "BLOCKPARAMDEPENDENCYBODY", DWG_TYPE_BLOCKPARAMDEPENDENCYBODY /*(629)*/, _dwg_BLOCKPARAMDEPENDENCYBODY_fields, sizeof (struct _dwg_object_BLOCKPARAMDEPENDENCYBODY) },	/* 1499 */
-  { "BLOCKPOINTPARAMETER", DWG_TYPE_BLOCKPOINTPARAMETER /*(630)*/, _dwg_BLOCKPOINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKPOINTPARAMETER) },	/* 1500 */
-  { "BLOCKPOLARGRIP", DWG_TYPE_BLOCKPOLARGRIP /*(631)*/, _dwg_BLOCKPOLARGRIP_fields, sizeof (struct _dwg_object_BLOCKPOLARGRIP) },	/* 1501 */
-  { "BLOCKPOLARPARAMETER", DWG_TYPE_BLOCKPOLARPARAMETER /*(632)*/, _dwg_BLOCKPOLARPARAMETER_fields, sizeof (struct _dwg_object_BLOCKPOLARPARAMETER) },	/* 1502 */
-  { "BLOCKPOLARSTRETCHACTION", DWG_TYPE_BLOCKPOLARSTRETCHACTION /*(633)*/, _dwg_BLOCKPOLARSTRETCHACTION_fields, sizeof (struct _dwg_object_BLOCKPOLARSTRETCHACTION) },	/* 1503 */
-  { "BLOCKPROPERTIESTABLE", DWG_TYPE_BLOCKPROPERTIESTABLE /*(634)*/, _dwg_BLOCKPROPERTIESTABLE_fields, sizeof (struct _dwg_object_BLOCKPROPERTIESTABLE) },	/* 1504 */
-  { "BLOCKPROPERTIESTABLEGRIP", DWG_TYPE_BLOCKPROPERTIESTABLEGRIP /*(635)*/, _dwg_BLOCKPROPERTIESTABLEGRIP_fields, sizeof (struct _dwg_object_BLOCKPROPERTIESTABLEGRIP) },	/* 1505 */
-  { "BLOCKRADIALCONSTRAINTPARAMETER", DWG_TYPE_BLOCKRADIALCONSTRAINTPARAMETER /*(636)*/, _dwg_BLOCKRADIALCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKRADIALCONSTRAINTPARAMETER) },	/* 1506 */
-  { "BLOCKREPRESENTATION", DWG_TYPE_BLOCKREPRESENTATION /*(637)*/, _dwg_BLOCKREPRESENTATION_fields, sizeof (struct _dwg_object_BLOCKREPRESENTATION) },	/* 1507 */
-  { "BLOCKROTATEACTION", DWG_TYPE_BLOCKROTATEACTION /*(638)*/, _dwg_BLOCKROTATEACTION_fields, sizeof (struct _dwg_object_BLOCKROTATEACTION) },	/* 1508 */
-  { "BLOCKROTATIONGRIP", DWG_TYPE_BLOCKROTATIONGRIP /*(639)*/, _dwg_BLOCKROTATIONGRIP_fields, sizeof (struct _dwg_object_BLOCKROTATIONGRIP) },	/* 1509 */
-  { "BLOCKROTATIONPARAMETER", DWG_TYPE_BLOCKROTATIONPARAMETER /*(640)*/, _dwg_BLOCKROTATIONPARAMETER_fields, sizeof (struct _dwg_object_BLOCKROTATIONPARAMETER) },	/* 1510 */
-  { "BLOCKSCALEACTION", DWG_TYPE_BLOCKSCALEACTION /*(641)*/, _dwg_BLOCKSCALEACTION_fields, sizeof (struct _dwg_object_BLOCKSCALEACTION) },	/* 1511 */
-  { "BLOCKSTRETCHACTION", DWG_TYPE_BLOCKSTRETCHACTION /*(642)*/, _dwg_BLOCKSTRETCHACTION_fields, sizeof (struct _dwg_object_BLOCKSTRETCHACTION) },	/* 1512 */
-  { "BLOCKUSERPARAMETER", DWG_TYPE_BLOCKUSERPARAMETER /*(643)*/, _dwg_BLOCKUSERPARAMETER_fields, sizeof (struct _dwg_object_BLOCKUSERPARAMETER) },	/* 1513 */
-  { "BLOCKVERTICALCONSTRAINTPARAMETER", DWG_TYPE_BLOCKVERTICALCONSTRAINTPARAMETER /*(644)*/, _dwg_BLOCKVERTICALCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKVERTICALCONSTRAINTPARAMETER) },	/* 1514 */
-  { "BLOCKVISIBILITYGRIP", DWG_TYPE_BLOCKVISIBILITYGRIP /*(645)*/, _dwg_BLOCKVISIBILITYGRIP_fields, sizeof (struct _dwg_object_BLOCKVISIBILITYGRIP) },	/* 1515 */
-  { "BLOCKVISIBILITYPARAMETER", DWG_TYPE_BLOCKVISIBILITYPARAMETER /*(646)*/, _dwg_BLOCKVISIBILITYPARAMETER_fields, sizeof (struct _dwg_object_BLOCKVISIBILITYPARAMETER) },	/* 1516 */
-  { "BLOCKXYGRIP", DWG_TYPE_BLOCKXYGRIP /*(647)*/, _dwg_BLOCKXYGRIP_fields, sizeof (struct _dwg_object_BLOCKXYGRIP) },	/* 1517 */
-  { "BLOCKXYPARAMETER", DWG_TYPE_BLOCKXYPARAMETER /*(648)*/, _dwg_BLOCKXYPARAMETER_fields, sizeof (struct _dwg_object_BLOCKXYPARAMETER) },	/* 1518 */
-  { "BLOCK_CONTROL", DWG_TYPE_BLOCK_CONTROL /*(48)*/, _dwg_BLOCK_CONTROL_fields, sizeof (struct _dwg_object_BLOCK_CONTROL) },	/* 1519 */
-  { "BLOCK_HEADER", DWG_TYPE_BLOCK_HEADER /*(49)*/, _dwg_BLOCK_HEADER_fields, sizeof (struct _dwg_object_BLOCK_HEADER) },	/* 1520 */
-  { "BODY", DWG_TYPE_BODY /*(39)*/, _dwg_3DSOLID_fields, sizeof (struct _dwg_entity_3DSOLID) },	/* 1521 */
-  { "BREAKDATA", DWG_TYPE_BREAKDATA /*(806)*/, _dwg_BREAKDATA_fields, sizeof (struct _dwg_object_BREAKDATA) },	/* 1522 */
-  { "BREAKPOINTREF", DWG_TYPE_BREAKPOINTREF /*(807)*/, _dwg_BREAKPOINTREF_fields, sizeof (struct _dwg_object_BREAKPOINTREF) },	/* 1523 */
-  { "CAMERA", DWG_TYPE_CAMERA /*(649)*/, _dwg_CAMERA_fields, sizeof (struct _dwg_entity_CAMERA) },	/* 1524 */
-  { "CAMSCATALOGAPPOBJECT", DWG_TYPE_CAMSCATALOGAPPOBJECT /*(2178)*/, NULL, 0 },	/* 1525 */
-  { "CAMSSTRUCTBTNSTATE", DWG_TYPE_CAMSSTRUCTBTNSTATE /*(2179)*/, _dwg_CAMSSTRUCTBTNSTATE_fields, sizeof (struct _dwg_object_CAMSSTRUCTBTNSTATE) },	/* 1526 */
-  { "CATALOGSTATE", DWG_TYPE_CATALOGSTATE /*(2180)*/, NULL, 0 },	/* 1527 */
-  { "CBROWSERAPPOBJECT", DWG_TYPE_CBROWSERAPPOBJECT /*(2181)*/, NULL, 0 },	/* 1528 */
-  { "CELLSTYLEMAP", DWG_TYPE_CELLSTYLEMAP /*(650)*/, _dwg_CELLSTYLEMAP_fields, sizeof (struct _dwg_object_CELLSTYLEMAP) },	/* 1529 */
-  { "CENTERLINEACTIONBODY", DWG_TYPE_CENTERLINEACTIONBODY /*(651)*/, _dwg_CENTERLINEACTIONBODY_fields, sizeof (struct _dwg_object_CENTERLINEACTIONBODY) },	/* 1530 */
-  { "CENTERMARKACTIONBODY", DWG_TYPE_CENTERMARKACTIONBODY /*(652)*/, _dwg_CENTERMARKACTIONBODY_fields, sizeof (struct _dwg_object_CENTERMARKACTIONBODY) },	/* 1531 */
-  { "CENTERMARKPATTERNACTIONBODY", DWG_TYPE_CENTERMARKPATTERNACTIONBODY /*(653)*/, _dwg_CENTERMARKPATTERNACTIONBODY_fields, sizeof (struct _dwg_object_CENTERMARKPATTERNACTIONBODY) },	/* 1532 */
-  { "CIRCLE", DWG_TYPE_CIRCLE /*(18)*/, _dwg_CIRCLE_fields, sizeof (struct _dwg_entity_CIRCLE) },	/* 1533 */
-  { "CONTEXTDATAMANAGER", DWG_TYPE_CONTEXTDATAMANAGER /*(654)*/, _dwg_CONTEXTDATAMANAGER_fields, sizeof (struct _dwg_object_CONTEXTDATAMANAGER) },	/* 1534 */
-  { "CSACDOCUMENTOPTIONS", DWG_TYPE_CSACDOCUMENTOPTIONS /*(655)*/, _dwg_CSACDOCUMENTOPTIONS_fields, sizeof (struct _dwg_object_CSACDOCUMENTOPTIONS) },	/* 1535 */
-  { "CURVEPATH", DWG_TYPE_CURVEPATH /*(656)*/, _dwg_CURVEPATH_fields, sizeof (struct _dwg_object_CURVEPATH) },	/* 1536 */
-  { "DATALINK", DWG_TYPE_DATALINK /*(657)*/, _dwg_DATALINK_fields, sizeof (struct _dwg_object_DATALINK) },	/* 1537 */
-  { "DATATABLE", DWG_TYPE_DATATABLE /*(658)*/, _dwg_DATATABLE_fields, sizeof (struct _dwg_object_DATATABLE) },	/* 1538 */
-  { "DBCOLOR", DWG_TYPE_DBCOLOR /*(659)*/, _dwg_DBCOLOR_fields, sizeof (struct _dwg_object_DBCOLOR) },	/* 1539 */
-  { "DEPMGR", DWG_TYPE_DEPMGR /*(2182)*/, NULL, 0 },	/* 1540 */
-  { "DETAILVIEWSTYLE", DWG_TYPE_DETAILVIEWSTYLE /*(660)*/, _dwg_DETAILVIEWSTYLE_fields, sizeof (struct _dwg_object_DETAILVIEWSTYLE) },	/* 1541 */
-  { "DGNDEFINITION", DWG_TYPE_DGNDEFINITION /*(661)*/, _dwg_UNDERLAYDEFINITION_fields, sizeof (Dwg_Object_DGNDEFINITION) },	/* 1542 */
-  { "DGNUNDERLAY", DWG_TYPE_DGNUNDERLAY /*(662)*/, _dwg_UNDERLAY_fields, sizeof (Dwg_Entity_DGNUNDERLAY) },	/* 1543 */
-  { "DICTIONARY", DWG_TYPE_DICTIONARY /*(42)*/, _dwg_DICTIONARY_fields, sizeof (struct _dwg_object_DICTIONARY) },	/* 1544 */
-  { "DICTIONARYVAR", DWG_TYPE_DICTIONARYVAR /*(663)*/, _dwg_DICTIONARYVAR_fields, sizeof (struct _dwg_object_DICTIONARYVAR) },	/* 1545 */
-  { "DICTIONARYWDFLT", DWG_TYPE_DICTIONARYWDFLT /*(664)*/, _dwg_DICTIONARYWDFLT_fields, sizeof (struct _dwg_object_DICTIONARYWDFLT) },	/* 1546 */
-  { "DIMASSOC", DWG_TYPE_DIMASSOC /*(665)*/, _dwg_DIMASSOC_fields, sizeof (struct _dwg_object_DIMASSOC) },	/* 1547 */
-  { "DIMENSION_ALIGNED", DWG_TYPE_DIMENSION_ALIGNED /*(22)*/, _dwg_DIMENSION_ALIGNED_fields, sizeof (struct _dwg_entity_DIMENSION_ALIGNED) },	/* 1548 */
-  { "DIMENSION_ANG2LN", DWG_TYPE_DIMENSION_ANG2LN /*(24)*/, _dwg_DIMENSION_ANG2LN_fields, sizeof (struct _dwg_entity_DIMENSION_ANG2LN) },	/* 1549 */
-  { "DIMENSION_ANG3PT", DWG_TYPE_DIMENSION_ANG3PT /*(23)*/, _dwg_DIMENSION_ANG3PT_fields, sizeof (struct _dwg_entity_DIMENSION_ANG3PT) },	/* 1550 */
-  { "DIMENSION_DIAMETER", DWG_TYPE_DIMENSION_DIAMETER /*(26)*/, _dwg_DIMENSION_DIAMETER_fields, sizeof (struct _dwg_entity_DIMENSION_DIAMETER) },	/* 1551 */
-  { "DIMENSION_LINEAR", DWG_TYPE_DIMENSION_LINEAR /*(21)*/, _dwg_DIMENSION_LINEAR_fields, sizeof (struct _dwg_entity_DIMENSION_LINEAR) },	/* 1552 */
-  { "DIMENSION_ORDINATE", DWG_TYPE_DIMENSION_ORDINATE /*(20)*/, _dwg_DIMENSION_ORDINATE_fields, sizeof (struct _dwg_entity_DIMENSION_ORDINATE) },	/* 1553 */
-  { "DIMENSION_RADIUS", DWG_TYPE_DIMENSION_RADIUS /*(25)*/, _dwg_DIMENSION_RADIUS_fields, sizeof (struct _dwg_entity_DIMENSION_RADIUS) },	/* 1554 */
-  { "DIMSTYLE", DWG_TYPE_DIMSTYLE /*(69)*/, _dwg_DIMSTYLE_fields, sizeof (struct _dwg_object_DIMSTYLE) },	/* 1555 */
-  { "DIMSTYLE_CONTROL", DWG_TYPE_DIMSTYLE_CONTROL /*(68)*/, _dwg_DIMSTYLE_CONTROL_fields, sizeof (struct _dwg_object_DIMSTYLE_CONTROL) },	/* 1556 */
-  { "DMBASEELEMENT", DWG_TYPE_DMBASEELEMENT /*(2183)*/, NULL, 0 },	/* 1557 */
-  { "DMDEFAULTSTYLE", DWG_TYPE_DMDEFAULTSTYLE /*(2184)*/, NULL, 0 },	/* 1558 */
-  { "DMDIMOBJECTCONTEXTDATA", DWG_TYPE_DMDIMOBJECTCONTEXTDATA /*(666)*/, _dwg_DMDIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_DMDIMOBJECTCONTEXTDATA) },	/* 1559 */
-  { "DMLEGEND", DWG_TYPE_DMLEGEND /*(2185)*/, NULL, 0 },	/* 1560 */
-  { "DMMAP", DWG_TYPE_DMMAP /*(2186)*/, NULL, 0 },	/* 1561 */
-  { "DMMAPMANAGER", DWG_TYPE_DMMAPMANAGER /*(2187)*/, NULL, 0 },	/* 1562 */
-  { "DMSTYLECATEGORY", DWG_TYPE_DMSTYLECATEGORY /*(2188)*/, NULL, 0 },	/* 1563 */
-  { "DMSTYLELIBRARY", DWG_TYPE_DMSTYLELIBRARY /*(2189)*/, NULL, 0 },	/* 1564 */
-  { "DMSTYLEREFERENCE", DWG_TYPE_DMSTYLEREFERENCE /*(2190)*/, NULL, 0 },	/* 1565 */
-  { "DMSTYLIZEDENTITIESTABLE", DWG_TYPE_DMSTYLIZEDENTITIESTABLE /*(2191)*/, NULL, 0 },	/* 1566 */
-  { "DMSURROGATESTYLESETS", DWG_TYPE_DMSURROGATESTYLESETS /*(2192)*/, NULL, 0 },	/* 1567 */
-  { "DM_PLACEHOLDER", DWG_TYPE_DM_PLACEHOLDER /*(2193)*/, NULL, 0 },	/* 1568 */
-  { "DRAWINGVIEW", DWG_TYPE_DRAWINGVIEW /*(667)*/, _dwg_DRAWINGVIEW_fields, sizeof (struct _dwg_entity_DRAWINGVIEW) },	/* 1569 */
-  { "DUMMY", DWG_TYPE_DUMMY /*(75)*/, _dwg_DUMMY_fields, sizeof (struct _dwg_object_DUMMY) },	/* 1570 */
-  { "DWFDEFINITION", DWG_TYPE_DWFDEFINITION /*(668)*/, _dwg_UNDERLAYDEFINITION_fields, sizeof (Dwg_Object_DWFDEFINITION) },	/* 1571 */
-  { "DWFUNDERLAY", DWG_TYPE_DWFUNDERLAY /*(669)*/, _dwg_UNDERLAY_fields, sizeof (Dwg_Entity_DWFUNDERLAY) },	/* 1572 */
-  { "DYNAMICBLOCKPROXYNODE", DWG_TYPE_DYNAMICBLOCKPROXYNODE /*(670)*/, _dwg_DYNAMICBLOCKPROXYNODE_fields, sizeof (struct _dwg_object_DYNAMICBLOCKPROXYNODE) },	/* 1573 */
-  { "DYNAMICBLOCKPURGEPREVENTER", DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER /*(671)*/, _dwg_DYNAMICBLOCKPURGEPREVENTER_fields, sizeof (struct _dwg_object_DYNAMICBLOCKPURGEPREVENTER) },	/* 1574 */
-  { "EDGEEXTENSIONACTIONBODY", DWG_TYPE_EDGEEXTENSIONACTIONBODY /*(672)*/, _dwg_EDGEEXTENSIONACTIONBODY_fields, sizeof (struct _dwg_object_EDGEEXTENSIONACTIONBODY) },	/* 1575 */
-  { "ELLIPSE", DWG_TYPE_ELLIPSE /*(35)*/, _dwg_ELLIPSE_fields, sizeof (struct _dwg_entity_ELLIPSE) },	/* 1576 */
-  { "ENDBLK", DWG_TYPE_ENDBLK /*(5)*/, _dwg_ENDBLK_fields, sizeof (struct _dwg_entity_ENDBLK) },	/* 1577 */
-  { "ENDREP", DWG_TYPE_ENDREP /*(814)*/, _dwg_ENDREP_fields, sizeof (struct _dwg_entity_ENDREP) },	/* 1578 */
-  { "EVALUATION_GRAPH", DWG_TYPE_EVALUATION_GRAPH /*(673)*/, _dwg_EVALUATION_GRAPH_fields, sizeof (struct _dwg_object_EVALUATION_GRAPH) },	/* 1579 */
-  { "EXACTERMXREFMAP", DWG_TYPE_EXACTERMXREFMAP /*(2194)*/, NULL, 0 },	/* 1580 */
-  { "EXACXREFPANELOBJECT", DWG_TYPE_EXACXREFPANELOBJECT /*(2195)*/, NULL, 0 },	/* 1581 */
-  { "EXPO_NOTIFYBLOCK", DWG_TYPE_EXPO_NOTIFYBLOCK /*(2196)*/, NULL, 0 },	/* 1582 */
-  { "EXPO_NOTIFYHALL", DWG_TYPE_EXPO_NOTIFYHALL /*(2197)*/, NULL, 0 },	/* 1583 */
-  { "EXPO_NOTIFYPILLAR", DWG_TYPE_EXPO_NOTIFYPILLAR /*(2198)*/, NULL, 0 },	/* 1584 */
-  { "EXPO_NOTIFYSTAND", DWG_TYPE_EXPO_NOTIFYSTAND /*(2199)*/, NULL, 0 },	/* 1585 */
-  { "EXPO_NOTIFYSTANDNOPOLY", DWG_TYPE_EXPO_NOTIFYSTANDNOPOLY /*(2200)*/, NULL, 0 },	/* 1586 */
-  { "EXTRUDEDSURFACE", DWG_TYPE_EXTRUDEDSURFACE /*(674)*/, _dwg_EXTRUDEDSURFACE_fields, sizeof (struct _dwg_entity_EXTRUDEDSURFACE) },	/* 1587 */
-  { "FCFOBJECTCONTEXTDATA", DWG_TYPE_FCFOBJECTCONTEXTDATA /*(675)*/, _dwg_FCFOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_FCFOBJECTCONTEXTDATA) },	/* 1588 */
-  { "FIELD", DWG_TYPE_FIELD /*(676)*/, _dwg_FIELD_fields, sizeof (struct _dwg_object_FIELD) },	/* 1589 */
-  { "FIELDLIST", DWG_TYPE_FIELDLIST /*(677)*/, _dwg_FIELDLIST_fields, sizeof (struct _dwg_object_FIELDLIST) },	/* 1590 */
-  { "FLIPACTIONENTITY", DWG_TYPE_FLIPACTIONENTITY /*(679)*/, NULL, 0 },	/* 1591 */
-  { "FLIPGRIPENTITY", DWG_TYPE_FLIPGRIPENTITY /*(808)*/, _dwg_FLIPGRIPENTITY_fields, sizeof (struct _dwg_entity_FLIPGRIPENTITY) },	/* 1592 */
-  { "FLIPPARAMETERENTITY", DWG_TYPE_FLIPPARAMETERENTITY /*(678)*/, _dwg_FLIPPARAMETERENTITY_fields, sizeof (struct _dwg_entity_FLIPPARAMETERENTITY) },	/* 1593 */
-  { "FREED", DWG_TYPE_FREED /*(65533)*/, NULL, 0 },	/* 1594 */
-  { "FUSIONBULLETIN", DWG_TYPE_FUSIONBULLETIN /*(680)*/, _dwg_FUSIONBULLETIN_fields, sizeof (struct _dwg_object_FUSIONBULLETIN) },	/* 1595 */
-  { "GEODATA", DWG_TYPE_GEODATA /*(681)*/, _dwg_GEODATA_fields, sizeof (struct _dwg_object_GEODATA) },	/* 1596 */
-  { "GEOMAPIMAGE", DWG_TYPE_GEOMAPIMAGE /*(682)*/, _dwg_GEOMAPIMAGE_fields, sizeof (struct _dwg_entity_GEOMAPIMAGE) },	/* 1597 */
-  { "GEOPOSITIONMARKER", DWG_TYPE_GEOPOSITIONMARKER /*(683)*/, _dwg_GEOPOSITIONMARKER_fields, sizeof (struct _dwg_entity_GEOPOSITIONMARKER) },	/* 1598 */
-  { "GRADIENT_BACKGROUND", DWG_TYPE_GRADIENT_BACKGROUND /*(684)*/, _dwg_GRADIENT_BACKGROUND_fields, sizeof (struct _dwg_object_GRADIENT_BACKGROUND) },	/* 1599 */
-  { "GROUND_PLANE_BACKGROUND", DWG_TYPE_GROUND_PLANE_BACKGROUND /*(685)*/, _dwg_GROUND_PLANE_BACKGROUND_fields, sizeof (struct _dwg_object_GROUND_PLANE_BACKGROUND) },	/* 1600 */
-  { "GROUP", DWG_TYPE_GROUP /*(72)*/, _dwg_GROUP_fields, sizeof (struct _dwg_object_GROUP) },	/* 1601 */
-  { "GSMANAGER", DWG_TYPE_GSMANAGER /*(2201)*/, NULL, 0 },	/* 1602 */
-  { "HATCH", DWG_TYPE_HATCH /*(78)*/, _dwg_HATCH_fields, sizeof (struct _dwg_entity_HATCH) },	/* 1603 */
-  { "HELIX", DWG_TYPE_HELIX /*(686)*/, _dwg_HELIX_fields, sizeof (struct _dwg_entity_HELIX) },	/* 1604 */
-  { "IBL_BACKGROUND", DWG_TYPE_IBL_BACKGROUND /*(687)*/, _dwg_IBL_BACKGROUND_fields, sizeof (struct _dwg_object_IBL_BACKGROUND) },	/* 1605 */
-  { "IDBUFFER", DWG_TYPE_IDBUFFER /*(688)*/, _dwg_IDBUFFER_fields, sizeof (struct _dwg_object_IDBUFFER) },	/* 1606 */
-  { "IDWSTREAM", DWG_TYPE_IDWSTREAM /*(2202)*/, NULL, 0 },	/* 1607 */
-  { "IDWVERSION", DWG_TYPE_IDWVERSION /*(2203)*/, NULL, 0 },	/* 1608 */
-  { "IMAGE", DWG_TYPE_IMAGE /*(689)*/, _dwg_IMAGE_fields, sizeof (struct _dwg_entity_IMAGE) },	/* 1609 */
-  { "IMAGEDEF", DWG_TYPE_IMAGEDEF /*(690)*/, _dwg_IMAGEDEF_fields, sizeof (struct _dwg_object_IMAGEDEF) },	/* 1610 */
-  { "IMAGEDEF_REACTOR", DWG_TYPE_IMAGEDEF_REACTOR /*(691)*/, _dwg_IMAGEDEF_REACTOR_fields, sizeof (struct _dwg_object_IMAGEDEF_REACTOR) },	/* 1611 */
-  { "IMAGE_BACKGROUND", DWG_TYPE_IMAGE_BACKGROUND /*(692)*/, _dwg_IMAGE_BACKGROUND_fields, sizeof (struct _dwg_object_IMAGE_BACKGROUND) },	/* 1612 */
-  { "IM_STATIC_MAN", DWG_TYPE_IM_STATIC_MAN /*(693)*/, _dwg_IM_STATIC_MAN_fields, sizeof (struct _dwg_object_IM_STATIC_MAN) },	/* 1613 */
-  { "INDEX", DWG_TYPE_INDEX /*(694)*/, _dwg_INDEX_fields, sizeof (struct _dwg_object_INDEX) },	/* 1614 */
-  { "INSERT", DWG_TYPE_INSERT /*(7)*/, _dwg_INSERT_fields, sizeof (struct _dwg_entity_INSERT) },	/* 1615 */
-  { "IRD_DSC_DICT", DWG_TYPE_IRD_DSC_DICT /*(2204)*/, NULL, 0 },	/* 1616 */
-  { "IRD_DSC_RECORD", DWG_TYPE_IRD_DSC_RECORD /*(2205)*/, NULL, 0 },	/* 1617 */
-  { "IRD_OBJ_RECORD", DWG_TYPE_IRD_OBJ_RECORD /*(2206)*/, NULL, 0 },	/* 1618 */
-  { "JUMP", DWG_TYPE_JUMP /*(815)*/, _dwg_JUMP_fields, sizeof (struct _dwg_entity_JUMP) },	/* 1619 */
-  { "LARGE_RADIAL_DIMENSION", DWG_TYPE_LARGE_RADIAL_DIMENSION /*(695)*/, _dwg_LARGE_RADIAL_DIMENSION_fields, sizeof (struct _dwg_entity_LARGE_RADIAL_DIMENSION) },	/* 1620 */
-  { "LAYER", DWG_TYPE_LAYER /*(51)*/, _dwg_LAYER_fields, sizeof (struct _dwg_object_LAYER) },	/* 1621 */
-  { "LAYER_CONTROL", DWG_TYPE_LAYER_CONTROL /*(50)*/, _dwg_LAYER_CONTROL_fields, sizeof (struct _dwg_object_LAYER_CONTROL) },	/* 1622 */
-  { "LAYER_FILTER", DWG_TYPE_LAYER_FILTER /*(696)*/, _dwg_LAYER_FILTER_fields, sizeof (struct _dwg_object_LAYER_FILTER) },	/* 1623 */
-  { "LAYER_INDEX", DWG_TYPE_LAYER_INDEX /*(697)*/, _dwg_LAYER_INDEX_fields, sizeof (struct _dwg_object_LAYER_INDEX) },	/* 1624 */
-  { "LAYOUT", DWG_TYPE_LAYOUT /*(82)*/, _dwg_LAYOUT_fields, sizeof (struct _dwg_object_LAYOUT) },	/* 1625 */
-  { "LAYOUTPRINTCONFIG", DWG_TYPE_LAYOUTPRINTCONFIG /*(698)*/, _dwg_LAYOUTPRINTCONFIG_fields, sizeof (struct _dwg_entity_LAYOUTPRINTCONFIG) },	/* 1626 */
-  { "LEADER", DWG_TYPE_LEADER /*(45)*/, _dwg_LEADER_fields, sizeof (struct _dwg_entity_LEADER) },	/* 1627 */
-  { "LEADEROBJECTCONTEXTDATA", DWG_TYPE_LEADEROBJECTCONTEXTDATA /*(699)*/, _dwg_LEADEROBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_LEADEROBJECTCONTEXTDATA) },	/* 1628 */
-  { "LIGHT", DWG_TYPE_LIGHT /*(700)*/, _dwg_LIGHT_fields, sizeof (struct _dwg_entity_LIGHT) },	/* 1629 */
-  { "LIGHTLIST", DWG_TYPE_LIGHTLIST /*(701)*/, _dwg_LIGHTLIST_fields, sizeof (struct _dwg_object_LIGHTLIST) },	/* 1630 */
-  { "LINE", DWG_TYPE_LINE /*(19)*/, _dwg_LINE_fields, sizeof (struct _dwg_entity_LINE) },	/* 1631 */
-  { "LINEARGRIPENTITY", DWG_TYPE_LINEARGRIPENTITY /*(809)*/, _dwg_LINEARGRIPENTITY_fields, sizeof (struct _dwg_entity_LINEARGRIPENTITY) },	/* 1632 */
-  { "LINEARPARAMETERENTITY", DWG_TYPE_LINEARPARAMETERENTITY /*(702)*/, _dwg_LINEARPARAMETERENTITY_fields, sizeof (struct _dwg_entity_LINEARPARAMETERENTITY) },	/* 1633 */
-  { "LOAD", DWG_TYPE_LOAD /*(816)*/, _dwg_LOAD_fields, sizeof (struct _dwg_entity_LOAD) },	/* 1634 */
-  { "LOFTEDSURFACE", DWG_TYPE_LOFTEDSURFACE /*(703)*/, _dwg_LOFTEDSURFACE_fields, sizeof (struct _dwg_entity_LOFTEDSURFACE) },	/* 1635 */
-  { "LONG_TRANSACTION", DWG_TYPE_LONG_TRANSACTION /*(76)*/, _dwg_LONG_TRANSACTION_fields, sizeof (struct _dwg_object_LONG_TRANSACTION) },	/* 1636 */
-  { "LSCOMPOUNDCOMPONENT", DWG_TYPE_LSCOMPOUNDCOMPONENT /*(704)*/, _dwg_LSCOMPOUNDCOMPONENT_fields, sizeof (struct _dwg_object_LSCOMPOUNDCOMPONENT) },	/* 1637 */
-  { "LSDEFINITION", DWG_TYPE_LSDEFINITION /*(705)*/, _dwg_LSDEFINITION_fields, sizeof (struct _dwg_object_LSDEFINITION) },	/* 1638 */
-  { "LSINTERNALCOMPONENT", DWG_TYPE_LSINTERNALCOMPONENT /*(706)*/, _dwg_LSINTERNALCOMPONENT_fields, sizeof (struct _dwg_object_LSINTERNALCOMPONENT) },	/* 1639 */
-  { "LSPOINTCOMPONENT", DWG_TYPE_LSPOINTCOMPONENT /*(707)*/, _dwg_LSPOINTCOMPONENT_fields, sizeof (struct _dwg_object_LSPOINTCOMPONENT) },	/* 1640 */
-  { "LSSTROKEPATTERNCOMPONENT", DWG_TYPE_LSSTROKEPATTERNCOMPONENT /*(708)*/, _dwg_LSSTROKEPATTERNCOMPONENT_fields, sizeof (struct _dwg_object_LSSTROKEPATTERNCOMPONENT) },	/* 1641 */
-  { "LSSYMBOLCOMPONENT", DWG_TYPE_LSSYMBOLCOMPONENT /*(709)*/, _dwg_LSSYMBOLCOMPONENT_fields, sizeof (struct _dwg_object_LSSYMBOLCOMPONENT) },	/* 1642 */
-  { "LTYPE", DWG_TYPE_LTYPE /*(57)*/, _dwg_LTYPE_fields, sizeof (struct _dwg_object_LTYPE) },	/* 1643 */
-  { "LTYPE_CONTROL", DWG_TYPE_LTYPE_CONTROL /*(56)*/, _dwg_LTYPE_CONTROL_fields, sizeof (struct _dwg_object_LTYPE_CONTROL) },	/* 1644 */
-  { "LWPOLYLINE", DWG_TYPE_LWPOLYLINE /*(77)*/, _dwg_LWPOLYLINE_fields, sizeof (struct _dwg_entity_LWPOLYLINE) },	/* 1645 */
-  { "MAPFSMRVOBJECT", DWG_TYPE_MAPFSMRVOBJECT /*(2207)*/, NULL, 0 },	/* 1646 */
-  { "MAPGWSUNDOOBJECT", DWG_TYPE_MAPGWSUNDOOBJECT /*(2208)*/, NULL, 0 },	/* 1647 */
-  { "MAPIAMMODULE", DWG_TYPE_MAPIAMMODULE /*(2209)*/, _dwg_MAPIAMMODULE_fields, sizeof (struct _dwg_object_MAPIAMMODULE) },	/* 1648 */
-  { "MAPIAMMOUDLE", DWG_TYPE_MAPIAMMOUDLE /*(2210)*/, NULL, 0 },	/* 1649 */
-  { "MAPMETADATAOBJECT", DWG_TYPE_MAPMETADATAOBJECT /*(2211)*/, NULL, 0 },	/* 1650 */
-  { "MAPRESOURCEMANAGEROBJECT", DWG_TYPE_MAPRESOURCEMANAGEROBJECT /*(2212)*/, NULL, 0 },	/* 1651 */
-  { "MATERIAL", DWG_TYPE_MATERIAL /*(710)*/, _dwg_MATERIAL_fields, sizeof (struct _dwg_object_MATERIAL) },	/* 1652 */
-  { "MENTALRAYRENDERSETTINGS", DWG_TYPE_MENTALRAYRENDERSETTINGS /*(711)*/, _dwg_MENTALRAYRENDERSETTINGS_fields, sizeof (struct _dwg_object_MENTALRAYRENDERSETTINGS) },	/* 1653 */
-  { "MESH", DWG_TYPE_MESH /*(712)*/, _dwg_MESH_fields, sizeof (struct _dwg_entity_MESH) },	/* 1654 */
-  { "MINSERT", DWG_TYPE_MINSERT /*(8)*/, _dwg_MINSERT_fields, sizeof (struct _dwg_entity_MINSERT) },	/* 1655 */
-  { "MLEADEROBJECTCONTEXTDATA", DWG_TYPE_MLEADEROBJECTCONTEXTDATA /*(713)*/, _dwg_MLEADEROBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_MLEADEROBJECTCONTEXTDATA) },	/* 1656 */
-  { "MLEADERSTYLE", DWG_TYPE_MLEADERSTYLE /*(714)*/, _dwg_MLEADERSTYLE_fields, sizeof (struct _dwg_object_MLEADERSTYLE) },	/* 1657 */
-  { "MLINE", DWG_TYPE_MLINE /*(47)*/, _dwg_MLINE_fields, sizeof (struct _dwg_entity_MLINE) },	/* 1658 */
-  { "MLINESTYLE", DWG_TYPE_MLINESTYLE /*(73)*/, _dwg_MLINESTYLE_fields, sizeof (struct _dwg_object_MLINESTYLE) },	/* 1659 */
-  { "MOTIONPATH", DWG_TYPE_MOTIONPATH /*(716)*/, _dwg_MOTIONPATH_fields, sizeof (struct _dwg_object_MOTIONPATH) },	/* 1660 */
-  { "MOVEACTIONENTITY", DWG_TYPE_MOVEACTIONENTITY /*(715)*/, NULL, 0 },	/* 1661 */
-  { "MPOLYGON", DWG_TYPE_MPOLYGON /*(717)*/, _dwg_MPOLYGON_fields, sizeof (struct _dwg_entity_MPOLYGON) },	/* 1662 */
-  { "MTEXT", DWG_TYPE_MTEXT /*(44)*/, _dwg_MTEXT_fields, sizeof (struct _dwg_entity_MTEXT) },	/* 1663 */
-  { "MTEXTATTRIBUTEOBJECTCONTEXTDATA", DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA /*(718)*/, _dwg_MTEXTATTRIBUTEOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_MTEXTATTRIBUTEOBJECTCONTEXTDATA) },	/* 1664 */
-  { "MTEXTOBJECTCONTEXTDATA", DWG_TYPE_MTEXTOBJECTCONTEXTDATA /*(719)*/, _dwg_MTEXTOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_MTEXTOBJECTCONTEXTDATA) },	/* 1665 */
-  { "MULTILEADER", DWG_TYPE_MULTILEADER /*(720)*/, _dwg_MULTILEADER_fields, sizeof (struct _dwg_entity_MULTILEADER) },	/* 1666 */
-  { "McDbContainer2", DWG_TYPE_McDbContainer2 /*(2213)*/, NULL, 0 },	/* 1667 */
-  { "McDbMarker", DWG_TYPE_McDbMarker /*(2214)*/, NULL, 0 },	/* 1668 */
-  { "NAMEDAPPL", DWG_TYPE_NAMEDAPPL /*(2215)*/, NULL, 0 },	/* 1669 */
-  { "NAVISWORKSMODEL", DWG_TYPE_NAVISWORKSMODEL /*(721)*/, _dwg_NAVISWORKSMODEL_fields, sizeof (struct _dwg_entity_NAVISWORKSMODEL) },	/* 1670 */
-  { "NAVISWORKSMODELDEF", DWG_TYPE_NAVISWORKSMODELDEF /*(722)*/, _dwg_NAVISWORKSMODELDEF_fields, sizeof (struct _dwg_object_NAVISWORKSMODELDEF) },	/* 1671 */
-  { "NEWSTDPARTPARLIST", DWG_TYPE_NEWSTDPARTPARLIST /*(2216)*/, _dwg_NEWSTDPARTPARLIST_fields, sizeof (struct _dwg_object_NEWSTDPARTPARLIST) },	/* 1672 */
-  { "NOTEPOSITION", DWG_TYPE_NOTEPOSITION /*(2217)*/, NULL, 0 },	/* 1673 */
-  { "NOTETEMPLATEDATA", DWG_TYPE_NOTETEMPLATEDATA /*(723)*/, _dwg_NOTETEMPLATEDATA_fields, sizeof (struct _dwg_object_NOTETEMPLATEDATA) },	/* 1674 */
-  { "NPOCOLLECTION", DWG_TYPE_NPOCOLLECTION /*(724)*/, NULL, 0 },	/* 1675 */
-  { "NURBSURFACE", DWG_TYPE_NURBSURFACE /*(725)*/, _dwg_NURBSURFACE_fields, sizeof (struct _dwg_entity_NURBSURFACE) },	/* 1676 */
-  { "OBJCLONER", DWG_TYPE_OBJCLONER /*(2218)*/, NULL, 0 },	/* 1677 */
-  { "OBJECT_PTR", DWG_TYPE_OBJECT_PTR /*(726)*/, _dwg_OBJECT_PTR_fields, sizeof (struct _dwg_object_OBJECT_PTR) },	/* 1678 */
-  { "OLE2FRAME", DWG_TYPE_OLE2FRAME /*(74)*/, _dwg_OLE2FRAME_fields, sizeof (struct _dwg_entity_OLE2FRAME) },	/* 1679 */
-  { "OLEFRAME", DWG_TYPE_OLEFRAME /*(43)*/, _dwg_OLEFRAME_fields, sizeof (struct _dwg_entity_OLEFRAME) },	/* 1680 */
-  { "ORDDIMOBJECTCONTEXTDATA", DWG_TYPE_ORDDIMOBJECTCONTEXTDATA /*(727)*/, _dwg_ORDDIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_ORDDIMOBJECTCONTEXTDATA) },	/* 1681 */
-  { "PARAMMGR", DWG_TYPE_PARAMMGR /*(2219)*/, NULL, 0 },	/* 1682 */
-  { "PARAMSCOPE", DWG_TYPE_PARAMSCOPE /*(2220)*/, NULL, 0 },	/* 1683 */
-  { "PARTIAL_VIEWING_INDEX", DWG_TYPE_PARTIAL_VIEWING_INDEX /*(728)*/, _dwg_PARTIAL_VIEWING_INDEX_fields, sizeof (struct _dwg_object_PARTIAL_VIEWING_INDEX) },	/* 1684 */
-  { "PDFDEFINITION", DWG_TYPE_PDFDEFINITION /*(729)*/, _dwg_UNDERLAYDEFINITION_fields, sizeof (Dwg_Object_PDFDEFINITION) },	/* 1685 */
-  { "PDFUNDERLAY", DWG_TYPE_PDFUNDERLAY /*(730)*/, _dwg_UNDERLAY_fields, sizeof (Dwg_Entity_PDFUNDERLAY) },	/* 1686 */
-  { "PERSUBENTMGR", DWG_TYPE_PERSUBENTMGR /*(731)*/, _dwg_PERSUBENTMGR_fields, sizeof (struct _dwg_object_PERSUBENTMGR) },	/* 1687 */
-  { "PILLAR", DWG_TYPE_PILLAR /*(2221)*/, NULL, 0 },	/* 1688 */
-  { "PLACEHOLDER", DWG_TYPE_PLACEHOLDER /*(80)*/, _dwg_PLACEHOLDER_fields, sizeof (struct _dwg_object_PLACEHOLDER) },	/* 1689 */
-  { "PLANESURFACE", DWG_TYPE_PLANESURFACE /*(732)*/, _dwg_PLANESURFACE_fields, sizeof (struct _dwg_entity_PLANESURFACE) },	/* 1690 */
-  { "PLOTSETTINGS", DWG_TYPE_PLOTSETTINGS /*(733)*/, _dwg_PLOTSETTINGS_fields, sizeof (struct _dwg_object_PLOTSETTINGS) },	/* 1691 */
-  { "POINT", DWG_TYPE_POINT /*(27)*/, _dwg_POINT_fields, sizeof (struct _dwg_entity_POINT) },	/* 1692 */
-  { "POINTCLOUD", DWG_TYPE_POINTCLOUD /*(734)*/, _dwg_POINTCLOUD_fields, sizeof (struct _dwg_entity_POINTCLOUD) },	/* 1693 */
-  { "POINTCLOUDCOLORMAP", DWG_TYPE_POINTCLOUDCOLORMAP /*(735)*/, _dwg_POINTCLOUDCOLORMAP_fields, sizeof (struct _dwg_object_POINTCLOUDCOLORMAP) },	/* 1694 */
-  { "POINTCLOUDDEF", DWG_TYPE_POINTCLOUDDEF /*(736)*/, _dwg_POINTCLOUDDEF_fields, sizeof (struct _dwg_object_POINTCLOUDDEF) },	/* 1695 */
-  { "POINTCLOUDDEFEX", DWG_TYPE_POINTCLOUDDEFEX /*(737)*/, _dwg_POINTCLOUDDEFEX_fields, sizeof (struct _dwg_object_POINTCLOUDDEFEX) },	/* 1696 */
-  { "POINTCLOUDDEF_REACTOR", DWG_TYPE_POINTCLOUDDEF_REACTOR /*(738)*/, _dwg_POINTCLOUDDEF_REACTOR_fields, sizeof (struct _dwg_object_POINTCLOUDDEF_REACTOR) },	/* 1697 */
-  { "POINTCLOUDDEF_REACTOR_EX", DWG_TYPE_POINTCLOUDDEF_REACTOR_EX /*(739)*/, _dwg_POINTCLOUDDEF_REACTOR_EX_fields, sizeof (struct _dwg_object_POINTCLOUDDEF_REACTOR_EX) },	/* 1698 */
-  { "POINTCLOUDEX", DWG_TYPE_POINTCLOUDEX /*(740)*/, _dwg_POINTCLOUDEX_fields, sizeof (struct _dwg_entity_POINTCLOUDEX) },	/* 1699 */
-  { "POINTPARAMETERENTITY", DWG_TYPE_POINTPARAMETERENTITY /*(741)*/, _dwg_POINTPARAMETERENTITY_fields, sizeof (struct _dwg_entity_POINTPARAMETERENTITY) },	/* 1700 */
-  { "POINTPATH", DWG_TYPE_POINTPATH /*(742)*/, _dwg_POINTPATH_fields, sizeof (struct _dwg_object_POINTPATH) },	/* 1701 */
-  { "POLARGRIPENTITY", DWG_TYPE_POLARGRIPENTITY /*(743)*/, _dwg_POLARGRIPENTITY_fields, sizeof (struct _dwg_entity_POLARGRIPENTITY) },	/* 1702 */
-  { "POLYLINE_2D", DWG_TYPE_POLYLINE_2D /*(15)*/, _dwg_POLYLINE_2D_fields, sizeof (struct _dwg_entity_POLYLINE_2D) },	/* 1703 */
-  { "POLYLINE_3D", DWG_TYPE_POLYLINE_3D /*(16)*/, _dwg_POLYLINE_3D_fields, sizeof (struct _dwg_entity_POLYLINE_3D) },	/* 1704 */
-  { "POLYLINE_MESH", DWG_TYPE_POLYLINE_MESH /*(30)*/, _dwg_POLYLINE_MESH_fields, sizeof (struct _dwg_entity_POLYLINE_MESH) },	/* 1705 */
-  { "POLYLINE_PFACE", DWG_TYPE_POLYLINE_PFACE /*(29)*/, _dwg_POLYLINE_PFACE_fields, sizeof (struct _dwg_entity_POLYLINE_PFACE) },	/* 1706 */
-  { "PROXY_ENTITY", DWG_TYPE_PROXY_ENTITY /*(498)*/, _dwg_PROXY_ENTITY_fields, sizeof (struct _dwg_entity_PROXY_ENTITY) },	/* 1707 */
-  { "PROXY_OBJECT", DWG_TYPE_PROXY_OBJECT /*(499)*/, _dwg_PROXY_OBJECT_fields, sizeof (struct _dwg_object_PROXY_OBJECT) },	/* 1708 */
-  { "RADIMLGOBJECTCONTEXTDATA", DWG_TYPE_RADIMLGOBJECTCONTEXTDATA /*(744)*/, _dwg_RADIMLGOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_RADIMLGOBJECTCONTEXTDATA) },	/* 1709 */
-  { "RADIMOBJECTCONTEXTDATA", DWG_TYPE_RADIMOBJECTCONTEXTDATA /*(745)*/, _dwg_RADIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_RADIMOBJECTCONTEXTDATA) },	/* 1710 */
-  { "RAPIDRTRENDERSETTINGS", DWG_TYPE_RAPIDRTRENDERSETTINGS /*(746)*/, _dwg_RAPIDRTRENDERSETTINGS_fields, sizeof (struct _dwg_object_RAPIDRTRENDERSETTINGS) },	/* 1711 */
-  { "RASTERVARIABLES", DWG_TYPE_RASTERVARIABLES /*(747)*/, _dwg_RASTERVARIABLES_fields, sizeof (struct _dwg_object_RASTERVARIABLES) },	/* 1712 */
-  { "RAY", DWG_TYPE_RAY /*(40)*/, _dwg_RAY_fields, sizeof (struct _dwg_entity_RAY) },	/* 1713 */
-  { "REDIRECTIONSSTREAM", DWG_TYPE_REDIRECTIONSSTREAM /*(748)*/, _dwg_REDIRECTIONSSTREAM_fields, sizeof (struct _dwg_object_REDIRECTIONSSTREAM) },	/* 1714 */
-  { "REFERENCEDATA", DWG_TYPE_REFERENCEDATA /*(749)*/, _dwg_REFERENCEDATA_fields, sizeof (struct _dwg_object_REFERENCEDATA) },	/* 1715 */
-  { "REGION", DWG_TYPE_REGION /*(37)*/, _dwg_3DSOLID_fields, sizeof (struct _dwg_entity_3DSOLID) },	/* 1716 */
-  { "RENDERENTRY", DWG_TYPE_RENDERENTRY /*(750)*/, _dwg_RENDERENTRY_fields, sizeof (struct _dwg_object_RENDERENTRY) },	/* 1717 */
-  { "RENDERENVIRONMENT", DWG_TYPE_RENDERENVIRONMENT /*(751)*/, _dwg_RENDERENVIRONMENT_fields, sizeof (struct _dwg_object_RENDERENVIRONMENT) },	/* 1718 */
-  { "RENDERGLOBAL", DWG_TYPE_RENDERGLOBAL /*(752)*/, _dwg_RENDERGLOBAL_fields, sizeof (struct _dwg_object_RENDERGLOBAL) },	/* 1719 */
-  { "RENDERSETTINGS", DWG_TYPE_RENDERSETTINGS /*(753)*/, _dwg_RENDERSETTINGS_fields, sizeof (struct _dwg_object_RENDERSETTINGS) },	/* 1720 */
-  { "REPEAT", DWG_TYPE_REPEAT /*(813)*/, _dwg_REPEAT_fields, sizeof (struct _dwg_entity_REPEAT) },	/* 1721 */
-  { "REVOLVEDSURFACE", DWG_TYPE_REVOLVEDSURFACE /*(754)*/, _dwg_REVOLVEDSURFACE_fields, sizeof (struct _dwg_entity_REVOLVEDSURFACE) },	/* 1722 */
-  { "ROTATEACTIONENTITY", DWG_TYPE_ROTATEACTIONENTITY /*(756)*/, NULL, 0 },	/* 1723 */
-  { "ROTATIONGRIPENTITY", DWG_TYPE_ROTATIONGRIPENTITY /*(810)*/, _dwg_ROTATIONGRIPENTITY_fields, sizeof (struct _dwg_entity_ROTATIONGRIPENTITY) },	/* 1724 */
-  { "ROTATIONPARAMETERENTITY", DWG_TYPE_ROTATIONPARAMETERENTITY /*(755)*/, _dwg_ROTATIONPARAMETERENTITY_fields, sizeof (struct _dwg_entity_ROTATIONPARAMETERENTITY) },	/* 1725 */
-  { "RTEXT", DWG_TYPE_RTEXT /*(757)*/, _dwg_RTEXT_fields, sizeof (struct _dwg_entity_RTEXT) },	/* 1726 */
-  { "SCALE", DWG_TYPE_SCALE /*(758)*/, _dwg_SCALE_fields, sizeof (struct _dwg_object_SCALE) },	/* 1727 */
-  { "SCALEACTIONENTITY", DWG_TYPE_SCALEACTIONENTITY /*(759)*/, NULL, 0 },	/* 1728 */
-  { "SECTIONOBJECT", DWG_TYPE_SECTIONOBJECT /*(760)*/, _dwg_SECTIONOBJECT_fields, sizeof (struct _dwg_entity_SECTIONOBJECT) },	/* 1729 */
-  { "SECTIONVIEWSTYLE", DWG_TYPE_SECTIONVIEWSTYLE /*(761)*/, _dwg_SECTIONVIEWSTYLE_fields, sizeof (struct _dwg_object_SECTIONVIEWSTYLE) },	/* 1730 */
-  { "SECTION_MANAGER", DWG_TYPE_SECTION_MANAGER /*(762)*/, _dwg_SECTION_MANAGER_fields, sizeof (struct _dwg_object_SECTION_MANAGER) },	/* 1731 */
-  { "SECTION_SETTINGS", DWG_TYPE_SECTION_SETTINGS /*(763)*/, _dwg_SECTION_SETTINGS_fields, sizeof (struct _dwg_object_SECTION_SETTINGS) },	/* 1732 */
-  { "SEQEND", DWG_TYPE_SEQEND /*(6)*/, _dwg_SEQEND_fields, sizeof (struct _dwg_entity_SEQEND) },	/* 1733 */
-  { "SHAPE", DWG_TYPE_SHAPE /*(33)*/, _dwg_SHAPE_fields, sizeof (struct _dwg_entity_SHAPE) },	/* 1734 */
-  { "SKYLIGHT_BACKGROUND", DWG_TYPE_SKYLIGHT_BACKGROUND /*(764)*/, _dwg_SKYLIGHT_BACKGROUND_fields, sizeof (struct _dwg_object_SKYLIGHT_BACKGROUND) },	/* 1735 */
-  { "SMARTCENTERACTIONBODY", DWG_TYPE_SMARTCENTERACTIONBODY /*(765)*/, _dwg_SMARTCENTERACTIONBODY_fields, sizeof (struct _dwg_object_SMARTCENTERACTIONBODY) },	/* 1736 */
-  { "SMARTCENTERACTIONBODYBASE", DWG_TYPE_SMARTCENTERACTIONBODYBASE /*(766)*/, _dwg_SMARTCENTERACTIONBODYBASE_fields, sizeof (struct _dwg_object_SMARTCENTERACTIONBODYBASE) },	/* 1737 */
-  { "SOLID", DWG_TYPE_SOLID /*(31)*/, _dwg_SOLID_fields, sizeof (struct _dwg_entity_SOLID) },	/* 1738 */
-  { "SOLID_BACKGROUND", DWG_TYPE_SOLID_BACKGROUND /*(767)*/, _dwg_SOLID_BACKGROUND_fields, sizeof (struct _dwg_object_SOLID_BACKGROUND) },	/* 1739 */
-  { "SORTENTSTABLE", DWG_TYPE_SORTENTSTABLE /*(768)*/, _dwg_SORTENTSTABLE_fields, sizeof (struct _dwg_object_SORTENTSTABLE) },	/* 1740 */
-  { "SPATIAL_FILTER", DWG_TYPE_SPATIAL_FILTER /*(769)*/, _dwg_SPATIAL_FILTER_fields, sizeof (struct _dwg_object_SPATIAL_FILTER) },	/* 1741 */
-  { "SPATIAL_INDEX", DWG_TYPE_SPATIAL_INDEX /*(770)*/, _dwg_SPATIAL_INDEX_fields, sizeof (struct _dwg_object_SPATIAL_INDEX) },	/* 1742 */
-  { "SPLINE", DWG_TYPE_SPLINE /*(36)*/, _dwg_SPLINE_fields, sizeof (struct _dwg_entity_SPLINE) },	/* 1743 */
-  { "STDPART2D", DWG_TYPE_STDPART2D /*(2222)*/, _dwg_STDPART2D_fields, sizeof (struct _dwg_entity_STDPART2D) },	/* 1744 */
-  { "STRETCHACTIONENTITY", DWG_TYPE_STRETCHACTIONENTITY /*(771)*/, NULL, 0 },	/* 1745 */
-  { "STYLE", DWG_TYPE_STYLE /*(53)*/, _dwg_STYLE_fields, sizeof (struct _dwg_object_STYLE) },	/* 1746 */
-  { "STYLE_CONTROL", DWG_TYPE_STYLE_CONTROL /*(52)*/, _dwg_STYLE_CONTROL_fields, sizeof (struct _dwg_object_STYLE_CONTROL) },	/* 1747 */
-  { "SUN", DWG_TYPE_SUN /*(772)*/, _dwg_SUN_fields, sizeof (struct _dwg_object_SUN) },	/* 1748 */
-  { "SUNSTUDY", DWG_TYPE_SUNSTUDY /*(773)*/, _dwg_SUNSTUDY_fields, sizeof (struct _dwg_object_SUNSTUDY) },	/* 1749 */
-  { "SWEPTSURFACE", DWG_TYPE_SWEPTSURFACE /*(774)*/, _dwg_SWEPTSURFACE_fields, sizeof (struct _dwg_entity_SWEPTSURFACE) },	/* 1750 */
-  { "SYMODELSPACEVIEWSELSET", DWG_TYPE_SYMODELSPACEVIEWSELSET /*(775)*/, _dwg_SYMODELSPACEVIEWSELSET_fields, sizeof (struct _dwg_object_SYMODELSPACEVIEWSELSET) },	/* 1751 */
-  { "SYNERGYBULLETIN", DWG_TYPE_SYNERGYBULLETIN /*(776)*/, _dwg_SYNERGYBULLETIN_fields, sizeof (struct _dwg_object_SYNERGYBULLETIN) },	/* 1752 */
-  { "SYNERGYMAPPINGS", DWG_TYPE_SYNERGYMAPPINGS /*(777)*/, _dwg_SYNERGYMAPPINGS_fields, sizeof (struct _dwg_object_SYNERGYMAPPINGS) },	/* 1753 */
-  { "SYSTEM_VAR_BASE", DWG_TYPE_SYSTEM_VAR_BASE /*(778)*/, _dwg_SYSTEM_VAR_BASE_fields, sizeof (struct _dwg_object_SYSTEM_VAR_BASE) },	/* 1754 */
-  { "TABLE", DWG_TYPE_TABLE /*(779)*/, _dwg_TABLE_fields, sizeof (struct _dwg_entity_TABLE) },	/* 1755 */
-  { "TABLECONTENT", DWG_TYPE_TABLECONTENT /*(780)*/, _dwg_TABLECONTENT_fields, sizeof (struct _dwg_object_TABLECONTENT) },	/* 1756 */
-  { "TABLEGEOMETRY", DWG_TYPE_TABLEGEOMETRY /*(781)*/, _dwg_TABLEGEOMETRY_fields, sizeof (struct _dwg_object_TABLEGEOMETRY) },	/* 1757 */
-  { "TABLESTYLE", DWG_TYPE_TABLESTYLE /*(782)*/, _dwg_TABLESTYLE_fields, sizeof (struct _dwg_object_TABLESTYLE) },	/* 1758 */
-  { "TCH_ARROW", DWG_TYPE_TCH_ARROW /*(2223)*/, NULL, 0 },	/* 1759 */
-  { "TCH_AXIS_LABEL", DWG_TYPE_TCH_AXIS_LABEL /*(2224)*/, NULL, 0 },	/* 1760 */
-  { "TCH_BLOCK_INSERT", DWG_TYPE_TCH_BLOCK_INSERT /*(2225)*/, NULL, 0 },	/* 1761 */
-  { "TCH_COLUMN", DWG_TYPE_TCH_COLUMN /*(2226)*/, NULL, 0 },	/* 1762 */
-  { "TCH_DBCONFIG", DWG_TYPE_TCH_DBCONFIG /*(2227)*/, NULL, 0 },	/* 1763 */
-  { "TCH_DIMENSION2", DWG_TYPE_TCH_DIMENSION2 /*(2228)*/, NULL, 0 },	/* 1764 */
-  { "TCH_DRAWINGINDEX", DWG_TYPE_TCH_DRAWINGINDEX /*(2229)*/, NULL, 0 },	/* 1765 */
-  { "TCH_HANDRAIL", DWG_TYPE_TCH_HANDRAIL /*(2230)*/, NULL, 0 },	/* 1766 */
-  { "TCH_LINESTAIR", DWG_TYPE_TCH_LINESTAIR /*(2231)*/, NULL, 0 },	/* 1767 */
-  { "TCH_OPENING", DWG_TYPE_TCH_OPENING /*(2232)*/, NULL, 0 },	/* 1768 */
-  { "TCH_RECTSTAIR", DWG_TYPE_TCH_RECTSTAIR /*(2233)*/, NULL, 0 },	/* 1769 */
-  { "TCH_SLAB", DWG_TYPE_TCH_SLAB /*(2234)*/, NULL, 0 },	/* 1770 */
-  { "TCH_SPACE", DWG_TYPE_TCH_SPACE /*(2235)*/, NULL, 0 },	/* 1771 */
-  { "TCH_TEXT", DWG_TYPE_TCH_TEXT /*(2236)*/, NULL, 0 },	/* 1772 */
-  { "TCH_WALL", DWG_TYPE_TCH_WALL /*(2237)*/, NULL, 0 },	/* 1773 */
-  { "TEXT", DWG_TYPE_TEXT /*(1)*/, _dwg_TEXT_fields, sizeof (struct _dwg_entity_TEXT) },	/* 1774 */
-  { "TEXTOBJECTCONTEXTDATA", DWG_TYPE_TEXTOBJECTCONTEXTDATA /*(783)*/, _dwg_TEXTOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_TEXTOBJECTCONTEXTDATA) },	/* 1775 */
-  { "TGrupoPuntos", DWG_TYPE_TGrupoPuntos /*(2238)*/, NULL, 0 },	/* 1776 */
-  { "TOLERANCE", DWG_TYPE_TOLERANCE /*(46)*/, _dwg_TOLERANCE_fields, sizeof (struct _dwg_entity_TOLERANCE) },	/* 1777 */
-  { "TRACE", DWG_TYPE_TRACE /*(32)*/, _dwg_TRACE_fields, sizeof (struct _dwg_entity_TRACE) },	/* 1778 */
-  { "TVDEVICEPROPERTIES", DWG_TYPE_TVDEVICEPROPERTIES /*(784)*/, _dwg_TVDEVICEPROPERTIES_fields, sizeof (struct _dwg_object_TVDEVICEPROPERTIES) },	/* 1779 */
-  { "UCS", DWG_TYPE_UCS /*(63)*/, _dwg_UCS_fields, sizeof (struct _dwg_object_UCS) },	/* 1780 */
-  { "UCS_CONTROL", DWG_TYPE_UCS_CONTROL /*(62)*/, _dwg_UCS_CONTROL_fields, sizeof (struct _dwg_object_UCS_CONTROL) },	/* 1781 */
-  { "UNKNOWN_ENT", DWG_TYPE_UNKNOWN_ENT /*(65534)*/, _dwg_UNKNOWN_ENT_fields, sizeof (struct _dwg_entity_UNKNOWN_ENT) },	/* 1782 */
-  { "UNKNOWN_OBJ", DWG_TYPE_UNKNOWN_OBJ /*(65535)*/, _dwg_UNKNOWN_OBJ_fields, sizeof (struct _dwg_object_UNKNOWN_OBJ) },	/* 1783 */
-  { "UNUSED", DWG_TYPE_UNUSED /*(0)*/, NULL, 0 },	/* 1784 */
-  { "VAACIMAGEINVENTORY", DWG_TYPE_VAACIMAGEINVENTORY /*(2239)*/, NULL, 0 },	/* 1785 */
-  { "VAACXREFPANELOBJECT", DWG_TYPE_VAACXREFPANELOBJECT /*(2240)*/, NULL, 0 },	/* 1786 */
-  { "VBA_PROJECT", DWG_TYPE_VBA_PROJECT /*(81)*/, _dwg_VBA_PROJECT_fields, sizeof (struct _dwg_object_VBA_PROJECT) },	/* 1787 */
-  { "VERTEX_2D", DWG_TYPE_VERTEX_2D /*(10)*/, _dwg_VERTEX_2D_fields, sizeof (struct _dwg_entity_VERTEX_2D) },	/* 1788 */
-  { "VERTEX_3D", DWG_TYPE_VERTEX_3D /*(11)*/, _dwg_VERTEX_3D_fields, sizeof (struct _dwg_entity_VERTEX_3D) },	/* 1789 */
-  { "VERTEX_MESH", DWG_TYPE_VERTEX_MESH /*(12)*/, _dwg_VERTEX_3D_fields, sizeof (struct _dwg_entity_VERTEX_3D) },	/* 1790 */
-  { "VERTEX_PFACE", DWG_TYPE_VERTEX_PFACE /*(13)*/, _dwg_VERTEX_3D_fields, sizeof (struct _dwg_entity_VERTEX_3D) },	/* 1791 */
-  { "VERTEX_PFACE_FACE", DWG_TYPE_VERTEX_PFACE_FACE /*(14)*/, _dwg_VERTEX_PFACE_FACE_fields, sizeof (struct _dwg_entity_VERTEX_PFACE_FACE) },	/* 1792 */
-  { "VIEW", DWG_TYPE_VIEW /*(61)*/, _dwg_VIEW_fields, sizeof (struct _dwg_object_VIEW) },	/* 1793 */
-  { "VIEWPORT", DWG_TYPE_VIEWPORT /*(34)*/, _dwg_VIEWPORT_fields, sizeof (struct _dwg_entity_VIEWPORT) },	/* 1794 */
-  { "VIEWREP", DWG_TYPE_VIEWREP /*(2241)*/, NULL, 0 },	/* 1795 */
-  { "VIEWREPBLOCKREFERENCE", DWG_TYPE_VIEWREPBLOCKREFERENCE /*(2242)*/, NULL, 0 },	/* 1796 */
-  { "VIEWREPCUTDEFINITION", DWG_TYPE_VIEWREPCUTDEFINITION /*(785)*/, _dwg_VIEWREPCUTDEFINITION_fields, sizeof (struct _dwg_object_VIEWREPCUTDEFINITION) },	/* 1797 */
-  { "VIEWREPDETAILDEFINITION", DWG_TYPE_VIEWREPDETAILDEFINITION /*(786)*/, _dwg_VIEWREPDETAILDEFINITION_fields, sizeof (struct _dwg_object_VIEWREPDETAILDEFINITION) },	/* 1798 */
-  { "VIEWREPFUSIONSOURCE", DWG_TYPE_VIEWREPFUSIONSOURCE /*(787)*/, _dwg_VIEWREPFUSIONSOURCE_fields, sizeof (struct _dwg_object_VIEWREPFUSIONSOURCE) },	/* 1799 */
-  { "VIEWREPIMAGE", DWG_TYPE_VIEWREPIMAGE /*(788)*/, _dwg_VIEWREPIMAGE_fields, sizeof (struct _dwg_entity_VIEWREPIMAGE) },	/* 1800 */
-  { "VIEWREPINVENTORSOURCE", DWG_TYPE_VIEWREPINVENTORSOURCE /*(789)*/, _dwg_VIEWREPINVENTORSOURCE_fields, sizeof (struct _dwg_object_VIEWREPINVENTORSOURCE) },	/* 1801 */
-  { "VIEWREPMODELPLANEDEF", DWG_TYPE_VIEWREPMODELPLANEDEF /*(790)*/, _dwg_VIEWREPMODELPLANEDEF_fields, sizeof (struct _dwg_object_VIEWREPMODELPLANEDEF) },	/* 1802 */
-  { "VIEWREPMODELSPACESOURCE", DWG_TYPE_VIEWREPMODELSPACESOURCE /*(791)*/, _dwg_VIEWREPMODELSPACESOURCE_fields, sizeof (struct _dwg_object_VIEWREPMODELSPACESOURCE) },	/* 1803 */
-  { "VIEWREPORIENTATION", DWG_TYPE_VIEWREPORIENTATION /*(792)*/, _dwg_VIEWREPORIENTATION_fields, sizeof (struct _dwg_object_VIEWREPORIENTATION) },	/* 1804 */
-  { "VIEWREPORIENTATIONDEF", DWG_TYPE_VIEWREPORIENTATIONDEF /*(793)*/, _dwg_VIEWREPORIENTATIONDEF_fields, sizeof (struct _dwg_object_VIEWREPORIENTATIONDEF) },	/* 1805 */
-  { "VIEWREPPROJECTIONDEF", DWG_TYPE_VIEWREPPROJECTIONDEF /*(794)*/, _dwg_VIEWREPPROJECTIONDEF_fields, sizeof (struct _dwg_object_VIEWREPPROJECTIONDEF) },	/* 1806 */
-  { "VIEWREPSECTIONDEFINITION", DWG_TYPE_VIEWREPSECTIONDEFINITION /*(795)*/, _dwg_VIEWREPSECTIONDEFINITION_fields, sizeof (struct _dwg_object_VIEWREPSECTIONDEFINITION) },	/* 1807 */
-  { "VIEWREPSOURCE", DWG_TYPE_VIEWREPSOURCE /*(796)*/, _dwg_VIEWREPSOURCE_fields, sizeof (struct _dwg_object_VIEWREPSOURCE) },	/* 1808 */
-  { "VIEWREPSOURCEMGR", DWG_TYPE_VIEWREPSOURCEMGR /*(797)*/, _dwg_VIEWREPSOURCEMGR_fields, sizeof (struct _dwg_object_VIEWREPSOURCEMGR) },	/* 1809 */
-  { "VIEWREPSTANDARD", DWG_TYPE_VIEWREPSTANDARD /*(798)*/, _dwg_VIEWREPSTANDARD_fields, sizeof (struct _dwg_object_VIEWREPSTANDARD) },	/* 1810 */
-  { "VIEW_CONTROL", DWG_TYPE_VIEW_CONTROL /*(60)*/, _dwg_VIEW_CONTROL_fields, sizeof (struct _dwg_object_VIEW_CONTROL) },	/* 1811 */
-  { "VISIBILITYGRIPENTITY", DWG_TYPE_VISIBILITYGRIPENTITY /*(799)*/, _dwg_VISIBILITYGRIPENTITY_fields, sizeof (struct _dwg_entity_VISIBILITYGRIPENTITY) },	/* 1812 */
-  { "VISIBILITYPARAMETERENTITY", DWG_TYPE_VISIBILITYPARAMETERENTITY /*(800)*/, _dwg_VISIBILITYPARAMETERENTITY_fields, sizeof (struct _dwg_entity_VISIBILITYPARAMETERENTITY) },	/* 1813 */
-  { "VISUALSTYLE", DWG_TYPE_VISUALSTYLE /*(801)*/, _dwg_VISUALSTYLE_fields, sizeof (struct _dwg_object_VISUALSTYLE) },	/* 1814 */
-  { "VPORT", DWG_TYPE_VPORT /*(65)*/, _dwg_VPORT_fields, sizeof (struct _dwg_object_VPORT) },	/* 1815 */
-  { "VPORT_CONTROL", DWG_TYPE_VPORT_CONTROL /*(64)*/, _dwg_VPORT_CONTROL_fields, sizeof (struct _dwg_object_VPORT_CONTROL) },	/* 1816 */
-  { "VX_CONTROL", DWG_TYPE_VX_CONTROL /*(70)*/, _dwg_VX_CONTROL_fields, sizeof (struct _dwg_object_VX_CONTROL) },	/* 1817 */
-  { "VX_TABLE_RECORD", DWG_TYPE_VX_TABLE_RECORD /*(71)*/, _dwg_VX_TABLE_RECORD_fields, sizeof (struct _dwg_object_VX_TABLE_RECORD) },	/* 1818 */
-  { "WIPEOUT", DWG_TYPE_WIPEOUT /*(802)*/, _dwg_WIPEOUT_fields, sizeof (struct _dwg_entity_WIPEOUT) },	/* 1819 */
-  { "WIPEOUTVARIABLES", DWG_TYPE_WIPEOUTVARIABLES /*(803)*/, _dwg_WIPEOUTVARIABLES_fields, sizeof (struct _dwg_object_WIPEOUTVARIABLES) },	/* 1820 */
-  { "XLINE", DWG_TYPE_XLINE /*(41)*/, _dwg_RAY_fields, sizeof (struct _dwg_entity_RAY) },	/* 1821 */
-  { "XRECORD", DWG_TYPE_XRECORD /*(79)*/, _dwg_XRECORD_fields, sizeof (struct _dwg_object_XRECORD) },	/* 1822 */
-  { "XREFPANELOBJECT", DWG_TYPE_XREFPANELOBJECT /*(804)*/, NULL, 0 },	/* 1823 */
-  { "XYGRIPENTITY", DWG_TYPE_XYGRIPENTITY /*(811)*/, _dwg_XYGRIPENTITY_fields, sizeof (struct _dwg_entity_XYGRIPENTITY) },	/* 1824 */
-  { "XYPARAMETERENTITY", DWG_TYPE_XYPARAMETERENTITY /*(805)*/, _dwg_XYPARAMETERENTITY_fields, sizeof (struct _dwg_entity_XYPARAMETERENTITY) },	/* 1825 */
+  { "ASSOCCOORDSYSTEMACTIONPARAM", DWG_TYPE_ASSOCCOORDSYSTEMACTIONPARAM /*(566)*/, _dwg_ASSOCCOORDSYSTEMACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM) },	/* 1428 */
+  { "ASSOCDEPENDENCY", DWG_TYPE_ASSOCDEPENDENCY /*(567)*/, _dwg_ASSOCDEPENDENCY_fields, sizeof (struct _dwg_object_ASSOCDEPENDENCY) },	/* 1429 */
+  { "ASSOCDIMDEPENDENCYBODY", DWG_TYPE_ASSOCDIMDEPENDENCYBODY /*(568)*/, _dwg_ASSOCDIMDEPENDENCYBODY_fields, sizeof (struct _dwg_object_ASSOCDIMDEPENDENCYBODY) },	/* 1430 */
+  { "ASSOCEDGEACTIONPARAM", DWG_TYPE_ASSOCEDGEACTIONPARAM /*(569)*/, _dwg_ASSOCEDGEACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCEDGEACTIONPARAM) },	/* 1431 */
+  { "ASSOCEDGECHAMFERACTIONBODY", DWG_TYPE_ASSOCEDGECHAMFERACTIONBODY /*(570)*/, _dwg_ASSOCEDGECHAMFERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEDGECHAMFERACTIONBODY) },	/* 1432 */
+  { "ASSOCEDGEFILLETACTIONBODY", DWG_TYPE_ASSOCEDGEFILLETACTIONBODY /*(571)*/, _dwg_ASSOCEDGEFILLETACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEDGEFILLETACTIONBODY) },	/* 1433 */
+  { "ASSOCEXTENDSURFACEACTIONBODY", DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY /*(572)*/, _dwg_ASSOCEXTENDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEXTENDSURFACEACTIONBODY) },	/* 1434 */
+  { "ASSOCEXTERNALPERSSUBENTIDHOLDER", DWG_TYPE_ASSOCEXTERNALPERSSUBENTIDHOLDER /*(573)*/, _dwg_ASSOCEXTERNALPERSSUBENTIDHOLDER_fields, sizeof (struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER) },	/* 1435 */
+  { "ASSOCEXTRUDEDSURFACEACTIONBODY", DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY /*(574)*/, _dwg_ASSOCEXTRUDEDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCEXTRUDEDSURFACEACTIONBODY) },	/* 1436 */
+  { "ASSOCFACEACTIONPARAM", DWG_TYPE_ASSOCFACEACTIONPARAM /*(575)*/, _dwg_ASSOCFACEACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCFACEACTIONPARAM) },	/* 1437 */
+  { "ASSOCFDMLEADERACTIONBODY", DWG_TYPE_ASSOCFDMLEADERACTIONBODY /*(576)*/, _dwg_ASSOCFDMLEADERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCFDMLEADERACTIONBODY) },	/* 1438 */
+  { "ASSOCFILLETSURFACEACTIONBODY", DWG_TYPE_ASSOCFILLETSURFACEACTIONBODY /*(577)*/, _dwg_ASSOCFILLETSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCFILLETSURFACEACTIONBODY) },	/* 1439 */
+  { "ASSOCGEOMDEPENDENCY", DWG_TYPE_ASSOCGEOMDEPENDENCY /*(578)*/, _dwg_ASSOCGEOMDEPENDENCY_fields, sizeof (struct _dwg_object_ASSOCGEOMDEPENDENCY) },	/* 1440 */
+  { "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY", DWG_TYPE_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY /*(2182)*/, _dwg_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY) },	/* 1441 */
+  { "ASSOCINVENTORPERSSUBENTIDMANAGER", DWG_TYPE_ASSOCINVENTORPERSSUBENTIDMANAGER /*(2183)*/, _dwg_ASSOCINVENTORPERSSUBENTIDMANAGER_fields, sizeof (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER) },	/* 1442 */
+  { "ASSOCLOFTEDSURFACEACTIONBODY", DWG_TYPE_ASSOCLOFTEDSURFACEACTIONBODY /*(579)*/, _dwg_ASSOCLOFTEDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCLOFTEDSURFACEACTIONBODY) },	/* 1443 */
+  { "ASSOCMLEADERACTIONBODY", DWG_TYPE_ASSOCMLEADERACTIONBODY /*(580)*/, _dwg_ASSOCMLEADERACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCMLEADERACTIONBODY) },	/* 1444 */
+  { "ASSOCNETWORK", DWG_TYPE_ASSOCNETWORK /*(581)*/, _dwg_ASSOCNETWORK_fields, sizeof (struct _dwg_object_ASSOCNETWORK) },	/* 1445 */
+  { "ASSOCNETWORKSURFACEACTIONBODY", DWG_TYPE_ASSOCNETWORKSURFACEACTIONBODY /*(582)*/, _dwg_ASSOCNETWORKSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCNETWORKSURFACEACTIONBODY) },	/* 1446 */
+  { "ASSOCOBJECTACTIONPARAM", DWG_TYPE_ASSOCOBJECTACTIONPARAM /*(583)*/, _dwg_ASSOCOBJECTACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCOBJECTACTIONPARAM) },	/* 1447 */
+  { "ASSOCOFFSETSURFACEACTIONBODY", DWG_TYPE_ASSOCOFFSETSURFACEACTIONBODY /*(584)*/, _dwg_ASSOCOFFSETSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCOFFSETSURFACEACTIONBODY) },	/* 1448 */
+  { "ASSOCORDINATEDIMACTIONBODY", DWG_TYPE_ASSOCORDINATEDIMACTIONBODY /*(585)*/, _dwg_ASSOCORDINATEDIMACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCORDINATEDIMACTIONBODY) },	/* 1449 */
+  { "ASSOCOSNAPPOINTREFACTIONPARAM", DWG_TYPE_ASSOCOSNAPPOINTREFACTIONPARAM /*(586)*/, _dwg_ASSOCOSNAPPOINTREFACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCOSNAPPOINTREFACTIONPARAM) },	/* 1450 */
+  { "ASSOCPARTSLISTACTIONBODY", DWG_TYPE_ASSOCPARTSLISTACTIONBODY /*(587)*/, _dwg_ASSOCPARTSLISTACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPARTSLISTACTIONBODY) },	/* 1451 */
+  { "ASSOCPATCHSURFACEACTIONBODY", DWG_TYPE_ASSOCPATCHSURFACEACTIONBODY /*(588)*/, _dwg_ASSOCPATCHSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPATCHSURFACEACTIONBODY) },	/* 1452 */
+  { "ASSOCPATHACTIONPARAM", DWG_TYPE_ASSOCPATHACTIONPARAM /*(589)*/, _dwg_ASSOCPATHACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCPATHACTIONPARAM) },	/* 1453 */
+  { "ASSOCPERSSUBENTMANAGER", DWG_TYPE_ASSOCPERSSUBENTMANAGER /*(590)*/, _dwg_ASSOCPERSSUBENTMANAGER_fields, sizeof (struct _dwg_object_ASSOCPERSSUBENTMANAGER) },	/* 1454 */
+  { "ASSOCPLANESURFACEACTIONBODY", DWG_TYPE_ASSOCPLANESURFACEACTIONBODY /*(591)*/, _dwg_ASSOCPLANESURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPLANESURFACEACTIONBODY) },	/* 1455 */
+  { "ASSOCPOINTREFACTIONPARAM", DWG_TYPE_ASSOCPOINTREFACTIONPARAM /*(592)*/, _dwg_ASSOCPOINTREFACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCPOINTREFACTIONPARAM) },	/* 1456 */
+  { "ASSOCPOSITIONENTITYACTIONBODY", DWG_TYPE_ASSOCPOSITIONENTITYACTIONBODY /*(2184)*/, _dwg_ASSOCPOSITIONENTITYACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY) },	/* 1457 */
+  { "ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER", DWG_TYPE_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER /*(2185)*/, _dwg_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER_fields, sizeof (struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER) },	/* 1458 */
+  { "ASSOCREFTABLEACTIONBODY", DWG_TYPE_ASSOCREFTABLEACTIONBODY /*(593)*/, _dwg_ASSOCREFTABLEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCREFTABLEACTIONBODY) },	/* 1459 */
+  { "ASSOCRESTOREENTITYSTATEACTIONBODY", DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY /*(594)*/, _dwg_ASSOCRESTOREENTITYSTATEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCRESTOREENTITYSTATEACTIONBODY) },	/* 1460 */
+  { "ASSOCREVOLVEDSURFACEACTIONBODY", DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY /*(595)*/, _dwg_ASSOCREVOLVEDSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCREVOLVEDSURFACEACTIONBODY) },	/* 1461 */
+  { "ASSOCROTATEDDIMACTIONBODY", DWG_TYPE_ASSOCROTATEDDIMACTIONBODY /*(596)*/, _dwg_ASSOCROTATEDDIMACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCROTATEDDIMACTIONBODY) },	/* 1462 */
+  { "ASSOCSWEPTSURFACEACTIONBODY", DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY /*(597)*/, _dwg_ASSOCSWEPTSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCSWEPTSURFACEACTIONBODY) },	/* 1463 */
+  { "ASSOCTRIMMINGBODYACTIONPARAM", DWG_TYPE_ASSOCTRIMMINGBODYACTIONPARAM /*(598)*/, _dwg_ASSOCTRIMMINGBODYACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM) },	/* 1464 */
+  { "ASSOCTRIMMINGPATHACTIONPARAM", DWG_TYPE_ASSOCTRIMMINGPATHACTIONPARAM /*(599)*/, _dwg_ASSOCTRIMMINGPATHACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM) },	/* 1465 */
+  { "ASSOCTRIMSURFACEACTIONBODY", DWG_TYPE_ASSOCTRIMSURFACEACTIONBODY /*(600)*/, _dwg_ASSOCTRIMSURFACEACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCTRIMSURFACEACTIONBODY) },	/* 1466 */
+  { "ASSOCVALUEDEPENDENCY", DWG_TYPE_ASSOCVALUEDEPENDENCY /*(601)*/, _dwg_ASSOCVALUEDEPENDENCY_fields, sizeof (struct _dwg_object_ASSOCVALUEDEPENDENCY) },	/* 1467 */
+  { "ASSOCVARIABLE", DWG_TYPE_ASSOCVARIABLE /*(602)*/, _dwg_ASSOCVARIABLE_fields, sizeof (struct _dwg_object_ASSOCVARIABLE) },	/* 1468 */
+  { "ASSOCVERTEXACTIONPARAM", DWG_TYPE_ASSOCVERTEXACTIONPARAM /*(603)*/, _dwg_ASSOCVERTEXACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVERTEXACTIONPARAM) },	/* 1469 */
+  { "ASSOCVIEWBORDERACTIONPARAM", DWG_TYPE_ASSOCVIEWBORDERACTIONPARAM /*(604)*/, _dwg_ASSOCVIEWBORDERACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWBORDERACTIONPARAM) },	/* 1470 */
+  { "ASSOCVIEWLABELACTIONPARAM", DWG_TYPE_ASSOCVIEWLABELACTIONPARAM /*(605)*/, _dwg_ASSOCVIEWLABELACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWLABELACTIONPARAM) },	/* 1471 */
+  { "ASSOCVIEWREPACTIONBODY", DWG_TYPE_ASSOCVIEWREPACTIONBODY /*(606)*/, _dwg_ASSOCVIEWREPACTIONBODY_fields, sizeof (struct _dwg_object_ASSOCVIEWREPACTIONBODY) },	/* 1472 */
+  { "ASSOCVIEWREPACTIONPARAM", DWG_TYPE_ASSOCVIEWREPACTIONPARAM /*(607)*/, _dwg_ASSOCVIEWREPACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWREPACTIONPARAM) },	/* 1473 */
+  { "ASSOCVIEWREPHATCHACTIONPARAM", DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM /*(608)*/, _dwg_ASSOCVIEWREPHATCHACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWREPHATCHACTIONPARAM) },	/* 1474 */
+  { "ASSOCVIEWREPHATCHMANAGER", DWG_TYPE_ASSOCVIEWREPHATCHMANAGER /*(609)*/, _dwg_ASSOCVIEWREPHATCHMANAGER_fields, sizeof (struct _dwg_object_ASSOCVIEWREPHATCHMANAGER) },	/* 1475 */
+  { "ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER", DWG_TYPE_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER /*(610)*/, _dwg_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER_fields, sizeof (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER) },	/* 1476 */
+  { "ASSOCVIEWSTYLEACTIONPARAM", DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM /*(611)*/, _dwg_ASSOCVIEWSTYLEACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWSTYLEACTIONPARAM) },	/* 1477 */
+  { "ASSOCVIEWSYMBOLACTIONPARAM", DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM /*(612)*/, _dwg_ASSOCVIEWSYMBOLACTIONPARAM_fields, sizeof (struct _dwg_object_ASSOCVIEWSYMBOLACTIONPARAM) },	/* 1478 */
+  { "ATTDEF", DWG_TYPE_ATTDEF /*(3)*/, _dwg_ATTDEF_fields, sizeof (struct _dwg_entity_ATTDEF) },	/* 1479 */
+  { "ATTRIB", DWG_TYPE_ATTRIB /*(2)*/, _dwg_ATTRIB_fields, sizeof (struct _dwg_entity_ATTRIB) },	/* 1480 */
+  { "BASEPOINTPARAMETERENTITY", DWG_TYPE_BASEPOINTPARAMETERENTITY /*(613)*/, _dwg_BASEPOINTPARAMETERENTITY_fields, sizeof (struct _dwg_entity_BASEPOINTPARAMETERENTITY) },	/* 1481 */
+  { "BINRECORD", DWG_TYPE_BINRECORD /*(2186)*/, NULL, 0 },	/* 1482 */
+  { "BLKREFOBJECTCONTEXTDATA", DWG_TYPE_BLKREFOBJECTCONTEXTDATA /*(614)*/, _dwg_BLKREFOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_BLKREFOBJECTCONTEXTDATA) },	/* 1483 */
+  { "BLOCK", DWG_TYPE_BLOCK /*(4)*/, _dwg_BLOCK_fields, sizeof (struct _dwg_entity_BLOCK) },	/* 1484 */
+  { "BLOCKALIGNEDCONSTRAINTPARAMETER", DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER /*(615)*/, _dwg_BLOCKALIGNEDCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKALIGNEDCONSTRAINTPARAMETER) },	/* 1485 */
+  { "BLOCKALIGNMENTGRIP", DWG_TYPE_BLOCKALIGNMENTGRIP /*(616)*/, _dwg_BLOCKALIGNMENTGRIP_fields, sizeof (struct _dwg_object_BLOCKALIGNMENTGRIP) },	/* 1486 */
+  { "BLOCKALIGNMENTPARAMETER", DWG_TYPE_BLOCKALIGNMENTPARAMETER /*(617)*/, _dwg_BLOCKALIGNMENTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKALIGNMENTPARAMETER) },	/* 1487 */
+  { "BLOCKANGULARCONSTRAINTPARAMETER", DWG_TYPE_BLOCKANGULARCONSTRAINTPARAMETER /*(618)*/, _dwg_BLOCKANGULARCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKANGULARCONSTRAINTPARAMETER) },	/* 1488 */
+  { "BLOCKARRAYACTION", DWG_TYPE_BLOCKARRAYACTION /*(619)*/, _dwg_BLOCKARRAYACTION_fields, sizeof (struct _dwg_object_BLOCKARRAYACTION) },	/* 1489 */
+  { "BLOCKBASEPOINTPARAMETER", DWG_TYPE_BLOCKBASEPOINTPARAMETER /*(620)*/, _dwg_BLOCKBASEPOINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKBASEPOINTPARAMETER) },	/* 1490 */
+  { "BLOCKDIAMETRICCONSTRAINTPARAMETER", DWG_TYPE_BLOCKDIAMETRICCONSTRAINTPARAMETER /*(621)*/, _dwg_BLOCKDIAMETRICCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKDIAMETRICCONSTRAINTPARAMETER) },	/* 1491 */
+  { "BLOCKFLIPACTION", DWG_TYPE_BLOCKFLIPACTION /*(622)*/, _dwg_BLOCKFLIPACTION_fields, sizeof (struct _dwg_object_BLOCKFLIPACTION) },	/* 1492 */
+  { "BLOCKFLIPGRIP", DWG_TYPE_BLOCKFLIPGRIP /*(623)*/, _dwg_BLOCKFLIPGRIP_fields, sizeof (struct _dwg_object_BLOCKFLIPGRIP) },	/* 1493 */
+  { "BLOCKFLIPPARAMETER", DWG_TYPE_BLOCKFLIPPARAMETER /*(624)*/, _dwg_BLOCKFLIPPARAMETER_fields, sizeof (struct _dwg_object_BLOCKFLIPPARAMETER) },	/* 1494 */
+  { "BLOCKGRIPLOCATIONCOMPONENT", DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT /*(625)*/, _dwg_BLOCKGRIPLOCATIONCOMPONENT_fields, sizeof (struct _dwg_object_BLOCKGRIPLOCATIONCOMPONENT) },	/* 1495 */
+  { "BLOCKHORIZONTALCONSTRAINTPARAMETER", DWG_TYPE_BLOCKHORIZONTALCONSTRAINTPARAMETER /*(626)*/, _dwg_BLOCKHORIZONTALCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKHORIZONTALCONSTRAINTPARAMETER) },	/* 1496 */
+  { "BLOCKLINEARCONSTRAINTPARAMETER", DWG_TYPE_BLOCKLINEARCONSTRAINTPARAMETER /*(627)*/, _dwg_BLOCKLINEARCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKLINEARCONSTRAINTPARAMETER) },	/* 1497 */
+  { "BLOCKLINEARGRIP", DWG_TYPE_BLOCKLINEARGRIP /*(628)*/, _dwg_BLOCKLINEARGRIP_fields, sizeof (struct _dwg_object_BLOCKLINEARGRIP) },	/* 1498 */
+  { "BLOCKLINEARPARAMETER", DWG_TYPE_BLOCKLINEARPARAMETER /*(629)*/, _dwg_BLOCKLINEARPARAMETER_fields, sizeof (struct _dwg_object_BLOCKLINEARPARAMETER) },	/* 1499 */
+  { "BLOCKLOOKUPACTION", DWG_TYPE_BLOCKLOOKUPACTION /*(630)*/, _dwg_BLOCKLOOKUPACTION_fields, sizeof (struct _dwg_object_BLOCKLOOKUPACTION) },	/* 1500 */
+  { "BLOCKLOOKUPGRIP", DWG_TYPE_BLOCKLOOKUPGRIP /*(631)*/, _dwg_BLOCKLOOKUPGRIP_fields, sizeof (struct _dwg_object_BLOCKLOOKUPGRIP) },	/* 1501 */
+  { "BLOCKLOOKUPPARAMETER", DWG_TYPE_BLOCKLOOKUPPARAMETER /*(632)*/, _dwg_BLOCKLOOKUPPARAMETER_fields, sizeof (struct _dwg_object_BLOCKLOOKUPPARAMETER) },	/* 1502 */
+  { "BLOCKMOVEACTION", DWG_TYPE_BLOCKMOVEACTION /*(633)*/, _dwg_BLOCKMOVEACTION_fields, sizeof (struct _dwg_object_BLOCKMOVEACTION) },	/* 1503 */
+  { "BLOCKPARAMDEPENDENCYBODY", DWG_TYPE_BLOCKPARAMDEPENDENCYBODY /*(634)*/, _dwg_BLOCKPARAMDEPENDENCYBODY_fields, sizeof (struct _dwg_object_BLOCKPARAMDEPENDENCYBODY) },	/* 1504 */
+  { "BLOCKPOINTPARAMETER", DWG_TYPE_BLOCKPOINTPARAMETER /*(635)*/, _dwg_BLOCKPOINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKPOINTPARAMETER) },	/* 1505 */
+  { "BLOCKPOLARGRIP", DWG_TYPE_BLOCKPOLARGRIP /*(636)*/, _dwg_BLOCKPOLARGRIP_fields, sizeof (struct _dwg_object_BLOCKPOLARGRIP) },	/* 1506 */
+  { "BLOCKPOLARPARAMETER", DWG_TYPE_BLOCKPOLARPARAMETER /*(637)*/, _dwg_BLOCKPOLARPARAMETER_fields, sizeof (struct _dwg_object_BLOCKPOLARPARAMETER) },	/* 1507 */
+  { "BLOCKPOLARSTRETCHACTION", DWG_TYPE_BLOCKPOLARSTRETCHACTION /*(638)*/, _dwg_BLOCKPOLARSTRETCHACTION_fields, sizeof (struct _dwg_object_BLOCKPOLARSTRETCHACTION) },	/* 1508 */
+  { "BLOCKPROPERTIESTABLE", DWG_TYPE_BLOCKPROPERTIESTABLE /*(639)*/, _dwg_BLOCKPROPERTIESTABLE_fields, sizeof (struct _dwg_object_BLOCKPROPERTIESTABLE) },	/* 1509 */
+  { "BLOCKPROPERTIESTABLEGRIP", DWG_TYPE_BLOCKPROPERTIESTABLEGRIP /*(640)*/, _dwg_BLOCKPROPERTIESTABLEGRIP_fields, sizeof (struct _dwg_object_BLOCKPROPERTIESTABLEGRIP) },	/* 1510 */
+  { "BLOCKRADIALCONSTRAINTPARAMETER", DWG_TYPE_BLOCKRADIALCONSTRAINTPARAMETER /*(641)*/, _dwg_BLOCKRADIALCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKRADIALCONSTRAINTPARAMETER) },	/* 1511 */
+  { "BLOCKREPRESENTATION", DWG_TYPE_BLOCKREPRESENTATION /*(642)*/, _dwg_BLOCKREPRESENTATION_fields, sizeof (struct _dwg_object_BLOCKREPRESENTATION) },	/* 1512 */
+  { "BLOCKROTATEACTION", DWG_TYPE_BLOCKROTATEACTION /*(643)*/, _dwg_BLOCKROTATEACTION_fields, sizeof (struct _dwg_object_BLOCKROTATEACTION) },	/* 1513 */
+  { "BLOCKROTATIONGRIP", DWG_TYPE_BLOCKROTATIONGRIP /*(644)*/, _dwg_BLOCKROTATIONGRIP_fields, sizeof (struct _dwg_object_BLOCKROTATIONGRIP) },	/* 1514 */
+  { "BLOCKROTATIONPARAMETER", DWG_TYPE_BLOCKROTATIONPARAMETER /*(645)*/, _dwg_BLOCKROTATIONPARAMETER_fields, sizeof (struct _dwg_object_BLOCKROTATIONPARAMETER) },	/* 1515 */
+  { "BLOCKSCALEACTION", DWG_TYPE_BLOCKSCALEACTION /*(646)*/, _dwg_BLOCKSCALEACTION_fields, sizeof (struct _dwg_object_BLOCKSCALEACTION) },	/* 1516 */
+  { "BLOCKSTRETCHACTION", DWG_TYPE_BLOCKSTRETCHACTION /*(647)*/, _dwg_BLOCKSTRETCHACTION_fields, sizeof (struct _dwg_object_BLOCKSTRETCHACTION) },	/* 1517 */
+  { "BLOCKUSERPARAMETER", DWG_TYPE_BLOCKUSERPARAMETER /*(648)*/, _dwg_BLOCKUSERPARAMETER_fields, sizeof (struct _dwg_object_BLOCKUSERPARAMETER) },	/* 1518 */
+  { "BLOCKVERTICALCONSTRAINTPARAMETER", DWG_TYPE_BLOCKVERTICALCONSTRAINTPARAMETER /*(649)*/, _dwg_BLOCKVERTICALCONSTRAINTPARAMETER_fields, sizeof (struct _dwg_object_BLOCKVERTICALCONSTRAINTPARAMETER) },	/* 1519 */
+  { "BLOCKVISIBILITYGRIP", DWG_TYPE_BLOCKVISIBILITYGRIP /*(650)*/, _dwg_BLOCKVISIBILITYGRIP_fields, sizeof (struct _dwg_object_BLOCKVISIBILITYGRIP) },	/* 1520 */
+  { "BLOCKVISIBILITYPARAMETER", DWG_TYPE_BLOCKVISIBILITYPARAMETER /*(651)*/, _dwg_BLOCKVISIBILITYPARAMETER_fields, sizeof (struct _dwg_object_BLOCKVISIBILITYPARAMETER) },	/* 1521 */
+  { "BLOCKXYGRIP", DWG_TYPE_BLOCKXYGRIP /*(652)*/, _dwg_BLOCKXYGRIP_fields, sizeof (struct _dwg_object_BLOCKXYGRIP) },	/* 1522 */
+  { "BLOCKXYPARAMETER", DWG_TYPE_BLOCKXYPARAMETER /*(653)*/, _dwg_BLOCKXYPARAMETER_fields, sizeof (struct _dwg_object_BLOCKXYPARAMETER) },	/* 1523 */
+  { "BLOCK_CONTROL", DWG_TYPE_BLOCK_CONTROL /*(48)*/, _dwg_BLOCK_CONTROL_fields, sizeof (struct _dwg_object_BLOCK_CONTROL) },	/* 1524 */
+  { "BLOCK_HEADER", DWG_TYPE_BLOCK_HEADER /*(49)*/, _dwg_BLOCK_HEADER_fields, sizeof (struct _dwg_object_BLOCK_HEADER) },	/* 1525 */
+  { "BODY", DWG_TYPE_BODY /*(39)*/, _dwg_3DSOLID_fields, sizeof (struct _dwg_entity_3DSOLID) },	/* 1526 */
+  { "BREAKDATA", DWG_TYPE_BREAKDATA /*(815)*/, _dwg_BREAKDATA_fields, sizeof (struct _dwg_object_BREAKDATA) },	/* 1527 */
+  { "BREAKPOINTREF", DWG_TYPE_BREAKPOINTREF /*(816)*/, _dwg_BREAKPOINTREF_fields, sizeof (struct _dwg_object_BREAKPOINTREF) },	/* 1528 */
+  { "CAMERA", DWG_TYPE_CAMERA /*(654)*/, _dwg_CAMERA_fields, sizeof (struct _dwg_entity_CAMERA) },	/* 1529 */
+  { "CAMSCATALOGAPPOBJECT", DWG_TYPE_CAMSCATALOGAPPOBJECT /*(2187)*/, NULL, 0 },	/* 1530 */
+  { "CAMSSTRUCTBTNSTATE", DWG_TYPE_CAMSSTRUCTBTNSTATE /*(2188)*/, _dwg_CAMSSTRUCTBTNSTATE_fields, sizeof (struct _dwg_object_CAMSSTRUCTBTNSTATE) },	/* 1531 */
+  { "CATALOGSTATE", DWG_TYPE_CATALOGSTATE /*(2189)*/, NULL, 0 },	/* 1532 */
+  { "CBROWSERAPPOBJECT", DWG_TYPE_CBROWSERAPPOBJECT /*(2190)*/, NULL, 0 },	/* 1533 */
+  { "CELLSTYLEMAP", DWG_TYPE_CELLSTYLEMAP /*(655)*/, _dwg_CELLSTYLEMAP_fields, sizeof (struct _dwg_object_CELLSTYLEMAP) },	/* 1534 */
+  { "CENTERLINEACTIONBODY", DWG_TYPE_CENTERLINEACTIONBODY /*(656)*/, _dwg_CENTERLINEACTIONBODY_fields, sizeof (struct _dwg_object_CENTERLINEACTIONBODY) },	/* 1535 */
+  { "CENTERMARKACTIONBODY", DWG_TYPE_CENTERMARKACTIONBODY /*(657)*/, _dwg_CENTERMARKACTIONBODY_fields, sizeof (struct _dwg_object_CENTERMARKACTIONBODY) },	/* 1536 */
+  { "CENTERMARKPATTERNACTIONBODY", DWG_TYPE_CENTERMARKPATTERNACTIONBODY /*(658)*/, _dwg_CENTERMARKPATTERNACTIONBODY_fields, sizeof (struct _dwg_object_CENTERMARKPATTERNACTIONBODY) },	/* 1537 */
+  { "CIRCLE", DWG_TYPE_CIRCLE /*(18)*/, _dwg_CIRCLE_fields, sizeof (struct _dwg_entity_CIRCLE) },	/* 1538 */
+  { "CONTEXTDATAMANAGER", DWG_TYPE_CONTEXTDATAMANAGER /*(659)*/, _dwg_CONTEXTDATAMANAGER_fields, sizeof (struct _dwg_object_CONTEXTDATAMANAGER) },	/* 1539 */
+  { "CSACDOCUMENTOPTIONS", DWG_TYPE_CSACDOCUMENTOPTIONS /*(660)*/, _dwg_CSACDOCUMENTOPTIONS_fields, sizeof (struct _dwg_object_CSACDOCUMENTOPTIONS) },	/* 1540 */
+  { "CURVEPATH", DWG_TYPE_CURVEPATH /*(661)*/, _dwg_CURVEPATH_fields, sizeof (struct _dwg_object_CURVEPATH) },	/* 1541 */
+  { "DATALINK", DWG_TYPE_DATALINK /*(662)*/, _dwg_DATALINK_fields, sizeof (struct _dwg_object_DATALINK) },	/* 1542 */
+  { "DATATABLE", DWG_TYPE_DATATABLE /*(663)*/, _dwg_DATATABLE_fields, sizeof (struct _dwg_object_DATATABLE) },	/* 1543 */
+  { "DBCOLOR", DWG_TYPE_DBCOLOR /*(664)*/, _dwg_DBCOLOR_fields, sizeof (struct _dwg_object_DBCOLOR) },	/* 1544 */
+  { "DEPMGR", DWG_TYPE_DEPMGR /*(2191)*/, NULL, 0 },	/* 1545 */
+  { "DETAILBOUNDARY", DWG_TYPE_DETAILBOUNDARY /*(665)*/, _dwg_DETAILBOUNDARY_fields, sizeof (struct _dwg_entity_DETAILBOUNDARY) },	/* 1546 */
+  { "DETAILVIEWSTYLE", DWG_TYPE_DETAILVIEWSTYLE /*(666)*/, _dwg_DETAILVIEWSTYLE_fields, sizeof (struct _dwg_object_DETAILVIEWSTYLE) },	/* 1547 */
+  { "DGNDEFINITION", DWG_TYPE_DGNDEFINITION /*(667)*/, _dwg_UNDERLAYDEFINITION_fields, sizeof (Dwg_Object_DGNDEFINITION) },	/* 1548 */
+  { "DGNUNDERLAY", DWG_TYPE_DGNUNDERLAY /*(668)*/, _dwg_UNDERLAY_fields, sizeof (Dwg_Entity_DGNUNDERLAY) },	/* 1549 */
+  { "DICTIONARY", DWG_TYPE_DICTIONARY /*(42)*/, _dwg_DICTIONARY_fields, sizeof (struct _dwg_object_DICTIONARY) },	/* 1550 */
+  { "DICTIONARYVAR", DWG_TYPE_DICTIONARYVAR /*(669)*/, _dwg_DICTIONARYVAR_fields, sizeof (struct _dwg_object_DICTIONARYVAR) },	/* 1551 */
+  { "DICTIONARYWDFLT", DWG_TYPE_DICTIONARYWDFLT /*(670)*/, _dwg_DICTIONARYWDFLT_fields, sizeof (struct _dwg_object_DICTIONARYWDFLT) },	/* 1552 */
+  { "DIMASSOC", DWG_TYPE_DIMASSOC /*(671)*/, _dwg_DIMASSOC_fields, sizeof (struct _dwg_object_DIMASSOC) },	/* 1553 */
+  { "DIMENSION_ALIGNED", DWG_TYPE_DIMENSION_ALIGNED /*(22)*/, _dwg_DIMENSION_ALIGNED_fields, sizeof (struct _dwg_entity_DIMENSION_ALIGNED) },	/* 1554 */
+  { "DIMENSION_ANG2LN", DWG_TYPE_DIMENSION_ANG2LN /*(24)*/, _dwg_DIMENSION_ANG2LN_fields, sizeof (struct _dwg_entity_DIMENSION_ANG2LN) },	/* 1555 */
+  { "DIMENSION_ANG3PT", DWG_TYPE_DIMENSION_ANG3PT /*(23)*/, _dwg_DIMENSION_ANG3PT_fields, sizeof (struct _dwg_entity_DIMENSION_ANG3PT) },	/* 1556 */
+  { "DIMENSION_DIAMETER", DWG_TYPE_DIMENSION_DIAMETER /*(26)*/, _dwg_DIMENSION_DIAMETER_fields, sizeof (struct _dwg_entity_DIMENSION_DIAMETER) },	/* 1557 */
+  { "DIMENSION_LINEAR", DWG_TYPE_DIMENSION_LINEAR /*(21)*/, _dwg_DIMENSION_LINEAR_fields, sizeof (struct _dwg_entity_DIMENSION_LINEAR) },	/* 1558 */
+  { "DIMENSION_ORDINATE", DWG_TYPE_DIMENSION_ORDINATE /*(20)*/, _dwg_DIMENSION_ORDINATE_fields, sizeof (struct _dwg_entity_DIMENSION_ORDINATE) },	/* 1559 */
+  { "DIMENSION_RADIUS", DWG_TYPE_DIMENSION_RADIUS /*(25)*/, _dwg_DIMENSION_RADIUS_fields, sizeof (struct _dwg_entity_DIMENSION_RADIUS) },	/* 1560 */
+  { "DIMSTYLE", DWG_TYPE_DIMSTYLE /*(69)*/, _dwg_DIMSTYLE_fields, sizeof (struct _dwg_object_DIMSTYLE) },	/* 1561 */
+  { "DIMSTYLE_CONTROL", DWG_TYPE_DIMSTYLE_CONTROL /*(68)*/, _dwg_DIMSTYLE_CONTROL_fields, sizeof (struct _dwg_object_DIMSTYLE_CONTROL) },	/* 1562 */
+  { "DMBASEELEMENT", DWG_TYPE_DMBASEELEMENT /*(2192)*/, NULL, 0 },	/* 1563 */
+  { "DMDEFAULTSTYLE", DWG_TYPE_DMDEFAULTSTYLE /*(2193)*/, NULL, 0 },	/* 1564 */
+  { "DMDIMOBJECTCONTEXTDATA", DWG_TYPE_DMDIMOBJECTCONTEXTDATA /*(672)*/, _dwg_DMDIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_DMDIMOBJECTCONTEXTDATA) },	/* 1565 */
+  { "DMLEGEND", DWG_TYPE_DMLEGEND /*(2194)*/, NULL, 0 },	/* 1566 */
+  { "DMMAP", DWG_TYPE_DMMAP /*(2195)*/, NULL, 0 },	/* 1567 */
+  { "DMMAPMANAGER", DWG_TYPE_DMMAPMANAGER /*(2196)*/, NULL, 0 },	/* 1568 */
+  { "DMSTYLECATEGORY", DWG_TYPE_DMSTYLECATEGORY /*(2197)*/, NULL, 0 },	/* 1569 */
+  { "DMSTYLELIBRARY", DWG_TYPE_DMSTYLELIBRARY /*(2198)*/, NULL, 0 },	/* 1570 */
+  { "DMSTYLEREFERENCE", DWG_TYPE_DMSTYLEREFERENCE /*(2199)*/, NULL, 0 },	/* 1571 */
+  { "DMSTYLIZEDENTITIESTABLE", DWG_TYPE_DMSTYLIZEDENTITIESTABLE /*(2200)*/, NULL, 0 },	/* 1572 */
+  { "DMSURROGATESTYLESETS", DWG_TYPE_DMSURROGATESTYLESETS /*(2201)*/, NULL, 0 },	/* 1573 */
+  { "DM_PLACEHOLDER", DWG_TYPE_DM_PLACEHOLDER /*(2202)*/, NULL, 0 },	/* 1574 */
+  { "DRAWINGVIEW", DWG_TYPE_DRAWINGVIEW /*(673)*/, _dwg_DRAWINGVIEW_fields, sizeof (struct _dwg_entity_DRAWINGVIEW) },	/* 1575 */
+  { "DUMMY", DWG_TYPE_DUMMY /*(75)*/, _dwg_DUMMY_fields, sizeof (struct _dwg_object_DUMMY) },	/* 1576 */
+  { "DWFDEFINITION", DWG_TYPE_DWFDEFINITION /*(674)*/, _dwg_UNDERLAYDEFINITION_fields, sizeof (Dwg_Object_DWFDEFINITION) },	/* 1577 */
+  { "DWFUNDERLAY", DWG_TYPE_DWFUNDERLAY /*(675)*/, _dwg_UNDERLAY_fields, sizeof (Dwg_Entity_DWFUNDERLAY) },	/* 1578 */
+  { "DYNAMICBLOCKPROXYNODE", DWG_TYPE_DYNAMICBLOCKPROXYNODE /*(676)*/, _dwg_DYNAMICBLOCKPROXYNODE_fields, sizeof (struct _dwg_object_DYNAMICBLOCKPROXYNODE) },	/* 1579 */
+  { "DYNAMICBLOCKPURGEPREVENTER", DWG_TYPE_DYNAMICBLOCKPURGEPREVENTER /*(677)*/, _dwg_DYNAMICBLOCKPURGEPREVENTER_fields, sizeof (struct _dwg_object_DYNAMICBLOCKPURGEPREVENTER) },	/* 1580 */
+  { "EDGEEXTENSIONACTIONBODY", DWG_TYPE_EDGEEXTENSIONACTIONBODY /*(678)*/, _dwg_EDGEEXTENSIONACTIONBODY_fields, sizeof (struct _dwg_object_EDGEEXTENSIONACTIONBODY) },	/* 1581 */
+  { "ELLIPSE", DWG_TYPE_ELLIPSE /*(35)*/, _dwg_ELLIPSE_fields, sizeof (struct _dwg_entity_ELLIPSE) },	/* 1582 */
+  { "ENDBLK", DWG_TYPE_ENDBLK /*(5)*/, _dwg_ENDBLK_fields, sizeof (struct _dwg_entity_ENDBLK) },	/* 1583 */
+  { "ENDREP", DWG_TYPE_ENDREP /*(823)*/, _dwg_ENDREP_fields, sizeof (struct _dwg_entity_ENDREP) },	/* 1584 */
+  { "EVALUATION_GRAPH", DWG_TYPE_EVALUATION_GRAPH /*(679)*/, _dwg_EVALUATION_GRAPH_fields, sizeof (struct _dwg_object_EVALUATION_GRAPH) },	/* 1585 */
+  { "EXACTERMXREFMAP", DWG_TYPE_EXACTERMXREFMAP /*(2203)*/, NULL, 0 },	/* 1586 */
+  { "EXACXREFPANELOBJECT", DWG_TYPE_EXACXREFPANELOBJECT /*(2204)*/, NULL, 0 },	/* 1587 */
+  { "EXPO_NOTIFYBLOCK", DWG_TYPE_EXPO_NOTIFYBLOCK /*(2205)*/, NULL, 0 },	/* 1588 */
+  { "EXPO_NOTIFYHALL", DWG_TYPE_EXPO_NOTIFYHALL /*(2206)*/, NULL, 0 },	/* 1589 */
+  { "EXPO_NOTIFYPILLAR", DWG_TYPE_EXPO_NOTIFYPILLAR /*(2207)*/, NULL, 0 },	/* 1590 */
+  { "EXPO_NOTIFYSTAND", DWG_TYPE_EXPO_NOTIFYSTAND /*(2208)*/, NULL, 0 },	/* 1591 */
+  { "EXPO_NOTIFYSTANDNOPOLY", DWG_TYPE_EXPO_NOTIFYSTANDNOPOLY /*(2209)*/, NULL, 0 },	/* 1592 */
+  { "EXTRUDEDSURFACE", DWG_TYPE_EXTRUDEDSURFACE /*(680)*/, _dwg_EXTRUDEDSURFACE_fields, sizeof (struct _dwg_entity_EXTRUDEDSURFACE) },	/* 1593 */
+  { "FCFOBJECTCONTEXTDATA", DWG_TYPE_FCFOBJECTCONTEXTDATA /*(681)*/, _dwg_FCFOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_FCFOBJECTCONTEXTDATA) },	/* 1594 */
+  { "FIELD", DWG_TYPE_FIELD /*(682)*/, _dwg_FIELD_fields, sizeof (struct _dwg_object_FIELD) },	/* 1595 */
+  { "FIELDLIST", DWG_TYPE_FIELDLIST /*(683)*/, _dwg_FIELDLIST_fields, sizeof (struct _dwg_object_FIELDLIST) },	/* 1596 */
+  { "FLIPACTIONENTITY", DWG_TYPE_FLIPACTIONENTITY /*(685)*/, NULL, 0 },	/* 1597 */
+  { "FLIPGRIPENTITY", DWG_TYPE_FLIPGRIPENTITY /*(817)*/, _dwg_FLIPGRIPENTITY_fields, sizeof (struct _dwg_entity_FLIPGRIPENTITY) },	/* 1598 */
+  { "FLIPPARAMETERENTITY", DWG_TYPE_FLIPPARAMETERENTITY /*(684)*/, _dwg_FLIPPARAMETERENTITY_fields, sizeof (struct _dwg_entity_FLIPPARAMETERENTITY) },	/* 1599 */
+  { "FREED", DWG_TYPE_FREED /*(65533)*/, NULL, 0 },	/* 1600 */
+  { "FUSIONBULLETIN", DWG_TYPE_FUSIONBULLETIN /*(686)*/, _dwg_FUSIONBULLETIN_fields, sizeof (struct _dwg_object_FUSIONBULLETIN) },	/* 1601 */
+  { "GEODATA", DWG_TYPE_GEODATA /*(687)*/, _dwg_GEODATA_fields, sizeof (struct _dwg_object_GEODATA) },	/* 1602 */
+  { "GEOMAPDEF", DWG_TYPE_GEOMAPDEF /*(688)*/, _dwg_GEOMAPDEF_fields, sizeof (struct _dwg_object_GEOMAPDEF) },	/* 1603 */
+  { "GEOMAPIMAGE", DWG_TYPE_GEOMAPIMAGE /*(689)*/, _dwg_GEOMAPIMAGE_fields, sizeof (struct _dwg_entity_GEOMAPIMAGE) },	/* 1604 */
+  { "GEOPOSITIONMARKER", DWG_TYPE_GEOPOSITIONMARKER /*(690)*/, _dwg_GEOPOSITIONMARKER_fields, sizeof (struct _dwg_entity_GEOPOSITIONMARKER) },	/* 1605 */
+  { "GRADIENT_BACKGROUND", DWG_TYPE_GRADIENT_BACKGROUND /*(691)*/, _dwg_GRADIENT_BACKGROUND_fields, sizeof (struct _dwg_object_GRADIENT_BACKGROUND) },	/* 1606 */
+  { "GROUND_PLANE_BACKGROUND", DWG_TYPE_GROUND_PLANE_BACKGROUND /*(692)*/, _dwg_GROUND_PLANE_BACKGROUND_fields, sizeof (struct _dwg_object_GROUND_PLANE_BACKGROUND) },	/* 1607 */
+  { "GROUP", DWG_TYPE_GROUP /*(72)*/, _dwg_GROUP_fields, sizeof (struct _dwg_object_GROUP) },	/* 1608 */
+  { "GSMANAGER", DWG_TYPE_GSMANAGER /*(2210)*/, NULL, 0 },	/* 1609 */
+  { "HATCH", DWG_TYPE_HATCH /*(78)*/, _dwg_HATCH_fields, sizeof (struct _dwg_entity_HATCH) },	/* 1610 */
+  { "HELIX", DWG_TYPE_HELIX /*(693)*/, _dwg_HELIX_fields, sizeof (struct _dwg_entity_HELIX) },	/* 1611 */
+  { "IBL_BACKGROUND", DWG_TYPE_IBL_BACKGROUND /*(694)*/, _dwg_IBL_BACKGROUND_fields, sizeof (struct _dwg_object_IBL_BACKGROUND) },	/* 1612 */
+  { "IDBUFFER", DWG_TYPE_IDBUFFER /*(695)*/, _dwg_IDBUFFER_fields, sizeof (struct _dwg_object_IDBUFFER) },	/* 1613 */
+  { "IDWSTREAM", DWG_TYPE_IDWSTREAM /*(2211)*/, _dwg_IDWSTREAM_fields, sizeof (struct _dwg_object_IDWSTREAM) },	/* 1614 */
+  { "IDWVERSION", DWG_TYPE_IDWVERSION /*(2212)*/, _dwg_IDWVERSION_fields, sizeof (struct _dwg_object_IDWVERSION) },	/* 1615 */
+  { "IMAGE", DWG_TYPE_IMAGE /*(696)*/, _dwg_IMAGE_fields, sizeof (struct _dwg_entity_IMAGE) },	/* 1616 */
+  { "IMAGEDEF", DWG_TYPE_IMAGEDEF /*(697)*/, _dwg_IMAGEDEF_fields, sizeof (struct _dwg_object_IMAGEDEF) },	/* 1617 */
+  { "IMAGEDEF_REACTOR", DWG_TYPE_IMAGEDEF_REACTOR /*(698)*/, _dwg_IMAGEDEF_REACTOR_fields, sizeof (struct _dwg_object_IMAGEDEF_REACTOR) },	/* 1618 */
+  { "IMAGE_BACKGROUND", DWG_TYPE_IMAGE_BACKGROUND /*(699)*/, _dwg_IMAGE_BACKGROUND_fields, sizeof (struct _dwg_object_IMAGE_BACKGROUND) },	/* 1619 */
+  { "IM_STATIC_MAN", DWG_TYPE_IM_STATIC_MAN /*(700)*/, _dwg_IM_STATIC_MAN_fields, sizeof (struct _dwg_object_IM_STATIC_MAN) },	/* 1620 */
+  { "INDEX", DWG_TYPE_INDEX /*(701)*/, _dwg_INDEX_fields, sizeof (struct _dwg_object_INDEX) },	/* 1621 */
+  { "INSERT", DWG_TYPE_INSERT /*(7)*/, _dwg_INSERT_fields, sizeof (struct _dwg_entity_INSERT) },	/* 1622 */
+  { "IRD_DSC_DICT", DWG_TYPE_IRD_DSC_DICT /*(2213)*/, NULL, 0 },	/* 1623 */
+  { "IRD_DSC_RECORD", DWG_TYPE_IRD_DSC_RECORD /*(2214)*/, NULL, 0 },	/* 1624 */
+  { "IRD_OBJ_RECORD", DWG_TYPE_IRD_OBJ_RECORD /*(2215)*/, NULL, 0 },	/* 1625 */
+  { "JUMP", DWG_TYPE_JUMP /*(824)*/, _dwg_JUMP_fields, sizeof (struct _dwg_entity_JUMP) },	/* 1626 */
+  { "LARGE_RADIAL_DIMENSION", DWG_TYPE_LARGE_RADIAL_DIMENSION /*(702)*/, _dwg_LARGE_RADIAL_DIMENSION_fields, sizeof (struct _dwg_entity_LARGE_RADIAL_DIMENSION) },	/* 1627 */
+  { "LAYER", DWG_TYPE_LAYER /*(51)*/, _dwg_LAYER_fields, sizeof (struct _dwg_object_LAYER) },	/* 1628 */
+  { "LAYER_CONTROL", DWG_TYPE_LAYER_CONTROL /*(50)*/, _dwg_LAYER_CONTROL_fields, sizeof (struct _dwg_object_LAYER_CONTROL) },	/* 1629 */
+  { "LAYER_FILTER", DWG_TYPE_LAYER_FILTER /*(703)*/, _dwg_LAYER_FILTER_fields, sizeof (struct _dwg_object_LAYER_FILTER) },	/* 1630 */
+  { "LAYER_INDEX", DWG_TYPE_LAYER_INDEX /*(704)*/, _dwg_LAYER_INDEX_fields, sizeof (struct _dwg_object_LAYER_INDEX) },	/* 1631 */
+  { "LAYOUT", DWG_TYPE_LAYOUT /*(82)*/, _dwg_LAYOUT_fields, sizeof (struct _dwg_object_LAYOUT) },	/* 1632 */
+  { "LAYOUTPRINTCONFIG", DWG_TYPE_LAYOUTPRINTCONFIG /*(705)*/, _dwg_LAYOUTPRINTCONFIG_fields, sizeof (struct _dwg_entity_LAYOUTPRINTCONFIG) },	/* 1633 */
+  { "LEADER", DWG_TYPE_LEADER /*(45)*/, _dwg_LEADER_fields, sizeof (struct _dwg_entity_LEADER) },	/* 1634 */
+  { "LEADEROBJECTCONTEXTDATA", DWG_TYPE_LEADEROBJECTCONTEXTDATA /*(706)*/, _dwg_LEADEROBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_LEADEROBJECTCONTEXTDATA) },	/* 1635 */
+  { "LIGHT", DWG_TYPE_LIGHT /*(707)*/, _dwg_LIGHT_fields, sizeof (struct _dwg_entity_LIGHT) },	/* 1636 */
+  { "LIGHTLIST", DWG_TYPE_LIGHTLIST /*(708)*/, _dwg_LIGHTLIST_fields, sizeof (struct _dwg_object_LIGHTLIST) },	/* 1637 */
+  { "LINE", DWG_TYPE_LINE /*(19)*/, _dwg_LINE_fields, sizeof (struct _dwg_entity_LINE) },	/* 1638 */
+  { "LINEARGRIPENTITY", DWG_TYPE_LINEARGRIPENTITY /*(818)*/, _dwg_LINEARGRIPENTITY_fields, sizeof (struct _dwg_entity_LINEARGRIPENTITY) },	/* 1639 */
+  { "LINEARPARAMETERENTITY", DWG_TYPE_LINEARPARAMETERENTITY /*(709)*/, _dwg_LINEARPARAMETERENTITY_fields, sizeof (struct _dwg_entity_LINEARPARAMETERENTITY) },	/* 1640 */
+  { "LOAD", DWG_TYPE_LOAD /*(825)*/, _dwg_LOAD_fields, sizeof (struct _dwg_entity_LOAD) },	/* 1641 */
+  { "LOFTEDSURFACE", DWG_TYPE_LOFTEDSURFACE /*(710)*/, _dwg_LOFTEDSURFACE_fields, sizeof (struct _dwg_entity_LOFTEDSURFACE) },	/* 1642 */
+  { "LONG_TRANSACTION", DWG_TYPE_LONG_TRANSACTION /*(76)*/, _dwg_LONG_TRANSACTION_fields, sizeof (struct _dwg_object_LONG_TRANSACTION) },	/* 1643 */
+  { "LSCOMPOUNDCOMPONENT", DWG_TYPE_LSCOMPOUNDCOMPONENT /*(711)*/, _dwg_LSCOMPOUNDCOMPONENT_fields, sizeof (struct _dwg_object_LSCOMPOUNDCOMPONENT) },	/* 1644 */
+  { "LSDEFINITION", DWG_TYPE_LSDEFINITION /*(712)*/, _dwg_LSDEFINITION_fields, sizeof (struct _dwg_object_LSDEFINITION) },	/* 1645 */
+  { "LSINTERNALCOMPONENT", DWG_TYPE_LSINTERNALCOMPONENT /*(713)*/, _dwg_LSINTERNALCOMPONENT_fields, sizeof (struct _dwg_object_LSINTERNALCOMPONENT) },	/* 1646 */
+  { "LSPOINTCOMPONENT", DWG_TYPE_LSPOINTCOMPONENT /*(714)*/, _dwg_LSPOINTCOMPONENT_fields, sizeof (struct _dwg_object_LSPOINTCOMPONENT) },	/* 1647 */
+  { "LSSTROKEPATTERNCOMPONENT", DWG_TYPE_LSSTROKEPATTERNCOMPONENT /*(715)*/, _dwg_LSSTROKEPATTERNCOMPONENT_fields, sizeof (struct _dwg_object_LSSTROKEPATTERNCOMPONENT) },	/* 1648 */
+  { "LSSYMBOLCOMPONENT", DWG_TYPE_LSSYMBOLCOMPONENT /*(716)*/, _dwg_LSSYMBOLCOMPONENT_fields, sizeof (struct _dwg_object_LSSYMBOLCOMPONENT) },	/* 1649 */
+  { "LTYPE", DWG_TYPE_LTYPE /*(57)*/, _dwg_LTYPE_fields, sizeof (struct _dwg_object_LTYPE) },	/* 1650 */
+  { "LTYPE_CONTROL", DWG_TYPE_LTYPE_CONTROL /*(56)*/, _dwg_LTYPE_CONTROL_fields, sizeof (struct _dwg_object_LTYPE_CONTROL) },	/* 1651 */
+  { "LWPOLYLINE", DWG_TYPE_LWPOLYLINE /*(77)*/, _dwg_LWPOLYLINE_fields, sizeof (struct _dwg_entity_LWPOLYLINE) },	/* 1652 */
+  { "MAPFSMRVOBJECT", DWG_TYPE_MAPFSMRVOBJECT /*(2216)*/, NULL, 0 },	/* 1653 */
+  { "MAPGWSUNDOOBJECT", DWG_TYPE_MAPGWSUNDOOBJECT /*(2217)*/, NULL, 0 },	/* 1654 */
+  { "MAPIAMMODULE", DWG_TYPE_MAPIAMMODULE /*(2218)*/, _dwg_MAPIAMMODULE_fields, sizeof (struct _dwg_object_MAPIAMMODULE) },	/* 1655 */
+  { "MAPIAMMOUDLE", DWG_TYPE_MAPIAMMOUDLE /*(2219)*/, NULL, 0 },	/* 1656 */
+  { "MAPMETADATAOBJECT", DWG_TYPE_MAPMETADATAOBJECT /*(2220)*/, NULL, 0 },	/* 1657 */
+  { "MAPRESOURCEMANAGEROBJECT", DWG_TYPE_MAPRESOURCEMANAGEROBJECT /*(2221)*/, NULL, 0 },	/* 1658 */
+  { "MATERIAL", DWG_TYPE_MATERIAL /*(717)*/, _dwg_MATERIAL_fields, sizeof (struct _dwg_object_MATERIAL) },	/* 1659 */
+  { "MENTALRAYRENDERSETTINGS", DWG_TYPE_MENTALRAYRENDERSETTINGS /*(718)*/, _dwg_MENTALRAYRENDERSETTINGS_fields, sizeof (struct _dwg_object_MENTALRAYRENDERSETTINGS) },	/* 1660 */
+  { "MESH", DWG_TYPE_MESH /*(719)*/, _dwg_MESH_fields, sizeof (struct _dwg_entity_MESH) },	/* 1661 */
+  { "MINSERT", DWG_TYPE_MINSERT /*(8)*/, _dwg_MINSERT_fields, sizeof (struct _dwg_entity_MINSERT) },	/* 1662 */
+  { "MLEADEROBJECTCONTEXTDATA", DWG_TYPE_MLEADEROBJECTCONTEXTDATA /*(720)*/, _dwg_MLEADEROBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_MLEADEROBJECTCONTEXTDATA) },	/* 1663 */
+  { "MLEADERSTYLE", DWG_TYPE_MLEADERSTYLE /*(721)*/, _dwg_MLEADERSTYLE_fields, sizeof (struct _dwg_object_MLEADERSTYLE) },	/* 1664 */
+  { "MLINE", DWG_TYPE_MLINE /*(47)*/, _dwg_MLINE_fields, sizeof (struct _dwg_entity_MLINE) },	/* 1665 */
+  { "MLINESTYLE", DWG_TYPE_MLINESTYLE /*(73)*/, _dwg_MLINESTYLE_fields, sizeof (struct _dwg_object_MLINESTYLE) },	/* 1666 */
+  { "MOTIONPATH", DWG_TYPE_MOTIONPATH /*(723)*/, _dwg_MOTIONPATH_fields, sizeof (struct _dwg_object_MOTIONPATH) },	/* 1667 */
+  { "MOVEACTIONENTITY", DWG_TYPE_MOVEACTIONENTITY /*(722)*/, NULL, 0 },	/* 1668 */
+  { "MPOLYGON", DWG_TYPE_MPOLYGON /*(724)*/, _dwg_MPOLYGON_fields, sizeof (struct _dwg_entity_MPOLYGON) },	/* 1669 */
+  { "MTEXT", DWG_TYPE_MTEXT /*(44)*/, _dwg_MTEXT_fields, sizeof (struct _dwg_entity_MTEXT) },	/* 1670 */
+  { "MTEXTATTRIBUTEOBJECTCONTEXTDATA", DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA /*(725)*/, _dwg_MTEXTATTRIBUTEOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_MTEXTATTRIBUTEOBJECTCONTEXTDATA) },	/* 1671 */
+  { "MTEXTOBJECTCONTEXTDATA", DWG_TYPE_MTEXTOBJECTCONTEXTDATA /*(726)*/, _dwg_MTEXTOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_MTEXTOBJECTCONTEXTDATA) },	/* 1672 */
+  { "MULTILEADER", DWG_TYPE_MULTILEADER /*(727)*/, _dwg_MULTILEADER_fields, sizeof (struct _dwg_entity_MULTILEADER) },	/* 1673 */
+  { "McDbContainer2", DWG_TYPE_McDbContainer2 /*(2222)*/, NULL, 0 },	/* 1674 */
+  { "McDbMarker", DWG_TYPE_McDbMarker /*(2223)*/, NULL, 0 },	/* 1675 */
+  { "NAMEDAPPL", DWG_TYPE_NAMEDAPPL /*(2224)*/, NULL, 0 },	/* 1676 */
+  { "NAVISWORKSMODEL", DWG_TYPE_NAVISWORKSMODEL /*(728)*/, _dwg_NAVISWORKSMODEL_fields, sizeof (struct _dwg_entity_NAVISWORKSMODEL) },	/* 1677 */
+  { "NAVISWORKSMODELDEF", DWG_TYPE_NAVISWORKSMODELDEF /*(729)*/, _dwg_NAVISWORKSMODELDEF_fields, sizeof (struct _dwg_object_NAVISWORKSMODELDEF) },	/* 1678 */
+  { "NEWSTDPARTPARLIST", DWG_TYPE_NEWSTDPARTPARLIST /*(2225)*/, _dwg_NEWSTDPARTPARLIST_fields, sizeof (struct _dwg_object_NEWSTDPARTPARLIST) },	/* 1679 */
+  { "NOTEPOSITION", DWG_TYPE_NOTEPOSITION /*(2226)*/, NULL, 0 },	/* 1680 */
+  { "NOTETEMPLATEDATA", DWG_TYPE_NOTETEMPLATEDATA /*(730)*/, _dwg_NOTETEMPLATEDATA_fields, sizeof (struct _dwg_object_NOTETEMPLATEDATA) },	/* 1681 */
+  { "NPOCOLLECTION", DWG_TYPE_NPOCOLLECTION /*(731)*/, NULL, 0 },	/* 1682 */
+  { "NURBSURFACE", DWG_TYPE_NURBSURFACE /*(732)*/, _dwg_NURBSURFACE_fields, sizeof (struct _dwg_entity_NURBSURFACE) },	/* 1683 */
+  { "OBJCLONER", DWG_TYPE_OBJCLONER /*(2227)*/, NULL, 0 },	/* 1684 */
+  { "OBJECT_PTR", DWG_TYPE_OBJECT_PTR /*(733)*/, _dwg_OBJECT_PTR_fields, sizeof (struct _dwg_object_OBJECT_PTR) },	/* 1685 */
+  { "OLE2FRAME", DWG_TYPE_OLE2FRAME /*(74)*/, _dwg_OLE2FRAME_fields, sizeof (struct _dwg_entity_OLE2FRAME) },	/* 1686 */
+  { "OLEFRAME", DWG_TYPE_OLEFRAME /*(43)*/, _dwg_OLEFRAME_fields, sizeof (struct _dwg_entity_OLEFRAME) },	/* 1687 */
+  { "ORDDIMOBJECTCONTEXTDATA", DWG_TYPE_ORDDIMOBJECTCONTEXTDATA /*(734)*/, _dwg_ORDDIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_ORDDIMOBJECTCONTEXTDATA) },	/* 1688 */
+  { "PARAMMGR", DWG_TYPE_PARAMMGR /*(2228)*/, NULL, 0 },	/* 1689 */
+  { "PARAMSCOPE", DWG_TYPE_PARAMSCOPE /*(2229)*/, NULL, 0 },	/* 1690 */
+  { "PARTIAL_VIEWING_INDEX", DWG_TYPE_PARTIAL_VIEWING_INDEX /*(735)*/, _dwg_PARTIAL_VIEWING_INDEX_fields, sizeof (struct _dwg_object_PARTIAL_VIEWING_INDEX) },	/* 1691 */
+  { "PDFDEFINITION", DWG_TYPE_PDFDEFINITION /*(736)*/, _dwg_UNDERLAYDEFINITION_fields, sizeof (Dwg_Object_PDFDEFINITION) },	/* 1692 */
+  { "PDFUNDERLAY", DWG_TYPE_PDFUNDERLAY /*(737)*/, _dwg_UNDERLAY_fields, sizeof (Dwg_Entity_PDFUNDERLAY) },	/* 1693 */
+  { "PERSUBENTMGR", DWG_TYPE_PERSUBENTMGR /*(738)*/, _dwg_PERSUBENTMGR_fields, sizeof (struct _dwg_object_PERSUBENTMGR) },	/* 1694 */
+  { "PILLAR", DWG_TYPE_PILLAR /*(2230)*/, NULL, 0 },	/* 1695 */
+  { "PLACEHOLDER", DWG_TYPE_PLACEHOLDER /*(80)*/, _dwg_PLACEHOLDER_fields, sizeof (struct _dwg_object_PLACEHOLDER) },	/* 1696 */
+  { "PLANESURFACE", DWG_TYPE_PLANESURFACE /*(739)*/, _dwg_PLANESURFACE_fields, sizeof (struct _dwg_entity_PLANESURFACE) },	/* 1697 */
+  { "PLOTSETTINGS", DWG_TYPE_PLOTSETTINGS /*(740)*/, _dwg_PLOTSETTINGS_fields, sizeof (struct _dwg_object_PLOTSETTINGS) },	/* 1698 */
+  { "POINT", DWG_TYPE_POINT /*(27)*/, _dwg_POINT_fields, sizeof (struct _dwg_entity_POINT) },	/* 1699 */
+  { "POINTCLOUD", DWG_TYPE_POINTCLOUD /*(741)*/, _dwg_POINTCLOUD_fields, sizeof (struct _dwg_entity_POINTCLOUD) },	/* 1700 */
+  { "POINTCLOUDCOLORMAP", DWG_TYPE_POINTCLOUDCOLORMAP /*(742)*/, _dwg_POINTCLOUDCOLORMAP_fields, sizeof (struct _dwg_object_POINTCLOUDCOLORMAP) },	/* 1701 */
+  { "POINTCLOUDDEF", DWG_TYPE_POINTCLOUDDEF /*(743)*/, _dwg_POINTCLOUDDEF_fields, sizeof (struct _dwg_object_POINTCLOUDDEF) },	/* 1702 */
+  { "POINTCLOUDDEFEX", DWG_TYPE_POINTCLOUDDEFEX /*(744)*/, _dwg_POINTCLOUDDEFEX_fields, sizeof (struct _dwg_object_POINTCLOUDDEFEX) },	/* 1703 */
+  { "POINTCLOUDDEF_REACTOR", DWG_TYPE_POINTCLOUDDEF_REACTOR /*(745)*/, _dwg_POINTCLOUDDEF_REACTOR_fields, sizeof (struct _dwg_object_POINTCLOUDDEF_REACTOR) },	/* 1704 */
+  { "POINTCLOUDDEF_REACTOR_EX", DWG_TYPE_POINTCLOUDDEF_REACTOR_EX /*(746)*/, _dwg_POINTCLOUDDEF_REACTOR_EX_fields, sizeof (struct _dwg_object_POINTCLOUDDEF_REACTOR_EX) },	/* 1705 */
+  { "POINTCLOUDEX", DWG_TYPE_POINTCLOUDEX /*(747)*/, _dwg_POINTCLOUDEX_fields, sizeof (struct _dwg_entity_POINTCLOUDEX) },	/* 1706 */
+  { "POINTPARAMETERENTITY", DWG_TYPE_POINTPARAMETERENTITY /*(748)*/, _dwg_POINTPARAMETERENTITY_fields, sizeof (struct _dwg_entity_POINTPARAMETERENTITY) },	/* 1707 */
+  { "POINTPATH", DWG_TYPE_POINTPATH /*(749)*/, _dwg_POINTPATH_fields, sizeof (struct _dwg_object_POINTPATH) },	/* 1708 */
+  { "POLARGRIPENTITY", DWG_TYPE_POLARGRIPENTITY /*(750)*/, _dwg_POLARGRIPENTITY_fields, sizeof (struct _dwg_entity_POLARGRIPENTITY) },	/* 1709 */
+  { "POLYLINE_2D", DWG_TYPE_POLYLINE_2D /*(15)*/, _dwg_POLYLINE_2D_fields, sizeof (struct _dwg_entity_POLYLINE_2D) },	/* 1710 */
+  { "POLYLINE_3D", DWG_TYPE_POLYLINE_3D /*(16)*/, _dwg_POLYLINE_3D_fields, sizeof (struct _dwg_entity_POLYLINE_3D) },	/* 1711 */
+  { "POLYLINE_MESH", DWG_TYPE_POLYLINE_MESH /*(30)*/, _dwg_POLYLINE_MESH_fields, sizeof (struct _dwg_entity_POLYLINE_MESH) },	/* 1712 */
+  { "POLYLINE_PFACE", DWG_TYPE_POLYLINE_PFACE /*(29)*/, _dwg_POLYLINE_PFACE_fields, sizeof (struct _dwg_entity_POLYLINE_PFACE) },	/* 1713 */
+  { "PROXY_ENTITY", DWG_TYPE_PROXY_ENTITY /*(498)*/, _dwg_PROXY_ENTITY_fields, sizeof (struct _dwg_entity_PROXY_ENTITY) },	/* 1714 */
+  { "PROXY_OBJECT", DWG_TYPE_PROXY_OBJECT /*(499)*/, _dwg_PROXY_OBJECT_fields, sizeof (struct _dwg_object_PROXY_OBJECT) },	/* 1715 */
+  { "RADIMLGOBJECTCONTEXTDATA", DWG_TYPE_RADIMLGOBJECTCONTEXTDATA /*(751)*/, _dwg_RADIMLGOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_RADIMLGOBJECTCONTEXTDATA) },	/* 1716 */
+  { "RADIMOBJECTCONTEXTDATA", DWG_TYPE_RADIMOBJECTCONTEXTDATA /*(752)*/, _dwg_RADIMOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_RADIMOBJECTCONTEXTDATA) },	/* 1717 */
+  { "RAPIDRTRENDERSETTINGS", DWG_TYPE_RAPIDRTRENDERSETTINGS /*(753)*/, _dwg_RAPIDRTRENDERSETTINGS_fields, sizeof (struct _dwg_object_RAPIDRTRENDERSETTINGS) },	/* 1718 */
+  { "RASTERVARIABLES", DWG_TYPE_RASTERVARIABLES /*(754)*/, _dwg_RASTERVARIABLES_fields, sizeof (struct _dwg_object_RASTERVARIABLES) },	/* 1719 */
+  { "RAY", DWG_TYPE_RAY /*(40)*/, _dwg_RAY_fields, sizeof (struct _dwg_entity_RAY) },	/* 1720 */
+  { "REDIRECTIONSSTREAM", DWG_TYPE_REDIRECTIONSSTREAM /*(755)*/, _dwg_REDIRECTIONSSTREAM_fields, sizeof (struct _dwg_object_REDIRECTIONSSTREAM) },	/* 1721 */
+  { "REFERENCEDATA", DWG_TYPE_REFERENCEDATA /*(756)*/, _dwg_REFERENCEDATA_fields, sizeof (struct _dwg_object_REFERENCEDATA) },	/* 1722 */
+  { "REGION", DWG_TYPE_REGION /*(37)*/, _dwg_3DSOLID_fields, sizeof (struct _dwg_entity_3DSOLID) },	/* 1723 */
+  { "RENDERENTRY", DWG_TYPE_RENDERENTRY /*(757)*/, _dwg_RENDERENTRY_fields, sizeof (struct _dwg_object_RENDERENTRY) },	/* 1724 */
+  { "RENDERENVIRONMENT", DWG_TYPE_RENDERENVIRONMENT /*(758)*/, _dwg_RENDERENVIRONMENT_fields, sizeof (struct _dwg_object_RENDERENVIRONMENT) },	/* 1725 */
+  { "RENDERGLOBAL", DWG_TYPE_RENDERGLOBAL /*(759)*/, _dwg_RENDERGLOBAL_fields, sizeof (struct _dwg_object_RENDERGLOBAL) },	/* 1726 */
+  { "RENDERSETTINGS", DWG_TYPE_RENDERSETTINGS /*(760)*/, _dwg_RENDERSETTINGS_fields, sizeof (struct _dwg_object_RENDERSETTINGS) },	/* 1727 */
+  { "REPEAT", DWG_TYPE_REPEAT /*(822)*/, _dwg_REPEAT_fields, sizeof (struct _dwg_entity_REPEAT) },	/* 1728 */
+  { "REVOLVEDSURFACE", DWG_TYPE_REVOLVEDSURFACE /*(761)*/, _dwg_REVOLVEDSURFACE_fields, sizeof (struct _dwg_entity_REVOLVEDSURFACE) },	/* 1729 */
+  { "ROTATEACTIONENTITY", DWG_TYPE_ROTATEACTIONENTITY /*(763)*/, NULL, 0 },	/* 1730 */
+  { "ROTATIONGRIPENTITY", DWG_TYPE_ROTATIONGRIPENTITY /*(819)*/, _dwg_ROTATIONGRIPENTITY_fields, sizeof (struct _dwg_entity_ROTATIONGRIPENTITY) },	/* 1731 */
+  { "ROTATIONPARAMETERENTITY", DWG_TYPE_ROTATIONPARAMETERENTITY /*(762)*/, _dwg_ROTATIONPARAMETERENTITY_fields, sizeof (struct _dwg_entity_ROTATIONPARAMETERENTITY) },	/* 1732 */
+  { "RTEXT", DWG_TYPE_RTEXT /*(764)*/, _dwg_RTEXT_fields, sizeof (struct _dwg_entity_RTEXT) },	/* 1733 */
+  { "SCALE", DWG_TYPE_SCALE /*(765)*/, _dwg_SCALE_fields, sizeof (struct _dwg_object_SCALE) },	/* 1734 */
+  { "SCALEACTIONENTITY", DWG_TYPE_SCALEACTIONENTITY /*(766)*/, NULL, 0 },	/* 1735 */
+  { "SECTIONLINE", DWG_TYPE_SECTIONLINE /*(767)*/, _dwg_SECTIONLINE_fields, sizeof (struct _dwg_entity_SECTIONLINE) },	/* 1736 */
+  { "SECTIONOBJECT", DWG_TYPE_SECTIONOBJECT /*(768)*/, _dwg_SECTIONOBJECT_fields, sizeof (struct _dwg_entity_SECTIONOBJECT) },	/* 1737 */
+  { "SECTIONVIEWSTYLE", DWG_TYPE_SECTIONVIEWSTYLE /*(769)*/, _dwg_SECTIONVIEWSTYLE_fields, sizeof (struct _dwg_object_SECTIONVIEWSTYLE) },	/* 1738 */
+  { "SECTION_MANAGER", DWG_TYPE_SECTION_MANAGER /*(770)*/, _dwg_SECTION_MANAGER_fields, sizeof (struct _dwg_object_SECTION_MANAGER) },	/* 1739 */
+  { "SECTION_SETTINGS", DWG_TYPE_SECTION_SETTINGS /*(771)*/, _dwg_SECTION_SETTINGS_fields, sizeof (struct _dwg_object_SECTION_SETTINGS) },	/* 1740 */
+  { "SEQEND", DWG_TYPE_SEQEND /*(6)*/, _dwg_SEQEND_fields, sizeof (struct _dwg_entity_SEQEND) },	/* 1741 */
+  { "SHAPE", DWG_TYPE_SHAPE /*(33)*/, _dwg_SHAPE_fields, sizeof (struct _dwg_entity_SHAPE) },	/* 1742 */
+  { "SKYLIGHT_BACKGROUND", DWG_TYPE_SKYLIGHT_BACKGROUND /*(772)*/, _dwg_SKYLIGHT_BACKGROUND_fields, sizeof (struct _dwg_object_SKYLIGHT_BACKGROUND) },	/* 1743 */
+  { "SMARTCENTERACTIONBODY", DWG_TYPE_SMARTCENTERACTIONBODY /*(773)*/, _dwg_SMARTCENTERACTIONBODY_fields, sizeof (struct _dwg_object_SMARTCENTERACTIONBODY) },	/* 1744 */
+  { "SMARTCENTERACTIONBODYBASE", DWG_TYPE_SMARTCENTERACTIONBODYBASE /*(774)*/, _dwg_SMARTCENTERACTIONBODYBASE_fields, sizeof (struct _dwg_object_SMARTCENTERACTIONBODYBASE) },	/* 1745 */
+  { "SOLID", DWG_TYPE_SOLID /*(31)*/, _dwg_SOLID_fields, sizeof (struct _dwg_entity_SOLID) },	/* 1746 */
+  { "SOLID_BACKGROUND", DWG_TYPE_SOLID_BACKGROUND /*(775)*/, _dwg_SOLID_BACKGROUND_fields, sizeof (struct _dwg_object_SOLID_BACKGROUND) },	/* 1747 */
+  { "SORTENTSTABLE", DWG_TYPE_SORTENTSTABLE /*(776)*/, _dwg_SORTENTSTABLE_fields, sizeof (struct _dwg_object_SORTENTSTABLE) },	/* 1748 */
+  { "SPATIAL_FILTER", DWG_TYPE_SPATIAL_FILTER /*(777)*/, _dwg_SPATIAL_FILTER_fields, sizeof (struct _dwg_object_SPATIAL_FILTER) },	/* 1749 */
+  { "SPATIAL_INDEX", DWG_TYPE_SPATIAL_INDEX /*(778)*/, _dwg_SPATIAL_INDEX_fields, sizeof (struct _dwg_object_SPATIAL_INDEX) },	/* 1750 */
+  { "SPLINE", DWG_TYPE_SPLINE /*(36)*/, _dwg_SPLINE_fields, sizeof (struct _dwg_entity_SPLINE) },	/* 1751 */
+  { "STDPART2D", DWG_TYPE_STDPART2D /*(2231)*/, _dwg_STDPART2D_fields, sizeof (struct _dwg_entity_STDPART2D) },	/* 1752 */
+  { "STRETCHACTIONENTITY", DWG_TYPE_STRETCHACTIONENTITY /*(779)*/, NULL, 0 },	/* 1753 */
+  { "STYLE", DWG_TYPE_STYLE /*(53)*/, _dwg_STYLE_fields, sizeof (struct _dwg_object_STYLE) },	/* 1754 */
+  { "STYLE_CONTROL", DWG_TYPE_STYLE_CONTROL /*(52)*/, _dwg_STYLE_CONTROL_fields, sizeof (struct _dwg_object_STYLE_CONTROL) },	/* 1755 */
+  { "SUN", DWG_TYPE_SUN /*(780)*/, _dwg_SUN_fields, sizeof (struct _dwg_object_SUN) },	/* 1756 */
+  { "SUNSTUDY", DWG_TYPE_SUNSTUDY /*(781)*/, _dwg_SUNSTUDY_fields, sizeof (struct _dwg_object_SUNSTUDY) },	/* 1757 */
+  { "SURFACE", DWG_TYPE_SURFACE /*(782)*/, _dwg_SURFACE_fields, sizeof (struct _dwg_entity_SURFACE) },	/* 1758 */
+  { "SWEPTSURFACE", DWG_TYPE_SWEPTSURFACE /*(783)*/, _dwg_SWEPTSURFACE_fields, sizeof (struct _dwg_entity_SWEPTSURFACE) },	/* 1759 */
+  { "SYMODELSPACEVIEWSELSET", DWG_TYPE_SYMODELSPACEVIEWSELSET /*(784)*/, _dwg_SYMODELSPACEVIEWSELSET_fields, sizeof (struct _dwg_object_SYMODELSPACEVIEWSELSET) },	/* 1760 */
+  { "SYNERGYBULLETIN", DWG_TYPE_SYNERGYBULLETIN /*(785)*/, _dwg_SYNERGYBULLETIN_fields, sizeof (struct _dwg_object_SYNERGYBULLETIN) },	/* 1761 */
+  { "SYNERGYMAPPINGS", DWG_TYPE_SYNERGYMAPPINGS /*(786)*/, _dwg_SYNERGYMAPPINGS_fields, sizeof (struct _dwg_object_SYNERGYMAPPINGS) },	/* 1762 */
+  { "SYSTEM_VAR_BASE", DWG_TYPE_SYSTEM_VAR_BASE /*(787)*/, _dwg_SYSTEM_VAR_BASE_fields, sizeof (struct _dwg_object_SYSTEM_VAR_BASE) },	/* 1763 */
+  { "TABLE", DWG_TYPE_TABLE /*(788)*/, _dwg_TABLE_fields, sizeof (struct _dwg_entity_TABLE) },	/* 1764 */
+  { "TABLECONTENT", DWG_TYPE_TABLECONTENT /*(789)*/, _dwg_TABLECONTENT_fields, sizeof (struct _dwg_object_TABLECONTENT) },	/* 1765 */
+  { "TABLEGEOMETRY", DWG_TYPE_TABLEGEOMETRY /*(790)*/, _dwg_TABLEGEOMETRY_fields, sizeof (struct _dwg_object_TABLEGEOMETRY) },	/* 1766 */
+  { "TABLESTYLE", DWG_TYPE_TABLESTYLE /*(791)*/, _dwg_TABLESTYLE_fields, sizeof (struct _dwg_object_TABLESTYLE) },	/* 1767 */
+  { "TCH_ARROW", DWG_TYPE_TCH_ARROW /*(2232)*/, NULL, 0 },	/* 1768 */
+  { "TCH_AXIS_LABEL", DWG_TYPE_TCH_AXIS_LABEL /*(2233)*/, NULL, 0 },	/* 1769 */
+  { "TCH_BLOCK_INSERT", DWG_TYPE_TCH_BLOCK_INSERT /*(2234)*/, NULL, 0 },	/* 1770 */
+  { "TCH_COLUMN", DWG_TYPE_TCH_COLUMN /*(2235)*/, NULL, 0 },	/* 1771 */
+  { "TCH_DBCONFIG", DWG_TYPE_TCH_DBCONFIG /*(2236)*/, NULL, 0 },	/* 1772 */
+  { "TCH_DIMENSION2", DWG_TYPE_TCH_DIMENSION2 /*(2237)*/, NULL, 0 },	/* 1773 */
+  { "TCH_DRAWINGINDEX", DWG_TYPE_TCH_DRAWINGINDEX /*(2238)*/, NULL, 0 },	/* 1774 */
+  { "TCH_HANDRAIL", DWG_TYPE_TCH_HANDRAIL /*(2239)*/, NULL, 0 },	/* 1775 */
+  { "TCH_LINESTAIR", DWG_TYPE_TCH_LINESTAIR /*(2240)*/, NULL, 0 },	/* 1776 */
+  { "TCH_OPENING", DWG_TYPE_TCH_OPENING /*(2241)*/, NULL, 0 },	/* 1777 */
+  { "TCH_RECTSTAIR", DWG_TYPE_TCH_RECTSTAIR /*(2242)*/, NULL, 0 },	/* 1778 */
+  { "TCH_SLAB", DWG_TYPE_TCH_SLAB /*(2243)*/, NULL, 0 },	/* 1779 */
+  { "TCH_SPACE", DWG_TYPE_TCH_SPACE /*(2244)*/, NULL, 0 },	/* 1780 */
+  { "TCH_TEXT", DWG_TYPE_TCH_TEXT /*(2245)*/, NULL, 0 },	/* 1781 */
+  { "TCH_WALL", DWG_TYPE_TCH_WALL /*(2246)*/, NULL, 0 },	/* 1782 */
+  { "TEXT", DWG_TYPE_TEXT /*(1)*/, _dwg_TEXT_fields, sizeof (struct _dwg_entity_TEXT) },	/* 1783 */
+  { "TEXTOBJECTCONTEXTDATA", DWG_TYPE_TEXTOBJECTCONTEXTDATA /*(792)*/, _dwg_TEXTOBJECTCONTEXTDATA_fields, sizeof (struct _dwg_object_TEXTOBJECTCONTEXTDATA) },	/* 1784 */
+  { "TGrupoPuntos", DWG_TYPE_TGrupoPuntos /*(2247)*/, NULL, 0 },	/* 1785 */
+  { "TOLERANCE", DWG_TYPE_TOLERANCE /*(46)*/, _dwg_TOLERANCE_fields, sizeof (struct _dwg_entity_TOLERANCE) },	/* 1786 */
+  { "TRACE", DWG_TYPE_TRACE /*(32)*/, _dwg_TRACE_fields, sizeof (struct _dwg_entity_TRACE) },	/* 1787 */
+  { "TVDEVICEPROPERTIES", DWG_TYPE_TVDEVICEPROPERTIES /*(793)*/, _dwg_TVDEVICEPROPERTIES_fields, sizeof (struct _dwg_object_TVDEVICEPROPERTIES) },	/* 1788 */
+  { "UCS", DWG_TYPE_UCS /*(63)*/, _dwg_UCS_fields, sizeof (struct _dwg_object_UCS) },	/* 1789 */
+  { "UCS_CONTROL", DWG_TYPE_UCS_CONTROL /*(62)*/, _dwg_UCS_CONTROL_fields, sizeof (struct _dwg_object_UCS_CONTROL) },	/* 1790 */
+  { "UNKNOWN_ENT", DWG_TYPE_UNKNOWN_ENT /*(65534)*/, _dwg_UNKNOWN_ENT_fields, sizeof (struct _dwg_entity_UNKNOWN_ENT) },	/* 1791 */
+  { "UNKNOWN_OBJ", DWG_TYPE_UNKNOWN_OBJ /*(65535)*/, _dwg_UNKNOWN_OBJ_fields, sizeof (struct _dwg_object_UNKNOWN_OBJ) },	/* 1792 */
+  { "UNUSED", DWG_TYPE_UNUSED /*(0)*/, NULL, 0 },	/* 1793 */
+  { "VAACIMAGEINVENTORY", DWG_TYPE_VAACIMAGEINVENTORY /*(2248)*/, NULL, 0 },	/* 1794 */
+  { "VAACXREFPANELOBJECT", DWG_TYPE_VAACXREFPANELOBJECT /*(2249)*/, NULL, 0 },	/* 1795 */
+  { "VBA_PROJECT", DWG_TYPE_VBA_PROJECT /*(81)*/, _dwg_VBA_PROJECT_fields, sizeof (struct _dwg_object_VBA_PROJECT) },	/* 1796 */
+  { "VERTEX_2D", DWG_TYPE_VERTEX_2D /*(10)*/, _dwg_VERTEX_2D_fields, sizeof (struct _dwg_entity_VERTEX_2D) },	/* 1797 */
+  { "VERTEX_3D", DWG_TYPE_VERTEX_3D /*(11)*/, _dwg_VERTEX_3D_fields, sizeof (struct _dwg_entity_VERTEX_3D) },	/* 1798 */
+  { "VERTEX_MESH", DWG_TYPE_VERTEX_MESH /*(12)*/, _dwg_VERTEX_3D_fields, sizeof (struct _dwg_entity_VERTEX_3D) },	/* 1799 */
+  { "VERTEX_PFACE", DWG_TYPE_VERTEX_PFACE /*(13)*/, _dwg_VERTEX_3D_fields, sizeof (struct _dwg_entity_VERTEX_3D) },	/* 1800 */
+  { "VERTEX_PFACE_FACE", DWG_TYPE_VERTEX_PFACE_FACE /*(14)*/, _dwg_VERTEX_PFACE_FACE_fields, sizeof (struct _dwg_entity_VERTEX_PFACE_FACE) },	/* 1801 */
+  { "VIEW", DWG_TYPE_VIEW /*(61)*/, _dwg_VIEW_fields, sizeof (struct _dwg_object_VIEW) },	/* 1802 */
+  { "VIEWPORT", DWG_TYPE_VIEWPORT /*(34)*/, _dwg_VIEWPORT_fields, sizeof (struct _dwg_entity_VIEWPORT) },	/* 1803 */
+  { "VIEWREP", DWG_TYPE_VIEWREP /*(2250)*/, _dwg_VIEWREP_fields, sizeof (struct _dwg_object_VIEWREP) },	/* 1804 */
+  { "VIEWREPBLOCKREFERENCE", DWG_TYPE_VIEWREPBLOCKREFERENCE /*(2251)*/, _dwg_INSERT_fields, sizeof (struct _dwg_entity_INSERT) },	/* 1805 */
+  { "VIEWREPCUTDEFINITION", DWG_TYPE_VIEWREPCUTDEFINITION /*(794)*/, _dwg_VIEWREPCUTDEFINITION_fields, sizeof (struct _dwg_object_VIEWREPCUTDEFINITION) },	/* 1806 */
+  { "VIEWREPDETAILDEFINITION", DWG_TYPE_VIEWREPDETAILDEFINITION /*(795)*/, _dwg_VIEWREPDETAILDEFINITION_fields, sizeof (struct _dwg_object_VIEWREPDETAILDEFINITION) },	/* 1807 */
+  { "VIEWREPFUSIONSOURCE", DWG_TYPE_VIEWREPFUSIONSOURCE /*(796)*/, _dwg_VIEWREPFUSIONSOURCE_fields, sizeof (struct _dwg_object_VIEWREPFUSIONSOURCE) },	/* 1808 */
+  { "VIEWREPIMAGE", DWG_TYPE_VIEWREPIMAGE /*(797)*/, _dwg_VIEWREPIMAGE_fields, sizeof (struct _dwg_entity_VIEWREPIMAGE) },	/* 1809 */
+  { "VIEWREPINVENTORSOURCE", DWG_TYPE_VIEWREPINVENTORSOURCE /*(798)*/, _dwg_VIEWREPINVENTORSOURCE_fields, sizeof (struct _dwg_object_VIEWREPINVENTORSOURCE) },	/* 1810 */
+  { "VIEWREPMODELPLANEDEF", DWG_TYPE_VIEWREPMODELPLANEDEF /*(799)*/, _dwg_VIEWREPMODELPLANEDEF_fields, sizeof (struct _dwg_object_VIEWREPMODELPLANEDEF) },	/* 1811 */
+  { "VIEWREPMODELSPACESOURCE", DWG_TYPE_VIEWREPMODELSPACESOURCE /*(800)*/, _dwg_VIEWREPMODELSPACESOURCE_fields, sizeof (struct _dwg_object_VIEWREPMODELSPACESOURCE) },	/* 1812 */
+  { "VIEWREPORIENTATION", DWG_TYPE_VIEWREPORIENTATION /*(801)*/, _dwg_VIEWREPORIENTATION_fields, sizeof (struct _dwg_object_VIEWREPORIENTATION) },	/* 1813 */
+  { "VIEWREPORIENTATIONDEF", DWG_TYPE_VIEWREPORIENTATIONDEF /*(802)*/, _dwg_VIEWREPORIENTATIONDEF_fields, sizeof (struct _dwg_object_VIEWREPORIENTATIONDEF) },	/* 1814 */
+  { "VIEWREPPROJECTIONDEF", DWG_TYPE_VIEWREPPROJECTIONDEF /*(803)*/, _dwg_VIEWREPPROJECTIONDEF_fields, sizeof (struct _dwg_object_VIEWREPPROJECTIONDEF) },	/* 1815 */
+  { "VIEWREPSECTIONDEFINITION", DWG_TYPE_VIEWREPSECTIONDEFINITION /*(804)*/, _dwg_VIEWREPSECTIONDEFINITION_fields, sizeof (struct _dwg_object_VIEWREPSECTIONDEFINITION) },	/* 1816 */
+  { "VIEWREPSOURCE", DWG_TYPE_VIEWREPSOURCE /*(805)*/, _dwg_VIEWREPSOURCE_fields, sizeof (struct _dwg_object_VIEWREPSOURCE) },	/* 1817 */
+  { "VIEWREPSOURCEMGR", DWG_TYPE_VIEWREPSOURCEMGR /*(806)*/, _dwg_VIEWREPSOURCEMGR_fields, sizeof (struct _dwg_object_VIEWREPSOURCEMGR) },	/* 1818 */
+  { "VIEWREPSTANDARD", DWG_TYPE_VIEWREPSTANDARD /*(807)*/, _dwg_VIEWREPSTANDARD_fields, sizeof (struct _dwg_object_VIEWREPSTANDARD) },	/* 1819 */
+  { "VIEW_CONTROL", DWG_TYPE_VIEW_CONTROL /*(60)*/, _dwg_VIEW_CONTROL_fields, sizeof (struct _dwg_object_VIEW_CONTROL) },	/* 1820 */
+  { "VISIBILITYGRIPENTITY", DWG_TYPE_VISIBILITYGRIPENTITY /*(808)*/, _dwg_VISIBILITYGRIPENTITY_fields, sizeof (struct _dwg_entity_VISIBILITYGRIPENTITY) },	/* 1821 */
+  { "VISIBILITYPARAMETERENTITY", DWG_TYPE_VISIBILITYPARAMETERENTITY /*(809)*/, _dwg_VISIBILITYPARAMETERENTITY_fields, sizeof (struct _dwg_entity_VISIBILITYPARAMETERENTITY) },	/* 1822 */
+  { "VISUALSTYLE", DWG_TYPE_VISUALSTYLE /*(810)*/, _dwg_VISUALSTYLE_fields, sizeof (struct _dwg_object_VISUALSTYLE) },	/* 1823 */
+  { "VPORT", DWG_TYPE_VPORT /*(65)*/, _dwg_VPORT_fields, sizeof (struct _dwg_object_VPORT) },	/* 1824 */
+  { "VPORT_CONTROL", DWG_TYPE_VPORT_CONTROL /*(64)*/, _dwg_VPORT_CONTROL_fields, sizeof (struct _dwg_object_VPORT_CONTROL) },	/* 1825 */
+  { "VX_CONTROL", DWG_TYPE_VX_CONTROL /*(70)*/, _dwg_VX_CONTROL_fields, sizeof (struct _dwg_object_VX_CONTROL) },	/* 1826 */
+  { "VX_TABLE_RECORD", DWG_TYPE_VX_TABLE_RECORD /*(71)*/, _dwg_VX_TABLE_RECORD_fields, sizeof (struct _dwg_object_VX_TABLE_RECORD) },	/* 1827 */
+  { "WIPEOUT", DWG_TYPE_WIPEOUT /*(811)*/, _dwg_WIPEOUT_fields, sizeof (struct _dwg_entity_WIPEOUT) },	/* 1828 */
+  { "WIPEOUTVARIABLES", DWG_TYPE_WIPEOUTVARIABLES /*(812)*/, _dwg_WIPEOUTVARIABLES_fields, sizeof (struct _dwg_object_WIPEOUTVARIABLES) },	/* 1829 */
+  { "XLINE", DWG_TYPE_XLINE /*(41)*/, _dwg_RAY_fields, sizeof (struct _dwg_entity_RAY) },	/* 1830 */
+  { "XRECORD", DWG_TYPE_XRECORD /*(79)*/, _dwg_XRECORD_fields, sizeof (struct _dwg_object_XRECORD) },	/* 1831 */
+  { "XREFPANELOBJECT", DWG_TYPE_XREFPANELOBJECT /*(813)*/, NULL, 0 },	/* 1832 */
+  { "XYGRIPENTITY", DWG_TYPE_XYGRIPENTITY /*(820)*/, _dwg_XYGRIPENTITY_fields, sizeof (struct _dwg_entity_XYGRIPENTITY) },	/* 1833 */
+  { "XYPARAMETERENTITY", DWG_TYPE_XYPARAMETERENTITY /*(814)*/, _dwg_XYPARAMETERENTITY_fields, sizeof (struct _dwg_entity_XYPARAMETERENTITY) },	/* 1834 */
 
 };
 
@@ -69493,6 +70164,14 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "VIEWREPMODELSPACESOURCE_item", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_item_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_item) },	/* 3208 */
   { "VIEWREPMODELSPACESOURCE_occurrence", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_occurrence_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_occurrence) },	/* 3209 */
   { "VIEWREPMODELSPACESOURCE_pathnode", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_pathnode_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_pathnode) },	/* 3210 */
+  { "VIEWREP_bodyinstancerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyinstancerep_fields, sizeof (Dwg_VIEWREP_bodyinstancerep) },	/* 3211 */
+  { "VIEWREP_bodyoverride", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyoverride_fields, sizeof (Dwg_VIEWREP_bodyoverride) },	/* 3212 */
+  { "VIEWREP_bodyref", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyref_fields, sizeof (Dwg_VIEWREP_bodyref) },	/* 3213 */
+  { "VIEWREP_edgeentity", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_edgeentity_fields, sizeof (Dwg_VIEWREP_edgeentity) },	/* 3214 */
+  { "VIEWREP_edgerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_edgerep_fields, sizeof (Dwg_VIEWREP_edgerep) },	/* 3215 */
+  { "VIEWREP_featurerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_featurerep_fields, sizeof (Dwg_VIEWREP_featurerep) },	/* 3216 */
+  { "VIEWREP_sketch", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_sketch_fields, sizeof (Dwg_VIEWREP_sketch) },	/* 3217 */
+  { "VIEWREP_threadpair", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_threadpair_fields, sizeof (Dwg_VIEWREP_threadpair) },	/* 3218 */
 
 };
 
@@ -69580,6 +70259,11 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ACIDOBJECTTONOTIFY", {"AcDbObject", "AcIdObjectToNotify", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACIDSTREAM", {"AcDbObject", "AcIdStream", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACIDVERSION", {"AcDbObject", "AcIdVersion", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACIDVIEWARC", {"AcDbEntity", "AcIdViewArc", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACIDVIEWCIRCLE", {"AcDbEntity", "AcIdViewCircle", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACIDVIEWELLIPSE", {"AcDbEntity", "AcIdViewEllipse", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACIDVIEWLINE", {"AcDbEntity", "AcIdViewLine", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACIDVIEWSPLINE", {"AcDbEntity", "AcIdViewSpline", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACIMDBLSTATICVAR", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACIMINTSTATICVAR", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACIMINTSYSVAR", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -70824,18 +71508,24 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ASSOCBENDNODEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocFdMLeaderActionBody", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCBENDTABLEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocRefTableActionBody", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCBLENDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocBlendSurfaceActionBody", NULL, NULL, NULL} },
+  { "ASSOCBOOLOPERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocBoolOperActionBody", NULL, NULL, NULL, NULL, NULL} },
+  { "ASSOCCLONEANDPOSITIONENTITYACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCCOMPOUNDACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocCompoundActionParam", NULL, NULL, NULL, NULL, NULL} },
+  { "ASSOCCOORDSYSTEMACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocCompoundActionParam", "AcDbAssocCoordSystemActionParam", NULL, NULL, NULL, NULL} },
   { "ASSOCDEPENDENCY", {"AcDbObject", "AcDbAssocDependency", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCDIMDEPENDENCYBODY", {"AcDbObject", "AcDbAssocDependencyBody", "AcDbImpAssocDimDependencyBodyBase", "AcDbAssocDimDependencyBody", NULL, NULL, NULL, NULL} },
   { "ASSOCEDGEACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocEdgeActionParam", NULL, NULL, NULL, NULL} },
   { "ASSOCEDGECHAMFERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocEdgeFilletChamferActionBody", "AcDbAssocPersSubentId", NULL, NULL} },
   { "ASSOCEDGEFILLETACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocEdgeFilletChamferActionBody", "AcDbAssocPersSubentId", NULL, NULL} },
   { "ASSOCEXTENDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocExtendSurfaceActionBody", NULL, NULL, NULL} },
+  { "ASSOCEXTERNALPERSSUBENTIDHOLDER", {"AcDbEntity", "AcDbAssocExternalPersSubentIdHolder", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCEXTRUDEDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocExtrudedSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCFACEACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocFaceActionParam", NULL, NULL, NULL, NULL} },
   { "ASSOCFDMLEADERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocFdMLeaderActionBody", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCFILLETSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocFilletSurfaceActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCGEOMDEPENDENCY", {"AcDbObject", "AcDbAssocDependency", "AcDbAssocGeomDependency", "AcDbAssocPersSubentId", NULL, NULL, NULL, NULL} },
+  { "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocImpliedSurfaceOrSolidActionBody", NULL, NULL, NULL, NULL, NULL} },
+  { "ASSOCINVENTORPERSSUBENTIDMANAGER", {"AcDbObject", "AcDbAssocInventorPersSubentIdManager", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCLOFTEDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocLoftedSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCMLEADERACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocParamBasedActionBody", "AcDbAssocMLeaderActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCNETWORK", {"AcDbObject", "AcDbAssocAction", "AcDbAssocNetwork", NULL, NULL, NULL, NULL, NULL} },
@@ -70850,11 +71540,15 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ASSOCPERSSUBENTMANAGER", {"AcDbObject", "AcDbAssocPersSubentManager", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCPLANESURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocPlaneSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCPOINTREFACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocCompoundActionParam", "AcDbAssocPointRefActionParam", NULL, NULL, NULL, NULL} },
+  { "ASSOCPOSITIONENTITYACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER", {"AcDbEntity", "AcDbAssocProjectedEntityPersSubentIdHolder", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCREFTABLEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocRefTableActionBody", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCRESTOREENTITYSTATEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocRestoreEntityStateActionBody", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCREVOLVEDSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocRevolvedSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCROTATEDDIMACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocParamBasedActionBody", "AssocRotatedDimActionBody", NULL, NULL, NULL, NULL} },
   { "ASSOCSWEPTSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocSweptSurfaceActionBody", NULL, NULL, NULL} },
+  { "ASSOCTRIMMINGBODYACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocAsmBodyActionParam", "AcDbAssocFaceActionParam", "AcDbAssocTrimmingBodyActionParam", NULL, NULL} },
+  { "ASSOCTRIMMINGPATHACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocCompoundActionParam", "AcDbAssocPathActionParam", "AcDbAssocTrimmingPathActionParam", NULL, NULL, NULL} },
   { "ASSOCTRIMSURFACEACTIONBODY", {"AcDbObject", "AcDbAssocActionBody", "AcDbAssocSurfaceActionBody", "AcDbAssocPathBasedSurfaceActionBody", "AcDbAssocTrimSurfaceActionBody", NULL, NULL, NULL} },
   { "ASSOCVALUEDEPENDENCY", {"AcDbObject", "AcDbAssocDependency", "AcDbAssocValueDependency", NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCVARIABLE", {"AcDbObject", "AcDbAssocAction", "AcDbAssocVariable", NULL, NULL, NULL, NULL, NULL} },
@@ -70865,6 +71559,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ASSOCVIEWREPACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocObjectActionParam", "AcDbAssocViewRepActionParam", NULL, NULL, NULL} },
   { "ASSOCVIEWREPHATCHACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocObjectActionParam", "AcDbAssocViewRepHatchActionParam", NULL, NULL, NULL} },
   { "ASSOCVIEWREPHATCHMANAGER", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocCompoundActionParam", "AcDbAssocViewRepHatchManager", NULL, NULL, NULL, NULL} },
+  { "ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER", {"AcDbEntity", "AcDbAssocViewRepProvisionalPersSubentIdManager", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ASSOCVIEWSTYLEACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocObjectActionParam", "AcDbAssocViewStyleActionParam", NULL, NULL, NULL} },
   { "ASSOCVIEWSYMBOLACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocObjectActionParam", "AcDbAssocViewSymbolActionParam", NULL, NULL, NULL} },
   { "ATTDEF", {"AcDbEntity", "AcDbText", "AcDbAttributeDefinition", NULL, NULL, NULL, NULL, NULL} },
@@ -70929,6 +71624,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "DATALINK", {"AcDbObject", "AcDbDataLink", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "DATATABLE", {"AcDbObject", "ACDBDATATABLE", "AcDbDataTable", NULL, NULL, NULL, NULL, NULL} },
   { "DBCOLOR", {"AcDbObject", "AcDbColor", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "DETAILBOUNDARY", {"AcDbEntity", "AcDbViewSymbol", "AcDbDetailSymbol", NULL, NULL, NULL, NULL, NULL} },
   { "DETAILVIEWSTYLE", {"AcDbObject", "AcDbModelDocViewStyle", "AcDbDetailViewStyle", NULL, NULL, NULL, NULL, NULL} },
   { "DGNDEFINITION", {"AcDbObject", "AcDbUnderlayDefinition", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "DGNUNDERLAY", {"AcDbEntity", "AcDbUnderlayReference", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -70965,6 +71661,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "FLIPPARAMETERENTITY", {"AcDbEntity", "AcDbBlockFlipParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "FUSIONBULLETIN", {"AcDbObject", "AcDbFusionBulletin", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GEODATA", {"AcDbObject", "AcDbGeoData", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "GEOMAPDEF", {"AcDbObject", "AcDbGeoMapDef", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GEOMAPIMAGE", {"AcDbEntity", "AcDbRasterImage", "AcDbGeoMap", NULL, NULL, NULL, NULL, NULL} },
   { "GEOPOSITIONMARKER", {"AcDbEntity", "AcDbGeoPositionMarker", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GRADIENT_BACKGROUND", {"AcDbObject", "AcDbGradientBackground", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -70974,6 +71671,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "HELIX", {"AcDbEntity", "AcDbSpline", "AcDbHelix", NULL, NULL, NULL, NULL, NULL} },
   { "IBL_BACKGROUND", {"AcDbObject", "AcDbIBLBackground", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "IDBUFFER", {"AcDbObject", "AcDbIdBuffer", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "IDWSTREAM", {"AcDbObject", "AcDbIdwStream", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "IDWVERSION", {"AcDbObject", "AcDbIdwVersion", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "IMAGE", {"AcDbEntity", "AcDbRasterImage", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "IMAGEDEF", {"AcDbObject", "AcDbRasterImageDef", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "IMAGEDEF_REACTOR", {"AcDbObject", "AcDbRasterImageDefReactor", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -71074,6 +71773,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ROTATIONPARAMETERENTITY", {"AcDbEntity", "AcDbBlockRotationParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "RTEXT", {"AcDbEntity", "RText", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SCALE", {"AcDbObject", "AcDbScale", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "SECTIONLINE", {"AcDbEntity", "AcDbViewSymbol", "AcDbSectionSymbol", NULL, NULL, NULL, NULL, NULL} },
   { "SECTIONOBJECT", {"AcDbEntity", "AcDbSection", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SECTIONVIEWSTYLE", {"AcDbObject", "AcDbModelDocViewStyle", "AcDbSectionViewStyle", NULL, NULL, NULL, NULL, NULL} },
   { "SECTION_MANAGER", {"AcDbObject", "AcDbSectionManager", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -71094,6 +71794,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "STYLE_CONTROL", {"AcDbSymbolTable", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SUN", {"AcDbObject", "AcDbSun", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SUNSTUDY", {"AcDbObject", "AcDbSunStudy", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "SURFACE", {"AcDbEntity", "AcDbModelerGeometry", "AcDb3dSolid", "AcDbSurface", NULL, NULL, NULL, NULL} },
   { "SWEPTSURFACE", {"AcDbEntity", "AcDbModelerGeometry", "AcDb3dSolid", "AcDbSurface", "AcDbSweptSurface", NULL, NULL, NULL} },
   { "SYMODELSPACEVIEWSELSET", {"AcDbObject", "AcDbViewRepModelSpaceViewSelSet", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SYNERGYBULLETIN", {"AcDbObject", "AcDbSynergyBulletin", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -71120,6 +71821,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "VERTEX_PFACE_FACE", {"AcDbEntity", "AcDbFaceRecord", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VIEW", {"AcDbSymbolTableRecord", "AcDbViewTableRecord", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VIEWPORT", {"AcDbEntity", "AcDbViewport", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "VIEWREP", {"AcDbObject", "AcDbViewRep", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "VIEWREPBLOCKREFERENCE", {"AcDbEntity", "AcDbBlockReference", "AcDbViewRepBlockReference", NULL, NULL, NULL, NULL, NULL} },
   { "VIEWREPCUTDEFINITION", {"AcDbObject", "AcDbViewRepCutDefinition", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VIEWREPDETAILDEFINITION", {"AcDbObject", "AcDbViewRepCutDefinition", "AcDbViewRepDetailDefinition", NULL, NULL, NULL, NULL, NULL} },
   { "VIEWREPFUSIONSOURCE", {"AcDbObject", "AcDbViewRepSource", "AcDbViewRepFusionSource", NULL, NULL, NULL, NULL, NULL} },

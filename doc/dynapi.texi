@@ -1213,6 +1213,81 @@ Dwg_ACIDCOMPLEXENTITY_arc*
 @end vtable
 @end indentedblock
 
+@strong{ACIDVIEWARC} @anchor{ACIDVIEWARC}
+@cindex entity, ACIDVIEWARC
+@vindex ACIDVIEWARC
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item viewport
+H
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDVIEWCIRCLE} @anchor{ACIDVIEWCIRCLE}
+@cindex entity, ACIDVIEWCIRCLE
+@vindex ACIDVIEWCIRCLE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item viewport
+H
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDVIEWELLIPSE} @anchor{ACIDVIEWELLIPSE}
+@cindex entity, ACIDVIEWELLIPSE
+@vindex ACIDVIEWELLIPSE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item viewport
+H
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDVIEWLINE} @anchor{ACIDVIEWLINE}
+@cindex entity, ACIDVIEWLINE
+@vindex ACIDVIEWLINE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item viewport
+H
+
+@end vtable
+@end indentedblock
+
+@strong{ACIDVIEWSPLINE} @anchor{ACIDVIEWSPLINE}
+@cindex entity, ACIDVIEWSPLINE
+@vindex ACIDVIEWSPLINE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item viewport
+H
+
+@end vtable
+@end indentedblock
+
 @strong{ACMBALLOON} @anchor{ACMBALLOON}
 @cindex entity, ACMBALLOON
 @vindex ACMBALLOON
@@ -4980,6 +5055,99 @@ B,	DXF 71
 @end vtable
 @end indentedblock
 
+@strong{ASSOCEXTERNALPERSSUBENTIDHOLDER} @anchor{ASSOCEXTERNALPERSSUBENTIDHOLDER}
+@cindex entity, ASSOCEXTERNALPERSSUBENTIDHOLDER
+@vindex ASSOCEXTERNALPERSSUBENTIDHOLDER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item class_version
+BS,	DXF 90
+@item manager
+H,	DXF 360
+@item revision_guid_data1
+BL,	DXF 90
+@item revision_guid_data2
+BS,	DXF 70
+@item revision_guid_data3
+BS,	DXF 70
+@item revision_guid_data4
+RC,	DXF 280
+@item has_transform
+B,	DXF 290
+@item transform
+BD*,	DXF 40
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER} @anchor{ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER}
+@cindex entity, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER
+@vindex ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item class_version
+BS,	DXF 90
+@item num_sources
+BL,	DXF 90
+@item current_source_id
+BL,	DXF 90
+@item projection_provider
+H,	DXF 330
+@item revision_guid_data1
+BL,	DXF 90
+@item revision_guid_data2
+BS,	DXF 70
+@item revision_guid_data3
+BS,	DXF 70
+@item revision_guid_data4
+RC,	DXF 280
+@item has_transform3d
+B,	DXF 290
+@item transform3d
+BD*,	DXF 40
+@item has_transform
+B,	DXF 290
+@item transform
+BD*,	DXF 40
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER} @anchor{ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER}
+@cindex entity, ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER
+@vindex ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item class_version
+BS,	DXF 90
+@item ref
+H,	DXF 330
+@item id
+BLL
+@item revision_guid_data1
+BL,	DXF 90
+@item revision_guid_data2
+BS,	DXF 70
+@item revision_guid_data3
+BS,	DXF 70
+@item revision_guid_data4
+RC,	DXF 280
+
+@end vtable
+@end indentedblock
+
 @strong{ATTDEF} @anchor{ATTDEF}
 @cindex entity, ATTDEF
 @vindex ATTDEF
@@ -5192,6 +5360,55 @@ BD,	DXF 40
 BT,	DXF 39
 @item extrusion
 BE,	DXF 210
+
+@end vtable
+@end indentedblock
+
+@strong{DETAILBOUNDARY} @anchor{DETAILBOUNDARY}
+@cindex entity, DETAILBOUNDARY
+@vindex DETAILBOUNDARY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item vs_class_version
+BS,	DXF 70
+@item symbol_style_id
+H,	DXF 340
+@item scale
+BD,	DXF 40
+@item owning_view_rep
+H,	DXF 330
+@item sketch_tag
+BS,	DXF 70
+@item class_version
+BS,	DXF 70
+@item model_edge_type
+RC,	DXF 280
+@item boundary_type
+RC,	DXF 280
+@item origin
+3BD,	DXF 10
+@item boundary_size
+2RD,	DXF 10
+@item identifier
+T,	DXF 1
+@item overridden_properties
+BL,	DXF 90
+@item model_edge_origin
+3BD,	DXF 10
+@item detail_view_scale
+BD,	DXF 40
+@item owning_view_scale
+BD,	DXF 40
+@item unknown_50
+3BD,	DXF 10
+@item model_edge_direction
+3BD,	DXF 10
+@item num_vertices
+BL,	DXF 90
 
 @end vtable
 @end indentedblock
@@ -7964,6 +8181,37 @@ H,	DXF 7
 @end vtable
 @end indentedblock
 
+@strong{SECTIONLINE} @anchor{SECTIONLINE}
+@cindex entity, SECTIONLINE
+@vindex SECTIONLINE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item vs_class_version
+BS,	DXF 70
+@item symbol_style_id
+H,	DXF 340
+@item scale
+BD,	DXF 40
+@item owning_view_rep
+H,	DXF 330
+@item sketch_tag
+BS,	DXF 70
+@item class_version
+BS,	DXF 70
+@item flags
+BL,	DXF 90
+@item unknown_54
+BL,	DXF 90
+@item num_section_points
+BL,	DXF 90
+
+@end vtable
+@end indentedblock
+
 @strong{SECTIONOBJECT} @anchor{SECTIONOBJECT}
 @cindex entity, SECTIONOBJECT
 @vindex SECTIONOBJECT
@@ -8140,6 +8388,87 @@ Dwg_SPLINE_control_point*
 struct _dwg_object_entity*
 @item am
 Dwg_AmgStdPart
+
+@end vtable
+@end indentedblock
+
+@strong{SURFACE} @anchor{SURFACE}
+@cindex entity, SURFACE
+@vindex SURFACE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item acis_empty
+B,	DXF 290
+@item unknown
+B
+@item version
+BS,	DXF 70
+@item num_blocks
+BL
+@item block_size
+BL*
+@item encr_sat_data
+char **,	DXF 1
+@item sab_size
+BL
+@item acis_data
+RC*
+@item wireframe_data_present
+B
+@item point_present
+B
+@item point
+3BD
+@item isolines
+BL
+@item isoline_present
+B
+@item num_wires
+BL
+@item wires
+Dwg_3DSOLID_wire*
+@item num_silhouettes
+BL
+@item silhouettes
+Dwg_3DSOLID_silhouette*
+@item _dxf_sab_converted
+B
+@item acis_empty2
+B
+@item extra_acis_data
+struct _dwg_entity_3DSOLID*
+@item num_materials
+BL
+@item materials
+Dwg_3DSOLID_material*
+@item revision_guid
+RC,	DXF 2
+@item revision_major
+BL
+@item revision_minor1
+BS
+@item revision_minor2
+BS
+@item revision_bytes
+RC
+@item num_visualstyles
+BL
+@item visualstyles
+Dwg_3DSOLID_visualstyle*
+@item history_id
+H,	DXF 350
+@item has_revision_guid
+B
+@item acis_empty_bit
+B
+@item u_isolines
+BS,	DXF 71
+@item v_isolines
+BS,	DXF 72
 
 @end vtable
 @end indentedblock
@@ -8840,6 +9169,14 @@ H,	DXF 333
 H,	DXF 361
 
 @end vtable
+@end indentedblock
+
+@strong{VIEWREPBLOCKREFERENCE} @anchor{VIEWREPBLOCKREFERENCE}
+@cindex entity, VIEWREPBLOCKREFERENCE
+@vindex VIEWREPBLOCKREFERENCE
+
+@indentedblock
+@xref{INSERT}
 @end indentedblock
 
 @strong{VIEWREPIMAGE} @anchor{VIEWREPIMAGE}
@@ -25634,6 +25971,58 @@ BS,	DXF 73
 @end vtable
 @end indentedblock
 
+@strong{ASSOCBOOLOPERACTIONBODY} @anchor{ASSOCBOOLOPERACTIONBODY}
+@cindex object, ASSOCBOOLOPERACTIONBODY
+@vindex ASSOCBOOLOPERACTIONBODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aab_version
+BL,	DXF 90
+@item class_version
+BS,	DXF 90
+@item bool_oper_type
+BL,	DXF 90
+@item num_set0
+BL,	DXF 90
+@item num_set1
+BL,	DXF 90
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCCLONEANDPOSITIONENTITYACTIONBODY} @anchor{ASSOCCLONEANDPOSITIONENTITYACTIONBODY}
+@cindex object, ASSOCCLONEANDPOSITIONENTITYACTIONBODY
+@vindex ASSOCCLONEANDPOSITIONENTITYACTIONBODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aab_version
+BL,	DXF 90
+@item position_version
+BS
+@item num_positioned_entity_deps
+BL
+@item positioned_entity_deps
+H*
+@item is_mirror
+B
+@item class_version
+BS,	DXF 90
+@item num_source_entity_deps
+BL
+@item source_entity_deps
+H*
+
+@end vtable
+@end indentedblock
+
 @strong{ASSOCCOMPOUNDACTIONPARAM} @anchor{ASSOCCOMPOUNDACTIONPARAM}
 @cindex object, ASSOCCOMPOUNDACTIONPARAM
 @vindex ASSOCCOMPOUNDACTIONPARAM
@@ -25657,6 +26046,47 @@ BS,	DXF 90
 BL,	DXF 90
 @item params
 H*,	DXF 360
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCCOORDSYSTEMACTIONPARAM} @anchor{ASSOCCOORDSYSTEMACTIONPARAM}
+@cindex object, ASSOCCOORDSYSTEMACTIONPARAM
+@vindex ASSOCCOORDSYSTEMACTIONPARAM
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item is_r2013
+BS,	DXF 90
+@item aap_version
+BL,	DXF 90
+@item name
+T,	DXF 1
+@item acap_version
+BS,	DXF 90
+@item bs1
+BS,	DXF 90
+@item num_params
+BL,	DXF 90
+@item params
+H*,	DXF 360
+@item class_version
+BS,	DXF 90
+@item has_coord_system
+B
+@item coord_system
+BD*
+@item has_evaluated_coord_system
+B
+@item evaluated_coord_system
+BD*
+@item has_object_coord_system
+B
+@item object_coord_system
+BD*
 
 @end vtable
 @end indentedblock
@@ -26010,6 +26440,42 @@ BL
 BL*
 @item dependent_on_compound_object
 B,	DXF 290
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY} @anchor{ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY}
+@cindex object, ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY
+@vindex ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aab_version
+BL,	DXF 90
+@item class_version
+BS,	DXF 90
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCINVENTORPERSSUBENTIDMANAGER} @anchor{ASSOCINVENTORPERSSUBENTIDMANAGER}
+@cindex object, ASSOCINVENTORPERSSUBENTIDMANAGER
+@vindex ASSOCINVENTORPERSSUBENTIDMANAGER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item class_version
+BS,	DXF 90
+@item view_rep_id
+H,	DXF 330
+@item body_id
+BLL
 
 @end vtable
 @end indentedblock
@@ -26432,6 +26898,29 @@ H,	DXF 330
 @end vtable
 @end indentedblock
 
+@strong{ASSOCPOSITIONENTITYACTIONBODY} @anchor{ASSOCPOSITIONENTITYACTIONBODY}
+@cindex object, ASSOCPOSITIONENTITYACTIONBODY
+@vindex ASSOCPOSITIONENTITYACTIONBODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aab_version
+BL,	DXF 90
+@item class_version
+BS,	DXF 90
+@item num_positioned_entity_deps
+BL
+@item positioned_entity_deps
+H*
+@item is_mirror
+B
+
+@end vtable
+@end indentedblock
+
 @strong{ASSOCREFTABLEACTIONBODY} @anchor{ASSOCREFTABLEACTIONBODY}
 @cindex object, ASSOCREFTABLEACTIONBODY
 @vindex ASSOCREFTABLEACTIONBODY
@@ -26545,6 +27034,76 @@ Dwg_ASSOCSURFACEACTIONBODY
 BL,	DXF 90
 @item class_version
 BL,	DXF 90
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCTRIMMINGBODYACTIONPARAM} @anchor{ASSOCTRIMMINGBODYACTIONPARAM}
+@cindex object, ASSOCTRIMMINGBODYACTIONPARAM
+@vindex ASSOCTRIMMINGBODYACTIONPARAM
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item is_r2013
+BS,	DXF 90
+@item aap_version
+BL,	DXF 90
+@item name
+T,	DXF 1
+@item asdap_class_version
+BL,	DXF 90
+@item dep
+H,	DXF 330
+@item abap_class_version
+BS,	DXF 90
+@item has_body
+B,	DXF 290
+@item afap_class_version
+BS,	DXF 90
+@item index
+BL,	DXF 90
+@item class_version
+BS,	DXF 90
+@item relation
+RC,	DXF 280
+
+@end vtable
+@end indentedblock
+
+@strong{ASSOCTRIMMINGPATHACTIONPARAM} @anchor{ASSOCTRIMMINGPATHACTIONPARAM}
+@cindex object, ASSOCTRIMMINGPATHACTIONPARAM
+@vindex ASSOCTRIMMINGPATHACTIONPARAM
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item is_r2013
+BS,	DXF 90
+@item aap_version
+BL,	DXF 90
+@item name
+T,	DXF 1
+@item acap_version
+BS,	DXF 90
+@item bs1
+BS,	DXF 90
+@item num_params
+BL,	DXF 90
+@item params
+H*,	DXF 360
+@item apap_version
+BL,	DXF 90
+@item class_version
+BS,	DXF 90
+@item proj_vector
+3BD,	DXF 10
+@item relation
+RC,	DXF 90
 
 @end vtable
 @end indentedblock
@@ -29802,6 +30361,23 @@ BD,	DXF 140
 @end vtable
 @end indentedblock
 
+@strong{GEOMAPDEF} @anchor{GEOMAPDEF}
+@cindex object, GEOMAPDEF
+@vindex GEOMAPDEF
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item class_version
+BS,	DXF 70
+@item geomap
+H,	DXF 330
+
+@end vtable
+@end indentedblock
+
 @strong{GRADIENT_BACKGROUND} @anchor{GRADIENT_BACKGROUND}
 @cindex object, GRADIENT_BACKGROUND
 @vindex GRADIENT_BACKGROUND
@@ -29919,6 +30495,40 @@ RC
 BL
 @item obj_ids
 H*,	DXF 330
+
+@end vtable
+@end indentedblock
+
+@strong{IDWSTREAM} @anchor{IDWSTREAM}
+@cindex object, IDWSTREAM
+@vindex IDWSTREAM
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item class_version
+BL,	DXF 90
+@item data_size
+BL,	DXF 90
+@item data
+TF,	DXF 310
+
+@end vtable
+@end indentedblock
+
+@strong{IDWVERSION} @anchor{IDWVERSION}
+@cindex object, IDWVERSION
+@vindex IDWVERSION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item version
+BL,	DXF 90
 
 @end vtable
 @end indentedblock
@@ -32644,6 +33254,95 @@ RS
 RC
 @item unknown_r11
 RC
+
+@end vtable
+@end indentedblock
+
+@strong{VIEWREP} @anchor{VIEWREP}
+@cindex object, VIEWREP
+@vindex VIEWREP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item class_version
+BS,	DXF 90
+@item view_type
+BL,	DXF 90
+@item inherit_view_style
+BL,	DXF 90
+@item reference_edge_line_type
+BL,	DXF 90
+@item automatic_scale
+BL,	DXF 90
+@item label
+T,	DXF 1
+@item dpi_resolution_type
+BL,	DXF 90
+@item projection_type
+BL,	DXF 90
+@item design_view
+T,	DXF 1
+@item inventor_drawing_view_id
+BLL
+@item has_logical
+B,	DXF 290
+@item num_body_instance_reps
+BL,	DXF 90
+@item body_instance_reps
+Dwg_VIEWREP_bodyinstancerep*
+@item view_block_reference
+H,	DXF 330
+@item view_border_id
+H,	DXF 330
+@item source_id
+H,	DXF 340
+@item orientation_id
+H,	DXF 360
+@item orientation_def_id
+H,	DXF 360
+@item image_entity_id
+H,	DXF 330
+@item image_viewport_id
+H,	DXF 330
+@item local_view_base_point
+2RD,	DXF 10
+@item local_rotation_angle
+BD,	DXF 40
+@item sel_set_obj_id
+H,	DXF 340
+@item has_sketch_manager
+B,	DXF 290
+@item last_sketch_tag
+BS,	DXF 70
+@item sketch_owning_view_rep
+H,	DXF 330
+@item sketch_block_reference
+H,	DXF 330
+@item num_sketches
+BL,	DXF 90
+@item sketches
+Dwg_VIEWREP_sketch*
+@item num_cut_definitions
+BL,	DXF 90
+@item cut_definitions
+H*,	DXF 360
+@item has_body_manager
+B,	DXF 290
+@item body_manager_id
+H,	DXF 330
+@item num_bodies
+BL,	DXF 90
+@item bodies
+Dwg_VIEWREP_bodyref*
+@item num_body_overrides
+BL,	DXF 90
+@item body_overrides
+Dwg_VIEWREP_bodyoverride*
+@item view_style_id
+H,	DXF 340
 
 @end vtable
 @end indentedblock
@@ -95151,6 +95850,186 @@ H
 B
 @item obj_id
 H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_bodyinstancerep} @anchor{Dwg_VIEWREP_bodyinstancerep}
+@vindex Dwg_VIEWREP_bodyinstancerep
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_VIEWREP*
+@item id
+BLL
+@item guid_data1
+BL
+@item guid_data2
+BS
+@item guid_data3
+BS
+@item guid_data4
+RC
+@item flags
+RC,	DXF 280
+@item transform
+BD*,	DXF 40
+@item num_occ_path
+BL
+@item occ_path
+BLL*
+@item num_feature_reps
+BL,	DXF 90
+@item feature_reps
+Dwg_VIEWREP_featurerep*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_bodyoverride} @anchor{Dwg_VIEWREP_bodyoverride}
+@vindex Dwg_VIEWREP_bodyoverride
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_VIEWREP*
+@item id
+BLL
+@item flags
+BL,	DXF 90
+@item num_occ_path
+BL
+@item occ_path
+BLL*
+@item has_object
+B,	DXF 290
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_bodyref} @anchor{Dwg_VIEWREP_bodyref}
+@vindex Dwg_VIEWREP_bodyref
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_VIEWREP*
+@item id
+BLL
+@item ref
+H,	DXF 330
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_edgeentity} @anchor{Dwg_VIEWREP_edgeentity}
+@vindex Dwg_VIEWREP_edgeentity
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_VIEWREP_edgerep*
+@item entity
+H
+@item flag
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_edgerep} @anchor{Dwg_VIEWREP_edgerep}
+@vindex Dwg_VIEWREP_edgerep
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_VIEWREP_featurerep*
+@item id
+BL,	DXF 90
+@item edge_type
+BL,	DXF 90
+@item num_view_entities
+BL,	DXF 90
+@item view_entities
+Dwg_VIEWREP_edgeentity*
+@item edge_feature_type
+BL,	DXF 90
+@item has_full_edge_curve
+B,	DXF 290
+@item has_thread_info
+B,	DXF 290
+@item thread_id
+BL,	DXF 90
+@item num_thread_pairs
+BL,	DXF 90
+@item thread_pairs
+Dwg_VIEWREP_threadpair*
+@item thread_point
+3BD,	DXF 10
+@item thread_direction
+3BD,	DXF 10
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_featurerep} @anchor{Dwg_VIEWREP_featurerep}
+@vindex Dwg_VIEWREP_featurerep
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_VIEWREP_bodyinstancerep*
+@item id
+BL,	DXF 90
+@item num_edge_reps
+BL,	DXF 90
+@item edge_reps
+Dwg_VIEWREP_edgerep*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_sketch} @anchor{Dwg_VIEWREP_sketch}
+@vindex Dwg_VIEWREP_sketch
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_VIEWREP*
+@item classname
+T,	DXF 1
+@item sketch_tag
+BS,	DXF 70
+@item symbol_obj_id
+H
+@item child_view_id
+H
+@item definition_entity_id
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_VIEWREP_threadpair} @anchor{Dwg_VIEWREP_threadpair}
+@vindex Dwg_VIEWREP_threadpair
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_VIEWREP_edgerep*
+@item first
+BL
+@item second
+BL
 
 @end vtable
 @end indentedblock

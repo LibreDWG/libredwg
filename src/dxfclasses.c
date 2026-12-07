@@ -99,12 +99,12 @@ struct Dwg_DXFClass {int name; const char *const cppname; unsigned apptype:4; un
 
 GCC46_DIAG_IGNORE(-Wmissing-field-initializers);
 
-#define TOTAL_KEYWORDS 268
+#define TOTAL_KEYWORDS 286
 #define MIN_WORD_LENGTH 3
-#define MAX_WORD_LENGTH 39
+#define MAX_WORD_LENGTH 46
 #define MIN_HASH_VALUE 4
-#define MAX_HASH_VALUE 1058
-/* maximum key range = 1055, duplicates = 0 */
+#define MAX_HASH_VALUE 969
+/* maximum key range = 966, duplicates = 0 */
 
 #ifdef __GNUC__
 __inline
@@ -118,19 +118,19 @@ hash (const char *str, size_t len)
 {
   static const unsigned short asso_values[] =
     {
-      1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059,
-      1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059,
-      1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059,
-      1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059,
-      1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059,
-         5,    5, 1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059,
-      1059, 1059, 1059, 1059, 1059,    0,  325,    5,  290,   10,
-        90,  165,   75,   10,    0,    0,   15,  260,   60,    5,
-       185, 1059,   95,   50,   90,  325,  195,   50,  210,  435,
-         0, 1059, 1059, 1059, 1059,   85, 1059,    0, 1059,    0,
-      1059,   10, 1059, 1059, 1059,    0, 1059, 1059, 1059, 1059,
-      1059,    0,   10, 1059, 1059, 1059,    0, 1059, 1059, 1059,
-      1059, 1059, 1059, 1059, 1059, 1059, 1059, 1059
+      970, 970, 970, 970, 970, 970, 970, 970, 970, 970,
+      970, 970, 970, 970, 970, 970, 970, 970, 970, 970,
+      970, 970, 970, 970, 970, 970, 970, 970, 970, 970,
+      970, 970, 970, 970, 970, 970, 970, 970, 970, 970,
+      970, 970, 970, 970, 970, 970, 970, 970, 970, 970,
+        5,   0, 970, 970, 970, 970, 970, 970, 970, 970,
+      970, 970, 970, 970, 970,   0, 225,   5, 195,  10,
+      275, 330, 100,  15,  40,  50, 115, 285,  65,  50,
+       65, 970, 105,   5, 170, 300, 220,  55, 180, 375,
+        5, 970, 970, 970, 970,   0, 970,   0, 970,   0,
+      970,   0, 970, 970, 970,   0, 970, 970, 970, 970,
+      970,   0,   0, 970, 970, 970,   0, 970, 970, 970,
+      970, 970, 970, 970, 970, 970, 970, 970
     };
   unsigned int hval = len & UINT_MAX;
 
@@ -197,269 +197,287 @@ struct stringpool_t
     char stringpool_str6[sizeof("Format")];
     char stringpool_str9[sizeof("DATATABLE")];
     char stringpool_str10[sizeof("SCALE")];
+    char stringpool_str13[sizeof("AcDbGeoMapDef")];
     char stringpool_str14[sizeof("MESH")];
-    char stringpool_str15[sizeof("LIGHT")];
-    char stringpool_str16[sizeof("mcsDbObject")];
-    char stringpool_str18[sizeof("MATERIAL")];
+    char stringpool_str16[sizeof("spdsRelationMark")];
     char stringpool_str19[sizeof("McDbContainer2")];
+    char stringpool_str20[sizeof("LIGHT")];
+    char stringpool_str21[sizeof("LAYER_INDEX")];
+    char stringpool_str23[sizeof("MATERIAL")];
+    char stringpool_str25[sizeof("TABLESTYLE")];
     char stringpool_str27[sizeof("TABLECONTENT")];
-    char stringpool_str32[sizeof("NOTEPOSITION")];
-    char stringpool_str34[sizeof("LIGHTLIST")];
-    char stringpool_str36[sizeof("spdsRelationMark")];
-    char stringpool_str40[sizeof("ACDBNOTETEMPLATEDATA")];
-    char stringpool_str41[sizeof("ACDBVIEWREPIMAGE")];
-    char stringpool_str44[sizeof("ACDBVIEWREPSTANDARD")];
-    char stringpool_str50[sizeof("ACDBSECTIONVIEWSTYLE")];
-    char stringpool_str51[sizeof("VISUALSTYLE")];
-    char stringpool_str52[sizeof("ACDBREDIRECTIONSSTREAM")];
-    char stringpool_str54[sizeof("FLIPPARAMETERENTITY")];
-    char stringpool_str55[sizeof("BLOCKLINEARGRIP")];
-    char stringpool_str58[sizeof("ROTATIONPARAMETERENTITY")];
-    char stringpool_str62[sizeof("ACDBVIEWREPORIENTATION")];
-    char stringpool_str65[sizeof("ACDBVIEWREPORIENTATIONDEF")];
-    char stringpool_str68[sizeof("DIMASSOC")];
-    char stringpool_str70[sizeof("TABLESTYLE")];
+    char stringpool_str28[sizeof("DIMASSOC")];
+    char stringpool_str30[sizeof("ACSH_CONE_CLASS")];
+    char stringpool_str41[sizeof("ACDBVIEWREP")];
+    char stringpool_str44[sizeof("ACDBASSOCEDGEACTIONPARAM")];
+    char stringpool_str46[sizeof("ACDBVIEWREPIMAGE")];
+    char stringpool_str47[sizeof("LSDEFINITION")];
+    char stringpool_str49[sizeof("ACDBVIEWREPSTANDARD")];
+    char stringpool_str55[sizeof("ACDBASSOCEDGECHAMFERACTIONBODY")];
+    char stringpool_str61[sizeof("mcsDbObject")];
+    char stringpool_str72[sizeof("SWEPTSURFACE")];
     char stringpool_str75[sizeof("ACDBASSOCACTION")];
-    char stringpool_str77[sizeof("PLANESURFACE")];
-    char stringpool_str78[sizeof("SORTENTSTABLE")];
+    char stringpool_str79[sizeof("ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY")];
     char stringpool_str80[sizeof("ACDBASSOCACTIONPARAM")];
-    char stringpool_str81[sizeof("ACSH_WEDGE_CLASS")];
-    char stringpool_str82[sizeof("LSDEFINITION")];
-    char stringpool_str89[sizeof("ACDBASSOCEDGEACTIONPARAM")];
-    char stringpool_str92[sizeof("ACDBASSOCASMBODYACTIONPARAM")];
-    char stringpool_str95[sizeof("RTEXT")];
-    char stringpool_str96[sizeof("LAYOUT")];
-    char stringpool_str97[sizeof("PLOTSETTINGS")];
-    char stringpool_str99[sizeof("ACDBDETAILVIEWSTYLE")];
-    char stringpool_str100[sizeof("ACDBASSOCEDGECHAMFERACTIONBODY")];
-    char stringpool_str101[sizeof("BLOCKSCALEACTION")];
-    char stringpool_str102[sizeof("PARTIAL_VIEWING_FILTER")];
-    char stringpool_str103[sizeof("ACDBASSOCCOMPOUNDACTIONPARAM")];
-    char stringpool_str106[sizeof("LAYER_INDEX")];
+    char stringpool_str81[sizeof("ACDBASSOCCLONEANDPOSITIONENTITYACTIONBODY")];
+    char stringpool_str85[sizeof("ACDBNOTETEMPLATEDATA")];
+    char stringpool_str86[sizeof("ACSH_WEDGE_CLASS")];
+    char stringpool_str91[sizeof("ACSH_SWEEP_CLASS")];
+    char stringpool_str94[sizeof("ACSH_CYLINDER_CLASS")];
+    char stringpool_str95[sizeof("ACDBSECTIONVIEWSTYLE")];
+    char stringpool_str97[sizeof("ACDBREDIRECTIONSSTREAM")];
+    char stringpool_str99[sizeof("ACDBASSOCPATHACTIONPARAM")];
+    char stringpool_str101[sizeof("ACSH_SUBENT_MATERIAL_CLASS")];
+    char stringpool_str106[sizeof("ACDBASSOCPERSSUBENTMANAGER")];
     char stringpool_str107[sizeof("ACDBASSOCOFFSETSURFACEACTIONBODY")];
-    char stringpool_str108[sizeof("ACSH_HISTORY_CLASS")];
-    char stringpool_str112[sizeof("SWEPTSURFACE")];
-    char stringpool_str114[sizeof("ACDBVIEWREPPROJECTIONDEF")];
-    char stringpool_str115[sizeof("ACAD_TABLE")];
-    char stringpool_str117[sizeof("ACDBASSOCLOFTEDSURFACEACTIONBODY")];
-    char stringpool_str119[sizeof("OLE2FRAME")];
-    char stringpool_str120[sizeof("ACDBPLACEHOLDER")];
-    char stringpool_str123[sizeof("ACSH_CHAMFER_CLASS")];
-    char stringpool_str124[sizeof("POSITIONMARKER")];
-    char stringpool_str125[sizeof("BLOCKFLIPACTION")];
-    char stringpool_str126[sizeof("BLOCKANGULARCONSTRAINTPARAMETER")];
-    char stringpool_str130[sizeof("RASTERVARIABLES")];
-    char stringpool_str136[sizeof("ACDBASSOCNETWORK")];
-    char stringpool_str137[sizeof("ACSH_FILLET_CLASS")];
-    char stringpool_str138[sizeof("ACSH_REVOLVE_CLASS")];
-    char stringpool_str139[sizeof("ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str143[sizeof("ACSH_SUBENT_COLOR_CLASS")];
-    char stringpool_str144[sizeof("ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str145[sizeof("BLOCKLINEARPARAMETER")];
-    char stringpool_str148[sizeof("ACDBVIEWREPSECTIONDEFINITION")];
-    char stringpool_str149[sizeof("ACDBASSOCALIGNEDDIMACTIONBODY")];
-    char stringpool_str150[sizeof("ACDBASSOCORDINATEDIMACTIONBODY")];
-    char stringpool_str151[sizeof("ACDBASSOCOBJECTACTIONPARAM")];
-    char stringpool_str152[sizeof("ACDBVIEWREPDETAILDEFINITION")];
-    char stringpool_str153[sizeof("ACDBASSOCNETWORKSURFACEACTIONBODY")];
-    char stringpool_str154[sizeof("ACDB_LEADEROBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str155[sizeof("ACDBASSOC3POINTANGULARDIMACTIONBODY")];
-    char stringpool_str159[sizeof("ACDBMOTIONPATH")];
-    char stringpool_str160[sizeof("ACSH_CONE_CLASS")];
-    char stringpool_str161[sizeof("ACSH_TORUS_CLASS")];
-    char stringpool_str162[sizeof("ACDBASSOCEXTENDSURFACEACTIONBODY")];
-    char stringpool_str168[sizeof("ARC_DIMENSION")];
-    char stringpool_str169[sizeof("ACDBASSOCFACEACTIONPARAM")];
-    char stringpool_str170[sizeof("ACSH_LOFT_CLASS")];
-    char stringpool_str171[sizeof("BLOCKALIGNEDCONSTRAINTPARAMETER")];
-    char stringpool_str174[sizeof("ACSH_CYLINDER_CLASS")];
-    char stringpool_str176[sizeof("DRAWINGVIEW")];
-    char stringpool_str178[sizeof("BLOCKSTRETCHACTION")];
-    char stringpool_str182[sizeof("ACSH_SPHERE_CLASS")];
-    char stringpool_str183[sizeof("BLOCKALIGNMENTGRIP")];
-    char stringpool_str187[sizeof("ACDBASSOCREFTABLEACTIONBODY")];
-    char stringpool_str188[sizeof("TABLEGEOMETRY")];
-    char stringpool_str189[sizeof("ACDBASSOCEDGEFILLETACTIONBODY")];
-    char stringpool_str192[sizeof("ACDBASSOCFILLETSURFACEACTIONBODY")];
-    char stringpool_str193[sizeof("ACDBVIEWREPFUSIONSOURCE")];
-    char stringpool_str197[sizeof("XRECORD")];
-    char stringpool_str201[sizeof("ACDBCENTERMARKPATTERNACTIONBODY")];
-    char stringpool_str208[sizeof("ACDBPOINTPATH")];
-    char stringpool_str210[sizeof("BLOCKLINEARCONSTRAINTPARAMETER")];
-    char stringpool_str211[sizeof("RENDERENTRY")];
-    char stringpool_str213[sizeof("MENTALRAYRENDERSETTINGS")];
-    char stringpool_str219[sizeof("BLOCKHORIZONTALCONSTRAINTPARAMETER")];
-    char stringpool_str225[sizeof("ACDBASSOCTRIMSURFACEACTIONBODY")];
-    char stringpool_str226[sizeof("ACSH_SUBENT_MATERIAL_CLASS")];
-    char stringpool_str227[sizeof("LAYOUTPRINTCONFIG")];
-    char stringpool_str228[sizeof("ACIDBLOCKREFERENCE")];
-    char stringpool_str229[sizeof("ACDBVIEWREPCUTDEFINITION")];
-    char stringpool_str233[sizeof("ACDBASSOCALIGNEDIMACTIONBODY")];
-    char stringpool_str234[sizeof("LSSTROKEPATTERNCOMPONENT")];
-    char stringpool_str236[sizeof("ACDBASSOCSWEPTSURFACEACTIONBODY")];
-    char stringpool_str238[sizeof("ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str240[sizeof("BLOCKPROPERTIESTABLE")];
-    char stringpool_str241[sizeof("AEC_REFEDIT_STATUS_TRACKER")];
-    char stringpool_str243[sizeof("DWFDEFINITION")];
-    char stringpool_str246[sizeof("BLOCKXYGRIP")];
-    char stringpool_str250[sizeof("ACDBVIEWREPINVENTORSOURCE")];
-    char stringpool_str256[sizeof("ACSH_SWEEP_CLASS")];
-    char stringpool_str258[sizeof("SPATIAL_INDEX")];
-    char stringpool_str264[sizeof("ACDBASSOCPATHACTIONPARAM")];
-    char stringpool_str265[sizeof("IMAGE")];
-    char stringpool_str267[sizeof("BLOCKVERTICALCONSTRAINTPARAMETER")];
-    char stringpool_str273[sizeof("ACDBASSOCFDMLEADERACTIONBODY")];
-    char stringpool_str274[sizeof("ACDBASSOCROTATEDDIMACTIONBODY")];
-    char stringpool_str276[sizeof("RAPIDRTRENDERSETTINGS")];
-    char stringpool_str278[sizeof("BLOCKALIGNMENTPARAMETER")];
-    char stringpool_str279[sizeof("LSINTERNALCOMPONENT")];
-    char stringpool_str282[sizeof("ACDBASSOCRESTOREENTITYSTATEACTIONBODY")];
-    char stringpool_str283[sizeof("BLOCKFLIPGRIP")];
-    char stringpool_str285[sizeof("POLARGRIPENTITY")];
-    char stringpool_str288[sizeof("ACDBASSOCOSNAPPOINTREFACTIONPARAM")];
-    char stringpool_str289[sizeof("ACDBASSOCREVOLVEDSURFACEACTIONBODY")];
-    char stringpool_str290[sizeof("BLOCKRADIALCONSTRAINTPARAMETER")];
-    char stringpool_str291[sizeof("ACDBASSOCPLANESURFACEACTIONBODY")];
-    char stringpool_str293[sizeof("spdsLevelMark")];
-    char stringpool_str295[sizeof("BLOCKMOVEACTION")];
-    char stringpool_str301[sizeof("PARTIAL_VIEWING_INDEX")];
-    char stringpool_str303[sizeof("NPOCOLLECTION")];
-    char stringpool_str304[sizeof("SPATIAL_FILTER")];
-    char stringpool_str307[sizeof("BLOCKROTATEACTION")];
-    char stringpool_str309[sizeof("BLOCKPOINTPARAMETER")];
-    char stringpool_str314[sizeof("BLOCKPOLARPARAMETER")];
-    char stringpool_str316[sizeof("ACDBASSOCPERSSUBENTMANAGER")];
-    char stringpool_str318[sizeof("ACDB_ALDIMOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str319[sizeof("ACDBPOINTCLOUD")];
-    char stringpool_str321[sizeof("ACDBPOINTCLOUDEX")];
-    char stringpool_str322[sizeof("ACDBPOINTCLOUDDEF")];
-    char stringpool_str324[sizeof("ACDBPOINTCLOUDDEFEX")];
-    char stringpool_str327[sizeof("ACDBPOINTCLOUDCOLORMAP")];
-    char stringpool_str328[sizeof("SUN")];
-    char stringpool_str329[sizeof("EXACXREFPANELOBJECT")];
-    char stringpool_str330[sizeof("ACDBPOINTCLOUDDEF_REACTOR")];
-    char stringpool_str332[sizeof("ACDBREFERENCEDATA")];
-    char stringpool_str333[sizeof("ACDBPOINTCLOUDDEF_REACTOR_EX")];
-    char stringpool_str335[sizeof("ACDBASSOCVIEWSYMBOLACTIONPARAM")];
-    char stringpool_str337[sizeof("SURFACE")];
-    char stringpool_str338[sizeof("BLOCKPOLARSTRETCHACTION")];
-    char stringpool_str342[sizeof("WIPEOUT")];
-    char stringpool_str346[sizeof("ACDBASSOCVERTEXACTIONPARAM")];
-    char stringpool_str347[sizeof("ACDB_TEXTOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str349[sizeof("ACDBVIEWREPMODELPLANEDEF")];
-    char stringpool_str351[sizeof("DWFUNDERLAY")];
-    char stringpool_str352[sizeof("ACDBVIEWREPMODELSPACESOURCE")];
-    char stringpool_str353[sizeof("BLOCKDIAMETRICCONSTRAINTPARAMETER")];
-    char stringpool_str356[sizeof("ACDBASSOCPATCHSURFACEACTIONBODY")];
-    char stringpool_str358[sizeof("DGNDEFINITION")];
-    char stringpool_str361[sizeof("MULTILEADER")];
-    char stringpool_str363[sizeof("ACSH_BOOLEAN_CLASS")];
-    char stringpool_str365[sizeof("ACDBSMARTCENTERACTIONBODY")];
-    char stringpool_str367[sizeof("ACDBVIEWREPSOURCE")];
-    char stringpool_str368[sizeof("ACDBASSOCPOINTREFACTIONPARAM")];
-    char stringpool_str369[sizeof("ACDBSMARTCENTERACTIONBODYBASE")];
-    char stringpool_str370[sizeof("ACDBVIEWREPSOURCEMGR")];
-    char stringpool_str372[sizeof("CELLSTYLEMAP")];
-    char stringpool_str376[sizeof("ACDBASSOCVIEWREPACTIONBODY")];
-    char stringpool_str377[sizeof("ACDBASSOCVIEWREPACTIONPARAM")];
-    char stringpool_str380[sizeof("BLOCKLOOKUPGRIP")];
-    char stringpool_str382[sizeof("BLOCKROTATIONGRIP")];
-    char stringpool_str383[sizeof("CONTEXTDATAMANAGER")];
-    char stringpool_str384[sizeof("ACDBASSOCVIEWLABELACTIONPARAM")];
-    char stringpool_str386[sizeof("ACDBASSOCDIMDEPENDENCYBODY")];
-    char stringpool_str388[sizeof("IDBUFFER")];
-    char stringpool_str392[sizeof("RENDERENVIRONMENT")];
-    char stringpool_str396[sizeof("LSPOINTCOMPONENT")];
-    char stringpool_str398[sizeof("LOFTEDSURFACE")];
-    char stringpool_str399[sizeof("ACSH_BOX_CLASS")];
-    char stringpool_str408[sizeof("ACDBASSOCPARTSLISTACTIONBODY")];
-    char stringpool_str409[sizeof("BLOCKPROPERTIESTABLEGRIP")];
-    char stringpool_str413[sizeof("ACDB_RADIMOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str416[sizeof("ACDBASSOCBALLOONACTIONBODY")];
-    char stringpool_str417[sizeof("BLOCKROTATIONPARAMETER")];
-    char stringpool_str419[sizeof("ACDBASSOCVIEWSTYLEACTIONPARAM")];
-    char stringpool_str420[sizeof("ACSH_EXTRUSION_CLASS")];
-    char stringpool_str423[sizeof("ACDBFUSIONBULLETIN")];
-    char stringpool_str424[sizeof("ACDBASSOCDEPENDENCY")];
-    char stringpool_str426[sizeof("BLOCKXYPARAMETER")];
-    char stringpool_str431[sizeof("SOLID_BACKGROUND")];
-    char stringpool_str436[sizeof("VBA_PROJECT")];
-    char stringpool_str441[sizeof("ACAD_EVALUATION_GRAPH")];
-    char stringpool_str442[sizeof("RENDERGLOBAL")];
-    char stringpool_str448[sizeof("ACDBASSOCVIEWREPHATCHMANAGER")];
-    char stringpool_str449[sizeof("RAPIDRTRENDERENVIRONMENT")];
-    char stringpool_str452[sizeof("ACDBASSOCVIEWREPHATCHACTIONPARAM")];
-    char stringpool_str457[sizeof("LSSYMBOLCOMPONENT")];
-    char stringpool_str459[sizeof("ACDBCENTERMARKACTIONBODY")];
-    char stringpool_str461[sizeof("WIPEOUTVARIABLES")];
-    char stringpool_str462[sizeof("BLOCKLOOKUPACTION")];
-    char stringpool_str463[sizeof("DICTIONARYVAR")];
-    char stringpool_str464[sizeof("ACDB_BLKREFOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str466[sizeof("DGNUNDERLAY")];
-    char stringpool_str469[sizeof("ACDBCENTERLINEACTIONBODY")];
-    char stringpool_str470[sizeof("BLOCKLOOKUPPARAMETER")];
-    char stringpool_str472[sizeof("MLEADERSTYLE")];
-    char stringpool_str473[sizeof("ACSH_PYRAMID_CLASS")];
-    char stringpool_str474[sizeof("ACDBDICTIONARYWDFLT")];
-    char stringpool_str475[sizeof("ACDBASSOCBENDIDACTIONBODY")];
-    char stringpool_str476[sizeof("BLOCKARRAYACTION")];
-    char stringpool_str477[sizeof("ACDBASSOCBENDNODEACTIONBODY")];
-    char stringpool_str480[sizeof("ACSH_BREP_CLASS")];
-    char stringpool_str483[sizeof("PDFDEFINITION")];
-    char stringpool_str494[sizeof("BLOCKPOLARGRIP")];
-    char stringpool_str496[sizeof("BLOCKGRIPLOCATIONCOMPONENT")];
+    char stringpool_str108[sizeof("ACDBASSOCCOMPOUNDACTIONPARAM")];
+    char stringpool_str109[sizeof("ACDBASSOCALIGNEDDIMACTIONBODY")];
+    char stringpool_str110[sizeof("ACDBASSOC3POINTANGULARDIMACTIONBODY")];
+    char stringpool_str112[sizeof("PARTIAL_VIEWING_FILTER")];
+    char stringpool_str113[sizeof("ROTATIONPARAMETERENTITY")];
+    char stringpool_str117[sizeof("ACDBVIEWREPORIENTATION")];
+    char stringpool_str120[sizeof("ACDBVIEWREPORIENTATIONDEF")];
+    char stringpool_str122[sizeof("ACDBASSOCEXTENDSURFACEACTIONBODY")];
+    char stringpool_str126[sizeof("ACDBASSOCPLANESURFACEACTIONBODY")];
+    char stringpool_str127[sizeof("NOTEPOSITION")];
+    char stringpool_str128[sizeof("SORTENTSTABLE")];
+    char stringpool_str131[sizeof("ACDBASSOCINVENTORPERSSUBENTIDMANAGER")];
+    char stringpool_str132[sizeof("PLANESURFACE")];
+    char stringpool_str133[sizeof("ACDBPOINTPATH")];
+    char stringpool_str136[sizeof("SECTIONLINE")];
+    char stringpool_str137[sizeof("ACDBASSOCASMBODYACTIONPARAM")];
+    char stringpool_str138[sizeof("ARC_DIMENSION")];
+    char stringpool_str139[sizeof("LIGHTLIST")];
+    char stringpool_str140[sizeof("ACSH_LOFT_CLASS")];
+    char stringpool_str141[sizeof("ACDBASSOCNETWORK")];
+    char stringpool_str143[sizeof("SPATIAL_INDEX")];
+    char stringpool_str145[sizeof("RASTERVARIABLES")];
+    char stringpool_str148[sizeof("ACSH_SUBENT_COLOR_CLASS")];
+    char stringpool_str154[sizeof("FLIPPARAMETERENTITY")];
+    char stringpool_str155[sizeof("ACDBASSOCORDINATEDIMACTIONBODY")];
+    char stringpool_str156[sizeof("ACDBASSOCOBJECTACTIONPARAM")];
+    char stringpool_str157[sizeof("ACDBASSOCREFTABLEACTIONBODY")];
+    char stringpool_str158[sizeof("ACDBASSOCNETWORKSURFACEACTIONBODY")];
+    char stringpool_str161[sizeof("BLOCKSCALEACTION")];
+    char stringpool_str163[sizeof("ACDBVIEWREPFUSIONSOURCE")];
+    char stringpool_str165[sizeof("ACDBASSOCEXTERNALPERSSUBENTIDHOLDER")];
+    char stringpool_str168[sizeof("ACDBASSOCOSNAPPOINTREFACTIONPARAM")];
+    char stringpool_str169[sizeof("ACDBVIEWREPPROJECTIONDEF")];
+    char stringpool_str172[sizeof("ACDBASSOCLOFTEDSURFACEACTIONBODY")];
+    char stringpool_str175[sizeof("RTEXT")];
+    char stringpool_str176[sizeof("LAYOUT")];
+    char stringpool_str178[sizeof("ACSH_HISTORY_CLASS")];
+    char stringpool_str184[sizeof("POSITIONMARKER")];
+    char stringpool_str191[sizeof("DRAWINGVIEW")];
+    char stringpool_str195[sizeof("ACAD_TABLE")];
+    char stringpool_str196[sizeof("ACSH_TORUS_CLASS")];
+    char stringpool_str199[sizeof("SPATIAL_FILTER")];
+    char stringpool_str201[sizeof("RAPIDRTRENDERSETTINGS")];
+    char stringpool_str202[sizeof("PLOTSETTINGS")];
+    char stringpool_str204[sizeof("ACDBDETAILVIEWSTYLE")];
+    char stringpool_str210[sizeof("ACDBVIEWREPBLOCKREFERENCE")];
+    char stringpool_str214[sizeof("LSINTERNALCOMPONENT")];
+    char stringpool_str215[sizeof("ACDBASSOCTRIMSURFACEACTIONBODY")];
+    char stringpool_str216[sizeof("ACDBASSOCPATCHSURFACEACTIONBODY")];
+    char stringpool_str217[sizeof("XRECORD")];
+    char stringpool_str220[sizeof("BLOCKPROPERTIESTABLE")];
+    char stringpool_str226[sizeof("ACDBASSOCSWEPTSURFACEACTIONBODY")];
+    char stringpool_str229[sizeof("OLE2FRAME")];
+    char stringpool_str231[sizeof("RENDERENTRY")];
+    char stringpool_str234[sizeof("ACDBMOTIONPATH")];
+    char stringpool_str237[sizeof("ACDBREFERENCEDATA")];
+    char stringpool_str241[sizeof("ACDBASSOCCOORDSYSTEMACTIONPARAM")];
+    char stringpool_str242[sizeof("ACDBVIEWREPDETAILDEFINITION")];
+    char stringpool_str245[sizeof("ACDBPLACEHOLDER")];
+    char stringpool_str246[sizeof("ACDBASSOCDIMDEPENDENCYBODY")];
+    char stringpool_str247[sizeof("ACSH_SPHERE_CLASS")];
+    char stringpool_str248[sizeof("ACSH_REVOLVE_CLASS")];
+    char stringpool_str249[sizeof("LSSTROKEPATTERNCOMPONENT")];
+    char stringpool_str250[sizeof("ACSH_BREP_CLASS")];
+    char stringpool_str254[sizeof("ACSH_BOX_CLASS")];
+    char stringpool_str256[sizeof("VISUALSTYLE")];
+    char stringpool_str259[sizeof("ACDBVIEWREPMODELPLANEDEF")];
+    char stringpool_str260[sizeof("BLOCKLINEARGRIP")];
+    char stringpool_str261[sizeof("DWFUNDERLAY")];
+    char stringpool_str262[sizeof("ACDBVIEWREPMODELSPACESOURCE")];
+    char stringpool_str263[sizeof("ACSH_BOOLEAN_CLASS")];
+    char stringpool_str264[sizeof("ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str266[sizeof("ACDBCENTERMARKPATTERNACTIONBODY")];
+    char stringpool_str269[sizeof("ACDBPOINTCLOUD")];
+    char stringpool_str270[sizeof("ACDBASSOCVIEWSYMBOLACTIONPARAM")];
+    char stringpool_str271[sizeof("ACDBPOINTCLOUDEX")];
+    char stringpool_str272[sizeof("ACDBPOINTCLOUDDEF")];
+    char stringpool_str273[sizeof("ACDBASSOCALIGNEDIMACTIONBODY")];
+    char stringpool_str274[sizeof("ACDBPOINTCLOUDDEFEX")];
+    char stringpool_str277[sizeof("ACDBPOINTCLOUDCOLORMAP")];
+    char stringpool_str278[sizeof("ACDBASSOCPARTSLISTACTIONBODY")];
+    char stringpool_str280[sizeof("ACDBPOINTCLOUDDEF_REACTOR")];
+    char stringpool_str281[sizeof("PARTIAL_VIEWING_INDEX")];
+    char stringpool_str283[sizeof("ACDBPOINTCLOUDDEF_REACTOR_EX")];
+    char stringpool_str288[sizeof("ACDBASSOCPOINTREFACTIONPARAM")];
+    char stringpool_str289[sizeof("ACDBASSOCDEPENDENCY")];
+    char stringpool_str290[sizeof("IMAGE")];
+    char stringpool_str293[sizeof("ACDBASSOCPOSITIONENTITYACTIONBODY")];
+    char stringpool_str297[sizeof("ACDBASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER")];
+    char stringpool_str298[sizeof("spdsLevelMark")];
+    char stringpool_str303[sizeof("SUN")];
+    char stringpool_str304[sizeof("BLOCKPOLARPARAMETER")];
+    char stringpool_str308[sizeof("ACSH_CHAMFER_CLASS")];
+    char stringpool_str309[sizeof("ACDBASSOCFACEACTIONPARAM")];
+    char stringpool_str312[sizeof("SURFACE")];
+    char stringpool_str313[sizeof("BLOCKSTRETCHACTION")];
+    char stringpool_str314[sizeof("ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str317[sizeof("LAYOUTPRINTCONFIG")];
+    char stringpool_str318[sizeof("ACDBIDWSTREAM")];
+    char stringpool_str319[sizeof("ACDBASSOCROTATEDDIMACTIONBODY")];
+    char stringpool_str321[sizeof("BLOCKXYGRIP")];
+    char stringpool_str322[sizeof("WIPEOUT")];
+    char stringpool_str325[sizeof("ACDBVIEWREPINVENTORSOURCE")];
+    char stringpool_str326[sizeof("BLOCKALIGNEDCONSTRAINTPARAMETER")];
+    char stringpool_str327[sizeof("ACDBASSOCBOOLOPERACTIONBODY")];
+    char stringpool_str328[sizeof("MENTALRAYRENDERSETTINGS")];
+    char stringpool_str329[sizeof("ACDBASSOCEDGEFILLETACTIONBODY")];
+    char stringpool_str331[sizeof("ACDBASSOCVERTEXACTIONPARAM")];
+    char stringpool_str332[sizeof("ACDBASSOCFILLETSURFACEACTIONBODY")];
+    char stringpool_str333[sizeof("BLOCKPOLARSTRETCHACTION")];
+    char stringpool_str336[sizeof("AEC_REFEDIT_STATUS_TRACKER")];
+    char stringpool_str338[sizeof("ACDBVIEWREPSECTIONDEFINITION")];
+    char stringpool_str340[sizeof("ACDBASSOCBENDIDACTIONBODY")];
+    char stringpool_str342[sizeof("ACDBASSOCBENDNODEACTIONBODY")];
+    char stringpool_str343[sizeof("ACDB_ALDIMOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str346[sizeof("VBA_PROJECT")];
+    char stringpool_str347[sizeof("ACDBVIEWREPSOURCE")];
+    char stringpool_str348[sizeof("ACIDBLOCKREFERENCE")];
+    char stringpool_str349[sizeof("LSCOMPOUNDCOMPONENT")];
+    char stringpool_str350[sizeof("ACDBVIEWREPSOURCEMGR")];
+    char stringpool_str352[sizeof("RENDERGLOBAL")];
+    char stringpool_str353[sizeof("TABLEGEOMETRY")];
+    char stringpool_str354[sizeof("EXACXREFPANELOBJECT")];
+    char stringpool_str355[sizeof("BLOCKLINEARPARAMETER")];
+    char stringpool_str358[sizeof("BLOCKDIAMETRICCONSTRAINTPARAMETER")];
+    char stringpool_str359[sizeof("BLOCKHORIZONTALCONSTRAINTPARAMETER")];
+    char stringpool_str361[sizeof("ACDBASSOCBALLOONACTIONBODY")];
+    char stringpool_str362[sizeof("LSSYMBOLCOMPONENT")];
+    char stringpool_str363[sizeof("NPOCOLLECTION")];
+    char stringpool_str364[sizeof("BLOCKPOLARGRIP")];
+    char stringpool_str368[sizeof("BLOCKALIGNMENTGRIP")];
+    char stringpool_str369[sizeof("BLOCKPOINTPARAMETER")];
+    char stringpool_str372[sizeof("ACDBASSOCRESTOREENTITYSTATEACTIONBODY")];
+    char stringpool_str374[sizeof("ACDB_LEADEROBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str376[sizeof("BLOCKANGULARCONSTRAINTPARAMETER")];
+    char stringpool_str378[sizeof("ACSH_PYRAMID_CLASS")];
+    char stringpool_str379[sizeof("ACDBCENTERLINEACTIONBODY")];
+    char stringpool_str381[sizeof("LSPOINTCOMPONENT")];
+    char stringpool_str383[sizeof("ACDBCURVEPATH")];
+    char stringpool_str384[sizeof("ACDBIDWVERSION")];
+    char stringpool_str394[sizeof("ACDBVIEWREPCUTDEFINITION")];
+    char stringpool_str395[sizeof("ACDBSMARTCENTERACTIONBODY")];
+    char stringpool_str396[sizeof("ACDBASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER")];
+    char stringpool_str399[sizeof("ACDBSMARTCENTERACTIONBODYBASE")];
+    char stringpool_str400[sizeof("ACSH_EXTRUSION_CLASS")];
+    char stringpool_str401[sizeof("PDFUNDERLAY")];
+    char stringpool_str402[sizeof("BLOCKVERTICALCONSTRAINTPARAMETER")];
+    char stringpool_str411[sizeof("ACDBASSOCVIEWREPACTIONBODY")];
+    char stringpool_str412[sizeof("ACDBASSOCVIEWREPACTIONPARAM")];
+    char stringpool_str414[sizeof("ACDBASSOCARRAYPOLARPARAMETERS")];
+    char stringpool_str415[sizeof("ACDBASSOCARRAYMODIFYACTIONBODY")];
+    char stringpool_str416[sizeof("SOLID_BACKGROUND")];
+    char stringpool_str419[sizeof("ACDBCENTERMARKACTIONBODY")];
+    char stringpool_str421[sizeof("ACDBSYMODELSPACEVIEWSELSET")];
+    char stringpool_str422[sizeof("ACSH_FILLET_CLASS")];
+    char stringpool_str427[sizeof("ACDBEDGEEXTENSIONACTIONBODY")];
+    char stringpool_str432[sizeof("RENDERENVIRONMENT")];
+    char stringpool_str434[sizeof("ACDBASSOCVIEWSTYLEACTIONPARAM")];
+    char stringpool_str436[sizeof("MULTILEADER")];
+    char stringpool_str442[sizeof("ACDB_TEXTOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str448[sizeof("ACDB_RADIMOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str450[sizeof("LWPOLYLINE")];
+    char stringpool_str453[sizeof("DICTIONARYVAR")];
+    char stringpool_str455[sizeof("BLOCKFLIPACTION")];
+    char stringpool_str463[sizeof("ACDBASSOCVIEWREPHATCHMANAGER")];
+    char stringpool_str464[sizeof("ACDBDICTIONARYWDFLT")];
+    char stringpool_str465[sizeof("BLOCKMOVEACTION")];
+    char stringpool_str467[sizeof("ACDBASSOCVIEWREPHATCHACTIONPARAM")];
+    char stringpool_str471[sizeof("ACDBASSOCBLENDSURFACEACTIONBODY")];
+    char stringpool_str477[sizeof("CELLSTYLEMAP")];
+    char stringpool_str478[sizeof("IDBUFFER")];
+    char stringpool_str480[sizeof("ACDBASSOCARRAYMODIFYPARAMETERS")];
+    char stringpool_str483[sizeof("CONTEXTDATAMANAGER")];
+    char stringpool_str484[sizeof("ACDB_BLKREFOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str485[sizeof("BLOCKRADIALCONSTRAINTPARAMETER")];
+    char stringpool_str486[sizeof("ACAD_EVALUATION_GRAPH")];
+    char stringpool_str487[sizeof("BLOCKROTATIONPARAMETER")];
+    char stringpool_str488[sizeof("IMAGEDEF")];
+    char stringpool_str489[sizeof("RAPIDRTRENDERENVIRONMENT")];
+    char stringpool_str490[sizeof("ACDBASSOCVIEWBORDERACTIONPARAM")];
+    char stringpool_str493[sizeof("ACDBASSOCFDMLEADERACTIONBODY")];
+    char stringpool_str495[sizeof("BLOCKLINEARCONSTRAINTPARAMETER")];
+    char stringpool_str498[sizeof("ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS")];
     char stringpool_str499[sizeof("ARCALIGNEDTEXT")];
-    char stringpool_str503[sizeof("ACDBBLOCKPARAMDEPENDENCYBODY")];
-    char stringpool_str505[sizeof("LWPOLYLINE")];
-    char stringpool_str514[sizeof("ACDBASSOCEXTRUDEDSURFACEACTIONBODY")];
-    char stringpool_str519[sizeof("ACDBASSOCARRAYPOLARPARAMETERS")];
-    char stringpool_str520[sizeof("ACDBASSOCARRAYMODIFYACTIONBODY")];
-    char stringpool_str526[sizeof("ACDBSYMODELSPACEVIEWSELSET")];
-    char stringpool_str528[sizeof("ACDBCURVEPATH")];
-    char stringpool_str544[sizeof("ACDB_BLOCKREPRESENTATION_DATA")];
-    char stringpool_str546[sizeof("ACDBPERSSUBENTMANAGER")];
+    char stringpool_str503[sizeof("ACDBFUSIONBULLETIN")];
+    char stringpool_str508[sizeof("ACDBBLOCKPARAMDEPENDENCYBODY")];
+    char stringpool_str510[sizeof("ACAD_PROXY_OBJECT_WRAPPER")];
+    char stringpool_str512[sizeof("MLEADERSTYLE")];
+    char stringpool_str513[sizeof("DWFDEFINITION")];
+    char stringpool_str518[sizeof("ACDBASSOCARRAYPATHPARAMETERS")];
+    char stringpool_str521[sizeof("BLOCKARRAYACTION")];
+    char stringpool_str525[sizeof("POINTPARAMETERENTITY")];
+    char stringpool_str526[sizeof("LINEARPARAMETERENTITY")];
+    char stringpool_str533[sizeof("LOFTEDSURFACE")];
+    char stringpool_str536[sizeof("DGNUNDERLAY")];
+    char stringpool_str538[sizeof("ACDB_DMDIMOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str539[sizeof("ACDBASSOCREVOLVEDSURFACEACTIONBODY")];
+    char stringpool_str543[sizeof("BLOCKALIGNMENTPARAMETER")];
+    char stringpool_str544[sizeof("ACDBASSOCVIEWLABELACTIONPARAM")];
     char stringpool_str550[sizeof("REVOLVEDSURFACE")];
-    char stringpool_str552[sizeof("XYPARAMETERENTITY")];
-    char stringpool_str558[sizeof("IMAGEDEF")];
-    char stringpool_str564[sizeof("BASEPOINTPARAMETERENTITY")];
-    char stringpool_str565[sizeof("POINTPARAMETERENTITY")];
-    char stringpool_str568[sizeof("BLOCKFLIPPARAMETER")];
-    char stringpool_str571[sizeof("LINEARPARAMETERENTITY")];
-    char stringpool_str588[sizeof("ACDBASSOCBENDTABLEACTIONBODY")];
-    char stringpool_str591[sizeof("PDFUNDERLAY")];
-    char stringpool_str592[sizeof("ACDBEDGEEXTENSIONACTIONBODY")];
-    char stringpool_str593[sizeof("ACDBASSOCGEOMDEPENDENCY")];
-    char stringpool_str608[sizeof("ACDB_DMDIMOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str610[sizeof("ACDBASSOCVIEWBORDERACTIONPARAM")];
-    char stringpool_str613[sizeof("ACDBASSOCARRAYPATHPARAMETERS")];
-    char stringpool_str614[sizeof("GRADIENT_BACKGROUND")];
-    char stringpool_str631[sizeof("ACDB_FCFOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str636[sizeof("ACDBASSOCMLEADERACTIONBODY")];
-    char stringpool_str639[sizeof("ACDBSYNERGYBULLETIN")];
-    char stringpool_str644[sizeof("BLOCKVISIBILITYGRIP")];
-    char stringpool_str650[sizeof("ACAD_PROXY_OBJECT_WRAPPER")];
-    char stringpool_str658[sizeof("SUNSTUDY")];
-    char stringpool_str659[sizeof("BLOCKVISIBILITYPARAMETER")];
-    char stringpool_str666[sizeof("NURBSURFACE")];
-    char stringpool_str674[sizeof("SKYLIGHT_BACKGROUND")];
-    char stringpool_str686[sizeof("IMAGE_BACKGROUND")];
-    char stringpool_str690[sizeof("ACDBASSOCARRAYRECTANGULARPARAMETERS")];
-    char stringpool_str705[sizeof("ACDBASSOCARRAYMODIFYPARAMETERS")];
-    char stringpool_str711[sizeof("ACDBASSOCBLENDSURFACEACTIONBODY")];
-    char stringpool_str728[sizeof("BLOCKBASEPOINTPARAMETER")];
-    char stringpool_str729[sizeof("LSCOMPOUNDCOMPONENT")];
-    char stringpool_str740[sizeof("ACAD_PROXY_ENTITY_WRAPPER")];
-    char stringpool_str751[sizeof("IMAGEDEF_REACTOR")];
-    char stringpool_str774[sizeof("ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION")];
-    char stringpool_str780[sizeof("ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str803[sizeof("BLOCKUSERPARAMETER")];
+    char stringpool_str551[sizeof("WIPEOUTVARIABLES")];
+    char stringpool_str554[sizeof("BLOCKPROPERTIESTABLEGRIP")];
+    char stringpool_str560[sizeof("BLOCKLOOKUPGRIP")];
+    char stringpool_str566[sizeof("ACDBASSOCMLEADERACTIONBODY")];
+    char stringpool_str572[sizeof("XYPARAMETERENTITY")];
+    char stringpool_str575[sizeof("POLARGRIPENTITY")];
+    char stringpool_str577[sizeof("BLOCKROTATEACTION")];
+    char stringpool_str579[sizeof("DETAILBOUNDARY")];
+    char stringpool_str584[sizeof("ACDB_BLOCKREPRESENTATION_DATA")];
+    char stringpool_str586[sizeof("BLOCKXYPARAMETER")];
+    char stringpool_str594[sizeof("BASEPOINTPARAMETERENTITY")];
+    char stringpool_str597[sizeof("ACDBASSOCTRIMMINGPATHACTIONPARAM")];
+    char stringpool_str603[sizeof("ACDBASSOCBENDTABLEACTIONBODY")];
+    char stringpool_str608[sizeof("SUNSTUDY")];
+    char stringpool_str611[sizeof("ACDBPERSSUBENTMANAGER")];
+    char stringpool_str616[sizeof("NURBSURFACE")];
+    char stringpool_str623[sizeof("ACDBASSOCGEOMDEPENDENCY")];
+    char stringpool_str629[sizeof("ACDBASSOCEXTRUDEDSURFACEACTIONBODY")];
+    char stringpool_str634[sizeof("ACDBASSOCARRAYACTIONBODY")];
+    char stringpool_str640[sizeof("ACAD_PROXY_ENTITY_WRAPPER")];
+    char stringpool_str651[sizeof("IMAGE_BACKGROUND")];
+    char stringpool_str653[sizeof("PDFDEFINITION")];
+    char stringpool_str655[sizeof("BLOCKLOOKUPPARAMETER")];
+    char stringpool_str689[sizeof("GRADIENT_BACKGROUND")];
+    char stringpool_str695[sizeof("EXTRUDEDSURFACE")];
+    char stringpool_str717[sizeof("BLOCKLOOKUPACTION")];
+    char stringpool_str720[sizeof("ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str733[sizeof("BLOCKFLIPGRIP")];
+    char stringpool_str737[sizeof("BLOCKROTATIONGRIP")];
+    char stringpool_str749[sizeof("BLOCKVISIBILITYGRIP")];
+    char stringpool_str750[sizeof("ACDBASSOCARRAYRECTANGULARPARAMETERS")];
+    char stringpool_str758[sizeof("BLOCKFLIPPARAMETER")];
+    char stringpool_str764[sizeof("BLOCKVISIBILITYPARAMETER")];
+    char stringpool_str768[sizeof("BLOCKBASEPOINTPARAMETER")];
+    char stringpool_str771[sizeof("IMAGEDEF_REACTOR")];
+    char stringpool_str783[sizeof("BLOCKUSERPARAMETER")];
+    char stringpool_str788[sizeof("DGNDEFINITION")];
+    char stringpool_str794[sizeof("ACDBSYNERGYMAPPINGS")];
     char stringpool_str806[sizeof("ACDB_DYNAMICBLOCKPROXYNODE")];
-    char stringpool_str809[sizeof("ACDBSYNERGYMAPPINGS")];
-    char stringpool_str834[sizeof("ALIGNMENTPARAMETERENTITY")];
-    char stringpool_str839[sizeof("ACDBASSOCARRAYACTIONBODY")];
-    char stringpool_str845[sizeof("EXTRUDEDSURFACE")];
-    char stringpool_str975[sizeof("ACDB_MLEADEROBJECTCONTEXTDATA_CLASS")];
-    char stringpool_str1058[sizeof("GROUND_PLANE_BACKGROUND")];
+    char stringpool_str810[sizeof("ACDB_MLEADEROBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str821[sizeof("BLOCKGRIPLOCATIONCOMPONENT")];
+    char stringpool_str844[sizeof("ACDBSYNERGYBULLETIN")];
+    char stringpool_str848[sizeof("GROUND_PLANE_BACKGROUND")];
+    char stringpool_str872[sizeof("ACDBASSOCTRIMMINGBODYACTIONPARAM")];
+    char stringpool_str876[sizeof("ACDB_FCFOBJECTCONTEXTDATA_CLASS")];
+    char stringpool_str944[sizeof("ALIGNMENTPARAMETERENTITY")];
+    char stringpool_str954[sizeof("SKYLIGHT_BACKGROUND")];
+    char stringpool_str969[sizeof("ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION")];
   };
 static const struct stringpool_t stringpool_contents =
   {
@@ -468,269 +486,287 @@ static const struct stringpool_t stringpool_contents =
     "Format",
     "DATATABLE",
     "SCALE",
+    "AcDbGeoMapDef",
     "MESH",
-    "LIGHT",
-    "mcsDbObject",
-    "MATERIAL",
-    "McDbContainer2",
-    "TABLECONTENT",
-    "NOTEPOSITION",
-    "LIGHTLIST",
     "spdsRelationMark",
-    "ACDBNOTETEMPLATEDATA",
+    "McDbContainer2",
+    "LIGHT",
+    "LAYER_INDEX",
+    "MATERIAL",
+    "TABLESTYLE",
+    "TABLECONTENT",
+    "DIMASSOC",
+    "ACSH_CONE_CLASS",
+    "ACDBVIEWREP",
+    "ACDBASSOCEDGEACTIONPARAM",
     "ACDBVIEWREPIMAGE",
+    "LSDEFINITION",
     "ACDBVIEWREPSTANDARD",
+    "ACDBASSOCEDGECHAMFERACTIONBODY",
+    "mcsDbObject",
+    "SWEPTSURFACE",
+    "ACDBASSOCACTION",
+    "ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY",
+    "ACDBASSOCACTIONPARAM",
+    "ACDBASSOCCLONEANDPOSITIONENTITYACTIONBODY",
+    "ACDBNOTETEMPLATEDATA",
+    "ACSH_WEDGE_CLASS",
+    "ACSH_SWEEP_CLASS",
+    "ACSH_CYLINDER_CLASS",
     "ACDBSECTIONVIEWSTYLE",
-    "VISUALSTYLE",
     "ACDBREDIRECTIONSSTREAM",
-    "FLIPPARAMETERENTITY",
-    "BLOCKLINEARGRIP",
+    "ACDBASSOCPATHACTIONPARAM",
+    "ACSH_SUBENT_MATERIAL_CLASS",
+    "ACDBASSOCPERSSUBENTMANAGER",
+    "ACDBASSOCOFFSETSURFACEACTIONBODY",
+    "ACDBASSOCCOMPOUNDACTIONPARAM",
+    "ACDBASSOCALIGNEDDIMACTIONBODY",
+    "ACDBASSOC3POINTANGULARDIMACTIONBODY",
+    "PARTIAL_VIEWING_FILTER",
     "ROTATIONPARAMETERENTITY",
     "ACDBVIEWREPORIENTATION",
     "ACDBVIEWREPORIENTATIONDEF",
-    "DIMASSOC",
-    "TABLESTYLE",
-    "ACDBASSOCACTION",
-    "PLANESURFACE",
+    "ACDBASSOCEXTENDSURFACEACTIONBODY",
+    "ACDBASSOCPLANESURFACEACTIONBODY",
+    "NOTEPOSITION",
     "SORTENTSTABLE",
-    "ACDBASSOCACTIONPARAM",
-    "ACSH_WEDGE_CLASS",
-    "LSDEFINITION",
-    "ACDBASSOCEDGEACTIONPARAM",
+    "ACDBASSOCINVENTORPERSSUBENTIDMANAGER",
+    "PLANESURFACE",
+    "ACDBPOINTPATH",
+    "SECTIONLINE",
     "ACDBASSOCASMBODYACTIONPARAM",
-    "RTEXT",
-    "LAYOUT",
-    "PLOTSETTINGS",
-    "ACDBDETAILVIEWSTYLE",
-    "ACDBASSOCEDGECHAMFERACTIONBODY",
-    "BLOCKSCALEACTION",
-    "PARTIAL_VIEWING_FILTER",
-    "ACDBASSOCCOMPOUNDACTIONPARAM",
-    "LAYER_INDEX",
-    "ACDBASSOCOFFSETSURFACEACTIONBODY",
-    "ACSH_HISTORY_CLASS",
-    "SWEPTSURFACE",
-    "ACDBVIEWREPPROJECTIONDEF",
-    "ACAD_TABLE",
-    "ACDBASSOCLOFTEDSURFACEACTIONBODY",
-    "OLE2FRAME",
-    "ACDBPLACEHOLDER",
-    "ACSH_CHAMFER_CLASS",
-    "POSITIONMARKER",
-    "BLOCKFLIPACTION",
-    "BLOCKANGULARCONSTRAINTPARAMETER",
-    "RASTERVARIABLES",
+    "ARC_DIMENSION",
+    "LIGHTLIST",
+    "ACSH_LOFT_CLASS",
     "ACDBASSOCNETWORK",
-    "ACSH_FILLET_CLASS",
-    "ACSH_REVOLVE_CLASS",
-    "ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS",
+    "SPATIAL_INDEX",
+    "RASTERVARIABLES",
     "ACSH_SUBENT_COLOR_CLASS",
-    "ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS",
-    "BLOCKLINEARPARAMETER",
-    "ACDBVIEWREPSECTIONDEFINITION",
-    "ACDBASSOCALIGNEDDIMACTIONBODY",
+    "FLIPPARAMETERENTITY",
     "ACDBASSOCORDINATEDIMACTIONBODY",
     "ACDBASSOCOBJECTACTIONPARAM",
-    "ACDBVIEWREPDETAILDEFINITION",
-    "ACDBASSOCNETWORKSURFACEACTIONBODY",
-    "ACDB_LEADEROBJECTCONTEXTDATA_CLASS",
-    "ACDBASSOC3POINTANGULARDIMACTIONBODY",
-    "ACDBMOTIONPATH",
-    "ACSH_CONE_CLASS",
-    "ACSH_TORUS_CLASS",
-    "ACDBASSOCEXTENDSURFACEACTIONBODY",
-    "ARC_DIMENSION",
-    "ACDBASSOCFACEACTIONPARAM",
-    "ACSH_LOFT_CLASS",
-    "BLOCKALIGNEDCONSTRAINTPARAMETER",
-    "ACSH_CYLINDER_CLASS",
-    "DRAWINGVIEW",
-    "BLOCKSTRETCHACTION",
-    "ACSH_SPHERE_CLASS",
-    "BLOCKALIGNMENTGRIP",
     "ACDBASSOCREFTABLEACTIONBODY",
-    "TABLEGEOMETRY",
-    "ACDBASSOCEDGEFILLETACTIONBODY",
-    "ACDBASSOCFILLETSURFACEACTIONBODY",
+    "ACDBASSOCNETWORKSURFACEACTIONBODY",
+    "BLOCKSCALEACTION",
     "ACDBVIEWREPFUSIONSOURCE",
-    "XRECORD",
-    "ACDBCENTERMARKPATTERNACTIONBODY",
-    "ACDBPOINTPATH",
-    "BLOCKLINEARCONSTRAINTPARAMETER",
-    "RENDERENTRY",
-    "MENTALRAYRENDERSETTINGS",
-    "BLOCKHORIZONTALCONSTRAINTPARAMETER",
-    "ACDBASSOCTRIMSURFACEACTIONBODY",
-    "ACSH_SUBENT_MATERIAL_CLASS",
-    "LAYOUTPRINTCONFIG",
-    "ACIDBLOCKREFERENCE",
-    "ACDBVIEWREPCUTDEFINITION",
-    "ACDBASSOCALIGNEDIMACTIONBODY",
-    "LSSTROKEPATTERNCOMPONENT",
-    "ACDBASSOCSWEPTSURFACEACTIONBODY",
-    "ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS",
-    "BLOCKPROPERTIESTABLE",
-    "AEC_REFEDIT_STATUS_TRACKER",
-    "DWFDEFINITION",
-    "BLOCKXYGRIP",
-    "ACDBVIEWREPINVENTORSOURCE",
-    "ACSH_SWEEP_CLASS",
-    "SPATIAL_INDEX",
-    "ACDBASSOCPATHACTIONPARAM",
-    "IMAGE",
-    "BLOCKVERTICALCONSTRAINTPARAMETER",
-    "ACDBASSOCFDMLEADERACTIONBODY",
-    "ACDBASSOCROTATEDDIMACTIONBODY",
-    "RAPIDRTRENDERSETTINGS",
-    "BLOCKALIGNMENTPARAMETER",
-    "LSINTERNALCOMPONENT",
-    "ACDBASSOCRESTOREENTITYSTATEACTIONBODY",
-    "BLOCKFLIPGRIP",
-    "POLARGRIPENTITY",
+    "ACDBASSOCEXTERNALPERSSUBENTIDHOLDER",
     "ACDBASSOCOSNAPPOINTREFACTIONPARAM",
-    "ACDBASSOCREVOLVEDSURFACEACTIONBODY",
-    "BLOCKRADIALCONSTRAINTPARAMETER",
-    "ACDBASSOCPLANESURFACEACTIONBODY",
-    "spdsLevelMark",
-    "BLOCKMOVEACTION",
-    "PARTIAL_VIEWING_INDEX",
-    "NPOCOLLECTION",
+    "ACDBVIEWREPPROJECTIONDEF",
+    "ACDBASSOCLOFTEDSURFACEACTIONBODY",
+    "RTEXT",
+    "LAYOUT",
+    "ACSH_HISTORY_CLASS",
+    "POSITIONMARKER",
+    "DRAWINGVIEW",
+    "ACAD_TABLE",
+    "ACSH_TORUS_CLASS",
     "SPATIAL_FILTER",
-    "BLOCKROTATEACTION",
-    "BLOCKPOINTPARAMETER",
-    "BLOCKPOLARPARAMETER",
-    "ACDBASSOCPERSSUBENTMANAGER",
-    "ACDB_ALDIMOBJECTCONTEXTDATA_CLASS",
-    "ACDBPOINTCLOUD",
-    "ACDBPOINTCLOUDEX",
-    "ACDBPOINTCLOUDDEF",
-    "ACDBPOINTCLOUDDEFEX",
-    "ACDBPOINTCLOUDCOLORMAP",
-    "SUN",
-    "EXACXREFPANELOBJECT",
-    "ACDBPOINTCLOUDDEF_REACTOR",
+    "RAPIDRTRENDERSETTINGS",
+    "PLOTSETTINGS",
+    "ACDBDETAILVIEWSTYLE",
+    "ACDBVIEWREPBLOCKREFERENCE",
+    "LSINTERNALCOMPONENT",
+    "ACDBASSOCTRIMSURFACEACTIONBODY",
+    "ACDBASSOCPATCHSURFACEACTIONBODY",
+    "XRECORD",
+    "BLOCKPROPERTIESTABLE",
+    "ACDBASSOCSWEPTSURFACEACTIONBODY",
+    "OLE2FRAME",
+    "RENDERENTRY",
+    "ACDBMOTIONPATH",
     "ACDBREFERENCEDATA",
-    "ACDBPOINTCLOUDDEF_REACTOR_EX",
-    "ACDBASSOCVIEWSYMBOLACTIONPARAM",
-    "SURFACE",
-    "BLOCKPOLARSTRETCHACTION",
-    "WIPEOUT",
-    "ACDBASSOCVERTEXACTIONPARAM",
-    "ACDB_TEXTOBJECTCONTEXTDATA_CLASS",
+    "ACDBASSOCCOORDSYSTEMACTIONPARAM",
+    "ACDBVIEWREPDETAILDEFINITION",
+    "ACDBPLACEHOLDER",
+    "ACDBASSOCDIMDEPENDENCYBODY",
+    "ACSH_SPHERE_CLASS",
+    "ACSH_REVOLVE_CLASS",
+    "LSSTROKEPATTERNCOMPONENT",
+    "ACSH_BREP_CLASS",
+    "ACSH_BOX_CLASS",
+    "VISUALSTYLE",
     "ACDBVIEWREPMODELPLANEDEF",
+    "BLOCKLINEARGRIP",
     "DWFUNDERLAY",
     "ACDBVIEWREPMODELSPACESOURCE",
-    "BLOCKDIAMETRICCONSTRAINTPARAMETER",
-    "ACDBASSOCPATCHSURFACEACTIONBODY",
-    "DGNDEFINITION",
-    "MULTILEADER",
     "ACSH_BOOLEAN_CLASS",
-    "ACDBSMARTCENTERACTIONBODY",
-    "ACDBVIEWREPSOURCE",
+    "ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS",
+    "ACDBCENTERMARKPATTERNACTIONBODY",
+    "ACDBPOINTCLOUD",
+    "ACDBASSOCVIEWSYMBOLACTIONPARAM",
+    "ACDBPOINTCLOUDEX",
+    "ACDBPOINTCLOUDDEF",
+    "ACDBASSOCALIGNEDIMACTIONBODY",
+    "ACDBPOINTCLOUDDEFEX",
+    "ACDBPOINTCLOUDCOLORMAP",
+    "ACDBASSOCPARTSLISTACTIONBODY",
+    "ACDBPOINTCLOUDDEF_REACTOR",
+    "PARTIAL_VIEWING_INDEX",
+    "ACDBPOINTCLOUDDEF_REACTOR_EX",
     "ACDBASSOCPOINTREFACTIONPARAM",
-    "ACDBSMARTCENTERACTIONBODYBASE",
+    "ACDBASSOCDEPENDENCY",
+    "IMAGE",
+    "ACDBASSOCPOSITIONENTITYACTIONBODY",
+    "ACDBASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER",
+    "spdsLevelMark",
+    "SUN",
+    "BLOCKPOLARPARAMETER",
+    "ACSH_CHAMFER_CLASS",
+    "ACDBASSOCFACEACTIONPARAM",
+    "SURFACE",
+    "BLOCKSTRETCHACTION",
+    "ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS",
+    "LAYOUTPRINTCONFIG",
+    "ACDBIDWSTREAM",
+    "ACDBASSOCROTATEDDIMACTIONBODY",
+    "BLOCKXYGRIP",
+    "WIPEOUT",
+    "ACDBVIEWREPINVENTORSOURCE",
+    "BLOCKALIGNEDCONSTRAINTPARAMETER",
+    "ACDBASSOCBOOLOPERACTIONBODY",
+    "MENTALRAYRENDERSETTINGS",
+    "ACDBASSOCEDGEFILLETACTIONBODY",
+    "ACDBASSOCVERTEXACTIONPARAM",
+    "ACDBASSOCFILLETSURFACEACTIONBODY",
+    "BLOCKPOLARSTRETCHACTION",
+    "AEC_REFEDIT_STATUS_TRACKER",
+    "ACDBVIEWREPSECTIONDEFINITION",
+    "ACDBASSOCBENDIDACTIONBODY",
+    "ACDBASSOCBENDNODEACTIONBODY",
+    "ACDB_ALDIMOBJECTCONTEXTDATA_CLASS",
+    "VBA_PROJECT",
+    "ACDBVIEWREPSOURCE",
+    "ACIDBLOCKREFERENCE",
+    "LSCOMPOUNDCOMPONENT",
     "ACDBVIEWREPSOURCEMGR",
-    "CELLSTYLEMAP",
+    "RENDERGLOBAL",
+    "TABLEGEOMETRY",
+    "EXACXREFPANELOBJECT",
+    "BLOCKLINEARPARAMETER",
+    "BLOCKDIAMETRICCONSTRAINTPARAMETER",
+    "BLOCKHORIZONTALCONSTRAINTPARAMETER",
+    "ACDBASSOCBALLOONACTIONBODY",
+    "LSSYMBOLCOMPONENT",
+    "NPOCOLLECTION",
+    "BLOCKPOLARGRIP",
+    "BLOCKALIGNMENTGRIP",
+    "BLOCKPOINTPARAMETER",
+    "ACDBASSOCRESTOREENTITYSTATEACTIONBODY",
+    "ACDB_LEADEROBJECTCONTEXTDATA_CLASS",
+    "BLOCKANGULARCONSTRAINTPARAMETER",
+    "ACSH_PYRAMID_CLASS",
+    "ACDBCENTERLINEACTIONBODY",
+    "LSPOINTCOMPONENT",
+    "ACDBCURVEPATH",
+    "ACDBIDWVERSION",
+    "ACDBVIEWREPCUTDEFINITION",
+    "ACDBSMARTCENTERACTIONBODY",
+    "ACDBASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER",
+    "ACDBSMARTCENTERACTIONBODYBASE",
+    "ACSH_EXTRUSION_CLASS",
+    "PDFUNDERLAY",
+    "BLOCKVERTICALCONSTRAINTPARAMETER",
     "ACDBASSOCVIEWREPACTIONBODY",
     "ACDBASSOCVIEWREPACTIONPARAM",
-    "BLOCKLOOKUPGRIP",
-    "BLOCKROTATIONGRIP",
-    "CONTEXTDATAMANAGER",
-    "ACDBASSOCVIEWLABELACTIONPARAM",
-    "ACDBASSOCDIMDEPENDENCYBODY",
-    "IDBUFFER",
-    "RENDERENVIRONMENT",
-    "LSPOINTCOMPONENT",
-    "LOFTEDSURFACE",
-    "ACSH_BOX_CLASS",
-    "ACDBASSOCPARTSLISTACTIONBODY",
-    "BLOCKPROPERTIESTABLEGRIP",
-    "ACDB_RADIMOBJECTCONTEXTDATA_CLASS",
-    "ACDBASSOCBALLOONACTIONBODY",
-    "BLOCKROTATIONPARAMETER",
-    "ACDBASSOCVIEWSTYLEACTIONPARAM",
-    "ACSH_EXTRUSION_CLASS",
-    "ACDBFUSIONBULLETIN",
-    "ACDBASSOCDEPENDENCY",
-    "BLOCKXYPARAMETER",
-    "SOLID_BACKGROUND",
-    "VBA_PROJECT",
-    "ACAD_EVALUATION_GRAPH",
-    "RENDERGLOBAL",
-    "ACDBASSOCVIEWREPHATCHMANAGER",
-    "RAPIDRTRENDERENVIRONMENT",
-    "ACDBASSOCVIEWREPHATCHACTIONPARAM",
-    "LSSYMBOLCOMPONENT",
-    "ACDBCENTERMARKACTIONBODY",
-    "WIPEOUTVARIABLES",
-    "BLOCKLOOKUPACTION",
-    "DICTIONARYVAR",
-    "ACDB_BLKREFOBJECTCONTEXTDATA_CLASS",
-    "DGNUNDERLAY",
-    "ACDBCENTERLINEACTIONBODY",
-    "BLOCKLOOKUPPARAMETER",
-    "MLEADERSTYLE",
-    "ACSH_PYRAMID_CLASS",
-    "ACDBDICTIONARYWDFLT",
-    "ACDBASSOCBENDIDACTIONBODY",
-    "BLOCKARRAYACTION",
-    "ACDBASSOCBENDNODEACTIONBODY",
-    "ACSH_BREP_CLASS",
-    "PDFDEFINITION",
-    "BLOCKPOLARGRIP",
-    "BLOCKGRIPLOCATIONCOMPONENT",
-    "ARCALIGNEDTEXT",
-    "ACDBBLOCKPARAMDEPENDENCYBODY",
-    "LWPOLYLINE",
-    "ACDBASSOCEXTRUDEDSURFACEACTIONBODY",
     "ACDBASSOCARRAYPOLARPARAMETERS",
     "ACDBASSOCARRAYMODIFYACTIONBODY",
+    "SOLID_BACKGROUND",
+    "ACDBCENTERMARKACTIONBODY",
     "ACDBSYMODELSPACEVIEWSELSET",
-    "ACDBCURVEPATH",
-    "ACDB_BLOCKREPRESENTATION_DATA",
-    "ACDBPERSSUBENTMANAGER",
-    "REVOLVEDSURFACE",
-    "XYPARAMETERENTITY",
-    "IMAGEDEF",
-    "BASEPOINTPARAMETERENTITY",
-    "POINTPARAMETERENTITY",
-    "BLOCKFLIPPARAMETER",
-    "LINEARPARAMETERENTITY",
-    "ACDBASSOCBENDTABLEACTIONBODY",
-    "PDFUNDERLAY",
+    "ACSH_FILLET_CLASS",
     "ACDBEDGEEXTENSIONACTIONBODY",
-    "ACDBASSOCGEOMDEPENDENCY",
-    "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",
-    "ACDBASSOCVIEWBORDERACTIONPARAM",
-    "ACDBASSOCARRAYPATHPARAMETERS",
-    "GRADIENT_BACKGROUND",
-    "ACDB_FCFOBJECTCONTEXTDATA_CLASS",
-    "ACDBASSOCMLEADERACTIONBODY",
-    "ACDBSYNERGYBULLETIN",
-    "BLOCKVISIBILITYGRIP",
-    "ACAD_PROXY_OBJECT_WRAPPER",
-    "SUNSTUDY",
-    "BLOCKVISIBILITYPARAMETER",
-    "NURBSURFACE",
-    "SKYLIGHT_BACKGROUND",
-    "IMAGE_BACKGROUND",
-    "ACDBASSOCARRAYRECTANGULARPARAMETERS",
-    "ACDBASSOCARRAYMODIFYPARAMETERS",
+    "RENDERENVIRONMENT",
+    "ACDBASSOCVIEWSTYLEACTIONPARAM",
+    "MULTILEADER",
+    "ACDB_TEXTOBJECTCONTEXTDATA_CLASS",
+    "ACDB_RADIMOBJECTCONTEXTDATA_CLASS",
+    "LWPOLYLINE",
+    "DICTIONARYVAR",
+    "BLOCKFLIPACTION",
+    "ACDBASSOCVIEWREPHATCHMANAGER",
+    "ACDBDICTIONARYWDFLT",
+    "BLOCKMOVEACTION",
+    "ACDBASSOCVIEWREPHATCHACTIONPARAM",
     "ACDBASSOCBLENDSURFACEACTIONBODY",
-    "BLOCKBASEPOINTPARAMETER",
-    "LSCOMPOUNDCOMPONENT",
-    "ACAD_PROXY_ENTITY_WRAPPER",
-    "IMAGEDEF_REACTOR",
-    "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",
-    "ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS",
-    "BLOCKUSERPARAMETER",
-    "ACDB_DYNAMICBLOCKPROXYNODE",
-    "ACDBSYNERGYMAPPINGS",
-    "ALIGNMENTPARAMETERENTITY",
+    "CELLSTYLEMAP",
+    "IDBUFFER",
+    "ACDBASSOCARRAYMODIFYPARAMETERS",
+    "CONTEXTDATAMANAGER",
+    "ACDB_BLKREFOBJECTCONTEXTDATA_CLASS",
+    "BLOCKRADIALCONSTRAINTPARAMETER",
+    "ACAD_EVALUATION_GRAPH",
+    "BLOCKROTATIONPARAMETER",
+    "IMAGEDEF",
+    "RAPIDRTRENDERENVIRONMENT",
+    "ACDBASSOCVIEWBORDERACTIONPARAM",
+    "ACDBASSOCFDMLEADERACTIONBODY",
+    "BLOCKLINEARCONSTRAINTPARAMETER",
+    "ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS",
+    "ARCALIGNEDTEXT",
+    "ACDBFUSIONBULLETIN",
+    "ACDBBLOCKPARAMDEPENDENCYBODY",
+    "ACAD_PROXY_OBJECT_WRAPPER",
+    "MLEADERSTYLE",
+    "DWFDEFINITION",
+    "ACDBASSOCARRAYPATHPARAMETERS",
+    "BLOCKARRAYACTION",
+    "POINTPARAMETERENTITY",
+    "LINEARPARAMETERENTITY",
+    "LOFTEDSURFACE",
+    "DGNUNDERLAY",
+    "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",
+    "ACDBASSOCREVOLVEDSURFACEACTIONBODY",
+    "BLOCKALIGNMENTPARAMETER",
+    "ACDBASSOCVIEWLABELACTIONPARAM",
+    "REVOLVEDSURFACE",
+    "WIPEOUTVARIABLES",
+    "BLOCKPROPERTIESTABLEGRIP",
+    "BLOCKLOOKUPGRIP",
+    "ACDBASSOCMLEADERACTIONBODY",
+    "XYPARAMETERENTITY",
+    "POLARGRIPENTITY",
+    "BLOCKROTATEACTION",
+    "DETAILBOUNDARY",
+    "ACDB_BLOCKREPRESENTATION_DATA",
+    "BLOCKXYPARAMETER",
+    "BASEPOINTPARAMETERENTITY",
+    "ACDBASSOCTRIMMINGPATHACTIONPARAM",
+    "ACDBASSOCBENDTABLEACTIONBODY",
+    "SUNSTUDY",
+    "ACDBPERSSUBENTMANAGER",
+    "NURBSURFACE",
+    "ACDBASSOCGEOMDEPENDENCY",
+    "ACDBASSOCEXTRUDEDSURFACEACTIONBODY",
     "ACDBASSOCARRAYACTIONBODY",
+    "ACAD_PROXY_ENTITY_WRAPPER",
+    "IMAGE_BACKGROUND",
+    "PDFDEFINITION",
+    "BLOCKLOOKUPPARAMETER",
+    "GRADIENT_BACKGROUND",
     "EXTRUDEDSURFACE",
+    "BLOCKLOOKUPACTION",
+    "ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS",
+    "BLOCKFLIPGRIP",
+    "BLOCKROTATIONGRIP",
+    "BLOCKVISIBILITYGRIP",
+    "ACDBASSOCARRAYRECTANGULARPARAMETERS",
+    "BLOCKFLIPPARAMETER",
+    "BLOCKVISIBILITYPARAMETER",
+    "BLOCKBASEPOINTPARAMETER",
+    "IMAGEDEF_REACTOR",
+    "BLOCKUSERPARAMETER",
+    "DGNDEFINITION",
+    "ACDBSYNERGYMAPPINGS",
+    "ACDB_DYNAMICBLOCKPROXYNODE",
     "ACDB_MLEADEROBJECTCONTEXTDATA_CLASS",
-    "GROUND_PLANE_BACKGROUND"
+    "BLOCKGRIPLOCATIONCOMPONENT",
+    "ACDBSYNERGYBULLETIN",
+    "GROUND_PLANE_BACKGROUND",
+    "ACDBASSOCTRIMMINGBODYACTIONPARAM",
+    "ACDB_FCFOBJECTCONTEXTDATA_CLASS",
+    "ALIGNMENTPARAMETERENTITY",
+    "SKYLIGHT_BACKGROUND",
+    "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION"
   };
 #define stringpool ((const char *) &stringpool_contents)
 const struct Dwg_DXFClass *
@@ -743,746 +779,776 @@ in_word_set (const char *str, size_t len)
   static const struct Dwg_DXFClass wordlist[] =
     {
       {-1}, {-1}, {-1}, {-1},
-#line 361 "src/dxfclasses.in"
+#line 379 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4,                                   "PtDbWall",                     NanoSPDS, 1},
 #line 79 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5,		"AcDbHatch",		ODBX,	1},
-#line 362 "src/dxfclasses.in"
+#line 380 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6,                                 "mcsDbObjectFormat",            NanoSPDS, 1},
       {-1}, {-1},
 #line 109 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9,	"AcDbDataTable",	ODBX,	0},
 #line 110 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10,		"AcDbScale",		ODBX,	0},
-      {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 218 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13,				"AcDbGeoMapDef",			ODBX,	0},
 #line 139 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str14,		        "AcDbSubDMesh",		SCENEOE,	1},
+      {-1},
+#line 385 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str16,                       "mcsDbObjectRelationMark",      NanoSPDS, 1},
+      {-1}, {-1},
+#line 383 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str19,                         "McDbContainer2",               NanoSPDS, 0},
 #line 120 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str15,		"AcDbLight",		SCENEOE, 1},
-#line 364 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str16,                            "mcsDbObject",                  NanoSPDS, 1},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str20,		"AcDbLight",		SCENEOE, 1},
+#line 101 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str21,	"AcDbLayerIndex",	ODBX,	0},
       {-1},
 #line 132 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18,		"AcDbMaterial",		ODBX,	0},
-#line 365 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str19,                         "McDbContainer2",               NanoSPDS, 0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 106 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str27,	"AcDbTableContent",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 363 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str32,                           "mcsDbObjectNotePosition",      NanoSPDS, 1},
-      {-1},
-#line 121 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str34,	"AcDbLightList",	SCENEOE, 0},
-      {-1},
-#line 367 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str36,                       "mcsDbObjectRelationMark",      NanoSPDS, 1},
-      {-1}, {-1}, {-1},
-#line 207 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str40,		"AcDbNoteTemplateData",			ODBX,	0},
-#line 305 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str41,			"AcDbViewRepImage",			ODBX,	1},
-      {-1}, {-1},
-#line 315 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str44,			"AcDbViewRepStandard",			ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 134 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str50,	"AcDbSectionViewStyle",	ODBX,	0},
-#line 104 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str51,	"AcDbVisualStyle",	ODBX,	0},
-#line 208 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str52,		"AcDbRedirectionsStream",		ODBX,	0},
-      {-1},
-#line 249 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str54,			"AcDbBlockFlipParameterEntity",		ODBX,	1},
-#line 287 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str55,			"AcDbBlockLinearGrip",			ODBX,	0},
-      {-1}, {-1},
-#line 252 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str58,		"AcDbBlockRotationParameterEntity",     ODBX,	1},
-      {-1}, {-1}, {-1},
-#line 309 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str62,			"AcDbViewRepOrientation",		ODBX,	0},
-      {-1}, {-1},
-#line 310 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str65,		"AcDbViewRepOrientationDef",		ODBX,	0},
-      {-1}, {-1},
-#line 125 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str68, 	"AcDbDimAssoc",		SPECIAL, 0},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str23,		"AcDbMaterial",		ODBX,	0},
       {-1},
 #line 105 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str70,	"AcDbTableStyle",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 170 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str75,		"AcDbAssocAction",		ODBX,	0},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str25,	"AcDbTableStyle",	ODBX,	0},
       {-1},
-#line 144 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str77,		"AcDbPlaneSurface",	ODBX,	1},
-#line 97 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str78,	"AcDbSortentsTable",	A2000CLASS,	0},
+#line 106 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str27,	"AcDbTableContent",	ODBX,	0},
+#line 125 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str28, 	"AcDbDimAssoc",		SPECIAL, 0},
       {-1},
-#line 233 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str80,			"AcDbAssocActionParam",		ODBX,	0},
-#line 165 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str81,	"AcDbShWedge",		ODBX,	0},
-#line 354 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str82,				"AcDbLSDefinition",		DGNLS, 0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 236 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str89,		"AcDbAssocEdgeActionParam",	ODBX,	0},
-      {-1}, {-1},
-#line 234 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str92,		"AcDbAssocAsmbodyActionParam",	ODBX,	0},
-      {-1}, {-1},
-#line 128 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str95, 		"AcDbRText", 		EXPRESS, 1},
-#line 96 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str96,		"AcDbLayout",		A2000CLASS,	0},
-#line 133 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str97,		"AcDbPlotSettings",	ODBX,	0},
-      {-1},
-#line 135 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str99,	"AcDbDetailViewStyle",	ODBX,	0},
-#line 186 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str100,	"AcDbAssocEdgeChamferActionBody",	ODBX,	0},
-#line 269 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str101,			"AcDbBlockScaleAction",			ODBX,	0},
-#line 351 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str102,			"OdDbPartialViewingFilter",	SPECIAL, 0},
-#line 235 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str103,		"AcDbAssocCompoundActionParam",	ODBX,	0},
-      {-1}, {-1},
-#line 101 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str106,	"AcDbLayerIndex",	ODBX,	0},
-#line 219 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str107,	"AcDbAssocOffsetSurfaceActionBody",	ODBX,	0},
-#line 156 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str108,	"AcDbShHistory",	ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 146 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str112,		"AcDbSweptSurface",	ODBX,	1},
-      {-1},
-#line 311 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str114,		"AcDbViewRepProjectionDef",		ODBX,	0},
-#line 83 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str115,	"AcDbTable",		ODBX,	1},
-      {-1},
-#line 217 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str117,	"AcDbAssocLoftedSurfaceActionBody",	ODBX,	0},
-      {-1},
-#line 80 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str119,	"AcDbOle2Frame",	ODBX,	1},
-#line 90 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str120,		"AcDbPlaceHolder",		ODBX_OR_A2000CLASS,	0},
-      {-1}, {-1},
-#line 151 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str123,	"AcDbShChamfer",	ODBX,	0},
-#line 136 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str124,		"AcDbGeoPositionMarker",ODBX,	0},
-#line 266 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str125,			"AcDbBlockFlipAction",			ODBX,	0},
-#line 258 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str126,	"AcDbBlockAngularConstraintParameter",  ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 118 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str130,"AcDbRasterVariables",	ISM,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 169 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str136,		"AcDbAssocNetwork",		ODBX,	0},
-#line 155 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str137,	"AcDbShFillet",		ODBX,	0},
-#line 159 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str138,	"AcDbShRevolve",	ODBX,	0},
-#line 329 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str139,	"AcDbAngularDimensionObjectContextData",ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 161 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str143, "AcDbShSubentColor", ODBX,	0},
-#line 336 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str144,	"AcDbOrdinateDimensionObjectContextData",	ODBX,	0},
-#line 283 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str145,			"AcDbBlockLinearParameter",		ODBX,	0},
-      {-1}, {-1},
-#line 312 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str148,		"AcDbViewRepSectionDefinition",		ODBX,	0},
-#line 171 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str149,	"AcDbAssocAlignedDimActionBody",	ODBX,	0},
-#line 181 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str150,	"AcDbAssocOrdinatedDimActionBody",	ODBX,	0},
-#line 239 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str151,		"AcDbAssocObjectActionParam",	ODBX,	0},
-#line 303 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str152,		"AcDbViewRepDetailDefinition",		ODBX,	0},
-#line 218 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str153,	"AcDbAssocNetworkSurfaceActionBody",	ODBX,	0},
-#line 334 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str154,	"AcDbLeaderObjectContextData",		ODBX,	0},
-#line 179 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str155,"AcDbAssoc3PointAngularDimActionBody",	ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 298 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str159,   			"AcDbMotionPath",			SCENEOE,	0},
 #line 152 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str160,	"AcDbShCone",		ODBX,	0},
-#line 164 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str161,	"AcDbShTorus",		ODBX,	0},
-#line 214 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str162,	"AcDbAssocExtendSurfaceActionBody",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 81 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str168,	"AcDbArcDimension",	ODBX,	1},
-#line 237 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str169,		"AcDbAssocFaceActionParam",	ODBX,	0},
-#line 157 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str170,	"AcDbShLoft",		ODBX,	0},
-#line 261 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str171,	"AcDbBlockAlignedConstraintParameter",  ODBX,	0},
-      {-1}, {-1},
-#line 153 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str174,	"AcDbShCylinder",	ODBX,	0},
-      {-1},
-#line 300 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str176,   				"AcDbViewBorder",			ODBX,	1},
-      {-1},
-#line 271 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str178,			"AcDbBlockStretchAction",	       	ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 160 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str182,	"AcDbShSphere",		ODBX,	0},
-#line 281 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str183,			"AcDbBlockAlignmentGrip",		ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 203 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str187,	"AcDbAssocRefTableActionBody",		ODBX,	0},
-#line 107 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str188,	"AcDbTableGeometry",	ODBX,	0},
-#line 187 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str189,	"AcDbAssocEdgeFilletActionBody",	ODBX,	0},
-      {-1}, {-1},
-#line 216 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str192,	"AcDbAssocFilletSurfaceActionBody",	ODBX,	0},
-#line 304 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str193,		"AcDbViewRepFusionSource",		ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 100 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str197,	"AcDbXrecord",		ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 230 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str201,	"AcDbCenterMarkPatternActionBody",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 299 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str208,   			"AcDbPointPath",			SCENEOE,	0},
-      {-1},
-#line 262 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str210,		"AcDbBlockLinearConstraintParameter",	ODBX,	0},
-#line 320 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str211, 	  			"AcDbRenderEntry",			SCENEOE,	0},
-      {-1},
-#line 316 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str213,   		"AcDbMentalRayRenderSettings",		SCENEOE,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 263 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str219,	"AcDbBlockHorizontalConstraintParameter",ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 225 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str225,		"AcDbAssocTrimSurfaceActionBody",	ODBX,	0},
-#line 162 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str226, "AcDbShSubentMaterial", ODBX,	0},
-#line 353 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str227,			"CAcLayoutPrintConfig",		SPECIAL, 1},
-#line 87 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str228,	"AcIdBlockReference",	ODBX,	1},
-#line 302 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str229,		"AcDbViewRepCutDefinition",		ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 180 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str233,	"AcDbAssocAlignedDimActionBody",	ODBX,	0},
-#line 355 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str234,	       	"AcDbLSStrokePatternComponent",	DGNLS, 0},
-      {-1},
-#line 224 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str236,	"AcDbAssocSweptSurfaceActionBody",	ODBX,	0},
-      {-1},
-#line 330 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str238,	"AcDbAnnotScaleObjectContextData",	ODBX,	0},
-      {-1},
-#line 292 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str240,			"AcDbBlockPropertiesTable",		ODBX,	0},
-#line 360 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str241,		"AecDbRefEditStatusTracker",    AEC60, 0},
-      {-1},
-#line 112 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str243, 	"AcDbDwfDefinition",   	ODBX,	0},
-      {-1}, {-1},
-#line 279 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str246,				"AcDbBlockXYGrip",			ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 306 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str250,		"AcDbViewRepInventorSource",		ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 163 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str256,	"AcDbShSweep",		ODBX,	0},
-      {-1},
-#line 93 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str258,	"AcDbSpatialIndex",	ODBX_OR_A2000CLASS,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 238 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str264,		"AcDbAssocPathActionParam",	ODBX,	0},
-#line 115 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str265,		"AcDbRasterImage",	ISM,	1},
-      {-1},
-#line 264 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str267,	"AcDbBlockVerticalConstraintParameter",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 200 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str273,	"AcDbAssocFdMLeaderActionBody",		ODBX,	0},
-#line 182 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str274,	"AcDbAssocRotatedDimActionBody",	ODBX,	0},
-      {-1},
-#line 317 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str276,   		"AcDbRapidRTRenderSettings",		ODBX,		0},
-      {-1},
-#line 282 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str278,		"AcDbBlockAlignmentParameter",		ODBX,	0},
-#line 356 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str279,			"AcDbLSInternalComponent",	DGNLS, 0},
-      {-1}, {-1},
-#line 222 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str282,	"AcDbAssocRestoreEntityStateActionBody",ODBX,	0},
-#line 286 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str283,				"AcDbBlockFlipGrip",			ODBX,	0},
-      {-1},
-#line 253 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str285,			"AcDbBlockPolarGripEntity",		ODBX,	1},
-      {-1}, {-1},
-#line 172 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str288,"AcDbAssocOsnapPointRefActionParam",	ODBX,	0},
-#line 223 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str289,	"AcDbAssocRevolvedSurfaceActionBody",	ODBX,	0},
-#line 260 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str290,		"AcDbBlockRadialConstraintParameter",	ODBX,	0},
-#line 220 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str291,	"AcDbAssocPlaneSurfaceActionBody",	ODBX,	0},
-      {-1},
-#line 366 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str293,                          "mcsDbObjectLevelMark",         NanoSPDS, 1},
-      {-1},
-#line 265 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str295,			"AcDbBlockMoveAction",			ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 352 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str301,			"OdDbPartialViewingIndex",	SPECIAL, 0},
-      {-1},
-#line 350 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str303,				"AcDbImpNonPersistentObjectsCollection", ODBX, 0},
-#line 102 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str304,	"AcDbSpatialFilter",	ODBX,	0},
-      {-1}, {-1},
-#line 268 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str307,			"AcDbBlockRotateAction",		ODBX,	0},
-      {-1},
-#line 273 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str309,			"AcDbBlockPointParameter",		ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 275 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str314,			"AcDbBlockPolarParameter",		ODBX,	0},
-      {-1},
-#line 167 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str316,	"AcDbAssocPersSubentManager",	ODBX,	0},
-      {-1},
-#line 328 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str318,	"AcDbAlignedDimensionObjectContextData",ODBX,	0},
-#line 341 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str319,				"AcDbPointCloud",			POINTCLOUD, 1},
-      {-1},
-#line 342 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str321,			"AcDbPointCloudEx",			POINTCLOUD, 1},
-#line 343 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str322,			"AcDbPointCloudDef",			POINTCLOUD, 0},
-      {-1},
-#line 344 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str324,			"AcDbPointCloudDefEx",			POINTCLOUD, 0},
-      {-1}, {-1},
-#line 347 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str327,			"AcDbPointCloudColorMap",		POINTCLOUD, 0},
-#line 122 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str328, 		"AcDbSun",		SCENEOE, 0},
-#line 349 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str329,			"ExAcXREFPanelObject",		SPECIAL, 0},
-#line 345 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str330,		"AcDbPointCloudDefReactor",		POINTCLOUD, 0},
-      {-1},
-#line 209 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str332,		"AcDbReferenceData",			ODBX,	0},
-#line 346 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str333,		"AcDbPointCloudDefReactorEx",		POINTCLOUD, 0},
-      {-1},
-#line 194 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str335,	"AcDbAssocViewSymbolActionParam",	ODBX,	0},
-      {-1},
-#line 140 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str337,		"AcDbSurface",		ODBX,	1},
-#line 270 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str338,		"AcDbBlockPolarStretchAction",	       	ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 126 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str342,	"AcDbWipeout", 		SPECIAL, 1},
-      {-1}, {-1}, {-1},
-#line 173 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str346,	"AcDbAssocVertexActionParam",	ODBX,	0},
-#line 339 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str347,	"AcDbTextObjectContextData",		ODBX,	0},
-      {-1},
-#line 307 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str349,		"AcDbViewRepModelPlaneDef",		ODBX,	0},
-      {-1},
-#line 86 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str351, 	"AcDbDwfReference",   	ODBX,	1},
-#line 308 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str352,		"AcDbViewRepModelSpaceSource",		ODBX,	0},
-#line 259 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str353,	"AcDbBlockDiametricConstraintParameter",ODBX,	0},
-      {-1}, {-1},
-#line 221 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str356,	"AcDbAssocPatchSurfaceActionBody",	ODBX,	0},
-      {-1},
-#line 111 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str358, 	"AcDbDgnDefinition",   	ODBX,	0},
-      {-1}, {-1},
-#line 82 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str361,	"AcDbMLeader",		ODBX,	1},
-      {-1},
-#line 148 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str363,	"AcDbShBoolean",	ODBX,	0},
-      {-1},
-#line 227 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str365,		"AcDbSmartCenterActionBody",		ODBX,	0},
-      {-1},
-#line 313 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str367,			"AcDbViewRepSource",			ODBX,	0},
-#line 240 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str368,		"AcDbAssocPointRefActionParam",	ODBX,	0},
-#line 226 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str369,		"AcDbSmartCenterActionBodyBase",	ODBX,	0},
-#line 314 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str370,			"AcDbViewRepSourceMgr",			ODBX,	0},
-      {-1},
-#line 108 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str372,	"AcDbCellStyleMap",	ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 191 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str376,	"AcDbAssocViewRepActionBody",		ODBX,	0},
-#line 192 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str377,	"AcDbAssocViewRepActionParam",		ODBX,	0},
-      {-1}, {-1},
-#line 288 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str380,			"AcDbBlockLookupGrip",			ODBX,	0},
-      {-1},
-#line 277 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str382,			"AcDbBlockRotationGrip",		ODBX,	0},
-#line 189 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str383,		"AcDbContextDataManager",		ODBX,	0},
-#line 196 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str384,	"AcDbAssocViewLabelActionParam",	ODBX,	0},
-      {-1},
-#line 176 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str386,	"AcDbAssocDimDependencyBody",	ODBX,	0},
-      {-1},
-#line 103 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str388,	"AcDbIdBuffer",		ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 318 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str392,   			"AcDbRenderEnvironment",		SCENEOE,	0},
-      {-1}, {-1}, {-1},
-#line 358 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str396,			"AcDbLSPointComponent",		DGNLS, 0},
-      {-1},
-#line 142 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str398,		"AcDbLoftedSurface",	ODBX,	1},
-#line 149 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str399,		"AcDbShBox",		ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 205 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str408,	"AcDbAssocPartsListActionBody",		ODBX,	0},
-#line 293 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str409,   		"AcDbBlockPropertiesTableGrip",		ODBX,	0},
-      {-1}, {-1}, {-1},
-#line 338 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str413,	"AcDbRadialDimensionObjectContextData",	ODBX,	0},
-      {-1}, {-1},
-#line 199 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str416,	"AcDbAssocBalloonActionBody",		ODBX,	0},
-#line 274 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str417,			"AcDbBlockRotationParameter",		ODBX,	0},
-      {-1},
-#line 195 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str419,	"AcDbAssocViewStyleActionParam",	ODBX,	0},
-#line 154 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str420,	"AcDbShExtrusion",	ODBX,	0},
-      {-1}, {-1},
-#line 210 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str423,		"AcDbFusionBulletin",			ODBX,	0},
-#line 175 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str424,		"AcDbAssocDependency",		ODBX,	0},
-      {-1},
-#line 290 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str426,			"AcDbBlockXYParameter",			ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 324 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str431,	   		"AcDbSolidBackground",			SCENEOE,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 99 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str436,	"AcDbVbaProject",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 137 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str441,	"AcDbEvalGraph",	ODBX,	0},
-#line 319 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str442,   			"AcDbRenderGlobal",			SCENEOE,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 198 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str448,	"AcDbAssocViewRepHatchManager",		ODBX,	0},
-#line 321 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str449,   		"AcDbIBLBackground",			SCENEOE,	0},
-      {-1}, {-1},
-#line 197 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str452,	"AcDbAssocViewRepHatchActionParam",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 359 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str457,			"AcDbLSSymbolComponent",	DGNLS, 0},
-      {-1},
-#line 228 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str459,		"AcDbCenterMarkActionBody",		ODBX,	0},
-      {-1},
-#line 127 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str461,"AcDbWipeoutVariables",	ODBX,	0},
-#line 267 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str462,			"AcDbBlockLookupAction",		ODBX,	0},
-#line 95 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str463,	"AcDbDictionaryVar",	A2000CLASS,	0},
-#line 331 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str464,	"AcDbBlkrefObjectContextData",		ODBX,	0},
-      {-1},
-#line 85 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str466, 	"AcDbDgnReference",   	ODBX,	1},
-      {-1}, {-1},
-#line 229 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str469,		"AcDbCenterLineActionBody",		ODBX,	0},
-#line 272 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str470,			"AcDbBlockLookupParameter",		ODBX,	0},
-      {-1},
-#line 130 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str472,	"AcDbMLeaderStyle",	SPECIAL, 0},
-#line 158 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str473,	"AcDbShPyramid",	ODBX,	0},
-#line 89 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str474,		"AcDbDictionaryWithDefault",	ODBX_OR_A2000CLASS,	0},
-#line 201 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str475,	"AcDbAssocBendIdActionBody",		ODBX,	0},
-#line 257 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str476,			"AcDbBlockArrayAction",     		ODBX,	0},
-#line 202 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str477,	"AcDbAssocBendNodeActionBody",		ODBX,	0},
-      {-1}, {-1},
-#line 150 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str480,	"AcDbShBrep",		ODBX,	0},
-      {-1}, {-1},
-#line 113 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str483, 	"AcDbPdfDefinition",   	ODBX,	0},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str30,	"AcDbShCone",		ODBX,	0},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
-#line 276 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str494,				"AcDbBlockPolarGrip",			ODBX,	0},
+#line 330 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str41,				"AcDbViewRep",				ODBX,	0},
+      {-1}, {-1},
+#line 247 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str44,		"AcDbAssocEdgeActionParam",	ODBX,	0},
+      {-1},
+#line 319 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str46,			"AcDbViewRepImage",			ODBX,	1},
+#line 372 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str47,				"AcDbLSDefinition",		DGNLS, 0},
+      {-1},
+#line 329 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str49,			"AcDbViewRepStandard",			ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 186 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str55,	"AcDbAssocEdgeChamferActionBody",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 382 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str61,                            "mcsDbObject",                  NanoSPDS, 1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 146 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str72,		"AcDbSweptSurface",	ODBX,	1},
+      {-1}, {-1},
+#line 170 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str75,		"AcDbAssocAction",		ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 236 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str79,	"AcDbAssocImpliedSurfaceOrSolidActionBody",	ODBX,	0},
+#line 244 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str80,			"AcDbAssocActionParam",		ODBX,	0},
+#line 235 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str81,	"AcDbAssocCloneAndPositionEntityActionBody",	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 207 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str85,		"AcDbNoteTemplateData",			ODBX,	0},
+#line 165 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str86,	"AcDbShWedge",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1},
+#line 163 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str91,	"AcDbShSweep",		ODBX,	0},
+      {-1}, {-1},
+#line 153 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str94,	"AcDbShCylinder",	ODBX,	0},
+#line 134 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str95,	"AcDbSectionViewStyle",	ODBX,	0},
+      {-1},
+#line 208 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str97,		"AcDbRedirectionsStream",		ODBX,	0},
+      {-1},
+#line 252 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str99,		"AcDbAssocPathActionParam",	ODBX,	0},
+      {-1},
+#line 162 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str101, "AcDbShSubentMaterial", ODBX,	0},
+      {-1}, {-1}, {-1}, {-1},
+#line 167 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str106,	"AcDbAssocPersSubentManager",	ODBX,	0},
+#line 226 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str107,	"AcDbAssocOffsetSurfaceActionBody",	ODBX,	0},
+#line 246 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str108,		"AcDbAssocCompoundActionParam",	ODBX,	0},
+#line 171 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str109,	"AcDbAssocAlignedDimActionBody",	ODBX,	0},
+#line 179 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str110,"AcDbAssoc3PointAngularDimActionBody",	ODBX,	0},
+      {-1},
+#line 369 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str112,			"OdDbPartialViewingFilter",	SPECIAL, 0},
+#line 266 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str113,		"AcDbBlockRotationParameterEntity",     ODBX,	1},
+      {-1}, {-1}, {-1},
+#line 323 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str117,			"AcDbViewRepOrientation",		ODBX,	0},
+      {-1}, {-1},
+#line 324 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str120,		"AcDbViewRepOrientationDef",		ODBX,	0},
+      {-1},
+#line 221 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str122,	"AcDbAssocExtendSurfaceActionBody",	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 227 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str126,	"AcDbAssocPlaneSurfaceActionBody",	ODBX,	0},
+#line 381 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str127,                           "mcsDbObjectNotePosition",      NanoSPDS, 1},
+#line 97 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str128,	"AcDbSortentsTable",	A2000CLASS,	0},
+      {-1}, {-1},
+#line 214 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str131,	"AcDbAssocInventorPersSubentIdManager",	ODBX,	0},
+#line 144 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str132,		"AcDbPlaneSurface",	ODBX,	1},
+#line 313 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str133,   			"AcDbPointPath",			SCENEOE,	0},
+      {-1}, {-1},
+#line 332 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str136,				"AcDbSectionSymbol",			ODBX,	1},
+#line 245 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str137,		"AcDbAssocAsmbodyActionParam",	ODBX,	0},
+#line 81 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str138,	"AcDbArcDimension",	ODBX,	1},
+#line 121 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str139,	"AcDbLightList",	SCENEOE, 0},
+#line 157 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str140,	"AcDbShLoft",		ODBX,	0},
+#line 169 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str141,		"AcDbAssocNetwork",		ODBX,	0},
+      {-1},
+#line 93 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str143,	"AcDbSpatialIndex",	ODBX_OR_A2000CLASS,	0},
+      {-1},
+#line 118 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str145,"AcDbRasterVariables",	ISM,	0},
+      {-1}, {-1},
+#line 161 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str148, "AcDbShSubentColor", ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 263 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str154,			"AcDbBlockFlipParameterEntity",		ODBX,	1},
+#line 181 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str155,	"AcDbAssocOrdinatedDimActionBody",	ODBX,	0},
+#line 253 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str156,		"AcDbAssocObjectActionParam",	ODBX,	0},
+#line 203 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str157,	"AcDbAssocRefTableActionBody",		ODBX,	0},
+#line 225 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str158,	"AcDbAssocNetworkSurfaceActionBody",	ODBX,	0},
+      {-1}, {-1},
+#line 283 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str161,			"AcDbBlockScaleAction",			ODBX,	0},
+      {-1},
+#line 318 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str163,		"AcDbViewRepFusionSource",		ODBX,	0},
+      {-1},
+#line 217 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str165,	"AcDbAssocExternalPersSubentIdHolder",	ODBX,	1},
+      {-1}, {-1},
+#line 172 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str168,"AcDbAssocOsnapPointRefActionParam",	ODBX,	0},
+#line 325 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str169,		"AcDbViewRepProjectionDef",		ODBX,	0},
+      {-1}, {-1},
+#line 224 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str172,	"AcDbAssocLoftedSurfaceActionBody",	ODBX,	0},
+      {-1}, {-1},
+#line 128 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str175, 		"AcDbRText", 		EXPRESS, 1},
+#line 96 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str176,		"AcDbLayout",		A2000CLASS,	0},
+      {-1},
+#line 156 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str178,	"AcDbShHistory",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 136 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str184,		"AcDbGeoPositionMarker",ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 314 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str191,   				"AcDbViewBorder",			ODBX,	1},
+      {-1}, {-1}, {-1},
+#line 83 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str195,	"AcDbTable",		ODBX,	1},
+#line 164 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str196,	"AcDbShTorus",		ODBX,	0},
+      {-1}, {-1},
+#line 102 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str199,	"AcDbSpatialFilter",	ODBX,	0},
+      {-1},
+#line 335 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str201,   		"AcDbRapidRTRenderSettings",		ODBX,		0},
+#line 133 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str202,		"AcDbPlotSettings",	ODBX,	0},
+      {-1},
+#line 135 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str204,	"AcDbDetailViewStyle",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 331 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str210,		"AcDbViewRepBlockReference",		ODBX,	1},
+      {-1}, {-1}, {-1},
+#line 374 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str214,			"AcDbLSInternalComponent",	DGNLS, 0},
+#line 232 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str215,		"AcDbAssocTrimSurfaceActionBody",	ODBX,	0},
+#line 228 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str216,	"AcDbAssocPatchSurfaceActionBody",	ODBX,	0},
+#line 100 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str217,	"AcDbXrecord",		ODBX,	0},
+      {-1}, {-1},
+#line 306 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str220,			"AcDbBlockPropertiesTable",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 231 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str226,	"AcDbAssocSweptSurfaceActionBody",	ODBX,	0},
+      {-1}, {-1},
+#line 80 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str229,	"AcDbOle2Frame",	ODBX,	1},
+      {-1},
+#line 338 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str231, 	  			"AcDbRenderEntry",			SCENEOE,	0},
+      {-1}, {-1},
+#line 312 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str234,   			"AcDbMotionPath",			SCENEOE,	0},
+      {-1}, {-1},
+#line 209 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str237,		"AcDbReferenceData",			ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 251 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str241,	"AcDbAssocCoordSystemActionParam",	ODBX,	0},
+#line 317 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str242,		"AcDbViewRepDetailDefinition",		ODBX,	0},
+      {-1}, {-1},
+#line 90 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str245,		"AcDbPlaceHolder",		ODBX_OR_A2000CLASS,	0},
+#line 176 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str246,	"AcDbAssocDimDependencyBody",	ODBX,	0},
+#line 160 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str247,	"AcDbShSphere",		ODBX,	0},
+#line 159 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str248,	"AcDbShRevolve",	ODBX,	0},
+#line 373 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str249,	       	"AcDbLSStrokePatternComponent",	DGNLS, 0},
+#line 150 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str250,	"AcDbShBrep",		ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 149 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str254,		"AcDbShBox",		ODBX,	0},
+      {-1},
+#line 104 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str256,	"AcDbVisualStyle",	ODBX,	0},
+      {-1}, {-1},
+#line 321 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str259,		"AcDbViewRepModelPlaneDef",		ODBX,	0},
+#line 301 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str260,			"AcDbBlockLinearGrip",			ODBX,	0},
+#line 86 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str261, 	"AcDbDwfReference",   	ODBX,	1},
+#line 322 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str262,		"AcDbViewRepModelSpaceSource",		ODBX,	0},
+#line 148 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str263,	"AcDbShBoolean",	ODBX,	0},
+#line 347 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str264,	"AcDbAngularDimensionObjectContextData",ODBX,	0},
+      {-1},
+#line 241 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str266,	"AcDbCenterMarkPatternActionBody",	ODBX,	0},
+      {-1}, {-1},
+#line 359 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str269,				"AcDbPointCloud",			POINTCLOUD, 1},
+#line 194 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str270,	"AcDbAssocViewSymbolActionParam",	ODBX,	0},
+#line 360 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str271,			"AcDbPointCloudEx",			POINTCLOUD, 1},
+#line 361 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str272,			"AcDbPointCloudDef",			POINTCLOUD, 0},
+#line 180 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str273,	"AcDbAssocAlignedDimActionBody",	ODBX,	0},
+#line 362 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str274,			"AcDbPointCloudDefEx",			POINTCLOUD, 0},
+      {-1}, {-1},
+#line 365 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str277,			"AcDbPointCloudColorMap",		POINTCLOUD, 0},
+#line 205 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str278,	"AcDbAssocPartsListActionBody",		ODBX,	0},
+      {-1},
+#line 363 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str280,		"AcDbPointCloudDefReactor",		POINTCLOUD, 0},
+#line 370 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str281,			"OdDbPartialViewingIndex",	SPECIAL, 0},
+      {-1},
+#line 364 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str283,		"AcDbPointCloudDefReactorEx",		POINTCLOUD, 0},
+      {-1}, {-1}, {-1}, {-1},
+#line 254 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str288,		"AcDbAssocPointRefActionParam",	ODBX,	0},
+#line 175 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str289,		"AcDbAssocDependency",		ODBX,	0},
+#line 115 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str290,		"AcDbRasterImage",	ISM,	1},
+      {-1}, {-1},
+#line 234 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str293,	"AcDbAssocPositionEntityActionBody",	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 216 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str297,	"AcDbAssocProjectedEntityPersSubentIdHolder",	ODBX,	1},
+#line 384 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str298,                          "mcsDbObjectLevelMark",         NanoSPDS, 1},
+      {-1}, {-1}, {-1}, {-1},
+#line 122 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str303, 		"AcDbSun",		SCENEOE, 0},
+#line 289 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str304,			"AcDbBlockPolarParameter",		ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 151 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str308,	"AcDbShChamfer",	ODBX,	0},
+#line 248 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str309,		"AcDbAssocFaceActionParam",	ODBX,	0},
+      {-1}, {-1},
+#line 140 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str312,		"AcDbSurface",		ODBX,	1},
+#line 285 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str313,			"AcDbBlockStretchAction",	       	ODBX,	0},
+#line 354 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str314,	"AcDbOrdinateDimensionObjectContextData",	ODBX,	0},
+      {-1}, {-1},
+#line 371 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str317,			"CAcLayoutPrintConfig",		SPECIAL, 1},
+#line 212 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str318,			"AcDbIdwStream",			ODBX,	0},
+#line 182 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str319,	"AcDbAssocRotatedDimActionBody",	ODBX,	0},
+      {-1},
+#line 293 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str321,				"AcDbBlockXYGrip",			ODBX,	0},
+#line 126 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str322,	"AcDbWipeout", 		SPECIAL, 1},
+      {-1}, {-1},
+#line 320 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str325,		"AcDbViewRepInventorSource",		ODBX,	0},
+#line 275 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str326,	"AcDbBlockAlignedConstraintParameter",  ODBX,	0},
+#line 233 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str327,		"AcDbAssocBoolOperActionBody",		ODBX,	0},
+#line 334 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str328,   		"AcDbMentalRayRenderSettings",		SCENEOE,	0},
+#line 187 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str329,	"AcDbAssocEdgeFilletActionBody",	ODBX,	0},
+      {-1},
+#line 173 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str331,	"AcDbAssocVertexActionParam",	ODBX,	0},
+#line 223 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str332,	"AcDbAssocFilletSurfaceActionBody",	ODBX,	0},
+#line 284 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str333,		"AcDbBlockPolarStretchAction",	       	ODBX,	0},
+      {-1}, {-1},
+#line 378 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str336,		"AecDbRefEditStatusTracker",    AEC60, 0},
+      {-1},
+#line 326 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str338,		"AcDbViewRepSectionDefinition",		ODBX,	0},
+      {-1},
+#line 201 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str340,	"AcDbAssocBendIdActionBody",		ODBX,	0},
+      {-1},
+#line 202 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str342,	"AcDbAssocBendNodeActionBody",		ODBX,	0},
+#line 346 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str343,	"AcDbAlignedDimensionObjectContextData",ODBX,	0},
+      {-1}, {-1},
+#line 99 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str346,	"AcDbVbaProject",	ODBX,	0},
+#line 327 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str347,			"AcDbViewRepSource",			ODBX,	0},
+#line 87 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str348,	"AcIdBlockReference",	ODBX,	1},
+#line 375 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str349,			"AcDbLSCompoundComponent",	DGNLS, 0},
+#line 328 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str350,			"AcDbViewRepSourceMgr",			ODBX,	0},
+      {-1},
+#line 337 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str352,   			"AcDbRenderGlobal",			SCENEOE,	0},
+#line 107 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str353,	"AcDbTableGeometry",	ODBX,	0},
+#line 367 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str354,			"ExAcXREFPanelObject",		SPECIAL, 0},
+#line 297 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str355,			"AcDbBlockLinearParameter",		ODBX,	0},
+      {-1}, {-1},
+#line 273 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str358,	"AcDbBlockDiametricConstraintParameter",ODBX,	0},
+#line 277 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str359,	"AcDbBlockHorizontalConstraintParameter",ODBX,	0},
+      {-1},
+#line 199 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str361,	"AcDbAssocBalloonActionBody",		ODBX,	0},
+#line 377 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str362,			"AcDbLSSymbolComponent",	DGNLS, 0},
+#line 368 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str363,				"AcDbImpNonPersistentObjectsCollection", ODBX, 0},
+#line 290 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str364,				"AcDbBlockPolarGrip",			ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 295 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str368,			"AcDbBlockAlignmentGrip",		ODBX,	0},
+#line 287 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str369,			"AcDbBlockPointParameter",		ODBX,	0},
+      {-1}, {-1},
+#line 229 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str372,	"AcDbAssocRestoreEntityStateActionBody",ODBX,	0},
+      {-1},
+#line 352 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str374,	"AcDbLeaderObjectContextData",		ODBX,	0},
+      {-1},
+#line 272 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str376,	"AcDbBlockAngularConstraintParameter",  ODBX,	0},
+      {-1},
+#line 158 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str378,	"AcDbShPyramid",	ODBX,	0},
+#line 240 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str379,		"AcDbCenterLineActionBody",		ODBX,	0},
+      {-1},
+#line 376 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str381,			"AcDbLSPointComponent",		DGNLS, 0},
+      {-1},
+#line 311 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str383,   			"AcDbCurvePath",			SCENEOE,	0},
+#line 213 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str384,			"AcDbIdwVersion",			ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 316 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str394,		"AcDbViewRepCutDefinition",		ODBX,	0},
+#line 238 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str395,		"AcDbSmartCenterActionBody",		ODBX,	0},
+#line 215 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str396,	"AcDbAssocViewRepProvisionalPersSubentIdManager",	ODBX,	1},
+      {-1}, {-1},
+#line 237 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str399,		"AcDbSmartCenterActionBodyBase",	ODBX,	0},
+#line 154 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str400,	"AcDbShExtrusion",	ODBX,	0},
+#line 84 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str401, 	"AcDbPdfReference",   	ODBX,	1},
+#line 278 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str402,	"AcDbBlockVerticalConstraintParameter",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 191 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str411,	"AcDbAssocViewRepActionBody",		ODBX,	0},
+#line 192 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str412,	"AcDbAssocViewRepActionParam",		ODBX,	0},
+      {-1},
+#line 258 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str414,		"AcDbAssocArrayPolarParameters",	ODBX,	0},
+#line 184 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str415,	"AcDbAssocArrayModifyActionBody",	ODBX,	0},
+#line 342 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str416,	   		"AcDbSolidBackground",			SCENEOE,	0},
+      {-1}, {-1},
+#line 239 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str419,		"AcDbCenterMarkActionBody",		ODBX,	0},
+      {-1},
+#line 315 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str421,		"AcDbViewRepModelSpaceViewSelSet",	ODBX,	0},
+#line 155 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str422,	"AcDbShFillet",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1},
+#line 242 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str427,		"AcDbEdgeExtensionActionBody",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1},
+#line 336 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str432,   			"AcDbRenderEnvironment",		SCENEOE,	0},
+      {-1},
+#line 195 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str434,	"AcDbAssocViewStyleActionParam",	ODBX,	0},
+      {-1},
+#line 82 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str436,	"AcDbMLeader",		ODBX,	1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 357 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str442,	"AcDbTextObjectContextData",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 356 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str448,	"AcDbRadialDimensionObjectContextData",	ODBX,	0},
+      {-1},
+#line 78 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str450,	"AcDbPolyline",		ODBX,	1},
+      {-1}, {-1},
+#line 95 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str453,	"AcDbDictionaryVar",	A2000CLASS,	0},
       {-1},
 #line 280 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str496,		"AcDbBlockGripExpr",			ODBX,	0},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str455,			"AcDbBlockFlipAction",			ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 198 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str463,	"AcDbAssocViewRepHatchManager",		ODBX,	0},
+#line 89 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str464,		"AcDbDictionaryWithDefault",	ODBX_OR_A2000CLASS,	0},
+#line 279 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str465,			"AcDbBlockMoveAction",			ODBX,	0},
+      {-1},
+#line 197 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str467,	"AcDbAssocViewRepHatchActionParam",	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 220 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str471,	"AcDbAssocBlendSurfaceActionBody",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 108 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str477,	"AcDbCellStyleMap",	ODBX,	0},
+#line 103 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str478,	"AcDbIdBuffer",		ODBX,	0},
+      {-1},
+#line 256 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str480,		"AcDbAssocArrayModifyParameters",	ODBX,	0},
       {-1}, {-1},
+#line 189 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str483,		"AcDbContextDataManager",		ODBX,	0},
+#line 349 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str484,	"AcDbBlkrefObjectContextData",		ODBX,	0},
+#line 274 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str485,		"AcDbBlockRadialConstraintParameter",	ODBX,	0},
+#line 137 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str486,	"AcDbEvalGraph",	ODBX,	0},
+#line 288 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str487,			"AcDbBlockRotationParameter",		ODBX,	0},
+#line 116 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str488,	"AcDbRasterImageDef",	ISM,	0},
+#line 339 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str489,   		"AcDbIBLBackground",			SCENEOE,	0},
+#line 193 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str490,	"AcDbAssocViewBorderActionParam",	ODBX,	0},
+      {-1}, {-1},
+#line 200 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str493,	"AcDbAssocFdMLeaderActionBody",		ODBX,	0},
+      {-1},
+#line 276 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str495,		"AcDbBlockLinearConstraintParameter",	ODBX,	0},
+      {-1}, {-1},
+#line 348 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str498,	"AcDbAnnotScaleObjectContextData",	ODBX,	0},
 #line 129 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str499, "AcDbArcAlignedText",	EXPRESS, 1},
       {-1}, {-1}, {-1},
-#line 177 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str503,	"AcDbBlockParameterDependencyBody",	ODBX,	0},
-      {-1},
-#line 78 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str505,	"AcDbPolyline",		ODBX,	1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 215 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str514,	"AcDbAssocExtrudedSurfaceActionBody",	ODBX,	0},
+#line 210 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str503,		"AcDbFusionBulletin",			ODBX,	0},
       {-1}, {-1}, {-1}, {-1},
-#line 244 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str519,		"AcDbAssocArrayPolarParameters",	ODBX,	0},
-#line 184 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str520,	"AcDbAssocArrayModifyActionBody",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 301 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str526,		"AcDbViewRepModelSpaceViewSelSet",	ODBX,	0},
+#line 177 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str508,	"AcDbBlockParameterDependencyBody",	ODBX,	0},
       {-1},
-#line 297 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str528,   			"AcDbCurvePath",			SCENEOE,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 256 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str544,		"AcDbBlockRepresentationData",     	ODBX,	0},
+#line 92 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str510,	"AcDbProxyObjectWrapper",	ODBX_OR_A2000CLASS,	0},
       {-1},
-#line 168 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str546, 		"AcDbPersSubentManager",	ODBX, 0},
+#line 130 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str512,	"AcDbMLeaderStyle",	SPECIAL, 0},
+#line 112 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str513, 	"AcDbDwfDefinition",   	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1},
+#line 257 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str518,		"AcDbAssocArrayPathParameters",		ODBX,	0},
+      {-1}, {-1},
+#line 271 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str521,			"AcDbBlockArrayAction",     		ODBX,	0},
       {-1}, {-1}, {-1},
+#line 265 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str525,			"AcDbBlockPointParameterEntity",      	ODBX,	1},
+#line 264 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str526,			"AcDbBlockLinearParameterEntity",      	ODBX,	1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 142 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str533,		"AcDbLoftedSurface",	ODBX,	1},
+      {-1}, {-1},
+#line 85 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str536, 	"AcDbDgnReference",   	ODBX,	1},
+      {-1},
+#line 350 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str538,	"AcDbDiametricDimensionObjectContextData",ODBX,	0},
+#line 230 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str539,	"AcDbAssocRevolvedSurfaceActionBody",	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 296 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str543,		"AcDbBlockAlignmentParameter",		ODBX,	0},
+#line 196 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str544,	"AcDbAssocViewLabelActionParam",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
 #line 145 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str550,	"AcDbRevolvedSurface",	ODBX,	1},
-      {-1},
-#line 254 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str552,			"AcDbBlockXYParameterEntity",		ODBX,	1},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 116 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str558,	"AcDbRasterImageDef",	ISM,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 248 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str564,		"AcDbBlockBasepointParameterEntity",	ODBX,	1},
-#line 251 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str565,			"AcDbBlockPointParameterEntity",      	ODBX,	1},
+#line 127 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str551,"AcDbWipeoutVariables",	ODBX,	0},
       {-1}, {-1},
-#line 285 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str568,			"AcDbBlockFlipParameter",		ODBX,	0},
+#line 307 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str554,   		"AcDbBlockPropertiesTableGrip",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 302 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str560,			"AcDbBlockLookupGrip",			ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 188 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str566,	"AcDbAssocMLeaderActionBody",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 268 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str572,			"AcDbBlockXYParameterEntity",		ODBX,	1},
+      {-1}, {-1},
+#line 267 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str575,			"AcDbBlockPolarGripEntity",		ODBX,	1},
+      {-1},
+#line 282 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str577,			"AcDbBlockRotateAction",		ODBX,	0},
+      {-1},
+#line 333 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str579,				"AcDbDetailSymbol",			ODBX,	1},
+      {-1}, {-1}, {-1}, {-1},
+#line 270 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str584,		"AcDbBlockRepresentationData",     	ODBX,	0},
+      {-1},
+#line 304 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str586,			"AcDbBlockXYParameter",			ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 262 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str594,		"AcDbBlockBasepointParameterEntity",	ODBX,	1},
       {-1}, {-1},
 #line 250 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str571,			"AcDbBlockLinearParameterEntity",      	ODBX,	1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str597,	"AcDbAssocTrimmingPathActionParam",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
 #line 204 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str588,	"AcDbAssocBendTableActionBody",		ODBX,	0},
-      {-1}, {-1},
-#line 84 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str591, 	"AcDbPdfReference",   	ODBX,	1},
-#line 231 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str592,		"AcDbEdgeExtensionActionBody",		ODBX,	0},
-#line 174 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str593,	"AcDbAssocGeomDependency",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 332 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str608,	"AcDbDiametricDimensionObjectContextData",ODBX,	0},
-      {-1},
-#line 193 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str610,	"AcDbAssocViewBorderActionParam",	ODBX,	0},
-      {-1}, {-1},
-#line 243 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str613,		"AcDbAssocArrayPathParameters",		ODBX,	0},
-#line 326 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str614,	   		"AcDbGradientBackground",		SCENEOE,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 333 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str631,	"AcDbFcfObjectContextData",		ODBX,	0},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str603,	"AcDbAssocBendTableActionBody",		ODBX,	0},
       {-1}, {-1}, {-1}, {-1},
-#line 188 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str636,	"AcDbAssocMLeaderActionBody",		ODBX,	0},
-      {-1}, {-1},
-#line 211 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str639,		"AcDbSynergyBulletin",			ODBX,	0},
-      {-1}, {-1}, {-1}, {-1},
-#line 278 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str644,			"AcDbBlockVisibilityGrip",		ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 92 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str650,	"AcDbProxyObjectWrapper",	ODBX_OR_A2000CLASS,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 123 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str658,	"AcDbSunStudy",		SCENEOE, 0},
-#line 291 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str659,		"AcDbBlockVisibilityParameter",		ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str608,	"AcDbSunStudy",		SCENEOE, 0},
+      {-1}, {-1},
+#line 168 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str611, 		"AcDbPersSubentManager",	ODBX, 0},
+      {-1}, {-1}, {-1}, {-1},
 #line 143 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str666,		"AcDbNurbSurface",	ODBX,	1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 322 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str674,	   		"AcDbSkyBackground",			SCENEOE,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1},
-#line 323 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str686,	   		"AcDbImageBackground",			SCENEOE,	0},
-      {-1}, {-1}, {-1},
-#line 245 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str690,	"AcDbAssocArrayRectangularParameters",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 242 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str705,		"AcDbAssocArrayModifyParameters",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 213 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str711,	"AcDbAssocBlendSurfaceActionBody",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 284 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str728,		"AcDbBlockBasepointParameter",		ODBX,	0},
-#line 357 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str729,			"AcDbLSCompoundComponent",	DGNLS, 0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1},
-#line 91 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str740,	"AcDbProxyEntityWrapper",	ODBX_OR_A2000CLASS,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1},
-#line 117 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str751,"AcDbRasterImageDefReactor",	ISM,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1},
-#line 295 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str774,"AcDbDynamicBlockPurgePreventer",      	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1},
-#line 337 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str780,	"AcDbRadialDimensionLargeObjectContextData",	ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1},
-#line 289 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str803,   			"AcDbBlockUserParameter",		ODBX,	0},
-      {-1}, {-1},
-#line 294 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str806,		"AcDbDynamicBlockProxyNode",	       	ODBX,	0},
-      {-1}, {-1},
-#line 206 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str809,		"AcDbSynergyMappings",			ODBX,	0},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str616,		"AcDbNurbSurface",	ODBX,	1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-#line 247 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str834,		"AcDbBlockAlignmentParameterEntity",	ODBX,	1},
+#line 174 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str623,	"AcDbAssocGeomDependency",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 222 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str629,	"AcDbAssocExtrudedSurfaceActionBody",	ODBX,	0},
       {-1}, {-1}, {-1}, {-1},
 #line 185 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str839,	"AcDbAssocArrayActionBody",		ODBX,	0},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str634,	"AcDbAssocArrayActionBody",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 91 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str640,	"AcDbProxyEntityWrapper",	ODBX_OR_A2000CLASS,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1},
+#line 341 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str651,	   		"AcDbImageBackground",			SCENEOE,	0},
+      {-1},
+#line 113 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str653, 	"AcDbPdfDefinition",   	ODBX,	0},
+      {-1},
+#line 286 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str655,			"AcDbBlockLookupParameter",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 344 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str689,	   		"AcDbGradientBackground",		SCENEOE,	0},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 141 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str845,	"AcDbExtrudedSurface",	ODBX,	1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str695,	"AcDbExtrudedSurface",	ODBX,	1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
-#line 335 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str975,	"AcDbMLeaderObjectContextData",		ODBX,	0},
+#line 281 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str717,			"AcDbBlockLookupAction",		ODBX,	0},
+      {-1}, {-1},
+#line 355 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str720,	"AcDbRadialDimensionLargeObjectContextData",	ODBX,	0},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1},
+#line 300 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str733,				"AcDbBlockFlipGrip",			ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 291 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str737,			"AcDbBlockRotationGrip",		ODBX,	0},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 292 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str749,			"AcDbBlockVisibilityGrip",		ODBX,	0},
+#line 259 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str750,	"AcDbAssocArrayRectangularParameters",	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 299 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str758,			"AcDbBlockFlipParameter",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 305 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str764,		"AcDbBlockVisibilityParameter",		ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 298 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str768,		"AcDbBlockBasepointParameter",		ODBX,	0},
+      {-1}, {-1},
+#line 117 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str771,"AcDbRasterImageDefReactor",	ISM,	0},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 303 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str783,   			"AcDbBlockUserParameter",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1},
+#line 111 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str788, 	"AcDbDgnDefinition",   	ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 206 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str794,		"AcDbSynergyMappings",			ODBX,	0},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
-      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1},
+#line 308 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str806,		"AcDbDynamicBlockProxyNode",	       	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 353 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str810,	"AcDbMLeaderObjectContextData",		ODBX,	0},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
-#line 325 "src/dxfclasses.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1058,	   	"AcDbGroundPlaneBackground",		SCENEOE,	0}
+#line 294 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str821,		"AcDbBlockGripExpr",			ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 211 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str844,		"AcDbSynergyBulletin",			ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 343 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str848,	   	"AcDbGroundPlaneBackground",		SCENEOE,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 249 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str872,	"AcDbAssocTrimmingBodyActionParam",	ODBX,	0},
+      {-1}, {-1}, {-1},
+#line 351 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str876,	"AcDbFcfObjectContextData",		ODBX,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1},
+#line 261 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str944,		"AcDbBlockAlignmentParameterEntity",	ODBX,	1},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+#line 340 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str954,	   		"AcDbSkyBackground",			SCENEOE,	0},
+      {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
+      {-1}, {-1}, {-1}, {-1}, {-1},
+#line 309 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str969,"AcDbDynamicBlockPurgePreventer",      	ODBX,	0}
     };
 #if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
 #pragma GCC diagnostic pop
@@ -1506,7 +1572,7 @@ in_word_set (const char *str, size_t len)
     }
   return (struct Dwg_DXFClass *) 0;
 }
-#line 368 "src/dxfclasses.in"
+#line 386 "src/dxfclasses.in"
 
 
 /* Create classes on demand.
