@@ -3651,7 +3651,8 @@ dwg_find_tablehandle_index (Dwg_Data *restrict dwg, const int index,
                  (unsigned)num_entries);
       return NULL;
     }
-  if (index < (int)num_entries)
+  // before R11 an index 255 (-1) is ByLayer, not an entry
+  if (index >= 0 && index < (int)num_entries)
     {
       if (hdlv[index])
         LOG_INSANE ("%s.entries[%u/%u]: " FORMAT_HV "\n", obj->name, index,
