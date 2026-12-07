@@ -9,7 +9,7 @@ api_process (dwg_object *obj)
   BITCODE_BL class_version;
   BITCODE_BL unknown_0;
   BITCODE_BL unknown_2;
-  BITCODE_BL unknown_bl1;
+  BITCODE_BL last_step_id;
   BITCODE_BL i, j, num_records;
   BITCODE_BL num_history_ids;
   BITCODE_BL *history_ids;
@@ -20,7 +20,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_MAX (_obj, PERSUBENTMGR, class_version, BL, 2);
   CHK_ENTITY_TYPE (_obj, PERSUBENTMGR, unknown_0, BL);
   CHK_ENTITY_TYPE (_obj, PERSUBENTMGR, unknown_2, BL);
-  CHK_ENTITY_TYPE (_obj, PERSUBENTMGR, unknown_bl1, BL);
+  CHK_ENTITY_TYPE (_obj, PERSUBENTMGR, last_step_id, BL);
   CHK_ENTITY_TYPE (_obj, PERSUBENTMGR, num_records, BL);
   for (i = 0; i < num_records; i++)
     {

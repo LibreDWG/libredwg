@@ -8180,7 +8180,7 @@ add_PERSUBENTMGR (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   EXPECT_UINT_DXF ("class_version", 90, BL);
   FIELD_BL (unknown_0, 90);
   FIELD_BL (unknown_2, 90);
-  FIELD_BL (unknown_bl1, 90);
+  FIELD_BL (last_step_id, 90);
   if (o->records)
     {
       for (BITCODE_BL i = 0; i < o->num_records; i++)
@@ -8502,7 +8502,7 @@ add_ASSOCPERSSUBENTMANAGER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   FIELD_BL (unknown_0, 90);
   FIELD_BL (unknown_2, 90);
 
-  FIELD_BL (unknown_bl1, 90);
+  FIELD_BL (last_step_id, 90);
   FIELD_BL (num_records, 90);
   FIELD_BL (num_steps, 90);
   free (o->steps);
@@ -13527,8 +13527,8 @@ add_AcDbBlockPolarStretchAction (Dwg_Object *restrict obj,
                  (unsigned)i, ARGS_REF (h->hdl), (unsigned)h->num_indexes);
     }
   FIELD_BL (bl78, 78);
-  FIELD_BD (bd141, 141);
-  FIELD_BD (bd140, 140);
+  FIELD_BD (distance_multiplier, 141);
+  FIELD_BD (angle_offset, 140);
   FIELD_BL (bl77, 77);
   return NULL;
 }
@@ -15531,8 +15531,8 @@ dxf_set_context_70 (Dwg_Object *restrict obj, Dxf_Pair *restrict pair)
 }
 
 /* LEADER context body: 70 num_points, num_points x (10,20,30) points,
-   11/21/31 x_direction, 290 b290, 12/22/32 inspt_offset, 13/23/33 endptproj.
-   No subclass marker of its own in DXF, all under
+   11/21/31 x_direction, 290 hookline_dir, 12/22/32 inspt_offset, 13/23/33
+   endptproj. No subclass marker of its own in DXF, all under
    AcDbAnnotScaleObjectContextData.
  */
 static int
@@ -15606,7 +15606,7 @@ dxf_set_leader_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
       o->endptproj.z = pair->value.d;
       return 1;
     case 290:
-      o->b290 = pair->value.i;
+      o->hookline_dir = pair->value.i;
       return 1;
     default:
       break;

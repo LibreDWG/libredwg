@@ -8,8 +8,8 @@ api_process (dwg_object *obj)
   int error, isnew;
   BLOCK1PTPARAMETER_fields;
   BITCODE_B is_initialized;
-  BITCODE_B unknown_bool; // DXF 91, history_compression, history_required or
-                          // is_visible?
+  BITCODE_B cur_state;
+  // is_visible?
   BITCODE_T blockvisi_name;
   BITCODE_T blockvisi_desc;
   BITCODE_BL i, num_blocks;
@@ -39,7 +39,7 @@ api_process (dwg_object *obj)
   BLOCKPARAMETER_PropInfo (prop1) BLOCKPARAMETER_PropInfo (prop2)
       // AcDbBlockVisibilityParameter
       CHK_ENTITY_TYPE (_obj, BLOCKVISIBILITYPARAMETER, is_initialized, B);
-  CHK_ENTITY_TYPE (_obj, BLOCKVISIBILITYPARAMETER, unknown_bool, B);
+  CHK_ENTITY_TYPE (_obj, BLOCKVISIBILITYPARAMETER, cur_state, B);
   CHK_ENTITY_UTF8TEXT (_obj, BLOCKVISIBILITYPARAMETER, blockvisi_name);
   CHK_ENTITY_UTF8TEXT (_obj, BLOCKVISIBILITYPARAMETER, blockvisi_desc);
   CHK_ENTITY_TYPE (_obj, BLOCKVISIBILITYPARAMETER, num_blocks, BL);

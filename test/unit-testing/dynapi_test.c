@@ -37742,6 +37742,21 @@ static int test_ASSOCPERSSUBENTMANAGER (const Dwg_Object *obj)
     assocperssubentmanager->is_created_in_hammer_beta2--;
   }
   {
+    BITCODE_BL last_step_id;
+    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "last_step_id", &last_step_id, NULL)
+        && last_step_id == assocperssubentmanager->last_step_id)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.last_step_id [BL] %u != %u", assocperssubentmanager->last_step_id, last_step_id);
+    last_step_id++;
+    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "last_step_id", &last_step_id, 0)
+        && last_step_id == assocperssubentmanager->last_step_id)
+      pass ();
+    else
+      fail ("ASSOCPERSSUBENTMANAGER.last_step_id [BL] set+1 %u != %u", assocperssubentmanager->last_step_id, last_step_id);
+    assocperssubentmanager->last_step_id--;
+  }
+  {
     BITCODE_BL naming_version;
     if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "naming_version", &naming_version, NULL)
         && naming_version == assocperssubentmanager->naming_version)
@@ -37873,21 +37888,6 @@ static int test_ASSOCPERSSUBENTMANAGER (const Dwg_Object *obj)
     else
       fail ("ASSOCPERSSUBENTMANAGER.unknown_2 [BL] set+1 %u != %u", assocperssubentmanager->unknown_2, unknown_2);
     assocperssubentmanager->unknown_2--;
-  }
-  {
-    BITCODE_BL unknown_bl1;
-    if (dwg_dynapi_entity_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl1", &unknown_bl1, NULL)
-        && unknown_bl1 == assocperssubentmanager->unknown_bl1)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_bl1 [BL] %u != %u", assocperssubentmanager->unknown_bl1, unknown_bl1);
-    unknown_bl1++;
-    if (dwg_dynapi_entity_set_value (assocperssubentmanager, "ASSOCPERSSUBENTMANAGER", "unknown_bl1", &unknown_bl1, 0)
-        && unknown_bl1 == assocperssubentmanager->unknown_bl1)
-      pass ();
-    else
-      fail ("ASSOCPERSSUBENTMANAGER.unknown_bl1 [BL] set+1 %u != %u", assocperssubentmanager->unknown_bl1, unknown_bl1);
-    assocperssubentmanager->unknown_bl1--;
   }
   if (failed && (is_class_unstable ("ASSOCPERSSUBENTMANAGER") || is_class_debugging ("ASSOCPERSSUBENTMANAGER")))
     {
@@ -42733,21 +42733,6 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
     blockflipparameter->be_minor--;
   }
   {
-    BITCODE_BL bl96;
-    if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "bl96", &bl96, NULL)
-        && bl96 == blockflipparameter->bl96)
-      pass ();
-    else
-      fail ("BLOCKFLIPPARAMETER.bl96 [BL] %u != %u", blockflipparameter->bl96, bl96);
-    bl96++;
-    if (dwg_dynapi_entity_set_value (blockflipparameter, "BLOCKFLIPPARAMETER", "bl96", &bl96, 0)
-        && bl96 == blockflipparameter->bl96)
-      pass ();
-    else
-      fail ("BLOCKFLIPPARAMETER.bl96 [BL] set+1 %u != %u", blockflipparameter->bl96, bl96);
-    blockflipparameter->bl96--;
-  }
-  {
     BITCODE_B chain_actions;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "chain_actions", &chain_actions, NULL)
         && chain_actions == blockflipparameter->chain_actions)
@@ -42966,23 +42951,6 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
     blockflipparameter->show_properties--;
   }
   {
-    BITCODE_T tooltip;
-    if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "tooltip", &tooltip, NULL)
-        && tooltip
-           ? bit_eq_T_T (tooltip, blockflipparameter->tooltip)
-           : !blockflipparameter->tooltip)
-      pass ();
-    else
-      {
-        char *_s1 = bit_T_to_utf8 (tooltip);
-        char *_s2 = bit_T_to_utf8 (blockflipparameter->tooltip);
-        fail ("BLOCKFLIPPARAMETER.tooltip [T] '%s' <> '%s'", _s1 ? _s1 : "",
-              _s2 ? _s2 : "");
-        bit_free_T_utf8 (_s1, tooltip);
-        bit_free_T_utf8 (_s2, blockflipparameter->tooltip);
-      }
-  }
-  {
     BITCODE_3BD upd_basept;
     if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "upd_basept", &upd_basept, NULL)
         && !memcmp (&upd_basept, &blockflipparameter->upd_basept, sizeof (BITCODE_3BD)))
@@ -42997,6 +42965,38 @@ static int test_BLOCKFLIPPARAMETER (const Dwg_Object *obj)
         pass ();
     else
         fail ("BLOCKFLIPPARAMETER.upd_endpt [3BD]");
+  }
+  {
+    BITCODE_BL updated_flip_code;
+    if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "updated_flip_code", &updated_flip_code, NULL)
+        && updated_flip_code == blockflipparameter->updated_flip_code)
+      pass ();
+    else
+      fail ("BLOCKFLIPPARAMETER.updated_flip_code [BL] %u != %u", blockflipparameter->updated_flip_code, updated_flip_code);
+    updated_flip_code++;
+    if (dwg_dynapi_entity_set_value (blockflipparameter, "BLOCKFLIPPARAMETER", "updated_flip_code", &updated_flip_code, 0)
+        && updated_flip_code == blockflipparameter->updated_flip_code)
+      pass ();
+    else
+      fail ("BLOCKFLIPPARAMETER.updated_flip_code [BL] set+1 %u != %u", blockflipparameter->updated_flip_code, updated_flip_code);
+    blockflipparameter->updated_flip_code--;
+  }
+  {
+    BITCODE_T updated_flip_name;
+    if (dwg_dynapi_entity_value (blockflipparameter, "BLOCKFLIPPARAMETER", "updated_flip_name", &updated_flip_name, NULL)
+        && updated_flip_name
+           ? bit_eq_T_T (updated_flip_name, blockflipparameter->updated_flip_name)
+           : !blockflipparameter->updated_flip_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (updated_flip_name);
+        char *_s2 = bit_T_to_utf8 (blockflipparameter->updated_flip_name);
+        fail ("BLOCKFLIPPARAMETER.updated_flip_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, updated_flip_name);
+        bit_free_T_utf8 (_s2, blockflipparameter->updated_flip_name);
+      }
   }
   if (failed && (is_class_unstable ("BLOCKFLIPPARAMETER") || is_class_debugging ("BLOCKFLIPPARAMETER")))
     {
@@ -45750,34 +45750,19 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
       fail ("BLOCKPOLARSTRETCHACTION.actions [BL*] * %u num_actions", count);
   }
   {
-    BITCODE_BD bd140;
-    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd140", &bd140, NULL)
-        && bd140 == blockpolarstretchaction->bd140)
+    BITCODE_BD angle_offset;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "angle_offset", &angle_offset, NULL)
+        && angle_offset == blockpolarstretchaction->angle_offset)
       pass ();
     else
-      fail ("BLOCKPOLARSTRETCHACTION.bd140 [BD] %g != %g", blockpolarstretchaction->bd140, bd140);
-    bd140++;
-    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd140", &bd140, 0)
-        && bd140 == blockpolarstretchaction->bd140)
+      fail ("BLOCKPOLARSTRETCHACTION.angle_offset [BD] %g != %g", blockpolarstretchaction->angle_offset, angle_offset);
+    angle_offset++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "angle_offset", &angle_offset, 0)
+        && angle_offset == blockpolarstretchaction->angle_offset)
       pass ();
     else
-      fail ("BLOCKPOLARSTRETCHACTION.bd140 [BD] set+1 %g != %g", blockpolarstretchaction->bd140, bd140);
-    blockpolarstretchaction->bd140--;
-  }
-  {
-    BITCODE_BD bd141;
-    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd141", &bd141, NULL)
-        && bd141 == blockpolarstretchaction->bd141)
-      pass ();
-    else
-      fail ("BLOCKPOLARSTRETCHACTION.bd141 [BD] %g != %g", blockpolarstretchaction->bd141, bd141);
-    bd141++;
-    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "bd141", &bd141, 0)
-        && bd141 == blockpolarstretchaction->bd141)
-      pass ();
-    else
-      fail ("BLOCKPOLARSTRETCHACTION.bd141 [BD] set+1 %g != %g", blockpolarstretchaction->bd141, bd141);
-    blockpolarstretchaction->bd141--;
+      fail ("BLOCKPOLARSTRETCHACTION.angle_offset [BD] set+1 %g != %g", blockpolarstretchaction->angle_offset, angle_offset);
+    blockpolarstretchaction->angle_offset--;
   }
   {
     BITCODE_BL be_major;
@@ -45864,6 +45849,21 @@ static int test_BLOCKPOLARSTRETCHACTION (const Dwg_Object *obj)
         pass ();
     else
         fail ("BLOCKPOLARSTRETCHACTION.display_location [3BD]");
+  }
+  {
+    BITCODE_BD distance_multiplier;
+    if (dwg_dynapi_entity_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "distance_multiplier", &distance_multiplier, NULL)
+        && distance_multiplier == blockpolarstretchaction->distance_multiplier)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.distance_multiplier [BD] %g != %g", blockpolarstretchaction->distance_multiplier, distance_multiplier);
+    distance_multiplier++;
+    if (dwg_dynapi_entity_set_value (blockpolarstretchaction, "BLOCKPOLARSTRETCHACTION", "distance_multiplier", &distance_multiplier, 0)
+        && distance_multiplier == blockpolarstretchaction->distance_multiplier)
+      pass ();
+    else
+      fail ("BLOCKPOLARSTRETCHACTION.distance_multiplier [BD] set+1 %g != %g", blockpolarstretchaction->distance_multiplier, distance_multiplier);
+    blockpolarstretchaction->distance_multiplier--;
   }
   {
     BITCODE_BL eed1071;
@@ -48489,6 +48489,21 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
     blockvisibilityparameter->chain_actions--;
   }
   {
+    BITCODE_B cur_state;
+    if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "cur_state", &cur_state, NULL)
+        && cur_state == blockvisibilityparameter->cur_state)
+      pass ();
+    else
+      fail ("BLOCKVISIBILITYPARAMETER.cur_state [B] " FORMAT_B " != " FORMAT_B "", blockvisibilityparameter->cur_state, cur_state);
+    cur_state++;
+    if (dwg_dynapi_entity_set_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "cur_state", &cur_state, 0)
+        && cur_state == blockvisibilityparameter->cur_state)
+      pass ();
+    else
+      fail ("BLOCKVISIBILITYPARAMETER.cur_state [B] set+1 " FORMAT_B " != " FORMAT_B "", blockvisibilityparameter->cur_state, cur_state);
+    blockvisibilityparameter->cur_state--;
+  }
+  {
     BITCODE_3BD def_pt;
     if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "def_pt", &def_pt, NULL)
         && !memcmp (&def_pt, &blockvisibilityparameter->def_pt, sizeof (BITCODE_3BD)))
@@ -48644,21 +48659,6 @@ static int test_BLOCKVISIBILITYPARAMETER (const Dwg_Object *obj)
       pass ();
     else
       fail ("BLOCKVISIBILITYPARAMETER.states [Dwg_BLOCKVISIBILITYPARAMETER_state*] * %u num_states", count);
-  }
-  {
-    BITCODE_B unknown_bool;
-    if (dwg_dynapi_entity_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "unknown_bool", &unknown_bool, NULL)
-        && unknown_bool == blockvisibilityparameter->unknown_bool)
-      pass ();
-    else
-      fail ("BLOCKVISIBILITYPARAMETER.unknown_bool [B] " FORMAT_B " != " FORMAT_B "", blockvisibilityparameter->unknown_bool, unknown_bool);
-    unknown_bool++;
-    if (dwg_dynapi_entity_set_value (blockvisibilityparameter, "BLOCKVISIBILITYPARAMETER", "unknown_bool", &unknown_bool, 0)
-        && unknown_bool == blockvisibilityparameter->unknown_bool)
-      pass ();
-    else
-      fail ("BLOCKVISIBILITYPARAMETER.unknown_bool [B] set+1 " FORMAT_B " != " FORMAT_B "", blockvisibilityparameter->unknown_bool, unknown_bool);
-    blockvisibilityparameter->unknown_bool--;
   }
   if (failed && (is_class_unstable ("BLOCKVISIBILITYPARAMETER") || is_class_debugging ("BLOCKVISIBILITYPARAMETER")))
     {
@@ -55896,21 +55896,6 @@ static int test_LEADEROBJECTCONTEXTDATA (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_B b290;
-    if (dwg_dynapi_entity_value (leaderobjectcontextdata, "LEADEROBJECTCONTEXTDATA", "b290", &b290, NULL)
-        && b290 == leaderobjectcontextdata->b290)
-      pass ();
-    else
-      fail ("LEADEROBJECTCONTEXTDATA.b290 [B] " FORMAT_B " != " FORMAT_B "", leaderobjectcontextdata->b290, b290);
-    b290++;
-    if (dwg_dynapi_entity_set_value (leaderobjectcontextdata, "LEADEROBJECTCONTEXTDATA", "b290", &b290, 0)
-        && b290 == leaderobjectcontextdata->b290)
-      pass ();
-    else
-      fail ("LEADEROBJECTCONTEXTDATA.b290 [B] set+1 " FORMAT_B " != " FORMAT_B "", leaderobjectcontextdata->b290, b290);
-    leaderobjectcontextdata->b290--;
-  }
-  {
     BITCODE_BS class_version;
     if (dwg_dynapi_entity_value (leaderobjectcontextdata, "LEADEROBJECTCONTEXTDATA", "class_version", &class_version, NULL)
         && class_version == leaderobjectcontextdata->class_version)
@@ -55932,6 +55917,21 @@ static int test_LEADEROBJECTCONTEXTDATA (const Dwg_Object *obj)
         pass ();
     else
         fail ("LEADEROBJECTCONTEXTDATA.endptproj [3DPOINT]");
+  }
+  {
+    BITCODE_B hookline_dir;
+    if (dwg_dynapi_entity_value (leaderobjectcontextdata, "LEADEROBJECTCONTEXTDATA", "hookline_dir", &hookline_dir, NULL)
+        && hookline_dir == leaderobjectcontextdata->hookline_dir)
+      pass ();
+    else
+      fail ("LEADEROBJECTCONTEXTDATA.hookline_dir [B] " FORMAT_B " != " FORMAT_B "", leaderobjectcontextdata->hookline_dir, hookline_dir);
+    hookline_dir++;
+    if (dwg_dynapi_entity_set_value (leaderobjectcontextdata, "LEADEROBJECTCONTEXTDATA", "hookline_dir", &hookline_dir, 0)
+        && hookline_dir == leaderobjectcontextdata->hookline_dir)
+      pass ();
+    else
+      fail ("LEADEROBJECTCONTEXTDATA.hookline_dir [B] set+1 " FORMAT_B " != " FORMAT_B "", leaderobjectcontextdata->hookline_dir, hookline_dir);
+    leaderobjectcontextdata->hookline_dir--;
   }
   {
     BITCODE_3DPOINT inspt_offset;
@@ -60603,6 +60603,21 @@ static int test_PERSUBENTMGR (const Dwg_Object *obj)
       fail ("PERSUBENTMGR.history_ids [BL*] * %u num_history_ids", count);
   }
   {
+    BITCODE_BL last_step_id;
+    if (dwg_dynapi_entity_value (persubentmgr, "PERSUBENTMGR", "last_step_id", &last_step_id, NULL)
+        && last_step_id == persubentmgr->last_step_id)
+      pass ();
+    else
+      fail ("PERSUBENTMGR.last_step_id [BL] %u != %u", persubentmgr->last_step_id, last_step_id);
+    last_step_id++;
+    if (dwg_dynapi_entity_set_value (persubentmgr, "PERSUBENTMGR", "last_step_id", &last_step_id, 0)
+        && last_step_id == persubentmgr->last_step_id)
+      pass ();
+    else
+      fail ("PERSUBENTMGR.last_step_id [BL] set+1 %u != %u", persubentmgr->last_step_id, last_step_id);
+    persubentmgr->last_step_id--;
+  }
+  {
     BITCODE_BL num_history_ids;
     if (dwg_dynapi_entity_value (persubentmgr, "PERSUBENTMGR", "num_history_ids", &num_history_ids, NULL)
         && num_history_ids == persubentmgr->num_history_ids)
@@ -60679,21 +60694,6 @@ static int test_PERSUBENTMGR (const Dwg_Object *obj)
     else
       fail ("PERSUBENTMGR.unknown_2 [BL] set+1 %u != %u", persubentmgr->unknown_2, unknown_2);
     persubentmgr->unknown_2--;
-  }
-  {
-    BITCODE_BL unknown_bl1;
-    if (dwg_dynapi_entity_value (persubentmgr, "PERSUBENTMGR", "unknown_bl1", &unknown_bl1, NULL)
-        && unknown_bl1 == persubentmgr->unknown_bl1)
-      pass ();
-    else
-      fail ("PERSUBENTMGR.unknown_bl1 [BL] %u != %u", persubentmgr->unknown_bl1, unknown_bl1);
-    unknown_bl1++;
-    if (dwg_dynapi_entity_set_value (persubentmgr, "PERSUBENTMGR", "unknown_bl1", &unknown_bl1, 0)
-        && unknown_bl1 == persubentmgr->unknown_bl1)
-      pass ();
-    else
-      fail ("PERSUBENTMGR.unknown_bl1 [BL] set+1 %u != %u", persubentmgr->unknown_bl1, unknown_bl1);
-    persubentmgr->unknown_bl1--;
   }
   if (failed && (is_class_unstable ("PERSUBENTMGR") || is_class_debugging ("PERSUBENTMGR")))
     {

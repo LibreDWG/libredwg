@@ -26348,7 +26348,7 @@ BL,	DXF 90
 BL,	DXF 90
 @item unknown_2
 BL,	DXF 90
-@item unknown_bl1
+@item last_step_id
 BL,	DXF 90
 @item num_records
 BL,	DXF 90
@@ -27438,9 +27438,9 @@ T,	DXF 307
 T,	DXF 308
 @item def_label_pt
 3BD,	DXF 1012
-@item bl96
+@item updated_flip_code
 BL,	DXF 96
-@item tooltip
+@item updated_flip_name
 T,	DXF 309
 
 @end vtable
@@ -28046,9 +28046,9 @@ BL,	DXF 74
 Dwg_BLOCKPOLARSTRETCHACTION_handles*
 @item bl78
 BL,	DXF 78
-@item bd141
+@item distance_multiplier
 BD,	DXF 141
-@item bd140
+@item angle_offset
 BD,	DXF 140
 @item bl77
 BL,	DXF 77
@@ -28583,7 +28583,7 @@ Dwg_BLOCKPARAMETER_PropInfo
 Dwg_BLOCKPARAMETER_PropInfo
 @item is_initialized
 B,	DXF 281
-@item unknown_bool
+@item cur_state
 B,	DXF 91
 @item blockvisi_name
 T,	DXF 301
@@ -30204,7 +30204,7 @@ H,	DXF 340
 BL,	DXF 70
 @item points
 3DPOINT*,	DXF 10
-@item b290
+@item hookline_dir
 B,	DXF 290
 @item x_direction
 3DPOINT,	DXF 11
@@ -31146,7 +31146,7 @@ BL,	DXF 90
 BL,	DXF 90
 @item unknown_2
 BL,	DXF 90
-@item unknown_bl1
+@item last_step_id
 BL,	DXF 90
 @item num_records
 BL,	DXF 90

@@ -12,7 +12,7 @@ api_process (dwg_object *obj)
   BITCODE_H scale; */
   BITCODE_BL i, num_points;
   BITCODE_3DPOINT *points;      /*!< DXF 10 */
-  BITCODE_B b290;               /*!< DXF 290 */
+  BITCODE_B hookline_dir;       /*!< DXF 290 */
   BITCODE_3DPOINT x_direction;  /*!< DXF 11 */
   BITCODE_3DPOINT inspt_offset; /*!< DXF 12 */
   BITCODE_3DPOINT endptproj;    /*!< DXF 13 */
@@ -36,5 +36,5 @@ api_process (dwg_object *obj)
   CHK_ENTITY_3RD (_obj, LEADEROBJECTCONTEXTDATA, x_direction);
   CHK_ENTITY_3RD (_obj, LEADEROBJECTCONTEXTDATA, inspt_offset);
   CHK_ENTITY_3RD (_obj, LEADEROBJECTCONTEXTDATA, endptproj);
-  CHK_ENTITY_TYPE (_obj, LEADEROBJECTCONTEXTDATA, b290, B);
+  CHK_ENTITY_TYPE (_obj, LEADEROBJECTCONTEXTDATA, hookline_dir, B);
 }

@@ -10,7 +10,7 @@ api_process (dwg_object *obj)
   BITCODE_BL naming_version;
   BITCODE_BL unknown_0;
   BITCODE_BL unknown_2;
-  BITCODE_BL unknown_bl1;
+  BITCODE_BL last_step_id;
   BITCODE_BL num_records;
   BITCODE_BL num_steps;
   BITCODE_BL *steps;
@@ -31,7 +31,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, naming_version, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, unknown_0, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, unknown_2, BL);
-  CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, unknown_bl1, BL);
+  CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, last_step_id, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, num_records, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCPERSSUBENTMANAGER, num_steps, BL);
   CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCPERSSUBENTMANAGER, steps, num_steps, BL);

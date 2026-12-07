@@ -3817,8 +3817,8 @@ DWG_OBJECT (BLOCKFLIPPARAMETER)
   FIELD_T (base_state_label, 307);
   FIELD_T (flipped_state_label, 308);
   FIELD_3BD (def_label_pt, 1012);
-  FIELD_BL (bl96, 96);
-  FIELD_T (tooltip, 309);
+  FIELD_BL (updated_flip_code, 96);
+  FIELD_T (updated_flip_name, 309);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -3930,7 +3930,7 @@ DWG_OBJECT (BLOCKVISIBILITYPARAMETER)
   FIELD_B (is_initialized, 281);
   FIELD_T (blockvisi_name, 301);
   FIELD_T (blockvisi_desc, 302);
-  FIELD_B (unknown_bool, 91); // history_compression, history_required or is_visible?
+  FIELD_B (cur_state, 91);
   FIELD_BL (num_blocks, 93);
   HANDLE_VECTOR (blocks, num_blocks, 4, 331);
   FIELD_BL (num_states, 92);
@@ -4129,7 +4129,7 @@ DWG_OBJECT (PERSUBENTMGR)
   FIELD_BL (unknown_0, 90); //always 0
   FIELD_BL (unknown_2, 90); //always 2
 
-  FIELD_BL (unknown_bl1, 90);
+  FIELD_BL (last_step_id, 90);
   FIELD_BL (num_records, 90);
   REPEAT (num_records, records, Dwg_PERSUBENTMGR_Record)
   REPEAT_BLOCK
@@ -5273,7 +5273,7 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
   FIELD_BL (unknown_0, 90); //0
   FIELD_BL (unknown_2, 90); //2
 
-  FIELD_BL (unknown_bl1, 90); // numassocsteps?
+  FIELD_BL (last_step_id, 90);
   FIELD_BL (num_records, 90); // numassocsubents?
   FIELD_BL (num_steps, 90);
   FIELD_VECTOR (steps, BL, num_steps, 90);
@@ -5656,7 +5656,7 @@ DWG_OBJECT (LEADEROBJECTCONTEXTDATA)
   FIELD_BL (num_points, 70); /* 3 */
   FIELD_3DPOINT_VECTOR (points, num_points, 10);
   FIELD_3DPOINT (x_direction, 11);
-  FIELD_B (b290, 290); /* 1 */
+  FIELD_B (hookline_dir, 290); /* 1 */
   FIELD_3DPOINT (inspt_offset, 12);
   FIELD_3DPOINT (endptproj, 13);
   START_OBJECT_HANDLE_STREAM;
@@ -7589,8 +7589,8 @@ DWG_OBJECT (BLOCKPOLARSTRETCHACTION)
   END_REPEAT_BLOCK
   END_REPEAT (hdls)
   FIELD_BL (bl78, 78);
-  FIELD_BD (bd141, 141);
-  FIELD_BD (bd140, 140);
+  FIELD_BD (distance_multiplier, 141);
+  FIELD_BD (angle_offset, 140);
   FIELD_BL (bl77, 77);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END

@@ -7719,7 +7719,7 @@ typedef struct _dwg_object_PERSUBENTMGR
   BITCODE_BL class_version;   /*!< DXF 90 2 */
   BITCODE_BL unknown_0;       /*!< DXF 90 0 */
   BITCODE_BL unknown_2;       /*!< DXF 90 2 */
-  BITCODE_BL unknown_bl1;     /*!< DXF 90 */
+  BITCODE_BL last_step_id; /*!< DXF 90 */
   BITCODE_BL num_records;     /*!< DXF 90 */
   Dwg_PERSUBENTMGR_Record *records;
   BITCODE_BL num_history_ids; /*!< DXF 90 */
@@ -7734,7 +7734,7 @@ typedef struct _dwg_object_ASSOCPERSSUBENTMANAGER
   BITCODE_BL naming_version;     /*!< DXF 90 always 3 */
   BITCODE_BL unknown_0;     /*!< DXF 90 always 0 */
   BITCODE_BL unknown_2;     /*!< DXF 90 always 2 */
-  BITCODE_BL unknown_bl1;    /*!< DXF 90, numassocsteps? */
+  BITCODE_BL last_step_id; /*!< DXF 90 */
   BITCODE_BL num_records;    /*!< DXF 90, numassocsubents? */
   BITCODE_BL num_steps;      /*!< DXF 90 */
   BITCODE_BL *steps;         /*!< DXF 90 */
@@ -9366,7 +9366,7 @@ typedef struct _dwg_object_LEADEROBJECTCONTEXTDATA
   ANNOTSCALEOBJECTCONTEXTDATA_fields;
   BITCODE_BL num_points;	/*< DXF 70 */
   BITCODE_3DPOINT* points;	/*!< DXF 10 */
-  BITCODE_B b290;		/*!< DXF 290 */
+  BITCODE_B hookline_dir; /*!< DXF 290. if the hook line is on the x direction */
   BITCODE_3DPOINT x_direction;	/*!< DXF 11 */
   BITCODE_3DPOINT inspt_offset;	/*!< DXF 12 */
   BITCODE_3DPOINT endptproj;	/*!< DXF 13 */
@@ -10026,7 +10026,8 @@ typedef struct _dwg_object_BLOCKVISIBILITYPARAMETER
   struct _dwg_object_object *parent;
   BLOCK1PTPARAMETER_fields;
   BITCODE_B is_initialized;	// DXF 281
-  BITCODE_B unknown_bool; 	// DXF 91, history_compression, history_required or is_visible?
+  BITCODE_B cur_state; /*!< DXF 91. In the DWG only if the current visibility state
+                                 is not the first. In the DXF the index */
   BITCODE_T blockvisi_name;   	// DXF 301
   BITCODE_T blockvisi_desc;	// DXF 302
   BITCODE_BL num_blocks;	// DXF 93
@@ -10282,8 +10283,8 @@ typedef struct _dwg_object_BLOCKFLIPPARAMETER
   BITCODE_T base_state_label;	/*!< DXF 307 */
   BITCODE_T flipped_state_label;/*!< DXF 308 */
   BITCODE_3BD def_label_pt;	/*!< DXF 1012 */
-  BITCODE_BL bl96;		/*!< DXF 96 */
-  BITCODE_T tooltip;		/*!< DXF 309 */
+  BITCODE_BL updated_flip_code; /*!< DXF 96. the id of the UpdatedFlip connection */
+  BITCODE_T updated_flip_name; /*!< DXF 309. "UpdatedFlip" */
 } Dwg_Object_BLOCKFLIPPARAMETER;
 
 typedef struct _dwg_object_BLOCKALIGNEDCONSTRAINTPARAMETER
@@ -10419,8 +10420,8 @@ typedef struct _dwg_object_BLOCKPOLARSTRETCHACTION
   BITCODE_BL num_hdls;    /*!< DXF 74 */
   Dwg_BLOCKPOLARSTRETCHACTION_handles *hdls;
   BITCODE_BL bl78;        /*!< DXF 78 */
-  BITCODE_BD bd141;       /*!< DXF 141 */
-  BITCODE_BD bd140;       /*!< DXF 140 */
+  BITCODE_BD distance_multiplier; /*!< DXF 141 */
+  BITCODE_BD angle_offset; /*!< DXF 140 */
   BITCODE_BL bl77;        /*!< DXF 77 */
 } Dwg_Object_BLOCKPOLARSTRETCHACTION;
 

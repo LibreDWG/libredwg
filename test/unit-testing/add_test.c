@@ -4084,7 +4084,7 @@ test_dxf_count_resets (void)
                 else if (o->points[0].x != 1.0 || o->points[2].x != 3.0)
                   fail ("dxf_count_resets: LEADEROBJECTCONTEXTDATA."
                         "points overwritten after the second 70");
-                if (o->x_direction.z != 1.0 || o->b290 != 1)
+                if (o->x_direction.z != 1.0 || o->hookline_dir != 1)
                   fail ("dxf_count_resets: LEADEROBJECTCONTEXTDATA body "
                         "misread after the second 70");
                 break;

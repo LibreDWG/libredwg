@@ -12,8 +12,8 @@ api_process (dwg_object *obj)
   BITCODE_T base_state_label;
   BITCODE_T flipped_state_label;
   BITCODE_3BD def_label_pt;
-  BITCODE_BL i, bl96;
-  BITCODE_T tooltip;
+  BITCODE_BL i, updated_flip_code;
+  BITCODE_T updated_flip_name;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
   dwg_obj_blockflipparameter *_obj = dwg_object_to_BLOCKFLIPPARAMETER (obj);
@@ -45,6 +45,6 @@ api_process (dwg_object *obj)
   CHK_ENTITY_UTF8TEXT (_obj, BLOCKFLIPPARAMETER, base_state_label);
   CHK_ENTITY_UTF8TEXT (_obj, BLOCKFLIPPARAMETER, flipped_state_label);
   CHK_ENTITY_3RD (_obj, BLOCKFLIPPARAMETER, def_label_pt);
-  CHK_ENTITY_TYPE (_obj, BLOCKFLIPPARAMETER, bl96, BL);
-  CHK_ENTITY_UTF8TEXT (_obj, BLOCKFLIPPARAMETER, tooltip);
+  CHK_ENTITY_TYPE (_obj, BLOCKFLIPPARAMETER, updated_flip_code, BL);
+  CHK_ENTITY_UTF8TEXT (_obj, BLOCKFLIPPARAMETER, updated_flip_name);
 }

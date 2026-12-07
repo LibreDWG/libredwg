@@ -15,8 +15,8 @@ api_process (dwg_object *obj)
   BITCODE_H *rotate_hdls;
   BITCODE_BL num_hdls;
   BITCODE_BL bl78;
-  BITCODE_BD bd141;
-  BITCODE_BD bd140;
+  BITCODE_BD distance_multiplier;
+  BITCODE_BD angle_offset;
   BITCODE_BL bl77;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
@@ -53,8 +53,8 @@ api_process (dwg_object *obj)
                          num_indexes, BS);
     }
   CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bl78, BL);
-  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bd141, BD);
-  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bd140, BD);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, distance_multiplier, BD);
+  CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, angle_offset, BD);
   CHK_ENTITY_TYPE (_obj, BLOCKPOLARSTRETCHACTION, bl77, BL);
   // ..
   // #endif
