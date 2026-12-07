@@ -69,9 +69,11 @@ static int dxf_3dsolid (Bit_Chain *restrict dat,
                         Dwg_Entity_3DSOLID *restrict _obj);
 static int acsh_dxf_acis (Bit_Chain *restrict dat,
                           const Dwg_Object *restrict obj,
-                          const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o);
+                          const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o,
+                          const int path);
 static void acsh_acis_copy (Dwg_Entity_3DSOLID *restrict tmp,
-                            const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o);
+                            const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o,
+                            const int path);
 static void acsh_acis_free_tmp (Dwg_Entity_3DSOLID *restrict tmp);
 static void dxf_fixup_string (Bit_Chain *restrict dat,
                               const char *restrict str, const int opts,
@@ -3061,18 +3063,18 @@ dxf_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
   return error;
 }
 
-/* The ACIS of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS with the method 37,
-   as the 3DSOLID does. */
+/* The ACIS of the sweep entity (path 0) or the path entity (path 1) of an
+   ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS, as the 3DSOLID does. */
 static int
 acsh_dxf_acis (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
-               const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o)
+               const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o, const int path)
 {
   Dwg_Object fake = *obj;
   Dwg_Object_Entity ent;
   Dwg_Entity_3DSOLID tmp;
   int error;
 
-  acsh_acis_copy (&tmp, _o);
+  acsh_acis_copy (&tmp, _o, path);
   memset (&ent, 0, sizeof (ent));
   ent.tio._3DSOLID = (Dwg_Entity__3DSOLID *)&tmp;
   fake.supertype = DWG_SUPERTYPE_ENTITY;

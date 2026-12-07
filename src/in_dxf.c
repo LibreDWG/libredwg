@@ -15622,12 +15622,18 @@ dxf_set_leader_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
                                              ->tio.ACSH_EXTRUSION_CLASS       \
                                        : (void *)(obj)->tio.object            \
                                              ->tio.ACSH_SWEEP_CLASS))
+/* Whether the sweep entity (path 0) or the path entity (path 1) is stored as
+   ACIS, not as a curve */
+#  define ACSH_HAS_ACIS(o, path)                                              \
+  ((path) ? ((o)->path_entity_type && !ACSH_IS_CURVE ((o)->path_entity_type))\
+          : ((o)->method && !ACSH_IS_CURVE ((o)->method)))
 
-/* The SAT lines (1, 3) of the ACIS of an ACSH_SWEEP_CLASS or
-   ACSH_EXTRUSION_CLASS with the method 37, as the 3DSOLID. */
+/* The SAT lines (1, 3) of the ACIS of the sweep entity (path 0) or the path
+   entity (path 1) of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS, as the
+   3DSOLID. */
 static Dxf_Pair *
 add_ACSH_acis (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
-               Dxf_Pair *restrict pair)
+               Dxf_Pair *restrict pair, const int path)
 {
   Dwg_Object_ACSH_SWEEP_CLASS *o = ACSH_SWEEPLIKE (obj);
   Dwg_Object fake = *obj;
@@ -15639,14 +15645,14 @@ add_ACSH_acis (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   ent.tio._3DSOLID = (Dwg_Entity__3DSOLID *)&tmp;
   fake.supertype = DWG_SUPERTYPE_ENTITY;
   fake.tio.entity = &ent;
-  tmp.version = o->shsw_acis_version;
+  tmp.version = ACSH_ACIS (o, path, acis_version);
   pair = add_3DSOLID_encr (&fake, dat, pair);
-  o->shsw_acis_empty = 0;
-  o->shsw_acis_unknown = tmp.unknown;
-  o->shsw_num_blocks = tmp.num_blocks;
-  o->shsw_block_size = tmp.block_size;
-  o->shsw_encr_sat_data = tmp.encr_sat_data;
-  o->shsw_acis_data = tmp.acis_data;
+  ACSH_ACIS (o, path, acis_empty) = 0;
+  ACSH_ACIS (o, path, acis_unknown) = tmp.unknown;
+  ACSH_ACIS (o, path, num_blocks) = tmp.num_blocks;
+  ACSH_ACIS (o, path, block_size) = tmp.block_size;
+  ACSH_ACIS (o, path, encr_sat_data) = tmp.encr_sat_data;
+  ACSH_ACIS (o, path, acis_data) = tmp.acis_data;
   return pair;
 }
 
@@ -16061,6 +16067,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       = { 0, 0, 0, 0, 0 };      // sweep surface matrices 40, 46, 47, 41, 42
   int surf_bin = 0;             // sweep surface 310 data run
   int acsh_n90 = 0;             // the 90 of an ACSH sweep or revolve
+  int acsh_path = 0;            // after the 93 of an ACSH sweep: its path
   int loft_idx = -1;            // the current ACSH_LOFT_CLASS crosssect
   int loft_gidx = -1;           // the current ACSH_LOFT_CLASS guide
   int loft_srf = 0;             // the LOFTEDSURFACE profile 90s: even, odd
@@ -19098,24 +19105,27 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                        || pair->code == 310
                        || (IS_ACSH_SWEEPLIKE (obj)
                            && (pair->code == 46 || pair->code == 47))
+                       // the ACIS of a sweep or path entity which is no
+                       // curve: its version, then the SAT
                        || (IS_ACSH_SWEEPLIKE (obj)
-                           && ACSH_SWEEPLIKE (obj)->method == 37
+                           && ACSH_HAS_ACIS (ACSH_SWEEPLIKE (obj), acsh_path)
                            && (pair->code == 1
                                || (pair->code == 70
-                                   && !ACSH_SWEEPLIKE (obj)
-                                           ->shsw_acis_version)))
+                                   && !ACSH_ACIS (ACSH_SWEEPLIKE (obj),
+                                                  acsh_path, acis_version))))
                        || (pair->code == 90 && acsh_n90++ > 0)))
             {
-              if (pair->code == 70) // the version of the ACIS (method 37)
+              if (pair->code == 70) // the version of the ACIS
                 {
-                  ACSH_SWEEPLIKE (obj)->shsw_acis_version = pair->value.i;
-                  LOG_TRACE ("%s.acis_version = %d [BS 70]\n", name,
-                             pair->value.i);
+                  ACSH_ACIS (ACSH_SWEEPLIKE (obj), acsh_path, acis_version)
+                      = pair->value.i;
+                  LOG_TRACE ("%s.%sacis_version = %d [BS 70]\n", name,
+                             acsh_path ? "path_" : "", pair->value.i);
                   goto next_pair;
                 }
               else if (pair->code == 1)
                 {
-                  pair = add_ACSH_acis (obj, dat, pair);
+                  pair = add_ACSH_acis (obj, dat, pair, acsh_path);
                   if (!pair || pair->code == 0)
                     goto end_object_loop;
                   goto start_loop;
@@ -19142,12 +19152,18 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               // size in bits (90) and the data (310) of the profiles
               if (pair->code == 92 || pair->code == 93)
                 {
+                  if (pair->code == 93)
+                    acsh_path = 1;
                   dxf_acsh_sweep_bl (obj, pair->code, pair->value.u, name);
                   goto next_pair;
                 }
               else if (pair->code == 90)
                 {
-                  dxf_acsh_sweep_size (obj, acsh_n90 - 1, pair->value.u, name);
+                  // of the sweep entity, or after the 93 of the path entity
+                  dxf_acsh_sweep_size (obj,
+                                       IS_ACSH_SWEEPLIKE (obj) ? 1 + acsh_path
+                                                               : acsh_n90 - 1,
+                                       pair->value.u, name);
                   goto next_pair;
                 }
               else
@@ -19157,7 +19173,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       = dxf_read_binary_chunks (dat, &pair, 310, &len);
                   if (!data)
                     goto fail;
-                  dxf_acsh_sweep_data (obj, surf_bin++, data, len, name);
+                  dxf_acsh_sweep_data (
+                      obj, IS_ACSH_SWEEPLIKE (obj) ? acsh_path : surf_bin,
+                      data, len, name);
+                  surf_bin++;
                   if (!pair || pair->code == 0)
                     goto end_object_loop;
                   goto start_loop;

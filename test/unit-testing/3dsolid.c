@@ -192,6 +192,6 @@ api_process (dwg_object *obj)
         CHK_ENTITY_ARRAY (_3dsolid, 3DSOLID, revision_bytes,
                           sizeof (revision_bytes));
       }
-    CHK_ENTITY_TYPE (_3dsolid, 3DSOLID, end_marker, BL);
+    CHK_ENTITY_TYPE (_3dsolid, 3DSOLID, num_visualstyles, BL);
   }
 }

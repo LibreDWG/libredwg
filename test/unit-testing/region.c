@@ -157,7 +157,7 @@ api_process (dwg_object *obj)
       CHK_ENTITY_TYPE (region, REGION, revision_minor2, BS);
       CHK_ENTITY_ARRAY (region, REGION, revision_bytes,
                         sizeof (revision_bytes));
-      CHK_ENTITY_TYPE (region, REGION, end_marker, BL);
+      CHK_ENTITY_TYPE (region, REGION, num_visualstyles, BL);
     }
 
   SINCE (R_2007)

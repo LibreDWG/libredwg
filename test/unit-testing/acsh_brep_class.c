@@ -127,8 +127,8 @@ api_process (dwg_object *obj)
       CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, num_materials, BL);
       SINCE (R_2007)
       {
-        if (!dwg_dynapi_entity_value (_obj, "BREP", "materials", &materials,
-                                      NULL))
+        if (!dwg_dynapi_entity_value (_obj, "ACSH_BREP_CLASS", "materials",
+                                      &materials, NULL))
           fail ("BODY.materials");
         else
           {
@@ -152,7 +152,7 @@ api_process (dwg_object *obj)
       CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, revision_minor2, BS);
       CHK_ENTITY_ARRAY (_obj, ACSH_BREP_CLASS, revision_bytes,
                         sizeof (revision_bytes));
-      CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, end_marker, BL);
+      CHK_ENTITY_TYPE (_obj, ACSH_BREP_CLASS, num_visualstyles, BL);
     }
 
   SINCE (R_2007)

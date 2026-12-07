@@ -4417,43 +4417,56 @@ DWG_OBJECT_END
 
 // Class AcDbSweepOptions? UNSTABLE
 // dbSweepOptions.h dbsurf.h
-// The sweep profile: method (class version), the size in bits, the data.
-// The method 37 has no profile, but an ACIS (the 3DSOLID header acis_empty,
-// unknown, version, and the SAB, or the SAT in the DXF) instead. A second
-// profile is only there with a 93 (the path).
+// The profiles: the class id of the sweep entity, the method (92), and of
+// the path entity (93, 0 without a path). A curve (ARC 17, CIRCLE 18, LINE
+// 19, ..., LWPOLYLINE 77) follows with its size in bits and its data. Any
+// other entity (a REGION 37, a POLYLINE_3D 16) follows with its ACIS (the
+// 3DSOLID header acis_empty, unknown, version, and the SAB, or the SAT in
+// the DXF) instead.
 #define ACSH_SWEEP_profile_fields \
   FIELD_BL (method, 92); /* 77, 18 or 37 */ \
-  if (FIELD_VALUE (method) == 37) \
-    { \
-      ACSH_DECODE_ACIS; \
-      ACSH_ENCODE_ACIS; \
-      ACSH_DXF_ACIS; \
-      FIELD_BL (path_entity_type, 93); \
-    } \
-  else \
+  if (ACSH_IS_CURVE (FIELD_VALUE (method))) \
     { \
       FIELD_BL (sweep_entity_size, 90); /* 744 */ \
       VALUEOUTOFBOUNDS (sweep_entity_size, 8 * 65536); \
       SurfaceBits (sweep_entity, sweep_entity_size); \
-      FIELD_BL (path_entity_type, 93); /* 77 */ \
-      if (FIELD_VALUE (path_entity_type)) \
-        { \
-          FIELD_BL (path_entity_size, 90); /* 480 */ \
-          VALUEOUTOFBOUNDS (path_entity_size, 8 * 65536); \
-          SurfaceBits (path_entity, path_entity_size); \
-        } \
+    } \
+  else if (FIELD_VALUE (method)) \
+    { \
+      ACSH_DECODE_ACIS (0); \
+      ACSH_ENCODE_ACIS (0); \
+      ACSH_DXF_ACIS (0); \
+    } \
+  FIELD_BL (path_entity_type, 93); /* 77 */ \
+  if (ACSH_IS_CURVE (FIELD_VALUE (path_entity_type))) \
+    { \
+      FIELD_BL (path_entity_size, 90); /* 480 */ \
+      VALUEOUTOFBOUNDS (path_entity_size, 8 * 65536); \
+      SurfaceBits (path_entity, path_entity_size); \
+    } \
+  else if (FIELD_VALUE (path_entity_type)) \
+    { \
+      ACSH_DECODE_ACIS (1); \
+      ACSH_ENCODE_ACIS (1); \
+      ACSH_DXF_ACIS (1); \
     }
+#define ACSH_SWEEP_free_acis_1(encr_sat_data, num_blocks, block_size, \
+                               acis_data) \
+  if (_obj->encr_sat_data) \
+    { \
+      BITCODE_BL _i; \
+      for (_i = 0; _i <= _obj->num_blocks; _i++) \
+        free (_obj->encr_sat_data[_i]); \
+      free (_obj->encr_sat_data); \
+    } \
+  free (_obj->block_size); \
+  free (_obj->acis_data)
 #define ACSH_SWEEP_free_acis \
   FREE { \
-    if (_obj->shsw_encr_sat_data) \
-      { \
-        BITCODE_BL _i; \
-        for (_i = 0; _i <= _obj->shsw_num_blocks; _i++) \
-          free (_obj->shsw_encr_sat_data[_i]); \
-        free (_obj->shsw_encr_sat_data); \
-      } \
-    free (_obj->shsw_block_size); \
-    free (_obj->shsw_acis_data); \
+    ACSH_SWEEP_free_acis_1 (shsw_encr_sat_data, shsw_num_blocks, \
+                            shsw_block_size, shsw_acis_data); \
+    ACSH_SWEEP_free_acis_1 (shsw_path_encr_sat_data, shsw_path_num_blocks, \
+                            shsw_path_block_size, shsw_path_acis_data); \
   }
 // the options in the DXF order
 #define ACSH_SWEEP_dxf_fields \

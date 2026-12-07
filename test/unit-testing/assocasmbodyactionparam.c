@@ -156,7 +156,7 @@ api_process (dwg_object *obj)
       CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, revision_minor2, BS);
       CHK_ENTITY_ARRAY (_obj, ASSOCASMBODYACTIONPARAM, revision_bytes,
                         sizeof (revision_bytes));
-      CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, end_marker, BL);
+      CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, num_visualstyles, BL);
     }
 
   SINCE (R_2007)

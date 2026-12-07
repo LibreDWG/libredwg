@@ -193,8 +193,8 @@
       SUB_FIELD_B (name, has_shear, 0);               \
     }
 
-/* The ACSH method 37 ACIS helpers are only used by some of the files which
-   include the specs, and are too big to be inlined (-Werror=inline). */
+/* The ACSH ACIS helpers are only used by some of the files which include the
+   specs, and are too big to be inlined (-Werror=inline). */
 #ifdef __GNUC__
 #  define ACSH_ACIS_STATIC static __attribute__ ((unused))
 #else
@@ -441,12 +441,13 @@ decode_surface_extra_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *obj)
         && !FIELD_VALUE (acis_empty_bit))                                    \
       error |= decode_surface_extra_acis (dat, hdl_dat, obj);
 
-/* The ACIS of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS with the method 37:
+/* The ACIS of the sweep entity (path 0) or of the path entity (path 1) of an
+   ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS, when that entity is no curve:
    the 3DSOLID header, the SAB and the end marker. Reuse decode_3dsolid with a
    temporary 3DSOLID. Not for r2013+. */
 ACSH_ACIS_STATIC int
 acsh_decode_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
-                  Dwg_Object_ACSH_SWEEP_CLASS *restrict _o)
+                  Dwg_Object_ACSH_SWEEP_CLASS *restrict _o, const int path)
 {
   Dwg_Object fake = *obj;
   Dwg_Object_Entity ent;
@@ -459,14 +460,14 @@ acsh_decode_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
   fake.supertype = DWG_SUPERTYPE_ENTITY;
   fake.tio.entity = &ent;
   error = decode_3dsolid (dat, hdl_dat, &fake, &tmp);
-  _o->shsw_acis_empty = tmp.acis_empty;
-  _o->shsw_acis_unknown = tmp.unknown;
-  _o->shsw_acis_version = tmp.version;
-  _o->shsw_num_blocks = tmp.num_blocks;
-  _o->shsw_block_size = tmp.block_size;
-  _o->shsw_encr_sat_data = tmp.encr_sat_data;
-  _o->shsw_sab_size = tmp.sab_size;
-  _o->shsw_acis_data = tmp.acis_data;
+  ACSH_ACIS (_o, path, acis_empty) = tmp.acis_empty;
+  ACSH_ACIS (_o, path, acis_unknown) = tmp.unknown;
+  ACSH_ACIS (_o, path, acis_version) = tmp.version;
+  ACSH_ACIS (_o, path, num_blocks) = tmp.num_blocks;
+  ACSH_ACIS (_o, path, block_size) = tmp.block_size;
+  ACSH_ACIS (_o, path, encr_sat_data) = tmp.encr_sat_data;
+  ACSH_ACIS (_o, path, sab_size) = tmp.sab_size;
+  ACSH_ACIS (_o, path, acis_data) = tmp.acis_data;
   return error;
 }
 #else
@@ -477,51 +478,54 @@ acsh_decode_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
 #endif // #if IS_DECODER
 
 #if defined(IS_ENCODER) || defined(IS_DXF)
-/* A deep copy of the ACIS of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS
-   into a temporary 3DSOLID, which the 3DSOLID encoder and DXF exporter may
-   convert and free. */
+/* A deep copy of the ACIS of the sweep entity (path 0) or the path entity
+   (path 1) of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS into a temporary
+   3DSOLID, which the 3DSOLID encoder and DXF exporter may convert and
+   free. */
 ACSH_ACIS_STATIC void
 acsh_acis_copy (Dwg_Entity_3DSOLID *restrict tmp,
-                const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o)
+                const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o, const int path)
 {
   BITCODE_BL i;
+  const BITCODE_BL num_blocks = ACSH_ACIS (_o, path, num_blocks);
+  const BITCODE_BL *block_size = ACSH_ACIS (_o, path, block_size);
+  char **encr_sat_data = ACSH_ACIS (_o, path, encr_sat_data);
+  const BITCODE_RC *acis_data = ACSH_ACIS (_o, path, acis_data);
+
   memset (tmp, 0, sizeof (*tmp));
-  tmp->acis_empty = _o->shsw_acis_empty;
-  tmp->unknown = _o->shsw_acis_unknown;
-  tmp->version = _o->shsw_acis_version;
-  tmp->num_blocks = _o->shsw_num_blocks;
-  tmp->sab_size = _o->shsw_sab_size;
-  if (_o->shsw_block_size)
+  tmp->acis_empty = ACSH_ACIS (_o, path, acis_empty);
+  tmp->unknown = ACSH_ACIS (_o, path, acis_unknown);
+  tmp->version = ACSH_ACIS (_o, path, acis_version);
+  tmp->num_blocks = num_blocks;
+  tmp->sab_size = ACSH_ACIS (_o, path, sab_size);
+  if (block_size)
     {
-      tmp->block_size = (BITCODE_BL *)calloc (_o->shsw_num_blocks + 2,
-                                              sizeof (BITCODE_BL));
+      tmp->block_size
+          = (BITCODE_BL *)calloc (num_blocks + 2, sizeof (BITCODE_BL));
       if (tmp->block_size)
-        for (i = 0; i <= _o->shsw_num_blocks; i++)
-          tmp->block_size[i] = _o->shsw_block_size[i];
+        for (i = 0; i <= num_blocks; i++)
+          tmp->block_size[i] = block_size[i];
     }
-  if (_o->shsw_encr_sat_data && tmp->block_size)
+  if (encr_sat_data && tmp->block_size)
     {
-      tmp->encr_sat_data
-          = (char **)calloc (_o->shsw_num_blocks + 2, sizeof (char *));
+      tmp->encr_sat_data = (char **)calloc (num_blocks + 2, sizeof (char *));
       if (tmp->encr_sat_data)
-        for (i = 0; i < _o->shsw_num_blocks; i++)
-          if (_o->shsw_encr_sat_data[i])
+        for (i = 0; i < num_blocks; i++)
+          if (encr_sat_data[i])
             {
-              tmp->encr_sat_data[i]
-                  = (char *)calloc (_o->shsw_block_size[i] + 1, 1);
+              tmp->encr_sat_data[i] = (char *)calloc (block_size[i] + 1, 1);
               if (tmp->encr_sat_data[i])
-                memcpy (tmp->encr_sat_data[i], _o->shsw_encr_sat_data[i],
-                        _o->shsw_block_size[i]);
+                memcpy (tmp->encr_sat_data[i], encr_sat_data[i],
+                        block_size[i]);
             }
     }
-  if (_o->shsw_acis_data)
+  if (acis_data)
     {
-      size_t len = _o->shsw_acis_version == 2
-                       ? _o->shsw_sab_size
-                       : strlen ((char *)_o->shsw_acis_data);
+      size_t len = tmp->version == 2 ? tmp->sab_size
+                                     : strlen ((const char *)acis_data);
       tmp->acis_data = (BITCODE_RC *)calloc (len + 1, 1);
       if (tmp->acis_data)
-        memcpy (tmp->acis_data, _o->shsw_acis_data, len);
+        memcpy (tmp->acis_data, acis_data, len);
     }
 }
 
@@ -718,14 +722,15 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
 
 ACSH_ACIS_STATIC int
 acsh_encode_acis (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
-                  const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o)
+                  const Dwg_Object_ACSH_SWEEP_CLASS *restrict _o,
+                  const int path)
 {
   Dwg_Object fake = *obj;
   Dwg_Object_Entity ent;
   Dwg_Entity_3DSOLID tmp;
   int error;
 
-  acsh_acis_copy (&tmp, _o);
+  acsh_acis_copy (&tmp, _o, path);
   memset (&ent, 0, sizeof (ent));
   ent.tio._3DSOLID = (Dwg_Entity__3DSOLID *)&tmp;
   fake.supertype = DWG_SUPERTYPE_ENTITY;
@@ -883,7 +888,18 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
       SINCE (R_2007)                                                          \
       {                                                                       \
         FIELD_BL (num_materials, 0);                                          \
-        REPEAT (num_materials, materials, Dwg_3DSOLID_material)               \
+        DECODER                                                               \
+        {                                                                     \
+          /* each needs 2 BL, at least 4 bits. the handle is elsewhere */     \
+          if ((int64_t)FIELD_VALUE (num_materials) * 4 > AVAIL_BITS (dat))    \
+            {                                                                 \
+              LOG_ERROR ("Invalid %s.materials x " FORMAT_BL, obj->name,      \
+                         FIELD_VALUE (num_materials));                        \
+              FIELD_VALUE (num_materials) = 0;                                \
+              return DWG_ERR_VALUEOUTOFBOUNDS;                                \
+            }                                                                 \
+        }                                                                     \
+        REPEAT_C (num_materials, materials, Dwg_3DSOLID_material)             \
         REPEAT_BLOCK                                                          \
           SUB_FIELD_BL (materials[rcount1], array_index, 0);                  \
           SUB_FIELD_BL (materials[rcount1], mat_absref, 0); /* ?? */          \
@@ -915,7 +931,26 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
       FIELD_TFFx (revision_bytes, 8, 0);                                      \
       DECODER { dxf_3dsolid_revisionguid ((Dwg_Entity_3DSOLID *)_obj); }      \
     }                                                                         \
-    FIELD_BL (end_marker, 0);                                                 \
+    /* the visual styles of subentities, as the materials */                 \
+    FIELD_BL (num_visualstyles, 0);                                           \
+    DECODER                                                                   \
+    {                                                                         \
+      /* not a count with broken data before. each needs 2 BL, 4 bits */      \
+      if ((int64_t)FIELD_VALUE (num_visualstyles) * 4 > AVAIL_BITS (dat))     \
+        {                                                                     \
+          LOG_WARN ("Invalid %s.num_visualstyles " FORMAT_BL, obj->name,      \
+                    FIELD_VALUE (num_visualstyles));                          \
+          FIELD_VALUE (num_visualstyles) = 0;                                 \
+        }                                                                     \
+    }                                                                         \
+    REPEAT_C (num_visualstyles, visualstyles, Dwg_3DSOLID_visualstyle)        \
+    REPEAT_BLOCK                                                              \
+      SUB_FIELD_BL (visualstyles[rcount1], handle_lo, 0);                     \
+      SUB_FIELD_BL (visualstyles[rcount1], handle_hi, 0);                     \
+      SUB_FIELD_HANDLE (visualstyles[rcount1], visualstyle, 5, 0);            \
+      SET_PARENT (visualstyles[rcount1], (Dwg_Entity__3DSOLID *)_obj);        \
+    END_REPEAT_BLOCK                                                          \
+    END_REPEAT (visualstyles);                                                \
   }                                                                           \
   ENCODER {                                                                   \
     if (FIELD_VALUE (history_id) && !FIELD_VALUE (history_id)->handleref.code \
@@ -944,27 +979,29 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   }                                                                           \
   FREE { FIELD_HANDLE (history_id, 3, 350); }
 
-/* The ACIS of the ACSH_SWEEP_CLASS and ACSH_EXTRUSION_CLASS method 37 only
-   exists in the decoder, encoder and DXF exporters. */
+/* The ACIS of the sweep entity (path 0) or the path entity (path 1) of the
+   ACSH_SWEEP_CLASS and ACSH_EXTRUSION_CLASS only exists in the decoder,
+   encoder and DXF exporters. */
 #ifdef IS_DECODER
-#  define ACSH_DECODE_ACIS                                                    \
+#  define ACSH_DECODE_ACIS(path)                                              \
     error |= acsh_decode_acis (dat, hdl_dat, obj,                             \
-                               (Dwg_Object_ACSH_SWEEP_CLASS *)_obj)
+                               (Dwg_Object_ACSH_SWEEP_CLASS *)_obj, path)
 #else
-#  define ACSH_DECODE_ACIS
+#  define ACSH_DECODE_ACIS(path)
 #endif
 #ifdef IS_ENCODER
-#  define ACSH_ENCODE_ACIS                                                    \
+#  define ACSH_ENCODE_ACIS(path)                                              \
     error |= acsh_encode_acis (dat, hdl_dat, obj,                             \
-                               (Dwg_Object_ACSH_SWEEP_CLASS *)_obj)
+                               (Dwg_Object_ACSH_SWEEP_CLASS *)_obj, path)
 #else
-#  define ACSH_ENCODE_ACIS
+#  define ACSH_ENCODE_ACIS(path)
 #endif
 #ifdef IS_DXF
-#  define ACSH_DXF_ACIS                                                       \
-    error |= acsh_dxf_acis (dat, obj, (Dwg_Object_ACSH_SWEEP_CLASS *)_obj)
+#  define ACSH_DXF_ACIS(path)                                                 \
+    error |= acsh_dxf_acis (dat, obj, (Dwg_Object_ACSH_SWEEP_CLASS *)_obj,    \
+                            path)
 #else
-#  define ACSH_DXF_ACIS
+#  define ACSH_DXF_ACIS(path)
 #endif
 
 #define ACTION_3DSOLID \

@@ -66,6 +66,8 @@ API breaking changes:
     ACSH_LOFT_CLASS shlf_bl98 -> path_entity_type.
     SECTION_MANAGER.num_sections, SECTION_SETTINGS.curr_type and the type
     and generation of its types are BL.
+    3DSOLID, REGION, BODY and the surfaces: end_marker ->
+    num_visualstyles, with the visualstyles of the subentities.
   * All text fields (BITCODE_T, TV, T16, T32, TU32, D2T, and the CLASS
     appname and cppname) are a Dwg_String* now, not a char* anymore. Each
     string knows its length, its codepage (UTF-8, UTF-16 or a DWG codepage)

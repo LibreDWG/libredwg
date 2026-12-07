@@ -3641,6 +3641,15 @@ typedef struct _dwg_3DSOLID_material
   BITCODE_H  material_handle; /* code 5 */
 } Dwg_3DSOLID_material;
 
+/* The visual style of a subentity, as the materials */
+typedef struct _dwg_3DSOLID_visualstyle
+{
+  struct _dwg_entity_3DSOLID *parent;
+  BITCODE_BL handle_lo;   /* the handle value on the ASM subentity */
+  BITCODE_BL handle_hi;
+  BITCODE_H  visualstyle; /* code 5 */
+} Dwg_3DSOLID_visualstyle;
+
 #define _3DSOLID_FIELDS                                                 \
   BITCODE_B acis_empty;                                                 \
   BITCODE_B unknown;                                                    \
@@ -3669,7 +3678,8 @@ typedef struct _dwg_3DSOLID_material
   BITCODE_BS revision_minor1;                                           \
   BITCODE_BS revision_minor2;                                           \
   BITCODE_RC revision_bytes[9];                                         \
-  BITCODE_BL end_marker;                                                \
+  BITCODE_BL num_visualstyles;                                          \
+  Dwg_3DSOLID_visualstyle *visualstyles;                                \
   BITCODE_H history_id;                                                 \
   BITCODE_B has_revision_guid;                                          \
   BITCODE_B acis_empty_bit
@@ -8081,7 +8091,8 @@ typedef struct _dwg_object_ACSH_BREP_CLASS
   BITCODE_BL path_entity_type;       /*!< DXF 93 */ \
   BITCODE_BL path_entity_size; /*!< DXF 90 */ \
   BITCODE_TF path_entity;      /*!< DXF 310 */ \
-  /* the method 37 has an ACIS (the 3DSOLID header, the SAB or SAT) */ \
+  /* a sweep entity which is no curve (e.g. the method 37, a REGION) has an \
+     ACIS (the 3DSOLID header, the SAB or SAT) */ \
   BITCODE_B shsw_acis_empty;       /*!< no DXF */ \
   BITCODE_B shsw_acis_unknown;     /*!< no DXF */ \
   BITCODE_BS shsw_acis_version;    /*!< DXF 70 */ \
@@ -8090,6 +8101,15 @@ typedef struct _dwg_object_ACSH_BREP_CLASS
   char** shsw_encr_sat_data;       /*!< DXF 1, 3 */ \
   BITCODE_BL shsw_sab_size;        /*!< no DXF */ \
   BITCODE_RC *shsw_acis_data;      /*!< DXF 1, 3 decrypted, or the SAB */ \
+  /* likewise a path entity which is no curve (e.g. 16, a POLYLINE_3D) */ \
+  BITCODE_B shsw_path_acis_empty;    /*!< no DXF */ \
+  BITCODE_B shsw_path_acis_unknown;  /*!< no DXF */ \
+  BITCODE_BS shsw_path_acis_version; /*!< DXF 70 */ \
+  BITCODE_BL shsw_path_num_blocks;   /*!< no DXF */ \
+  BITCODE_BL *shsw_path_block_size;  /*!< no DXF */ \
+  char** shsw_path_encr_sat_data;    /*!< DXF 1, 3 */ \
+  BITCODE_BL shsw_path_sab_size;     /*!< no DXF */ \
+  BITCODE_RC *shsw_path_acis_data;   /*!< DXF 1, 3 decrypted, or the SAB */ \
   /* compare to SWEEPOPTIONS_fields */ \
   BITCODE_BD draft_angle;       /*!< DXF 42 0.0 */ \
   BITCODE_BD start_draft_dist;  /*!< DXF 43 0.0 */ \

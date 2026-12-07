@@ -6372,21 +6372,6 @@ static int test__3DSOLID (const Dwg_Object *obj)
       fail ("3DSOLID.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (_3dsolid, "3DSOLID", "end_marker", &end_marker, NULL)
-        && end_marker == _3dsolid->end_marker)
-      pass ();
-    else
-      fail ("3DSOLID.end_marker [BL] %u != %u", _3dsolid->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (_3dsolid, "3DSOLID", "end_marker", &end_marker, 0)
-        && end_marker == _3dsolid->end_marker)
-      pass ();
-    else
-      fail ("3DSOLID.end_marker [BL] set+1 %u != %u", _3dsolid->end_marker, end_marker);
-    _3dsolid->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (_3dsolid, "3DSOLID", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &_3dsolid->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -6501,6 +6486,21 @@ static int test__3DSOLID (const Dwg_Object *obj)
     else
       fail ("3DSOLID.num_silhouettes [BL] set+1 %u != %u", _3dsolid->num_silhouettes, num_silhouettes);
     _3dsolid->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (_3dsolid, "3DSOLID", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == _3dsolid->num_visualstyles)
+      pass ();
+    else
+      fail ("3DSOLID.num_visualstyles [BL] %u != %u", _3dsolid->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (_3dsolid, "3DSOLID", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == _3dsolid->num_visualstyles)
+      pass ();
+    else
+      fail ("3DSOLID.num_visualstyles [BL] set+1 %u != %u", _3dsolid->num_visualstyles, num_visualstyles);
+    _3dsolid->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -6663,6 +6663,16 @@ static int test__3DSOLID (const Dwg_Object *obj)
     else
       fail ("3DSOLID.version [BS] set+1 %hu != %hu", _3dsolid->version, version);
     _3dsolid->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (_3dsolid, "3DSOLID", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (_3dsolid, "3DSOLID", "visualstyles", &visualstyles, NULL)
+        && visualstyles == _3dsolid->visualstyles)
+      pass ();
+    else
+      fail ("3DSOLID.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -11600,21 +11610,6 @@ static int test_EXTRUDEDSURFACE (const Dwg_Object *obj)
       fail ("EXTRUDEDSURFACE.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (extrudedsurface, "EXTRUDEDSURFACE", "end_marker", &end_marker, NULL)
-        && end_marker == extrudedsurface->end_marker)
-      pass ();
-    else
-      fail ("EXTRUDEDSURFACE.end_marker [BL] %u != %u", extrudedsurface->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (extrudedsurface, "EXTRUDEDSURFACE", "end_marker", &end_marker, 0)
-        && end_marker == extrudedsurface->end_marker)
-      pass ();
-    else
-      fail ("EXTRUDEDSURFACE.end_marker [BL] set+1 %u != %u", extrudedsurface->end_marker, end_marker);
-    extrudedsurface->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (extrudedsurface, "EXTRUDEDSURFACE", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &extrudedsurface->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -11744,6 +11739,21 @@ static int test_EXTRUDEDSURFACE (const Dwg_Object *obj)
     else
       fail ("EXTRUDEDSURFACE.num_silhouettes [BL] set+1 %u != %u", extrudedsurface->num_silhouettes, num_silhouettes);
     extrudedsurface->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (extrudedsurface, "EXTRUDEDSURFACE", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == extrudedsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("EXTRUDEDSURFACE.num_visualstyles [BL] %u != %u", extrudedsurface->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (extrudedsurface, "EXTRUDEDSURFACE", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == extrudedsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("EXTRUDEDSURFACE.num_visualstyles [BL] set+1 %u != %u", extrudedsurface->num_visualstyles, num_visualstyles);
+    extrudedsurface->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -12082,6 +12092,16 @@ static int test_EXTRUDEDSURFACE (const Dwg_Object *obj)
     else
       fail ("EXTRUDEDSURFACE.version [BS] set+1 %hu != %hu", extrudedsurface->version, version);
     extrudedsurface->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (extrudedsurface, "EXTRUDEDSURFACE", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (extrudedsurface, "EXTRUDEDSURFACE", "visualstyles", &visualstyles, NULL)
+        && visualstyles == extrudedsurface->visualstyles)
+      pass ();
+    else
+      fail ("EXTRUDEDSURFACE.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -16140,21 +16160,6 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
     loftedsurface->end_draft_magnitude--;
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "end_marker", &end_marker, NULL)
-        && end_marker == loftedsurface->end_marker)
-      pass ();
-    else
-      fail ("LOFTEDSURFACE.end_marker [BL] %u != %u", loftedsurface->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (loftedsurface, "LOFTEDSURFACE", "end_marker", &end_marker, 0)
-        && end_marker == loftedsurface->end_marker)
-      pass ();
-    else
-      fail ("LOFTEDSURFACE.end_marker [BL] set+1 %u != %u", loftedsurface->end_marker, end_marker);
-    loftedsurface->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &loftedsurface->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -16347,6 +16352,21 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
     else
       fail ("LOFTEDSURFACE.num_silhouettes [BL] set+1 %u != %u", loftedsurface->num_silhouettes, num_silhouettes);
     loftedsurface->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == loftedsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.num_visualstyles [BL] %u != %u", loftedsurface->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (loftedsurface, "LOFTEDSURFACE", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == loftedsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.num_visualstyles [BL] set+1 %u != %u", loftedsurface->num_visualstyles, num_visualstyles);
+    loftedsurface->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -16644,6 +16664,16 @@ static int test_LOFTEDSURFACE (const Dwg_Object *obj)
     else
       fail ("LOFTEDSURFACE.virtual_guide [B] set+1 " FORMAT_B " != " FORMAT_B "", loftedsurface->virtual_guide, virtual_guide);
     loftedsurface->virtual_guide--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (loftedsurface, "LOFTEDSURFACE", "visualstyles", &visualstyles, NULL)
+        && visualstyles == loftedsurface->visualstyles)
+      pass ();
+    else
+      fail ("LOFTEDSURFACE.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -18981,21 +19011,6 @@ static int test_NURBSURFACE (const Dwg_Object *obj)
       fail ("NURBSURFACE.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (nurbsurface, "NURBSURFACE", "end_marker", &end_marker, NULL)
-        && end_marker == nurbsurface->end_marker)
-      pass ();
-    else
-      fail ("NURBSURFACE.end_marker [BL] %u != %u", nurbsurface->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (nurbsurface, "NURBSURFACE", "end_marker", &end_marker, 0)
-        && end_marker == nurbsurface->end_marker)
-      pass ();
-    else
-      fail ("NURBSURFACE.end_marker [BL] set+1 %u != %u", nurbsurface->end_marker, end_marker);
-    nurbsurface->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (nurbsurface, "NURBSURFACE", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &nurbsurface->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -19110,6 +19125,21 @@ static int test_NURBSURFACE (const Dwg_Object *obj)
     else
       fail ("NURBSURFACE.num_silhouettes [BL] set+1 %u != %u", nurbsurface->num_silhouettes, num_silhouettes);
     nurbsurface->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (nurbsurface, "NURBSURFACE", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == nurbsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("NURBSURFACE.num_visualstyles [BL] %u != %u", nurbsurface->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (nurbsurface, "NURBSURFACE", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == nurbsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("NURBSURFACE.num_visualstyles [BL] set+1 %u != %u", nurbsurface->num_visualstyles, num_visualstyles);
+    nurbsurface->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -19333,6 +19363,16 @@ static int test_NURBSURFACE (const Dwg_Object *obj)
     else
       fail ("NURBSURFACE.version [BS] set+1 %hu != %hu", nurbsurface->version, version);
     nurbsurface->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (nurbsurface, "NURBSURFACE", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (nurbsurface, "NURBSURFACE", "visualstyles", &visualstyles, NULL)
+        && visualstyles == nurbsurface->visualstyles)
+      pass ();
+    else
+      fail ("NURBSURFACE.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_3BD vvec1;
@@ -19870,21 +19910,6 @@ static int test_PLANESURFACE (const Dwg_Object *obj)
       fail ("PLANESURFACE.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (planesurface, "PLANESURFACE", "end_marker", &end_marker, NULL)
-        && end_marker == planesurface->end_marker)
-      pass ();
-    else
-      fail ("PLANESURFACE.end_marker [BL] %u != %u", planesurface->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (planesurface, "PLANESURFACE", "end_marker", &end_marker, 0)
-        && end_marker == planesurface->end_marker)
-      pass ();
-    else
-      fail ("PLANESURFACE.end_marker [BL] set+1 %u != %u", planesurface->end_marker, end_marker);
-    planesurface->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (planesurface, "PLANESURFACE", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &planesurface->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -19999,6 +20024,21 @@ static int test_PLANESURFACE (const Dwg_Object *obj)
     else
       fail ("PLANESURFACE.num_silhouettes [BL] set+1 %u != %u", planesurface->num_silhouettes, num_silhouettes);
     planesurface->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (planesurface, "PLANESURFACE", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == planesurface->num_visualstyles)
+      pass ();
+    else
+      fail ("PLANESURFACE.num_visualstyles [BL] %u != %u", planesurface->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (planesurface, "PLANESURFACE", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == planesurface->num_visualstyles)
+      pass ();
+    else
+      fail ("PLANESURFACE.num_visualstyles [BL] set+1 %u != %u", planesurface->num_visualstyles, num_visualstyles);
+    planesurface->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -20191,6 +20231,16 @@ static int test_PLANESURFACE (const Dwg_Object *obj)
     else
       fail ("PLANESURFACE.version [BS] set+1 %hu != %hu", planesurface->version, version);
     planesurface->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (planesurface, "PLANESURFACE", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (planesurface, "PLANESURFACE", "visualstyles", &visualstyles, NULL)
+        && visualstyles == planesurface->visualstyles)
+      pass ();
+    else
+      fail ("PLANESURFACE.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -22331,21 +22381,6 @@ static int test_REVOLVEDSURFACE (const Dwg_Object *obj)
       fail ("REVOLVEDSURFACE.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (revolvedsurface, "REVOLVEDSURFACE", "end_marker", &end_marker, NULL)
-        && end_marker == revolvedsurface->end_marker)
-      pass ();
-    else
-      fail ("REVOLVEDSURFACE.end_marker [BL] %u != %u", revolvedsurface->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (revolvedsurface, "REVOLVEDSURFACE", "end_marker", &end_marker, 0)
-        && end_marker == revolvedsurface->end_marker)
-      pass ();
-    else
-      fail ("REVOLVEDSURFACE.end_marker [BL] set+1 %u != %u", revolvedsurface->end_marker, end_marker);
-    revolvedsurface->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (revolvedsurface, "REVOLVEDSURFACE", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &revolvedsurface->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -22460,6 +22495,21 @@ static int test_REVOLVEDSURFACE (const Dwg_Object *obj)
     else
       fail ("REVOLVEDSURFACE.num_silhouettes [BL] set+1 %u != %u", revolvedsurface->num_silhouettes, num_silhouettes);
     revolvedsurface->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (revolvedsurface, "REVOLVEDSURFACE", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == revolvedsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("REVOLVEDSURFACE.num_visualstyles [BL] %u != %u", revolvedsurface->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (revolvedsurface, "REVOLVEDSURFACE", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == revolvedsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("REVOLVEDSURFACE.num_visualstyles [BL] set+1 %u != %u", revolvedsurface->num_visualstyles, num_visualstyles);
+    revolvedsurface->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -22720,6 +22770,16 @@ static int test_REVOLVEDSURFACE (const Dwg_Object *obj)
     else
       fail ("REVOLVEDSURFACE.version [BS] set+1 %hu != %hu", revolvedsurface->version, version);
     revolvedsurface->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (revolvedsurface, "REVOLVEDSURFACE", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (revolvedsurface, "REVOLVEDSURFACE", "visualstyles", &visualstyles, NULL)
+        && visualstyles == revolvedsurface->visualstyles)
+      pass ();
+    else
+      fail ("REVOLVEDSURFACE.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -23900,21 +23960,6 @@ static int test_SWEPTSURFACE (const Dwg_Object *obj)
       fail ("SWEPTSURFACE.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (sweptsurface, "SWEPTSURFACE", "end_marker", &end_marker, NULL)
-        && end_marker == sweptsurface->end_marker)
-      pass ();
-    else
-      fail ("SWEPTSURFACE.end_marker [BL] %u != %u", sweptsurface->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (sweptsurface, "SWEPTSURFACE", "end_marker", &end_marker, 0)
-        && end_marker == sweptsurface->end_marker)
-      pass ();
-    else
-      fail ("SWEPTSURFACE.end_marker [BL] set+1 %u != %u", sweptsurface->end_marker, end_marker);
-    sweptsurface->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (sweptsurface, "SWEPTSURFACE", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &sweptsurface->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -24044,6 +24089,21 @@ static int test_SWEPTSURFACE (const Dwg_Object *obj)
     else
       fail ("SWEPTSURFACE.num_silhouettes [BL] set+1 %u != %u", sweptsurface->num_silhouettes, num_silhouettes);
     sweptsurface->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (sweptsurface, "SWEPTSURFACE", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == sweptsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("SWEPTSURFACE.num_visualstyles [BL] %u != %u", sweptsurface->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (sweptsurface, "SWEPTSURFACE", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == sweptsurface->num_visualstyles)
+      pass ();
+    else
+      fail ("SWEPTSURFACE.num_visualstyles [BL] set+1 %u != %u", sweptsurface->num_visualstyles, num_visualstyles);
+    sweptsurface->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -24443,6 +24503,16 @@ static int test_SWEPTSURFACE (const Dwg_Object *obj)
     else
       fail ("SWEPTSURFACE.version [BS] set+1 %hu != %hu", sweptsurface->version, version);
     sweptsurface->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (sweptsurface, "SWEPTSURFACE", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (sweptsurface, "SWEPTSURFACE", "visualstyles", &visualstyles, NULL)
+        && visualstyles == sweptsurface->visualstyles)
+      pass ();
+    else
+      fail ("SWEPTSURFACE.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -28156,21 +28226,6 @@ static int test_ACSH_BREP_CLASS (const Dwg_Object *obj)
       fail ("ACSH_BREP_CLASS.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "end_marker", &end_marker, NULL)
-        && end_marker == acsh_brep_class->end_marker)
-      pass ();
-    else
-      fail ("ACSH_BREP_CLASS.end_marker [BL] %u != %u", acsh_brep_class->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (acsh_brep_class, "ACSH_BREP_CLASS", "end_marker", &end_marker, 0)
-        && end_marker == acsh_brep_class->end_marker)
-      pass ();
-    else
-      fail ("ACSH_BREP_CLASS.end_marker [BL] set+1 %u != %u", acsh_brep_class->end_marker, end_marker);
-    acsh_brep_class->end_marker--;
-  }
-  {
     Dwg_EvalExpr evalexpr;
     if (dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "evalexpr", &evalexpr, NULL)
         && !memcmp (&evalexpr, &acsh_brep_class->evalexpr, sizeof (Dwg_EvalExpr)))
@@ -28333,6 +28388,21 @@ static int test_ACSH_BREP_CLASS (const Dwg_Object *obj)
     acsh_brep_class->num_silhouettes--;
   }
   {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == acsh_brep_class->num_visualstyles)
+      pass ();
+    else
+      fail ("ACSH_BREP_CLASS.num_visualstyles [BL] %u != %u", acsh_brep_class->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (acsh_brep_class, "ACSH_BREP_CLASS", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == acsh_brep_class->num_visualstyles)
+      pass ();
+    else
+      fail ("ACSH_BREP_CLASS.num_visualstyles [BL] set+1 %u != %u", acsh_brep_class->num_visualstyles, num_visualstyles);
+    acsh_brep_class->num_visualstyles--;
+  }
+  {
     BITCODE_BL num_wires;
     if (dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "num_wires", &num_wires, NULL)
         && num_wires == acsh_brep_class->num_wires)
@@ -28493,6 +28563,16 @@ static int test_ACSH_BREP_CLASS (const Dwg_Object *obj)
     else
       fail ("ACSH_BREP_CLASS.version [BS] set+1 %hu != %hu", acsh_brep_class->version, version);
     acsh_brep_class->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (acsh_brep_class, "ACSH_BREP_CLASS", "visualstyles", &visualstyles, NULL)
+        && visualstyles == acsh_brep_class->visualstyles)
+      pass ();
+    else
+      fail ("ACSH_BREP_CLASS.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -29341,6 +29421,109 @@ static int test_ACSH_EXTRUSION_CLASS (const Dwg_Object *obj)
     else
       fail ("ACSH_EXTRUSION_CLASS.shsw_num_blocks [BL] set+1 %u != %u", acsh_extrusion_class->shsw_num_blocks, shsw_num_blocks);
     acsh_extrusion_class->shsw_num_blocks--;
+  }
+  {
+    BITCODE_RC* shsw_path_acis_data;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_data", &shsw_path_acis_data, NULL)
+        && shsw_path_acis_data
+           ? strEQ ((char *)shsw_path_acis_data, (char *)acsh_extrusion_class->shsw_path_acis_data)
+           : !acsh_extrusion_class->shsw_path_acis_data)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_data [RC*] '%s' <> '%s'", shsw_path_acis_data, acsh_extrusion_class->shsw_path_acis_data);
+  }
+  {
+    BITCODE_B shsw_path_acis_empty;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_empty", &shsw_path_acis_empty, NULL)
+        && shsw_path_acis_empty == acsh_extrusion_class->shsw_path_acis_empty)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_empty [B] " FORMAT_B " != " FORMAT_B "", acsh_extrusion_class->shsw_path_acis_empty, shsw_path_acis_empty);
+    shsw_path_acis_empty++;
+    if (dwg_dynapi_entity_set_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_empty", &shsw_path_acis_empty, 0)
+        && shsw_path_acis_empty == acsh_extrusion_class->shsw_path_acis_empty)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_empty [B] set+1 " FORMAT_B " != " FORMAT_B "", acsh_extrusion_class->shsw_path_acis_empty, shsw_path_acis_empty);
+    acsh_extrusion_class->shsw_path_acis_empty--;
+  }
+  {
+    BITCODE_B shsw_path_acis_unknown;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_unknown", &shsw_path_acis_unknown, NULL)
+        && shsw_path_acis_unknown == acsh_extrusion_class->shsw_path_acis_unknown)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_unknown [B] " FORMAT_B " != " FORMAT_B "", acsh_extrusion_class->shsw_path_acis_unknown, shsw_path_acis_unknown);
+    shsw_path_acis_unknown++;
+    if (dwg_dynapi_entity_set_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_unknown", &shsw_path_acis_unknown, 0)
+        && shsw_path_acis_unknown == acsh_extrusion_class->shsw_path_acis_unknown)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_unknown [B] set+1 " FORMAT_B " != " FORMAT_B "", acsh_extrusion_class->shsw_path_acis_unknown, shsw_path_acis_unknown);
+    acsh_extrusion_class->shsw_path_acis_unknown--;
+  }
+  {
+    BITCODE_BS shsw_path_acis_version;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_version", &shsw_path_acis_version, NULL)
+        && shsw_path_acis_version == acsh_extrusion_class->shsw_path_acis_version)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_version [BS] %hu != %hu", acsh_extrusion_class->shsw_path_acis_version, shsw_path_acis_version);
+    shsw_path_acis_version++;
+    if (dwg_dynapi_entity_set_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_acis_version", &shsw_path_acis_version, 0)
+        && shsw_path_acis_version == acsh_extrusion_class->shsw_path_acis_version)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_acis_version [BS] set+1 %hu != %hu", acsh_extrusion_class->shsw_path_acis_version, shsw_path_acis_version);
+    acsh_extrusion_class->shsw_path_acis_version--;
+  }
+  {
+    BITCODE_BL* shsw_path_block_size;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "num_shsw_path_block_size", &count, NULL)
+        && dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_block_size", &shsw_path_block_size, NULL)
+        && shsw_path_block_size == acsh_extrusion_class->shsw_path_block_size)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_block_size [BL*] * %u num_shsw_path_block_size", count);
+  }
+  {
+    char ** shsw_path_encr_sat_data;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_encr_sat_data", &shsw_path_encr_sat_data, NULL)
+        && !memcmp (&shsw_path_encr_sat_data, &acsh_extrusion_class->shsw_path_encr_sat_data, sizeof (acsh_extrusion_class->shsw_path_encr_sat_data)))
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_encr_sat_data [char **]");
+  }
+  {
+    BITCODE_BL shsw_path_num_blocks;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_num_blocks", &shsw_path_num_blocks, NULL)
+        && shsw_path_num_blocks == acsh_extrusion_class->shsw_path_num_blocks)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_num_blocks [BL] %u != %u", acsh_extrusion_class->shsw_path_num_blocks, shsw_path_num_blocks);
+    shsw_path_num_blocks++;
+    if (dwg_dynapi_entity_set_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_num_blocks", &shsw_path_num_blocks, 0)
+        && shsw_path_num_blocks == acsh_extrusion_class->shsw_path_num_blocks)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_num_blocks [BL] set+1 %u != %u", acsh_extrusion_class->shsw_path_num_blocks, shsw_path_num_blocks);
+    acsh_extrusion_class->shsw_path_num_blocks--;
+  }
+  {
+    BITCODE_BL shsw_path_sab_size;
+    if (dwg_dynapi_entity_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_sab_size", &shsw_path_sab_size, NULL)
+        && shsw_path_sab_size == acsh_extrusion_class->shsw_path_sab_size)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_sab_size [BL] %u != %u", acsh_extrusion_class->shsw_path_sab_size, shsw_path_sab_size);
+    shsw_path_sab_size++;
+    if (dwg_dynapi_entity_set_value (acsh_extrusion_class, "ACSH_EXTRUSION_CLASS", "shsw_path_sab_size", &shsw_path_sab_size, 0)
+        && shsw_path_sab_size == acsh_extrusion_class->shsw_path_sab_size)
+      pass ();
+    else
+      fail ("ACSH_EXTRUSION_CLASS.shsw_path_sab_size [BL] set+1 %u != %u", acsh_extrusion_class->shsw_path_sab_size, shsw_path_sab_size);
+    acsh_extrusion_class->shsw_path_sab_size--;
   }
   {
     BITCODE_BL shsw_sab_size;
@@ -31057,6 +31240,109 @@ static int test_ACSH_SWEEP_CLASS (const Dwg_Object *obj)
     else
       fail ("ACSH_SWEEP_CLASS.shsw_num_blocks [BL] set+1 %u != %u", acsh_sweep_class->shsw_num_blocks, shsw_num_blocks);
     acsh_sweep_class->shsw_num_blocks--;
+  }
+  {
+    BITCODE_RC* shsw_path_acis_data;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_data", &shsw_path_acis_data, NULL)
+        && shsw_path_acis_data
+           ? strEQ ((char *)shsw_path_acis_data, (char *)acsh_sweep_class->shsw_path_acis_data)
+           : !acsh_sweep_class->shsw_path_acis_data)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_data [RC*] '%s' <> '%s'", shsw_path_acis_data, acsh_sweep_class->shsw_path_acis_data);
+  }
+  {
+    BITCODE_B shsw_path_acis_empty;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_empty", &shsw_path_acis_empty, NULL)
+        && shsw_path_acis_empty == acsh_sweep_class->shsw_path_acis_empty)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_empty [B] " FORMAT_B " != " FORMAT_B "", acsh_sweep_class->shsw_path_acis_empty, shsw_path_acis_empty);
+    shsw_path_acis_empty++;
+    if (dwg_dynapi_entity_set_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_empty", &shsw_path_acis_empty, 0)
+        && shsw_path_acis_empty == acsh_sweep_class->shsw_path_acis_empty)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_empty [B] set+1 " FORMAT_B " != " FORMAT_B "", acsh_sweep_class->shsw_path_acis_empty, shsw_path_acis_empty);
+    acsh_sweep_class->shsw_path_acis_empty--;
+  }
+  {
+    BITCODE_B shsw_path_acis_unknown;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_unknown", &shsw_path_acis_unknown, NULL)
+        && shsw_path_acis_unknown == acsh_sweep_class->shsw_path_acis_unknown)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_unknown [B] " FORMAT_B " != " FORMAT_B "", acsh_sweep_class->shsw_path_acis_unknown, shsw_path_acis_unknown);
+    shsw_path_acis_unknown++;
+    if (dwg_dynapi_entity_set_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_unknown", &shsw_path_acis_unknown, 0)
+        && shsw_path_acis_unknown == acsh_sweep_class->shsw_path_acis_unknown)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_unknown [B] set+1 " FORMAT_B " != " FORMAT_B "", acsh_sweep_class->shsw_path_acis_unknown, shsw_path_acis_unknown);
+    acsh_sweep_class->shsw_path_acis_unknown--;
+  }
+  {
+    BITCODE_BS shsw_path_acis_version;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_version", &shsw_path_acis_version, NULL)
+        && shsw_path_acis_version == acsh_sweep_class->shsw_path_acis_version)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_version [BS] %hu != %hu", acsh_sweep_class->shsw_path_acis_version, shsw_path_acis_version);
+    shsw_path_acis_version++;
+    if (dwg_dynapi_entity_set_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_acis_version", &shsw_path_acis_version, 0)
+        && shsw_path_acis_version == acsh_sweep_class->shsw_path_acis_version)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_acis_version [BS] set+1 %hu != %hu", acsh_sweep_class->shsw_path_acis_version, shsw_path_acis_version);
+    acsh_sweep_class->shsw_path_acis_version--;
+  }
+  {
+    BITCODE_BL* shsw_path_block_size;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "num_shsw_path_block_size", &count, NULL)
+        && dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_block_size", &shsw_path_block_size, NULL)
+        && shsw_path_block_size == acsh_sweep_class->shsw_path_block_size)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_block_size [BL*] * %u num_shsw_path_block_size", count);
+  }
+  {
+    char ** shsw_path_encr_sat_data;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_encr_sat_data", &shsw_path_encr_sat_data, NULL)
+        && !memcmp (&shsw_path_encr_sat_data, &acsh_sweep_class->shsw_path_encr_sat_data, sizeof (acsh_sweep_class->shsw_path_encr_sat_data)))
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_encr_sat_data [char **]");
+  }
+  {
+    BITCODE_BL shsw_path_num_blocks;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_num_blocks", &shsw_path_num_blocks, NULL)
+        && shsw_path_num_blocks == acsh_sweep_class->shsw_path_num_blocks)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_num_blocks [BL] %u != %u", acsh_sweep_class->shsw_path_num_blocks, shsw_path_num_blocks);
+    shsw_path_num_blocks++;
+    if (dwg_dynapi_entity_set_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_num_blocks", &shsw_path_num_blocks, 0)
+        && shsw_path_num_blocks == acsh_sweep_class->shsw_path_num_blocks)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_num_blocks [BL] set+1 %u != %u", acsh_sweep_class->shsw_path_num_blocks, shsw_path_num_blocks);
+    acsh_sweep_class->shsw_path_num_blocks--;
+  }
+  {
+    BITCODE_BL shsw_path_sab_size;
+    if (dwg_dynapi_entity_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_sab_size", &shsw_path_sab_size, NULL)
+        && shsw_path_sab_size == acsh_sweep_class->shsw_path_sab_size)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_sab_size [BL] %u != %u", acsh_sweep_class->shsw_path_sab_size, shsw_path_sab_size);
+    shsw_path_sab_size++;
+    if (dwg_dynapi_entity_set_value (acsh_sweep_class, "ACSH_SWEEP_CLASS", "shsw_path_sab_size", &shsw_path_sab_size, 0)
+        && shsw_path_sab_size == acsh_sweep_class->shsw_path_sab_size)
+      pass ();
+    else
+      fail ("ACSH_SWEEP_CLASS.shsw_path_sab_size [BL] set+1 %u != %u", acsh_sweep_class->shsw_path_sab_size, shsw_path_sab_size);
+    acsh_sweep_class->shsw_path_sab_size--;
   }
   {
     BITCODE_BL shsw_sab_size;
@@ -33025,21 +33311,6 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
       fail ("ASSOCASMBODYACTIONPARAM.encr_sat_data [char **]");
   }
   {
-    BITCODE_BL end_marker;
-    if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "end_marker", &end_marker, NULL)
-        && end_marker == assocasmbodyactionparam->end_marker)
-      pass ();
-    else
-      fail ("ASSOCASMBODYACTIONPARAM.end_marker [BL] %u != %u", assocasmbodyactionparam->end_marker, end_marker);
-    end_marker++;
-    if (dwg_dynapi_entity_set_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "end_marker", &end_marker, 0)
-        && end_marker == assocasmbodyactionparam->end_marker)
-      pass ();
-    else
-      fail ("ASSOCASMBODYACTIONPARAM.end_marker [BL] set+1 %u != %u", assocasmbodyactionparam->end_marker, end_marker);
-    assocasmbodyactionparam->end_marker--;
-  }
-  {
     struct _dwg_entity_3DSOLID* extra_acis_data;
     if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "extra_acis_data", &extra_acis_data, NULL)
         && !memcmp (&extra_acis_data, &assocasmbodyactionparam->extra_acis_data, sizeof (struct _dwg_entity_3DSOLID*)))
@@ -33186,6 +33457,21 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
     else
       fail ("ASSOCASMBODYACTIONPARAM.num_silhouettes [BL] set+1 %u != %u", assocasmbodyactionparam->num_silhouettes, num_silhouettes);
     assocasmbodyactionparam->num_silhouettes--;
+  }
+  {
+    BITCODE_BL num_visualstyles;
+    if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "num_visualstyles", &num_visualstyles, NULL)
+        && num_visualstyles == assocasmbodyactionparam->num_visualstyles)
+      pass ();
+    else
+      fail ("ASSOCASMBODYACTIONPARAM.num_visualstyles [BL] %u != %u", assocasmbodyactionparam->num_visualstyles, num_visualstyles);
+    num_visualstyles++;
+    if (dwg_dynapi_entity_set_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "num_visualstyles", &num_visualstyles, 0)
+        && num_visualstyles == assocasmbodyactionparam->num_visualstyles)
+      pass ();
+    else
+      fail ("ASSOCASMBODYACTIONPARAM.num_visualstyles [BL] set+1 %u != %u", assocasmbodyactionparam->num_visualstyles, num_visualstyles);
+    assocasmbodyactionparam->num_visualstyles--;
   }
   {
     BITCODE_BL num_wires;
@@ -33348,6 +33634,16 @@ static int test_ASSOCASMBODYACTIONPARAM (const Dwg_Object *obj)
     else
       fail ("ASSOCASMBODYACTIONPARAM.version [BS] set+1 %hu != %hu", assocasmbodyactionparam->version, version);
     assocasmbodyactionparam->version--;
+  }
+  {
+    Dwg_3DSOLID_visualstyle* visualstyles;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "num_visualstyles", &count, NULL)
+        && dwg_dynapi_entity_value (assocasmbodyactionparam, "ASSOCASMBODYACTIONPARAM", "visualstyles", &visualstyles, NULL)
+        && visualstyles == assocasmbodyactionparam->visualstyles)
+      pass ();
+    else
+      fail ("ASSOCASMBODYACTIONPARAM.visualstyles [Dwg_3DSOLID_visualstyle*] * %u num_visualstyles", count);
   }
   {
     BITCODE_B wireframe_data_present;
@@ -71322,6 +71618,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_3DSOLID_silhouette): %d != "
                "dwg_dynapi_fields_size (\"3DSOLID_silhouette\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_3DSOLID_visualstyle);
+  size2 = dwg_dynapi_fields_size ("3DSOLID_visualstyle");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_3DSOLID_visualstyle): %d != "
+               "dwg_dynapi_fields_size (\"3DSOLID_visualstyle\"): %d\n",
                size1, size2);
       error++;
     }

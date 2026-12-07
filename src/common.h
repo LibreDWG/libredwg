@@ -795,4 +795,16 @@ EXPORT bool dwg_is_valid_tag (const char *tag) __nonnull_all;
 bool dwg_has_eed_appid (Dwg_Object_Object *restrict obj,
                         const BITCODE_RLL absref) __nonnull_all;
 
+/* The sweep and path entity of an ACSH_SWEEP_CLASS or ACSH_EXTRUSION_CLASS
+   by its class id: a curve is stored with its size in bits and its data,
+   any other entity (not 0) with its ACIS. */
+#define ACSH_IS_CURVE(type)                                                   \
+  ((type) == 17 || (type) == 18 || (type) == 19 || (type) == 27              \
+   || (type) == 28 || (type) == 31 || (type) == 32 || (type) == 35           \
+   || (type) == 36 || (type) == 40 || (type) == 41 || (type) == 77           \
+   || (type) == 501)
+/* A field of the ACIS of the sweep entity (path 0) or the path entity (1) */
+#define ACSH_ACIS(_o, path, field)                                            \
+  (*((path) ? &(_o)->shsw_path_##field : &(_o)->shsw_##field))
+
 #endif // ifndef COMMON_H
