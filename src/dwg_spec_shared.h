@@ -807,7 +807,8 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
    || obj->fixedtype == DWG_TYPE_REVOLVEDSURFACE                              \
    || obj->fixedtype == DWG_TYPE_SWEPTSURFACE                                 \
    || obj->fixedtype == DWG_TYPE_NURBSURFACE                                  \
-   || obj->fixedtype == DWG_TYPE_PLANESURFACE)
+   || obj->fixedtype == DWG_TYPE_PLANESURFACE                                 \
+   || obj->fixedtype == DWG_TYPE_SURFACE)
 #define SOLID_SURFACE_R2013 (dat->version >= R_2013b && SOLID_SURFACE)
 
 /* COMMON_3DSOLID: JSON has [0,0] for no history handle. The encoder makes it

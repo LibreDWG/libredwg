@@ -559,12 +559,14 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCBENDTABLEACTIONBODY,
   DWG_TYPE_ASSOCBLENDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCCOMPOUNDACTIONPARAM,
+  DWG_TYPE_ASSOCCOORDSYSTEMACTIONPARAM,
   DWG_TYPE_ASSOCDEPENDENCY,
   DWG_TYPE_ASSOCDIMDEPENDENCYBODY,
   DWG_TYPE_ASSOCEDGEACTIONPARAM,
   DWG_TYPE_ASSOCEDGECHAMFERACTIONBODY,
   DWG_TYPE_ASSOCEDGEFILLETACTIONBODY,
   DWG_TYPE_ASSOCEXTENDSURFACEACTIONBODY,
+  DWG_TYPE_ASSOCEXTERNALPERSSUBENTIDHOLDER,
   DWG_TYPE_ASSOCEXTRUDEDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCFACEACTIONPARAM,
   DWG_TYPE_ASSOCFDMLEADERACTIONBODY,
@@ -589,6 +591,8 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCREVOLVEDSURFACEACTIONBODY,
   DWG_TYPE_ASSOCROTATEDDIMACTIONBODY,
   DWG_TYPE_ASSOCSWEPTSURFACEACTIONBODY,
+  DWG_TYPE_ASSOCTRIMMINGBODYACTIONPARAM,
+  DWG_TYPE_ASSOCTRIMMINGPATHACTIONPARAM,
   DWG_TYPE_ASSOCTRIMSURFACEACTIONBODY,
   DWG_TYPE_ASSOCVALUEDEPENDENCY,
   DWG_TYPE_ASSOCVARIABLE,
@@ -599,6 +603,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_ASSOCVIEWREPACTIONPARAM,
   DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM,
   DWG_TYPE_ASSOCVIEWREPHATCHMANAGER,
+  DWG_TYPE_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER,
   DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM,
   DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM,
   DWG_TYPE_BASEPOINTPARAMETERENTITY,
@@ -653,6 +658,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_DATALINK,
   DWG_TYPE_DATATABLE,
   DWG_TYPE_DBCOLOR,
+  DWG_TYPE_DETAILBOUNDARY,
   DWG_TYPE_DETAILVIEWSTYLE,
   DWG_TYPE_DGNDEFINITION,
   DWG_TYPE_DGNUNDERLAY,
@@ -675,6 +681,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_FLIPACTIONENTITY, // AcDbBlockFlipActionEntity,
   DWG_TYPE_FUSIONBULLETIN,
   DWG_TYPE_GEODATA,
+  DWG_TYPE_GEOMAPDEF,
   DWG_TYPE_GEOMAPIMAGE,
   DWG_TYPE_GEOPOSITIONMARKER,
   DWG_TYPE_GRADIENT_BACKGROUND,
@@ -754,6 +761,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_RTEXT,
   DWG_TYPE_SCALE,
   DWG_TYPE_SCALEACTIONENTITY,
+  DWG_TYPE_SECTIONLINE,
   DWG_TYPE_SECTIONOBJECT,
   DWG_TYPE_SECTIONVIEWSTYLE,
   DWG_TYPE_SECTION_MANAGER,
@@ -768,6 +776,7 @@ typedef enum DWG_OBJECT_TYPE
   DWG_TYPE_STRETCHACTIONENTITY,
   DWG_TYPE_SUN,
   DWG_TYPE_SUNSTUDY,
+  DWG_TYPE_SURFACE,
   DWG_TYPE_SWEPTSURFACE,
   DWG_TYPE_SYMODELSPACEVIEWSELSET,
   DWG_TYPE_SYNERGYBULLETIN,
@@ -3094,10 +3103,14 @@ typedef struct _dwg_entity_INSERT
   BITCODE_RD  col_spacing;
   BITCODE_RD  row_spacing;
   BITCODE_TV  block_name; /* pre-R2.0 */
-  BITCODE_H   viewport;   /* only with an ACIDBLOCKREFERENCE */
+  BITCODE_H   viewport;   /* only with an ACIDBLOCKREFERENCE, or the
+                             owner_viewport_id of a VIEWREPBLOCKREFERENCE */
 } Dwg_Entity_INSERT;
 /* Inventor's AcIdBlockReference. An INSERT with the viewport of its view */
 typedef struct _dwg_entity_INSERT Dwg_Entity_ACIDBLOCKREFERENCE;
+/* AcDbViewRepBlockReference. An INSERT with the viewport of its view rep,
+   DXF 330 */
+typedef struct _dwg_entity_INSERT Dwg_Entity_VIEWREPBLOCKREFERENCE;
 
 /**
  MINSERT (8) entity
@@ -6913,6 +6926,17 @@ typedef struct _dwg_entity_PLANESURFACE
 } Dwg_Entity_PLANESURFACE;
 
 /**
+ Entity SURFACE (varies), a plain AcDbSurface
+*/
+typedef struct _dwg_entity_SURFACE
+{
+  struct _dwg_object_entity *parent;
+  _3DSOLID_FIELDS;
+  BITCODE_BS u_isolines;         /*!< DXF 71 */
+  BITCODE_BS v_isolines;         /*!< DXF 72 */
+} Dwg_Entity_SURFACE;
+
+/**
  Entity REVOLVEDSURFACE (varies)
 */
 typedef struct _dwg_entity_REVOLVEDSURFACE
@@ -7816,6 +7840,22 @@ typedef struct _dwg_object_ASSOCCOMPOUNDACTIONPARAM
   ASSOCCOMPOUNDACTIONPARAM_fields;
 } Dwg_Object_ASSOCCOMPOUNDACTIONPARAM;
 
+typedef struct _dwg_object_ASSOCCOORDSYSTEMACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONPARAM_fields;
+  ASSOCCOMPOUNDACTIONPARAM_fields;
+  /* AcDbAssocCoordSystemActionParam */
+  BITCODE_BS class_version;             /*!< DXF 90 */
+  /* the matrices only when they are not the identity. not in the DXF */
+  BITCODE_B has_coord_system;           /*!< DXF 0 */
+  BITCODE_BD *coord_system;             /*!< DXF 0, a 4x4 matrix */
+  BITCODE_B has_evaluated_coord_system; /*!< DXF 0 */
+  BITCODE_BD *evaluated_coord_system;   /*!< DXF 0, a 4x4 matrix */
+  BITCODE_B has_object_coord_system;    /*!< DXF 0 */
+  BITCODE_BD *object_coord_system;      /*!< DXF 0, a 4x4 matrix */
+} Dwg_Object_ASSOCCOORDSYSTEMACTIONPARAM;
+
 typedef struct _dwg_object_ASSOCOBJECTACTIONPARAM
 {
   struct _dwg_object_object *parent;
@@ -7879,6 +7919,24 @@ typedef struct _dwg_object_ASSOCFACEACTIONPARAM
   BITCODE_BL index;
 } Dwg_Object_ASSOCFACEACTIONPARAM;
 
+typedef struct _dwg_object_ASSOCTRIMMINGBODYACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONPARAM_fields;
+  /* AcDbAssocSingleDependencyActionParam */
+  BITCODE_BL asdap_class_version; /*!< DXF 90 */
+  BITCODE_H dep;                  /*!< DXF 330 */
+  /* AcDbAssocAsmBodyActionParam */
+  BITCODE_BS abap_class_version;  /*!< DXF 90 */
+  BITCODE_B has_body;             /*!< DXF 290 */
+  /* AcDbAssocFaceActionParam */
+  BITCODE_BS afap_class_version;  /*!< DXF 90 */
+  BITCODE_BL index;               /*!< DXF 90 */
+  /* AcDbAssocTrimmingBodyActionParam */
+  BITCODE_BS class_version;       /*!< DXF 90 */
+  BITCODE_RC relation;            /*!< DXF 280 */
+} Dwg_Object_ASSOCTRIMMINGBODYACTIONPARAM;
+
 typedef struct _dwg_object_ASSOCPATHACTIONPARAM
 {
   struct _dwg_object_object *parent;
@@ -7887,6 +7945,19 @@ typedef struct _dwg_object_ASSOCPATHACTIONPARAM
   /* AcDbAssocPathActionParam */
   BITCODE_BL apap_version;	/*!< DXF 90 */
 } Dwg_Object_ASSOCPATHACTIONPARAM;
+
+typedef struct _dwg_object_ASSOCTRIMMINGPATHACTIONPARAM
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONPARAM_fields;
+  ASSOCCOMPOUNDACTIONPARAM_fields;
+  /* AcDbAssocPathActionParam */
+  BITCODE_BL apap_version;  /*!< DXF 90 */
+  /* AcDbAssocTrimmingPathActionParam */
+  BITCODE_BS class_version; /*!< DXF 90 */
+  BITCODE_3BD proj_vector;  /*!< DXF 10 */
+  BITCODE_RC relation;      /*!< DXF 90 */
+} Dwg_Object_ASSOCTRIMMINGPATHACTIONPARAM;
 
 typedef struct _dwg_object_ASSOCVERTEXACTIONPARAM
 {
@@ -7995,6 +8066,56 @@ typedef struct _dwg_object_ASSOCPLANESURFACEACTIONBODY
   // AcDbAssocPlaneSurfaceActionBody
   BITCODE_BL class_version;       /*!< DXF 90  */
 } Dwg_Object_ASSOCPLANESURFACEACTIONBODY;
+
+typedef struct _dwg_object_ASSOCBOOLOPERACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONBODY_fields;
+  // AcDbAssocBoolOperActionBody
+  BITCODE_BS class_version;  /*!< DXF 90 */
+  BITCODE_BL bool_oper_type; /*!< DXF 90 */
+  BITCODE_BL num_set0;       /*!< DXF 90, the number of ids of the first
+                                  operand set. no accessor name */
+  BITCODE_BL num_set1;       /*!< DXF 90, the number of ids of the second
+                                  operand set. no accessor name */
+} Dwg_Object_ASSOCBOOLOPERACTIONBODY;
+
+/* Without DXF groups of its own */
+typedef struct _dwg_object_ASSOCPOSITIONENTITYACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONBODY_fields;
+  // AcDbAssocPositionEntityActionBody
+  BITCODE_BS class_version;              /*!< DXF 0 */
+  BITCODE_BL num_positioned_entity_deps; /*!< DXF 0 */
+  BITCODE_H *positioned_entity_deps;     /*!< DXF 0 */
+  BITCODE_B is_mirror;                   /*!< DXF 0 */
+} Dwg_Object_ASSOCPOSITIONENTITYACTIONBODY;
+
+/* Without DXF groups of its own */
+typedef struct _dwg_object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONBODY_fields;
+  // the level of the AcDbAssocPositionEntityActionBody
+  BITCODE_BS position_version;           /*!< DXF 0 */
+  BITCODE_BL num_positioned_entity_deps; /*!< DXF 0 */
+  BITCODE_H *positioned_entity_deps;     /*!< DXF 0 */
+  BITCODE_B is_mirror;                   /*!< DXF 0 */
+  // AcDbAssocCloneAndPositionEntityActionBody
+  BITCODE_BS class_version;              /*!< DXF 0 */
+  BITCODE_BL num_source_entity_deps;     /*!< DXF 0 */
+  BITCODE_H *source_entity_deps;         /*!< DXF 0 */
+} Dwg_Object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY;
+
+/* dxfname: ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY, sic */
+typedef struct _dwg_object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTIONBODY_fields;
+  // AcDbAssocImpliedSurfaceOrSolidActionBody
+  BITCODE_BS class_version; /*!< DXF 90 */
+} Dwg_Object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY;
 
 typedef struct _dwg_object_ASSOCLOFTEDSURFACEACTIONBODY
 {
@@ -9060,6 +9181,302 @@ typedef struct _dwg_object_SYMODELSPACEVIEWSELSET
   BITCODE_BL num_selected_obj_ids; /*!< DXF 90 */
   BITCODE_H *selected_obj_ids;     /*!< DXF 330 */
 } Dwg_Object_SYMODELSPACEVIEWSELSET;
+
+/* A view entity of an edge. AcDbEdgeRep */
+typedef struct _dwg_VIEWREP_edgeentity
+{
+  struct _dwg_VIEWREP_edgerep *parent;
+  BITCODE_H entity; /*!< DXF 330 */
+  BITCODE_B flag;   /*!< DXF 290, an edge segment. no accessor name */
+} Dwg_VIEWREP_edgeentity;
+
+/* A pair of the ThreadInfo of an edge. no accessor names */
+typedef struct _dwg_VIEWREP_threadpair
+{
+  struct _dwg_VIEWREP_edgerep *parent;
+  BITCODE_BL first;  /*!< DXF 90 */
+  BITCODE_BL second; /*!< DXF 90 */
+} Dwg_VIEWREP_threadpair;
+
+/* AcDbEdgeRep, with its optional ThreadInfo */
+typedef struct _dwg_VIEWREP_edgerep
+{
+  struct _dwg_VIEWREP_featurerep *parent;
+  BITCODE_BL id;                /*!< DXF 90, the key of the edge */
+  BITCODE_BL edge_type;         /*!< DXF 90 */
+  BITCODE_BL num_view_entities; /*!< DXF 90 */
+  Dwg_VIEWREP_edgeentity *view_entities;
+  BITCODE_BL edge_feature_type; /*!< DXF 90, flags */
+  BITCODE_B has_full_edge_curve; /*!< DXF 290. the curve is unknown */
+  BITCODE_B has_thread_info;    /*!< DXF 290 */
+  BITCODE_BL thread_id;         /*!< DXF 90. no accessor name */
+  BITCODE_BL num_thread_pairs;  /*!< DXF 90 */
+  Dwg_VIEWREP_threadpair *thread_pairs;
+  BITCODE_3BD thread_point;     /*!< DXF 10. no accessor name */
+  BITCODE_3BD thread_direction; /*!< DXF 10. no accessor name */
+} Dwg_VIEWREP_edgerep;
+
+/* AcDbFeatureRep */
+typedef struct _dwg_VIEWREP_featurerep
+{
+  struct _dwg_VIEWREP_bodyinstancerep *parent;
+  BITCODE_BL id;            /*!< DXF 90, the key of the feature */
+  BITCODE_BL num_edge_reps; /*!< DXF 90 */
+  Dwg_VIEWREP_edgerep *edge_reps;
+} Dwg_VIEWREP_featurerep;
+
+/* AcDbBodyInstanceRep, of the AcDbViewRepLogical */
+typedef struct _dwg_VIEWREP_bodyinstancerep
+{
+  struct _dwg_object_VIEWREP *parent;
+  BITCODE_BLL id;              /*!< DXF 160, or 91 and 92. the key */
+  BITCODE_BL guid_data1;       /*!< DXF 90 */
+  BITCODE_BS guid_data2;       /*!< DXF 70 */
+  BITCODE_BS guid_data3;       /*!< DXF 70 */
+  BITCODE_RC guid_data4[8];    /*!< DXF 280 */
+  BITCODE_RC flags;            /*!< DXF 280 */
+  BITCODE_BD *transform;       /*!< DXF 40, a 4x4 matrix. no accessor name */
+  BITCODE_BL num_occ_path;     /*!< DXF 90 */
+  BITCODE_BLL *occ_path;       /*!< DXF 160, or 91 and 92 */
+  BITCODE_BL num_feature_reps; /*!< DXF 90 */
+  Dwg_VIEWREP_featurerep *feature_reps;
+} Dwg_VIEWREP_bodyinstancerep;
+
+/* AcRxSketchObject: AcRxFreeSketch, AcRxSectionSketch or AcRxDetailSketch */
+typedef struct _dwg_VIEWREP_sketch
+{
+  struct _dwg_object_VIEWREP *parent;
+  BITCODE_T classname;            /*!< DXF 1 */
+  BITCODE_BS sketch_tag;          /*!< DXF 70 */
+  /* not with an AcRxFreeSketch */
+  BITCODE_H symbol_obj_id;        /*!< DXF 330 */
+  BITCODE_H child_view_id;        /*!< DXF 330 */
+  BITCODE_H definition_entity_id; /*!< DXF 330 */
+} Dwg_VIEWREP_sketch;
+
+/* A body of the AcDbViewRepBodyManager. no accessor names */
+typedef struct _dwg_VIEWREP_bodyref
+{
+  struct _dwg_object_VIEWREP *parent;
+  BITCODE_BLL id; /*!< DXF 160, or 91 and 92 */
+  BITCODE_H ref;  /*!< DXF 330 */
+} Dwg_VIEWREP_bodyref;
+
+/* A body override of the AcDbViewRepBodyManager. no accessor names */
+typedef struct _dwg_VIEWREP_bodyoverride
+{
+  struct _dwg_object_VIEWREP *parent;
+  BITCODE_BLL id;          /*!< DXF 160, or 91 and 92 */
+  BITCODE_BL flags;        /*!< DXF 90 */
+  BITCODE_BL num_occ_path; /*!< DXF 90 */
+  BITCODE_BLL *occ_path;   /*!< DXF 160, or 91 and 92 */
+  BITCODE_B has_object;    /*!< DXF 290, of the AcDbCompoundObjectId. With
+                                an object it is unknown */
+} Dwg_VIEWREP_bodyoverride;
+
+/**
+ Class ACDBVIEWREP, AcDbViewRep (varies)
+ With the optional AcDbViewRepLogical, AcRxSketchManager and
+ AcDbViewRepBodyManager.
+ */
+typedef struct _dwg_object_VIEWREP
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BS class_version;            /*!< DXF 90, 0 or 1 */
+  BITCODE_BL view_type;                /*!< DXF 90, the view type and the
+                                            orient type */
+  BITCODE_BL inherit_view_style;       /*!< DXF 90, flags */
+  BITCODE_BL reference_edge_line_type; /*!< DXF 90 */
+  BITCODE_BL automatic_scale;          /*!< DXF 90, flags */
+  BITCODE_T label;                     /*!< DXF 1 */
+  BITCODE_BL dpi_resolution_type;      /*!< DXF 90 */
+  BITCODE_BL projection_type;          /*!< DXF 90 */
+  BITCODE_T design_view;               /*!< DXF 1 */
+  BITCODE_BLL inventor_drawing_view_id; /*!< DXF 160, or 91 and 92 */
+  /* AcDbViewRepLogical */
+  BITCODE_B has_logical;               /*!< DXF 290 */
+  BITCODE_BL num_body_instance_reps;   /*!< DXF 90 */
+  Dwg_VIEWREP_bodyinstancerep *body_instance_reps;
+  BITCODE_H view_block_reference;      /*!< DXF 330 */
+  BITCODE_H view_border_id;            /*!< DXF 330 */
+  BITCODE_H source_id;                 /*!< DXF 340 */
+  BITCODE_H orientation_id;            /*!< DXF 360 */
+  BITCODE_H orientation_def_id;        /*!< DXF 360 */
+  BITCODE_H image_entity_id;           /*!< DXF 330 */
+  BITCODE_H image_viewport_id;         /*!< DXF 330 */
+  BITCODE_2RD local_view_base_point;   /*!< DXF 10 */
+  BITCODE_BD local_rotation_angle;     /*!< DXF 40 */
+  /* since class_version 1 */
+  BITCODE_H sel_set_obj_id;            /*!< DXF 340 */
+  /* AcRxSketchManager */
+  BITCODE_B has_sketch_manager;        /*!< DXF 290 */
+  BITCODE_BS last_sketch_tag;          /*!< DXF 70. no accessor name */
+  BITCODE_H sketch_owning_view_rep;    /*!< DXF 330 */
+  BITCODE_H sketch_block_reference;    /*!< DXF 330 */
+  BITCODE_BL num_sketches;             /*!< DXF 90 */
+  Dwg_VIEWREP_sketch *sketches;
+  BITCODE_BL num_cut_definitions;      /*!< DXF 90 */
+  BITCODE_H *cut_definitions;          /*!< DXF 360 */
+  /* AcDbViewRepBodyManager */
+  BITCODE_B has_body_manager;          /*!< DXF 290 */
+  BITCODE_H body_manager_id;           /*!< DXF 330. no accessor name */
+  BITCODE_BL num_bodies;               /*!< DXF 90 */
+  Dwg_VIEWREP_bodyref *bodies;
+  BITCODE_BL num_body_overrides;       /*!< DXF 90 */
+  Dwg_VIEWREP_bodyoverride *body_overrides;
+  BITCODE_H view_style_id;             /*!< DXF 340 */
+} Dwg_Object_VIEWREP;
+
+/* The level of the AcDbViewSymbol, the parent of the SECTIONLINE and
+   DETAILBOUNDARY */
+#define VIEWSYMBOL_fields                                                     \
+  BITCODE_BS vs_class_version; /*!< DXF 70 */                                 \
+  BITCODE_H symbol_style_id;   /*!< DXF 340 */                                \
+  BITCODE_BD scale;            /*!< DXF 40 */                                 \
+  BITCODE_H owning_view_rep;   /*!< DXF 330 */                                \
+  BITCODE_BS sketch_tag        /*!< DXF 70 */
+
+/**
+ Entity SECTIONLINE, AcDbSectionSymbol (varies)
+ The section points (AcDbSectionLineVertexData) are unknown.
+ */
+typedef struct _dwg_entity_SECTIONLINE
+{
+  struct _dwg_object_entity *parent;
+  VIEWSYMBOL_fields;
+  BITCODE_BS class_version;      /*!< DXF 70 */
+  BITCODE_BL flags;              /*!< DXF 90, 1: half section,
+                                      2: view direction left */
+  BITCODE_BL unknown_54;         /*!< DXF 90. no accessor name */
+  BITCODE_BL num_section_points; /*!< DXF 90 */
+} Dwg_Entity_SECTIONLINE;
+
+/**
+ Entity DETAILBOUNDARY, AcDbDetailSymbol (varies)
+ The vertices (AcDbSymbolVertexData) are unknown.
+ */
+typedef struct _dwg_entity_DETAILBOUNDARY
+{
+  struct _dwg_object_entity *parent;
+  VIEWSYMBOL_fields;
+  BITCODE_BS class_version;         /*!< DXF 70, 0 or 1 */
+  BITCODE_RC model_edge_type;       /*!< DXF 280 */
+  BITCODE_RC boundary_type;         /*!< DXF 280, 0 circular, 1 rectangular,
+                                         2 custom */
+  BITCODE_3BD origin;               /*!< DXF 10 */
+  BITCODE_2RD boundary_size;        /*!< DXF 10 */
+  BITCODE_T identifier;             /*!< DXF 1 */
+  BITCODE_BL overridden_properties; /*!< DXF 90, 1: model edge,
+                                         2: identifier position */
+  BITCODE_3BD model_edge_origin;    /*!< DXF 10 */
+  BITCODE_BD detail_view_scale;     /*!< DXF 40 */
+  BITCODE_BD owning_view_scale;     /*!< DXF 40 */
+  BITCODE_3BD unknown_50;           /*!< DXF 10. no accessor name */
+  BITCODE_3BD model_edge_direction; /*!< DXF 10 */
+  BITCODE_BL num_vertices;          /*!< DXF 90, since class_version 1 */
+} Dwg_Entity_DETAILBOUNDARY;
+
+/**
+ Class ACDBASSOCINVENTORPERSSUBENTIDMANAGER (varies)
+ */
+typedef struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BS class_version; /*!< DXF 90 */
+  BITCODE_H view_rep_id;    /*!< DXF 330 */
+  BITCODE_BLL body_id;      /*!< DXF 160, or 91 and 92 */
+} Dwg_Object_ASSOCINVENTORPERSSUBENTIDMANAGER;
+
+/**
+ Entity ACDBASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER (varies)
+ As the ASSOCINVENTORPERSSUBENTIDMANAGER, and the AcDbRevisionGuid.
+ */
+typedef struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_BS class_version;          /*!< DXF 90 */
+  BITCODE_H ref;                     /*!< DXF 330. no accessor name */
+  BITCODE_BLL id;                    /*!< DXF 160, or 91 and 92. no accessor
+                                          name */
+  BITCODE_BL revision_guid_data1;    /*!< DXF 90 */
+  BITCODE_BS revision_guid_data2;    /*!< DXF 70 */
+  BITCODE_BS revision_guid_data3;    /*!< DXF 70 */
+  BITCODE_RC revision_guid_data4[8]; /*!< DXF 280 */
+} Dwg_Entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER;
+
+/**
+ Entity ACDBASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER (varies)
+ Only up to the sources, when there are any. The trailing graph of the
+ pers subent ids is unknown.
+ */
+typedef struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_BS class_version;          /*!< DXF 90, 0 or 1 */
+  BITCODE_BL num_sources;            /*!< DXF 90 */
+  BITCODE_BL current_source_id;      /*!< DXF 90 */
+  BITCODE_H projection_provider;     /*!< DXF 330 */
+  BITCODE_BL revision_guid_data1;    /*!< DXF 90 */
+  BITCODE_BS revision_guid_data2;    /*!< DXF 70 */
+  BITCODE_BS revision_guid_data3;    /*!< DXF 70 */
+  BITCODE_RC revision_guid_data4[8]; /*!< DXF 280 */
+  /* the matrices only when they are not the identity */
+  BITCODE_B has_transform3d;         /*!< DXF 290 */
+  BITCODE_BD *transform3d;           /*!< DXF 40, a 4x4 matrix */
+  BITCODE_B has_transform;           /*!< DXF 290 */
+  BITCODE_BD *transform;             /*!< DXF 40, a 4x4 matrix */
+} Dwg_Entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER;
+
+/**
+ Entity ACDBASSOCEXTERNALPERSSUBENTIDHOLDER (varies)
+ The trailing AcDbAssocSubentIdTable, a graph, is unknown.
+ */
+typedef struct _dwg_entity_ASSOCEXTERNALPERSSUBENTIDHOLDER
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_BS class_version;          /*!< DXF 90 */
+  BITCODE_H manager;                 /*!< DXF 360 */
+  BITCODE_BL revision_guid_data1;    /*!< DXF 90 */
+  BITCODE_BS revision_guid_data2;    /*!< DXF 70 */
+  BITCODE_BS revision_guid_data3;    /*!< DXF 70 */
+  BITCODE_RC revision_guid_data4[8]; /*!< DXF 280 */
+  /* the matrix only when it is not the identity */
+  BITCODE_B has_transform;           /*!< DXF 290 */
+  BITCODE_BD *transform;             /*!< DXF 40, a 4x4 matrix */
+} Dwg_Entity_ASSOCEXTERNALPERSSUBENTIDHOLDER;
+
+/**
+ Class ACDBIDWSTREAM, AcDbIdwStream (varies)
+ A stream of the storage of the drawing, as the ACIDSTREAM.
+ */
+typedef struct _dwg_object_IDWSTREAM
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BL class_version; /*!< DXF 90, 1 */
+  BITCODE_BL data_size;     /*!< DXF 90 */
+  BITCODE_TF data;          /*!< DXF 310 */
+} Dwg_Object_IDWSTREAM;
+
+/**
+ Class ACDBIDWVERSION, AcDbIdwVersion (varies)
+ The SY_IDW_VERSION of the NOD, as the ACIDVERSION.
+ */
+typedef struct _dwg_object_IDWVERSION
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BL version; /*!< DXF 90, 1 */
+} Dwg_Object_IDWVERSION;
+
+/**
+ Class AcDbGeoMapDef (varies)
+ The definition of a GEOMAPIMAGE. Without the fields of the IMAGEDEF.
+ */
+typedef struct _dwg_object_GEOMAPDEF
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BS class_version; /*!< DXF 70 */
+  BITCODE_H geomap;         /*!< DXF 330, the GEOMAPIMAGE */
+} Dwg_Object_GEOMAPDEF;
 
 /**
  Class ACDBCURVEPATH (varies)
@@ -11355,6 +11772,11 @@ typedef struct _dwg_object_entity
     Dwg_Entity_WIPEOUT *WIPEOUT;
     /* unstable */
     Dwg_Entity_ACIDCOMPLEXENTITY *ACIDCOMPLEXENTITY;
+    Dwg_Entity_ACIDVIEWARC *ACIDVIEWARC;
+    Dwg_Entity_ACIDVIEWCIRCLE *ACIDVIEWCIRCLE;
+    Dwg_Entity_ACIDVIEWELLIPSE *ACIDVIEWELLIPSE;
+    Dwg_Entity_ACIDVIEWLINE *ACIDVIEWLINE;
+    Dwg_Entity_ACIDVIEWSPLINE *ACIDVIEWSPLINE;
     Dwg_Entity_ACMBALLOON *ACMBALLOON;
     Dwg_Entity_ACMPARTLIST *ACMPARTLIST;
     Dwg_Entity_ACMSURFSYM *ACMSURFSYM;
@@ -11374,6 +11796,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_POINTCLOUDEX *POINTCLOUDEX;
     Dwg_Entity_REVOLVEDSURFACE *REVOLVEDSURFACE;
     Dwg_Entity_STDPART2D *STDPART2D;
+    Dwg_Entity_SURFACE *SURFACE;
     Dwg_Entity_SWEPTSURFACE *SWEPTSURFACE;
     /* debugging */
       Dwg_Entity_ACAMCOMPENT *ACAMCOMPENT;
@@ -11621,7 +12044,11 @@ typedef struct _dwg_object_entity
       Dwg_Entity_AMGCAMSYMFLATCAM *AMGCAMSYMFLATCAM;
       Dwg_Entity_AMGCAMSYMFOLLOWER *AMGCAMSYMFOLLOWER;
       Dwg_Entity_AMGCAMSYMTABLE *AMGCAMSYMTABLE;
+      Dwg_Entity_ASSOCEXTERNALPERSSUBENTIDHOLDER *ASSOCEXTERNALPERSSUBENTIDHOLDER;
+      Dwg_Entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER *ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER;
+      Dwg_Entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER *ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER;
       Dwg_Entity_BASEPOINTPARAMETERENTITY *BASEPOINTPARAMETERENTITY;
+      Dwg_Entity_DETAILBOUNDARY *DETAILBOUNDARY;
       Dwg_Entity_DRAWINGVIEW *DRAWINGVIEW;
       Dwg_Entity_FLIPGRIPENTITY *FLIPGRIPENTITY;
       Dwg_Entity_FLIPPARAMETERENTITY *FLIPPARAMETERENTITY;
@@ -11636,6 +12063,8 @@ typedef struct _dwg_object_entity
       Dwg_Entity_ROTATIONGRIPENTITY *ROTATIONGRIPENTITY;
       Dwg_Entity_ROTATIONPARAMETERENTITY *ROTATIONPARAMETERENTITY;
       Dwg_Entity_RTEXT *RTEXT;
+      Dwg_Entity_SECTIONLINE *SECTIONLINE;
+      Dwg_Entity_VIEWREPBLOCKREFERENCE *VIEWREPBLOCKREFERENCE;
       Dwg_Entity_VIEWREPIMAGE *VIEWREPIMAGE;
       Dwg_Entity_VISIBILITYGRIPENTITY *VISIBILITYGRIPENTITY;
       Dwg_Entity_VISIBILITYPARAMETERENTITY *VISIBILITYPARAMETERENTITY;
@@ -12534,12 +12963,17 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCARRAYACTIONBODY *ASSOCARRAYACTIONBODY;
     Dwg_Object_ASSOCASMBODYACTIONPARAM *ASSOCASMBODYACTIONPARAM;
     Dwg_Object_ASSOCBLENDSURFACEACTIONBODY *ASSOCBLENDSURFACEACTIONBODY;
+    Dwg_Object_ASSOCBOOLOPERACTIONBODY *ASSOCBOOLOPERACTIONBODY;
+    Dwg_Object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY *ASSOCCLONEANDPOSITIONENTITYACTIONBODY;
     Dwg_Object_ASSOCCOMPOUNDACTIONPARAM *ASSOCCOMPOUNDACTIONPARAM;
+    Dwg_Object_ASSOCCOORDSYSTEMACTIONPARAM *ASSOCCOORDSYSTEMACTIONPARAM;
     Dwg_Object_ASSOCEDGEACTIONPARAM *ASSOCEDGEACTIONPARAM;
     Dwg_Object_ASSOCEXTENDSURFACEACTIONBODY *ASSOCEXTENDSURFACEACTIONBODY;
     Dwg_Object_ASSOCEXTRUDEDSURFACEACTIONBODY *ASSOCEXTRUDEDSURFACEACTIONBODY;
     Dwg_Object_ASSOCFACEACTIONPARAM *ASSOCFACEACTIONPARAM;
     Dwg_Object_ASSOCFILLETSURFACEACTIONBODY *ASSOCFILLETSURFACEACTIONBODY;
+    Dwg_Object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY *ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY;
+    Dwg_Object_ASSOCINVENTORPERSSUBENTIDMANAGER *ASSOCINVENTORPERSSUBENTIDMANAGER;
     Dwg_Object_ASSOCLOFTEDSURFACEACTIONBODY *ASSOCLOFTEDSURFACEACTIONBODY;
     Dwg_Object_ASSOCNETWORKSURFACEACTIONBODY *ASSOCNETWORKSURFACEACTIONBODY;
     Dwg_Object_ASSOCOBJECTACTIONPARAM *ASSOCOBJECTACTIONPARAM;
@@ -12550,8 +12984,11 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCPERSSUBENTMANAGER *ASSOCPERSSUBENTMANAGER;
     Dwg_Object_ASSOCPLANESURFACEACTIONBODY *ASSOCPLANESURFACEACTIONBODY;
     Dwg_Object_ASSOCPOINTREFACTIONPARAM *ASSOCPOINTREFACTIONPARAM;
+    Dwg_Object_ASSOCPOSITIONENTITYACTIONBODY *ASSOCPOSITIONENTITYACTIONBODY;
     Dwg_Object_ASSOCREVOLVEDSURFACEACTIONBODY *ASSOCREVOLVEDSURFACEACTIONBODY;
     Dwg_Object_ASSOCSWEPTSURFACEACTIONBODY *ASSOCSWEPTSURFACEACTIONBODY;
+    Dwg_Object_ASSOCTRIMMINGBODYACTIONPARAM *ASSOCTRIMMINGBODYACTIONPARAM;
+    Dwg_Object_ASSOCTRIMMINGPATHACTIONPARAM *ASSOCTRIMMINGPATHACTIONPARAM;
     Dwg_Object_ASSOCTRIMSURFACEACTIONBODY *ASSOCTRIMSURFACEACTIONBODY;
     Dwg_Object_ASSOCVERTEXACTIONPARAM *ASSOCVERTEXACTIONPARAM;
     Dwg_Object_BLOCKALIGNEDCONSTRAINTPARAMETER *BLOCKALIGNEDCONSTRAINTPARAMETER;
@@ -12581,9 +13018,12 @@ typedef struct _dwg_object_object
     Dwg_Object_DBCOLOR *DBCOLOR;
     Dwg_Object_DYNAMICBLOCKPROXYNODE *DYNAMICBLOCKPROXYNODE;
     Dwg_Object_FCFOBJECTCONTEXTDATA *FCFOBJECTCONTEXTDATA;
+    Dwg_Object_GEOMAPDEF *GEOMAPDEF;
     Dwg_Object_GRADIENT_BACKGROUND *GRADIENT_BACKGROUND;
     Dwg_Object_GROUND_PLANE_BACKGROUND *GROUND_PLANE_BACKGROUND;
     Dwg_Object_IBL_BACKGROUND *IBL_BACKGROUND;
+    Dwg_Object_IDWSTREAM *IDWSTREAM;
+    Dwg_Object_IDWVERSION *IDWVERSION;
     Dwg_Object_IMAGE_BACKGROUND *IMAGE_BACKGROUND;
     Dwg_Object_LIGHTLIST *LIGHTLIST;
     Dwg_Object_MENTALRAYRENDERSETTINGS *MENTALRAYRENDERSETTINGS;
@@ -12996,6 +13436,7 @@ typedef struct _dwg_object_object
     Dwg_Object_SYNERGYMAPPINGS *SYNERGYMAPPINGS;
     Dwg_Object_SYSTEM_VAR_BASE *SYSTEM_VAR_BASE;
     Dwg_Object_TVDEVICEPROPERTIES *TVDEVICEPROPERTIES;
+    Dwg_Object_VIEWREP *VIEWREP;
     Dwg_Object_VIEWREPCUTDEFINITION *VIEWREPCUTDEFINITION;
     Dwg_Object_VIEWREPDETAILDEFINITION *VIEWREPDETAILDEFINITION;
     Dwg_Object_VIEWREPFUSIONSOURCE *VIEWREPFUSIONSOURCE;
@@ -13022,11 +13463,6 @@ typedef struct _dwg_object_object
 //    Dwg_Object_ACDB_PROXY_ENTITY_DATA *ACDB_PROXY_ENTITY_DATA;
 //    Dwg_Object_ACDSRECORD *ACDSRECORD;
 //    Dwg_Object_ACDSSCHEMA *ACDSSCHEMA;
-//    Dwg_Object_ACIDVIEWARC *ACIDVIEWARC;
-//    Dwg_Object_ACIDVIEWCIRCLE *ACIDVIEWCIRCLE;
-//    Dwg_Object_ACIDVIEWELLIPSE *ACIDVIEWELLIPSE;
-//    Dwg_Object_ACIDVIEWLINE *ACIDVIEWLINE;
-//    Dwg_Object_ACIDVIEWSPLINE *ACIDVIEWSPLINE;
 //    Dwg_Object_ACMAPLEGENDDBOBJECT *ACMAPLEGENDDBOBJECT;
 //    Dwg_Object_ACMAPLEGENDITEMDBOBJECT *ACMAPLEGENDITEMDBOBJECT;
 //    Dwg_Object_ACMAPMAPVIEWPORTDBOBJECT *ACMAPMAPVIEWPORTDBOBJECT;
@@ -13090,12 +13526,6 @@ typedef struct _dwg_object_object
 //    Dwg_Object_AMDTDMMENUSTATE *AMDTDMMENUSTATE;
 //    Dwg_Object_AMDTMCOMMENUSTATE *AMDTMCOMMENUSTATE;
 //    Dwg_Object_AMDTMENUSTATEMGR *AMDTMENUSTATEMGR;
-//    Dwg_Object_ASSOCBOOLOPERACTIONBODY *ASSOCBOOLOPERACTIONBODY;
-//    Dwg_Object_ASSOCCLONEANDPOSITIONENTITYACTIONBODY *ASSOCCLONEANDPOSITIONENTITYACTIONBODY;
-//    Dwg_Object_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY *ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY;
-//    Dwg_Object_ASSOCINVENTORPERSSUBENTIDMANAGER *ASSOCINVENTORPERSSUBENTIDMANAGER;
-//    Dwg_Object_ASSOCPOSITIONENTITYACTIONBODY *ASSOCPOSITIONENTITYACTIONBODY;
-//    Dwg_Object_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER *ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER;
 //    Dwg_Object_BINRECORD *BINRECORD;
 //    Dwg_Object_CAMSCATALOGAPPOBJECT *CAMSCATALOGAPPOBJECT;
 //    Dwg_Object_CATALOGSTATE *CATALOGSTATE;
@@ -13121,8 +13551,6 @@ typedef struct _dwg_object_object
 //    Dwg_Object_EXPO_NOTIFYSTANDNOPOLY *EXPO_NOTIFYSTANDNOPOLY;
 //    Dwg_Object_FLIPACTIONENTITY *FLIPACTIONENTITY;
 //    Dwg_Object_GSMANAGER *GSMANAGER;
-//    Dwg_Object_IDWSTREAM *IDWSTREAM;
-//    Dwg_Object_IDWVERSION *IDWVERSION;
 //    Dwg_Object_IRD_DSC_DICT *IRD_DSC_DICT;
 //    Dwg_Object_IRD_DSC_RECORD *IRD_DSC_RECORD;
 //    Dwg_Object_IRD_OBJ_RECORD *IRD_OBJ_RECORD;
@@ -13160,8 +13588,6 @@ typedef struct _dwg_object_object
 //    Dwg_Object_TGrupoPuntos *TGrupoPuntos;
 //    Dwg_Object_VAACIMAGEINVENTORY *VAACIMAGEINVENTORY;
 //    Dwg_Object_VAACXREFPANELOBJECT *VAACXREFPANELOBJECT;
-//    Dwg_Object_VIEWREP *VIEWREP;
-//    Dwg_Object_VIEWREPBLOCKREFERENCE *VIEWREPBLOCKREFERENCE;
 //    Dwg_Object_XREFPANELOBJECT *XREFPANELOBJECT;
     // clang-format: off
     /* End auto-generated object-union */
@@ -14522,6 +14948,7 @@ EXPORT int dwg_setup_PLANESURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUD (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDEX (Dwg_Object *obj);
 EXPORT int dwg_setup_REVOLVEDSURFACE (Dwg_Object *obj);
+EXPORT int dwg_setup_SURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SWEPTSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_BREP_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_CHAMFER_CLASS (Dwg_Object *obj);
@@ -14538,12 +14965,17 @@ EXPORT int dwg_setup_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCARRAYACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCASMBODYACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCBLENDSURFACEACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCBOOLOPERACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCCLONEANDPOSITIONENTITYACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCCOMPOUNDACTIONPARAM (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCCOORDSYSTEMACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCEDGEACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCEXTENDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCEXTRUDEDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCFACEACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCFILLETSURFACEACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCINVENTORPERSSUBENTIDMANAGER (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCLOFTEDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCNETWORKSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCOBJECTACTIONPARAM (Dwg_Object *obj);
@@ -14554,8 +14986,11 @@ EXPORT int dwg_setup_ASSOCPATHACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCPERSSUBENTMANAGER (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCPLANESURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCPOINTREFACTIONPARAM (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCPOSITIONENTITYACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCREVOLVEDSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCSWEPTSURFACEACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCTRIMMINGBODYACTIONPARAM (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCTRIMMINGPATHACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCTRIMSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVERTEXACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKALIGNEDCONSTRAINTPARAMETER (Dwg_Object *obj);
@@ -14584,9 +15019,12 @@ EXPORT int dwg_setup_DATATABLE (Dwg_Object *obj);
 EXPORT int dwg_setup_DBCOLOR (Dwg_Object *obj);
 EXPORT int dwg_setup_DYNAMICBLOCKPROXYNODE (Dwg_Object *obj);
 EXPORT int dwg_setup_FCFOBJECTCONTEXTDATA (Dwg_Object *obj);
+EXPORT int dwg_setup_GEOMAPDEF (Dwg_Object *obj);
 EXPORT int dwg_setup_GRADIENT_BACKGROUND (Dwg_Object *obj);
 EXPORT int dwg_setup_GROUND_PLANE_BACKGROUND (Dwg_Object *obj);
 EXPORT int dwg_setup_IBL_BACKGROUND (Dwg_Object *obj);
+EXPORT int dwg_setup_IDWSTREAM (Dwg_Object *obj);
+EXPORT int dwg_setup_IDWVERSION (Dwg_Object *obj);
 EXPORT int dwg_setup_IMAGE_BACKGROUND (Dwg_Object *obj);
 EXPORT int dwg_setup_LIGHTLIST (Dwg_Object *obj);
 EXPORT int dwg_setup_MENTALRAYRENDERSETTINGS (Dwg_Object *obj);
@@ -14630,6 +15068,11 @@ EXPORT int dwg_setup_ACDMVWEDELLIPSE (Dwg_Object *obj);
 EXPORT int dwg_setup_ACDMVWEDLINE (Dwg_Object *obj);
 EXPORT int dwg_setup_ACDMVWEDSPLINE (Dwg_Object *obj);
 EXPORT int dwg_setup_ACIDCOMPLEXENTITY (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDVIEWARC (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDVIEWCIRCLE (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDVIEWELLIPSE (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDVIEWLINE (Dwg_Object *obj);
+EXPORT int dwg_setup_ACIDVIEWSPLINE (Dwg_Object *obj);
 EXPORT int dwg_setup_ACMBALLOON (Dwg_Object *obj);
 EXPORT int dwg_setup_ACMDATUMID (Dwg_Object *obj);
 EXPORT int dwg_setup_ACMDATUMTARGET (Dwg_Object *obj);
@@ -15896,7 +16339,11 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
 #endif
 #ifdef DEBUG_CLASSES
   EXPORT int dwg_setup_ALIGNMENTPARAMETERENTITY (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCEXTERNALPERSSUBENTIDHOLDER (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER (Dwg_Object *obj);
+  EXPORT int dwg_setup_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER (Dwg_Object *obj);
   EXPORT int dwg_setup_BASEPOINTPARAMETERENTITY (Dwg_Object *obj);
+  EXPORT int dwg_setup_DETAILBOUNDARY (Dwg_Object *obj);
   EXPORT int dwg_setup_DRAWINGVIEW (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPPARAMETERENTITY (Dwg_Object *obj);
@@ -15911,6 +16358,8 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_RTEXT (Dwg_Object *obj);
+  EXPORT int dwg_setup_SECTIONLINE (Dwg_Object *obj);
+  EXPORT int dwg_setup_VIEWREPBLOCKREFERENCE (Dwg_Object *obj);
   EXPORT int dwg_setup_VIEWREPIMAGE (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYPARAMETERENTITY (Dwg_Object *obj);
@@ -15977,6 +16426,7 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_SYNERGYBULLETIN (Dwg_Object *obj);
   EXPORT int dwg_setup_SYNERGYMAPPINGS (Dwg_Object *obj);
   EXPORT int dwg_setup_TVDEVICEPROPERTIES (Dwg_Object *obj);
+  EXPORT int dwg_setup_VIEWREP (Dwg_Object *obj);
   EXPORT int dwg_setup_VIEWREPCUTDEFINITION (Dwg_Object *obj);
   EXPORT int dwg_setup_VIEWREPDETAILDEFINITION (Dwg_Object *obj);
   EXPORT int dwg_setup_VIEWREPFUSIONSOURCE (Dwg_Object *obj);
@@ -16003,11 +16453,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACDB_PROXY_ENTITY_DATA (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACDSRECORD (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACDSSCHEMA (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ACIDVIEWARC (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ACIDVIEWCIRCLE (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ACIDVIEWELLIPSE (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ACIDVIEWLINE (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ACIDVIEWSPLINE (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACMAPLEGENDDBOBJECT (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACMAPLEGENDITEMDBOBJECT (Dwg_Object *obj);
   //EXPORT int dwg_setup_ACMAPMAPVIEWPORTDBOBJECT (Dwg_Object *obj);
@@ -16071,12 +16516,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_AMDTDMMENUSTATE (Dwg_Object *obj);
   //EXPORT int dwg_setup_AMDTMCOMMENUSTATE (Dwg_Object *obj);
   //EXPORT int dwg_setup_AMDTMENUSTATEMGR (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ASSOCBOOLOPERACTIONBODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ASSOCCLONEANDPOSITIONENTITYACTIONBODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ASSOCINVENTORPERSSUBENTIDMANAGER (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ASSOCPOSITIONENTITYACTIONBODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER (Dwg_Object *obj);
   //EXPORT int dwg_setup_BINRECORD (Dwg_Object *obj);
   //EXPORT int dwg_setup_CAMSCATALOGAPPOBJECT (Dwg_Object *obj);
   //EXPORT int dwg_setup_CATALOGSTATE (Dwg_Object *obj);
@@ -16102,8 +16541,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_EXPO_NOTIFYSTANDNOPOLY (Dwg_Object *obj);
   //EXPORT int dwg_setup_FLIPACTIONENTITY (Dwg_Object *obj);
   //EXPORT int dwg_setup_GSMANAGER (Dwg_Object *obj);
-  //EXPORT int dwg_setup_IDWSTREAM (Dwg_Object *obj);
-  //EXPORT int dwg_setup_IDWVERSION (Dwg_Object *obj);
   //EXPORT int dwg_setup_IRD_DSC_DICT (Dwg_Object *obj);
   //EXPORT int dwg_setup_IRD_DSC_RECORD (Dwg_Object *obj);
   //EXPORT int dwg_setup_IRD_OBJ_RECORD (Dwg_Object *obj);
@@ -16141,8 +16578,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_TGrupoPuntos (Dwg_Object *obj);
   //EXPORT int dwg_setup_VAACIMAGEINVENTORY (Dwg_Object *obj);
   //EXPORT int dwg_setup_VAACXREFPANELOBJECT (Dwg_Object *obj);
-  //EXPORT int dwg_setup_VIEWREP (Dwg_Object *obj);
-  //EXPORT int dwg_setup_VIEWREPBLOCKREFERENCE (Dwg_Object *obj);
   //EXPORT int dwg_setup_XREFPANELOBJECT (Dwg_Object *obj);
 #endif
 // clang-format: on

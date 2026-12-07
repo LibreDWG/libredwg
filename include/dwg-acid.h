@@ -178,6 +178,39 @@ typedef struct _dwg_entity_ACIDCOMPLEXENTITY
   BITCODE_BL num_graphical_arcs;
   Dwg_ACIDCOMPLEXENTITY_arc *graphical_arcs;
 } Dwg_Entity_ACIDCOMPLEXENTITY;
+/* The view entities AcIdViewArc, AcIdViewCircle, AcIdViewEllipse,
+   AcIdViewLine and AcIdViewSpline (AcIdViewObj.dbx): curves of a drawing
+   view. They only store the viewport of their view, not their geometry. */
+typedef struct _dwg_entity_ACIDVIEWARC
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_H viewport; /*!< DXF 0. no accessor name */
+} Dwg_Entity_ACIDVIEWARC;
+
+typedef struct _dwg_entity_ACIDVIEWCIRCLE
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_H viewport; /*!< DXF 0. no accessor name */
+} Dwg_Entity_ACIDVIEWCIRCLE;
+
+typedef struct _dwg_entity_ACIDVIEWELLIPSE
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_H viewport; /*!< DXF 0. no accessor name */
+} Dwg_Entity_ACIDVIEWELLIPSE;
+
+typedef struct _dwg_entity_ACIDVIEWLINE
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_H viewport; /*!< DXF 0. no accessor name */
+} Dwg_Entity_ACIDVIEWLINE;
+
+typedef struct _dwg_entity_ACIDVIEWSPLINE
+{
+  struct _dwg_object_entity *parent;
+  BITCODE_H viewport; /*!< DXF 0. no accessor name */
+} Dwg_Entity_ACIDVIEWSPLINE;
+
 /* End of the ACID classes */
 
 #endif /* DWG_ACID_H */

@@ -135,6 +135,10 @@ testobjects = \
 	assocoffsetsurfaceactionbody \
 	assocpatchsurfaceactionbody \
 	assocplanesurfaceactionbody \
+	assocbooloperactionbody \
+	assocpositionentityactionbody \
+	assoccloneandpositionentityactionbody \
+	associmpliedsurfaceorsolidactionbody \
 	assocrevolvedsurfaceactionbody \
 	assoctrimsurfaceactionbody \
 	attdef \
@@ -209,6 +213,11 @@ testobjects = \
 	acidobjecttonotify \
 	acidstream \
 	acidversion \
+	acidviewarc \
+	acidviewcircle \
+	acidviewellipse \
+	acidviewline \
+	acidviewspline \
 	large_radial_dimension \
 	layer \
 	layer_control \
@@ -238,6 +247,7 @@ testobjects = \
 	oleframe \
 	placeholder \
 	planesurface \
+	surface \
 	plotsettings \
 	point \
 	polyline_2d \
@@ -321,6 +331,13 @@ testobjects = \
 	assocasmbodyactionparam \
 	assoccompoundactionparam \
 	assocfaceactionparam \
+	assoctrimmingbodyactionparam \
+	assoctrimmingpathactionparam \
+	assoccoordsystemactionparam \
+	associnventorperssubentidmanager \
+	geomapdef \
+	idwstream \
+	idwversion \
 	assocobjectactionparam \
 	assocpathactionparam \
 	assocpointrefactionparam \
@@ -1159,6 +1176,13 @@ testdebug = \
 	viewrepsource \
 	viewrepsourcemgr \
 	viewrepstandard \
+	viewrep \
+	viewrepblockreference \
+	sectionline \
+	detailboundary \
+	assocviewrepprovisionalperssubentidmanager \
+	assocprojectedentityperssubentidholder \
+	assocexternalperssubentidholder \
 	breakdata \
 	breakpointref \
 	flipgripentity \

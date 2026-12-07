@@ -2356,7 +2356,7 @@ dwg_obj_is_3dsolid (const Dwg_Object *obj)
                  || type == DWG_TYPE_BODY || type == DWG_TYPE_EXTRUDEDSURFACE
                  || type == DWG_TYPE_LOFTEDSURFACE
                  || type == DWG_TYPE_NURBSURFACE
-                 || type == DWG_TYPE_PLANESURFACE
+                 || type == DWG_TYPE_PLANESURFACE || type == DWG_TYPE_SURFACE
                  || type == DWG_TYPE_REVOLVEDSURFACE
                  || type == DWG_TYPE_SWEPTSURFACE));
 }

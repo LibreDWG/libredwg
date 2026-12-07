@@ -151,6 +151,7 @@ push @entity_names, qw(XLINE);                       # RAY
 push @entity_names, qw(VERTEX_MESH VERTEX_PFACE);    # VERTEX_3D
 push @entity_names, qw(REGION BODY);                 # 3DSOLID
 push @entity_names, qw(ACIDBLOCKREFERENCE);          # INSERT
+push @entity_names, qw(VIEWREPBLOCKREFERENCE);       # INSERT
 $structs{abstractobject_UNDERLAYDEFINITION}++;
 $structs{abstractentity_UNDERLAY}++;
 push @entity_names, qw(PDFUNDERLAY DGNUNDERLAY DWFUNDERLAY);
@@ -677,7 +678,8 @@ dxfin_spec "$srcdir/dwg.spec";
     dxf_in($in);
     close $in;
 }
-$DXF{'ACIDBLOCKREFERENCE'} = { %{ $DXF{'INSERT'} } };
+$DXF{'ACIDBLOCKREFERENCE'}    = { %{ $DXF{'INSERT'} } };
+$DXF{'VIEWREPBLOCKREFERENCE'} = { %{ $DXF{'INSERT'} } };
 dxfin_spec "$srcdir/dwg2.spec";
 dxfin_spec "$srcdir/acid.spec";
 $DXF{'BLOCK'}->{'name'}                           = 2;     # and 3
@@ -685,6 +687,7 @@ $DXF{'BLOCK'}->{'filename'}                       = 4;
 $DXF{'3DLINE'}->{'thickness'}                     = 39;
 $DXF{'INSERT'}->{'block_header'}                  = 2;
 $DXF{'ACIDBLOCKREFERENCE'}->{'block_header'}      = 2;
+$DXF{'VIEWREPBLOCKREFERENCE'}->{'block_header'}   = 2;
 $DXF{'MINSERT'}->{'block_header'}                 = 2;
 $DXF{'POLYLINE_3D'}->{'flag'}                     = 70;
 $DXF{'POLYLINE_MESH'}->{'flag'}                   = 70;
@@ -721,7 +724,8 @@ $DXF{'MLINESTYLE_line'}->{'lt_ltype'}      = 6;
 # $DXF{'DIMENSION_ORDINATE'}->{'block'} = 2;
 $DXF{$_}->{'class_version'} = 280 for qw(ATTRIB ATTDEF);         #r2010 only
 $DXF{$_}->{'elevation'}     = 30  for qw(TEXT ATTRIB ATTDEF);    # not 31
-$DXF{$_}->{'has_attribs'}   = 66  for qw(INSERT MINSERT ACIDBLOCKREFERENCE);
+$DXF{$_}->{'has_attribs'}   = 66
+    for qw(INSERT MINSERT ACIDBLOCKREFERENCE VIEWREPBLOCKREFERENCE);
 
 #$DXF{$_}->{'has_vertex'} = 66 for qw(POLYLINE_2D POLYLINE_3D POLYLINE_PFACE);
 $DXF{UNDERLAYDEFINITION}->{'filename'} = 1;
@@ -746,6 +750,7 @@ $DXF{MATERIAL}->{'refractionmap'} = 146; # [ 146, 273, 9, 274, 275, 276, 147 ]
 #$DXF{MATERIAL}->{'diffuse_color.rgb'} = 91;
 my @solids = qw(3DSOLID REGION BODY
     EXTRUDEDSURFACE LOFTEDSURFACE NURBSURFACE PLANESURFACE REVOLVEDSURFACE SWEPTSURFACE
+    SURFACE
     ACSH_BREP_CLASS);
 $DXF{$_}->{'version'}       = 70  for @solids;
 $DXF{$_}->{'encr_sat_data'} = 1   for @solids;
@@ -968,6 +973,17 @@ my %DXFNAME = (
     VIEWREPSOURCE            => "ACDBVIEWREPSOURCE",
     VIEWREPSOURCEMGR         => "ACDBVIEWREPSOURCEMGR",
     VIEWREPSTANDARD          => "ACDBVIEWREPSTANDARD",
+    VIEWREP                  => "ACDBVIEWREP",
+    VIEWREPBLOCKREFERENCE    => "ACDBVIEWREPBLOCKREFERENCE",
+    IDWSTREAM                => "ACDBIDWSTREAM",
+    IDWVERSION               => "ACDBIDWVERSION",
+
+    # AcGeolocationObj
+    GEOMAPDEF => "AcDbGeoMapDef",
+
+    # sic, without the D of SOLID
+    ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY =>
+        "ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY",
 
     # AcDbSmartCenter
     SMARTCENTERACTIONBODYBASE   => "ACDBSMARTCENTERACTIONBODYBASE",
@@ -1309,6 +1325,8 @@ for ( keys %SUBCLASSES ) {
     }
 }
 $SUBCLASSES{ACIDBLOCKREFERENCE} = [ @{ $SUBCLASSES{INSERT} } ];
+$SUBCLASSES{VIEWREPBLOCKREFERENCE}
+    = [ @{ $SUBCLASSES{INSERT} }, 'AcDbViewRepBlockReference' ];
 for ( sort @entity_names ) {
 
     # FIXME: fixup duplicates in TEXT
@@ -1422,7 +1440,7 @@ for (<DATA>) {
                         $fields = "_dwg_3DSOLID_fields";
                         $size   = "sizeof (struct _dwg_entity_3DSOLID)";
                     }
-                    elsif ( $k eq 'ACIDBLOCKREFERENCE' ) {
+                    elsif ( $k =~ /^(ACID|VIEWREP)BLOCKREFERENCE$/ ) {
                         $fields = "_dwg_INSERT_fields";
                         $size   = "sizeof (struct _dwg_entity_INSERT)";
                     }
