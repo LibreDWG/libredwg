@@ -7522,7 +7522,7 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
   int i, num_eed = obj->tio.object->num_eed;
   BITCODE_BS size = 0;
   BITCODE_RS last_size = 0;
-  BITCODE_RS new_size = 0;
+  size_t new_size = 0; /* section size, > 16bit possible */
   int did_raw = 0;
   int need_recalc = does_cross_unicode_datversion (dat);
 
@@ -7586,27 +7586,40 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 
                   if (EED_ALLOWED)
                     {
-                      eed->size = new_size;
-                      if (dat->version <= R_12)
+                      if (new_size > UINT16_MAX)
                         {
-                          bit_write_RS (dat, new_size);
-                          LOG_TRACE ("EED[%d] size: %d [RS]", last_size,
-                                     new_size);
+                          /* the 16-bit size field cannot hold it. A
+                             wrapped size would desync the whole stream */
+                          LOG_ERROR ("EED[%d] overlong section of " PRIuSIZE
+                                     " bytes, skipped",
+                                     last_size, new_size);
+                          dat1.byte = 0;
+                          dat1.bit = 0;
                         }
                       else
                         {
-                          bit_write_BS (dat, new_size);
-                          LOG_TRACE ("EED[%d] size: %d [BS]", last_size,
-                                     new_size);
+                          eed->size = (BITCODE_BS)new_size;
+                          if (dat->version <= R_12)
+                            {
+                              bit_write_RS (dat, (BITCODE_RS)new_size);
+                              LOG_TRACE ("EED[%d] size: %d [RS]", last_size,
+                                         (int)new_size);
+                            }
+                          else
+                            {
+                              bit_write_BS (dat, (BITCODE_BS)new_size);
+                              LOG_TRACE ("EED[%d] size: %d [BS]", last_size,
+                                         (int)new_size);
+                              LOG_POS;
+                              bit_write_H (dat, last_handle);
+                              LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]",
+                                         last_size, ARGS_H (*last_handle));
+                            }
                           LOG_POS;
-                          bit_write_H (dat, last_handle);
-                          LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]",
-                                     last_size, ARGS_H (*last_handle));
+                          LOG_TRACE ("flush eed_data %" PRIuSIZE ".%d\n",
+                                     dat1.byte, dat1.bit);
+                          dat_flush (dat, &dat1);
                         }
-                      LOG_POS;
-                      LOG_TRACE ("flush eed_data %" PRIuSIZE ".%d\n",
-                                 dat1.byte, dat1.bit);
-                      dat_flush (dat, &dat1);
                     }
                   else
                     {
@@ -7636,23 +7649,37 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
       // FIXME HACK, see above
       if (EED_ALLOWED)
         {
-          if (dat->version <= R_12)
+          if (new_size > UINT16_MAX)
             {
-              bit_write_RS (dat, new_size);
-              LOG_TRACE ("EED[%d] size: %d [RS]", last_size, new_size);
-              LOG_POS;
+              /* the 16-bit size field cannot hold it. A wrapped size
+                 would desync the whole stream */
+              LOG_ERROR ("EED[%d] overlong section of " PRIuSIZE
+                         " bytes, skipped", last_size, new_size);
+              dat1.byte = 0;
+              dat1.bit = 0;
             }
           else
             {
-              bit_write_BS (dat, new_size);
-              LOG_TRACE ("EED[%d] size: %d [BS]", last_size, new_size);
-              LOG_POS;
-              bit_write_H (dat, last_handle);
-              LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]", last_size,
-                         ARGS_H (*last_handle));
-              LOG_POS;
+              if (dat->version <= R_12)
+                {
+                  bit_write_RS (dat, (BITCODE_RS)new_size);
+                  LOG_TRACE ("EED[%d] size: %d [RS]", last_size,
+                             (int)new_size);
+                  LOG_POS;
+                }
+              else
+                {
+                  bit_write_BS (dat, (BITCODE_BS)new_size);
+                  LOG_TRACE ("EED[%d] size: %d [BS]", last_size,
+                             (int)new_size);
+                  LOG_POS;
+                  bit_write_H (dat, last_handle);
+                  LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]", last_size,
+                             ARGS_H (*last_handle));
+                  LOG_POS;
+                }
+              last_handle = NULL;
             }
-          last_handle = NULL;
         }
       else
         {
