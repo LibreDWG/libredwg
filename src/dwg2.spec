@@ -5103,8 +5103,6 @@ DWG_OBJECT (ASSOCPERSSUBENTMANAGER)
 DWG_OBJECT_END
 
 // The material of a face of a solid, a node of the history.
-// AcDbShSubentColor is alike, but with a B 290 and a CMC 63 (only since the
-// history_node version 26.11) instead of the handle.
 DWG_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
   AcDbEvalExpr_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   AcDbShHistoryNode_fields (history_node); // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
@@ -5118,6 +5116,20 @@ DWG_OBJECT (ACSH_SUBENT_MATERIAL_CLASS)
 DWG_OBJECT_END
 
 #if defined (DEBUG_CLASSES) || defined (IS_FREE)
+// The color of a face or an edge of a solid, a node of the history as the
+// ACSH_SUBENT_MATERIAL_CLASS. For an ACSH_SUBENT_COLOR_CLASS, not yet seen
+// in a drawing. The color is there since the history_node version 26.11.
+#define AcDbShSubentColor_fields                                              \
+    SUBCLASS (AcDbShSubentColor)                                              \
+    FIELD_BL (color.major, 90); /* 33 */                                      \
+    FIELD_BL (color.minor, 91); /* 29 */                                      \
+    FIELD_BL (color.operand, 92);                                             \
+    FIELD_BL (color.subent, 93);                                              \
+    FIELD_B (color.is_face_variable, 290);                                    \
+    if (FIELD_VALUE (history_node.major) > 26                                 \
+        || (FIELD_VALUE (history_node.major) == 26                            \
+            && FIELD_VALUE (history_node.minor) >= 11))                       \
+      FIELD_CMC (color.color_value, 63)
 
 #define CLASS_HAS(x) 1
 

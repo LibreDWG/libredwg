@@ -7976,6 +7976,17 @@ typedef struct _dwg_EvalExpr
   BITCODE_BL nodeid;
 } Dwg_EvalExpr;
 
+// on body, face or edge. For an ACSH_SUBENT_COLOR_CLASS
+typedef struct _dwg_ACSH_SubentColor
+{
+  BITCODE_BL major;           /*!< DXF 90 */
+  BITCODE_BL minor;           /*!< DXF 91 */
+  BITCODE_BL operand;         /*!< DXF 92, the node id of the operand */
+  BITCODE_BL subent;          /*!< DXF 93, the persistent id of the subentity */
+  BITCODE_B  is_face_variable; /*!< DXF 290, also the edges of the face */
+  BITCODE_CMC color_value;    /*!< DXF 63 */
+} Dwg_ACSH_SubentColor;
+
 typedef struct _dwg_ACSH_HistoryNode
 {
   BITCODE_BL major;    //33

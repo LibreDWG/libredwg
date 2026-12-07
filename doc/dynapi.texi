@@ -32639,6 +32639,28 @@ TF
 @end vtable
 @end indentedblock
 
+@strong{Dwg_ACSH_SubentColor} @anchor{Dwg_ACSH_SubentColor}
+@vindex Dwg_ACSH_SubentColor
+
+@indentedblock
+@vtable @code
+
+@item major
+BL
+@item minor
+BL
+@item operand
+BL
+@item subent
+BL
+@item is_face_variable
+B
+@item color_value
+CMC
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_ACTIONBODY} @anchor{Dwg_ACTIONBODY}
 @vindex Dwg_ACTIONBODY
 
