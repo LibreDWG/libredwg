@@ -1990,6 +1990,73 @@ test_lwpolyline_to_preR13_dxf (void)
   return numfailed ();
 }
 
+/* GH #1632: a DICTIONARY entry without name and without object is not
+   written to DXF. Readers pair the 3 and 350 groups: an empty name shifts
+   the names of all entries after it. */
+static int
+test_dxf_dictionary_empty_item (void)
+{
+  const int lvl = loglevel;
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_DICTIONARY *dict;
+  Bit_Chain dat = { 0 };
+  char code[128], line[128], name[128] = "?";
+  int error, last = -1, empty = 0, first = 0, second = 0;
+  BITCODE_RLL href;
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  if (!mspace || !fh)
+    {
+      fail ("dxf_dictionary_empty_item: cannot create drawing or file");
+      return 1;
+    }
+  href = mspace->handle.value;
+  dict = dwg_add_DICTIONARY (dwg, "TEST_DICT", "FIRST", href);
+  if (!dict || !dwg_add_DICTIONARY_item (dict, "", 0)
+      || !dwg_add_DICTIONARY_item (dict, "SECOND", href)
+      || dict->numitems != 3)
+    fail ("dxf_dictionary_empty_item: cannot add the items");
+  dat.fh = fh;
+  dat.from_version = dat.version = R_2000;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxf (&dat, dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_dictionary_empty_item: dwg_write_dxf 0x%x", error);
+  dwg_free (dwg);
+  free (dwg);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (line, sizeof (line), fh))
+    {
+      const int c = atoi (code);
+      line[strcspn (line, "\r\n")] = '\0';
+      /* the object of the name before it */
+      if (last == 3 && (c == 350 || c == 360))
+        {
+          const BITCODE_RLL h = (BITCODE_RLL)strtoul (line, NULL, 16);
+          if (!*name)
+            empty++;
+          else if (!strcmp (name, "FIRST") && h == href)
+            first++;
+          else if (!strcmp (name, "SECOND") && h == href)
+            second++;
+        }
+      if (c == 3)
+        strcpy (name, line);
+      last = c;
+    }
+  fclose (fh);
+  if (empty || first != 1 || second != 1)
+    fail ("dxf_dictionary_empty_item: %d empty, %d FIRST, %d SECOND items, "
+          "expected 0, 1, 1",
+          empty, first, second);
+  if (!numfailed ())
+    ok ("dxf_dictionary_empty_item: empty item skipped");
+  return numfailed ();
+}
+
 /* The object_ref vector is reserved from HANDSEED, and grows by whole
    REFS_PER_REALLOC chunks. A HANDSEED which is no multiple of it left no room
    for the refs after it (GH #1526, found with ASAN). */
@@ -5684,6 +5751,7 @@ main (int argc, char *argv[])
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
+  error += test_dxf_dictionary_empty_item ();
   error += test_write_solid_trace_elevation ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();

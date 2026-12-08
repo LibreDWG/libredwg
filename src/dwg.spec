@@ -2765,6 +2765,12 @@ DWG_OBJECT (DICTIONARY)
      REPEAT (numitems, texts, BITCODE_T)
       {
         int dxf = FIELD_VALUE (is_hardowner) & 1 ? 360 : 350;
+        // Skip an entry without name and without object: readers pair the
+        // 3 and 350/360 groups, and an empty name shifts all pairs after it
+        if (bit_empty_T (FIELD_VALUE (texts[rcount1]))
+            && (!_obj->itemhandles[rcount1]
+                || !_obj->itemhandles[rcount1]->absolute_ref))
+          continue;
         // ACAD_SORTENTS, ACAD_FILTER and SPATIAL are always hard 360
         if (dxf == 350)
           {
@@ -2824,6 +2830,11 @@ DWG_OBJECT (DICTIONARYWDFLT)
       REPEAT (numitems, texts, BITCODE_T)
       {
         int dxf = FIELD_VALUE (is_hardowner) & 1 ? 360 : 350;
+        // Skip an entry without name and without object, as in DICTIONARY
+        if (bit_empty_T (FIELD_VALUE (texts[rcount1]))
+            && (!_obj->itemhandles[rcount1]
+                || !_obj->itemhandles[rcount1]->absolute_ref))
+          continue;
         FIELD_T (texts[rcount1], 3);
         VALUE_HANDLE (_obj->itemhandles[rcount1], itemhandles, 2, dxf);
       }
