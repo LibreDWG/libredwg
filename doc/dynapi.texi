@@ -5135,7 +5135,7 @@ BS,	DXF 90
 @item ref
 H,	DXF 330
 @item id
-BLL
+BLL,	DXF 160
 @item revision_guid_data1
 BL,	DXF 90
 @item revision_guid_data2
@@ -26475,7 +26475,7 @@ BS,	DXF 90
 @item view_rep_id
 H,	DXF 330
 @item body_id
-BLL
+BLL,	DXF 160
 
 @end vtable
 @end indentedblock
@@ -33286,7 +33286,7 @@ BL,	DXF 90
 @item design_view
 T,	DXF 1
 @item inventor_drawing_view_id
-BLL
+BLL,	DXF 160
 @item has_logical
 B,	DXF 290
 @item num_body_instance_reps

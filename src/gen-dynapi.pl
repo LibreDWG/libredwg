@@ -682,15 +682,20 @@ $DXF{'ACIDBLOCKREFERENCE'}    = { %{ $DXF{'INSERT'} } };
 $DXF{'VIEWREPBLOCKREFERENCE'} = { %{ $DXF{'INSERT'} } };
 dxfin_spec "$srcdir/dwg2.spec";
 dxfin_spec "$srcdir/acid.spec";
-$DXF{'BLOCK'}->{'name'}                           = 2;     # and 3
-$DXF{'BLOCK'}->{'filename'}                       = 4;
-$DXF{'3DLINE'}->{'thickness'}                     = 39;
-$DXF{'INSERT'}->{'block_header'}                  = 2;
-$DXF{'ACIDBLOCKREFERENCE'}->{'block_header'}      = 2;
-$DXF{'VIEWREPBLOCKREFERENCE'}->{'block_header'}   = 2;
-$DXF{'MINSERT'}->{'block_header'}                 = 2;
-$DXF{'POLYLINE_3D'}->{'flag'}                     = 70;
-$DXF{'POLYLINE_MESH'}->{'flag'}                   = 70;
+$DXF{'BLOCK'}->{'name'}                         = 2;    # and 3
+$DXF{'BLOCK'}->{'filename'}                     = 4;
+$DXF{'3DLINE'}->{'thickness'}                   = 39;
+$DXF{'INSERT'}->{'block_header'}                = 2;
+$DXF{'ACIDBLOCKREFERENCE'}->{'block_header'}    = 2;
+$DXF{'VIEWREPBLOCKREFERENCE'}->{'block_header'} = 2;
+$DXF{'MINSERT'}->{'block_header'}               = 2;
+$DXF{'POLYLINE_3D'}->{'flag'}                   = 70;
+$DXF{'POLYLINE_MESH'}->{'flag'}                 = 70;
+
+# MODELDOC_ID64: or 91 and 92 before r2010
+$DXF{'ASSOCINVENTORPERSSUBENTIDMANAGER'}->{'body_id'}      = 160;
+$DXF{'ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER'}->{'id'} = 160;
+$DXF{'VIEWREP'}->{'inventor_drawing_view_id'}              = 160;
 $DXF{'SHAPE'}->{'style_id'}                       = 2;     # r11_idx => name
 $DXF{'VISUALSTYLE'}->{'edge_hide_precision_flag'} = 290;
 $DXF{'VISUALSTYLE'}->{'is_internal_use_only'}     = 291;

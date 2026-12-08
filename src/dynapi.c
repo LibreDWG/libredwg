@@ -3279,7 +3279,7 @@ static const Dwg_DYNAPI_field _dwg_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER_fi
   { "ref",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, ref),
     1,0,0, 330 },
   { "id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, id),
-    0,0,0, 0 },
+    0,0,0, 160 },
   { "revision_guid_data1",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, revision_guid_data1),
     0,0,0, 90 },
   { "revision_guid_data2",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER, revision_guid_data2),
@@ -16390,7 +16390,7 @@ static const Dwg_DYNAPI_field _dwg_ASSOCINVENTORPERSSUBENTIDMANAGER_fields[] = {
   { "view_rep_id",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER, view_rep_id),
     1,0,0, 330 },
   { "body_id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_object_ASSOCINVENTORPERSSUBENTIDMANAGER, body_id),
-    0,0,0, 0 },
+    0,0,0, 160 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_ASSOCLOFTEDSURFACEACTIONBODY: (sorted by offset) */
@@ -21742,7 +21742,7 @@ static const Dwg_DYNAPI_field _dwg_VIEWREP_fields[] = {
   { "design_view",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_VIEWREP, design_view),
     1,1,1, 1 },
   { "inventor_drawing_view_id",	"BLL", sizeof (BITCODE_BLL),  OFF (struct _dwg_object_VIEWREP, inventor_drawing_view_id),
-    0,0,0, 0 },
+    0,0,0, 160 },
   { "has_logical",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_VIEWREP, has_logical),
     0,0,0, 290 },
   { "num_body_instance_reps",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_VIEWREP, num_body_instance_reps),
