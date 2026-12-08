@@ -436,6 +436,8 @@ dwg_free_common_entity_data (Dwg_Object *obj)
   SINCE (R_13b1) {
     #include "common_entity_handle_data.spec"
   }
+  // the reactors of an imported DXF without HEADER or of a pre-r13 DXF
+  FREE_IF (_ent->reactors);
   // clang-format on
 }
 
@@ -452,6 +454,9 @@ dwg_free_common_object_data (Dwg_Object *obj)
 
   // clang-format off
   #include "common_object_handle_data.spec"
+  // the reactors of an imported DXF without HEADER or of a pre-r13 DXF.
+  // And the ones added by dwg_complete_Document then.
+  FREE_IF (_obj->reactors);
   // clang-format on
 }
 
