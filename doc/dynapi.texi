@@ -31117,6 +31117,8 @@ RD,	DXF 49
 B
 @item strings_area
 TF
+@item strings_area_size
+BS
 @item unknown_r11
 RC
 

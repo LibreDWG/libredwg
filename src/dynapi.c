@@ -20059,6 +20059,8 @@ static const Dwg_DYNAPI_field _dwg_LTYPE_fields[] = {
     0,0,0, 0 },
   { "strings_area",	"TF", 256,  OFF (struct _dwg_object_LTYPE, strings_area),
     1,1,0, 0 },
+  { "strings_area_size",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_LTYPE, strings_area_size),
+    0,0,0, 0 },
   { "unknown_r11",	"RC", sizeof (BITCODE_RC),  OFF (struct _dwg_object_LTYPE, unknown_r11),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},

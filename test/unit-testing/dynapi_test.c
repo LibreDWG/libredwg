@@ -59915,6 +59915,21 @@ static int test_LTYPE (const Dwg_Object *obj)
         fail ("LTYPE.strings_area [TF]");
   }
   {
+    BITCODE_BS strings_area_size;
+    if (dwg_dynapi_entity_value (ltype, "LTYPE", "strings_area_size", &strings_area_size, NULL)
+        && strings_area_size == ltype->strings_area_size)
+      pass ();
+    else
+      fail ("LTYPE.strings_area_size [BS] %hu != %hu", ltype->strings_area_size, strings_area_size);
+    strings_area_size++;
+    if (dwg_dynapi_entity_set_value (ltype, "LTYPE", "strings_area_size", &strings_area_size, 0)
+        && strings_area_size == ltype->strings_area_size)
+      pass ();
+    else
+      fail ("LTYPE.strings_area_size [BS] set+1 %hu != %hu", ltype->strings_area_size, strings_area_size);
+    ltype->strings_area_size--;
+  }
+  {
     BITCODE_RC unknown_r11;
     if (dwg_dynapi_entity_value (ltype, "LTYPE", "unknown_r11", &unknown_r11, NULL)
         && unknown_r11 == ltype->unknown_r11)
