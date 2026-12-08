@@ -5511,7 +5511,8 @@ dwg_decode_proxy_dxf (const Dwg_Object *restrict obj, int *restrict error)
         case DWG_VT_INT8:
         case DWG_VT_BOOL:
           rb->value.i8 = (char)bit_read_BS (&dat);
-          LOG_TRACE ("proxy dxf: %d %d\n", rb->type, (int)rb->value.i8);
+          LOG_TRACE ("proxy dxf: %d %d\n", rb->type,
+                     (int)(signed char)rb->value.i8);
           break;
         case DWG_VT_INT32:
           rb->value.i32 = (int)bit_read_BL (&dat);
@@ -5681,7 +5682,7 @@ proxy_dxf_bits (const Dwg_Object *restrict obj,
           break;
         case DWG_VT_INT8:
         case DWG_VT_BOOL:
-          bit_write_BS (&dat, (BITCODE_BS)(short)rb->value.i8);
+          bit_write_BS (&dat, (BITCODE_BS)(short)(signed char)rb->value.i8);
           break;
         case DWG_VT_INT32:
           bit_write_BL (&dat, (BITCODE_BL)rb->value.i32);

@@ -3668,9 +3668,9 @@ test_dxf_proxy_from_dxf (const char *acadver)
           || r[3]->value.pt[2] != 0.0 || r[4]->value.dbl != 6.5
           || r[5]->type != 50 || fabs (r[5]->value.dbl - 90.0) > 1e-9
           || r[6]->value.i16 != -3 || r[7]->value.i32 != 70000
-          || r[8]->value.i64 != 5000000000ULL || r[9]->value.i8 != -56
-          || r[10]->value.i8 != 1 || r[11]->type != 310
-          || r[11]->value.str.size != 3
+          || r[8]->value.i64 != 5000000000ULL
+          || (signed char)r[9]->value.i8 != -56 || r[10]->value.i8 != 1
+          || r[11]->type != 310 || r[11]->value.str.size != 3
           || memcmp (r[11]->value.str.u.data, "\x01\x02\xAB", 3)
           || r[12]->value.absref != 0x1F || r[13]->value.absref != 0x2B
           || r[14]->value.absref != 0x2C || r[15]->value.absref != 0x2D

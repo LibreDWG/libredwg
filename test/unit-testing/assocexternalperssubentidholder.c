@@ -29,7 +29,9 @@ api_process (dwg_object *obj)
                    BS);
   CHK_ENTITY_TYPE (_obj, ASSOCEXTERNALPERSSUBENTIDHOLDER, has_transform, B);
   if (has_transform)
-    CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCEXTERNALPERSSUBENTIDHOLDER, transform,
-                            16, BD);
+    {
+      CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCEXTERNALPERSSUBENTIDHOLDER, transform,
+                              16, BD);
+    }
 #endif
 }

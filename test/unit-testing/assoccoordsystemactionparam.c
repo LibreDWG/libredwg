@@ -28,16 +28,22 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM, class_version, BS);
   CHK_ENTITY_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM, has_coord_system, B);
   if (has_coord_system)
-    CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM, coord_system,
-                            16, BD);
+    {
+      CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM, coord_system,
+                              16, BD);
+    }
   CHK_ENTITY_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM,
                    has_evaluated_coord_system, B);
   if (has_evaluated_coord_system)
-    CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM,
-                            evaluated_coord_system, 16, BD);
+    {
+      CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM,
+                              evaluated_coord_system, 16, BD);
+    }
   CHK_ENTITY_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM, has_object_coord_system,
                    B);
   if (has_object_coord_system)
-    CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM,
-                            object_coord_system, 16, BD);
+    {
+      CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCCOORDSYSTEMACTIONPARAM,
+                              object_coord_system, 16, BD);
+    }
 }

@@ -39,12 +39,16 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER,
                    has_transform3d, B);
   if (has_transform3d)
-    CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER,
-                            transform3d, 16, BD);
+    {
+      CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER,
+                              transform3d, 16, BD);
+    }
   CHK_ENTITY_TYPE (_obj, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER, has_transform,
                    B);
   if (has_transform)
-    CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER,
-                            transform, 16, BD);
+    {
+      CHK_ENTITY_VECTOR_TYPE (_obj, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER,
+                              transform, 16, BD);
+    }
 #endif
 }

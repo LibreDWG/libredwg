@@ -562,7 +562,8 @@ dxf_skip_ws (Bit_Chain *dat)
         return (rettype)ret;                                                  \
       }                                                                       \
     errno = 0;                                                                \
-    num = strtol ((char *)&dat->chain[dat->byte], &endptr, 10);               \
+    /* not strtol: a 160 group needs 64 bits also with a 32bit long */        \
+    num = strtoll ((char *)&dat->chain[dat->byte], &endptr, 10);              \
     if (endptr)                                                               \
       {                                                                       \
         if (endptr == (char *)&dat->chain[dat->byte])                         \
@@ -16133,7 +16134,7 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
       break;
     case DWG_VT_INT8:
     case DWG_VT_BOOL:
-      rb->value.i8 = (char)num;
+      rb->value.i8 = (char)(int)num; // char may be unsigned
       break;
     case DWG_VT_INT32:
       rb->value.i32
