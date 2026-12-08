@@ -1713,6 +1713,21 @@ dxf_read_CMC (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
 
 static void dxf_set_DWGCODEPAGE (Bit_Chain *dat, Dwg_Data *dwg);
 
+/* A julian date as days and milliseconds. A number which is no date has
+   none: it does not fit. */
+static void
+dxf_set_TIMEBLL (BITCODE_TIMEBLL *restrict date, const double value)
+{
+  date->value = value;
+  date->days = 0;
+  date->ms = 0;
+  if (value >= 0.0 && value < 4294967296.0)
+    {
+      date->days = (BITCODE_BL)trunc (value);
+      date->ms = (BITCODE_BL)(86400000.0 * (value - date->days));
+    }
+}
+
 static int
 dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
@@ -1911,9 +1926,7 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           else if (pair->type == DWG_VT_REAL && strEQc (f->type, "TIMEBLL"))
             {
               static BITCODE_TIMEBLL date = { 0, 0, 0 };
-              date.value = pair->value.d;
-              date.days = (BITCODE_BL)trunc (pair->value.d);
-              date.ms = (BITCODE_BL)(86400000.0 * (date.value - date.days));
+              dxf_set_TIMEBLL (&date, pair->value.d);
               LOG_TRACE ("HEADER.%s %.09f (" FORMAT_BL ", " FORMAT_BL
                          ") [TIMEBLL %d]\n",
                          &field[1], date.value, date.days, date.ms,
@@ -21218,10 +21231,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                && strEQc (f->type, "TIMEBLL"))
                         {
                           static BITCODE_TIMEBLL date = { 0, 0, 0 };
-                          date.value = pair->value.d;
-                          date.days = (BITCODE_BL)trunc (pair->value.d);
-                          date.ms = (BITCODE_BL)(86400000.0
-                                                 * (date.value - date.days));
+                          dxf_set_TIMEBLL (&date, pair->value.d);
                           LOG_TRACE ("%s.%s %.09f (" FORMAT_BL ", " FORMAT_BL
                                      ") [TIMEBLL %d]\n",
                                      name, f->name, date.value, date.days,

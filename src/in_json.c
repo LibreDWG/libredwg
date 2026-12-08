@@ -1051,8 +1051,14 @@ json_TIMEBLL (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
       num = json_float (dat, tokens);
       JSON_TOKENS_CHECK_OVERFLOW_VOID
       date->value = num;
-      date->days = (BITCODE_BL)trunc (num);
-      date->ms = (BITCODE_BL)((date->value - date->days) * 86400000.0);
+      date->days = 0;
+      date->ms = 0;
+      // not a number which is no date: it does not fit
+      if (num >= 0.0 && num < 4294967296.0)
+        {
+          date->days = (BITCODE_BL)trunc (num);
+          date->ms = (BITCODE_BL)((date->value - date->days) * 86400000.0);
+        }
     }
   LOG_TRACE ("%s: %.08f (%u, %u) [TIMEBLL]\n", name, date->value, date->days,
              date->ms);
