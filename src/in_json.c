@@ -35,6 +35,7 @@
 #include "dynapi.h"
 #include "classes.h"
 #include "in_json.h"
+#include "free.h"
 
 #define DWG_LOGLEVEL loglevel
 #include "logging.h"
@@ -4694,11 +4695,13 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               LOG_TRACE ("unknown_rest: %.*s\n", t->end - t->start,
                          &dat->chain[t->start]);
             }
-          else if (strEQc (key, "eed")
-                   // obj->tio.object shares a common prefix with entity until
-                   // eed
-                   && !obj->tio.object->num_eed && t->type == JSMN_ARRAY)
+          else if (strEQc (key, "eed") && t->type == JSMN_ARRAY)
             {
+              // a repeated key replaces the first, with its count
+              if (obj->tio.object->num_eed)
+                dwg_free_eed (obj);
+              // obj->tio.object shares a common prefix with entity until
+              // eed
               json_eed (dat, dwg, tokens, obj->tio.object);
               JSON_TOKENS_CHECK_OVERFLOW (goto harderr)
             }
