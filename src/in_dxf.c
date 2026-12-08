@@ -2017,62 +2017,213 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return 0;
 }
 
-/* The handle of the BLOCK_RECORD *Model_Space of an ASCII DXF, a quick scan
-   without reading the file. 0 if not found. The generated *Model_Space
-   starts with this handle, and not with 0x1F which another table record,
-   such as the LAYER table, may have in the DXF. */
-static BITCODE_RLL
-dxf_scan_modelspace_handle (const Bit_Chain *restrict dat)
+/* The handles of the objects in the DXF, from a quick scan before it is
+   read.  The importer adds some objects by itself: the *Model_Space
+   BLOCK_HEADER, the BLOCK_CONTROL of a r12 DXF, the controls of tables
+   without a handle, ...  These must not get the handle of a DXF object, also
+   not of one which is read later.  GH #1641 */
+static struct _dxf_handles
 {
-  const unsigned char *p = dat->chain;
-  const unsigned char *chain_end = dat->chain + dat->size;
-  BITCODE_RLL hdl = 0;
-  int is_block_record = 0;
-  int is_ms = 0;
+  BITCODE_RLL mspace; // of the BLOCK_RECORD *Model_Space, or 0
+  BITCODE_RLL max;    // the highest one
+  uint64_t low;       // bitset of the ones below 64
+} dxf_hdls;
 
-  if (!p || dat->size < 32 || !memcmp (p, "AutoCAD Binary DXF", 18))
-    return 0;
-  while (p < chain_end)
+/* The group at p of an ASCII or binary DXF: its code, and its value if it is
+   a string or handle, unconverted.  Returns the position of the next group,
+   or NULL at the end. */
+static const unsigned char *
+dxf_scan_pair (const Bit_Chain *restrict dat, const unsigned char *p,
+               int *restrict codep, const char **restrict valuep,
+               size_t *restrict lenp)
+{
+  const unsigned char *const chain_end = dat->chain + dat->size;
+  const unsigned char *eol;
+  size_t size;
+  int code = 0;
+
+  *lenp = 0;
+  *valuep = (const char *)p;
+  if (!(dat->opts & DWG_OPTS_DXFB))
     {
-      char code[8];
-      char value[80];
-      size_t n = 0, m = 0;
-      // the group code line
-      while (p < chain_end && (*p == ' ' || *p == '\t'))
+      // the group code line, after blank lines as with strtol
+      while (p < chain_end
+             && (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n'))
         p++;
-      while (p < chain_end && *p != '\n' && *p != '\r'
-             && n < sizeof (code) - 1)
-        code[n++] = (char)*p++;
-      code[n] = '\0';
-      while (p < chain_end && *p != '\n')
-        p++;
-      p++; // the \n
+      if (p >= chain_end)
+        return NULL;
+      if (*p < '0' || *p > '9')
+        code = -1;
+      while (p < chain_end && *p >= '0' && *p <= '9' && code < 10000)
+        code = (code * 10) + (*p++ - '0');
+      eol = (const unsigned char *)memchr (p, '\n', chain_end - p);
+      if (!eol)
+        return NULL;
+      p = eol + 1;
       // the value line
-      while (p < chain_end && *p != '\n' && *p != '\r'
-             && m < sizeof (value) - 1)
-        value[m++] = (char)*p++;
-      value[m] = '\0';
-      while (p < chain_end && *p != '\n')
-        p++;
-      p++;
-      if (!strcmp (code, "0"))
-        {
-          if (is_block_record && is_ms && hdl)
-            return hdl;
-          // a new record
-          is_block_record = !strcmp (value, "BLOCK_RECORD");
-          is_ms = 0;
-          hdl = 0;
-        }
-      else if (is_block_record && !strcmp (code, "5") && !hdl)
-        hdl = strtoull (value, NULL, 16);
-      else if (is_block_record && !strcmp (code, "2")
-               && !strcasecmp (value, "*Model_Space"))
-        is_ms = 1;
-      else if (!strcmp (code, "2") && !strcmp (value, "ENTITIES"))
-        break;
+      eol = (const unsigned char *)memchr (p, '\n', chain_end - p);
+      size = eol ? (size_t)(eol - p) : (size_t)(chain_end - p);
+      *codep = code;
+      *valuep = (const char *)p;
+      *lenp = size && p[size - 1] == '\r' ? size - 1 : size;
+      return eol ? eol + 1 : chain_end;
     }
-  return 0;
+  // binary, as in dxf_read_pair_1. Before r14 with 1-byte group codes
+  if (p >= chain_end)
+    return NULL;
+  if (dat->version < R_14 && *p != 0xff)
+    code = *p++;
+  else
+    {
+      if (dat->version < R_14)
+        p++; // the 0xff
+      if (chain_end - p < 2)
+        return NULL;
+      code = (short)(p[0] | (p[1] << 8));
+      p += 2;
+    }
+  *codep = code;
+  switch (dwg_resbuf_value_type ((short)code))
+    {
+    case DWG_VT_STRING:
+    case DWG_VT_HANDLE:
+    case DWG_VT_OBJECTID:
+      eol = (const unsigned char *)memchr (p, '\0', chain_end - p);
+      if (!eol)
+        return NULL;
+      *valuep = (const char *)p;
+      *lenp = (size_t)(eol - p);
+      return eol + 1;
+    case DWG_VT_BOOL:
+      size = 1;
+      break;
+    case DWG_VT_INT8:
+    case DWG_VT_INT16:
+      size = 2;
+      break;
+    case DWG_VT_INT32:
+      size = 4;
+      break;
+    case DWG_VT_INT64:
+    case DWG_VT_REAL:
+    case DWG_VT_POINT3D:
+      size = 8;
+      break;
+    case DWG_VT_BINARY:
+      if (p >= chain_end)
+        return NULL;
+      size = 1 + (size_t)*p;
+      break;
+    case DWG_VT_INVALID:
+    default:
+      return NULL;
+    }
+  if ((size_t)(chain_end - p) < size)
+    return NULL;
+  return p + size;
+}
+
+/* Sets dxf_hdls: which handles the objects of the DXF have, and with it the
+   one of the BLOCK_RECORD *Model_Space.  The generated *Model_Space starts
+   with this handle, and not with 0x1F which another table record, such as
+   the LAYER table, may have in the DXF.  A BLOCK_RECORD with 1F is taken as
+   the *Model_Space when none has this name: it may be named *U, with the
+   name in its xdata. */
+static void
+dxf_scan_handles (const Bit_Chain *restrict dat)
+{
+  const unsigned char *p;
+  const char *value;
+  size_t len;
+  int code;
+  BITCODE_RLL rec_hdl = 0;
+  int is_block_record = 0;
+  int is_dimstyle = 0;
+  int is_ms = 0;
+  int is_var = 0;
+  int is_1f_block_record = 0;
+
+  memset (&dxf_hdls, 0, sizeof (dxf_hdls));
+  if (!dat->chain || dat->size < 32 || dat->byte >= dat->size)
+    return;
+  if (!(dat->opts & DWG_OPTS_DXFB)
+      && !memcmp (dat->chain, "AutoCAD Binary DXF", 18))
+    return;
+  p = &dat->chain[dat->byte];
+  while ((p = dxf_scan_pair (dat, p, &code, &value, &len)))
+    {
+      if (code == 0)
+        {
+          if (is_block_record && is_ms && rec_hdl && !dxf_hdls.mspace)
+            dxf_hdls.mspace = rec_hdl;
+          // a new record
+          is_block_record = len == 12 && !memcmp (value, "BLOCK_RECORD", 12);
+          is_dimstyle = len == 8 && !memcmp (value, "DIMSTYLE", 8);
+          is_ms = 0;
+          is_var = 0;
+          rec_hdl = 0;
+        }
+      else if (code == 9) // a HEADER variable: 5 is the $HANDSEED
+        is_var = 1;
+      else if (code == (is_dimstyle ? 105 : 5) && !is_var)
+        {
+          BITCODE_RLL hdl = 0;
+          size_t i = 0;
+          // as hex, as read with sscanf "%X"
+          while (i < len && (value[i] == ' ' || value[i] == '\t'))
+            i++;
+          for (; i < len && hdl <= UINT32_MAX; i++)
+            {
+              const char c = value[i];
+              if (c >= '0' && c <= '9')
+                hdl = (hdl << 4) | (BITCODE_RLL)(c - '0');
+              else if (c >= 'A' && c <= 'F')
+                hdl = (hdl << 4) | (BITCODE_RLL)(c - 'A' + 10);
+              else if (c >= 'a' && c <= 'f')
+                hdl = (hdl << 4) | (BITCODE_RLL)(c - 'a' + 10);
+              else
+                break;
+            }
+          // a pair holds no wider handle
+          if (!hdl || hdl > UINT32_MAX)
+            continue;
+          if (hdl > dxf_hdls.max)
+            dxf_hdls.max = hdl;
+          if (hdl < 64)
+            dxf_hdls.low |= UINT64_C (1) << hdl;
+          if (is_block_record && !rec_hdl)
+            {
+              rec_hdl = hdl;
+              if (hdl == 0x1F)
+                is_1f_block_record = 1;
+            }
+        }
+      else if (code == 2 && is_block_record && len == 12
+               && !strncasecmp (value, "*Model_Space", 12))
+        is_ms = 1;
+    }
+  if (!dxf_hdls.mspace && is_1f_block_record)
+    dxf_hdls.mspace = 0x1F;
+  LOG_TRACE ("DXF handles: max " FORMAT_HV ", *Model_Space " FORMAT_HV "\n",
+             dxf_hdls.max, dxf_hdls.mspace);
+}
+
+/* The next free handle for an object which the importer adds by itself:
+   above the handles of all DXF objects, also of the ones not yet read. */
+static BITCODE_RLL
+dxf_next_handle (const Dwg_Data *restrict dwg)
+{
+  const BITCODE_RLL next = dwg_next_handle (dwg);
+  return next > dxf_hdls.max ? next : dxf_hdls.max + 1;
+}
+
+/* The usual handle for such an object, if no DXF object has it. */
+static BITCODE_RLL
+dxf_free_handle (const Dwg_Data *restrict dwg, const unsigned usual)
+{
+  if (usual < 64 && !(dxf_hdls.low & (UINT64_C (1) << usual)))
+    return usual;
+  return dxf_next_handle (dwg);
 }
 
 static void
@@ -2147,7 +2298,19 @@ dxf_fixup_header (Bit_Chain *dat, Dwg_Data *dwg)
     dat->version = dwg->header.version;
   _verp = dwg_version_struct (dwg->header.version);
   if (vars->HANDSEED)
-    vars->HANDSEED->handleref.code = 0;
+    {
+      // not a handle of the DXF: the objects added here take the next ones
+      if (dxf_hdls.max && vars->HANDSEED->absolute_ref <= dxf_hdls.max)
+        {
+          LOG_WARN ("Invalid HEADER.HANDSEED " FORMAT_HV
+                    " <= max handle " FORMAT_HV,
+                    vars->HANDSEED->absolute_ref, dxf_hdls.max);
+          // a new ref: the DXF object with this handle shares the old one
+          vars->HANDSEED = NULL;
+          vars->HANDSEED = dwg_add_handleref (dwg, 0, dxf_hdls.max + 1, NULL);
+        }
+      vars->HANDSEED->handleref.code = 0;
+    }
   if (vars->DWGCODEPAGE)
     dxf_set_DWGCODEPAGE (dat, dwg);
   else
@@ -2197,52 +2360,6 @@ dxf_fixup_header (Bit_Chain *dat, Dwg_Data *dwg)
                  : "{DE6A95C3-2D01-4A77-AC28-3C42FCFFF657}"); // R_2000
 }
 
-/* The highest handle (group 5 or 105) of an ASCII DXF, a quick scan without
-   reading the file. 0 without handles, or with a binary DXF. */
-static BITCODE_RLL
-dxf_scan_max_handle (const Bit_Chain *restrict dat)
-{
-  const unsigned char *p = dat->chain;
-  const unsigned char *chain_end = dat->chain + dat->size;
-  BITCODE_RLL max_hdl = 0;
-
-  if (!p || dat->size < 32 || !memcmp (p, "AutoCAD Binary DXF", 18))
-    return 0;
-  while (p < chain_end)
-    {
-      char code[8];
-      char value[20];
-      size_t n = 0, m = 0;
-      // the group code line
-      while (p < chain_end && (*p == ' ' || *p == '\t'))
-        p++;
-      while (p < chain_end && *p != '\n' && *p != '\r'
-             && n < sizeof (code) - 1)
-        code[n++] = (char)*p++;
-      code[n] = '\0';
-      while (p < chain_end && *p != '\n')
-        p++;
-      p++; // the \n
-      // the value line
-      while (p < chain_end && *p != '\n' && *p != '\r'
-             && m < sizeof (value) - 1)
-        value[m++] = (char)*p++;
-      value[m] = '\0';
-      while (p < chain_end && *p != '\n')
-        p++;
-      p++;
-      if (!strcmp (code, "5") || !strcmp (code, "105"))
-        {
-          char *endp;
-          BITCODE_RLL hdl = strtoull (value, &endp, 16);
-          // not a name or a too long handle
-          if (endp != value && !*endp && m <= 16 && hdl > max_hdl)
-            max_hdl = hdl;
-        }
-    }
-  return max_hdl;
-}
-
 /* Before the first section after HEADER, or without any HEADER.
    A DXF without HEADER has no $ACADVER and $HANDSEED. It is an r11/r12 DXF,
    unless it comes with a BLOCK_RECORD table (r13 and later).
@@ -2265,7 +2382,7 @@ dxf_prepare_sections (Bit_Chain *dat, Dwg_Data *dwg, const int seen_header,
     }
   if (!vars->HANDSEED)
     {
-      BITCODE_RLL max_hdl = dxf_scan_max_handle (dat);
+      const BITCODE_RLL max_hdl = dxf_hdls.max;
       if (max_hdl)
         {
           vars->HANDSEED = dwg_add_handleref (dwg, 0, max_hdl + 1, NULL);
@@ -2274,9 +2391,9 @@ dxf_prepare_sections (Bit_Chain *dat, Dwg_Data *dwg, const int seen_header,
         }
     }
   // R11/R12 DXF has no BLOCK_RECORD table. Create BLOCK_CONTROL
-  // with handle 1 before the sections are read, since it is the expected
-  // ownerhandle of the model-space BLOCK_HEADER added at startup.
-  // Also without a TABLES section.
+  // before the sections are read, since it is the expected ownerhandle of
+  // the model-space BLOCK_HEADER added at startup. Also without a TABLES
+  // section.
   if (dwg->header.from_version <= R_12
       && !dwg->header_vars.BLOCK_CONTROL_OBJECT)
     {
@@ -2286,14 +2403,16 @@ dxf_prepare_sections (Bit_Chain *dat, Dwg_Data *dwg, const int seen_header,
       Dwg_Object_BLOCK_CONTROL *_bctrl;
       Dwg_Object *mspace;
       BITCODE_H ref;
+      // 1, if no table record or entity of the DXF has it
+      const BITCODE_RLL ctrl_hdl = dxf_free_handle (dwg, 1);
       NEW_OBJECT (dwg, obj);
       ADD_OBJECT1 (BLOCK_CONTROL, LTYPE_CONTROL);
       obj->tio.object->is_xdic_missing = 1;
-      dwg_add_handle (&obj->handle, 0, 1, obj);
+      dwg_add_handle (&obj->handle, 0, ctrl_hdl, obj);
       LOG_TRACE ("BLOCK_CONTROL.handle = (0.%d." FORMAT_HV ")\n",
                  obj->handle.size, obj->handle.value);
       dwg->header_vars.BLOCK_CONTROL_OBJECT
-          = dwg_add_handleref (dwg, 3, 1, obj);
+          = dwg_add_handleref (dwg, 3, ctrl_hdl, obj);
       LOG_TRACE ("HEADER.BLOCK_CONTROL_OBJECT = " FORMAT_REF "\n",
                  ARGS_REF (dwg->header_vars.BLOCK_CONTROL_OBJECT));
       // Register the initial *Model_Space BLOCK_HEADER (object[0])
@@ -2307,7 +2426,8 @@ dxf_prepare_sections (Bit_Chain *dat, Dwg_Data *dwg, const int seen_header,
       LOG_TRACE ("BLOCK_CONTROL.model_space = " FORMAT_REF "\n",
                  ARGS_REF (_bctrl->model_space));
       // Fix up ownerhandle of initial BLOCK_HEADER → BLOCK_CONTROL
-      mspace->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, 1, NULL);
+      mspace->tio.object->ownerhandle
+          = dwg_add_handleref (dwg, 4, ctrl_hdl, NULL);
     }
 }
 
@@ -11938,7 +12058,7 @@ do_return:
   // A minimal DXF will have no handle values, assign them then
   if (!obj->handle.value)
     {
-      BITCODE_RLL next_handle = dwg_next_handle (dwg);
+      BITCODE_RLL next_handle = dxf_next_handle (dwg);
       // pass obj so object_map is populated for dwg_resolve_handle later
       dwg_add_handle (&obj->handle, 0, next_handle, obj);
       // adds header_vars->CONTROL ref
@@ -14676,7 +14796,7 @@ dxf_postprocess_SEQEND (Dwg_Object *restrict obj)
   // pre-R13 DXF has no handles. The owner's seqend ref needs one.
   if (!obj->handle.value)
     {
-      BITCODE_RLL next_handle = dwg_next_handle (dwg);
+      BITCODE_RLL next_handle = dxf_next_handle (dwg);
       dwg_add_handle (&obj->handle, 0, next_handle, obj);
       LOG_TRACE ("SEQEND.handle = (0.%d." FORMAT_HV ")\n", obj->handle.size,
                  obj->handle.value);
@@ -17029,9 +17149,17 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 // dwg->object[], invalidating obj. Re-fetch by index before
                 // dereferencing it again (GHSA-qcxp-m6vj-h5h8).
                 BITCODE_BL objidx = obj->index;
-                Dwg_Object_VX_TABLE_RECORD *vx = dwg_add_VX (dwg, "");
-                Dwg_Object *vxobj = dwg_obj_generic_to_object (vx, &error);
+                Dwg_Object_VX_TABLE_RECORD *vx;
+                Dwg_Object *vxobj;
                 Dwg_Entity_VIEWPORT *_vobj;
+                // dwg_add_VX takes its handles from the HANDSEED. Without a
+                // $HANDSEED this starts above the handles of the DXF, and
+                // not after the last object.
+                if (!dwg->header_vars.HANDSEED)
+                  dwg->header_vars.HANDSEED = dwg_add_handleref (
+                      dwg, 0, dxf_next_handle (dwg), NULL);
+                vx = dwg_add_VX (dwg, "");
+                vxobj = dwg_obj_generic_to_object (vx, &error);
                 obj = &dwg->object[objidx];
                 _vobj = obj->tio.entity->tio.VIEWPORT;
                 vx->is_on = 1; // until its 68 says otherwise (postprocess)
@@ -22172,7 +22300,7 @@ dxf_tables_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               // A minimal DXF will have no handle values
               if (!obj->handle.value)
                 {
-                  BITCODE_RLL next_handle = dwg_next_handle (dwg);
+                  BITCODE_RLL next_handle = dxf_next_handle (dwg);
                   // pass obj so object_map is populated for dwg_resolve_handle
                   // later
                   dwg_add_handle (&obj->handle, 0, next_handle, obj);
@@ -22347,7 +22475,7 @@ dxf_tables_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             // A minimal DXF will have no handle values, assign them then
             if (!ctrl->handle.value)
               {
-                BITCODE_RLL next_handle = dwg_next_handle (dwg);
+                BITCODE_RLL next_handle = dxf_next_handle (dwg);
                 dwg_add_handle (&ctrl->handle, 0, next_handle, ctrl);
                 // adds header_vars->CONTROL ref
                 (void)dwg_ctrl_table (dwg, table);
@@ -22440,7 +22568,7 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               obj = &dwg->object[idx - 1];
               if (idx && !obj->handle.value)
                 {
-                  BITCODE_RLL next_handle = dwg_next_handle (dwg);
+                  BITCODE_RLL next_handle = dxf_next_handle (dwg);
                   dwg_add_handle (&obj->handle, 0, next_handle, obj);
                   LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                              obj->handle.size, obj->handle.value);
@@ -22510,7 +22638,7 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               if (!obj->handle.value && dat->from_version < R_13b1
                   && obj->supertype == DWG_SUPERTYPE_ENTITY)
                 {
-                  BITCODE_RLL next_handle = dwg_next_handle (dwg);
+                  BITCODE_RLL next_handle = dxf_next_handle (dwg);
                   dwg_add_handle (&obj->handle, 0, next_handle, obj);
                   LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                              obj->handle.size, obj->handle.value);
@@ -22606,7 +22734,7 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                               // which fails (returns 0) when HANDSEED is
                               // uninitialized during DXF import. Pre-set
                               // dwg->next_hdl so it picks the right value.
-                              dwg->next_hdl = dwg_next_handle (dwg);
+                              dwg->next_hdl = dxf_next_handle (dwg);
                               if (bctrl)
                                 {
                                   _bctrl
@@ -22784,7 +22912,7 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   obj = &dwg->object[dwg->num_objects - 1];
   if (dwg->num_objects && !obj->handle.value)
     {
-      BITCODE_RLL next_handle = dwg_next_handle (dwg);
+      BITCODE_RLL next_handle = dxf_next_handle (dwg);
       dwg_add_handle (&obj->handle, 0, next_handle, obj);
       LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                  obj->handle.size, obj->handle.value);
@@ -22947,9 +23075,10 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
   Dxf_Pair *pair = dxf_read_pair (dat);
   char name[80];
+  // or the generated *Model_Space, the first object
   BITCODE_RLL mspace = dwg->header_vars.BLOCK_RECORD_MSPACE
                            ? dwg->header_vars.BLOCK_RECORD_MSPACE->absolute_ref
-                           : 0x1F;
+                           : dwg->object[0].handle.value;
   BITCODE_RLL pspace = dwg->header_vars.BLOCK_RECORD_PSPACE
                            ? dwg->header_vars.BLOCK_RECORD_PSPACE->absolute_ref
                            : 0UL;
@@ -22987,7 +23116,7 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               Dwg_Object *obj = &dwg->object[dwg->num_objects - 1];
               if (!obj->handle.value)
                 {
-                  BITCODE_RLL next_handle = dwg_next_handle (dwg);
+                  BITCODE_RLL next_handle = dxf_next_handle (dwg);
                   dwg_add_handle (&obj->handle, 0, next_handle, obj);
                   LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                              obj->handle.size, obj->handle.value);
@@ -23026,7 +23155,7 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               Dwg_Object_Entity *ent = obj->tio.entity;
               if (!obj->handle.value)
                 {
-                  BITCODE_RLL next_handle = dwg_next_handle (dwg);
+                  BITCODE_RLL next_handle = dxf_next_handle (dwg);
                   dwg_add_handle (&obj->handle, 0, next_handle, obj);
                 }
               // FIXUP hack for added VX and VX_CONTROL
@@ -23082,7 +23211,7 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           Dwg_Object *obj = &dwg->object[dwg->num_objects - 1];
           if (!obj->handle.value)
             {
-              BITCODE_RLL next_handle = dwg_next_handle (dwg);
+              BITCODE_RLL next_handle = dxf_next_handle (dwg);
               dwg_add_handle (&obj->handle, 0, next_handle, obj);
               LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                          obj->handle.size, obj->handle.value);
@@ -23766,6 +23895,8 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   eed_hdls = new_array_hdls (16);
   obj_hdls = new_array_hdls (16);
 
+  // the handles which the objects added by the importer may not take
+  dxf_scan_handles (dat);
   // start with the BLOCK_HEADER at objid 0
   if (!dwg->num_objects)
     {
@@ -23780,9 +23911,10 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       LOG_TRACE ("%s.name = %s [TV 2]\n", dxfname, T_STR (_obj->name));
       _obj->is_xref_ref = 1;
       obj->tio.object->is_xdic_missing = 1;
-      // a quick scan of the ASCII DXF for the real *Model_Space handle
-      ms_hdl = dxf_scan_modelspace_handle (dat);
-      dwg_add_handle (&obj->handle, 0, ms_hdl ? ms_hdl : 0x1F, obj);
+      // the real *Model_Space handle, or one which the DXF does not use
+      ms_hdl = dxf_hdls.mspace;
+      dwg_add_handle (&obj->handle, 0,
+                      ms_hdl ? ms_hdl : dxf_free_handle (dwg, 0x1F), obj);
       LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                  obj->handle.size, obj->handle.value);
       obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, 1, NULL);

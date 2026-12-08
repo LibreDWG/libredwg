@@ -4152,6 +4152,148 @@ test_dxf_header_angbase (void)
   return numfailed ();
 }
 
+/* The number of objects which share their handle with an earlier object. */
+static int
+duplicate_handles (const Dwg_Data *dwg)
+{
+  int dups = 0;
+  for (BITCODE_BL i = 1; i < dwg->num_objects; i++)
+    for (BITCODE_BL j = 0; j < i; j++)
+      if (dwg->object[i].handle.value == dwg->object[j].handle.value)
+        {
+          dups++;
+          break;
+        }
+  return dups;
+}
+
+/* The importer adds objects which the DXF does not have: the *Model_Space
+   BLOCK_HEADER, the BLOCK_CONTROL and the table controls of a r12 DXF, the
+   VX_TABLE_RECORD of a VIEWPORT. They took 1, 1F and the handles after the
+   $HANDSEED or after the last object, also when an object of the DXF has
+   such a handle. With two objects for a handle the object map of the
+   written DWG was not readable, and all entities were lost. GH #1641 */
+static int
+test_dxf_low_handles (void)
+{
+#  define LOW_HANDLES_LINE(hdl)                                               \
+    "  0\nLINE\n  5\n" hdl "\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"         \
+    " 11\n1.0\n 21\n1.0\n 31\n0.0\n"
+  // a VPORT with 1, a LAYER with 1F and a $HANDSEED below the LINEs
+  static const char r12[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n"
+        "  9\n$HANDLING\n 70\n     1\n  9\n$HANDSEED\n  5\n2\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nTABLES\n"
+        "  0\nTABLE\n  2\nVPORT\n 70\n     1\n"
+        "  0\nVPORT\n  5\n1\n  2\n*ACTIVE\n 70\n     0\n  0\nENDTAB\n"
+        "  0\nTABLE\n  2\nLTYPE\n 70\n     1\n"
+        "  0\nLTYPE\n  5\n2\n  2\nCONTINUOUS\n 70\n     0\n  3\nSolid line\n"
+        " 72\n    65\n 73\n     0\n 40\n0.0\n  0\nENDTAB\n"
+        "  0\nTABLE\n  2\nLAYER\n 70\n     1\n"
+        "  0\nLAYER\n  5\n1F\n  2\n0\n 70\n     0\n 62\n     7\n"
+        "  6\nCONTINUOUS\n  0\nENDTAB\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n" LOW_HANDLES_LINE ("20")
+            LOW_HANDLES_LINE ("21") "  0\nENDSEC\n  0\nEOF\n";
+  // no $HANDSEED: the VX of the VIEWPORT is added before the LINEs are read
+  static const char r14[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1014\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nVIEWPORT\n  5\n100\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"
+        " 40\n1.0\n 41\n1.0\n 68\n     1\n 69\n     1\n" LOW_HANDLES_LINE ("1")
+            LOW_HANDLES_LINE ("2") "  0\nENDSEC\n  0\nEOF\n";
+#  undef LOW_HANDLES_LINE
+  static const struct
+  {
+    const char *name;
+    const char *dxf;
+    size_t size;
+    Dwg_Version_Type version;
+    // the DXF objects keep their handles
+    Dwg_Object_Type types[4];
+    BITCODE_RLL handles[4];
+  } tests[] = {
+    { "r12 as r2000",
+      r12,
+      sizeof (r12) - 1,
+      R_2000,
+      { DWG_TYPE_VPORT, DWG_TYPE_LAYER, DWG_TYPE_LINE, DWG_TYPE_LINE },
+      { 1, 0x1F, 0x20, 0x21 } },
+    { "r12 as r2018",
+      r12,
+      sizeof (r12) - 1,
+      R_2018,
+      { DWG_TYPE_VPORT, DWG_TYPE_LAYER, DWG_TYPE_LINE, DWG_TYPE_LINE },
+      { 1, 0x1F, 0x20, 0x21 } },
+    { "r14 VIEWPORT as r2000",
+      r14,
+      sizeof (r14) - 1,
+      R_2000,
+      { DWG_TYPE_VIEWPORT, DWG_TYPE_LINE, DWG_TYPE_LINE, DWG_TYPE_LINE },
+      { 0x100, 1, 2, 2 } },
+  };
+  const char *dwgfile = "dxf_low_handles.dwg";
+  const int lvl = is_make_silent () ? 0 : 2; // the readers reset it
+
+  failed = 0;
+  loglevel = lvl;
+  for (unsigned t = 0; t < sizeof (tests) / sizeof (tests[0]); t++)
+    {
+      Dwg_Data dwg = { 0 };
+      Dwg_Data dwg2 = { 0 };
+      Bit_Chain dat = { 0 };
+      int error, dups, kept = 0, lines = 0;
+
+      dat.chain = (unsigned char *)strdup (tests[t].dxf);
+      dat.size = tests[t].size;
+      dwg.header.version = tests[t].version;
+      error = dwg_read_dxf (&dat, &dwg);
+      loglevel = lvl;
+      free (dat.chain);
+      if (error >= DWG_ERR_CRITICAL)
+        {
+          fail ("dxf_low_handles %s: dwg_read_dxf 0x%x", tests[t].name, error);
+          dwg_free (&dwg);
+          continue;
+        }
+      dups = duplicate_handles (&dwg);
+      for (unsigned k = 0; k < 4; k++)
+        for (BITCODE_BL i = 0; i < dwg.num_objects; i++)
+          if (dwg.object[i].handle.value == tests[t].handles[k]
+              && dwg.object[i].fixedtype == tests[t].types[k])
+            {
+              kept++;
+              break;
+            }
+      if (dups || kept != 4)
+        fail ("dxf_low_handles %s: %d objects with the handle of another "
+              "object, %d of 4 DXF handles kept",
+              tests[t].name, dups, kept);
+      else
+        ok ("dxf_low_handles %s: unique handles", tests[t].name);
+
+      dwg.header.version = tests[t].version;
+      unlink (dwgfile);
+      error = dwg_write_file (dwgfile, &dwg);
+      dwg_free (&dwg);
+      if (error < DWG_ERR_CRITICAL)
+        error = dwg_read_file (dwgfile, &dwg2);
+      loglevel = lvl;
+      unlink (dwgfile);
+      for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
+        if (dwg2.object[i].fixedtype == DWG_TYPE_LINE)
+          lines++;
+      dups = duplicate_handles (&dwg2);
+      if (error >= DWG_ERR_CRITICAL || dups || lines != 2)
+        fail ("dxf_low_handles %s: DWG error 0x%x, %d objects with the "
+              "handle of another object, %d of 2 LINEs",
+              tests[t].name, error, dups, lines);
+      else
+        ok ("dxf_low_handles %s: DWG with unique handles", tests[t].name);
+      dwg_free (&dwg2);
+    }
+  return numfailed ();
+}
+
 #endif
 
 #ifndef DISABLE_JSON
@@ -5510,6 +5652,7 @@ main (int argc, char *argv[])
   error += test_dxf_fields_in_order ();
   error += test_dxf_proxy_entity_from_dxf ();
   error += test_dxf_header_angbase ();
+  error += test_dxf_low_handles ();
 #endif
 #ifndef DISABLE_JSON
   error += test_json_sab_size ();
