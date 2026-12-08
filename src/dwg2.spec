@@ -8370,6 +8370,8 @@ DWG_OBJECT_END
 #undef vr_feat
 #undef vr_edge
 
+#endif /* DEBUG_CLASSES || IS_FREE */
+
 // dxfname: ACDBVIEWREPBLOCKREFERENCE
 // An AcDbBlockReference, with the layout of an INSERT, and the viewport of
 // its view rep as last handle, the owner_viewport_id. As the
@@ -8381,6 +8383,8 @@ DWG_ENTITY (VIEWREPBLOCKREFERENCE)
     FIELD_HANDLE (viewport, 4, 330);
   }
 DWG_ENTITY_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 // the abstract parent of the SECTIONLINE and DETAILBOUNDARY. Its handles
 // are symbol_style_id and owning_view_rep.

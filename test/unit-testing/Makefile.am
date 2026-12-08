@@ -363,6 +363,7 @@ testobjects = \
 
 # The unstable classes of the plugins
 testobjects += \
+	viewrepblockreference \
 	acsh_subent_color_class \
 	assocviewborderactionparam \
 	assocviewlabelactionparam \
@@ -1177,7 +1178,6 @@ testdebug = \
 	tablecontent \
 	tvdeviceproperties \
 	viewrep \
-	viewrepblockreference \
 	sectionline \
 	detailboundary \
 	assocviewrepprovisionalperssubentidmanager \

@@ -17860,6 +17860,18 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                              (unsigned)si, ARGS_REF (o->sections[si]));
                 }
             }
+          // the viewport of its view rep, after the owner
+          else if (obj->fixedtype == DWG_TYPE_VIEWREPBLOCKREFERENCE
+                   && obj->tio.entity->ownerhandle
+                   && strEQc (subclass, "AcDbViewRepBlockReference"))
+            {
+              Dwg_Entity_VIEWREPBLOCKREFERENCE *o
+                  = obj->tio.entity->tio.VIEWREPBLOCKREFERENCE;
+              o->viewport = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+              LOG_TRACE ("VIEWREPBLOCKREFERENCE.viewport = " FORMAT_REF
+                         " [H 330]\n",
+                         ARGS_REF (o->viewport));
+            }
           // a field, not the owner again
           else if (dxf_fields_in_order (obj->fixedtype)
                    && (is_entity ? obj->tio.entity->ownerhandle

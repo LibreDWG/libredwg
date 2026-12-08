@@ -17,7 +17,6 @@ api_process (dwg_object *obj)
   BITCODE_H viewport;
 
   Dwg_Version_Type version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   Dwg_Entity_VIEWREPBLOCKREFERENCE *_obj
       = dwg_object_to_VIEWREPBLOCKREFERENCE (obj);
 
@@ -48,5 +47,4 @@ api_process (dwg_object *obj)
       CHK_ENTITY_H (_obj, VIEWREPBLOCKREFERENCE, seqend);
     }
   CHK_ENTITY_H (_obj, VIEWREPBLOCKREFERENCE, viewport);
-#endif
 }

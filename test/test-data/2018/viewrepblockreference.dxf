@@ -681,6 +681,34 @@ SECTION
 2
 ENTITIES
   0
+VIEWPORT
+  5
+30011
+330
+1E
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbViewport
+ 10
+5.0
+ 20
+5.0
+ 30
+0.0
+ 40
+10.0
+ 41
+10.0
+ 68
+1
+ 69
+1
+  0
 ACDBVIEWREPBLOCKREFERENCE
   5
 30010
@@ -693,7 +721,7 @@ AcDbEntity
 100
 AcDbBlockReference
   2
-name_1
+*Paper_Space
  10
 1.5
  20
@@ -717,7 +745,7 @@ name_1
 100
 AcDbViewRepBlockReference
 330
-30001
+30011
   0
 ENDSEC
 0
