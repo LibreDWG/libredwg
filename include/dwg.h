@@ -4197,6 +4197,8 @@ typedef struct _dwg_object_LTYPE
   BITCODE_RD dashes_r11[12];
   BITCODE_B has_strings_area; /* if some shape_flag & 4 (ODA bug) */
   BITCODE_TF strings_area; /* 256 or 512 byte since r2007 */
+  BITCODE_BS strings_area_size; /* 256 or 512 once converted for a writer,
+                                  else 0: by the version it was read from */
   BITCODE_RC unknown_r11;
 } Dwg_Object_LTYPE;
 

@@ -2119,10 +2119,21 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
   // (GH #1486). The r2007 -> <=r2004 downconvert instead reads old[i*2] up to
   // index 510, which would overread a 256-byte DXF buffer, so it stays skipped
   // for DXF input.
-  if ((dwg->opts & DWG_OPTS_INDXF)
-      && !(dwg->header.from_version <= R_2004 && dwg->header.version > R_2004))
-    return;
-  if (dwg->header.from_version <= R_2004 && dwg->header.version > R_2004)
+  // The area is converted in place, and each writer of a drawing comes
+  // here: once converted it has the size of the target, not of the source
+  // anymore. A second writer must not convert it again, the downconvert
+  // would read 512 bytes of the 256.
+  const bool is_wide = dwg->header.version > R_2004;
+  BITCODE_BS size = _obj->strings_area_size;
+  if (!size)
+    {
+      if ((dwg->opts & DWG_OPTS_INDXF)
+          && !(dwg->header.from_version <= R_2004 && is_wide))
+        return;
+      size = dwg->header.from_version <= R_2004 ? 256 : 512;
+    }
+  _obj->strings_area_size = is_wide ? 512 : 256;
+  if (size == 256 && is_wide)
     {
       // upconvert to 512
       BITCODE_TF old = _obj->strings_area;
@@ -2155,7 +2166,7 @@ dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,
         }
       free (old);
     }
-  else if (dwg->header.from_version > R_2004 && dwg->header.version <= R_2004)
+  else if (size == 512 && !is_wide)
     {
       // downconvert to 256
       BITCODE_TF old = _obj->strings_area;
