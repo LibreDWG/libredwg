@@ -12778,7 +12778,7 @@ add_proxy_entity_data (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           has_numbits = true;
           LOG_TRACE ("%s.data_numbits = %u [BL 93]\n", obj->name, numbits);
         }
-      else if (pair->value.s.ptr)
+      else if (pair->value.s.ptr && pair->value.s.len)
         {
           // dxf_read_binary already decoded hex to binary for text DXF
           const size_t blen = pair->value.s.len;
