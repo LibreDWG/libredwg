@@ -18567,6 +18567,58 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           // fall through
         case 70:
+          // A pre-r13 DXF has no subclass markers: there the flag tells the
+          // kind of a POLYLINE and of its VERTEX, as in a pre-r13 DWG. Kept
+          // as 2D the faces of a polyface mesh were lost.
+          if (pair->code == 70 && dwg->header.from_version < R_13b1
+              && obj->fixedtype == DWG_TYPE_POLYLINE_2D
+              && (pair->value.i & (8 | 16 | 64)))
+            {
+              const int plflag = pair->value.i;
+              const size_t off = offsetof (Dwg_Entity_POLYLINE_2D, flag);
+              // the others have no elevation, thickness nor widths there
+              memset ((char *)_obj + off, 0,
+                      sizeof (Dwg_Entity_POLYLINE_2D) - off);
+              if (plflag & 64)
+                {
+                  UPGRADE_ENTITY (POLYLINE_2D, POLYLINE_PFACE)
+                }
+              else if (plflag & 16)
+                {
+                  UPGRADE_ENTITY (POLYLINE_2D, POLYLINE_MESH)
+                }
+              else
+                {
+                  UPGRADE_ENTITY (POLYLINE_2D, POLYLINE_3D)
+                  obj->tio.entity->tio.POLYLINE_3D->extrusion.z = 1.0;
+                }
+            }
+          else if (pair->code == 70 && dwg->header.from_version < R_13b1
+                   && obj->fixedtype == DWG_TYPE_VERTEX_2D
+                   && (pair->value.i & (32 | 64 | 128)))
+            {
+              const int vflag = pair->value.i;
+              if ((vflag & (64 | 128)) == (64 | 128))
+                {
+                  UPGRADE_ENTITY (VERTEX_2D, VERTEX_PFACE)
+                }
+              else if (vflag & 128)
+                {
+                  Dwg_Entity_VERTEX_PFACE_FACE *o;
+                  UPGRADE_ENTITY (VERTEX_2D, VERTEX_PFACE_FACE)
+                  // the indices follow, over the point
+                  o = obj->tio.entity->tio.VERTEX_PFACE_FACE;
+                  memset (o->vertind, 0, sizeof (o->vertind));
+                }
+              else if (vflag & 64)
+                {
+                  UPGRADE_ENTITY (VERTEX_2D, VERTEX_MESH)
+                }
+              else
+                {
+                  UPGRADE_ENTITY (VERTEX_2D, VERTEX_3D)
+                }
+            }
           if (ctrl_id && pair->code == 70)
             {
               BITCODE_B bit;

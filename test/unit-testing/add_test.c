@@ -3460,6 +3460,80 @@ test_dxf_preR13_upconvert (void)
   return numfailed ();
 }
 
+// GH #1641: a pre-r13 DXF has no subclass markers, the flag tells the kind
+// of a POLYLINE and of its VERTEX. All were taken as 2D, and the faces of a
+// polyface mesh were lost.
+static int
+test_dxf_preR13_polylines (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n"
+        "  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nPOLYLINE\n  8\n0\n 66\n     1\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"
+        " 70\n    64\n 71\n     4\n 72\n     1\n"
+        "  0\nVERTEX\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n1.0\n 70\n   192\n"
+        "  0\nVERTEX\n  8\n0\n 10\n4.0\n 20\n0.0\n 30\n1.0\n 70\n   192\n"
+        "  0\nVERTEX\n  8\n0\n 10\n4.0\n 20\n3.0\n 30\n1.0\n 70\n   192\n"
+        "  0\nVERTEX\n  8\n0\n 10\n0.0\n 20\n3.0\n 30\n1.0\n 70\n   192\n"
+        "  0\nVERTEX\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 70\n   128\n"
+        " 71\n     1\n 72\n     2\n 73\n     3\n 74\n     4\n"
+        "  0\nSEQEND\n  8\n0\n"
+        "  0\nPOLYLINE\n  8\n0\n 66\n     1\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"
+        " 70\n     8\n"
+        "  0\nVERTEX\n  8\n0\n 10\n1.0\n 20\n1.0\n 30\n5.0\n 70\n    32\n"
+        "  0\nVERTEX\n  8\n0\n 10\n2.0\n 20\n2.0\n 30\n6.0\n 70\n    32\n"
+        "  0\nSEQEND\n  8\n0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  static const Dwg_Version_Type versions[] = { R_2000, R_12 };
+  static const char *const names[]
+      = { "preR13_polylines_2000", "preR13_polylines_12" };
+
+  failed = 0;
+  for (int v = 0; v < 2; v++)
+    {
+      Dwg_Data dwg2 = { 0 };
+      int pfaces = 0, pverts = 0, faces = 0, pl3d = 0, v3d = 0;
+      if (dxf_as_dwg (names[v], dxf, sizeof dxf - 1, versions[v], &dwg2)
+          >= DWG_ERR_CRITICAL)
+        return 1;
+      for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
+        {
+          Dwg_Object *o = &dwg2.object[i];
+          if (o->fixedtype == DWG_TYPE_POLYLINE_PFACE)
+            pfaces++;
+          else if (o->fixedtype == DWG_TYPE_VERTEX_PFACE)
+            pverts++;
+          else if (o->fixedtype == DWG_TYPE_POLYLINE_3D)
+            pl3d++;
+          else if (o->fixedtype == DWG_TYPE_VERTEX_3D)
+            v3d++;
+          else if (o->fixedtype == DWG_TYPE_VERTEX_PFACE_FACE)
+            {
+              Dwg_Entity_VERTEX_PFACE_FACE *f
+                  = o->tio.entity->tio.VERTEX_PFACE_FACE;
+              faces++;
+              if (f->vertind[0] != 1 || f->vertind[1] != 2
+                  || f->vertind[2] != 3 || f->vertind[3] != 4)
+                fail ("%s: face of vertices %d, %d, %d, %d", names[v],
+                      (int)f->vertind[0], (int)f->vertind[1],
+                      (int)f->vertind[2], (int)f->vertind[3]);
+            }
+        }
+      dwg_free (&dwg2);
+      if (pfaces != 1 || pverts != 4 || faces != 1)
+        fail ("%s: %d polyface mesh with %d vertices and %d faces, "
+              "expected 1, 4 and 1",
+              names[v], pfaces, pverts, faces);
+      if (pl3d != 1 || v3d != 2)
+        fail ("%s: %d 3D polyline with %d vertices, expected 1 and 2",
+              names[v], pl3d, v3d);
+    }
+  if (!numfailed ())
+    ok ("preR13_polylines: the kinds of POLYLINE and VERTEX by its flag");
+  return numfailed ();
+}
+
 static int
 test_dxf_empty_xdata_string (void)
 {
@@ -6598,6 +6672,7 @@ main (int argc, char *argv[])
   error += test_dxf_union_selectors ();
   error += test_dxf_no_header ();
   error += test_dxf_preR13_upconvert ();
+  error += test_dxf_preR13_polylines ();
   error += test_dxf_empty_xdata_string ();
   error += test_dxf_xrecord_refs ();
   error += test_dxf_xrecord_payload_groups ();
