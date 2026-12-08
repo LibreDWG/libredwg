@@ -2750,7 +2750,10 @@ read_2004_section_handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           // on entries that parsed fine, and resyncing on them costs good
           // entries (Leader.dwg would lose all its modelspace entities).
           // Not at the end of the buffer, where the read did not advance.
-          if (!handleoff && oldpos + 1 < hdl_dat.size)
+          // And not on a plain 0, the delta of a second object with the same
+          // handle: that read did not fail, and resyncing there would take
+          // its offset as the next delta, and derail the map (GH #1642).
+          if (!handleoff && oldpos + 1 < hdl_dat.size && hdl_dat.chain[oldpos])
             {
               hdl_dat.byte = oldpos + 1;
               handleoff = bit_read_UMC (&hdl_dat);

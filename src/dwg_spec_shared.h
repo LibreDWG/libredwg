@@ -1126,6 +1126,44 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
 #  define JSON_END_REPEAT(f)  END_REPEAT (f)
 #endif
 
+/* The common entity handles of the embedded MTEXT are not kept: the decoder
+   skips them and the encoder writes NULL handles. The other includers have
+   no handle stream. An invalid number of reactors may not read that many
+   handles past the handle stream, GH #1642.  */
+#if defined(IS_DECODER)
+#  define MTEXT_EMBEDDED_HANDLE                                               \
+    {                                                                         \
+      Dwg_Handle htmp;                                                        \
+      bit_read_H (hdl_dat, &htmp);                                            \
+    }
+#  define MTEXT_EMBEDDED_REACTORS                                             \
+    if (_obj->mtext.num_reactors > 0)                                         \
+      {                                                                       \
+        HANDLE_VECTOR_CHKCOUNT (mtext.reactors, _obj->mtext.num_reactors)     \
+        for (vcount = 0; vcount < _obj->mtext.num_reactors; vcount++)         \
+          MTEXT_EMBEDDED_HANDLE                                               \
+      }
+#elif defined(IS_ENCODER)
+#  define MTEXT_EMBEDDED_HANDLE                                               \
+    {                                                                         \
+      Dwg_Handle htmp;                                                        \
+      memset (&htmp, 0, sizeof (htmp));                                       \
+      bit_write_H (hdl_dat, &htmp);                                           \
+    }
+#  define MTEXT_EMBEDDED_REACTORS                                             \
+    if (_obj->mtext.num_reactors > 0)                                         \
+      {                                                                       \
+        OVERFLOW_CHECK_LV (mtext.num_reactors, _obj->mtext.num_reactors)      \
+        for (vcount = 0; vcount < _obj->mtext.num_reactors; vcount++)         \
+          MTEXT_EMBEDDED_HANDLE                                               \
+      }
+#else
+#  define MTEXT_EMBEDDED_HANDLE                                               \
+    {                                                                         \
+    }
+#  define MTEXT_EMBEDDED_REACTORS
+#endif
+
 // R2010+ Subclass of ATTRIB, ATTDEF, GEOPOSITIONMARKER.
 // Similar to MTEXTOBJECTCONTEXTDATA?
 // TODO: this really should use dwg_##action##_entity +
@@ -1155,65 +1193,30 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   SUB_FIELD_RC (mtext, linewt, 370);                         \
   /* the common entity handles (handle stream) */            \
   if (SUB_FIELD_VALUE (mtext, entmode) == 0)                 \
-    {                                                        \
-      Dwg_Handle htmp;                                       \
-      bit_read_H (hdl_dat, &htmp); /* ownerhandle */         \
-    }                                                        \
-  if (SUB_FIELD_VALUE (mtext, num_reactors) > 0)             \
-    {                                                        \
-      Dwg_Handle htmp;                                       \
-      for (vcount = 0; vcount <                              \
-               (BITCODE_BL)SUB_FIELD_VALUE (mtext,           \
-                                           num_reactors);    \
-           vcount++)                                         \
-        bit_read_H (hdl_dat, &htmp); /* reactors */          \
-    }                                                        \
+    MTEXT_EMBEDDED_HANDLE /* ownerhandle */                  \
+  MTEXT_EMBEDDED_REACTORS                                    \
   SINCE (R_2004)                                             \
     {                                                        \
       if (!SUB_FIELD_VALUE (mtext, is_xdic_missing))         \
-        {                                                    \
-          Dwg_Handle htmp;                                   \
-          bit_read_H (hdl_dat, &htmp); /* xdic */            \
-        }                                                    \
+        MTEXT_EMBEDDED_HANDLE /* xdic */                     \
     }                                                        \
   SUB_FIELD_HANDLE (mtext, layer, 5, 8);                     \
   if (SUB_FIELD_VALUE (mtext, ltype_flags) == 3)             \
-    {                                                        \
-      Dwg_Handle htmp;                                       \
-      bit_read_H (hdl_dat, &htmp); /* ltype */               \
-    }                                                        \
+    MTEXT_EMBEDDED_HANDLE /* ltype */                        \
   if (SUB_FIELD_VALUE (mtext, material_flags) == 3)          \
-    {                                                        \
-      Dwg_Handle htmp;                                       \
-      bit_read_H (hdl_dat, &htmp); /* material */            \
-    }                                                        \
+    MTEXT_EMBEDDED_HANDLE /* material */                     \
   if (SUB_FIELD_VALUE (mtext, shadow_flags) == 3)            \
-    {                                                        \
-      Dwg_Handle htmp;                                       \
-      bit_read_H (hdl_dat, &htmp); /* shadow */              \
-    }                                                        \
+    MTEXT_EMBEDDED_HANDLE /* shadow */                       \
   if (SUB_FIELD_VALUE (mtext, plotstyle_flags) == 3)         \
-    {                                                        \
-      Dwg_Handle htmp;                                       \
-      bit_read_H (hdl_dat, &htmp); /* plotstyle */           \
-    }                                                        \
+    MTEXT_EMBEDDED_HANDLE /* plotstyle */                    \
   SINCE (R_2010b)                                            \
     {                                                        \
       if (SUB_FIELD_VALUE (mtext, has_full_visualstyle))     \
-        {                                                    \
-          Dwg_Handle htmp;                                   \
-          bit_read_H (hdl_dat, &htmp);                       \
-        }                                                    \
+        MTEXT_EMBEDDED_HANDLE                                \
       if (SUB_FIELD_VALUE (mtext, has_face_visualstyle))     \
-        {                                                    \
-          Dwg_Handle htmp;                                   \
-          bit_read_H (hdl_dat, &htmp);                       \
-        }                                                    \
+        MTEXT_EMBEDDED_HANDLE                                \
       if (SUB_FIELD_VALUE (mtext, has_edge_visualstyle))     \
-        {                                                    \
-          Dwg_Handle htmp;                                   \
-          bit_read_H (hdl_dat, &htmp);                       \
-        }                                                    \
+        MTEXT_EMBEDDED_HANDLE                                \
     }                                                        \
   /* the MTEXT fields (data stream), as in DWG_ENTITY (MTEXT) */ \
   DXF { VALUE_TFF ("Embedded Object", 101); }                \

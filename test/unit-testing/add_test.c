@@ -2308,6 +2308,64 @@ test_mlinestyle_nonfinite_angle (void)
 }
 #endif
 
+/* Two objects with the same handle have a handle delta of 0 in the object
+   map of the DWG. The r2004+ reader took the 0 for a failed read, and
+   resynced one byte later, at the offset of this object: the objects after
+   it were read from wrong offsets, as garbage. GH #1642 */
+static int
+test_duplicate_handle_r2018 (void)
+{
+  const char *dwgfile = "duplicate_handle_2018.dwg";
+  const dwg_point_3d pt1 = { 1.5, 2.5, 0.2 };
+  const dwg_point_3d pt2 = { 2.5, 1.5, 0.0 };
+  const int lvl = is_make_silent () ? 0 : 2; // the readers reset it
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, 0);
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Object *mspace = dwg_model_space_object (dwg);
+  Dwg_Object_BLOCK_HEADER *hdr;
+  Dwg_Entity_LINE *line;
+  Dwg_Object *obj;
+  BITCODE_BL num_objects;
+  int error, lines = 0;
+
+  failed = 0;
+  loglevel = lvl;
+  if (!mspace)
+    {
+      fail ("duplicate_handle: empty mspace");
+      dwg_free (dwg);
+      free (dwg);
+      return numfailed ();
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  dwg_add_LINE (hdr, &pt1, &pt2);
+  line = dwg_add_LINE (hdr, &pt2, &pt1);
+  dwg_add_LINE (hdr, &pt1, &pt2);
+  // the second LINE with the handle of the first
+  obj = dwg_obj_generic_to_object (line, &error);
+  obj->handle.value--;
+  num_objects = dwg->num_objects;
+  unlink (dwgfile);
+  error = dwg_write_file (dwgfile, dwg);
+  dwg_free (dwg);
+  free (dwg);
+  if (error < DWG_ERR_CRITICAL)
+    error = dwg_read_file (dwgfile, &dwg2);
+  loglevel = lvl;
+  unlink (dwgfile);
+  for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
+    if (dwg2.object[i].fixedtype == DWG_TYPE_LINE)
+      lines++;
+  if (error >= DWG_ERR_CRITICAL || dwg2.num_objects != num_objects
+      || lines != 3)
+    fail ("duplicate_handle: error 0x%x, %u of %u objects, %d of 3 LINEs",
+          error, (unsigned)dwg2.num_objects, (unsigned)num_objects, lines);
+  else
+    ok ("duplicate_handle: all objects read after a handle delta of 0");
+  dwg_free (&dwg2);
+  return numfailed ();
+}
+
 static int
 test_names (void)
 {
@@ -5666,6 +5724,7 @@ main (int argc, char *argv[])
 #endif
   error += test_names ();
   error += test_api_version ();
+  error += test_duplicate_handle_r2018 ();
 
 #ifndef DISABLE_DXF
   for (; dxf < 2; dxf++)

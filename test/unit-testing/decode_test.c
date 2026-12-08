@@ -642,6 +642,55 @@ object_map_handle_test (void)
     }
 }
 
+/* A R2018 multi-line ATTRIB with 65536 reactors of its embedded MTEXT, but
+   without their handles. They were all read past the handle stream, also
+   when the object was freed: with a 32-bit number and a logged error for
+   each handle this never ended. GH #1642 */
+static void
+attrib_mtext_reactors_test (void)
+{
+  // with its sizes and the CRC
+  unsigned char attrib[]
+      = { 0x7f, 0x00, 0x23, 0x00, 0x80, 0x4c, 0x65, 0x5a, 0x00, 0x00, 0x87,
+          0x7b, 0x26, 0xa6, 0x66, 0x66, 0x66, 0x66, 0x72, 0x4f, 0xc0, 0x00,
+          0x00, 0x00, 0x00, 0x00, 0x3e, 0x0f, 0xc0, 0x00, 0x00, 0x00, 0x00,
+          0x00, 0x01, 0x10, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+          0x0c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00,
+          0x00, 0x00, 0x00, 0x00, 0xf0, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00,
+          0x00, 0x00, 0x00, 0x00, 0x02, 0x80, 0x00, 0x00, 0x10, 0x0a, 0x80,
+          0x00, 0x10, 0x04, 0x00, 0x42, 0xd8, 0x80, 0x1b, 0x00, 0x1b, 0xc0,
+          0x1a, 0xc0, 0x1b, 0xc0, 0x1d, 0x00, 0x19, 0x40, 0x1a, 0xc0, 0x1c,
+          0xc0, 0x1d, 0x00, 0x00, 0x00, 0x10, 0x96, 0x20, 0x06, 0xc0, 0x06,
+          0xf0, 0x06, 0xb0, 0x06, 0xf0, 0x07, 0x40, 0x06, 0x10, 0x06, 0x70,
+          0x00, 0x00, 0x05, 0x40, 0x1a, 0x88, 0x82, 0x88, 0x88, 0xdb, 0x7f };
+  const BITCODE_HV handle = 0x31;
+  Bit_Chain dat = EMPTY_CHAIN (sizeof (attrib));
+  Dwg_Data dwg = { 0 };
+  Dwg_Entity_ATTRIB *_obj = NULL;
+  int error;
+
+  dwg.header.version = dwg.header.from_version = R_2018;
+  dwg.object_map = hash_new (16);
+  dat.version = dat.from_version = R_2018;
+  dat.chain = attrib;
+  error = dwg_decode_add_object (&dwg, &dat, &dat, 0, 0, 1, handle);
+  if (error <= 0)
+    error = dwg_decode_add_object (&dwg, &dat, &dat, 0, 0, 2, handle);
+  loglevel = test_loglevel;
+  if (dwg.num_objects == 1 && dwg.object[0].fixedtype == DWG_TYPE_ATTRIB
+      && dwg.object[0].tio.entity)
+    _obj = dwg.object[0].tio.entity->tio.ATTRIB;
+  if (!_obj || _obj->mtext_type != 2)
+    fail ("ATTRIB with an embedded MTEXT: error 0x%x", error);
+  else if (error > 0 && (error & DWG_ERR_VALUEOUTOFBOUNDS)
+           && !_obj->mtext.num_reactors)
+    ok ("ATTRIB rejects MTEXT reactors past the handle stream");
+  else
+    fail ("ATTRIB reads %u MTEXT reactors past the handle stream, error 0x%x",
+          (unsigned)_obj->mtext.num_reactors, error);
+  dwg_free (&dwg);
+}
+
 static void
 section_growth_test (void)
 {
@@ -730,6 +779,7 @@ main (int argc, char const *argv[])
   r2007_rs_correction_tests ();
   r2007_class_versions_test ();
   object_map_handle_test ();
+  attrib_mtext_reactors_test ();
   section_growth_test ();
   template_section_growth_test ();
 
