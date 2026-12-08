@@ -709,7 +709,7 @@ BITCODE_H shift_hv (BITCODE_H *hv, BITCODE_BL *num_p) __nonnull_all;
 void delete_hv (BITCODE_H *entries, BITCODE_BS *num_entriesp,
                 BITCODE_BS index) __nonnull_all;
 BITCODE_BSd find_hv (BITCODE_H *entries, BITCODE_BS num_entries,
-                     BITCODE_RLL handle_value) __nonnull_all;
+                     BITCODE_RLL handle_value);
 
 // used in dwg.spec
 Dwg_Object *

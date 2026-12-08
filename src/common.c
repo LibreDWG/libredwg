@@ -603,13 +603,8 @@ BITCODE_BSd
 find_hv (BITCODE_H *entries, BITCODE_BS num_entries, BITCODE_RLL handle_value)
 {
   BITCODE_BS i;
-#ifndef HAVE_NONNULL
   if (!entries || !num_entries)
     return -1; // empty handle vector
-#else
-  if (!num_entries)
-    return -1; // empty handle vector
-#endif
   for (i = 0; i < num_entries; i++)
     {
       if (entries[i] && (entries[i]->handleref.value == handle_value))
