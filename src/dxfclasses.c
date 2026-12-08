@@ -99,7 +99,7 @@ struct Dwg_DXFClass {int name; const char *const cppname; unsigned apptype:4; un
 
 GCC46_DIAG_IGNORE(-Wmissing-field-initializers);
 
-#define TOTAL_KEYWORDS 286
+#define TOTAL_KEYWORDS 287
 #define MIN_WORD_LENGTH 3
 #define MAX_WORD_LENGTH 46
 #define MIN_HASH_VALUE 4
@@ -309,6 +309,7 @@ struct stringpool_t
     char stringpool_str272[sizeof("ACDBPOINTCLOUDDEF")];
     char stringpool_str273[sizeof("ACDBASSOCALIGNEDIMACTIONBODY")];
     char stringpool_str274[sizeof("ACDBPOINTCLOUDDEFEX")];
+    char stringpool_str275[sizeof("ACDBPOINTCLOUDDEF_EX")];
     char stringpool_str277[sizeof("ACDBPOINTCLOUDCOLORMAP")];
     char stringpool_str278[sizeof("ACDBASSOCPARTSLISTACTIONBODY")];
     char stringpool_str280[sizeof("ACDBPOINTCLOUDDEF_REACTOR")];
@@ -598,6 +599,7 @@ static const struct stringpool_t stringpool_contents =
     "ACDBPOINTCLOUDDEF",
     "ACDBASSOCALIGNEDIMACTIONBODY",
     "ACDBPOINTCLOUDDEFEX",
+    "ACDBPOINTCLOUDDEF_EX",
     "ACDBPOINTCLOUDCOLORMAP",
     "ACDBASSOCPARTSLISTACTIONBODY",
     "ACDBPOINTCLOUDDEF_REACTOR",
@@ -779,11 +781,11 @@ in_word_set (const char *str, size_t len)
   static const struct Dwg_DXFClass wordlist[] =
     {
       {-1}, {-1}, {-1}, {-1},
-#line 379 "src/dxfclasses.in"
+#line 380 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4,                                   "PtDbWall",                     NanoSPDS, 1},
 #line 79 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5,		"AcDbHatch",		ODBX,	1},
-#line 380 "src/dxfclasses.in"
+#line 381 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6,                                 "mcsDbObjectFormat",            NanoSPDS, 1},
       {-1}, {-1},
 #line 109 "src/dxfclasses.in"
@@ -796,10 +798,10 @@ in_word_set (const char *str, size_t len)
 #line 139 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str14,		        "AcDbSubDMesh",		SCENEOE,	1},
       {-1},
-#line 385 "src/dxfclasses.in"
+#line 386 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str16,                       "mcsDbObjectRelationMark",      NanoSPDS, 1},
       {-1}, {-1},
-#line 383 "src/dxfclasses.in"
+#line 384 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str19,                         "McDbContainer2",               NanoSPDS, 0},
 #line 120 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str20,		"AcDbLight",		SCENEOE, 1},
@@ -829,7 +831,7 @@ in_word_set (const char *str, size_t len)
       {-1},
 #line 319 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str46,			"AcDbViewRepImage",			ODBX,	1},
-#line 372 "src/dxfclasses.in"
+#line 373 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str47,				"AcDbLSDefinition",		DGNLS, 0},
       {-1},
 #line 329 "src/dxfclasses.in"
@@ -838,7 +840,7 @@ in_word_set (const char *str, size_t len)
 #line 186 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str55,	"AcDbAssocEdgeChamferActionBody",	ODBX,	0},
       {-1}, {-1}, {-1}, {-1}, {-1},
-#line 382 "src/dxfclasses.in"
+#line 383 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str61,                            "mcsDbObject",                  NanoSPDS, 1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
@@ -888,7 +890,7 @@ in_word_set (const char *str, size_t len)
 #line 179 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str110,"AcDbAssoc3PointAngularDimActionBody",	ODBX,	0},
       {-1},
-#line 369 "src/dxfclasses.in"
+#line 370 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str112,			"OdDbPartialViewingFilter",	SPECIAL, 0},
 #line 266 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str113,		"AcDbBlockRotationParameterEntity",     ODBX,	1},
@@ -904,7 +906,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1},
 #line 227 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str126,	"AcDbAssocPlaneSurfaceActionBody",	ODBX,	0},
-#line 381 "src/dxfclasses.in"
+#line 382 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str127,                           "mcsDbObjectNotePosition",      NanoSPDS, 1},
 #line 97 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str128,	"AcDbSortentsTable",	A2000CLASS,	0},
@@ -999,7 +1001,7 @@ in_word_set (const char *str, size_t len)
 #line 331 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str210,		"AcDbViewRepBlockReference",		ODBX,	1},
       {-1}, {-1}, {-1},
-#line 374 "src/dxfclasses.in"
+#line 375 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str214,			"AcDbLSInternalComponent",	DGNLS, 0},
 #line 232 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str215,		"AcDbAssocTrimSurfaceActionBody",	ODBX,	0},
@@ -1039,7 +1041,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str247,	"AcDbShSphere",		ODBX,	0},
 #line 159 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str248,	"AcDbShRevolve",	ODBX,	0},
-#line 373 "src/dxfclasses.in"
+#line 374 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str249,	       	"AcDbLSStrokePatternComponent",	DGNLS, 0},
 #line 150 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str250,	"AcDbShBrep",		ODBX,	0},
@@ -1078,18 +1080,20 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str273,	"AcDbAssocAlignedDimActionBody",	ODBX,	0},
 #line 362 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str274,			"AcDbPointCloudDefEx",			POINTCLOUD, 0},
-      {-1}, {-1},
-#line 365 "src/dxfclasses.in"
+#line 363 "src/dxfclasses.in"
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str275,			"AcDbPointCloudDefEx",			POINTCLOUD, 0},
+      {-1},
+#line 366 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str277,			"AcDbPointCloudColorMap",		POINTCLOUD, 0},
 #line 205 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str278,	"AcDbAssocPartsListActionBody",		ODBX,	0},
       {-1},
-#line 363 "src/dxfclasses.in"
+#line 364 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str280,		"AcDbPointCloudDefReactor",		POINTCLOUD, 0},
-#line 370 "src/dxfclasses.in"
+#line 371 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str281,			"OdDbPartialViewingIndex",	SPECIAL, 0},
       {-1},
-#line 364 "src/dxfclasses.in"
+#line 365 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str283,		"AcDbPointCloudDefReactorEx",		POINTCLOUD, 0},
       {-1}, {-1}, {-1}, {-1},
 #line 254 "src/dxfclasses.in"
@@ -1104,7 +1108,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1},
 #line 216 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str297,	"AcDbAssocProjectedEntityPersSubentIdHolder",	ODBX,	1},
-#line 384 "src/dxfclasses.in"
+#line 385 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str298,                          "mcsDbObjectLevelMark",         NanoSPDS, 1},
       {-1}, {-1}, {-1}, {-1},
 #line 122 "src/dxfclasses.in"
@@ -1124,7 +1128,7 @@ in_word_set (const char *str, size_t len)
 #line 354 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str314,	"AcDbOrdinateDimensionObjectContextData",	ODBX,	0},
       {-1}, {-1},
-#line 371 "src/dxfclasses.in"
+#line 372 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str317,			"CAcLayoutPrintConfig",		SPECIAL, 1},
 #line 212 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str318,			"AcDbIdwStream",			ODBX,	0},
@@ -1154,7 +1158,7 @@ in_word_set (const char *str, size_t len)
 #line 284 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str333,		"AcDbBlockPolarStretchAction",	       	ODBX,	0},
       {-1}, {-1},
-#line 378 "src/dxfclasses.in"
+#line 379 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str336,		"AecDbRefEditStatusTracker",    AEC60, 0},
       {-1},
 #line 326 "src/dxfclasses.in"
@@ -1174,7 +1178,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str347,			"AcDbViewRepSource",			ODBX,	0},
 #line 87 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str348,	"AcIdBlockReference",	ODBX,	1},
-#line 375 "src/dxfclasses.in"
+#line 376 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str349,			"AcDbLSCompoundComponent",	DGNLS, 0},
 #line 328 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str350,			"AcDbViewRepSourceMgr",			ODBX,	0},
@@ -1183,7 +1187,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str352,   			"AcDbRenderGlobal",			SCENEOE,	0},
 #line 107 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str353,	"AcDbTableGeometry",	ODBX,	0},
-#line 367 "src/dxfclasses.in"
+#line 368 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str354,			"ExAcXREFPanelObject",		SPECIAL, 0},
 #line 297 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str355,			"AcDbBlockLinearParameter",		ODBX,	0},
@@ -1195,9 +1199,9 @@ in_word_set (const char *str, size_t len)
       {-1},
 #line 199 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str361,	"AcDbAssocBalloonActionBody",		ODBX,	0},
-#line 377 "src/dxfclasses.in"
+#line 378 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str362,			"AcDbLSSymbolComponent",	DGNLS, 0},
-#line 368 "src/dxfclasses.in"
+#line 369 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str363,				"AcDbImpNonPersistentObjectsCollection", ODBX, 0},
 #line 290 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str364,				"AcDbBlockPolarGrip",			ODBX,	0},
@@ -1221,7 +1225,7 @@ in_word_set (const char *str, size_t len)
 #line 240 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str379,		"AcDbCenterLineActionBody",		ODBX,	0},
       {-1},
-#line 376 "src/dxfclasses.in"
+#line 377 "src/dxfclasses.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str381,			"AcDbLSPointComponent",		DGNLS, 0},
       {-1},
 #line 311 "src/dxfclasses.in"
@@ -1572,7 +1576,7 @@ in_word_set (const char *str, size_t len)
     }
   return (struct Dwg_DXFClass *) 0;
 }
-#line 386 "src/dxfclasses.in"
+#line 387 "src/dxfclasses.in"
 
 
 /* Create classes on demand.

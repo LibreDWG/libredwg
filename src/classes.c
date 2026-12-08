@@ -4507,6 +4507,8 @@ object_alias (char *restrict name)
     strcpy (name, "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY");
   else if (strEQc (name, "AcDbGeoMapDef"))
     strcpy (name, "GEOMAPDEF");
+  else if (strEQc (name, "ACDBPOINTCLOUDDEF_EX"))
+    strcpy (name, "POINTCLOUDDEFEX");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))
     strcpy (name, "IBL_BACKGROUND");
   // ACDB_*OBJECTCONTEXTDATA_CLASS => *OBJECTCONTEXTDATA
