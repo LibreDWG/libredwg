@@ -586,7 +586,8 @@
     }
 
   DXF {
-    if (FIELD_VALUE (invisible) & 1) { // skip bit 1
+    // skip bit 1. came with r13
+    if (FIELD_VALUE (invisible) & 1 && !DXF_PRE_R13_FROM_LATER) {
       VALUE_BS (1, 60)
     }
   } else {

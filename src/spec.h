@@ -594,6 +594,12 @@
 #  define END_REPEAT_F(field)
 #endif
 
+/* A pre-R13 DXF of a r13+ drawing: only with the groups of that time */
+#ifndef DXF_PRE_R13_FROM_LATER
+#  define DXF_PRE_R13_FROM_LATER                                              \
+    (dat->version < R_13b1 && dat->from_version >= R_13b1)
+#endif
+
 #ifndef R11OPTS
 #  define R11OPTS(b) (_ent->opts_r11 & (b))
 #  define R11FLAG(b) (_ent->flag_r11 & (b))

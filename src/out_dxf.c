@@ -54,6 +54,9 @@ static char buf[255];
 static BITCODE_BL rcount1, rcount2;
 /* the entities skipped, which a pre-R13 DXF does not have */
 static unsigned preR13_skipped;
+/* A pre-R13 DXF of a r13+ drawing: only with the groups of that time */
+#define DXF_PRE_R13_FROM_LATER                                                \
+  (dat->version < R_13b1 && dat->from_version >= R_13b1)
 
 // imported
 #ifndef _DWG_API_H_
@@ -1057,6 +1060,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
     const Dwg_Data *dwg = obj->parent;                                        \
     Bit_Chain *hdl_dat = dat;                                                 \
     Bit_Chain *str_dat = dat;                                                 \
+    Dwg_PreR13_Fields saved = { NULL, 0.0, 0.0, 0, 0 };                       \
     if (obj->fixedtype != DWG_TYPE_##token)                                   \
       {                                                                       \
         LOG_ERROR ("Invalid type 0x%x, expected 0x%x %s", obj->fixedtype,     \
@@ -1097,9 +1101,14 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
           dxf_fixup_zero_handle (obj);                                        \
         fprintf (dat->fh, "%3i\r\n" FMT_H "\r\n", 5, obj->handle.value);      \
       }                                                                       \
+    /* the optional pre-R13 fields, which a later entity has not */           \
+    if (DXF_PRE_R13_FROM_LATER)                                               \
+      dwg_preR13_entity_from_later ((Dwg_Object *)obj, dat->version, &saved); \
     error |= dxf_common_entity_handle_data (dat, obj);                        \
     error |= dwg_dxf_##token##_private (dat, hdl_dat, str_dat, obj);          \
     error |= dxf_write_eed (dat, obj->tio.object);                            \
+    if (DXF_PRE_R13_FROM_LATER)                                               \
+      dwg_preR13_entity_restore ((Dwg_Object *)obj, &saved);                  \
     return error;                                                             \
   }                                                                           \
   static int dwg_dxf_##token##_private (Bit_Chain *dat, Bit_Chain *hdl_dat,   \
@@ -1194,7 +1203,9 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
           }                                                                   \
       }                                                                       \
     error |= dwg_dxf_##token##_private (dat, hdl_dat, str_dat, obj);          \
-    error |= dxf_write_eed (dat, obj->tio.object);                            \
+    /* no extended data at the pre-R13 table records */                       \
+    if (!DXF_PRE_R13_FROM_LATER)                                              \
+      error |= dxf_write_eed (dat, obj->tio.object);                          \
     return error;                                                             \
   }                                                                           \
   static int dwg_dxf_##token##_private (Bit_Chain *dat, Bit_Chain *hdl_dat,   \
@@ -4251,7 +4262,8 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         error |= dwg_dxf_VPORT_CONTROL (dat, ctrl);
         _ctrl->num_entries = num_entries;
         // TODO how far back can DXF read 1000?
-        if (dat->version != dat->from_version && dat->from_version >= R_2000)
+        if (dat->version >= R_13b1 && dat->version != dat->from_version
+            && dat->from_version >= R_2000)
           {
             /* if saved from newer version, eg. AC1032: */
             VALUE_TVc ("ACAD", 1001) VALUE_TVc ("DbSaveVer", 1000) VALUE_RS (
@@ -4803,6 +4815,14 @@ dxf_blocks_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           // skip *MODEL_SPACE before r11
           if (dat->version < R_11 && obj == mspace)
             ;
+          // and the other layouts before r13
+          else if (DXF_PRE_R13_FROM_LATER
+                   && dwg_is_other_layout_block (obj, pspace))
+            {
+              LOG_INFO ("Skip the layout block " FORMAT_HV
+                        ", not in a pre-R13 DXF\n",
+                        obj->handle.value);
+            }
           else
             {
               /* dxf_block_write() may advance the index to the last written
@@ -5176,6 +5196,8 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   preR13_skipped = 0;
   if (dat->from_version >= R_13b1 && dat->version < R_13b1)
     {
+      // every r13+ entity has a handle
+      dwg->header_vars.HANDLING = 1;
       error = fill_owned_entities (dwg);
       if (error < DWG_ERR_CRITICAL)
         error = downconvert_LWPOLYLINE (dwg);

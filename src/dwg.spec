@@ -389,17 +389,20 @@ DWG_ENTITY (ATTRIB)
 
   SUBCLASS (AcDbAttribute);
   DXF {
-    SINCE (R_2010b) {
-      FIELD_RC (is_locked_in_block, 280);
-    }
-    FIELD_T (tag, 2);
-    FIELD_RC (flags, 70);
-    LOG_FLAG_ATTDEF
-    FIELD_BS0 (field_length, 73);
-    FIELD_BS0 (vert_alignment, 74);
-    LOG_VERT_ALIGNMENT
-    SINCE (R_2007) {
-      FIELD_B (lock_position_flag, 280);
+    // the tag and flags of a pre-R13 ATTRIB are already written
+    if (!DXF_PRE_R13_FROM_LATER) {
+      SINCE (R_2010b) {
+        FIELD_RC (is_locked_in_block, 280);
+      }
+      FIELD_T (tag, 2);
+      FIELD_RC (flags, 70);
+      LOG_FLAG_ATTDEF
+      FIELD_BS0 (field_length, 73);
+      FIELD_BS0 (vert_alignment, 74);
+      LOG_VERT_ALIGNMENT
+      SINCE (R_2007) {
+        FIELD_B (lock_position_flag, 280);
+      }
     }
   }
   SINCE (R_2010b)
@@ -625,21 +628,24 @@ DWG_ENTITY (ATTDEF)
 
   SUBCLASS (AcDbAttributeDefinition);
   DXF {
-    VALUE_RC (0, 280); // 0 = 2010+ (class_version)
-    FIELD_T (prompt, 3);
-    FIELD_T (tag, 2);
-    FIELD_RC (flags, 70); // 1 invisible, 2 constant, 4 verify, 8 preset
-    SINCE (R_13b1) {
-      FIELD_BS0 (field_length, 73); // unused
-      FIELD_BS0 (vert_alignment, 74);
-    }
-    SINCE (R_2004) {
-      FIELD_RC (is_locked_in_block, 280);
-      // SUBCLASS (AcDbXrecord);
-      // FIELD_RC (keep_duplicate_records, 280);
-    }
-    SINCE (R_2018b) {
-      FIELD_RC (mtext_type, 71); // 1=single line, 2=multi line attrib, 4=multi line attdef
+    // the prompt, tag and flags of a pre-R13 ATTDEF are already written
+    if (!DXF_PRE_R13_FROM_LATER) {
+      VALUE_RC (0, 280); // 0 = 2010+ (class_version)
+      FIELD_T (prompt, 3);
+      FIELD_T (tag, 2);
+      FIELD_RC (flags, 70); // 1 invisible, 2 constant, 4 verify, 8 preset
+      SINCE (R_13b1) {
+        FIELD_BS0 (field_length, 73); // unused
+        FIELD_BS0 (vert_alignment, 74);
+      }
+      SINCE (R_2004) {
+        FIELD_RC (is_locked_in_block, 280);
+        // SUBCLASS (AcDbXrecord);
+        // FIELD_RC (keep_duplicate_records, 280);
+      }
+      SINCE (R_2018b) {
+        FIELD_RC (mtext_type, 71); // 1=single line, 2=multi line attrib, 4=multi line attdef
+      }
     }
   }
   SINCE (R_2010b)
@@ -730,9 +736,16 @@ DWG_ENTITY (BLOCK)
     } else {
       BLOCK_NAME (name, 2);
     }
-    FIELD_2RD (base_pt, 10);
-    SINCE (R_10) {
-      VALUE_RD (_ent->elevation_r11, 30);
+    if (DXF_PRE_R13_FROM_LATER && _hdr) {
+      // flags: anon, has_attribs, is_xref, is_overlaid, ...
+      // the base point of a r13+ BLOCK is in its BLOCK_HEADER
+      VALUE_RS (_hdr->flag & 0x3f, 70);
+      VALUE_3BD (_hdr->base_pt, 10);
+    } else {
+      FIELD_2RD (base_pt, 10);
+      SINCE (R_10) {
+        VALUE_RD (_ent->elevation_r11, 30);
+      }
     }
   }
   SINCE (R_13b1)
@@ -1334,7 +1347,8 @@ DWG_ENTITY (POLYLINE_3D)
   }
   PRE (R_13b1)
   {
-    if (R11OPTS (1)) {
+    // the flag is already written above
+    if (R11OPTS (1) && !DXF_PRE_R13_FROM_LATER) {
       FIELD_CAST (flag, RC, BS, 70);
       LOG_FLAG_POLYLINE
     }
@@ -2112,7 +2126,8 @@ DWG_ENTITY (POLYLINE_PFACE)
     FIELD_VALUE (has_vertex) = 1;
   }
   PRE (R_13b1) {
-    if (R11OPTS (1)) {
+    // the flag is already written above
+    if (R11OPTS (1) && !DXF_PRE_R13_FROM_LATER) {
       FIELD_CAST (flag, RC, BS, 70);
       LOG_FLAG_POLYLINE
     }
@@ -2380,7 +2395,9 @@ DWG_ENTITY (VIEWPORT)
     FIELD_3RD (center, 10);
     FIELD_RD (width, 40);
     FIELD_RD (height, 41);
-    FIELD_RS (id, 69);
+    // numbered with the status 68 below
+    if (!DXF_PRE_R13_FROM_LATER)
+      FIELD_RS (id, 69);
   }
   LATER_VERSIONS {
     FIELD_3BD (center, 10);
@@ -2497,9 +2514,59 @@ DWG_ENTITY (VIEWPORT)
       }
     }
   }
-  DXF {
+#ifdef IS_DXF
+  if (!DXF_PRE_R13_FROM_LATER) {
     FIELD_HANDLE (visualstyle, 5, 348);
   }
+  else if (dat->from_version >= R_2000b) {
+    // A pre-R13 VIEWPORT has its view in the extended data ACAD MVIEW,
+    // which are entity fields since r2000.
+    const BITCODE_BL status = FIELD_VALUE (status_flag);
+    VALUE_TFF ("ACAD", 1001);
+    VALUE_TFF ("MVIEW", 1000);
+    VALUE_TFF ("{", 1002);
+    VALUE_RS (16, 1070); // the version of these data
+    VALUE_3BD (_obj->view_target, 1010);
+    VALUE_3BD (_obj->VIEWDIR, 1010);
+    VALUE_RD (_obj->VIEWTWIST, 1040);
+    VALUE_RD (_obj->VIEWSIZE, 1040);
+    VALUE_RD (_obj->VIEWCTR.x, 1040);
+    VALUE_RD (_obj->VIEWCTR.y, 1040);
+    VALUE_RD (_obj->LENSLENGTH, 1040);
+    VALUE_RD (_obj->FRONTZ, 1040);
+    VALUE_RD (_obj->BACKZ, 1040);
+    VALUE_RS (status & 0x1f, 1070);           // VIEWMODE
+    VALUE_RS (_obj->circle_zoom, 1070);
+    VALUE_RS (status & 0x80 ? 1 : 0, 1070);   // fast zoom
+    VALUE_RS ((status >> 5) & 3, 1070);       // UCSICON
+    VALUE_RS (status & 0x100 ? 1 : 0, 1070);  // snap on
+    VALUE_RS (status & 0x200 ? 1 : 0, 1070);  // grid on
+    VALUE_RS (status & 0x400 ? 1 : 0, 1070);  // isometric snap style
+    VALUE_RS (status & 0x1000 ? 1 : status & 0x2000 ? 2 : 0,
+              1070);                          // SNAPISOPAIR
+    VALUE_RD (_obj->SNAPANG, 1040);
+    VALUE_RD (_obj->SNAPBASE.x, 1040);
+    VALUE_RD (_obj->SNAPBASE.y, 1040);
+    VALUE_RD (_obj->SNAPUNIT.x, 1040);
+    VALUE_RD (_obj->SNAPUNIT.y, 1040);
+    VALUE_RD (_obj->GRIDUNIT.x, 1040);
+    VALUE_RD (_obj->GRIDUNIT.y, 1040);
+    VALUE_RS (status & 0x800 ? 1 : 0, 1070);  // hidden in plot
+    VALUE_TFF ("{", 1002);                    // the frozen layers
+    if (_obj->frozen_layers)
+      {
+        for (vcount = 0; vcount < _obj->num_frozen_layers; vcount++)
+          {
+            Dwg_Object *layer
+                = dwg_ref_object (dwg, _obj->frozen_layers[vcount]);
+            if (layer && layer->fixedtype == DWG_TYPE_LAYER)
+              VALUE_T (layer->tio.object->tio.LAYER->name, 1003);
+          }
+      }
+    VALUE_TFF ("}", 1002);
+    VALUE_TFF ("}", 1002);
+  }
+#endif
 
   SINCE (R_2007) {
     FIELD_B (use_default_lights, 292);
@@ -3692,6 +3759,11 @@ DWG_TABLE (LTYPE)
   FIELD_RCu (numdashes, 73);
   DXF {
     FIELD_BD (pattern_len, 40);
+    // the dashes of a pre-R13 LTYPE are only lengths, no shapes nor texts
+    if (DXF_PRE_R13_FROM_LATER && _obj->dashes) {
+      for (rcount1 = 0; rcount1 < _obj->numdashes; rcount1++)
+        VALUE_RD (_obj->dashes[rcount1].length, 49);
+    }
   } else {
     PRE (R_13b1)
     {

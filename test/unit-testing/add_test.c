@@ -2136,6 +2136,240 @@ test_preR13_dxf_entities (void)
   return numfailed ();
 }
 
+/* GH #1636: the optional fields of the pre-R13 entities are only written
+   with their option bits, which the entities of a r13+ drawing do not have:
+   the scale and rotation of the INSERT, the rotation, style, width factor
+   and oblique angle of the TEXT and the extrusion of the ARC were missing
+   in the pre-R13 DXF. */
+static int
+test_preR13_dxf_optional_fields (void)
+{
+  const char *dxffile = "preR13_optional.dxf";
+  const int lvl = loglevel;
+  const dwg_point_3d pt = { 1.0, 2.0, 0.0 }, pt2 = { 3.0, 4.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Dwg_Object_BLOCK_HEADER *blk;
+  Dwg_Object_STYLE *style;
+  Dwg_Entity_TEXT *text;
+  Dwg_Entity_ARC *arc;
+  Bit_Chain dat = { 0 };
+  int error, inserts = 0, texts = 0, arcs = 0;
+  BITCODE_BL i;
+
+  failed = 0;
+  dat.fh = hdr ? fopen (dxffile, "wb") : NULL;
+  if (!dat.fh)
+    {
+      fail ("preR13_dxf_optional: cannot create drawing or file");
+      if (dwg)
+        {
+          dwg_free (dwg);
+          free (dwg);
+        }
+      return 1;
+    }
+  blk = dwg_add_BLOCK_HEADER (dwg, "BLK");
+  dwg_add_BLOCK (blk, "BLK");
+  dwg_add_LINE (blk, &pt, &pt2);
+  dwg_add_ENDBLK (blk);
+  dwg_add_INSERT (hdr, &pt, "BLK", 2.0, 3.0, 1.0, deg2rad (30.0));
+  style = dwg_add_STYLE (dwg, "NARROW");
+  text = dwg_add_TEXT (hdr, "text", &pt, 2.5);
+  arc = dwg_add_ARC (hdr, &pt2, 2.0, 0.0, M_PI_2);
+  if (style && text && arc)
+    {
+      text->rotation = deg2rad (45.0);
+      text->width_factor = 0.8;
+      text->oblique_angle = deg2rad (15.0);
+      text->style = dwg_add_handleref (
+          dwg, 5, dwg_obj_generic_handlevalue (style), NULL);
+      arc->extrusion.x = arc->extrusion.y = 0.0;
+      arc->extrusion.z = -1.0;
+    }
+  else
+    fail ("preR13_dxf_optional: cannot add the entities");
+  dwg->header.from_version = R_2000;
+  dwg->header.version = R_12;
+  dat.from_version = R_2000;
+  dat.version = R_12;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxf (&dat, dwg);
+  fclose (dat.fh);
+  dwg->header.version = R_2000;
+  dwg_free (dwg);
+  free (dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("preR13_dxf_optional: dwg_write_dxf 0x%x", error);
+  error = dxf_read_file (dxffile, &dwg2);
+  unlink (dxffile);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("preR13_dxf_optional: dxf_read_file 0x%x", error);
+      dwg_free (&dwg2);
+      return numfailed ();
+    }
+#  define NEAR(a, b) (fabs ((a) - (b)) < 1e-6)
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      const Dwg_Object *obj = &dwg2.object[i];
+      if (obj->fixedtype == DWG_TYPE_INSERT)
+        {
+          const Dwg_Entity_INSERT *_o = obj->tio.entity->tio.INSERT;
+          inserts++;
+          if (!NEAR (_o->scale.x, 2.0) || !NEAR (_o->scale.y, 3.0)
+              || !NEAR (_o->scale.z, 1.0)
+              || !NEAR (_o->rotation, deg2rad (30.0)))
+            fail ("preR13_dxf_optional: INSERT scale (%g, %g, %g) rotation "
+                  "%g, expected (2, 3, 1) %g",
+                  _o->scale.x, _o->scale.y, _o->scale.z, _o->rotation,
+                  deg2rad (30.0));
+        }
+      else if (obj->fixedtype == DWG_TYPE_TEXT)
+        {
+          const Dwg_Entity_TEXT *_o = obj->tio.entity->tio.TEXT;
+          const Dwg_Object *sty = dwg_ref_object (&dwg2, _o->style);
+          texts++;
+          if (!NEAR (_o->rotation, deg2rad (45.0))
+              || !NEAR (_o->width_factor, 0.8)
+              || !NEAR (_o->oblique_angle, deg2rad (15.0)))
+            fail ("preR13_dxf_optional: TEXT rotation %g width_factor %g "
+                  "oblique_angle %g, expected %g 0.8 %g",
+                  _o->rotation, _o->width_factor, _o->oblique_angle,
+                  deg2rad (45.0), deg2rad (15.0));
+          if (!sty || sty->fixedtype != DWG_TYPE_STYLE
+              || !bit_eq_T (sty->tio.object->tio.STYLE->name, "NARROW"))
+            fail ("preR13_dxf_optional: TEXT without its style NARROW");
+        }
+      else if (obj->fixedtype == DWG_TYPE_ARC)
+        {
+          const Dwg_Entity_ARC *_o = obj->tio.entity->tio.ARC;
+          arcs++;
+          if (!NEAR (_o->extrusion.x, 0.0) || !NEAR (_o->extrusion.y, 0.0)
+              || !NEAR (_o->extrusion.z, -1.0))
+            fail ("preR13_dxf_optional: ARC extrusion (%g, %g, %g), expected "
+                  "(0, 0, -1)",
+                  _o->extrusion.x, _o->extrusion.y, _o->extrusion.z);
+        }
+    }
+#  undef NEAR
+  dwg_free (&dwg2);
+  if (inserts != 1 || texts != 1 || arcs != 1)
+    fail ("preR13_dxf_optional: %d INSERT, %d TEXT, %d ARC, expected 1 each",
+          inserts, texts, arcs);
+  if (!numfailed ())
+    ok ("preR13_dxf_optional: INSERT, TEXT and ARC keep their fields");
+  return numfailed ();
+}
+
+/* GH #1636: a pre-R13 DXF has no extended data at its table records, which
+   were rejected by other readers, no BLOCK_RECORD table, and the tag and
+   flags of an ATTDEF only once, without the group 280 of the later
+   versions. */
+static int
+test_preR13_dxf_tables (void)
+{
+  const int lvl = loglevel;
+  const dwg_point_3d pt = { 1.0, 2.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Dwg_Object_LAYER *layer;
+  Dwg_Object *obj;
+  Bit_Chain dat = { 0 };
+  char code[128], line[128], section[128] = "";
+  int error, last = -1, in_attdef = 0;
+  int xdata = 0, block_records = 0, tags = 0, flags = 0, later = 0;
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  if (!hdr || !fh)
+    {
+      loglevel = lvl;
+      fail ("preR13_dxf_tables: cannot create drawing or file");
+      return 1;
+    }
+  /* a layer with the extended data 1001 ACAD, 1070 3 */
+  layer = dwg_add_LAYER (dwg, "XDATA");
+  obj = layer ? dwg_obj_generic_to_object (layer, &error) : NULL;
+  if (obj)
+    {
+      Dwg_Eed *eed = (Dwg_Eed *)calloc (1, sizeof (Dwg_Eed));
+      Dwg_Eed_Data *data = (Dwg_Eed_Data *)calloc (1, sizeof (Dwg_Eed_Data));
+      if (eed && data)
+        {
+          data->code = 70;
+          data->u.eed_70.rs = 3;
+          eed->size = 3;
+          eed->data = data;
+          obj->tio.object->eed = eed;
+          obj->tio.object->num_eed = 1;
+        }
+      else
+        {
+          free (eed);
+          free (data);
+        }
+    }
+  if (!obj || !obj->tio.object->num_eed)
+    fail ("preR13_dxf_tables: cannot add the layer with extended data");
+  dwg_add_ATTDEF (hdr, 2.5, 0, "prompt", &pt, "TAG", "default");
+  dwg->header.from_version = R_2000;
+  dwg->header.version = R_12;
+  dat.fh = fh;
+  dat.from_version = R_2000;
+  dat.version = R_12;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxf (&dat, dwg);
+  dwg->header.version = R_2000;
+  dwg_free (dwg);
+  free (dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("preR13_dxf_tables: dwg_write_dxf 0x%x", error);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (line, sizeof (line), fh))
+    {
+      const int c = atoi (code);
+      line[strcspn (line, "\r\n")] = '\0';
+      if (c == 2 && last == 0)
+        strcpy (section, line); /* the name of the SECTION */
+      else if (c == 0)
+        {
+          in_attdef = !strcmp (line, "ATTDEF");
+          if (!strcmp (line, "BLOCK_RECORD"))
+            block_records++;
+        }
+      else if (c >= 1000 && !strcmp (section, "TABLES"))
+        xdata++;
+      else if (in_attdef && c == 2)
+        tags++;
+      else if (in_attdef && c == 70)
+        flags++;
+      else if (in_attdef && c >= 100 && c < 1000)
+        later++;
+      last = c == 0 && !strcmp (line, "SECTION") ? 0 : -1;
+    }
+  fclose (fh);
+  if (xdata || block_records)
+    fail ("preR13_dxf_tables: %d extended data groups in TABLES, %d "
+          "BLOCK_RECORD, expected none",
+          xdata, block_records);
+  if (tags != 1 || flags != 1 || later)
+    fail ("preR13_dxf_tables: ATTDEF with %d tags, %d flags and %d later "
+          "groups, expected 1, 1, 0",
+          tags, flags, later);
+  if (!numfailed ())
+    ok ("preR13_dxf_tables: no extended data in TABLES, ATTDEF as pre-R13");
+  return numfailed ();
+}
+
 /* The object_ref vector is reserved from HANDSEED, and grows by whole
    REFS_PER_REALLOC chunks. A HANDSEED which is no multiple of it left no room
    for the refs after it (GH #1526, found with ASAN). */
@@ -6198,6 +6432,8 @@ main (int argc, char *argv[])
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_dxf_dictionary_empty_item ();
   error += test_preR13_dxf_entities ();
+  error += test_preR13_dxf_optional_fields ();
+  error += test_preR13_dxf_tables ();
   error += test_write_solid_trace_elevation ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();
