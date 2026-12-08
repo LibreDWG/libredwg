@@ -1572,6 +1572,97 @@ test_lwpolyline_to_preR13 (void)
   return numfailed ();
 }
 
+/* GH #1636: the groups left out of the pre-R13 DXF of a r13+ drawing must
+   stay in the pre-R13 DWG: the flag of a 3D POLYLINE was not encoded, with
+   its option bit set, and the DWG could not be decoded again. */
+static int
+test_polyline_3d_to_preR13 (void)
+{
+  const char *dwgfile = "polyline_3d_r11.dwg";
+  const dwg_point_3d pts[]
+      = { { 0.0, 0.0, 1.0 }, { 1.0, 2.0, 2.0 }, { 3.0, 1.0, 3.0 } };
+  const dwg_point_3d a = { 5.0, 5.0, 0.0 }, b = { 6.0, 7.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Data dwg1 = { 0 }, dwg2 = { 0 };
+  Dwg_Object *mspace;
+  int error, polylines = 0, vertices = 0, lines = 0, others = 0;
+  BITCODE_BL i;
+
+  failed = 0;
+  if (!dwg)
+    {
+      fail ("polyline_3d_preR13: cannot create drawing");
+      return 1;
+    }
+  mspace = dwg_model_space_object (dwg);
+  dwg_add_POLYLINE_3D (mspace->tio.object->tio.BLOCK_HEADER, 3, pts);
+  dwg_add_LINE (mspace->tio.object->tio.BLOCK_HEADER, &a, &b);
+  /* via a r2000 DWG: the add API marks the drawing as imported, which is
+     encoded as from the same version */
+  error = dwg_write_file (dwgfile, dwg);
+  dwg_free (dwg);
+  free (dwg);
+  if (error < DWG_ERR_CRITICAL)
+    error = dwg_read_file (dwgfile, &dwg1);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("polyline_3d_preR13: r2000 DWG 0x%x", error);
+      dwg_free (&dwg1);
+      return 1;
+    }
+  dwg1.header.version = R_11;
+  error = dwg_write_file (dwgfile, &dwg1);
+  dwg1.header.version = R_2000;
+  dwg_free (&dwg1);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("polyline_3d_preR13: dwg_write_file 0x%x", error);
+      unlink (dwgfile);
+      return 1;
+    }
+  error = dwg_read_file (dwgfile, &dwg2);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("polyline_3d_preR13: dwg_read_file 0x%x", error);
+      dwg_free (&dwg2);
+      return 1;
+    }
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      const Dwg_Object *obj = &dwg2.object[i];
+      switch (obj->fixedtype)
+        {
+        case DWG_TYPE_POLYLINE_3D:
+          polylines++;
+          break;
+        case DWG_TYPE_VERTEX_3D:
+          vertices++;
+          break;
+        case DWG_TYPE_LINE:
+          if (obj->tio.entity->tio.LINE->end.x == 6.0
+              && obj->tio.entity->tio.LINE->end.y == 7.0)
+            lines++;
+          break;
+        case DWG_TYPE_POLYLINE_2D:
+        case DWG_TYPE_VERTEX_2D:
+          others++;
+          break;
+        default:
+          break;
+        }
+    }
+  dwg_free (&dwg2);
+  if (polylines != 1 || vertices != 3 || lines != 1 || others)
+    fail ("polyline_3d_preR13: %d 3D POLYLINE, %d 3D VERTEX, %d LINE, %d 2D, "
+          "expected 1, 3, 1, 0",
+          polylines, vertices, lines, others);
+  if (!numfailed ())
+    ok ("polyline_3d_preR13: 3D POLYLINE written with its flag");
+  return numfailed ();
+}
+
 /* The same for the R12 DXF output: a POLYLINE with VERTEXes and SEQEND at the
    position of the LWPOLYLINE, followed by the LINE. */
 /* Whether the binary DXF FILE has group CODE with the value D. */
@@ -6686,6 +6777,7 @@ main (int argc, char *argv[])
   error += test_dxf_preR13_minsert ();
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
+  error += test_polyline_3d_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_dxf_dictionary_empty_item ();
   error += test_preR13_dxf_entities ();

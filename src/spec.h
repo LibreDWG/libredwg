@@ -594,10 +594,10 @@
 #  define END_REPEAT_F(field)
 #endif
 
-/* A pre-R13 DXF of a r13+ drawing: only with the groups of that time */
+/* A pre-R13 DXF of a r13+ drawing: only with the groups of that time.
+   Defined by the DXF writers only, a pre-R13 DWG has all its fields. */
 #ifndef DXF_PRE_R13_FROM_LATER
-#  define DXF_PRE_R13_FROM_LATER                                              \
-    (dat->version < R_13b1 && dat->from_version >= R_13b1)
+#  define DXF_PRE_R13_FROM_LATER 0
 #endif
 
 #ifndef R11OPTS
