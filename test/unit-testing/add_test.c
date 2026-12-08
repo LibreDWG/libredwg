@@ -1258,6 +1258,133 @@ test_preR13_dxf_blocks_to_r2000 (void)
   return numfailed ();
 }
 
+/* Import the DXF string, write it as DWG of the version and read that back
+   into dwg2. Returns the error. */
+static int
+dxf_as_dwg (const char *name, const char *dxf, const size_t len,
+            const Dwg_Version_Type version, Dwg_Data *dwg2)
+{
+  char dxffile[80], dwgfile[80];
+  Dwg_Data dwg = { 0 };
+  FILE *fp;
+  int error;
+
+  snprintf (dxffile, sizeof (dxffile), "%s.dxf", name);
+  snprintf (dwgfile, sizeof (dwgfile), "%s.dwg", name);
+  fp = fopen (dxffile, "wb");
+  if (!fp)
+    {
+      fail ("%s: cannot create input", name);
+      return DWG_ERR_IOERROR;
+    }
+  fwrite (dxf, 1, len, fp);
+  fclose (fp);
+  dwg.header.version = version;
+  error = dxf_read_file (dxffile, &dwg);
+  unlink (dxffile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("%s: dxf_read_file 0x%x", name, error);
+      dwg_free (&dwg);
+      return error;
+    }
+  dwg.header.version = version;
+  error = dwg_write_file (dwgfile, &dwg);
+  dwg_free (&dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("%s: dwg_write_file 0x%x", name, error);
+      unlink (dwgfile);
+      return error;
+    }
+  error = dwg_read_file (dwgfile, dwg2);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("%s: dwg_read_file 0x%x", name, error);
+      dwg_free (dwg2);
+    }
+  return error;
+}
+
+#  define PRER13_EXTRUSION_DXF(ext)                                             \
+  "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n  0\nENDSEC\n"      \
+  "  0\nSECTION\n  2\nBLOCKS\n"                                              \
+  "  0\nBLOCK\n  8\n0\n  2\nBLK\n 70\n     0\n 10\n0.0\n 20\n0.0\n"           \
+  " 30\n0.0\n  3\nBLK\n"                                                     \
+  "  0\nLINE\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n 21\n1.0\n"    \
+  " 31\n0.0\n"                                                               \
+  "  0\nENDBLK\n  8\n0\n  0\nENDSEC\n"                                       \
+  "  0\nSECTION\n  2\nENTITIES\n"                                            \
+  "  0\nARC\n  8\n0\n 10\n-50.0\n 20\n0.0\n 30\n2.0\n 40\n5.0\n 50\n0.0\n"   \
+  " 51\n90.0\n" ext                                                          \
+  "  0\nCIRCLE\n  8\n0\n 10\n-50.0\n 20\n0.0\n 30\n0.0\n 40\n5.0\n" ext      \
+  "  0\nTEXT\n  8\n0\n 10\n-50.0\n 20\n0.0\n 30\n0.0\n 40\n1.0\n  1\nO\n"    \
+  ext                                                                        \
+  "  0\nLINE\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n 21\n1.0\n"    \
+  " 31\n0.0\n" ext                                                           \
+  "  0\nPOINT\n  8\n0\n 10\n2.0\n 20\n2.0\n 30\n0.0\n" ext                   \
+  "  0\nSOLID\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n 21\n0.0\n"   \
+  " 31\n0.0\n 12\n0.0\n 22\n1.0\n 32\n0.0\n 13\n1.0\n 23\n1.0\n 33\n0.0\n"   \
+  ext                                                                        \
+  "  0\nTRACE\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n 21\n0.0\n"   \
+  " 31\n0.0\n 12\n0.0\n 22\n1.0\n 32\n0.0\n 13\n1.0\n 23\n1.0\n 33\n0.0\n"   \
+  ext                                                                        \
+  "  0\nINSERT\n  8\n0\n  2\nBLK\n 10\n5.0\n 20\n5.0\n 30\n0.0\n" ext        \
+  "  0\nPOLYLINE\n  8\n0\n 66\n     1\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"       \
+  " 70\n     0\n" ext                                                        \
+  "  0\nVERTEX\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"                      \
+  "  0\nVERTEX\n  8\n0\n 10\n1.0\n 20\n2.0\n 30\n0.0\n"                      \
+  "  0\nSEQEND\n  8\n0\n"                                                    \
+  "  0\nENDSEC\n  0\nEOF\n"
+
+/* Check the extrusion of the 9 entities of PRER13_EXTRUSION_DXF. The LINE
+   in the block has the default. */
+static void
+check_preR13_extrusions (const char *name, Dwg_Data *dwg, const double z)
+{
+  const int expected = z == 1.0 ? 10 : 9;
+  int found = 0;
+  BITCODE_BL i;
+
+  for (i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      BITCODE_3BD ext = { 9.0, 9.0, 9.0 };
+      if (obj->supertype != DWG_SUPERTYPE_ENTITY
+          || !dwg_dynapi_entity_value (obj->tio.entity->tio.LINE, obj->name,
+                                       "extrusion", &ext, NULL))
+        continue;
+      if (ext.x != 0.0 || ext.y != 0.0 || (ext.z != z && ext.z != 1.0))
+        fail ("%s: %s.extrusion (%g, %g, %g), expected (0, 0, %g)", name,
+              obj->name, ext.x, ext.y, ext.z, z);
+      else if (ext.z == z)
+        found++;
+    }
+  if (found != expected)
+    fail ("%s: %d entities with the extrusion z %g, expected %d", name, found,
+          z, expected);
+}
+
+/* GH #1639: the extrusion of a preR13 entity is optional. Without it the
+   entity is read with the default normal 0,0,1, not the invalid 0,0,0. */
+static int
+test_preR13_default_extrusion (void)
+{
+  static const char dxf[] = PRER13_EXTRUSION_DXF ("");
+  Dwg_Data dwg2 = { 0 };
+
+  failed = 0;
+  if (dxf_as_dwg ("preR13_default_extrusion", dxf, sizeof dxf - 1, R_12, &dwg2)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  check_preR13_extrusions ("preR13_default_extrusion", &dwg2, 1.0);
+  dwg_free (&dwg2);
+  if (!numfailed ())
+    ok ("preR13_default_extrusion: the default normal is 0,0,1");
+  return numfailed ();
+}
+
 /* Pre-R13 has no LWPOLYLINE. It is written as POLYLINE with VERTEXes, at
    its position. */
 static int
@@ -5128,6 +5255,7 @@ main (int argc, char *argv[])
   error += test_attrib_lock_flags ();
   error += test_dxf_solid_elevation ();
   error += test_preR13_dxf_blocks_to_r2000 ();
+  error += test_preR13_default_extrusion ();
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();

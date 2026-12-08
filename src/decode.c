@@ -7474,6 +7474,57 @@ decode_r11_auxheader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return error;
 }
 
+// The extrusion of a preR13 entity is optional, stored only with its
+// R11OPTS bit. Without it the normal is the default 0,0,1, not the invalid
+// 0,0,0 (GH #1639).
+static void
+decode_preR13_default_extrusion (Dwg_Object *restrict obj)
+{
+  BITCODE_3BD *ext;
+  Dwg_Object_Entity *_ent = obj->tio.entity;
+  if (obj->supertype != DWG_SUPERTYPE_ENTITY || !_ent || !_ent->tio.LINE)
+    return;
+  switch (obj->fixedtype)
+    {
+#define EXTRUSION_OF(token)                                                   \
+  case DWG_TYPE_##token:                                                      \
+    ext = &_ent->tio.token->extrusion;                                        \
+    break
+      EXTRUSION_OF (TEXT);
+      EXTRUSION_OF (ATTRIB);
+      EXTRUSION_OF (ATTDEF);
+      EXTRUSION_OF (INSERT);
+      EXTRUSION_OF (POLYLINE_2D);
+      EXTRUSION_OF (POLYLINE_3D);
+      EXTRUSION_OF (ARC);
+      EXTRUSION_OF (CIRCLE);
+      EXTRUSION_OF (LINE);
+      EXTRUSION_OF (POINT);
+      EXTRUSION_OF (SOLID);
+      EXTRUSION_OF (TRACE);
+      EXTRUSION_OF (SHAPE);
+      EXTRUSION_OF (DIMENSION_ORDINATE);
+      EXTRUSION_OF (DIMENSION_LINEAR);
+      EXTRUSION_OF (DIMENSION_ALIGNED);
+      EXTRUSION_OF (DIMENSION_ANG3PT);
+      EXTRUSION_OF (DIMENSION_ANG2LN);
+      EXTRUSION_OF (DIMENSION_RADIUS);
+      EXTRUSION_OF (DIMENSION_DIAMETER);
+#undef EXTRUSION_OF
+    case DWG_TYPE__3DLINE: // a 3RD
+      {
+        BITCODE_3RD *ext3 = &_ent->tio._3DLINE->extrusion;
+        if (ext3->x == 0.0 && ext3->y == 0.0 && ext3->z == 0.0)
+          ext3->z = 1.0;
+        return;
+      }
+    default:
+      return;
+    }
+  if (ext->x == 0.0 && ext->y == 0.0 && ext->z == 0.0)
+    ext->z = 1.0;
+}
+
 // sentinel on begin and end is part of this decoding in case of R11
 // start and end addresses are without sentinel
 int
@@ -7987,6 +8038,7 @@ decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
                 }
               break;
             }
+          decode_preR13_default_extrusion (obj);
 
           assert (!dat->bit);
           PRE (R_2_20b)

@@ -72,7 +72,7 @@
       FIELD_RD (row_spacing, 45);
     }
     if (R11OPTS (256)) {
-      FIELD_3RD	(extrusion, 210);
+      FIELD_3RD (extrusion, 0); // DXF 210 below
     }
   }
   SINCE (R_13b1) {
