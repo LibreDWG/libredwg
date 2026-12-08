@@ -3279,6 +3279,187 @@ test_dxf_no_header (void)
   return numfailed ();
 }
 
+// GH #1641, GH #1640: a pre-r13 DXF with HEADER written as r2000 had no
+// named object dictionary, table records without owner, no model and paper
+// space BLOCK, its paper space entities in the model space, the DIMENSION
+// as ANG2LN without its block flag, and the r10 3DLINE as an invalid
+// object. Other readers rejected the DWG.
+static int
+test_dxf_preR13_upconvert (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n"
+        "  9\n$DWGCODEPAGE\n  3\nundefined\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nTABLES\n"
+        "  0\nTABLE\n  2\nLTYPE\n 70\n     1\n"
+        "  0\nLTYPE\n  2\nCONTINUOUS\n 70\n    64\n  3\nSolid line\n"
+        " 72\n    65\n 73\n     0\n 40\n0.0\n  0\nENDTAB\n"
+        "  0\nTABLE\n  2\nLAYER\n 70\n     1\n"
+        "  0\nLAYER\n  2\n0\n 70\n    64\n 62\n     7\n  6\nCONTINUOUS\n"
+        "  0\nENDTAB\n"
+        "  0\nTABLE\n  2\nSTYLE\n 70\n     1\n"
+        "  0\nSTYLE\n  2\nSTANDARD\n 70\n     0\n 40\n0.0\n 41\n1.0\n"
+        " 50\n0.0\n 71\n     0\n 42\n0.2\n  3\ntxt\n  4\n\n  0\nENDTAB\n"
+        "  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nBLOCKS\n"
+        "  0\nBLOCK\n  8\n0\n  2\n$MODEL_SPACE\n 70\n     0\n 10\n0.0\n"
+        " 20\n0.0\n 30\n0.0\n  3\n$MODEL_SPACE\n  1\n\n  0\nENDBLK\n  8\n0\n"
+        "  0\nBLOCK\n 67\n     1\n  8\n0\n  2\n$PAPER_SPACE\n 70\n     0\n"
+        " 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n$PAPER_SPACE\n  1\n\n"
+        "  0\nENDBLK\n 67\n     1\n  8\n0\n"
+        "  0\nBLOCK\n  8\n0\n  2\nBLK\n 70\n     0\n 10\n0.0\n 20\n0.0\n"
+        " 30\n0.0\n  3\nBLK\n  1\n\n"
+        "  0\nLINE\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n"
+        " 21\n0.0\n 31\n0.0\n  0\nENDBLK\n  8\n0\n"
+        "  0\nBLOCK\n  8\n0\n  2\n*D1\n 70\n     1\n 10\n0.0\n 20\n0.0\n"
+        " 30\n0.0\n  3\n*D1\n  1\n\n"
+        "  0\nLINE\n  8\n0\n 10\n6.0\n 20\n8.0\n 30\n0.0\n 11\n7.0\n"
+        " 21\n7.0\n 31\n0.0\n  0\nENDBLK\n  8\n0\n"
+        "  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nLINE\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n5.0\n"
+        " 21\n5.0\n 31\n0.0\n"
+        "  0\nLINE\n 67\n     1\n  8\n0\n 10\n1.0\n 20\n1.0\n 30\n0.0\n"
+        " 11\n2.0\n 21\n2.0\n 31\n0.0\n"
+        "  0\nINSERT\n  8\n0\n  2\nBLK\n 10\n3.0\n 20\n3.0\n 30\n0.0\n"
+        "  0\nDIMENSION\n  8\n0\n  2\n*D1\n 10\n8.0\n 20\n8.0\n 30\n0.0\n"
+        " 11\n7.5\n 21\n8.5\n 31\n0.0\n 70\n     1\n 13\n6.0\n 23\n8.0\n"
+        " 33\n0.0\n 14\n7.0\n 24\n7.0\n 34\n0.0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  // r10, with the model space of a single entity
+  static const char dxf10[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1006\n"
+        "  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nTABLES\n"
+        "  0\nTABLE\n  2\nLTYPE\n 70\n     1\n"
+        "  0\nLTYPE\n  2\nCONTINUOUS\n 70\n    64\n  3\nSolid line\n"
+        " 72\n    65\n 73\n     0\n 40\n0.0\n  0\nENDTAB\n"
+        "  0\nTABLE\n  2\nLAYER\n 70\n     1\n"
+        "  0\nLAYER\n  2\n0\n 70\n    64\n 62\n     7\n  6\nCONTINUOUS\n"
+        "  0\nENDTAB\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\n3DLINE\n  8\n0\n 10\n5.0\n 20\n9.0\n 30\n1.0\n 11\n6.0\n"
+        " 21\n9.0\n 31\n2.0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Object *obj;
+  int records = 0, mspace = 0, pspace = 0, pslines = 0, mslines = 0;
+  int dims = 0, lines = 0;
+  BITCODE_BL i;
+
+  failed = 0;
+  if (dxf_as_dwg ("preR13_upconvert", dxf, sizeof dxf - 1, R_2000, &dwg2)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  obj = dwg2.header_vars.DICTIONARY_NAMED_OBJECT
+            ? dwg_ref_object (&dwg2, dwg2.header_vars.DICTIONARY_NAMED_OBJECT)
+            : NULL;
+  if (!obj || obj->fixedtype != DWG_TYPE_DICTIONARY)
+    fail ("preR13_upconvert: no named object dictionary");
+  if (dwg2.header.codepage != 30)
+    fail ("preR13_upconvert: codepage %u, expected ANSI_1252",
+          (unsigned)dwg2.header.codepage);
+  if (dwg2.header_vars.DIMDEC != 4 || dwg2.header_vars.DIMATFIT != 3)
+    fail ("preR13_upconvert: DIMDEC %u, DIMATFIT %u, expected 4 and 3",
+          (unsigned)dwg2.header_vars.DIMDEC,
+          (unsigned)dwg2.header_vars.DIMATFIT);
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      Dwg_Object *o = &dwg2.object[i];
+      if (dwg_obj_is_table (o))
+        {
+          Dwg_Object *ctrl
+              = dwg_ref_object (&dwg2, o->tio.object->ownerhandle);
+          records++;
+          if (!ctrl || !dwg_obj_is_control (ctrl))
+            fail ("preR13_upconvert: %s " FORMAT_HV " not owned by its "
+                  "control",
+                  o->name, o->handle.value);
+        }
+      if (o->fixedtype == DWG_TYPE_BLOCK_HEADER)
+        {
+          Dwg_Object_BLOCK_HEADER *hdr = o->tio.object->tio.BLOCK_HEADER;
+          const int is_ms = bit_eq_T (hdr->name, "*Model_Space");
+          const int is_ps = bit_eq_T (hdr->name, "*Paper_Space");
+          Dwg_Object *blk = dwg_ref_object (&dwg2, hdr->block_entity);
+          Dwg_Object *endblk = dwg_ref_object (&dwg2, hdr->endblk_entity);
+          if (!is_ms && !is_ps)
+            continue;
+          mspace += is_ms;
+          pspace += is_ps;
+          if (!blk || blk->fixedtype != DWG_TYPE_BLOCK || !endblk
+              || endblk->fixedtype != DWG_TYPE_ENDBLK)
+            fail ("preR13_upconvert: %s without BLOCK or ENDBLK",
+                  is_ms ? "*Model_Space" : "*Paper_Space");
+          for (obj = get_first_owned_entity (o); obj;
+               obj = get_next_owned_entity (o, obj))
+            if (obj->fixedtype == DWG_TYPE_LINE)
+              {
+                if (is_ms)
+                  mslines++;
+                else
+                  pslines++;
+              }
+        }
+      else if (o->fixedtype == DWG_TYPE_DIMENSION_ALIGNED)
+        {
+          Dwg_Entity_DIMENSION_ALIGNED *dim
+              = o->tio.entity->tio.DIMENSION_ALIGNED;
+          Dwg_Object *blk = dwg_ref_object (&dwg2, dim->block);
+          Dwg_Object *style = dwg_ref_object (&dwg2, dim->dimstyle);
+          dims++;
+          if (!(dim->flag1 & 2) || !blk
+              || blk->fixedtype != DWG_TYPE_BLOCK_HEADER)
+            fail ("preR13_upconvert: DIMENSION flag1 0x%x without its block",
+                  (unsigned)dim->flag1);
+          if (!style || style->fixedtype != DWG_TYPE_DIMSTYLE)
+            fail ("preR13_upconvert: DIMENSION without dimstyle");
+        }
+    }
+  dwg_free (&dwg2);
+  if (!records)
+    fail ("preR13_upconvert: no table records");
+  if (mspace != 1 || pspace != 1)
+    fail ("preR13_upconvert: %d *Model_Space, %d *Paper_Space, expected 1 "
+          "and 1",
+          mspace, pspace);
+  if (mslines != 1 || pslines != 1)
+    fail ("preR13_upconvert: %d LINE in the model space, %d in the paper "
+          "space, expected 1 and 1",
+          mslines, pslines);
+  if (dims != 1)
+    fail ("preR13_upconvert: %d aligned DIMENSION, expected 1", dims);
+
+  memset (&dwg2, 0, sizeof (dwg2));
+  if (dxf_as_dwg ("preR13_upconvert_r10", dxf10, sizeof dxf10 - 1, R_2000,
+                  &dwg2)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      Dwg_Object *o = &dwg2.object[i];
+      if (o->fixedtype == DWG_TYPE__3DLINE)
+        fail ("preR13_upconvert: 3DLINE kept in r2000");
+      else if (o->fixedtype == DWG_TYPE_LINE)
+        {
+          Dwg_Entity_LINE *line = o->tio.entity->tio.LINE;
+          lines++;
+          if (line->start.z != 1.0 || line->end.z != 2.0 || line->end.x != 6.0)
+            fail ("preR13_upconvert: LINE from 3DLINE to (%g, %g, %g)",
+                  line->end.x, line->end.y, line->end.z);
+          // the only entity: no neighbour handles as links
+          if (o->tio.entity->nolinks)
+            fail ("preR13_upconvert: the only LINE with nolinks");
+        }
+    }
+  dwg_free (&dwg2);
+  if (lines != 1)
+    fail ("preR13_upconvert: %d LINE from the 3DLINE, expected 1", lines);
+  if (!numfailed ())
+    ok ("preR13_upconvert: pre-r13 DXF completed as r2000");
+  return numfailed ();
+}
+
 static int
 test_dxf_empty_xdata_string (void)
 {
@@ -6416,6 +6597,7 @@ main (int argc, char *argv[])
 #ifndef DISABLE_DXF
   error += test_dxf_union_selectors ();
   error += test_dxf_no_header ();
+  error += test_dxf_preR13_upconvert ();
   error += test_dxf_empty_xdata_string ();
   error += test_dxf_xrecord_refs ();
   error += test_dxf_xrecord_payload_groups ();

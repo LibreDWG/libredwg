@@ -63,7 +63,10 @@ Dwg_Object_APPID *dwg_add_APPID (Dwg_Data *restrict dwg,
                                  const char *restrict name);
 Dwg_Object_VX_TABLE_RECORD *dwg_add_VX (Dwg_Data *restrict dwg,
                                         const char *restrict name);
+Dwg_Object_DIMSTYLE *dwg_add_DIMSTYLE (Dwg_Data *restrict dwg,
+                                       const char *restrict name);
 BITCODE_RLL dwg_obj_generic_handlevalue (void *_obj);
+int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
 Dwg_Object *dwg_obj_generic_to_object (const void *restrict obj,
                                        int *restrict error);
 
@@ -3034,6 +3037,250 @@ encode_objfreespace_2ndheader (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   return error;
 }
 
+/* The 3DLINE of r2.4 - r10 is a LINE since r11 */
+static int
+upconvert_3DLINE_to_LINE (Dwg_Object *restrict obj)
+{
+  const Dwg_Data *dwg = obj->parent;
+  Dwg_Object_Entity *_ent = obj->tio.entity;
+  Dwg_Entity__3DLINE *old = _ent->tio._3DLINE;
+  Dwg_Entity_LINE *line
+      = (Dwg_Entity_LINE *)calloc (1, sizeof (Dwg_Entity_LINE));
+  if (!line)
+    return DWG_ERR_OUTOFMEM;
+  line->parent = _ent;
+  line->start.x = old->start.x;
+  line->start.y = old->start.y;
+  line->start.z = old->start.z;
+  line->end.x = old->end.x;
+  line->end.y = old->end.y;
+  line->end.z = old->end.z;
+  line->z_is_zero = old->start.z == 0.0 && old->end.z == 0.0;
+  line->thickness = old->thickness;
+  line->extrusion.x = old->extrusion.x;
+  line->extrusion.y = old->extrusion.y;
+  line->extrusion.z = old->extrusion.z;
+  if (line->extrusion.x == 0.0 && line->extrusion.y == 0.0
+      && line->extrusion.z == 0.0)
+    line->extrusion.z = 1.0;
+  free (old);
+  _ent->tio.LINE = line;
+  obj->type = obj->fixedtype = DWG_TYPE_LINE;
+  if (dwg->opts & DWG_OPTS_INJSON)
+    {
+      free (obj->name);
+      obj->name = strdup ("LINE");
+    }
+  else
+    obj->name = (char *)"LINE";
+  if (dwg->opts & DWG_OPTS_IN)
+    {
+      free (obj->dxfname);
+      obj->dxfname = strdup ("LINE");
+    }
+  else
+    obj->dxfname = (char *)"LINE";
+  LOG_TRACE ("change 3DLINE " FORMAT_HV " to LINE\n", obj->handle.value);
+  return 0;
+}
+
+/* The common fields of a DIMENSION, or NULL */
+static Dwg_DIMENSION_common *
+upconvert_is_DIMENSION (const Dwg_Object *restrict obj)
+{
+  if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
+    return NULL;
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_DIMENSION_ORDINATE:
+    case DWG_TYPE_DIMENSION_LINEAR:
+    case DWG_TYPE_DIMENSION_ALIGNED:
+    case DWG_TYPE_DIMENSION_ANG3PT:
+    case DWG_TYPE_DIMENSION_ANG2LN:
+    case DWG_TYPE_DIMENSION_RADIUS:
+    case DWG_TYPE_DIMENSION_DIAMETER:
+      return (Dwg_DIMENSION_common *)obj->tio.entity->tio.DIMENSION_ANG2LN;
+    default:
+      return NULL;
+    }
+}
+
+/* A pre-r13 DIMENSION has no flag for its own block (32), without it other
+   readers create a new block for it. And it has no dimstyle before r11.
+   Returns the number of dimensions without dimstyle. */
+static BITCODE_BL
+upconvert_DIMENSIONs (Dwg_Data *restrict dwg, const BITCODE_RLL dimstyle)
+{
+  BITCODE_BL missing = 0;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_DIMENSION_common *dim = upconvert_is_DIMENSION (obj);
+      if (!dim)
+        continue;
+      if (dim->block && dim->block->absolute_ref && !(dim->flag1 & 2))
+        {
+          dim->flag1 |= 2;
+          dim->flag |= 0x20;
+          LOG_TRACE ("%s " FORMAT_HV ".flag1 = %d [RC]\n", obj->name,
+                     obj->handle.value, dim->flag1);
+        }
+      // the r13 fields, as with a DXF import. The measurement is unknown,
+      // with 0 other readers recreate the block contents
+      if (dim->act_measurement == 0.0)
+        dim->act_measurement = -1.0;
+      if (!dim->attachment)
+        dim->attachment = 5;
+      if (!dim->lspace_style)
+        dim->lspace_style = 1;
+      if (dim->lspace_factor == 0.0)
+        dim->lspace_factor = 1.0;
+      if (dim->ins_scale.x == 0.0 && dim->ins_scale.y == 0.0
+          && dim->ins_scale.z == 0.0)
+        dim->ins_scale.x = dim->ins_scale.y = dim->ins_scale.z = 1.0;
+      if (dim->dimstyle && dim->dimstyle->absolute_ref)
+        continue;
+      missing++;
+      if (dimstyle)
+        {
+          // a decoded, not shared ref belongs to the entity
+          if (dim->dimstyle && !dim->dimstyle->handleref.is_global)
+            free (dim->dimstyle);
+          dim->dimstyle = dwg_add_handleref (dwg, 5, dimstyle, NULL);
+          LOG_TRACE ("%s " FORMAT_HV ".dimstyle = " FORMAT_REF " [H 3]\n",
+                     obj->name, obj->handle.value, ARGS_REF (dim->dimstyle));
+        }
+    }
+  return missing;
+}
+
+/* The dimension variables which came with r13 and r2000, in the header and
+   in a DIMSTYLE. Unset in a pre-r13 drawing. */
+#define UPCONVERT_DIMVARS(o)                                                  \
+  if (!(o)->DIMTOLJ)                                                          \
+    (o)->DIMTOLJ = 1;                                                         \
+  if (!(o)->DIMFIT)                                                           \
+    (o)->DIMFIT = 3;                                                          \
+  if (!(o)->DIMUNIT)                                                          \
+    (o)->DIMUNIT = 2;                                                         \
+  if (!(o)->DIMDEC)                                                           \
+    (o)->DIMDEC = 4;                                                          \
+  if (!(o)->DIMTDEC)                                                          \
+    (o)->DIMTDEC = 4;                                                         \
+  if (!(o)->DIMALTU)                                                          \
+    (o)->DIMALTU = 2;                                                         \
+  if (!(o)->DIMALTTD)                                                         \
+    (o)->DIMALTTD = 2;                                                        \
+  if (!(o)->DIMLUNIT)                                                         \
+    (o)->DIMLUNIT = 2;                                                        \
+  if (!(o)->DIMATFIT)                                                         \
+    (o)->DIMATFIT = 3;                                                        \
+  if (!(o)->DIMDSEP)                                                          \
+    (o)->DIMDSEP = '.';                                                       \
+  if (!(o)->DIMLWD)                                                           \
+    (o)->DIMLWD = -2;                                                         \
+  if (!(o)->DIMLWE)                                                           \
+    (o)->DIMLWE = -2
+
+/* The header variables which a pre-r13 drawing does not have, and the same
+   in its dimstyles. As 0 other readers take them as changed, and recreate
+   the dimension blocks. */
+static void
+upconvert_header_vars (Dwg_Data *restrict dwg)
+{
+  Dwg_Header_Variables *vars = &dwg->header_vars;
+
+  UPCONVERT_DIMVARS (vars);
+  // ByLayer, no lineweights displayed, extended names, color plotstyles
+  vars->CELWEIGHT = -1;
+  vars->LWDISPLAY = 0;
+  vars->XEDIT = 1;
+  vars->EXTNAMES = 1;
+  vars->PSTYLEMODE = 1;
+  vars->FLAGS = 0x2a1d;
+  vars->PROXYGRAPHICS = 1;
+  if (!vars->TREEDEPTH)
+    vars->TREEDEPTH = 3020;
+  if (vars->CMLSCALE == 0.0)
+    vars->CMLSCALE = 1.0;
+  if (vars->CELTSCALE == 0.0)
+    vars->CELTSCALE = 1.0;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object_DIMSTYLE *_obj;
+      if (obj->fixedtype != DWG_TYPE_DIMSTYLE || !obj->tio.object
+          || !obj->tio.object->tio.DIMSTYLE)
+        continue;
+      _obj = obj->tio.object->tio.DIMSTYLE;
+      UPCONVERT_DIMVARS (_obj);
+      if ((!_obj->DIMTXSTY || !_obj->DIMTXSTY->absolute_ref) && vars->DIMTXSTY
+          && vars->DIMTXSTY->absolute_ref)
+        {
+          // a decoded, not shared ref belongs to the object
+          if (_obj->DIMTXSTY && !_obj->DIMTXSTY->handleref.is_global)
+            free (_obj->DIMTXSTY);
+          _obj->DIMTXSTY
+              = dwg_add_handleref (dwg, 5, vars->DIMTXSTY->absolute_ref, NULL);
+        }
+    }
+}
+#undef UPCONVERT_DIMVARS
+
+/* A pre-r13 drawing (DWG, DXF or JSON) written as r13 or later: add the
+   tables, dictionaries, blocks and layouts which it lacks, convert the
+   entities which r13 does not have anymore, set the variables which came
+   later and take a valid codepage: r11 has "undefined" there, which other
+   readers reject. */
+static int
+upconvert_preR13 (Dwg_Data *restrict dwg)
+{
+  Dwg_Header_Variables *vars = &dwg->header_vars;
+  int error = 0;
+  LOG_TRACE ("Upconvert from %s\n",
+             dwg_version_type (dwg->header.from_version));
+  if (dwg->header.codepage == CP_UNDEFINED)
+    dwg->header.codepage = CP_ANSI_1252;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (obj->fixedtype == DWG_TYPE__3DLINE
+          && obj->supertype == DWG_SUPERTYPE_ENTITY && obj->tio.entity
+          && obj->tio.entity->tio._3DLINE)
+        error |= upconvert_3DLINE_to_LINE (obj);
+      // a decoded pre-r13 DWG has the old entity types
+      if (obj->fixedtype != DWG_TYPE_UNUSED && obj->fixedtype < DWG_TYPE_GROUP
+          && obj->type != (BITCODE_BS)obj->fixedtype)
+        {
+          LOG_HANDLE ("%s.type %u => %u\n", obj->name, (unsigned)obj->type,
+                      (unsigned)obj->fixedtype);
+          obj->type = (BITCODE_BS)obj->fixedtype;
+        }
+    }
+  dwg_complete_Document (dwg, 0);
+  // the dimensions without dimstyle take the current one, or a new Standard
+  if (upconvert_DIMENSIONs (dwg, UINT64_C (0)))
+    {
+      if (!vars->DIMSTYLE || !vars->DIMSTYLE->absolute_ref)
+        {
+          BITCODE_H ref
+              = dwg_find_tablehandle_silent (dwg, "Standard", "DIMSTYLE");
+          Dwg_Object_DIMSTYLE *dimstyle
+              = ref ? NULL : dwg_add_DIMSTYLE (dwg, "Standard");
+          const BITCODE_RLL hdl = ref ? ref->absolute_ref
+                                  : dimstyle
+                                      ? dwg_obj_generic_handlevalue (dimstyle)
+                                      : 0;
+          if (hdl)
+            vars->DIMSTYLE = dwg_add_handleref (dwg, 5, hdl, NULL);
+        }
+      if (vars->DIMSTYLE && vars->DIMSTYLE->absolute_ref)
+        upconvert_DIMENSIONs (dwg, vars->DIMSTYLE->absolute_ref);
+    }
+  upconvert_header_vars (dwg);
+  return error;
+}
+
 /**
  * dwg_encode(): the current generic encoder entry point.
  *
@@ -3079,6 +3326,15 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     LOG_TRACE ("Encode version %s (%s)\n",
                dwg_version_codes (dwg->header.version),
                dwg_version_type (dwg->header.version));
+
+  // an r13+ drawing from a pre-r13 DWG, DXF or JSON: add what it lacks
+  if (dwg->header.from_version != R_INVALID
+      && dwg->header.from_version < R_13b1 && dwg->header.version >= R_13b1)
+    {
+      error |= upconvert_preR13 (dwg);
+      if (error >= DWG_ERR_CRITICAL)
+        return error;
+    }
 
 #ifdef ENCODE_UNKNOWN_AS_DUMMY
   // We cannot write unknown_bits into another version, or when it's coming

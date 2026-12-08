@@ -27723,6 +27723,68 @@ complete_find_block (Dwg_Data *restrict dwg, const BITCODE_H blkref,
   return obj && obj->fixedtype == DWG_TYPE_BLOCK_HEADER ? obj : NULL;
 }
 
+/* Every table record is owned by its control. The records of a pre-r13
+   drawing have no owner. */
+static void
+complete_table_owners (Dwg_Data *restrict dwg)
+{
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object *ctrl;
+      Dwg_Object_Type type;
+      BITCODE_H owner;
+      if (!dwg_obj_is_table (obj))
+        continue;
+      owner = obj->tio.object->ownerhandle;
+      if (owner && owner->absolute_ref)
+        continue;
+      switch (obj->fixedtype)
+        {
+        case DWG_TYPE_BLOCK_HEADER:
+          type = DWG_TYPE_BLOCK_CONTROL;
+          break;
+        case DWG_TYPE_LAYER:
+          type = DWG_TYPE_LAYER_CONTROL;
+          break;
+        case DWG_TYPE_STYLE:
+          type = DWG_TYPE_STYLE_CONTROL;
+          break;
+        case DWG_TYPE_LTYPE:
+          type = DWG_TYPE_LTYPE_CONTROL;
+          break;
+        case DWG_TYPE_VIEW:
+          type = DWG_TYPE_VIEW_CONTROL;
+          break;
+        case DWG_TYPE_UCS:
+          type = DWG_TYPE_UCS_CONTROL;
+          break;
+        case DWG_TYPE_VPORT:
+          type = DWG_TYPE_VPORT_CONTROL;
+          break;
+        case DWG_TYPE_APPID:
+          type = DWG_TYPE_APPID_CONTROL;
+          break;
+        case DWG_TYPE_DIMSTYLE:
+          type = DWG_TYPE_DIMSTYLE_CONTROL;
+          break;
+        default:
+          type = DWG_TYPE_VX_CONTROL;
+          break;
+        }
+      ctrl = dwg_get_first_object (dwg, type);
+      if (!ctrl)
+        continue;
+      // a decoded, not shared ref belongs to the object
+      if (owner && !owner->handleref.is_global)
+        free (owner);
+      obj->tio.object->ownerhandle
+          = dwg_add_handleref (dwg, 4, ctrl->handle.value, NULL);
+      LOG_TRACE ("%s.ownerhandle = " FORMAT_REF " [H 330]\n", obj->name,
+                 ARGS_REF (obj->tio.object->ownerhandle));
+    }
+}
+
 int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
 
 /* Not public. Add what a document of r13 and later needs, and what an import
@@ -28025,6 +28087,7 @@ dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars)
           && (obj = dwg_resolve_handle_silent (dwg, pspace_hdl)))
         dwg_add_LAYOUT (obj, "Layout1", media);
     }
+  complete_table_owners (dwg);
   return 0;
 }
 

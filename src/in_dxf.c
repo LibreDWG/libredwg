@@ -18725,7 +18725,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               // subclasses is far better and more reliable), use it here to
               // upgrade the generic DIMENSION_ANG2LN (the biggest DIMENSION
               // struct, used as a placeholder until now) to its real subtype.
-              if (dat->version <= R_12
+              // Also when such a DXF is written as r13 or later.
+              if ((dat->version <= R_12 || dwg->header.from_version <= R_12)
                   && obj->fixedtype == DWG_TYPE_DIMENSION_ANG2LN)
                 switch (o->flag & 31)
                   {
@@ -23278,6 +23279,8 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                            ? dwg->header_vars.BLOCK_RECORD_PSPACE->absolute_ref
                            : 0UL;
   BITCODE_H mspace_ref = dwg_model_space_ref (dwg);
+  BITCODE_H pspace_ref
+      = pspace ? dwg_add_handleref (dwg, 4, pspace, NULL) : NULL;
   if (!mspace_ref)
     {
       Dwg_Object *ms = dwg_model_space_object (dwg);
@@ -23388,6 +23391,12 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                         }
                       add_to_BLOCK_HEADER (obj, ent->ownerhandle);
                     }
+                  // a pre-r13 DXF marks its paper space entities with 67,
+                  // they have no owner. Requires the target version.
+                  else if (ent->entmode == 1 && pspace_ref
+                           && dwg->header.from_version < R_13b1
+                           && dwg->header.version >= R_13b1)
+                    add_to_BLOCK_HEADER (obj, pspace_ref);
                   else
                     {
                       ent->entmode = 2;

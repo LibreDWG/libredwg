@@ -6873,7 +6873,19 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
               // only log changes
               if (prev_ref == 0L && next_ref == 0L)
                 {
-                  if (!ent->nolinks)
+                  // The only entity of a completed pre-r13 block has no
+                  // links. With nolinks the next handle is taken as next
+                  // entity, which may be any object added thereafter.
+                  if (dwg->header.from_version < R_13b1)
+                    {
+                      if (ent->nolinks)
+                        {
+                          LOG_TRACE ("nolinks: 0\n");
+                          ent->nolinks = 0;
+                          changes++;
+                        }
+                    }
+                  else if (!ent->nolinks)
                     {
                       LOG_TRACE ("nolinks: 1\n");
                       ent->nolinks = 1;
