@@ -16620,11 +16620,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         goto next_pair;
 #  endif
       // The groups of an object of an unknown class, kept as proxy.
-      if (dxf_proxy_state && obj->fixedtype == DWG_TYPE_PROXY_OBJECT)
+      if (dxf_proxy_state
+          && (obj->fixedtype == DWG_TYPE_PROXY_OBJECT
+              || obj->fixedtype == DWG_TYPE_PROXY_ENTITY))
         {
           if (pair->code == 1001)
             dxf_proxy_state = 3;
-          else if (pair->code == 100 && dxf_proxy_state == 1)
+          // an entity has the common groups in between
+          else if (pair->code == 100 && dxf_proxy_state == 1
+                   && !(is_entity && pair->value.s.ptr
+                        && strEQc (pair->value.s.ptr, "AcDbEntity")))
             dxf_proxy_state = 2;
           if (dxf_proxy_state == 2)
             {
@@ -22675,6 +22680,91 @@ dxf_class_is_encoded (const char *name)
   return true;
 }
 
+/* The objects with nested lists in their DXF need an own importer, the
+   generic one fails on them. And the view entities have the DXF groups of
+   their geometry, but not the fields. */
+static bool
+dxf_class_has_importer (const char *name)
+{
+  return !(
+      memBEGINc (name, "ACIDVIEW") || strEQc (name, "ASSOCVIEWREPHATCHMANAGER")
+      || strEQc (name, "NOTETEMPLATEDATA") || strEQc (name, "REFERENCEDATA")
+      || strEQc (name, "SYNERGYMAPPINGS")
+      || strEQc (name, "VIEWREPMODELSPACESOURCE"));
+}
+
+/* The class of this DXF with this DXF name, of an entity (0x1f2) or an
+   object (0x1f3), or -1. */
+static int
+dxf_class_index (const Dwg_Data *restrict dwg, const char *restrict dxfname,
+                 const BITCODE_BS item_class_id)
+{
+  for (BITCODE_BL i = 0; i < dwg->num_classes; i++)
+    {
+      const Dwg_Class *klass = &dwg->dwg_class[i];
+      if (klass->dxfname && klass->item_class_id == item_class_id
+          && strEQ (klass->dxfname, dxfname))
+        return (int)i;
+    }
+  return -1;
+}
+
+/* An object or entity of a class of this DXF which we do not have, or
+   cannot encode: add it as proxy, with its DXF groups as data. Returns the
+   next pair, or NULL. */
+static Dxf_Pair *
+new_proxy (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
+           const BITCODE_BL klass_i, const int is_entity)
+{
+  char name[80];
+  const BITCODE_BL num_objects = dwg->num_objects;
+  const struct dwg_versions *v = dwg_version_struct (dwg->header.from_version);
+  const BITCODE_BL dwg_version = v ? v->dwg_version : 0;
+  const BITCODE_BL maint_version = dwg->header.maint_version;
+  Dxf_Pair *pair;
+
+  strcpy (name, is_entity ? "PROXY_ENTITY" : "PROXY_OBJECT");
+  dxf_proxy_state = 1;
+  dxf_proxy_root = dxf_proxy_last = NULL;
+  pair = new_object (
+      name, strdup (is_entity ? "ACAD_PROXY_ENTITY" : "ACAD_PROXY_OBJECT"),
+      dat, dwg, 0, NULL);
+  dxf_proxy_state = 0;
+  if (dwg->num_objects > num_objects)
+    {
+      Dwg_Object *obj = &dwg->object[dwg->num_objects - 1];
+      int ok = 0;
+      if (!is_entity && obj->fixedtype == DWG_TYPE_PROXY_OBJECT
+          && obj->tio.object && obj->tio.object->tio.PROXY_OBJECT)
+        {
+          Dwg_Object_PROXY_OBJECT *o = obj->tio.object->tio.PROXY_OBJECT;
+          o->proxy_id = DWG_TYPE_PROXY_OBJECT;
+          o->class_id = 500 + klass_i;
+          o->dwg_version = dwg_version;
+          o->maint_version = maint_version;
+          o->version = (maint_version << 16) + dwg_version;
+          ok = 1;
+        }
+      else if (is_entity && obj->fixedtype == DWG_TYPE_PROXY_ENTITY
+               && obj->tio.entity && obj->tio.entity->tio.PROXY_ENTITY)
+        {
+          Dwg_Entity_PROXY_ENTITY *o = obj->tio.entity->tio.PROXY_ENTITY;
+          o->proxy_id = DWG_TYPE_PROXY_ENTITY;
+          o->class_id = 500 + klass_i;
+          o->dwg_version = dwg_version;
+          o->maint_version = maint_version;
+          o->version = (maint_version << 16) + dwg_version;
+          ok = 1;
+        }
+      if (ok && dwg_encode_proxy_dxf (obj, dxf_proxy_root))
+        LOG_ERROR ("Failed to add the DXF groups to the proxy of %s",
+                   dwg->dwg_class[klass_i].dxfname);
+    }
+  dwg_free_proxy_dxf (dxf_proxy_root);
+  dxf_proxy_root = dxf_proxy_last = NULL;
+  return pair;
+}
+
 static int
 dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
@@ -22701,10 +22791,18 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       entity_alias (name);
       // until 0 ENDSEC
       while (pair != NULL && pair->code == 0 && pair->value.s.ptr
-             && ((is_dwg_entity (name) && dxf_class_is_encoded (name))
-                 || strEQc (name, "DIMENSION")))
+             && ((is_dwg_entity (name) && dxf_class_is_encoded (name)
+                  && dxf_class_has_importer (name))
+                 || strEQc (name, "DIMENSION")
+                 || dxf_class_index (dwg, pair->value.s.ptr, 0x1f2) >= 0))
         {
-          char *dxfname = strdup (pair->value.s.ptr);
+          const int known
+              = (is_dwg_entity (name) && dxf_class_is_encoded (name)
+                 && dxf_class_has_importer (name))
+                || strEQc (name, "DIMENSION");
+          const int proxy_ci
+              = known ? -1 : dxf_class_index (dwg, pair->value.s.ptr, 0x1f2);
+          char *dxfname = known ? strdup (pair->value.s.ptr) : NULL;
           BITCODE_BL idx = dwg->num_objects;
           // LOG_HANDLE ("dxfname = strdup (%s)\n", dxfname);
           if (idx)
@@ -22719,7 +22817,12 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                 }
             }
           dxf_free_pair (pair);
-          pair = new_object (name, dxfname, dat, dwg, 0, NULL);
+          // an entity of a class of this DXF which we do not have, or cannot
+          // encode
+          if (!known)
+            pair = new_proxy (dat, dwg, (BITCODE_BL)proxy_ci, 1);
+          else
+            pair = new_object (name, dxfname, dat, dwg, 0, NULL);
           // new_object owns dxfname now: it is obj->dxfname, or was freed
           dxfname = NULL;
           if (!pair)
@@ -22823,44 +22926,6 @@ dxf_entities_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return 0;
 }
 
-/* An object of a class of this DXF which we do not have: add it as proxy
-   object, with its DXF groups as data. Returns the next pair, or NULL. */
-static Dxf_Pair *
-new_proxy_object (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
-                  const BITCODE_BL klass_i)
-{
-  char name[80] = "PROXY_OBJECT";
-  const BITCODE_BL num_objects = dwg->num_objects;
-  Dxf_Pair *pair;
-
-  dxf_proxy_state = 1;
-  dxf_proxy_root = dxf_proxy_last = NULL;
-  pair = new_object (name, strdup ("ACAD_PROXY_OBJECT"), dat, dwg, 0, NULL);
-  dxf_proxy_state = 0;
-  if (dwg->num_objects > num_objects)
-    {
-      Dwg_Object *obj = &dwg->object[dwg->num_objects - 1];
-      if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT && obj->tio.object
-          && obj->tio.object->tio.PROXY_OBJECT)
-        {
-          Dwg_Object_PROXY_OBJECT *o = obj->tio.object->tio.PROXY_OBJECT;
-          const struct dwg_versions *v
-              = dwg_version_struct (dwg->header.from_version);
-          o->proxy_id = DWG_TYPE_PROXY_OBJECT;
-          o->class_id = 500 + klass_i;
-          o->dwg_version = v ? v->dwg_version : 0;
-          o->maint_version = dwg->header.maint_version;
-          o->version = (o->maint_version << 16) + o->dwg_version;
-          if (dwg_encode_proxy_dxf (obj, dxf_proxy_root))
-            LOG_ERROR ("Failed to add the DXF groups to the proxy of %s",
-                       dwg->dwg_class[klass_i].dxfname);
-        }
-    }
-  dwg_free_proxy_dxf (dxf_proxy_root);
-  dxf_proxy_root = dxf_proxy_last = NULL;
-  return pair;
-}
-
 // clang-format off
 static int
 dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
@@ -22876,9 +22941,11 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           object_alias (name);
           // LAYOUTPRINTCONFIG is an entity class, but its object is in the
           // OBJECTS section
-          // An object of a class which we cannot encode is kept as proxy
-          // with its DXF groups, as the object of a class we do not have.
-          if ((is_dwg_object (name) && dxf_class_is_encoded (name))
+          // An object of a class which we cannot encode or import is kept as
+          // proxy with its DXF groups, as the object of a class we do not
+          // have.
+          if ((is_dwg_object (name) && dxf_class_is_encoded (name)
+               && dxf_class_has_importer (name))
               || strEQc (name, "LAYOUTPRINTCONFIG"))
             {
               char *dxfname = strdup (pair->value.s.ptr);
@@ -22900,21 +22967,15 @@ dxf_objects_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             }
           else
             {
-              BITCODE_BL ci;
+              int ci;
               DXF_RETURN_ENDSEC (0);
               // an object class of this DXF, which we do not have
-              for (ci = 0; ci < dwg->num_classes; ci++)
-                {
-                  const Dwg_Class *klass = &dwg->dwg_class[ci];
-                  if (klass->dxfname && klass->item_class_id == 0x1f3
-                      && strEQ (klass->dxfname, pair->value.s.ptr))
-                    break;
-                }
-              if (ci < dwg->num_classes)
+              ci = dxf_class_index (dwg, pair->value.s.ptr, 0x1f3);
+              if (ci >= 0)
                 {
                   LOG_TRACE ("add %s as proxy object\n", name);
                   dxf_free_pair (pair);
-                  pair = new_proxy_object (dat, dwg, ci);
+                  pair = new_proxy (dat, dwg, (BITCODE_BL)ci, 0);
                   if (!pair)
                     {
                       LOG_WARN ("Skipping failed object \"%s\", continuing\n",

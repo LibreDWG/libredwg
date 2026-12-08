@@ -23,9 +23,11 @@ Major features:
   * A proxy which was made from a DXF keeps the DXF groups of its object
     as data. Read and write them with the new dwg_decode_proxy_dxf,
     dwg_encode_proxy_dxf, dwg_proxy_dxf_data and dwg_free_proxy_dxf.
-    Such a proxy is written to DXF as the object it was, and a DXF object
-    of a class we do not have, or cannot encode, is imported as such a
-    proxy.
+    Such a proxy is written to DXF as the object or entity it was, and a
+    DXF object or entity of a class we do not have, cannot encode or
+    cannot import, is imported as such a proxy.
+  * DXF import of the new classes which repeat a DXF code for several
+    fields.
   * Fixed the proxies since r2004: the name of the class before the
     version was missed, so the version, from_dxf and the data were wrong.
     New field class_name.

@@ -3533,6 +3533,72 @@ done:
   return numfailed ();
 }
 
+/* An entity of a class we do not have is imported as proxy entity with its
+   DXF groups after the AcDbEntity ones, and the next entity is read. */
+static int
+test_dxf_proxy_entity_from_dxf (void)
+{
+  static const char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n"
+        "999\nPadding for a valid minimal DXF fixture.\n"
+        "0\nENDSEC\n"
+        "0\nSECTION\n2\nCLASSES\n0\nCLASS\n1\nACDBFOOENT\n2\nAcDbFooEnt\n"
+        "3\nTestApp\n90\n1025\n91\n1\n280\n0\n281\n1\n0\nENDSEC\n"
+        "0\nSECTION\n2\nENTITIES\n"
+        "0\nACDBFOOENT\n5\n2A\n330\n1F\n100\nAcDbEntity\n370\n25\n"
+        "100\nAcDbFooEnt\n10\n1.5\n20\n2.5\n30\n3.5\n40\n6.5\n"
+        "0\nLINE\n5\n2B\n330\n1F\n100\nAcDbEntity\n100\nAcDbLine\n"
+        "10\n0.0\n20\n0.0\n30\n0.0\n11\n1.0\n21\n1.0\n31\n0.0\n"
+        "0\nENDSEC\n0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Object *obj;
+  Dwg_Entity_PROXY_ENTITY *o;
+  Dwg_Resbuf *rbuf = NULL, *rb;
+  int error, n = 0;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_proxy_entity_from_dxf: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  error = dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  obj = first_object (&dwg, DWG_TYPE_PROXY_ENTITY);
+  o = obj && obj->tio.entity ? obj->tio.entity->tio.PROXY_ENTITY : NULL;
+  if (error >= DWG_ERR_CRITICAL || !o)
+    {
+      fail ("dxf_proxy_entity_from_dxf: not imported (error 0x%x)", error);
+      goto done;
+    }
+  rbuf = dwg_decode_proxy_dxf (obj, &error);
+  for (rb = rbuf; rb; rb = rb->nextrb)
+    n++;
+  // 100 10 40. The lineweight 370 is the one of the entity.
+  if (!o->from_dxf || o->class_id != 500 || obj->handle.value != 0x2A || error
+      || n != 3 || rbuf->type != 100 || rbuf->nextrb->type != 10
+      || rbuf->nextrb->value.pt[1] != 2.5
+      || rbuf->nextrb->nextrb->value.dbl != 6.5
+      || obj->tio.entity->linewt != dxf_revcvt_lweight (25))
+    fail ("dxf_proxy_entity_from_dxf: from_dxf %d, class_id %u, %d groups, "
+          "linewt %d, error 0x%x",
+          o->from_dxf, (unsigned)o->class_id, n, obj->tio.entity->linewt,
+          error);
+  else if (!first_object (&dwg, DWG_TYPE_LINE))
+    fail ("dxf_proxy_entity_from_dxf: the next entity is lost");
+  else
+    ok ("dxf_proxy_entity_from_dxf: the DXF groups are kept");
+done:
+  dwg_free_proxy_dxf (rbuf);
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
 /* An object of a class we do not have is imported as proxy with its DXF
    groups as data (from_dxf), in the format of the DWG version: the texts in
    the data until r2004, in a string stream since r2007. */
@@ -4895,6 +4961,7 @@ main (int argc, char *argv[])
   error += test_dxf_proxy_from_dxf ("AC1015");
   error += test_dxf_proxy_from_dxf ("AC1032");
   error += test_dxf_fields_in_order ();
+  error += test_dxf_proxy_entity_from_dxf ();
   error += test_dxf_header_angbase ();
 #endif
 #ifndef DISABLE_JSON
