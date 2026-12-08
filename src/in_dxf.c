@@ -22908,6 +22908,11 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                               dwg, blkname, "BLOCK");
                           if (hdr_ref)
                             blkhdr = dwg_ref_object (dwg, hdr_ref);
+                          // an entry of the table with this name may be
+                          // another object
+                          if (blkhdr
+                              && blkhdr->fixedtype != DWG_TYPE_BLOCK_HEADER)
+                            blkhdr = NULL;
                           if (!blkhdr)
                             {
                               Dwg_Object *bctrl = dwg_get_first_object (
@@ -22915,6 +22920,7 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                               BITCODE_BL newidx, bctrl_idx;
                               Dwg_Object_BLOCK_CONTROL *_bctrl = NULL;
                               BITCODE_RSd new_r11_idx = 0;
+                              const Dwg_Object_BLOCK_HEADER *_newhdr;
                               // dwg_set_next_objhandle uses dwg_new_handseed
                               // which fails (returns 0) when HANDSEED is
                               // uninitialized during DXF import. Pre-set
@@ -22928,10 +22934,12 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                                   new_r11_idx
                                       = (BITCODE_RSd)_bctrl->num_entries;
                                 }
-                              dwg_add_BLOCK_HEADER (dwg, blkname);
-                              // dwg->object may have been reallocated
+                              _newhdr = dwg_add_BLOCK_HEADER (dwg, blkname);
+                              // dwg->object may have been reallocated.
+                              // Without a new BLOCK_HEADER the last object
+                              // is this BLOCK.
                               newidx = dwg->num_objects - 1;
-                              blkhdr = &dwg->object[newidx];
+                              blkhdr = _newhdr ? &dwg->object[newidx] : NULL;
                               // Refresh object-array pointers after realloc.
                               obj = &dwg->object[idx];
                               ent = obj->tio.entity;
@@ -22939,7 +22947,7 @@ dxf_blocks_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                               // Set r11_idx on the new BLOCK_CONTROL.entries
                               // ref so postprocessing resolves block names to
                               // the correct table index.
-                              if (_bctrl)
+                              if (_newhdr && _bctrl)
                                 {
                                   bctrl = &dwg->object[bctrl_idx];
                                   _bctrl

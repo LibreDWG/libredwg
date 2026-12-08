@@ -3474,7 +3474,9 @@ dwg_find_tablehandle (Dwg_Data *restrict dwg, const char *restrict name,
       LOG_INSANE ("%s.entries[%u/%u]: resolve_handle " FORMAT_HV "\n",
                   obj->name, i, num_entries, hdlv[i]->absolute_ref);
       hobj = dwg_resolve_handle (dwg, hdlv[i]->absolute_ref);
-      if (!hobj || !hobj->tio.object || !hobj->tio.object->tio.APPID)
+      // an entry may be the handle of an entity, which is no table record
+      if (!hobj || hobj->supertype != DWG_SUPERTYPE_OBJECT || !hobj->tio.object
+          || !hobj->tio.object->tio.APPID)
         continue;
       _o = hobj->tio.object->tio.APPID;
       ok = dwg_dynapi_entity_utf8text (_o, hobj->name, "name", &hdlname,
@@ -3527,7 +3529,9 @@ dwg_find_tablehandle (Dwg_Data *restrict dwg, const char *restrict name,
       if (!hdlv[i])
         continue;
       hobj = dwg_resolve_handle (dwg, hdlv[i]->absolute_ref);
-      if (!hobj || !hobj->tio.object || !hobj->tio.object->tio.APPID)
+      // an entry may be the handle of an entity, which is no table record
+      if (!hobj || hobj->supertype != DWG_SUPERTYPE_OBJECT || !hobj->tio.object
+          || !hobj->tio.object->tio.APPID)
         continue;
       _o = hobj->tio.object->tio.APPID;
       ok = dwg_dynapi_entity_utf8text (_o, hobj->name, "name", &hdlname,
@@ -3703,7 +3707,9 @@ dwg_handle_name (Dwg_Data *restrict dwg, const char *restrict table,
       if (!hdlv[i])
         continue;
       hobj = dwg_resolve_handle (dwg, hdlv[i]->absolute_ref);
-      if (!hobj || !hobj->tio.object || !hobj->tio.object->tio.APPID)
+      // an entry may be the handle of an entity, which is no table record
+      if (!hobj || hobj->supertype != DWG_SUPERTYPE_OBJECT || !hobj->tio.object
+          || !hobj->tio.object->tio.APPID)
         continue;
       if (dwg->header.from_version > R_12)
         {
