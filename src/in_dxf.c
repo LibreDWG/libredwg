@@ -16176,6 +16176,7 @@ dxf_fields_in_order (const Dwg_Object_Type type)
   switch (type)
     {
     case DWG_TYPE_IDWSTREAM:
+    case DWG_TYPE_DRAWINGVIEW:
     case DWG_TYPE_GEOMAPDEF:
     case DWG_TYPE_ASSOCBOOLOPERACTIONBODY:
     case DWG_TYPE_ASSOCCOORDSYSTEMACTIONPARAM:
@@ -16257,6 +16258,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   // Bit_Chain *hdl_dat, *str_dat;
   int j = 0, k = 0, l = 0, error = 0;
   int last_field_offset = -1; // with dxf_fields_in_order
+  int drawingview_40 = 0;     // the reals of its two vectors
   BITCODE_BL spline_weight_idx = 0;
   int es_idx[5]
       = { 0, 0, 0, 0, 0 };      // sweep surface matrices 40, 46, 47, 41, 42
@@ -16620,6 +16622,23 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                pair->value.l == 0L)
         goto next_pair;
 #  endif
+      // DRAWINGVIEW: 40, 40 the scaled_direction, 40, 40 the insertion_point
+      if (pair->code == 40 && obj->fixedtype == DWG_TYPE_DRAWINGVIEW)
+        {
+          Dwg_Entity_DRAWINGVIEW *o = obj->tio.entity->tio.DRAWINGVIEW;
+          BITCODE_2RD *vec = drawingview_40 < 2 ? &o->scaled_direction
+                                                : &o->insertion_point;
+          if (drawingview_40 & 1)
+            vec->y = pair->value.d;
+          else
+            vec->x = pair->value.d;
+          LOG_TRACE ("DRAWINGVIEW.%s.%c = %f [2RD 40]\n",
+                     drawingview_40 < 2 ? "scaled_direction"
+                                        : "insertion_point",
+                     drawingview_40 & 1 ? 'y' : 'x', pair->value.d);
+          drawingview_40++;
+          goto next_pair;
+        }
       // The groups of an object of an unknown class, kept as proxy.
       if (dxf_proxy_state
           && (obj->fixedtype == DWG_TYPE_PROXY_OBJECT

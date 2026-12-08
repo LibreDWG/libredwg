@@ -6108,6 +6108,18 @@ DWG_ENTITY (DRAWINGVIEW)
   FIELD_BS (class_version, 70); // 0 or 1
   FIELD_2RD (min_point, 10);
   FIELD_2RD (max_point, 10);
+#ifdef IS_DXF
+  // the DXF has the id before, and both reals of the vectors as 40
+  FIELD_HANDLE (viewport_id, 4, 330);
+  VALUE_RD (_obj->scaled_direction.x, 40);
+  VALUE_RD (_obj->scaled_direction.y, 40);
+  if (FIELD_VALUE (class_version) >= 1)
+    {
+      VALUE_RD (_obj->insertion_point.x, 40);
+      VALUE_RD (_obj->insertion_point.y, 40);
+      FIELD_HANDLE (scale_id, 5, 340);
+    }
+#else
   FIELD_2RD (scaled_direction, 40); // rotation angle and scale
   if (FIELD_VALUE (class_version) >= 1)
     {
@@ -6122,6 +6134,7 @@ DWG_ENTITY (DRAWINGVIEW)
           FIELD_HANDLE (scale_id, 5, 340);
         }
     }
+#endif
 DWG_ENTITY_END
 
 // dxfname: ACDBVIEWREPIMAGE
