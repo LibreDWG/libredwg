@@ -1341,6 +1341,20 @@ free_array_hdls (array_hdls *hdls)
   free (hdls);
 }
 
+/* Forgets the postponed names of a dropped object, the last one: its index
+   is free again, for the next object or none. */
+static void
+dxf_drop_object_names (const BITCODE_RL objid)
+{
+  while (obj_hdls && obj_hdls->nitems
+         && obj_hdls->items[obj_hdls->nitems - 1].code == (int)objid)
+    {
+      obj_hdls->nitems--;
+      free (obj_hdls->items[obj_hdls->nitems].field);
+      free (obj_hdls->items[obj_hdls->nitems].name);
+    }
+}
+
 #  define DXF_CHECK_ENDSEC                                                    \
     if (pair != NULL                                                          \
         && (dat->byte >= dat->size || (pair->code == 0 && !pair->value.s.ptr)     \
@@ -17291,6 +17305,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               {
                 if (dxfname && dxfname != obj->dxfname)
                   free (dxfname);
+                dxf_drop_object_names (obj->index);
                 dwg_free_object (obj);
                 dxfname = NULL;
                 dwg->num_objects--;
@@ -22368,6 +22383,7 @@ fail:
       // dropped before that. The caller's copy is consumed either way.
       if (dxfname && dxfname != obj->dxfname)
         free (dxfname);
+      dxf_drop_object_names (obj->index);
       dwg_free_object (obj);
       dwg->num_objects--;
     }
