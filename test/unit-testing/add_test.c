@@ -2057,6 +2057,85 @@ test_dxf_dictionary_empty_item (void)
   return numfailed ();
 }
 
+/* GH #1636: a pre-R13 DXF has no MTEXT, ELLIPSE, ... and no CLASSES and
+   OBJECTS. The lines of a MTEXT are written as TEXT, the other entities are
+   skipped. */
+static int
+test_preR13_dxf_entities (void)
+{
+  const int lvl = loglevel;
+  const dwg_point_3d a = { 5.0, 5.0, 0.0 }, b = { 6.0, 6.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Bit_Chain dat = { 0 };
+  char code[128], line[128], section[128] = "";
+  int error, last = -1, in_text = 0, texts = 0, lines = 0, others = 0;
+  int one = 0, two = 0, sections = 0;
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  if (!hdr || !fh)
+    {
+      loglevel = lvl;
+      fail ("preR13_dxf_entities: cannot create drawing or file");
+      return 1;
+    }
+  dwg_add_MTEXT (hdr, &a, 10.0, "{\\fArial|b0;line \\Lone\\l}\\Pline two");
+  dwg_add_ELLIPSE (hdr, &a, 2.0, 0.5);
+  dwg_add_LINE (hdr, &a, &b);
+  dwg->header.from_version = R_2000;
+  dwg->header.version = R_12;
+  dat.fh = fh;
+  dat.from_version = R_2000;
+  dat.version = R_12;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxf (&dat, dwg);
+  dwg->header.version = R_2000;
+  dwg_free (dwg);
+  free (dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("preR13_dxf_entities: dwg_write_dxf 0x%x", error);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (line, sizeof (line), fh))
+    {
+      const int c = atoi (code);
+      line[strcspn (line, "\r\n")] = '\0';
+      if (c == 2 && last == 0)
+        {
+          /* the name of the SECTION */
+          strcpy (section, line);
+          if (!strcmp (line, "CLASSES") || !strcmp (line, "OBJECTS"))
+            sections++;
+        }
+      else if (c == 0 && !strcmp (section, "ENTITIES"))
+        {
+          in_text = !strcmp (line, "TEXT");
+          if (in_text)
+            texts++;
+          else if (!strcmp (line, "LINE"))
+            lines++;
+          else if (strcmp (line, "ENDSEC") && strcmp (line, "EOF"))
+            others++;
+        }
+      else if (c == 1 && in_text && !strcmp (line, "line one"))
+        one++;
+      else if (c == 1 && in_text && !strcmp (line, "line two"))
+        two++;
+      last = c == 0 && !strcmp (line, "SECTION") ? 0 : -1;
+    }
+  fclose (fh);
+  if (texts != 2 || one != 1 || two != 1 || lines != 1 || others || sections)
+    fail ("preR13_dxf_entities: %d TEXT (%d, %d as expected), %d LINE, %d "
+          "other entities, %d CLASSES or OBJECTS, expected 2 (1, 1), 1, 0, 0",
+          texts, one, two, lines, others, sections);
+  if (!numfailed ())
+    ok ("preR13_dxf_entities: MTEXT as TEXT, ELLIPSE skipped");
+  return numfailed ();
+}
+
 /* The object_ref vector is reserved from HANDSEED, and grows by whole
    REFS_PER_REALLOC chunks. A HANDSEED which is no multiple of it left no room
    for the refs after it (GH #1526, found with ASAN). */
@@ -5941,6 +6020,7 @@ main (int argc, char *argv[])
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_dxf_dictionary_empty_item ();
+  error += test_preR13_dxf_entities ();
   error += test_write_solid_trace_elevation ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();

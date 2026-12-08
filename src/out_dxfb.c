@@ -41,6 +41,8 @@
 static unsigned int cur_ver = 0;
 static char buf[4096];
 static BITCODE_BL rcount1, rcount2;
+/* the entities skipped, which a pre-R13 DXF does not have */
+static unsigned preR13_skipped;
 
 // imported
 #ifndef _DWG_API_H_
@@ -1918,6 +1920,20 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
       if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ)
         type = DWG_TYPE_UNKNOWN_OBJ;
     }
+  // A pre-R13 DXF has only the entities of that time. The MTEXT was
+  // converted to TEXT by downconvert_MTEXT().
+  if (dat->version < R_13b1 && dat->from_version >= R_13b1
+      && obj->supertype == DWG_SUPERTYPE_ENTITY
+      && fixedtype_to_r11_type (obj->fixedtype) == DWG_TYPE_UNKNOWN_r11)
+    {
+      if (obj->fixedtype != DWG_TYPE_MTEXT)
+        {
+          LOG_INFO ("Skip %s " FORMAT_HV ", not in a pre-R13 DXF\n", obj->name,
+                    obj->handle.value);
+          preR13_skipped++;
+        }
+      return 0;
+    }
 
   switch (type)
     {
@@ -2955,11 +2971,15 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (error)
     return error;
   // the pre-R13 output walks BLOCK_HEADER.entities, and has no LWPOLYLINE
+  // and MTEXT
+  preR13_skipped = 0;
   if (dat->from_version >= R_13b1 && dat->version < R_13b1)
     {
       error = fill_owned_entities (dwg);
       if (error < DWG_ERR_CRITICAL)
         error = downconvert_LWPOLYLINE (dwg);
+      if (error < DWG_ERR_CRITICAL)
+        error = downconvert_MTEXT (dwg);
       if (error >= DWG_ERR_CRITICAL)
         return error;
     }
@@ -2982,9 +3002,10 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (!minimal || repeat_blocks)
     {
       // if downgraded to r13, but we still have classes, keep the
-      // classes
-      if ((dat->from_version >= R_13b1 && dwg->num_classes)
-          || dat->version >= R_2000)
+      // classes. No CLASSES before r13.
+      if (dat->version >= R_13b1
+          && ((dat->from_version >= R_13b1 && dwg->num_classes)
+              || dat->version >= R_2000))
         {
           if (dxfb_classes_write (dat, dwg) >= DWG_ERR_CRITICAL)
             goto fail;
@@ -3019,6 +3040,9 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       }
     }
   RECORD (EOF);
+  if (preR13_skipped)
+    LOG_WARN ("%u entities skipped, which a pre-R13 DXF does not have",
+              preR13_skipped);
 
   return 0;
 fail:

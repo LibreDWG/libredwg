@@ -74,6 +74,8 @@ int upgrade_REPEAT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
                     bool *restrict converted);
 int downconvert_LWPOLYLINE (Dwg_Data *restrict dwg);
 int fill_owned_entities (Dwg_Data *restrict dwg);
+int downconvert_MTEXT (Dwg_Data *restrict dwg);
+Dwg_Object_Type_r11 fixedtype_to_r11_type (enum DWG_OBJECT_TYPE fixedtype);
 void dwg_downgrade_MLINESTYLE (Dwg_Object_MLINESTYLE *o);
 void dwg_downgrade_MATERIAL (Dwg_Object *obj);
 void dwg_downgrade_entity_material (Dwg_Data *restrict dwg,

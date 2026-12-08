@@ -1656,8 +1656,10 @@ dwg_next_entity (const Dwg_Object *restrict obj)
 /** Strip MTEXT format codes to plain text.
  *  Used when downconverting an R2018+ multi-line ATTRIB/ATTDEF (whose text
  *  is in mtext.text) to an older version that only carries a single-line
- *  text_value/default_value. \P (paragraph) becomes a space; { } nesting and
- *  \X... format codes are dropped; \\U+/\\c/\\u unicode specs are dropped;
+ *  text_value/default_value, and for the TEXT lines of a MTEXT in pre-R13.
+ *  \P (paragraph), \N (column) and \~ become a space; { } nesting and the
+ *  format codes are dropped, with their arguments until the ; the stacked
+ *  text of \S is kept; \\U+/\\c/\\u unicode specs are dropped;
  *  ~ (non-breaking space) becomes a space.
  *  Returns a newly allocated NUL-terminated string (caller frees), or NULL
  *  on OOM. An empty/NULL input yields a (possibly empty) string.
@@ -1707,7 +1709,7 @@ dwg_strip_mtext (const char *restrict mtext)
                     i++;
                 }
             }
-          else if (mtext[i] == 'p' || mtext[i] == 'P') // paragraph
+          else if (mtext[i] == 'P' || mtext[i] == 'N' || mtext[i] == '~')
             {
               out[o++] = ' ';
               i++;
@@ -1724,15 +1726,26 @@ dwg_strip_mtext (const char *restrict mtext)
               if (i < len && mtext[i] == ';')
                 i++;
             }
-          else // \A, \C, \f, \H, \W, \Q, \S, \L, \O, \T, ... format code
+          else if (mtext[i] == 'S') // stacked text
             {
-              i++; // skip the code letter
-              while (i < len && mtext[i] != ' ' && mtext[i] != ';'
-                     && mtext[i] != '}')
-                i++;
-              if (i < len && mtext[i] == ';')
+              i++;
+              while (i < len && mtext[i] != ';')
+                out[o++] = mtext[i++];
+              if (i < len)
                 i++;
             }
+          else if (strchr ("ACcFfHpQTW", mtext[i]))
+            { // format code with arguments until the ;
+              i++;
+              while (i < len && mtext[i] != ';')
+                i++;
+              if (i < len)
+                i++;
+            }
+          else if (mtext[i] == '{' || mtext[i] == '}') // literal brace
+            out[o++] = mtext[i++];
+          else // \L, \O, \K, \X, ... format code without arguments
+            i++;
         }
       else
         {

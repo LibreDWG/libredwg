@@ -31,6 +31,7 @@
 #include "free.h"
 #include "decode.h"
 #include "hash.h"
+#include "geom.h"
 
 #define DWG_LOGLEVEL loglevel
 #include "logging.h"
@@ -1574,6 +1575,9 @@ downconvert_LWPOLYLINE (Dwg_Data *restrict dwg)
 int
 fill_owned_entities (Dwg_Data *restrict dwg)
 {
+  /* dwg_next_entity follows the chain only with the version of the source */
+  const Dwg_Version_Type version = dwg->header.version;
+  dwg->header.version = dwg->header.from_version;
   for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
     {
       Dwg_Object *obj = &dwg->object[i];
@@ -1595,7 +1599,10 @@ fill_owned_entities (Dwg_Data *restrict dwg)
               BITCODE_H *tmp = (BITCODE_H *)realloc (
                   hdr->entities, (hdr->num_owned + 1) * sizeof (BITCODE_H));
               if (!tmp)
-                return DWG_ERR_OUTOFMEM;
+                {
+                  dwg->header.version = version;
+                  return DWG_ERR_OUTOFMEM;
+                }
               hdr->entities = tmp;
               hdr->entities[hdr->num_owned++]
                   = dwg_add_handleref (dwg, 4, o->handle.value, NULL);
@@ -1605,7 +1612,257 @@ fill_owned_entities (Dwg_Data *restrict dwg)
           o = dwg_next_entity (o);
         }
     }
+  dwg->header.version = version;
   return 0;
+}
+
+/* Public add API, see dwg_add_TEXT() in dwg_api.h. The layout of
+   dwg_point_3d is that of BITCODE_3BD. */
+Dwg_Entity_TEXT *dwg_add_TEXT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                               const char *restrict text_value,
+                               const BITCODE_3BD *restrict ins_pt,
+                               const double height);
+
+/* Add a TEXT for each line of the MTEXT at dwg->object[idx] to its block:
+   the paragraphs without the format codes, not wrapped at the width. The
+   lines are 5/3 of the text height apart. The MTEXT stays, the pre-R13
+   writers skip it. */
+static int
+mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
+{
+  Dwg_Object_Entity *ent = dwg->object[idx].tio.entity;
+  const Dwg_Entity_MTEXT *mt = ent->tio.MTEXT;
+  Dwg_Object *owner
+      = ent->ownerhandle ? dwg_ref_object (dwg, ent->ownerhandle) : NULL;
+  const double height = mt->text_height;
+  const double dist
+      = height * 5.0 / 3.0
+        * (mt->linespace_factor > 0.0 ? mt->linespace_factor : 1.0);
+  /* top, middle, bottom and left, center, right */
+  const int attachment
+      = mt->attachment >= 1 && mt->attachment <= 9 ? mt->attachment - 1 : 0;
+  const int vert = attachment / 3, horiz = attachment % 3;
+  /* the axes of the OCS in the WCS, the directions of the text there */
+  BITCODE_3BD ax = { 1.0, 0.0, 0.0 }, ay = { 0.0, 1.0, 0.0 },
+              az = { 0.0, 0.0, 1.0 };
+  BITCODE_3BD xdir = mt->x_axis_dir, ydir;
+  Dwg_Object_BLOCK_HEADER *hdr;
+  char *u8, *buf, *s, *d, *e;
+  double len, rotation;
+  int i, n = 1, error = 0;
+
+  if (!owner || owner->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    owner = ent->entmode == 1 ? dwg_paper_space_object (dwg)
+                              : dwg_model_space_object (dwg);
+  /* dwg_insert_entity() requires the model space */
+  if (!owner || !owner->tio.object || !owner->tio.object->tio.BLOCK_HEADER
+      || !dwg_model_space_ref (dwg))
+    {
+      LOG_ERROR ("MTEXT to TEXT: no model or paper space");
+      return DWG_ERR_INVALIDDWG;
+    }
+  hdr = owner->tio.object->tio.BLOCK_HEADER;
+  u8 = bit_T_to_utf8 (mt->text);
+  buf = u8 ? strdup (u8) : NULL;
+  bit_free_T_utf8 (u8, mt->text);
+  if (!buf)
+    return 0;
+  /* the paragraphs as lines */
+  for (s = d = buf; *s; s++)
+    {
+      if (s[0] == '\\' && s[1] == '\\')
+        *d++ = *s++;
+      else if ((s[0] == '\\' && s[1] == 'P') || (s[0] == '\r' && s[1] == '\n'))
+        {
+          *d++ = '\n';
+          s++;
+          n++;
+          continue;
+        }
+      else if (*s == '\n')
+        n++;
+      *d++ = *s;
+    }
+  *d = '\0';
+
+  transform_OCS (&ax, ax, mt->extrusion);
+  transform_OCS (&ay, ay, mt->extrusion);
+  transform_OCS (&az, az, mt->extrusion);
+  len = sqrt (xdir.x * xdir.x + xdir.y * xdir.y + xdir.z * xdir.z);
+  if (len > 1e-12)
+    {
+      xdir.x /= len;
+      xdir.y /= len;
+      xdir.z /= len;
+    }
+  else
+    xdir = ax;
+  ydir.x = az.y * xdir.z - az.z * xdir.y;
+  ydir.y = az.z * xdir.x - az.x * xdir.z;
+  ydir.z = az.x * xdir.y - az.y * xdir.x;
+  rotation = atan2 (xdir.x * ay.x + xdir.y * ay.y + xdir.z * ay.z,
+                    xdir.x * ax.x + xdir.y * ax.y + xdir.z * ax.z);
+
+  for (i = 0, s = buf; s && !error; i++, s = e ? e + 1 : NULL)
+    {
+      /* the baseline of the line above the insertion point */
+      const double off = vert == 0 ? -(height + i * dist)
+                         : vert == 1
+                             ? ((n - 1) / 2.0 - i) * dist - height / 2.0
+                             : (n - 1 - i) * dist;
+      const BITCODE_3BD wcs
+          = { mt->ins_pt.x + off * ydir.x, mt->ins_pt.y + off * ydir.y,
+              mt->ins_pt.z + off * ydir.z };
+      const BITCODE_3BD pt = { wcs.x * ax.x + wcs.y * ax.y + wcs.z * ax.z,
+                               wcs.x * ay.x + wcs.y * ay.y + wcs.z * ay.z,
+                               wcs.x * az.x + wcs.y * az.y + wcs.z * az.z };
+      char *line;
+
+      e = strchr (s, '\n');
+      if (e)
+        *e = '\0';
+      line = dwg_strip_mtext (s);
+      if (!line)
+        error = DWG_ERR_OUTOFMEM;
+      /* the add API rejects NaN only after it added the entity */
+      else if (*line && !isnan (pt.x + pt.y + pt.z + height + rotation))
+        {
+          /* With the pre-R13 target version the API would set the r11 types,
+             as in lwpolyline_to_polyline(). */
+          const Dwg_Version_Type version = dwg->header.version;
+          Dwg_Entity_TEXT *text;
+          dwg->header.version = dwg->header.from_version;
+          text = dwg_add_TEXT (hdr, line, &pt, height);
+          dwg->header.version = version;
+          if (!text)
+            error = DWG_ERR_OUTOFMEM;
+          else
+            {
+              /* The add API may have moved dwg->object. */
+              Dwg_Object_Entity *tent
+                  = dwg->object[dwg->num_objects - 1].tio.entity;
+              copy_entity_props (dwg, tent, ent);
+              text->rotation = rotation;
+              text->extrusion = mt->extrusion;
+              text->horiz_alignment = (BITCODE_BS)horiz;
+              if (horiz)
+                text->alignment_pt = text->ins_pt;
+              if (mt->style && mt->style->absolute_ref)
+                text->style = dwg_add_handleref (
+                    dwg, 5, mt->style->absolute_ref, NULL);
+              /* the optional fields of the pre-R13 TEXT */
+              tent->elevation_r11 = pt.z;
+              if (pt.z != 0.0)
+                tent->flag_r11 |= FLAG_R11_HAS_ELEVATION;
+              tent->opts_r11 = (rotation != 0.0 ? 1 : 0)
+                               | (text->style ? 8 : 0) | (horiz ? 32 | 64 : 0)
+                               | (az.z != 1.0 ? 128 : 0);
+            }
+        }
+      free (line);
+    }
+  free (buf);
+  LOG_TRACE ("MTEXT " FORMAT_HV " to %d TEXT lines\n",
+             dwg->object[idx].handle.value, n);
+  return error;
+}
+
+/* Pre-R13 has no MTEXT. Add its lines as TEXT. */
+int
+downconvert_MTEXT (Dwg_Data *restrict dwg)
+{
+  /* without the TEXTs added */
+  const BITCODE_BL num_objects = dwg->num_objects;
+  int error = 0;
+  for (BITCODE_BL i = 0; i < num_objects; i++)
+    {
+      const Dwg_Object *obj = &dwg->object[i];
+      if (obj->fixedtype == DWG_TYPE_MTEXT
+          && obj->supertype == DWG_SUPERTYPE_ENTITY && obj->tio.entity
+          && obj->tio.entity->tio.MTEXT)
+        {
+          error |= mtext_to_texts (dwg, i);
+          if (error >= DWG_ERR_CRITICAL)
+            break;
+        }
+    }
+  return error;
+}
+
+/* The pre-R13 entity type of a fixedtype, DWG_TYPE_UNKNOWN_r11 for the
+   entities which pre-R13 DWG and DXF do not have. */
+Dwg_Object_Type_r11
+fixedtype_to_r11_type (enum DWG_OBJECT_TYPE fixedtype)
+{
+  switch (fixedtype)
+    {
+    case DWG_TYPE_LINE:
+      return DWG_TYPE_LINE_r11;
+    case DWG_TYPE_POINT:
+      return DWG_TYPE_POINT_r11;
+    case DWG_TYPE_CIRCLE:
+      return DWG_TYPE_CIRCLE_r11;
+    case DWG_TYPE_SHAPE:
+      return DWG_TYPE_SHAPE_r11;
+    case DWG_TYPE_REPEAT:
+      return DWG_TYPE_REPEAT_r11;
+    case DWG_TYPE_ENDREP:
+      return DWG_TYPE_ENDREP_r11;
+    case DWG_TYPE_TEXT:
+      return DWG_TYPE_TEXT_r11;
+    case DWG_TYPE_ARC:
+      return DWG_TYPE_ARC_r11;
+    case DWG_TYPE_TRACE:
+      return DWG_TYPE_TRACE_r11;
+    case DWG_TYPE_LOAD:
+      return DWG_TYPE_LOAD_r11;
+    case DWG_TYPE_SOLID:
+      return DWG_TYPE_SOLID_r11;
+    case DWG_TYPE_BLOCK:
+      return DWG_TYPE_BLOCK_r11;
+    case DWG_TYPE_ENDBLK:
+      return DWG_TYPE_ENDBLK_r11;
+    case DWG_TYPE_INSERT:
+    case DWG_TYPE_MINSERT:
+      return DWG_TYPE_INSERT_r11;
+    case DWG_TYPE_ATTDEF:
+      return DWG_TYPE_ATTDEF_r11;
+    case DWG_TYPE_ATTRIB:
+      return DWG_TYPE_ATTRIB_r11;
+    case DWG_TYPE_SEQEND:
+      return DWG_TYPE_SEQEND_r11;
+    case DWG_TYPE_JUMP:
+      return DWG_TYPE_JUMP_r11;
+    case DWG_TYPE_POLYLINE_2D:
+    case DWG_TYPE_POLYLINE_3D:
+    case DWG_TYPE_POLYLINE_PFACE:
+    case DWG_TYPE_POLYLINE_MESH:
+      return DWG_TYPE_POLYLINE_r11;
+    case DWG_TYPE_VERTEX_2D:
+    case DWG_TYPE_VERTEX_3D:
+    case DWG_TYPE_VERTEX_MESH:
+    case DWG_TYPE_VERTEX_PFACE:
+    case DWG_TYPE_VERTEX_PFACE_FACE:
+      return DWG_TYPE_VERTEX_r11;
+    case DWG_TYPE__3DLINE:
+      return DWG_TYPE_3DLINE_r11;
+    case DWG_TYPE__3DFACE:
+      return DWG_TYPE_3DFACE_r11;
+    case DWG_TYPE_DIMENSION_ORDINATE:
+    case DWG_TYPE_DIMENSION_LINEAR:
+    case DWG_TYPE_DIMENSION_ALIGNED:
+    case DWG_TYPE_DIMENSION_ANG2LN:
+    case DWG_TYPE_DIMENSION_ANG3PT:
+    case DWG_TYPE_DIMENSION_DIAMETER:
+    case DWG_TYPE_DIMENSION_RADIUS:
+      return DWG_TYPE_DIMENSION_r11;
+    case DWG_TYPE_VIEWPORT:
+      return DWG_TYPE_VIEWPORT_r11;
+    case DWG_TYPE_UNUSED:
+      return DWG_TYPE_UNUSED_r11;
+    default:
+      return DWG_TYPE_UNKNOWN_r11;
+    }
 }
 
 #if 0
