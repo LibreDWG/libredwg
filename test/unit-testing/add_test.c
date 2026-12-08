@@ -3431,6 +3431,108 @@ proxy_dxf_eq (const Dwg_Resbuf *a, const Dwg_Resbuf *b)
   return !a && !b;
 }
 
+/* The fields of a class which repeats a DXF code are set in the order of
+   the groups, with the y and z of the points and a counted vector of
+   handles. A 330 after the owner is a field. */
+static int
+test_dxf_fields_in_order (void)
+{
+  static const char dxf[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n"
+        "999\nPadding for a valid minimal DXF fixture.\n"
+        "0\nENDSEC\n"
+        "0\nSECTION\n2\nOBJECTS\n"
+        "0\nACDBVIEWREPSTANDARD\n5\n2A\n330\nC\n"
+        "100\nAcDbViewRepStandard\n90\n1001\n90\n1002\n90\n1003\n90\n1004\n"
+        "90\n1005\n90\n2\n"
+        "0\nACDBSYMODELSPACEVIEWSELSET\n5\n2B\n330\nC\n"
+        "100\nAcDbViewRepModelSpaceViewSelSet\n90\n0\n90\n2\n330\n2A\n"
+        "330\n2C\n"
+        "0\nACDBVIEWREPORIENTATION\n5\n2C\n330\nC\n"
+        "100\nAcDbViewRepOrientation\n10\n1.1\n20\n1.2\n30\n1.3\n10\n2.1\n"
+        "20\n2.2\n30\n2.3\n210\n3.1\n220\n3.2\n230\n3.3\n"
+        "0\nENDSEC\n0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Object *obj;
+  int error;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_fields_in_order: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  error = dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("dxf_fields_in_order: not imported (error 0x%x)", error);
+      goto done;
+    }
+  obj = first_object (&dwg, DWG_TYPE_VIEWREPSTANDARD);
+  if (!obj || !obj->tio.object)
+    fail ("dxf_fields_in_order: no VIEWREPSTANDARD");
+  else
+    {
+      const Dwg_Object_VIEWREPSTANDARD *o
+          = obj->tio.object->tio.VIEWREPSTANDARD;
+      if (o->dpi_resolution_type != 1001 || o->projection_type != 1002
+          || o->section_thread_end_display_type != 1003
+          || o->circular_thread_edge_display_type != 1004
+          || o->preview_display_type != 1005 || o->synergy_version != 2)
+        fail ("dxf_fields_in_order: VIEWREPSTANDARD %u %u %u %u %u %u",
+              (unsigned)o->dpi_resolution_type, (unsigned)o->projection_type,
+              (unsigned)o->section_thread_end_display_type,
+              (unsigned)o->circular_thread_edge_display_type,
+              (unsigned)o->preview_display_type, (unsigned)o->synergy_version);
+    }
+  obj = first_object (&dwg, DWG_TYPE_SYMODELSPACEVIEWSELSET);
+  if (!obj || !obj->tio.object)
+    fail ("dxf_fields_in_order: no SYMODELSPACEVIEWSELSET");
+  else
+    {
+      const Dwg_Object_SYMODELSPACEVIEWSELSET *o
+          = obj->tio.object->tio.SYMODELSPACEVIEWSELSET;
+      const BITCODE_H owner = obj->tio.object->ownerhandle;
+      if (o->class_version != 0 || o->num_selected_obj_ids != 2
+          || !o->selected_obj_ids || !o->selected_obj_ids[0]
+          || !o->selected_obj_ids[1]
+          || o->selected_obj_ids[0]->absolute_ref != 0x2A
+          || o->selected_obj_ids[1]->absolute_ref != 0x2C || !owner
+          || owner->absolute_ref != 0xC)
+        fail ("dxf_fields_in_order: SYMODELSPACEVIEWSELSET version %u, %u "
+              "ids, owner " FORMAT_RLLx,
+              (unsigned)o->class_version, (unsigned)o->num_selected_obj_ids,
+              owner ? owner->absolute_ref : 0);
+    }
+  obj = first_object (&dwg, DWG_TYPE_VIEWREPORIENTATION);
+  if (!obj || !obj->tio.object)
+    fail ("dxf_fields_in_order: no VIEWREPORIENTATION");
+  else
+    {
+      const Dwg_Object_VIEWREPORIENTATION *o
+          = obj->tio.object->tio.VIEWREPORIENTATION;
+      if (o->eye.x != 1.1 || o->eye.y != 1.2 || o->eye.z != 1.3
+          || o->target.x != 2.1 || o->target.y != 2.2 || o->target.z != 2.3
+          || o->up_vector.x != 3.1 || o->up_vector.y != 3.2
+          || o->up_vector.z != 3.3)
+        fail ("dxf_fields_in_order: VIEWREPORIENTATION eye (%f, %f, %f), "
+              "target (%f, %f, %f)",
+              o->eye.x, o->eye.y, o->eye.z, o->target.x, o->target.y,
+              o->target.z);
+    }
+  if (!numfailed ())
+    ok ("dxf_fields_in_order: repeated DXF codes set the next field");
+done:
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
 /* An object of a class we do not have is imported as proxy with its DXF
    groups as data (from_dxf), in the format of the DWG version: the texts in
    the data until r2004, in a string stream since r2007. */
@@ -4792,6 +4894,7 @@ main (int argc, char *argv[])
   error += test_dxf_proxy_entity ();
   error += test_dxf_proxy_from_dxf ("AC1015");
   error += test_dxf_proxy_from_dxf ("AC1032");
+  error += test_dxf_fields_in_order ();
   error += test_dxf_header_angbase ();
 #endif
 #ifndef DISABLE_JSON

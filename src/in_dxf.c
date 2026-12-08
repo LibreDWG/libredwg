@@ -16166,6 +16166,67 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
     }
 }
 
+/* The classes without an own importer which repeat a DXF code for several
+   fields: such a group is the next field in the order of the struct, not
+   the first field with this code. */
+static bool
+dxf_fields_in_order (const Dwg_Object_Type type)
+{
+  switch (type)
+    {
+    case DWG_TYPE_IDWSTREAM:
+    case DWG_TYPE_GEOMAPDEF:
+    case DWG_TYPE_ASSOCBOOLOPERACTIONBODY:
+    case DWG_TYPE_ASSOCCOORDSYSTEMACTIONPARAM:
+    case DWG_TYPE_ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY:
+    case DWG_TYPE_ASSOCTRIMMINGBODYACTIONPARAM:
+    case DWG_TYPE_ASSOCTRIMMINGPATHACTIONPARAM:
+    case DWG_TYPE_ASSOCVIEWBORDERACTIONPARAM:
+    case DWG_TYPE_ASSOCVIEWLABELACTIONPARAM:
+    case DWG_TYPE_ASSOCVIEWREPACTIONPARAM:
+    case DWG_TYPE_ASSOCVIEWREPHATCHACTIONPARAM:
+    case DWG_TYPE_ASSOCVIEWSTYLEACTIONPARAM:
+    case DWG_TYPE_ASSOCVIEWSYMBOLACTIONPARAM:
+    case DWG_TYPE_SYMODELSPACEVIEWSELSET:
+    case DWG_TYPE_VIEWREPIMAGE:
+    case DWG_TYPE_VIEWREPDETAILDEFINITION:
+    case DWG_TYPE_VIEWREPINVENTORSOURCE:
+    case DWG_TYPE_VIEWREPORIENTATION:
+    case DWG_TYPE_VIEWREPSECTIONDEFINITION:
+    case DWG_TYPE_VIEWREPSTANDARD:
+      return true;
+    default:
+      return false;
+    }
+}
+
+/* The field for this DXF code after the last one, by its offset in the
+   struct. The fields are sorted by name. NULL if there is none. */
+static const Dwg_DYNAPI_field *
+dxf_next_field_in_order (const Dwg_DYNAPI_field *restrict fields,
+                         const short code, int *restrict last_offset)
+{
+  const Dwg_DYNAPI_field *f, *next = NULL, *last = NULL;
+  for (f = fields; f->name; f++)
+    {
+      if (!f->dxf)
+        continue;
+      if ((int)f->offset == *last_offset)
+        last = f;
+      else if (f->dxf == code && (int)f->offset > *last_offset
+               && (!next || f->offset < next->offset))
+        next = f;
+    }
+  // the y or z of the last point
+  if (last && (*last->type == '3' || *last->type == '2')
+      && (code == last->dxf + 10 || code == last->dxf + 20))
+    return last;
+  // an array takes all the following values
+  if (next && (!next->is_malloc || next->is_string))
+    *last_offset = (int)next->offset;
+  return next;
+}
+
 static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
     char *restrict name, char *restrict dxfname, Bit_Chain *restrict dat,
     Dwg_Data *restrict dwg, BITCODE_BL ctrl_id, BITCODE_BL *i_p)
@@ -16193,6 +16254,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   // BITCODE_BL rcount1, rcount2, rcount3, vcount;
   // Bit_Chain *hdl_dat, *str_dat;
   int j = 0, k = 0, l = 0, error = 0;
+  int last_field_offset = -1; // with dxf_fields_in_order
   BITCODE_BL spline_weight_idx = 0;
   int es_idx[5]
       = { 0, 0, 0, 0, 0 };      // sweep surface matrices 40, 46, 47, 41, 42
@@ -17772,6 +17834,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                              (unsigned)si, ARGS_REF (o->sections[si]));
                 }
             }
+          // a field, not the owner again
+          else if (dxf_fields_in_order (obj->fixedtype)
+                   && (is_entity ? obj->tio.entity->ownerhandle
+                                 : obj->tio.object->ownerhandle))
+            goto search_field;
           // valid ownerhandle, if not XRECORD with an ownerhandle already
           else if (pair->code == 330
                    && (obj->fixedtype != DWG_TYPE_XRECORD
@@ -20110,7 +20177,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           else
           search_field:
             { // search all specific fields and common fields for the DXF
-              const Dwg_DYNAPI_field *f;
+              const Dwg_DYNAPI_field *f, *only_f = NULL;
               const Dwg_DYNAPI_field *fields
                   = dwg_dynapi_entity_fields (obj->name);
               if (!pair || pair->code == 0)
@@ -20121,8 +20188,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                              obj->name);
                   break;
                 }
+              if (dxf_fields_in_order (obj->fixedtype))
+                only_f = dxf_next_field_in_order (fields, pair->code,
+                                                  &last_field_offset);
               for (f = &fields[0]; f->name; f++)
                 {
+                  if (only_f && f != only_f)
+                    continue;
                   LOG_INSANE ("-%s.%s [%d %s] vs %d\n", obj->name, f->name,
                               f->dxf, f->type, pair->code);
                   // VECTORs. need to be malloced, and treated specially
@@ -20407,6 +20479,52 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                          pair->code);
                               if (++j == size)
                                 j = 0; // restart for the next BL* vector
+                            }
+                          goto next_pair;
+                        }
+                      // HANDLE_VECTOR BITCODE_H* (one handle per code),
+                      // counted by its num field, e.g.
+                      // SYMODELSPACEVIEWSELSET.selected_obj_ids (330)
+                      else if (only_f && strEQc (f->type, "H*")
+                               && (num_f = find_numfield (fields, f->name))
+                               && f->dxf == pair->code)
+                        {
+                          BITCODE_H *hdls = NULL;
+                          long size = get_numfield_value (_obj, num_f);
+                          if (size <= 0 || size > 0x100000)
+                            {
+                              LOG_TRACE ("Ignore empty %s.%s VECTOR [%s %d]",
+                                         name, f->name, f->type, pair->code);
+                              goto next_pair;
+                            }
+                          dwg_dynapi_entity_value (_obj, obj->name, f->name,
+                                                   &hdls, NULL);
+                          if (!hdls)
+                            {
+                              j = 0;
+                              hdls = (BITCODE_H *)xcalloc (size,
+                                                           sizeof (BITCODE_H));
+                              if (!hdls)
+                                {
+                                  dxf_free_pair (pair);
+                                  goto fail;
+                                }
+                              dwg_dynapi_entity_set_value (_obj, obj->name,
+                                                           f->name, &hdls, 0);
+                            }
+                          if (j < size)
+                            {
+                              hdls[j] = dwg_add_handleref (
+                                  dwg,
+                                  dxf_field_hdl_code (obj, name, f->name,
+                                                      pair->code),
+                                  pair->value.u, obj);
+                              LOG_TRACE ("%s.%s[%d] = " FORMAT_REF
+                                         " [%s %d]\n",
+                                         name, f->name, j, ARGS_REF (hdls[j]),
+                                         f->type, pair->code);
+                              if (++j == size)
+                                j = 0;
                             }
                           goto next_pair;
                         }
