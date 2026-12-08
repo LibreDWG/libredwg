@@ -24088,6 +24088,9 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   header_hdls = new_array_hdls (16);
   eed_hdls = new_array_hdls (16);
   obj_hdls = new_array_hdls (16);
+  // not the ones of the previous DXF
+  dxf_polyline_2d = 0;
+  appid_obj = NULL;
 
   // the handles which the objects added by the importer may not take
   dxf_scan_handles (dat);
