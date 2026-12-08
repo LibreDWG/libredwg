@@ -6130,7 +6130,7 @@ test_find_space_blocks (void)
   ctrl = first_object (dwg, DWG_TYPE_BLOCK_CONTROL);
   ms = dwg_find_tablehandle (dwg, "*Model_Space", "BLOCK");
   ps = dwg_find_tablehandle (dwg, "*PAPER_SPACE", "BLOCK");
-  if (!ctrl || !ctrl->tio.object)
+  if (!ctrl || !ctrl->tio.object || !ctrl->tio.object->tio.BLOCK_CONTROL)
     fail ("find_space_blocks: no BLOCK_CONTROL");
   else
     {

@@ -3398,9 +3398,9 @@ dwg_find_tablehandle (Dwg_Data *restrict dwg, const char *restrict name,
   Dwg_Object_APPID_CONTROL *_obj; // just some random generic type
   Dwg_Header_Variables *vars = &dwg->header_vars;
 
-  loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
   if (!dwg || !name || !table)
     return NULL;
+  loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
   // look for the _CONTROL table, and search for name in all entries
   ctrl = dwg_ctrl_table (dwg, table);
   if (strEQc (table, "LTYPE"))
@@ -3441,6 +3441,8 @@ dwg_find_tablehandle (Dwg_Data *restrict dwg, const char *restrict name,
                  obj->name, table);
       return NULL;
     }
+  if (!obj->tio.object || !obj->tio.object->tio.APPID_CONTROL)
+    return NULL;
   _obj = obj->tio.object->tio.APPID_CONTROL; // just random type
   if (strEQc (table, "APPID"))
     {
