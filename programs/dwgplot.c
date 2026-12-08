@@ -29,9 +29,9 @@
  *   all DIMENSIONs via their generated block, IMAGE, WIPEOUT, UNDERLAY and
  *   OLE2FRAME as frames, the wireframe cache of 3DSOLID, REGION, BODY and
  *   the *SURFACEs, and the proxy graphics of all others.
- * TODO: SHAPE (needs its shx), HATCH patterns, VIEWPORT contents, block
+ * TODO: SHAPE (needs its shx), VIEWPORT contents, block
  *       MULTILEADERs, merged TABLE cells, rich text, the shapes and texts of
- *       complex linetypes.
+ *       complex linetypes, gradient HATCHes.
  */
 
 #define _GNU_SOURCE /* make musl expose strcasestr */
@@ -2669,6 +2669,124 @@ hatch_seg_points (const Dwg_Entity_HATCH *hatch, const Dwg_HATCH_PathSeg *seg,
 #undef HATCH_PT
 }
 
+// If the path of a HATCH bounds its pattern, by its style as ezdxf: normal
+// all of them, outer the external and outermost ones, ignore the external
+static int
+hatch_path_used (const BITCODE_BS style, const BITCODE_BL flag)
+{
+  if (style == 1)
+    return (flag & (1 | 16)) != 0;
+  if (style == 2)
+    return (flag & 1) != 0;
+  return 1;
+}
+
+// The rings of the boundary paths of a HATCH used by its style, as points
+// in its OCS. Returns their number.
+static BITCODE_BL
+hatch_rings (Dwg_Entity_HATCH *hatch, BITCODE_2BD **rings, BITCODE_BL *nums)
+{
+  BITCODE_BL i, num = 0;
+  for (i = 0; i < hatch->num_paths; i++)
+    if (hatch_path_used (hatch->style, hatch->paths[i].flag))
+      {
+        const int n = hatch_path_points (&hatch->paths[i], 1e-4, &rings[num]);
+        if (n > 0)
+          nums[num++] = (BITCODE_BL)n;
+      }
+  return num;
+}
+
+// The segments of each pattern line k of a HATCH in its rings, num_segs[k]
+// in segs[k]. 0 if too many.
+static int
+hatch_pattern_lines (Dwg_Object *obj, BITCODE_2BD *const *rings,
+                     const BITCODE_BL *nums, const BITCODE_BL num_rings,
+                     BITCODE_2DPOINT **segs, int *num_segs)
+{
+  Dwg_Entity_HATCH *hatch = obj->tio.entity->tio.HATCH;
+  BITCODE_BL max = HATCH_PATTERN_MAX_SEGMENTS;
+  BITCODE_BS k;
+  for (k = 0; k < hatch->num_deflines; k++)
+    {
+      num_segs[k] = hatch_pattern_segments (&hatch->deflines[k], rings, nums,
+                                            num_rings, max, &segs[k]);
+      if (num_segs[k] < 0)
+        {
+          fprintf (stderr,
+                   "HATCH %lX: too many pattern lines, drawn as its "
+                   "boundary\n",
+                   (unsigned long)obj->handle.value);
+          return 0;
+        }
+      max -= (BITCODE_BL)num_segs[k];
+    }
+  return 1;
+}
+
+// The segments of the pattern lines, solid: their dashes are the pattern's
+static void
+draw_pattern_segments (Dwg_Object *obj, BITCODE_2DPOINT *const *segs,
+                       const int *num_segs)
+{
+  Dwg_Entity_HATCH *hatch = obj->tio.entity->tio.HATCH;
+  BITCODE_BL i;
+  BITCODE_BS k;
+  set_pen (obj->tio.entity);
+  pl_linemod_r (plotter, "solid");
+  for (k = 0; k < hatch->num_deflines; k++)
+    for (i = 0; i < (BITCODE_BL)num_segs[k]; i++)
+      {
+        BITCODE_2DPOINT p, q;
+        transform_OCS_elevation (&p, segs[k][2 * i], hatch->elevation,
+                                 hatch->extrusion);
+        transform_OCS_elevation (&q, segs[k][2 * i + 1], hatch->elevation,
+                                 hatch->extrusion);
+        if (p.x == q.x && p.y == q.y)
+          draw_point (p.x, p.y);
+        else
+          {
+            path_move (p.x, p.y);
+            path_line (q.x, q.y);
+            path_end ();
+          }
+      }
+}
+
+// The lines of the pattern of a HATCH, not its boundary, as AutoCAD.
+// Returns 0 to draw the boundary instead: no rings, or too many segments.
+static int
+draw_hatch_pattern (Dwg_Object *obj)
+{
+  Dwg_Entity_HATCH *hatch = obj->tio.entity->tio.HATCH;
+  BITCODE_2BD **rings
+      = (BITCODE_2BD **)calloc (hatch->num_paths, sizeof (BITCODE_2BD *));
+  BITCODE_BL *nums
+      = (BITCODE_BL *)calloc (hatch->num_paths, sizeof (BITCODE_BL));
+  BITCODE_2DPOINT **segs = (BITCODE_2DPOINT **)calloc (
+      hatch->num_deflines, sizeof (BITCODE_2DPOINT *));
+  int *num_segs = (int *)calloc (hatch->num_deflines, sizeof (int));
+  BITCODE_BL i, num_rings = 0;
+  BITCODE_BS k;
+  int done = rings && nums && segs && num_segs;
+
+  if (done)
+    num_rings = hatch_rings (hatch, rings, nums);
+  done = done && num_rings
+         && hatch_pattern_lines (obj, rings, nums, num_rings, segs, num_segs);
+  if (done)
+    draw_pattern_segments (obj, segs, num_segs);
+  for (i = 0; rings && i < num_rings; i++)
+    free (rings[i]);
+  for (k = 0; segs && k < hatch->num_deflines; k++)
+    free (segs[k]);
+  free (rings);
+  free (nums);
+  free (segs);
+  free (num_segs);
+  return done;
+}
+
 static void
 output_HATCH (Dwg_Object *obj)
 {
@@ -2677,6 +2795,10 @@ output_HATCH (Dwg_Object *obj)
   const int solid = hatch->is_solid_fill && !measuring;
 
   if (entity_invisible (obj) || !hatch->paths || isnan_3BD (hatch->extrusion))
+    return;
+  // a pattern is drawn instead of the boundary, measured as the boundary
+  if (!measuring && !hatch->is_solid_fill && hatch->num_deflines
+      && hatch->deflines && draw_hatch_pattern (obj))
     return;
   set_pen (obj->tio.entity);
   if (!measuring) // the boundary of a HATCH is not dashed

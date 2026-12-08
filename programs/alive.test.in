@@ -589,6 +589,25 @@ if test -f "./dwgplot${EXEEXT}"; then
             echo "dwgplot PlineLinetypes failure"
         fi
     fi
+    # The pattern lines of a HATCH are drawn instead of its boundary.
+    # 2000/TS1.dwg: ANSI31 in a rectangle. example_2000.dwg: a dash of
+    # ANGLE. 2018/Dynblocks.dwg: a pattern in a scaled block.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2000/TS1.dwg" \
+        >dwgplot-hatch1.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/example_2000.dwg" \
+        >dwgplot-hatch2.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2018/Dynblocks.dwg" \
+        >dwgplot-hatch3.svg 2>/dev/null
+    if grep -q '<line x1="32.416" y1="-12.839" x2="32.432" y2="-12.822" ' dwgplot-hatch1.svg &&
+       ! grep -q 'points="29.237,-10.574 32.432,-10.574 ' dwgplot-hatch1.svg &&
+       grep -q '<line x1="1215.4" y1="1075.7" x2="1224.1" y2="1075.7" stroke="aqua"' dwgplot-hatch2.svg &&
+       grep -q 'scale(2) " x1="-1.0708" y1="58.766" x2="-1.0708" y2="59.517" stroke="#0029a5"' dwgplot-hatch3.svg
+    then
+        rm -f dwgplot-hatch1.svg dwgplot-hatch2.svg dwgplot-hatch3.svg
+    else
+        i=$((i+1))
+        echo "dwgplot hatch failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10
