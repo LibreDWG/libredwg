@@ -608,6 +608,21 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot hatch failure"
     fi
+    # A lineweight is a width on the paper, not scaled with the block:
+    # 2013/gh109_1.dwg: an arrowhead block of scale 100. 2013/gh44-error.dwg:
+    # a block of scale 0.028286.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh109_1.dwg" \
+        >dwgplot-lweight1.svg 2>/dev/null
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh44-error.dwg" \
+        >dwgplot-lweight2.svg 2>/dev/null
+    if grep -q 'translate(19011,-2075.2) scale(100) " .* stroke="lime" stroke-width="0.27948"' dwgplot-lweight1.svg &&
+       grep -q 'translate(759.65,449.92) scale(0.028286) " x1="-59.376" y1="-106.08" x2="-59.302" y2="-37.35" stroke="#ff7f00" stroke-width="30.87"' dwgplot-lweight2.svg
+    then
+        rm -f dwgplot-lweight1.svg dwgplot-lweight2.svg
+    else
+        i=$((i+1))
+        echo "dwgplot lweight failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10

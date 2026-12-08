@@ -343,6 +343,16 @@ entity_ltype (Dwg_Object_Entity *ent)
   return ltype && ltype->fixedtype == DWG_TYPE_LTYPE ? ltype : NULL;
 }
 
+// The scale of the current block transformation, the square root of its
+// determinant: a lineweight is a width on the paper, not scaled with the
+// blocks
+static double
+xf_scale (void)
+{
+  const double s = sqrt (fabs (xf[0] * xf[3] - xf[1] * xf[2]));
+  return s > 0.0 && isfinite (s) ? s : 1.0;
+}
+
 // The lengths of the dashes of a linetype, negative for a gap. Before R13
 // all 12 are stored, only numdashes are valid
 static int
@@ -419,7 +429,7 @@ entity_dashes (Dwg_Object_Entity *ent, double dashes[12], double *offset)
       if (!isfinite (d))
         return 0;
       if (on && d == 0.0)
-        d = line_unit;
+        d = line_unit / xf_scale ();
       if (m > 0 && on == last_on)
         dashes[m - 1] += d;
       else
@@ -510,7 +520,8 @@ set_pen (Dwg_Object_Entity *ent)
   entity_rgb (ent, &r, &g, &b);
   pl_pencolor_r (plotter, r * 257, g * 257, b * 257);
   pl_fillcolor_r (plotter, r * 257, g * 257, b * 257);
-  pl_flinewidth_r (plotter, line_unit * entity_lweight (ent) / 0.25);
+  pl_flinewidth_r (plotter,
+                   line_unit * entity_lweight (ent) / 0.25 / xf_scale ());
   pl_filltype_r (plotter, 0);
   n = entity_dashes (ent, dashes, &offset);
   if (n)
@@ -1960,23 +1971,20 @@ push_byblock (Dwg_Object *obj, Byblock *saved)
 }
 
 // The next shapes are drawn transformed by the matrix (a b c d e f) after
-// the current transformation: in libplot, or in xf while measuring the
+// the current transformation: in xf, and in libplot when not measuring the
 // bounding box. pop_transform undoes it.
 static void
 push_transform (const double a, const double b, const double c, const double d,
                 const double e, const double f, double saved[6])
 {
   memcpy (saved, xf, sizeof xf);
-  if (measuring)
-    {
-      xf[0] = saved[0] * a + saved[2] * b;
-      xf[1] = saved[1] * a + saved[3] * b;
-      xf[2] = saved[0] * c + saved[2] * d;
-      xf[3] = saved[1] * c + saved[3] * d;
-      xf[4] = saved[0] * e + saved[2] * f + saved[4];
-      xf[5] = saved[1] * e + saved[3] * f + saved[5];
-    }
-  else
+  xf[0] = saved[0] * a + saved[2] * b;
+  xf[1] = saved[1] * a + saved[3] * b;
+  xf[2] = saved[0] * c + saved[2] * d;
+  xf[3] = saved[1] * c + saved[3] * d;
+  xf[4] = saved[0] * e + saved[2] * f + saved[4];
+  xf[5] = saved[1] * e + saved[3] * f + saved[5];
+  if (!measuring)
     {
       pl_savestate_r (plotter);
       pl_fconcat_r (plotter, a, b, c, d, e, f);
@@ -1986,9 +1994,8 @@ push_transform (const double a, const double b, const double c, const double d,
 static void
 pop_transform (const double saved[6])
 {
-  if (measuring)
-    memcpy (xf, saved, sizeof xf);
-  else
+  memcpy (xf, saved, sizeof xf);
+  if (!measuring)
     pl_restorestate_r (plotter);
 }
 
