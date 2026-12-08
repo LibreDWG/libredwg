@@ -17082,6 +17082,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                pair->value.l == 0L)
         goto next_pair;
 #  endif
+      // SHAPE: 2 is the name of the shape in its shapefile, which we do not
+      // read. Not the style_id, the number of the shape there.
+      if (pair->code == 2 && obj->fixedtype == DWG_TYPE_SHAPE)
+        goto next_pair;
       // DRAWINGVIEW: 40, 40 the scaled_direction, 40, 40 the insertion_point
       if (pair->code == 40 && obj->fixedtype == DWG_TYPE_DRAWINGVIEW)
         {
@@ -22010,9 +22014,6 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               // always OLE
               else if (pair->code == 1 && strEQc (name, "OLE2FRAME")
                        && strEQc (pair->value.s.ptr, "OLE"))
-                ;
-              // the STYLE name, which is already defined by code 7
-              else if (pair->code == 2 && strEQc (name, "SHAPE"))
                 ;
               else if ((pair->code == 290 || pair->code == 2)
                        && ((obj->fixedtype == DWG_TYPE_REGION)
