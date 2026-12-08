@@ -1385,6 +1385,36 @@ test_preR13_default_extrusion (void)
   return numfailed ();
 }
 
+/* GH #1638: writing a preR13 DWG sets the extrusion option bit of each
+   entity with another normal than the default, and the elevation of an ARC.
+   Without the bit the normal was lost, and the entity mirrored. */
+static int
+test_preR13_extrusion_opts (void)
+{
+  static const char dxf[]
+      = PRER13_EXTRUSION_DXF ("210\n0.0\n220\n0.0\n230\n-1.0\n");
+  Dwg_Data dwg2 = { 0 };
+  BITCODE_BL i;
+
+  failed = 0;
+  if (dxf_as_dwg ("preR13_extrusion_opts", dxf, sizeof dxf - 1, R_12, &dwg2)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  check_preR13_extrusions ("preR13_extrusion_opts", &dwg2, -1.0);
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg2.object[i];
+      if (obj->fixedtype == DWG_TYPE_ARC
+          && obj->tio.entity->elevation_r11 != 2.0)
+        fail ("preR13_extrusion_opts: ARC elevation %g, expected 2",
+              obj->tio.entity->elevation_r11);
+    }
+  dwg_free (&dwg2);
+  if (!numfailed ())
+    ok ("preR13_extrusion_opts: the normals are kept");
+  return numfailed ();
+}
+
 /* Pre-R13 has no LWPOLYLINE. It is written as POLYLINE with VERTEXes, at
    its position. */
 static int
@@ -5256,6 +5286,7 @@ main (int argc, char *argv[])
   error += test_dxf_solid_elevation ();
   error += test_preR13_dxf_blocks_to_r2000 ();
   error += test_preR13_default_extrusion ();
+  error += test_preR13_extrusion_opts ();
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();

@@ -5592,6 +5592,50 @@ fixedtype_to_r11_type (enum DWG_OBJECT_TYPE fixedtype)
     }
 }
 
+// The extrusion of a preR13 entity is optional, stored only with its option
+// bit. Set the bit for each normal other than the default 0,0,1, also when
+// the other option bits are already set (GH #1638).
+static void
+encode_preR13_extrusion_opts (Dwg_Object *restrict obj)
+{
+  const BITCODE_3BD *ext;
+  BITCODE_RS opt;
+  Dwg_Object_Entity *_ent = obj->tio.entity;
+  switch (obj->fixedtype)
+    {
+#define EXTRUSION_OPT(token, bit)                                             \
+  case DWG_TYPE_##token:                                                      \
+    ext = &_ent->tio.token->extrusion;                                        \
+    opt = bit;                                                                \
+    break
+      EXTRUSION_OPT (TEXT, OPTS_R11_TEXT_HAS_EXTRUSION);
+      EXTRUSION_OPT (ATTRIB, OPTS_R11_ATTRIB_HAS_EXTRUSION);
+      EXTRUSION_OPT (ATTDEF, OPTS_R11_ATTDEF_HAS_EXTRUSION);
+      EXTRUSION_OPT (INSERT, OPTS_R11_INSERT_HAS_EXTRUSION);
+      EXTRUSION_OPT (POLYLINE_2D, OPTS_R11_POLYLINE_HAS_EXTRUSION);
+      EXTRUSION_OPT (POLYLINE_3D, OPTS_R11_POLYLINE_HAS_EXTRUSION);
+      EXTRUSION_OPT (ARC, OPTS_R11_ARC_HAS_EXTRUSION);
+      EXTRUSION_OPT (CIRCLE, OPTS_R11_CIRCLE_HAS_EXTRUSION);
+      EXTRUSION_OPT (LINE, OPTS_R11_LINE_HAS_EXTRUSION);
+      EXTRUSION_OPT (POINT, OPTS_R11_POINT_HAS_EXTRUSION);
+      EXTRUSION_OPT (SOLID, OPTS_R11_SOLID_HAS_EXTRUSION);
+      EXTRUSION_OPT (TRACE, OPTS_R11_SOLID_HAS_EXTRUSION);
+      EXTRUSION_OPT (DIMENSION_LINEAR, OPTS_R11_DIMENSION_HAS_EXTRUSION);
+      EXTRUSION_OPT (DIMENSION_RADIUS, OPTS_R11_DIMENSION_HAS_EXTRUSION);
+      EXTRUSION_OPT (DIMENSION_DIAMETER, OPTS_R11_DIMENSION_HAS_EXTRUSION);
+#undef EXTRUSION_OPT
+    default:
+      return;
+    }
+  // neither the default nor an unset one
+  if (ext->x != 0.0 || ext->y != 0.0 || (ext->z != 0.0 && ext->z != 1.0))
+    {
+      _ent->opts_r11 |= opt;
+      LOG_TRACE ("%s.opts_r11 |= 0x%x (extrusion)\n", obj->name,
+                 (unsigned)opt);
+    }
+}
+
 // blocks might be mixed in-between normal entities. from BLOCK to ENDBLK
 // extras begin with a jump, until a jump back
 static BITCODE_RL
@@ -5948,11 +5992,17 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
           Dwg_Object_Entity *_ent = obj->tio.entity;
           if ((dat->opts & DWG_OPTS_INDXF)
               && (obj->fixedtype == DWG_TYPE_TEXT
-                  || obj->fixedtype == DWG_TYPE_INSERT))
+                  || obj->fixedtype == DWG_TYPE_INSERT
+                  || obj->fixedtype == DWG_TYPE_ARC
+                  || obj->fixedtype == DWG_TYPE_CIRCLE))
             {
               const double z = obj->fixedtype == DWG_TYPE_TEXT
                                    ? _ent->tio.TEXT->elevation
-                                   : _ent->tio.INSERT->ins_pt.z;
+                               : obj->fixedtype == DWG_TYPE_INSERT
+                                   ? _ent->tio.INSERT->ins_pt.z
+                               : obj->fixedtype == DWG_TYPE_ARC
+                                   ? _ent->tio.ARC->center.z
+                                   : _ent->tio.CIRCLE->center.z;
               if (z != 0.0)
                 {
                   _ent->elevation_r11 = z;
@@ -6212,9 +6262,6 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                             _ent->opts_r11 |= 0x100;
                           if (_l->oblique_angle != 0.0)
                             _ent->opts_r11 |= 0x200;
-                          if (_l->extrusion.x != 0.0 || _l->extrusion.y != 0.0
-                              || _l->extrusion.z != 1.0)
-                            _ent->opts_r11 |= 0x4000;
                           break;
                         }
                       case DWG_TYPE_DIMENSION_ALIGNED:
@@ -6280,9 +6327,6 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                             _ent->opts_r11 |= 32;
                           if (_r->leader_len != 0.0)
                             _ent->opts_r11 |= 128;
-                          if (_d->extrusion.x != 0.0 || _d->extrusion.y != 0.0
-                              || _d->extrusion.z != 1.0)
-                            _ent->opts_r11 |= 0x4000;
                           break;
                         }
                       case DWG_TYPE_DIMENSION_DIAMETER:
@@ -6295,9 +6339,6 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                             _ent->opts_r11 |= 32;
                           if (_dia->leader_len != 0.0)
                             _ent->opts_r11 |= 128;
-                          if (_d->extrusion.x != 0.0 || _d->extrusion.y != 0.0
-                              || _d->extrusion.z != 1.0)
-                            _ent->opts_r11 |= 0x4000;
                           break;
                         }
                       case DWG_TYPE_DIMENSION_ORDINATE:
@@ -6335,6 +6376,10 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                   _ent->flag_r11 |= FLAG_R11_HAS_ELEVATION;
                 }
             }
+          SINCE (R_10)
+          {
+            encode_preR13_extrusion_opts (obj);
+          }
         }
       }
 
