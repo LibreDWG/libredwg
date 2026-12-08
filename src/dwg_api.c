@@ -27128,63 +27128,11 @@ default_numheader_vars (Dwg_Data *dwg, const Dwg_Version_Type version)
 
 #define CMC_DEFAULTS 0, 0, 0, 0, NULL, NULL, NULL, 0, 0, 0
 
-/* The internal driver, which takes an existing dwg */
-EXPORT int
-dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
+/* The header variable defaults of a new document */
+static void
+add_Document_header_vars (Dwg_Data *restrict dwg, const int imperial)
 {
-  int error;
-  Dwg_Object_BLOCK_CONTROL *block_control;
-  Dwg_Object_BLOCK_HEADER *mspace, *pspace = NULL;
-  Dwg_Object_STYLE *style;
-  Dwg_Object_LAYER *layer;
-  Dwg_Object_LTYPE *ltype;
-  Dwg_Object_LTYPE_CONTROL *ltype_ctrl;
-  Dwg_Object_DICTIONARY *nod, *dict, *layoutdict;
-  Dwg_Object_MLINESTYLE *mlstyle;
-  Dwg_Object_LAYOUT *layout;
-  Dwg_Object_VPORT *vport_active;
-  Dwg_Entity_VIEWPORT *pviewport;
-  dwg_point_3d pt0 = { 0.0, 1.0, 0.0 };
-  Dwg_Object *obj, *ctrl, *mspaceobj;
-  const char *canonical_media_name;
-  struct dwg_versions *dwg_ver_struct;
-  Dwg_Version_Type version = dwg->header.version;
-
-  loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
-  // Set the import flag. Only INDXF, not INJSON: obj->name stays static.
-  // The add API stores all strings unconverted as UTF-8 (dwg_add_u8_input),
-  // the writers convert them.
-  if (version >= R_13b1)
-    dwg->opts |= DWG_OPTS_INDXF;
-  dwg->dirty_refs = 0;
-
-  if (!dwg->object_map)
-    dwg->object_map = hash_new (200);
-
-  if (version)
-    dwg->header.from_version = version;
-  else
-    version = dwg->header.version = dwg->header.from_version;
-
-  // dwg->header.maint_rel_version = 0xf;
-  if (version > R_2_5)
-    dwg->header.zero_one_or_three = 1;
-  // dwg->header.dwg_version = 0x17; // prefer encode if dwg_version is 0
-  dwg_ver_struct = (struct dwg_versions *)dwg_version_struct (version);
-  if (!dwg->header.codepage)
-    dwg->header.codepage = 30; // FIXME: local OS codepage
-
-  // with decode_r11 we already have proper numheader_vars
-  if (!dwg->header.numheader_vars
-      || dwg->header.version != dwg->header.from_version)
-    {
-      dwg->header.dwg_version = dwg_ver_struct->dwg_version;
-      // dwg->header.maint_version = 29;
-      default_numheader_vars (dwg, version);
-    }
-  error = dwg_sections_init (dwg);
-  if (error) // DWG_ERR_OUTOFMEM or DWG_ERR_INVALIDDWG
-    return error;
+  const Dwg_Version_Type version = dwg->header.version;
 
   dwg->header_vars.unit1_ratio = 412148564080.0; // m to ??
   if (version >= R_13 && version < R_2000)
@@ -27280,12 +27228,6 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
   dwg->header_vars.TDUUPDATE = dwg->header_vars.TDUCREATE;
   // CECOLOR.index: 256 [CMC.BS 62]
   dwg->header_vars.CECOLOR = (BITCODE_CMC){ 256, CMC_DEFAULTS }; // ByLayer
-  if (version > R_9)
-    {
-      // HANDSEED: 0.1.49 [H 0] // FIXME needs to be updated on encode
-      dwg->header_vars.HANDSEED
-          = dwg_add_handleref (dwg, 0, UINT64_C (0x2c), NULL);
-    }
   if (version > R_10)
     {
       dwg->header_vars.PEXTMIN
@@ -27370,6 +27312,73 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
   dwg->header_vars.DIMCLRT = (BITCODE_CMC){ 0, CMC_DEFAULTS };
 
   dwg->header_vars.MEASUREMENT = imperial ? 0 : 1;
+}
+
+/* The internal driver, which takes an existing dwg */
+EXPORT int
+dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
+{
+  int error;
+  Dwg_Object_BLOCK_CONTROL *block_control;
+  Dwg_Object_BLOCK_HEADER *mspace, *pspace = NULL;
+  Dwg_Object_STYLE *style;
+  Dwg_Object_LAYER *layer;
+  Dwg_Object_LTYPE *ltype;
+  Dwg_Object_LTYPE_CONTROL *ltype_ctrl;
+  Dwg_Object_DICTIONARY *nod, *dict, *layoutdict;
+  Dwg_Object_MLINESTYLE *mlstyle;
+  Dwg_Object_LAYOUT *layout;
+  Dwg_Object_VPORT *vport_active;
+  Dwg_Entity_VIEWPORT *pviewport;
+  dwg_point_3d pt0 = { 0.0, 1.0, 0.0 };
+  Dwg_Object *obj, *ctrl, *mspaceobj;
+  const char *canonical_media_name;
+  struct dwg_versions *dwg_ver_struct;
+  Dwg_Version_Type version = dwg->header.version;
+
+  loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
+  // Set the import flag. Only INDXF, not INJSON: obj->name stays static.
+  // The add API stores all strings unconverted as UTF-8 (dwg_add_u8_input),
+  // the writers convert them.
+  if (version >= R_13b1)
+    dwg->opts |= DWG_OPTS_INDXF;
+  dwg->dirty_refs = 0;
+
+  if (!dwg->object_map)
+    dwg->object_map = hash_new (200);
+
+  if (version)
+    dwg->header.from_version = version;
+  else
+    version = dwg->header.version = dwg->header.from_version;
+
+  // dwg->header.maint_rel_version = 0xf;
+  if (version > R_2_5)
+    dwg->header.zero_one_or_three = 1;
+  // dwg->header.dwg_version = 0x17; // prefer encode if dwg_version is 0
+  dwg_ver_struct = (struct dwg_versions *)dwg_version_struct (version);
+  if (!dwg->header.codepage)
+    dwg->header.codepage = 30; // FIXME: local OS codepage
+
+  // with decode_r11 we already have proper numheader_vars
+  if (!dwg->header.numheader_vars
+      || dwg->header.version != dwg->header.from_version)
+    {
+      dwg->header.dwg_version = dwg_ver_struct->dwg_version;
+      // dwg->header.maint_version = 29;
+      default_numheader_vars (dwg, version);
+    }
+  error = dwg_sections_init (dwg);
+  if (error) // DWG_ERR_OUTOFMEM or DWG_ERR_INVALIDDWG
+    return error;
+
+  add_Document_header_vars (dwg, imperial);
+  if (version > R_9)
+    {
+      // HANDSEED: 0.1.49 [H 0] // FIXME needs to be updated on encode
+      dwg->header_vars.HANDSEED
+          = dwg_add_handleref (dwg, 0, UINT64_C (0x2c), NULL);
+    }
   canonical_media_name = imperial ? "ANSI_A_(8.50_x_11.00_Inches)"
                                   : "ISO_A1_(841.00_x_594.00_MM)";
 
@@ -27692,6 +27701,330 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
         ref->obj = obj;
     }
   // dwg->dirty_refs = 0;
+  return 0;
+}
+
+/* The BLOCK_HEADER of the model or paper space, by its reference or name */
+static Dwg_Object *
+complete_find_block (Dwg_Data *restrict dwg, const BITCODE_H blkref,
+                     const char *restrict name)
+{
+  BITCODE_H ref = blkref;
+  Dwg_Object *obj = ref && ref->absolute_ref
+                        ? dwg_resolve_handle_silent (dwg, ref->absolute_ref)
+                        : NULL;
+  if (!obj || obj->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    {
+      ref = dwg_find_tablehandle_silent (dwg, name, "BLOCK");
+      obj = ref && ref->absolute_ref
+                ? dwg_resolve_handle_silent (dwg, ref->absolute_ref)
+                : NULL;
+    }
+  return obj && obj->fixedtype == DWG_TYPE_BLOCK_HEADER ? obj : NULL;
+}
+
+int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
+
+/* Not public. Add what a document of r13 and later needs, and what an import
+   of a DXF without HEADER, TABLES or OBJECTS section, or of a pre-r13 DXF did
+   not bring: the table controls, the layer 0, the standard linetypes, text
+   style and viewport, the dictionaries, the BLOCK and ENDBLK of the model
+   and paper space and its layouts. Nothing which exists already is touched,
+   and the new objects get the next free handles.
+   With header_vars also set the header variables to its defaults.
+   The target version must be set already. Returns 0 on success. */
+int
+dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars)
+{
+  const Dwg_Version_Type version = dwg->header.version;
+  Dwg_Header_Variables *vars = &dwg->header_vars;
+  const char *media = "ISO_A1_(841.00_x_594.00_MM)";
+  dwg_point_3d pt0 = { 0.0, 1.0, 0.0 };
+  Dwg_Object *obj;
+  Dwg_Object_BLOCK_CONTROL *block_control;
+  Dwg_Object_BLOCK_HEADER *mspace, *pspace;
+  Dwg_Object_LTYPE_CONTROL *ltype_ctrl;
+  Dwg_Object_LTYPE *ltype;
+  BITCODE_H ref;
+  BITCODE_RLL seed, ctrl_hdl, mspace_hdl, pspace_hdl, plotstyle = 0;
+
+  loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
+  if (version < R_13b1 || !dwg->num_objects)
+    return 1;
+  LOG_TRACE ("Complete the document\n");
+  if (header_vars)
+    add_Document_header_vars (dwg, 0);
+  // the new handles start after the highest one, also of the references
+  seed = dwg_next_handle (dwg);
+  if (!vars->HANDSEED)
+    vars->HANDSEED = dwg_add_handleref (dwg, 0, seed, NULL);
+  else if (vars->HANDSEED->absolute_ref < seed)
+    {
+      vars->HANDSEED->absolute_ref = seed;
+      vars->HANDSEED->handleref.value = seed;
+    }
+
+  // the import starts with the model space
+  obj = complete_find_block (dwg, vars->BLOCK_RECORD_MSPACE, "*Model_Space");
+  if (!obj && dwg->object[0].fixedtype == DWG_TYPE_BLOCK_HEADER)
+    obj = &dwg->object[0];
+  if (!obj)
+    {
+      LOG_ERROR ("Missing BLOCK_HEADER *Model_Space");
+      return 1;
+    }
+  mspace = obj->tio.object->tio.BLOCK_HEADER;
+  mspace_hdl = obj->handle.value;
+
+  if (!dwg_get_first_object (dwg, DWG_TYPE_BLOCK_CONTROL))
+    {
+      dwg_set_next_hdl (dwg, UINT64_C (0x1)); // if still free
+      dwg_add_BLOCK_CONTROL (dwg, 0, 0);
+      vars->BLOCK_CONTROL_OBJECT = NULL;
+    }
+  obj = dwg_get_first_object (dwg, DWG_TYPE_BLOCK_CONTROL);
+  block_control = obj->tio.object->tio.BLOCK_CONTROL;
+  ctrl_hdl = obj->handle.value;
+  if (!vars->BLOCK_CONTROL_OBJECT)
+    vars->BLOCK_CONTROL_OBJECT = dwg_add_handleref (dwg, 3, ctrl_hdl, NULL);
+  if (!block_control->model_space)
+    block_control->model_space = dwg_add_handleref (dwg, 3, mspace_hdl, NULL);
+  if (!vars->BLOCK_RECORD_MSPACE)
+    vars->BLOCK_RECORD_MSPACE = dwg_add_handleref (dwg, 5, mspace_hdl, NULL);
+  obj = dwg_resolve_handle_silent (dwg, mspace_hdl);
+  if (obj
+      && (!obj->tio.object->ownerhandle
+          || obj->tio.object->ownerhandle->absolute_ref != ctrl_hdl))
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, ctrl_hdl, NULL);
+
+#define COMPLETE_CONTROL(TABLE, add)                                          \
+  if (!dwg_get_first_object (dwg, DWG_TYPE_##TABLE##_CONTROL))                \
+    add;                                                                      \
+  if (!vars->TABLE##_CONTROL_OBJECT                                           \
+      && (obj = dwg_get_first_object (dwg, DWG_TYPE_##TABLE##_CONTROL)))      \
+    vars->TABLE##_CONTROL_OBJECT                                              \
+        = dwg_add_handleref (dwg, 3, obj->handle.value, NULL)
+
+  COMPLETE_CONTROL (LAYER, dwg_add_LAYER (dwg, NULL));
+  COMPLETE_CONTROL (STYLE, dwg_add_STYLE (dwg, NULL));
+  COMPLETE_CONTROL (LTYPE, dwg_add_LTYPE (dwg, NULL));
+  COMPLETE_CONTROL (VIEW, dwg_add_VIEW (dwg, NULL));
+  COMPLETE_CONTROL (UCS, dwg_add_UCS (dwg, &pt0, NULL, NULL, NULL));
+  COMPLETE_CONTROL (VPORT, dwg_add_VPORT (dwg, NULL));
+  COMPLETE_CONTROL (APPID, dwg_add_APPID (dwg, NULL));
+  COMPLETE_CONTROL (DIMSTYLE, dwg_add_DIMSTYLE (dwg, NULL));
+  if (version <= R_2000)
+    {
+      COMPLETE_CONTROL (VX, dwg_add_VX (dwg, NULL));
+    }
+#undef COMPLETE_CONTROL
+
+  // the dictionaries. the NOD must be the first
+  if (!dwg_get_first_object (dwg, DWG_TYPE_DICTIONARY))
+    dwg_add_DICTIONARY (dwg, NULL, "NAMED_OBJECT", UINT64_C (0));
+  obj = dwg_get_first_object (dwg, DWG_TYPE_DICTIONARY);
+  if (obj && !vars->DICTIONARY_NAMED_OBJECT)
+    vars->DICTIONARY_NAMED_OBJECT
+        = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+
+#define COMPLETE_DICT(var, name, add)                                         \
+  ref = dwg_find_dictionary (dwg, name);                                      \
+  if (!ref)                                                                   \
+    {                                                                         \
+      add;                                                                    \
+      ref = dwg_find_dictionary (dwg, name);                                  \
+    }                                                                         \
+  if (ref && (!vars->var || !vars->var->absolute_ref))                        \
+    vars->var = ref
+
+  COMPLETE_DICT (DICTIONARY_ACAD_GROUP, "ACAD_GROUP",
+                 dwg_add_DICTIONARY (dwg, "ACAD_GROUP", NULL, UINT64_C (0)));
+  if (version >= R_2000)
+    {
+      Dwg_Object_PLACEHOLDER *plh = NULL;
+      COMPLETE_DICT (DICTIONARY_PLOTSTYLENAME, "ACAD_PLOTSTYLENAME", {
+        plh = dwg_add_PLACEHOLDER (dwg);
+        if (plh)
+          {
+            plotstyle = dwg_obj_generic_handlevalue (plh);
+            dwg_add_DICTIONARYWDFLT (dwg, "ACAD_PLOTSTYLENAME", "Normal",
+                                     plotstyle);
+          }
+      });
+      if (plh && ref)
+        {
+          // owned by its dictionary
+          plh->parent->ownerhandle
+              = dwg_add_handleref (dwg, 4, ref->absolute_ref, NULL);
+          add_obj_reactor (plh->parent, ref->absolute_ref);
+        }
+      else if (ref
+               && (obj = dwg_resolve_handle_silent (dwg, ref->absolute_ref))
+               && obj->fixedtype == DWG_TYPE_DICTIONARYWDFLT
+               && obj->tio.object->tio.DICTIONARYWDFLT->defaultid)
+        plotstyle
+            = obj->tio.object->tio.DICTIONARYWDFLT->defaultid->absolute_ref;
+    }
+  COMPLETE_DICT (DICTIONARY_ACAD_MLINESTYLE, "ACAD_MLINESTYLE", {
+    Dwg_Object_MLINESTYLE *mlstyle = dwg_add_MLINESTYLE (dwg, "Standard");
+    if (mlstyle && !vars->CMLSTYLE)
+      vars->CMLSTYLE = dwg_add_handleref (
+          dwg, 5, dwg_obj_generic_handlevalue (mlstyle), NULL);
+  });
+  COMPLETE_DICT (
+      DICTIONARY_PLOTSETTINGS, "ACAD_PLOTSETTINGS",
+      dwg_add_DICTIONARY (dwg, "ACAD_PLOTSETTINGS", NULL, UINT64_C (0)));
+  if (version >= R_2000)
+    {
+      COMPLETE_DICT (
+          DICTIONARY_LAYOUT, "ACAD_LAYOUT",
+          dwg_add_DICTIONARY (dwg, "ACAD_LAYOUT", NULL, UINT64_C (0)));
+    }
+#undef COMPLETE_DICT
+
+  // the linetypes ByBlock and ByLayer are no entries of its control
+  obj = dwg_get_first_object (dwg, DWG_TYPE_LTYPE_CONTROL);
+  ltype_ctrl = obj ? obj->tio.object->tio.LTYPE_CONTROL : NULL;
+  if (ltype_ctrl && !ltype_ctrl->byblock)
+    {
+      ltype = dwg_add_LTYPE (dwg, "ByBlock");
+      if (ltype)
+        {
+          ltype->flag &= ~64; // not loaded
+          ltype_ctrl->num_entries--;
+          ltype_ctrl->byblock = dwg_add_handleref (
+              dwg, 3, dwg_obj_generic_handlevalue (ltype), NULL);
+        }
+    }
+  if (ltype_ctrl && !ltype_ctrl->bylayer)
+    {
+      ltype = dwg_add_LTYPE (dwg, "ByLayer");
+      if (ltype)
+        {
+          ltype->flag &= ~64; // not loaded
+          ltype_ctrl->num_entries--;
+          ltype_ctrl->bylayer = dwg_add_handleref (
+              dwg, 3, dwg_obj_generic_handlevalue (ltype), NULL);
+        }
+    }
+  if (ltype_ctrl && ltype_ctrl->byblock && !vars->LTYPE_BYBLOCK)
+    vars->LTYPE_BYBLOCK
+        = dwg_add_handleref (dwg, 5, ltype_ctrl->byblock->absolute_ref, NULL);
+  if (ltype_ctrl && ltype_ctrl->bylayer && !vars->LTYPE_BYLAYER)
+    vars->LTYPE_BYLAYER
+        = dwg_add_handleref (dwg, 5, ltype_ctrl->bylayer->absolute_ref, NULL);
+  if (vars->LTYPE_BYLAYER && !vars->CELTYPE)
+    vars->CELTYPE
+        = dwg_add_handleref (dwg, 5, vars->LTYPE_BYLAYER->absolute_ref, NULL);
+  if (!vars->LTYPE_CONTINUOUS)
+    {
+      ref = dwg_find_tablehandle_silent (dwg, "Continuous", "LTYPE");
+      if (ref)
+        vars->LTYPE_CONTINUOUS
+            = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+      else if ((ltype = dwg_add_LTYPE (dwg, "Continuous")))
+        {
+          ltype->description = dwg_add_u8_input (dwg, "Solid line");
+          vars->LTYPE_CONTINUOUS = dwg_add_handleref (
+              dwg, 5, dwg_obj_generic_handlevalue (ltype), NULL);
+        }
+    }
+
+  ref = dwg_find_tablehandle_silent (dwg, "0", "LAYER");
+  if (!ref)
+    {
+      Dwg_Object_LAYER *layer = dwg_add_LAYER (dwg, "0");
+      if (layer)
+        {
+          layer->color = (BITCODE_CMC){ 7, CMC_DEFAULTS };
+          // the add API has the fixed PLACEHOLDER handle of a new document
+          layer->plotstyle = NULL;
+          ref = dwg_add_handleref (dwg, 5, dwg_obj_generic_handlevalue (layer),
+                                   NULL);
+        }
+    }
+  // also the layers added by the import
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object_LAYER *layer;
+      if (dwg->object[i].fixedtype != DWG_TYPE_LAYER)
+        continue;
+      layer = dwg->object[i].tio.object->tio.LAYER;
+      if (!layer->ltype && vars->LTYPE_CONTINUOUS)
+        layer->ltype = dwg_add_handleref (
+            dwg, 5, vars->LTYPE_CONTINUOUS->absolute_ref, NULL);
+      if (!layer->plotstyle && plotstyle)
+        layer->plotstyle = dwg_add_handleref (dwg, 5, plotstyle, NULL);
+    }
+  if (ref && !vars->CLAYER)
+    vars->CLAYER = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+
+  if (!vars->TEXTSTYLE)
+    {
+      ref = dwg_find_tablehandle_silent (dwg, "Standard", "STYLE");
+      if (ref)
+        vars->TEXTSTYLE = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+      else
+        {
+          Dwg_Object_STYLE *style = dwg_add_STYLE (dwg, "Standard");
+          if (style)
+            {
+              style->font_file = dwg_add_u8_input (dwg, "txt");
+              style->last_height = 0.2;
+              style->width_factor = 1.0;
+              vars->TEXTSTYLE = dwg_add_handleref (
+                  dwg, 5, dwg_obj_generic_handlevalue (style), NULL);
+            }
+        }
+    }
+  if (vars->TEXTSTYLE && !vars->DIMTXSTY)
+    vars->DIMTXSTY
+        = dwg_add_handleref (dwg, 5, vars->TEXTSTYLE->absolute_ref, NULL);
+  if (!dwg_find_tablehandle_silent (dwg, "ACAD", "APPID"))
+    dwg_add_APPID (dwg, "ACAD");
+  if (!dwg_find_tablehandle_silent (dwg, "*Active", "VPORT"))
+    dwg_add_VPORT (dwg, "*Active");
+
+  // the paper space, and the BLOCK and ENDBLK of both
+  obj = complete_find_block (dwg, vars->BLOCK_RECORD_PSPACE, "*Paper_Space");
+  if (obj)
+    pspace = obj->tio.object->tio.BLOCK_HEADER;
+  else
+    {
+      pspace = dwg_add_BLOCK_HEADER (dwg, "*Paper_Space");
+      if (!pspace)
+        return 1;
+      block_control->num_entries--;
+      if (!block_control->num_entries)
+        {
+          free (block_control->entries);
+          block_control->entries = NULL;
+        }
+    }
+  pspace_hdl = dwg_obj_generic_handlevalue (pspace);
+  if (!block_control->paper_space)
+    block_control->paper_space = dwg_add_handleref (dwg, 3, pspace_hdl, NULL);
+  if (!vars->BLOCK_RECORD_PSPACE)
+    vars->BLOCK_RECORD_PSPACE = dwg_add_handleref (dwg, 5, pspace_hdl, NULL);
+  dwg->block_control = *block_control;
+  if (!pspace->block_entity)
+    dwg_add_BLOCK (pspace, "*Paper_Space");
+  if (!pspace->endblk_entity)
+    dwg_add_ENDBLK (pspace);
+  if (!mspace->block_entity)
+    dwg_add_BLOCK (mspace, "*Model_Space");
+  if (!mspace->endblk_entity)
+    dwg_add_ENDBLK (mspace);
+
+  if (version >= R_2000)
+    {
+      if ((!mspace->layout || !mspace->layout->absolute_ref)
+          && (obj = dwg_resolve_handle_silent (dwg, mspace_hdl)))
+        dwg_add_LAYOUT (obj, "Model", media);
+      if ((!pspace->layout || !pspace->layout->absolute_ref)
+          && (obj = dwg_resolve_handle_silent (dwg, pspace_hdl)))
+        dwg_add_LAYOUT (obj, "Layout1", media);
+    }
   return 0;
 }
 

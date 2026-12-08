@@ -71,6 +71,9 @@ dwg_add_VX (Dwg_Data *restrict dwg,
             const char *restrict name /* maybe NULL */);
 Dwg_Object_BLOCK_HEADER *dwg_add_BLOCK_HEADER (Dwg_Data *restrict dwg,
                                                const char *restrict name);
+int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
+Dwg_Object_LAYER *dwg_add_LAYER (Dwg_Data *restrict dwg,
+                                 const char *restrict name);
 // from dwg.c
 BITCODE_RLL
 dwg_new_handseed (Dwg_Data *restrict dwg);
@@ -2192,6 +2195,120 @@ dxf_fixup_header (Bit_Chain *dat, Dwg_Data *dwg)
         dwg, dwg->header.from_version >= R_2007
                  ? "{A6BF05D3-02A0-4EB8-9AEE-9443625E66B6}"
                  : "{DE6A95C3-2D01-4A77-AC28-3C42FCFFF657}"); // R_2000
+}
+
+/* The highest handle (group 5 or 105) of an ASCII DXF, a quick scan without
+   reading the file. 0 without handles, or with a binary DXF. */
+static BITCODE_RLL
+dxf_scan_max_handle (const Bit_Chain *restrict dat)
+{
+  const unsigned char *p = dat->chain;
+  const unsigned char *chain_end = dat->chain + dat->size;
+  BITCODE_RLL max_hdl = 0;
+
+  if (!p || dat->size < 32 || !memcmp (p, "AutoCAD Binary DXF", 18))
+    return 0;
+  while (p < chain_end)
+    {
+      char code[8];
+      char value[20];
+      size_t n = 0, m = 0;
+      // the group code line
+      while (p < chain_end && (*p == ' ' || *p == '\t'))
+        p++;
+      while (p < chain_end && *p != '\n' && *p != '\r'
+             && n < sizeof (code) - 1)
+        code[n++] = (char)*p++;
+      code[n] = '\0';
+      while (p < chain_end && *p != '\n')
+        p++;
+      p++; // the \n
+      // the value line
+      while (p < chain_end && *p != '\n' && *p != '\r'
+             && m < sizeof (value) - 1)
+        value[m++] = (char)*p++;
+      value[m] = '\0';
+      while (p < chain_end && *p != '\n')
+        p++;
+      p++;
+      if (!strcmp (code, "5") || !strcmp (code, "105"))
+        {
+          char *endp;
+          BITCODE_RLL hdl = strtoull (value, &endp, 16);
+          // not a name or a too long handle
+          if (endp != value && !*endp && m <= 16 && hdl > max_hdl)
+            max_hdl = hdl;
+        }
+    }
+  return max_hdl;
+}
+
+/* Before the first section after HEADER, or without any HEADER.
+   A DXF without HEADER has no $ACADVER and $HANDSEED. It is an r11/r12 DXF,
+   unless it comes with a BLOCK_RECORD table (r13 and later).
+   Without $HANDSEED the handles of generated objects, such as a
+   BLOCK_HEADER for a BLOCK without BLOCK_RECORD, started at the highest
+   handle read so far, the handle of an entity following later in the DXF. */
+static void
+dxf_prepare_sections (Bit_Chain *dat, Dwg_Data *dwg, const int seen_header,
+                      const int has_block_record)
+{
+  Dwg_Header_Variables *vars = &dwg->header_vars;
+
+  if (!seen_header)
+    {
+      dat->from_version = dwg->header.from_version
+          = has_block_record ? R_2000 : R_11;
+      LOG_TRACE ("No HEADER: from_version = %s\n",
+                 dwg_version_codes (dwg->header.from_version));
+      dxf_fixup_header (dat, dwg);
+    }
+  if (!vars->HANDSEED)
+    {
+      BITCODE_RLL max_hdl = dxf_scan_max_handle (dat);
+      if (max_hdl)
+        {
+          vars->HANDSEED = dwg_add_handleref (dwg, 0, max_hdl + 1, NULL);
+          LOG_TRACE ("HEADER.HANDSEED = " FORMAT_REF " (max handle)\n",
+                     ARGS_REF (vars->HANDSEED));
+        }
+    }
+  // R11/R12 DXF has no BLOCK_RECORD table. Create BLOCK_CONTROL
+  // with handle 1 before the sections are read, since it is the expected
+  // ownerhandle of the model-space BLOCK_HEADER added at startup.
+  // Also without a TABLES section.
+  if (dwg->header.from_version <= R_12
+      && !dwg->header_vars.BLOCK_CONTROL_OBJECT)
+    {
+      Dwg_Object *obj;
+      Dwg_Object_LTYPE_CONTROL *_obj = NULL;
+      char *dxfname = strdup ((char *)"BLOCK_CONTROL");
+      Dwg_Object_BLOCK_CONTROL *_bctrl;
+      Dwg_Object *mspace;
+      BITCODE_H ref;
+      NEW_OBJECT (dwg, obj);
+      ADD_OBJECT1 (BLOCK_CONTROL, LTYPE_CONTROL);
+      obj->tio.object->is_xdic_missing = 1;
+      dwg_add_handle (&obj->handle, 0, 1, obj);
+      LOG_TRACE ("BLOCK_CONTROL.handle = (0.%d." FORMAT_HV ")\n",
+                 obj->handle.size, obj->handle.value);
+      dwg->header_vars.BLOCK_CONTROL_OBJECT
+          = dwg_add_handleref (dwg, 3, 1, obj);
+      LOG_TRACE ("HEADER.BLOCK_CONTROL_OBJECT = " FORMAT_REF "\n",
+                 ARGS_REF (dwg->header_vars.BLOCK_CONTROL_OBJECT));
+      // Register the initial *Model_Space BLOCK_HEADER (object[0])
+      // as model_space (not in entries[] — only user blocks go
+      // there)
+      _bctrl = obj->tio.object->tio.BLOCK_CONTROL;
+      mspace = &dwg->object[0];
+      _bctrl->model_space
+          = dwg_add_handleref (dwg, 3, mspace->handle.value, obj);
+      dwg->header_vars.BLOCK_RECORD_MSPACE = _bctrl->model_space;
+      LOG_TRACE ("BLOCK_CONTROL.model_space = " FORMAT_REF "\n",
+                 ARGS_REF (_bctrl->model_space));
+      // Fix up ownerhandle of initial BLOCK_HEADER → BLOCK_CONTROL
+      mspace->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, 1, NULL);
+    }
 }
 
 static int
@@ -23446,6 +23563,34 @@ resolve_postponed_object_refs (Dwg_Data *restrict dwg)
     }
 }
 
+/* A DXF without HEADER refers to layers by name, which its TABLES may not
+   have. Add the missing ones, as other readers do, not to lose them. */
+static void
+dxf_add_missing_layers (Dwg_Data *restrict dwg)
+{
+  uint32_t i;
+  BITCODE_H seed = dwg->header_vars.HANDSEED;
+
+  for (i = 0; i < obj_hdls->nitems; i++)
+    {
+      const char *name = obj_hdls->items[i].name;
+      Dwg_Object_LAYER *layer;
+      if (!name || !*name || strNE (obj_hdls->items[i].field, "layer")
+          || dwg_find_tablehandle_silent (dwg, name, "LAYER"))
+        continue;
+      // the generated handles so far are higher than the scanned HANDSEED
+      if (seed)
+        seed->absolute_ref = seed->handleref.value = dwg_next_handle (dwg);
+      layer = dwg_add_LAYER (dwg, name);
+      if (!layer)
+        continue;
+      LOG_TRACE ("add missing LAYER %s\n", name);
+      layer->color.index = 7;
+      // the add API has the fixed PLACEHOLDER handle of a new document
+      layer->plotstyle = NULL;
+    }
+}
+
 // clang-format off
 #  define CHECK_DICTIONARY_HDR(name)                                          \
     if (!vars->DICTIONARY_##name)                                             \
@@ -23571,6 +23716,8 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   Dxf_Pair *pair = NULL;
   int error = 0;
   int seen_header = 0; // a repeated HEADER would overwrite its allocations
+  int prepared = 0;    // defaults for a missing HEADER, $HANDSEED
+  BITCODE_RLL ms_hdl = 0;
 
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
   if (!dat->chain && dat->fh)
@@ -23633,11 +23780,9 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       LOG_TRACE ("%s.name = %s [TV 2]\n", dxfname, T_STR (_obj->name));
       _obj->is_xref_ref = 1;
       obj->tio.object->is_xdic_missing = 1;
-      {
-        // a quick scan of the ASCII DXF for the real *Model_Space handle
-        BITCODE_RLL ms_hdl = dxf_scan_modelspace_handle (dat);
-        dwg_add_handle (&obj->handle, 0, ms_hdl ? ms_hdl : 0x1F, obj);
-      }
+      // a quick scan of the ASCII DXF for the real *Model_Space handle
+      ms_hdl = dxf_scan_modelspace_handle (dat);
+      dwg_add_handle (&obj->handle, 0, ms_hdl ? ms_hdl : 0x1F, obj);
       LOG_TRACE ("%s.handle = (0.%d." FORMAT_HV ")\n", obj->name,
                  obj->handle.size, obj->handle.value);
       obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, 1, NULL);
@@ -23658,6 +23803,12 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           DXF_BREAK_EOF;
           pair = dxf_expect_code (dat, pair, 2);
           DXF_BREAK_EOF;
+          if (!prepared && pair->value.s.ptr
+              && (seen_header || strNE (pair->value.s.ptr, "HEADER")))
+            {
+              prepared = 1;
+              dxf_prepare_sections (dat, dwg, seen_header, ms_hdl != 0);
+            }
           if (!pair->value.s.ptr)
             {
               LOG_ERROR ("Expected SECTION string code 2, got code %d",
@@ -23688,8 +23839,6 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             {
               dxf_free_pair (pair);
               pair = NULL;
-              if (dwg->header.from_version == R_INVALID)
-                dxf_fixup_header (dat, dwg);
               error = dxf_classes_read (dat, dwg);
               if (error > DWG_ERR_CRITICAL)
                 return error;
@@ -23699,50 +23848,12 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               BITCODE_H hdl;
               dxf_free_pair (pair);
               pair = NULL;
-              // R11/R12 DXF has no BLOCK_RECORD table. Create BLOCK_CONTROL
-              // with handle 1 before tables are read, since it is the expected
-              // ownerhandle of the model-space BLOCK_HEADER added at startup.
-              if (dwg->header.from_version <= R_12
-                  && !dwg->header_vars.BLOCK_CONTROL_OBJECT)
-                {
-                  Dwg_Object *obj;
-                  Dwg_Object_LTYPE_CONTROL *_obj = NULL;
-                  char *dxfname = strdup ((char *)"BLOCK_CONTROL");
-                  Dwg_Object_BLOCK_CONTROL *_bctrl;
-                  Dwg_Object *mspace;
-                  BITCODE_H ref;
-                  NEW_OBJECT (dwg, obj);
-                  ADD_OBJECT1 (BLOCK_CONTROL, LTYPE_CONTROL);
-                  obj->tio.object->is_xdic_missing = 1;
-                  dwg_add_handle (&obj->handle, 0, 1, obj);
-                  LOG_TRACE ("BLOCK_CONTROL.handle = (0.%d." FORMAT_HV ")\n",
-                             obj->handle.size, obj->handle.value);
-                  dwg->header_vars.BLOCK_CONTROL_OBJECT
-                      = dwg_add_handleref (dwg, 3, 1, obj);
-                  LOG_TRACE ("HEADER.BLOCK_CONTROL_OBJECT = " FORMAT_REF "\n",
-                             ARGS_REF (dwg->header_vars.BLOCK_CONTROL_OBJECT));
-                  // Register the initial *Model_Space BLOCK_HEADER (object[0])
-                  // as model_space (not in entries[] — only user blocks go
-                  // there)
-                  _bctrl = obj->tio.object->tio.BLOCK_CONTROL;
-                  mspace = &dwg->object[0];
-                  _bctrl->model_space
-                      = dwg_add_handleref (dwg, 3, mspace->handle.value, obj);
-                  dwg->header_vars.BLOCK_RECORD_MSPACE = _bctrl->model_space;
-                  LOG_TRACE ("BLOCK_CONTROL.model_space = " FORMAT_REF "\n",
-                             ARGS_REF (_bctrl->model_space));
-                  // Fix up ownerhandle of initial BLOCK_HEADER → BLOCK_CONTROL
-                  mspace->tio.object->ownerhandle
-                      = dwg_add_handleref (dwg, 4, 1, NULL);
-                }
               error = dxf_tables_read (dat, dwg);
               if (error > DWG_ERR_CRITICAL)
                 goto error;
 
               resolve_postponed_header_refs (dwg);
               resolve_postponed_eed_refs (dwg);
-              if (dwg->header.from_version == R_INVALID)
-                dxf_fixup_header (dat, dwg);
 
               // should not happen
               if (!dwg->header_vars.LTYPE_BYLAYER
@@ -23768,8 +23879,6 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               BITCODE_H hdl;
               dxf_free_pair (pair);
               pair = NULL;
-              if (dwg->header.from_version == R_INVALID)
-                dxf_fixup_header (dat, dwg);
               error = dxf_blocks_read (dat, dwg);
               if (error > DWG_ERR_CRITICAL)
                 goto error;
@@ -23790,6 +23899,8 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             {
               dxf_free_pair (pair);
               pair = NULL;
+              if (!seen_header && dwg->header.version >= R_13b1)
+                dxf_add_missing_layers (dwg); // of the BLOCKS
               resolve_postponed_object_refs (dwg);
               error = dxf_entities_read (dat, dwg);
               if (error > DWG_ERR_CRITICAL)
@@ -23836,6 +23947,12 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   else if (dat->byte >= dat->size || (pair == NULL))
     error |= DWG_ERR_IOERROR;
   dxf_free_pair (pair);
+  // without HEADER complete the tables and objects for the target version
+  if (prepared && !seen_header && dwg->header.version >= R_13b1)
+    {
+      dxf_add_missing_layers (dwg);
+      dwg_complete_Document (dwg, 1);
+    }
   resolve_postponed_header_refs (dwg);
   resolve_postponed_object_refs (dwg);
   LOG_HANDLE ("Resolving pointers from ObjectRef vector:\n");

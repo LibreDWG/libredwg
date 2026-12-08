@@ -2733,6 +2733,114 @@ test_dxf_union_selectors (void)
   free (dat.chain);
   return numfailed ();
 }
+
+// GH #1640: a DXF without HEADER, with an empty TABLES section. The BLOCK has
+// no BLOCK_RECORD, and the layer WALLS no LAYER record. The generated
+// BLOCK_HEADER took the handle of the following LINE, and the written DWG
+// lost all entities.
+static int
+test_dxf_no_header (void)
+{
+  Dwg_Data dwg;
+  Dwg_Data dwg2;
+  Bit_Chain dat;
+  const char *dwgfile = "dxf_no_header.dwg";
+  int error, lines = 0, inserts = 0, walls = 0;
+  BITCODE_BL i;
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nTABLES\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nBLOCKS\n"
+        "  0\nBLOCK\n  5\n44\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n"
+        "  2\nSTAR\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\nSTAR\n  1\n\n"
+        "  0\nLINE\n  5\n45\n100\nAcDbEntity\n  8\n0\n100\nAcDbLine\n"
+        " 10\n0.0\n 20\n1.0\n 30\n0.0\n 11\n0.5\n 21\n-1.0\n 31\n0.0\n"
+        "  0\nLINE\n  5\n46\n100\nAcDbEntity\n  8\n0\n100\nAcDbLine\n"
+        " 10\n0.5\n 20\n-1.0\n 30\n0.0\n 11\n-1.0\n 21\n0.5\n 31\n0.0\n"
+        "  0\nENDBLK\n  5\n47\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n"
+        "  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nINSERT\n  5\n55\n100\nAcDbEntity\n  8\n0\n"
+        "100\nAcDbBlockReference\n  2\nSTAR\n 10\n79.0\n 20\n119.0\n 30\n0.0\n"
+        "  0\nCIRCLE\n  5\n56\n100\nAcDbEntity\n  8\nWALLS\n100\nAcDbCircle\n"
+        " 10\n1.0\n 20\n2.0\n 30\n0.0\n 40\n3.0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+
+  failed = 0;
+  memset (&dwg, 0, sizeof (dwg));
+  memset (&dwg2, 0, sizeof (dwg2));
+  memset (&dat, 0, sizeof (dat));
+  dat.chain = (unsigned char *)strdup (dxf);
+  dat.size = sizeof (dxf) - 1;
+  dwg.header.version = R_2000;
+  error = dwg_read_dxf (&dat, &dwg);
+  free (dat.chain);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("dxf_no_header: dwg_read_dxf 0x%x", error);
+      dwg_free (&dwg);
+      return 1;
+    }
+  if (!first_object (&dwg, DWG_TYPE_LAYER_CONTROL)
+      || !first_object (&dwg, DWG_TYPE_DICTIONARY))
+    fail ("dxf_no_header: no LAYER_CONTROL or DICTIONARY added");
+  dwg.header.version = R_2000;
+  error = dwg_write_file (dwgfile, &dwg);
+  dwg_free (&dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("dxf_no_header: dwg_write_file 0x%x", error);
+      unlink (dwgfile);
+      return 1;
+    }
+  error = dwg_read_file (dwgfile, &dwg2);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("dxf_no_header: dwg_read_file 0x%x", error);
+      dwg_free (&dwg2);
+      return 1;
+    }
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg2.object[i];
+      if (obj->fixedtype == DWG_TYPE_BLOCK_HEADER && obj->tio.object
+          && obj->tio.object->tio.BLOCK_HEADER
+          && bit_eq_T (obj->tio.object->tio.BLOCK_HEADER->name, "STAR"))
+        {
+          Dwg_Object *o;
+          for (o = get_first_owned_entity (obj); o;
+               o = get_next_owned_entity (obj, o))
+            if (o->fixedtype == DWG_TYPE_LINE)
+              lines++;
+        }
+      else if (obj->fixedtype == DWG_TYPE_INSERT)
+        {
+          Dwg_Object *hdr = dwg_ref_object (
+              &dwg2, obj->tio.entity->tio.INSERT->block_header);
+          if (hdr && hdr->fixedtype == DWG_TYPE_BLOCK_HEADER
+              && bit_eq_T (hdr->tio.object->tio.BLOCK_HEADER->name, "STAR"))
+            inserts++;
+        }
+      else if (obj->fixedtype == DWG_TYPE_CIRCLE)
+        {
+          Dwg_Object *layer = dwg_ref_object (&dwg2, obj->tio.entity->layer);
+          if (layer && layer->fixedtype == DWG_TYPE_LAYER
+              && bit_eq_T (layer->tio.object->tio.LAYER->name, "WALLS"))
+            walls++;
+        }
+    }
+  dwg_free (&dwg2);
+  if (lines != 2)
+    fail ("dxf_no_header: block STAR has %d LINEs, expected 2", lines);
+  if (inserts != 1)
+    fail ("dxf_no_header: %d INSERTs of the block STAR, expected 1", inserts);
+  if (walls != 1)
+    fail ("dxf_no_header: %d CIRCLEs on the layer WALLS, expected 1", walls);
+  if (!numfailed ())
+    ok ("dxf_no_header: DXF without HEADER written as R2000");
+  return numfailed ();
+}
+
 static int
 test_dxf_empty_xdata_string (void)
 {
@@ -5361,6 +5469,7 @@ main (int argc, char *argv[])
 #endif
 #ifndef DISABLE_DXF
   error += test_dxf_union_selectors ();
+  error += test_dxf_no_header ();
   error += test_dxf_empty_xdata_string ();
   error += test_dxf_xrecord_refs ();
   error += test_dxf_xrecord_payload_groups ();
