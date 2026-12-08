@@ -16446,28 +16446,37 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
   const Dwg_Resbuf_Value_Type type = dwg_proxy_dxf_value_type (pair->code);
   Dwg_Resbuf *rb;
   double num = 0.0;
+  int64_t inum = 0;
 
-  // the number of the pair, as read by its own type
+  // the number of the pair, as read by its own type. An integer is not
+  // converted via a double: 65535 for a -1 fits no short
   switch (pair->type)
     {
     case DWG_VT_BOOL:
     case DWG_VT_INT8:
     case DWG_VT_INT16:
-      num = (double)pair->value.i;
+      inum = (int64_t)pair->value.i;
+      num = (double)inum;
       break;
     case DWG_VT_INT32:
-      num = (double)pair->value.l;
+      inum = (int64_t)pair->value.l;
+      num = (double)inum;
       break;
     case DWG_VT_INT64:
+      inum = (int64_t)pair->value.rll;
       num = (double)pair->value.rll;
       break;
     case DWG_VT_REAL:
     case DWG_VT_POINT3D:
       num = pair->value.d;
+      // not a nan, nor out of range
+      if (num > -9.2e18 && num < 9.2e18)
+        inum = (int64_t)num;
       break;
     case DWG_VT_HANDLE:
     case DWG_VT_OBJECTID:
-      num = (double)pair->value.u;
+      inum = (int64_t)pair->value.u;
+      num = (double)inum;
       break;
     default:
       break;
@@ -16522,19 +16531,17 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
       rb->value.dbl = num;
       break;
     case DWG_VT_INT16:
-      rb->value.i16 = (short)num;
+      rb->value.i16 = (short)(inum & 0xffff);
       break;
     case DWG_VT_INT8:
     case DWG_VT_BOOL:
-      rb->value.i8 = (char)(int)num; // char may be unsigned
+      rb->value.i8 = (char)(inum & 0xff); // char may be unsigned
       break;
     case DWG_VT_INT32:
-      rb->value.i32
-          = pair->type == DWG_VT_INT32 ? (int)pair->value.l : (int)num;
+      rb->value.i32 = (int)(inum & 0xffffffff);
       break;
     case DWG_VT_INT64:
-      rb->value.i64
-          = pair->type == DWG_VT_INT64 ? pair->value.rll : (BITCODE_BLL)num;
+      rb->value.i64 = (BITCODE_BLL)inum;
       break;
     case DWG_VT_BINARY:
       if (pair->type == DWG_VT_BINARY && pair->value.s.ptr

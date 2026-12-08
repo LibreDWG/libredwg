@@ -4168,7 +4168,7 @@ test_dxf_proxy_from_dxf (const char *acadver)
         "100\nAcDbFooBar\n1\nfirst text\n10\n1.5\n20\n2.5\n30\n3.5\n"
         "11\n4.5\n21\n5.5\n40\n6.5\n50\n90.0\n70\n-3\n90\n70000\n"
         "160\n5000000000\n280\n-56\n290\n1\n310\n0102AB\n330\n1F\n340\n2B\n"
-        "350\n2C\n360\n2D\n100\nAcDbFooBar2\n3\n\n1\nlast\n"
+        "350\n2C\n360\n2D\n370\n-1\n100\nAcDbFooBar2\n3\n\n1\nlast\n"
         "0\nENDSEC\n0\nEOF\n";
   static const Dwg_Version_Type versions[]
       = { R_2000, R_2004, R_2007, R_2018 };
@@ -4203,15 +4203,15 @@ test_dxf_proxy_from_dxf (const char *acadver)
   rbuf = dwg_decode_proxy_dxf (obj, &error);
   for (rb = rbuf; rb; rb = rb->nextrb)
     n++;
-  // rbuf: 100 1 10 11 40 50 70 90 160 280 290 310 330 340 350 360 100 3 1
+  // rbuf: 100 1 10 11 40 50 70 90 160 280 290 310 330 340 350 360 370 100 3 1
   if (!o->from_dxf || o->class_id != 500 || obj->handle.value != 0x2A || error
-      || n != 19 || o->num_objids != 4)
+      || n != 20 || o->num_objids != 4)
     fail ("dxf_proxy_from_dxf %s: from_dxf %d, class_id %u, %d groups, %u "
           "objids, error 0x%x",
           acadver, o->from_dxf, o->class_id, n, o->num_objids, error);
   else
     {
-      const Dwg_Resbuf *r[19];
+      const Dwg_Resbuf *r[20];
       n = 0;
       for (rb = rbuf; rb; rb = rb->nextrb)
         r[n++] = rb;
@@ -4230,8 +4230,8 @@ test_dxf_proxy_from_dxf (const char *acadver)
           || o->objids[0]->handleref.code != 4
           || o->objids[1]->handleref.code != 5
           || o->objids[2]->handleref.code != 2
-          || o->objids[3]->handleref.code != 3 || r[17]->type != 3
-          || r[18]->type != 1)
+          || o->objids[3]->handleref.code != 3 || r[16]->type != 370
+          || r[16]->value.i16 != -1 || r[18]->type != 3 || r[19]->type != 1)
         fail ("dxf_proxy_from_dxf %s: wrong DXF groups", acadver);
       else
         {
