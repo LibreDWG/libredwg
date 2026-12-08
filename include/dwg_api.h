@@ -648,6 +648,7 @@ extern "C"
   typedef struct _dwg_entity_STDPART2D		dwg_ent_stdpart2d;
   typedef struct _dwg_entity_SURFACE		dwg_ent_surface;
   typedef struct _dwg_entity_SWEPTSURFACE		dwg_ent_sweptsurface;
+  typedef struct _dwg_entity_VIEWREPBLOCKREFERENCE		dwg_ent_viewrepblockreference;
   typedef struct _dwg_entity_VIEWREPIMAGE		dwg_ent_viewrepimage;
   /* debugging */
   typedef struct _dwg_entity_ACAMCOMPENT		dwg_ent_acamcompent;
@@ -914,7 +915,6 @@ extern "C"
   typedef struct _dwg_entity_ROTATIONPARAMETERENTITY		dwg_ent_rotationparameterentity;
   typedef struct _dwg_entity_RTEXT		dwg_ent_rtext;
   typedef struct _dwg_entity_SECTIONLINE		dwg_ent_sectionline;
-  typedef struct _dwg_entity_VIEWREPBLOCKREFERENCE		dwg_ent_viewrepblockreference;
   typedef struct _dwg_entity_VISIBILITYGRIPENTITY		dwg_ent_visibilitygripentity;
   typedef struct _dwg_entity_VISIBILITYPARAMETERENTITY		dwg_ent_visibilityparameterentity;
   typedef struct _dwg_entity_XYGRIPENTITY		dwg_ent_xygripentity;
@@ -2459,6 +2459,7 @@ extern "C"
   dwg_get_OBJECT_DECL (ent_stdpart2d, STDPART2D);
   dwg_get_OBJECT_DECL (ent_surface, SURFACE);
   dwg_get_OBJECT_DECL (ent_sweptsurface, SWEPTSURFACE);
+  dwg_get_OBJECT_DECL (ent_viewrepblockreference, VIEWREPBLOCKREFERENCE);
   dwg_get_OBJECT_DECL (ent_viewrepimage, VIEWREPIMAGE);
 #ifdef DEBUG_CLASSES
     dwg_get_OBJECT_DECL (ent_acamcompent, ACAMCOMPENT);
@@ -2725,7 +2726,6 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_rotationparameterentity, ROTATIONPARAMETERENTITY);
     dwg_get_OBJECT_DECL (ent_rtext, RTEXT);
     dwg_get_OBJECT_DECL (ent_sectionline, SECTIONLINE);
-    dwg_get_OBJECT_DECL (ent_viewrepblockreference, VIEWREPBLOCKREFERENCE);
     dwg_get_OBJECT_DECL (ent_visibilitygripentity, VISIBILITYGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_visibilityparameterentity, VISIBILITYPARAMETERENTITY);
     dwg_get_OBJECT_DECL (ent_xygripentity, XYGRIPENTITY);
@@ -4282,6 +4282,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (STDPART2D);
   DWG_GETALL_ENTITY_DECL (SURFACE);
   DWG_GETALL_ENTITY_DECL (SWEPTSURFACE);
+  DWG_GETALL_ENTITY_DECL (VIEWREPBLOCKREFERENCE);
   DWG_GETALL_ENTITY_DECL (VIEWREPIMAGE);
   /* debugging */
   DWG_GETALL_ENTITY_DECL (ACAMCOMPENT);
@@ -4548,7 +4549,6 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (ROTATIONPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (RTEXT);
   DWG_GETALL_ENTITY_DECL (SECTIONLINE);
-  DWG_GETALL_ENTITY_DECL (VIEWREPBLOCKREFERENCE);
   DWG_GETALL_ENTITY_DECL (VISIBILITYGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (VISIBILITYPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (XYGRIPENTITY);
@@ -6120,6 +6120,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (STDPART2D);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (SURFACE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (SWEPTSURFACE);
+  CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VIEWREPBLOCKREFERENCE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VIEWREPIMAGE);
 #  ifdef DEBUG_CLASSES
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ACAMCOMPENT);
@@ -6386,7 +6387,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ROTATIONPARAMETERENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (RTEXT);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (SECTIONLINE);
-    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VIEWREPBLOCKREFERENCE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VISIBILITYGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VISIBILITYPARAMETERENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (XYGRIPENTITY);

@@ -11799,6 +11799,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_STDPART2D *STDPART2D;
     Dwg_Entity_SURFACE *SURFACE;
     Dwg_Entity_SWEPTSURFACE *SWEPTSURFACE;
+    Dwg_Entity_VIEWREPBLOCKREFERENCE *VIEWREPBLOCKREFERENCE;
     Dwg_Entity_VIEWREPIMAGE *VIEWREPIMAGE;
     /* debugging */
       Dwg_Entity_ACAMCOMPENT *ACAMCOMPENT;
@@ -12065,7 +12066,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_ROTATIONPARAMETERENTITY *ROTATIONPARAMETERENTITY;
       Dwg_Entity_RTEXT *RTEXT;
       Dwg_Entity_SECTIONLINE *SECTIONLINE;
-      Dwg_Entity_VIEWREPBLOCKREFERENCE *VIEWREPBLOCKREFERENCE;
       Dwg_Entity_VISIBILITYGRIPENTITY *VISIBILITYGRIPENTITY;
       Dwg_Entity_VISIBILITYPARAMETERENTITY *VISIBILITYPARAMETERENTITY;
       Dwg_Entity_XYGRIPENTITY *XYGRIPENTITY;
@@ -14952,6 +14952,7 @@ EXPORT int dwg_setup_POINTCLOUDEX (Dwg_Object *obj);
 EXPORT int dwg_setup_REVOLVEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SWEPTSURFACE (Dwg_Object *obj);
+EXPORT int dwg_setup_VIEWREPBLOCKREFERENCE (Dwg_Object *obj);
 EXPORT int dwg_setup_VIEWREPIMAGE (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_BREP_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_CHAMFER_CLASS (Dwg_Object *obj);
@@ -16394,7 +16395,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_RTEXT (Dwg_Object *obj);
   EXPORT int dwg_setup_SECTIONLINE (Dwg_Object *obj);
-  EXPORT int dwg_setup_VIEWREPBLOCKREFERENCE (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_XYGRIPENTITY (Dwg_Object *obj);

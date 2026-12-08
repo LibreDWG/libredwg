@@ -6064,7 +6064,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5199, "AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP",  DWG_TYPE_AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 411 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5209,     "ACDBVIEWREPBLOCKREFERENCE",  DWG_TYPE_VIEWREPBLOCKREFERENCE,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5209,     "ACDBVIEWREPBLOCKREFERENCE",  DWG_TYPE_VIEWREPBLOCKREFERENCE,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 543 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5219,            "ACMFCFSTANDARDDIN2008",             DWG_TYPE_ACMFCFSTANDARDDIN2008,	0,	UNSTABLE},

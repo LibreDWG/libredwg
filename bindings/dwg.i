@@ -295,6 +295,7 @@ EXPORT Dwg_Entity_REVOLVEDSURFACE** dwg_getall_REVOLVEDSURFACE (Dwg_Object_Ref* 
 EXPORT Dwg_Entity_STDPART2D** dwg_getall_STDPART2D (Dwg_Object_Ref* hdr);
 EXPORT Dwg_Entity_SURFACE** dwg_getall_SURFACE (Dwg_Object_Ref* hdr);
 EXPORT Dwg_Entity_SWEPTSURFACE** dwg_getall_SWEPTSURFACE (Dwg_Object_Ref* hdr);
+EXPORT Dwg_Entity_VIEWREPBLOCKREFERENCE** dwg_getall_VIEWREPBLOCKREFERENCE (Dwg_Object_Ref* hdr);
 EXPORT Dwg_Entity_VIEWREPIMAGE** dwg_getall_VIEWREPIMAGE (Dwg_Object_Ref* hdr);
 #ifdef DEBUG_CLASSES
   EXPORT Dwg_Entity_ACAMCOMPENT** dwg_getall_ACAMCOMPENT (Dwg_Object_Ref* hdr);
@@ -561,7 +562,6 @@ EXPORT Dwg_Entity_VIEWREPIMAGE** dwg_getall_VIEWREPIMAGE (Dwg_Object_Ref* hdr);
   EXPORT Dwg_Entity_ROTATIONPARAMETERENTITY** dwg_getall_ROTATIONPARAMETERENTITY (Dwg_Object_Ref* hdr);
   EXPORT Dwg_Entity_RTEXT** dwg_getall_RTEXT (Dwg_Object_Ref* hdr);
   EXPORT Dwg_Entity_SECTIONLINE** dwg_getall_SECTIONLINE (Dwg_Object_Ref* hdr);
-  EXPORT Dwg_Entity_VIEWREPBLOCKREFERENCE** dwg_getall_VIEWREPBLOCKREFERENCE (Dwg_Object_Ref* hdr);
   EXPORT Dwg_Entity_VISIBILITYGRIPENTITY** dwg_getall_VISIBILITYGRIPENTITY (Dwg_Object_Ref* hdr);
   EXPORT Dwg_Entity_VISIBILITYPARAMETERENTITY** dwg_getall_VISIBILITYPARAMETERENTITY (Dwg_Object_Ref* hdr);
   EXPORT Dwg_Entity_XYGRIPENTITY** dwg_getall_XYGRIPENTITY (Dwg_Object_Ref* hdr);
@@ -2112,6 +2112,7 @@ EXPORT Dwg_Entity_REVOLVEDSURFACE* dwg_object_to_REVOLVEDSURFACE (Dwg_Object* ob
 EXPORT Dwg_Entity_STDPART2D* dwg_object_to_STDPART2D (Dwg_Object* obj);
 EXPORT Dwg_Entity_SURFACE* dwg_object_to_SURFACE (Dwg_Object* obj);
 EXPORT Dwg_Entity_SWEPTSURFACE* dwg_object_to_SWEPTSURFACE (Dwg_Object* obj);
+EXPORT Dwg_Entity_VIEWREPBLOCKREFERENCE* dwg_object_to_VIEWREPBLOCKREFERENCE (Dwg_Object* obj);
 EXPORT Dwg_Entity_VIEWREPIMAGE* dwg_object_to_VIEWREPIMAGE (Dwg_Object* obj);
 #ifdef DEBUG_CLASSES
   EXPORT Dwg_Entity_ACAMCOMPENT* dwg_object_to_ACAMCOMPENT (Dwg_Object* obj);
@@ -2378,7 +2379,6 @@ EXPORT Dwg_Entity_VIEWREPIMAGE* dwg_object_to_VIEWREPIMAGE (Dwg_Object* obj);
   EXPORT Dwg_Entity_ROTATIONPARAMETERENTITY* dwg_object_to_ROTATIONPARAMETERENTITY (Dwg_Object* obj);
   EXPORT Dwg_Entity_RTEXT* dwg_object_to_RTEXT (Dwg_Object* obj);
   EXPORT Dwg_Entity_SECTIONLINE* dwg_object_to_SECTIONLINE (Dwg_Object* obj);
-  EXPORT Dwg_Entity_VIEWREPBLOCKREFERENCE* dwg_object_to_VIEWREPBLOCKREFERENCE (Dwg_Object* obj);
   EXPORT Dwg_Entity_VISIBILITYGRIPENTITY* dwg_object_to_VISIBILITYGRIPENTITY (Dwg_Object* obj);
   EXPORT Dwg_Entity_VISIBILITYPARAMETERENTITY* dwg_object_to_VISIBILITYPARAMETERENTITY (Dwg_Object* obj);
   EXPORT Dwg_Entity_XYGRIPENTITY* dwg_object_to_XYGRIPENTITY (Dwg_Object* obj);
