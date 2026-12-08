@@ -807,4 +807,7 @@ bool dwg_has_eed_appid (Dwg_Object_Object *restrict obj,
 #define ACSH_ACIS(_o, path, field)                                            \
   (*((path) ? &(_o)->shsw_path_##field : &(_o)->shsw_##field))
 
+/* The largest object we write. No object holds more bits. */
+#define DWG_MAX_OBJSIZE 0xf00000
+
 #endif // ifndef COMMON_H

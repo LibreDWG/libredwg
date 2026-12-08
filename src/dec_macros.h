@@ -1600,7 +1600,7 @@
   LOG_INSANE ("REPEAT_CHKCOUNT %s." #name " x %lu: %lu > %" PRId64 "?\n",     \
               SAFEDXFNAME, (unsigned long)times,                              \
               (unsigned long)((times) * sizeof (type)), AVAIL_BITS (dat));    \
-  if ((int64_t)((times) * (sizeof (type) > 32 ? 32 : sizeof (type)))          \
+  if ((int64_t)(times) * (int64_t)(sizeof (type) > 32 ? 32 : sizeof (type))  \
       > AVAIL_BITS (dat))                                                     \
     {                                                                         \
       LOG_ERROR ("Invalid %s." #name " x %lu\n", SAFEDXFNAME,                 \
@@ -1628,7 +1628,7 @@
               "?\n",                                                          \
               SAFEDXFNAME, (unsigned long)times,                              \
               (unsigned long)((times) * sizeof (type)), AVAIL_BITS (dat));    \
-  if ((int64_t)((times) * (sizeof (type) > 32 ? 32 : sizeof (type)))          \
+  if ((int64_t)(times) * (int64_t)(sizeof (type) > 32 ? 32 : sizeof (type))  \
       > AVAIL_BITS (dat)                                                      \
       || (sizeof (times) > 4 && times > 0xc0000000 / sizeof (type)))          \
     {                                                                         \

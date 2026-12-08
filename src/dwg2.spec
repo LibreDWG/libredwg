@@ -1287,7 +1287,7 @@ DWG_OBJECT (XRECORD)
 #endif
 #ifdef IS_DXF
   if (FIELD_VALUE (objid_handles)) {
-    REPEAT (num_objid_handles, objid_handles, T)
+    REPEAT (num_objid_handles, objid_handles, BITCODE_H)
       VALUE_HANDLE (_obj->objid_handles[rcount1], objid_handles, 4, 340);
     END_REPEAT (objid_handles)
   }

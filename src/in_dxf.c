@@ -3788,8 +3788,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   int hdl_idx = -1;
   bool next_330_boundary_handles = false;
 
-  // a repeated count would overwrite its array. And the counts are limited
-  // by the spec, which does not free larger arrays.
+  // a repeated count would overwrite its array.
 #  define HATCH_ONCE(ptr)                                                     \
     if (ptr)                                                                  \
       {                                                                       \
@@ -3797,7 +3796,11 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         dxf_free_pair (pair);                                                 \
         return NULL;                                                          \
       }
-  if ((pair->code == 91 || pair->code == 93) && pair->value.u > 10000)
+  // the number of paths is only limited by the input, each path needs a
+  // pair at least.
+  if (pair->code == 91
+          ? (dat->byte >= dat->size || pair->value.u > dat->size - dat->byte)
+          : (pair->code == 93 && pair->value.u > 10000))
     {
       LOG_ERROR ("Invalid HATCH %d count %u", pair->code, pair->value.u);
       dxf_free_pair (pair);

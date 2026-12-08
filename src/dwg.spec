@@ -2762,7 +2762,7 @@ DWG_OBJECT (DICTIONARY)
 
 #ifdef IS_DXF
   if (FIELD_VALUE (itemhandles) && FIELD_VALUE (texts)) {
-     REPEAT (numitems, texts, T)
+     REPEAT (numitems, texts, BITCODE_T)
       {
         int dxf = FIELD_VALUE (is_hardowner) & 1 ? 360 : 350;
         // ACAD_SORTENTS, ACAD_FILTER and SPATIAL are always hard 360
@@ -2821,7 +2821,7 @@ DWG_OBJECT (DICTIONARYWDFLT)
   VALUEOUTOFBOUNDS (numitems, 10000)
 #ifdef IS_DXF
     if (FIELD_VALUE (itemhandles) && FIELD_VALUE (texts)) {
-      REPEAT (numitems, texts, T)
+      REPEAT (numitems, texts, BITCODE_T)
       {
         int dxf = FIELD_VALUE (is_hardowner) & 1 ? 360 : 350;
         FIELD_T (texts[rcount1], 3);
@@ -4819,7 +4819,6 @@ DWG_ENTITY (HATCH)
   FIELD_B (is_solid_fill, 70); //default: 1, pattern_fill: 0
   FIELD_B (is_associative, 71);
   FIELD_BL (num_paths, 91);
-  VALUEOUTOFBOUNDS (num_paths, 10000)
   REPEAT (num_paths, paths, Dwg_HATCH_Path)
   REPEAT_BLOCK
       SUB_FIELD_BL (paths[rcount1], flag, 92);
@@ -5107,7 +5106,6 @@ DWG_ENTITY (MPOLYGON)
   // the loops of the embedded hatch, all polylines. The closing point is
   // not stored.
   FIELD_BL (num_loops, 91);
-  VALUEOUTOFBOUNDS (num_loops, 10000)
   REPEAT (num_loops, loops, Dwg_MPOLYGON_Loop)
   REPEAT_BLOCK
       SUB_FIELD_B (loops[rcount1], closed, 73);
@@ -5167,7 +5165,6 @@ DWG_ENTITY (MPOLYGON)
   FIELD_2RD (offset_vector, 11);
   // the loops which are not in the hatch
   FIELD_BL (num_degenerate_loops, 99);
-  VALUEOUTOFBOUNDS (num_degenerate_loops, 10000)
   REPEAT (num_degenerate_loops, degenerate_loops, Dwg_MPOLYGON_Loop)
   REPEAT_BLOCK
       SUB_FIELD_B (degenerate_loops[rcount1], closed, 73);

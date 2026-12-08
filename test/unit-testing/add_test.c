@@ -4894,6 +4894,199 @@ test_repeat_dxf (Dwg_Version_Type version, int minimal)
         minimal);
   return numfailed ();
 }
+
+/* GH #1659: a HATCH is not limited to 10000 boundary paths, nor a checked
+   REPEAT to 20000 items. The decoder refuses a count the object cannot
+   hold, the DXF importer a count the input cannot hold, and the writers
+   only a count no object can hold. A HATCH with 20001 paths must survive
+   the DXF import, the DXF export, and the DWG write and read. */
+static int
+test_hatch_many_paths (void)
+{
+  static const char corrupt[]
+      = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+        "0\nSECTION\n2\nENTITIES\n"
+        "0\nHATCH\n5\n2E\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
+        "10\n0.0\n20\n0.0\n30\n0.0\n210\n0.0\n220\n0.0\n230\n1.0\n"
+        "2\nSOLID\n70\n1\n71\n0\n91\n4000000\n"
+        "92\n3\n72\n0\n73\n1\n93\n3\n10\n0.0\n20\n0.0\n10\n0.5\n20\n0.0\n"
+        "10\n0.0\n20\n0.5\n97\n0\n75\n1\n76\n1\n98\n1\n10\n0.0\n20\n0.0\n"
+        "0\nENDSEC\n0\nEOF\n";
+  const unsigned npaths = 20001;
+  const char *dwgfile = "hatch_many_paths.dwg";
+  Dwg_Data dwg = { 0 };
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Data *doc;
+  Bit_Chain dat = { 0 };
+  Dwg_Object *obj;
+  Dwg_Entity_HATCH *o;
+  Dwg_HATCH_Path *paths;
+  const Dwg_Object *none[1] = { NULL };
+  char codebuf[80], value[256], entity[32] = "";
+  char *buf, *p;
+  unsigned i, num_91 = 0, num_92 = 0, num_75 = 0;
+  int error;
+  FILE *fh;
+
+  failed = 0;
+  // a count which the input cannot hold is refused, before it is allocated
+  dat.chain = (unsigned char *)strdup (corrupt);
+  dat.size = sizeof (corrupt) - 1;
+  dwg_read_dxf (&dat, &dwg);
+  obj = first_object (&dwg, DWG_TYPE_HATCH);
+  if (obj && obj->tio.entity->tio.HATCH->num_paths)
+    fail ("hatch_many_paths: accepted %u paths in a DXF of %u bytes",
+          (unsigned)obj->tio.entity->tio.HATCH->num_paths, (unsigned)dat.size);
+  dwg_free (&dwg);
+  free (dat.chain);
+
+  buf = (char *)malloc (1024 + (size_t)npaths * 128);
+  if (!buf)
+    {
+      fail ("hatch_many_paths: out of memory");
+      return numfailed ();
+    }
+  p = buf;
+  p += sprintf (p,
+                "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+                "0\nSECTION\n2\nENTITIES\n"
+                "0\nHATCH\n5\n2E\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
+                "10\n0.0\n20\n0.0\n30\n0.0\n210\n0.0\n220\n0.0\n230\n1.0\n"
+                "2\nSOLID\n70\n1\n71\n0\n91\n%u\n",
+                npaths);
+  // small closed triangles
+  for (i = 0; i < npaths; i++)
+    {
+      const unsigned x = i % 200, y = i / 200;
+      p += sprintf (p,
+                    "92\n3\n72\n0\n73\n1\n93\n3\n10\n%u.0\n20\n%u.0\n"
+                    "10\n%u.5\n20\n%u.0\n10\n%u.0\n20\n%u.5\n97\n0\n",
+                    x, y, x, y, x, y);
+    }
+  p += sprintf (p, "75\n1\n76\n1\n98\n1\n10\n0.0\n20\n0.0\n"
+                   "0\nENDSEC\n0\nEOF\n");
+  memset (&dwg, 0, sizeof (dwg));
+  memset (&dat, 0, sizeof (dat));
+  dat.chain = (unsigned char *)buf;
+  dat.size = (size_t)(p - buf);
+  error = dwg_read_dxf (&dat, &dwg);
+  free (buf);
+  obj = first_object (&dwg, DWG_TYPE_HATCH);
+  o = obj ? obj->tio.entity->tio.HATCH : NULL;
+  if (error >= DWG_ERR_CRITICAL || !o || o->num_paths != npaths || !o->paths)
+    fail ("hatch_many_paths: imported %u of %u paths, error 0x%x",
+          o ? (unsigned)o->num_paths : 0, npaths, error);
+  dwg_free (&dwg);
+
+  // the writers, with a complete drawing
+  doc = dwg_new_Document (R_2000, 0, 0);
+  if (!doc)
+    {
+      fail ("hatch_many_paths: cannot create drawing");
+      return numfailed ();
+    }
+  o = dwg_add_HATCH (
+      dwg_model_space_object (doc)->tio.object->tio.BLOCK_HEADER, 1, "SOLID",
+      false, 0, none);
+  paths = (Dwg_HATCH_Path *)calloc (npaths, sizeof (Dwg_HATCH_Path));
+  fh = tmpfile ();
+  if (!o || !paths || !fh)
+    {
+      fail ("hatch_many_paths: cannot create the HATCH");
+      if (fh)
+        fclose (fh);
+      free (paths);
+      dwg_free (doc);
+      free (doc);
+      return numfailed ();
+    }
+  for (i = 0; i < npaths; i++)
+    {
+      Dwg_HATCH_PolylinePath *pts = (Dwg_HATCH_PolylinePath *)calloc (
+          3, sizeof (Dwg_HATCH_PolylinePath));
+      paths[i].parent = o;
+      paths[i].flag = 3;
+      paths[i].closed = 1;
+      paths[i].polyline_paths = pts;
+      if (!pts)
+        continue;
+      paths[i].num_segs_or_paths = 3;
+      pts[0].point.x = pts[2].point.x = i % 200;
+      pts[0].point.y = pts[1].point.y = i / 200;
+      pts[1].point.x = i % 200 + 0.5;
+      pts[2].point.y = i / 200 + 0.5;
+      pts[0].parent = pts[1].parent = pts[2].parent = &paths[i];
+    }
+  free (o->paths);
+  o->paths = paths;
+  o->num_paths = npaths;
+  o->style = 1;
+  o->pattern_type = 1;
+
+  memset (&dat, 0, sizeof (dat));
+  dat.fh = fh;
+  dat.from_version = doc->header.from_version;
+  dat.version = R_2000;
+  error = dwg_write_dxf (&dat, doc);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("hatch_many_paths: dwg_write_dxf failed 0x%x", error);
+  rewind (fh);
+  while (fgets (codebuf, sizeof (codebuf), fh)
+         && fgets (value, sizeof (value), fh))
+    {
+      const int code = atoi (codebuf);
+      value[strcspn (value, "\r\n")] = '\0';
+      if (code == 0)
+        {
+          strncpy (entity, value, sizeof (entity) - 1);
+          entity[sizeof (entity) - 1] = '\0';
+        }
+      else if (strcmp (entity, "HATCH"))
+        continue;
+      else if (code == 91)
+        num_91 = (unsigned)atoi (value);
+      else if (code == 92)
+        num_92++;
+      else if (code == 75)
+        num_75++;
+    }
+  fclose (fh);
+  if (num_91 != npaths || num_92 != npaths || num_75 != 1)
+    fail ("hatch_many_paths: DXF with 91 = %u, %u paths and %u style, "
+          "expected %u paths",
+          num_91, num_92, num_75, npaths);
+
+  error = dwg_write_file (dwgfile, doc);
+  dwg_free (doc);
+  free (doc);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("hatch_many_paths: dwg_write_file 0x%x", error);
+      unlink (dwgfile);
+      return numfailed ();
+    }
+  error = dwg_read_file (dwgfile, &dwg2);
+  unlink (dwgfile);
+  obj = first_object (&dwg2, DWG_TYPE_HATCH);
+  o = obj ? obj->tio.entity->tio.HATCH : NULL;
+  if (error >= DWG_ERR_CRITICAL || !o || o->num_paths != npaths || !o->paths)
+    fail ("hatch_many_paths: DWG with %u of %u paths, error 0x%x",
+          o ? (unsigned)o->num_paths : 0, npaths, error);
+  else
+    {
+      const Dwg_HATCH_Path *path = &o->paths[npaths - 1];
+      if (path->num_segs_or_paths != 3 || !path->polyline_paths
+          || path->polyline_paths[1].point.x != (npaths - 1) % 200 + 0.5
+          || path->polyline_paths[2].point.y != (npaths - 1) / 200 + 0.5)
+        fail ("hatch_many_paths: the last path changed");
+      if (o->style != 1)
+        fail ("hatch_many_paths: style %d != 1", (int)o->style);
+    }
+  dwg_free (&dwg2);
+  if (!numfailed ())
+    ok ("hatch_many_paths: %u paths", npaths);
+  return numfailed ();
+}
 #endif
 
 int
@@ -4951,6 +5144,7 @@ main (int argc, char *argv[])
   error += test_repeat_dxf (R_2_10, 0);
   error += test_repeat_dxf (R_2000, 0);
   error += test_repeat_dxf (R_2000, 1);
+  error += test_hatch_many_paths ();
   error += test_dxf_eed_binary ();
   error += test_dxf_integer_padding ();
   error += test_dxf_reused_modelspace_error ();

@@ -847,13 +847,20 @@
 #  define REPEAT_CN(times, name, type)                                        \
     if (_obj->name != NULL)                                                   \
       for (rcount1 = 0; rcount1 < (BITCODE_BL)times; rcount1++)
-// checked with constant times. free does not stop at a count the decoder
-// accepted, it would leak the rest of the object.
+// checked with constant times. The decoder checks the count against the
+// remaining bits of the object, the importers allocate by it. Here only a
+// count which no object can hold is refused, with the same estimate for the
+// size of an item. free does not stop at a count the decoder accepted, it
+// would leak the rest of the object.
 #  ifdef IS_FREE
-#    define _REPEAT_CHKTIMES(times, name, idx)
+#    define _REPEAT_CHKTIMES(times, name, type, idx)
 #  else
-#    define _REPEAT_CHKTIMES(times, name, idx)                                \
-      if (dat->version >= R_2000 && (BITCODE_BL)(times) > 20000)              \
+#    define _REPEAT_MAXTIMES(type)                                            \
+      ((uint64_t)DWG_MAX_OBJSIZE * 8                                          \
+       / (sizeof (type) > 32 ? 32 : sizeof (type)))
+#    define _REPEAT_CHKTIMES(times, name, type, idx)                          \
+      if (dat->version >= R_2000                                              \
+          && (uint64_t)(times) > _REPEAT_MAXTIMES (type))                     \
         {                                                                     \
           LOG_ERROR ("Invalid %s." #name " rcount" #idx " %ld", SAFEDXFNAME,  \
                      (long)(times));                                          \
@@ -861,13 +868,13 @@
         }
 #  endif
 #  define REPEAT_N(times, name, type)                                         \
-    _REPEAT_CHKTIMES (times, name, 1)                                         \
+    _REPEAT_CHKTIMES (times, name, type, 1)                                   \
     if (_obj->name != NULL)                                                   \
       for (rcount1 = 0; rcount1 < (BITCODE_BL)times; rcount1++)
 
 // checked with var. times
 #  define _REPEAT(times, name, type, idx)                                     \
-    _REPEAT_CHKTIMES (_obj->times, name, idx)                                 \
+    _REPEAT_CHKTIMES (_obj->times, name, type, idx)                           \
     if (_obj->times > 0 && _obj->name != NULL)                                \
       for (rcount##idx = 0; rcount##idx < (BITCODE_BL)_obj->times;            \
            rcount##idx++)
