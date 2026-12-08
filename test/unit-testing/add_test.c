@@ -4687,6 +4687,145 @@ test_dxf_low_handles (void)
   return numfailed ();
 }
 
+/* A failed entity is dropped, and the import goes on. Its layer name, which
+   is resolved at the end, must be dropped with it: the index of the entity
+   is the one of the next object, or of none. */
+static int
+test_dxf_dropped_entity_names (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nBLOCKS\n  0\nBLOCK\n  2\nB1\n 20\n0\n"
+        "  0\nLINE\n  8\n0\n 10\n0\n"
+        "  0\nINSERT\n  8\nNOLAYER\n 66\n1\n  2\nB1\n 10\n1\n 20\n1\n 70\n3\n"
+        " 71\n4\n \n  1\nAcParallelConstrainthello\n 50\n30\n210\n0\n220\n0\n"
+        "230\n-1\n  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Object *line;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_dropped_entity_names: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  line = first_object (&dwg, DWG_TYPE_LINE);
+  if (first_object (&dwg, DWG_TYPE_INSERT)
+      || first_object (&dwg, DWG_TYPE_MINSERT) || !line
+      || dwg_find_tablehandle (&dwg, "NOLAYER", "LAYER"))
+    fail ("dxf_dropped_entity_names: %s",
+          line ? "the failed INSERT or its layer is kept"
+               : "the LINE before the failed INSERT is lost");
+  else
+    ok ("dxf_dropped_entity_names: no names of a dropped entity");
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
+/* The BLOCK of a DXF without handles takes its BLOCK_HEADER by name. A
+   corrupt BLOCK_CONTROL entry with the handle of the BLOCK itself is no
+   BLOCK_HEADER: the smaller BLOCK must not be written as one. */
+static int
+test_dxf_block_no_block_header (void)
+{
+  static const char dxf[]
+      = "0\nSECTION\n2\nTABLES\n2\nBLOCK_RECORD\n5\n1\n0\nBLOCK_"
+        "RECORD\n5\n1E\n"
+        "100\nAcDbBlockTableRecordfffffffffffffffffffffffffffffffffffffffffff"
+        "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "ffffffff\n0\nENDSEC\n0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\n"
+        "*Paper_Space\n0\n5\n1D\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Object *obj, *owner;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_block_no_block_header: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  obj = first_object (&dwg, DWG_TYPE_BLOCK);
+  owner = obj && obj->tio.entity->ownerhandle
+              ? dwg_ref_object (&dwg, obj->tio.entity->ownerhandle)
+              : NULL;
+  if (owner && owner->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    fail ("dxf_block_no_block_header: the BLOCK is owned by a %s",
+          owner->name);
+  else
+    ok ("dxf_block_no_block_header: no other object as BLOCK_HEADER");
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
+/* The POLYLINE of the last VERTEX of one DXF is not the one of the first
+   VERTEX of the next DXF: there is no object with its index, or another. */
+static int
+test_dxf_polyline_of_previous_dxf (void)
+{
+#  define DXF_R12_HEAD                                                          \
+  "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n"                   \
+  "999\nPadding for a valid minimal DXF fixture, which needs 256 bytes.\n"    \
+  "999\nPadding for a valid minimal DXF fixture, which needs 256 bytes.\n"    \
+  "  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n"
+#  define DXF_LINE "  0\nLINE\n  8\n0\n 10\n0\n 20\n0\n 11\n1\n 21\n1\n"
+  static const char *const dxf[] = {
+    // ends with a VERTEX
+    DXF_R12_HEAD DXF_LINE DXF_LINE DXF_LINE DXF_LINE DXF_LINE DXF_LINE
+        DXF_LINE DXF_LINE "  0\nPOLYLINE\n  8\n0\n 66\n1\n 40\n2.0\n 41\n3.0\n"
+                          "  0\nVERTEX\n  8\n0\n 10\n0\n 20\n0\n"
+                          "  0\nENDSEC\n  0\nEOF\n",
+    // starts with a VERTEX
+    DXF_R12_HEAD "  0\nVERTEX\n  8\n0\n 10\n0\n 20\n0\n  0\nENDSEC\n  0\nEOF\n"
+  };
+#  undef DXF_LINE
+#  undef DXF_R12_HEAD
+  const int lvl = loglevel;
+  double width[2] = { -1.0, -1.0 };
+
+  failed = 0;
+  for (int i = 0; i < 2; i++)
+    {
+      Dwg_Data dwg = { 0 };
+      Bit_Chain dat = { 0 };
+      Dwg_Object *obj;
+      dat.chain = (unsigned char *)strdup (dxf[i]);
+      if (!dat.chain)
+        {
+          fail ("dxf_polyline_of_previous_dxf: allocation failed");
+          return numfailed ();
+        }
+      dat.size = strlen (dxf[i]);
+      dwg_read_dxf (&dat, &dwg);
+      loglevel = lvl;
+      obj = first_object (&dwg, DWG_TYPE_VERTEX_2D);
+      if (obj)
+        width[i] = obj->tio.entity->tio.VERTEX_2D->start_width;
+      dwg_free (&dwg);
+      free (dat.chain);
+    }
+  if (width[0] != 2.0 || width[1] != 0.0)
+    fail ("dxf_polyline_of_previous_dxf: VERTEX start_width %f, and %f in "
+          "the next DXF",
+          width[0], width[1]);
+  else
+    ok ("dxf_polyline_of_previous_dxf: no width of a previous POLYLINE");
+  return numfailed ();
+}
+
 #endif
 
 #ifndef DISABLE_JSON
@@ -6049,6 +6188,9 @@ main (int argc, char *argv[])
   error += test_dxf_geodata_class_version ();
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
+  error += test_dxf_dropped_entity_names ();
+  error += test_dxf_block_no_block_header ();
+  error += test_dxf_polyline_of_previous_dxf ();
 #endif
 #ifndef DISABLE_JSON
   error += test_json_sab_size ();
