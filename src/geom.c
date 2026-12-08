@@ -2060,3 +2060,359 @@ hatch_path_points (const Dwg_HATCH_Path *path, const double rel_tol,
   free (l.pts);
   return num;
 }
+
+static int
+cmp_double (const void *a, const void *b)
+{
+  const double x = *(const double *)a, y = *(const double *)b;
+  return x < y ? -1 : x > y;
+}
+
+// The segments of hatch_pattern_segments, growing up to max
+typedef struct
+{
+  BITCODE_2DPOINT *pts;
+  BITCODE_BL num, size, max;
+} segment_list;
+
+static int
+segment_add (segment_list *l, const BITCODE_2DPOINT b, const double cs,
+             const double sn, const double t0, const double t1)
+{
+  if (l->num >= l->max)
+    return 0;
+  if (l->num == l->size)
+    {
+      const BITCODE_BL size = l->size ? 2 * l->size : 64;
+      BITCODE_2DPOINT *pts = (BITCODE_2DPOINT *)realloc (
+          l->pts, 2 * (size_t)size * sizeof (BITCODE_2DPOINT));
+      if (!pts)
+        return 0;
+      l->pts = pts;
+      l->size = size;
+    }
+  l->pts[2 * l->num].x = b.x + t0 * cs;
+  l->pts[2 * l->num].y = b.y + t0 * sn;
+  l->pts[2 * l->num + 1].x = b.x + t1 * cs;
+  l->pts[2 * l->num + 1].y = b.y + t1 * sn;
+  l->num++;
+  return 1;
+}
+
+// The dashes of a pattern line on the part [t0,t1] inside the rings, t
+// from the start of the pattern: a dash or dot where the length is not
+// negative, a gap where it is.  Returns 0 if the list is full.
+static int
+segment_dashes (segment_list *l, const Dwg_HATCH_DefLine *line,
+                const double period, const BITCODE_2DPOINT b, const double cs,
+                const double sn, const double t0, const double t1)
+{
+  double c0, periods, m;
+  if (!line->num_dashes || !line->dashes)
+    return segment_add (l, b, cs, sn, t0, t1);
+  // the periods from the one of t0 to the one of t1, counted, not added:
+  // far from the pattern start a period may not change t
+  c0 = floor (t0 / period);
+  periods = floor (t1 / period) - c0 + 1.0;
+  if (!(periods <= (double)(l->max - l->num) + 1.0))
+    return 0;
+  for (m = 0.0; m < periods; m += 1.0)
+    {
+      double pos = (c0 + m) * period;
+      BITCODE_BS j;
+      for (j = 0; j < line->num_dashes; j++)
+        {
+          const double len = fabs (line->dashes[j]);
+          if (line->dashes[j] >= 0.0)
+            {
+              const double a = pos > t0 ? pos : t0;
+              const double e = pos + len < t1 ? pos + len : t1;
+              if ((len > 0.0 ? a < e : pos >= t0 && pos <= t1)
+                  && !segment_add (l, b, cs, sn, a, e))
+                return 0;
+            }
+          pos += len;
+        }
+    }
+  return 1;
+}
+
+/* A family of parallel pattern lines b(k) + t u in the OCS, b(k) = pt0 +
+   k offset and u = (cs, sn) at its angle: the normal n turned to the
+   offset, the distance s of the lines along it, the heights of the rings
+   along it, the lines kmin .. kmin + num - 1 crossing them, and the
+   period of the dashes, 0 if solid. */
+typedef struct
+{
+  const Dwg_HATCH_DefLine *line;
+  double cs, sn, nx, ny, s, hmin, hmax, period;
+  long kmin;
+  BITCODE_BL num;
+} pattern_family;
+
+// The crossings of the lines: count[n] of the line kmin + n, their t from
+// b(k) in ts from first[n], once filled
+typedef struct
+{
+  BITCODE_BL *count, *first, total, max;
+  double *ts;
+  int fill;
+} crossing_list;
+
+// The period of the dashes of the line, 0 if solid, -1 if not usable: not
+// finite, only gaps, or no length
+static double
+pattern_period (const Dwg_HATCH_DefLine *line)
+{
+  double period = 0.0;
+  int has_dash = 0;
+  BITCODE_BL j;
+  if (!line->num_dashes || !line->dashes)
+    return 0.0;
+  for (j = 0; j < line->num_dashes; j++)
+    {
+      if (!isfinite (line->dashes[j]))
+        return -1.0;
+      period += fabs (line->dashes[j]);
+      has_dash |= line->dashes[j] >= 0.0;
+    }
+  return has_dash && period > 0.0 ? period : -1.0;
+}
+
+// The height of the point p along the normal, from pt0
+static double
+pattern_height (const pattern_family *f, const BITCODE_2BD *p)
+{
+  return f->nx * (p->x - f->line->pt0.x) + f->ny * (p->y - f->line->pt0.y);
+}
+
+// The lowest and highest point of the rings along the normal. 0 if one is
+// not finite.
+static int
+pattern_heights (pattern_family *f, BITCODE_2BD *const *rings,
+                 const BITCODE_BL *nums, const BITCODE_BL num_rings)
+{
+  BITCODE_BL r, i;
+  f->hmin = HUGE_VAL;
+  f->hmax = -HUGE_VAL;
+  for (r = 0; r < num_rings; r++)
+    for (i = 0; rings[r] && i < nums[r]; i++)
+      {
+        const double h = pattern_height (f, &rings[r][i]);
+        if (!isfinite (h))
+          return 0;
+        f->hmin = fmin (f->hmin, h);
+        f->hmax = fmax (f->hmax, h);
+      }
+  return 1;
+}
+
+// The family of the line over the rings. 0 if not usable.
+static int
+pattern_family_init (pattern_family *f, const Dwg_HATCH_DefLine *line,
+                     BITCODE_2BD *const *rings, const BITCODE_BL *nums,
+                     const BITCODE_BL num_rings)
+{
+  f->line = line;
+  f->cs = cos (line->angle);
+  f->sn = sin (line->angle);
+  f->nx = -f->sn;
+  f->ny = f->cs;
+  if (!isfinite (f->cs) || !isfinite (line->pt0.x) || !isfinite (line->pt0.y)
+      || !isfinite (line->offset.x) || !isfinite (line->offset.y))
+    return 0;
+  f->period = pattern_period (line);
+  if (f->period < 0.0)
+    return 0;
+  // the distance of the lines, along the normal turned to it
+  f->s = f->nx * line->offset.x + f->ny * line->offset.y;
+  if (f->s < 0.0)
+    {
+      f->nx = -f->nx;
+      f->ny = -f->ny;
+      f->s = -f->s;
+    }
+  return pattern_heights (f, rings, nums, num_rings);
+}
+
+// The lines k of the family crossing the rings. Returns 1, 0 for none, or
+// -1 for more than max, or k too big for a long.
+static int
+pattern_lines (pattern_family *f, const BITCODE_BL max)
+{
+  double lines;
+  if (!(f->s > 0.0) || !(f->hmax >= f->hmin))
+    return 0;
+  if (fabs (f->hmin / f->s) > 1e15 || fabs (f->hmax / f->s) > 1e15)
+    return -1;
+  lines = floor (f->hmax / f->s) - ceil (f->hmin / f->s) + 1.0;
+  if (!(lines >= 1.0))
+    return 0;
+  if (lines > (double)max)
+    return -1;
+  f->num = (BITCODE_BL)lines;
+  f->kmin = (long)ceil (f->hmin / f->s);
+  return 1;
+}
+
+// The lines k0..k1 crossing the edge from the height h0 to h1: the line at
+// the height y if y is in [min, max), so that a vertex on a line counts
+// once, a horizontal edge not. 0 if none.
+static int
+edge_lines (const pattern_family *f, const double h0, const double h1,
+            long *k0, long *k1)
+{
+  if (h0 == h1)
+    return 0;
+  *k0 = (long)ceil ((h0 < h1 ? h0 : h1) / f->s);
+  *k1 = (long)ceil ((h0 < h1 ? h1 : h0) / f->s) - 1;
+  if (*k0 < f->kmin)
+    *k0 = f->kmin;
+  if (*k1 > f->kmin + (long)f->num - 1)
+    *k1 = f->kmin + (long)f->num - 1;
+  return *k0 <= *k1;
+}
+
+// The crossing of the line k with the edge pq: counted, or its t from b(k)
+// filled in. 0 if more than 4 max.
+static int
+edge_crossing (const pattern_family *f, crossing_list *c, const BITCODE_2BD *p,
+               const BITCODE_2BD *q, const double h0, const double h1,
+               const long k)
+{
+  const Dwg_HATCH_DefLine *line = f->line;
+  const BITCODE_BL n = (BITCODE_BL)(k - f->kmin);
+  double a, x, y;
+  if (!c->fill)
+    {
+      if ((double)c->total >= 4.0 * c->max)
+        return 0;
+      c->count[n]++;
+      c->total++;
+      return 1;
+    }
+  a = (k * f->s - h0) / (h1 - h0);
+  x = p->x + a * (q->x - p->x) - (line->pt0.x + k * line->offset.x);
+  y = p->y + a * (q->y - p->y) - (line->pt0.y + k * line->offset.y);
+  c->ts[c->first[n] + c->count[n]++] = x * f->cs + y * f->sn;
+  return 1;
+}
+
+// One pass over the edges of the rings: counts or fills in the crossings.
+// 0 if too many.
+static int
+ring_crossings (const pattern_family *f, crossing_list *c,
+                BITCODE_2BD *const *rings, const BITCODE_BL *nums,
+                const BITCODE_BL num_rings)
+{
+  BITCODE_BL r, i;
+  for (r = 0; r < num_rings; r++)
+    for (i = 0; rings[r] && i < nums[r]; i++)
+      {
+        const BITCODE_2BD *p = &rings[r][i];
+        const BITCODE_2BD *q = &rings[r][(i + 1) % nums[r]];
+        const double h0 = pattern_height (f, p), h1 = pattern_height (f, q);
+        long k, k0, k1;
+        if (!edge_lines (f, h0, h1, &k0, &k1))
+          continue;
+        for (k = k0; k <= k1; k++)
+          if (!edge_crossing (f, c, p, q, h0, h1, k))
+            return 0;
+      }
+  return 1;
+}
+
+// After counting: where the crossings of each line start, and the room for
+// them. 0 if out of memory.
+static int
+crossing_starts (crossing_list *c, const BITCODE_BL num)
+{
+  BITCODE_BL i;
+  for (i = 0; i < num; i++)
+    {
+      c->first[i + 1] = c->first[i] + c->count[i];
+      c->count[i] = 0;
+    }
+  c->fill = 1;
+  c->ts = (double *)malloc ((size_t)c->total * sizeof (double));
+  return c->ts != NULL;
+}
+
+// The segments of each line between its sorted crossings, by pairs. 0 if
+// the list is full.
+static int
+line_segments (const pattern_family *f, const crossing_list *c,
+               segment_list *l)
+{
+  BITCODE_BL i, j;
+  for (i = 0; i < f->num; i++)
+    {
+      const long k = f->kmin + (long)i;
+      double *t = &c->ts[c->first[i]];
+      BITCODE_2DPOINT b;
+      b.x = f->line->pt0.x + k * f->line->offset.x;
+      b.y = f->line->pt0.y + k * f->line->offset.y;
+      if (c->count[i] > 1)
+        qsort (t, c->count[i], sizeof (double), cmp_double);
+      // a line through a vertex only, rounded, crosses it twice
+      for (j = 0; j + 1 < c->count[i]; j += 2)
+        if (t[j + 1] - t[j] > 1e-9 * (f->hmax - f->hmin)
+            && !segment_dashes (l, f->line, f->period, b, f->cs, f->sn, t[j],
+                                t[j + 1]))
+          return 0;
+    }
+  return 1;
+}
+
+/* The segments of a pattern line of a HATCH inside its rings, closed
+   polygons by the even-odd rule, in its OCS.  The line is the family of
+   parallel lines b(k) + t u, b(k) = pt0 + k offset and u at its angle,
+   already rotated and scaled by the HATCH.  A line at the height y of its
+   normal n crosses an edge from height h0 to h1 if y is in [min, max): a
+   vertex on the line counts once, a horizontal edge not.  The crossings,
+   sorted by t, give the parts inside, and the dashes of the line, its
+   pattern starting at b(k), give the segments.  Returns their number, two
+   points each in a malloc'ed array *segs, 0 for none, or -1 for more than
+   max. */
+int
+hatch_pattern_segments (const Dwg_HATCH_DefLine *line,
+                        BITCODE_2BD *const *rings, const BITCODE_BL *nums,
+                        const BITCODE_BL num_rings, const BITCODE_BL max,
+                        BITCODE_2DPOINT **segs)
+{
+  pattern_family f;
+  crossing_list c = { NULL, NULL, 0, 0, NULL, 0 };
+  segment_list l = { NULL, 0, 0, 0 };
+  int result;
+
+  *segs = NULL;
+  if (!rings || !nums
+      || !pattern_family_init (&f, line, rings, nums, num_rings))
+    return 0;
+  result = pattern_lines (&f, max);
+  if (result <= 0)
+    return result;
+  l.max = c.max = max;
+  // the crossings of each line: count them, then fill them in
+  c.count = (BITCODE_BL *)calloc (f.num, sizeof (BITCODE_BL));
+  c.first = (BITCODE_BL *)calloc ((size_t)f.num + 1, sizeof (BITCODE_BL));
+  if (!c.count || !c.first || !ring_crossings (&f, &c, rings, nums, num_rings))
+    result = -1;
+  else if (!c.total)
+    result = 0;
+  else if (!crossing_starts (&c, f.num))
+    result = -1;
+  else
+    {
+      ring_crossings (&f, &c, rings, nums, num_rings);
+      result = line_segments (&f, &c, &l) ? (int)l.num : -1;
+    }
+  free (c.count);
+  free (c.first);
+  free (c.ts);
+  if (result > 0)
+    *segs = l.pts;
+  else
+    free (l.pts);
+  return result;
+}

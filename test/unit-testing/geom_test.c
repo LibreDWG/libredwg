@@ -1013,6 +1013,111 @@ spiral_arc_tests (void)
     fail ("spiral_arc_to_bezier accepted NaN");
 }
 
+// A closed rectangle ring, the last point repeating the first
+static void
+rect_ring (BITCODE_2BD *pts, const double x0, const double y0, const double x1,
+           const double y1)
+{
+  pts[0].x = pts[3].x = pts[4].x = x0;
+  pts[1].x = pts[2].x = x1;
+  pts[0].y = pts[1].y = pts[4].y = y0;
+  pts[2].y = pts[3].y = y1;
+}
+
+static void
+check_pattern (const char *name, const Dwg_HATCH_DefLine *line,
+               BITCODE_2BD *const *rings, const BITCODE_BL *nums,
+               const BITCODE_BL num_rings, const int expect,
+               const double length, const double x_end)
+{
+  BITCODE_2DPOINT *segs = NULL;
+  const int n = hatch_pattern_segments (line, rings, nums, num_rings,
+                                        HATCH_PATTERN_MAX_SEGMENTS, &segs);
+  double len = 0.0;
+  int i;
+  for (i = 0; i < n; i++)
+    len += hypot (segs[2 * i + 1].x - segs[2 * i].x,
+                  segs[2 * i + 1].y - segs[2 * i].y);
+  if (n == expect && NEAR (len, length)
+      && (n <= 0 || NEAR (segs[2 * n - 1].x, x_end)))
+    ok ("hatch_pattern_segments %s", name);
+  else
+    fail ("hatch_pattern_segments %s: %d segments, length %g, end x %g", name,
+          n, len, n > 0 ? segs[2 * n - 1].x : 0.0);
+  free (segs);
+}
+
+static void
+hatch_pattern_tests (void)
+{
+  BITCODE_2BD square[5], outer[5], hole[5], strip[5];
+  BITCODE_2BD *rings[2];
+  BITCODE_BL nums[2] = { 5, 5 };
+  BITCODE_2DPOINT *segs = NULL;
+  double dash_gap[2] = { 2.0, -1.0 }, dot_gap[2] = { 0.0, -1.0 };
+  Dwg_HATCH_DefLine line;
+  memset (&line, 0, sizeof (line));
+  rect_ring (square, 0.0, 0.0, 1.0, 1.0);
+  rect_ring (outer, 0.0, 0.0, 4.0, 4.0);
+  rect_ring (hole, 1.0, 1.0, 3.0, 3.0);
+  rect_ring (strip, 0.0, 0.0, 10.0, 1.0);
+
+  // horizontal lines y = 0.125, 0.375, 0.625, 0.875 across the square
+  rings[0] = square;
+  line.pt0.y = 0.125;
+  line.offset.y = 0.25;
+  check_pattern ("horizontal", &line, rings, nums, 1, 4, 4.0, 1.0);
+  if (hatch_pattern_segments (&line, rings, nums, 1, 3, &segs) == -1 && !segs)
+    ok ("hatch_pattern_segments over max");
+  else
+    fail ("hatch_pattern_segments over max");
+  // ANSI31 at 45 degrees: the lines y - x = -0.5, 0, 0.5, the last from
+  // (0,0.5) to (0.5,1); those through the corners (1,0) and (0,1) have no
+  // length
+  line.angle = M_PI / 4;
+  line.pt0.y = 0.0;
+  line.offset.x = -0.25;
+  line.offset.y = 0.25;
+  check_pattern ("45 degrees", &line, rings, nums, 1, 3, 4.0 * M_SQRT1_2, 0.5);
+  // the line y = 2 across a square with a square hole: [0,1] and [3,4]
+  rings[0] = outer;
+  rings[1] = hole;
+  line.angle = 0.0;
+  line.pt0.y = 2.0;
+  line.offset.x = 0.0;
+  line.offset.y = 10.0;
+  check_pattern ("hole", &line, rings, nums, 2, 2, 2.0, 4.0);
+  // dashes of 2 and gaps of 1 on y = 0.5 of a 10 x 1 strip
+  rings[0] = strip;
+  line.pt0.y = 0.5;
+  line.num_dashes = 2;
+  line.dashes = dash_gap;
+  check_pattern ("dashes", &line, rings, nums, 1, 4, 7.0, 10.0);
+  // the pattern starts at x = -0.5: [0,1.5] [2.5,4.5] [5.5,7.5] [8.5,10]
+  line.pt0.x = -0.5;
+  check_pattern ("pattern start", &line, rings, nums, 1, 4, 7.0, 10.0);
+  // dots at x = 0, 1, ..., 10
+  line.pt0.x = 0.0;
+  line.dashes = dot_gap;
+  check_pattern ("dots", &line, rings, nums, 1, 11, 0.0, 10.0);
+  line.angle = (double)NAN;
+  check_pattern ("NaN angle", &line, rings, nums, 1, 0, 0.0, 0.0);
+  // a pattern start so far away that a period does not change t: the
+  // periods are counted, so it ends, with some or no segments
+  line.angle = 0.0;
+  line.pt0.x = 1e17;
+  line.dashes = dash_gap;
+  {
+    const int n = hatch_pattern_segments (&line, rings, nums, 1,
+                                          HATCH_PATTERN_MAX_SEGMENTS, &segs);
+    if (n >= 0 && n <= 10)
+      ok ("hatch_pattern_segments far pattern start");
+    else
+      fail ("hatch_pattern_segments far pattern start: %d segments", n);
+    free (segs);
+  }
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -1040,5 +1145,6 @@ main (int argc, char const *argv[])
   hatch_size_test ();
   hatch_cw_arc_test ();
   hatch_reject_tests ();
+  hatch_pattern_tests ();
   return failed;
 }

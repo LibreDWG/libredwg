@@ -179,6 +179,18 @@ EXPORT int hatch_edge_spline (const Dwg_HATCH_PathSeg *seg,
 // rel_tol times its size.  Returns the number of points, or 0.
 EXPORT int hatch_path_points (const Dwg_HATCH_Path *path, const double rel_tol,
                               BITCODE_2BD **pts) __nonnull ((1, 3));
+// The most segments of the pattern lines of a HATCH, by default
+#define HATCH_PATTERN_MAX_SEGMENTS 1000000
+// The segments of a pattern line of a HATCH inside its rings, closed
+// polygons by the even-odd rule, in its OCS, with the dashes of the line.
+// Returns their number, two points each in a malloc'ed array, 0 for none,
+// or -1 for more than max.
+EXPORT int hatch_pattern_segments (const Dwg_HATCH_DefLine *line,
+                                   BITCODE_2BD *const *rings,
+                                   const BITCODE_BL *nums,
+                                   const BITCODE_BL num_rings,
+                                   const BITCODE_BL max,
+                                   BITCODE_2DPOINT **segs) __nonnull ((1, 6));
 
 /* Fast V4 Spatial Geometry Transformations (Klein Four-Group V4 ≅ Z2 x Z2)
  * Note: V4 refers to the Klein 4-group integer matrix over the S12 lattice,
