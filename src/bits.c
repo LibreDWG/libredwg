@@ -1712,6 +1712,16 @@ bit_write_TF (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
         }
       return;
     }
+  /* dat->byte + length would wrap size_t (e.g. on 32-bit with a
+     32-bit length): the sum then passes the checks below and memcpy
+     writes far out of bounds. */
+  if (length > (size_t)-1 - dat->byte)
+    {
+      loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
+      LOG_ERROR ("TF overflow: byte %" PRIuSIZE " + length %" PRIuSIZE,
+                 dat->byte, length);
+      return;
+    }
   if (dat->byte + length > dat->size)
     bit_chain_alloc_size (dat, (dat->byte + length) - dat->size);
   if (dat->byte + length > dat->size)
@@ -1746,6 +1756,16 @@ bit_write_TFv (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
           for (size_t i = 0; i < length; i++)
             bit_write_RC (dat, 0);
         }
+      return;
+    }
+  /* dat->byte + length would wrap size_t (e.g. on 32-bit with a
+     32-bit length): the sum then passes the checks below and memcpy
+     writes far out of bounds. */
+  if (length > (size_t)-1 - dat->byte)
+    {
+      loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
+      LOG_ERROR ("TF overflow: byte %" PRIuSIZE " + length %" PRIuSIZE,
+                 dat->byte, length);
       return;
     }
   if (dat->byte + length > dat->size)
