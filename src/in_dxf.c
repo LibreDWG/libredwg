@@ -15003,7 +15003,8 @@ dxf_postprocess_SEQEND (Dwg_Object *restrict obj)
   // r12 and earlier: search for owner backwards
   if (!owner && !obj->tio.entity->ownerhandle)
     {
-      for (i = obj->index - 1; i > 0; i--)
+      // not before the first object
+      for (i = obj->index; i-- > 1;)
         {
           Dwg_Object *_o = &dwg->object[i];
           if (is_insert_polyline (_o->fixedtype))

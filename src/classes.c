@@ -4217,7 +4217,8 @@ in_postprocess_SEQEND (Dwg_Object *restrict obj, BITCODE_BL num_owned,
   if (dwg->header.from_version < R_13b1 && !owner
       && !obj->tio.entity->ownerhandle)
     {
-      for (BITCODE_BL i = obj->index - 1; i > 0; i--)
+      // not before the first object
+      for (BITCODE_BL i = obj->index; i-- > 1;)
         {
           Dwg_Object *_o = &dwg->object[i];
           if (is_insert_polyline (_o->fixedtype))
