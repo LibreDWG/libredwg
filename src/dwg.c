@@ -3453,6 +3453,15 @@ dwg_find_tablehandle (Dwg_Data *restrict dwg, const char *restrict name,
                                NULL);
       dwg_dynapi_entity_value (_obj, obj->name, "entries", &hdlv, NULL);
     }
+  // the two spaces are not in the entries
+  if (obj->fixedtype == DWG_TYPE_BLOCK_CONTROL)
+    {
+      const Dwg_Object_BLOCK_CONTROL *bc = obj->tio.object->tio.BLOCK_CONTROL;
+      if (bc->model_space && !strcasecmp (name, "*Model_Space"))
+        return bc->model_space;
+      if (bc->paper_space && !strcasecmp (name, "*Paper_Space"))
+        return bc->paper_space;
+    }
   if (!num_entries)
     return NULL;
   if (!hdlv)

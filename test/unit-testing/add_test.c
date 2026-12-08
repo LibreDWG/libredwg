@@ -6112,6 +6112,44 @@ test_hatch_many_paths (void)
 }
 #endif
 
+/* The model and paper space blocks are not in the entries of the block
+   table, but found by their names: for the block of an INSERT. */
+static int
+test_find_space_blocks (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *ctrl;
+  BITCODE_H ms, ps;
+
+  failed = 0;
+  if (!dwg)
+    {
+      fail ("find_space_blocks: no document");
+      return numfailed ();
+    }
+  ctrl = first_object (dwg, DWG_TYPE_BLOCK_CONTROL);
+  ms = dwg_find_tablehandle (dwg, "*Model_Space", "BLOCK");
+  ps = dwg_find_tablehandle (dwg, "*PAPER_SPACE", "BLOCK");
+  if (!ctrl || !ctrl->tio.object)
+    fail ("find_space_blocks: no BLOCK_CONTROL");
+  else
+    {
+      const Dwg_Object_BLOCK_CONTROL *bc = ctrl->tio.object->tio.BLOCK_CONTROL;
+      if (!bc->model_space || !bc->paper_space || ms != bc->model_space
+          || ps != bc->paper_space)
+        fail ("find_space_blocks: *Model_Space " FORMAT_RLLx
+              ", *Paper_Space " FORMAT_RLLx,
+              ms ? ms->absolute_ref : 0, ps ? ps->absolute_ref : 0);
+      else if (dwg_find_tablehandle (dwg, "*Paper_Space0", "BLOCK"))
+        fail ("find_space_blocks: found a *Paper_Space0");
+      else
+        ok ("find_space_blocks: both spaces are found by name");
+    }
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -6186,6 +6224,7 @@ main (int argc, char *argv[])
   error += test_dxf_fields_in_order ();
   error += test_dxf_proxy_entity_from_dxf ();
   error += test_dxf_geodata_class_version ();
+  error += test_find_space_blocks ();
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
   error += test_dxf_dropped_entity_names ();
