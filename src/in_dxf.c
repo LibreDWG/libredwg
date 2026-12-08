@@ -16233,6 +16233,39 @@ dxf_next_field_in_order (const Dwg_DYNAPI_field *restrict fields,
   return next;
 }
 
+// The layouts differ (GHSA-hh9f-2fpf-p5w6): the INSERT buffer must not be
+// reinterpreted as MINSERT. Move the fields to a fresh object.
+static Dwg_Entity_MINSERT *
+dxf_INSERT_to_MINSERT (Dwg_Object *restrict obj)
+{
+  Dwg_Entity_INSERT *ins = obj->tio.entity->tio.INSERT;
+  Dwg_Entity_MINSERT *mins
+      = (Dwg_Entity_MINSERT *)calloc (1, sizeof (Dwg_Entity_MINSERT));
+  if (!mins)
+    return NULL;
+  mins->parent = ins->parent;
+  mins->ins_pt = ins->ins_pt;
+  mins->scale_flag = ins->scale_flag;
+  mins->scale = ins->scale;
+  mins->rotation = ins->rotation;
+  mins->extrusion = ins->extrusion;
+  mins->has_attribs = ins->has_attribs;
+  mins->num_owned = ins->num_owned;
+  mins->num_cols = ins->num_cols;
+  mins->num_rows = ins->num_rows;
+  mins->col_spacing = ins->col_spacing;
+  mins->row_spacing = ins->row_spacing;
+  mins->block_header = ins->block_header;
+  mins->first_attrib = ins->first_attrib;
+  mins->last_attrib = ins->last_attrib;
+  mins->attribs = ins->attribs;
+  mins->seqend = ins->seqend;
+  free (ins->block_name);
+  free (ins);
+  obj->tio.entity->tio.MINSERT = mins;
+  return mins;
+}
+
 static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
     char *restrict name, char *restrict dxfname, Bit_Chain *restrict dat,
     Dwg_Data *restrict dwg, BITCODE_BL ctrl_id, BITCODE_BL *i_p)
@@ -17135,38 +17168,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else if (strEQc (obj->name, "INSERT")
                        && strEQc (subclass, "AcDbMInsertBlock"))
                 {
-                  Dwg_Entity_INSERT *ins = (Dwg_Entity_INSERT *)_obj;
-                  // The layouts differ (GHSA-hh9f-2fpf-p5w6): the INSERT
-                  // buffer must not be reinterpreted as MINSERT. Move the
-                  // fields to a fresh object.
-                  Dwg_Entity_MINSERT *mins = (Dwg_Entity_MINSERT *)calloc (
-                      1, sizeof (Dwg_Entity_MINSERT));
+                  Dwg_Entity_MINSERT *mins = dxf_INSERT_to_MINSERT (obj);
                   if (!mins)
                     {
                       LOG_ERROR ("Out of memory");
                       goto invalid_dxf;
                     }
                   UPGRADE_ENTITY (INSERT, MINSERT)
-                  mins->parent = ins->parent;
-                  mins->ins_pt = ins->ins_pt;
-                  mins->scale_flag = ins->scale_flag;
-                  mins->scale = ins->scale;
-                  mins->rotation = ins->rotation;
-                  mins->extrusion = ins->extrusion;
-                  mins->has_attribs = ins->has_attribs;
-                  mins->num_owned = ins->num_owned;
-                  mins->num_cols = ins->num_cols;
-                  mins->num_rows = ins->num_rows;
-                  mins->col_spacing = ins->col_spacing;
-                  mins->row_spacing = ins->row_spacing;
-                  mins->block_header = ins->block_header;
-                  mins->first_attrib = ins->first_attrib;
-                  mins->last_attrib = ins->last_attrib;
-                  mins->attribs = ins->attribs;
-                  mins->seqend = ins->seqend;
-                  free (ins->block_name);
-                  free (ins);
-                  obj->tio.entity->tio.MINSERT = mins;
                   _obj = (void *)mins;
                 }
 
@@ -21788,6 +21796,23 @@ end_object_loop:
         v->start_width = pl->start_width;
       if (!(vertex_widths & 2))
         v->end_width = pl->end_width;
+    }
+  // A preR13 DXF has no AcDbMInsertBlock subclass marker. There the rows
+  // or columns of an INSERT make it a MINSERT (GH #1637).
+  if (obj->fixedtype == DWG_TYPE_INSERT
+      && (obj->tio.entity->tio.INSERT->num_cols > 1
+          || obj->tio.entity->tio.INSERT->num_rows > 1))
+    {
+      Dwg_Entity_MINSERT *mins = dxf_INSERT_to_MINSERT (obj);
+      if (!mins)
+        {
+          LOG_ERROR ("Out of memory");
+          if (pair)
+            dxf_free_pair (pair);
+          goto fail;
+        }
+      UPGRADE_ENTITY (INSERT, MINSERT)
+      _obj = (void *)mins;
     }
   if (bin_f)
     dxf_reconcile_binary_size (_obj, obj->name, bin_f, bin_len);

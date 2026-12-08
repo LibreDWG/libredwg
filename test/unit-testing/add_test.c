@@ -77,11 +77,12 @@ num_objects (void *vents)
   return i;
 }
 
-/* DXF has no REPEAT/ENDREP. They are written as one arrayed INSERT. */
+/* DXF has no REPEAT/ENDREP. They are written as one arrayed INSERT, which
+   is imported as MINSERT. */
 static void
 test_repeat_array (Dwg_Object_Ref *restrict mspace_ref)
 {
-  Dwg_Entity_INSERT **ins = dwg_getall_INSERT (mspace_ref);
+  Dwg_Entity_MINSERT **ins = dwg_getall_MINSERT (mspace_ref);
   if (!ins || !ins[0] || ins[1])
     fail ("found no single arrayed INSERT for REPEAT");
   else if (ins[0]->num_cols == 2 && ins[0]->num_rows == 3
@@ -1412,6 +1413,89 @@ test_preR13_extrusion_opts (void)
   dwg_free (&dwg2);
   if (!numfailed ())
     ok ("preR13_extrusion_opts: the normals are kept");
+  return numfailed ();
+}
+
+/* GH #1637: a preR13 DXF has no AcDbMInsertBlock subclass marker. The rows
+   and columns of its INSERT make it a MINSERT. A preR13 DWG has them in
+   the INSERT. */
+static int
+test_dxf_preR13_minsert (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nBLOCKS\n"
+        "  0\nBLOCK\n  8\n0\n  2\nBLK\n 70\n     0\n 10\n0.0\n 20\n0.0\n"
+        " 30\n0.0\n  3\nBLK\n"
+        "  0\nLINE\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n10.0\n "
+        "21\n0.0\n"
+        " 31\n0.0\n"
+        "  0\nENDBLK\n  8\n0\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nINSERT\n  8\n0\n  2\nBLK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"
+        " 70\n     2\n 71\n     3\n 44\n100.0\n 45\n50.0\n"
+        "  0\nINSERT\n  8\n0\n  2\nBLK\n 10\n5.0\n 20\n5.0\n 30\n0.0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg2 = { 0 };
+  int inserts = 0, minserts = 0;
+  BITCODE_BL i;
+
+  failed = 0;
+  if (dxf_as_dwg ("preR13_minsert_2000", dxf, sizeof dxf - 1, R_2000, &dwg2)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg2.object[i];
+      if (obj->fixedtype == DWG_TYPE_INSERT)
+        inserts++;
+      else if (obj->fixedtype == DWG_TYPE_MINSERT)
+        {
+          Dwg_Entity_MINSERT *o = obj->tio.entity->tio.MINSERT;
+          minserts++;
+          if (o->num_cols != 2 || o->num_rows != 3 || o->col_spacing != 100.0
+              || o->row_spacing != 50.0)
+            fail ("preR13_minsert: r2000 MINSERT %u x %u, %g, %g",
+                  (unsigned)o->num_cols, (unsigned)o->num_rows, o->col_spacing,
+                  o->row_spacing);
+        }
+    }
+  dwg_free (&dwg2);
+  if (inserts != 1 || minserts != 1)
+    fail ("preR13_minsert: r2000 with %d INSERT and %d MINSERT, expected 1 "
+          "and 1",
+          inserts, minserts);
+
+  memset (&dwg2, 0, sizeof (dwg2));
+  inserts = minserts = 0;
+  if (dxf_as_dwg ("preR13_minsert_12", dxf, sizeof dxf - 1, R_12, &dwg2)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg2.object[i];
+      if (obj->fixedtype == DWG_TYPE_INSERT)
+        {
+          Dwg_Entity_INSERT *o = obj->tio.entity->tio.INSERT;
+          inserts++;
+          if (o->num_cols > 1)
+            {
+              minserts++;
+              if (o->num_cols != 2 || o->num_rows != 3
+                  || o->col_spacing != 100.0 || o->row_spacing != 50.0)
+                fail ("preR13_minsert: r12 INSERT %u x %u, %g, %g",
+                      (unsigned)o->num_cols, (unsigned)o->num_rows,
+                      o->col_spacing, o->row_spacing);
+            }
+        }
+    }
+  dwg_free (&dwg2);
+  if (inserts != 2 || minserts != 1)
+    fail ("preR13_minsert: r12 with %d INSERT, %d with columns, expected 2 "
+          "and 1",
+          inserts, minserts);
+  if (!numfailed ())
+    ok ("preR13_minsert: the rows and columns are kept");
   return numfailed ();
 }
 
@@ -5287,6 +5371,7 @@ main (int argc, char *argv[])
   error += test_preR13_dxf_blocks_to_r2000 ();
   error += test_preR13_default_extrusion ();
   error += test_preR13_extrusion_opts ();
+  error += test_dxf_preR13_minsert ();
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();

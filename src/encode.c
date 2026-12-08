@@ -5636,6 +5636,49 @@ encode_preR13_extrusion_opts (Dwg_Object *restrict obj)
     }
 }
 
+// preR13 has no MINSERT, its INSERT has the rows and columns. The layouts
+// differ: move the fields to a fresh INSERT.
+static int
+encode_preR13_MINSERT_to_INSERT (Dwg_Object *restrict obj)
+{
+  Dwg_Object_Entity *_ent = obj->tio.entity;
+  Dwg_Entity_MINSERT *mins = _ent->tio.MINSERT;
+  Dwg_Entity_INSERT *ins
+      = (Dwg_Entity_INSERT *)calloc (1, sizeof (Dwg_Entity_INSERT));
+  char *name = (obj->parent->opts & DWG_OPTS_INJSON) ? strdup ("INSERT")
+                                                     : (char *)"INSERT";
+  if (!ins || !name)
+    {
+      free (ins);
+      return DWG_ERR_OUTOFMEM;
+    }
+  ins->parent = mins->parent;
+  ins->ins_pt = mins->ins_pt;
+  ins->scale_flag = mins->scale_flag;
+  ins->scale = mins->scale;
+  ins->rotation = mins->rotation;
+  ins->extrusion = mins->extrusion;
+  ins->has_attribs = mins->has_attribs;
+  ins->num_owned = mins->num_owned;
+  ins->num_cols = mins->num_cols;
+  ins->num_rows = mins->num_rows;
+  ins->col_spacing = mins->col_spacing;
+  ins->row_spacing = mins->row_spacing;
+  ins->block_header = mins->block_header;
+  ins->first_attrib = mins->first_attrib;
+  ins->last_attrib = mins->last_attrib;
+  ins->attribs = mins->attribs;
+  ins->seqend = mins->seqend;
+  free (mins);
+  _ent->tio.INSERT = ins;
+  if (obj->parent->opts & DWG_OPTS_INJSON)
+    free (obj->name);
+  obj->name = name;
+  obj->type = obj->fixedtype = DWG_TYPE_INSERT;
+  LOG_TRACE ("change type to INSERT\n");
+  return 0;
+}
+
 // blocks might be mixed in-between normal entities. from BLOCK to ENDBLK
 // extras begin with a jump, until a jump back
 static BITCODE_RL
@@ -5955,6 +5998,16 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                     obj->name, obj->index);
           continue;
         }
+      if (obj->fixedtype == DWG_TYPE_MINSERT)
+        {
+          int err = encode_preR13_MINSERT_to_INSERT (obj);
+          if (err)
+            {
+              LOG_ERROR ("Out of memory");
+              *error |= err;
+              continue;
+            }
+        }
       LOG_INFO ("===========================\n"
                 "Entity %s, number: %d, Addr: %" PRIuSIZE " (0x%zx)\n",
                 obj->name, obj->index, obj->address, dat->byte);
@@ -6033,7 +6086,6 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                     break;
                   }
                 case DWG_TYPE_INSERT:
-                case DWG_TYPE_MINSERT:
                   {
                     Dwg_Entity_INSERT *_i = _ent->tio.INSERT;
                     if (_i->scale.x != 0.0 && _i->scale.x != 1.0)
