@@ -80,6 +80,8 @@ void dwg_downgrade_entity_material (Dwg_Data *restrict dwg,
                                     const BITCODE_BL oindex);
 void dwg_upgrade_MLINESTYLE (Dwg_Data *restrict dwg,
                              Dwg_Object_MLINESTYLE *restrict o);
+void dwg_convert_GEODATA (Dwg_Object_GEODATA *restrict o,
+                          const Dwg_Version_Type version);
 /* encode_acds.c: the r2013+ AcDs section, with the SAB data of the ACIS
    entities. No section if dat->byte stays 0. */
 int encode_acds (Dwg_Data *restrict dwg, Bit_Chain *restrict dat);

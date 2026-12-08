@@ -1344,6 +1344,37 @@ dwg_upgrade_MLINESTYLE (Dwg_Data *restrict dwg,
     }
 }
 
+/* The layout of a GEODATA follows the version written, not the object: class
+   version 1 until r2007 (by r2009), 2 for r2010 and 3 since r2013, in the
+   DWG and in the DXF. Set the class version, and the fields which only the
+   new layout has. Class version 1 has the north direction as angle, clockwise
+   from the y axis. */
+void
+dwg_convert_GEODATA (Dwg_Object_GEODATA *restrict o,
+                     const Dwg_Version_Type version)
+{
+  const BITCODE_BL class_version = version <= R_2007   ? 1
+                                   : version >= R_2013 ? 3
+                                                       : 2;
+  if (class_version == 1 && o->class_version != 1)
+    {
+      o->north_dir_angle_rad = atan2 (o->north_dir.x, o->north_dir.y);
+      o->north_dir_angle_deg = rad2deg (o->north_dir_angle_rad);
+      o->scale_vec.x = o->scale_vec.y = o->scale_vec.z = 1.0;
+      o->ref_pt2d.x = o->ref_pt.y;
+      o->ref_pt2d.y = o->ref_pt.x;
+      o->has_civil_data = 1;
+    }
+  else if (class_version != 1 && o->class_version == 1)
+    {
+      o->north_dir.x = sin (o->north_dir_angle_rad);
+      o->north_dir.y = cos (o->north_dir_angle_rad);
+      o->unit_scale_vert = o->unit_scale_horiz;
+      o->units_value_vert = o->units_value_horiz;
+    }
+  o->class_version = class_version;
+}
+
 /* Public add API, see dwg_add_POLYLINE_2D() in dwg_api.h. The layout of
    dwg_point_2d is that of BITCODE_2RD. */
 Dwg_Entity_POLYLINE_2D *

@@ -25,13 +25,13 @@
 DWG_OBJECT (GEODATA)
 
   SUBCLASS (AcDbGeoData)
+#if defined(IS_ENCODER) || defined(IS_DXF)
+  // The layout follows the version written: class version 1 for r2009, 2 for
+  // r2010 (default), 3 for r2013 (same as r2010)
+  dwg_convert_GEODATA (_obj, dat->version);
+#endif
   UNTIL (R_2007) // r2009, class_version 1 really
     {
-      // 1 for r2009, 2 for r2010 (default), 3 for r2013 (same as r2010)
-      ENCODER {
-        _obj->class_version = 1;
-        _obj->scale_vec.x = _obj->scale_vec.y = _obj->scale_vec.z = 1.0;
-      }
       FIELD_BL (class_version, 90);
       DXF { FIELD_BS (coord_type, 70); }
       FIELD_HANDLE (host_block, 4, 330);
@@ -42,8 +42,8 @@ DWG_OBJECT (GEODATA)
       FIELD_3BD (design_pt, 10);
       FIELD_3BD (obs_pt, 11);    // always 0,0,0
       FIELD_3BD (up_dir, 210);
-      // TODO compute if downgrading
-      FIELD_BD (north_dir_angle_deg, 52);
+      // in radians, clockwise from the y axis. The DXF has degrees
+      FIELD_BD (north_dir_angle_rad, 52);
       FIELD_3BD_1 (scale_vec, 43); // always 1,1,1
 
       FIELD_T (coord_system_def, 301); // & 303 if too long
@@ -54,10 +54,7 @@ DWG_OBJECT (GEODATA)
     }
   else // r2010+
     {
-      IF_ENCODE_FROM_EARLIER {
-        _obj->class_version = dat->version >= R_2013 ? 3 : 2;
-      }
-      FIELD_BL (class_version, 90); // TODO set by dwgversion 2 or 3
+      FIELD_BL (class_version, 90);
       FIELD_HANDLE (host_block, 4, 330);
       FIELD_BS (coord_type, 70); // 0 unknown, 1 local grid, 2 projected grid,
                                  // 3 geographic (defined by latitude/longitude) (default)
@@ -68,7 +65,6 @@ DWG_OBJECT (GEODATA)
       FIELD_BD (unit_scale_vert, 41);   // 0xffffffff
       FIELD_BL (units_value_vert, 92);  // vert_units
       FIELD_3BD (up_dir, 210);
-      // TODO compute if upgrading
       FIELD_2RD (north_dir, 12); // obsolete: 1,1
       // Civil3D fields:
       FIELD_BL (scale_est, 95); // None = 1 (default: ScaleEstMethodUnity),
@@ -90,8 +86,20 @@ DWG_OBJECT (GEODATA)
   VALUEOUTOFBOUNDS (num_geomesh_pts, 50000)
   REPEAT_N (FIELD_VALUE (num_geomesh_pts), geomesh_pts, Dwg_GEODATA_meshpt)
   REPEAT_BLOCK
-      SUB_FIELD_2RD (geomesh_pts[rcount1],source_pt, 13);
-      SUB_FIELD_2RD (geomesh_pts[rcount1],dest_pt, 14);
+#ifdef IS_DXF
+      // class version 1 has them at 12 and 13, so that the 14 of the civil
+      // data below is no mesh point
+      if (dat->version <= R_2007)
+        {
+          SUB_FIELD_2RD (geomesh_pts[rcount1],source_pt, 12);
+          SUB_FIELD_2RD (geomesh_pts[rcount1],dest_pt, 13);
+        }
+      else
+#endif
+        {
+          SUB_FIELD_2RD (geomesh_pts[rcount1],source_pt, 13);
+          SUB_FIELD_2RD (geomesh_pts[rcount1],dest_pt, 14);
+        }
   END_REPEAT_BLOCK
   END_REPEAT (geomesh_pts);
   FIELD_BL (num_geomesh_faces, 96);
@@ -106,9 +114,8 @@ DWG_OBJECT (GEODATA)
 
   UNTIL (R_2007) // r2009, class_version 1
     {
-      ENCODER {
-        _obj->ref_pt2d.x = _obj->ref_pt.y; _obj->ref_pt2d.y = _obj->ref_pt.x;
-      }
+      // Other writers have this block in the DXF also, only for this class
+      // version
       DXF { VALUE_TFF ("CIVIL3D_DATA_BEGIN", 3); }
       FIELD_B (has_civil_data, 0); // 1
       FIELD_B (obsolete_false, 292); // 0
@@ -116,11 +123,16 @@ DWG_OBJECT (GEODATA)
       FIELD_2RD (ref_pt2d, 15);
       FIELD_BL (unknown1, 93); // always 0
       FIELD_BL (unknown2, 94); // always 0
-      FIELD_B (unknown_b, 293); // 0
+      DXF { FIELD_B (unknown_b, 293); } // 0
       FIELD_2RD (zero1, 16);   // always origin (0,0)
       FIELD_2RD (zero2, 17);
-      FIELD_B (unknown_b, 0); // 0
-      FIELD_BD (north_dir_angle_deg, 54);
+      FIELD_B (unknown_b, 0); // 0. only this one in the DWG
+      // in degrees, not converted for the DXF
+      DXF { VALUE_RD (_obj->north_dir_angle_deg, 54); }
+      else
+        {
+          FIELD_BD (north_dir_angle_deg, 54);
+        }
       FIELD_BD (north_dir_angle_rad, 140);
       FIELD_BL (scale_est, 95);
       FIELD_BD (user_scale_factor, 141);

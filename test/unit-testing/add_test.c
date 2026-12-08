@@ -4186,6 +4186,195 @@ done:
   return numfailed ();
 }
 
+/* The text DXF of a new drawing of VERSION, with room for EXTRA more bytes.
+   To be freed. */
+static unsigned char *
+dxf_new_document (const Dwg_Version_Type version, const size_t extra,
+                  size_t *sizep)
+{
+  Dwg_Data *dwg = dwg_new_Document (version, 0, 0);
+  Bit_Chain dat = { 0 };
+  FILE *fh = tmpfile ();
+  unsigned char *buf = NULL;
+  long size = 0;
+
+  if (dwg && fh)
+    {
+      dat.fh = fh;
+      dat.from_version = dat.version = version;
+      dat.opts = dwg->opts;
+      if (dwg_write_dxf (&dat, dwg) < DWG_ERR_CRITICAL)
+        size = ftell (fh);
+    }
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  if (size > 0)
+    buf = (unsigned char *)calloc (1, (size_t)size + extra + 1);
+  if (buf)
+    {
+      rewind (fh);
+      if (fread (buf, 1, (size_t)size, fh) != (size_t)size)
+        {
+          free (buf);
+          buf = NULL;
+        }
+      *sizep = (size_t)size;
+    }
+  if (fh)
+    fclose (fh);
+  return buf;
+}
+
+/* Append TEXT to the SECTION of the text DXF in BUF, which has room for it.
+ */
+static int
+dxf_section_append (unsigned char *buf, size_t *sizep, const char *section,
+                    const char *text)
+{
+  const size_t len = strlen (text);
+  char *p = strstr ((char *)buf, section);
+
+  p = p ? strstr (p, "  0\r\nENDSEC") : NULL;
+  if (!p)
+    return 0;
+  memmove (p + len, p, *sizep - (size_t)(p - (char *)buf) + 1);
+  memcpy (p, text, len);
+  *sizep += len;
+  return 1;
+}
+
+/* GH #1635: a DXF until r2007 has the GEODATA in the layout of class version
+   1: the mesh points at 12 and 13, and the civil data after the faces, whose
+   14 is no mesh point. It needs the class version 1 at 90 then, and is read
+   back with the same mesh. */
+static int
+test_dxf_geodata_class_version (void)
+{
+  static const char klass[]
+      = "  0\r\nCLASS\r\n  1\r\nGEODATA\r\n  2\r\nAcDbGeoData\r\n  3\r\n"
+        "ObjectDBX Classes\r\n 90\r\n4095\r\n "
+        "91\r\n1\r\n280\r\n0\r\n281\r\n0\r\n";
+  static const char geodata[]
+      = "  0\r\nGEODATA\r\n  5\r\n2A0\r\n330\r\n0\r\n100\r\nAcDbGeoData\r\n"
+        " 90\r\n2\r\n330\r\n1F\r\n 70\r\n1\r\n 10\r\n1.0\r\n 20\r\n2.0\r\n"
+        " 30\r\n0.0\r\n 11\r\n100.0\r\n 21\r\n200.0\r\n 31\r\n0.0\r\n"
+        " 40\r\n1.0\r\n 91\r\n6\r\n 41\r\n1.0\r\n 92\r\n6\r\n"
+        "210\r\n0.0\r\n220\r\n0.0\r\n230\r\n1.0\r\n 12\r\n-0.6\r\n "
+        "22\r\n0.8\r\n"
+        " 95\r\n1\r\n141\r\n1.0\r\n294\r\n0\r\n142\r\n0.0\r\n143\r\n0.0\r\n"
+        "301\r\nCS\r\n302\r\nRSS\r\n305\r\n\r\n306\r\n\r\n307\r\n\r\n"
+        " 93\r\n2\r\n 13\r\n1.0\r\n 23\r\n2.0\r\n 14\r\n3.0\r\n 24\r\n4.0\r\n"
+        " 13\r\n5.0\r\n 23\r\n6.0\r\n 14\r\n7.0\r\n 24\r\n8.0\r\n"
+        " 96\r\n1\r\n 97\r\n0\r\n 98\r\n1\r\n 99\r\n0\r\n";
+  const int lvl = loglevel;
+  Dwg_Data dwg = { 0 }, dwg2 = { 0 };
+  Bit_Chain dat = { 0 }, out = { 0 };
+  Dwg_Object *obj;
+  Dwg_Object_GEODATA *o;
+  char code[128], line[128];
+  int error, in_geo = 0, civil = 0, version = 0, n[3] = { 0, 0, 0 };
+  long size = 0;
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  dat.chain = dxf_new_document (R_2010, sizeof (klass) + sizeof (geodata),
+                                &dat.size);
+  loglevel = lvl;
+  if (!dat.chain || !fh
+      || !dxf_section_append (dat.chain, &dat.size, "\nCLASSES\r\n", klass)
+      || !dxf_section_append (dat.chain, &dat.size, "\nOBJECTS\r\n", geodata))
+    {
+      fail ("dxf_geodata: cannot create drawing or file");
+      free (dat.chain);
+      return numfailed ();
+    }
+  error = dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  free (dat.chain);
+  obj = first_object (&dwg, DWG_TYPE_GEODATA);
+  o = obj && obj->tio.object ? obj->tio.object->tio.GEODATA : NULL;
+  if (error >= DWG_ERR_CRITICAL || !o)
+    fail ("dxf_geodata: not imported (error 0x%x)", error);
+  else if (o->ref_pt.x != 100.0 || o->ref_pt.y != 200.0
+           || o->north_dir.x != -0.6 || o->north_dir.y != 0.8
+           || o->num_geomesh_pts != 2)
+    fail ("dxf_geodata: ref_pt (%g, %g), north_dir (%g, %g), %u mesh points",
+          o->ref_pt.x, o->ref_pt.y, o->north_dir.x, o->north_dir.y,
+          (unsigned)o->num_geomesh_pts);
+  else
+    {
+      out.fh = fh;
+      out.from_version = dwg.header.from_version;
+      out.version = dwg.header.version = R_2000;
+      out.opts = dwg.opts;
+      error = dwg_write_dxf (&out, &dwg);
+      loglevel = lvl;
+      if (error >= DWG_ERR_CRITICAL)
+        fail ("dxf_geodata: dwg_write_dxf 0x%x", error);
+    }
+  dwg_free (&dwg);
+  loglevel = lvl;
+  size = ftell (fh);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (line, sizeof (line), fh))
+    {
+      const int c = atoi (code);
+      line[strcspn (line, "\r\n")] = '\0';
+      if (c == 0)
+        in_geo = !strcmp (line, "GEODATA");
+      else if (!in_geo)
+        continue;
+      else if (c == 90)
+        version = atoi (line);
+      else if (c == 3 && !strcmp (line, "CIVIL3D_DATA_BEGIN"))
+        civil = 1;
+      else if (!civil && c >= 12 && c <= 14)
+        n[c - 12]++;
+    }
+  if (!numfailed () && (version != 1 || n[0] != 2 || n[1] != 2 || n[2]))
+    fail ("dxf_geodata: class version %d with %d, %d, %d mesh points at 12, "
+          "13, 14, expected 1 with 2, 2, 0",
+          version, n[0], n[1], n[2]);
+  // and back
+  rewind (fh);
+  memset (&dat, 0, sizeof (dat));
+  dat.chain = size > 0 ? (unsigned char *)calloc (1, (size_t)size + 1) : NULL;
+  if (!numfailed () && dat.chain
+      && fread (dat.chain, 1, (size_t)size, fh) == (size_t)size)
+    {
+      dat.size = (size_t)size;
+      error = dwg_read_dxf (&dat, &dwg2);
+      loglevel = lvl;
+      obj = first_object (&dwg2, DWG_TYPE_GEODATA);
+      o = obj && obj->tio.object ? obj->tio.object->tio.GEODATA : NULL;
+      if (error >= DWG_ERR_CRITICAL || !o)
+        fail ("dxf_geodata: class version 1 not imported (error 0x%x)", error);
+      else if (o->class_version != 1 || o->num_geomesh_pts != 2
+               || !o->geomesh_pts || o->geomesh_pts[1].source_pt.x != 5.0
+               || o->geomesh_pts[1].dest_pt.y != 8.0
+               || o->num_geomesh_faces != 1)
+        fail ("dxf_geodata: class version %u with %u mesh points, %u faces",
+              (unsigned)o->class_version, (unsigned)o->num_geomesh_pts,
+              (unsigned)o->num_geomesh_faces);
+      else if (o->ref_pt.x != 100.0 || o->ref_pt2d.x != 200.0
+               || fabs (o->north_dir_angle_rad - atan2 (-0.6, 0.8)) > 1e-9)
+        fail ("dxf_geodata: ref_pt (%g, %g), ref_pt2d.x %g, north angle %g",
+              o->ref_pt.x, o->ref_pt.y, o->ref_pt2d.x, o->north_dir_angle_rad);
+      dwg_free (&dwg2);
+      loglevel = lvl;
+    }
+  else if (!numfailed ())
+    fail ("dxf_geodata: no DXF written");
+  free (dat.chain);
+  fclose (fh);
+  if (!numfailed ())
+    ok ("dxf_geodata: class version 1 until r2007");
+  return numfailed ();
+}
+
 /* $ANGBASE is in degrees in the DXF HEADER, in radians in the DWG header.
    ASCII and binary DXF share the header reader. */
 #  define ANGBASE_COMMENT                                                     \
@@ -5777,6 +5966,7 @@ main (int argc, char *argv[])
   error += test_dxf_proxy_from_dxf ("AC1032");
   error += test_dxf_fields_in_order ();
   error += test_dxf_proxy_entity_from_dxf ();
+  error += test_dxf_geodata_class_version ();
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
 #endif

@@ -6015,7 +6015,10 @@ add_MULTILEADER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 }
 
 // returns with pair if not found, or NULL on error.
-// only for geomesh_pts (num 93, 13, 14) and geomesh_faces (num 96, 97-99)
+// For geomesh_pts (num 93, 13, 14) and geomesh_faces (num 96, 97-99), and
+// for the layout of class version 1 (DXF until r2007): some fields have
+// other codes, the mesh points are at 12 and 13, and the civil data follow
+// the faces, from a marker at 3 to one at 4, with another 93 and 14.
 static Dxf_Pair *
 add_GEODATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
              Dxf_Pair *restrict pair)
@@ -6023,12 +6026,123 @@ add_GEODATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Data *dwg = obj->parent;
   Dwg_Object_GEODATA *o = obj->tio.object->tio.GEODATA;
   int i = -1;
+  int src = 13;       // the code of the source points
+  bool civil = false; // in the civil data
+
+// a field which only this layout has at this code, else search the field
+#  define GEODATA_FIELD(cond, field, val, fmt)                                \
+    if (!(cond))                                                              \
+      return pair;                                                            \
+    o->field = pair->value.val;                                               \
+    LOG_TRACE ("%s." #field " = " fmt " [%d]\n", obj->name, pair->value.val,  \
+               pair->code);                                                   \
+    break
+#  define CHK_geomesh_pts                                                     \
+    if (i < 0 || i >= (int)o->num_geomesh_pts || !o->geomesh_pts)             \
+      return NULL;                                                            \
+    assert (i >= 0 && i < (int)o->num_geomesh_pts)
 
   while (pair != NULL)
     {
+      const bool v1 = o->class_version == 1;
       switch (pair->code)
         {
+        case 42:
+          // Only class version 1 has it. Older versions wrote this layout
+          // with the class version of the source, and the mesh points at
+          // 13 and 14.
+          if (!v1)
+            {
+              o->class_version = 1;
+              o->ref_pt.x = o->unit_scale_horiz;
+              o->ref_pt.y = o->unit_scale_vert;
+            }
+          GEODATA_FIELD (1, ref_pt.z, d, "%f");
+        case 40:
+          GEODATA_FIELD (v1, ref_pt.x, d, "%f");
+        case 41:
+          GEODATA_FIELD (v1, ref_pt.y, d, "%f");
+        // the obs_pt, else the ref_pt. Not y and z of a ref_pt at 11, 12, 13
+        case 11:
+          if (v1)
+            {
+              GEODATA_FIELD (1, obs_pt.x, d, "%f");
+            }
+          GEODATA_FIELD (1, ref_pt.x, d, "%f");
+        case 21:
+          if (v1)
+            {
+              GEODATA_FIELD (1, obs_pt.y, d, "%f");
+            }
+          GEODATA_FIELD (1, ref_pt.y, d, "%f");
+        case 31:
+          if (v1)
+            {
+              GEODATA_FIELD (1, obs_pt.z, d, "%f");
+            }
+          GEODATA_FIELD (1, ref_pt.z, d, "%f");
+        case 43:
+          GEODATA_FIELD (1, scale_vec.x, d, "%f");
+        case 44:
+          GEODATA_FIELD (1, scale_vec.y, d, "%f");
+        case 45:
+          GEODATA_FIELD (1, scale_vec.z, d, "%f");
+        case 46:
+          GEODATA_FIELD (1, unit_scale_horiz, d, "%f");
+        case 52:
+          o->north_dir_angle_rad = deg2rad (pair->value.d);
+          LOG_TRACE ("%s.north_dir_angle_rad = %f [BD 52]\n", obj->name,
+                     o->north_dir_angle_rad);
+          break;
+        case 3:
+          if (!pair->value.s.ptr
+              || strNE (pair->value.s.ptr, "CIVIL3D_DATA_BEGIN"))
+            return pair;
+          civil = true;
+          o->has_civil_data = 1;
+          break;
+        case 4:
+          if (!civil)
+            return pair;
+          civil = false;
+          break;
+        case 292:
+          GEODATA_FIELD (civil, obsolete_false, i, "%d");
+        case 15:
+          GEODATA_FIELD (civil, ref_pt2d.x, d, "%f");
+        case 25:
+          GEODATA_FIELD (civil, ref_pt2d.y, d, "%f");
+        case 94:
+          GEODATA_FIELD (civil, unknown2, u, "%u");
+        case 293:
+          GEODATA_FIELD (civil, unknown_b, i, "%d");
+        case 16:
+          GEODATA_FIELD (civil, zero1.x, d, "%f");
+        case 26:
+          GEODATA_FIELD (civil, zero1.y, d, "%f");
+        case 17:
+          GEODATA_FIELD (civil, zero2.x, d, "%f");
+        case 27:
+          GEODATA_FIELD (civil, zero2.y, d, "%f");
+        case 54: // in degrees
+          GEODATA_FIELD (civil, north_dir_angle_deg, d, "%f");
+        case 140:
+          GEODATA_FIELD (civil, north_dir_angle_rad, d, "%f");
+        case 95:
+          GEODATA_FIELD (civil, scale_est, u, "%u");
+        case 141:
+          GEODATA_FIELD (civil, user_scale_factor, d, "%f");
+        case 294:
+          GEODATA_FIELD (civil, do_sea_level_corr, i, "%d");
+        case 142:
+          GEODATA_FIELD (civil, sea_level_elev, d, "%f");
+        case 143:
+          GEODATA_FIELD (civil, coord_proj_radius, d, "%f");
         case 93:
+          if (civil)
+            {
+              GEODATA_FIELD (1, unknown1, u, "%u");
+            }
           i = -1;
           free_GEODATA_geomesh_pts (o);
           o->num_geomesh_pts = pair->value.u;
@@ -6050,32 +6164,69 @@ add_GEODATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.num_geomesh_faces = %u [BL %d]\n", obj->name,
                      pair->value.u, pair->code);
           break;
-        case 13:
+        case 12:
+          if (!v1)
+            {
+              GEODATA_FIELD (1, north_dir.x, d, "%f");
+            }
+          src = 12;
           i++;
-#  define CHK_geomesh_pts                                                     \
-    if (i < 0 || i >= (int)o->num_geomesh_pts || !o->geomesh_pts)             \
-      return NULL;                                                            \
-    assert (i >= 0 && i < (int)o->num_geomesh_pts)
-
+          CHK_geomesh_pts;
+          o->geomesh_pts[i].source_pt.x = pair->value.d;
+          break;
+        case 22:
+          if (!v1)
+            {
+              GEODATA_FIELD (1, north_dir.y, d, "%f");
+            }
+          CHK_geomesh_pts;
+          o->geomesh_pts[i].source_pt.y = pair->value.d;
+          LOG_TRACE ("%s.geomesh_pts[%d] = (%f, %f) [2RD %d]\n", obj->name, i,
+                     o->geomesh_pts[i].source_pt.x, pair->value.d, 12);
+          break;
+        case 13:
+          if (src == 12)
+            {
+              CHK_geomesh_pts;
+              o->geomesh_pts[i].dest_pt.x = pair->value.d;
+              break;
+            }
+          i++;
           CHK_geomesh_pts;
           o->geomesh_pts[i].source_pt.x = pair->value.d;
           break;
         case 23:
           CHK_geomesh_pts;
+          if (src == 12)
+            {
+              o->geomesh_pts[i].dest_pt.y = pair->value.d;
+              LOG_TRACE ("%s.geomesh_pts[%d].dest_pt = (%f, %f) [2RD %d]\n",
+                         obj->name, i, o->geomesh_pts[i].dest_pt.x,
+                         pair->value.d, 13);
+              break;
+            }
           o->geomesh_pts[i].source_pt.y = pair->value.d;
           LOG_TRACE ("%s.geomesh_pts[%d] = (%f, %f) [2RD %d]\n", obj->name, i,
                      o->geomesh_pts[i].source_pt.x, pair->value.d, 13);
           break;
         case 14:
+          if (civil) // (y, x) of the ref_pt. also as 15
+            {
+              GEODATA_FIELD (1, ref_pt2d.x, d, "%f");
+            }
           CHK_geomesh_pts;
           o->geomesh_pts[i].dest_pt.x = pair->value.d;
           break;
         case 24:
+          if (civil)
+            {
+              GEODATA_FIELD (1, ref_pt2d.y, d, "%f");
+            }
           CHK_geomesh_pts;
           o->geomesh_pts[i].dest_pt.y = pair->value.d;
           LOG_TRACE ("%s.geomesh_pts[%d].dest_pt = (%f, %f) [2RD %d]\n",
                      obj->name, i, o->geomesh_pts[i].dest_pt.x, pair->value.d,
-                     13);
+                     14);
           break;
         case 97:
           i++;
@@ -6110,6 +6261,7 @@ add_GEODATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 }
 #  undef CHK_geomesh_pts
 #  undef CHK_geomesh_faces
+#  undef GEODATA_FIELD
 
 // read the DATATABLE columns (92 type, 2 name) with the cells of the column,
 // triggered on the first 92 within AcDbDataTable. A cell is 93 (long),
