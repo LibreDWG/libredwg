@@ -634,6 +634,30 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot close failure"
     fi
+    # 2000/PlotViewports.dxf is made with ezdxf, and checked with a PDF of
+    # AutoCAD: VIEWPORTs of the model space, scaled, twisted by 30 degrees
+    # without the frozen layer AXES, clipped by their window, and one off
+    # with only its border. 2013/gh44-error.dwg: a VIEWPORT at 1:65.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o PlotViewports.dwg \
+           "$DATADIR/2000/PlotViewports.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg PlotViewports.dwg >PlotViewports.svg 2>/dev/null
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh44-error.dwg" \
+            >dwgplot-viewport.svg 2>/dev/null
+        if grep -q 'matrix(0.60622 0.35 -0.35 0.60622 30 44) ' PlotViewports.svg &&
+           ! grep -q 'matrix(0.60622 0.35 -0.35 0.60622 30 44) .*stroke="lime"' PlotViewports.svg &&
+           grep -q 'translate(80,70) scale(2,2) " x1="42.5" y1="30" x2="97.5" y2="30" stroke="lime"' PlotViewports.svg &&
+           grep -q '<polygon points="124,50 160,50 160,90 124,90 " stroke="gray"' PlotViewports.svg &&
+           ! grep -q 'translate(117,55) ' PlotViewports.svg &&
+           grep -q 'translate(-306.75,160.69) scale(0.015385,0.015385) ' dwgplot-viewport.svg
+        then
+            rm -f PlotViewports.dwg PlotViewports.svg dwgplot-viewport.svg
+        else
+            i=$((i+1))
+            echo "dwgplot viewport failure"
+        fi
+    fi
 fi
 
 #run dwgread r11/ACEL10
