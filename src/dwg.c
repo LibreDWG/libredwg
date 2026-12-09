@@ -2182,8 +2182,12 @@ get_last_owned_block (const Dwg_Object *restrict hdr)
 
   if (1 || version >= R_13b1)
     {
-      if (_hdr->endblk_entity && _hdr->endblk_entity->obj)
-        return _hdr->endblk_entity->obj;
+      // not the cached obj: dwg->object might have been moved since
+      Dwg_Object *endblk = _hdr->endblk_entity && _hdr->endblk_entity->obj
+                               ? dwg_ref_object (dwg, _hdr->endblk_entity)
+                               : NULL;
+      if (endblk)
+        return endblk;
       else
         {
           Dwg_Object *obj = (Dwg_Object *)hdr;
@@ -2193,15 +2197,12 @@ get_last_owned_block (const Dwg_Object *restrict hdr)
             {
               if (!_hdr->endblk_entity)
                 {
+                  // registered, so that it is resolved again when the
+                  // objects are moved
                   _hdr->endblk_entity
-                      = (BITCODE_H)calloc (1, sizeof (Dwg_Object_Ref));
+                      = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
                   if (_hdr->endblk_entity)
-                    {
-                      _hdr->endblk_entity->obj = obj;
-                      _hdr->endblk_entity->handleref.value
-                          = _hdr->endblk_entity->absolute_ref
-                          = obj->handle.value;
-                    }
+                    _hdr->endblk_entity->obj = obj;
                 }
               else if (!_hdr->endblk_entity->obj)
                 _hdr->endblk_entity->obj = obj;
