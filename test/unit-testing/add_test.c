@@ -5935,6 +5935,64 @@ test_dxf_color_name_r2000 (void)
   return numfailed ();
 }
 
+/* An invalid CLASSES section ends the import, and the postponed names of the
+   HEADER with it. The second import would overwrite them. */
+static int
+test_dxf_classes_error (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n"
+        "  9\n$CLAYER\n  8\nL1\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nCLASSES\n  0\nXYZ\n  1\nfoo\n  0\nENDSEC\n"
+        "  0\nEOF\n";
+  Dwg_Data dwg1 = { 0 };
+  Dwg_Data dwg2 = { 0 };
+  int error1, error2;
+
+  failed = 0;
+  error1 = dxf_import_text (&dwg1, dxf, R_2000);
+  error2 = dxf_import_text (&dwg2, dxf, R_2000);
+  if (!(error1 & DWG_ERR_INVALIDDWG) || !(error2 & DWG_ERR_INVALIDDWG))
+    fail ("dxf_classes_error: errors 0x%x, 0x%x", error1, error2);
+  else
+    ok ("dxf_classes_error: invalid CLASSES");
+  dwg_free (&dwg1);
+  dwg_free (&dwg2);
+  return numfailed ();
+}
+
+/* A CLASSES section without a complete class has an allocated, not counted
+   class. dwg_add_class, called for the missing classes at the end of a DXF
+   without a HEADER, must not forget that array. */
+static int
+test_dxf_classes_incomplete (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nCLASSES\n  0\nCLASS\n  1\nACDBFOO\n  2\nAcDbFoo\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  BITCODE_BL i;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  for (i = 0; i < dwg.num_classes; i++)
+    {
+      const Dwg_Class *klass = &dwg.dwg_class[i];
+      if (!klass->dxfname || !klass->cppname || !klass->appname
+          || !strcmp (klass->dxfname, "ACDBFOO"))
+        {
+          fail ("dxf_classes_incomplete: class %u is not complete", i);
+          break;
+        }
+    }
+  if (!dwg.num_classes)
+    fail ("dxf_classes_incomplete: no missing class added");
+  else if (i == dwg.num_classes)
+    ok ("dxf_classes_incomplete: %u complete classes", dwg.num_classes);
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7766,6 +7824,8 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_classes_error ();
+  error += test_dxf_classes_incomplete ();
   error += test_dxf_color_name_r2000 ();
   error += test_dxf_dropped_entity_names ();
   error += test_dxf_block_no_block_header ();

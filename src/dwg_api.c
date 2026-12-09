@@ -29313,16 +29313,16 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
   /* calc. new number, no proxy, no is_zombie */
   BITCODE_BS i = dwg->num_classes;
   Dwg_Class *klass;
-  if (i == 0)
-    dwg->dwg_class = (Dwg_Class *)malloc (sizeof (Dwg_Class));
-  else
-    dwg->dwg_class
-        = (Dwg_Class *)realloc (dwg->dwg_class, (i + 1) * sizeof (Dwg_Class));
-  if (!dwg->dwg_class)
+  /* Also with i == 0: the importers may have allocated the first (not yet
+     counted) one. */
+  Dwg_Class *classes
+      = (Dwg_Class *)realloc (dwg->dwg_class, (i + 1) * sizeof (Dwg_Class));
+  if (!classes)
     {
       LOG_ERROR ("%s: Out of memory", __FUNCTION__);
       return -1;
     }
+  dwg->dwg_class = classes;
   klass = &dwg->dwg_class[i];
   memset (klass, 0, sizeof (Dwg_Class));
   klass->number = i + 500;

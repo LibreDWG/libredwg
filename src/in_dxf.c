@@ -1334,15 +1334,28 @@ new_array_hdls (uint32_t size)
   return hdls;
 }
 
+/* Frees the postponed names. NULL is fine, a repeated call too. */
 void
 free_array_hdls (array_hdls *hdls)
 {
+  if (!hdls)
+    return;
   for (uint32_t i = 0; i < hdls->nitems; i++)
     {
       free (hdls->items[i].field);
       free (hdls->items[i].name);
     }
   free (hdls);
+}
+
+/* All the postponed names of an import, on every exit of it. */
+static void
+dxf_free_hdls (void)
+{
+  free_array_hdls (header_hdls);
+  free_array_hdls (eed_hdls);
+  free_array_hdls (obj_hdls);
+  header_hdls = eed_hdls = obj_hdls = NULL;
 }
 
 /* Forgets the postponed names of a dropped object, the last one: its index
@@ -2503,7 +2516,7 @@ dxf_classes_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
   BITCODE_BL i;
   Dxf_Pair *pair = dxf_read_pair (dat);
-  Dwg_Class *klass;
+  Dwg_Class *klass, *classes;
   const int is_binary = dat->opts & DWG_OPTS_DXFB;
 
   while (pair)
@@ -2511,13 +2524,15 @@ dxf_classes_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       // add class (see decode)
       i = dwg->num_classes;
       // also with a repeated CLASSES section without a class so far
-      dwg->dwg_class = (Dwg_Class *)realloc (dwg->dwg_class,
-                                             (i + 1) * sizeof (Dwg_Class));
-      if (!dwg->dwg_class)
+      classes = (Dwg_Class *)realloc (dwg->dwg_class,
+                                      (i + 1) * sizeof (Dwg_Class));
+      if (!classes)
         {
           LOG_ERROR ("Out of memory");
+          dxf_free_pair (pair);
           return DWG_ERR_OUTOFMEM;
         }
+      dwg->dwg_class = classes;
     restart:
       klass = &dwg->dwg_class[i];
       memset (klass, 0, sizeof (Dwg_Class));
@@ -2538,7 +2553,7 @@ dxf_classes_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       else
         {
           LOG_ERROR ("2 CLASSES must be followed by 0 CLASS or ENDSEC");
-          DXF_RETURN_EOF (DWG_ERR_INVALIDDWG);
+          dxf_free_pair (pair);
           return DWG_ERR_INVALIDDWG;
         }
       klass->number = 500 + i;
@@ -24397,7 +24412,7 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               pair = NULL;
               error = dxf_classes_read (dat, dwg);
               if (error > DWG_ERR_CRITICAL)
-                return error;
+                goto error;
             }
           else if (strEQc (pair->value.s.ptr, "TABLES"))
             {
@@ -24514,9 +24529,7 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   dxf_resolve_entity_colors (dwg);
   LOG_HANDLE ("Resolving pointers from ObjectRef vector:\n");
   dwg_resolve_objectrefs_silent (dwg);
-  free_array_hdls (header_hdls);
-  free_array_hdls (eed_hdls);
-  free_array_hdls (obj_hdls);
+  dxf_free_hdls ();
   if (dwg->header.version <= R_2000
       && (dwg->header.from_version > R_2000 || (dwg->opts & DWG_OPTS_INDXF)))
     dwg_fixup_BLOCKS_entities (dwg);
@@ -24528,9 +24541,7 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
 error:
   dwg->dirty_refs = 0;
-  free_array_hdls (header_hdls);
-  free_array_hdls (eed_hdls);
-  free_array_hdls (obj_hdls);
+  dxf_free_hdls ();
   return error;
 }
 
