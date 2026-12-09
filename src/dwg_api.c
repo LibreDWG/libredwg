@@ -31586,7 +31586,7 @@ dwg_add_DBCOLOR (Dwg_Data *restrict dwg, const Dwg_Color *restrict color)
   char *book;
   char *name;
   char key[512];
-  if (dwg->header.version < R_2004 || !color
+  if (dwg->header.version < R_2004
       || (bit_empty_T (color->name) && bit_empty_T (color->book_name)))
     return NULL;
   {
