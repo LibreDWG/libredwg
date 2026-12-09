@@ -336,8 +336,9 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
       const BITCODE_RS icode = (BITCODE_RS)(code);                            \
       dxfb_write_rs (dat->fh, icode);                                         \
     }
+// an empty group before r13, as out_dxf.c. E.g. the LTYPE description
 #define FIELD_TV(nam, dxf)                                                    \
-  if (_obj->nam != NULL && dxf != 0)                                          \
+  if ((_obj->nam != NULL || dat->version < R_13b1) && dxf != 0)               \
     VALUE_T (_obj->nam, dxf)
 #define FIELD_TU(nam, dxf) FIELD_TV (nam, dxf)
 #define FIELD_T(nam, dxf)                                                     \
@@ -536,11 +537,14 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
         VALUE_RD (value, dxf);                                                \
       }                                                                       \
   }
+// before r13 by the type of the group: e.g. the 67 is an int16
 #define VALUE_RC(value, dxf)                                                  \
   {                                                                           \
     if (dxf)                                                                  \
       {                                                                       \
-        if ((dxf) >= 280 && (dxf) <= 289)                                      \
+        if (((dxf) >= 280 && (dxf) <= 289)                                    \
+            || (dat->version < R_13b1                                         \
+                && dwg_resbuf_value_type (dxf) == DWG_VT_INT16))              \
           {                                                                     \
             const BITCODE_RS _s = (BITCODE_RS)(BITCODE_RC)(value);            \
             GROUP (dxf);                                                        \
@@ -716,15 +720,29 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 #define VALUE_HANDLE_NAME(value, dxf, table)                                  \
   {                                                                           \
     Dwg_Object_Ref *ref = value;                                              \
-    if (ref && obj && obj->parent                                             \
-        && (!ref->obj || ref->obj->supertype != DWG_SUPERTYPE_OBJECT          \
-            || ref->obj->fixedtype != DWG_TYPE_##table))                      \
-      ref->obj = dwg_resolve_handle (obj->parent, ref->absolute_ref);         \
-    if (ref && ref->obj && ref->obj->supertype == DWG_SUPERTYPE_OBJECT        \
-        && ref->obj->fixedtype == DWG_TYPE_##table)                           \
-      VALUE_T (ref->obj->tio.object->tio.table->name, dxf)                    \
+    if (dat->version < R_13b1) /* as out_dxf.c */                             \
+      {                                                                       \
+        Dwg_Object *_o = ref ? dwg_ref_object ((Dwg_Data *)dwg, ref) : NULL;  \
+        if (_o && _o->supertype == DWG_SUPERTYPE_OBJECT                       \
+            && _o->fixedtype == DWG_TYPE_##table && _o->tio.object            \
+            && _o->tio.object->tio.table)                                     \
+          dxfb_preR13_record_name (dat, _o, _o->tio.object->tio.table->name,  \
+                                   dxf);                                      \
+        else                                                                  \
+          dxfb_preR13_index_name (dat, (Dwg_Data *)dwg, ref, #table, dxf);    \
+      }                                                                       \
     else                                                                      \
-      VALUE_TEXT (dxf == 8 ? "0" : "", dxf)                                 \
+      {                                                                       \
+        if (ref && obj && obj->parent                                         \
+            && (!ref->obj || ref->obj->supertype != DWG_SUPERTYPE_OBJECT      \
+                || ref->obj->fixedtype != DWG_TYPE_##table))                  \
+          ref->obj = dwg_resolve_handle (obj->parent, ref->absolute_ref);     \
+        if (ref && ref->obj && ref->obj->supertype == DWG_SUPERTYPE_OBJECT    \
+            && ref->obj->fixedtype == DWG_TYPE_##table)                       \
+          VALUE_T (ref->obj->tio.object->tio.table->name, dxf)                \
+        else                                                                  \
+          VALUE_TEXT (dxf == 8 ? "0" : "", dxf)                               \
+      }                                                                       \
   }
 #define FIELD_HANDLE_NAME(nam, dxf, table)                                    \
   VALUE_HANDLE_NAME (_obj->nam, dxf, table)
@@ -733,9 +751,39 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 #define HEADER_HANDLE_NAME(nam, dxf, table)                                   \
   HEADER_9 (nam);                                                             \
   VALUE_HANDLE_NAME (dwg->header_vars.nam, dxf, table)
-/* For binary DXF, empty names are acceptable (no "Empty Record name" error) */
+/* For binary DXF, empty names are acceptable (no "Empty Record name" error).
+   Not before r13: skipped there, as out_dxf.c does. */
 #define HEADER_HANDLE_NAME0(nam, dxf, table)                                  \
-  HEADER_HANDLE_NAME (nam, dxf, table)
+  if (dat->version < R_13b1)                                                  \
+    {                                                                         \
+      Dwg_Object_Ref *_ref0 = dwg->header_vars.nam;                           \
+      Dwg_Object *_o0 = _ref0 ? dwg_ref_object (dwg, _ref0) : NULL;           \
+      if (_o0 && _o0->supertype == DWG_SUPERTYPE_OBJECT                       \
+          && _o0->fixedtype == DWG_TYPE_##table && _o0->tio.object            \
+          && _o0->tio.object->tio.table)                                      \
+        {                                                                     \
+          if (!bit_empty_T (_o0->tio.object->tio.table->name))                \
+            {                                                                 \
+              HEADER_9 (nam);                                                 \
+              dxfb_cvt_tablerecord (dat, _o0,                                 \
+                                    _o0->tio.object->tio.table->name, dxf);   \
+            }                                                                 \
+        }                                                                     \
+      else                                                                    \
+        {                                                                     \
+          char *_n0 = dwg_handle_name (dwg, #table, _ref0);                   \
+          if (_n0 && *_n0)                                                    \
+            {                                                                 \
+              HEADER_9 (nam);                                                 \
+              VALUE_TEXT (_n0, dxf);                                          \
+            }                                                                 \
+          free (_n0);                                                         \
+        }                                                                     \
+    }                                                                         \
+  else                                                                        \
+    {                                                                         \
+      HEADER_HANDLE_NAME (nam, dxf, table);                                   \
+    }
 
 #define FIELD_BLL(nam, dxf)                                                   \
   {                                                                           \
@@ -1496,25 +1544,33 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, const BITCODE_T restrict s,
       VALUE_TEXT ("", dxf)
       return;
     }
-  if (dat->version == dat->from_version) // no conversion
+  if (dat->version < R_13b1) // a pre-r13 DXF, from any version as out_dxf.c
     {
-      VALUE_TEXT (name, dxf)
-    }
-  else if (dat->version < R_13b1 && dat->from_version >= R_13b1) // to older
-    {
-      if (strlen (name) < 10)
-        VALUE_TEXT (name, dxf)
-      else if (strEQc (name, "*Model_Space"))
+      static int gensym = 0;
+      if (!*name)
+        {
+          GROUP (dxf);
+          fprintf (dat->fh, "*U%i%c", gensym++, 0);
+        }
+      else if (strEQc (name, "$MODEL_SPACE") || strEQc (name, "*MODEL_SPACE")
+               || strEQc (name, "*Model_Space"))
         VALUE_TEXT ("$MODEL_SPACE", dxf)
-      else if (strEQc (name, "*Paper_Space"))
+      else if (strEQc (name, "$PAPER_SPACE") || strEQc (name, "*PAPER_SPACE")
+               || strEQc (name, "*Paper_Space"))
         VALUE_TEXT ("$PAPER_SPACE", dxf)
-      else if (!memcmp (name, "*Paper_Space", sizeof ("*Paper_Space") - 1))
+      else if (strlen (name) >= 12
+               && (!memcmp (name, "*Paper_Space", 12)
+                   || !memcmp (name, "$PAPER_SPACE", 12)))
         {
           GROUP (dxf);
           fprintf (dat->fh, "$PAPER_SPACE%s%c", &name[12], 0);
         }
       else
         VALUE_TEXT (name, dxf)
+    }
+  else if (dat->version == dat->from_version) // no conversion
+    {
+      VALUE_TEXT (name, dxf)
     }
   else if (dat->version
            >= R_13b1 /*&& dat->from_version < R_13b1*/) // to newer
@@ -1534,6 +1590,55 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, const BITCODE_T restrict s,
         VALUE_TEXT (name, dxf)
     }
   bit_free_T_utf8 (name, s);
+}
+
+/* The name of a table record in a pre-R13 DXF, as out_dxf.c writes it. An
+   anonymous block has its full name only in the BLOCK entity. */
+static void
+dxfb_preR13_record_name (Bit_Chain *restrict dat, const Dwg_Object *restrict o,
+                         BITCODE_T name, const int dxf)
+{
+  if (bit_empty_T (name))
+    {
+      VALUE_TEXT (dxf == 8 ? "0" : "", dxf)
+      return;
+    }
+  if (o->fixedtype == DWG_TYPE_BLOCK_HEADER
+      && o->tio.object->tio.BLOCK_HEADER->block_entity)
+    {
+      char *s = bit_T_to_utf8 (name);
+      const bool is_anon = s && *s == '*';
+      bit_free_T_utf8 (s, name);
+      if (is_anon)
+        {
+          const Dwg_Object *bl = dwg_ref_object (
+              o->parent, o->tio.object->tio.BLOCK_HEADER->block_entity);
+          if (bl && bl->fixedtype == DWG_TYPE_BLOCK && bl->tio.entity
+              && bl->tio.entity->tio.BLOCK && bl->tio.entity->tio.BLOCK->name)
+            name = bl->tio.entity->tio.BLOCK->name;
+        }
+    }
+  dxfb_cvt_tablerecord (dat, o, name, dxf);
+}
+
+/* Or of a ref which does not resolve: with a pre-R13 drawing by the index in
+   the table. */
+static void
+dxfb_preR13_index_name (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
+                        const BITCODE_H ref, const char *restrict table,
+                        const int dxf)
+{
+  char *name
+      = dat->from_version <= R_12 ? dwg_handle_name (dwg, table, ref) : NULL;
+  if (name && *name)
+    VALUE_TEXT (name, dxf)
+  else if (dxf == 8)
+    VALUE_TEXT ("0", dxf)
+  else if (dxf == 2 && dat->from_version <= R_12 && strEQc (table, "DIMSTYLE"))
+    VALUE_TEXT ("*UNNAMED", dxf)
+  else
+    VALUE_TEXT ("", dxf)
+  free (name);
 }
 
 #define START_OBJECT_HANDLE_STREAM
@@ -1769,6 +1874,78 @@ dwg_dxfb_variable_type (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   return DWG_ERR_UNHANDLEDCLASS;
 }
 
+/* The VERTEXes or ATTRIBs and the SEQEND of a POLYLINE or INSERT in a
+   pre-R13 DXF, as out_dxf.c: by the list of r2004+ if there is one, else by
+   the links from the first to the last. A pre-R13 drawing has neither, its
+   sub-entities follow the owner and are written by the caller. */
+static int
+dxfb_preR13_subentities (Bit_Chain *restrict dat,
+                         const Dwg_Object *restrict obj,
+                         const BITCODE_H *restrict list,
+                         const BITCODE_BL num_owned, const BITCODE_H first,
+                         const BITCODE_H last, const BITCODE_H seqend,
+                         int *restrict i)
+{
+  int error = 0;
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object *o;
+  if (num_owned && list)
+    {
+      for (BITCODE_BL j = 0; j < num_owned; j++)
+        {
+          o = list[j] ? dwg_ref_object (dwg, list[j]) : NULL;
+          if (o && is_attrib_vertex (o->fixedtype))
+            {
+              int k = (int)o->index;
+              error |= dwg_dxfb_object (dat, o, &k);
+            }
+        }
+      *i = *i + num_owned + 1;
+    }
+  else
+    {
+      Dwg_Object *last_obj = last ? dwg_ref_object (dwg, last) : NULL;
+      o = first ? dwg_ref_object (dwg, first) : NULL;
+      if (!o || !last_obj)
+        return 0;
+      for (BITCODE_BL n = 0; n < dwg->num_objects; n++)
+        {
+          const Dwg_Object_Entity *ent
+              = o->supertype == DWG_SUPERTYPE_ENTITY ? o->tio.entity : NULL;
+          Dwg_Object *next = NULL;
+          if (o->fixedtype == DWG_TYPE_SEQEND)
+            break;
+          if (is_attrib_vertex (o->fixedtype))
+            {
+              int k = (int)o->index;
+              error |= dwg_dxfb_object (dat, o, &k);
+            }
+          *i = *i + 1;
+          if (o == last_obj)
+            break;
+          if (ent && !ent->nolinks && ent->next_entity
+              && ent->next_entity->absolute_ref)
+            next = dwg_resolve_handle (dwg, ent->next_entity->absolute_ref);
+          if (!next)
+            next = dwg_next_object (o);
+          if (!next)
+            {
+              error |= DWG_ERR_INVALIDHANDLE;
+              break;
+            }
+          o = next;
+        }
+      *i = *i + 1;
+    }
+  o = seqend ? dwg_ref_object (dwg, seqend) : NULL;
+  if (o && o->fixedtype == DWG_TYPE_SEQEND)
+    {
+      int k = (int)o->index;
+      error |= dwg_dxfb_object (dat, o, &k);
+    }
+  return error;
+}
+
 /* process unsorted vertices */
 #  define decl_dxfb_process_VERTEX(token)                                       \
   static int dxfb_process_VERTEX_##token (Bit_Chain *restrict dat,            \
@@ -1781,6 +1958,10 @@ dwg_dxfb_variable_type (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
     const int chain                                                           \
         = dat->version >= R_13b1 && dat->version <= R_2000                    \
           && _obj->first_vertex && _obj->last_vertex;                         \
+    if (dat->version < R_13b1)                                                \
+      return dxfb_preR13_subentities (dat, obj, _obj->vertex,                 \
+                                      _obj->num_owned, _obj->first_vertex,    \
+                                      _obj->last_vertex, _obj->seqend, i);    \
                                                                               \
     if (chain)                                                                \
     {                                                                         \
@@ -1858,6 +2039,10 @@ decl_dxfb_process_VERTEX (PFACE)
           && _obj->last_attrib;                                               \
     if (!_obj->has_attribs)                                                   \
       return 0;                                                               \
+    if (dat->version < R_13b1)                                                \
+      return dxfb_preR13_subentities (dat, obj, _obj->attribs,                \
+                                      _obj->num_owned, _obj->first_attrib,    \
+                                      _obj->last_attrib, _obj->seqend, i);    \
                                                                               \
     if (chain)                                                                \
     {                                                                         \
@@ -1946,6 +2131,10 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
       return 0;
     }
 
+  // no deleted entities of a pre-R13 drawing, as out_dxf.c
+  if (dat->version < R_13b1 && obj->supertype == DWG_SUPERTYPE_ENTITY
+      && obj->type > 127)
+    return 0;
   switch (type)
     {
     case DWG_TYPE_TEXT:
@@ -1958,6 +2147,8 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
       LOG_WARN ("stale %s subentity", obj->dxfname);
       return 0; // dwg_dxfb_ENDBLK(dat, obj);
     case DWG_TYPE_SEQEND:
+      if (dat->version < R_13b1) // as out_dxf.c
+        return dwg_dxfb_SEQEND (dat, obj);
       LOG_WARN ("stale %s subentity", obj->dxfname);
       return 0; // dwg_dxfb_SEQEND(dat, obj);
 
@@ -2263,6 +2454,42 @@ dxfb_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   return 0;
 }
 
+/* The number of the records of a table which are written to a pre-R13 DXF,
+   as out_dxf.c: only the valid entries, and no STYLE without a name. */
+static BITCODE_BL
+dxfb_preR13_num_entries (Dwg_Data *restrict dwg, const BITCODE_H *entries,
+                         const BITCODE_BL num_entries,
+                         const Dwg_Object_Type type)
+{
+  BITCODE_BL n = 0;
+  for (BITCODE_BL i = 0; entries && i < num_entries; i++)
+    {
+      const Dwg_Object *obj
+          = entries[i] ? dwg_ref_object (dwg, entries[i]) : NULL;
+      if (!obj || obj->type != type || !obj->tio.object)
+        continue;
+      if (type == DWG_TYPE_STYLE && obj->tio.object->tio.STYLE
+          && obj->tio.object->tio.STYLE->name
+          && bit_empty_T (obj->tio.object->tio.STYLE->name))
+        continue;
+      n++;
+    }
+  return n;
+}
+
+// The CONTROL of a table, before r13 with the number of the written records
+#  define TABLE_CONTROL(token)                                                  \
+  {                                                                           \
+    const BITCODE_BL _num_entries = _ctrl->num_entries;                       \
+    PRE (R_13b1)                                                              \
+    {                                                                         \
+      _ctrl->num_entries = dxfb_preR13_num_entries (                          \
+          dwg, _ctrl->entries, _num_entries, DWG_TYPE_##token);               \
+    }                                                                         \
+    error |= dwg_dxfb_##token##_CONTROL (dat, ctrl);                          \
+    _ctrl->num_entries = _num_entries;                                        \
+  }
+
 static int
 dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
@@ -2280,7 +2507,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         TABLE (VPORT);
         // add handle 5 here at first
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_VPORT_CONTROL (dat, ctrl);
+        TABLE_CONTROL (VPORT);
         // TODO how far back can DXF read 1000?
         if (dat->version >= R_13b1 && dat->version != dat->from_version
             && dat->from_version >= R_2000)
@@ -2315,16 +2542,19 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         Dwg_Object_LTYPE_CONTROL *_ctrl = ctrl->tio.object->tio.LTYPE_CONTROL;
         TABLE (LTYPE);
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_LTYPE_CONTROL (dat, ctrl);
+        TABLE_CONTROL (LTYPE);
         // first the 2 builtin ltypes: ByBlock, ByLayer
-        if ((obj = dwg_ref_object (dwg, dwg->header_vars.LTYPE_BYBLOCK)))
-          {
-            dwg_dxfb_LTYPE (dat, obj);
-          }
-        if ((obj = dwg_ref_object (dwg, dwg->header_vars.LTYPE_BYLAYER)))
-          {
-            error |= dwg_dxfb_LTYPE (dat, obj);
-          }
+        SINCE (R_12)
+        {
+          if ((obj = dwg_ref_object (dwg, dwg->header_vars.LTYPE_BYBLOCK)))
+            {
+              dwg_dxfb_LTYPE (dat, obj);
+            }
+          if ((obj = dwg_ref_object (dwg, dwg->header_vars.LTYPE_BYLAYER)))
+            {
+              error |= dwg_dxfb_LTYPE (dat, obj);
+            }
+        }
         // here LTYPE_CONTINUOUS is already included
         for (i = 0; i < _ctrl->num_entries; i++)
           {
@@ -2349,7 +2579,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         Dwg_Object_LAYER_CONTROL *_ctrl = ctrl->tio.object->tio.LAYER_CONTROL;
         TABLE (LAYER);
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_LAYER_CONTROL (dat, ctrl);
+        TABLE_CONTROL (LAYER);
         for (i = 0; i < _ctrl->num_entries; i++)
           {
             if (!_ctrl->entries)
@@ -2375,7 +2605,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         Dwg_Object_STYLE_CONTROL *_ctrl = ctrl->tio.object->tio.STYLE_CONTROL;
         TABLE (STYLE);
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_STYLE_CONTROL (dat, ctrl);
+        TABLE_CONTROL (STYLE);
         for (i = 0; i < _ctrl->num_entries; i++)
           {
             if (!_ctrl->entries)
@@ -2385,6 +2615,14 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
             if (obj && obj->type == DWG_TYPE_STYLE)
               {
+                // no empty record names before r13 (shape xrefs), as
+                // out_dxf.c
+                PRE (R_13b1)
+                {
+                  Dwg_Object_STYLE *_style = obj->tio.object->tio.STYLE;
+                  if (_style->name && bit_empty_T (_style->name))
+                    continue;
+                }
                 error |= dwg_dxfb_STYLE (dat, obj);
               }
           }
@@ -2399,7 +2637,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         Dwg_Object_VIEW_CONTROL *_ctrl = ctrl->tio.object->tio.VIEW_CONTROL;
         TABLE (VIEW);
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_VIEW_CONTROL (dat, ctrl);
+        TABLE_CONTROL (VIEW);
         for (i = 0; i < _ctrl->num_entries; i++)
           {
             if (!_ctrl->entries)
@@ -2422,7 +2660,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         Dwg_Object_UCS_CONTROL *_ctrl = ctrl->tio.object->tio.UCS_CONTROL;
         TABLE (UCS);
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_UCS_CONTROL (dat, ctrl);
+        TABLE_CONTROL (UCS);
         for (i = 0; i < _ctrl->num_entries; i++)
           {
             if (!_ctrl->entries)
@@ -2447,7 +2685,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         Dwg_Object_APPID_CONTROL *_ctrl = ctrl->tio.object->tio.APPID_CONTROL;
         TABLE (APPID);
         COMMON_TABLE_CONTROL_FLAGS;
-        error |= dwg_dxfb_APPID_CONTROL (dat, ctrl);
+        TABLE_CONTROL (APPID);
         for (i = 0; i < _ctrl->num_entries; i++)
           {
             if (!_ctrl->entries)
@@ -2473,7 +2711,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             = ctrl->tio.object->tio.DIMSTYLE_CONTROL;
         TABLE (DIMSTYLE);
         COMMON_TABLE_CONTROL_FLAGS;
-        dwg_dxfb_DIMSTYLE_CONTROL (dat, ctrl);
+        TABLE_CONTROL (DIMSTYLE);
         // ignoring morehandles
         for (i = 0; i < _ctrl->num_entries; i++)
           {
@@ -2519,7 +2757,7 @@ dxfb_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           ENDTAB ();
         }
     }
-  SINCE (R_12)
+  SINCE (R_13b1)
   {
     Dwg_Object *ctrl, *obj;
     Dwg_Object_BLOCK_CONTROL *_ctrl = dwg_block_control (dwg);
@@ -2665,18 +2903,59 @@ dxfb_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
     obj = NULL;
   else
     obj = get_first_owned_entity (hdr); // first_entity
-  while (obj)
+  if (dat->version < R_13b1 && obj)
     {
-      if (obj->supertype == DWG_SUPERTYPE_ENTITY
-          && obj->fixedtype != DWG_TYPE_ENDBLK && obj->tio.entity != NULL
-          && (obj->tio.entity->entmode != 2
-              || (obj->tio.entity->ownerhandle != NULL
-                  && obj->tio.entity->ownerhandle->absolute_ref != mspace_ref
-                  && obj->tio.entity->ownerhandle->absolute_ref
-                         != pspace_ref)))
-        error |= dwg_dxfb_object (dat, obj, i);
-      obj = get_next_owned_block_entity (hdr, obj); // until last_entity
+      // Pre-R13, as out_dxf.c: SEQEND/VERTEX are not in _hdr->entities[].
+      // Iterate the objects, and with each POLYLINE/INSERT directly owned by
+      // this block also write its trailing VERTEX/ATTRIB/SEQEND children.
+      const BITCODE_RLL hdr_ref = hdr->handle.value;
+      for (int j = 0; (BITCODE_BL)j < dwg->num_objects; j++)
+        {
+          Dwg_Object *o = &dwg->object[j];
+          Dwg_Object_Ref *ohdl;
+          if (o->supertype != DWG_SUPERTYPE_ENTITY || !o->tio.entity)
+            continue;
+          if (o->fixedtype == DWG_TYPE_BLOCK
+              || o->fixedtype == DWG_TYPE_ENDBLK)
+            continue;
+          ohdl = o->tio.entity->ownerhandle;
+          if (!ohdl || !ohdl->absolute_ref || ohdl->absolute_ref != hdr_ref)
+            continue;
+          {
+            // the POLYLINE and INSERT of a r13+ drawing write their
+            // sub-entities and advance the index
+            int k = j;
+            error |= dwg_dxfb_object (dat, o, &k);
+          }
+          if (dat->from_version < R_13b1 && is_insert_polyline (o->fixedtype))
+            {
+              int k = j + 1;
+              while ((BITCODE_BL)k < dwg->num_objects)
+                {
+                  Dwg_Object *child = &dwg->object[k];
+                  if (!is_attrib_vertex (child->fixedtype)
+                      && child->fixedtype != DWG_TYPE_SEQEND)
+                    break;
+                  error |= dwg_dxfb_object (dat, child, &k);
+                  j = k; // advance past the written children
+                  k++;
+                }
+            }
+        }
     }
+  else
+    while (obj)
+      {
+        if (obj->supertype == DWG_SUPERTYPE_ENTITY
+            && obj->fixedtype != DWG_TYPE_ENDBLK && obj->tio.entity != NULL
+            && (obj->tio.entity->entmode != 2
+                || (obj->tio.entity->ownerhandle != NULL
+                    && obj->tio.entity->ownerhandle->absolute_ref != mspace_ref
+                    && obj->tio.entity->ownerhandle->absolute_ref
+                           != pspace_ref)))
+          error |= dwg_dxfb_object (dat, obj, i);
+        obj = get_next_owned_block_entity (hdr, obj); // until last_entity
+      }
   endblk = get_last_owned_block (hdr);
   if (endblk)
     error |= dwg_dxfb_ENDBLK (dat, endblk);
@@ -2755,23 +3034,100 @@ dxfb_entities_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     return DWG_ERR_INVALIDDWG;
 
   SECTION (ENTITIES);
-  // First mspace
-  obj = get_first_owned_entity (ms); // first_entity or entities[0]
-  while (obj)
+  if (dat->from_version < R_13b1 && dat->version < R_13b1)
     {
-      int i = obj->index;
-      error |= dwg_dxfb_object (dat, obj, &i);
-      obj = get_next_owned_block_entity (ms, obj); // until last_entity
+      // Pre-R13, as out_dxf.c: all objects in file order. SEQEND and VERTEX
+      // are not in _hdr->entities[], their owner is the INSERT/POLYLINE.
+      const BITCODE_RLL ms_ref = ms->handle.value;
+      const BITCODE_RLL ps_ref = ps ? ps->handle.value : 0;
+      for (int i = 0; (BITCODE_BL)i < dwg->num_objects; i++)
+        {
+          Dwg_Object *o = &dwg->object[i];
+          Dwg_Object_Ref *ohdl;
+          if (o->supertype != DWG_SUPERTYPE_ENTITY || !o->tio.entity)
+            continue;
+          // a JUMP is no entity, only a marker of the R11 entity sections
+          if (o->fixedtype == DWG_TYPE_BLOCK || o->fixedtype == DWG_TYPE_ENDBLK
+              || o->fixedtype == DWG_TYPE_JUMP)
+            continue;
+          ohdl = o->tio.entity->ownerhandle;
+          if (!ohdl || !ohdl->absolute_ref)
+            {
+              // VERTEX/SEQEND/ATTRIB have no owner in pre-R13 files. They go
+              // where the previous POLYLINE or INSERT goes: not into
+              // ENTITIES with a block entity.
+              if (is_attrib_vertex (o->fixedtype)
+                  || o->fixedtype == DWG_TYPE_SEQEND)
+                {
+                  Dwg_Object *parent = NULL;
+                  for (int k = i - 1; k >= 0; k--)
+                    {
+                      if (is_insert_polyline (dwg->object[k].fixedtype))
+                        {
+                          parent = &dwg->object[k];
+                          break;
+                        }
+                    }
+                  if (parent && parent->tio.entity)
+                    {
+                      Dwg_Object_Ref *phdl = parent->tio.entity->ownerhandle;
+                      if (phdl && phdl->absolute_ref
+                          && phdl->absolute_ref != ms_ref
+                          && phdl->absolute_ref != ps_ref)
+                        continue; // owned by a block
+                      if (!phdl || !phdl->absolute_ref)
+                        {
+                          // ownerless parent: mspace/pspace only
+                          const BITCODE_RC em = parent->tio.entity->entmode;
+                          if (em != 1 && em != 2)
+                            continue;
+                        }
+                    }
+                }
+              error |= dwg_dxfb_object (dat, o, &i); // assume ms
+              continue;
+            }
+          if (ohdl->absolute_ref == ms_ref || ohdl->absolute_ref == ps_ref)
+            {
+              error |= dwg_dxfb_object (dat, o, &i); // directly in ms/ps
+              continue;
+            }
+          // a sub-entity of an INSERT/POLYLINE in ms/ps
+          {
+            Dwg_Object *owner_obj
+                = dwg_resolve_handle (dwg, ohdl->absolute_ref);
+            if (owner_obj && owner_obj->supertype == DWG_SUPERTYPE_ENTITY
+                && owner_obj->tio.entity)
+              {
+                ohdl = owner_obj->tio.entity->ownerhandle;
+                if (ohdl
+                    && (ohdl->absolute_ref == ms_ref
+                        || ohdl->absolute_ref == ps_ref))
+                  error |= dwg_dxfb_object (dat, o, &i);
+              }
+          }
+        }
     }
-  // Then all pspace entities. just filter out other BLOCKS entities
-  if (ps)
+  else
     {
-      obj = get_first_owned_entity (ps);
+      // First mspace
+      obj = get_first_owned_entity (ms); // first_entity or entities[0]
       while (obj)
         {
           int i = obj->index;
           error |= dwg_dxfb_object (dat, obj, &i);
-          obj = get_next_owned_block_entity (ps, obj);
+          obj = get_next_owned_block_entity (ms, obj); // until last_entity
+        }
+      // Then all pspace entities. just filter out other BLOCKS entities
+      if (ps)
+        {
+          obj = get_first_owned_entity (ps);
+          while (obj)
+            {
+              int i = obj->index;
+              error |= dwg_dxfb_object (dat, obj, &i);
+              obj = get_next_owned_block_entity (ps, obj);
+            }
         }
     }
   ENDSEC ();

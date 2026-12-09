@@ -389,8 +389,9 @@ DWG_ENTITY (ATTRIB)
 
   SUBCLASS (AcDbAttribute);
   DXF {
-    // the tag and flags of a pre-R13 ATTRIB are already written
-    if (!DXF_PRE_R13_FROM_LATER) {
+    // the tag and flags of a pre-R13 ATTRIB are already written, also from
+    // a pre-R13 drawing
+    SINCE (R_13b1) {
       SINCE (R_2010b) {
         FIELD_RC (is_locked_in_block, 280);
       }
@@ -628,8 +629,9 @@ DWG_ENTITY (ATTDEF)
 
   SUBCLASS (AcDbAttributeDefinition);
   DXF {
-    // the prompt, tag and flags of a pre-R13 ATTDEF are already written
-    if (!DXF_PRE_R13_FROM_LATER) {
+    // the prompt, tag and flags of a pre-R13 ATTDEF are already written,
+    // also from a pre-R13 drawing
+    SINCE (R_13b1) {
       VALUE_RC (0, 280); // 0 = 2010+ (class_version)
       FIELD_T (prompt, 3);
       FIELD_T (tag, 2);
@@ -2515,7 +2517,7 @@ DWG_ENTITY (VIEWPORT)
     }
   }
 #ifdef IS_DXF
-  if (!DXF_PRE_R13_FROM_LATER) {
+  if (dat->version >= R_13b1) {
     FIELD_HANDLE (visualstyle, 5, 348);
   }
   else if (dat->from_version >= R_2000b) {

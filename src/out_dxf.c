@@ -3641,6 +3641,10 @@ decl_dxf_process_VERTEX (PFACE)
         Dwg_Object *last_attrib                                               \
             = _obj->last_attrib ? _obj->last_attrib->obj : NULL;              \
         Dwg_Object *o = _obj->first_attrib ? _obj->first_attrib->obj : NULL;  \
+        /* the ATTRIBs of a pre-R13 drawing follow the INSERT without        \
+           links, the caller writes them. Skipping one lost the first. */    \
+        if ((!o || !last_attrib) && dat->from_version < R_13b1)               \
+          return 0;                                                           \
         if (!o || !last_attrib)                                               \
           {                                                                   \
             error |= DWG_ERR_INVALIDHANDLE;                                   \
@@ -4714,18 +4718,24 @@ dxf_block_write (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr,
             continue;
           if (ohdl->absolute_ref != hdr_ref)
             continue;
-          // Directly owned by this block (POLYLINE, INSERT, etc.)
-          error |= dwg_dxf_object (dat, o, &j);
-          // After a POLYLINE or INSERT, also write trailing
-          // VERTEX/ATTRIB/SEQEND that belong to the same block (their
-          // ownerhandle points to this POLYLINE, found by forward scan).
-          if (o->fixedtype == DWG_TYPE_POLYLINE_2D
-              || o->fixedtype == DWG_TYPE_POLYLINE_3D
-              || o->fixedtype == DWG_TYPE_POLYLINE_MESH
-              || o->fixedtype == DWG_TYPE_POLYLINE_PFACE
-              || o->fixedtype == DWG_TYPE_INSERT
-              || o->fixedtype == DWG_TYPE_ACIDBLOCKREFERENCE
-              || o->fixedtype == DWG_TYPE_MINSERT)
+          // Directly owned by this block (POLYLINE, INSERT, etc.). With a
+          // r13+ drawing they write their sub-entities and advance the
+          // index: then the next entity was skipped, and the SEQEND doubled.
+          {
+            int k = j;
+            error |= dwg_dxf_object (dat, o, &k);
+          }
+          // After a POLYLINE or INSERT of a pre-R13 drawing, also write the
+          // trailing VERTEX/ATTRIB/SEQEND that belong to the same block
+          // (they have no owner, found by forward scan).
+          if (dat->from_version < R_13b1
+              && (o->fixedtype == DWG_TYPE_POLYLINE_2D
+                  || o->fixedtype == DWG_TYPE_POLYLINE_3D
+                  || o->fixedtype == DWG_TYPE_POLYLINE_MESH
+                  || o->fixedtype == DWG_TYPE_POLYLINE_PFACE
+                  || o->fixedtype == DWG_TYPE_INSERT
+                  || o->fixedtype == DWG_TYPE_ACIDBLOCKREFERENCE
+                  || o->fixedtype == DWG_TYPE_MINSERT))
             {
               int k = j + 1;
               while ((BITCODE_BL)k < dwg->num_objects)

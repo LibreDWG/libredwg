@@ -2239,6 +2239,175 @@ test_lwpolyline_to_preR13_dxf (void)
   return numfailed ();
 }
 
+/* GH #1636: a binary DXF before r13 has group codes of one byte, with 255
+   before a code of two bytes, and the value by the range of the code. It
+   was written with the BLOCK_RECORD table and the handles of r13+, with a
+   67 of one byte, and without the VERTEXes and the SEQEND of a POLYLINE. */
+static int
+test_preR13_dxfb (void)
+{
+  const char *dxbfile = "preR13.dxb";
+  const int lvl = loglevel;
+  const dwg_point_2d pts[] = { { 0.0, 0.0 }, { 1.0, 2.0 }, { 3.0, 1.0 } };
+  const dwg_point_3d pt = { 1.0, 2.0, 0.0 }, pt2 = { 3.0, 4.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Dwg_Object_BLOCK_HEADER *blk;
+  Bit_Chain dat = { 0 };
+  unsigned char *buf = NULL;
+  char section[16] = "";
+  long size = 0, pos;
+  int error, polylines = 0, vertices = 0, seqends = 0, inserts = 0;
+  int blocks = 0, records = 0, at_eof = 0, last_section = 0;
+  BITCODE_BL i;
+
+  failed = 0;
+  dat.fh = hdr ? fopen (dxbfile, "wb") : NULL;
+  if (!dat.fh)
+    {
+      fail ("preR13_dxfb: cannot create drawing or file");
+      if (dwg)
+        {
+          dwg_free (dwg);
+          free (dwg);
+        }
+      return 1;
+    }
+  blk = dwg_add_BLOCK_HEADER (dwg, "BLK");
+  dwg_add_BLOCK (blk, "BLK");
+  dwg_add_LINE (blk, &pt, &pt2);
+  dwg_add_ENDBLK (blk);
+  dwg_add_INSERT (hdr, &pt, "BLK", 2.0, 3.0, 1.0, 0.0);
+  dwg_add_POLYLINE_2D (hdr, 3, pts);
+  dwg_add_TEXT (hdr, "text", &pt2, 2.5);
+  dwg->header.from_version = R_2000;
+  dwg->header.version = R_12;
+  dat.from_version = R_2000;
+  dat.version = R_12;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxfb (&dat, dwg);
+  fclose (dat.fh);
+  dwg->header.version = R_2000;
+  dwg_free (dwg);
+  free (dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("preR13_dxfb: dwg_write_dxfb 0x%x", error);
+  dat.fh = fopen (dxbfile, "rb");
+  if (dat.fh && !fseek (dat.fh, 0, SEEK_END) && (size = ftell (dat.fh)) > 22
+      && !fseek (dat.fh, 0, SEEK_SET)
+      && (buf = (unsigned char *)malloc ((size_t)size + 1)))
+    {
+      if (fread (buf, 1, (size_t)size, dat.fh) != (size_t)size)
+        size = 0;
+      buf[size] = '\0';
+    }
+  if (dat.fh)
+    fclose (dat.fh);
+  if (!buf || size <= 22 || memcmp (buf, "AutoCAD Binary DXF\r\n\x1a", 22))
+    {
+      fail ("preR13_dxfb: no binary DXF of %ld bytes", size);
+      free (buf);
+      unlink (dxbfile);
+      return numfailed ();
+    }
+  /* all the groups, by the pre-R13 layout */
+  pos = 22;
+  while (pos < size && !at_eof)
+    {
+      unsigned code = buf[pos++];
+      const char *str = NULL;
+      if (code == 255 && pos + 2 <= size)
+        {
+          code = buf[pos] | (buf[pos + 1] << 8);
+          pos += 2;
+        }
+      if (code <= 9 || code == 999 || (code >= 1000 && code <= 1009))
+        {
+          if (code == 1004) /* a chunk with its length */
+            pos += 1 + buf[pos];
+          else
+            {
+              str = (const char *)&buf[pos];
+              pos += (long)strlen (str) + 1;
+            }
+        }
+      else if ((code >= 10 && code <= 59) || (code >= 140 && code <= 147)
+               || (code >= 210 && code <= 239)
+               || (code >= 1010 && code <= 1059))
+        pos += 8;
+      else if ((code >= 60 && code <= 79) || (code >= 170 && code <= 178)
+               || (code >= 1060 && code <= 1070))
+        pos += 2;
+      else if (code == 1071)
+        pos += 4;
+      else
+        {
+          fail ("preR13_dxfb: group %u at %ld is no pre-R13 group", code,
+                pos - 1);
+          break;
+        }
+      if (code == 2 && last_section)
+        {
+          strncpy (section, str, sizeof (section) - 1);
+          section[sizeof (section) - 1] = '\0';
+        }
+      else if (code == 2 && !strcmp (section, "TABLES")
+               && !strcmp (str, "BLOCK_RECORD"))
+        records++;
+      last_section = code == 0 && !strcmp (str, "SECTION");
+      if (code != 0)
+        continue;
+      if (!strcmp (str, "EOF"))
+        at_eof = 1;
+      else if (!strcmp (str, "POLYLINE"))
+        polylines++;
+      else if (!strcmp (str, "VERTEX"))
+        vertices++;
+      else if (!strcmp (str, "SEQEND"))
+        seqends++;
+      else if (!strcmp (str, "INSERT"))
+        inserts++;
+      else if (!strcmp (str, "BLOCK") && !strcmp (section, "BLOCKS"))
+        blocks++;
+    }
+  free (buf);
+  if (!at_eof || pos != size)
+    fail ("preR13_dxfb: no EOF at the end, at %ld of %ld", pos, size);
+  if (polylines != 1 || vertices != 3 || seqends != 1 || inserts != 1
+      || blocks < 1 || records)
+    fail ("preR13_dxfb: %d POLYLINE, %d VERTEX, %d SEQEND, %d INSERT, %d "
+          "BLOCK, %d BLOCK_RECORD tables, expected 1, 3, 1, 1, >= 1, 0",
+          polylines, vertices, seqends, inserts, blocks, records);
+  /* and our importer reads it */
+  polylines = vertices = inserts = 0;
+  error = dxf_read_file (dxbfile, &dwg2);
+  loglevel = lvl;
+  unlink (dxbfile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("preR13_dxfb: dxf_read_file 0x%x", error);
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      if (dwg2.object[i].fixedtype == DWG_TYPE_POLYLINE_2D)
+        polylines++;
+      else if (dwg2.object[i].fixedtype == DWG_TYPE_VERTEX_2D)
+        vertices++;
+      else if (dwg2.object[i].fixedtype == DWG_TYPE_INSERT)
+        inserts++;
+    }
+  dwg_free (&dwg2);
+  if (polylines != 1 || vertices != 3 || inserts != 1)
+    fail ("preR13_dxfb: read %d POLYLINE, %d VERTEX, %d INSERT, expected 1, "
+          "3, 1",
+          polylines, vertices, inserts);
+  if (!numfailed ())
+    ok ("preR13_dxfb: only pre-R13 groups, read back");
+  return numfailed ();
+}
+
 /* GH #1632: a DICTIONARY entry without name and without object is not
    written to DXF. Readers pair the 3 and 350 groups: an empty name shifts
    the names of all entries after it. */
@@ -6938,6 +7107,7 @@ main (int argc, char *argv[])
   error += test_preR13_dwg_optional_fields ();
   error += test_polyline_3d_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
+  error += test_preR13_dxfb ();
   error += test_dxf_dictionary_empty_item ();
   error += test_preR13_dxf_entities ();
   error += test_preR13_dxf_optional_fields ();
