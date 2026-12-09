@@ -3020,11 +3020,14 @@ DWG_ENTITY (MTEXT)
       FIELD_BD (linespace_factor, 44);
       FIELD_B (unknown_b0, 0);
     }
-  SINCE (R_2004)
+  // The importers set the background also for a drawing before r2004, or
+  // with a bg_fill_flag without it: free what is there.
+  IF_FREE_OR_SINCE (R_2004)
     {
       FIELD_BL0 (bg_fill_flag, 90);
       // 0x10 (text frame) also has the background fields since R2018
-      if (FIELD_VALUE (bg_fill_flag) & (dat->version >= R_2018 ? 17 : 1))
+      if (IF_IS_FREE
+          || (FIELD_VALUE (bg_fill_flag) & (dat->version >= R_2018 ? 17 : 1)))
         {
           FIELD_BD (bg_fill_scale, 45); // def: 1.5
           FIELD_CMC (bg_fill_color, 63);

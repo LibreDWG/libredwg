@@ -5878,6 +5878,63 @@ test_dxf_style_flags (void)
   return numfailed ();
 }
 
+/* Imports a DXF text, padded to the minimal DXF size. */
+static int
+dxf_import_text (Dwg_Data *restrict dwg, const char *restrict dxf,
+                 const Dwg_Version_Type version)
+{
+  Bit_Chain dat = { 0 };
+  const size_t len = strlen (dxf);
+  const size_t size = len < 300 ? 300 : len;
+  const int lvl = loglevel;
+  int error;
+
+  dat.chain = (unsigned char *)calloc (1, size + 1);
+  if (!dat.chain)
+    return DWG_ERR_OUTOFMEM;
+  memcpy (dat.chain, dxf, len);
+  memset (dat.chain + len, '\n', size - len);
+  dat.size = size;
+  dwg->header.version = version;
+  error = dwg_read_dxf (&dat, dwg);
+  loglevel = lvl;
+  free (dat.chain);
+  return error;
+}
+
+/* The importer sets the color name also for a drawing before r2004, which has
+   no color names in its spec: dwg_free must free it. */
+static int
+test_dxf_color_name_r2000 (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n  0\nMTEXT\n  5\n2A\n100\nAcDbEntity\n"
+        "  8\n0\n100\nAcDbMText\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 40\n2.5\n"
+        " 41\n10.0\n 71\n     1\n 72\n     1\n  1\nabc\n 90\n        1\n"
+        " 63\n     5\n421\n 16744512\n431\nBOOK$X\n 45\n1.5\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_MTEXT);
+  if (!obj || !obj->tio.entity || !obj->tio.entity->tio.MTEXT)
+    fail ("dxf_color_name_r2000: no MTEXT");
+  else
+    {
+      const BITCODE_CMC *c = &obj->tio.entity->tio.MTEXT->bg_fill_color;
+      if (!c->name || strcmp (c->name->str, "X") || !c->book_name)
+        fail ("dxf_color_name_r2000: name %s",
+              c->name ? c->name->str : "(null)");
+      else
+        ok ("dxf_color_name_r2000: the name and book");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7709,6 +7766,7 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_color_name_r2000 ();
   error += test_dxf_dropped_entity_names ();
   error += test_dxf_block_no_block_header ();
   error += test_dxf_polyline_of_previous_dxf ();
