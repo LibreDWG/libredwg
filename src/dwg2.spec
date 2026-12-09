@@ -6928,7 +6928,8 @@ DWG_OBJECT (POINTCLOUDCOLORMAP)
   REPEAT (num_colorramps, colorramps, Dwg_POINTCLOUDCOLORMAP_Ramp)
   REPEAT_BLOCK
     #define ramp colorramps[rcount1]
-    if (_obj->class_version >= 4)
+    /* the free frees what the importer set, for any class_version */
+    if (_obj->class_version >= 4 || IF_IS_FREE)
       {
         SUB_FIELD_T (ramp, guid, 1);
       }
@@ -6945,10 +6946,11 @@ DWG_OBJECT (POINTCLOUDCOLORMAP)
         {
           SUB_FIELD_T (ramp.ramps[rcount2], colorscheme, 1);
         }
+      FREE { SUB_FIELD_T (ramp.ramps[rcount2], colorscheme, 1); }
       SET_PARENT (ramp.ramps[rcount2], &_obj->ramp);
     END_REPEAT_BLOCK
     END_REPEAT (ramp.ramps)
-    if (_obj->class_version >= 4)
+    if (_obj->class_version >= 4 || IF_IS_FREE)
       {
         SUB_FIELD_T (ramp, name, 1);
       }
@@ -6961,7 +6963,7 @@ DWG_OBJECT (POINTCLOUDCOLORMAP)
   REPEAT (num_classification_colorramps, classification_colorramps, Dwg_POINTCLOUDCOLORMAP_Ramp)
   REPEAT_BLOCK
     #define ramp classification_colorramps[rcount1]
-    if (_obj->class_version >= 4)
+    if (_obj->class_version >= 4 || IF_IS_FREE)
       {
         SUB_FIELD_T (ramp, guid, 1);
       }
@@ -6978,10 +6980,11 @@ DWG_OBJECT (POINTCLOUDCOLORMAP)
         {
           SUB_FIELD_T (ramp.ramps[rcount2], colorscheme, 1);
         }
+      FREE { SUB_FIELD_T (ramp.ramps[rcount2], colorscheme, 1); }
       SET_PARENT (ramp.ramps[rcount2], &_obj->ramp);
     END_REPEAT_BLOCK
     END_REPEAT (ramp.ramps)
-    if (_obj->class_version >= 4)
+    if (_obj->class_version >= 4 || IF_IS_FREE)
       {
         SUB_FIELD_T (ramp, name, 1);
       }

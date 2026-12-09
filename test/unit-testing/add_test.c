@@ -5993,6 +5993,44 @@ test_dxf_classes_incomplete (void)
   return numfailed ();
 }
 
+/* The color schemes of the ramps are read for a class_version < 4. A
+   misplaced 70 changes the class_version of the object afterwards, but the
+   schemes are still there to be freed. */
+static int
+test_dxf_pointcloudcolormap_version (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1032\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nCLASSES\n  0\nCLASS\n  1\nPOINTCLOUDCOLORMAP\n"
+        "  2\nAcDbPointCloudColorMap\n  3\nObjectDBX Classes\n 90\n0\n 91\n1\n"
+        "280\n0\n281\n0\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nOBJECTS\n  0\nPOINTCLOUDCOLORMAP\n  5\n30003\n"
+        "330\n0\n100\nAcDbPointCloudColorMap\n 70\n3\n  1\nS1\n  1\nS2\n"
+        "  1\nS3\n 90\n2\n 70\n5\n 90\n2\n  1\nS4\n 70\n6\n 90\n1\n  1\nS6\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_POINTCLOUDCOLORMAP);
+  if (!obj || !obj->tio.object || !obj->tio.object->tio.POINTCLOUDCOLORMAP)
+    fail ("dxf_pointcloudcolormap_version: no POINTCLOUDCOLORMAP");
+  else
+    {
+      const Dwg_Object_POINTCLOUDCOLORMAP *o
+          = obj->tio.object->tio.POINTCLOUDCOLORMAP;
+      if (o->num_colorramps != 2 || !o->colorramps || !o->colorramps[0].ramps
+          || !o->colorramps[0].ramps[0].colorscheme
+          || strcmp (o->colorramps[0].ramps[0].colorscheme->str, "S4"))
+        fail ("dxf_pointcloudcolormap_version: ramps not as read");
+      else
+        ok ("dxf_pointcloudcolormap_version: the colorscheme");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7824,6 +7862,7 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_pointcloudcolormap_version ();
   error += test_dxf_classes_error ();
   error += test_dxf_classes_incomplete ();
   error += test_dxf_color_name_r2000 ();
