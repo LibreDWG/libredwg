@@ -5767,15 +5767,22 @@ test_dxf_polyline_of_previous_dxf (void)
                           "  0\nVERTEX\n  8\n0\n 10\n0\n 20\n0\n"
                           "  0\nENDSEC\n  0\nEOF\n",
     // starts with a VERTEX
-    DXF_R12_HEAD "  0\nVERTEX\n  8\n0\n 10\n0\n 20\n0\n  0\nENDSEC\n  0\nEOF\n"
+    DXF_R12_HEAD
+    "  0\nVERTEX\n  8\n0\n 10\n0\n 20\n0\n  0\nENDSEC\n  0\nEOF\n",
+    // a VERTEX after a SEQEND which is dropped for its group 10
+    DXF_R12_HEAD "  0\nPOLYLINE\n  8\n0\n 66\n1\n 40\n2.0\n 41\n3.0\n"
+                 "  0\nVERTEX\n  8\n0\n 10\n0\n 20\n0\n"
+                 "  0\nSEQEND\n  8\n0\n 10\n1.0\n"
+                 "  0\nVERTEX\n  8\n0\n 10\n5\n 20\n5\n"
+                 "  0\nENDSEC\n  0\nEOF\n"
   };
 #  undef DXF_LINE
 #  undef DXF_R12_HEAD
   const int lvl = loglevel;
-  double width[2] = { -1.0, -1.0 };
+  double width[3] = { -1.0, -1.0, -1.0 };
 
   failed = 0;
-  for (int i = 0; i < 2; i++)
+  for (int i = 0; i < 3; i++)
     {
       Dwg_Data dwg = { 0 };
       Bit_Chain dat = { 0 };
@@ -5790,15 +5797,22 @@ test_dxf_polyline_of_previous_dxf (void)
       dwg_read_dxf (&dat, &dwg);
       loglevel = lvl;
       obj = first_object (&dwg, DWG_TYPE_VERTEX_2D);
+      // the last VERTEX of the third
+      for (BITCODE_BL j = dwg.num_objects; i == 2 && j-- > 0;)
+        if (dwg.object[j].fixedtype == DWG_TYPE_VERTEX_2D)
+          {
+            obj = &dwg.object[j];
+            break;
+          }
       if (obj)
         width[i] = obj->tio.entity->tio.VERTEX_2D->start_width;
       dwg_free (&dwg);
       free (dat.chain);
     }
-  if (width[0] != 2.0 || width[1] != 0.0)
-    fail ("dxf_polyline_of_previous_dxf: VERTEX start_width %f, and %f in "
-          "the next DXF",
-          width[0], width[1]);
+  if (width[0] != 2.0 || width[1] != 0.0 || width[2] != 0.0)
+    fail ("dxf_polyline_of_previous_dxf: VERTEX start_width %f, %f in "
+          "the next DXF, and %f after a dropped SEQEND",
+          width[0], width[1], width[2]);
   else
     ok ("dxf_polyline_of_previous_dxf: no width of a previous POLYLINE");
   return numfailed ();

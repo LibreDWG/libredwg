@@ -22450,6 +22450,9 @@ invalid_dxf:
 fail:
   // the pair of a reader which returned NULL
   dxf_free_last_pair ();
+  // A dropped POLYLINE or SEQEND: the next VERTEX is not of the last POLYLINE.
+  if (!obj || obj->fixedtype != DWG_TYPE_VERTEX_2D)
+    dxf_polyline_2d = 0;
   if (reused)
     return NULL;
   if (obj)
