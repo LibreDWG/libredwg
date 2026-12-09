@@ -3080,6 +3080,7 @@ DWG_SUBCLASS_DECL (MATERIAL, Texture_diffusemap);
       LOG_WARN ("MATERIAL " FORMAT_RLLx ".%s: procedural texture dropped",   \
                 obj->handle.value, #map);                                     \
       _obj->map.source = 1;                                                   \
+      free (_obj->map.filename); /* set by the DXF importer */                \
       _obj->map.filename = NULL;                                              \
     }
 #  define MAT_NO_PROCEDURAL(map)                                              \
@@ -3097,7 +3098,9 @@ DWG_SUBCLASS_DECL (MATERIAL, Texture_diffusemap);
       FIELD_T (map.filename, dxf3); /* if NULL no map */                      \
     }                                                                         \
   else if (FIELD_VALUE (map.source) == 2)                                     \
-    MAT_TEXTURE (map, 0)
+    MAT_TEXTURE (map, 0)                                                      \
+  /* the DXF importer sets the filename for any source */                     \
+  FREE { FIELD_T (map.filename, dxf3); }
 
 #define Texture_diffusemap_fields MAT_TEXTURE (diffusemap, 0)
 DWG_SUBCLASS (MATERIAL, Texture_diffusemap);

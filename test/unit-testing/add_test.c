@@ -6063,6 +6063,44 @@ test_dxf_dropped_viewport (void)
   return numfailed ();
 }
 
+/* The filename of a MATERIAL map is set by the importer for any source,
+   but only a source 1 has a filename in the spec. */
+static int
+test_dxf_material_filename (const char *restrict acadver,
+                            const Dwg_Version_Type version)
+{
+  char dxf[1024];
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  snprintf (dxf, sizeof (dxf),
+            "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\n%s\n  0\nENDSEC\n"
+            "  0\nSECTION\n  2\nOBJECTS\n  0\nMATERIAL\n  5\n100\n330\n0\n"
+            "100\nAcDbMaterial\n  1\nM1\n  2\ndesc\n 70\n0\n 40\n1.0\n"
+            " 72\n0\n  3\ntex1.png\n 77\n0\n  4\ntex2.png\n171\n2\n"
+            "  6\ntex3.png\n175\n0\n  7\ntex4.png\n179\n0\n  8\ntex5.png\n"
+            "273\n0\n  9\ntex6.png\n  0\nENDSEC\n  0\nEOF\n",
+            acadver);
+  dxf_import_text (&dwg, dxf, version);
+  obj = first_object (&dwg, DWG_TYPE_MATERIAL);
+  if (!obj || !obj->tio.object || !obj->tio.object->tio.MATERIAL)
+    fail ("dxf_material_filename %s: no MATERIAL", acadver);
+  else
+    {
+      const Dwg_Object_MATERIAL *o = obj->tio.object->tio.MATERIAL;
+      if (!o->diffusemap.filename
+          || strcmp (o->diffusemap.filename->str, "tex1.png")
+          || !o->refractionmap.filename
+          || strcmp (o->refractionmap.filename->str, "tex6.png"))
+        fail ("dxf_material_filename %s: filenames not as read", acadver);
+      else
+        ok ("dxf_material_filename %s: the filenames", acadver);
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7894,6 +7932,8 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_material_filename ("AC1015", R_2000);
+  error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();
   error += test_dxf_pointcloudcolormap_version ();
   error += test_dxf_classes_error ();
