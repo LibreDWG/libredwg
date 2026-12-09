@@ -6031,6 +6031,38 @@ test_dxf_pointcloudcolormap_version (void)
   return numfailed ();
 }
 
+/* A failed VIEWPORT before r2004 has added its VX_CONTROL and
+   VX_TABLE_RECORD behind it. Those are not the dropped object. */
+static int
+test_dxf_dropped_viewport (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1014\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n  0\nVIEWPORT\n  5\n100\n  8\n0\n"
+        " 10\n0.0\n 20\n0.0\n 30\n0.0\n 40\n1.0\n410\nModel\n 41\n1.0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  BITCODE_BL i, num_vx = 0, num_vxctrl = 0;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_14);
+  for (i = 0; i < dwg.num_objects; i++)
+    {
+      if (dwg.object[i].fixedtype == DWG_TYPE_VX_TABLE_RECORD)
+        num_vx++;
+      else if (dwg.object[i].fixedtype == DWG_TYPE_VX_CONTROL)
+        num_vxctrl++;
+    }
+  if (first_object (&dwg, DWG_TYPE_VIEWPORT) || num_vx != 1 || num_vxctrl != 1)
+    fail ("dxf_dropped_viewport: %s, %u VX_TABLE_RECORD, %u VX_CONTROL",
+          first_object (&dwg, DWG_TYPE_VIEWPORT) ? "VIEWPORT kept" : "dropped",
+          num_vx, num_vxctrl);
+  else
+    ok ("dxf_dropped_viewport: the VX objects are kept");
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7862,6 +7894,7 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_dropped_viewport ();
   error += test_dxf_pointcloudcolormap_version ();
   error += test_dxf_classes_error ();
   error += test_dxf_classes_incomplete ();

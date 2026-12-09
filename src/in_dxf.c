@@ -22558,9 +22558,17 @@ fail:
       // dropped before that. The caller's copy is consumed either way.
       if (dxfname && dxfname != obj->dxfname)
         free (dxfname);
-      dxf_drop_object_names (obj->index);
-      dwg_free_object (obj);
-      dwg->num_objects--;
+      {
+        const BITCODE_BL idx = obj->index;
+        dxf_drop_object_names (idx);
+        dwg_free_object (obj);
+        // A VIEWPORT has the VX_CONTROL and VX_TABLE_RECORD it added behind
+        // it: keep the freed slot then, dwg_free frees the added ones.
+        if (idx + 1 == dwg->num_objects)
+          dwg->num_objects--;
+        else
+          obj->fixedtype = DWG_TYPE_FREED;
+      }
     }
   else if (dxfname)
     free (dxfname);
