@@ -28,10 +28,13 @@
  *   ones filled), LEADER, MULTILEADER, MLINE, TABLE, INSERT, MINSERT,
  *   all DIMENSIONs via their generated block, IMAGE, WIPEOUT, UNDERLAY and
  *   OLE2FRAME as frames, the wireframe cache of 3DSOLID, REGION, BODY and
- *   the *SURFACEs, and the proxy graphics of all others.
- * TODO: SHAPE (needs its shx), VIEWPORT contents, block
- *       MULTILEADERs, merged TABLE cells, rich text, the shapes and texts of
- *       complex linetypes, gradient HATCHes.
+ *   the *SURFACEs, and the proxy graphics of all others. The VIEWPORTs of
+ *   the paper space show the model space in a top view, clipped by their
+ *   window.
+ * TODO: SHAPE (needs its shx), VIEWPORTs before R2000, not in a top view or
+ *       clipped by another entity, block MULTILEADERs, merged TABLE cells,
+ *       rich text, the shapes and texts of complex linetypes, gradient
+ *       HATCHes.
  */
 
 #define _GNU_SOURCE /* make musl expose strcasestr */
@@ -106,6 +109,13 @@ typedef struct
 static Byblock byblock;
 // The linetypes BYLAYER and BYBLOCK
 static Dwg_Object *ltype_bylayer, *ltype_byblock;
+// Whether the page is the paper space, else the model space
+static int pspace;
+// The VIEWPORT whose model space is drawn, or NULL: its window on the paper
+// clips, and its frozen layers are hidden. With PSLTSCALE the dashes are
+// as long on the paper as in the paper space: scaled by 1 / its scale.
+static const Dwg_Entity_VIEWPORT *viewport;
+static double viewport_ltscale = 1.0;
 
 static void output_plot (Dwg_Data *dwg);
 static int output_BLOCK_HEADER (const Dwg_Object *blk);
@@ -198,6 +208,19 @@ table_object (const BITCODE_H ref, const char *table)
   return hdl ? dwg_ref_object (&g_dwg, hdl) : NULL;
 }
 
+// Whether the layer is frozen in the VIEWPORT drawn
+static bool
+viewport_frozen (const Dwg_Object *layer)
+{
+  BITCODE_BL i;
+  if (!viewport || !viewport->frozen_layers)
+    return false;
+  for (i = 0; i < viewport->num_frozen_layers; i++)
+    if (table_object (viewport->frozen_layers[i], "LAYER") == layer)
+      return true;
+  return false;
+}
+
 static bool
 entity_invisible (Dwg_Object *obj)
 {
@@ -210,7 +233,7 @@ entity_invisible (Dwg_Object *obj)
   layer = table_object (obj->tio.entity->layer, "LAYER");
   if (!layer || layer->fixedtype != DWG_TYPE_LAYER)
     return false;
-  if (layer == defpoints)
+  if (layer == defpoints || viewport_frozen (layer))
     return true;
   _obj = layer->tio.object->tio.LAYER;
   // pre-r13 it is set if the layer color is negative
@@ -378,7 +401,7 @@ ltype_scale (const Dwg_Object_Entity *ent)
   if (g_dwg.header.from_version >= R_13b1 && ent->ltype_scale > 0.0
       && isfinite (ent->ltype_scale))
     scale *= ent->ltype_scale;
-  return scale;
+  return scale * viewport_ltscale;
 }
 
 // The m alternating dashes and gaps, as pl_flinedash wants them: an even
@@ -461,6 +484,301 @@ bbox_add (const double x, const double y)
     bb_ymax = ty;
 }
 
+/* Viewports: libplot has no clipping. In a VIEWPORT the paths are
+   flattened, clipped by its window on the paper, and drawn back in the
+   current coordinates. */
+
+// the window of the VIEWPORT on the paper
+static double clip_x0, clip_y0, clip_x1, clip_y1;
+// whether the paths are filled
+static int filling = 0;
+// the open path in a VIEWPORT, in the current coordinates
+static BITCODE_2DPOINT *clip_pts;
+static int clip_num, clip_max, clip_closed;
+
+// The point x,y on the paper, through the current transformation
+static void
+to_paper (const double x, const double y, double *px, double *py)
+{
+  *px = xf[0] * x + xf[2] * y + xf[4];
+  *py = xf[1] * x + xf[3] * y + xf[5];
+}
+
+// Back from the paper to the current coordinates. 0 if the transformation
+// is singular.
+static int
+from_paper (const double px, const double py, double *x, double *y)
+{
+  const double det = xf[0] * xf[3] - xf[1] * xf[2];
+  const double u = px - xf[4], v = py - xf[5];
+  if (det == 0.0 || !isfinite (det))
+    return 0;
+  *x = (xf[3] * u - xf[2] * v) / det;
+  *y = (xf[0] * v - xf[1] * u) / det;
+  return 1;
+}
+
+// Whether the point x,y is in the window of the VIEWPORT
+static int
+clip_inside (const double x, const double y)
+{
+  double px, py;
+  to_paper (x, y, &px, &py);
+  return px >= clip_x0 && px <= clip_x1 && py >= clip_y0 && py <= clip_y1;
+}
+
+static void
+clip_add (const double x, const double y)
+{
+  if (clip_num == clip_max)
+    {
+      const int max = clip_max ? 2 * clip_max : 64;
+      BITCODE_2DPOINT *pts = (BITCODE_2DPOINT *)realloc (
+          clip_pts, max * sizeof (BITCODE_2DPOINT));
+      if (!pts)
+        return;
+      clip_pts = pts;
+      clip_max = max;
+    }
+  clip_pts[clip_num].x = x;
+  clip_pts[clip_num++].y = y;
+}
+
+// The number of chords of an arc of the radius r by the angle, at most
+// line_unit / 8 away from it on the paper
+static int
+arc_chords (const double r, const double angle)
+{
+  const double rp = r * xf_scale (), tol = line_unit / 8.0;
+  double n;
+  if (!(rp > tol) || !isfinite (angle))
+    return 1;
+  n = ceil (fabs (angle) / (2.0 * acos (1.0 - tol / rp)));
+  return n > 1024.0 ? 1024 : n < 1.0 ? 1 : (int)n;
+}
+
+// The chords of the circular arc around cx,cy from the current point to
+// x,y, the shorter way as pl_farc
+static void
+clip_arc (const double cx, const double cy, const double x, const double y)
+{
+  const double r = hypot (cur_x - cx, cur_y - cy);
+  const double a0 = atan2 (cur_y - cy, cur_x - cx);
+  const double sweep = remainder (atan2 (y - cy, x - cx) - a0, 2.0 * M_PI);
+  const int n = arc_chords (r, sweep);
+  int i;
+  for (i = 1; i < n; i++)
+    clip_add (cx + r * cos (a0 + sweep * i / n),
+              cy + r * sin (a0 + sweep * i / n));
+  clip_add (x, y);
+}
+
+// The chords of the Bezier curve of the degree 2 or 3 of the control
+// points p, from p[0]
+static void
+clip_bezier (const BITCODE_2DPOINT *p, const int degree)
+{
+  double len = 0.0, n;
+  int i, k;
+  for (i = 0; i < degree; i++)
+    len += hypot (p[i + 1].x - p[i].x, p[i + 1].y - p[i].y);
+  n = ceil (4.0 * sqrt (len * xf_scale () / line_unit));
+  k = n > 256.0 ? 256 : n < 1.0 ? 1 : (int)n;
+  for (i = 1; i <= k; i++)
+    {
+      const double t = (double)i / k, u = 1.0 - t;
+      if (degree == 3)
+        clip_add (u * u * u * p[0].x + 3 * u * u * t * p[1].x
+                      + 3 * u * t * t * p[2].x + t * t * t * p[3].x,
+                  u * u * u * p[0].y + 3 * u * u * t * p[1].y
+                      + 3 * u * t * t * p[2].y + t * t * t * p[3].y);
+      else
+        clip_add (u * u * p[0].x + 2 * u * t * p[1].x + t * t * p[2].x,
+                  u * u * p[0].y + 2 * u * t * p[1].y + t * t * p[2].y);
+    }
+}
+
+// Liang-Barsky: narrows t0..t1 to the part of the segment a + t d in the
+// window. 0 if none.
+static int
+clip_segment (const double ax, const double ay, const double dx,
+              const double dy, double *t0, double *t1)
+{
+  const double p[4] = { -dx, dx, -dy, dy };
+  const double q[4]
+      = { ax - clip_x0, clip_x1 - ax, ay - clip_y0, clip_y1 - ay };
+  double r;
+  int i;
+  for (i = 0; i < 4; i++)
+    {
+      if (p[i] == 0.0) // parallel to the side: all in or all out
+        {
+          if (q[i] < 0.0)
+            return 0;
+          continue;
+        }
+      r = q[i] / p[i];
+      if (p[i] < 0.0 ? r > *t1 : r < *t0)
+        return 0;
+      if (p[i] < 0.0)
+        *t0 = fmax (*t0, r);
+      else
+        *t1 = fmin (*t1, r);
+    }
+  return 1;
+}
+
+// Moves to, or draws a line to the point px,py of the paper
+static void
+clip_emit (const double px, const double py, const int move)
+{
+  double x, y;
+  if (!from_paper (px, py, &x, &y))
+    return;
+  if (move)
+    pl_fmove_r (plotter, x, y);
+  else
+    pl_fcont_r (plotter, x, y);
+}
+
+// The parts of the open path in the window, each a path of its own
+static void
+clip_stroke (void)
+{
+  const int n = clip_closed ? clip_num + 1 : clip_num;
+  int i, down = 0;
+  for (i = 1; i < n; i++)
+    {
+      const BITCODE_2DPOINT *p = &clip_pts[i - 1],
+                            *q = &clip_pts[i % clip_num];
+      double ax, ay, bx, by, t0 = 0.0, t1 = 1.0;
+      to_paper (p->x, p->y, &ax, &ay);
+      to_paper (q->x, q->y, &bx, &by);
+      if (clip_segment (ax, ay, bx - ax, by - ay, &t0, &t1))
+        {
+          if (!down || t0 > 0.0)
+            clip_emit (ax + t0 * (bx - ax), ay + t0 * (by - ay), 1);
+          clip_emit (ax + t1 * (bx - ax), ay + t1 * (by - ay), 0);
+          down = t1 == 1.0;
+        }
+      else
+        down = 0;
+      if (!down)
+        pl_endpath_r (plotter);
+    }
+  pl_endpath_r (plotter);
+}
+
+// The signed distance of the point p of the paper into the window, from its
+// side k: left, right, bottom, top
+static double
+clip_distance (const BITCODE_2DPOINT *p, const int k)
+{
+  switch (k)
+    {
+    case 0:
+      return p->x - clip_x0;
+    case 1:
+      return clip_x1 - p->x;
+    case 2:
+      return p->y - clip_y0;
+    default:
+      return clip_y1 - p->y;
+    }
+}
+
+// Sutherland-Hodgman: the n points of the polygon in clipped by the side k
+// of the window into out, of 2 n points. Returns their number.
+static int
+clip_polygon_side (const BITCODE_2DPOINT *in, const int n,
+                   BITCODE_2DPOINT *out, const int k)
+{
+  int i, m = 0;
+  for (i = 0; i < n; i++)
+    {
+      const BITCODE_2DPOINT *p = &in[(i + n - 1) % n], *q = &in[i];
+      const double dp = clip_distance (p, k), dq = clip_distance (q, k);
+      if ((dp >= 0.0) != (dq >= 0.0))
+        {
+          const double t = dp / (dp - dq);
+          out[m].x = p->x + t * (q->x - p->x);
+          out[m++].y = p->y + t * (q->y - p->y);
+        }
+      if (dq >= 0.0)
+        out[m++] = *q;
+    }
+  return m;
+}
+
+// The part of the filled polygon of the open path in the window. Convex,
+// the window keeps a polygon a polygon.
+static void
+clip_fill (void)
+{
+  BITCODE_2DPOINT *a
+      = (BITCODE_2DPOINT *)malloc (clip_num * sizeof (BITCODE_2DPOINT));
+  BITCODE_2DPOINT *b;
+  int i, k, n = clip_num;
+  if (!a)
+    return;
+  for (i = 0; i < n; i++)
+    to_paper (clip_pts[i].x, clip_pts[i].y, &a[i].x, &a[i].y);
+  for (k = 0; k < 4 && n > 0; k++)
+    {
+      b = (BITCODE_2DPOINT *)malloc (2 * n * sizeof (BITCODE_2DPOINT));
+      if (b)
+        n = clip_polygon_side (a, n, b, k);
+      free (a);
+      a = b;
+      if (!a)
+        return;
+    }
+  for (i = 0; i < n; i++)
+    clip_emit (a[i].x, a[i].y, i == 0);
+  if (n >= 3) // back at its start, see path_close
+    {
+      clip_emit (a[0].x, a[0].y, 0);
+      pl_closepath_r (plotter);
+    }
+  pl_endpath_r (plotter);
+  free (a);
+}
+
+// Draws the open path in a VIEWPORT
+static void
+clip_flush (void)
+{
+  if (clip_num >= 2)
+    {
+      if (filling)
+        clip_fill ();
+      else
+        clip_stroke ();
+    }
+  clip_num = 0;
+  clip_closed = 0;
+}
+
+// The full ellipse in a VIEWPORT, its major radius rx at angle degrees
+static void
+clip_ellipse (const double x, const double y, const double rx, const double ry,
+              const double angle)
+{
+  const double cs = cos (angle * M_PI / 180.0),
+               sn = sin (angle * M_PI / 180.0);
+  const int n = arc_chords (rx > ry ? rx : ry, 2.0 * M_PI);
+  int i;
+  clip_flush ();
+  for (i = 0; i < n; i++)
+    {
+      const double t = 2.0 * M_PI * i / n;
+      const double u = rx * cos (t), v = ry * sin (t);
+      clip_add (x + cs * u - sn * v, y + sn * u + cs * v);
+    }
+  clip_closed = 1;
+  clip_flush ();
+}
+
 static void
 draw_line (const double x1, const double y1, const double x2, const double y2)
 {
@@ -468,6 +786,13 @@ draw_line (const double x1, const double y1, const double x2, const double y2)
     {
       bbox_add (x1, y1);
       bbox_add (x2, y2);
+    }
+  else if (viewport)
+    {
+      clip_flush ();
+      clip_add (x1, y1);
+      clip_add (x2, y2);
+      clip_flush ();
     }
   else
     pl_fline_r (plotter, x1, y1, x2, y2);
@@ -481,6 +806,8 @@ draw_circle (const double x, const double y, const double r)
       bbox_add (x - r, y - r);
       bbox_add (x + r, y + r);
     }
+  else if (viewport)
+    clip_ellipse (x, y, r, r, 0.0);
   else
     pl_fcircle_r (plotter, x, y, r);
 }
@@ -495,6 +822,8 @@ draw_ellipse (const double x, const double y, const double rx, const double ry,
       bbox_add (x - r, y - r);
       bbox_add (x + r, y + r);
     }
+  else if (viewport)
+    clip_ellipse (x, y, rx, ry, angle);
   else
     pl_fellipse_r (plotter, x, y, rx, ry, angle);
 }
@@ -504,8 +833,18 @@ draw_point (const double x, const double y)
 {
   if (measuring)
     bbox_add (x, y);
-  else
+  else if (!viewport || clip_inside (x, y))
     pl_fpoint_r (plotter, x, y);
+}
+
+// Fills the next paths by the rule of libplot, or not if NULL
+static void
+set_fill (const char *rule)
+{
+  filling = rule != NULL;
+  pl_filltype_r (plotter, filling);
+  if (rule)
+    pl_fillmod_r (plotter, rule);
 }
 
 // The pen color, width and dashes of the entity, no fill. Returns whether
@@ -522,7 +861,7 @@ set_pen (Dwg_Object_Entity *ent)
   pl_fillcolor_r (plotter, r * 257, g * 257, b * 257);
   pl_flinewidth_r (plotter,
                    line_unit * entity_lweight (ent) / 0.25 / xf_scale ());
-  pl_filltype_r (plotter, 0);
+  set_fill (NULL);
   n = entity_dashes (ent, dashes, &offset);
   if (n)
     pl_flinedash_r (plotter, n, dashes, offset);
@@ -536,8 +875,22 @@ set_pen (Dwg_Object_Entity *ent)
 static void
 path_end (void)
 {
-  if (!measuring)
+  if (measuring)
+    return;
+  if (viewport)
+    clip_flush ();
+  else
     pl_endpath_r (plotter);
+}
+
+// A loop of a compound path, of a filled HATCH
+static void
+path_end_loop (void)
+{
+  if (viewport)
+    clip_flush ();
+  else
+    pl_endsubpath_r (plotter);
 }
 
 static void
@@ -546,6 +899,8 @@ path_move (const double x, const double y)
   path_end ();
   if (measuring)
     bbox_add (x, y);
+  else if (viewport)
+    clip_add (x, y);
   else
     pl_fmove_r (plotter, x, y);
   cur_x = start_x = x;
@@ -557,6 +912,8 @@ path_line (const double x, const double y)
 {
   if (measuring)
     bbox_add (x, y);
+  else if (viewport)
+    clip_add (x, y);
   else
     pl_fcont_r (plotter, x, y);
   cur_x = x;
@@ -568,10 +925,15 @@ path_close (void)
 {
   if (measuring)
     return;
-  // libplot only closes a path back at its start, else it is open
-  if (cur_x != start_x || cur_y != start_y)
-    pl_fcont_r (plotter, start_x, start_y);
-  pl_closepath_r (plotter);
+  if (viewport)
+    clip_closed = 1;
+  else
+    {
+      // libplot only closes a path back at its start, else it is open
+      if (cur_x != start_x || cur_y != start_y)
+        pl_fcont_r (plotter, start_x, start_y);
+      pl_closepath_r (plotter);
+    }
 }
 
 // A circular arc of less than 180 degrees around the center, from the
@@ -579,7 +941,9 @@ path_close (void)
 static void
 path_arc (const double cx, const double cy, const double x, const double y)
 {
-  if (!measuring)
+  if (viewport && !measuring)
+    clip_arc (cx, cy, x, y);
+  else if (!measuring)
     pl_farc_r (plotter, cx, cy, cur_x, cur_y, x, y);
   cur_x = x;
   cur_y = y;
@@ -594,6 +958,12 @@ path_bezier2 (const double x1, const double y1, const double x2,
     {
       bbox_add (x1, y1);
       bbox_add (x2, y2);
+    }
+  else if (viewport)
+    {
+      const BITCODE_2DPOINT p[3]
+          = { { cur_x, cur_y }, { x1, y1 }, { x2, y2 } };
+      clip_bezier (p, 2);
     }
   else
     pl_fbezier2_r (plotter, cur_x, cur_y, x1, y1, x2, y2);
@@ -610,6 +980,12 @@ path_bezier3 (const double x1, const double y1, const double x2,
       bbox_add (x1, y1);
       bbox_add (x2, y2);
       bbox_add (x3, y3);
+    }
+  else if (viewport)
+    {
+      const BITCODE_2DPOINT p[4]
+          = { { cur_x, cur_y }, { x1, y1 }, { x2, y2 }, { x3, y3 } };
+      clip_bezier (p, 3);
     }
   else
     pl_fbezier3_r (plotter, cur_x, cur_y, x1, y1, x2, y2, x3, y3);
@@ -891,7 +1267,8 @@ put_label (const double x, const double y, const double height,
       bbox_add (x, y);
       return;
     }
-  if (!utf8)
+  // in a VIEWPORT only with its insertion point in the window
+  if (!utf8 || (viewport && !clip_inside (x, y)))
     return;
   // bit_u_expand shrinks the \U+XXXX and MIF \M+nXXXX escapes to UTF-8,
   // in place, so copy the label first.
@@ -1466,13 +1843,12 @@ draw_wide_polyline (Dwg_Object_Entity *ent, const dwg_point_2d *pts,
     {
       // the bands are filled, not dashed
       pl_linemod_r (plotter, "solid");
-      pl_filltype_r (plotter, 1);
-      pl_fillmod_r (plotter, "nonzero-winding");
+      set_fill ("nonzero-winding");
     }
   for (j = 0; j < k; j++)
     path_band (&b[j], elevation, ext);
   if (!measuring)
-    pl_filltype_r (plotter, 0);
+    set_fill (NULL);
   free (b);
   return 1;
 }
@@ -2815,10 +3191,7 @@ output_HATCH (Dwg_Object *obj)
   if (!measuring) // the boundary of a HATCH is not dashed
     pl_linemod_r (plotter, "solid");
   if (solid)
-    {
-      pl_filltype_r (plotter, 1);
-      pl_fillmod_r (plotter, "even-odd");
-    }
+    set_fill ("even-odd");
   for (i = 0; i < hatch->num_paths; i++)
     {
       const Dwg_HATCH_Path *path = &hatch->paths[i];
@@ -2867,7 +3240,7 @@ output_HATCH (Dwg_Object *obj)
             }
         }
       if (solid)
-        pl_endsubpath_r (plotter); // a compound path: the loops are holes
+        path_end_loop (); // a compound path: the loops are holes
       else
         {
           path_close ();
@@ -2876,8 +3249,8 @@ output_HATCH (Dwg_Object *obj)
     }
   if (solid)
     {
-      pl_endpath_r (plotter);
-      pl_filltype_r (plotter, 0);
+      path_end ();
+      set_fill (NULL);
     }
 }
 
@@ -3153,6 +3526,95 @@ output_TABLE (Dwg_Object *obj)
     }
 }
 
+/* VIEWPORT */
+
+// The bits of VIEWPORT.status_flag: clipped by another entity, and off
+#define VIEWPORT_CLIPPED_BY_ENTITY 0x10000
+#define VIEWPORT_OFF 0x20000
+
+// The number of the VIEWPORT in the paper space. The first is the sheet
+// itself, no view of the model space.
+static int num_viewports;
+
+// Whether the window of the VIEWPORT is usable
+static int
+viewport_valid (const Dwg_Entity_VIEWPORT *vp)
+{
+  return vp->width > 0.0 && vp->height > 0.0
+         && isfinite (vp->width * vp->height) && !isnan_3BD (vp->center);
+}
+
+// Whether the model space is shown in the VIEWPORT: on, since R2000, and
+// in a top view
+static int
+viewport_shown (const Dwg_Entity_VIEWPORT *vp)
+{
+  return !(vp->status_flag & VIEWPORT_OFF)
+         && g_dwg.header.from_version >= R_2000b
+         && fabs (vp->VIEWDIR.x) <= 1e-9 * vp->VIEWDIR.z
+         && fabs (vp->VIEWDIR.y) <= 1e-9 * vp->VIEWDIR.z && vp->VIEWSIZE > 0.0
+         && isfinite (vp->height / vp->VIEWSIZE);
+}
+
+// The border of the window of the VIEWPORT, with the pen of its layer
+static void
+viewport_border (Dwg_Object *obj)
+{
+  const Dwg_Entity_VIEWPORT *vp = obj->tio.entity->tio.VIEWPORT;
+  const double w = vp->width / 2.0, h = vp->height / 2.0;
+  set_pen (obj->tio.entity);
+  path_move (vp->center.x - w, vp->center.y - h);
+  path_line (vp->center.x + w, vp->center.y - h);
+  path_line (vp->center.x + w, vp->center.y + h);
+  path_line (vp->center.x - w, vp->center.y + h);
+  path_close ();
+  path_end ();
+}
+
+// The model space in the VIEWPORT, scaled by its height to the VIEWSIZE and
+// twisted: the point P is on the paper at
+// center + scale (R(VIEWTWIST) (P - view_target) - VIEWCTR),
+// clipped by its window
+static void
+viewport_model (const Dwg_Entity_VIEWPORT *vp, const Dwg_Object *model)
+{
+  const double s = vp->height / vp->VIEWSIZE;
+  const double a = s * cos (vp->VIEWTWIST), b = s * sin (vp->VIEWTWIST);
+  const BITCODE_3BD t = vp->view_target;
+  double saved[6];
+  clip_x0 = vp->center.x - vp->width / 2.0;
+  clip_x1 = vp->center.x + vp->width / 2.0;
+  clip_y0 = vp->center.y - vp->height / 2.0;
+  clip_y1 = vp->center.y + vp->height / 2.0;
+  viewport_ltscale = g_dwg.header_vars.PSLTSCALE ? 1.0 / s : 1.0;
+  push_transform (a, b, -b, a,
+                  vp->center.x - s * vp->VIEWCTR.x - a * t.x + b * t.y,
+                  vp->center.y - s * vp->VIEWCTR.y - b * t.x - a * t.y, saved);
+  viewport = vp;
+  output_BLOCK_HEADER (model);
+  viewport = NULL;
+  viewport_ltscale = 1.0;
+  pop_transform (saved);
+}
+
+// A VIEWPORT of the paper space, as AutoCAD plots it: its border on its
+// layer, also when it is off, unless another entity clips, and the model
+// space in it
+static void
+output_VIEWPORT (Dwg_Object *obj)
+{
+  const Dwg_Entity_VIEWPORT *vp = obj->tio.entity->tio.VIEWPORT;
+  Dwg_Object_Ref *model;
+  if (!pspace || viewport || block_depth || ++num_viewports == 1
+      || !viewport_valid (vp))
+    return;
+  if (!(vp->status_flag & VIEWPORT_CLIPPED_BY_ENTITY))
+    viewport_border (obj);
+  model = dwg_model_space_ref (&g_dwg);
+  if (!measuring && model && viewport_shown (vp))
+    viewport_model (vp, model->obj);
+}
+
 static int
 output_object (Dwg_Object *obj)
 {
@@ -3301,9 +3763,12 @@ output_object (Dwg_Object *obj)
     case DWG_TYPE_PROXY_ENTITY:
       num = output_GRAPHICS (obj);
       break;
+    case DWG_TYPE_VIEWPORT: // not counted, the model space is the fallback
+      output_VIEWPORT (obj);
+      num = 0;
+      break;
     case DWG_TYPE_SEQEND:
-    case DWG_TYPE_VIEWPORT: // only a window, the model-space is the fallback
-    case DWG_TYPE_BLOCK:    // the preR13 markers, lights and unknown entities
+    case DWG_TYPE_BLOCK: // the preR13 markers, lights and unknown entities
     case DWG_TYPE_ENDBLK:
     case DWG_TYPE_REPEAT:
     case DWG_TYPE_ENDREP:
@@ -3357,16 +3822,14 @@ output_BLOCK_HEADER (const Dwg_Object *blk)
   return num;
 }
 
-// The page of both spaces: paper space, if it has anything, else model space
+// The page of one of the spaces
 static void
 output_spaces (Dwg_Data *dwg)
 {
-  int num = 0;
-  Dwg_Object_Ref *ref;
-  if (!mspace && (ref = dwg_paper_space_ref (dwg)))
-    num = output_BLOCK_HEADER (
-        ref->obj); // how many paper-space entities we did print
-  if (!num && (ref = dwg_model_space_ref (dwg)))
+  Dwg_Object_Ref *ref
+      = pspace ? dwg_paper_space_ref (dwg) : dwg_model_space_ref (dwg);
+  num_viewports = 0;
+  if (ref)
     output_BLOCK_HEADER (ref->obj);
 }
 
@@ -3374,10 +3837,15 @@ static void
 output_plot (Dwg_Data *dwg)
 {
   double dx, dy, side, cx, cy;
+  Dwg_Object_Ref *ref;
 
   // the first pass measures the extents
   measuring = 1;
   block_depth = 0;
+  // the paper space, if it has more than VIEWPORTs, else the model space
+  pspace = 0;
+  if (!mspace && (ref = dwg_paper_space_ref (dwg)))
+    pspace = output_BLOCK_HEADER (ref->obj) > 0;
   bb_xmin = bb_ymin = 1e300;
   bb_xmax = bb_ymax = -1e300;
   output_spaces (dwg);
@@ -3412,6 +3880,9 @@ output_plot (Dwg_Data *dwg)
                cy + side / 2);
   pl_filltype_r (plotter, 0);
   output_spaces (dwg);
+  free (clip_pts);
+  clip_pts = NULL;
+  clip_num = clip_max = 0;
   pl_closepl_r (plotter);
   fflush (stdout);
 }
