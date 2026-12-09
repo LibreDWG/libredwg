@@ -1397,6 +1397,17 @@ dwg_block_control (Dwg_Data *dwg)
   return &(dwg->block_control);
 }
 
+/* Replace the model space in the header. An unresolved decoded one, like the
+   NULL handle, is not shared: it belongs to the header, which frees it. */
+static void
+header_set_model_space (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref)
+{
+  Dwg_Object_Ref *old = dwg->header_vars.BLOCK_RECORD_MSPACE;
+  if (old && old != ref && !old->handleref.is_global)
+    free (old);
+  dwg->header_vars.BLOCK_RECORD_MSPACE = ref;
+}
+
 /** Returns the model space block object for the DWG.
     On r2010 and r2013 it could be different to the canonical
     dwg->block_control.model_space.
@@ -1414,7 +1425,7 @@ dwg_model_space_ref (Dwg_Data *dwg)
   if (dwg->block_control.model_space && !dwg->dirty_refs
       && dwg->block_control.model_space->obj)
     {
-      dwg->header_vars.BLOCK_RECORD_MSPACE = dwg->block_control.model_space;
+      header_set_model_space (dwg, dwg->block_control.model_space);
       return dwg->block_control.model_space;
     }
   block_control = dwg_block_control (dwg);
@@ -1422,7 +1433,7 @@ dwg_model_space_ref (Dwg_Data *dwg)
       && block_control->model_space->obj)
     {
       dwg->block_control.model_space = block_control->model_space;
-      dwg->header_vars.BLOCK_RECORD_MSPACE = block_control->model_space;
+      header_set_model_space (dwg, block_control->model_space);
       return block_control->model_space;
     }
   // An import may have no *Model_Space name, e.g. the r14 example has it
@@ -1433,8 +1444,8 @@ dwg_model_space_ref (Dwg_Data *dwg)
       Dwg_Object *o = dwg_resolve_handle (dwg, 0x1F);
       if (o && o->fixedtype == DWG_TYPE_BLOCK_HEADER)
         {
-          dwg->header_vars.BLOCK_RECORD_MSPACE
-              = dwg_add_handleref (dwg, 5, o->handle.value, o);
+          header_set_model_space (
+              dwg, dwg_add_handleref (dwg, 5, o->handle.value, o));
           dwg->header_vars.BLOCK_RECORD_MSPACE->obj = o;
           return dwg->header_vars.BLOCK_RECORD_MSPACE;
         }
@@ -1447,7 +1458,7 @@ dwg_model_space_ref (Dwg_Data *dwg)
       && block_control->model_space->obj)
     {
       dwg->block_control.model_space = block_control->model_space;
-      dwg->header_vars.BLOCK_RECORD_MSPACE = block_control->model_space;
+      header_set_model_space (dwg, block_control->model_space);
       return block_control->model_space;
     }
   return NULL;

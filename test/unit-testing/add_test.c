@@ -7334,6 +7334,35 @@ test_find_space_blocks (void)
   return numfailed ();
 }
 
+/* The model space of the header is replaced by the one of the BLOCK_CONTROL
+   when it is not resolved. A decoded NULL handle there is not shared, it
+   belongs to the header: it was lost, which only a leak checker sees. */
+static int
+test_model_space_header_ref (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  BITCODE_H null_ref, ms;
+
+  failed = 0;
+  null_ref = (BITCODE_H)calloc (1, sizeof (Dwg_Object_Ref));
+  if (!dwg || !null_ref)
+    {
+      fail ("model_space_header_ref: no document");
+      free (null_ref);
+      return numfailed ();
+    }
+  null_ref->handleref.code = 5;
+  dwg->header_vars.BLOCK_RECORD_MSPACE = null_ref;
+  ms = dwg_model_space_ref (dwg);
+  if (!ms || !ms->obj || dwg->header_vars.BLOCK_RECORD_MSPACE != ms)
+    fail ("model_space_header_ref: no model space");
+  else
+    ok ("model_space_header_ref: the model space of the BLOCK_CONTROL");
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -7416,6 +7445,7 @@ main (int argc, char *argv[])
   error += test_dxf_proxy_entity_from_dxf ();
   error += test_dxf_geodata_class_version ();
   error += test_find_space_blocks ();
+  error += test_model_space_header_ref ();
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
   error += test_dxf_wide_handles ();
