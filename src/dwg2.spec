@@ -5582,7 +5582,27 @@ DWG_OBJECT (DATALINK)
     VALUE_TFF ("CUSTOMDATA", 305);
     VALUE_TFF ("DATAMAP_BEGIN", 1);
   }
-  FIELD_BL (num_customdata, 90);
+  // Some DATALINKs end here: the data stream reaches the start of the
+  // string stream, without num_customdata. ODA reads them as 90 0.
+  DECODER
+  {
+    if (dat->from_version >= R_2007 && obj->stringstream_size
+        && bit_position (dat) + 2
+               > (size_t)obj->bitsize - obj->stringstream_size
+                     - (obj->stringstream_size > 0x7fff ? 33 : 17))
+      {
+        _obj->num_customdata = 0;
+        LOG_TRACE ("num_customdata: 0 (end of data stream)\n");
+      }
+    else
+      {
+        FIELD_BL (num_customdata, 90);
+      }
+  }
+  else
+  {
+    FIELD_BL (num_customdata, 90);
+  }
   // ACEXCEL_UPDATEOPTIONS, ACEXCEL_CONNECTION_STRING, ACEXCEL_SOURCEDATE.
   // Each value is an AcValue as in the TABLE customdata items: since r2007
   // with the format_flags (93) before and the unit type, format and value
