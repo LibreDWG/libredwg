@@ -6032,7 +6032,8 @@ test_dxf_pointcloudcolormap_version (void)
 }
 
 /* A failed VIEWPORT before r2004 has added its VX_CONTROL and
-   VX_TABLE_RECORD behind it. Those are not the dropped object. */
+   VX_TABLE_RECORD behind it. The VX_TABLE_RECORD refers to the dropped
+   VIEWPORT: it is dropped also, with its entry in the VX_CONTROL. */
 static int
 test_dxf_dropped_viewport (void)
 {
@@ -6042,7 +6043,8 @@ test_dxf_dropped_viewport (void)
         " 10\n0.0\n 20\n0.0\n 30\n0.0\n 40\n1.0\n410\nModel\n 41\n1.0\n"
         "  0\nENDSEC\n  0\nEOF\n";
   Dwg_Data dwg = { 0 };
-  BITCODE_BL i, num_vx = 0, num_vxctrl = 0;
+  Dwg_Object *ctrl;
+  BITCODE_BL i, num_vx = 0, num_vxctrl = 0, num_entries = 0;
 
   failed = 0;
   dxf_import_text (&dwg, dxf, R_14);
@@ -6053,12 +6055,64 @@ test_dxf_dropped_viewport (void)
       else if (dwg.object[i].fixedtype == DWG_TYPE_VX_CONTROL)
         num_vxctrl++;
     }
-  if (first_object (&dwg, DWG_TYPE_VIEWPORT) || num_vx != 1 || num_vxctrl != 1)
-    fail ("dxf_dropped_viewport: %s, %u VX_TABLE_RECORD, %u VX_CONTROL",
+  ctrl = first_object (&dwg, DWG_TYPE_VX_CONTROL);
+  if (ctrl)
+    num_entries = ctrl->tio.object->tio.VX_CONTROL->num_entries;
+  if (first_object (&dwg, DWG_TYPE_VIEWPORT) || num_vx || num_vxctrl != 1
+      || num_entries)
+    fail ("dxf_dropped_viewport: %s, %u VX_TABLE_RECORD, %u VX_CONTROL, %u "
+          "entries",
           first_object (&dwg, DWG_TYPE_VIEWPORT) ? "VIEWPORT kept" : "dropped",
-          num_vx, num_vxctrl);
+          num_vx, num_vxctrl, num_entries);
   else
-    ok ("dxf_dropped_viewport: the VX objects are kept");
+    ok ("dxf_dropped_viewport: the VX_TABLE_RECORD is dropped");
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
+/* A DXF file which cannot be opened leaves the Dwg_Data cleared, as
+   dwg_read_file does: the programs free it after a failed read. */
+static int
+test_dxf_read_file_missing (void)
+{
+  Dwg_Data dwg;
+  int error;
+
+  failed = 0;
+  memset (&dwg, 0xaa, sizeof (dwg));
+  dwg.opts = 0;
+  error = dxf_read_file ("no-such-dir/no-such-file.dxf", &dwg);
+  if (error < DWG_ERR_CRITICAL || dwg.num_objects || dwg.object
+      || dwg.object_map || dwg.num_classes || dwg.dwg_class)
+    fail ("dxf_read_file_missing: error 0x%x, %u objects", error,
+          (unsigned)dwg.num_objects);
+  else
+    ok ("dxf_read_file_missing: cleared");
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
+/* A DXF without model space block by name, ended by a read error: the
+   completion of the document sets the model space, but did not resolve it,
+   and dwg_insert_entity asserted for it. */
+static int
+test_dxf_no_modelspace (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nLAYER\n  5\n2\n 70\n1\n"
+        "  0\nLAYER\n  5\n1F\n  2\n0\n 70\n0\n 62\n7\n  6\nCONTINUOUS\n"
+        "  0\nENDTAB\n  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n1\n 70\n2\n"
+        "  1\nBLOCK_RECORD\n  5\n1F\n  2\n*U1\n  0\nBLOCK_RECORD\n  5\n3\n"
+        "  2\n*Paper_xSpace\n  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n"
+        "  2\nBLOCKS\n  0  0\n\n";
+  Dwg_Data dwg = { 0 };
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2018);
+  if (!dwg_model_space_ref (&dwg))
+    fail ("dxf_no_modelspace: no model space");
+  else
+    ok ("dxf_no_modelspace: no abort");
   dwg_free (&dwg);
   return numfailed ();
 }
@@ -6135,53 +6189,6 @@ test_dxf_leader_context_points (void)
       else
         ok ("dxf_leader_context_points: the 2 points");
     }
-  dwg_free (&dwg);
-  return numfailed ();
-}
-
-/* A DXF file which cannot be opened leaves the Dwg_Data cleared, as
-   dwg_read_file does: the programs free it after a failed read. */
-static int
-test_dxf_read_file_missing (void)
-{
-  Dwg_Data dwg;
-  int error;
-
-  failed = 0;
-  memset (&dwg, 0xaa, sizeof (dwg));
-  dwg.opts = 0;
-  error = dxf_read_file ("no-such-dir/no-such-file.dxf", &dwg);
-  if (error < DWG_ERR_CRITICAL || dwg.num_objects || dwg.object
-      || dwg.object_map || dwg.num_classes || dwg.dwg_class)
-    fail ("dxf_read_file_missing: error 0x%x, %u objects", error,
-          (unsigned)dwg.num_objects);
-  else
-    ok ("dxf_read_file_missing: cleared");
-  dwg_free (&dwg);
-  return numfailed ();
-}
-
-/* A DXF without model space block by name, ended by a read error: the
-   completion of the document sets the model space, but did not resolve it,
-   and dwg_insert_entity asserted for it. */
-static int
-test_dxf_no_modelspace (void)
-{
-  static const char dxf[]
-      = "  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nLAYER\n  5\n2\n 70\n1\n"
-        "  0\nLAYER\n  5\n1F\n  2\n0\n 70\n0\n 62\n7\n  6\nCONTINUOUS\n"
-        "  0\nENDTAB\n  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n1\n 70\n2\n"
-        "  1\nBLOCK_RECORD\n  5\n1F\n  2\n*U1\n  0\nBLOCK_RECORD\n  5\n3\n"
-        "  2\n*Paper_xSpace\n  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n"
-        "  2\nBLOCKS\n  0  0\n\n";
-  Dwg_Data dwg = { 0 };
-
-  failed = 0;
-  dxf_import_text (&dwg, dxf, R_2018);
-  if (!dwg_model_space_ref (&dwg))
-    fail ("dxf_no_modelspace: no model space");
-  else
-    ok ("dxf_no_modelspace: no abort");
   dwg_free (&dwg);
   return numfailed ();
 }

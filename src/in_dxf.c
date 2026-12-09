@@ -16835,6 +16835,46 @@ dxf_INSERT_to_MINSERT (Dwg_Object *restrict obj)
   return mins;
 }
 
+/* A dropped VIEWPORT added its VX_TABLE_RECORD, which has the DXF handle of
+   the VIEWPORT in its viewport. Drop it also, with its entry in the
+   VX_CONTROL. */
+static void
+dxf_drop_viewport_vx (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
+{
+  Dwg_Object *vxobj;
+  Dwg_Object *ctrl;
+  Dwg_Object_VX_CONTROL *_ctrl;
+  Dwg_Entity_VIEWPORT *_vp = obj->tio.entity->tio.VIEWPORT;
+
+  if (!_vp->vport_entity_header)
+    return;
+  vxobj = dwg_resolve_handle (dwg, _vp->vport_entity_header->absolute_ref);
+  if (!vxobj || vxobj->fixedtype != DWG_TYPE_VX_TABLE_RECORD)
+    return;
+  ctrl = dwg_get_first_object (dwg, DWG_TYPE_VX_CONTROL);
+  if (ctrl)
+    {
+      _ctrl = ctrl->tio.object->tio.VX_CONTROL;
+      for (BITCODE_BS i = 0; _ctrl->entries && i < _ctrl->num_entries; i++)
+        if (_ctrl->entries[i]
+            && _ctrl->entries[i]->absolute_ref == vxobj->handle.value)
+          {
+            _ctrl->num_entries--;
+            if (i < _ctrl->num_entries)
+              memmove (&_ctrl->entries[i], &_ctrl->entries[i + 1],
+                       (_ctrl->num_entries - i) * sizeof (BITCODE_H));
+            break;
+          }
+    }
+  LOG_TRACE ("Drop VX_TABLE_RECORD [%u] of the dropped VIEWPORT\n",
+             (unsigned)vxobj->index);
+  dwg_free_object (vxobj);
+  if (vxobj->index + 1 == dwg->num_objects)
+    dwg->num_objects--;
+  else
+    vxobj->fixedtype = DWG_TYPE_FREED;
+}
+
 static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
     char *restrict name, char *restrict dxfname, Bit_Chain *restrict dat,
     Dwg_Data *restrict dwg, BITCODE_BL ctrl_id, BITCODE_BL *i_p)
@@ -22566,10 +22606,12 @@ fail:
         free (dxfname);
       {
         const BITCODE_BL idx = obj->index;
+        if (obj->fixedtype == DWG_TYPE_VIEWPORT && obj->tio.entity)
+          dxf_drop_viewport_vx (dwg, obj);
         dxf_drop_object_names (idx);
         dwg_free_object (obj);
-        // A VIEWPORT has the VX_CONTROL and VX_TABLE_RECORD it added behind
-        // it: keep the freed slot then, dwg_free frees the added ones.
+        // A VIEWPORT has the VX_CONTROL it added behind it: keep the freed
+        // slot then, dwg_free frees the added one.
         if (idx + 1 == dwg->num_objects)
           dwg->num_objects--;
         else
