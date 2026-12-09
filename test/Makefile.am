@@ -371,6 +371,7 @@ TESTDATA = \
     test-data/2018/assoctrimmingbodyactionparam.dxf \
     test-data/2018/assoctrimmingpathactionparam.dxf \
     test-data/2018/assocviewrepprovisionalperssubentidmanager.dxf \
+    test-data/2018/datalink.dwg \
     test-data/2018/detailboundary.dxf \
     test-data/2018/dgnunderlay.dxf \
     test-data/2018/dwfdefinition.dxf \
