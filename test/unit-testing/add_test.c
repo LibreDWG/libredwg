@@ -6101,6 +6101,44 @@ test_dxf_material_filename (const char *restrict acadver,
   return numfailed ();
 }
 
+/* More LEADEROBJECTCONTEXTDATA points than its num_points are dropped. They
+   were taken by the generic search, which allocated the points again. */
+static int
+test_dxf_leader_context_points (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1027\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nOBJECTS\n  0\nLEADEROBJECTCONTEXTDATA\n  5\n100\n"
+        "330\n0\n100\nAcDbObjectContextData\n 70\n3\n290\n1\n"
+        "100\nAcDbAnnotScaleObjectContextData\n340\n0\n"
+        " 70\n2\n 10\n1.0\n 20\n2.0\n 30\n0.0\n 10\n3.0\n 20\n4.0\n 30\n0.0\n"
+        " 11\n1.0\n 21\n0.0\n 31\n0.0\n290\n1\n 12\n0.0\n 22\n0.0\n 32\n0.0\n"
+        " 13\n0.0\n 23\n0.0\n 33\n0.0\n"
+        " 10\n7.0\n 20\n8.0\n 30\n0.0\n  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_LEADEROBJECTCONTEXTDATA);
+  if (!obj || !obj->tio.object
+      || !obj->tio.object->tio.LEADEROBJECTCONTEXTDATA)
+    fail ("dxf_leader_context_points: no LEADEROBJECTCONTEXTDATA");
+  else
+    {
+      const Dwg_Object_LEADEROBJECTCONTEXTDATA *o
+          = obj->tio.object->tio.LEADEROBJECTCONTEXTDATA;
+      if (o->num_points != 2 || !o->points || o->points[0].x != 1.0
+          || o->points[1].y != 4.0)
+        fail ("dxf_leader_context_points: %u points, points[1].y %g",
+              (unsigned)o->num_points, o->points ? o->points[1].y : 0.0);
+      else
+        ok ("dxf_leader_context_points: the 2 points");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7932,6 +7970,7 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_leader_context_points ();
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();

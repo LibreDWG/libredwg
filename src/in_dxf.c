@@ -16127,21 +16127,22 @@ dxf_set_leader_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
             o->num_points = 0;
         }
       return 1;
+    /* More points than num_points are dropped: the generic search would
+       allocate the points again, and lose these. */
     case 10:
-      if (!o->points || *pt_idx >= o->num_points)
-        return 0;
-      o->points[*pt_idx].x = pair->value.d;
+      if (o->points && *pt_idx < o->num_points)
+        o->points[*pt_idx].x = pair->value.d;
       return 1;
     case 20:
-      if (!o->points || *pt_idx >= o->num_points)
-        return 0;
-      o->points[*pt_idx].y = pair->value.d;
+      if (o->points && *pt_idx < o->num_points)
+        o->points[*pt_idx].y = pair->value.d;
       return 1;
     case 30:
-      if (!o->points || *pt_idx >= o->num_points)
-        return 0;
-      o->points[*pt_idx].z = pair->value.d;
-      (*pt_idx)++;
+      if (o->points && *pt_idx < o->num_points)
+        {
+          o->points[*pt_idx].z = pair->value.d;
+          (*pt_idx)++;
+        }
       return 1;
     case 11:
       o->x_direction.x = pair->value.d;
@@ -21021,6 +21022,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                             }
                           else if (j == 0 && pair->code < 20)
                             {
+                              /* a repeated first point restarts the vector */
+                              double *old = NULL;
+                              (void)dwg_dynapi_entity_value (
+                                  _obj, obj->name, f->name, &old, NULL);
                               pts = (double *)xcalloc (size, is2d ? 16 : 24);
                               if (!pts)
                                 {
@@ -21032,6 +21037,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                               pts[0] = pair->value.d;
                               dwg_dynapi_entity_set_value (_obj, obj->name,
                                                            f->name, &pts, 0);
+                              free (old);
                             }
                           else if (j >= 0 && j < size)
                             {
