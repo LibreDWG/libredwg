@@ -570,6 +570,59 @@ if [ -f cmp_dxf.pl ] && [ -e dwg2dxf ]; then
     done
 fi
 
+# A missing input file is an error, not a crash: alone, later and first of
+# several files. An uninitialised Dwg_Data was freed after the failed read.
+nofile ()
+{
+    prog="$1"
+    shift
+    # shellcheck disable=SC2157
+    if [ -n "$VALGRIND" ] && [ -n "$LOG_COMPILER" ]; then
+        TESTPROG="$LOG_COMPILER $LOG_FLAGS"
+    elif [ -n "@WINE@" ]; then
+        TESTPROG="@WINE@"
+    elif [ -n "$TESTS_ENVIRONMENT" ]; then
+        TESTPROG="$TESTS_ENVIRONMENT @LTEXEC@"
+    else
+        TESTPROG="@LTEXEC@"
+    fi
+    echo "$prog $* (nofile)"
+    # shellcheck disable=SC2086
+    $TESTPROG ./$prog "$@" >"nofile-$prog.log" 2>&1
+    rc=$?
+    # a signal or a valgrind error, not the error of the missing file
+    if [ "$rc" -ge 99 ] && [ "$rc" -ne 255 ]; then
+        echo "$prog $*: exit $rc"
+        i=$((i + 1))
+    else
+        rm -f "nofile-$prog.log"
+    fi
+}
+rm -f ./nofile-*.log
+for prog in dxf2dwg dwg2dxf dwgread dwglayers dwg2SVG dwggrep dwgbmp \
+            dwgrewrite; do
+    prog="$prog${EXEEXT}"
+    [ -e "$prog" ] || continue
+    case $prog in
+        dxf2dwg*) good=nofile-good.dxf ;;
+        *)        good=nofile-good.dwg ;;
+    esac
+    # the outputs are written next to the input
+    cp "${DATADIR}/example_2000.${good##*.}" "$good"
+    case $prog in
+        dwggrep*) opt="-i FOO" ;;
+        dxf2dwg* | dwg2dxf*) opt="-y" ;;
+        *)        opt="" ;;
+    esac
+    # shellcheck disable=SC2086
+    nofile "$prog" $opt nofile.not-exist
+    # shellcheck disable=SC2086
+    nofile "$prog" $opt nofile.not-exist "$good"
+    # shellcheck disable=SC2086
+    nofile "$prog" $opt "$good" nofile.not-exist
+done
+rm -f nofile.not-exist* nofile-good.*
+
 if test "0" = "$i" ; then
     clean
     exit 0

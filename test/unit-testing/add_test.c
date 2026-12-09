@@ -6139,6 +6139,28 @@ test_dxf_leader_context_points (void)
   return numfailed ();
 }
 
+/* A DXF file which cannot be opened leaves the Dwg_Data cleared, as
+   dwg_read_file does: the programs free it after a failed read. */
+static int
+test_dxf_read_file_missing (void)
+{
+  Dwg_Data dwg;
+  int error;
+
+  failed = 0;
+  memset (&dwg, 0xaa, sizeof (dwg));
+  dwg.opts = 0;
+  error = dxf_read_file ("no-such-dir/no-such-file.dxf", &dwg);
+  if (error < DWG_ERR_CRITICAL || dwg.num_objects || dwg.object
+      || dwg.object_map || dwg.num_classes || dwg.dwg_class)
+    fail ("dxf_read_file_missing: error 0x%x, %u objects", error,
+          (unsigned)dwg.num_objects);
+  else
+    ok ("dxf_read_file_missing: cleared");
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7974,6 +7996,7 @@ main (int argc, char *argv[])
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();
+  error += test_dxf_read_file_missing ();
   error += test_dxf_pointcloudcolormap_version ();
   error += test_dxf_classes_error ();
   error += test_dxf_classes_incomplete ();

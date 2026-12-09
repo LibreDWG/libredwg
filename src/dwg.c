@@ -527,6 +527,11 @@ dxf_read_file (const char *restrict filename, Dwg_Data *restrict dwg)
   bool is_binary, needs_newline;
 
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
+  /* clear it first, so that callers may dwg_free it after any error */
+  version = dwg->header.version;
+  memset (dwg, 0, sizeof (Dwg_Data));
+  dwg->opts = loglevel | DWG_OPTS_INDXF;
+  dwg->header.version = version;
 
   if (!filename || !(fp = fopen (filename, "rb")))
     {
@@ -543,11 +548,6 @@ dxf_read_file (const char *restrict filename, Dwg_Data *restrict dwg)
 
   /* Load whole file into memory
    */
-  version = dwg->header.version;
-  memset (dwg, 0, sizeof (Dwg_Data));
-  dwg->opts = loglevel | DWG_OPTS_INDXF;
-  dwg->header.version = version;
-
   memset (&dat, 0, sizeof (Bit_Chain));
   dat.fh = fp;
   dat.opts = dwg->opts;
