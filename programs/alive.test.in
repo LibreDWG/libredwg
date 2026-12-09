@@ -623,6 +623,17 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot lweight failure"
     fi
+    # libplot only closes a path back at its start: the closed LWPOLYLINE
+    # of 2000/Polygon.dwg is a polygon, not a polyline without its last side.
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2000/Polygon.dwg" \
+        >dwgplot-close.svg 2>/dev/null
+    if grep -q '<polygon points="28.922,8.8817 ' dwgplot-close.svg
+    then
+        rm -f dwgplot-close.svg
+    else
+        i=$((i+1))
+        echo "dwgplot close failure"
+    fi
 fi
 
 #run dwgread r11/ACEL10

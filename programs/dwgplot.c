@@ -77,8 +77,8 @@ static int mspace = 0; // only mspace, even when pspace is defined
 Dwg_Data g_dwg;
 static double model_xmin, model_ymin, model_xmax, model_ymax;
 static plPlotter *plotter;
-// the current point of the open libplot path
-static double cur_x, cur_y;
+// the current point and the start of the open libplot path
+static double cur_x, cur_y, start_x, start_y;
 // a line of 0.25 mm is this wide, in the DWG units
 static double line_unit = 1.0;
 static int block_depth = 0;
@@ -548,8 +548,8 @@ path_move (const double x, const double y)
     bbox_add (x, y);
   else
     pl_fmove_r (plotter, x, y);
-  cur_x = x;
-  cur_y = y;
+  cur_x = start_x = x;
+  cur_y = start_y = y;
 }
 
 static void
@@ -566,8 +566,12 @@ path_line (const double x, const double y)
 static void
 path_close (void)
 {
-  if (!measuring)
-    pl_closepath_r (plotter);
+  if (measuring)
+    return;
+  // libplot only closes a path back at its start, else it is open
+  if (cur_x != start_x || cur_y != start_y)
+    pl_fcont_r (plotter, start_x, start_y);
+  pl_closepath_r (plotter);
 }
 
 // A circular arc of less than 180 degrees around the center, from the
