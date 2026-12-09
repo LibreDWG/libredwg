@@ -1688,6 +1688,71 @@ preR13_table_object (Dwg_Data *restrict dwg, Dwg_Object *restrict ctrl,
   return dwg_get_next_object (dwg, type, num + i);
 }
 
+// A r13+ drawing refers to its table records by handle, a pre-R13 DWG by
+// the index of the record in its table. Set the index of all the refs to
+// the records which are written, in the order of encode_preR13_section().
+// Without this all layers, linetypes and styles of the entities are the
+// first one of the table.
+static int
+preR13_set_table_indices (Dwg_Data *restrict dwg)
+{
+  static const Dwg_Object_Type ctrls[] = {
+    DWG_TYPE_BLOCK_CONTROL, DWG_TYPE_LAYER_CONTROL, DWG_TYPE_STYLE_CONTROL,
+    DWG_TYPE_LTYPE_CONTROL, DWG_TYPE_VIEW_CONTROL,  DWG_TYPE_UCS_CONTROL,
+    DWG_TYPE_VPORT_CONTROL, DWG_TYPE_APPID_CONTROL, DWG_TYPE_DIMSTYLE_CONTROL
+  };
+  const BITCODE_H bylayer = dwg->header_vars.LTYPE_BYLAYER;
+  const BITCODE_H byblock = dwg->header_vars.LTYPE_BYBLOCK;
+  Dwg_Object *o;
+  // -1 for the objects which are no written table records
+  BITCODE_RSd *idx
+      = (BITCODE_RSd *)malloc ((dwg->num_objects + 1) * sizeof (BITCODE_RSd));
+  if (!idx)
+    return DWG_ERR_OUTOFMEM;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    idx[i] = -1;
+  for (unsigned c = 0; c < ARRAY_SIZE (ctrls); c++)
+    {
+      const Dwg_Object_Type type = preR13_ctrl_record_type (ctrls[c]);
+      Dwg_Object *ctrl = dwg_get_first_object (dwg, ctrls[c]);
+      // all the table controls share the layout of the common fields
+      Dwg_Object_APPID_CONTROL *_ctrl;
+      BITCODE_RSd n = 0;
+      if (!ctrl || !ctrl->tio.object || !ctrl->tio.object->tio.APPID_CONTROL)
+        continue;
+      _ctrl = ctrl->tio.object->tio.APPID_CONTROL;
+      for (BITCODE_BL i = 0;
+           _ctrl->entries && i < _ctrl->num_entries && n < 32766; i++)
+        {
+          o = _ctrl->entries[i] ? dwg_ref_object (dwg, _ctrl->entries[i])
+                                : NULL;
+          if (o && o->fixedtype == type && o->tio.object
+              && o->index < dwg->num_objects && idx[o->index] < 0
+              && (type != DWG_TYPE_BLOCK_HEADER
+                  || preR13_block_wanted (dwg, o)))
+            idx[o->index] = n++;
+        }
+    }
+  // not in the table
+  o = bylayer ? dwg_ref_object (dwg, bylayer) : NULL;
+  if (o && o->fixedtype == DWG_TYPE_LTYPE && o->index < dwg->num_objects)
+    idx[o->index] = 32767;
+  o = byblock ? dwg_ref_object (dwg, byblock) : NULL;
+  if (o && o->fixedtype == DWG_TYPE_LTYPE && o->index < dwg->num_objects)
+    idx[o->index] = 32766;
+  for (BITCODE_BL i = 0; i < dwg->num_object_refs; i++)
+    {
+      Dwg_Object_Ref *ref = dwg->object_ref[i];
+      if (!ref || !ref->absolute_ref)
+        continue;
+      o = dwg_resolve_handle_silent (dwg, ref->absolute_ref);
+      if (o && o->index < dwg->num_objects && idx[o->index] >= 0)
+        ref->r11_idx = idx[o->index];
+    }
+  free (idx);
+  return 0;
+}
+
 // see below for the elements
 static void
 calc_preR13_ctrl_size (Dwg_Data *restrict dwg, Dwg_Object *obj)
@@ -3462,10 +3527,20 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         }
     }
 
-  // pre-R13 has no LWPOLYLINE
+  // pre-R13 has no LWPOLYLINE and no MTEXT. Its entities are written by
+  // their owner: a R13-R2000 source only has the entity chain, not the
+  // entities list.
   if (dwg->header.from_version >= R_13b1 && dwg->header.version < R_13b1)
     {
-      error |= downconvert_LWPOLYLINE (dwg);
+      if (!(dwg->opts & DWG_OPTS_INDXF))
+        error |= fill_owned_entities (dwg);
+      if (error < DWG_ERR_CRITICAL)
+        error |= downconvert_LWPOLYLINE (dwg);
+      if (error < DWG_ERR_CRITICAL && !(dwg->opts & DWG_OPTS_INDXF))
+        error |= downconvert_MTEXT (dwg);
+      // also with a DXF and the add API, which is marked as from a DXF
+      if (error < DWG_ERR_CRITICAL)
+        error |= preR13_set_table_indices (dwg);
       if (error >= DWG_ERR_CRITICAL)
         return error;
     }
@@ -5726,6 +5801,37 @@ disable_3DSOLID_materials (Dwg_Object *obj)
 }
 #endif
 
+// The pre-R13 fields of a r13+ entity which only the DWG needs, the DXF
+// writes them by itself: the kind of the POLYLINE is in its flag, and the
+// z of an entity with 2D points is only stored with the elevation flag.
+static void
+preR13_dwg_from_later (Dwg_Object *restrict obj)
+{
+  Dwg_Object_Entity *_ent = obj->tio.entity;
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_POLYLINE_3D:
+      _ent->tio.POLYLINE_3D->flag |= FLAG_POLYLINE_3D;
+      break;
+    case DWG_TYPE_POLYLINE_MESH:
+      _ent->tio.POLYLINE_MESH->flag |= FLAG_POLYLINE_MESH;
+      break;
+    case DWG_TYPE_POLYLINE_PFACE:
+      _ent->tio.POLYLINE_PFACE->flag |= FLAG_POLYLINE_PFACE_MESH;
+      break;
+    // their HAS_ELEVATION flag is for 2D points instead
+    case DWG_TYPE_LINE:
+    case DWG_TYPE_POINT:
+    case DWG_TYPE__3DFACE:
+    case DWG_TYPE__3DLINE:
+      return;
+    default:
+      break;
+    }
+  if (_ent->elevation_r11 != 0.0)
+    _ent->flag_r11 |= FLAG_R11_HAS_ELEVATION;
+}
+
 /*
 static int
 encode_preR13_POLYLINE (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
@@ -5812,6 +5918,215 @@ encode_preR13_MINSERT_to_INSERT (Dwg_Object *restrict obj)
   return 0;
 }
 
+// Add the entity to the pre-R13 order, once.
+static void
+preR13_order_push (const Dwg_Data *restrict dwg, const Dwg_Object *restrict o,
+                   BITCODE_BL *restrict order, BITCODE_BL *restrict nump,
+                   char *restrict seen)
+{
+  if (!o || o->supertype != DWG_SUPERTYPE_ENTITY || !o->tio.entity
+      || o->index >= dwg->num_objects || seen[o->index])
+    return;
+  seen[o->index] = 1;
+  order[(*nump)++] = o->index;
+}
+
+// The entities owned by the block, each POLYLINE and INSERT followed by its
+// VERTEXes or ATTRIBs and the SEQEND, as a pre-R13 DWG stores them.
+static void
+preR13_order_block (Dwg_Data *restrict dwg, const Dwg_Object *restrict hdr,
+                    BITCODE_BL *restrict order, BITCODE_BL *restrict nump,
+                    char *restrict seen)
+{
+  const Dwg_Object_BLOCK_HEADER *_hdr = hdr->tio.object->tio.BLOCK_HEADER;
+  for (BITCODE_BL j = 0; _hdr->entities && j < _hdr->num_owned; j++)
+    {
+      Dwg_Object *o
+          = _hdr->entities[j] ? dwg_ref_object (dwg, _hdr->entities[j]) : NULL;
+      if (!o || o->supertype != DWG_SUPERTYPE_ENTITY || !o->tio.entity
+          || is_attrib_vertex (o->fixedtype) || o->fixedtype == DWG_TYPE_SEQEND
+          || o->fixedtype == DWG_TYPE_BLOCK || o->fixedtype == DWG_TYPE_ENDBLK)
+        continue;
+      preR13_order_push (dwg, o, order, nump, seen);
+      if (is_insert_polyline (o->fixedtype))
+        {
+          // by the list of r2004+, or else by the chain from the first to
+          // the last
+          const bool is_poly = o->fixedtype == DWG_TYPE_POLYLINE_2D
+                               || o->fixedtype == DWG_TYPE_POLYLINE_3D
+                               || o->fixedtype == DWG_TYPE_POLYLINE_MESH
+                               || o->fixedtype == DWG_TYPE_POLYLINE_PFACE;
+          void *_o = o->tio.entity->tio.INSERT;
+          BITCODE_H seqend = NULL, first = NULL, last = NULL, *list = NULL;
+          BITCODE_BL num_owned = 0;
+          dwg_dynapi_entity_value (_o, o->name, "num_owned", &num_owned, NULL);
+          dwg_dynapi_entity_value (_o, o->name, is_poly ? "vertex" : "attribs",
+                                   &list, NULL);
+          dwg_dynapi_entity_value (_o, o->name,
+                                   is_poly ? "first_vertex" : "first_attrib",
+                                   &first, NULL);
+          dwg_dynapi_entity_value (_o, o->name,
+                                   is_poly ? "last_vertex" : "last_attrib",
+                                   &last, NULL);
+          if (list && num_owned)
+            {
+              for (BITCODE_BL k = 0; k < num_owned; k++)
+                {
+                  Dwg_Object *sub
+                      = list[k] ? dwg_ref_object (dwg, list[k]) : NULL;
+                  if (sub && is_attrib_vertex (sub->fixedtype))
+                    preR13_order_push (dwg, sub, order, nump, seen);
+                }
+            }
+          else if (first && last && first->absolute_ref)
+            {
+              Dwg_Object *sub = dwg_ref_object (dwg, first);
+              BITCODE_BL steps = 0;
+              while (sub && is_attrib_vertex (sub->fixedtype)
+                     && steps++ < dwg->num_objects)
+                {
+                  preR13_order_push (dwg, sub, order, nump, seen);
+                  if (sub->handle.value == last->absolute_ref)
+                    break;
+                  sub = dwg_next_entity (sub);
+                }
+            }
+          if (dwg_dynapi_entity_value (_o, o->name, "seqend", &seqend, NULL)
+              && seqend)
+            preR13_order_push (dwg, dwg_ref_object (dwg, seqend), order, nump,
+                               seen);
+        }
+    }
+}
+
+// The objects of a r13+ drawing are ordered by handle, with the entities of
+// all blocks mixed, each with a handle to its owner. A pre-R13 DWG has the
+// model and paper space entities in the entities section, and the others
+// in the blocks section from their BLOCK to the ENDBLK. Returns the indices
+// of the entities of the section in this order, or NULL.
+static BITCODE_BL *
+preR13_section_order (Dwg_Data *restrict dwg,
+                      const EntitySectionIndexR11 section,
+                      BITCODE_BL *restrict nump)
+{
+  // the owned entities are linked as in the version of the source
+  const Dwg_Version_Type version = dwg->header.version;
+  Dwg_Object *ms, *ps;
+  BITCODE_BL *order
+      = (BITCODE_BL *)calloc (dwg->num_objects + 1, sizeof (BITCODE_BL));
+  char *seen = (char *)calloc (dwg->num_objects + 1, 1);
+  *nump = 0;
+  if (!order || !seen)
+    {
+      free (order);
+      free (seen);
+      return NULL;
+    }
+  dwg->header.version = dwg->header.from_version;
+  if (dwg->dirty_refs)
+    dwg_resolve_objectrefs_silent (dwg);
+  ms = dwg_model_space_object (dwg);
+  ps = dwg_paper_space_object (dwg);
+  if (section == ENTITIES_SECTION_INDEX)
+    {
+      if (ms && ms->fixedtype == DWG_TYPE_BLOCK_HEADER && ms->tio.object)
+        preR13_order_block (dwg, ms, order, nump, seen);
+      if (ps && ps != ms && ps->fixedtype == DWG_TYPE_BLOCK_HEADER
+          && ps->tio.object)
+        preR13_order_block (dwg, ps, order, nump, seen);
+    }
+  else if (section == BLOCKS_SECTION_INDEX)
+    {
+      for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+        {
+          Dwg_Object *hdr = &dwg->object[i];
+          Dwg_Object *blk, *endblk;
+          // neither the model space, nor the layouts
+          if (hdr == ms || hdr == ps || !preR13_block_wanted (dwg, hdr))
+            continue;
+          blk = get_first_owned_block (hdr);
+          endblk = get_last_owned_block (hdr);
+          if (!blk || blk->fixedtype != DWG_TYPE_BLOCK || !endblk
+              || endblk->fixedtype != DWG_TYPE_ENDBLK)
+            {
+              LOG_WARN ("Skip the entities of BLOCK_HEADER " FORMAT_HV
+                        " without BLOCK or ENDBLK",
+                        hdr->handle.value);
+              continue;
+            }
+          // both or none
+          if (seen[blk->index] || seen[endblk->index])
+            continue;
+          preR13_order_push (dwg, blk, order, nump, seen);
+          preR13_order_block (dwg, hdr, order, nump, seen);
+          preR13_order_push (dwg, endblk, order, nump, seen);
+        }
+    }
+  dwg->header.version = version;
+  free (seen);
+  return order;
+}
+
+// Patch block_offset_r11 in the already written BLOCK_HEADER entry of the
+// BLOCK entity, which is written next.
+static void
+preR13_patch_block_offset (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
+                           const Dwg_Object *restrict obj)
+{
+  // patch block_offset_r11 in already-written BLOCK_HEADER
+  // entry. obj->address was set to size_adr during table
+  // encode. R11 layout: flag(1) + name(32) + used(2) = 35
+  // bytes offset.
+  if (obj->tio.entity->ownerhandle)
+    {
+      Dwg_Object *_hdr_obj
+          = dwg_ref_object (dwg, obj->tio.entity->ownerhandle);
+      if (_hdr_obj && _hdr_obj->fixedtype == DWG_TYPE_BLOCK_HEADER
+          && _hdr_obj->address)
+        {
+          size_t patch_pos, entry_sz;
+          Dwg_Object_BLOCK_HEADER *_bhdr
+              = _hdr_obj->tio.object->tio.BLOCK_HEADER;
+          BITCODE_RL off = (dat->byte - dwg->header.blocks_start) & 0xFFFFFFFF;
+          if (dat->version > R_2_22)
+            off |= 0x40000000;
+          _bhdr->block_offset_r11 = off;
+          // patch the already-written RL field at offset 35
+          patch_pos = _hdr_obj->address + 35;
+          entry_sz = _hdr_obj->size ? _hdr_obj->size
+                                    : dwg->header.section[SECTION_BLOCK].size;
+          if (patch_pos + 4 <= dat->size)
+            {
+              size_t saved = dat->byte;
+              dat->byte = patch_pos;
+              bit_write_RL (dat, off);
+              if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
+                {
+                  char *u8 = bit_T_to_utf8 (_bhdr->name);
+                  LOG_TRACE ("BLOCK_HEADER(%s)"
+                             ".block_offset_r11 = 0x%x"
+                             " (patched @0x%zx)\n",
+                             u8 ? u8 : "", off, patch_pos);
+                  bit_free_T_utf8 (u8, _bhdr->name);
+                }
+              // re-write CRC of this entry (last 2 bytes)
+              if (entry_sz >= 2 && _hdr_obj->address + entry_sz <= dat->size)
+                {
+                  BITCODE_RS crc;
+                  dat->byte = _hdr_obj->address + entry_sz - 2;
+                  crc = bit_calc_CRC (0xC0C1, &dat->chain[_hdr_obj->address],
+                                      entry_sz - 2);
+                  bit_write_RS (dat, crc);
+                  LOG_TRACE ("BLOCK_HEADER entry CRC patched:"
+                             " %04X\n",
+                             crc);
+                }
+              dat->byte = saved;
+            }
+        }
+    }
+}
+
 // blocks might be mixed in-between normal entities. from BLOCK to ENDBLK
 // extras begin with a jump, until a jump back
 static BITCODE_RL
@@ -5821,15 +6136,34 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
   BITCODE_RL numentities = 0;
   bool in_blocks = false;
   bool past_blocks = false;
+  // The entities of a r13+ drawing are placed by their owner, not by their
+  // position as with a pre-R13 drawing or an imported DXF.
+  const bool by_owner = dat->version >= R_2_20b
+                        && dwg->header.from_version >= R_13b1
+                        && !(dwg->opts & DWG_OPTS_INDXF);
+  BITCODE_BL *order = NULL;
+  BITCODE_BL num_order = dwg->num_objects;
   LOG_INFO ("===========================\n"
             "%s from 0x%zx\n",
             section == ENTITIES_SECTION_INDEX ? "Entities"
             : section == BLOCKS_SECTION_INDEX ? "Blocks"
                                               : "Extras",
             dat->byte);
-  for (unsigned index = 0; index < dwg->num_objects; index++)
+  if (by_owner)
     {
-      Dwg_Object *obj = &dwg->object[index];
+      if (section == EXTRAS_SECTION_INDEX)
+        return 0;
+      order = preR13_section_order (dwg, section, &num_order);
+      if (!order)
+        {
+          LOG_ERROR ("Out of memory");
+          *error |= DWG_ERR_OUTOFMEM;
+          return 0;
+        }
+    }
+  for (unsigned index = 0; index < num_order; index++)
+    {
+      Dwg_Object *obj = &dwg->object[order ? order[index] : index];
       size_t size_pos = 0UL;
       BITCODE_RC entmode = 0;
       // skip table objects or uninitialized entities
@@ -5859,7 +6193,13 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
           continue;
         }
       // check if block/extras or entity member
-      if (dat->version >= R_2_20b && section == ENTITIES_SECTION_INDEX)
+      if (order)
+        {
+          if (section == BLOCKS_SECTION_INDEX
+              && obj->fixedtype == DWG_TYPE_BLOCK)
+            preR13_patch_block_offset (dat, dwg, obj);
+        }
+      else if (dat->version >= R_2_20b && section == ENTITIES_SECTION_INDEX)
         {
           // but belongs to a block
           if (obj->fixedtype == DWG_TYPE_BLOCK)
@@ -5987,65 +6327,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
               else
                 {
                   in_blocks = true;
-                  // patch block_offset_r11 in already-written BLOCK_HEADER
-                  // entry. obj->address was set to size_adr during table
-                  // encode. R11 layout: flag(1) + name(32) + used(2) = 35
-                  // bytes offset.
-                  if (obj->tio.entity->ownerhandle)
-                    {
-                      Dwg_Object *_hdr_obj
-                          = dwg_ref_object (dwg, obj->tio.entity->ownerhandle);
-                      if (_hdr_obj
-                          && _hdr_obj->fixedtype == DWG_TYPE_BLOCK_HEADER
-                          && _hdr_obj->address)
-                        {
-                          size_t patch_pos, entry_sz;
-                          Dwg_Object_BLOCK_HEADER *_bhdr
-                              = _hdr_obj->tio.object->tio.BLOCK_HEADER;
-                          BITCODE_RL off
-                              = (dat->byte - dwg->header.blocks_start)
-                                & 0xFFFFFFFF;
-                          if (dat->version > R_2_22)
-                            off |= 0x40000000;
-                          _bhdr->block_offset_r11 = off;
-                          // patch the already-written RL field at offset 35
-                          patch_pos = _hdr_obj->address + 35;
-                          entry_sz
-                              = _hdr_obj->size
-                                    ? _hdr_obj->size
-                                    : dwg->header.section[SECTION_BLOCK].size;
-                          if (patch_pos + 4 <= dat->size)
-                            {
-                              size_t saved = dat->byte;
-                              dat->byte = patch_pos;
-                              bit_write_RL (dat, off);
-                              if (DWG_LOGLEVEL >= DWG_LOGLEVEL_TRACE)
-                                {
-                                  char *u8 = bit_T_to_utf8 (_bhdr->name);
-                                  LOG_TRACE ("BLOCK_HEADER(%s)"
-                                             ".block_offset_r11 = 0x%x"
-                                             " (patched @0x%zx)\n",
-                                             u8 ? u8 : "", off, patch_pos);
-                                  bit_free_T_utf8 (u8, _bhdr->name);
-                                }
-                              // re-write CRC of this entry (last 2 bytes)
-                              if (entry_sz >= 2
-                                  && _hdr_obj->address + entry_sz <= dat->size)
-                                {
-                                  BITCODE_RS crc;
-                                  dat->byte = _hdr_obj->address + entry_sz - 2;
-                                  crc = bit_calc_CRC (
-                                      0xC0C1, &dat->chain[_hdr_obj->address],
-                                      entry_sz - 2);
-                                  bit_write_RS (dat, crc);
-                                  LOG_TRACE ("BLOCK_HEADER entry CRC patched:"
-                                             " %04X\n",
-                                             crc);
-                                }
-                              dat->byte = saved;
-                            }
-                        }
-                    }
+                  preR13_patch_block_offset (dat, dwg, obj);
                 }
             }
           if (obj->fixedtype == DWG_TYPE_ENDBLK)
@@ -6092,7 +6374,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
             }
         }
       // extras entities come after all block entities in the object list
-      if (section == EXTRAS_SECTION_INDEX)
+      if (!order && section == EXTRAS_SECTION_INDEX)
         {
           if (obj->tio.entity->entmode == 3)
             {
@@ -6170,21 +6452,26 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       }
 
       // The option bits of the pre-R13 entities are not stored in a DXF
-      // nor in a later DWG: compute them from the field values.
+      // nor in a later DWG: compute them from the field values. A pre-R13
+      // DWG has them already and is kept as is.
       SINCE (R_2_20b)
       {
         PRE (R_13b1)
         {
-          dwg_preR13_entity_opts (obj, dat->version,
-                                  (dat->opts & DWG_OPTS_INDXF) != 0, false);
+          const bool from_dxf = (dat->opts & DWG_OPTS_INDXF) != 0;
+          const bool complete = from_dxf || dwg->header.from_version >= R_13b1;
+          dwg_preR13_entity_opts (obj, dat->version, from_dxf, complete);
+          if (complete)
+            preR13_dwg_from_later (obj);
         }
       }
 
       // DXF roundtrip may leave block polylines without their VERTEX
       // children (the vertices land in the entities section instead).
       // Clear HAS_ATTRIBS so ODA does not expect VERTEX children here
-      // and bail out with "Illegal entity type".
-      if (section == BLOCKS_SECTION_INDEX
+      // and bail out with "Illegal entity type". Not with a r13+ drawing,
+      // there they follow.
+      if (!order && section == BLOCKS_SECTION_INDEX
           && (obj->fixedtype == DWG_TYPE_POLYLINE_2D
               || obj->fixedtype == DWG_TYPE_POLYLINE_3D
               || obj->fixedtype == DWG_TYPE_POLYLINE_MESH
@@ -6282,6 +6569,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
         }
       }
     }
+  free (order);
   return numentities;
 }
 

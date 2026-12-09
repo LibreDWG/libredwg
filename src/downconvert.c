@@ -1910,7 +1910,7 @@ preR13_extrusion_opts (Dwg_Object *restrict obj)
 }
 
 /* The common fields of a pre-R13 entity, which a r13+ entity has elsewhere:
-   the elevation, thickness, linetype and the paperspace flag. */
+   the elevation, thickness, color, linetype and the paperspace flag. */
 static void
 preR13_common_from_later (Dwg_Object *restrict obj)
 {
@@ -1987,6 +1987,15 @@ preR13_common_from_later (Dwg_Object *restrict obj)
     {
       _ent->thickness_r11 = thickness;
       _ent->flag_r11 |= FLAG_R11_HAS_THICKNESS;
+    }
+  // an index color, not ByLayer (256, or 0 with the method of r2004+) and no
+  // true color
+  if (!(_ent->flag_r11 & FLAG_R11_HAS_COLOR) && _ent->color.index >= 0
+      && _ent->color.index < 256 && _ent->color.method != 0xc2
+      && (_ent->color.index || _ent->color.method != 0xc0))
+    {
+      _ent->color_r11 = (BITCODE_RCd)_ent->color.index;
+      _ent->flag_r11 |= FLAG_R11_HAS_COLOR;
     }
   // 0 is ByLayer. ByBlock and Continuous have no handle since r2000
   if (_ent->ltype_flags == 1 && dwg->header_vars.LTYPE_BYBLOCK)

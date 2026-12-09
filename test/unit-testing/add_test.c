@@ -1572,6 +1572,164 @@ test_lwpolyline_to_preR13 (void)
   return numfailed ();
 }
 
+/* GH #1636: the optional fields of the pre-R13 entities are only stored
+   with their option bits, and the table records are referred to by index.
+   A r13+ drawing written as pre-R13 DWG lost the style of the TEXT, the
+   widths and bulges of the POLYLINE and its VERTEXes, the angle of the POINT
+   and the color, and all entities were on the first layer. */
+static int
+test_preR13_dwg_optional_fields (void)
+{
+  const char *dwgfile = "preR13_optional.dwg";
+  const dwg_point_2d pts[] = { { 0.0, 0.0 }, { 1.0, 2.0 }, { 3.0, 1.0 } };
+  const dwg_point_3d pt = { 1.0, 2.0, 0.0 }, pt2 = { 3.0, 4.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Dwg_Object_STYLE *style;
+  Dwg_Object_LAYER *layer;
+  Dwg_Entity_TEXT *text;
+  Dwg_Entity_POLYLINE_2D *pline;
+  Dwg_Entity_POINT *point;
+  int error, texts = 0, plines = 0, vertices = 0, bulges = 0, points = 0;
+  BITCODE_BL i;
+
+  failed = 0;
+  if (!hdr)
+    {
+      fail ("preR13_dwg_optional: cannot create drawing");
+      return 1;
+    }
+  layer = dwg_add_LAYER (dwg, "L1");
+  style = dwg_add_STYLE (dwg, "NARROW");
+  text = dwg_add_TEXT (hdr, "text", &pt, 2.5);
+  pline = dwg_add_POLYLINE_2D (hdr, 3, pts);
+  point = dwg_add_POINT (hdr, &pt2);
+  if (layer && style && text && pline && point)
+    {
+      Dwg_Object *obj = dwg_obj_generic_to_object (point, &error);
+      text->style = dwg_add_handleref (
+          dwg, 5, dwg_obj_generic_handlevalue (style), NULL);
+      pline->start_width = 0.5;
+      pline->end_width = 0.25;
+      point->x_ang = deg2rad (30.0);
+      obj->tio.entity->layer = dwg_add_handleref (
+          dwg, 5, dwg_obj_generic_handlevalue (layer), NULL);
+      obj->tio.entity->color.index = 3;
+      for (i = 0; i < dwg->num_objects; i++)
+        {
+          /* the 2nd vertex */
+          if (dwg->object[i].fixedtype == DWG_TYPE_VERTEX_2D
+              && dwg->object[i].tio.entity->tio.VERTEX_2D->point.x == 1.0)
+            {
+              Dwg_Entity_VERTEX_2D *v
+                  = dwg->object[i].tio.entity->tio.VERTEX_2D;
+              v->bulge = 1.0;
+              v->start_width = 0.5;
+              v->end_width = 0.125;
+            }
+        }
+    }
+  else
+    fail ("preR13_dwg_optional: cannot add the entities");
+  dwg->header.from_version = R_2000;
+  dwg->header.version = R_12;
+  error = dwg_write_file (dwgfile, dwg);
+  dwg->header.version = R_2000;
+  dwg_free (dwg);
+  free (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("preR13_dwg_optional: dwg_write_file 0x%x", error);
+      unlink (dwgfile);
+      return 1;
+    }
+  error = dwg_read_file (dwgfile, &dwg2);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("preR13_dwg_optional: dwg_read_file 0x%x", error);
+      dwg_free (&dwg2);
+      return 1;
+    }
+#  define NEAR(a, b) (fabs ((a) - (b)) < 1e-6)
+  for (i = 0; i < dwg2.num_objects; i++)
+    {
+      const Dwg_Object *obj = &dwg2.object[i];
+      const Dwg_Object_Entity *ent = obj->tio.entity;
+      if (obj->supertype != DWG_SUPERTYPE_ENTITY || !ent)
+        continue;
+      if (obj->fixedtype == DWG_TYPE_TEXT)
+        {
+          char *name
+              = ent->tio.TEXT->style
+                    ? dwg_handle_name (&dwg2, "STYLE", ent->tio.TEXT->style)
+                    : NULL;
+          texts++;
+          if (!name || strcmp (name, "NARROW"))
+            fail ("preR13_dwg_optional: TEXT style %s, expected NARROW",
+                  name ? name : "(none)");
+          free (name);
+        }
+      else if (obj->fixedtype == DWG_TYPE_POLYLINE_2D)
+        {
+          const Dwg_Entity_POLYLINE_2D *_o = ent->tio.POLYLINE_2D;
+          plines++;
+          if (!NEAR (_o->start_width, 0.5) || !NEAR (_o->end_width, 0.25))
+            fail ("preR13_dwg_optional: POLYLINE widths %f %f, expected 0.5 "
+                  "0.25",
+                  _o->start_width, _o->end_width);
+        }
+      else if (obj->fixedtype == DWG_TYPE_VERTEX_2D)
+        {
+          const Dwg_Entity_VERTEX_2D *_o = ent->tio.VERTEX_2D;
+          vertices++;
+          if (_o->point.x == 1.0)
+            {
+              if (NEAR (_o->bulge, 1.0))
+                bulges++;
+              if (!NEAR (_o->start_width, 0.5) || !NEAR (_o->end_width, 0.125))
+                fail ("preR13_dwg_optional: VERTEX widths %f %f, expected "
+                      "0.5 0.125",
+                      _o->start_width, _o->end_width);
+            }
+          else if (_o->bulge != 0.0 || _o->start_width != 0.0)
+            fail ("preR13_dwg_optional: VERTEX bulge %f, width %f, expected "
+                  "none",
+                  _o->bulge, _o->start_width);
+        }
+      else if (obj->fixedtype == DWG_TYPE_POINT)
+        {
+          char *name = ent->layer
+                           ? dwg_handle_name (&dwg2, "LAYER", ent->layer)
+                           : NULL;
+          points++;
+          if (!NEAR (ent->tio.POINT->x_ang, deg2rad (30.0)))
+            fail ("preR13_dwg_optional: POINT x_ang %f, expected %f",
+                  ent->tio.POINT->x_ang, deg2rad (30.0));
+          if (!name || strcmp (name, "L1"))
+            fail ("preR13_dwg_optional: POINT layer %s, expected L1",
+                  name ? name : "(none)");
+          if (!(ent->flag_r11 & FLAG_R11_HAS_COLOR) || ent->color_r11 != 3)
+            fail ("preR13_dwg_optional: POINT color %d, flag 0x%x, expected 3",
+                  (int)ent->color_r11, (unsigned)ent->flag_r11);
+          free (name);
+        }
+    }
+#  undef NEAR
+  dwg_free (&dwg2);
+  if (texts != 1 || plines != 1 || vertices != 3 || bulges != 1 || points != 1)
+    fail ("preR13_dwg_optional: %d TEXT, %d POLYLINE, %d VERTEX, %d with "
+          "bulge, %d POINT, expected 1, 1, 3, 1, 1",
+          texts, plines, vertices, bulges, points);
+  if (!numfailed ())
+    ok ("preR13_dwg_optional: style, widths, bulge, angle, layer and color "
+        "kept");
+  return numfailed ();
+}
+
 /* GH #1636: the groups left out of the pre-R13 DXF of a r13+ drawing must
    stay in the pre-R13 DWG: the flag of a 3D POLYLINE was not encoded, with
    its option bit set, and the DWG could not be decoded again. */
@@ -6777,6 +6935,7 @@ main (int argc, char *argv[])
   error += test_dxf_preR13_minsert ();
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
+  error += test_preR13_dwg_optional_fields ();
   error += test_polyline_3d_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();
   error += test_dxf_dictionary_empty_item ();
