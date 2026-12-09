@@ -206,9 +206,9 @@ dxf_subsize (const char *subclass, const char *field)
   pair = NULL
 #define EXPECT_H_DXF(field, htype, dxf, _type)                                \
   EXPECT_DXF (obj->name, #field, dxf);                                        \
-  if (pair->value.u)                                                          \
+  if (pair->value.h)                                                          \
     {                                                                         \
-      BITCODE_H hdl = dwg_add_handleref (dwg, htype, pair->value.u, obj);     \
+      BITCODE_H hdl = dwg_add_handleref (dwg, htype, pair->value.h, obj);     \
       dwg_dynapi_entity_set_value (o, obj->name, field, &hdl, 1);             \
       LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", obj->name, field,         \
                  ARGS_REF (hdl), pair->code);                                 \
@@ -259,9 +259,9 @@ dxf_subsize (const char *subclass, const char *field)
   pair = NULL;
 #define EXPECT_SUB_H_DXF(sub, field, htype, dxf, _type)                       \
   EXPECT_DXF (obj->name, field, dxf);                                         \
-  if (pair->value.u)                                                          \
+  if (pair->value.h)                                                          \
     {                                                                         \
-      BITCODE_H hdl = dwg_add_handleref (dwg, htype, pair->value.u, obj);     \
+      BITCODE_H hdl = dwg_add_handleref (dwg, htype, pair->value.h, obj);     \
       dwg_dynapi_subclass_set_value (dwg, o, f->type, field, &hdl, 1);        \
       LOG_TRACE ("%s.%s.%s = " FORMAT_REF " [H %d]\n", obj->name, sub, field, \
                  ARGS_REF (hdl), pair->code);                                 \
@@ -1127,8 +1127,9 @@ dxf_read_pair_1 (Bit_Chain *dat)
     case DWG_VT_OBJECTID:
       // BINARY: hex string without len
       dxf_read_string (dat, NULL);
-      sscanf (buf, "%X", &pair->value.u);
-      LOG_TRACE ("  dxf (%d, %X)\n", (int)pair->code, pair->value.u);
+      sscanf (buf, FORMAT_HV, &pair->value.h);
+      LOG_TRACE ("  dxf (%d, " FORMAT_HV ")\n", (int)pair->code,
+                 pair->value.h);
       break;
     case DWG_VT_INVALID:
     default:
@@ -1908,9 +1909,9 @@ dxf_header_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           else if (strEQc (f->type, "H"))
             {
               BITCODE_H hdl;
-              hdl = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
-              LOG_TRACE ("HEADER.%s %X [H %d]\n", &field[1], pair->value.u,
-                         pair->code);
+              hdl = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
+              LOG_TRACE ("HEADER.%s " FORMAT_HV " [H %d]\n", &field[1],
+                         pair->value.h, pair->code);
               dwg_dynapi_header_set_value (dwg, &field[1], &hdl, 1);
             }
           else if (strEQc (f->type, "CMC"))
@@ -2197,23 +2198,31 @@ dxf_scan_handles (const Bit_Chain *restrict dat)
         {
           BITCODE_RLL hdl = 0;
           size_t i = 0;
-          // as hex, as read with sscanf "%X"
+          int too_wide = 0;
+          // as hex, as read with sscanf
           while (i < len && (value[i] == ' ' || value[i] == '\t'))
             i++;
-          for (; i < len && hdl <= UINT32_MAX; i++)
+          for (; i < len; i++)
             {
               const char c = value[i];
+              unsigned digit;
               if (c >= '0' && c <= '9')
-                hdl = (hdl << 4) | (BITCODE_RLL)(c - '0');
+                digit = (unsigned)(c - '0');
               else if (c >= 'A' && c <= 'F')
-                hdl = (hdl << 4) | (BITCODE_RLL)(c - 'A' + 10);
+                digit = (unsigned)(c - 'A' + 10);
               else if (c >= 'a' && c <= 'f')
-                hdl = (hdl << 4) | (BITCODE_RLL)(c - 'a' + 10);
+                digit = (unsigned)(c - 'a' + 10);
               else
                 break;
+              if (hdl >> 60) // more than 64 bit
+                {
+                  too_wide = 1;
+                  break;
+                }
+              hdl = (hdl << 4) | digit;
             }
           // a pair holds no wider handle
-          if (!hdl || hdl > UINT32_MAX)
+          if (!hdl || too_wide)
             continue;
           if (hdl > dxf_hdls.max)
             dxf_hdls.max = hdl;
@@ -3142,7 +3151,7 @@ add_LTYPE_dashes (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             j++;
           CHK_dashes (j, dashes);
           o->dashes[j].style
-              = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
+              = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
           LOG_TRACE ("LTYPE.dashes[%d].style = " FORMAT_REF " [H 340]\n", j,
                      ARGS_REF (o->dashes[j].style));
         }
@@ -3792,7 +3801,7 @@ add_MESH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           else
             {
               pr->material
-                  = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
+                  = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
               LOG_TRACE (
                   "MESH.subent_overrides[%d].props[%d].material = " FORMAT_REF
                   " [H 330]\n",
@@ -4949,7 +4958,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                && (hdl_idx + 1) < (int)o->paths[j].num_boundary_handles)
         {
           BITCODE_H ref
-              = dwg_add_handleref (obj->parent, 4, pair->value.u, obj);
+              = dwg_add_handleref (obj->parent, 4, pair->value.h, obj);
           CHK_paths;
           hdl_idx++;
           if ((unsigned)hdl_idx > o->paths[j].num_boundary_handles)
@@ -5314,14 +5323,14 @@ add_MULTILEADER_lines (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               break;
             case 340:
               lline->ltype
-                  = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
+                  = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
               LOG_TRACE ("%s.leaders[].lines[%d].ltype = " FORMAT_REF
                          " [H %d]\n",
                          obj->name, i, ARGS_REF (lline->ltype), pair->code);
               break;
             case 341:
               lline->arrow_handle
-                  = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
+                  = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
               LOG_TRACE ("%s.leaders[].lines[%d].arrow_handle = " FORMAT_REF
                          " [H %d]\n",
                          obj->name, i, ARGS_REF (lline->arrow_handle),
@@ -5633,7 +5642,7 @@ add_MULTILEADER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                   if (ctx->has_content_blk)
                     goto unknown_mleader;
                   ctx->content.txt.style
-                      = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
+                      = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
                   LOG_TRACE ("%s.ctx.content.txt.style = " FORMAT_REF
                              " [%d H]\n",
                              obj->name, ARGS_REF (ctx->content.txt.style),
@@ -5877,7 +5886,7 @@ add_MULTILEADER (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                 goto unknown_mleader;
               // absolute, as in the DWG of the object
               ctx->content.blk.block_table = dwg_add_handleref (
-                  obj->parent, 4, pair->value.u,
+                  obj->parent, 4, pair->value.h,
                   obj->fixedtype == DWG_TYPE_MLEADEROBJECTCONTEXTDATA ? NULL
                                                                       : obj);
               LOG_TRACE ("%s.ctx.content.blk.block_table = " FORMAT_REF
@@ -6376,7 +6385,7 @@ add_AcDbDataTable (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               break;
             case 360:
               cell->value.data_handle
-                  = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+                  = dwg_add_handleref (dwg, 3, pair->value.h, obj);
               r++;
               break;
             default:
@@ -6527,10 +6536,10 @@ add_AcDbTableCells (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             c->left_visibility = pair->value.u;
             break;
           case 344:
-            c->text_style = dwg_add_handleref (dwg, 3, pair->value.u, NULL);
+            c->text_style = dwg_add_handleref (dwg, 3, pair->value.h, NULL);
             break;
           case 340:
-            c->block_handle = dwg_add_handleref (dwg, 3, pair->value.u, NULL);
+            c->block_handle = dwg_add_handleref (dwg, 3, pair->value.h, NULL);
             break;
           case 144:
             c->block_scale = pair->value.d;
@@ -6923,7 +6932,7 @@ add_CellStyle (Dwg_Object *restrict obj, Dwg_CellStyle *o, const char *key,
           if (mode == CONTENTFORMAT)
             {
               o->content_format.text_style
-                  = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+                  = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
               LOG_TRACE ("%s.%s.content_format.text_style = " FORMAT_REF
                          " [H 5 %d]\n",
                          obj->name, key,
@@ -6934,7 +6943,7 @@ add_CellStyle (Dwg_Object *restrict obj, Dwg_CellStyle *o, const char *key,
               if (grid < 0 || grid >= (int)o->num_borders)
                 return NULL;
               o->borders[grid].ltype
-                  = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+                  = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
               LOG_TRACE ("%s.%s.borders[%d].ltype = " FORMAT_REF " [H 5 %d]\n",
                          obj->name, key, grid,
                          ARGS_REF (o->borders[grid].ltype), pair->code);
@@ -7421,7 +7430,7 @@ add_DIMASSOC (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             if (!o->ref[i].xrefs)
               return NULL;
             o->ref[i].xrefs[n]
-                = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+                = dwg_add_handleref (dwg, 4, pair->value.h, obj);
             LOG_TRACE ("%s.ref[%d].xrefs[%d] = " FORMAT_REF " [H* %d]\n",
                        obj->name, i, n, ARGS_REF (o->ref[i].xrefs[n]),
                        pair->code);
@@ -7469,7 +7478,7 @@ add_DIMASSOC (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             if (!o->ref[i].intsectobj)
               return NULL;
             o->ref[i].intsectobj[n]
-                = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+                = dwg_add_handleref (dwg, 5, pair->value.h, obj);
             LOG_TRACE ("%s.ref[%d].intsectobj[%d] = " FORMAT_REF " [H %d]\n",
                        obj->name, i, n, ARGS_REF (o->ref[i].intsectobj[n]),
                        pair->code);
@@ -7588,7 +7597,7 @@ add_LAYER_entry (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           break;
         case 360:
           o->entries[i].handle
-              = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              = dwg_add_handleref (dwg, 5, pair->value.h, obj);
           LOG_TRACE ("%s.entries[%d].handle = " FORMAT_REF " [H %d]\n",
                      obj->name, i, ARGS_REF (o->entries[i].handle),
                      pair->code);
@@ -7682,7 +7691,7 @@ add_EVALVARIANT_70 (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
                  pair->value.s.ptr, pair->code);
       break;
     case DWG_VT_HANDLE:
-      value->u.handle = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+      value->u.handle = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
       LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", "EvalVariant", "value",
                  ARGS_REF (value->u.handle), pair->code);
       break;
@@ -7792,7 +7801,7 @@ add_VALUEPARAMs (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
             dxf_free_pair (pair);
           return 0;
         }
-      value->vars[j].handle = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+      value->vars[j].handle = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
       LOG_TRACE ("%s.vars[%u].handle = " FORMAT_REF " [H %d]\n", "VALUEPARAM",
                  j, ARGS_REF (value->vars[j].handle), pair->code);
       dxf_free_pair (pair);
@@ -7807,7 +7816,7 @@ add_VALUEPARAMs (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
         dxf_free_pair (pair);
       return 0;
     }
-  value->controlled_objdep = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+  value->controlled_objdep = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
   LOG_TRACE ("%s.controlled_objdep = " FORMAT_REF " [H %d]\n", "VALUEPARAM",
              ARGS_REF (value->controlled_objdep), pair->code);
   dxf_free_pair (pair);
@@ -7962,7 +7971,7 @@ add_EVAL_Node (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           break;
         case 360:
           o->nodes[i].evalexpr
-              = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+              = dwg_add_handleref (dwg, 3, pair->value.h, obj);
           LOG_TRACE ("%s.nodes[%d].evalexpr = " FORMAT_REF " [H %d]\n",
                      obj->name, i, ARGS_REF (o->nodes[i].evalexpr),
                      pair->code);
@@ -8110,7 +8119,7 @@ add_ASSOCNETWORK (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       deps[i].is_owned = pair->code == 360;
       code = deps[i].is_owned ? DWG_HDL_HARDOWN : DWG_HDL_SOFTPTR;
-      deps[i].dep = dwg_add_handleref (dwg, code, pair->value.u, obj);
+      deps[i].dep = dwg_add_handleref (dwg, code, pair->value.h, obj);
       LOG_TRACE ("%s.actions[%u] = " FORMAT_REF " [H %d]\n", obj->name, i,
                  ARGS_REF (deps[i].dep), pair->code);
       dxf_free_pair (pair);
@@ -8148,7 +8157,7 @@ add_ASSOCNETWORK (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           o->num_owned_actions = num;
           return pair;
         }
-      hv[i] = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+      hv[i] = dwg_add_handleref (dwg, 4, pair->value.h, obj);
       LOG_TRACE ("%s.owned_actions[%u] = " FORMAT_REF " [H %d]\n", obj->name,
                  i, ARGS_REF (hv[i]), pair->code);
       dxf_free_pair (pair);
@@ -8226,7 +8235,7 @@ add_ASSOCACTION (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       deps[i].is_owned = pair->code == 360;
       code = deps[i].is_owned ? DWG_HDL_HARDOWN : DWG_HDL_SOFTPTR;
-      deps[i].dep = dwg_add_handleref (dwg, code, pair->value.u, obj);
+      deps[i].dep = dwg_add_handleref (dwg, code, pair->value.h, obj);
       LOG_TRACE ("%s.deps[%u] = " FORMAT_REF " [H %d]\n", obj->name, i,
                  ARGS_REF (deps[i].dep), pair->code);
       dxf_free_pair (pair);
@@ -8274,7 +8283,7 @@ add_ASSOCACTION (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               o->num_owned_params = num;
               return pair;
             }
-          hv[i] = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+          hv[i] = dwg_add_handleref (dwg, 3, pair->value.h, obj);
           LOG_TRACE ("%s.owned_params[%u] = " FORMAT_REF " [H %d]\n",
                      obj->name, i, ARGS_REF (hv[i]), pair->code);
           dxf_free_pair (pair);
@@ -8705,7 +8714,7 @@ static BITCODE_TF dxf_read_binary_chunks (Bit_Chain *restrict dat,
           }                                                                   \
         ref->ids = _ids;                                                      \
         ref->ids[ref->num_ids]                                                \
-            = dwg_add_handleref (dwg, 4, pair->value.u, NULL);                \
+            = dwg_add_handleref (dwg, 4, pair->value.h, NULL);                \
         ref->num_ids++;                                                       \
       }                                                                       \
       break;                                                                  \
@@ -8741,7 +8750,7 @@ add_BREAKDATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.flag = %d [BS 70]\n", obj->name, pair->value.i);
           break;
         case 330:
-          o->dimref = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          o->dimref = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
           LOG_TRACE ("%s.dimref = " FORMAT_REF " [H 330]\n", obj->name,
                      ARGS_REF (o->dimref));
           break;
@@ -8878,7 +8887,7 @@ add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, "hdls", 330);
-          o->hdls[i] = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+          o->hdls[i] = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
           LOG_TRACE ("%s.hdls[%u] = " FORMAT_REF " [H 330]\n", obj->name, i,
                      ARGS_REF (o->hdls[i]));
           dxf_free_pair (pair);
@@ -9026,9 +9035,9 @@ dxf_expect_H (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       *failpair = pair;
       return 1;
     }
-  if (pair->value.u)
+  if (pair->value.h)
     {
-      *hdl = dwg_add_handleref (dwg, hcode, pair->value.u, NULL);
+      *hdl = dwg_add_handleref (dwg, hcode, pair->value.h, NULL);
       LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", name, field,
                  ARGS_REF (*hdl), code);
     }
@@ -9104,7 +9113,7 @@ dxf_read_pab (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           *failpair = pair;
           return 1;
         }
-      pab->deps[i] = dwg_add_handleref (dwg, 3, pair->value.u, NULL);
+      pab->deps[i] = dwg_add_handleref (dwg, 3, pair->value.h, NULL);
       LOG_TRACE ("%s.pab.deps[%u] = " FORMAT_REF " [H 360]\n", obj->name, i,
                  ARGS_REF (pab->deps[i]));
       dxf_free_pair (pair);
@@ -9510,7 +9519,7 @@ dxf_read_AcDbAssocCompoundActionParam (Dwg_Object *restrict obj,
                      obj->name, pair ? pair->code : -1);
           return pair;
         }
-      o->params[i] = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+      o->params[i] = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
       LOG_TRACE ("%s.params[%u] = " FORMAT_REF " [H 360]\n", obj->name, i,
                  ARGS_REF (o->params[i]));
       dxf_free_pair (pair);
@@ -10506,9 +10515,9 @@ dxf_next_h (Dxf_Pair **pair, Bit_Chain *restrict dat, int code,
 {
   if (!dxf_next (pair, dat, code, obj->name, field))
     return 0;
-  if ((*pair)->value.u)
+  if ((*pair)->value.h)
     {
-      *v = dwg_add_handleref (obj->parent, htype, (*pair)->value.u, obj);
+      *v = dwg_add_handleref (obj->parent, htype, (*pair)->value.h, obj);
       LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", obj->name, field,
                  ARGS_REF (*v), code);
     }
@@ -11104,7 +11113,7 @@ add_LIGHTLIST (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
                      obj->name, pair ? pair->code : -1, i);
           return pair;
         }
-      hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+      hdl = dwg_add_handleref (dwg, 5, pair->value.h, obj);
       o->lights[i].handle = hdl;
       LOG_TRACE ("%s.lights[%u].handle = " FORMAT_REF " [H 5]\n", obj->name, i,
                  ARGS_REF (hdl));
@@ -11253,14 +11262,14 @@ add_ASSOCARRAYPARAMETERS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         }
       if (pair && pair->code == 330)
         {
-          it->h1 = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          it->h1 = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
           it->has_h1 = 1;
           dxf_free_pair (pair);
           pair = dxf_read_pair (dat);
         }
       if ((it->flags & 0x10) && pair && pair->code == 330)
         {
-          it->h2 = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          it->h2 = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
           dxf_free_pair (pair);
           pair = dxf_read_pair (dat);
         }
@@ -11593,7 +11602,7 @@ add_ASSOCVARIABLE (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
           EXPECT_DXF (obj->name, var_deps.dependency, 330);
           o->var_deps[i].parent = o;
           o->var_deps[i].dependency
-              = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+              = dwg_add_handleref (dwg, 4, pair->value.h, obj);
           LOG_TRACE ("%s.var_deps[%u].dependency = " FORMAT_REF " [H %d]\n",
                      obj->name, i, ARGS_REF (o->var_deps[i].dependency),
                      pair->code);
@@ -11647,7 +11656,7 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, o->childs[i], 360);
-          o->childs[i] = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+          o->childs[i] = dwg_add_handleref (dwg, 3, pair->value.h, obj);
           LOG_TRACE ("%s.childs[%d] = " FORMAT_REF " [H 360]\n", obj->name, i,
                      ARGS_REF (o->childs[i]));
           dxf_free_pair (pair);
@@ -11666,7 +11675,7 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, o->objects[i], 331);
-          o->objects[i] = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+          o->objects[i] = dwg_add_handleref (dwg, 5, pair->value.h, obj);
           LOG_TRACE ("%s.objects[%u] = " FORMAT_REF " [H 331]\n", obj->name, i,
                      ARGS_REF (o->objects[i]));
           dxf_free_pair (pair);
@@ -11891,7 +11900,7 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
               pair = dxf_read_pair (dat);
               EXPECT_DXF (obj->name, childval[i].value.data_handle, 330);
               o->childval[i].value.data_handle
-                  = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+                  = dwg_add_handleref (dwg, 3, pair->value.h, obj);
               dxf_free_pair (pair);
               LOG_TRACE ("FIELD.childval[%u].value.data_handle = " FORMAT_REF
                          " [H %d]\n",
@@ -12078,8 +12087,8 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
             Dwg_Object_Ref *ref;
             char ctrlobj[80];
             const char _object[] = "_OBJECT";
-            dwg_add_handle (&obj->handle, 0, pair->value.u, obj);
-            ref = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+            dwg_add_handle (&obj->handle, 0, pair->value.h, obj);
+            ref = dwg_add_handleref (dwg, 3, pair->value.h, obj);
             LOG_TRACE ("%s.handle = " FORMAT_H " [H %d]\n", ctrlname,
                        ARGS_H (obj->handle), pair->code);
             // also set the matching HEADER.*_CONTROL_OBJECT
@@ -12106,9 +12115,9 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
             if (!obj->tio.object->ownerhandle)
               {
                 if (is_obj_absowner (obj)) // table record
-                  owh = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                  owh = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
                 else // relative
-                  owh = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+                  owh = dwg_add_handleref (dwg, 4, pair->value.h, obj);
                 obj->tio.object->ownerhandle = owh;
                 LOG_TRACE ("%s.ownerhandle = " FORMAT_REF " [H 330]\n",
                            ctrlname, ARGS_REF (owh));
@@ -12116,7 +12125,7 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
           }
           break;
         case 340:
-          if (pair->value.u && strEQc (ctrlname, "DIMSTYLE_CONTROL"))
+          if (pair->value.h && strEQc (ctrlname, "DIMSTYLE_CONTROL"))
             {
               Dwg_Object_DIMSTYLE_CONTROL *o
                   = (Dwg_Object_DIMSTYLE_CONTROL *)_obj;
@@ -12131,7 +12140,7 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
               assert (j >= 0);
               assert (j < o->num_morehandles);
               o->morehandles[j]
-                  = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+                  = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
               LOG_TRACE ("%s.morehandles[%d] = " FORMAT_REF " [H 340]\n",
                          ctrlname, j, ARGS_REF (o->morehandles[j]));
               j++;
@@ -12139,7 +12148,7 @@ new_table_control (const char *restrict name, Bit_Chain *restrict dat,
           break;
         case 360: // {ACAD_XDICTIONARY TODO
           obj->tio.object->xdicobjhandle
-              = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+              = dwg_add_handleref (dwg, 3, pair->value.h, obj);
           obj->tio.object->is_xdic_missing = 0;
           LOG_TRACE ("%s.xdicobjhandle = " FORMAT_REF " [H 360]\n", ctrlname,
                      ARGS_REF (obj->tio.object->xdicobjhandle));
@@ -12296,17 +12305,17 @@ find_tablehandle (Dwg_Data *restrict dwg, Dxf_Pair *restrict pair)
       for (BITCODE_BL i = 0; i < dwg->num_object_refs; i++)
         {
           Dwg_Object_Ref *refi = dwg->object_ref[i];
-          if (refi->absolute_ref == (BITCODE_BL)pair->value.u)
+          if (refi->absolute_ref == pair->value.h)
             {
               // no relative offset
-              ref = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+              ref = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
               break;
             }
         }
       if (!ref)
         {
           // no relative offset
-          ref = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+          ref = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
         }
     }
 #  if 0
@@ -12484,7 +12493,7 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
     case DWG_VT_HANDLE:
     case DWG_VT_OBJECTID:
       xdata_size += 8;
-      rbuf->value.absref = pair->value.rll;
+      rbuf->value.absref = pair->value.h;
       LOG_TRACE ("xdata[%d]: " FORMAT_HV " [H %d]\n", num_xdata,
                  rbuf->value.absref, rbuf->type);
       break;
@@ -12517,7 +12526,7 @@ add_dictionary_itemhandles (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
   if (pair->code == 360)
     _obj->is_hardowner = 1;
   num = _obj->numitems;
-  hdl = dwg_add_handleref (dwg, 2, pair->value.u, obj);
+  hdl = dwg_add_handleref (dwg, 2, pair->value.h, obj);
   LOG_TRACE ("%s.itemhandles[%d] = " FORMAT_REF " [H* %d]\n", obj->name, num,
              ARGS_REF (hdl), pair->code);
   itemhandles = (BITCODE_H *)realloc (_obj->itemhandles,
@@ -13700,7 +13709,7 @@ add_AcDbBlockAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, o->deps[i], 330);
-          o->deps[i] = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+          o->deps[i] = dwg_add_handleref (dwg, 4, pair->value.h, obj);
           LOG_TRACE ("%s.deps[%d] = " FORMAT_REF " [H 330]\n", obj->name, i,
                      ARGS_REF (o->deps[i]));
           dxf_free_pair (pair);
@@ -13895,7 +13904,7 @@ add_AcDbBlockPolarStretchAction (Dwg_Object *restrict obj,
     {
       pair = dxf_read_pair (dat);
       EXPECT_DXF (obj->name, rotate_hdls[i], 331);
-      o->rotate_hdls[i] = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+      o->rotate_hdls[i] = dwg_add_handleref (dwg, 4, pair->value.h, obj);
       dxf_free_pair (pair);
     }
   FIELD_BL (num_hdls, 74);
@@ -13921,7 +13930,7 @@ add_AcDbBlockPolarStretchAction (Dwg_Object *restrict obj,
       h->parent = o;
       pair = dxf_read_pair (dat);
       EXPECT_DXF (obj->name, hdls[i].hdl, 332);
-      h->hdl = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+      h->hdl = dwg_add_handleref (dwg, 4, pair->value.h, obj);
       dxf_free_pair (pair);
       pair = dxf_read_pair (dat);
       EXPECT_DXF (obj->name, hdls[i].num_indexes, 75);
@@ -14188,7 +14197,7 @@ add_AcDbBlockStretchAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, o->hdls[i], 331);
-          o->hdls[i].hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+          o->hdls[i].hdl = dwg_add_handleref (dwg, 5, pair->value.h, obj);
           LOG_TRACE ("%s.hdls[%d] = " FORMAT_REF " [H 331]\n", obj->name, i,
                      ARGS_REF (o->hdls[i].hdl));
           dxf_free_pair (pair);
@@ -14335,7 +14344,7 @@ add_AcDbBlockVisibilityParameter (Dwg_Object *restrict obj,
         {
           pair = dxf_read_pair (dat);
           EXPECT_DXF (obj->name, o->blocks[i], 331);
-          o->blocks[i] = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+          o->blocks[i] = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
           LOG_TRACE ("%s.blocks[%d] = " FORMAT_REF " [H 331]\n", obj->name, i,
                      ARGS_REF (o->blocks[i]));
           dxf_free_pair (pair);
@@ -14382,7 +14391,7 @@ add_AcDbBlockVisibilityParameter (Dwg_Object *restrict obj,
                   pair = dxf_read_pair (dat);
                   EXPECT_DXF (obj->name, o->states[i].blocks[j], 332);
                   o->states[i].blocks[j]
-                      = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                      = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
                   LOG_TRACE (
                       "%s.states[%d].blocks[%d] = " FORMAT_REF " [H 332]\n",
                       obj->name, i, j, ARGS_REF (o->states[i].blocks[j]));
@@ -14411,7 +14420,7 @@ add_AcDbBlockVisibilityParameter (Dwg_Object *restrict obj,
                   pair = dxf_read_pair (dat);
                   EXPECT_DXF (obj->name, o->states[i].params[j], 333);
                   o->states[i].params[j]
-                      = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                      = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
                   LOG_TRACE (
                       "%s.states[%d].params[%d] = " FORMAT_REF " [H 333]\n",
                       obj->name, i, j, ARGS_REF (o->states[i].params[j]));
@@ -15699,11 +15708,11 @@ add_SECTION_SETTINGS (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           SECTION_NEXT ();
           SECTION_EXPECT (330);
           t->sources[j]
-              = dwg_add_handleref (obj->parent, 5, pair->value.u, obj);
+              = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
         }
       SECTION_NEXT ();
       SECTION_EXPECT (331);
-      t->destblock = dwg_add_handleref (obj->parent, 4, pair->value.u, obj);
+      t->destblock = dwg_add_handleref (obj->parent, 4, pair->value.h, obj);
       SECTION_NEXT ();
       SECTION_EXPECT (1);
       SECTION_TEXT (t->destfile);
@@ -15865,11 +15874,12 @@ dxf_set_ocd_dimension (Dwg_Object *restrict obj, Dxf_Pair *restrict pair)
           }
         else if (pair->value.s.ptr && *pair->value.s.ptr)
           {
-            unsigned long hval = strtoul (pair->value.s.ptr, NULL, 16);
+            BITCODE_RLL hval = strtoull (pair->value.s.ptr, NULL, 16);
             if (hval)
               {
                 dim->block = dwg_add_handleref (dwg, 5, hval, NULL);
-                LOG_TRACE ("%s.dimension.block = 0x%lx " FORMAT_REF " [H 2]\n",
+                LOG_TRACE ("%s.dimension.block = " FORMAT_HV " " FORMAT_REF
+                           " [H 2]\n",
                            obj->name, hval, ARGS_REF (dim->block));
               }
             else
@@ -16504,7 +16514,7 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
       break;
     case DWG_VT_HANDLE:
     case DWG_VT_OBJECTID:
-      inum = (int64_t)pair->value.u;
+      inum = (int64_t)pair->value.h;
       num = (double)inum;
       break;
     default:
@@ -16547,8 +16557,8 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
         }
       else if (pair->type == DWG_VT_HANDLE || pair->type == DWG_VT_OBJECTID)
         { // 105
-          char hdl[16];
-          snprintf (hdl, sizeof (hdl), "%X", pair->value.u);
+          char hdl[20];
+          snprintf (hdl, sizeof (hdl), FORMAT_HV, pair->value.h);
           rb->value.str.u.data = strdup (hdl);
           rb->value.str.size = (unsigned short)strlen (hdl);
         }
@@ -16588,7 +16598,7 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
       break;
     case DWG_VT_HANDLE:
     case DWG_VT_OBJECTID:
-      rb->value.absref = pair->value.u;
+      rb->value.absref = pair->value.h;
       break;
     default:
       break;
@@ -17203,7 +17213,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               {
                 static const int _hcodes[4] = { 4, 5, 2, 3 };
                 BITCODE_H ref = dwg_add_handleref (
-                    dwg, _hcodes[(pair->code - 330) / 10], pair->value.u, obj);
+                    dwg, _hcodes[(pair->code - 330) / 10], pair->value.h, obj);
                 BITCODE_H *hv = (BITCODE_H *)realloc (
                     o->objids, (o->num_objids + 1) * sizeof (BITCODE_H));
                 if (!hv)
@@ -17317,7 +17327,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           {
             // check for existing BLOCK_HEADER.*Model_Space
             if (obj->fixedtype == DWG_TYPE_BLOCK_HEADER
-                && dwg->object[0].handle.value == pair->value.u
+                && dwg->object[0].handle.value == pair->value.h
                 && obj->tio.object->tio.BLOCK_HEADER
                        != dwg->object[0].tio.object->tio.BLOCK_HEADER
                 && dwg->num_objects)
@@ -17331,8 +17341,10 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 obj = &dwg->object[0];
                 reused = 1;
                 _obj = obj->tio.object->tio.APPID;
-                LOG_TRACE ("Reuse existing BLOCK_HEADER.*Model_Space %X [0]\n",
-                           pair->value.u);
+                LOG_TRACE (
+                    "Reuse existing BLOCK_HEADER.*Model_Space " FORMAT_HV
+                    " [0]\n",
+                    pair->value.h);
               }
             // special-case VIEWPORT -> VX.
             if (strEQc (name, "VIEWPORT") && dwg->header.version < R_2004
@@ -17356,7 +17368,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 obj = &dwg->object[objidx];
                 _vobj = obj->tio.entity->tio.VIEWPORT;
                 vx->is_on = 1; // until its 68 says otherwise (postprocess)
-                vx->viewport = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                vx->viewport = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
                 LOG_TRACE ("VX_TABLE_RECORD.viewport = " FORMAT_REF " [H 4]\n",
                            ARGS_REF (vx->viewport));
                 _vobj->vport_entity_header
@@ -17374,7 +17386,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 if (o->num_ents > 0 && !o->sort_ents[o->num_ents - 1])
                   {
                     BITCODE_H hdl
-                        = dwg_add_handleref (dwg, 0, pair->value.u, NULL);
+                        = dwg_add_handleref (dwg, 0, pair->value.h, NULL);
                     o->sort_ents[o->num_ents - 1] = hdl;
                     LOG_TRACE ("SORTENTSTABLE.sort_ents[%d] = " FORMAT_REF
                                " [H 5]\n",
@@ -17384,8 +17396,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               }
             if (strNE (name, "DIMSTYLE") || pair->code == 105)
               {
-                obj->handle.value = pair->value.u;
-                dwg_add_handle (&obj->handle, 0, pair->value.u, obj);
+                obj->handle.value = pair->value.h;
+                dwg_add_handle (&obj->handle, 0, pair->value.h, obj);
                 LOG_TRACE ("%s.handle = " FORMAT_H " [H 5]\n", name,
                            ARGS_H (obj->handle));
                 if (ctrl_id)
@@ -17425,16 +17437,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     else
                       hdls = (BITCODE_H *)realloc (
                           hdls, num_entries * sizeof (Dwg_Object_Ref *));
-                    if (pair->value.u && !hdls)
+                    if (pair->value.h && !hdls)
                       goto invalid_dxf;
-                    hdls[i] = dwg_add_handleref (dwg, 2, pair->value.u, obj);
+                    hdls[i] = dwg_add_handleref (dwg, 2, pair->value.h, obj);
                     dwg_dynapi_entity_set_value (_ctrl, ctrlname, "entries",
                                                  &hdls, 0);
                     LOG_TRACE ("%s.%s[%d] = " FORMAT_REF " [H* 0]\n", ctrlname,
                                "entries", i, ARGS_REF (hdls[i]));
                   }
               }
-            else if (pair->value.u && *buf)
+            else if (pair->value.h && *buf)
               {
                 // DIMSTYLE 5: DIMBLK name -> handle
                 BITCODE_H handle
@@ -17720,7 +17732,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   if (pair && pair->code == 340)
                     {
                       _o->scale
-                          = dwg_add_handleref (dwg, 5, pair->value.u, NULL);
+                          = dwg_add_handleref (dwg, 5, pair->value.h, NULL);
                       LOG_TRACE ("%s.scale = " FORMAT_REF " [H 340]\n", name,
                                  ARGS_REF (_o->scale));
                       dxf_free_pair (pair);
@@ -18136,7 +18148,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 goto invalid_dxf;
               dwg_dynapi_entity_set_value (_obj, obj->name, "inserts",
                                            &inserts, 0);
-              hdl = dwg_add_handleref (dwg, 4, pair->value.u,
+              hdl = dwg_add_handleref (dwg, 4, pair->value.h,
                                        NULL); // absolute
               LOG_TRACE ("%s.inserts[%d] = " FORMAT_REF " [H* 331]\n",
                          obj->name, curr_inserts, ARGS_REF (hdl));
@@ -18149,7 +18161,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               Dwg_Entity_VIEWPORT *o = obj->tio.entity->tio.VIEWPORT;
               int code = dwg->header.version >= R_2004 ? 4 : 5;
               BITCODE_H hdl
-                  = dwg_add_handleref (dwg, code, pair->value.u, obj);
+                  = dwg_add_handleref (dwg, code, pair->value.h, obj);
               LOG_TRACE ("VIEWPORT.frozen_layers[%d] = " FORMAT_REF
                          " [H* 331]\n",
                          o->num_frozen_layers, ARGS_REF (hdl));
@@ -18164,7 +18176,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               Dwg_Object_LAYOUT *o = obj->tio.object->tio.LAYOUT;
               o->active_viewport
-                  = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                  = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
               LOG_TRACE ("%s.active_viewport = " FORMAT_REF " [H 331]\n",
                          obj->name, ARGS_REF (o->active_viewport));
               break;
@@ -18173,7 +18185,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                    && obj->fixedtype == DWG_TYPE_SORTENTSTABLE)
             {
               Dwg_Object_SORTENTSTABLE *o = obj->tio.object->tio.SORTENTSTABLE;
-              BITCODE_H hdl = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+              BITCODE_H hdl = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
               // DXF skips sort_ents with no obj (null sort handle), so two
               // consecutive 331 codes can appear. If the last ents entry has
               // no sort_ents yet, replace it (previous 331 had no paired 5).
@@ -18196,7 +18208,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               BITCODE_BL num = is_entity ? obj->tio.entity->num_reactors
                                          : obj->tio.object->num_reactors;
-              BITCODE_H reactor = dwg_add_handleref (dwg, 4, pair->value.u,
+              BITCODE_H reactor = dwg_add_handleref (dwg, 4, pair->value.h,
                                                      NULL); // always abs
               LOG_TRACE ("%s.reactors[%d] = " FORMAT_REF " [H* 330]\n", name,
                          num, ARGS_REF (reactor));
@@ -18233,7 +18245,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                    && obj->tio.object->ownerhandle)
             {
               Dwg_Object_SORTENTSTABLE *o = obj->tio.object->tio.SORTENTSTABLE;
-              o->block_owner = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+              o->block_owner = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
               LOG_TRACE ("SORTENTSTABLE.block_owner = " FORMAT_REF
                          " [H 330]\n",
                          ARGS_REF (o->block_owner));
@@ -18243,7 +18255,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               Dwg_Object_LAYOUT *o = obj->tio.object->tio.LAYOUT;
               o->block_header
-                  = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                  = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
               LOG_TRACE ("LAYOUT.block_header = " FORMAT_REF " [H 330]\n",
                          ARGS_REF (o->block_header));
             }
@@ -18253,7 +18265,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               // ODA writes the dimension 330 after the 100 subclass, not
               // as owner/reactor
               Dwg_Object_DIMASSOC *o = obj->tio.object->tio.DIMASSOC;
-              o->dimensionobj = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+              o->dimensionobj = dwg_add_handleref (dwg, 4, pair->value.h, obj);
               LOG_TRACE ("DIMASSOC.dimensionobj = " FORMAT_REF " [H 330]\n",
                          ARGS_REF (o->dimensionobj));
             }
@@ -18263,7 +18275,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               Dwg_Entity_ARCALIGNEDTEXT *o
                   = obj->tio.entity->tio.ARCALIGNEDTEXT;
-              o->arc_handle = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              o->arc_handle = dwg_add_handleref (dwg, 5, pair->value.h, obj);
               LOG_TRACE ("ARCALIGNEDTEXT.arc_handle = " FORMAT_REF
                          " [H 330]\n",
                          ARGS_REF (o->arc_handle));
@@ -18282,7 +18294,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (o->fields && fi < o->num_fields)
                 {
                   o->fields[fi]
-                      = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                      = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
                   LOG_TRACE ("FIELDLIST.fields[%u] = " FORMAT_REF " [H 330]\n",
                              (unsigned)fi, ARGS_REF (o->fields[fi]));
                 }
@@ -18303,7 +18315,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (o->sections && si < o->num_sections)
                 {
                   o->sections[si]
-                      = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                      = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
                   LOG_TRACE ("SECTION_MANAGER.sections[%u] = " FORMAT_REF
                              " [H 330]\n",
                              (unsigned)si, ARGS_REF (o->sections[si]));
@@ -18316,7 +18328,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               Dwg_Entity_VIEWREPBLOCKREFERENCE *o
                   = obj->tio.entity->tio.VIEWREPBLOCKREFERENCE;
-              o->viewport = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+              o->viewport = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
               LOG_TRACE ("VIEWREPBLOCKREFERENCE.viewport = " FORMAT_REF
                          " [H 330]\n",
                          ARGS_REF (o->viewport));
@@ -18333,9 +18345,9 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               BITCODE_H owh;
               if (is_obj_absowner (obj))
-                owh = dwg_add_handleref (dwg, 4, pair->value.u, NULL);
+                owh = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
               else // relative
-                owh = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+                owh = dwg_add_handleref (dwg, 4, pair->value.h, obj);
               if (is_entity)
                 obj->tio.entity->ownerhandle = owh;
               else
@@ -18348,7 +18360,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         case 360: // {ACAD_XDICTIONARY or some hardowner
           if (pair->code == 360 && in_xdict)
             {
-              BITCODE_H xdic = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+              BITCODE_H xdic = dwg_add_handleref (dwg, 3, pair->value.h, obj);
               if (is_entity)
                 {
                   obj->tio.entity->xdicobjhandle = xdic;
@@ -18374,7 +18386,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                    (obj->fixedtype == DWG_TYPE_IMAGE
                     || obj->fixedtype == DWG_TYPE_WIPEOUT))
             {
-              BITCODE_H ref = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+              BITCODE_H ref = dwg_add_handleref (dwg, 3, pair->value.h, obj);
               dwg_dynapi_entity_set_value (_obj, obj->name, "imagedefreactor",
                                            &ref, 0);
               LOG_TRACE ("%s.imagedefreactor = " FORMAT_REF " [H %d]\n", name,
@@ -18386,7 +18398,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           if (pair->code == 340 && strEQc (name, "GROUP"))
             {
               Dwg_Object_GROUP *o = obj->tio.object->tio.GROUP;
-              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.h, obj);
               LOG_TRACE ("GROUP.groups[%d] = " FORMAT_REF " [H* 340]\n",
                          o->num_groups, ARGS_REF (hdl));
               o->groups = (BITCODE_H *)realloc (
@@ -18403,7 +18415,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               Dwg_Entity_VIEWPORT *o = obj->tio.entity->tio.VIEWPORT;
               int code = dwg->header.version >= R_2004 ? 4 : 5;
               BITCODE_H hdl
-                  = dwg_add_handleref (dwg, code, pair->value.u, obj);
+                  = dwg_add_handleref (dwg, code, pair->value.h, obj);
               LOG_TRACE ("VIEWPORT.frozen_layers[%d] = " FORMAT_REF
                          " [H* 341]\n",
                          o->num_frozen_layers, ARGS_REF (hdl));
@@ -19299,7 +19311,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                    && strEQc (subclass, "AcDbEntity"))
             {
               BITCODE_BB flags = 3;
-              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.h, obj);
               dwg_dynapi_common_set_value (_obj, "plotstyle", &hdl, 0);
               dwg_dynapi_common_set_value (_obj, "plotstyle_flags", &flags, 0);
               LOG_TRACE ("COMMON.plotstyle => " FORMAT_REF " [H 390]\n",
@@ -19322,7 +19334,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                    && strEQc (subclass, "AcDbEntity"))
             {
               BITCODE_BB flags = 3;
-              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.h, obj);
               dwg_dynapi_common_set_value (_obj, "material", &hdl, 0);
               dwg_dynapi_common_set_value (_obj, "material_flags", &flags, 0);
               LOG_TRACE ("COMMON.material => " FORMAT_REF " [H 390]\n",
@@ -19332,7 +19344,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           else if (pair->code == 348 && obj->supertype == DWG_SUPERTYPE_ENTITY
                    && strEQc (subclass, "AcDbEntity"))
             {
-              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+              BITCODE_H hdl = dwg_add_handleref (dwg, 5, pair->value.h, obj);
               // FIXME: which of the 3 visualstyle types? full, face, or edge
               dwg_dynapi_common_set_value (_obj, "full_visualstyle", &hdl, 0);
               LOG_TRACE ("COMMON.full_visualstyle => " FORMAT_REF " [H 348]\n",
@@ -19405,7 +19417,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               Dwg_Entity__3DSOLID *o = obj->tio.entity->tio._3DSOLID;
               // 350 is a hard owner, the DWG stores code 3
-              BITCODE_H hdl = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+              BITCODE_H hdl = dwg_add_handleref (dwg, 3, pair->value.h, obj);
               LOG_TRACE ("%s.history_id = " FORMAT_REF " [H 350]\n", obj->name,
                          ARGS_REF (hdl));
               o->history_id = hdl;
@@ -19838,7 +19850,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else if (pair->code == 347)
                 {
                   hn->material
-                      = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+                      = dwg_add_handleref (dwg, 5, pair->value.h, obj);
                   LOG_TRACE ("%s.%s.%s = " FORMAT_REF " [H %d]\n", name,
                              "history_node", "material",
                              ARGS_REF (hn->material), pair->code);
@@ -20683,7 +20695,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               Dwg_Object_VIEWREPSOURCEMGR *o
                   = obj->tio.object->tio.VIEWREPSOURCEMGR;
               BITCODE_H ref
-                  = dwg_add_handleref (obj->parent, 2, pair->value.u, obj);
+                  = dwg_add_handleref (obj->parent, 2, pair->value.h, obj);
               if (o->has_model_space_source && !o->model_space_source_id
                   && !o->num_inventor_source_ids)
                 {
@@ -21058,7 +21070,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                   dwg,
                                   dxf_field_hdl_code (obj, name, f->name,
                                                       pair->code),
-                                  pair->value.u, obj);
+                                  pair->value.h, obj);
                               LOG_TRACE ("%s.%s[%d] = " FORMAT_REF
                                          " [%s %d]\n",
                                          name, f->name, j, ARGS_REF (hdls[j]),
@@ -21216,7 +21228,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                   int code = dxf_field_hdl_code (
                                       obj, name, f->name, pair->code);
                                   ref = dwg_add_handleref (dwg, code,
-                                                           pair->value.u, obj);
+                                                           pair->value.h, obj);
                                   LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n",
                                              name, f->name, ARGS_REF (ref),
                                              pair->code);
@@ -21228,7 +21240,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                       dwg,
                                       dxf_field_hdl_code (obj, name, f->name,
                                                           pair->code),
-                                      pair->value.u, obj);
+                                      pair->value.h, obj);
                                   LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n",
                                              name, f->name, ARGS_REF (ref),
                                              pair->code);
@@ -21251,8 +21263,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                               // the handle value given as hex, with the
                               // code of this field
                               if (pair->code > 300
-                                  && ref->absolute_ref
-                                         == (BITCODE_RLL)pair->value.u)
+                                  && ref->absolute_ref == pair->value.h)
                                 {
                                   const int code = dxf_field_hdl_code (
                                       obj, name, f->name, pair->code);
@@ -21633,7 +21644,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                     {
                                       int code = 4;
                                       ref = dwg_add_handleref (
-                                          dwg, code, pair->value.u, obj);
+                                          dwg, code, pair->value.h, obj);
                                       LOG_TRACE (
                                           "%s.plotsettings.%s = " FORMAT_REF
                                           " [H %d]\n",
@@ -21648,8 +21659,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                   // pointer, as in the DWG
                                   if (pair->code > 300
                                       && ref->handleref.code != 4
-                                      && ref->absolute_ref
-                                             == (BITCODE_RLL)pair->value.u)
+                                      && ref->absolute_ref == pair->value.h)
                                     ref = dwg_add_handleref (
                                         dwg, 4, ref->absolute_ref, obj);
                                   dwg_dynapi_field_set_value (
@@ -21778,12 +21788,12 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                               if (pair->code > 300)
                                 {
                                   handle = dwg_add_handleref (
-                                      dwg, 5, pair->value.u, obj);
+                                      dwg, 5, pair->value.h, obj);
                                   dwg_dynapi_common_set_value (_obj, f->name,
                                                                &handle, 0);
-                                  LOG_TRACE ("COMMON.%s = %X [H %d]\n",
-                                             f->name, pair->value.u,
-                                             pair->code);
+                                  LOG_TRACE (
+                                      "COMMON.%s = " FORMAT_HV " [H %d]\n",
+                                      f->name, pair->value.h, pair->code);
                                 }
                               else
                                 {
@@ -21826,7 +21836,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                               BITCODE_BB flags = 3;
                               // eg. plotstyle: (5.2.765) abs:765 [H 390]
                               handle = dwg_add_handleref (dwg, 5,
-                                                          pair->value.u, obj);
+                                                          pair->value.h, obj);
                               dwg_dynapi_common_set_value (_obj, "plotstyle",
                                                            &handle, 0);
                               dwg_dynapi_common_set_value (
@@ -21839,7 +21849,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                             {
                               BITCODE_BB flags = 3;
                               handle = dwg_add_handleref (dwg, 5,
-                                                          pair->value.u, obj);
+                                                          pair->value.h, obj);
                               dwg_dynapi_common_set_value (_obj, "material",
                                                            &handle, 0);
                               dwg_dynapi_common_set_value (
@@ -22102,22 +22112,22 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     o->from_dxf = pair->value.i;
                   else if (pair->code == 330)
                     {
-                      ref = dwg_add_handleref (dwg, 4, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 4, pair->value.h, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                   else if (pair->code == 340)
                     {
-                      ref = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 5, pair->value.h, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                   else if (pair->code == 350)
                     {
-                      ref = dwg_add_handleref (dwg, 2, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 2, pair->value.h, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                   else if (pair->code == 360)
                     {
-                      ref = dwg_add_handleref (dwg, 3, pair->value.u, obj);
+                      ref = dwg_add_handleref (dwg, 3, pair->value.h, obj);
                       PUSH_HV (o, num_objids, objids, ref);
                     }
                 }
@@ -23732,7 +23742,7 @@ dxf_acds_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               schidx = pair->value.l;
               break;
             case 320:
-              handle = pair->value.u;
+              handle = pair->value.h;
               break;
             case 94:
               free (data);

@@ -95,6 +95,7 @@ typedef struct _dxf_pair
     } s;
     long l;
     uint64_t rll;
+    BITCODE_RLL h; // a handle: 5, 105, 320-369, 390-399
     double d;
   } value;
 } Dxf_Pair;

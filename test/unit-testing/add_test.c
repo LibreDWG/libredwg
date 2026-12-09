@@ -5594,6 +5594,77 @@ test_dxf_low_handles (void)
   return numfailed ();
 }
 
+/* Handles are up to 8 bytes wide. The DXF importer read them as 32bit, so
+   6771000000000026 became the 26 of another entity: two objects for one
+   handle. GH #1641 */
+static int
+test_dxf_wide_handles (void)
+{
+#  define WIDE_HANDLES_LINE(hdl)                                              \
+    "  0\nLINE\n  5\n" hdl "\n  8\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n"         \
+    " 11\n1.0\n 21\n1.0\n 31\n0.0\n"
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n"
+        "  9\n$HANDLING\n 70\n     1\n  9\n$HANDSEED\n  5\n6771000000000063\n"
+        "  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n" WIDE_HANDLES_LINE ("26")
+            WIDE_HANDLES_LINE ("28") WIDE_HANDLES_LINE ("6771000000000026")
+                WIDE_HANDLES_LINE (
+                    "6771000000000028") "  0\nENDSEC\n  0\nEOF\n";
+#  undef WIDE_HANDLES_LINE
+  static const BITCODE_RLL handles[4]
+      = { UINT64_C (0x26), UINT64_C (0x28), UINT64_C (0x6771000000000026),
+          UINT64_C (0x6771000000000028) };
+  const char *dwgfile = "dxf_wide_handles.dwg";
+  const int lvl = is_make_silent () ? 0 : 2; // the readers reset it
+  Dwg_Data dwg = { 0 };
+  Dwg_Data dwg2 = { 0 };
+  Bit_Chain dat = { 0 };
+  int error, dups;
+
+  failed = 0;
+  loglevel = lvl;
+  dat.chain = (unsigned char *)strdup (dxf);
+  dat.size = sizeof (dxf) - 1;
+  dwg.header.version = R_2000;
+  error = dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  free (dat.chain);
+  for (int pass = 0; pass < 2; pass++)
+    {
+      const Dwg_Data *d = pass ? &dwg2 : &dwg;
+      const char *what = pass ? "DWG" : "DXF";
+      int kept = 0, lines = 0;
+      if (pass)
+        {
+          dwg.header.version = R_2000;
+          unlink (dwgfile);
+          error = dwg_write_file (dwgfile, &dwg);
+          if (error < DWG_ERR_CRITICAL)
+            error = dwg_read_file (dwgfile, &dwg2);
+          loglevel = lvl;
+          unlink (dwgfile);
+        }
+      for (BITCODE_BL i = 0; i < d->num_objects; i++)
+        if (d->object[i].fixedtype == DWG_TYPE_LINE)
+          {
+            lines++;
+            for (unsigned k = 0; k < 4; k++)
+              if (d->object[i].handle.value == handles[k])
+                kept++;
+          }
+      dups = duplicate_handles (d);
+      if (error >= DWG_ERR_CRITICAL || dups || lines != 4 || kept != 4)
+        fail ("dxf_wide_handles %s: error 0x%x, %d objects with the handle "
+              "of another object, %d of 4 LINEs with %d of 4 handles",
+              what, error, dups, lines, kept);
+      else
+        ok ("dxf_wide_handles %s: 64bit handles kept", what);
+    }
+  dwg_free (&dwg);
+  dwg_free (&dwg2);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7141,6 +7212,7 @@ main (int argc, char *argv[])
   error += test_find_space_blocks ();
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
+  error += test_dxf_wide_handles ();
   error += test_dxf_dropped_entity_names ();
   error += test_dxf_block_no_block_header ();
   error += test_dxf_polyline_of_previous_dxf ();
