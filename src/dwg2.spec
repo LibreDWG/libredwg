@@ -5574,47 +5574,36 @@ DWG_OBJECT (DATALINK)
   FIELD_BS (path_option, 177); // 1
   FIELD_BL (status_flags, 93); // 0
   FIELD_T (update_status, 304);
-  FIELD_BL (bl94, 94); // 0
+  // Since r2007 the handles of the objects linked to it, e.g. a TABLE.
+  FIELD_BL (num_deps, 94);
   DXF {
+    HANDLE_VECTOR (deps, num_deps, 0, 330);
     FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
     VALUE_TFF ("CUSTOMDATA", 305);
     VALUE_TFF ("DATAMAP_BEGIN", 1);
   }
   FIELD_BL (num_customdata, 90);
+  // ACEXCEL_UPDATEOPTIONS, ACEXCEL_CONNECTION_STRING, ACEXCEL_SOURCEDATE.
+  // Each value is an AcValue as in the TABLE customdata items: since r2007
+  // with the format_flags (93) before and the unit type, format and value
+  // strings after the value.
   REPEAT (num_customdata, customdata, Dwg_DATALINK_customdata)
   REPEAT_BLOCK
-      // ACEXCEL_UPDATEOPTIONS, ACEXCEL_CONNECTION_STRING, ACEXCEL_SOURCEDATE
       SUB_FIELD_T (customdata[rcount1], key, 300);
       DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }
-      SUB_FIELD_BL (customdata[rcount1], type, 90);
-      switch (_obj->customdata[rcount1].type)
+      TABLE_value_fields (customdata[rcount1].value);
+      DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } }
+      if (error & DWG_ERR_INVALIDTYPE)
         {
-        case 1:
-          SUB_FIELD_BL (customdata[rcount1], value_bl, 91);
-          break;
-        case 4:
-          SUB_FIELD_T (customdata[rcount1], text, 1);
-          break;
-        case 8:
-          SUB_FIELD_BL (customdata[rcount1], data_size, 92);
-          SUB_FIELD_TF (customdata[rcount1], data, data_size, 310);
-          break;
-        default:
-#ifdef IS_FREE
-          // free the rest also
-          break;
-#else
-          LOG_ERROR ("Unhandled DATALINK.customdata[%d].type %u", (int)rcount1,
-                     _obj->customdata[rcount1].type);
-          DEBUG_HERE_OBJ
-          return DWG_ERR_VALUEOUTOFBOUNDS;
-#endif
+          JSON_END_REPEAT (customdata);
+          return error;
         }
       SET_PARENT_OBJ (customdata[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (customdata)
   DXF { VALUE_TFF ("DATAMAP_END", 309); }
   else {
+    HANDLE_VECTOR (deps, num_deps, 0, 330);
     FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
   }
   START_OBJECT_HANDLE_STREAM;

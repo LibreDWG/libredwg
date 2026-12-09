@@ -7301,11 +7301,9 @@ typedef struct _dwg_DATALINK_customdata
 {
   struct _dwg_object_DATALINK *parent;
   BITCODE_T key;	/*!< DXF 300, e.g. ACEXCEL_CONNECTION_STRING */
-  BITCODE_BL type;	/*!< DXF 90, AcValue::DataType: 1 long, 4 string, 8 date */
-  BITCODE_BL value_bl;	/*!< DXF 91, type 1 */
-  BITCODE_T text;	/*!< DXF 1, type 4 */
-  BITCODE_BL data_size;	/*!< DXF 92, type 8 */
-  BITCODE_TF data;	/*!< DXF 310, type 8 */
+  Dwg_TABLE_value value; /*!< AcValue, as TABLE_value_fields: since r2007
+                            with format_flags (93), unit_type, format_string
+                            and value_string */
 } Dwg_DATALINK_customdata;
 
 typedef struct _dwg_object_DATALINK
@@ -7329,7 +7327,8 @@ typedef struct _dwg_object_DATALINK
   BITCODE_BS path_option; /*<! DXF 177  1 */
   BITCODE_BL status_flags;	  /*<! DXF 93   0 */
   BITCODE_T update_status;/*<! DXF 304  */
-  BITCODE_BL bl94;	/*<! DXF 94, always 0 */
+  BITCODE_BL num_deps;	/*<! DXF 94, 0 before r2007 */
+  BITCODE_H *deps;	/*<! DXF 330 */
   BITCODE_BL num_customdata; /*<! DXF 90 */
   Dwg_DATALINK_customdata *customdata;
   BITCODE_H hardowner;	/*<! DXF 360  */
