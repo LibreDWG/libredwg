@@ -7733,7 +7733,7 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 
                   if (EED_ALLOWED)
                     {
-                      eed->size = new_size;
+                      // not eed->size: this is the first of the next group
                       if (dat->version <= R_12)
                         {
                           bit_write_RS (dat, new_size);
