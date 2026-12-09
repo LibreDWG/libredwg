@@ -27850,11 +27850,18 @@ dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars)
   ctrl_hdl = obj->handle.value;
   if (!vars->BLOCK_CONTROL_OBJECT)
     vars->BLOCK_CONTROL_OBJECT = dwg_add_handleref (dwg, 3, ctrl_hdl, NULL);
-  if (!block_control->model_space)
-    block_control->model_space = dwg_add_handleref (dwg, 3, mspace_hdl, NULL);
-  if (!vars->BLOCK_RECORD_MSPACE)
-    vars->BLOCK_RECORD_MSPACE = dwg_add_handleref (dwg, 5, mspace_hdl, NULL);
+  // A reference to some other object, e.g. of a damaged import, is replaced.
+  // Our new references do not point to their object yet: set it, else
+  // dwg_model_space_ref fails and dwg_insert_entity has no model space.
   obj = dwg_resolve_handle_silent (dwg, mspace_hdl);
+  if (!block_control->model_space
+      || block_control->model_space->absolute_ref != mspace_hdl)
+    block_control->model_space = dwg_add_handleref (dwg, 3, mspace_hdl, NULL);
+  if (!vars->BLOCK_RECORD_MSPACE
+      || vars->BLOCK_RECORD_MSPACE->absolute_ref != mspace_hdl)
+    vars->BLOCK_RECORD_MSPACE = dwg_add_handleref (dwg, 5, mspace_hdl, NULL);
+  block_control->model_space->obj = obj;
+  vars->BLOCK_RECORD_MSPACE->obj = obj;
   if (obj
       && (!obj->tio.object->ownerhandle
           || obj->tio.object->ownerhandle->absolute_ref != ctrl_hdl))
@@ -29541,7 +29548,11 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
   const Dwg_Object_Ref *pspace = dwg_paper_space_ref (dwg);
   Dwg_Object_Entity *ent = obj->tio.entity;
 
-  assert (mspace);
+  if (!mspace)
+    {
+      LOG_ERROR ("dwg_insert_entity: no model space");
+      return DWG_ERR_INVALIDDWG;
+    }
   // set entmode and ownerhandle
   if (owner->fixedtype == DWG_TYPE_BLOCK_HEADER
       && owner->handle.value == mspace->absolute_ref)

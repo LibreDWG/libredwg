@@ -6161,6 +6161,31 @@ test_dxf_read_file_missing (void)
   return numfailed ();
 }
 
+/* A DXF without model space block by name, ended by a read error: the
+   completion of the document sets the model space, but did not resolve it,
+   and dwg_insert_entity asserted for it. */
+static int
+test_dxf_no_modelspace (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nLAYER\n  5\n2\n 70\n1\n"
+        "  0\nLAYER\n  5\n1F\n  2\n0\n 70\n0\n 62\n7\n  6\nCONTINUOUS\n"
+        "  0\nENDTAB\n  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n1\n 70\n2\n"
+        "  1\nBLOCK_RECORD\n  5\n1F\n  2\n*U1\n  0\nBLOCK_RECORD\n  5\n3\n"
+        "  2\n*Paper_xSpace\n  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n"
+        "  2\nBLOCKS\n  0  0\n\n";
+  Dwg_Data dwg = { 0 };
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2018);
+  if (!dwg_model_space_ref (&dwg))
+    fail ("dxf_no_modelspace: no model space");
+  else
+    ok ("dxf_no_modelspace: no abort");
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7996,6 +8021,7 @@ main (int argc, char *argv[])
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();
+  error += test_dxf_no_modelspace ();
   error += test_dxf_read_file_missing ();
   error += test_dxf_pointcloudcolormap_version ();
   error += test_dxf_classes_error ();
