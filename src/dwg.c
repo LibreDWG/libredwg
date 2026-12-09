@@ -92,6 +92,7 @@ BITCODE_RLL dwg_new_handseed (Dwg_Data *restrict dwg);
 void dwg_set_handle_size (Dwg_Handle *restrict hdl);
 
 void ordered_ref_add (Dwg_Data *dwg, Dwg_Object_Ref *ref);
+void ordered_ref_sort (Dwg_Data *dwg);
 const Dwg_Object_Ref *ordered_ref_find (Dwg_Data *dwg, const BITCODE_RC code,
                                         const unsigned long absref);
 static void dwg_init_handseed (Dwg_Data *dwg);
@@ -4149,7 +4150,8 @@ search_r11_section (const Dwg_Data *dwg,
   switch (jump_section)
     {
     case DWG_ENTITY_SECTION:
-      section_addr = dwg->header.entities_start;
+      // absolute, only the other two are offsets into their section
+      section_addr = 0;
       break;
     case DWG_BLOCKS_SECTION:
       section_addr = dwg->header.blocks_start;
@@ -4805,6 +4807,22 @@ ordered_ref_add (Dwg_Data *dwg, Dwg_Object_Ref *ref)
       // so just skip the duplicate and keep the index alive.
       return;
     }
+}
+
+static int
+Ref_sort_cmp (const void *a, const void *b)
+{
+  return Ref_cmp (*(const Dwg_Object_Ref **)a, b);
+}
+
+/* The order again, after references got another handle. */
+void
+ordered_ref_sort (Dwg_Data *dwg)
+{
+  if (dwg->object_ordered_ref
+      && dwg->num_object_ordered_refs != (BITCODE_BL)-1)
+    qsort (dwg->object_ordered_ref, dwg->num_object_ordered_refs,
+           sizeof (Dwg_Object_Ref *), Ref_sort_cmp);
 }
 
 const Dwg_Object_Ref *

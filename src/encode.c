@@ -68,6 +68,7 @@ Dwg_Object_DIMSTYLE *dwg_add_DIMSTYLE (Dwg_Data *restrict dwg,
 BITCODE_RLL dwg_obj_generic_handlevalue (void *_obj);
 EXPORT int dwg_complete_Document (Dwg_Data *restrict dwg,
                                   const int header_vars);
+EXPORT int dwg_upconvert_preR13 (Dwg_Data *restrict dwg);
 Dwg_Object *dwg_obj_generic_to_object (const void *restrict obj,
                                        int *restrict error);
 
@@ -3303,6 +3304,10 @@ upconvert_preR13 (Dwg_Data *restrict dwg)
              dwg_version_type (dwg->header.from_version));
   if (dwg->header.codepage == CP_UNDEFINED)
     dwg->header.codepage = CP_ANSI_1252;
+  // the owners, lists and handles of a decoded DWG, or of its JSON
+  error |= dwg_upconvert_preR13 (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    return error;
   for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
     {
       Dwg_Object *obj = &dwg->object[i];

@@ -68,6 +68,7 @@ BITCODE_H dwg_find_tablehandle_silent (Dwg_Data *restrict dwg,
 /* Initialization hack only */
 void dwg_set_next_hdl (Dwg_Data *dwg, BITCODE_RLL value);
 void dwg_set_next_objhandle (Dwg_Object *obj);
+void ordered_ref_sort (Dwg_Data *dwg);
 /* from dxfclasses */
 int dwg_dxfclass_require (Dwg_Data *restrict dwg,
                           const char *restrict dxfname);
@@ -28091,6 +28092,1209 @@ dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars)
   return 0;
 }
 
+/* A pre-r13 drawing, decoded from a DWG, imported from its JSON or created
+   via the add API, has its entities in the order of the sections, with the
+   table indices and the flags of the old format. For r13 and later convert
+   it to handles, owners and lists of owned entities. */
+
+typedef struct
+{
+  BITCODE_RLL from; // a handle
+  BITCODE_RLL to;   // its new handle, or a sort key
+} Upconv_Pair;
+
+static int
+upconv_pair_cmp (const void *a, const void *b)
+{
+  const Upconv_Pair *pa = (const Upconv_Pair *)a;
+  const Upconv_Pair *pb = (const Upconv_Pair *)b;
+  if (pa->from != pb->from)
+    return pa->from < pb->from ? -1 : 1;
+  return pa->to < pb->to ? -1 : pa->to > pb->to;
+}
+
+static int
+upconv_from_cmp (const void *key, const void *elem)
+{
+  const BITCODE_RLL from = ((const Upconv_Pair *)key)->from;
+  const Upconv_Pair *pe = (const Upconv_Pair *)elem;
+  return from < pe->from ? -1 : from > pe->from;
+}
+
+#define UPCONV_IS_LIVE(obj)                                                   \
+  ((obj)->fixedtype != DWG_TYPE_FREED && (obj)->tio.object)
+#define UPCONV_IS_ENTITY(obj)                                                 \
+  (UPCONV_IS_LIVE (obj) && (obj)->supertype == DWG_SUPERTYPE_ENTITY)
+
+/* An object which r13 does not have: it is not written, and nothing may
+   refer to it. */
+static void
+upconv_drop (Dwg_Object *restrict obj)
+{
+  Dwg_Data *dwg = obj->parent;
+  LOG_TRACE ("Drop %s [%u] " FORMAT_HV "\n", obj->name ? obj->name : "",
+             (unsigned)obj->index, obj->handle.value);
+  dwg_free_object (obj);
+  obj->parent = dwg;
+  obj->supertype = DWG_SUPERTYPE_OBJECT;
+  obj->fixedtype = DWG_TYPE_FREED;
+  obj->type = DWG_TYPE_FREED;
+  obj->handle.value = 0;
+}
+
+/* The object_map by the current handles */
+static void
+upconv_object_map (Dwg_Data *restrict dwg)
+{
+  if (dwg->object_map)
+    hash_free (dwg->object_map);
+  dwg->object_map = hash_new (dwg->num_objects + 100);
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      const Dwg_Object *obj = &dwg->object[i];
+      if (UPCONV_IS_LIVE (obj) && obj->handle.value)
+        hash_set (dwg->object_map, obj->handle.value, (uint64_t)i);
+    }
+}
+
+/* All references to the handles map[].from point to map[].to. When objects
+   got another handle the offsets of the relative references are wrong: all
+   references are made absolute then. */
+static void
+upconv_remap_refs (Dwg_Data *restrict dwg, Upconv_Pair *restrict map,
+                   const BITCODE_BL num, const bool rehandled)
+{
+  if (!num && !rehandled)
+    return;
+  if (num)
+    qsort (map, num, sizeof (Upconv_Pair), upconv_pair_cmp);
+  for (BITCODE_BL i = 0; i < dwg->num_object_refs; i++)
+    {
+      Dwg_Object_Ref *ref = dwg->object_ref[i];
+      const Upconv_Pair *m = NULL;
+      // code 0: a handle value like the HANDSEED, or a table index
+      if (!ref || !ref->handleref.code || !ref->absolute_ref)
+        continue;
+      if (num)
+        {
+          Upconv_Pair key;
+          key.from = ref->absolute_ref;
+          key.to = 0;
+          m = (const Upconv_Pair *)bsearch (
+              &key, map, num, sizeof (Upconv_Pair), upconv_from_cmp);
+        }
+      if (!m && !(rehandled && ref->handleref.code > 5))
+        continue;
+      if (m)
+        ref->absolute_ref = m->to;
+      dwg_add_handle (&ref->handleref,
+                      ref->handleref.code > 5 ? 4 : ref->handleref.code,
+                      ref->absolute_ref, NULL);
+      ref->obj = NULL;
+    }
+  ordered_ref_sort (dwg);
+  dwg->dirty_refs = 1;
+}
+
+/* Every object needs a handle of its own. The entities of a JSON have none
+   without HANDLING. With HANDLING the entities have theirs from the DWG, and
+   the tables and the added objects got ones which an entity may have too:
+   these get a new handle, above all others. */
+static int
+upconv_handles (Dwg_Data *restrict dwg)
+{
+  BITCODE_RLL next = dwg_next_handle (dwg);
+  Upconv_Pair *hdls, *map = NULL;
+  BITCODE_BL num = 0, num_map = 0;
+  bool rehandled = false;
+
+  if (dwg->header_vars.HANDSEED
+      && dwg->header_vars.HANDSEED->absolute_ref > next)
+    next = dwg->header_vars.HANDSEED->absolute_ref;
+  hdls = (Upconv_Pair *)calloc (dwg->num_objects, sizeof (Upconv_Pair));
+  if (!hdls)
+    return DWG_ERR_OUTOFMEM;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (!UPCONV_IS_LIVE (obj))
+        continue;
+      if (!obj->handle.value)
+        {
+          dwg_add_handle (&obj->handle, 0, next++, NULL);
+          LOG_TRACE ("%s [%u].handle = " FORMAT_H "\n", obj->name, (unsigned)i,
+                     ARGS_H (obj->handle));
+          continue;
+        }
+      hdls[num].from = obj->handle.value;
+      // the entities with a handle from the DWG first
+      hdls[num].to = i;
+      if (obj->supertype != DWG_SUPERTYPE_ENTITY
+          || !(obj->tio.entity->flag_r11 & FLAG_R11_HAS_HANDLING))
+        hdls[num].to |= UINT64_C (1) << 32;
+      num++;
+    }
+  qsort (hdls, num, sizeof (Upconv_Pair), upconv_pair_cmp);
+  for (BITCODE_BL i = 1; i < num; i++)
+    {
+      Dwg_Object *obj;
+      if (hdls[i].from != hdls[i - 1].from)
+        continue;
+      // the first of them keeps it. If that is an entity of the DWG, the
+      // references are to the next one, which had no such handle in the DWG
+      if (!map)
+        map = (Upconv_Pair *)calloc (num, sizeof (Upconv_Pair));
+      if (!map)
+        {
+          free (hdls);
+          return DWG_ERR_OUTOFMEM;
+        }
+      obj = &dwg->object[hdls[i].to & 0xFFFFFFFF];
+      if (!(hdls[i - 1].to >> 32) && (hdls[i].to >> 32)
+          && (i < 2 || hdls[i - 2].from != hdls[i].from))
+        {
+          map[num_map].from = obj->handle.value;
+          map[num_map].to = next;
+          num_map++;
+        }
+      LOG_TRACE ("%s [%u].handle " FORMAT_HV " => " FORMAT_HV "\n", obj->name,
+                 (unsigned)obj->index, obj->handle.value, next);
+      dwg_add_handle (&obj->handle, 0, next++, NULL);
+      rehandled = true;
+    }
+  upconv_remap_refs (dwg, map, num_map, rehandled);
+  free (map);
+  free (hdls);
+  return 0;
+}
+
+/* The name of a table record as UTF-8, to be freed. */
+static char *
+upconv_record_name (const Dwg_Object *restrict obj)
+{
+  const Dwg_Object_APPID *_obj = obj->tio.object->tio.APPID;
+  char *u8 = bit_T_to_utf8 (_obj->name);
+  char *name = u8 ? strdup (u8) : NULL;
+  bit_free_T_utf8 (u8, _obj->name);
+  return name;
+}
+
+static const char *
+upconv_table (const Dwg_Object_Type type)
+{
+  switch (type)
+    {
+    case DWG_TYPE_BLOCK_HEADER:
+      return "BLOCK";
+    case DWG_TYPE_LAYER:
+      return "LAYER";
+    case DWG_TYPE_STYLE:
+      return "STYLE";
+    case DWG_TYPE_LTYPE:
+      return "LTYPE";
+    case DWG_TYPE_VIEW:
+      return "VIEW";
+    case DWG_TYPE_UCS:
+      return "UCS";
+    case DWG_TYPE_VPORT:
+      return "VPORT";
+    case DWG_TYPE_APPID:
+      return "APPID";
+    case DWG_TYPE_DIMSTYLE:
+      return "DIMSTYLE";
+    case DWG_TYPE_VX_TABLE_RECORD:
+      return "VX";
+    default:
+      return NULL;
+    }
+}
+
+/* The entry of a table with this name, or NULL */
+static BITCODE_H
+upconv_find_entry (Dwg_Data *restrict dwg, const Dwg_Object *restrict ctrl,
+                   const char *restrict name)
+{
+  const Dwg_Object_APPID_CONTROL *_ctrl = ctrl->tio.object->tio.APPID_CONTROL;
+  for (BITCODE_BL j = 0; _ctrl->entries && j < _ctrl->num_entries; j++)
+    {
+      const BITCODE_H ref = _ctrl->entries[j];
+      const Dwg_Object *o
+          = ref && ref->absolute_ref
+                ? dwg_resolve_handle_silent (dwg, ref->absolute_ref)
+                : NULL;
+      BITCODE_T tname;
+      char *u8;
+      bool found;
+      if (!o || !UPCONV_IS_LIVE (o) || !dwg_obj_is_table (o))
+        continue;
+      tname = o->tio.object->tio.APPID->name;
+      u8 = bit_T_to_utf8 (tname);
+      found = u8 && !strcasecmp (u8, name);
+      bit_free_T_utf8 (u8, tname);
+      if (found)
+        return ref;
+    }
+  return NULL;
+}
+
+/* The control of a table record */
+static Dwg_Object *
+upconv_control (Dwg_Data *restrict dwg, const Dwg_Object_Type type)
+{
+  const char *table = upconv_table (type);
+  BITCODE_H ref = table ? dwg_ctrl_table (dwg, table) : NULL;
+  Dwg_Object *ctrl = ref && ref->absolute_ref
+                         ? dwg_resolve_handle_silent (dwg, ref->absolute_ref)
+                         : NULL;
+  return ctrl && dwg_obj_is_control (ctrl) && ctrl->tio.object ? ctrl : NULL;
+}
+
+/* The tables of the DWG come with their own layer 0, text style STANDARD,
+   linetype CONTINUOUS, viewport *ACTIVE and application ACAD. The ones which
+   dwg_add_Document added before are no entries of their table then: two
+   records with one name. Drop them, with their references to the records of
+   the DWG. The same for the records which the DWG marks as deleted. */
+static int
+upconv_tables (Dwg_Data *restrict dwg)
+{
+  unsigned char *seen;
+  Upconv_Pair *map = NULL;
+  BITCODE_BL num_map = 0;
+
+  seen = (unsigned char *)calloc (dwg->num_objects, 1);
+  if (!seen)
+    return DWG_ERR_OUTOFMEM;
+#define UPCONV_SEEN(ref)                                                      \
+  if ((ref) && (ref)->absolute_ref                                            \
+      && (o = dwg_resolve_handle_silent (dwg, (ref)->absolute_ref)))          \
+    seen[o->index] = 1
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object *o;
+      Dwg_Object_APPID_CONTROL *_ctrl;
+      if (!UPCONV_IS_LIVE (obj) || !dwg_obj_is_control (obj))
+        continue;
+      _ctrl = obj->tio.object->tio.APPID_CONTROL;
+      for (BITCODE_BL j = 0; _ctrl->entries && j < _ctrl->num_entries; j++)
+        {
+          BITCODE_H ref = _ctrl->entries[j];
+          if (!ref || !ref->absolute_ref
+              || !(o = dwg_resolve_handle_silent (dwg, ref->absolute_ref)))
+            continue;
+          // deleted
+          if (dwg_obj_is_table (o) && UPCONV_IS_LIVE (o)
+              && (o->tio.object->tio.APPID->flag & 0x80))
+            {
+              upconv_drop (o);
+              // keeps the indices of the others
+              _ctrl->entries[j] = dwg_add_handleref (dwg, 2, 0, NULL);
+            }
+          else
+            seen[o->index] = 1;
+        }
+      if (obj->fixedtype == DWG_TYPE_BLOCK_CONTROL)
+        {
+          UPCONV_SEEN (obj->tio.object->tio.BLOCK_CONTROL->model_space);
+          UPCONV_SEEN (obj->tio.object->tio.BLOCK_CONTROL->paper_space);
+        }
+      else if (obj->fixedtype == DWG_TYPE_LTYPE_CONTROL)
+        {
+          UPCONV_SEEN (obj->tio.object->tio.LTYPE_CONTROL->bylayer);
+          UPCONV_SEEN (obj->tio.object->tio.LTYPE_CONTROL->byblock);
+        }
+    }
+#undef UPCONV_SEEN
+
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object *ctrl;
+      Dwg_Object_APPID_CONTROL *_ctrl;
+      BITCODE_H *special = NULL, ref;
+      char *name;
+      if (seen[i] || !UPCONV_IS_LIVE (obj) || !dwg_obj_is_table (obj))
+        continue;
+      ctrl = upconv_control (dwg, obj->fixedtype);
+      if (!ctrl)
+        continue;
+      _ctrl = ctrl->tio.object->tio.APPID_CONTROL;
+      name = upconv_record_name (obj);
+      if (!name)
+        continue;
+      // these are no entries
+      if (ctrl->fixedtype == DWG_TYPE_BLOCK_CONTROL)
+        {
+          if (!strcasecmp (name, "*MODEL_SPACE"))
+            special = &ctrl->tio.object->tio.BLOCK_CONTROL->model_space;
+          else if (!strcasecmp (name, "*PAPER_SPACE"))
+            special = &ctrl->tio.object->tio.BLOCK_CONTROL->paper_space;
+        }
+      else if (ctrl->fixedtype == DWG_TYPE_LTYPE_CONTROL)
+        {
+          if (!strcasecmp (name, "BYLAYER"))
+            special = &ctrl->tio.object->tio.LTYPE_CONTROL->bylayer;
+          else if (!strcasecmp (name, "BYBLOCK"))
+            special = &ctrl->tio.object->tio.LTYPE_CONTROL->byblock;
+        }
+      if (special && (!*special || !(*special)->absolute_ref))
+        {
+          *special = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+          LOG_TRACE ("%s.%s = " FORMAT_REF "\n", ctrl->name, name,
+                     ARGS_REF (*special));
+          free (name);
+          continue;
+        }
+      ref = special ? *special : upconv_find_entry (dwg, ctrl, name);
+      if (ref && ref->absolute_ref && ref->absolute_ref != obj->handle.value)
+        {
+          if (!map)
+            map = (Upconv_Pair *)calloc (dwg->num_objects,
+                                         sizeof (Upconv_Pair));
+          if (!map)
+            {
+              free (name);
+              free (seen);
+              return DWG_ERR_OUTOFMEM;
+            }
+          LOG_TRACE ("%s \"%s\" " FORMAT_HV " is " FORMAT_HV " of the %s\n",
+                     obj->name, name, obj->handle.value, ref->absolute_ref,
+                     ctrl->name);
+          map[num_map].from = obj->handle.value;
+          map[num_map].to = ref->absolute_ref;
+          num_map++;
+          upconv_drop (obj);
+        }
+      else
+        {
+          // the table has no such record
+          ref = dwg_add_handleref (dwg, 2, obj->handle.value, NULL);
+          PUSH_HV (_ctrl, num_entries, entries, ref);
+        }
+      free (name);
+    }
+  free (seen);
+  upconv_remap_refs (dwg, map, num_map, false);
+  free (map);
+  return 0;
+}
+
+/* The BLOCK_HEADER of an owner reference, or NULL */
+static Dwg_Object *
+upconv_owner_block (Dwg_Data *restrict dwg, const BITCODE_H restrict ref)
+{
+  Dwg_Object *hdr = ref && ref->absolute_ref
+                        ? dwg_resolve_handle_silent (dwg, ref->absolute_ref)
+                        : NULL;
+  return hdr && UPCONV_IS_LIVE (hdr) && hdr->fixedtype == DWG_TYPE_BLOCK_HEADER
+             ? hdr
+             : NULL;
+}
+
+/* The BLOCK_HEADER of a BLOCK entity without owner, as in a JSON. With the
+   name of the BLOCK. Before r11 it has none: then the nth BLOCK of the
+   blocks section is the one of the BLOCK_HEADER with the nth offset into
+   it. Or NULL */
+static Dwg_Object *
+upconv_named_block (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj,
+                    const BITCODE_BL nth)
+{
+  const Dwg_Object *ctrl = upconv_control (dwg, DWG_TYPE_BLOCK_HEADER);
+  const Dwg_Object_BLOCK_CONTROL *_ctrl
+      = ctrl ? ctrl->tio.object->tio.BLOCK_CONTROL : NULL;
+  const BITCODE_T tname = obj->tio.entity->tio.BLOCK->name;
+  char *name = bit_T_to_utf8 (tname);
+  const bool has_name = name && *name;
+  BITCODE_H ref
+      = ctrl && has_name ? upconv_find_entry (dwg, ctrl, name) : NULL;
+  Dwg_Object *hdr = upconv_owner_block (dwg, ref);
+  Upconv_Pair *offsets;
+  BITCODE_BL num = 0;
+
+  bit_free_T_utf8 (name, tname);
+  if (hdr || has_name || !_ctrl || !_ctrl->entries
+      || nth >= _ctrl->num_entries)
+    return hdr;
+  offsets = (Upconv_Pair *)calloc (_ctrl->num_entries, sizeof (Upconv_Pair));
+  if (!offsets)
+    return NULL;
+  for (BITCODE_BL j = 0; j < _ctrl->num_entries; j++)
+    {
+      const Dwg_Object *o = upconv_owner_block (dwg, _ctrl->entries[j]);
+      if (!o)
+        continue;
+      offsets[num].from = o->tio.object->tio.BLOCK_HEADER->block_offset_r11;
+      offsets[num].to = o->index;
+      num++;
+    }
+  qsort (offsets, num, sizeof (Upconv_Pair), upconv_pair_cmp);
+  hdr = nth < num ? &dwg->object[offsets[nth].to] : NULL;
+  free (offsets);
+  return hdr;
+}
+
+static bool
+upconv_is_vertex (const Dwg_Object_Type type)
+{
+  return type == DWG_TYPE_VERTEX_2D || type == DWG_TYPE_VERTEX_3D
+         || type == DWG_TYPE_VERTEX_MESH || type == DWG_TYPE_VERTEX_PFACE
+         || type == DWG_TYPE_VERTEX_PFACE_FACE;
+}
+
+static bool
+upconv_is_polyline (const Dwg_Object_Type type)
+{
+  return type == DWG_TYPE_POLYLINE_2D || type == DWG_TYPE_POLYLINE_3D
+         || type == DWG_TYPE_POLYLINE_MESH || type == DWG_TYPE_POLYLINE_PFACE;
+}
+
+/* A POLYLINE, or an INSERT with attributes: the next entities until the
+   SEQEND are theirs. */
+static bool
+upconv_has_sequence (const Dwg_Object *restrict obj)
+{
+  const Dwg_Object_Entity *ent = obj->tio.entity;
+  if (upconv_is_polyline (obj->fixedtype))
+    return true;
+  if (obj->fixedtype == DWG_TYPE_INSERT)
+    return (ent->flag_r11 & FLAG_R11_HAS_ATTRIBS)
+           || ent->tio.INSERT->has_attribs;
+  if (obj->fixedtype == DWG_TYPE_MINSERT)
+    return (ent->flag_r11 & FLAG_R11_HAS_ATTRIBS)
+           || ent->tio.MINSERT->has_attribs;
+  return false;
+}
+
+/* The entity is owned by this object. Linked to the previous entity of the
+   owner, if any. */
+static void
+upconv_set_owner (Dwg_Object *restrict obj, const Dwg_Object *restrict owner,
+                  const BITCODE_BB entmode, const Dwg_Object *restrict prev)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object_Entity *ent = obj->tio.entity;
+
+  ent->entmode = entmode;
+  ent->ownerhandle = dwg_add_handleref (dwg, 4, owner->handle.value, obj);
+  ent->nolinks = 0;
+  ent->prev_entity
+      = dwg_add_handleref (dwg, 4, prev ? prev->handle.value : 0, obj);
+  ent->next_entity = dwg_add_handleref (dwg, 4, 0, obj);
+  if (prev)
+    prev->tio.entity->next_entity
+        = dwg_add_handleref (dwg, 4, obj->handle.value, prev);
+}
+
+/* r13 has no sections of entities, and no ranges of them in a block. Each
+   block owns its entities, each POLYLINE its vertices and each INSERT its
+   attributes: with a list of them, and they with the handle of their owner.
+   Until r2000 the entities of an owner are linked instead. The owner is
+   taken from the owner handle if it is a block, else from the order: the
+   entities from a BLOCK to its ENDBLK, and the others by their space.
+   The order is the one of the sections, but a JUMP continues with an entity
+   elsewhere: a changed entity in the extras section, which jumps back. */
+static int
+upconv_owners (Dwg_Data *restrict dwg)
+{
+  const BITCODE_BL num_objects = dwg->num_objects;
+  const Dwg_Object *mspace = dwg_model_space_object (dwg);
+  const Dwg_Object *pspace = dwg_paper_space_object (dwg);
+  // per object: the index of its owner + 1, of its previous entity + 1,
+  // the number of its entities. And the objects in their order.
+  BITCODE_BL *owner, *last, *num, *order;
+  BITCODE_BL cur_blk = 0, cur_seq = 0, num_order = 0, num_blk = 0;
+
+  if (!mspace || mspace->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    return 0;
+  if (pspace == mspace)
+    pspace = NULL;
+  owner = (BITCODE_BL *)calloc (num_objects, sizeof (BITCODE_BL));
+  last = (BITCODE_BL *)calloc (num_objects, sizeof (BITCODE_BL));
+  num = (BITCODE_BL *)calloc (num_objects, sizeof (BITCODE_BL));
+  order = (BITCODE_BL *)calloc (num_objects, sizeof (BITCODE_BL));
+  if (!owner || !last || !num || !order)
+    {
+      free (owner);
+      free (last);
+      free (num);
+      free (order);
+      return DWG_ERR_OUTOFMEM;
+    }
+  for (BITCODE_BL i = 0; i < num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (!UPCONV_IS_LIVE (obj))
+        continue;
+      if (obj->fixedtype == DWG_TYPE_BLOCK_HEADER)
+        {
+          // all found anew
+          Dwg_Object_BLOCK_HEADER *_hdr = obj->tio.object->tio.BLOCK_HEADER;
+          _hdr->block_entity = NULL;
+          _hdr->endblk_entity = NULL;
+          _hdr->first_entity = dwg_add_handleref (dwg, 4, 0, NULL);
+          _hdr->last_entity = _hdr->first_entity;
+          free (_hdr->entities);
+          _hdr->entities = NULL;
+          _hdr->num_owned = 0;
+        }
+    }
+  // the order, with last as seen
+  for (BITCODE_BL start = 0; start < num_objects; start++)
+    {
+      BITCODE_BL i = start;
+      while (i < num_objects && !last[i])
+        {
+          Dwg_Object *obj = &dwg->object[i];
+          last[i] = 1;
+          if (UPCONV_IS_ENTITY (obj) && obj->fixedtype == DWG_TYPE_JUMP)
+            {
+              const Dwg_Object *next = dwg_resolve_jump (obj);
+              upconv_drop (obj);
+              if (!next)
+                break;
+              i = next->index;
+            }
+          else
+            order[num_order++] = i++;
+        }
+    }
+  memset (last, 0, num_objects * sizeof (BITCODE_BL));
+  // the owners
+  for (BITCODE_BL k = 0; k < num_order; k++)
+    {
+      const BITCODE_BL i = order[k];
+      Dwg_Object *obj = &dwg->object[i];
+      const Dwg_Object *hdr;
+      Dwg_Object_Entity *ent;
+      Dwg_Object_Type type;
+      if (!UPCONV_IS_ENTITY (obj))
+        continue;
+      ent = obj->tio.entity;
+      type = obj->fixedtype;
+      if (upconv_is_vertex (type) || type == DWG_TYPE_ATTRIB
+          || type == DWG_TYPE_SEQEND)
+        {
+          // of the entity which the add API gave it, or of the last one
+          const Dwg_Object *o
+              = ent->ownerhandle && ent->ownerhandle->absolute_ref
+                    ? dwg_resolve_handle_silent (
+                          dwg, ent->ownerhandle->absolute_ref)
+                    : NULL;
+          const BITCODE_BL seq
+              = o && UPCONV_IS_ENTITY (o) && dwg_obj_has_subentity (o)
+                    ? o->index + 1
+                    : cur_seq;
+          if (!seq)
+            {
+              upconv_drop (obj); // of no entity
+              continue;
+            }
+          owner[i] = seq;
+          if (type != DWG_TYPE_SEQEND)
+            num[seq - 1]++;
+          else if (seq == cur_seq)
+            cur_seq = 0;
+          continue;
+        }
+      cur_seq = 0;
+      hdr = upconv_owner_block (dwg, ent->ownerhandle);
+      if (type == DWG_TYPE_BLOCK)
+        {
+          if (ent->entmode == 3)
+            {
+              if (!hdr)
+                hdr = upconv_named_block (dwg, obj, num_blk);
+              num_blk++;
+            }
+          else if (!hdr)
+            hdr = ent->entmode == 1 ? pspace : mspace;
+          cur_blk = hdr ? hdr->index + 1 : 0;
+        }
+      else if (!hdr)
+        {
+          if (cur_blk)
+            hdr = &dwg->object[cur_blk - 1];
+          else if (ent->entmode != 3)
+            hdr = ent->entmode == 1 ? pspace : mspace;
+        }
+      if (type == DWG_TYPE_ENDBLK)
+        cur_blk = 0;
+      if (!hdr
+          || (type == DWG_TYPE_BLOCK
+              && hdr->tio.object->tio.BLOCK_HEADER->block_entity)
+          || (type == DWG_TYPE_ENDBLK
+              && hdr->tio.object->tio.BLOCK_HEADER->endblk_entity))
+        {
+          upconv_drop (obj); // in no block, or a second one
+          continue;
+        }
+      owner[i] = hdr->index + 1;
+      if (type == DWG_TYPE_BLOCK)
+        hdr->tio.object->tio.BLOCK_HEADER->block_entity
+            = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+      else if (type == DWG_TYPE_ENDBLK)
+        hdr->tio.object->tio.BLOCK_HEADER->endblk_entity
+            = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+      else
+        {
+          num[hdr->index]++;
+          if (upconv_has_sequence (obj))
+            cur_seq = i + 1;
+        }
+    }
+  // their lists and links
+  for (BITCODE_BL k = 0; k < num_order; k++)
+    {
+      const BITCODE_BL i = order[k];
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object *own, *prev;
+      Dwg_Object_Type type;
+      BITCODE_H **hvp, *firstp, *lastp, ref;
+      BITCODE_BL *nump;
+      // announced, but without any
+      if (!num[i] && UPCONV_IS_ENTITY (obj))
+        {
+          if (obj->fixedtype == DWG_TYPE_INSERT)
+            obj->tio.entity->tio.INSERT->has_attribs = 0;
+          else if (obj->fixedtype == DWG_TYPE_MINSERT)
+            obj->tio.entity->tio.MINSERT->has_attribs = 0;
+        }
+      if (!owner[i])
+        continue;
+      own = &dwg->object[owner[i] - 1];
+      prev = last[own->index] ? &dwg->object[last[own->index] - 1] : NULL;
+      type = obj->fixedtype;
+      if (own->fixedtype == DWG_TYPE_BLOCK_HEADER)
+        {
+          Dwg_Object_BLOCK_HEADER *_hdr = own->tio.object->tio.BLOCK_HEADER;
+          const BITCODE_BB entmode = own == mspace ? 2 : own == pspace ? 1 : 0;
+          if (type == DWG_TYPE_BLOCK || type == DWG_TYPE_ENDBLK)
+            {
+              upconv_set_owner (obj, own, entmode, NULL);
+              continue;
+            }
+          upconv_set_owner (obj, own, entmode, prev);
+          hvp = &_hdr->entities;
+          nump = &_hdr->num_owned;
+          firstp = &_hdr->first_entity;
+          lastp = &_hdr->last_entity;
+        }
+      else
+        {
+          // the first fields of all 4 kinds of polylines are the same
+          Dwg_Entity_POLYLINE_2D *_pl = own->tio.entity->tio.POLYLINE_2D;
+          Dwg_Entity_INSERT *_ins = own->tio.entity->tio.INSERT;
+          Dwg_Entity_MINSERT *_mins = own->tio.entity->tio.MINSERT;
+          const bool is_pl = upconv_is_polyline (own->fixedtype);
+          const bool is_ins = own->fixedtype == DWG_TYPE_INSERT;
+          if (type == DWG_TYPE_SEQEND)
+            {
+              if (!is_pl && !num[own->index])
+                {
+                  upconv_drop (obj); // without attributes
+                  continue;
+                }
+              upconv_set_owner (obj, own, 0, NULL);
+              ref = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+              if (is_pl)
+                _pl->seqend = ref;
+              else if (is_ins)
+                _ins->seqend = ref;
+              else
+                _mins->seqend = ref;
+              continue;
+            }
+          upconv_set_owner (obj, own, 0, prev);
+          if (is_pl)
+            {
+              _pl->has_vertex = 1;
+              hvp = &_pl->vertex;
+              nump = &_pl->num_owned;
+              firstp = &_pl->first_vertex;
+              lastp = &_pl->last_vertex;
+            }
+          else if (is_ins)
+            {
+              _ins->has_attribs = 1;
+              hvp = &_ins->attribs;
+              nump = &_ins->num_owned;
+              firstp = &_ins->first_attrib;
+              lastp = &_ins->last_attrib;
+            }
+          else
+            {
+              _mins->has_attribs = 1;
+              hvp = &_mins->attribs;
+              nump = &_mins->num_owned;
+              firstp = &_mins->first_attrib;
+              lastp = &_mins->last_attrib;
+            }
+        }
+      if (!prev) // the first
+        {
+          free (*hvp);
+          *hvp = (BITCODE_H *)calloc (num[own->index], sizeof (BITCODE_H));
+          *nump = 0;
+          if (!*hvp)
+            {
+              free (owner);
+              free (last);
+              free (num);
+              free (order);
+              return DWG_ERR_OUTOFMEM;
+            }
+          *firstp = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
+        }
+      if (*nump >= num[own->index]) // not counted
+        continue;
+      (*hvp)[*nump] = dwg_add_handleref (
+          dwg,
+          own->fixedtype == DWG_TYPE_BLOCK_HEADER
+                  || own->fixedtype == DWG_TYPE_POLYLINE_2D
+                  || own->fixedtype == DWG_TYPE_POLYLINE_3D
+              ? 3
+              : 4,
+          obj->handle.value, NULL);
+      (*nump)++;
+      if (*nump == num[own->index]) // the last
+        *lastp = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
+      last[own->index] = i + 1;
+    }
+  free (owner);
+  free (last);
+  free (num);
+  free (order);
+  dwg->dirty_refs = 1;
+  return 0;
+}
+
+/* The handle of the table record with the index of a pre-r13 reference.
+   Sets *refp, to NULL if there is no such record. */
+static void
+upconv_index_ref (Dwg_Data *restrict dwg, BITCODE_H *restrict refp,
+                  const char *restrict table)
+{
+  const BITCODE_H ref = *refp;
+  BITCODE_H hdl;
+  if (!ref || ref->absolute_ref)
+    return;
+  hdl = ref->r11_idx >= 0
+            ? dwg_find_tablehandle_index (dwg, ref->r11_idx, table)
+            : NULL;
+  if (hdl && hdl->absolute_ref)
+    {
+      *refp = dwg_add_handleref (dwg, 5, hdl->absolute_ref, NULL);
+      (*refp)->r11_idx = ref->r11_idx; // still the index for pre-r13
+      LOG_HANDLE ("%s[%d] => " FORMAT_REF "\n", table, (int)ref->r11_idx,
+                  ARGS_REF (*refp));
+    }
+  else
+    *refp = NULL;
+}
+
+/* The same for a linetype, which may be ByLayer or ByBlock without such a
+   record. Returns the r2000 ltype_flags. */
+static BITCODE_BB
+upconv_ltype_ref (Dwg_Data *restrict dwg, BITCODE_H *restrict refp)
+{
+  const BITCODE_H ref = *refp;
+  if (!ref)
+    return 0;
+  if (!ref->absolute_ref)
+    {
+      // as short or char
+      const int idx = ref->r11_idx;
+      if (idx == 32767 || (ref->handleref.size == 1 && idx == -1))
+        {
+          *refp = NULL;
+          return 0;
+        }
+      if (idx == 32766 || (ref->handleref.size == 1 && idx == -2))
+        {
+          *refp = NULL;
+          return 1;
+        }
+      upconv_index_ref (dwg, refp, "LTYPE");
+    }
+  return *refp ? 3 : 0;
+}
+
+/* The elevation and thickness of a pre-r13 entity are common fields, with a
+   flag. In r13 each entity has its own, or the elevation as z. */
+static void
+upconv_common (Dwg_Object *restrict obj)
+{
+  Dwg_Object_Entity *ent = obj->tio.entity;
+  const double z
+      = ent->flag_r11 & FLAG_R11_HAS_ELEVATION ? ent->elevation_r11 : 0.0;
+  const double thickness
+      = ent->flag_r11 & FLAG_R11_HAS_THICKNESS ? ent->thickness_r11 : 0.0;
+
+#define UPCONV_Z(token, field)                                                  if (z != 0.0 && ent->tio.token->field == 0.0)                                   ent->tio.token->field = z
+#define UPCONV_THICKNESS(token)                                                 if (thickness != 0.0 && ent->tio.token->thickness == 0.0)                       ent->tio.token->thickness = thickness
+#define UPCONV_WIDTH_FACTOR(token)                                              if (ent->tio.token->width_factor == 0.0)                                        ent->tio.token->width_factor = 1.0
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_TEXT:
+      UPCONV_Z (TEXT, elevation);
+      UPCONV_THICKNESS (TEXT);
+      UPCONV_WIDTH_FACTOR (TEXT);
+      break;
+    case DWG_TYPE_ATTRIB:
+      UPCONV_Z (ATTRIB, elevation);
+      UPCONV_THICKNESS (ATTRIB);
+      UPCONV_WIDTH_FACTOR (ATTRIB);
+      break;
+    case DWG_TYPE_ATTDEF:
+      UPCONV_Z (ATTDEF, elevation);
+      UPCONV_THICKNESS (ATTDEF);
+      UPCONV_WIDTH_FACTOR (ATTDEF);
+      break;
+    case DWG_TYPE_SHAPE:
+      UPCONV_Z (SHAPE, ins_pt.z);
+      UPCONV_THICKNESS (SHAPE);
+      UPCONV_WIDTH_FACTOR (SHAPE);
+      break;
+    case DWG_TYPE_INSERT:
+      UPCONV_Z (INSERT, ins_pt.z);
+      break;
+    case DWG_TYPE_MINSERT:
+      UPCONV_Z (MINSERT, ins_pt.z);
+      break;
+    case DWG_TYPE_ARC:
+      UPCONV_Z (ARC, center.z);
+      UPCONV_THICKNESS (ARC);
+      break;
+    case DWG_TYPE_CIRCLE:
+      UPCONV_Z (CIRCLE, center.z);
+      UPCONV_THICKNESS (CIRCLE);
+      break;
+    case DWG_TYPE_LINE:
+      // 2D with the flag
+      if (z != 0.0 && ent->tio.LINE->start.z == 0.0
+          && ent->tio.LINE->end.z == 0.0)
+        ent->tio.LINE->start.z = ent->tio.LINE->end.z = z;
+      UPCONV_THICKNESS (LINE);
+      break;
+    case DWG_TYPE_POINT:
+      UPCONV_Z (POINT, z);
+      UPCONV_THICKNESS (POINT);
+      break;
+    case DWG_TYPE_SOLID:
+      UPCONV_Z (SOLID, elevation);
+      UPCONV_THICKNESS (SOLID);
+      break;
+    case DWG_TYPE_TRACE:
+      UPCONV_Z (TRACE, elevation);
+      UPCONV_THICKNESS (TRACE);
+      break;
+    case DWG_TYPE_POLYLINE_2D:
+      UPCONV_Z (POLYLINE_2D, elevation);
+      UPCONV_THICKNESS (POLYLINE_2D);
+      break;
+    default:
+      break;
+    }
+#undef UPCONV_Z
+#undef UPCONV_THICKNESS
+#undef UPCONV_WIDTH_FACTOR
+}
+
+/* The xdata of a pre-r13 object is a single group. The application of the
+   next items is an item too, with its table index. In r13 each application
+   has its own group, with the handle of the APPID. A layer is an index as
+   well. */
+static void
+upconv_eed (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
+{
+  // the same for entities
+  Dwg_Object_Object *_obj = obj->tio.object;
+  Dwg_Eed *eed = _obj->eed;
+  Dwg_Handle hdl;
+  BITCODE_BL num = 0;
+  bool is_start = false, has_appid = false, is_old = false;
+
+  for (BITCODE_BL i = 0; eed && i < _obj->num_eed; i++)
+    if (eed[i].data && eed[i].data->code == 1)
+      is_old = true;
+  if (!is_old)
+    return;
+  memset (&hdl, 0, sizeof (hdl));
+  for (BITCODE_BL i = 0; i < _obj->num_eed; i++)
+    {
+      Dwg_Eed_Data *data = eed[i].data;
+      // the old group, not encoded as such anymore
+      free (eed[i].raw);
+      eed[i].raw = NULL;
+      if (data && data->code == 1)
+        {
+          BITCODE_H ref = dwg_find_tablehandle_index (
+              dwg, data->u.eed_1.appid_index, "APPID");
+          has_appid = ref && ref->absolute_ref;
+          if (has_appid)
+            dwg_add_handle (&hdl, 5, ref->absolute_ref, NULL);
+          is_start = true;
+        }
+      if (!data || data->code == 1 || !has_appid)
+        {
+          free (data);
+          eed[i].data = NULL;
+          continue;
+        }
+      if (data->code == 3)
+        {
+          BITCODE_H ref = dwg_find_tablehandle_index (
+              dwg, (int)data->u.eed_3.layer, "LAYER");
+          data->u.eed_3.layer = ref ? ref->absolute_ref : 0;
+        }
+      eed[num] = eed[i];
+      // the encoder computes the size of a group, it only needs one
+      eed[num].size = is_start ? 1 : 0;
+      memset (&eed[num].handle, 0, sizeof (Dwg_Handle));
+      if (is_start)
+        eed[num].handle = hdl;
+      is_start = false;
+      num++;
+    }
+  LOG_TRACE ("%s " FORMAT_HV ".num_eed %u => %u\n", obj->name,
+             obj->handle.value, (unsigned)_obj->num_eed, (unsigned)num);
+  _obj->num_eed = num;
+  if (!num)
+    {
+      free (_obj->eed);
+      _obj->eed = NULL;
+    }
+}
+
+/* The table indices of a pre-r13 drawing as handles, and the properties
+   which r13 keeps elsewhere. */
+static void
+upconv_refs (Dwg_Data *restrict dwg)
+{
+  Dwg_Header_Variables *vars = &dwg->header_vars;
+  BITCODE_H ref, style0, layer0;
+
+  ref = dwg_find_tablehandle_index (dwg, 0, "STYLE");
+  style0 = ref && ref->absolute_ref
+               ? dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL)
+               : NULL;
+  ref = dwg_find_tablehandle_index (dwg, 0, "LAYER");
+  layer0 = ref && ref->absolute_ref
+               ? dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL)
+               : NULL;
+  upconv_index_ref (dwg, &vars->CLAYER, "LAYER");
+  upconv_index_ref (dwg, &vars->TEXTSTYLE, "STYLE");
+  upconv_index_ref (dwg, &vars->UCSNAME, "UCS");
+  upconv_index_ref (dwg, &vars->PUCSNAME, "UCS");
+  if (vars->CELTYPE && !vars->CELTYPE->absolute_ref)
+    {
+      const BITCODE_BB flags = upconv_ltype_ref (dwg, &vars->CELTYPE);
+      ref = flags == 1 ? vars->LTYPE_BYBLOCK : NULL; // else ByLayer
+      if (!vars->CELTYPE && ref && ref->absolute_ref)
+        vars->CELTYPE = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+    }
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object_Entity *ent;
+      if (!UPCONV_IS_LIVE (obj))
+        continue;
+      upconv_eed (dwg, obj);
+      if (dwg_obj_is_table (obj) && obj->tio.object->tio.APPID)
+        obj->tio.object->tio.APPID->is_xref_ref = 1; // always
+      if (obj->fixedtype == DWG_TYPE_LAYER)
+        {
+          Dwg_Object_LAYER *layer = obj->tio.object->tio.LAYER;
+          upconv_index_ref (dwg, &layer->ltype, "LTYPE");
+          // off is a flag, not the negative color. Plotted, with the
+          // default lineweight
+          if (layer->color.index < 0)
+            {
+              layer->color.index = -layer->color.index;
+              layer->off = 1;
+            }
+          layer->frozen = layer->flag & 1;
+          layer->frozen_in_new = (layer->flag & 2) ? 1 : 0;
+          layer->locked = (layer->flag & 4) ? 1 : 0;
+          layer->plotflag = 1;
+          if (!layer->linewt)
+            layer->linewt = 0x1f;
+          layer->flag0
+              = (BITCODE_BS)((layer->frozen ? 1 : 0) | (layer->off ? 2 : 0)
+                             | (layer->frozen_in_new ? 4 : 0)
+                             | (layer->locked ? 8 : 0) | 16
+                             | ((layer->linewt & 0x1F) << 5));
+        }
+      else if (obj->fixedtype == DWG_TYPE_STYLE)
+        {
+          Dwg_Object_STYLE *style = obj->tio.object->tio.STYLE;
+          style->is_shape = style->flag & 1;
+          style->is_vertical = (style->flag & 4) ? 1 : 0;
+        }
+      else if (obj->fixedtype == DWG_TYPE_VPORT)
+        {
+          // the UCS of a viewport came with r2000
+          Dwg_Object_VPORT *vport = obj->tio.object->tio.VPORT;
+          if (vport->ucsxdir.x == 0.0 && vport->ucsxdir.y == 0.0
+              && vport->ucsxdir.z == 0.0 && vport->ucsydir.x == 0.0
+              && vport->ucsydir.y == 0.0 && vport->ucsydir.z == 0.0)
+            {
+              vport->ucsxdir.x = 1.0;
+              vport->ucsydir.y = 1.0;
+            }
+        }
+      else if (obj->fixedtype == DWG_TYPE_LTYPE)
+        {
+          // only lengths
+          Dwg_Object_LTYPE *ltype = obj->tio.object->tio.LTYPE;
+          if (ltype->numdashes > 12)
+            ltype->numdashes = 12;
+          if (ltype->numdashes && !ltype->dashes)
+            {
+              ltype->dashes = (Dwg_LTYPE_dash *)calloc (
+                  ltype->numdashes, sizeof (Dwg_LTYPE_dash));
+              if (!ltype->dashes)
+                ltype->numdashes = 0;
+              for (BITCODE_BL j = 0; j < ltype->numdashes; j++)
+                {
+                  ltype->dashes[j].parent = ltype;
+                  ltype->dashes[j].length = ltype->dashes_r11[j];
+                }
+            }
+        }
+      if (obj->supertype != DWG_SUPERTYPE_ENTITY)
+        continue;
+      ent = obj->tio.entity;
+      upconv_index_ref (dwg, &ent->layer, "LAYER");
+      if (!ent->layer) // needs one
+        ent->layer = layer0;
+      upconv_common (obj);
+      if (ent->ltype && !ent->ltype->absolute_ref)
+        ent->ltype_flags = upconv_ltype_ref (dwg, &ent->ltype);
+      if (!ent->ltype)
+        ent->isbylayerlt = ent->ltype_flags == 0;
+      // ByLayer without HAS_COLOR
+      if (ent->flag_r11 & FLAG_R11_HAS_COLOR)
+        ent->color.index = (BITCODE_BSd)ent->color_r11;
+      else if (!ent->color.index)
+        ent->color.index = 256;
+      if (ent->ltype_scale == 0.0)
+        ent->ltype_scale = 1.0;
+      switch (obj->fixedtype)
+        {
+        // without style it is the first one, STANDARD
+        case DWG_TYPE_TEXT:
+          if (!ent->tio.TEXT->style)
+            ent->tio.TEXT->style = style0;
+          upconv_index_ref (dwg, &ent->tio.TEXT->style, "STYLE");
+          break;
+        case DWG_TYPE_ATTRIB:
+          if (!ent->tio.ATTRIB->style)
+            ent->tio.ATTRIB->style = style0;
+          upconv_index_ref (dwg, &ent->tio.ATTRIB->style, "STYLE");
+          break;
+        case DWG_TYPE_ATTDEF:
+          if (!ent->tio.ATTDEF->style)
+            ent->tio.ATTDEF->style = style0;
+          upconv_index_ref (dwg, &ent->tio.ATTDEF->style, "STYLE");
+          break;
+        case DWG_TYPE_SHAPE:
+          upconv_index_ref (dwg, &ent->tio.SHAPE->style, "STYLE");
+          break;
+        case DWG_TYPE_INSERT:
+          upconv_index_ref (dwg, &ent->tio.INSERT->block_header, "BLOCK");
+          break;
+        case DWG_TYPE_MINSERT:
+          upconv_index_ref (dwg, &ent->tio.MINSERT->block_header, "BLOCK");
+          break;
+        case DWG_TYPE_DIMENSION_ORDINATE:
+        case DWG_TYPE_DIMENSION_LINEAR:
+        case DWG_TYPE_DIMENSION_ALIGNED:
+        case DWG_TYPE_DIMENSION_ANG3PT:
+        case DWG_TYPE_DIMENSION_ANG2LN:
+        case DWG_TYPE_DIMENSION_RADIUS:
+        case DWG_TYPE_DIMENSION_DIAMETER:
+          {
+            Dwg_DIMENSION_common *dim
+                = (Dwg_DIMENSION_common *)ent->tio.DIMENSION_ANG2LN;
+            upconv_index_ref (dwg, &dim->block, "BLOCK");
+            upconv_index_ref (dwg, &dim->dimstyle, "DIMSTYLE");
+          }
+          break;
+        case DWG_TYPE_VIEWPORT:
+          // the entity has the index of its VX record
+          ref = ent->viewport && !ent->viewport->absolute_ref
+                        && ent->viewport->r11_idx >= 0
+                    ? dwg_find_tablehandle_index (dwg, ent->viewport->r11_idx,
+                                                  "VX")
+                    : NULL;
+          if (ref && ref->absolute_ref)
+            {
+              Dwg_Object *vx
+                  = dwg_resolve_handle_silent (dwg, ref->absolute_ref);
+              if (vx && vx->fixedtype == DWG_TYPE_VX_TABLE_RECORD
+                  && vx->tio.object)
+                {
+                  vx->tio.object->tio.VX_TABLE_RECORD->viewport
+                      = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
+                  ent->tio.VIEWPORT->vport_entity_header
+                      = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+                }
+            }
+          break;
+        default:
+          break;
+        }
+    }
+}
+
+EXPORT int dwg_upconvert_preR13 (Dwg_Data *restrict dwg);
+
+/* Not public. Converts the structures of a pre-r13 drawing to the ones of
+   r13: see above. Not for a DXF import, which has them already.
+   The target version must be set already. Returns 0 or an error. */
+EXPORT int
+dwg_upconvert_preR13 (Dwg_Data *restrict dwg)
+{
+  int error;
+
+  loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
+  if (dwg->header.version < R_13b1 || dwg->header.from_version >= R_13b1
+      || (dwg->opts & DWG_OPTS_INDXF) || !dwg->num_objects)
+    return 0;
+  LOG_TRACE ("Upconvert the pre-r13 entities and tables\n");
+  if (!dwg->object_map)
+    dwg->object_map = hash_new (dwg->num_objects + 100);
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (!UPCONV_IS_ENTITY (obj))
+        continue;
+      // deleted, or without counterpart. The entities from a REPEAT to
+      // its ENDREP are kept once.
+      if ((obj->type > 127 && obj->type != (BITCODE_BS)obj->fixedtype)
+          || obj->fixedtype == DWG_TYPE_REPEAT
+          || obj->fixedtype == DWG_TYPE_ENDREP
+          || obj->fixedtype == DWG_TYPE_LOAD
+          || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT)
+        upconv_drop (obj);
+    }
+  error = upconv_handles (dwg);
+  if (error)
+    return error;
+  upconv_object_map (dwg);
+  error = upconv_tables (dwg);
+  if (error)
+    return error;
+  upconv_object_map (dwg);
+  error = upconv_owners (dwg);
+  if (error)
+    return error;
+  upconv_refs (dwg);
+  upconv_object_map (dwg);
+  dwg_resolve_objectrefs_silent (dwg);
+  return 0;
+}
 /* Initialize a new dwg. Which template, imperial or metric */
 EXPORT Dwg_Data *
 dwg_new_Document (const Dwg_Version_Type version, const int imperial,

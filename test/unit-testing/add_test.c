@@ -5806,6 +5806,198 @@ test_dxf_polyline_of_previous_dxf (void)
 
 #endif
 
+/* A pre-r13 DWG written as r13 or later: the entities had no layer, no
+   owner and no links, the blocks no entities, the POLYLINE no vertices and
+   the INSERT no block. With the layer 0 and others twice, and the deleted
+   entities. Other readers rejected it. The same for its JSON, where the
+   entities have no handle neither. GH #1641 */
+static int
+test_preR13_dwg_as_r2000 (void)
+{
+  static const char *const dirs[] = { NULL, "../..", "../../..", "." };
+  static const char *const from[] = { "DWG", "JSON" };
+  const char *dwgfile = "preR13_dwg_as_r2000.dwg";
+  const char *jsonfile = "preR13_dwg_as_r2000.json";
+  const int lvl = is_make_silent () ? 0 : 2; // the readers reset it
+  char path[1024];
+  FILE *fp = NULL;
+
+  failed = 0;
+  for (unsigned i = 0; !fp && i < sizeof (dirs) / sizeof (dirs[0]); i++)
+    {
+      const char *dir = i ? dirs[i] : getenv ("top_srcdir");
+      if (dir
+          && snprintf (path, sizeof (path),
+                       "%s/test/test-data/r11/entities-2d.dwg", dir)
+                 < (int)sizeof (path))
+        fp = fopen (path, "rb");
+    }
+  if (!fp)
+    {
+      ok ("preR13_dwg_as_r2000: skipped, no r11/entities-2d.dwg");
+      return 0;
+    }
+  fclose (fp);
+
+  for (int via_json = 0; via_json < 2; via_json++)
+    {
+      Dwg_Data dwg = { 0 };
+      Dwg_Data dwg2 = { 0 };
+      Dwg_Object *mspace, *obj;
+      int error, dups = 0, unowned = 0, nolayer = 0, lines = 0, num_ms = 0;
+      int verts = 0, inserts = 0, attribs = 0, layers0 = 0;
+
+      error = dwg_read_file (path, &dwg);
+      loglevel = lvl;
+      if (via_json)
+        {
+#ifndef DISABLE_JSON
+          Bit_Chain dat = { 0 };
+          long size = 0;
+          unlink (jsonfile);
+          if (error < DWG_ERR_CRITICAL)
+            error = dwg_write_json (jsonfile, &dwg);
+          dwg_free (&dwg);
+          memset (&dwg, 0, sizeof (dwg));
+          fp = fopen (jsonfile, "rb");
+          if (fp && !fseek (fp, 0, SEEK_END) && (size = ftell (fp)) > 0
+              && !fseek (fp, 0, SEEK_SET))
+            dat.chain = (unsigned char *)calloc (1, (size_t)size + 1);
+          if (!dat.chain
+              || fread (dat.chain, 1, (size_t)size, fp) != (size_t)size)
+            error |= DWG_ERR_IOERROR;
+          if (fp)
+            fclose (fp);
+          unlink (jsonfile);
+          dat.size = (size_t)size;
+          if (error < DWG_ERR_CRITICAL)
+            error = dwg_read_json (&dat, &dwg);
+          loglevel = lvl;
+          free (dat.chain);
+#else
+          dwg_free (&dwg);
+          break;
+#endif
+        }
+      if (error < DWG_ERR_CRITICAL)
+        {
+          dwg.header.version = R_2000;
+          unlink (dwgfile);
+          error = dwg_write_file (dwgfile, &dwg);
+          loglevel = lvl;
+        }
+      dwg_free (&dwg);
+      if (error < DWG_ERR_CRITICAL)
+        error = dwg_read_file (dwgfile, &dwg2);
+      loglevel = lvl;
+      unlink (dwgfile);
+      if (error >= DWG_ERR_CRITICAL)
+        {
+          fail ("preR13_dwg_as_r2000 %s: error 0x%x", from[via_json], error);
+          dwg_free (&dwg2);
+          continue;
+        }
+
+      for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
+        {
+          const Dwg_Object_Entity *ent;
+          const Dwg_Object *o;
+          obj = &dwg2.object[i];
+          for (BITCODE_BL j = 0; j < i; j++)
+            if (dwg2.object[j].handle.value == obj->handle.value)
+              {
+                dups++;
+                break;
+              }
+          if (obj->fixedtype == DWG_TYPE_LAYER
+              && bit_eq_T (obj->tio.object->tio.LAYER->name, "0"))
+            layers0++;
+          if (obj->supertype != DWG_SUPERTYPE_ENTITY)
+            continue;
+          ent = obj->tio.entity;
+          if (obj->fixedtype == DWG_TYPE_LINE)
+            lines++;
+          o = ent->layer ? dwg_ref_object (&dwg2, ent->layer) : NULL;
+          if (!o || o->fixedtype != DWG_TYPE_LAYER)
+            nolayer++;
+          // in the model or paper space, or of a block or entity
+          o = ent->ownerhandle ? dwg_ref_object (&dwg2, ent->ownerhandle)
+                               : NULL;
+          if (ent->entmode != 1 && ent->entmode != 2
+              && (!o
+                  || (o->fixedtype != DWG_TYPE_BLOCK_HEADER
+                      && !dwg_obj_has_subentity (o))))
+            unowned++;
+        }
+      if (dups || nolayer || unowned || layers0 != 1 || lines != 5)
+        fail ("preR13_dwg_as_r2000 %s: %d objects with the handle of "
+              "another object, %d entities without layer, %d without "
+              "owner, %d layers 0, %d of 5 LINEs",
+              from[via_json], dups, nolayer, unowned, layers0, lines);
+      else
+        ok ("preR13_dwg_as_r2000 %s: unique handles, layers and owners",
+            from[via_json]);
+
+      // the entities of the model space by their links, of the POLYLINE
+      // and the INSERTs
+      mspace = dwg_model_space_object (&dwg2);
+      for (obj = mspace
+                     ? dwg_ref_object (
+                           &dwg2,
+                           mspace->tio.object->tio.BLOCK_HEADER->first_entity)
+                     : NULL;
+           obj && obj->supertype == DWG_SUPERTYPE_ENTITY && num_ms < 100;
+           obj = obj->tio.entity->next_entity
+                     ? dwg_ref_object (&dwg2, obj->tio.entity->next_entity)
+                     : NULL)
+        {
+          const Dwg_Object *o;
+          num_ms++;
+          if (obj->fixedtype == DWG_TYPE_POLYLINE_2D)
+            {
+              const Dwg_Entity_POLYLINE_2D *pl
+                  = obj->tio.entity->tio.POLYLINE_2D;
+              o = pl->seqend ? dwg_ref_object (&dwg2, pl->seqend) : NULL;
+              if (!o || o->fixedtype != DWG_TYPE_SEQEND)
+                verts -= 100;
+              for (o = get_first_owned_subentity (obj); o && verts < 100;
+                   o = get_next_owned_subentity (obj, o))
+                {
+                  const Dwg_Object *owner
+                      = dwg_ref_object (&dwg2, o->tio.entity->ownerhandle);
+                  if (o->fixedtype == DWG_TYPE_VERTEX_2D && owner == obj)
+                    verts++;
+                }
+            }
+          else if (obj->fixedtype == DWG_TYPE_INSERT)
+            {
+              const Dwg_Entity_INSERT *ins = obj->tio.entity->tio.INSERT;
+              o = ins->block_header ? dwg_ref_object (&dwg2, ins->block_header)
+                                    : NULL;
+              if (o && o->fixedtype == DWG_TYPE_BLOCK_HEADER
+                  && get_first_owned_entity (o))
+                inserts++;
+              o = ins->has_attribs && ins->first_attrib
+                      ? dwg_ref_object (&dwg2, ins->first_attrib)
+                      : NULL;
+              if (o && o->fixedtype == DWG_TYPE_ATTRIB)
+                attribs++;
+            }
+        }
+      if (num_ms != 13 || verts != 3 || inserts != 2 || attribs != 1)
+        fail ("preR13_dwg_as_r2000 %s: %d of 13 entities in the model "
+              "space, %d of 3 vertices of the POLYLINE, %d of 2 INSERTs "
+              "with a block, %d of 1 with an ATTRIB",
+              from[via_json], num_ms, verts, inserts, attribs);
+      else
+        ok ("preR13_dwg_as_r2000 %s: the entities of the model space, "
+            "POLYLINE and INSERTs",
+            from[via_json]);
+      dwg_free (&dwg2);
+    }
+  return numfailed ();
+}
+
 #ifndef DISABLE_JSON
 // Same for in_json, through the dynapi keys.
 static int
@@ -7230,6 +7422,7 @@ main (int argc, char *argv[])
   error += test_names ();
   error += test_api_version ();
   error += test_duplicate_handle_r2018 ();
+  error += test_preR13_dwg_as_r2000 ();
 
 #ifndef DISABLE_DXF
   for (; dxf < 2; dxf++)
