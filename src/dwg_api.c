@@ -27785,7 +27785,7 @@ complete_table_owners (Dwg_Data *restrict dwg)
     }
 }
 
-int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
+EXPORT int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
 
 /* Not public. Add what a document of r13 and later needs, and what an import
    of a DXF without HEADER, TABLES or OBJECTS section, or of a pre-r13 DXF did
@@ -27795,7 +27795,7 @@ int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
    and the new objects get the next free handles.
    With header_vars also set the header variables to its defaults.
    The target version must be set already. Returns 0 on success. */
-int
+EXPORT int
 dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars)
 {
   const Dwg_Version_Type version = dwg->header.version;

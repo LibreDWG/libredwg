@@ -90,11 +90,13 @@ void dwg_preR13_entity_opts (Dwg_Object *restrict obj,
                              const bool from_dxf, const bool complete);
 bool dwg_is_other_layout_block (const Dwg_Object *restrict hdr,
                                 const Dwg_Object *restrict pspace);
-void dwg_preR13_entity_from_later (Dwg_Object *restrict obj,
-                                   const Dwg_Version_Type version,
-                                   Dwg_PreR13_Fields *restrict saved);
-void dwg_preR13_entity_restore (Dwg_Object *restrict obj,
-                                const Dwg_PreR13_Fields *restrict saved);
+/* used by the plugins too */
+EXPORT void dwg_preR13_entity_from_later (Dwg_Object *restrict obj,
+                                          const Dwg_Version_Type version,
+                                          Dwg_PreR13_Fields *restrict saved);
+EXPORT void
+dwg_preR13_entity_restore (Dwg_Object *restrict obj,
+                           const Dwg_PreR13_Fields *restrict saved);
 void dwg_downgrade_MLINESTYLE (Dwg_Object_MLINESTYLE *o);
 void dwg_downgrade_MATERIAL (Dwg_Object *obj);
 void dwg_downgrade_entity_material (Dwg_Data *restrict dwg,

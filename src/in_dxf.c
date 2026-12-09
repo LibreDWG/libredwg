@@ -71,7 +71,8 @@ dwg_add_VX (Dwg_Data *restrict dwg,
             const char *restrict name /* maybe NULL */);
 Dwg_Object_BLOCK_HEADER *dwg_add_BLOCK_HEADER (Dwg_Data *restrict dwg,
                                                const char *restrict name);
-int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
+EXPORT int dwg_complete_Document (Dwg_Data *restrict dwg,
+                                  const int header_vars);
 Dwg_Object_LAYER *dwg_add_LAYER (Dwg_Data *restrict dwg,
                                  const char *restrict name);
 // from dwg.c

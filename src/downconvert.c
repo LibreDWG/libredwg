@@ -2480,7 +2480,7 @@ dwg_is_other_layout_block (const Dwg_Object *restrict hdr,
 
 /* For the pre-R13 DXF of a r13+ drawing: set the pre-R13 fields of the
    entity before it is written, and keep the previous ones in saved. */
-void
+EXPORT void
 dwg_preR13_entity_from_later (Dwg_Object *restrict obj,
                               const Dwg_Version_Type version,
                               Dwg_PreR13_Fields *restrict saved)
@@ -2495,7 +2495,7 @@ dwg_preR13_entity_from_later (Dwg_Object *restrict obj,
 }
 
 /* And leave the entity as it was, for the later versions and dwg_free. */
-void
+EXPORT void
 dwg_preR13_entity_restore (Dwg_Object *restrict obj,
                            const Dwg_PreR13_Fields *restrict saved)
 {

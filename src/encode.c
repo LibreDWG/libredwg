@@ -66,7 +66,8 @@ Dwg_Object_VX_TABLE_RECORD *dwg_add_VX (Dwg_Data *restrict dwg,
 Dwg_Object_DIMSTYLE *dwg_add_DIMSTYLE (Dwg_Data *restrict dwg,
                                        const char *restrict name);
 BITCODE_RLL dwg_obj_generic_handlevalue (void *_obj);
-int dwg_complete_Document (Dwg_Data *restrict dwg, const int header_vars);
+EXPORT int dwg_complete_Document (Dwg_Data *restrict dwg,
+                                  const int header_vars);
 Dwg_Object *dwg_obj_generic_to_object (const void *restrict obj,
                                        int *restrict error);
 
