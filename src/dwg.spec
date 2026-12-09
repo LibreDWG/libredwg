@@ -3678,8 +3678,9 @@ DWG_TABLE (STYLE)
     SINCE (R_2_4)
       FIELD_TFv (bigfont_file, 64, 4);
     DECODER {
-      FIELD_VALUE (is_shape)    = FIELD_VALUE (flag) & 4;
-      FIELD_VALUE (is_vertical) = FIELD_VALUE (flag) & 1;
+      // DXF 70: 1 is a shape file, 4 is vertical
+      FIELD_VALUE (is_shape)    = (FIELD_VALUE (flag) & 1) ? 1 : 0;
+      FIELD_VALUE (is_vertical) = (FIELD_VALUE (flag) & 4) ? 1 : 0;
     }
   } LATER_VERSIONS {
     FIELD_BD (text_size, 40);
@@ -5121,7 +5122,8 @@ DWG_ENTITY (HATCH)
 #ifdef IS_DXF
   SINCE (R_2004)
     {
-      if (_obj->is_gradient_fill)
+      // a solid or pattern hatch has the default gradient colors, as AutoCAD
+      if (_obj->is_gradient_fill || _obj->num_colors)
         error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,_obj);
     }
 #endif

@@ -5702,12 +5702,178 @@ test_dxf_color_name (void)
     {
       const BITCODE_CMC *c = &obj->tio.entity->tio.MTEXT->bg_fill_color;
       if (c->index != 5 || (c->rgb & 0xffffff) != 0xff8040 || !c->name
-          || strcmp (c->name->str, "BOOK$X"))
-        fail ("dxf_color_name: index %d, rgb 0x%x, name %s", (int)c->index,
-              (unsigned)c->rgb, c->name ? c->name->str : "(null)");
+          || strcmp (c->name->str, "X") || !c->book_name
+          || strcmp (c->book_name->str, "BOOK") || (c->flag & 3) != 3)
+        fail ("dxf_color_name: index %d, rgb 0x%x, name %s, book %s",
+              (int)c->index, (unsigned)c->rgb,
+              c->name ? c->name->str : "(null)",
+              c->book_name ? c->book_name->str : "(null)");
       else
-        ok ("dxf_color_name: index 5, the rgb and the name");
+        ok ("dxf_color_name: index 5, the rgb, the book and the name");
     }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
+/* True colors and color book names survive DXF -> r2004 DWG -> DXF: the
+   entity color (via a DBCOLOR), a layer, and an object color (MTEXT
+   background). A color book name is "BOOK$NAME" in the DXF, and book_name and
+   name in the DWG. */
+static int
+test_dxf_color_roundtrip (void)
+{
+  static const char dxf[]
+      = /* without HEADER: the missing tables and blocks are added */
+      "  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nLAYER\n 70\n     1\n"
+      "  0\nLAYER\n  5\n10\n100\nAcDbSymbolTableRecord\n"
+      "100\nAcDbLayerTableRecord\n  2\nCOL\n 70\n     0\n 62\n    31\n"
+      "420\n 16756873\n430\nBOOK$LNAME\n  0\nENDTAB\n  0\nENDSEC\n"
+      "  0\nSECTION\n  2\nENTITIES\n"
+      "  0\nLINE\n  5\n2A\n100\nAcDbEntity\n  8\nCOL\n 62\n    31\n"
+      "420\n 16756873\n430\nBOOK$NAME\n100\nAcDbLine\n 10\n0.0\n 20\n0.0\n"
+      " 30\n0.0\n 11\n1.0\n 21\n1.0\n 31\n0.0\n"
+      "  0\nMTEXT\n  5\n2B\n100\nAcDbEntity\n  8\nCOL\n100\nAcDbMText\n"
+      " 10\n0.0\n 20\n0.0\n 30\n0.0\n 40\n2.5\n 41\n10.0\n 71\n     1\n"
+      " 72\n     1\n  1\nabc\n 90\n        1\n 63\n     5\n421\n 16744512\n"
+      "431\nBOOK$MNAME\n 45\n1.5\n  0\nENDSEC\n  0\nEOF\n";
+  static const char *const want[]
+      = { "420\n16756873", "430\nBOOK$LNAME", "430\nBOOK$NAME",
+          "421\n16744512", "431\nBOOK$MNAME" };
+  const char *dwgfile = "add_color_roundtrip.dwg";
+  Dwg_Data dwg = { 0 };
+  Dwg_Data dwg2 = { 0 };
+  Bit_Chain dat = { 0 };
+  char out[65536] = "", code[128], val[256];
+  FILE *fh;
+  int error;
+  unsigned i;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_color_roundtrip: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  dwg.header.version = R_2004;
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  dwg.header.from_version = R_2004; // no HEADER, free follows from_version
+  free (dat.chain);
+  error = dwg_write_file (dwgfile, &dwg);
+  dwg_free (&dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("dxf_color_roundtrip: dwg_write_file 0x%x", error);
+      return numfailed ();
+    }
+  error = dwg_read_file (dwgfile, &dwg2);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("dxf_color_roundtrip: dwg_read_file 0x%x", error);
+      unlink (dwgfile);
+      return numfailed ();
+    }
+  fh = tmpfile ();
+  if (!fh)
+    {
+      dwg_free (&dwg2);
+      unlink (dwgfile);
+      fail ("dxf_color_roundtrip: no tmpfile");
+      return numfailed ();
+    }
+  memset (&dat, 0, sizeof (dat));
+  dat.fh = fh;
+  dat.from_version = dwg2.header.from_version;
+  dat.version = dwg2.header.version;
+  dat.opts = dwg2.opts;
+  error = dwg_write_dxf (&dat, &dwg2);
+  dwg_free (&dwg2);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_color_roundtrip: dwg_write_dxf 0x%x", error);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (val, sizeof (val), fh))
+    {
+      char *p;
+      code[strcspn (code, "\r\n")] = '\0';
+      val[strcspn (val, "\r\n")] = '\0';
+      for (p = code; *p == ' '; p++)
+        ;
+      for (error = 0; val[error] == ' '; error++)
+        ;
+      if (strlen (out) + strlen (p) + strlen (&val[error]) + 3 < sizeof (out))
+        {
+          strcat (out, p);
+          strcat (out, "\n");
+          strcat (out, &val[error]);
+          strcat (out, "\n");
+        }
+    }
+  fclose (fh);
+  for (i = 0; i < sizeof (want) / sizeof (want[0]); i++)
+    {
+      char pat[64];
+      snprintf (pat, sizeof (pat), "\n%s\n", want[i]);
+      if (!strstr (out, pat) && strncmp (out, want[i], strlen (want[i])))
+        fail ("dxf_color_roundtrip: missing group %s", want[i]);
+    }
+  if (!failed)
+    ok ("dxf_color_roundtrip: 420, 421, 430 and 431 groups");
+  return numfailed ();
+}
+
+/* The STYLE flag 70: 1 is a shape file, 4 is vertical. */
+static int
+test_dxf_style_flags (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1018\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nSTYLE\n 70\n     2\n"
+        "  0\nSTYLE\n  5\n2F\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbTextStyleTableRecord\n  2\nSHP\n 70\n     1\n 40\n0.0\n"
+        " 41\n1.0\n 50\n0.0\n 71\n     0\n 42\n2.5\n  3\nltypeshp.shx\n"
+        "  4\n\n  0\nSTYLE\n  5\n30\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbTextStyleTableRecord\n  2\nVRT\n 70\n     4\n 40\n0.0\n"
+        " 41\n1.0\n 50\n0.0\n 71\n     0\n 42\n2.5\n  3\ntxt\n  4\n\n"
+        "  0\nENDTAB\n  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  BITCODE_BL i;
+  int shape = 0, vert = 0;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_style_flags: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  dwg.header.version = R_2004;
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  free (dat.chain);
+  for (i = 0; i < dwg.num_objects; i++)
+    {
+      const Dwg_Object *obj = &dwg.object[i];
+      if (obj->fixedtype == DWG_TYPE_STYLE && obj->tio.object)
+        {
+          const Dwg_Object_STYLE *s = obj->tio.object->tio.STYLE;
+          if (s->is_shape && !s->is_vertical)
+            shape++;
+          else if (s->is_vertical && !s->is_shape)
+            vert++;
+        }
+    }
+  if (shape != 1 || vert != 1)
+    fail ("dxf_style_flags: %d shape, %d vertical styles, expected 1 and 1",
+          shape, vert);
+  else
+    ok ("dxf_style_flags: is_shape and is_vertical");
   dwg_free (&dwg);
   return numfailed ();
 }
@@ -7541,6 +7707,8 @@ main (int argc, char *argv[])
   error += test_dxf_low_handles ();
   error += test_dxf_wide_handles ();
   error += test_dxf_color_name ();
+  error += test_dxf_color_roundtrip ();
+  error += test_dxf_style_flags ();
   error += test_dxf_dropped_entity_names ();
   error += test_dxf_block_no_block_header ();
   error += test_dxf_polyline_of_previous_dxf ();

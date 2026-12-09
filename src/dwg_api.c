@@ -29125,12 +29125,6 @@ upconv_refs (Dwg_Data *restrict dwg)
                              | (layer->locked ? 8 : 0) | 16
                              | ((layer->linewt & 0x1F) << 5));
         }
-      else if (obj->fixedtype == DWG_TYPE_STYLE)
-        {
-          Dwg_Object_STYLE *style = obj->tio.object->tio.STYLE;
-          style->is_shape = style->flag & 1;
-          style->is_vertical = (style->flag & 4) ? 1 : 0;
-        }
       else if (obj->fixedtype == DWG_TYPE_VPORT)
         {
           // the UCS of a viewport came with r2000
@@ -31576,6 +31570,65 @@ dwg_add_DICTIONARYWDFLT (Dwg_Data *restrict dwg,
         _obj->cloning = 1;
       }
 
+    return _obj;
+  }
+}
+
+/* A color book entry: a DBCOLOR in the ACAD_COLOR dictionary with the
+ * key "BOOK$NAME" or "NAME". The rgb and the names are copied from the
+ * color. The entity color references it by handle (flag 0x40). */
+EXPORT Dwg_Object_DBCOLOR *
+dwg_add_DBCOLOR (Dwg_Data *restrict dwg, const Dwg_Color *restrict color)
+{
+  BITCODE_H dictref;
+  Dwg_Object *dict;
+  BITCODE_RLL dict_hdl;
+  char *book;
+  char *name;
+  char key[512];
+  if (dwg->header.version < R_2004 || !color
+      || (bit_empty_T (color->name) && bit_empty_T (color->book_name)))
+    return NULL;
+  {
+    REQUIRE_CLASS ("DBCOLOR");
+  }
+  dictref = dwg_find_dictionary (dwg, "ACAD_COLOR");
+  if (!dictref)
+    {
+      dwg_add_DICTIONARY (dwg, "ACAD_COLOR", NULL, UINT64_C (0));
+      dictref = dwg_find_dictionary (dwg, "ACAD_COLOR");
+    }
+  dict = dictref ? dwg_resolve_handle (dwg, dictref->absolute_ref) : NULL;
+  if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
+    return NULL;
+  dict_hdl = dict->handle.value;
+  book = color->book_name ? bit_T_to_utf8 (color->book_name) : NULL;
+  name = color->name ? bit_T_to_utf8 (color->name) : NULL;
+  snprintf (key, sizeof (key), "%s%s%s", book && *book ? book : "",
+            book && *book ? "$" : "", name ? name : "");
+  if (book)
+    bit_free_T_utf8 (book, color->book_name);
+  if (name)
+    bit_free_T_utf8 (name, color->name);
+  {
+    API_ADD_OBJECT (DBCOLOR);
+    dict = dwg_resolve_handle (dwg, dict_hdl); // the objects may have moved
+    // the same as the one decoded from a color book: no index, the rgb
+    _obj->color.index = 256;
+    _obj->color.method = 0xc2;
+    _obj->color.rgb = 0xc2000000 | (color->rgb & 0x00ffffff);
+    _obj->color.name = bit_dup_T (color->name);
+    _obj->color.book_name = bit_dup_T (color->book_name);
+    if (_obj->color.name && !bit_empty_T (_obj->color.name))
+      _obj->color.flag |= 1;
+    if (_obj->color.book_name && !bit_empty_T (_obj->color.book_name))
+      _obj->color.flag |= 2;
+    obj->tio.object->is_xdic_missing = 1;
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, dict_hdl, obj);
+    add_obj_reactor (obj->tio.object, dict_hdl);
+    if (dict && dict->fixedtype == DWG_TYPE_DICTIONARY)
+      dwg_add_DICTIONARY_item (dict->tio.object->tio.DICTIONARY, key,
+                               obj->handle.value);
     return _obj;
   }
 }

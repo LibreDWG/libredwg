@@ -4361,14 +4361,21 @@ bit_write_CMC (Bit_Chain *dat, Bit_Chain *str_dat, Dwg_Color *restrict color)
       bit_write_BL (dat, color->rgb);
       if (color->method == 0xc2) // for entity
         {
-          if (color->name && !bit_empty_T (color->name))
-            color->flag |= 1;
-          if (color->name && !bit_empty_T (color->book_name))
-            color->flag |= 2;
-          bit_write_RC (dat, color->flag);
-          if (color->flag & 1)
+          // 1: has name, 2: has book_name. Other bits are not for a CMC.
+          BITCODE_RC flag = color->flag & 3;
+          if (!bit_empty_T (color->name))
+            flag |= 1;
+          if (!bit_empty_T (color->book_name))
+            flag |= 2;
+          if (!color->name)
+            flag &= ~1;
+          if (!color->book_name)
+            flag &= ~2;
+          color->flag = (color->flag & ~3) | flag;
+          bit_write_RC (dat, flag);
+          if (flag & 1)
             bit_write_T (str_dat, color->name);
-          if (color->flag & 2)
+          if (flag & 2)
             bit_write_T (str_dat, color->book_name);
         }
       else

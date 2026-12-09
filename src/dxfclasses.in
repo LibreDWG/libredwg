@@ -107,6 +107,7 @@ TABLECONTENT,	"AcDbTableContent",	ODBX,	0
 TABLEGEOMETRY,	"AcDbTableGeometry",	ODBX,	0
 CELLSTYLEMAP,	"AcDbCellStyleMap",	ODBX,	0
 DATATABLE,	"AcDbDataTable",	ODBX,	0
+DBCOLOR,	"AcDbColor",		ODBX,	0
 SCALE,		"AcDbScale",		ODBX,	0
 DGNDEFINITION, 	"AcDbDgnDefinition",   	ODBX,	0
 DWFDEFINITION, 	"AcDbDwfDefinition",   	ODBX,	0

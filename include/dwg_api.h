@@ -12500,6 +12500,10 @@ extern "C"
                            const char *restrict name, /* the NOD entry */
                            const char *restrict text, /* maybe NULL */
                            const BITCODE_RLL absolute_ref) __nonnull ((1));
+  /* A color book entry in the ACAD_COLOR dictionary, since r2004. */
+  EXPORT Dwg_Object_DBCOLOR *
+  dwg_add_DBCOLOR (Dwg_Data *restrict dwg,
+                   const Dwg_Color *restrict color) __nonnull_all;
   EXPORT Dwg_Entity_OLE2FRAME *
   dwg_add_OLE2FRAME (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                      const dwg_point_3d *restrict pt1,

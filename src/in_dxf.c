@@ -75,6 +75,8 @@ EXPORT int dwg_complete_Document (Dwg_Data *restrict dwg,
                                   const int header_vars);
 Dwg_Object_LAYER *dwg_add_LAYER (Dwg_Data *restrict dwg,
                                  const char *restrict name);
+Dwg_Object_DBCOLOR *dwg_add_DBCOLOR (Dwg_Data *restrict dwg,
+                                     const Dwg_Color *restrict color);
 // from dwg.c
 BITCODE_RLL
 dwg_new_handseed (Dwg_Data *restrict dwg);
@@ -1601,9 +1603,9 @@ dxf_set_CMC_index (BITCODE_CMC *restrict color, const int index)
     } // ByBlock
   else if (index == 256)
     {
-      color->method = 0xc2;
-      color->rgb = 0xc2000000;
-    } // entity/ByLayer
+      color->method = 0xc0;
+      color->rgb = 0xc0000000;
+    } // ByLayer. 0xc2 is a true color, here with the rgb 0.
   else if (index == 257)
     {
       color->method = 0xc8;
@@ -1631,13 +1633,69 @@ dxf_set_CMC_value (BITCODE_CMC *restrict color, const BITCODE_BL value)
     dxf_set_CMC_index (color, (int)value);
 }
 
-// FIXME: support 430 (name), 440 (alpha)
+// DXF 420: a 24bit true color with an empty method byte, which is the method
+// 0xc2. 0 is an invalid method the encoder discards, losing the color.
+// A value which has its method (e.g. 0xc3000007, from DXF 90-99 or JSON)
+// keeps it.
+static void
+dxf_set_CMC_rgb (BITCODE_CMC *restrict color, const BITCODE_BL value)
+{
+  color->rgb = value;
+  color->method = (BITCODE_RC)(value >> 24);
+  if (!color->method)
+    {
+      color->method = 0xc2;
+      color->rgb |= 0xc2000000;
+    }
+}
+
+// DXF 440, the transparency: the method in the high byte (1 ByBlock, 2 an
+// alpha value), and the alpha value in the low byte.
+static void
+dxf_set_CMC_alpha (BITCODE_CMC *restrict color, const BITCODE_BL value)
+{
+  color->alpha_raw = value;
+  color->alpha_type = (BITCODE_BB)(value >> 24);
+  color->alpha = (BITCODE_RC)(value & 0xff);
+}
+
+// DXF 430: "book$name", or just the name. The DWG has the book_name and the
+// name apart (flags 2 and 1), only DXF joins them with a $.
+static void
+dxf_set_CMC_name (const Dwg_Data *restrict dwg, BITCODE_CMC *restrict color,
+                  char *restrict str)
+{
+  char *sep = str ? strchr (str, '$') : NULL;
+  free (color->name); // a repeated 430
+  free (color->book_name);
+  color->name = color->book_name = NULL;
+  color->flag &= ~3;
+  if (!str)
+    return;
+  if (sep)
+    {
+      *sep = '\0';
+      color->book_name = dxf_add_T (dwg, str);
+      color->name = dxf_add_T (dwg, sep + 1);
+      *sep = '$';
+      color->flag |= 3;
+    }
+  else
+    {
+      color->name = dxf_add_T (dwg, str);
+      color->flag |= 1;
+    }
+}
+
+// The optional rgb, name and alpha (420, 430, 440) after the index of a CMC
+// field, e.g. DXF 62 or 63. Backs up at a pair which is not for this color.
 static int
 dxf_read_CMC (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
               BITCODE_CMC *restrict color, const char *fieldname,
               const int dxf)
 {
   int error = 1;
+  int first = 1;
   size_t pos = bit_position (dat);
   Dxf_Pair *pair = dxf_read_pair (dat);
   if (!color || pair == NULL)
@@ -1645,71 +1703,43 @@ dxf_read_CMC (const Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       LOG_ERROR ("empty CMC field %s", fieldname);
       return 1;
     }
-  if ((pair->code < 90 || pair->code > 99) && dxf == pair->code)
+  while (pair)
     {
-      color->index = pair->value.i;
-      if (pair->value.i == 256) // bylayer
-        color->method = 0xc2;
-      else if (pair->value.i == 0) // byblock
-        color->method = 0xc1;
-      else if (pair->value.i == 257) // none
-        color->method = 0xc8;
-      else if (dwg->header.version >= R_2004)
+      if (first && (pair->code < 90 || pair->code > 99) && dxf == pair->code)
         {
-          color->index = 256;
-          color->rgb = pair->value.l;
-          color->rgb |= 0xc2000000;
+          dxf_set_CMC_value (color, (BITCODE_BL)pair->value.l);
+          LOG_TRACE ("%s.index = %d [%s %d]\n", fieldname, color->index, "CMC",
+                     pair->code);
+        }
+      else if (pair->code == (dxf + 420 - 62)) // truecolor
+        {
+          dxf_set_CMC_rgb (color, pair->value.u);
           LOG_TRACE ("%s.rgb = 0x%08x [%s %d]\n", fieldname, color->rgb, "CMC",
                      pair->code);
         }
-      LOG_TRACE ("%s.index = %d [%s %d]\n", fieldname, color->index, "CMC",
-                 pair->code);
-      // optional 420, 430, 440 fields
-      pos = bit_position (dat);
-      error = dxf_read_CMC (dwg, dat, color, fieldname, dxf);
-      // Set default method/rgb for CMTC fields (R_2004 CMC format in
-      // pre-R_2004 files)
-      if (!color->rgb)
+      else if (pair->code == (dxf + 430 - 62)) // name
         {
-          if (!color->method)
-            {
-              if (pair->value.i == 0)
-                color->method = 0xc1; // ByBlock
-              else
-                color->method = 0xc3; // palette index
-            }
-          color->rgb = ((BITCODE_BL)color->method << 24);
-          if (color->method == 0xc3)
-            color->rgb |= (color->index & 0xff);
+          dxf_set_CMC_name (dwg, color, pair->value.s.ptr);
+          LOG_TRACE ("%s.name = %s [%s %d]\n", fieldname, pair->value.s.ptr,
+                     "CMC", pair->code);
         }
-    }
-  else if (pair->code < 430 && pair->code == (dxf + 420 - 62)) // truecolor
-    {
-      color->rgb = pair->value.l;
-      color->rgb |= 0xc3000000;
-      LOG_TRACE ("%s.rgb = 0x%08x [%s %d]\n", fieldname, color->rgb, "CMC",
-                 pair->code);
+      else if (pair->code == (dxf + 440 - 62)) // alpha
+        {
+          LOG_WARN ("%s.alpha %ld ignored [%s %d]", fieldname, pair->value.l,
+                    "CMC", pair->code);
+        }
+      else
+        break;
       error = 0;
-    }
-  // TODO 430, 440
-  else if (pair->code < 440 && pair->code == (dxf + 430 - 62)) // name
-    {
-      LOG_WARN ("%s.name %s ignored [%s %d]", fieldname, pair->value.s.ptr,
-                "CMC", pair->code);
-      error = 0;
-    }
-  else if (pair->code < 450 && pair->code == (dxf + 440 - 62)) // alpha
-    {
-      LOG_WARN ("%s.alpha %ld ignored [%s %d]", fieldname, pair->value.l,
-                "CMC", pair->code);
-      error = 0;
+      first = 0;
+      dxf_free_pair (pair);
+      pos = bit_position (dat);
+      pair = dxf_read_pair (dat);
     }
   dxf_free_pair (pair);
   if (error)
-    {
-      LOG_TRACE ("no optional CMC, backup\n");
-      bit_set_position (dat, pos);
-    }
+    LOG_TRACE ("no optional CMC, backup\n");
+  bit_set_position (dat, pos);
   return error;
 }
 
@@ -3293,8 +3323,7 @@ add_MLINESTYLE_lines (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           if (j < 0)
             j++;
           CHK_array (j, lines);
-          o->lines[j].color.rgb = pair->value.u;
-          o->lines[j].color.method = pair->value.u >> 0x18;
+          dxf_set_CMC_rgb (&o->lines[j].color, pair->value.u);
           LOG_TRACE ("MLINESTYLE.lines[%d].color.rgb = %08X [CMC 420]\n", j,
                      pair->value.u);
         }
@@ -5040,7 +5069,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             }
           assert (j >= 0);
           assert (j < (int)o->num_colors);
-          o->colors[j].color.rgb = pair->value.u;
+          dxf_set_CMC_rgb (&o->colors[j].color, pair->value.u);
           LOG_TRACE ("HATCH.colors[%d].color.rgb = %08X [CMC 421]\n", j,
                      pair->value.u);
         }
@@ -5054,8 +5083,8 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             }
           assert (j >= 0);
           assert (j < (int)o->num_colors);
-          free (o->colors[j].color.name); // a repeated 431
-          o->colors[j].color.name = dxf_add_T (obj->parent, pair->value.s.ptr);
+          dxf_set_CMC_name (obj->parent, &o->colors[j].color,
+                            pair->value.s.ptr);
           LOG_TRACE ("HATCH.colors[%d].color.name = %s [CMC 431]\n", j,
                      pair->value.s.ptr);
         }
@@ -7124,15 +7153,13 @@ add_TABLESTYLE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         // adds 358 to the index code (62->420, 63->421, 64..69->422..427)
         case 420:
           CHK_rowstyles;
-          rowstyles[i]->text_color.rgb = pair->value.u;
-          rowstyles[i]->text_color.method = pair->value.u >> 0x18;
+          dxf_set_CMC_rgb (&rowstyles[i]->text_color, pair->value.u);
           LOG_TRACE ("%s.rowstyles[%d].text_color.rgb = %08X [CMC %d]\n",
                      obj->name, i, pair->value.u, pair->code);
           break;
         case 421:
           CHK_rowstyles;
-          rowstyles[i]->fill_color.rgb = pair->value.u;
-          rowstyles[i]->fill_color.method = pair->value.u >> 0x18;
+          dxf_set_CMC_rgb (&rowstyles[i]->fill_color, pair->value.u);
           LOG_TRACE ("%s.rowstyles[%d].fill_color.rgb = %08X [CMC %d]\n",
                      obj->name, i, pair->value.u, pair->code);
           break;
@@ -7145,8 +7172,7 @@ add_TABLESTYLE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           CHK_rowstyles;
           j = pair->code - 422;
           border = tablestyle_rowstyle_border (rowstyles[i], j);
-          border->color.rgb = pair->value.u;
-          border->color.method = pair->value.u >> 0x18;
+          dxf_set_CMC_rgb (&border->color, pair->value.u);
           LOG_TRACE (
               "%s.rowstyles[%d].borders[%d].color.rgb = %08X [CMC %d]\n",
               obj->name, i, j, pair->value.u, pair->code);
@@ -14888,77 +14914,169 @@ add_AcDbDetailViewStyle (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   return NULL;
 }
 
+// The 58 properties of a VISUALSTYLE since r2013 are in the DXF in the order
+// of the DWG. Each is a DXF 90 (BL), 40 (BD), 62 (CMC), 290 (B) or 1 (T),
+// optionally followed by the 176 of its _int field.
+static const struct vs_prop
+{
+  const char *name;
+  char type; // i integer, d double, c color, t text
+  short dxf;
+} vs_props[] = {
+  { "face_lighting_model", 'i', 90 },
+  { "face_lighting_quality", 'i', 90 },
+  { "face_color_mode", 'i', 90 },
+  { "face_modifier", 'i', 90 },
+  { "face_opacity", 'd', 40 },
+  { "face_specular", 'd', 40 },
+  { "face_mono_color", 'c', 62 },
+  { "edge_model", 'i', 90 },
+  { "edge_style", 'i', 90 },
+  { "edge_intersection_color", 'c', 62 },
+  { "edge_obscured_color", 'c', 62 },
+  { "edge_obscured_ltype", 'i', 90 },
+  { "edge_intersection_ltype", 'i', 90 },
+  { "edge_crease_angle", 'd', 40 },
+  { "edge_modifier", 'i', 90 },
+  { "edge_color", 'c', 62 },
+  { "edge_opacity", 'd', 40 },
+  { "edge_width", 'i', 90 },
+  { "edge_overhang", 'i', 90 },
+  { "edge_jitter", 'i', 90 },
+  { "edge_silhouette_color", 'c', 62 },
+  { "edge_silhouette_width", 'i', 90 },
+  { "edge_halo_gap", 'i', 90 },
+  { "edge_isolines", 'i', 90 },
+  { "edge_do_hide_precision", 'i', 290 },
+  { "display_settings", 'i', 90 },
+  { "display_brightness", 'd', 40 },
+  { "display_shadow_type", 'i', 90 },
+  { "b_prop1c", 'i', 290 },
+  { "b_prop1d", 'i', 290 },
+  { "b_prop1e", 'i', 290 },
+  { "b_prop1f", 'i', 290 },
+  { "b_prop20", 'i', 290 },
+  { "b_prop21", 'i', 290 },
+  { "b_prop22", 'i', 290 },
+  { "b_prop23", 'i', 290 },
+  { "b_prop24", 'i', 290 },
+  { "bl_prop25", 'i', 90 },
+  { "bd_prop26", 'd', 40 },
+  { "bd_prop27", 'd', 40 },
+  { "bl_prop28", 'i', 90 },
+  { "c_prop29", 'c', 62 },
+  { "bl_prop2a", 'i', 90 },
+  { "bl_prop2b", 'i', 90 },
+  { "c_prop2c", 'c', 62 },
+  { "b_prop2d", 'i', 290 },
+  { "bl_prop2e", 'i', 90 },
+  { "bl_prop2f", 'i', 90 },
+  { "bl_prop30", 'i', 90 },
+  { "b_prop31", 'i', 290 },
+  { "bl_prop32", 'i', 90 },
+  { "c_prop33", 'c', 62 },
+  { "bd_prop34", 'd', 40 },
+  { "edge_wiggle", 'i', 90 },
+  { "strokes", 't', 1 },
+  { "b_prop37", 'i', 290 },
+  { "bd_prop38", 'd', 40 },
+  { "bd_prop39", 'd', 40 },
+};
+
+// Reads from the 70 num_props to the last property. Returns the pair after
+// them, or the one which is not the next property.
 static Dxf_Pair *
-add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                       Dxf_Pair *restrict pair)
 {
   Dwg_Data *dwg = obj->parent;
   Dwg_Object_VISUALSTYLE *o = obj->tio.object->tio.VISUALSTYLE;
-  // starting with 70 . 58 num_props
-  Dxf_Pair *pair;
-  FIELD_BS (num_props, 70); // 58
+  unsigned i;
+
+  o->num_props = pair->value.i;
+  LOG_TRACE ("%s.num_props = %u [BS 70]\n", obj->name, (unsigned)o->num_props);
   if (o->num_props != 58)
     LOG_ERROR ("Invalid VISUALSTYLE.num_props %u != 58",
                (unsigned)o->num_props);
-  FIELD_B (b_prop1c, 290);
-  FIELD_BS (b_prop1c_int, 176);
-  FIELD_B (b_prop1d, 290);
-  FIELD_BS (b_prop1d_int, 176);
-  FIELD_B (b_prop1e, 290);
-  FIELD_BS (b_prop1e_int, 176);
-  FIELD_B (b_prop1f, 90);
-  FIELD_BS (b_prop1f_int, 176);
-  FIELD_B (b_prop20, 290);
-  FIELD_BS (b_prop20_int, 176);
-  FIELD_B (b_prop21, 90);
-  FIELD_BS (b_prop21_int, 176);
-  FIELD_B (b_prop22, 290);
-  FIELD_BS (b_prop22_int, 176);
-  FIELD_B (b_prop23, 290);
-  FIELD_BS (b_prop23_int, 176);
-  FIELD_B (b_prop24, 290);
-  FIELD_BS (b_prop24_int, 176);
-  FIELD_BL (bl_prop25, 90);
-  FIELD_BS (bl_prop25_int, 176);
-  FIELD_BD (bd_prop26, 40);
-  FIELD_BS (bd_prop26_int, 176);
-  FIELD_BD (bd_prop27, 40);
-  FIELD_BS (bd_prop27_int, 176);
-  FIELD_BL (bl_prop28, 90);
-  FIELD_BS (bl_prop28_int, 176);
-  FIELD_CMC (c_prop29, 62);
-  FIELD_BS (c_prop29_int, 176);
-  FIELD_BL (bl_prop2a, 90);
-  FIELD_BS (bl_prop2a_int, 176);
-  FIELD_BL (bl_prop2b, 90);
-  FIELD_BS (bl_prop2b_int, 176);
-  FIELD_CMC (c_prop2c, 62);
-  FIELD_BS (c_prop2c_int, 176);
-  /*FIELD_B (b_prop2d, 0);*/ FIELD_BS (b_prop2d_int, 176);
-  FIELD_BL (bl_prop2e, 290);
-  FIELD_BS (bl_prop2e_int, 176);
-  FIELD_BL (bl_prop2f, 90);
-  FIELD_BS (bl_prop2f_int, 176);
-  FIELD_BL (bl_prop30, 90);
-  FIELD_BS (bl_prop30_int, 176);
-  FIELD_B (b_prop31, 290);
-  FIELD_BS (b_prop31_int, 176);
-  FIELD_BL (bl_prop32, 90);
-  FIELD_BS (bl_prop32_int, 176);
-  FIELD_CMC (c_prop33, 62);
-  FIELD_BS (c_prop33_int, 176);
-  FIELD_BD (bd_prop34, 40);
-  FIELD_BS (bd_prop34_int, 176);
-  FIELD_BL (edge_wiggle, 90);
-  FIELD_BS (edge_wiggle_int, 176); // prop 0x35
-  FIELD_T (strokes, 1);
-  FIELD_BS (strokes_int, 176); // prop 0x36
-  FIELD_B (b_prop37, 290);
-  FIELD_BS (b_prop37_int, 176);
-  FIELD_BD (bd_prop38, 40);
-  FIELD_BS (bd_prop38_int, 176);
-  FIELD_BD (bd_prop39, 40);
-  FIELD_BS (bd_prop39_int, 176);
-  return NULL;
+  dxf_free_pair (pair);
+  pair = dxf_read_pair (dat);
+  for (i = 0; pair && i < sizeof (vs_props) / sizeof (vs_props[0]); i++)
+    {
+      const struct vs_prop *p = &vs_props[i];
+      char intname[40];
+      if (pair->code != p->dxf)
+        {
+          LOG_ERROR ("%s: Unexpected DXF code %d, expected %d for %s",
+                     obj->name, pair->code, p->dxf, p->name);
+          return pair;
+        }
+      switch (p->type)
+        {
+        case 'c':
+          {
+            BITCODE_CMC color;
+            dwg_dynapi_entity_value (o, obj->name, p->name, &color, NULL);
+            dxf_set_CMC_value (&color, (BITCODE_BL)pair->value.l);
+            LOG_TRACE ("%s.%s.index = %d [CMC %d]\n", obj->name, p->name,
+                       color.index, pair->code);
+            dxf_free_pair (pair);
+            pair = dxf_read_pair (dat);
+            // its rgb, name and alpha
+            while (pair
+                   && (pair->code == 420 || pair->code == 430
+                       || pair->code == 440))
+              {
+                if (pair->code == 420)
+                  dxf_set_CMC_rgb (&color, pair->value.u);
+                else if (pair->code == 430)
+                  dxf_set_CMC_name (dwg, &color, pair->value.s.ptr);
+                else
+                  dxf_set_CMC_alpha (&color, pair->value.u);
+                LOG_TRACE ("%s.%s.rgb/name/alpha [CMC %d]\n", obj->name,
+                           p->name, pair->code);
+                dxf_free_pair (pair);
+                pair = dxf_read_pair (dat);
+              }
+            dwg_dynapi_entity_set_value (o, obj->name, p->name, &color, 1);
+          }
+          break;
+        case 'd':
+          dwg_dynapi_entity_set_value (o, obj->name, p->name, &pair->value, 1);
+          LOG_TRACE ("%s.%s = %f [BD %d]\n", obj->name, p->name, pair->value.d,
+                     pair->code);
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          break;
+        case 't':
+          DXF_SET_T (dwg, pair->value.s.ptr, dwg_dynapi_entity_set_value, o,
+                     obj->name, p->name);
+          LOG_TRACE ("%s.%s = \"%s\" [T %d]\n", obj->name, p->name,
+                     pair->value.s.ptr, pair->code);
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          break;
+        default:
+          dwg_dynapi_entity_set_value (
+              o, obj->name, p->name,
+              dxf_val (pair, dxf_fsize (obj->name, p->name)), 1);
+          LOG_TRACE ("%s.%s = %d [BL %d]\n", obj->name, p->name, pair->value.i,
+                     pair->code);
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+        }
+      if (pair && pair->code == 176)
+        {
+          snprintf (intname, sizeof (intname), "%s_int", p->name);
+          dwg_dynapi_entity_set_value (
+              o, obj->name, intname,
+              dxf_val (pair, dxf_fsize (obj->name, intname)), 1);
+          LOG_TRACE ("%s.%s = %d [BS 176]\n", obj->name, intname,
+                     pair->value.i);
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+        }
+    }
+  return pair;
 }
 
 #endif // DISABLE_DXF
@@ -18650,8 +18768,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         LOG_TRACE ("%s.%s = %d [B]\n", name, #bnam, bit);                     \
       }
 
-                  SET_CTRL_BIT (1, is_vertical);
-                  SET_CTRL_BIT (4, is_shape);
+                  SET_CTRL_BIT (1, is_shape);
+                  SET_CTRL_BIT (4, is_vertical);
                 }
               else if (obj->fixedtype == DWG_TYPE_LAYER)
                 {
@@ -18950,9 +19068,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   BITCODE_CMC color;
                   dwg_dynapi_entity_value (_obj, obj->name, fname, &color,
                                            NULL);
-                  color.method = 0xc2;
-                  color.rgb = pair->value.l;
-                  color.rgb |= 0xc2000000;
+                  dxf_set_CMC_rgb (&color, pair->value.u);
                   LOG_TRACE ("%s.%s.rgb = %08X [CMC %d]\n", name, fname,
                              color.rgb, pair->code);
                   dwg_dynapi_entity_set_value (_obj, obj->name, fname, &color,
@@ -21116,6 +21232,17 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                         }
                     }
                   else if (obj->fixedtype == DWG_TYPE_VISUALSTYLE
+                           && dwg->header.from_version >= R_2013
+                           && pair->code == 70 && prev_vstyle
+                           && strEQc (prev_vstyle->name, "internal_only"))
+                    {
+                      // 70 num_props, then all 58 properties in order
+                      pair = add_VISUALSTYLE_props (obj, dat, pair);
+                      if (!pair || pair->code == 0)
+                        goto end_object_loop; // keep the terminating pair
+                      goto start_loop;
+                    }
+                  else if (obj->fixedtype == DWG_TYPE_VISUALSTYLE
                            && dwg->header.from_version >= R_2010
                            && pair->code == 176 && prev_vstyle)
                     {
@@ -21134,20 +21261,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       if (f->name && strEQ (fieldname, f->name))
                         {
                           LOG_HANDLE ("found %s.%s:\n", name, fieldname);
-                          if (strEQc (f->name, "display_shadow_type_int")
-                              && dwg->header.from_version >= R_2013)
-                            {
-                              Dwg_Object_VISUALSTYLE *o
-                                  = obj->tio.object->tio.VISUALSTYLE;
-                              o->display_shadow_type_int = pair->value.i;
-                              pair = add_VISUALSTYLE_props (obj, dat);
-                              if (!pair) // success
-                                goto start_loop;
-                              else // or better advance to the next 0
-                                goto search_field;
-                            }
-                          else
-                            goto matching_pair;
+                          goto matching_pair;
                         }
                       else
                         {
@@ -21333,13 +21447,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                           else if (pair->code >= 420 && pair->code < 430)
                             {
                               // DXF code 420-429: true 24-bit RGB color
-                              color.rgb = pair->value.l;
-                              color.method = pair->value.l >> 0x18;
-                              if (!color.method)
-                                {
-                                  color.method = 0xc2;
-                                  color.rgb |= 0xc2000000;
-                                }
+                              dxf_set_CMC_rgb (&color, pair->value.u);
                               LOG_TRACE ("%s.%s.rgb = %08X [%s %d]\n", name,
                                          f->name, color.rgb, "CMC",
                                          pair->code);
@@ -21375,18 +21483,15 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                             }
                           else if (pair->code < 440)
                             {
-                              color.flag |= 0x10;
-                              free (color.name); // a repeated 430
-                              color.name = dxf_add_T (dwg, pair->value.s.ptr);
+                              dxf_set_CMC_name (dwg, &color,
+                                                pair->value.s.ptr);
                               LOG_TRACE ("%s.%s.name = %s [%s %d]\n", name,
                                          f->name, pair->value.s.ptr, "CMC",
                                          pair->code);
                             }
                           else if (pair->code < 450)
                             {
-                              color.alpha = (pair->value.l & 0xFF000000) >> 24;
-                              if (color.alpha)
-                                color.alpha_type = 3;
+                              dxf_set_CMC_alpha (&color, pair->value.u);
                               LOG_TRACE ("%s.%s.alpha = %08X [%s %d]\n", name,
                                          f->name, pair->value.u, "CMC",
                                          pair->code);
@@ -21738,16 +21843,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                         }
                       else if (pair->code == 420)
                         {
-                          color.rgb = pair->value.l;
-                          color.method = pair->value.l >> 0x18;
-                          if (!color.method)
-                            {
-                              // a plain 420 RGB has an empty top byte; 0 is
-                              // an invalid CMC method the encoder discards,
-                              // losing the true color. It is method 0xc2.
-                              color.method = 0xc2;
-                              color.rgb |= 0xc2000000;
-                            }
+                          dxf_set_CMC_rgb (&color, pair->value.u);
                           // the r2004+ entity color encoding writes the rgb
                           // only when the 0x80 rgb-present flag is set, as
                           // the 440 handler below already does for alpha
@@ -21766,20 +21862,19 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       else if (pair->code == 440)
                         {
                           color.flag |= 0x20;
-                          color.alpha = (pair->value.l & 0xFF000000) >> 24;
-                          color.alpha_type = pair->value.u >> 8;
-                          if (color.alpha && !color.alpha_type)
-                            color.alpha_type = 3;
+                          dxf_set_CMC_alpha (&color, pair->value.u);
                           LOG_TRACE ("COMMON.%s.alpha = %08X [%s %d]\n",
                                      f->name, pair->value.u, "CMC",
                                      pair->code);
                         }
                       else if (pair->code == 430)
                         {
-                          color.flag |= 0x10;
-                          free (color.name); // a repeated 430
-                          color.name = dxf_add_T (dwg, pair->value.s.ptr);
-                          // TODO: book_name or name?
+                          // an entity has no names in its color: they are
+                          // resolved to a DBCOLOR at the end of the import.
+                          // The flags are the ones of the entity color.
+                          const BITCODE_BS eflag = color.flag;
+                          dxf_set_CMC_name (dwg, &color, pair->value.s.ptr);
+                          color.flag = eflag;
                           LOG_TRACE ("COMMON.%s.name = %s [%s %d]\n", f->name,
                                      pair->value.s.ptr, "CMC", pair->code);
                         }
@@ -22148,8 +22243,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   Dwg_Object_LAYER *o = obj->tio.object->tio.LAYER;
                   if (pair->code == 420)
                     {
-                      o->color.rgb = pair->value.l;
-                      o->color.method = pair->value.l >> 0x18;
+                      dxf_set_CMC_rgb (&o->color, pair->value.u);
                       if (pair->value.l == 257)
                         {
                           o->color.method = 0xc8;
@@ -22163,38 +22257,15 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                     }
                   else if (pair->code == 440)
                     {
-                      o->color.flag |= 0x20; // ???
-                      o->color.alpha = (pair->value.l & 0xFF000000) >> 24;
-                      o->color.alpha_type = pair->value.u >> 8;
-                      if (o->color.alpha && !o->color.alpha_type)
-                        o->color.alpha_type = 3;
+                      dxf_set_CMC_alpha (&o->color, pair->value.u);
                       LOG_TRACE ("%s.color.alpha = %08X [%s %d]\n", name,
                                  pair->value.u, "CMC", pair->code);
                     }
                   else if (pair->code == 430)
                     {
-                      char *x = strchr (pair->value.s.ptr, '$');
-                      // a repeated 430
-                      free (o->color.name);
-                      free (o->color.book_name);
-                      if (!x) // name only
-                        {
-                          o->color.name = dxf_add_T (dwg, pair->value.s.ptr);
-                          o->color.flag = 1;
-                          o->color.book_name = NULL;
-                          LOG_TRACE ("%s.color.name = %s [%s %d]\n", name,
-                                     pair->value.s.ptr, "CMC", pair->code);
-                        }
-                      else
-                        { // book with name
-                          o->color.flag = 3;
-                          o->color.name = dxf_add_T (dwg, x + 1);
-                          x[0] = '\0';
-                          o->color.book_name
-                              = dxf_add_T (dwg, pair->value.s.ptr);
-                          LOG_TRACE ("%s.color.book+name = %s [%s %d]\n", name,
-                                     pair->value.s.ptr, "CMC", pair->code);
-                        }
+                      dxf_set_CMC_name (dwg, &o->color, pair->value.s.ptr);
+                      LOG_TRACE ("%s.color.name = %s [%s %d]\n", name,
+                                 pair->value.s.ptr, "CMC", pair->code);
                     }
                   else if (pair->code == 348)
                     LOG_TRACE ("Unknown DXF code %d for %s\n", pair->code,
@@ -24118,6 +24189,76 @@ resolve_postponed_eed_refs (Dwg_Data *restrict dwg)
     }
 }
 
+/* The color book name (DXF 430) of an entity color. The DWG has no names there
+   but the handle of a DBCOLOR in the ACAD_COLOR dictionary (flag 0x40), with
+   the key "BOOK$NAME". Find that, or add it. The names are dropped before
+   r2004. */
+static void
+dxf_resolve_entity_colors (Dwg_Data *restrict dwg)
+{
+  BITCODE_BL i;
+  for (i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Color *color;
+      BITCODE_H dictref;
+      BITCODE_RLL absolute_ref = 0;
+      char *book, *name;
+      char key[512];
+
+      if (dwg->object[i].supertype != DWG_SUPERTYPE_ENTITY
+          || !dwg->object[i].tio.entity)
+        continue;
+      color = &dwg->object[i].tio.entity->color;
+      if (!color->name && !color->book_name)
+        continue;
+      book = color->book_name ? bit_T_to_utf8 (color->book_name) : NULL;
+      name = color->name ? bit_T_to_utf8 (color->name) : NULL;
+      snprintf (key, sizeof (key), "%s%s%s", book && *book ? book : "",
+                book && *book ? "$" : "", name ? name : "");
+      if (book)
+        bit_free_T_utf8 (book, color->book_name);
+      if (name)
+        bit_free_T_utf8 (name, color->name);
+      if (dwg->header.version >= R_2004 && *key)
+        {
+          BITCODE_H hdl = NULL;
+          dictref = dwg_find_dictionary (dwg, "ACAD_COLOR");
+          if (dictref)
+            hdl = dwg_find_dicthandle (dwg, dictref, key);
+          if (hdl)
+            absolute_ref = hdl->absolute_ref;
+          else
+            {
+              Dwg_Object_DBCOLOR *dbcolor;
+              Dwg_Object *dbobj;
+              int err;
+              BITCODE_H seed = dwg->header_vars.HANDSEED;
+              if (seed)
+                seed->absolute_ref = seed->handleref.value
+                    = dwg_next_handle (dwg);
+              dbcolor = dwg_add_DBCOLOR (dwg, color);
+              dbobj
+                  = dbcolor ? dwg_obj_generic_to_object (dbcolor, &err) : NULL;
+              if (dbobj)
+                absolute_ref = dbobj->handle.value;
+              LOG_TRACE ("add DBCOLOR %s\n", key);
+            }
+        }
+      // the objects may have moved
+      color = &dwg->object[i].tio.entity->color;
+      free (color->name);
+      free (color->book_name);
+      color->name = color->book_name = NULL;
+      if (absolute_ref)
+        {
+          color->handle = dwg_add_handleref (dwg, 5, absolute_ref, NULL);
+          color->flag |= 0x40;
+          LOG_TRACE ("%s.color.handle %s => " FORMAT_REF " [H 430]\n",
+                     dwg->object[i].name, key, ARGS_REF (color->handle));
+        }
+    }
+}
+
 EXPORT int
 dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
@@ -24370,6 +24511,7 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     }
   resolve_postponed_header_refs (dwg);
   resolve_postponed_object_refs (dwg);
+  dxf_resolve_entity_colors (dwg);
   LOG_HANDLE ("Resolving pointers from ObjectRef vector:\n");
   dwg_resolve_objectrefs_silent (dwg);
   free_array_hdls (header_hdls);
