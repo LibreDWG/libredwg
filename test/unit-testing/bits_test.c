@@ -1054,7 +1054,7 @@ bit_TV_to_utf8_tests (void)
     ok ("bit_TV_to_utf8_tests 8859-1");
   else
     {
-      // on ppc64 it was U+3402	㐂 instead of U+0234
+      // on ppc64 it was U+3402 㐂 instead of U+0234
       fail ("bit_TV_to_utf8 %s ISO_8859_1, not Testȴ", p);
       for (size_t i = 0; i < strlen (p); i++)
         printf ("\\x%02x", (unsigned char)p[i]);
@@ -2266,6 +2266,47 @@ in_hexbin_tests (void)
   free (dat.chain);
 }
 
+/* bit_read_ENC always allocates color->handle when it sets flag 0x40,
+   but json_CMC stores an arbitrary flag with no "handle" key, so
+   bit_write_ENC must not dereference a NULL color->handle. */
+static void
+bit_write_ENC_null_handle_tests (void)
+{
+  Bit_Chain dat = { 0 }, hdl_dat = { 0 }, str_dat = { 0 };
+  Dwg_Color color = { 0 };
+  char msg[128] = "";
+
+  dat.chain = (unsigned char *)calloc (1, 64);
+  hdl_dat.chain = (unsigned char *)calloc (1, 64);
+  str_dat.chain = (unsigned char *)calloc (1, 64);
+  dat.size = hdl_dat.size = str_dat.size = 64;
+  dat.version = dat.from_version = R_2018;
+  hdl_dat.version = hdl_dat.from_version = R_2018;
+  str_dat.version = str_dat.from_version = R_2018;
+  if (!dat.chain || !hdl_dat.chain || !str_dat.chain)
+    {
+      fail ("bit_write_ENC null handle: no test resources");
+      goto cleanup;
+    }
+  /* {"index":5,"flag":64} via the JSON importer: flag & 0x40 without
+     a handle */
+  color.index = 5;
+  color.flag = 0x40;
+  bit_write_ENC (&dat, &hdl_dat, &str_dat, &color);
+  /* BS index+flag (2) on dat, RC handle size 0 (1) on hdl_dat */
+  if (dat.byte != 2 || hdl_dat.byte != 1)
+    snprintf (msg, sizeof msg, "dat %" PRIuSIZE ", hdl %" PRIuSIZE,
+             dat.byte, hdl_dat.byte);
+  if (*msg)
+    fail ("bit_write_ENC null handle: %s", msg);
+  else
+    ok ("bit_write_ENC null color->handle");
+cleanup:
+  free (dat.chain);
+  free (hdl_dat.chain);
+  free (str_dat.chain);
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -2313,6 +2354,7 @@ main (int argc, char const *argv[])
   codepage_bounds_tests ();
   bit_read_H_tests ();
   bit_write_H_tests ();
+  bit_write_ENC_null_handle_tests ();
   bit_UMC_bug_tests ();
   bit_read_TV_tests ();
   bit_write_TV_tests ();
