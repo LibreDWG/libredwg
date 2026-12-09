@@ -21315,7 +21315,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                           BITCODE_CMC color;
                           dwg_dynapi_entity_value (_obj, obj->name, f->name,
                                                    &color, NULL);
-                          if (pair->code < 90 || pair->code > 99)
+                          // not the rgb, name or alpha (420, 430, 440) which
+                          // come after the index of this field
+                          if ((pair->code < 90 || pair->code > 99)
+                              && (pair->code == f->dxf || pair->code < 420
+                                  || pair->code >= 450))
                             {
                               dxf_set_CMC_index (&color, pair->value.i);
                               LOG_TRACE ("%s.%s.index = %d [%s %d]\n", name,
@@ -21329,8 +21333,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                           else if (pair->code >= 420 && pair->code < 430)
                             {
                               // DXF code 420-429: true 24-bit RGB color
-                              color.rgb = pair->value.l | 0xc3000000;
-                              color.method = 0xc3;
+                              color.rgb = pair->value.l;
+                              color.method = pair->value.l >> 0x18;
+                              if (!color.method)
+                                {
+                                  color.method = 0xc2;
+                                  color.rgb |= 0xc2000000;
+                                }
                               LOG_TRACE ("%s.%s.rgb = %08X [%s %d]\n", name,
                                          f->name, color.rgb, "CMC",
                                          pair->code);
@@ -21367,6 +21376,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                           else if (pair->code < 440)
                             {
                               color.flag |= 0x10;
+                              free (color.name); // a repeated 430
                               color.name = dxf_add_T (dwg, pair->value.s.ptr);
                               LOG_TRACE ("%s.%s.name = %s [%s %d]\n", name,
                                          f->name, pair->value.s.ptr, "CMC",

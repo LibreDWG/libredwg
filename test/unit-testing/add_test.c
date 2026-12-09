@@ -5665,6 +5665,53 @@ test_dxf_wide_handles (void)
   return numfailed ();
 }
 
+/* The name (430) and rgb (420) of a color field come with the DXF code of
+   the field plus 368 and 358. The name was taken as the index, which was then
+   the address of the string: every import gave another color. */
+static int
+test_dxf_color_name (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1018\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nENTITIES\n  0\nMTEXT\n  5\n2A\n100\nAcDbEntity\n"
+        "  8\n0\n100\nAcDbMText\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 40\n2.5\n"
+        " 41\n10.0\n 71\n     1\n 72\n     1\n  1\nabc\n 90\n        1\n"
+        " 63\n     5\n421\n 16744512\n431\nBOOK$X\n 45\n1.5\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  Dwg_Object *obj;
+  const int lvl = loglevel;
+
+  failed = 0;
+  dat.chain = (unsigned char *)strdup (dxf);
+  if (!dat.chain)
+    {
+      fail ("dxf_color_name: allocation failed");
+      return numfailed ();
+    }
+  dat.size = strlen (dxf);
+  dwg.header.version = R_2004;
+  dwg_read_dxf (&dat, &dwg);
+  loglevel = lvl;
+  free (dat.chain);
+  obj = first_object (&dwg, DWG_TYPE_MTEXT);
+  if (!obj || !obj->tio.entity || !obj->tio.entity->tio.MTEXT)
+    fail ("dxf_color_name: no MTEXT");
+  else
+    {
+      const BITCODE_CMC *c = &obj->tio.entity->tio.MTEXT->bg_fill_color;
+      if (c->index != 5 || (c->rgb & 0xffffff) != 0xff8040 || !c->name
+          || strcmp (c->name->str, "BOOK$X"))
+        fail ("dxf_color_name: index %d, rgb 0x%x, name %s", (int)c->index,
+              (unsigned)c->rgb, c->name ? c->name->str : "(null)");
+      else
+        ok ("dxf_color_name: index 5, the rgb and the name");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -7493,6 +7540,7 @@ main (int argc, char *argv[])
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
   error += test_dxf_wide_handles ();
+  error += test_dxf_color_name ();
   error += test_dxf_dropped_entity_names ();
   error += test_dxf_block_no_block_header ();
   error += test_dxf_polyline_of_previous_dxf ();
