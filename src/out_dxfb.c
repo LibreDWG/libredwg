@@ -1930,6 +1930,12 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
         type = DWG_TYPE_UNKNOWN_ENT;
       if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ)
         type = DWG_TYPE_UNKNOWN_OBJ;
+      // The class number of a variable object (>= 500) may be the enum
+      // value of a preR13 entity, 821 _3DLINE .. 825 LOAD, e.g. a DATALINK
+      // with the class number 822 is no REPEAT. Dispatch it by its class.
+      if (obj->type >= 500 && type >= DWG_TYPE__3DLINE
+          && type <= DWG_TYPE_LOAD)
+        type = (unsigned int)obj->fixedtype;
     }
   // A pre-R13 DXF has only the entities of that time. The MTEXT was
   // converted to TEXT by downconvert_MTEXT().

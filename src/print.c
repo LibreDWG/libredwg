@@ -464,10 +464,17 @@ dwg_print_object (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 
   if (!obj || !obj->parent)
     return DWG_ERR_INTERNALERROR;
-  type = dat->version < R_13b1 ? (unsigned int)obj->fixedtype : obj->type;
   // Bit_Chain * dat = (Bit_Chain *)obj->parent->bit_chain;
   // Bit_Chain *hdl_dat = dat;
-  switch (obj->type)
+  // See dwg_dxf_object: the class number of a variable object (>= 500) may
+  // be the enum value of a preR13 entity, 821 _3DLINE .. 825 LOAD.
+  // Dispatch it by its class.
+  if (dat->version >= R_13b1 && obj->type >= 500
+      && obj->type >= DWG_TYPE__3DLINE && obj->type <= DWG_TYPE_LOAD)
+    type = (unsigned int)obj->fixedtype;
+  else
+    type = obj->type;
+  switch (type)
     {
     case DWG_TYPE_TEXT:
       return dwg_print_TEXT (dat, obj);
