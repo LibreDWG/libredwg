@@ -14998,6 +14998,13 @@ static const struct vs_prop
   { "bd_prop39", 'd', 40 },
 };
 
+// The next pair, without the 999 comments between the properties.
+static Dxf_Pair *
+dxf_read_pair_nocomment (Bit_Chain *dat)
+{
+  return dxf_skip_comment (dat, dxf_read_pair (dat));
+}
+
 // Reads from the 70 num_props to the last property. Returns the pair after
 // them, or the one which is not the next property.
 static Dxf_Pair *
@@ -15014,7 +15021,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
     LOG_ERROR ("Invalid VISUALSTYLE.num_props %u != 58",
                (unsigned)o->num_props);
   dxf_free_pair (pair);
-  pair = dxf_read_pair (dat);
+  pair = dxf_read_pair_nocomment (dat);
   for (i = 0; pair && i < sizeof (vs_props) / sizeof (vs_props[0]); i++)
     {
       const struct vs_prop *p = &vs_props[i];
@@ -15035,7 +15042,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             LOG_TRACE ("%s.%s.index = %d [CMC %d]\n", obj->name, p->name,
                        color.index, pair->code);
             dxf_free_pair (pair);
-            pair = dxf_read_pair (dat);
+            pair = dxf_read_pair_nocomment (dat);
             // its rgb, name and alpha
             while (pair
                    && (pair->code == 420 || pair->code == 430
@@ -15050,7 +15057,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                 LOG_TRACE ("%s.%s.rgb/name/alpha [CMC %d]\n", obj->name,
                            p->name, pair->code);
                 dxf_free_pair (pair);
-                pair = dxf_read_pair (dat);
+                pair = dxf_read_pair_nocomment (dat);
               }
             dwg_dynapi_entity_set_value (o, obj->name, p->name, &color, 1);
           }
@@ -15060,7 +15067,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.%s = %f [BD %d]\n", obj->name, p->name, pair->value.d,
                      pair->code);
           dxf_free_pair (pair);
-          pair = dxf_read_pair (dat);
+          pair = dxf_read_pair_nocomment (dat);
           break;
         case 't':
           DXF_SET_T (dwg, pair->value.s.ptr, dwg_dynapi_entity_set_value, o,
@@ -15068,7 +15075,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.%s = \"%s\" [T %d]\n", obj->name, p->name,
                      pair->value.s.ptr, pair->code);
           dxf_free_pair (pair);
-          pair = dxf_read_pair (dat);
+          pair = dxf_read_pair_nocomment (dat);
           break;
         default:
           dwg_dynapi_entity_set_value (
@@ -15077,7 +15084,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.%s = %d [BL %d]\n", obj->name, p->name, pair->value.i,
                      pair->code);
           dxf_free_pair (pair);
-          pair = dxf_read_pair (dat);
+          pair = dxf_read_pair_nocomment (dat);
         }
       if (pair && pair->code == 176)
         {
@@ -15088,7 +15095,7 @@ add_VISUALSTYLE_props (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.%s = %d [BS 176]\n", obj->name, intname,
                      pair->value.i);
           dxf_free_pair (pair);
-          pair = dxf_read_pair (dat);
+          pair = dxf_read_pair_nocomment (dat);
         }
     }
   return pair;

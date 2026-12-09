@@ -5902,6 +5902,60 @@ dxf_import_text (Dwg_Data *restrict dwg, const char *restrict dxf,
   return error;
 }
 
+/* A 999 comment between the properties of a r2013 VISUALSTYLE is skipped,
+   not an unexpected DXF code which drops the whole object. */
+static int
+test_dxf_visualstyle_comment (void)
+{
+  /* the DXF codes of the 58 properties, the type of each by its code */
+  static const char *const codes[58]
+      = { "90",  "90",  "90",  "90",  "40",  "40",  "62",  "90", "90",  "62",
+          "62",  "90",  "90",  "40",  "90",  "62",  "40",  "90", "90",  "90",
+          "62",  "90",  "90",  "90",  "290", "90",  "40",  "90", "290", "290",
+          "290", "290", "290", "290", "290", "290", "290", "90", "40",  "40",
+          "90",  "62",  "90",  "90",  "62",  "290", "90",  "90", "90",  "290",
+          "90",  "62",  "40",  "90",  "1",   "290", "40",  "40" };
+  char dxf[4096];
+  int i, n;
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  n = snprintf (dxf, sizeof (dxf),
+                "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1027\n"
+                "  0\nENDSEC\n  0\nSECTION\n  2\nOBJECTS\n  0\nVISUALSTYLE\n"
+                "  5\n2A\n100\nAcDbVisualStyle\n  2\nFlat\n 70\n     0\n"
+                "177\n     3\n291\n     1\n 70\n    58\n");
+  for (i = 0; i < 58; i++)
+    {
+      const int code = atoi (codes[i]);
+      if (i == 20)
+        n += snprintf (dxf + n, sizeof (dxf) - n, "999\n     start proc\n");
+      n += snprintf (dxf + n, sizeof (dxf) - n, "%3d\n%s\n", code,
+                     code == 1    ? "strokes.tif"
+                     : code == 40 ? "2.5"
+                     : code == 62 ? "7"
+                                  : "1");
+    }
+  snprintf (dxf + n, sizeof (dxf) - n, "  0\nENDSEC\n  0\nEOF\n");
+  dxf_import_text (&dwg, dxf, R_2013);
+  obj = first_object (&dwg, DWG_TYPE_VISUALSTYLE);
+  if (!obj || !obj->tio.object)
+    fail ("dxf_visualstyle_comment: no VISUALSTYLE");
+  else
+    {
+      const Dwg_Object_VISUALSTYLE *o = obj->tio.object->tio.VISUALSTYLE;
+      if (o->bd_prop39 != 2.5 || o->edge_wiggle != 1)
+        fail ("dxf_visualstyle_comment: the properties after the comment are "
+              "not read, bd_prop39 %g",
+              o->bd_prop39);
+      else
+        ok ("dxf_visualstyle_comment: the comment is skipped");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* The importer sets the color name also for a drawing before r2004, which has
    no color names in its spec: dwg_free must free it. */
 static int
@@ -8024,6 +8078,7 @@ main (int argc, char *argv[])
   error += test_dxf_color_name ();
   error += test_dxf_color_roundtrip ();
   error += test_dxf_style_flags ();
+  error += test_dxf_visualstyle_comment ();
   error += test_dxf_leader_context_points ();
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
