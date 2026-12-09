@@ -7363,6 +7363,49 @@ test_model_space_header_ref (void)
   return numfailed ();
 }
 
+/* The last entity of a decoded r13-r2000 block has the NULL handle as next
+   entity, which is not shared. An entity added right after it sets its
+   nolinks: the links were not freed then, which only a leak checker sees. */
+static int
+test_nolinks_entity_links (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *ms = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr = ms ? ms->tio.object->tio.BLOCK_HEADER : NULL;
+  const dwg_point_3d pt1 = { 0.0, 0.0, 0.0 }, pt2 = { 1.0, 1.0, 0.0 };
+  Dwg_Entity_LINE *first = NULL, *line = NULL;
+  BITCODE_H null_ref = (BITCODE_H)calloc (1, sizeof (Dwg_Object_Ref));
+
+  failed = 0;
+  if (!hdr || !null_ref || !(first = dwg_add_LINE (hdr, &pt1, &pt2))
+      || !(line = dwg_add_LINE (hdr, &pt1, &pt2)))
+    {
+      fail ("nolinks_entity_links: no document");
+      free (null_ref);
+    }
+  else
+    {
+      Dwg_Object_Entity *ent = line->parent;
+      // as decoded: the last entity with links
+      null_ref->handleref.code = 4;
+      ent->prev_entity = dwg_add_handleref (
+          dwg, 4, dwg_obj_generic_handlevalue (first), NULL);
+      ent->next_entity = null_ref;
+      ent->nolinks = 0;
+      if (!dwg_add_LINE (hdr, &pt1, &pt2) || !ent->nolinks)
+        fail ("nolinks_entity_links: nolinks %d of the previous LINE",
+              (int)ent->nolinks);
+      else
+        ok ("nolinks_entity_links: nolinks of the previous LINE");
+    }
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -7446,6 +7489,7 @@ main (int argc, char *argv[])
   error += test_dxf_geodata_class_version ();
   error += test_find_space_blocks ();
   error += test_model_space_header_ref ();
+  error += test_nolinks_entity_links ();
   error += test_dxf_header_angbase ();
   error += test_dxf_low_handles ();
   error += test_dxf_wide_handles ();

@@ -106,7 +106,9 @@
 
   VERSIONS (R_13b1, R_2000)
     {
-      if (!FIELD_VALUE (nolinks))
+      // freed also with nolinks, which is set later when the next entity
+      // is added right after this one
+      if (!FIELD_VALUE (nolinks) || IF_IS_FREE)
         {
           FIELD_HANDLE (prev_entity, 4, 0);
           FIELD_HANDLE (next_entity, 4, 0);
