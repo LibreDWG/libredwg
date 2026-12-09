@@ -465,7 +465,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 #define POINT_2D(nam, var, c1, c2)                                            \
   {                                                                           \
     VALUE_RD (dwg->var.x, c1);                                                \
-    VALUE_RD (dwg->var.x, c2);                                                \
+    VALUE_RD (dwg->var.y, c2);                                                \
   }
 #define HEADER_3D(nam)                                                        \
   {                                                                           \
