@@ -1623,10 +1623,65 @@ Dwg_Entity_TEXT *dwg_add_TEXT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                                const BITCODE_3BD *restrict ins_pt,
                                const double height);
 
-/* Add a TEXT for each line of the MTEXT at dwg->object[idx] to its block:
-   the paragraphs without the format codes, not wrapped at the width. The
-   lines are 5/3 of the text height apart. The MTEXT stays, the pre-R13
-   writers skip it. */
+/* The lines of buf without the format codes, at most 250 bytes: AutoCAD
+   rejects a DXF with the value of a TEXT continued in group 3. Wrapped at a
+   space, else before a UTF-8 lead byte. Returns their number, -1 without
+   memory. */
+static int
+mtext_lines (char *restrict buf, char ***restrict linesp)
+{
+  char **lines = NULL, *s, *e, *line;
+  int i, n = 0;
+
+  for (s = buf; s; s = e ? e + 1 : NULL)
+    {
+      e = strchr (s, '\n');
+      if (e)
+        *e = '\0';
+      line = dwg_strip_mtext (s);
+      if (!line)
+        goto fail;
+      while (line)
+        {
+          char **tmp = (char **)realloc (lines, (n + 1) * sizeof (char *));
+          size_t cut = strlen (line);
+          if (!tmp)
+            {
+              free (line);
+              goto fail;
+            }
+          lines = tmp;
+          lines[n++] = line;
+          if (cut <= 250)
+            break;
+          cut = 250;
+          while (cut > 125 && line[cut] != ' ')
+            cut--;
+          if (line[cut] != ' ')
+            {
+              cut = 250;
+              while (cut > 1 && ((unsigned char)line[cut] & 0xC0) == 0x80)
+                cut--;
+            }
+          line = strdup (&line[line[cut] == ' ' ? cut + 1 : cut]);
+          lines[n - 1][cut] = '\0';
+          if (!line)
+            goto fail;
+        }
+    }
+  *linesp = lines;
+  return n;
+fail:
+  for (i = 0; i < n; i++)
+    free (lines[i]);
+  free (lines);
+  *linesp = NULL;
+  return -1;
+}
+
+/* Add a TEXT for each line of the MTEXT at dwg->object[idx] to its block,
+   see mtext_lines, not wrapped at the width. The lines are 5/3 of the text
+   height apart. The MTEXT stays, the pre-R13 writers skip it. */
 static int
 mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
 {
@@ -1647,9 +1702,9 @@ mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
               az = { 0.0, 0.0, 1.0 };
   BITCODE_3BD xdir = mt->x_axis_dir, ydir;
   Dwg_Object_BLOCK_HEADER *hdr;
-  char *u8, *buf, *s, *d, *e;
+  char *u8, *buf, *s, *d, **lines;
   double len, rotation;
-  int i, n = 1, error = 0;
+  int i, n, error = 0;
 
   if (!owner || owner->fixedtype != DWG_TYPE_BLOCK_HEADER)
     owner = ent->entmode == 1 ? dwg_paper_space_object (dwg)
@@ -1676,14 +1731,15 @@ mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
         {
           *d++ = '\n';
           s++;
-          n++;
           continue;
         }
-      else if (*s == '\n')
-        n++;
       *d++ = *s;
     }
   *d = '\0';
+  n = mtext_lines (buf, &lines);
+  free (buf);
+  if (n < 0)
+    return DWG_ERR_OUTOFMEM;
 
   transform_OCS (&ax, ax, mt->extrusion);
   transform_OCS (&ay, ay, mt->extrusion);
@@ -1703,7 +1759,7 @@ mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
   rotation = atan2 (xdir.x * ay.x + xdir.y * ay.y + xdir.z * ay.z,
                     xdir.x * ax.x + xdir.y * ax.y + xdir.z * ax.z);
 
-  for (i = 0, s = buf; s && !error; i++, s = e ? e + 1 : NULL)
+  for (i = 0; i < n && !error; i++)
     {
       /* the baseline of the line above the insertion point */
       const double off = vert == 0 ? -(height + i * dist)
@@ -1716,16 +1772,10 @@ mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
       const BITCODE_3BD pt = { wcs.x * ax.x + wcs.y * ax.y + wcs.z * ax.z,
                                wcs.x * ay.x + wcs.y * ay.y + wcs.z * ay.z,
                                wcs.x * az.x + wcs.y * az.y + wcs.z * az.z };
-      char *line;
+      const char *line = lines[i];
 
-      e = strchr (s, '\n');
-      if (e)
-        *e = '\0';
-      line = dwg_strip_mtext (s);
-      if (!line)
-        error = DWG_ERR_OUTOFMEM;
       /* the add API rejects NaN only after it added the entity */
-      else if (*line && !isnan (pt.x + pt.y + pt.z + height + rotation))
+      if (*line && !isnan (pt.x + pt.y + pt.z + height + rotation))
         {
           /* With the pre-R13 target version the API would set the r11 types,
              as in lwpolyline_to_polyline(). */
@@ -1759,9 +1809,10 @@ mtext_to_texts (Dwg_Data *restrict dwg, const BITCODE_BL idx)
                                | (az.z != 1.0 ? 128 : 0);
             }
         }
-      free (line);
     }
-  free (buf);
+  for (i = 0; i < n; i++)
+    free (lines[i]);
+  free (lines);
   LOG_TRACE ("MTEXT " FORMAT_HV " to %d TEXT lines\n",
              dwg->object[idx].handle.value, n);
   return error;
