@@ -1689,6 +1689,32 @@ preR13_table_object (Dwg_Data *restrict dwg, Dwg_Object *restrict ctrl,
   return dwg_get_next_object (dwg, type, num + i);
 }
 
+// The ByLayer and ByBlock linetypes have no record before R13, but an index:
+// 32767 and 32766 since R11, before 256 and 255, which is the RC -1 of an
+// entity, as other readers read them. A pre-R11 entity of ByLayer has no
+// linetype.
+#define PRER13_LTYPE_BYLAYER(version) ((version) >= R_11 ? 32767 : 256)
+#define PRER13_LTYPE_BYBLOCK(version) ((version) >= R_11 ? 32766 : 255)
+
+// The linetype index of a pre-R13 source for the target version. The
+// indices of a r13+ source are set by preR13_set_table_indices() already.
+static BITCODE_RSd
+preR13_ltype_index (const Dwg_Data *restrict dwg,
+                    const Dwg_Object_Ref *restrict ref)
+{
+  const Dwg_Version_Type from = dwg->header.from_version;
+  const Dwg_Version_Type to = dwg->header.version;
+  const BITCODE_RSd idx = ref->r11_idx;
+  if (from >= R_13b1 || (from >= R_11) == (to >= R_11))
+    return idx;
+  if (idx == PRER13_LTYPE_BYLAYER (from))
+    return PRER13_LTYPE_BYLAYER (to);
+  if (idx == PRER13_LTYPE_BYBLOCK (from)
+      || (from < R_11 && ref->handleref.size == 1 && idx == -1))
+    return PRER13_LTYPE_BYBLOCK (to);
+  return idx;
+}
+
 // A r13+ drawing refers to its table records by handle, a pre-R13 DWG by
 // the index of the record in its table. Set the index of all the refs to
 // the records which are written, in the order of encode_preR13_section().
@@ -1737,10 +1763,10 @@ preR13_set_table_indices (Dwg_Data *restrict dwg)
   // not in the table
   o = bylayer ? dwg_ref_object (dwg, bylayer) : NULL;
   if (o && o->fixedtype == DWG_TYPE_LTYPE && o->index < dwg->num_objects)
-    idx[o->index] = 32767;
+    idx[o->index] = PRER13_LTYPE_BYLAYER (dwg->header.version);
   o = byblock ? dwg_ref_object (dwg, byblock) : NULL;
   if (o && o->fixedtype == DWG_TYPE_LTYPE && o->index < dwg->num_objects)
-    idx[o->index] = 32766;
+    idx[o->index] = PRER13_LTYPE_BYBLOCK (dwg->header.version);
   for (BITCODE_BL i = 0; i < dwg->num_object_refs; i++)
     {
       Dwg_Object_Ref *ref = dwg->object_ref[i];
@@ -1754,7 +1780,9 @@ preR13_set_table_indices (Dwg_Data *restrict dwg)
   return 0;
 }
 
-// see below for the elements
+// The size of the table records of the version, as AutoCAD writes them.
+// See the spec of the records for the elements. r2.6 has one more byte
+// in BLOCK, LAYER, LTYPE and VIEW, R11 the used counter and a CRC.
 static void
 calc_preR13_ctrl_size (Dwg_Data *restrict dwg, Dwg_Object *obj)
 {
@@ -1762,56 +1790,32 @@ calc_preR13_ctrl_size (Dwg_Data *restrict dwg, Dwg_Object *obj)
   switch (obj->fixedtype)
     {
     case DWG_TYPE_BLOCK_CONTROL:
-      if (ver == R_11)
-        obj->size = 45;
-      else if (ver <= R_10)
-        obj->size = 37;
+      obj->size = ver >= R_11 ? 45 : ver == R_2_6 ? 38 : 37;
       break;
     case DWG_TYPE_LAYER_CONTROL:
-      if (ver == R_11)
-        obj->size = 41;
-      else if (ver <= R_10)
-        obj->size = 37;
+      obj->size = ver >= R_11 ? 41 : ver == R_2_6 ? 38 : 37;
       break;
     case DWG_TYPE_STYLE_CONTROL:
-      if (ver == R_11)
-        obj->size = 198;
-      else if (ver < R_2_4) // no bigfont_file: r1.x, r2.0, r2.10, r2.21/22
-        obj->size = 130;
-      else if (ver <= R_10) // also r2.4, r2.5
-        obj->size = 194;
+      // no bigfont_file: r1.x, r2.0, r2.10, r2.21/22
+      obj->size = ver >= R_11 ? 198 : ver < R_2_4 ? 130 : 194;
       break;
     case DWG_TYPE_LTYPE_CONTROL:
-      if (ver == R_11)
-        obj->size = 191;
-      else if (ver <= R_10)
-        obj->size = 187;
+      obj->size = ver >= R_11 ? 191 : ver == R_2_6 ? 188 : 187;
       break;
     case DWG_TYPE_VIEW_CONTROL:
-      if (ver <= R_11)
-        obj->size = 153;
-      else if (ver == R_10)
-        obj->size = 149;
-      else if (ver <= R_9)
-        obj->size = 91;
+      obj->size = ver >= R_11    ? 153
+                  : ver >= R_10  ? 149
+                  : ver == R_2_6 ? 92
+                                 : 91;
       break;
     case DWG_TYPE_UCS_CONTROL:
-      if (ver == R_11)
-        obj->size = 109;
-      else if (ver == R_10)
-        obj->size = 105;
+      obj->size = ver >= R_11 ? 109 : 105;
       break;
     case DWG_TYPE_VPORT_CONTROL:
-      if (ver == R_11)
-        obj->size = 253;
-      else if (ver == R_10)
-        obj->size = 249;
+      obj->size = ver >= R_11 ? 253 : 249;
       break;
     case DWG_TYPE_APPID_CONTROL:
-      if (ver == R_11)
-        obj->size = 37;
-      else if (ver == R_10)
-        obj->size = 33;
+      obj->size = ver >= R_11 ? 37 : 33;
       break;
     case DWG_TYPE_DIMSTYLE_CONTROL:
       obj->size = 324;
@@ -1886,12 +1890,15 @@ encode_preR13_section_hdr (const char *restrict name,
           Dwg_Object_##ctrltoken *_obj = obj->tio.object->tio.ctrltoken;      \
           strncpy (tbl->name, obj->name, sizeof (tbl->name) - 1);             \
           tbl->name[sizeof (tbl->name) - 1] = '\0';                           \
-          /* a R13+ obj->size is the size of the object, not the table */   \
-          if (!obj->size || dwg->header.from_version >= R_13b1)               \
+          /* a R13+ obj->size is the size of the object, not the table, and \
+             another pre-R13 version has other records */                   \
+          if (!obj->size                                                      \
+              || dwg->header.version != dwg->header.from_version)             \
             calc_preR13_ctrl_size (dwg, obj);                                 \
           tbl->size = obj->size;                                              \
           tbl->number = preR13_table_number (dwg, obj, _obj->num_entries);    \
-          if (!tbl->flags_r11)                                                \
+          if (!tbl->flags_r11                                                 \
+              && dwg->header.version == dwg->header.from_version)             \
             tbl->flags_r11 = _obj->flags_r11; /* from JSON/DXF, GH #758 */    \
           if (!tbl->flags_r11)                                                \
             calc_preR13_ctrl_flags_r11 (dwg, tbl, i);                         \
@@ -3643,6 +3650,23 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
               return DWG_ERR_INVALIDDWG;
           }
       }
+    // A pre-R13 DWG has the number of the header variables and tables of
+    // its version, also from another version: written in the header.
+    if (dwg->header.version < R_13b1
+        && dwg->header.version != dwg->header.from_version)
+      {
+        // 0 in the pre-R13 DWGs
+        _obj->maint_rel_version = 0;
+        _obj->dwg_version = 0;
+      }
+    if (dwg->header.version >= R_2_20b && dwg->header.version < R_13b1
+        && (!dwg->header.section
+            || dwg->header.version != dwg->header.from_version))
+      {
+        error |= dwg_sections_init (dwg);
+        if (error >= DWG_ERR_CRITICAL)
+          return error;
+      }
 
       // clang-format off
     #include "header.spec"
@@ -3700,11 +3724,6 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
 
     SINCE (R_2_20b)
     {
-      if (!dwg->header.section
-          || dwg->header.version != dwg->header.from_version)
-        {
-          dwg_sections_init (dwg);
-        }
       // get the tables from the CONTROL objects
       encode_preR13_section_hdr ("BLOCK", SECTION_BLOCK, dat, dwg);
       encode_preR13_section_hdr ("LAYER", SECTION_LAYER, dat, dwg);
@@ -3715,7 +3734,16 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     }
 
     hdr_offset = dat->byte;
-    encode_preR13_header_variables (dat, dwg);
+    {
+      // the ByLayer or ByBlock index of the version, only for the write
+      Dwg_Object_Ref *celtype = dwg->header_vars.CELTYPE;
+      const BITCODE_RSd celtype_idx = celtype ? celtype->r11_idx : 0;
+      if (celtype)
+        celtype->r11_idx = preR13_ltype_index (dwg, celtype);
+      encode_preR13_header_variables (dat, dwg);
+      if (celtype)
+        celtype->r11_idx = celtype_idx;
+    }
     // the sentinel starts 16 before entities_start
     SINCE (R_11)
     {
@@ -3792,9 +3820,18 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
           }
       }
 
+    // r1.x has no blocks section, its blocks are written before the
+    // entities, and those of the extras section after them
+    numentities = 0;
+    if (dat->version < R_2_20b && dwg->header.from_version >= R_2_20b)
+      numentities
+          = encode_preR13_entities (BLOCKS_SECTION_INDEX, dat, dwg, &error);
     // collect all entities (non-blocks)
     numentities
-        = encode_preR13_entities (ENTITIES_SECTION_INDEX, dat, dwg, &error);
+        += encode_preR13_entities (ENTITIES_SECTION_INDEX, dat, dwg, &error);
+    if (dat->version < R_2_20b && dwg->header.from_version >= R_2_20b)
+      numentities
+          += encode_preR13_entities (EXTRAS_SECTION_INDEX, dat, dwg, &error);
     dwg->cur_index += numentities;
     dwg->header.entities_end = dat->byte & 0xFFFFFFFF;
     LOG_TRACE ("\nentities %u 0x%x - 0x%x\n", numentities,
@@ -5592,8 +5629,9 @@ if (num + tblnum >= dwg->num_objects)                                          \
       continue;                                                               \
     }                                                                         \
   _obj = obj->tio.object->tio.token;                                          \
-  /* a R13+ obj->size is the size of the object, not the table record */      \
-  if (dwg->header.from_version >= R_13b1)                                     \
+  /* a R13+ obj->size is the size of the object, not the table record, and  \
+     the records of another pre-R13 version have another size */            \
+  if (dwg->header.version != dwg->header.from_version)                        \
     obj->size = tbl->size;                                                    \
   LOG_TRACE ("contents table " #token " [%d]: (0x%zx, 0x%zx)\n", i,           \
              obj->address, dat->byte);
@@ -5648,8 +5686,8 @@ if (num + tblnum >= dwg->num_objects)                                          \
             // record where this entry starts so block_offset_r11 can be
             // patched
             obj->address = size_adr;
-            // ensure obj->size is set so FIELD_RC(unknown_r11) is skipped
-            if (!obj->size || dwg->header.from_version >= R_13b1)
+            // the record size of the version selects the r2.6 unknown_r11
+            if (!obj->size || dwg->header.version != dwg->header.from_version)
               obj->size = tbl->size;
             error |= dwg_encode_BLOCK_HEADER (dat, obj);
             dwg->cur_index += tblnum;
@@ -5923,6 +5961,80 @@ encode_preR13_MINSERT_to_INSERT (Dwg_Object *restrict obj)
   return 0;
 }
 
+// The owner of a SEQEND: by its handle, or else, as in a pre-R13 DWG, the
+// entity before its ATTRIBs or VERTEXes: the INSERT or POLYLINE, or the
+// JUMP to it in the extras section.
+static Dwg_Object *
+preR13_seqend_owner (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
+{
+  Dwg_Object *owner = obj->tio.entity->ownerhandle
+                          ? dwg_ref_object (dwg, obj->tio.entity->ownerhandle)
+                          : NULL;
+  BITCODE_BL k = obj->index;
+  if (owner && is_insert_polyline (owner->fixedtype))
+    return owner;
+  while (k > 0 && is_attrib_vertex (dwg->object[k - 1].fixedtype))
+    k--;
+  if (k > 0
+      && (is_insert_polyline (dwg->object[k - 1].fixedtype)
+          || dwg->object[k - 1].fixedtype == DWG_TYPE_JUMP))
+    return &dwg->object[k - 1];
+  return NULL;
+}
+
+// Whether the pre-R13 version has the entity, as the add API checks them:
+// r1.x has no ATTDEF, ATTRIB, POLYLINE, VERTEX, SEQEND nor JUMP, and its
+// LOAD of a shape file is a STYLE since, 3DLINE, 3DFACE and DIMENSION are
+// since r2.4, REPEAT and ENDREP until r2.10, the 3D POLYLINE and the mesh
+// since R10, the PFACE and VIEWPORT since R11.
+static bool
+preR13_has_entity (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj,
+                   const Dwg_Version_Type version)
+{
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_LOAD:
+      return version < R_2_20b;
+    case DWG_TYPE_REPEAT:
+    case DWG_TYPE_ENDREP:
+      return version <= R_2_10;
+    case DWG_TYPE_ATTDEF:
+    case DWG_TYPE_ATTRIB:
+    case DWG_TYPE_JUMP:
+    case DWG_TYPE_POLYLINE_2D:
+    case DWG_TYPE_VERTEX_2D:
+      return version >= R_2_20b;
+    case DWG_TYPE__3DLINE:
+    case DWG_TYPE__3DFACE:
+    case DWG_TYPE_DIMENSION_ORDINATE:
+    case DWG_TYPE_DIMENSION_LINEAR:
+    case DWG_TYPE_DIMENSION_ALIGNED:
+    case DWG_TYPE_DIMENSION_ANG3PT:
+    case DWG_TYPE_DIMENSION_ANG2LN:
+    case DWG_TYPE_DIMENSION_RADIUS:
+    case DWG_TYPE_DIMENSION_DIAMETER:
+      return version >= R_2_4;
+    case DWG_TYPE_POLYLINE_3D:
+    case DWG_TYPE_POLYLINE_MESH:
+    case DWG_TYPE_VERTEX_3D:
+    case DWG_TYPE_VERTEX_MESH:
+      return version >= R_10;
+    case DWG_TYPE_POLYLINE_PFACE:
+    case DWG_TYPE_VERTEX_PFACE:
+    case DWG_TYPE_VERTEX_PFACE_FACE:
+    case DWG_TYPE_VIEWPORT:
+      return version >= R_11;
+    case DWG_TYPE_SEQEND:
+      {
+        const Dwg_Object *owner = preR13_seqend_owner (dwg, obj);
+        return version >= R_2_20b
+               && (!owner || preR13_has_entity (dwg, owner, version));
+      }
+    default:
+      return true;
+    }
+}
+
 // Add the entity to the pre-R13 order, once.
 static void
 preR13_order_push (const Dwg_Data *restrict dwg, const Dwg_Object *restrict o,
@@ -6081,8 +6193,8 @@ preR13_patch_block_offset (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   // patch block_offset_r11 in already-written BLOCK_HEADER
   // entry. obj->address was set to size_adr during table
   // encode. R11 layout: flag(1) + name(32) + used(2) = 35
-  // bytes offset.
-  if (obj->tio.entity->ownerhandle)
+  // bytes offset, before R11 without used and the CRC. r1.x has no table.
+  if (dat->version >= R_2_20b && obj->tio.entity->ownerhandle)
     {
       Dwg_Object *_hdr_obj
           = dwg_ref_object (dwg, obj->tio.entity->ownerhandle);
@@ -6096,8 +6208,8 @@ preR13_patch_block_offset (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           if (dat->version > R_2_22)
             off |= 0x40000000;
           _bhdr->block_offset_r11 = off;
-          // patch the already-written RL field at offset 35
-          patch_pos = _hdr_obj->address + 35;
+          // patch the already-written RL field after the name
+          patch_pos = _hdr_obj->address + (dat->version >= R_11 ? 35 : 33);
           entry_sz = _hdr_obj->size ? _hdr_obj->size
                                     : dwg->header.section[SECTION_BLOCK].size;
           if (patch_pos + 4 <= dat->size)
@@ -6115,7 +6227,8 @@ preR13_patch_block_offset (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                   bit_free_T_utf8 (u8, _bhdr->name);
                 }
               // re-write CRC of this entry (last 2 bytes)
-              if (entry_sz >= 2 && _hdr_obj->address + entry_sz <= dat->size)
+              if (dat->version >= R_11 && entry_sz >= 2
+                  && _hdr_obj->address + entry_sz <= dat->size)
                 {
                   BITCODE_RS crc;
                   dat->byte = _hdr_obj->address + entry_sz - 2;
@@ -6143,9 +6256,12 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
   bool past_blocks = false;
   // The entities of a r13+ drawing are placed by their owner, not by their
   // position as with a pre-R13 drawing or an imported DXF.
-  const bool by_owner = dat->version >= R_2_20b
-                        && dwg->header.from_version >= R_13b1
-                        && !(dwg->opts & DWG_OPTS_INDXF);
+  const bool by_owner
+      = dwg->header.from_version >= R_13b1 && !(dwg->opts & DWG_OPTS_INDXF);
+  // r1.x has no sections, its blocks are between the entities. From a
+  // source with sections, they are written by section, see dwg_encode().
+  const bool sections
+      = dat->version >= R_2_20b || dwg->header.from_version >= R_2_20b;
   BITCODE_BL *order = NULL;
   BITCODE_BL num_order = dwg->num_objects;
   LOG_INFO ("===========================\n"
@@ -6171,6 +6287,10 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       Dwg_Object *obj = &dwg->object[order ? order[index] : index];
       size_t size_pos = 0UL;
       BITCODE_RC entmode = 0;
+      Dwg_Object_Ref *ltype = NULL;
+      BITCODE_RSd ltype_idx = 0;
+      BITCODE_RC flag_r11, extra_r11;
+      BITCODE_RS opts_r11;
       // skip table objects or uninitialized entities
       if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
         {
@@ -6188,8 +6308,10 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
               "Deleted entity %s, number: %d, type: %d, Addr: %zx (0x%zx)\n",
               obj->name, obj->index, obj->type, obj->address, dat->byte);
         }
-      // skip first 2 mspace block/endblk entities
-      if (obj->type == DWG_TYPE_UNUSED_r11 && obj->index < 13)
+      // skip the *MODEL_SPACE and *PAPER_SPACE block/endblk entities of
+      // dwg_add_Document, which are not in a pre-R13 DWG. With more tables
+      // since R11 they are not the first objects.
+      if (obj->type == DWG_TYPE_UNUSED_r11)
         {
           LOG_HANDLE ("Unused entity %s, number: %d, Fixedtype: %d, Addr: %zx "
                       "(0x%zx)\n",
@@ -6204,7 +6326,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
               && obj->fixedtype == DWG_TYPE_BLOCK)
             preR13_patch_block_offset (dat, dwg, obj);
         }
-      else if (dat->version >= R_2_20b && section == ENTITIES_SECTION_INDEX)
+      else if (sections && section == ENTITIES_SECTION_INDEX)
         {
           // but belongs to a block
           if (obj->fixedtype == DWG_TYPE_BLOCK)
@@ -6302,7 +6424,7 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                 }
             }
         }
-      else if (dat->version >= R_2_20b && section == BLOCKS_SECTION_INDEX)
+      else if (sections && section == BLOCKS_SECTION_INDEX)
         {
           if (obj->fixedtype == DWG_TYPE_BLOCK)
             {
@@ -6381,9 +6503,16 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       // extras entities come after all block entities in the object list
       if (!order && section == EXTRAS_SECTION_INDEX)
         {
-          if (obj->tio.entity->entmode == 3)
+          // the block entities, also those with the R11 paper space flag,
+          // which is no entmode 3, from the BLOCK of the blocks section
+          if (obj->fixedtype == DWG_TYPE_BLOCK
+              && obj->tio.entity->entmode == 3)
+            in_blocks = true;
+          if (in_blocks || obj->tio.entity->entmode == 3)
             {
               past_blocks = true;
+              if (obj->fixedtype == DWG_TYPE_ENDBLK)
+                in_blocks = false;
               continue; // skip block entities
             }
           if (!past_blocks || obj->tio.entity->entmode == 2)
@@ -6391,23 +6520,6 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                       // ENTITIES)
         }
 
-      if (dat->byte + obj->size < dat->size)
-        bit_chain_alloc_size (dat, obj->size);
-      numentities++;
-      obj->address = dat->byte;
-      // Pre-r13 SEQEND needs begin_addr_r11 set to the owner's address
-      if (dat->version < R_13b1 && obj->fixedtype == DWG_TYPE_SEQEND)
-        {
-          Dwg_Object *owner
-              = dwg_ref_object (dwg, obj->tio.entity->ownerhandle);
-          if (owner && owner->address)
-            {
-              obj->tio.entity->tio.SEQEND->begin_addr_r11
-                  = (BITCODE_RL)owner->address;
-              LOG_TRACE ("SEQEND.begin_addr_r11 = 0x%x (owner %s)\n",
-                         (BITCODE_RL)owner->address, owner->name);
-            }
-        }
       // Entities from R13+ sources which have no pre-R13 equivalent
       // (LWPOLYLINE, MTEXT, ELLIPSE, SPLINE, RAY, ...) would be written with
       // a bogus type and corrupt the file. Drop them.
@@ -6417,6 +6529,35 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
           LOG_WARN ("Skip %s, number: %d, not representable in pre-R13",
                     obj->name, obj->index);
           continue;
+        }
+      // a 3DLINE is a LINE before r2.4
+      if (obj->fixedtype == DWG_TYPE__3DLINE && dat->version < R_2_4)
+        {
+          *error |= upconvert_3DLINE_to_LINE (obj);
+          obj->tio.entity->opts_r11 = 0; // not the z of the points
+        }
+      // and those which the version has not
+      if (!preR13_has_entity (dwg, obj, dat->version))
+        {
+          LOG_WARN ("Skip %s, number: %d, not in %s", obj->name, obj->index,
+                    dwg_version_type (dat->version));
+          continue;
+        }
+      if (dat->byte + obj->size < dat->size)
+        bit_chain_alloc_size (dat, obj->size);
+      numentities++;
+      obj->address = dat->byte;
+      // Pre-r13 SEQEND needs begin_addr_r11 set to the owner's address
+      if (dat->version < R_13b1 && obj->fixedtype == DWG_TYPE_SEQEND)
+        {
+          Dwg_Object *owner = preR13_seqend_owner (dwg, obj);
+          if (owner && owner->address)
+            {
+              obj->tio.entity->tio.SEQEND->begin_addr_r11
+                  = (BITCODE_RL)owner->address;
+              LOG_TRACE ("SEQEND.begin_addr_r11 = 0x%x (owner %s)\n",
+                         (BITCODE_RL)owner->address, owner->name);
+            }
         }
       if (obj->fixedtype == DWG_TYPE_MINSERT)
         {
@@ -6431,29 +6572,33 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       LOG_INFO ("===========================\n"
                 "Entity %s, number: %d, Addr: %" PRIuSIZE " (0x%zx)\n",
                 obj->name, obj->index, obj->address, dat->byte);
-      PRE (R_2_20b)
-      {
-        bit_write_RS (dat, obj->type);
-        LOG_INFO ("type: %d [RS]\n", obj->type);
-        if (obj->type > 64)
-          LOG_INFO ("deleted\n");
-      }
-      LATER_VERSIONS
       {
         // Convert modern fixedtype to R11 type for DXF-roundtrip entities
         // An int, since the deleted flag 0x80 is no enum value. A range check
         // instead of == UNUSED || == UNKNOWN: gcc 14.2 -O2 compiled that to a
         // wrong bt + cmovb, which wrote type 0 for the ENDBLK (Debian stable).
         int r11type = (int)fixedtype_to_r11_type (obj->fixedtype);
+        // the deleted flag (only for decoded DWG, not for DXF/JSON import
+        // where obj->type is the modern fixedtype with unrelated bit 7)
+        const bool deleted = (obj->type & 0x80) && obj->type != obj->fixedtype;
         if (r11type <= DWG_TYPE_UNUSED_r11 || r11type >= DWG_TYPE_UNKNOWN_r11)
           r11type = obj->type & 0x7F; // fallback, keep as is
-        if ((obj->type & 0x80) && obj->type != obj->fixedtype)
-          r11type |= 0x80; // preserve deleted flag (only for decoded DWG,
-                           // not for DXF/JSON import where obj->type is
-                           // the modern fixedtype with unrelated bit 7)
-        bit_write_RC (dat, (BITCODE_RC)r11type);
-        size_pos = dat->byte + 1; // past the flag
-        LOG_INFO ("type: %d [RC]\n", (int)r11type);
+        PRE (R_2_20b)
+        {
+          // a negative RS if deleted
+          bit_write_RS (dat, (BITCODE_RS)(deleted ? -r11type : r11type));
+          LOG_INFO ("type: %d [RS]\n", deleted ? -r11type : r11type);
+        }
+        LATER_VERSIONS
+        {
+          if (deleted)
+            r11type |= 0x80;
+          bit_write_RC (dat, (BITCODE_RC)r11type);
+          size_pos = dat->byte + 1; // past the flag
+          LOG_INFO ("type: %d [RC]\n", (int)r11type);
+        }
+        if (deleted)
+          LOG_INFO ("deleted\n");
       }
 
       // The option bits of the pre-R13 entities are not stored in a DXF
@@ -6483,6 +6628,53 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
               || obj->fixedtype == DWG_TYPE_POLYLINE_PFACE))
         {
           obj->tio.entity->flag_r11 &= ~FLAG_R11_HAS_ATTRIBS;
+        }
+      // The flags and the linetype of the version, only for the write: r1.x
+      // has neither flags nor options, the entity handles are since R10,
+      // the paper space and EED since R11. Before R11 ByLayer is the
+      // default without linetype.
+      flag_r11 = obj->tio.entity->flag_r11;
+      opts_r11 = obj->tio.entity->opts_r11;
+      extra_r11 = obj->tio.entity->extra_r11;
+      PRE (R_2_20b)
+      {
+        obj->tio.entity->flag_r11 = 0;
+        obj->tio.entity->opts_r11 = 0;
+        obj->tio.entity->extra_r11 = 0;
+      }
+      PRE (R_10)
+      {
+        obj->tio.entity->flag_r11 &= ~FLAG_R11_HAS_HANDLING;
+      }
+      PRE (R_11)
+      {
+        obj->tio.entity->flag_r11 &= ~FLAG_R11_HAS_PSPACE;
+        obj->tio.entity->extra_r11 = 0;
+      }
+      if ((obj->tio.entity->flag_r11 & FLAG_R11_HAS_LTYPE)
+          && obj->tio.entity->ltype)
+        {
+          ltype = obj->tio.entity->ltype;
+          ltype_idx = ltype->r11_idx;
+          ltype->r11_idx = preR13_ltype_index (dwg, ltype);
+          if (dat->version < R_11
+              && ltype->r11_idx == PRER13_LTYPE_BYLAYER (dat->version))
+            obj->tio.entity->flag_r11 &= ~FLAG_R11_HAS_LTYPE;
+        }
+      // a r1.x INSERT refers to its block by name, later by the index or
+      // handle of the BLOCK_HEADER
+      if (dat->version < R_2_20b && obj->fixedtype == DWG_TYPE_INSERT
+          && bit_empty_T (obj->tio.entity->tio.INSERT->block_name)
+          && obj->tio.entity->tio.INSERT->block_header)
+        {
+          Dwg_Entity_INSERT *ins = obj->tio.entity->tio.INSERT;
+          char *name = dwg_handle_name (dwg, "BLOCK", ins->block_header);
+          if (name)
+            {
+              free (ins->block_name);
+              ins->block_name = bit_utf8_to_T (name);
+              free (name);
+            }
         }
 
 #define CASE_ENCODE_TYPE(ty)                                                  \
@@ -6534,6 +6726,11 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
           LOG_ERROR ("Unknown object type %d", obj->type);
           break;
         }
+      obj->tio.entity->flag_r11 = flag_r11;
+      obj->tio.entity->opts_r11 = opts_r11;
+      obj->tio.entity->extra_r11 = extra_r11;
+      if (ltype)
+        ltype->r11_idx = ltype_idx;
 
       if (in_blocks && obj->fixedtype == DWG_TYPE_ENDBLK)
         in_blocks = false;

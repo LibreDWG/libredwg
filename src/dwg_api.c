@@ -27071,39 +27071,6 @@ dwg_string_new (const char *restrict u8str)
   return bit_utf8_to_T (u8str);
 }
 
-static void
-default_numheader_vars (Dwg_Data *dwg, const Dwg_Version_Type version)
-{
-  if (version < R_2_20b)
-    ;
-  else if (version <= R_2_20b)
-    dwg->header.numheader_vars = 74;
-  else if (version <= R_2_22)
-    dwg->header.numheader_vars = 83;
-  else if (version <= R_2_4)
-    dwg->header.numheader_vars = 101;
-  else if (version <= R_2_5)
-    dwg->header.numheader_vars = 104;
-  // dead code
-  else if (version <= R_2_5 && dwg->header.maint_version > 9)
-    dwg->header.numheader_vars = 114;
-  else if (version <= R_2_6)
-    dwg->header.numheader_vars = 120;
-  // dead code
-  else if (version <= R_2_6 && dwg->header.maint_version > 10)
-    dwg->header.numheader_vars = 122;
-  else if (version <= R_9)
-    dwg->header.numheader_vars = 129;
-  else if (version <= R_9c1)
-    dwg->header.numheader_vars = 158;
-  else if (version <= R_10)
-    dwg->header.numheader_vars = 160;
-  else if (version < R_11)
-    dwg->header.numheader_vars = 204;
-  else if (version <= R_13b1)
-    dwg->header.numheader_vars = 205;
-}
-
 // preR13 --disable-write support
 #ifdef USE_WRITE
 #  define IN_POSTPROCESS_HANDLES(obj) in_postprocess_handles (obj)
@@ -27361,13 +27328,13 @@ dwg_add_Document (Dwg_Data *restrict dwg, const int imperial)
   if (!dwg->header.codepage)
     dwg->header.codepage = 30; // FIXME: local OS codepage
 
-  // with decode_r11 we already have proper numheader_vars
+  // with decode_r11 we already have proper numheader_vars, else
+  // dwg_sections_init sets the default of the version
   if (!dwg->header.numheader_vars
       || dwg->header.version != dwg->header.from_version)
     {
       dwg->header.dwg_version = dwg_ver_struct->dwg_version;
       // dwg->header.maint_version = 29;
-      default_numheader_vars (dwg, version);
     }
   error = dwg_sections_init (dwg);
   if (error) // DWG_ERR_OUTOFMEM or DWG_ERR_INVALIDDWG
