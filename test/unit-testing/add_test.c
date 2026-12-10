@@ -4765,63 +4765,90 @@ test_dxf_spline_grouped_weights (void)
   return !!numfailed ();
 }
 
-/* PROXY_ENTITY: the DXF 92/310 graphics and the 93/310 entity data, with the
-   last 9th bit MSB-first, are imported as proxy_graphics, preview and data. */
+/* PROXY_ENTITY: the DXF 92/310 (or 160/310) graphics and the 93/310 (or
+   161/310) entity data, with the last 9th bit MSB-first, are imported as
+   proxy_graphics, preview and data. Also with empty graphics. */
 static int
-test_dxf_proxy_entity (void)
+test_dxf_proxy_entity_1 (const char *name, const char *groups, int has_gfx)
 {
-  static const char dxf[]
+  static const char head[]
       = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
         "999\nPadding for a valid minimal DXF fixture.\n"
+        "999\nMore padding, as the fixture without graphics is shorter.\n"
         "0\nENDSEC\n"
         "0\nSECTION\n2\nENTITIES\n0\nACAD_PROXY_ENTITY\n5\n255\n"
-        "100\nAcDbEntity\n8\n0\n100\nAcDbProxyEntity\n90\n498\n91\n500\n"
-        "92\n16\n310\n1000000001000000080000001C000000\n"
-        "93\n9\n310\nAB80\n"
-        "0\nENDSEC\n0\nEOF\n";
+        "100\nAcDbEntity\n8\n0\n100\nAcDbProxyEntity\n90\n498\n91\n500\n";
+  static const char tail[] = "0\nENDSEC\n0\nEOF\n";
   Dwg_Data dwg = { 0 };
   Bit_Chain dat = { 0 };
   Dwg_Object *obj;
   Dwg_Entity_PROXY_ENTITY *o;
   Dwg_Proxy_Graphic *g = NULL;
   BITCODE_BL ngfx = 0;
+  const BITCODE_BL gsize = has_gfx ? 16 : 0;
+  size_t len = strlen (head) + strlen (groups) + strlen (tail);
   int error;
   const int lvl = loglevel;
 
   failed = 0;
-  dat.chain = (unsigned char *)strdup (dxf);
+  dat.chain = (unsigned char *)malloc (len + 1);
   if (!dat.chain)
     {
-      fail ("dxf_proxy_entity: allocation failed");
+      fail ("%s: allocation failed", name);
       return numfailed ();
     }
-  dat.size = sizeof (dxf) - 1;
+  strcpy ((char *)dat.chain, head);
+  strcat ((char *)dat.chain, groups);
+  strcat ((char *)dat.chain, tail);
+  dat.size = len;
   error = dwg_read_dxf (&dat, &dwg);
   loglevel = lvl;
   obj = first_object (&dwg, DWG_TYPE_PROXY_ENTITY);
   o = obj && obj->tio.entity ? obj->tio.entity->tio.PROXY_ENTITY : NULL;
   if (error >= DWG_ERR_CRITICAL || !o)
-    fail ("dxf_proxy_entity: not imported (error 0x%x)", error);
-  else if (o->proxy_graphics_size != 16 || !o->proxy_graphics
-           || obj->tio.entity->preview_size != 16
-           || !obj->tio.entity->preview_exists || !obj->tio.entity->preview
-           || memcmp (o->proxy_graphics, obj->tio.entity->preview, 16))
-    fail ("dxf_proxy_entity: graphics size %u, preview %u",
+    fail ("%s: not imported (error 0x%x)", name, error);
+  else if (o->proxy_graphics_size != gsize
+           || obj->tio.entity->preview_size != gsize
+           || (has_gfx
+               && (!o->proxy_graphics || !obj->tio.entity->preview_exists
+                   || !obj->tio.entity->preview
+                   || memcmp (o->proxy_graphics, obj->tio.entity->preview,
+                              16))))
+    fail ("%s: graphics size %u, preview %u", name,
           (unsigned)o->proxy_graphics_size,
           (unsigned)obj->tio.entity->preview_size);
   else if (o->data_numbits != 9 || o->data_size != 2 || !o->data
            || o->data[0] != 0xAB || o->data[1] != 0x80)
-    fail ("dxf_proxy_entity: data_numbits %u, size %u", o->data_numbits,
+    fail ("%s: data_numbits %u, size %u", name, o->data_numbits,
           o->data_size);
-  else if (dwg_proxy_graphics (obj->tio.entity, &g, &ngfx) || ngfx != 1
-           || g[0].type != DWG_PROXY_GFX_POP_CLIP)
-    fail ("dxf_proxy_entity: graphics not decoded");
+  else if (has_gfx
+           && (dwg_proxy_graphics (obj->tio.entity, &g, &ngfx) || ngfx != 1
+               || g[0].type != DWG_PROXY_GFX_POP_CLIP))
+    fail ("%s: graphics not decoded", name);
   else
-    ok ("dxf_proxy_entity: graphics and data imported");
+    ok ("%s: graphics and data imported", name);
   dwg_free_proxy_graphics (g, ngfx);
   dwg_free (&dwg);
   free (dat.chain);
   return numfailed ();
+}
+
+static int
+test_dxf_proxy_entity (void)
+{
+  int error = 0;
+  error += test_dxf_proxy_entity_1 (
+      "dxf_proxy_entity 92/93",
+      "92\n16\n310\n1000000001000000080000001C000000\n93\n9\n310\nAB80\n", 1);
+  error += test_dxf_proxy_entity_1 (
+      "dxf_proxy_entity 160/161",
+      "160\n16\n310\n1000000001000000080000001C000000\n161\n9\n310\nAB80\n",
+      1);
+  error += test_dxf_proxy_entity_1 ("dxf_proxy_entity 92/93 no graphics",
+                                    "92\n0\n93\n9\n310\nAB80\n", 0);
+  error += test_dxf_proxy_entity_1 ("dxf_proxy_entity 160/161 no graphics",
+                                    "160\n0\n161\n9\n310\nAB80\n", 0);
+  return error;
 }
 
 /* The same DXF groups? */

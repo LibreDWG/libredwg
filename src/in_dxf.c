@@ -12801,46 +12801,52 @@ add_ent_preview (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   return pair;
 }
 
-/* PROXY_ENTITY: the 92 size of the proxy graphics, followed by the binary 310
-   stream of the graphics and then the entity data (of 93 bits), in any
-   chunking. The graphics are also the preview (par 29) of the common entity
-   data, which is written by the encoder. */
+/* PROXY_ENTITY: the 92 (or 64-bit 160) size of the proxy graphics, followed
+   by the binary 310 stream of the graphics and then the entity data (of 93,
+   or 64-bit 161, bits), in any chunking. The graphics may be empty, with
+   only the entity data following. The graphics are also the preview (par 29)
+   of the common entity data, which is written by the encoder. */
 static Dxf_Pair *
 add_proxy_entity_data (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                        Dxf_Pair *restrict pair)
 {
   Dwg_Object_Entity *ent = obj->tio.entity;
   Dwg_Entity_PROXY_ENTITY *o = ent->tio.PROXY_ENTITY;
-  const size_t gsize = pair->value.u;
+  const int gcode = pair->code;
+  const size_t gsize = gcode == 160 ? (size_t)pair->value.rll
+                                    : (size_t)pair->value.u;
   unsigned char *stream = NULL;
   size_t len = 0, cap = 0;
   BITCODE_BL numbits = 0;
   bool has_numbits = false;
 
-  if (!gsize || gsize > 0x1000000)
+  if (gsize > 0x1000000)
     {
       LOG_ERROR ("Invalid %s.proxy_graphics_size %" PRIuSIZE, obj->name,
                  gsize);
       dxf_free_pair (pair);
       return dxf_read_pair (dat);
     }
-  if (ent->preview_size || o->proxy_graphics)
+  if (gsize && (ent->preview_size || o->proxy_graphics))
     {
       LOG_ERROR ("Skip duplicate %s.proxy_graphics", obj->name);
       dxf_free_pair (pair);
       return dxf_read_pair (dat);
     }
-  LOG_TRACE ("%s.proxy_graphics_size = %" PRIuSIZE " [BL 92]\n", obj->name,
-             gsize);
+  LOG_TRACE ("%s.proxy_graphics_size = %" PRIuSIZE " [BL %d]\n", obj->name,
+             gsize, gcode);
   dxf_free_pair (pair);
   pair = dxf_read_pair (dat);
-  while (pair != NULL && (pair->code == 310 || pair->code == 93))
+  while (pair != NULL
+         && (pair->code == 310 || pair->code == 93 || pair->code == 161))
     {
-      if (pair->code == 93)
+      if (pair->code == 93 || pair->code == 161)
         {
-          numbits = pair->value.u;
+          numbits = pair->code == 161 ? (BITCODE_BL)pair->value.rll
+                                      : pair->value.u;
           has_numbits = true;
-          LOG_TRACE ("%s.data_numbits = %u [BL 93]\n", obj->name, numbits);
+          LOG_TRACE ("%s.data_numbits = %u [BL %d]\n", obj->name, numbits,
+                     pair->code);
         }
       else if (pair->value.s.ptr && pair->value.s.len)
         {
@@ -12879,23 +12885,26 @@ add_proxy_entity_data (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       return pair;
     }
   // the graphics: the proxy_graphics and the common preview
-  o->proxy_graphics = (BITCODE_RC *)malloc (gsize);
-  ent->preview = (BITCODE_TF)malloc (gsize);
-  if (!o->proxy_graphics || !ent->preview)
+  if (gsize)
     {
-      free (o->proxy_graphics);
-      free (ent->preview);
-      o->proxy_graphics = NULL;
-      ent->preview = NULL;
-      free (stream);
-      LOG_ERROR ("Out of memory");
-      return NULL;
+      o->proxy_graphics = (BITCODE_RC *)malloc (gsize);
+      ent->preview = (BITCODE_TF)malloc (gsize);
+      if (!o->proxy_graphics || !ent->preview)
+        {
+          free (o->proxy_graphics);
+          free (ent->preview);
+          o->proxy_graphics = NULL;
+          ent->preview = NULL;
+          free (stream);
+          LOG_ERROR ("Out of memory");
+          return NULL;
+        }
+      memcpy (o->proxy_graphics, stream, gsize);
+      memcpy (ent->preview, stream, gsize);
+      o->proxy_graphics_size = (BITCODE_BL)gsize;
+      ent->preview_size = gsize;
+      ent->preview_exists = 1;
     }
-  memcpy (o->proxy_graphics, stream, gsize);
-  memcpy (ent->preview, stream, gsize);
-  o->proxy_graphics_size = (BITCODE_BL)gsize;
-  ent->preview_size = gsize;
-  ent->preview_exists = 1;
   // the rest are the entity data
   if (len > gsize)
     {
@@ -19168,7 +19177,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               pair = add_block_preview (obj, dat, pair);
               goto start_loop;
             }
-          else if (pair->code == 92 && obj->fixedtype == DWG_TYPE_PROXY_ENTITY)
+          else if ((pair->code == 92 || pair->code == 160)
+                   && obj->fixedtype == DWG_TYPE_PROXY_ENTITY)
             {
               pair = add_proxy_entity_data (obj, dat, pair);
               goto start_loop;
