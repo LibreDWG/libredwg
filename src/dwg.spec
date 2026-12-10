@@ -1024,7 +1024,7 @@ DWG_ENTITY (VERTEX_2D)
     if (R11OPTS (4))
       FIELD_RD (bulge, 42);
     if (R11OPTS (8)) {
-      FIELD_RC (flag, 0);
+      FIELD_RC (flag, 70);
       LOG_FLAG_VERTEX
     }
     if (R11OPTS (16))
