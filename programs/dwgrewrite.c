@@ -310,7 +310,7 @@ main (int argc, char *argv[])
               if (free_fnout)
                 free (filename_out);
               dwg_free (&dwg);
-              return error;
+              return 1;
             }
         }
 
@@ -351,7 +351,7 @@ main (int argc, char *argv[])
               if (free_fnout)
                 free (filename_out);
               dwg_free (&dwg);
-              return error;
+              return 1;
             }
         }
       dwg_free (&dwg);
@@ -376,5 +376,6 @@ main (int argc, char *argv[])
 
   if (free_fnout)
     free (filename_out);
-  return error >= DWG_ERR_CRITICAL ? error : 0;
+  // the error codes do not fit into an exit status: 0x1000 would be 0
+  return error >= DWG_ERR_CRITICAL ? 1 : 0;
 }

@@ -127,7 +127,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       if (must_free)
         free (bmpfile);
       bmp_free_dwg (&dwg);
-      return error;
+      return 1; // the error codes do not fit into an exit status
     }
 
   /* Get DIB bitmap data */
