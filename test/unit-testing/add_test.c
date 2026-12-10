@@ -1572,6 +1572,71 @@ test_lwpolyline_to_preR13 (void)
   return numfailed ();
 }
 
+/* A R11 drawing written as an older version: the header variables and the
+   table records of the target version, and only its entities. r2.10 has
+   no 3DFACE. The re-read failed with DWG_ERR_INVALIDDWG. */
+static int
+test_r11_to_old_versions (void)
+{
+  const Dwg_Version_Type versions[] = { R_2_6, R_2_10, R_9 };
+  const dwg_point_3d a = { 1.0, 2.0, 0.0 }, b = { 3.0, 4.0, 0.0 };
+  const dwg_point_3d c = { 5.0, 1.0, 0.0 }, d = { 5.0, 5.0, 1.0 };
+  failed = 0;
+  for (unsigned v = 0; v < sizeof (versions) / sizeof (versions[0]); v++)
+    {
+      const char *dwgfile = "r11_to_old.dwg";
+      Dwg_Data *dwg = dwg_new_Document (R_11, 0, 0);
+      Dwg_Data dwg2 = { 0 };
+      Dwg_Object *mspace;
+      int error, lines = 0, faces = 0;
+      const int want_faces = versions[v] >= R_2_4 ? 1 : 0;
+      if (!dwg)
+        {
+          fail ("r11_to_old: cannot create drawing");
+          return 1;
+        }
+      mspace = dwg_model_space_object (dwg);
+      dwg_add_LINE (mspace->tio.object->tio.BLOCK_HEADER, &a, &b);
+      dwg_add_3DFACE (mspace->tio.object->tio.BLOCK_HEADER, &a, &b, &c, &d);
+      dwg->header.from_version = R_11;
+      dwg->header.version = versions[v];
+      error = dwg_write_file (dwgfile, dwg);
+      dwg->header.version = R_11;
+      dwg_free (dwg);
+      free (dwg);
+      if (error >= DWG_ERR_CRITICAL)
+        {
+          fail ("r11_to_old %s: dwg_write_file 0x%x",
+                dwg_version_type (versions[v]), error);
+          unlink (dwgfile);
+          continue;
+        }
+      error = dwg_read_file (dwgfile, &dwg2);
+      unlink (dwgfile);
+      if (error >= DWG_ERR_CRITICAL)
+        {
+          fail ("r11_to_old %s: dwg_read_file 0x%x",
+                dwg_version_type (versions[v]), error);
+          dwg_free (&dwg2);
+          continue;
+        }
+      for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
+        {
+          if (dwg2.object[i].fixedtype == DWG_TYPE_LINE)
+            lines++;
+          else if (dwg2.object[i].fixedtype == DWG_TYPE__3DFACE)
+            faces++;
+        }
+      dwg_free (&dwg2);
+      if (lines != 1 || faces != want_faces)
+        fail ("r11_to_old %s: %d LINE, %d 3DFACE, expected 1, %d",
+              dwg_version_type (versions[v]), lines, faces, want_faces);
+    }
+  if (!numfailed ())
+    ok ("r11_to_old: R11 written as r2.6, r2.10 and r9");
+  return numfailed ();
+}
+
 /* GH #1636: the optional fields of the pre-R13 entities are only stored
    with their option bits, and the table records are referred to by index.
    A r13+ drawing written as pre-R13 DWG lost the style of the TEXT, the
@@ -2876,8 +2941,8 @@ test_utf16_layer_ref (void)
     }
   fclose (fh);
   if (ent8 != 1 || clayer != 1)
-    fail ("utf16_layer_ref: %d LINE layers, %d $CLAYER, expected 1, 1",
-          ent8, clayer);
+    fail ("utf16_layer_ref: %d LINE layers, %d $CLAYER, expected 1, 1", ent8,
+          clayer);
   if (!numfailed ())
     ok ("utf16_layer_ref: UTF-16 layer name starting with U+0100");
   return numfailed ();
@@ -4914,8 +4979,7 @@ test_dxf_proxy_entity_1 (const char *name, const char *groups, int has_gfx)
           (unsigned)obj->tio.entity->preview_size);
   else if (o->data_numbits != 9 || o->data_size != 2 || !o->data
            || o->data[0] != 0xAB || o->data[1] != 0x80)
-    fail ("%s: data_numbits %u, size %u", name, o->data_numbits,
-          o->data_size);
+    fail ("%s: data_numbits %u, size %u", name, o->data_numbits, o->data_size);
   else if (has_gfx
            && (dwg_proxy_graphics (obj->tio.entity, &g, &ngfx) || ngfx != 1
                || g[0].type != DWG_PROXY_GFX_POP_CLIP))
@@ -8157,6 +8221,7 @@ main (int argc, char *argv[])
   error += test_dxf_preR13_minsert ();
   error += test_dxf_inherit_polyline_widths ();
   error += test_lwpolyline_to_preR13 ();
+  error += test_r11_to_old_versions ();
   error += test_preR13_dwg_optional_fields ();
   error += test_polyline_3d_to_preR13 ();
   error += test_lwpolyline_to_preR13_dxf ();

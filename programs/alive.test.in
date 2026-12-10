@@ -219,13 +219,6 @@ run ()
                             ;;
                     *) ;;
                 esac
-                # The re-read of these old versions fails. This was hidden
-                # while the error code was truncated to the exit status.
-                case "$arg" in
-                    *--as=r1.4* | *--as=r2.0* | *--as=r2.6* | *--as=r2.10* \
-                        | *--as=r9* | *--as=r10*) todo=1 ;;
-                    *) ;;
-                esac
                 ;;
             *)  ;;
         esac
