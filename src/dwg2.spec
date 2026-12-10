@@ -5507,44 +5507,6 @@ DWG_OBJECT (ANNOTSCALEOBJECTCONTEXTDATA)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-DWG_OBJECT (ANGDIMOBJECTCONTEXTDATA)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAnnotScaleObjectContextData_fields;
-  AcDbDimensionObjectContextData_fields;
-  SUBCLASS (AcDbAngularDimensionObjectContextData);
-  FIELD_3BD (arc_pt, 11);
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (DMDIMOBJECTCONTEXTDATA)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAnnotScaleObjectContextData_fields;
-  AcDbDimensionObjectContextData_fields;
-  SUBCLASS (AcDbDiametricDimensionObjectContextData);
-  FIELD_3BD (first_arc_pt, 11);
-  FIELD_3BD (def_pt, 12);
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (ORDDIMOBJECTCONTEXTDATA)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAnnotScaleObjectContextData_fields;
-  AcDbDimensionObjectContextData_fields;
-  SUBCLASS (AcDbOrdinateDimensionObjectContextData);
-  FIELD_3BD (feature_location_pt, 11); // = origin
-  FIELD_3BD (leader_endpt, 12);
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (RADIMOBJECTCONTEXTDATA)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAnnotScaleObjectContextData_fields;
-  AcDbDimensionObjectContextData_fields;
-  SUBCLASS (AcDbRadialDimensionObjectContextData);
-  FIELD_3BD (first_arc_pt, 11);
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
 DWG_OBJECT (RADIMLGOBJECTCONTEXTDATA)
   HANDLE_UNKNOWN_BITS;
   AcDbAnnotScaleObjectContextData_fields;
@@ -5629,6 +5591,44 @@ DWG_OBJECT (ALDIMOBJECTCONTEXTDATA)
   AcDbDimensionObjectContextData_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbAlignedDimensionObjectContextData);
   FIELD_3BD (dimline_pt, 11);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ANGDIMOBJECTCONTEXTDATA)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAnnotScaleObjectContextData_fields;
+  AcDbDimensionObjectContextData_fields;
+  SUBCLASS (AcDbAngularDimensionObjectContextData);
+  FIELD_3BD (arc_pt, 11);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (DMDIMOBJECTCONTEXTDATA)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAnnotScaleObjectContextData_fields;
+  AcDbDimensionObjectContextData_fields;
+  SUBCLASS (AcDbDiametricDimensionObjectContextData);
+  FIELD_3BD (first_arc_pt, 11);
+  FIELD_3BD (def_pt, 12);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (ORDDIMOBJECTCONTEXTDATA)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAnnotScaleObjectContextData_fields;
+  AcDbDimensionObjectContextData_fields;
+  SUBCLASS (AcDbOrdinateDimensionObjectContextData);
+  FIELD_3BD (feature_location_pt, 11); // = origin
+  FIELD_3BD (leader_endpt, 12);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (RADIMOBJECTCONTEXTDATA)
+  HANDLE_UNKNOWN_BITS;
+  AcDbAnnotScaleObjectContextData_fields;
+  AcDbDimensionObjectContextData_fields;
+  SUBCLASS (AcDbRadialDimensionObjectContextData);
+  FIELD_3BD (first_arc_pt, 11);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 

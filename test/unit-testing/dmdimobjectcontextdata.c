@@ -1,4 +1,4 @@
-// TODO DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_DMDIMOBJECTCONTEXTDATA
 #include "tests_common.c"
 
@@ -12,7 +12,6 @@ api_process (dwg_object *obj)
   BITCODE_3BD def_pt;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_dmdimobjectcontextdata *_obj
       = dwg_object_to_DMDIMOBJECTCONTEXTDATA (obj);
 
@@ -37,5 +36,4 @@ api_process (dwg_object *obj)
 
   CHK_ENTITY_3RD (_obj, DMDIMOBJECTCONTEXTDATA, first_arc_pt);
   CHK_ENTITY_3RD (_obj, DMDIMOBJECTCONTEXTDATA, def_pt);
-#endif
 }
