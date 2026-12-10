@@ -36,6 +36,7 @@ const char *dxf_codepage (BITCODE_RS code, Dwg_Data *dwg) RETURNS_NONNULL;
 int dxf_is_sorted_INSERT (const Dwg_Object *restrict obj);
 int dxf_is_sorted_POLYLINE (const Dwg_Object *restrict obj);
 int dxf_validate_DICTIONARY (Dwg_Object *obj);
+bool dxf_is_paperspace (const Dwg_Object *restrict obj);
 bool dxf_has_STYLE_eed (Bit_Chain *restrict dat,
                         const Dwg_Object_Object *restrict obj);
 bool dxf_book_color (Bit_Chain *restrict dat, const Dwg_Data *restrict dwg,

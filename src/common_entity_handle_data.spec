@@ -55,10 +55,10 @@
 #endif
   SUBCLASS (AcDbEntity)
 #ifdef IS_DXF
-  // PaperSpace0 BLOCK may have entmode 0
-  if (_ent->entmode == 1 ||
-      (_ent->entmode == 0 && _ent->ownerhandle == obj->parent->header_vars.BLOCK_RECORD_PSPACE))
-    FIELD_BB (entmode, 67); // is paperspace
+  // PaperSpace0 BLOCK, and ATTRIB/VERTEX/SEQEND of a paper space INSERT
+  // or POLYLINE have entmode 0
+  if (dxf_is_paperspace (obj))
+    VALUE_BB (1, 67); // is paperspace
 #endif
 
   VERSIONS (R_13b1, R_14)
