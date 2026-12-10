@@ -8105,35 +8105,57 @@ dwg_encode_header_variables (Bit_Chain *dat, Bit_Chain *hdl_dat,
       LOG_TRACE ("encode from minimal DXF\n");
       _obj->HANDSEED = (Dwg_Object_Ref *)calloc (1, sizeof (Dwg_Object_Ref));
     }
-  // check the object map for the next available handle
+  // check the object map and all objects for the next available handle
   last_hdl = dwg->num_object_refs ? dwg->object_ref[dwg->num_object_refs - 1]
                                   : NULL;
-  if (last_hdl)
+  if (last_hdl || dwg->num_objects)
     {
-      // find the largest handle
-      seed = _obj->HANDSEED ? _obj->HANDSEED->absolute_ref : 0;
-      LOG_TRACE ("compute HANDSEED: version=%d, seed=" FORMAT_HV
-                 ", last_hdl=" FORMAT_HV "\n",
-                 (int)dat->version, seed,
-                 last_hdl ? last_hdl->absolute_ref : 0);
+      BITCODE_RLL max = 0;
+      seed = _obj->HANDSEED->absolute_ref;
+      LOG_TRACE ("compute HANDSEED: version=%d, seed=" FORMAT_HV "\n",
+                 (int)dat->version, seed);
       if (dat->version <= R_12 && seed > 0xFFFFFFFF)
         seed = 0;
       for (unsigned i = 0; i < dwg->num_object_refs; i++)
         {
           Dwg_Object_Ref *ref = dwg->object_ref[i];
-          if (ref->absolute_ref > seed)
-            {
-              // ignore corrupted handles (e.g. from EED data)
-              if (dat->version <= R_12 && ref->absolute_ref > 0xFFFFFFFF)
-                continue;
-              seed = ref->absolute_ref;
-            }
+          // ignore corrupted handles (e.g. from EED data), and the seed
+          if (ref == _obj->HANDSEED
+              || (dat->version <= R_12 && ref->absolute_ref > 0xFFFFFFFF))
+            continue;
+          if (ref->absolute_ref > max)
+            max = ref->absolute_ref;
         }
-      _obj->HANDSEED->absolute_ref = seed + 1;
+      // also objects without any incoming reference
+      for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+        {
+          BITCODE_RLL h = dwg->object[i].handle.value;
+          if (dat->version <= R_12 && h > 0xFFFFFFFF)
+            continue;
+          if (h > max)
+            max = h;
+        }
+      // never decrease a seed already above all handles
+      if (seed <= max)
+        seed = max + 1;
+      _obj->HANDSEED->absolute_ref = seed;
       LOG_TRACE ("-> " FORMAT_HV "\n", seed);
     }
   else
     _obj->HANDSEED->absolute_ref = 0x72E;
+  // the header writes the handleref, keep it in sync
+  {
+    BITCODE_RLL v = _obj->HANDSEED->absolute_ref;
+    BITCODE_RC size = 0;
+    while (v)
+      {
+        size++;
+        v >>= 8;
+      }
+    _obj->HANDSEED->handleref.code = 0;
+    _obj->HANDSEED->handleref.size = size;
+    _obj->HANDSEED->handleref.value = _obj->HANDSEED->absolute_ref;
+  }
 
   // clang-format off
   #include "header_variables.spec"
