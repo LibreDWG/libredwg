@@ -291,6 +291,7 @@ TESTDATA = \
     test-data/2013/gh44-error.dwg \
     test-data/2013/gh109_1.dwg \
     test-data/2013/gh109_1.dxf \
+    test-data/2013/multiline_attrib.dwg \
     test-data/2018/Arc.dwg \
     test-data/2018/Arc.txt \
     test-data/2018/Constraints.dwg \

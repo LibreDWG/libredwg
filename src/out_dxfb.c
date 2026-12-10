@@ -2104,6 +2104,9 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
   if (!obj || !obj->parent)
     return DWG_ERR_INTERNALERROR;
   minimal = obj->parent->opts & DWG_OPTS_MINIMAL;
+  // dropped by a version conversion
+  if (obj->fixedtype == DWG_TYPE_FREED)
+    return 0;
   if (dat->version < R_13b1
       || (dat->from_version < R_13b1
           && obj->supertype == DWG_SUPERTYPE_ENTITY))
@@ -3345,6 +3348,10 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     dat->from_version = dwg->header.from_version;
   error = upgrade_REPEAT (dwg, dat, &repeat_blocks);
   if (error)
+    return error;
+  // R2018+ has multi-line attributes, before as ATTRIB lines and ACAD_MLATT
+  error = upgrade_MLATT (dwg, dat);
+  if (error >= DWG_ERR_CRITICAL)
     return error;
   // the pre-R13 output walks BLOCK_HEADER.entities, and has no LWPOLYLINE
   // and MTEXT
