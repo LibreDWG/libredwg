@@ -34,7 +34,7 @@
         //assert(_ent->entmode == 3); /* does not exist */
         VALUE_HANDLE (_ent->ownerhandle, ownerhandle, 5, 330);
       } else if (_ent->entmode == 1) {
-        VALUE_HANDLE (dwg->header_vars.BLOCK_RECORD_PSPACE, BLOCK_RECORD_PSPACE, 5, 330);
+        VALUE_HANDLE (dwg_paper_space_ref ((Dwg_Data *)dwg), BLOCK_RECORD_PSPACE, 5, 330);
       } else {
         //assert(_ent->entmode == 2);
         VALUE_HANDLE (dwg->header_vars.BLOCK_RECORD_MSPACE, BLOCK_RECORD_MSPACE, 5, 330);
