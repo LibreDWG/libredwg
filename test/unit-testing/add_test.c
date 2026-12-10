@@ -2788,6 +2788,101 @@ test_preR13_dxf_tables (void)
   return numfailed ();
 }
 
+/* A R2007+ layer name is UTF-16. With the first code unit U+0100 the low
+   byte is 0, and the name was written as the layer 0 in the group 8 of the
+   entity and in $CLAYER (GH #1613). */
+static int
+test_utf16_layer_ref (void)
+{
+  const int lvl = loglevel;
+  const dwg_point_3d p1 = { 0.0, 0.0, 0.0 }, p2 = { 1.0, 1.0, 0.0 };
+  const char *lname = "\xc4\x80X"; /* U+0100 X */
+  Dwg_Data *dwg = dwg_new_Document (R_2007, 0, 0);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Dwg_Object_LAYER *layer;
+  Dwg_Entity_LINE *ln;
+  Bit_Chain dat = { 0 };
+  char code[128], line[128], last[128] = "";
+  int error, in_line = 0, ent8 = 0, clayer = 0;
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  if (!hdr || !fh)
+    {
+      fail ("utf16_layer_ref: cannot create drawing or file");
+      return 1;
+    }
+  layer = dwg_add_LAYER (dwg, lname);
+  ln = dwg_add_LINE (hdr, &p1, &p2);
+  if (!layer || !ln)
+    {
+      fail ("utf16_layer_ref: cannot add the layer or line");
+      dwg_free (dwg);
+      free (dwg);
+      fclose (fh);
+      return 1;
+    }
+  {
+    /* as decoded from a R2007+ DWG: the name as UTF-16 */
+    const BITCODE_RS wname[] = { 0x100, 'X', 0 };
+    Dwg_Object *obj = dwg_obj_generic_to_object (ln, &error);
+    const BITCODE_RLL h = dwg_obj_generic_handlevalue (layer);
+    BITCODE_T name = bit_TU_to_T ((BITCODE_TU)wname);
+    if (name)
+      {
+        free (layer->name);
+        layer->name = name;
+      }
+    if (!name || name->width != 2)
+      fail ("utf16_layer_ref: no UTF-16 layer name");
+    obj->tio.entity->layer = dwg_add_handleref (dwg, 5, h, NULL);
+    dwg->header_vars.CLAYER = dwg_add_handleref (dwg, 5, h, NULL);
+  }
+  dat.fh = fh;
+  dat.from_version = dwg->header.from_version;
+  dat.version = dwg->header.version;
+  dat.codepage = dwg->header.codepage;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxf (&dat, dwg);
+  dwg_free (dwg);
+  free (dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("utf16_layer_ref: dwg_write_dxf 0x%x", error);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (line, sizeof (line), fh))
+    {
+      const int c = atoi (code);
+      line[strcspn (line, "\r\n")] = '\0';
+      if (c == 0)
+        in_line = !strcmp (line, "LINE");
+      else if (c == 8 && in_line)
+        {
+          if (strcmp (line, lname))
+            fail ("utf16_layer_ref: LINE layer %s", line);
+          else
+            ent8++;
+        }
+      else if (c == 8 && !strcmp (last, "$CLAYER"))
+        {
+          if (strcmp (line, lname))
+            fail ("utf16_layer_ref: $CLAYER %s", line);
+          else
+            clayer++;
+        }
+      strcpy (last, c == 9 ? line : "");
+    }
+  fclose (fh);
+  if (ent8 != 1 || clayer != 1)
+    fail ("utf16_layer_ref: %d LINE layers, %d $CLAYER, expected 1, 1",
+          ent8, clayer);
+  if (!numfailed ())
+    ok ("utf16_layer_ref: UTF-16 layer name starting with U+0100");
+  return numfailed ();
+}
+
 /* The object_ref vector is reserved from HANDSEED, and grows by whole
    REFS_PER_REALLOC chunks. A HANDSEED which is no multiple of it left no room
    for the refs after it (GH #1526, found with ASAN). */
@@ -8070,6 +8165,7 @@ main (int argc, char *argv[])
   error += test_preR13_dxf_entities ();
   error += test_preR13_dxf_optional_fields ();
   error += test_preR13_dxf_tables ();
+  error += test_utf16_layer_ref ();
   error += test_write_solid_trace_elevation ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();
