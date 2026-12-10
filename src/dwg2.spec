@@ -5577,47 +5577,59 @@ DWG_OBJECT (DATALINK)
   FIELD_BS (path_option, 177); // 1
   FIELD_BL (status_flags, 93); // 0
   FIELD_T (update_status, 304);
-  FIELD_BL (bl94, 94); // 0
+  FIELD_BL (num_deps, 94);
   DXF {
+    HANDLE_VECTOR (deps, num_deps, 4, 330);
     FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
     VALUE_TFF ("CUSTOMDATA", 305);
     VALUE_TFF ("DATAMAP_BEGIN", 1);
   }
+#ifdef IS_DECODER
+  // Some r2007+ DATALINKs end here, at the start of the string stream.
+  // ODA reads them as 90 0.
+  SINCE (R_2007)
+  {
+    size_t strstart = obj->bitsize ? obj->bitsize - 1 : 0;
+    if (obj->has_strings && obj->stringstream_size)
+      {
+        size_t strsize = 16 + (obj->stringstream_size >= 0x8000 ? 16 : 0)
+                         + obj->stringstream_size;
+        strstart = strstart > strsize ? strstart - strsize : 0;
+      }
+    if (bit_position (dat) + 2 > strstart)
+      {
+        _obj->num_customdata = 0;
+        LOG_TRACE ("num_customdata: 0 (no data left) [BL 90]\n");
+      }
+    else
+      FIELD_BL (num_customdata, 90);
+  }
+  else
+#endif
   FIELD_BL (num_customdata, 90);
   REPEAT (num_customdata, customdata, Dwg_DATALINK_customdata)
   REPEAT_BLOCK
       // ACEXCEL_UPDATEOPTIONS, ACEXCEL_CONNECTION_STRING, ACEXCEL_SOURCEDATE
       SUB_FIELD_T (customdata[rcount1], key, 300);
       DXF { VALUE_TFF ("DATAMAP_VALUE", 301); }
-      SUB_FIELD_BL (customdata[rcount1], type, 90);
-      switch (_obj->customdata[rcount1].type)
+      // r2007+ an AcValue, as in TABLECONTENT. Before only type and value.
+      TABLE_value_fields (customdata[rcount1].value)
+      DXF { SINCE (R_2007) { VALUE_TFF ("ACVALUE_END", 304); } }
+#ifndef IS_FREE // free the rest also
+      if (error & DWG_ERR_INVALIDTYPE)
         {
-        case 1:
-          SUB_FIELD_BL (customdata[rcount1], value_bl, 91);
-          break;
-        case 4:
-          SUB_FIELD_T (customdata[rcount1], text, 1);
-          break;
-        case 8:
-          SUB_FIELD_BL (customdata[rcount1], data_size, 92);
-          SUB_FIELD_TF (customdata[rcount1], data, data_size, 310);
-          break;
-        default:
-#ifdef IS_FREE
-          // free the rest also
-          break;
-#else
-          LOG_ERROR ("Unhandled DATALINK.customdata[%d].type %u", (int)rcount1,
-                     _obj->customdata[rcount1].type);
-          DEBUG_HERE_OBJ
-          return DWG_ERR_VALUEOUTOFBOUNDS;
-#endif
+          // the rest cannot be read
+          DECODER { _obj->num_customdata = rcount1 + 1; }
+          JSON_END_REPEAT (customdata);
+          return error;
         }
+#endif
       SET_PARENT_OBJ (customdata[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (customdata)
   DXF { VALUE_TFF ("DATAMAP_END", 309); }
   else {
+    HANDLE_VECTOR (deps, num_deps, 4, 0);
     FIELD_HANDLE (hardowner, DWG_HDL_HARDOWN, 360);
   }
   START_OBJECT_HANDLE_STREAM;

@@ -24,7 +24,8 @@ api_process (dwg_object *obj)
   BITCODE_BS path_option;              /*<! DXF 177  1 */
   BITCODE_BL status_flags;             /*<! DXF 93   0 */
   BITCODE_T update_status;             /*<! DXF 304  */
-  BITCODE_BL i, bl94, num_customdata;  // 94, 90
+  BITCODE_BL i, num_deps, num_customdata; // 94, 90
+  BITCODE_H *deps;                     /*<! DXF 330  */
   Dwg_DATALINK_customdata *customdata;
   BITCODE_H hardowner;                 /*<! DXF 360  */
 
@@ -50,7 +51,19 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, DATALINK, path_option, BS);
   CHK_ENTITY_TYPE (_obj, DATALINK, status_flags, BL);
   CHK_ENTITY_UTF8TEXT (_obj, DATALINK, update_status);
-  CHK_ENTITY_TYPE (_obj, DATALINK, bl94, BL);
+  CHK_ENTITY_TYPE (_obj, DATALINK, num_deps, BL);
+  if (!dwg_dynapi_entity_value (_obj, "DATALINK", "deps", &deps, NULL))
+    fail ("DATALINK.deps");
+  else if (num_deps && !deps)
+    fail ("DATALINK.deps");
+  else
+    for (i = 0; i < num_deps; i++)
+      {
+        if (deps[i] == _obj->deps[i])
+          ok ("DATALINK.deps[%u]: " FORMAT_REF, i, ARGS_REF (deps[i]));
+        else
+          fail ("DATALINK.deps[%u]", i);
+      }
   CHK_ENTITY_TYPE (_obj, DATALINK, num_customdata, BL);
   if (!dwg_dynapi_entity_value (_obj, "DATALINK", "customdata", &customdata,
                                 NULL))
@@ -62,22 +75,53 @@ api_process (dwg_object *obj)
       else
         for (i = 0; i < num_customdata; i++)
           {
+            Dwg_TABLE_value *value = &customdata[i].value;
             CHK_SUBCLASS_UTF8TEXT (customdata[i], DATALINK_customdata, key);
-            CHK_SUBCLASS_TYPE (customdata[i], DATALINK_customdata, type, BL);
-            if (customdata[i].type == 1)
+            if (customdata[i].parent != _obj)
+              fail ("DATALINK.customdata[%u].parent", i);
+            // the AcValue: r2007+ with format_flags, unit_type and strings
+            if (dwg_version >= R_2007)
               {
-                CHK_SUBCLASS_TYPE (customdata[i], DATALINK_customdata,
-                                   value_bl, BL);
+                CHK_SUBCLASS_TYPE (customdata[i].value, TABLE_value,
+                                   format_flags, BL);
+                CHK_SUBCLASS_TYPE (customdata[i].value, TABLE_value,
+                                   unit_type, BL);
+                CHK_SUBCLASS_UTF8TEXT (customdata[i].value, TABLE_value,
+                                       format_string);
+                CHK_SUBCLASS_UTF8TEXT (customdata[i].value, TABLE_value,
+                                       value_string);
               }
-            else if (customdata[i].type == 4)
+            CHK_SUBCLASS_TYPE (customdata[i].value, TABLE_value, data_type,
+                               BL);
+            switch (value->data_type)
               {
-                CHK_SUBCLASS_UTF8TEXT (customdata[i], DATALINK_customdata,
-                                       text);
-              }
-            else if (customdata[i].type == 8)
-              {
-                CHK_SUBCLASS_TYPE (customdata[i], DATALINK_customdata,
+              case 0:
+              case 1:
+                CHK_SUBCLASS_TYPE (customdata[i].value, TABLE_value,
+                                   data_long, BL);
+                break;
+              case 4:
+                if (dwg_version >= R_2007)
+                  {
+                    CHK_SUBCLASS_TYPE (customdata[i].value, TABLE_value,
+                                       data_size, BL);
+                    if (value->data_size && !value->data_date)
+                      fail ("DATALINK.customdata[%u].value.data_date", i);
+                  }
+                else
+                  CHK_SUBCLASS_UTF8TEXT (customdata[i].value, TABLE_value,
+                                         data_string);
+                break;
+              case 8:
+                CHK_SUBCLASS_TYPE (customdata[i].value, TABLE_value,
                                    data_size, BL);
+                if (value->data_size && !value->data_date)
+                  fail ("DATALINK.customdata[%u].value.data_date", i);
+                break;
+              default:
+                fail ("DATALINK.customdata[%u].value.data_type %u", i,
+                      value->data_type);
+                break;
               }
           }
     }

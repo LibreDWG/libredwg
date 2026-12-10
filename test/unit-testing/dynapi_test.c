@@ -52683,21 +52683,6 @@ static int test_DATALINK (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BL bl94;
-    if (dwg_dynapi_entity_value (datalink, "DATALINK", "bl94", &bl94, NULL)
-        && bl94 == datalink->bl94)
-      pass ();
-    else
-      fail ("DATALINK.bl94 [BL] %u != %u", datalink->bl94, bl94);
-    bl94++;
-    if (dwg_dynapi_entity_set_value (datalink, "DATALINK", "bl94", &bl94, 0)
-        && bl94 == datalink->bl94)
-      pass ();
-    else
-      fail ("DATALINK.bl94 [BL] set+1 %u != %u", datalink->bl94, bl94);
-    datalink->bl94--;
-  }
-  {
     BITCODE_BS class_version;
     if (dwg_dynapi_entity_value (datalink, "DATALINK", "class_version", &class_version, NULL)
         && class_version == datalink->class_version)
@@ -52770,6 +52755,16 @@ static int test_DATALINK (const Dwg_Object *obj)
     else
       fail ("DATALINK.day [BS] set+1 %hu != %hu", datalink->day, day);
     datalink->day--;
+  }
+  {
+    BITCODE_H* deps;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (datalink, "DATALINK", "num_deps", &count, NULL)
+        && dwg_dynapi_entity_value (datalink, "DATALINK", "deps", &deps, NULL)
+        && deps == datalink->deps)
+      pass ();
+    else
+      fail ("DATALINK.deps [H*] * %u num_deps", count);
   }
   {
     BITCODE_T description;
@@ -52885,6 +52880,21 @@ static int test_DATALINK (const Dwg_Object *obj)
     else
       fail ("DATALINK.num_customdata [BL] set+1 %u != %u", datalink->num_customdata, num_customdata);
     datalink->num_customdata--;
+  }
+  {
+    BITCODE_BL num_deps;
+    if (dwg_dynapi_entity_value (datalink, "DATALINK", "num_deps", &num_deps, NULL)
+        && num_deps == datalink->num_deps)
+      pass ();
+    else
+      fail ("DATALINK.num_deps [BL] %u != %u", datalink->num_deps, num_deps);
+    num_deps++;
+    if (dwg_dynapi_entity_set_value (datalink, "DATALINK", "num_deps", &num_deps, 0)
+        && num_deps == datalink->num_deps)
+      pass ();
+    else
+      fail ("DATALINK.num_deps [BL] set+1 %u != %u", datalink->num_deps, num_deps);
+    datalink->num_deps--;
   }
   {
     BITCODE_BL option;

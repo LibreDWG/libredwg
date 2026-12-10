@@ -2110,7 +2110,9 @@ decl_dxfb_process_INSERT (ACIDBLOCKREFERENCE)
     type = (unsigned int)obj->fixedtype;
   else
     {
-      type = obj->type;
+      // A class number (>= 500) may equal the enum value of a preR13
+      // entity, e.g. 822 REPEAT. Dispatch it by its fixedtype.
+      type = obj->type >= 500 ? (unsigned int)obj->fixedtype : obj->type;
       if (obj->fixedtype == DWG_TYPE_UNKNOWN_ENT)
         type = DWG_TYPE_UNKNOWN_ENT;
       if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ)
