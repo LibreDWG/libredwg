@@ -2002,6 +2002,25 @@ bit_read_CMC_tests (void)
 }
 
 static void
+bit_read_fixed_tests (void)
+{
+  Bit_Chain bitchain = strtobt ("01010101");
+  BITCODE_RC *dest = (BITCODE_RC *)malloc (1);
+  int result;
+
+  bitchain.byte = bitchain.size; // at the end: a 1-byte read must fail
+  dest[0] = 0xff;
+  result = bit_read_fixed (&bitchain, dest, 1);
+  if (result == 1 && dest[0] == 0 && bitchain.byte == bitchain.size)
+    ok ("bit_read_fixed overflow");
+  else
+    fail ("bit_read_fixed overflow: result=%d dest=%u", result,
+          (unsigned)dest[0]);
+  free (dest);
+  bitfree (&bitchain);
+}
+
+static void
 bit_read_MS_tests (void)
 {
   Bit_Chain bitchain = strtobt ("11111111"
@@ -2323,6 +2342,7 @@ main (int argc, char const *argv[])
   bit_read_BE_tests ();
   bit_write_BE_tests ();
   bit_read_CMC_tests ();
+  bit_read_fixed_tests ();
   bit_read_MS_tests ();
   bit_read_UMC_tests ();
   bit_read_MC_tests ();
