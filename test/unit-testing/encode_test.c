@@ -742,7 +742,7 @@ downconvert_TABLE_test (void)
   Dwg_TableDataColumn cols[3];
   Dwg_TableRow rows[2];
   Dwg_TableCell row0[3], row1[3];
-  Dwg_TableCellContent c00, c11;
+  Dwg_TableCellContent c00, c11, c12;
   Dwg_FormattedTableMerged merged;
   // "ab" with the terminating NUL
   unsigned char ab[6] = { 'a', 0, 'b', 0, 0, 0 };
@@ -757,6 +757,7 @@ downconvert_TABLE_test (void)
   memset (row1, 0, sizeof row1);
   memset (&c00, 0, sizeof c00);
   memset (&c11, 0, sizeof c11);
+  memset (&c12, 0, sizeof c12);
   dwg.header.from_version = R_2013;
   dwg.header.version = R_2013;
   obj.parent = &dwg;
@@ -787,6 +788,23 @@ downconvert_TABLE_test (void)
   c11.value.data_long = 42;
   row1[1].num_cell_contents = 1;
   row1[1].cell_contents = &c11;
+  // inherited rotation and text height, explicit zero rotation
+  row1[1].cellstyle.content_format.property_override_flags = 0x84;
+  row1[1].cellstyle.content_format.rotation = 1.5;
+  row1[1].cellstyle.content_format.text_height = 2.5;
+  c11.content_format.property_override_flags = 0x4;
+  c11.content_format.rotation = 0.0;
+  // inherited text height, rotation-only content override
+  c12.type = 1;
+  c12.value.data_type = 1;
+  c12.value.data_long = 7;
+  row1[2].num_cell_contents = 1;
+  row1[2].cell_contents = &c12;
+  row1[2].cellstyle.property_override_flags = 0x80;
+  row1[2].cellstyle.content_format.text_height = 3.0;
+  c12.content_format.property_override_flags = 0x4;
+  c12.content_format.rotation = 0.75;
+  c12.content_format.text_height = 9.0; // not overridden
   // merge the first row
   merged.top_row = 0;
   merged.left_col = 0;
@@ -827,6 +845,21 @@ downconvert_TABLE_test (void)
   if (table.flag_for_table_value != 0x16)
     fail ("downconvert_TABLE: flag_for_table_value 0x%x",
           (unsigned)table.flag_for_table_value);
+  if (table.cells[4].rotation != 0.0 || table.cells[4].text_height != 2.5
+      || !(table.cells[4].cell_flag_override & 0x20)
+      || table.cells[4].additional_data_flag != 1)
+    fail ("downconvert_TABLE: cell 4 rotation %f text_height %f flag 0x%x",
+          table.cells[4].rotation, table.cells[4].text_height,
+          (unsigned)table.cells[4].cell_flag_override);
+  if (table.cells[5].rotation != 0.75 || table.cells[5].text_height != 3.0
+      || !(table.cells[5].cell_flag_override & 0x20)
+      || table.cells[5].additional_data_flag != 1)
+    fail ("downconvert_TABLE: cell 5 rotation %f text_height %f flag 0x%x",
+          table.cells[5].rotation, table.cells[5].text_height,
+          (unsigned)table.cells[5].cell_flag_override);
+  if (table.cells[3].rotation != 0.0 || table.cells[3].cell_flag_override
+      || table.cells[3].additional_data_flag)
+    fail ("downconvert_TABLE: cell 3 without format");
   // not twice, and free what was made
   downconvert_TABLE (&obj);
   for (unsigned i = 0; i < table.num_cells; i++)

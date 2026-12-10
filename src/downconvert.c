@@ -422,6 +422,23 @@ table_cell_string_value (Dwg_TABLE_Cell *restrict cell)
   free (tu);
 }
 
+// Project the overridden rotation and text height of a R2010+ content
+// format onto a pre-R2010 cell. An explicit rotation of 0 overrides too.
+static void
+table_cell_apply_format (Dwg_TABLE_Cell *restrict cell,
+                         const Dwg_ContentFormat *restrict cf,
+                         const BITCODE_BL flags)
+{
+  if (flags & 0x4)
+    cell->rotation = cf->rotation;
+  if ((flags & 0x80) && cf->text_height > 0.0)
+    {
+      cell->text_height = cf->text_height;
+      cell->cell_flag_override |= 0x20;
+      cell->additional_data_flag = 1;
+    }
+}
+
 // from >2010 to 2000: build the pre-R2010 ACAD_TABLE fields from the
 // R2010+ TABLECONTENT (LinkedTableData).  Column widths, row heights, the
 // cell text (or block, with its attribute texts) of the first content of
@@ -499,9 +516,18 @@ downconvert_TABLE (Dwg_Object *restrict obj)
           Dwg_TABLE_Cell *cell
               = &_obj->cells[(unsigned long)r * tdata->num_cols + c];
           Dwg_TableCellContent *cc;
+          // the cell format first, then the explicit content overrides.
+          // AcCellProperty bits: 0x4 rotation, 0x80 text height
+          table_cell_apply_format (cell, &tc->cellstyle.content_format,
+                                   tc->cellstyle.property_override_flags
+                                       | tc->cellstyle.content_format
+                                             .property_override_flags);
           if (!tc->cell_contents || !tc->num_cell_contents)
             continue;
           cc = &tc->cell_contents[0];
+          table_cell_apply_format (
+              cell, &cc->content_format,
+              cc->content_format.property_override_flags);
           if (cc->type == 4 /* Block */)
             {
               cell->type = 2;
