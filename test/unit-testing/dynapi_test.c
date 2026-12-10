@@ -62387,12 +62387,12 @@ static int test_MTEXTATTRIBUTEOBJECTCONTEXTDATA (const Dwg_Object *obj)
     mtextattributeobjectcontextdata->class_version--;
   }
   {
-    Dwg_Object_SCALE context;
-    if (dwg_dynapi_entity_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "context", &context, NULL)
-        && !memcmp (&context, &mtextattributeobjectcontextdata->context, sizeof (Dwg_Object_SCALE)))
+    Dwg_Object_MTEXTOBJECTCONTEXTDATA mtext;
+    if (dwg_dynapi_entity_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "mtext", &mtext, NULL)
+        && !memcmp (&mtext, &mtextattributeobjectcontextdata->mtext, sizeof (Dwg_Object_MTEXTOBJECTCONTEXTDATA)))
         pass ();
     else
-        fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.context [Dwg_Object_SCALE]");
+        fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.mtext [Dwg_Object_MTEXTOBJECTCONTEXTDATA]");
   }
   {
     BITCODE_B enable_context;

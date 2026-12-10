@@ -4335,28 +4335,50 @@ DWG_ENTITY (SWEPTSURFACE)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+// The context data of a multi-line ATTRIB/ATTDEF: the TEXT part, and with
+// enable_context the complete context data of its embedded MTEXT: its own
+// AcDbObjectContextData, a null owner handle and its scale. No subclass
+// marker of its own in DXF; the embedded data after "101 Embedded Object",
+// as ODA writes it. Before the embedded data two fields, 0 in all objects
+// at hand and not in the DXF; their type is a guess, only their size of 4
+// bits is checked.
 DWG_OBJECT (MTEXTATTRIBUTEOBJECTCONTEXTDATA)
   AcDbAnnotScaleObjectContextData_fields;
   AcDbTextObjectContextData_fields;
-  SUBCLASS (AcDbMTextAttributeObjectContextData);
   FIELD_B (enable_context, 290);
-  // if scale is not 1:1
   if (FIELD_VALUE (enable_context))
     {
-      /*
-      DECODER {
-        dwg_add_object (dwg);
-        _obj->context = &dwg->object[dwg->num_objects - 1];
-        dwg_setup_SCALE (_obj->context);
-      } */
-      DXF { VALUE_TFF ( "Embedded Object", 101 ); }
-      //CALL_SUBCLASS (_obj->context, SCALE, AcDbScale);
-      SUBCLASS (AcDbScale);
-      SUB_FIELD_BS (context, flag, 70); // always 0
-      SUB_FIELD_T (context, name, 300);
-      SUB_FIELD_BD (context, paper_units, 140);
-      SUB_FIELD_BD (context, drawing_units, 141);
-      SUB_FIELD_B (context, is_unit_scale, 290);
+      FIELD_BS (unknown1, 0);
+      FIELD_BS (unknown2, 0);
+      DXF { VALUE_TFF ("Embedded Object", 101); }
+      SUBCLASS (AcDbObjectContextData);
+      SUB_FIELD_BS (mtext, class_version, 70);
+      SUB_FIELD_B (mtext, is_default, 290);
+      SUBCLASS (AcDbAnnotScaleObjectContextData);
+      FIELD_HANDLE (mtext_owner, 4, 0);
+      SUB_FIELD_HANDLE (mtext, scale, 5, 340);
+      SUB_FIELD_BL (mtext, attachment, 70);
+      SUB_FIELD_3BD (mtext, x_axis_dir, 10);
+      SUB_FIELD_3BD (mtext, ins_pt, 11);
+      SUB_FIELD_BD (mtext, rect_width, 40);
+      SUB_FIELD_BD (mtext, rect_height, 41);
+      SUB_FIELD_BD (mtext, extents_width, 42);
+      SUB_FIELD_BD (mtext, extents_height, 43);
+      SUB_FIELD_BL (mtext, column_type, 71);
+      VALUEOUTOFBOUNDS (mtext.column_type, 2);
+      if (FIELD_VALUE (mtext.column_type))
+        {
+          SUB_FIELD_BL (mtext, num_column_heights, 72);
+          SUB_FIELD_BD (mtext, column_width, 44);
+          SUB_FIELD_BD (mtext, gutter, 45);
+          SUB_FIELD_B (mtext, auto_height, 73);
+          SUB_FIELD_B (mtext, flow_reversed, 74);
+          if (!FIELD_VALUE (mtext.auto_height)
+              && FIELD_VALUE (mtext.column_type) == 2)
+            {
+              FIELD_VECTOR (mtext.column_heights, BD, mtext.num_column_heights, 46);
+            }
+        }
     }
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END

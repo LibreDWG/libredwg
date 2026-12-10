@@ -16102,6 +16102,98 @@ dxf_set_context_70 (Dwg_Object *restrict obj, Dxf_Pair *restrict pair)
   return 1;
 }
 
+/* The embedded MTEXT context data of a MTEXTATTRIBUTEOBJECTCONTEXTDATA,
+   after its 101 "Embedded Object": its own AcDbObjectContextData (70, 290)
+   and AcDbAnnotScaleObjectContextData (340, then the MTEXT context body). */
+static int
+dxf_set_mtextattr_embedded (Dwg_Object *restrict obj,
+                            Dxf_Pair *restrict pair,
+                            const char *restrict subclass,
+                            BITCODE_BL *restrict column_idx)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object_MTEXTATTRIBUTEOBJECTCONTEXTDATA *_obj
+      = obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA;
+  Dwg_Object_MTEXTOBJECTCONTEXTDATA *m = &_obj->mtext;
+  if (strEQc (subclass, "AcDbObjectContextData"))
+    {
+      if (pair->code == 70)
+        m->class_version = pair->value.i;
+      else if (pair->code == 290)
+        m->is_default = pair->value.i;
+      else
+        return 0;
+      return 1;
+    }
+  switch (pair->code)
+    {
+    case 340:
+      m->scale = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+      break;
+    case 70:
+      m->attachment = pair->value.l;
+      break;
+    case 10:
+      m->x_axis_dir.x = pair->value.d;
+      break;
+    case 20:
+      m->x_axis_dir.y = pair->value.d;
+      break;
+    case 30:
+      m->x_axis_dir.z = pair->value.d;
+      break;
+    case 11:
+      m->ins_pt.x = pair->value.d;
+      break;
+    case 21:
+      m->ins_pt.y = pair->value.d;
+      break;
+    case 31:
+      m->ins_pt.z = pair->value.d;
+      break;
+    case 40:
+      m->rect_width = pair->value.d;
+      break;
+    case 41:
+      m->rect_height = pair->value.d;
+      break;
+    case 42:
+      m->extents_width = pair->value.d;
+      break;
+    case 43:
+      m->extents_height = pair->value.d;
+      break;
+    case 71:
+      m->column_type = pair->value.l;
+      break;
+    case 72:
+      m->num_column_heights = pair->value.l;
+      break;
+    case 44:
+      m->column_width = pair->value.d;
+      break;
+    case 45:
+      m->gutter = pair->value.d;
+      break;
+    case 73:
+      m->auto_height = pair->value.i;
+      break;
+    case 74:
+      m->flow_reversed = pair->value.i;
+      break;
+    case 46:
+      if (m->num_column_heights > 0 && !m->column_heights)
+        m->column_heights = (BITCODE_BD *)xcalloc (m->num_column_heights,
+                                                   sizeof (BITCODE_BD));
+      if (m->column_heights && *column_idx < m->num_column_heights)
+        m->column_heights[(*column_idx)++] = pair->value.d;
+      break;
+    default:
+      return 0;
+    }
+  return 1;
+}
+
 /* LEADER context body: 70 num_points, num_points x (10,20,30) points,
    11/21/31 x_direction, 290 hookline_dir, 12/22/32 inspt_offset, 13/23/33
    endptproj. No subclass marker of its own in DXF, all under
@@ -17322,6 +17414,18 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         {
           obj->tio.entity->tio.ATTRIB->mtext_type = pair->value.i;
           LOG_TRACE ("ATTRIB.mtext_type = %d [RC 71]\n", pair->value.i);
+          goto next_pair;
+        }
+      // The embedded MTEXT context data of a multi-line attribute's
+      // context data. Not the generic fields.
+      if (in_embedobj
+          && obj->fixedtype == DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA
+          && pair->code != 0 && pair->code != 100 && pair->code != 101
+          && pair->code != 102 && pair->code != 330 && pair->code != 360
+          && pair->code < 1000)
+        {
+          if (dxf_set_mtextattr_embedded (obj, pair, subclass, &column_idx))
+            LOG_TRACE ("%s.mtext.%d\n", obj->name, pair->code);
           goto next_pair;
         }
       // The embedded MTEXT of a multi-line ATTDEF/ATTRIB. Not the generic
@@ -20636,9 +20740,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           else if (obj->fixedtype == DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA
                    && pair->code == 290
-                   && strEQc (subclass, "AcDbMTextAttributeObjectContextData"))
+                   && (strEQc (subclass, "AcDbAnnotScaleObjectContextData")
+                       || strEQc (subclass,
+                                  "AcDbMTextAttributeObjectContextData")))
             {
-              // not the is_default 290 of AcDbObjectContextData
+              // not the is_default 290 of AcDbObjectContextData. ODA writes
+              // it without a subclass marker of its own, older LibreDWG
+              // versions after AcDbMTextAttributeObjectContextData
               obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA
                   ->enable_context = pair->value.i;
               LOG_TRACE ("%s.enable_context = %d [B 290]\n", name,
