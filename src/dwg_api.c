@@ -28522,6 +28522,14 @@ upconv_is_polyline (const Dwg_Object_Type type)
          || type == DWG_TYPE_POLYLINE_MESH || type == DWG_TYPE_POLYLINE_PFACE;
 }
 
+/* The entity types whose sub-entity fields upconv_owners links. */
+static bool
+upconv_is_seq_owner (const Dwg_Object_Type type)
+{
+  return upconv_is_polyline (type) || type == DWG_TYPE_INSERT
+         || type == DWG_TYPE_MINSERT;
+}
+
 /* A POLYLINE, or an INSERT with attributes: the next entities until the
    SEQEND are theirs. */
 static bool
@@ -28655,7 +28663,8 @@ upconv_owners (Dwg_Data *restrict dwg)
                           dwg, ent->ownerhandle->absolute_ref)
                     : NULL;
           const BITCODE_BL seq
-              = o && UPCONV_IS_ENTITY (o) && dwg_obj_has_subentity (o)
+              = o && UPCONV_IS_ENTITY (o)
+                        && upconv_is_seq_owner (o->fixedtype)
                     ? o->index + 1
                     : cur_seq;
           if (!seq)

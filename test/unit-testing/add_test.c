@@ -8593,6 +8593,73 @@ test_dxf_dictionary_no_name (void)
 }
 #endif
 
+#ifndef DISABLE_JSON
+// A pre-R13 JSON drawing written as r2000: the ATTRIB before its owner
+// is linked into the owner's fields by upconv_owners.
+static int
+upconv_json (const char *name, const char *entity)
+{
+  Dwg_Data dwg;
+  Bit_Chain dat;
+  char json[1024];
+  char dwgfile[64];
+  int error;
+  int len = snprintf (
+      json, sizeof (json),
+      "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1009\"},"
+      "\"OBJECTS\":["
+      "{\"object\":\"BLOCK_CONTROL\",\"index\":0,\"type\":48,"
+      "\"handle\":[0,1,1],\"entries\":[[2,1,2],[2,1,3]]},"
+      "{\"object\":\"BLOCK_HEADER\",\"index\":1,\"type\":49,"
+      "\"handle\":[0,1,2],\"name\":\"*MODEL_SPACE\",\"ownerhandle\":[4,1,1]},"
+      "{\"object\":\"BLOCK_HEADER\",\"index\":2,\"type\":49,"
+      "\"handle\":[0,1,3],\"name\":\"*PAPER_SPACE\",\"ownerhandle\":[4,1,1]},"
+      "{\"entity\":\"ATTRIB\",\"index\":3,\"type\":2,\"handle\":[0,1,5],"
+      "\"ownerhandle\":[4,1,6],\"entmode\":2,\"tag\":\"A\","
+      "\"text_value\":\"v\"},"
+      "%s]}",
+      entity);
+
+  failed = 0;
+  memset (&dwg, 0, sizeof (dwg));
+  memset (&dat, 0, sizeof (dat));
+  dat.chain = (unsigned char *)malloc (len + 1);
+  memcpy (dat.chain, json, len + 1);
+  dat.size = len;
+  error = dwg_read_json (&dat, &dwg);
+  free (dat.chain);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("%s: dwg_read_json 0x%x", name, error);
+      dwg_free (&dwg);
+      return numfailed ();
+    }
+  snprintf (dwgfile, sizeof (dwgfile), "%s.dwg", name);
+  dwg.header.version = R_2000;
+  error = dwg_write_file (dwgfile, &dwg);
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("%s: dwg_write_file 0x%x", name, error);
+  else
+    ok ("%s: written as r2000", name);
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
+// An ACIDBLOCKREFERENCE has the layout of an INSERT, not of a MINSERT: it
+// is no owner of ATTRIBs, its col_spacing was freed as the attribs.
+static int
+test_json_upconv_acidblockref_owner (void)
+{
+  char entity[256];
+  snprintf (entity, sizeof (entity),
+            "{\"entity\":\"ACIDBLOCKREFERENCE\",\"index\":4,\"type\":%d,"
+            "\"handle\":[0,1,6],\"entmode\":2,\"col_spacing\":1.5}",
+            (int)DWG_TYPE_ACIDBLOCKREFERENCE);
+  return upconv_json ("upconv_acidblockref", entity);
+}
+#endif
+
 int
 main (int argc, char *argv[])
 {
@@ -8706,6 +8773,7 @@ main (int argc, char *argv[])
   error += test_json_dotted_pointer_keys_struct ();
   error += test_json_dotted_pointer_keys_array ();
   error += test_json_class_types ();
+  error += test_json_upconv_acidblockref_owner ();
   error += test_class_object_type ();
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
