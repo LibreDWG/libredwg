@@ -100,10 +100,18 @@ static struct
 
 #  ifdef _WIN32
 
+/* path is absolute: its dependencies from its own and the system
+   directories, never the current one */
 static void *
 plugin_dlopen (const char *path)
 {
+#    ifdef LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+  return (void *)LoadLibraryExA (path, NULL,
+                                 LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+                                     | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+#    else
   return (void *)LoadLibraryA (path);
+#    endif
 }
 
 static void
@@ -179,9 +187,11 @@ plugin_self (char *path, const size_t size)
 
 #  endif
 
-/* Loads the plugin once, at first beneath this library, then from the
-   library search path. Returns false if it is not installed, or from
-   another libredwg. */
+/* Loads the plugin once, from the directory of this library. A bare name
+   would search the current directory on some systems, so it is only used
+   where the directory of this library is unknown, as without dladdr, and
+   dlopen never searches the current directory for it. Returns false if it
+   is not installed, or from another libredwg. */
 bool
 dwg_plugin_load (const Dwg_Plugin plugin)
 {
@@ -205,8 +215,10 @@ dwg_plugin_load (const Dwg_Plugin plugin)
       memcpy (&path[len], file, flen);
       plugins[plugin].lib = plugin_dlopen (path);
     }
+#  if !defined _WIN32 && !defined __APPLE__ && !defined HAVE_DLADDR
   if (!plugins[plugin].lib)
     plugins[plugin].lib = plugin_dlopen (file);
+#  endif
   if (!plugins[plugin].lib)
     {
       LOG_WARN ("The %s plugin %s is not installed", plugins[plugin].name,
