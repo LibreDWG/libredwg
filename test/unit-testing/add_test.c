@@ -8302,6 +8302,39 @@ test_codepage_wide_ascii_latin1 (void)
   return numfailed ();
 }
 
+#ifndef DISABLE_DXF
+/* A repeated AcDbEvalExpr subclass: the value union of the first one must
+   not be freed as the text of the second. */
+static int
+test_dxf_evalexpr_repeated (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nOBJECTS\n  0\nBLOCKMOVEACTION\n  5\n2B\n330\n0\n"
+        "100\nAcDbEvalExpr\n 90\n1\n 98\n33\n 99\n4\n 70\n40\n"
+        " 40\n2261634.5098039214\n100\nAcDbBlockElement\n"
+        "100\nAcDbEvalExpr\n 90\n1\n 70\n1\n  1\nx\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_BLOCKMOVEACTION);
+  if (!obj)
+    ok ("dxf_evalexpr_repeated: no BLOCKMOVEACTION");
+  else
+    {
+      const Dwg_EvalExpr *ee = &obj->tio.object->tio.BLOCKMOVEACTION->evalexpr;
+      if (ee->value_code != 1 || !ee->value.text1)
+        fail ("dxf_evalexpr_repeated: value_code %d", (int)ee->value_code);
+      else
+        ok ("dxf_evalexpr_repeated: the text of the last AcDbEvalExpr");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+#endif
+
 int
 main (int argc, char *argv[])
 {
@@ -8547,6 +8580,7 @@ main (int argc, char *argv[])
 #ifndef DISABLE_DXF
   error += test_dxf_count_resets ();
   error += test_clip_verts_rect ();
+  error += test_dxf_evalexpr_repeated ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

@@ -12738,8 +12738,8 @@ add_proxy_entity_data (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Object_Entity *ent = obj->tio.entity;
   Dwg_Entity_PROXY_ENTITY *o = ent->tio.PROXY_ENTITY;
   const int gcode = pair->code;
-  const size_t gsize = gcode == 160 ? (size_t)pair->value.rll
-                                    : (size_t)pair->value.u;
+  const size_t gsize
+      = gcode == 160 ? (size_t)pair->value.rll : (size_t)pair->value.u;
   unsigned char *stream = NULL;
   size_t len = 0, cap = 0;
   BITCODE_BL numbits = 0;
@@ -13521,6 +13521,10 @@ add_AcDbEvalExpr (Dwg_Object *restrict obj, char *_obj,
   if (!f1)
     return pair;
   ee = (Dwg_EvalExpr *)&(_obj)[f1->offset];
+  // a repeated AcDbEvalExpr: the previous union member is not ours anymore
+  if (ee->value_code == 1)
+    free (ee->value.text1);
+  memset (&ee->value, 0, sizeof (ee->value));
   ee->parentid = -1;
   ee->value_code = -9999; // none, until a 70 selects the value member
   while (pair && pair->code != 100 && pair->code != 0)
