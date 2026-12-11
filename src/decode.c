@@ -3635,6 +3635,9 @@ read_2004_section_acds (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   bit_chain_set_version (&old_dat, dat);
 
   error |= acds_private (dat, dwg);
+  // an error before the segidx array leaves its count without the array
+  if (!dwg->acds.segidx)
+    dwg->acds.num_segidx = 0;
   // also with a damaged segment, after the data index
   acds_assign_sab (dwg, dat, &dwg->acds);
   error &= ~DWG_ERR_SECTIONNOTFOUND;
