@@ -9552,6 +9552,36 @@ test_json_spatial_index_sizes (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// An AcDs record size never exceeds its data, and a repeated AcDs section
+// does not change num_segidx (CWE-130, CWE-125).
+static int
+test_json_acds_sizes (void)
+{
+  Dwg_Data dwg;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1032\"},"
+        "\"AcDs\":{\"segments\":[{}],"
+        "\"records\":[{\"data\":\"AA\",\"size\":1000000}]},"
+        "\"AcDs\":{\"segidx\":[{},{},{},{}]}}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_acds_sizes: dwg_read_json failed with 0x%x", error);
+  if (dwg.acds.num_records != 1 || !dwg.acds.records
+      || dwg.acds.records[0].size != 1)
+    fail ("json_acds_sizes: record size %u for 1 byte",
+          dwg.acds.records ? (unsigned)dwg.acds.records[0].size : 0U);
+  else if (dwg.acds.num_segidx > 1)
+    fail ("json_acds_sizes: num_segidx %u for 1 segment",
+          (unsigned)dwg.acds.num_segidx);
+  else
+    ok ("json_acds_sizes: record size and num_segidx bounded");
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9690,6 +9720,7 @@ main (int argc, char *argv[])
   error += test_json_internal_keys ();
   error += test_json_ltype_strings_area ();
   error += test_json_spatial_index_sizes ();
+  error += test_json_acds_sizes ();
 #endif
   error += test_names ();
   error += test_api_version ();

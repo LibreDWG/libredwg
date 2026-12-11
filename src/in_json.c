@@ -6435,6 +6435,7 @@ json_AcDs_Records (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   for (int j = 0; j < size; j++)
     {
       int keys;
+      size_t dlen = 0; // the decoded data length
       Dwg_AcDs_Record *_obj = &o->records[j];
       tokens->index++;
       JSON_TOKENS_CHECK_OVERFLOW_ERR
@@ -6465,6 +6466,7 @@ json_AcDs_Records (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           else if (strEQc (key, "data"))
             {
               size_t len;
+              free (_obj->data); // a repeated key
               _obj->data = json_binary (dat, tokens, key, &len);
               JSON_TOKENS_CHECK_OVERFLOW_ERR
               if (len > 0xffffffffUL)
@@ -6477,6 +6479,7 @@ json_AcDs_Records (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                   _obj->size = len & 0xffffffff;
                 }
               LOG_TRACE ("data: %" PRIuSIZE " bytes\n", len);
+              dlen = _obj->data ? len : 0;
             }
           else
             {
@@ -6484,6 +6487,13 @@ json_AcDs_Records (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               json_advance_unknown (dat, tokens, t->type, 0);
             }
           // clang-format on
+        }
+      // a size key after the data: never more than the data (CWE-130)
+      if (_obj->size > dlen)
+        {
+          LOG_ERROR ("%s.size %u > data length %" PRIuSIZE, section,
+                     _obj->size, dlen);
+          _obj->size = (BITCODE_RL)dlen;
         }
       tokens->index--;
     }
@@ -6501,6 +6511,13 @@ json_AcDs (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   int error = 0;
   int size;
   BITCODE_RL seglen = 0;
+  // num_segidx counts the segidx and segments of one section only
+  if (_obj->segidx || _obj->segments || _obj->records)
+    {
+      LOG_ERROR ("Repeated %s section ignored", section);
+      json_advance_unknown (dat, tokens, t->type, 0);
+      return DWG_ERR_INVALIDTYPE;
+    }
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
