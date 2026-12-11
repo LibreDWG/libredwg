@@ -2847,6 +2847,14 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
   LOG_INSANE ("-search %s key %s: %s %.*s\n", name, key, t_typename[t->type],
               t->end - t->start, &dat->chain[t->start]);
   JSON_TOKENS_CHECK_OVERFLOW_ERR;
+  // internal bookkeeping fields, as __iterator, are never imported
+  if (key[0] == '_' && key[1] == '_')
+    {
+      LOG_ERROR ("%s.%s: internal field, ignored", name, key);
+      json_advance_unknown (dat, tokens, t->type, 0);
+      JSON_TOKENS_CHECK_OVERFLOW_ERR;
+      return 1; // found
+    }
   if (!json_union_key_ok (obj, _obj, name, key))
     {
       LOG_ERROR ("%s.%s not selected by its union selector, ignored", name,

@@ -9455,6 +9455,33 @@ test_json_invalid_hex (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// Internal bookkeeping fields such as __iterator are not imported.
+static int
+test_json_internal_keys (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"LINE\",\"index\":0,\"type\":19,"
+        "\"handle\":[0,1,20],\"__iterator\":4000000000}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_internal_keys: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_LINE);
+  if (!obj)
+    fail ("json_internal_keys: no LINE");
+  else if (obj->tio.entity->__iterator)
+    fail ("json_internal_keys: __iterator imported");
+  else
+    ok ("json_internal_keys: __iterator ignored");
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9590,6 +9617,7 @@ main (int argc, char *argv[])
   error += test_json_3dsolid_sab_blocks ();
   error += test_json_fixed_matrix ();
   error += test_json_invalid_hex ();
+  error += test_json_internal_keys ();
 #endif
   error += test_names ();
   error += test_api_version ();
