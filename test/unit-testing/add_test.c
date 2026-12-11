@@ -8401,6 +8401,44 @@ test_dxf_hatch_boundary_repeated (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+/* The breaks of the 2nd MULTILEADER leader node start at 0. */
+static int
+test_dxf_mleader_breaks (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nMULTILEADER\n  5\n2A\n  8\n0\n100\nAcDbEntity\n"
+        "100\nAcDbMLeader\n270\n2\n300\nCONTEXT_DATA{\n 40\n1.0\n"
+        "290\n0\n296\n0\n302\nLEADER{\n"
+        "290\n1\n291\n0\n 10\n1.0\n 20\n1.0\n 30\n0.0\n"
+        " 11\n2.0\n 21\n2.0\n 31\n0.0\n 12\n3.0\n 22\n3.0\n 32\n0.0\n"
+        "290\n1\n291\n0\n 10\n1.0\n 20\n1.0\n 30\n0.0\n"
+        " 11\n4.0\n 21\n4.0\n 31\n0.0\n 12\n5.0\n 22\n5.0\n 32\n0.0\n"
+        "303\n}\n301\n}\n  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_MULTILEADER);
+  if (!obj)
+    fail ("dxf_mleader_breaks: no MULTILEADER");
+  else
+    {
+      Dwg_MLEADER_AnnotContext *ctx = &obj->tio.entity->tio.MULTILEADER->ctx;
+      if (ctx->num_leaders != 2 || !ctx->leaders)
+        fail ("dxf_mleader_breaks: %u leaders", ctx->num_leaders);
+      else if (ctx->leaders[1].num_breaks != 1
+               || ctx->leaders[1].breaks[0].start.x != 4.0)
+        fail ("dxf_mleader_breaks: leaders[1].num_breaks %u",
+              ctx->leaders[1].num_breaks);
+      else
+        ok ("dxf_mleader_breaks: one break per leader");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -8651,6 +8689,7 @@ main (int argc, char *argv[])
   error += test_dxf_evalexpr_repeated ();
   error += test_dxf_breakdata_repeated ();
   error += test_dxf_hatch_boundary_repeated ();
+  error += test_dxf_mleader_breaks ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

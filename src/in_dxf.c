@@ -5442,6 +5442,7 @@ add_MULTILEADER_leaders (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               if (!ctx->leaders)
                 return NULL;
               memset (&ctx->leaders[i], 0, sizeof (Dwg_LEADER_Node));
+              j = -1; // the breaks of this leader node
               ctx->leaders[i].has_lastleaderlinepoint = pair->value.i;
               LOG_TRACE (
                   "%s.ctx.leaders[%d].has_lastleaderlinepoint = %d [B %d]\n",
@@ -5495,12 +5496,17 @@ add_MULTILEADER_leaders (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                 }
               else
                 {
-                  j++;
+                  Dwg_LEADER_Break *breaks;
+                  j = (int)lnode->num_breaks;
+                  breaks = (Dwg_LEADER_Break *)realloc (
+                      lnode->breaks, (j + 1) * sizeof (Dwg_LEADER_Break));
+                  if (!breaks)
+                    return NULL;
+                  lnode->breaks = breaks;
+                  memset (&breaks[j], 0, sizeof (Dwg_LEADER_Break));
                   lnode->num_breaks = j + 1;
                   LOG_TRACE ("%s.leaders[%d].num_breaks = %d\n", obj->name, i,
                              j + 1);
-                  lnode->breaks = (Dwg_LEADER_Break *)realloc (
-                      lnode->breaks, (j + 1) * sizeof (Dwg_LEADER_Break));
                   lnode->breaks[j].start.x = pair->value.d;
                   LOG_TRACE (
                       "%s.ctx.leaders[%d].breaks[%d].start.x = %f [3BD %d]\n",
