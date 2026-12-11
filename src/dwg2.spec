@@ -681,7 +681,18 @@ DWG_ENTITY (TABLE)
     VALUEOUTOFBOUNDS (num_rows, 5000)
     FIELD_VECTOR (col_widths, BD, num_cols, 142);
     FIELD_VECTOR (row_heights, BD, num_rows, 141);
-    FIELD_VALUE (num_cells) = (unsigned long)FIELD_VALUE (num_rows) * FIELD_VALUE (num_cols);
+    // Only the decoder derives the count. All other backends walk the cells
+    // which were really allocated, num_rows * num_cols may be larger.
+    DECODER {
+      // a cell needs at least 18 bits (BS RC B B BL BL BD)
+      if ((int64_t)_obj->num_rows * _obj->num_cols * 18 > AVAIL_BITS (dat))
+        {
+          LOG_ERROR ("Invalid TABLE num_rows %u * num_cols %u",
+                     (unsigned)_obj->num_rows, (unsigned)_obj->num_cols);
+          return DWG_ERR_VALUEOUTOFBOUNDS;
+        }
+      FIELD_VALUE (num_cells) = (BITCODE_BL)FIELD_VALUE (num_rows) * FIELD_VALUE (num_cols);
+    }
     #define cell cells[rcount1]
     REPEAT_C (num_cells, cells, Dwg_TABLE_Cell)
     REPEAT_BLOCK

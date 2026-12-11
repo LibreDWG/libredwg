@@ -7756,6 +7756,108 @@ test_pointcloud_clippings (void)
     ok ("pointcloud_clippings: a rect clipping counts its own verts");
   return numfailed ();
 }
+
+// Writes dwg with the writer to a temp. file and returns its content
+// (malloc'ed, NUL-terminated) and size, or NULL.
+static char *
+write_to_mem (Dwg_Data *dwg, const char kind, size_t *sizep)
+{
+  Bit_Chain dat = { 0 };
+  char *buf;
+  long size;
+  const int lvl = loglevel;
+  dat.fh = tmpfile ();
+  if (!dat.fh)
+    return NULL;
+  dat.version = dwg->header.version;
+  dat.from_version = dwg->header.from_version;
+  dat.codepage = dwg->header.codepage;
+  dat.opts = dwg->opts;
+  if (kind == 'j')
+    dwg_write_json_dat (&dat, dwg);
+#  ifndef DISABLE_DXF
+  else if (kind == 'd')
+    dwg_write_dxf (&dat, dwg);
+  else if (kind == 'b')
+    dwg_write_dxfb (&dat, dwg);
+#  endif
+  loglevel = lvl;
+  fflush (dat.fh);
+  size = ftell (dat.fh);
+  buf = size >= 0 ? (char *)malloc ((size_t)size + 1) : NULL;
+  if (buf)
+    {
+      rewind (dat.fh);
+      size = (long)fread (buf, 1, (size_t)size, dat.fh);
+      buf[size] = '\0';
+      *sizep = (size_t)size;
+    }
+  fclose (dat.fh);
+  return buf;
+}
+
+static int
+count_mem (const char *buf, const size_t size, const char *needle,
+           const size_t len)
+{
+  int n = 0;
+  size_t i;
+  for (i = 0; i + len <= size; i++)
+    if (!memcmp (&buf[i], needle, len))
+      n++;
+  return n;
+}
+
+/* The pre-R2010 TABLE writers and free walk the allocated cells, not
+   num_rows * num_cols. */
+static int
+test_json_table_cells (void)
+{
+  Dwg_Data dwg;
+  char json[2048];
+  char *out;
+  size_t size = 0;
+  int error, i, n;
+  failed = 0;
+  n = snprintf (json, sizeof (json),
+                "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":"
+                "\"AC1015\"},"
+                "\"CLASSES\":[{\"number\":500,\"dxfname\":\"ACAD_TABLE\","
+                "\"cppname\":\"AcDbTable\",\"appname\":\"ObjectDBX "
+                "Classes\",\"item_class_id\":498}],"
+                "\"OBJECTS\":[{\"entity\":\"TABLE\",\"index\":0,"
+                "\"type\":500,\"handle\":[0,1,32],\"cells\":[{}],"
+                "\"col_widths\":[0.0");
+  for (i = 1; i < 40; i++)
+    n += snprintf (&json[n], sizeof (json) - n, ",0.0");
+  n += snprintf (&json[n], sizeof (json) - n, "],\"row_heights\":[0.0");
+  for (i = 1; i < 40; i++)
+    n += snprintf (&json[n], sizeof (json) - n, ",0.0");
+  n += snprintf (&json[n], sizeof (json) - n, "]}]}");
+  error = read_json_string (&dwg, json, (size_t)n);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_table_cells: dwg_read_json 0x%x", error);
+  else
+    {
+      out = write_to_mem (&dwg, 'j', &size);
+      if (!out)
+        fail ("json_table_cells: no JSON");
+      else if ((n = count_mem (out, size, "\"is_autofit_flag\"",
+                               strlen ("\"is_autofit_flag\"")))
+               != 1)
+        fail ("json_table_cells: %d cells written, 1 allocated", n);
+      else
+        ok ("json_table_cells: 1 cell written");
+      free (out);
+#  ifndef DISABLE_DXF
+      out = write_to_mem (&dwg, 'd', &size);
+      free (out);
+#  endif
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 #endif
 
 #ifndef DISABLE_DXF
@@ -9037,6 +9139,7 @@ main (int argc, char *argv[])
 #ifndef DISABLE_JSON
   error += test_json_sab_size ();
   error += test_json_union_selectors ();
+  error += test_json_table_cells ();
   error += test_json_dotted_pointer_keys_struct ();
   error += test_json_dotted_pointer_keys_array ();
   error += test_json_class_types ();

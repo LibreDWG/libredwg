@@ -1682,7 +1682,14 @@
 // unchecked with var. times
 #define _REPEAT_C(times, name, type, idx)                                     \
   if (_obj->times > 0)                                                        \
-    _obj->name = (type *)calloc (_obj->times, sizeof (type));                 \
+    {                                                                         \
+      _obj->name = (type *)calloc (_obj->times, sizeof (type));               \
+      if (!_obj->name)                                                        \
+        {                                                                     \
+          _obj->times = 0;                                                    \
+          return DWG_ERR_OUTOFMEM;                                            \
+        }                                                                     \
+    }                                                                         \
   for (rcount##idx = 0; rcount##idx < (BITCODE_BL)_obj->times; rcount##idx++)
 // unchecked with constant times
 #define _REPEAT_CN(times, name, type, idx)                                    \
