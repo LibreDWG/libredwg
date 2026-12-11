@@ -8720,6 +8720,56 @@ test_encrypt_SAT1_short_text (void)
   return numfailed ();
 }
 
+/* An r2000 VERTEX chain whose next_entity points back via the array
+   fallback must not hang get_next_owned_entity. */
+static int
+test_owned_entity_vertex_cycle (void)
+{
+  const dwg_point_2d pts[] = { { 1, 2 }, { 3, 4 } };
+  const dwg_point_3d p0 = { 0, 0, 0 }, p1 = { 1, 1, 0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *hdr = dwg_model_space_object (dwg);
+  Dwg_Object_BLOCK_HEADER *ms = hdr->tio.object->tio.BLOCK_HEADER;
+  Dwg_Object *l1, *a = NULL, *b, *l2;
+  BITCODE_BL i;
+
+  failed = 0;
+  dwg_add_LINE (ms, &p0, &p1);
+  dwg_add_POLYLINE_2D (ms, 2, pts);
+  dwg_add_LINE (ms, &p1, &p0);
+  hdr = dwg_model_space_object (dwg);
+  ms = hdr->tio.object->tio.BLOCK_HEADER;
+  for (i = 0; i < dwg->num_objects; i++)
+    if (dwg->object[i].fixedtype == DWG_TYPE_POLYLINE_2D)
+      {
+        a = &dwg->object[i + 1];
+        break;
+      }
+  if (!a)
+    {
+      fail ("owned_entity_vertex_cycle: no POLYLINE_2D");
+      return numfailed ();
+    }
+  l1 = a - 2;
+  b = a + 1;
+  l2 = &dwg->object[dwg->num_objects - 1];
+  l1->tio.entity->next_entity
+      = dwg_add_handleref (dwg, 4, a->handle.value, NULL);
+  a->tio.entity->next_entity = NULL;
+  b->tio.entity->next_entity
+      = dwg_add_handleref (dwg, 4, a->handle.value, NULL);
+  ms->last_entity = dwg_add_handleref (dwg, 4, l2->handle.value, NULL);
+  ms->num_owned = 3;
+  get_first_owned_entity (hdr);
+  if (get_next_owned_entity (hdr, l1) != NULL)
+    fail ("owned_entity_vertex_cycle: expected NULL");
+  else
+    ok ("owned_entity_vertex_cycle");
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -8982,6 +9032,7 @@ main (int argc, char *argv[])
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();
   error += test_codepage_wide_ascii_latin1 ();
+  error += test_owned_entity_vertex_cycle ();
 
   return error;
 }

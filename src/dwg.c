@@ -1790,7 +1790,7 @@ get_next_owned_entity (const Dwg_Object *restrict hdr,
   if (R_13b1 <= version && version <= R_2000)
     {
       Dwg_Object *obj;
-      BITCODE_BL max_steps;
+      BITCODE_BL max_steps, steps = 0;
       if (_hdr->last_entity == NULL || current == _hdr->last_entity->obj)
         return NULL;
       /* Cycle detection: __iterator was reset in get_first_owned_entity */
@@ -1813,6 +1813,16 @@ get_next_owned_entity (const Dwg_Object *restrict hdr,
                  || obj->fixedtype == DWG_TYPE_VERTEX_PFACE
                  || obj->fixedtype == DWG_TYPE_VERTEX_PFACE_FACE))
         {
+          /* A VERTEX/ATTRIB cycle via the array fallback is not counted by
+             __iterator: bound the skip loop by the number of objects. */
+          if (++steps > dwg->num_objects)
+            {
+              LOG_WARN (
+                  "Cycle in entity link chain for BLOCK_HEADER " FORMAT_HV
+                  "\n",
+                  hdr->handle.value);
+              return NULL;
+            }
           if (obj
               == _hdr->last_entity->obj) // stop before skipping last_entity
             return obj;
