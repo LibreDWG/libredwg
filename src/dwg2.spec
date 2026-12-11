@@ -3084,9 +3084,14 @@ DWG_SUBCLASS_DECL (MATERIAL, Texture_diffusemap);
           REPEAT_BLOCK                                                        \
             _obj->gentextures[rcount1].material = _obj;                       \
             SUB_FIELD_T (gentextures[rcount1], genprocname, 300);             \
-            LOG_WARN ("recursive MATERIAL.gentextures");                      \
-            CALL_SUBCLASS (_obj->gentextures[rcount1].material, MATERIAL,     \
-                           Texture_diffusemap);                               \
+            /* The texture is read into the same MATERIAL. Only the decoder */ \
+            /* recurses, the others would re-enter this case forever. */      \
+            DECODER                                                           \
+            {                                                                 \
+              LOG_WARN ("recursive MATERIAL.gentextures");                    \
+              CALL_SUBCLASS (_obj->gentextures[rcount1].material, MATERIAL,   \
+                             Texture_diffusemap);                             \
+            }                                                                 \
             SET_PARENT_OBJ (gentextures[rcount1]);                            \
           END_REPEAT_BLOCK                                                    \
           END_REPEAT (gentextures)                                            \

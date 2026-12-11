@@ -7858,6 +7858,45 @@ test_json_table_cells (void)
   return numfailed ();
 }
 
+/* A procedural MATERIAL texture list refers to its own MATERIAL. Only the
+   decoder may recurse into it. */
+static int
+test_json_material_gentextures (void)
+{
+  Dwg_Data dwg;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"CLASSES\":[{\"number\":500,\"dxfname\":\"MATERIAL\",\"cppname\":"
+        "\"AcDbMaterial\",\"appname\":\"ObjectDBX "
+        "Classes\",\"item_class_id\":499}],"
+        "\"OBJECTS\":[{\"object\":\"MATERIAL\",\"index\":0,\"type\":500,"
+        "\"handle\":[0,1,32],\"name\":\"m\","
+        "\"diffusemap\":{\"source\":2,\"texturemode\":2},"
+        "\"genproctype\":6,\"gentextures\":[{\"genprocname\":\"g\"}]}]}";
+  char *out;
+  size_t size = 0;
+  int error, n;
+  failed = 0;
+  error = read_json_string (&dwg, json, sizeof (json) - 1);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_material_gentextures: dwg_read_json 0x%x", error);
+  else
+    {
+      out = write_to_mem (&dwg, 'j', &size);
+      if (!out)
+        fail ("json_material_gentextures: no JSON");
+      else if ((n = count_mem (out, size, "\"genprocname\"",
+                               strlen ("\"genprocname\"")))
+               != 1)
+        fail ("json_material_gentextures: %d genprocname", n);
+      else
+        ok ("json_material_gentextures: 1 genprocname");
+      free (out);
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 #endif
 
 #ifndef DISABLE_DXF
@@ -9140,6 +9179,7 @@ main (int argc, char *argv[])
   error += test_json_sab_size ();
   error += test_json_union_selectors ();
   error += test_json_table_cells ();
+  error += test_json_material_gentextures ();
   error += test_json_dotted_pointer_keys_struct ();
   error += test_json_dotted_pointer_keys_array ();
   error += test_json_class_types ();
