@@ -464,11 +464,9 @@ dwg_print_object (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 
   if (!obj || !obj->parent)
     return DWG_ERR_INTERNALERROR;
-  // A class number (>= 500) may equal the enum value of a preR13 entity,
-  // e.g. 822 REPEAT. Dispatch it by its fixedtype.
-  type = (dat->version < R_13b1 || obj->type >= 500)
-             ? (unsigned int)obj->fixedtype
-             : obj->type;
+  // Dispatch by the fixedtype, which selects the struct. The type of a
+  // pre-R13 entity is its r11 type, and of a class its number.
+  type = (unsigned int)obj->fixedtype;
   // Bit_Chain * dat = (Bit_Chain *)obj->parent->bit_chain;
   // Bit_Chain *hdl_dat = dat;
   switch (type)

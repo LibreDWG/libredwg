@@ -9197,6 +9197,73 @@ test_dxf_leader_no_points (void)
     }
   return numfailed ();
 }
+
+/* The writers select the struct of an object by its fixedtype. The type of
+   an imported pre-R13 entity may name another one: a POINT with the type
+   of a BLOCK as the block_entity of a BLOCK_HEADER. */
+static int
+test_dxf_block_entity_fixedtype (void)
+{
+  const dwg_point_3d pt = { 1.0, 2.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object_BLOCK_HEADER *hdr = NULL;
+  Dwg_Entity_POINT *point = NULL;
+  Dwg_Object *obj = NULL;
+  int error, k, names = 0;
+  const int lvl = loglevel;
+
+  failed = 0;
+  if (dwg)
+    hdr = dwg_add_BLOCK_HEADER (dwg, "BLK");
+  if (hdr)
+    {
+      dwg_add_BLOCK (hdr, "BLK");
+      point = dwg_add_POINT (hdr, &pt);
+      dwg_add_ENDBLK (hdr);
+    }
+  if (point)
+    obj = dwg_ent_generic_to_object (point, &error);
+  if (!obj)
+    fail ("dxf_block_entity_fixedtype: cannot create the block");
+  else
+    {
+      for (k = 0; k < 2; k++)
+        {
+          Bit_Chain dat = { 0 };
+          char line[128];
+          obj->type = DWG_TYPE_BLOCK;
+          hdr->block_entity
+              = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+          dat.fh = tmpfile ();
+          if (!dat.fh)
+            {
+              fail ("dxf_block_entity_fixedtype: tmpfile");
+              break;
+            }
+          dat.version = dat.from_version = R_2000;
+          dat.opts = dwg->opts;
+          error = k ? dwg_write_dxfb (&dat, dwg) : dwg_write_dxf (&dat, dwg);
+          loglevel = lvl;
+          rewind (dat.fh);
+          names = 0;
+          while (fgets (line, sizeof (line), dat.fh))
+            if (!k && !strncmp (line, "BLK", 3))
+              names++;
+          fclose (dat.fh);
+          if (error >= DWG_ERR_CRITICAL || (!k && !names))
+            fail ("dxf_block_entity_fixedtype: %s error 0x%x, %d names",
+                  k ? "DXFB" : "DXF", error, names);
+          else
+            ok ("dxf_block_entity_fixedtype: %s", k ? "DXFB" : "DXF");
+        }
+    }
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  return numfailed ();
+}
 #endif
 
 #ifndef DISABLE_JSON
@@ -9896,6 +9963,7 @@ main (int argc, char *argv[])
   error += test_dxf_ole2frame_empty ();
   error += test_dxf_dictionary_no_name ();
   error += test_dxf_leader_no_points ();
+  error += test_dxf_block_entity_fixedtype ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

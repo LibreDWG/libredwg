@@ -1158,17 +1158,17 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
           ;                                                                   \
         else if (obj->type >= 500 && obj->dxfname)                            \
           fprintf (dat->fh, "  0\r\n%s\r\n", obj->dxfname);                   \
-        else if (obj->type == DWG_TYPE_PLACEHOLDER)                           \
+        else if (obj->fixedtype == DWG_TYPE_PLACEHOLDER)                      \
           RECORD (ACDBPLACEHOLDER);                                           \
         else if (obj->fixedtype == DWG_TYPE_PROXY_OBJECT)                     \
           RECORD (ACAD_PROXY_OBJECT);                                         \
-        else if (obj->type != DWG_TYPE_BLOCK_HEADER)                          \
+        else if (obj->fixedtype != DWG_TYPE_BLOCK_HEADER)                     \
           RECORD (token);                                                     \
                                                                               \
         SINCE (R_13b1)                                                        \
         {                                                                     \
           BITCODE_BL vcount;                                                  \
-          const int dxf = obj->type == DWG_TYPE_DIMSTYLE ? 105 : 5;           \
+          const int dxf = obj->fixedtype == DWG_TYPE_DIMSTYLE ? 105 : 5;      \
           if (!obj->handle.value)                                             \
             dxf_fixup_zero_handle (obj);                                      \
           VALUE_H (obj->handle.value, dxf);                                   \
@@ -2292,7 +2292,9 @@ dxf_cvt_blockname (Bit_Chain *restrict dat, const BITCODE_T restrict s,
     {                                                                         \
       Dwg_Object *blk = dwg_ref_object (                                      \
           dwg, ((Dwg_Object_BLOCK_HEADER *)_obj)->block_entity);              \
-      if (blk && blk->type == DWG_TYPE_BLOCK)                                 \
+      /* a pre-R13 BLOCK has no numbered name, as *D1 */                      \
+      if (blk && blk->fixedtype == DWG_TYPE_BLOCK                             \
+          && dat->from_version >= R_13b1)                                     \
         {                                                                     \
           Dwg_Entity_BLOCK *_blk = blk->tio.entity->tio.BLOCK;                \
           VALUE_T (_blk->name, 2)                                             \
@@ -3719,25 +3721,15 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
   if (!obj || !obj->parent)
     return DWG_ERR_INTERNALERROR;
   minimal = obj->parent->opts & DWG_OPTS_MINIMAL;
-  if (dat->version < R_13b1
-      || (dat->from_version < R_13b1
-          && obj->supertype == DWG_SUPERTYPE_ENTITY))
-    {
-      type = (unsigned int)obj->fixedtype;
-      if (obj->type > 127)
-        // don't convert deleted entities to DXF
-        type = DWG_TYPE_UNUSED;
-    }
-  else
-    {
-      // A class number (>= 500) may equal the enum value of a preR13
-      // entity, e.g. 822 REPEAT. Dispatch it by its fixedtype.
-      type = obj->type >= 500 ? (unsigned int)obj->fixedtype : obj->type;
-      if (obj->fixedtype == DWG_TYPE_UNKNOWN_ENT)
-        type = DWG_TYPE_UNKNOWN_ENT;
-      if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ)
-        type = DWG_TYPE_UNKNOWN_OBJ;
-    }
+  // Dispatch by the fixedtype, which selects the struct. The type of a
+  // pre-R13 entity is its r11 type, and of a class its number.
+  type = (unsigned int)obj->fixedtype;
+  if ((dat->version < R_13b1
+       || (dat->from_version < R_13b1
+           && obj->supertype == DWG_SUPERTYPE_ENTITY))
+      && obj->type > 127)
+    // don't convert deleted entities to DXF
+    type = DWG_TYPE_UNUSED;
   // A pre-R13 DXF has only the entities of that time. The MTEXT was
   // converted to TEXT by downconvert_MTEXT().
   if (dat->version < R_13b1 && dat->from_version >= R_13b1
@@ -4237,7 +4229,7 @@ dxf_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         if (!_ctrl->entries[i])                                               \
           continue;                                                           \
         obj = dwg_ref_object (dwg, _ctrl->entries[i]);                        \
-        if (obj && obj->type == DWG_TYPE_##name)                              \
+        if (obj && obj->fixedtype == DWG_TYPE_##name)                         \
           _ctrl->num_entries++;                                               \
       }                                                                       \
     if (_ctrl->num_entries != num_entries)                                    \
@@ -4286,7 +4278,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_VPORT)
+            if (obj && obj->fixedtype == DWG_TYPE_VPORT)
               {
                 // reordered in the DXF: 2,70,10,11,12,13,14,15,16,...
                 // special-cased in the spec
@@ -4313,12 +4305,12 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
           // first the 2 builtin ltypes: ByBlock, ByLayer, which don't count
           // for num_entries
           if ((obj = dwg_ref_object (dwg, dwg->header_vars.LTYPE_BYBLOCK))
-              && obj->type == DWG_TYPE_LTYPE)
+              && obj->fixedtype == DWG_TYPE_LTYPE)
             {
               error |= dwg_dxf_LTYPE (dat, obj);
             }
           if ((obj = dwg_ref_object (dwg, dwg->header_vars.LTYPE_BYLAYER))
-              && obj->type == DWG_TYPE_LTYPE)
+              && obj->fixedtype == DWG_TYPE_LTYPE)
             {
               error |= dwg_dxf_LTYPE (dat, obj);
             }
@@ -4331,7 +4323,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_LTYPE)
+            if (obj && obj->fixedtype == DWG_TYPE_LTYPE)
               {
                 error |= dwg_dxf_LTYPE (dat, obj);
               }
@@ -4357,7 +4349,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_LAYER)
+            if (obj && obj->fixedtype == DWG_TYPE_LAYER)
               error |= dwg_dxf_LAYER (dat, obj);
             // else if (obj && obj->type == DWG_TYPE_DICTIONARY)
             //  error |= dwg_dxf_DICTIONARY(dat, obj);
@@ -4381,7 +4373,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries || !_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_STYLE)
+            if (obj && obj->fixedtype == DWG_TYPE_STYLE)
               {
                 Dwg_Object_STYLE *_style = obj->tio.object->tio.STYLE;
                 if (_style->name && bit_empty_T (_style->name))
@@ -4397,7 +4389,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_STYLE)
+            if (obj && obj->fixedtype == DWG_TYPE_STYLE)
               {
                 Dwg_Object_STYLE *_style = obj->tio.object->tio.STYLE;
                 if (_style->name && bit_empty_T (_style->name))
@@ -4426,7 +4418,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_VIEW)
+            if (obj && obj->fixedtype == DWG_TYPE_VIEW)
               error |= dwg_dxf_VIEW (dat, obj);
           }
         ENDTAB ();
@@ -4451,7 +4443,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_UCS)
+            if (obj && obj->fixedtype == DWG_TYPE_UCS)
               {
                 error |= dwg_dxf_UCS (dat, obj);
               }
@@ -4478,7 +4470,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_APPID)
+            if (obj && obj->fixedtype == DWG_TYPE_APPID)
               {
                 error |= dwg_dxf_APPID (dat, obj);
               }
@@ -4507,7 +4499,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             if (!_ctrl->entries[i])
               continue;
             obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-            if (obj && obj->type == DWG_TYPE_DIMSTYLE)
+            if (obj && obj->fixedtype == DWG_TYPE_DIMSTYLE)
               {
                 error |= dwg_dxf_DIMSTYLE (dat, obj);
               }
@@ -4536,7 +4528,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
                 if (!_ctrl->entries[i])
                   continue;
                 obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-                if (obj && obj->type == DWG_TYPE_VX_TABLE_RECORD)
+                if (obj && obj->fixedtype == DWG_TYPE_VX_TABLE_RECORD)
                   {
                     error |= dwg_dxf_VX_TABLE_RECORD (dat, obj);
                   }
@@ -4574,7 +4566,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       {
         Dwg_Object *hdr = &dwg->object[i];
         if (hdr && hdr->supertype == DWG_SUPERTYPE_OBJECT
-            && hdr->type == DWG_TYPE_BLOCK_HEADER)
+            && hdr->fixedtype == DWG_TYPE_BLOCK_HEADER)
           {
             // not necessarily in the same order as DXF, but exhaustive
             RECORD (BLOCK_RECORD);
@@ -4603,7 +4595,7 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         if (!_ctrl->entries[i])
           continue;
         obj = dwg_ref_object (dwg, _ctrl->entries[i]);
-        if (obj && obj->type == DWG_TYPE_BLOCK_HEADER && obj != mspace
+        if (obj && obj->fixedtype == DWG_TYPE_BLOCK_HEADER && obj != mspace
             && obj != pspace)
           {
             RECORD (BLOCK_RECORD);
@@ -4826,7 +4818,7 @@ dxf_blocks_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     {
       const Dwg_Object *restrict obj = &dwg->object[i];
       if (obj->supertype == DWG_SUPERTYPE_OBJECT
-          && obj->type == DWG_TYPE_BLOCK_HEADER)
+          && obj->fixedtype == DWG_TYPE_BLOCK_HEADER)
         {
           // skip *MODEL_SPACE before r11
           if (dat->version < R_11 && obj == mspace)
@@ -5018,7 +5010,8 @@ dxf_objects_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       // LAYOUTPRINTCONFIG is an entity class without a block, written
       // as OBJECT
       if ((obj->supertype == DWG_SUPERTYPE_OBJECT
-           && obj->type != DWG_TYPE_BLOCK_HEADER && !dwg_obj_is_control (obj))
+           && obj->fixedtype != DWG_TYPE_BLOCK_HEADER
+           && !dwg_obj_is_control (obj))
           || obj->fixedtype == DWG_TYPE_LAYOUTPRINTCONFIG)
         error |= dwg_dxf_object (dat, obj, &i);
     }
