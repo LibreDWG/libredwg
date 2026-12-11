@@ -8439,6 +8439,49 @@ test_dxf_mleader_breaks (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+/* A FIELD and an EVALUATION_GRAPH edge truncated at the end. */
+static int
+test_dxf_truncated_pairs (void)
+{
+  // the 999 comment pads the input over the minimal DXF size
+#  define PAD999                                                              \
+    "999\n"                                                                   \
+    "0123456789012345678901234567890123456789012345678901234567890123456789" \
+    "0123456789012345678901234567890123456789012345678901234567890123456789" \
+    "0123456789012345678901234567890123456789012345678901234567890123456789" \
+    "0123456789012345678901234567890123456789012345678901234567890123456789\n"
+  static const char field[]
+      = PAD999 "  0\nSECTION\n  2\nOBJECTS\n  0\nFIELD\n  5\n2A\n330\n0\n"
+               "100\nAcDbField\n  1\nAcVar\n  2\nx\n\n\n\n\n";
+  static const char graph[]
+      = PAD999 "  0\nSECTION\n  2\nOBJECTS\n  0\nACAD_EVALUATION_GRAPH\n"
+               "  5\n2A\n330\n0\n100\nAcDbEvalGraph\n 96\n0\n 97\n0\n"
+               " 91\n0\n 93\n0\n 95\n32\n360\n0\n 92\n0\n 92\n0\n 92\n0\n"
+               " 92\n0\n 92\n1\n\n\n\n\n";
+#  undef PAD999
+  Dwg_Data dwg = { 0 };
+  Bit_Chain dat = { 0 };
+  const char *dxfs[] = { field, graph };
+  const int lvl = loglevel;
+
+  failed = 0;
+  for (unsigned i = 0; i < 2; i++)
+    {
+      // exactly the input, no padding: the next pair is NULL
+      memset (&dwg, 0, sizeof (dwg));
+      memset (&dat, 0, sizeof (dat));
+      dat.chain = (unsigned char *)strdup (dxfs[i]);
+      dat.size = strlen (dxfs[i]);
+      dwg.header.version = R_2000;
+      dwg_read_dxf (&dat, &dwg);
+      loglevel = lvl;
+      free (dat.chain);
+      dwg_free (&dwg);
+    }
+  ok ("dxf_truncated_pairs");
+  return numfailed ();
+}
 #endif
 
 int
@@ -8690,6 +8733,7 @@ main (int argc, char *argv[])
   error += test_dxf_breakdata_repeated ();
   error += test_dxf_hatch_boundary_repeated ();
   error += test_dxf_mleader_breaks ();
+  error += test_dxf_truncated_pairs ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

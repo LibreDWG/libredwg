@@ -7898,7 +7898,8 @@ add_EVAL_Edge (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
       if (!pair || pair->code != 93)
         {
-          LOG_ERROR ("Unknown DXF code %d for %s", pair->code, obj->name);
+          LOG_ERROR ("Unknown DXF code %d for %s", pair ? pair->code : -1,
+                     obj->name);
           return pair;
         }
       o->edges[i].nextid = pair->value.i; // 93
@@ -7909,7 +7910,8 @@ add_EVAL_Edge (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
       if (!pair || pair->code != 94)
         {
-          LOG_ERROR ("Unknown DXF code %d for %s", pair->code, obj->name);
+          LOG_ERROR ("Unknown DXF code %d for %s", pair ? pair->code : -1,
+                     obj->name);
           return pair;
         }
       o->edges[i].incoming_edge = pair->value.i; // 94
@@ -7920,7 +7922,8 @@ add_EVAL_Edge (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
       if (!pair || pair->code != 91)
         {
-          LOG_ERROR ("Unknown DXF code %d for %s", pair->code, obj->name);
+          LOG_ERROR ("Unknown DXF code %d for %s", pair ? pair->code : -1,
+                     obj->name);
           return pair;
         }
       o->edges[i].source_node = pair->value.i; // 91
@@ -7931,7 +7934,8 @@ add_EVAL_Edge (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
       if (!pair || pair->code != 91)
         {
-          LOG_ERROR ("Unknown DXF code %d for %s", pair->code, obj->name);
+          LOG_ERROR ("Unknown DXF code %d for %s", pair ? pair->code : -1,
+                     obj->name);
           return pair;
         }
       o->edges[i].destination_node = pair->value.i; // 91
@@ -7944,7 +7948,8 @@ add_EVAL_Edge (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           pair = dxf_read_pair (dat);
           if (!pair || pair->code != 92)
             {
-              LOG_ERROR ("Unknown DXF code %d for %s", pair->code, obj->name);
+              LOG_ERROR ("Unknown DXF code %d for %s", pair ? pair->code : -1,
+                         obj->name);
               return pair;
             }
           o->edges[i].out_edge[j] = pair->value.i; // 92
@@ -11599,6 +11604,8 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_T (id, 1);
   FIELD_T (code, 2); // and code 3 for subsequent >255 chunks
   pair = dxf_read_pair (dat);
+  if (!pair)
+    return NULL;
   if (pair->code == 4) // optional
     {
       o->format = dxf_add_T (dwg, pair->value.s.ptr);
@@ -11895,6 +11902,8 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         }
       // optional 7 Key (evaluated cache); hard-coded as ACFD_FIELD_VALUE
       pair = dxf_read_pair (dat);
+      if (!pair)
+        return NULL;
       if (pair->code == 7)
         {
           dxf_free_pair (pair);
