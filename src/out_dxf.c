@@ -2514,7 +2514,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   // const char enddata1[] = "\016\003End\016\002of\016\003ASM\r\004data";
   int l = 0;
   int skip_hist = 0;
-  char act_record[80];
+  char act_record[80] = { 0 };
   int error;
   // We need dwg->header.version for the target ACIS version.
   const Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);
@@ -2843,14 +2843,15 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
           {
             int s;
             int8_t ll = (int8_t)bit_read_RC (&src);
-            if (dest.byte + 4 >= dest.size)
-              bit_chain_alloc (&dest);
             if (l + 3 > 255)
               {
                 bit_write_TF (&dest, (BITCODE_TF) "\n", 1);
                 LOG_TRACE ("Split overlong SAT line\n");
                 l = 0;
               }
+            // "-128 " and the NUL
+            if (dest.byte + 8 >= dest.size)
+              bit_chain_alloc (&dest);
             s = sprintf ((char *)&dest.chain[dest.byte], "%" PRId8 " ", ll);
             dest.byte += s;
             l += s;
