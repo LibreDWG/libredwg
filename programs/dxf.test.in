@@ -257,22 +257,17 @@ check_insert_order() {
 }
 
 # print each ATTRIB and ATTDEF with its tag (2), its text (the first 1) and
-# whether it has an embedded MTEXT (101)
+# whether it has an embedded MTEXT (101).
+# awk, not perl: the cmake build does not set PERL, and a native Windows perl
+# prints CRLF.
 attrib_tags() {
-    @PERL@ -ne'
-        chomp; s/\r$//; s/^\s+// if $k eq "";
-        if ($k eq "") { $k = $_; next }
-        $v = $_;
-        if ($k eq "0") {
-            print "$e $t $x$m\n" if $e;
-            ($e, $t, $x, $m) = ($v =~ /^ATT(RIB|DEF)$/ ? $v : "", "", "", "");
-        }
-        elsif ($e) {
-            $t = $v if $k eq "2" && $t eq "";
-            $x = $v if $k eq "1" && $x eq "";
-            $m = " 101" if $k eq "101";
-        }
-        $k = "";' "$1"
+    awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+        code == 0 { if (e != "") print e " " t " " x m
+                    e = ($0 ~ /^ATT(RIB|DEF)$/) ? $0 : ""; t = ""; x = ""; m = ""
+                    next }
+        e != "" && code == 2 && t == "" { t = $0 }
+        e != "" && code == 1 && x == "" { x = $0 }
+        e != "" && code == 101 { m = " 101" }' "$1" | tr -d '\r'
 }
 # a multi-line attribute saved before R2018 is upgraded from its XRECORD
 # ACAD_MLATT: the tag, the text and the embedded MTEXT. The other lines
