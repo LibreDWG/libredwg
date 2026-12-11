@@ -4447,6 +4447,23 @@ DWG_OBJECT (DATATABLE)
   REPEAT_BLOCK
       SUB_FIELD_BL (cols[rcount1],type, 92);
       SUB_FIELD_T (cols[rcount1],text, 2);
+      // Each cell of a known type takes some bits, check them before
+      // allocating the rows. A cell of another type takes none.
+      DECODER {
+        BITCODE_BL _type = _obj->cols[rcount1].type;
+        int64_t _bits = _type == 4 ? 6 : _type == 6 ? 1 : 2;
+        if (_type < 1 || _type > 6 || _type == 5)
+          {
+            LOG_ERROR ("Invalid DATATABLE column type %u", (unsigned)_type);
+            return DWG_ERR_VALUEOUTOFBOUNDS;
+          }
+        if ((int64_t)_obj->num_rows * _bits > AVAIL_BITS (dat))
+          {
+            LOG_ERROR ("Invalid DATATABLE.num_rows %u",
+                       (unsigned)_obj->num_rows);
+            return DWG_ERR_VALUEOUTOFBOUNDS;
+          }
+      }
 
       REPEAT2_C (num_rows, cols[rcount1].rows, Dwg_DATATABLE_row) //CellType?
       REPEAT_BLOCK
