@@ -2665,6 +2665,17 @@ encode_classes (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   return error;
 }
 
+// by handle, equal handles in index order as before
+static int
+omap_cmp (const void *a, const void *b)
+{
+  const Object_Map *x = (const Object_Map *)a;
+  const Object_Map *y = (const Object_Map *)b;
+  if (x->handle != y->handle)
+    return x->handle < y->handle ? -1 : 1;
+  return x->index < y->index ? -1 : x->index > y->index ? 1 : 0;
+}
+
 /*------------------------------------------------------------
  * Classes
  */
@@ -2674,7 +2685,7 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
 {
   int error = 0;
   int ckr_missing = 1;
-  BITCODE_BL i, j;
+  BITCODE_BL i;
   Dwg_Section_Type sec_id;
   size_t size_adr;
   size_t last_offset;
@@ -2742,19 +2753,8 @@ encode_objects_handles (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       omap[i].index = i; // i.e. dwg->object[j].index
       omap[i].handle = dwg->object[i].handle.value;
     }
-  // insertion sort
-  for (i = 0; i < dwg->num_objects; i++)
-    {
-      Object_Map tmap;
-      j = i;
-      tmap = omap[i];
-      while (j > 0 && omap[j - 1].handle > tmap.handle)
-        {
-          omap[j] = omap[j - 1];
-          j--;
-        }
-      omap[j] = tmap;
-    }
+  // sort by handle, O(n log n): the input order is arbitrary
+  qsort (omap, dwg->num_objects, sizeof (Object_Map), omap_cmp);
   if (DWG_LOGLEVEL >= DWG_LOGLEVEL_HANDLE)
     {
       LOG_HANDLE ("\nSorted handles:\n");
