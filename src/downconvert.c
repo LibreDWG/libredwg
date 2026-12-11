@@ -470,6 +470,23 @@ downconvert_TABLE (Dwg_Object *restrict obj)
       LOG_WARN ("downconvert_TABLE: no table content to downconvert");
       return;
     }
+  // The old layout needs all rows * cols cells. Allocate them only when the
+  // rows really have that many, or the product is small: a few bytes per
+  // row and column must not expand to millions of cells.
+  {
+    unsigned long present = 0;
+    for (BITCODE_BL r = 0; r < tdata->num_rows; r++)
+      if (tdata->rows[r].cells)
+        present += tdata->rows[r].num_cells < tdata->num_cols
+                       ? tdata->rows[r].num_cells
+                       : tdata->num_cols;
+    idx = (unsigned long)tdata->num_cols * tdata->num_rows;
+    if (idx > 0x10000 && present < idx)
+      {
+        LOG_ERROR ("downconvert_TABLE: only %lu of %lu cells", present, idx);
+        return;
+      }
+  }
   LOG_WARN ("Downconverting TABLE with losing information");
   _obj->num_cols = tdata->num_cols;
   _obj->num_rows = tdata->num_rows;
@@ -518,16 +535,15 @@ downconvert_TABLE (Dwg_Object *restrict obj)
           Dwg_TableCellContent *cc;
           // the cell format first, then the explicit content overrides.
           // AcCellProperty bits: 0x4 rotation, 0x80 text height
-          table_cell_apply_format (cell, &tc->cellstyle.content_format,
-                                   tc->cellstyle.property_override_flags
-                                       | tc->cellstyle.content_format
-                                             .property_override_flags);
+          table_cell_apply_format (
+              cell, &tc->cellstyle.content_format,
+              tc->cellstyle.property_override_flags
+                  | tc->cellstyle.content_format.property_override_flags);
           if (!tc->cell_contents || !tc->num_cell_contents)
             continue;
           cc = &tc->cell_contents[0];
-          table_cell_apply_format (
-              cell, &cc->content_format,
-              cc->content_format.property_override_flags);
+          table_cell_apply_format (cell, &cc->content_format,
+                                   cc->content_format.property_override_flags);
           if (cc->type == 4 /* Block */)
             {
               cell->type = 2;
