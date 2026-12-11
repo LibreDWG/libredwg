@@ -467,7 +467,8 @@ match_3DSOLID (const char *restrict filename, const Dwg_Object *restrict obj)
   _obj = obj->tio.entity->tio._3DSOLID;
   if (!_obj)
     return 0;
-  if (_obj->acis_data)
+  // only the decrypted SAT v1 text is NUL-terminated, not the SAB v2 stream
+  if (_obj->acis_data && _obj->version == 1)
     {
       MATCH_NO16 (entity, _3DSOLID, acis_data, 1);
       // MATCH_ENTITY (_3DSOLID, acis_data, 1);
