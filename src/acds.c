@@ -82,8 +82,10 @@ acds_read_blob (const Dwg_AcDs *restrict acds, const Bit_Chain *restrict dat,
   const uint64_t total = acds_u64 (ref);
   const uint32_t num_pages = acds_u32 (ref + 8);
   unsigned char *blob;
+  uint64_t covered = 0;
   uint32_t i;
-  if (total > 0x7fffffff || !num_pages || len != 32 + (size_t)num_pages * 8)
+  // the pages are in the section, and must cover the whole blob
+  if (total > dat->size || !num_pages || len != 32 + (size_t)num_pages * 8)
     return NULL;
   blob = (unsigned char *)calloc (1, (size_t)total + 1);
   if (!blob)
@@ -104,7 +106,10 @@ acds_read_blob (const Dwg_AcDs *restrict acds, const Bit_Chain *restrict dat,
           || off + ACDS_SEG_HDR_SIZE + 32 + size > dat->size)
         goto fail;
       memcpy (&blob[start], pg + 32, (size_t)size);
+      covered += size;
     }
+  if (covered < total)
+    goto fail;
   *psize = (size_t)total;
   return blob;
 fail:
