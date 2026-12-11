@@ -256,20 +256,16 @@ check_insert_order() {
     fi
 }
 
-# print each entity of the ENTITIES section with its paper space flag (67)
+# print each entity of the ENTITIES section with its paper space flag (67).
+# awk, not perl: the cmake build does not set PERL, and a native Windows perl
+# prints CRLF.
 pspace_flags() {
-    @PERL@ -ne'
-        chomp; s/\r$//; s/^\s+//;
-        if ($k eq "") { $k = $_; next }
-        $v = $_;
-        $in = 1 if $k eq "2" && $v eq "ENTITIES";
-        if ($in && $k eq "0") {
-            print "$e$p\n" if $e;
-            last if $v eq "ENDSEC";
-            ($e, $p) = ($v, "");
-        }
-        $p = " 67=$v" if $in && $k eq "67";
-        $k = "";' "$1"
+    awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 2 && $0 == "ENTITIES" { ent = 1 }
+        ent && code == 0 { if (e != "") print e p
+                           if ($0 == "ENDSEC") exit
+                           e = $0; p = "" }
+        ent && code == 67 { p = " 67=" $0 }' "$1" | tr -d '\r'
 }
 # ATTRIB, VERTEX and SEQEND of a paper space INSERT or POLYLINE are in
 # paper space (67 1), as the INSERT or POLYLINE
