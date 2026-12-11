@@ -90,7 +90,10 @@
   END_REPEAT (segidx) // still needed, free later
 #endif
 
-  _REPEAT_NF (_obj->num_segidx, segments, Dwg_AcDs_Segment, 1)
+  // without the segidx array (a truncated segidx segment) no segment
+  // can be located
+  _REPEAT_NF ((_obj->segidx ? _obj->num_segidx : 0), segments,
+              Dwg_AcDs_Segment, 1)
   REPEAT_BLOCK
       if (_obj->segidx[rcount1].offset)
         {
