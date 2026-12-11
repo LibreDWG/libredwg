@@ -31,7 +31,7 @@ verbosity (int argc, char **argv, int i, unsigned int *opts)
       !strcmp (argv[i], "-v"))          // -v 0 or -v
     {
       int num_args;
-      if (argc > i)
+      if (argc > i + 1) // argv[argc] is NULL
         {
           long l = strtol (argv[i + 1], NULL, 10);
           if (l < 0 || l > 10)
