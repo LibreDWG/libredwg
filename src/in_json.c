@@ -2857,6 +2857,15 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           JSON_TOKENS_CHECK_OVERFLOW_ERR;
           return 1; // found
         }
+      // block_size[] is derived from encr_sat_data[] (and acis_data), which
+      // the writers read block_size[i] bytes of (CWE-126).
+      if (strEQc (key, "block_size") && find_field (fields, "encr_sat_data"))
+        {
+          LOG_TRACE ("%s.%s: (ignored)\n", name, key);
+          json_advance_unknown (dat, tokens, t->type, 0);
+          JSON_TOKENS_CHECK_OVERFLOW_ERR;
+          return 1; // found
+        }
       if (f->is_malloc && f->size == sizeof (void *) && strNE (f->type, "H")
           && *(void **)((char *)_obj + f->offset) != NULL)
         {

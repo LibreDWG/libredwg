@@ -9314,6 +9314,41 @@ test_json_eed_no_value (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// 3DSOLID block_size[] is derived from encr_sat_data[], never read from
+// JSON (CWE-126).
+static int
+test_json_3dsolid_block_size (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"3DSOLID\",\"index\":0,\"type\":38,"
+        "\"handle\":[0,1,32],\"acis_empty\":0,\"version\":1,"
+        "\"encr_sat_data\":[\"41\"],\"block_size\":[100000,0]}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_3dsolid_block_size: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE__3DSOLID);
+  if (!obj)
+    fail ("json_3dsolid_block_size: no 3DSOLID");
+  else
+    {
+      Dwg_Entity__3DSOLID *_obj = obj->tio.entity->tio._3DSOLID;
+      if (_obj->num_blocks != 1 || !_obj->block_size
+          || _obj->block_size[0] != 1)
+        fail ("json_3dsolid_block_size: block_size[0] %u for 1 byte",
+              _obj->block_size ? (unsigned)_obj->block_size[0] : 0U);
+      else
+        ok ("json_3dsolid_block_size: block_size from encr_sat_data");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9445,6 +9480,7 @@ main (int argc, char *argv[])
   error += test_json_back_pointers ();
   error += test_json_table_cells ();
   error += test_json_eed_no_value ();
+  error += test_json_3dsolid_block_size ();
 #endif
   error += test_names ();
   error += test_api_version ();
