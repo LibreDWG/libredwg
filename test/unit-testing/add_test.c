@@ -8366,6 +8366,41 @@ test_dxf_breakdata_repeated (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+/* A repeated HATCH 97 after its 330 must not grow num_boundary_handles
+   over the stored handles. */
+static int
+test_dxf_hatch_boundary_repeated (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nENTITIES\n  0\nHATCH\n  5\n2A\n100\nAcDbEntity\n"
+        "  8\n0\n100\nAcDbHatch\n 10\n0.0\n 20\n0.0\n 30\n0.0\n210\n0.0\n"
+        "220\n0.0\n230\n1.0\n  2\nSOLID\n 70\n1\n 71\n1\n 91\n1\n 92\n1\n"
+        " 93\n1\n 72\n1\n 10\n0.0\n 20\n0.0\n 11\n1.0\n 21\n1.0\n"
+        " 97\n1\n330\n2B\n 97\n3\n 75\n0\n 76\n1\n 98\n0\n"
+        "  0\nLINE\n  5\n2B\n100\nAcDbEntity\n  8\n0\n100\nAcDbLine\n"
+        " 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n 21\n1.0\n 31\n0.0\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_HATCH);
+  if (!obj)
+    ok ("dxf_hatch_boundary_repeated: no HATCH");
+  else
+    {
+      Dwg_Entity_HATCH *o = obj->tio.entity->tio.HATCH;
+      if (o->num_paths && o->paths && o->paths[0].num_boundary_handles > 1)
+        fail ("dxf_hatch_boundary_repeated: %u boundary_handles",
+              o->paths[0].num_boundary_handles);
+      else
+        ok ("dxf_hatch_boundary_repeated");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -8615,6 +8650,7 @@ main (int argc, char *argv[])
   error += test_clip_verts_rect ();
   error += test_dxf_evalexpr_repeated ();
   error += test_dxf_breakdata_repeated ();
+  error += test_dxf_hatch_boundary_repeated ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

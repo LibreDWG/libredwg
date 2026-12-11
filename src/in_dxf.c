@@ -4788,6 +4788,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                   dxf_free_pair (pair);
                   return NULL;
                 }
+              HATCH_ONCE (o->paths[j].boundary_handles);
               o->paths[j].num_boundary_handles = pair->value.l;
               // o->num_boundary_handles += pair->value.l;
               // each path carries its own handle list; without this reset
@@ -4835,6 +4836,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               dxf_free_pair (pair);
               return NULL;
             }
+          HATCH_ONCE (o->paths[j].boundary_handles);
           o->paths[j].num_boundary_handles = pair->value.l;
           next_330_boundary_handles = true;
           // o->num_boundary_handles += pair->value.l;
@@ -5005,15 +5007,10 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
               = dwg_add_handleref (obj->parent, 4, pair->value.h, obj);
           CHK_paths;
           hdl_idx++;
-          if ((unsigned)hdl_idx > o->paths[j].num_boundary_handles)
-            o->paths[j].num_boundary_handles = (unsigned)hdl_idx;
+          // allocated once with the final count of the 97, guarded above
           if (!o->paths[j].boundary_handles)
             o->paths[j].boundary_handles = (BITCODE_H *)xcalloc (
                 o->paths[j].num_boundary_handles, sizeof (BITCODE_H));
-          else
-            o->paths[j].boundary_handles = (BITCODE_H *)realloc (
-                o->paths[j].boundary_handles,
-                o->paths[j].num_boundary_handles * sizeof (BITCODE_H));
           LOG_TRACE ("HATCH.paths[%d].num_boundary_handles = %u\n", j,
                      (unsigned)o->paths[j].num_boundary_handles);
           if (!o->paths[j].boundary_handles)
