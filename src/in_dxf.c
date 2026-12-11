@@ -16167,7 +16167,9 @@ dxf_set_mtextattr_embedded (Dwg_Object *restrict obj,
       m->column_type = pair->value.l;
       break;
     case 72:
-      m->num_column_heights = pair->value.l;
+      // not after the 46 heights: they were allocated with the count before
+      if (!m->column_heights)
+        m->num_column_heights = pair->value.l;
       break;
     case 44:
       m->column_width = pair->value.d;

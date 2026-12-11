@@ -6388,6 +6388,50 @@ test_dxf_mtextattr_context_data (void)
   return numfailed ();
 }
 
+/* A second 72 after the 46 column heights of the embedded MTEXT context
+   data does not change their count: they are allocated by the first 46,
+   with the count before. Else the next 46 wrote past them, and the DWG
+   writer read past them. */
+static int
+test_dxf_mtextattr_column_heights (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1032\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nOBJECTS\n"
+        "  0\nACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS\n  5\n100\n330\n0\n"
+        "100\nAcDbObjectContextData\n 70\n4\n290\n1\n"
+        "100\nAcDbAnnotScaleObjectContextData\n340\n0\n"
+        " 70\n0\n 50\n0.0\n 10\n1.0\n 20\n2.0\n 11\n0.0\n 21\n0.0\n290\n1\n"
+        "101\nEmbedded Object\n"
+        "100\nAcDbObjectContextData\n 70\n4\n290\n0\n"
+        "100\nAcDbAnnotScaleObjectContextData\n340\n0\n"
+        " 70\n5\n 71\n2\n 72\n1\n 73\n0\n 46\n1.5\n 72\n3\n 46\n2.5\n"
+        " 46\n3.5\n  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2018);
+  obj = first_object (&dwg, DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA);
+  if (!obj || !obj->tio.object
+      || !obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA)
+    fail ("dxf_mtextattr_column_heights: no "
+          "MTEXTATTRIBUTEOBJECTCONTEXTDATA");
+  else
+    {
+      const Dwg_Object_MTEXTOBJECTCONTEXTDATA *m
+          = &obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA->mtext;
+      if (m->num_column_heights != 1 || !m->column_heights
+          || m->column_heights[0] != 1.5)
+        fail ("dxf_mtextattr_column_heights: num_column_heights %u",
+              (unsigned)m->num_column_heights);
+      else
+        ok ("dxf_mtextattr_column_heights: the count of the first 72");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -8222,6 +8266,7 @@ main (int argc, char *argv[])
   error += test_dxf_visualstyle_comment ();
   error += test_dxf_leader_context_points ();
   error += test_dxf_mtextattr_context_data ();
+  error += test_dxf_mtextattr_column_heights ();
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();
