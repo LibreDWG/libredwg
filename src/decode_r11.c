@@ -308,7 +308,8 @@ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
   if (tbl->address)
     dat->byte = tbl->address;
   dat->bit = 0;
-  if ((size_t)(tbl->number * tbl->size) > dat->size - dat->byte)
+  if (tbl->number < 0
+      || (size_t)(tbl->number * tbl->size) > dat->size - dat->byte)
     {
       LOG_ERROR ("Overlarge table num_entries %ld or size %ld for %-8s [%2d]",
                  (long)tbl->number, (long)tbl->size, tbl->name, id);
@@ -316,17 +317,25 @@ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
       return DWG_ERR_INVALIDDWG;
     }
   tbl->objid_r11 = num;
-  if (dwg->num_alloced_objects < dwg->num_objects + tbl->number)
+  if (dwg->num_alloced_objects
+      < (uint64_t)dwg->num_objects + (uint64_t)tbl->number)
     {
-      dwg->num_alloced_objects = dwg->num_objects + tbl->number;
-      if (dwg->num_alloced_objects > dwg->num_objects + MAX_NUM)
+      // set the new capacity only after a successful realloc
+      const BITCODE_BL n = dwg->num_objects + (BITCODE_BL)tbl->number;
+      Dwg_Object *objs;
+      if (tbl->number > MAX_NUM)
         {
-          LOG_ERROR ("Invalid num_alloced_objects " FORMAT_BL,
-                     dwg->num_alloced_objects);
+          LOG_ERROR ("Invalid num_alloced_objects " FORMAT_BL, n);
           return DWG_ERR_INVALIDDWG;
         }
-      dwg->object = (Dwg_Object *)realloc (
-          dwg->object, dwg->num_alloced_objects * sizeof (Dwg_Object));
+      objs = (Dwg_Object *)realloc (dwg->object, n * sizeof (Dwg_Object));
+      if (!objs)
+        {
+          LOG_ERROR ("Out of memory");
+          return DWG_ERR_OUTOFMEM;
+        }
+      dwg->object = objs;
+      dwg->num_alloced_objects = n;
       dwg->dirty_refs = 1;
     }
 

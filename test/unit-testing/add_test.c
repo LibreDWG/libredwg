@@ -8174,6 +8174,80 @@ test_nolinks_entity_links (void)
   return numfailed ();
 }
 
+/* Loads test/test-data/r11/entities-2d.dwg into dat. 0 if not found. */
+static int
+load_r11_entities_2d (Bit_Chain *dat)
+{
+  static const char *const dirs[] = { NULL, "../..", "../../..", "." };
+  char path[1024];
+  FILE *fp = NULL;
+  long size;
+  for (unsigned i = 0; !fp && i < sizeof (dirs) / sizeof (dirs[0]); i++)
+    {
+      const char *dir = i ? dirs[i] : getenv ("top_srcdir");
+      if (dir
+          && snprintf (path, sizeof (path),
+                       "%s/test/test-data/r11/entities-2d.dwg", dir)
+                 < (int)sizeof (path))
+        fp = fopen (path, "rb");
+    }
+  if (!fp)
+    return 0;
+  memset (dat, 0, sizeof (*dat));
+  if (!fseek (fp, 0, SEEK_END) && (size = ftell (fp)) > 0x40
+      && !fseek (fp, 0, SEEK_SET))
+    {
+      dat->chain = (unsigned char *)calloc (1, (size_t)size);
+      if (dat->chain
+          && fread (dat->chain, 1, (size_t)size, fp) == (size_t)size)
+        dat->size = (size_t)size;
+    }
+  fclose (fp);
+  if (!dat->size)
+    {
+      free (dat->chain);
+      dat->chain = NULL;
+    }
+  return dat->size ? 1 : 0;
+}
+
+/* A negative pre-r13 table count (RS 0x8000) wrapped
+   num_alloced_objects to near 4G without a realloc, so later added
+   objects were written past dwg->object. */
+static int
+test_preR13_negative_table_count (void)
+{
+  Bit_Chain dat;
+  Dwg_Data dwg;
+  int error;
+
+  failed = 0;
+  if (!load_r11_entities_2d (&dat))
+    {
+      ok ("preR13_negative_table_count: skipped, no r11/entities-2d.dwg");
+      return 0;
+    }
+  // BLOCK_CONTROL.size RS at 0x2c, .number RS at 0x2e
+  dat.chain[0x2c] = dat.chain[0x2d] = 0;
+  dat.chain[0x2e] = 0;
+  dat.chain[0x2f] = 0x80;
+  memset (&dwg, 0, sizeof (dwg));
+  error = dwg_decode (&dat, &dwg);
+  loglevel = is_make_silent () ? 0 : 2; // the decoder resets it
+  if (error < DWG_ERR_CRITICAL)
+    fail ("preR13_negative_table_count: accepted, error 0x%x", error);
+  else if (dwg.num_alloced_objects < dwg.num_objects
+           || dwg.num_alloced_objects > dwg.num_objects + 0x10000)
+    fail ("preR13_negative_table_count: num_alloced_objects %u, "
+          "num_objects %u",
+          (unsigned)dwg.num_alloced_objects, (unsigned)dwg.num_objects);
+  else
+    ok ("preR13_negative_table_count");
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -8420,6 +8494,7 @@ main (int argc, char *argv[])
   error += test_dxf_count_resets ();
   error += test_clip_verts_rect ();
 #endif
+  error += test_preR13_negative_table_count ();
 
   return error;
 }
