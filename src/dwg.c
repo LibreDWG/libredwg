@@ -3888,9 +3888,11 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
   if (!xdic || xdic->fixedtype != DWG_TYPE_DICTIONARY)
     return NULL;
   _xdic = xdic->tio.object->tio.DICTIONARY;
-  if (_xdic->numitems < 1 || !_xdic->texts[0])
+  if (_xdic->numitems < 1 || !_xdic->texts || !_xdic->texts[0]
+      || !_xdic->itemhandles)
     return NULL;
-  if (xdic->tio.object->ownerhandle->absolute_ref != obj->handle.value)
+  if (!xdic->tio.object->ownerhandle
+      || xdic->tio.object->ownerhandle->absolute_ref != obj->handle.value)
     return NULL;
   for (i = 0; i < _xdic->numitems; i++)
     {
@@ -3906,7 +3908,7 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
   _xrec = xrec->tio.object->tio.XRECORD;
   xdata = _xrec->xdata;
   xdata = xdata->nextrb;
-  if (xdata->type == 1) // pairs of 1: old name, 2: new name
+  if (xdata && xdata->type == 1) // pairs of 1: old name, 2: new name
     {
       // step to the matching name
       u8name = bit_T_to_utf8 (name);
@@ -3923,7 +3925,7 @@ dwg_find_table_extname (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
       if (!xdata)
         return NULL;
       xdata = xdata->nextrb;
-      if (xdata->type == 2) // new name
+      if (xdata && xdata->type == 2) // new name
         {
           char *data = xdata->value.str.u.data;
           char *u8;

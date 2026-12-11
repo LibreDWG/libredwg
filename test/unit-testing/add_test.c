@@ -8797,6 +8797,53 @@ test_get_layers_no_entries (void)
   return numfailed ();
 }
 
+/* dwg_find_table_extname on an incomplete EXTNAMES xdictionary: a trailing
+   old name without new name, a NULL dict owner, no itemhandles. */
+static int
+test_find_table_extname_nulls (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object_DICTIONARY *dict
+      = dwg_add_DICTIONARY (dwg, NULL, "ACAD_XREC_ROUNDTRIP", 0);
+  Dwg_Object_XRECORD *xrec = dwg_add_XRECORD (dict, "ACAD_XREC_ROUNDTRIP");
+  Dwg_Object *layer, *dictobj;
+  Dwg_Object_Ref *owner;
+  BITCODE_H *items;
+  char *ext;
+  int err;
+
+  failed = 0;
+  dwg_add_XRECORD_string (xrec, 102, 8, "EXTNAMES");
+  dwg_add_XRECORD_string (xrec, 1, 1, "0");
+  layer = dwg_get_first_object (dwg, DWG_TYPE_LAYER);
+  dictobj = dwg_obj_generic_to_object (dict, &err);
+  layer->tio.object->xdicobjhandle
+      = dwg_add_handleref (dwg, 3, dictobj->handle.value, NULL);
+  owner = dictobj->tio.object->ownerhandle;
+  dictobj->tio.object->ownerhandle
+      = dwg_add_handleref (dwg, 4, layer->handle.value, NULL);
+  ext = dwg_find_table_extname (dwg, layer);
+  if (ext)
+    {
+      fail ("find_table_extname: no new name, got %s", ext);
+      free (ext);
+    }
+  items = dict->itemhandles;
+  dict->itemhandles = NULL;
+  if (dwg_find_table_extname (dwg, layer))
+    fail ("find_table_extname: no itemhandles");
+  dict->itemhandles = items;
+  dictobj->tio.object->ownerhandle = NULL;
+  if (dwg_find_table_extname (dwg, layer))
+    fail ("find_table_extname: no owner");
+  dictobj->tio.object->ownerhandle = owner;
+  if (!numfailed ())
+    ok ("find_table_extname_nulls");
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -9061,6 +9108,7 @@ main (int argc, char *argv[])
   error += test_codepage_wide_ascii_latin1 ();
   error += test_owned_entity_vertex_cycle ();
   error += test_get_layers_no_entries ();
+  error += test_find_table_extname_nulls ();
 
   return error;
 }
