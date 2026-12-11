@@ -265,7 +265,10 @@
                       SUB_FIELD_RL (prop,type_size, 0)
                     }
                   else
-                    _obj->prop.type_size = _AcDs_Schema_Prop_types[_obj->prop.type];
+                    _obj->prop.type_size
+                        = _obj->prop.type < sizeof (_AcDs_Schema_Prop_types)
+                              ? _AcDs_Schema_Prop_types[_obj->prop.type]
+                              : 0;
                 }
                 if (_obj->prop.flags == 1)
                   {
