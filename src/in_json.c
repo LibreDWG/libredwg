@@ -2465,8 +2465,16 @@ json_fixed_vector_size (const char *restrict name, const char *restrict key)
     return 12;
   if (strEQc (key, "prop_states"))
     return 4;
-  // 4x4 matrices: trans, *transform, *transmatrix
+  // 4x4 matrices: trans, *transform, *transmatrix, *coord_system,
+  // transformation, transform3d
   if (len >= 9 && !memcmp (key + len - 9, "transform", 9))
+    return 16;
+  if (strEQc (key, "trans")
+      || (len > 6 && !memcmp (key + len - 6, ".trans", 6)))
+    return 16;
+  if (len >= 12 && !memcmp (key + len - 12, "coord_system", 12))
+    return 16;
+  if (strEQc (key, "transformation") || strEQc (key, "transform3d"))
     return 16;
   if (strEQc (key, "transform_after_initial_creation"))
     return 16;

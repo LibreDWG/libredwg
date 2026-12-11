@@ -9385,6 +9385,40 @@ test_json_3dsolid_sab_blocks (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// Fixed 4x4 matrices are allocated with 16 elements, as the specs walk
+// them, also from a shorter JSON array (CWE-125).
+static int
+test_json_fixed_matrix (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1018\"},"
+        "\"OBJECTS\":[{\"object\":\"ACSH_BOX_CLASS\",\"index\":0,"
+        "\"type\":500,\"handle\":[0,1,1],"
+        "\"history_node\":{\"trans\":[1.0]}}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_fixed_matrix: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_ACSH_BOX_CLASS);
+  if (!obj)
+    fail ("json_fixed_matrix: no ACSH_BOX_CLASS");
+  else
+    {
+      Dwg_Object_ACSH_BOX_CLASS *_obj = obj->tio.object->tio.ACSH_BOX_CLASS;
+      BITCODE_BD *trans = _obj->history_node.trans;
+      if (!trans || trans[0] != 1.0 || trans[15] != 0.0)
+        fail ("json_fixed_matrix: history_node.trans");
+      else
+        ok ("json_fixed_matrix: history_node.trans has 16 elements");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9518,6 +9552,7 @@ main (int argc, char *argv[])
   error += test_json_eed_no_value ();
   error += test_json_3dsolid_block_size ();
   error += test_json_3dsolid_sab_blocks ();
+  error += test_json_fixed_matrix ();
 #endif
   error += test_names ();
   error += test_api_version ();
