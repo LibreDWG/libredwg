@@ -8511,6 +8511,33 @@ test_dxf_counts_vs_input (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+/* OLE2FRAME 90 0 with an empty 310: no 128 byte header from no data. Under
+   valgrind. */
+static int
+test_dxf_ole2frame_empty (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nENTITIES\n"
+        "  0\nOLE2FRAME\n  5\n2B\n100\nAcDbEntity\n  8\n0\n"
+        "100\nAcDbOle2Frame\n"
+        " 70\n2\n  3\nx\n 10\n0.0\n 20\n0.0\n 30\n0.0\n 11\n1.0\n 21\n1.0\n"
+        " 31\n0.0\n 71\n2\n 72\n0\n 90\n0\n310\n\n  1\nOLE\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_OLE2FRAME);
+  if (obj && obj->tio.entity->tio.OLE2FRAME->cfb_size)
+    fail ("dxf_ole2frame_empty: cfb_size %u",
+          obj->tio.entity->tio.OLE2FRAME->cfb_size);
+  else
+    ok ("dxf_ole2frame_empty");
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -8764,6 +8791,7 @@ main (int argc, char *argv[])
   error += test_dxf_mleader_breaks ();
   error += test_dxf_truncated_pairs ();
   error += test_dxf_counts_vs_input ();
+  error += test_dxf_ole2frame_empty ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

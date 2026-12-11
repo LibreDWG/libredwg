@@ -19242,6 +19242,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               o->data_size = pair->value.l;
               // a new buffer: cfb_size is set from its 310 header again
               o->cfb_size = 0;
+              free (o->data);
+              written = 0;
               o->data = (BITCODE_RC *)xcalloc (pair->value.l, 1);
               if (!o->data)
                 {
@@ -19353,7 +19355,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               LOG_TRACE ("OLE2FRAME.data += %" PRIuSIZE " (%" PRIuSIZE
                          "/%u) [TF 310]\n",
                          blen, written, o->data_size);
-              if (written == o->data_size)
+              if (written == o->data_size && o->data_size >= 128)
                 {
                   // the 310 stream is the 128 byte header + the MS-CFB
                   const unsigned char *h = o->data;
