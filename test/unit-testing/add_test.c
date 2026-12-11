@@ -8333,6 +8333,39 @@ test_dxf_evalexpr_repeated (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+/* A repeated BREAKDATA 90 must not replace the pointrefs array in use. */
+static int
+test_dxf_breakdata_repeated (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nOBJECTS\n  0\nBREAKDATA\n  5\n2B\n330\n0\n"
+        "100\nAcDbBreakData\n 90\n2\n100\nAcDbBreakPointRef\n"
+        "100\nAcDbBreakPointRef\n 90\n1\n  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_BREAKDATA);
+  if (!obj)
+    fail ("dxf_breakdata_repeated: no BREAKDATA");
+  else
+    {
+      Dwg_Object_BREAKDATA *o = obj->tio.object->tio.BREAKDATA;
+      BITCODE_BL i;
+      for (i = 0; i < o->num_pointrefs; i++)
+        if (o->pointrefs[i].parent != o)
+          break;
+      if (i < o->num_pointrefs)
+        fail ("dxf_breakdata_repeated: pointrefs[%u] of %u not read", i,
+              o->num_pointrefs);
+      else
+        ok ("dxf_breakdata_repeated: %u pointrefs", o->num_pointrefs);
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -8581,6 +8614,7 @@ main (int argc, char *argv[])
   error += test_dxf_count_resets ();
   error += test_clip_verts_rect ();
   error += test_dxf_evalexpr_repeated ();
+  error += test_dxf_breakdata_repeated ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

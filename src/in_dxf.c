@@ -8796,15 +8796,13 @@ add_BREAKDATA (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                      ARGS_REF (o->dimref));
           break;
         case 90:
-          if (pair->value.u > 0xFFFF)
+          if (pair->value.u > 0xFFFF || o->pointrefs || n)
             {
               LOG_ERROR ("Invalid %s.num_pointrefs %u", obj->name,
                          (unsigned)pair->value.u);
               return pair;
             }
           o->num_pointrefs = pair->value.u;
-          free (o->pointrefs);
-          o->pointrefs = NULL;
           if (o->num_pointrefs)
             {
               o->pointrefs = (Dwg_BREAKDATA_pointref *)xcalloc (
