@@ -2830,6 +2830,18 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   t_typename[t->type]);
       // A repeated key of an allocated string, vector or array replaces it:
       // free the previous so it does not leak. The field is set again below.
+      // Back-pointers (parent, dwg, *_parent: struct _dwg_*), the handleref
+      // and the eed are not owned by this field, or have their own count:
+      // never set from JSON (CWE-416, CWE-763).
+      if (f->size == sizeof (void *)
+          && (memBEGINc (f->type, "struct ") || strEQc (f->type, "Dwg_Eed*")
+              || strEQc (f->type, "Dwg_Handle*")))
+        {
+          LOG_ERROR ("%s.%s: [%s] cannot be set, ignored", name, key, f->type);
+          json_advance_unknown (dat, tokens, t->type, 0);
+          JSON_TOKENS_CHECK_OVERFLOW_ERR;
+          return 1; // found
+        }
       if (f->is_malloc && f->size == sizeof (void *) && strNE (f->type, "H")
           && *(void **)((char *)_obj + f->offset) != NULL)
         {

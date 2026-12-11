@@ -9199,6 +9199,56 @@ test_dxf_leader_no_points (void)
 }
 #endif
 
+#ifndef DISABLE_JSON
+// Import an inline JSON text into dwg (zeroed here).
+static int
+json_import_text (const char *json, Dwg_Data *dwg)
+{
+  Bit_Chain dat;
+  int error;
+  memset (dwg, 0, sizeof (Dwg_Data));
+  memset (&dat, 0, sizeof (dat));
+  dat.chain = (unsigned char *)strdup (json);
+  dat.size = strlen (json);
+  error = dwg_read_json (&dat, dwg);
+  free (dat.chain);
+  return error;
+}
+
+// "parent", "dwg" and a non-array "eed" are not owned by the object fields:
+// they are ignored, not freed (CWE-416, CWE-763).
+static int
+test_json_back_pointers (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"LINE\",\"index\":0,\"type\":19,"
+        "\"handle\":[0,1,20],\"parent\":0,\"dwg\":0,"
+        "\"eed\":[{\"size\":2,\"handle\":[5,1,18],\"code\":70,\"value\":1}],"
+        "\"eed\":0,\"ltype_scale\":2.0}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_back_pointers: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_LINE);
+  if (!obj)
+    fail ("json_back_pointers: no LINE");
+  else if (obj->tio.entity->dwg != &dwg
+           || obj->tio.entity->tio.LINE->parent != obj->tio.entity
+           || obj->tio.entity->ltype_scale != 2.0
+           || (obj->tio.entity->num_eed && !obj->tio.entity->eed))
+    fail ("json_back_pointers: parent, dwg or eed overwritten");
+  else
+    ok ("json_back_pointers: parent, dwg and eed kept");
+  dwg_free (&dwg);
+  return numfailed ();
+}
+#endif
+
 int
 main (int argc, char *argv[])
 {
@@ -9325,6 +9375,7 @@ main (int argc, char *argv[])
   error += test_class_object_type ();
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
+  error += test_json_back_pointers ();
 #endif
   error += test_names ();
   error += test_api_version ();
