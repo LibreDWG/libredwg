@@ -9148,6 +9148,57 @@ test_pdfunderlay_empty_filename (void)
   return numfailed ();
 }
 
+#ifndef DISABLE_DXF
+/* A LEADER with a num_points but no points, as imported from a DXF with
+   76 and without 10/20/30, is written without its points. */
+static int
+test_dxf_leader_no_points (void)
+{
+  const dwg_point_3d pts[] = { { 0.0, 0.0, 0.0 }, { 1.0, 1.0, 0.0 } };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Entity_LEADER *_obj = NULL;
+  Bit_Chain dat = { 0 };
+  char line[128];
+  int error, leaders = 0;
+  const int lvl = loglevel;
+
+  failed = 0;
+  if (dwg)
+    _obj = dwg_add_LEADER (
+        dwg_model_space_object (dwg)->tio.object->tio.BLOCK_HEADER, 2, pts,
+        NULL, 0);
+  dat.fh = tmpfile ();
+  if (!_obj || !dat.fh)
+    fail ("dxf_leader_no_points: cannot create LEADER");
+  else
+    {
+      free (_obj->points);
+      _obj->points = NULL;
+      _obj->num_points = 5;
+      dat.version = dat.from_version = R_2000;
+      dat.opts = dwg->opts;
+      error = dwg_write_dxf (&dat, dwg);
+      loglevel = lvl;
+      rewind (dat.fh);
+      while (fgets (line, sizeof (line), dat.fh))
+        if (!strcmp (line, "LEADER\n") || !strcmp (line, "LEADER\r\n"))
+          leaders++;
+      if (error >= DWG_ERR_CRITICAL || leaders != 1)
+        fail ("dxf_leader_no_points: error 0x%x, %d LEADER", error, leaders);
+      else
+        ok ("dxf_leader_no_points: LEADER without points");
+    }
+  if (dat.fh)
+    fclose (dat.fh);
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  return numfailed ();
+}
+#endif
+
 int
 main (int argc, char *argv[])
 {
@@ -9412,6 +9463,7 @@ main (int argc, char *argv[])
   error += test_dxf_counts_vs_input ();
   error += test_dxf_ole2frame_empty ();
   error += test_dxf_dictionary_no_name ();
+  error += test_dxf_leader_no_points ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();

@@ -961,7 +961,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
     }
 
 #define FIELD_3DPOINT_VECTOR(nam, size, dxf)                                  \
-  if (dxf)                                                                    \
+  if (dxf && _obj->nam)                                                       \
     {                                                                         \
       for (vcount = 0; vcount < (BITCODE_BL)_obj->size; vcount++)             \
         {                                                                     \
