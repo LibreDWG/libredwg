@@ -1247,11 +1247,11 @@ match_BLOCKBASEPOINTPARAMETER (const char *restrict filename,
   MATCH_OBJECT (BLOCKBASEPOINTPARAMETER, name, 1);
   for (unsigned i = 0; i < _obj->prop1.num_connections; i++)
     {
-      MATCH_OBJECT (BLOCKROTATIONPARAMETER, prop1.connections[i].name, 301);
+      MATCH_OBJECT (BLOCKBASEPOINTPARAMETER, prop1.connections[i].name, 301);
     }
   for (unsigned i = 0; i < _obj->prop2.num_connections; i++)
     {
-      MATCH_OBJECT (BLOCKROTATIONPARAMETER, prop2.connections[i].name, 302);
+      MATCH_OBJECT (BLOCKBASEPOINTPARAMETER, prop2.connections[i].name, 302);
     }
   return found;
 }
