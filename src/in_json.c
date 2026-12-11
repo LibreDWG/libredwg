@@ -1741,6 +1741,7 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       char key[80];
       int have = 0;
       int alloc = 0; // the real size of obj->eed[i].data
+      int seen_code = 0, seen_value = 0;
       t = &tokens->tokens[tokens->index];
       if (t->type == JSMN_OBJECT)
         {
@@ -1794,6 +1795,11 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               else if (strEQc (key, "code"))
                 {
                   uint32_t code = json_long (dat, tokens);
+                  if (seen_code++)
+                    {
+                      LOG_ERROR ("Repeated eed[%u].code", i);
+                      break;
+                    }
                   if (isize != (int)i)
                     {
                       // without a size: its own block, as large as the
@@ -1825,6 +1831,7 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       LOG_ERROR ("Missing eed[%u].code field", i);
                       break;
                     }
+                  seen_value = 1;
                   switch (data->code)
                     {
                     case 0:
@@ -1970,6 +1977,14 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       break;
                     }
                 }
+            }
+          // the data is sized by its value: without one, the writers would
+          // read the code's payload past it (CWE-125)
+          if (obj->eed[i].data && !seen_value)
+            {
+              LOG_ERROR ("Missing eed[%u].value field", i);
+              free (obj->eed[i].data);
+              obj->eed[i].data = NULL;
             }
         }
     }

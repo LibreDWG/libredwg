@@ -9281,6 +9281,39 @@ test_json_table_cells (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// An EED item without a value has no data: the writers would read the
+// code's payload past it (CWE-125).
+static int
+test_json_eed_no_value (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"LINE\",\"index\":0,\"type\":19,"
+        "\"handle\":[0,1,20],"
+        "\"eed\":[{\"size\":8,\"handle\":[5,1,18],\"code\":10},"
+        "{\"code\":70,\"value\":1,\"code\":10}]}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_eed_no_value: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_LINE);
+  if (!obj || obj->tio.entity->num_eed != 2)
+    fail ("json_eed_no_value: no LINE with 2 eed");
+  else if (obj->tio.entity->eed[0].data)
+    fail ("json_eed_no_value: eed[0].data without a value");
+  else if (!obj->tio.entity->eed[1].data
+           || obj->tio.entity->eed[1].data->code != 70)
+    fail ("json_eed_no_value: eed[1].code repeated");
+  else
+    ok ("json_eed_no_value: no data without a value");
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9411,6 +9444,7 @@ main (int argc, char *argv[])
   error += test_proxy_graphics ();
   error += test_json_back_pointers ();
   error += test_json_table_cells ();
+  error += test_json_eed_no_value ();
 #endif
   error += test_names ();
   error += test_api_version ();
