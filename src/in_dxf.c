@@ -168,6 +168,15 @@ dxf_subsize (const char *subclass, const char *field)
 #  define dxf_subsize(subclass, field) 0
 #endif
 
+/* An array COUNT read from the input, where each element needs at least
+   one more byte of input: false if the rest cannot hold it. */
+static bool
+dxf_count_ok (const Bit_Chain *restrict dat, const uint64_t count)
+{
+  return count == 0
+         || (dat->byte < dat->size && count <= dat->size - dat->byte);
+}
+
 #define EXPECT_DXF(nam, field, dxf)                                           \
   if (pair == NULL || pair->code != dxf)                                      \
     {                                                                         \
@@ -3429,6 +3438,12 @@ new_LWPOLYLINE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   int j = -1;
 
   free_LWPOLYLINE_data (o);
+  if (!dxf_count_ok (dat, num_points))
+    {
+      LOG_ERROR ("Invalid LWPOLYLINE.num_points %u", num_points);
+      dxf_free_pair (pair);
+      return NULL;
+    }
   o->num_points = num_points;
   LOG_TRACE ("LWPOLYLINE.num_points = %u [BS 90]\n", num_points);
   o->points = (BITCODE_2RD *)xcalloc (num_points, sizeof (BITCODE_2RD));
@@ -6811,6 +6826,12 @@ add_CellStyle (Dwg_Object *restrict obj, Dwg_CellStyle *o, const char *key,
         case 94:
           if (mode == TABLEFORMAT)
             {
+              if (!dxf_count_ok (dat, pair->value.u))
+                {
+                  LOG_ERROR ("Invalid %s.%s.num_borders %u", obj->name, key,
+                             (unsigned)pair->value.u);
+                  return NULL;
+                }
               o->num_borders = pair->value.u;
               j = 0;
               LOG_TRACE ("%s.%s.num_borders = " FORMAT_BL " [BL %d]\n",
@@ -7817,6 +7838,13 @@ add_VALUEPARAMs (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
         dxf_free_pair (pair);
       return 0;
     }
+  if (!dxf_count_ok (dat, pair->value.u))
+    {
+      LOG_ERROR ("Invalid %s.num_vars %u", "VALUEPARAM",
+                 (unsigned)pair->value.u);
+      dxf_free_pair (pair);
+      return 0;
+    }
   value->num_vars = pair->value.u;
   LOG_TRACE ("%s.%s = %d [BL %d]\n", "VALUEPARAM", "num_vars", pair->value.i,
              pair->code);
@@ -8140,6 +8168,8 @@ add_ASSOCNETWORK (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   pair = dxf_read_pair (dat);
   if (pair == NULL || pair->code != 90)
     return pair;
+  if (!dxf_count_ok (dat, pair->value.u))
+    return pair;
   num = pair->value.u;
   LOG_TRACE ("%s.num_actions = %d [BL %d]\n", obj->name, num, pair->code);
   dxf_free_pair (pair);
@@ -8179,6 +8209,8 @@ add_ASSOCNETWORK (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 
   pair = dxf_read_pair (dat);
   if (pair == NULL || pair->code != 90)
+    return pair;
+  if (!dxf_count_ok (dat, pair->value.u))
     return pair;
   num = pair->value.u;
   LOG_TRACE ("%s.num_owned_actions = %d [BL %d]\n", obj->name, num,
@@ -8256,6 +8288,8 @@ add_ASSOCACTION (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   pair = dxf_read_pair (dat);
   if (pair == NULL || pair->code != 90)
     return pair;
+  if (!dxf_count_ok (dat, pair->value.u))
+    return pair;
   num = pair->value.u;
   LOG_TRACE ("%s.num_deps = %d [BL %d]\n", obj->name, num, pair->code);
   dxf_free_pair (pair);
@@ -8305,6 +8339,8 @@ add_ASSOCACTION (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
       if (pair == NULL || pair->code != 90)
         return pair;
+      if (!dxf_count_ok (dat, pair->value.u))
+        return pair;
       num = pair->value.u;
       LOG_TRACE ("%s.num_owned_params = %d [BL %d]\n", obj->name, num,
                  pair->code);
@@ -8350,6 +8386,8 @@ add_ASSOCACTION (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 
       pair = dxf_read_pair (dat);
       if (pair == NULL || pair->code != 90)
+        return pair;
+      if (!dxf_count_ok (dat, pair->value.u))
         return pair;
       num = pair->value.u;
       LOG_TRACE ("%s.num_values = %d [BL %d]\n", obj->name, num, pair->code);
@@ -11618,6 +11656,13 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       EXPECT_UINT_DXF ("num_childs", 90, BL);
       dxf_free_pair (pair);
     }
+  if (!dxf_count_ok (dat, o->num_childs))
+    {
+      LOG_ERROR ("Invalid %s.num_childs %u", obj->name,
+                 (unsigned)o->num_childs);
+      o->num_childs = 0;
+      return NULL;
+    }
   if (o->num_childs)
     {
       o->childs = (BITCODE_H *)xcalloc (o->num_childs, sizeof (BITCODE_H));
@@ -11637,6 +11682,13 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
         }
     }
   FIELD_BL (num_objects, 97);
+  if (!dxf_count_ok (dat, o->num_objects))
+    {
+      LOG_ERROR ("Invalid %s.num_objects %u", obj->name,
+                 (unsigned)o->num_objects);
+      o->num_objects = 0;
+      return NULL;
+    }
   if (o->num_objects)
     {
       o->objects = (BITCODE_H *)xcalloc (o->num_objects, sizeof (BITCODE_H));
@@ -11773,6 +11825,13 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
     }
   if (!pair || pair->code == 0)
     return pair;
+  if (!dxf_count_ok (dat, pair->value.u))
+    {
+      LOG_ERROR ("Invalid %s.num_childval %u", obj->name,
+                 (unsigned)pair->value.u);
+      dxf_free_pair (pair);
+      return NULL;
+    }
   o->num_childval = pair->value.u;
   dxf_free_pair (pair);
   pair = NULL;
@@ -13257,6 +13316,11 @@ add_MLINE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_ERROR ("MLINE.num_verts already set");
           return 2;
         }
+      if (!dxf_count_ok (dat, pair->value.i > 0 ? pair->value.i : 0))
+        {
+          LOG_ERROR ("Invalid MLINE.num_verts %d", pair->value.i);
+          return 2;
+        }
       if (pair->value.i <= 0) // nothing to allocate, nothing to free
         {
           LOG_TRACE ("MLINE.num_verts = %d [BS 72]\n", pair->value.i);
@@ -13294,6 +13358,11 @@ add_MLINE (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       if (o->num_lines || (o->num_verts && o->verts[0].lines))
         {
           LOG_ERROR ("MLINE.num_lines already set");
+          return 2;
+        }
+      if (!dxf_count_ok (dat, (uint64_t)(pair->value.i & 0xff) * o->num_verts))
+        {
+          LOG_ERROR ("Invalid MLINE.num_lines %d", pair->value.i);
           return 2;
         }
       o->num_lines = pair->value.i;
@@ -16056,8 +16125,8 @@ dxf_set_context_70 (Dwg_Object *restrict obj, Dxf_Pair *restrict pair)
    AcDbAnnotScaleObjectContextData.
  */
 static int
-dxf_set_leader_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
-                        BITCODE_BL *pt_idx)
+dxf_set_leader_context (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                        Dxf_Pair *restrict pair, BITCODE_BL *pt_idx)
 {
   Dwg_Object_LEADEROBJECTCONTEXTDATA *o
       = obj->tio.object->tio.LEADEROBJECTCONTEXTDATA;
@@ -16070,6 +16139,11 @@ dxf_set_leader_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
           // it, so ignore a later 70
           LOG_ERROR ("%s.num_points already set to %u", obj->name,
                      (unsigned)o->num_points);
+          return 1;
+        }
+      if (pair->value.l < 0 || !dxf_count_ok (dat, pair->value.l))
+        {
+          LOG_ERROR ("Invalid %s.num_points %ld", obj->name, pair->value.l);
           return 1;
         }
       o->num_points = pair->value.l;
@@ -20543,7 +20617,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               // the body fields are invisible to the generic dynapi search;
               // the body 70 (num_points) is not the class_version
-              if (dxf_set_leader_context (obj, pair, &leader_pt_idx))
+              if (dxf_set_leader_context (obj, dat, pair, &leader_pt_idx))
                 {
                   LOG_TRACE ("%s.%d\n", obj->name, pair->code);
                   goto next_pair;
@@ -23736,8 +23810,19 @@ dxf_thumbnail_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         {
         case 0: // ENDSEC
           dxf_free_pair (pair);
+          if (written < dwg->thumbnail.size) // only what was read
+            dwg->thumbnail.size = written;
           return 0;
         case 90:
+          // the 310 hex chunks need two bytes of input per byte
+          if (pair->value.l < 0 || !dxf_count_ok (dat, pair->value.l))
+            {
+              LOG_ERROR ("Invalid PREVIEW.size %ld", pair->value.l);
+              dxf_free_pair (pair);
+              return 1;
+            }
+          free (dwg->thumbnail.chain); // a repeated 90
+          written = 0;
           dwg->thumbnail.size = pair->value.l; // INT32 => long
           dwg->thumbnail.chain
               = (unsigned char *)calloc (dwg->thumbnail.size, 1);
@@ -23868,6 +23953,12 @@ dxf_acds_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
             case 94:
               free (data);
               size = pair->value.l > 0 ? (size_t)pair->value.l : 0;
+              if (!dxf_count_ok (dat, size))
+                {
+                  LOG_ERROR ("Invalid ACDSRECORD size %" PRIuSIZE, size);
+                  dxf_free_pair (pair);
+                  return 1;
+                }
               data = (unsigned char *)malloc (size ? size : 1);
               written = 0;
               if (!data)

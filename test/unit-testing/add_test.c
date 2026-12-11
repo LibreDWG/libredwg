@@ -8482,6 +8482,35 @@ test_dxf_truncated_pairs (void)
   ok ("dxf_truncated_pairs");
   return numfailed ();
 }
+
+/* Counts larger than the rest of the input are rejected before allocating:
+   LWPOLYLINE 90, THUMBNAILIMAGE 90. */
+static int
+test_dxf_counts_vs_input (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nENTITIES\n  0\nLWPOLYLINE\n  5\n2A\n"
+        "100\nAcDbEntity\n  8\n0\n100\nAcDbPolyline\n 90\n100000000\n"
+        " 10\n0.0\n 20\n0.0\n"
+        "  0\nENDSEC\n  0\nSECTION\n  2\nTHUMBNAILIMAGE\n 90\n2000000000\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_LWPOLYLINE);
+  if (obj && obj->tio.entity->tio.LWPOLYLINE->num_points > 1)
+    fail ("dxf_counts_vs_input: LWPOLYLINE.num_points %u",
+          obj->tio.entity->tio.LWPOLYLINE->num_points);
+  else if (dwg.thumbnail.size > 1000)
+    fail ("dxf_counts_vs_input: thumbnail.size %u",
+          (unsigned)dwg.thumbnail.size);
+  else
+    ok ("dxf_counts_vs_input");
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -8734,6 +8763,7 @@ main (int argc, char *argv[])
   error += test_dxf_hatch_boundary_repeated ();
   error += test_dxf_mleader_breaks ();
   error += test_dxf_truncated_pairs ();
+  error += test_dxf_counts_vs_input ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();
