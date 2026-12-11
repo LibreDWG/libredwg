@@ -367,14 +367,15 @@
   FIELD_RD (unit3_ratio, 0);
   FIELD_RD (unit4_ratio, 0);
   DECODER {
-    if (FIELD_VALUE (unit1_name))
-      free (FIELD_VALUE (unit1_name));
-    if (FIELD_VALUE (unit2_name))
-      free (FIELD_VALUE (unit2_name));
-    if (FIELD_VALUE (unit3_name))
-      free (FIELD_VALUE (unit3_name));
-    if (FIELD_VALUE (unit4_name))
-      free (FIELD_VALUE (unit4_name));
+    // a failed read below must not leave them dangling
+    free (FIELD_VALUE (unit1_name));
+    FIELD_VALUE (unit1_name) = NULL;
+    free (FIELD_VALUE (unit2_name));
+    FIELD_VALUE (unit2_name) = NULL;
+    free (FIELD_VALUE (unit3_name));
+    FIELD_VALUE (unit3_name) = NULL;
+    free (FIELD_VALUE (unit4_name));
+    FIELD_VALUE (unit4_name) = NULL;
   }
   FREE {
     FIELD_TV (unit1_name, 0);
