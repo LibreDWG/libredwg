@@ -1694,8 +1694,6 @@ read_2007_section_classes (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             free (sec_dat.chain);
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
-      assert (max_num >= 500);
-      assert (max_num < 5000);
 
       section_string_stream (dwg, &sec_dat, bitsize, &str);
 
