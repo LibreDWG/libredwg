@@ -7623,7 +7623,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
 {
   size_t pos = bit_position (dat);
   size_t size;
-  if (dat->byte + 24 < dat->size)
+  if (dat->byte + 24 >= dat->size)
     bit_chain_alloc_size (dat, 24);
   bit_write_RC (dat, data->code);
   LOG_TRACE ("EED[%d] code: %d [RC] ", i, data->code);
@@ -7637,8 +7637,8 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
           BITCODE_RS length = data->u.eed_0.is_tu ? data->u.eed_0.length
                                                   : data->u.eed_0_r2007.length;
           char *s;
-          if (length + 1 + dat->byte < dat->size)
-            bit_chain_alloc_size (dat, (length + 1 + dat->byte) - dat->size);
+          if (length + 1 + dat->byte >= dat->size)
+            bit_chain_alloc_size (dat, length + 1);
           if (length > 255)
             {
               LOG_ERROR ("eed: overlong string %d stripped", (int)length);
@@ -7733,8 +7733,8 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
                 if (length > tu_len)
                   length = (BITCODE_RS)tu_len;
               }
-              if ((length * 2) + 5 + dat->byte < dat->size)
-                bit_chain_alloc_size (dat, (length * 2) + 5 + dat->byte);
+              if ((length * 2) + 5 + dat->byte >= dat->size)
+                bit_chain_alloc_size (dat, (length * 2) + 5);
               bit_write_RS (dat, length);
               for (int j = 0; j < length; j++)
                 bit_write_RS (dat, dest[j]);
@@ -7745,7 +7745,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
             {
               BITCODE_RS length = data->u.eed_0_r2007.length;
               BITCODE_RS *s = (BITCODE_RS *)&data->u.eed_0_r2007.string;
-              if ((length * 2) + 5 + dat->byte < dat->size)
+              if ((length * 2) + 5 + dat->byte >= dat->size)
                 bit_chain_alloc_size (dat, (length * 2) + 5);
               bit_write_RS (dat, length);
               for (int j = 0; j < length; j++)
@@ -7802,7 +7802,7 @@ dwg_encode_eed_data (Bit_Chain *restrict dat, Dwg_Eed_Data *restrict data,
       }
       break;
     case 4:
-      if (data->u.eed_4.length + 1 + dat->byte < dat->size)
+      if (data->u.eed_4.length + 1 + dat->byte >= dat->size)
         bit_chain_alloc_size (dat, data->u.eed_4.length + 1);
       bit_write_RC (dat, data->u.eed_4.length);
       bit_write_TF (dat, (BITCODE_TF)data->u.eed_4.data, data->u.eed_4.length);
