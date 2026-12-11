@@ -85,6 +85,11 @@ static double cur_x, cur_y, start_x, start_y;
 // a line of 0.25 mm is this wide, in the DWG units
 static double line_unit = 1.0;
 static int block_depth = 0;
+// Block expansions (INSERT, each MINSERT cell, DIMENSION block) per pass.
+// The depth limit alone allows exponential fan-out; no real drawing comes
+// near a million block instances.
+#define MAX_BLOCKS_DRAWN 1000000UL
+static unsigned long num_blocks_drawn = 0;
 // The first pass only measures the extents of what is drawn, as the extents
 // in the header are often not usable: the points go through the current
 // block transformation xf (a, b, c, d, e, f) into the bounding box.
@@ -2379,6 +2384,23 @@ pop_transform (const double saved[6])
     pl_restorestate_r (plotter);
 }
 
+// Count one more block expansion, false when the budget of the pass is used
+static int
+block_budget (void)
+{
+  if (num_blocks_drawn >= MAX_BLOCKS_DRAWN)
+    {
+      if (num_blocks_drawn == MAX_BLOCKS_DRAWN)
+        {
+          fprintf (stderr, "Too many block references, rest ignored\n");
+          num_blocks_drawn++;
+        }
+      return 0;
+    }
+  num_blocks_drawn++;
+  return 1;
+}
+
 // A block at its INSERT, or each of the cols x rows of a MINSERT: the block
 // coordinates are relative to its base point. The transformation of libplot
 // nests with savestate.
@@ -2434,12 +2456,15 @@ draw_insert (Dwg_Object *obj, const BITCODE_H block_header,
         const double f
             = ins_pt.y + sn * ox + cs * oy - b * base_x - d * base_y;
         double saved[6];
+        if (!block_budget ())
+          goto done;
         push_transform (a, b, c, d, e, f, saved);
         block_depth++;
         output_BLOCK_HEADER (blk);
         block_depth--;
         pop_transform (saved);
       }
+done:
   output_attribs (obj);
   byblock = saved_byblock;
 }
@@ -2506,7 +2531,7 @@ output_DIMENSION (Dwg_Object *obj)
   int moved;
   if (entity_invisible (obj) || !dim || !dim->block)
     return;
-  if (block_depth >= MAX_BLOCK_DEPTH)
+  if (block_depth >= MAX_BLOCK_DEPTH || !block_budget ())
     return;
   // the block is drawn at the insertion point of the clones, in the OCS
   clone.x = dim->clone_ins_pt.x;
@@ -3842,6 +3867,7 @@ output_plot (Dwg_Data *dwg)
   // the first pass measures the extents
   measuring = 1;
   block_depth = 0;
+  num_blocks_drawn = 0;
   // the paper space, if it has more than VIEWPORTs, else the model space
   pspace = 0;
   if (!mspace && (ref = dwg_paper_space_ref (dwg)))
@@ -3850,6 +3876,7 @@ output_plot (Dwg_Data *dwg)
   bb_xmax = bb_ymax = -1e300;
   output_spaces (dwg);
   measuring = 0;
+  num_blocks_drawn = 0;
   if (bb_xmin > bb_xmax || bb_ymin > bb_ymax) // nothing to draw
     {
       bb_xmin = bb_ymin = 0.0;
