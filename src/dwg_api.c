@@ -26711,7 +26711,10 @@ dwg_encrypt_SAT1 (BITCODE_BL blocksize, BITCODE_RC *restrict acis_data,
 {
   BITCODE_RC *encr_sat_data = (BITCODE_RC *)calloc (blocksize + 1, 1);
   int i;
-  for (i = 0; i < (int)blocksize; i++)
+  if (!encr_sat_data)
+    return NULL;
+  // acis_data is a NUL-terminated SAT text: never read past its end
+  for (i = 0; i < (int)blocksize && acis_data[i]; i++)
     {
       if (acis_data[i] <= 32)
         encr_sat_data[i] = acis_data[i];

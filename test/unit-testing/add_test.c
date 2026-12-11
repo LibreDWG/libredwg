@@ -8699,6 +8699,27 @@ test_tablectrl_get_entry_no_entries (void)
   return numfailed ();
 }
 
+// A block size above the SAT text length: encrypt the text only, never
+// read past its end.
+static int
+test_encrypt_SAT1_short_text (void)
+{
+  BITCODE_RC *sat = (BITCODE_RC *)strdup ("ab");
+  char *encr;
+  int idx = 0;
+
+  failed = 0;
+  encr = dwg_encrypt_SAT1 (64, sat, &idx);
+  if (!encr || encr[0] != (char)(159 - 'a') || encr[1] != (char)(159 - 'b')
+      || encr[2] || idx != 2)
+    fail ("encrypt_SAT1: short text, idx %d", idx);
+  else
+    ok ("encrypt_SAT1: stops at the end of the text");
+  free (encr);
+  free (sat);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -8815,6 +8836,7 @@ main (int argc, char *argv[])
   error += test_json_upconv_acidblockref_owner ();
   error += test_json_upconv_dropped_owner ();
   error += test_tablectrl_get_entry_no_entries ();
+  error += test_encrypt_SAT1_short_text ();
   error += test_class_object_type ();
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
