@@ -8248,6 +8248,38 @@ test_preR13_negative_table_count (void)
   return numfailed ();
 }
 
+/* A pre-r13 DWG decoded with a preset r13+ target version got the r13+
+   sections, too few for the pre-r13 tables, which wrote past
+   header.section. */
+static int
+test_preR13_preset_r2000 (void)
+{
+  Bit_Chain dat;
+  Dwg_Data dwg;
+  int error;
+
+  failed = 0;
+  if (!load_r11_entities_2d (&dat))
+    {
+      ok ("preR13_preset_r2000: skipped, no r11/entities-2d.dwg");
+      return 0;
+    }
+  memset (&dwg, 0, sizeof (dwg));
+  dwg.header.version = R_2000;
+  error = dwg_decode (&dat, &dwg);
+  loglevel = is_make_silent () ? 0 : 2; // the decoder resets it
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("preR13_preset_r2000: error 0x%x", error);
+  else if (dwg.header.from_version >= R_13b1 || dwg.header.version >= R_13b1)
+    fail ("preR13_preset_r2000: decoded as version %d from %d",
+          (int)dwg.header.version, (int)dwg.header.from_version);
+  else
+    ok ("preR13_preset_r2000");
+  dwg_free (&dwg);
+  free (dat.chain);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -8495,6 +8527,7 @@ main (int argc, char *argv[])
   error += test_clip_verts_rect ();
 #endif
   error += test_preR13_negative_table_count ();
+  error += test_preR13_preset_r2000 ();
 
   return error;
 }

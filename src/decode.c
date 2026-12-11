@@ -235,7 +235,11 @@ dwg_decode (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       return DWG_ERR_INVALIDDWG;
     }
   dat->from_version = dwg->header.from_version;
-  if (!dwg->header.version) // target version not set
+  // target version not set. A pre-R13 file is decoded into its own
+  // layout, with its sections and header variables: a preset R13+ target
+  // version overflowed header.section
+  if (!dwg->header.version
+      || (dat->from_version < R_13b1 && dwg->header.version >= R_13b1))
     {
       dat->version = dwg->header.version = dat->from_version;
     }
