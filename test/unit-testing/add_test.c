@@ -8671,6 +8671,34 @@ test_json_upconv_dropped_owner (void)
 }
 #endif
 
+// A partially decoded control keeps num_entries with no entries array:
+// the getter must not index it.
+static int
+test_tablectrl_get_entry_no_entries (void)
+{
+  Dwg_Object obj;
+  Dwg_Object_Object oo;
+  Dwg_Object_LAYER_CONTROL ctrl;
+  dwg_object_ref *ref;
+  int error = 0;
+
+  failed = 0;
+  memset (&obj, 0, sizeof (obj));
+  memset (&oo, 0, sizeof (oo));
+  memset (&ctrl, 0, sizeof (ctrl));
+  obj.supertype = DWG_SUPERTYPE_OBJECT;
+  obj.type = obj.fixedtype = DWG_TYPE_LAYER_CONTROL;
+  obj.tio.object = &oo;
+  oo.tio.LAYER_CONTROL = &ctrl;
+  ctrl.num_entries = 2;
+  ref = dwg_object_tablectrl_get_entry (&obj, 1, &error);
+  if (ref || !error)
+    fail ("tablectrl_get_entry: entry of a NULL entries array");
+  else
+    ok ("tablectrl_get_entry: no entry without entries");
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -8786,6 +8814,7 @@ main (int argc, char *argv[])
   error += test_json_class_types ();
   error += test_json_upconv_acidblockref_owner ();
   error += test_json_upconv_dropped_owner ();
+  error += test_tablectrl_get_entry_no_entries ();
   error += test_class_object_type ();
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();

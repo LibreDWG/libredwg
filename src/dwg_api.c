@@ -11798,7 +11798,7 @@ EXPORT dwg_object_ref *
 dwg_obj_appid_control_get_appid (const dwg_obj_appid_control *restrict appid,
                                  const BITCODE_BS idx, int *restrict error)
 {
-  if (appid != NULL && idx < appid->num_entries)
+  if (appid != NULL && appid->entries && idx < appid->num_entries)
     {
       *error = 0;
       return appid->entries[idx];
@@ -25553,7 +25553,7 @@ dwg_object_tablectrl_get_entry (const dwg_object *restrict obj,
       // HACK: we can guarantee a common layout of the common fields
       Dwg_Object_STYLE_CONTROL *ctrl = obj->tio.object->tio.STYLE_CONTROL;
       const BITCODE_BS count = ctrl->num_entries;
-      if (idx < count)
+      if (ctrl->entries && idx < count)
         {
           *error = 0;
           return ctrl->entries[idx];
