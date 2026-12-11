@@ -2112,6 +2112,39 @@ typedef union _encrypted_section_header
 } encrypted_section_header;
 #pragma pack(pop)
 
+/* A page may only be used once in a section, else a few compressed bytes
+   are decompressed over and over again. Pages point into
+   dwg->header.section. */
+static int
+section_info_has_duplicate_pages (const Dwg_Data *restrict dwg,
+                                  const Dwg_Section_Info *restrict info)
+{
+  const BITCODE_BL n = dwg->header.num_sections;
+  uint8_t *seen;
+  BITCODE_BL i;
+  int dup = 0;
+  if (info->num_sections < 2)
+    return 0;
+  seen = (uint8_t *)calloc (((size_t)n + 7) / 8, 1);
+  if (!seen)
+    return 1;
+  for (i = 0; i < info->num_sections && !dup; i++)
+    {
+      const Dwg_Section *sec = info->sections[i];
+      size_t idx;
+      if (!sec)
+        continue;
+      if (sec < dwg->header.section || sec >= &dwg->header.section[n])
+        continue;
+      idx = (size_t)(sec - dwg->header.section);
+      if ((seen[idx / 8] >> (idx % 8)) & 1)
+        dup = 1;
+      seen[idx / 8] |= (uint8_t)(1 << (idx % 8));
+    }
+  free (seen);
+  return dup;
+}
+
 static int
 read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
                               Bit_Chain *sec_dat, Dwg_Section_Type type)
@@ -2214,6 +2247,11 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
       }
     max_decomp_size = (uint32_t)max_decomp_size64;
   }
+  if (section_info_has_duplicate_pages (dwg, info))
+    {
+      LOG_ERROR ("Section %s uses a page twice", info->name);
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
   if (info->size > (int64_t)info->num_sections * (int64_t)info->max_decomp_size
       || info->size < 0)
     {
