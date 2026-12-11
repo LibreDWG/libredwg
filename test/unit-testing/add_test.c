@@ -7935,6 +7935,48 @@ test_json_material_gentextures (void)
   return numfailed ();
 }
 
+#  ifndef DISABLE_DXF
+/* DXFB writes the binary proxy_graphics as 310 chunks of its size, not as
+   a string. */
+static int
+test_dxfb_proxy_graphics (void)
+{
+  // the graphics with a NUL in the 2nd byte
+  static const unsigned char gfx[16] = { 0x10, 0, 0, 0, 1, 0, 0, 0, 8 };
+  // 310, 16 bytes
+  static const char chunk[] = { 0x36, 0x01, 16, 0x10, 0, 0, 0, 1, 0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Entity_PROXY_ENTITY *_obj = NULL;
+  char *out;
+  size_t size = 0;
+  failed = 0;
+  if (dwg)
+    _obj = dwg_add_PROXY_ENTITY (
+        dwg_model_space_object (dwg)->tio.object->tio.BLOCK_HEADER);
+  if (!_obj || !(_obj->proxy_graphics = (BITCODE_RC *)malloc (16)))
+    fail ("dxfb_proxy_graphics: cannot create PROXY_ENTITY");
+  else
+    {
+      memcpy (_obj->proxy_graphics, gfx, 16);
+      _obj->proxy_graphics_size = 16;
+      dwg->header.from_version = R_2000;
+      out = write_to_mem (dwg, 'b', &size);
+      if (!out)
+        fail ("dxfb_proxy_graphics: no DXFB");
+      else if (count_mem (out, size, chunk, sizeof (chunk)) != 1)
+        fail ("dxfb_proxy_graphics: no binary 310 chunk");
+      else
+        ok ("dxfb_proxy_graphics: binary 310 chunk");
+      free (out);
+    }
+  if (dwg)
+    {
+      dwg_free (dwg);
+      free (dwg);
+    }
+  return numfailed ();
+}
+#  endif
 #endif
 
 #ifndef DISABLE_DXF
@@ -9219,6 +9261,9 @@ main (int argc, char *argv[])
   error += test_json_table_cells ();
   error += test_json_3dsolid_block_size ();
   error += test_json_material_gentextures ();
+#  ifndef DISABLE_DXF
+  error += test_dxfb_proxy_graphics ();
+#  endif
   error += test_json_dotted_pointer_keys_struct ();
   error += test_json_dotted_pointer_keys_array ();
   error += test_json_class_types ();

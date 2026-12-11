@@ -345,7 +345,16 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
   {                                                                           \
     FIELD_TV (nam, dxf)                                                       \
   }
-#define FIELD_TF(nam, len, dxf) VALUE_TEXT (_obj->nam, dxf)
+// Group codes 310-319 hold binary chunks of len bytes, not strings
+#define FIELD_TF(nam, len, dxf)                                               \
+  {                                                                           \
+    if ((dxf) >= 310 && (dxf) <= 319)                                         \
+      {                                                                       \
+        VALUE_BINARY (_obj->nam, len, dxf)                                    \
+      }                                                                       \
+    else                                                                      \
+      VALUE_TEXT (_obj->nam, dxf)                                             \
+  }
 #define FIELD_TFF(nam, len, dxf) VALUE_TEXT (_obj->nam, dxf)
 
 // skip if 0
