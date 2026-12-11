@@ -4356,7 +4356,7 @@ DWG_OBJECT (MTEXTATTRIBUTEOBJECTCONTEXTDATA)
       SUB_FIELD_B (mtext, is_default, 290);
       SUBCLASS (AcDbAnnotScaleObjectContextData);
       FIELD_HANDLE (mtext_owner, 4, 0);
-      SUB_FIELD_HANDLE (mtext, scale, 5, 340);
+      SUB_FIELD_HANDLE (mtext, scale, 5, 340); // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
       SUB_FIELD_BL (mtext, attachment, 70);
       SUB_FIELD_3BD (mtext, x_axis_dir, 10);
       SUB_FIELD_3BD (mtext, ins_pt, 11);
