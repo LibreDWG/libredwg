@@ -256,6 +256,39 @@ check_insert_order() {
     fi
 }
 
+# print each ATTRIB and ATTDEF with its tag (2), its text (the first 1) and
+# whether it has an embedded MTEXT (101).
+# awk, not perl: the cmake build does not set PERL, and a native Windows perl
+# prints CRLF.
+attrib_tags() {
+    awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+        code == 0 { if (e != "") print e " " t " " x m
+                    e = ($0 ~ /^ATT(RIB|DEF)$/) ? $0 : ""; t = ""; x = ""; m = ""
+                    next }
+        e != "" && code == 2 && t == "" { t = $0 }
+        e != "" && code == 1 && x == "" { x = $0 }
+        e != "" && code == 101 { m = " 101" }' "$1" | tr -d '\r'
+}
+# a multi-line attribute saved before R2018 is upgraded from its XRECORD
+# ACAD_MLATT: the tag, the text and the embedded MTEXT. The other lines
+# and the XRECORD are not written.
+check_mlatt() {
+    if [ -f "$dwg" ]; then
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2018 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+        got="$(attrib_tags "$tgt"; grep -c ACAD_MLATT "$tgt")"
+        if [ "$got" = "$expect" ]
+        then
+            echo "$tgt" mlatt ok
+            rm "./$tgt" 2>/dev/null
+        else
+            echo "$tgt" mlatt fail: "$got"
+            i=$((i+1))
+            echo "expect=$expect" >"$log"
+            echo "got=$got" >>"$log"
+        fi
+    fi
+}
+
 check_roundtrip() {
     if [ -f "$dwg" ] && [ -x dxf2dwg ]
     then
@@ -364,6 +397,15 @@ do
     rm "./$log" 2>/dev/null
     check_insert_order
 done
+
+dwg="$DATADIR/2013/multiline_attrib.dwg"
+tgt="multiline_attrib_2018.dxf"
+log="multiline_attrib_2018.dxf.log"
+expect='ATTDEF NOTES first line\Psecond line 101
+ATTRIB NOTES alpha\Pbeta\Pgamma 101
+0'
+rm "./$log" 2>/dev/null
+check_mlatt
 
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do

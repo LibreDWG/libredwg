@@ -1371,6 +1371,439 @@ dwg_upgrade_MLINESTYLE (Dwg_Data *restrict dwg,
     }
 }
 
+/* A R2018+ multi-line ATTRIB or ATTDEF saved to an earlier version: the
+   entity has a single-line text and a unique tag (e.g. TAG_001); if the
+   text has more lines, they are more ATTRIBs or ATTDEFs (TAG_002, ...).
+   The XRECORD ACAD_MLATT in the extension dictionary of the entity keeps
+   the R2018 data:
+     70 mtext_type (2: ATTRIB, 4: ATTDEF), 70 (unknown),
+     70 number of the other line entities, 340 each of them,
+     40 (unknown), 2 the tag,
+     1 "Embedded Object", then the fields of the embedded MTEXT, as in its
+     DXF: 10 ins_pt, 40 text height, 41 rect width, 46 rect height,
+     71 attachment, 72 flow direction, 3 and 1 the text, 7 the style name,
+     73 linespace style, 44 linespace factor, ...
+   The XRECORD ACAD_XREC_ROUNDTRIP next to it has the ACAD_MATT_HEIGHT. */
+
+typedef struct mlatt_fields
+{
+  BITCODE_2DPOINT *ins_pt;
+  BITCODE_2DPOINT *alignment_pt;
+  BITCODE_BE *extrusion;
+  BITCODE_RD *rotation;
+  BITCODE_RD *height;
+  BITCODE_T *text;
+  BITCODE_BS *horiz_alignment;
+  BITCODE_BS *vert_alignment;
+  BITCODE_T *tag;
+  BITCODE_H *style;
+  BITCODE_RC *mtext_type;
+  Dwg_AcDbMTextObjectEmbedded *mtext;
+} Mlatt_Fields;
+
+/* Drop an object, the writers skip it */
+static void
+mlatt_drop (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
+{
+  LOG_TRACE ("Drop %s " FORMAT_HV "\n", obj->name ? obj->name : "",
+             obj->handle.value);
+  dwg_free_object (obj);
+  obj->parent = dwg;
+  obj->supertype = DWG_SUPERTYPE_OBJECT;
+  obj->fixedtype = DWG_TYPE_FREED;
+  obj->type = DWG_TYPE_FREED;
+}
+
+static char *
+mlatt_rb_utf8 (const Dwg_Resbuf *restrict rb)
+{
+  if (rb->value.str.is_tu)
+    return rb->value.str.u.wdata ? bit_TU_to_utf8 (rb->value.str.u.wdata)
+                                 : NULL;
+  return rb->value.str.u.data
+             ? bit_TV_to_utf8 (rb->value.str.u.data, rb->value.str.codepage)
+             : NULL;
+}
+
+/* The XRECORD of the extension dictionary entry name, or NULL. Its index in
+   the dictionary in *ip. */
+static Dwg_Object *
+mlatt_xdic_xrecord (Dwg_Data *restrict dwg,
+                    const Dwg_Object_DICTIONARY *restrict dict,
+                    const char *restrict name, BITCODE_BL *restrict ip)
+{
+  if (!dict->texts || !dict->itemhandles)
+    return NULL;
+  for (BITCODE_BL i = 0; i < dict->numitems; i++)
+    {
+      Dwg_Object *o;
+      if (!dict->texts[i] || !dict->itemhandles[i]
+          || !bit_eq_T (dict->texts[i], name))
+        continue;
+      o = dwg_ref_object (dwg, dict->itemhandles[i]);
+      if (!o || o->fixedtype != DWG_TYPE_XRECORD || !o->tio.object
+          || !o->tio.object->tio.XRECORD)
+        return NULL;
+      *ip = i;
+      return o;
+    }
+  return NULL;
+}
+
+/* Remove the entry i from the dictionary, and drop its object */
+static void
+mlatt_xdic_remove (Dwg_Data *restrict dwg,
+                   Dwg_Object_DICTIONARY *restrict dict, const BITCODE_BL i,
+                   Dwg_Object *restrict o)
+{
+  free (dict->texts[i]);
+  memmove (&dict->texts[i], &dict->texts[i + 1],
+           (dict->numitems - i - 1) * sizeof (BITCODE_T));
+  memmove (&dict->itemhandles[i], &dict->itemhandles[i + 1],
+           (dict->numitems - i - 1) * sizeof (BITCODE_H));
+  dict->numitems--;
+  mlatt_drop (dwg, o);
+}
+
+/* Remove the reference to obj from the list of its owner: the attribs of
+   an INSERT, or the entities of a block. */
+static void
+mlatt_unlink (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
+{
+  Dwg_Object_Entity *ent = obj->tio.entity;
+  Dwg_Object *owner
+      = ent->ownerhandle ? dwg_ref_object (dwg, ent->ownerhandle) : NULL;
+  BITCODE_H *list = NULL;
+  BITCODE_BL *num = NULL;
+  BITCODE_BL i, j;
+  if (!owner)
+    return;
+  if (owner->fixedtype == DWG_TYPE_INSERT && owner->tio.entity)
+    {
+      list = owner->tio.entity->tio.INSERT->attribs;
+      num = &owner->tio.entity->tio.INSERT->num_owned;
+    }
+  else if (owner->fixedtype == DWG_TYPE_MINSERT && owner->tio.entity)
+    {
+      list = owner->tio.entity->tio.MINSERT->attribs;
+      num = &owner->tio.entity->tio.MINSERT->num_owned;
+    }
+  else if (owner->fixedtype == DWG_TYPE_BLOCK_HEADER && owner->tio.object)
+    {
+      list = owner->tio.object->tio.BLOCK_HEADER->entities;
+      num = &owner->tio.object->tio.BLOCK_HEADER->num_owned;
+    }
+  if (!list)
+    return;
+  for (i = j = 0; i < *num; i++)
+    if (!list[i] || list[i]->absolute_ref != obj->handle.value)
+      list[j++] = list[i];
+  *num = j;
+}
+
+/* Set the fields of the multi-line attribute f from the ACAD_MLATT data.
+   Returns the number of the other line entities, their handles in
+   others[]. */
+static int
+mlatt_set_fields (Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb,
+                  Mlatt_Fields *restrict f, BITCODE_RLL **restrict others)
+{
+  Dwg_AcDbMTextObjectEmbedded *mt = f->mtext;
+  char *text = NULL;
+  size_t textlen = 0;
+  int num70 = 0, num_others = 0, in_mtext = 0, has_xdir = 0;
+  BITCODE_T tag = NULL;
+  BITCODE_RC mtext_type = 0;
+
+  memset (mt, 0, sizeof (Dwg_AcDbMTextObjectEmbedded));
+  mt->extrusion = *f->extrusion;
+  mt->linespace_style = 1;
+  mt->linespace_factor = 1.0;
+  mt->attachment = 1;
+  mt->flow_dir = 1;
+  for (; rb; rb = rb->nextrb)
+    {
+      if (!in_mtext)
+        {
+          switch (rb->type)
+            {
+            case 70:
+              if (num70 == 0)
+                mtext_type = (BITCODE_RC)rb->value.i16;
+              num70++;
+              break;
+            case 340:
+              {
+                BITCODE_RLL *p = (BITCODE_RLL *)realloc (
+                    *others, (num_others + 1) * sizeof (BITCODE_RLL));
+                if (!p)
+                  return -1;
+                *others = p;
+                p[num_others++] = rb->value.absref;
+              }
+              break;
+            case 2:
+              if (!tag)
+                {
+                  char *u8 = mlatt_rb_utf8 (rb);
+                  if (u8 && *u8)
+                    tag = bit_utf8_to_T (u8);
+                  free (u8);
+                }
+              break;
+            case 1:
+              in_mtext = 1; // "Embedded Object"
+              break;
+            default:
+              break;
+            }
+          continue;
+        }
+      switch (rb->type)
+        {
+        case 10:
+          mt->ins_pt.x = rb->value.pt[0];
+          mt->ins_pt.y = rb->value.pt[1];
+          mt->ins_pt.z = rb->value.pt[2];
+          break;
+        case 11:
+          mt->x_axis_dir.x = rb->value.pt[0];
+          mt->x_axis_dir.y = rb->value.pt[1];
+          mt->x_axis_dir.z = rb->value.pt[2];
+          has_xdir = 1;
+          break;
+        case 210:
+          mt->extrusion.x = rb->value.pt[0];
+          mt->extrusion.y = rb->value.pt[1];
+          mt->extrusion.z = rb->value.pt[2];
+          break;
+        case 40:
+          mt->text_height = rb->value.dbl;
+          break;
+        case 41:
+          mt->rect_width = rb->value.dbl;
+          break;
+        case 46:
+          mt->rect_height = rb->value.dbl;
+          break;
+        case 42:
+          mt->extents_width = rb->value.dbl;
+          break;
+        case 43:
+          mt->extents_height = rb->value.dbl;
+          break;
+        case 44:
+          mt->linespace_factor = rb->value.dbl;
+          break;
+        case 71:
+          mt->attachment = (BITCODE_BS)rb->value.i16;
+          break;
+        case 72:
+          mt->flow_dir = (BITCODE_BS)rb->value.i16;
+          break;
+        case 73:
+          mt->linespace_style = (BITCODE_BS)rb->value.i16;
+          break;
+        case 1:
+        case 3: // the text in chunks: 3 ... 1
+          {
+            char *u8 = mlatt_rb_utf8 (rb);
+            size_t len = u8 ? strlen (u8) : 0;
+            char *p = (char *)realloc (text, textlen + len + 1);
+            if (!p)
+              {
+                free (u8);
+                free (text);
+                return -1;
+              }
+            text = p;
+            if (len)
+              memcpy (&text[textlen], u8, len);
+            textlen += len;
+            text[textlen] = '\0';
+            free (u8);
+          }
+          break;
+        case 7:
+          {
+            char *u8 = mlatt_rb_utf8 (rb);
+            BITCODE_H ref
+                = u8 ? dwg_find_tablehandle_silent (dwg, u8, "STYLE") : NULL;
+            if (ref)
+              mt->style = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+            free (u8);
+          }
+          break;
+        default:
+          LOG_TRACE ("ACAD_MLATT: skip %d\n", rb->type);
+          break;
+        }
+    }
+  if (mtext_type < 2 || !tag || !text)
+    {
+      free (tag);
+      free (text);
+      return -1;
+    }
+  if (!has_xdir)
+    {
+      mt->x_axis_dir.x = cos (*f->rotation);
+      mt->x_axis_dir.y = sin (*f->rotation);
+    }
+  if (!mt->style && *f->style && (*f->style)->absolute_ref)
+    mt->style = dwg_add_handleref (dwg, 5, (*f->style)->absolute_ref, NULL);
+  mt->text = bit_utf8_to_T (text);
+  free (text);
+  free (*f->tag);
+  *f->tag = tag;
+  free (*f->text);
+  *f->text = bit_dup_T (mt->text);
+  *f->mtext_type = mtext_type;
+
+  /* The text alignment follows the attachment of the MTEXT, with the
+     alignment point at its insertion point. The single line had its own. */
+  {
+    const int att
+        = mt->attachment >= 1 && mt->attachment <= 9 ? mt->attachment - 1 : 0;
+    const BITCODE_BS vert = (BITCODE_BS)(3 - att / 3); // 3 top, 1 bottom
+    const BITCODE_BS horiz = (BITCODE_BS)(att % 3);
+    if (*f->vert_alignment != vert || *f->horiz_alignment != horiz)
+      {
+        /* the insertion point in the OCS of the entity */
+        BITCODE_3BD ax = { 1.0, 0.0, 0.0 }, ay = { 0.0, 1.0, 0.0 };
+        const double off = vert == 3   ? *f->height
+                           : vert == 2 ? *f->height / 2.0
+                                       : 0.0;
+        BITCODE_2DPOINT pt;
+        transform_OCS (&ax, ax, *f->extrusion);
+        transform_OCS (&ay, ay, *f->extrusion);
+        pt.x = mt->ins_pt.x * ax.x + mt->ins_pt.y * ax.y + mt->ins_pt.z * ax.z;
+        pt.y = mt->ins_pt.x * ay.x + mt->ins_pt.y * ay.y + mt->ins_pt.z * ay.z;
+        *f->alignment_pt = pt;
+        f->ins_pt->x = pt.x + off * sin (*f->rotation);
+        f->ins_pt->y = pt.y - off * cos (*f->rotation);
+        *f->vert_alignment = vert;
+        *f->horiz_alignment = horiz;
+      }
+  }
+  return num_others;
+}
+
+/* R2018 writes multi-line attributes as such: upgrade them as the ODA File
+   Converter does. The tag, the text and the embedded MTEXT are set from
+   ACAD_MLATT, the other line entities and the XRECORDs are dropped. Only for
+   R2004+ drawings, earlier ones link their entities. */
+int
+upgrade_MLATT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
+{
+  const Dwg_Version_Type version = dwg->header.version;
+  int num = 0;
+  if (dat->version < R_2018 || dat->from_version >= R_2018
+      || dat->from_version < R_2004)
+    return 0;
+  /* the free functions use the version of the source */
+  dwg->header.version = dat->from_version;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      Dwg_Object_Entity *ent;
+      Dwg_Object *xdic, *xrec, *rt;
+      Dwg_Object_DICTIONARY *dict;
+      Mlatt_Fields f;
+      BITCODE_RLL *others = NULL;
+      BITCODE_BL mi, ri;
+      int n;
+
+      if ((obj->fixedtype != DWG_TYPE_ATTRIB
+           && obj->fixedtype != DWG_TYPE_ATTDEF)
+          || obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity
+          || !obj->tio.entity->tio.ATTRIB || !obj->tio.entity->xdicobjhandle)
+        continue;
+      ent = obj->tio.entity;
+      xdic = dwg_ref_object (dwg, ent->xdicobjhandle);
+      if (!xdic || xdic->fixedtype != DWG_TYPE_DICTIONARY || !xdic->tio.object
+          || !xdic->tio.object->tio.DICTIONARY)
+        continue;
+      dict = xdic->tio.object->tio.DICTIONARY;
+      xrec = mlatt_xdic_xrecord (dwg, dict, "ACAD_MLATT", &mi);
+      if (!xrec)
+        continue;
+#define MLATT_FIELDS(token, textfield)                                        \
+  {                                                                           \
+    Dwg_Entity_##token *_o = ent->tio.token;                                  \
+    f.ins_pt = &_o->ins_pt;                                                   \
+    f.alignment_pt = &_o->alignment_pt;                                       \
+    f.extrusion = &_o->extrusion;                                             \
+    f.rotation = &_o->rotation;                                               \
+    f.height = &_o->height;                                                   \
+    f.text = &_o->textfield;                                                  \
+    f.horiz_alignment = &_o->horiz_alignment;                                 \
+    f.vert_alignment = &_o->vert_alignment;                                   \
+    f.tag = &_o->tag;                                                         \
+    f.style = &_o->style;                                                     \
+    f.mtext_type = &_o->mtext_type;                                           \
+    f.mtext = &_o->mtext;                                                     \
+  }
+      if (obj->fixedtype == DWG_TYPE_ATTRIB)
+        MLATT_FIELDS (ATTRIB, text_value)
+      else
+        MLATT_FIELDS (ATTDEF, default_value)
+#undef MLATT_FIELDS
+      n = mlatt_set_fields (dwg, xrec->tio.object->tio.XRECORD->xdata, &f,
+                            &others);
+      if (n < 0)
+        {
+          LOG_WARN ("Invalid ACAD_MLATT of %s " FORMAT_HV, obj->name,
+                    obj->handle.value);
+          free (others);
+          continue;
+        }
+      LOG_TRACE ("Upgrade multi-line %s " FORMAT_HV ", drop %d lines\n",
+                 obj->name, obj->handle.value, n);
+      num++;
+      /* the other lines */
+      for (int k = 0; k < n; k++)
+        {
+          Dwg_Object *o = dwg_resolve_handle_silent (dwg, others[k]);
+          if (o && o != obj && o->fixedtype == obj->fixedtype)
+            {
+              mlatt_unlink (dwg, o);
+              mlatt_drop (dwg, o);
+            }
+        }
+      free (others);
+      /* ACAD_XREC_ROUNDTRIP only with the ACAD_MATT_HEIGHT */
+      rt = mlatt_xdic_xrecord (dwg, dict, "ACAD_XREC_ROUNDTRIP", &ri);
+      if (rt)
+        {
+          const Dwg_Resbuf *rb = rt->tio.object->tio.XRECORD->xdata;
+          int other = 0;
+          for (const Dwg_Resbuf *r = rb ? rb->nextrb : NULL; r; r = r->nextrb)
+            if (r->type == 102)
+              other = 1;
+          if (rb && !other && rb->type == 102 && rb->value.str.u.data)
+            {
+              char *u8 = mlatt_rb_utf8 (rb);
+              if (u8 && strEQc (u8, "ACAD_MATT_HEIGHT"))
+                mlatt_xdic_remove (dwg, dict, ri, rt);
+              free (u8);
+            }
+        }
+      mlatt_xdic_xrecord (dwg, dict, "ACAD_MLATT", &mi);
+      mlatt_xdic_remove (dwg, dict, mi, xrec);
+      if (!dict->numitems)
+        {
+          ent->xdicobjhandle = NULL;
+          ent->is_xdic_missing = 1;
+          mlatt_drop (dwg, xdic);
+        }
+    }
+  dwg->header.version = version;
+  if (num)
+    LOG_INFO ("Upgraded %d multi-line attributes\n", num);
+  return 0;
+}
+
 /* The layout of a GEODATA follows the version written, not the object: class
    version 1 until r2007 (by r2009), 2 for r2010 and 3 since r2013, in the
    DWG and in the DXF. Set the class version, and the fields which only the
