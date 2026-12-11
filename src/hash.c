@@ -40,19 +40,25 @@ hash_new (uint64_t size)
     size <<= 1U;
   hash->array = (struct _hashbucket *)calloc (
       size, sizeof (struct _hashbucket)); // key+value pairs
+  if (!hash->array)
+    {
+      free (hash);
+      return NULL;
+    }
   hash->elems = 0;
   hash->size = size;
   return hash;
 }
 
-// if exceeds load factor
+// if one more element exceeds the load factor
 static inline int
 hash_need_resize (dwg_inthash *hash)
 {
-  return (uint64_t)(hash->elems * 100.0 / HASH_LOAD) > hash->size;
+  return (uint64_t)((hash->elems + 1) * 100.0 / HASH_LOAD) > hash->size;
 }
 
-static void
+// Returns 0 if out of memory, the old table is kept then.
+static int
 hash_resize (dwg_inthash *hash)
 {
   dwg_inthash oldhash = *hash;
@@ -65,19 +71,19 @@ hash_resize (dwg_inthash *hash)
   if (!hash->array)
     {
       *hash = oldhash;
-      return;
+      return 0;
     }
   hash->elems = 0;
   hash->size = size;
-  memset (hash->array, 0, size * sizeof (struct _hashbucket));
-  // spread out the old elements in double space, less collisions
+  // spread out the old elements in double space, less collisions.
+  // Below the load factor, this does not resize again.
   for (i = 0; i < oldhash.size; i++)
     {
       if (oldhash.array[i].key)
         hash_set (hash, oldhash.array[i].key, oldhash.array[i].value);
     }
   free (oldhash.array);
-  return;
+  return 1;
 }
 
 // found this gem by Thomas Mueller at stackoverflow. triviality threshold.
@@ -120,21 +126,22 @@ hash_get (dwg_inthash *hash, uint64_t key)
 void
 hash_set (dwg_inthash *hash, uint64_t key, uint64_t value)
 {
-  uint64_t i = hash_func (key) % hash->size;
-  uint64_t j = i;
+  uint64_t i;
   if (key == 0)
     {
       HANDLER (OUTPUT, "forbidden 0 key\n");
       return;
     }
-  // empty slot
-  if (!hash->array[i].key)
+  // Keep the fill below the load factor before every insert: probe runs,
+  // and misses in hash_get, stay short. A full table would make every miss
+  // scan all of it.
+  if (hash_need_resize (hash) && !hash_resize (hash)
+      && hash->elems + 1 >= hash->size)
     {
-      hash->array[i].key = key;
-      hash->array[i].value = value;
-      hash->elems++;
+      HANDLER (OUTPUT, "hash table full, out of memory\n");
       return;
     }
+  i = hash_func (key) % hash->size;
   while (hash->array[i].key)
     {
       if (hash->array[i].key == key)
@@ -142,44 +149,9 @@ hash_set (dwg_inthash *hash, uint64_t key, uint64_t value)
           hash->array[i].value = value;
           return;
         }
-      // HANDLER (OUTPUT, "set collision at %d\n", i);
-      i++; // linear probing with wrap around
+      i++; // linear probing with wrap around. a free slot exists.
       if (i == hash->size)
         i = 0;
-      if (i == j) // not found
-        {
-          // HANDLER (OUTPUT, "set not found at %d\n", i);
-          // if does not exist, add at i+1
-          if (hash_need_resize (hash))
-            {
-              // HANDLER (OUTPUT, "resize at %d\n", hash->size);
-              hash_resize (hash);
-              hash_set (hash, key, value);
-              return;
-            }
-          while (hash->array[i].key) // find next empty slot
-            {
-              // up to here we have no coverage!
-              // HANDLER (OUTPUT, "set 2nd collision at %d\n", i);
-              i++; // again linear probing with wrap around
-              if (i == hash->size)
-                i = 0;
-              if (i == j) // not found
-                {
-                  // HANDLER (OUTPUT, "not found resize at %d\n", hash->size);
-                  hash_resize (hash); // guarantees new empty slots
-                  hash_set (hash, key, value);
-                  return;
-                }
-              else
-                { // insert at empty slot
-                  hash->array[i].key = key;
-                  hash->array[i].value = value;
-                  hash->elems++;
-                  return;
-                }
-            }
-        }
     }
   // empty slot
   hash->array[i].key = key;
