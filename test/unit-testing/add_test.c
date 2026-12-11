@@ -9419,6 +9419,42 @@ test_json_fixed_matrix (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// Invalid hex stops the decoding: the rest of the buffer is zero-filled,
+// not uninitialized heap (CWE-908).
+static int
+test_json_invalid_hex (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"LINE\",\"index\":0,\"type\":19,"
+        "\"handle\":[0,1,20],\"preview\":\"ZZ4142434445464748\"}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_invalid_hex: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_LINE);
+  if (!obj)
+    fail ("json_invalid_hex: no LINE");
+  else
+    {
+      Dwg_Object_Entity *ent = obj->tio.entity;
+      unsigned sum = 0;
+      if (ent->preview)
+        for (BITCODE_BLL k = 0; k < ent->preview_size; k++)
+          sum |= ent->preview[k];
+      if (sum)
+        fail ("json_invalid_hex: preview not zero-filled");
+      else
+        ok ("json_invalid_hex: preview zero-filled");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9553,6 +9589,7 @@ main (int argc, char *argv[])
   error += test_json_3dsolid_block_size ();
   error += test_json_3dsolid_sab_blocks ();
   error += test_json_fixed_matrix ();
+  error += test_json_invalid_hex ();
 #endif
   error += test_names ();
   error += test_api_version ();

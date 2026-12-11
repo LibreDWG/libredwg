@@ -649,7 +649,8 @@ json_binary (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
   const char *str = (char *)&dat->chain[t->start];
   const size_t blen = len / 2;
   size_t read;
-  unsigned char *buf = len ? (unsigned char *)malloc (blen + 1) : NULL;
+  // zero-filled: an invalid hex digit stops the decoding (CWE-908)
+  unsigned char *buf = len ? (unsigned char *)calloc (blen + 1, 1) : NULL;
   char *pos = (char *)str;
   char *old;
 
@@ -669,7 +670,7 @@ json_binary (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
       tokens->index++;
       return NULL;
     }
-  if ((read = in_hex2bin (buf, pos, blen) != blen))
+  if ((read = in_hex2bin (buf, pos, blen)) != blen)
     LOG_ERROR ("json_binary in_hex2bin with key %s at pos %" PRIuSIZE
                " of %" PRIuSIZE,
                key, read, blen);
@@ -2243,8 +2244,8 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       free (s);
                       return DWG_ERR_INVALIDTYPE;
                     }
-                  if ((read = in_hex2bin ((unsigned char *)&s[15], pos, blen)
-                              != blen))
+                  if ((read = in_hex2bin ((unsigned char *)&s[15], pos, blen))
+                      != blen)
                     LOG_ERROR ("in_hex2bin with key %s at pos %u of %u",
                                "acis_data", read, blen);
                   len = 15 + blen;
@@ -3023,13 +3024,13 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               size_t blen = len / 2;
               size_t read;
               unsigned char *buf
-                  = len ? (unsigned char *)malloc (blen + 1) : NULL;
+                  = len ? (unsigned char *)calloc (blen + 1, 1) : NULL;
               char *pos = str;
               char *old;
               const Dwg_DYNAPI_field *sf;
               if (buf && pos)
                 {
-                  if ((read = in_hex2bin (buf, pos, blen) != blen))
+                  if ((read = in_hex2bin (buf, pos, blen)) != blen)
                     LOG_ERROR ("in_hex2bin with key %s at pos %" PRIuSIZE
                                " of %" PRIuSIZE,
                                key, read, blen);
@@ -4685,7 +4686,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               BITCODE_TF buf;
               if (!hex)
                 goto harderr;
-              buf = (BITCODE_TF)malloc (blen + 1);
+              buf = (BITCODE_TF)calloc (blen + 1, 1);
               if (!buf)
                 {
                   free (hex);
@@ -4725,7 +4726,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               char *hex = json_string (dat, tokens);
               const size_t blen = len / 2;
               size_t read;
-              BITCODE_TF buf = (BITCODE_TF)malloc (blen + 1);
+              BITCODE_TF buf = (BITCODE_TF)calloc (blen + 1, 1);
               if (hex)
                 {
                   if ((read = in_hex2bin (buf, hex, blen)) != blen)
