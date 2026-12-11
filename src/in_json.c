@@ -2264,8 +2264,21 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (acis_version > 1)
     {
       BITCODE_BL *block_size = (BITCODE_BL *)calloc (2, sizeof (BITCODE_BL));
-      if (!block_size)
-        return DWG_ERR_OUTOFMEM;
+      char **encr = (char **)calloc (2, sizeof (char *));
+      if (!block_size || !encr)
+        {
+          free (block_size);
+          free (encr);
+          return DWG_ERR_OUTOFMEM;
+        }
+      // encr_sat_data[] and block_size[] have num_blocks + 1 entries
+      if (_obj->encr_sat_data)
+        {
+          for (BITCODE_BL k = 0; k <= _obj->num_blocks; k++)
+            free (_obj->encr_sat_data[k]);
+          free (_obj->encr_sat_data);
+        }
+      _obj->encr_sat_data = encr;
       block_size[0] = len;
       block_size[1] = 0;
       LOG_TRACE (" num_blocks: " FORMAT_BL " [BL]\n", 1);

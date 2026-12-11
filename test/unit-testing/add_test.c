@@ -9349,6 +9349,42 @@ test_json_3dsolid_block_size (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// A version 2 acis_data after encr_sat_data [] keeps encr_sat_data[] at
+// num_blocks + 1 entries (CWE-125).
+static int
+test_json_3dsolid_sab_blocks (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1032\"},"
+        "\"OBJECTS\":[{\"entity\":\"3DSOLID\",\"index\":0,\"type\":38,"
+        "\"handle\":[0,1,32],\"acis_empty\":0,\"encr_sat_data\":[],"
+        "\"version\":2,\"acis_data\":[\"ACIS BinaryFile\",\"41424344\"]}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_3dsolid_sab_blocks: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE__3DSOLID);
+  if (!obj)
+    fail ("json_3dsolid_sab_blocks: no 3DSOLID");
+  else
+    {
+      Dwg_Entity__3DSOLID *_obj = obj->tio.entity->tio._3DSOLID;
+      if (_obj->num_blocks != 1 || !_obj->encr_sat_data
+          || _obj->encr_sat_data[1] || !_obj->block_size
+          || _obj->block_size[1])
+        fail ("json_3dsolid_sab_blocks: encr_sat_data[] and block_size[] "
+              "not num_blocks + 1");
+      else
+        ok ("json_3dsolid_sab_blocks: num_blocks + 1 entries");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9481,6 +9517,7 @@ main (int argc, char *argv[])
   error += test_json_table_cells ();
   error += test_json_eed_no_value ();
   error += test_json_3dsolid_block_size ();
+  error += test_json_3dsolid_sab_blocks ();
 #endif
   error += test_names ();
   error += test_api_version ();
