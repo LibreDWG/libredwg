@@ -94,7 +94,7 @@ void dwg_set_handle_size (Dwg_Handle *restrict hdl);
 void ordered_ref_add (Dwg_Data *dwg, Dwg_Object_Ref *ref);
 void ordered_ref_sort (Dwg_Data *dwg);
 const Dwg_Object_Ref *ordered_ref_find (Dwg_Data *dwg, const BITCODE_RC code,
-                                        const unsigned long absref);
+                                        const BITCODE_RLL absref);
 static void dwg_init_handseed (Dwg_Data *dwg);
 
 /*------------------------------------------------------------------------------
@@ -2774,7 +2774,7 @@ const int lweights[] = { 0,
 EXPORT int
 dxf_cvt_lweight (const BITCODE_BSd value)
 {
-  return lweights[value % 32];
+  return lweights[(unsigned)value % 32]; // not negative
 }
 
 EXPORT BITCODE_BSd
@@ -4363,6 +4363,9 @@ split_filepath (const char *filepath, char **extp)
     return NULL;
 #endif
   copy = strdup (filepath);
+  // basename ("") returns the static ".", longer than the copy
+  if (!copy || !*copy)
+    return copy;
 #ifdef HAVE_BASENAME
   base = basename (copy);
 #else
@@ -4885,7 +4888,7 @@ ordered_ref_sort (Dwg_Data *dwg)
 
 const Dwg_Object_Ref *
 ordered_ref_find (Dwg_Data *dwg, const BITCODE_RC code,
-                  const unsigned long absref)
+                  const BITCODE_RLL absref)
 {
   Dwg_Object_Ref nKey;
   if (0 == dwg->num_object_refs)

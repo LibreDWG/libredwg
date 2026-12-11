@@ -135,9 +135,10 @@ load_dwg (char *filename, unsigned int opts)
 
 #ifdef USE_WRITE
   // "_new.dwg" + NUL = 9. base is at most as long as filename.
-  char *new_filename = (char *)malloc (strlen (filename) + 9);
   char *fn = strdup (filename);
   char *base = basename (fn);
+  // basename ("") is ".", longer than filename
+  char *new_filename = (char *)malloc (strlen (base) + 9);
   char *p;
   struct stat st;
 

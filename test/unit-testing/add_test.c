@@ -8909,6 +8909,24 @@ test_bmp_header_size_wrap (void)
   return numfailed ();
 }
 
+/* An empty underlay filename: split_filepath must not copy basename's "."
+   into the 1-byte copy. Checked by valgrind. */
+static int
+test_pdfunderlay_empty_filename (void)
+{
+  const dwg_point_3d pt = { 0, 0, 0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object_BLOCK_HEADER *ms
+      = dwg_model_space_object (dwg)->tio.object->tio.BLOCK_HEADER;
+
+  failed = 0;
+  dwg_add_PDFUNDERLAY (ms, "", &pt, 1.0, 0.0);
+  ok ("pdfunderlay_empty_filename");
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -9176,6 +9194,7 @@ main (int argc, char *argv[])
   error += test_find_table_extname_nulls ();
   error += test_owned_subentity_iterator ();
   error += test_bmp_header_size_wrap ();
+  error += test_pdfunderlay_empty_filename ();
 
   return error;
 }
