@@ -3315,7 +3315,7 @@ output_MESH (Dwg_Object *obj)
         {
           const BITCODE_BL n = mesh->faces[pos++];
           BITCODE_BL k;
-          if (n < 2 || pos + n > mesh->num_faces)
+          if (n < 2 || n > mesh->num_faces - pos) // pos + n may wrap
             break;
           for (k = 0; k < n; k++)
             {
