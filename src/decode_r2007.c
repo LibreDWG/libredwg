@@ -348,6 +348,12 @@ read_literal_length (BITCODE_RC *restrict *src,
               n = *(*src)++;
               n |= (*(*src)++ << 8);
               length += n;
+              // the literal follows in src. also stops a 32bit wrap
+              if (length > (size_t)(src_end - *src))
+                {
+                  LOG_ERROR ("Decompression error: literal length overflow");
+                  return DWG_ERR_INTERNALERROR;
+                }
             }
           while (n == 0xFFFF);
         }
@@ -444,7 +450,7 @@ decompress_r2007 (BITCODE_RC *restrict dst, const unsigned dst_size,
 
   LOG_INSANE ("decompress_r2007 (%p, %d, %p, %d)\n", dst, dst_size, src,
               src_size);
-  if (!dst || !src || !dst_size || src_size < 2)
+  if (!dst || !src || !dst_size || src_size < 2 || dst > dst_end)
     {
       LOG_ERROR ("Invalid argument to %s\n", __FUNCTION__);
       return DWG_ERR_INTERNALERROR;
@@ -475,11 +481,12 @@ decompress_r2007 (BITCODE_RC *restrict dst, const unsigned dst_size,
             return DWG_ERR_INTERNALERROR;
         }
 
-      if ((dst + length) > dst_end || (src + length) > src_end)
+      // compare sizes, dst + length may wrap with 32bit pointers
+      if (length > (size_t)(dst_end - dst) || length > (size_t)(src_end - src))
         {
           if (DWG_LOGLEVEL >= DWG_LOGLEVEL_HANDLE)
             {
-              if ((dst + length) > dst_end)
+              if (length > (size_t)(dst_end - dst))
                 HANDLER (OUTPUT, "copy_compressed_bytes: dst %p + %u >= %p\n",
                          dst, (unsigned)length, dst_end);
               else
@@ -511,7 +518,7 @@ decompress_r2007 (BITCODE_RC *restrict dst, const unsigned dst_size,
 
       while (1)
         {
-          if ((dst + length) > dst_end)
+          if (length > (size_t)(dst_end - dst))
             {
               LOG_HANDLE ("copy_bytes: dst %p + %u > %p\n", dst,
                           (unsigned)length, dst_end);
