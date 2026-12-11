@@ -33,6 +33,7 @@
 #include "common.h"
 #include "../src/bits.h" // bit_T_to_utf8
 #include "suffix.inc"
+#include "my_stat.h"
 #include "geom.h"
 
 static int opts = 0;
@@ -256,16 +257,25 @@ create_postscript (Dwg_Data *dwg, char *output)
   double scale_y;
   double scale;
   BITCODE_BL i;
-  // FILE *fh;
+  FILE *fh;
   PSDoc *ps;
 
+  // replaces a regular file, never follows a symlink
+  fh = fopen_output (output, 1);
+  if (!fh)
+    {
+      fprintf (stderr, "Cannot write PostScript file %s: %s\n", output,
+               output_error ());
+      return;
+    }
   /* Initialization
    */
   PS_boot ();
   ps = PS_new ();
-  if (PS_open_file (ps, output) < 0)
+  if (PS_open_fp (ps, fh) < 0)
     {
       puts ("Cannot write PostScript file");
+      fclose (fh);
       return;
     }
 
@@ -384,6 +394,7 @@ create_postscript (Dwg_Data *dwg, char *output)
   PS_close (ps);
   PS_delete (ps);
   PS_shutdown ();
+  fclose (fh); // PS_close does not close a PS_open_fp file
 }
 
 int

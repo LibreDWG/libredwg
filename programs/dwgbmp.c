@@ -33,6 +33,7 @@
 #include "common.h"
 #include <dwg.h>
 #include "suffix.inc"
+#include "my_stat.h"
 
 static int opts = 0;
 static int force_free = 0;
@@ -176,10 +177,12 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       bmpfile = suffix (dwgfile, typename);
     }
 
-  fh = fopen (bmpfile, "w");
+  // replaces a regular file, never follows a symlink
+  fh = fopen_output (bmpfile, 1);
   if (!fh)
     {
-      fprintf (stderr, "Unable to write thumbnail file '%s'\n", bmpfile);
+      fprintf (stderr, "Unable to write thumbnail file '%s': %s\n", bmpfile,
+               output_error ());
       if (must_free)
         free (bmpfile);
       bmp_free_dwg (&dwg);

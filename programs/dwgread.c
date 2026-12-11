@@ -36,6 +36,7 @@
 
 #include "dwg.h"
 #include "common.h"
+#include "my_stat.h"
 #include "bits.h"
 #ifndef DISABLE_DXF
 #  include "out_dxf.h"
@@ -284,7 +285,17 @@ main (int argc, char *argv[])
     {
       Bit_Chain dat = { 0 };
       if (outfile)
-        dat.fh = fopen (outfile, "w");
+        {
+          // replaces a regular file, never follows a symlink
+          dat.fh = fopen_output (outfile, 1);
+          if (!dat.fh)
+            {
+              fprintf (stderr, "Cannot write %s: %s\n", outfile,
+                       output_error ());
+              error = DWG_ERR_IOERROR;
+              goto done;
+            }
+        }
       else
         dat.fh = stdout;
       fprintf (stderr, "\n");

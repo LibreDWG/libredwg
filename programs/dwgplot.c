@@ -69,6 +69,7 @@
 #include "escape.h"
 #include "geom.h"
 #include "suffix.inc"
+#include "my_stat.h"
 
 #define MAX_BLOCK_DEPTH 32
 // Segments of a full ellipse, and the minimum of an elliptical arc
@@ -4065,10 +4066,11 @@ main (int argc, char *argv[])
     format = (char *)"meta"; // the plot(5) format
   if (outfile)
     {
-      outfh = fopen (outfile, "wb");
+      // replaces a regular file, never follows a symlink
+      outfh = fopen_output (outfile, 1);
       if (!outfh)
         {
-          fprintf (stderr, "Cannot write %s\n", outfile);
+          fprintf (stderr, "Cannot write %s: %s\n", outfile, output_error ());
           return 1;
         }
     }
