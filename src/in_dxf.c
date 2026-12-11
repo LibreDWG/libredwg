@@ -17532,6 +17532,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                              &num_entries, NULL);
                     if (i >= num_entries)
                       {
+                        if (num_entries == 0xFFFF) // BS overflow
+                          {
+                            LOG_ERROR ("%s.num_entries BS overflow", ctrlname);
+                            goto invalid_dxf;
+                          }
                         // DXF often lies about num_entries, skipping defaults
                         // e.g. BLOCK_CONTROL contains mspace+pspace in DXF,
                         // but in the DWG they are extra. But this is fixed at
@@ -17552,9 +17557,14 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       hdls = (BITCODE_H *)xcalloc (num_entries,
                                                    sizeof (Dwg_Object_Ref *));
                     else
-                      hdls = (BITCODE_H *)realloc (
-                          hdls, num_entries * sizeof (Dwg_Object_Ref *));
-                    if (pair->value.h && !hdls)
+                      {
+                        BITCODE_H *tmp = (BITCODE_H *)realloc (
+                            hdls, num_entries * sizeof (Dwg_Object_Ref *));
+                        if (!tmp)
+                          goto invalid_dxf;
+                        hdls = tmp;
+                      }
+                    if (!hdls)
                       goto invalid_dxf;
                     hdls[i] = dwg_add_handleref (dwg, 2, pair->value.h, obj);
                     dwg_dynapi_entity_set_value (_ctrl, ctrlname, "entries",
