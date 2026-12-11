@@ -6773,18 +6773,25 @@ dwg_add_entity_link (Dwg_Data *restrict dwg, const Dwg_Object *restrict first,
   return dwg_add_handleref (dwg, 4, handle_val, NULL);
 }
 
-/* Validate r13-r2000 entity link chains for cycles, using a visited bitset.
+/* Validate r13-r2000 entity link chains for cycles, marking each visited
+   entity with its chain. A chain joining an earlier one stops there, the
+   rest was already checked, so all chains are walked in linear time.
    Called after resolve_objectref_vector in decode_R13_R2000.
    Clears cyclic next_entity links when detected. */
 static int
 dwg_validate_entity_links (Dwg_Data *restrict dwg)
 {
   int changes = 0;
+  const BITCODE_BL max_steps = dwg->num_objects;
+  BITCODE_BL *chain; // 0 or the 1-based index of the BLOCK_HEADER
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
   if (dwg->header.version > R_2000 || dwg->header.version < R_13b1)
     return 0;
   LOG_TRACE ("\ndwg_validate_entity_links:\n");
-  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+  chain = (BITCODE_BL *)calloc ((size_t)max_steps + 1, sizeof (BITCODE_BL));
+  if (!chain)
+    return 0;
+  for (BITCODE_BL i = 0; i < max_steps; i++)
     {
       Dwg_Object *hdr_obj = &dwg->object[i];
       if (hdr_obj->fixedtype == DWG_TYPE_BLOCK_HEADER && hdr_obj->tio.object
@@ -6794,16 +6801,8 @@ dwg_validate_entity_links (Dwg_Data *restrict dwg)
               = hdr_obj->tio.object->tio.BLOCK_HEADER;
           Dwg_Object *cur, *prev;
           BITCODE_BL steps = 0;
-          const BITCODE_BL max_steps = dwg->num_objects;
-          uint8_t *visited;
-          size_t visited_size;
 
           if (!_hdr || !_hdr->first_entity || !_hdr->first_entity->obj)
-            continue;
-
-          visited_size = ((size_t)max_steps + 7) / 8;
-          visited = calloc (visited_size, 1);
-          if (!visited)
             continue;
 
           prev = NULL;
@@ -6820,7 +6819,7 @@ dwg_validate_entity_links (Dwg_Data *restrict dwg)
                   changes++;
                   break;
                 }
-              if ((visited[idx / 8] >> (idx % 8)) & 1)
+              if (chain[idx] == i + 1)
                 {
                   LOG_WARN (
                       "Cycle in entity links for BLOCK_HEADER " FORMAT_RLLx
@@ -6831,7 +6830,9 @@ dwg_validate_entity_links (Dwg_Data *restrict dwg)
                   changes++;
                   break;
                 }
-              visited[idx / 8] |= (uint8_t)(1 << (idx % 8));
+              if (chain[idx]) // the rest of an earlier chain, already valid
+                break;
+              chain[idx] = i + 1;
 
               ent = cur->tio.entity;
               if (cur->supertype != DWG_SUPERTYPE_ENTITY || !ent
@@ -6841,10 +6842,9 @@ dwg_validate_entity_links (Dwg_Data *restrict dwg)
               cur = ent->next_entity->obj;
               steps++;
             }
-
-          free (visited);
         }
     }
+  free (chain);
   LOG_TRACE ("\n");
   return changes;
 }
