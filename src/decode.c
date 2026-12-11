@@ -5692,6 +5692,18 @@ GCC46_DIAG_RESTORE
  * Private functions which depend on the preceding
  */
 
+/* ref->obj if it points into the current dwg->object array, else NULL.
+   A ref->obj cached before a realloc of dwg->object dangles. */
+static Dwg_Object *
+cur_ref_obj (const Dwg_Data *restrict dwg, const Dwg_Object_Ref *restrict ref)
+{
+  const Dwg_Object *o = ref ? ref->obj : NULL;
+  if (!o || !dwg->object || o < dwg->object
+      || o >= &dwg->object[dwg->num_objects])
+    return NULL;
+  return ref->obj;
+}
+
 /* check the types of all referenced handles.
    r2010+ often mix up the hdlstream offset:
    layer,vertex*,seqend. check the types then also.
@@ -5710,18 +5722,18 @@ check_POLYLINE_handles (Dwg_Object *obj)
       Dwg_Object_Ref *seqend = _obj->seqend;
 
       // resolve prev. object
-      if (layer && !layer->obj)
+      if (layer && !cur_ref_obj (dwg, layer))
         layer->obj = dwg_ref_object_relative (dwg, layer, obj);
-      if (!layer || !layer->obj)
+      if (!layer || !cur_ref_obj (dwg, layer))
         { // maybe a reactor pointing forwards or vertex
           LOG_WARN ("Wrong POLYLINE.layer " FORMAT_HV "",
                     layer ? layer->handleref.value : 0L);
           if (_obj->num_owned > 0 && _obj->vertex)
             {
               Dwg_Object_Ref *vertex = _obj->vertex[0];
-              if (vertex && !vertex->obj)
+              if (vertex && !cur_ref_obj (dwg, vertex))
                 vertex->obj = dwg_ref_object_relative (dwg, vertex, obj);
-              if (vertex && vertex->obj /* pointing backwards */
+              if (cur_ref_obj (dwg, vertex) /* pointing backwards */
                   && vertex->obj->fixedtype == DWG_TYPE_LAYER)
                 {
                   Dwg_Object *seq;
@@ -5748,7 +5760,9 @@ check_POLYLINE_handles (Dwg_Object *obj)
                     }
                   else
                     {
-                      seq = seqend ? dwg_next_object (seqend->obj) : NULL;
+                      seq = cur_ref_obj (dwg, seqend)
+                                ? dwg_next_object (seqend->obj)
+                                : NULL;
                       if (seq && seq->type == DWG_TYPE_SEQEND)
                         {
                           LOG_WARN ("POLYLINE.seqend = VERTEX+1 " FORMAT_HV "",
@@ -6561,12 +6575,14 @@ dwg_dim_blockname (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
  * order). With mips32 -O2 inline would fail.
  */
 static int
-ref_after (const Dwg_Object_Ref *restrict r1,
+ref_after (const Dwg_Data *restrict dwg, const Dwg_Object_Ref *restrict r1,
            const Dwg_Object_Ref *restrict r2)
 {
-  if (!r1 || !r2 || !r1->obj || !r2->obj)
+  const Dwg_Object *o1 = cur_ref_obj (dwg, r1);
+  const Dwg_Object *o2 = cur_ref_obj (dwg, r2);
+  if (!o1 || !o2)
     return 0;
-  return r1->obj->index >= r2->obj->index ? 1 : 0;
+  return o1->index >= o2->index ? 1 : 0;
 }
 
 /* just look at the next object, if it's a SEQEND (i.e ENDBLK) */
@@ -6642,7 +6658,7 @@ dwg_validate_POLYLINE (Dwg_Object *restrict obj)
           else if (_obj->vertex)
             {
               Dwg_Object_Ref *restrict ref = _obj->vertex[_obj->num_owned - 1];
-              if (ref && ref->obj)
+              if (cur_ref_obj (dwg, ref))
                 {
                   next = dwg_next_object (ref->obj);
                   if (next && next->fixedtype == DWG_TYPE_SEQEND)
@@ -6670,8 +6686,8 @@ dwg_validate_POLYLINE (Dwg_Object *restrict obj)
       Dwg_Object_Ref *restrict first_vertex = _obj->first_vertex;
       Dwg_Object_Ref *restrict last_vertex = _obj->last_vertex;
       Dwg_Object_Ref *restrict seqend = _obj->seqend;
-      if (ref_after (first_vertex, last_vertex)
-          || ref_after (last_vertex, seqend))
+      if (ref_after (dwg, first_vertex, last_vertex)
+          || ref_after (dwg, last_vertex, seqend))
         {
           LOG_TRACE ("unsorted POLYLINE VERTEX SEQEND\n");
           return 0;
@@ -6682,7 +6698,7 @@ dwg_validate_POLYLINE (Dwg_Object *restrict obj)
       BITCODE_BL i = 1;
       Dwg_Object_Ref *restrict first_vertex = _obj->vertex[0];
       Dwg_Object_Ref *restrict seqend = _obj->seqend;
-      if (ref_after (first_vertex, seqend))
+      if (ref_after (dwg, first_vertex, seqend))
         {
           /* r2010+ often mix up the hdlstream offset:
              layer,vertex*,seqend. check the types then also */
@@ -6703,8 +6719,8 @@ dwg_validate_POLYLINE (Dwg_Object *restrict obj)
         }
       for (; i < _obj->num_owned; i++)
         {
-          if (ref_after (first_vertex, _obj->vertex[i])
-              || ref_after (_obj->vertex[i], seqend))
+          if (ref_after (dwg, first_vertex, _obj->vertex[i])
+              || ref_after (dwg, _obj->vertex[i], seqend))
             {
               LOG_TRACE ("unsorted POLYLINE VERTEX SEQEND\n");
               return 0;
