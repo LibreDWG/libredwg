@@ -1804,11 +1804,12 @@ read_R2004_section_info (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   BITCODE_BL i, j;
   int error;
 
-  // a compressed byte expands to at most 255 bytes
-  if ((uint64_t)decomp_data_size > 0x100 * (uint64_t)comp_data_size + 0x400
+  // a compressed byte expands to at most 255 bytes, and the compressed data
+  // must be in the file
+  if (dat->byte > dat->size || comp_data_size > dat->size - dat->byte
+      || (uint64_t)decomp_data_size > 0x100 * (uint64_t)comp_data_size + 0x400
       || (decomp_data_size > 0x2f000000 && // 790Mb
-          ((uint64_t)decomp_data_size > 8 * (uint64_t)comp_data_size
-           || comp_data_size > dat->size)))
+          (uint64_t)decomp_data_size > 8 * (uint64_t)comp_data_size))
     {
       LOG_ERROR ("Invalid r2004_header.decomp_data_size %" PRIu32,
                  decomp_data_size);
