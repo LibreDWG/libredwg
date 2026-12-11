@@ -736,6 +736,12 @@ bulge_points (Dwg_Data *restrict dwg, const dwg_point_2d *restrict points,
       else
         total++;
     }
+  // each bulge may add up to 256 points: cap the amplification
+  if (total > 10000000)
+    {
+      LOG_ERROR ("Too many polyline arc points %lu", (unsigned long)total);
+      return NULL;
+    }
   pts = (BITCODE_2BD *)malloc (total * sizeof (BITCODE_2BD));
   if (!pts)
     return NULL;
