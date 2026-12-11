@@ -740,7 +740,8 @@ json_longlong (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens)
 #endif
 }
 
-static void
+// returns 0 when pt is not set
+static int
 json_3DPOINT (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
               const char *restrict name, const char *restrict key,
               const char *restrict type, BITCODE_3DPOINT *restrict pt)
@@ -749,14 +750,15 @@ json_3DPOINT (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
   if (t->type != JSMN_ARRAY || t->size != 3)
     {
       // older DWG's often are only 2D
-      if (t->type != JSMN_ARRAY || dat->from_version >= R_13b1)
+      if (t->type != JSMN_ARRAY || t->size != 2 || dat->from_version >= R_13b1)
         {
           LOG_ERROR ("JSON 3DPOINT must be ARRAY of size 3");
-          return;
+          json_advance_unknown (dat, tokens, t->type, 0);
+          return 0;
         }
     }
   tokens->index++;
-  JSON_TOKENS_CHECK_OVERFLOW_VOID
+  JSON_TOKENS_CHECK_OVERFLOW (return 0)
   pt->x = json_float (dat, tokens);
   pt->y = json_float (dat, tokens);
   if (t->size == 3)
@@ -770,9 +772,11 @@ json_3DPOINT (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
       pt->z = 0.0;
       LOG_TRACE ("%s.%s: (%f, %f) [%s]\n", name, key, pt->x, pt->y, type);
     }
+  return 1;
 }
 
-static void
+// returns 0 when pt is not set
+static int
 json_2DPOINT (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
               const char *restrict name, const char *restrict key,
               const char *restrict type, BITCODE_2DPOINT *restrict pt)
@@ -781,13 +785,15 @@ json_2DPOINT (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
   if (t->type != JSMN_ARRAY || t->size != 2)
     {
       LOG_ERROR ("JSON 2DPOINT must be ARRAY of size 2");
-      return;
+      json_advance_unknown (dat, tokens, t->type, 0);
+      return 0;
     }
-  JSON_TOKENS_CHECK_OVERFLOW_VOID
+  JSON_TOKENS_CHECK_OVERFLOW (return 0)
   tokens->index++;
   pt->x = json_float (dat, tokens);
   pt->y = json_float (dat, tokens);
   LOG_TRACE ("%s.%s: (%f, %f) [%s]\n", name, key, pt->x, pt->y, type);
+  return 1;
 }
 
 static void
@@ -1421,18 +1427,18 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                    || strEQc (f->type, "3DPOINT") || strEQc (f->type, "BE")
                    || strEQc (f->type, "3BD_1")))
         {
-          BITCODE_3DPOINT pt;
-          json_3DPOINT (dat, tokens, name, key, f->type, &pt);
-          dwg_dynapi_header_set_value (dwg, key, &pt, 1);
+          BITCODE_3DPOINT pt = { 0.0, 0.0, 0.0 };
+          if (json_3DPOINT (dat, tokens, name, key, f->type, &pt))
+            dwg_dynapi_header_set_value (dwg, key, &pt, 1);
         }
       else if (t->type == JSMN_ARRAY
                && (strEQc (f->type, "2BD") || strEQc (f->type, "2RD")
                    || strEQc (f->type, "2DPOINT")
                    || strEQc (f->type, "2BD_1")))
         {
-          BITCODE_2DPOINT pt;
-          json_2DPOINT (dat, tokens, name, key, f->type, &pt);
-          dwg_dynapi_header_set_value (dwg, key, &pt, 1);
+          BITCODE_2DPOINT pt = { 0.0, 0.0 };
+          if (json_2DPOINT (dat, tokens, name, key, f->type, &pt))
+            dwg_dynapi_header_set_value (dwg, key, &pt, 1);
         }
       else if (t->type == JSMN_ARRAY
                && (strEQc (f->type, "BS") || strEQc (f->type, "RS")))
@@ -1943,7 +1949,8 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                     case 14:
                     case 15:
                       {
-                        BITCODE_3BD pt;
+                        // a zero point when invalid
+                        BITCODE_3BD pt = { 0.0, 0.0, 0.0 };
                         json_3DPOINT (dat, tokens, name, "eed", "3RD", &pt);
                         if (eed_need_size (dat, obj->eed, i, 24, &have,
                                            &alloc))
@@ -2120,7 +2127,7 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               break;
             case DWG_VT_POINT3D:
               {
-                BITCODE_3BD pt;
+                BITCODE_3BD pt = { 0.0, 0.0, 0.0 };
                 json_3DPOINT (dat, tokens, name, "xdata", "3RD", &pt);
                 JSON_TOKENS_CHECK_OVERFLOW_ERR
                 memcpy (&rbuf->value.pt, &pt, 24);
@@ -3240,9 +3247,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
             }
           else
             {
-              json_3DPOINT (dat, tokens, name, key, f->type, &pt);
+              int isset = json_3DPOINT (dat, tokens, name, key, f->type, &pt);
               JSON_TOKENS_CHECK_OVERFLOW_ERR
-              dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
+              if (isset)
+                dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
             }
         }
       else if (t->type == JSMN_ARRAY
@@ -3260,9 +3268,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
             }
           else
             {
-              json_2DPOINT (dat, tokens, name, key, f->type, &pt);
+              int isset = json_2DPOINT (dat, tokens, name, key, f->type, &pt);
               JSON_TOKENS_CHECK_OVERFLOW_ERR
-              dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
+              if (isset)
+                dwg_dynapi_field_set_value (dwg, _obj, f, &pt, 1);
             }
         }
       else if (strEQc (f->type, "TIMEBLL") || strEQc (f->type, "TIMERLL"))

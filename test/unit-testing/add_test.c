@@ -9582,6 +9582,41 @@ test_json_acds_sizes (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// An invalid point is skipped: the field keeps its value, and the next
+// keys are read (CWE-457).
+static int
+test_json_invalid_point (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"LINE\",\"index\":0,\"type\":19,"
+        "\"handle\":[0,1,20],\"start\":[1.0],\"end\":[2.0,3.0,4.0]}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_invalid_point: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_LINE);
+  if (!obj)
+    fail ("json_invalid_point: no LINE");
+  else
+    {
+      Dwg_Entity_LINE *_obj = obj->tio.entity->tio.LINE;
+      if (_obj->start.x != 0.0 || _obj->start.y != 0.0 || _obj->start.z != 0.0
+          || _obj->end.x != 2.0 || _obj->end.z != 4.0)
+        fail ("json_invalid_point: start (%f, %f, %f) end (%f, %f, %f)",
+              _obj->start.x, _obj->start.y, _obj->start.z, _obj->end.x,
+              _obj->end.y, _obj->end.z);
+      else
+        ok ("json_invalid_point: invalid start skipped");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9721,6 +9756,7 @@ main (int argc, char *argv[])
   error += test_json_ltype_strings_area ();
   error += test_json_spatial_index_sizes ();
   error += test_json_acds_sizes ();
+  error += test_json_invalid_point ();
 #endif
   error += test_names ();
   error += test_api_version ();
