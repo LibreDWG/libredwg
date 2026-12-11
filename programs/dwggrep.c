@@ -1818,7 +1818,9 @@ grep_file (const char *restrict filename)
       if (dwg.header.version < R_13b1)
         count += match_preR13_entities (filename, &dwg, true);
       else
-        for (long k = 0; k < dwg.block_control.num_entries; k++)
+        for (long k = 0;
+             dwg.block_control.entries && k < dwg.block_control.num_entries;
+             k++)
           {
             count
                 += match_BLOCK_HEADER (filename, dwg.block_control.entries[k]);

@@ -8770,6 +8770,33 @@ test_owned_entity_vertex_cycle (void)
   return numfailed ();
 }
 
+/* A LAYER_CONTROL whose decode failed keeps num_entries with no entries
+   array: dwg_get_layers must not index it. */
+static int
+test_get_layers_no_entries (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_LAYER_CONTROL);
+  Dwg_Object_LAYER_CONTROL *_ctrl = ctrl->tio.object->tio.LAYER_CONTROL;
+  BITCODE_H *entries = _ctrl->entries;
+  Dwg_Object_LAYER **layers;
+
+  failed = 0;
+  _ctrl->entries = NULL;
+  layers = dwg_get_layers (dwg);
+  if (layers)
+    {
+      fail ("get_layers_no_entries: expected NULL");
+      free (layers);
+    }
+  else
+    ok ("get_layers_no_entries");
+  _ctrl->entries = entries;
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -9033,6 +9060,7 @@ main (int argc, char *argv[])
   error += test_preR13_preset_r2000 ();
   error += test_codepage_wide_ascii_latin1 ();
   error += test_owned_entity_vertex_cycle ();
+  error += test_get_layers_no_entries ();
 
   return error;
 }

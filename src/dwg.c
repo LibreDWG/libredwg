@@ -1083,8 +1083,13 @@ dwg_get_layers (const Dwg_Data *dwg)
     return NULL;
   _ctrl = ctrl->tio.object->tio.LAYER_CONTROL;
   assert (_ctrl);
+  // a failed decode can leave num_entries set without entries
+  if (!_ctrl->entries)
+    return NULL;
   layers
       = (Dwg_Object_LAYER **)calloc (num_layers, sizeof (Dwg_Object_LAYER *));
+  if (!layers)
+    return NULL;
   for (i = 0; i < num_layers; i++)
     {
       Dwg_Object *obj = dwg_ref_object ((Dwg_Data *)dwg, _ctrl->entries[i]);

@@ -157,12 +157,11 @@ main (int argc, char *argv[])
       goto done;
     }
   _ctrl = obj->tio.object->tio.LAYER_CONTROL;
-  for (i = 0; i < _ctrl->num_entries; i++)
+  for (i = 0; _ctrl->entries && i < _ctrl->num_entries; i++)
     {
       const char *name;
       char *utf8 = NULL;
       char *extname = NULL;
-      assert (_ctrl->entries);
       if (!_ctrl->entries[i]) // NULL BITCODE_H
         continue;
       obj = _ctrl->entries[i]->obj;
