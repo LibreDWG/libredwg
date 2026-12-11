@@ -28745,6 +28745,11 @@ upconv_owners (Dwg_Data *restrict dwg)
       if (!owner[i])
         continue;
       own = &dwg->object[owner[i] - 1];
+      if (!UPCONV_IS_LIVE (own))
+        {
+          upconv_drop (obj); // its owner was dropped
+          continue;
+        }
       prev = last[own->index] ? &dwg->object[last[own->index] - 1] : NULL;
       type = obj->fixedtype;
       if (own->fixedtype == DWG_TYPE_BLOCK_HEADER)

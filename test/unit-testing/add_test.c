@@ -8658,6 +8658,17 @@ test_json_upconv_acidblockref_owner (void)
             (int)DWG_TYPE_ACIDBLOCKREFERENCE);
   return upconv_json ("upconv_acidblockref", entity);
 }
+
+// The INSERT owning the ATTRIB is dropped (in no block): the ATTRIB too,
+// rather than linked into the freed INSERT.
+static int
+test_json_upconv_dropped_owner (void)
+{
+  return upconv_json ("upconv_dropped_owner",
+                      "{\"entity\":\"INSERT\",\"index\":4,\"type\":7,"
+                      "\"handle\":[0,1,6],\"entmode\":3,"
+                      "\"ownerhandle\":[4,1,5]}");
+}
 #endif
 
 int
@@ -8774,6 +8785,7 @@ main (int argc, char *argv[])
   error += test_json_dotted_pointer_keys_array ();
   error += test_json_class_types ();
   error += test_json_upconv_acidblockref_owner ();
+  error += test_json_upconv_dropped_owner ();
   error += test_class_object_type ();
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
