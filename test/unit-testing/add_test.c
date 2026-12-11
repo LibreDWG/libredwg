@@ -9517,6 +9517,41 @@ test_json_ltype_strings_area (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// SPATIAL_INDEX tree_size and binary_size are the sizes of the imported
+// buffers, whatever the key order (CWE-125).
+static int
+test_json_spatial_index_sizes (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"object\":\"SPATIAL_INDEX\",\"index\":0,"
+        "\"type\":500,\"handle\":[0,1,20],\"tree_size\":1000,"
+        "\"tree_data\":\"4142\",\"binary_data\":\"41\","
+        "\"binary_size\":200}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_spatial_index_sizes: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_SPATIAL_INDEX);
+  if (!obj)
+    fail ("json_spatial_index_sizes: no SPATIAL_INDEX");
+  else
+    {
+      Dwg_Object_SPATIAL_INDEX *_obj = obj->tio.object->tio.SPATIAL_INDEX;
+      if (_obj->tree_size != 2 || _obj->binary_size != 1)
+        fail ("json_spatial_index_sizes: tree_size %u, binary_size %u",
+              (unsigned)_obj->tree_size, (unsigned)_obj->binary_size);
+      else
+        ok ("json_spatial_index_sizes: sizes of the buffers");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9654,6 +9689,7 @@ main (int argc, char *argv[])
   error += test_json_invalid_hex ();
   error += test_json_internal_keys ();
   error += test_json_ltype_strings_area ();
+  error += test_json_spatial_index_sizes ();
 #endif
   error += test_names ();
   error += test_api_version ();

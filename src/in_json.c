@@ -2321,6 +2321,22 @@ find_sizefield (const Dwg_DYNAPI_field *restrict fields,
           return f;
         }
     }
+  // tree_data, binary_data: tree_size, binary_size
+  {
+    const size_t l = strlen (key);
+    if (l > 5 && strEQc (&key[l - 5], "_data"))
+      {
+        memcpy (&s[l - 5], "_size", 6);
+        for (f = &fields[0]; f->name; f++)
+          {
+            if (strEQ (s, f->name))
+              {
+                free (s);
+                return f;
+              }
+          }
+      }
+  }
   free (s);
   return NULL;
 }
@@ -2401,6 +2417,10 @@ json_count_key_buffered (const Dwg_DYNAPI_field *restrict fields,
   const Dwg_DYNAPI_field *b;
   if (strEQc (key, "preview_size"))
     b1 = "preview";
+  else if (strEQc (key, "tree_size"))
+    b1 = "tree_data";
+  else if (strEQc (key, "binary_size"))
+    b1 = "binary_data";
   else if (strEQc (key, "proxy_graphics_size"))
     b1 = "proxy_graphics";
   else if (strEQc (key, "bindata_size"))
@@ -3028,6 +3048,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           if (f->dxf == 310 || strEQc (key, "data_date")
               || (strEQc (key, "data")
                   && strEQc (name, "LOFTEDSURFACE_Profile"))
+              || (strEQc (key, "binary_data")
+                  && strEQc (name, "SPATIAL_INDEX"))
               || json_surface_sizename (name, key)) // is BINARY
             {
               // convert from hex
