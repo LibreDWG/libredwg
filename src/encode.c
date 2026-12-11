@@ -6245,6 +6245,43 @@ preR13_patch_block_offset (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
     }
 }
 
+// The next ENDBLK from index on, as dwg_get_next_object. The last answer
+// is reused for a later index, so a forward walk scans each object once.
+// Start with *cache_from = (BITCODE_BL)-1.
+static Dwg_Object *
+preR13_next_endblk (Dwg_Data *restrict dwg, const BITCODE_BL index,
+                    BITCODE_BL *restrict cache_from,
+                    Dwg_Object **restrict cache_res)
+{
+  if (index < *cache_from || (*cache_res && (*cache_res)->index < index))
+    *cache_res = dwg_get_next_object (dwg, DWG_TYPE_ENDBLK, index);
+  *cache_from = index;
+  return *cache_res;
+}
+
+// The last INSERT or POLYLINE before index. Only the objects since the
+// previous query are scanned again, the rest is its answer.
+// Start with *cache_from = 0.
+static Dwg_Object *
+preR13_prev_owner (Dwg_Data *restrict dwg, const BITCODE_BL index,
+                   BITCODE_BL *restrict cache_from,
+                   Dwg_Object **restrict cache_res)
+{
+  const BITCODE_BL stop = index >= *cache_from ? *cache_from : 0;
+  Dwg_Object *owner = stop ? *cache_res : NULL;
+  for (BITCODE_BL k = index; k > stop; k--)
+    {
+      if (is_insert_polyline (dwg->object[k - 1].fixedtype))
+        {
+          owner = &dwg->object[k - 1];
+          break;
+        }
+    }
+  *cache_from = index;
+  *cache_res = owner;
+  return owner;
+}
+
 // blocks might be mixed in-between normal entities. from BLOCK to ENDBLK
 // extras begin with a jump, until a jump back
 static BITCODE_RL
@@ -6264,6 +6301,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
       = dat->version >= R_2_20b || dwg->header.from_version >= R_2_20b;
   BITCODE_BL *order = NULL;
   BITCODE_BL num_order = dwg->num_objects;
+  BITCODE_BL endblk_from = (BITCODE_BL)-1, owner_from = 0;
+  Dwg_Object *endblk_res = NULL, *owner_res = NULL;
   LOG_INFO ("===========================\n"
             "%s from 0x%zx\n",
             section == ENTITIES_SECTION_INDEX ? "Entities"
@@ -6331,8 +6370,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
           // but belongs to a block
           if (obj->fixedtype == DWG_TYPE_BLOCK)
             {
-              Dwg_Object *next_endblk
-                  = dwg_get_next_object (dwg, DWG_TYPE_ENDBLK, obj->index);
+              Dwg_Object *next_endblk = preR13_next_endblk (
+                  dwg, obj->index, &endblk_from, &endblk_res);
               if (next_endblk && next_endblk->index > obj->index)
                 {
                   index += (next_endblk->index - obj->index);
@@ -6373,16 +6412,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
               || obj->fixedtype == DWG_TYPE_VERTEX_PFACE_FACE
               || obj->fixedtype == DWG_TYPE_SEQEND)
             {
-              Dwg_Object *owner = NULL;
-              for (BITCODE_BL k = obj->index; k > 0; k--)
-                {
-                  Dwg_Object *_o = &dwg->object[k - 1];
-                  if (is_insert_polyline (_o->fixedtype))
-                    {
-                      owner = _o;
-                      break;
-                    }
-                }
+              Dwg_Object *owner = preR13_prev_owner (dwg, obj->index,
+                                                     &owner_from, &owner_res);
               if (owner && owner->tio.entity)
                 entmode = owner->tio.entity->entmode;
               if (owner && owner->tio.entity
@@ -6428,8 +6459,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
         {
           if (obj->fixedtype == DWG_TYPE_BLOCK)
             {
-              Dwg_Object *next_endblk
-                  = dwg_get_next_object (dwg, DWG_TYPE_ENDBLK, obj->index);
+              Dwg_Object *next_endblk = preR13_next_endblk (
+                  dwg, obj->index, &endblk_from, &endblk_res);
               if (next_endblk && obj->tio.entity && obj->tio.entity->tio.BLOCK
                   && bit_eq_T (obj->tio.entity->tio.BLOCK->name,
                                "*MODEL_SPACE"))
@@ -6476,16 +6507,8 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                   || obj->fixedtype == DWG_TYPE_VERTEX_PFACE_FACE
                   || obj->fixedtype == DWG_TYPE_SEQEND)
                 {
-                  Dwg_Object *owner = NULL;
-                  for (BITCODE_BL k = obj->index; k > 0; k--)
-                    {
-                      Dwg_Object *_o = &dwg->object[k - 1];
-                      if (is_insert_polyline (_o->fixedtype))
-                        {
-                          owner = _o;
-                          break;
-                        }
-                    }
+                  Dwg_Object *owner = preR13_prev_owner (
+                      dwg, obj->index, &owner_from, &owner_res);
                   if (owner && owner->tio.entity
                       && owner->tio.entity->entmode == 3)
                     owner_is_block_poly = true;
