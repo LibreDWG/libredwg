@@ -6543,8 +6543,6 @@ encode_preR13_entities (EntitySectionIndexR11 section, Bit_Chain *restrict dat,
                     dwg_version_type (dat->version));
           continue;
         }
-      if (dat->byte + obj->size < dat->size)
-        bit_chain_alloc_size (dat, obj->size);
       numentities++;
       obj->address = dat->byte;
       // Pre-r13 SEQEND needs begin_addr_r11 set to the owner's address
