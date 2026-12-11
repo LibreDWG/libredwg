@@ -1891,13 +1891,15 @@ get_first_owned_subentity (const Dwg_Object *owner)
   dwg = owner->parent;
   version = dwg->header.version;
   type = owner->fixedtype;
+  // restart the r2004+ index walk of get_next_owned_subentity
+  owner->tio.entity->__iterator = 0;
   if (type == DWG_TYPE_INSERT || type == DWG_TYPE_ACIDBLOCKREFERENCE)
     {
       Dwg_Entity_INSERT *_obj = owner->tio.entity->tio.INSERT;
       if (version >= R_13b1 && version <= R_2000)
         return _obj->first_attrib ? _obj->first_attrib->obj : NULL;
       else
-        return _obj->attribs && _obj->attribs[0]
+        return _obj->attribs && _obj->num_owned && _obj->attribs[0]
                    ? dwg_ref_object (dwg, _obj->attribs[0])
                    : NULL;
     }
@@ -1908,7 +1910,7 @@ get_first_owned_subentity (const Dwg_Object *owner)
         return _obj->first_attrib ? dwg_ref_object (dwg, _obj->first_attrib)
                                   : NULL;
       else
-        return _obj->attribs && _obj->attribs[0]
+        return _obj->attribs && _obj->num_owned && _obj->attribs[0]
                    ? dwg_ref_object (dwg, _obj->attribs[0])
                    : NULL;
     }
@@ -1922,7 +1924,7 @@ get_first_owned_subentity (const Dwg_Object *owner)
         return _obj->first_vertex ? dwg_ref_object (dwg, _obj->first_vertex)
                                   : NULL;
       else
-        return _obj->vertex && _obj->vertex[0]
+        return _obj->vertex && _obj->num_owned && _obj->vertex[0]
                    ? dwg_ref_object (dwg, _obj->vertex[0])
                    : NULL;
     }
@@ -1964,7 +1966,7 @@ get_next_owned_subentity (const Dwg_Object *restrict owner,
       else
         {
           ent->__iterator++;
-          if (ent->__iterator == _obj->num_owned)
+          if (ent->__iterator >= _obj->num_owned)
             {
               ent->__iterator = 0;
               return NULL;
@@ -1986,7 +1988,7 @@ get_next_owned_subentity (const Dwg_Object *restrict owner,
       else
         {
           ent->__iterator++;
-          if (ent->__iterator == _obj->num_owned)
+          if (ent->__iterator >= _obj->num_owned)
             {
               ent->__iterator = 0;
               return NULL;
@@ -2009,7 +2011,7 @@ get_next_owned_subentity (const Dwg_Object *restrict owner,
       else
         {
           ent->__iterator++;
-          if (ent->__iterator == _obj->num_owned)
+          if (ent->__iterator >= _obj->num_owned)
             {
               ent->__iterator = 0;
               return NULL;

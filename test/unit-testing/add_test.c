@@ -8844,6 +8844,43 @@ test_find_table_extname_nulls (void)
   return numfailed ();
 }
 
+/* A stale or imported __iterator past num_owned must not index past the
+   r2004+ vertex array, and get_first_owned_subentity restarts it. */
+static int
+test_owned_subentity_iterator (void)
+{
+  const dwg_point_2d pts[] = { { 1, 2 }, { 3, 4 } };
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object_BLOCK_HEADER *ms
+      = dwg_model_space_object (dwg)->tio.object->tio.BLOCK_HEADER;
+  Dwg_Entity_POLYLINE_2D *pl = dwg_add_POLYLINE_2D (ms, 2, pts);
+  Dwg_Object *plobj, *first, *next;
+  int err;
+
+  failed = 0;
+  plobj = dwg_obj_generic_to_object (pl, &err);
+  dwg->header.version = R_2004;
+  if (!pl->vertex || pl->num_owned != 2)
+    fail ("owned_subentity_iterator: no vertex array");
+  else
+    {
+      plobj->tio.entity->__iterator = 5;
+      first = get_first_owned_subentity (plobj);
+      next = get_next_owned_subentity (plobj, first);
+      if (!first || !next || next == first)
+        fail ("owned_subentity_iterator: first not reset");
+      plobj->tio.entity->__iterator = 5;
+      if (get_next_owned_subentity (plobj, first))
+        fail ("owned_subentity_iterator: past num_owned");
+    }
+  if (!numfailed ())
+    ok ("owned_subentity_iterator");
+  dwg->header.version = R_2000;
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -9109,6 +9146,7 @@ main (int argc, char *argv[])
   error += test_owned_entity_vertex_cycle ();
   error += test_get_layers_no_entries ();
   error += test_find_table_extname_nulls ();
+  error += test_owned_subentity_iterator ();
 
   return error;
 }
