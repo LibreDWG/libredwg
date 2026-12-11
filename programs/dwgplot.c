@@ -30,9 +30,9 @@
  *   OLE2FRAME as frames, the wireframe cache of 3DSOLID, REGION, BODY and
  *   the *SURFACEs, and the proxy graphics of all others. The VIEWPORTs of
  *   the paper space show the model space in a top view, clipped by their
- *   window.
- * TODO: SHAPE (needs its shx), VIEWPORTs before R2000, not in a top view or
- *       clipped by another entity, block MULTILEADERs, merged TABLE cells,
+ *   window or the entity clipping them.
+ * TODO: SHAPE (needs its shx), VIEWPORTs before R2000 or not in a top view,
+ *       clipped by a REGION, block MULTILEADERs, merged TABLE cells,
  *       rich text, the shapes and texts of complex linetypes, gradient
  *       HATCHes.
  */
@@ -122,8 +122,12 @@ static int pspace;
 // as long on the paper as in the paper space: scaled by 1 / its scale.
 static const Dwg_Entity_VIEWPORT *viewport;
 static double viewport_ltscale = 1.0;
+// Whether the paths are kept as the polygon of the entity clipping the
+// VIEWPORT, see clip_entity
+static int clip_collect;
 
 static void output_plot (Dwg_Data *dwg);
+static int output_object (Dwg_Object *obj);
 static int output_BLOCK_HEADER (const Dwg_Object *blk);
 
 static int
@@ -233,6 +237,8 @@ entity_invisible (Dwg_Object *obj)
   BITCODE_BS invisible = obj->tio.entity->invisible;
   Dwg_Object *layer;
   Dwg_Object_LAYER *_obj;
+  if (clip_collect) // it clips also when it is not shown
+    return false;
   if (invisible)
     return true;
 
@@ -491,11 +497,15 @@ bbox_add (const double x, const double y)
 }
 
 /* Viewports: libplot has no clipping. In a VIEWPORT the paths are
-   flattened, clipped by its window on the paper, and drawn back in the
-   current coordinates. */
+   flattened, clipped on the paper by its window, or by the entity
+   clipping it, and drawn back in the current coordinates. */
 
-// the window of the VIEWPORT on the paper
-static double clip_x0, clip_y0, clip_x1, clip_y1;
+// The region clipping the VIEWPORT on the paper: a counterclockwise
+// polygon, and its convex pieces of clip_piece_len points each
+static BITCODE_2DPOINT *clip_poly, *clip_pieces;
+static int clip_poly_num, clip_poly_max, clip_piece_len, clip_num_pieces;
+// the crossings of a segment with the polygon, of clip_poly_num + 2
+static double *clip_ts;
 // whether the paths are filled
 static int filling = 0;
 // the open path in a VIEWPORT, in the current coordinates
@@ -524,30 +534,74 @@ from_paper (const double px, const double py, double *x, double *y)
   return 1;
 }
 
-// Whether the point x,y is in the window of the VIEWPORT
+// Whether the point px,py of the paper is on a side of the polygon
+static int
+clip_poly_side (const double px, const double py)
+{
+  int i;
+  for (i = 0; i < clip_poly_num; i++)
+    {
+      const BITCODE_2DPOINT *p = &clip_poly[i],
+                            *q = &clip_poly[(i + 1) % clip_poly_num];
+      const double ex = q->x - p->x, ey = q->y - p->y;
+      const double wx = px - p->x, wy = py - p->y;
+      const double len2 = ex * ex + ey * ey, dot = ex * wx + ey * wy;
+      if (fabs (ex * wy - ey * wx) <= 1e-9 * len2 && dot >= 0.0 && dot <= len2)
+        return 1;
+    }
+  return 0;
+}
+
+// Whether the point px,py of the paper is in the polygon, by the even-odd
+// rule
+static int
+clip_poly_inside (const double px, const double py)
+{
+  int i, in = 0;
+  for (i = 0; i < clip_poly_num; i++)
+    {
+      const BITCODE_2DPOINT *p = &clip_poly[i],
+                            *q = &clip_poly[(i + 1) % clip_poly_num];
+      if ((p->y > py) != (q->y > py)
+          && px < p->x + (py - p->y) * (q->x - p->x) / (q->y - p->y))
+        in = !in;
+    }
+  return in;
+}
+
+// Whether the point x,y, of a text or a point, is in the region clipping
+// the VIEWPORT or on its side
 static int
 clip_inside (const double x, const double y)
 {
   double px, py;
   to_paper (x, y, &px, &py);
-  return px >= clip_x0 && px <= clip_x1 && py >= clip_y0 && py <= clip_y1;
+  return clip_poly_side (px, py) || clip_poly_inside (px, py);
+}
+
+// Adds the point x,y to the num points pts, of the size max
+static void
+points_add (BITCODE_2DPOINT **pts, int *num, int *max, const double x,
+            const double y)
+{
+  if (*num == *max)
+    {
+      const int m = *max ? 2 * *max : 64;
+      BITCODE_2DPOINT *p
+          = (BITCODE_2DPOINT *)realloc (*pts, m * sizeof (BITCODE_2DPOINT));
+      if (!p)
+        return;
+      *pts = p;
+      *max = m;
+    }
+  (*pts)[*num].x = x;
+  (*pts)[(*num)++].y = y;
 }
 
 static void
 clip_add (const double x, const double y)
 {
-  if (clip_num == clip_max)
-    {
-      const int max = clip_max ? 2 * clip_max : 64;
-      BITCODE_2DPOINT *pts = (BITCODE_2DPOINT *)realloc (
-          clip_pts, max * sizeof (BITCODE_2DPOINT));
-      if (!pts)
-        return;
-      clip_pts = pts;
-      clip_max = max;
-    }
-  clip_pts[clip_num].x = x;
-  clip_pts[clip_num++].y = y;
+  points_add (&clip_pts, &clip_num, &clip_max, x, y);
 }
 
 // The number of chords of an arc of the radius r by the angle, at most
@@ -604,34 +658,39 @@ clip_bezier (const BITCODE_2DPOINT *p, const int degree)
     }
 }
 
-// Liang-Barsky: narrows t0..t1 to the part of the segment a + t d in the
-// window. 0 if none.
 static int
-clip_segment (const double ax, const double ay, const double dx,
-              const double dy, double *t0, double *t1)
+clip_compare (const void *a, const void *b)
 {
-  const double p[4] = { -dx, dx, -dy, dy };
-  const double q[4]
-      = { ax - clip_x0, clip_x1 - ax, ay - clip_y0, clip_y1 - ay };
-  double r;
-  int i;
-  for (i = 0; i < 4; i++)
+  const double s = *(const double *)a, t = *(const double *)b;
+  return s < t ? -1 : s > t;
+}
+
+// The parameters in 0..1 of the crossings of the segment a + t d of the
+// paper with the sides of the polygon, sorted in clip_ts from 0 to 1.
+// Returns their number.
+static int
+clip_crossings (const BITCODE_2DPOINT *a, const BITCODE_2DPOINT *d)
+{
+  int i, n = 0;
+  clip_ts[n++] = 0.0;
+  for (i = 0; i < clip_poly_num; i++)
     {
-      if (p[i] == 0.0) // parallel to the side: all in or all out
-        {
-          if (q[i] < 0.0)
-            return 0;
-          continue;
-        }
-      r = q[i] / p[i];
-      if (p[i] < 0.0 ? r > *t1 : r < *t0)
-        return 0;
-      if (p[i] < 0.0)
-        *t0 = fmax (*t0, r);
-      else
-        *t1 = fmin (*t1, r);
+      const BITCODE_2DPOINT *p = &clip_poly[i],
+                            *q = &clip_poly[(i + 1) % clip_poly_num];
+      const double ex = q->x - p->x, ey = q->y - p->y;
+      const double wx = p->x - a->x, wy = p->y - a->y;
+      const double den = d->x * ey - d->y * ex;
+      double t, u;
+      if (den == 0.0) // parallel to the side
+        continue;
+      t = (wx * ey - wy * ex) / den;
+      u = (wx * d->y - wy * d->x) / den;
+      if (t > 0.0 && t < 1.0 && u >= 0.0 && u <= 1.0)
+        clip_ts[n++] = t;
     }
-  return 1;
+  clip_ts[n++] = 1.0;
+  qsort (clip_ts + 1, n - 2, sizeof (double), clip_compare);
+  return n;
 }
 
 // Moves to, or draws a line to the point px,py of the paper
@@ -647,63 +706,86 @@ clip_emit (const double px, const double py, const int move)
     pl_fcont_r (plotter, x, y);
 }
 
-// The parts of the open path in the window, each a path of its own
+// Draws the part t0..t1 of the segment a + t d of the paper, joined to the
+// last one or not
+static void
+clip_part (const BITCODE_2DPOINT *a, const BITCODE_2DPOINT *d, const double t0,
+           const double t1, const int join)
+{
+  if (!join)
+    clip_emit (a->x + t0 * d->x, a->y + t0 * d->y, 1);
+  clip_emit (a->x + t1 * d->x, a->y + t1 * d->y, 0);
+}
+
+// The parts of the segment p q in the region. down: whether the pen is
+// down at p, from the last segment, and then at q.
+static void
+clip_stroke_segment (const BITCODE_2DPOINT *p, const BITCODE_2DPOINT *q,
+                     int *down)
+{
+  BITCODE_2DPOINT a, d;
+  double t0 = 0.0;
+  const int join = *down;
+  int i, n, run = 0;
+  to_paper (p->x, p->y, &a.x, &a.y);
+  to_paper (q->x, q->y, &d.x, &d.y);
+  d.x -= a.x;
+  d.y -= a.y;
+  n = clip_crossings (&a, &d);
+  *down = 0;
+  for (i = 1; i < n; i++)
+    {
+      const double tm = (clip_ts[i - 1] + clip_ts[i]) / 2.0;
+      int in;
+      if (!(clip_ts[i] > clip_ts[i - 1])) // the same crossing
+        continue;
+      // as AutoCAD clips a VIEWPORT, a part on its side is out
+      in = !clip_poly_side (a.x + tm * d.x, a.y + tm * d.y)
+           && clip_poly_inside (a.x + tm * d.x, a.y + tm * d.y);
+      if (in && !run)
+        t0 = clip_ts[i - 1];
+      else if (!in && run)
+        clip_part (&a, &d, t0, clip_ts[i - 1], join && t0 == 0.0);
+      run = in;
+    }
+  if (run)
+    {
+      clip_part (&a, &d, t0, 1.0, join && t0 == 0.0);
+      *down = 1;
+    }
+}
+
+// The parts of the open path in the region, each a path of its own
 static void
 clip_stroke (void)
 {
   const int n = clip_closed ? clip_num + 1 : clip_num;
   int i, down = 0;
   for (i = 1; i < n; i++)
-    {
-      const BITCODE_2DPOINT *p = &clip_pts[i - 1],
-                            *q = &clip_pts[i % clip_num];
-      double ax, ay, bx, by, t0 = 0.0, t1 = 1.0;
-      to_paper (p->x, p->y, &ax, &ay);
-      to_paper (q->x, q->y, &bx, &by);
-      if (clip_segment (ax, ay, bx - ax, by - ay, &t0, &t1))
-        {
-          if (!down || t0 > 0.0)
-            clip_emit (ax + t0 * (bx - ax), ay + t0 * (by - ay), 1);
-          clip_emit (ax + t1 * (bx - ax), ay + t1 * (by - ay), 0);
-          down = t1 == 1.0;
-        }
-      else
-        down = 0;
-      if (!down)
-        pl_endpath_r (plotter);
-    }
-  pl_endpath_r (plotter);
+    clip_stroke_segment (&clip_pts[i - 1], &clip_pts[i % clip_num], &down);
 }
 
-// The signed distance of the point p of the paper into the window, from its
-// side k: left, right, bottom, top
+// The distance of the point p to the left of the side a b, times its
+// length
 static double
-clip_distance (const BITCODE_2DPOINT *p, const int k)
+clip_distance (const BITCODE_2DPOINT *p, const BITCODE_2DPOINT *a,
+               const BITCODE_2DPOINT *b)
 {
-  switch (k)
-    {
-    case 0:
-      return p->x - clip_x0;
-    case 1:
-      return clip_x1 - p->x;
-    case 2:
-      return p->y - clip_y0;
-    default:
-      return clip_y1 - p->y;
-    }
+  return (b->x - a->x) * (p->y - a->y) - (b->y - a->y) * (p->x - a->x);
 }
 
-// Sutherland-Hodgman: the n points of the polygon in clipped by the side k
-// of the window into out, of 2 n points. Returns their number.
+// Sutherland-Hodgman: the n points of the polygon in clipped by the side
+// a b of a convex piece into out, of 2 n points. Returns their number.
 static int
 clip_polygon_side (const BITCODE_2DPOINT *in, const int n,
-                   BITCODE_2DPOINT *out, const int k)
+                   BITCODE_2DPOINT *out, const BITCODE_2DPOINT *a,
+                   const BITCODE_2DPOINT *b)
 {
   int i, m = 0;
   for (i = 0; i < n; i++)
     {
       const BITCODE_2DPOINT *p = &in[(i + n - 1) % n], *q = &in[i];
-      const double dp = clip_distance (p, k), dq = clip_distance (q, k);
+      const double dp = clip_distance (p, a, b), dq = clip_distance (q, a, b);
       if ((dp >= 0.0) != (dq >= 0.0))
         {
           const double t = dp / (dp - dq);
@@ -716,51 +798,105 @@ clip_polygon_side (const BITCODE_2DPOINT *in, const int n,
   return m;
 }
 
-// The part of the filled polygon of the open path in the window. Convex,
-// the window keeps a polygon a polygon.
+// Twice the signed area of the polygon of the n points p
+static double
+clip_area (const BITCODE_2DPOINT *p, const int n)
+{
+  double area = 0.0;
+  int i;
+  for (i = 1; i + 1 < n; i++)
+    area += clip_distance (&p[i + 1], &p[0], &p[i]);
+  return area;
+}
+
+// The part of the filled polygon of the num points ring of the paper in
+// the convex piece, a loop of the compound path. Convex, the piece keeps a
+// polygon a polygon.
 static void
-clip_fill (void)
+clip_fill_piece (const BITCODE_2DPOINT *ring, const int num,
+                 const BITCODE_2DPOINT *piece)
 {
   BITCODE_2DPOINT *a
-      = (BITCODE_2DPOINT *)malloc (clip_num * sizeof (BITCODE_2DPOINT));
+      = (BITCODE_2DPOINT *)malloc (num * sizeof (BITCODE_2DPOINT));
   BITCODE_2DPOINT *b;
-  int i, k, n = clip_num;
+  int i, k, n = num;
   if (!a)
     return;
-  for (i = 0; i < n; i++)
-    to_paper (clip_pts[i].x, clip_pts[i].y, &a[i].x, &a[i].y);
-  for (k = 0; k < 4 && n > 0; k++)
+  memcpy (a, ring, num * sizeof (BITCODE_2DPOINT));
+  for (k = 0; k < clip_piece_len && n > 0; k++)
     {
       b = (BITCODE_2DPOINT *)malloc (2 * n * sizeof (BITCODE_2DPOINT));
       if (b)
-        n = clip_polygon_side (a, n, b, k);
+        n = clip_polygon_side (a, n, b, &piece[k],
+                               &piece[(k + 1) % clip_piece_len]);
       free (a);
       a = b;
       if (!a)
         return;
     }
-  for (i = 0; i < n; i++)
-    clip_emit (a[i].x, a[i].y, i == 0);
-  if (n >= 3) // back at its start, see path_close
+  if (n >= 3 && clip_area (a, n) != 0.0)
     {
+      for (i = 0; i < n; i++)
+        clip_emit (a[i].x, a[i].y, i == 0);
+      // back at its start, see path_close
       clip_emit (a[0].x, a[0].y, 0);
       pl_closepath_r (plotter);
+      pl_endsubpath_r (plotter);
     }
-  pl_endpath_r (plotter);
   free (a);
 }
 
-// Draws the open path in a VIEWPORT
+// The filled polygon of the open path, in each convex piece of the region
 static void
-clip_flush (void)
+clip_fill (void)
 {
-  if (clip_num >= 2)
+  BITCODE_2DPOINT *ring
+      = (BITCODE_2DPOINT *)malloc (clip_num * sizeof (BITCODE_2DPOINT));
+  int i;
+  if (!ring)
+    return;
+  for (i = 0; i < clip_num; i++)
+    to_paper (clip_pts[i].x, clip_pts[i].y, &ring[i].x, &ring[i].y);
+  for (i = 0; i < clip_num_pieces; i++)
+    clip_fill_piece (ring, clip_num, &clip_pieces[i * clip_piece_len]);
+  free (ring);
+}
+
+// Keeps the open path on the paper as the polygon of the entity clipping
+// the VIEWPORT, if it is closed and the longest
+static void
+clip_keep (void)
+{
+  const BITCODE_2DPOINT *p = clip_pts, *q = &clip_pts[clip_num - 1];
+  int i;
+  if (clip_num < 3 || clip_num <= clip_poly_num
+      || !(clip_closed || (p->x == q->x && p->y == q->y)))
+    return;
+  clip_poly_num = 0;
+  for (i = 0; i < clip_num; i++)
+    {
+      double px, py;
+      to_paper (clip_pts[i].x, clip_pts[i].y, &px, &py);
+      points_add (&clip_poly, &clip_poly_num, &clip_poly_max, px, py);
+    }
+}
+
+// Draws the open path in a VIEWPORT. loop: it is a loop of a compound
+// path, which goes on.
+static void
+clip_flush (const int loop)
+{
+  if (clip_collect)
+    clip_keep ();
+  else if (clip_num >= 2)
     {
       if (filling)
         clip_fill ();
       else
         clip_stroke ();
     }
+  if (!loop && !clip_collect)
+    pl_endpath_r (plotter);
   clip_num = 0;
   clip_closed = 0;
 }
@@ -774,7 +910,7 @@ clip_ellipse (const double x, const double y, const double rx, const double ry,
                sn = sin (angle * M_PI / 180.0);
   const int n = arc_chords (rx > ry ? rx : ry, 2.0 * M_PI);
   int i;
-  clip_flush ();
+  clip_flush (0);
   for (i = 0; i < n; i++)
     {
       const double t = 2.0 * M_PI * i / n;
@@ -782,7 +918,7 @@ clip_ellipse (const double x, const double y, const double rx, const double ry,
       clip_add (x + cs * u - sn * v, y + sn * u + cs * v);
     }
   clip_closed = 1;
-  clip_flush ();
+  clip_flush (0);
 }
 
 static void
@@ -795,10 +931,10 @@ draw_line (const double x1, const double y1, const double x2, const double y2)
     }
   else if (viewport)
     {
-      clip_flush ();
+      clip_flush (0);
       clip_add (x1, y1);
       clip_add (x2, y2);
-      clip_flush ();
+      clip_flush (0);
     }
   else
     pl_fline_r (plotter, x1, y1, x2, y2);
@@ -884,7 +1020,7 @@ path_end (void)
   if (measuring)
     return;
   if (viewport)
-    clip_flush ();
+    clip_flush (0);
   else
     pl_endpath_r (plotter);
 }
@@ -894,7 +1030,7 @@ static void
 path_end_loop (void)
 {
   if (viewport)
-    clip_flush ();
+    clip_flush (1);
   else
     pl_endsubpath_r (plotter);
 }
@@ -902,11 +1038,16 @@ path_end_loop (void)
 static void
 path_move (const double x, const double y)
 {
-  path_end ();
+  // An open path ends, not the loops of a compound path: pl_fmove ends
+  // only the open path, not pl_endsubpath's
   if (measuring)
     bbox_add (x, y);
   else if (viewport)
-    clip_add (x, y);
+    {
+      if (clip_num)
+        clip_flush (0);
+      clip_add (x, y);
+    }
   else
     pl_fmove_r (plotter, x, y);
   cur_x = start_x = x;
@@ -3597,10 +3738,213 @@ viewport_border (Dwg_Object *obj)
   path_end ();
 }
 
+// Whether the entity can clip a VIEWPORT: a closed polyline, circle,
+// ellipse or spline. A REGION is not drawn.
+static int
+clip_entity_type (const Dwg_Object *obj)
+{
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_LWPOLYLINE:
+    case DWG_TYPE_POLYLINE_2D:
+    case DWG_TYPE_CIRCLE:
+    case DWG_TYPE_ELLIPSE:
+    case DWG_TYPE_SPLINE:
+      return 1;
+    default:
+      return 0;
+    }
+}
+
+// The polygon of the entity clipping the VIEWPORT: its longest closed
+// path, flattened on the paper. 0 if none.
+static int
+clip_entity (const Dwg_Entity_VIEWPORT *vp)
+{
+  Dwg_Object *obj = vp->clip_boundary ? vp->clip_boundary->obj : NULL;
+  if (!(vp->status_flag & VIEWPORT_CLIPPED_BY_ENTITY) || !obj
+      || !clip_entity_type (obj))
+    return 0;
+  clip_poly_num = 0;
+  clip_collect = 1;
+  viewport = vp; // the paths go to clip_pts
+  output_object (obj);
+  clip_flush (0);
+  viewport = NULL;
+  clip_collect = 0;
+  return clip_poly_num >= 3;
+}
+
+// The window of the VIEWPORT as the polygon
+static void
+clip_window (const Dwg_Entity_VIEWPORT *vp)
+{
+  const double w = vp->width / 2.0, h = vp->height / 2.0;
+  clip_poly_num = 0;
+  points_add (&clip_poly, &clip_poly_num, &clip_poly_max, vp->center.x - w,
+              vp->center.y - h);
+  points_add (&clip_poly, &clip_poly_num, &clip_poly_max, vp->center.x + w,
+              vp->center.y - h);
+  points_add (&clip_poly, &clip_poly_num, &clip_poly_max, vp->center.x + w,
+              vp->center.y + h);
+  points_add (&clip_poly, &clip_poly_num, &clip_poly_max, vp->center.x - w,
+              vp->center.y + h);
+}
+
+static void
+clip_poly_reverse (void)
+{
+  int i;
+  for (i = 0; i < clip_poly_num / 2; i++)
+    {
+      const BITCODE_2DPOINT p = clip_poly[i];
+      clip_poly[i] = clip_poly[clip_poly_num - 1 - i];
+      clip_poly[clip_poly_num - 1 - i] = p;
+    }
+}
+
+// The polygon without its repeated points, counterclockwise
+static void
+clip_poly_normalize (void)
+{
+  int i, m = 0;
+  for (i = 0; i < clip_poly_num; i++)
+    if (!m || clip_poly[i].x != clip_poly[m - 1].x
+        || clip_poly[i].y != clip_poly[m - 1].y)
+      clip_poly[m++] = clip_poly[i];
+  while (m > 1 && clip_poly[0].x == clip_poly[m - 1].x
+         && clip_poly[0].y == clip_poly[m - 1].y)
+    m--;
+  clip_poly_num = m;
+  if (clip_area (clip_poly, m) < 0.0)
+    clip_poly_reverse ();
+}
+
+// Whether the corner b, between a and c, of the m corners idx of the
+// polygon is an ear: convex, with no other corner in it
+static int
+clip_ear (const int *idx, const int m, const BITCODE_2DPOINT *a,
+          const BITCODE_2DPOINT *b, const BITCODE_2DPOINT *c)
+{
+  int j;
+  if (!(clip_distance (c, a, b) > 0.0))
+    return 0;
+  for (j = 0; j < m; j++)
+    {
+      const BITCODE_2DPOINT *p = &clip_poly[idx[j]];
+      if (p != a && p != b && p != c && clip_distance (p, a, b) >= 0.0
+          && clip_distance (p, b, c) >= 0.0 && clip_distance (p, c, a) >= 0.0)
+        return 0;
+    }
+  return 1;
+}
+
+// Cuts the corner i of the m corners idx off the polygon: a straight one,
+// or an ear as a triangle. 0 if it cannot be.
+static int
+clip_ear_cut (const int *idx, const int m, const int i)
+{
+  const BITCODE_2DPOINT *a = &clip_poly[idx[(i + m - 1) % m]],
+                        *b = &clip_poly[idx[i]],
+                        *c = &clip_poly[idx[(i + 1) % m]];
+  BITCODE_2DPOINT *t;
+  if (clip_distance (c, a, b) == 0.0)
+    return 1;
+  if (!clip_ear (idx, m, a, b, c))
+    return 0;
+  t = &clip_pieces[3 * clip_num_pieces++];
+  t[0] = *a;
+  t[1] = *b;
+  t[2] = *c;
+  return 1;
+}
+
+// Cuts the polygon into triangles, ear by ear. 0 if it cannot be, as a
+// polygon crossing itself.
+static int
+clip_triangulate (void)
+{
+  int *idx = (int *)malloc (clip_poly_num * sizeof (int));
+  int i, m = clip_poly_num;
+  if (!idx)
+    return 0;
+  for (i = 0; i < m; i++)
+    idx[i] = i;
+  clip_piece_len = 3;
+  while (m >= 3)
+    {
+      for (i = 0; i < m && !clip_ear_cut (idx, m, i); i++)
+        ;
+      if (i == m) // no ear
+        break;
+      memmove (&idx[i], &idx[i + 1], (m - i - 1) * sizeof (int));
+      m--;
+    }
+  free (idx);
+  return m < 3 && clip_num_pieces > 0;
+}
+
+// The convex pieces of the polygon: itself if it is convex, else its
+// triangles. 0 if it cannot be cut.
+static int
+clip_make_pieces (void)
+{
+  const int n = clip_poly_num;
+  BITCODE_2DPOINT *p;
+  int i;
+  clip_num_pieces = 0;
+  if (n < 3)
+    return 0;
+  p = (BITCODE_2DPOINT *)realloc (clip_pieces,
+                                  3 * (n - 2) * sizeof (BITCODE_2DPOINT));
+  if (!p)
+    return 0;
+  clip_pieces = p;
+  for (i = 0; i < n
+              && clip_distance (&clip_poly[(i + 2) % n], &clip_poly[i],
+                                &clip_poly[(i + 1) % n])
+                     >= 0.0;
+       i++)
+    ;
+  if (i < n)
+    return clip_triangulate ();
+  memcpy (clip_pieces, clip_poly, n * sizeof (BITCODE_2DPOINT));
+  clip_piece_len = n;
+  clip_num_pieces = 1;
+  return 1;
+}
+
+// The region clipping the VIEWPORT on the paper: the entity clipping it,
+// else, or if it cannot be cut into convex pieces, its window
+static void
+clip_region (const Dwg_Entity_VIEWPORT *vp)
+{
+  double *ts;
+  int ok = clip_entity (vp);
+  if (ok)
+    {
+      clip_poly_normalize ();
+      ok = clip_make_pieces ();
+    }
+  if (!ok)
+    {
+      clip_window (vp);
+      clip_poly_normalize ();
+      clip_make_pieces ();
+    }
+  ts = (double *)realloc (clip_ts, (clip_poly_num + 2) * sizeof (double));
+  if (!ts) // nothing is drawn
+    {
+      clip_poly_num = clip_num_pieces = 0;
+      return;
+    }
+  clip_ts = ts;
+}
+
 // The model space in the VIEWPORT, scaled by its height to the VIEWSIZE and
 // twisted: the point P is on the paper at
 // center + scale (R(VIEWTWIST) (P - view_target) - VIEWCTR),
-// clipped by its window
+// clipped by its window or the entity clipping it
 static void
 viewport_model (const Dwg_Entity_VIEWPORT *vp, const Dwg_Object *model)
 {
@@ -3608,10 +3952,7 @@ viewport_model (const Dwg_Entity_VIEWPORT *vp, const Dwg_Object *model)
   const double a = s * cos (vp->VIEWTWIST), b = s * sin (vp->VIEWTWIST);
   const BITCODE_3BD t = vp->view_target;
   double saved[6];
-  clip_x0 = vp->center.x - vp->width / 2.0;
-  clip_x1 = vp->center.x + vp->width / 2.0;
-  clip_y0 = vp->center.y - vp->height / 2.0;
-  clip_y1 = vp->center.y + vp->height / 2.0;
+  clip_region (vp);
   viewport_ltscale = g_dwg.header_vars.PSLTSCALE ? 1.0 / s : 1.0;
   push_transform (a, b, -b, a,
                   vp->center.x - s * vp->VIEWCTR.x - a * t.x + b * t.y,
@@ -3909,8 +4250,12 @@ output_plot (Dwg_Data *dwg)
   pl_filltype_r (plotter, 0);
   output_spaces (dwg);
   free (clip_pts);
-  clip_pts = NULL;
-  clip_num = clip_max = 0;
+  free (clip_poly);
+  free (clip_pieces);
+  free (clip_ts);
+  clip_pts = clip_poly = clip_pieces = NULL;
+  clip_ts = NULL;
+  clip_num = clip_max = clip_poly_num = clip_poly_max = clip_num_pieces = 0;
   pl_closepl_r (plotter);
   fflush (stdout);
 }
