@@ -4591,7 +4591,8 @@ cfb_compobj_usertype (const unsigned char *restrict d, const size_t len)
     }
   {
     uint32_t difat = cfb_u32 (&d[0x44]);
-    size_t steps = cfb_u32 (&d[0x48]);
+    // a chain cannot have more sectors than the file. cuts cycles
+    size_t steps = MIN (cfb_u32 (&d[0x48]), len / c.ss);
     for (; steps && c.n_fat < n_fat && difat <= CFB_MAXREGSECT; steps--)
       {
         const unsigned char *s = cfb_sector (&c, difat);
