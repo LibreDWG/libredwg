@@ -2418,6 +2418,8 @@ json_count_key_buffered (const Dwg_DYNAPI_field *restrict fields,
       b1 = "data";
       b2 = "data_date";
     }
+  else if (strEQc (key, "strings_area_size"))
+    b1 = "strings_area";
   else if (strEQc (key, "numdashes"))
     b1 = "dashes";
   else if (strEQc (key, "numitems"))
@@ -3174,8 +3176,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   else if (len != k)
                     {
                       str = (char *)realloc (str, k);
-                      memset (&str[len + 1], 0, k - len - 1);
+                      memset (&str[len], 0, k - len);
                     }
+                  // the size of the buffer, not a JSON strings_area_size
+                  len = k;
                 }
               else if (f->size > sizeof (char *))
                 {
@@ -3184,8 +3188,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                 }
               LOG_TRACE ("%s.%s: \"%s\" [%s %d]\n", name, key, str, f->type,
                          f->size);
-              if (strNE (key, "strings_area"))
-                json_set_sizefield (_obj, fields, key, len);
+              json_set_sizefield (_obj, fields, key, len);
               old = &((char *)_obj)[f->offset];
               memcpy (old, &str, sizeof (char *));
               // dwg_dynapi_field_set_value (dwg, _obj, f, &str, 1);

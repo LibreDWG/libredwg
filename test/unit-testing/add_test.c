@@ -9482,6 +9482,41 @@ test_json_internal_keys (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// LTYPE strings_area_size is the size of the imported strings_area
+// buffer, not a JSON value (CWE-126).
+static int
+test_json_ltype_strings_area (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1018\"},"
+        "\"OBJECTS\":[{\"object\":\"LTYPE\",\"index\":0,\"type\":57,"
+        "\"handle\":[0,1,20],\"strings_area\":\"41420043\","
+        "\"strings_area_size\":512}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_ltype_strings_area: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_LTYPE);
+  if (!obj)
+    fail ("json_ltype_strings_area: no LTYPE");
+  else
+    {
+      Dwg_Object_LTYPE *_obj = obj->tio.object->tio.LTYPE;
+      if (_obj->strings_area_size != 256 || !_obj->strings_area
+          || _obj->strings_area[4] || _obj->strings_area[255])
+        fail ("json_ltype_strings_area: strings_area_size %u",
+              (unsigned)_obj->strings_area_size);
+      else
+        ok ("json_ltype_strings_area: strings_area_size 256");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9618,6 +9653,7 @@ main (int argc, char *argv[])
   error += test_json_fixed_matrix ();
   error += test_json_invalid_hex ();
   error += test_json_internal_keys ();
+  error += test_json_ltype_strings_area ();
 #endif
   error += test_names ();
   error += test_api_version ();
