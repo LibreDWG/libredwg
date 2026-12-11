@@ -6247,6 +6247,147 @@ test_dxf_leader_context_points (void)
   return numfailed ();
 }
 
+/* The MTEXTATTRIBUTEOBJECTCONTEXTDATA of a multi-line attribute, with the
+   context data of its embedded MTEXT (GH #1685). Its scale handle is wider
+   than 32 bits, it must not be cut. Checked after the DXF import, the DWG,
+   and the import of the DXF export. */
+static void
+check_mtextattr_ctx (const char *stage, Dwg_Data *dwg)
+{
+  const Dwg_Object *obj
+      = first_object (dwg, DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA);
+  const Dwg_Object_MTEXTATTRIBUTEOBJECTCONTEXTDATA *o;
+  const Dwg_Object_MTEXTOBJECTCONTEXTDATA *m;
+
+  if (!obj || !obj->tio.object
+      || !obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA)
+    {
+      fail ("dxf_mtextattr_context_data %s: no "
+            "MTEXTATTRIBUTEOBJECTCONTEXTDATA",
+            stage);
+      return;
+    }
+  o = obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA;
+  m = &o->mtext;
+  if (!o->enable_context || !o->scale
+      || o->scale->absolute_ref != UINT64_C (0x100000011))
+    fail ("dxf_mtextattr_context_data %s: enable_context %u, "
+          "scale " FORMAT_RLLx,
+          stage, (unsigned)o->enable_context,
+          o->scale ? o->scale->absolute_ref : 0);
+  else if (!m->scale || m->scale->absolute_ref != UINT64_C (0x100000010))
+    fail ("dxf_mtextattr_context_data %s: mtext.scale " FORMAT_RLLx, stage,
+          m->scale ? m->scale->absolute_ref : 0);
+  else if (m->class_version != 4 || m->attachment != 5
+           || m->x_axis_dir.x != 1.0 || m->ins_pt.x != 3.0
+           || m->ins_pt.y != 4.0 || m->rect_width != 10.0
+           || m->extents_height != 2.5 || m->column_type != 2
+           || m->num_column_heights != 2 || m->auto_height
+           || !m->column_heights || m->column_heights[1] != 2.5)
+    fail ("dxf_mtextattr_context_data %s: mtext class_version %u, "
+          "attachment %u, ins_pt (%g, %g), column_type %u, "
+          "num_column_heights %u",
+          stage, (unsigned)m->class_version, (unsigned)m->attachment,
+          m->ins_pt.x, m->ins_pt.y, (unsigned)m->column_type,
+          (unsigned)m->num_column_heights);
+  else
+    ok ("dxf_mtextattr_context_data %s: the embedded MTEXT context data, "
+        "64bit scale handle",
+        stage);
+}
+
+static int
+test_dxf_mtextattr_context_data (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1032\n"
+        "  9\n$HANDSEED\n  5\n200000000\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nCLASSES\n"
+        "  0\nCLASS\n  1\nACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS\n"
+        "  2\nAcDbMTextAttributeObjectContextData\n  3\nObjectDBX Classes\n"
+        " 90\n1153\n 91\n0\n280\n0\n281\n0\n"
+        "  0\nCLASS\n  1\nSCALE\n  2\nAcDbScale\n  3\nObjectDBX Classes\n"
+        " 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nTABLES\n"
+        "  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n1\n330\n0\n"
+        "100\nAcDbSymbolTable\n 70\n2\n"
+        "  0\nBLOCK_RECORD\n  5\n1F\n330\n1\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbBlockTableRecord\n  2\n*Model_Space\n"
+        "  0\nBLOCK_RECORD\n  5\n1E\n330\n1\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbBlockTableRecord\n  2\n*Paper_Space\n"
+        "  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n  2\nBLOCKS\n"
+        "  0\nBLOCK\n  5\n20\n330\n1F\n100\nAcDbEntity\n  8\n0\n"
+        "100\nAcDbBlockBegin\n  2\n*Model_Space\n 70\n0\n"
+        " 10\n0\n 20\n0\n 30\n0\n  3\n*Model_Space\n  1\n\n"
+        "  0\nENDBLK\n  5\n21\n330\n1F\n100\nAcDbEntity\n  8\n0\n"
+        "100\nAcDbBlockEnd\n"
+        "  0\nBLOCK\n  5\n22\n330\n1E\n100\nAcDbEntity\n  8\n0\n"
+        "100\nAcDbBlockBegin\n  2\n*Paper_Space\n 70\n0\n"
+        " 10\n0\n 20\n0\n 30\n0\n  3\n*Paper_Space\n  1\n\n"
+        "  0\nENDBLK\n  5\n23\n330\n1E\n100\nAcDbEntity\n  8\n0\n"
+        "100\nAcDbBlockEnd\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nOBJECTS\n"
+        "  0\nDICTIONARY\n  5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+        "  3\nACAD_SCALELIST\n350\nE\n"
+        "  0\nDICTIONARY\n  5\nE\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+        "  3\nA0\n350\n100000011\n  3\nA1\n350\n100000010\n"
+        "  0\nSCALE\n  5\n100000011\n330\nE\n100\nAcDbScale\n 70\n0\n"
+        "300\n1:1\n140\n1.0\n141\n1.0\n290\n1\n"
+        "  0\nSCALE\n  5\n100000010\n330\nE\n100\nAcDbScale\n 70\n0\n"
+        "300\n1:2\n140\n1.0\n141\n2.0\n290\n0\n"
+        "  0\nACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS\n  5\n300\n330\nC\n"
+        "100\nAcDbObjectContextData\n 70\n4\n290\n1\n"
+        "100\nAcDbAnnotScaleObjectContextData\n340\n100000011\n"
+        " 70\n0\n 50\n0.0\n 10\n1.0\n 20\n2.0\n 11\n0.0\n 21\n0.0\n290\n1\n"
+        "101\nEmbedded Object\n"
+        "100\nAcDbObjectContextData\n 70\n4\n290\n0\n"
+        "100\nAcDbAnnotScaleObjectContextData\n340\n100000010\n"
+        " 70\n5\n 10\n1.0\n 20\n0.0\n 30\n0.0\n 11\n3.0\n 21\n4.0\n 31\n0.0\n"
+        " 40\n10.0\n 41\n5.0\n 42\n8.0\n 43\n2.5\n 71\n2\n 72\n2\n 44\n4.0\n"
+        " 45\n1.0\n 73\n0\n 74\n0\n 46\n1.5\n 46\n2.5\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  const char *const dwgfile = "add_test_mtextattr.dwg";
+  const char *const dxffile = "add_test_mtextattr.dxf";
+  const int lvl = loglevel;
+  Dwg_Data dwg = { 0 }, dwg2 = { 0 }, dwg3 = { 0 };
+  int error;
+
+  failed = 0;
+  error = dxf_import_text (&dwg, dxf, R_2018);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_mtextattr_context_data: dwg_read_dxf 0x%x", error);
+  check_mtextattr_ctx ("dxf", &dwg);
+
+  unlink (dwgfile);
+  dwg.header.version = R_2018;
+  error = dwg_write_file (dwgfile, &dwg);
+  loglevel = lvl;
+  dwg_free (&dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_mtextattr_context_data: dwg_write_file 0x%x", error);
+  error = dwg_read_file (dwgfile, &dwg2);
+  loglevel = lvl;
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_mtextattr_context_data: dwg_read_file 0x%x", error);
+  check_mtextattr_ctx ("dwg", &dwg2);
+
+  unlink (dxffile);
+  error = dxf_write_file (dxffile, &dwg2, 0);
+  loglevel = lvl;
+  dwg_free (&dwg2);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_mtextattr_context_data: dxf_write_file 0x%x", error);
+  error = dxf_read_file (dxffile, &dwg3);
+  loglevel = lvl;
+  unlink (dxffile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_mtextattr_context_data: dxf_read_file 0x%x", error);
+  check_mtextattr_ctx ("dxf again", &dwg3);
+  dwg_free (&dwg3);
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -8080,6 +8221,7 @@ main (int argc, char *argv[])
   error += test_dxf_style_flags ();
   error += test_dxf_visualstyle_comment ();
   error += test_dxf_leader_context_points ();
+  error += test_dxf_mtextattr_context_data ();
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();

@@ -16128,7 +16128,7 @@ dxf_set_mtextattr_embedded (Dwg_Object *restrict obj,
   switch (pair->code)
     {
     case 340:
-      m->scale = dwg_add_handleref (dwg, 5, pair->value.u, obj);
+      m->scale = dwg_add_handleref (dwg, 5, pair->value.h, obj);
       break;
     case 70:
       m->attachment = pair->value.l;
