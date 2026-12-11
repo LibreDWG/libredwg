@@ -12481,33 +12481,31 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       xdata_size += 8;
       break;
     case DWG_VT_POINT3D:
-      rbuf->value.pt[0] = pair->value.d;
-      dxf_free_pair (pair);
-      pair = dxf_read_pair (dat);
-      if (!pair)
-        return NULL;
-      rbuf->value.pt[1] = pair->value.d;
-      dxf_free_pair (pair);
-      xdata_size += 24;
-      { // if 30
-        size_t pos = bit_position (dat);
-        pair = dxf_read_pair (dat);
-        if (!pair)
-          return NULL;
-        if (dwg_resbuf_value_type (pair->code) == DWG_VT_POINT3D)
+      {
+        // only the matching 20/30 (or 1020/1030...) are its coordinates
+        const int xcode = pair->code;
+        size_t pos;
+        rbuf->value.pt[0] = pair->value.d;
+        xdata_size += 24;
+        for (int c = 1; c < 3; c++)
           {
-            rbuf->value.pt[2] = pair->value.d;
-            LOG_TRACE ("xdata[%d]: (%f,%f,%f) [%d]\n", num_xdata,
-                       rbuf->value.pt[0], rbuf->value.pt[1], rbuf->value.pt[2],
-                       rbuf->type);
+            dxf_free_pair (pair);
+            pos = bit_position (dat);
+            pair = dxf_read_pair (dat);
+            if (!pair)
+              return NULL;
+            if (pair->code != xcode + (c * 10))
+              {
+                if (c == 1)
+                  LOG_WARN ("xdata[%d]: missing %d", num_xdata, xcode + 10);
+                bit_set_position (dat, pos); // reset stream
+                break;
+              }
+            rbuf->value.pt[c] = pair->value.d;
           }
-        else
-          {
-            bit_set_position (dat, pos); // reset stream
-            rbuf->value.pt[2] = 0;
-            LOG_TRACE ("xdata[%d]: (%f,%f) [%d]\n", num_xdata,
-                       rbuf->value.pt[0], rbuf->value.pt[1], rbuf->type);
-          }
+        LOG_TRACE ("xdata[%d]: (%f,%f,%f) [%d]\n", num_xdata,
+                   rbuf->value.pt[0], rbuf->value.pt[1], rbuf->value.pt[2],
+                   rbuf->type);
       }
       break;
     case DWG_VT_BINARY:

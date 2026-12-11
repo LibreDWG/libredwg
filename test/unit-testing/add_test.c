@@ -8483,6 +8483,40 @@ test_dxf_truncated_pairs (void)
   return numfailed ();
 }
 
+/* XRECORD xdata 10 followed by a string, not its 20: no y from the string
+   pointer. */
+static int
+test_dxf_xdata_point_type (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nOBJECTS\n  0\nXRECORD\n  5\n2A\n330\n0\n"
+        "100\nAcDbXrecord\n280\n1\n 10\n1.5\n  1\nAAAAAAAA\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  obj = first_object (&dwg, DWG_TYPE_XRECORD);
+  if (!obj)
+    fail ("dxf_xdata_point_type: no XRECORD");
+  else
+    {
+      Dwg_Object_XRECORD *o = obj->tio.object->tio.XRECORD;
+      Dwg_Resbuf *rb = o->xdata;
+      if (!rb || rb->type != 10 || rb->value.pt[0] != 1.5
+          || rb->value.pt[1] != 0.0 || rb->value.pt[2] != 0.0)
+        fail ("dxf_xdata_point_type: (%f, %f)", rb ? rb->value.pt[0] : 0.0,
+              rb ? rb->value.pt[1] : 0.0);
+      else if (!rb->nextrb || rb->nextrb->type != 1)
+        fail ("dxf_xdata_point_type: lost the string");
+      else
+        ok ("dxf_xdata_point_type: (1.5, 0, 0) and the string");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* Counts larger than the rest of the input are rejected before allocating:
    LWPOLYLINE 90, THUMBNAILIMAGE 90. */
 static int
@@ -8809,6 +8843,7 @@ main (int argc, char *argv[])
   error += test_dxf_hatch_boundary_repeated ();
   error += test_dxf_mleader_breaks ();
   error += test_dxf_truncated_pairs ();
+  error += test_dxf_xdata_point_type ();
   error += test_dxf_counts_vs_input ();
   error += test_dxf_ole2frame_empty ();
   error += test_dxf_dictionary_no_name ();
