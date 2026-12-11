@@ -257,23 +257,20 @@ check_insert_order() {
 }
 
 # print the *Paper_Space block records, and the owner (330) of the
-# entities in the ENTITIES section with 67 1
+# entities in the ENTITIES section with 67 1.
+# awk, not perl: the cmake build does not set PERL, and a native Windows perl
+# prints CRLF.
 pspace_owners() {
-    @PERL@ -ne'
-        chomp; s/\r$//; s/^\s+//;
-        if ($k eq "") { $k = $_; next }
-        $v = $_;
-        if ($k eq "0") {
-            print "$t $h $n\n" if $t eq "BLOCK_RECORD" && $n =~ /^\*Paper_Space/;
-            print "$t $o\n" if $sec eq "ENTITIES" && $ps;
-            ($t, $h, $n, $o, $ps) = ($v, "", "", "", 0);
-        }
-        $sec = $v if $t eq "SECTION" && $k eq "2";
-        $h = $v if $k eq "5";
-        $n = $v if $k eq "2";
-        $o = $v if $k eq "330";
-        $ps = 1 if $k eq "67" && $v eq "1";
-        $k = "";' "$1"
+    awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { if (t == "BLOCK_RECORD" && n ~ /^\*Paper_Space/)
+                        print t " " h " " n
+                    if (sec == "ENTITIES" && ps) print t " " o
+                    t = $0; h = ""; n = ""; o = ""; ps = 0; next }
+        t == "SECTION" && code == 2 { sec = $0 }
+        code == 5 { h = $0 }
+        code == 2 { n = $0 }
+        code == 330 { o = $0 }
+        code == 67 && $0 == "1" { ps = 1 }' "$1" | tr -d '\r'
 }
 # The header $PSPACE may name another layout block record than
 # BLOCK_CONTROL.paper_space. Make such a drawing from example_2000.dwg:
