@@ -73,6 +73,34 @@ help (void)
   return 0;
 }
 
+/* The value goes into a DSC comment line and a pdfmark string: no control
+   characters, which would start a new PostScript line, and escaped
+   parens and backslashes. */
+static void
+set_info_escaped (PSDoc *restrict ps, const char *restrict key,
+                  const char *restrict val)
+{
+  const unsigned char *p = (const unsigned char *)val;
+  char *s = (char *)malloc (2 * strlen (val) + 1);
+  char *d = s;
+  if (!s)
+    return;
+  for (; *p; p++)
+    {
+      if (*p < 0x20 || *p == 0x7f)
+        *d++ = ' ';
+      else
+        {
+          if (*p == '(' || *p == ')' || *p == '\\')
+            *d++ = '\\';
+          *d++ = (char)*p;
+        }
+    }
+  *d = '\0';
+  PS_set_info (ps, key, s);
+  free (s);
+}
+
 /* handles all encodings (=> utf8) */
 static int
 set_info (PSDoc *restrict ps, const char *restrict key,
@@ -83,7 +111,7 @@ set_info (PSDoc *restrict ps, const char *restrict key,
   // an empty wide string is skipped
   if (u8 && (!T_IS_TU (text) || *u8))
     {
-      PS_set_info (ps, key, u8);
+      set_info_escaped (ps, key, u8);
       ret = 1;
     }
   bit_free_T_utf8 (u8, text);
@@ -291,7 +319,7 @@ create_postscript (Dwg_Data *dwg, char *output)
     (void)set_info (ps, "Keywords", dwg->summaryinfo.KEYWORDS);
   else
     {
-      PS_set_info (ps, "Title", output);
+      set_info_escaped (ps, "Title", output);
       PS_set_info (ps, "Keywords", "dwg, postscript, conversion, CAD, plot");
     }
 
