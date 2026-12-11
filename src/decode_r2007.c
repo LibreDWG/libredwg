@@ -453,6 +453,11 @@ decompress_r2007 (BITCODE_RC *restrict dst, const unsigned dst_size,
   opcode = *src++;
   if ((opcode & 0xf0) == 0x20)
     {
+      if (src_end - src < 3)
+        {
+          LOG_ERROR ("Decompression error: read past end in the header");
+          return DWG_ERR_INTERNALERROR;
+        }
       src += 2;
       length = *src++ & 0x07;
       if (length == 0)

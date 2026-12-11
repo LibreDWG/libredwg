@@ -230,6 +230,9 @@ decompress_R2004_section_tests (void)
  *   Stream ends exactly after the instruction opcode (case 0 needs 2 more
  *   bytes that aren't there).  With fix: returns DWG_ERR_INTERNALERROR.
  *
+ * Test C: the 0x20 header, which skips two bytes and reads the fourth,
+ *   while only src_size < 2 was rejected.  With fix: DWG_ERR_INTERNALERROR.
+ *
  * src_size = 8*251 = 2008 mirrors calloc(block_count=8, 251) in
  * read_data_page(); size_comp is an attacker-controlled page-header field.
  */
@@ -274,6 +277,22 @@ decompress_r2007_tests (void)
       ok ("decompress_r2007 (A read_instructions, B read_literal_length OOB)");
     else
       fail ("decompress_r2007 A (read_instructions OOB): r=%d", r);
+    free (src);
+    free (dst);
+  }
+
+  /* Test C */
+  {
+    BITCODE_RC *src = (BITCODE_RC *)calloc (1, 2);
+    BITCODE_RC *dst = (BITCODE_RC *)calloc (1, 4096);
+    int r;
+
+    src[0] = 0x20;
+    r = decompress_r2007 (dst, 4096, src, 2, dst + 4096);
+    if (r == (int)DWG_ERR_INTERNALERROR)
+      ok ("decompress_r2007 C (0x20 header OOB)");
+    else
+      fail ("decompress_r2007 C (0x20 header OOB): r=%d", r);
     free (src);
     free (dst);
   }
