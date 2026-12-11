@@ -4922,6 +4922,26 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               *numbits = *dsize * 8;
             }
         }
+      /* The pre-R2010 TABLE has num_rows * num_cols cells, but the counts
+         come from three independent JSON arrays. num_cells is the number of
+         imported cells; clamp the rows to them (CWE-125, CWE-590). */
+      if (dwg->object[i].fixedtype == DWG_TYPE_TABLE
+          && dwg->object[i].tio.entity && dwg->object[i].tio.entity->tio.TABLE)
+        {
+          Dwg_Entity_TABLE *tbl = dwg->object[i].tio.entity->tio.TABLE;
+          if (!tbl->cells)
+            tbl->num_cells = 0;
+          if ((uint64_t)tbl->num_rows * tbl->num_cols > tbl->num_cells)
+            {
+              LOG_ERROR ("Invalid %s.num_rows %u * num_cols %u for %lu cells",
+                         name, (unsigned)tbl->num_rows,
+                         (unsigned)tbl->num_cols, tbl->num_cells);
+              tbl->num_rows
+                  = tbl->num_cols
+                        ? (BITCODE_BL)(tbl->num_cells / tbl->num_cols)
+                        : 0;
+            }
+        }
     }
   // an object left by an early exit of the loop: its type or handle is not
   // read yet, or it was cut off

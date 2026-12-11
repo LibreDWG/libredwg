@@ -9247,6 +9247,40 @@ test_json_back_pointers (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+// TABLE cells must cover num_rows * num_cols (CWE-125, CWE-590).
+static int
+test_json_table_cells (void)
+{
+  Dwg_Data dwg;
+  Dwg_Object *obj;
+  int error;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"TABLE\",\"index\":0,\"type\":500,"
+        "\"handle\":[0,1,32],\"cells\":[{},{},{}],"
+        "\"col_widths\":[1.0,1.0],\"row_heights\":[1.0,1.0,1.0,1.0]}]}";
+
+  failed = 0;
+  error = json_import_text (json, &dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_table_cells: dwg_read_json failed with 0x%x", error);
+  obj = first_object (&dwg, DWG_TYPE_TABLE);
+  if (!obj)
+    fail ("json_table_cells: no TABLE");
+  else
+    {
+      Dwg_Entity_TABLE *_obj = obj->tio.entity->tio.TABLE;
+      if (_obj->num_cols != 2 || _obj->num_rows != 1 || _obj->num_cells != 3)
+        fail ("json_table_cells: %u rows * %u cols for %lu cells",
+              (unsigned)_obj->num_rows, (unsigned)_obj->num_cols,
+              _obj->num_cells);
+      else
+        ok ("json_table_cells: rows clamped to the cells");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -9376,6 +9410,7 @@ main (int argc, char *argv[])
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
   error += test_json_back_pointers ();
+  error += test_json_table_cells ();
 #endif
   error += test_names ();
   error += test_api_version ();
