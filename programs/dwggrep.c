@@ -1667,21 +1667,25 @@ match_BLOCK_HEADER (const char *restrict filename,
           {
             if (dwg->header.version >= R_13b1 && dwg->header.version <= R_2000)
               {
-                Dwg_Object *last_attrib = _obj->last_attrib->obj;
+                Dwg_Object *last_attrib
+                    = _obj->last_attrib ? _obj->last_attrib->obj : NULL;
                 Dwg_Object *o
                     = _obj->first_attrib ? _obj->first_attrib->obj : NULL;
-                while (o && o->type == DWG_TYPE_ATTRIB)
+                BITCODE_BL steps = 0;
+                while (o && o->type == DWG_TYPE_ATTRIB
+                       && steps++ < dwg->num_objects)
                   {
                     found += match_ATTRIB (filename, o);
-                    o = dwg_next_entity (o);
                     if (o == last_attrib)
                       break;
+                    o = dwg_next_entity (o);
                   }
               }
             else if (dwg->header.version >= R_2004)
               {
                 Dwg_Object *o;
-                for (BITCODE_BL j = 0; j < _obj->num_owned; j++)
+                for (BITCODE_BL j = 0; _obj->attribs && j < _obj->num_owned;
+                     j++)
                   {
                     o = _obj->attribs[j] ? _obj->attribs[j]->obj : NULL;
                     if (o && o->type == DWG_TYPE_ATTRIB)
@@ -1700,21 +1704,25 @@ match_BLOCK_HEADER (const char *restrict filename,
           {
             if (dwg->header.version >= R_13b1 && dwg->header.version <= R_2000)
               {
-                Dwg_Object *last_attrib = _obj->last_attrib->obj;
+                Dwg_Object *last_attrib
+                    = _obj->last_attrib ? _obj->last_attrib->obj : NULL;
                 Dwg_Object *o
                     = _obj->first_attrib ? _obj->first_attrib->obj : NULL;
-                while (o && o->type == DWG_TYPE_ATTRIB)
+                BITCODE_BL steps = 0;
+                while (o && o->type == DWG_TYPE_ATTRIB
+                       && steps++ < dwg->num_objects)
                   {
                     found += match_ATTRIB (filename, o);
-                    o = dwg_next_entity (o);
                     if (o == last_attrib)
                       break;
+                    o = dwg_next_entity (o);
                   }
               }
             else if (dwg->header.version >= R_2004)
               {
                 Dwg_Object *o;
-                for (BITCODE_BL j = 0; j < _obj->num_owned; j++)
+                for (BITCODE_BL j = 0; _obj->attribs && j < _obj->num_owned;
+                     j++)
                   {
                     o = _obj->attribs[j] ? _obj->attribs[j]->obj : NULL;
                     if (o && o->type == DWG_TYPE_ATTRIB)
