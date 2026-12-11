@@ -1784,7 +1784,10 @@ dxfb_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           for (i = 0; i < FIELD_VALUE (num_blocks); i++)
             {
               char *s = FIELD_VALUE (encr_sat_data[i]);
-              int len = FIELD_VALUE (block_size[i]);
+              // the block is a string, an imported size may be larger
+              int len = s && _obj->block_size
+                            ? (int)strnlen (s, FIELD_VALUE (block_size[i]))
+                            : 0;
               while (len > 0)
                 {
                   char *n = strchr (s, '\n');

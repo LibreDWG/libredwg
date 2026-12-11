@@ -7858,6 +7858,44 @@ test_json_table_cells (void)
   return numfailed ();
 }
 
+/* An imported 3DSOLID block_size larger than its encr_sat_data block. */
+static int
+test_json_3dsolid_block_size (void)
+{
+  Dwg_Data dwg;
+  static const char json[]
+      = "{\"created_by\":\"add_test\",\"FILEHEADER\":{\"version\":\"AC1015\"},"
+        "\"OBJECTS\":[{\"entity\":\"3DSOLID\",\"index\":0,\"type\":38,"
+        "\"handle\":[0,1,32],\"acis_empty\":0,\"version\":1,"
+        "\"encr_sat_data\":[\"41\"],\"block_size\":[100000,0]}]}";
+  char *out;
+  size_t size = 0;
+  int error;
+  failed = 0;
+  error = read_json_string (&dwg, json, sizeof (json) - 1);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("json_3dsolid_block_size: dwg_read_json 0x%x", error);
+  else
+    {
+      out = write_to_mem (&dwg, 'j', &size);
+      if (!out || size > 20000)
+        fail ("json_3dsolid_block_size: JSON of %u bytes", (unsigned)size);
+      else
+        ok ("json_3dsolid_block_size: JSON of %u bytes", (unsigned)size);
+      free (out);
+#  ifndef DISABLE_DXF
+      out = write_to_mem (&dwg, 'd', &size);
+      if (!out || size > 100000)
+        fail ("json_3dsolid_block_size: DXF of %u bytes", (unsigned)size);
+      else
+        ok ("json_3dsolid_block_size: DXF of %u bytes", (unsigned)size);
+      free (out);
+#  endif
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 /* A procedural MATERIAL texture list refers to its own MATERIAL. Only the
    decoder may recurse into it. */
 static int
@@ -9179,6 +9217,7 @@ main (int argc, char *argv[])
   error += test_json_sab_size ();
   error += test_json_union_selectors ();
   error += test_json_table_cells ();
+  error += test_json_3dsolid_block_size ();
   error += test_json_material_gentextures ();
   error += test_json_dotted_pointer_keys_struct ();
   error += test_json_dotted_pointer_keys_array ();

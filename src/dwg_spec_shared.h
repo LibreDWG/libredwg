@@ -301,7 +301,7 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
                 }
               else
                 {
-                  FIELD_VALUE (encr_sat_data[i]) = (char *)calloc (1, 1);
+                  FIELD_VALUE (encr_sat_data[i]) = NULL;
                   FIELD_VALUE (block_size[i]) = 0;
                 }
             }
@@ -318,6 +318,11 @@ decode_3dsolid_ex (Bit_Chain *dat, Bit_Chain *hdl_dat,
           FIELD_VALUE (acis_data) = (BITCODE_RC *)malloc (total_size + 1);
           num_blocks = i - 1;
           FIELD_VALUE (num_blocks) = num_blocks;
+          // The terminating slot holds no data, the consumers walk
+          // num_blocks entries. A block cut off by the end is dropped.
+          free (FIELD_VALUE (encr_sat_data[num_blocks]));
+          FIELD_VALUE (encr_sat_data[num_blocks]) = NULL;
+          FIELD_VALUE (block_size[num_blocks]) = 0;
           LOG_TRACE ("num_blocks: " FORMAT_BL "\n", FIELD_VALUE (num_blocks));
           acis_data_idx = 0;
           for (i = 0; i < num_blocks; i++)
@@ -676,21 +681,29 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
             }
           */
           LOG_TRACE ("acis_data:\n%s\n", FIELD_VALUE (acis_data));
-          for (i = 0; FIELD_VALUE (block_size[i]) && i < num_blocks; i++)
+          for (i = 0; i < num_blocks && FIELD_VALUE (block_size[i]); i++)
             {
               if (!FIELD_VALUE (encr_sat_data[i]))
                 {
+                  int _consumed = 0;
                   if (!FIELD_VALUE (acis_data))
                     {
                       VALUE_RL (0, 0);
                       return error;
                     }
-                  // global acis_data_idx is needed for the global acis_data
+                  // continue the global acis_data after the previous block
                   FIELD_VALUE (encr_sat_data[i]) = dwg_encrypt_SAT1 (
-                      FIELD_VALUE (block_size[i]), FIELD_VALUE (acis_data),
-                      &acis_data_idx);
+                      FIELD_VALUE (block_size[i]),
+                      &FIELD_VALUE (acis_data)[acis_data_idx], &_consumed);
+                  acis_data_idx += _consumed;
                   LOG_TRACE ("dwg_encrypt_SAT1 %d\n", i);
                 }
+              // the imported size may be larger than the block, which
+              // never contains a NUL
+              else
+                FIELD_VALUE (block_size[i])
+                    = (BITCODE_BL)strnlen (FIELD_VALUE (encr_sat_data[i]),
+                                           FIELD_VALUE (block_size[i]));
               FIELD_BL (block_size[i], 0);
               FIELD_TF (encr_sat_data[i], FIELD_VALUE (block_size[i]), 1);
             }
@@ -702,7 +715,7 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
           (num_blocks) = num_blocks;
             }
           */
-          FIELD_BL (block_size[num_blocks], 0);
+          VALUE_BL (0, 0); // block_size[num_blocks]
         }
       else // if (FIELD_VALUE (version)==2)
         {
@@ -758,7 +771,8 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   if (FIELD_VALUE (encr_sat_data))
     {
       LOG_HANDLE ("Free %s.num_blocks %u\n", obj->name, _obj->num_blocks);
-      for (BITCODE_BL i = 0; i <= FIELD_VALUE (num_blocks); i++)
+      // the slot at num_blocks holds no data
+      for (BITCODE_BL i = 0; i < FIELD_VALUE (num_blocks); i++)
         {
           if (FIELD_VALUE (encr_sat_data[i]) != NULL)
             FIELD_TF (encr_sat_data[i], block_size[i], 0);

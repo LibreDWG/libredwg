@@ -3123,7 +3123,10 @@ dxf_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           // only DXF 1, always keep len <255
           // int len = _obj->_dxf_sab_converted ? FIELD_VALUE (block_size[i]) :
           // strlen (s);
-          int len = FIELD_VALUE (block_size[i]);
+          // the block is a string, an imported size may be larger
+          int len = s && _obj->block_size
+                        ? (int)strnlen (s, FIELD_VALUE (block_size[i]))
+                        : 0;
           while (len > 0)
             {
               char *n = strchr (s, '\n');

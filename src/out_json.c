@@ -1668,8 +1668,12 @@ json_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           ARRAY;
           for (i = 0; i < FIELD_VALUE (num_blocks); i++)
             {
-              FIRSTPREFIX VALUE_BINARY (FIELD_VALUE (encr_sat_data[i]),
-                                        FIELD_VALUE (block_size[i]), 1);
+              // the block is a string, an imported size may be larger
+              const char *blk = FIELD_VALUE (encr_sat_data[i]);
+              size_t len = blk && _obj->block_size
+                               ? strnlen (blk, FIELD_VALUE (block_size[i]))
+                               : 0;
+              FIRSTPREFIX VALUE_BINARY (blk, len, 1);
             }
           ENDARRAY;
         }
