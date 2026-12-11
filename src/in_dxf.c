@@ -16915,7 +16915,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   // we'd really need a Dwg_Object_TABLE or Dwg_Object_Generic type
   char ctrlname[80];
   char subclass[80];
-  char text[256]; // FIXME
+  char text[256] = ""; // FIXME
   int in_xdict = 0;
   // A repeated subclass marker must not re-enter the reader of a whole
   // subclass, the previous arrays would be lost with new counts.
@@ -18723,16 +18723,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           if (pair->code == 2 && dwg_obj_is_3dsolid (obj))
             {
-              BITCODE_BL revision_major;
+              BITCODE_BL revision_major = 0;
               BITCODE_BS revision_minor1;
               BITCODE_BS revision_minor2;
-              BITCODE_RC revision_bytes[9];
+              BITCODE_RC revision_bytes[9] = { 0 };
               // no malloc, it is copied into the dwg. but it needs to be large
               // enough, pair->value.s.ptr might be smaller on corrupt DXF's.
               // Also we null-terminate it.
-              char revision_guid[39];
+              char revision_guid[39] = "";
               char *p = &revision_guid[0];
-              unsigned u[3];
+              unsigned u[3] = { 0, 0, 0 };
               if (!pair->value.s.ptr)
                 {
                   LOG_ERROR ("Invalid %s.revision_guid %s", obj->name,
@@ -19937,7 +19937,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             {
               Dwg_CellStyle *csty = NULL;
               Dwg_TABLESTYLE_cellstyle *tbl_sty = NULL;
-              char key[80];
+              char key[80] = "";
               if (obj->fixedtype == DWG_TYPE_CELLSTYLEMAP)
                 {
                   Dwg_Object_CELLSTYLEMAP *o
@@ -21401,7 +21401,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                && strNE (obj->name, "DICTIONARYVAR"))
                         {
                           strncpy (text, pair->value.s.ptr, 254);
-                          text[255] = '\0';
+                          text[254] = '\0';
                           goto next_pair; // skip setting texts TV*
                         }
                       // convert angle to radians

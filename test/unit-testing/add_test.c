@@ -8538,6 +8538,25 @@ test_dxf_ole2frame_empty (void)
   dwg_free (&dwg);
   return numfailed ();
 }
+
+/* A DICTIONARY 350 before any 3 name: an empty name, not the uninitialised
+   stack. Under valgrind. */
+static int
+test_dxf_dictionary_no_name (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nOBJECTS\n  0\nDICTIONARY\n  5\nC\n330\n0\n"
+        "100\nAcDbDictionary\n281\n1\n350\nD\n"
+        "  0\nDICTIONARY\n  5\nD\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+        "  0\nENDSEC\n  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+
+  failed = 0;
+  dxf_import_text (&dwg, dxf, R_2000);
+  ok ("dxf_dictionary_no_name");
+  dwg_free (&dwg);
+  return numfailed ();
+}
 #endif
 
 int
@@ -8792,6 +8811,7 @@ main (int argc, char *argv[])
   error += test_dxf_truncated_pairs ();
   error += test_dxf_counts_vs_input ();
   error += test_dxf_ole2frame_empty ();
+  error += test_dxf_dictionary_no_name ();
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();
