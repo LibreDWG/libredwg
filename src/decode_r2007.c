@@ -866,7 +866,8 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
   r2007_section *section;
   r2007_page *page;
   uint64_t max_decomp_size;
-  BITCODE_RC *decomp, *decomp_end;
+  BITCODE_RC *decomp;
+  uint64_t sum_uncomp = 0;
   int error = 0, i;
 
   section = get_section (sections_map, sec_type);
@@ -898,7 +899,6 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
       LOG_ERROR ("Out of memory");
       return DWG_ERR_OUTOFMEM;
     }
-  decomp_end = &decomp[max_decomp_size];
   LOG_HANDLE ("Alloc data section of size %" PRIu64 "\n", max_decomp_size);
 
   // sec_dat->chain = decomp;
@@ -932,10 +932,16 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
                      (long)section_page->offset, (long)max_decomp_size);
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
-      if (max_decomp_size < section_page->uncomp_size)
+      // each page fills its own part of the section, so all pages together
+      // fill at most the section. else the same page could be decompressed
+      // over and over into the whole buffer.
+      sum_uncomp += section_page->uncomp_size;
+      if (section_page->uncomp_size > max_decomp_size - section_page->offset
+          || sum_uncomp > max_decomp_size)
         {
           free (decomp);
-          LOG_ERROR ("Invalid section size %ld < %ld", (long)max_decomp_size,
+          LOG_ERROR ("Invalid section size %ld < %ld + %ld",
+                     (long)max_decomp_size, (long)section_page->offset,
                      (long)section_page->uncomp_size);
           return DWG_ERR_VALUEOUTOFBOUNDS;
         }
@@ -974,9 +980,11 @@ read_data_section_idx (Bit_Chain *sec_dat, Bit_Chain *dat,
           || (int64_t)page->size
                  == page_size_if_rs_coded (section_page->comp_size))
         {
-          error = read_data_page (dat, &decomp[section_page->offset],
-                                  page->size, section_page->comp_size,
-                                  section_page->uncomp_size, decomp_end);
+          // the page may only fill its own part
+          error = read_data_page (
+              dat, &decomp[section_page->offset], page->size,
+              section_page->comp_size, section_page->uncomp_size,
+              &decomp[section_page->offset + section_page->uncomp_size]);
           if (error)
             {
               free (decomp);
