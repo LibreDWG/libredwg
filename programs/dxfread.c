@@ -43,31 +43,6 @@
 #endif
 
 static int
-enforce_null_termination (Bit_Chain *dat, bool utf8)
-{
-  unsigned char *copy;
-  unsigned char c;
-  if (!dat->size)
-    return 0;
-  c = dat->chain[dat->size - 1];
-  if (utf8)
-    {
-      if (c == '\0')
-        return 0;
-    }
-  else
-    {
-      if (c == '\n' || c == '\0')
-        return 0;
-    }
-  copy = malloc (dat->size + 1);
-  memcpy (copy, dat->chain, dat->size);
-  copy[dat->size] = '\0';
-  dat->chain = copy;
-  return 1;
-}
-
-static int
 usage (void)
 {
 #ifndef DISABLE_DXF
@@ -143,6 +118,7 @@ main (int argc, char *argv[])
                 return 1;
             }
         }
+      buf[len] = '\0'; // len < cap: the readers need a NUL after the input
       dat.chain = buf;
       dat.size = len;
       orig_buf = buf;
@@ -150,6 +126,7 @@ main (int argc, char *argv[])
     }
   else
     {
+      long flen;
       size_t len;
       unsigned char *buf;
       FILE *in = fopen (argv[optind], "rb");
@@ -159,9 +136,16 @@ main (int argc, char *argv[])
           return 1;
         }
       fseek (in, 0, SEEK_END);
-      len = (size_t)ftell (in);
+      flen = ftell (in);
       fseek (in, 0, SEEK_SET);
-      buf = (unsigned char *)malloc (len);
+      if (flen < 0)
+        {
+          fclose (in);
+          return 1;
+        }
+      len = (size_t)flen;
+      // the readers (strtol, sscanf) need a NUL after the input
+      buf = (unsigned char *)malloc (len + 1);
       if (!buf)
         {
           fclose (in);
@@ -174,6 +158,7 @@ main (int argc, char *argv[])
           return 1;
         }
       fclose (in);
+      buf[len] = '\0';
       dat.chain = buf;
       dat.size = len;
       orig_buf = buf;
@@ -184,7 +169,6 @@ main (int argc, char *argv[])
   if (dat.size > 1 && dat.chain[0] == '{')
     {
 #ifndef DISABLE_JSON
-      copied = enforce_null_termination (&dat, true);
       err = dwg_read_json (&dat, &dwg);
       if (err >= DWG_ERR_CRITICAL)
         {
@@ -206,7 +190,6 @@ main (int argc, char *argv[])
   else
     {
 #ifndef DISABLE_DXF
-      copied = enforce_null_termination (&dat, false);
       err = dwg_read_dxf (&dat, &dwg);
       if (err >= DWG_ERR_CRITICAL)
         {
