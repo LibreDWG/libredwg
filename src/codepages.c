@@ -364,6 +364,11 @@ dwg_codepage_uwc (Dwg_Codepage cp, uint16_t c)
     return 0x20A9;
   else if (c < 128 || cp == CP_UTF8 || cp == CP_UTF16)
     return (wchar_t)c;
+  // no tables for these, as in dwg_codepage_uc
+  else if (cp == CP_US_ASCII)
+    return 0;
+  else if (cp == CP_ISO_8859_1)
+    return c < 256 ? (wchar_t)c : 0;
   return codepage_helper (cp, (wchar_t)c, 0, 1);
 }
 // returns the matching codepoint,
@@ -388,6 +393,11 @@ dwg_codepage_wc (Dwg_Codepage cp, wchar_t wc)
 {
   if (wc < 128 || cp == CP_UTF8 || cp == CP_UTF16)
     return wc & 0xffff;
+  // no tables for these, as in dwg_codepage_c
+  if (cp == CP_US_ASCII)
+    return 0;
+  if (cp == CP_ISO_8859_1)
+    return wc < 256 ? (uint16_t)wc : 0;
   return (uint16_t)codepage_helper (cp, wc, 1, 1);
 }
 
