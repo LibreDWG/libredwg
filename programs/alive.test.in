@@ -627,6 +627,16 @@ if test -f "./dwgplot${EXEEXT}"; then
         i=$((i+1))
         echo "dwgplot close failure"
     fi
+    # 2018/Dynblocks.dwg: a solid HATCH with a hole is one compound path
+    $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2018/Dynblocks.dwg" \
+        >dwgplot-hole.svg 2>/dev/null
+    if grep -q 'd="M-1.0399,1.6378 [^"]*M0.063242,1.6378 ' dwgplot-hole.svg
+    then
+        rm -f dwgplot-hole.svg
+    else
+        i=$((i+1))
+        echo "dwgplot hole failure"
+    fi
     # 2000/PlotViewports.dxf is made with ezdxf, and checked with a PDF of
     # AutoCAD: VIEWPORTs of the model space, scaled, twisted by 30 degrees
     # without the frozen layer AXES, clipped by their window, and one off
@@ -638,6 +648,19 @@ if test -f "./dwgplot${EXEEXT}"; then
         $TESTPROG "./dwgplot${EXEEXT}" -T svg PlotViewports.dwg >PlotViewports.svg 2>/dev/null
         $TESTPROG "./dwgplot${EXEEXT}" -T svg "$DATADIR/2013/gh44-error.dwg" \
             >dwgplot-viewport.svg 2>/dev/null
+        # Its VIEWPORT 7 is clipped by an L: the diagonal from its inner
+        # corner, the hatch right of it, the lines on its sides out, as the
+        # top side of the VIEWPORT 4
+        if grep -q 'translate(165,35) scale(1,1) " x1="50" y1="30" x2="95" y2="3" stroke="red"' PlotViewports.svg &&
+           grep -q 'translate(165,35) scale(1,1) " points="50,50 60,40 50,40 "' PlotViewports.svg &&
+           ! grep -q 'translate(165,35) scale(1,1) " x1="95" y1="60"' PlotViewports.svg &&
+           ! grep -q 'translate(80,70) scale(2,2) " x1="97.5" y1="60"' PlotViewports.svg
+        then
+            :
+        else
+            i=$((i+1))
+            echo "dwgplot viewport clip failure"
+        fi
         if grep -q 'matrix(0.60622 0.35 -0.35 0.60622 30 44) ' PlotViewports.svg &&
            ! grep -q 'matrix(0.60622 0.35 -0.35 0.60622 30 44) .*stroke="lime"' PlotViewports.svg &&
            grep -q 'translate(80,70) scale(2,2) " x1="42.5" y1="30" x2="97.5" y2="30" stroke="lime"' PlotViewports.svg &&
