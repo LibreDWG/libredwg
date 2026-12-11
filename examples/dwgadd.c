@@ -625,6 +625,76 @@ fn_error (const char *msg)
   exit (1);
 }
 
+/* The setters copy f->size bytes from the value. Only accept a value of
+   the kind and size of the field: no pointers, arrays, counts or
+   structs from the script. */
+typedef union
+{
+  BITCODE_RC rc;
+  BITCODE_RS rs;
+  BITCODE_RL rl;
+  BITCODE_RLL rll;
+} int_value_t;
+
+/* Returns the value i converted to the integer field f, or NULL */
+static const void *
+int_field_value (const Dwg_DYNAPI_field *f, const int i, int_value_t *v)
+{
+  static const char *const types[]
+      = { "B",   "BB",  "3B",  "4BITS", "BS",  "BSd", "BSx", "BL",
+          "BLd", "BLx", "RC",  "RCd",   "RCx", "RS",  "RSd", "RSx",
+          "RL",  "RLd", "RLx", "RLL",   "BLL", "MS",  NULL };
+  int ok = 0;
+  if (!f || f->is_malloc || f->is_string || !strncmp (f->name, "num_", 4))
+    return NULL;
+  for (int k = 0; types[k]; k++)
+    if (strEQ (f->type, types[k]))
+      ok = 1;
+  if (!ok)
+    return NULL;
+  switch (f->size)
+    {
+    case 1:
+      v->rc = (BITCODE_RC)((unsigned)i & 0xFF);
+      return &v->rc;
+    case 2:
+      v->rs = (BITCODE_RS)((unsigned)i & 0xFFFF);
+      return &v->rs;
+    case 4:
+      v->rl = (BITCODE_RL)i;
+      return &v->rl;
+    case 8:
+      v->rll = (BITCODE_RLL)i;
+      return &v->rll;
+    default:
+      return NULL;
+    }
+}
+
+/* A point field taking n doubles */
+static int
+point_field_ok (const Dwg_DYNAPI_field *f, const int n)
+{
+  if (!f || f->is_malloc || f->is_string)
+    return 0;
+  if (f->size == 2 * sizeof (double))
+    return n == 2
+           && (strEQc (f->type, "2RD") || strEQc (f->type, "2BD")
+               || strEQc (f->type, "2DPOINT"));
+  return f->size == 3 * sizeof (double)
+         && (strEQc (f->type, "3BD") || strEQc (f->type, "3RD")
+             || strEQc (f->type, "3DPOINT") || strEQc (f->type, "BE"));
+}
+
+static ATTRIBUTE_NORETURN void
+field_error (char *restrict p, const char *restrict obj,
+             const char *restrict field)
+{
+  log_p (DWG_LOGLEVEL_ERROR, p);
+  LOG_ERROR ("Invalid field or value for %s.%s", obj, field);
+  exit (1);
+}
+
 #define CHK_MISSING_BLOCK_HEADER                                              \
   if (!hdr)                                                                   \
     fn_error ("Missing block header\n");
@@ -913,6 +983,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                    &u))                                                       \
     {                                                                         \
       BITCODE_H hdl;                                                          \
+      const Dwg_DYNAPI_field *f;                                              \
       if (!ent.u.var || ent.type != DWG_TYPE_##name)                          \
         {                                                                     \
           log_p (DWG_LOGLEVEL_ERROR, p);                                      \
@@ -920,100 +991,43 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                      ent.type);                                               \
           exit (1);                                                           \
         }                                                                     \
+      f = dwg_dynapi_entity_field (#name, s1);                                \
+      if (!f || !strEQc (f->type, "H"))                                       \
+        field_error (p, #var, s1);                                            \
       hdl = dwg_add_handleref (dwg, i1, u, NULL);                             \
-      dwg_dynapi_entity_set_value (ent.u.var, #name, s1, hdl, 0);             \
+      dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &hdl, 0);            \
       LOG_TRACE (#var ".%s = %d.%d.%X\n", s1, i1, i2, u);                     \
     }                                                                         \
   else if (2 == SSCANF_S (p, #var "." FMT_NAME " = %lf\n", s1 SZ, &f1))       \
     {                                                                         \
+      const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (#name, s1);        \
       if (!ent.u.var || ent.type != DWG_TYPE_##name)                          \
         {                                                                     \
           log_p (DWG_LOGLEVEL_ERROR, p);                                      \
           LOG_ERROR ("wrong last entity type 0x%x, needing " #var, ent.type); \
           exit (1);                                                           \
         }                                                                     \
+      if (!f)                                                                 \
+        field_error (p, #var, s1);                                            \
       if (2 == SSCANF_S (p, #var "." FMT_NAME " = %d\n", s1 SZ, &i1)          \
-          && i1 == f1)                                                        \
+          && i1 == f1 && !dwg_dynapi_is_float (f))                            \
         {                                                                     \
-          const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (#name, s1);    \
-          if (!f || f->is_string)                                             \
-            {                                                                 \
-              log_p (DWG_LOGLEVEL_ERROR, p);                                  \
-              LOG_ERROR ("Invalid entity field %s.%s", #name, s1);            \
-              exit (1);                                                       \
-            }                                                                 \
-          else if (dwg_dynapi_is_float (f))                                   \
-            {                                                                 \
-              if (f->dxf >= 50 && f->dxf < 60) /* is_angle */                 \
-                f1 = deg2rad (i1);                                            \
-              dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &f1, 0);     \
-              LOG_TRACE (#var ".%s = %f\n", s1, f1);                          \
-            }                                                                 \
-          else if (sizeof (i1) == f->size)                                    \
-            dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &i1, 0);       \
-          else                                                                \
-            {                                                                 \
-              switch (sizeof (i1))                                            \
-                {                                                             \
-                case 1:                                                       \
-                  {                                                           \
-                    BITCODE_RC b = (unsigned)i1 & 0xFF;                       \
-                    dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &b,    \
-                                                 0);                          \
-                    break;                                                    \
-                  }                                                           \
-                case 2:                                                       \
-                  {                                                           \
-                    BITCODE_RS s = (unsigned)i1 & 0xFFFF;                     \
-                    dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &s,    \
-                                                 0);                          \
-                    break;                                                    \
-                  }                                                           \
-                case 4:                                                       \
-                  {                                                           \
-                    BITCODE_RL l = (BITCODE_RL)i1 & 0xFFFFFFFF;               \
-                    dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &l,    \
-                                                 0);                          \
-                    break;                                                    \
-                  }                                                           \
-                case 8:                                                       \
-                  {                                                           \
-                    BITCODE_RLL rll = (BITCODE_RLL)i1;                        \
-                    dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &rll,  \
-                                                 0);                          \
-                    break;                                                    \
-                  }                                                           \
-                default:                                                      \
-                  {                                                           \
-                    LOG_ERROR ("Invalid entity field %s.%s size %u", #name,   \
-                               s1, f->size);                                  \
-                    exit (1);                                                 \
-                  }                                                           \
-                }                                                             \
-            }                                                                 \
+          int_value_t v;                                                      \
+          const void *val = int_field_value (f, i1, &v);                      \
+          if (!val)                                                           \
+            field_error (p, #var, s1);                                        \
+          dwg_dynapi_entity_set_value (ent.u.var, #name, s1, val, 0);         \
           LOG_TRACE (#var ".%s = %d\n", s1, i1);                              \
         }                                                                     \
-      else                                                                    \
+      else if (dwg_dynapi_is_float (f))                                       \
         {                                                                     \
           if (dwg_dynapi_is_angle (#name, s1))                                \
             f1 = deg2rad (f1);                                                \
           dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &f1, 0);         \
           LOG_TRACE (#var ".%s = %f\n", s1, f1);                              \
         }                                                                     \
-    }                                                                         \
-  else if (2 == SSCANF_S (p, #var "." FMT_NAME " = %d\n", s1 SZ, &i1))        \
-    {                                                                         \
-      if (!ent.u.var || ent.type != DWG_TYPE_##name)                          \
-        {                                                                     \
-          log_p (DWG_LOGLEVEL_ERROR, p);                                      \
-          LOG_ERROR ("wrong last entity type 0x%x, needing " #var "\n",       \
-                     ent.type);                                               \
-          exit (1);                                                           \
-        }                                                                     \
-      if (dwg_dynapi_is_angle (#name, s1))                                    \
-        i1 = deg2rad (i1);                                                    \
-      dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &i1, 0);             \
-      LOG_TRACE (#var ".%s = %d\n", s1, i1);                                  \
+      else                                                                    \
+        field_error (p, #var, s1);                                            \
     }                                                                         \
   else if (2                                                                  \
            == SSCANF_S (p, #var "." FMT_NAME " = " FMT_ANY "\n", s1 SZ,       \
@@ -1043,29 +1057,31 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
             char tbl[64];                                                     \
             size_t k;                                                         \
             BITCODE_H hdl;                                                    \
-            for (k = 0; s1[k] && k < sizeof (tbl) - 1; k++)                  \
+            for (k = 0; s1[k] && k < sizeof (tbl) - 1; k++)                   \
               tbl[k] = toupper ((unsigned char)s1[k]);                        \
             tbl[k] = '\0';                                                    \
             hdl = dwg_find_tablehandle (dwg, text, tbl);                      \
             if (hdl)                                                          \
               {                                                               \
                 if (cf)                                                       \
-                  dwg_dynapi_common_set_value (ent.u.var, s1, &hdl, 0);      \
+                  dwg_dynapi_common_set_value (ent.u.var, s1, &hdl, 0);       \
                 else                                                          \
-                  dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &hdl,   \
-                                               0);                           \
+                  dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &hdl,    \
+                                               0);                            \
                 LOG_TRACE (#var ".%s = \"%s\"\n", s1, text);                  \
               }                                                               \
             else                                                              \
-              LOG_WARN (#var ".%s = \"%s\": table not found\n", s1, text);   \
+              LOG_WARN (#var ".%s = \"%s\": table not found\n", s1, text);    \
           }                                                                   \
-        else                                                                  \
+        else if (ef && ef->is_string)                                         \
           {                                                                   \
             str = strdup (text);                                              \
             dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &str, 1);      \
             free (str);                                                       \
             LOG_TRACE (#var ".%s = \"%s\"\n", s1, text);                      \
           }                                                                   \
+        else                                                                  \
+          field_error (p, #var, s1);                                          \
       }                                                                       \
     }
 
@@ -2170,76 +2186,39 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       // clang-format on
       else if (2 == SSCANF_S (p, "HEADER." FMT_NAME " = %lf\n", s1 SZ, &f1))
       {
+        const Dwg_DYNAPI_field *f = dwg_dynapi_header_field (s1);
         LOG_INSANE ("> HEADER.FMT_NAME = %%lf\n");
+        if (!f)
+          field_error (p, "HEADER", s1);
         if (2 == SSCANF_S (p, "HEADER." FMT_NAME " = %d\n", s1 SZ, &i1)
-            && i1 == f1)
+            && i1 == f1 && !dwg_dynapi_is_float (f))
           {
-            const Dwg_DYNAPI_field *f = dwg_dynapi_header_field (s1);
+            int_value_t v;
+            const void *val = int_field_value (f, i1, &v);
             LOG_INSANE ("> HEADER.FMT_NAME = %%d\n");
-            if (!f || f->is_string)
-              {
-                log_p (DWG_LOGLEVEL_ERROR, p);
-                LOG_ERROR ("Invalid HEADER.%s", s1);
-                exit (1);
-              }
-            else if (dwg_dynapi_is_float (f))
-              {
-                if (f->dxf >= 50 && f->dxf < 60) /* is_angle */
-                  f1 = deg2rad (i1);
-                dwg_dynapi_header_set_value (dwg, s1, &f1, 0);
-                LOG_TRACE ("HEADER.%s = %lf\n", s1, f1);
-              }
-            // is integer
-            else if (sizeof (i1) == f->size)
-              dwg_dynapi_header_set_value (dwg, s1, &i1, 0);
-            else
-              {
-                switch (sizeof (i1))
-                  {
-                  case 1:
-                    {
-                      BITCODE_RC rc = (unsigned)i1 & 0xFF;
-                      dwg_dynapi_header_set_value (dwg, s1, &rc, 0);
-                      break;
-                    }
-                  case 2:
-                    {
-                      BITCODE_RS rs = (unsigned)i1 & 0xFFFF;
-                      dwg_dynapi_header_set_value (dwg, s1, &rs, 0);
-                      break;
-                    }
-                  case 4:
-                    {
-                      BITCODE_RL rl = (BITCODE_RL)i1 & 0xFFFFFFFF;
-                      dwg_dynapi_header_set_value (dwg, s1, &rl, 0);
-                      break;
-                    }
-                  case 8:
-                    {
-                      BITCODE_RLL rll = (BITCODE_RLL)i1;
-                      dwg_dynapi_header_set_value (dwg, s1, &rll, 0);
-                      break;
-                    }
-                  default:
-                    {
-                      LOG_ERROR ("Invalid header.%s size %u", s1, f->size);
-                      exit (1);
-                    }
-                  }
-                LOG_TRACE ("HEADER.%s = %d\n", s1, i1);
-              }
+            if (!val)
+              field_error (p, "HEADER", s1);
+            dwg_dynapi_header_set_value (dwg, s1, val, 0);
+            LOG_TRACE ("HEADER.%s = %d\n", s1, i1);
           }
-        else // float
+        else if (dwg_dynapi_is_float (f))
           {
+            if (i1 == f1 && f->dxf >= 50 && f->dxf < 60) /* is_angle */
+              f1 = deg2rad (f1);
             dwg_dynapi_header_set_value (dwg, s1, &f1, 0);
             LOG_TRACE ("HEADER.%s = %lf\n", s1, f1);
           }
+        else
+          field_error (p, "HEADER", s1);
       }
       else if (2
                == SSCANF_S (p, "HEADER." FMT_NAME " = " FMT_ANY "\n", s1 SZ,
                             text SZ))
       {
         char *str;
+        const Dwg_DYNAPI_field *f = dwg_dynapi_header_field (s1);
+        if (!f || !f->is_string)
+          field_error (p, "HEADER", s1);
         if (strlen (text) && text[strlen (text) - 1] == '"')
           text[strlen (text) - 1] = '\0'; // strip the \"
         str = strdup (text);
@@ -2251,6 +2230,8 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                == SSCANF_S (p, "HEADER." FMT_NAME " = (%lf %lf %lf)", s1 SZ,
                             &pt1.x, &pt1.y, &pt1.z))
       {
+        if (!point_field_ok (dwg_dynapi_header_field (s1), 3))
+          field_error (p, "HEADER", s1);
         LOG_TRACE ("HEADER.%s = (%f %f %f)\n", s1, pt1.x, pt1.y, pt1.z);
         dwg_dynapi_header_set_value (dwg, s1, &pt1, 0);
       }
@@ -2258,6 +2239,8 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                == SSCANF_S (p, "HEADER." FMT_NAME " = (%lf %lf)", s1 SZ,
                             &pt1.x, &pt1.y))
       {
+        if (!point_field_ok (dwg_dynapi_header_field (s1), 2))
+          field_error (p, "HEADER", s1);
         pt1.z = 0.0;
         LOG_TRACE ("HEADER.%s = (%f %f)\n", s1, pt1.x, pt1.y);
         dwg_dynapi_header_set_value (dwg, s1, &pt1, 0);
