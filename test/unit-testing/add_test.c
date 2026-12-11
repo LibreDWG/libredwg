@@ -8881,6 +8881,34 @@ test_owned_subentity_iterator (void)
   return numfailed ();
 }
 
+/* Thumbnail header sizes whose 32-bit sum wraps must not move the image
+   offset back into the buffer: they exceed it. */
+static int
+test_bmp_header_size_wrap (void)
+{
+  unsigned char buf[64] = {
+    40, 0, 0, 0,                            // overall size
+    3,                                      // num_headers
+    1,  0, 0, 0, 0, 0xf0, 0xff, 0xff, 0xff, // header
+    1,  0, 0, 0, 0, 0x20, 0,    0,    0,    // header
+    6,  0, 0, 0, 0, 4,    0,    0,    0,    // PNG of 4
+  };
+  Dwg_Data dwg;
+  BITCODE_RL size = 0;
+  BITCODE_RC type = 0;
+
+  failed = 0;
+  memset (&dwg, 0, sizeof (dwg));
+  dwg.header.version = dwg.header.from_version = R_2000;
+  dwg.thumbnail.chain = buf;
+  dwg.thumbnail.size = sizeof (buf);
+  if (dwg_bmp (&dwg, &size, &type))
+    fail ("bmp_header_size_wrap: accepted header sizes > thumbnail");
+  else
+    ok ("bmp_header_size_wrap");
+  return numfailed ();
+}
+
 int
 main (int argc, char *argv[])
 {
@@ -9147,6 +9175,7 @@ main (int argc, char *argv[])
   error += test_get_layers_no_entries ();
   error += test_find_table_extname_nulls ();
   error += test_owned_subentity_iterator ();
+  error += test_bmp_header_size_wrap ();
 
   return error;
 }

@@ -869,7 +869,8 @@ dwg_bmp (const Dwg_Data *restrict dwg, BITCODE_RL *restrict size,
 {
   BITCODE_RC i, num_headers, type = 0;
   int found;
-  BITCODE_RL header_size, address = 0, osize;
+  BITCODE_RL address = 0, osize;
+  uint64_t header_size; // a sum of RLs, must not wrap
   Bit_Chain dat = { 0 };
 
   loglevel = dwg->opts & DWG_OPTS_LOGLEVEL;
@@ -931,7 +932,7 @@ dwg_bmp (const Dwg_Data *restrict dwg, BITCODE_RL *restrict size,
           BITCODE_RL h_size = bit_read_RL (&dat);
           LOG_TRACE ("\t\tHeader data start: " FORMAT_RL " [RL]\n", address);
           header_size += h_size;
-          LOG_TRACE ("\t\tHeader data size: " FORMAT_RL " [RL] (" FORMAT_RL
+          LOG_TRACE ("\t\tHeader data size: " FORMAT_RL " [RL] (%" PRIu64
                      ")\n",
                      h_size, header_size);
         }
@@ -969,16 +970,19 @@ dwg_bmp (const Dwg_Data *restrict dwg, BITCODE_RL *restrict size,
           LOG_TRACE ("\t\tSize of unknown type %i: %i [RL]\n", type, osize);
         }
     }
-  dat.byte += header_size;
-  if (*size)
-    LOG_TRACE ("Image offset: %" PRIuSIZE "\n", dat.byte);
-  if (dat.byte + *size > dat.size)
+  // no wrap with a 32-bit size_t: compare against the remaining bytes
+  if (dat.byte > dat.size || header_size > dat.size - dat.byte
+      || *size > dat.size - dat.byte - header_size)
     {
-      LOG_ERROR ("Preview overflow " FORMAT_RL " + %" PRIuSIZE " > %" PRIuSIZE,
-                 *size, dat.byte, dat.size);
+      LOG_ERROR ("Preview overflow " FORMAT_RL " + %" PRIu64 " + %" PRIuSIZE
+                 " > %" PRIuSIZE,
+                 *size, header_size, dat.byte, dat.size);
       *size = 0;
       return NULL;
     }
+  dat.byte += (size_t)header_size;
+  if (*size)
+    LOG_TRACE ("Image offset: %" PRIuSIZE "\n", dat.byte);
 
   if (*size > 0)
     return (dat.chain + dat.byte);
