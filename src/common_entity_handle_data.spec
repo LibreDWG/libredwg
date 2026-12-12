@@ -56,8 +56,14 @@
   SUBCLASS (AcDbEntity)
 #ifdef IS_DXF
   // the PaperSpace0 BLOCK, and ATTRIB, VERTEX, SEQEND have entmode 0
-  if (dxf_is_paperspace (obj))
-    VALUE_BB (1, 67); // is paperspace
+  if (_ent->entmode == 1)
+    {
+      FIELD_BB (entmode, 67); // is paperspace
+    }
+  else if (dxf_is_paperspace (obj))
+    {
+      VALUE_BB (1, 67);
+    }
 #endif
 
   VERSIONS (R_13b1, R_14)
