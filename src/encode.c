@@ -3428,16 +3428,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
         {
           Dwg_Object *obj = &dwg->object[i];
           if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ
-              || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT
-          // WIPEOUT causes hang, TABLEGEOMETRY crash, MATERIAL causes ODA
-          // errors. Keep same-version JSON imports untouched.
-#  ifndef DEBUG_CLASSES
-              || (dwg->opts & DWG_OPTS_INDXF
-                  && (/*obj->fixedtype == DWG_TYPE_WIPEOUT (GH #244) || */
-                      obj->fixedtype == DWG_TYPE_TABLEGEOMETRY
-                      /* || obj->fixedtype == DWG_TYPE_MATERIAL */))
-#  endif
-          )
+              || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT)
             {
               fixup++;
               break;
@@ -3471,15 +3462,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                 {
                   Dwg_Object *obj = &dwg->object[i];
                   if (obj->fixedtype == DWG_TYPE_UNKNOWN_OBJ
-                      || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT
-#  ifndef DEBUG_CLASSES
-                      || (dwg->opts & DWG_OPTS_INDXF
-                          && (/*obj->fixedtype == DWG_TYPE_WIPEOUT (GH #244) ||
-                               */
-                              obj->fixedtype == DWG_TYPE_TABLEGEOMETRY
-                              /*|| obj->fixedtype == DWG_TYPE_MATERIAL */))
-#  endif
-                  )
+                      || obj->fixedtype == DWG_TYPE_UNKNOWN_ENT)
                     {
                       fixup++;
                       // replace entities with points, objects with
