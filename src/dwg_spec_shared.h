@@ -814,7 +814,9 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
    SWEPTSURFACE) they have the num_materials BL, like the other solids.
    ODA writes the acis_empty_bit 0 after the wireframe data, then the unknown
    bit, the version 2 and the inline ASM SAB until End-of-ASM-data (also in the
-   AcDs), then the num_materials BL. */
+   AcDs), then the num_materials BL.
+   The r2013+ REGION, 3DSOLID and BODY without wireframe data have the
+   acis_empty2 bit too (verified with ODA-written REGIONs and a 3DSOLID). */
 #define SOLID_SURFACE                                                         \
   (obj->fixedtype == DWG_TYPE_EXTRUDEDSURFACE                                 \
    || obj->fixedtype == DWG_TYPE_LOFTEDSURFACE                                \
@@ -893,7 +895,8 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     FIELD_VALUE (acis_empty_bit) = 1;                                         \
   DECODE_SURFACE_EXTRA_ACIS                                                   \
   DECODE_3DSOLID_INLINE_R2013                                                 \
-  if (SOLID_SURFACE_R2013 && !FIELD_VALUE (wireframe_data_present))           \
+  if ((SOLID_SURFACE_R2013 || (SOLID_SAT1_R2007 && dat->version >= R_2013b))  \
+      && !FIELD_VALUE (wireframe_data_present))                               \
     {                                                                         \
       FIELD_B (acis_empty2, 0);                                               \
     }                                                                         \
@@ -926,8 +929,9 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     }                                                                         \
   SINCE (R_2013b)                                                             \
   {                                                                           \
-    FIELD_B (has_revision_guid, 0);                                           \
     DXF {                                                                     \
+      /* not acis_empty: the SAB is in the ACDSDATA section */                \
+      FIELD_B (has_revision_guid, 290);                                       \
       if (!_obj->revision_guid[0])                                            \
         {                                                                     \
           VALUE_TFF ("{00000000-0000-0000-0000-000000000000}", 2)             \
@@ -940,6 +944,7 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     }                                                                         \
     else                                                                      \
     {                                                                         \
+      FIELD_B (has_revision_guid, 0);                                         \
       FIELD_BL (revision_major, 0);                                           \
       FIELD_BS (revision_minor1, 0);                                          \
       FIELD_BS (revision_minor2, 0);                                          \
@@ -968,9 +973,9 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     END_REPEAT (visualstyles);                                                \
   }                                                                           \
   ENCODER {                                                                   \
-    if (FIELD_VALUE (history_id) && !FIELD_VALUE (history_id)->handleref.code \
-        && !FIELD_VALUE (history_id)->absolute_ref)                           \
+    if (FIELD_VALUE (history_id) && !FIELD_VALUE (history_id)->absolute_ref)  \
       {                                                                       \
+        /* a NULL handle (also 3.0.0 from DXF 350 0) is not written */        \
         /* a decoded NULL handle belongs to the entity */                     \
         if (!FIELD_VALUE (history_id)->handleref.is_global)                   \
           free (FIELD_VALUE (history_id));                                    \

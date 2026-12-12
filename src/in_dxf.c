@@ -19624,6 +19624,17 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 return dxf_return_pair (pair);
               goto next_pair;
             }
+          else if (pair->code == 290 && dwg->header.from_version >= R_2013b
+                   && strEQc (subclass, "AcDbModelerGeometry")
+                   && dwg_obj_is_3dsolid (obj))
+            {
+              // since r2013 not acis_empty, the SAB is in ACDSDATA.
+              // overridden by the revision_guid 2 below.
+              Dwg_Entity__3DSOLID *o = obj->tio.entity->tio._3DSOLID;
+              o->has_revision_guid = pair->value.i != 0;
+              LOG_TRACE ("%s.has_revision_guid = %d [B 290]\n", obj->name,
+                         o->has_revision_guid);
+            }
           else if (pair->code == 350 && strEQc (subclass, "AcDb3dSolid")
                    && dwg_obj_is_3dsolid (obj))
             {
