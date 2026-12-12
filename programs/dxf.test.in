@@ -423,6 +423,23 @@ then
     rm "./$dwg"
 fi
 
+# GH #1685: no AcDbMTextAttributeObjectContextData marker, as ODA
+dwg="$DATADIR/2013/gh44-error.dwg"
+tgt="../gh44-error_2013.dxf"
+log="gh44-error_2013.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -f "$dwg" ]; then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+    if grep -B1 "^AcDbMTextAttributeObjectContextData" "$tgt" | grep -q "^100"
+    then
+        echo "$tgt" mtextattribute ctx fail
+        i=$((i+1))
+        echo "AcDbMTextAttributeObjectContextData" >"$log"
+    else
+        echo "$tgt" mtextattribute ctx ok
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example

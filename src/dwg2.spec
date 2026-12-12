@@ -4395,7 +4395,10 @@ DWG_ENTITY_END
 DWG_OBJECT (MTEXTATTRIBUTEOBJECTCONTEXTDATA)
   AcDbAnnotScaleObjectContextData_fields;
   AcDbTextObjectContextData_fields;
+#ifndef IS_DXF
+  // ODA writes no AcDbMTextAttributeObjectContextData subclass marker
   SUBCLASS (AcDbMTextAttributeObjectContextData);
+#endif
   FIELD_B (enable_context, 290);
   // if scale is not 1:1
   if (FIELD_VALUE (enable_context))
