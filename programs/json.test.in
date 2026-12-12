@@ -392,6 +392,36 @@ then
         fi
         rm -f ./PolylineSplineFit.dwg
     fi
+
+    # example_r14.dxf has an ACAD_PROXY_ENTITY with binary graphics: its
+    # proxy_graphics are hex as the preview, also after dwgwrite.
+    proxy='[.OBJECTS[] | select(.entity == "PROXY_ENTITY")
+            | (.proxy_graphics == .preview
+               and (.proxy_graphics | length) == 2 * .proxy_graphics_size
+               and .proxy_graphics_size > 0)] == [true]'
+    if [ -x "./dxf2dwg${EXEEXT}" ] && [ -x "./dwgwrite${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o proxy_r14.dwg \
+           "$DATADIR/example_r14.dxf" >/dev/null 2>&1
+    then
+        echo "dwgread -O json proxy_r14.dwg | jq proxy_graphics"
+        if $TESTPROG "./dwgread${EXEEXT}" -O json -o proxy_r14.json \
+               proxy_r14.dwg 2>/dev/null &&
+           @JSON_SED_NAN@ proxy_r14.json &&
+           $JQ -e "$proxy" proxy_r14.json >/dev/null 2>&1 &&
+           $TESTPROG "./dwgwrite${EXEEXT}" -y -o proxy_r14_2.dwg \
+               proxy_r14.json >/dev/null 2>&1 &&
+           $TESTPROG "./dwgread${EXEEXT}" -O json -o proxy_r14_2.json \
+               proxy_r14_2.dwg 2>/dev/null &&
+           @JSON_SED_NAN@ proxy_r14_2.json &&
+           $JQ -e "$proxy" proxy_r14_2.json >/dev/null 2>&1
+        then
+            echo json proxy_graphics ok
+        else
+            i=$((i+1))
+        fi
+        rm -f ./proxy_r14.dwg ./proxy_r14.json ./proxy_r14_2.dwg \
+              ./proxy_r14_2.json
+    fi
 else
     echo no jq, cannot check pipe
 fi
