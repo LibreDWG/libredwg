@@ -1480,12 +1480,18 @@ dwg_paper_space_ref (Dwg_Data *dwg)
 {
   if (dwg->dirty_refs)
     dwg_resolve_objectrefs_silent (dwg);
-  if (dwg->header_vars.BLOCK_RECORD_PSPACE && !dwg->dirty_refs
-      && dwg->header_vars.BLOCK_RECORD_PSPACE->obj)
-    return dwg->header_vars.BLOCK_RECORD_PSPACE;
-  return dwg->block_control.paper_space && !dwg->dirty_refs
-                 && dwg->block_control.paper_space->obj
-             ? dwg->block_control.paper_space
+  if (dwg->dirty_refs)
+    return NULL;
+  // BLOCK_CONTROL.paper_space is the *Paper_Space record. The header $PSPACE
+  // may be stale and point to another layout block, which is then also in
+  // the BLOCK_CONTROL entries.
+  if (dwg->block_control.paper_space && dwg->block_control.paper_space->obj
+      && dwg->block_control.paper_space->obj->fixedtype
+             == DWG_TYPE_BLOCK_HEADER)
+    return dwg->block_control.paper_space;
+  return dwg->header_vars.BLOCK_RECORD_PSPACE
+                 && dwg->header_vars.BLOCK_RECORD_PSPACE->obj
+             ? dwg->header_vars.BLOCK_RECORD_PSPACE
              : NULL;
 }
 

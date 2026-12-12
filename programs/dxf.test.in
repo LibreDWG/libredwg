@@ -256,6 +256,46 @@ check_insert_order() {
     fi
 }
 
+# print the *Paper_Space block records, and the owner (330) of the
+# entities in the ENTITIES section with 67 1.
+# awk, not perl: the cmake build does not set PERL, and a native Windows perl
+# prints CRLF.
+pspace_owners() {
+    awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { if (t == "BLOCK_RECORD" && n ~ /^\*Paper_Space/)
+                        print t " " h " " n
+                    if (sec == "ENTITIES" && ps) print t " " o
+                    t = $0; h = ""; n = ""; o = ""; ps = 0; next }
+        t == "SECTION" && code == 2 { sec = $0 }
+        code == 5 { h = $0 }
+        code == 2 { n = $0 }
+        code == 330 { o = $0 }
+        code == 67 && $0 == "1" { ps = 1 }' "$1" | tr -d '\r'
+}
+# The header $PSPACE may name another layout block record than
+# BLOCK_CONTROL.paper_space. Make such a drawing from example_2000.dwg:
+# $PSPACE 55 -> 50 (Layout1), and the header CRC.
+check_pspace_mismatch() {
+    if [ -f "$DATADIR/example_2000.dwg" ]; then
+        cp "$DATADIR/example_2000.dwg" "$dwg"
+        chmod u+w "$dwg"
+        printf '\120' | dd of="$dwg" bs=1 seek=25145 conv=notrunc 2>/dev/null
+        printf '\214\373' | dd of="$dwg" bs=1 seek=25163 conv=notrunc 2>/dev/null
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+        got="$(pspace_owners "$tgt")"
+        if [ "$got" = "$expect" ]
+        then
+            echo "$tgt" pspace ok
+            rm "./$tgt" "./$dwg" 2>/dev/null
+        else
+            echo "$tgt" pspace fail: "$got"
+            i=$((i+1))
+            echo "expect=$expect" >"$log"
+            echo "got=$got" >>"$log"
+        fi
+    fi
+}
+
 check_roundtrip() {
     if [ -f "$dwg" ] && [ -x dxf2dwg ]
     then
@@ -364,6 +404,15 @@ do
     rm "./$log" 2>/dev/null
     check_insert_order
 done
+
+dwg="pspace_mismatch_2000.dwg"
+tgt="pspace_mismatch_2000.dxf"
+log="pspace_mismatch_2000.dxf.log"
+expect="BLOCK_RECORD 55 *Paper_Space
+BLOCK_RECORD 50 *Paper_Space0
+VIEWPORT 55"
+rm "./$log" 2>/dev/null
+check_pspace_mismatch
 
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
