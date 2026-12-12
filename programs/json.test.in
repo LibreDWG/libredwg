@@ -392,6 +392,23 @@ then
         fi
         rm -f ./PolylineSplineFit.dwg
     fi
+
+    # GH #1689: the PROXY_ENTITY proxy_graphics as hex, valid JSON
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o proxy_r14.dwg \
+           "$DATADIR/example_r14.dxf" >/dev/null 2>&1
+    then
+        echo "dwgread -O json proxy_r14.dwg | jq proxy_graphics"
+        if $TESTPROG "./dwgread${EXEEXT}" -O json proxy_r14.dwg 2>/dev/null |
+               $JQ -e '[.OBJECTS[] | select(.entity == "PROXY_ENTITY")
+                        | .proxy_graphics[0:8]] == ["F0020000"]' >/dev/null 2>&1
+        then
+            echo json proxy_graphics ok
+        else
+            i=$((i+1))
+        fi
+        rm -f ./proxy_r14.dwg
+    fi
 else
     echo no jq, cannot check pipe
 fi

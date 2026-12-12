@@ -6037,7 +6037,7 @@ DWG_ENTITY (PROXY_ENTITY)
     FIELD_BL (proxy_graphics_size, 92)
   }
 #if !defined IS_DECODER && !defined IS_ENCODER
-  FIELD_TF (proxy_graphics, _obj->proxy_graphics_size, 310);
+  FIELD_BINARY (proxy_graphics, _obj->proxy_graphics_size, 310);
 #endif
 
   DECODER {
