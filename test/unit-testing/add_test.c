@@ -9317,7 +9317,7 @@ test_json_back_pointers (void)
 
 // TABLE cells must cover num_rows * num_cols (CWE-125, CWE-590).
 static int
-test_json_table_cells (void)
+test_json_table_cells_import (void)
 {
   Dwg_Data dwg;
   Dwg_Object *obj;
@@ -9385,7 +9385,7 @@ test_json_eed_no_value (void)
 // 3DSOLID block_size[] is derived from encr_sat_data[], never read from
 // JSON (CWE-126).
 static int
-test_json_3dsolid_block_size (void)
+test_json_3dsolid_block_size_import (void)
 {
   Dwg_Data dwg;
   Dwg_Object *obj;
@@ -9813,9 +9813,9 @@ main (int argc, char *argv[])
   error += test_pointcloud_clippings ();
   error += test_proxy_graphics ();
   error += test_json_back_pointers ();
-  error += test_json_table_cells ();
+  error += test_json_table_cells_import ();
   error += test_json_eed_no_value ();
-  error += test_json_3dsolid_block_size ();
+  error += test_json_3dsolid_block_size_import ();
   error += test_json_3dsolid_sab_blocks ();
   error += test_json_fixed_matrix ();
   error += test_json_invalid_hex ();
