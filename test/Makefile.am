@@ -356,6 +356,8 @@ TESTDATA = \
     test-data/2018/blockradialconstraintparameter.dxf \
     test-data/2018/blockuserparameter.dxf \
     test-data/2018/circle.dwg \
+    test-data/2018/pspace_attrib.dwg \
+    test-data/2018/pspace_attrib.dxf \
     test-data/2018/circle.txt \
     test-data/2018/acidviewarc.dxf \
     test-data/2018/acidviewcircle.dxf \

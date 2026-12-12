@@ -256,6 +256,33 @@ check_insert_order() {
     fi
 }
 
+# the entities of the ENTITIES section with their paper space flag 67
+pspace_flags() {
+    awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 2 && $0 == "ENTITIES" { ent = 1 }
+        ent && code == 0 { if (e != "") print e p
+                           if ($0 == "ENDSEC") exit
+                           e = $0; p = "" }
+        ent && code == 67 { p = " 67=" $0 }' "$1"
+}
+# check the paper space flags against the ODA DXF
+check_pspace() {
+    if [ -f "$dwg" ] && [ -f "$dxf" ]; then
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+        got="$(pspace_flags "$tgt")"
+        expect="$(pspace_flags "$dxf")"
+        if [ "$got" = "$expect" ]
+        then
+            echo "$tgt" pspace ok
+        else
+            echo "$tgt" pspace fail: "$got"
+            i=$((i+1))
+            echo "expect=$expect" >"$log"
+            echo "got=$got" >>"$log"
+        fi
+    fi
+}
+
 check_roundtrip() {
     if [ -f "$dwg" ] && [ -x dxf2dwg ]
     then
@@ -364,6 +391,14 @@ do
     rm "./$log" 2>/dev/null
     check_insert_order
 done
+
+# GH #1679: ATTRIB, VERTEX and SEQEND of paper space INSERT and POLYLINE
+dwg="$DATADIR/2018/pspace_attrib.dwg"
+dxf="$DATADIR/2018/pspace_attrib.dxf"
+tgt="../pspace_attrib_pspace.dxf"
+log="pspace_attrib_pspace.dxf.log"
+rm "./$log" 2>/dev/null
+check_pspace
 
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
