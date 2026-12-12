@@ -3830,7 +3830,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str352,                     "ACDBPOINTRES",                      DWG_TYPE_ACDBPOINTRES,	0,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1649 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str358,          "ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ORDDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str358,          "ACDB_ORDDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ORDDIMOBJECTCONTEXTDATA,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
@@ -4390,7 +4390,7 @@ in_word_set (const char *str, size_t len)
 #line 1032 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1652, "AECS_DISP_REP_MEMBER_PLAN_DETAIL",  DWG_TYPE_AECS_DISP_REP_MEMBER_PLAN_DETAIL,	0,	UNSTABLE},
 #line 1460 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1653,          "ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANGDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1653,          "ACDB_ANGDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANGDIMOBJECTCONTEXTDATA,	0,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 1028 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1657, "AECS_DISP_REP_MEMBER_MODEL_DESIGN",  DWG_TYPE_AECS_DISP_REP_MEMBER_MODEL_DESIGN,	0,	UNSTABLE},
@@ -5563,14 +5563,14 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4019,              "AEC_DISP_PROPS_ROOF",               DWG_TYPE_AEC_DISP_PROPS_ROOF,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1663 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4026,           "ACDB_RADIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4026,           "ACDB_RADIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMOBJECTCONTEXTDATA,	0,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 841 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4030, "AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP",  DWG_TYPE_AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
 #line 1595 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4041,           "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_DMDIMOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4041,           "ACDB_DMDIMOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_DMDIMOBJECTCONTEXTDATA,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 898 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4050,            "AECC_GRADING_CRITERIA",             DWG_TYPE_AECC_GRADING_CRITERIA,	0,	UNSTABLE},

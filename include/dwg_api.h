@@ -1733,6 +1733,7 @@ extern "C"
   typedef struct _dwg_object_AM_DWG_DOCUMENT		dwg_obj_am_dwg_document;
   typedef struct _dwg_object_AM_DWG_SHEET		dwg_obj_am_dwg_sheet;
   typedef struct _dwg_object_AM_VIEWDIMPARMAP		dwg_obj_am_viewdimparmap;
+  typedef struct _dwg_object_ANGDIMOBJECTCONTEXTDATA		dwg_obj_angdimobjectcontextdata;
   typedef struct _dwg_object_ASSOC3POINTANGULARDIMACTIONBODY		dwg_obj_assoc3pointangulardimactionbody;
   typedef struct _dwg_object_ASSOCACTION		dwg_obj_assocaction;
   typedef struct _dwg_object_ASSOCACTIONPARAM		dwg_obj_assocactionparam;
@@ -1800,6 +1801,7 @@ extern "C"
   typedef struct _dwg_object_DATALINK		dwg_obj_datalink;
   typedef struct _dwg_object_DATATABLE		dwg_obj_datatable;
   typedef struct _dwg_object_DBCOLOR		dwg_obj_dbcolor;
+  typedef struct _dwg_object_DMDIMOBJECTCONTEXTDATA		dwg_obj_dmdimobjectcontextdata;
   typedef struct _dwg_object_DYNAMICBLOCKPROXYNODE		dwg_obj_dynamicblockproxynode;
   typedef struct _dwg_object_FCFOBJECTCONTEXTDATA		dwg_obj_fcfobjectcontextdata;
   typedef struct _dwg_object_FUSIONBULLETIN		dwg_obj_fusionbulletin;
@@ -1823,6 +1825,7 @@ extern "C"
   typedef struct _dwg_object_NEWSTDPARTPARLIST		dwg_obj_newstdpartparlist;
   typedef struct _dwg_object_NOTETEMPLATEDATA		dwg_obj_notetemplatedata;
   typedef struct _dwg_object_OBJECT_PTR		dwg_obj_object_ptr;
+  typedef struct _dwg_object_ORDDIMOBJECTCONTEXTDATA		dwg_obj_orddimobjectcontextdata;
   typedef struct _dwg_object_PARTIAL_VIEWING_INDEX		dwg_obj_partial_viewing_index;
   typedef struct _dwg_object_PERSUBENTMGR		dwg_obj_persubentmgr;
   typedef struct _dwg_object_POINTCLOUDCOLORMAP		dwg_obj_pointcloudcolormap;
@@ -1831,6 +1834,7 @@ extern "C"
   typedef struct _dwg_object_POINTCLOUDDEF_REACTOR		dwg_obj_pointclouddef_reactor;
   typedef struct _dwg_object_POINTCLOUDDEF_REACTOR_EX		dwg_obj_pointclouddef_reactor_ex;
   typedef struct _dwg_object_PROXY_OBJECT		dwg_obj_proxy_object;
+  typedef struct _dwg_object_RADIMOBJECTCONTEXTDATA		dwg_obj_radimobjectcontextdata;
   typedef struct _dwg_object_RAPIDRTRENDERSETTINGS		dwg_obj_rapidrtrendersettings;
   typedef struct _dwg_object_REDIRECTIONSSTREAM		dwg_obj_redirectionsstream;
   typedef struct _dwg_object_REFERENCEDATA		dwg_obj_referencedata;
@@ -2184,7 +2188,6 @@ extern "C"
   typedef struct _dwg_object_AM_VIEW_DISPLAY		dwg_obj_am_view_display;
   typedef struct _dwg_object_AM_VIEW_SELECT_FILTER		dwg_obj_am_view_select_filter;
   typedef struct _dwg_object_AM_VWNOTEADAPTER		dwg_obj_am_vwnoteadapter;
-  typedef struct _dwg_object_ANGDIMOBJECTCONTEXTDATA		dwg_obj_angdimobjectcontextdata;
   typedef struct _dwg_object_ANNOTSCALEOBJECTCONTEXTDATA		dwg_obj_annotscaleobjectcontextdata;
   typedef struct _dwg_object_ASSOCARRAYMODIFYACTIONBODY		dwg_obj_assocarraymodifyactionbody;
   typedef struct _dwg_object_ASSOCBALLOONACTIONBODY		dwg_obj_assocballoonactionbody;
@@ -2209,16 +2212,13 @@ extern "C"
   typedef struct _dwg_object_CONTEXTDATAMANAGER		dwg_obj_contextdatamanager;
   typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
   typedef struct _dwg_object_CURVEPATH		dwg_obj_curvepath;
-  typedef struct _dwg_object_DMDIMOBJECTCONTEXTDATA		dwg_obj_dmdimobjectcontextdata;
   typedef struct _dwg_object_EDGEEXTENSIONACTIONBODY		dwg_obj_edgeextensionactionbody;
   typedef struct _dwg_object_IM_STATIC_MAN		dwg_obj_im_static_man;
   typedef struct _dwg_object_MAPIAMMODULE		dwg_obj_mapiammodule;
   typedef struct _dwg_object_MOTIONPATH		dwg_obj_motionpath;
   typedef struct _dwg_object_NAVISWORKSMODELDEF		dwg_obj_navisworksmodeldef;
-  typedef struct _dwg_object_ORDDIMOBJECTCONTEXTDATA		dwg_obj_orddimobjectcontextdata;
   typedef struct _dwg_object_POINTPATH		dwg_obj_pointpath;
   typedef struct _dwg_object_RADIMLGOBJECTCONTEXTDATA		dwg_obj_radimlgobjectcontextdata;
-  typedef struct _dwg_object_RADIMOBJECTCONTEXTDATA		dwg_obj_radimobjectcontextdata;
   typedef struct _dwg_object_SMARTCENTERACTIONBODY		dwg_obj_smartcenteractionbody;
   typedef struct _dwg_object_SMARTCENTERACTIONBODYBASE		dwg_obj_smartcenteractionbodybase;
   typedef struct _dwg_object_SUNSTUDY		dwg_obj_sunstudy;
@@ -3546,6 +3546,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_am_dwg_document, AM_DWG_DOCUMENT);
   dwg_get_OBJECT_DECL (obj_am_dwg_sheet, AM_DWG_SHEET);
   dwg_get_OBJECT_DECL (obj_am_viewdimparmap, AM_VIEWDIMPARMAP);
+  dwg_get_OBJECT_DECL (obj_angdimobjectcontextdata, ANGDIMOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_assoc3pointangulardimactionbody, ASSOC3POINTANGULARDIMACTIONBODY);
   dwg_get_OBJECT_DECL (obj_assocaction, ASSOCACTION);
   dwg_get_OBJECT_DECL (obj_assocactionparam, ASSOCACTIONPARAM);
@@ -3613,6 +3614,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_datalink, DATALINK);
   dwg_get_OBJECT_DECL (obj_datatable, DATATABLE);
   dwg_get_OBJECT_DECL (obj_dbcolor, DBCOLOR);
+  dwg_get_OBJECT_DECL (obj_dmdimobjectcontextdata, DMDIMOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_dynamicblockproxynode, DYNAMICBLOCKPROXYNODE);
   dwg_get_OBJECT_DECL (obj_fcfobjectcontextdata, FCFOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_fusionbulletin, FUSIONBULLETIN);
@@ -3636,6 +3638,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_newstdpartparlist, NEWSTDPARTPARLIST);
   dwg_get_OBJECT_DECL (obj_notetemplatedata, NOTETEMPLATEDATA);
   dwg_get_OBJECT_DECL (obj_object_ptr, OBJECT_PTR);
+  dwg_get_OBJECT_DECL (obj_orddimobjectcontextdata, ORDDIMOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_partial_viewing_index, PARTIAL_VIEWING_INDEX);
   dwg_get_OBJECT_DECL (obj_persubentmgr, PERSUBENTMGR);
   dwg_get_OBJECT_DECL (obj_pointcloudcolormap, POINTCLOUDCOLORMAP);
@@ -3644,6 +3647,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_pointclouddef_reactor, POINTCLOUDDEF_REACTOR);
   dwg_get_OBJECT_DECL (obj_pointclouddef_reactor_ex, POINTCLOUDDEF_REACTOR_EX);
   dwg_get_OBJECT_DECL (obj_proxy_object, PROXY_OBJECT);
+  dwg_get_OBJECT_DECL (obj_radimobjectcontextdata, RADIMOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_rapidrtrendersettings, RAPIDRTRENDERSETTINGS);
   dwg_get_OBJECT_DECL (obj_redirectionsstream, REDIRECTIONSSTREAM);
   dwg_get_OBJECT_DECL (obj_referencedata, REFERENCEDATA);
@@ -3997,7 +4001,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_am_view_display, AM_VIEW_DISPLAY);
     dwg_get_OBJECT_DECL (obj_am_view_select_filter, AM_VIEW_SELECT_FILTER);
     dwg_get_OBJECT_DECL (obj_am_vwnoteadapter, AM_VWNOTEADAPTER);
-    dwg_get_OBJECT_DECL (obj_angdimobjectcontextdata, ANGDIMOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_annotscaleobjectcontextdata, ANNOTSCALEOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_assocarraymodifyactionbody, ASSOCARRAYMODIFYACTIONBODY);
     dwg_get_OBJECT_DECL (obj_assocballoonactionbody, ASSOCBALLOONACTIONBODY);
@@ -4022,16 +4025,13 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_contextdatamanager, CONTEXTDATAMANAGER);
     dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
     dwg_get_OBJECT_DECL (obj_curvepath, CURVEPATH);
-    dwg_get_OBJECT_DECL (obj_dmdimobjectcontextdata, DMDIMOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_edgeextensionactionbody, EDGEEXTENSIONACTIONBODY);
     dwg_get_OBJECT_DECL (obj_im_static_man, IM_STATIC_MAN);
     dwg_get_OBJECT_DECL (obj_mapiammodule, MAPIAMMODULE);
     dwg_get_OBJECT_DECL (obj_motionpath, MOTIONPATH);
     dwg_get_OBJECT_DECL (obj_navisworksmodeldef, NAVISWORKSMODELDEF);
-    dwg_get_OBJECT_DECL (obj_orddimobjectcontextdata, ORDDIMOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_pointpath, POINTPATH);
     dwg_get_OBJECT_DECL (obj_radimlgobjectcontextdata, RADIMLGOBJECTCONTEXTDATA);
-    dwg_get_OBJECT_DECL (obj_radimobjectcontextdata, RADIMOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_smartcenteractionbody, SMARTCENTERACTIONBODY);
     dwg_get_OBJECT_DECL (obj_smartcenteractionbodybase, SMARTCENTERACTIONBODYBASE);
     dwg_get_OBJECT_DECL (obj_sunstudy, SUNSTUDY);
@@ -5378,6 +5378,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (AM_DWG_DOCUMENT);
   DWG_GETALL_OBJECT_DECL (AM_DWG_SHEET);
   DWG_GETALL_OBJECT_DECL (AM_VIEWDIMPARMAP);
+  DWG_GETALL_OBJECT_DECL (ANGDIMOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (ASSOC3POINTANGULARDIMACTIONBODY);
   DWG_GETALL_OBJECT_DECL (ASSOCACTION);
   DWG_GETALL_OBJECT_DECL (ASSOCACTIONPARAM);
@@ -5445,6 +5446,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (DATALINK);
   DWG_GETALL_OBJECT_DECL (DATATABLE);
   DWG_GETALL_OBJECT_DECL (DBCOLOR);
+  DWG_GETALL_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (DYNAMICBLOCKPROXYNODE);
   DWG_GETALL_OBJECT_DECL (FCFOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (FUSIONBULLETIN);
@@ -5468,6 +5470,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (NEWSTDPARTPARLIST);
   DWG_GETALL_OBJECT_DECL (NOTETEMPLATEDATA);
   DWG_GETALL_OBJECT_DECL (OBJECT_PTR);
+  DWG_GETALL_OBJECT_DECL (ORDDIMOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (PARTIAL_VIEWING_INDEX);
   DWG_GETALL_OBJECT_DECL (PERSUBENTMGR);
   DWG_GETALL_OBJECT_DECL (POINTCLOUDCOLORMAP);
@@ -5476,6 +5479,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (POINTCLOUDDEF_REACTOR);
   DWG_GETALL_OBJECT_DECL (POINTCLOUDDEF_REACTOR_EX);
   DWG_GETALL_OBJECT_DECL (PROXY_OBJECT);
+  DWG_GETALL_OBJECT_DECL (RADIMOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (RAPIDRTRENDERSETTINGS);
   DWG_GETALL_OBJECT_DECL (REDIRECTIONSSTREAM);
   DWG_GETALL_OBJECT_DECL (REFERENCEDATA);
@@ -5829,7 +5833,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (AM_VIEW_DISPLAY);
     DWG_GETALL_OBJECT_DECL (AM_VIEW_SELECT_FILTER);
     DWG_GETALL_OBJECT_DECL (AM_VWNOTEADAPTER);
-    DWG_GETALL_OBJECT_DECL (ANGDIMOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (ANNOTSCALEOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (ASSOCARRAYMODIFYACTIONBODY);
     DWG_GETALL_OBJECT_DECL (ASSOCBALLOONACTIONBODY);
@@ -5854,16 +5857,13 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (CONTEXTDATAMANAGER);
     DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     DWG_GETALL_OBJECT_DECL (CURVEPATH);
-    DWG_GETALL_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (EDGEEXTENSIONACTIONBODY);
     DWG_GETALL_OBJECT_DECL (IM_STATIC_MAN);
     DWG_GETALL_OBJECT_DECL (MAPIAMMODULE);
     DWG_GETALL_OBJECT_DECL (MOTIONPATH);
     DWG_GETALL_OBJECT_DECL (NAVISWORKSMODELDEF);
-    DWG_GETALL_OBJECT_DECL (ORDDIMOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (POINTPATH);
     DWG_GETALL_OBJECT_DECL (RADIMLGOBJECTCONTEXTDATA);
-    DWG_GETALL_OBJECT_DECL (RADIMOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (SMARTCENTERACTIONBODY);
     DWG_GETALL_OBJECT_DECL (SMARTCENTERACTIONBODYBASE);
     DWG_GETALL_OBJECT_DECL (SUNSTUDY);
@@ -7216,6 +7216,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AM_DWG_DOCUMENT);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AM_DWG_SHEET);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AM_VIEWDIMPARMAP);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ANGDIMOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOC3POINTANGULARDIMACTIONBODY);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCACTION);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCACTIONPARAM);
@@ -7283,6 +7284,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATALINK);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATATABLE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DBCOLOR);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DYNAMICBLOCKPROXYNODE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (FCFOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (FUSIONBULLETIN);
@@ -7306,6 +7308,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (NEWSTDPARTPARLIST);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (NOTETEMPLATEDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (OBJECT_PTR);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ORDDIMOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (PARTIAL_VIEWING_INDEX);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (PERSUBENTMGR);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTCLOUDCOLORMAP);
@@ -7314,6 +7317,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTCLOUDDEF_REACTOR);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTCLOUDDEF_REACTOR_EX);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (PROXY_OBJECT);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (RADIMOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (RAPIDRTRENDERSETTINGS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (REDIRECTIONSSTREAM);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (REFERENCEDATA);
@@ -7667,7 +7671,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AM_VIEW_DISPLAY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AM_VIEW_SELECT_FILTER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AM_VWNOTEADAPTER);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ANGDIMOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ANNOTSCALEOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCARRAYMODIFYACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCBALLOONACTIONBODY);
@@ -7692,16 +7695,13 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CONTEXTDATAMANAGER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CURVEPATH);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (DMDIMOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (EDGEEXTENSIONACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (IM_STATIC_MAN);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MAPIAMMODULE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MOTIONPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (NAVISWORKSMODELDEF);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ORDDIMOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (RADIMLGOBJECTCONTEXTDATA);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (RADIMOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SMARTCENTERACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SMARTCENTERACTIONBODYBASE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SUNSTUDY);
