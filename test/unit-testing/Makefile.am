@@ -115,6 +115,10 @@ testobjects = \
 	arc \
 	arc_dimension \
 	aldimobjectcontextdata \
+	angdimobjectcontextdata \
+	dmdimobjectcontextdata \
+	orddimobjectcontextdata \
+	radimobjectcontextdata \
 	blkrefobjectcontextdata \
 	fcfobjectcontextdata \
 	leaderobjectcontextdata \
@@ -1117,7 +1121,6 @@ testdebug = \
 	acsh_revolve_class \
 	acsh_subent_material_class \
 	acsh_sweep_class \
-	angdimobjectcontextdata \
 	annotscaleobjectcontextdata \
 	arcalignedtext \
 	assocarraymodifyactionbody \
@@ -1150,7 +1153,6 @@ testdebug = \
 	assocbendtableactionbody \
 	assocpartslistactionbody \
 	datatable \
-	dmdimobjectcontextdata \
 	dimassoc \
 	extrudedsurface \
 	geomapimage \
@@ -1164,11 +1166,9 @@ testdebug = \
 	navisworksmodel \
 	navisworksmodeldef \
 	nurbsurface \
-	orddimobjectcontextdata \
 	partial_viewing_index \
 	persubentmgr \
 	pointpath \
-	radimobjectcontextdata \
 	radimlgobjectcontextdata \
 	revolvedsurface \
 	rtext \

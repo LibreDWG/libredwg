@@ -6433,6 +6433,349 @@ test_dxf_leader_context_points (void)
   return numfailed ();
 }
 
+/* The annotative angular, diametric, ordinate and radial dimensions of
+   test_dxf_dim_context_data, with the points of their context data. */
+static const struct
+{
+  Dwg_Object_Type dimtype, ctxtype;
+  const char *name, *subclass, *dimsubclass, *dimpts;
+  int flag, num_pts;
+  BITCODE_3BD pt[2];
+} dim_ctx[4] = {
+  { DWG_TYPE_DIMENSION_ANG2LN,
+    DWG_TYPE_ANGDIMOBJECTCONTEXTDATA,
+    "ANGDIM",
+    "AcDbAngularDimensionObjectContextData",
+    "AcDb2LineAngularDimension",
+    " 13\n0\n 23\n0\n 33\n0\n 14\n10\n 24\n0\n 34\n0\n"
+    " 15\n0\n 25\n0\n 35\n0\n 16\n8\n 26\n6\n 36\n0\n",
+    34,
+    1,
+    { { 7.5, 7.25, 0.0 }, { 0.0, 0.0, 0.0 } } },
+  { DWG_TYPE_DIMENSION_DIAMETER,
+    DWG_TYPE_DMDIMOBJECTCONTEXTDATA,
+    "DMDIM",
+    "AcDbDiametricDimensionObjectContextData",
+    "AcDbDiametricDimension",
+    " 15\n25\n 25\n0\n 35\n0\n 40\n0\n",
+    35,
+    2,
+    { { 26.5, 1.25, 0.0 }, { 14.5, -1.25, 0.0 } } },
+  { DWG_TYPE_DIMENSION_ORDINATE,
+    DWG_TYPE_ORDDIMOBJECTCONTEXTDATA,
+    "ORDDIM",
+    "AcDbOrdinateDimensionObjectContextData",
+    "AcDbOrdinateDimension",
+    " 13\n40\n 23\n5\n 33\n0\n 14\n45\n 24\n12\n 34\n0\n",
+    38,
+    2,
+    { { 40.5, 5.25, 0.0 }, { 45.5, 12.75, 0.0 } } },
+  { DWG_TYPE_DIMENSION_RADIUS,
+    DWG_TYPE_RADIMOBJECTCONTEXTDATA,
+    "RADIM",
+    "AcDbRadialDimensionObjectContextData",
+    "AcDbRadialDimension",
+    " 15\n65\n 25\n0\n 35\n0\n 40\n0\n",
+    36,
+    1,
+    { { 66.25, 0.5, 0.0 }, { 0.0, 0.0, 0.0 } } },
+};
+
+/* The owner of the object of the reference, or 0. */
+static BITCODE_RLL
+dim_ctx_owner (Dwg_Data *dwg, const BITCODE_H ref)
+{
+  const Dwg_Object *obj = ref ? dwg_resolve_handle (dwg, ref->absolute_ref)
+                              : NULL;
+  if (!obj || obj->supertype != DWG_SUPERTYPE_OBJECT || !obj->tio.object
+      || !obj->tio.object->ownerhandle)
+    return 0;
+  return obj->tio.object->ownerhandle->absolute_ref;
+}
+
+/* Each dimension has its context data object of the right type, with the
+   fields of the DXF, at ACAD_XDICTIONARY -> ACDB_ANNOTATIONSCALES -> *A1,
+   and each of them is owned by the one before. */
+static void
+check_dim_ctx (const char *stage, Dwg_Data *dwg)
+{
+  const int lvl = loglevel;
+  for (int i = 0; i < 4; i++)
+    {
+      const char *name = dim_ctx[i].name;
+      const Dwg_Object *dim = first_object (dwg, dim_ctx[i].dimtype);
+      const Dwg_Object *ctx = NULL, *scale_obj = NULL;
+      const Dwg_OCD_Dimension *d = NULL;
+      BITCODE_H xdict = NULL, ann = NULL, a1 = NULL, scale = NULL;
+      BITCODE_BS class_version = 0;
+      BITCODE_B is_default = 0;
+      BITCODE_3BD pt[2] = { { 0.0, 0.0, 0.0 }, { 0.0, 0.0, 0.0 } };
+      int j;
+
+      if (!dim || !dim->tio.entity)
+        {
+          fail ("dxf_dim_context_data %s: no DIMENSION of %s", stage, name);
+          continue;
+        }
+      xdict = dim->tio.entity->xdicobjhandle;
+      if (xdict && xdict->absolute_ref)
+        ann = dwg_find_dicthandle (dwg, xdict, "ACDB_ANNOTATIONSCALES");
+      if (ann)
+        a1 = dwg_find_dicthandle (dwg, ann, "*A1");
+      loglevel = lvl;
+      if (a1)
+        ctx = dwg_resolve_handle (dwg, a1->absolute_ref);
+      if (!ctx || ctx->fixedtype != dim_ctx[i].ctxtype)
+        {
+          fail ("dxf_dim_context_data %s: the *A1 of the %s is %s, not the "
+                "%sOBJECTCONTEXTDATA",
+                stage, dim->name, ctx ? ctx->name : "missing", name);
+          continue;
+        }
+      if (dim_ctx_owner (dwg, xdict) != dim->handle.value
+          || dim_ctx_owner (dwg, ann) != xdict->absolute_ref
+          || dim_ctx_owner (dwg, a1) != ann->absolute_ref)
+        fail ("dxf_dim_context_data %s: wrong owners of the %s dictionaries "
+              "or %s",
+              stage, dim->name, ctx->name);
+
+#define DIM_CTX_BODY(token)                                                   \
+  const Dwg_Object_##token *o = ctx->tio.object->tio.token;                   \
+  class_version = o->class_version;                                           \
+  is_default = o->is_default;                                                 \
+  scale = o->scale;                                                           \
+  d = &o->dimension
+      switch (ctx->fixedtype)
+        {
+        case DWG_TYPE_ANGDIMOBJECTCONTEXTDATA:
+          {
+            DIM_CTX_BODY (ANGDIMOBJECTCONTEXTDATA);
+            pt[0] = o->arc_pt;
+          }
+          break;
+        case DWG_TYPE_DMDIMOBJECTCONTEXTDATA:
+          {
+            DIM_CTX_BODY (DMDIMOBJECTCONTEXTDATA);
+            pt[0] = o->first_arc_pt;
+            pt[1] = o->def_pt;
+          }
+          break;
+        case DWG_TYPE_ORDDIMOBJECTCONTEXTDATA:
+          {
+            DIM_CTX_BODY (ORDDIMOBJECTCONTEXTDATA);
+            pt[0] = o->feature_location_pt;
+            pt[1] = o->leader_endpt;
+          }
+          break;
+        case DWG_TYPE_RADIMOBJECTCONTEXTDATA:
+          {
+            DIM_CTX_BODY (RADIMOBJECTCONTEXTDATA);
+            pt[0] = o->first_arc_pt;
+          }
+          break;
+        default:
+          break;
+        }
+#undef DIM_CTX_BODY
+      if (scale)
+        scale_obj = dwg_resolve_handle (dwg, scale->absolute_ref);
+      if (!d || class_version != 4 || !is_default || !scale_obj
+          || scale_obj->fixedtype != DWG_TYPE_SCALE)
+        {
+          fail ("dxf_dim_context_data %s: %s class_version %u, is_default %u, "
+                "scale %s",
+                stage, ctx->name, (unsigned)class_version,
+                (unsigned)is_default, scale_obj ? scale_obj->name : "missing");
+          continue;
+        }
+      if (d->def_pt.x != 20.0 * i + 5.5 || d->def_pt.y != 5.25
+          || d->text_rotation != 0.25 || !d->b293 || !d->is_def_textloc
+          || !d->dimtofl || d->dimosxd || !d->dimatfit || !d->dimtix
+          || d->dimtmove || d->override_code != 3 || !d->has_arrow2
+          || d->flip_arrow2 || !d->flip_arrow1 || !d->block
+          || d->block->absolute_ref != (BITCODE_RLL)(0x101 + i))
+        fail ("dxf_dim_context_data %s: %s.dimension def_pt (%g, %g), "
+              "text_rotation %g, override_code %u",
+              stage, ctx->name, d->def_pt.x, d->def_pt.y, d->text_rotation,
+              (unsigned)d->override_code);
+      for (j = 0; j < dim_ctx[i].num_pts; j++)
+        if (pt[j].x != dim_ctx[i].pt[j].x || pt[j].y != dim_ctx[i].pt[j].y
+            || pt[j].z != dim_ctx[i].pt[j].z)
+          fail ("dxf_dim_context_data %s: %s point %d is (%g, %g, %g)", stage,
+                ctx->name, j + 1, pt[j].x, pt[j].y, pt[j].z);
+    }
+}
+
+/* GH #1683: the annotation scale context data of the angular, diametric,
+   ordinate and radial dimensions survive the DXF import, the DWG, the DXF
+   export and the import of that DXF, as objects of their own type. */
+static int
+test_dxf_dim_context_data (void)
+{
+  static char dxf[16384];
+  const char *const dwgfile = "add_test_dimctx.dwg";
+  const char *const dxffile = "add_test_dimctx.dxf";
+  /* the model and paper space, and the *D blocks of the dimensions */
+  static const char *const blkname[6]
+      = { "*Model_Space", "*Paper_Space", "*D1", "*D2", "*D3", "*D4" };
+  static const int blkhdl[6] = { 0x1F, 0x1E, 0x101, 0x102, 0x103, 0x104 };
+  const int lvl = loglevel;
+  Dwg_Data dwg = { 0 }, dwg2 = { 0 }, dwg3 = { 0 };
+  size_t n = 0;
+  int i, error, written[4] = { 0, 0, 0, 0 };
+  FILE *fh;
+  char code[128], line[256];
+
+#define DIM_CTX_PUT(...)                                                      \
+  do                                                                          \
+    {                                                                         \
+      int k_ = n < sizeof (dxf)                                               \
+                   ? snprintf (dxf + n, sizeof (dxf) - n, __VA_ARGS__)        \
+                   : 0;                                                       \
+      if (k_ > 0)                                                             \
+        n += (size_t)k_;                                                      \
+    }                                                                         \
+  while (0)
+
+  failed = 0;
+  DIM_CTX_PUT ("  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1032\n"
+               "  9\n$HANDSEED\n  5\n40000\n  0\nENDSEC\n"
+               "  0\nSECTION\n  2\nCLASSES\n");
+  for (i = 0; i < 4; i++)
+    DIM_CTX_PUT ("  0\nCLASS\n  1\nACDB_%sOBJECTCONTEXTDATA_CLASS\n  2\n%s\n"
+                 "  3\nObjectDBX Classes\n 90\n1153\n 91\n0\n280\n0\n281\n0\n",
+                 dim_ctx[i].name, dim_ctx[i].subclass);
+  DIM_CTX_PUT ("  0\nCLASS\n  1\nSCALE\n  2\nAcDbScale\n"
+               "  3\nObjectDBX Classes\n 90\n1153\n 91\n0\n280\n0\n281\n0\n"
+               "  0\nENDSEC\n  0\nSECTION\n  2\nTABLES\n"
+               "  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n1\n330\n0\n"
+               "100\nAcDbSymbolTable\n 70\n6\n");
+  for (i = 0; i < 6; i++)
+    DIM_CTX_PUT ("  0\nBLOCK_RECORD\n  5\n%X\n330\n1\n"
+                 "100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n"
+                 "  2\n%s\n 70\n0\n280\n1\n281\n0\n",
+                 blkhdl[i], blkname[i]);
+  DIM_CTX_PUT ("  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n  2\nBLOCKS\n");
+  for (i = 0; i < 6; i++)
+    DIM_CTX_PUT ("  0\nBLOCK\n  5\n%X\n330\n%X\n100\nAcDbEntity\n  8\n0\n"
+                 "100\nAcDbBlockBegin\n  2\n%s\n 70\n%d\n"
+                 " 10\n0\n 20\n0\n 30\n0\n  3\n%s\n  1\n\n"
+                 "  0\nENDBLK\n  5\n%X\n330\n%X\n100\nAcDbEntity\n  8\n0\n"
+                 "100\nAcDbBlockEnd\n",
+                 0x200 + 2 * i, blkhdl[i], blkname[i], i > 1, blkname[i],
+                 0x201 + 2 * i, blkhdl[i]);
+  DIM_CTX_PUT ("  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n");
+  for (i = 0; i < 4; i++)
+    DIM_CTX_PUT ("  0\nDIMENSION\n  5\n%X\n102\n{ACAD_XDICTIONARY\n360\n%X\n"
+                 "102\n}\n330\n1F\n100\nAcDbEntity\n  8\n0\n"
+                 "100\nAcDbDimension\n280\n0\n  2\n*D%d\n"
+                 " 10\n%d\n 20\n0\n 30\n0\n 11\n%d\n 21\n5\n 31\n0\n"
+                 " 70\n%d\n 71\n5\n100\n%s\n%s",
+                 0x300 + 0x10 * i, 0x301 + 0x10 * i, i + 1, 20 * i,
+                 20 * i + 5, dim_ctx[i].flag, dim_ctx[i].dimsubclass,
+                 dim_ctx[i].dimpts);
+  DIM_CTX_PUT ("  0\nENDSEC\n  0\nSECTION\n  2\nOBJECTS\n"
+               "  0\nDICTIONARY\n  5\nC\n330\n0\n100\nAcDbDictionary\n"
+               "281\n1\n  3\nACAD_GROUP\n350\nD\n  3\nACAD_SCALELIST\n350\nE\n"
+               "  0\nDICTIONARY\n  5\nD\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+               "  0\nDICTIONARY\n  5\nE\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+               "  3\nA0\n350\nF0\n"
+               "  0\nSCALE\n  5\nF0\n330\nE\n100\nAcDbScale\n 70\n0\n"
+               "300\n1:1\n140\n1.0\n141\n1.0\n290\n1\n");
+  for (i = 0; i < 4; i++)
+    {
+      const int h = 0x300 + 0x10 * i;
+      DIM_CTX_PUT (
+          "  0\nDICTIONARY\n  5\n%X\n330\n%X\n100\nAcDbDictionary\n281\n1\n"
+          "  3\nACDB_ANNOTATIONSCALES\n350\n%X\n"
+          "  0\nDICTIONARY\n  5\n%X\n330\n%X\n100\nAcDbDictionary\n281\n1\n"
+          "  3\n*A1\n350\n%X\n"
+          "  0\nACDB_%sOBJECTCONTEXTDATA_CLASS\n  5\n%X\n330\n%X\n"
+          "100\nAcDbObjectContextData\n 70\n4\n290\n1\n"
+          "100\nAcDbAnnotScaleObjectContextData\n340\nF0\n"
+          "100\nAcDbDimensionObjectContextData\n  2\n*D%d\n293\n1\n"
+          " 10\n%g\n 20\n5.25\n294\n1\n140\n0.25\n298\n1\n291\n0\n 70\n1\n"
+          "292\n1\n 71\n0\n280\n3\n295\n1\n296\n0\n297\n1\n100\n%s\n",
+          h + 1, h, h + 2, h + 2, h + 1, h + 3, dim_ctx[i].name, h + 3, h + 2,
+          i + 1, 20.0 * i + 5.5, dim_ctx[i].subclass);
+      for (int j = 0; j < dim_ctx[i].num_pts; j++)
+        DIM_CTX_PUT (" 1%d\n%g\n 2%d\n%g\n 3%d\n%g\n", j + 1,
+                     dim_ctx[i].pt[j].x, j + 1, dim_ctx[i].pt[j].y, j + 1,
+                     dim_ctx[i].pt[j].z);
+    }
+  DIM_CTX_PUT ("  0\nENDSEC\n  0\nEOF\n");
+#undef DIM_CTX_PUT
+  if (n >= sizeof (dxf))
+    {
+      fail ("dxf_dim_context_data: the DXF is too long");
+      return numfailed ();
+    }
+
+  /* the DXF import */
+  error = dxf_import_text (&dwg, dxf, R_2018);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_dim_context_data: dwg_read_dxf 0x%x", error);
+  check_dim_ctx ("dxf", &dwg);
+
+  /* the DWG */
+  unlink (dwgfile);
+  dwg.header.version = R_2018;
+  error = dwg_write_file (dwgfile, &dwg);
+  loglevel = lvl;
+  dwg_free (&dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_dim_context_data: dwg_write_file 0x%x", error);
+  error = dwg_read_file (dwgfile, &dwg2);
+  loglevel = lvl;
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_dim_context_data: dwg_read_file 0x%x", error);
+  check_dim_ctx ("dwg", &dwg2);
+
+  /* the DXF export: one object of each class */
+  unlink (dxffile);
+  error = dxf_write_file (dxffile, &dwg2, 0);
+  loglevel = lvl;
+  dwg_free (&dwg2);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_dim_context_data: dxf_write_file 0x%x", error);
+  fh = fopen (dxffile, "rb");
+  while (fh && fgets (code, sizeof (code), fh)
+         && fgets (line, sizeof (line), fh))
+    {
+      line[strcspn (line, "\r\n")] = '\0';
+      if (atoi (code) != 0)
+        continue;
+      for (i = 0; i < 4; i++)
+        {
+          char cls[64];
+          snprintf (cls, sizeof (cls), "ACDB_%sOBJECTCONTEXTDATA_CLASS",
+                    dim_ctx[i].name);
+          if (!strcmp (line, cls))
+            written[i]++;
+        }
+    }
+  if (fh)
+    fclose (fh);
+  for (i = 0; i < 4; i++)
+    if (written[i] != 1)
+      fail ("dxf_dim_context_data: %d %sOBJECTCONTEXTDATA in the DXF",
+            written[i], dim_ctx[i].name);
+
+  /* the import of the exported DXF */
+  error = dxf_read_file (dxffile, &dwg3);
+  loglevel = lvl;
+  unlink (dxffile);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_dim_context_data: dxf_read_file 0x%x", error);
+  check_dim_ctx ("dxf again", &dwg3);
+  dwg_free (&dwg3);
+  if (!numfailed ())
+    ok ("dxf_dim_context_data: ANGDIM, DMDIM, ORDDIM and RADIM context data "
+        "in DXF and DWG");
+  return numfailed ();
+}
+
 /* A failed entity is dropped, and the import goes on. Its layer name, which
    is resolved at the end, must be dropped with it: the index of the entity
    is the one of the next object, or of none. */
@@ -9765,6 +10108,7 @@ main (int argc, char *argv[])
   error += test_dxf_style_flags ();
   error += test_dxf_visualstyle_comment ();
   error += test_dxf_leader_context_points ();
+  error += test_dxf_dim_context_data ();
   error += test_dxf_material_filename ("AC1015", R_2000);
   error += test_dxf_material_filename ("AC1021", R_2007);
   error += test_dxf_dropped_viewport ();

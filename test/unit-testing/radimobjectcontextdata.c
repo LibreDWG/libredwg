@@ -1,4 +1,4 @@
-// TODO DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_RADIMOBJECTCONTEXTDATA
 #include "tests_common.c"
 
@@ -11,7 +11,6 @@ api_process (dwg_object *obj)
   BITCODE_3BD first_arc_pt; /*!< DXF 11-31 = origin */
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_radimobjectcontextdata *_obj
       = dwg_object_to_RADIMOBJECTCONTEXTDATA (obj);
 
@@ -35,5 +34,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (_obj->dimension, OCD_Dimension, flip_arrow1, B);
 
   CHK_ENTITY_3RD (_obj, RADIMOBJECTCONTEXTDATA, first_arc_pt);
-#endif
 }
