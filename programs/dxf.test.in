@@ -258,7 +258,7 @@ check_insert_order() {
 
 # the entities of the ENTITIES section with their paper space flag 67
 pspace_flags() {
-    awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+    LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
         code == 2 && $0 == "ENTITIES" { ent = 1 }
         ent && code == 0 { if (e != "") print e p
                            if ($0 == "ENDSEC") exit
@@ -432,7 +432,7 @@ log="mlatt_2018.dxf.log"
 rm "./$log" 2>/dev/null
 if [ -f "$dwg" ]; then
     $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2018 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
-    got="$(awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+    got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
         code == 0 { e = $0 }
         (e == "ATTRIB" || e == "ATTDEF") && (code == 1 || code == 2) { print e, code, $0 }
         code == 3 && $0 ~ /^ACAD_(MLATT|XREC_ROUNDTRIP)$/ { print $0 }' "$tgt")"
