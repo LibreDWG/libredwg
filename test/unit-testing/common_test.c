@@ -319,6 +319,24 @@ escape_mtext_plaintext_tests (void)
     }
 }
 
+/* The wide codepage converters had no tables for US-ASCII and ISO-8859-1
+   and hit an assertion with chars >= 0x80, e.g. from SVG text. */
+static void
+codepage_wide_ascii_latin1_tests (void)
+{
+  if (dwg_codepage_uwc (CP_ISO_8859_1, 0xE4) != 0xE4
+      || dwg_codepage_uwc (CP_ISO_8859_1, 0x41) != 0x41
+      || dwg_codepage_uwc (CP_ISO_8859_1, 0x1234) != 0
+      || dwg_codepage_uwc (CP_US_ASCII, 0xE4) != 0
+      || dwg_codepage_uwc (CP_US_ASCII, 0x41) != 0x41
+      || dwg_codepage_wc (CP_ISO_8859_1, 0xE4) != 0xE4
+      || dwg_codepage_wc (CP_ISO_8859_1, 0x20AC) != 0
+      || dwg_codepage_wc (CP_US_ASCII, 0xE4) != 0)
+    fail ("codepage_wide_ascii_latin1");
+  else
+    pass ();
+}
+
 int
 main (int argc, char const *argv[])
 {
@@ -331,5 +349,6 @@ main (int argc, char const *argv[])
   escape_htmlescape_tests ();
   escape_htmlwescape_tests ();
   escape_mtext_plaintext_tests ();
+  codepage_wide_ascii_latin1_tests ();
   return failed;
 }

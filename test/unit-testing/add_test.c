@@ -8501,28 +8501,6 @@ test_preR13_preset_r2000 (void)
   return numfailed ();
 }
 
-#include "codepages.h"
-
-/* The wide codepage converters had no tables for US-ASCII and ISO-8859-1
-   and hit an assertion with chars >= 0x80, e.g. from SVG text. */
-static int
-test_codepage_wide_ascii_latin1 (void)
-{
-  failed = 0;
-  if (dwg_codepage_uwc (CP_ISO_8859_1, 0xE4) != 0xE4
-      || dwg_codepage_uwc (CP_ISO_8859_1, 0x41) != 0x41
-      || dwg_codepage_uwc (CP_ISO_8859_1, 0x1234) != 0
-      || dwg_codepage_uwc (CP_US_ASCII, 0xE4) != 0
-      || dwg_codepage_uwc (CP_US_ASCII, 0x41) != 0x41
-      || dwg_codepage_wc (CP_ISO_8859_1, 0xE4) != 0xE4
-      || dwg_codepage_wc (CP_ISO_8859_1, 0x20AC) != 0
-      || dwg_codepage_wc (CP_US_ASCII, 0xE4) != 0)
-    fail ("codepage_wide_ascii_latin1");
-  else
-    ok ("codepage_wide_ascii_latin1");
-  return numfailed ();
-}
-
 #ifndef DISABLE_DXF
 /* A repeated AcDbEvalExpr subclass: the value union of the first one must
    not be freed as the text of the second. */
@@ -9974,7 +9952,6 @@ main (int argc, char *argv[])
 #endif
   error += test_preR13_negative_table_count ();
   error += test_preR13_preset_r2000 ();
-  error += test_codepage_wide_ascii_latin1 ();
   error += test_owned_entity_vertex_cycle ();
   error += test_get_layers_no_entries ();
   error += test_find_table_extname_nulls ();
