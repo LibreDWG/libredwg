@@ -1898,6 +1898,45 @@ dxf_is_xrefdep_name (Bit_Chain *restrict dat, const BITCODE_T name)
     }
 }
 
+/* Whether the entity is in paper space, DXF 67 1. entmode 1 entities are,
+   and entities with entmode 0 owned by the paper space block record (as in
+   r2004+, or the BLOCK and ENDBLK of it). The ATTRIB, VERTEX and SEQEND are
+   owned by their INSERT or POLYLINE, so they follow it. Compare the owners
+   by handle: the refs need not be the same. Also in the plugins. */
+int
+dxf_is_paperspace (const Dwg_Object *restrict obj)
+{
+  Dwg_Data *dwg = obj->parent;
+  const Dwg_Object_Entity *ent = obj->tio.entity;
+  const Dwg_Object_Ref *ps;
+  const Dwg_Object *owner;
+  BITCODE_RLL owner_ref;
+
+  if (obj->supertype != DWG_SUPERTYPE_ENTITY || !ent)
+    return 0;
+  if (ent->entmode == 1)
+    return 1;
+  if (ent->entmode != 0 || !ent->ownerhandle
+      || !ent->ownerhandle->absolute_ref)
+    return 0;
+  owner_ref = ent->ownerhandle->absolute_ref;
+  ps = dwg_paper_space_ref (dwg);
+  if (ps && ps->absolute_ref == owner_ref)
+    return 1;
+  if (!(is_attrib_vertex (obj->fixedtype)
+        || obj->fixedtype == DWG_TYPE_SEQEND))
+    return 0;
+  owner = dwg_resolve_handle_silent (dwg, owner_ref);
+  if (!owner || owner == obj || owner->supertype != DWG_SUPERTYPE_ENTITY
+      || !owner->tio.entity || !is_insert_polyline (owner->fixedtype))
+    return 0;
+  if (owner->tio.entity->entmode == 1)
+    return 1;
+  return owner->tio.entity->entmode == 0 && owner->tio.entity->ownerhandle
+         && ps
+         && owner->tio.entity->ownerhandle->absolute_ref == ps->absolute_ref;
+}
+
 /* Layer names with active dependent xref have a name like "REF|name",
    or "REF|REFNAME$0$name" name.
    Otherwise we get Layer name with vertical bar is not marked dependent
@@ -4994,45 +5033,6 @@ dxf_entities_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
     }
   ENDSEC ();
   return error;
-}
-
-/* Whether the entity is in paper space, DXF 67 1. entmode 1 entities are,
-   and entities with entmode 0 owned by the paper space block record (as in
-   r2004+, or the BLOCK and ENDBLK of it). The ATTRIB, VERTEX and SEQEND are
-   owned by their INSERT or POLYLINE, so they follow it. Compare the owners
-   by handle: the refs need not be the same. */
-int
-dxf_is_paperspace (const Dwg_Object *restrict obj)
-{
-  Dwg_Data *dwg = obj->parent;
-  const Dwg_Object_Entity *ent = obj->tio.entity;
-  const Dwg_Object_Ref *ps;
-  const Dwg_Object *owner;
-  BITCODE_RLL owner_ref;
-
-  if (obj->supertype != DWG_SUPERTYPE_ENTITY || !ent)
-    return 0;
-  if (ent->entmode == 1)
-    return 1;
-  if (ent->entmode != 0 || !ent->ownerhandle
-      || !ent->ownerhandle->absolute_ref)
-    return 0;
-  owner_ref = ent->ownerhandle->absolute_ref;
-  ps = dwg_paper_space_ref (dwg);
-  if (ps && ps->absolute_ref == owner_ref)
-    return 1;
-  if (!(is_attrib_vertex (obj->fixedtype)
-        || obj->fixedtype == DWG_TYPE_SEQEND))
-    return 0;
-  owner = dwg_resolve_handle_silent (dwg, owner_ref);
-  if (!owner || owner == obj || owner->supertype != DWG_SUPERTYPE_ENTITY
-      || !owner->tio.entity || !is_insert_polyline (owner->fixedtype))
-    return 0;
-  if (owner->tio.entity->entmode == 1)
-    return 1;
-  return owner->tio.entity->entmode == 0 && owner->tio.entity->ownerhandle
-         && ps
-         && owner->tio.entity->ownerhandle->absolute_ref == ps->absolute_ref;
 }
 
 static void
