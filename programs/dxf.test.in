@@ -423,6 +423,35 @@ then
     rm "./$dwg"
 fi
 
+# GH #1687: the multi-line attributes of a r2013 DWG, assembled from
+# ACAD_MLATT in a r2018 DXF, as ODA: one ATTDEF and one ATTRIB with the tag
+# and all lines, no further lines and XRECORDs
+dwg="$DATADIR/2013/mlatt.dwg"
+tgt="../mlatt_2018.dxf"
+log="mlatt_2018.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -f "$dwg" ]; then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2018 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+    got="$(awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { e = $0 }
+        (e == "ATTRIB" || e == "ATTDEF") && (code == 1 || code == 2) { print e, code, $0 }
+        code == 3 && $0 ~ /^ACAD_(MLATT|XREC_ROUNDTRIP)$/ { print $0 }' "$tgt")"
+    expect="ATTDEF 1 first line\\Psecond line
+ATTDEF 2 TAG
+ATTDEF 1 first line\\Psecond line
+ATTRIB 1 alpha\\Pbeta\\Pgamma
+ATTRIB 2 TAG
+ATTRIB 1 alpha\\Pbeta\\Pgamma"
+    if [ "$got" = "$expect" ]
+    then
+        echo "$tgt" mlatt ok
+    else
+        echo "$tgt" mlatt fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 # GH #1685: no AcDbMTextAttributeObjectContextData marker, as ODA
 dwg="$DATADIR/2013/gh44-error.dwg"
 tgt="../gh44-error_2013.dxf"

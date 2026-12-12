@@ -54,6 +54,24 @@ static char buf[255];
 static BITCODE_BL rcount1, rcount2;
 /* the entities skipped, which a pre-R13 DXF does not have */
 static unsigned preR13_skipped;
+/* The sorted handles of the objects not written to this DXF, as the line
+   entities and XRECORDs of a multi-line attribute, see dxf_upgrade_MLATT. */
+static BITCODE_RLL *dxf_skip;
+static unsigned dxf_num_skip;
+static int
+dxf_skip_cmp (const void *a, const void *b)
+{
+  const BITCODE_RLL x = *(const BITCODE_RLL *)a;
+  const BITCODE_RLL y = *(const BITCODE_RLL *)b;
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+static bool
+dxf_skipped (const BITCODE_RLL absref)
+{
+  return dxf_num_skip && absref
+         && bsearch (&absref, dxf_skip, dxf_num_skip, sizeof (BITCODE_RLL),
+                     dxf_skip_cmp);
+}
 /* A pre-R13 DXF of a r13+ drawing: only with the groups of that time */
 #define DXF_PRE_R13_FROM_LATER                                                \
   (dat->version < R_13b1 && dat->from_version >= R_13b1)
@@ -1032,7 +1050,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
 #define XDICOBJHANDLE(code)
 #define ENT_XDICOBJHANDLE(code)                                               \
   if (dat->version >= R_13b1 && obj->tio.entity->xdicobjhandle                \
-      && obj->tio.entity->xdicobjhandle->absolute_ref)                        \
+      && obj->tio.entity->xdicobjhandle->absolute_ref                         \
+      && !dxf_skipped (obj->tio.entity->xdicobjhandle->absolute_ref))         \
     {                                                                         \
       fprintf (dat->fh, "102\r\n{ACAD_XDICTIONARY\r\n");                      \
       VALUE_HANDLE (obj->tio.entity->xdicobjhandle, xdicobjhandle, code,      \
@@ -1073,6 +1092,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
                   obj->handle.value);                                         \
         return DWG_ERR_INVALIDTYPE;                                           \
       }                                                                       \
+    if (dxf_skipped (obj->handle.value))                                      \
+      return 0;                                                               \
     if (strEQc (#token, "GEOPOSITIONMARKER"))                                 \
       RECORD (POSITIONMARKER);                                                \
     else if (dat->version < R_13b1 && strlen (#token) == 10                   \
@@ -1147,6 +1168,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
                   obj->handle.value);                                         \
         return DWG_ERR_INVALIDTYPE;                                           \
       }                                                                       \
+    if (dxf_skipped (obj->handle.value))                                      \
+      return 0;                                                               \
     PRE (R_14)                                                                \
     {                                                                         \
       if (obj->fixedtype == DWG_TYPE_PLACEHOLDER)                             \
@@ -5012,6 +5035,210 @@ dxf_is_paperspace (const Dwg_Object *restrict obj)
          && owner->tio.entity->ownerhandle->absolute_ref == ps->absolute_ref;
 }
 
+static void
+dxf_skip_add (const BITCODE_RLL absref)
+{
+  BITCODE_RLL *s;
+  if (!absref)
+    return;
+  s = (BITCODE_RLL *)realloc (dxf_skip,
+                              (dxf_num_skip + 1) * sizeof (BITCODE_RLL));
+  if (!s)
+    return;
+  dxf_skip = s;
+  dxf_skip[dxf_num_skip++] = absref;
+}
+
+static BITCODE_T
+dxf_resbuf_T (const Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb)
+{
+  if (!rb->value.str.u.data)
+    return NULL;
+  if (rb->value.str.is_tu)
+    return bit_TU_to_T (rb->value.str.u.wdata);
+  return bit_TV_to_T (rb->value.str.u.data, dwg->header.codepage);
+}
+
+/* Since r2018 an ATTRIB or ATTDEF can have multiple lines, with an embedded
+   MTEXT. Saved to an earlier version AutoCAD writes the first line as single
+   line attribute with the tag TAG_001, each further line as one more
+   (TAG_002, ...), and the r2018 data in the XRECORD ACAD_MLATT of its
+   extension dictionary: 70 mtext_type, 70 0, 70 number of the further lines,
+   a 340 for each, 40, 2 the tag, 1 "Embedded Object", and the MTEXT groups.
+   And the XRECORD ACAD_XREC_ROUNDTRIP. For a r2018+ DXF assemble the
+   attribute as ODA does, and skip the further lines and the XRECORDs, and
+   the dictionary when it has nothing else (GH #1687). */
+#    define UPGRADE_MLATT(token, textfield)                                       \
+  static void dxf_upgrade_MLATT_##token (Dwg_Data *restrict dwg,              \
+                                         Dwg_Object *restrict obj)            \
+  {                                                                           \
+    Dwg_Entity_##token *_obj = obj->tio.entity->tio.token;                    \
+    const BITCODE_H xdic = obj->tio.entity->xdicobjhandle;                    \
+    Dwg_Object *dict, *xrec;                                                  \
+    Dwg_Object_DICTIONARY *_dict;                                             \
+    BITCODE_H mlatt, roundtrip;                                               \
+    const Dwg_Resbuf *rb;                                                     \
+    int n70 = 0, n10 = 0, n40 = 0, n71 = 0;                                   \
+    BITCODE_RC mtext_type = 0;                                                \
+    BITCODE_T tag = NULL, text = NULL;                                        \
+    Dwg_AcDbMTextObjectEmbedded *m;                                           \
+    double dy;                                                                \
+                                                                              \
+    if (!_obj || _obj->mtext_type > 1 || !xdic || !xdic->absolute_ref)        \
+      return;                                                                 \
+    m = &_obj->mtext;                                                         \
+    dict = dwg_resolve_handle_silent (dwg, xdic->absolute_ref);               \
+    if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY                       \
+        || !dict->tio.object->tio.DICTIONARY)                                 \
+      return;                                                                 \
+    mlatt = dwg_find_dicthandle (dwg, xdic, "ACAD_MLATT");                    \
+    if (!mlatt || !mlatt->absolute_ref)                                       \
+      return;                                                                 \
+    xrec = dwg_resolve_handle_silent (dwg, mlatt->absolute_ref);              \
+    if (!xrec || xrec->fixedtype != DWG_TYPE_XRECORD                          \
+        || !xrec->tio.object->tio.XRECORD)                                    \
+      return;                                                                 \
+    /* check it first, then change the attribute */                           \
+    for (rb = xrec->tio.object->tio.XRECORD->xdata; rb; rb = rb->nextrb)      \
+      {                                                                       \
+        if (rb->type == 70 && n70++ == 0)                                     \
+          mtext_type = (BITCODE_RC)rb->value.i16;                             \
+        else if (rb->type == 2 && !tag)                                       \
+          tag = dxf_resbuf_T (dwg, rb);                                       \
+        else if (rb->type == 1 && tag && !text                                \
+                 && !(rb->value.str.is_tu                                     \
+                          ? bit_eq_TU ("Embedded Object",                     \
+                                       rb->value.str.u.wdata)                 \
+                          : rb->value.str.u.data                              \
+                                && !strcmp (rb->value.str.u.data,             \
+                                            "Embedded Object")))              \
+          text = dxf_resbuf_T (dwg, rb);                                      \
+      }                                                                       \
+    if (mtext_type < 2 || !tag || !text)                                      \
+      {                                                                       \
+        free (tag);                                                           \
+        free (text);                                                          \
+        return;                                                               \
+      }                                                                       \
+    LOG_TRACE ("Upgrade the multi-line %s " FORMAT_HV " from ACAD_MLATT\n",   \
+               obj->name, obj->handle.value);                                 \
+    _obj->mtext_type = mtext_type;                                            \
+    m->extrusion = _obj->extrusion;                                           \
+    m->x_axis_dir.x = cos (_obj->rotation);                                   \
+    m->x_axis_dir.y = sin (_obj->rotation);                                   \
+    m->x_axis_dir.z = 0.0;                                                    \
+    m->text_height = _obj->height;                                            \
+    m->style = _obj->style;                                                   \
+    m->attachment = 1;                                                        \
+    m->flow_dir = 5;                                                          \
+    m->linespace_style = 1;                                                   \
+    m->linespace_factor = 1.0;                                                \
+    /* as AutoCAD r2018 writes it: with the 70 1 ... 71 0 groups */           \
+    m->is_not_annotative = 1;                                                 \
+    m->default_flag = 1;                                                      \
+    m->column_type = 0;                                                       \
+    n70 = 0;                                                                  \
+    for (rb = xrec->tio.object->tio.XRECORD->xdata; rb; rb = rb->nextrb)      \
+      {                                                                       \
+        switch (rb->type)                                                     \
+          {                                                                   \
+          case 70:                                                            \
+            n70++;                                                            \
+            break;                                                            \
+          case 340:                                                           \
+            if (n70 == 3)                                                     \
+              dxf_skip_add (rb->value.absref);                                \
+            break;                                                            \
+          case 10:                                                            \
+            if (!n10++)                                                       \
+              {                                                               \
+                m->ins_pt.x = rb->value.pt[0];                                \
+                m->ins_pt.y = rb->value.pt[1];                                \
+                m->ins_pt.z = rb->value.pt[2];                                \
+              }                                                               \
+            break;                                                            \
+          case 40:                                                            \
+            /* the first 40 is the one of the attribute */                    \
+            if (n40++ == 1)                                                   \
+              m->text_height = rb->value.dbl;                                 \
+            break;                                                            \
+          case 41:                                                            \
+            m->rect_width = rb->value.dbl;                                    \
+            break;                                                            \
+          case 46:                                                            \
+            m->rect_height = rb->value.dbl;                                   \
+            break;                                                            \
+          case 71:                                                            \
+            if (!n71++)                                                       \
+              m->attachment = rb->value.i16;                                  \
+            break;                                                            \
+          case 72:                                                            \
+            m->flow_dir = rb->value.i16;                                      \
+            break;                                                            \
+          case 73:                                                            \
+            m->linespace_style = rb->value.i16;                               \
+            break;                                                            \
+          case 44:                                                            \
+            m->linespace_factor = rb->value.dbl;                              \
+            break;                                                            \
+          default:                                                            \
+            break;                                                            \
+          }                                                                   \
+      }                                                                       \
+    free (m->text);                                                           \
+    m->text = text;                                                           \
+    free (_obj->textfield);                                                   \
+    _obj->textfield = bit_dup_T (text);                                       \
+    free (_obj->tag);                                                         \
+    _obj->tag = tag;                                                          \
+    /* the alignment of the MTEXT attachment: top, middle, bottom row */      \
+    if (m->attachment < 1 || m->attachment > 9)                               \
+      m->attachment = 1;                                                      \
+    _obj->horiz_alignment = (m->attachment - 1) % 3;                          \
+    _obj->vert_alignment = 3 - (m->attachment - 1) / 3;                       \
+    dy = _obj->vert_alignment == 3   ? m->text_height                         \
+         : _obj->vert_alignment == 2 ? m->text_height / 2.0                   \
+                                     : 0.0;                                   \
+    _obj->alignment_pt.x = m->ins_pt.x;                                       \
+    _obj->alignment_pt.y = m->ins_pt.y;                                       \
+    _obj->ins_pt.x = m->ins_pt.x + dy * sin (_obj->rotation);                 \
+    _obj->ins_pt.y = m->ins_pt.y - dy * cos (_obj->rotation);                 \
+    /* skip the XRECORDs, and the dictionary when it has nothing else */      \
+    dxf_skip_add (mlatt->absolute_ref);                                       \
+    roundtrip = dwg_find_dicthandle (dwg, xdic, "ACAD_XREC_ROUNDTRIP");       \
+    if (roundtrip)                                                            \
+      dxf_skip_add (roundtrip->absolute_ref);                                 \
+    _dict = dict->tio.object->tio.DICTIONARY;                                 \
+    if (_dict->numitems == 1U + (roundtrip ? 1U : 0U))                        \
+      dxf_skip_add (xdic->absolute_ref);                                      \
+  }
+
+UPGRADE_MLATT (ATTRIB, text_value)
+UPGRADE_MLATT (ATTDEF, default_value)
+
+static void
+dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
+{
+  free (dxf_skip);
+  dxf_skip = NULL;
+  dxf_num_skip = 0;
+  if (dat->version < R_2018 || dat->from_version >= R_2018
+      || dat->from_version < R_2000)
+    return;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
+        continue;
+      if (obj->fixedtype == DWG_TYPE_ATTRIB)
+        dxf_upgrade_MLATT_ATTRIB (dwg, obj);
+      else if (obj->fixedtype == DWG_TYPE_ATTDEF)
+        dxf_upgrade_MLATT_ATTDEF (dwg, obj);
+    }
+  if (dxf_num_skip)
+    qsort (dxf_skip, dxf_num_skip, sizeof (BITCODE_RLL), dxf_skip_cmp);
+}
+
 // check for valid ownerhandle. set to 0 if not
 int
 dxf_validate_DICTIONARY (Dwg_Object *obj)
@@ -5239,6 +5466,7 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   error = upgrade_REPEAT (dwg, dat, &repeat_blocks);
   if (error)
     return error;
+  dxf_upgrade_MLATT (dat, dwg);
   // the pre-R13 output walks BLOCK_HEADER.entities, and has no LWPOLYLINE
   // and MTEXT
   preR13_skipped = 0;
@@ -5315,9 +5543,14 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (preR13_skipped)
     LOG_WARN ("%u entities skipped, which a pre-R13 DXF does not have",
               preR13_skipped);
-
+  free (dxf_skip);
+  dxf_skip = NULL;
+  dxf_num_skip = 0;
   return 0;
 fail:
+  free (dxf_skip);
+  dxf_skip = NULL;
+  dxf_num_skip = 0;
   return 1;
 }
 AFL_GCC_POP
