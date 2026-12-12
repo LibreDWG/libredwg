@@ -256,6 +256,36 @@ check_insert_order() {
     fi
 }
 
+# print each entity of the ENTITIES section with its paper space flag (67).
+# awk, not perl: the cmake build does not set PERL, and a native Windows perl
+# prints CRLF.
+pspace_flags() {
+    awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 2 && $0 == "ENTITIES" { ent = 1 }
+        ent && code == 0 { if (e != "") print e p
+                           if ($0 == "ENDSEC") exit
+                           e = $0; p = "" }
+        ent && code == 67 { p = " 67=" $0 }' "$1" | tr -d '\r'
+}
+# ATTRIB, VERTEX and SEQEND of a paper space INSERT or POLYLINE are in
+# paper space (67 1), as the INSERT or POLYLINE
+check_pspace67() {
+    if [ -f "$dwg" ]; then
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+        got="$(pspace_flags "$tgt")"
+        if [ "$got" = "$expect" ]
+        then
+            echo "$tgt" pspace ok
+            rm "./$tgt" 2>/dev/null
+        else
+            echo "$tgt" pspace fail: "$got"
+            i=$((i+1))
+            echo "expect=$expect" >"$log"
+            echo "got=$got" >>"$log"
+        fi
+    fi
+}
+
 check_roundtrip() {
     if [ -f "$dwg" ] && [ -x dxf2dwg ]
     then
@@ -364,6 +394,22 @@ do
     rm "./$log" 2>/dev/null
     check_insert_order
 done
+
+dwg="$DATADIR/2018/pspace_attrib.dwg"
+tgt="pspace_attrib_2018.dxf"
+log="pspace_attrib_2018.dxf.log"
+expect="LINE
+INSERT 67=1
+ATTRIB 67=1
+SEQEND 67=1
+LINE 67=1
+POLYLINE 67=1
+VERTEX 67=1
+VERTEX 67=1
+VERTEX 67=1
+SEQEND 67=1"
+rm "./$log" 2>/dev/null
+check_pspace67
 
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do

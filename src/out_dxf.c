@@ -1875,6 +1875,46 @@ dxf_is_xrefdep_name (Bit_Chain *restrict dat, const BITCODE_T name)
     }
 }
 
+/* Is the entity in paper space (DXF 67 1)? entmode 1, or entmode 0 and
+   owned by the paper space block record (as PaperSpace0 BLOCK/ENDBLK and
+   entities of it), or entmode 0 and owned by an entity in paper space, as
+   ATTRIB, VERTEX and SEQEND of a paper space INSERT or POLYLINE.
+   Owners are compared by handle, not by reference pointer. */
+static bool
+dxf_entity_in_pspace (const Dwg_Object *restrict obj, const int depth)
+{
+  const Dwg_Data *dwg = obj->parent;
+  const Dwg_Object_Entity *ent;
+  const Dwg_Object_Ref *ps;
+  const Dwg_Object *owner;
+  BITCODE_RLL ownerref;
+
+  if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
+    return false;
+  ent = obj->tio.entity;
+  if (ent->entmode == 1)
+    return true;
+  if (ent->entmode != 0 || !ent->ownerhandle
+      || !(ownerref = ent->ownerhandle->absolute_ref))
+    return false;
+  // BLOCK_CONTROL names the *Paper_Space record; $PSPACE may differ
+  ps = dwg->block_control.paper_space;
+  if (!ps || !ps->absolute_ref)
+    ps = dwg->header_vars.BLOCK_RECORD_PSPACE;
+  if (ps && ps->absolute_ref == ownerref)
+    return true;
+  if (depth > 0)
+    return false;
+  owner = dwg_resolve_handle_silent (dwg, ownerref);
+  return owner && owner != obj && dxf_entity_in_pspace (owner, depth + 1);
+}
+
+bool
+dxf_is_paperspace (const Dwg_Object *restrict obj)
+{
+  return dxf_entity_in_pspace (obj, 0);
+}
+
 /* Layer names with active dependent xref have a name like "REF|name",
    or "REF|REFNAME$0$name" name.
    Otherwise we get Layer name with vertical bar is not marked dependent
