@@ -28,7 +28,7 @@ use Convert::Binary::C;
 
 # add gcc/clang -print-search-dirs paths
 my ( @ccincdir, $srcdir, $topdir );
-if ( $0 =~ m{(^\.\./.*src)/gen} ) {
+if ( $0 =~ m{(^(?:\.\./|/).*src)/gen} ) {    # also an absolute srcdir
     $srcdir = $1;
     $topdir = "$srcdir/..";
     $topdir =~ s{^\.\./src/}{};
@@ -102,6 +102,35 @@ $c->parse_file($hdr);
 
 my ( %h, $n, %structs, %unions, %ENT, %DXF, %SIZE, %SUBCLASS,
     %SUBCLASSES, %DWG_TYPE, @unhandled_names, $embedded_object, );
+
+# libredwg-schema.json: the fields of each struct, and the max values of the
+# fields as checked in the specs with VALUEOUTOFBOUNDS
+my ( %SFIELDS, %MAXV, %SPECTYPE );
+
+# the field types as written by the specs, as FIELD_BLd for a BL in dwg.h
+sub spec_types {
+    my ( $k, $line ) = @_;
+    while ( $line
+        =~ /\b(?:FIELD|HEADER|SUB_FIELD)_([0-9A-Z]+[a-z]*)\s*\(\s*([\w\.\[\]]+)(?:\s*,\s*(\w+))?/g
+        )
+    {
+        my ( $type, $field, $sub ) = ( $1, $2, $3 );
+
+        # SUB_FIELD_T (o, field, dxf)
+        $field = $sub if $& =~ /^SUB_/ and defined $sub and $sub !~ /^\d/;
+        $field =~ s/^.*\.//;
+        $field =~ s/\[.*$//;
+        $SPECTYPE{$k}->{$field}->{$type}++;
+    }
+
+    # FIELD_CAST (field, from_type, to_type, dxf) reads the field as from_type
+    while ( $line =~ /\bFIELD_CAST\s*\(\s*([\w\.\[\]]+)\s*,\s*(\w+)/g ) {
+        my ( $field, $type ) = ( $1, $2 );
+        $field =~ s/^.*\.//;
+        $field =~ s/\[.*$//;
+        $SPECTYPE{$k}->{$field}->{$type}++;
+    }
+}
 local (
     @entity_names,     @object_names,     @subclasses,
     $max_entity_names, $max_object_names, $max_subclasses
@@ -338,6 +367,21 @@ sub dxf_in {
     while (<$in>) {
         $f = '';
         s/DXF \{ //;
+        spec_types( $n, $_ ) if $n;
+        if ($n
+            and /\b(?:SUB_)?VALUEOUTOFBOUNDS\s*\(\s*(?:[\w\.\[\]]+\s*,\s*)?
+                 ([\w\.\[\]]+)\s*,\s*([\dxXa-fA-F\s\*\+\(\)]+)\)/x
+            )
+        {
+            my ( $field, $max ) = ( $1, $2 );
+            $field =~ s/^.*\.//;
+            $max = eval $max;
+            for my $k ( $n, grep {$_} @old ) {
+                $MAXV{$k}->{$field} = $max
+                    if !defined $MAXV{$k}->{$field}
+                    or $max < $MAXV{$k}->{$field};
+            }
+        }
         if ( !$n ) {
             if (/^DWG_(ENTITY|OBJECT|TABLE)\s?\((\w+)\)/) {
                 $n = $2;
@@ -1200,12 +1244,18 @@ sub out_declarator {
         : 0;
     my $is_indirect = ( $is_malloc or $type =~ /^(struct|[23T]|H$)/ ) ? 1 : 0;
     my $sname       = $name;
+    my $nelems      = 0;
     if ( $name =~ /\[(\d+)\]$/ ) {
+        $nelems    = $1;
         $is_malloc = 0;
         $size      = "$1 * $size";
         $sname =~ s/\[(\d+)\]$//;
         $name = $sname;    # if $sname eq 'conn_pts';
     }
+
+    # for libredwg-schema.json. Inlined structs come with their fields.
+    push @{ $SFIELDS{$key} }, [ $name, $type, $nelems ]
+        unless $type =~ /^(?:struct|union)\b[^*]*$/;
     if ( $type =~ /^TF/ && exists $SIZE{$key}->{$name} ) {
         $size = $SIZE{$key}->{$name};
     }
@@ -2294,7 +2344,7 @@ close $fh;
 
 sub mv_if_not_same {
     my ( $tmp, $orig ) = @_;
-    if (`cmp "$tmp" "$orig"`) {
+    if ( !-e $orig or `cmp "$tmp" "$orig"` ) {
         system( "mv", "-f", $orig, "$orig.bak" );
         system( "mv", "-f", $tmp,  $orig );
         warn "new $orig\n";
@@ -3156,6 +3206,439 @@ while (<$in>) {
 close $in;
 close $out;
 mv_if_not_same( "$ifile.tmp", $ifile );
+
+# ---------------------------------------------------------------
+# libredwg-schema.json: a JSON schema of the JSON format of dwgread and
+# dwgwrite (GH #799). The types and value ranges of all fields, as in dwg.h,
+# and the max values the specs check with VALUEOUTOFBOUNDS.
+
+# the ranges of the integer types
+my %INT_RANGE = (
+    B       => [  0,                     1 ],
+    BB      => [  0,                     3 ],
+    '3B'    => [  0,                     7 ],
+    '4BITS' => [  0,                     15 ],
+    RC      => [  0,                     255 ],
+    RCx     => [  0,                     255 ],
+    RCd     => [ -128,                   127 ],
+    RS      => [  0,                     65535 ],
+    BS      => [  0,                     65535 ],
+    RSx     => [  0,                     65535 ],
+    BSx     => [  0,                     65535 ],
+    RSd     => [ -32768,                 32767 ],
+    BSd     => [ -32768,                 32767 ],
+    RL      => [  0,                     4294967295 ],
+    BL      => [  0,                     4294967295 ],
+    RLx     => [  0,                     4294967295 ],
+    BLx     => [  0,                     4294967295 ],
+    MS      => [  0,                     4294967295 ],
+    RLd     => [ -2147483648,            2147483647 ],
+    BLd     => [ -2147483648,            2147483647 ],
+    MC      => [ -2147483648,            2147483647 ],
+    RLL     => [  0,                     '18446744073709551615' ],
+    BLL     => [  0,                     '18446744073709551615' ],
+    RLLx    => [  0,                     '18446744073709551615' ],
+    BLLx    => [  0,                     '18446744073709551615' ],
+    UMC     => [  0,                     '18446744073709551615' ],
+    RLLd    => [ '-9223372036854775808', '9223372036854775807' ],
+    BLLd    => [ '-9223372036854775808', '9223372036854775807' ],
+);
+my %NUMBER_TYPE = map { $_ => 1 } qw(BD RD DD BT);
+my %STRING_TYPE
+    = map { $_ => 1 } qw(T TV TU TU16 T16 T32 TU32 TF TFF TFFx TFv D2T);
+my %POINT_SIZE = (
+    '2RD'     => 2,
+    '2BD'     => 2,
+    '2BD_1'   => 2,
+    '2DPOINT' => 2,
+    '2DD'     => 2,
+    '3RD'     => 3,
+    '3BD'     => 3,
+    '3BD_1'   => 3,
+    '3DPOINT' => 3,
+    'BE'      => 3,
+);
+
+my %SCHEMA_REF;    # the structs referenced by vectors of structs
+
+# the struct key of a typedef, as in out_struct
+sub schema_struct_key {
+    my $typedef = shift;
+    my $s       = expand_typedef($typedef);
+    return undef unless $s;
+    return $out_struct{$s};
+}
+
+# the schema of one field type
+sub schema_type {
+    my ( $type, $max ) = @_;
+    if ( exists $INT_RANGE{$type} ) {
+        my ( $lo, $hi ) = @{ $INT_RANGE{$type} };
+        $hi = $max if defined $max and $max < $hi;
+        return { type => 'integer', minimum => \$lo, maximum => \$hi };
+    }
+    return { type => 'number' } if $NUMBER_TYPE{$type};
+    return { type => 'string' } if $STRING_TYPE{$type};
+    if ( my $n = $POINT_SIZE{$type} ) {
+
+        # 3D points of preR13 drawings may only have x and y
+        return {
+            type     => 'array',
+            items    => { type => 'number' },
+            minItems => \2,
+            maxItems => \$n
+        };
+    }
+    return { '$ref' => '#/$defs/handle' } if $type eq 'H';
+    return { '$ref' => '#/$defs/color' }  if $type =~ /^(CMC|ENC)$/;
+    if ( $type =~ /^TIME[BR]LL$/ ) {
+        return {
+            type     => 'array',
+            items    => { type => 'integer' },
+            minItems => \2,
+            maxItems => \2
+        };
+    }
+    if ( $type eq 'RC*' ) {    # binary data as hex string
+        return { type => [ 'string', 'array' ] };
+    }
+    if ( $type =~ /^(?:char \*\*|TV\*|T\*)$/ ) {
+        return { type => 'array', items => { type => [ 'string', 'null' ] } };
+    }
+    if ( $type =~ /^(.+)\*$/ ) {
+        my $item = $1;
+        $item =~ s/\s+$//;
+        if ( $item =~ /^Dwg_(?:Eed|Resbuf)$/ ) {
+            return { type => 'array' };
+        }
+        if ( $item =~ /^Dwg_/ ) {
+            my $key = schema_struct_key($item);
+            if ( $key and $SFIELDS{$key} ) {
+                $SCHEMA_REF{$key}++;
+                return {
+                    type  => 'array',
+                    items => { '$ref' => "#/\$defs/$key" }
+                };
+            }
+            return { type => 'array' };
+        }
+        return { type => 'array', items => schema_type($item) };
+    }
+    return {};
+}
+
+# all properties of a struct. Inlined Dwg_ structs as dotted keys, as
+# out_json writes them, up to 3 levels deep.
+sub schema_properties {
+    my ( $key, $prefix, $props, $seen ) = @_;
+    my $depth = $prefix ? ( $prefix =~ tr/.// ) + 1 : 0;
+    $seen->{$key}++;
+    my $root = $key;
+    $root =~ s/_.*$//;
+    for my $f ( @{ $SFIELDS{$key} } ) {
+        my ( $name, $type, $nelems ) = @$f;
+        my $pname = $prefix ? "$prefix.$name" : $name;
+        my $leaf  = $name;
+        $leaf =~ s/^.*\.//;
+        my $max
+            = defined $MAXV{$key}->{$leaf}
+            ? $MAXV{$key}->{$leaf}
+            : $MAXV{$root}->{$leaf};
+        if (    $type =~ /^Dwg_\w+$/
+            and $type ne 'Dwg_Color'
+            and ( my $sub = schema_struct_key($type) ) )
+        {
+            # an inlined struct
+            schema_properties( $sub, $pname, $props, $seen )
+                if $SFIELDS{$sub}
+                and !$seen->{$sub}
+                and $depth < 3;
+            next;
+        }
+        my $s  = schema_type( $type, $max );
+        my $st = $SPECTYPE{$key}->{$leaf} || $SPECTYPE{$root}->{$leaf};
+        if ( $st and exists $INT_RANGE{$type} and !$nelems ) {
+
+            # signed or wider as in the specs, e.g. FIELD_BLd for a BL
+            my ( $lo, $hi ) = @{ $INT_RANGE{$type} };
+            for my $t ( keys %$st ) {
+                if ( exists $INT_RANGE{$t} ) {
+                    $lo = $INT_RANGE{$t}->[0] if $INT_RANGE{$t}->[0] < $lo;
+                    $hi = $INT_RANGE{$t}->[1] if $INT_RANGE{$t}->[1] > $hi;
+                }
+                elsif ( $STRING_TYPE{$t} ) {
+                    $s = { type => [ 'integer', 'string' ] };
+                }
+            }
+            $hi = $max if defined $max and $max < $hi;
+            if ( $s->{type} eq 'integer' ) {
+                $s->{minimum} = \$lo;
+                $s->{maximum} = \$hi;
+            }
+        }
+        if ( $leaf eq 'acis_data' ) {    # SAT text, or SAB as hex
+            $s = { type => [ 'string', 'array' ] };
+        }
+        elsif ( $nelems and $type eq 'RC' ) {    # fixed bytes as hex string
+            $s = { type => [ 'string', 'array' ] };
+        }
+        elsif ($nelems) {
+            $s = {
+                type     => 'array',
+                items    => $s,
+                maxItems => \$nelems
+            };
+        }
+        $props->{$pname} = $s;
+    }
+    delete $seen->{$key};
+    return $props;
+}
+
+# The fields of a struct without a dynapi table, as the file header and
+# the other sections. The types as in out_declarator.
+sub schema_collect {
+    my ( $typedef, $key ) = @_;
+    return $key if $SFIELDS{$key};
+    my $tmpl = expand_typedef($typedef);
+    return undef unless $tmpl;
+    my $s = $tmpl =~ /^union/ ? $c->union($tmpl) : $c->struct($tmpl);
+    return undef unless $s and $s->{declarations};
+    my $ns = $tmpl;
+    $ns =~ s/^(?:struct|union) //;
+
+    for my $d ( @{ $s->{declarations} } ) {
+        my $type = $d->{type};
+        my $name = $d->{declarators}->[0]->{declarator};
+        next unless defined $name and !ref $type;
+        while ( $name =~ /^\*/ ) {
+            $name =~ s/^\*//;
+            $type .= '*';
+        }
+        my $nelems = $name =~ s/\[(\d+)\]$// ? $1 : 0;
+        my $bc     = $h{$ns}{$name};
+        $type = $bc if $bc;
+        $type =~ s/BITCODE_//;
+        $type =~ s/\s+$//;
+        $type =~ s/\s*\*$/*/;
+        $type = 'RC'  if $type eq 'unsigned char';
+        $type = 'RC*' if $type eq 'unsigned char*';
+        $type = 'BD'  if $type eq 'double';
+        $type = 'BS'  if $type =~ /^(?:unsigned short int|uint16_t)$/;
+        $type = 'BL'  if $type =~ /^(?:unsigned int|uint32_t)$/;
+        $type = 'TV'  if $type eq 'char*';
+        $type = 'H'   if $type eq 'Dwg_Object_Ref*';
+        $type = 'H*'  if $type eq 'Dwg_Object_Ref**';
+        push @{ $SFIELDS{$key} }, [ $name, $type, $nelems ];
+    }
+    return $key;
+}
+
+sub schema_object {
+    my ( $key, $extra ) = @_;
+    my $props = schema_properties( $key, '', {}, {} );
+    if ($extra) {
+        $props->{$_} = $extra->{$_} for keys %$extra;
+    }
+    return { type => 'object', properties => $props };
+}
+
+# serialize with sorted keys. Scalar refs are numbers.
+sub schema_json {
+    my ( $v, $indent ) = @_;
+    my $pad = '  ' x $indent;
+    if ( ref $v eq 'HASH' ) {
+        return '{}' unless %$v;
+        return "{\n"
+            . join( ",\n",
+            map { "$pad  \"$_\": " . schema_json( $v->{$_}, $indent + 1 ) }
+            sort keys %$v )
+            . "\n$pad}";
+    }
+    if ( ref $v eq 'ARRAY' ) {
+        return
+            '[ '
+            . join( ', ', map { schema_json( $_, $indent + 1 ) } @$v ) . ' ]';
+    }
+    return ${$v}   if ref $v eq 'SCALAR';
+    return 'true'  if ref $v eq 'JSON::true';
+    return 'false' if ref $v eq 'JSON::false';
+    return "\"$v\"";
+}
+
+sub write_schema {
+    my $file   = "$topdir/libredwg-schema.json";
+    my $common = {
+        index            => schema_type('BL'),
+        type             => schema_type('BS'),
+        handle           => { '$ref' => '#/$defs/handle' },
+        size             => schema_type('BL'),
+        bitsize          => schema_type('BLL'),
+        dxfname          => { type => 'string' },
+        _subclass        => { type => 'string' },
+        eed              => { type => 'array' },
+        num_unknown_bits => schema_type('BLL'),
+        unknown_bits     => { type => 'string' },
+    };
+    my %defs = (
+        handle => {
+            type     => 'array',
+            items    => { type => 'integer' },
+            minItems => \1,
+            maxItems => \4
+        },
+        color => {
+            type       => [ 'object', 'integer' ],
+            properties => {
+                index      => schema_type('BS'),
+                rgb        => { type => 'string' },
+                flag       => schema_type('BS'),
+                name       => { type => 'string' },
+                book_name  => { type => 'string' },
+                alpha_raw  => schema_type('BL'),
+                alpha_type => schema_type('BB'),
+                alpha      => schema_type('RC'),
+                handle     => { '$ref' => '#/$defs/handle' },
+            },
+        },
+    );
+
+    $defs{common_entity} = schema_object( 'object_entity', $common );
+    $defs{common_object} = schema_object( 'object_object', $common );
+
+    # the objects and entities: their own and the common fields
+    my @cond;
+    for my $what ( [ 'entity', \@entity_names ],
+        [ 'object', \@object_names ] )
+    {
+        my ( $kind, $names ) = @$what;
+        my $common_key
+            = $kind eq 'entity' ? 'object_entity' : 'object_object';
+        my $Kind = $kind eq 'entity' ? 'Entity' : 'Object';
+        for my $name (@$names) {
+
+            # as in a build without DEBUG_CLASSES: their objects are read
+            # as UNKNOWN_OBJ or UNKNOWN_ENT
+            next if $DEBUGGING{$name};
+            my $jname = $name;
+            $jname =~ s/^_(\d)/$1/;    # _3DFACE
+            my $key = schema_struct_key("Dwg_${Kind}_$name");
+            $key = $out_struct{"struct _dwg_${kind}_$name"} unless $key;
+            my $props = {};
+            if ( $key and $SFIELDS{$key} ) {
+                schema_properties( $key, '', $props, {} );
+            }
+            $props->{$kind} = { const => $jname };
+            $defs{"${kind}_$jname"} = {
+                type       => 'object',
+                allOf      => [ { '$ref' => "#/\$defs/common_$kind" } ],
+                properties => $props
+            };
+            push @cond,
+                {
+                if => {
+                    properties => { $kind => { const => $jname } },
+                    required   => [$kind]
+                },
+                then => { '$ref' => "#/\$defs/${kind}_$jname" }
+                };
+        }
+    }
+    $defs{object} = {
+        type  => 'object',
+        anyOf => [ { required => ['entity'] }, { required => ['object'] } ],
+        allOf => \@cond
+    };
+
+    # the top-level sections, as written by out_json, by their typedef
+    my %sections = (
+        FILEHEADER     => 'Dwg_Header',
+        R2004_Header   => 'Dwg_R2004_Header',
+        SummaryInfo    => 'Dwg_SummaryInfo',
+        AppInfo        => 'Dwg_AppInfo',
+        AppInfoHistory => 'Dwg_AppInfoHistory',
+        FileDepList    => 'Dwg_FileDepList',
+        Security       => 'Dwg_Security',
+        RevHistory     => 'Dwg_RevHistory',
+        ObjFreeSpace   => 'Dwg_ObjFreeSpace',
+        Template       => 'Dwg_Template',
+        AcDs           => 'Dwg_AcDs',
+        AuxHeader      => 'Dwg_AuxHeader',
+        SecondHeader   => 'Dwg_SecondHeader',
+    );
+    my %props = (
+        created_by => { type => 'string' },
+        CLASSES    => { type => 'array', items => { type => 'object' } },
+        OBJECTS    =>
+            { type => 'array', items => { '$ref' => '#/$defs/object' } },
+        THUMBNAILIMAGE => { type => 'object' },
+    );
+
+    # the field types of the sections in their specs
+    my %spec_of = (
+        FILEHEADER   => 'header',
+        AuxHeader    => 'auxheader',
+        SecondHeader => '2ndheader',
+        R2004_Header => 'r2004_file_header',
+        SummaryInfo  => 'summaryinfo',
+        AppInfo      => 'appinfo',
+        FileDepList  => 'filedeplist',
+        Security     => 'security',
+        RevHistory   => 'revhistory',
+        ObjFreeSpace => 'objfreespace',
+        Template     => 'template',
+        AcDs         => 'acds',
+        HEADER       => 'header_variables header_variables_r11',
+    );
+    for my $sect ( keys %spec_of ) {
+        for my $spec ( split / /, $spec_of{$sect} ) {
+            my $fn = "$srcdir/$spec.spec";
+            next unless -f $fn;
+            my $k
+                = $sect eq 'HEADER'                ? 'header_variables'
+                : $sect =~ /^(R2004_Header|AcDs)$/ ? $sect
+                :                                    "section_$sect";
+            open my $in, "<", $fn or die "$fn: $!";
+            spec_types( $k, $_ ) while <$in>;
+            close $in;
+        }
+    }
+    $props{HEADER} = schema_object('header_variables');
+    for my $sect ( sort keys %sections ) {
+        my $key = schema_struct_key( $sections{$sect} );
+        $key = schema_collect( $sections{$sect}, "section_$sect" )
+            unless $key and $SFIELDS{$key};
+        $props{$sect} = $key ? schema_object($key) : { type => 'object' };
+    }
+    my $class = schema_collect( 'Dwg_Class', 'section_CLASSES' );
+    $props{CLASSES}->{items} = schema_object($class) if $class;
+
+    # the structs of the vectors of structs, also referenced from there
+    my %done;
+    while ( my @todo = grep { !$done{$_} } sort keys %SCHEMA_REF ) {
+        for my $key (@todo) {
+            $done{$key}++;
+            $defs{$key} = schema_object($key);
+        }
+    }
+
+    my $schema = {
+        '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+        '$id' => 'https://www.gnu.org/software/libredwg/libredwg-schema.json',
+        title => 'LibreDWG JSON format',
+        description => 'The JSON format of dwgread -O JSON and dwgwrite. '
+            . 'Generated by src/gen-dynapi.pl, do not modify.',
+        type       => 'object',
+        properties => \%props,
+        '$defs'    => \%defs,
+    };
+    chmod 0644, $file if -e $file;
+    open my $fh, ">", "$file.tmp" or die "$file.tmp: $!";
+    print $fh schema_json( $schema, 0 ), "\n";
+    close $fh;
+    mv_if_not_same( "$file.tmp", $file );
+}
+write_schema();
 
 # NOTE: in the 2 #line's below use __LINE__ + 1
 __DATA__
