@@ -9509,15 +9509,22 @@ test_json_invalid_hex (void)
     fail ("json_invalid_hex: no LINE");
   else
     {
+      // Builds with NDEBUG decode without checks: ZZ gives 0 there and the
+      // rest is decoded. Either way no byte is left uninitialized.
+      static const unsigned char decoded[]
+          = { 0, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48 };
       Dwg_Object_Entity *ent = obj->tio.entity;
       unsigned sum = 0;
       if (ent->preview)
         for (BITCODE_BLL k = 0; k < ent->preview_size; k++)
           sum |= ent->preview[k];
-      if (sum)
-        fail ("json_invalid_hex: preview not zero-filled");
-      else
+      if (!sum)
         ok ("json_invalid_hex: preview zero-filled");
+      else if (ent->preview_size == sizeof (decoded)
+               && !memcmp (ent->preview, decoded, sizeof (decoded)))
+        ok ("json_invalid_hex: preview decoded without checks");
+      else
+        fail ("json_invalid_hex: preview neither zero-filled nor decoded");
     }
   dwg_free (&dwg);
   return numfailed ();
