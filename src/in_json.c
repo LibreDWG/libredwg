@@ -2251,7 +2251,8 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       free (s);
                       return DWG_ERR_INVALIDTYPE;
                     }
-                  if ((read = in_hex2bin ((unsigned char *)&s[15], pos, blen))
+                  if ((read = (unsigned)in_hex2bin ((unsigned char *)&s[15],
+                                                    pos, blen))
                       != blen)
                     LOG_ERROR ("in_hex2bin with key %s at pos %u of %u",
                                "acis_data", read, blen);
