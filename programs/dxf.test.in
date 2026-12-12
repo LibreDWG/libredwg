@@ -399,6 +399,29 @@ tgt="../pspace_attrib_pspace.dxf"
 log="pspace_attrib_pspace.dxf.log"
 rm "./$log" 2>/dev/null
 check_pspace
+# GH #1681: $PSPACE names another layout than the BLOCK_CONTROL paper space.
+# example_2000 with $PSPACE 0x50 (Layout1), not 0x55, and the header CRC.
+# As ODA, the only paper space entity in ENTITIES is the VIEWPORT of 0x55.
+dwg="pspace_mismatch.dwg"
+tgt="../pspace_mismatch.dxf"
+log="pspace_mismatch.dxf.log"
+rm "./$log" 2>/dev/null
+if cp "$DATADIR/example_2000.dwg" "$dwg" && chmod u+w "$dwg" \
+   && printf '\120' | dd of="$dwg" bs=1 seek=25145 conv=notrunc 2>/dev/null \
+   && printf '\214\373' | dd of="$dwg" bs=1 seek=25163 conv=notrunc 2>/dev/null
+then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+    got="$(pspace_flags "$tgt" | grep VIEWPORT)"
+    if [ "$got" = "VIEWPORT 67=1" ]
+    then
+        echo "$tgt" pspace ok
+    else
+        echo "$tgt" pspace fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+    rm "./$dwg"
+fi
 
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do

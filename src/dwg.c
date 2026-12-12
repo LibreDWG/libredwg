@@ -1478,14 +1478,24 @@ dwg_model_space_ref (Dwg_Data *dwg)
 EXPORT Dwg_Object_Ref *
 dwg_paper_space_ref (Dwg_Data *dwg)
 {
+  Dwg_Object_Ref *ps;
+  const Dwg_Object_Ref *ctrl;
   if (dwg->dirty_refs)
     dwg_resolve_objectrefs_silent (dwg);
-  if (dwg->header_vars.BLOCK_RECORD_PSPACE && !dwg->dirty_refs
-      && dwg->header_vars.BLOCK_RECORD_PSPACE->obj)
-    return dwg->header_vars.BLOCK_RECORD_PSPACE;
-  return dwg->block_control.paper_space && !dwg->dirty_refs
-                 && dwg->block_control.paper_space->obj
-             ? dwg->block_control.paper_space
+  if (dwg->dirty_refs)
+    return NULL;
+  // The *Paper_Space record is the one of the BLOCK_CONTROL. $PSPACE may
+  // name another layout block record (GH #1681).
+  ps = dwg->block_control.paper_space;
+  ctrl = dwg->header_vars.BLOCK_CONTROL_OBJECT;
+  if (ctrl && ctrl->obj && ctrl->obj->fixedtype == DWG_TYPE_BLOCK_CONTROL
+      && ctrl->obj->tio.object && ctrl->obj->tio.object->tio.BLOCK_CONTROL)
+    ps = ctrl->obj->tio.object->tio.BLOCK_CONTROL->paper_space;
+  if (ps && ps->obj && ps->obj->fixedtype == DWG_TYPE_BLOCK_HEADER)
+    return ps;
+  return dwg->header_vars.BLOCK_RECORD_PSPACE
+                 && dwg->header_vars.BLOCK_RECORD_PSPACE->obj
+             ? dwg->header_vars.BLOCK_RECORD_PSPACE
              : NULL;
 }
 
