@@ -9769,8 +9769,12 @@ typedef struct _dwg_object_MTEXTATTRIBUTEOBJECTCONTEXTDATA
   ANNOTSCALEOBJECTCONTEXTDATA_fields;
   TEXTOBJECTCONTEXTDATA_fields;
   // MTEXTATTR
-  BITCODE_B enable_context;
-  Dwg_Object_SCALE context;
+  BITCODE_B enable_context;		/*!< DXF 290 */
+  // with enable_context, the context data of the embedded MTEXT (DXF 101)
+  BITCODE_BS unknown_bs1;		/*!< 0, DWG only */
+  BITCODE_BS unknown_bs2;		/*!< 0, DWG only */
+  BITCODE_H context_owner;		/*!< null, DWG only */
+  Dwg_Object_MTEXTOBJECTCONTEXTDATA context;
 } Dwg_Object_MTEXTATTRIBUTEOBJECTCONTEXTDATA;
 
 typedef struct _dwg_object_MLEADEROBJECTCONTEXTDATA

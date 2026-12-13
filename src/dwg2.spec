@@ -4414,23 +4414,52 @@ DWG_OBJECT (MTEXTATTRIBUTEOBJECTCONTEXTDATA)
   SUBCLASS (AcDbMTextAttributeObjectContextData);
 #endif
   FIELD_B (enable_context, 290);
-  // if scale is not 1:1
   if (FIELD_VALUE (enable_context))
     {
-      /*
-      DECODER {
-        dwg_add_object (dwg);
-        _obj->context = &dwg->object[dwg->num_objects - 1];
-        dwg_setup_SCALE (_obj->context);
-      } */
-      DXF { VALUE_TFF ( "Embedded Object", 101 ); }
-      //CALL_SUBCLASS (_obj->context, SCALE, AcDbScale);
-      SUBCLASS (AcDbScale);
-      SUB_FIELD_BS (context, flag, 70); // always 0
-      SUB_FIELD_T (context, name, 300);
-      SUB_FIELD_BD (context, paper_units, 140);
-      SUB_FIELD_BD (context, drawing_units, 141);
-      SUB_FIELD_B (context, is_unit_scale, 290);
+      // The context data of the embedded MTEXT, an MTEXTOBJECTCONTEXTDATA
+      // after two 0, with a null owner (GH #1685). Verified with
+      // acadrust issue177/annotative_2018.dwg and ODA's DXF of it.
+      DXF { VALUE_TFF ("Embedded Object", 101); }
+#ifndef IS_DXF
+      FIELD_BS (unknown_bs1, 0);
+      FIELD_BS (unknown_bs2, 0);
+#endif
+      // after the scale of the object in the handle stream
+      FIELD_HANDLE (context_owner, 4, 0);
+#ifdef IS_JSON
+      KEY (context);
+      HASH;
+#endif
+      DXF { SUBCLASS (AcDbObjectContextData); }
+      SUB_FIELD_BS (context, class_version, 70);
+      SUB_FIELD_B (context, is_default, 290);
+      DXF { SUBCLASS (AcDbAnnotScaleObjectContextData); }
+      SUB_FIELD_HANDLE (context, scale, 5, 340);
+      SUB_FIELD_BL (context, attachment, 70);
+      SUB_FIELD_3BD (context, x_axis_dir, 10);
+      SUB_FIELD_3BD (context, ins_pt, 11);
+      SUB_FIELD_BD (context, rect_width, 40);
+      SUB_FIELD_BD (context, rect_height, 41);
+      SUB_FIELD_BD (context, extents_width, 42);
+      SUB_FIELD_BD (context, extents_height, 43);
+      SUB_FIELD_BL (context, column_type, 71);
+      SUB_VALUEOUTOFBOUNDS (context, column_type, 2);
+      if (_obj->context.column_type)
+        {
+          SUB_FIELD_BL (context, num_column_heights, 72);
+          SUB_FIELD_BD (context, column_width, 44);
+          SUB_FIELD_BD (context, gutter, 45);
+          SUB_FIELD_B (context, auto_height, 73);
+          SUB_FIELD_B (context, flow_reversed, 74);
+          if (!_obj->context.auto_height && _obj->context.column_type == 2)
+            {
+              SUB_FIELD_VECTOR (context, column_heights, BD,
+                                num_column_heights, 46);
+            }
+        }
+#ifdef IS_JSON
+      ENDHASH;
+#endif
     }
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END

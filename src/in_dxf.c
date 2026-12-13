@@ -16341,6 +16341,95 @@ dxf_set_context_70 (Dwg_Object *restrict obj, Dxf_Pair *restrict pair)
   return 1;
 }
 
+/* The groups of the context data of the embedded MTEXT of a
+   MTEXTATTRIBUTEOBJECTCONTEXTDATA, after its 101 Embedded Object (GH #1685).
+   Returns 1 if consumed.
+ */
+static int
+dxf_set_mtextattr_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
+                           const char *restrict subclass,
+                           BITCODE_BL *restrict column_idx)
+{
+  Dwg_Object_MTEXTATTRIBUTEOBJECTCONTEXTDATA *_o
+      = obj->tio.object->tio.MTEXTATTRIBUTEOBJECTCONTEXTDATA;
+  Dwg_Object_MTEXTOBJECTCONTEXTDATA *c = &_o->context;
+  switch (pair->code)
+    {
+    case 70:
+      if (strEQc (subclass, "AcDbObjectContextData"))
+        c->class_version = pair->value.i;
+      else
+        c->attachment = pair->value.l;
+      break;
+    case 290:
+      c->is_default = pair->value.i;
+      break;
+    case 340:
+      c->scale = dwg_add_handleref (obj->parent, 5, pair->value.h, obj);
+      break;
+    case 10:
+      c->x_axis_dir.x = pair->value.d;
+      break;
+    case 20:
+      c->x_axis_dir.y = pair->value.d;
+      break;
+    case 30:
+      c->x_axis_dir.z = pair->value.d;
+      break;
+    case 11:
+      c->ins_pt.x = pair->value.d;
+      break;
+    case 21:
+      c->ins_pt.y = pair->value.d;
+      break;
+    case 31:
+      c->ins_pt.z = pair->value.d;
+      break;
+    case 40:
+      c->rect_width = pair->value.d;
+      break;
+    case 41:
+      c->rect_height = pair->value.d;
+      break;
+    case 42:
+      c->extents_width = pair->value.d;
+      break;
+    case 43:
+      c->extents_height = pair->value.d;
+      break;
+    case 71:
+      c->column_type = pair->value.l;
+      break;
+    case 72:
+      c->num_column_heights = pair->value.l;
+      break;
+    case 44:
+      c->column_width = pair->value.d;
+      break;
+    case 45:
+      c->gutter = pair->value.d;
+      break;
+    case 73:
+      c->auto_height = pair->value.i;
+      break;
+    case 74:
+      c->flow_reversed = pair->value.i;
+      break;
+    case 46:
+      // the 72 count precedes the 46 column heights
+      if (c->num_column_heights > 0 && !c->column_heights)
+        c->column_heights = (BITCODE_BD *)xcalloc (c->num_column_heights,
+                                                   sizeof (BITCODE_BD));
+      if (c->column_heights && *column_idx < c->num_column_heights)
+        c->column_heights[(*column_idx)++] = pair->value.d;
+      break;
+    default:
+      return 0;
+    }
+  LOG_TRACE ("%s.context %d [Embedded Object]\n", obj->name, pair->code);
+  return 1;
+}
+
 /* LEADER context body: 70 num_points, num_points x (10,20,30) points,
    11/21/31 x_direction, 290 hookline_dir, 12/22/32 inspt_offset, 13/23/33
    endptproj. No subclass marker of its own in DXF, all under
@@ -17732,6 +17821,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           goto next_pair;
         }
+      // the context data of the embedded MTEXT, after its 101
+      if (in_embedobj
+          && obj->fixedtype == DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA
+          && dxf_set_mtextattr_context (obj, pair, subclass, &column_idx))
+        goto next_pair;
       // start_switch:
       switch (pair->code)
         {       // common flags: name, xref

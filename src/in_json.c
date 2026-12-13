@@ -3873,6 +3873,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
             }
           // size_struct = dwg_dynapi_fields_size (subclass);
           sfields = dwg_dynapi_subclass_fields (subclass);
+          // or an embedded object, as the context of the
+          // MTEXTATTRIBUTEOBJECTCONTEXTDATA
+          if (!sfields)
+            sfields = dwg_dynapi_entity_fields (subclass);
           if (!sfields)
             {
               LOG_ERROR ("Unknown subclass name %s", subclass);
@@ -3893,7 +3897,11 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               JSON_TOKENS_CHECK_OVERFLOW_ERR
               json_fixed_key (key1, dat, tokens);
               LOG_INSANE ("-search %s key %s\n", subclass, key1);
-              f1 = dwg_dynapi_subclass_field (subclass, key1);
+              for (f1 = sfields; f1->name; f1++)
+                if (strEQ (f1->name, key1))
+                  break;
+              if (!f1->name)
+                f1 = NULL;
               if (f1)
                 {
                   // subclass offset for _obj
