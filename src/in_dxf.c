@@ -18574,6 +18574,15 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               LOG_TRACE ("DIMASSOC.dimensionobj = " FORMAT_REF " [H 330]\n",
                          ARGS_REF (o->dimensionobj));
             }
+          else if (pair->code == 330 && obj->fixedtype == DWG_TYPE_GEODATA
+                   && strEQc (subclass, "AcDbGeoData"))
+            {
+              // the host block after the owner
+              Dwg_Object_GEODATA *o = obj->tio.object->tio.GEODATA;
+              o->host_block = dwg_add_handleref (dwg, 4, pair->value.h, NULL);
+              LOG_TRACE ("GEODATA.host_block = " FORMAT_REF " [H 330]\n",
+                         ARGS_REF (o->host_block));
+            }
           else if (pair->code == 330
                    && obj->fixedtype == DWG_TYPE_ARCALIGNEDTEXT
                    && strEQc (subclass, "AcDbArcAlignedText"))

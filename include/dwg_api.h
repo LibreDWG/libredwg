@@ -12912,11 +12912,68 @@ extern "C"
                                   const dwg_point_3d *restrict jog_point,
                                   const double leader_len) __nonnull_all;
 
-  /* Experimental. Does not work yet properly. */
+  /* AttachExternalReference-like: attaches the underlay file at ins_pt.
+     Re-uses the definition of the same filename in the NOD
+     ACAD_{PDF,DGN,DWF}DEFINITIONS dictionary, or creates one for the
+     PDF page 1, the DGN Default model or the DWF Model sheet. r2000+ */
   EXPORT Dwg_Entity_PDFUNDERLAY *dwg_add_PDFUNDERLAY (
       Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict filename,
       const dwg_point_3d *restrict ins_pt, const double scale_factor,
       const double rotation_angle) __nonnull_all;
+  EXPORT Dwg_Entity_DGNUNDERLAY *dwg_add_DGNUNDERLAY (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict filename,
+      const dwg_point_3d *restrict ins_pt, const double scale_factor,
+      const double rotation_angle) __nonnull_all;
+  EXPORT Dwg_Entity_DWFUNDERLAY *dwg_add_DWFUNDERLAY (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict filename,
+      const dwg_point_3d *restrict ins_pt, const double scale_factor,
+      const double rotation_angle) __nonnull_all;
+  /* ObjectARX: AcDb{Pdf,Dgn,Dwf}Definition::setSourceFileName (filename),
+     setItemName (page/model/sheet). The definition of this filename and item
+     name in the NOD ACAD_{PDF,DGN,DWF}DEFINITIONS dictionary, or a new one.
+     r2000+ */
+  EXPORT Dwg_Object_PDFDEFINITION *
+  dwg_add_PDFDEFINITION (Dwg_Data *restrict dwg, const char *restrict filename,
+                         const char *restrict page) __nonnull_all;
+  EXPORT Dwg_Object_DGNDEFINITION *
+  dwg_add_DGNDEFINITION (Dwg_Data *restrict dwg, const char *restrict filename,
+                         const char *restrict model) __nonnull_all;
+  EXPORT Dwg_Object_DWFDEFINITION *
+  dwg_add_DWFDEFINITION (Dwg_Data *restrict dwg, const char *restrict filename,
+                         const char *restrict sheet) __nonnull_all;
+
+  /* VBA: Block.GetExtensionDictionary.AddObject ("ACAD_SORTENTS",
+     "AcDbSortentsTable"). ObjectARX: AcDbBlockTableRecord::getSortentsTable.
+     The draw order table of the block, created if missing. r2000+ */
+  EXPORT Dwg_Object_SORTENTSTABLE *dwg_add_SORTENTSTABLE (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr) __nonnull_all;
+  /* VBA: SortentsTable.MoveToTop/MoveToBottom (Objects)
+     ObjectARX: AcDbSortentsTable::moveToTop/moveToBottom.
+     Draws the num entities of the table's block last (top) or first
+     (bottom), keeping their relative order. Returns 0 or an error. */
+  EXPORT int
+  dwg_SORTENTSTABLE_moveToTop (Dwg_Object_SORTENTSTABLE *restrict table,
+                               const BITCODE_BL num,
+                               const Dwg_Object **entities) __nonnull ((1));
+  EXPORT int
+  dwg_SORTENTSTABLE_moveToBottom (Dwg_Object_SORTENTSTABLE *restrict table,
+                                  const BITCODE_BL num,
+                                  const Dwg_Object **entities) __nonnull ((1));
+  /* ObjectARX: AcDbAnnotationScale name, paper and drawing units, added to
+     the NOD ACAD_SCALELIST. An existing scale of that name is returned.
+     r2000+ */
+  EXPORT Dwg_Object_SCALE *
+  dwg_add_SCALE (Dwg_Data *restrict dwg, const char *restrict name,
+                 const double paper_units,
+                 const double drawing_units) __nonnull_all;
+  /* VBA: Dictionaries("ACAD_VISUALSTYLE").AddObject (Name,
+     "AcDbVisualStyle"). ObjectARX: AcDbVisualStyle::setDescription (name),
+     setType (type), with the properties of the Flat style.
+     type: AcGiVisualStyle::Type 0-32, kCustom 10.
+     An existing style of that name is returned. r2000+ */
+  EXPORT Dwg_Object_VISUALSTYLE *
+  dwg_add_VISUALSTYLE (Dwg_Data *restrict dwg, const char *restrict name,
+                       const int type) __nonnull_all;
 
   /* All the ACSH methods and 3d primitives are still experimental.
      They do not work yet properly */
@@ -13184,8 +13241,34 @@ extern "C"
   EXPORT Dwg_Object_SPATIAL_INDEX *
   dwg_add_SPATIAL_INDEX (Dwg_Data *restrict dwg /* ... */) __nonnull_all;
 
+  /* The NOD ACAD_WIPEOUT_VARS: the existing one or a new one */
   EXPORT Dwg_Object_WIPEOUTVARIABLES *
-  dwg_add_WIPEOUTVARIABLES (Dwg_Data *dwg /* ... */) __nonnull_all;
+  dwg_add_WIPEOUTVARIABLES (Dwg_Data *dwg) __nonnull_all;
+  /* ObjectARX: AcDbWipeout::setFrom (points, normal), with normal Z.
+     A closed polygonal boundary in the XY plane, at least 3 points. */
+  EXPORT Dwg_Entity_WIPEOUT *
+  dwg_add_WIPEOUT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                   const unsigned num_pts,
+                   const dwg_point_2d *restrict pts) __nonnull_all;
+  /* ObjectARX: AcDbSubDMesh::setSubDMesh (vertexArray, faceArray,
+     subDLevel). faces: num_faces numbers, each face its vertex count and
+     its vertex indices. */
+  EXPORT Dwg_Entity_MESH *
+  dwg_add_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                const unsigned num_vertex, const dwg_point_3d *restrict vertex,
+                const unsigned num_faces, const BITCODE_BL *restrict faces,
+                const unsigned subdiv_level) __nonnull_all;
+  /* ObjectARX: AcDbHelix setAxisPoint, setStartPoint, setBaseRadius,
+     setTopRadius, setTurns, setTurnHeight, setTwist, setConstrain.
+     The axis is Z. handedness 1: counter-clockwise. constraint_type 0: turn
+     height, 1: turns, 2: height. */
+  EXPORT Dwg_Entity_HELIX *
+  dwg_add_HELIX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                 const dwg_point_3d *restrict axis_base_pt,
+                 const dwg_point_3d *restrict start_pt,
+                 const double base_radius, const double top_radius,
+                 const double turns, const double turn_height,
+                 const int handedness, const int constraint_type) __nonnull_all;
 
   /* VBA: AddSection (FromPoint, ToPoint, planeVector) */
   EXPORT Dwg_Entity_SECTIONOBJECT *
@@ -13202,6 +13285,35 @@ extern "C"
   EXPORT Dwg_Object_PLOTSETTINGS *
   dwg_add_PLOTSETTINGS (Dwg_Data *restrict dwg, const char *restrict name,
                         const int model_type) __nonnull_all;
+  /* ObjectARX: AcDbLight: setName, setLightType, setPosition,
+     setTargetLocation, setIntensity, setHotspotAndFalloff.
+     light_type: 1 distant, 2 point, 3 spot, 10 web. Angles in radians. */
+  EXPORT Dwg_Entity_LIGHT *dwg_add_LIGHT (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict name,
+      const BITCODE_BL light_type, const dwg_point_3d *restrict position,
+      const dwg_point_3d *restrict target, const double intensity,
+      const double hotspot_angle, const double falloff_angle) __nonnull_all;
+  /* ObjectARX: AcDbSun: setOn, setDateTime, setIntensity; and setSun of the
+     VPORT, VIEW or VIEWPORT vp. vp NULL: the *Active VPORT. */
+  EXPORT Dwg_Object_SUN *dwg_add_SUN (Dwg_Data *restrict dwg,
+                                      Dwg_Object *restrict vp, const int is_on,
+                                      const BITCODE_BL julian_day,
+                                      const BITCODE_BL msecs,
+                                      const double intensity) __nonnull ((1));
+  /* ObjectARX: AcDbCamera: setView (view) */
+  EXPORT Dwg_Entity_CAMERA *
+  dwg_add_CAMERA (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                  const Dwg_Object_VIEW *restrict view) __nonnull_all;
+  /* ObjectARX: AcDbGeoData: setBlockTableRecordId (blkhdr),
+     setCoordinateType, setCoordinateSystem, setDesignPoint,
+     setReferencePoint, setHorizontalUnitScale, setHorizontalUnits, postToDb.
+     coord_system_def maybe NULL. */
+  EXPORT Dwg_Object_GEODATA *dwg_add_GEODATA (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const BITCODE_BS coord_type,
+      const char *restrict coord_system_def,
+      const dwg_point_3d *restrict design_pt,
+      const dwg_point_3d *restrict ref_pt, const double unit_scale_horiz,
+      const BITCODE_BL units_value_horiz) __nonnull ((1, 4, 5));
 
 /* List of yet supported and unsupported add entity and object API from
    objects.inc, so we can auto-generate API's, i.e. for gambas.
@@ -13312,7 +13424,7 @@ extern "C"
 #define HAVE_NO_DWG_ADD_BLOCKVISIBILITYPARAMETER
 #define HAVE_NO_DWG_ADD_BLOCKXYGRIP
 #define HAVE_NO_DWG_ADD_BLOCKXYPARAMETER
-#define HAVE_NO_DWG_ADD_CAMERA
+#define HAVE_DWG_ADD_CAMERA
 #define HAVE_NO_DWG_ADD_CELLSTYLEMAP
 #define HAVE_NO_DWG_ADD_CONTEXTDATAMANAGER
 #define HAVE_NO_DWG_ADD_CSACDOCUMENTOPTIONS
@@ -13333,7 +13445,7 @@ extern "C"
 #define HAVE_NO_DWG_ADD_FIELD
 #define HAVE_NO_DWG_ADD_FIELDLIST
 #define HAVE_NO_DWG_ADD_FLIPPARAMETERENTITY
-#define HAVE_NO_DWG_ADD_GEODATA
+#define HAVE_DWG_ADD_GEODATA
 #define HAVE_NO_DWG_ADD_GEOMAPIMAGE
 #define HAVE_NO_DWG_ADD_GEOPOSITIONMARKER
 #define HAVE_NO_DWG_ADD_HELIX
@@ -13344,7 +13456,7 @@ extern "C"
 #define HAVE_NO_DWG_ADD_LAYER_CONTROL
 #define HAVE_NO_DWG_ADD_LAYOUTPRINTCONFIG
 #define HAVE_NO_DWG_ADD_LEADEROBJECTCONTEXTDATA
-#define HAVE_NO_DWG_ADD_LIGHT
+#define HAVE_DWG_ADD_LIGHT
 #define HAVE_NO_DWG_ADD_LIGHTLIST
 #define HAVE_NO_DWG_ADD_LINEARPARAMETERENTITY
 #define HAVE_NO_DWG_ADD_LOFTEDSURFACE
@@ -13387,15 +13499,15 @@ extern "C"
 #define HAVE_NO_DWG_ADD_REVOLVEDSURFACE
 #define HAVE_NO_DWG_ADD_ROTATIONPARAMETERENTITY
 #define HAVE_NO_DWG_ADD_RTEXT
-#define HAVE_NO_DWG_ADD_SCALE
+#define HAVE_DWG_ADD_SCALE
 #define HAVE_DWG_ADD_SECTIONOBJECT
 #define HAVE_NO_DWG_ADD_SECTIONVIEWSTYLE
 #define HAVE_NO_DWG_ADD_SECTION_MANAGER
 #define HAVE_NO_DWG_ADD_SECTION_SETTINGS
 #define HAVE_NO_DWG_ADD_SEQEND
-#define HAVE_NO_DWG_ADD_SORTENTSTABLE
+#define HAVE_DWG_ADD_SORTENTSTABLE
 #define HAVE_NO_DWG_ADD_STYLE_CONTROL
-#define HAVE_NO_DWG_ADD_SUN
+#define HAVE_DWG_ADD_SUN
 #define HAVE_NO_DWG_ADD_SUNSTUDY
 #define HAVE_NO_DWG_ADD_SWEPTSURFACE
 #define HAVE_NO_DWG_ADD_TABLECONTENT
@@ -13403,11 +13515,11 @@ extern "C"
 #define HAVE_NO_DWG_ADD_TEXTOBJECTCONTEXTDATA
 #define HAVE_NO_DWG_ADD_TVDEVICEPROPERTIES
 #define HAVE_NO_DWG_ADD_UCS_CONTROL
-#define HAVE_NO_DWG_ADD_DGNUNDERLAY
-#define HAVE_NO_DWG_ADD_DWFPDFUNDERLAY
-#define HAVE_NO_DWG_ADD_PDFDEFINITION
-#define HAVE_NO_DWG_ADD_DGNDEFINITION
-#define HAVE_NO_DWG_ADD_DWFDEFINITION
+#define HAVE_DWG_ADD_DGNUNDERLAY
+#define HAVE_DWG_ADD_DWFUNDERLAY
+#define HAVE_DWG_ADD_PDFDEFINITION
+#define HAVE_DWG_ADD_DGNDEFINITION
+#define HAVE_DWG_ADD_DWFDEFINITION
 #define HAVE_NO_DWG_ADD_UNKNOWN_ENT
 #define HAVE_NO_DWG_ADD_UNKNOWN_OBJ
 #define HAVE_NO_DWG_ADD_VERTEX_2D
@@ -13418,7 +13530,7 @@ extern "C"
 #define HAVE_NO_DWG_ADD_VIEW_CONTROL
 #define HAVE_NO_DWG_ADD_VISIBILITYGRIPENTITY
 #define HAVE_NO_DWG_ADD_VISIBILITYPARAMETERENTITY
-#define HAVE_NO_DWG_ADD_VISUALSTYLE
+#define HAVE_DWG_ADD_VISUALSTYLE
 #define HAVE_NO_DWG_ADD_VPORT_CONTROL
 #define HAVE_NO_DWG_ADD_VX_CONTROL
 #define HAVE_NO_DWG_ADD_VX_TABLE_RECORD

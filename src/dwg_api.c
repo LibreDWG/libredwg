@@ -37191,7 +37191,6 @@ dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 // BLOCKVISIBILITYPARAMETER
 // BLOCKXYGRIP
 // BLOCKXYPARAMETER
-// CAMERA
 // CELLSTYLEMAP
 // CONTEXTDATAMANAGER
 // CSACDOCUMENTOPTIONS
@@ -37210,10 +37209,173 @@ dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 // FIELD
 // FIELDLIST
 // FLIPPARAMETERENTITY
-// GEODATA
 // GEOMAPIMAGE
 // GEOPOSITIONMARKER
-// HELIX
+
+/* ObjectARX: AcDbHelix::setAxisPoint (axisPoint), setStartPoint (startPoint),
+     setBaseRadius (baseRadius), setTopRadius (topRadius), setTurns (turns),
+     setTurnHeight (turnHeight), setTwist (bCCW), setConstrain (constrain),
+     createHelix ()
+   VBA: IAcadHelix Position, BaseRadius, TopRadius, Turns, TurnHeight,
+     Twist, Constrain
+   The axis is the Z axis through axis_base_pt. The start point is projected
+   to its base plane and moved to base_radius from the axis. A base_radius of
+   0 keeps its distance from the axis. handedness 1: counter-clockwise, 0:
+   clockwise twist. constraint_type 0: turn height, 1: turns, 2: height.
+   The embedded spline is a cubic B-spline with double knots, the angle as
+   parameter, with 8 segments per turn. */
+EXPORT Dwg_Entity_HELIX *
+dwg_add_HELIX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+               const dwg_point_3d *restrict axis_base_pt,
+               const dwg_point_3d *restrict start_pt, const double base_radius,
+               const double top_radius, const double turns,
+               const double turn_height, const int handedness,
+               const int constraint_type)
+{
+  dwg_point_3d xdir;
+  double r0, dist, total, step, dr;
+  const double dz = turn_height / (2.0 * M_PI);
+  const double twist = handedness ? 1.0 : -1.0;
+  BITCODE_BL i, n;
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = hdr && !err ? hdr->parent : NULL;
+    if (!dwg)
+      return NULL;
+    if (dwg->header.version < R_13b1)
+      {
+        LOG_ERROR ("Invalid entity %s <r13", "HELIX");
+        return NULL;
+      }
+    ADD_CHECK_3DPOINT (axis_base_pt);
+    ADD_CHECK_3DPOINT (start_pt);
+    ADD_CHECK_DOUBLE (base_radius);
+    ADD_CHECK_DOUBLE (top_radius);
+    ADD_CHECK_DOUBLE (turn_height);
+    // AutoCAD allows up to 500 turns
+    if (!(turns > 0.0 && turns <= 500.0) || base_radius < 0.0
+        || top_radius < 0.0 || constraint_type < 0 || constraint_type > 2)
+      {
+        LOG_ERROR ("Invalid HELIX: turns %f, radius %f, %f, constrain %d",
+                   turns, base_radius, top_radius, constraint_type);
+        return NULL;
+      }
+    xdir.x = start_pt->x - axis_base_pt->x;
+    xdir.y = start_pt->y - axis_base_pt->y;
+    xdir.z = 0.0;
+    dist = sqrt ((xdir.x * xdir.x) + (xdir.y * xdir.y));
+    r0 = base_radius > 0.0 ? base_radius : dist;
+    if (r0 == 0.0 && top_radius == 0.0)
+      {
+        LOG_ERROR ("Invalid HELIX: no radius");
+        return NULL;
+      }
+    if (dist > 0.0)
+      {
+        xdir.x /= dist;
+        xdir.y /= dist;
+      }
+    else
+      xdir.x = 1.0;
+    REQUIRE_CLASS ("HELIX");
+  }
+  total = 2.0 * M_PI * turns;
+  n = (BITCODE_BL)ceil (turns * 8.0);
+  step = total / n;
+  dr = (top_radius - r0) / total;
+  {
+    API_ADD_ENTITY (HELIX);
+    _obj->scenario = 1;
+    _obj->knotparam = 15;                    // custom
+    _obj->flag = turn_height == 0.0 ? 8 : 0; // planar
+    _obj->degree = 3;
+    _obj->knot_tol = 1e-9;
+    _obj->ctrl_tol = 1e-10;
+    _obj->num_knots = (2 * n) + 6;
+    _obj->num_ctrl_pts = (2 * n) + 2;
+    _obj->knots = (BITCODE_BD *)malloc (_obj->num_knots * sizeof (BITCODE_BD));
+    _obj->ctrl_pts = (Dwg_SPLINE_control_point *)calloc (
+        _obj->num_ctrl_pts, sizeof (Dwg_SPLINE_control_point));
+    if (!_obj->knots || !_obj->ctrl_pts)
+      {
+        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        API_UNADD_ENTITY;
+        return NULL;
+      }
+    _obj->knots[0] = _obj->knots[1] = _obj->knots[2] = _obj->knots[3] = 0.0;
+    for (i = 1; i < n; i++)
+      _obj->knots[(2 * i) + 2] = _obj->knots[(2 * i) + 3] = i * step;
+    for (i = (2 * n) + 2; i < _obj->num_knots; i++)
+      _obj->knots[i] = total;
+    /* The points P on the helix are the joints of the segments, and with the
+       tangents T the inner Bezier points P -+ T*step/3 the control points. */
+    for (i = 0; i <= n; i++)
+      {
+        const double t = i == n ? total : i * step;
+        const double c = cos (twist * t);
+        const double s = sin (twist * t);
+        const double r = r0 + (dr * t);
+        // radial and tangential direction, Y = Z x X
+        const dwg_point_3d rad = { (c * xdir.x) - (s * xdir.y),
+                                   (c * xdir.y) + (s * xdir.x), 0.0 };
+        const dwg_point_3d tng = { -rad.y * twist, rad.x * twist, 0.0 };
+        const dwg_point_3d p
+            = { axis_base_pt->x + (r * rad.x), axis_base_pt->y + (r * rad.y),
+                axis_base_pt->z + (dz * t) };
+        const double f = step / 3.0;
+        const dwg_point_3d d = { f * ((dr * rad.x) + (r * tng.x)),
+                                 f * ((dr * rad.y) + (r * tng.y)), f * dz };
+        Dwg_SPLINE_control_point *cp;
+        if (i == 0)
+          {
+            cp = &_obj->ctrl_pts[0];
+            cp->x = p.x;
+            cp->y = p.y;
+            cp->z = p.z;
+          }
+        else
+          {
+            cp = &_obj->ctrl_pts[2 * i];
+            cp->x = p.x - d.x;
+            cp->y = p.y - d.y;
+            cp->z = p.z - d.z;
+          }
+        if (i == n)
+          {
+            cp = &_obj->ctrl_pts[(2 * n) + 1];
+            cp->x = p.x;
+            cp->y = p.y;
+            cp->z = p.z;
+          }
+        else
+          {
+            cp = &_obj->ctrl_pts[(2 * i) + 1];
+            cp->x = p.x + d.x;
+            cp->y = p.y + d.y;
+            cp->z = p.z + d.z;
+          }
+      }
+    for (i = 0; i < _obj->num_ctrl_pts; i++)
+      _obj->ctrl_pts[i].parent = (Dwg_Entity_SPLINE *)_obj;
+    _obj->major_version = 31;
+    _obj->maint_version = 8;
+    _obj->axis_base_pt.x = axis_base_pt->x;
+    _obj->axis_base_pt.y = axis_base_pt->y;
+    _obj->axis_base_pt.z = axis_base_pt->z;
+    _obj->start_pt.x = _obj->ctrl_pts[0].x;
+    _obj->start_pt.y = _obj->ctrl_pts[0].y;
+    _obj->start_pt.z = _obj->ctrl_pts[0].z;
+    _obj->axis_vector.z = 1.0;
+    _obj->radius = top_radius;
+    _obj->turns = turns;
+    _obj->turn_height = turn_height;
+    _obj->handedness = handedness ? 1 : 0;
+    _obj->constraint_type = (BITCODE_RC)constraint_type;
+    return _obj;
+  }
+}
+
 // IDBUFFER
 
 // Called Raster in VBA
@@ -37281,123 +37443,787 @@ dwg_add_IMAGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   return _img;
 }
 
-// Not in VBA
-// Searches all PDFDEFINITION's for filename, if not found create a new one.
+/* The {PDF,DGN,DWF}DEFINITION of the NOD ACAD_{PDF,DGN,DWF}DEFINITIONS
+   dictionary with this filename and itemname (any itemname if NULL), or a
+   new one with the itemname, or else defname. The dictionary key is
+   "<basename> - <n>", as AutoCAD does. Returns its object (not moved by a
+   realloc of dwg->object[]), or NULL. */
+static Dwg_Object_Object *
+add_underlay_definition (Dwg_Data *restrict dwg, const Dwg_Object_Type type,
+                         const char *restrict filename,
+                         const char *restrict itemname)
+{
+  const char *dictname, *defname;
+  Dwg_Object_DICTIONARY *_dict = NULL;
+  Dwg_Object_UNDERLAYDEFINITION *_def;
+  Dwg_Object *defobj = NULL;
+  BITCODE_H dictref;
+  BITCODE_RLL dicthdl;
+  BITCODE_BL objidx;
+  char key[96], base[64];
+  char *path, *ext = NULL;
+  unsigned i;
+
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid object %s <r2000", dwg_type_name (type));
+      return NULL;
+    }
+  switch ((int)type)
+    {
+    case DWG_TYPE_PDFDEFINITION:
+      REQUIRE_CLASS ("PDFDEFINITION");
+      dictname = "ACAD_PDFDEFINITIONS";
+      defname = "1"; // the page number
+      break;
+    case DWG_TYPE_DGNDEFINITION:
+      REQUIRE_CLASS ("DGNDEFINITION");
+      dictname = "ACAD_DGNDEFINITIONS";
+      defname = "Default"; // the model name
+      break;
+    case DWG_TYPE_DWFDEFINITION:
+      REQUIRE_CLASS ("DWFDEFINITION");
+      dictname = "ACAD_DWFDEFINITIONS";
+      defname = "Model"; // the sheet name
+      break;
+    default:
+      LOG_ERROR ("Invalid underlay definition type %s", dwg_type_name (type));
+      return NULL;
+    }
+  dictref = dwg_find_dictionary (dwg, dictname);
+  if (dictref)
+    {
+      Dwg_Object *dict = dwg_ref_object (dwg, dictref);
+      if (dict && dict->fixedtype == DWG_TYPE_DICTIONARY)
+        _dict = dict->tio.object->tio.DICTIONARY;
+    }
+  // re-use a definition of this file
+  for (i = 0; _dict && _dict->itemhandles && i < _dict->numitems; i++)
+    {
+      Dwg_Object *o = dwg_ref_object (dwg, _dict->itemhandles[i]);
+      if (o && o->fixedtype == type)
+        {
+          _def = o->tio.object->tio.PDFDEFINITION;
+          if (bit_eq_T (_def->filename, filename)
+              && (!itemname || bit_eq_T (_def->name, itemname)))
+            return o->tio.object;
+        }
+    }
+  // a new unique key: same basename => i++
+  path = split_filepath (filename, &ext);
+  snprintf (base, sizeof (base), "%s", path ? path : filename);
+  free (path);
+  for (i = 1;; i++)
+    {
+      snprintf (key, sizeof (key), "%s - %u", base, i);
+      if (!dictref || !dwg_find_dicthandle (dwg, dictref, key))
+        break;
+    }
+  switch ((int)type)
+    {
+    case DWG_TYPE_PDFDEFINITION:
+      {
+        API_ADD_OBJECT (PDFDEFINITION);
+        defobj = obj;
+      }
+      break;
+    case DWG_TYPE_DGNDEFINITION:
+      {
+        API_ADD_OBJECT (DGNDEFINITION);
+        defobj = obj;
+      }
+      break;
+    case DWG_TYPE_DWFDEFINITION:
+      {
+        API_ADD_OBJECT (DWFDEFINITION);
+        defobj = obj;
+      }
+      break;
+    default:
+      return NULL;
+    }
+  objidx = defobj->index;
+  _def = defobj->tio.object->tio.PDFDEFINITION;
+  _def->filename = dwg_add_u8_input (dwg, filename);
+  _def->name = dwg_add_u8_input (dwg, itemname ? itemname : defname);
+  if (_dict)
+    dwg_add_DICTIONARY_item (_dict, key, defobj->handle.value);
+  else
+    {
+      // may realloc dwg->object[]
+      _dict = dwg_add_DICTIONARY (dwg, dictname, key, defobj->handle.value);
+      defobj = &dwg->object[objidx];
+    }
+  if (!_dict)
+    return NULL;
+  dicthdl = dwg_obj_generic_handlevalue (_dict);
+  defobj->tio.object->ownerhandle
+      = dwg_add_handleref (dwg, 4, dicthdl, defobj);
+  add_obj_reactor (defobj->tio.object, dicthdl);
+  return defobj->tio.object;
+}
+
+/* The common underlay reference fields. The definition gets the underlay as
+   reactor. */
+static void
+underlay_init (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+               Dwg_Entity_UNDERLAY *restrict _obj,
+               Dwg_Object_Object *restrict def,
+               const dwg_point_3d *restrict ins_pt, const double scale_factor,
+               const double rotation_angle)
+{
+  const BITCODE_RLL defhdl = dwg->object[def->objid].handle.value;
+  _obj->definition_id = dwg_add_handleref (dwg, 5, defhdl, obj);
+  _obj->ins_pt.x = ins_pt->x;
+  _obj->ins_pt.y = ins_pt->y;
+  _obj->ins_pt.z = ins_pt->z;
+  _obj->extrusion.z = 1.0;
+  _obj->angle = rotation_angle;
+  _obj->scale.x = scale_factor;
+  _obj->scale.y = scale_factor;
+  _obj->scale.z = 1.0;
+  _obj->flag = 2; // is_on
+  _obj->contrast = 100;
+  add_obj_reactor (def, obj->handle.value);
+}
+
+/* Checks the underlay arguments, normalizes the angle, and returns the
+   definition, or NULL. */
+static Dwg_Object_Object *
+underlay_prep (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+               const Dwg_Object_Type deftype, const char *restrict filename,
+               const dwg_point_3d *restrict ins_pt, const double scale_factor,
+               double *restrict angle)
+{
+  int err;
+  Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+  if (!hdr || err)
+    return NULL;
+  ADD_CHECK_3DPOINT (ins_pt);
+  ADD_CHECK_DOUBLE (scale_factor);
+  ADD_CHECK_ANGLE (*angle);
+  if (scale_factor == 0.0)
+    {
+      LOG_ERROR ("Invalid underlay scale_factor 0");
+      return NULL;
+    }
+  return add_underlay_definition (hdr->parent, deftype, filename, NULL);
+}
+
+/* ObjectARX: AcDbPdfDefinition::setSourceFileName (filename),
+     setItemName (page), postPdfDefinitionToDb ().
+   Searches the ACAD_PDFDEFINITIONS dictionary for filename and page,
+   if not found creates a new one. r2000+ */
+EXPORT Dwg_Object_PDFDEFINITION *
+dwg_add_PDFDEFINITION (Dwg_Data *restrict dwg, const char *restrict filename,
+                       const char *restrict page)
+{
+  Dwg_Object_Object *def
+      = add_underlay_definition (dwg, DWG_TYPE_PDFDEFINITION, filename, page);
+  return def ? def->tio.PDFDEFINITION : NULL;
+}
+
+/* ObjectARX: AcDbDgnDefinition::setSourceFileName (filename),
+     setItemName (model), postDgnDefinitionToDb ().
+   Searches the ACAD_DGNDEFINITIONS dictionary for filename and model,
+   if not found creates a new one. r2000+ */
+EXPORT Dwg_Object_DGNDEFINITION *
+dwg_add_DGNDEFINITION (Dwg_Data *restrict dwg, const char *restrict filename,
+                       const char *restrict model)
+{
+  Dwg_Object_Object *def
+      = add_underlay_definition (dwg, DWG_TYPE_DGNDEFINITION, filename, model);
+  return def ? def->tio.DGNDEFINITION : NULL;
+}
+
+/* ObjectARX: AcDbDwfDefinition::setSourceFileName (filename),
+     setItemName (sheet), postDwfDefinitionToDb ().
+   Searches the ACAD_DWFDEFINITIONS dictionary for filename and sheet,
+   if not found creates a new one. r2000+ */
+EXPORT Dwg_Object_DWFDEFINITION *
+dwg_add_DWFDEFINITION (Dwg_Data *restrict dwg, const char *restrict filename,
+                       const char *restrict sheet)
+{
+  Dwg_Object_Object *def
+      = add_underlay_definition (dwg, DWG_TYPE_DWFDEFINITION, filename, sheet);
+  return def ? def->tio.DWFDEFINITION : NULL;
+}
+
+/* Not in VBA. AttachExternalReference-like, ObjectARX:
+     AcDbPdfReference::setDefinitionId, setPosition (ins_pt),
+     setScaleFactors (scale_factor), setRotation (rotation_angle).
+   Searches all PDFDEFINITION's for filename, if not found creates a new one
+   for page 1. r2000+ */
 EXPORT Dwg_Entity_PDFUNDERLAY *
 dwg_add_PDFUNDERLAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                      const char *restrict filename,
                      const dwg_point_3d *restrict ins_pt,
                      const double scale_factor, const double rotation_angle)
 {
-  Dwg_Object *und, *dict = NULL, *def = NULL;
-  Dwg_Object_DICTIONARY *_dict;
-  Dwg_Data *_dwg;
-  char name[80], basebuf[64], *base, *ext;
-  unsigned int i;
+  double angle = rotation_angle;
+  Dwg_Object_Object *def = underlay_prep (
+      blkhdr, DWG_TYPE_PDFDEFINITION, filename, ins_pt, scale_factor, &angle);
+  if (!def)
+    return NULL;
   {
-    int err;
-    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
-    Dwg_Data *dwg = _dwg = hdr ? hdr->parent : NULL;
-    char base_1[80];
-    Dwg_Object *defs;
-    Dwg_Object_DICTIONARY *_defs;
-    BITCODE_H defsref;
-
-    if (!dwg || err)
-      return NULL;
-    i = 1;
-    REQUIRE_CLASS ("PDFDEFINITION");
+    Dwg_Data *dwg = def->dwg;
     REQUIRE_CLASS ("PDFUNDERLAY");
-    // name = "dxf - 1";
-    // search/register in NOD
-    base = split_filepath (filename, &ext);
-    snprintf (basebuf, sizeof (basebuf), "%s", base);
-    free (base);
-    base = basebuf;
-    snprintf (name, 80, "%d", i);
-    snprintf (base_1, 80, "%s - %d", base, i);
-    defsref = dwg_find_dictionary (dwg, "ACAD_PDFDEFINITIONS");
-    if (!defsref) // no nod entry yet, create
-      _dict = dwg_add_DICTIONARY (dwg, "ACAD_PDFDEFINITIONS", base_1, 0);
-    else
-      {
-        // PDFDEFINITIONS dict exists
-        dict = dwg_ref_object (dwg, defsref);
-        _dict = dict->tio.object->tio.DICTIONARY;
-        // check if a PDFDEFINITION for this filename already exists.
-        // if same path: re-use it. if same base: inc i and name.
-        for (unsigned j = 0; j < _dict->numitems; j++)
-          {
-            BITCODE_T text = _dict->texts[j];
-            Dwg_Object_Ref *ref = _dict->itemhandles[j];
-            Dwg_Object *o = dwg_ref_object (dwg, ref);
-            if (o && o->fixedtype == DWG_TYPE_PDFDEFINITION)
-              {
-                Dwg_Object_PDFDEFINITION *_def
-                    = o->tio.object->tio.PDFDEFINITION;
-                char text1[80];
-                char *u8;
-                int i1;
-                if (bit_eq_T (_def->filename, filename))
-                  {
-                    // same filename: re-use
-                    def = o;
-                    break;
-                  }
-                // same base: i++ and inc name
-                text1[0] = '\0';
-                u8 = bit_T_to_utf8 (text);
-                if (u8)
-                  sscanf (u8, "%79s - %d", text1, &i1);
-                bit_free_T_utf8 (u8, text);
-                if (strEQ (text1, base))
-                  {
-                    i++;
-                    snprintf (name, 80, "%d", i);
-                    snprintf (base_1, 80, "%s - %d", base, i);
-                    break;
-                  }
-              }
-          }
-        if (!def) // matching def + dict not found, add entry
-          dwg_add_DICTIONARY_item (_dict, base_1, 0);
-      }
-    if (!def)
-      {
-        API_ADD_OBJECT (PDFDEFINITION);
-        if (!_obj)
-          return NULL;
-        def = obj;
-        _dict->itemhandles[_dict->numitems - 1]
-            = dwg_add_handleref (dwg, 2, obj->handle.value, NULL);
-        _obj->filename = dwg_add_u8_input (dwg, filename);
-        _obj->name = dwg_add_u8_input (dwg, name);
-        if (!dict)
-          dict = dwg_obj_generic_to_object (_dict, &error);
-        if (dict)
-          {
-            obj->tio.object->ownerhandle
-                = dwg_add_handleref (dwg, 4, dict->handle.value, obj);
-            add_obj_reactor (obj->tio.object, dict->handle.value);
-          }
-      }
   }
   {
     API_ADD_ENTITY (PDFUNDERLAY);
-    if (!_obj)
+    underlay_init (dwg, obj, _obj, def, ins_pt, scale_factor, angle);
+    return _obj;
+  }
+}
+
+/* Not in VBA. AttachExternalReference-like, ObjectARX:
+     AcDbDgnReference::setDefinitionId, setPosition (ins_pt),
+     setScaleFactors (scale_factor), setRotation (rotation_angle).
+   Searches all DGNDEFINITION's for filename, if not found creates a new one
+   for the Default model. r2000+ */
+EXPORT Dwg_Entity_DGNUNDERLAY *
+dwg_add_DGNUNDERLAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                     const char *restrict filename,
+                     const dwg_point_3d *restrict ins_pt,
+                     const double scale_factor, const double rotation_angle)
+{
+  double angle = rotation_angle;
+  Dwg_Object_Object *def = underlay_prep (
+      blkhdr, DWG_TYPE_DGNDEFINITION, filename, ins_pt, scale_factor, &angle);
+  if (!def)
+    return NULL;
+  {
+    Dwg_Data *dwg = def->dwg;
+    REQUIRE_CLASS ("DGNUNDERLAY");
+  }
+  {
+    API_ADD_ENTITY (DGNUNDERLAY);
+    underlay_init (dwg, obj, _obj, def, ins_pt, scale_factor, angle);
+    return _obj;
+  }
+}
+
+/* Not in VBA. AttachExternalReference-like, ObjectARX:
+     AcDbDwfReference::setDefinitionId, setPosition (ins_pt),
+     setScaleFactors (scale_factor), setRotation (rotation_angle).
+   Searches all DWFDEFINITION's for filename, if not found creates a new one
+   for the Model sheet. r2000+ */
+EXPORT Dwg_Entity_DWFUNDERLAY *
+dwg_add_DWFUNDERLAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                     const char *restrict filename,
+                     const dwg_point_3d *restrict ins_pt,
+                     const double scale_factor, const double rotation_angle)
+{
+  double angle = rotation_angle;
+  Dwg_Object_Object *def = underlay_prep (
+      blkhdr, DWG_TYPE_DWFDEFINITION, filename, ins_pt, scale_factor, &angle);
+  if (!def)
+    return NULL;
+  {
+    Dwg_Data *dwg = def->dwg;
+    REQUIRE_CLASS ("DWFUNDERLAY");
+  }
+  {
+    API_ADD_ENTITY (DWFUNDERLAY);
+    underlay_init (dwg, obj, _obj, def, ins_pt, scale_factor, angle);
+    return _obj;
+  }
+}
+
+/* VBA: Block.GetExtensionDictionary.AddObject ("ACAD_SORTENTS",
+     "AcDbSortentsTable")
+   ObjectARX: AcDbBlockTableRecord::getSortentsTable (pSortents, kForWrite,
+     true)
+   Returns the ACAD_SORTENTS draw order table of the block's extension
+   dictionary, creating the extension dictionary and the empty table if
+   missing. r2000+ */
+EXPORT Dwg_Object_SORTENTSTABLE *
+dwg_add_SORTENTSTABLE (Dwg_Object_BLOCK_HEADER *restrict blkhdr)
+{
+  int err;
+  Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+  Dwg_Data *dwg;
+  Dwg_Object_Object *hdroo;
+  Dwg_Object_DICTIONARY *_xdic = NULL;
+  BITCODE_RLL hdrhdl, xdichdl;
+
+  if (!hdr || err || hdr->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    {
+      LOG_ERROR ("dwg_add_SORTENTSTABLE: no BLOCK_HEADER");
       return NULL;
-    _obj->definition_id = dwg_add_handleref (dwg, 5, def->handle.value, obj);
-    ADD_CHECK_3DPOINT (ins_pt);
-    _obj->ins_pt.x = ins_pt->x;
-    _obj->ins_pt.y = ins_pt->y;
-    _obj->ins_pt.z = ins_pt->z;
-    _obj->angle = rotation_angle;
-    ADD_CHECK_ANGLE (_obj->angle);
-    ADD_CHECK_DOUBLE (scale_factor);
-    _obj->scale.x = scale_factor;
-    _obj->scale.y = scale_factor;
-    _obj->scale.z = 1.0;
-    _obj->contrast = 100;
+    }
+  dwg = hdr->parent;
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid object %s <r2000", "SORTENTSTABLE");
+      return NULL;
+    }
+  hdroo = hdr->tio.object;
+  hdrhdl = hdr->handle.value;
+  if (hdroo->xdicobjhandle && hdroo->xdicobjhandle->absolute_ref)
+    {
+      Dwg_Object *xdic = dwg_ref_object (dwg, hdroo->xdicobjhandle);
+      if (xdic && xdic->fixedtype == DWG_TYPE_DICTIONARY)
+        {
+          BITCODE_H ref = dwg_find_dicthandle (dwg, hdroo->xdicobjhandle,
+                                               "ACAD_SORTENTS");
+          Dwg_Object *o = ref ? dwg_ref_object (dwg, ref) : NULL;
+          if (o && o->fixedtype == DWG_TYPE_SORTENTSTABLE)
+            return o->tio.object->tio.SORTENTSTABLE;
+          _xdic = xdic->tio.object->tio.DICTIONARY;
+        }
+    }
+  REQUIRE_CLASS ("SORTENTSTABLE");
+  if (!_xdic)
+    {
+      Dwg_Object *xdic;
+      // may realloc dwg->object[]
+      _xdic = dwg_add_DICTIONARY (dwg, NULL, NULL, 0);
+      xdic = _xdic ? dwg_obj_generic_to_object (_xdic, &err) : NULL;
+      if (!xdic)
+        return NULL;
+      xdic->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, hdrhdl, xdic);
+      _xdic->is_hardowner = 1;
+      hdroo->xdicobjhandle
+          = dwg_add_handleref (dwg, 3, xdic->handle.value, NULL);
+      hdroo->is_xdic_missing = 0;
+    }
+  xdichdl = dwg_obj_generic_handlevalue (_xdic);
+  {
+    API_ADD_OBJECT (SORTENTSTABLE);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, xdichdl, obj);
+    add_obj_reactor (obj->tio.object, xdichdl);
+    _obj->block_owner = dwg_add_handleref (dwg, 4, hdrhdl, NULL);
+    dwg_add_DICTIONARY_item (_xdic, "ACAD_SORTENTS", obj->handle.value);
+    return _obj;
+  }
+}
+
+typedef struct _sortents_item
+{
+  BITCODE_RLL handle;
+  BITCODE_RLL key;
+  int moved;
+} sortents_item;
+
+static int
+sortents_key_cmp (const void *a, const void *b)
+{
+  const sortents_item *x = (const sortents_item *)a;
+  const sortents_item *y = (const sortents_item *)b;
+  return x->key < y->key ? -1 : x->key > y->key ? 1 : 0;
+}
+
+static int
+sortents_handle_cmp (const void *a, const void *b)
+{
+  const BITCODE_RLL x = *(const BITCODE_RLL *)a;
+  const BITCODE_RLL y = *(const BITCODE_RLL *)b;
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
+/* The draw order is by the sort handle, which is the entity handle unless
+   overridden in the table. Moves the entities to the top (drawn last) or
+   to the bottom (drawn first), keeping their relative order, and stores
+   the new permutation of the entity handles. */
+static int
+sortents_move (Dwg_Object_SORTENTSTABLE *restrict table, const BITCODE_BL num,
+               const Dwg_Object **entities, const int to_top)
+{
+  int err;
+  Dwg_Object *tbl = dwg_obj_generic_to_object (table, &err);
+  Dwg_Data *dwg;
+  Dwg_Object *blk, *o;
+  sortents_item *items;
+  BITCODE_RLL *order, *keys;
+  BITCODE_BL n = 0, i, j, k, num_moved = 0, num_ents = 0;
+
+  if (!tbl || err)
+    return DWG_ERR_INVALIDTYPE;
+  if (!num)
+    return 0;
+  if (!entities)
+    return DWG_ERR_INVALIDHANDLE;
+  dwg = tbl->parent;
+  blk = table->block_owner ? dwg_ref_object (dwg, table->block_owner) : NULL;
+  if (!blk || blk->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    {
+      LOG_ERROR ("SORTENTSTABLE: no block_owner");
+      return DWG_ERR_INVALIDHANDLE;
+    }
+  for (o = get_first_owned_entity (blk); o; o = get_next_owned_entity (blk, o))
+    n++;
+  if (!n)
+    return DWG_ERR_INVALIDHANDLE;
+  items = (sortents_item *)calloc (n, sizeof (sortents_item));
+  order = (BITCODE_RLL *)calloc (n, sizeof (BITCODE_RLL));
+  keys = (BITCODE_RLL *)calloc (n, sizeof (BITCODE_RLL));
+  if (!items || !order || !keys)
+    {
+      free (items);
+      free (order);
+      free (keys);
+      return DWG_ERR_OUTOFMEM;
+    }
+  i = 0;
+  for (o = get_first_owned_entity (blk); o && i < n;
+       o = get_next_owned_entity (blk, o), i++)
+    {
+      items[i].handle = items[i].key = keys[i] = o->handle.value;
+      for (j = 0; j < table->num_ents; j++)
+        if (table->ents && table->sort_ents && table->ents[j]
+            && table->sort_ents[j]
+            && table->ents[j]->absolute_ref == o->handle.value)
+          {
+            items[i].key = table->sort_ents[j]->absolute_ref;
+            break;
+          }
+      for (k = 0; k < num; k++)
+        if (entities[k] && entities[k]->handle.value == o->handle.value)
+          {
+            items[i].moved = 1;
+            num_moved++;
+            break;
+          }
+    }
+  n = i;
+  if (num_moved != num)
+    {
+      LOG_ERROR ("SORTENTSTABLE: %u of %u entities not in the block",
+                 (unsigned)(num - num_moved), (unsigned)num);
+      free (items);
+      free (order);
+      free (keys);
+      return DWG_ERR_INVALIDHANDLE;
+    }
+  // the current draw order, and the new one
+  qsort (items, n, sizeof (sortents_item), sortents_key_cmp);
+  qsort (keys, n, sizeof (BITCODE_RLL), sortents_handle_cmp);
+  k = 0;
+  for (j = 0; j < 2; j++)
+    for (i = 0; i < n; i++)
+      if (items[i].moved == (to_top ? (int)j : (int)!j))
+        order[k++] = items[i].handle;
+  // the new table: only the entities not sorted by their own handle
+  for (i = 0; i < n; i++)
+    if (order[i] != keys[i])
+      num_ents++;
+  for (j = 0; j < table->num_ents; j++)
+    {
+      if (table->ents && table->ents[j]
+          && !table->ents[j]->handleref.is_global)
+        free (table->ents[j]);
+      if (table->sort_ents && table->sort_ents[j]
+          && !table->sort_ents[j]->handleref.is_global)
+        free (table->sort_ents[j]);
+    }
+  free (table->ents);
+  free (table->sort_ents);
+  table->ents = table->sort_ents = NULL;
+  table->num_ents = 0;
+  if (num_ents)
+    {
+      table->ents = (BITCODE_H *)calloc (num_ents, sizeof (BITCODE_H));
+      table->sort_ents = (BITCODE_H *)calloc (num_ents, sizeof (BITCODE_H));
+      if (!table->ents || !table->sort_ents)
+        {
+          free (table->ents);
+          free (table->sort_ents);
+          table->ents = table->sort_ents = NULL;
+          free (items);
+          free (order);
+          free (keys);
+          return DWG_ERR_OUTOFMEM;
+        }
+      for (i = 0, j = 0; i < n; i++)
+        if (order[i] != keys[i])
+          {
+            table->ents[j] = dwg_add_handleref (dwg, 4, order[i], NULL);
+            table->sort_ents[j] = dwg_add_handleref (dwg, 0, keys[i], NULL);
+            j++;
+          }
+      table->num_ents = num_ents;
+    }
+  free (items);
+  free (order);
+  free (keys);
+  return 0;
+}
+
+/* VBA: SortentsTable.MoveToTop (Objects)
+   ObjectARX: AcDbSortentsTable::moveToTop (ar)
+   Draws the entities of the table's block last, keeping their relative
+   order. Returns 0 or an error. */
+EXPORT int
+dwg_SORTENTSTABLE_moveToTop (Dwg_Object_SORTENTSTABLE *restrict table,
+                             const BITCODE_BL num, const Dwg_Object **entities)
+{
+  return sortents_move (table, num, entities, 1);
+}
+
+/* VBA: SortentsTable.MoveToBottom (Objects)
+   ObjectARX: AcDbSortentsTable::moveToBottom (ar)
+   Draws the entities of the table's block first, keeping their relative
+   order. Returns 0 or an error. */
+EXPORT int
+dwg_SORTENTSTABLE_moveToBottom (Dwg_Object_SORTENTSTABLE *restrict table,
+                                const BITCODE_BL num,
+                                const Dwg_Object **entities)
+{
+  return sortents_move (table, num, entities, 0);
+}
+
+/* The NOD dictionary, created if missing. Sets *dict and returns its
+   handle, or 0. May realloc dwg->object[]. */
+static BITCODE_RLL
+nod_dictionary (Dwg_Data *restrict dwg, const char *restrict name,
+                Dwg_Object_DICTIONARY **restrict dictp)
+{
+  BITCODE_H dictref = dwg_find_dictionary (dwg, name);
+  Dwg_Object *dict;
+  if (!dictref)
+    {
+      dwg_add_DICTIONARY (dwg, name, NULL, UINT64_C (0));
+      dictref = dwg_find_dictionary (dwg, name);
+    }
+  dict = dictref ? dwg_ref_object (dwg, dictref) : NULL;
+  if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
+    {
+      LOG_ERROR ("No %s dictionary", name);
+      return 0;
+    }
+  *dictp = dict->tio.object->tio.DICTIONARY;
+  return dict->handle.value;
+}
+
+/* The existing named item of the dictionary of this type, or NULL. */
+static Dwg_Object *
+dictionary_named_item (Dwg_Data *restrict dwg,
+                       const Dwg_Object_DICTIONARY *restrict _dict,
+                       const char *restrict name, const Dwg_Object_Type type)
+{
+  BITCODE_BL i;
+  for (i = 0; _dict->texts && _dict->itemhandles && i < _dict->numitems; i++)
+    if (_dict->texts[i] && _dict->itemhandles[i]
+        && bit_eq_T (_dict->texts[i], name))
+      {
+        Dwg_Object *o = dwg_ref_object (dwg, _dict->itemhandles[i]);
+        if (o && o->fixedtype == type)
+          return o;
+      }
+  return NULL;
+}
+
+/* ObjectARX: AcDbAnnotationScale::setName (name),
+     setPaperUnits (paper_units), setDrawingUnits (drawing_units),
+     AcDbObjectContextCollection::addContext (scale)
+   Adds the annotation scale paper_units:drawing_units to the NOD
+   ACAD_SCALELIST dictionary, with the next free "A0".."Z9" key.
+   An existing scale of that name is returned. r2000+ */
+EXPORT Dwg_Object_SCALE *
+dwg_add_SCALE (Dwg_Data *restrict dwg, const char *restrict name,
+               const double paper_units, const double drawing_units)
+{
+  Dwg_Object_DICTIONARY *_dict = NULL;
+  Dwg_Object *found;
+  BITCODE_RLL dicthdl;
+  BITCODE_BL n;
+  char key[16];
+
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid object %s <r2000", "SCALE");
+      return NULL;
+    }
+  if (isnan (paper_units) || isnan (drawing_units) || paper_units <= 0.0
+      || drawing_units <= 0.0)
+    {
+      LOG_ERROR ("Invalid SCALE units %f:%f", paper_units, drawing_units);
+      return NULL;
+    }
+  REQUIRE_CLASS ("SCALE");
+  dicthdl = nod_dictionary (dwg, "ACAD_SCALELIST", &_dict);
+  if (!dicthdl)
+    return NULL;
+  // the SCALE name is unique, not the key
+  for (n = 0; _dict->itemhandles && n < _dict->numitems; n++)
+    {
+      Dwg_Object *o = dwg_ref_object (dwg, _dict->itemhandles[n]);
+      if (o && o->fixedtype == DWG_TYPE_SCALE
+          && bit_eq_T (o->tio.object->tio.SCALE->name, name))
+        {
+          LOG_TRACE ("SCALE %s already exists\n", name);
+          return o->tio.object->tio.SCALE;
+        }
+    }
+  for (n = _dict->numitems;; n++)
+    {
+      if (n < 260)
+        snprintf (key, sizeof (key), "%c%u", 'A' + (int)(n / 10),
+                  (unsigned)(n % 10));
+      else
+        snprintf (key, sizeof (key), "Z%u", (unsigned)n);
+      found = dictionary_named_item (dwg, _dict, key, DWG_TYPE_SCALE);
+      if (!found)
+        break;
+    }
+  {
+    API_ADD_OBJECT (SCALE);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, dicthdl, obj);
+    add_obj_reactor (obj->tio.object, dicthdl);
+    _obj->flag = 0;
+    _obj->name = dwg_add_u8_input (dwg, name);
+    _obj->paper_units = paper_units;
+    _obj->drawing_units = drawing_units;
+    _obj->is_unit_scale = paper_units == drawing_units ? 1 : 0;
+    dwg_add_DICTIONARY_item (_dict, key, obj->handle.value);
+    return _obj;
+  }
+}
+
+/* A CMC color: method 0xc2 RGB, 0xc3 ACI index, 0xc8 None, 0xc0 ByLayer */
+static void
+visualstyle_color (Dwg_Color *restrict color, const BITCODE_BS index,
+                   const BITCODE_RC method, const BITCODE_BL rgb)
+{
+  color->index = index;
+  color->method = (Dwg_Color_Method)method;
+  color->rgb = ((BITCODE_BL)method << 24) | (rgb & 0x00ffffff);
+}
+
+/* VBA: Dictionaries("ACAD_VISUALSTYLE").AddObject (Name, "AcDbVisualStyle")
+   ObjectARX: AcDbVisualStyle::setDescription (name), setType (type)
+   Adds it to the NOD ACAD_VISUALSTYLE dictionary, with the properties of
+   the AutoCAD Flat style. type: AcGiVisualStyle::Type 0-32, kCustom = 10.
+   An existing style of that name is returned. r2000+ */
+EXPORT Dwg_Object_VISUALSTYLE *
+dwg_add_VISUALSTYLE (Dwg_Data *restrict dwg, const char *restrict name,
+                     const int type)
+{
+  Dwg_Object_DICTIONARY *_dict = NULL;
+  Dwg_Object *found;
+  BITCODE_RLL dicthdl;
+  int pre2010;
+
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid object %s <r2000", "VISUALSTYLE");
+      return NULL;
+    }
+  if (type < 0 || type > 32)
+    {
+      LOG_ERROR ("Invalid VISUALSTYLE type %d", type);
+      return NULL;
+    }
+  pre2010 = dwg->header.version < R_2010;
+  REQUIRE_CLASS ("VISUALSTYLE");
+  dicthdl = nod_dictionary (dwg, "ACAD_VISUALSTYLE", &_dict);
+  if (!dicthdl)
+    return NULL;
+  if (!dwg->header_vars.DICTIONARY_VISUALSTYLE
+      || !dwg->header_vars.DICTIONARY_VISUALSTYLE->absolute_ref)
+    dwg->header_vars.DICTIONARY_VISUALSTYLE
+        = dwg_add_handleref (dwg, 5, dicthdl, NULL);
+  found = dictionary_named_item (dwg, _dict, name, DWG_TYPE_VISUALSTYLE);
+  if (found)
+    {
+      LOG_TRACE ("VISUALSTYLE %s already exists\n", name);
+      return found->tio.object->tio.VISUALSTYLE;
+    }
+  {
+    API_ADD_OBJECT (VISUALSTYLE);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, dicthdl, obj);
+    add_obj_reactor (obj->tio.object, dicthdl);
+    dwg_add_DICTIONARY_item (_dict, name, obj->handle.value);
+    _obj->description = dwg_add_u8_input (dwg, name);
+    _obj->style_type = (BITCODE_BL)type;
+    _obj->ext_lighting_model = 2;
+    _obj->internal_only = 0;
+    _obj->face_lighting_model = 2;   // Phong
+    _obj->face_lighting_quality = 1; // per face
+    _obj->face_color_mode = 1;       // object color
+    _obj->face_modifier = 2;         // specular
+    // before r2010 the disabled modifier values are negative
+    _obj->face_opacity = pre2010 ? -0.6 : 0.6;
+    _obj->face_specular = 30.0;
+    visualstyle_color (&_obj->face_mono_color, 7, 0xc2, 0xffffff);
+    _obj->edge_model = 0;
+    _obj->edge_style = 0;
+    visualstyle_color (&_obj->edge_intersection_color, 7, 0xc3, 7);
+    visualstyle_color (&_obj->edge_obscured_color, pre2010 ? 257 : 0, 0xc8, 0);
+    _obj->edge_obscured_ltype = 1;
+    _obj->edge_intersection_ltype = 1;
+    _obj->edge_crease_angle = 1.0;
+    _obj->edge_modifier = 8;
+    visualstyle_color (&_obj->edge_color, 7, 0xc3, 7);
+    _obj->edge_opacity = 1.0;
+    _obj->edge_width = 1;
+    _obj->edge_overhang = 6;
+    _obj->edge_jitter = 2;
+    visualstyle_color (&_obj->edge_silhouette_color, 7, 0xc3, 7);
+    _obj->edge_silhouette_width = 5;
+    _obj->display_settings = 13;
+    // r2010+: all properties are set
+    _obj->face_lighting_model_int = 1;
+    _obj->face_lighting_quality_int = 1;
+    _obj->face_color_mode_int = 1;
+    _obj->face_modifier_int = 1;
+    _obj->face_opacity_int = 1;
+    _obj->face_specular_int = 1;
+    _obj->face_mono_color_int = 1;
+    _obj->edge_model_int = 1;
+    _obj->edge_style_int = 1;
+    _obj->edge_intersection_color_int = 1;
+    _obj->edge_obscured_color_int = 1;
+    _obj->edge_obscured_ltype_int = 1;
+    _obj->edge_intersection_ltype_int = 1;
+    _obj->edge_crease_angle_int = 1;
+    _obj->edge_modifier_int = 1;
+    _obj->edge_color_int = 1;
+    _obj->edge_opacity_int = 1;
+    _obj->edge_width_int = 1;
+    _obj->edge_overhang_int = 1;
+    _obj->edge_jitter_int = 1;
+    _obj->edge_silhouette_color_int = 1;
+    _obj->edge_silhouette_width_int = 1;
+    _obj->edge_halo_gap_int = 1;
+    _obj->edge_isolines_int = 1;
+    _obj->edge_do_hide_precision_int = 1;
+    _obj->display_settings_int = 1;
+    _obj->display_brightness_int = 1;
+    _obj->display_shadow_type_int = 1;
+    // r2013+ properties
+    _obj->num_props = 58;
+    _obj->b_prop1d = 1;
+    _obj->b_prop1e = 1;
+    _obj->bl_prop25 = 50;
+    _obj->bd_prop27 = 1.0;
+    visualstyle_color (&_obj->c_prop29, 0, 0xc2, 0);
+    _obj->bl_prop2a = 50;
+    _obj->bl_prop2b = 3;
+    visualstyle_color (&_obj->c_prop2c, 5, 0xc2, 0xff);
+    _obj->bl_prop2e = 50;
+    _obj->bl_prop2f = 50;
+    _obj->bl_prop30 = 50;
+    _obj->bl_prop32 = 50;
+    visualstyle_color (&_obj->c_prop33, 0, 0xc0, 0);
+    _obj->bd_prop34 = 1.0;
+    _obj->edge_wiggle = 2;
+    // only r2010+, as in the spec and free
+    if (dwg->header.from_version >= R_2010b)
+      _obj->strokes = dwg_add_u8_input (dwg, "strokes_ogs.tif");
+    _obj->bd_prop38 = 1.0;
+    _obj->bd_prop39 = 1.0;
+    _obj->b_prop1c_int = _obj->b_prop1d_int = _obj->b_prop1e_int = 1;
+    _obj->b_prop1f_int = _obj->b_prop20_int = _obj->b_prop21_int = 1;
+    _obj->b_prop22_int = _obj->b_prop23_int = _obj->b_prop24_int = 1;
+    _obj->bl_prop25_int = _obj->bd_prop26_int = _obj->bd_prop27_int = 1;
+    _obj->bl_prop28_int = _obj->c_prop29_int = _obj->bl_prop2a_int = 1;
+    _obj->bl_prop2b_int = _obj->c_prop2c_int = _obj->b_prop2d_int = 1;
+    _obj->bl_prop2e_int = _obj->bl_prop2f_int = _obj->bl_prop30_int = 1;
+    _obj->b_prop31_int = _obj->bl_prop32_int = _obj->edge_wiggle_int = 1;
+    _obj->strokes_int = _obj->b_prop37_int = _obj->bd_prop38_int = 1;
+    _obj->bd_prop39_int = 1;
     return _obj;
   }
 }
@@ -37570,12 +38396,137 @@ dwg_add_SPATIAL_INDEX (Dwg_Data *restrict dwg /* ... */)
 }
 
 // LEADEROBJECTCONTEXTDATA
-// LIGHT
 // LIGHTLIST
 // LINEARPARAMETERENTITY
 // LOFTEDSURFACE
 // MENTALRAYRENDERSETTINGS
-// MESH (needed)
+
+/* ObjectARX: AcDbSubDMesh::setSubDMesh (const AcGePoint3dArray &vertexArray,
+                                         const AcArray<Adesk::Int32>
+                                           &faceArray,
+                                         int subDLevel)
+   faces is the face list of num_faces numbers: each face its vertex count,
+   followed by its vertex indices. Adds the unique edges, without creases,
+   as AutoCAD does. */
+EXPORT Dwg_Entity_MESH *
+dwg_add_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+              const unsigned num_vertex, const dwg_point_3d *restrict vertex,
+              const unsigned num_faces, const BITCODE_BL *restrict faces,
+              const unsigned subdiv_level)
+{
+  BITCODE_BL i, j, num_edges = 0;
+  BITCODE_BL *first, *next;
+  Dwg_MESH_edge *edges;
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = hdr && !err ? hdr->parent : NULL;
+    if (!dwg)
+      return NULL;
+    if (dwg->header.version < R_13b1)
+      {
+        LOG_ERROR ("Invalid entity %s <r13", "MESH");
+        return NULL;
+      }
+    if (num_vertex < 3 || num_faces < 4)
+      {
+        LOG_ERROR ("Invalid MESH: %u vertices, face list of %u", num_vertex,
+                   num_faces);
+        return NULL;
+      }
+    for (i = 0; i < num_vertex; i++)
+      {
+        ADD_CHECK_3DPOINT ((&vertex[i]));
+      }
+    // validate the face list
+    for (i = 0; i < num_faces; i += faces[i] + 1)
+      {
+        if (faces[i] < 3 || faces[i] >= num_faces - i)
+          {
+            LOG_ERROR ("Invalid MESH face list at %u", (unsigned)i);
+            return NULL;
+          }
+        for (j = 1; j <= faces[i]; j++)
+          if (faces[i + j] >= num_vertex)
+            {
+              LOG_ERROR ("Invalid MESH vertex index %u at %u",
+                         (unsigned)faces[i + j], (unsigned)(i + j));
+              return NULL;
+            }
+      }
+    REQUIRE_CLASS ("MESH");
+  }
+  /* The unique edges in the order of their first face, lower index first.
+     Each vertex links its edges starting with it. At most one per face
+     list number. */
+  edges = (Dwg_MESH_edge *)calloc (num_faces, sizeof (Dwg_MESH_edge));
+  first = (BITCODE_BL *)malloc (num_vertex * sizeof (BITCODE_BL));
+  next = (BITCODE_BL *)malloc (num_faces * sizeof (BITCODE_BL));
+  if (!edges || !first || !next)
+    {
+      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      free (edges);
+      free (first);
+      free (next);
+      return NULL;
+    }
+  memset (first, 0xff, num_vertex * sizeof (BITCODE_BL));
+  for (i = 0; i < num_faces; i += faces[i] + 1)
+    for (j = 1; j <= faces[i]; j++)
+      {
+        BITCODE_BL a = faces[i + j];
+        BITCODE_BL b = faces[i + (j == faces[i] ? 1 : j + 1)];
+        BITCODE_BL e;
+        if (a > b)
+          {
+            BITCODE_BL t = a;
+            a = b;
+            b = t;
+          }
+        for (e = first[a]; e != (BITCODE_BL)-1; e = next[e])
+          if (edges[e].idxto == b)
+            break;
+        if (e != (BITCODE_BL)-1 || a == b)
+          continue;
+        edges[num_edges].idxfrom = a;
+        edges[num_edges].idxto = b;
+        next[num_edges] = first[a];
+        first[a] = num_edges;
+        num_edges++;
+      }
+  free (first);
+  free (next);
+  {
+    API_ADD_ENTITY (MESH);
+    _obj->dlevel = 2;
+    // DXF 91: the subdivision level
+    _obj->num_subdiv_vertex = subdiv_level;
+    _obj->num_vertex = num_vertex;
+    _obj->vertex
+        = (BITCODE_3DPOINT *)malloc (num_vertex * sizeof (BITCODE_3DPOINT));
+    _obj->num_faces = num_faces;
+    _obj->faces = (BITCODE_BL *)malloc (num_faces * sizeof (BITCODE_BL));
+    _obj->crease = (BITCODE_BD *)calloc (num_edges, sizeof (BITCODE_BD));
+    if (!_obj->vertex || !_obj->faces || !_obj->crease)
+      {
+        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        free (edges);
+        API_UNADD_ENTITY;
+        return NULL;
+      }
+    assert (sizeof (BITCODE_3DPOINT) == sizeof (dwg_point_3d));
+    memcpy (_obj->vertex, vertex, num_vertex * sizeof (BITCODE_3DPOINT));
+    memcpy (_obj->faces, faces, num_faces * sizeof (BITCODE_BL));
+    _obj->num_edges = num_edges;
+    // allocated for num_faces, at least num_edges
+    _obj->edges = edges;
+    for (i = 0; i < num_edges; i++)
+      _obj->edges[i].parent = _obj;
+    _obj->num_crease = num_edges;
+    return _obj;
+  }
+}
+
 // MLEADEROBJECTCONTEXTDATA
 
 /* Before r2010 the MLEADER class_version 2 is stored as EED 1070 of the
@@ -37985,10 +38936,7 @@ dwg_add_MULTILEADER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 // REVOLVEDSURFACE
 // ROTATIONPARAMETERENTITY
 // RTEXT
-// SCALE (needed)
 // SECTIONVIEWSTYLE
-// SORTENTSTABLE
-// SUN
 // SUNSTUDY
 // SWEPTSURFACE
 // TABLECONTENT
@@ -41553,15 +42501,126 @@ dwg_add_TABLE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 // VISUALSTYLE
 // WIPEOUT
 
-// just for testing dwg_type_dxfname()
+/* ObjectARX: AcDbWipeoutVariables, the NOD ACAD_WIPEOUT_VARS.
+   Returns the existing one, or creates it with the frames shown, as the
+   WIPEOUT command does. */
 EXPORT Dwg_Object_WIPEOUTVARIABLES *
-dwg_add_WIPEOUTVARIABLES (Dwg_Data *dwg /* ... */)
+dwg_add_WIPEOUTVARIABLES (Dwg_Data *dwg)
 {
+  Dwg_Object_Ref *ref = dwg_find_dictionary (dwg, "ACAD_WIPEOUT_VARS");
+  Dwg_Object *vars = ref ? dwg_ref_object (dwg, ref) : NULL;
+  if (vars && vars->fixedtype == DWG_TYPE_WIPEOUTVARIABLES)
+    return vars->tio.object->tio.WIPEOUTVARIABLES;
   {
     REQUIRE_CLASS ("WIPEOUTVARIABLES");
   }
   {
+    Dwg_Object *nod;
     API_ADD_OBJECT (WIPEOUTVARIABLES);
+    _obj->display_frame = 1;
+    nod = dwg_get_first_object (dwg, DWG_TYPE_DICTIONARY);
+    if (nod)
+      {
+        dwg_add_DICTIONARY_item (nod->tio.object->tio.DICTIONARY,
+                                 "ACAD_WIPEOUT_VARS", obj->handle.value);
+        obj->tio.object->ownerhandle
+            = dwg_add_handleref (dwg, 4, nod->handle.value, obj);
+        add_obj_reactor (obj->tio.object, nod->handle.value);
+      }
+    return _obj;
+  }
+}
+
+/* ObjectARX: AcDbWipeout::setFrom (const AcGePoint2dArray &points,
+                                    const AcGeVector3d &normal)
+   As the WIPEOUT command: a polygonal boundary of num_pts WCS points in the
+   XY plane, always closed. A last point equal to the first is dropped. Its
+   unit image covers the square of the bounding box size at the lower left
+   corner.
+   Also creates the NOD ACAD_WIPEOUT_VARS, if missing. */
+EXPORT Dwg_Entity_WIPEOUT *
+dwg_add_WIPEOUT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                 const unsigned num_pts, const dwg_point_2d *restrict pts)
+{
+  Dwg_Data *_dwg;
+  double minx, miny, maxx, maxy, size;
+  unsigned i, num;
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = _dwg = hdr && !err ? hdr->parent : NULL;
+    if (!dwg)
+      return NULL;
+    if (dwg->header.version < R_13b1)
+      {
+        LOG_ERROR ("Invalid entity %s <r13", "WIPEOUT");
+        return NULL;
+      }
+    // the closing point is implicit
+    num = num_pts;
+    if (num > 1 && pts[0].x == pts[num - 1].x && pts[0].y == pts[num - 1].y)
+      num--;
+    if (num < 3)
+      {
+        LOG_ERROR ("Invalid WIPEOUT: needs at least 3 boundary points");
+        return NULL;
+      }
+    minx = maxx = pts[0].x;
+    miny = maxy = pts[0].y;
+    for (i = 0; i < num; i++)
+      {
+        ADD_CHECK_2DPOINT ((&pts[i]));
+        if (pts[i].x < minx)
+          minx = pts[i].x;
+        if (pts[i].x > maxx)
+          maxx = pts[i].x;
+        if (pts[i].y < miny)
+          miny = pts[i].y;
+        if (pts[i].y > maxy)
+          maxy = pts[i].y;
+      }
+    size = maxx - minx > maxy - miny ? maxx - minx : maxy - miny;
+    if (size <= 0.0)
+      {
+        LOG_ERROR ("Invalid WIPEOUT: empty boundary");
+        return NULL;
+      }
+    REQUIRE_CLASS ("WIPEOUT");
+  }
+  // the object first: r2000 entities without links have the next entity at
+  // the next handle.
+  dwg_add_WIPEOUTVARIABLES (_dwg);
+  {
+    API_ADD_ENTITY (WIPEOUT);
+    _obj->clip_verts = (BITCODE_2RD *)malloc (num * sizeof (BITCODE_2RD));
+    if (!_obj->clip_verts)
+      {
+        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        API_UNADD_ENTITY;
+        return NULL;
+      }
+    _obj->origin.x = minx;
+    _obj->origin.y = miny;
+    _obj->uvec.x = size;
+    _obj->vvec.y = size;
+    _obj->image_size.x = 1.0;
+    _obj->image_size.y = 1.0;
+    // show, show unaligned, clip
+    _obj->display_props = 7;
+    _obj->clipping = 1;
+    _obj->brightness = 50;
+    _obj->contrast = 50;
+    _obj->clip_boundary_type = 2; // polygon
+    /* In pixel coords of the 1x1 image: the rows go down from the top.
+       The DWG keeps the polygon open, the DXF of AutoCAD closes it. */
+    _obj->num_clip_verts = num;
+    for (i = 0; i < num; i++)
+      {
+        _obj->clip_verts[i].x = (pts[i].x - minx) / size - 0.5;
+        _obj->clip_verts[i].y = 0.5 - (pts[i].y - miny) / size;
+      }
+    _obj->imagedef = dwg_add_handleref (dwg, 5, 0, NULL);
+    _obj->imagedefreactor = dwg_add_handleref (dwg, 3, 0, NULL);
     return _obj;
   }
 }
@@ -41676,6 +42735,294 @@ dwg_add_SECTIONOBJECT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
           }
       }
     // the new refs have no ref->obj yet: resolve them before writing
+    dwg->dirty_refs = 1;
+    return _obj;
+  }
+}
+
+/* ObjectARX: AcDbLight::AcDbLight (); setName (name);
+     setLightType (light_type); setPosition (position);
+     setTargetLocation (target); setIntensity (intensity);
+     setHotspotAndFalloff (hotspot_angle, falloff_angle);
+     setLightColor (7); setOn (true)
+   light_type: 1 distant, 2 point, 3 spot, 10 web (AcGiDrawable::kWebLight).
+   The angles are in radians. With the photometric LIGHTINGUNITS 2 it also
+   gets the default photometric data. */
+EXPORT Dwg_Entity_LIGHT *
+dwg_add_LIGHT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+               const char *restrict name, const BITCODE_BL light_type,
+               const dwg_point_3d *restrict position,
+               const dwg_point_3d *restrict target, const double intensity,
+               const double hotspot_angle, const double falloff_angle)
+{
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = hdr && !err ? hdr->parent : NULL;
+    if (!dwg)
+      return NULL;
+    if (light_type < LIGHT_TYPE_DISTANT
+        || (light_type > LIGHT_TYPE_SPOT && light_type != 10))
+      {
+        LOG_ERROR ("Invalid LIGHT type %u", (unsigned)light_type);
+        return NULL;
+      }
+    REQUIRE_CLASS ("LIGHT");
+  }
+  {
+    BITCODE_T lightingunits;
+    API_ADD_ENTITY (LIGHT);
+    _obj->class_version = 1;
+    _obj->name = dwg_add_u8_input (dwg, name);
+    _obj->type = light_type;
+    _obj->status = 1;
+    _obj->light_color.index = 7;
+    _obj->light_color.rgb = 0xc2ffffff;
+    _obj->light_color.method = DWG_COLOR_METHOD_ACI;
+    _obj->intensity = intensity;
+    _obj->position.x = position->x;
+    _obj->position.y = position->y;
+    _obj->position.z = position->z;
+    _obj->target.x = target->x;
+    _obj->target.y = target->y;
+    _obj->target.z = target->z;
+    _obj->attenuation_start_limit = 1.0;
+    _obj->attenuation_end_limit = 10.0;
+    _obj->hotspot_angle = hotspot_angle;
+    _obj->falloff_angle = falloff_angle;
+    _obj->cast_shadows = 1;
+    _obj->shadow_map_size = 256;
+    _obj->shadow_map_softness = 1;
+    // The decoder takes is_photometric from the dictvar LIGHTINGUNITS
+    lightingunits = dwg_variable_dict (dwg, "LIGHTINGUNITS");
+    if (bit_eq_T (lightingunits, "2"))
+      {
+        _obj->is_photometric = 1;
+        _obj->has_photometric_data = 1;
+        _obj->webfile = dwg_add_u8_input (dwg, "");
+        _obj->physical_intensity = 1500.0;
+        _obj->illuminance_dist = 1.0;
+        _obj->lamp_color_temp = 3600.0;
+        _obj->lamp_color_rgb = 0xffffff;
+        _obj->extlight_length = 1.0;
+        _obj->extlight_width = 1.0;
+        _obj->extlight_radius = 1.0;
+      }
+    return _obj;
+  }
+}
+
+/* ObjectARX: AcDbSun::AcDbSun (); setOn (is_on);
+     setDateTime (julian_day, msecs); setIntensity (intensity);
+     setShadowOn (true); then the setSun (sun_id, sun) of the owner:
+     AcDbViewportTableRecord, AcDbViewTableRecord or AcDbViewport.
+   vp is a VPORT, VIEW or VIEWPORT, or NULL for the *Active VPORT. The owner
+   references its SUN since r2007. The date is the julian day, the time the
+   msecs since midnight. An existing SUN of vp is updated, not replaced. */
+EXPORT Dwg_Object_SUN *
+dwg_add_SUN (Dwg_Data *restrict dwg, Dwg_Object *restrict vp, const int is_on,
+             const BITCODE_BL julian_day, const BITCODE_BL msecs,
+             const double intensity)
+{
+  BITCODE_H *sunp;
+  BITCODE_RLL vphdl;
+  Dwg_Object_SUN *_sun = NULL;
+  if (!vp)
+    {
+      BITCODE_H ref = dwg_find_tablehandle_silent (dwg, "*Active", "VPORT");
+      vp = ref ? dwg_ref_object (dwg, ref) : NULL;
+      if (!vp)
+        {
+          LOG_ERROR ("SUN: no *Active VPORT");
+          return NULL;
+        }
+    }
+  switch (vp->fixedtype)
+    {
+    case DWG_TYPE_VPORT:
+      sunp = &vp->tio.object->tio.VPORT->sun;
+      break;
+    case DWG_TYPE_VIEW:
+      sunp = &vp->tio.object->tio.VIEW->sun;
+      break;
+    case DWG_TYPE_VIEWPORT:
+      sunp = &vp->tio.entity->tio.VIEWPORT->sun;
+      break;
+    default:
+      LOG_ERROR ("SUN can not be added to %s", dwg_type_name (vp->fixedtype));
+      return NULL;
+    }
+  vphdl = vp->handle.value;
+  if (*sunp)
+    {
+      Dwg_Object *sunobj = dwg_ref_object (dwg, *sunp);
+      if (sunobj && sunobj->fixedtype == DWG_TYPE_SUN)
+        _sun = sunobj->tio.object->tio.SUN;
+    }
+  if (!_sun)
+    {
+      REQUIRE_CLASS ("SUN");
+      {
+        // the owner struct does not move, only dwg->object[]
+        API_ADD_OBJECT (SUN);
+        obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, vphdl, obj);
+        *sunp = dwg_add_handleref (dwg, 3, obj->handle.value, NULL);
+        _obj->class_version = 1;
+        _obj->color.index = 7;
+        _obj->color.rgb = 0xc2ffffff;
+        _obj->color.method = DWG_COLOR_METHOD_ACI;
+        _obj->has_shadow = 1;
+        _obj->shadow_type = 2;
+        _obj->shadow_mapsize = 256;
+        _obj->shadow_softness = 1;
+        // the new refs have no ref->obj yet: resolve them before writing
+        dwg->dirty_refs = 1;
+        _sun = _obj;
+      }
+    }
+  _sun->is_on = is_on ? 1 : 0;
+  _sun->julian_day = julian_day;
+  _sun->msecs = msecs;
+  _sun->intensity = intensity;
+  return _sun;
+}
+
+/* ObjectARX: AcDbCamera::AcDbCamera (); setView (view_id)
+   The camera glyph of the named VIEW, shown with CAMERADISPLAY. */
+EXPORT Dwg_Entity_CAMERA *
+dwg_add_CAMERA (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                const Dwg_Object_VIEW *restrict view)
+{
+  BITCODE_RLL viewhdl;
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = hdr && !err ? hdr->parent : NULL;
+    Dwg_Object *viewobj = dwg ? dwg_obj_generic_to_object (view, &err) : NULL;
+    if (!viewobj || err || viewobj->fixedtype != DWG_TYPE_VIEW)
+      {
+        LOG_ERROR ("CAMERA needs a VIEW");
+        return NULL;
+      }
+    viewhdl = viewobj->handle.value;
+    REQUIRE_CLASS ("CAMERA");
+  }
+  {
+    API_ADD_ENTITY (CAMERA);
+    _obj->view = dwg_add_handleref (dwg, 5, viewhdl, NULL);
+    dwg->header_vars.CAMERADISPLAY = 1;
+    dwg->dirty_refs = 1;
+    return _obj;
+  }
+}
+
+/* ObjectARX: AcDbGeoData::AcDbGeoData ();
+     setBlockTableRecordId (blkhdr); setCoordinateType (coord_type);
+     setCoordinateSystem (coord_system_def); setDesignPoint (design_pt);
+     setReferencePoint (ref_pt); setHorizontalUnitScale (unit_scale_horiz);
+     setHorizontalUnits (units_value_horiz); postToDb (&id)
+   postToDb adds it to the extension dictionary of blkhdr (normally the
+   model space) as ACAD_GEOGRAPHICDATA, and fails if there is one already.
+   coord_type: 1 local grid, 2 projected grid, 3 geographic (lat/long).
+   coord_system_def: the coordinate system id or XML, maybe NULL.
+   units_value_horiz: the AcDb::UnitsValue, e.g. 6 meters. */
+EXPORT Dwg_Object_GEODATA *
+dwg_add_GEODATA (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                 const BITCODE_BS coord_type,
+                 const char *restrict coord_system_def,
+                 const dwg_point_3d *restrict design_pt,
+                 const dwg_point_3d *restrict ref_pt,
+                 const double unit_scale_horiz,
+                 const BITCODE_BL units_value_horiz)
+{
+  Dwg_Data *_dwg;
+  Dwg_Object_DICTIONARY *_xdict = NULL;
+  BITCODE_RLL hosthdl, xdicthdl = 0;
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = _dwg = hdr && !err ? hdr->parent : NULL;
+    Dwg_Object *xdict;
+    if (!dwg || hdr->fixedtype != DWG_TYPE_BLOCK_HEADER)
+      {
+        LOG_ERROR ("GEODATA needs a BLOCK_HEADER");
+        return NULL;
+      }
+    REQUIRE_CLASS ("GEODATA");
+    hosthdl = hdr->handle.value;
+    xdict = hdr->tio.object->xdicobjhandle
+                ? dwg_ref_object (dwg, hdr->tio.object->xdicobjhandle)
+                : NULL;
+    if (xdict && xdict->fixedtype == DWG_TYPE_DICTIONARY)
+      {
+        if (dwg_find_dicthandle (dwg, hdr->tio.object->xdicobjhandle,
+                                 "ACAD_GEOGRAPHICDATA"))
+          {
+            LOG_ERROR ("GEODATA: ACAD_GEOGRAPHICDATA exists already");
+            return NULL;
+          }
+        _xdict = xdict->tio.object->tio.DICTIONARY;
+        xdicthdl = xdict->handle.value;
+      }
+  }
+  if (!_xdict)
+    {
+      Dwg_Data *dwg = _dwg;
+      Dwg_Object *hdr;
+      _xdict = dwg_add_DICTIONARY (dwg, NULL, NULL, 0);
+      if (!_xdict)
+        return NULL;
+      _xdict->is_hardowner = 1;
+      xdicthdl = dwg_obj_generic_handlevalue (_xdict);
+      _xdict->parent->ownerhandle = dwg_add_handleref (dwg, 4, hosthdl, NULL);
+      // dwg->object[] may have moved
+      hdr = dwg_resolve_handle (dwg, hosthdl);
+      if (!hdr)
+        return NULL;
+      hdr->tio.object->xdicobjhandle
+          = dwg_add_handleref (dwg, 3, xdicthdl, NULL);
+      hdr->tio.object->is_xdic_missing = 0;
+    }
+  {
+    Dwg_Data *dwg = _dwg;
+    char tag[96];
+    API_ADD_OBJECT (GEODATA);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, xdicthdl, obj);
+    add_obj_reactor (obj->tio.object, xdicthdl);
+    dwg_add_DICTIONARY_item (_xdict, "ACAD_GEOGRAPHICDATA", obj->handle.value);
+    _obj->class_version = 2;
+    _obj->host_block = dwg_add_handleref (dwg, 4, hosthdl, NULL);
+    _obj->coord_type = coord_type;
+    _obj->design_pt.x = design_pt->x;
+    _obj->design_pt.y = design_pt->y;
+    _obj->design_pt.z = design_pt->z;
+    _obj->ref_pt.x = ref_pt->x;
+    _obj->ref_pt.y = ref_pt->y;
+    _obj->ref_pt.z = ref_pt->z;
+    _obj->unit_scale_horiz = unit_scale_horiz;
+    _obj->units_value_horiz = units_value_horiz;
+    _obj->unit_scale_vert = unit_scale_horiz;
+    _obj->units_value_vert = units_value_horiz;
+    _obj->up_dir.z = 1.0;
+    _obj->north_dir.y = 1.0;
+    _obj->scale_vec.x = _obj->scale_vec.y = _obj->scale_vec.z = 1.0;
+    _obj->scale_est = 1;
+    _obj->user_scale_factor = 1.0;
+    _obj->coord_system_def
+        = dwg_add_u8_input (dwg, coord_system_def ? coord_system_def : "");
+    // latitude longitude
+    snprintf (tag, sizeof (tag), "<georss:point>%.4f %.4f</georss:point>",
+              ref_pt->y, ref_pt->x);
+    _obj->geo_rss_tag = dwg_add_u8_input (dwg, tag);
+    // obsolete, only in r2007 and older, as in the spec and free
+    if (dwg->header.from_version <= R_2007)
+      {
+        _obj->coord_system_datum = dwg_add_u8_input (dwg, "");
+        _obj->coord_system_wkt = dwg_add_u8_input (dwg, "");
+      }
+    _obj->observation_from_tag = dwg_add_u8_input (dwg, "");
+    _obj->observation_to_tag = dwg_add_u8_input (dwg, "");
+    _obj->observation_coverage_tag = dwg_add_u8_input (dwg, "");
     dwg->dirty_refs = 1;
     return _obj;
   }

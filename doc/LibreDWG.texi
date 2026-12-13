@@ -1179,6 +1179,15 @@ Adds a new layer the Layer Table, i.e. creates the new LAYER object, and adds it
 the list of layers.
 @end deftypefn
 
+The underlays @code{dwg_add_@{PDF,DGN,DWF@}UNDERLAY} re-use or create their definition in the NOD
+@code{ACAD_@{PDF,DGN,DWF@}DEFINITIONS} dictionary. @code{dwg_add_SORTENTSTABLE} returns the draw order
+table of a block, reordered with @code{dwg_SORTENTSTABLE_moveToTop} and @code{dwg_SORTENTSTABLE_moveToBottom}.
+@code{dwg_add_SCALE} adds an annotation scale to @code{ACAD_SCALELIST}, @code{dwg_add_VISUALSTYLE}
+a visual style to @code{ACAD_VISUALSTYLE}.
+@code{dwg_add_WIPEOUT} masks a closed polygon and creates the NOD @code{ACAD_WIPEOUT_VARS},
+@code{dwg_add_MESH} takes the vertices and the face list as @code{AcDbSubDMesh::setSubDMesh}, and
+@code{dwg_add_HELIX} computes the spline of a helix around the Z axis from its radii, turns and turn height.
+
 Names and strings are encoded as UTF-8 and will be translated to type BITCODE_T (i.e. versions specific
 TU or TV types, either UCS-2 unicode or single-byte codepage) internally, as with the @b{dynapi}. Only
 internally you will have to deal with 2 different DWG text representations: UCS-2 since r2007, single-byte before.

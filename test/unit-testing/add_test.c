@@ -164,6 +164,184 @@ table_block_entities (Dwg_Data *restrict dwg,
   return found;
 }
 
+/* Add a LIGHT, SUN, CAMERA or GEODATA as in test_add. */
+static void
+add_render_obj (Dwg_Data *dwg, Dwg_Object_BLOCK_HEADER *hdr,
+                const Dwg_Object_Type type)
+{
+  const dwg_point_3d pos = { 1.5, 2.5, 10.0 };
+  const dwg_point_3d target = { 1.5, 2.5, 0.0 };
+  const dwg_point_3d design = { 10.0, 20.0, 0.0 };
+  const dwg_point_3d ref = { -122.394, 37.795, 0.0 };
+  switch ((int)type)
+    {
+    case DWG_TYPE_LIGHT:
+      if (!dwg_add_LIGHT (hdr, "Spotlight1", LIGHT_TYPE_SPOT, &pos, &target,
+                          0.8, M_PI_2 / 2.0, 0.87266462599716477))
+        fail ("dwg_add_LIGHT");
+      break;
+    case DWG_TYPE_SUN:
+      if (!dwg_add_SUN (dwg, NULL, 1, 2456039, 36000000, 1.0))
+        fail ("dwg_add_SUN");
+      // update, not add
+      else if (!dwg_add_SUN (dwg, NULL, 1, 2456040, 36000000, 1.0))
+        fail ("dwg_add_SUN again");
+      break;
+    case DWG_TYPE_CAMERA:
+      {
+        Dwg_Object_VIEW *view = dwg_add_VIEW (dwg, "Camera1");
+        if (!view || !dwg_add_CAMERA (hdr, view))
+          fail ("dwg_add_CAMERA");
+      }
+      break;
+    case DWG_TYPE_GEODATA:
+      if (!dwg_add_GEODATA (hdr, 1, NULL, &design, &ref, 1.0, 6))
+        fail ("dwg_add_GEODATA");
+      else if (dwg_add_GEODATA (hdr, 1, NULL, &design, &ref, 1.0, 6))
+        fail ("dwg_add_GEODATA twice");
+      break;
+    default:
+      break;
+    }
+}
+
+/* Check the LIGHT, SUN, CAMERA or GEODATA of add_render_obj after a
+   re-read. links: the r2007+ VPORT.sun and the CAMERA.view, not in r2000
+   or the DXF. */
+static void
+check_render_obj (Dwg_Data *dwg, const Dwg_Object_Type type, const int links)
+{
+  Dwg_Object_Ref *mspace_ref = dwg_model_space_ref (dwg);
+  switch ((int)type)
+    {
+    case DWG_TYPE_LIGHT:
+      {
+        Dwg_Entity_LIGHT **ents = dwg_getall_LIGHT (mspace_ref);
+        Dwg_Entity_LIGHT *l = ents && ents[0] && !ents[1] ? ents[0] : NULL;
+        if (l && l->type == LIGHT_TYPE_SPOT && l->status
+            && bit_eq_T (l->name, "Spotlight1") && l->intensity == 0.8
+            && l->position.z == 10.0 && l->target.y == 2.5
+            && fabs (l->hotspot_angle - M_PI_2 / 2.0) < 1e-9
+            && fabs (l->falloff_angle - 0.87266462599716477) < 1e-9
+            && l->light_color.index == 7)
+          ok ("found 1 LIGHT");
+        else
+          fail ("LIGHT %p", (void *)l);
+        free (ents);
+      }
+      break;
+    case DWG_TYPE_SUN:
+      {
+        Dwg_Object_SUN **objs = dwg_getall_SUN (dwg);
+        Dwg_Object_SUN *sun = objs && objs[0] && !objs[1] ? objs[0] : NULL;
+        if (sun && sun->is_on && sun->julian_day == 2456040
+            && sun->msecs == 36000000 && sun->intensity == 1.0)
+          ok ("found 1 SUN");
+        else
+          fail ("SUN %p", (void *)sun);
+        if (sun && links)
+          {
+            BITCODE_H ref = dwg_find_tablehandle (dwg, "*Active", "VPORT");
+            Dwg_Object *vp = ref ? dwg_ref_object (dwg, ref) : NULL;
+            Dwg_Object *o
+                = vp && vp->fixedtype == DWG_TYPE_VPORT
+                          && vp->tio.object->tio.VPORT->sun
+                      ? dwg_ref_object (dwg, vp->tio.object->tio.VPORT->sun)
+                      : NULL;
+            if (o && o->tio.object->tio.SUN == sun)
+              ok ("*Active VPORT.sun");
+            else
+              fail ("*Active VPORT.sun");
+          }
+        free (objs);
+      }
+      break;
+    case DWG_TYPE_CAMERA:
+      {
+        Dwg_Entity_CAMERA **ents = dwg_getall_CAMERA (mspace_ref);
+        Dwg_Entity_CAMERA *cam = ents && ents[0] && !ents[1] ? ents[0] : NULL;
+        if (cam)
+          ok ("found 1 CAMERA");
+        else
+          fail ("found no single CAMERA");
+        if (cam && links)
+          {
+            Dwg_Object *o = cam->view ? dwg_ref_object (dwg, cam->view) : NULL;
+            if (o && o->fixedtype == DWG_TYPE_VIEW)
+              ok ("CAMERA.view");
+            else
+              fail ("CAMERA.view");
+          }
+        free (ents);
+      }
+      break;
+    case DWG_TYPE_GEODATA:
+      {
+        Dwg_Object_GEODATA **objs = dwg_getall_GEODATA (dwg);
+        Dwg_Object_GEODATA *geo = objs && objs[0] && !objs[1] ? objs[0] : NULL;
+        Dwg_Object *mspace = dwg_model_space_object (dwg);
+        BITCODE_H xdic = mspace ? mspace->tio.object->xdicobjhandle : NULL;
+        if (geo && geo->coord_type == 1 && geo->ref_pt.y == 37.795
+            && geo->design_pt.x == 10.0 && geo->units_value_horiz == 6
+            && geo->unit_scale_horiz == 1.0 && geo->host_block && mspace
+            && geo->host_block->absolute_ref == mspace->handle.value)
+          ok ("found 1 GEODATA");
+        else
+          fail ("GEODATA %u %f %f %u %f " FORMAT_RLLx,
+                geo ? geo->coord_type : 0, geo ? geo->ref_pt.y : 0.0,
+                geo ? geo->design_pt.x : 0.0, geo ? geo->units_value_horiz : 0,
+                geo ? geo->unit_scale_horiz : 0.0,
+                geo && geo->host_block ? geo->host_block->absolute_ref : 0);
+        if (xdic && dwg_find_dicthandle (dwg, xdic, "ACAD_GEOGRAPHICDATA"))
+          ok ("*Model_Space xdict ACAD_GEOGRAPHICDATA");
+        else
+          fail ("*Model_Space xdict ACAD_GEOGRAPHICDATA");
+        free (objs);
+      }
+      break;
+    default:
+      break;
+    }
+}
+
+/* The LIGHT, SUN, CAMERA and GEODATA together in an r2007+ DWG */
+static int
+test_add_render (const Dwg_Version_Type version, const char *restrict dwgfile)
+{
+  const Dwg_Object_Type types[]
+      = { DWG_TYPE_LIGHT, DWG_TYPE_SUN, DWG_TYPE_CAMERA, DWG_TYPE_GEODATA };
+  Dwg_Data *dwg = dwg_new_Document (version, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  unsigned i;
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("%s mspace", dwgfile);
+      return 1;
+    }
+  for (i = 0; i < sizeof (types) / sizeof (types[0]); i++)
+    add_render_obj (dwg, mspace->tio.object->tio.BLOCK_HEADER, types[i]);
+  unlink (dwgfile);
+  error = dwg_write_file (dwgfile, dwg);
+  dwg_free (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("write %s: %x", dwgfile, error);
+  else if (dwg_read_file (dwgfile, dwg) >= DWG_ERR_CRITICAL)
+    fail ("read %s", dwgfile);
+  else
+    {
+      for (i = 0; i < sizeof (types) / sizeof (types[0]); i++)
+        check_render_obj (dwg, types[i], 1);
+      dwg_free (dwg);
+    }
+  free (dwg);
+  if (!failed && (!debug || debug != -1))
+    unlink (dwgfile);
+  return failed;
+}
+
 static int
 test_add (const Dwg_Object_Type type, const char *restrict file,
           const int as_dxf)
@@ -859,6 +1037,12 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
         dwg_add_SECTIONOBJECT (hdr, &pt1, &pt2, &vec);
       }
       break;
+    case DWG_TYPE_LIGHT:
+    case DWG_TYPE_SUN:
+    case DWG_TYPE_CAMERA:
+    case DWG_TYPE_GEODATA:
+      add_render_obj (dwg, hdr, type);
+      break;
     case DWG_TYPE_MATERIAL:
       if (!dwg_add_MATERIAL (dwg, "Testmaterial"))
         fail ("dwg_add_MATERIAL");
@@ -943,6 +1127,31 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
       break;
     case DWG_TYPE_WIPEOUTVARIABLES:
       dwg_add_WIPEOUTVARIABLES (dwg);
+      break;
+    case DWG_TYPE_WIPEOUT:
+      {
+        const dwg_point_2d pts[]
+            = { { 0.0, 0.0 }, { 2.5, 0.0 }, { 2.5, 2.0 }, { 1.5, 1.0 } };
+        if (!dwg_add_WIPEOUT (hdr, 4, pts))
+          fail ("dwg_add_WIPEOUT");
+      }
+      break;
+    case DWG_TYPE_MESH:
+      {
+        // a tetrahedron
+        const dwg_point_3d verts[] = { { 0.0, 0.0, 0.0 },
+                                       { 2.0, 0.0, 0.0 },
+                                       { 1.0, 2.0, 0.0 },
+                                       { 1.0, 1.0, 2.0 } };
+        const BITCODE_BL faces[]
+            = { 3, 0, 2, 1, 3, 0, 1, 3, 3, 1, 2, 3, 3, 2, 0, 3 };
+        if (!dwg_add_MESH (hdr, 4, verts, 16, faces, 0))
+          fail ("dwg_add_MESH");
+      }
+      break;
+    case DWG_TYPE_HELIX:
+      if (!dwg_add_HELIX (hdr, &pt1, &pt2, 1.0, 1.0, 2.5, 0.25, 0, 0))
+        fail ("dwg_add_HELIX");
       break;
     case DWG_TYPE_TABLESTYLE:
       dwg_add_TABLESTYLE (dwg, "Standard");
@@ -1370,6 +1579,12 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
       TEST_OBJECT (VBA_PROJECT);
       TEST_OBJECT (LAYOUT);
       TEST_OBJECT (PLOTSETTINGS);
+    case DWG_TYPE_LIGHT:
+    case DWG_TYPE_SUN:
+    case DWG_TYPE_CAMERA:
+    case DWG_TYPE_GEODATA:
+      check_render_obj (dwg, type, 0);
+      break;
     case DWG_TYPE_SECTIONOBJECT:
       {
         Dwg_Entity_SECTIONOBJECT **ents
@@ -1461,7 +1676,10 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
       TEST_OBJECT (ACSH_PYRAMID_CLASS);
       // TEST_OBJECT (ACSH_CHAMFER_CLASS);
       // TEST_OBJECT (ACSH_FILLET_CLASS);
-      TEST_OBJECT (WIPEOUTVARIABLES); // just for testing, not for real yet
+      TEST_OBJECT (WIPEOUTVARIABLES);
+      TEST_ENTITY (WIPEOUT);
+      TEST_ENTITY (MESH);
+      TEST_ENTITY (HELIX);
     case DWG_TYPE_TABLESTYLE:
       {
         Dwg_Object_TABLESTYLE **objs = dwg_getall_TABLESTYLE (dwg);
@@ -1721,6 +1939,212 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
   return n_failed;
 }
 
+/* The sort handle of the entity in the SORTENTSTABLE, else its own. */
+static BITCODE_RLL
+sortents_key (const Dwg_Object_SORTENTSTABLE *restrict tbl,
+              const BITCODE_RLL handle)
+{
+  BITCODE_BL i;
+  for (i = 0; i < tbl->num_ents; i++)
+    if (tbl->ents[i] && tbl->sort_ents[i]
+        && tbl->ents[i]->absolute_ref == handle)
+      return tbl->sort_ents[i]->absolute_ref;
+  return handle;
+}
+
+/* DGN and DWF underlays with their definitions, a draw order, annotation
+   scales and a visual style, written as version, and read back. */
+static int
+test_add_underlays_drawobjs (const Dwg_Version_Type version,
+                             const char *restrict dwgfile)
+{
+  const dwg_point_3d pt1 = { 1.5, 2.5, 0.0 };
+  const dwg_point_3d pt2 = { 10.0, 5.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (version, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr;
+  Dwg_Object_Ref *mspace_ref;
+  Dwg_Entity_LINE *line1, *line2;
+  Dwg_Entity_CIRCLE *circle;
+  Dwg_Entity_DGNUNDERLAY *dgn1, *dgn2;
+  Dwg_Entity_DWFUNDERLAY *dwf;
+  Dwg_Object_SORTENTSTABLE *tbl;
+  Dwg_Object_SCALE *scale;
+  Dwg_Object_VISUALSTYLE *vstyle;
+  Dwg_Entity_DGNUNDERLAY **dgns;
+  Dwg_Entity_DWFUNDERLAY **dwfs;
+  Dwg_Object_DGNDEFINITION **dgndefs;
+  Dwg_Object_DWFDEFINITION **dwfdefs;
+  Dwg_Object_SORTENTSTABLE **tbls;
+  Dwg_Object_SCALE **scales;
+  Dwg_Object_VISUALSTYLE **vstyles;
+  BITCODE_RLL h_line1 = 0, h_line2 = 0, h_circle = 0, h_dwf = 0;
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("%s mspace", dwgfile);
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  line1 = dwg_add_LINE (hdr, &pt1, &pt2);
+  line2 = dwg_add_LINE (hdr, &pt2, &pt1);
+  circle = dwg_add_CIRCLE (hdr, &pt1, 2.0);
+  dgn1 = dwg_add_DGNUNDERLAY (hdr, "test.dgn", &pt1, 2.0, 0.5);
+  // same base: a new definition with the key "test - 2"
+  dgn2 = dwg_add_DGNUNDERLAY (hdr, "../test.dgn", &pt2, 1.0, 0.0);
+  dwf = dwg_add_DWFUNDERLAY (hdr, "test.dwf", &pt2, 0.5, 0.0);
+  if (!line1 || !line2 || !circle || !dgn1 || !dgn2 || !dwf)
+    fail ("%s: dwg_add_ entities", dwgfile);
+  h_line1 = line1 ? dwg_obj_generic_handlevalue (line1) : 0;
+  h_line2 = line2 ? dwg_obj_generic_handlevalue (line2) : 0;
+  h_circle = circle ? dwg_obj_generic_handlevalue (circle) : 0;
+  h_dwf = dwf ? dwg_obj_generic_handlevalue (dwf) : 0;
+  // the existing definition of the first underlay, and a new sheet
+  if (dgn1)
+    {
+      Dwg_Object_DGNDEFINITION *def
+          = dwg_add_DGNDEFINITION (dwg, "test.dgn", "Default");
+      if (!def || !dgn1->definition_id
+          || dwg_obj_generic_handlevalue (def)
+                 != dgn1->definition_id->absolute_ref)
+        fail ("dwg_add_DGNDEFINITION existing");
+    }
+  if (!dwg_add_DWFDEFINITION (dwg, "test.dwf", "Sheet2"))
+    fail ("dwg_add_DWFDEFINITION");
+  if (!dwg_add_SCALE (dwg, "1:1", 1.0, 1.0))
+    fail ("dwg_add_SCALE 1:1");
+  scale = dwg_add_SCALE (dwg, "1:2", 1.0, 2.0);
+  if (!scale || dwg_add_SCALE (dwg, "1:2", 1.0, 4.0) != scale)
+    fail ("dwg_add_SCALE 1:2 existing");
+  vstyle = dwg_add_VISUALSTYLE (dwg, "Custom1", 10);
+  if (!vstyle || dwg_add_VISUALSTYLE (dwg, "Custom1", 0) != vstyle)
+    fail ("dwg_add_VISUALSTYLE existing");
+  tbl = dwg_add_SORTENTSTABLE (hdr);
+  if (!tbl || dwg_add_SORTENTSTABLE (hdr) != tbl)
+    fail ("dwg_add_SORTENTSTABLE existing");
+  else
+    {
+      // the objects may have moved with each add
+      const Dwg_Object *bottom[1], *top[1], *noent[1];
+      bottom[0] = dwg_resolve_handle (dwg, h_circle);
+      top[0] = dwg_resolve_handle (dwg, h_line1);
+      noent[0] = dwg_model_space_object (dwg);
+      // new order: circle line2 dgn1 dgn2 dwf line1
+      if (dwg_SORTENTSTABLE_moveToBottom (tbl, 1, bottom)
+          || dwg_SORTENTSTABLE_moveToTop (tbl, 1, top))
+        fail ("dwg_SORTENTSTABLE_moveTo");
+      else if (!dwg_SORTENTSTABLE_moveToTop (tbl, 1, noent))
+        fail ("dwg_SORTENTSTABLE_moveToTop of a non-entity");
+    }
+  unlink (dwgfile);
+  error = dwg_write_file (dwgfile, dwg);
+  dwg_free (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("write %s: %x", dwgfile, error);
+      free (dwg);
+      return 1;
+    }
+  error = dwg_read_file (dwgfile, dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("read %s: %x", dwgfile, error);
+      free (dwg);
+      return 1;
+    }
+  mspace_ref = dwg_model_space_ref (dwg);
+  dgns = dwg_getall_DGNUNDERLAY (mspace_ref);
+  dwfs = dwg_getall_DWFUNDERLAY (mspace_ref);
+  dgndefs = dwg_getall_DGNDEFINITION (dwg);
+  dwfdefs = dwg_getall_DWFDEFINITION (dwg);
+  tbls = dwg_getall_SORTENTSTABLE (dwg);
+  scales = dwg_getall_SCALE (dwg);
+  vstyles = dwg_getall_VISUALSTYLE (dwg);
+  if (num_objects (dgns) == 2 && num_objects (dgndefs) == 2
+      && dwg_find_dictionary (dwg, "ACAD_DGNDEFINITIONS"))
+    {
+      const Dwg_Entity_DGNUNDERLAY *u = dgns[0];
+      const Dwg_Object *def = dwg_ref_object (dwg, u->definition_id);
+      const Dwg_Object_DGNDEFINITION *_def
+          = def && def->fixedtype == DWG_TYPE_DGNDEFINITION
+                ? def->tio.object->tio.DGNDEFINITION
+                : NULL;
+      if (u->ins_pt.x == pt1.x && u->scale.x == 2.0 && u->scale.y == 2.0
+          && u->angle == 0.5 && u->flag == 2 && u->contrast == 100
+          && u->extrusion.z == 1.0 && _def
+          && bit_eq_T (_def->filename, "test.dgn")
+          && bit_eq_T (_def->name, "Default")
+          && def->tio.object->num_reactors == 2)
+        ok ("%s: 2 DGNUNDERLAY, 2 DGNDEFINITION", dwgfile);
+      else
+        fail ("%s: DGNUNDERLAY fields %f %f %u", dwgfile, u->ins_pt.x,
+              u->scale.x, (unsigned)u->flag);
+    }
+  else
+    fail ("%s: %u DGNUNDERLAY, %u DGNDEFINITION", dwgfile, num_objects (dgns),
+          num_objects (dgndefs));
+  if (num_objects (dwfs) == 1 && num_objects (dwfdefs) == 2
+      && dwg_find_dictionary (dwg, "ACAD_DWFDEFINITIONS")
+      && dwfs[0]->scale.x == 0.5 && bit_eq_T (dwfdefs[0]->filename, "test.dwf")
+      && bit_eq_T (dwfdefs[0]->name, "Model")
+      && bit_eq_T (dwfdefs[1]->name, "Sheet2"))
+    ok ("%s: 1 DWFUNDERLAY, 2 DWFDEFINITION", dwgfile);
+  else
+    fail ("%s: %u DWFUNDERLAY, %u DWFDEFINITION", dwgfile, num_objects (dwfs),
+          num_objects (dwfdefs));
+  if (num_objects (tbls) == 1 && tbls[0]->block_owner
+      && tbls[0]->block_owner->absolute_ref == mspace_ref->absolute_ref)
+    {
+      const Dwg_Object_SORTENTSTABLE *t = tbls[0];
+      const Dwg_Object *ms = dwg_model_space_object (dwg);
+      const Dwg_Object *xdic
+          = ms && ms->tio.object->xdicobjhandle
+                ? dwg_ref_object (dwg, ms->tio.object->xdicobjhandle)
+                : NULL;
+      // circle drawn first, with the lowest sort handle, line1 last
+      if (t->num_ents == 5 && sortents_key (t, h_circle) == h_line1
+          && sortents_key (t, h_line2) == h_line2
+          && sortents_key (t, h_line1) == h_dwf && xdic
+          && xdic->fixedtype == DWG_TYPE_DICTIONARY
+          && dwg_find_dicthandle (dwg, ms->tio.object->xdicobjhandle,
+                                  "ACAD_SORTENTS"))
+        ok ("%s: SORTENTSTABLE draw order", dwgfile);
+      else
+        fail ("%s: SORTENTSTABLE %u entries", dwgfile, t->num_ents);
+    }
+  else
+    fail ("%s: %u SORTENTSTABLE", dwgfile, num_objects (tbls));
+  if (num_objects (scales) == 2 && dwg_find_dictionary (dwg, "ACAD_SCALELIST")
+      && bit_eq_T (scales[1]->name, "1:2") && scales[1]->paper_units == 1.0
+      && scales[1]->drawing_units == 2.0 && !scales[1]->is_unit_scale
+      && scales[0]->is_unit_scale)
+    ok ("%s: 2 SCALE in ACAD_SCALELIST", dwgfile);
+  else
+    fail ("%s: %u SCALE", dwgfile, num_objects (scales));
+  if (num_objects (vstyles) == 1
+      && dwg_find_dictionary (dwg, "ACAD_VISUALSTYLE")
+      && bit_eq_T (vstyles[0]->description, "Custom1")
+      && vstyles[0]->style_type == 10 && vstyles[0]->face_lighting_model == 2
+      && vstyles[0]->edge_overhang == 6)
+    ok ("%s: VISUALSTYLE in ACAD_VISUALSTYLE", dwgfile);
+  else
+    fail ("%s: %u VISUALSTYLE", dwgfile, num_objects (vstyles));
+  free (dgns);
+  free (dwfs);
+  free (dgndefs);
+  free (dwfdefs);
+  free (tbls);
+  free (scales);
+  free (vstyles);
+  dwg_free (dwg);
+  free (dwg);
+  if (!failed && (!debug || debug != -1))
+    unlink (dwgfile);
+  return failed;
+}
+
 /* The add API solids and a REGION in a r2018 DWG: their SAT is converted to
    the SAB of the AcDs section, and read back unchanged. Writing does not
    change the document: then written as r2000, the SATs are still there. */
@@ -1858,6 +2282,136 @@ test_add_solids_r2018 (void)
       unlink (dwgfile);
       unlink (dwgfile2000);
     }
+  return failed;
+}
+
+/* A WIPEOUT, a MESH cube and a cone HELIX, written as version, and read
+   back. */
+static int
+test_add_wipeout_mesh_helix (const Dwg_Version_Type version,
+                             const char *restrict dwgfile)
+{
+  const dwg_point_2d wpts[]
+      = { { 0.0, 0.0 }, { 4.0, 0.0 }, { 4.0, 2.0 }, { 0.0, 2.0 } };
+  const dwg_point_3d verts[]
+      = { { 0.0, 0.0, 0.0 }, { 1.0, 0.0, 0.0 }, { 1.0, 1.0, 0.0 },
+          { 0.0, 1.0, 0.0 }, { 0.0, 0.0, 1.0 }, { 1.0, 0.0, 1.0 },
+          { 1.0, 1.0, 1.0 }, { 0.0, 1.0, 1.0 } };
+  const BITCODE_BL faces[] = { 4, 0, 3, 2, 1, 4, 4, 5, 6, 7, 4, 0, 1, 5, 4,
+                               4, 1, 2, 6, 5, 4, 2, 3, 7, 6, 4, 3, 0, 4, 7 };
+  const dwg_point_3d axis_pt = { 1.0, 2.0, 0.0 };
+  const dwg_point_3d start_pt = { 4.0, 2.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (version, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr;
+  Dwg_Object_Ref *mspace_ref;
+  Dwg_Entity_WIPEOUT **wipeouts;
+  Dwg_Entity_MESH **meshes;
+  Dwg_Entity_HELIX **helices;
+  Dwg_Object_WIPEOUTVARIABLES **vars;
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("%s mspace", dwgfile);
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  if (!dwg_add_WIPEOUT (hdr, 4, wpts))
+    fail ("dwg_add_WIPEOUT");
+  if (!dwg_add_MESH (hdr, 8, verts, 30, faces, 1))
+    fail ("dwg_add_MESH");
+  if (!dwg_add_HELIX (hdr, &axis_pt, &start_pt, 0.0, 1.5, 3.0, 0.5, 1, 1))
+    fail ("dwg_add_HELIX");
+  unlink (dwgfile);
+  error = dwg_write_file (dwgfile, dwg);
+  dwg_free (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("write %s: %x", dwgfile, error);
+      free (dwg);
+      return 1;
+    }
+  error = dwg_read_file (dwgfile, dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("read %s: %x", dwgfile, error);
+      free (dwg);
+      return 1;
+    }
+  mspace_ref = dwg_model_space_ref (dwg);
+  wipeouts = dwg_getall_WIPEOUT (mspace_ref);
+  meshes = dwg_getall_MESH (mspace_ref);
+  helices = dwg_getall_HELIX (mspace_ref);
+  vars = dwg_getall_WIPEOUTVARIABLES (dwg);
+  if (wipeouts && wipeouts[0] && !wipeouts[1])
+    {
+      const Dwg_Entity_WIPEOUT *w = wipeouts[0];
+      if (w->num_clip_verts == 4 && w->clip_boundary_type == 2
+          && w->origin.x == 0.0 && w->origin.y == 0.0 && w->uvec.x == 4.0
+          && w->vvec.y == 4.0 && w->clip_verts[0].x == -0.5
+          && w->clip_verts[0].y == 0.5 && w->clip_verts[2].x == 0.5
+          && w->clip_verts[2].y == 0.0 && w->clip_verts[3].x == -0.5
+          && w->clip_verts[3].y == 0.0)
+        ok ("%s: WIPEOUT", dwgfile);
+      else
+        fail ("%s: WIPEOUT fields %u %f %f", dwgfile, w->num_clip_verts,
+              w->uvec.x, w->num_clip_verts ? w->clip_verts[0].x : 0.0);
+    }
+  else
+    fail ("%s: found no single WIPEOUT", dwgfile);
+  if (vars && vars[0] && !vars[1] && vars[0]->display_frame == 1
+      && dwg_find_dictionary (dwg, "ACAD_WIPEOUT_VARS"))
+    ok ("%s: ACAD_WIPEOUT_VARS", dwgfile);
+  else
+    fail ("%s: no ACAD_WIPEOUT_VARS", dwgfile);
+  if (meshes && meshes[0] && !meshes[1])
+    {
+      const Dwg_Entity_MESH *m = meshes[0];
+      if (m->num_vertex == 8 && m->num_faces == 30 && m->num_edges == 12
+          && m->num_crease == 12 && m->num_subdiv_vertex == 1 && m->dlevel == 2
+          && m->vertex[6].z == 1.0 && !memcmp (m->faces, faces, sizeof (faces))
+          && m->edges[0].idxfrom == 0 && m->edges[0].idxto == 3
+          && m->edges[11].idxfrom == 3 && m->edges[11].idxto == 7)
+        ok ("%s: MESH", dwgfile);
+      else
+        fail ("%s: MESH fields %u %u %u %u", dwgfile, m->num_vertex,
+              m->num_faces, m->num_edges, m->num_crease);
+    }
+  else
+    fail ("%s: found no single MESH", dwgfile);
+  if (helices && helices[0] && !helices[1])
+    {
+      const Dwg_Entity_HELIX *h = helices[0];
+      const Dwg_SPLINE_control_point *last
+          = h->num_ctrl_pts ? &h->ctrl_pts[h->num_ctrl_pts - 1] : NULL;
+      // 24 segments, ends 3 turns later at the top radius, 1.5 higher
+      if (h->num_ctrl_pts == 50 && h->num_knots == 54 && h->degree == 3
+          && h->ctrl_pts[0].x == 4.0 && h->ctrl_pts[0].y == 2.0
+          && h->start_pt.x == 4.0 && h->radius == 1.5 && h->turns == 3.0
+          && h->turn_height == 0.5 && h->handedness == 1
+          && h->constraint_type == 1 && h->axis_vector.z == 1.0
+          && fabs (last->x - 2.5) < 1e-9 && fabs (last->y - 2.0) < 1e-9
+          && fabs (last->z - 1.5) < 1e-9
+          && fabs (h->knots[53] - 6.0 * M_PI) < 1e-9
+          // counter-clockwise
+          && h->ctrl_pts[1].y > 2.0)
+        ok ("%s: HELIX", dwgfile);
+      else
+        fail ("%s: HELIX fields %u %u %f", dwgfile, h->num_ctrl_pts,
+              h->num_knots, h->radius);
+    }
+  else
+    fail ("%s: found no single HELIX", dwgfile);
+  free (wipeouts);
+  free (meshes);
+  free (helices);
+  free (vars);
+  dwg_free (dwg);
+  free (dwg);
+  if (!failed && (!debug || debug != -1))
+    unlink (dwgfile);
   return failed;
 }
 
@@ -10670,6 +11224,14 @@ main (int argc, char *argv[])
   error += test_add_table_r2018 ();
   error += test_preR13_dwg_as_r2000 ();
   error += test_add_solids_r2018 ();
+  error += test_add_underlays_drawobjs (R_2000, "add_underlays_2000.dwg");
+  error += test_add_underlays_drawobjs (R_2018, "add_underlays_2018.dwg");
+  error += test_add_render (R_2007, "add_render_2007.dwg");
+  error += test_add_render (R_2018, "add_render_2018.dwg");
+  error += test_add_wipeout_mesh_helix (R_2000, "add_wmh_2000.dwg");
+  error += test_add_wipeout_mesh_helix (R_2007, "add_wmh_2007.dwg");
+  error += test_add_wipeout_mesh_helix (R_2010, "add_wmh_2010.dwg");
+  error += test_add_wipeout_mesh_helix (R_2018, "add_wmh_2018.dwg");
 
 #ifndef DISABLE_DXF
   for (; dxf < 2; dxf++)
@@ -10733,6 +11295,10 @@ main (int argc, char *argv[])
       error += test_add (DWG_TYPE_LAYOUT, "add_layout_2000", dxf);
       error += test_add (DWG_TYPE_PLOTSETTINGS, "add_plotsettings_2000", dxf);
       error += test_add (DWG_TYPE_SECTIONOBJECT, "add_section_2000", dxf);
+      error += test_add (DWG_TYPE_LIGHT, "add_light_2000", dxf);
+      error += test_add (DWG_TYPE_SUN, "add_sun_2000", dxf);
+      error += test_add (DWG_TYPE_CAMERA, "add_camera_2000", dxf);
+      error += test_add (DWG_TYPE_GEODATA, "add_geodata_2000", dxf);
       error += test_add (DWG_TYPE_MATERIAL, "add_material_2000", dxf);
 #ifdef HAVE_DWG_ADD_PDFUNDERLAY
       error += test_add (DWG_TYPE_PDFUNDERLAY, "add_pdfunderlay_2000", dxf);
@@ -10802,9 +11368,11 @@ main (int argc, char *argv[])
           += test_add (DWG_TYPE_TABLEGEOMETRY, "add_tablegeometry_2000", dxf);
 #endif
 
-      // just for testing yet
       error
           += test_add (DWG_TYPE_WIPEOUTVARIABLES, "add_wipeoutvars_2000", dxf);
+      error += test_add (DWG_TYPE_WIPEOUT, "add_wipeout_2000", dxf);
+      error += test_add (DWG_TYPE_MESH, "add_mesh_2000", dxf);
+      error += test_add (DWG_TYPE_HELIX, "add_helix_2000", dxf);
     }
 
 #ifndef DISABLE_DXF

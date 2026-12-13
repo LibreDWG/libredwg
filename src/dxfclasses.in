@@ -122,10 +122,11 @@ LIGHT,		"AcDbLight",		SCENEOE, 1
 LIGHTLIST,	"AcDbLightList",	SCENEOE, 0
 SUN, 		"AcDbSun",		SCENEOE, 0
 SUNSTUDY,	"AcDbSunStudy",		SCENEOE, 0
+CAMERA,		"AcDbCamera",		SPECIAL, 1
 #
 DIMASSOC, 	"AcDbDimAssoc",		SPECIAL, 0
 WIPEOUT,	"AcDbWipeout", 		SPECIAL, 1
-WIPEOUTVARIABLES,"AcDbWipeoutVariables",	ODBX,	0
+WIPEOUTVARIABLES,"AcDbWipeoutVariables",	SPECIAL, 0
 RTEXT, 		"AcDbRText", 		EXPRESS, 1
 ARCALIGNEDTEXT, "AcDbArcAlignedText",	EXPRESS, 1
 MLEADERSTYLE,	"AcDbMLeaderStyle",	SPECIAL, 0
@@ -138,9 +139,11 @@ SECTION_SETTINGS,	"AcDbSectionSettings",	ODBX,	0
 ACDBSECTIONVIEWSTYLE,	"AcDbSectionViewStyle",	ODBX,	0
 ACDBDETAILVIEWSTYLE,	"AcDbDetailViewStyle",	ODBX,	0
 POSITIONMARKER,		"AcDbGeoPositionMarker",ODBX,	0
+GEODATA,		"AcDbGeoData",		ODBX,	0
 ACAD_EVALUATION_GRAPH,	"AcDbEvalGraph",	ODBX,	0
 #
-MESH,		        "AcDbSubDMesh",		SCENEOE,	1
+MESH,		        "AcDbSubDMesh",		ODBX,	1
+HELIX,		        "AcDbHelix",		ODBX,	1
 SURFACE,		"AcDbSurface",		ODBX,	1
 EXTRUDEDSURFACE,	"AcDbExtrudedSurface",	ODBX,	1
 LOFTEDSURFACE,		"AcDbLoftedSurface",	ODBX,	1
@@ -442,17 +445,25 @@ dwg_require_class (Dwg_Data *restrict dwg, const char *const restrict dxfname, c
           }
         case SPECIALCLASS:
           {
-            char appname[128];
+            char appname[160];
             if (strEQc (dxfname, "MLEADERSTYLE"))
               strcpy (appname, "ACDB_MLEADERSTYLE_CLASS");
             else if (strEQc (dxfname, "WIPEOUT"))
-              strcpy (appname, "Wipeout|Product Desc:     WipeOut Dbx Application");
+              strcpy (appname, "WipeOut|Product Desc: Object Enabler for WipeOut "
+                      "entity | Company: Autodesk, Inc. | WEB Address: "
+                      "www.autodesk.com");
+            else if (strEQc (dxfname, "WIPEOUTVARIABLES"))
+              strcpy (appname, "\"WipeOut|Product Desc:     WipeOut Dbx "
+                      "Application|Company:          Autodesk, Inc.|WEB "
+                      "Address:      www.autodesk.com\"");
             else if (strEQc (dxfname, "DIMASSOC"))
               strcpy (appname, "AcDbDimAssoc|Product Desc:     AcDim ARX App For Dimension");
             else if (memBEGINc (dxfname, "PARTIAL_VIEWING_"))
               strcpy (appname, "OdDbPartialViewing|https://www.opendesign.com Teigha(R) Core Db");
             else if (strEQc (dxfname, "LAYOUTPRINTCONFIG"))
               strcpy (appname, "CSD_APP");
+            else if (strEQc (dxfname, "CAMERA"))
+              strcpy (appname, "ACCAMERA");
             else
               {
                 strcpy (appname, result->cppname);
