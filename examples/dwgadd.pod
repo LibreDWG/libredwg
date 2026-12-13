@@ -569,6 +569,23 @@ but use the absolute ref.
 
 E.g. C<5.1.15> for HEADER.LTYPE_BYLAYER.
 
+=item B<handle> as C<"name">
+
+Entity and object handle fields, also in vectors and structs, accept the
+name of a table record or of a dictionary entry. The field name selects
+where to search: e.g. C<layer> the LAYER table, C<ltype> LTYPE,
+C<dimstyle> DIMSTYLE, C<style> STYLE, C<mleaderstyle> the
+ACAD_MLEADERSTYLE dictionary, C<material> ACAD_MATERIAL, C<scale>
+ACAD_SCALELIST. Dictionaries are searched by key and by the name of the
+object. Other fields search all tables and dictionaries of the named
+object dictionary, and the name must be unique there.
+An unknown or ambiguous name is an error.
+
+    line.layer = "0"
+    text.style = "Standard"
+    multileader.mleaderstyle = "Standard"
+    dimlin.dimstyle = "ISO-25"
+
 =back
 
 =cut

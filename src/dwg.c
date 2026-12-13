@@ -3203,6 +3203,9 @@ dwg_find_dicthandle_objname (Dwg_Data *restrict dwg, BITCODE_H dict,
       if (!hobj || !hobj->tio.object || !hobj->tio.object->tio.APPID
           || !hobj->name)
         continue;
+      // objects without a name field, like LAYOUT or XRECORD
+      if (!dwg_dynapi_entity_field (hobj->name, "name"))
+        continue;
       _o = hobj->tio.object->tio.APPID;
       ok = dwg_dynapi_entity_utf8text (_o, hobj->name, "name", &hdlname,
                                        &isnew, NULL);

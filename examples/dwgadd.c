@@ -772,7 +772,8 @@ typedef struct
   size_t size;       /* size of the value */
   char *ctxbase;     /* the struct holding the last field */
   char ctxname[80];  /* its entity, object or subclass name */
-  int ctx_is_sub;    /* ctxname is a subclass */
+  int ctx_is_sub;    /* 1: ctxname is a subclass, 2: the common entity
+                        fields, 3: the common object fields */
   int is_angle;      /* a direct angle field of the entity */
   const char *field; /* the last field name */
 } field_path_t;
@@ -930,8 +931,17 @@ put_int (char *addr, const size_t size, const long long value)
 static const Dwg_DYNAPI_field *
 ctx_field (const field_path_t *fp, const char *field)
 {
-  return fp->ctx_is_sub ? dwg_dynapi_subclass_field (fp->ctxname, field)
-                        : dwg_dynapi_entity_field (fp->ctxname, field);
+  switch (fp->ctx_is_sub)
+    {
+    case 1:
+      return dwg_dynapi_subclass_field (fp->ctxname, field);
+    case 2:
+      return dwg_dynapi_common_entity_field (field);
+    case 3:
+      return dwg_dynapi_common_object_field (field);
+    default:
+      return dwg_dynapi_entity_field (fp->ctxname, field);
+    }
 }
 
 /* The integer count field num_<vec> of the vector field vec */
@@ -1029,10 +1039,14 @@ resolve_path (void *obj, const char *name, const char *path, const int grow,
       f = ctx_field (fp, tok);
       if (!f && first)
         {
-          f = is_dwg_entity (name) ? dwg_dynapi_common_entity_field (tok)
-                                   : dwg_dynapi_common_object_field (tok);
+          const int is_entity = is_dwg_entity (name);
+          f = is_entity ? dwg_dynapi_common_entity_field (tok)
+                        : dwg_dynapi_common_object_field (tok);
           if (f) // the common fields are in the parent struct
-            fp->ctxbase = *(char **)obj;
+            {
+              fp->ctxbase = *(char **)obj;
+              fp->ctx_is_sub = is_entity ? 2 : 3;
+            }
         }
       if (!f || !fp->ctxbase)
         return "unknown field";
@@ -1118,8 +1132,11 @@ resolve_path (void *obj, const char *name, const char *path, const int grow,
   return NULL;
 }
 
-/* Assigns the literal value: number, (x y), (x y z), "text" or a handle
-   code.size.ref. Returns an error message or NULL. */
+static const char *set_handle_by_name (Dwg_Data *restrict dwg, char *addr,
+                                       const char *field, const char *name);
+
+/* Assigns the literal value: number, (x y), (x y z), "text", or a handle
+   as code.size.ref or "name". Returns an error message or NULL. */
 static const char *
 assign_value (Dwg_Data *restrict dwg, const field_path_t *fp,
               const char *value)
@@ -1173,9 +1190,19 @@ assign_value (Dwg_Data *restrict dwg, const field_path_t *fp,
         unsigned long ref;
         int n = 0;
         BITCODE_H hdl;
+        if (value[0] == '"')
+          { // a name in its table or dictionary
+            char text[256];
+            const size_t len = strlen (value);
+            if (len < 2 || value[len - 1] != '"' || len - 2 >= sizeof (text))
+              return "invalid name, expected \"name\"";
+            memcpy (text, value + 1, len - 2);
+            text[len - 2] = '\0';
+            return set_handle_by_name (dwg, fp->addr, fp->field, text);
+          }
         if (3 != sscanf (value, "%u.%u.%lX%n", &code, &size, &ref, &n)
             || value[n] || code > 15)
-          return "invalid handle, expected code.size.ref";
+          return "invalid handle, expected code.size.ref or \"name\"";
         hdl = dwg_add_handleref (dwg, (BITCODE_RC)code, (BITCODE_RLL)ref,
                                  NULL);
         memcpy (fp->addr, &hdl, sizeof (hdl));
@@ -1274,6 +1301,163 @@ format_value (const field_path_t *fp, char *buf, const size_t size)
   return NULL;
 }
 
+/* The table or NOD dictionary a handle field name refers to.
+   The more specific names first. */
+static const struct
+{
+  const char *field; /* substring of the lowercase field name */
+  const char *table; /* table name, or NULL */
+  const char *dict;  /* NOD dictionary name, or NULL */
+} handle_hints[] = {
+  { "dimstyle", "DIMSTYLE", NULL },
+  { "mleaderstyle", NULL, "ACAD_MLEADERSTYLE" },
+  { "tablestyle", NULL, "ACAD_TABLESTYLE" },
+  { "mlinestyle", NULL, "ACAD_MLINESTYLE" },
+  { "mlstyle", NULL, "ACAD_MLINESTYLE" },
+  { "visualstyle", NULL, "ACAD_VISUALSTYLE" },
+  { "plotstyle", NULL, "ACAD_PLOTSTYLENAME" },
+  { "detailviewstyle", NULL, "ACAD_DETAILVIEWSTYLE" },
+  { "sectionviewstyle", NULL, "ACAD_SECTIONVIEWSTYLE" },
+  { "material", NULL, "ACAD_MATERIAL" },
+  { "scale", NULL, "ACAD_SCALELIST" },
+  { "group", NULL, "ACAD_GROUP" },
+  { "layout", NULL, "ACAD_LAYOUT" },
+  { "ltype", "LTYPE", NULL },
+  { "linetype", "LTYPE", NULL },
+  { "layer", "LAYER", NULL },
+  { "style", "STYLE", NULL },
+  { "block", "BLOCK", NULL },
+  { "ucs", "UCS", NULL },
+  { "vport", "VPORT", NULL },
+  { "view", "VIEW", NULL },
+  { "appid", "APPID", NULL },
+};
+
+static const char *const all_tables[]
+    = { "BLOCK", "LAYER", "STYLE", "LTYPE",    "VIEW",
+        "UCS",   "VPORT", "APPID", "DIMSTYLE", NULL };
+
+/* Search name in the NOD dictionary dictname, by key or by object name */
+static BITCODE_H
+find_in_nod_dict (Dwg_Data *restrict dwg, const char *dictname,
+                  const char *name)
+{
+  BITCODE_H dict = dwg_find_dictionary (dwg, dictname);
+  BITCODE_H ref;
+  if (!dict)
+    return NULL;
+  ref = dwg_find_dicthandle (dwg, dict, name);
+  if (!ref)
+    ref = dwg_find_dicthandle_objname (dwg, dict, name);
+  return ref;
+}
+
+/* Returns the absolute handle of the table record or dictionary object
+   with this name, for the handle field. Without a hint by the field name,
+   all tables and NOD dictionaries are searched, and the name must be
+   unique. Returns 0 if not found, with *where set to the searched
+   place, or to "ambiguous". */
+static BITCODE_RLL
+lookup_handle_name (Dwg_Data *restrict dwg, const char *field,
+                    const char *name, const char **where)
+{
+  char lfield[80];
+  size_t k;
+  BITCODE_H ref = NULL;
+  BITCODE_RLL found = 0;
+  int num_found = 0;
+  Dwg_Object *nod;
+
+  for (k = 0; field[k] && k < sizeof (lfield) - 1; k++)
+    lfield[k] = (char)tolower ((unsigned char)field[k]);
+  lfield[k] = '\0';
+  for (k = 0; k < (size_t)ARRAY_SIZE (handle_hints); k++)
+    if (strstr (lfield, handle_hints[k].field))
+      {
+        if (handle_hints[k].table)
+          {
+            *where = handle_hints[k].table;
+            ref = dwg_find_tablehandle (dwg, name, handle_hints[k].table);
+          }
+        else
+          {
+            *where = handle_hints[k].dict;
+            ref = find_in_nod_dict (dwg, handle_hints[k].dict, name);
+          }
+        return ref ? ref->absolute_ref : 0;
+      }
+  // no hint: search everywhere, the name must be unique
+  *where = "all tables and dictionaries";
+  for (k = 0; all_tables[k]; k++)
+    if ((ref = dwg_find_tablehandle (dwg, name, all_tables[k]))
+        && ref->absolute_ref != found)
+      {
+        found = ref->absolute_ref;
+        num_found++;
+      }
+  nod = dwg_find_nod (dwg);
+  if (nod && nod->fixedtype == DWG_TYPE_DICTIONARY)
+    {
+      const Dwg_Object_DICTIONARY *d = nod->tio.object->tio.DICTIONARY;
+      // the NOD entries themselves, like ACAD_GROUP
+      if ((ref = dwg_find_dictionary (dwg, name))
+          && ref->absolute_ref != found)
+        {
+          found = ref->absolute_ref;
+          num_found++;
+        }
+      for (BITCODE_BL i = 0; i < d->numitems; i++)
+        {
+          Dwg_Object *o = d->itemhandles && d->itemhandles[i]
+                              ? dwg_ref_object (dwg, d->itemhandles[i])
+                              : NULL;
+          if (!o || o->fixedtype != DWG_TYPE_DICTIONARY)
+            continue;
+          if (((ref = dwg_find_dicthandle (dwg, d->itemhandles[i], name))
+               || (ref = dwg_find_dicthandle_objname (dwg, d->itemhandles[i],
+                                                      name)))
+              && ref->absolute_ref != found)
+            {
+              found = ref->absolute_ref;
+              num_found++;
+            }
+        }
+    }
+  if (num_found > 1)
+    {
+      *where = "ambiguous";
+      return 0;
+    }
+  return found;
+}
+
+/* Sets the handle field at addr to the object with the name. Keeps the
+   ref code of the old handle, default 5 (hard pointer). Returns an error
+   message or NULL. */
+static const char *
+set_handle_by_name (Dwg_Data *restrict dwg, char *addr, const char *field,
+                    const char *name)
+{
+  static char errbuf[160];
+  const char *where = "";
+  BITCODE_H old, hdl;
+  BITCODE_RLL absref = lookup_handle_name (dwg, field, name, &where);
+  if (!absref)
+    {
+      if (strEQc (where, "ambiguous"))
+        snprintf (errbuf, sizeof (errbuf),
+                  "\"%.100s\" is ambiguous, use code.size.ref", name);
+      else
+        snprintf (errbuf, sizeof (errbuf), "\"%.100s\" not found in %.40s",
+                  name, where);
+      return errbuf;
+    }
+  memcpy (&old, addr, sizeof (old));
+  hdl = dwg_add_handleref (dwg, old ? old->handleref.code : 5, absref, NULL);
+  memcpy (addr, &hdl, sizeof (hdl));
+  return NULL;
+}
+
 /* VAR.path = value for paths with vectors or structs, and num_vec resizes.
    obj is the last entity or object if it has the type name, else NULL.
    Returns 1 if the line was such an assignment, 0 if not. */
@@ -1311,15 +1495,11 @@ set_ent_path (Dwg_Data *restrict dwg, char *restrict p, const char *var,
       const Dwg_DYNAPI_field *cf;
       size_t vlen;
       if (strncmp (lhs, "num_", 4))
-        {
-          const Dwg_DYNAPI_field *hf;
-          s = eq + 1;
-          while (*s == ' ' || *s == '\t')
-            s++;
-          if (dwg_dynapi_entity_field (name, lhs) || *s == '"')
-            return 0;
-          hf = is_dwg_entity (name) ? dwg_dynapi_common_entity_field (lhs)
-                                    : dwg_dynapi_common_object_field (lhs);
+        { // all handles: code.size.ref or "name"
+          const Dwg_DYNAPI_field *hf = dwg_dynapi_entity_field (name, lhs);
+          if (!hf)
+            hf = is_dwg_entity (name) ? dwg_dynapi_common_entity_field (lhs)
+                                      : dwg_dynapi_common_object_field (lhs);
           if (!hf || value_kind (hf->type) != KIND_HANDLE)
             return 0;
         }
@@ -1327,6 +1507,16 @@ set_ent_path (Dwg_Data *restrict dwg, char *restrict p, const char *var,
         {
           vf = dwg_dynapi_entity_field (name, &lhs[4]);
           cf = dwg_dynapi_entity_field (name, lhs);
+          if (!vf && is_dwg_entity (name))
+            {
+              vf = dwg_dynapi_common_entity_field (&lhs[4]);
+              cf = dwg_dynapi_common_entity_field (lhs);
+            }
+          else if (!vf)
+            {
+              vf = dwg_dynapi_common_object_field (&lhs[4]);
+              cf = dwg_dynapi_common_object_field (lhs);
+            }
           vlen = vf ? strlen (vf->type) : 0;
           if (!vf || !cf || !vf->is_malloc || !vlen
               || vf->type[vlen - 1] != '*')
@@ -1819,26 +2009,6 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                     ent.type == DWG_TYPE_##name ? (void *)ent.u.var : NULL))  \
     {                                                                         \
     }                                                                         \
-  else if (4                                                                  \
-           == SSCANF_S (p, #var "." FMT_NAME " = %d.%d.%X\n", s1 SZ, &i1,     \
-                        &i2, &u))                                             \
-    {                                                                         \
-      BITCODE_H hdl;                                                          \
-      const Dwg_DYNAPI_field *f;                                              \
-      if (!ent.u.var || ent.type != DWG_TYPE_##name)                          \
-        {                                                                     \
-          log_p (DWG_LOGLEVEL_ERROR, p);                                      \
-          LOG_ERROR ("wrong last entity type 0x%x, needing " #var "\n",       \
-                     ent.type);                                               \
-          exit (1);                                                           \
-        }                                                                     \
-      f = dwg_dynapi_entity_field (#name, s1);                                \
-      if (!f || !strEQc (f->type, "H"))                                       \
-        field_error (p, #var, s1);                                            \
-      hdl = dwg_add_handleref (dwg, i1, u, NULL);                             \
-      dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &hdl, 0);            \
-      LOG_TRACE (#var ".%s = %d.%d.%X\n", s1, i1, i2, u);                     \
-    }                                                                         \
   else if (2 == SSCANF_S (p, #var "." FMT_NAME " = %lf\n", s1 SZ, &f1))       \
     {                                                                         \
       const Dwg_DYNAPI_field *f = dwg_dynapi_entity_field (#name, s1);        \
@@ -1887,34 +2057,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       {                                                                       \
         const Dwg_DYNAPI_field *ef                                            \
             = dwg_dynapi_entity_field (#name, s1);                            \
-        const Dwg_DYNAPI_field *cf                                            \
-            = ef ? NULL : dwg_dynapi_common_entity_field (s1);                \
-        const Dwg_DYNAPI_field *hf                                            \
-            = (ef && strEQc (ef->type, "H"))                                  \
-                  ? ef                                                        \
-                  : (cf && strEQc (cf->type, "H")) ? cf : NULL;               \
-        if (hf)                                                               \
-          {                                                                   \
-            char tblname[64];                                                 \
-            size_t k;                                                         \
-            BITCODE_H hdl;                                                    \
-            for (k = 0; s1[k] && k < sizeof (tblname) - 1; k++)               \
-              tblname[k] = toupper ((unsigned char)s1[k]);                    \
-            tblname[k] = '\0';                                                \
-            hdl = dwg_find_tablehandle (dwg, text, tblname);                  \
-            if (hdl)                                                          \
-              {                                                               \
-                if (cf)                                                       \
-                  dwg_dynapi_common_set_value (ent.u.var, s1, &hdl, 0);       \
-                else                                                          \
-                  dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &hdl,    \
-                                               0);                            \
-                LOG_TRACE (#var ".%s = \"%s\"\n", s1, text);                  \
-              }                                                               \
-            else                                                              \
-              LOG_WARN (#var ".%s = \"%s\": table not found\n", s1, text);    \
-          }                                                                   \
-        else if (ef && ef->is_string)                                         \
+        if (ef && ef->is_string)                                              \
           {                                                                   \
             str = strdup (text);                                              \
             dwg_dynapi_entity_set_value (ent.u.var, #name, s1, &str, 1);      \
