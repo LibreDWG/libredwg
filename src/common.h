@@ -748,18 +748,18 @@ is_insert_polyline (const enum DWG_OBJECT_TYPE fixedtype)
          || fixedtype == DWG_TYPE_POLYLINE_MESH;
 }
 
-/* DXF $ACADMAINTVER: the product maintenance version, not the DWG header
-   byte, which is 0 in AutoCAD 2027 DWGs. AutoCAD reads newer fields only from
-   a high enough value: an r2018 MTEXT text frame (90 16) with 0 is rejected
-   ("Missing DXF group code: 90"). Keep a non-zero DWG value when writing the
-   same version, else use what AutoCAD LT 2027 writes for the target. */
+/* DXF $ACADMAINTVER: the maintenance version a*cad LT 2027 writes for the
+   target, whatever the DWG header byte (0 in its own DWGs); the DWG value
+   before r2000. Tested with a*cad LT 2027, its own DXFs of 7 drawings with
+   only this value changed: r2000 is rejected up to 2 ("GroupTable dictionary
+   was not defined in NamedObject dictionary"), r2010 up to 3 ("File lacks
+   the NamedObject dictionary"), an r2018 MTEXT text frame (90 16) up to 1
+   ("Missing DXF group code: 90"). Higher values, up to the maximum, and the
+   ones it writes, open as the original. */
 static inline BITCODE_RL
 dxf_acadmaintver (const Dwg_Version_Type version,
-                  const Dwg_Version_Type from_version,
                   const BITCODE_RL maint_version)
 {
-  if (maint_version && version == from_version)
-    return maint_version;
   if (version >= R_2018)
     return 427;
   if (version >= R_2013)

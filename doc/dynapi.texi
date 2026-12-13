@@ -12,7 +12,7 @@ All header variables.
 @vtable @code
 
 @item ACADMAINTVER
-RC
+RC,	DXF 90
 @item ANGBASE
 BD,	DXF 50
 @item ANGDIR

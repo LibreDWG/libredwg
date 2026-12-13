@@ -2401,6 +2401,8 @@ dxfb_header_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   double ms;
   const int minimal = dwg->opts & DWG_OPTS_MINIMAL;
   const char *codepage = dxf_codepage (dwg->header.codepage, dwg);
+  const BITCODE_RL acadmaintver
+      = dxf_acadmaintver (dat->version, dwg->header.maint_version);
 
   if (dwg->header.codepage != 30 && dwg->header.codepage != 29
       && dwg->header.codepage != 0 && dwg->header.version < R_2007)
