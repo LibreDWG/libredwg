@@ -62397,12 +62397,20 @@ static int test_MTEXTATTRIBUTEOBJECTCONTEXTDATA (const Dwg_Object *obj)
     mtextattributeobjectcontextdata->class_version--;
   }
   {
-    Dwg_Object_SCALE context;
+    Dwg_Object_MTEXTOBJECTCONTEXTDATA context;
     if (dwg_dynapi_entity_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "context", &context, NULL)
-        && !memcmp (&context, &mtextattributeobjectcontextdata->context, sizeof (Dwg_Object_SCALE)))
+        && !memcmp (&context, &mtextattributeobjectcontextdata->context, sizeof (Dwg_Object_MTEXTOBJECTCONTEXTDATA)))
         pass ();
     else
-        fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.context [Dwg_Object_SCALE]");
+        fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.context [Dwg_Object_MTEXTOBJECTCONTEXTDATA]");
+  }
+  {
+    BITCODE_H context_owner;
+    if (dwg_dynapi_entity_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "context_owner", &context_owner, NULL)
+        && !memcmp (&context_owner, &mtextattributeobjectcontextdata->context_owner, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.context_owner [H]");
   }
   {
     BITCODE_B enable_context;
@@ -62487,6 +62495,36 @@ static int test_MTEXTATTRIBUTEOBJECTCONTEXTDATA (const Dwg_Object *obj)
         pass ();
     else
         fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.scale [H]");
+  }
+  {
+    BITCODE_BS unknown_bs1;
+    if (dwg_dynapi_entity_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "unknown_bs1", &unknown_bs1, NULL)
+        && unknown_bs1 == mtextattributeobjectcontextdata->unknown_bs1)
+      pass ();
+    else
+      fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.unknown_bs1 [BS] %hu != %hu", mtextattributeobjectcontextdata->unknown_bs1, unknown_bs1);
+    unknown_bs1++;
+    if (dwg_dynapi_entity_set_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "unknown_bs1", &unknown_bs1, 0)
+        && unknown_bs1 == mtextattributeobjectcontextdata->unknown_bs1)
+      pass ();
+    else
+      fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.unknown_bs1 [BS] set+1 %hu != %hu", mtextattributeobjectcontextdata->unknown_bs1, unknown_bs1);
+    mtextattributeobjectcontextdata->unknown_bs1--;
+  }
+  {
+    BITCODE_BS unknown_bs2;
+    if (dwg_dynapi_entity_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "unknown_bs2", &unknown_bs2, NULL)
+        && unknown_bs2 == mtextattributeobjectcontextdata->unknown_bs2)
+      pass ();
+    else
+      fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.unknown_bs2 [BS] %hu != %hu", mtextattributeobjectcontextdata->unknown_bs2, unknown_bs2);
+    unknown_bs2++;
+    if (dwg_dynapi_entity_set_value (mtextattributeobjectcontextdata, "MTEXTATTRIBUTEOBJECTCONTEXTDATA", "unknown_bs2", &unknown_bs2, 0)
+        && unknown_bs2 == mtextattributeobjectcontextdata->unknown_bs2)
+      pass ();
+    else
+      fail ("MTEXTATTRIBUTEOBJECTCONTEXTDATA.unknown_bs2 [BS] set+1 %hu != %hu", mtextattributeobjectcontextdata->unknown_bs2, unknown_bs2);
+    mtextattributeobjectcontextdata->unknown_bs2--;
   }
   if (failed && (is_class_unstable ("MTEXTATTRIBUTEOBJECTCONTEXTDATA") || is_class_debugging ("MTEXTATTRIBUTEOBJECTCONTEXTDATA")))
     {

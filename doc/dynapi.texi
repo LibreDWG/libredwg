@@ -28544,19 +28544,19 @@ BS,	DXF 177
 3BD
 @item endpt
 3BD
-@item angle_name
-T,	DXF 305
-@item angle_desc
-T,	DXF 306
 @item distance_name
-T,	DXF 307
+T,	DXF 305
 @item distance_desc
+T,	DXF 306
+@item angle_name
+T,	DXF 307
+@item angle_desc
 T,	DXF 308
 @item offset
 BD,	DXF 140
-@item angle_value_set
-Dwg_BLOCKPARAMVALUESET
 @item distance_value_set
+Dwg_BLOCKPARAMVALUESET
+@item angle_value_set
 Dwg_BLOCKPARAMVALUESET
 
 @end vtable
@@ -31578,8 +31578,14 @@ BD,	DXF 50
 2RD,	DXF 11
 @item enable_context
 B,	DXF 290
+@item unknown_bs1
+BS
+@item unknown_bs2
+BS
+@item context_owner
+H
 @item context
-Dwg_Object_SCALE
+Dwg_Object_MTEXTOBJECTCONTEXTDATA
 
 @end vtable
 @end indentedblock
