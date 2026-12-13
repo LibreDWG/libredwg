@@ -395,16 +395,16 @@ done
 # GH #1679: ATTRIB, VERTEX and SEQEND of paper space INSERT and POLYLINE
 dwg="$DATADIR/2018/pspace_attrib.dwg"
 dxf="$DATADIR/2018/pspace_attrib.dxf"
-tgt="../pspace_attrib_pspace.dxf"
-log="pspace_attrib_pspace.dxf.log"
+tgt="../pspace_attrib_2018.dxf"
+log="pspace_attrib_2018.dxf.log"
 rm "./$log" 2>/dev/null
 check_pspace
 # GH #1681: $PSPACE names another layout than the BLOCK_CONTROL paper space.
 # example_2000 with $PSPACE 0x50 (Layout1), not 0x55, and the header CRC.
 # As ODA, the only paper space entity in ENTITIES is the VIEWPORT of 0x55.
 dwg="pspace_mismatch.dwg"
-tgt="../pspace_mismatch.dxf"
-log="pspace_mismatch.dxf.log"
+tgt="../pspace_mismatch_2000.dxf"
+log="pspace_mismatch_2000.dxf.log"
 rm "./$log" 2>/dev/null
 if cp "$DATADIR/example_2000.dwg" "$dwg" && chmod u+w "$dwg" \
    && printf '\120' | dd of="$dwg" bs=1 seek=25145 conv=notrunc 2>/dev/null \
