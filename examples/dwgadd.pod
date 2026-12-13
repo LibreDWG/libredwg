@@ -9,6 +9,43 @@ dwgadd.5 - Format of the LibreDWG dwgadd example input-file
 The L<dwgadd> program accepts this input format to add entities and objects
 to a DWG file.
 
+=head1 SYNOPSIS
+
+    version 2004
+    HEADER.VIEWSIZE = 1.2345
+    HEADER.ANGBASE = 90
+    point (2 0 0)
+    text "test" (0.0 1.0 0.0) 8
+    block "bloko"
+    attdef 8 0 "prompt" (0.0 1.0 0.0) TAG "default_text"
+    line (0 1 0) (1 1 0)
+    endblk
+    ucs (0 1 0) (1 0 0) (0 0 1) "Ucs1"
+    ucs.ucs_elevation = 1.0
+    viewport "Viewport1"
+    layout viewport "Model" "ANSI_A_(8.50_x_11.00_Inches)"
+    # the profile REGION for the next solids: a rectangle with a hole
+    region "dwgadd_ext.sat"
+    extruded_solid 3 5.7
+    extruded_solid -2 0
+    revolved_solid (0 0 0) (0 1 0) 270
+    # the path, the last line or lwpolyline
+    line (2.5 1 0) (2.5 1 4)
+    line.layer = "0"
+    extruded_path
+    # field paths: vectors grow, num_ resizes, struct subfields, $(var.path) getters
+    circle $(line.end) 1.0
+    circle.layer = $(line.layer)
+    text "end" $(circle.center) 0.5
+    lwpolyline 2 ((0 20) (1 20))
+    lwpolyline.points[2] = (1 21)
+    lwpolyline.points[3] = $(lwpolyline.points[0])
+    lwpolyline.bulges[3] = 0.5
+    lwpolyline.num_widths = 4
+    lwpolyline.widths[1].start = 0.1
+    lwpolyline.widths[1].end = 0.2
+    lwpolyline.flag = 560
+
 =head1 COMMANDS
 
 commands start at each new line and must begin with a keyword and has optional arguments.
@@ -59,6 +96,80 @@ when a previous C<pspace> command was used. mspace is the default.
 =item B<HEADER>.I<field> = value
 
 Assign L</VALUES> to a HEADER field. See the full documentation of valid HEADER fields.
+
+=item I<var>.I<field> = value
+
+Set a field of the last created entity or object. I<var> is the command
+name of the entity, like C<line> or C<lwpolyline>.
+
+    line (0 0 0) (1 1 0)
+    line.thickness = 2.5
+    line.layer = "0"
+    line.ltype = 5.1.16
+
+=item I<var>.I<vector>[I<i>] = value
+
+Set the element I<i> of a vector field, counting from 0. When I<i> is
+beyond the end, the vector grows, the new elements are zeroed, and its
+count field C<num_>I<vector> follows.
+
+    lwpolyline 2 ((0 0) (1 0))
+    lwpolyline.points[2] = (1 1)
+    lwpolyline.points[3] = (0 1)
+    lwpolyline.bulges[3] = 0.5
+    lwpolyline.flag = 528
+
+C<lwpolyline.points[3]> extends C<num_points> from 2 to 4, and
+C<lwpolyline.bulges[3]> creates the bulges with C<num_bulges> 4.
+Flags telling which optional vectors exist are not set automatically:
+the LWPOLYLINE flag 528 is 512 for closed plus 16 for bulges.
+Fixed arrays have no count field and can not grow, like
+C<vertex_pface_face.vertind[3]>.
+
+=item I<var>.I<num_vector> = count
+
+Resize a vector to exactly I<count> elements. New elements are zeroed,
+and removed strings are freed.
+
+    lwpolyline.num_widths = 4
+    lwpolyline.flag = 560
+
+The LWPOLYLINE flag 32 says that the widths exist.
+
+=item I<var>.I<field>.I<subfield> = value
+
+=item I<var>.I<vector>[I<i>].I<subfield> = value
+
+Set a field of an embedded struct or of a struct element of a vector,
+like the widths of a LWPOLYLINE or the value set of a block parameter.
+Paths may be nested to any depth, and vectors inside structs grow the
+same way.
+
+    lwpolyline.widths[0].start = 0.1
+    lwpolyline.widths[0].end = 0.2
+    mesh.edges[1].idxfrom = 3
+
+=item B<$(>I<var>.I<path>B<)>
+
+Get the value of a field, anywhere in a command line. The reference is
+replaced by the field value as literal, before the line is parsed, so it
+can be used as argument for every command and on the right side of
+setters. I<path> is the same as for the setters, but vectors do not grow:
+an index beyond the end is an error. Angles are returned in degrees,
+strings in double-quotes, points as C<(x y z)> or C<(x y)>, handles as
+C<code.size.ref>.
+
+The variables are the last created entity or object of each type, named
+by its lowercase DXF name, like C<line>, C<lwpolyline> or C<dimension_linear>
+(or the command name C<dimlin>), and C<dict>, C<tbl>.
+
+    line (0 0 0) (5 5 0)
+    line.layer = "0"
+    circle $(line.end) 1.0
+    circle.layer = $(line.layer)
+    text "end" $(circle.center) 0.5
+    lwpolyline 2 ((0 0) (1 0))
+    lwpolyline.points[1] = $(lwpolyline.points[0])
 
 =item B<point> (3dpoint)
 
@@ -331,6 +442,75 @@ as VBA AddExtrudedSolidAlongPath. r13+
 Revolve the last B<region> around the axis by angle, as VBA
 AddRevolvedSolid. r13+
 
+=item B<wipeout> num_pts ((x y) ...)
+
+Add a WIPEOUT with a closed polygonal boundary of at least 3 points.
+r13+
+
+=item B<mesh> num_vertex ((x y z) ...) num_faces (n i ...) subdiv_level
+
+Add a subdivision MESH, as ObjectARX AcDbSubDMesh::setSubDMesh.
+The face list has num_faces numbers: for each face its vertex count
+followed by its vertex indices, e.g. C<5 (4 0 1 2 3)>. r13+
+
+=item B<helix> (axis_base_pt) (start_pt) base_radius top_radius turns turn_height handedness constraint_type
+
+Add a HELIX around the Z axis. handedness 1: counter-clockwise.
+constraint_type 0: turn height, 1: turns, 2: height. r13+
+
+=item B<light> "name" type (position) (target) intensity hotspot_angle falloff_angle
+
+Add a LIGHT. type 1: distant, 2: point, 3: spot, 10: web. The angles in
+degrees. r2000+
+
+=item B<sun> is_on julian_day msecs intensity
+
+Add a SUN to the *Active VPORT, with the date as julian day and the time as
+milliseconds after midnight. r2000+
+
+=item B<camera> "view_name"
+
+Add a CAMERA of the named VIEW, which is created if missing. r2000+
+
+=item B<geodata> coord_type "coord_system_def" (design_pt) (ref_pt) unit_scale units
+
+Add the GEODATA of the current block. coord_type 0: unknown, 1: local
+grid, 2: projected grid, 3: geographic. units: the horizontal units
+value. r2000+
+
+=item B<pdfunderlay> "file" (ins_pt) scale_factor rotation
+
+=item B<dgnunderlay> "file" (ins_pt) scale_factor rotation
+
+=item B<dwfunderlay> "file" (ins_pt) scale_factor rotation
+
+Attach an underlay file, re-using or creating its definition. The rotation
+in degrees. r2000+
+
+=item B<pdfdefinition> "file" "page"
+
+=item B<dgndefinition> "file" "model"
+
+=item B<dwfdefinition> "file" "sheet"
+
+Add an underlay definition of the file and item name to the NOD
+ACAD_{PDF,DGN,DWF}DEFINITIONS dictionary. r2000+
+
+=item B<draworder> top|bottom
+
+Move the last added entity to the top or bottom of the draw order of the
+current block, via its SORTENTSTABLE, as VBA SortentsTable.MoveToTop or
+MoveToBottom. r2000+
+
+=item B<scale> "name" paper_units drawing_units
+
+Add an annotation SCALE, like "1:2", to the NOD ACAD_SCALELIST. r2000+
+
+=item B<visualstyle> "name" type
+
+Add a VISUALSTYLE to the NOD ACAD_VISUALSTYLE dictionary, with
+AcGiVisualStyle::Type 0-32, 10: custom. r2000+
+
 =item B<layer> "name"
 
 =item B<style> "name"
@@ -381,7 +561,7 @@ esp. (float float) for 2dpoint
 
 (float float float) for 3dpoint. (0 0 0) is a valid 3dpoint.
 
-=item B<handle> as C<D.D.XXX>
+=item B<handle> as C<D.D.XXX> or "name"
 
 <C[0-12]> as type "." decimal digits as size "." hexadecimal absolute ref.
 For relative handle codes, like 6,8,10,12 do not take the 3rd handle part asis,

@@ -749,6 +749,753 @@ field_error (char *restrict p, const char *restrict obj,
   exit (1);
 }
 
+/* Field paths: ENT.vec[i].field, ENT.sub.field, ENT.num_vec */
+
+#define MAX_VECTOR_SIZE 0x100000
+
+enum value_kind
+{
+  KIND_NONE,
+  KIND_INT,
+  KIND_FLOAT,
+  KIND_2D,
+  KIND_3D,
+  KIND_HANDLE,
+  KIND_TEXT
+};
+
+/* A resolved field path of an entity or object */
+typedef struct
+{
+  char *addr;        /* address of the value */
+  char type[80];     /* dynapi type of the value */
+  size_t size;       /* size of the value */
+  char *ctxbase;     /* the struct holding the last field */
+  char ctxname[80];  /* its entity, object or subclass name */
+  int ctx_is_sub;    /* ctxname is a subclass */
+  int is_angle;      /* a direct angle field of the entity */
+  const char *field; /* the last field name */
+} field_path_t;
+
+static enum value_kind
+value_kind (const char *type)
+{
+  static const char *const ints[]
+      = { "B",   "BB",  "3B",  "4BITS", "BS",  "BSd", "BSx", "BL",
+          "BLd", "BLx", "RC",  "RCd",   "RCx", "RS",  "RSd", "RSx",
+          "RL",  "RLd", "RLx", "RLL",   "BLL", "MS",  NULL };
+  for (int k = 0; ints[k]; k++)
+    if (strEQ (type, ints[k]))
+      return KIND_INT;
+  if (strEQc (type, "BD") || strEQc (type, "RD"))
+    return KIND_FLOAT;
+  if (strEQc (type, "2RD") || strEQc (type, "2BD") || strEQc (type, "2DPOINT"))
+    return KIND_2D;
+  if (strEQc (type, "3RD") || strEQc (type, "3BD") || strEQc (type, "3DPOINT")
+      || strEQc (type, "BE"))
+    return KIND_3D;
+  if (strEQc (type, "H"))
+    return KIND_HANDLE;
+  if (strEQc (type, "T") || strEQc (type, "TV") || strEQc (type, "TU"))
+    return KIND_TEXT;
+  return KIND_NONE;
+}
+
+/* The size of a scalar vector element, or 0 */
+static size_t
+scalar_size (const char *type)
+{
+  switch (value_kind (type))
+    {
+    case KIND_INT:
+      if (strEQc (type, "BLL") || strEQc (type, "RLL"))
+        return 8;
+      if (type[1] == 'L')
+        return 4;
+      if (strEQc (type, "MS"))
+        return sizeof (BITCODE_MS);
+      if (type[1] == 'S')
+        return 2;
+      return 1;
+    case KIND_FLOAT:
+      return sizeof (double);
+    case KIND_2D:
+      return 2 * sizeof (double);
+    case KIND_3D:
+      return 3 * sizeof (double);
+    case KIND_HANDLE:
+      return sizeof (BITCODE_H);
+    case KIND_TEXT:
+      return sizeof (BITCODE_T);
+    case KIND_NONE:
+    default:
+      return 0;
+    }
+}
+
+/* The subclass name of a struct type like "Dwg_LWPOLYLINE_width" or
+   "struct _dwg_TableCell", without the trailing '*'. 0 if none. */
+static int
+subclass_name (const char *type, char *sub, const size_t size)
+{
+  const char *s;
+  size_t n;
+  if (!strncmp (type, "Dwg_", 4))
+    s = type + 4;
+  else if (!strncmp (type, "struct _dwg_", 12))
+    s = type + 12;
+  else
+    return 0;
+  if (!strncmp (s, "object_", 7) || !strncmp (s, "entity_", 7))
+    return 0; // parent pointers
+  n = strlen (s);
+  if (n && s[n - 1] == '*')
+    n--;
+  if (!n || n >= size)
+    return 0;
+  memcpy (sub, s, n);
+  sub[n] = '\0';
+  return dwg_dynapi_subclass_fields (sub) != NULL;
+}
+
+static int
+type_is_signed (const char *type)
+{
+  const size_t n = strlen (type);
+  return n > 1 && type[n - 1] == 'd';
+}
+
+static long long
+get_int (const char *addr, const size_t size, const int is_signed)
+{
+  switch (size)
+    {
+    case 1:
+      return is_signed ? (long long)*(const signed char *)addr
+                       : (long long)*(const unsigned char *)addr;
+    case 2:
+      {
+        uint16_t v;
+        memcpy (&v, addr, 2);
+        return is_signed ? (long long)(int16_t)v : (long long)v;
+      }
+    case 4:
+      {
+        uint32_t v;
+        memcpy (&v, addr, 4);
+        return is_signed ? (long long)(int32_t)v : (long long)v;
+      }
+    case 8:
+      {
+        int64_t v;
+        memcpy (&v, addr, 8);
+        return (long long)v;
+      }
+    default:
+      return 0;
+    }
+}
+
+static void
+put_int (char *addr, const size_t size, const long long value)
+{
+  switch (size)
+    {
+    case 1:
+      *(unsigned char *)addr = (unsigned char)value;
+      break;
+    case 2:
+      {
+        const uint16_t v = (uint16_t)value;
+        memcpy (addr, &v, 2);
+      }
+      break;
+    case 4:
+      {
+        const uint32_t v = (uint32_t)value;
+        memcpy (addr, &v, 4);
+      }
+      break;
+    case 8:
+      {
+        const int64_t v = (int64_t)value;
+        memcpy (addr, &v, 8);
+      }
+      break;
+    default:
+      break;
+    }
+}
+
+static const Dwg_DYNAPI_field *
+ctx_field (const field_path_t *fp, const char *field)
+{
+  return fp->ctx_is_sub ? dwg_dynapi_subclass_field (fp->ctxname, field)
+                        : dwg_dynapi_entity_field (fp->ctxname, field);
+}
+
+/* The integer count field num_<vec> of the vector field vec */
+static const Dwg_DYNAPI_field *
+count_field (const field_path_t *fp, const char *vec)
+{
+  char num[80];
+  const Dwg_DYNAPI_field *cf;
+  if (strlen (vec) + 5 > sizeof (num))
+    return NULL;
+  strcpy (num, "num_");
+  strcat (num, vec);
+  cf = ctx_field (fp, num);
+  if (!cf || value_kind (cf->type) != KIND_INT)
+    return NULL;
+  return cf;
+}
+
+/* Resizes the vector field vf of the struct fp->ctxbase to n elements,
+   and sets its count field cf. Returns an error message or NULL. */
+static const char *
+resize_vector (const field_path_t *fp, const Dwg_DYNAPI_field *vf,
+               const Dwg_DYNAPI_field *cf, const long long n)
+{
+  char elem[80];
+  char sub[80];
+  size_t esize, len;
+  long long count;
+  char **arrp = (char **)(fp->ctxbase + vf->offset);
+  char *arr = *arrp;
+  len = strlen (vf->type);
+  if (!len || vf->type[len - 1] != '*' || len >= sizeof (elem))
+    return "not a vector";
+  memcpy (elem, vf->type, len - 1);
+  elem[len - 1] = '\0';
+  esize = scalar_size (elem);
+  if (!esize && subclass_name (elem, sub, sizeof (sub)))
+    esize = (size_t)dwg_dynapi_fields_size (sub);
+  if (!esize)
+    return "unsupported vector type";
+  if (n < 0 || n > MAX_VECTOR_SIZE)
+    return "invalid vector size";
+  count = arr ? get_int (fp->ctxbase + cf->offset, cf->size, 0) : 0;
+  if (n < count && value_kind (elem) == KIND_TEXT)
+    for (long long k = n; k < count; k++)
+      free (*(BITCODE_T *)(arr + k * esize));
+  if (n == 0)
+    {
+      free (arr);
+      arr = NULL;
+    }
+  else
+    {
+      char *newarr = (char *)realloc (arr, (size_t)n * esize);
+      if (!newarr)
+        return "out of memory";
+      arr = newarr;
+      if (n > count)
+        memset (arr + count * esize, 0, (size_t)(n - count) * esize);
+    }
+  *arrp = arr;
+  put_int (fp->ctxbase + cf->offset, cf->size, n);
+  return NULL;
+}
+
+/* Resolves a field path like "vec[2].field" of the entity or object obj
+   with the DXF name. Vectors grow to the index when grow is set, and
+   their num_vec count follows. Returns an error message or NULL. */
+static const char *
+resolve_path (void *obj, const char *name, const char *path, const int grow,
+              field_path_t *fp)
+{
+  const char *s = path;
+  int first = 1;
+
+  memset (fp, 0, sizeof (*fp));
+  fp->ctxbase = (char *)obj;
+  if (strlen (name) >= sizeof (fp->ctxname))
+    return "invalid name";
+  strcpy (fp->ctxname, name);
+  for (;;)
+    {
+      char tok[80];
+      size_t n = 0;
+      const Dwg_DYNAPI_field *f;
+      while (isalnum ((unsigned char)*s) || *s == '_')
+        {
+          if (n >= sizeof (tok) - 1)
+            return "field name too long";
+          tok[n++] = *s++;
+        }
+      tok[n] = '\0';
+      if (!n)
+        return "missing field name";
+      f = ctx_field (fp, tok);
+      if (!f && first)
+        {
+          f = is_dwg_entity (name) ? dwg_dynapi_common_entity_field (tok)
+                                   : dwg_dynapi_common_object_field (tok);
+          if (f) // the common fields are in the parent struct
+            fp->ctxbase = *(char **)obj;
+        }
+      if (!f || !fp->ctxbase)
+        return "unknown field";
+      if (strlen (f->type) >= sizeof (fp->type))
+        return "unsupported field type";
+      strcpy (fp->type, f->type);
+      fp->field = f->name;
+      fp->addr = fp->ctxbase + f->offset;
+      fp->size = f->size;
+      fp->is_angle = first && !fp->ctx_is_sub && fp->ctxbase == (char *)obj
+                     && dwg_dynapi_is_angle (name, f->name);
+      first = 0;
+      if (*s == '[')
+        {
+          char *endp;
+          const long idx = strtol (s + 1, &endp, 10);
+          const size_t len = strlen (fp->type);
+          char sub[80];
+          size_t esize;
+          if (endp == s + 1 || *endp != ']' || idx < 0
+              || idx >= MAX_VECTOR_SIZE)
+            return "invalid index";
+          s = endp + 1;
+          if (len && fp->type[len - 1] == '*' && f->is_malloc)
+            { // a vector with a num_ count
+              const Dwg_DYNAPI_field *cf = count_field (fp, f->name);
+              long long count;
+              if (!cf)
+                return "vector without count field";
+              fp->type[len - 1] = '\0';
+              esize = scalar_size (fp->type);
+              if (!esize && subclass_name (fp->type, sub, sizeof (sub)))
+                esize = (size_t)dwg_dynapi_fields_size (sub);
+              if (!esize)
+                return "unsupported vector type";
+              count = *(char **)fp->addr
+                          ? get_int (fp->ctxbase + cf->offset, cf->size, 0)
+                          : 0;
+              if (idx >= count)
+                {
+                  const char *err;
+                  if (!grow)
+                    return "index out of range";
+                  err = resize_vector (fp, f, cf, (long long)idx + 1);
+                  if (err)
+                    return err;
+                }
+              fp->addr = *(char **)fp->addr + (size_t)idx * esize;
+              fp->size = esize;
+            }
+          else if (!f->is_malloc && (esize = scalar_size (fp->type))
+                   && f->size > esize && f->size % esize == 0)
+            { // a fixed array, like VERTEX_PFACE_FACE.vertind[4]
+              if ((size_t)idx >= f->size / esize)
+                return "index out of range";
+              fp->addr += (size_t)idx * esize;
+              fp->size = esize;
+            }
+          else
+            return "not a vector";
+        }
+      if (*s != '.')
+        break;
+      // descend into the struct
+      s++;
+      {
+        char sub[80];
+        const size_t len = strlen (fp->type);
+        if (!subclass_name (fp->type, sub, sizeof (sub)))
+          return "not a struct";
+        if (len && fp->type[len - 1] == '*')
+          fp->ctxbase = *(char **)fp->addr;
+        else
+          fp->ctxbase = fp->addr;
+        if (!fp->ctxbase)
+          return "empty struct";
+        strcpy (fp->ctxname, sub);
+        fp->ctx_is_sub = 1;
+      }
+    }
+  if (*s)
+    return "invalid field path";
+  return NULL;
+}
+
+/* Assigns the literal value: number, (x y), (x y z), "text" or a handle
+   code.size.ref. Returns an error message or NULL. */
+static const char *
+assign_value (Dwg_Data *restrict dwg, const field_path_t *fp,
+              const char *value)
+{
+  char *endp;
+  switch (value_kind (fp->type))
+    {
+    case KIND_INT:
+      {
+        const long long v = strtoll (value, &endp, 10);
+        if (endp == value || *endp)
+          return "invalid integer";
+        if (fp->size > 8)
+          return "unsupported field type";
+        put_int (fp->addr, fp->size, v);
+        return NULL;
+      }
+    case KIND_FLOAT:
+      {
+        double v = strtod (value, &endp);
+        if (endp == value || *endp)
+          return "invalid number";
+        if (fp->is_angle)
+          v = deg2rad (v);
+        memcpy (fp->addr, &v, sizeof (v));
+        return NULL;
+      }
+    case KIND_2D:
+    case KIND_3D:
+      {
+        double pt[3] = { 0.0, 0.0, 0.0 };
+        int n = 0;
+        const int dim = value_kind (fp->type) == KIND_2D ? 2 : 3;
+        if (dim == 3)
+          {
+            if (3
+                    != sscanf (value, "(%lf %lf %lf)%n", &pt[0], &pt[1],
+                               &pt[2], &n)
+                || value[n])
+              return "invalid point, expected (x y z)";
+          }
+        else if (2 != sscanf (value, "(%lf %lf)%n", &pt[0], &pt[1], &n)
+                 || value[n])
+          return "invalid point, expected (x y)";
+        memcpy (fp->addr, pt, (size_t)dim * sizeof (double));
+        return NULL;
+      }
+    case KIND_HANDLE:
+      {
+        unsigned code, size;
+        unsigned long ref;
+        int n = 0;
+        BITCODE_H hdl;
+        if (3 != sscanf (value, "%u.%u.%lX%n", &code, &size, &ref, &n)
+            || value[n] || code > 15)
+          return "invalid handle, expected code.size.ref";
+        hdl = dwg_add_handleref (dwg, (BITCODE_RC)code, (BITCODE_RLL)ref,
+                                 NULL);
+        memcpy (fp->addr, &hdl, sizeof (hdl));
+        return NULL;
+      }
+    case KIND_TEXT:
+      {
+        const size_t len = strlen (value);
+        char *text;
+        BITCODE_T old, str;
+        if (len < 2 || value[0] != '"' || value[len - 1] != '"')
+          return "invalid string, expected \"text\"";
+        text = strdup (value + 1);
+        if (!text)
+          return "out of memory";
+        text[len - 2] = '\0';
+        str = dwg_add_u8_input (dwg, text);
+        free (text);
+        memcpy (&old, fp->addr, sizeof (old));
+        free (old);
+        memcpy (fp->addr, &str, sizeof (str));
+        return NULL;
+      }
+    case KIND_NONE:
+    default:
+      return "unsupported field type";
+    }
+}
+
+/* Formats the value as dwgadd literal into buf. Returns an error message
+   or NULL. */
+static const char *
+format_value (const field_path_t *fp, char *buf, const size_t size)
+{
+  int n;
+  switch (value_kind (fp->type))
+    {
+    case KIND_INT:
+      if (fp->size > 8)
+        return "unsupported field type";
+      n = snprintf (buf, size, "%lld",
+                    get_int (fp->addr, fp->size, type_is_signed (fp->type)));
+      break;
+    case KIND_FLOAT:
+      {
+        double v;
+        memcpy (&v, fp->addr, sizeof (v));
+        if (fp->is_angle)
+          v = rad2deg (v);
+        n = snprintf (buf, size, "%.17g", v);
+      }
+      break;
+    case KIND_2D:
+      {
+        double pt[2];
+        memcpy (pt, fp->addr, sizeof (pt));
+        n = snprintf (buf, size, "(%.17g %.17g)", pt[0], pt[1]);
+      }
+      break;
+    case KIND_3D:
+      {
+        double pt[3];
+        memcpy (pt, fp->addr, sizeof (pt));
+        n = snprintf (buf, size, "(%.17g %.17g %.17g)", pt[0], pt[1], pt[2]);
+      }
+      break;
+    case KIND_HANDLE:
+      {
+        BITCODE_H hdl;
+        memcpy (&hdl, fp->addr, sizeof (hdl));
+        if (!hdl)
+          return "empty handle";
+        n = snprintf (buf, size, "%u.%u.%lX", (unsigned)hdl->handleref.code,
+                      (unsigned)hdl->handleref.size,
+                      (unsigned long)hdl->absolute_ref);
+      }
+      break;
+    case KIND_TEXT:
+      {
+        BITCODE_T str;
+        int isnew = 0;
+        char *u8;
+        memcpy (&str, fp->addr, sizeof (str));
+        u8 = str ? dwg_string_utf8 (str, &isnew) : NULL;
+        n = snprintf (buf, size, "\"%s\"", u8 ? u8 : "");
+        if (isnew)
+          free (u8);
+      }
+      break;
+    case KIND_NONE:
+    default:
+      return "unsupported field type";
+    }
+  if (n < 0 || (size_t)n >= size)
+    return "value too long";
+  return NULL;
+}
+
+/* VAR.path = value for paths with vectors or structs, and num_vec resizes.
+   obj is the last entity or object if it has the type name, else NULL.
+   Returns 1 if the line was such an assignment, 0 if not. */
+static int
+set_ent_path (Dwg_Data *restrict dwg, char *restrict p, const char *var,
+              const char *name, void *obj)
+{
+  const size_t len = strlen (var);
+  const char *nl, *eq, *s;
+  char lhs[256];
+  char value[1024];
+  size_t n;
+  field_path_t fp;
+  const char *err;
+  const Dwg_DYNAPI_field *vf = NULL;
+
+  if (strncmp (p, var, len) || p[len] != '.')
+    return 0;
+  nl = strchr (p, '\n');
+  if (!nl)
+    nl = p + strlen (p);
+  eq = (const char *)memchr (p, '=', (size_t)(nl - p));
+  if (!eq)
+    return 0;
+  s = p + len + 1;
+  n = (size_t)(eq - s);
+  while (n && (s[n - 1] == ' ' || s[n - 1] == '\t'))
+    n--;
+  if (!n || n >= sizeof (lhs))
+    return 0;
+  memcpy (lhs, s, n);
+  lhs[n] = '\0';
+  if (!strpbrk (lhs, "[."))
+    { // a plain field: only num_vec resizes and common handles are ours
+      const Dwg_DYNAPI_field *cf;
+      size_t vlen;
+      if (strncmp (lhs, "num_", 4))
+        {
+          const Dwg_DYNAPI_field *hf;
+          s = eq + 1;
+          while (*s == ' ' || *s == '\t')
+            s++;
+          if (dwg_dynapi_entity_field (name, lhs) || *s == '"')
+            return 0;
+          hf = is_dwg_entity (name) ? dwg_dynapi_common_entity_field (lhs)
+                                    : dwg_dynapi_common_object_field (lhs);
+          if (!hf || value_kind (hf->type) != KIND_HANDLE)
+            return 0;
+        }
+      else
+        {
+          vf = dwg_dynapi_entity_field (name, &lhs[4]);
+          cf = dwg_dynapi_entity_field (name, lhs);
+          vlen = vf ? strlen (vf->type) : 0;
+          if (!vf || !cf || !vf->is_malloc || !vlen
+              || vf->type[vlen - 1] != '*')
+            return 0;
+        }
+    }
+  if (!obj)
+    {
+      log_p (DWG_LOGLEVEL_ERROR, p);
+      LOG_ERROR ("wrong last entity type, needing %s\n", var);
+      exit (1);
+    }
+  s = eq + 1;
+  while (*s == ' ' || *s == '\t')
+    s++;
+  n = (size_t)(nl - s);
+  while (n && (s[n - 1] == ' ' || s[n - 1] == '\t' || s[n - 1] == '\r'))
+    n--;
+  if (n >= sizeof (value))
+    n = sizeof (value) - 1;
+  memcpy (value, s, n);
+  value[n] = '\0';
+
+  err = resolve_path (obj, name, lhs, 1, &fp);
+  if (!err && !strncmp (fp.field, "num_", 4)
+      && (vf = ctx_field (&fp, &fp.field[4])) && vf->is_malloc)
+    {
+      char *endp;
+      const long long num = strtoll (value, &endp, 10);
+      const Dwg_DYNAPI_field *cf = count_field (&fp, vf->name);
+      if (endp == value || *endp)
+        err = "invalid integer";
+      else if (!cf)
+        err = "not a vector count";
+      else
+        err = resize_vector (&fp, vf, cf, num);
+    }
+  else if (!err)
+    err = assign_value (dwg, &fp, value);
+  if (err)
+    {
+      log_p (DWG_LOGLEVEL_ERROR, p);
+      LOG_ERROR ("%s.%s: %s", var, lhs, err);
+      exit (1);
+    }
+  LOG_TRACE ("%s.%s = %s\n", var, lhs, value);
+  return 1;
+}
+
+/* A variable for $(var.path) references */
+typedef struct
+{
+  const char *var;
+  const char *name;
+  void *obj;
+} named_var_t;
+
+/* The first "$(" in the len bytes at s, or NULL */
+static const char *
+find_ref (const char *s, size_t len)
+{
+  size_t i;
+  for (i = 0; i + 1 < len; i++)
+    if (s[i] == '$' && s[i + 1] == '(')
+      return &s[i];
+  return NULL;
+}
+
+/* Returns a malloced copy of the line at p with all $(var.path)
+   references replaced by their values, or NULL if it has none. */
+static char *
+expand_line (char *p, const named_var_t *vars, const int nvars)
+{
+  const char *nl = strchr (p, '\n');
+  const size_t linelen = nl ? (size_t)(nl - p) : strlen (p);
+  const char *s = p;
+  const char *ref;
+  size_t cap = linelen + 256, len = 0;
+  char *out;
+
+  ref = find_ref (p, linelen);
+  if (!ref)
+    return NULL;
+  out = (char *)malloc (cap);
+  if (!out)
+    return NULL;
+  while (ref)
+    {
+      char varname[80];
+      char path[256];
+      char value[1024];
+      const char *close, *dot, *err = NULL;
+      const size_t rest = linelen - (size_t)(ref - p);
+      size_t vlen;
+      int k;
+      field_path_t fp;
+      close = (const char *)memchr (ref, ')', rest);
+      dot = (const char *)memchr (ref, '.', rest);
+      if (!close || !dot || dot > close || dot == ref + 2
+          || (size_t)(dot - ref - 2) >= sizeof (varname)
+          || (size_t)(close - dot - 1) >= sizeof (path))
+        err = "invalid $(var.field) reference";
+      else
+        {
+          memcpy (varname, ref + 2, (size_t)(dot - ref - 2));
+          varname[dot - ref - 2] = '\0';
+          memcpy (path, dot + 1, (size_t)(close - dot - 1));
+          path[close - dot - 1] = '\0';
+          for (k = 0; k < nvars; k++)
+            if (vars[k].obj && strEQ (vars[k].var, varname))
+              break;
+          if (k == nvars)
+            err = "unknown variable";
+          else
+            err = resolve_path (vars[k].obj, vars[k].name, path, 0, &fp);
+          if (!err)
+            err = format_value (&fp, value, sizeof (value));
+        }
+      if (err)
+        {
+          free (out);
+          log_p (DWG_LOGLEVEL_ERROR, p);
+          LOG_ERROR ("%.*s: %s", close ? (int)(close - ref + 1) : 2, ref, err);
+          exit (1);
+        }
+      vlen = strlen (value);
+      if (len + (size_t)(ref - s) + vlen + linelen + 2 > cap)
+        {
+          char *newout;
+          cap = len + (size_t)(ref - s) + vlen + linelen + 256;
+          newout = (char *)realloc (out, cap);
+          if (!newout)
+            {
+              free (out);
+              return NULL;
+            }
+          out = newout;
+        }
+      memcpy (out + len, s, (size_t)(ref - s));
+      len += (size_t)(ref - s);
+      memcpy (out + len, value, vlen);
+      len += vlen;
+      s = close + 1;
+      ref = find_ref (s, linelen - (size_t)(s - p));
+    }
+  // cap always leaves room for the rest of the line
+  memcpy (out + len, s, linelen - (size_t)(s - p));
+  len += linelen - (size_t)(s - p);
+  out[len++] = '\n';
+  out[len] = '\0';
+  return out;
+}
+
+/* The script variable names which differ from the lowercase DXF name */
+static const struct
+{
+  const char *var;
+  const char *name;
+} var_aliases[] = {
+  { "xref", "INSERT" },
+  { "dimali", "DIMENSION_ALIGNED" },
+  { "dimlin", "DIMENSION_LINEAR" },
+  { "dimang2ln", "DIMENSION_ANG2LN" },
+  { "dimang3pt", "DIMENSION_ANG3PT" },
+  { "dimdia", "DIMENSION_DIAMETER" },
+  { "dimord", "DIMENSION_ORDINATE" },
+  { "dimrad", "DIMENSION_RADIUS" },
+};
+
 #define CHK_MISSING_BLOCK_HEADER                                              \
   if (!hdr)                                                                   \
     fn_error ("Missing block header\n");
@@ -824,6 +1571,21 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       Dwg_Entity_POLYLINE_PFACE *polyline_pface;
       Dwg_Entity_LWPOLYLINE *lwpolyline;
       Dwg_Entity_MLINE *mline;
+      Dwg_Entity_WIPEOUT *wipeout;
+      Dwg_Entity_MESH *mesh;
+      Dwg_Entity_HELIX *helix;
+      Dwg_Entity_LIGHT *light;
+      Dwg_Entity_CAMERA *camera;
+      Dwg_Entity_PDFUNDERLAY *pdfunderlay;
+      Dwg_Entity_DGNUNDERLAY *dgnunderlay;
+      Dwg_Entity_DWFUNDERLAY *dwfunderlay;
+      Dwg_Object_SUN *sun;
+      Dwg_Object_GEODATA *geodata;
+      Dwg_Object_PDFDEFINITION *pdfdefinition;
+      Dwg_Object_DGNDEFINITION *dgndefinition;
+      Dwg_Object_DWFDEFINITION *dwfdefinition;
+      Dwg_Object_SCALE *scale;
+      Dwg_Object_VISUALSTYLE *visualstyle;
       Dwg_Object_DICTIONARY *dictionary;
       Dwg_Object_XRECORD *xrecord;
       Dwg_Object_MLINESTYLE *mlinestyle;
@@ -848,6 +1610,16 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
   char prompt[120];
   char tag[120];
   char default_text[120];
+  struct
+  {
+    int type;
+    char var[64];
+    const char *name;
+    void *obj;
+  } lasttypes[64];
+  int num_lasttypes = 0;
+  char *xline = NULL;
+  char *line_p = NULL;
   const char *hdr_s = "mspace";
 
   LOG_TRACE ("==========================================\n");
@@ -1043,9 +1815,13 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
 
 // set entity/object field values.
 #define SET_ENT(var, name)                                                    \
-  if (4                                                                       \
-      == SSCANF_S (p, #var "." FMT_NAME " = %d.%d.%X\n", s1 SZ, &i1, &i2,     \
-                   &u))                                                       \
+  if (set_ent_path (dwg, p, #var, #name,                                      \
+                    ent.type == DWG_TYPE_##name ? (void *)ent.u.var : NULL))  \
+    {                                                                         \
+    }                                                                         \
+  else if (4                                                                  \
+           == SSCANF_S (p, #var "." FMT_NAME " = %d.%d.%X\n", s1 SZ, &i1,     \
+                        &i2, &u))                                             \
     {                                                                         \
       BITCODE_H hdl;                                                          \
       const Dwg_DYNAPI_field *f;                                              \
@@ -1149,6 +1925,68 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           field_error (p, #var, s1);                                          \
       }                                                                       \
     }
+
+      // replace $(var.path) references by their values
+      if (ent.u.insert)
+        { // remember the last entity or object of each type
+          int k;
+          for (k = 0; k < num_lasttypes; k++)
+            if (lasttypes[k].type == ent.type)
+              break;
+          if (k < (int)ARRAY_SIZE (lasttypes))
+            {
+              const Dwg_Object *eobj
+                  = dwg_obj_generic_to_object (ent.u.insert, &error);
+              const char *entname = eobj ? eobj->name : NULL;
+              size_t j;
+              if (k == num_lasttypes && entname
+                  && strlen (entname) < sizeof (lasttypes[k].var))
+                {
+                  for (j = 0; entname[j]; j++)
+                    lasttypes[k].var[j]
+                        = (char)tolower ((unsigned char)entname[j]);
+                  lasttypes[k].var[j] = '\0';
+                  lasttypes[k].name = entname;
+                  lasttypes[k].type = ent.type;
+                  num_lasttypes++;
+                }
+              if (k < num_lasttypes)
+                lasttypes[k].obj = ent.u.insert;
+            }
+        }
+      {
+        named_var_t vars[ARRAY_SIZE (lasttypes) * 2 + 5];
+        int nvars = 0;
+        for (int k = 0; k < num_lasttypes; k++)
+          {
+            vars[nvars++] = (named_var_t){ lasttypes[k].var, lasttypes[k].name,
+                                           lasttypes[k].obj };
+            for (size_t j = 0; j < (size_t)ARRAY_SIZE (var_aliases); j++)
+              if (strEQ (var_aliases[j].name, lasttypes[k].name)
+                  && nvars < (int)ARRAY_SIZE (vars) - 5)
+                vars[nvars++]
+                    = (named_var_t){ var_aliases[j].var, lasttypes[k].name,
+                                     lasttypes[k].obj };
+          }
+        if (insert.u.insert)
+          vars[nvars++] = (named_var_t){ "insert", "INSERT", insert.u.insert };
+        if (dict.u.dictionary)
+          vars[nvars++]
+              = (named_var_t){ "dict", "DICTIONARY", dict.u.dictionary };
+        if (mtext.u.mtext)
+          vars[nvars++] = (named_var_t){ "mtext", "MTEXT", mtext.u.mtext };
+        if (region.u.region)
+          vars[nvars++] = (named_var_t){ "region", "REGION", region.u.region };
+        if (tbl.u.table)
+          vars[nvars++] = (named_var_t){ "tbl", "TABLE", tbl.u.table };
+        xline = expand_line (p, vars, nvars);
+        if (xline)
+          {
+            LOG_TRACE ("%s", xline);
+            line_p = p;
+            p = xline;
+          }
+      }
 
       if (match_line_cmd (p, "pspace"))
         {
@@ -2179,6 +3017,338 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           // clang-format off
         SET_ENT (tablestyle, TABLESTYLE)
       // clang-format on
+      else if (3 == SSCANF_S (p, "wipeout %d ((%lf %lf)", &i1, &pt1.x, &pt1.y))
+      {
+        dwg_point_2d *pts;
+        if (version <= R_11)
+          fn_error ("Invalid entity WIPEOUT <r13\n");
+        if (i1 < 3)
+          fn_error ("Invalid WIPEOUT: needs at least 3 points\n");
+        pts = scan_pts2d (i1, &p);
+        if (!pts)
+          fn_error ("Invalid WIPEOUT points\n");
+        LOG_TRACE ("add_WIPEOUT %s %d ((%f %f) ...)\n", hdr_s, i1, pt1.x,
+                   pt1.y);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.wipeout = dwg_add_WIPEOUT (hdr, i1, pts),
+                           .type = DWG_TYPE_WIPEOUT };
+        free (pts);
+      }
+      else
+          // clang-format off
+        SET_ENT (wipeout, WIPEOUT)
+      // clang-format on
+      else if (4
+               == SSCANF_S (p, "mesh %d ((%lf %lf %lf)", &i1, &pt1.x, &pt1.y,
+                            &pt1.z))
+      {
+        BITCODE_BL *faces;
+        dwg_point_3d *verts;
+        char *q;
+        if (version <= R_11)
+          fn_error ("Invalid entity MESH <r13\n");
+        verts = scan_pts3d (i1, &p);
+        if (!verts)
+          fn_error ("Invalid MESH vertices\n");
+        i2 = (int)strtol (p, &q, 10);
+        if (q == p || i2 <= 0 || i2 > 5000)
+          fn_error ("Invalid MESH num_faces\n");
+        p = strchr (q, '(');
+        if (!p)
+          fn_error ("Invalid MESH faces\n");
+        p++;
+        faces = (BITCODE_BL *)calloc (i2, sizeof (BITCODE_BL));
+        if (!faces)
+          fn_error ("Out of memory\n");
+        for (i = 0; i < i2; i++)
+          {
+            faces[i] = (BITCODE_BL)strtoul (p, &q, 10);
+            if (q == p)
+              fn_error ("Invalid MESH faces\n");
+            p = q;
+          }
+        while (isspace (*p) && *p != '\n')
+          p++;
+        if (*p != ')')
+          fn_error ("Invalid MESH faces\n");
+        p++;
+        u = (unsigned)strtoul (p, &q, 10);
+        if (q == p)
+          fn_error ("Missing MESH subdiv_level\n");
+        p = q;
+        LOG_TRACE ("add_MESH %s %d ((%f %f %f) ...) %d (...) %u\n", hdr_s, i1,
+                   pt1.x, pt1.y, pt1.z, i2, u);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.mesh
+                           = dwg_add_MESH (hdr, i1, verts, i2, faces, u),
+                           .type = DWG_TYPE_MESH };
+        free (verts);
+        free (faces);
+      }
+      else
+          // clang-format off
+        SET_ENT (mesh, MESH)
+      // clang-format on
+      else if (12
+               == SSCANF_S (p,
+                            "helix (%lf %lf %lf) (%lf %lf %lf) %lf %lf %lf "
+                            "%lf %d %d",
+                            &pt1.x, &pt1.y, &pt1.z, &pt2.x, &pt2.y, &pt2.z,
+                            &f1, &f2, &len, &height, &i1, &i2))
+      {
+        if (version <= R_11)
+          fn_error ("Invalid entity HELIX <r13\n");
+        LOG_TRACE ("add_HELIX %s (%f %f %f) (%f %f %f) %f %f %f %f %d %d\n",
+                   hdr_s, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z, f1, f2,
+                   len, height, i1, i2);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.helix = dwg_add_HELIX (hdr, &pt1, &pt2, f1, f2,
+                                                     len, height, i1, i2),
+                           .type = DWG_TYPE_HELIX };
+      }
+      else
+          // clang-format off
+        SET_ENT (helix, HELIX)
+      // clang-format on
+      else if (11
+               == SSCANF_S (p,
+                            "light " FMT_TBL
+                            " %d (%lf %lf %lf) (%lf %lf %lf) %lf %lf %lf",
+                            text SZ, &i1, &pt1.x, &pt1.y, &pt1.z, &pt2.x,
+                            &pt2.y, &pt2.z, &f1, &f2, &rot))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid entity LIGHT <r2000\n");
+        LOG_TRACE ("add_LIGHT %s \"%s\" %d (%f %f %f) (%f %f %f) %f %f %f\n",
+                   hdr_s, text, i1, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z,
+                   f1, deg2rad (f2), deg2rad (rot));
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.light
+                           = dwg_add_LIGHT (hdr, text, i1, &pt1, &pt2, f1,
+                                            deg2rad (f2), deg2rad (rot)),
+                           .type = DWG_TYPE_LIGHT };
+      }
+      else
+          // clang-format off
+        SET_ENT (light, LIGHT)
+      // clang-format on
+      else if (4 == SSCANF_S (p, "sun %d %u %d %lf", &i1, &u, &i2, &f1))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object SUN <r2000\n");
+        LOG_TRACE ("add_SUN %d %u %d %f\n", i1, u, i2, f1);
+        ent = (lastent_t){ .u.sun = dwg_add_SUN (dwg, NULL, i1, u,
+                                                 (BITCODE_BL)i2, f1),
+                           .type = DWG_TYPE_SUN };
+      }
+      else
+          // clang-format off
+        SET_ENT (sun, SUN)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "camera " FMT_TBL, text SZ))
+      {
+        Dwg_Object_VIEW *view = NULL;
+        BITCODE_H ref;
+        if (version < R_2000)
+          fn_error ("Invalid entity CAMERA <r2000\n");
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid view name\n");
+        LOG_TRACE ("add_CAMERA %s \"%s\"\n", hdr_s, text);
+        CHK_MISSING_BLOCK_HEADER
+        ref = dwg_find_tablehandle (dwg, text, "VIEW");
+        if (ref)
+          {
+            Dwg_Object *vobj = dwg_ref_object (dwg, ref);
+            if (vobj && vobj->fixedtype == DWG_TYPE_VIEW)
+              view = vobj->tio.object->tio.VIEW;
+          }
+        if (!view)
+          view = dwg_add_VIEW (dwg, text);
+        if (!view)
+          fn_error ("Invalid CAMERA view\n");
+        ent = (lastent_t){ .u.camera = dwg_add_CAMERA (hdr, view),
+                           .type = DWG_TYPE_CAMERA };
+      }
+      else
+          // clang-format off
+        SET_ENT (camera, CAMERA)
+      // clang-format on
+      else if (10
+               == SSCANF_S (p,
+                            "geodata %d " FMT_ANY
+                            " (%lf %lf %lf) (%lf %lf %lf) %lf %d",
+                            &i1, text SZ, &pt1.x, &pt1.y, &pt1.z, &pt2.x,
+                            &pt2.y, &pt2.z, &f1, &i2))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object GEODATA <r2000\n");
+        LOG_TRACE ("add_GEODATA %s %d \"%s\" (%f %f %f) (%f %f %f) %f %d\n",
+                   hdr_s, i1, text, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z,
+                   f1, i2);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.geodata
+                           = dwg_add_GEODATA (hdr, (BITCODE_BS)i1, text, &pt1,
+                                              &pt2, f1, (BITCODE_BL)i2),
+                           .type = DWG_TYPE_GEODATA };
+      }
+      else
+          // clang-format off
+        SET_ENT (geodata, GEODATA)
+      // clang-format on
+      else if (6
+               == SSCANF_S (p,
+                            "pdfunderlay " FMT_PATH " (%lf %lf %lf) %lf %lf",
+                            text SZ, &pt1.x, &pt1.y, &pt1.z, &f1, &rot))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid entity PDFUNDERLAY <r2000\n");
+        LOG_TRACE ("add_PDFUNDERLAY %s \"%s\" (%f %f %f) %f %f\n", hdr_s, text,
+                   pt1.x, pt1.y, pt1.z, f1, deg2rad (rot));
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.pdfunderlay = dwg_add_PDFUNDERLAY (
+                               hdr, text, &pt1, f1, deg2rad (rot)),
+                           .type = DWG_TYPE_PDFUNDERLAY };
+      }
+      else
+          // clang-format off
+        SET_ENT (pdfunderlay, PDFUNDERLAY)
+      // clang-format on
+      else if (6
+               == SSCANF_S (p,
+                            "dgnunderlay " FMT_PATH " (%lf %lf %lf) %lf %lf",
+                            text SZ, &pt1.x, &pt1.y, &pt1.z, &f1, &rot))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid entity DGNUNDERLAY <r2000\n");
+        LOG_TRACE ("add_DGNUNDERLAY %s \"%s\" (%f %f %f) %f %f\n", hdr_s, text,
+                   pt1.x, pt1.y, pt1.z, f1, deg2rad (rot));
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.dgnunderlay = dwg_add_DGNUNDERLAY (
+                               hdr, text, &pt1, f1, deg2rad (rot)),
+                           .type = DWG_TYPE_DGNUNDERLAY };
+      }
+      else
+          // clang-format off
+        SET_ENT (dgnunderlay, DGNUNDERLAY)
+      // clang-format on
+      else if (6
+               == SSCANF_S (p,
+                            "dwfunderlay " FMT_PATH " (%lf %lf %lf) %lf %lf",
+                            text SZ, &pt1.x, &pt1.y, &pt1.z, &f1, &rot))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid entity DWFUNDERLAY <r2000\n");
+        LOG_TRACE ("add_DWFUNDERLAY %s \"%s\" (%f %f %f) %f %f\n", hdr_s, text,
+                   pt1.x, pt1.y, pt1.z, f1, deg2rad (rot));
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.dwfunderlay = dwg_add_DWFUNDERLAY (
+                               hdr, text, &pt1, f1, deg2rad (rot)),
+                           .type = DWG_TYPE_DWFUNDERLAY };
+      }
+      else
+          // clang-format off
+        SET_ENT (dwfunderlay, DWFUNDERLAY)
+      // clang-format on
+      else if (2
+               == SSCANF_S (p, "pdfdefinition " FMT_PATH " " FMT_TBL, text SZ,
+                            s1 SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object PDFDEFINITION <r2000\n");
+        LOG_TRACE ("add_PDFDEFINITION \"%s\" \"%s\"\n", text, s1);
+        ent = (lastent_t){ .u.pdfdefinition
+                           = dwg_add_PDFDEFINITION (dwg, text, s1),
+                           .type = DWG_TYPE_PDFDEFINITION };
+      }
+      else
+          // clang-format off
+        SET_ENT (pdfdefinition, PDFDEFINITION)
+      // clang-format on
+      else if (2
+               == SSCANF_S (p, "dgndefinition " FMT_PATH " " FMT_TBL, text SZ,
+                            s1 SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object DGNDEFINITION <r2000\n");
+        LOG_TRACE ("add_DGNDEFINITION \"%s\" \"%s\"\n", text, s1);
+        ent = (lastent_t){ .u.dgndefinition
+                           = dwg_add_DGNDEFINITION (dwg, text, s1),
+                           .type = DWG_TYPE_DGNDEFINITION };
+      }
+      else
+          // clang-format off
+        SET_ENT (dgndefinition, DGNDEFINITION)
+      // clang-format on
+      else if (2
+               == SSCANF_S (p, "dwfdefinition " FMT_PATH " " FMT_TBL, text SZ,
+                            s1 SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object DWFDEFINITION <r2000\n");
+        LOG_TRACE ("add_DWFDEFINITION \"%s\" \"%s\"\n", text, s1);
+        ent = (lastent_t){ .u.dwfdefinition
+                           = dwg_add_DWFDEFINITION (dwg, text, s1),
+                           .type = DWG_TYPE_DWFDEFINITION };
+      }
+      else
+          // clang-format off
+        SET_ENT (dwfdefinition, DWFDEFINITION)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "draworder " FMT_NAME, s1 SZ))
+      {
+        Dwg_Object_SORTENTSTABLE *sortents;
+        const Dwg_Object *ents[1];
+        Dwg_Object *obj;
+        if (version < R_2000)
+          fn_error ("Invalid draworder <r2000\n");
+        if (!strEQc (s1, "top") && !strEQc (s1, "bottom"))
+          fn_error ("Invalid draworder, needs top or bottom\n");
+        if (!ent.u.line)
+          fn_error ("draworder: missing last entity\n");
+        obj = dwg_obj_generic_to_object (ent.u.line, &error);
+        if (!obj || error || obj->supertype != DWG_SUPERTYPE_ENTITY)
+          fn_error ("draworder: last object is not an entity\n");
+        LOG_TRACE ("draworder %s %s\n", hdr_s, s1);
+        CHK_MISSING_BLOCK_HEADER
+        sortents = dwg_add_SORTENTSTABLE (hdr);
+        if (!sortents)
+          fn_error ("draworder: no SORTENTSTABLE\n");
+        ents[0] = obj;
+        if (strEQc (s1, "top"))
+          error = dwg_SORTENTSTABLE_moveToTop (sortents, 1, ents);
+        else
+          error = dwg_SORTENTSTABLE_moveToBottom (sortents, 1, ents);
+        if (error)
+          fn_error ("draworder failed\n");
+      }
+      else if (3
+               == SSCANF_S (p, "scale " FMT_ANY " %lf %lf", text SZ, &f1, &f2))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object SCALE <r2000\n");
+        LOG_TRACE ("add_SCALE \"%s\" %f %f\n", text, f1, f2);
+        ent = (lastent_t){ .u.scale = dwg_add_SCALE (dwg, text, f1, f2),
+                           .type = DWG_TYPE_SCALE };
+      }
+      else
+          // clang-format off
+        SET_ENT (scale, SCALE)
+      // clang-format on
+      else if (2 == SSCANF_S (p, "visualstyle " FMT_TBL " %d", text SZ, &i1))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object VISUALSTYLE <r2000\n");
+        LOG_TRACE ("add_VISUALSTYLE \"%s\" %d\n", text, i1);
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid visualstyle name\n");
+        ent = (lastent_t){ .u.visualstyle
+                           = dwg_add_VISUALSTYLE (dwg, text, i1),
+                           .type = DWG_TYPE_VISUALSTYLE };
+      }
+      else
+          // clang-format off
+        SET_ENT (visualstyle, VISUALSTYLE)
+      // clang-format on
       else if (7
                == SSCANF_S (p, "table (%lf %lf %lf) %d %d %lf %lf", &pt1.x,
                             &pt1.y, &pt1.z, &i1, &i2, &f1, &f2))
@@ -2716,6 +3886,12 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
         LOG_WARN ("Ignored %.*s", size, p);
       }
 
+      if (xline)
+        {
+          free (xline);
+          xline = NULL;
+          p = line_p;
+        }
       p = next_line (p, end);
     }
   if (repeat_open)
