@@ -753,8 +753,6 @@ static inline BITCODE_RL
 dxf_acadmaintver (const Dwg_Version_Type version,
                   const BITCODE_RL maint_version)
 {
-  // AutoCAD will not read some objects without a large enough value.
-  // Values below are as written by AutoCAD LT 2027.
   if (version >= R_2018)
     return 427;
   if (version >= R_2013)
