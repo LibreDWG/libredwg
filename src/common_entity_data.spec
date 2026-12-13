@@ -222,12 +222,20 @@
             }
 #endif
         }
-      if (R11FLAG (FLAG_R11_HAS_PSPACE)) { // 16
-#ifdef IS_DECODER
-        _ent->entmode = 1;
-#endif
-        DXF { VALUE_RC (1, 67); }
+      if (R11FLAG (FLAG_R11_HAS_PSPACE)) { // 0x40
+        DXF {
+          if (_ent->entmode == 1)
+            {
+              VALUE_RC (1, 67);
+            }
+        }
         FIELD_RC (extra_r11, 0);
+#ifdef IS_DECODER
+        // 0x40 only says that the extra byte follows. In paper space is an
+        // entity with a viewport number, outside of a block (GH #1702).
+        if (R11EXTRA (EXTRA_R11_HAS_VIEWPORT) && _ent->entmode == 2)
+          _ent->entmode = 1;
+#endif
 #ifdef IS_DECODER
         if (_obj->extra_r11)
           {
