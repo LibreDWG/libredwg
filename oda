@@ -80,10 +80,15 @@ if [ -f "$dir/$b.dwg" ] && [ -n "$r" ]; then
         r2\.*)     can_teigha=0 ;;
         r1\.*)     can_teigha=0 ;;
     esac
+    # run headless on a virtual X server, if available. No popups.
+    xvfb=
+    if [ "$(uname)" = Linux ] && command -v xvfb-run >/dev/null 2>&1; then
+        xvfb="xvfb-run -a"
+    fi
     # shellcheck disable=SC2086,SC2154
     if [ -x "$ODAFileConverter" ] && [ "$can_teigha" = "1" ]; then
-        echo timeout 30 "$baseFileConverter" "$dir" . "ACAD$r" DXF 0 1 "$b.dwg"
-        timeout 30 "$ODAFileConverter" "$dir" . "ACAD$r" DXF 0 1 "$b.dwg" \
+        echo timeout 30 $xvfb "$baseFileConverter" "$dir" . "ACAD$r" DXF 0 1 "$b.dwg"
+        timeout 30 $xvfb "$ODAFileConverter" "$dir" . "ACAD$r" DXF 0 1 "$b.dwg" \
                 $ODAFileConverter_geometry >/dev/null 2>/dev/null </dev/null
         # rm "$b.json.err" 2>/dev/null
         if [ -e "$dir/$b.dxf.err" ]; then

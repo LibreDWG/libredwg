@@ -4460,9 +4460,15 @@ in_postprocess_handles (Dwg_Object *restrict obj)
                 }
               else
                 {
-                  LOG_TRACE ("%s.prev_entity = NULL HANDLE 4\n", name);
-                  ent->prev_entity = NULL;
-                  ent->nolinks = 1;
+                  /* the adjacent next entity, but this one may stay the
+                     last: explicit links. dwg_insert_entity and
+                     dwg_fixup_BLOCKS_entities set nolinks when the next
+                     entity follows. */
+                  ent->nolinks = 0;
+                  ent->prev_entity
+                      = dwg_add_handleref (dwg, 4, prev->handle.value, obj);
+                  LOG_TRACE ("%s.prev_entity = " FORMAT_REF "\n", name,
+                             ARGS_REF (ent->prev_entity));
                 }
             }
           else if (obj->type == DWG_TYPE_BLOCK)
@@ -4475,9 +4481,13 @@ in_postprocess_handles (Dwg_Object *restrict obj)
             }
           else
             {
-              LOG_TRACE ("%s.prev_entity = NULL HANDLE 4\n", name);
-              ent->prev_entity = NULL;
-              ent->nolinks = 1;
+              // the first entity: no implicit links, with nolinks the
+              // handle - 1 would be the previous entity
+              ent->nolinks = 0;
+              ent->prev_entity = dwg_add_handleref (dwg, 4, 0, NULL);
+              ent->next_entity = dwg_add_handleref (dwg, 4, 0, NULL);
+              LOG_TRACE ("%s.prev_entity = next_entity = " FORMAT_REF "\n",
+                         name, ARGS_REF (ent->prev_entity));
             }
         }
       else if (obj->type != DWG_TYPE_SEQEND && obj->type != DWG_TYPE_ENDBLK)

@@ -29633,11 +29633,16 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
           // link prev. last to curr last
           if (prev && prev->supertype == DWG_SUPERTYPE_ENTITY)
             {
-              if (prev->index + 1 == obj->index && // immediate next
-                  prev->tio.entity->prev_entity && // and pref exist
-                  prev->tio.entity->prev_entity->absolute_ref)
+              /* With nolinks the readers take handle - 1 and handle + 1 as
+                 prev and next entity. The new last entity has no next one,
+                 so it gets explicit links, and the previous one only
+                 implicit links when both its neighbours are adjacent. */
+              if (prev->handle.value + 1 == obj->handle.value
+                  && prev->tio.entity->prev_entity
+                  && prev->tio.entity->prev_entity->absolute_ref
+                  && prev->tio.entity->prev_entity->absolute_ref + 1
+                         == prev->handle.value)
                 {
-                  // is next and is not first
                   prev->tio.entity->nolinks = 1;
                 }
               else
@@ -29651,12 +29656,15 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
                       = dwg_add_handleref (dwg, 4, obj->handle.value, prev);
                   LOG_TRACE ("prev.next_entity = " FORMAT_REF "\n",
                              ARGS_REF (prev->tio.entity->next_entity));
-                  ent->prev_entity
-                      = dwg_add_handleref (dwg, 4, prev->handle.value, obj);
-                  LOG_TRACE ("%s.prev_entity = " FORMAT_REF "\n", obj->name,
-                             ARGS_REF (ent->prev_entity));
                   prev->tio.entity->nolinks = 0;
                 }
+              if (ent->prev_entity && !ent->prev_entity->handleref.is_global)
+                free (ent->prev_entity);
+              ent->prev_entity
+                  = dwg_add_handleref (dwg, 4, prev->handle.value, obj);
+              LOG_TRACE ("%s.prev_entity = " FORMAT_REF "\n", obj->name,
+                         ARGS_REF (ent->prev_entity));
+              ent->nolinks = 0;
             }
           else
             {
