@@ -6933,44 +6933,21 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                   changes++;
                   continue;
                 }
-              // only log changes
-              if (prev_ref == 0L && next_ref == 0L)
-                {
-                  // The only entity of a completed pre-r13 block has no
-                  // links. With nolinks the next handle is taken as next
-                  // entity, which may be any object added thereafter.
-                  if (dwg->header.from_version < R_13b1)
-                    {
-                      if (ent->nolinks)
-                        {
-                          LOG_TRACE ("nolinks: 0\n");
-                          ent->nolinks = 0;
-                          changes++;
-                        }
-                    }
-                  else if (!ent->nolinks)
-                    {
-                      LOG_TRACE ("nolinks: 1\n");
-                      ent->nolinks = 1;
-                      changes++;
-                    }
-                }
-              else if (prev_ref && prev_ref == cur_ref - 1 && next_ref
-                       && next_ref == cur_ref + 1)
-                {
-                  if (!ent->nolinks)
-                    {
-                      LOG_TRACE ("nolinks: 1\n");
-                      ent->nolinks = 1;
-                      changes++;
-                    }
-                }
-              else if (prev_ref && next_ref && ent->nolinks)
-                {
-                  LOG_TRACE ("nolinks: 0\n");
-                  ent->nolinks = 0;
-                  changes++;
-                }
+              // With nolinks the readers take handle - 1 and handle + 1 as
+              // prev and next entity, so only with both adjacent. The only,
+              // first or last entity has explicit links, as AutoCAD writes
+              // them. Only log changes.
+              {
+                const BITCODE_B nolinks = prev_ref && prev_ref == cur_ref - 1
+                                          && next_ref
+                                          && next_ref == cur_ref + 1;
+                if (ent->nolinks != nolinks)
+                  {
+                    LOG_TRACE ("nolinks: %d\n", nolinks);
+                    ent->nolinks = nolinks;
+                    changes++;
+                  }
+              }
               if (j == 0) // first: prev_entity must be NULL
                 {
                   if (!_obj->first_entity)
