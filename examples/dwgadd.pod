@@ -103,6 +103,13 @@ Add a legacy ENDREP entity. Valid only for DWG versions C<r2.10> and older.
 
 =item B<minsert> (ins_pt) "name" xscale yscale zscale rotation numrows numcols rowspacing colspacing
 
+=item B<xref> "pathname" "name" (ins_pt) xscale yscale zscale rotation overlay
+
+Attach an external reference: creates the xref block "name" for the
+drawing "pathname" and inserts it. overlay is 0 for an attachment and 1
+for an overlay. As VBA AttachExternalReference, without a password.
+The fields of the INSERT can be set via B<xref>.I<field>. r13+
+
 =item B<polyline>_2d numpts ((2dpoints) ...)
 
 =item B<lwpolyline> numpts ((2dpoints) ...)
@@ -131,6 +138,10 @@ Add a legacy ENDREP entity. Valid only for DWG versions C<r2.10> and older.
 
 =item B<dimension>_linear (xline1_pt) (xline2_pt) (def_pt) angle
 
+=item B<arc_dimension> (center_pt) (xline1_pt) (xline2_pt) (arc_pt)
+
+As VBA AddDimArc (ArcCenter, FirstEndPoint, SecondEndPoint, ArcPoint). r13+
+
 =item B<3dface> (pt1) (pt2) (pt3) [(pt4)]
 
 =item B<solid> (pt1) (pt2-2d) (pt3-2d) (pt4-2d)
@@ -151,9 +162,127 @@ Add a legacy ENDREP entity. Valid only for DWG versions C<r2.10> and older.
 
 =item B<tolerance> "testtekst" (0 0 0) (0 0 1)
 
+=item B<sectionobject> (from_pt) (to_pt) (plane_vector)
+
+Add a SECTIONOBJECT entity, as VBA AddSection. r2000+
+
 =item B<mlinestyle> "name"
 
 =item B<mline> num_points ((points)...)
+
+=item B<mleaderstyle> "name"
+
+Add a MLEADERSTYLE object to the ACAD_MLEADERSTYLE dictionary, as VBA
+Dictionaries("ACAD_MLEADERSTYLE").AddObject. r2000+
+
+=item B<multileader> num_points ((points)...)
+
+Add a MULTILEADER entity with one leader line, as VBA AddMLeader. Needs at
+least 2 points, the last point is the landing connection point.
+Uses the Standard MLEADERSTYLE, which is created when missing. r2000+
+
+=item B<material> "name"
+
+Add a MATERIAL object to the ACAD_MATERIAL dictionary, as VBA Materials.Add. r2000+
+
+=item B<plotsettings> "name" model_type
+
+Add a PLOTSETTINGS object (a named page setup), as VBA
+PlotConfigurations.Add. model_type 1 for model space, 0 for paper space. r2000+
+
+=item B<tablestyle> "name"
+
+Add a TABLESTYLE object to the ACAD_TABLESTYLE dictionary, with the defaults
+of the Standard style, as VBA Dictionaries("ACAD_TABLESTYLE").AddObject.
+The first becomes the current CTABLESTYLE. r2000+
+
+=item B<table> (ins_pt) num_rows num_cols row_height col_width
+
+Add a TABLE entity with empty cells, as VBA AddTable. Uses the current
+table style, the Standard TABLESTYLE is created when missing. r2000+
+
+The following B<table.>I<method> lines, without C<=>, change the last
+B<table>, after the VBA Table methods. row and col are 0-based. Each
+regenerates the table block with the grid lines and cell texts.
+
+=over
+
+=item B<table.text> row col "text"
+
+VBA SetText
+
+=item B<table.value> row col "string" | integer | float
+
+VBA SetCellValue. A number with a dot or an exponent is stored as a
+double, else as a long.
+
+=item B<table.row_height> row height
+
+VBA SetRowHeight
+
+=item B<table.column_width> col width
+
+VBA SetColumnWidth
+
+=item B<table.cell_text_height> row col height
+
+VBA SetCellTextHeight
+
+=item B<table.cell_alignment> row col alignment
+
+VBA SetCellAlignment. 1 TopLeft, 2 TopCenter, 3 TopRight, 4 MiddleLeft,
+5 MiddleCenter, 6 MiddleRight, 7 BottomLeft, 8 BottomCenter, 9 BottomRight
+
+=item B<table.cell_text_style> row col "style"
+
+VBA SetCellTextStyle, by the STYLE name
+
+=item B<table.cell_content_color> row col colorindex
+
+VBA SetCellContentColor, with an ACI color index (256 ByLayer, 0 ByBlock)
+
+=item B<table.cell_background_color> row col colorindex
+
+VBA SetCellBackgroundColor, enables the fill
+
+=item B<table.cell_grid_visibility> row col edges 0|1
+
+VBA SetCellGridVisibility. edges: 1 top, 2 right, 4 bottom, 8 left, combined
+
+=item B<table.cell_grid_lineweight> row col edges lineweight
+
+VBA SetCellGridLineWeight. lineweight in 1/100 mm, -1 ByLayer, -2 ByBlock,
+-3 Default
+
+=item B<table.merge> minrow maxrow mincol maxcol
+
+VBA MergeCells
+
+=item B<table.unmerge> minrow maxrow mincol maxcol
+
+VBA UnmergeCells
+
+=item B<table.insert_rows> row height count
+
+VBA InsertRows. row = the number of rows appends.
+
+=item B<table.delete_rows> row count
+
+VBA DeleteRows
+
+=item B<table.insert_columns> col width count
+
+VBA InsertColumns. col = the number of columns appends.
+
+=item B<table.delete_columns> col count
+
+VBA DeleteColumns
+
+=item B<table.style_name> "name"
+
+VBA StyleName property, a TABLESTYLE name in the ACAD_TABLESTYLE dictionary
+
+=back
 
 =item B<layout> viewport "name" "canonical_media_name"
 
@@ -170,6 +299,37 @@ Add a legacy ENDREP entity. Valid only for DWG versions C<r2.10> and older.
 =item B<box> (center_pt) (normal) length width height
 
 =item B<pyramid> (center_pt) (normal) height sides radius topradius
+
+=item B<elliptical_cone> (center_pt) (normal) major_radius minor_radius height
+
+As VBA AddEllipticalCone. r13+
+
+=item B<elliptical_cylinder> (center_pt) (normal) major_radius minor_radius height
+
+As VBA AddEllipticalCylinder. r13+
+
+=item B<region> "file.sat"
+
+Add a REGION entity with the ACIS SAT text of the file, looked up relative
+to the current directory, or else to the directory of the ADDFILE.
+It is the profile of the next B<extruded_solid>, B<extruded_path> and
+B<revolved_solid>, which needs a planar region of lines, arcs, circles and
+ellipses. r13+
+
+=item B<extruded_solid> height taper_angle
+
+Extrude the last B<region> by height, as VBA AddExtrudedSolid. r13+
+
+=item B<extruded_path>
+
+Extrude the last B<region> along the path of the last entity, which must be a
+B<line> or a B<lwpolyline> without arcs, not parallel to the profile plane,
+as VBA AddExtrudedSolidAlongPath. r13+
+
+=item B<revolved_solid> (axis_pt) (axis_dir) angle
+
+Revolve the last B<region> around the axis by angle, as VBA
+AddRevolvedSolid. r13+
 
 =item B<layer> "name"
 

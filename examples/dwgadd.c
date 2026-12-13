@@ -51,6 +51,8 @@
 #endif
 
 static int dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat);
+// the ADDFILE, to find the files it references
+static const char *addfile;
 
 struct opt_s
 {
@@ -312,6 +314,7 @@ main (int argc, char *argv[])
       exit (1);
     }
   LOG_INFO ("dwgadd read %s\n", argv[i]);
+  addfile = argv[i];
   dat_read_file (&dat, fp, argv[i]);
   if (dat.size == 0)
     {
@@ -625,6 +628,57 @@ fn_error (const char *msg)
   exit (1);
 }
 
+/* Returns the malloced content of the file, relative to the current
+   directory or else to the directory of the ADDFILE. */
+static char *
+slurp_file (const char *restrict path)
+{
+  FILE *fp = fopen (path, "rb");
+  char *buf;
+  long size;
+  if (!fp && *path != '/' && addfile && strrchr (addfile, '/'))
+    {
+      const size_t dirlen = strrchr (addfile, '/') - addfile + 1;
+      char *full = (char *)malloc (dirlen + strlen (path) + 1);
+      if (!full)
+        return NULL;
+      memcpy (full, addfile, dirlen);
+      strcpy (&full[dirlen], path);
+      fp = fopen (full, "rb");
+      free (full);
+    }
+  if (!fp)
+    return NULL;
+  if (fseek (fp, 0, SEEK_END) || (size = ftell (fp)) <= 0
+      || fseek (fp, 0, SEEK_SET))
+    {
+      fclose (fp);
+      return NULL;
+    }
+  buf = (char *)malloc (size + 1);
+  if (buf && fread (buf, 1, size, fp) != (size_t)size)
+    {
+      free (buf);
+      buf = NULL;
+    }
+  if (buf)
+    buf[size] = '\0';
+  fclose (fp);
+  return buf;
+}
+
+/* If the number token at s has a dot, an exponent, or is inf or nan */
+static int
+is_float_literal (const char *s)
+{
+  while (*s == ' ' || *s == '\t')
+    s++;
+  for (; *s && !isspace ((unsigned char)*s); s++)
+    if (strchr (".eEnN", *s))
+      return 1;
+  return 0;
+}
+
 /* The setters copy f->size bytes from the value. Only accept a value of
    the kind and size of the field: no pointers, arrays, counts or
    structs from the script. */
@@ -738,6 +792,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       Dwg_Entity_TEXT *text;
       Dwg_Entity_MTEXT *mtext;
       Dwg_Entity_INSERT *insert;
+      Dwg_Entity_INSERT *xref;
       Dwg_Entity_MINSERT *minsert;
       Dwg_Entity_DIMENSION_LINEAR *dimlin;
       Dwg_Entity_DIMENSION_ALIGNED *dimali;
@@ -746,20 +801,23 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       Dwg_Entity_DIMENSION_ORDINATE *dimord;
       Dwg_Entity_DIMENSION_ANG2LN *dimang2ln;
       Dwg_Entity_DIMENSION_ANG3PT *dimang3pt;
+      Dwg_Entity_ARC_DIMENSION *arc_dimension;
       Dwg_Entity_BLOCK *block;
       Dwg_Entity_ENDBLK *endblk;
       Dwg_Entity_REPEAT *repeat;
       Dwg_Entity_ENDREP *endrep;
       Dwg_Entity__3DFACE *_3dface;
       Dwg_Entity__3DSOLID *_3dsolid;
+      Dwg_Entity_REGION *region;
       Dwg_Entity_SOLID *solid;
       Dwg_Entity_TRACE *trace;
       Dwg_Entity_SHAPE *shape;
       Dwg_Entity_ELLIPSE *ellipse;
       Dwg_Entity_SPLINE *spline;
       Dwg_Entity_LEADER *leader;
-      Dwg_Entity_MULTILEADER *mleader;
+      Dwg_Entity_MULTILEADER *multileader;
       Dwg_Entity_TOLERANCE *tolerance;
+      Dwg_Entity_SECTIONOBJECT *sectionobject;
       Dwg_Entity_POLYLINE_2D *polyline_2d;
       Dwg_Entity_POLYLINE_3D *polyline_3d;
       Dwg_Entity_POLYLINE_MESH *polyline_mesh;
@@ -769,6 +827,11 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       Dwg_Object_DICTIONARY *dictionary;
       Dwg_Object_XRECORD *xrecord;
       Dwg_Object_MLINESTYLE *mlinestyle;
+      Dwg_Object_MLEADERSTYLE *mleaderstyle;
+      Dwg_Object_MATERIAL *material;
+      Dwg_Object_PLOTSETTINGS *plotsettings;
+      Dwg_Object_TABLESTYLE *tablestyle;
+      Dwg_Entity_TABLE *table;
       Dwg_Object_DIMSTYLE *dimstyle;
       Dwg_Object_UCS *ucs;
       Dwg_Object_LAYER *layer;
@@ -780,7 +843,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       Dwg_Object_GROUP *group;
     } u;
   } lastent_t;
-  lastent_t ent, insert, dict, mtext;
+  lastent_t ent, insert, dict, mtext, region, tbl;
   char text[120];
   char prompt[120];
   char tag[120];
@@ -795,6 +858,8 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
   insert = (lastent_t){ .type = DWG_TYPE_UNUSED, .u.insert = NULL };
   dict = (lastent_t){ .type = DWG_TYPE_UNUSED, .u.dictionary = NULL };
   mtext = (lastent_t){ .type = DWG_TYPE_UNUSED, .u.mtext = NULL };
+  region = (lastent_t){ .type = DWG_TYPE_UNUSED, .u.region = NULL };
+  tbl = (lastent_t){ .type = DWG_TYPE_UNUSED, .u.table = NULL };
   if (!dwg->header.version)
     version = R_2018;
   else
@@ -1054,13 +1119,13 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                   : (cf && strEQc (cf->type, "H")) ? cf : NULL;               \
         if (hf)                                                               \
           {                                                                   \
-            char tbl[64];                                                     \
+            char tblname[64];                                                 \
             size_t k;                                                         \
             BITCODE_H hdl;                                                    \
-            for (k = 0; s1[k] && k < sizeof (tbl) - 1; k++)                   \
-              tbl[k] = toupper ((unsigned char)s1[k]);                        \
-            tbl[k] = '\0';                                                    \
-            hdl = dwg_find_tablehandle (dwg, text, tbl);                      \
+            for (k = 0; s1[k] && k < sizeof (tblname) - 1; k++)               \
+              tblname[k] = toupper ((unsigned char)s1[k]);                    \
+            tblname[k] = '\0';                                                \
+            hdl = dwg_find_tablehandle (dwg, text, tblname);                  \
             if (hdl)                                                          \
               {                                                               \
                 if (cf)                                                       \
@@ -1370,6 +1435,30 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           // clang-format off
         SET_ENT (minsert, MINSERT)
       // clang-format on
+      else if (10
+               == SSCANF_S (p,
+                            "xref " FMT_PATH " " FMT_TBL
+                            " (%lf %lf %lf) %lf %lf %lf %lf %d",
+                            s1 SZ, text SZ, &pt1.x, &pt1.y, &pt1.z, &scale.x,
+                            &scale.y, &scale.z, &rot, &i1))
+      {
+        if (version <= R_11)
+          fn_error ("Invalid entity XREF <r13\n");
+        LOG_TRACE ("add_XREF %s \"%s\" \"%s\" (%f %f %f) %f %f %f %f %d\n",
+                   hdr_s, s1, text, pt1.x, pt1.y, pt1.z, scale.x, scale.y,
+                   scale.z, deg2rad (rot), i1);
+        CHK_MISSING_BLOCK_HEADER
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid BLOCK name\n");
+        insert = ent = (lastent_t){ .u.xref = dwg_add_XREF (
+                                        hdr, s1, text, &pt1, scale.x, scale.y,
+                                        scale.z, deg2rad (rot), i1, NULL),
+                                    .type = DWG_TYPE_INSERT };
+      }
+      else
+          // clang-format off
+        SET_ENT (xref, INSERT)
+      // clang-format on
       else if (3
                == SSCANF_S (p, "point (%lf %lf %lf)", &pt1.x, &pt1.y, &pt1.z))
       {
@@ -1544,6 +1633,29 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       else
           // clang-format off
         SET_ENT (dimrad, DIMENSION_RADIUS)
+      // clang-format on
+      else if (12
+               == SSCANF_S (
+                   p,
+                   "arc_dimension (%lf %lf %lf) (%lf %lf %lf) (%lf %lf "
+                   "%lf) (%lf %lf %lf)",
+                   &pt1.x, &pt1.y, &pt1.z, &pt2.x, &pt2.y, &pt2.z, &pt3.x,
+                   &pt3.y, &pt3.z, &pt4.x, &pt4.y, &pt4.z))
+      {
+        if (version <= R_11)
+          fn_error ("Invalid entity ARC_DIMENSION <r13\n");
+        LOG_TRACE ("add_ARC_DIMENSION %s (%f %f %f) (%f %f %f) (%f %f %f) "
+                   "(%f %f %f)\n",
+                   hdr_s, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z, pt3.x,
+                   pt3.y, pt3.z, pt4.x, pt4.y, pt4.z);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.arc_dimension = dwg_add_ARC_DIMENSION (
+                               hdr, &pt1, &pt2, &pt3, &pt4),
+                           .type = DWG_TYPE_ARC_DIMENSION };
+      }
+      else
+          // clang-format off
+        SET_ENT (arc_dimension, ARC_DIMENSION)
       // clang-format on
       else if (12
                == SSCANF_S (p,
@@ -1792,6 +1904,34 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           // clang-format off
         SET_ENT (mline, MLINE)
       // clang-format on
+      else if (4
+               == SSCANF_S (p, "multileader %d ((%lf %lf %lf)", &i1, &pt1.x,
+                            &pt1.y, &pt1.z))
+      {
+        dwg_point_3d *pts;
+        if (version < R_2000)
+          fn_error ("Invalid entity MULTILEADER <r2000\n");
+        pts = scan_pts3d (i1, &p);
+        if (i1 && pts)
+          {
+            LOG_TRACE ("add_MULTILEADER %s %d ((%f %f %f)", hdr_s, i1, pt1.x,
+                       pt1.y, pt1.z);
+            for (i = 1; i < i1; i++)
+              {
+                LOG_TRACE (" (%f %f %f)", pts[i].x, pts[i].y, pts[i].z);
+              }
+            LOG_TRACE (")\n");
+            CHK_MISSING_BLOCK_HEADER
+            ent = (lastent_t){ .u.multileader
+                               = dwg_add_MULTILEADER (hdr, i1, pts, NULL),
+                               .type = DWG_TYPE_MULTILEADER };
+          }
+        free (pts);
+      }
+      else
+          // clang-format off
+        SET_ENT (multileader, MULTILEADER)
+      // clang-format on
       else if (3
                == SSCANF_S (p, "dictionary " FMT_TBL " " FMT_TBL " %u",
                             text SZ, s1 SZ, &u))
@@ -1947,6 +2087,27 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           // clang-format off
         SET_ENT (tolerance, TOLERANCE)
       // clang-format on
+      else if (9
+               == SSCANF_S (p,
+                            "sectionobject (%lf %lf %lf) (%lf %lf %lf) (%lf "
+                            "%lf %lf)",
+                            &pt1.x, &pt1.y, &pt1.z, &pt2.x, &pt2.y, &pt2.z,
+                            &pt3.x, &pt3.y, &pt3.z))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid entity SECTIONOBJECT <r2000\n");
+        LOG_TRACE ("add_SECTIONOBJECT %s (%f %f %f) (%f %f %f) (%f %f %f)\n",
+                   hdr_s, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z, pt3.x,
+                   pt3.y, pt3.z);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u.sectionobject
+                           = dwg_add_SECTIONOBJECT (hdr, &pt1, &pt2, &pt3),
+                           .type = DWG_TYPE_SECTIONOBJECT };
+      }
+      else
+          // clang-format off
+        SET_ENT (sectionobject, SECTIONOBJECT)
+      // clang-format on
       else if (1 == SSCANF_S (p, "mlinestyle " FMT_TBL, text SZ))
       {
         if (version <= R_11)
@@ -1961,6 +2122,192 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           // clang-format off
         SET_ENT (mlinestyle, MLINESTYLE)
       // clang-format on
+      else if (1 == SSCANF_S (p, "mleaderstyle " FMT_TBL, text SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object MLEADERSTYLE <r2000\n");
+        LOG_TRACE ("add_MLEADERSTYLE \"%s\"\n", text);
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid style name\n");
+        ent = (lastent_t){ .u.mleaderstyle = dwg_add_MLEADERSTYLE (dwg, text),
+                           .type = DWG_TYPE_MLEADERSTYLE };
+      }
+      else
+          // clang-format off
+        SET_ENT (mleaderstyle, MLEADERSTYLE)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "material " FMT_TBL, text SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object MATERIAL <r2000\n");
+        LOG_TRACE ("add_MATERIAL \"%s\"\n", text);
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid material name\n");
+        ent = (lastent_t){ .u.material = dwg_add_MATERIAL (dwg, text),
+                           .type = DWG_TYPE_MATERIAL };
+      }
+      else
+          // clang-format off
+        SET_ENT (material, MATERIAL)
+      // clang-format on
+      else if (2 == SSCANF_S (p, "plotsettings " FMT_TBL " %d", text SZ, &i1))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object PLOTSETTINGS <r2000\n");
+        LOG_TRACE ("add_PLOTSETTINGS \"%s\" %d\n", text, i1);
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid plotsettings name\n");
+        ent = (lastent_t){ .u.plotsettings
+                           = dwg_add_PLOTSETTINGS (dwg, text, i1),
+                           .type = DWG_TYPE_PLOTSETTINGS };
+      }
+      else
+          // clang-format off
+        SET_ENT (plotsettings, PLOTSETTINGS)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "tablestyle " FMT_TBL, text SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid object TABLESTYLE <r2000\n");
+        LOG_TRACE ("add_TABLESTYLE \"%s\"\n", text);
+        if (!dwg_is_valid_name_u8 (dwg, text))
+          fn_error ("Invalid style name\n");
+        ent = (lastent_t){ .u.tablestyle = dwg_add_TABLESTYLE (dwg, text),
+                           .type = DWG_TYPE_TABLESTYLE };
+      }
+      else
+          // clang-format off
+        SET_ENT (tablestyle, TABLESTYLE)
+      // clang-format on
+      else if (7
+               == SSCANF_S (p, "table (%lf %lf %lf) %d %d %lf %lf", &pt1.x,
+                            &pt1.y, &pt1.z, &i1, &i2, &f1, &f2))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid entity TABLE <r2000\n");
+        if (i1 < 1 || i2 < 1 || i1 > 5000 || i2 > 5000)
+          fn_error ("Invalid TABLE num_rows or num_cols\n");
+        LOG_TRACE ("add_TABLE %s (%f %f %f) %d %d %f %f\n", hdr_s, pt1.x,
+                   pt1.y, pt1.z, i1, i2, f1, f2);
+        CHK_MISSING_BLOCK_HEADER
+        tbl = ent = (lastent_t){ .u.table
+                                 = dwg_add_TABLE (hdr, &pt1, i1, i2, f1, f2),
+                                 .type = DWG_TYPE_TABLE };
+      }
+      else
+          // clang-format off
+        SET_ENT (table, TABLE)
+      // clang-format on
+      // The TABLE cell methods, without =
+      else if (memBEGINc (p, "table.")
+               && 1 == SSCANF_S (p, "table." FMT_NAME, s1 SZ))
+      {
+        const char *q = p + strlen ("table.") + strlen (s1);
+        Dwg_Entity_TABLE *_tbl = tbl.u.table;
+        unsigned r1 = 0, r2 = 0, c1 = 0, c2 = 0;
+        int err = -1;
+        if (!_tbl || tbl.type != DWG_TYPE_TABLE)
+          {
+            log_p (DWG_LOGLEVEL_ERROR, p);
+            fn_error ("Missing table\n");
+          }
+        if (strEQc (s1, "text")
+            && 3 == SSCANF_S (q, " %u %u " FMT_ANY, &r1, &c1, text SZ))
+          err = dwg_ent_table_set_text (_tbl, r1, c1, text);
+        else if (strEQc (s1, "value")
+                 && 3 == SSCANF_S (q, " %u %u " FMT_ANY, &r1, &c1, text SZ))
+          err = dwg_ent_table_set_cell_value_string (_tbl, r1, c1, text);
+        else if (strEQc (s1, "value")
+                 && 3 == SSCANF_S (q, " %u %u %lf", &r1, &c1, &f1))
+          {
+            // the number after row and col
+            char *v;
+            strtoul (q, &v, 10);
+            strtoul (v, &v, 10);
+            if (is_float_literal (v) || f1 < -2147483648.0 || f1 > 2147483647.0
+                || f1 != (double)(int32_t)f1)
+              err = dwg_ent_table_set_cell_value_double (_tbl, r1, c1, f1);
+            else
+              err = dwg_ent_table_set_cell_value_long (_tbl, r1, c1,
+                                                       (int32_t)f1);
+          }
+        else if (strEQc (s1, "row_height")
+                 && 2 == SSCANF_S (q, " %u %lf", &r1, &f1))
+          err = dwg_ent_table_set_row_height (_tbl, r1, f1);
+        else if (strEQc (s1, "column_width")
+                 && 2 == SSCANF_S (q, " %u %lf", &c1, &f1))
+          err = dwg_ent_table_set_column_width (_tbl, c1, f1);
+        else if (strEQc (s1, "cell_text_height")
+                 && 3 == SSCANF_S (q, " %u %u %lf", &r1, &c1, &f1))
+          err = dwg_ent_table_set_cell_text_height (_tbl, r1, c1, f1);
+        else if (strEQc (s1, "cell_alignment")
+                 && 3 == SSCANF_S (q, " %u %u %u", &r1, &c1, &u))
+          err = dwg_ent_table_set_cell_alignment (_tbl, r1, c1, (BITCODE_BS)u);
+        else if (strEQc (s1, "cell_text_style")
+                 && 3 == SSCANF_S (q, " %u %u " FMT_TBL, &r1, &c1, text SZ))
+          err = dwg_ent_table_set_cell_text_style (_tbl, r1, c1, text);
+        else if ((strEQc (s1, "cell_content_color")
+                  || strEQc (s1, "cell_background_color"))
+                 && 3 == SSCANF_S (q, " %u %u %d", &r1, &c1, &i1))
+          {
+            Dwg_Color color;
+            memset (&color, 0, sizeof (color));
+            color.index = (BITCODE_BSd)i1;
+            if (strEQc (s1, "cell_content_color"))
+              err = dwg_ent_table_set_cell_content_color (_tbl, r1, c1,
+                                                          &color);
+            else
+              err = dwg_ent_table_set_cell_background_color (_tbl, r1, c1,
+                                                             &color);
+          }
+        else if (strEQc (s1, "cell_grid_visibility")
+                 && 4 == SSCANF_S (q, " %u %u %u %d", &r1, &c1, &u, &i1))
+          err = dwg_ent_table_set_cell_grid_visibility (_tbl, r1, c1,
+                                                        (BITCODE_BS)u, i1);
+        else if (strEQc (s1, "cell_grid_lineweight")
+                 && 4 == SSCANF_S (q, " %u %u %u %d", &r1, &c1, &u, &i1))
+          err = dwg_ent_table_set_cell_grid_lineweight (
+              _tbl, r1, c1, (BITCODE_BS)u, (BITCODE_BSd)i1);
+        else if (strEQc (s1, "merge")
+                 && 4 == SSCANF_S (q, " %u %u %u %u", &r1, &r2, &c1, &c2))
+          err = dwg_ent_table_merge_cells (_tbl, r1, r2, c1, c2);
+        else if (strEQc (s1, "unmerge")
+                 && 4 == SSCANF_S (q, " %u %u %u %u", &r1, &r2, &c1, &c2))
+          err = dwg_ent_table_unmerge_cells (_tbl, r1, r2, c1, c2);
+        else if (strEQc (s1, "insert_rows")
+                 && 3 == SSCANF_S (q, " %u %lf %u", &r1, &f1, &r2))
+          err = dwg_ent_table_insert_rows (_tbl, r1, f1, r2);
+        else if (strEQc (s1, "delete_rows")
+                 && 2 == SSCANF_S (q, " %u %u", &r1, &r2))
+          err = dwg_ent_table_delete_rows (_tbl, r1, r2);
+        else if (strEQc (s1, "insert_columns")
+                 && 3 == SSCANF_S (q, " %u %lf %u", &c1, &f1, &c2))
+          err = dwg_ent_table_insert_columns (_tbl, c1, f1, c2);
+        else if (strEQc (s1, "delete_columns")
+                 && 2 == SSCANF_S (q, " %u %u", &c1, &c2))
+          err = dwg_ent_table_delete_columns (_tbl, c1, c2);
+        else if (strEQc (s1, "style_name")
+                 && 1 == SSCANF_S (q, " " FMT_TBL, text SZ))
+          err = dwg_ent_table_set_style_name (_tbl, text);
+        if (err)
+          {
+            log_p (DWG_LOGLEVEL_ERROR, p);
+            if (err < 0)
+              {
+                LOG_ERROR ("Invalid table.%s", s1);
+              }
+            else
+              {
+                LOG_ERROR ("table.%s failed with error 0x%x", s1, err);
+              }
+            exit (1);
+          }
+        {
+          const char *n = strchr (q, '\n');
+          LOG_TRACE ("table.%s%.*s\n", s1, n ? (int)(n - q) : (int)strlen (q),
+                     q);
+        }
+      }
       else if (1 == SSCANF_S (p, "layer " FMT_TBL, text SZ))
       {
         LOG_TRACE ("add_LAYER \"%s\"\n", text);
@@ -2180,9 +2527,126 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                                                           height, i1, f1, f2),
                            .type = DWG_TYPE__3DSOLID };
       }
+      else if (9
+               == SSCANF_S (
+                   p,
+                   "elliptical_cone (%lf %lf %lf) (%lf %lf %lf) %lf %lf %lf",
+                   &pt1.x, &pt1.y, &pt1.z, &pt2.x, &pt2.y, &pt2.z, &f1, &f2,
+                   &height))
+      {
+        if (version <= R_11)
+          fn_error ("Invalid entity ELLIPTICAL_CONE <r13\n");
+        LOG_TRACE ("add_ELLIPTICAL_CONE %s (%f %f %f) (%f %f %f) %f %f %f\n",
+                   hdr_s, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z, f1, f2,
+                   height);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u._3dsolid = dwg_add_ELLIPTICAL_CONE (
+                               hdr, &pt1, &pt2, f1, f2, height),
+                           .type = DWG_TYPE__3DSOLID };
+      }
+      else if (9
+               == SSCANF_S (p,
+                            "elliptical_cylinder (%lf %lf %lf) (%lf %lf %lf) "
+                            "%lf %lf %lf",
+                            &pt1.x, &pt1.y, &pt1.z, &pt2.x, &pt2.y, &pt2.z,
+                            &f1, &f2, &height))
+      {
+        if (version <= R_11)
+          fn_error ("Invalid entity ELLIPTICAL_CYLINDER <r13\n");
+        LOG_TRACE (
+            "add_ELLIPTICAL_CYLINDER %s (%f %f %f) (%f %f %f) %f %f %f\n",
+            hdr_s, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z, f1, f2, height);
+        CHK_MISSING_BLOCK_HEADER
+        ent = (lastent_t){ .u._3dsolid = dwg_add_ELLIPTICAL_CYLINDER (
+                               hdr, &pt1, &pt2, f1, f2, height),
+                           .type = DWG_TYPE__3DSOLID };
+      }
+      else if (2 == SSCANF_S (p, "extruded_solid %lf %lf", &height, &f1))
+      {
+        Dwg_Object *profile;
+        if (version <= R_11)
+          fn_error ("Invalid entity EXTRUDED_SOLID <r13\n");
+        if (region.type != DWG_TYPE_REGION || !region.u.region)
+          fn_error ("extruded_solid: missing region\n");
+        LOG_TRACE ("add_EXTRUDED_SOLID %s region %f %f\n", hdr_s, height,
+                   deg2rad (f1));
+        CHK_MISSING_BLOCK_HEADER
+        profile = dwg_obj_generic_to_object (region.u.region, &error);
+        if (!profile || error)
+          fn_error ("extruded_solid: invalid region\n");
+        ent = (lastent_t){ .u._3dsolid = dwg_add_EXTRUDED_SOLID (
+                               hdr, profile, height, deg2rad (f1)),
+                           .type = DWG_TYPE__3DSOLID };
+      }
+      else if (match_line_cmd (p, "extruded_path"))
+      {
+        Dwg_Object *profile, *path;
+        if (version <= R_11)
+          fn_error ("Invalid entity EXTRUDED_PATH <r13\n");
+        if (region.type != DWG_TYPE_REGION || !region.u.region)
+          fn_error ("extruded_path: missing region\n");
+        if ((ent.type != DWG_TYPE_LINE && ent.type != DWG_TYPE_LWPOLYLINE)
+            || !ent.u.line)
+          fn_error ("extruded_path: last entity is not a line or "
+                    "lwpolyline\n");
+        LOG_TRACE ("add_EXTRUDED_PATH %s region %s\n", hdr_s,
+                   ent.type == DWG_TYPE_LINE ? "line" : "lwpolyline");
+        CHK_MISSING_BLOCK_HEADER
+        profile = dwg_obj_generic_to_object (region.u.region, &error);
+        if (!profile || error)
+          fn_error ("extruded_path: invalid region\n");
+        path = dwg_obj_generic_to_object (ent.u.line, &error);
+        if (!path || error)
+          fn_error ("extruded_path: invalid path\n");
+        ent = (lastent_t){ .u._3dsolid
+                           = dwg_add_EXTRUDED_PATH (hdr, profile, path),
+                           .type = DWG_TYPE__3DSOLID };
+      }
+      else if (7
+               == SSCANF_S (
+                   p, "revolved_solid (%lf %lf %lf) (%lf %lf %lf) %lf", &pt1.x,
+                   &pt1.y, &pt1.z, &pt2.x, &pt2.y, &pt2.z, &rot))
+      {
+        Dwg_Object *profile;
+        if (version <= R_11)
+          fn_error ("Invalid entity REVOLVED_SOLID <r13\n");
+        if (region.type != DWG_TYPE_REGION || !region.u.region)
+          fn_error ("revolved_solid: missing region\n");
+        LOG_TRACE ("add_REVOLVED_SOLID %s region (%f %f %f) (%f %f %f) %f\n",
+                   hdr_s, pt1.x, pt1.y, pt1.z, pt2.x, pt2.y, pt2.z,
+                   deg2rad (rot));
+        CHK_MISSING_BLOCK_HEADER
+        profile = dwg_obj_generic_to_object (region.u.region, &error);
+        if (!profile || error)
+          fn_error ("revolved_solid: invalid region\n");
+        ent = (lastent_t){ .u._3dsolid = dwg_add_REVOLVED_SOLID (
+                               hdr, profile, &pt1, &pt2, deg2rad (rot)),
+                           .type = DWG_TYPE__3DSOLID };
+      }
       else
           // clang-format off
         SET_ENT (_3dsolid, _3DSOLID)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "region " FMT_PATH, text SZ))
+      {
+        char *sat;
+        if (version <= R_11)
+          fn_error ("Invalid entity REGION <r13\n");
+        LOG_TRACE ("add_REGION %s \"%s\"\n", hdr_s, text);
+        CHK_MISSING_BLOCK_HEADER
+        sat = slurp_file (text);
+        if (!sat)
+          {
+            log_p (DWG_LOGLEVEL_ERROR, p);
+            fn_error ("region: cannot read the SAT file\n");
+          }
+        region = ent = (lastent_t){ .u.region = dwg_add_REGION (hdr, sat),
+                                    .type = DWG_TYPE_REGION };
+        free (sat);
+      }
+      else
+          // clang-format off
+        SET_ENT (region, REGION)
       // clang-format on
       else if (2 == SSCANF_S (p, "HEADER." FMT_NAME " = %lf\n", s1 SZ, &f1))
       {

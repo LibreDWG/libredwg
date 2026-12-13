@@ -1,0 +1,35 @@
+400 32 1 0
+8 LibreDWG 19 ASM 223.0.1.1930 NT 24 Sun Dec 13 10:00:00 2026
+25.39999999999999858 9.999999999999999547e-07 1.000000000000000036e-10
+body $-1 $1 $-1 $-1 #
+lump $-1 $-1 $2 $0 #
+shell $-1 $-1 $-1 $3 $-1 $1 #
+face $-1 $-1 $4 $2 $-1 $5 forward double out #
+loop $-1 $6 $7 $3 #
+plane-surface $-1 0 0 0 0 0 1 1 0 0 forward_v I I I I #
+loop $-1 $-1 $8 $3 #
+coedge $-1 $9 $11 $-1 $12 forward $4 $-1 #
+coedge $-1 $8 $8 $-1 $16 reversed $6 $-1 #
+coedge $-1 $10 $7 $-1 $13 forward $4 $-1 #
+coedge $-1 $11 $9 $-1 $14 forward $4 $-1 #
+coedge $-1 $7 $10 $-1 $15 forward $4 $-1 #
+edge $-1 $17 $18 $7 $21 forward #
+edge $-1 $18 $19 $9 $22 forward #
+edge $-1 $19 $20 $10 $23 forward #
+edge $-1 $20 $17 $11 $24 forward #
+edge $-1 $25 $25 $8 $26 forward #
+vertex $-1 $12 $27 #
+vertex $-1 $12 $28 #
+vertex $-1 $13 $29 #
+vertex $-1 $14 $30 #
+straight-curve $-1 1 0 0 1 0 0 I I #
+straight-curve $-1 4 0 0 0 1 0 I I #
+straight-curve $-1 4 2 0 -1 0 0 I I #
+straight-curve $-1 1 2 0 0 -1 0 I I #
+vertex $-1 $16 $31 #
+ellipse-curve $-1 2.5 1 0 0 0 1 0.5 0 0 1 I I #
+point $-1 1 0 0 #
+point $-1 4 0 0 #
+point $-1 4 2 0 #
+point $-1 1 2 0 #
+point $-1 3 1 0 #

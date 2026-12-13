@@ -112,6 +112,8 @@ dwgaddtest() {
 # the default is r2018
 dwgaddtest AC1032
 dwgaddtest AC1015 r2000
+dwgaddtest AC1032 "" dwgadd_ext.example
+dwgaddtest AC1015 r2000 dwgadd_ext.example
 # skip. XRECORD.objid_handles double-free #530
 #if [ @DEBUG_CLASSES@ -gt 0 ]; then
 #    dwgaddtest AC1014 r14

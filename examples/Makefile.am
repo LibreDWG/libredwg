@@ -252,7 +252,8 @@ EXTRA_DIST += unknown.pi ACAD_EVALUATION_GRAPH.pi
 EXTRA_man1_MANS = $(srcdir)/dwgfuzz.1
 dist_man1_MANS = $(srcdir)/dwgadd.1
 dist_man5_MANS = $(srcdir)/dwgadd.5
-dist_pkgdata_DATA = dwgadd.example dwgadd.example_r11 dwgadd.example_r10 \
+dist_pkgdata_DATA = dwgadd.example dwgadd_ext.example dwgadd_ext.sat \
+	dwgadd.example_r11 dwgadd.example_r10 \
 	dwgadd.example_r2_10 dwgadd.example_r2_6 dwgadd.example_r1_4 load_dwg.py
 
 CLEANFILES = {example,sample}_2000.svg alldwg.inc~ \

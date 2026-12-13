@@ -1,0 +1,76 @@
+# dwgadd example for the VBA-like add API's: AddDimArc,
+# AttachExternalReference, AddSection, Materials.Add,
+# PlotConfigurations.Add, Dictionaries.AddObject, AddMLeader. r2000+
+line (0 0 0) (10 0 0)
+arc (0 0 0) 2.0 0.0 90.0
+arc_dimension (0 0 0) (2 0 0) (0 2 0) (1.5 1.5 0)
+arc_dimension.user_text = "<> arc"
+xref "xref.dwg" "XRef1" (5 5 0) 1 1 1 0 0
+xref.rotation = 45
+xref "overlay.dwg" "XRef2" (8 5 0) 2 2 2 0 1
+sectionobject (0 0 0) (10 0 0) (0 0 1)
+sectionobject.top_height = 5.0
+mleaderstyle "MLStyle1"
+mleaderstyle.landing_gap = 0.5
+mleaderstyle.description = "first mleaderstyle"
+multileader 2 ((0 0 0) (2 2 0))
+multileader 3 ((0 0 0) (2 2 0) (4 2 0))
+multileader.landing_dist = 0.5
+material "Steel"
+material.description = "brushed steel"
+material.opacity_percent = 0.8
+plotsettings "Setup1" 1
+plotsettings "Setup2" 0
+plotsettings.top_margin = 10.0
+tablestyle "TStyle1"
+tablestyle.horiz_cell_margin = 0.1
+table (20 0 0) 3 2 0.5 2.0
+table.text 0 0 "Parts"
+table.text 1 0 "Name"
+table.text 1 1 "Qty"
+table.value 2 0 "bolt"
+table.value 2 1 12
+table (30 0 0) 4 3 0.6 1.5
+# the cell methods apply to the last table
+table.text 0 0 "Inventory"
+table.text 1 0 "Item"
+table.text 1 1 "Count"
+table.text 1 2 "Weight"
+table.value 2 0 "nut"
+table.value 2 1 250
+table.value 2 2 0.75
+table.value 3 0 "washer"
+table.value 3 1 1000
+table.value 3 2 1.2e-1
+table.cell_text_height 1 0 0.25
+table.cell_alignment 2 1 6
+table.cell_text_style 2 0 "Standard"
+table.cell_content_color 1 1 1
+table.cell_background_color 1 2 3
+table.cell_grid_visibility 3 2 4 0
+table.cell_grid_lineweight 1 0 15 50
+table.row_height 2 0.8
+table.column_width 0 2.5
+table.insert_rows 4 0.6 2
+table.text 4 0 "total"
+table.value 4 1 1250
+table.merge 5 5 0 2
+table.text 5 0 "merged row"
+table.unmerge 5 5 0 2
+table.delete_rows 5 1
+table.insert_columns 3 1.0 1
+table.text 1 3 "Note"
+table.insert_columns 4 1.0 1
+table.delete_columns 4 1
+tablestyle "TStyle2"
+table.style_name "TStyle2"
+elliptical_cone (20 5 0) (0 0 1) 5 3 15
+elliptical_cylinder (30 5 0) (0 0 1) 5 3 15
+# the profile REGION for the next solids: a rectangle with a hole
+region "dwgadd_ext.sat"
+extruded_solid 3 5.7
+extruded_solid -2 0
+revolved_solid (0 0 0) (0 1 0) 270
+# the path, the last line or lwpolyline
+line (2.5 1 0) (2.5 1 4)
+extruded_path
