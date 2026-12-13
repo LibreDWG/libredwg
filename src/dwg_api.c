@@ -26918,8 +26918,10 @@ dwg_is_valid_tag (const char *tag)
     BITCODE_BL idx = dwg->num_objects;                                        \
     if (dwg_add_object (dwg) < 0)                                             \
       dwg_resolve_objectrefs_silent (dwg);                                    \
-    /* its new refs have no ref->obj yet: resolve them before writing */      \
-    dwg->dirty_refs = 1;                                                      \
+    /* its new refs have no ref->obj yet: resolve them before writing.        \
+       Not 1, a lookup would resolve all refs then (GH #1700) */              \
+    if (!dwg->dirty_refs)                                                     \
+      dwg->dirty_refs = 2;                                                    \
     obj = &dwg->object[idx];                                                  \
     dwg->cur_index++;                                                         \
     obj->supertype = DWG_SUPERTYPE_OBJECT;                                    \
@@ -29338,8 +29340,9 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
         dwg_resolve_objectrefs_silent (dwg);                                  \
         blkobj = dwg_obj_generic_to_object (blkhdr, &error);                  \
       }                                                                       \
-    /* its new refs have no ref->obj yet: resolve them before writing */      \
-    dwg->dirty_refs = 1;                                                      \
+    /* its new refs have no ref->obj yet, as in NEW_OBJECT */                 \
+    if (!dwg->dirty_refs)                                                     \
+      dwg->dirty_refs = 2;                                                    \
     obj = &dwg->object[idx];                                                  \
     dwg->cur_index++;                                                         \
     obj->supertype = DWG_SUPERTYPE_ENTITY;                                    \

@@ -14364,7 +14364,9 @@ typedef struct _dwg_struct
   Dwg_Object_Ref **object_ref;   /*!< array of most handles */
   struct _inthash *object_map;   /*!< map of all handles */
   int dirty_refs;                /* 1 if we added an object, and invalidated all
-                                    the internal ref->obj's */
+                                    the internal ref->obj's. 2 if only new refs
+                                    have no ref->obj yet: the writers resolve
+                                    them, the lookups only the one they need */
   unsigned int opts;             /* See DWG_OPTS_* below */
 
   Dwg_Header_Variables header_vars;

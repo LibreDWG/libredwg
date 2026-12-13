@@ -435,6 +435,32 @@ main (int argc, char *argv[])
   return retval;
 }
 
+/* Read one "(x y)" or "(x y z)" tuple of dim doubles at p.
+   With strtod, not sscanf, which does a strlen() of its whole input for
+   every point (GH #1700). Returns the position after the ')' or NULL. */
+static char *
+scan_tuple (char *p, unsigned dim, double *xyz)
+{
+  char *q;
+  while (isspace ((unsigned char)*p))
+    p++;
+  if (*p != '(')
+    return NULL;
+  p++;
+  for (unsigned d = 0; d < dim; d++)
+    {
+      xyz[d] = strtod (p, &q);
+      if (q == p)
+        return NULL;
+      p = q;
+    }
+  while (isspace ((unsigned char)*p))
+    p++;
+  if (*p != ')')
+    return NULL;
+  return p + 1;
+}
+
 static dwg_point_2d *
 scan_pts2d (unsigned num_pts, char **pp)
 {
@@ -445,8 +471,6 @@ scan_pts2d (unsigned num_pts, char **pp)
   if (!p)
     return NULL;
   p++;
-  while (isspace (*p))
-    p++;
   if (num_pts > 5000)
     exit (0);
   pts = (dwg_point_2d *)calloc (num_pts, 16);
@@ -454,28 +478,26 @@ scan_pts2d (unsigned num_pts, char **pp)
     exit (0);
   for (unsigned i = 0; i < num_pts; i++)
     {
-      while (isspace (*p))
-        p++;
-      if (2 == SSCANF_S (p, "(%lf %lf)", &pts[i].x, &pts[i].y))
-        {
-          p = strchr (p, ')');
-          if (!p)
-            break;
-          p++;
-        }
-      else
+      double xy[2];
+      char *q = scan_tuple (p, 2, xy);
+      if (!q)
         {
           *pp = p;
           p = NULL;
           break;
         }
+      pts[i].x = xy[0];
+      pts[i].y = xy[1];
+      p = q;
     }
 
   if (p)
     {
+      while (isspace ((unsigned char)*p) && *p != '\n')
+        p++;
       if (*p == ')')
         p++;
-      while (isspace (*p) && *p != '\n')
+      while (isspace ((unsigned char)*p) && *p != '\n')
         p++;
       *pp = p;
       return pts;
@@ -497,8 +519,6 @@ scan_pts3d (unsigned num_pts, char **pp)
   if (!p)
     return NULL;
   p++;
-  while (isspace (*p))
-    p++;
   if (num_pts > 5000)
     exit (0);
   pts = (dwg_point_3d *)calloc (num_pts, 24);
@@ -506,28 +526,27 @@ scan_pts3d (unsigned num_pts, char **pp)
     exit (0);
   for (unsigned i = 0; i < num_pts; i++)
     {
-      while (isspace (*p))
-        p++;
-      if (3 == SSCANF_S (p, "(%lf %lf %lf)", &pts[i].x, &pts[i].y, &pts[i].z))
-        {
-          p = strchr (p, ')');
-          if (!p)
-            break;
-          p++;
-        }
-      else
+      double xyz[3];
+      char *q = scan_tuple (p, 3, xyz);
+      if (!q)
         {
           *pp = p;
           p = NULL;
           break;
         }
+      pts[i].x = xyz[0];
+      pts[i].y = xyz[1];
+      pts[i].z = xyz[2];
+      p = q;
     }
 
   if (p && num_pts)
     {
+      while (isspace ((unsigned char)*p) && *p != '\n')
+        p++;
       if (*p == ')')
         p++;
-      while (isspace (*p) && *p != '\n')
+      while (isspace ((unsigned char)*p) && *p != '\n')
         p++;
       *pp = p;
       return pts;
@@ -549,8 +568,6 @@ scan_faces (unsigned num, char **pp)
   if (!p)
     return NULL;
   p++;
-  while (isspace (*p))
-    p++;
   if (num > 5000)
     exit (0);
   faces = (dwg_face *)calloc (num, 4 * sizeof (int));
@@ -558,40 +575,41 @@ scan_faces (unsigned num, char **pp)
     exit (0);
   for (unsigned i = 0; i < num; i++)
     {
-      while (isspace (*p))
+      // "(a b c d)" or "(a b c)", with strtol as in scan_tuple
+      unsigned n = 0;
+      while (isspace ((unsigned char)*p))
         p++;
-      if (4
-          == SSCANF_S (p, "(%hd %hd %hd %hd)", &faces[i][0], &faces[i][1],
-                       &faces[i][2], &faces[i][3]))
+      if (*p == '(')
         {
-          p = strchr (p, ')');
-          if (!p)
-            break;
           p++;
+          for (; n < 4; n++)
+            {
+              char *q;
+              long l = strtol (p, &q, 10);
+              if (q == p)
+                break;
+              faces[i][n] = (BITCODE_BSd)l;
+              p = q;
+            }
+          while (isspace ((unsigned char)*p))
+            p++;
         }
-      else if (3
-               == SSCANF_S (p, "(%hd %hd %hd)", &faces[i][0], &faces[i][1],
-                            &faces[i][2]))
-        {
-          p = strchr (p, ')');
-          if (!p)
-            break;
-          faces[i][3] = 0;
-          p++;
-        }
-      else
+      if (n < 3 || *p != ')')
         {
           *pp = p;
           p = NULL;
           break;
         }
+      p++;
     }
 
   if (p && num)
     {
+      while (isspace ((unsigned char)*p) && *p != '\n')
+        p++;
       if (*p == ')')
         p++;
-      while (isspace (*p) && *p != '\n')
+      while (isspace ((unsigned char)*p) && *p != '\n')
         p++;
       *pp = p;
       return faces;
@@ -606,7 +624,8 @@ scan_faces (unsigned num, char **pp)
 static char *
 next_line (char *restrict p, const char *restrict end)
 {
-  while (p < end && *p != '\n')
+  // the current line is terminated by '\0' in dwg_add_dat
+  while (p < end && *p != '\n' && *p != '\0')
     p++;
   if (p < end)
     p++;
@@ -1855,6 +1874,13 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
           p = next_line (p, end);
           continue;
         }
+      // Terminate the current line, so that each sscanf() does not
+      // strlen() the whole rest of the script (GH #1700).
+      {
+        char *eol = (char *)memchr (p, '\n', (size_t)(end - p));
+        if (eol)
+          *eol = '\0';
+      }
       LOG_INSANE ("< \"%.*s\"...\n\n", 80, p);
       if (memBEGINc (p, "readdwg"))
         {

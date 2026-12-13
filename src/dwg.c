@@ -1198,9 +1198,10 @@ dwg_ref_object (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref)
 {
   if (!ref)
     return NULL;
-  if (dwg->dirty_refs)
+  // 2: only new refs have no obj yet, the cached ones are valid
+  if (dwg->dirty_refs == 1)
     dwg_resolve_objectrefs_silent (dwg);
-  if (ref_obj_valid (dwg, ref->obj) && !dwg->dirty_refs)
+  if (ref_obj_valid (dwg, ref->obj) && dwg->dirty_refs != 1)
     {
       if (ref->obj->handle.value
           == ref->absolute_ref) // not a wrong sort_ents import
@@ -1223,7 +1224,7 @@ dwg_ref_object (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref)
       || ref->absolute_ref)
     {
       Dwg_Object *obj = dwg_resolve_handle (dwg, ref->absolute_ref);
-      if (!dwg->dirty_refs && obj)
+      if (dwg->dirty_refs != 1 && obj)
         ref->obj = obj;
       return obj;
     }
@@ -1239,12 +1240,12 @@ EXPORT Dwg_Object *
 dwg_ref_object_relative (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref,
                          const Dwg_Object *restrict obj)
 {
-  if (ref_obj_valid (dwg, ref->obj) && !dwg->dirty_refs)
+  if (ref_obj_valid (dwg, ref->obj) && dwg->dirty_refs != 1)
     return ref->obj;
   if (dwg_resolve_handleref (ref, obj))
     {
       Dwg_Object *o = dwg_resolve_handle (dwg, ref->absolute_ref);
-      if (!dwg->dirty_refs && o)
+      if (dwg->dirty_refs != 1 && o)
         ref->obj = o;
       return o;
     }
@@ -1313,9 +1314,9 @@ dwg_ref_object_silent (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref)
 {
   if (!ref)
     return NULL;
-  if (dwg->dirty_refs)
+  if (dwg->dirty_refs == 1)
     dwg_resolve_objectrefs_silent (dwg);
-  if (dwg->dirty_refs == 0 && ref_obj_valid (dwg, ref->obj))
+  if (dwg->dirty_refs != 1 && ref_obj_valid (dwg, ref->obj))
     return ref->obj;
   if ((ref->handleref.code < 6
        && dwg_resolve_handleref ((Dwg_Object_Ref *)ref, NULL))
@@ -1417,6 +1418,15 @@ header_set_model_space (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref)
   dwg->header_vars.BLOCK_RECORD_MSPACE = ref;
 }
 
+/* With dirty_refs 2 the cached ref->obj are valid, only new refs lack it:
+   resolve just this ref, not all. */
+static void
+ref_resolve_new (Dwg_Data *restrict dwg, Dwg_Object_Ref *restrict ref)
+{
+  if (dwg->dirty_refs == 2 && ref && !ref->obj && ref->absolute_ref)
+    ref->obj = dwg_resolve_handle_silent (dwg, ref->absolute_ref);
+}
+
 /** Returns the model space block object for the DWG.
     On r2010 and r2013 it could be different to the canonical
     dwg->block_control.model_space.
@@ -1426,19 +1436,23 @@ dwg_model_space_ref (Dwg_Data *dwg)
 {
   Dwg_Object *obj;
   Dwg_Object_BLOCK_CONTROL *block_control;
-  if (dwg->dirty_refs)
+  if (dwg->dirty_refs == 1)
     dwg_resolve_objectrefs_silent (dwg);
-  if (dwg->header_vars.BLOCK_RECORD_MSPACE && !dwg->dirty_refs
+  ref_resolve_new (dwg, dwg->header_vars.BLOCK_RECORD_MSPACE);
+  ref_resolve_new (dwg, dwg->block_control.model_space);
+  if (dwg->header_vars.BLOCK_RECORD_MSPACE && dwg->dirty_refs != 1
       && dwg->header_vars.BLOCK_RECORD_MSPACE->obj)
     return dwg->header_vars.BLOCK_RECORD_MSPACE;
-  if (dwg->block_control.model_space && !dwg->dirty_refs
+  if (dwg->block_control.model_space && dwg->dirty_refs != 1
       && dwg->block_control.model_space->obj)
     {
       header_set_model_space (dwg, dwg->block_control.model_space);
       return dwg->block_control.model_space;
     }
   block_control = dwg_block_control (dwg);
-  if (block_control && block_control->model_space && !dwg->dirty_refs
+  if (block_control)
+    ref_resolve_new (dwg, block_control->model_space);
+  if (block_control && block_control->model_space && dwg->dirty_refs != 1
       && block_control->model_space->obj)
     {
       dwg->block_control.model_space = block_control->model_space;
@@ -1463,7 +1477,9 @@ dwg_model_space_ref (Dwg_Data *dwg)
   if (!obj)
     return NULL;
   block_control = obj->tio.object->tio.BLOCK_CONTROL;
-  if (block_control && block_control->model_space && !dwg->dirty_refs
+  if (block_control)
+    ref_resolve_new (dwg, block_control->model_space);
+  if (block_control && block_control->model_space && dwg->dirty_refs != 1
       && block_control->model_space->obj)
     {
       dwg->block_control.model_space = block_control->model_space;
@@ -1480,17 +1496,20 @@ dwg_paper_space_ref (Dwg_Data *dwg)
 {
   Dwg_Object_Ref *ps;
   const Dwg_Object_Ref *ctrl;
-  if (dwg->dirty_refs)
+  if (dwg->dirty_refs == 1)
     dwg_resolve_objectrefs_silent (dwg);
-  if (dwg->dirty_refs)
+  if (dwg->dirty_refs == 1)
     return NULL;
   // The *Paper_Space record is the one of the BLOCK_CONTROL. $PSPACE may
   // name another layout block record (GH #1681).
   ps = dwg->block_control.paper_space;
+  ref_resolve_new (dwg, dwg->header_vars.BLOCK_CONTROL_OBJECT);
   ctrl = dwg->header_vars.BLOCK_CONTROL_OBJECT;
   if (ctrl && ctrl->obj && ctrl->obj->fixedtype == DWG_TYPE_BLOCK_CONTROL
       && ctrl->obj->tio.object && ctrl->obj->tio.object->tio.BLOCK_CONTROL)
     ps = ctrl->obj->tio.object->tio.BLOCK_CONTROL->paper_space;
+  ref_resolve_new (dwg, ps);
+  ref_resolve_new (dwg, dwg->header_vars.BLOCK_RECORD_PSPACE);
   if (ps && ps->obj && ps->obj->fixedtype == DWG_TYPE_BLOCK_HEADER)
     return ps;
   return dwg->header_vars.BLOCK_RECORD_PSPACE
