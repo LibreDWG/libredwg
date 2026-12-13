@@ -2415,6 +2415,2038 @@ test_add_wipeout_mesh_helix (const Dwg_Version_Type version,
   return failed;
 }
 
+/* Dynamic blocks: the versions to write and re-read */
+static const Dwg_Version_Type dynblock_versions[]
+    = { R_2018, R_2010, R_2007, R_2000 };
+static const char *const dynblock_vnames[]
+    = { "2018", "2010", "2007", "2000" };
+#define NUM_DYNBLOCK_VERSIONS 4
+
+/* The graph of the dynamic block name, and its block record */
+static const Dwg_Object_EVALUATION_GRAPH *
+dynblock_test_graph (Dwg_Data *restrict dwg, const char *restrict name,
+                     Dwg_Object **restrict blkp)
+{
+  BITCODE_H ref = dwg_find_tablehandle (dwg, name, "BLOCK");
+  Dwg_Object *blk = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+  Dwg_Object *xd = blk && blk->tio.object->xdicobjhandle
+                       ? dwg_resolve_handle (
+                             dwg, blk->tio.object->xdicobjhandle->absolute_ref)
+                       : NULL;
+  const Dwg_Object_DICTIONARY *dict
+      = xd && xd->fixedtype == DWG_TYPE_DICTIONARY
+            ? xd->tio.object->tio.DICTIONARY
+            : NULL;
+  *blkp = blk;
+  if (!dict || dict->numitems != 3)
+    return NULL;
+  for (BITCODE_BL i = 0; i < dict->numitems; i++)
+    if (bit_eq_T (dict->texts[i], "ACAD_ENHANCEDBLOCK"))
+      {
+        Dwg_Object *g
+            = dwg_resolve_handle (dwg, dict->itemhandles[i]->absolute_ref);
+        return g && g->fixedtype == DWG_TYPE_EVALUATION_GRAPH
+                   ? g->tio.object->tio.EVALUATION_GRAPH
+                   : NULL;
+      }
+  return NULL;
+}
+
+/* The handles of the first max entities of a block (r2004+ entities[],
+   else the entity chain). Returns their number. */
+static BITCODE_BL
+dynblock_test_entities (Dwg_Object *restrict blk, BITCODE_RLL *restrict hdls,
+                        const BITCODE_BL max)
+{
+  const Dwg_Object_BLOCK_HEADER *hdr = blk->tio.object->tio.BLOCK_HEADER;
+  BITCODE_BL n = 0;
+  if (hdr->num_owned)
+    {
+      for (; n < hdr->num_owned && n < max; n++)
+        hdls[n] = hdr->entities[n]->absolute_ref;
+      return hdr->num_owned;
+    }
+  for (Dwg_Object *ent = get_first_owned_entity (blk); ent;
+       ent = get_next_owned_entity (blk, ent), n++)
+    if (n < max)
+      hdls[n] = ent->handle.value;
+  return n;
+}
+
+/* The element object of node i */
+static Dwg_Object *
+dynblock_test_node (Dwg_Data *restrict dwg,
+                    const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                    const BITCODE_BL i)
+{
+  return i < graph->num_nodes && graph->nodes[i].evalexpr
+             ? dwg_resolve_handle (dwg, graph->nodes[i].evalexpr->absolute_ref)
+             : NULL;
+}
+
+/* Check the nodes (types, expr ids 1..n, owner, in/out edge lists) and the
+   edges {src, dst, count, 5 links} of a graph */
+static int
+dynblock_check_graph (Dwg_Data *restrict dwg, const char *restrict what,
+                      const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                      const BITCODE_BL num_nodes,
+                      const Dwg_Object_Type *restrict types,
+                      const int (*nodes)[4], const BITCODE_BL num_edges,
+                      const int (*edges)[8])
+{
+  int bad = 0;
+  const BITCODE_RLL ghdl = dwg_obj_generic_handlevalue ((void *)graph);
+  if (graph->num_nodes != num_nodes || graph->num_edges != num_edges
+      || graph->first_nodeid != (BITCODE_BLd)num_nodes
+      || graph->first_nodeid_copy != (BITCODE_BLd)num_nodes)
+    {
+      fail ("%s: graph %u nodes, %u edges, ids %d %d", what, graph->num_nodes,
+            graph->num_edges, graph->first_nodeid, graph->first_nodeid_copy);
+      return 1;
+    }
+  for (BITCODE_BL i = 0; i < num_nodes; i++)
+    {
+      const Dwg_EVAL_Node *n = &graph->nodes[i];
+      const Dwg_Object *o = dynblock_test_node (dwg, graph, i);
+      if (n->id != i || n->edge_flags != 32 || n->nextid != (BITCODE_BLd)i + 1
+          || !o || o->fixedtype != types[i]
+          || o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT->evalexpr.nodeid
+                 != i + 1
+          || !o->tio.object->ownerhandle
+          || o->tio.object->ownerhandle->absolute_ref != ghdl
+          || n->node[0] != nodes[i][0] || n->node[1] != nodes[i][1]
+          || n->node[2] != nodes[i][2] || n->node[3] != nodes[i][3])
+        {
+          fail ("%s: node %u %s id %u nextid %d [%d %d %d %d]", what, i,
+                o ? o->name : "?", n->id, n->nextid, n->node[0], n->node[1],
+                n->node[2], n->node[3]);
+          bad++;
+        }
+    }
+  for (BITCODE_BL i = 0; i < num_edges; i++)
+    {
+      const Dwg_EVAL_Edge *e = &graph->edges[i];
+      int linkbad = 0;
+      for (int j = 0; j < 5; j++)
+        if (e->out_edge[j] != edges[i][3 + j])
+          linkbad++;
+      if (e->id != i || e->nextid != 0 || e->source_node != edges[i][0]
+          || e->destination_node != edges[i][1]
+          || e->incoming_edge != edges[i][2] || linkbad)
+        {
+          fail ("%s: edge %u %d->%d (%d) [%d %d %d %d %d]", what, i,
+                e->source_node, e->destination_node, e->incoming_edge,
+                e->out_edge[0], e->out_edge[1], e->out_edge[2], e->out_edge[3],
+                e->out_edge[4]);
+          bad++;
+        }
+    }
+  if (!bad)
+    ok ("%s: graph %u nodes, %u edges", what, num_nodes, num_edges);
+  return bad;
+}
+
+/* The AcDbBlockRepETag xdata 1070 1, 1071 value [, 1005 own handle] */
+static int
+dynblock_check_etag (Dwg_Data *restrict dwg, const char *restrict what,
+                     const Dwg_Object *restrict obj, const BITCODE_BL value)
+{
+  BITCODE_H appid = dwg_find_tablehandle (dwg, "AcDbBlockRepETag", "APPID");
+  const int is_ent = obj->supertype == DWG_SUPERTYPE_ENTITY;
+  const Dwg_Eed *eed = is_ent ? obj->tio.entity->eed : obj->tio.object->eed;
+  const BITCODE_BL num_eed
+      = is_ent ? obj->tio.entity->num_eed : obj->tio.object->num_eed;
+  for (BITCODE_BL i = 0; appid && i < num_eed; i++)
+    if (eed[i].size && eed[i].handle.value == appid->absolute_ref)
+      {
+        if (i + 2 + is_ent <= num_eed && eed[i].data && eed[i].data->code == 70
+            && eed[i].data->u.eed_70.rs == 1 && eed[i + 1].data
+            && eed[i + 1].data->code == 71
+            && eed[i + 1].data->u.eed_71.rl == value
+            && (!is_ent
+                || (eed[i + 2].data && eed[i + 2].data->code == 5
+                    && eed[i + 2].data->u.eed_5.entity == obj->handle.value)))
+          return 0;
+        break;
+      }
+  fail ("%s: %s " FORMAT_HV " AcDbBlockRepETag %u", what, obj->name,
+        obj->handle.value, value);
+  return 1;
+}
+
+static int
+dynblock_check_conn (const char *restrict what, const char *restrict field,
+                     const BITCODE_BL code, const BITCODE_T name,
+                     const BITCODE_BL want_code, const char *restrict want)
+{
+  if (code == want_code && bit_eq_T (name, want))
+    return 0;
+  fail ("%s: %s %u %s", what, field, code, want);
+  return 1;
+}
+
+/* (a): block with a rectangle LWPOLYLINE and a LINE, a linear parameter
+   with 2 grips, a stretch action on its end point and a move action. */
+static int
+check_dynblock_linear (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[] = { DWG_TYPE_BLOCKLINEARPARAMETER,
+                                           DWG_TYPE_BLOCKLINEARGRIP,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKLINEARGRIP,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKSTRETCHACTION,
+                                           DWG_TYPE_BLOCKMOVEACTION };
+  // first_in, last_in, first_out, last_out
+  static const int nodes[][4]
+      = { { 2, 5, 0, 7 },   { -1, -1, 2, 2 }, { 0, 0, -1, -1 },
+          { 1, 1, -1, -1 }, { -1, -1, 5, 5 }, { 3, 3, -1, -1 },
+          { 4, 4, -1, -1 }, { 6, 8, -1, -1 }, { 7, 7, 8, 8 } };
+  // src, dst, count, prev_in, next_in, prev_out, next_out, -1
+  static const int edges[][8]
+      = { { 0, 2, 1, -1, -1, -1, 1, -1 }, { 0, 3, 1, -1, -1, 0, 3, -1 },
+          { 1, 0, 2, -1, 5, -1, -1, -1 }, { 0, 5, 1, -1, -1, 1, 4, -1 },
+          { 0, 6, 1, -1, -1, 3, 6, -1 },  { 4, 0, 2, 2, -1, -1, -1, -1 },
+          { 0, 7, 2, -1, 8, 4, 7, -1 },   { 0, 8, 2, -1, -1, 6, -1, -1 },
+          { 8, 7, 1, 6, -1, -1, -1, -1 } };
+  static const char *const comps[]
+      = { "UpdatedEndX", "UpdatedEndY", "UpdatedBaseX", "UpdatedBaseY" };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynLinear", &blk);
+  const Dwg_Object_BLOCKLINEARPARAMETER *param;
+  const Dwg_Object_BLOCKLINEARGRIP *grip;
+  const Dwg_Object_BLOCKSTRETCHACTION *stretch;
+  const Dwg_Object_BLOCKMOVEACTION *move;
+  BITCODE_RLL hdls[2];
+  BITCODE_BL nents;
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynLinear ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 9, types, nodes, 9, edges);
+  if (bad)
+    return bad;
+  nents = dynblock_test_entities (blk, hdls, 2);
+  if (nents != 2)
+    {
+      fail ("%s: DynLinear %u entities", what, nents);
+      return 1;
+    }
+  bad += dynblock_check_etag (dwg, what, blk, 2);
+  for (BITCODE_BL i = 0; i < 2; i++)
+    {
+      bad += dynblock_check_etag (dwg, what, dwg_resolve_handle (dwg, hdls[i]),
+                                  i);
+    }
+
+  o = dynblock_test_node (dwg, graph, 0);
+  param = o->tio.object->tio.BLOCKLINEARPARAMETER;
+  if (!bit_eq_T (param->name, "Linear")
+      || !bit_eq_T (param->distance_name, "Length") || param->distance != -5.0
+      || param->def_basept.x != 0.0 || param->def_endpt.x != 30.0
+      || param->def_endpt.y != 0.0 || !param->show_properties
+      || param->chain_actions || param->evalexpr.major != 33
+      || param->be_major != 33 || param->be_minor != 29 || !param->prop_states
+      || param->prop_states[0] != 5 || param->prop_states[1] != 2
+      || param->prop_states[2] || param->prop_states[3]
+      || param->prop1.num_connections != 1 || param->prop2.num_connections != 1
+      || param->prop3.num_connections != 1 || param->prop4.num_connections != 1
+      || dynblock_check_conn (what, "prop1", param->prop1.connections[0].code,
+                              param->prop1.connections[0].name, 5,
+                              "DisplacementX")
+      || dynblock_check_conn (what, "prop2", param->prop2.connections[0].code,
+                              param->prop2.connections[0].name, 5,
+                              "DisplacementY")
+      || dynblock_check_conn (what, "prop3", param->prop3.connections[0].code,
+                              param->prop3.connections[0].name, 2,
+                              "DisplacementX")
+      || dynblock_check_conn (what, "prop4", param->prop4.connections[0].code,
+                              param->prop4.connections[0].name, 2,
+                              "DisplacementY")
+      || param->value_set.flags != 8 || param->value_set.num_valuelist != 3
+      || param->value_set.valuelist[0] != 20.0
+      || param->value_set.valuelist[2] != 40.0)
+    {
+      fail ("%s: BLOCKLINEARPARAMETER fields", what);
+      bad++;
+    }
+  for (BITCODE_BL i = 1; i <= 4; i += 3)
+    {
+      const double x = i == 1 ? 30.0 : 0.0;
+      o = dynblock_test_node (dwg, graph, i);
+      grip = o->tio.object->tio.BLOCKLINEARGRIP;
+      if (!bit_eq_T (grip->name, i == 1 ? "End Grip" : "Base Grip")
+          || grip->bg_bl91 != i + 2 || grip->bg_bl92 != i + 3
+          || grip->bg_location.x != x || grip->bg_insert_cycling
+          || grip->bg_insert_cycling_weight != -1
+          || grip->orientation.x != (i == 1 ? 30.0 : -30.0))
+        {
+          fail ("%s: BLOCKLINEARGRIP %u fields", what, i);
+          bad++;
+        }
+    }
+  for (BITCODE_BL i = 0; i < 4; i++)
+    {
+      const Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *comp;
+      o = dynblock_test_node (dwg, graph, i < 2 ? i + 2 : i + 3);
+      comp = o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
+      if (comp->grip_type != 1 || !bit_eq_T (comp->grip_expr, comps[i])
+          || comp->evalexpr.value_code != -9999)
+        {
+          fail ("%s: BLOCKGRIPLOCATIONCOMPONENT %s", what, comps[i]);
+          bad++;
+        }
+    }
+  o = dynblock_test_node (dwg, graph, 7);
+  stretch = o->tio.object->tio.BLOCKSTRETCHACTION;
+  if (!bit_eq_T (stretch->name, "Stretch") || stretch->num_actions
+      || stretch->num_deps != 3 || stretch->deps[0]->absolute_ref != hdls[0]
+      || stretch->deps[1]->absolute_ref != hdls[1]
+      || stretch->deps[2]->absolute_ref
+             != graph->nodes[1].evalexpr->absolute_ref
+      || stretch->display_location.x != 40.0
+      || dynblock_check_conn (what, "stretch", stretch->conn_pts[0].code,
+                              stretch->conn_pts[0].name, 1, "EndXDelta")
+      || dynblock_check_conn (what, "stretch", stretch->conn_pts[1].code,
+                              stretch->conn_pts[1].name, 1, "EndYDelta")
+      || stretch->num_pts != 2 || stretch->pts[0].x != 25.0
+      || stretch->pts[1].y != 12.0 || stretch->num_hdls != 2
+      || stretch->hdls[0].hdl->absolute_ref != hdls[0]
+      || stretch->hdls[0].num_indexes != 2 || stretch->hdls[0].indexes[0] != 1
+      || stretch->hdls[0].indexes[1] != 2
+      || stretch->hdls[1].hdl->absolute_ref != hdls[1]
+      || stretch->hdls[1].num_indexes != 1 || stretch->hdls[1].indexes[0] != 1
+      || stretch->num_codes || stretch->distance_multiplier != 1.0)
+    {
+      fail ("%s: BLOCKSTRETCHACTION fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 8);
+  move = o->tio.object->tio.BLOCKMOVEACTION;
+  if (!bit_eq_T (move->name, "Move") || move->num_actions != 1
+      || move->actions[0] != 8 || move->num_deps != 2
+      || move->deps[0]->absolute_ref != hdls[1]
+      || move->deps[1]->absolute_ref != graph->nodes[7].evalexpr->absolute_ref
+      || move->display_location.y != -5.0
+      || dynblock_check_conn (what, "move", move->conn_pts[0].code,
+                              move->conn_pts[0].name, 1, "EndXDelta")
+      || dynblock_check_conn (what, "move", move->conn_pts[1].code,
+                              move->conn_pts[1].name, 1, "EndYDelta")
+      || move->distance_multiplier != 1.0)
+    {
+      fail ("%s: BLOCKMOVEACTION fields", what);
+      bad++;
+    }
+  if (!bad)
+    ok ("%s: DynLinear elements", what);
+  return bad;
+}
+
+/* (b): block with a CIRCLE, a LINE and an ARC, and a visibility parameter
+   with the states Circle {circle, line} and Arc {arc, line}, Arc current. */
+static int
+check_dynblock_visibility (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[]
+      = { DWG_TYPE_BLOCKVISIBILITYPARAMETER, DWG_TYPE_BLOCKVISIBILITYGRIP,
+          DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+          DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT };
+  static const int nodes[][4] = {
+    { 0, 0, 1, 2 }, { -1, -1, 0, 0 }, { 1, 1, -1, -1 }, { 2, 2, -1, -1 }
+  };
+  static const int edges[][8] = { { 1, 0, 1, -1, -1, -1, -1, -1 },
+                                  { 0, 2, 1, -1, -1, -1, 2, -1 },
+                                  { 0, 3, 1, -1, -1, 1, -1, -1 } };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynVis", &blk);
+  const Dwg_Object_BLOCKVISIBILITYPARAMETER *vis;
+  const Dwg_Object_BLOCKVISIBILITYGRIP *grip;
+  BITCODE_RLL hdls[3];
+  BITCODE_BL nents;
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynVis ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 4, types, nodes, 3, edges);
+  if (bad)
+    return bad;
+  nents = dynblock_test_entities (blk, hdls, 3);
+  if (nents != 3)
+    {
+      fail ("%s: DynVis %u entities", what, nents);
+      return 1;
+    }
+  bad += dynblock_check_etag (dwg, what, blk, 3);
+  for (BITCODE_BL i = 0; i < 3; i++)
+    {
+      const Dwg_Object *ent = dwg_resolve_handle (dwg, hdls[i]);
+      bad += dynblock_check_etag (dwg, what, ent, i);
+      // circle invisible in the current state Arc
+      if (ent->tio.entity->invisible != (i == 0 ? 1 : 0))
+        {
+          fail ("%s: %s invisible %d", what, ent->name,
+                ent->tio.entity->invisible);
+          bad++;
+        }
+    }
+  o = dynblock_test_node (dwg, graph, 0);
+  vis = o->tio.object->tio.BLOCKVISIBILITYPARAMETER;
+  if (!bit_eq_T (vis->name, "Visibility State")
+      || !bit_eq_T (vis->blockvisi_name, "Shape") || !vis->is_initialized
+      || vis->next_nodeid != 2 || vis->def_pt.y != 8.0 || vis->cur_state != 1
+      || vis->num_blocks != 3 || vis->blocks[0]->absolute_ref != hdls[0]
+      || vis->blocks[1]->absolute_ref != hdls[1]
+      || vis->blocks[2]->absolute_ref != hdls[2] || vis->num_states != 2
+      || !bit_eq_T (vis->states[0].name, "Circle")
+      || !bit_eq_T (vis->states[1].name, "Arc")
+      || vis->states[0].num_blocks != 2
+      || vis->states[0].blocks[0]->absolute_ref != hdls[0]
+      || vis->states[1].num_blocks != 2
+      || vis->states[1].blocks[0]->absolute_ref != hdls[2]
+      || vis->states[0].num_params || vis->states[1].num_params)
+    {
+      fail ("%s: BLOCKVISIBILITYPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 1);
+  grip = o->tio.object->tio.BLOCKVISIBILITYGRIP;
+  if (!bit_eq_T (grip->name, "Grip") || grip->bg_bl91 != 3
+      || grip->bg_bl92 != 4 || grip->bg_location.y != 8.0)
+    {
+      fail ("%s: BLOCKVISIBILITYGRIP fields", what);
+      bad++;
+    }
+  for (BITCODE_BL i = 2; i < 4; i++)
+    {
+      const Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *comp;
+      o = dynblock_test_node (dwg, graph, i);
+      comp = o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
+      if (comp->grip_type != 1
+          || !bit_eq_T (comp->grip_expr, i == 2 ? "UpdatedX" : "UpdatedY"))
+        {
+          fail ("%s: BLOCKGRIPLOCATIONCOMPONENT %u", what, i);
+          bad++;
+        }
+    }
+  if (!bad)
+    ok ("%s: DynVis elements", what);
+  return bad;
+}
+
+/* Writes the document as r2018, r2010, r2007 and r2000, re-reads each file
+   and checks it */
+static int
+dynblock_roundtrip (Dwg_Data *restrict dwg, const char *restrict base,
+                    int (*check) (Dwg_Data *restrict, const char *restrict))
+{
+  char files[NUM_DYNBLOCK_VERSIONS][64];
+  int error = 0;
+  for (int v = 0; v < NUM_DYNBLOCK_VERSIONS; v++)
+    {
+      snprintf (files[v], sizeof (files[v]), "%s_%s.dwg", base,
+                dynblock_vnames[v]);
+      unlink (files[v]);
+      dwg->header.version = dynblock_versions[v];
+      error = dwg_write_file (files[v], dwg);
+      if (error >= DWG_ERR_CRITICAL)
+        {
+          fail ("write %s: 0x%x", files[v], error);
+          files[v][0] = '\0';
+        }
+    }
+  dwg_free (dwg);
+  for (int v = 0; v < NUM_DYNBLOCK_VERSIONS; v++)
+    {
+      if (!files[v][0])
+        continue;
+      memset (dwg, 0, sizeof (Dwg_Data));
+      dwg->opts = tracelevel;
+      error = dwg_read_file (files[v], dwg);
+      if (error >= DWG_ERR_CRITICAL)
+        fail ("read %s: 0x%x", files[v], error);
+      else
+        check (dwg, files[v]);
+      dwg_free (dwg);
+    }
+  free (dwg);
+  for (int v = 0; v < NUM_DYNBLOCK_VERSIONS; v++)
+    if (files[v][0] && !failed && !debug)
+      unlink (files[v]);
+  return failed;
+}
+
+static int
+test_add_dynblock_linear (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_LWPOLYLINE *pline;
+  Dwg_Entity_LINE *line;
+  Dwg_Object_BLOCKLINEARPARAMETER *param;
+  Dwg_Object_BLOCKSTRETCHACTION *stretch;
+  Dwg_Object_BLOCKMOVEACTION *move;
+  const Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object *blkobj;
+  const dwg_point_2d rect[4]
+      = { { 0.0, 0.0 }, { 30.0, 0.0 }, { 30.0, 10.0 }, { 0.0, 10.0 } };
+  const dwg_point_3d base_pt = { 0.0, 0.0, 0.0 }, end_pt = { 30.0, 0.0, 0.0 };
+  const dwg_point_3d l1 = { 0.0, 5.0, 0.0 }, l2 = { 30.0, 5.0, 0.0 };
+  const dwg_point_3d ins_pt = { 100.0, 100.0, 0.0 };
+  const dwg_point_3d disp1 = { 40.0, 0.0, 0.0 }, disp2 = { 40.0, -5.0, 0.0 };
+  const dwg_point_2d f1 = { 25.0, -2.0 }, f2 = { 35.0, 12.0 };
+  const double values[3] = { 20.0, 30.0, 40.0 };
+  const Dwg_Object *ents[3];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynLinear");
+  dwg_add_BLOCK (blk, "DynLinear");
+  pline = dwg_add_LWPOLYLINE (blk, 4, rect);
+  pline->flag |= 512; // closed
+  line = dwg_add_LINE (blk, &l1, &l2);
+  dwg_add_ENDBLK (blk);
+  param = dwg_add_BLOCKLINEARPARAMETER (blk, "Length", &base_pt, &end_pt, -5.0,
+                                        2);
+  if (!param)
+    {
+      fail ("dwg_add_BLOCKLINEARPARAMETER");
+      return 1;
+    }
+  if (dwg_set_BLOCKLINEARPARAMETER_valueset (param, 8, 0.0, 0.0, 0.0, 3,
+                                             values))
+    fail ("dwg_set_BLOCKLINEARPARAMETER_valueset");
+  graph = dynblock_test_graph (dwg, "DynLinear", &blkobj);
+  // the objects move with each add: get them right before
+  ents[0] = dwg_obj_generic_to_object (pline, &error);
+  ents[1] = dwg_obj_generic_to_object (line, &error);
+  ents[2] = dwg_resolve_handle (dwg, graph->nodes[1].evalexpr->absolute_ref);
+  stretch = dwg_add_BLOCKSTRETCHACTION (
+      dwg_obj_generic_to_object (param, &error), 1, &f1, &f2, 3, ents, &disp1);
+  if (!stretch)
+    {
+      fail ("dwg_add_BLOCKSTRETCHACTION");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (line, &error);
+  ents[1] = dwg_obj_generic_to_object (stretch, &error);
+  move = dwg_add_BLOCKMOVEACTION (dwg_obj_generic_to_object (param, &error), 1,
+                                  2, ents, &disp2);
+  if (!move)
+    {
+      fail ("dwg_add_BLOCKMOVEACTION");
+      return 1;
+    }
+  if (dwg_add_dynblock (blk) != graph)
+    fail ("dwg_add_dynblock not idempotent");
+  dwg_add_INSERT (hdr, &ins_pt, "DynLinear", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_linear (dwg, "dynblock_linear");
+  return dynblock_roundtrip (dwg, "add_dynblock_linear",
+                             check_dynblock_linear);
+}
+
+static int
+test_add_dynblock_visibility (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_CIRCLE *circle;
+  Dwg_Entity_LINE *line;
+  Dwg_Entity_ARC *arc;
+  Dwg_Object_BLOCKVISIBILITYPARAMETER *vis;
+  const dwg_point_3d center = { 0.0, 0.0, 0.0 }, pt = { 0.0, 8.0, 0.0 };
+  const dwg_point_3d l1 = { -5.0, 0.0, 0.0 }, l2 = { 5.0, 0.0, 0.0 };
+  const dwg_point_3d ins_pt = { 100.0, 50.0, 0.0 };
+  const Dwg_Object *ents[2];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynVis");
+  dwg_add_BLOCK (blk, "DynVis");
+  circle = dwg_add_CIRCLE (blk, &center, 5.0);
+  line = dwg_add_LINE (blk, &l1, &l2);
+  arc = dwg_add_ARC (blk, &center, 5.0, 0.0, M_PI);
+  dwg_add_ENDBLK (blk);
+  vis = dwg_add_BLOCKVISIBILITYPARAMETER (blk, "Shape", &pt);
+  if (!vis)
+    {
+      fail ("dwg_add_BLOCKVISIBILITYPARAMETER");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (circle, &error);
+  ents[1] = dwg_obj_generic_to_object (line, &error);
+  if (dwg_add_BLOCKVISIBILITYPARAMETER_state (vis, "Circle", 2, ents))
+    fail ("dwg_add_BLOCKVISIBILITYPARAMETER_state Circle");
+  ents[0] = dwg_obj_generic_to_object (arc, &error);
+  if (dwg_add_BLOCKVISIBILITYPARAMETER_state (vis, "Arc", 2, ents))
+    fail ("dwg_add_BLOCKVISIBILITYPARAMETER_state Arc");
+  if (!dwg_add_BLOCKVISIBILITYPARAMETER_state (vis, "Arc", 2, ents))
+    fail ("dwg_add_BLOCKVISIBILITYPARAMETER_state duplicate Arc");
+  if (!arc->parent->invisible || circle->parent->invisible)
+    fail ("first state Circle not current");
+  if (dwg_set_BLOCKVISIBILITYPARAMETER_current (vis, "Arc"))
+    fail ("dwg_set_BLOCKVISIBILITYPARAMETER_current Arc");
+  dwg_add_INSERT (hdr, &ins_pt, "DynVis", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_visibility (dwg, "dynblock_visibility");
+  return dynblock_roundtrip (dwg, "add_dynblock_vis",
+                             check_dynblock_visibility);
+}
+
+/* The item handle of key in the DICTIONARY hdl, which must be owned by
+   owner (with owner as reactor if reactor), or 0 */
+static BITCODE_RLL
+dynblock_test_dict_item (Dwg_Data *restrict dwg, const char *restrict what,
+                         const BITCODE_RLL hdl, const BITCODE_RLL owner,
+                         const int reactor, const BITCODE_BL numitems,
+                         const char *restrict key)
+{
+  const Dwg_Object *o = hdl ? dwg_resolve_handle (dwg, hdl) : NULL;
+  const Dwg_Object_DICTIONARY *dict;
+  if (!o || o->fixedtype != DWG_TYPE_DICTIONARY || !o->tio.object->ownerhandle
+      || o->tio.object->ownerhandle->absolute_ref != owner
+      || (reactor
+          && (o->tio.object->num_reactors != 1
+              || o->tio.object->reactors[0]->absolute_ref != owner))
+      || (!reactor && o->tio.object->num_reactors))
+    {
+      fail ("%s: DICTIONARY " FORMAT_HV " of %s owner", what, hdl, key);
+      return 0;
+    }
+  dict = o->tio.object->tio.DICTIONARY;
+  if (dict->numitems != numitems || !dict->is_hardowner || !dict->cloning)
+    {
+      fail ("%s: DICTIONARY of %s %u items", what, key, dict->numitems);
+      return 0;
+    }
+  for (BITCODE_BL i = 0; i < dict->numitems; i++)
+    if (bit_eq_T (dict->texts[i], key))
+      return dict->itemhandles[i]->absolute_ref;
+  fail ("%s: no DICTIONARY item %s", what, key);
+  return 0;
+}
+
+/* The ACAD_ENHANCEDBLOCKDATA XRECORD of an element: 1071 a, 1071 b, 70 25,
+   70 104, then the points of pts (or a double with num_pts -1), and the
+   string str. */
+static int
+dynblock_test_xrecord (Dwg_Data *restrict dwg, const char *restrict what,
+                       const BITCODE_RLL hdl, const BITCODE_RLL owner,
+                       const BITCODE_BL a, const BITCODE_BL b,
+                       const int num_pts, const BITCODE_3DPOINT *pts,
+                       const char *restrict str)
+{
+  const Dwg_Object *o = dwg_resolve_handle (dwg, hdl);
+  const Dwg_Object_XRECORD *xr;
+  const Dwg_Resbuf *rb;
+  int bad = 0;
+  if (!o || o->fixedtype != DWG_TYPE_XRECORD || !o->tio.object->ownerhandle
+      || o->tio.object->ownerhandle->absolute_ref != owner
+      || o->tio.object->num_reactors != 1
+      || o->tio.object->reactors[0]->absolute_ref != owner)
+    {
+      fail ("%s: XRECORD " FORMAT_HV, what, hdl);
+      return 1;
+    }
+  xr = o->tio.object->tio.XRECORD;
+  rb = xr->xdata;
+  if (!rb || rb->type != 1071 || (BITCODE_BL)rb->value.i32 != a
+      || !(rb = rb->nextrb) || rb->type != 1071
+      || (BITCODE_BL)rb->value.i32 != b || !(rb = rb->nextrb) || rb->type != 70
+      || rb->value.i16 != 25 || !(rb = rb->nextrb) || rb->type != 70
+      || rb->value.i16 != 104)
+    bad++;
+  for (int i = 0; !bad && i < num_pts; i++)
+    if (!(rb = rb->nextrb) || rb->type != 10 || rb->value.pt[0] != pts[i].x
+        || rb->value.pt[1] != pts[i].y || rb->value.pt[2] != pts[i].z)
+      bad++;
+  if (!bad && num_pts < 0
+      && (!(rb = rb->nextrb) || rb->type != 40 || rb->value.dbl != pts[0].x))
+    bad++;
+  if (!bad && str)
+    {
+      if (!(rb = rb->nextrb) || rb->type != 1)
+        bad++;
+      else if (rb->value.str.is_tu)
+        {
+          char *u8
+              = bit_TU_to_utf8_len (rb->value.str.u.wdata, rb->value.str.size);
+          if (!u8 || strcmp (u8, str))
+            bad++;
+          free (u8);
+        }
+      else if (rb->value.str.size != strlen (str)
+               || memcmp (rb->value.str.u.data, str, rb->value.str.size))
+        bad++;
+    }
+  if (!bad && rb->nextrb)
+    bad++;
+  if (bad)
+    fail ("%s: XRECORD " FORMAT_HV " %u %u", what, hdl, a, b);
+  return bad;
+}
+
+/* (c): INSERTs of a dynamic block with a LINE, CIRCLE, ARC, LWPOLYLINE,
+   TEXT and SOLID, a linear parameter with a stretch action, and a
+   visibility parameter with the states Round {line, circle, arc, text}
+   (current) and Square {line, lwpolyline, solid, text}. At x=100 the
+   default INSERT, at 200 set to Square, at 300 to Square and back to
+   Round. */
+static int
+check_dynblock_insert (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[]
+      = { DWG_TYPE_LINE,       DWG_TYPE_CIRCLE, DWG_TYPE_ARC,
+          DWG_TYPE_LWPOLYLINE, DWG_TYPE_TEXT,   DWG_TYPE_SOLID };
+  static const BITCODE_B round_inv[] = { 0, 0, 0, 1, 0, 1 };
+  static const BITCODE_B square_inv[] = { 0, 1, 1, 0, 0, 0 };
+  Dwg_Object *blk, *ins[3] = { NULL, NULL, NULL };
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynVisI", &blk);
+  const Dwg_Object_BLOCK_HEADER *def;
+  BITCODE_RLL defhdl, hdls[6];
+  BITCODE_H btag;
+  int bad = 0;
+
+  if (!graph)
+    {
+      fail ("%s: no DynVisI ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  def = blk->tio.object->tio.BLOCK_HEADER;
+  defhdl = blk->handle.value;
+  if (dynblock_test_entities (blk, hdls, 6) != 6)
+    {
+      fail ("%s: DynVisI entities", what);
+      return 1;
+    }
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *o = &dwg->object[i];
+      if (o->fixedtype == DWG_TYPE_INSERT)
+        {
+          const int x = (int)o->tio.entity->tio.INSERT->ins_pt.x;
+          if (x == 100 || x == 200 || x == 300)
+            ins[x / 100 - 1] = o;
+        }
+    }
+  if (!ins[0] || !ins[1] || !ins[2])
+    {
+      fail ("%s: INSERTs", what);
+      return 1;
+    }
+  // the default INSERT references the definition, without xdict
+  if (ins[0]->tio.entity->tio.INSERT->block_header->absolute_ref != defhdl
+      || (ins[0]->tio.entity->xdicobjhandle
+          && ins[0]->tio.entity->xdicobjhandle->absolute_ref))
+    {
+      fail ("%s: default INSERT", what);
+      bad++;
+    }
+  if (dwg->header.version >= R_2004
+      && (def->num_inserts != 1
+          || def->inserts[0]->absolute_ref != ins[0]->handle.value))
+    {
+      fail ("%s: DynVisI BLKREFS %u", what, def->num_inserts);
+      bad++;
+    }
+  btag = dwg_find_tablehandle (dwg, "AcDbBlockRepBTag", "APPID");
+  if (!btag)
+    {
+      fail ("%s: no APPID AcDbBlockRepBTag", what);
+      return bad + 1;
+    }
+  for (int k = 1; k < 3; k++)
+    {
+      const BITCODE_B *inv = k == 1 ? square_inv : round_inv;
+      const char *state = k == 1 ? "Square" : "Round";
+      const BITCODE_RLL inshdl = ins[k]->handle.value;
+      Dwg_Object *u = dwg_resolve_handle (
+          dwg, ins[k]->tio.entity->tio.INSERT->block_header->absolute_ref);
+      const Dwg_Object_BLOCK_HEADER *ublk;
+      const Dwg_Object *bobj;
+      const Dwg_Object_Object *uo;
+      BITCODE_RLL uhdls[6], xd, rep, app, data, hdl;
+      BITCODE_BL nkeys = 0;
+      BITCODE_BL keys[16];
+      int found = 0;
+      if (!u || u->fixedtype != DWG_TYPE_BLOCK_HEADER || u == blk)
+        {
+          fail ("%s: INSERT %s no *U block", what, state);
+          bad++;
+          continue;
+        }
+      ublk = u->tio.object->tio.BLOCK_HEADER;
+      uo = u->tio.object;
+      bobj = ublk->block_entity
+                 ? dwg_resolve_handle (dwg, ublk->block_entity->absolute_ref)
+                 : NULL;
+      if (!ublk->anonymous || !bobj || bobj->fixedtype != DWG_TYPE_BLOCK
+          || !bobj->tio.entity->tio.BLOCK->name)
+        {
+          fail ("%s: *U BLOCK_HEADER", what);
+          bad++;
+        }
+      else
+        {
+          int isnew = 0;
+          char *name
+              = dwg_string_utf8 (bobj->tio.entity->tio.BLOCK->name, &isnew);
+          if (!name || strncmp (name, "*U", 2) || atoi (&name[2]) < 1)
+            {
+              fail ("%s: *U BLOCK name %s", what, name ? name : "");
+              bad++;
+            }
+          if (isnew)
+            free (name);
+        }
+      // AcDbBlockRepBTag 1070 1, 1005 the definition
+      for (BITCODE_BL i = 0; i < uo->num_eed; i++)
+        if (uo->eed[i].size && uo->eed[i].handle.value == btag->absolute_ref
+            && i + 1 < uo->num_eed && uo->eed[i].data
+            && uo->eed[i].data->code == 70 && uo->eed[i].data->u.eed_70.rs == 1
+            && uo->eed[i + 1].data && uo->eed[i + 1].data->code == 5
+            && uo->eed[i + 1].data->u.eed_5.entity == defhdl)
+          found = 1;
+      if (!found)
+        {
+          fail ("%s: *U AcDbBlockRepBTag", what);
+          bad++;
+        }
+      if (dwg->header.version >= R_2004
+          && (ublk->num_inserts != 1
+              || ublk->inserts[0]->absolute_ref != inshdl))
+        {
+          fail ("%s: *U BLKREFS %u", what, ublk->num_inserts);
+          bad++;
+        }
+      // the clones with the ETags of the definition, and the state
+      if (dynblock_test_entities (u, uhdls, 6) != 6)
+        {
+          fail ("%s: *U entities", what);
+          bad++;
+          continue;
+        }
+      for (BITCODE_BL i = 0; i < 6; i++)
+        {
+          const Dwg_Object *e = dwg_resolve_handle (dwg, uhdls[i]);
+          const Dwg_Object *s = dwg_resolve_handle (dwg, hdls[i]);
+          if (!e || !s || e->fixedtype != types[i] || s->fixedtype != types[i]
+              || e->tio.entity->ownerhandle->absolute_ref != u->handle.value
+              || e->tio.entity->invisible != inv[i])
+            {
+              fail ("%s: *U %s entity %u", what, state, i);
+              bad++;
+              continue;
+            }
+          bad += dynblock_check_etag (dwg, what, e, i);
+        }
+      {
+        const Dwg_Entity_LINE *l
+            = dwg_resolve_handle (dwg, uhdls[0])->tio.entity->tio.LINE;
+        const Dwg_Entity_CIRCLE *c
+            = dwg_resolve_handle (dwg, uhdls[1])->tio.entity->tio.CIRCLE;
+        const Dwg_Entity_LWPOLYLINE *pl
+            = dwg_resolve_handle (dwg, uhdls[3])->tio.entity->tio.LWPOLYLINE;
+        const Dwg_Entity_TEXT *t
+            = dwg_resolve_handle (dwg, uhdls[4])->tio.entity->tio.TEXT;
+        const Dwg_Entity_SOLID *so
+            = dwg_resolve_handle (dwg, uhdls[5])->tio.entity->tio.SOLID;
+        if (l->end.x != 10.0 || c->radius != 3.0 || c->center.y != 5.0
+            || pl->num_points != 4 || pl->points[2].y != 10.0
+            || !(pl->flag & 512) || !bit_eq_T (t->text_value, "Label")
+            || t->height != 2.0 || so->corner4.x != 10.0)
+          {
+            fail ("%s: *U geometry", what);
+            bad++;
+          }
+      }
+      // the xdict chain
+      xd = ins[k]->tio.entity->xdicobjhandle
+               ? ins[k]->tio.entity->xdicobjhandle->absolute_ref
+               : 0;
+      rep = dynblock_test_dict_item (dwg, what, xd, inshdl, 0, 1,
+                                     "AcDbBlockRepresentation");
+      hdl = dynblock_test_dict_item (dwg, what, rep, xd, 1, 2, "AcDbRepData");
+      app = dynblock_test_dict_item (dwg, what, rep, xd, 1, 2, "AppDataCache");
+      if (!hdl || !app)
+        {
+          bad++;
+          continue;
+        }
+      {
+        const Dwg_Object *r = dwg_resolve_handle (dwg, hdl);
+        if (!r || r->fixedtype != DWG_TYPE_BLOCKREPRESENTATION
+            || r->tio.object->tio.BLOCKREPRESENTATION->flag != 1
+            || r->tio.object->tio.BLOCKREPRESENTATION->block->absolute_ref
+                   != defhdl
+            || r->tio.object->ownerhandle->absolute_ref != rep
+            || r->tio.object->num_reactors != 1
+            || r->tio.object->reactors[0]->absolute_ref != rep)
+          {
+            fail ("%s: BLOCKREPRESENTATION", what);
+            bad++;
+          }
+      }
+      // the cached elements: linear parameter, stretch action, visibility
+      // parameter, keyed by the expr ids in string order
+      for (BITCODE_BL i = 0; i < graph->num_nodes; i++)
+        {
+          const Dwg_Object *o = dynblock_test_node (dwg, graph, i);
+          if (o
+              && (o->fixedtype == DWG_TYPE_BLOCKLINEARPARAMETER
+                  || o->fixedtype == DWG_TYPE_BLOCKSTRETCHACTION
+                  || o->fixedtype == DWG_TYPE_BLOCKVISIBILITYPARAMETER))
+            {
+              char ki[16], kj[16];
+              BITCODE_BL j = nkeys++;
+              snprintf (ki, sizeof (ki), "%d", graph->nodes[i].nextid);
+              // insertion sort by string
+              while (j > 0)
+                {
+                  snprintf (kj, sizeof (kj), "%u", keys[j - 1]);
+                  if (strcmp (kj, ki) <= 0)
+                    break;
+                  keys[j] = keys[j - 1];
+                  j--;
+                }
+              keys[j] = (BITCODE_BL)graph->nodes[i].nextid;
+            }
+        }
+      data = dynblock_test_dict_item (dwg, what, app, rep, 1, 1,
+                                      "ACAD_ENHANCEDBLOCKDATA");
+      if (!data || nkeys != 3)
+        {
+          fail ("%s: ACAD_ENHANCEDBLOCKDATA %u keys", what, nkeys);
+          bad++;
+          continue;
+        }
+      {
+        const Dwg_Object *d = dwg_resolve_handle (dwg, data);
+        const Dwg_Object_DICTIONARY *dict = d->tio.object->tio.DICTIONARY;
+        if (dict->numitems != nkeys || !dict->is_hardowner
+            || d->tio.object->ownerhandle->absolute_ref != app)
+          {
+            fail ("%s: ACAD_ENHANCEDBLOCKDATA %u items", what, dict->numitems);
+            bad++;
+            continue;
+          }
+        for (BITCODE_BL i = 0; i < nkeys; i++)
+          {
+            char key[16];
+            const Dwg_Object *el
+                = dynblock_test_node (dwg, graph, (BITCODE_BL)keys[i] - 1);
+            snprintf (key, sizeof (key), "%u", keys[i]);
+            if (!bit_eq_T (dict->texts[i], key) || !el)
+              {
+                fail ("%s: ACAD_ENHANCEDBLOCKDATA key[%u] %s", what, i, key);
+                bad++;
+                continue;
+              }
+            hdl = dict->itemhandles[i]->absolute_ref;
+            if (el->fixedtype == DWG_TYPE_BLOCKLINEARPARAMETER)
+              {
+                const BITCODE_3DPOINT pts[3] = { { 0.0, 0.0, 0.0 },
+                                                 { 10.0, 0.0, 0.0 },
+                                                 { 0.0, 0.0, -1.0 } };
+                bad += dynblock_test_xrecord (dwg, what, hdl, data, 18597260,
+                                              25303744, 3, pts, NULL);
+              }
+            else if (el->fixedtype == DWG_TYPE_BLOCKSTRETCHACTION)
+              {
+                const BITCODE_3DPOINT pts[1] = { { 0.0, 0.0, 0.0 } };
+                bad += dynblock_test_xrecord (dwg, what, hdl, data, 6895636,
+                                              9291323, -1, pts, NULL);
+              }
+            else
+              {
+                const BITCODE_3DPOINT pts[1] = { { 0.0, -5.0, 0.0 } };
+                bad += dynblock_test_xrecord (dwg, what, hdl, data, 135625452,
+                                              184556386, 1, pts, state);
+              }
+          }
+      }
+    }
+  if (!bad)
+    ok ("%s: DynVisI INSERTs", what);
+  return bad;
+}
+
+static int
+test_add_dynblock_insert (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_LINE *line;
+  Dwg_Entity_CIRCLE *circle;
+  Dwg_Entity_ARC *arc;
+  Dwg_Entity_LWPOLYLINE *pline;
+  Dwg_Entity_TEXT *text;
+  Dwg_Entity_SOLID *solid;
+  Dwg_Entity_INSERT *ins[3];
+  Dwg_Object_BLOCKLINEARPARAMETER *param;
+  Dwg_Object_BLOCKVISIBILITYPARAMETER *vis;
+  const dwg_point_2d rect[4]
+      = { { 0.0, 0.0 }, { 10.0, 0.0 }, { 10.0, 10.0 }, { 0.0, 10.0 } };
+  const dwg_point_3d l1 = { 0.0, 0.0, 0.0 }, l2 = { 10.0, 0.0, 0.0 };
+  const dwg_point_3d center = { 5.0, 5.0, 0.0 }, text_pt = { 0.0, 12.0, 0.0 };
+  const dwg_point_3d vis_pt = { 0.0, -5.0, 0.0 }, disp = { 12.0, -3.0, 0.0 };
+  const dwg_point_2d s2 = { 10.0, 0.0 }, s3 = { 0.0, 10.0 },
+                     s4 = { 10.0, 10.0 };
+  const dwg_point_2d f1 = { 8.0, -1.0 }, f2 = { 12.0, 11.0 };
+  const Dwg_Object *ents[4];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynVisI");
+  dwg_add_BLOCK (blk, "DynVisI");
+  line = dwg_add_LINE (blk, &l1, &l2);
+  circle = dwg_add_CIRCLE (blk, &center, 3.0);
+  arc = dwg_add_ARC (blk, &center, 4.0, 0.0, M_PI);
+  pline = dwg_add_LWPOLYLINE (blk, 4, rect);
+  pline->flag |= 512; // closed
+  text = dwg_add_TEXT (blk, "Label", &text_pt, 2.0);
+  solid = dwg_add_SOLID (blk, &l1, &s2, &s3, &s4);
+  dwg_add_ENDBLK (blk);
+  param = dwg_add_BLOCKLINEARPARAMETER (blk, "Width", &l1, &l2, -3.0, 1);
+  if (!param)
+    {
+      fail ("dwg_add_BLOCKLINEARPARAMETER");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (pline, &error);
+  if (!dwg_add_BLOCKSTRETCHACTION (dwg_obj_generic_to_object (param, &error),
+                                   1, &f1, &f2, 1, ents, &disp))
+    fail ("dwg_add_BLOCKSTRETCHACTION");
+  vis = dwg_add_BLOCKVISIBILITYPARAMETER (blk, "Shape", &vis_pt);
+  if (!vis)
+    {
+      fail ("dwg_add_BLOCKVISIBILITYPARAMETER");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (line, &error);
+  ents[1] = dwg_obj_generic_to_object (circle, &error);
+  ents[2] = dwg_obj_generic_to_object (arc, &error);
+  ents[3] = dwg_obj_generic_to_object (text, &error);
+  if (dwg_add_BLOCKVISIBILITYPARAMETER_state (vis, "Round", 4, ents))
+    fail ("dwg_add_BLOCKVISIBILITYPARAMETER_state Round");
+  ents[1] = dwg_obj_generic_to_object (pline, &error);
+  ents[2] = dwg_obj_generic_to_object (solid, &error);
+  if (dwg_add_BLOCKVISIBILITYPARAMETER_state (vis, "Square", 4, ents))
+    fail ("dwg_add_BLOCKVISIBILITYPARAMETER_state Square");
+  for (int i = 0; i < 3; i++)
+    {
+      const dwg_point_3d ins_pt = { 100.0 * (i + 1), 0.0, 0.0 };
+      ins[i] = dwg_add_INSERT (hdr, &ins_pt, "DynVisI", 1.0, 1.0, 1.0, 0.0);
+    }
+  if (dwg_set_INSERT_dynblock_visibility (ins[0], "Round"))
+    fail ("dwg_set_INSERT_dynblock_visibility default Round");
+  if (!dwg_set_INSERT_dynblock_visibility (ins[1], "Triangle"))
+    fail ("dwg_set_INSERT_dynblock_visibility unknown state");
+  if (dwg_set_INSERT_dynblock_visibility (ins[1], "Square"))
+    fail ("dwg_set_INSERT_dynblock_visibility Square");
+  if (dwg_set_INSERT_dynblock_visibility (ins[2], "Square")
+      || dwg_set_INSERT_dynblock_visibility (ins[2], "Round"))
+    fail ("dwg_set_INSERT_dynblock_visibility Square, Round");
+  {
+    const dwg_point_3d ins_pt = { 0.0, 50.0, 0.0 };
+    Dwg_Object_BLOCK_HEADER *plain = dwg_add_BLOCK_HEADER (dwg, "Plain");
+    Dwg_Entity_INSERT *pins;
+    dwg_add_BLOCK (plain, "Plain");
+    dwg_add_LINE (plain, &l1, &l2);
+    dwg_add_ENDBLK (plain);
+    pins = dwg_add_INSERT (hdr, &ins_pt, "Plain", 1.0, 1.0, 1.0, 0.0);
+    if (!dwg_set_INSERT_dynblock_visibility (pins, "Round"))
+      fail ("dwg_set_INSERT_dynblock_visibility of a plain block");
+  }
+  check_dynblock_insert (dwg, "dynblock_insert");
+  return dynblock_roundtrip (dwg, "add_dynblock_insert",
+                             check_dynblock_insert);
+}
+
+/* (c) Door-like: a LINE and an ARC, a linear parameter with an end grip,
+   a flip parameter, an alignment parameter, a scale action on the linear
+   parameter, a base point, and a flip action selecting the entities, the
+   scale action and the base point. */
+static int
+check_dynblock_flip (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[] = {
+    DWG_TYPE_BLOCKLINEARPARAMETER,       DWG_TYPE_BLOCKLINEARGRIP,
+    DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT, DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+    DWG_TYPE_BLOCKFLIPPARAMETER,         DWG_TYPE_BLOCKFLIPGRIP,
+    DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT, DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+    DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT, DWG_TYPE_BLOCKALIGNMENTPARAMETER,
+    DWG_TYPE_BLOCKALIGNMENTGRIP,         DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+    DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT, DWG_TYPE_BLOCKSCALEACTION,
+    DWG_TYPE_BLOCKBASEPOINTPARAMETER,    DWG_TYPE_BLOCKFLIPACTION
+  };
+  // first_in, last_in, first_out, last_out
+  static const int nodes[][4]
+      = { { 2, 2, 0, 10 },   { -1, -1, 2, 2 },   { 0, 0, -1, -1 },
+          { 1, 1, -1, -1 },  { 6, 6, 3, 11 },    { -1, -1, 6, 6 },
+          { 5, 5, -1, -1 },  { 3, 3, -1, -1 },   { 4, 4, -1, -1 },
+          { 7, 7, 8, 9 },    { -1, -1, 7, 7 },   { 8, 8, -1, -1 },
+          { 9, 9, -1, -1 },  { 10, 12, -1, -1 }, { 13, 13, -1, -1 },
+          { 11, 11, 12, 13 } };
+  // src, dst, count, prev_in, next_in, prev_out, next_out, -1
+  static const int edges[][8] = {
+    { 0, 2, 1, -1, -1, -1, 1, -1 },    { 0, 3, 1, -1, -1, 0, 10, -1 },
+    { 1, 0, 2, -1, -1, -1, -1, -1 },   { 4, 7, 1, -1, -1, -1, 4, -1 },
+    { 4, 8, 1, -1, -1, 3, 5, -1 },     { 4, 6, 1, -1, -1, 4, 11, -1 },
+    { 5, 4, 1, -1, -1, -1, -1, -1 },   { 10, 9, 1, -1, -1, -1, -1, -1 },
+    { 9, 11, 1, -1, -1, -1, 9, -1 },   { 9, 12, 1, -1, -1, 8, -1, -1 },
+    { 0, 13, 5, -1, 12, 1, -1, -1 },   { 4, 15, 4, -1, -1, 5, -1, -1 },
+    { 15, 13, 1, 10, -1, -1, 13, -1 }, { 15, 14, 1, -1, -1, 12, -1, -1 }
+  };
+  static const char *const comps[]
+      = { "UpdatedFlip", "UpdatedBaseX", "UpdatedBaseY" };
+  static const char *const scale_names[]
+      = { "UpdatedBaseX", "UpdatedBaseY", "Scale", "XScale", "YScale" };
+  static const char *const flip_names[]
+      = { "Flip", "UpdatedFlip", "UpdatedBase", "UpdatedEnd" };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynFlip", &blk);
+  const Dwg_Object_BLOCKFLIPPARAMETER *flip;
+  const Dwg_Object_BLOCKFLIPGRIP *fgrip;
+  const Dwg_Object_BLOCKALIGNMENTPARAMETER *align;
+  const Dwg_Object_BLOCKALIGNMENTGRIP *agrip;
+  const Dwg_Object_BLOCKSCALEACTION *scale;
+  const Dwg_Object_BLOCKBASEPOINTPARAMETER *basept;
+  const Dwg_Object_BLOCKFLIPACTION *flipact;
+  BITCODE_RLL hdls[2];
+  BITCODE_BL nents;
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynFlip ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 16, types, nodes, 14, edges);
+  if (bad)
+    return bad;
+  nents = dynblock_test_entities (blk, hdls, 2);
+  if (nents != 2)
+    {
+      fail ("%s: DynFlip %u entities", what, nents);
+      return 1;
+    }
+  bad += dynblock_check_etag (dwg, what, blk, 2);
+
+  o = dynblock_test_node (dwg, graph, 4);
+  flip = o->tio.object->tio.BLOCKFLIPPARAMETER;
+  if (!bit_eq_T (flip->name, "Flip") || !bit_eq_T (flip->flip_label, "Hinge")
+      || !bit_eq_T (flip->base_state_label, "Left")
+      || !bit_eq_T (flip->flipped_state_label, "Right")
+      || !bit_eq_T (flip->updated_flip_name, "UpdatedFlip")
+      || flip->updated_flip_code != 6 || flip->def_basept.y != -5.0
+      || flip->def_endpt.x != 30.0 || flip->def_label_pt.x != 15.0
+      || flip->def_label_pt.y != -8.0 || !flip->show_properties
+      || !flip->prop_states || flip->prop_states[0] != 6
+      || flip->prop_states[1] || flip->prop1.num_connections
+      || flip->prop3.num_connections)
+    {
+      fail ("%s: BLOCKFLIPPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 5);
+  fgrip = o->tio.object->tio.BLOCKFLIPGRIP;
+  if (!bit_eq_T (fgrip->name, "Grip") || fgrip->bg_bl91 != 8
+      || fgrip->bg_bl92 != 9 || fgrip->combined_state != 7
+      || fgrip->bg_location.y != -5.0 || fgrip->bg_insert_cycling
+      || fgrip->orientation.x != 30.0 || fgrip->orientation.y != 0.0)
+    {
+      fail ("%s: BLOCKFLIPGRIP fields", what);
+      bad++;
+    }
+  for (BITCODE_BL i = 0; i < 3; i++)
+    {
+      const Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *comp;
+      o = dynblock_test_node (dwg, graph, 6 + i);
+      comp = o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
+      if (comp->grip_type != 5 || !bit_eq_T (comp->grip_expr, comps[i]))
+        {
+          fail ("%s: flip BLOCKGRIPLOCATIONCOMPONENT %s", what, comps[i]);
+          bad++;
+        }
+    }
+  o = dynblock_test_node (dwg, graph, 9);
+  align = o->tio.object->tio.BLOCKALIGNMENTPARAMETER;
+  if (!bit_eq_T (align->name, "Alignment") || !align->align_perpendicular
+      || align->def_endpt.x != 30.0 || !align->prop_states
+      || align->prop_states[0] != 11)
+    {
+      fail ("%s: BLOCKALIGNMENTPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 10);
+  agrip = o->tio.object->tio.BLOCKALIGNMENTGRIP;
+  if (agrip->bg_bl91 != 12 || agrip->bg_bl92 != 13 || !agrip->bg_insert_cycling
+      || agrip->orientation.x != 30.0)
+    {
+      fail ("%s: BLOCKALIGNMENTGRIP fields", what);
+      bad++;
+    }
+  for (BITCODE_BL i = 0; i < 2; i++)
+    {
+      const Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *comp;
+      o = dynblock_test_node (dwg, graph, 11 + i);
+      comp = o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
+      if (comp->grip_type != 10 || !bit_eq_T (comp->grip_expr, comps[1 + i]))
+        {
+          fail ("%s: alignment BLOCKGRIPLOCATIONCOMPONENT %u", what, i);
+          bad++;
+        }
+    }
+  o = dynblock_test_node (dwg, graph, 13);
+  scale = o->tio.object->tio.BLOCKSCALEACTION;
+  if (!bit_eq_T (scale->name, "Scale") || scale->num_actions
+      || scale->num_deps != 1 || scale->deps[0]->absolute_ref != hdls[1]
+      || !scale->dependent || scale->display_location.x != 40.0)
+    {
+      fail ("%s: BLOCKSCALEACTION fields", what);
+      bad++;
+    }
+  for (int i = 0; i < 5; i++)
+    bad += dynblock_check_conn (what, "scale", scale->conn_pts[i].code,
+                                scale->conn_pts[i].name, 1, scale_names[i]);
+  o = dynblock_test_node (dwg, graph, 14);
+  basept = o->tio.object->tio.BLOCKBASEPOINTPARAMETER;
+  if (!bit_eq_T (basept->name, "Base Point") || basept->next_nodeid
+      || basept->def_pt.x != 2.0 || basept->pt.x != 2.0)
+    {
+      fail ("%s: BLOCKBASEPOINTPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 15);
+  flipact = o->tio.object->tio.BLOCKFLIPACTION;
+  if (!bit_eq_T (flipact->name, "Flip") || flipact->num_actions != 2
+      || flipact->actions[0] != 14 || flipact->actions[1] != 15
+      || flipact->num_deps != 4 || flipact->deps[0]->absolute_ref != hdls[0]
+      || flipact->deps[1]->absolute_ref != hdls[1]
+      || flipact->deps[2]->absolute_ref
+             != graph->nodes[13].evalexpr->absolute_ref
+      || flipact->deps[3]->absolute_ref
+             != graph->nodes[14].evalexpr->absolute_ref
+      || flipact->display_location.y != -10.0)
+    {
+      fail ("%s: BLOCKFLIPACTION fields", what);
+      bad++;
+    }
+  for (int i = 0; i < 4; i++)
+    bad += dynblock_check_conn (what, "flip", flipact->conn_pts[i].code,
+                                flipact->conn_pts[i].name, 5, flip_names[i]);
+  if (!bad)
+    ok ("%s: DynFlip elements", what);
+  return bad;
+}
+
+static int
+test_add_dynblock_flip (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_LINE *line;
+  Dwg_Entity_ARC *arc;
+  Dwg_Object_BLOCKLINEARPARAMETER *lin;
+  Dwg_Object_BLOCKFLIPPARAMETER *flip;
+  Dwg_Object_BLOCKSCALEACTION *scale;
+  Dwg_Object_BLOCKBASEPOINTPARAMETER *basept;
+  const dwg_point_3d origin = { 0.0, 0.0, 0.0 }, l2 = { 0.0, 30.0, 0.0 };
+  const dwg_point_3d end_pt = { 30.0, 0.0, 0.0 };
+  const dwg_point_3d fbase = { 0.0, -5.0, 0.0 }, fend = { 30.0, -5.0, 0.0 };
+  const dwg_point_3d flabel = { 15.0, -8.0, 0.0 }, bpt = { 2.0, 0.0, 0.0 };
+  const dwg_point_3d disp1 = { 40.0, 0.0, 0.0 }, disp2 = { 40.0, -10.0, 0.0 };
+  const dwg_point_3d ins_pt = { 100.0, 0.0, 0.0 };
+  const Dwg_Object *ents[4];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynFlip");
+  dwg_add_BLOCK (blk, "DynFlip");
+  line = dwg_add_LINE (blk, &origin, &l2);
+  arc = dwg_add_ARC (blk, &origin, 30.0, 0.0, M_PI_2);
+  dwg_add_ENDBLK (blk);
+  lin = dwg_add_BLOCKLINEARPARAMETER (blk, "Size", &origin, &end_pt, -5.0, 1);
+  flip = dwg_add_BLOCKFLIPPARAMETER (blk, "Hinge", &fbase, &fend, &flabel,
+                                     "Left", "Right");
+  if (!lin || !flip
+      || !dwg_add_BLOCKALIGNMENTPARAMETER (blk, "Alignment", &origin, &end_pt,
+                                           1))
+    {
+      fail ("dwg_add_BLOCK{LINEAR,FLIP,ALIGNMENT}PARAMETER");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (arc, &error);
+  scale = dwg_add_BLOCKSCALEACTION (dwg_obj_generic_to_object (lin, &error), 1,
+                                    ents, &disp1);
+  basept = dwg_add_BLOCKBASEPOINTPARAMETER (blk, &bpt);
+  if (!scale || !basept)
+    {
+      fail ("dwg_add_BLOCKSCALEACTION, dwg_add_BLOCKBASEPOINTPARAMETER");
+      return 1;
+    }
+  // invalid parameter types
+  ents[0] = dwg_obj_generic_to_object (lin, &error);
+  if (dwg_add_BLOCKFLIPACTION (ents[0], 0, NULL, &disp2)
+      || dwg_add_BLOCKROTATEACTION (ents[0], 0, NULL, &disp2)
+      || dwg_add_BLOCKSCALEACTION (dwg_obj_generic_to_object (flip, &error), 0,
+                                   NULL, &disp2))
+    fail ("action on an invalid parameter type");
+  ents[0] = dwg_obj_generic_to_object (line, &error);
+  ents[1] = dwg_obj_generic_to_object (arc, &error);
+  ents[2] = dwg_obj_generic_to_object (scale, &error);
+  ents[3] = dwg_obj_generic_to_object (basept, &error);
+  if (!dwg_add_BLOCKFLIPACTION (dwg_obj_generic_to_object (flip, &error), 4,
+                                ents, &disp2))
+    {
+      fail ("dwg_add_BLOCKFLIPACTION");
+      return 1;
+    }
+  dwg_add_INSERT (hdr, &ins_pt, "DynFlip", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_flip (dwg, "dynblock_flip");
+  return dynblock_roundtrip (dwg, "add_dynblock_flip", check_dynblock_flip);
+}
+
+/* (d) Toilet-like: a LINE and a CIRCLE, a rotation parameter and a rotate
+   action selecting both and the rotation grip. */
+static int
+check_dynblock_rotation (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[]
+      = { DWG_TYPE_BLOCKROTATIONPARAMETER, DWG_TYPE_BLOCKROTATIONGRIP,
+          DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+          DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT, DWG_TYPE_BLOCKROTATEACTION };
+  static const int nodes[][4] = { { 2, 2, 0, 3 },
+                                  { -1, -1, 2, 2 },
+                                  { 0, 0, -1, -1 },
+                                  { 1, 1, -1, -1 },
+                                  { 3, 3, -1, -1 } };
+  static const int edges[][8] = { { 0, 2, 1, -1, -1, -1, 1, -1 },
+                                  { 0, 3, 1, -1, -1, 0, 3, -1 },
+                                  { 1, 0, 2, -1, -1, -1, -1, -1 },
+                                  { 0, 4, 3, -1, -1, 1, -1, -1 } };
+  static const char *const rot_names[]
+      = { "UpdatedBaseX", "UpdatedBaseY", "AngleDelta" };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynRot", &blk);
+  const Dwg_Object_BLOCKROTATIONPARAMETER *param;
+  const Dwg_Object_BLOCKROTATIONGRIP *grip;
+  const Dwg_Object_BLOCKROTATEACTION *rot;
+  BITCODE_RLL hdls[2];
+  BITCODE_BL nents;
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynRot ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 5, types, nodes, 4, edges);
+  if (bad)
+    return bad;
+  nents = dynblock_test_entities (blk, hdls, 2);
+  if (nents != 2)
+    {
+      fail ("%s: DynRot %u entities", what, nents);
+      return 1;
+    }
+  o = dynblock_test_node (dwg, graph, 0);
+  param = o->tio.object->tio.BLOCKROTATIONPARAMETER;
+  if (!bit_eq_T (param->name, "Rotation")
+      || !bit_eq_T (param->angle_name, "Angle") || param->angle != 4.5
+      || param->def_endpt.y != -20.0 || param->def_base_angle_pt.y != -20.0
+      || param->angle_value_set.flags != 3
+      || param->angle_value_set.maximum != 2.0 * M_PI || !param->prop_states
+      || param->prop_states[0] || param->prop_states[1] != 2
+      || param->prop1.num_connections || param->prop3.num_connections != 1
+      || param->prop4.num_connections != 1
+      || dynblock_check_conn (what, "prop3", param->prop3.connections[0].code,
+                              param->prop3.connections[0].name, 2,
+                              "DisplacementX")
+      || dynblock_check_conn (what, "prop4", param->prop4.connections[0].code,
+                              param->prop4.connections[0].name, 2,
+                              "DisplacementY"))
+    {
+      fail ("%s: BLOCKROTATIONPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 1);
+  grip = o->tio.object->tio.BLOCKROTATIONGRIP;
+  if (!bit_eq_T (grip->name, "Grip") || grip->bg_bl91 != 3
+      || grip->bg_bl92 != 4 || grip->bg_location.y != -20.0
+      || !grip->bg_insert_cycling)
+    {
+      fail ("%s: BLOCKROTATIONGRIP fields", what);
+      bad++;
+    }
+  for (BITCODE_BL i = 2; i < 4; i++)
+    {
+      const Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *comp;
+      o = dynblock_test_node (dwg, graph, i);
+      comp = o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
+      if (comp->grip_type != 1
+          || !bit_eq_T (comp->grip_expr,
+                        i == 2 ? "UpdatedEndX" : "UpdatedEndY"))
+        {
+          fail ("%s: rotation BLOCKGRIPLOCATIONCOMPONENT %u", what, i);
+          bad++;
+        }
+    }
+  o = dynblock_test_node (dwg, graph, 4);
+  rot = o->tio.object->tio.BLOCKROTATEACTION;
+  if (!bit_eq_T (rot->name, "Rotate") || rot->num_actions || rot->num_deps != 3
+      || rot->deps[0]->absolute_ref != hdls[0]
+      || rot->deps[1]->absolute_ref != hdls[1]
+      || rot->deps[2]->absolute_ref != graph->nodes[1].evalexpr->absolute_ref
+      || !rot->dependent || rot->display_location.x != 19.0)
+    {
+      fail ("%s: BLOCKROTATEACTION fields", what);
+      bad++;
+    }
+  for (int i = 0; i < 3; i++)
+    bad += dynblock_check_conn (what, "rotate", rot->conn_pts[i].code,
+                                rot->conn_pts[i].name, 1, rot_names[i]);
+  if (!bad)
+    ok ("%s: DynRot elements", what);
+  return bad;
+}
+
+static int
+test_add_dynblock_rotation (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_LINE *line;
+  Dwg_Entity_CIRCLE *circle;
+  Dwg_Object_BLOCKROTATIONPARAMETER *param;
+  const Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object *blkobj;
+  const dwg_point_3d origin = { 0.0, 0.0, 0.0 }, end_pt = { 0.0, -20.0, 0.0 };
+  const dwg_point_3d disp = { 19.0, 0.0, 0.0 };
+  const dwg_point_3d ins_pt = { 100.0, -50.0, 0.0 };
+  const Dwg_Object *ents[3];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynRot");
+  dwg_add_BLOCK (blk, "DynRot");
+  line = dwg_add_LINE (blk, &origin, &end_pt);
+  circle = dwg_add_CIRCLE (blk, &end_pt, 2.0);
+  dwg_add_ENDBLK (blk);
+  param = dwg_add_BLOCKROTATIONPARAMETER (blk, "Angle", &origin, &end_pt, 4.5);
+  if (!param)
+    {
+      fail ("dwg_add_BLOCKROTATIONPARAMETER");
+      return 1;
+    }
+  graph = dynblock_test_graph (dwg, "DynRot", &blkobj);
+  ents[0] = dwg_obj_generic_to_object (line, &error);
+  ents[1] = dwg_obj_generic_to_object (circle, &error);
+  ents[2] = dwg_resolve_handle (dwg, graph->nodes[1].evalexpr->absolute_ref);
+  if (!dwg_add_BLOCKROTATEACTION (dwg_obj_generic_to_object (param, &error), 3,
+                                  ents, &disp))
+    {
+      fail ("dwg_add_BLOCKROTATEACTION");
+      return 1;
+    }
+  dwg_add_INSERT (hdr, &ins_pt, "DynRot", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_rotation (dwg, "dynblock_rotation");
+  return dynblock_roundtrip (dwg, "add_dynblock_rot", check_dynblock_rotation);
+}
+
+/* The 2 grip location comps at the nodes i, i + 1 of the parameter with
+   expr id param_id */
+static int
+dynblock_check_comps (Dwg_Data *restrict dwg, const char *restrict what,
+                      const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                      const BITCODE_BL i, const BITCODE_BL param_id,
+                      const char *restrict xname, const char *restrict yname)
+{
+  int bad = 0;
+  for (BITCODE_BL j = 0; j < 2; j++)
+    {
+      const Dwg_Object *o = dynblock_test_node (dwg, graph, i + j);
+      const Dwg_Object_BLOCKGRIPLOCATIONCOMPONENT *comp
+          = o->tio.object->tio.BLOCKGRIPLOCATIONCOMPONENT;
+      if (comp->grip_type != param_id
+          || !bit_eq_T (comp->grip_expr, j ? yname : xname))
+        {
+          fail ("%s: BLOCKGRIPLOCATIONCOMPONENT %s", what, j ? yname : xname);
+          bad++;
+        }
+    }
+  return bad;
+}
+
+/* (e): block with a CIRCLE and a LINE, a point parameter, a move action on
+   it selecting the circle, and a stretch action on it selecting the line
+   and the parameter. */
+static int
+check_dynblock_point (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[] = { DWG_TYPE_BLOCKPOINTPARAMETER,
+                                           DWG_TYPE_BLOCKXYGRIP,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKMOVEACTION,
+                                           DWG_TYPE_BLOCKSTRETCHACTION };
+  // as the point parameter in blocks_and_tables_-_metric
+  static const int nodes[][4]
+      = { { 2, 2, 0, 4 },   { -1, -1, 2, 2 }, { 0, 0, -1, -1 },
+          { 1, 1, -1, -1 }, { 3, 3, -1, -1 }, { 4, 4, -1, -1 } };
+  static const int edges[][8] = { { 0, 2, 1, -1, -1, -1, 1, -1 },
+                                  { 0, 3, 1, -1, -1, 0, 3, -1 },
+                                  { 1, 0, 2, -1, -1, -1, -1, -1 },
+                                  { 0, 4, 2, -1, -1, 1, 4, -1 },
+                                  { 0, 5, 2, -1, -1, 3, -1, -1 } };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynPoint", &blk);
+  const Dwg_Object_BLOCKPOINTPARAMETER *param;
+  const Dwg_Object_BLOCKXYGRIP *grip;
+  const Dwg_Object_BLOCKMOVEACTION *move;
+  const Dwg_Object_BLOCKSTRETCHACTION *stretch;
+  BITCODE_RLL hdls[2];
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynPoint ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 6, types, nodes, 5, edges);
+  if (bad)
+    return bad;
+  if (dynblock_test_entities (blk, hdls, 2) != 2)
+    {
+      fail ("%s: DynPoint entities", what);
+      return 1;
+    }
+  bad += dynblock_check_etag (dwg, what, blk, 2);
+  o = dynblock_test_node (dwg, graph, 0);
+  param = o->tio.object->tio.BLOCKPOINTPARAMETER;
+  if (!bit_eq_T (param->name, "Point")
+      || !bit_eq_T (param->position_name, "Position") || param->def_pt.x != 0.0
+      || param->def_label_pt.y != -3.0 || param->next_nodeid != 2
+      || !param->show_properties || param->prop1.num_connections != 1
+      || param->prop2.num_connections != 1
+      || dynblock_check_conn (what, "prop1", param->prop1.connections[0].code,
+                              param->prop1.connections[0].name, 2,
+                              "DisplacementX")
+      || dynblock_check_conn (what, "prop2", param->prop2.connections[0].code,
+                              param->prop2.connections[0].name, 2,
+                              "DisplacementY"))
+    {
+      fail ("%s: BLOCKPOINTPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 1);
+  grip = o->tio.object->tio.BLOCKXYGRIP;
+  if (!bit_eq_T (grip->name, "Grip") || grip->bg_bl91 != 3
+      || grip->bg_bl92 != 4 || grip->bg_location.x != 0.0
+      || grip->bg_insert_cycling_weight != -1)
+    {
+      fail ("%s: BLOCKXYGRIP fields", what);
+      bad++;
+    }
+  bad += dynblock_check_comps (dwg, what, graph, 2, 1, "UpdatedX", "UpdatedY");
+  o = dynblock_test_node (dwg, graph, 4);
+  move = o->tio.object->tio.BLOCKMOVEACTION;
+  if (!bit_eq_T (move->name, "Move") || move->num_actions
+      || move->num_deps != 1 || move->deps[0]->absolute_ref != hdls[0]
+      || dynblock_check_conn (what, "move", move->conn_pts[0].code,
+                              move->conn_pts[0].name, 1, "XDelta")
+      || dynblock_check_conn (what, "move", move->conn_pts[1].code,
+                              move->conn_pts[1].name, 1, "YDelta")
+      || move->distance_multiplier != 1.0)
+    {
+      fail ("%s: BLOCKMOVEACTION fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 5);
+  stretch = o->tio.object->tio.BLOCKSTRETCHACTION;
+  if (!bit_eq_T (stretch->name, "Stretch") || stretch->num_actions != 1
+      || stretch->actions[0] != 1 || stretch->num_deps != 2
+      || dynblock_check_conn (what, "stretch", stretch->conn_pts[0].code,
+                              stretch->conn_pts[0].name, 1, "XDelta")
+      || dynblock_check_conn (what, "stretch", stretch->conn_pts[1].code,
+                              stretch->conn_pts[1].name, 1, "YDelta")
+      || stretch->num_hdls != 1
+      || stretch->hdls[0].hdl->absolute_ref != hdls[1]
+      || stretch->hdls[0].num_indexes != 1 || stretch->hdls[0].indexes[0] != 0
+      || stretch->num_codes != 1 || stretch->codes[0].bl95 != 1
+      || stretch->codes[0].num_indexes != 1
+      || stretch->codes[0].indexes[0] != 0)
+    {
+      fail ("%s: BLOCKSTRETCHACTION fields", what);
+      bad++;
+    }
+  if (!bad)
+    ok ("%s: DynPoint elements", what);
+  return bad;
+}
+
+static int
+test_add_dynblock_point (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_CIRCLE *circle;
+  Dwg_Entity_LINE *line;
+  Dwg_Object_BLOCKPOINTPARAMETER *param;
+  const dwg_point_3d origin = { 0.0, 0.0, 0.0 }, l2 = { 10.0, 0.0, 0.0 };
+  const dwg_point_3d label_pt = { 0.0, -3.0, 0.0 };
+  const dwg_point_3d disp1 = { -3.0, 3.0, 0.0 }, disp2 = { 3.0, 3.0, 0.0 };
+  const dwg_point_3d ins_pt = { 100.0, -50.0, 0.0 };
+  const dwg_point_2d f1 = { -1.0, -1.0 }, f2 = { 1.0, 1.0 };
+  const Dwg_Object *ents[2];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynPoint");
+  dwg_add_BLOCK (blk, "DynPoint");
+  circle = dwg_add_CIRCLE (blk, &origin, 2.0);
+  line = dwg_add_LINE (blk, &origin, &l2);
+  dwg_add_ENDBLK (blk);
+  param = dwg_add_BLOCKPOINTPARAMETER (blk, "Position", &origin, &label_pt);
+  if (!param)
+    {
+      fail ("dwg_add_BLOCKPOINTPARAMETER");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (circle, &error);
+  if (!dwg_add_BLOCKMOVEACTION (dwg_obj_generic_to_object (param, &error), 0,
+                                1, ents, &disp1))
+    {
+      fail ("dwg_add_BLOCKMOVEACTION on a point parameter");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (line, &error);
+  ents[1] = dwg_obj_generic_to_object (param, &error);
+  if (!dwg_add_BLOCKSTRETCHACTION (ents[1], 0, &f1, &f2, 2, ents, &disp2))
+    {
+      fail ("dwg_add_BLOCKSTRETCHACTION on a point parameter");
+      return 1;
+    }
+  // no array or polar stretch on a point parameter
+  if (dwg_add_BLOCKARRAYACTION (dwg_obj_generic_to_object (param, &error), 0,
+                                NULL, 1.0, 1.0, &disp2)
+      || dwg_add_BLOCKPOLARSTRETCHACTION (
+          dwg_obj_generic_to_object (param, &error), &f1, &f2, 0, NULL, 0,
+          NULL, &disp2))
+    fail ("action on an invalid parameter type");
+  dwg_add_INSERT (hdr, &ins_pt, "DynPoint", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_point (dwg, "dynblock_point");
+  return dynblock_roundtrip (dwg, "add_dynblock_point", check_dynblock_point);
+}
+
+/* (f): block with a rectangle LWPOLYLINE, an XY parameter with 2 grips, a
+   stretch action on its end point and an array action. */
+static int
+check_dynblock_xy (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[] = { DWG_TYPE_BLOCKXYPARAMETER,
+                                           DWG_TYPE_BLOCKXYGRIP,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKXYGRIP,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+                                           DWG_TYPE_BLOCKSTRETCHACTION,
+                                           DWG_TYPE_BLOCKARRAYACTION };
+  static const int nodes[][4]
+      = { { 2, 5, 0, 7 },   { -1, -1, 2, 2 }, { 0, 0, -1, -1 },
+          { 1, 1, -1, -1 }, { -1, -1, 5, 5 }, { 3, 3, -1, -1 },
+          { 4, 4, -1, -1 }, { 6, 6, -1, -1 }, { 7, 7, -1, -1 } };
+  static const int edges[][8]
+      = { { 0, 2, 1, -1, -1, -1, 1, -1 }, { 0, 3, 1, -1, -1, 0, 3, -1 },
+          { 1, 0, 2, -1, 5, -1, -1, -1 }, { 0, 5, 1, -1, -1, 1, 4, -1 },
+          { 0, 6, 1, -1, -1, 3, 6, -1 },  { 4, 0, 2, 2, -1, -1, -1, -1 },
+          { 0, 7, 2, -1, -1, 4, 7, -1 },  { 0, 8, 4, -1, -1, 6, -1, -1 } };
+  static const char *const conns[4]
+      = { "Base", "End", "UpdatedBase", "UpdatedEnd" };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynXY", &blk);
+  const Dwg_Object_BLOCKXYPARAMETER *param;
+  const Dwg_Object_BLOCKSTRETCHACTION *stretch;
+  const Dwg_Object_BLOCKARRAYACTION *array;
+  BITCODE_RLL hdls[1];
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynXY ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 9, types, nodes, 8, edges);
+  if (bad)
+    return bad;
+  if (dynblock_test_entities (blk, hdls, 1) != 1)
+    {
+      fail ("%s: DynXY entities", what);
+      return 1;
+    }
+  bad += dynblock_check_etag (dwg, what, blk, 1);
+  bad += dynblock_check_etag (dwg, what, dwg_resolve_handle (dwg, hdls[0]), 0);
+  o = dynblock_test_node (dwg, graph, 0);
+  param = o->tio.object->tio.BLOCKXYPARAMETER;
+  if (!bit_eq_T (param->name, "XY") || !bit_eq_T (param->x_label, "Width")
+      || !bit_eq_T (param->y_label, "Height") || param->def_endpt.x != 20.0
+      || param->def_endpt.y != 10.0 || !param->prop_states
+      || param->prop_states[0] != 5 || param->prop_states[1] != 2
+      || param->prop1.num_connections != 1 || param->prop3.num_connections != 1
+      || dynblock_check_conn (what, "prop1", param->prop1.connections[0].code,
+                              param->prop1.connections[0].name, 5,
+                              "DisplacementX")
+      || dynblock_check_conn (what, "prop4", param->prop4.connections[0].code,
+                              param->prop4.connections[0].name, 2,
+                              "DisplacementY"))
+    {
+      fail ("%s: BLOCKXYPARAMETER fields", what);
+      bad++;
+    }
+  for (BITCODE_BL i = 1; i <= 4; i += 3)
+    {
+      const Dwg_Object_BLOCKXYGRIP *grip;
+      o = dynblock_test_node (dwg, graph, i);
+      grip = o->tio.object->tio.BLOCKXYGRIP;
+      if (!bit_eq_T (grip->name, i == 1 ? "End Grip" : "Base Grip")
+          || grip->bg_bl91 != i + 2 || grip->bg_bl92 != i + 3
+          || grip->bg_location.x != (i == 1 ? 20.0 : 0.0))
+        {
+          fail ("%s: BLOCKXYGRIP %u fields", what, i);
+          bad++;
+        }
+    }
+  bad += dynblock_check_comps (dwg, what, graph, 2, 1, "UpdatedEndX",
+                               "UpdatedEndY");
+  bad += dynblock_check_comps (dwg, what, graph, 5, 1, "UpdatedBaseX",
+                               "UpdatedBaseY");
+  o = dynblock_test_node (dwg, graph, 7);
+  stretch = o->tio.object->tio.BLOCKSTRETCHACTION;
+  if (dynblock_check_conn (what, "stretch", stretch->conn_pts[0].code,
+                           stretch->conn_pts[0].name, 1, "EndXDelta")
+      || stretch->num_hdls != 1 || stretch->hdls[0].num_indexes != 2
+      || stretch->hdls[0].indexes[0] != 1 || stretch->hdls[0].indexes[1] != 2)
+    {
+      fail ("%s: BLOCKSTRETCHACTION fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 8);
+  array = o->tio.object->tio.BLOCKARRAYACTION;
+  if (!bit_eq_T (array->name, "Array") || array->num_deps != 1
+      || array->deps[0]->absolute_ref != hdls[0] || array->num_actions
+      || array->column_offset != 25.0 || array->row_offset != 15.0
+      || array->display_location.x != 25.0)
+    {
+      fail ("%s: BLOCKARRAYACTION fields", what);
+      bad++;
+    }
+  for (int i = 0; i < 4; i++)
+    bad += dynblock_check_conn (what, "array", array->conn_pts[i].code,
+                                array->conn_pts[i].name, 1, conns[i]);
+  if (!bad)
+    ok ("%s: DynXY elements", what);
+  return bad;
+}
+
+static int
+test_add_dynblock_xy (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_LWPOLYLINE *pline;
+  Dwg_Object_BLOCKXYPARAMETER *param;
+  const dwg_point_2d rect[4]
+      = { { 0.0, 0.0 }, { 20.0, 0.0 }, { 20.0, 10.0 }, { 0.0, 10.0 } };
+  const dwg_point_3d base_pt = { 0.0, 0.0, 0.0 }, end_pt = { 20.0, 10.0, 0.0 };
+  const dwg_point_3d disp1 = { 25.0, 12.0, 0.0 }, disp2 = { 25.0, 5.0, 0.0 };
+  const dwg_point_3d ins_pt = { 150.0, 0.0, 0.0 };
+  const dwg_point_2d f1 = { 15.0, -5.0 }, f2 = { 25.0, 15.0 };
+  const Dwg_Object *ents[1];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynXY");
+  dwg_add_BLOCK (blk, "DynXY");
+  pline = dwg_add_LWPOLYLINE (blk, 4, rect);
+  pline->flag |= 512; // closed
+  dwg_add_ENDBLK (blk);
+  if (dwg_add_BLOCKXYPARAMETER (blk, "Width", "Height", &base_pt, &end_pt, 3))
+    fail ("dwg_add_BLOCKXYPARAMETER num_grips 3");
+  param = dwg_add_BLOCKXYPARAMETER (blk, "Width", "Height", &base_pt, &end_pt,
+                                    2);
+  if (!param)
+    {
+      fail ("dwg_add_BLOCKXYPARAMETER");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (pline, &error);
+  if (!dwg_add_BLOCKSTRETCHACTION (dwg_obj_generic_to_object (param, &error),
+                                   1, &f1, &f2, 1, ents, &disp1))
+    {
+      fail ("dwg_add_BLOCKSTRETCHACTION");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (pline, &error);
+  if (!dwg_add_BLOCKARRAYACTION (dwg_obj_generic_to_object (param, &error), 1,
+                                 ents, 25.0, 15.0, &disp2))
+    {
+      fail ("dwg_add_BLOCKARRAYACTION");
+      return 1;
+    }
+  dwg_add_INSERT (hdr, &ins_pt, "DynXY", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_xy (dwg, "dynblock_xy");
+  return dynblock_roundtrip (dwg, "add_dynblock_xy", check_dynblock_xy);
+}
+
+/* (g) as blockpolarstretchaction: a LINE with a SOLID arrow head and a
+   CIRCLE at its end, a polar parameter with its end grip, a polar stretch
+   action stretching the line and the arrow and rotating the circle, and an
+   array action on the circle. */
+static int
+check_dynblock_polar (Dwg_Data *restrict dwg, const char *restrict what)
+{
+  static const Dwg_Object_Type types[] = {
+    DWG_TYPE_BLOCKPOLARPARAMETER,        DWG_TYPE_BLOCKPOLARGRIP,
+    DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT, DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT,
+    DWG_TYPE_BLOCKPOLARSTRETCHACTION,    DWG_TYPE_BLOCKARRAYACTION
+  };
+  // as in blockpolarstretchaction
+  static const int nodes[][4]
+      = { { 2, 2, 0, 4 },   { -1, -1, 2, 2 }, { 0, 0, -1, -1 },
+          { 1, 1, -1, -1 }, { 3, 3, -1, -1 }, { 4, 4, -1, -1 } };
+  static const int edges[][8] = { { 0, 2, 1, -1, -1, -1, 1, -1 },
+                                  { 0, 3, 1, -1, -1, 0, 3, -1 },
+                                  { 1, 0, 2, -1, -1, -1, -1, -1 },
+                                  { 0, 4, 6, -1, -1, 1, 4, -1 },
+                                  { 0, 5, 4, -1, -1, 3, -1, -1 } };
+  static const char *const conns[6] = { "EndXDelta",   "EndYDelta",
+                                        "Base",        "End",
+                                        "UpdatedBase", "UpdatedEnd" };
+  Dwg_Object *blk, *o;
+  const Dwg_Object_EVALUATION_GRAPH *graph
+      = dynblock_test_graph (dwg, "DynPolar", &blk);
+  const Dwg_Object_BLOCKPOLARPARAMETER *param;
+  const Dwg_Object_BLOCKPOLARGRIP *grip;
+  const Dwg_Object_BLOCKPOLARSTRETCHACTION *ps;
+  const Dwg_Object_BLOCKARRAYACTION *array;
+  BITCODE_RLL hdls[3]; // line, solid, circle
+  int bad;
+
+  if (!graph)
+    {
+      fail ("%s: no DynPolar ACAD_EVALUATION_GRAPH", what);
+      return 1;
+    }
+  bad = dynblock_check_graph (dwg, what, graph, 6, types, nodes, 5, edges);
+  if (bad)
+    return bad;
+  if (dynblock_test_entities (blk, hdls, 3) != 3)
+    {
+      fail ("%s: DynPolar entities", what);
+      return 1;
+    }
+  bad += dynblock_check_etag (dwg, what, blk, 3);
+  o = dynblock_test_node (dwg, graph, 0);
+  param = o->tio.object->tio.BLOCKPOLARPARAMETER;
+  if (!bit_eq_T (param->name, "Polar")
+      || !bit_eq_T (param->distance_name, "Length")
+      || !bit_eq_T (param->angle_name, "Angle") || param->offset != 10.0
+      || param->def_endpt.x != 30.0 || !param->prop_states
+      || param->prop_states[0] || param->prop_states[1] != 2
+      || param->prop1.num_connections || param->prop2.num_connections
+      || param->prop3.num_connections != 1 || param->prop4.num_connections != 1
+      || dynblock_check_conn (what, "prop3", param->prop3.connections[0].code,
+                              param->prop3.connections[0].name, 2, "UpdatedX")
+      || dynblock_check_conn (what, "prop4", param->prop4.connections[0].code,
+                              param->prop4.connections[0].name, 2, "UpdatedY")
+      || param->distance_value_set.num_valuelist
+      || param->angle_value_set.num_valuelist)
+    {
+      fail ("%s: BLOCKPOLARPARAMETER fields", what);
+      bad++;
+    }
+  o = dynblock_test_node (dwg, graph, 1);
+  grip = o->tio.object->tio.BLOCKPOLARGRIP;
+  if (!bit_eq_T (grip->name, "End Grip") || grip->bg_bl91 != 3
+      || grip->bg_bl92 != 4 || grip->bg_location.x != 30.0)
+    {
+      fail ("%s: BLOCKPOLARGRIP fields", what);
+      bad++;
+    }
+  bad += dynblock_check_comps (dwg, what, graph, 2, 1, "UpdatedEndX",
+                               "UpdatedEndY");
+  o = dynblock_test_node (dwg, graph, 4);
+  ps = o->tio.object->tio.BLOCKPOLARSTRETCHACTION;
+  if (!bit_eq_T (ps->name, "Polar Stretch") || ps->num_actions
+      || ps->num_deps != 4
+      || ps->deps[0]->absolute_ref != graph->nodes[1].evalexpr->absolute_ref
+      || ps->deps[1]->absolute_ref != hdls[0]
+      || ps->deps[2]->absolute_ref != hdls[1]
+      || ps->deps[3]->absolute_ref != hdls[2] || ps->num_pts != 2
+      || ps->pts[0].x != 25.0 || ps->pts[1].y != 5.0
+      || ps->num_rotate_hdls != 1
+      || ps->rotate_hdls[0]->absolute_ref != hdls[2] || ps->num_hdls != 3
+      || ps->hdls[0].hdl->absolute_ref != hdls[0]
+      || ps->hdls[0].num_indexes != 1 || ps->hdls[0].indexes[0] != 1
+      || ps->hdls[1].hdl->absolute_ref != hdls[1]
+      || ps->hdls[1].num_indexes != 4 || ps->hdls[1].indexes[3] != 3
+      || ps->hdls[2].hdl->absolute_ref != hdls[2]
+      || ps->hdls[2].num_indexes != 1 || ps->hdls[2].indexes[0] != 0
+      || ps->distance_multiplier != 1.0 || ps->bl77 || ps->bl78)
+    {
+      fail ("%s: BLOCKPOLARSTRETCHACTION fields", what);
+      bad++;
+    }
+  for (int i = 0; i < 6; i++)
+    bad += dynblock_check_conn (what, "polarstretch", ps->conn_pts[i].code,
+                                ps->conn_pts[i].name, 1, conns[i]);
+  o = dynblock_test_node (dwg, graph, 5);
+  array = o->tio.object->tio.BLOCKARRAYACTION;
+  if (!bit_eq_T (array->name, "Array") || array->num_deps != 1
+      || array->deps[0]->absolute_ref != hdls[2] || array->column_offset != 5.0
+      || array->row_offset != 0.0
+      || dynblock_check_conn (what, "array", array->conn_pts[3].code,
+                              array->conn_pts[3].name, 1, "UpdatedEnd"))
+    {
+      fail ("%s: BLOCKARRAYACTION fields", what);
+      bad++;
+    }
+  if (!bad)
+    ok ("%s: DynPolar elements", what);
+  return bad;
+}
+
+static int
+test_add_dynblock_polar (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr, *blk;
+  Dwg_Entity_LINE *line;
+  Dwg_Entity_SOLID *solid;
+  Dwg_Entity_CIRCLE *circle;
+  Dwg_Object_BLOCKPOLARPARAMETER *param;
+  Dwg_Object_BLOCKPOLARSTRETCHACTION *ps;
+  const Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object *blkobj;
+  const dwg_point_3d origin = { 0.0, 0.0, 0.0 }, end_pt = { 30.0, 0.0, 0.0 };
+  const dwg_point_3d s1 = { 28.0, -1.0, 0.0 };
+  const dwg_point_2d s2 = { 28.0, 1.0 }, s3 = { 30.0, 0.0 };
+  const dwg_point_3d disp1 = { 30.0, -10.0, 0.0 }, disp2 = { 35.0, 5.0, 0.0 };
+  const dwg_point_3d ins_pt = { 200.0, 0.0, 0.0 };
+  const dwg_point_2d f1 = { 25.0, -5.0 }, f2 = { 35.0, 5.0 };
+  const Dwg_Object *ents[3], *rents[1];
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("dynblock mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  blk = dwg_add_BLOCK_HEADER (dwg, "DynPolar");
+  dwg_add_BLOCK (blk, "DynPolar");
+  line = dwg_add_LINE (blk, &origin, &end_pt);
+  solid = dwg_add_SOLID (blk, &s1, &s2, &s3, &s3);
+  circle = dwg_add_CIRCLE (blk, &end_pt, 1.0);
+  dwg_add_ENDBLK (blk);
+  param = dwg_add_BLOCKPOLARPARAMETER (blk, "Length", "Angle", &origin,
+                                       &end_pt, 10.0, 1);
+  if (!param)
+    {
+      fail ("dwg_add_BLOCKPOLARPARAMETER");
+      return 1;
+    }
+  graph = dynblock_test_graph (dwg, "DynPolar", &blkobj);
+  ents[0] = dwg_resolve_handle (dwg, graph->nodes[1].evalexpr->absolute_ref);
+  ents[1] = dwg_obj_generic_to_object (line, &error);
+  ents[2] = dwg_obj_generic_to_object (solid, &error);
+  rents[0] = dwg_obj_generic_to_object (circle, &error);
+  ps = dwg_add_BLOCKPOLARSTRETCHACTION (
+      dwg_obj_generic_to_object (param, &error), &f1, &f2, 3, ents, 1, rents,
+      &disp1);
+  if (!ps)
+    {
+      fail ("dwg_add_BLOCKPOLARSTRETCHACTION");
+      return 1;
+    }
+  ents[0] = dwg_obj_generic_to_object (circle, &error);
+  if (!dwg_add_BLOCKARRAYACTION (dwg_obj_generic_to_object (param, &error), 1,
+                                 ents, 5.0, 0.0, &disp2))
+    {
+      fail ("dwg_add_BLOCKARRAYACTION");
+      return 1;
+    }
+  dwg_add_INSERT (hdr, &ins_pt, "DynPolar", 1.0, 1.0, 1.0, 0.0);
+  check_dynblock_polar (dwg, "dynblock_polar");
+  return dynblock_roundtrip (dwg, "add_dynblock_polar", check_dynblock_polar);
+}
+
 #ifndef DISABLE_DXF
 /* A handle-less R12 DXF with a block holding a LINE and a POLYLINE, written
    as R2000 and read back. The block must keep its entities and the POLYLINE
@@ -11242,6 +13274,14 @@ main (int argc, char *argv[])
   error += test_add_wipeout_mesh_helix (R_2007, "add_wmh_2007.dwg");
   error += test_add_wipeout_mesh_helix (R_2010, "add_wmh_2010.dwg");
   error += test_add_wipeout_mesh_helix (R_2018, "add_wmh_2018.dwg");
+  error += test_add_dynblock_linear ();
+  error += test_add_dynblock_visibility ();
+  error += test_add_dynblock_insert ();
+  error += test_add_dynblock_flip ();
+  error += test_add_dynblock_rotation ();
+  error += test_add_dynblock_point ();
+  error += test_add_dynblock_xy ();
+  error += test_add_dynblock_polar ();
 
 #ifndef DISABLE_DXF
   for (; dxf < 2; dxf++)

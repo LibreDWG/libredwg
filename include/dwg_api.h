@@ -13325,6 +13325,184 @@ extern "C"
   dwg_add_ACSH_HISTORY_CLASS (Dwg_Entity_3DSOLID *restrict region,
                               const int h_nodeid) __nonnull_all;
 
+  /* Dynamic blocks, as AutoCAD BEDIT authors them (-BPARAMETER,
+     -BACTIONTOOL, BVSTATE). Need a >= r2000 document, AutoCAD needs >= r2004
+     output.
+     Every add may move the objects (dwg->object[]): get the Dwg_Object
+     pointers for ents and param right before each call. */
+
+  /* Makes blkhdr a dynamic block: its xdict {ACAD_ENHANCEDBLOCK ->
+     ACAD_EVALUATION_GRAPH, ACAD_SORTENTS -> SORTENTSTABLE,
+     AcDbDynamicBlockRoundTripPurgePreventer -> DYNAMICBLOCKPURGEPREVENTER},
+     the BLOCK_HEADER xdata (AcDbBlockRepETag, AcDbDynamicBlockTrueName,
+     AcDbDynamicBlockGUID), the APPIDs and classes. Idempotent: returns the
+     existing graph. Called implicitly by every parameter add. The entity
+     ETags (AcDbBlockRepETag 1070 1, 1071 index, 1005 own handle) and the
+     record's 1071 entity count are recomputed by every dynblock add or set
+     call, so entities added later are covered by the next call. */
+  EXPORT Dwg_Object_EVALUATION_GRAPH *
+  dwg_add_dynblock (Dwg_Object_BLOCK_HEADER *restrict blkhdr) __nonnull_all;
+
+  /* Linear parameter (-BPARAMETER Linear) between base_pt and end_pt, with
+     the property name in the Properties palette, the label offset (DXF
+     140), and num_grips 0, 1 (end grip) or 2 (end and base grip), with
+     their grip location components. */
+  EXPORT Dwg_Object_BLOCKLINEARPARAMETER *dwg_add_BLOCKLINEARPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict name,
+      const dwg_point_3d *restrict base_pt,
+      const dwg_point_3d *restrict end_pt, const double label_offset,
+      const int num_grips) __nonnull_all;
+  /* The value set (Properties "Dist type"): flags (8: list, as AutoCAD
+     writes it with a value list), minimum, maximum, increment, and the
+     value list (values may be NULL with num_values 0). */
+  EXPORT int dwg_set_BLOCKLINEARPARAMETER_valueset (
+      Dwg_Object_BLOCKLINEARPARAMETER *restrict param, const unsigned flags,
+      const double minimum, const double maximum, const double increment,
+      const unsigned num_values, const double *restrict values)
+      __nonnull ((1));
+
+  /* Actions (-BACTIONTOOL) on the parameter object param (a linear, polar
+     or XY parameter), on its base (which_pt 0) or end point (1). Move and
+     stretch also on a point parameter (which_pt ignored).
+     ents: the selection set: block entities, and other parameters, grips
+     and actions. display_pt: where BEDIT shows the action. */
+  /* Stretch with the frame frame_pt1, frame_pt2: stores the entity vertices
+     inside the frame (LINE, LWPOLYLINE, POLYLINE_2D, SOLID, TRACE corners,
+     ARC and CIRCLE center) and the selected parameters' points inside. */
+  EXPORT Dwg_Object_BLOCKSTRETCHACTION *dwg_add_BLOCKSTRETCHACTION (
+      const Dwg_Object *restrict param, const int which_pt,
+      const dwg_point_2d *restrict frame_pt1,
+      const dwg_point_2d *restrict frame_pt2, const unsigned num_ents,
+      const Dwg_Object **restrict ents,
+      const dwg_point_3d *restrict display_pt) __nonnull ((1, 3, 4, 7));
+  EXPORT Dwg_Object_BLOCKMOVEACTION *dwg_add_BLOCKMOVEACTION (
+      const Dwg_Object *restrict param, const int which_pt,
+      const unsigned num_ents, const Dwg_Object **restrict ents,
+      const dwg_point_3d *restrict display_pt) __nonnull ((1, 5));
+
+  /* Visibility parameter (-BPARAMETER Visibility) at pt, with its grip,
+     name: the property name in the Properties palette. */
+  EXPORT Dwg_Object_BLOCKVISIBILITYPARAMETER *
+  dwg_add_BLOCKVISIBILITYPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict name,
+      const dwg_point_3d *restrict pt) __nonnull_all;
+  /* BVSTATE New: adds a state with the entities visible in it. The first
+     state is the current one. Entities of any state which are not visible
+     in the current state get invisible=1. Each state lists all other
+     parameters, grips and actions of the block. */
+  EXPORT int dwg_add_BLOCKVISIBILITYPARAMETER_state (
+      Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict param,
+      const char *restrict state_name, const unsigned num_ents,
+      const Dwg_Object **restrict ents) __nonnull ((1, 2));
+  /* BVSTATE Set current. Note: the DWG stores only a bit (the first state or
+     not), the DXF the index. */
+  EXPORT int dwg_set_BLOCKVISIBILITYPARAMETER_current (
+      Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict param,
+      const char *restrict state_name) __nonnull_all;
+
+  /* Shows the visibility state of the dynamic block of the INSERT: creates
+     the anonymous *U<n> representation block (a clone of the definition
+     entities with their AcDbBlockRepETag, the AcDbBlockRepBTag xdata, and
+     the invisible flags of the state), re-points the INSERT to it, and adds
+     the INSERT xdict chain AcDbBlockRepresentation -> {AcDbRepData ->
+     BLOCKREPRESENTATION, AppDataCache -> ACAD_ENHANCEDBLOCKDATA -> the
+     XRECORDs of the elements}, as AutoCAD. With an INSERT of a *U block
+     only its invisible flags and the cached state are updated. A no-op for
+     the current state of the definition. The definition entities must be
+     LINE, CIRCLE, ARC, POINT, SOLID, TRACE, 3DFACE, ELLIPSE, LWPOLYLINE,
+     TEXT, SPLINE, or INSERT without attribs. */
+  EXPORT int dwg_set_INSERT_dynblock_visibility (
+      Dwg_Entity_INSERT *restrict insert,
+      const char *restrict state_name) __nonnull_all;
+
+  /* Rotation parameter (-BPARAMETER Rotation) around base_pt, with the
+     radius and default angle given by end_pt, where its grip is, the
+     property name and the angle (DXF 140) as AutoCAD writes it. */
+  EXPORT Dwg_Object_BLOCKROTATIONPARAMETER *dwg_add_BLOCKROTATIONPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict name,
+      const dwg_point_3d *restrict base_pt,
+      const dwg_point_3d *restrict end_pt, const double angle) __nonnull_all;
+  /* Flip parameter (-BPARAMETER Flip) with the reflection line base_pt to
+     end_pt, its grip at base_pt, the property name, its label location and
+     the 2 state labels (e.g. "Not Flipped", "Flipped"). */
+  EXPORT Dwg_Object_BLOCKFLIPPARAMETER *dwg_add_BLOCKFLIPPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict name,
+      const dwg_point_3d *restrict base_pt,
+      const dwg_point_3d *restrict end_pt,
+      const dwg_point_3d *restrict label_pt,
+      const char *restrict base_state_label,
+      const char *restrict flipped_state_label) __nonnull_all;
+  /* Alignment parameter (-BPARAMETER Alignment) with the alignment line
+     base_pt to end_pt, its grip at base_pt, the element name (DXF 300, e.g.
+     "Alignment"), perpendicular or tangent alignment. */
+  EXPORT Dwg_Object_BLOCKALIGNMENTPARAMETER *
+  dwg_add_BLOCKALIGNMENTPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                                   const char *restrict name,
+                                   const dwg_point_3d *restrict base_pt,
+                                   const dwg_point_3d *restrict end_pt,
+                                   const int perpendicular) __nonnull_all;
+  /* Base point parameter (-BPARAMETER Base) at pt, without a grip. */
+  EXPORT Dwg_Object_BLOCKBASEPOINTPARAMETER *dwg_add_BLOCKBASEPOINTPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+      const dwg_point_3d *restrict pt) __nonnull_all;
+  /* Rotate action on a rotation parameter, around its base point. */
+  EXPORT Dwg_Object_BLOCKROTATEACTION *dwg_add_BLOCKROTATEACTION (
+      const Dwg_Object *restrict param, const unsigned num_ents,
+      const Dwg_Object **restrict ents,
+      const dwg_point_3d *restrict display_pt) __nonnull ((1, 4));
+  /* Scale action on a linear, polar or XY parameter, around its base
+     point. */
+  EXPORT Dwg_Object_BLOCKSCALEACTION *dwg_add_BLOCKSCALEACTION (
+      const Dwg_Object *restrict param, const unsigned num_ents,
+      const Dwg_Object **restrict ents,
+      const dwg_point_3d *restrict display_pt) __nonnull ((1, 4));
+  /* Flip action on a flip parameter. Selected actions and base point
+     parameters are flipped with it (graph edges from the action). */
+  EXPORT Dwg_Object_BLOCKFLIPACTION *dwg_add_BLOCKFLIPACTION (
+      const Dwg_Object *restrict param, const unsigned num_ents,
+      const Dwg_Object **restrict ents,
+      const dwg_point_3d *restrict display_pt) __nonnull ((1, 4));
+
+  /* Point parameter (-BPARAMETER Point) at pt with its grip, the property
+     name, and its label location. */
+  EXPORT Dwg_Object_BLOCKPOINTPARAMETER *dwg_add_BLOCKPOINTPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict name,
+      const dwg_point_3d *restrict pt,
+      const dwg_point_3d *restrict label_pt) __nonnull_all;
+  /* XY parameter (-BPARAMETER XY) between base_pt and end_pt, with the
+     horizontal and vertical property names, and num_grips 0, 1 (end grip)
+     or 2 (end and base grip). */
+  EXPORT Dwg_Object_BLOCKXYPARAMETER *dwg_add_BLOCKXYPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *restrict x_name,
+      const char *restrict y_name, const dwg_point_3d *restrict base_pt,
+      const dwg_point_3d *restrict end_pt, const int num_grips) __nonnull_all;
+  /* Polar parameter (-BPARAMETER Polar) between base_pt and end_pt, with
+     the distance and angle property names, the label offset (DXF 140), and
+     num_grips 0, 1 (end grip) or 2 (end and base grip). */
+  EXPORT Dwg_Object_BLOCKPOLARPARAMETER *dwg_add_BLOCKPOLARPARAMETER (
+      Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+      const char *restrict distance_name, const char *restrict angle_name,
+      const dwg_point_3d *restrict base_pt,
+      const dwg_point_3d *restrict end_pt, const double label_offset,
+      const int num_grips) __nonnull_all;
+  /* Polar stretch action on a polar parameter, with the stretch frame:
+     stores the vertices of the selected entities inside the frame (as
+     dwg_add_BLOCKSTRETCHACTION). rotate_ents: the entities only rotated
+     (may be NULL with num_rotate_ents 0), added to the selection set. */
+  EXPORT Dwg_Object_BLOCKPOLARSTRETCHACTION *dwg_add_BLOCKPOLARSTRETCHACTION (
+      const Dwg_Object *restrict param, const dwg_point_2d *restrict frame_pt1,
+      const dwg_point_2d *restrict frame_pt2, const unsigned num_ents,
+      const Dwg_Object **restrict ents, const unsigned num_rotate_ents,
+      const Dwg_Object **restrict rotate_ents,
+      const dwg_point_3d *restrict display_pt) __nonnull ((1, 2, 3, 8));
+  /* Array action on a linear, polar or XY parameter, with the column and
+     row offsets (distances between the copies). */
+  EXPORT Dwg_Object_BLOCKARRAYACTION *dwg_add_BLOCKARRAYACTION (
+      const Dwg_Object *restrict param, const unsigned num_ents,
+      const Dwg_Object **restrict ents, const double column_offset,
+      const double row_offset, const dwg_point_3d *restrict display_pt)
+      __nonnull ((1, 6));
+
   EXPORT Dwg_Entity_3DSOLID *
   dwg_add_BOX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                const dwg_point_3d *restrict origin_pt,

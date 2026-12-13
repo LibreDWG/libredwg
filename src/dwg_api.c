@@ -33518,6 +33518,3345 @@ dwg_add_ACSH_HISTORY_CLASS (Dwg_Entity_3DSOLID *restrict region,
   }
 }
 
+/* ------------------------------------------------------------------------
+   Dynamic blocks (BEDIT -BPARAMETER, -BACTIONTOOL, BVSTATE).
+
+   A dynamic block is a plain block whose BLOCK_HEADER has an extension
+   dictionary with ACAD_ENHANCEDBLOCK -> ACAD_EVALUATION_GRAPH,
+   ACAD_SORTENTS -> SORTENTSTABLE and
+   AcDbDynamicBlockRoundTripPurgePreventer -> DYNAMICBLOCKPURGEPREVENTER.
+   All elements (parameters, grips, grip location components, actions) are
+   owned by the graph (soft owner, no reactors), and each has one graph node.
+   Elements reference each other by their expr id (evalexpr.nodeid, which is
+   the graph node.nextid), and block entities by handle.
+
+   Every object add may realloc dwg->object[]. The helpers below keep
+   handles and _obj struct pointers (which do not move), and never a
+   Dwg_Object pointer across an add.
+   ------------------------------------------------------------------------ */
+
+/* The leading fields of the element structs, which all start with the same
+   fields after parent. For generic access to any parameter, grip or
+   action. BLOCKGRIPLOCATIONCOMPONENT shares only evalexpr. */
+typedef struct _dynblock_element
+{
+  struct _dwg_object_object *parent;
+  BLOCKELEMENT_fields;
+} Dynblock_Element;
+typedef struct _dynblock_parameter
+{
+  struct _dwg_object_object *parent;
+  BLOCKPARAMETER_fields;
+} Dynblock_Parameter;
+typedef struct _dynblock_1ptparameter
+{
+  struct _dwg_object_object *parent;
+  BLOCK1PTPARAMETER_fields;
+} Dynblock_1PtParameter;
+typedef struct _dynblock_2ptparameter
+{
+  struct _dwg_object_object *parent;
+  BLOCK2PTPARAMETER_fields;
+} Dynblock_2PtParameter;
+typedef struct _dynblock_grip
+{
+  struct _dwg_object_object *parent;
+  BLOCKGRIP_fields;
+} Dynblock_Grip;
+typedef struct _dynblock_action
+{
+  struct _dwg_object_object *parent;
+  BLOCKACTION_fields;
+} Dynblock_Action;
+
+enum dynblock_kind
+{
+  DYNBLOCK_NONE = 0,
+  DYNBLOCK_PARAM1PT, /* BLOCK1PTPARAMETER_fields */
+  DYNBLOCK_PARAM2PT, /* BLOCK2PTPARAMETER_fields */
+  DYNBLOCK_GRIP,     /* BLOCKGRIP_fields */
+  DYNBLOCK_ACTION,   /* BLOCKACTION_fields */
+  DYNBLOCK_COMP      /* BLOCKGRIPLOCATIONCOMPONENT */
+};
+
+/* The kind of a dynamic block element object, by its struct layout. */
+static enum dynblock_kind
+dynblock_kind (const Dwg_Object *restrict obj)
+{
+  if (obj->supertype != DWG_SUPERTYPE_OBJECT)
+    return DYNBLOCK_NONE;
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_BLOCKALIGNEDCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKALIGNMENTPARAMETER:
+    case DWG_TYPE_BLOCKANGULARCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKDIAMETRICCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKFLIPPARAMETER:
+    case DWG_TYPE_BLOCKHORIZONTALCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKLINEARCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKLINEARPARAMETER:
+    case DWG_TYPE_BLOCKPOLARPARAMETER:
+    case DWG_TYPE_BLOCKRADIALCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKROTATIONPARAMETER:
+    case DWG_TYPE_BLOCKVERTICALCONSTRAINTPARAMETER:
+    case DWG_TYPE_BLOCKXYPARAMETER:
+      return DYNBLOCK_PARAM2PT;
+    case DWG_TYPE_BLOCKBASEPOINTPARAMETER:
+    case DWG_TYPE_BLOCKLOOKUPPARAMETER:
+    case DWG_TYPE_BLOCKPOINTPARAMETER:
+    case DWG_TYPE_BLOCKUSERPARAMETER:
+    case DWG_TYPE_BLOCKVISIBILITYPARAMETER:
+      return DYNBLOCK_PARAM1PT;
+    case DWG_TYPE_BLOCKALIGNMENTGRIP:
+    case DWG_TYPE_BLOCKFLIPGRIP:
+    case DWG_TYPE_BLOCKLINEARGRIP:
+    case DWG_TYPE_BLOCKLOOKUPGRIP:
+    case DWG_TYPE_BLOCKPOLARGRIP:
+    case DWG_TYPE_BLOCKPROPERTIESTABLEGRIP:
+    case DWG_TYPE_BLOCKROTATIONGRIP:
+    case DWG_TYPE_BLOCKVISIBILITYGRIP:
+    case DWG_TYPE_BLOCKXYGRIP:
+      return DYNBLOCK_GRIP;
+    case DWG_TYPE_BLOCKARRAYACTION:
+    case DWG_TYPE_BLOCKFLIPACTION:
+    case DWG_TYPE_BLOCKLOOKUPACTION:
+    case DWG_TYPE_BLOCKMOVEACTION:
+    case DWG_TYPE_BLOCKPOLARSTRETCHACTION:
+    case DWG_TYPE_BLOCKROTATEACTION:
+    case DWG_TYPE_BLOCKSCALEACTION:
+    case DWG_TYPE_BLOCKSTRETCHACTION:
+      return DYNBLOCK_ACTION;
+    case DWG_TYPE_BLOCKGRIPLOCATIONCOMPONENT:
+      return DYNBLOCK_COMP;
+    default:
+      return DYNBLOCK_NONE;
+    }
+}
+
+/* The element struct of a dynamic block element object (any kind), for its
+   evalexpr. */
+static Dynblock_Element *
+dynblock_element (const Dwg_Object *restrict obj)
+{
+  return dynblock_kind (obj) == DYNBLOCK_NONE
+             ? NULL
+             : (Dynblock_Element *)obj->tio.object->tio.BLOCKLINEARPARAMETER;
+}
+
+/* Adds the class of a dynamic block object (if missing) as AutoCAD writes
+   it: proxy flags 1153, and the class version 25 (AC1018, where the dynamic
+   blocks came in) with its maintenance version: 20 for
+   BLOCKGRIPLOCATIONCOMPONENT, 61 for the purge preventer, else 55. */
+static void
+dynblock_require_class (Dwg_Data *restrict dwg, const char *restrict dxfname)
+{
+#ifdef USE_WRITE
+  int number = dwg_require_class (dwg, dxfname, strlen (dxfname));
+  for (BITCODE_BS i = 0; number >= 500 && i < dwg->num_classes; i++)
+    if (dwg->dwg_class[i].number == number)
+      {
+        Dwg_Class *klass = &dwg->dwg_class[i];
+        klass->proxyflag = 1153;
+        klass->dwg_version = 25;
+        if (strEQc (dxfname, "BLOCKGRIPLOCATIONCOMPONENT"))
+          klass->maint_version = 20;
+        else if (strEQc (dxfname, "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION"))
+          klass->maint_version = 61;
+        else
+          klass->maint_version = 55;
+        break;
+      }
+#else
+  (void)dwg;
+  (void)dxfname;
+#endif
+}
+
+/* The handle of the APPID name, added when missing (moves the objects). */
+static BITCODE_RLL
+dynblock_appid (Dwg_Data *restrict dwg, const char *restrict name)
+{
+  BITCODE_H ref = dwg_find_tablehandle_silent (dwg, name, "APPID");
+  if (ref)
+    return ref->absolute_ref;
+  else
+    {
+      Dwg_Object_APPID *appid = dwg_add_APPID (dwg, name);
+      return appid ? dwg_obj_generic_handlevalue (appid) : 0;
+    }
+}
+
+/* The DICTIONARY item handle of key, or 0. */
+static BITCODE_RLL
+dynblock_dict_item (const Dwg_Object_DICTIONARY *restrict dict,
+                    const char *restrict key)
+{
+  for (BITCODE_BL i = 0; i < dict->numitems; i++)
+    if (dict->texts && dict->texts[i] && dict->itemhandles
+        && dict->itemhandles[i] && bit_eq_T (dict->texts[i], key))
+      return dict->itemhandles[i]->absolute_ref;
+  return 0;
+}
+
+/* The ACAD_EVALUATION_GRAPH of a dynamic block record, or NULL. */
+static Dwg_Object_EVALUATION_GRAPH *
+dynblock_find_graph (Dwg_Data *restrict dwg, const Dwg_Object *restrict blkobj)
+{
+  const BITCODE_H ref = blkobj->tio.object->xdicobjhandle;
+  Dwg_Object *xdict, *gobj;
+  BITCODE_RLL ghdl;
+  if (!ref || !ref->absolute_ref)
+    return NULL;
+  xdict = dwg_resolve_handle (dwg, ref->absolute_ref);
+  if (!xdict || xdict->fixedtype != DWG_TYPE_DICTIONARY)
+    return NULL;
+  ghdl = dynblock_dict_item (xdict->tio.object->tio.DICTIONARY,
+                             "ACAD_ENHANCEDBLOCK");
+  gobj = ghdl ? dwg_resolve_handle (dwg, ghdl) : NULL;
+  return gobj && gobj->fixedtype == DWG_TYPE_EVALUATION_GRAPH
+             ? gobj->tio.object->tio.EVALUATION_GRAPH
+             : NULL;
+}
+
+/* The owner object of obj, or NULL. */
+static Dwg_Object *
+dynblock_owner (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
+{
+  const BITCODE_H ref = obj->supertype == DWG_SUPERTYPE_ENTITY
+                            ? obj->tio.entity->ownerhandle
+                            : obj->tio.object->ownerhandle;
+  return ref && ref->absolute_ref ? dwg_resolve_handle (dwg, ref->absolute_ref)
+                                  : NULL;
+}
+
+/* The BLOCK_HEADER of a graph: graph -> xdict -> block record. */
+static Dwg_Object *
+dynblock_graph_block (Dwg_Data *restrict dwg,
+                      const Dwg_Object_EVALUATION_GRAPH *restrict graph)
+{
+  int err;
+  Dwg_Object *gobj = dwg_obj_generic_to_object (graph, &err);
+  Dwg_Object *xdict = gobj && !err ? dynblock_owner (dwg, gobj) : NULL;
+  Dwg_Object *blk = xdict ? dynblock_owner (dwg, xdict) : NULL;
+  return blk && blk->fixedtype == DWG_TYPE_BLOCK_HEADER ? blk : NULL;
+}
+
+/* The graph of an element object (its owner), or NULL. */
+static Dwg_Object_EVALUATION_GRAPH *
+dynblock_element_graph (Dwg_Data *restrict dwg, const Dwg_Object *restrict obj)
+{
+  Dwg_Object *gobj = dynblock_owner (dwg, obj);
+  return gobj && gobj->fixedtype == DWG_TYPE_EVALUATION_GRAPH
+             ? gobj->tio.object->tio.EVALUATION_GRAPH
+             : NULL;
+}
+
+/* Expr ids are unique and increasing per graph. first_nodeid (DXF 96, and
+   its copy 97) is the last issued id. */
+static BITCODE_BL
+dynblock_new_exprid (Dwg_Object_EVALUATION_GRAPH *restrict graph)
+{
+  graph->first_nodeid++;
+  graph->first_nodeid_copy = graph->first_nodeid;
+  return (BITCODE_BL)graph->first_nodeid;
+}
+
+/* Appends the graph node of the element with handle hdl and expr id exprid:
+   id = node index, edge_flags 32, nextid = expr id, evalexpr = element,
+   no edges. Returns the node index, or -1. */
+static BITCODE_BLd
+dynblock_add_node (Dwg_Data *restrict dwg,
+                   Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                   const BITCODE_BL exprid, const BITCODE_RLL hdl)
+{
+  const BITCODE_BL n = graph->num_nodes;
+  Dwg_EVAL_Node *nodes = (Dwg_EVAL_Node *)realloc (
+      graph->nodes, (n + 1) * sizeof (Dwg_EVAL_Node));
+  if (!nodes)
+    {
+      LOG_ERROR ("Out of memory");
+      return -1;
+    }
+  graph->nodes = nodes;
+  memset (&nodes[n], 0, sizeof (Dwg_EVAL_Node));
+  nodes[n].parent = graph;
+  nodes[n].id = n;
+  nodes[n].edge_flags = 32;
+  nodes[n].nextid = (BITCODE_BLd)exprid;
+  nodes[n].evalexpr = dwg_add_handleref (dwg, 3, hdl, NULL);
+  nodes[n].node[0] = nodes[n].node[1] = -1;
+  nodes[n].node[2] = nodes[n].node[3] = -1;
+  graph->num_nodes++;
+  return (BITCODE_BLd)n;
+}
+
+/* The node index of the element with the expr id, or -1. */
+static BITCODE_BLd
+dynblock_node_index (const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                     const BITCODE_BL exprid)
+{
+  for (BITCODE_BL i = 0; i < graph->num_nodes; i++)
+    if (graph->nodes[i].nextid == (BITCODE_BLd)exprid)
+      return (BITCODE_BLd)i;
+  return -1;
+}
+
+/* Appends the edge src -> dst (node indices) with count (DXF 94, the
+   number of connections between both elements), as AutoCAD: nextid 0,
+   and the edge appended to the doubly linked in-list of dst
+   (node[0] first, node[1] last, out_edge[0] prev, out_edge[1] next) and
+   the out-list of src (node[2] first, node[3] last, out_edge[2] prev,
+   out_edge[3] next). out_edge[4] is -1. Returns the edge index, or -1. */
+static BITCODE_BLd
+dynblock_add_edge (Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                   const BITCODE_BLd src, const BITCODE_BLd dst,
+                   const BITCODE_BLd count)
+{
+  const BITCODE_BL e = graph->num_edges;
+  Dwg_EVAL_Node *s, *d;
+  Dwg_EVAL_Edge *edges;
+  if (src < 0 || dst < 0 || (BITCODE_BL)src >= graph->num_nodes
+      || (BITCODE_BL)dst >= graph->num_nodes)
+    {
+      LOG_ERROR ("Invalid graph edge %d -> %d", (int)src, (int)dst);
+      return -1;
+    }
+  edges = (Dwg_EVAL_Edge *)realloc (graph->edges,
+                                    (e + 1) * sizeof (Dwg_EVAL_Edge));
+  if (!edges)
+    {
+      LOG_ERROR ("Out of memory");
+      return -1;
+    }
+  graph->edges = edges;
+  s = &graph->nodes[src];
+  d = &graph->nodes[dst];
+  memset (&edges[e], 0, sizeof (Dwg_EVAL_Edge));
+  edges[e].parent = graph;
+  edges[e].id = e;
+  edges[e].nextid = 0;
+  edges[e].incoming_edge = count;
+  edges[e].source_node = src;
+  edges[e].destination_node = dst;
+  edges[e].out_edge[0] = d->node[1];
+  edges[e].out_edge[1] = -1;
+  edges[e].out_edge[2] = s->node[3];
+  edges[e].out_edge[3] = -1;
+  edges[e].out_edge[4] = -1;
+  if (d->node[1] >= 0)
+    edges[d->node[1]].out_edge[1] = (BITCODE_BLd)e;
+  else
+    d->node[0] = (BITCODE_BLd)e;
+  d->node[1] = (BITCODE_BLd)e;
+  if (s->node[3] >= 0)
+    edges[s->node[3]].out_edge[3] = (BITCODE_BLd)e;
+  else
+    s->node[2] = (BITCODE_BLd)e;
+  s->node[3] = (BITCODE_BLd)e;
+  graph->num_edges++;
+  return (BITCODE_BLd)e;
+}
+
+/* dynblock_add_edge by the expr ids of both elements. */
+static BITCODE_BLd
+dynblock_add_edge_ids (Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                       const BITCODE_BL src_id, const BITCODE_BL dst_id,
+                       const BITCODE_BLd count)
+{
+  return dynblock_add_edge (graph, dynblock_node_index (graph, src_id),
+                            dynblock_node_index (graph, dst_id), count);
+}
+
+/* Default element name (DXF 300) as BEDIT: base for the first element of
+   this type in the graph, then base1, base2, ... */
+static void
+dynblock_element_name (Dwg_Data *restrict dwg,
+                       const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                       const Dwg_Object_Type type, const char *restrict base,
+                       char *restrict buf, const size_t size)
+{
+  unsigned n = 0;
+  for (BITCODE_BL i = 0; i < graph->num_nodes; i++)
+    {
+      const BITCODE_H ref = graph->nodes[i].evalexpr;
+      const Dwg_Object *o
+          = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+      if (o && o->fixedtype == type)
+        n++;
+    }
+  if (n)
+    snprintf (buf, size, "%s%u", base, n);
+  else
+    snprintf (buf, size, "%s", base);
+}
+
+/* Common init of a new element object, just added by API_ADD_OBJECT:
+   owner = graph (soft pointer, no reactors), a new expr id in
+   evalexpr.nodeid (parentid -1, major/minor 33/29, value_code -9999 = no
+   value), and its graph node. With a name (all but
+   BLOCKGRIPLOCATIONCOMPONENT) also the AcDbBlockElement fields: name (300),
+   be_major/be_minor 33/29, eed1071 0. Returns the expr id. */
+static BITCODE_BL
+dynblock_init_element (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+                       void *restrict _elem,
+                       Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                       const char *restrict name)
+{
+  Dynblock_Element *elem = (Dynblock_Element *)_elem;
+  const BITCODE_BL id = dynblock_new_exprid (graph);
+  obj->tio.object->ownerhandle
+      = dwg_add_handleref (dwg, 4, dwg_obj_generic_handlevalue (graph), obj);
+  elem->evalexpr.parentid = -1;
+  elem->evalexpr.major = 33;
+  elem->evalexpr.minor = 29;
+  elem->evalexpr.value_code = -9999;
+  elem->evalexpr.nodeid = id;
+  if (name)
+    {
+      elem->name = dwg_add_u8_input (dwg, name);
+      elem->be_major = 33;
+      elem->be_minor = 29;
+      elem->eed1071 = 0;
+    }
+  dynblock_add_node (dwg, graph, id, obj->handle.value);
+  return id;
+}
+
+/* dynblock_init_element of a parameter, plus show_properties 1 and
+   chain_actions 0. Returns the expr id. */
+static BITCODE_BL
+dynblock_init_parameter (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+                         void *restrict _param,
+                         Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                         const char *restrict name)
+{
+  Dynblock_Parameter *param = (Dynblock_Parameter *)_param;
+  const BITCODE_BL id = dynblock_init_element (dwg, obj, _param, graph, name);
+  param->show_properties = 1;
+  param->chain_actions = 0;
+  return id;
+}
+
+/* dynblock_init_element of a grip (name e.g. "Grip", "End Grip"), plus
+   bg_location, bg_insert_cycling 0 and bg_insert_cycling_weight -1.
+   The grip comps (dynblock_add_grip_comps) and the grip -> parameter edge
+   (dynblock_add_edge_ids with the parameter's number of connections to the
+   grip) are added by the caller, as their order differs per type.
+   Returns the grip expr id. */
+static BITCODE_BL
+dynblock_init_grip (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+                    void *restrict _grip,
+                    Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                    const char *restrict name,
+                    const dwg_point_3d *restrict location)
+{
+  Dynblock_Grip *grip = (Dynblock_Grip *)_grip;
+  const BITCODE_BL id = dynblock_init_element (dwg, obj, _grip, graph, name);
+  grip->bg_location.x = location->x;
+  grip->bg_location.y = location->y;
+  grip->bg_location.z = location->z;
+  grip->bg_insert_cycling = 0;
+  grip->bg_insert_cycling_weight = -1;
+  return id;
+}
+
+/* Adds a BLOCKGRIPLOCATIONCOMPONENT of the parameter param_id (DXF 91)
+   with the property name (300: UpdatedEndX, UpdatedX, UpdatedFlip,
+   UpdatedBaseX, ...), owned by the graph, without its edge.
+   Moves the objects. Returns its expr id. */
+static BITCODE_BL
+dynblock_new_gripcomp (Dwg_Data *restrict dwg,
+                       Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                       const BITCODE_BL param_id, const char *restrict prop)
+{
+  BITCODE_BL id;
+  dynblock_require_class (dwg, "BLOCKGRIPLOCATIONCOMPONENT");
+  {
+    API_ADD_OBJECT (BLOCKGRIPLOCATIONCOMPONENT);
+    id = dynblock_init_element (dwg, obj, _obj, graph, NULL);
+    _obj->grip_type = param_id;
+    _obj->grip_expr = dwg_add_u8_input (dwg, prop);
+  }
+  return id;
+}
+
+/* dynblock_new_gripcomp and the parameter -> comp edge (count 1).
+   Returns its expr id, or 0. */
+static BITCODE_BL
+dynblock_add_gripcomp (Dwg_Data *restrict dwg,
+                       Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                       const BITCODE_BL param_id, const char *restrict prop)
+{
+  const BITCODE_BL id = dynblock_new_gripcomp (dwg, graph, param_id, prop);
+  if (dynblock_add_edge_ids (graph, param_id, id, 1) < 0)
+    return 0;
+  return id;
+}
+
+/* Adds the 2 comps of a grip of the parameter param_id (xprop, yprop,
+   e.g. UpdatedEndX, UpdatedEndY), and sets the grip's bg_bl91/bg_bl92 to
+   their expr ids. Moves the objects. Returns 0 or an error. */
+static int
+dynblock_add_grip_comps (Dwg_Data *restrict dwg,
+                         Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                         void *restrict _grip, const BITCODE_BL param_id,
+                         const char *restrict xprop,
+                         const char *restrict yprop)
+{
+  Dynblock_Grip *grip = (Dynblock_Grip *)_grip;
+  grip->bg_bl91 = dynblock_add_gripcomp (dwg, graph, param_id, xprop);
+  grip->bg_bl92 = dynblock_add_gripcomp (dwg, graph, param_id, yprop);
+  return grip->bg_bl91 && grip->bg_bl92 ? 0 : DWG_ERR_OUTOFMEM;
+}
+
+/* Sets a parameter connection (prop1..prop4, DXF 171-174 + 91-95/301-304)
+   to the single (code = grip expr id, name) pair. */
+static void
+dynblock_set_prop (Dwg_Data *restrict dwg,
+                   Dwg_BLOCKPARAMETER_PropInfo *restrict prop,
+                   const BITCODE_BL code, const char *restrict name)
+{
+  prop->connections = (Dwg_BLOCKPARAMETER_connection *)calloc (
+      1, sizeof (Dwg_BLOCKPARAMETER_connection));
+  if (!prop->connections)
+    return;
+  prop->num_connections = 1;
+  prop->connections[0].code = code;
+  prop->connections[0].name = dwg_add_u8_input (dwg, name);
+}
+
+/* The handles of the selection set objects, before they are moved by an
+   add. NULL with num 0 or on error (*err set). */
+static BITCODE_RLL *
+dynblock_ents_handles (const unsigned num, const Dwg_Object **restrict ents,
+                       int *restrict err)
+{
+  BITCODE_RLL *hdls;
+  *err = 0;
+  if (!num)
+    return NULL;
+  hdls = (BITCODE_RLL *)malloc (num * sizeof (BITCODE_RLL));
+  if (!hdls)
+    {
+      *err = DWG_ERR_OUTOFMEM;
+      return NULL;
+    }
+  for (unsigned i = 0; i < num; i++)
+    {
+      if (!ents[i])
+        {
+          LOG_ERROR ("Empty selection set object [%u]", i);
+          free (hdls);
+          *err = DWG_ERR_INVALIDHANDLE;
+          return NULL;
+        }
+      hdls[i] = ents[i]->handle.value;
+    }
+  return hdls;
+}
+
+/* The graph and expr id of the parameter object of an action, which must
+   be of the parameter kind (DYNBLOCK_PARAM1PT, DYNBLOCK_PARAM2PT, or
+   DYNBLOCK_NONE for both). NULL on error. */
+static Dwg_Object_EVALUATION_GRAPH *
+dynblock_action_param (const Dwg_Object *restrict param,
+                       const enum dynblock_kind kind,
+                       BITCODE_BL *restrict param_id)
+{
+  const enum dynblock_kind k = dynblock_kind (param);
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  if (kind ? k != kind : k != DYNBLOCK_PARAM1PT && k != DYNBLOCK_PARAM2PT)
+    {
+      LOG_ERROR ("Invalid action parameter %s", param->name);
+      return NULL;
+    }
+  graph = dynblock_element_graph (param->parent, param);
+  if (!graph)
+    {
+      LOG_ERROR ("Parameter %s without ACAD_EVALUATION_GRAPH", param->name);
+      return NULL;
+    }
+  *param_id = dynblock_element (param)->evalexpr.nodeid;
+  return graph;
+}
+
+/* Common init of a new action (just added by API_ADD_OBJECT) of the
+   parameter param_id: dynblock_init_element, display_location, the
+   selection set of num handles hdls (taken before the add, see
+   dynblock_ents_handles): deps (DXF 71/330) all of them, actions
+   (70/91) the expr ids of the selected parameters and actions. Adds the
+   parameter -> action edge with num_conns (the action's number of
+   connection points), then an action -> element edge (count 1) to each
+   selected action and BASEPOINT parameter, as AutoCAD.
+   Returns the action expr id. */
+static BITCODE_BL
+dynblock_init_action (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+                      void *restrict _action,
+                      Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                      const char *restrict name, const BITCODE_BL param_id,
+                      const unsigned num_conns, const unsigned num,
+                      const BITCODE_RLL *restrict hdls,
+                      const dwg_point_3d *restrict display_pt)
+{
+  Dynblock_Action *action = (Dynblock_Action *)_action;
+  const BITCODE_BL id = dynblock_init_element (dwg, obj, _action, graph, name);
+  action->display_location.x = display_pt->x;
+  action->display_location.y = display_pt->y;
+  action->display_location.z = display_pt->z;
+  if (num)
+    {
+      action->deps = (BITCODE_H *)calloc (num, sizeof (BITCODE_H));
+      action->actions = (BITCODE_BL *)calloc (num, sizeof (BITCODE_BL));
+      if (!action->deps || !action->actions)
+        {
+          LOG_ERROR ("Out of memory");
+          return id;
+        }
+    }
+  for (unsigned i = 0; i < num; i++)
+    {
+      const Dwg_Object *o = dwg_resolve_handle (dwg, hdls[i]);
+      const enum dynblock_kind k = o ? dynblock_kind (o) : DYNBLOCK_NONE;
+      action->deps[action->num_deps++]
+          = dwg_add_handleref (dwg, 4, hdls[i], NULL);
+      if (k == DYNBLOCK_PARAM1PT || k == DYNBLOCK_PARAM2PT
+          || k == DYNBLOCK_ACTION)
+        action->actions[action->num_actions++]
+            = dynblock_element (o)->evalexpr.nodeid;
+    }
+  dynblock_add_edge_ids (graph, param_id, id, num_conns);
+  for (unsigned i = 0; i < num; i++)
+    {
+      const Dwg_Object *o = dwg_resolve_handle (dwg, hdls[i]);
+      if (o
+          && (dynblock_kind (o) == DYNBLOCK_ACTION
+              || o->fixedtype == DWG_TYPE_BLOCKBASEPOINTPARAMETER))
+        dynblock_add_edge_ids (graph, id,
+                               dynblock_element (o)->evalexpr.nodeid, 1);
+    }
+  return id;
+}
+
+/* The EED array of an entity or object. */
+static void
+dynblock_eed_of (Dwg_Object *restrict obj, Dwg_Eed ***eedp, BITCODE_BL **nump)
+{
+  if (obj->supertype == DWG_SUPERTYPE_ENTITY)
+    {
+      *eedp = &obj->tio.entity->eed;
+      *nump = &obj->tio.entity->num_eed;
+    }
+  else
+    {
+      *eedp = &obj->tio.object->eed;
+      *nump = &obj->tio.object->num_eed;
+    }
+}
+
+/* Returns n empty EED items of the APPID appid on obj: the items of an
+   existing group of this APPID are freed and reused in place when it has
+   n items, else removed and the group is appended. group[0] carries the
+   APPID handle and the group size, which the dynblock_eed_* setters add
+   up. NULL on out of memory. */
+static Dwg_Eed *
+dynblock_eed_group (Dwg_Object *restrict obj, const BITCODE_RLL appid,
+                    const unsigned n)
+{
+  Dwg_Eed **eedp;
+  BITCODE_BL *nump;
+  Dwg_Eed *eed;
+  BITCODE_BL start;
+  dynblock_eed_of (obj, &eedp, &nump);
+  eed = *eedp;
+  for (start = 0; eed && start < *nump; start++)
+    if (eed[start].size && eed[start].handle.value == appid)
+      break;
+  if (eed && start < *nump)
+    {
+      BITCODE_BL len = 1;
+      while (start + len < *nump && !eed[start + len].size)
+        len++;
+      for (BITCODE_BL j = start; j < start + len; j++)
+        {
+          free (eed[j].data);
+          free (eed[j].raw);
+        }
+      if (len == n)
+        {
+          memset (&eed[start], 0, n * sizeof (Dwg_Eed));
+          dwg_add_handle (&eed[start].handle, 5, appid, NULL);
+          return &eed[start];
+        }
+      memmove (&eed[start], &eed[start + len],
+               (*nump - start - len) * sizeof (Dwg_Eed));
+      *nump -= len;
+    }
+  start = *nump;
+  eed = (Dwg_Eed *)realloc (*eedp, (start + n + 1) * sizeof (Dwg_Eed));
+  if (!eed)
+    {
+      LOG_ERROR ("Out of memory");
+      return NULL;
+    }
+  memset (&eed[start], 0, (n + 1) * sizeof (Dwg_Eed));
+  *eedp = eed;
+  *nump = start + n;
+  dwg_add_handle (&eed[start].handle, 5, appid, NULL);
+  return &eed[start];
+}
+
+/* EED item i of the group with code (70, 71, 5) and a value. */
+static void
+dynblock_eed_value (Dwg_Eed *restrict group, const unsigned i,
+                    const BITCODE_RC code, const BITCODE_RLL value)
+{
+  Dwg_Eed_Data *data = (Dwg_Eed_Data *)calloc (1, sizeof (Dwg_Eed_Data));
+  if (!data)
+    return;
+  data->code = code;
+  if (code == 70)
+    {
+      data->u.eed_70.rs = (BITCODE_RS)value;
+      group[0].size += 3;
+    }
+  else if (code == 71)
+    {
+      data->u.eed_71.rl = (BITCODE_RL)value;
+      group[0].size += 5;
+    }
+  else /* 5 */
+    {
+      data->u.eed_5.entity = value;
+      group[0].size += 9;
+    }
+  group[i].data = data;
+}
+
+/* EED string item i (1000) of the group, as UTF-16, which the writer
+   converts to the codepage of the target version. */
+static void
+dynblock_eed_string (Dwg_Eed *restrict group, const unsigned i,
+                     const char *restrict u8)
+{
+  BITCODE_TU tu = bit_utf8_to_TU ((char *)u8, 0);
+  const BITCODE_RS len = tu ? (BITCODE_RS)bit_wcs2len (tu) : 0;
+  Dwg_Eed_Data *data
+      = (Dwg_Eed_Data *)calloc (1, sizeof (Dwg_Eed_Data) + 2 * (len + 1));
+  if (!data)
+    {
+      free (tu);
+      return;
+    }
+  data->code = 0;
+  data->u.eed_0_r2007.length = len;
+  data->u.eed_0.is_tu = 1;
+  if (len)
+    memcpy (data->u.eed_0_r2007.string, tu, 2 * len);
+  free (tu);
+  group[0].size += 1 + 2 + 2 * len;
+  group[i].data = data;
+}
+
+/* Sets the AcDbBlockRepETag xdata: 1070 1, 1071 index (entity) or the
+   number of entities (block record), and on entities 1005 own handle. */
+static void
+dynblock_set_etag (Dwg_Object *restrict obj, const BITCODE_RLL appid,
+                   const BITCODE_BL value)
+{
+  const int is_ent = obj->supertype == DWG_SUPERTYPE_ENTITY;
+  Dwg_Eed *group = dynblock_eed_group (obj, appid, is_ent ? 3 : 2);
+  if (!group)
+    return;
+  dynblock_eed_value (group, 0, 70, 1);
+  dynblock_eed_value (group, 1, 71, value);
+  if (is_ent)
+    dynblock_eed_value (group, 2, 5, obj->handle.value);
+}
+
+/* A random GUID string "{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}" */
+static void
+dynblock_guid (char *restrict buf, const size_t size, const BITCODE_RLL seed)
+{
+  static unsigned long long state;
+  unsigned long long r1, r2;
+  if (!state)
+    state = ((unsigned long long)time (NULL) << 20)
+            ^ (unsigned long long)clock () ^ 0x9E3779B97F4A7C15ULL;
+  state ^= (seed + 1) * 0xBF58476D1CE4E5B9ULL;
+#define DYNBLOCK_XORSHIFT                                                     \
+  state ^= state << 13;                                                       \
+  state ^= state >> 7;                                                        \
+  state ^= state << 17
+  DYNBLOCK_XORSHIFT;
+  r1 = state;
+  DYNBLOCK_XORSHIFT;
+  r2 = state;
+#undef DYNBLOCK_XORSHIFT
+  snprintf (buf, size, "{%08X-%04X-%04X-%04X-%012llX}", (unsigned)(r1 >> 32),
+            (unsigned)((r1 >> 16) & 0xFFFF), (unsigned)(r1 & 0xFFFF),
+            (unsigned)(r2 >> 48), r2 & 0xFFFFFFFFFFFFULL);
+}
+
+/* Is the handle in the vector? */
+static bool
+dynblock_has_ref (const BITCODE_H *restrict refs, const BITCODE_BL num,
+                  const BITCODE_RLL hdl)
+{
+  for (BITCODE_BL i = 0; i < num; i++)
+    if (refs[i] && refs[i]->absolute_ref == hdl)
+      return true;
+  return false;
+}
+
+/* Recomputes a visibility parameter from its states: blocks (331) = the
+   union of the states' entities, each state's params (333) = all
+   parameters, grips and actions of the graph but visibility and basepoint
+   ones (as AutoCAD), and the invisible flag of the entities in the union
+   by the current state. */
+static void
+dynblock_update_visibility (Dwg_Data *restrict dwg,
+                            const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                            Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict vis)
+{
+  BITCODE_H *params = NULL;
+  BITCODE_BL num_params = 0;
+  BITCODE_BL num_blocks = 0;
+  BITCODE_H *blocks = NULL;
+  if (graph->num_nodes)
+    params = (BITCODE_H *)calloc (graph->num_nodes, sizeof (BITCODE_H));
+  for (BITCODE_BL i = 0; params && i < graph->num_nodes; i++)
+    {
+      const BITCODE_H ref = graph->nodes[i].evalexpr;
+      const Dwg_Object *o
+          = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+      const enum dynblock_kind k = o ? dynblock_kind (o) : DYNBLOCK_NONE;
+      if (k == DYNBLOCK_NONE || k == DYNBLOCK_COMP
+          || o->fixedtype == DWG_TYPE_BLOCKVISIBILITYPARAMETER
+          || o->fixedtype == DWG_TYPE_BLOCKVISIBILITYGRIP
+          || o->fixedtype == DWG_TYPE_BLOCKBASEPOINTPARAMETER)
+        continue;
+      params[num_params++] = dwg_add_handleref (dwg, 4, o->handle.value, NULL);
+    }
+  for (BITCODE_BL s = 0; s < vis->num_states; s++)
+    {
+      Dwg_BLOCKVISIBILITYPARAMETER_state *state = &vis->states[s];
+      free (state->params);
+      state->params = NULL;
+      state->num_params = 0;
+      if (num_params)
+        {
+          state->params
+              = (BITCODE_H *)malloc (num_params * sizeof (BITCODE_H));
+          if (state->params)
+            {
+              memcpy (state->params, params, num_params * sizeof (BITCODE_H));
+              state->num_params = num_params;
+            }
+        }
+      for (BITCODE_BL j = 0; j < state->num_blocks; j++)
+        {
+          BITCODE_H *b;
+          if (!state->blocks[j]
+              || dynblock_has_ref (blocks, num_blocks,
+                                   state->blocks[j]->absolute_ref))
+            continue;
+          b = (BITCODE_H *)realloc (blocks,
+                                    (num_blocks + 1) * sizeof (BITCODE_H));
+          if (!b)
+            break;
+          blocks = b;
+          blocks[num_blocks++] = state->blocks[j];
+        }
+    }
+  free (params);
+  free (vis->blocks);
+  vis->blocks = blocks;
+  vis->num_blocks = num_blocks;
+  if (vis->cur_state >= vis->num_states)
+    vis->cur_state = 0;
+  for (BITCODE_BL j = 0; vis->num_states && j < num_blocks; j++)
+    {
+      const Dwg_BLOCKVISIBILITYPARAMETER_state *cur
+          = &vis->states[vis->cur_state];
+      Dwg_Object *ent = dwg_resolve_handle (dwg, blocks[j]->absolute_ref);
+      if (ent && ent->supertype == DWG_SUPERTYPE_ENTITY)
+        ent->tio.entity->invisible
+            = dynblock_has_ref (cur->blocks, cur->num_blocks,
+                                blocks[j]->absolute_ref)
+                  ? 0
+                  : 1;
+    }
+}
+
+/* Called at the end of each public dynblock add or set call, so that
+   entities and elements added later are covered: (re)computes the
+   AcDbBlockRepETag xdata of all block entities (1070 1, 1071 index,
+   1005 own handle) and of the block record (1070 1, 1071 number of
+   entities), and all visibility parameters (dynblock_update_visibility). */
+static void
+dynblock_finish (Dwg_Data *restrict dwg,
+                 const Dwg_Object_EVALUATION_GRAPH *restrict graph)
+{
+  const BITCODE_RLL appid = dynblock_appid (dwg, "AcDbBlockRepETag");
+  Dwg_Object *blkobj = dynblock_graph_block (dwg, graph);
+  Dwg_Object_BLOCK_HEADER *blkhdr;
+  BITCODE_BL num = 0;
+  if (!blkobj || !appid)
+    return;
+  blkhdr = blkobj->tio.object->tio.BLOCK_HEADER;
+  if (blkhdr->num_owned)
+    {
+      for (BITCODE_BL i = 0; i < blkhdr->num_owned; i++)
+        {
+          Dwg_Object *ent = blkhdr->entities[i]
+                                ? dwg_resolve_handle (
+                                      dwg, blkhdr->entities[i]->absolute_ref)
+                                : NULL;
+          if (ent && ent->supertype == DWG_SUPERTYPE_ENTITY)
+            dynblock_set_etag (ent, appid, num++);
+        }
+    }
+  else // decoded <r2004: no entities[], only the entity chain
+    for (Dwg_Object *ent = get_first_owned_entity (blkobj); ent;
+         ent = get_next_owned_entity (blkobj, ent))
+      dynblock_set_etag (ent, appid, num++);
+  dynblock_set_etag (blkobj, appid, num);
+  for (BITCODE_BL i = 0; i < graph->num_nodes; i++)
+    {
+      const BITCODE_H ref = graph->nodes[i].evalexpr;
+      Dwg_Object *o = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+      if (o && o->fixedtype == DWG_TYPE_BLOCKVISIBILITYPARAMETER)
+        dynblock_update_visibility (
+            dwg, graph, o->tio.object->tio.BLOCKVISIBILITYPARAMETER);
+    }
+}
+
+EXPORT Dwg_Object_EVALUATION_GRAPH *
+dwg_add_dynblock (Dwg_Object_BLOCK_HEADER *restrict blkhdr)
+{
+  int err;
+  Dwg_Object *blkobj = dwg_obj_generic_to_object (blkhdr, &err);
+  Dwg_Data *dwg = blkobj && !err ? blkobj->parent : NULL;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_DICTIONARY *xdict = NULL;
+  BITCODE_RLL blkhdl, xdhdl, appid_etag, appid_name, appid_guid;
+  char guid[40];
+  int isnew = 0;
+  char *name;
+
+  if (!dwg || blkobj->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    {
+      LOG_ERROR ("dwg_add_dynblock: no BLOCK_HEADER");
+      return NULL;
+    }
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid dynamic block <r2000");
+      return NULL;
+    }
+  graph = dynblock_find_graph (dwg, blkobj);
+  if (graph)
+    {
+      dynblock_finish (dwg, graph);
+      return graph;
+    }
+  blkhdl = blkobj->handle.value;
+  // the APPIDs and classes first, they may move the objects
+  appid_etag = dynblock_appid (dwg, "AcDbBlockRepETag");
+  appid_name = dynblock_appid (dwg, "AcDbDynamicBlockTrueName");
+  appid_guid = dynblock_appid (dwg, "AcDbDynamicBlockGUID");
+  dynblock_require_class (dwg, "ACAD_EVALUATION_GRAPH");
+  {
+    REQUIRE_CLASS ("SORTENTSTABLE");
+  }
+  dynblock_require_class (dwg, "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION");
+
+  blkobj = dwg_resolve_handle (dwg, blkhdl);
+  if (blkobj->tio.object->xdicobjhandle
+      && blkobj->tio.object->xdicobjhandle->absolute_ref)
+    {
+      Dwg_Object *xd = dwg_resolve_handle (
+          dwg, blkobj->tio.object->xdicobjhandle->absolute_ref);
+      if (xd && xd->fixedtype == DWG_TYPE_DICTIONARY)
+        xdict = xd->tio.object->tio.DICTIONARY;
+    }
+  if (!xdict)
+    {
+      Dwg_Object *xdobj;
+      xdict = dwg_add_DICTIONARY (dwg, NULL, NULL, 0);
+      if (!xdict)
+        return NULL;
+      xdobj = dwg_obj_generic_to_object (xdict, &err);
+      xdobj->tio.object->ownerhandle
+          = dwg_add_handleref (dwg, 4, blkhdl, xdobj);
+      xdict->is_hardowner = 1;
+      xdict->cloning = 1;
+      blkobj = dwg_resolve_handle (dwg, blkhdl);
+      blkobj->tio.object->xdicobjhandle
+          = dwg_add_handleref (dwg, 3, xdobj->handle.value, blkobj);
+      blkobj->tio.object->is_xdic_missing = 0;
+    }
+  xdhdl = dwg_obj_generic_handlevalue (xdict);
+  {
+    API_ADD_OBJECT (EVALUATION_GRAPH);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, xdhdl, obj);
+    add_obj_reactor (obj->tio.object, xdhdl);
+    _obj->major = 27;
+    _obj->minor = 52;
+    graph = _obj;
+    dwg_add_DICTIONARY_item (xdict, "ACAD_ENHANCEDBLOCK", obj->handle.value);
+  }
+  if (!dynblock_dict_item (xdict, "ACAD_SORTENTS"))
+    {
+      API_ADD_OBJECT (SORTENTSTABLE);
+      obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, xdhdl, obj);
+      add_obj_reactor (obj->tio.object, xdhdl);
+      _obj->block_owner = dwg_add_handleref (dwg, 4, blkhdl, NULL);
+      dwg_add_DICTIONARY_item (xdict, "ACAD_SORTENTS", obj->handle.value);
+    }
+  if (!dynblock_dict_item (xdict, "AcDbDynamicBlockRoundTripPurgePreventer"))
+    {
+      API_ADD_OBJECT (DYNAMICBLOCKPURGEPREVENTER);
+      obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, xdhdl, obj);
+      add_obj_reactor (obj->tio.object, xdhdl);
+      _obj->flag = 1;
+      _obj->block = dwg_add_handleref (dwg, 5, blkhdl, NULL);
+      dwg_add_DICTIONARY_item (
+          xdict, "AcDbDynamicBlockRoundTripPurgePreventer", obj->handle.value);
+    }
+
+  // the block record xdata, in the AutoCAD order
+  blkobj = dwg_resolve_handle (dwg, blkhdl);
+  dynblock_set_etag (blkobj, appid_etag, blkhdr->num_owned);
+  name = dwg_string_utf8 (blkhdr->name, &isnew);
+  {
+    Dwg_Eed *group = dynblock_eed_group (blkobj, appid_name, 1);
+    if (group)
+      dynblock_eed_string (group, 0, name ? name : "");
+  }
+  if (isnew)
+    free (name);
+  dynblock_guid (guid, sizeof (guid), blkhdl);
+  {
+    Dwg_Eed *group = dynblock_eed_group (blkobj, appid_guid, 1);
+    if (group)
+      dynblock_eed_string (group, 0, guid);
+  }
+  dynblock_finish (dwg, graph);
+  return graph;
+}
+
+/* Adds a BLOCKLINEARGRIP of the linear parameter param_id at location,
+   with orientation location - from, its 2 comps xprop, yprop, and the
+   grip -> parameter edge (2 connections). Returns the grip expr id or 0. */
+static BITCODE_BL
+dynblock_add_lineargrip (Dwg_Data *restrict dwg,
+                         Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                         const BITCODE_BL param_id, const char *restrict name,
+                         const dwg_point_3d *restrict location,
+                         const dwg_point_3d *restrict from,
+                         const char *restrict xprop,
+                         const char *restrict yprop)
+{
+  BITCODE_BL id;
+  Dwg_Object_BLOCKLINEARGRIP *grip;
+  {
+    API_ADD_OBJECT (BLOCKLINEARGRIP);
+    id = dynblock_init_grip (dwg, obj, _obj, graph, name, location);
+    _obj->orientation.x = location->x - from->x;
+    _obj->orientation.y = location->y - from->y;
+    _obj->orientation.z = location->z - from->z;
+    grip = _obj;
+  }
+  if (dynblock_add_grip_comps (dwg, graph, grip, param_id, xprop, yprop)
+      || dynblock_add_edge_ids (graph, id, param_id, 2) < 0)
+    return 0;
+  return id;
+}
+
+EXPORT Dwg_Object_BLOCKLINEARPARAMETER *
+dwg_add_BLOCKLINEARPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                              const char *restrict name,
+                              const dwg_point_3d *restrict base_pt,
+                              const dwg_point_3d *restrict end_pt,
+                              const double label_offset, const int num_grips)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKLINEARPARAMETER *param;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (base_pt);
+  ADD_CHECK_3DPOINT (end_pt);
+  ADD_CHECK_DOUBLE (label_offset);
+  if (num_grips < 0 || num_grips > 2)
+    {
+      LOG_ERROR ("Invalid BLOCKLINEARPARAMETER num_grips %d", num_grips);
+      return NULL;
+    }
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKLINEARPARAMETER");
+  if (num_grips)
+    dynblock_require_class (dwg, "BLOCKLINEARGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKLINEARPARAMETER, "Linear",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKLINEARPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    _obj->def_basept.x = base_pt->x;
+    _obj->def_basept.y = base_pt->y;
+    _obj->def_basept.z = base_pt->z;
+    _obj->def_endpt.x = end_pt->x;
+    _obj->def_endpt.y = end_pt->y;
+    _obj->def_endpt.z = end_pt->z;
+    _obj->prop_states = (BITCODE_BL *)calloc (4, sizeof (BITCODE_BL));
+    if (!_obj->prop_states)
+      return NULL;
+    _obj->distance_name = dwg_add_u8_input (dwg, name);
+    _obj->distance_desc = dwg_add_u8_input (dwg, "");
+    _obj->distance = label_offset;
+    _obj->value_set.desc = dwg_add_u8_input (dwg, "");
+    param = _obj;
+  }
+  // AutoCAD adds the end grip first, with prop_states[1], prop3 and prop4
+  if (num_grips >= 1)
+    {
+      const BITCODE_BL grip_id
+          = dynblock_add_lineargrip (dwg, graph, param_id, "End Grip", end_pt,
+                                     base_pt, "UpdatedEndX", "UpdatedEndY");
+      if (!grip_id)
+        return NULL;
+      param->prop_states[1] = grip_id;
+      dynblock_set_prop (dwg, &param->prop3, grip_id, "DisplacementX");
+      dynblock_set_prop (dwg, &param->prop4, grip_id, "DisplacementY");
+    }
+  if (num_grips == 2)
+    {
+      const BITCODE_BL grip_id = dynblock_add_lineargrip (
+          dwg, graph, param_id, "Base Grip", base_pt, end_pt, "UpdatedBaseX",
+          "UpdatedBaseY");
+      if (!grip_id)
+        return NULL;
+      param->prop_states[0] = grip_id;
+      dynblock_set_prop (dwg, &param->prop1, grip_id, "DisplacementX");
+      dynblock_set_prop (dwg, &param->prop2, grip_id, "DisplacementY");
+    }
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT int
+dwg_set_BLOCKLINEARPARAMETER_valueset (
+    Dwg_Object_BLOCKLINEARPARAMETER *restrict param, const unsigned flags,
+    const double minimum, const double maximum, const double increment,
+    const unsigned num_values, const double *restrict values)
+{
+  BITCODE_BD *list = NULL;
+  if (num_values > 0xFFFF || (num_values && !values) || isnan (minimum)
+      || isnan (maximum) || isnan (increment))
+    {
+      LOG_ERROR ("Invalid BLOCKLINEARPARAMETER value set");
+      return DWG_ERR_INVALIDTYPE;
+    }
+  if (num_values)
+    {
+      list = (BITCODE_BD *)malloc (num_values * sizeof (BITCODE_BD));
+      if (!list)
+        return DWG_ERR_OUTOFMEM;
+      for (unsigned i = 0; i < num_values; i++)
+        {
+          if (isnan (values[i]))
+            {
+              free (list);
+              LOG_ERROR ("Invalid BLOCKLINEARPARAMETER value NaN");
+              return DWG_ERR_INVALIDTYPE;
+            }
+          list[i] = values[i];
+        }
+    }
+  free (param->value_set.valuelist);
+  param->value_set.valuelist = list;
+  param->value_set.num_valuelist = (BITCODE_BS)num_values;
+  param->value_set.flags = flags;
+  param->value_set.minimum = minimum;
+  param->value_set.maximum = maximum;
+  param->value_set.increment = increment;
+  return 0;
+}
+
+/* The indices of the points of a block entity inside the frame
+   [xmin, ymin, xmax, ymax], as the stretch action stores them: LINE start 0,
+   end 1; LWPOLYLINE and POLYLINE_2D vertices; SOLID and TRACE corners 0-3;
+   ARC, CIRCLE center 0. In the entity's x/y coordinates. Returns the number
+   of indices, with *indexes malloced. */
+static unsigned
+dynblock_stretch_vertices (Dwg_Data *restrict dwg,
+                           const Dwg_Object *restrict obj,
+                           const double *restrict frame,
+                           BITCODE_BL **restrict indexes)
+{
+  dwg_point_2d pts[4];
+  const dwg_point_2d *vpts = pts;
+  unsigned num = 0, n = 0;
+  BITCODE_BL *idx;
+  *indexes = NULL;
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_LINE:
+      {
+        const Dwg_Entity_LINE *line = obj->tio.entity->tio.LINE;
+        pts[0].x = line->start.x;
+        pts[0].y = line->start.y;
+        pts[1].x = line->end.x;
+        pts[1].y = line->end.y;
+        num = 2;
+      }
+      break;
+    case DWG_TYPE_LWPOLYLINE:
+      {
+        const Dwg_Entity_LWPOLYLINE *pl = obj->tio.entity->tio.LWPOLYLINE;
+        vpts = (const dwg_point_2d *)pl->points;
+        num = pl->points ? pl->num_points : 0;
+      }
+      break;
+    case DWG_TYPE_SOLID:
+    case DWG_TYPE_TRACE:
+      {
+        const Dwg_Entity_SOLID *solid = obj->tio.entity->tio.SOLID;
+        pts[0].x = solid->corner1.x;
+        pts[0].y = solid->corner1.y;
+        pts[1].x = solid->corner2.x;
+        pts[1].y = solid->corner2.y;
+        pts[2].x = solid->corner3.x;
+        pts[2].y = solid->corner3.y;
+        pts[3].x = solid->corner4.x;
+        pts[3].y = solid->corner4.y;
+        num = 4;
+      }
+      break;
+    case DWG_TYPE_ARC:
+      pts[0].x = obj->tio.entity->tio.ARC->center.x;
+      pts[0].y = obj->tio.entity->tio.ARC->center.y;
+      num = 1;
+      break;
+    case DWG_TYPE_CIRCLE:
+      pts[0].x = obj->tio.entity->tio.CIRCLE->center.x;
+      pts[0].y = obj->tio.entity->tio.CIRCLE->center.y;
+      num = 1;
+      break;
+    case DWG_TYPE_POLYLINE_2D:
+      {
+        const Dwg_Entity_POLYLINE_2D *pl = obj->tio.entity->tio.POLYLINE_2D;
+        num = pl->vertex ? pl->num_owned : 0;
+        vpts = NULL;
+      }
+      break;
+    default:
+      return 0;
+    }
+  if (!num)
+    return 0;
+  idx = (BITCODE_BL *)malloc (num * sizeof (BITCODE_BL));
+  if (!idx)
+    return 0;
+  for (unsigned i = 0; i < num; i++)
+    {
+      double x, y;
+      if (vpts)
+        {
+          x = vpts[i].x;
+          y = vpts[i].y;
+        }
+      else
+        {
+          const Dwg_Entity_POLYLINE_2D *pl = obj->tio.entity->tio.POLYLINE_2D;
+          const Dwg_Object *v
+              = pl->vertex[i]
+                    ? dwg_resolve_handle (dwg, pl->vertex[i]->absolute_ref)
+                    : NULL;
+          if (!v || v->fixedtype != DWG_TYPE_VERTEX_2D)
+            continue;
+          x = v->tio.entity->tio.VERTEX_2D->point.x;
+          y = v->tio.entity->tio.VERTEX_2D->point.y;
+        }
+      if (x >= frame[0] && x <= frame[2] && y >= frame[1] && y <= frame[3])
+        idx[n++] = i;
+    }
+  if (!n)
+    free (idx);
+  else
+    *indexes = idx;
+  return n;
+}
+
+/* The stretch selection inside the frame (pts[0], pts[1]): hdls (DXF 73,
+   331/74/94) the selected entities with their point indices inside it,
+   codes (75, 95/76/94) the selected parameters (expr id) with their points
+   inside it (2pt: base 0, end 1; 1pt: 0). */
+static void
+dynblock_stretch_select (Dwg_Data *restrict dwg,
+                         Dwg_Object_BLOCKSTRETCHACTION *restrict action,
+                         const unsigned num, const BITCODE_RLL *restrict hdls)
+{
+  double frame[4];
+  frame[0] = MIN (action->pts[0].x, action->pts[1].x);
+  frame[1] = MIN (action->pts[0].y, action->pts[1].y);
+  frame[2] = MAX (action->pts[0].x, action->pts[1].x);
+  frame[3] = MAX (action->pts[0].y, action->pts[1].y);
+  if (!num)
+    return;
+  action->hdls = (Dwg_BLOCKSTRETCHACTION_handles *)calloc (
+      num, sizeof (Dwg_BLOCKSTRETCHACTION_handles));
+  action->codes = (Dwg_BLOCKSTRETCHACTION_codes *)calloc (
+      num, sizeof (Dwg_BLOCKSTRETCHACTION_codes));
+  if (!action->hdls || !action->codes)
+    return;
+  for (unsigned i = 0; i < num; i++)
+    {
+      const Dwg_Object *o = dwg_resolve_handle (dwg, hdls[i]);
+      const enum dynblock_kind k = o ? dynblock_kind (o) : DYNBLOCK_NONE;
+      BITCODE_BL *idx = NULL;
+      unsigned n = 0;
+      if (!o)
+        continue;
+      if (o->supertype == DWG_SUPERTYPE_ENTITY)
+        {
+          n = dynblock_stretch_vertices (dwg, o, frame, &idx);
+          if (n)
+            {
+              Dwg_BLOCKSTRETCHACTION_handles *h
+                  = &action->hdls[action->num_hdls++];
+              h->parent = action;
+              h->hdl = dwg_add_handleref (dwg, 4, hdls[i], NULL);
+              h->num_indexes = n;
+              h->indexes = idx;
+            }
+          continue;
+        }
+      if (k == DYNBLOCK_PARAM2PT || k == DYNBLOCK_PARAM1PT)
+        {
+          BITCODE_3BD pts[2];
+          unsigned np;
+          if (k == DYNBLOCK_PARAM2PT)
+            {
+              const Dynblock_2PtParameter *p
+                  = (Dynblock_2PtParameter *)
+                        o->tio.object->tio.BLOCKLINEARPARAMETER;
+              pts[0] = p->def_basept;
+              pts[1] = p->def_endpt;
+              np = 2;
+            }
+          else
+            {
+              const Dynblock_1PtParameter *p
+                  = (Dynblock_1PtParameter *)
+                        o->tio.object->tio.BLOCKPOINTPARAMETER;
+              pts[0] = p->def_pt;
+              np = 1;
+            }
+          idx = (BITCODE_BL *)malloc (np * sizeof (BITCODE_BL));
+          if (!idx)
+            continue;
+          for (unsigned j = 0; j < np; j++)
+            if (pts[j].x >= frame[0] && pts[j].x <= frame[2]
+                && pts[j].y >= frame[1] && pts[j].y <= frame[3])
+              idx[n++] = j;
+          if (n)
+            {
+              Dwg_BLOCKSTRETCHACTION_codes *c
+                  = &action->codes[action->num_codes++];
+              c->parent = action;
+              c->bl95 = dynblock_element (o)->evalexpr.nodeid;
+              c->num_indexes = n;
+              c->indexes = idx;
+            }
+          else
+            free (idx);
+        }
+    }
+}
+
+/* The x/y delta connection names of a stretch or move action on the
+   base (which_pt 0) or end point of a 2pt parameter, or on the point of
+   a point parameter (XDelta, YDelta, as in blocks_and_tables_-_metric). */
+static void
+dynblock_set_delta_conns (Dwg_Data *restrict dwg,
+                          Dwg_BLOCKACTION_connectionpts *restrict conn_pts,
+                          const int is_1pt, const BITCODE_BL param_id,
+                          const int which_pt)
+{
+  conn_pts[0].code = param_id;
+  conn_pts[0].name = dwg_add_u8_input (dwg, is_1pt     ? "XDelta"
+                                            : which_pt ? "EndXDelta"
+                                                       : "BaseXDelta");
+  conn_pts[1].code = param_id;
+  conn_pts[1].name = dwg_add_u8_input (dwg, is_1pt     ? "YDelta"
+                                            : which_pt ? "EndYDelta"
+                                                       : "BaseYDelta");
+}
+
+/* The graph and expr id of the parameter of a move or stretch action: a
+   2pt parameter, or a point parameter. NULL on error. */
+static Dwg_Object_EVALUATION_GRAPH *
+dynblock_delta_action_param (const Dwg_Object *restrict param,
+                             BITCODE_BL *restrict param_id)
+{
+  if (dynblock_kind (param) == DYNBLOCK_PARAM1PT
+      && param->fixedtype != DWG_TYPE_BLOCKPOINTPARAMETER)
+    {
+      LOG_ERROR ("Invalid action parameter %s", param->name);
+      return NULL;
+    }
+  return dynblock_action_param (param, DYNBLOCK_NONE, param_id);
+}
+
+EXPORT Dwg_Object_BLOCKSTRETCHACTION *
+dwg_add_BLOCKSTRETCHACTION (const Dwg_Object *restrict param,
+                            const int which_pt,
+                            const dwg_point_2d *restrict frame_pt1,
+                            const dwg_point_2d *restrict frame_pt2,
+                            const unsigned num_ents,
+                            const Dwg_Object **restrict ents,
+                            const dwg_point_3d *restrict display_pt)
+{
+  Dwg_Data *dwg = param->parent;
+  const int is_1pt = dynblock_kind (param) == DYNBLOCK_PARAM1PT;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKSTRETCHACTION *action;
+  BITCODE_RLL *hdls;
+  BITCODE_BL param_id;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_2DPOINT (frame_pt1);
+  ADD_CHECK_2DPOINT (frame_pt2);
+  ADD_CHECK_3DPOINT (display_pt);
+  graph = dynblock_delta_action_param (param, &param_id);
+  if (!graph)
+    return NULL;
+  hdls = dynblock_ents_handles (num_ents, ents, &err);
+  if (err)
+    return NULL;
+  dynblock_require_class (dwg, "BLOCKSTRETCHACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKSTRETCHACTION, "Stretch",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKSTRETCHACTION);
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 2, num_ents,
+                          hdls, display_pt);
+    dynblock_set_delta_conns (dwg, _obj->conn_pts, is_1pt, param_id, which_pt);
+    _obj->pts = (BITCODE_2RD *)calloc (2, sizeof (BITCODE_2RD));
+    if (_obj->pts)
+      {
+        _obj->num_pts = 2;
+        _obj->pts[0].x = frame_pt1->x;
+        _obj->pts[0].y = frame_pt1->y;
+        _obj->pts[1].x = frame_pt2->x;
+        _obj->pts[1].y = frame_pt2->y;
+      }
+    _obj->distance_multiplier = 1.0;
+    _obj->angle_offset = 0.0;
+    _obj->action_xy_type = 0;
+    action = _obj;
+  }
+  if (action->pts)
+    dynblock_stretch_select (dwg, action, num_ents, hdls);
+  free (hdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+EXPORT Dwg_Object_BLOCKMOVEACTION *
+dwg_add_BLOCKMOVEACTION (const Dwg_Object *restrict param, const int which_pt,
+                         const unsigned num_ents,
+                         const Dwg_Object **restrict ents,
+                         const dwg_point_3d *restrict display_pt)
+{
+  Dwg_Data *dwg = param->parent;
+  const int is_1pt = dynblock_kind (param) == DYNBLOCK_PARAM1PT;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKMOVEACTION *action;
+  BITCODE_RLL *hdls;
+  BITCODE_BL param_id;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_3DPOINT (display_pt);
+  graph = dynblock_delta_action_param (param, &param_id);
+  if (!graph)
+    return NULL;
+  hdls = dynblock_ents_handles (num_ents, ents, &err);
+  if (err)
+    return NULL;
+  dynblock_require_class (dwg, "BLOCKMOVEACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKMOVEACTION, "Move", elname,
+                         sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKMOVEACTION);
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 2, num_ents,
+                          hdls, display_pt);
+    dynblock_set_delta_conns (dwg, _obj->conn_pts, is_1pt, param_id, which_pt);
+    _obj->distance_multiplier = 1.0;
+    _obj->angle_offset = 0.0;
+    _obj->action_xy_type = 0;
+    action = _obj;
+  }
+  free (hdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+EXPORT Dwg_Object_BLOCKVISIBILITYPARAMETER *
+dwg_add_BLOCKVISIBILITYPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                                  const char *restrict name,
+                                  const dwg_point_3d *restrict pt)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKVISIBILITYPARAMETER *param;
+  Dwg_Object_BLOCKVISIBILITYGRIP *grip;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id, grip_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (pt);
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKVISIBILITYPARAMETER");
+  dynblock_require_class (dwg, "BLOCKVISIBILITYGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKVISIBILITYPARAMETER,
+                         "Visibility State", elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKVISIBILITYPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    _obj->def_pt.x = pt->x;
+    _obj->def_pt.y = pt->y;
+    _obj->def_pt.z = pt->z;
+    _obj->is_initialized = 1;
+    _obj->blockvisi_name = dwg_add_u8_input (dwg, name);
+    _obj->blockvisi_desc = dwg_add_u8_input (dwg, "");
+    _obj->cur_state = 0;
+    param = _obj;
+  }
+  {
+    API_ADD_OBJECT (BLOCKVISIBILITYGRIP);
+    grip_id = dynblock_init_grip (dwg, obj, _obj, graph, "Grip", pt);
+    grip = _obj;
+  }
+  param->next_nodeid = grip_id;
+  // AutoCAD adds the grip -> parameter edge before the comps
+  if (dynblock_add_edge_ids (graph, grip_id, param_id, 1) < 0
+      || dynblock_add_grip_comps (dwg, graph, grip, param_id, "UpdatedX",
+                                  "UpdatedY"))
+    return NULL;
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT int
+dwg_add_BLOCKVISIBILITYPARAMETER_state (
+    Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict param,
+    const char *restrict state_name, const unsigned num_ents,
+    const Dwg_Object **restrict ents)
+{
+  int err;
+  Dwg_Object *obj = dwg_obj_generic_to_object (param, &err);
+  Dwg_Data *dwg = obj && !err ? obj->parent : NULL;
+  Dwg_Object_EVALUATION_GRAPH *graph
+      = dwg ? dynblock_element_graph (dwg, obj) : NULL;
+  Dwg_BLOCKVISIBILITYPARAMETER_state *states, *state;
+  if (!graph || obj->fixedtype != DWG_TYPE_BLOCKVISIBILITYPARAMETER)
+    {
+      LOG_ERROR ("Invalid BLOCKVISIBILITYPARAMETER");
+      return DWG_ERR_INVALIDTYPE;
+    }
+  for (BITCODE_BL i = 0; i < param->num_states; i++)
+    if (param->states[i].name && bit_eq_T (param->states[i].name, state_name))
+      {
+        LOG_ERROR ("Visibility state %s already exists", state_name);
+        return DWG_ERR_INVALIDTYPE;
+      }
+  for (unsigned i = 0; i < num_ents; i++)
+    if (!ents[i] || ents[i]->supertype != DWG_SUPERTYPE_ENTITY)
+      {
+        LOG_ERROR ("Invalid visibility state entity [%u]", i);
+        return DWG_ERR_INVALIDTYPE;
+      }
+  states = (Dwg_BLOCKVISIBILITYPARAMETER_state *)realloc (
+      param->states,
+      (param->num_states + 1) * sizeof (Dwg_BLOCKVISIBILITYPARAMETER_state));
+  if (!states)
+    return DWG_ERR_OUTOFMEM;
+  param->states = states;
+  state = &states[param->num_states];
+  memset (state, 0, sizeof (Dwg_BLOCKVISIBILITYPARAMETER_state));
+  state->parent = param;
+  state->name = dwg_add_u8_input (dwg, state_name);
+  if (num_ents)
+    {
+      state->blocks = (BITCODE_H *)calloc (num_ents, sizeof (BITCODE_H));
+      if (!state->blocks)
+        return DWG_ERR_OUTOFMEM;
+      state->num_blocks = num_ents;
+      for (unsigned i = 0; i < num_ents; i++)
+        state->blocks[i]
+            = dwg_add_handleref (dwg, 4, ents[i]->handle.value, NULL);
+    }
+  param->num_states++;
+  dynblock_finish (dwg, graph);
+  return 0;
+}
+
+EXPORT int
+dwg_set_BLOCKVISIBILITYPARAMETER_current (
+    Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict param,
+    const char *restrict state_name)
+{
+  int err;
+  Dwg_Object *obj = dwg_obj_generic_to_object (param, &err);
+  Dwg_Data *dwg = obj && !err ? obj->parent : NULL;
+  Dwg_Object_EVALUATION_GRAPH *graph
+      = dwg ? dynblock_element_graph (dwg, obj) : NULL;
+  if (!graph)
+    return DWG_ERR_INVALIDTYPE;
+  for (BITCODE_BL i = 0; i < param->num_states; i++)
+    if (param->states[i].name && bit_eq_T (param->states[i].name, state_name))
+      {
+        param->cur_state = (BITCODE_B)i;
+        dynblock_finish (dwg, graph);
+        return 0;
+      }
+  LOG_ERROR ("Visibility state %s not found", state_name);
+  return DWG_ERR_INVALIDTYPE;
+}
+
+/* The 2pt parameter fields def_basept, def_endpt and the 4 empty
+   prop_states. Returns 0 or DWG_ERR_OUTOFMEM. */
+static int
+dynblock_set_2pt (void *restrict _param, const dwg_point_3d *restrict base_pt,
+                  const dwg_point_3d *restrict end_pt)
+{
+  Dynblock_2PtParameter *param = (Dynblock_2PtParameter *)_param;
+  param->def_basept.x = base_pt->x;
+  param->def_basept.y = base_pt->y;
+  param->def_basept.z = base_pt->z;
+  param->def_endpt.x = end_pt->x;
+  param->def_endpt.y = end_pt->y;
+  param->def_endpt.z = end_pt->z;
+  param->prop_states = (BITCODE_BL *)calloc (4, sizeof (BITCODE_BL));
+  return param->prop_states ? 0 : DWG_ERR_OUTOFMEM;
+}
+
+EXPORT Dwg_Object_BLOCKROTATIONPARAMETER *
+dwg_add_BLOCKROTATIONPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                                const char *restrict name,
+                                const dwg_point_3d *restrict base_pt,
+                                const dwg_point_3d *restrict end_pt,
+                                const double angle)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKROTATIONPARAMETER *param;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id, grip_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (base_pt);
+  ADD_CHECK_3DPOINT (end_pt);
+  ADD_CHECK_DOUBLE (angle);
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKROTATIONPARAMETER");
+  dynblock_require_class (dwg, "BLOCKROTATIONGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKROTATIONPARAMETER,
+                         "Rotation", elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKROTATIONPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    if (dynblock_set_2pt (_obj, base_pt, end_pt))
+      return NULL;
+    _obj->def_base_angle_pt.x = end_pt->x;
+    _obj->def_base_angle_pt.y = end_pt->y;
+    _obj->def_base_angle_pt.z = end_pt->z;
+    _obj->angle_name = dwg_add_u8_input (dwg, name);
+    _obj->angle_desc = dwg_add_u8_input (dwg, "");
+    _obj->angle = angle;
+    // as AutoCAD: flags 3 with the range 0 - 2pi
+    _obj->angle_value_set.desc = dwg_add_u8_input (dwg, "");
+    _obj->angle_value_set.flags = 3;
+    _obj->angle_value_set.minimum = 0.0;
+    _obj->angle_value_set.maximum = 2.0 * M_PI;
+    param = _obj;
+  }
+  {
+    API_ADD_OBJECT (BLOCKROTATIONGRIP);
+    grip_id = dynblock_init_grip (dwg, obj, _obj, graph, "Grip", end_pt);
+    _obj->bg_insert_cycling = 1;
+    if (dynblock_add_grip_comps (dwg, graph, _obj, param_id, "UpdatedEndX",
+                                 "UpdatedEndY"))
+      return NULL;
+  }
+  if (dynblock_add_edge_ids (graph, grip_id, param_id, 2) < 0)
+    return NULL;
+  param->prop_states[1] = grip_id;
+  dynblock_set_prop (dwg, &param->prop3, grip_id, "DisplacementX");
+  dynblock_set_prop (dwg, &param->prop4, grip_id, "DisplacementY");
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT Dwg_Object_BLOCKFLIPPARAMETER *
+dwg_add_BLOCKFLIPPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                            const char *restrict name,
+                            const dwg_point_3d *restrict base_pt,
+                            const dwg_point_3d *restrict end_pt,
+                            const dwg_point_3d *restrict label_pt,
+                            const char *restrict base_state_label,
+                            const char *restrict flipped_state_label)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKFLIPPARAMETER *param;
+  Dwg_Object_BLOCKFLIPGRIP *grip;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id, grip_id, flip_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (base_pt);
+  ADD_CHECK_3DPOINT (end_pt);
+  ADD_CHECK_3DPOINT (label_pt);
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKFLIPPARAMETER");
+  dynblock_require_class (dwg, "BLOCKFLIPGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKFLIPPARAMETER, "Flip",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKFLIPPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    if (dynblock_set_2pt (_obj, base_pt, end_pt))
+      return NULL;
+    _obj->flip_label = dwg_add_u8_input (dwg, name);
+    _obj->flip_label_desc = dwg_add_u8_input (dwg, "");
+    _obj->base_state_label = dwg_add_u8_input (dwg, base_state_label);
+    _obj->flipped_state_label = dwg_add_u8_input (dwg, flipped_state_label);
+    _obj->def_label_pt.x = label_pt->x;
+    _obj->def_label_pt.y = label_pt->y;
+    _obj->def_label_pt.z = label_pt->z;
+    _obj->updated_flip_name = dwg_add_u8_input (dwg, "UpdatedFlip");
+    param = _obj;
+  }
+  {
+    API_ADD_OBJECT (BLOCKFLIPGRIP);
+    grip_id = dynblock_init_grip (dwg, obj, _obj, graph, "Grip", base_pt);
+    _obj->orientation.x = end_pt->x - base_pt->x;
+    _obj->orientation.y = end_pt->y - base_pt->y;
+    _obj->orientation.z = end_pt->z - base_pt->z;
+    grip = _obj;
+  }
+  // AutoCAD adds the comps Flip, BaseX, BaseY, but the edges BaseX, BaseY,
+  // Flip, then grip -> parameter
+  flip_id = dynblock_new_gripcomp (dwg, graph, param_id, "UpdatedFlip");
+  grip->combined_state = flip_id;
+  grip->bg_bl91 = dynblock_new_gripcomp (dwg, graph, param_id, "UpdatedBaseX");
+  grip->bg_bl92 = dynblock_new_gripcomp (dwg, graph, param_id, "UpdatedBaseY");
+  if (dynblock_add_edge_ids (graph, param_id, grip->bg_bl91, 1) < 0
+      || dynblock_add_edge_ids (graph, param_id, grip->bg_bl92, 1) < 0
+      || dynblock_add_edge_ids (graph, param_id, flip_id, 1) < 0
+      || dynblock_add_edge_ids (graph, grip_id, param_id, 1) < 0)
+    return NULL;
+  param->prop_states[0] = grip_id;
+  param->updated_flip_code = grip_id;
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT Dwg_Object_BLOCKALIGNMENTPARAMETER *
+dwg_add_BLOCKALIGNMENTPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                                 const char *restrict name,
+                                 const dwg_point_3d *restrict base_pt,
+                                 const dwg_point_3d *restrict end_pt,
+                                 const int perpendicular)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKALIGNMENTPARAMETER *param;
+  Dwg_Object_BLOCKALIGNMENTGRIP *grip;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id, grip_id;
+
+  ADD_CHECK_3DPOINT (base_pt);
+  ADD_CHECK_3DPOINT (end_pt);
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKALIGNMENTPARAMETER");
+  dynblock_require_class (dwg, "BLOCKALIGNMENTGRIP");
+  {
+    API_ADD_OBJECT (BLOCKALIGNMENTPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, name);
+    if (dynblock_set_2pt (_obj, base_pt, end_pt))
+      return NULL;
+    _obj->align_perpendicular = perpendicular ? 1 : 0;
+    param = _obj;
+  }
+  {
+    API_ADD_OBJECT (BLOCKALIGNMENTGRIP);
+    grip_id = dynblock_init_grip (dwg, obj, _obj, graph, "Grip", base_pt);
+    _obj->bg_insert_cycling = 1;
+    _obj->orientation.x = end_pt->x - base_pt->x;
+    _obj->orientation.y = end_pt->y - base_pt->y;
+    _obj->orientation.z = end_pt->z - base_pt->z;
+    grip = _obj;
+  }
+  param->prop_states[0] = grip_id;
+  // AutoCAD adds the grip -> parameter edge before the comps
+  if (dynblock_add_edge_ids (graph, grip_id, param_id, 1) < 0
+      || dynblock_add_grip_comps (dwg, graph, grip, param_id, "UpdatedBaseX",
+                                  "UpdatedBaseY"))
+    return NULL;
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT Dwg_Object_BLOCKBASEPOINTPARAMETER *
+dwg_add_BLOCKBASEPOINTPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                                 const dwg_point_3d *restrict pt)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKBASEPOINTPARAMETER *param;
+  Dwg_Data *dwg;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (pt);
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKBASEPOINTPARAMETER");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKBASEPOINTPARAMETER,
+                         "Base Point", elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKBASEPOINTPARAMETER);
+    dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    _obj->def_pt.x = _obj->pt.x = _obj->base_pt.x = pt->x;
+    _obj->def_pt.y = _obj->pt.y = _obj->base_pt.y = pt->y;
+    _obj->def_pt.z = _obj->pt.z = _obj->base_pt.z = pt->z;
+    _obj->next_nodeid = 0; // no grip
+    param = _obj;
+  }
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+/* The checked parameter of a flip, rotate or scale action, of the type
+   (or any 2pt parameter with DWG_TYPE_UNUSED). NULL on error. */
+static Dwg_Object_EVALUATION_GRAPH *
+dynblock_action_param_type (const Dwg_Object *restrict param,
+                            const Dwg_Object_Type type,
+                            BITCODE_BL *restrict param_id)
+{
+  if (type != DWG_TYPE_UNUSED && param->fixedtype != type)
+    {
+      LOG_ERROR ("Invalid action parameter %s", param->name);
+      return NULL;
+    }
+  return dynblock_action_param (param, DYNBLOCK_PARAM2PT, param_id);
+}
+
+/* The AcDbBlockActionWithBasePt fields of a rotate or scale action on
+   the parameter param_id with def_basept: the UpdatedBaseX/Y connections,
+   dependent on the parameter base point, offset 0. */
+static void
+dynblock_set_withbasept (Dwg_Data *restrict dwg,
+                         Dwg_BLOCKACTION_connectionpts *restrict conn_pts,
+                         BITCODE_B *restrict dependent,
+                         BITCODE_3BD *restrict base_pt,
+                         const BITCODE_BL param_id,
+                         const BITCODE_3BD *restrict def_basept)
+{
+  conn_pts[0].code = param_id;
+  conn_pts[0].name = dwg_add_u8_input (dwg, "UpdatedBaseX");
+  conn_pts[1].code = param_id;
+  conn_pts[1].name = dwg_add_u8_input (dwg, "UpdatedBaseY");
+  *dependent = 1;
+  *base_pt = *def_basept;
+}
+
+EXPORT Dwg_Object_BLOCKROTATEACTION *
+dwg_add_BLOCKROTATEACTION (const Dwg_Object *restrict param,
+                           const unsigned num_ents,
+                           const Dwg_Object **restrict ents,
+                           const dwg_point_3d *restrict display_pt)
+{
+  Dwg_Data *dwg = param->parent;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKROTATEACTION *action;
+  BITCODE_3BD def_basept;
+  BITCODE_RLL *hdls;
+  BITCODE_BL param_id;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_3DPOINT (display_pt);
+  graph = dynblock_action_param_type (param, DWG_TYPE_BLOCKROTATIONPARAMETER,
+                                      &param_id);
+  if (!graph)
+    return NULL;
+  def_basept = param->tio.object->tio.BLOCKROTATIONPARAMETER->def_basept;
+  hdls = dynblock_ents_handles (num_ents, ents, &err);
+  if (err)
+    return NULL;
+  dynblock_require_class (dwg, "BLOCKROTATEACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKROTATEACTION, "Rotate",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKROTATEACTION);
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 3, num_ents,
+                          hdls, display_pt);
+    dynblock_set_withbasept (dwg, _obj->conn_pts, &_obj->dependent,
+                             &_obj->base_pt, param_id, &def_basept);
+    _obj->conn_pts[2].code = param_id;
+    _obj->conn_pts[2].name = dwg_add_u8_input (dwg, "AngleDelta");
+    action = _obj;
+  }
+  free (hdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+EXPORT Dwg_Object_BLOCKSCALEACTION *
+dwg_add_BLOCKSCALEACTION (const Dwg_Object *restrict param,
+                          const unsigned num_ents,
+                          const Dwg_Object **restrict ents,
+                          const dwg_point_3d *restrict display_pt)
+{
+  static const char *const names[] = { "Scale", "XScale", "YScale" };
+  Dwg_Data *dwg = param->parent;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKSCALEACTION *action;
+  BITCODE_3BD def_basept;
+  BITCODE_RLL *hdls;
+  BITCODE_BL param_id;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_3DPOINT (display_pt);
+  if (param->fixedtype != DWG_TYPE_BLOCKLINEARPARAMETER
+      && param->fixedtype != DWG_TYPE_BLOCKPOLARPARAMETER
+      && param->fixedtype != DWG_TYPE_BLOCKXYPARAMETER)
+    {
+      LOG_ERROR ("Invalid BLOCKSCALEACTION parameter %s", param->name);
+      return NULL;
+    }
+  graph = dynblock_action_param_type (param, DWG_TYPE_UNUSED, &param_id);
+  if (!graph)
+    return NULL;
+  def_basept
+      = ((Dynblock_2PtParameter *)param->tio.object->tio.BLOCKLINEARPARAMETER)
+            ->def_basept;
+  hdls = dynblock_ents_handles (num_ents, ents, &err);
+  if (err)
+    return NULL;
+  dynblock_require_class (dwg, "BLOCKSCALEACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKSCALEACTION, "Scale",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKSCALEACTION);
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 5, num_ents,
+                          hdls, display_pt);
+    dynblock_set_withbasept (dwg, _obj->conn_pts, &_obj->dependent,
+                             &_obj->base_pt, param_id, &def_basept);
+    for (int i = 0; i < 3; i++)
+      {
+        _obj->conn_pts[2 + i].code = param_id;
+        _obj->conn_pts[2 + i].name = dwg_add_u8_input (dwg, names[i]);
+      }
+    _obj->scale_type = 0;
+    action = _obj;
+  }
+  free (hdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+EXPORT Dwg_Object_BLOCKFLIPACTION *
+dwg_add_BLOCKFLIPACTION (const Dwg_Object *restrict param,
+                         const unsigned num_ents,
+                         const Dwg_Object **restrict ents,
+                         const dwg_point_3d *restrict display_pt)
+{
+  static const char *const names[]
+      = { "Flip", "UpdatedFlip", "UpdatedBase", "UpdatedEnd" };
+  Dwg_Data *dwg = param->parent;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKFLIPACTION *action;
+  BITCODE_RLL *hdls;
+  BITCODE_BL param_id;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_3DPOINT (display_pt);
+  graph = dynblock_action_param_type (param, DWG_TYPE_BLOCKFLIPPARAMETER,
+                                      &param_id);
+  if (!graph)
+    return NULL;
+  hdls = dynblock_ents_handles (num_ents, ents, &err);
+  if (err)
+    return NULL;
+  dynblock_require_class (dwg, "BLOCKFLIPACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKFLIPACTION, "Flip", elname,
+                         sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKFLIPACTION);
+    // with the action -> action and -> base point edges of the selection
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 4, num_ents,
+                          hdls, display_pt);
+    for (int i = 0; i < 4; i++)
+      {
+        _obj->conn_pts[i].code = param_id;
+        _obj->conn_pts[i].name = dwg_add_u8_input (dwg, names[i]);
+      }
+    action = _obj;
+  }
+  free (hdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+/* Adds a grip without own fields (BLOCKPOLARGRIP or BLOCKXYGRIP) of the
+   2pt parameter param_id at location, its 2 comps xprop, yprop, and the
+   grip -> parameter edge (2 connections). Returns the grip expr id or 0. */
+static BITCODE_BL
+dynblock_add_2ptgrip (Dwg_Data *restrict dwg,
+                      Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                      const Dwg_Object_Type type, const BITCODE_BL param_id,
+                      const char *restrict name,
+                      const dwg_point_3d *restrict location,
+                      const char *restrict xprop, const char *restrict yprop)
+{
+  BITCODE_BL id;
+  void *grip;
+  if (type == DWG_TYPE_BLOCKPOLARGRIP)
+    {
+      API_ADD_OBJECT (BLOCKPOLARGRIP);
+      id = dynblock_init_grip (dwg, obj, _obj, graph, name, location);
+      grip = _obj;
+    }
+  else
+    {
+      API_ADD_OBJECT (BLOCKXYGRIP);
+      id = dynblock_init_grip (dwg, obj, _obj, graph, name, location);
+      grip = _obj;
+    }
+  if (dynblock_add_grip_comps (dwg, graph, grip, param_id, xprop, yprop)
+      || dynblock_add_edge_ids (graph, id, param_id, 2) < 0)
+    return 0;
+  return id;
+}
+
+/* The grips of a polar or XY parameter (grip type), as for the linear
+   parameter: num_grips 1 adds the end grip (prop_states[1], prop3/prop4
+   with the connections xconn/yconn, comps UpdatedEndX/Y), 2 also the base
+   grip (prop_states[0], prop1/prop2, comps UpdatedBaseX/Y). Returns 0 or
+   an error. */
+static int
+dynblock_add_2pt_grips (Dwg_Data *restrict dwg,
+                        Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                        void *restrict _param, const Dwg_Object_Type type,
+                        const BITCODE_BL param_id, const int num_grips,
+                        const char *restrict xconn, const char *restrict yconn)
+{
+  Dynblock_2PtParameter *param = (Dynblock_2PtParameter *)_param;
+  const dwg_point_3d base_pt
+      = { param->def_basept.x, param->def_basept.y, param->def_basept.z };
+  const dwg_point_3d end_pt
+      = { param->def_endpt.x, param->def_endpt.y, param->def_endpt.z };
+  if (num_grips >= 1)
+    {
+      const BITCODE_BL grip_id
+          = dynblock_add_2ptgrip (dwg, graph, type, param_id, "End Grip",
+                                  &end_pt, "UpdatedEndX", "UpdatedEndY");
+      if (!grip_id)
+        return DWG_ERR_OUTOFMEM;
+      param->prop_states[1] = grip_id;
+      dynblock_set_prop (dwg, &param->prop3, grip_id, xconn);
+      dynblock_set_prop (dwg, &param->prop4, grip_id, yconn);
+    }
+  if (num_grips == 2)
+    {
+      const BITCODE_BL grip_id
+          = dynblock_add_2ptgrip (dwg, graph, type, param_id, "Base Grip",
+                                  &base_pt, "UpdatedBaseX", "UpdatedBaseY");
+      if (!grip_id)
+        return DWG_ERR_OUTOFMEM;
+      param->prop_states[0] = grip_id;
+      dynblock_set_prop (dwg, &param->prop1, grip_id, xconn);
+      dynblock_set_prop (dwg, &param->prop2, grip_id, yconn);
+    }
+  return 0;
+}
+
+EXPORT Dwg_Object_BLOCKPOINTPARAMETER *
+dwg_add_BLOCKPOINTPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                             const char *restrict name,
+                             const dwg_point_3d *restrict pt,
+                             const dwg_point_3d *restrict label_pt)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKPOINTPARAMETER *param;
+  Dwg_Object_BLOCKXYGRIP *grip;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id, grip_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (pt);
+  ADD_CHECK_3DPOINT (label_pt);
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKPOINTPARAMETER");
+  dynblock_require_class (dwg, "BLOCKXYGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKPOINTPARAMETER, "Point",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKPOINTPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    _obj->def_pt.x = pt->x;
+    _obj->def_pt.y = pt->y;
+    _obj->def_pt.z = pt->z;
+    _obj->position_name = dwg_add_u8_input (dwg, name);
+    _obj->position_desc = dwg_add_u8_input (dwg, "");
+    _obj->def_label_pt.x = label_pt->x;
+    _obj->def_label_pt.y = label_pt->y;
+    _obj->def_label_pt.z = label_pt->z;
+    param = _obj;
+  }
+  {
+    API_ADD_OBJECT (BLOCKXYGRIP);
+    grip_id = dynblock_init_grip (dwg, obj, _obj, graph, "Grip", pt);
+    grip = _obj;
+  }
+  param->next_nodeid = grip_id;
+  dynblock_set_prop (dwg, &param->prop1, grip_id, "DisplacementX");
+  dynblock_set_prop (dwg, &param->prop2, grip_id, "DisplacementY");
+  // the comp edges before the grip -> parameter edge, as AutoCAD
+  if (dynblock_add_grip_comps (dwg, graph, grip, param_id, "UpdatedX",
+                               "UpdatedY")
+      || dynblock_add_edge_ids (graph, grip_id, param_id, 2) < 0)
+    return NULL;
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT Dwg_Object_BLOCKXYPARAMETER *
+dwg_add_BLOCKXYPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                          const char *restrict x_name,
+                          const char *restrict y_name,
+                          const dwg_point_3d *restrict base_pt,
+                          const dwg_point_3d *restrict end_pt,
+                          const int num_grips)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKXYPARAMETER *param;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (base_pt);
+  ADD_CHECK_3DPOINT (end_pt);
+  if (num_grips < 0 || num_grips > 2)
+    {
+      LOG_ERROR ("Invalid BLOCKXYPARAMETER num_grips %d", num_grips);
+      return NULL;
+    }
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKXYPARAMETER");
+  if (num_grips)
+    dynblock_require_class (dwg, "BLOCKXYGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKXYPARAMETER, "XY", elname,
+                         sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKXYPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    if (dynblock_set_2pt (_obj, base_pt, end_pt))
+      return NULL;
+    _obj->x_label = dwg_add_u8_input (dwg, x_name);
+    _obj->x_label_desc = dwg_add_u8_input (dwg, "");
+    _obj->y_label = dwg_add_u8_input (dwg, y_name);
+    _obj->y_label_desc = dwg_add_u8_input (dwg, "");
+    _obj->x_value_set.desc = dwg_add_u8_input (dwg, "");
+    _obj->y_value_set.desc = dwg_add_u8_input (dwg, "");
+    param = _obj;
+  }
+  if (dynblock_add_2pt_grips (dwg, graph, param, DWG_TYPE_BLOCKXYGRIP,
+                              param_id, num_grips, "DisplacementX",
+                              "DisplacementY"))
+    return NULL;
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+EXPORT Dwg_Object_BLOCKPOLARPARAMETER *
+dwg_add_BLOCKPOLARPARAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                             const char *restrict distance_name,
+                             const char *restrict angle_name,
+                             const dwg_point_3d *restrict base_pt,
+                             const dwg_point_3d *restrict end_pt,
+                             const double label_offset, const int num_grips)
+{
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKPOLARPARAMETER *param;
+  Dwg_Data *dwg;
+  BITCODE_BL param_id;
+  char elname[80];
+
+  ADD_CHECK_3DPOINT (base_pt);
+  ADD_CHECK_3DPOINT (end_pt);
+  ADD_CHECK_DOUBLE (label_offset);
+  if (num_grips < 0 || num_grips > 2)
+    {
+      LOG_ERROR ("Invalid BLOCKPOLARPARAMETER num_grips %d", num_grips);
+      return NULL;
+    }
+  graph = dwg_add_dynblock (blkhdr);
+  if (!graph)
+    return NULL;
+  dwg = graph->parent->dwg;
+  dynblock_require_class (dwg, "BLOCKPOLARPARAMETER");
+  if (num_grips)
+    dynblock_require_class (dwg, "BLOCKPOLARGRIP");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKPOLARPARAMETER, "Polar",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKPOLARPARAMETER);
+    param_id = dynblock_init_parameter (dwg, obj, _obj, graph, elname);
+    if (dynblock_set_2pt (_obj, base_pt, end_pt))
+      return NULL;
+    _obj->distance_name = dwg_add_u8_input (dwg, distance_name);
+    _obj->distance_desc = dwg_add_u8_input (dwg, "");
+    _obj->angle_name = dwg_add_u8_input (dwg, angle_name);
+    _obj->angle_desc = dwg_add_u8_input (dwg, "");
+    _obj->offset = label_offset;
+    _obj->distance_value_set.desc = dwg_add_u8_input (dwg, "");
+    _obj->angle_value_set.desc = dwg_add_u8_input (dwg, "");
+    param = _obj;
+  }
+  // the polar grip connections are UpdatedX/Y, not DisplacementX/Y
+  if (dynblock_add_2pt_grips (dwg, graph, param, DWG_TYPE_BLOCKPOLARGRIP,
+                              param_id, num_grips, "UpdatedX", "UpdatedY"))
+    return NULL;
+  dynblock_finish (dwg, graph);
+  return param;
+}
+
+/* The polar stretch selection inside the frame: hdls (DXF 74, 332/75/76)
+   the entities of the selection set with their point indices inside it
+   (see dynblock_stretch_vertices). */
+static void
+dynblock_polarstretch_select (
+    Dwg_Data *restrict dwg,
+    Dwg_Object_BLOCKPOLARSTRETCHACTION *restrict action, const unsigned num,
+    const BITCODE_RLL *restrict hdls)
+{
+  double frame[4];
+  frame[0] = MIN (action->pts[0].x, action->pts[1].x);
+  frame[1] = MIN (action->pts[0].y, action->pts[1].y);
+  frame[2] = MAX (action->pts[0].x, action->pts[1].x);
+  frame[3] = MAX (action->pts[0].y, action->pts[1].y);
+  if (!num)
+    return;
+  action->hdls = (Dwg_BLOCKPOLARSTRETCHACTION_handles *)calloc (
+      num, sizeof (Dwg_BLOCKPOLARSTRETCHACTION_handles));
+  if (!action->hdls)
+    return;
+  for (unsigned i = 0; i < num; i++)
+    {
+      const Dwg_Object *o = dwg_resolve_handle (dwg, hdls[i]);
+      BITCODE_BL *idx;
+      unsigned n;
+      if (!o || o->supertype != DWG_SUPERTYPE_ENTITY)
+        continue;
+      n = dynblock_stretch_vertices (dwg, o, frame, &idx);
+      if (n)
+        {
+          Dwg_BLOCKPOLARSTRETCHACTION_handles *h
+              = &action->hdls[action->num_hdls++];
+          h->parent = action;
+          h->hdl = dwg_add_handleref (dwg, 4, hdls[i], NULL);
+          h->num_indexes = n;
+          h->indexes = idx;
+        }
+    }
+}
+
+EXPORT Dwg_Object_BLOCKPOLARSTRETCHACTION *
+dwg_add_BLOCKPOLARSTRETCHACTION (const Dwg_Object *restrict param,
+                                 const dwg_point_2d *restrict frame_pt1,
+                                 const dwg_point_2d *restrict frame_pt2,
+                                 const unsigned num_ents,
+                                 const Dwg_Object **restrict ents,
+                                 const unsigned num_rotate_ents,
+                                 const Dwg_Object **restrict rotate_ents,
+                                 const dwg_point_3d *restrict display_pt)
+{
+  static const char *const conns[6] = { "EndXDelta",   "EndYDelta",
+                                        "Base",        "End",
+                                        "UpdatedBase", "UpdatedEnd" };
+  Dwg_Data *dwg = param->parent;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKPOLARSTRETCHACTION *action;
+  BITCODE_RLL *hdls, *rhdls;
+  BITCODE_BL param_id;
+  unsigned num;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_2DPOINT (frame_pt1);
+  ADD_CHECK_2DPOINT (frame_pt2);
+  ADD_CHECK_3DPOINT (display_pt);
+  if (param->fixedtype != DWG_TYPE_BLOCKPOLARPARAMETER)
+    {
+      LOG_ERROR ("Invalid BLOCKPOLARSTRETCHACTION parameter %s", param->name);
+      return NULL;
+    }
+  graph = dynblock_action_param (param, DYNBLOCK_PARAM2PT, &param_id);
+  if (!graph)
+    return NULL;
+  rhdls = dynblock_ents_handles (num_rotate_ents, rotate_ents, &err);
+  if (err)
+    return NULL;
+  // the selection set (deps): ents, then the rotate-only entities not in it
+  hdls = (BITCODE_RLL *)malloc ((num_ents + num_rotate_ents + 1)
+                                * sizeof (BITCODE_RLL));
+  if (!hdls)
+    {
+      free (rhdls);
+      return NULL;
+    }
+  for (num = 0; num < num_ents; num++)
+    {
+      if (!ents[num])
+        {
+          LOG_ERROR ("Empty selection set object [%u]", num);
+          free (hdls);
+          free (rhdls);
+          return NULL;
+        }
+      hdls[num] = ents[num]->handle.value;
+    }
+  for (unsigned i = 0; i < num_rotate_ents; i++)
+    {
+      unsigned j;
+      for (j = 0; j < num_ents; j++)
+        if (hdls[j] == rhdls[i])
+          break;
+      if (j == num_ents)
+        hdls[num++] = rhdls[i];
+    }
+  dynblock_require_class (dwg, "BLOCKPOLARSTRETCHACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKPOLARSTRETCHACTION,
+                         "Polar Stretch", elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKPOLARSTRETCHACTION);
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 6, num,
+                          hdls, display_pt);
+    for (unsigned i = 0; i < 6; i++)
+      {
+        _obj->conn_pts[i].code = param_id;
+        _obj->conn_pts[i].name = dwg_add_u8_input (dwg, conns[i]);
+      }
+    _obj->pts = (BITCODE_2RD *)calloc (2, sizeof (BITCODE_2RD));
+    if (_obj->pts)
+      {
+        _obj->num_pts = 2;
+        _obj->pts[0].x = frame_pt1->x;
+        _obj->pts[0].y = frame_pt1->y;
+        _obj->pts[1].x = frame_pt2->x;
+        _obj->pts[1].y = frame_pt2->y;
+      }
+    if (num_rotate_ents)
+      {
+        _obj->rotate_hdls
+            = (BITCODE_H *)calloc (num_rotate_ents, sizeof (BITCODE_H));
+        if (_obj->rotate_hdls)
+          {
+            _obj->num_rotate_hdls = num_rotate_ents;
+            for (unsigned i = 0; i < num_rotate_ents; i++)
+              _obj->rotate_hdls[i]
+                  = dwg_add_handleref (dwg, 4, rhdls[i], NULL);
+          }
+      }
+    _obj->bl78 = 0;
+    _obj->distance_multiplier = 1.0;
+    _obj->angle_offset = 0.0;
+    _obj->bl77 = 0;
+    action = _obj;
+  }
+  if (action->pts)
+    dynblock_polarstretch_select (dwg, action, num, hdls);
+  free (hdls);
+  free (rhdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+EXPORT Dwg_Object_BLOCKARRAYACTION *
+dwg_add_BLOCKARRAYACTION (const Dwg_Object *restrict param,
+                          const unsigned num_ents,
+                          const Dwg_Object **restrict ents,
+                          const double column_offset, const double row_offset,
+                          const dwg_point_3d *restrict display_pt)
+{
+  static const char *const conns[4]
+      = { "Base", "End", "UpdatedBase", "UpdatedEnd" };
+  Dwg_Data *dwg = param->parent;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKARRAYACTION *action;
+  BITCODE_RLL *hdls;
+  BITCODE_BL param_id;
+  char elname[80];
+  int err;
+
+  ADD_CHECK_DOUBLE (column_offset);
+  ADD_CHECK_DOUBLE (row_offset);
+  ADD_CHECK_3DPOINT (display_pt);
+  if (param->fixedtype != DWG_TYPE_BLOCKLINEARPARAMETER
+      && param->fixedtype != DWG_TYPE_BLOCKPOLARPARAMETER
+      && param->fixedtype != DWG_TYPE_BLOCKXYPARAMETER)
+    {
+      LOG_ERROR ("Invalid BLOCKARRAYACTION parameter %s", param->name);
+      return NULL;
+    }
+  graph = dynblock_action_param (param, DYNBLOCK_PARAM2PT, &param_id);
+  if (!graph)
+    return NULL;
+  hdls = dynblock_ents_handles (num_ents, ents, &err);
+  if (err)
+    return NULL;
+  dynblock_require_class (dwg, "BLOCKARRAYACTION");
+  dynblock_element_name (dwg, graph, DWG_TYPE_BLOCKARRAYACTION, "Array",
+                         elname, sizeof (elname));
+  {
+    API_ADD_OBJECT (BLOCKARRAYACTION);
+    dynblock_init_action (dwg, obj, _obj, graph, elname, param_id, 4, num_ents,
+                          hdls, display_pt);
+    for (unsigned i = 0; i < 4; i++)
+      {
+        _obj->conn_pts[i].code = param_id;
+        _obj->conn_pts[i].name = dwg_add_u8_input (dwg, conns[i]);
+      }
+    _obj->column_offset = column_offset;
+    _obj->row_offset = row_offset;
+    action = _obj;
+  }
+  free (hdls);
+  dynblock_finish (dwg, graph);
+  return action;
+}
+
+/* ------------------------------------------------------------------------
+   Dynamic block instances (dwg_set_INSERT_dynblock_visibility).
+
+   An INSERT with non-default values references an anonymous *U<n> block,
+   a clone of the definition entities (each with the AcDbBlockRepETag of
+   its definition entity) with the record xdata AcDbBlockRepBTag (1070 1,
+   1005 definition record), and has the xdict chain
+   AcDbBlockRepresentation -> {AcDbRepData -> BLOCKREPRESENTATION (70 1,
+   340 definition record), AppDataCache -> ACAD_ENHANCEDBLOCKDATA -> one
+   XRECORD per cached element, keyed by its expr id}.
+   ------------------------------------------------------------------------ */
+
+static int dwg_next_anonymous_num (Dwg_Data *restrict dwg,
+                                   const char *restrict prefix);
+
+/* A malloc'ed copy of size bytes of p, or NULL */
+static void *
+dynblock_dup (const void *restrict p, const size_t size)
+{
+  void *copy;
+  if (!p || !size)
+    return NULL;
+  copy = malloc (size);
+  if (copy)
+    memcpy (copy, p, size);
+  return copy;
+}
+
+/* The common entity properties of the clone dst of src, without sharing
+   any of its pointers. */
+static void
+dynblock_clone_props (Dwg_Data *restrict dwg, Dwg_Object_Entity *restrict dst,
+                      const Dwg_Object_Entity *restrict src)
+{
+  dst->layer = src->layer
+                   ? dwg_add_handleref (dwg, 5, src->layer->absolute_ref, NULL)
+                   : NULL;
+  dst->ltype = src->ltype
+                   ? dwg_add_handleref (dwg, 5, src->ltype->absolute_ref, NULL)
+                   : NULL;
+  dst->plotstyle
+      = src->plotstyle
+            ? dwg_add_handleref (dwg, 5, src->plotstyle->absolute_ref, NULL)
+            : NULL;
+  dst->material
+      = src->material
+            ? dwg_add_handleref (dwg, 5, src->material->absolute_ref, NULL)
+            : NULL;
+  dst->color = src->color;
+  dst->color.name = NULL;
+  dst->color.book_name = NULL;
+  dst->color.handle = NULL;
+  dst->color.flag &= ~(BITCODE_BS)0x43; // no names, no book handle
+  dst->ltype_scale = src->ltype_scale;
+  dst->ltype_flags = src->ltype_flags;
+  dst->plotstyle_flags = src->plotstyle_flags;
+  dst->material_flags = src->material_flags;
+  dst->shadow_flags = src->shadow_flags;
+  dst->isbylayerlt = src->isbylayerlt;
+  dst->linewt = src->linewt;
+  dst->invisible = src->invisible;
+}
+
+/* Appends the INSERT hdl to the BLKREFS (inserts) of blkhdr */
+static void
+dynblock_add_blkref (Dwg_Data *restrict dwg,
+                     Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                     const BITCODE_RLL hdl)
+{
+  BITCODE_H *inserts = (BITCODE_H *)realloc (
+      blkhdr->inserts, (blkhdr->num_inserts + 1) * sizeof (BITCODE_H));
+  if (!inserts)
+    {
+      LOG_ERROR ("Out of memory");
+      return;
+    }
+  blkhdr->inserts = inserts;
+  inserts[blkhdr->num_inserts++] = dwg_add_handleref (dwg, 4, hdl, NULL);
+  blkhdr->used = 1;
+}
+
+/* Removes the INSERT hdl from the BLKREFS (inserts) of blkhdr */
+static void
+dynblock_del_blkref (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                     const BITCODE_RLL hdl)
+{
+  for (BITCODE_BL i = 0; blkhdr->inserts && i < blkhdr->num_inserts; i++)
+    if (blkhdr->inserts[i] && blkhdr->inserts[i]->absolute_ref == hdl)
+      {
+        memmove (&blkhdr->inserts[i], &blkhdr->inserts[i + 1],
+                 (blkhdr->num_inserts - i - 1) * sizeof (BITCODE_H));
+        blkhdr->num_inserts--;
+        return;
+      }
+}
+
+/* Can the block entity be cloned into a *U block? */
+static bool
+dynblock_clonable (const Dwg_Object *restrict obj)
+{
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_LINE:
+    case DWG_TYPE_CIRCLE:
+    case DWG_TYPE_ARC:
+    case DWG_TYPE_POINT:
+    case DWG_TYPE_SOLID:
+    case DWG_TYPE_TRACE:
+    case DWG_TYPE__3DFACE:
+    case DWG_TYPE_ELLIPSE:
+    case DWG_TYPE_LWPOLYLINE:
+    case DWG_TYPE_TEXT:
+    case DWG_TYPE_SPLINE:
+      return true;
+    case DWG_TYPE_INSERT:
+      return !obj->tio.entity->tio.INSERT->has_attribs;
+    default:
+      return false;
+    }
+}
+
+/* Clones the entity srchdl of type (dynblock_clonable) into the block
+   blkhdr. Returns the new entity, or NULL. */
+static Dwg_Object_Entity *
+dynblock_clone_entity (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                       const BITCODE_RLL srchdl, const Dwg_Object_Type type)
+{
+  const Dwg_Object *src;
+  char *u8;
+  int isnew = 0;
+  switch (type)
+    {
+      /* a flat copy of the entity struct, then the deep copies */
+#define DYNBLOCK_CLONE(token, deep)                                           \
+  case DWG_TYPE_##token:                                                      \
+    {                                                                         \
+      API_ADD_ENTITY (token);                                                 \
+      src = dwg_resolve_handle (dwg, srchdl);                                 \
+      if (!src)                                                               \
+        return NULL;                                                          \
+      memcpy (_obj, src->tio.entity->tio.token, sizeof (Dwg_Entity_##token)); \
+      _obj->parent = obj->tio.entity;                                         \
+      dynblock_clone_props (dwg, obj->tio.entity, src->tio.entity);           \
+      deep;                                                                   \
+      return obj->tio.entity;                                                 \
+    }
+      DYNBLOCK_CLONE (LINE, (void)0)
+      DYNBLOCK_CLONE (CIRCLE, (void)0)
+      DYNBLOCK_CLONE (ARC, (void)0)
+      DYNBLOCK_CLONE (POINT, (void)0)
+      DYNBLOCK_CLONE (SOLID, (void)0)
+      DYNBLOCK_CLONE (TRACE, (void)0)
+      DYNBLOCK_CLONE (_3DFACE, (void)0)
+      DYNBLOCK_CLONE (ELLIPSE, (void)0)
+      DYNBLOCK_CLONE (LWPOLYLINE, {
+        _obj->points = (BITCODE_2RD *)dynblock_dup (
+            _obj->points, _obj->num_points * sizeof (BITCODE_2RD));
+        _obj->bulges = (BITCODE_BD *)dynblock_dup (
+            _obj->bulges, _obj->num_bulges * sizeof (BITCODE_BD));
+        _obj->vertexids = (BITCODE_BL *)dynblock_dup (
+            _obj->vertexids, _obj->num_vertexids * sizeof (BITCODE_BL));
+        _obj->widths = (Dwg_LWPOLYLINE_width *)dynblock_dup (
+            _obj->widths, _obj->num_widths * sizeof (Dwg_LWPOLYLINE_width));
+        if (!_obj->points)
+          _obj->num_points = 0;
+        if (!_obj->bulges)
+          _obj->num_bulges = 0;
+        if (!_obj->vertexids)
+          _obj->num_vertexids = 0;
+        if (!_obj->widths)
+          _obj->num_widths = 0;
+      })
+      DYNBLOCK_CLONE (TEXT, {
+        u8 = dwg_string_utf8 (_obj->text_value, &isnew);
+        _obj->text_value = dwg_add_u8_input (dwg, u8 ? u8 : "");
+        if (isnew)
+          free (u8);
+        if (_obj->style)
+          _obj->style
+              = dwg_add_handleref (dwg, 5, _obj->style->absolute_ref, NULL);
+      })
+      DYNBLOCK_CLONE (SPLINE, {
+        _obj->fit_pts = (BITCODE_3DPOINT *)dynblock_dup (
+            _obj->fit_pts, _obj->num_fit_pts * sizeof (BITCODE_3DPOINT));
+        _obj->knots = (BITCODE_BD *)dynblock_dup (
+            _obj->knots, _obj->num_knots * sizeof (BITCODE_BD));
+        _obj->ctrl_pts = (Dwg_SPLINE_control_point *)dynblock_dup (
+            _obj->ctrl_pts,
+            _obj->num_ctrl_pts * sizeof (Dwg_SPLINE_control_point));
+        if (!_obj->fit_pts)
+          _obj->num_fit_pts = 0;
+        if (!_obj->knots)
+          _obj->num_knots = 0;
+        if (!_obj->ctrl_pts)
+          _obj->num_ctrl_pts = 0;
+        for (BITCODE_BL i = 0; i < _obj->num_ctrl_pts; i++)
+          _obj->ctrl_pts[i].parent = _obj;
+      })
+      DYNBLOCK_CLONE (INSERT, {
+        // a nested block without attribs
+        Dwg_Object *nested
+            = _obj->block_header
+                  ? dwg_resolve_handle (dwg, _obj->block_header->absolute_ref)
+                  : NULL;
+        _obj->block_header
+            = nested ? dwg_add_handleref (dwg, 5, nested->handle.value, NULL)
+                     : NULL;
+        _obj->first_attrib = _obj->last_attrib = _obj->seqend = NULL;
+        _obj->attribs = NULL;
+        _obj->num_owned = 0;
+        _obj->block_name = NULL;
+        _obj->viewport = NULL;
+        if (nested && nested->fixedtype == DWG_TYPE_BLOCK_HEADER)
+          dynblock_add_blkref (dwg, nested->tio.object->tio.BLOCK_HEADER,
+                               obj->handle.value);
+      })
+#undef DYNBLOCK_CLONE
+    default:
+      LOG_ERROR ("Cannot clone a %s into a dynamic block representation",
+                 dwg_type_name (type));
+      return NULL;
+    }
+}
+
+/* The dynamic block record of a *U representation block, by its
+   AcDbBlockRepBTag xdata 1005, or 0. */
+static BITCODE_RLL
+dynblock_btag (Dwg_Data *restrict dwg, const Dwg_Object *restrict blkobj)
+{
+  const BITCODE_H appid
+      = dwg_find_tablehandle_silent (dwg, "AcDbBlockRepBTag", "APPID");
+  const Dwg_Object_Object *o = blkobj->tio.object;
+  if (!appid)
+    return 0;
+  for (BITCODE_BL i = 0; o->eed && i < o->num_eed; i++)
+    if (o->eed[i].size && o->eed[i].handle.value == appid->absolute_ref)
+      {
+        for (BITCODE_BL j = i; j < o->num_eed && (j == i || !o->eed[j].size);
+             j++)
+          if (o->eed[j].data && o->eed[j].data->code == 5)
+            return o->eed[j].data->u.eed_5.entity;
+        break;
+      }
+  return 0;
+}
+
+/* The first visibility parameter of a graph, or NULL. */
+static Dwg_Object_BLOCKVISIBILITYPARAMETER *
+dynblock_find_visibility (Dwg_Data *restrict dwg,
+                          const Dwg_Object_EVALUATION_GRAPH *restrict graph)
+{
+  for (BITCODE_BL i = 0; i < graph->num_nodes; i++)
+    {
+      const BITCODE_H ref = graph->nodes[i].evalexpr;
+      Dwg_Object *o = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+      if (o && o->fixedtype == DWG_TYPE_BLOCKVISIBILITYPARAMETER)
+        return o->tio.object->tio.BLOCKVISIBILITYPARAMETER;
+    }
+  return NULL;
+}
+
+/* The invisible flag of the definition entity hdl in the visibility state:
+   dflt if it is in no state. */
+static BITCODE_B
+dynblock_state_invisible (
+    const Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict vis,
+    const BITCODE_BL state, const BITCODE_RLL hdl, const BITCODE_B dflt)
+{
+  if (!dynblock_has_ref (vis->blocks, vis->num_blocks, hdl))
+    return dflt;
+  return dynblock_has_ref (vis->states[state].blocks,
+                           vis->states[state].num_blocks, hdl)
+             ? 0
+             : 1;
+}
+
+/* The malloc'ed handles of the entities of the block blkhdl, in the order
+   of their AcDbBlockRepETag ids (as dynblock_finish). */
+static BITCODE_RLL *
+dynblock_block_entities (Dwg_Data *restrict dwg, const BITCODE_RLL blkhdl,
+                         BITCODE_BL *restrict nump)
+{
+  Dwg_Object *blkobj = dwg_resolve_handle (dwg, blkhdl);
+  const Dwg_Object_BLOCK_HEADER *blkhdr = blkobj->tio.object->tio.BLOCK_HEADER;
+  BITCODE_RLL *hdls = NULL;
+  BITCODE_BL n = 0;
+  *nump = 0;
+  if (blkhdr->num_owned)
+    {
+      hdls = (BITCODE_RLL *)calloc (blkhdr->num_owned, sizeof (BITCODE_RLL));
+      for (BITCODE_BL i = 0; hdls && i < blkhdr->num_owned; i++)
+        {
+          Dwg_Object *ent = blkhdr->entities[i]
+                                ? dwg_resolve_handle (
+                                      dwg, blkhdr->entities[i]->absolute_ref)
+                                : NULL;
+          if (ent && ent->supertype == DWG_SUPERTYPE_ENTITY)
+            hdls[n++] = ent->handle.value;
+        }
+    }
+  else // decoded <r2004: no entities[], only the entity chain
+    for (Dwg_Object *ent = get_first_owned_entity (blkobj); ent;
+         ent = get_next_owned_entity (blkobj, ent))
+      {
+        BITCODE_RLL *h
+            = (BITCODE_RLL *)realloc (hdls, (n + 1) * sizeof (BITCODE_RLL));
+        if (!h)
+          break;
+        hdls = h;
+        hdls[n++] = ent->handle.value;
+      }
+  *nump = n;
+  return hdls;
+}
+
+/* A new DICTIONARY (280 1, 281 1) owned by owner, with owner as reactor
+   when reactor. */
+static Dwg_Object_DICTIONARY *
+dynblock_new_dict (Dwg_Data *restrict dwg, const BITCODE_RLL owner,
+                   const int reactor)
+{
+  int err;
+  Dwg_Object *o;
+  Dwg_Object_DICTIONARY *dict = dwg_add_DICTIONARY (dwg, NULL, NULL, 0);
+  if (!dict)
+    return NULL;
+  o = dwg_obj_generic_to_object (dict, &err);
+  o->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, owner, o);
+  if (reactor)
+    add_obj_reactor (o->tio.object, owner);
+  dict->is_hardowner = 1;
+  dict->cloning = 1;
+  return dict;
+}
+
+/* The ACAD_ENHANCEDBLOCKDATA class ids (the two leading 1071) of the
+   element types AutoCAD caches per instance. Not cached are the grip
+   location components, the linear, polar, rotation, visibility and XY
+   grips and the flip actions (as observed); the ids of the polar and XY
+   parameters, and the array and polar stretch actions are unknown. */
+static bool
+dynblock_cache_ids (const Dwg_Object_Type type, BITCODE_BL *restrict a,
+                    BITCODE_BL *restrict b)
+{
+  switch (type)
+    {
+    case DWG_TYPE_BLOCKLINEARPARAMETER:
+      *a = 18597260;
+      *b = 25303744;
+      return true;
+    case DWG_TYPE_BLOCKFLIPPARAMETER:
+      *a = 6887019;
+      *b = 9372877;
+      return true;
+    case DWG_TYPE_BLOCKFLIPGRIP:
+      *a = 575085;
+      *b = 763560;
+      return true;
+    case DWG_TYPE_BLOCKVISIBILITYPARAMETER:
+      *a = 135625452;
+      *b = 184556386;
+      return true;
+    case DWG_TYPE_BLOCKALIGNMENTPARAMETER:
+      *a = 82446124;
+      *b = 112284408;
+      return true;
+    case DWG_TYPE_BLOCKALIGNMENTGRIP:
+      *a = 6886097;
+      *b = 9208651;
+      return true;
+    case DWG_TYPE_BLOCKSTRETCHACTION:
+      *a = 6895636;
+      *b = 9291323;
+      return true;
+    case DWG_TYPE_BLOCKSCALEACTION:
+      *a = 2551693;
+      *b = 3435815;
+      return true;
+    case DWG_TYPE_BLOCKMOVEACTION:
+      *a = 1553528;
+      *b = 2094574;
+      return true;
+    case DWG_TYPE_BLOCKBASEPOINTPARAMETER:
+      *a = 82437801;
+      *b = 112294725;
+      return true;
+    case DWG_TYPE_BLOCKROTATIONPARAMETER:
+      *a = 50242585;
+      *b = 68333042;
+      return true;
+    case DWG_TYPE_BLOCKROTATEACTION:
+      *a = 4195796;
+      *b = 5656503;
+      return true;
+    case DWG_TYPE_BLOCKPOINTPARAMETER:
+      *a = 11324608;
+      *b = 15407465;
+      return true;
+    default:
+      return false;
+    }
+}
+
+/* The size of the string value of rbuf in the xdata of the current
+   version, without its type: r2007+ RS length + UTF-16, else RS length +
+   RC codepage + the bytes (\U+XXXX escaped from UTF-16). */
+static unsigned
+dynblock_rbuf_string_size (Dwg_Data *restrict dwg,
+                           const Dwg_Resbuf *restrict rbuf)
+{
+  const BITCODE_RS size = rbuf->value.str.size;
+  unsigned len;
+  if (dwg->header.version >= R_2007)
+    {
+      if (rbuf->value.str.is_tu || !size)
+        return 2 + 2 * size;
+      else
+        {
+          BITCODE_TU tu = bit_utf8_to_TU (rbuf->value.str.u.data, 0);
+          len = tu ? (unsigned)bit_wcs2len (tu) : 0;
+          free (tu);
+          return 2 + 2 * len;
+        }
+    }
+  if (rbuf->value.str.is_tu && size)
+    {
+      char *s = bit_embed_TU_size (rbuf->value.str.u.wdata, size);
+      len = s ? (unsigned)strlen (s) : 0;
+      free (s);
+      return 3 + len;
+    }
+  return 3 + size;
+}
+
+/* Sets the string resbuf rbuf to u8, as UTF-16, which the writer converts
+   to the codepage of the target version. Adjusts the xdata_size by the old
+   and new size in the current version. */
+static void
+dynblock_xrecord_set_string (Dwg_Data *restrict dwg,
+                             Dwg_Object_XRECORD *restrict xr,
+                             Dwg_Resbuf *restrict rbuf,
+                             const char *restrict u8)
+{
+  BITCODE_TU tu = bit_utf8_to_TU ((char *)u8, 0);
+  const BITCODE_RS len = tu ? (BITCODE_RS)bit_wcs2len (tu) : 0;
+  const unsigned oldsize = dynblock_rbuf_string_size (dwg, rbuf);
+  free (rbuf->value.str.u.data);
+  rbuf->value.str.is_tu = 1;
+  rbuf->value.str.size = len;
+  rbuf->value.str.u.wdata = tu;
+  xr->xdata_size
+      = xr->xdata_size - oldsize + dynblock_rbuf_string_size (dwg, rbuf);
+}
+
+/* Adds the ACAD_ENHANCEDBLOCKDATA XRECORD of the element with the handle
+   hdl to the dictionary data (with handle datahdl), keyed by its expr id,
+   with the default values of the definition, and for the visibility
+   parameter the state name. Skips elements which are not cached. */
+static void
+dynblock_cache_element (Dwg_Data *restrict dwg,
+                        Dwg_Object_DICTIONARY *restrict data,
+                        const BITCODE_RLL datahdl, const BITCODE_RLL hdl,
+                        const char *restrict state_name)
+{
+  const Dwg_Object *o = dwg_resolve_handle (dwg, hdl);
+  const BITCODE_3DPOINT normal = { 0.0, 0.0, -1.0 };
+  Dynblock_Element *elem = o ? dynblock_element (o) : NULL;
+  Dwg_Object_Type type;
+  Dwg_Object_XRECORD *xr;
+  Dwg_Object *xrobj;
+  BITCODE_BL a, b;
+  char key[16];
+  int err;
+  if (!elem || !dynblock_cache_ids (o->fixedtype, &a, &b))
+    return;
+  type = o->fixedtype;
+  snprintf (key, sizeof (key), "%u", (unsigned)elem->evalexpr.nodeid);
+  xr = dwg_add_XRECORD (data, key);
+  if (!xr)
+    return;
+  xrobj = dwg_obj_generic_to_object (xr, &err);
+  xrobj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, datahdl, xrobj);
+  add_obj_reactor (xrobj->tio.object, datahdl);
+  xr->cloning = 1;
+  dwg_add_XRECORD_int32 (xr, 1071, a);
+  dwg_add_XRECORD_int32 (xr, 1071, b);
+  dwg_add_XRECORD_int16 (xr, 70, 25);
+  dwg_add_XRECORD_int16 (xr, 70, 104);
+  switch (type)
+    {
+    case DWG_TYPE_BLOCKLINEARPARAMETER:
+    case DWG_TYPE_BLOCKALIGNMENTPARAMETER:
+    case DWG_TYPE_BLOCKFLIPPARAMETER:
+    case DWG_TYPE_BLOCKROTATIONPARAMETER:
+      {
+        const Dynblock_2PtParameter *p = (const Dynblock_2PtParameter *)elem;
+        dwg_add_XRECORD_pointd3d (xr, 10, &p->def_basept);
+        dwg_add_XRECORD_pointd3d (xr, 10, &p->def_endpt);
+        dwg_add_XRECORD_pointd3d (xr, 10, &normal);
+        if (type == DWG_TYPE_BLOCKFLIPPARAMETER)
+          dwg_add_XRECORD_int16 (xr, 70, 0); // the flip state
+        else if (type == DWG_TYPE_BLOCKROTATIONPARAMETER)
+          dwg_add_XRECORD_pointd3d (
+              xr, 10,
+              &((const Dwg_Object_BLOCKROTATIONPARAMETER *)(const void *)elem)
+                   ->def_base_angle_pt);
+      }
+      break;
+    case DWG_TYPE_BLOCKVISIBILITYPARAMETER:
+      dwg_add_XRECORD_pointd3d (
+          xr, 10, &((const Dynblock_1PtParameter *)elem)->def_pt);
+      if (dwg_add_XRECORD_string (xr, 1, 0, ""))
+        {
+          Dwg_Resbuf *rbuf = xr->xdata;
+          while (rbuf->nextrb)
+            rbuf = rbuf->nextrb;
+          // it counted 4 for the empty string: type and length
+          xr->xdata_size
+              = xr->xdata_size - 4 + 2 + dynblock_rbuf_string_size (dwg, rbuf);
+          dynblock_xrecord_set_string (dwg, xr, rbuf, state_name);
+        }
+      break;
+    case DWG_TYPE_BLOCKBASEPOINTPARAMETER:
+    case DWG_TYPE_BLOCKPOINTPARAMETER:
+      dwg_add_XRECORD_pointd3d (
+          xr, 10, &((const Dynblock_1PtParameter *)elem)->def_pt);
+      break;
+    case DWG_TYPE_BLOCKFLIPGRIP:
+      dwg_add_XRECORD_int16 (xr, 70, 0);
+      dwg_add_XRECORD_int16 (xr, 70, 0);
+      break;
+    case DWG_TYPE_BLOCKALIGNMENTGRIP:
+      dwg_add_XRECORD_int16 (xr, 70, 0);
+      break;
+    case DWG_TYPE_BLOCKSTRETCHACTION:
+      dwg_add_XRECORD_real (
+          xr, 40,
+          ((const Dwg_Object_BLOCKSTRETCHACTION *)(const void *)elem)
+              ->angle_offset);
+      break;
+    case DWG_TYPE_BLOCKMOVEACTION:
+      dwg_add_XRECORD_real (
+          xr, 40,
+          ((const Dwg_Object_BLOCKMOVEACTION *)(const void *)elem)
+              ->angle_offset);
+      break;
+    case DWG_TYPE_BLOCKSCALEACTION:
+      dwg_add_XRECORD_pointd3d (
+          xr, 10,
+          &((const Dwg_Object_BLOCKSCALEACTION *)(const void *)elem)->offset);
+      break;
+    case DWG_TYPE_BLOCKROTATEACTION:
+      dwg_add_XRECORD_pointd3d (
+          xr, 10,
+          &((const Dwg_Object_BLOCKROTATEACTION *)(const void *)elem)->offset);
+      break;
+    default:
+      break;
+    }
+}
+
+/* Compares the expr id keys as strings, the DICTIONARY order of AutoCAD */
+static int
+dynblock_key_cmp (const void *a, const void *b)
+{
+  char ka[16], kb[16];
+  snprintf (ka, sizeof (ka), "%u", (unsigned)*(const BITCODE_BL *)a);
+  snprintf (kb, sizeof (kb), "%u", (unsigned)*(const BITCODE_BL *)b);
+  return strcmp (ka, kb);
+}
+
+/* The INSERT xdict chain AcDbBlockRepresentation -> {AcDbRepData ->
+   BLOCKREPRESENTATION, AppDataCache -> ACAD_ENHANCEDBLOCKDATA -> the
+   cached elements of the graph}. */
+static int
+dynblock_add_repdata (Dwg_Data *restrict dwg, const BITCODE_RLL inshdl,
+                      const BITCODE_RLL dynhdl,
+                      const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                      const char *restrict state_name)
+{
+  Dwg_Object *o = dwg_resolve_handle (dwg, inshdl);
+  Dwg_Object_DICTIONARY *xdict = NULL, *rep, *app, *data;
+  BITCODE_RLL xdhdl, rephdl, apphdl, datahdl;
+  BITCODE_BL *ids, num_ids = 0;
+  if (o->tio.entity->xdicobjhandle
+      && o->tio.entity->xdicobjhandle->absolute_ref)
+    {
+      Dwg_Object *xd = dwg_resolve_handle (
+          dwg, o->tio.entity->xdicobjhandle->absolute_ref);
+      if (xd && xd->fixedtype == DWG_TYPE_DICTIONARY)
+        xdict = xd->tio.object->tio.DICTIONARY;
+    }
+  if (!xdict)
+    {
+      xdict = dynblock_new_dict (dwg, inshdl, 0);
+      if (!xdict)
+        return DWG_ERR_OUTOFMEM;
+      o = dwg_resolve_handle (dwg, inshdl);
+      o->tio.entity->xdicobjhandle
+          = dwg_add_handleref (dwg, 3, dwg_obj_generic_handlevalue (xdict), o);
+      o->tio.entity->is_xdic_missing = 0;
+    }
+  xdhdl = dwg_obj_generic_handlevalue (xdict);
+  rep = dynblock_new_dict (dwg, xdhdl, 1);
+  if (!rep)
+    return DWG_ERR_OUTOFMEM;
+  rephdl = dwg_obj_generic_handlevalue (rep);
+  dwg_add_DICTIONARY_item (xdict, "AcDbBlockRepresentation", rephdl);
+  {
+    API_ADD_OBJECT (BLOCKREPRESENTATION);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, rephdl, obj);
+    add_obj_reactor (obj->tio.object, rephdl);
+    _obj->flag = 1;
+    _obj->block = dwg_add_handleref (dwg, 5, dynhdl, NULL);
+    dwg_add_DICTIONARY_item (rep, "AcDbRepData", obj->handle.value);
+  }
+  app = dynblock_new_dict (dwg, rephdl, 1);
+  if (!app)
+    return DWG_ERR_OUTOFMEM;
+  apphdl = dwg_obj_generic_handlevalue (app);
+  dwg_add_DICTIONARY_item (rep, "AppDataCache", apphdl);
+  data = dynblock_new_dict (dwg, apphdl, 1);
+  if (!data)
+    return DWG_ERR_OUTOFMEM;
+  datahdl = dwg_obj_generic_handlevalue (data);
+  dwg_add_DICTIONARY_item (app, "ACAD_ENHANCEDBLOCKDATA", datahdl);
+  // the elements in the key order
+  ids = graph->num_nodes
+            ? (BITCODE_BL *)calloc (graph->num_nodes, sizeof (BITCODE_BL))
+            : NULL;
+  if (graph->num_nodes && !ids)
+    return DWG_ERR_OUTOFMEM;
+  for (BITCODE_BL i = 0; i < graph->num_nodes; i++)
+    if (graph->nodes[i].evalexpr)
+      ids[num_ids++] = (BITCODE_BL)graph->nodes[i].nextid;
+  if (num_ids)
+    qsort (ids, num_ids, sizeof (BITCODE_BL), dynblock_key_cmp);
+  for (BITCODE_BL i = 0; i < num_ids; i++)
+    {
+      const BITCODE_BLd n = dynblock_node_index (graph, ids[i]);
+      if (n >= 0)
+        dynblock_cache_element (dwg, data, datahdl,
+                                graph->nodes[n].evalexpr->absolute_ref,
+                                state_name);
+    }
+  free (ids);
+  return 0;
+}
+
+/* Creates the *U<n> representation block of the INSERT inshdl of the
+   dynamic block dynhdl, showing the visibility state, re-points the INSERT
+   to it, and adds the INSERT xdict chain. */
+static int
+dynblock_new_instance (Dwg_Data *restrict dwg,
+                       Dwg_Entity_INSERT *restrict insert,
+                       const BITCODE_RLL inshdl, const BITCODE_RLL dynhdl,
+                       const Dwg_Object_EVALUATION_GRAPH *restrict graph,
+                       const Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict vis,
+                       const BITCODE_BL state, const BITCODE_RLL *srcs,
+                       const BITCODE_BL num_srcs)
+{
+  Dwg_Object_BLOCK_HEADER *ublk, *dynhdr;
+  Dwg_Object_DICTIONARY *xdict;
+  Dwg_Object *o;
+  BITCODE_RLL appid_etag, appid_btag, uhdl, xdhdl;
+  char name[32];
+
+  for (BITCODE_BL i = 0; i < num_srcs; i++)
+    {
+      o = dwg_resolve_handle (dwg, srcs[i]);
+      if (!o || !dynblock_clonable (o))
+        {
+          LOG_ERROR ("Cannot clone a %s into a dynamic block representation",
+                     o ? o->name : "?");
+          return DWG_ERR_INVALIDTYPE;
+        }
+    }
+  // the APPIDs and classes first, they may move the objects
+  appid_etag = dynblock_appid (dwg, "AcDbBlockRepETag");
+  appid_btag = dynblock_appid (dwg, "AcDbBlockRepBTag");
+  if (!appid_etag || !appid_btag)
+    return DWG_ERR_OUTOFMEM;
+  dynblock_require_class (dwg, "ACDB_BLOCKREPRESENTATION_DATA");
+  {
+    REQUIRE_CLASS ("SORTENTSTABLE");
+  }
+  snprintf (name, sizeof (name), "*U%d", dwg_next_anonymous_num (dwg, "*U"));
+  ublk = dwg_add_BLOCK_HEADER (dwg, "*U");
+  if (!ublk)
+    return DWG_ERR_OUTOFMEM;
+  o = dwg_resolve_handle (dwg, dynhdl);
+  dynhdr = o->tio.object->tio.BLOCK_HEADER;
+  ublk->anonymous = 1;
+  ublk->flag |= 1;
+  ublk->base_pt = dynhdr->base_pt;
+  ublk->insert_units = dynhdr->insert_units;
+  ublk->explodable = 1; // as AutoCAD writes all *U representations
+  ublk->block_scaling = dynhdr->block_scaling;
+  if (!dwg_add_BLOCK (ublk, name))
+    return DWG_ERR_OUTOFMEM;
+  for (BITCODE_BL i = 0; i < num_srcs; i++)
+    {
+      Dwg_Object_Entity *ent;
+      o = dwg_resolve_handle (dwg, srcs[i]);
+      ent = dynblock_clone_entity (ublk, srcs[i], o->fixedtype);
+      if (!ent)
+        return DWG_ERR_OUTOFMEM;
+      ent->invisible
+          = dynblock_state_invisible (vis, state, srcs[i], ent->invisible);
+      // the same id as the definition entity
+      dynblock_set_etag (&dwg->object[ent->objid], appid_etag, i);
+    }
+  if (!dwg_add_ENDBLK (ublk))
+    return DWG_ERR_OUTOFMEM;
+  uhdl = dwg_obj_generic_handlevalue (ublk);
+  o = dwg_resolve_handle (dwg, uhdl);
+  {
+    Dwg_Eed *group = dynblock_eed_group (o, appid_btag, 2);
+    if (!group)
+      return DWG_ERR_OUTOFMEM;
+    dynblock_eed_value (group, 0, 70, 1);
+    dynblock_eed_value (group, 1, 5, dynhdl);
+  }
+  // its xdict with only ACAD_SORTENTS
+  xdict = dynblock_new_dict (dwg, uhdl, 0);
+  if (!xdict)
+    return DWG_ERR_OUTOFMEM;
+  xdhdl = dwg_obj_generic_handlevalue (xdict);
+  o = dwg_resolve_handle (dwg, uhdl);
+  o->tio.object->xdicobjhandle = dwg_add_handleref (dwg, 3, xdhdl, o);
+  o->tio.object->is_xdic_missing = 0;
+  {
+    API_ADD_OBJECT (SORTENTSTABLE);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, xdhdl, obj);
+    add_obj_reactor (obj->tio.object, xdhdl);
+    _obj->block_owner = dwg_add_handleref (dwg, 4, uhdl, NULL);
+    dwg_add_DICTIONARY_item (xdict, "ACAD_SORTENTS", obj->handle.value);
+  }
+  // re-point the INSERT
+  dynblock_del_blkref (dynhdr, inshdl);
+  dynblock_add_blkref (dwg, ublk, inshdl);
+  insert->block_header = dwg_add_handleref (dwg, 5, uhdl, NULL);
+  {
+    int isnew = 0;
+    char *state_name = dwg_string_utf8 (vis->states[state].name, &isnew);
+    const int error = dynblock_add_repdata (dwg, inshdl, dynhdl, graph,
+                                            state_name ? state_name : "");
+    if (isnew)
+      free (state_name);
+    return error;
+  }
+}
+
+/* Sets the visibility state of the existing representation block uhdl of
+   the INSERT inshdl: the invisible flags of its entities (the clones of
+   srcs) and the cached visibility state name. */
+static int
+dynblock_update_instance (
+    Dwg_Data *restrict dwg, const BITCODE_RLL inshdl, const BITCODE_RLL uhdl,
+    const Dwg_Object_BLOCKVISIBILITYPARAMETER *restrict vis,
+    const BITCODE_BL state, const BITCODE_RLL *srcs, const BITCODE_BL num_srcs,
+    const char *restrict state_name)
+{
+  BITCODE_BL num_ents;
+  BITCODE_RLL *ents = dynblock_block_entities (dwg, uhdl, &num_ents);
+  const Dwg_Object *o = dwg_resolve_handle (dwg, inshdl);
+  const Dynblock_Element *velem = (const Dynblock_Element *)(const void *)vis;
+  BITCODE_RLL hdl = 0;
+  char key[16];
+  static const char *const path[]
+      = { "AcDbBlockRepresentation", "AppDataCache",
+          "ACAD_ENHANCEDBLOCKDATA" };
+  if (num_ents != num_srcs)
+    {
+      LOG_ERROR ("The dynamic block representation has %u entities, the "
+                 "definition %u",
+                 (unsigned)num_ents, (unsigned)num_srcs);
+      free (ents);
+      return DWG_ERR_INVALIDDWG;
+    }
+  for (BITCODE_BL i = 0; i < num_ents; i++)
+    {
+      Dwg_Object *ent = dwg_resolve_handle (dwg, ents[i]);
+      const Dwg_Object *src = dwg_resolve_handle (dwg, srcs[i]);
+      if (ent && src)
+        ent->tio.entity->invisible = dynblock_state_invisible (
+            vis, state, srcs[i], src->tio.entity->invisible);
+    }
+  free (ents);
+  // the cached state name
+  if (o->tio.entity->xdicobjhandle)
+    hdl = o->tio.entity->xdicobjhandle->absolute_ref;
+  for (int i = 0; hdl && i < 4; i++)
+    {
+      const Dwg_Object *d = dwg_resolve_handle (dwg, hdl);
+      if (!d || d->fixedtype != DWG_TYPE_DICTIONARY)
+        hdl = 0;
+      else if (i < 3)
+        hdl = dynblock_dict_item (d->tio.object->tio.DICTIONARY, path[i]);
+      else
+        {
+          snprintf (key, sizeof (key), "%u", (unsigned)velem->evalexpr.nodeid);
+          hdl = dynblock_dict_item (d->tio.object->tio.DICTIONARY, key);
+        }
+    }
+  if (hdl)
+    {
+      Dwg_Object *xrobj = dwg_resolve_handle (dwg, hdl);
+      if (xrobj && xrobj->fixedtype == DWG_TYPE_XRECORD)
+        {
+          Dwg_Object_XRECORD *xr = xrobj->tio.object->tio.XRECORD;
+          for (Dwg_Resbuf *rbuf = xr->xdata; rbuf; rbuf = rbuf->nextrb)
+            if (rbuf->type == 1)
+              {
+                dynblock_xrecord_set_string (dwg, xr, rbuf, state_name);
+                break;
+              }
+        }
+    }
+  return 0;
+}
+
+EXPORT int
+dwg_set_INSERT_dynblock_visibility (Dwg_Entity_INSERT *restrict insert,
+                                    const char *restrict state_name)
+{
+  int err;
+  Dwg_Object *insobj = dwg_obj_generic_to_object (insert, &err);
+  Dwg_Data *dwg = insobj && !err ? insobj->parent : NULL;
+  Dwg_Object *blkobj;
+  Dwg_Object_EVALUATION_GRAPH *graph;
+  Dwg_Object_BLOCKVISIBILITYPARAMETER *vis;
+  BITCODE_RLL inshdl, dynhdl, uhdl = 0;
+  BITCODE_RLL *srcs;
+  BITCODE_BL num_srcs, state;
+
+  if (!dwg || insobj->fixedtype != DWG_TYPE_INSERT || !insert->block_header)
+    {
+      LOG_ERROR ("dwg_set_INSERT_dynblock_visibility: no INSERT");
+      return DWG_ERR_INVALIDTYPE;
+    }
+  inshdl = insobj->handle.value;
+  blkobj = dwg_resolve_handle (dwg, insert->block_header->absolute_ref);
+  if (blkobj && blkobj->fixedtype == DWG_TYPE_BLOCK_HEADER)
+    {
+      // already a representation of a dynamic block?
+      dynhdl = dynblock_btag (dwg, blkobj);
+      if (dynhdl)
+        {
+          uhdl = blkobj->handle.value;
+          blkobj = dwg_resolve_handle (dwg, dynhdl);
+        }
+    }
+  graph = blkobj && blkobj->fixedtype == DWG_TYPE_BLOCK_HEADER
+              ? dynblock_find_graph (dwg, blkobj)
+              : NULL;
+  vis = graph ? dynblock_find_visibility (dwg, graph) : NULL;
+  if (!vis)
+    {
+      LOG_ERROR ("dwg_set_INSERT_dynblock_visibility: no dynamic block with "
+                 "a visibility parameter");
+      return DWG_ERR_INVALIDTYPE;
+    }
+  dynhdl = blkobj->handle.value;
+  for (state = 0; state < vis->num_states; state++)
+    if (vis->states[state].name
+        && bit_eq_T (vis->states[state].name, state_name))
+      break;
+  if (state == vis->num_states)
+    {
+      LOG_ERROR ("Visibility state %s not found", state_name);
+      return DWG_ERR_INVALIDTYPE;
+    }
+  // the definition shows its current state
+  if (!uhdl && state == vis->cur_state)
+    return 0;
+  // the current ETags of the definition entities. May move the objects.
+  dynblock_finish (dwg, graph);
+  srcs = dynblock_block_entities (dwg, dynhdl, &num_srcs);
+  if (num_srcs && !srcs)
+    return DWG_ERR_OUTOFMEM;
+  if (uhdl)
+    err = dynblock_update_instance (dwg, inshdl, uhdl, vis, state, srcs,
+                                    num_srcs, state_name);
+  else
+    err = dynblock_new_instance (dwg, insert, inshdl, dynhdl, graph, vis,
+                                 state, srcs, num_srcs);
+  free (srcs);
+  return err;
+}
+
 /* Some geometric helpers */
 EXPORT double
 dwg_geom_angle_normalize (double angle)
