@@ -132,6 +132,9 @@ MLEADERSTYLE,	"AcDbMLeaderStyle",	SPECIAL, 0
 #
 MATERIAL,		"AcDbMaterial",		ODBX,	0
 PLOTSETTINGS,		"AcDbPlotSettings",	ODBX,	0
+SECTIONOBJECT,		"AcDbSection",		ODBX,	1
+SECTION_MANAGER,	"AcDbSectionManager",	ODBX,	0
+SECTION_SETTINGS,	"AcDbSectionSettings",	ODBX,	0
 ACDBSECTIONVIEWSTYLE,	"AcDbSectionViewStyle",	ODBX,	0
 ACDBDETAILVIEWSTYLE,	"AcDbDetailViewStyle",	ODBX,	0
 POSITIONMARKER,		"AcDbGeoPositionMarker",ODBX,	0

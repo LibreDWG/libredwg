@@ -32,8 +32,9 @@ typedef struct
 {
   BITCODE_RLL handle;
   BITCODE_RL schidx;
-  const unsigned char *data; // not owned
+  const unsigned char *data; // not owned, unless the same as owned
   size_t size;
+  unsigned char *owned; // a SAB converted from a SAT for this write
 } AcDs_Rec;
 
 /* Assign the SAB data records to their ACIS entities, by handle. Other records
@@ -43,5 +44,10 @@ void acds_assign_sab (Dwg_Data *restrict dwg, const Bit_Chain *restrict dat,
 /* The records to write, sorted. Free it. NULL if none. */
 AcDs_Rec *acds_collect_records (const Dwg_Data *restrict dwg,
                                 unsigned *restrict pnum);
+/* Likewise, with convert the SAT v1 of the ACIS entities converted to SAB
+   records, without changing the entities. Free it with acds_free_records. */
+AcDs_Rec *acds_collect_records_ex (const Dwg_Data *restrict dwg,
+                                   unsigned *restrict pnum, const int convert);
+void acds_free_records (AcDs_Rec *rec, const unsigned num);
 
 #endif

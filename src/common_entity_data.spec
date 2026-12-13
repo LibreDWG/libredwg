@@ -422,7 +422,14 @@
       // the SAB data of ACIS entities is in the AcDs section, written from
       // the entities, see encode_acds
       if (dwg_obj_is_3dsolid (obj))
-        _obj->has_ds_data = dwg_obj_get_sab (obj, NULL, NULL);
+        {
+          const unsigned char *_sab;
+          BITCODE_BL _sab_size;
+          unsigned char *_owned;
+          _obj->has_ds_data
+              = dwg_obj_acds_sab (obj, &_sab, &_sab_size, &_owned);
+          free (_owned);
+        }
 #endif
       FIELD_B (has_ds_data, 0);
     }

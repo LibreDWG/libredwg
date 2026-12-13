@@ -28,6 +28,7 @@
 #include <time.h>
 #include <ctype.h>
 #include <assert.h>
+#include <stdarg.h>
 #ifdef HAVE_WCTYPE_H
 #  include <wctype.h>
 #endif
@@ -26917,6 +26918,8 @@ dwg_is_valid_tag (const char *tag)
     BITCODE_BL idx = dwg->num_objects;                                        \
     if (dwg_add_object (dwg) < 0)                                             \
       dwg_resolve_objectrefs_silent (dwg);                                    \
+    /* its new refs have no ref->obj yet: resolve them before writing */      \
+    dwg->dirty_refs = 1;                                                      \
     obj = &dwg->object[idx];                                                  \
     dwg->cur_index++;                                                         \
     obj->supertype = DWG_SUPERTYPE_OBJECT;                                    \
@@ -29335,6 +29338,8 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
         dwg_resolve_objectrefs_silent (dwg);                                  \
         blkobj = dwg_obj_generic_to_object (blkhdr, &error);                  \
       }                                                                       \
+    /* its new refs have no ref->obj yet: resolve them before writing */      \
+    dwg->dirty_refs = 1;                                                      \
     obj = &dwg->object[idx];                                                  \
     dwg->cur_index++;                                                         \
     obj->supertype = DWG_SUPERTYPE_ENTITY;                                    \
@@ -29994,6 +29999,49 @@ dwg_add_SEQEND (dwg_ent_generic *restrict owner)
   if (dwg->header.version <= R_12)
     obj->type = DWG_TYPE_SEQEND_r11;
   return _obj;
+}
+
+/* VBA: AttachExternalReference (PathName, Name, InsertionPoint, XScale,
+                                 YScale, ZScale, Rotation, bOverlay,
+                                 [Password])
+   Named XREF, as there is no XREF DWG type: it creates the external
+   reference BLOCK_HEADER (with BLOCK/ENDBLK) and returns its INSERT. */
+EXPORT Dwg_Entity_INSERT *
+dwg_add_XREF (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+              const char *restrict pathname, const char *restrict name,
+              const dwg_point_3d *restrict ins_pt, const double xscale,
+              const double yscale, const double zscale, const double rotation,
+              const int overlay, const char *restrict password)
+{
+  int err;
+  Dwg_Object *blkobj = dwg_obj_generic_to_object (blkhdr, &err);
+  Dwg_Data *dwg = blkobj && !err ? blkobj->parent : NULL;
+  Dwg_Object_BLOCK_HEADER *xref;
+  // Password-protected xref drawings are not supported, it's ignored.
+  (void)password;
+  if (!dwg)
+    return NULL;
+  if (dwg->header.version < R_13b1)
+    {
+      LOG_ERROR ("Unsupported XREF <r13");
+      return NULL;
+    }
+  if (dwg_find_tablehandle (dwg, name, "BLOCK"))
+    {
+      LOG_ERROR ("block %s already exists", name);
+      return NULL;
+    }
+  xref = dwg_add_BLOCK_HEADER (dwg, name);
+  if (!xref)
+    return NULL;
+  xref->blkisxref = 1;
+  xref->xrefoverlaid = overlay ? 1 : 0;
+  xref->flag = overlay ? 4 | 8 : 4;
+  xref->xref_pname = dwg_add_u8_input (dwg, pathname);
+  if (!dwg_add_BLOCK (xref, name) || !dwg_add_ENDBLK (xref))
+    return NULL;
+  return dwg_add_INSERT (blkhdr, ins_pt, name, xscale, yscale, zscale,
+                         rotation);
 }
 
 EXPORT Dwg_Entity_INSERT *
@@ -31308,13 +31356,17 @@ dwg_add_REGION (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   _obj->unknown = 1;
   for (unsigned i = 0; i < _obj->num_blocks; i++)
     {
+      int consumed = 0;
+      // the last block has the rest, maybe a full one
       if (i == j - 1)
-        _obj->block_size[i] = len % 4096;
+        _obj->block_size[i] = (BITCODE_BL)(len - (size_t)i * 4096);
       else
         _obj->block_size[i] = 4096;
+      // continue the acis_data after the previous block
       _obj->encr_sat_data[i]
           = dwg_encrypt_SAT1 (_obj->block_size[i],
-                              &_obj->acis_data[acis_data_idx], &acis_data_idx);
+                              &_obj->acis_data[acis_data_idx], &consumed);
+      acis_data_idx += consumed;
     }
   return _obj;
 }
@@ -31344,13 +31396,17 @@ dwg_add_3DSOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   _obj->unknown = 1;
   for (unsigned i = 0; i < j; i++)
     {
+      int consumed = 0;
+      // the last block has the rest, maybe a full one
       if (i == j - 1)
-        _obj->block_size[i] = len % 4096;
+        _obj->block_size[i] = (BITCODE_BL)(len - (size_t)i * 4096);
       else
         _obj->block_size[i] = 4096;
+      // continue the acis_data after the previous block
       _obj->encr_sat_data[i]
           = dwg_encrypt_SAT1 (_obj->block_size[i],
-                              &_obj->acis_data[acis_data_idx], &acis_data_idx);
+                              &_obj->acis_data[acis_data_idx], &consumed);
+      acis_data_idx += consumed;
     }
   //_obj->encr_sat_data[j] = NULL;
   //_obj->block_size[j] = 0;
@@ -31381,13 +31437,17 @@ dwg_add_BODY (Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *acis_data)
   _obj->unknown = 1;
   for (unsigned i = 0; i < _obj->num_blocks; i++)
     {
+      int consumed = 0;
+      // the last block has the rest, maybe a full one
       if (i == j - 1)
-        _obj->block_size[i] = len % 4096;
+        _obj->block_size[i] = (BITCODE_BL)(len - (size_t)i * 4096);
       else
         _obj->block_size[i] = 4096;
+      // continue the acis_data after the previous block
       _obj->encr_sat_data[i]
           = dwg_encrypt_SAT1 (_obj->block_size[i],
-                              &_obj->acis_data[acis_data_idx], &acis_data_idx);
+                              &_obj->acis_data[acis_data_idx], &consumed);
+      acis_data_idx += consumed;
     }
   return _obj;
 }
@@ -31524,6 +31584,46 @@ dwg_add_DICTIONARY_item (Dwg_Object_DICTIONARY *_obj, const char *restrict key,
              ARGS_REF (_obj->itemhandles[_obj->numitems]));
   _obj->numitems++;
   return _obj;
+}
+
+/* Sets the NOD AcDbVariableDictionary entry key (e.g. CTABLESTYLE,
+   CMLEADERSTYLE) to a DICTIONARYVAR with the string value, as AutoCAD does.
+   Creates the dictionary if missing. Keeps an already existing entry, and
+   returns NULL then. */
+static Dwg_Object_DICTIONARYVAR *
+dwg_add_dictvar (Dwg_Data *restrict dwg, const char *restrict key,
+                 const char *restrict value)
+{
+  Dwg_Object_DICTIONARY *dict = NULL;
+  BITCODE_H dictref;
+  BITCODE_RLL dicthdl;
+  {
+    REQUIRE_CLASS ("DICTIONARYVAR");
+  }
+  dictref = dwg_find_dictionary (dwg, "AcDbVariableDictionary");
+  if (dictref)
+    {
+      Dwg_Object *dictobj = dwg_ref_object (dwg, dictref);
+      if (!dictobj || dictobj->fixedtype != DWG_TYPE_DICTIONARY)
+        return NULL;
+      if (dwg_find_dicthandle (dwg, dictref, key))
+        return NULL;
+      dict = dictobj->tio.object->tio.DICTIONARY;
+    }
+  else
+    dict = dwg_add_DICTIONARY (dwg, "AcDbVariableDictionary", NULL, 0);
+  if (!dict)
+    return NULL;
+  dicthdl = dwg_obj_generic_handlevalue (dict);
+  {
+    API_ADD_OBJECT (DICTIONARYVAR);
+    dwg_add_DICTIONARY_item (dict, key, obj->handle.value);
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, dicthdl, obj);
+    add_obj_reactor (obj->tio.object, dicthdl);
+    _obj->schema = 0;
+    _obj->strvalue = dwg_add_u8_input (dwg, value);
+    return _obj;
+  }
 }
 
 // dwg_add_DICTIONARYWDFLT (dwg, "Normal", handle (0xF));
@@ -33416,6 +33516,12 @@ ACSH_init_evalgraph (Dwg_Data *restrict dwg, void *restrict _acsh,
       = dwg_add_handleref (dwg, 4, histobj->handle.value, evalobj);
 }
 
+static char *acis_frustum_sat (dwg_point_3d *bot, dwg_point_3d *top,
+                               const dwg_point_3d apex, const unsigned n);
+static Dwg_Entity_3DSOLID *acis_add_solid (
+    Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat,
+    const dwg_point_3d *restrict point);
+
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_BOX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
              const dwg_point_3d *restrict origin_pt,
@@ -33439,234 +33545,35 @@ dwg_add_BOX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_BOX_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-#define ACIS_BOX_SIZE 7500
-    char acis_data[ACIS_BOX_SIZE];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    // origin: 7.791946762401224191 11.02220663951163004 1.271660108551718515
-    // length: 4.416106 [BD 40]
-    // width: 2.044413 [BD 41]
-    // height: 2.543320 [BD 42]
-    const double l2 = length / 2.0; // 2.208053237598775809
-    const double w2 = width / 2.0;  // 1.022206639511630044
-    const double h2 = height / 2.0; // 1.271660108551718515
-    const char box_acis_format[] =  /* len = 890 => 957 */
-        // version num_records num_entities has_history
-        "700 104 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $-1 $-1 $3 $-1 $6 forward single #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $4 256 #\n"
-        "face $9 -1 $-1 $10 $11 $3 $-1 $12 reversed single #\n"
-        "loop $-1 -1 $-1 $-1 $13 $4 #\n"
-        // h2
-        "plane-surface $-1 -1 $-1 0 0 %f 0 0 1 -1 0 0 reverse_v I I I I #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $6 256 #\n"
-        "face $14 -1 $-1 $15 $16 $3 $-1 $17 reversed single #\n"
-        "loop $-1 -1 $-1 $-1 $18 $6 #\n"
-        // -h2
-        "plane-surface $-1 -1 $-1 0 0 %f 0 0 1 -1 0 0 reverse_v I I I I #\n"
-        "coedge $-1 -1 $-1 $19 $20 $21 $22 reversed $7 $-1 #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $10 256 #\n"
-        "face $23 -1 $-1 $24 $25 $3 $-1 $26 reversed single #\n"
-        "loop $-1 -1 $-1 $-1 $27 $10 #\n"
-        // -w2
-        "plane-surface $-1 -1 $-1 0 %f 0 0 1 0 0 0 1 reverse_v I I I I #\n"
-        "coedge $-1 -1 $-1 $28 $29 $30 $31 reversed $11 $-1 #\n"
-        "coedge $-1 -1 $-1 $32 $13 $33 $34 reversed $7 $-1 #\n"
-        "coedge $-1 -1 $-1 $13 $32 $35 $36 reversed $7 $-1 #\n"
-        "coedge $-1 -1 $-1 $37 $38 $13 $22 forward $39 $-1 #\n"
-        // -w2, w2
-        "edge $40 -1 $-1 $41 %f $42 %f $21 $43 forward @7 unknown #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $15 256 #\n"
-        "face $44 -1 $-1 $45 $46 $3 $-1 $47 reversed single #\n"
-        "loop $-1 -1 $-1 $-1 $48 $15 #\n"
-        // l2
-        "plane-surface $-1 -1 $-1 %f 0 0 -1 0 0 0 0 -1 reverse_v I I I I #\n"
-        "coedge $-1 -1 $-1 $33 $49 $50 $51 reversed $16 $-1 #\n"
-        "coedge $-1 -1 $-1 $52 $18 $53 $54 reversed $11 $-1 #\n"
-        "coedge $-1 -1 $-1 $18 $52 $49 $55 reversed $11 $-1 #\n"
-        "coedge $-1 -1 $-1 $38 $37 $18 $31 forward $39 $-1 #\n"
-        // -w2, w2
-        "edge $56 -1 $-1 $57 %f $58 %f $30 $59 forward @7 unknown #\n"
-        "coedge $-1 -1 $-1 $20 $19 $60 $61 reversed $7 $-1 #\n"
-        "coedge $-1 -1 $-1 $62 $27 $19 $34 forward $16 $-1 #\n"
-        // -l2, l2
-        "edge $63 -1 $-1 $64 %f $41 %f $33 $65 forward @7 unknown #\n"
-        "coedge $-1 -1 $-1 $66 $67 $20 $36 forward $46 $-1 #\n"
-        // -l2, l2
-        "edge $68 -1 $-1 $42 %f $69 %f $35 $70 forward @7 unknown #\n"
-        "coedge $-1 -1 $-1 $30 $21 $67 $71 forward $39 $-1 #\n"
-        "coedge $-1 -1 $-1 $21 $30 $62 $72 reversed $39 $-1 #\n"
-        "loop $-1 -1 $-1 $-1 $38 $45 #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $22 256 #\n"
-        "vertex $-1 -1 $-1 $22 $73 #\n"
-        "vertex $-1 -1 $-1 $22 $74 #\n"
-        // -l2, h2
-        "straight-curve $-1 -1 $-1 %f 0 %f 0 1 0 I I #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $24 256 #\n"
-        "face $75 -1 $-1 $-1 $39 $3 $-1 $76 reversed single #\n"
-        "loop $-1 -1 $-1 $-1 $67 $24 #\n"
-        // w2
-        "plane-surface $-1 -1 $-1 0 %f 0 0 -1 0 0 0 -1 reverse_v I I I I #\n"
-        "coedge $-1 -1 $-1 $60 $77 $66 $78 reversed $25 $-1 #\n"
-        "coedge $-1 -1 $-1 $27 $62 $29 $55 forward $16 $-1 #\n"
-        "coedge $-1 -1 $-1 $77 $60 $27 $51 forward $25 $-1 #\n"
-        // -h2, h2
-        "edge $79 -1 $-1 $64 %f $80 %f $50 $81 forward @7 unknown #\n"
-        "coedge $-1 -1 $-1 $29 $28 $77 $82 reversed $11 $-1 #\n"
-        "coedge $-1 -1 $-1 $67 $66 $28 $54 forward $46 $-1 #\n"
-        // -l2, l2
-        "edge $83 -1 $-1 $84 %f $57 %f $53 $85 forward @7 unknown #\n"
-        // -l2, l2
-        "edge $86 -1 $-1 $58 %f $80 %f $49 $87 forward @7 unknown #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $31 256 #\n"
-        "vertex $-1 -1 $-1 $31 $88 #\n"
-        "vertex $-1 -1 $-1 $72 $89 #\n"
-        // -l2, -h2
-        "straight-curve $-1 -1 $-1 %f 0 %f 0 -1 0 I I #\n"
-        "coedge $-1 -1 $-1 $50 $48 $32 $61 forward $25 $-1 #\n"
-        // -w2, w2
-        "edge $90 -1 $-1 $69 %f $64 %f $60 $91 forward @7 unknown #\n"
-        "coedge $-1 -1 $-1 $49 $33 $38 $72 forward $16 $-1 #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $34 256 #\n"
-        "vertex $-1 -1 $-1 $61 $92 #\n"
-        // -w2, h2
-        "straight-curve $-1 -1 $-1 0 %f %f -1 0 0 I I #\n"
-        "coedge $-1 -1 $-1 $53 $35 $48 $78 forward $46 $-1 #\n"
-        "coedge $-1 -1 $-1 $35 $53 $37 $71 reversed $46 $-1 #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $36 256 #\n"
-        "vertex $-1 -1 $-1 $36 $93 #\n"
-        // w2, h2
-        "straight-curve $-1 -1 $-1 0 %f %f 1 0 0 I I #\n"
-        // -h2, h2
-        "edge $94 -1 $-1 $42 %f $57 %f $37 $95 forward @7 unknown #\n"
-        // -h2, h2
-        "edge $96 -1 $-1 $41 %f $58 %f $38 $97 forward @7 unknown #\n"
-        // -l2 -w2 h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        // -l2 w2 h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $45 256 #\n"
-        // -l2
-        "plane-surface $-1 -1 $-1 %f 0 0 1 0 0 0 0 1 reverse_v I I I I #\n"
-        "coedge $-1 -1 $-1 $48 $50 $52 $82 forward $25 $-1 #\n"
-        // -h2, h2
-        "edge $98 -1 $-1 $69 %f $84 %f $66 $99 forward @7 unknown #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $51 256 #\n"
-        "vertex $-1 -1 $-1 $82 $100 #\n"
-        // l2 -w2
-        "straight-curve $-1 -1 $-1 %f %f 0 0 0 -1 I I #\n"
-        // -w2 w2
-        "edge $101 -1 $-1 $80 %f $84 %f $77 $102 forward @7 unknown #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $54 256 #\n"
-        "vertex $-1 -1 $-1 $54 $103 #\n"
-        // w2 -h2
-        "straight-curve $-1 -1 $-1 0 %f %f -1 0 0 I I #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $55 256 #\n"
-        // -w2 -h2
-        "straight-curve $-1 -1 $-1 0 %f %f 1 0 0 I I #\n"
-        // -l2 w2 -h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        // -l2 -w2 -h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $61 256 #\n"
-        // l2, h2
-        "straight-curve $-1 -1 $-1 %f 0 %f 0 -1 0 I I #\n"
-        // l2 -w2 h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        // l2 w2 h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $71 256 #\n"
-        // -l2 w2
-        "straight-curve $-1 -1 $-1 %f %f 0 0 0 -1 I I #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $72 256 #\n"
-        // -l2 -w2
-        "straight-curve $-1 -1 $-1 %f %f 0 0 0 -1 I I #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $78 256 #\n"
-        // l2, w2
-        "straight-curve $-1 -1 $-1 %f %f 0 0 0 -1 I I #\n"
-        // l2 -w2 -h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $82 256 #\n"
-        // l2, -h2
-        "straight-curve $-1 -1 $-1 %f 0 %f 0 1 0 I I #\n"
-        // l2 w2 -h2
-        "point $-1 -1 $-1 %f %f %f #\n"
-        "End-of-ACIS-data\n";
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, ACIS_BOX_SIZE, box_acis_format, date_size, date,
-              matrix[0], matrix[1], matrix[2], matrix[3], matrix[4], matrix[5],
-              matrix[6], matrix[7], matrix[8],
-              // clang-format off
-              origin_pt->x, origin_pt->y, origin_pt->z,
-              h2,
-              -h2,
-              -w2,
-              -w2, w2,
-              l2,
-              -w2, w2,
-              -l2, l2,
-              -l2, l2,
-              -l2, h2,
-              w2,
-              -h2, h2,
-              -l2, l2,
-              -l2, l2,
-              -l2, -h2,
-              -w2, w2,
-              -w2, h2,
-              w2, h2,
-              -h2, h2,
-              -h2, h2,
-              -l2, -w2, h2,
-              -l2, w2, h2,
-              -l2,
-              -h2, h2,
-              l2, -w2,
-              -w2, w2,
-              w2, -h2,
-              -w2, -h2,
-              -l2, w2, -h2,
-              -l2, -w2, -h2,
-              l2, h2,
-              l2, -w2, h2,
-              l2, w2, h2,
-              -l2, w2,
-              -l2, -w2,
-              l2, w2,
-              l2, -w2, -h2,
-              l2, -h2,
-              l2, w2, -h2
-              );
-    // clang-format on
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
-    // solid only needed for the dwg
+    const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
+    // the corners around the center
+    const double sx[4] = { -1.0, 1.0, 1.0, -1.0 };
+    const double sy[4] = { -1.0, -1.0, 1.0, 1.0 };
+    dwg_point_3d bot[4], top[4];
+    int i;
+    ADD_CHECK_3DPOINT (origin_pt);
+    if (!(length > 0.0) || !(width > 0.0) || !(height > 0.0))
+      {
+        LOG_ERROR ("%s: Invalid dimensions", __FUNCTION__);
+        return NULL;
+      }
+    for (i = 0; i < 4; i++)
+      {
+        bot[i].x = origin_pt->x + sx[i] * length / 2.0;
+        bot[i].y = origin_pt->y + sy[i] * width / 2.0;
+        bot[i].z = origin_pt->z - height / 2.0;
+        top[i] = bot[i];
+        top[i].z += height;
+      }
+    solid = acis_add_solid (blkhdr, acis_frustum_sat (bot, top, *origin_pt, 4),
+                            origin_pt);
+    if (!solid)
+      return NULL;
     _obj = dwg_add_ACSH_BOX_CLASS (
         (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
         normal ? normal : &defnormal, length, width, height);
-    ACSH_init_evalgraph (dwg, _obj, solid);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
     return solid;
   }
 }
@@ -33781,6 +33688,2463 @@ dwg_add_CHAMFER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 }
 #endif
 
+/* The ACIS SAT 400 text of the generated solids, as AutoCAD r2000 writes it
+   into the DWG: no history ids and no End-of-ACIS-data marker. ODA rejects
+   the newer record layouts with a 400 header. */
+
+typedef struct _acis_sat
+{
+  char **rec;
+  unsigned num;
+  unsigned size;
+  int error;
+} Acis_Sat;
+
+#define ACIS_F "%.15g"
+#define ACIS_P ACIS_F " " ACIS_F " " ACIS_F
+#define ACIS_XYZ(p) acis_num ((p).x), acis_num ((p).y), acis_num ((p).z)
+
+static double
+acis_num (const double x)
+{
+  return fabs (x) < 1e-13 ? 0.0 : x;
+}
+
+static int
+acis_reserve (Acis_Sat *s)
+{
+  if (s->error)
+    return -1;
+  if (s->num >= s->size)
+    {
+      const unsigned size = s->size ? s->size * 2 : 64;
+      char **rec = (char **)realloc (s->rec, size * sizeof (char *));
+      if (!rec)
+        {
+          s->error = 1;
+          return -1;
+        }
+      memset (&rec[s->size], 0, (size - s->size) * sizeof (char *));
+      s->rec = rec;
+      s->size = size;
+    }
+  return (int)s->num++;
+}
+
+static void ATTRIBUTE_FORMAT (3, 0)
+acis_vset (Acis_Sat *s, const int idx, const char *fmt, va_list ap)
+{
+  char buf[1024];
+  int len;
+  if (idx < 0 || s->error)
+    {
+      s->error = 1;
+      return;
+    }
+  len = vsnprintf (buf, sizeof (buf), fmt, ap);
+  if (len < 0 || len >= (int)sizeof (buf))
+    {
+      s->error = 1;
+      return;
+    }
+  free (s->rec[idx]);
+  s->rec[idx] = strdup (buf);
+  if (!s->rec[idx])
+    s->error = 1;
+}
+
+static void ATTRIBUTE_FORMAT (3, 4)
+acis_set (Acis_Sat *s, const int idx, const char *fmt, ...)
+{
+  va_list ap;
+  va_start (ap, fmt);
+  acis_vset (s, idx, fmt, ap);
+  va_end (ap);
+}
+
+static int ATTRIBUTE_FORMAT (2, 3)
+acis_add (Acis_Sat *s, const char *fmt, ...)
+{
+  va_list ap;
+  const int idx = acis_reserve (s);
+  va_start (ap, fmt);
+  acis_vset (s, idx, fmt, ap);
+  va_end (ap);
+  return idx;
+}
+
+static void
+acis_sat_free (Acis_Sat *s)
+{
+  unsigned i;
+  for (i = 0; i < s->num; i++)
+    free (s->rec[i]);
+  free (s->rec);
+  memset (s, 0, sizeof (*s));
+}
+
+/* The SAT text, or NULL on errors. Frees the records. */
+static char *
+acis_join (Acis_Sat *s)
+{
+  char date[48];
+  char head[256];
+  size_t len, hlen, date_size;
+  unsigned i;
+  char *sat, *p;
+  int n;
+
+  if (!s->error)
+    for (i = 0; i < s->num; i++)
+      if (!s->rec[i])
+        {
+          s->error = 1;
+          break;
+        }
+  if (s->error || !s->num)
+    {
+      LOG_ERROR ("Invalid generated ACIS data");
+      acis_sat_free (s);
+      return NULL;
+    }
+  date_size = dwg_acis_date (date, 48);
+  n = snprintf (head, sizeof (head),
+                // version num_records num_entities has_history
+                "400 %u 1 0 \n"
+                // product acis_version date
+                "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
+                // num_mm_units resabs resnor
+                "25.39999999999999858 9.999999999999999547e-07 "
+                "1.000000000000000036e-10\n",
+                s->num, date_size, date);
+  if (n < 0 || n >= (int)sizeof (head))
+    {
+      acis_sat_free (s);
+      return NULL;
+    }
+  hlen = (size_t)n;
+  len = hlen;
+  for (i = 0; i < s->num; i++)
+    len += strlen (s->rec[i]) + 1;
+  sat = (char *)malloc (len + 1);
+  if (!sat)
+    {
+      acis_sat_free (s);
+      return NULL;
+    }
+  memcpy (sat, head, hlen);
+  p = &sat[hlen];
+  for (i = 0; i < s->num; i++)
+    {
+      const size_t l = strlen (s->rec[i]);
+      memcpy (p, s->rec[i], l);
+      p += l;
+      *p++ = '\n';
+    }
+  *p = '\0';
+  acis_sat_free (s);
+  return sat;
+}
+
+/* vector helpers */
+static dwg_point_3d
+acis_v (const double x, const double y, const double z)
+{
+  dwg_point_3d v;
+  v.x = x;
+  v.y = y;
+  v.z = z;
+  return v;
+}
+static dwg_point_3d
+acis_add_v (const dwg_point_3d a, const dwg_point_3d b)
+{
+  return acis_v (a.x + b.x, a.y + b.y, a.z + b.z);
+}
+static dwg_point_3d
+acis_sub_v (const dwg_point_3d a, const dwg_point_3d b)
+{
+  return acis_v (a.x - b.x, a.y - b.y, a.z - b.z);
+}
+static dwg_point_3d
+acis_mul_v (const dwg_point_3d a, const double f)
+{
+  return acis_v (a.x * f, a.y * f, a.z * f);
+}
+static double
+acis_dot_v (const dwg_point_3d a, const dwg_point_3d b)
+{
+  return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+static dwg_point_3d
+acis_cross_v (const dwg_point_3d a, const dwg_point_3d b)
+{
+  return acis_v (a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z,
+                 a.x * b.y - a.y * b.x);
+}
+static double
+acis_len_v (const dwg_point_3d a)
+{
+  return sqrt (acis_dot_v (a, a));
+}
+static dwg_point_3d
+acis_unit_v (const dwg_point_3d a)
+{
+  const double l = acis_len_v (a);
+  return l > 0.0 ? acis_mul_v (a, 1.0 / l) : a;
+}
+/* The OCS axes of a normal, by the arbitrary axis algorithm */
+static void
+acis_ocs_axes (const dwg_point_3d normal, dwg_point_3d *ax, dwg_point_3d *ay,
+               dwg_point_3d *az)
+{
+  *az = acis_unit_v (normal);
+  if (fabs (az->x) < 1 / 64.0 && fabs (az->y) < 1 / 64.0)
+    *ax = acis_unit_v (acis_cross_v (acis_v (0.0, 1.0, 0.0), *az));
+  else
+    *ax = acis_unit_v (acis_cross_v (acis_v (0.0, 0.0, 1.0), *az));
+  *ay = acis_unit_v (acis_cross_v (*az, *ax));
+}
+/* Rotate p around the axis through a with the unit direction ax */
+static dwg_point_3d
+acis_rotate_v (const dwg_point_3d p, const dwg_point_3d a,
+               const dwg_point_3d ax, const double angle, const int is_point)
+{
+  const dwg_point_3d v = is_point ? acis_sub_v (p, a) : p;
+  const double c = cos (angle), s = sin (angle);
+  dwg_point_3d r = acis_add_v (
+      acis_add_v (acis_mul_v (v, c), acis_mul_v (acis_cross_v (ax, v), s)),
+      acis_mul_v (ax, acis_dot_v (ax, v) * (1.0 - c)));
+  return is_point ? acis_add_v (a, r) : r;
+}
+
+/* geometry records */
+static int
+acis_point (Acis_Sat *s, const dwg_point_3d p)
+{
+  return acis_add (s, "point $-1 " ACIS_P " #", ACIS_XYZ (p));
+}
+static int
+acis_straight (Acis_Sat *s, const dwg_point_3d root, const dwg_point_3d dir)
+{
+  return acis_add (s, "straight-curve $-1 " ACIS_P " " ACIS_P " I I #",
+                   ACIS_XYZ (root), ACIS_XYZ (dir));
+}
+static int
+acis_ellipse (Acis_Sat *s, const dwg_point_3d center, const dwg_point_3d normal,
+              const dwg_point_3d major, const double ratio)
+{
+  return acis_add (s,
+                   "ellipse-curve $-1 " ACIS_P " " ACIS_P " " ACIS_P
+                   " " ACIS_F " I I #",
+                   ACIS_XYZ (center), ACIS_XYZ (normal), ACIS_XYZ (major),
+                   acis_num (ratio));
+}
+static int
+acis_plane (Acis_Sat *s, const dwg_point_3d root, const dwg_point_3d normal)
+{
+  dwg_point_3d ax, ay, az;
+  acis_ocs_axes (normal, &ax, &ay, &az);
+  return acis_add (s,
+                   "plane-surface $-1 " ACIS_P " " ACIS_P " " ACIS_P
+                   " forward_v I I I I #",
+                   ACIS_XYZ (root), ACIS_XYZ (az), ACIS_XYZ (ax));
+}
+/* A cone or cylinder with the base ellipse center, normal (the axis), major
+   axis and ratio, and the sine and cosine of its half angle: negative when
+   its radius decreases along the normal. */
+static int
+acis_cone (Acis_Sat *s, const dwg_point_3d center, const dwg_point_3d normal,
+           const dwg_point_3d major, const double ratio, const double sin_a,
+           const double cos_a)
+{
+  return acis_add (s,
+                   "cone-surface $-1 " ACIS_P " " ACIS_P " " ACIS_P " " ACIS_F
+                   " I I " ACIS_F " " ACIS_F " " ACIS_F " forward I I I I #",
+                   ACIS_XYZ (center), ACIS_XYZ (normal), ACIS_XYZ (major),
+                   acis_num (ratio), acis_num (sin_a), acis_num (cos_a),
+                   acis_len_v (major));
+}
+static int
+acis_torus (Acis_Sat *s, const dwg_point_3d center, const dwg_point_3d normal,
+            const double major_radius, const double minor_radius,
+            const dwg_point_3d uref)
+{
+  return acis_add (s,
+                   "torus-surface $-1 " ACIS_P " " ACIS_P " " ACIS_F " " ACIS_F
+                   " " ACIS_P " forward_v I I I I #",
+                   ACIS_XYZ (center), ACIS_XYZ (normal), major_radius,
+                   minor_radius, ACIS_XYZ (uref));
+}
+
+/* A small B-rep builder: add vertices, edges, then each face with its loops
+   and coedges. The coedge links and partners are derived at the end. */
+typedef struct
+{
+  int idx, point, edge;
+} Acis_BVertex;
+typedef struct
+{
+  int idx, v1, v2, curve, fwd, c0, c1;
+} Acis_BEdge;
+typedef struct
+{
+  int idx, edge, fwd, loop;
+} Acis_BCoedge;
+typedef struct
+{
+  int idx, face, first, num;
+} Acis_BLoop;
+typedef struct
+{
+  int idx, surface, fwd, first, num;
+} Acis_BFace;
+typedef struct
+{
+  Acis_Sat sat;
+  Acis_BVertex *v;
+  Acis_BEdge *e;
+  Acis_BCoedge *c;
+  Acis_BLoop *l;
+  Acis_BFace *f;
+  int nv, ne, nc, nl, nf;
+  int av, ae, ac, al, af;
+} Acis_Brep;
+
+#define ACIS_GROW(b, arr, n, a)                                               \
+  if ((b)->n >= (b)->a)                                                       \
+    {                                                                         \
+      const int _a = (b)->a ? (b)->a * 2 : 32;                                \
+      void *_p = realloc ((b)->arr, _a * sizeof (*(b)->arr));                 \
+      if (!_p)                                                                \
+        {                                                                     \
+          (b)->sat.error = 1;                                                 \
+          return -1;                                                          \
+        }                                                                     \
+      (b)->arr = _p;                                                          \
+      (b)->a = _a;                                                            \
+    }
+
+static int
+acis_bvertex (Acis_Brep *b, const dwg_point_3d p)
+{
+  Acis_BVertex *v;
+  ACIS_GROW (b, v, nv, av);
+  v = &b->v[b->nv];
+  v->idx = acis_reserve (&b->sat);
+  v->point = acis_point (&b->sat, p);
+  v->edge = -1;
+  return b->nv++;
+}
+
+/* curve -1 for a degenerate edge at an apex */
+static int
+acis_bedge (Acis_Brep *b, const int v1, const int v2, const int curve,
+            const int fwd)
+{
+  Acis_BEdge *e;
+  if (v1 < 0 || v2 < 0 || v1 >= b->nv || v2 >= b->nv)
+    {
+      b->sat.error = 1;
+      return -1;
+    }
+  ACIS_GROW (b, e, ne, ae);
+  e = &b->e[b->ne];
+  e->idx = acis_reserve (&b->sat);
+  e->v1 = v1;
+  e->v2 = v2;
+  e->curve = curve;
+  e->fwd = fwd;
+  e->c0 = e->c1 = -1;
+  if (b->v[v1].edge < 0)
+    b->v[v1].edge = b->ne;
+  if (b->v[v2].edge < 0)
+    b->v[v2].edge = b->ne;
+  return b->ne++;
+}
+
+static int
+acis_bface (Acis_Brep *b, const int surface, const int fwd)
+{
+  Acis_BFace *f;
+  ACIS_GROW (b, f, nf, af);
+  f = &b->f[b->nf];
+  f->idx = acis_reserve (&b->sat);
+  f->surface = surface;
+  f->fwd = fwd;
+  f->first = b->nl;
+  f->num = 0;
+  return b->nf++;
+}
+
+static int
+acis_bloop (Acis_Brep *b)
+{
+  Acis_BLoop *l;
+  if (!b->nf)
+    {
+      b->sat.error = 1;
+      return -1;
+    }
+  ACIS_GROW (b, l, nl, al);
+  l = &b->l[b->nl];
+  l->idx = acis_reserve (&b->sat);
+  l->face = b->nf - 1;
+  l->first = b->nc;
+  l->num = 0;
+  b->f[b->nf - 1].num++;
+  return b->nl++;
+}
+
+static int
+acis_bcoedge (Acis_Brep *b, const int edge, const int fwd)
+{
+  Acis_BCoedge *c;
+  Acis_BEdge *e;
+  if (!b->nl || edge < 0 || edge >= b->ne)
+    {
+      b->sat.error = 1;
+      return -1;
+    }
+  ACIS_GROW (b, c, nc, ac);
+  c = &b->c[b->nc];
+  c->idx = acis_reserve (&b->sat);
+  c->edge = edge;
+  c->fwd = fwd;
+  c->loop = b->nl - 1;
+  b->l[b->nl - 1].num++;
+  e = &b->e[edge];
+  if (e->c0 < 0)
+    e->c0 = b->nc;
+  else if (e->c1 < 0)
+    e->c1 = b->nc;
+  else
+    {
+      LOG_ERROR ("Non-manifold ACIS edge");
+      b->sat.error = 1;
+    }
+  return b->nc++;
+}
+
+#define ACIS_IDX(arr, i) ((i) >= 0 ? (arr)[i].idx : -1)
+
+/* Write the topology records and return the SAT text, or NULL. The body,
+   lump and shell records are reserved by the caller, transform maybe -1. */
+static char *
+acis_brep_finish (Acis_Brep *b, const int body, const int lump,
+                  const int shell, const int transform)
+{
+  int i;
+  Acis_Sat *s = &b->sat;
+  acis_set (s, body, "body $-1 $%d $-1 $%d #", lump, transform);
+  acis_set (s, lump, "lump $-1 $-1 $%d $%d #", shell, body);
+  acis_set (s, shell, "shell $-1 $-1 $-1 $%d $-1 $%d #",
+            b->nf ? b->f[0].idx : -1, lump);
+  for (i = 0; i < b->nf && !s->error; i++)
+    {
+      const Acis_BFace *f = &b->f[i];
+      acis_set (s, f->idx, "face $-1 $%d $%d $%d $-1 $%d %s single #",
+                i + 1 < b->nf ? b->f[i + 1].idx : -1,
+                f->num ? b->l[f->first].idx : -1, shell, f->surface,
+                f->fwd ? "forward" : "reversed");
+    }
+  for (i = 0; i < b->nl && !s->error; i++)
+    {
+      const Acis_BLoop *l = &b->l[i];
+      const Acis_BFace *f = &b->f[l->face];
+      if (!l->num)
+        {
+          s->error = 1;
+          break;
+        }
+      acis_set (s, l->idx, "loop $-1 $%d $%d $%d #",
+                i + 1 < f->first + f->num ? b->l[i + 1].idx : -1,
+                b->c[l->first].idx, f->idx);
+    }
+  for (i = 0; i < b->nc && !s->error; i++)
+    {
+      const Acis_BCoedge *c = &b->c[i];
+      const Acis_BLoop *l = &b->l[c->loop];
+      const Acis_BEdge *e = &b->e[c->edge];
+      const int k = i - l->first;
+      const int partner = e->c0 == i ? e->c1 : e->c0;
+      acis_set (s, c->idx, "coedge $-1 $%d $%d $%d $%d %s $%d $-1 #",
+                b->c[l->first + (k + 1) % l->num].idx,
+                b->c[l->first + (k + l->num - 1) % l->num].idx,
+                ACIS_IDX (b->c, partner), e->idx,
+                c->fwd ? "forward" : "reversed", l->idx);
+    }
+  for (i = 0; i < b->ne && !s->error; i++)
+    {
+      const Acis_BEdge *e = &b->e[i];
+      acis_set (s, e->idx, "edge $-1 $%d $%d $%d $%d %s #", b->v[e->v1].idx,
+                b->v[e->v2].idx, ACIS_IDX (b->c, e->c0), e->curve,
+                e->fwd ? "forward" : "reversed");
+    }
+  for (i = 0; i < b->nv && !s->error; i++)
+    {
+      const Acis_BVertex *v = &b->v[i];
+      if (v->edge < 0)
+        {
+          s->error = 1;
+          break;
+        }
+      acis_set (s, v->idx, "vertex $-1 $%d $%d #", b->e[v->edge].idx,
+                v->point);
+    }
+  free (b->v);
+  free (b->e);
+  free (b->c);
+  free (b->l);
+  free (b->f);
+  return acis_join (s);
+}
+
+/* An elliptical cone, frustum or cylinder with its bounding box center at
+   origin, the base major radius along X and the top major radius top_major
+   (0 for a cone). The base is at -height/2. */
+static char *
+acis_cone_sat (const dwg_point_3d *restrict origin, const double height,
+               const double major_radius, const double minor_radius,
+               const double top_major)
+{
+  Acis_Brep b;
+  int body, lump, xf, shell, vb, eb, vt, et;
+  const double h2 = height / 2.0;
+  const int swapped = minor_radius > major_radius;
+  // the ACIS ellipse ratio is <= 1
+  const double a = swapped ? minor_radius : major_radius;
+  const double ratio
+      = swapped ? major_radius / minor_radius : minor_radius / major_radius;
+  const double ta = top_major * a / major_radius;
+  const double amid = (a + ta) / 2.0;
+  const double l = sqrt ((ta - a) * (ta - a) + height * height);
+  const dwg_point_3d dirx
+      = swapped ? acis_v (0.0, 1.0, 0.0) : acis_v (1.0, 0.0, 0.0);
+  const dwg_point_3d zaxis = acis_v (0.0, 0.0, 1.0);
+  const dwg_point_3d bottom = acis_v (0.0, 0.0, -h2);
+  const dwg_point_3d top = acis_v (0.0, 0.0, h2);
+
+  if (!(height > 0.0) || !(major_radius > 0.0) || !(minor_radius > 0.0)
+      || top_major < 0.0 || !isfinite (l))
+    {
+      LOG_ERROR ("Invalid cone or cylinder dimensions");
+      return NULL;
+    }
+  memset (&b, 0, sizeof (b));
+  body = acis_reserve (&b.sat);
+  lump = acis_reserve (&b.sat);
+  xf = acis_add (&b.sat,
+                 "transform $-1 1 0 0 0 1 0 0 0 1 " ACIS_P
+                 " 1 no_rotate no_reflect no_shear #",
+                 ACIS_XYZ (*origin));
+  shell = acis_reserve (&b.sat);
+  vb = acis_bvertex (&b, acis_add_v (bottom, acis_mul_v (dirx, a)));
+  eb = acis_bedge (&b, vb, vb,
+                   acis_ellipse (&b.sat, bottom, acis_v (0.0, 0.0, -1.0),
+                                 acis_mul_v (dirx, a), ratio),
+                   1);
+  if (ta > 0.0)
+    {
+      vt = acis_bvertex (&b, acis_add_v (top, acis_mul_v (dirx, ta)));
+      et = acis_bedge (
+          &b, vt, vt,
+          acis_ellipse (&b.sat, top, zaxis, acis_mul_v (dirx, ta), ratio), 1);
+    }
+  else
+    {
+      // the apex
+      vt = acis_bvertex (&b, top);
+      et = acis_bedge (&b, vt, vt, -1, 1);
+    }
+  acis_bface (&b,
+              acis_cone (&b.sat, acis_v (0.0, 0.0, 0.0), zaxis,
+                         acis_mul_v (dirx, amid), ratio, (ta - a) / l,
+                         height / l),
+              1);
+  acis_bloop (&b);
+  acis_bcoedge (&b, eb, 0);
+  acis_bloop (&b);
+  acis_bcoedge (&b, et, 0);
+  acis_bface (&b, acis_plane (&b.sat, bottom, acis_v (0.0, 0.0, -1.0)), 1);
+  acis_bloop (&b);
+  acis_bcoedge (&b, eb, 1);
+  if (ta > 0.0)
+    {
+      acis_bface (&b, acis_plane (&b.sat, top, zaxis), 1);
+      acis_bloop (&b);
+      acis_bcoedge (&b, et, 1);
+    }
+  return acis_brep_finish (&b, body, lump, shell, xf);
+}
+
+/* A prism or frustum between the planar polygons bot and top, or a pyramid
+   with the apex when top is NULL. The polygons are reoriented
+   counter-clockwise around the direction to the top. */
+static char *
+acis_frustum_sat (dwg_point_3d *bot, dwg_point_3d *top,
+                  const dwg_point_3d apex, const unsigned n)
+{
+  Acis_Brep b;
+  int body, lump, shell, va = -1;
+  int *vb, *vt, *eb, *et, *es;
+  dwg_point_3d cb = acis_v (0.0, 0.0, 0.0), ct = cb, up, nrm = cb;
+  unsigned i;
+  char *sat = NULL;
+
+  if (n < 3)
+    return NULL;
+  for (i = 0; i < n; i++)
+    {
+      cb = acis_add_v (cb, bot[i]);
+      ct = acis_add_v (ct, top ? top[i] : apex);
+    }
+  cb = acis_mul_v (cb, 1.0 / n);
+  ct = acis_mul_v (ct, 1.0 / n);
+  if (!(acis_len_v (acis_sub_v (ct, cb)) > 0.0))
+    return NULL;
+  up = acis_unit_v (acis_sub_v (ct, cb));
+  for (i = 0; i < n; i++)
+    nrm = acis_add_v (nrm, acis_cross_v (acis_sub_v (bot[i], cb),
+                                         acis_sub_v (bot[(i + 1) % n], cb)));
+  if (acis_dot_v (nrm, up) < 0.0)
+    for (i = 0; i < n / 2; i++)
+      {
+        dwg_point_3d tmp = bot[i];
+        bot[i] = bot[n - 1 - i];
+        bot[n - 1 - i] = tmp;
+        if (top)
+          {
+            tmp = top[i];
+            top[i] = top[n - 1 - i];
+            top[n - 1 - i] = tmp;
+          }
+      }
+  vb = (int *)calloc (5 * n, sizeof (int));
+  if (!vb)
+    return NULL;
+  vt = &vb[n];
+  eb = &vb[2 * n];
+  et = &vb[3 * n];
+  es = &vb[4 * n];
+  memset (&b, 0, sizeof (b));
+  body = acis_reserve (&b.sat);
+  lump = acis_reserve (&b.sat);
+  shell = acis_reserve (&b.sat);
+  for (i = 0; i < n; i++)
+    {
+      vb[i] = acis_bvertex (&b, bot[i]);
+      if (top)
+        vt[i] = acis_bvertex (&b, top[i]);
+    }
+  if (!top)
+    va = acis_bvertex (&b, apex);
+  for (i = 0; i < n; i++)
+    {
+      const unsigned j = (i + 1) % n;
+      const dwg_point_3d p = top ? top[i] : apex;
+      eb[i] = acis_bedge (
+          &b, vb[i], vb[j],
+          acis_straight (&b.sat, bot[i],
+                         acis_unit_v (acis_sub_v (bot[j], bot[i]))),
+          1);
+      if (top)
+        et[i] = acis_bedge (
+            &b, vt[i], vt[j],
+            acis_straight (&b.sat, top[i],
+                           acis_unit_v (acis_sub_v (top[j], top[i]))),
+            1);
+      es[i] = acis_bedge (
+          &b, vb[i], top ? vt[i] : va,
+          acis_straight (&b.sat, bot[i], acis_unit_v (acis_sub_v (p, bot[i]))),
+          1);
+    }
+  // the bottom, seen from below
+  acis_bface (&b, acis_plane (&b.sat, bot[0], acis_mul_v (up, -1.0)), 1);
+  acis_bloop (&b);
+  for (i = n; i > 0; i--)
+    acis_bcoedge (&b, eb[i - 1], 0);
+  // the sides
+  for (i = 0; i < n; i++)
+    {
+      const unsigned j = (i + 1) % n;
+      const dwg_point_3d p = top ? top[i] : apex;
+      nrm = acis_cross_v (acis_sub_v (bot[j], bot[i]), acis_sub_v (p, bot[i]));
+      if (!(acis_len_v (nrm) > 0.0))
+        b.sat.error = 1;
+      acis_bface (&b, acis_plane (&b.sat, bot[i], acis_unit_v (nrm)), 1);
+      acis_bloop (&b);
+      acis_bcoedge (&b, eb[i], 1);
+      acis_bcoedge (&b, es[j], 1);
+      if (top)
+        acis_bcoedge (&b, et[i], 0);
+      acis_bcoedge (&b, es[i], 0);
+    }
+  if (top)
+    {
+      acis_bface (&b, acis_plane (&b.sat, top[0], up), 1);
+      acis_bloop (&b);
+      for (i = 0; i < n; i++)
+        acis_bcoedge (&b, et[i], 1);
+    }
+  sat = acis_brep_finish (&b, body, lump, shell, -1);
+  free (vb);
+  return sat;
+}
+
+/* A sphere: a single face without edges */
+static char *
+acis_sphere_sat (const dwg_point_3d center, const double radius)
+{
+  Acis_Brep b;
+  int body, lump, shell;
+  if (!(radius > 0.0))
+    {
+      LOG_ERROR ("Invalid sphere radius");
+      return NULL;
+    }
+  memset (&b, 0, sizeof (b));
+  body = acis_reserve (&b.sat);
+  lump = acis_reserve (&b.sat);
+  shell = acis_reserve (&b.sat);
+  acis_bface (&b,
+              acis_add (&b.sat,
+                        "sphere-surface $-1 " ACIS_P " " ACIS_F
+                        " 1 0 0 0 0 1 forward_v I I I I #",
+                        ACIS_XYZ (center), radius),
+              1);
+  return acis_brep_finish (&b, body, lump, shell, -1);
+}
+
+/* A torus around Z. A ring torus has no edges, a spindle torus (the tube
+   radius larger than the torus radius) has the two apexes on its axis. */
+static char *
+acis_torus_sat (const dwg_point_3d center, const double major_radius,
+                const double minor_radius)
+{
+  Acis_Brep b;
+  int body, lump, shell;
+  if (!(major_radius > 0.0) || !(minor_radius > 0.0)
+      || fabs (major_radius - minor_radius) < 1e-9 * minor_radius)
+    {
+      LOG_ERROR ("Invalid torus radius");
+      return NULL;
+    }
+  memset (&b, 0, sizeof (b));
+  body = acis_reserve (&b.sat);
+  lump = acis_reserve (&b.sat);
+  shell = acis_reserve (&b.sat);
+  acis_bface (&b,
+              acis_torus (&b.sat, center, acis_v (0.0, 0.0, 1.0),
+                          major_radius, minor_radius,
+                          acis_v (1.0, 0.0, 0.0)),
+              1);
+  if (minor_radius > major_radius)
+    {
+      const double z = sqrt (minor_radius * minor_radius
+                             - major_radius * major_radius);
+      int k;
+      for (k = 0; k < 2; k++)
+        {
+          const int v = acis_bvertex (
+              &b, acis_add_v (center, acis_v (0.0, 0.0, k ? -z : z)));
+          acis_bloop (&b);
+          acis_bcoedge (&b, acis_bedge (&b, v, v, -1, 1), 0);
+        }
+    }
+  return acis_brep_finish (&b, body, lump, shell, -1);
+}
+
+/* A planar profile, read from the SAT of a REGION: the loops of straight and
+   elliptical edges. */
+typedef struct
+{
+  int ell;              /* 0: straight, 1: elliptical */
+  int fwd;              /* along the parameter direction of the ellipse */
+  int closed;           /* a full ellipse, the only edge of its loop */
+  dwg_point_3d p0, p1;  /* start and end point */
+  dwg_point_3d c, n, m; /* ellipse center, normal and major axis */
+  double ratio;
+} Acis_Pedge;
+typedef struct
+{
+  unsigned num;
+  Acis_Pedge *e;
+} Acis_Ploop;
+typedef struct
+{
+  dwg_point_3d root, n; /* the plane */
+  unsigned num;
+  Acis_Ploop *loops;
+} Acis_Profile;
+
+typedef struct
+{
+  char name[40];
+  int np, nn, nw;
+  int p[12];
+  double n[16];
+  char w[8][12];
+} Acis_Rec;
+
+static void
+acis_profile_free (Acis_Profile *prof)
+{
+  unsigned i;
+  for (i = 0; i < prof->num; i++)
+    free (prof->loops[i].e);
+  free (prof->loops);
+  memset (prof, 0, sizeof (*prof));
+}
+
+/* Split the SAT text into its records, keeping the pointers, numbers and
+   the first words of each. */
+static int
+acis_parse (const char *sat, Acis_Rec **recsp, int *nump, int *versionp)
+{
+  const char *p = sat;
+  Acis_Rec *recs = NULL;
+  int num = 0, alloc = 0, i;
+
+  *versionp = (int)strtol (sat, NULL, 10);
+  for (i = 0; i < 3; i++)
+    {
+      p = strchr (p, '\n');
+      if (!p)
+        return 1;
+      p++;
+    }
+  while (1)
+    {
+      Acis_Rec *r;
+      size_t l;
+      // the attribute, and since ACIS 7.0 the history id and pointer
+      int skip = *versionp >= 700 ? 3 : 1;
+      while (*p && isspace ((unsigned char)*p))
+        p++;
+      if (!*p || !strncmp (p, "End-of-", 7))
+        break;
+      if (num >= alloc)
+        {
+          Acis_Rec *n;
+          alloc = alloc ? alloc * 2 : 64;
+          n = (Acis_Rec *)realloc (recs, alloc * sizeof (Acis_Rec));
+          if (!n)
+            {
+              free (recs);
+              return 1;
+            }
+          recs = n;
+        }
+      r = &recs[num++];
+      memset (r, 0, sizeof (*r));
+      l = strcspn (p, " \t\r\n#");
+      memcpy (r->name, p, l < sizeof (r->name) ? l : sizeof (r->name) - 1);
+      p += l;
+      while (1)
+        {
+          char *end;
+          double d;
+          while (*p && isspace ((unsigned char)*p))
+            p++;
+          if (!*p)
+            {
+              free (recs);
+              return 1; // unterminated record
+            }
+          if (*p == '#')
+            {
+              p++;
+              break;
+            }
+          if (skip > 0)
+            {
+              skip--;
+              p += strcspn (p, " \t\r\n#");
+              continue;
+            }
+          if (*p == '$')
+            {
+              const long v = strtol (p + 1, &end, 10);
+              if (r->np < 12)
+                r->p[r->np] = (int)v;
+              r->np++;
+              p = end > p + 1 ? end : p + 1;
+              continue;
+            }
+          if (*p == '@') // a string with its length
+            {
+              long len = strtol (p + 1, &end, 10);
+              p = end > p + 1 ? end : p + 1;
+              if (*p == ' ')
+                p++;
+              while (len-- > 0 && *p)
+                p++;
+              continue;
+            }
+          d = strtod (p, &end);
+          if (end != p
+              && (!*end || isspace ((unsigned char)*end) || *end == '#'))
+            {
+              if (r->nn < 16)
+                r->n[r->nn] = d;
+              r->nn++;
+              p = end;
+              continue;
+            }
+          l = strcspn (p, " \t\r\n#");
+          if (r->nw < 8)
+            memcpy (r->w[r->nw], p,
+                    l < sizeof (r->w[0]) ? l : sizeof (r->w[0]) - 1);
+          r->nw++;
+          p += l;
+        }
+    }
+  *recsp = recs;
+  *nump = num;
+  return 0;
+}
+
+typedef struct
+{
+  int set;
+  double a[9], t[3], scale;
+} Acis_Xform;
+
+static dwg_point_3d
+acis_xform (const Acis_Xform *xf, const dwg_point_3d p, const int is_point)
+{
+  dwg_point_3d r;
+  if (!xf->set)
+    return p;
+  r.x = (p.x * xf->a[0] + p.y * xf->a[3] + p.z * xf->a[6]) * xf->scale;
+  r.y = (p.x * xf->a[1] + p.y * xf->a[4] + p.z * xf->a[7]) * xf->scale;
+  r.z = (p.x * xf->a[2] + p.y * xf->a[5] + p.z * xf->a[8]) * xf->scale;
+  if (is_point)
+    {
+      r.x += xf->t[0];
+      r.y += xf->t[1];
+      r.z += xf->t[2];
+    }
+  return r;
+}
+
+/* Read the face of a planar REGION from its SAT, of any version. */
+static int
+acis_profile_read (const char *sat, Acis_Profile *prof)
+{
+  Acis_Rec *recs = NULL;
+  Acis_Xform xf;
+  int num = 0, version, i;
+  int body = -1, lump, shell, face, surf, lp;
+  int error = 1;
+
+  memset (prof, 0, sizeof (*prof));
+  memset (&xf, 0, sizeof (xf));
+  if (acis_parse (sat, &recs, &num, &version))
+    {
+      LOG_ERROR ("Invalid profile ACIS data");
+      return 1;
+    }
+#define ACIS_REC_IS(i, nm)                                                    \
+  ((i) >= 0 && (i) < num && !strcmp (recs[i].name, nm))
+#define ACIS_PTR(i, k)                                                        \
+  ((k) < recs[i].np && (k) < 12 ? recs[i].p[k] : -1)
+#define ACIS_NUM(i, k) recs[i].n[k]
+#define ACIS_HAS_NUMS(i, cnt) (recs[i].nn >= (cnt) && (cnt) <= 16)
+/* the converted SAB has I for reversed */
+#define ACIS_REVERSED(w) (!strcmp (w, "reversed") || !strcmp (w, "I"))
+#define ACIS_PT(i, k)                                                         \
+  acis_v (ACIS_NUM (i, k), ACIS_NUM (i, (k) + 1), ACIS_NUM (i, (k) + 2))
+  for (i = 0; i < num; i++)
+    if (!strcmp (recs[i].name, "body"))
+      {
+        body = i;
+        break;
+      }
+  if (body < 0)
+    {
+      LOG_ERROR ("No ACIS body in the profile");
+      goto done;
+    }
+  i = ACIS_PTR (body, 2);
+  if (ACIS_REC_IS (i, "transform") && ACIS_HAS_NUMS (i, 13))
+    {
+      int k;
+      xf.set = 1;
+      for (k = 0; k < 9; k++)
+        xf.a[k] = ACIS_NUM (i, k);
+      for (k = 0; k < 3; k++)
+        xf.t[k] = ACIS_NUM (i, 9 + k);
+      xf.scale = ACIS_NUM (i, 12);
+    }
+  lump = ACIS_PTR (body, 0);
+  if (!ACIS_REC_IS (lump, "lump") || ACIS_PTR (lump, 0) >= 0)
+    {
+      LOG_ERROR ("The profile must have a single ACIS lump");
+      goto done;
+    }
+  shell = ACIS_PTR (lump, 1);
+  face = ACIS_REC_IS (shell, "shell") ? ACIS_PTR (shell, 2) : -1;
+  if (!ACIS_REC_IS (face, "face") || ACIS_PTR (face, 0) >= 0)
+    {
+      LOG_ERROR ("The profile must have a single ACIS face");
+      goto done;
+    }
+  surf = ACIS_PTR (face, 4);
+  if (!ACIS_REC_IS (surf, "plane-surface") || !ACIS_HAS_NUMS (surf, 6))
+    {
+      LOG_ERROR ("The profile must be planar");
+      goto done;
+    }
+  prof->root = acis_xform (&xf, ACIS_PT (surf, 0), 1);
+  prof->n = acis_unit_v (acis_xform (&xf, ACIS_PT (surf, 3), 0));
+  if (ACIS_REVERSED (recs[face].w[0]))
+    prof->n = acis_mul_v (prof->n, -1.0);
+  for (lp = ACIS_PTR (face, 1); lp >= 0; lp = ACIS_PTR (lp, 0))
+    {
+      Acis_Ploop *loop;
+      int first, c, n = 0;
+      if (!ACIS_REC_IS (lp, "loop") || prof->num > (unsigned)num)
+        {
+          LOG_ERROR ("Invalid ACIS loop in the profile");
+          goto done;
+        }
+      loop = (Acis_Ploop *)realloc (prof->loops,
+                                    (prof->num + 1) * sizeof (Acis_Ploop));
+      if (!loop)
+        goto done;
+      prof->loops = loop;
+      loop = &prof->loops[prof->num++];
+      memset (loop, 0, sizeof (*loop));
+      first = ACIS_PTR (lp, 1);
+      c = first;
+      do
+        {
+          Acis_Pedge *pe;
+          int edge, v1, v2, pt1, pt2, curve, cfwd, efwd;
+          if (!ACIS_REC_IS (c, "coedge") || n > num)
+            {
+              LOG_ERROR ("Invalid ACIS coedge in the profile");
+              goto done;
+            }
+          edge = ACIS_PTR (c, 3);
+          if (!ACIS_REC_IS (edge, "edge"))
+            {
+              LOG_ERROR ("Invalid ACIS edge in the profile");
+              goto done;
+            }
+          cfwd = !ACIS_REVERSED (recs[c].w[0]);
+          efwd = !ACIS_REVERSED (recs[edge].w[0]);
+          v1 = ACIS_PTR (edge, 0);
+          v2 = ACIS_PTR (edge, 1);
+          curve = ACIS_PTR (edge, 3);
+          if (!ACIS_REC_IS (v1, "vertex") || !ACIS_REC_IS (v2, "vertex"))
+            {
+              LOG_ERROR ("Invalid ACIS vertex in the profile");
+              goto done;
+            }
+          // the point is the last pointer
+          pt1 = recs[v1].np >= 1 && recs[v1].np <= 12
+                    ? recs[v1].p[recs[v1].np - 1]
+                    : -1;
+          pt2 = recs[v2].np >= 1 && recs[v2].np <= 12
+                    ? recs[v2].p[recs[v2].np - 1]
+                    : -1;
+          if (!ACIS_REC_IS (pt1, "point") || !ACIS_REC_IS (pt2, "point")
+              || !ACIS_HAS_NUMS (pt1, 3) || !ACIS_HAS_NUMS (pt2, 3))
+            {
+              LOG_ERROR ("Invalid ACIS point in the profile");
+              goto done;
+            }
+          pe = (Acis_Pedge *)realloc (loop->e,
+                                      (loop->num + 1) * sizeof (Acis_Pedge));
+          if (!pe)
+            goto done;
+          loop->e = pe;
+          pe = &loop->e[loop->num++];
+          memset (pe, 0, sizeof (*pe));
+          pe->p0 = acis_xform (&xf, ACIS_PT (cfwd ? pt1 : pt2, 0), 1);
+          pe->p1 = acis_xform (&xf, ACIS_PT (cfwd ? pt2 : pt1, 0), 1);
+          pe->fwd = cfwd == efwd;
+          if (ACIS_REC_IS (curve, "straight-curve"))
+            pe->ell = 0;
+          else if (ACIS_REC_IS (curve, "ellipse-curve")
+                   && ACIS_HAS_NUMS (curve, 10))
+            {
+              pe->ell = 1;
+              pe->c = acis_xform (&xf, ACIS_PT (curve, 0), 1);
+              pe->n = acis_unit_v (acis_xform (&xf, ACIS_PT (curve, 3), 0));
+              pe->m = acis_xform (&xf, ACIS_PT (curve, 6), 0);
+              pe->ratio = ACIS_NUM (curve, 9);
+              if (!(pe->ratio > 0.0) || !(acis_len_v (pe->m) > 0.0))
+                {
+                  LOG_ERROR ("Invalid ACIS ellipse in the profile");
+                  goto done;
+                }
+            }
+          else
+            {
+              LOG_ERROR ("Unsupported profile curve %s",
+                         curve >= 0 && curve < num ? recs[curve].name
+                                                   : "(none)");
+              goto done;
+            }
+          pe->closed = v1 == v2;
+          n++;
+          c = ACIS_PTR (c, 0);
+        }
+      while (c != first);
+      if (loop->num != 1 && loop->e[0].closed)
+        loop->e[0].closed = 0;
+      if (loop->num == 1 && (!loop->e[0].ell || !loop->e[0].closed))
+        {
+          LOG_ERROR ("Invalid single edge ACIS loop in the profile");
+          goto done;
+        }
+    }
+  if (!prof->num)
+    {
+      LOG_ERROR ("Empty profile");
+      goto done;
+    }
+  error = 0;
+done:
+#undef ACIS_REC_IS
+#undef ACIS_PTR
+#undef ACIS_NUM
+#undef ACIS_HAS_NUMS
+#undef ACIS_PT
+#undef ACIS_REVERSED
+  free (recs);
+  if (error)
+    acis_profile_free (prof);
+  return error;
+}
+
+/* the ellipse helpers */
+static dwg_point_3d
+acis_ell_minor (const Acis_Pedge *e)
+{
+  return acis_mul_v (acis_unit_v (acis_cross_v (e->n, e->m)),
+                     e->ratio * acis_len_v (e->m));
+}
+static double
+acis_ell_param (const Acis_Pedge *e, const dwg_point_3d p)
+{
+  const dwg_point_3d d = acis_sub_v (p, e->c);
+  const dwg_point_3d mi = acis_ell_minor (e);
+  return atan2 (acis_dot_v (d, mi) / acis_dot_v (mi, mi),
+                acis_dot_v (d, e->m) / acis_dot_v (e->m, e->m));
+}
+static dwg_point_3d
+acis_ell_point (const Acis_Pedge *e, const double u)
+{
+  return acis_add_v (e->c, acis_add_v (acis_mul_v (e->m, cos (u)),
+                                       acis_mul_v (acis_ell_minor (e),
+                                                   sin (u))));
+}
+/* the tangent in the direction of the traversal */
+static dwg_point_3d
+acis_ell_tangent (const Acis_Pedge *e, const double u)
+{
+  const dwg_point_3d t
+      = acis_add_v (acis_mul_v (e->m, -sin (u)),
+                    acis_mul_v (acis_ell_minor (e), cos (u)));
+  return e->fwd ? t : acis_mul_v (t, -1.0);
+}
+static void
+acis_ell_range (const Acis_Pedge *e, double *u0, double *u1)
+{
+  *u0 = acis_ell_param (e, e->p0);
+  if (e->closed)
+    *u1 = *u0 + (e->fwd ? 2.0 * M_PI : -2.0 * M_PI);
+  else
+    {
+      *u1 = acis_ell_param (e, e->p1);
+      if (e->fwd)
+        while (*u1 <= *u0 + 1e-12)
+          *u1 += 2.0 * M_PI;
+      else
+        while (*u1 >= *u0 - 1e-12)
+          *u1 -= 2.0 * M_PI;
+    }
+}
+
+/* The area of a loop, positive when counter-clockwise around up */
+static double
+acis_loop_area (const Acis_Ploop *loop, const dwg_point_3d up)
+{
+  const dwg_point_3d o = loop->e[0].p0;
+  dwg_point_3d prev = o;
+  double sum = 0.0;
+  unsigned i;
+#define ACIS_AREA_TO(q)                                                       \
+  sum += acis_dot_v (acis_cross_v (acis_sub_v (prev, o), acis_sub_v (q, o)),  \
+                     up);                                                     \
+  prev = q
+  for (i = 0; i < loop->num; i++)
+    {
+      const Acis_Pedge *e = &loop->e[i];
+      if (e->ell)
+        {
+          double u0, u1;
+          int k;
+          acis_ell_range (e, &u0, &u1);
+          for (k = 1; k < 32; k++)
+            {
+              const dwg_point_3d q
+                  = acis_ell_point (e, u0 + (u1 - u0) * k / 32.0);
+              ACIS_AREA_TO (q);
+            }
+        }
+      ACIS_AREA_TO (e->p1);
+    }
+#undef ACIS_AREA_TO
+  return sum / 2.0;
+}
+
+static void
+acis_loop_reverse (Acis_Ploop *loop)
+{
+  unsigned i;
+  for (i = 0; i < loop->num / 2; i++)
+    {
+      const Acis_Pedge tmp = loop->e[i];
+      loop->e[i] = loop->e[loop->num - 1 - i];
+      loop->e[loop->num - 1 - i] = tmp;
+    }
+  for (i = 0; i < loop->num; i++)
+    {
+      const dwg_point_3d tmp = loop->e[i].p0;
+      loop->e[i].p0 = loop->e[i].p1;
+      loop->e[i].p1 = tmp;
+      loop->e[i].fwd = !loop->e[i].fwd;
+    }
+}
+
+/* Orient the outer loop counter-clockwise around up, the holes clockwise,
+   so that the profile is left of each edge. Returns the outer loop index. */
+static int
+acis_profile_orient (Acis_Profile *prof, const dwg_point_3d up)
+{
+  unsigned i;
+  int outer = -1;
+  double max = 0.0;
+  double *area = (double *)calloc (prof->num, sizeof (double));
+  if (!area)
+    return -1;
+  for (i = 0; i < prof->num; i++)
+    {
+      area[i] = acis_loop_area (&prof->loops[i], up);
+      if (fabs (area[i]) > max)
+        {
+          max = fabs (area[i]);
+          outer = (int)i;
+        }
+    }
+  if (outer < 0 || !(max > 0.0))
+    {
+      LOG_ERROR ("Empty profile area");
+      free (area);
+      return -1;
+    }
+  for (i = 0; i < prof->num; i++)
+    if (((int)i == outer) != (area[i] > 0.0))
+      acis_loop_reverse (&prof->loops[i]);
+  free (area);
+  return outer;
+}
+
+/* The point of the history and wireframe: the average profile vertex */
+static dwg_point_3d
+acis_profile_center (const Acis_Profile *prof)
+{
+  dwg_point_3d c = acis_v (0.0, 0.0, 0.0);
+  const Acis_Ploop *loop = &prof->loops[0];
+  unsigned i;
+  for (i = 0; i < loop->num; i++)
+    c = acis_add_v (c, loop->e[i].p0);
+  return acis_mul_v (c, 1.0 / loop->num);
+}
+
+/* The top layer of a tapered extrusion: offset each edge by dist to its left
+   (inwards for the outer loop), moved by d. Only straight edges and circles.
+ */
+static int
+acis_taper_layer (const Acis_Profile *prof, Acis_Pedge *top,
+                  const dwg_point_3d up, const dwg_point_3d d,
+                  const double dist)
+{
+  unsigned l, i, g = 0;
+  for (l = 0; l < prof->num; l++)
+    {
+      const Acis_Ploop *loop = &prof->loops[l];
+      const unsigned n = loop->num;
+      if (n == 1)
+        {
+          const Acis_Pedge *e = &loop->e[0];
+          const int ccw = e->fwd == (acis_dot_v (e->n, up) > 0.0);
+          const double r = acis_len_v (e->m) + (ccw ? -dist : dist);
+          Acis_Pedge *t = &top[g];
+          if (fabs (e->ratio - 1.0) > 1e-9)
+            {
+              LOG_ERROR ("A tapered extrusion of an ellipse is not supported");
+              return 1;
+            }
+          if (!(r > 1e-9 * acis_len_v (e->m)))
+            {
+              LOG_ERROR ("The taper angle is too large");
+              return 1;
+            }
+          *t = *e;
+          t->c = acis_add_v (e->c, d);
+          t->m = acis_mul_v (acis_unit_v (e->m), r);
+          t->p0 = t->p1 = acis_add_v (
+              t->c, acis_mul_v (acis_unit_v (acis_sub_v (e->p0, e->c)), r));
+          g++;
+          continue;
+        }
+      for (i = 0; i < n; i++)
+        {
+          const Acis_Pedge *ei = &loop->e[i];
+          const Acis_Pedge *ej = &loop->e[(i + n - 1) % n];
+          const dwg_point_3d ti = acis_unit_v (acis_sub_v (ei->p1, ei->p0));
+          const dwg_point_3d tj = acis_unit_v (acis_sub_v (ej->p1, ej->p0));
+          const dwg_point_3d a = acis_add_v (
+              ej->p0, acis_mul_v (acis_cross_v (up, tj), dist));
+          const dwg_point_3d b = acis_add_v (
+              ei->p0, acis_mul_v (acis_cross_v (up, ti), dist));
+          const double denom = acis_dot_v (acis_cross_v (ti, tj), up);
+          dwg_point_3d v = b;
+          if (ei->ell)
+            {
+              LOG_ERROR ("A tapered extrusion of arcs is not supported");
+              return 1;
+            }
+          if (fabs (denom) > 1e-12)
+            v = acis_add_v (
+                b, acis_mul_v (ti, acis_dot_v (acis_cross_v (
+                                                   acis_sub_v (a, b), tj),
+                                               up)
+                                       / denom));
+          top[g + i] = *ei;
+          top[g + i].p0 = acis_add_v (v, d);
+        }
+      for (i = 0; i < n; i++)
+        {
+          const Acis_Pedge *ei = &loop->e[i];
+          Acis_Pedge *t = &top[g + i];
+          t->p1 = top[g + (i + 1) % n].p0;
+          if (!(acis_dot_v (acis_sub_v (t->p1, t->p0),
+                            acis_sub_v (ei->p1, ei->p0))
+                > 0.0))
+            {
+              LOG_ERROR ("The taper angle is too large");
+              return 1;
+            }
+        }
+      g += n;
+    }
+  return 0;
+}
+
+/* The lateral cylinder or cone of an ellipse edge swept from e0 to e1. */
+static int
+acis_sweep_cone (Acis_Sat *s, const Acis_Pedge *e0, const Acis_Pedge *e1,
+                 int *fwd)
+{
+  const dwg_point_3d d = acis_sub_v (e1->c, e0->c);
+  const double l = acis_len_v (d);
+  const dwg_point_3d dh = acis_unit_v (d);
+  const double dr = acis_len_v (e1->m) - acis_len_v (e0->m);
+  dwg_point_3d major = e0->m, r, o;
+  double ratio = e0->ratio, sin_a = 0.0, cos_a = 1.0, u0;
+  if (!(l > 0.0))
+    return -1;
+  if (fabs (fabs (acis_dot_v (e0->n, dh)) - 1.0) < 1e-9)
+    {
+      const double h = sqrt (dr * dr + l * l);
+      sin_a = dr / h;
+      cos_a = l / h;
+    }
+  else
+    {
+      // oblique: the perpendicular section of the elliptical cylinder
+      const dwg_point_3d mi = acis_ell_minor (e0);
+      const dwg_point_3d a
+          = acis_sub_v (e0->m, acis_mul_v (dh, acis_dot_v (e0->m, dh)));
+      const dwg_point_3d b
+          = acis_sub_v (mi, acis_mul_v (dh, acis_dot_v (mi, dh)));
+      const double aa = acis_dot_v (a, a), bb = acis_dot_v (b, b);
+      const double u = 0.5 * atan2 (2.0 * acis_dot_v (a, b), aa - bb);
+      dwg_point_3d m1 = acis_add_v (acis_mul_v (a, cos (u)),
+                                    acis_mul_v (b, sin (u)));
+      dwg_point_3d m2 = acis_add_v (acis_mul_v (a, -sin (u)),
+                                    acis_mul_v (b, cos (u)));
+      if (fabs (dr) > 1e-9 * acis_len_v (e0->m))
+        return -1;
+      if (acis_len_v (m2) > acis_len_v (m1))
+        {
+          const dwg_point_3d tmp = m1;
+          m1 = m2;
+          m2 = tmp;
+        }
+      if (!(acis_len_v (m1) > 0.0))
+        return -1;
+      major = m1;
+      ratio = acis_len_v (m2) / acis_len_v (m1);
+    }
+  u0 = acis_ell_param (e0, e0->p0);
+  r = acis_sub_v (e0->p0, e0->c);
+  r = acis_sub_v (r, acis_mul_v (dh, acis_dot_v (r, dh)));
+  o = acis_cross_v (acis_ell_tangent (e0, u0), dh);
+  *fwd = acis_dot_v (o, r) > 0.0;
+  return acis_cone (s, e0->c, dh, major, ratio, sin_a, cos_a);
+}
+
+static int
+acis_pedge_curve (Acis_Sat *s, const Acis_Pedge *e)
+{
+  if (e->ell)
+    return acis_ellipse (s, e->c, e->n, e->m, e->ratio);
+  return acis_straight (s, e->p0, acis_unit_v (acis_sub_v (e->p1, e->p0)));
+}
+
+/* Sweep the oriented profile through nlayers layers, by the translations
+   offs (offs[0] is 0), the profile left of its edges seen from up. The
+   2-layer extrusion may be tapered: its top edges offset by dist. */
+static char *
+acis_sweep_sat (const Acis_Profile *prof, const dwg_point_3d up,
+                const dwg_point_3d *offs, const unsigned nlayers,
+                const double dist)
+{
+  Acis_Brep b;
+  Acis_Pedge *lay;
+  int *vtx, *edg, *con;
+  unsigned ne = 0, l, i, k, g;
+  int body, lump, shell, ok = 1;
+  char *sat = NULL;
+
+  for (l = 0; l < prof->num; l++)
+    ne += prof->loops[l].num;
+  if (nlayers < 2 || !ne)
+    return NULL;
+  lay = (Acis_Pedge *)calloc (nlayers * ne, sizeof (Acis_Pedge));
+  vtx = (int *)calloc (nlayers * ne, sizeof (int));
+  edg = (int *)calloc (nlayers * ne, sizeof (int));
+  con = (int *)calloc (nlayers * ne, sizeof (int));
+  if (!lay || !vtx || !edg || !con)
+    goto done;
+  g = 0;
+  for (l = 0; l < prof->num; l++)
+    for (i = 0; i < prof->loops[l].num; i++)
+      lay[g++] = prof->loops[l].e[i];
+  for (k = 1; k < nlayers; k++)
+    {
+      Acis_Pedge *t = &lay[k * ne];
+      if (dist != 0.0 && nlayers == 2)
+        {
+          if (acis_taper_layer (prof, t, up, offs[1], dist))
+            goto done;
+          continue;
+        }
+      for (g = 0; g < ne; g++)
+        {
+          t[g] = lay[g];
+          t[g].p0 = acis_add_v (lay[g].p0, offs[k]);
+          t[g].p1 = acis_add_v (lay[g].p1, offs[k]);
+          t[g].c = acis_add_v (lay[g].c, offs[k]);
+        }
+    }
+
+  memset (&b, 0, sizeof (b));
+  body = acis_reserve (&b.sat);
+  lump = acis_reserve (&b.sat);
+  shell = acis_reserve (&b.sat);
+#define ACIS_LOOP_FOR                                                         \
+  for (l = 0, g = 0; l < prof->num; g += prof->loops[l].num, l++)
+#define ACIS_NEXT(i) (g + ((i) + 1) % prof->loops[l].num)
+  for (k = 0; k < nlayers; k++)
+    for (g = 0; g < ne; g++)
+      vtx[k * ne + g] = acis_bvertex (&b, lay[k * ne + g].p0);
+  for (k = 0; k < nlayers; k++)
+    ACIS_LOOP_FOR
+    {
+      for (i = 0; i < prof->loops[l].num; i++)
+        {
+          const Acis_Pedge *e = &lay[k * ne + g + i];
+          edg[k * ne + g + i] = acis_bedge (
+              &b, vtx[k * ne + g + i], vtx[k * ne + ACIS_NEXT (i)],
+              acis_pedge_curve (&b.sat, e), e->ell ? e->fwd : 1);
+          if (k + 1 < nlayers && prof->loops[l].num > 1)
+            {
+              const dwg_point_3d p = e->p0;
+              const dwg_point_3d q = lay[(k + 1) * ne + g + i].p0;
+              con[k * ne + g + i] = acis_bedge (
+                  &b, vtx[k * ne + g + i], vtx[(k + 1) * ne + g + i],
+                  acis_straight (&b.sat, p, acis_unit_v (acis_sub_v (q, p))),
+                  1);
+            }
+        }
+    }
+  // the bottom
+  acis_bface (&b, acis_plane (&b.sat, lay[0].p0, acis_mul_v (up, -1.0)), 1);
+  ACIS_LOOP_FOR
+  {
+    acis_bloop (&b);
+    for (i = prof->loops[l].num; i > 0; i--)
+      acis_bcoedge (&b, edg[g + i - 1], 0);
+  }
+  // the sides
+  for (k = 0; k + 1 < nlayers && ok; k++)
+    ACIS_LOOP_FOR
+    {
+      for (i = 0; i < prof->loops[l].num && ok; i++)
+        {
+          const Acis_Pedge *e0 = &lay[k * ne + g + i];
+          const Acis_Pedge *e1 = &lay[(k + 1) * ne + g + i];
+          int surface, fwd = 1;
+          if (e0->ell)
+            surface = acis_sweep_cone (&b.sat, e0, e1, &fwd);
+          else
+            {
+              const dwg_point_3d n
+                  = acis_cross_v (acis_sub_v (e0->p1, e0->p0),
+                                  acis_sub_v (e1->p0, e0->p0));
+              surface = acis_len_v (n) > 0.0
+                            ? acis_plane (&b.sat, e0->p0, acis_unit_v (n))
+                            : -1;
+            }
+          if (surface < 0)
+            {
+              LOG_ERROR ("Unsupported sweep of the profile edge");
+              ok = 0;
+              break;
+            }
+          acis_bface (&b, surface, fwd);
+          acis_bloop (&b);
+          acis_bcoedge (&b, edg[k * ne + g + i], 1);
+          if (prof->loops[l].num == 1)
+            acis_bloop (&b);
+          else
+            acis_bcoedge (&b, con[k * ne + ACIS_NEXT (i)], 1);
+          acis_bcoedge (&b, edg[(k + 1) * ne + g + i], 0);
+          if (prof->loops[l].num > 1)
+            acis_bcoedge (&b, con[k * ne + g + i], 0);
+        }
+    }
+  // the top
+  k = nlayers - 1;
+  acis_bface (&b, acis_plane (&b.sat, lay[k * ne].p0, up), 1);
+  ACIS_LOOP_FOR
+  {
+    acis_bloop (&b);
+    for (i = 0; i < prof->loops[l].num; i++)
+      acis_bcoedge (&b, edg[k * ne + g + i], 1);
+  }
+#undef ACIS_LOOP_FOR
+#undef ACIS_NEXT
+  if (!ok)
+    b.sat.error = 1;
+  sat = acis_brep_finish (&b, body, lump, shell, -1);
+done:
+  free (lay);
+  free (vtx);
+  free (edg);
+  free (con);
+  return sat;
+}
+
+/* The surface of revolution of a profile edge around the axis a, ax: a
+   plane, cone, cylinder or torus. apex0/1 if the start/end point is the apex
+   of a cone. */
+static int
+acis_revolve_surface (Acis_Sat *s, const Acis_Pedge *e, const dwg_point_3d a,
+                      const dwg_point_3d ax, const dwg_point_3d up,
+                      const double tol, int *fwd, int *apex0, int *apex1)
+{
+  *apex0 = *apex1 = 0;
+  if (e->ell)
+    {
+      const double zc = acis_dot_v (acis_sub_v (e->c, a), ax);
+      const dwg_point_3d f = acis_add_v (a, acis_mul_v (ax, zc));
+      const double u0 = acis_ell_param (e, e->p0);
+      const dwg_point_3d o = acis_cross_v (acis_ell_tangent (e, u0), up);
+      *fwd = acis_dot_v (o, acis_sub_v (e->p0, e->c)) > 0.0;
+      return acis_torus (s, f, ax, acis_len_v (acis_sub_v (e->c, f)),
+                         acis_len_v (e->m),
+                         acis_unit_v (acis_sub_v (e->c, f)));
+    }
+  else
+    {
+      const double z0 = acis_dot_v (acis_sub_v (e->p0, a), ax);
+      const double z1 = acis_dot_v (acis_sub_v (e->p1, a), ax);
+      const dwg_point_3d r0
+          = acis_sub_v (acis_sub_v (e->p0, a), acis_mul_v (ax, z0));
+      const dwg_point_3d r1
+          = acis_sub_v (acis_sub_v (e->p1, a), acis_mul_v (ax, z1));
+      const double l0 = acis_len_v (r0), l1 = acis_len_v (r1);
+      const dwg_point_3d udir = acis_unit_v (l0 >= l1 ? r0 : r1);
+      const dwg_point_3d o = acis_cross_v (
+          acis_unit_v (acis_sub_v (e->p1, e->p0)), up);
+      const double rb = l0 >= l1 ? l0 : l1, zb = l0 >= l1 ? z0 : z1;
+      const double ro = l0 >= l1 ? l1 : l0, zo = l0 >= l1 ? z1 : z0;
+      double len;
+      if (fabs (z1 - z0) < tol)
+        {
+          *fwd = 1;
+          return acis_plane (s, e->p0, acis_unit_v (o));
+        }
+      len = sqrt ((ro - rb) * (ro - rb) + (zo - zb) * (zo - zb));
+      *fwd = acis_dot_v (o, udir) > 0.0;
+      *apex0 = l0 < tol;
+      *apex1 = l1 < tol;
+      return acis_cone (s, acis_add_v (a, acis_mul_v (ax, zb)),
+                        acis_mul_v (ax, zo > zb ? 1.0 : -1.0),
+                        acis_mul_v (udir, rb), 1.0, (ro - rb) / len,
+                        fabs (zo - zb) / len);
+    }
+}
+
+/* Revolve the profile around the axis through a with the unit direction ax
+   by angle (0 < angle <= 2pi). The profile plane must contain the axis, the
+   profile must be on one side of it, with straight edges and circles. */
+static char *
+acis_revolve_sat (Acis_Profile *prof, const dwg_point_3d a,
+                  const dwg_point_3d ax, const double angle)
+{
+  Acis_Brep b;
+  Acis_Pedge *pe = NULL;
+  int *v0 = NULL, *v1 = NULL, *e0 = NULL, *e1 = NULL, *arc = NULL;
+  char *onax = NULL, *axe = NULL;
+  unsigned ne = 0, l, i, g;
+  int body, lump, shell, ok = 1, full;
+  double scale = 0.0, tol, side = 0.0;
+  dwg_point_3d up;
+  char *sat = NULL;
+
+#define ACIS_DIST_AXIS(p)                                                     \
+  acis_len_v (acis_sub_v (                                                    \
+      acis_sub_v (p, a), acis_mul_v (ax, acis_dot_v (acis_sub_v (p, a), ax))))
+#define ACIS_SIDE(p) acis_dot_v (acis_cross_v (ax, acis_sub_v (p, a)), prof->n)
+  for (l = 0; l < prof->num; l++)
+    for (i = 0; i < prof->loops[l].num; i++)
+      {
+        const Acis_Pedge *e = &prof->loops[l].e[i];
+        const double d = acis_len_v (acis_sub_v (e->p0, a));
+        const double sd = ACIS_SIDE (e->p0);
+        if (d > scale)
+          scale = d;
+        if (fabs (sd) > fabs (side))
+          side = sd;
+        ne++;
+      }
+  tol = 1e-9 * (1.0 + scale);
+  if (fabs (acis_dot_v (prof->n, ax)) > 1e-9
+      || fabs (acis_dot_v (acis_sub_v (a, prof->root), prof->n)) > tol)
+    {
+      LOG_ERROR ("The revolve axis must be in the profile plane");
+      return NULL;
+    }
+  if (!(fabs (side) > tol))
+    {
+      LOG_ERROR ("The profile is on the revolve axis");
+      return NULL;
+    }
+  for (l = 0; l < prof->num; l++)
+    for (i = 0; i < prof->loops[l].num; i++)
+      {
+        const Acis_Pedge *e = &prof->loops[l].e[i];
+        if (ACIS_SIDE (e->p0) * (side > 0.0 ? 1.0 : -1.0) < -tol)
+          {
+            LOG_ERROR ("The profile crosses the revolve axis");
+            return NULL;
+          }
+        if (e->ell
+            && (fabs (e->ratio - 1.0) > 1e-9
+                || fabs (fabs (acis_dot_v (e->n, prof->n)) - 1.0) > 1e-9))
+          {
+            LOG_ERROR ("A revolved ellipse is not supported");
+            return NULL;
+          }
+        if (e->ell
+            && (ACIS_DIST_AXIS (e->c) - acis_len_v (e->m) < tol
+                || ACIS_SIDE (e->c) * side < 0.0))
+          {
+            LOG_ERROR ("A revolved circle touches the revolve axis");
+            return NULL;
+          }
+      }
+  up = acis_mul_v (prof->n, side > 0.0 ? 1.0 : -1.0);
+  if (acis_profile_orient (prof, up) < 0)
+    return NULL;
+  full = angle > 2.0 * M_PI - 1e-9;
+
+  pe = (Acis_Pedge *)calloc (ne, sizeof (Acis_Pedge));
+  v0 = (int *)calloc (ne, sizeof (int));
+  v1 = (int *)calloc (ne, sizeof (int));
+  e0 = (int *)calloc (ne, sizeof (int));
+  e1 = (int *)calloc (ne, sizeof (int));
+  arc = (int *)calloc (ne, sizeof (int));
+  onax = (char *)calloc (ne, 1);
+  axe = (char *)calloc (ne, 1);
+  if (!pe || !v0 || !v1 || !e0 || !e1 || !arc || !onax || !axe)
+    goto done;
+  g = 0;
+  for (l = 0; l < prof->num; l++)
+    for (i = 0; i < prof->loops[l].num; i++, g++)
+      {
+        pe[g] = prof->loops[l].e[i];
+        onax[g] = ACIS_DIST_AXIS (pe[g].p0) < tol;
+        v0[g] = v1[g] = e0[g] = e1[g] = arc[g] = -1;
+      }
+#define ACIS_LOOP_FOR                                                         \
+  for (l = 0, g = 0; l < prof->num; g += prof->loops[l].num, l++)
+#define ACIS_NEXT(i) (g + ((i) + 1) % prof->loops[l].num)
+  ACIS_LOOP_FOR
+  {
+    for (i = 0; i < prof->loops[l].num; i++)
+      axe[g + i] = !pe[g + i].ell && onax[g + i] && onax[ACIS_NEXT (i)];
+  }
+
+  memset (&b, 0, sizeof (b));
+  body = acis_reserve (&b.sat);
+  lump = acis_reserve (&b.sat);
+  shell = acis_reserve (&b.sat);
+  // the vertices, profile edges and arcs
+  for (g = 0; g < ne; g++)
+    {
+      const dwg_point_3d f = acis_add_v (
+          a, acis_mul_v (ax, acis_dot_v (acis_sub_v (pe[g].p0, a), ax)));
+      if (full && (pe[g].closed || onax[g]))
+        continue; // no arc, maybe an apex vertex later
+      v0[g] = acis_bvertex (&b, pe[g].p0);
+      if (full)
+        v1[g] = v0[g];
+      else
+        v1[g] = onax[g] ? v0[g]
+                        : acis_bvertex (&b, acis_rotate_v (pe[g].p0, a, ax,
+                                                           angle, 1));
+      if (!onax[g])
+        arc[g] = acis_bedge (&b, v0[g], v1[g],
+                             acis_ellipse (&b.sat, f, ax,
+                                           acis_sub_v (pe[g].p0, f), 1.0),
+                             1);
+    }
+  if (!full)
+    ACIS_LOOP_FOR
+    {
+      for (i = 0; i < prof->loops[l].num; i++)
+        {
+          Acis_Pedge r = pe[g + i];
+          e0[g + i] = acis_bedge (&b, v0[g + i], v0[ACIS_NEXT (i)],
+                                  acis_pedge_curve (&b.sat, &r),
+                                  r.ell ? r.fwd : 1);
+          if (axe[g + i])
+            {
+              e1[g + i] = e0[g + i];
+              continue;
+            }
+          r.p0 = acis_rotate_v (r.p0, a, ax, angle, 1);
+          r.p1 = acis_rotate_v (r.p1, a, ax, angle, 1);
+          r.c = acis_rotate_v (r.c, a, ax, angle, 1);
+          r.n = acis_rotate_v (r.n, a, ax, angle, 0);
+          r.m = acis_rotate_v (r.m, a, ax, angle, 0);
+          e1[g + i] = acis_bedge (&b, v1[g + i], v1[ACIS_NEXT (i)],
+                                  acis_pedge_curve (&b.sat, &r),
+                                  r.ell ? r.fwd : 1);
+        }
+    }
+  // the faces of revolution
+  ACIS_LOOP_FOR
+  {
+    for (i = 0; i < prof->loops[l].num && ok; i++)
+      {
+        const unsigned gi = g + i, gn = ACIS_NEXT (i);
+        int fwd, apex0, apex1, surface;
+        if (axe[gi])
+          continue;
+        surface = acis_revolve_surface (&b.sat, &pe[gi], a, ax, up, tol, &fwd,
+                                        &apex0, &apex1);
+        acis_bface (&b, surface, fwd);
+        if (!full)
+          {
+            acis_bloop (&b);
+            acis_bcoedge (&b, e0[gi], 1);
+            if (!onax[gn])
+              acis_bcoedge (&b, arc[gn], 1);
+            acis_bcoedge (&b, e1[gi], 0);
+            if (!onax[gi])
+              acis_bcoedge (&b, arc[gi], 0);
+          }
+        else if (!pe[gi].closed)
+          {
+            if (!onax[gn])
+              {
+                acis_bloop (&b);
+                acis_bcoedge (&b, arc[gn], 1);
+              }
+            else if (apex1)
+              {
+                const int v = acis_bvertex (&b, pe[gn].p0);
+                acis_bloop (&b);
+                acis_bcoedge (&b, acis_bedge (&b, v, v, -1, 1), 0);
+              }
+            if (!onax[gi])
+              {
+                acis_bloop (&b);
+                acis_bcoedge (&b, arc[gi], 0);
+              }
+            else if (apex0)
+              {
+                const int v = acis_bvertex (&b, pe[gi].p0);
+                acis_bloop (&b);
+                acis_bcoedge (&b, acis_bedge (&b, v, v, -1, 1), 0);
+              }
+          }
+      }
+  }
+  if (!full)
+    {
+      // the start and end caps
+      acis_bface (&b,
+                  acis_plane (&b.sat, pe[0].p0, acis_mul_v (up, -1.0)), 1);
+      ACIS_LOOP_FOR
+      {
+        acis_bloop (&b);
+        for (i = prof->loops[l].num; i > 0; i--)
+          acis_bcoedge (&b, e0[g + i - 1], 0);
+      }
+      acis_bface (&b,
+                  acis_plane (&b.sat,
+                              acis_rotate_v (pe[0].p0, a, ax, angle, 1),
+                              acis_rotate_v (up, a, ax, angle, 0)),
+                  1);
+      ACIS_LOOP_FOR
+      {
+        acis_bloop (&b);
+        for (i = 0; i < prof->loops[l].num; i++)
+          acis_bcoedge (&b, e1[g + i], 1);
+      }
+    }
+#undef ACIS_LOOP_FOR
+#undef ACIS_NEXT
+#undef ACIS_DIST_AXIS
+#undef ACIS_SIDE
+  if (!ok)
+    b.sat.error = 1;
+  sat = acis_brep_finish (&b, body, lump, shell, -1);
+done:
+  free (pe);
+  free (v0);
+  free (v1);
+  free (e0);
+  free (e1);
+  free (arc);
+  free (onax);
+  free (axe);
+  return sat;
+}
+
+/* The SAB tags */
+static void
+sab_tag_str (Bit_Chain *dat, const BITCODE_RC tag, const char *s,
+             const size_t len)
+{
+  bit_write_RC (dat, tag);
+  bit_write_RC (dat, (BITCODE_RC)len);
+  bit_write_TF (dat, (BITCODE_TF)s, len);
+}
+/* subidents and the ident, e.g. plane-surface */
+static void
+sab_name (Bit_Chain *dat, const char *name)
+{
+  const char *p = name, *dash;
+  while ((dash = strchr (p, '-')) && dash[1])
+    {
+      sab_tag_str (dat, 14, p, (size_t)(dash - p));
+      p = dash + 1;
+    }
+  sab_tag_str (dat, 13, p, strlen (p));
+}
+static void
+sab_ptr (Bit_Chain *dat, const int idx)
+{
+  bit_write_RC (dat, 12);
+  bit_write_RL (dat, (BITCODE_RL)idx);
+}
+static void
+sab_long (Bit_Chain *dat, const int v)
+{
+  bit_write_RC (dat, 4);
+  bit_write_RL (dat, (BITCODE_RL)v);
+}
+static void
+sab_double (Bit_Chain *dat, const double v)
+{
+  bit_write_RC (dat, 6);
+  bit_write_RD (dat, v);
+}
+/* 19 position, 20 vector */
+static void
+sab_3d (Bit_Chain *dat, const BITCODE_RC tag, const dwg_point_3d p)
+{
+  bit_write_RC (dat, tag);
+  bit_write_RD (dat, p.x);
+  bit_write_RD (dat, p.y);
+  bit_write_RD (dat, p.z);
+}
+static void
+sab_bool (Bit_Chain *dat, const int b)
+{
+  bit_write_RC (dat, b ? 10 : 11);
+}
+static void
+sab_bools (Bit_Chain *dat, const int b, const int num)
+{
+  int i;
+  for (i = 0; i < num; i++)
+    sab_bool (dat, b);
+}
+
+/* Convert the ACIS SAT text (any version) to the ASM SAB, as AutoCAD r2018
+   writes it into the AcDs section. Only the records of the geometry the add
+   API creates: the topology, points, straight and elliptical curves, plane,
+   cone, sphere and torus surfaces. Attributes are dropped, a body transform
+   applied to the geometry. Returns 0 on success, with the malloced data. */
+EXPORT int
+dwg_convert_SAT_to_SAB (const char *restrict sat, BITCODE_RC **restrict sabp,
+                        BITCODE_BL *restrict sizep)
+{
+  Acis_Rec *recs = NULL;
+  Acis_Xform xf;
+  Bit_Chain dat = { 0 };
+  int num = 0, version, i, n, error = 1;
+  int *map = NULL;
+  char date[48];
+  double units = 1.0, scale = 1.0;
+  const char *p;
+
+  *sabp = NULL;
+  *sizep = 0;
+  memset (&xf, 0, sizeof (xf));
+  if (!sat || acis_parse (sat, &recs, &num, &version))
+    {
+      LOG_ERROR ("Invalid SAT data");
+      return 1;
+    }
+  // the header: the date in the 2nd line, the units in the 3rd
+  date[0] = '\0';
+  p = strchr (sat, '\n');
+  if (p)
+    {
+      int k;
+      p++;
+      for (k = 0; k < 3 && p; k++)
+        {
+          char *end;
+          const long len = strtol (p, &end, 10);
+          if (end == p || len < 0 || *end != ' '
+              || strlen (end + 1) < (size_t)len)
+            {
+              p = NULL;
+              break;
+            }
+          if (k == 2 && len < (long)sizeof (date))
+            {
+              memcpy (date, end + 1, len);
+              date[len] = '\0';
+            }
+          p = end + 1 + len;
+        }
+      p = p ? strchr (p, '\n') : NULL;
+      if (p)
+        units = strtod (p + 1, NULL);
+    }
+  if (!date[0])
+    dwg_acis_date (date, sizeof (date));
+  if (!(units > 0.0))
+    units = 1.0;
+
+  map = (int *)calloc (num ? num : 1, sizeof (int));
+  if (!map)
+    goto done;
+#define SAB_IS(i, nm) (!strcmp (recs[i].name, nm))
+#define SAB_PTR(i, k) ((k) < recs[i].np && (k) < 12 ? recs[i].p[k] : -1)
+#define SAB_MAP(ptr) ((ptr) >= 0 && (ptr) < num ? map[ptr] : -1)
+#define SAB_NUM(i, k) recs[i].n[k]
+#define SAB_PT(i, k)                                                          \
+  acis_v (SAB_NUM (i, k), SAB_NUM (i, (k) + 1), SAB_NUM (i, (k) + 2))
+#define SAB_POS(i, k) acis_xform (&xf, SAB_PT (i, k), 1)
+#define SAB_DIR(i, k) acis_unit_v (acis_xform (&xf, SAB_PT (i, k), 0))
+#define SAB_VEC(i, k) acis_xform (&xf, SAB_PT (i, k), 0)
+#define SAB_WORD(i, k) ((k) < recs[i].nw && (k) < 8 ? recs[i].w[k] : "")
+#define SAB_REVERSED(w) (!strcmp (w, "reversed") || !strcmp (w, "I"))
+  // the new record index, after the asmheader. Drop the attributes.
+  n = 1;
+  for (i = 0; i < num; i++)
+    {
+      const char *nm = recs[i].name;
+      const size_t l = strlen (nm);
+      map[i] = -1;
+      if (SAB_IS (i, "transform"))
+        {
+          if (recs[i].nn < 13)
+            {
+              LOG_ERROR ("Invalid SAT transform");
+              goto done;
+            }
+          if (!xf.set)
+            {
+              int k;
+              xf.set = 1;
+              for (k = 0; k < 9; k++)
+                xf.a[k] = SAB_NUM (i, k);
+              for (k = 0; k < 3; k++)
+                xf.t[k] = SAB_NUM (i, 9 + k);
+              xf.scale = scale = SAB_NUM (i, 12);
+            }
+          continue;
+        }
+      if ((l >= 6 && !strcmp (&nm[l - 6], "attrib")) || SAB_IS (i, "asmheader"))
+        continue;
+      if (!(SAB_IS (i, "body") || SAB_IS (i, "lump") || SAB_IS (i, "shell")
+            || SAB_IS (i, "face") || SAB_IS (i, "loop")
+            || SAB_IS (i, "coedge") || SAB_IS (i, "edge")
+            || SAB_IS (i, "vertex") || SAB_IS (i, "point")
+            || SAB_IS (i, "straight-curve") || SAB_IS (i, "ellipse-curve")
+            || SAB_IS (i, "plane-surface") || SAB_IS (i, "cone-surface")
+            || SAB_IS (i, "sphere-surface") || SAB_IS (i, "torus-surface")))
+        {
+          LOG_WARN ("Unsupported SAT record %s for SAB", nm);
+          goto done;
+        }
+      map[i] = n++;
+    }
+
+  bit_chain_alloc (&dat);
+  bit_write_TF (&dat, (BITCODE_TF) "ASM BinaryFile4", 15);
+  bit_write_RL (&dat, 22300); // version
+  bit_write_RL (&dat, 0);     // num_records: until the end marker
+  bit_write_RL (&dat, 2);     // num_entities: the asmheader and the body
+  bit_write_RL (&dat, 4);     // flags
+  sab_tag_str (&dat, 7, "LibreDWG", 8);
+  sab_tag_str (&dat, 7, "ASM 223.0.1.1930 NT", 19);
+  sab_tag_str (&dat, 7, date, strlen (date));
+  sab_double (&dat, units);
+  sab_double (&dat, 9.999999999999999547e-07); // resabs
+  sab_double (&dat, 1.000000000000000036e-10); // resnor
+  sab_name (&dat, "asmheader");
+  sab_ptr (&dat, -1);
+  sab_long (&dat, -1);
+  sab_tag_str (&dat, 7, "223.0.1.1930", 12);
+  bit_write_RC (&dat, 17);
+
+  for (i = 0; i < num; i++)
+    {
+      if (map[i] < 0)
+        continue;
+      sab_name (&dat, recs[i].name);
+      // the attribute, history id and pointer
+      sab_ptr (&dat, -1);
+      sab_long (&dat, -1);
+      sab_ptr (&dat, -1);
+      if (SAB_IS (i, "body"))
+        {
+          sab_ptr (&dat, SAB_MAP (SAB_PTR (i, 0)));
+          sab_ptr (&dat, SAB_MAP (SAB_PTR (i, 1)));
+          sab_ptr (&dat, -1); // the transform is applied
+        }
+      else if (SAB_IS (i, "lump") || SAB_IS (i, "loop"))
+        {
+          int k;
+          for (k = 0; k < 3; k++)
+            sab_ptr (&dat, SAB_MAP (SAB_PTR (i, k)));
+        }
+      else if (SAB_IS (i, "shell"))
+        {
+          int k;
+          for (k = 0; k < 5; k++)
+            sab_ptr (&dat, SAB_MAP (SAB_PTR (i, k)));
+        }
+      else if (SAB_IS (i, "face"))
+        {
+          int k;
+          const int dbl = !strcmp (SAB_WORD (i, 1), "double");
+          for (k = 0; k < 5; k++)
+            sab_ptr (&dat, SAB_MAP (SAB_PTR (i, k)));
+          sab_bool (&dat, SAB_REVERSED (SAB_WORD (i, 0)));
+          sab_bool (&dat, dbl);
+          if (dbl)
+            sab_bool (&dat, !strcmp (SAB_WORD (i, 2), "in"));
+        }
+      else if (SAB_IS (i, "coedge"))
+        {
+          int k;
+          for (k = 0; k < 4; k++)
+            sab_ptr (&dat, SAB_MAP (SAB_PTR (i, k)));
+          sab_bool (&dat, SAB_REVERSED (SAB_WORD (i, 0)));
+          sab_ptr (&dat, SAB_MAP (SAB_PTR (i, 4)));
+          sab_long (&dat, 0);
+          sab_ptr (&dat, SAB_MAP (SAB_PTR (i, 5)));
+        }
+      else if (SAB_IS (i, "edge"))
+        {
+          // the parameters of the vertices on the curve, in the sense of
+          // the edge
+          const int v1 = SAB_PTR (i, 0), v2 = SAB_PTR (i, 1);
+          const int c = SAB_PTR (i, 3);
+          const int rev = SAB_REVERSED (SAB_WORD (i, 0));
+          double t[2] = { 1.0, 0.0 }; // a degenerate edge, as AutoCAD
+          int k;
+          for (k = 0; k < 2 && c >= 0 && c < num; k++)
+            {
+              const int v = k ? v2 : v1;
+              const int pt = v >= 0 && v < num && recs[v].np >= 1
+                                     && recs[v].np <= 12
+                                 ? recs[v].p[recs[v].np - 1]
+                                 : -1;
+              dwg_point_3d pp;
+              if (pt < 0 || pt >= num || !SAB_IS (pt, "point")
+                  || recs[pt].nn < 3)
+                {
+                  LOG_ERROR ("Invalid SAT edge vertex");
+                  goto done;
+                }
+              pp = SAB_POS (pt, 0);
+              if (SAB_IS (c, "straight-curve") && recs[c].nn >= 6)
+                t[k] = acis_dot_v (acis_sub_v (pp, SAB_POS (c, 0)),
+                                   SAB_DIR (c, 3));
+              else if (SAB_IS (c, "ellipse-curve") && recs[c].nn >= 10)
+                {
+                  Acis_Pedge e;
+                  memset (&e, 0, sizeof (e));
+                  e.c = SAB_POS (c, 0);
+                  e.n = SAB_DIR (c, 3);
+                  e.m = SAB_VEC (c, 6);
+                  e.ratio = SAB_NUM (c, 9);
+                  t[k] = acis_ell_param (&e, pp);
+                }
+              else
+                {
+                  LOG_WARN ("Unsupported SAT edge curve for SAB");
+                  goto done;
+                }
+              if (rev)
+                t[k] = -t[k];
+            }
+          if (c >= 0 && SAB_IS (c, "ellipse-curve"))
+            {
+              if (v1 == v2)
+                t[1] = t[0] + 2.0 * M_PI;
+              else
+                while (t[1] <= t[0] + 1e-12)
+                  t[1] += 2.0 * M_PI;
+            }
+          sab_ptr (&dat, SAB_MAP (v1));
+          sab_double (&dat, t[0]);
+          sab_ptr (&dat, SAB_MAP (v2));
+          sab_double (&dat, t[1]);
+          sab_ptr (&dat, SAB_MAP (SAB_PTR (i, 2)));
+          sab_ptr (&dat, SAB_MAP (c));
+          sab_bool (&dat, rev);
+          sab_tag_str (&dat, 7, "unknown", 7);
+        }
+      else if (SAB_IS (i, "vertex"))
+        {
+          // the edge, if the vertex is its start (0) or end (1), the point
+          const int e = SAB_PTR (i, 0);
+          const int end = e >= 0 && e < num && SAB_IS (e, "edge")
+                          && SAB_PTR (e, 0) != i && SAB_PTR (e, 1) == i;
+          sab_ptr (&dat, SAB_MAP (e));
+          sab_long (&dat, end);
+          sab_ptr (&dat, recs[i].np >= 1 && recs[i].np <= 12
+                             ? SAB_MAP (recs[i].p[recs[i].np - 1])
+                             : -1);
+        }
+      else if (SAB_IS (i, "point"))
+        {
+          if (recs[i].nn < 3)
+            goto invalid;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+        }
+      else if (SAB_IS (i, "straight-curve"))
+        {
+          if (recs[i].nn < 6)
+            goto invalid;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+          sab_3d (&dat, 20, SAB_DIR (i, 3));
+          sab_bools (&dat, 0, 2); // unbounded
+        }
+      else if (SAB_IS (i, "ellipse-curve"))
+        {
+          if (recs[i].nn < 10)
+            goto invalid;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+          sab_3d (&dat, 20, SAB_DIR (i, 3));
+          sab_3d (&dat, 20, SAB_VEC (i, 6));
+          sab_double (&dat, SAB_NUM (i, 9));
+          sab_bools (&dat, 0, 2);
+        }
+      else if (SAB_IS (i, "plane-surface"))
+        {
+          if (recs[i].nn < 9)
+            goto invalid;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+          sab_3d (&dat, 20, SAB_DIR (i, 3));
+          sab_3d (&dat, 20, SAB_DIR (i, 6));
+          sab_bool (&dat, !strcmp (SAB_WORD (i, 0), "reverse_v"));
+          sab_bools (&dat, 0, 4);
+        }
+      else if (SAB_IS (i, "cone-surface"))
+        {
+          int k, rev = 0;
+          if (recs[i].nn < 13)
+            goto invalid;
+          for (k = 0; k < recs[i].nw && k < 8; k++)
+            if (!strcmp (recs[i].w[k], "reversed"))
+              rev = 1;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+          sab_3d (&dat, 20, SAB_DIR (i, 3));
+          sab_3d (&dat, 20, SAB_VEC (i, 6));
+          sab_double (&dat, SAB_NUM (i, 9));
+          sab_bools (&dat, 0, 2);
+          sab_double (&dat, SAB_NUM (i, 10));
+          sab_double (&dat, SAB_NUM (i, 11));
+          sab_double (&dat, SAB_NUM (i, 12) * scale);
+          sab_bool (&dat, rev);
+          sab_bools (&dat, 0, 4);
+        }
+      else if (SAB_IS (i, "sphere-surface"))
+        {
+          if (recs[i].nn < 10)
+            goto invalid;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+          sab_double (&dat, SAB_NUM (i, 3) * scale);
+          sab_3d (&dat, 20, SAB_DIR (i, 4));
+          sab_3d (&dat, 20, SAB_DIR (i, 7));
+          sab_bool (&dat, !strcmp (SAB_WORD (i, 0), "reverse_v"));
+          sab_bools (&dat, 0, 4);
+        }
+      else if (SAB_IS (i, "torus-surface"))
+        {
+          if (recs[i].nn < 11)
+            goto invalid;
+          sab_3d (&dat, 19, SAB_POS (i, 0));
+          sab_3d (&dat, 20, SAB_DIR (i, 3));
+          sab_double (&dat, SAB_NUM (i, 6) * scale);
+          sab_double (&dat, SAB_NUM (i, 7) * scale);
+          sab_3d (&dat, 20, SAB_DIR (i, 8));
+          sab_bool (&dat, !strcmp (SAB_WORD (i, 0), "reverse_v"));
+          sab_bools (&dat, 0, 4);
+        }
+      bit_write_RC (&dat, 17); // end of record
+    }
+  sab_tag_str (&dat, 14, "End", 3);
+  sab_tag_str (&dat, 14, "of", 2);
+  sab_tag_str (&dat, 14, "ASM", 3);
+  sab_tag_str (&dat, 13, "data", 4);
+  if (dat.byte < 15 || !dat.chain)
+    goto done;
+  *sabp = (BITCODE_RC *)malloc (dat.byte);
+  if (!*sabp)
+    goto done;
+  memcpy (*sabp, dat.chain, dat.byte);
+  *sizep = (BITCODE_BL)dat.byte;
+  error = 0;
+  goto done;
+invalid:
+  LOG_ERROR ("Invalid SAT record %s", recs[i].name);
+done:
+#undef SAB_IS
+#undef SAB_PTR
+#undef SAB_MAP
+#undef SAB_NUM
+#undef SAB_PT
+#undef SAB_POS
+#undef SAB_DIR
+#undef SAB_VEC
+#undef SAB_WORD
+#undef SAB_REVERSED
+  if (dat.chain)
+    bit_chain_free (&dat);
+  free (map);
+  free (recs);
+  return error;
+}
+
+/* The SAB of an ACIS entity for the r2013+ AcDs section: its SAB, or its SAT
+   v1 converted into the malloced *owned, without changing the entity.
+   Returns 1 if there is one. */
+EXPORT int
+dwg_obj_acds_sab (const Dwg_Object *restrict obj,
+                  const unsigned char **restrict data,
+                  BITCODE_BL *restrict size, unsigned char **restrict owned)
+{
+  const Dwg_Entity__3DSOLID *sol;
+  *owned = NULL;
+  if (dwg_obj_get_sab (obj, data, size))
+    return 1;
+  if (!obj || obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity
+      || !dwg_obj_is_3dsolid (obj))
+    return 0;
+  sol = obj->tio.entity->tio._3DSOLID;
+  if (!sol || sol->acis_empty || sol->version != 1 || !sol->acis_data
+      || dwg_convert_SAT_to_SAB ((const char *)sol->acis_data, owned, size))
+    return 0;
+  *data = *owned;
+  return 1;
+}
+
+/* The SAT text of a REGION, converted from a SAB. */
+static char *
+acis_region_sat (const Dwg_Entity_REGION *restrict region)
+{
+  if (region->acis_empty || !region->acis_data)
+    {
+      LOG_ERROR ("Empty profile REGION");
+      return NULL;
+    }
+  if (region->version == 1)
+    return strdup ((const char *)region->acis_data);
+#ifndef DISABLE_DXF
+  if (region->sab_size >= 15
+      && !memcmp (region->acis_data, "ACIS BinaryFile", 15))
+    {
+      Dwg_Entity_3DSOLID tmp;
+      char *sat = NULL;
+      memset (&tmp, 0, sizeof (tmp));
+      tmp.parent = region->parent;
+      tmp.version = 2;
+      tmp.acis_data = region->acis_data;
+      tmp.sab_size = region->sab_size;
+      if (!dwg_convert_SAB_to_SAT1 (&tmp) && tmp.encr_sat_data
+          && tmp.block_size)
+        {
+          size_t len = 0;
+          BITCODE_BL i;
+          for (i = 0; i < tmp.num_blocks; i++)
+            len += tmp.block_size[i];
+          sat = (char *)calloc (len + 1, 1);
+          len = 0;
+          for (i = 0; sat && i < tmp.num_blocks; i++)
+            if (tmp.encr_sat_data[i])
+              {
+                memcpy (&sat[len], tmp.encr_sat_data[i], tmp.block_size[i]);
+                len += tmp.block_size[i];
+              }
+        }
+      if (tmp.encr_sat_data)
+        {
+          BITCODE_BL i;
+          for (i = 0; i <= tmp.num_blocks; i++)
+            free (tmp.encr_sat_data[i]);
+          free (tmp.encr_sat_data);
+        }
+      free (tmp.block_size);
+      if (sat)
+        return sat;
+    }
+#endif
+  LOG_ERROR ("Unsupported profile REGION ACIS data");
+  return NULL;
+}
+
+static const Dwg_Entity_REGION *
+acis_profile_region (const Dwg_Object *restrict profile)
+{
+  if (!profile || profile->supertype != DWG_SUPERTYPE_ENTITY
+      || profile->fixedtype != DWG_TYPE_REGION || !profile->tio.entity
+      || !profile->tio.entity->tio.REGION)
+    {
+      LOG_ERROR ("The profile must be a REGION");
+      return NULL;
+    }
+  return profile->tio.entity->tio.REGION;
+}
+
+/* The 3DSOLID entity of a generated SAT */
+static Dwg_Entity_3DSOLID *
+acis_add_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat,
+                const dwg_point_3d *restrict point)
+{
+  Dwg_Entity_3DSOLID *solid;
+  if (!sat)
+    return NULL;
+  solid = dwg_add_3DSOLID (blkhdr, sat);
+  free (sat);
+  if (!solid)
+    return NULL;
+  solid->wireframe_data_present = 1;
+  solid->point_present = 1;
+  solid->point.x = point->x;
+  solid->point.y = point->y;
+  solid->point.z = point->z;
+  solid->acis_empty_bit = 1;
+  return solid;
+}
+
+/* The 3DSOLID with the ACSH_CONE_CLASS or ACSH_CYLINDER_CLASS history of an
+   elliptical cone, frustum or cylinder. */
+static Dwg_Entity_3DSOLID *
+dwg_add_cone_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                    const dwg_point_3d *restrict origin_pt,
+                    const dwg_point_3d *restrict normal, const double height,
+                    const double major_radius, const double minor_radius,
+                    const double top_major, const double x_radius,
+                    const int is_cylinder)
+{
+  int err;
+  Dwg_Data *dwg;
+  {
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    dwg = hdr ? hdr->parent : NULL;
+    if (!dwg)
+      return NULL;
+    REQUIRE_CLASS ("ACAD_EVALUATION_GRAPH");
+    REQUIRE_CLASS ("ACSH_HISTORY_CLASS");
+    if (is_cylinder)
+      {
+        REQUIRE_CLASS ("ACSH_CYLINDER_CLASS");
+      }
+    else
+      {
+        REQUIRE_CLASS ("ACSH_CONE_CLASS");
+      }
+  }
+  {
+    const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
+    Dwg_Entity_3DSOLID *solid = acis_add_solid (
+        blkhdr,
+        acis_cone_sat (origin_pt, height, major_radius, minor_radius,
+                       top_major),
+        origin_pt);
+    if (!solid)
+      return NULL;
+    // solid only needed for the dwg
+    if (is_cylinder)
+      {
+        Dwg_Object_ACSH_CYLINDER_CLASS *_obj = dwg_add_ACSH_CYLINDER_CLASS (
+            (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
+            normal ? normal : &defnormal, height, major_radius, minor_radius,
+            x_radius);
+        if (_obj)
+          ACSH_init_evalgraph (dwg, _obj, solid);
+      }
+    else
+      {
+        Dwg_Object_ACSH_CONE_CLASS *_obj = dwg_add_ACSH_CONE_CLASS (
+            (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
+            normal ? normal : &defnormal, height, major_radius, minor_radius,
+            x_radius);
+        if (_obj)
+          ACSH_init_evalgraph (dwg, _obj, solid);
+      }
+    return solid;
+  }
+}
+
 EXPORT Dwg_Object_ACSH_CONE_CLASS *
 dwg_add_ACSH_CONE_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
                          const dwg_point_3d *restrict origin_pt,
@@ -33804,7 +36168,7 @@ dwg_add_ACSH_CONE_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
   }
 }
 
-// same as CYLINDER
+// VBA: AddCone (Center, BaseRadius, Height). x_radius is the top radius.
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_CONE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
               const dwg_point_3d *restrict origin_pt,
@@ -33812,100 +36176,8 @@ dwg_add_CONE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
               const double major_radius, const double minor_radius,
               const double x_radius)
 {
-  int err;
-  Dwg_Data *dwg;
-  {
-    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
-    dwg = hdr ? hdr->parent : NULL;
-    if (dwg)
-      {
-        REQUIRE_CLASS ("ACAD_EVALUATION_GRAPH");
-        REQUIRE_CLASS ("ACSH_HISTORY_CLASS");
-        REQUIRE_CLASS ("ACSH_CONE_CLASS");
-      }
-    else
-      return NULL;
-  }
-  {
-    Dwg_Entity_3DSOLID *solid;
-    Dwg_Object_ACSH_CONE_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    double h2 = height / 2.0;
-    double majr2 = major_radius / 2.0;
-    double minr2 = minor_radius / 2.0;
-    double x2 = x_radius / 2.0;
-    double dbl_pi = 2.0 * M_PI; // i.e. 360
-    char acis_data[1600];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    const char cone_acis_format[] = /* len = 1200? => 1338 */
-        // version num_records num_entities has_history
-        "400 27 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $6 $7 $3 $-1 $8 forward single #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $4 256 #\n"
-        "face $9 -1 $-1 $-1 $10 $3 $-1 $11 forward single #\n"
-        "loop $-1 -1 $-1 $12 $13 $4 #\n"
-        "cone-surface $-1 -1 $-1 0 0 0 0 0 1 %f 0 0 1 I I %f %f %f forward I "
-        "I I I #\n" // 2.5, -0.3162277660168379412 0.948683298050513768 2.5
-        "color-adesk-attrib $-1 -1 $-1 $-1 $6 256 #\n"
-        "loop $-1 -1 $-1 $-1 $14 $6 #\n"
-        "plane-surface $-1 -1 $-1 0 0 %f 0 0 -1 -1 0 0 forward_v I I I I #\n" // -7.5
-        "loop $-1 -1 $-1 $-1 $15 $4 #\n"
-        "coedge $-1 -1 $-1 $13 $13 $14 $16 reversed $7 $-1 #\n"
-        "coedge $-1 -1 $-1 $14 $14 $13 $16 forward $10 $-1 #\n"
-        "coedge $-1 -1 $-1 $15 $15 $-1 $17 reversed $12 $-1 #\n"
-        "edge $18 -1 $-1 $19 0 $19 %f $14 $20 forward @7 unknown #\n" // 2*pi
-        "edge $21 -1 $-1 $22 1 $22 0 $15 $-1 forward @7 unknown #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $16 256 #\n"
-        "vertex $-1 -1 $-1 $16 $23 #\n"
-        "ellipse-curve $-1 -1 $-1 0 0 %f 0 0 -1 %f 0 0 1 I I #\n" // -7.5, 5
-        "color-adesk-attrib $-1 -1 $-1 $-1 $17 256 #\n"
-        "vertex $-1 -1 $-1 $17 $24 #\n"
-        "point $-1 -1 $-1 %f 0 %f #\n" // 5, -7.5
-        "point $-1 -1 $-1 %f 0 %f #\n" // 0, 7.5
-        "End-of-ACIS-data\n";
-    // pt: 10, 10, 7.5
-    // height: 15.000000 [BD 40]
-    // major_radius: 5.000000 [BD 41]
-    // minor_radius: 5.000000 [BD 42]
-    // x_radius: 0.000000 [BD 43]
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, 1600, cone_acis_format, date_size, date, matrix[0],
-              matrix[1], matrix[2], matrix[3], matrix[4], matrix[5], matrix[6],
-              matrix[7], matrix[8], origin_pt->x, origin_pt->y, origin_pt->z,
-              majr2, -0.3162277660168379412, 0.948683298050513768, minr2, //?
-              -majr2, dbl_pi, -majr2, major_radius, minor_radius, -h2,
-              x_radius, h2);
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
-    _obj = dwg_add_ACSH_CONE_CLASS (
-        (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
-        normal ? normal : &defnormal, height, major_radius, minor_radius,
-        x_radius);
-    ACSH_init_evalgraph (dwg, _obj, solid);
-    return solid;
-  }
+  return dwg_add_cone_solid (blkhdr, origin_pt, normal, height, major_radius,
+                             minor_radius, x_radius, x_radius, 0);
 }
 
 EXPORT Dwg_Object_ACSH_CYLINDER_CLASS *
@@ -33931,7 +36203,7 @@ dwg_add_ACSH_CYLINDER_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
   }
 }
 
-// TODO compare to a cone, it's the same
+// VBA: AddCylinder (Center, Radius, Height)
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_CYLINDER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                   const dwg_point_3d *restrict origin_pt,
@@ -33939,101 +36211,8 @@ dwg_add_CYLINDER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                   const double major_radius, const double minor_radius,
                   const double x_radius)
 {
-  int err;
-  Dwg_Data *dwg;
-  {
-    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
-    dwg = hdr ? hdr->parent : NULL;
-    if (dwg)
-      {
-        REQUIRE_CLASS ("ACAD_EVALUATION_GRAPH");
-        REQUIRE_CLASS ("ACSH_HISTORY_CLASS");
-        REQUIRE_CLASS ("ACSH_CYLINDER_CLASS");
-      }
-    else
-      return NULL;
-  }
-  {
-    Dwg_Entity_3DSOLID *solid;
-    Dwg_Object_ACSH_CYLINDER_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    double h2 = height / 2.0;
-    double dbl_pi = 2.0 * M_PI; // i.e. 360
-    char acis_data[2000];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    // acis version 106 (r14) would be nicer
-    const char cylinder_acis_format[] = /* len = 890 => 1609 */
-        // version num_records num_entities has_history
-        "400 30 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $6 $7 $3 $-1 $8 forward single #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $4 256 #\n"
-        "face $9 -1 $-1 $10 $11 $3 $-1 $12 forward single #\n"
-        "loop $-1 -1 $-1 $13 $14 $4 #\n"
-        "cone-surface $-1 -1 $-1 0 0 0 0 0 1 %g 0 0 1 I I 0 1 %g forward I I "
-        "I I #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $6 256 #\n"
-        "face $15 -1 $-1 $-1 $16 $3 $-1 $17 forward single #\n"
-        "loop $-1 -1 $-1 $-1 $18 $6 #\n"
-        "plane-surface $-1 -1 $-1 0 0 %g 0 0 -1 -1 0 0 forward_v I I I I #\n" // -height/2
-        "loop $-1 -1 $-1 $-1 $19 $4 #\n"
-        "coedge $-1 -1 $-1 $14 $14 $18 $20 reversed $7 $-1 #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $10 256 #\n"
-        "loop $-1 -1 $-1 $-1 $21 $10 #\n"
-        "plane-surface $-1 -1 $-1 0 0 %g 0 0 1 1 0 0 forward_v I I I I #\n" // height/2
-        "coedge $-1 -1 $-1 $18 $18 $14 $20 forward $11 $-1 #\n"
-        "coedge $-1 -1 $-1 $19 $19 $21 $22 reversed $13 $-1 #\n"
-        "edge $23 -1 $-1 $24 0 $24 %g $18 $25 forward @7 unknown #\n" // 2*pi
-        "coedge $-1 -1 $-1 $21 $21 $19 $22 forward $16 $-1 #\n"
-        "edge $26 -1 $-1 $27 0 $27 %g $21 $28 forward @7 unknown #\n" // 2*pi
-        "color-adesk-attrib $-1 -1 $-1 $-1 $20 256 #\n"
-        "vertex $-1 -1 $-1 $20 $29 #\n"
-        "ellipse-curve $-1 -1 $-1 0 0 %g 0 0 -1 %g 0 0 1 I I #\n" // -height/2,
-                                                                  // major_radius
-        "color-adesk-attrib $-1 -1 $-1 $-1 $22 256 #\n"
-        "vertex $-1 -1 $-1 $22 $30 #\n"
-        "ellipse-curve $-1 -1 $-1 0 0 %g 0 0 1 %g 0 0 1 I I #\n" // -height/2,
-                                                                 // minor_radius
-        "point $-1 -1 $-1 %g 0 %g #\n" // major_radius, -height/2,
-        "point $-1 -1 $-1 %g 0 %g #\n" // major_radius, height/2,
-        "End-of-ACIS-data\n";
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, 2000, cylinder_acis_format, date_size, date,
-              matrix[0], matrix[1], matrix[2], matrix[3], matrix[4], matrix[5],
-              matrix[6], matrix[7], matrix[8], origin_pt->x, origin_pt->y,
-              origin_pt->z, major_radius, minor_radius, -h2, h2, dbl_pi,
-              dbl_pi, -h2, major_radius, -h2, major_radius, major_radius, -h2,
-              major_radius, h2);
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
-    _obj = dwg_add_ACSH_CYLINDER_CLASS (
-        (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
-        normal ? normal : &defnormal, height, major_radius, minor_radius,
-        x_radius);
-    ACSH_init_evalgraph (dwg, _obj, solid);
-    return solid;
-  }
+  return dwg_add_cone_solid (blkhdr, origin_pt, normal, height, major_radius,
+                             minor_radius, major_radius, x_radius, 1);
 }
 
 EXPORT Dwg_Object_ACSH_PYRAMID_CLASS *
@@ -34059,7 +36238,8 @@ dwg_add_ACSH_PYRAMID_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
   }
 }
 
-// not yet implemented
+/* The radius and topradius of the base and top polygons are inscribed, the
+   first edge is centered on the X axis. A topradius 0 has an apex. */
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_PYRAMID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                  const dwg_point_3d *restrict origin_pt,
@@ -34083,49 +36263,45 @@ dwg_add_PYRAMID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_PYRAMID_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    char acis_data[1048];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    // acis version 106 (r14) would be nicer
-    const char base_acis_format[] = /* len = 890 => 957 */
-        // version num_records num_entities has_history
-        "400 6 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $-1 $-1 $3 $-1 $6 forward single #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $4 256 #\n"
-        "End-of-ACIS-data\n";
-    // TODO
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, 1048, base_acis_format, date_size, date, matrix[0],
-              matrix[1], matrix[2], matrix[3], matrix[4], matrix[5], matrix[6],
-              matrix[7], matrix[8], origin_pt->x, origin_pt->y, origin_pt->z);
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
+    const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
+    dwg_point_3d *bot, *top;
+    const dwg_point_3d apex
+        = acis_v (origin_pt->x, origin_pt->y, origin_pt->z + height / 2.0);
+    char *sat;
+    int i;
+    ADD_CHECK_3DPOINT (origin_pt);
+    if (sides < 3 || sides > 32 || !(height > 0.0) || !(radius > 0.0)
+        || !(topradius >= 0.0))
+      {
+        LOG_ERROR ("%s: Invalid dimensions", __FUNCTION__);
+        return NULL;
+      }
+    bot = (dwg_point_3d *)calloc (2 * sides, sizeof (dwg_point_3d));
+    if (!bot)
+      return NULL;
+    top = &bot[sides];
+    for (i = 0; i < sides; i++)
+      {
+        // the circumradius of the inscribed radius
+        const double a = M_PI / sides + 2.0 * M_PI * i / sides;
+        const double f = 1.0 / cos (M_PI / sides);
+        bot[i] = acis_v (origin_pt->x + radius * f * cos (a),
+                         origin_pt->y + radius * f * sin (a),
+                         origin_pt->z - height / 2.0);
+        top[i] = acis_v (origin_pt->x + topradius * f * cos (a),
+                         origin_pt->y + topradius * f * sin (a), apex.z);
+      }
+    sat = acis_frustum_sat (bot, topradius > 0.0 ? top : NULL, apex,
+                            (unsigned)sides);
+    free (bot);
+    solid = acis_add_solid (blkhdr, sat, origin_pt);
+    if (!solid)
+      return NULL;
     _obj = dwg_add_ACSH_PYRAMID_CLASS (
         (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
         normal ? normal : &defnormal, height, sides, radius, topradius);
-    ACSH_init_evalgraph (dwg, _obj, solid);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
     return solid;
   }
 }
@@ -34137,8 +36313,8 @@ dwg_add_ELLIPTICAL_CONE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                          const double major_radius, const double minor_radius,
                          const double height)
 {
-  LOG_ERROR ("%s not yet implemented", __FUNCTION__);
-  return NULL;
+  return dwg_add_cone_solid (blkhdr, origin_pt, normal, height, major_radius,
+                             minor_radius, 0.0, 0.0, 0);
 }
 
 EXPORT Dwg_Entity_3DSOLID *
@@ -34148,27 +36324,527 @@ dwg_add_ELLIPTICAL_CYLINDER (
     const dwg_point_3d *restrict normal, /* maybe NULL */
     const double major_radius, const double minor_radius, const double height)
 {
-  LOG_ERROR ("%s not yet implemented", __FUNCTION__);
-  return NULL;
+  return dwg_add_cone_solid (blkhdr, origin_pt, normal, height, major_radius,
+                             minor_radius, major_radius, major_radius, 1);
 }
 
+/* The bits of an ACSH sweep path or revolve profile curve, padded to bytes,
+   size in bits. Frees the chain. */
+static BITCODE_TF
+acsh_curve_bits (Bit_Chain *dat, BITCODE_BL *sizep)
+{
+  const size_t bytes = dat->byte + (dat->bit ? 1 : 0);
+  BITCODE_TF data = (BITCODE_TF)calloc (bytes ? bytes : 1, 1);
+  if (data && dat->chain && bytes)
+    {
+      memcpy (data, dat->chain, bytes);
+      if (dat->bit)
+        data[bytes - 1] &= (unsigned char)(0xff << (8 - dat->bit));
+    }
+  *sizep = data ? (BITCODE_BL)(bytes * 8) : 0;
+  bit_chain_free (dat);
+  return data;
+}
+
+/* The fields of a LWPOLYLINE as curve of an ACSH sweep or revolve (as in
+   DWG r14, with all points as RD). */
+static void
+acsh_lwpline_bits (Bit_Chain *dat, const BITCODE_BS flag,
+                   const double elevation, const dwg_point_3d extrusion,
+                   const unsigned num_points, const dwg_point_2d *pts,
+                   const double *bulges)
+{
+  unsigned i;
+  bit_write_BS (dat, flag);
+  if (flag & 8)
+    bit_write_BD (dat, elevation);
+  if (flag & 1)
+    {
+      bit_write_BD (dat, extrusion.x);
+      bit_write_BD (dat, extrusion.y);
+      bit_write_BD (dat, extrusion.z);
+    }
+  bit_write_BL (dat, num_points);
+  if (flag & 16)
+    bit_write_BL (dat, num_points);
+  for (i = 0; i < num_points; i++)
+    {
+      bit_write_RD (dat, pts[i].x);
+      bit_write_RD (dat, pts[i].y);
+    }
+  if (flag & 16)
+    for (i = 0; i < num_points; i++)
+      bit_write_BD (dat, bulges[i]);
+}
+
+/* The outer loop of a profile as LWPOLYLINE curve, of lines and arcs */
+static BITCODE_TF
+acsh_profile_bits (const Acis_Profile *prof, const int outer,
+                   BITCODE_BL *sizep)
+{
+  const Acis_Ploop *loop = &prof->loops[outer];
+  const unsigned n = loop->num == 1 ? 2 : loop->num;
+  dwg_point_3d ax, ay, az;
+  dwg_point_2d *pts = (dwg_point_2d *)calloc (n, sizeof (dwg_point_2d));
+  double *bulges = (double *)calloc (n, sizeof (double));
+  Bit_Chain dat = { 0 };
+  BITCODE_BS flag = 512; // closed
+  double elevation;
+  unsigned i;
+  BITCODE_TF data = NULL;
+
+  *sizep = 0;
+  if (!pts || !bulges)
+    goto done;
+  acis_ocs_axes (prof->n, &ax, &ay, &az);
+  elevation = acis_dot_v (loop->e[0].p0, az);
+  for (i = 0; i < loop->num; i++)
+    {
+      const Acis_Pedge *e = &loop->e[i];
+      pts[i].x = acis_dot_v (e->p0, ax);
+      pts[i].y = acis_dot_v (e->p0, ay);
+      if (e->ell)
+        {
+          double u0, u1, sweep;
+          if (fabs (e->ratio - 1.0) > 1e-9)
+            goto done; // no ellipses
+          acis_ell_range (e, &u0, &u1);
+          sweep = (u1 - u0) * (acis_dot_v (e->n, az) > 0.0 ? 1.0 : -1.0);
+          if (e->closed)
+            {
+              const dwg_point_3d q = acis_ell_point (e, (u0 + u1) / 2.0);
+              pts[1].x = acis_dot_v (q, ax);
+              pts[1].y = acis_dot_v (q, ay);
+              bulges[0] = bulges[1] = tan (sweep / 8.0);
+            }
+          else
+            bulges[i] = tan (sweep / 4.0);
+          flag |= 16;
+        }
+    }
+  if (elevation != 0.0)
+    flag |= 8;
+  if (az.x != 0.0 || az.y != 0.0 || az.z != 1.0)
+    flag |= 1;
+  bit_chain_alloc (&dat);
+  acsh_lwpline_bits (&dat, flag, elevation, az, n, pts, bulges);
+  data = acsh_curve_bits (&dat, sizep);
+done:
+  free (pts);
+  free (bulges);
+  return data;
+}
+
+/* The ACIS of the swept REGION and the default options */
+static void
+acsh_sweep_init (Dwg_Object_ACSH_SWEEP_CLASS *_obj, const char *sat)
+{
+  const size_t len = strlen (sat);
+  const BITCODE_BL j = (BITCODE_BL)((len + 4095) / 4096);
+  BITCODE_BL i;
+  int idx = 0;
+  _obj->method = DWG_TYPE_REGION;
+  _obj->shsw_acis_unknown = 1;
+  _obj->shsw_acis_version = 1;
+  _obj->shsw_num_blocks = j;
+  _obj->shsw_acis_data = (BITCODE_RC *)strdup (sat);
+  _obj->shsw_block_size = (BITCODE_BL *)calloc (j + 1, sizeof (BITCODE_BL));
+  _obj->shsw_encr_sat_data = (char **)calloc (j + 1, sizeof (char *));
+  if (_obj->shsw_acis_data && _obj->shsw_block_size
+      && _obj->shsw_encr_sat_data)
+    for (i = 0; i < j; i++)
+      {
+        int consumed = 0;
+        _obj->shsw_block_size[i]
+            = (BITCODE_BL)(i + 1 < j ? 4096 : len - (size_t)i * 4096);
+        _obj->shsw_encr_sat_data[i]
+            = dwg_encrypt_SAT1 (_obj->shsw_block_size[i],
+                                &_obj->shsw_acis_data[idx], &consumed);
+        idx += consumed;
+      }
+  else
+    _obj->shsw_acis_empty = 1;
+  _obj->scale_factor = 1.0;
+  _obj->sweepentity_transform = (BITCODE_BD *)calloc (16, sizeof (BITCODE_BD));
+  _obj->pathentity_transform = (BITCODE_BD *)calloc (16, sizeof (BITCODE_BD));
+  for (i = 0; i < 16; i += 5)
+    {
+      if (_obj->sweepentity_transform)
+        _obj->sweepentity_transform[i] = 1.0;
+      if (_obj->pathentity_transform)
+        _obj->pathentity_transform[i] = 1.0;
+    }
+  _obj->miter_option = 1;
+  _obj->is_solid = 1;
+  _obj->align_start = 1;
+  _obj->sweep_entity_transform_computed = 1;
+}
+
+EXPORT Dwg_Object_ACSH_EXTRUSION_CLASS *
+dwg_add_ACSH_EXTRUSION_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
+                              const dwg_point_3d *restrict origin_pt,
+                              const dwg_point_3d *restrict normal,
+                              const Dwg_Entity_REGION *restrict profile,
+                              const dwg_point_3d *restrict direction,
+                              const double taper_angle)
+{
+  int err;
+  Dwg_Object *hdr = dwg_obj_generic_to_object (evalgraph, &err);
+  Dwg_Data *dwg = hdr ? hdr->parent : NULL;
+  char *sat;
+  if (!dwg)
+    return NULL;
+  sat = acis_region_sat (profile);
+  if (!sat)
+    return NULL;
+  {
+    API_ADD_OBJECT (ACSH_EXTRUSION_CLASS);
+    dwg_init_ACSH_CLASS (dwg, obj, _obj, evalgraph, origin_pt, normal);
+    acsh_sweep_init ((Dwg_Object_ACSH_SWEEP_CLASS *)_obj, sat);
+    free (sat);
+    _obj->direction.x = direction->x;
+    _obj->direction.y = direction->y;
+    _obj->direction.z = direction->z;
+    _obj->draft_angle = taper_angle;
+    return _obj;
+  }
+}
+
+/* The path of a sweep: a LINE or a LWPOLYLINE */
+EXPORT Dwg_Object_ACSH_SWEEP_CLASS *
+dwg_add_ACSH_SWEEP_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
+                          const dwg_point_3d *restrict origin_pt,
+                          const dwg_point_3d *restrict normal,
+                          const Dwg_Entity_REGION *restrict profile,
+                          const Dwg_Object_Entity *restrict path)
+{
+  int err;
+  Dwg_Object *hdr = dwg_obj_generic_to_object (evalgraph, &err);
+  Dwg_Data *dwg = hdr ? hdr->parent : NULL;
+  Dwg_Object *pathobj = dwg_ent_to_object (path, &err);
+  Bit_Chain dat = { 0 };
+  BITCODE_BL path_type, path_size = 0;
+  BITCODE_TF path_data;
+  char *sat;
+  if (!dwg || !pathobj)
+    return NULL;
+  bit_chain_alloc (&dat);
+  if (pathobj->fixedtype == DWG_TYPE_LINE)
+    {
+      const Dwg_Entity_LINE *line = path->tio.LINE;
+      path_type = DWG_TYPE_LINE;
+      bit_write_BD (&dat, line->start.x);
+      bit_write_BD (&dat, line->start.y);
+      bit_write_BD (&dat, line->start.z);
+      bit_write_BD (&dat, line->end.x);
+      bit_write_BD (&dat, line->end.y);
+      bit_write_BD (&dat, line->end.z);
+      bit_write_BD (&dat, line->extrusion.x);
+      bit_write_BD (&dat, line->extrusion.y);
+      bit_write_BD (&dat, line->extrusion.z);
+    }
+  else if (pathobj->fixedtype == DWG_TYPE_LWPOLYLINE)
+    {
+      const Dwg_Entity_LWPOLYLINE *pl = path->tio.LWPOLYLINE;
+      const dwg_point_3d ext
+          = acis_v (pl->extrusion.x, pl->extrusion.y, pl->extrusion.z);
+      BITCODE_BS flag = pl->flag & 512;
+      path_type = 77; // the class version
+      if (pl->elevation != 0.0)
+        flag |= 8;
+      if (ext.x != 0.0 || ext.y != 0.0 || ext.z != 1.0)
+        flag |= 1;
+      acsh_lwpline_bits (&dat, flag, pl->elevation, ext, pl->num_points,
+                         (const dwg_point_2d *)pl->points, NULL);
+    }
+  else
+    {
+      LOG_ERROR ("Unsupported sweep path %s", pathobj->name);
+      bit_chain_free (&dat);
+      return NULL;
+    }
+  path_data = acsh_curve_bits (&dat, &path_size);
+  sat = acis_region_sat (profile);
+  if (!sat || !path_data)
+    {
+      free (sat);
+      free (path_data);
+      return NULL;
+    }
+  {
+    API_ADD_OBJECT (ACSH_SWEEP_CLASS);
+    dwg_init_ACSH_CLASS (dwg, obj, _obj, evalgraph, origin_pt, normal);
+    acsh_sweep_init (_obj, sat);
+    free (sat);
+    _obj->path_entity_type = path_type;
+    _obj->path_entity_size = path_size;
+    _obj->path_entity = path_data;
+    // the path is moved to the profile
+    _obj->align_option = 3;
+    _obj->path_entity_transform_computed = 1;
+    return _obj;
+  }
+}
+
+EXPORT Dwg_Object_ACSH_REVOLVE_CLASS *
+dwg_add_ACSH_REVOLVE_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
+                            const dwg_point_3d *restrict origin_pt,
+                            const dwg_point_3d *restrict normal,
+                            const Dwg_Entity_REGION *restrict profile,
+                            const dwg_point_3d *restrict axis_pt,
+                            const dwg_point_3d *restrict axis_dir,
+                            const double angle)
+{
+  int err;
+  Dwg_Object *hdr = dwg_obj_generic_to_object (evalgraph, &err);
+  Dwg_Data *dwg = hdr ? hdr->parent : NULL;
+  BITCODE_TF data = NULL;
+  BITCODE_BL size = 0;
+  char *sat;
+  if (!dwg)
+    return NULL;
+  sat = acis_region_sat (profile);
+  if (!sat)
+    return NULL;
+  {
+    // the outer loop of the REGION as LWPOLYLINE, if it is one
+    Acis_Profile prof;
+    if (!acis_profile_read (sat, &prof))
+      {
+        const int outer = acis_profile_orient (&prof, prof.n);
+        if (outer >= 0)
+          data = acsh_profile_bits (&prof, outer, &size);
+        acis_profile_free (&prof);
+      }
+    free (sat);
+  }
+  {
+    API_ADD_OBJECT (ACSH_REVOLVE_CLASS);
+    dwg_init_ACSH_CLASS (dwg, obj, _obj, evalgraph, origin_pt, normal);
+    _obj->axis_pt.x = axis_pt->x;
+    _obj->axis_pt.y = axis_pt->y;
+    _obj->axis_pt.z = axis_pt->z;
+    _obj->direction.x = axis_dir->x;
+    _obj->direction.y = axis_dir->y;
+    _obj->direction.z = axis_dir->z;
+    _obj->revolve_angle = angle;
+    _obj->solid = 1;
+    if (data)
+      {
+        _obj->method = 77; // LWPOLYLINE
+        _obj->bindata_size = size;
+        _obj->bindata = data;
+      }
+    return _obj;
+  }
+}
+
+/* VBA: AddExtrudedSolid (Profile, Height, TaperAngle) */
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                         const Dwg_Object *restrict profile,
                         const double height, const double taper_angle)
 {
-  LOG_ERROR ("%s not yet implemented", __FUNCTION__);
-  return NULL;
-}
-EXPORT Dwg_Entity_3DSOLID *
-dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
-                       const Dwg_Object *restrict profile, const double height,
-                       const double taper_angle)
-{
-  LOG_ERROR ("%s not yet implemented", __FUNCTION__);
-  return NULL;
+  int err;
+  Dwg_Data *dwg;
+  const Dwg_Entity_REGION *region = acis_profile_region (profile);
+  {
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    dwg = hdr ? hdr->parent : NULL;
+    if (!dwg || !region)
+      return NULL;
+    REQUIRE_CLASS ("ACAD_EVALUATION_GRAPH");
+    REQUIRE_CLASS ("ACSH_HISTORY_CLASS");
+    REQUIRE_CLASS ("ACSH_EXTRUSION_CLASS");
+  }
+  if (height == 0.0 || !isfinite (height)
+      || !(fabs (taper_angle) < M_PI_2))
+    {
+      LOG_ERROR ("%s: Invalid height or taper angle", __FUNCTION__);
+      return NULL;
+    }
+  {
+    Dwg_Entity_3DSOLID *solid;
+    Dwg_Object_ACSH_EXTRUSION_CLASS *_obj;
+    Acis_Profile prof;
+    dwg_point_3d up, offs[2], normal, center;
+    const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
+    char *sat = acis_region_sat (region);
+    if (!sat || acis_profile_read (sat, &prof))
+      {
+        free (sat);
+        return NULL;
+      }
+    free (sat);
+    normal = prof.n;
+    up = acis_mul_v (prof.n, height > 0.0 ? 1.0 : -1.0);
+    if (acis_profile_orient (&prof, up) < 0)
+      {
+        acis_profile_free (&prof);
+        return NULL;
+      }
+    offs[0] = origin;
+    offs[1] = acis_mul_v (prof.n, height);
+    center
+        = acis_add_v (acis_profile_center (&prof), acis_mul_v (offs[1], 0.5));
+    sat = acis_sweep_sat (&prof, up, offs, 2,
+                          fabs (height) * tan (taper_angle));
+    acis_profile_free (&prof);
+    solid = acis_add_solid (blkhdr, sat, &center);
+    if (!solid)
+      return NULL;
+    _obj = dwg_add_ACSH_EXTRUSION_CLASS (
+        (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, &origin, &normal,
+        region, &offs[1], taper_angle);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
+    return solid;
+  }
 }
 
+/* The WCS points of a sweep path of straight segments */
+static dwg_point_3d *
+acis_path_points (const Dwg_Object *restrict path, unsigned *nump)
+{
+  dwg_point_3d *pts = NULL;
+  *nump = 0;
+  if (path && path->fixedtype == DWG_TYPE_LINE)
+    {
+      const Dwg_Entity_LINE *line = path->tio.entity->tio.LINE;
+      pts = (dwg_point_3d *)calloc (2, sizeof (dwg_point_3d));
+      if (!pts)
+        return NULL;
+      pts[0] = acis_v (line->start.x, line->start.y, line->start.z);
+      pts[1] = acis_v (line->end.x, line->end.y, line->end.z);
+      *nump = 2;
+    }
+  else if (path && path->fixedtype == DWG_TYPE_LWPOLYLINE)
+    {
+      const Dwg_Entity_LWPOLYLINE *pl = path->tio.entity->tio.LWPOLYLINE;
+      const int closed = (pl->flag & 512) && pl->num_points > 2;
+      const unsigned n = pl->num_points + (closed ? 1 : 0);
+      dwg_point_3d ax, ay, az, ext;
+      unsigned i;
+      for (i = 0; pl->bulges && i < pl->num_bulges; i++)
+        if (pl->bulges[i] != 0.0)
+          {
+            LOG_ERROR ("Unsupported sweep path with arcs");
+            return NULL;
+          }
+      if (pl->num_points < 2 || !pl->points)
+        {
+          LOG_ERROR ("Empty sweep path");
+          return NULL;
+        }
+      ext = acis_v (pl->extrusion.x, pl->extrusion.y, pl->extrusion.z);
+      if (!(acis_len_v (ext) > 0.0))
+        ext = acis_v (0.0, 0.0, 1.0);
+      acis_ocs_axes (ext, &ax, &ay, &az);
+      pts = (dwg_point_3d *)calloc (n, sizeof (dwg_point_3d));
+      if (!pts)
+        return NULL;
+      for (i = 0; i < n; i++)
+        {
+          const BITCODE_2RD *p = &pl->points[i % pl->num_points];
+          pts[i] = acis_add_v (
+              acis_add_v (acis_mul_v (ax, p->x), acis_mul_v (ay, p->y)),
+              acis_mul_v (az, pl->elevation));
+        }
+      *nump = n;
+    }
+  else
+    LOG_ERROR ("Unsupported sweep path %s, only LINE and LWPOLYLINE",
+               path ? path->name : "");
+  return pts;
+}
+
+/* VBA: AddExtrudedSolidAlongPath (Profile, Path)
+   The profile is moved along the path, which may not be parallel to the
+   profile plane. */
+EXPORT Dwg_Entity_3DSOLID *
+dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                       const Dwg_Object *restrict profile,
+                       const Dwg_Object *restrict path)
+{
+  int err;
+  Dwg_Data *dwg;
+  const Dwg_Entity_REGION *region = acis_profile_region (profile);
+  const Dwg_Object_Entity *pathent = path->tio.entity;
+  unsigned num_pts;
+  dwg_point_3d *pts = acis_path_points (path, &num_pts);
+  {
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    dwg = hdr ? hdr->parent : NULL;
+    if (!dwg || !region || !pts)
+      {
+        free (pts);
+        return NULL;
+      }
+    REQUIRE_CLASS ("ACAD_EVALUATION_GRAPH");
+    REQUIRE_CLASS ("ACSH_HISTORY_CLASS");
+    REQUIRE_CLASS ("ACSH_SWEEP_CLASS");
+  }
+  {
+    Dwg_Entity_3DSOLID *solid;
+    Dwg_Object_ACSH_SWEEP_CLASS *_obj;
+    Acis_Profile prof;
+    dwg_point_3d up, normal, center;
+    dwg_point_3d *offs;
+    const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
+    double side = 0.0;
+    unsigned k;
+    char *sat = acis_region_sat (region);
+    if (!sat || acis_profile_read (sat, &prof))
+      {
+        free (sat);
+        free (pts);
+        return NULL;
+      }
+    free (sat);
+    sat = NULL;
+    normal = prof.n;
+    offs = (dwg_point_3d *)calloc (num_pts, sizeof (dwg_point_3d));
+    for (k = 0; offs && k < num_pts; k++)
+      {
+        offs[k] = acis_sub_v (pts[k], pts[0]);
+        if (k)
+          {
+            const dwg_point_3d d = acis_sub_v (pts[k], pts[k - 1]);
+            const double s = acis_dot_v (d, prof.n);
+            if (!(fabs (s) > 1e-9 * acis_len_v (d)) || s * side < 0.0)
+              {
+                LOG_ERROR ("The sweep path must not be parallel to the "
+                           "profile plane, nor turn back");
+                side = 0.0;
+                break;
+              }
+            side = s;
+          }
+      }
+    free (pts);
+    up = acis_mul_v (prof.n, side > 0.0 ? 1.0 : -1.0);
+    if (offs && side != 0.0 && acis_profile_orient (&prof, up) >= 0)
+      sat = acis_sweep_sat (&prof, up, offs, num_pts, 0.0);
+    center = sat ? acis_add_v (acis_profile_center (&prof),
+                               acis_mul_v (offs[num_pts - 1], 0.5))
+                 : origin;
+    acis_profile_free (&prof);
+    free (offs);
+    solid = acis_add_solid (blkhdr, sat, &center);
+    if (!solid)
+      return NULL;
+    _obj = dwg_add_ACSH_SWEEP_CLASS (
+        (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, &origin, &normal,
+        region, pathent);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
+    return solid;
+  }
+}
+
+/* VBA: AddRevolvedSolid (Profile, AxisPoint, AxisDir, Angle)
+   The axis must be in the profile plane, the profile on one side of it,
+   with straight edges and circles. */
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                         const Dwg_Object *restrict profile,
@@ -34176,14 +36852,58 @@ dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                         const dwg_point_3d *restrict axis_dir,
                         const double angle)
 {
-  LOG_ERROR ("%s not yet implemented", __FUNCTION__);
-  return NULL;
+  int err;
+  Dwg_Data *dwg;
+  const Dwg_Entity_REGION *region = acis_profile_region (profile);
+  {
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    dwg = hdr ? hdr->parent : NULL;
+    if (!dwg || !region)
+      return NULL;
+    REQUIRE_CLASS ("ACAD_EVALUATION_GRAPH");
+    REQUIRE_CLASS ("ACSH_HISTORY_CLASS");
+    REQUIRE_CLASS ("ACSH_REVOLVE_CLASS");
+  }
+  if (angle == 0.0 || !(fabs (angle) <= 2.0 * M_PI + 1e-9)
+      || !(acis_len_v (*axis_dir) > 0.0))
+    {
+      LOG_ERROR ("%s: Invalid axis or angle", __FUNCTION__);
+      return NULL;
+    }
+  {
+    Dwg_Entity_3DSOLID *solid;
+    Dwg_Object_ACSH_REVOLVE_CLASS *_obj;
+    Acis_Profile prof;
+    dwg_point_3d normal, center;
+    const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
+    const dwg_point_3d ax
+        = acis_mul_v (acis_unit_v (*axis_dir), angle > 0.0 ? 1.0 : -1.0);
+    const double ang = fabs (angle) > 2.0 * M_PI ? 2.0 * M_PI : fabs (angle);
+    char *sat = acis_region_sat (region);
+    if (!sat || acis_profile_read (sat, &prof))
+      {
+        free (sat);
+        return NULL;
+      }
+    free (sat);
+    normal = prof.n;
+    center = acis_profile_center (&prof);
+    sat = acis_revolve_sat (&prof, *axis_pt, ax, ang);
+    acis_profile_free (&prof);
+    solid = acis_add_solid (blkhdr, sat, &center);
+    if (!solid)
+      return NULL;
+    _obj = dwg_add_ACSH_REVOLVE_CLASS (
+        (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, &origin, &normal,
+        region, axis_pt, axis_dir, angle);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
+    return solid;
+  }
 }
 
-// ACSH_EXTRUSION_CLASS (needed)
 // ACSH_FILLET_CLASS
 // ACSH_LOFT_CLASS
-// ACSH_REVOLVE_CLASS (needed)
 
 EXPORT Dwg_Object_ACSH_SPHERE_CLASS *
 dwg_add_ACSH_SPHERE_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
@@ -34226,54 +36946,20 @@ dwg_add_SPHERE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_SPHERE_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    char acis_data[650];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    const char sphere_acis_format[] = /* len = 524 => 552 */
-        // version num_records num_entities has_history
-        "400 7 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $-1 $-1 $3 $-1 $6 forward single #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $4 256 #\n"
-        "sphere-surface $-1 -1 $-1 0 0 0 %g 1 0 0 0 0 1 forward_v I I I I #\n"
-        "End-of-ACIS-data\n";
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, 650, sphere_acis_format, date_size, date, matrix[0],
-              matrix[1], matrix[2], matrix[3], matrix[4], matrix[5], matrix[6],
-              matrix[7], matrix[8], origin_pt->x, origin_pt->y, origin_pt->z,
-              radius);
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
+    const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
+    ADD_CHECK_3DPOINT (origin_pt);
+    solid = acis_add_solid (blkhdr, acis_sphere_sat (*origin_pt, radius),
+                            origin_pt);
+    if (!solid)
+      return NULL;
     _obj = dwg_add_ACSH_SPHERE_CLASS (
         (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
         normal ? normal : &defnormal, radius);
-    ACSH_init_evalgraph (dwg, _obj, solid);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
     return solid;
   }
 }
-
-// ACSH_SWEEP_CLASS
 
 EXPORT Dwg_Object_ACSH_TORUS_CLASS *
 dwg_add_ACSH_TORUS_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
@@ -34318,63 +37004,18 @@ dwg_add_TORUS (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_TORUS_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-    char acis_data[1048];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    // acis version 106 (r14) would be nicer
-    const char torus_acis_format[] = /* len = 890 => 957 */
-        // version num_records num_entities has_history
-        "400 19 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $-1 $6 $3 $-1 $7 forward single #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $4 256 #\n"
-        "loop $-1 -1 $-1 $8 $9 $4 #\n"
-        "torus-surface $-1 -1 $-1 0 0 0 0 0 1 %g %g 1 0 0 forward_v I I I I "
-        "#\n"
-        "loop $-1 -1 $-1 $-1 $10 $4 #\n"
-        "coedge $-1 -1 $-1 $9 $9 $-1 $11 reversed $6 $-1 #\n"
-        "coedge $-1 -1 $-1 $10 $10 $-1 $12 reversed $8 $-1 #\n"
-        "edge $13 -1 $-1 $14 1 $14 0 $9 $-1 forward @7 unknown #\n"
-        "edge $15 -1 $-1 $16 1 $16 0 $10 $-1 forward @7 unknown #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $11 256 #\n"
-        "vertex $-1 -1 $-1 $11 $17 #\n"
-        "color-adesk-attrib $-1 -1 $-1 $-1 $12 256 #\n"
-        "vertex $-1 -1 $-1 $12 $18 #\n"
-        "point $-1 -1 $-1 0 0 %g #\n"
-        "point $-1 -1 $-1 0 0 %g #\n"
-        "End-of-ACIS-data\n";
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, 1048, torus_acis_format, date_size, date, matrix[0],
-              matrix[1], matrix[2], matrix[3], matrix[4], matrix[5], matrix[6],
-              matrix[7], matrix[8], origin_pt->x, origin_pt->y, origin_pt->z,
-              major_radius, minor_radius, major_radius, -major_radius);
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
+    const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
+    ADD_CHECK_3DPOINT (origin_pt);
+    solid = acis_add_solid (
+        blkhdr, acis_torus_sat (*origin_pt, major_radius, minor_radius),
+        origin_pt);
+    if (!solid)
+      return NULL;
     _obj = dwg_add_ACSH_TORUS_CLASS (
         (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
         normal ? normal : &defnormal, major_radius, minor_radius);
-    ACSH_init_evalgraph (dwg, _obj, solid);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
     return solid;
   }
 }
@@ -34401,6 +37042,7 @@ dwg_add_ACSH_WEDGE_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
   }
 }
 
+/* The sloped face rises from the bottom at -X to the top at +X */
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                const dwg_point_3d *restrict origin_pt,
@@ -34424,218 +37066,35 @@ dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_WEDGE_CLASS *_obj;
-    dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
-    dwg_matrix9 matrix = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 };
-#define WEDGE_ACIS_SIZE 6500
-    char acis_data[WEDGE_ACIS_SIZE];
-    char date[48];
-    size_t date_size = dwg_acis_date (date, 48);
-    // the center is in the middle
-    const double l2 = length / 2;            // 1.674079
-    const double w2 = width / 2;             // 1.244932
-    const double h2 = height / 2;            // 2.4430318
-    const double c1 = 0.8249088118009861859; // ??
-    const double c2 = 0.5652658243809589589; // ??
-    // acis version 106 (r14) would be nicer
-    const char wedge_acis_format[] = /* len => 4332 - 5300 */
-        // version num_records num_entities has_history
-        "400 87 1 0 \n"
-        // product acis_version date
-        "8 LibreDWG 19 ASM 223.0.1.1930 NT %" PRIuSIZE " %s \n"
-        // num_mm_units resabs resnor
-        "25.39999999999999858 9.999999999999999547e-07 "
-        "1.000000000000000036e-10\n"
-        "body $-1 -1 $-1 $1 $-1 $2 #\n"
-        "lump $-1 -1 $-1 $-1 $3 $0 #\n"
-        "transform $-1 -1 "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "%g %g %g "
-        "1 no_rotate no_reflect no_shear #\n"
-        "shell $-1 -1 $-1 $-1 $-1 $4 $-1 $1 #\n"
-        "face $5 -1 $-1 $-1 $-1 $3 $-1 $6 forward single #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $4 1 1 1 0 #\n"
-        "face $9 $10 $11 $3 $-1 $12 forward single #\n"
-        "loop $-1 $-1 $13 $4 #\n"
-        // -l2 w2 -h2, -c1 0 c2, -c2 -0 -c1
-        "plane-surface $-1 "
-        "%f %f %f "
-        "%f %d %f "
-        "%f %d %f "
-        "forward_v I I I I #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $6 1 1 5 0 #\n"
-        "face $14 $15 $16 $3 $-1 $17 forward single #\n"
-        "loop $-1 $-1 $18 $6 #\n"
-        // l2 w2 h2
-        "plane-surface $-1 "
-        "%f %f %f "
-        "1 0 0 "
-        "0 0 1 "
-        "forward_v I I I I #\n"
-        "coedge $-1 $19 $20 $21 $22 forward $7 $-1 #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $10 1 1 9 0 #\n"
-        "face $23 $24 $25 $3 $-1 $26 reversed single #\n"
-        "loop $-1 $-1 $27 $10 #\n"
-        // l2 w2 -h2
-        "plane-surface $-1 "
-        "%f %f %f "
-        "0 0 -1 "
-        "1 0 0 "
-        "forward_v I I I I #\n"
-        "coedge $-1 $28 $29 $30 $31 forward $11 $-1 #\n"
-        "coedge $-1 $32 $13 $29 $33 reversed $7 $-1 #\n"
-        "coedge $-1 $13 $32 $34 $35 forward $7 $-1 #\n"
-        "coedge $-1 $36 $30 $13 $22 reversed $25 $-1 #\n"
-        "edge $37 $38 $39 $13 $40 forward #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $15 1 1 13 0 #\n"
-        "face $41 $-1 $42 $3 $-1 $43 forward single #\n"
-        "loop $-1 $-1 $21 $15 #\n"
-        // 0 -w2 0
-        "plane-surface $-1 "
-        "%d %f %d "
-        "0 1 0 "
-        "0 0 -1 "
-        "forward_v I I I I #\n"
-        "coedge $-1 $34 $44 $36 $45 forward $16 $-1 #\n"
-        "coedge $-1 $46 $18 $44 $47 reversed $11 $-1 #\n"
-        "coedge $-1 $18 $46 $19 $33 forward $11 $-1 #\n"
-        "coedge $-1 $21 $36 $18 $31 reversed $25 $-1 #\n"
-        "edge $48 $39 $49 $18 $50 forward #\n"
-        "coedge $-1 $20 $19 $51 $52 reversed $7 $-1 #\n"
-        "edge $53 $54 $39 $29 $55 forward #\n"
-        "coedge $-1 $56 $27 $20 $35 reversed $16 $-1 #\n"
-        "edge $57 $58 $38 $20 $59 forward #\n"
-        "coedge $-1 $30 $21 $27 $45 reversed $25 $-1 #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $22 1 1 2 0 #\n"
-        "vertex $60 $35 $61 #\n"
-        "vertex $62 $33 $63 #\n"
-        // -l2 -w2 -h2 c2 0 c1
-        "straight-curve $-1 "
-        "%f %f %f "
-        "%f %d %f "
-        " I I #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $24 1 1 14 0 #\n"
-        "loop $-1 $-1 $64 $24 #\n"
-        // 0 w2 0
-        "plane-surface $-1 "
-        "%d %f %d "
-        "0 1 0 "
-        "0 0 -1 "
-        "forward_v I I I I #\n"
-        "coedge $-1 $27 $56 $28 $47 forward $16 $-1 #\n"
-        "edge $65 $49 $38 $27 $66 forward #\n"
-        "coedge $-1 $29 $28 $67 $68 reversed $11 $-1 #\n"
-        "edge $69 $70 $49 $44 $71 forward #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $31 1 1 6 0 #\n"
-        "vertex $72 $47 $73 #\n"
-        // l2 -w2 h2
-        "straight-curve $-1 "
-        "%f %f %f "
-        "0 0 -1 "
-        "I I #\n"
-        "coedge $-1 $67 $64 $32 $52 forward $42 $-1 #\n"
-        "edge $74 $58 $54 $51 $75 forward #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $33 1 1 7 0 #\n"
-        "vertex $76 $52 $77 #\n"
-        // l2 w2 h2
-        "straight-curve $-1 "
-        "%f %f %f "
-        "0 -1 0 "
-        "I I #\n"
-        "coedge $-1 $44 $34 $64 $78 reversed $16 $-1 #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $35 1 1 3 0 #\n"
-        "vertex $79 $78 $80 #\n"
-        // -l2 w2 -h2
-        "straight-curve $-1 "
-        "%f %f %f "
-        "0 -1 0 "
-        "I I #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $38 1 1 4 0 #\n"
-        // -l2 -w2 -h2
-        "point $-1 %f %f %f #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $39 1 1 8 0 #\n"
-        // l2 -w2 h2
-        "point $-1 %f %f %f #\n"
-        "coedge $-1 $51 $67 $56 $78 forward $42 $-1 #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $45 1 1 10 0 #\n"
-        // l2 -w2 -h2
-        "straight-curve $-1 %f %f %f -1 0 0 I I #\n"
-        "coedge $-1 $64 $51 $46 $68 forward $42 $-1 #\n"
-        "edge $81 $54 $70 $67 $82 forward #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $47 1 1 11 0 #\n"
-        "vertex $83 $78 $84 #\n"
-        // l2 w2 -h2
-        "straight-curve $-1 %f %f %f 0 -1 0 I I #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $49 1 1 12 0 #\n"
-        // l2 -w2 -h2
-        "point $-1 %f %f %f #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $52 1 1 18 0 #\n"
-        // -l2 w2 -h2 c2 0 c1
-        "straight-curve $-1 %f %f %f %f %d %f I I #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $54 1 1 19 0 #\n"
-        // l2 w2 h2
-        "point $-1 %f %f %f #\n"
-        "edge $85 $70 $58 $64 $86 forward #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $58 1 1 17 0 #\n"
-        // -l2 w2 -h2
-        "point $-1 %f %f %f #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $68 1 1 20 0 #\n"
-        // l2 w2 h2
-        "straight-curve $-1 %f %f %f 0 0 -1 I I #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $70 1 1 16 0 #\n"
-        // l2 w2 -h2
-        "point $-1 %f %f %f #\n"
-        "persubent-acadSolidHistory-attrib $-1 $-1 $-1 $78 1 1 15 0 #\n"
-        // l2 w2 -h2
-        "straight-curve $-1 %f %f %f -1 0 0 I I #\n"
-        "End-of-ACIS-data\n";
-    // origin: 8.325921, 8.755068, 2.443032
-    // matrix -1 0 0, 0 -1 0, 0 0 1
-    // length: 3.348158
-    // width: 2.489864
-    // height: 4.886064
-    dwg_geom_normal_to_matrix9 (normal, &matrix);
-    snprintf (acis_data, WEDGE_ACIS_SIZE, wedge_acis_format, date_size, date,
-              matrix[0], matrix[1], matrix[2], matrix[3], matrix[4], matrix[5],
-              matrix[6], matrix[7], matrix[8], origin_pt->x, origin_pt->y,
-              origin_pt->z,
-              // clang-format off
-              -l2, w2, -h2, -c1, 0, c2, -c2, -0, -c1,
-              l2, w2, h2,
-              l2, w2, -h2,
-              0, -w2, 0,
-              -l2, -w2, -h2, c2, 0, c1,
-              0, w2, 0,
-              l2, -w2, h2,
-              l2, w2, h2,
-              -l2, w2, -h2,
-              -l2, -w2, -h2,
-              l2, -w2, h2,
-              l2, -w2, -h2,
-              l2, w2, -h2,
-              l2, -w2, -h2,
-              -l2, w2, -h2, c2, 0, c1,
-              l2, w2, h2,
-              -l2, w2, -h2,
-              l2, w2, h2,
-              l2, w2, -h2,
-              l2, w2, -h2
-              // clang-format on
-    );
-    solid = dwg_add_3DSOLID (blkhdr, acis_data);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
+    const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
+    // the triangle in XZ around the center, extruded along Y
+    const double sx[3] = { -1.0, 1.0, 1.0 };
+    const double sz[3] = { -1.0, -1.0, 1.0 };
+    dwg_point_3d bot[3], top[3];
+    int i;
     ADD_CHECK_3DPOINT (origin_pt);
-    solid->point.x = origin_pt->x;
-    solid->point.y = origin_pt->y;
-    solid->point.z = origin_pt->z;
-    solid->acis_empty_bit = 1;
-
+    if (!(length > 0.0) || !(width > 0.0) || !(height > 0.0))
+      {
+        LOG_ERROR ("%s: Invalid dimensions", __FUNCTION__);
+        return NULL;
+      }
+    for (i = 0; i < 3; i++)
+      {
+        bot[i] = acis_v (origin_pt->x + sx[i] * length / 2.0,
+                         origin_pt->y - width / 2.0,
+                         origin_pt->z + sz[i] * height / 2.0);
+        top[i] = bot[i];
+        top[i].y += width;
+      }
+    solid = acis_add_solid (blkhdr, acis_frustum_sat (bot, top, *origin_pt, 3),
+                            origin_pt);
+    if (!solid)
+      return NULL;
     _obj = dwg_add_ACSH_WEDGE_CLASS (
         (Dwg_Object_EVALUATION_GRAPH *)(void *)solid, origin_pt,
         normal ? normal : &defnormal, length, width, height);
-    ACSH_init_evalgraph (dwg, _obj, solid);
+    if (_obj)
+      ACSH_init_evalgraph (dwg, _obj, solid);
     return solid;
   }
 }
@@ -34644,7 +37103,6 @@ dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 // ALIGNMENTPARAMETERENTITY
 // ANGDIMOBJECTCONTEXTDATA
 // ANNOTSCALEOBJECTCONTEXTDATA
-// ARC_DIMENSION  (needed)
 // ARCALIGNEDTEXT
 // ASSOC2DCONSTRAINTGROUP
 // ASSOC3POINTANGULARDIMACTIONBODY
@@ -34946,6 +37404,56 @@ dwg_add_PDFUNDERLAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 
 // INDEX
 
+/* VBA: AddDimArc (ArcCenter, FirstEndPoint, SecondEndPoint, ArcPoint) */
+EXPORT Dwg_Entity_ARC_DIMENSION *
+dwg_add_ARC_DIMENSION (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                       const dwg_point_3d *restrict center_pt,
+                       const dwg_point_3d *restrict xline1_pt,
+                       const dwg_point_3d *restrict xline2_pt,
+                       const dwg_point_3d *restrict arc_pt)
+{
+  API_ADD_PREP (ARC_DIMENSION);
+  if (dwg->header.version < R_13b1)
+    {
+      LOG_ERROR ("Invalid entity %s <r13", "ARC_DIMENSION");
+      return NULL;
+    }
+  REQUIRE_CLASS ("ARC_DIMENSION");
+  dwg_require_DIMSTYLE_Standard (dwg);
+  API_ADD_ENTITY2 (ARC_DIMENSION);
+  DIMENSION_DEFAULTS;
+  ADD_CHECK_3DPOINT (center_pt);
+  ADD_CHECK_3DPOINT (xline1_pt);
+  ADD_CHECK_3DPOINT (xline2_pt);
+  ADD_CHECK_3DPOINT (arc_pt);
+  _obj->def_pt.x = arc_pt->x; // the dimension arc location
+  _obj->def_pt.y = arc_pt->y;
+  _obj->def_pt.z = arc_pt->z;
+  _obj->text_midpt.x = arc_pt->x;
+  _obj->text_midpt.y = arc_pt->y;
+  _obj->center_pt.x = center_pt->x;
+  _obj->center_pt.y = center_pt->y;
+  _obj->center_pt.z = center_pt->z;
+  _obj->xline1_pt.x = xline1_pt->x;
+  _obj->xline1_pt.y = xline1_pt->y;
+  _obj->xline1_pt.z = xline1_pt->z;
+  _obj->xline2_pt.x = xline2_pt->x;
+  _obj->xline2_pt.y = xline2_pt->y;
+  _obj->xline2_pt.z = xline2_pt->z;
+  // the arc angles in the OCS, as AutoCAD writes them
+  _obj->arc_start_param
+      = atan2 (xline1_pt->y - center_pt->y, xline1_pt->x - center_pt->x);
+  if (_obj->arc_start_param < 0.0)
+    _obj->arc_start_param += 2 * M_PI;
+  _obj->arc_end_param
+      = atan2 (xline2_pt->y - center_pt->y, xline2_pt->x - center_pt->x);
+  if (_obj->arc_end_param < 0.0)
+    _obj->arc_end_param += 2 * M_PI;
+  _obj->leader1_pt = _obj->xline1_pt;
+  _obj->leader2_pt = _obj->xline2_pt;
+  return _obj;
+}
+
 EXPORT Dwg_Entity_LARGE_RADIAL_DIMENSION *
 dwg_add_LARGE_RADIAL_DIMENSION (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                                 const dwg_point_3d *restrict center_pt,
@@ -35066,16 +37574,389 @@ dwg_add_SPATIAL_INDEX (Dwg_Data *restrict dwg /* ... */)
 // LIGHTLIST
 // LINEARPARAMETERENTITY
 // LOFTEDSURFACE
-// MATERIAL
 // MENTALRAYRENDERSETTINGS
 // MESH (needed)
 // MLEADEROBJECTCONTEXTDATA
-// MLEADERSTYLE
+
+/* Before r2010 the MLEADER class_version 2 is stored as EED 1070 of the
+   APPID ACAD_MLEADERVER, on MLEADERSTYLE and MULTILEADER.
+   This may realloc dwg->object[]. */
+static void
+add_MLEADERVER_eed (Dwg_Data *restrict dwg, const BITCODE_BL objidx)
+{
+  Dwg_Object *obj;
+  Dwg_Eed *eed;
+  Dwg_Eed_Data *data;
+  BITCODE_RLL appid;
+  BITCODE_H ref;
+  if (dwg->header.version >= R_2010)
+    return;
+  ref = dwg_find_tablehandle_silent (dwg, "ACAD_MLEADERVER", "APPID");
+  if (ref)
+    appid = ref->absolute_ref;
+  else
+    {
+      Dwg_Object_APPID *_appid = dwg_add_APPID (dwg, "ACAD_MLEADERVER");
+      if (!_appid)
+        return;
+      appid = dwg_obj_generic_handlevalue (_appid);
+    }
+  data = (Dwg_Eed_Data *)calloc (1, sizeof (Dwg_Eed_Data));
+  eed = (Dwg_Eed *)calloc (1, sizeof (Dwg_Eed));
+  if (!data || !eed)
+    {
+      free (data);
+      free (eed);
+      return;
+    }
+  data->code = 70;
+  data->u.eed_70.rs = 2;
+  eed->size = 1; // the encoder computes the size of the group
+  dwg_add_handle (&eed->handle, 5, appid, NULL);
+  eed->data = data;
+  obj = &dwg->object[objidx];
+  if (obj->supertype == DWG_SUPERTYPE_ENTITY)
+    {
+      obj->tio.entity->eed = eed;
+      obj->tio.entity->num_eed = 1;
+    }
+  else
+    {
+      obj->tio.object->eed = eed;
+      obj->tio.object->num_eed = 1;
+    }
+}
+
+EXPORT Dwg_Object_MLEADERSTYLE *
+dwg_add_MLEADERSTYLE (Dwg_Data *restrict dwg, const char *restrict name)
+{
+  BITCODE_BL objidx;
+  BITCODE_H dictref;
+  Dwg_Object *dictobj = NULL;
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid object %s <r2000", "MLEADERSTYLE");
+      return NULL;
+    }
+  if (!dwg_is_valid_name_u8 (dwg, name))
+    LOG_WARN ("Invalid name \"%s\"\n", name);
+  REQUIRE_CLASS ("MLEADERSTYLE");
+  {
+    API_ADD_OBJECT (MLEADERSTYLE);
+    objidx = obj->index;
+    dictref = dwg_find_dictionary (dwg, "ACAD_MLEADERSTYLE");
+    if (dictref)
+      dictobj = dwg_ref_object (dwg, dictref);
+    if (dictobj && dictobj->fixedtype == DWG_TYPE_DICTIONARY)
+      dwg_add_DICTIONARY_item (dictobj->tio.object->tio.DICTIONARY, name,
+                               obj->handle.value);
+    else
+      {
+        // may realloc dwg->object[]
+        Dwg_Object_DICTIONARY *dict = dwg_add_DICTIONARY (
+            dwg, "ACAD_MLEADERSTYLE", name, obj->handle.value);
+        obj = &dwg->object[objidx];
+        dictobj = dict ? dwg_obj_generic_to_object (dict, &error) : NULL;
+      }
+    if (dictobj)
+      {
+        obj->tio.object->ownerhandle
+            = dwg_add_handleref (dwg, 4, dictobj->handle.value, obj);
+        add_obj_reactor (obj->tio.object, dictobj->handle.value);
+      }
+    // defaults of the Standard style of acad.dwt
+    _obj->class_version = 2;
+    _obj->content_type = 2; // MText
+    _obj->mleader_order = 1;
+    _obj->leader_order = 0;
+    _obj->max_points = 2;
+    _obj->type = 1; // straight
+    // line_color: ByBlock
+    if (dwg->header_vars.LTYPE_BYBLOCK)
+      _obj->line_type = dwg_add_handleref (
+          dwg, 5, dwg->header_vars.LTYPE_BYBLOCK->absolute_ref, NULL);
+    _obj->linewt = -2; // ByBlock
+    _obj->has_landing = 1;
+    _obj->landing_gap = 0.09;
+    _obj->has_dogleg = 1;
+    _obj->landing_dist = 0.36;
+    _obj->description = dwg_add_u8_input (dwg, "Standard");
+    _obj->arrow_head_size = 0.18;
+    _obj->text_default = dwg_add_u8_input (dwg, "");
+    if (dwg->header_vars.TEXTSTYLE)
+      _obj->text_style = dwg_add_handleref (
+          dwg, 5, dwg->header_vars.TEXTSTYLE->absolute_ref, NULL);
+    _obj->attach_left = 1;
+    _obj->attach_right = 1;
+    _obj->text_angle_type = 1;
+    _obj->text_align_type = 0;
+    // text_color: ByBlock
+    _obj->text_height = 0.18;
+    _obj->align_space = 0.18;
+    // block_color: ByBlock
+    _obj->block_scale = (BITCODE_3BD){ 1.0, 1.0, 1.0 };
+    _obj->use_block_scale = 1;
+    _obj->use_block_rotation = 1;
+    _obj->scale = 1.0;
+    _obj->is_annotative = strEQc (name, "Annotative") ? 1 : 0;
+    _obj->break_size = 0.125;
+    _obj->attach_dir = 0; // horizontal
+    _obj->attach_top = 9;
+    _obj->attach_bottom = 9;
+    // these may realloc dwg->object[]
+    add_MLEADERVER_eed (dwg, objidx);
+    dwg_add_dictvar (dwg, "CMLEADERSTYLE", name);
+    dwg->dirty_refs = 1; // the new refs have no obj yet
+    return _obj;
+  }
+}
+
+/* The current CMLEADERSTYLE, or else Standard of ACAD_MLEADERSTYLE */
+static Dwg_Object *
+find_current_MLEADERSTYLE (Dwg_Data *restrict dwg)
+{
+  BITCODE_H dictref = dwg_find_dictionary (dwg, "ACAD_MLEADERSTYLE");
+  BITCODE_H varsref, ref = NULL;
+  Dwg_Object *o = NULL;
+  if (!dictref)
+    return NULL;
+  varsref = dwg_find_dictionary (dwg, "AcDbVariableDictionary");
+  if (varsref)
+    {
+      BITCODE_H varref = dwg_find_dicthandle (dwg, varsref, "CMLEADERSTYLE");
+      o = varref ? dwg_ref_object (dwg, varref) : NULL;
+    }
+  if (o && o->fixedtype == DWG_TYPE_DICTIONARYVAR
+      && o->tio.object->tio.DICTIONARYVAR->strvalue)
+    {
+      int isnew = 0;
+      char *u8 = dwg_string_utf8 (o->tio.object->tio.DICTIONARYVAR->strvalue,
+                                  &isnew);
+      if (u8)
+        ref = dwg_find_dicthandle (dwg, dictref, u8);
+      if (isnew)
+        free (u8);
+    }
+  if (!ref)
+    ref = dwg_find_dicthandle (dwg, dictref, "Standard");
+  o = ref ? dwg_ref_object (dwg, ref) : NULL;
+  return o && o->fixedtype == DWG_TYPE_MLEADERSTYLE ? o : NULL;
+}
+
+/* Copy a color without its name strings */
+static void
+copy_CMC_noname (BITCODE_CMC *restrict dst, const BITCODE_CMC *restrict src)
+{
+  dst->index = src->index;
+  dst->rgb = src->rgb;
+  dst->method = src->method;
+}
+
+EXPORT Dwg_Entity_MULTILEADER *
+dwg_add_MULTILEADER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                     const unsigned num_points,
+                     const dwg_point_3d *restrict points,
+                     int *restrict leader_line_index /* out, maybe NULL */)
+{
+  Dwg_Object *styleobj;
+  Dwg_Object_MLEADERSTYLE *style;
+  BITCODE_RLL stylehdl;
+  Dwg_MLEADER_AnnotContext *ctx;
+  Dwg_LEADER_Node *node;
+  Dwg_LEADER_Line *line;
+  const dwg_point_3d *last;
+  double dir;
+  unsigned i;
+  API_ADD_PREP (MULTILEADER);
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid entity %s <r2000", "MULTILEADER");
+      return NULL;
+    }
+  if (num_points < 2)
+    {
+      LOG_ERROR ("MULTILEADER needs at least 2 points");
+      return NULL;
+    }
+  for (i = 0; i < num_points; i++)
+    {
+      ADD_CHECK_3DPOINT ((&points[i]));
+    }
+  REQUIRE_CLASS ("MULTILEADER");
+  // styles need to be created before the entity
+  styleobj = find_current_MLEADERSTYLE (dwg);
+  if (styleobj)
+    {
+      style = styleobj->tio.object->tio.MLEADERSTYLE;
+      stylehdl = styleobj->handle.value;
+    }
+  else
+    {
+      style = dwg_add_MLEADERSTYLE (dwg, "Standard");
+      if (!style)
+        return NULL;
+      stylehdl = dwg_obj_generic_handlevalue (style);
+    }
+
+  API_ADD_ENTITY2 (MULTILEADER);
+  last = &points[num_points - 1];
+  // the dogleg points to the side of the last segment
+  dir = last->x >= points[num_points - 2].x ? 1.0 : -1.0;
+  _obj->class_version = 2;
+  ctx = &_obj->ctx;
+  ctx->num_leaders = 1;
+  ctx->leaders = (Dwg_LEADER_Node *)calloc (1, sizeof (Dwg_LEADER_Node));
+  if (!ctx->leaders)
+    {
+      ctx->num_leaders = 0;
+      API_UNADD_ENTITY;
+      return NULL;
+    }
+  node = &ctx->leaders[0];
+  node->parent = _obj;
+  node->has_lastleaderlinepoint = 1;
+  node->has_dogleg = style->has_dogleg;
+  node->lastleaderlinepoint.x = last->x;
+  node->lastleaderlinepoint.y = last->y;
+  node->lastleaderlinepoint.z = last->z;
+  node->dogleg_vector.x = dir;
+  node->branch_index = 0;
+  node->dogleg_length = style->landing_dist;
+  node->attach_dir = style->attach_dir;
+  node->num_lines = 1;
+  node->lines = (Dwg_LEADER_Line *)calloc (1, sizeof (Dwg_LEADER_Line));
+  if (!node->lines)
+    {
+      node->num_lines = 0;
+      API_UNADD_ENTITY;
+      return NULL;
+    }
+  // the leader line vertices, without the last landing connection point
+  line = &node->lines[0];
+  line->parent = node;
+  line->num_points = num_points - 1;
+  line->points
+      = (BITCODE_3DPOINT *)calloc (num_points - 1, sizeof (BITCODE_3DPOINT));
+  if (!line->points)
+    {
+      line->num_points = 0;
+      API_UNADD_ENTITY;
+      return NULL;
+    }
+  for (i = 0; i < num_points - 1; i++)
+    {
+      line->points[i].x = points[i].x;
+      line->points[i].y = points[i].y;
+      line->points[i].z = points[i].z;
+    }
+  line->line_index = 0;
+  line->type = style->type;
+  copy_CMC_noname (&line->color, &style->line_color);
+  if (style->line_type)
+    line->ltype
+        = dwg_add_handleref (dwg, 5, style->line_type->absolute_ref, NULL);
+  line->linewt = style->linewt;
+  line->arrow_size = style->arrow_head_size;
+  if (style->arrow_head)
+    line->arrow_handle
+        = dwg_add_handleref (dwg, 5, style->arrow_head->absolute_ref, NULL);
+  if (leader_line_index)
+    *leader_line_index = (int)line->line_index;
+
+  ctx->scale_factor = 1.0;
+  ctx->content_base.x = last->x;
+  ctx->content_base.y = last->y;
+  ctx->content_base.z = last->z;
+  if (node->has_dogleg)
+    ctx->content_base.x += dir * node->dogleg_length;
+  ctx->text_height = style->text_height;
+  ctx->arrow_size = style->arrow_head_size;
+  ctx->landing_gap = style->landing_gap;
+  ctx->text_left = style->attach_left;
+  ctx->text_right = style->attach_right;
+  ctx->text_angletype = style->text_align_type;
+  ctx->text_alignment = 0;
+  if (style->content_type == 2) // MText, with the empty default text
+    {
+      Dwg_MLEADER_Content_MText *txt = &ctx->content.txt;
+      ctx->has_content_txt = 1;
+      txt->type = 2;
+      txt->default_text = dwg_add_u8_input (dwg, "");
+      txt->normal.z = 1.0;
+      if (style->text_style)
+        txt->style = dwg_add_handleref (
+            dwg, 5, style->text_style->absolute_ref, NULL);
+      txt->location.x = ctx->content_base.x + (dir * ctx->landing_gap);
+      txt->location.y = ctx->content_base.y + (ctx->text_height / 2.0);
+      txt->location.z = ctx->content_base.z;
+      txt->direction.x = 1.0;
+      txt->line_spacing_factor = 1.0;
+      txt->line_spacing_style = 1;
+      txt->color.index = 256; // ByLayer
+      txt->color.method = 0xc0;
+      txt->color.rgb = 0xc0000000;
+      txt->alignment = dir > 0.0 ? 1 : 3; // top left or top right
+      txt->flow = 5;
+      txt->bg_color.index = 256;
+      txt->bg_color.method = 0xc0;
+      txt->bg_color.rgb = 0xc0000000;
+    }
+  ctx->base.x = points[0].x;
+  ctx->base.y = points[0].y;
+  ctx->base.z = points[0].z;
+  ctx->base_dir.x = 1.0;
+  ctx->base_vert.y = 1.0;
+  ctx->text_top = style->attach_top;
+  ctx->text_bottom = style->attach_bottom;
+
+  _obj->mleaderstyle = dwg_add_handleref (dwg, 5, stylehdl, NULL);
+  _obj->flags = 0x44400; // content type, text alignment, default mtext
+  _obj->type = style->type;
+  copy_CMC_noname (&_obj->line_color, &style->line_color);
+  if (style->line_type)
+    _obj->line_ltype
+        = dwg_add_handleref (dwg, 5, style->line_type->absolute_ref, NULL);
+  _obj->line_linewt = style->linewt;
+  _obj->has_landing = style->has_landing;
+  _obj->has_dogleg = style->has_dogleg;
+  _obj->landing_dist = style->landing_dist;
+  if (style->arrow_head)
+    _obj->arrow_handle
+        = dwg_add_handleref (dwg, 5, style->arrow_head->absolute_ref, NULL);
+  _obj->arrow_size = style->arrow_head_size;
+  _obj->style_content = style->content_type;
+  if (style->text_style)
+    _obj->text_style
+        = dwg_add_handleref (dwg, 5, style->text_style->absolute_ref, NULL);
+  _obj->text_left = style->attach_left;
+  _obj->text_right = style->attach_right;
+  _obj->text_angletype = style->text_angle_type;
+  _obj->text_alignment = style->text_align_type;
+  copy_CMC_noname (&_obj->text_color, &style->text_color);
+  _obj->has_text_frame = style->has_text_frame;
+  if (style->block)
+    _obj->block_style
+        = dwg_add_handleref (dwg, 5, style->block->absolute_ref, NULL);
+  copy_CMC_noname (&_obj->block_color, &style->block_color);
+  _obj->block_scale = style->block_scale;
+  _obj->block_rotation = style->block_rotation;
+  _obj->style_attachment = style->block_connection;
+  _obj->is_annotative = style->is_annotative;
+  _obj->justification = 1;
+  _obj->scale_factor = style->scale;
+  _obj->attach_dir = style->attach_dir;
+  _obj->attach_top = style->attach_top;
+  _obj->attach_bottom = style->attach_bottom;
+  _obj->is_text_extended = style->text_extended;
+  add_MLEADERVER_eed (dwg, obj->index);
+  dwg->dirty_refs = 1; // the new refs have no obj yet
+  return _obj;
+}
+
 // MOTIONPATH
 // MPOLYGON
 // MTEXTATTRIBUTEOBJECTCONTEXTDATA
 // MTEXTOBJECTCONTEXTDATA
-// MULTILEADER (needed)
 // NAVISWORKSMODEL
 // NAVISWORKSMODELDEF
 // NPOCOLLECTION
@@ -35084,7 +37965,6 @@ dwg_add_SPATIAL_INDEX (Dwg_Data *restrict dwg /* ... */)
 // ORDDIMOBJECTCONTEXTDATA
 // PERSUBENTMGR
 // PLANESURFACE
-// PLOTSETTINGS
 // POINTCLOUD
 // POINTCLOUDEX
 // POINTCLOUDDEF
@@ -35106,18 +37986,3566 @@ dwg_add_SPATIAL_INDEX (Dwg_Data *restrict dwg /* ... */)
 // ROTATIONPARAMETERENTITY
 // RTEXT
 // SCALE (needed)
-// SECTIONOBJECT (needed)
 // SECTIONVIEWSTYLE
-// SECTION_MANAGER
-// SECTION_SETTINGS
 // SORTENTSTABLE
 // SUN
 // SUNSTUDY
 // SWEPTSURFACE
-// TABLE (needed)
 // TABLECONTENT
 // TABLEGEOMETRY
-// TABLESTYLE (needed)
+
+/* The pre-r2010 row style defaults of the AutoCAD Standard table style */
+static void
+tablestyle_init_rowstyle (Dwg_Data *restrict dwg,
+                          Dwg_Object_TABLESTYLE *restrict _obj,
+                          Dwg_TABLESTYLE_rowstyle *restrict rs,
+                          const double text_height, const BITCODE_BS alignment)
+{
+  Dwg_TABLESTYLE_border *borders[6];
+  unsigned i;
+  borders[0] = &rs->top_border;
+  borders[1] = &rs->hor_border;
+  borders[2] = &rs->bot_border;
+  borders[3] = &rs->left_border;
+  borders[4] = &rs->vert_border;
+  borders[5] = &rs->right_border;
+  rs->parent = _obj;
+  if (dwg->header_vars.TEXTSTYLE)
+    rs->text_style = dwg_add_handleref (
+        dwg, 5, dwg->header_vars.TEXTSTYLE->absolute_ref, NULL);
+  rs->text_height = text_height;
+  rs->text_alignment = alignment;
+  // ByBlock
+  rs->text_color.index = 0;
+  rs->text_color.method = 0xc1;
+  rs->text_color.rgb = 0xc1000000;
+  rs->fill_color.index = 7;
+  rs->fill_color.method = 0xc3;
+  rs->fill_color.rgb = 0xc3000007;
+  rs->has_bgcolor = 0;
+  for (i = 0; i < 6; i++)
+    {
+      borders[i]->parent = rs;
+      borders[i]->linewt = -2; // ByBlock
+      borders[i]->visible = 1;
+      borders[i]->color.index = 0;
+      borders[i]->color.method = 0xc1;
+      borders[i]->color.rgb = 0xc1000000;
+    }
+}
+
+static void
+table_set_color (Dwg_Color *restrict c, const BITCODE_BSd index,
+                 const BITCODE_BL rgb)
+{
+  c->index = index;
+  c->method = (Dwg_Color_Method)(rgb >> 24);
+  c->rgb = rgb;
+}
+
+/* A r2010+ cell style of the table style, from its pre-r2010 row style.
+   The borders only for the title, header and data cell styles. */
+static void
+tablestyle_init_cellstyle (Dwg_Data *restrict dwg, Dwg_CellStyle *restrict c,
+                           const Dwg_Object_TABLESTYLE *restrict _obj,
+                           const Dwg_TABLESTYLE_rowstyle *restrict rs,
+                           const BITCODE_BL merge_flags, const double spacing)
+{
+  c->type = 5;
+  c->data_flags = 1;
+  c->merge_flags = merge_flags;
+  table_set_color (&c->bg_color, 0, 0xc8000000); // none
+  c->content_layout = 1;                          // flow
+  c->content_format.value_data_type = 0x200;      // kGeneral
+  c->content_format.block_scale = 1.0;
+  c->content_format.cell_alignment = rs ? rs->text_alignment : 1;
+  table_set_color (&c->content_format.content_color, 0, 0xc1000000);
+  if (rs && dwg->header_vars.TEXTSTYLE)
+    c->content_format.text_style = dwg_add_handleref (
+        dwg, 5, dwg->header_vars.TEXTSTYLE->absolute_ref, NULL);
+  else
+    c->content_format.text_style = dwg_add_handleref (dwg, 5, 0, NULL);
+  c->content_format.text_height = rs ? rs->text_height : 0.18;
+  c->margin_override_flags = 1;
+  c->vert_margin = c->bottom_margin = _obj->vert_cell_margin;
+  c->horiz_margin = c->right_margin = _obj->horiz_cell_margin;
+  c->margin_horiz_spacing = c->margin_vert_spacing = spacing;
+  if (rs)
+    {
+      c->borders = (Dwg_GridFormat *)calloc (6, sizeof (Dwg_GridFormat));
+      if (c->borders)
+        {
+          unsigned i;
+          c->num_borders = 6;
+          for (i = 0; i < 6; i++)
+            {
+              Dwg_GridFormat *b = &c->borders[i];
+              b->parent = c;
+              b->index_mask = 1U << i;
+              b->border_type = 1; // single
+              table_set_color (&b->color, 0, 0xc1000000);
+              b->linewt = -2;
+              b->ltype = dwg_add_handleref (dwg, 5, 0, NULL);
+              b->visible = 0; // inverted: 0 is visible
+              b->double_line_spacing = 1.125;
+            }
+        }
+    }
+}
+
+/* The r2010+ table style: the table cell style and the title, header and
+   data cell styles, as AutoCAD */
+static void
+tablestyle_init_r2010 (Dwg_Data *restrict dwg,
+                       Dwg_Object_TABLESTYLE *restrict _obj)
+{
+  static const char *const names[3] = { "_TITLE", "_HEADER", "_DATA" };
+  const Dwg_TABLESTYLE_rowstyle *rowstyles[3];
+  BITCODE_BL i;
+  rowstyles[0] = &_obj->title_rowstyle;
+  rowstyles[1] = &_obj->header_rowstyle;
+  rowstyles[2] = &_obj->data_rowstyle;
+  _obj->unknown_bl1 = 8;
+  _obj->unknown_bl2 = 101;
+  _obj->cellstyle_handle = dwg_add_handleref (dwg, 3, 0, NULL);
+  _obj->sty.parent = _obj;
+  _obj->sty.id = 4;   // table
+  _obj->sty.type = 2; // label
+  _obj->sty.name = dwg_add_u8_input (dwg, "Table");
+  tablestyle_init_cellstyle (dwg, &_obj->sty.cellstyle, _obj, NULL, 0, 0.18);
+  _obj->cellstyles = (Dwg_TABLESTYLE_cellstyle *)calloc (
+      3, sizeof (Dwg_TABLESTYLE_cellstyle));
+  if (!_obj->cellstyles)
+    {
+      LOG_ERROR ("Out of memory");
+      return;
+    }
+  _obj->num_cellstyles = 3;
+  for (i = 0; i < 3; i++)
+    {
+      Dwg_TABLESTYLE_cellstyle *cs = &_obj->cellstyles[i];
+      cs->parent = _obj;
+      cs->id = i + 1;
+      cs->type = i < 2 ? 1 : 2; // label, data
+      cs->name = dwg_add_u8_input (dwg, names[i]);
+      tablestyle_init_cellstyle (dwg, &cs->cellstyle, _obj, rowstyles[i],
+                                 i == 0 ? 0x8000 : 0,
+                                 _obj->data_rowstyle.text_height);
+    }
+}
+
+/* VBA: Dictionaries("ACAD_TABLESTYLE").AddObject (Name, "AcDbTableStyle")
+   With the defaults of the AutoCAD Standard table style, in the units of
+   MEASUREMENT. Sets CTABLESTYLE if unset. */
+EXPORT Dwg_Object_TABLESTYLE *
+dwg_add_TABLESTYLE (Dwg_Data *restrict dwg, const char *restrict name)
+{
+  BITCODE_H dictref;
+  BITCODE_RLL dicthdl = 0;
+  const int metric = dwg->header_vars.MEASUREMENT ? 1 : 0;
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid object %s <r2000", "TABLESTYLE");
+      return NULL;
+    }
+  if (!dwg_is_valid_name_u8 (dwg, name))
+    LOG_WARN ("Invalid name \"%s\"\n", name);
+  {
+    REQUIRE_CLASS ("TABLESTYLE");
+  }
+  {
+    API_ADD_OBJECT (TABLESTYLE);
+    dictref = dwg_find_dictionary (dwg, "ACAD_TABLESTYLE");
+    if (dictref)
+      {
+        Dwg_Object *dictobj = dwg_ref_object (dwg, dictref);
+        if (dictobj && dictobj->fixedtype == DWG_TYPE_DICTIONARY)
+          {
+            dicthdl = dictobj->handle.value;
+            dwg_add_DICTIONARY_item (dictobj->tio.object->tio.DICTIONARY,
+                                     name, obj->handle.value);
+          }
+      }
+    else
+      {
+        // may realloc dwg->object[]
+        const BITCODE_BL obj_idx = obj->index;
+        Dwg_Object_DICTIONARY *dict = dwg_add_DICTIONARY (
+            dwg, "ACAD_TABLESTYLE", name, obj->handle.value);
+        obj = &dwg->object[obj_idx];
+        if (dict)
+          dicthdl = dwg_obj_generic_handlevalue (dict);
+      }
+    if (dicthdl)
+      {
+        obj->tio.object->ownerhandle
+            = dwg_add_handleref (dwg, 4, dicthdl, obj);
+        add_obj_reactor (obj->tio.object, dicthdl);
+      }
+    _obj->name = dwg_add_u8_input (dwg, name);
+    _obj->flow_direction = 0; // down
+    _obj->horiz_cell_margin = metric ? 1.5 : 0.06;
+    _obj->vert_cell_margin = metric ? 1.5 : 0.06;
+    // alignment: data TopCenter, title and header MiddleCenter
+    tablestyle_init_rowstyle (dwg, _obj, &_obj->data_rowstyle,
+                              metric ? 4.5 : 0.18, 2);
+    tablestyle_init_rowstyle (dwg, _obj, &_obj->title_rowstyle,
+                              metric ? 6.0 : 0.25, 5);
+    tablestyle_init_rowstyle (dwg, _obj, &_obj->header_rowstyle,
+                              metric ? 4.5 : 0.18, 5);
+    if (dwg->header.version >= R_2010b)
+      tablestyle_init_r2010 (dwg, _obj);
+    dwg_add_dictvar (dwg, "CTABLESTYLE", name);
+    return _obj;
+  }
+}
+
+/* The current table style: CTABLESTYLE, or Standard, which is added
+   if missing. */
+static Dwg_Object_TABLESTYLE *
+dwg_current_TABLESTYLE (Dwg_Data *restrict dwg)
+{
+  BITCODE_H dictref = dwg_find_dictionary (dwg, "ACAD_TABLESTYLE");
+  BITCODE_H ref = NULL;
+  Dwg_Object *obj;
+  if (dictref)
+    {
+      BITCODE_H varsref
+          = dwg_find_dictionary (dwg, "AcDbVariableDictionary");
+      BITCODE_H varref
+          = varsref ? dwg_find_dicthandle (dwg, varsref, "CTABLESTYLE")
+                    : NULL;
+      Dwg_Object *var = varref ? dwg_ref_object (dwg, varref) : NULL;
+      if (var && var->fixedtype == DWG_TYPE_DICTIONARYVAR
+          && var->tio.object->tio.DICTIONARYVAR->strvalue)
+        {
+          int isnew = 0;
+          char *u8 = dwg_string_utf8 (
+              var->tio.object->tio.DICTIONARYVAR->strvalue, &isnew);
+          if (u8)
+            ref = dwg_find_dicthandle (dwg, dictref, u8);
+          if (isnew)
+            free (u8);
+        }
+      if (!ref)
+        ref = dwg_find_dicthandle (dwg, dictref, "Standard");
+    }
+  obj = ref ? dwg_ref_object (dwg, ref) : NULL;
+  if (obj && obj->fixedtype == DWG_TYPE_TABLESTYLE)
+    return obj->tio.object->tio.TABLESTYLE;
+  return dwg_add_TABLESTYLE (dwg, "Standard");
+}
+
+/* The next free number n for an anonymous block named <prefix>n */
+static int
+dwg_next_anonymous_num (Dwg_Data *restrict dwg, const char *restrict prefix)
+{
+  int num = 0;
+  const size_t len = strlen (prefix);
+  BITCODE_BL i;
+  for (i = 0; i < dwg->num_objects; i++)
+    {
+      const Dwg_Object *o = &dwg->object[i];
+      if (o->fixedtype == DWG_TYPE_BLOCK && o->tio.entity
+          && o->tio.entity->tio.BLOCK && o->tio.entity->tio.BLOCK->name)
+        {
+          int isnew = 0;
+          char *u8 = dwg_string_utf8 (o->tio.entity->tio.BLOCK->name, &isnew);
+          if (u8 && !strncmp (u8, prefix, len))
+            {
+              const int n = atoi (&u8[len]);
+              if (n > num)
+                num = n;
+            }
+          if (isnew)
+            free (u8);
+        }
+    }
+  return num + 1;
+}
+
+/********************************************************************
+ * TABLE cells, after the ActiveX Table methods. row and col are     *
+ * 0-based. The pre-r2010 cells and the r2010+ table content are     *
+ * kept in sync, and the setters recompute the anonymous *T block.   *
+ ********************************************************************/
+
+/* AcCellProperty override flags of the r2010+ cell formats */
+#define TABLE_PROP_ALIGNMENT 0x10
+#define TABLE_PROP_CONTENTCOLOR 0x20
+#define TABLE_PROP_TEXTSTYLE 0x40
+#define TABLE_PROP_TEXTHEIGHT 0x80
+#define TABLE_PROP_BGCOLOR 0x200
+/* AcGridProperty override flags of the r2010+ grid formats */
+#define TABLE_GRID_LINEWEIGHT 0x2
+#define TABLE_GRID_COLOR 0x8
+#define TABLE_GRID_VISIBILITY 0x10
+/* The pre-r2010 cell_flag_override flags. The grid flags are for the top
+   edge, shifted by the edge e: 0 top, 1 right, 2 bottom, 3 left. */
+#define TABLE_OVR_ALIGNMENT 0x01
+#define TABLE_OVR_BGFILLNONE 0x02
+#define TABLE_OVR_BGCOLOR 0x04
+#define TABLE_OVR_CONTENTCOLOR 0x08
+#define TABLE_OVR_TEXTSTYLE 0x10
+#define TABLE_OVR_TEXTHEIGHT 0x20
+#define TABLE_OVR_GRIDCOLOR 0x40
+#define TABLE_OVR_GRIDLINEWT 0x400
+#define TABLE_OVR_GRIDVISIBLE 0x4000
+
+/* The format of a cell content */
+typedef struct
+{
+  double height;
+  BITCODE_BS alignment;
+  BITCODE_RLL text_style; /* the absolute handle */
+  Dwg_Color color;
+} Table_Format;
+
+/* The grid line of a cell edge */
+typedef struct
+{
+  int visible;
+  int overridden; /* the color or lineweight of the cell */
+  Dwg_Color color;
+  BITCODE_BSd linewt;
+} Table_Edge;
+
+typedef struct
+{
+  double x1, y1, x2, y2;
+  Dwg_Color color;
+  BITCODE_BSd linewt;
+} Table_Line;
+
+typedef struct
+{
+  dwg_point_3d pt;
+  double width;
+  double height;
+  BITCODE_BS attachment;
+  BITCODE_RLL style;
+  Dwg_Color color;
+  char *text;
+} Table_Text;
+
+static Dwg_Data *
+table_dwg (const Dwg_Entity_TABLE *restrict t)
+{
+  return t && t->parent ? t->parent->dwg : NULL;
+}
+
+/* With the pre-r2010 cells */
+static int
+table_has_old (const Dwg_Entity_TABLE *restrict t)
+{
+  return t->cells && t->row_heights && t->col_widths && t->num_rows
+         && t->num_cols
+         && t->num_cells == (unsigned long)t->num_rows * t->num_cols;
+}
+
+/* With the r2010+ table content */
+static int
+table_has_new (const Dwg_Entity_TABLE *restrict t)
+{
+  return t->tdata.rows && t->tdata.cols && t->tdata.num_rows
+         && t->tdata.num_cols;
+}
+
+static BITCODE_BL
+table_nrows (const Dwg_Entity_TABLE *restrict t)
+{
+  if (table_has_old (t))
+    return t->num_rows;
+  return table_has_new (t) ? t->tdata.num_rows : 0;
+}
+
+static BITCODE_BL
+table_ncols (const Dwg_Entity_TABLE *restrict t)
+{
+  if (table_has_old (t))
+    return t->num_cols;
+  return table_has_new (t) ? t->tdata.num_cols : 0;
+}
+
+static Dwg_TABLE_Cell *
+table_old_cell (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL r,
+                const BITCODE_BL c)
+{
+  if (!table_has_old (t) || r >= t->num_rows || c >= t->num_cols)
+    return NULL;
+  return &t->cells[(unsigned long)r * t->num_cols + c];
+}
+
+static Dwg_TableCell *
+table_new_cell (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL r,
+                const BITCODE_BL c)
+{
+  Dwg_TableRow *row;
+  if (!table_has_new (t) || r >= t->tdata.num_rows)
+    return NULL;
+  row = &t->tdata.rows[r];
+  if (!row->cells || c >= row->num_cells)
+    return NULL;
+  return &row->cells[c];
+}
+
+/* 0 if the table has this cell */
+static int
+table_check (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL row,
+             const BITCODE_BL col)
+{
+  if (!table_dwg (t))
+    {
+      LOG_ERROR ("Invalid TABLE");
+      return DWG_ERR_INVALIDTYPE;
+    }
+  if (row >= table_nrows (t) || col >= table_ncols (t))
+    {
+      LOG_ERROR ("Invalid TABLE cell %u, %u", (unsigned)row, (unsigned)col);
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
+  return 0;
+}
+
+static double
+table_row_height (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL r)
+{
+  return table_has_old (t) ? t->row_heights[r] : t->tdata.rows[r].height;
+}
+
+static double
+table_col_width (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL c)
+{
+  return table_has_old (t) ? t->col_widths[c] : t->tdata.cols[c].width;
+}
+
+static Dwg_Object_TABLESTYLE *
+table_style (const Dwg_Entity_TABLE *restrict t)
+{
+  Dwg_Data *dwg = table_dwg (t);
+  Dwg_Object *o
+      = dwg && t->tablestyle ? dwg_ref_object (dwg, t->tablestyle) : NULL;
+  if (o && o->fixedtype == DWG_TYPE_TABLESTYLE && o->tio.object)
+    return o->tio.object->tio.TABLESTYLE;
+  return NULL;
+}
+
+/* A decoded, not shared ref */
+static void
+table_free_ref (BITCODE_H ref)
+{
+  if (ref && !ref->handleref.is_global)
+    free (ref);
+}
+
+/* A color without strings */
+static void
+table_copy_color (Dwg_Color *restrict dst, const Dwg_Color *restrict src)
+{
+  unsigned method = src->method ? (unsigned)src->method : src->rgb >> 24;
+  BITCODE_BSd index = src->index;
+  BITCODE_BL rgb = src->rgb & 0xffffff;
+  if (method < 0xc0 || method > 0xc8)
+    method = index == 256 ? 0xc0 : index == 0 ? 0xc1 : 0xc3;
+  if (method == 0xc0)
+    index = 256;
+  else if (method == 0xc1)
+    index = 0;
+  else if (method == 0xc3)
+    rgb = index & 0xff;
+  else if (method != 0xc2)
+    rgb = 0;
+  memset (dst, 0, sizeof (Dwg_Color));
+  dst->index = index;
+  dst->method = (Dwg_Color_Method)method;
+  dst->rgb = ((BITCODE_BL)method << 24) | rgb;
+}
+
+static int
+table_color_eq (const Dwg_Color *restrict a, const Dwg_Color *restrict b)
+{
+  return a->index == b->index && a->rgb == b->rgb;
+}
+
+/* The margins, from the overrides or the table style */
+static double
+table_margin (const Dwg_Entity_TABLE *restrict t,
+              const Dwg_Object_TABLESTYLE *restrict sty, const int vert)
+{
+  const BITCODE_BL flag = vert ? 0x10 : 0x8;
+  const Dwg_CellStyle *fcs = &t->fdata.cellstyle;
+  if (t->has_table_overrides && (t->table_flag_override & flag))
+    return vert ? t->vert_cell_margin : t->horiz_cell_margin;
+  if (table_has_new (t) && fcs->data_flags && fcs->margin_override_flags)
+    return vert ? fcs->vert_margin : fcs->horiz_margin;
+  if (sty)
+    {
+      const double m = vert ? sty->vert_cell_margin : sty->horiz_cell_margin;
+      if (m > 0.0)
+        return m;
+      if (sty->sty.cellstyle.margin_override_flags)
+        return vert ? sty->sty.cellstyle.vert_margin
+                    : sty->sty.cellstyle.horiz_margin;
+    }
+  return 0.06;
+}
+
+/* The row style of the row: 1 title, 2 header, 3 data */
+static int
+table_row_kind (const Dwg_Entity_TABLE *restrict t,
+                const Dwg_Object_TABLESTYLE *restrict sty, const BITCODE_BL r)
+{
+  int title, header;
+  if (table_has_new (t) && r < t->tdata.num_rows)
+    {
+      const BITCODE_BL id = t->tdata.rows[r].style_id;
+      if (id >= 1 && id <= 3)
+        return (int)id;
+    }
+  if (t->has_table_overrides && (t->table_flag_override & 1))
+    title = t->title_suppressed ? 0 : 1;
+  else
+    title = sty && sty->is_title_suppressed ? 0 : 1;
+  if (t->has_table_overrides && (t->table_flag_override & 2))
+    header = t->header_suppressed ? 0 : 1;
+  else
+    header = sty && sty->is_header_suppressed ? 0 : 1;
+  if (title && r == 0)
+    return 1;
+  if (header && r == (BITCODE_BL)title)
+    return 2;
+  return 3;
+}
+
+static const Dwg_TABLESTYLE_rowstyle *
+table_rowstyle (const Dwg_Object_TABLESTYLE *restrict sty, const int kind)
+{
+  const Dwg_TABLESTYLE_rowstyle *rs = kind == 1   ? &sty->title_rowstyle
+                                      : kind == 2 ? &sty->header_rowstyle
+                                                  : &sty->data_rowstyle;
+  // a decoded r2010+ style has only its cell styles
+  return rs->text_height > 0.0 ? rs : NULL;
+}
+
+static const Dwg_CellStyle *
+table_style_cellstyle (const Dwg_Object_TABLESTYLE *restrict sty,
+                       const int kind)
+{
+  BITCODE_BL i;
+  for (i = 0; sty->cellstyles && i < sty->num_cellstyles; i++)
+    if (sty->cellstyles[i].id == (BITCODE_BL)kind)
+      return &sty->cellstyles[i].cellstyle;
+  return NULL;
+}
+
+static void
+table_apply_format (Table_Format *restrict f,
+                    const Dwg_ContentFormat *restrict cf,
+                    const BITCODE_BL flags)
+{
+  if ((flags & TABLE_PROP_ALIGNMENT) && cf->cell_alignment >= 1
+      && cf->cell_alignment <= 9)
+    f->alignment = (BITCODE_BS)cf->cell_alignment;
+  if (flags & TABLE_PROP_CONTENTCOLOR)
+    table_copy_color (&f->color, &cf->content_color);
+  if ((flags & TABLE_PROP_TEXTSTYLE) && cf->text_style
+      && cf->text_style->absolute_ref)
+    f->text_style = cf->text_style->absolute_ref;
+  if ((flags & TABLE_PROP_TEXTHEIGHT) && cf->text_height > 0.0)
+    f->height = cf->text_height;
+}
+
+/* The format of the cell content, from the table style and the cell
+   overrides */
+static void
+table_cell_format (const Dwg_Entity_TABLE *restrict t,
+                   const Dwg_Object_TABLESTYLE *restrict sty,
+                   const BITCODE_BL r, const BITCODE_BL c,
+                   Table_Format *restrict f)
+{
+  const int kind = table_row_kind (t, sty, r);
+  const Dwg_TABLE_Cell *oc = table_old_cell (t, r, c);
+  const Dwg_TableCell *nc = table_new_cell (t, r, c);
+  Dwg_Data *dwg = table_dwg (t);
+  f->height = 0.18;
+  f->alignment = kind == 3 ? 2 : 5;
+  f->text_style = 0;
+  table_set_color (&f->color, 0, 0xc1000000);
+  if (sty)
+    {
+      const Dwg_TABLESTYLE_rowstyle *rs = table_rowstyle (sty, kind);
+      const Dwg_CellStyle *cs = table_style_cellstyle (sty, kind);
+      if (rs)
+        {
+          f->height = rs->text_height;
+          if (rs->text_alignment >= 1 && rs->text_alignment <= 9)
+            f->alignment = rs->text_alignment;
+          if (rs->text_style)
+            f->text_style = rs->text_style->absolute_ref;
+          table_copy_color (&f->color, &rs->text_color);
+        }
+      else if (cs)
+        table_apply_format (f, &cs->content_format, 0xffffffff);
+    }
+  if (oc)
+    {
+      const BITCODE_BL flags
+          = oc->additional_data_flag ? oc->cell_flag_override : 0;
+      if ((flags & TABLE_OVR_ALIGNMENT) && oc->cell_alignment >= 1
+          && oc->cell_alignment <= 9)
+        f->alignment = oc->cell_alignment;
+      if (flags & TABLE_OVR_CONTENTCOLOR)
+        table_copy_color (&f->color, &oc->content_color);
+      if ((flags & TABLE_OVR_TEXTSTYLE) && oc->text_style
+          && oc->text_style->absolute_ref)
+        f->text_style = oc->text_style->absolute_ref;
+      if ((flags & TABLE_OVR_TEXTHEIGHT) && oc->text_height > 0.0)
+        f->height = oc->text_height;
+    }
+  else if (nc)
+    {
+      if (nc->cellstyle.data_flags)
+        table_apply_format (
+            f, &nc->cellstyle.content_format,
+            nc->cellstyle.property_override_flags
+                | nc->cellstyle.content_format.property_override_flags);
+      if (nc->cell_contents && nc->num_cell_contents
+          && nc->cell_contents[0].has_content_format_overrides)
+        table_apply_format (
+            f, &nc->cell_contents[0].content_format,
+            nc->cell_contents[0].content_format.property_override_flags);
+    }
+  if (!f->text_style && dwg && dwg->header_vars.TEXTSTYLE)
+    f->text_style = dwg->header_vars.TEXTSTYLE->absolute_ref;
+}
+
+/* The pre-r2010 grid fields of the edge */
+static void
+table_old_edge (Dwg_TABLE_Cell *restrict oc, const int e,
+                Dwg_Color **colorp, BITCODE_BS **linewtp,
+                BITCODE_BS **visiblep)
+{
+  switch (e)
+    {
+    case 0:
+      *colorp = &oc->top_grid_color;
+      *linewtp = &oc->top_grid_linewt;
+      *visiblep = &oc->top_visibility;
+      break;
+    case 1:
+      *colorp = &oc->right_grid_color;
+      *linewtp = &oc->right_grid_linewt;
+      *visiblep = &oc->right_visibility;
+      break;
+    case 2:
+      *colorp = &oc->bottom_grid_color;
+      *linewtp = &oc->bottom_grid_linewt;
+      *visiblep = &oc->bottom_visibility;
+      break;
+    default:
+      *colorp = &oc->left_grid_color;
+      *linewtp = &oc->left_grid_linewt;
+      *visiblep = &oc->left_visibility;
+      break;
+    }
+}
+
+/* The pre-r2010 cell sharing the edge e (0 top, 1 right, 2 bottom, 3 left)
+   with the cell, or NULL */
+static Dwg_TABLE_Cell *
+table_old_neighbor (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL r,
+                    const BITCODE_BL c, const int e)
+{
+  switch (e)
+    {
+    case 0:
+      return r ? table_old_cell (t, r - 1, c) : NULL;
+    case 1:
+      return table_old_cell (t, r, c + 1);
+    case 2:
+      return table_old_cell (t, r + 1, c);
+    default:
+      return c ? table_old_cell (t, r, c - 1) : NULL;
+    }
+}
+
+/* Stores the grid overrides of the shared edge e in the pre-r2010 cell, as
+   AutoCAD: both cells flag the edge, the neighbor marks it as virtual, and
+   moves its overrides of it to the cell. */
+static void
+table_old_own_edge (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL r,
+                    const BITCODE_BL c, Dwg_TABLE_Cell *restrict oc,
+                    const int e)
+{
+  static const BITCODE_BL props[3]
+      = { TABLE_OVR_GRIDCOLOR, TABLE_OVR_GRIDLINEWT, TABLE_OVR_GRIDVISIBLE };
+  Dwg_TABLE_Cell *nb = table_old_neighbor (t, r, c, e);
+  oc->flags |= 1U << e;
+  oc->virtual_edge_flag &= ~(1U << e);
+  if (nb)
+    {
+      const int o = (e + 2) % 4;
+      Dwg_Color *ncolor, *ocolor;
+      BITCODE_BS *nlinewt, *olinewt, *nvisible, *ovisible;
+      int p;
+      table_old_edge (nb, o, &ncolor, &nlinewt, &nvisible);
+      table_old_edge (oc, e, &ocolor, &olinewt, &ovisible);
+      for (p = 0; p < 3; p++)
+        if (nb->cell_flag_override & (props[p] << o))
+          {
+            if (!(oc->cell_flag_override & (props[p] << e)))
+              {
+                oc->cell_flag_override |= props[p] << e;
+                oc->additional_data_flag = 1;
+                if (p == 0)
+                  table_copy_color (ocolor, ncolor);
+                else if (p == 1)
+                  *olinewt = *nlinewt;
+                else
+                  *ovisible = *nvisible;
+              }
+            nb->cell_flag_override &= ~(props[p] << o);
+          }
+      nb->flags |= 1U << o;
+      nb->virtual_edge_flag |= 1U << o;
+      nb->additional_data_flag = 1;
+    }
+}
+
+/* The edge e (0 top, 1 right, 2 bottom, 3 left) of the cell, from the table
+   style and the cell overrides. outer for an edge of the table. */
+static void
+table_cell_edge (const Dwg_Entity_TABLE *restrict t,
+                 const Dwg_Object_TABLESTYLE *restrict sty, const BITCODE_BL r,
+                 const BITCODE_BL c, const int e, const int outer,
+                 Table_Edge *restrict edge)
+{
+  const BITCODE_BL mask = 1U << e;
+  Dwg_TABLE_Cell *oc = table_old_cell (t, r, c);
+  const Dwg_TableCell *nc = table_new_cell (t, r, c);
+  BITCODE_BL i;
+  edge->visible = 1;
+  edge->overridden = 0;
+  table_set_color (&edge->color, 0, 0xc1000000);
+  edge->linewt = -2;
+  if (sty)
+    {
+      const int kind = table_row_kind (t, sty, r);
+      const Dwg_TABLESTYLE_rowstyle *rs = table_rowstyle (sty, kind);
+      const Dwg_CellStyle *cs = table_style_cellstyle (sty, kind);
+      if (rs)
+        {
+          const Dwg_TABLESTYLE_border *b;
+          if (e == 0)
+            b = outer ? &rs->top_border : &rs->hor_border;
+          else if (e == 2)
+            b = outer ? &rs->bot_border : &rs->hor_border;
+          else if (e == 3)
+            b = outer ? &rs->left_border : &rs->vert_border;
+          else
+            b = outer ? &rs->right_border : &rs->vert_border;
+          edge->visible = b->visible ? 1 : 0;
+          table_copy_color (&edge->color, &b->color);
+          edge->linewt = b->linewt;
+        }
+      else if (cs)
+        {
+          // the inside borders: 0x10 vertical, 0x20 horizontal
+          const BITCODE_BL smask = outer ? mask : (e & 1) ? 0x10 : 0x20;
+          for (i = 0; cs->borders && i < cs->num_borders; i++)
+            if (cs->borders[i].index_mask == smask)
+              {
+                edge->visible = cs->borders[i].visible ? 0 : 1;
+                table_copy_color (&edge->color, &cs->borders[i].color);
+                edge->linewt = (BITCODE_BSd)cs->borders[i].linewt;
+              }
+        }
+    }
+  if (oc)
+    {
+      BITCODE_BL flags
+          = oc->additional_data_flag ? oc->cell_flag_override : 0;
+      Dwg_Color *color;
+      BITCODE_BS *linewt, *visible;
+      int oe = e;
+      // a virtual edge has the overrides of the neighbor
+      if (oc->virtual_edge_flag & mask)
+        {
+          Dwg_TABLE_Cell *nb = table_old_neighbor (t, r, c, e);
+          if (nb)
+            {
+              oc = nb;
+              oe = (e + 2) % 4;
+              flags = nb->additional_data_flag ? nb->cell_flag_override : 0;
+            }
+        }
+      table_old_edge (oc, oe, &color, &linewt, &visible);
+      if (flags & (TABLE_OVR_GRIDVISIBLE << oe))
+        edge->visible = *visible ? 1 : 0;
+      if (flags & (TABLE_OVR_GRIDCOLOR << oe))
+        table_copy_color (&edge->color, color);
+      if (flags & (TABLE_OVR_GRIDLINEWT << oe))
+        edge->linewt = (BITCODE_BSd)*linewt;
+      if (flags & ((TABLE_OVR_GRIDCOLOR | TABLE_OVR_GRIDLINEWT) << oe))
+        edge->overridden = 1;
+    }
+  else if (nc && nc->cellstyle.data_flags)
+    {
+      const Dwg_CellStyle *cs = &nc->cellstyle;
+      for (i = 0; cs->borders && i < cs->num_borders; i++)
+        if (cs->borders[i].index_mask == mask)
+          {
+            const Dwg_GridFormat *b = &cs->borders[i];
+            if (b->border_overrides & TABLE_GRID_VISIBILITY)
+              edge->visible = b->visible ? 0 : 1;
+            if (b->border_overrides & TABLE_GRID_COLOR)
+              table_copy_color (&edge->color, &b->color);
+            if (b->border_overrides & TABLE_GRID_LINEWEIGHT)
+              edge->linewt = (BITCODE_BSd)b->linewt;
+            if (b->border_overrides
+                & (TABLE_GRID_COLOR | TABLE_GRID_LINEWEIGHT))
+              edge->overridden = 1;
+          }
+    }
+}
+
+/* Converts a T string to a malloced UTF-8 string */
+static char *
+table_T_u8dup (const BITCODE_T s)
+{
+  int isnew = 0;
+  char *u8;
+  if (!s)
+    return NULL;
+  u8 = dwg_string_utf8 (s, &isnew);
+  if (!u8 || isnew)
+    return u8;
+  return strdup (u8);
+}
+
+/* The UTF-8 text of a value, malloced */
+static char *
+table_value_u8 (const Dwg_TABLE_value *restrict v)
+{
+  char buf[64];
+  if (!bit_empty_T (v->value_string))
+    return table_T_u8dup (v->value_string);
+  if ((v->data_type == 4 || v->data_type == 512) && v->data_date
+      && v->data_size >= 2)
+    {
+      const unsigned char *b = (const unsigned char *)v->data_date;
+      const size_t n = v->data_size / 2;
+      size_t i;
+      char *u8;
+      BITCODE_TU tu = (BITCODE_TU)calloc (n + 1, sizeof (BITCODE_RS));
+      if (!tu)
+        return NULL;
+      for (i = 0; i < n; i++)
+        tu[i] = (BITCODE_RS)(b[2 * i] | (b[2 * i + 1] << 8));
+      u8 = bit_TU_to_utf8 (tu);
+      free (tu);
+      return u8;
+    }
+  if (v->data_type == 4 && v->data_string)
+    return table_T_u8dup (v->data_string);
+  if (v->data_type == 1)
+    {
+      snprintf (buf, sizeof (buf), "%d", (int)(int32_t)v->data_long);
+      return strdup (buf);
+    }
+  if (v->data_type == 2)
+    {
+      snprintf (buf, sizeof (buf), "%g", v->data_double);
+      return strdup (buf);
+    }
+  return NULL;
+}
+
+/* The UTF-8 text of the cell, malloced, or NULL */
+static char *
+table_cell_text (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL r,
+                 const BITCODE_BL c)
+{
+  const Dwg_TABLE_Cell *oc = table_old_cell (t, r, c);
+  const Dwg_TableCell *nc;
+  if (oc)
+    {
+      if (oc->type != 1)
+        return NULL;
+      if (!bit_empty_T (oc->text_value))
+        return table_T_u8dup (oc->text_value);
+      return table_value_u8 (&oc->value);
+    }
+  nc = table_new_cell (t, r, c);
+  if (nc && nc->cell_contents && nc->num_cell_contents
+      && nc->cell_contents[0].type == 1)
+    return table_value_u8 (&nc->cell_contents[0].value);
+  return NULL;
+}
+
+static void
+table_free_value (Dwg_TABLE_value *restrict v)
+{
+  free (v->data_string);
+  free (v->data_date);
+  free (v->format_string);
+  free (v->value_string);
+  table_free_ref (v->data_handle);
+  memset (v, 0, sizeof (Dwg_TABLE_value));
+}
+
+/* The UTF-16LE bytes of the UTF-8 text, with the terminating zero */
+static BITCODE_TF
+table_utf16le (const char *restrict u8, BITCODE_BL *restrict sizep)
+{
+  BITCODE_TU tu = bit_utf8_to_TU ((char *)u8, 0);
+  size_t n = 0, i;
+  unsigned char *b;
+  while (tu && tu[n])
+    n++;
+  b = (unsigned char *)calloc (n * 2 + 2, 1);
+  if (b)
+    for (i = 0; i < n; i++)
+      {
+        b[2 * i] = tu[i] & 0xff;
+        b[2 * i + 1] = tu[i] >> 8;
+      }
+  free (tu);
+  *sizep = b ? (BITCODE_BL)(n * 2 + 2) : 0;
+  return (BITCODE_TF)b;
+}
+
+/* Sets the value with its UTF-8 text. The strings only when they are
+   written and freed with this version. */
+static void
+table_set_value (Dwg_TABLE_value *restrict v, const BITCODE_BL data_type,
+                 const int32_t lvalue, const double dvalue,
+                 const char *restrict text, const int with_strings)
+{
+  if (with_strings)
+    table_free_value (v);
+  v->data_type = data_type;
+  v->data_long = (BITCODE_BL)lvalue;
+  v->data_double = dvalue;
+  v->unit_type = 0;
+  v->format_flags = data_type == 4 && *text ? 6 : 2;
+  v->data_size = 0;
+  if (!with_strings)
+    return;
+  if (data_type == 4)
+    v->data_date = table_utf16le (text, &v->data_size);
+  v->value_string = bit_utf8_to_T (text);
+}
+
+static void
+table_free_cellstyle (Dwg_CellStyle *restrict cs)
+{
+  BITCODE_BL i;
+  for (i = 0; cs->borders && i < cs->num_borders; i++)
+    table_free_ref (cs->borders[i].ltype);
+  free (cs->borders);
+  free (cs->content_format.value_format_string);
+  table_free_ref (cs->content_format.text_style);
+  memset (cs, 0, sizeof (Dwg_CellStyle));
+}
+
+static void
+table_free_customdata (Dwg_TABLE_CustomDataItem *items, const BITCODE_BL n)
+{
+  BITCODE_BL i;
+  for (i = 0; items && i < n; i++)
+    {
+      free (items[i].name);
+      table_free_value (&items[i].value);
+    }
+  free (items);
+}
+
+static void
+table_free_old_cell (Dwg_TABLE_Cell *restrict cell)
+{
+  BITCODE_BL i;
+  free (cell->text_value);
+  table_free_value (&cell->value);
+  for (i = 0; cell->attr_defs && i < cell->num_attr_defs; i++)
+    {
+      free (cell->attr_defs[i].text);
+      table_free_ref (cell->attr_defs[i].attdef);
+    }
+  free (cell->attr_defs);
+  table_free_ref (cell->text_style);
+  table_free_ref (cell->block_handle);
+  memset (cell, 0, sizeof (Dwg_TABLE_Cell));
+}
+
+static void
+table_free_new_content (Dwg_TableCellContent *restrict cc)
+{
+  BITCODE_BL i;
+  table_free_value (&cc->value);
+  table_free_ref (cc->handle);
+  for (i = 0; cc->attrs && i < cc->num_attrs; i++)
+    {
+      free (cc->attrs[i].value);
+      table_free_ref (cc->attrs[i].attdef);
+    }
+  free (cc->attrs);
+  free (cc->content_format.value_format_string);
+  table_free_ref (cc->content_format.text_style);
+  memset (cc, 0, sizeof (Dwg_TableCellContent));
+}
+
+static void
+table_free_new_cell (Dwg_TableCell *restrict cell)
+{
+  BITCODE_BL i;
+  free (cell->tooltip);
+  table_free_customdata (cell->customdata_items, cell->num_customdata_items);
+  table_free_ref (cell->data_link);
+  for (i = 0; cell->cell_contents && i < cell->num_cell_contents; i++)
+    table_free_new_content (&cell->cell_contents[i]);
+  free (cell->cell_contents);
+  table_free_cellstyle (&cell->cellstyle);
+  table_free_ref (cell->tablegeometry);
+  free (cell->geometry);
+  memset (cell, 0, sizeof (Dwg_TableCell));
+}
+
+static void
+table_free_new_row (Dwg_TableRow *restrict row)
+{
+  BITCODE_BL i;
+  for (i = 0; row->cells && i < row->num_cells; i++)
+    table_free_new_cell (&row->cells[i]);
+  free (row->cells);
+  table_free_customdata (row->customdata_items, row->num_customdata_items);
+  table_free_cellstyle (&row->cellstyle);
+  memset (row, 0, sizeof (Dwg_TableRow));
+}
+
+static void
+table_free_new_col (Dwg_TableDataColumn *restrict col)
+{
+  free (col->name);
+  table_free_customdata (col->customdata_items, col->num_customdata_items);
+  table_free_cellstyle (&col->cellstyle);
+  memset (col, 0, sizeof (Dwg_TableDataColumn));
+}
+
+/* After moving the cells, rows or columns */
+static void
+table_fix_parents (Dwg_Entity_TABLE *restrict t)
+{
+  BITCODE_BL r, c, i, j;
+  unsigned long k;
+  for (k = 0; t->cells && k < t->num_cells; k++)
+    {
+      t->cells[k].parent = t;
+      for (i = 0; t->cells[k].attr_defs && i < t->cells[k].num_attr_defs; i++)
+        t->cells[k].attr_defs[i].parent = &t->cells[k];
+    }
+  for (c = 0; t->tdata.cols && c < t->tdata.num_cols; c++)
+    {
+      Dwg_TableDataColumn *col = &t->tdata.cols[c];
+      col->parent = &t->tdata;
+      for (i = 0; col->cellstyle.borders && i < col->cellstyle.num_borders;
+           i++)
+        col->cellstyle.borders[i].parent = &col->cellstyle;
+    }
+  for (r = 0; t->tdata.rows && r < t->tdata.num_rows; r++)
+    {
+      Dwg_TableRow *row = &t->tdata.rows[r];
+      row->parent = &t->tdata;
+      for (i = 0; row->cellstyle.borders && i < row->cellstyle.num_borders;
+           i++)
+        row->cellstyle.borders[i].parent = &row->cellstyle;
+      for (c = 0; row->cells && c < row->num_cells; c++)
+        {
+          Dwg_TableCell *cell = &row->cells[c];
+          cell->row_parent = row;
+          for (i = 0;
+               cell->cellstyle.borders && i < cell->cellstyle.num_borders; i++)
+            cell->cellstyle.borders[i].parent = &cell->cellstyle;
+          for (i = 0; cell->customdata_items && i < cell->num_customdata_items;
+               i++)
+            cell->customdata_items[i].cell_parent = cell;
+          for (i = 0; cell->cell_contents && i < cell->num_cell_contents; i++)
+            {
+              Dwg_TableCellContent *cc = &cell->cell_contents[i];
+              cc->parent = cell;
+              for (j = 0; cc->attrs && j < cc->num_attrs; j++)
+                cc->attrs[j].parent = cc;
+            }
+        }
+    }
+  for (i = 0; t->fdata.merged_cells && i < t->fdata.num_merged_cells; i++)
+    t->fdata.merged_cells[i].parent = &t->fdata;
+}
+
+static void
+table_init_old_cell (Dwg_Data *restrict dwg, Dwg_Entity_TABLE *restrict t,
+                     Dwg_TABLE_Cell *restrict cell)
+{
+  memset (cell, 0, sizeof (Dwg_TABLE_Cell));
+  cell->parent = t;
+  cell->type = 1; // text
+  cell->merged_width_flag = 1;
+  cell->merged_height_flag = 1;
+  cell->text_value = dwg_add_u8_input (dwg, "");
+}
+
+/* The merged regions, malloced */
+static BITCODE_BL
+table_get_merges (const Dwg_Entity_TABLE *restrict t,
+                  Dwg_FormattedTableMerged **restrict mp)
+{
+  BITCODE_BL n = 0, r, c;
+  Dwg_FormattedTableMerged *m = NULL;
+  *mp = NULL;
+  if (table_has_old (t))
+    {
+      for (r = 0; r < t->num_rows; r++)
+        for (c = 0; c < t->num_cols; c++)
+          {
+            const Dwg_TABLE_Cell *cell
+                = &t->cells[(unsigned long)r * t->num_cols + c];
+            if (!cell->is_merged_value
+                && (cell->merged_width_flag > 1
+                    || cell->merged_height_flag > 1))
+              {
+                Dwg_FormattedTableMerged *mm
+                    = (Dwg_FormattedTableMerged *)realloc (
+                        m, (n + 1) * sizeof (Dwg_FormattedTableMerged));
+                if (!mm)
+                  break;
+                m = mm;
+                memset (&m[n], 0, sizeof (Dwg_FormattedTableMerged));
+                m[n].top_row = r;
+                m[n].left_col = c;
+                m[n].bottom_row = r + (cell->merged_height_flag
+                                           ? cell->merged_height_flag - 1
+                                           : 0);
+                m[n].right_col = c + (cell->merged_width_flag
+                                          ? cell->merged_width_flag - 1
+                                          : 0);
+                if (m[n].bottom_row >= t->num_rows)
+                  m[n].bottom_row = t->num_rows - 1;
+                if (m[n].right_col >= t->num_cols)
+                  m[n].right_col = t->num_cols - 1;
+                n++;
+              }
+          }
+    }
+  else if (table_has_new (t) && t->fdata.merged_cells
+           && t->fdata.num_merged_cells)
+    {
+      m = (Dwg_FormattedTableMerged *)calloc (
+          t->fdata.num_merged_cells, sizeof (Dwg_FormattedTableMerged));
+      if (m)
+        {
+          n = t->fdata.num_merged_cells;
+          memcpy (m, t->fdata.merged_cells,
+                  n * sizeof (Dwg_FormattedTableMerged));
+        }
+    }
+  *mp = m;
+  return n;
+}
+
+/* Replaces the merged regions in both representations */
+static void
+table_put_merges (Dwg_Entity_TABLE *restrict t,
+                  const Dwg_FormattedTableMerged *restrict m,
+                  const BITCODE_BL n)
+{
+  const BITCODE_BL nr = table_nrows (t), nc = table_ncols (t);
+  BITCODE_BL i, r, c, valid = 0;
+  if (table_has_old (t))
+    {
+      unsigned long k;
+      for (k = 0; k < t->num_cells; k++)
+        {
+          t->cells[k].is_merged_value = 0;
+          t->cells[k].merged_width_flag = 1;
+          t->cells[k].merged_height_flag = 1;
+        }
+    }
+  if (table_has_new (t))
+    {
+      free (t->fdata.merged_cells);
+      t->fdata.merged_cells = NULL;
+      t->fdata.num_merged_cells = 0;
+      if (n)
+        t->fdata.merged_cells = (Dwg_FormattedTableMerged *)calloc (
+            n, sizeof (Dwg_FormattedTableMerged));
+    }
+  for (i = 0; i < n; i++)
+    {
+      if (m[i].top_row > m[i].bottom_row || m[i].left_col > m[i].right_col
+          || m[i].bottom_row >= nr || m[i].right_col >= nc
+          || (m[i].top_row == m[i].bottom_row
+              && m[i].left_col == m[i].right_col))
+        continue;
+      if (table_has_old (t))
+        {
+          for (r = m[i].top_row; r <= m[i].bottom_row; r++)
+            for (c = m[i].left_col; c <= m[i].right_col; c++)
+              t->cells[(unsigned long)r * t->num_cols + c].is_merged_value
+                  = 1;
+          {
+            Dwg_TABLE_Cell *tl
+                = &t->cells[(unsigned long)m[i].top_row * t->num_cols
+                            + m[i].left_col];
+            tl->is_merged_value = 0;
+            tl->merged_width_flag = m[i].right_col - m[i].left_col + 1;
+            tl->merged_height_flag = m[i].bottom_row - m[i].top_row + 1;
+          }
+        }
+      if (t->fdata.merged_cells)
+        {
+          t->fdata.merged_cells[valid] = m[i];
+          t->fdata.merged_cells[valid].parent = &t->fdata;
+          t->fdata.num_merged_cells = valid + 1;
+        }
+      valid++;
+    }
+}
+
+/* The cell index of the top left cell of the merged region of each cell,
+   malloced */
+static unsigned long *
+table_owners (const Dwg_Entity_TABLE *restrict t, const BITCODE_BL nr,
+              const BITCODE_BL nc)
+{
+  Dwg_FormattedTableMerged *m;
+  const BITCODE_BL n = table_get_merges (t, &m);
+  unsigned long *own
+      = (unsigned long *)malloc ((size_t)nr * nc * sizeof (unsigned long));
+  unsigned long k;
+  BITCODE_BL i, r, c;
+  if (own)
+    {
+      for (k = 0; k < (unsigned long)nr * nc; k++)
+        own[k] = k;
+      for (i = 0; i < n; i++)
+        if (m[i].top_row <= m[i].bottom_row && m[i].bottom_row < nr
+            && m[i].left_col <= m[i].right_col && m[i].right_col < nc)
+          for (r = m[i].top_row; r <= m[i].bottom_row; r++)
+            for (c = m[i].left_col; c <= m[i].right_col; c++)
+              own[(unsigned long)r * nc + c]
+                  = (unsigned long)m[i].top_row * nc + m[i].left_col;
+    }
+  free (m);
+  return own;
+}
+
+/* Appends the grid line, or extends the last collinear one */
+static int
+table_push_line (Table_Line **restrict linesp, unsigned *restrict nump,
+                 const double x1, const double y1, const double x2,
+                 const double y2, const Table_Edge *restrict e)
+{
+  Table_Line *l;
+  if (*nump)
+    {
+      l = &(*linesp)[*nump - 1];
+      if (l->x2 == x1 && l->y2 == y1
+          && ((l->y1 == l->y2 && y1 == y2) || (l->x1 == l->x2 && x1 == x2))
+          && l->linewt == e->linewt && table_color_eq (&l->color, &e->color))
+        {
+          l->x2 = x2;
+          l->y2 = y2;
+          return 0;
+        }
+    }
+  l = (Table_Line *)realloc (*linesp, (*nump + 1) * sizeof (Table_Line));
+  if (!l)
+    return DWG_ERR_OUTOFMEM;
+  *linesp = l;
+  l = &l[*nump];
+  l->x1 = x1;
+  l->y1 = y1;
+  l->x2 = x2;
+  l->y2 = y2;
+  l->color = e->color;
+  l->linewt = e->linewt;
+  (*nump)++;
+  return 0;
+}
+
+static int
+table_push_index (BITCODE_BL **restrict ap, unsigned *restrict np,
+                  const BITCODE_BL index)
+{
+  BITCODE_BL *a = (BITCODE_BL *)realloc (*ap, (*np + 1) * sizeof (BITCODE_BL));
+  if (!a)
+    return DWG_ERR_OUTOFMEM;
+  a[*np] = index;
+  *ap = a;
+  (*np)++;
+  return 0;
+}
+
+/* Removes an entity of the table block. Its handle is not used anymore. */
+static void
+table_drop_entity (Dwg_Data *restrict dwg, Dwg_Object *restrict o)
+{
+  LOG_TRACE ("Drop table block entity %s " FORMAT_HV "\n", o->name,
+             o->handle.value);
+  dwg_free_object (o);
+  o->parent = dwg;
+  o->supertype = DWG_SUPERTYPE_OBJECT;
+  o->fixedtype = DWG_TYPE_FREED;
+  o->type = DWG_TYPE_FREED;
+  o->handle.value = 0;
+}
+
+/* Links the kept entities as the only ones of the block */
+static void
+table_relink_block (Dwg_Data *restrict dwg,
+                    Dwg_Object_BLOCK_HEADER *restrict blk,
+                    const BITCODE_BL *restrict keep, const unsigned nkeep)
+{
+  BITCODE_BL i;
+  unsigned k;
+  for (i = 0; blk->entities && i < blk->num_owned; i++)
+    table_free_ref (blk->entities[i]);
+  free (blk->entities);
+  blk->entities = NULL;
+  blk->num_owned = 0;
+  if (blk->last_entity != blk->first_entity)
+    table_free_ref (blk->last_entity);
+  table_free_ref (blk->first_entity);
+  blk->first_entity = blk->last_entity = NULL;
+  for (k = 0; k < nkeep; k++)
+    {
+      Dwg_Object *o = &dwg->object[keep[k]];
+      Dwg_Object_Entity *ent = o->tio.entity;
+      if (ent->next_entity != ent->prev_entity)
+        table_free_ref (ent->next_entity);
+      table_free_ref (ent->prev_entity);
+      table_free_ref (ent->ownerhandle);
+      ent->prev_entity = ent->next_entity = ent->ownerhandle = NULL;
+      dwg_insert_entity (blk, o);
+    }
+}
+
+static void
+table_set_line (Dwg_Data *restrict dwg, Dwg_Object *restrict o,
+                const Table_Line *restrict l)
+{
+  Dwg_Entity_LINE *line = o->tio.entity->tio.LINE;
+  Dwg_Object_Entity *ent = o->tio.entity;
+  (void)dwg;
+  line->start.x = l->x1;
+  line->start.y = l->y1;
+  line->start.z = 0.0;
+  line->end.x = l->x2;
+  line->end.y = l->y2;
+  line->end.z = 0.0;
+  table_copy_color (&ent->color, &l->color);
+  ent->ltype_flags = 1; // ByBlock
+  ent->linewt = (BITCODE_RC)dxf_revcvt_lweight (l->linewt);
+}
+
+static void
+table_set_mtext (Dwg_Data *restrict dwg, Dwg_Object *restrict o,
+                 const Table_Text *restrict tx)
+{
+  Dwg_Entity_MTEXT *mtext = o->tio.entity->tio.MTEXT;
+  Dwg_Object_Entity *ent = o->tio.entity;
+  free (mtext->text);
+  mtext->text = dwg_add_u8_input (dwg, tx->text);
+  mtext->ins_pt.x = tx->pt.x;
+  mtext->ins_pt.y = tx->pt.y;
+  mtext->ins_pt.z = tx->pt.z;
+  mtext->x_axis_dir.x = 1.0;
+  mtext->x_axis_dir.y = 0.0;
+  mtext->x_axis_dir.z = 0.0;
+  mtext->rect_width = tx->width;
+  mtext->text_height = tx->height;
+  mtext->extents_height = tx->height;
+  mtext->extents_width = tx->width;
+  mtext->attachment = tx->attachment;
+  if (tx->style)
+    mtext->style = dwg_add_handleref (dwg, 5, tx->style, NULL);
+  table_copy_color (&ent->color, &tx->color);
+}
+
+/* The grid line between two cells: hidden if one hides it, with the
+   properties of the second cell if only it overrides them */
+static void
+table_join_edges (Table_Edge *restrict e1, const Table_Edge *restrict e2)
+{
+  const int visible = e1->visible && e2->visible;
+  if (e2->overridden && !e1->overridden)
+    *e1 = *e2;
+  e1->visible = visible;
+}
+
+/* The grid lines and cell texts of the table */
+static int
+table_layout (const Dwg_Entity_TABLE *restrict t,
+              Table_Line **restrict linesp, unsigned *restrict nlinesp,
+              Table_Text **restrict textsp, unsigned *restrict ntextsp)
+{
+  const Dwg_Object_TABLESTYLE *sty = table_style (t);
+  const BITCODE_BL nr = table_nrows (t), nc = table_ncols (t);
+  const double hm = table_margin (t, sty, 0), vm = table_margin (t, sty, 1);
+  double *xs = (double *)calloc (nc + 1, sizeof (double));
+  double *ys = (double *)calloc (nr + 1, sizeof (double));
+  unsigned long *own = table_owners (t, nr, nc);
+  unsigned long o;
+  BITCODE_BL r, c, k;
+  int error = 0;
+  if (!xs || !ys || !own)
+    {
+      free (xs);
+      free (ys);
+      free (own);
+      return DWG_ERR_OUTOFMEM;
+    }
+  for (c = 0; c < nc; c++)
+    xs[c + 1] = xs[c] + table_col_width (t, c);
+  for (r = 0; r < nr; r++)
+    ys[r + 1] = ys[r] - table_row_height (t, r);
+  // the horizontal lines, at the top of row k
+  for (k = 0; k <= nr && !error; k++)
+    for (c = 0; c < nc && !error; c++)
+      {
+        Table_Edge e1, e2;
+        memset (&e1, 0, sizeof (e1));
+        if (k > 0 && k < nr
+            && own[(unsigned long)(k - 1) * nc + c]
+                   == own[(unsigned long)k * nc + c])
+          continue; // inside a merged region
+        if (k < nr)
+          {
+            o = own[(unsigned long)k * nc + c];
+            table_cell_edge (t, sty, (BITCODE_BL)(o / nc),
+                             (BITCODE_BL)(o % nc), 0, k == 0, &e1);
+          }
+        if (k > 0)
+          {
+            o = own[(unsigned long)(k - 1) * nc + c];
+            table_cell_edge (t, sty, (BITCODE_BL)(o / nc),
+                             (BITCODE_BL)(o % nc), 2, k == nr, &e2);
+            if (k == nr)
+              e1 = e2;
+            else
+              table_join_edges (&e1, &e2);
+          }
+        if (e1.visible)
+          error = table_push_line (linesp, nlinesp, xs[c], ys[k], xs[c + 1],
+                                   ys[k], &e1);
+      }
+  // the vertical lines, at the left of column k
+  for (k = 0; k <= nc && !error; k++)
+    for (r = 0; r < nr && !error; r++)
+      {
+        Table_Edge e1, e2;
+        memset (&e1, 0, sizeof (e1));
+        if (k > 0 && k < nc
+            && own[(unsigned long)r * nc + k - 1]
+                   == own[(unsigned long)r * nc + k])
+          continue;
+        if (k < nc)
+          {
+            o = own[(unsigned long)r * nc + k];
+            table_cell_edge (t, sty, (BITCODE_BL)(o / nc),
+                             (BITCODE_BL)(o % nc), 3, k == 0, &e1);
+          }
+        if (k > 0)
+          {
+            o = own[(unsigned long)r * nc + k - 1];
+            table_cell_edge (t, sty, (BITCODE_BL)(o / nc),
+                             (BITCODE_BL)(o % nc), 1, k == nc, &e2);
+            if (k == nc)
+              e1 = e2;
+            else
+              table_join_edges (&e1, &e2);
+          }
+        if (e1.visible)
+          error = table_push_line (linesp, nlinesp, xs[k], ys[r], xs[k],
+                                   ys[r + 1], &e1);
+      }
+  // the texts of the cells, or of the merged regions
+  for (r = 0; r < nr && !error; r++)
+    for (c = 0; c < nc && !error; c++)
+      {
+        const unsigned long i = (unsigned long)r * nc + c;
+        BITCODE_BL r1 = r, c1 = c;
+        Table_Format f;
+        Table_Text *tx;
+        double w, h;
+        int col, row;
+        char *text;
+        if (own[i] != i)
+          continue;
+        text = table_cell_text (t, r, c);
+        if (!text || !*text)
+          {
+            free (text);
+            continue;
+          }
+        while (r1 + 1 < nr && own[(unsigned long)(r1 + 1) * nc + c] == i)
+          r1++;
+        while (c1 + 1 < nc && own[(unsigned long)r * nc + c1 + 1] == i)
+          c1++;
+        w = xs[c1 + 1] - xs[c];
+        h = ys[r] - ys[r1 + 1];
+        table_cell_format (t, sty, r, c, &f);
+        tx = (Table_Text *)realloc (*textsp,
+                                    (*ntextsp + 1) * sizeof (Table_Text));
+        if (!tx)
+          {
+            free (text);
+            error = DWG_ERR_OUTOFMEM;
+            break;
+          }
+        *textsp = tx;
+        tx = &tx[*ntextsp];
+        (*ntextsp)++;
+        memset (tx, 0, sizeof (Table_Text));
+        tx->text = text;
+        tx->attachment = f.alignment;
+        col = (f.alignment - 1) % 3; // left, center, right
+        row = (f.alignment - 1) / 3; // top, middle, bottom
+        tx->pt.x = xs[c] + (col == 0 ? hm : col == 1 ? w / 2.0 : w - hm);
+        tx->pt.y = ys[r] - (row == 0 ? vm : row == 1 ? h / 2.0 : h - vm);
+        tx->width = w - 2.0 * hm > 0.0 ? w - 2.0 * hm : w;
+        tx->height = f.height;
+        tx->style = f.text_style;
+        tx->color = f.color;
+      }
+  free (xs);
+  free (ys);
+  free (own);
+  return error;
+}
+
+/* VBA: RecomputeTableBlock (bForceUpdate), GenerateLayout ()
+   Regenerates the anonymous *T block of the table: the grid lines and the
+   MTEXT of each cell with a text. The existing block entities are reused,
+   superfluous ones removed. */
+EXPORT int
+dwg_ent_table_recompute_block (dwg_ent_table *restrict table)
+{
+  Dwg_Data *dwg = table_dwg (table);
+  Dwg_Object *blkobj, *o;
+  Dwg_Object_BLOCK_HEADER *blk;
+  Table_Line *lines = NULL;
+  Table_Text *texts = NULL;
+  BITCODE_BL *lidx = NULL, *tidx = NULL, *keep = NULL, *drop = NULL;
+  unsigned nlines = 0, ntexts = 0, nl = 0, nt = 0, nkeep = 0, ndrop = 0, i;
+  int error;
+  if (!dwg)
+    {
+      LOG_ERROR ("Invalid TABLE");
+      return DWG_ERR_INVALIDTYPE;
+    }
+  if (!table_nrows (table) || !table_ncols (table))
+    {
+      LOG_ERROR ("Empty TABLE");
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
+  if (dwg->dirty_refs)
+    dwg_resolve_objectrefs_silent (dwg);
+  blkobj = table->block_header ? dwg_ref_object (dwg, table->block_header)
+                               : NULL;
+  if (!blkobj || blkobj->fixedtype != DWG_TYPE_BLOCK_HEADER
+      || !blkobj->tio.object)
+    {
+      LOG_ERROR ("TABLE without block");
+      return DWG_ERR_INVALIDHANDLE;
+    }
+  blk = blkobj->tio.object->tio.BLOCK_HEADER;
+  error = table_layout (table, &lines, &nlines, &texts, &ntexts);
+  // the existing entities: reuse the LINEs and MTEXTs, drop the rest
+  if (!error && blk->entities && blk->num_owned)
+    {
+      BITCODE_BL j;
+      for (j = 0; j < blk->num_owned && !error; j++)
+        {
+          o = blk->entities[j] ? dwg_resolve_handle (
+                  dwg, blk->entities[j]->absolute_ref)
+                               : NULL;
+          if (!o || o->supertype != DWG_SUPERTYPE_ENTITY)
+            continue;
+          if (o->fixedtype == DWG_TYPE_LINE && nl < nlines)
+            error = table_push_index (&lidx, &nl, o->index);
+          else if (o->fixedtype == DWG_TYPE_MTEXT && nt < ntexts)
+            error = table_push_index (&tidx, &nt, o->index);
+          else
+            {
+              error = table_push_index (&drop, &ndrop, o->index);
+              continue;
+            }
+          if (!error)
+            error = table_push_index (&keep, &nkeep, o->index);
+        }
+    }
+  else if (!error)
+    {
+      for (o = get_first_owned_entity (blkobj); o && !error;
+           o = get_next_owned_entity (blkobj, o))
+        {
+          if (o->fixedtype == DWG_TYPE_LINE && nl < nlines)
+            error = table_push_index (&lidx, &nl, o->index);
+          else if (o->fixedtype == DWG_TYPE_MTEXT && nt < ntexts)
+            error = table_push_index (&tidx, &nt, o->index);
+          else
+            {
+              error = table_push_index (&drop, &ndrop, o->index);
+              continue;
+            }
+          if (!error)
+            error = table_push_index (&keep, &nkeep, o->index);
+        }
+    }
+  if (!error)
+    {
+      if (ndrop)
+        {
+          for (i = 0; i < ndrop; i++)
+            table_drop_entity (dwg, &dwg->object[drop[i]]);
+          table_relink_block (dwg, blk, keep, nkeep);
+        }
+      for (i = 0; i < nl; i++)
+        table_set_line (dwg, &dwg->object[lidx[i]], &lines[i]);
+      for (i = 0; i < nt; i++)
+        table_set_mtext (dwg, &dwg->object[tidx[i]], &texts[i]);
+      // blk is the struct, not moved when the objects are reallocated
+      for (i = nl; i < nlines; i++)
+        {
+          const dwg_point_3d start = { lines[i].x1, lines[i].y1, 0.0 };
+          const dwg_point_3d end = { lines[i].x2, lines[i].y2, 0.0 };
+          Dwg_Entity_LINE *line = dwg_add_LINE (blk, &start, &end);
+          int err;
+          if (!line)
+            {
+              error = DWG_ERR_OUTOFMEM;
+              break;
+            }
+          o = dwg_obj_generic_to_object (line, &err);
+          if (o)
+            table_set_line (dwg, o, &lines[i]);
+        }
+      for (i = nt; i < ntexts && !error; i++)
+        {
+          Dwg_Entity_MTEXT *mtext
+              = dwg_add_MTEXT (blk, &texts[i].pt, texts[i].width, "");
+          int err;
+          if (!mtext)
+            {
+              error = DWG_ERR_OUTOFMEM;
+              break;
+            }
+          o = dwg_obj_generic_to_object (mtext, &err);
+          if (o)
+            table_set_mtext (dwg, o, &texts[i]);
+        }
+    }
+  for (i = 0; i < ntexts; i++)
+    free (texts[i].text);
+  free (texts);
+  free (lines);
+  free (lidx);
+  free (tidx);
+  free (keep);
+  free (drop);
+  dwg->dirty_refs = 1;
+  return error;
+}
+
+/* The first content of the r2010+ cell, added if missing */
+static Dwg_TableCellContent *
+table_new_content (Dwg_TableCell *restrict nc)
+{
+  if (!nc->cell_contents || !nc->num_cell_contents)
+    {
+      free (nc->cell_contents);
+      nc->cell_contents = (Dwg_TableCellContent *)calloc (
+          1, sizeof (Dwg_TableCellContent));
+      if (!nc->cell_contents)
+        {
+          nc->num_cell_contents = 0;
+          return NULL;
+        }
+      nc->num_cell_contents = 1;
+      nc->cell_contents[0].parent = nc;
+      nc->cell_contents[0].type = 1; // value
+    }
+  return &nc->cell_contents[0];
+}
+
+/* The cell format of the r2010+ cell, with its defaults */
+static Dwg_CellStyle *
+table_new_cellstyle (Dwg_Data *restrict dwg, Dwg_TableCell *restrict nc)
+{
+  Dwg_CellStyle *cs = &nc->cellstyle;
+  if (!cs->data_flags)
+    {
+      cs->type = 1; // cell
+      cs->data_flags = 1;
+      cs->content_layout = 1; // flow
+      table_set_color (&cs->bg_color, 0, 0xc8000000);
+      cs->content_format.value_data_type = 0x200;
+      cs->content_format.block_scale = 1.0;
+      cs->content_format.cell_alignment = 1;
+      table_set_color (&cs->content_format.content_color, 0, 0xc1000000);
+      if (!cs->content_format.text_style)
+        cs->content_format.text_style = dwg_add_handleref (dwg, 5, 0, NULL);
+    }
+  return cs;
+}
+
+/* The overridden content format of the r2010+ cell */
+static Dwg_ContentFormat *
+table_new_format (Dwg_Data *restrict dwg, Dwg_TableCell *restrict nc,
+                  const BITCODE_BL prop)
+{
+  Dwg_CellStyle *cs = table_new_cellstyle (dwg, nc);
+  cs->property_override_flags |= prop;
+  cs->content_format.property_override_flags |= prop;
+  return &cs->content_format;
+}
+
+/* The overridden border of the r2010+ cell edge mask */
+static Dwg_GridFormat *
+table_new_border (Dwg_Data *restrict dwg, Dwg_TableCell *restrict nc,
+                  const BITCODE_BL mask)
+{
+  Dwg_CellStyle *cs = table_new_cellstyle (dwg, nc);
+  Dwg_GridFormat *b;
+  BITCODE_BL i;
+  for (i = 0; cs->borders && i < cs->num_borders; i++)
+    if (cs->borders[i].index_mask == mask)
+      return &cs->borders[i];
+  b = (Dwg_GridFormat *)realloc (cs->borders, (cs->num_borders + 1)
+                                                  * sizeof (Dwg_GridFormat));
+  if (!b)
+    return NULL;
+  cs->borders = b;
+  for (i = 0; i < cs->num_borders; i++)
+    b[i].parent = cs;
+  b = &b[cs->num_borders];
+  cs->num_borders++;
+  memset (b, 0, sizeof (Dwg_GridFormat));
+  b->parent = cs;
+  b->index_mask = mask;
+  b->border_type = 1; // single
+  table_set_color (&b->color, 0, 0xc1000000);
+  b->linewt = -2;
+  b->ltype = dwg_add_handleref (dwg, 5, 0, NULL);
+  b->visible = 0; // visible
+  b->double_line_spacing = 1.125;
+  return b;
+}
+
+static Dwg_TABLE_Cell *
+table_old_override (Dwg_TABLE_Cell *restrict oc, const BITCODE_BL flag)
+{
+  oc->cell_flag_override |= flag;
+  oc->additional_data_flag = 1;
+  return oc;
+}
+
+/* Sets the cell value with its text */
+static int
+table_set_cell_value (dwg_ent_table *restrict t, const BITCODE_BL row,
+                      const BITCODE_BL col, const BITCODE_BL data_type,
+                      const int32_t lvalue, const double dvalue,
+                      const char *restrict text)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  Dwg_Data *dwg;
+  char buf[64];
+  int error = table_check (t, row, col);
+  if (error)
+    return error;
+  dwg = table_dwg (t);
+  if (data_type == 1)
+    {
+      snprintf (buf, sizeof (buf), "%d", (int)lvalue);
+      text = buf;
+    }
+  else if (data_type == 2)
+    {
+      if (isnan (dvalue))
+        return DWG_ERR_VALUEOUTOFBOUNDS;
+      snprintf (buf, sizeof (buf), "%g", dvalue);
+      text = buf;
+    }
+  if ((oc = table_old_cell (t, row, col)))
+    {
+      if (oc->type != 1)
+        {
+          oc->type = 1;
+          oc->text_value = NULL;
+        }
+      free (oc->text_value);
+      oc->text_value = dwg_add_u8_input (dwg, text);
+      // the r2007+ value is written and freed with the version
+      table_set_value (&oc->value, data_type, lvalue, dvalue, text,
+                       dwg->header.from_version >= R_2007);
+    }
+  if ((nc = table_new_cell (t, row, col)))
+    {
+      Dwg_TableCellContent *cc = table_new_content (nc);
+      if (!cc)
+        return DWG_ERR_OUTOFMEM;
+      if (cc->type != 1)
+        {
+          table_free_ref (cc->handle);
+          cc->handle = NULL;
+          cc->type = 1;
+        }
+      table_set_value (&cc->value, data_type, lvalue, dvalue, text, 1);
+    }
+  return dwg_ent_table_recompute_block (t);
+}
+
+/* VBA: SetText (row, col, pStr). A text cell with the UTF-8 text */
+EXPORT int
+dwg_ent_table_set_text (dwg_ent_table *restrict table, const BITCODE_BL row,
+                        const BITCODE_BL col, const char *restrict text)
+{
+  return table_set_cell_value (table, row, col, 4, 0, 0.0, text);
+}
+
+/* VBA: GetText (row, col). The malloced UTF-8 text of the cell, or NULL */
+EXPORT int
+dwg_ent_table_get_text (const dwg_ent_table *restrict table,
+                        const BITCODE_BL row, const BITCODE_BL col,
+                        char **restrict textp)
+{
+  int error = table_check (table, row, col);
+  *textp = NULL;
+  if (error)
+    return error;
+  *textp = table_cell_text (table, row, col);
+  return 0;
+}
+
+/* VBA: SetCellValue (row, col, val) with a String */
+EXPORT int
+dwg_ent_table_set_cell_value_string (dwg_ent_table *restrict table,
+                                     const BITCODE_BL row,
+                                     const BITCODE_BL col,
+                                     const char *restrict value)
+{
+  return table_set_cell_value (table, row, col, 4, 0, 0.0, value);
+}
+
+/* VBA: SetCellValue (row, col, val) with a Long */
+EXPORT int
+dwg_ent_table_set_cell_value_long (dwg_ent_table *restrict table,
+                                   const BITCODE_BL row, const BITCODE_BL col,
+                                   const int32_t value)
+{
+  return table_set_cell_value (table, row, col, 1, value, 0.0, NULL);
+}
+
+/* VBA: SetCellValue (row, col, val) with a Double */
+EXPORT int
+dwg_ent_table_set_cell_value_double (dwg_ent_table *restrict table,
+                                     const BITCODE_BL row,
+                                     const BITCODE_BL col, const double value)
+{
+  return table_set_cell_value (table, row, col, 2, 0, value, NULL);
+}
+
+/* VBA: GetCellValue (row, col)
+   data_type: 0 empty, 1 long, 2 double, 4 string. value the number, textp
+   the malloced UTF-8 text, both optional. Before r2007 the values are not
+   stored in the DWG, only the texts. */
+EXPORT int
+dwg_ent_table_get_cell_value (const dwg_ent_table *restrict table,
+                              const BITCODE_BL row, const BITCODE_BL col,
+                              BITCODE_BL *restrict data_type,
+                              double *restrict value, char **restrict textp)
+{
+  const Dwg_TABLE_Cell *oc;
+  const Dwg_TableCell *nc;
+  const Dwg_TABLE_value *v = NULL;
+  BITCODE_BL type;
+  char *text;
+  int error = table_check (table, row, col);
+  *data_type = 0;
+  if (value)
+    *value = 0.0;
+  if (textp)
+    *textp = NULL;
+  if (error)
+    return error;
+  if ((oc = table_old_cell (table, row, col)))
+    v = &oc->value;
+  else if ((nc = table_new_cell (table, row, col)) && nc->cell_contents
+           && nc->num_cell_contents)
+    v = &nc->cell_contents[0].value;
+  text = table_cell_text (table, row, col);
+  type = v ? v->data_type : 0;
+  if (type != 1 && type != 2)
+    type = text && *text ? 4 : 0;
+  *data_type = type;
+  if (value && type == 1)
+    *value = (double)(int32_t)v->data_long;
+  else if (value && type == 2)
+    *value = v->data_double;
+  if (textp)
+    *textp = text;
+  else
+    free (text);
+  return 0;
+}
+
+/* VBA: GetRowHeight (row) */
+EXPORT int
+dwg_ent_table_get_row_height (const dwg_ent_table *restrict table,
+                              const BITCODE_BL row, double *restrict height)
+{
+  int error = table_check (table, row, 0);
+  *height = 0.0;
+  if (error)
+    return error;
+  *height = table_row_height (table, row);
+  return 0;
+}
+
+static void
+table_put_row_height (Dwg_Entity_TABLE *restrict t, const BITCODE_BL r,
+                      const double height)
+{
+  if (table_has_old (t))
+    t->row_heights[r] = height;
+  if (table_has_new (t) && r < t->tdata.num_rows)
+    t->tdata.rows[r].height = height;
+}
+
+static void
+table_put_col_width (Dwg_Entity_TABLE *restrict t, const BITCODE_BL c,
+                     const double width)
+{
+  if (table_has_old (t))
+    t->col_widths[c] = width;
+  if (table_has_new (t) && c < t->tdata.num_cols)
+    t->tdata.cols[c].width = width;
+}
+
+/* VBA: SetRowHeight (row, Height) */
+EXPORT int
+dwg_ent_table_set_row_height (dwg_ent_table *restrict table,
+                              const BITCODE_BL row, const double height)
+{
+  int error = table_check (table, row, 0);
+  if (error)
+    return error;
+  if (!(height > 0.0))
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  table_put_row_height (table, row, height);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetColumnWidth (col) */
+EXPORT int
+dwg_ent_table_get_column_width (const dwg_ent_table *restrict table,
+                                const BITCODE_BL col, double *restrict width)
+{
+  int error = table_check (table, 0, col);
+  *width = 0.0;
+  if (error)
+    return error;
+  *width = table_col_width (table, col);
+  return 0;
+}
+
+/* VBA: SetColumnWidth (col, Width) */
+EXPORT int
+dwg_ent_table_set_column_width (dwg_ent_table *restrict table,
+                                const BITCODE_BL col, const double width)
+{
+  int error = table_check (table, 0, col);
+  if (error)
+    return error;
+  if (!(width > 0.0))
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  table_put_col_width (table, col, width);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: RowHeight property. The height of all rows, or
+   DWG_ERR_VALUEOUTOFBOUNDS if they differ. */
+EXPORT int
+dwg_ent_table_get_uniform_row_height (const dwg_ent_table *restrict table,
+                                      double *restrict height)
+{
+  BITCODE_BL r;
+  int error = table_check (table, 0, 0);
+  *height = 0.0;
+  if (error)
+    return error;
+  *height = table_row_height (table, 0);
+  for (r = 1; r < table_nrows (table); r++)
+    if (table_row_height (table, r) != *height)
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+  return 0;
+}
+
+/* VBA: RowHeight property. Sets the height of all rows. */
+EXPORT int
+dwg_ent_table_set_uniform_row_height (dwg_ent_table *restrict table,
+                                      const double height)
+{
+  BITCODE_BL r;
+  int error = table_check (table, 0, 0);
+  if (error)
+    return error;
+  if (!(height > 0.0))
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  for (r = 0; r < table_nrows (table); r++)
+    table_put_row_height (table, r, height);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: ColumnWidth property. The width of all columns, or
+   DWG_ERR_VALUEOUTOFBOUNDS if they differ. */
+EXPORT int
+dwg_ent_table_get_uniform_column_width (const dwg_ent_table *restrict table,
+                                        double *restrict width)
+{
+  BITCODE_BL c;
+  int error = table_check (table, 0, 0);
+  *width = 0.0;
+  if (error)
+    return error;
+  *width = table_col_width (table, 0);
+  for (c = 1; c < table_ncols (table); c++)
+    if (table_col_width (table, c) != *width)
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+  return 0;
+}
+
+/* VBA: ColumnWidth property. Sets the width of all columns. */
+EXPORT int
+dwg_ent_table_set_uniform_column_width (dwg_ent_table *restrict table,
+                                        const double width)
+{
+  BITCODE_BL c;
+  int error = table_check (table, 0, 0);
+  if (error)
+    return error;
+  if (!(width > 0.0))
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  for (c = 0; c < table_ncols (table); c++)
+    table_put_col_width (table, c, width);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: Height property. The sum of the row heights. */
+EXPORT int
+dwg_ent_table_get_height (const dwg_ent_table *restrict table,
+                          double *restrict height)
+{
+  BITCODE_BL r;
+  int error = table_check (table, 0, 0);
+  *height = 0.0;
+  if (error)
+    return error;
+  for (r = 0; r < table_nrows (table); r++)
+    *height += table_row_height (table, r);
+  return 0;
+}
+
+/* VBA: Width property. The sum of the column widths. */
+EXPORT int
+dwg_ent_table_get_width (const dwg_ent_table *restrict table,
+                         double *restrict width)
+{
+  BITCODE_BL c;
+  int error = table_check (table, 0, 0);
+  *width = 0.0;
+  if (error)
+    return error;
+  for (c = 0; c < table_ncols (table); c++)
+    *width += table_col_width (table, c);
+  return 0;
+}
+
+/* VBA: GetCellTextHeight (row, col) */
+EXPORT int
+dwg_ent_table_get_cell_text_height (const dwg_ent_table *restrict table,
+                                    const BITCODE_BL row, const BITCODE_BL col,
+                                    double *restrict height)
+{
+  Table_Format f;
+  int error = table_check (table, row, col);
+  *height = 0.0;
+  if (error)
+    return error;
+  table_cell_format (table, table_style (table), row, col, &f);
+  *height = f.height;
+  return 0;
+}
+
+/* VBA: SetCellTextHeight (row, col, TextHeight) */
+EXPORT int
+dwg_ent_table_set_cell_text_height (dwg_ent_table *restrict table,
+                                    const BITCODE_BL row, const BITCODE_BL col,
+                                    const double height)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if (!(height > 0.0))
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  if ((oc = table_old_cell (table, row, col)))
+    table_old_override (oc, TABLE_OVR_TEXTHEIGHT)->text_height = height;
+  if ((nc = table_new_cell (table, row, col)))
+    table_new_format (table_dwg (table), nc, TABLE_PROP_TEXTHEIGHT)
+        ->text_height
+        = height;
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetCellAlignment (row, col). AcCellAlignment: 1 TopLeft, 2 TopCenter,
+   3 TopRight, 4 MiddleLeft, 5 MiddleCenter, 6 MiddleRight, 7 BottomLeft,
+   8 BottomCenter, 9 BottomRight */
+EXPORT int
+dwg_ent_table_get_cell_alignment (const dwg_ent_table *restrict table,
+                                  const BITCODE_BL row, const BITCODE_BL col,
+                                  BITCODE_BS *restrict alignment)
+{
+  Table_Format f;
+  int error = table_check (table, row, col);
+  *alignment = 0;
+  if (error)
+    return error;
+  table_cell_format (table, table_style (table), row, col, &f);
+  *alignment = f.alignment;
+  return 0;
+}
+
+/* VBA: SetCellAlignment (row, col, cellAlignment) */
+EXPORT int
+dwg_ent_table_set_cell_alignment (dwg_ent_table *restrict table,
+                                  const BITCODE_BL row, const BITCODE_BL col,
+                                  const BITCODE_BS alignment)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if (alignment < 1 || alignment > 9)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  if ((oc = table_old_cell (table, row, col)))
+    table_old_override (oc, TABLE_OVR_ALIGNMENT)->cell_alignment = alignment;
+  if ((nc = table_new_cell (table, row, col)))
+    table_new_format (table_dwg (table), nc, TABLE_PROP_ALIGNMENT)
+        ->cell_alignment
+        = alignment;
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetCellTextStyle (row, col). The malloced UTF-8 name of the STYLE */
+EXPORT int
+dwg_ent_table_get_cell_text_style (const dwg_ent_table *restrict table,
+                                   const BITCODE_BL row, const BITCODE_BL col,
+                                   char **restrict namep)
+{
+  Table_Format f;
+  Dwg_Object *o;
+  int error = table_check (table, row, col);
+  *namep = NULL;
+  if (error)
+    return error;
+  table_cell_format (table, table_style (table), row, col, &f);
+  o = f.text_style ? dwg_resolve_handle (table_dwg (table), f.text_style)
+                   : NULL;
+  if (!o || o->fixedtype != DWG_TYPE_STYLE || !o->tio.object)
+    return DWG_ERR_INVALIDHANDLE;
+  *namep = table_T_u8dup (o->tio.object->tio.STYLE->name);
+  return 0;
+}
+
+/* VBA: SetCellTextStyle (row, col, bstrName). By the STYLE name */
+EXPORT int
+dwg_ent_table_set_cell_text_style (dwg_ent_table *restrict table,
+                                   const BITCODE_BL row, const BITCODE_BL col,
+                                   const char *restrict name)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  Dwg_Data *dwg;
+  BITCODE_H ref;
+  BITCODE_RLL abs;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  dwg = table_dwg (table);
+  ref = dwg_find_tablehandle (dwg, name, "STYLE");
+  if (!ref)
+    {
+      LOG_ERROR ("STYLE %s not found", name);
+      return DWG_ERR_INVALIDHANDLE;
+    }
+  abs = ref->absolute_ref;
+  if ((oc = table_old_cell (table, row, col)))
+    {
+      table_old_override (oc, TABLE_OVR_TEXTSTYLE);
+      table_free_ref (oc->text_style);
+      oc->text_style = dwg_add_handleref (dwg, 5, abs, NULL);
+    }
+  if ((nc = table_new_cell (table, row, col)))
+    {
+      Dwg_ContentFormat *cf
+          = table_new_format (dwg, nc, TABLE_PROP_TEXTSTYLE);
+      table_free_ref (cf->text_style);
+      cf->text_style = dwg_add_handleref (dwg, 5, abs, NULL);
+    }
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetCellContentColor (row, col) */
+EXPORT int
+dwg_ent_table_get_cell_content_color (const dwg_ent_table *restrict table,
+                                      const BITCODE_BL row,
+                                      const BITCODE_BL col,
+                                      Dwg_Color *restrict color)
+{
+  Table_Format f;
+  int error = table_check (table, row, col);
+  memset (color, 0, sizeof (Dwg_Color));
+  if (error)
+    return error;
+  table_cell_format (table, table_style (table), row, col, &f);
+  *color = f.color;
+  return 0;
+}
+
+/* VBA: SetCellContentColor (row, col, pColor). Without the color names */
+EXPORT int
+dwg_ent_table_set_cell_content_color (dwg_ent_table *restrict table,
+                                      const BITCODE_BL row,
+                                      const BITCODE_BL col,
+                                      const Dwg_Color *restrict color)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if ((oc = table_old_cell (table, row, col)))
+    table_copy_color (
+        &table_old_override (oc, TABLE_OVR_CONTENTCOLOR)->content_color,
+        color);
+  if ((nc = table_new_cell (table, row, col)))
+    table_copy_color (
+        &table_new_format (table_dwg (table), nc, TABLE_PROP_CONTENTCOLOR)
+             ->content_color,
+        color);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* The background of the cell: the color and if none */
+static void
+table_cell_background (const Dwg_Entity_TABLE *restrict t,
+                       const BITCODE_BL r, const BITCODE_BL c,
+                       Dwg_Color *restrict color, int *restrict none)
+{
+  const Dwg_Object_TABLESTYLE *sty = table_style (t);
+  const Dwg_TABLE_Cell *oc = table_old_cell (t, r, c);
+  const Dwg_TableCell *nc = table_new_cell (t, r, c);
+  table_set_color (color, 7, 0xc3000007);
+  *none = 1;
+  if (sty)
+    {
+      const int kind = table_row_kind (t, sty, r);
+      const Dwg_TABLESTYLE_rowstyle *rs = table_rowstyle (sty, kind);
+      const Dwg_CellStyle *cs = table_style_cellstyle (sty, kind);
+      if (rs)
+        {
+          table_copy_color (color, &rs->fill_color);
+          *none = rs->has_bgcolor ? 0 : 1;
+        }
+      else if (cs && cs->bg_color.method != 0xc8)
+        {
+          table_copy_color (color, &cs->bg_color);
+          *none = 0;
+        }
+    }
+  if (oc)
+    {
+      const BITCODE_BL flags
+          = oc->additional_data_flag ? oc->cell_flag_override : 0;
+      if (flags & TABLE_OVR_BGCOLOR)
+        {
+          table_copy_color (color, &oc->bg_color);
+          *none = 0;
+        }
+      if (flags & TABLE_OVR_BGFILLNONE)
+        *none = oc->bg_fill_none ? 1 : 0;
+    }
+  else if (nc && nc->cellstyle.data_flags
+           && (nc->cellstyle.property_override_flags & TABLE_PROP_BGCOLOR))
+    {
+      if (nc->cellstyle.bg_color.method == 0xc8)
+        *none = 1;
+      else
+        {
+          table_copy_color (color, &nc->cellstyle.bg_color);
+          *none = 0;
+        }
+    }
+}
+
+/* VBA: GetCellBackgroundColor (row, col) */
+EXPORT int
+dwg_ent_table_get_cell_background_color (const dwg_ent_table *restrict table,
+                                         const BITCODE_BL row,
+                                         const BITCODE_BL col,
+                                         Dwg_Color *restrict color)
+{
+  int none;
+  int error = table_check (table, row, col);
+  memset (color, 0, sizeof (Dwg_Color));
+  if (error)
+    return error;
+  table_cell_background (table, row, col, color, &none);
+  return 0;
+}
+
+/* VBA: SetCellBackgroundColor (row, col, pColor). Also enables the
+   background fill. */
+EXPORT int
+dwg_ent_table_set_cell_background_color (dwg_ent_table *restrict table,
+                                         const BITCODE_BL row,
+                                         const BITCODE_BL col,
+                                         const Dwg_Color *restrict color)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if ((oc = table_old_cell (table, row, col)))
+    {
+      table_old_override (oc, TABLE_OVR_BGCOLOR | TABLE_OVR_BGFILLNONE);
+      table_copy_color (&oc->bg_color, color);
+      oc->bg_fill_none = 0;
+    }
+  if ((nc = table_new_cell (table, row, col)))
+    {
+      Dwg_CellStyle *cs = table_new_cellstyle (table_dwg (table), nc);
+      cs->property_override_flags |= TABLE_PROP_BGCOLOR;
+      table_copy_color (&cs->bg_color, color);
+    }
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetCellBackgroundColorNone (row, col). 1 if without background */
+EXPORT int
+dwg_ent_table_get_cell_background_color_none (
+    const dwg_ent_table *restrict table, const BITCODE_BL row,
+    const BITCODE_BL col, int *restrict none)
+{
+  Dwg_Color color;
+  int error = table_check (table, row, col);
+  *none = 1;
+  if (error)
+    return error;
+  table_cell_background (table, row, col, &color, none);
+  return 0;
+}
+
+/* VBA: SetCellBackgroundColorNone (row, col, bValue). 1 for no background */
+EXPORT int
+dwg_ent_table_set_cell_background_color_none (dwg_ent_table *restrict table,
+                                              const BITCODE_BL row,
+                                              const BITCODE_BL col,
+                                              const int none)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  Dwg_Color color;
+  int was_none;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  table_cell_background (table, row, col, &color, &was_none);
+  if ((oc = table_old_cell (table, row, col)))
+    {
+      table_old_override (oc, TABLE_OVR_BGFILLNONE);
+      oc->bg_fill_none = none ? 1 : 0;
+    }
+  if ((nc = table_new_cell (table, row, col)))
+    {
+      Dwg_CellStyle *cs = table_new_cellstyle (table_dwg (table), nc);
+      cs->property_override_flags |= TABLE_PROP_BGCOLOR;
+      if (none)
+        table_set_color (&cs->bg_color, 0, 0xc8000000);
+      else
+        table_copy_color (&cs->bg_color, &color);
+    }
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* The edge index 0-3 of a single AcCellEdgeMask: 1 top, 2 right,
+   4 bottom, 8 left, or -1 */
+static int
+table_edge_index (const BITCODE_BS edge)
+{
+  switch (edge)
+    {
+    case 1:
+      return 0;
+    case 2:
+      return 1;
+    case 4:
+      return 2;
+    case 8:
+      return 3;
+    default:
+      return -1;
+    }
+}
+
+static int
+table_get_edge (const dwg_ent_table *restrict table, const BITCODE_BL row,
+                const BITCODE_BL col, const BITCODE_BS edge,
+                Table_Edge *restrict e)
+{
+  const int i = table_edge_index (edge);
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if (i < 0)
+    {
+      LOG_ERROR ("Invalid TABLE cell edge %u", (unsigned)edge);
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
+  table_cell_edge (table, table_style (table), row, col, i,
+                   i == 0   ? row == 0
+                   : i == 2 ? row + 1 == table_nrows (table)
+                   : i == 3 ? col == 0
+                            : col + 1 == table_ncols (table),
+                   e);
+  return 0;
+}
+
+/* Sets the grid property of the edges: what 0 visibility, 1 color,
+   2 lineweight */
+static int
+table_set_edges (dwg_ent_table *restrict table, const BITCODE_BL row,
+                 const BITCODE_BL col, const BITCODE_BS edges, const int what,
+                 const int visible, const Dwg_Color *restrict color,
+                 const BITCODE_BSd linewt)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  Dwg_Data *dwg;
+  int e;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if (!edges || (edges & ~0xf))
+    {
+      LOG_ERROR ("Invalid TABLE cell edges 0x%x", (unsigned)edges);
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
+  dwg = table_dwg (table);
+  oc = table_old_cell (table, row, col);
+  nc = table_new_cell (table, row, col);
+  for (e = 0; e < 4; e++)
+    {
+      if (!(edges & (1 << e)))
+        continue;
+      if (oc)
+        {
+          Dwg_Color *ocolor;
+          BITCODE_BS *olinewt, *ovisible;
+          table_old_own_edge (table, row, col, oc, e);
+          table_old_edge (oc, e, &ocolor, &olinewt, &ovisible);
+          if (what == 0)
+            {
+              table_old_override (oc, TABLE_OVR_GRIDVISIBLE << e);
+              *ovisible = visible ? 1 : 0;
+            }
+          else if (what == 1)
+            {
+              table_old_override (oc, TABLE_OVR_GRIDCOLOR << e);
+              table_copy_color (ocolor, color);
+            }
+          else
+            {
+              table_old_override (oc, TABLE_OVR_GRIDLINEWT << e);
+              *olinewt = (BITCODE_BS)linewt;
+            }
+        }
+      if (nc)
+        {
+          Dwg_GridFormat *b = table_new_border (dwg, nc, 1U << e);
+          if (!b)
+            return DWG_ERR_OUTOFMEM;
+          if (what == 0)
+            {
+              b->border_overrides |= TABLE_GRID_VISIBILITY;
+              b->visible = visible ? 0 : 1; // inverted
+            }
+          else if (what == 1)
+            {
+              b->border_overrides |= TABLE_GRID_COLOR;
+              table_copy_color (&b->color, color);
+            }
+          else
+            {
+              b->border_overrides |= TABLE_GRID_LINEWEIGHT;
+              b->linewt = linewt;
+            }
+        }
+    }
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetCellGridVisibility (row, col, edge). edge: AcCellEdgeMask 1 top,
+   2 right, 4 bottom, 8 left */
+EXPORT int
+dwg_ent_table_get_cell_grid_visibility (const dwg_ent_table *restrict table,
+                                        const BITCODE_BL row,
+                                        const BITCODE_BL col,
+                                        const BITCODE_BS edge,
+                                        int *restrict visible)
+{
+  Table_Edge e;
+  int error = table_get_edge (table, row, col, edge, &e);
+  *visible = error ? 0 : e.visible;
+  return error;
+}
+
+/* VBA: SetCellGridVisibility (row, col, edges, bValue). edges: a
+   combination of AcCellEdgeMask */
+EXPORT int
+dwg_ent_table_set_cell_grid_visibility (dwg_ent_table *restrict table,
+                                        const BITCODE_BL row,
+                                        const BITCODE_BL col,
+                                        const BITCODE_BS edges,
+                                        const int visible)
+{
+  return table_set_edges (table, row, col, edges, 0, visible, NULL, 0);
+}
+
+/* VBA: GetCellGridColor (row, col, edge) */
+EXPORT int
+dwg_ent_table_get_cell_grid_color (const dwg_ent_table *restrict table,
+                                   const BITCODE_BL row, const BITCODE_BL col,
+                                   const BITCODE_BS edge,
+                                   Dwg_Color *restrict color)
+{
+  Table_Edge e;
+  int error = table_get_edge (table, row, col, edge, &e);
+  memset (color, 0, sizeof (Dwg_Color));
+  if (!error)
+    *color = e.color;
+  return error;
+}
+
+/* VBA: SetCellGridColor (row, col, edges, pColor) */
+EXPORT int
+dwg_ent_table_set_cell_grid_color (dwg_ent_table *restrict table,
+                                   const BITCODE_BL row, const BITCODE_BL col,
+                                   const BITCODE_BS edges,
+                                   const Dwg_Color *restrict color)
+{
+  return table_set_edges (table, row, col, edges, 1, 0, color, 0);
+}
+
+/* VBA: GetCellGridLineWeight (row, col, edge). The ACAD_LWEIGHT in 1/100 mm,
+   -1 ByLayer, -2 ByBlock, -3 Default */
+EXPORT int
+dwg_ent_table_get_cell_grid_lineweight (const dwg_ent_table *restrict table,
+                                        const BITCODE_BL row,
+                                        const BITCODE_BL col,
+                                        const BITCODE_BS edge,
+                                        BITCODE_BSd *restrict linewt)
+{
+  Table_Edge e;
+  int error = table_get_edge (table, row, col, edge, &e);
+  *linewt = error ? 0 : e.linewt;
+  return error;
+}
+
+/* VBA: SetCellGridLineWeight (row, col, edges, Lineweight) */
+EXPORT int
+dwg_ent_table_set_cell_grid_lineweight (dwg_ent_table *restrict table,
+                                        const BITCODE_BL row,
+                                        const BITCODE_BL col,
+                                        const BITCODE_BS edges,
+                                        const BITCODE_BSd linewt)
+{
+  if (linewt < -3 || linewt > 211)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  return table_set_edges (table, row, col, edges, 2, 0, NULL, linewt);
+}
+
+/* VBA: GetCellType (row, col). AcCellType: 1 text, 2 block */
+EXPORT int
+dwg_ent_table_get_cell_type (const dwg_ent_table *restrict table,
+                             const BITCODE_BL row, const BITCODE_BL col,
+                             BITCODE_BS *restrict type)
+{
+  const Dwg_TABLE_Cell *oc;
+  const Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  *type = 0;
+  if (error)
+    return error;
+  if ((oc = table_old_cell (table, row, col)))
+    *type = oc->type;
+  else if ((nc = table_new_cell (table, row, col)))
+    *type = nc->cell_contents && nc->num_cell_contents
+                    && nc->cell_contents[0].type == 4
+                ? 2
+                : 1;
+  return 0;
+}
+
+/* VBA: SetCellType (row, col, CellType). A text cell keeps no text, a block
+   cell has no block yet. */
+EXPORT int
+dwg_ent_table_set_cell_type (dwg_ent_table *restrict table,
+                             const BITCODE_BL row, const BITCODE_BL col,
+                             const BITCODE_BS type)
+{
+  Dwg_TABLE_Cell *oc;
+  Dwg_TableCell *nc;
+  Dwg_Data *dwg;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if (type != 1 && type != 2)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  dwg = table_dwg (table);
+  if ((oc = table_old_cell (table, row, col)) && oc->type != type)
+    {
+      // the text_value is only freed for text cells
+      free (oc->text_value);
+      oc->text_value = type == 1 ? dwg_add_u8_input (dwg, "") : NULL;
+      if (type == 2)
+        {
+          if (!oc->block_handle)
+            oc->block_handle = dwg_add_handleref (dwg, 5, 0, NULL);
+          oc->block_scale = 1.0;
+        }
+      oc->type = type;
+    }
+  if ((nc = table_new_cell (table, row, col)))
+    {
+      Dwg_TableCellContent *cc = table_new_content (nc);
+      if (!cc)
+        return DWG_ERR_OUTOFMEM;
+      if (type == 2 && cc->type != 4)
+        {
+          table_free_value (&cc->value);
+          cc->type = 4; // block
+          if (!cc->handle)
+            cc->handle = dwg_add_handleref (dwg, 3, 0, NULL);
+        }
+      else if (type == 1 && cc->type != 1)
+        {
+          table_free_ref (cc->handle);
+          cc->handle = NULL;
+          cc->type = 1;
+          table_set_value (&cc->value, 4, 0, 0.0, "", 1);
+        }
+    }
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: GetCellState (row, col). AcCellState: 0 none, 1 content locked,
+   2 content read-only, 4 format locked, 8 format read-only, 0x10 linked,
+   0x20 content modified, 0x40 format modified. Only r2010+ tables have it.
+ */
+EXPORT int
+dwg_ent_table_get_cell_state (const dwg_ent_table *restrict table,
+                              const BITCODE_BL row, const BITCODE_BL col,
+                              BITCODE_BL *restrict state)
+{
+  const Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  *state = 0;
+  if (error)
+    return error;
+  if ((nc = table_new_cell (table, row, col)))
+    *state = nc->flag;
+  return 0;
+}
+
+/* VBA: SetCellState (nRow, nCol, nLock) */
+EXPORT int
+dwg_ent_table_set_cell_state (dwg_ent_table *restrict table,
+                              const BITCODE_BL row, const BITCODE_BL col,
+                              const BITCODE_BL state)
+{
+  Dwg_TableCell *nc;
+  int error = table_check (table, row, col);
+  if (error)
+    return error;
+  if (state > 0x7f)
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  if (!(nc = table_new_cell (table, row, col)))
+    {
+      LOG_ERROR ("No cell state before r2010");
+      return DWG_ERR_NOTYETSUPPORTED;
+    }
+  nc->flag = state;
+  return 0;
+}
+
+static int
+table_check_range (const Dwg_Entity_TABLE *restrict t,
+                   const BITCODE_BL min_row, const BITCODE_BL max_row,
+                   const BITCODE_BL min_col, const BITCODE_BL max_col)
+{
+  int error = table_check (t, max_row, max_col);
+  if (error)
+    return error;
+  if (min_row > max_row || min_col > max_col)
+    {
+      LOG_ERROR ("Invalid TABLE cell range");
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
+  return 0;
+}
+
+static int
+table_overlaps (const Dwg_FormattedTableMerged *restrict m,
+                const BITCODE_BL min_row, const BITCODE_BL max_row,
+                const BITCODE_BL min_col, const BITCODE_BL max_col)
+{
+  return m->top_row <= max_row && m->bottom_row >= min_row
+         && m->left_col <= max_col && m->right_col >= min_col;
+}
+
+/* Merges or unmerges the range */
+static int
+table_merge (dwg_ent_table *restrict table, const BITCODE_BL min_row,
+             const BITCODE_BL max_row, const BITCODE_BL min_col,
+             const BITCODE_BL max_col, const int merge)
+{
+  Dwg_FormattedTableMerged *m, *mm;
+  BITCODE_BL n, i, j = 0;
+  int error = table_check_range (table, min_row, max_row, min_col, max_col);
+  if (error)
+    return error;
+  n = table_get_merges (table, &m);
+  // remove the overlapping regions
+  for (i = 0; i < n; i++)
+    if (!table_overlaps (&m[i], min_row, max_row, min_col, max_col))
+      m[j++] = m[i];
+  n = j;
+  if (merge && (min_row != max_row || min_col != max_col))
+    {
+      mm = (Dwg_FormattedTableMerged *)realloc (
+          m, (n + 1) * sizeof (Dwg_FormattedTableMerged));
+      if (!mm)
+        {
+          free (m);
+          return DWG_ERR_OUTOFMEM;
+        }
+      m = mm;
+      memset (&m[n], 0, sizeof (Dwg_FormattedTableMerged));
+      m[n].top_row = min_row;
+      m[n].bottom_row = max_row;
+      m[n].left_col = min_col;
+      m[n].right_col = max_col;
+      n++;
+    }
+  table_put_merges (table, m, n);
+  free (m);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: MergeCells (minRow, maxRow, minCol, maxCol). Merged regions
+   overlapping the range are unmerged before. */
+EXPORT int
+dwg_ent_table_merge_cells (dwg_ent_table *restrict table,
+                           const BITCODE_BL min_row, const BITCODE_BL max_row,
+                           const BITCODE_BL min_col, const BITCODE_BL max_col)
+{
+  return table_merge (table, min_row, max_row, min_col, max_col, 1);
+}
+
+/* VBA: UnmergeCells (minRow, maxRow, minCol, maxCol). Unmerges all merged
+   regions overlapping the range. */
+EXPORT int
+dwg_ent_table_unmerge_cells (dwg_ent_table *restrict table,
+                             const BITCODE_BL min_row,
+                             const BITCODE_BL max_row,
+                             const BITCODE_BL min_col,
+                             const BITCODE_BL max_col)
+{
+  return table_merge (table, min_row, max_row, min_col, max_col, 0);
+}
+
+/* VBA: IsMergedCell (row, col, minRow, maxRow, minCol, maxCol)
+   merged is set to 1 if the cell is merged with others, with the range of
+   its merged region. */
+EXPORT int
+dwg_ent_table_is_merged_cell (const dwg_ent_table *restrict table,
+                              const BITCODE_BL row, const BITCODE_BL col,
+                              BITCODE_BL *restrict min_row,
+                              BITCODE_BL *restrict max_row,
+                              BITCODE_BL *restrict min_col,
+                              BITCODE_BL *restrict max_col,
+                              int *restrict merged)
+{
+  Dwg_FormattedTableMerged *m;
+  BITCODE_BL n, i;
+  int error = table_check (table, row, col);
+  *merged = 0;
+  *min_row = *max_row = row;
+  *min_col = *max_col = col;
+  if (error)
+    return error;
+  n = table_get_merges (table, &m);
+  for (i = 0; i < n; i++)
+    if (table_overlaps (&m[i], row, row, col, col))
+      {
+        *merged = 1;
+        *min_row = m[i].top_row;
+        *max_row = m[i].bottom_row;
+        *min_col = m[i].left_col;
+        *max_col = m[i].right_col;
+        break;
+      }
+  free (m);
+  return 0;
+}
+
+/* Inserts count rows (insert) or columns at index, or deletes them */
+static int
+table_resize (dwg_ent_table *restrict t, const int columns, const int insert,
+              const BITCODE_BL index, const BITCODE_BL count,
+              const double size)
+{
+  Dwg_Data *dwg = table_dwg (t);
+  const BITCODE_BL nr = table_nrows (t), nc = table_ncols (t);
+  const BITCODE_BL n = columns ? nc : nr;
+  const BITCODE_BL nr1
+      = columns ? nr : insert ? nr + count : nr - count;
+  const BITCODE_BL nc1
+      = columns ? (insert ? nc + count : nc - count) : nc;
+  Dwg_FormattedTableMerged *m;
+  BITCODE_BL nm, i, j = 0, r, c;
+  int error = table_check (t, 0, 0);
+  if (error)
+    return error;
+  if (!count || (insert ? index > n : (index >= n || count > n - index))
+      || (!insert && count >= n) || (insert && !(size > 0.0))
+      || (insert && (count > 5000 || n + count > 5000))
+      || (unsigned long)nr1 * nc1 > 0x10000)
+    {
+      LOG_ERROR ("Invalid TABLE %s %u, %u", columns ? "columns" : "rows",
+                 (unsigned)index, (unsigned)count);
+      return DWG_ERR_VALUEOUTOFBOUNDS;
+    }
+  // the merged regions follow
+  nm = table_get_merges (t, &m);
+  for (i = 0; i < nm; i++)
+    {
+      BITCODE_BL *lo = columns ? &m[i].left_col : &m[i].top_row;
+      BITCODE_BL *hi = columns ? &m[i].right_col : &m[i].bottom_row;
+      if (insert)
+        {
+          // inserted inside a region extend it
+          if (*lo >= index)
+            {
+              *lo += count;
+              *hi += count;
+            }
+          else if (*hi >= index)
+            *hi += count;
+        }
+      else
+        {
+          const BITCODE_BL end = index + count; // the first kept one
+          if (*lo >= index && *hi < end)
+            continue; // deleted
+          if (*lo >= end)
+            *lo -= count;
+          else if (*lo >= index)
+            *lo = index;
+          if (*hi >= end)
+            *hi -= count;
+          else if (*hi >= index)
+            *hi = index - 1; // *lo < index here
+        }
+      m[j++] = m[i];
+    }
+  nm = j;
+  if (table_has_old (t))
+    {
+      Dwg_TABLE_Cell *cells = (Dwg_TABLE_Cell *)calloc (
+          (size_t)nr1 * nc1, sizeof (Dwg_TABLE_Cell));
+      BITCODE_BD *sizes = (BITCODE_BD *)calloc (columns ? nc1 : nr1,
+                                                sizeof (BITCODE_BD));
+      BITCODE_BD *old = columns ? t->col_widths : t->row_heights;
+      if (!cells || !sizes)
+        {
+          free (cells);
+          free (sizes);
+          free (m);
+          return DWG_ERR_OUTOFMEM;
+        }
+      for (r = 0; r < nr; r++)
+        for (c = 0; c < nc; c++)
+          {
+            Dwg_TABLE_Cell *oc = &t->cells[(unsigned long)r * nc + c];
+            const BITCODE_BL k = columns ? c : r;
+            BITCODE_BL r1 = r, c1 = c;
+            if (insert && k >= index)
+              {
+                if (columns)
+                  c1 += count;
+                else
+                  r1 += count;
+              }
+            else if (!insert && k >= index && k < index + count)
+              {
+                table_free_old_cell (oc);
+                continue;
+              }
+            else if (!insert && k >= index + count)
+              {
+                if (columns)
+                  c1 -= count;
+                else
+                  r1 -= count;
+              }
+            cells[(unsigned long)r1 * nc1 + c1] = *oc;
+          }
+      if (insert)
+        for (r = 0; r < nr1; r++)
+          for (c = 0; c < nc1; c++)
+            {
+              const BITCODE_BL k = columns ? c : r;
+              if (k >= index && k < index + count)
+                table_init_old_cell (dwg, t,
+                                     &cells[(unsigned long)r * nc1 + c]);
+            }
+      for (i = 0, j = 0; i < n; i++)
+        {
+          if (insert && i == index)
+            for (r = 0; r < count; r++)
+              sizes[j++] = size;
+          if (!insert && i >= index && i < index + count)
+            continue;
+          sizes[j++] = old[i];
+        }
+      if (insert && index == n)
+        for (r = 0; r < count; r++)
+          sizes[j++] = size;
+      free (t->cells);
+      free (old);
+      t->cells = cells;
+      if (columns)
+        t->col_widths = sizes;
+      else
+        t->row_heights = sizes;
+      t->num_rows = nr1;
+      t->num_cols = nc1;
+      t->num_cells = (unsigned long)nr1 * nc1;
+    }
+  if (table_has_new (t))
+    {
+      Dwg_LinkedTableData *tdata = &t->tdata;
+      if (!columns)
+        {
+          Dwg_TableRow *rows;
+          if (!insert)
+            for (r = index; r < index + count; r++)
+              table_free_new_row (&tdata->rows[r]);
+          rows = (Dwg_TableRow *)calloc (nr1, sizeof (Dwg_TableRow));
+          if (!rows)
+            {
+              free (m);
+              return DWG_ERR_OUTOFMEM;
+            }
+          for (r = 0, j = 0; r < nr; r++)
+            {
+              if (insert && r == index)
+                j += count;
+              if (!insert && r >= index && r < index + count)
+                continue;
+              rows[j++] = tdata->rows[r];
+            }
+          if (insert)
+            for (r = index; r < index + count; r++)
+              {
+                Dwg_TableRow *row = &rows[r];
+                row->cellstyle.type = 2; // row
+                row->style_id = 3;       // data
+                row->height = size;
+                row->cells = (Dwg_TableCell *)calloc (tdata->num_cols,
+                                                      sizeof (Dwg_TableCell));
+                if (row->cells)
+                  {
+                    row->num_cells = tdata->num_cols;
+                    for (c = 0; c < row->num_cells; c++)
+                      row->cells[c].cellstyle.type = 1;
+                  }
+              }
+          free (tdata->rows);
+          tdata->rows = rows;
+          tdata->num_rows = nr1;
+        }
+      else
+        {
+          Dwg_TableDataColumn *cols
+              = (Dwg_TableDataColumn *)calloc (nc1,
+                                               sizeof (Dwg_TableDataColumn));
+          if (!cols)
+            {
+              free (m);
+              return DWG_ERR_OUTOFMEM;
+            }
+          for (c = 0, j = 0; c < nc; c++)
+            {
+              if (insert && c == index)
+                j += count;
+              if (!insert && c >= index && c < index + count)
+                {
+                  table_free_new_col (&tdata->cols[c]);
+                  continue;
+                }
+              cols[j++] = tdata->cols[c];
+            }
+          if (insert)
+            for (c = index; c < index + count; c++)
+              {
+                cols[c].cellstyle.type = 3; // column
+                cols[c].width = size;
+              }
+          free (tdata->cols);
+          tdata->cols = cols;
+          tdata->num_cols = nc1;
+          for (r = 0; r < tdata->num_rows; r++)
+            {
+              Dwg_TableRow *row = &tdata->rows[r];
+              Dwg_TableCell *cells = (Dwg_TableCell *)calloc (
+                  nc1, sizeof (Dwg_TableCell));
+              if (!cells)
+                {
+                  free (m);
+                  return DWG_ERR_OUTOFMEM;
+                }
+              for (c = 0, j = 0; row->cells && c < row->num_cells; c++)
+                {
+                  if (insert && c == index)
+                    j += count;
+                  if (!insert && c >= index && c < index + count)
+                    {
+                      table_free_new_cell (&row->cells[c]);
+                      continue;
+                    }
+                  if (j < nc1)
+                    cells[j++] = row->cells[c];
+                }
+              for (c = 0; c < nc1; c++)
+                if (!cells[c].cellstyle.type)
+                  cells[c].cellstyle.type = 1;
+              free (row->cells);
+              row->cells = cells;
+              row->num_cells = nc1;
+            }
+        }
+      if (t->break_rows && t->num_break_rows)
+        t->break_rows[0].end = tdata->num_rows - 1;
+    }
+  table_fix_parents (t);
+  table_put_merges (t, m, nm);
+  free (m);
+  return dwg_ent_table_recompute_block (t);
+}
+
+/* VBA: InsertRows (row, Height, Rows). Inserts before row, or appends with
+   row = the number of rows. */
+EXPORT int
+dwg_ent_table_insert_rows (dwg_ent_table *restrict table,
+                           const BITCODE_BL row, const double height,
+                           const BITCODE_BL rows)
+{
+  return table_resize (table, 0, 1, row, rows, height);
+}
+
+/* VBA: DeleteRows (row, Rows) */
+EXPORT int
+dwg_ent_table_delete_rows (dwg_ent_table *restrict table,
+                           const BITCODE_BL row, const BITCODE_BL rows)
+{
+  return table_resize (table, 0, 0, row, rows, 0.0);
+}
+
+/* VBA: InsertColumns (col, Width, cols). Inserts before col, or appends with
+   col = the number of columns. */
+EXPORT int
+dwg_ent_table_insert_columns (dwg_ent_table *restrict table,
+                              const BITCODE_BL col, const double width,
+                              const BITCODE_BL cols)
+{
+  return table_resize (table, 1, 1, col, cols, width);
+}
+
+/* VBA: DeleteColumns (col, cols) */
+EXPORT int
+dwg_ent_table_delete_columns (dwg_ent_table *restrict table,
+                              const BITCODE_BL col, const BITCODE_BL cols)
+{
+  return table_resize (table, 1, 0, col, cols, 0.0);
+}
+
+/* VBA: StyleName property. The malloced UTF-8 name of its TABLESTYLE */
+EXPORT int
+dwg_ent_table_get_style_name (const dwg_ent_table *restrict table,
+                              char **restrict namep)
+{
+  const Dwg_Object_TABLESTYLE *sty;
+  *namep = NULL;
+  if (!table_dwg (table))
+    return DWG_ERR_INVALIDTYPE;
+  sty = table_style (table);
+  if (!sty)
+    return DWG_ERR_INVALIDHANDLE;
+  *namep = table_T_u8dup (sty->name);
+  return 0;
+}
+
+/* VBA: StyleName property. Sets the TABLESTYLE by its name in the
+   ACAD_TABLESTYLE dictionary. */
+EXPORT int
+dwg_ent_table_set_style_name (dwg_ent_table *restrict table,
+                              const char *restrict name)
+{
+  Dwg_Data *dwg = table_dwg (table);
+  BITCODE_H dictref, ref;
+  Dwg_Object *o, *old, *tobj;
+  int err;
+  if (!dwg)
+    return DWG_ERR_INVALIDTYPE;
+  dictref = dwg_find_dictionary (dwg, "ACAD_TABLESTYLE");
+  ref = dictref ? dwg_find_dicthandle (dwg, dictref, name) : NULL;
+  o = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+  if (!o || o->fixedtype != DWG_TYPE_TABLESTYLE)
+    {
+      LOG_ERROR ("TABLESTYLE %s not found", name);
+      return DWG_ERR_INVALIDHANDLE;
+    }
+  tobj = dwg_obj_generic_to_object (table, &err);
+  old = table->tablestyle ? dwg_ref_object (dwg, table->tablestyle) : NULL;
+  if (old == o)
+    return 0;
+  // move the reactor from the old to the new style
+  if (tobj && old && old->tio.object && old->tio.object->reactors)
+    {
+      Dwg_Object_Object *oo = old->tio.object;
+      BITCODE_BL i, j = 0;
+      for (i = 0; i < oo->num_reactors; i++)
+        if (!oo->reactors[i]
+            || oo->reactors[i]->absolute_ref != tobj->handle.value)
+          oo->reactors[j++] = oo->reactors[i];
+        else
+          table_free_ref (oo->reactors[i]);
+      oo->num_reactors = j;
+    }
+  if (tobj)
+    add_obj_reactor (o->tio.object, tobj->handle.value);
+  table_free_ref (table->tablestyle);
+  table->tablestyle = dwg_add_handleref (dwg, 5, o->handle.value, NULL);
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* Sets a cell margin, vert or horizontal, in both representations */
+static int
+table_set_margin (dwg_ent_table *restrict t, const int vert,
+                  const double margin)
+{
+  const Dwg_Object_TABLESTYLE *sty = table_style (t);
+  int error = table_check (t, 0, 0);
+  if (error)
+    return error;
+  if (!(margin >= 0.0))
+    return DWG_ERR_VALUEOUTOFBOUNDS;
+  if (table_has_new (t))
+    {
+      // the r2010+ table format overrides the margins
+      Dwg_CellStyle *cs = &t->fdata.cellstyle;
+      if (!cs->data_flags || !cs->margin_override_flags)
+        {
+          const double hm = table_margin (t, sty, 0);
+          const double vm = table_margin (t, sty, 1);
+          if (!cs->data_flags)
+            {
+              cs->type = 4; // format data
+              cs->data_flags = 1;
+              cs->content_layout = 1;
+              table_set_color (&cs->bg_color, 0, 0xc8000000);
+              cs->content_format.value_data_type = 0x200;
+              cs->content_format.block_scale = 1.0;
+              cs->content_format.cell_alignment = 1;
+              table_set_color (&cs->content_format.content_color, 0,
+                               0xc1000000);
+              if (!cs->content_format.text_style)
+                cs->content_format.text_style
+                    = dwg_add_handleref (table_dwg (t), 5, 0, NULL);
+            }
+          cs->margin_override_flags = 1;
+          cs->vert_margin = cs->bottom_margin = vm;
+          cs->horiz_margin = cs->right_margin = hm;
+        }
+      if (vert)
+        cs->vert_margin = cs->bottom_margin = margin;
+      else
+        cs->horiz_margin = cs->right_margin = margin;
+    }
+  t->table_flag_override |= vert ? 0x10 : 0x8;
+  t->has_table_overrides = 1;
+  if (vert)
+    t->vert_cell_margin = margin;
+  else
+    t->horiz_cell_margin = margin;
+  return dwg_ent_table_recompute_block (t);
+}
+
+/* VBA: HorzCellMargin property */
+EXPORT int
+dwg_ent_table_get_horzcellmargin (const dwg_ent_table *restrict table,
+                                  double *restrict margin)
+{
+  int error = table_check (table, 0, 0);
+  *margin = error ? 0.0 : table_margin (table, table_style (table), 0);
+  return error;
+}
+
+EXPORT int
+dwg_ent_table_set_horzcellmargin (dwg_ent_table *restrict table,
+                                  const double margin)
+{
+  return table_set_margin (table, 0, margin);
+}
+
+/* VBA: VertCellMargin property */
+EXPORT int
+dwg_ent_table_get_vertcellmargin (const dwg_ent_table *restrict table,
+                                  double *restrict margin)
+{
+  int error = table_check (table, 0, 0);
+  *margin = error ? 0.0 : table_margin (table, table_style (table), 1);
+  return error;
+}
+
+EXPORT int
+dwg_ent_table_set_vertcellmargin (dwg_ent_table *restrict table,
+                                  const double margin)
+{
+  return table_set_margin (table, 1, margin);
+}
+
+/* VBA: TitleSuppressed property */
+EXPORT int
+dwg_ent_table_get_titlesuppressed (const dwg_ent_table *restrict table,
+                                   int *restrict suppressed)
+{
+  int error = table_check (table, 0, 0);
+  *suppressed
+      = error ? 0 : table_row_kind (table, table_style (table), 0) != 1;
+  return error;
+}
+
+EXPORT int
+dwg_ent_table_set_titlesuppressed (dwg_ent_table *restrict table,
+                                   const int suppressed)
+{
+  const Dwg_Object_TABLESTYLE *sty = table_style (table);
+  int error = table_check (table, 0, 0);
+  if (error)
+    return error;
+  table->table_flag_override |= 1;
+  table->has_table_overrides = 1;
+  table->title_suppressed = suppressed ? 1 : 0;
+  if (table_has_new (table))
+    {
+      // the first row has the title or the header cell style
+      Dwg_TableRow *row = &table->tdata.rows[0];
+      if (!suppressed)
+        row->style_id = 1;
+      else if (row->style_id == 1)
+        row->style_id = sty && sty->is_header_suppressed ? 3 : 2;
+    }
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* VBA: HeaderSuppressed property */
+EXPORT int
+dwg_ent_table_get_headersuppressed (const dwg_ent_table *restrict table,
+                                    int *restrict suppressed)
+{
+  const Dwg_Object_TABLESTYLE *sty;
+  BITCODE_BL hr;
+  int error = table_check (table, 0, 0);
+  *suppressed = 0;
+  if (error)
+    return error;
+  sty = table_style (table);
+  hr = table_row_kind (table, sty, 0) == 1 ? 1 : 0;
+  *suppressed = hr >= table_nrows (table)
+                || table_row_kind (table, sty, hr) != 2;
+  return 0;
+}
+
+EXPORT int
+dwg_ent_table_set_headersuppressed (dwg_ent_table *restrict table,
+                                    const int suppressed)
+{
+  const Dwg_Object_TABLESTYLE *sty = table_style (table);
+  BITCODE_BL hr;
+  int error = table_check (table, 0, 0);
+  if (error)
+    return error;
+  hr = table_row_kind (table, sty, 0) == 1 ? 1 : 0;
+  // The flag 0x2 has no data in the DWG: set means suppressed
+  if (suppressed)
+    {
+      table->table_flag_override |= 2;
+      table->has_table_overrides = 1;
+    }
+  else
+    table->table_flag_override &= ~2;
+  table->header_suppressed = suppressed ? 1 : 0;
+  if (table_has_new (table) && hr < table->tdata.num_rows)
+    table->tdata.rows[hr].style_id = suppressed ? 3 : 2;
+  return dwg_ent_table_recompute_block (table);
+}
+
+/* The r2010+ table content of a new table with empty cells, from its
+   pre-r2010 fields */
+static void
+table_init_r2010 (Dwg_Entity_TABLE *restrict _obj, const int has_title,
+                  const int header_row)
+{
+  Dwg_LinkedTableData *tdata = &_obj->tdata;
+  Dwg_FormattedTableData *fdata = &_obj->fdata;
+  BITCODE_BL r, c;
+  _obj->unknown_b = 1;
+  _obj->unknown_bs = _obj->flag_for_table_value;
+  _obj->hor_dir = _obj->horiz_direction;
+  tdata->cols = (Dwg_TableDataColumn *)calloc (_obj->num_cols,
+                                               sizeof (Dwg_TableDataColumn));
+  tdata->rows
+      = (Dwg_TableRow *)calloc (_obj->num_rows, sizeof (Dwg_TableRow));
+  _obj->break_rows
+      = (Dwg_TABLE_BreakRow *)calloc (1, sizeof (Dwg_TABLE_BreakRow));
+  if (!tdata->cols || !tdata->rows || !_obj->break_rows)
+    {
+      LOG_ERROR ("Out of memory");
+      return;
+    }
+  tdata->num_cols = _obj->num_cols;
+  for (c = 0; c < _obj->num_cols; c++)
+    {
+      tdata->cols[c].parent = tdata;
+      tdata->cols[c].cellstyle.type = 3; // column
+      tdata->cols[c].width = _obj->col_widths[c];
+    }
+  for (r = 0; r < _obj->num_rows; r++)
+    {
+      Dwg_TableRow *row = &tdata->rows[r];
+      row->parent = tdata;
+      row->cellstyle.type = 2; // row
+      // the cell style: 1 title, 2 header, 3 data
+      row->style_id = (has_title && r == 0)      ? 1
+                      : (int)r == header_row ? 2
+                                                 : 3;
+      row->height = _obj->row_heights[r];
+      row->cells
+          = (Dwg_TableCell *)calloc (_obj->num_cols, sizeof (Dwg_TableCell));
+      if (!row->cells)
+        {
+          LOG_ERROR ("Out of memory");
+          return;
+        }
+      row->num_cells = _obj->num_cols;
+      tdata->num_rows = r + 1;
+      for (c = 0; c < _obj->num_cols; c++)
+        {
+          row->cells[c].row_parent = row;
+          row->cells[c].cellstyle.type = 1; // cell
+        }
+    }
+  fdata->cellstyle.type = 4; // format data
+  if (has_title && _obj->num_cols > 1)
+    {
+      fdata->merged_cells = (Dwg_FormattedTableMerged *)calloc (
+          1, sizeof (Dwg_FormattedTableMerged));
+      if (fdata->merged_cells)
+        {
+          fdata->num_merged_cells = 1;
+          fdata->merged_cells[0].parent = fdata;
+          fdata->merged_cells[0].right_col = _obj->num_cols - 1;
+        }
+    }
+  _obj->num_break_rows = 1;
+  _obj->break_rows[0].parent = _obj;
+  _obj->break_rows[0].end = _obj->num_rows - 1;
+}
+
+/* VBA: AddTable (InsertionPoint, NumRows, NumColumns, RowHeight, ColWidth)
+   With the current table style. The first row is the merged title row, if
+   not suppressed by the style. As AutoCAD the row heights are at least the
+   text height of its row style * 4/3 plus both cell margins.
+   The cells are empty, the anonymous *T block has the grid lines. */
+EXPORT Dwg_Entity_TABLE *
+dwg_add_TABLE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+               const dwg_point_3d *restrict ins_pt, const int num_rows,
+               const int num_cols, const double row_height,
+               const double col_width)
+{
+  Dwg_Object_TABLESTYLE *style;
+  Dwg_Object_BLOCK_HEADER *tblk;
+  BITCODE_RLL stylehdl, tblkhdl;
+  BITCODE_BD *row_heights, *col_widths;
+  Dwg_TABLE_Cell *cells;
+  char blkname[32];
+  int has_title, header_row, r, c;
+  unsigned long i;
+  API_ADD_PREP (TABLE);
+  ADD_CHECK_3DPOINT (ins_pt);
+  ADD_CHECK_DOUBLE (row_height);
+  ADD_CHECK_DOUBLE (col_width);
+  if (dwg->header.version < R_2000)
+    {
+      LOG_ERROR ("Invalid entity %s <r2000", "TABLE");
+      return NULL;
+    }
+  if (num_rows < 1 || num_cols < 1 || num_rows > 5000 || num_cols > 5000
+      || (long)num_rows * num_cols > 0x10000 || row_height <= 0.0
+      || col_width <= 0.0)
+    {
+      LOG_ERROR ("Invalid TABLE %d rows, %d columns, %g height, %g width",
+                 num_rows, num_cols, row_height, col_width);
+      return NULL;
+    }
+  REQUIRE_CLASS ("ACAD_TABLE");
+  style = dwg_current_TABLESTYLE (dwg);
+  if (!style)
+    return NULL;
+  stylehdl = dwg_obj_generic_handlevalue (style);
+  has_title = style->is_title_suppressed ? 0 : 1;
+  header_row = style->is_header_suppressed ? -1 : has_title;
+
+  row_heights = (BITCODE_BD *)calloc (num_rows, sizeof (BITCODE_BD));
+  col_widths = (BITCODE_BD *)calloc (num_cols, sizeof (BITCODE_BD));
+  cells = (Dwg_TABLE_Cell *)calloc ((size_t)num_rows * num_cols,
+                                    sizeof (Dwg_TABLE_Cell));
+  if (!row_heights || !col_widths || !cells)
+    {
+      LOG_ERROR ("Out of memory");
+      free (row_heights);
+      free (col_widths);
+      free (cells);
+      return NULL;
+    }
+  for (r = 0; r < num_rows; r++)
+    {
+      const Dwg_TABLESTYLE_rowstyle *rs
+          = (has_title && r == 0) ? &style->title_rowstyle
+            : r == header_row     ? &style->header_rowstyle
+                                  : &style->data_rowstyle;
+      const double min_height
+          = rs->text_height * 4.0 / 3.0 + 2.0 * style->vert_cell_margin;
+      row_heights[r] = row_height < min_height ? min_height : row_height;
+    }
+  for (c = 0; c < num_cols; c++)
+    col_widths[c] = col_width;
+
+  // the anonymous block with the grid lines and texts, as AutoCAD
+  snprintf (blkname, sizeof (blkname), "*T%d",
+            dwg_next_anonymous_num (dwg, "*T"));
+  tblk = dwg_add_BLOCK_HEADER (dwg, "*T");
+  if (!tblk)
+    {
+      free (row_heights);
+      free (col_widths);
+      free (cells);
+      return NULL;
+    }
+  tblk->anonymous = 1;
+  tblk->flag |= 1;
+  dwg_add_BLOCK (tblk, blkname);
+  dwg_add_ENDBLK (tblk);
+  tblkhdl = dwg_obj_generic_handlevalue (tblk);
+
+  API_ADD_ENTITY2 (TABLE);
+  _obj->ins_pt.x = ins_pt->x;
+  _obj->ins_pt.y = ins_pt->y;
+  _obj->ins_pt.z = ins_pt->z;
+  _obj->scale_flag = 3;
+  _obj->scale.x = 1.0;
+  _obj->scale.y = 1.0;
+  _obj->scale.z = 1.0;
+  _obj->block_header = dwg_add_handleref (dwg, 5, tblkhdl, NULL);
+  _obj->tablestyle = dwg_add_handleref (dwg, 5, stylehdl, NULL);
+  // 0x02 | 0x04: has block, 0x10: flows down
+  _obj->flag_for_table_value = style->flow_direction ? 0x06 : 0x16;
+  _obj->horiz_direction.x = 1.0;
+  _obj->num_rows = (BITCODE_BL)num_rows;
+  _obj->num_cols = (BITCODE_BL)num_cols;
+  _obj->num_cells = (unsigned long)num_rows * num_cols;
+  _obj->row_heights = row_heights;
+  _obj->col_widths = col_widths;
+  _obj->cells = cells;
+  for (i = 0; i < _obj->num_cells; i++)
+    {
+      cells[i].parent = _obj;
+      cells[i].type = 1; // text
+      cells[i].merged_width_flag = 1;
+      cells[i].merged_height_flag = 1;
+      cells[i].text_value = dwg_add_u8_input (dwg, "");
+    }
+  if (has_title)
+    {
+      cells[0].merged_width_flag = (BITCODE_BL)num_cols;
+      for (c = 1; c < num_cols; c++)
+        cells[c].is_merged_value = 1;
+    }
+  // the block is referenced by the table
+  tblk->used = 1;
+  tblk->num_inserts++;
+  if (tblk->inserts)
+    tblk->inserts = (BITCODE_H *)realloc (
+        tblk->inserts, tblk->num_inserts * sizeof (BITCODE_H));
+  else
+    tblk->inserts = (BITCODE_H *)calloc (1, sizeof (BITCODE_H));
+  if (tblk->inserts)
+    tblk->inserts[tblk->num_inserts - 1]
+        = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
+  else
+    tblk->num_inserts = 0;
+  if (dwg->header.version >= R_2010b)
+    {
+      _obj->unknown_h = dwg_add_handleref (dwg, 4, 0, NULL);
+      table_init_r2010 (_obj, has_title, header_row);
+    }
+  // the table is a reactor of its style
+  add_obj_reactor (style->parent, obj->handle.value);
+  // the grid lines
+  dwg_ent_table_recompute_block (_obj);
+  return _obj;
+}
+
 // TEXTOBJECTCONTEXTDATA
 // TVDEVICEPROPERTIES
 // VISIBILITYGRIPENTITY
@@ -35134,6 +41562,281 @@ dwg_add_WIPEOUTVARIABLES (Dwg_Data *dwg /* ... */)
   }
   {
     API_ADD_OBJECT (WIPEOUTVARIABLES);
+    return _obj;
+  }
+}
+
+/* Find or create the NOD ACAD_SECTION_MANAGER */
+static Dwg_Object_SECTION_MANAGER *
+dwg_section_manager (Dwg_Data *restrict dwg)
+{
+  Dwg_Object_Ref *ref = dwg_find_dictionary (dwg, "ACAD_SECTION_MANAGER");
+  Dwg_Object *mgr = ref ? dwg_ref_object (dwg, ref) : NULL;
+  if (mgr && mgr->fixedtype == DWG_TYPE_SECTION_MANAGER)
+    return mgr->tio.object->tio.SECTION_MANAGER;
+  {
+    Dwg_Object *nod;
+    API_ADD_OBJECT (SECTION_MANAGER);
+    nod = dwg_get_first_object (dwg, DWG_TYPE_DICTIONARY);
+    if (nod)
+      {
+        dwg_add_DICTIONARY_item (nod->tio.object->tio.DICTIONARY,
+                                 "ACAD_SECTION_MANAGER", obj->handle.value);
+        obj->tio.object->ownerhandle
+            = dwg_add_handleref (dwg, 4, nod->handle.value, obj);
+        add_obj_reactor (obj->tio.object, nod->handle.value);
+      }
+    return _obj;
+  }
+}
+
+/* VBA: AddSection (FromPoint, ToPoint, planeVector)
+   A section plane through from_pt and to_pt, with plane_vector as its
+   vertical direction. Also adds its SECTION_SETTINGS and registers it in the
+   NOD ACAD_SECTION_MANAGER. */
+EXPORT Dwg_Entity_SECTIONOBJECT *
+dwg_add_SECTIONOBJECT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
+                       const dwg_point_3d *restrict from_pt,
+                       const dwg_point_3d *restrict to_pt,
+                       const dwg_point_3d *restrict plane_vector)
+{
+  Dwg_Data *_dwg;
+  Dwg_Object_SECTION_MANAGER *_mgr;
+  Dwg_Object_SECTION_SETTINGS *_settings;
+  BITCODE_RLL settings_hdl;
+  {
+    int err;
+    Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+    Dwg_Data *dwg = _dwg = hdr && !err ? hdr->parent : NULL;
+    if (!dwg)
+      return NULL;
+    REQUIRE_CLASS ("SECTIONOBJECT");
+    REQUIRE_CLASS ("SECTION_SETTINGS");
+    REQUIRE_CLASS ("SECTION_MANAGER");
+  }
+  /* The objects first: r2000 entities without links have the next entity
+     at the next handle. */
+  _mgr = dwg_section_manager (_dwg);
+  {
+    Dwg_Data *dwg = _dwg;
+    API_ADD_OBJECT (SECTION_SETTINGS);
+    _obj->curr_type = 2;
+    _settings = _obj;
+    settings_hdl = obj->handle.value;
+  }
+  {
+    BITCODE_BL i, num = 1;
+    char name[40];
+    API_ADD_ENTITY (SECTIONOBJECT);
+    for (i = 0; i < dwg->num_objects; i++)
+      if (dwg->object[i].fixedtype == DWG_TYPE_SECTIONOBJECT
+          && i != obj->index)
+        num++;
+    snprintf (name, sizeof (name), "Section Plane (%u)", (unsigned)num);
+    _obj->name = dwg_add_u8_input (dwg, name);
+    _obj->state = 1; // Plane
+    _obj->flags = 4;
+    if (plane_vector->x == 0.0 && plane_vector->y == 0.0
+        && plane_vector->z == 0.0)
+      _obj->vert_dir.z = 1.0;
+    else
+      dwg_geom_normalize ((dwg_point_3d *)&_obj->vert_dir, *plane_vector);
+    _obj->top_height = 5.0;
+    _obj->bottom_height = 15.0;
+    _obj->indicator_alpha = 70;
+    _obj->indicator_color.index = 9;
+    _obj->indicator_color.rgb = 0xc3000009;
+    _obj->indicator_color.method = 0xc3;
+    _obj->num_verts = 2;
+    _obj->verts = (BITCODE_3BD *)calloc (2, sizeof (BITCODE_3BD));
+    if (!_obj->verts)
+      {
+        API_UNADD_ENTITY;
+        return NULL;
+      }
+    _obj->verts[0].x = from_pt->x;
+    _obj->verts[0].y = from_pt->y;
+    _obj->verts[0].z = from_pt->z;
+    _obj->verts[1].x = to_pt->x;
+    _obj->verts[1].y = to_pt->y;
+    _obj->verts[1].z = to_pt->z;
+    _obj->section_settings = dwg_add_handleref (dwg, 3, settings_hdl, NULL);
+    _settings->parent->ownerhandle
+        = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
+    if (_mgr)
+      {
+        BITCODE_H *sections = (BITCODE_H *)realloc (
+            _mgr->sections, (_mgr->num_sections + 1) * sizeof (BITCODE_H));
+        if (sections)
+          {
+            _mgr->sections = sections;
+            _mgr->sections[_mgr->num_sections]
+                = dwg_add_handleref (dwg, 4, obj->handle.value, NULL);
+            _mgr->num_sections++;
+          }
+      }
+    // the new refs have no ref->obj yet: resolve them before writing
+    dwg->dirty_refs = 1;
+    return _obj;
+  }
+}
+
+static void
+dwg_material_mapper_init (Dwg_MATERIAL_mapper *restrict map)
+{
+  map->blendfactor = 1.0;
+  map->projection = 2;
+  map->tiling = 1;
+  map->autotransform = 1;
+  map->transmatrix = (BITCODE_BD *)calloc (16, sizeof (BITCODE_BD));
+  if (map->transmatrix)
+    map->transmatrix[0] = map->transmatrix[5] = map->transmatrix[10]
+        = map->transmatrix[15] = 1.0;
+}
+
+static Dwg_Object_MATERIAL *
+dwg_add_MATERIAL_item (Dwg_Data *restrict dwg, const char *restrict name,
+                       Dwg_Object_DICTIONARY *restrict _dict,
+                       const BITCODE_RLL dict_hdl)
+{
+  API_ADD_OBJECT (MATERIAL);
+  _obj->name = dwg_add_u8_input (dwg, name);
+  _obj->description = dwg_add_u8_input (dwg, "");
+  _obj->ambient_color.factor = 1.0;
+  _obj->diffuse_color.factor = 1.0;
+  _obj->specular_color.factor = 1.0;
+  dwg_material_mapper_init (&_obj->diffusemap);
+  dwg_material_mapper_init (&_obj->specularmap);
+  dwg_material_mapper_init (&_obj->reflectionmap);
+  dwg_material_mapper_init (&_obj->opacitymap);
+  dwg_material_mapper_init (&_obj->bumpmap);
+  dwg_material_mapper_init (&_obj->refractionmap);
+  _obj->specular_gloss_factor = 0.5;
+  _obj->opacity_percent = 1.0;
+  _obj->refraction_index = 1.0;
+  _obj->channel_flags = 127;
+  obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, dict_hdl, obj);
+  add_obj_reactor (obj->tio.object, dict_hdl);
+  dwg_add_DICTIONARY_item (_dict, name, obj->handle.value);
+  return _obj;
+}
+
+/* VBA: Materials.Add (Name)
+   Creates the NOD ACAD_MATERIAL with the ByBlock, ByLayer and Global
+   materials if missing. An existing material of that name is returned. */
+EXPORT Dwg_Object_MATERIAL *
+dwg_add_MATERIAL (Dwg_Data *restrict dwg, const char *restrict name)
+{
+  Dwg_Object_Ref *dictref;
+  Dwg_Object *dict;
+  Dwg_Object_DICTIONARY *_dict;
+  BITCODE_RLL dict_hdl;
+  BITCODE_BL i;
+  int created = 0;
+
+  REQUIRE_CLASS ("MATERIAL");
+  dictref = dwg_find_dictionary (dwg, "ACAD_MATERIAL");
+  if (!dictref)
+    {
+      dwg_add_DICTIONARY (dwg, "ACAD_MATERIAL", NULL, UINT64_C (0));
+      dictref = dwg_find_dictionary (dwg, "ACAD_MATERIAL");
+      created = 1;
+    }
+  dict = dictref ? dwg_ref_object (dwg, dictref) : NULL;
+  if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
+    {
+      LOG_ERROR ("dwg_add_MATERIAL: no ACAD_MATERIAL dictionary");
+      return NULL;
+    }
+  _dict = dict->tio.object->tio.DICTIONARY;
+  dict_hdl = dict->handle.value;
+  if (!dwg->header_vars.DICTIONARY_MATERIAL
+      || !dwg->header_vars.DICTIONARY_MATERIAL->absolute_ref)
+    dwg->header_vars.DICTIONARY_MATERIAL
+        = dwg_add_handleref (dwg, 5, dict_hdl, NULL);
+  if (created)
+    {
+      dwg_add_MATERIAL_item (dwg, "ByBlock", _dict, dict_hdl);
+      dwg_add_MATERIAL_item (dwg, "ByLayer", _dict, dict_hdl);
+      dwg_add_MATERIAL_item (dwg, "Global", _dict, dict_hdl);
+    }
+  for (i = 0; i < _dict->numitems; i++)
+    {
+      if (_dict->texts && _dict->texts[i] && _dict->itemhandles
+          && bit_eq_T (_dict->texts[i], name))
+        {
+          Dwg_Object *mat = dwg_ref_object (dwg, _dict->itemhandles[i]);
+          if (mat && mat->fixedtype == DWG_TYPE_MATERIAL)
+            {
+              LOG_TRACE ("MATERIAL %s already exists\n", name);
+              return mat->tio.object->tio.MATERIAL;
+            }
+        }
+    }
+  return dwg_add_MATERIAL_item (dwg, name, _dict, dict_hdl);
+}
+
+/* VBA: PlotConfigurations.Add (Name, ModelType)
+   model_type: 1 for Model space, 0 for Paper space (layout) plots. */
+EXPORT Dwg_Object_PLOTSETTINGS *
+dwg_add_PLOTSETTINGS (Dwg_Data *restrict dwg, const char *restrict name,
+                      const int model_type)
+{
+  Dwg_Object_Ref *dictref;
+  Dwg_Object *dict;
+  Dwg_Object_DICTIONARY *_dict;
+  BITCODE_RLL dict_hdl;
+  {
+    REQUIRE_CLASS ("PLOTSETTINGS");
+    dictref = dwg_find_dictionary (dwg, "ACAD_PLOTSETTINGS");
+    if (!dictref)
+      {
+        dwg_add_DICTIONARY (dwg, "ACAD_PLOTSETTINGS", NULL, UINT64_C (0));
+        dictref = dwg_find_dictionary (dwg, "ACAD_PLOTSETTINGS");
+      }
+    dict = dictref ? dwg_ref_object (dwg, dictref) : NULL;
+    if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
+      {
+        LOG_ERROR ("dwg_add_PLOTSETTINGS: no ACAD_PLOTSETTINGS dictionary");
+        return NULL;
+      }
+    _dict = dict->tio.object->tio.DICTIONARY;
+    dict_hdl = dict->handle.value;
+    if (!dwg->header_vars.DICTIONARY_PLOTSETTINGS
+        || !dwg->header_vars.DICTIONARY_PLOTSETTINGS->absolute_ref)
+      dwg->header_vars.DICTIONARY_PLOTSETTINGS
+          = dwg_add_handleref (dwg, 5, dict_hdl, NULL);
+  }
+  {
+    API_ADD_OBJECT (PLOTSETTINGS);
+    // DXF 1: the page setup name
+    _obj->printer_cfg_file = dwg_add_u8_input (dwg, name);
+    _obj->paper_size = dwg_add_u8_input (dwg, "none_device");
+    _obj->canonical_media_name
+        = dwg_add_u8_input (dwg, "Letter_(8.50_x_11.00_Inches)");
+    // UseStandardScale, PlotPlotStyles, PrintLineweights,
+    // DrawViewportsFirst
+    _obj->plot_flags = 688;
+    if (model_type)
+      _obj->plot_flags |= 1024; // ModelType
+    _obj->left_margin = 6.35;
+    _obj->bottom_margin = 6.35;
+    _obj->right_margin = 6.35;
+    _obj->top_margin = 6.35;
+    _obj->paper_width = 215.9;
+    _obj->paper_height = 279.4;
+    _obj->plot_paper_unit = 1; // mm
+    _obj->plot_rotation_mode = 1;
+    _obj->plot_type = model_type ? 0 : 5; // display or layout
+    _obj->paper_units = 1.0;
+    _obj->drawing_units = 1.0;
+    _obj->std_scale_type = model_type ? 0 : 16; // scaled to fit or 1:1
+    _obj->std_scale_factor = 1.0;
+    _obj->shadeplot_reslevel = 2; // normal
+    _obj->shadeplot_customdpi = 300;
+    obj->tio.object->ownerhandle = dwg_add_handleref (dwg, 4, dict_hdl, obj);
+    add_obj_reactor (obj->tio.object, dict_hdl);
+    dwg_add_DICTIONARY_item (_dict, name, obj->handle.value);
     return _obj;
   }
 }

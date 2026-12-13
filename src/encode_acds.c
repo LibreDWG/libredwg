@@ -301,7 +301,8 @@ encode_acds (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   unsigned obj_algn, n = 0;
   int error = 0;
 
-  rec = acds_collect_records (dwg, &num);
+  // with the SAT of new entities converted, only for this write
+  rec = acds_collect_records_ex (dwg, &num, 1);
   if (!rec)
     return 0;
   for (i = 0; i < num; i++)
@@ -510,6 +511,6 @@ done:
     free (blob[i].b.p);
   free (blob);
   free (order);
-  free (rec);
+  acds_free_records (rec, num);
   return error;
 }

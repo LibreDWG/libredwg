@@ -6478,6 +6478,7 @@ add_AcDbTableCells (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Data *dwg = obj->parent;
   unsigned long i = 0;
   unsigned long num_cells = 0;
+  int in_value = 0; // in the R2007+ CELL_VALUE block
 
   if (o->num_rows && o->num_cols)
     num_cells = (unsigned long)o->num_rows * o->num_cols;
@@ -6508,16 +6509,107 @@ add_AcDbTableCells (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           LOG_TRACE ("%s.cells[%lu].type = %d [BS %d]\n", obj->name, i,
                      o->cells[i].type, pair->code);
           i++;
+          in_value = 0;
           dxf_free_pair (pair);
           pair = dxf_read_pair (dat);
           continue;
         }
       if (i == 0)
         break;
+      if (pair->code == 301 && pair->value.s.ptr
+          && strEQc (pair->value.s.ptr, "CELL_VALUE"))
+        in_value = 1;
+      else if (pair->code == 304)
+        in_value = 0;
+      else if (in_value)
+        {
+          // the cell value: only its numbers and its text
+          Dwg_TABLE_Cell *c = &o->cells[i - 1];
+          switch (pair->code)
+            {
+            case 90:
+              c->value.data_type = pair->value.u;
+              break;
+            case 91:
+              c->value.data_long = pair->value.u;
+              break;
+            case 93:
+              c->value.format_flags = pair->value.u;
+              break;
+            case 140:
+              c->value.data_double = pair->value.d;
+              break;
+            case 1:
+              free (c->text_value); // a repeated 1
+              c->text_value = dxf_add_T (dwg, pair->value.s.ptr);
+              break;
+            case 302: // the formatted value
+              if (bit_empty_T (c->text_value) && pair->value.s.ptr
+                  && *pair->value.s.ptr)
+                {
+                  free (c->text_value);
+                  c->text_value = dxf_add_T (dwg, pair->value.s.ptr);
+                }
+              break;
+            default:
+              break;
+            }
+          dxf_free_pair (pair);
+          pair = dxf_read_pair (dat);
+          continue;
+        }
       {
         Dwg_TABLE_Cell *c = &o->cells[i - 1];
         switch (pair->code)
           {
+          case 63:
+          case 64:
+          case 65:
+          case 66:
+          case 68:
+          case 69:
+            {
+              // the cell override colors, by ACI
+              Dwg_Color *color = pair->code == 63   ? &c->bg_color
+                                 : pair->code == 64 ? &c->content_color
+                                 : pair->code == 65 ? &c->right_grid_color
+                                 : pair->code == 66 ? &c->bottom_grid_color
+                                 : pair->code == 68 ? &c->left_grid_color
+                                                    : &c->top_grid_color;
+              const int index = pair->value.i;
+              color->index = (BITCODE_BSd)index;
+              color->method = index == 256   ? 0xc0
+                              : index == 0   ? 0xc1
+                              : index == 257 ? 0xc8
+                                             : 0xc3;
+              color->rgb = ((BITCODE_BL)color->method << 24)
+                           | (color->method == 0xc3 ? (index & 0xff) : 0);
+            }
+            break;
+          case 421:
+          case 422:
+          case 423:
+          case 424:
+            {
+              // the truecolor of the 63, 64, 65, 66 colors
+              Dwg_Color *color = pair->code == 421   ? &c->bg_color
+                                 : pair->code == 422 ? &c->content_color
+                                 : pair->code == 423 ? &c->right_grid_color
+                                                     : &c->bottom_grid_color;
+              color->method = 0xc2;
+              color->rgb = 0xc2000000 | (pair->value.u & 0xffffff);
+            }
+            break;
+          case 7:
+            if (pair->value.s.ptr && *pair->value.s.ptr)
+              {
+                BITCODE_H ref = dxf_find_tablehandle_silent (
+                    dwg, pair->value.s.ptr, "STYLE");
+                if (ref)
+                  c->text_style
+                      = dwg_add_handleref (dwg, 5, ref->absolute_ref, NULL);
+              }
+            break;
           case 172:
             c->flags = pair->value.u;
             break;
@@ -6540,6 +6632,8 @@ add_AcDbTableCells (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             break;
           case 178:
             c->virtual_edge_flag = pair->value.u;
+            if (c->virtual_edge_flag)
+              c->additional_data_flag = 1;
             break;
           case 91: // R2007+: 32 bit
             c->cell_flag_override = pair->value.u;
@@ -18638,6 +18732,18 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               break;
             }
           // fall through
+        case 343:
+          // the first 343 is the block, not the title_text_style override
+          if (pair->code == 343 && obj->fixedtype == DWG_TYPE_TABLE
+              && !obj->tio.entity->tio.TABLE->block_header)
+            {
+              Dwg_Entity_TABLE *o = obj->tio.entity->tio.TABLE;
+              o->block_header = dwg_add_handleref (dwg, 5, pair->value.h, obj);
+              LOG_TRACE ("TABLE.block_header = " FORMAT_REF " [H 343]\n",
+                         ARGS_REF (o->block_header));
+              break;
+            }
+          // fall through
         case 2:
           if (ctrl_id && pair->code == 2)
             {
@@ -18717,6 +18823,12 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           if (pair->code == 2 && strEQc (name, "MLINE"))
             {
               // ignore name of mlinestyle, already set by ->mlinestyle
+              break;
+            }
+          if (pair->code == 2 && obj->fixedtype == DWG_TYPE_TABLE)
+            {
+              // the name of its anonymous block, the block_header handle
+              // follows as 343
               break;
             }
           if (pair->code == 2 && dwg_obj_is_3dsolid (obj))

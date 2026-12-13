@@ -565,14 +565,20 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
 
   // no leading ACIS empty bit since R2013 (see decode_3dsolid): the SAB body
   // is in the AcDs section (has_ds_data), written by encode_acds from the
-  // entity. SAT v1 data cannot be converted to SAB.
+  // entity. A SAT v1 (e.g. from the add API) is converted to the SAB there,
+  // only for this write.
   if (dat->version >= R_2013b)
     {
-      if (dwg_obj_get_sab (obj, NULL, NULL))
+      const unsigned char *sab;
+      BITCODE_BL sab_size;
+      unsigned char *owned;
+      const int has_sab = dwg_obj_acds_sab (obj, &sab, &sab_size, &owned);
+      free (owned);
+      if (has_sab)
         FIELD_VALUE (acis_empty_bit) = 1; // no inline data, as AutoCAD
       else if (FIELD_VALUE (acis_data))
-        LOG_WARN ("%s.acis_data not written, a SAT v1 cannot be converted "
-                  "to SAB",
+        LOG_WARN ("%s.acis_data not written, this SAT v1 cannot be "
+                  "converted to SAB",
                   obj->name);
       return error;
     }

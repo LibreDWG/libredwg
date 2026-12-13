@@ -60,6 +60,7 @@ enum _temp_complex_types
   TEMP_PDFDEFINITION1,
   TEMP_PDFDEFINITION2,
   TEMP_PDFDEFINITION3,
+  TEMP_XREF,
 };
 
 static unsigned
@@ -94,6 +95,75 @@ test_repeat_array (Dwg_Object_Ref *restrict mspace_ref)
   free (ins);
 }
 
+/* The profile REGION of the extruded and revolved solids: a rectangle 1-4 x
+   0-2 with a circular hole */
+static const char add_profile_sat[]
+    = "400 32 1 0 \n"
+      "8 LibreDWG 19 ASM 223.0.1.1930 NT 24 Sun Dec 13 10:00:00 2026 \n"
+      "25.39999999999999858 9.999999999999999547e-07 "
+      "1.000000000000000036e-10\n"
+      "body $-1 $1 $-1 $-1 #\n"
+      "lump $-1 $-1 $2 $0 #\n"
+      "shell $-1 $-1 $-1 $3 $-1 $1 #\n"
+      "face $-1 $-1 $4 $2 $-1 $5 forward double out #\n"
+      "loop $-1 $6 $7 $3 #\n"
+      "plane-surface $-1 0 0 0 0 0 1 1 0 0 forward_v I I I I #\n"
+      "loop $-1 $-1 $8 $3 #\n"
+      "coedge $-1 $9 $11 $-1 $12 forward $4 $-1 #\n"
+      "coedge $-1 $8 $8 $-1 $16 reversed $6 $-1 #\n"
+      "coedge $-1 $10 $7 $-1 $13 forward $4 $-1 #\n"
+      "coedge $-1 $11 $9 $-1 $14 forward $4 $-1 #\n"
+      "coedge $-1 $7 $10 $-1 $15 forward $4 $-1 #\n"
+      "edge $-1 $17 $18 $7 $21 forward #\n"
+      "edge $-1 $18 $19 $9 $22 forward #\n"
+      "edge $-1 $19 $20 $10 $23 forward #\n"
+      "edge $-1 $20 $17 $11 $24 forward #\n"
+      "edge $-1 $25 $25 $8 $26 forward #\n"
+      "vertex $-1 $12 $27 #\n"
+      "vertex $-1 $12 $28 #\n"
+      "vertex $-1 $13 $29 #\n"
+      "vertex $-1 $14 $30 #\n"
+      "straight-curve $-1 1 0 0 1 0 0 I I #\n"
+      "straight-curve $-1 4 0 0 0 1 0 I I #\n"
+      "straight-curve $-1 4 2 0 -1 0 0 I I #\n"
+      "straight-curve $-1 1 2 0 0 -1 0 I I #\n"
+      "vertex $-1 $16 $31 #\n"
+      "ellipse-curve $-1 2.5 1 0 0 0 1 0.5 0 0 1 I I #\n"
+      "point $-1 1 0 0 #\n"
+      "point $-1 4 0 0 #\n"
+      "point $-1 4 2 0 #\n"
+      "point $-1 1 2 0 #\n"
+      "point $-1 3 1 0 #\n";
+
+/* The LINEs and MTEXTs of the TABLE block. Returns 1 if an MTEXT has the
+   text. */
+static int
+table_block_entities (Dwg_Data *restrict dwg,
+                      const Dwg_Entity_TABLE *restrict table,
+                      int *restrict lines, int *restrict mtexts,
+                      const char *restrict text)
+{
+  Dwg_Object *blk
+      = table->block_header ? dwg_ref_object (dwg, table->block_header) : NULL;
+  Dwg_Object *o;
+  int found = 0;
+  *lines = *mtexts = -1;
+  if (!blk || blk->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    return 0;
+  *lines = *mtexts = 0;
+  for (o = get_first_owned_entity (blk); o; o = get_next_owned_entity (blk, o))
+    if (o->fixedtype == DWG_TYPE_LINE)
+      (*lines)++;
+    else if (o->fixedtype == DWG_TYPE_MTEXT)
+      {
+        Dwg_Entity_MTEXT *mtext = o->tio.entity->tio.MTEXT;
+        (*mtexts)++;
+        if (mtext->text && bit_eq_T (mtext->text, text))
+          found = 1;
+      }
+  return found;
+}
+
 static int
 test_add (const Dwg_Object_Type type, const char *restrict file,
           const int as_dxf)
@@ -112,7 +182,8 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
   int todo = 0;
 
   strcpy (dwgfile, file);
-  if (!name)
+  // dwg_type_name has "INVALID" for the temp. types
+  if (!name || (int)type >= (int)TEMP_ELLIPTICAL_CONE)
     {
       switch ((enum _temp_complex_types)type)
         {
@@ -135,6 +206,9 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
         case TEMP_PDFDEFINITION2:
         case TEMP_PDFDEFINITION3:
           name = "PDFDEFINITION";
+          break;
+        case TEMP_XREF:
+          name = "XREF";
           break;
         default:
           assert (name);
@@ -313,6 +387,20 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
     case DWG_TYPE_DIMENSION_RADIUS:
       dwg_add_DIMENSION_RADIUS (hdr, &pt1, &pt2, 2.0);
       break;
+    case DWG_TYPE_ARC_DIMENSION:
+      {
+        const dwg_point_3d center = { 0.0, 0.0, 0.0 };
+        const dwg_point_3d first = { 2.0, 0.0, 0.0 };
+        const dwg_point_3d second = { 0.0, 2.0, 0.0 };
+        const dwg_point_3d arcpt = { 2.0, 2.0, 0.0 };
+        dwg_add_ARC_DIMENSION (hdr, &center, &first, &second, &arcpt);
+      }
+      break;
+    case TEMP_XREF:
+      if (!dwg_add_XREF (hdr, "xref/xref_target.dwg", "xref_target", &pt1, 1.0,
+                         1.0, 1.0, 0.0, 1, NULL))
+        fail ("dwg_add_XREF");
+      break;
     case DWG_TYPE_DIMENSION_LINEAR:
       {
         const dwg_point_3d def_pt = { 2.5, 0.0, 0.0 };
@@ -459,6 +547,30 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
                                      { 4186.611142, 1579.051827, 0.0 },
                                      { 3763.841434, 1198.769165, 0.0 } };
         dwg_add_MLINE (hdr, 4, pts);
+      }
+      break;
+    case DWG_TYPE_MLEADERSTYLE:
+      {
+        Dwg_Object_MLEADERSTYLE *mlsty
+            = dwg_add_MLEADERSTYLE (dwg, "Standard");
+        if (!mlsty)
+          fail ("dwg_add_MLEADERSTYLE");
+      }
+      break;
+    case DWG_TYPE_MULTILEADER:
+      {
+        const dwg_point_3d pts[] = { { 1.0, 1.0, 0.0 },
+                                     { 1.0, 2.0, 0.0 },
+                                     { 2.0, 2.0, 0.0 },
+                                     { 3.0, 2.0, 0.0 },
+                                     { 4.0, 4.0, 0.0 } };
+        int line_index = -1;
+        Dwg_Entity_MULTILEADER *ml
+            = dwg_add_MULTILEADER (hdr, 5, pts, &line_index);
+        if (!ml)
+          fail ("dwg_add_MULTILEADER");
+        else if (line_index != 0)
+          fail ("dwg_add_MULTILEADER leader_line_index %d", line_index);
       }
       break;
     case DWG_TYPE_DIMSTYLE:
@@ -741,6 +853,23 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
         free (data);
       }
       break;
+    case DWG_TYPE_SECTIONOBJECT:
+      {
+        const dwg_point_3d vec = { 0.0, 0.0, 2.0 };
+        dwg_add_SECTIONOBJECT (hdr, &pt1, &pt2, &vec);
+      }
+      break;
+    case DWG_TYPE_MATERIAL:
+      if (!dwg_add_MATERIAL (dwg, "Testmaterial"))
+        fail ("dwg_add_MATERIAL");
+      // existing
+      else if (!dwg_add_MATERIAL (dwg, "Global"))
+        fail ("dwg_add_MATERIAL Global");
+      break;
+    case DWG_TYPE_PLOTSETTINGS:
+      if (!dwg_add_PLOTSETTINGS (dwg, "Setup1", 0))
+        fail ("dwg_add_PLOTSETTINGS");
+      break;
     case DWG_TYPE_LAYOUT:
       {
         Dwg_Object *ps = dwg_paper_space_object (dwg);
@@ -815,16 +944,100 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
     case DWG_TYPE_WIPEOUTVARIABLES:
       dwg_add_WIPEOUTVARIABLES (dwg);
       break;
-    case DWG_TYPE_ACSH_FILLET_CLASS:
+    case DWG_TYPE_TABLESTYLE:
+      dwg_add_TABLESTYLE (dwg, "Standard");
+      break;
+    case DWG_TYPE_TABLE:
+      {
+        // with a smaller row height than the Standard style minimum
+        Dwg_Entity_TABLE *table = dwg_add_TABLE (hdr, &pt1, 5, 3, 0.5, 2.5);
+        Dwg_Color red, yellow;
+        if (!table)
+          break;
+        memset (&red, 0, sizeof (red));
+        memset (&yellow, 0, sizeof (yellow));
+        red.index = 1;
+        yellow.index = 2;
+        dwg_add_STYLE (dwg, "Bold");
+        if (dwg_ent_table_set_text (table, 0, 0, "Title")
+            || dwg_ent_table_set_text (table, 1, 0, "Header")
+            || dwg_ent_table_set_cell_value_double (table, 2, 1, 1.5)
+            || dwg_ent_table_set_cell_value_long (table, 3, 2, 42)
+            || dwg_ent_table_set_row_height (table, 2, 12.0)
+            || dwg_ent_table_set_column_width (table, 1, 30.0)
+            || dwg_ent_table_set_cell_text_height (table, 2, 1, 3.0)
+            || dwg_ent_table_set_cell_alignment (table, 2, 1, 5)
+            || dwg_ent_table_merge_cells (table, 3, 4, 0, 1)
+            || dwg_ent_table_insert_rows (table, 5, 9.0, 1)
+            || dwg_ent_table_insert_columns (table, 1, 20.0, 2)
+            || dwg_ent_table_delete_columns (table, 1, 2)
+            || dwg_ent_table_insert_rows (table, 1, 9.0, 1)
+            || dwg_ent_table_delete_rows (table, 1, 1)
+            || dwg_ent_table_set_cell_content_color (table, 1, 0, &red)
+            || dwg_ent_table_set_cell_background_color (table, 1, 0, &yellow)
+            || dwg_ent_table_set_cell_text_style (table, 1, 1, "Bold")
+            || dwg_ent_table_set_cell_grid_lineweight (table, 2, 2, 4, 30)
+            || dwg_ent_table_set_cell_grid_visibility (table, 5, 0, 8, 0)
+            || dwg_ent_table_set_vertcellmargin (table, 1.0))
+          fail ("TABLE setters");
+      }
+      break;
     case TEMP_ELLIPTICAL_CONE:
+      {
+        const dwg_point_3d pt = { 10.0, 10.0, 0 };
+        dwg_add_ELLIPTICAL_CONE (hdr, &pt, NULL, 5.0, 3.0, 15.0);
+      }
+      break;
     case TEMP_ELLIPTICAL_CYLINDER:
+      {
+        const dwg_point_3d pt = { 10.0, 10.0, 0 };
+        dwg_add_ELLIPTICAL_CYLINDER (hdr, &pt, NULL, 5.0, 3.0, 15.0);
+      }
+      break;
     case TEMP_EXTRUDED_SOLID:
     case TEMP_EXTRUDED_PATH:
     case TEMP_REVOLVED_SOLID:
-    case DWG_TYPE_TABLE:
+      {
+        Dwg_Entity_REGION *region = dwg_add_REGION (hdr, add_profile_sat);
+        Dwg_Object *profile
+            = region ? dwg_obj_generic_to_object (region, &error) : NULL;
+        if (!profile)
+          fail ("profile REGION");
+        else if ((int)type == (int)TEMP_EXTRUDED_SOLID)
+          dwg_add_EXTRUDED_SOLID (hdr, profile, 3.0, 0.1);
+        else if ((int)type == (int)TEMP_REVOLVED_SOLID)
+          {
+            const dwg_point_3d axis_pt = { 0.0, 0.0, 0.0 };
+            const dwg_point_3d axis_dir = { 0.0, 1.0, 0.0 };
+            dwg_add_REVOLVED_SOLID (hdr, profile, &axis_pt, &axis_dir,
+                                    1.5 * M_PI);
+          }
+        else
+          {
+            // a path in the YZ plane, oblique to the profile
+            const dwg_point_2d pts[]
+                = { { 0.0, 0.0 }, { 0.5, 2.0 }, { 0.5, 4.0 } };
+            Dwg_Entity_LWPOLYLINE *pl = dwg_add_LWPOLYLINE (hdr, 3, pts);
+            Dwg_Object *path;
+            if (!pl)
+              {
+                fail ("path LWPOLYLINE");
+                break;
+              }
+            pl->extrusion.x = 1.0;
+            pl->extrusion.y = 0.0;
+            pl->extrusion.z = 0.0;
+            pl->flag |= 1;
+            // the objects may have been moved
+            profile = dwg_obj_generic_to_object (region, &error);
+            path = dwg_obj_generic_to_object (pl, &error);
+            dwg_add_EXTRUDED_PATH (hdr, profile, path);
+          }
+      }
+      break;
+    case DWG_TYPE_ACSH_FILLET_CLASS:
     case DWG_TYPE_TABLECONTENT:
     case DWG_TYPE_TABLEGEOMETRY:
-    case DWG_TYPE_TABLESTYLE:
     case DWG_TYPE_LAYER_FILTER:
     case DWG_TYPE_LAYER_INDEX:
     case DWG_TYPE_SPATIAL_FILTER:
@@ -1007,6 +1220,30 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
       TEST_ENTITY (DIMENSION_DIAMETER);
       TEST_ENTITY (DIMENSION_ORDINATE);
       TEST_ENTITY (DIMENSION_RADIUS);
+      TEST_ENTITY (ARC_DIMENSION);
+    case TEMP_XREF:
+      {
+        Dwg_Entity_INSERT **objs = dwg_getall_INSERT (mspace_ref);
+        Dwg_Object *blk = objs && objs[0] && objs[0]->block_header
+                              ? dwg_ref_object (dwg, objs[0]->block_header)
+                              : NULL;
+        Dwg_Object_BLOCK_HEADER *_blk
+            = blk && blk->fixedtype == DWG_TYPE_BLOCK_HEADER
+                  ? blk->tio.object->tio.BLOCK_HEADER
+                  : NULL;
+        if (!_blk)
+          fail ("found no xref INSERT block");
+        else if (!_blk->blkisxref || !_blk->xrefoverlaid || !_blk->xref_pname)
+          fail ("xref block flags %d %d %p", _blk->blkisxref,
+                _blk->xrefoverlaid, _blk->xref_pname);
+        else if (_blk->xref_pname->width == 1
+                 && strcmp (_blk->xref_pname->str, "xref/xref_target.dwg"))
+          fail ("xref_pname %s", _blk->xref_pname->str);
+        else
+          ok ("found xref INSERT to overlaid xref block");
+        free (objs);
+      }
+      break;
       TEST_ENTITY (DIMENSION_LINEAR);
       TEST_ENTITY (POINT);
       TEST_ENTITY (_3DFACE);
@@ -1055,6 +1292,76 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
         free (objs);
       }
       break;
+    case DWG_TYPE_MLEADERSTYLE:
+      {
+        Dwg_Object_MLEADERSTYLE **objs = dwg_getall_MLEADERSTYLE (dwg);
+        BITCODE_H dict = dwg_find_dictionary (dwg, "ACAD_MLEADERSTYLE");
+        if (objs && objs[0] && !objs[1])
+          {
+            Dwg_Object_MLEADERSTYLE *s = objs[0];
+            ok ("found 1 MLEADERSTYLE");
+            if (s->content_type == 2 && s->max_points == 2
+                && s->landing_gap == 0.09 && s->landing_dist == 0.36
+                && s->arrow_head_size == 0.18 && s->text_height == 0.18
+                && s->has_landing && s->has_dogleg && s->text_style)
+              ok ("MLEADERSTYLE Standard defaults");
+            else
+              fail ("MLEADERSTYLE Standard defaults");
+          }
+        else
+          fail ("found %u MLEADERSTYLE", num_objects (objs));
+        if (dict && dwg_find_dicthandle (dwg, dict, "Standard"))
+          ok ("ACAD_MLEADERSTYLE Standard");
+        else
+          fail ("no ACAD_MLEADERSTYLE Standard");
+        free (objs);
+      }
+      break;
+    case DWG_TYPE_MULTILEADER:
+      {
+        Dwg_Entity_MULTILEADER **ents = dwg_getall_MULTILEADER (mspace_ref);
+        Dwg_Object_MLEADERSTYLE **objs = dwg_getall_MLEADERSTYLE (dwg);
+        Dwg_Entity_MULTILEADER *ml
+            = ents && ents[0] && !ents[1] ? ents[0] : NULL;
+        Dwg_Object *style = ml ? dwg_ref_object (dwg, ml->mleaderstyle) : NULL;
+        if (!ml)
+          fail ("found %u MULTILEADER", num_objects (ents));
+        else if (ml->ctx.num_leaders != 1 || !ml->ctx.leaders
+                 || ml->ctx.leaders[0].num_lines != 1
+                 || !ml->ctx.leaders[0].lines
+                 || ml->ctx.leaders[0].lines[0].num_points != 4
+                 || !ml->ctx.leaders[0].lines[0].points)
+          fail ("MULTILEADER leader lines");
+        else
+          {
+            Dwg_LEADER_Node *node = &ml->ctx.leaders[0];
+            BITCODE_3DPOINT *p = node->lines[0].points;
+            ok ("found 1 MULTILEADER");
+            if (p[0].x == 1.0 && p[0].y == 1.0 && p[3].x == 3.0
+                && p[3].y == 2.0 && node->has_lastleaderlinepoint
+                && node->lastleaderlinepoint.x == 4.0
+                && node->lastleaderlinepoint.y == 4.0
+                && node->dogleg_vector.x == 1.0)
+              ok ("MULTILEADER points");
+            else
+              fail ("MULTILEADER points");
+            if (ml->ctx.has_content_txt && ml->style_content == 2)
+              ok ("MULTILEADER mtext content");
+            else
+              fail ("MULTILEADER content %d", ml->style_content);
+          }
+        if (style && style->fixedtype == DWG_TYPE_MLEADERSTYLE)
+          ok ("MULTILEADER.mleaderstyle");
+        else if (ml)
+          fail ("MULTILEADER.mleaderstyle");
+        if (objs && objs[0] && !objs[1])
+          ok ("found 1 MLEADERSTYLE");
+        else
+          fail ("found %u MLEADERSTYLE", num_objects (objs));
+        free (ents);
+        free (objs);
+      }
+      break;
       TEST_OBJECT (DIMSTYLE);
       TEST_OBJECT (UCS);
       // TEST_OBJECT (VX_TABLE_RECORD);
@@ -1062,6 +1369,51 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
       TEST_OBJECT (XRECORD);
       TEST_OBJECT (VBA_PROJECT);
       TEST_OBJECT (LAYOUT);
+      TEST_OBJECT (PLOTSETTINGS);
+    case DWG_TYPE_SECTIONOBJECT:
+      {
+        Dwg_Entity_SECTIONOBJECT **ents
+            = dwg_getall_SECTIONOBJECT (mspace_ref);
+        Dwg_Object_SECTION_MANAGER **mgrs = dwg_getall_SECTION_MANAGER (dwg);
+        Dwg_Entity_SECTIONOBJECT *sect
+            = ents && ents[0] && !ents[1] ? ents[0] : NULL;
+        Dwg_Object *settings
+            = sect && sect->section_settings
+                  ? dwg_ref_object (dwg, sect->section_settings)
+                  : NULL;
+        if (!sect)
+          fail ("found no single SECTIONOBJECT");
+        else if (sect->num_verts != 2 || sect->verts[1].x != pt2.x
+                 || sect->vert_dir.z != 1.0)
+          fail ("SECTIONOBJECT fields %u %f %f", sect->num_verts,
+                sect->num_verts > 1 ? sect->verts[1].x : 0.0,
+                sect->vert_dir.z);
+        else
+          ok ("found 1 SECTIONOBJECT");
+        if (settings && settings->fixedtype == DWG_TYPE_SECTION_SETTINGS)
+          ok ("found its SECTION_SETTINGS");
+        else
+          fail ("found no SECTION_SETTINGS");
+        if (mgrs && mgrs[0] && !mgrs[1] && mgrs[0]->num_sections == 1
+            && dwg_find_dictionary (dwg, "ACAD_SECTION_MANAGER"))
+          ok ("found 1 SECTION_MANAGER in the NOD");
+        else
+          fail ("found no SECTION_MANAGER with 1 section");
+        free (ents);
+        free (mgrs);
+      }
+      break;
+    case DWG_TYPE_MATERIAL:
+      {
+        Dwg_Object_MATERIAL **objs = dwg_getall_MATERIAL (dwg);
+        unsigned numobjs = num_objects (objs);
+        if (numobjs == 4 && dwg_find_dictionary (dwg, "ACAD_MATERIAL"))
+          ok ("found 4 MATERIAL in ACAD_MATERIAL");
+        else
+          fail ("found %u MATERIAL", numobjs);
+        free (objs);
+      }
+      break;
       TEST_ENTITY (PDFUNDERLAY);
     case TEMP_PDFDEFINITION3: // 2 defs, 4 ents
     case TEMP_PDFDEFINITION2: // 2 defs (test1 - 1), 3 ents
@@ -1106,20 +1458,248 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
       TEST_OBJECT (ACSH_CONE_CLASS);
       TEST_OBJECT (ACSH_WEDGE_CLASS);
       TEST_OBJECT (ACSH_BOX_CLASS);
-      // TEST_OBJECT (ACSH_PYRAMID_CLASS);
+      TEST_OBJECT (ACSH_PYRAMID_CLASS);
       // TEST_OBJECT (ACSH_CHAMFER_CLASS);
       // TEST_OBJECT (ACSH_FILLET_CLASS);
       TEST_OBJECT (WIPEOUTVARIABLES); // just for testing, not for real yet
+    case DWG_TYPE_TABLESTYLE:
+      {
+        Dwg_Object_TABLESTYLE **objs = dwg_getall_TABLESTYLE (dwg);
+        BITCODE_H vars = dwg_find_dictionary (dwg, "AcDbVariableDictionary");
+        BITCODE_H dict = dwg_find_dictionary (dwg, "ACAD_TABLESTYLE");
+        if (objs && objs[0] && !objs[1])
+          {
+            Dwg_Object_TABLESTYLE *sty = objs[0];
+            ok ("found 1 TABLESTYLE");
+            // metric Standard
+            if (sty->horiz_cell_margin == 1.5
+                && sty->data_rowstyle.text_height == 4.5
+                && sty->title_rowstyle.text_height == 6.0
+                && sty->title_rowstyle.text_alignment == 5
+                && sty->data_rowstyle.bot_border.linewt == -2
+                && sty->data_rowstyle.bot_border.visible == 1)
+              ok ("TABLESTYLE Standard defaults");
+            else
+              fail ("TABLESTYLE defaults %g %g %g %u %d %u",
+                    sty->horiz_cell_margin, sty->data_rowstyle.text_height,
+                    sty->title_rowstyle.text_height,
+                    sty->title_rowstyle.text_alignment,
+                    sty->data_rowstyle.bot_border.linewt,
+                    sty->data_rowstyle.bot_border.visible);
+          }
+        else
+          fail ("found %u TABLESTYLE, not 1", num_objects (objs));
+        if (dict && dwg_find_dicthandle (dwg, dict, "Standard"))
+          ok ("ACAD_TABLESTYLE.Standard");
+        else
+          fail ("no ACAD_TABLESTYLE.Standard");
+        if (vars && dwg_find_dicthandle (dwg, vars, "CTABLESTYLE"))
+          ok ("CTABLESTYLE");
+        else
+          fail ("no CTABLESTYLE");
+        free (objs);
+      }
+      break;
+    case DWG_TYPE_TABLE:
+      {
+        Dwg_Entity_TABLE **ents = dwg_getall_TABLE (mspace_ref);
+        Dwg_Entity_TABLE *table = ents && ents[0] && !ents[1] ? ents[0] : NULL;
+        Dwg_Object *sty, *blk;
+        if (table)
+          ok ("found 1 TABLE");
+        else
+          fail ("found %u TABLE, not 1", num_objects (ents));
+        // the row heights are at least the style minimum
+        if (table && table->num_rows == 6 && table->num_cols == 3
+            && table->row_heights && table->col_widths && table->cells
+            && fabs (table->row_heights[0] - 11.0) < 1e-9
+            && fabs (table->row_heights[4] - 9.0) < 1e-9
+            && table->col_widths[2] == 2.5
+            && table->cells[0].merged_width_flag == 3
+            && table->cells[1].is_merged_value)
+          ok ("TABLE 6 rows, 3 columns, merged title");
+        else if (table)
+          fail ("TABLE %u rows, %u columns", table->num_rows, table->num_cols);
+        if (table)
+          {
+            char *text = NULL;
+            double value = 0.0, height = 0.0, width = 0.0;
+            BITCODE_BL data_type = 0, r0, r1, c0, c1;
+            BITCODE_BS alignment = 0;
+            int merged = 0, lines, mtexts;
+            if (!dwg_ent_table_get_text (table, 0, 0, &text) && text
+                && strEQc (text, "Title"))
+              ok ("TABLE text Title");
+            else
+              fail ("TABLE text %s", text ? text : "");
+            free (text);
+            text = NULL;
+            if (!dwg_ent_table_get_text (table, 1, 0, &text) && text
+                && strEQc (text, "Header"))
+              ok ("TABLE text Header");
+            else
+              fail ("TABLE text %s", text ? text : "");
+            free (text);
+            text = NULL;
+            // r2000 DWGs have only the text of the values
+            if (!dwg_ent_table_get_cell_value (table, 2, 1, &data_type, &value,
+                                               &text)
+                && text && strEQc (text, "1.5")
+                && (data_type == 2 ? value == 1.5 : data_type == 4))
+              ok ("TABLE value 1.5");
+            else
+              fail ("TABLE value %s type %u", text ? text : "",
+                    (unsigned)data_type);
+            free (text);
+            text = NULL;
+            if (!dwg_ent_table_get_cell_value (table, 3, 2, &data_type, &value,
+                                               &text)
+                && text && strEQc (text, "42")
+                && (data_type == 1 ? value == 42.0 : data_type == 4))
+              ok ("TABLE value 42");
+            else
+              fail ("TABLE value %s type %u", text ? text : "",
+                    (unsigned)data_type);
+            free (text);
+            if (!dwg_ent_table_get_height (table, &height) && height == 59.0
+                && !dwg_ent_table_get_width (table, &width) && width == 35.0)
+              ok ("TABLE height 59, width 35");
+            else
+              fail ("TABLE height %g, width %g", height, width);
+            if (!dwg_ent_table_get_cell_text_height (table, 2, 1, &height)
+                && height == 3.0
+                && !dwg_ent_table_get_cell_alignment (table, 2, 1, &alignment)
+                && alignment == 5)
+              ok ("TABLE cell text height 3, alignment 5");
+            else
+              fail ("TABLE cell text height %g, alignment %u", height,
+                    (unsigned)alignment);
+            if (!dwg_ent_table_is_merged_cell (table, 4, 1, &r0, &r1, &c0, &c1,
+                                               &merged)
+                && merged && r0 == 3 && r1 == 4 && c0 == 0 && c1 == 1)
+              ok ("TABLE merged cells 3-4, 0-1");
+            else
+              fail ("TABLE merged %d %u-%u, %u-%u", merged, (unsigned)r0,
+                    (unsigned)r1, (unsigned)c0, (unsigned)c1);
+            {
+              Dwg_Color color;
+              BITCODE_BSd linewt = 0;
+              int none = 1, visible = 1;
+              text = NULL;
+              if (!dwg_ent_table_get_cell_content_color (table, 1, 0, &color)
+                  && color.index == 1
+                  && !dwg_ent_table_get_cell_background_color (table, 1, 0,
+                                                               &color)
+                  && color.index == 2
+                  && !dwg_ent_table_get_cell_background_color_none (table, 1,
+                                                                    0, &none)
+                  && !none)
+                ok ("TABLE cell colors");
+              else
+                fail ("TABLE cell colors %d none %d", color.index, none);
+              if (!dwg_ent_table_get_cell_grid_lineweight (table, 2, 2, 4,
+                                                           &linewt)
+                  && linewt == 30
+                  && !dwg_ent_table_get_cell_grid_visibility (table, 5, 0, 8,
+                                                              &visible)
+                  && !visible
+                  // the shared edges: the bottom of 2,2 is the top of 3,2
+                  && !dwg_ent_table_get_cell_grid_lineweight (table, 3, 2, 1,
+                                                              &linewt)
+                  && linewt == 30)
+                ok ("TABLE cell grid");
+              else
+                fail ("TABLE cell grid lineweight %d, visibility %d", linewt,
+                      visible);
+              if (!dwg_ent_table_get_cell_text_style (table, 1, 1, &text)
+                  && text && strEQc (text, "Bold"))
+                ok ("TABLE cell text style Bold");
+              else
+                fail ("TABLE cell text style %s", text ? text : "");
+              free (text);
+              text = NULL;
+              // the DXF importer does not read the table overrides
+              if (!dwg_ent_table_get_vertcellmargin (table, &height)
+                  && (as_dxf || height == 1.0)
+                  && !dwg_ent_table_get_style_name (table, &text) && text
+                  && strEQc (text, "Standard"))
+                ok ("TABLE vertical margin %g, style Standard", height);
+              else
+                fail ("TABLE vertical margin %g, style %s", height,
+                      text ? text : "");
+              free (text);
+            }
+            // 8 horizontal (one split by the lineweight) and 5 vertical
+            // grid lines, 4 texts
+            if (table_block_entities (dwg, table, &lines, &mtexts, "Title")
+                && lines == 13 && mtexts == 4)
+              ok ("TABLE block with 13 grid lines and 4 texts");
+            else
+              fail ("TABLE block with %d grid lines and %d texts", lines,
+                    mtexts);
+          }
+        sty = table && table->tablestyle
+                  ? dwg_ref_object (dwg, table->tablestyle)
+                  : NULL;
+        if (sty && sty->fixedtype == DWG_TYPE_TABLESTYLE)
+          ok ("TABLE.tablestyle");
+        else
+          fail ("TABLE.tablestyle");
+        blk = table && table->block_header
+                  ? dwg_ref_object (dwg, table->block_header)
+                  : NULL;
+        if (!blk || blk->fixedtype != DWG_TYPE_BLOCK_HEADER)
+          fail ("TABLE.block_header");
+        free (ents);
+      }
+      break;
 
     case TEMP_ELLIPTICAL_CONE:
     case TEMP_ELLIPTICAL_CYLINDER:
     case TEMP_EXTRUDED_SOLID:
     case TEMP_EXTRUDED_PATH:
     case TEMP_REVOLVED_SOLID:
-    // TEST_OBJECT (TABLE);
+      {
+        Dwg_Entity__3DSOLID **solids = dwg_getall__3DSOLID (mspace_ref);
+        void *hist;
+        // the expected lateral surface of the hole or ellipse
+        const char *surface = "cone-surface";
+        if ((int)type == (int)TEMP_ELLIPTICAL_CONE)
+          hist = dwg_getall_ACSH_CONE_CLASS (dwg);
+        else if ((int)type == (int)TEMP_ELLIPTICAL_CYLINDER)
+          hist = dwg_getall_ACSH_CYLINDER_CLASS (dwg);
+        else if ((int)type == (int)TEMP_EXTRUDED_SOLID)
+          hist = dwg_getall_ACSH_EXTRUSION_CLASS (dwg);
+        else if ((int)type == (int)TEMP_EXTRUDED_PATH)
+          hist = dwg_getall_ACSH_SWEEP_CLASS (dwg);
+        else
+          {
+            hist = dwg_getall_ACSH_REVOLVE_CLASS (dwg);
+            surface = "torus-surface";
+          }
+        if (num_objects (solids) == 1)
+          ok ("found 1 3DSOLID of %s", name);
+        else
+          fail ("found %u 3DSOLID of %s", num_objects (solids), name);
+        if (num_objects (hist) == 1)
+          ok ("found 1 history of %s", name);
+        else
+          fail ("found %u history of %s", num_objects (hist), name);
+        // the generated ACIS 400 data, the DXF variant is r2018
+        if (!as_dxf && solids && solids[0])
+          {
+            const char *sat = (const char *)solids[0]->acis_data;
+            if (sat && !memcmp (sat, "400 ", 4) && strstr (sat, surface))
+              ok ("%s ACIS 400 with a %s", name, surface);
+            else
+              fail ("%s ACIS %.20s", name, sat ? sat : "(null)");
+          }
+        free (solids);
+        free (hist);
+      }
+      break;
     // TEST_OBJECT (TABLECONTENT);
     // TEST_OBJECT (TABLEGEOMETRY);
-    // TEST_OBJECT (TABLESTYLE);
     default:
       fail ("No test yet for type %s", name);
     }
@@ -1139,6 +1719,146 @@ test_add (const Dwg_Object_Type type, const char *restrict file,
   if (!n_failed && (!debug || debug != -1))
     unlink (dwgfile);
   return n_failed;
+}
+
+/* The add API solids and a REGION in a r2018 DWG: their SAT is converted to
+   the SAB of the AcDs section, and read back unchanged. Writing does not
+   change the document: then written as r2000, the SATs are still there. */
+#define NUM_R2018_SOLIDS 15
+static int
+test_add_solids_r2018 (void)
+{
+  const char *dwgfile = "add_solids_2018.dwg";
+  const char *dwgfile2000 = "add_solids_2000.dwg";
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, tracelevel);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr;
+  const dwg_point_3d pt = { 10.0, 10.0, 0.0 };
+  const dwg_point_3d axis_pt = { 0.0, 0.0, 0.0 };
+  const dwg_point_3d axis_dir = { 0.0, 1.0, 0.0 };
+  const dwg_point_3d line_end = { 2.0, 1.0, 5.0 };
+  Dwg_Entity_3DSOLID *solids[NUM_R2018_SOLIDS];
+  BITCODE_RLL handles[NUM_R2018_SOLIDS];
+  char *sats[NUM_R2018_SOLIDS];
+  Dwg_Entity_REGION *region;
+  Dwg_Entity_LINE *line;
+  unsigned i, n = 0;
+  int error;
+
+  failed = 0;
+  if (!mspace)
+    {
+      fail ("r2018 mspace");
+      return 1;
+    }
+  hdr = mspace->tio.object->tio.BLOCK_HEADER;
+  solids[n++] = dwg_add_BOX (hdr, &pt, NULL, 4.4, 2.0, 2.5);
+  solids[n++] = dwg_add_WEDGE (hdr, &pt, NULL, 3.3, 2.4, 4.8);
+  solids[n++] = dwg_add_SPHERE (hdr, &pt, NULL, 15.0);
+  solids[n++] = dwg_add_TORUS (hdr, &pt, NULL, 19.0, 2.78);
+  solids[n++] = dwg_add_TORUS (hdr, &pt, NULL, 5.0, 7.0); // spindle
+  solids[n++] = dwg_add_PYRAMID (hdr, &pt, NULL, 4.5, 4, 2.0, 0.0);
+  solids[n++] = dwg_add_PYRAMID (hdr, &pt, NULL, 4.5, 6, 2.0, 1.0);
+  solids[n++] = dwg_add_CONE (hdr, &pt, NULL, 15.0, 5.0, 5.0, 0.0);
+  solids[n++] = dwg_add_CYLINDER (hdr, &pt, NULL, 15.0, 5.0, 5.0, 5.0);
+  solids[n++] = dwg_add_ELLIPTICAL_CONE (hdr, &pt, NULL, 5.0, 3.0, 15.0);
+  solids[n++] = dwg_add_ELLIPTICAL_CYLINDER (hdr, &pt, NULL, 5.0, 3.0, 15.0);
+  region = dwg_add_REGION (hdr, add_profile_sat);
+  solids[n++] = region;
+  line = dwg_add_LINE (hdr, &axis_pt, &line_end);
+  // the objects may move with each add
+  solids[n++] = dwg_add_EXTRUDED_SOLID (
+      hdr, dwg_obj_generic_to_object (region, &error), 3.0, 0.1);
+  solids[n++] = dwg_add_REVOLVED_SOLID (
+      hdr, dwg_obj_generic_to_object (region, &error), &axis_pt, &axis_dir,
+      1.5 * M_PI);
+  solids[n++] = line ? dwg_add_EXTRUDED_PATH (
+                           hdr, dwg_obj_generic_to_object (region, &error),
+                           dwg_obj_generic_to_object (line, &error))
+                     : NULL;
+  for (i = 0; i < n; i++)
+    {
+      sats[i] = NULL;
+      if (!solids[i] || !solids[i]->acis_data)
+        {
+          fail ("r2018 solid %u not added", i);
+          handles[i] = 0;
+          continue;
+        }
+      handles[i] = dwg_obj_generic_handlevalue (solids[i]);
+      sats[i] = strdup ((char *)solids[i]->acis_data);
+    }
+  unlink (dwgfile);
+  unlink (dwgfile2000);
+  error = dwg_write_file (dwgfile, dwg);
+  if (error < DWG_ERR_CRITICAL)
+    {
+      // the same document again, as r2000
+      dwg->header.version = R_2000;
+      error = dwg_write_file (dwgfile2000, dwg);
+    }
+  dwg_free (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("write %s, %s: %x", dwgfile, dwgfile2000, error);
+  else if (dwg_read_file (dwgfile2000, dwg) >= DWG_ERR_CRITICAL)
+    fail ("read %s", dwgfile2000);
+  else
+    {
+      for (i = 0; i < n; i++)
+        {
+          const Dwg_Object *obj
+              = handles[i] ? dwg_resolve_handle (dwg, handles[i]) : NULL;
+          const Dwg_Entity_3DSOLID *sol
+              = obj && obj->supertype == DWG_SUPERTYPE_ENTITY
+                    ? obj->tio.entity->tio._3DSOLID
+                    : NULL;
+          if (!sats[i])
+            continue;
+          if (sol && sol->version == 1 && sol->acis_data
+              && !strcmp ((const char *)sol->acis_data, sats[i]))
+            ok ("r2000 after r2018 %s %u: same SAT", obj->name, i);
+          else
+            fail ("r2000 after r2018 solid %u: SAT changed", i);
+        }
+      dwg_free (dwg);
+    }
+  if (error >= DWG_ERR_CRITICAL)
+    ;
+  else if (dwg_read_file (dwgfile, dwg) >= DWG_ERR_CRITICAL)
+    fail ("read %s", dwgfile);
+  else
+    {
+      for (i = 0; i < n; i++)
+        {
+          const Dwg_Object *obj
+              = handles[i] ? dwg_resolve_handle (dwg, handles[i]) : NULL;
+          const unsigned char *data;
+          BITCODE_RC *sab = NULL;
+          BITCODE_BL size, sab_size;
+          if (!sats[i])
+            continue;
+          if (!obj || !dwg_obj_get_sab (obj, &data, &size))
+            fail ("r2018 solid %u: no SAB", i);
+          else if (dwg_convert_SAT_to_SAB (sats[i], &sab, &sab_size))
+            fail ("r2018 solid %u: SAT not converted", i);
+          else if (size == sab_size && !memcmp (data, sab, size))
+            ok ("r2018 %s %u: SAB of %u bytes", obj->name, i, size);
+          else
+            fail ("r2018 %s %u: SAB of %u bytes, not %u", obj->name, i, size,
+                  sab_size);
+          free (sab);
+        }
+      dwg_free (dwg);
+    }
+  free (dwg);
+  for (i = 0; i < n; i++)
+    free (sats[i]);
+  if (!failed && (!debug || debug != -1))
+    {
+      unlink (dwgfile);
+      unlink (dwgfile2000);
+    }
+  return failed;
 }
 
 #ifndef DISABLE_DXF
@@ -3320,6 +4040,140 @@ test_duplicate_handle_r2018 (void)
           error, (unsigned)dwg2.num_objects, (unsigned)num_objects, lines);
   else
     ok ("duplicate_handle: all objects read after a handle delta of 0");
+  dwg_free (&dwg2);
+  return numfailed ();
+}
+
+/* A r2018 TABLE needs the r2010+ table content and table style cell
+   styles, which a pre-r2010 TABLE does not have. */
+static int
+test_add_table_r2018 (void)
+{
+  const char *dwgfile = "add_table_2018.dwg";
+  const dwg_point_3d pt = { 1.5, 2.5, 0.0 };
+  const int lvl = is_make_silent () ? 0 : 2; // the readers reset it
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, 0);
+  Dwg_Data dwg2 = { 0 };
+  Dwg_Object *mspace = dwg_model_space_object (dwg);
+  Dwg_Entity_TABLE **tables;
+  Dwg_Object_TABLESTYLE **styles;
+  Dwg_Entity_TABLE *table;
+  int error;
+
+  failed = 0;
+  loglevel = lvl;
+  table = mspace ? dwg_add_TABLE (mspace->tio.object->tio.BLOCK_HEADER, &pt, 4,
+                                  2, 10.0, 30.0)
+                 : NULL;
+  if (!table)
+    {
+      fail ("add_table_r2018: no TABLE");
+      dwg_free (dwg);
+      free (dwg);
+      return numfailed ();
+    }
+  {
+    Dwg_Color green;
+    memset (&green, 0, sizeof (green));
+    green.index = 3;
+    if (dwg_ent_table_set_text (table, 0, 0, "Title")
+        || dwg_ent_table_set_cell_value_double (table, 2, 1, 2.25)
+        || dwg_ent_table_set_cell_text_height (table, 2, 1, 6.0)
+        || dwg_ent_table_merge_cells (table, 2, 3, 0, 0)
+        || dwg_ent_table_insert_rows (table, 4, 10.0, 1)
+        || dwg_ent_table_set_cell_background_color (table, 1, 1, &green)
+        || dwg_ent_table_set_cell_grid_visibility (table, 4, 1, 2 | 4, 0)
+        || dwg_ent_table_set_cell_alignment (table, 1, 0, 9)
+        || dwg_ent_table_set_cell_state (table, 1, 0, 1))
+      fail ("add_table_r2018: TABLE setters");
+  }
+  unlink (dwgfile);
+  error = dwg_write_file (dwgfile, dwg);
+  dwg_free (dwg);
+  free (dwg);
+  if (error < DWG_ERR_CRITICAL)
+    error = dwg_read_file (dwgfile, &dwg2);
+  loglevel = lvl;
+  unlink (dwgfile);
+  if (error >= DWG_ERR_CRITICAL)
+    {
+      fail ("add_table_r2018: error 0x%x", error);
+      dwg_free (&dwg2);
+      return numfailed ();
+    }
+  tables = dwg_getall_TABLE (dwg_model_space_ref (&dwg2));
+  styles = dwg_getall_TABLESTYLE (&dwg2);
+  if (tables && tables[0] && tables[0]->tdata.num_rows == 5
+      && tables[0]->tdata.num_cols == 2 && tables[0]->tdata.rows
+      && tables[0]->tdata.rows[4].num_cells == 2
+      && tables[0]->tdata.rows[0].style_id == 1
+      && tables[0]->tdata.rows[3].height == 10.0 && tables[0]->tdata.cols
+      && tables[0]->tdata.cols[1].width == 30.0
+      && tables[0]->fdata.num_merged_cells == 2)
+    ok ("add_table_r2018: TABLE content with 5 rows, 2 columns");
+  else
+    fail ("add_table_r2018: TABLE content");
+  if (tables && tables[0])
+    {
+      char *text = NULL;
+      double value = 0.0, height = 0.0;
+      BITCODE_BL data_type = 0, r0, r1, c0, c1;
+      int merged = 0, lines, mtexts;
+      table = tables[0];
+      if (!dwg_ent_table_get_text (table, 0, 0, &text) && text
+          && strEQc (text, "Title"))
+        ok ("add_table_r2018: text Title");
+      else
+        fail ("add_table_r2018: text %s", text ? text : "");
+      free (text);
+      if (!dwg_ent_table_get_cell_value (table, 2, 1, &data_type, &value, NULL)
+          && data_type == 2 && value == 2.25
+          && !dwg_ent_table_get_cell_text_height (table, 2, 1, &height)
+          && height == 6.0)
+        ok ("add_table_r2018: value 2.25 with text height 6");
+      else
+        fail ("add_table_r2018: value %g type %u, text height %g", value,
+              (unsigned)data_type, height);
+      if (!dwg_ent_table_is_merged_cell (table, 3, 0, &r0, &r1, &c0, &c1,
+                                         &merged)
+          && merged && r0 == 2 && r1 == 3 && c0 == 0 && c1 == 0)
+        ok ("add_table_r2018: merged cells 2-3, 0");
+      else
+        fail ("add_table_r2018: merged %d", merged);
+      {
+        Dwg_Color color;
+        BITCODE_BS alignment = 0;
+        BITCODE_BL state = 0;
+        int visible = 1;
+        if (!dwg_ent_table_get_cell_background_color (table, 1, 1, &color)
+            && color.index == 3
+            && !dwg_ent_table_get_cell_grid_visibility (table, 4, 1, 4,
+                                                        &visible)
+            && !visible
+            && !dwg_ent_table_get_cell_alignment (table, 1, 0, &alignment)
+            && alignment == 9
+            && !dwg_ent_table_get_cell_state (table, 1, 0, &state)
+            && state == 1)
+          ok ("add_table_r2018: cell format overrides and state");
+        else
+          fail ("add_table_r2018: cell background %d, bottom grid %d, "
+                "alignment %u, state %u",
+                color.index, visible, (unsigned)alignment, (unsigned)state);
+      }
+      if (table_block_entities (&dwg2, table, &lines, &mtexts, "Title")
+          && mtexts == 2 && lines > 0)
+        ok ("add_table_r2018: block with %d grid lines and 2 texts", lines);
+      else
+        fail ("add_table_r2018: block with %d grid lines and %d texts", lines,
+              mtexts);
+    }
+  if (styles && styles[0] && styles[0]->num_cellstyles == 3
+      && styles[0]->sty.id == 4)
+    ok ("add_table_r2018: TABLESTYLE with 3 cell styles");
+  else
+    fail ("add_table_r2018: TABLESTYLE cell styles");
+  free (tables);
+  free (styles);
   dwg_free (&dwg2);
   return numfailed ();
 }
@@ -9813,7 +10667,9 @@ main (int argc, char *argv[])
   error += test_names ();
   error += test_api_version ();
   error += test_duplicate_handle_r2018 ();
+  error += test_add_table_r2018 ();
   error += test_preR13_dwg_as_r2000 ();
+  error += test_add_solids_r2018 ();
 
 #ifndef DISABLE_DXF
   for (; dxf < 2; dxf++)
@@ -9830,6 +10686,8 @@ main (int argc, char *argv[])
       error += test_add (DWG_TYPE_POLYLINE_PFACE, "add_pface_2000", dxf);
       error += test_add (DWG_TYPE_SPLINE, "add_spline_2000", dxf);
       error += test_add (DWG_TYPE_INSERT, "add_insert_2000", dxf);
+      error
+          += test_add ((const Dwg_Object_Type)TEMP_XREF, "add_xref_2000", dxf);
       error += test_add (DWG_TYPE_REPEAT, "add_repeat_r210", dxf);
       error += test_add (DWG_TYPE_ENDREP, "add_endrep_r210", dxf);
       error += test_add (DWG_TYPE_MINSERT, "add_minsert_2000", dxf);
@@ -9843,6 +10701,7 @@ main (int argc, char *argv[])
       error += test_add (DWG_TYPE_DIMENSION_DIAMETER, "add_dimdia_2000", dxf);
       error += test_add (DWG_TYPE_DIMENSION_ORDINATE, "add_dimord_2000", dxf);
       error += test_add (DWG_TYPE_DIMENSION_RADIUS, "add_dimrad_2000", dxf);
+      error += test_add (DWG_TYPE_ARC_DIMENSION, "add_dimarc_2000", dxf);
       error += test_add (DWG_TYPE_DIMENSION_LINEAR, "add_dimlin_2000", dxf);
       error += test_add (DWG_TYPE_POINT, "add_point_2000", dxf);
       error += test_add (DWG_TYPE__3DFACE, "add_3dface_2000", dxf);
@@ -9863,6 +10722,8 @@ main (int argc, char *argv[])
       error += test_add (DWG_TYPE_TOLERANCE, "add_tolerance_2000", dxf);
       error += test_add (DWG_TYPE_MLINESTYLE, "add_mlstyle_2000", dxf);
       error += test_add (DWG_TYPE_MLINE, "add_mline_2000", dxf);
+      error += test_add (DWG_TYPE_MLEADERSTYLE, "add_mleaderstyle_2000", dxf);
+      error += test_add (DWG_TYPE_MULTILEADER, "add_mleader_2000", dxf);
       error += test_add (DWG_TYPE_DIMSTYLE, "add_dimstyle_2000", dxf);
       error += test_add (DWG_TYPE_UCS, "add_ucs_2000", dxf);
       // error += test_add (DWG_TYPE_VX_TABLE_RECORD, "add_vx_2000", dxf);
@@ -9870,6 +10731,9 @@ main (int argc, char *argv[])
       error += test_add (DWG_TYPE_XRECORD, "add_xrecord_2000", dxf);
       error += test_add (DWG_TYPE_VBA_PROJECT, "add_vba_2000", dxf);
       error += test_add (DWG_TYPE_LAYOUT, "add_layout_2000", dxf);
+      error += test_add (DWG_TYPE_PLOTSETTINGS, "add_plotsettings_2000", dxf);
+      error += test_add (DWG_TYPE_SECTIONOBJECT, "add_section_2000", dxf);
+      error += test_add (DWG_TYPE_MATERIAL, "add_material_2000", dxf);
 #ifdef HAVE_DWG_ADD_PDFUNDERLAY
       error += test_add (DWG_TYPE_PDFUNDERLAY, "add_pdfunderlay_2000", dxf);
       error += test_add ((const Dwg_Object_Type)TEMP_PDFDEFINITION1,
@@ -9905,19 +10769,27 @@ main (int argc, char *argv[])
       error += test_add (DWG_TYPE_ACSH_PYRAMID_CLASS, "add_pyramid_2000", dxf);
 #endif
 #ifdef HAVE_DWG_ADD_ELLIPTICAL_CONE
-      // error += test_add (TEMP_ELLIPTICAL_CONE, "add_ellcone_2000", dxf);
+      error += test_add ((const Dwg_Object_Type)TEMP_ELLIPTICAL_CONE,
+                         "add_ellcone_2000", dxf);
 #endif
 #ifdef HAVE_DWG_ADD_ELLIPTICAL_CYLINDER
-      // error += test_add (TEMP_ELLIPTICAL_CYLINDER, "add_ellcyl_2000", dxf);
+      error += test_add ((const Dwg_Object_Type)TEMP_ELLIPTICAL_CYLINDER,
+                         "add_ellcyl_2000", dxf);
 #endif
 #ifdef HAVE_DWG_ADD_EXTRUDED_SOLID
-      // error += test_add (TEMP_EXTRUDED_SOLID, "add_extsolid_2000", dxf);
+      error += test_add ((const Dwg_Object_Type)TEMP_EXTRUDED_SOLID,
+                         "add_extsolid_2000", dxf);
 #endif
 #ifdef HAVE_DWG_ADD_EXTRUDED_PATH
-      // error += test_add (TEMP_EXTRUDED_PATH, "add_extpath_2000", dxf);
+      error += test_add ((const Dwg_Object_Type)TEMP_EXTRUDED_PATH,
+                         "add_extpath_2000", dxf);
 #endif
 #ifdef HAVE_DWG_ADD_REVOLVED_SOLID
-      // error += test_add (TEMP_REVOLVED_SOLID, "add_revsolid_2000", dxf);
+      error += test_add ((const Dwg_Object_Type)TEMP_REVOLVED_SOLID,
+                         "add_revsolid_2000", dxf);
+#endif
+#ifdef HAVE_DWG_ADD_TABLESTYLE
+      error += test_add (DWG_TYPE_TABLESTYLE, "add_tablestyle_2000", dxf);
 #endif
 #ifdef HAVE_DWG_ADD_TABLE
       error += test_add (DWG_TYPE_TABLE, "add_table_2000", dxf);

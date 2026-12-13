@@ -14724,6 +14724,17 @@ EXPORT char *dwg_encrypt_SAT1 (BITCODE_BL blocksize,
    Sets _obj->_dxf_sab_converted to 1, denoting that encr_sat_data is NOT the
    encrypted acis_data anymore, rather the converted from SAB for DXF */
 EXPORT int dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj);
+/* Converts a SAT text of the geometry the add API creates to the ASM SAB of
+   r2013+ (the AcDs data). Returns 0 on success, with the malloced data. */
+EXPORT int dwg_convert_SAT_to_SAB (const char *restrict sat,
+                                   BITCODE_RC **restrict sabp,
+                                   BITCODE_BL *restrict sizep);
+/* The SAB of an ACIS entity for the r2013+ AcDs section: its SAB, or its SAT
+   v1 converted into the malloced *owned (free it), the entity unchanged. */
+EXPORT int dwg_obj_acds_sab (const Dwg_Object *restrict obj,
+                             const unsigned char **restrict data,
+                             BITCODE_BL *restrict size,
+                             unsigned char **restrict owned);
 
 
 /* The old color.index 0-256 */

@@ -716,6 +716,19 @@ DWG_ENTITY (TABLE)
 
         if (FIELD_VALUE (cell.type) == 1)
           { /* text cell */
+            // 344 is the FIELD of the text. The decoder keeps the text style
+            // override (0x10) in the same field, then the FIELD is lost.
+#if defined(IS_ENCODER) || defined(IS_DXF)
+            if (FIELD_VALUE (cell.additional_data_flag)
+                && (FIELD_VALUE (cell.cell_flag_override) & 0x10))
+              {
+                ENCODER {
+                  Dwg_Object_Ref *_field = NULL;
+                  VALUE_HANDLE (_field, field, 3, 344);
+                }
+              }
+            else
+#endif
             SUB_FIELD_HANDLE0 (cell,text_style, 3, 344);
             // TODO: <r2007 and empty style and shorter than 250, single dxf 1 line
             // else split into mult. text lines
@@ -1029,7 +1042,8 @@ DWG_ENTITY (TABLE)
 
     COMMON_ENTITY_HANDLE_DATA;
   }
-  SINCE (R_2010b)
+  // not in the DXF, as AutoCAD
+  TABLE_R2010
   {
     //... p237
     FIELD_BS (unknown_bs, 0); //default 38

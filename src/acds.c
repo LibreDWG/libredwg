@@ -257,6 +257,22 @@ handlepos_cmp (const void *a, const void *b)
 AcDs_Rec *
 acds_collect_records (const Dwg_Data *restrict dwg, unsigned *restrict pnum)
 {
+  return acds_collect_records_ex (dwg, pnum, 0);
+}
+
+void
+acds_free_records (AcDs_Rec *rec, const unsigned num)
+{
+  unsigned i;
+  for (i = 0; rec && i < num; i++)
+    free (rec[i].owned);
+  free (rec);
+}
+
+AcDs_Rec *
+acds_collect_records_ex (const Dwg_Data *restrict dwg, unsigned *restrict pnum,
+                         const int convert)
+{
   AcDs_Rec *rec;
   unsigned n = 0, i;
   const unsigned max = dwg->num_objects + dwg->acds.num_records;
@@ -271,13 +287,16 @@ acds_collect_records (const Dwg_Data *restrict dwg, unsigned *restrict pnum)
       const Dwg_Object *obj = &dwg->object[i];
       const unsigned char *data;
       BITCODE_BL size;
+      unsigned char *owned = NULL;
       if (obj->supertype == DWG_SUPERTYPE_ENTITY
-          && dwg_obj_get_sab (obj, &data, &size))
+          && (convert ? dwg_obj_acds_sab (obj, &data, &size, &owned)
+                      : dwg_obj_get_sab (obj, &data, &size)))
         {
           rec[n].handle = obj->handle.value;
           rec[n].schidx = ACDS_SCHEMA_ASM_DATA;
           rec[n].data = data;
           rec[n].size = size;
+          rec[n].owned = owned;
           n++;
         }
     }
@@ -306,7 +325,7 @@ acds_collect_records (const Dwg_Data *restrict dwg, unsigned *restrict pnum)
       unsigned k = 0;
       if (!hp)
         {
-          free (rec);
+          acds_free_records (rec, n);
           return NULL;
         }
       for (i = 0; i < n; i++)
