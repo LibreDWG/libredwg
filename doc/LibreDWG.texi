@@ -1221,6 +1221,29 @@ Thus you can access the object specific fields directly, the common fields, not 
 The DWG Document consists of 3 basic entity containers @code{ModelSpace}, @code{PaperSpace} and @code{Blocks}, plus
 @code{Tables} (@code{Layers}, @code{Linetypes}, ...), @code{Dictionaries} as generic replacements of @code{Tables} with a root Dictionary, the @code{NOD} ("Named Object Dictionary"), and more support objects and complex entity groups.
 
+The add API covers all @code{Add*} methods of the AutoCAD ActiveX/VBA object model, e.g.
+@code{dwg_add_ARC_DIMENSION} (@code{AddDimArc}), @code{dwg_add_MULTILEADER} (@code{AddMLeader}),
+@code{dwg_add_TABLE} (@code{AddTable}), @code{dwg_add_SECTIONOBJECT} (@code{AddSection}),
+@code{dwg_add_XREF} (@code{AttachExternalReference}), the 3D solids @code{dwg_add_BOX}, @code{dwg_add_CONE},
+@code{dwg_add_ELLIPTICAL_CYLINDER}, @code{dwg_add_EXTRUDED_SOLID}, @code{dwg_add_REVOLVED_SOLID}, ...,
+and the collection @code{Add} methods like @code{dwg_add_MATERIAL}, @code{dwg_add_PLOTSETTINGS} or
+@code{dwg_add_MLEADERSTYLE}. Solids carry their ACIS data as SAT, which is converted to SAB when
+writing r2013+. Table cells have getters and setters modelled after the VBA @code{Table} methods
+(@code{GetText}/@code{SetText}, @code{SetColumnWidth}, @code{MergeCells}, ...), which rebuild the
+table's anonymous @code{*T} block.
+
+@cindex dynamic blocks
+Dynamic blocks have no VBA or ObjectARX authoring API; AutoCAD creates them only in the block editor.
+LibreDWG's dynamic block functions follow the block editor commands @code{-BPARAMETER}, @code{-BACTIONTOOL}
+and @code{BVSTATE}: @code{dwg_add_BLOCKLINEARPARAMETER}, @code{dwg_add_BLOCKVISIBILITYPARAMETER} and the
+other @code{dwg_add_BLOCK*PARAMETER} functions add a parameter together with its grips to a block, and
+@code{dwg_add_BLOCKSTRETCHACTION}, @code{dwg_add_BLOCKMOVEACTION} and the other @code{dwg_add_BLOCK*ACTION}
+functions attach an action to a parameter, with its selection set of block entities. The block's
+evaluation graph, extension dictionary, purge preventer, xdata and classes are created and wired
+automatically. A plain @code{dwg_add_INSERT} of such a block is the instance at its default values;
+@code{dwg_set_INSERT_dynblock_visibility} selects another visibility state for an instance.
+Dynamic blocks need r2004 (AC1018) or newer when writing DWG.
+
 Helper functions:
 
 @deftypefn {Function} dwg_add_u8_input (Dwg_Data *restrict @var{dwg}, const char *restrict @var{u8str})
