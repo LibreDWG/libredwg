@@ -108,3 +108,44 @@ circle (0 0 30) 2.0
 draworder top
 scale "1:2" 1 2
 visualstyle "MyStyle" 10
+# dynamic blocks (BEDIT): a door with a linear parameter, its stretch and
+# move actions, and a visibility parameter with 2 states. Selection sets
+# are 0-based entity indices of the block, or param/action for the last
+# parameter/action. r2000+
+block "DynDoor"
+lwpolyline 4 ((0 0) (30 0) (30 2) (0 2))
+lwpolyline.flag = 512
+line (0 0 0) (0 30 0)
+arc (0 0 0) 30.0 0.0 90.0
+text "Door" (5 5 0) 2
+endblk
+blocklinearparameter "DynDoor" "Door Size" (0 0 0) (30 0 0) -5 2
+blocklinearparameter.valueset 8 0 0 0 3 (24 30 36)
+blockstretchaction 1 (25 -2) (35 4) 1 (0) (40 0 0)
+blockmoveaction 1 2 (3 action) (40 -5 0)
+blockvisibilityparameter "DynDoor" "Opening" (-5 15 0)
+blockvisibilityparameter.state "Open" 4 (0 1 2 3)
+blockvisibilityparameter.state "Closed" 2 (0 3)
+insert (50 0 0) "DynDoor" 1 1 1 0
+insert (100 0 0) "DynDoor" 1 1 1 0
+insert.dynblock_visibility "Closed"
+# all other parameters and actions
+block "DynAll"
+line (0 0 0) (10 0 0)
+circle (5 5 0) 2
+lwpolyline 3 ((0 0) (10 0) (10 10))
+endblk
+blockbasepointparameter "DynAll" (0 0 0)
+blockrotationparameter "DynAll" "Angle" (0 0 0) (10 0 0) 0
+blockrotateaction 2 (0 1) (12 2 0)
+blockflipparameter "DynAll" "Flip" (0 -2 0) (10 -2 0) (5 -4 0) "Not Flipped" "Flipped"
+blockflipaction 2 (0 1) (12 -2 0)
+blockalignmentparameter "DynAll" "Alignment" (0 0 0) (10 0 0) 1
+blockpointparameter "DynAll" "Position" (5 5 0) (7 7 0)
+blockmoveaction 0 1 (1) (8 8 0)
+blockxyparameter "DynAll" "Width" "Height" (0 0 0) (10 10 0) 1
+blockarrayaction 1 (1) 12 12 (14 14 0)
+blockscaleaction 1 (2) (14 0 0)
+blockpolarparameter "DynAll" "Distance" "Direction" (0 0 0) (10 10 0) -3 1
+blockpolarstretchaction (8 8) (12 12) 1 (2) 0 () (16 16 0)
+insert (150 0 0) "DynAll" 1 1 1 0

@@ -196,11 +196,13 @@ mtext must be the immediate previous command.
 
 =item B<block> "name"
 
-Starts a new block.
+Starts a new block. The following entities are added to it, until B<endblk>.
+Blocks cannot be nested.
 
 =item B<endblk>
 
-Ends the current block.
+Ends the current block. The following entities are added to the model or
+paper space again.
 
 =item B<repeat>
 
@@ -394,6 +396,86 @@ VBA DeleteColumns
 VBA StyleName property, a TABLESTYLE name in the ACAD_TABLESTYLE dictionary
 
 =back
+
+=item B<dynblock> "block"
+
+Make the block a dynamic block, as AutoCAD BEDIT. Not needed before the
+parameter commands, which do it implicitly. r2000+, AutoCAD needs r2004+
+
+The following dynamic block parameter commands (BEDIT -BPARAMETER) add a
+parameter with its grips to the block "block", which must be complete,
+i.e. after its B<endblk>. The action commands (BEDIT -BACTIONTOOL) add an
+action to the last added parameter. All need r2000+.
+
+A selection set I<refs> is a list of I<num> items in parens, each a 0-based
+index of an entity of the block of the last parameter, in the order of
+creation, or C<param> or C<action> for the last added parameter or action.
+E.g. C<3 (0 2 action)>. display_pt is where BEDIT shows the action.
+
+=over
+
+=item B<blocklinearparameter> "block" "name" (base_pt) (end_pt) label_offset num_grips
+
+A linear parameter with the property name, and num_grips 0, 1 (end grip) or 2.
+
+=item B<blocklinearparameter.valueset> flags minimum maximum increment num_values (values...)
+
+Sets the value set of the last linear parameter, flags 8 for a value list.
+E.g. C<blocklinearparameter.valueset 8 0 0 0 3 (24 30 36)>
+
+=item B<blockpolarparameter> "block" "distance_name" "angle_name" (base_pt) (end_pt) label_offset num_grips
+
+=item B<blockxyparameter> "block" "x_name" "y_name" (base_pt) (end_pt) num_grips
+
+=item B<blockrotationparameter> "block" "name" (base_pt) (end_pt) angle
+
+angle in degrees.
+
+=item B<blockflipparameter> "block" "name" (base_pt) (end_pt) (label_pt) "base_state_label" "flipped_state_label"
+
+=item B<blockalignmentparameter> "block" "name" (base_pt) (end_pt) perpendicular
+
+=item B<blockbasepointparameter> "block" (pt)
+
+=item B<blockpointparameter> "block" "name" (pt) (label_pt)
+
+=item B<blockvisibilityparameter> "block" "name" (pt)
+
+=item B<blockvisibilityparameter.state> "state_name" num (refs)
+
+Adds a visibility state (BVSTATE New) to the last visibility parameter,
+with the entities visible in it. The first state is the current one.
+
+=item B<blockvisibilityparameter.current> "state_name"
+
+Sets the current visibility state of the last visibility parameter.
+
+=item B<blockmoveaction> which_pt num (refs) (display_pt)
+
+On the base point (which_pt 0) or the end point (1) of the parameter.
+
+=item B<blockstretchaction> which_pt (frame_pt1-2d) (frame_pt2-2d) num (refs) (display_pt)
+
+=item B<blockscaleaction> num (refs) (display_pt)
+
+=item B<blockrotateaction> num (refs) (display_pt)
+
+=item B<blockflipaction> num (refs) (display_pt)
+
+=item B<blockarrayaction> num (refs) column_offset row_offset (display_pt)
+
+=item B<blockpolarstretchaction> (frame_pt1-2d) (frame_pt2-2d) num (refs) num_rotate (rotate_refs) (display_pt)
+
+=item B<insert.dynblock_visibility> "state_name"
+
+Shows the visibility state in the last B<insert> of a dynamic block:
+creates the anonymous *U representation block and the instance data, as
+AutoCAD.
+
+=back
+
+All fields of the just created parameter or action can be set via
+I<command>.I<field> = value, e.g. C<blocklinearparameter.distance_desc = "the width">.
 
 =item B<layout> viewport "name" "canonical_media_name"
 

@@ -621,6 +621,113 @@ scan_faces (unsigned num, char **pp)
     }
 }
 
+static ATTRIBUTE_NORETURN void fn_error (const char *msg);
+
+/* The BLOCK_HEADER of the block name, or exits */
+static Dwg_Object_BLOCK_HEADER *
+find_block (Dwg_Data *restrict dwg, const char *restrict name)
+{
+  BITCODE_H ref = dwg_find_tablehandle (dwg, name, "BLOCK");
+  Dwg_Object *obj = ref ? dwg_resolve_handle (dwg, ref->absolute_ref) : NULL;
+  if (!obj || obj->fixedtype != DWG_TYPE_BLOCK_HEADER)
+    {
+      LOG_ERROR ("block \"%s\" not found", name);
+      exit (1);
+    }
+  return obj->tio.object->tio.BLOCK_HEADER;
+}
+
+/* The n-th (1-based) "(" of the line p, or exits */
+static char *
+nth_paren (char *p, int n)
+{
+  for (; *p && *p != '\n'; p++)
+    if (*p == '(' && !--n)
+      return p;
+  LOG_ERROR ("Missing (...) list");
+  exit (1);
+}
+
+/* Scans the dynamic block selection set list "(ref ...)" at *pp with num
+   refs: a 0-based entity index of the block blkhdr (its AcDbBlockRepETag
+   id), or "param" or "action" for the last added parameter or action.
+   Returns the malloc'ed objects, valid until the next add, and advances
+   *pp after the list. Exits on errors. */
+static const Dwg_Object **
+scan_dynrefs (Dwg_Object_BLOCK_HEADER *blkhdr, void *param, void *action,
+              unsigned num, char **pp)
+{
+  char *p = *pp;
+  const Dwg_Object **ents;
+  int error;
+  Dwg_Object *blkobj;
+
+  p = strchr (p, '(');
+  if (!p || num > 5000 || !blkhdr)
+    fn_error ("Invalid dynamic block selection set\n");
+  p++;
+  ents = (const Dwg_Object **)calloc (num ? num : 1, sizeof (Dwg_Object *));
+  if (!ents)
+    exit (1);
+  blkobj = dwg_obj_generic_to_object (blkhdr, &error);
+  for (unsigned i = 0; i < num; i++)
+    {
+      while (*p == ' ' || *p == '\t')
+        p++;
+      if (memBEGINc (p, "param") || memBEGINc (p, "action"))
+        {
+          void *elem = *p == 'p' ? param : action;
+          if (!elem)
+            fn_error ("Missing dynamic block param or action\n");
+          ents[i] = dwg_obj_generic_to_object (elem, &error);
+          p += *p == 'p' ? 5 : 6;
+        }
+      else if (isdigit ((unsigned char)*p))
+        {
+          unsigned long idx = strtoul (p, &p, 10);
+          Dwg_Object *ent = get_first_owned_entity (blkobj);
+          for (; ent && idx; idx--)
+            ent = get_next_owned_entity (blkobj, ent);
+          if (!ent)
+            fn_error ("Invalid dynamic block entity index\n");
+          ents[i] = ent;
+        }
+      else
+        fn_error ("Invalid dynamic block selection set\n");
+    }
+  while (*p == ' ' || *p == '\t')
+    p++;
+  if (*p != ')')
+    fn_error ("Invalid dynamic block selection set count\n");
+  *pp = p + 1;
+  return ents;
+}
+
+/* Scans the list "(double ...)" with num doubles at *pp. Returns the
+   malloc'ed values. Exits on errors. */
+static double *
+scan_doubles (unsigned num, char **pp)
+{
+  char *p = strchr (*pp, '(');
+  double *values;
+  if (!p || num > 5000)
+    fn_error ("Invalid value list\n");
+  p++;
+  values = (double *)calloc (num ? num : 1, sizeof (double));
+  if (!values)
+    exit (1);
+  for (unsigned i = 0; i < num; i++)
+    {
+      char *q;
+      values[i] = strtod (p, &q);
+      if (q == p)
+        fn_error ("Invalid value list\n");
+      p = q;
+    }
+  *pp = p;
+  return values;
+}
+
 static char *
 next_line (char *restrict p, const char *restrict end)
 {
@@ -1721,6 +1828,8 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
   Dwg_Data *dwg = NULL;
   Dwg_Object *mspace = NULL;
   Dwg_Object_BLOCK_HEADER *hdr = NULL;
+  Dwg_Object_BLOCK_HEADER *prev_hdr = NULL; // the space outside the block
+  const char *prev_hdr_s = NULL;
   const char *end;
   char *p;
   Dwg_Version_Type version;
@@ -1812,9 +1921,30 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       Dwg_Object_VIEW *view;
       Dwg_Object_LAYOUT *layout;
       Dwg_Object_GROUP *group;
+      Dwg_Object_BLOCKLINEARPARAMETER *blocklinearparameter;
+      Dwg_Object_BLOCKPOLARPARAMETER *blockpolarparameter;
+      Dwg_Object_BLOCKXYPARAMETER *blockxyparameter;
+      Dwg_Object_BLOCKROTATIONPARAMETER *blockrotationparameter;
+      Dwg_Object_BLOCKFLIPPARAMETER *blockflipparameter;
+      Dwg_Object_BLOCKALIGNMENTPARAMETER *blockalignmentparameter;
+      Dwg_Object_BLOCKBASEPOINTPARAMETER *blockbasepointparameter;
+      Dwg_Object_BLOCKPOINTPARAMETER *blockpointparameter;
+      Dwg_Object_BLOCKVISIBILITYPARAMETER *blockvisibilityparameter;
+      Dwg_Object_BLOCKMOVEACTION *blockmoveaction;
+      Dwg_Object_BLOCKSTRETCHACTION *blockstretchaction;
+      Dwg_Object_BLOCKSCALEACTION *blockscaleaction;
+      Dwg_Object_BLOCKROTATEACTION *blockrotateaction;
+      Dwg_Object_BLOCKFLIPACTION *blockflipaction;
+      Dwg_Object_BLOCKARRAYACTION *blockarrayaction;
+      Dwg_Object_BLOCKPOLARSTRETCHACTION *blockpolarstretchaction;
     } u;
   } lastent_t;
   lastent_t ent, insert, dict, mtext, region, tbl;
+  // the last dynamic block, its last parameter and action
+  Dwg_Object_BLOCK_HEADER *dynblk = NULL;
+  void *dynparam = NULL, *dynaction = NULL;
+  Dwg_Object_BLOCKLINEARPARAMETER *dynlinear = NULL;
+  Dwg_Object_BLOCKVISIBILITYPARAMETER *dynvis = NULL;
   char text[120];
   char prompt[120];
   char tag[120];
@@ -2338,11 +2468,20 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
         if (strlen (text) && text[strlen (text) - 1] == '"')
           text[strlen (text) - 1] = '\0'; // strip the \"
         CHK_MISSING_BLOCK_HEADER
+        if (prev_hdr)
+          fn_error ("Nested BLOCK not allowed\n");
         if (!dwg_is_valid_name_u8 (dwg, text))
           fn_error ("Invalid BLOCK name\n");
         else
           {
-            dwg_add_BLOCK_HEADER (dwg, text);
+            Dwg_Object_BLOCK_HEADER *blk = dwg_add_BLOCK_HEADER (dwg, text);
+            if (!blk)
+              fn_error ("Invalid BLOCK\n");
+            // the following entities until endblk go into the block
+            prev_hdr = hdr;
+            prev_hdr_s = hdr_s;
+            hdr = blk;
+            hdr_s = "block";
             ent = (lastent_t){ .u.block = dwg_add_BLOCK (hdr, text),
                                .type = DWG_TYPE_BLOCK };
           }
@@ -2354,7 +2493,12 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
       else if (match_line_cmd (p, "endblk"))
       {
         LOG_TRACE ("add_ENDBLK\n");
+        if (!prev_hdr)
+          fn_error ("Missing BLOCK for ENDBLK\n");
         dwg_add_ENDBLK (hdr);
+        hdr = prev_hdr;
+        hdr_s = prev_hdr_s;
+        prev_hdr = NULL;
       }
       else
           // clang-format off
@@ -3648,6 +3792,361 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
                      q);
         }
       }
+// Dynamic blocks: parameters on the block text, the actions on the last
+// parameter.
+#define DYNBLOCK_PARAM(var, NAME, call)                                       \
+  {                                                                           \
+    if (version < R_2000)                                                     \
+      fn_error ("Invalid dynamic block <r2000\n");                            \
+    LOG_TRACE ("add_" #NAME " \"%s\"\n", text);                               \
+    dynblk = find_block (dwg, text);                                          \
+    ent = (lastent_t){ .u.var = call, .type = DWG_TYPE_##NAME };              \
+    if (!ent.u.var)                                                           \
+      fn_error ("add_" #NAME " failed\n");                                    \
+    dynparam = ent.u.var;                                                     \
+  }
+#define DYNBLOCK_ACTION_PREP(NAME)                                            \
+  if (!dynparam || !dynblk)                                                   \
+    fn_error ("Missing dynamic block parameter for " #NAME "\n");             \
+  LOG_TRACE ("add_" #NAME "\n")
+#define DYNBLOCK_DISPLAY_PT(q)                                                \
+  if (3 != SSCANF_S (q, " (%lf %lf %lf)", &pt4.x, &pt4.y, &pt4.z))             \
+  fn_error ("Missing dynamic block action display point\n")
+#define DYNBLOCK_ACTION(var, NAME, call)                                      \
+  {                                                                           \
+    ent = (lastent_t){ .u.var = call, .type = DWG_TYPE_##NAME };              \
+    free (ents);                                                              \
+    if (!ent.u.var)                                                           \
+      fn_error ("add_" #NAME " failed\n");                                    \
+    dynaction = ent.u.var;                                                    \
+  }
+      else if (1 == SSCANF_S (p, "dynblock " FMT_TBL, text SZ))
+      {
+        if (version < R_2000)
+          fn_error ("Invalid dynamic block <r2000\n");
+        LOG_TRACE ("add_dynblock \"%s\"\n", text);
+        dynblk = find_block (dwg, text);
+        if (!dwg_add_dynblock (dynblk))
+          fn_error ("add_dynblock failed\n");
+      }
+      else if (10
+               == SSCANF_S (p,
+                            "blocklinearparameter " FMT_TBL " " FMT_ANY
+                            " (%lf %lf %lf) (%lf %lf %lf) %lf %d",
+                            text SZ, prompt SZ, &pt1.x, &pt1.y, &pt1.z, &pt2.x,
+                            &pt2.y, &pt2.z, &f1, &i1))
+      {
+        DYNBLOCK_PARAM (
+            blocklinearparameter, BLOCKLINEARPARAMETER,
+            dwg_add_BLOCKLINEARPARAMETER (dynblk, prompt, &pt1, &pt2, f1, i1));
+        dynlinear = ent.u.blocklinearparameter;
+      }
+      else if (memBEGINc (p, "blocklinearparameter.valueset ")
+               && 5
+                      == SSCANF_S (p,
+                                   "blocklinearparameter.valueset %u %lf %lf "
+                                   "%lf %d",
+                                   &u, &f1, &f2, &len, &i2))
+      {
+        char *q = nth_paren (p, 1);
+        double *values = scan_doubles ((unsigned)i2, &q);
+        LOG_TRACE ("blocklinearparameter.valueset %u %f %f %f %d\n", u, f1, f2,
+                   len, i2);
+        if (!dynlinear
+            || dwg_set_BLOCKLINEARPARAMETER_valueset (
+                dynlinear, u, f1, f2, len, (unsigned)i2, values))
+          fn_error ("blocklinearparameter.valueset failed\n");
+        free (values);
+      }
+      else
+          // clang-format off
+        SET_ENT (blocklinearparameter, BLOCKLINEARPARAMETER)
+      // clang-format on
+      else if (11
+               == SSCANF_S (p,
+                            "blockpolarparameter " FMT_TBL " " FMT_ANY
+                            " " FMT_ANY " (%lf %lf %lf) (%lf %lf %lf) %lf %d",
+                            text SZ, prompt SZ, tag SZ, &pt1.x, &pt1.y, &pt1.z,
+                            &pt2.x, &pt2.y, &pt2.z, &f1, &i1))
+      {
+        DYNBLOCK_PARAM (blockpolarparameter, BLOCKPOLARPARAMETER,
+                        dwg_add_BLOCKPOLARPARAMETER (dynblk, prompt, tag, &pt1,
+                                                     &pt2, f1, i1));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockpolarparameter, BLOCKPOLARPARAMETER)
+      // clang-format on
+      else if (10
+               == SSCANF_S (p,
+                            "blockxyparameter " FMT_TBL " " FMT_ANY " " FMT_ANY
+                            " (%lf %lf %lf) (%lf %lf %lf) %d",
+                            text SZ, prompt SZ, tag SZ, &pt1.x, &pt1.y, &pt1.z,
+                            &pt2.x, &pt2.y, &pt2.z, &i1))
+      {
+        DYNBLOCK_PARAM (
+            blockxyparameter, BLOCKXYPARAMETER,
+            dwg_add_BLOCKXYPARAMETER (dynblk, prompt, tag, &pt1, &pt2, i1));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockxyparameter, BLOCKXYPARAMETER)
+      // clang-format on
+      else if (9
+               == SSCANF_S (p,
+                            "blockrotationparameter " FMT_TBL " " FMT_ANY
+                            " (%lf %lf %lf) (%lf %lf %lf) %lf",
+                            text SZ, prompt SZ, &pt1.x, &pt1.y, &pt1.z, &pt2.x,
+                            &pt2.y, &pt2.z, &f1))
+      {
+        DYNBLOCK_PARAM (blockrotationparameter, BLOCKROTATIONPARAMETER,
+                        dwg_add_BLOCKROTATIONPARAMETER (dynblk, prompt, &pt1,
+                                                        &pt2, deg2rad (f1)));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockrotationparameter, BLOCKROTATIONPARAMETER)
+      // clang-format on
+      else if (13
+               == SSCANF_S (
+                   p,
+                   "blockflipparameter " FMT_TBL " " FMT_ANY
+                   " (%lf %lf %lf) (%lf %lf %lf) (%lf %lf %lf) " FMT_ANY
+                   " " FMT_ANY,
+                   text SZ, prompt SZ, &pt1.x, &pt1.y, &pt1.z, &pt2.x, &pt2.y,
+                   &pt2.z, &pt3.x, &pt3.y, &pt3.z, tag SZ, default_text SZ))
+      {
+        DYNBLOCK_PARAM (blockflipparameter, BLOCKFLIPPARAMETER,
+                        dwg_add_BLOCKFLIPPARAMETER (dynblk, prompt, &pt1, &pt2,
+                                                    &pt3, tag, default_text));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockflipparameter, BLOCKFLIPPARAMETER)
+      // clang-format on
+      else if (9
+               == SSCANF_S (p,
+                            "blockalignmentparameter " FMT_TBL " " FMT_ANY
+                            " (%lf %lf %lf) (%lf %lf %lf) %d",
+                            text SZ, prompt SZ, &pt1.x, &pt1.y, &pt1.z, &pt2.x,
+                            &pt2.y, &pt2.z, &i1))
+      {
+        DYNBLOCK_PARAM (
+            blockalignmentparameter, BLOCKALIGNMENTPARAMETER,
+            dwg_add_BLOCKALIGNMENTPARAMETER (dynblk, prompt, &pt1, &pt2, i1));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockalignmentparameter, BLOCKALIGNMENTPARAMETER)
+      // clang-format on
+      else if (4
+               == SSCANF_S (
+                   p, "blockbasepointparameter " FMT_TBL " (%lf %lf %lf)",
+                   text SZ, &pt1.x, &pt1.y, &pt1.z))
+      {
+        DYNBLOCK_PARAM (blockbasepointparameter, BLOCKBASEPOINTPARAMETER,
+                        dwg_add_BLOCKBASEPOINTPARAMETER (dynblk, &pt1));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockbasepointparameter, BLOCKBASEPOINTPARAMETER)
+      // clang-format on
+      else if (8
+               == SSCANF_S (p,
+                            "blockpointparameter " FMT_TBL " " FMT_ANY
+                            " (%lf %lf %lf) (%lf %lf %lf)",
+                            text SZ, prompt SZ, &pt1.x, &pt1.y, &pt1.z, &pt2.x,
+                            &pt2.y, &pt2.z))
+      {
+        DYNBLOCK_PARAM (
+            blockpointparameter, BLOCKPOINTPARAMETER,
+            dwg_add_BLOCKPOINTPARAMETER (dynblk, prompt, &pt1, &pt2));
+      }
+      else
+          // clang-format off
+        SET_ENT (blockpointparameter, BLOCKPOINTPARAMETER)
+      // clang-format on
+      else if (5
+               == SSCANF_S (p,
+                            "blockvisibilityparameter " FMT_TBL " " FMT_ANY
+                            " (%lf %lf %lf)",
+                            text SZ, prompt SZ, &pt1.x, &pt1.y, &pt1.z))
+      {
+        DYNBLOCK_PARAM (
+            blockvisibilityparameter, BLOCKVISIBILITYPARAMETER,
+            dwg_add_BLOCKVISIBILITYPARAMETER (dynblk, prompt, &pt1));
+        dynvis = ent.u.blockvisibilityparameter;
+      }
+      else if (2
+               == SSCANF_S (p, "blockvisibilityparameter.state " FMT_ANY " %u",
+                            text SZ, &u))
+      {
+        // the list after the quoted state name
+        char *q = strchr (strchr (p, '"') + 1, '"') + 1;
+        const Dwg_Object **ents;
+        LOG_TRACE ("blockvisibilityparameter.state \"%s\" %u\n", text, u);
+        if (!dynvis)
+          fn_error ("Missing blockvisibilityparameter\n");
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        if (dwg_add_BLOCKVISIBILITYPARAMETER_state (dynvis, text, u, ents))
+          fn_error ("blockvisibilityparameter.state failed\n");
+        free (ents);
+      }
+      else if (1
+               == SSCANF_S (p, "blockvisibilityparameter.current " FMT_ANY,
+                            text SZ))
+      {
+        LOG_TRACE ("blockvisibilityparameter.current \"%s\"\n", text);
+        if (!dynvis || dwg_set_BLOCKVISIBILITYPARAMETER_current (dynvis, text))
+          fn_error ("blockvisibilityparameter.current failed\n");
+      }
+      else
+          // clang-format off
+        SET_ENT (blockvisibilityparameter, BLOCKVISIBILITYPARAMETER)
+      // clang-format on
+      else if (2 == SSCANF_S (p, "blockmoveaction %d %u", &i1, &u))
+      {
+        char *q = nth_paren (p, 1);
+        const Dwg_Object **ents;
+        DYNBLOCK_ACTION_PREP (BLOCKMOVEACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        DYNBLOCK_DISPLAY_PT (q);
+        DYNBLOCK_ACTION (blockmoveaction, BLOCKMOVEACTION,
+                         dwg_add_BLOCKMOVEACTION (
+                             dwg_obj_generic_to_object (dynparam, &error), i1,
+                             u, ents, &pt4))
+      }
+      else
+          // clang-format off
+        SET_ENT (blockmoveaction, BLOCKMOVEACTION)
+      // clang-format on
+      else if (6
+               == SSCANF_S (p, "blockstretchaction %d (%lf %lf) (%lf %lf) %u",
+                            &i1, &p2.x, &p2.y, &p3.x, &p3.y, &u))
+      {
+        char *q = nth_paren (p, 3);
+        const Dwg_Object **ents;
+        DYNBLOCK_ACTION_PREP (BLOCKSTRETCHACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        DYNBLOCK_DISPLAY_PT (q);
+        DYNBLOCK_ACTION (blockstretchaction, BLOCKSTRETCHACTION,
+                         dwg_add_BLOCKSTRETCHACTION (
+                             dwg_obj_generic_to_object (dynparam, &error), i1,
+                             &p2, &p3, u, ents, &pt4))
+      }
+      else
+          // clang-format off
+        SET_ENT (blockstretchaction, BLOCKSTRETCHACTION)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "blockscaleaction %u", &u))
+      {
+        char *q = nth_paren (p, 1);
+        const Dwg_Object **ents;
+        DYNBLOCK_ACTION_PREP (BLOCKSCALEACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        DYNBLOCK_DISPLAY_PT (q);
+        DYNBLOCK_ACTION (
+            blockscaleaction, BLOCKSCALEACTION,
+            dwg_add_BLOCKSCALEACTION (
+                dwg_obj_generic_to_object (dynparam, &error), u, ents, &pt4))
+      }
+      else
+          // clang-format off
+        SET_ENT (blockscaleaction, BLOCKSCALEACTION)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "blockrotateaction %u", &u))
+      {
+        char *q = nth_paren (p, 1);
+        const Dwg_Object **ents;
+        DYNBLOCK_ACTION_PREP (BLOCKROTATEACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        DYNBLOCK_DISPLAY_PT (q);
+        DYNBLOCK_ACTION (
+            blockrotateaction, BLOCKROTATEACTION,
+            dwg_add_BLOCKROTATEACTION (
+                dwg_obj_generic_to_object (dynparam, &error), u, ents, &pt4))
+      }
+      else
+          // clang-format off
+        SET_ENT (blockrotateaction, BLOCKROTATEACTION)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "blockflipaction %u", &u))
+      {
+        char *q = nth_paren (p, 1);
+        const Dwg_Object **ents;
+        DYNBLOCK_ACTION_PREP (BLOCKFLIPACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        DYNBLOCK_DISPLAY_PT (q);
+        DYNBLOCK_ACTION (
+            blockflipaction, BLOCKFLIPACTION,
+            dwg_add_BLOCKFLIPACTION (
+                dwg_obj_generic_to_object (dynparam, &error), u, ents, &pt4))
+      }
+      else
+          // clang-format off
+        SET_ENT (blockflipaction, BLOCKFLIPACTION)
+      // clang-format on
+      else if (1 == SSCANF_S (p, "blockarrayaction %u", &u))
+      {
+        char *q = nth_paren (p, 1);
+        const Dwg_Object **ents;
+        DYNBLOCK_ACTION_PREP (BLOCKARRAYACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        if (2 != SSCANF_S (q, " %lf %lf", &f1, &f2))
+          fn_error ("Missing blockarrayaction offsets\n");
+        q = nth_paren (q, 1);
+        DYNBLOCK_DISPLAY_PT (q);
+        DYNBLOCK_ACTION (blockarrayaction, BLOCKARRAYACTION,
+                         dwg_add_BLOCKARRAYACTION (
+                             dwg_obj_generic_to_object (dynparam, &error), u,
+                             ents, f1, f2, &pt4))
+      }
+      else
+          // clang-format off
+        SET_ENT (blockarrayaction, BLOCKARRAYACTION)
+      // clang-format on
+      else if (5
+               == SSCANF_S (p,
+                            "blockpolarstretchaction (%lf %lf) (%lf %lf) %u",
+                            &p2.x, &p2.y, &p3.x, &p3.y, &u))
+      {
+        char *q = nth_paren (p, 3);
+        const Dwg_Object **ents, **rents;
+        unsigned nrot = 0;
+        DYNBLOCK_ACTION_PREP (BLOCKPOLARSTRETCHACTION);
+        ents = scan_dynrefs (dynblk, dynparam, dynaction, u, &q);
+        if (1 != SSCANF_S (q, " %u", &nrot))
+          fn_error ("Missing blockpolarstretchaction rotate set\n");
+        rents = scan_dynrefs (dynblk, dynparam, dynaction, nrot, &q);
+        DYNBLOCK_DISPLAY_PT (q);
+        ent = (lastent_t){ .u.blockpolarstretchaction
+                           = dwg_add_BLOCKPOLARSTRETCHACTION (
+                               dwg_obj_generic_to_object (dynparam, &error),
+                               &p2, &p3, u, ents, nrot, rents, &pt4),
+                           .type = DWG_TYPE_BLOCKPOLARSTRETCHACTION };
+        free (rents);
+        free (ents);
+        if (!ent.u.blockpolarstretchaction)
+          fn_error ("add_BLOCKPOLARSTRETCHACTION failed\n");
+        dynaction = ent.u.blockpolarstretchaction;
+      }
+      else
+          // clang-format off
+        SET_ENT (blockpolarstretchaction, BLOCKPOLARSTRETCHACTION)
+      // clang-format on
+      else if (1
+               == SSCANF_S (p, "insert.dynblock_visibility " FMT_ANY, text SZ))
+      {
+        LOG_TRACE ("insert.dynblock_visibility \"%s\"\n", text);
+        if (insert.type != DWG_TYPE_INSERT || !insert.u.insert)
+          fn_error ("Missing insert for insert.dynblock_visibility\n");
+        if (dwg_set_INSERT_dynblock_visibility (insert.u.insert, text))
+          fn_error ("insert.dynblock_visibility failed\n");
+      }
+#undef DYNBLOCK_PARAM
+#undef DYNBLOCK_ACTION_PREP
+#undef DYNBLOCK_DISPLAY_PT
+#undef DYNBLOCK_ACTION
       else if (1 == SSCANF_S (p, "layer " FMT_TBL, text SZ))
       {
         LOG_TRACE ("add_LAYER \"%s\"\n", text);
