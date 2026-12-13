@@ -7375,13 +7375,13 @@ DWG_OBJECT_END
 DWG_OBJECT (BLOCKPOLARPARAMETER)
   AcDbBlock2PtParameter_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbBlockPolarParameter);
-  FIELD_T (angle_name, 305);
-  FIELD_T (angle_desc, 306);
-  FIELD_T (distance_name, 307);
-  FIELD_T (distance_desc, 308);
+  FIELD_T (distance_name, 305);
+  FIELD_T (distance_desc, 306);
+  FIELD_T (angle_name, 307);
+  FIELD_T (angle_desc, 308);
   FIELD_BD (offset, 140);
-  AcDbBlockParamValueSet_fields (angle_value_set,96,142,175,410);
-  AcDbBlockParamValueSet_fields (distance_value_set,97,146,176,309);
+  AcDbBlockParamValueSet_fields (distance_value_set,96,141,175,309);
+  AcDbBlockParamValueSet_fields (angle_value_set,97,145,176,410);
   //FIELD_3BD (base_angle_pt, 0);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END

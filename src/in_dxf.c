@@ -14796,8 +14796,8 @@ add_AcDbBlockParamValueSet (Dwg_Object *restrict obj,
     { 96, 141, 175, 307 }, // 2 BLOCKROTATIONPARAMETER.angle_value_set
     { 97, 146, 176, 309 }, // 3 BLOCKXYPARAMETER.y_value_set
     { 96, 142, 175, 410 }, // 4 BLOCKXYPARAMETER.x_value_set
-    { 96, 142, 175, 410 }, // 5 BLOCKPOLARPARAMETER.angle_value_set
-    { 97, 146, 176, 309 }, // 6 BLOCKPOLARPARAMETER.distance_value_set
+    { 97, 145, 176, 410 }, // 5 BLOCKPOLARPARAMETER.angle_value_set
+    { 96, 141, 175, 309 }, // 6 BLOCKPOLARPARAMETER.distance_value_set
   };
   const t_codes *code
       = &codes
