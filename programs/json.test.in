@@ -53,8 +53,8 @@ if [ -n "$HAVE_ODA" ]; then
 fi
 XVFB_RUN="@XVFB_RUN@"
 if [ -n "$XVFB_RUN" ]; then
-    ODAFileConverter="$XVFB_RUN $ODAFileConverter"
-    baseFileConverter="@XVFB_RUN@ $baseFileConverter"
+    ODAFileConverter="$XVFB_RUN -a $ODAFileConverter"
+    baseFileConverter="@XVFB_RUN@ -a $baseFileConverter"
 fi
 
 for d in $TODO $DATA; do
