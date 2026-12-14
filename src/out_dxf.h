@@ -36,6 +36,10 @@ const char *dxf_codepage (BITCODE_RS code, Dwg_Data *dwg) RETURNS_NONNULL;
 int dxf_is_sorted_INSERT (const Dwg_Object *restrict obj);
 int dxf_is_sorted_POLYLINE (const Dwg_Object *restrict obj);
 int dxf_validate_DICTIONARY (Dwg_Object *obj);
+/* The objects not written, as the parts of a multi-line attribute */
+bool dxf_skipped (const BITCODE_RLL absref);
+void dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg);
+void dxf_skip_free (void);
 int dxf_is_paperspace (const Dwg_Object *restrict obj);
 bool dxf_has_STYLE_eed (Bit_Chain *restrict dat,
                         const Dwg_Object_Object *restrict obj);

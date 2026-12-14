@@ -2427,9 +2427,13 @@ DWG_ENTITY (VIEWPORT)
     Dwg_Object *vp_block = NULL;
     if (_ent->ownerhandle)
       vp_block = _ent->ownerhandle->obj;
-    else if (_ent->entmode == 1
-             && dwg->header_vars.BLOCK_RECORD_PSPACE)
-      vp_block = dwg->header_vars.BLOCK_RECORD_PSPACE->obj;
+    else if (_ent->entmode == 1)
+      {
+        // the BLOCK_CONTROL paper space, as group 330 (GH #1681)
+        const Dwg_Object_Ref *ps = dwg_paper_space_ref ((Dwg_Data *)dwg);
+        if (ps)
+          vp_block = ps->obj;
+      }
     else if (_ent->entmode == 2 && dwg->header_vars.BLOCK_RECORD_MSPACE)
       vp_block = dwg->header_vars.BLOCK_RECORD_MSPACE->obj;
     if (!vp_block || dxf_block_is_layout (dwg, vp_block))

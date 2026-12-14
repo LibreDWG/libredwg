@@ -1005,7 +1005,8 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 #define XDICOBJHANDLE(code)
 #define ENT_XDICOBJHANDLE(code)                                               \
   if (dat->version >= R_13b1 && obj->tio.entity->xdicobjhandle                \
-      && obj->tio.entity->xdicobjhandle->absolute_ref)                        \
+      && obj->tio.entity->xdicobjhandle->absolute_ref                         \
+      && !dxf_skipped (obj->tio.entity->xdicobjhandle->absolute_ref))         \
     {                                                                         \
       VALUE_TEXT ("{ACAD_XDICTIONARY", 102);                                  \
       VALUE_HANDLE (obj->tio.entity->xdicobjhandle, xdicobjhandle, code,      \
@@ -1204,6 +1205,8 @@ dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
                   obj->handle.value);                                         \
         return DWG_ERR_INVALIDTYPE;                                           \
       }                                                                       \
+    if (dxf_skipped (obj->handle.value))                                      \
+      return 0;                                                               \
     if (strEQc (#token, "GEOPOSITIONMARKER"))                                 \
       RECORD (POSITIONMARKER)                                                 \
     else if (dat->version < R_13b1 && strlen (#token) == 10                   \
@@ -1282,6 +1285,8 @@ dwg_dxfb_TABLECONTENT (Bit_Chain *restrict dat, const Dwg_Object *restrict obj)
                   obj->handle.value);                                         \
         return DWG_ERR_INVALIDTYPE;                                           \
       }                                                                       \
+    if (dxf_skipped (obj->handle.value))                                      \
+      return 0;                                                               \
     PRE (R_14)                                                                \
     {                                                                         \
       if (obj->fixedtype == DWG_TYPE_PLACEHOLDER)                             \
@@ -3362,6 +3367,7 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   error = upgrade_REPEAT (dwg, dat, &repeat_blocks);
   if (error)
     return error;
+  dxf_upgrade_MLATT (dat, dwg);
   // the pre-R13 output walks BLOCK_HEADER.entities, and has no LWPOLYLINE
   // and MTEXT
   preR13_skipped = 0;
@@ -3451,9 +3457,10 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (preR13_skipped)
     LOG_WARN ("%u entities skipped, which a pre-R13 DXF does not have",
               preR13_skipped);
-
+  dxf_skip_free ();
   return 0;
 fail:
+  dxf_skip_free ();
   return 1;
 }
 

@@ -415,8 +415,16 @@ if cp "$DATADIR/example_2000.dwg" "$dwg" && chmod u+w "$dwg" \
    && printf '\214\373' | dd of="$dwg" bs=1 seek=25163 conv=notrunc 2>/dev/null
 then
     $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
-    got="$(pspace_flags "$tgt" | grep VIEWPORT)"
-    if [ "$got" = "VIEWPORT 67=1" ]
+    # GH #1704: the 68/69 of the VIEWPORT counted in its *Paper_Space block
+    got="$(pspace_flags "$tgt" | grep VIEWPORT)
+$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { e = $0 }
+        e == "VIEWPORT" && (code == 68 || code == 69) { print code, $0 }' "$tgt")"
+    if [ "$got" = "VIEWPORT 67=1
+68 1
+69 1
+68 1
+69 1" ]
     then
         echo "$tgt" pspace ok
     else
@@ -453,6 +461,20 @@ ATTRIB 1 alpha\\Pbeta\\Pgamma"
         echo "$tgt" mlatt fail: "$got"
         i=$((i+1))
         echo "got=$got" >"$log"
+    fi
+    # GH #1704: and in a binary DXF, without the XRECORDs and further lines
+    tgt="../mlatt_2018.dxfb"
+    log="mlatt_2018.dxfb.log"
+    rm "./$log" 2>/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -b --as r2018 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+    if [ -s "$tgt" ] && ! grep -a -q 'ACAD_MLATT\|ACAD_XREC_ROUNDTRIP\|TAG_00' "$tgt" \
+       && [ "$(grep -a -c 'second line' "$tgt")" = 2 ]
+    then
+        echo "$tgt" mlatt ok
+    else
+        echo "$tgt" mlatt fail
+        i=$((i+1))
+        echo "fail" >"$log"
     fi
 fi
 
