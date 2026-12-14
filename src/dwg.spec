@@ -3039,8 +3039,6 @@ DWG_ENTITY (MTEXT)
     FIELD_B (is_not_annotative, 0);
     if (FIELD_VALUE (is_not_annotative)
 #ifdef IS_DXF
-        // AutoCAD writes the DXF embedded object only for MTEXT with
-        // columns, and AUDIT reports any other MTEXT that has one.
         && FIELD_VALUE (column_type) > 0 && FIELD_VALUE (column_type) <= 2
 #endif
     )
@@ -3054,7 +3052,6 @@ DWG_ENTITY (MTEXT)
         // redundant fields
         FIELD_BL (ignore_attachment, 0); // not in DXF. prev as BS
         DXF {
-          // as AutoCAD: 10 the x axis, 11 the insertion point
           FIELD_3BD (x_axis_dir, 10);
           FIELD_3BD (ins_pt, 11);
         } else {
@@ -3090,8 +3087,6 @@ DWG_ENTITY (MTEXT)
             if (!FIELD_VALUE (auto_height) && FIELD_VALUE (column_type) == 2)
               {
 #ifdef IS_DXF
-                // AutoCAD writes 0.0 for the negative heights it stores
-                // (known for single columns: -extents_height or similar)
                 if (_obj->column_heights)
                   for (vcount = 0; vcount < _obj->num_column_heights; vcount++)
                     {
