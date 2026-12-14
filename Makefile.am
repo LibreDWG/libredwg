@@ -409,7 +409,7 @@ $(BUILT_SOURCES):
 
 CLEANFILES = check-dwg.log check-dwg-valgrind.log check-dxf.log \
              check-dwg.log~ check-dwg-valgrind.log~ check-dxf.log~ \
-	     *_20*.dxf *_r1*.dxf example_*.dxf.log
+	     *_20*.dxf *_20*.dxfb *_r1*.dxf example_*.dxf.log
 if ENABLE_GCOV
 CLEANFILES += codecov_io.sh *.gcov
 endif

@@ -65,7 +65,7 @@ dxf_skip_cmp (const void *a, const void *b)
   const BITCODE_RLL y = *(const BITCODE_RLL *)b;
   return x < y ? -1 : x > y ? 1 : 0;
 }
-static bool
+bool
 dxf_skipped (const BITCODE_RLL absref)
 {
   return dxf_num_skip && absref
@@ -5144,6 +5144,36 @@ dxf_resbuf_T (const Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb)
   return bit_TV_to_T (rb->value.str.u.data, dwg->header.codepage);
 }
 
+/* Appends the string of rb to s, frees s. A text over 250 chars comes as
+   group 3 chunks, and the rest as group 1. */
+static BITCODE_T
+dxf_resbuf_append_T (const Dwg_Data *restrict dwg, BITCODE_T s,
+                     const Dwg_Resbuf *restrict rb)
+{
+  BITCODE_T add = dxf_resbuf_T (dwg, rb);
+  BITCODE_T r = NULL;
+  char *u1, *u2, *u;
+  if (!s || !add)
+    return s ? s : add;
+  u1 = bit_T_to_utf8 (s);
+  u2 = bit_T_to_utf8 (add);
+  if (u1 && u2
+      && (u = (char *)malloc (strlen (u1) + strlen (u2) + 1)))
+    {
+      strcpy (u, u1);
+      strcat (u, u2);
+      r = bit_utf8_to_T (u);
+      free (u);
+    }
+  bit_free_T_utf8 (u1, s);
+  bit_free_T_utf8 (u2, add);
+  free (add);
+  if (!r)
+    return s;
+  free (s);
+  return r;
+}
+
 /* Since r2018 an ATTRIB or ATTDEF can have multiple lines, with an embedded
    MTEXT. Saved to an earlier version AutoCAD writes the first line as single
    line attribute with the tag TAG_001, each further line as one more
@@ -5165,7 +5195,7 @@ dxf_resbuf_T (const Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb)
     const Dwg_Resbuf *rb;                                                     \
     int n70 = 0, n10 = 0, n40 = 0, n71 = 0;                                   \
     BITCODE_RC mtext_type = 0;                                                \
-    BITCODE_T tag = NULL, text = NULL;                                        \
+    BITCODE_T tag = NULL, text = NULL, chunks = NULL;                         \
     Dwg_AcDbMTextObjectEmbedded *m;                                           \
     double dy;                                                                \
                                                                               \
@@ -5190,6 +5220,8 @@ dxf_resbuf_T (const Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb)
           mtext_type = (BITCODE_RC)rb->value.i16;                             \
         else if (rb->type == 2 && !tag)                                       \
           tag = dxf_resbuf_T (dwg, rb);                                       \
+        else if (rb->type == 3 && tag && !text)                               \
+          chunks = dxf_resbuf_append_T (dwg, chunks, rb);                     \
         else if (rb->type == 1 && tag && !text                                \
                  && !(rb->value.str.is_tu                                     \
                           ? bit_eq_TU ("Embedded Object",                     \
@@ -5197,8 +5229,12 @@ dxf_resbuf_T (const Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb)
                           : rb->value.str.u.data                              \
                                 && !strcmp (rb->value.str.u.data,             \
                                             "Embedded Object")))              \
-          text = dxf_resbuf_T (dwg, rb);                                      \
+          {                                                                   \
+            text = dxf_resbuf_append_T (dwg, chunks, rb);                     \
+            chunks = NULL;                                                    \
+          }                                                                   \
       }                                                                       \
+    free (chunks);                                                            \
     if (mtext_type < 2 || !tag || !text)                                      \
       {                                                                       \
         free (tag);                                                           \
@@ -5301,12 +5337,18 @@ dxf_resbuf_T (const Dwg_Data *restrict dwg, const Dwg_Resbuf *restrict rb)
 UPGRADE_MLATT (ATTRIB, text_value)
 UPGRADE_MLATT (ATTDEF, default_value)
 
-static void
-dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
+void
+dxf_skip_free (void)
 {
   free (dxf_skip);
   dxf_skip = NULL;
   dxf_num_skip = 0;
+}
+
+void
+dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
+{
+  dxf_skip_free ();
   if (dat->version < R_2018 || dat->from_version >= R_2018
       || dat->from_version < R_2000)
     return;
@@ -5631,14 +5673,10 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   if (preR13_skipped)
     LOG_WARN ("%u entities skipped, which a pre-R13 DXF does not have",
               preR13_skipped);
-  free (dxf_skip);
-  dxf_skip = NULL;
-  dxf_num_skip = 0;
+  dxf_skip_free ();
   return 0;
 fail:
-  free (dxf_skip);
-  dxf_skip = NULL;
-  dxf_num_skip = 0;
+  dxf_skip_free ();
   return 1;
 }
 AFL_GCC_POP
