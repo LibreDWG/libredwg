@@ -76,8 +76,8 @@ help (void)
       "                r12, r14, r2000, r2004, r2007, r2010, r2013, r2018\n");
   printf ("              Experimental versions:\n");
   printf ("                r9, r10, r11\n");
-  printf ("  -m, --minimal             only $ACADVER, HANDSEED and "
-          "ENTITIES\n");
+  printf ("  -m, --minimal             only $ACADVER, HANDSEED, the needed "
+          "TABLES and ENTITIES\n");
   printf ("  -b, --binary              save as binary DXB\n");
   printf ("  -y, --overwrite           overwrite existing regular files,\n"
           "                            never symlinks\n");
@@ -94,7 +94,8 @@ help (void)
       "                r12, r14, r2000, r2004, r2007, r2010, r2013, r2018\n");
   printf ("              Experimental versions:\n");
   printf ("                r9, r10, r11\n");
-  printf ("  -m          minimal, only $ACADVER, HANDSEED and ENTITIES\n");
+  printf ("  -m          minimal, only $ACADVER, HANDSEED, the needed TABLES "
+          "and ENTITIES\n");
   printf ("  -b          save as binary DXF\n");
   printf ("  -y          overwrite existing regular files, never symlinks\n");
   printf ("  -o dwgfile  optional, only valid with one single DWGFILE\n");

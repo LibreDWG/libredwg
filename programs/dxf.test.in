@@ -512,6 +512,41 @@ do
     rm "./$log" 2>/dev/null
     check_roundtrip
 done
+
+# ODA must accept a --minimal DXF, ASCII and binary: a r13+ one needs some
+# TABLES. HAVE_ODA is an automake conditional, never substituted.
+# shellcheck disable=2157
+if [ -n "@ODAFILECONVERTER@" ]; then
+    for year in r12 r13 r14 2000 2004 2007 2010 2013 2018
+    do
+      for b in "" b
+      do
+        case $year in
+            r12) dwg="$DATADIR/example_2000.dwg"; as="--as r12" ;;
+            *)   dwg="$DATADIR/example_${year}.dwg"; as= ;;
+        esac
+        base="example_min${b}_${year}"
+        [ -f "$dwg" ] || continue
+        # shellcheck disable=SC2086
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -m ${b:+-b} $as -o "../$base.dxf" \
+                  "$dwg" 2>/dev/null >/dev/null
+        rm -f "$base.dwg" "$base.dwg.err"
+        convert_year_dwg
+        # shellcheck disable=SC2086,SC2154
+        timeout 30 $ODAFileConverter .. . "ACAD$r" DWG 0 1 "$base.dxf" \
+                $ODAFileConverter_geometry >"$base.oda.log" 2>&1 </dev/null
+        if [ -f "$base.dwg" ] && [ ! -s "$base.dwg.err" ]; then
+            echo "../$base.dxf minimal ODA ok"
+        else
+            echo "../$base.dxf minimal ODA fail"
+            test -f "$base.dwg.err" && cat "$base.dwg.err"
+            tail -5 "$base.oda.log"
+            i=$((i+1))
+        fi
+        rm -f "$base.dwg" "$base.dwg.err" "$base.oda.log"
+      done
+    done
+fi
 # FIXME
 #for d in r11/ACEB10 r11/entities-2d r10/entities r9/entities r2.10/entities r2.6/entities
 #do

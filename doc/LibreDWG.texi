@@ -1338,7 +1338,9 @@ files still (~5% failure rate).
 
 Options: @code{--minimal} (see @code{dwg2dxf} or @code{dwgread}) creates
 only a short header with a ACADVER and HANDSEED element, and the
-entities, without any subclass markers, reactors or handles.
+entities. Since r13 it also writes the LTYPE, LAYER, STYLE, DIMSTYLE and
+BLOCK_RECORD tables the entities refer to, without which ODA rejects the
+DXF.
 
 Support for the different r1.x DXF format is not planned.
 

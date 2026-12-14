@@ -4378,9 +4378,12 @@ dxf_classes_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 // r10: VPORT, LTYPE, LAYER, STYLE, VIEW, UCS
 // r11: VPORT, LTYPE, LAYER, STYLE, VIEW, UCS, APPID, DIMSTYLE
 // >=r13: VPORT, LTYPE, LAYER, STYLE, VIEW, UCS, APPID, DIMSTYLE, BLOCK_RECORD
+// minimal: only LTYPE, LAYER, STYLE, DIMSTYLE and BLOCK_RECORD, which the
+// entities refer to. Without them ODA rejects a r13+ DXF.
 static int
 dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
+  const int minimal = dwg->opts & DWG_OPTS_MINIMAL;
   int error = 0;
   unsigned int i;
   BITCODE_BL vcount;
@@ -4389,7 +4392,8 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   SECTION (TABLES);
   SINCE (R_9c1)
   {
-    Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_VPORT_CONTROL);
+    Dwg_Object *ctrl
+        = minimal ? NULL : dwg_get_first_object (dwg, DWG_TYPE_VPORT_CONTROL);
     if (ctrl && ctrl->tio.object && ctrl->tio.object->tio.VPORT_CONTROL)
       {
         Dwg_Object_VPORT_CONTROL *_ctrl = ctrl->tio.object->tio.VPORT_CONTROL;
@@ -4539,7 +4543,8 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       }
   }
   {
-    Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_VIEW_CONTROL);
+    Dwg_Object *ctrl
+        = minimal ? NULL : dwg_get_first_object (dwg, DWG_TYPE_VIEW_CONTROL);
     if (ctrl && ctrl->tio.object && ctrl->tio.object->tio.VIEW_CONTROL)
       {
         Dwg_Object_VIEW_CONTROL *_ctrl = ctrl->tio.object->tio.VIEW_CONTROL;
@@ -4564,7 +4569,8 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   }
   SINCE (R_9c1)
   {
-    Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_UCS_CONTROL);
+    Dwg_Object *ctrl
+        = minimal ? NULL : dwg_get_first_object (dwg, DWG_TYPE_UCS_CONTROL);
     if (ctrl && ctrl->tio.object && ctrl->tio.object->tio.UCS_CONTROL)
       {
         Dwg_Object_UCS_CONTROL *_ctrl = ctrl->tio.object->tio.UCS_CONTROL;
@@ -4591,7 +4597,8 @@ dxf_tables_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   }
   SINCE (R_11b1)
   {
-    Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_APPID_CONTROL);
+    Dwg_Object *ctrl
+        = minimal ? NULL : dwg_get_first_object (dwg, DWG_TYPE_APPID_CONTROL);
     if (ctrl && ctrl->tio.object && ctrl->tio.object->tio.APPID_CONTROL)
       {
         Dwg_Object_APPID_CONTROL *_ctrl = ctrl->tio.object->tio.APPID_CONTROL;
@@ -5572,9 +5579,15 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 
   // A minimal header requires only $ACADVER, $HANDSEED, and then ENTITIES
   // see https://pythonhosted.org/ezdxf/dxfinternals/filestructure.html
+  // But a r13+ DXF needs the TABLES the entities refer to.
   dxf_header_write (dat, dwg);
 
-  if (!minimal || repeat_blocks)
+  if (minimal && !repeat_blocks && dat->version >= R_13b1)
+    {
+      if (dxf_tables_write (dat, dwg) >= DWG_ERR_CRITICAL)
+        goto fail;
+    }
+  else if (!minimal || repeat_blocks)
     {
       // if downgraded to r13, but we still have classes, keep the
       // classes. No CLASSES before r13.

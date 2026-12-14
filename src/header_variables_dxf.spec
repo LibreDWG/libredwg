@@ -23,7 +23,9 @@
   HEADER_VALUE_TEXT (ACADVER, 1, dwg_version_codes (dwg->header.version));
 
   if (minimal) {
-    HEADER_VALUE (HANDSEED, RL, 5, _obj->HANDSEED->handleref.value);
+    SINCE (R_10) {
+      FIELD_DATAHANDLE (HANDSEED, 0, 5);
+    }
     ENDSEC ();
     return 0;
   }
