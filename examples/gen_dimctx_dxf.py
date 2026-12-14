@@ -15,7 +15,8 @@ Generates test/test-data/2018/*dimobjectcontextdata.dxf:
   dwg2dxf -y -o base.dxf base.dwg
   for t in ANGDIM DMDIM ORDDIM RADIM RADIMLG; do
     t1=$(echo $t | tr A-Z a-z)
-    gen_dimctx_dxf.py base.dxf ${t1}objectcontextdata.dxf \\
+    gen_dimctx_dxf.py base.dxf full.dxf ACDB_${t}OBJECTCONTEXTDATA_CLASS
+    reduce_dxf.py full.dxf ${t1}objectcontextdata.dxf \\
       ACDB_${t}OBJECTCONTEXTDATA_CLASS
   done
 

@@ -11,9 +11,11 @@ Generates test/test-data/2018/{object_ptr,partial_viewing_index}.dxf:
   EOD
   dwgadd -o base.dwg base.dwgadd
   dwg2dxf -y -o base.dxf base.dwg
-  gen_partial_viewing_dxf.py base.dxf object_ptr.dxf OBJECT_PTR
-  gen_partial_viewing_dxf.py base.dxf partial_viewing_index.dxf \\
-    PARTIAL_VIEWING_INDEX
+  for t in OBJECT_PTR PARTIAL_VIEWING_INDEX; do
+    t1=$(echo $t | tr A-Z a-z)
+    gen_partial_viewing_dxf.py base.dxf full.dxf $t
+    reduce_dxf.py full.dxf $t1.dxf $t
+  done
 
 The OBJECT_PTR (CAseDLPNTableRecord of ASE) has no fields. The
 PARTIAL_VIEWING_INDEX has no DXF form: ODA writes it as an
