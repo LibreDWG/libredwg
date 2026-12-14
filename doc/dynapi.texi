@@ -32046,6 +32046,8 @@ B,	DXF 290
 H,	DXF 340
 @item dimension
 Dwg_OCD_Dimension
+@item first_arc_pt
+3BD,	DXF 11
 @item ovr_center
 3BD,	DXF 12
 @item jog_point

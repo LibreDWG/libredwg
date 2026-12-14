@@ -64441,6 +64441,14 @@ static int test_RADIMLGOBJECTCONTEXTDATA (const Dwg_Object *obj)
         fail ("RADIMLGOBJECTCONTEXTDATA.dimension [Dwg_OCD_Dimension]");
   }
   {
+    BITCODE_3BD first_arc_pt;
+    if (dwg_dynapi_entity_value (radimlgobjectcontextdata, "RADIMLGOBJECTCONTEXTDATA", "first_arc_pt", &first_arc_pt, NULL)
+        && !memcmp (&first_arc_pt, &radimlgobjectcontextdata->first_arc_pt, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("RADIMLGOBJECTCONTEXTDATA.first_arc_pt [3BD]");
+  }
+  {
     BITCODE_B is_default;
     if (dwg_dynapi_entity_value (radimlgobjectcontextdata, "RADIMLGOBJECTCONTEXTDATA", "is_default", &is_default, NULL)
         && is_default == radimlgobjectcontextdata->is_default)

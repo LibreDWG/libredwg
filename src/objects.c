@@ -8300,7 +8300,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1662 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11557,         "ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMLGOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11557,         "ACDB_RADIMLGOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_RADIMLGOBJECTCONTEXTDATA,	0,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 1390 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11561, "AEC_STAIR_WINDER_TYPE_SINGLE_POINT",  DWG_TYPE_AEC_STAIR_WINDER_TYPE_SINGLE_POINT,	0,	UNSTABLE},

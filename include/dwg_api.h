@@ -1834,6 +1834,7 @@ extern "C"
   typedef struct _dwg_object_POINTCLOUDDEF_REACTOR		dwg_obj_pointclouddef_reactor;
   typedef struct _dwg_object_POINTCLOUDDEF_REACTOR_EX		dwg_obj_pointclouddef_reactor_ex;
   typedef struct _dwg_object_PROXY_OBJECT		dwg_obj_proxy_object;
+  typedef struct _dwg_object_RADIMLGOBJECTCONTEXTDATA		dwg_obj_radimlgobjectcontextdata;
   typedef struct _dwg_object_RADIMOBJECTCONTEXTDATA		dwg_obj_radimobjectcontextdata;
   typedef struct _dwg_object_RAPIDRTRENDERSETTINGS		dwg_obj_rapidrtrendersettings;
   typedef struct _dwg_object_REDIRECTIONSSTREAM		dwg_obj_redirectionsstream;
@@ -2218,7 +2219,6 @@ extern "C"
   typedef struct _dwg_object_MOTIONPATH		dwg_obj_motionpath;
   typedef struct _dwg_object_NAVISWORKSMODELDEF		dwg_obj_navisworksmodeldef;
   typedef struct _dwg_object_POINTPATH		dwg_obj_pointpath;
-  typedef struct _dwg_object_RADIMLGOBJECTCONTEXTDATA		dwg_obj_radimlgobjectcontextdata;
   typedef struct _dwg_object_SMARTCENTERACTIONBODY		dwg_obj_smartcenteractionbody;
   typedef struct _dwg_object_SMARTCENTERACTIONBODYBASE		dwg_obj_smartcenteractionbodybase;
   typedef struct _dwg_object_SUNSTUDY		dwg_obj_sunstudy;
@@ -3647,6 +3647,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_pointclouddef_reactor, POINTCLOUDDEF_REACTOR);
   dwg_get_OBJECT_DECL (obj_pointclouddef_reactor_ex, POINTCLOUDDEF_REACTOR_EX);
   dwg_get_OBJECT_DECL (obj_proxy_object, PROXY_OBJECT);
+  dwg_get_OBJECT_DECL (obj_radimlgobjectcontextdata, RADIMLGOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_radimobjectcontextdata, RADIMOBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_rapidrtrendersettings, RAPIDRTRENDERSETTINGS);
   dwg_get_OBJECT_DECL (obj_redirectionsstream, REDIRECTIONSSTREAM);
@@ -4031,7 +4032,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_motionpath, MOTIONPATH);
     dwg_get_OBJECT_DECL (obj_navisworksmodeldef, NAVISWORKSMODELDEF);
     dwg_get_OBJECT_DECL (obj_pointpath, POINTPATH);
-    dwg_get_OBJECT_DECL (obj_radimlgobjectcontextdata, RADIMLGOBJECTCONTEXTDATA);
     dwg_get_OBJECT_DECL (obj_smartcenteractionbody, SMARTCENTERACTIONBODY);
     dwg_get_OBJECT_DECL (obj_smartcenteractionbodybase, SMARTCENTERACTIONBODYBASE);
     dwg_get_OBJECT_DECL (obj_sunstudy, SUNSTUDY);
@@ -5479,6 +5479,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (POINTCLOUDDEF_REACTOR);
   DWG_GETALL_OBJECT_DECL (POINTCLOUDDEF_REACTOR_EX);
   DWG_GETALL_OBJECT_DECL (PROXY_OBJECT);
+  DWG_GETALL_OBJECT_DECL (RADIMLGOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (RADIMOBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (RAPIDRTRENDERSETTINGS);
   DWG_GETALL_OBJECT_DECL (REDIRECTIONSSTREAM);
@@ -5863,7 +5864,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (MOTIONPATH);
     DWG_GETALL_OBJECT_DECL (NAVISWORKSMODELDEF);
     DWG_GETALL_OBJECT_DECL (POINTPATH);
-    DWG_GETALL_OBJECT_DECL (RADIMLGOBJECTCONTEXTDATA);
     DWG_GETALL_OBJECT_DECL (SMARTCENTERACTIONBODY);
     DWG_GETALL_OBJECT_DECL (SMARTCENTERACTIONBODYBASE);
     DWG_GETALL_OBJECT_DECL (SUNSTUDY);
@@ -7317,6 +7317,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTCLOUDDEF_REACTOR);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTCLOUDDEF_REACTOR_EX);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (PROXY_OBJECT);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (RADIMLGOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (RADIMOBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (RAPIDRTRENDERSETTINGS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (REDIRECTIONSSTREAM);
@@ -7701,7 +7702,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MOTIONPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (NAVISWORKSMODELDEF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTPATH);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (RADIMLGOBJECTCONTEXTDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SMARTCENTERACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SMARTCENTERACTIONBODYBASE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SUNSTUDY);
