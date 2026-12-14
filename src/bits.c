@@ -4246,7 +4246,15 @@ bit_read_CMC (Bit_Chain *dat, Bit_Chain *str_dat, Dwg_Color *restrict color)
           if (color->method == 0xc3 && !(color->rgb & 0xffff00))
             color->index = color->rgb & 0xff;
           else
-            color->index = dwg_find_color_index (color->rgb);
+            {
+              color->index = dwg_find_color_index (color->rgb);
+              // An rgb no palette entry equals gets 256, ByLayer, and black
+              // matches entry 0, ByBlock: neither is an index of a true
+              // color. Take the nearest, as bit_downconvert_CMC does.
+              if (color->method == 0xc2
+                  && (color->index == 0 || color->index > 255))
+                color->index = bit_nearest_aci (color->rgb);
+            }
         }
     }
   return 0;

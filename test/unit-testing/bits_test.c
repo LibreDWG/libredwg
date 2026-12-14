@@ -2019,6 +2019,47 @@ bit_read_CMC_tests (void)
           "- ACI 76)",
           color.index, color.flag, color.method, color.rgb);
   bitfree (&bitchain);
+
+  /* R_2004 true color 0xAAAAAA without index: no palette entry equals it,
+     so the nearest one, not 256 (ByLayer). GH #1703 */
+  bitchain = strtobt ("10" // index BB
+                      "00" // rgb BB
+                      // B       G          R          method
+                      "10101010"
+                      "10101010"
+                      "10101010"
+                      "11000010"   // rgb RL
+                      "00000000"); // flag RC
+  bitchain.from_version = bitchain.version = R_2004;
+  result = bit_read_CMC (&bitchain, &bitchain, &color);
+  if (result == 0 && color.index == 253 && color.rgb == 0xc2aaaaaa
+      && color.method == 0xc2)
+    ok ("bit_read_CMC (R_2004 - true color AAAAAA)");
+  else
+    fail ("bit_read_CMC: index=%d, method=0x%0x, rgb=0x%08x (R_2004 - true "
+          "color AAAAAA)",
+          color.index, color.method, color.rgb);
+  bitfree (&bitchain);
+
+  /* R_2004 true color black without index: not 0 (ByBlock). */
+  bitchain = strtobt ("10" // index BB
+                      "00" // rgb BB
+                      // B       G          R          method
+                      "00000000"
+                      "00000000"
+                      "00000000"
+                      "11000010"   // rgb RL
+                      "00000000"); // flag RC
+  bitchain.from_version = bitchain.version = R_2004;
+  result = bit_read_CMC (&bitchain, &bitchain, &color);
+  if (result == 0 && color.index > 0 && color.index < 256
+      && color.rgb == 0xc2000000 && color.method == 0xc2)
+    ok ("bit_read_CMC (R_2004 - true color black)");
+  else
+    fail ("bit_read_CMC: index=%d, method=0x%0x, rgb=0x%08x (R_2004 - true "
+          "color black)",
+          color.index, color.method, color.rgb);
+  bitfree (&bitchain);
 }
 
 static void
