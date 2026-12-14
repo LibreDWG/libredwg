@@ -12604,7 +12604,7 @@ add_MTEXT_embedded (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
     case 31:
     case 40:
     case 41:
-      break;
+      break; // redundant copies
     case 42:
       o->extents_width = pair->value.d;
       break;
