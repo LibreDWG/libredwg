@@ -40,12 +40,12 @@ jobs:
     steps:
     - if: ${{ startsWith(github.ref, 'refs/tags/') }}
       name: checkout for tag
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         submodules: recursive
     - if: ${{ !startsWith(github.ref, 'refs/tags/') }}
       name: checkout for commit --depth 300
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-tags: true
         fetch-depth: 300
@@ -82,7 +82,7 @@ jobs:
         build-aux/install-pslib
         build-aux/install-relaxng-svg11
         sudo npm i -g geojson-validation
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         create-symlink: true
         key: ${{ github.job }}-${{ matrix.CONFIGURE_ARGS }}
@@ -144,7 +144,7 @@ jobs:
     - if: contains(matrix.CONFIGURE_ARGS, '--enable-release') && startsWith(github.ref, 'refs/tags/')
       name: Release
       continue-on-error: true
-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@v3.0.4
       with:
         body_path: dist.sha256
         files: |
@@ -154,12 +154,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
     - run: sudo apt-get -y update && sudo apt-get -y install gcc-powerpc64-linux-gnu libc6-ppc64-cross qemu-system-ppc binfmt-support qemu-user qemu-user-binfmt
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         key: ${{ github.job }}
     - run: sh autogen.sh
@@ -174,12 +174,12 @@ jobs:
       # qemu-user finds the s390x loader and libc here
       QEMU_LD_PREFIX: /usr/s390x-linux-gnu
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
     - run: sudo apt-get -y update && sudo apt-get -y install gcc-s390x-linux-gnu libc6-s390x-cross qemu-user binfmt-support qemu-user-binfmt
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         key: ${{ github.job }}
     - run: sh autogen.sh
@@ -198,15 +198,15 @@ jobs:
     #      - "-DLIBREDWG_DISABLE_WRITE=On"
     steps:
     - name: setup-python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      uses: actions/setup-python@v7.1.0
       with:
         python-version: 3.12
     - name: checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         create-symlink: true
         key: ${{ github.job }}
@@ -221,7 +221,7 @@ jobs:
     - if: failure()
       run: tar cfz cmake-failure.tgz Testing/Temporary/LastTest.log src/config.h
     - if: failure()
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: cmake-failure.tgz
         path: cmake-failure.tgz
@@ -234,15 +234,15 @@ jobs:
     - name: link texinfo
       run: brew link texinfo --force
     - name: setup-python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      uses: actions/setup-python@v7.1.0
       with:
         python-version: 3.12
     - name: checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         create-symlink: true
         key: ${{ github.job }}
@@ -264,7 +264,7 @@ jobs:
     steps:
       # see https://github.com/msys2/setup-msys2
     - name: setup-msys2
-      uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+      uses: msys2/setup-msys2@v2.34.0
       with:
         path-type: minimal
         update: true
@@ -290,7 +290,7 @@ jobs:
           python-lxml
     - run: reg add "HKLM\Software\Microsoft\Windows\Windows Error Reporting" /f /v DontShowUI /d 1
     - name: checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
@@ -300,7 +300,7 @@ jobs:
       run: |
         mkdir -p ~/.ccache
         echo "dir=$(cygpath -w ~/.ccache)" >> "$GITHUB_OUTPUT"
-    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+    - uses: actions/cache@v6.1.0
       with:
         path: ${{ steps.ccache-dir.outputs.dir }}
         key: ccache-mingw-${{ github.sha }}
@@ -321,7 +321,7 @@ jobs:
       shell: msys2 {0}
       run: make -C src dwg_api.i; tar cfz mingw-failure.tgz src/dwg_api.i src/config.h
     - if: failure()
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: mingw-failure.tgz
         path: mingw-failure.tgz
@@ -332,15 +332,15 @@ jobs:
     timeout-minutes: 30
     steps:
     - name: setup-msys2
-      uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+      uses: msys2/setup-msys2@v2.34.0
       with:
         path-type: minimal
     - name: checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         key: ${{ github.job }}
     - run: cmake -G "MinGW Makefiles" -DDISABLE_WERROR=ON -DCMAKE_C_COMPILER_LAUNCHER=ccache .
@@ -348,7 +348,7 @@ jobs:
     - if: failure()
       run: tar cfz msys-failure.tgz make.log src/config.h
     - if: failure()
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: msys-failure.tgz
         path: msys-failure.tgz
@@ -357,7 +357,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - name: checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
@@ -368,7 +368,7 @@ jobs:
     - if: failure()
       run: tar cfz msvc-failure.tgz Testing/Temporary/LastTest.log src/config.h
     - if: failure()
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: msvc-failure.tgz
         path: msvc-failure.tgz
@@ -379,11 +379,11 @@ jobs:
     #  ACTIONS_ALLOW_UNSECURE_COMMANDS: true
     steps:
     - name: checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
-    - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+    - uses: ilammy/msvc-dev-cmd@v1.13.0
     # - run: choco install ninja
       # use the preinstalled vcpkg from image
       # https://github.com/actions/virtual-environments/blob/main/images/win/Windows2019-Readme.md#package-management

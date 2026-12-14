@@ -19,15 +19,15 @@ jobs:
     strategy:
       fail-fast: true
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
         submodules: recursive
     - name: setup-python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      uses: actions/setup-python@v7.1.0
       with:
         python-version: '3.10'
-    - uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
+    - uses: pyvista/setup-headless-display-action@v5.2.0
       # see version at https://www.opendesign.com/guestfiles/oda_file_converter
     - run: |
         wget -q -O oda.html https://www.opendesign.com/guestfiles/oda_file_converter
@@ -45,7 +45,7 @@ jobs:
         test -f example_2000.dxf || (cat example_2000.dxf.err; exit 1)
         echo ODAFileConverter works ok
         export QT_DEBUG_PLUGINS=
-    - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+    - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         create-symlink: true
         key: ${{ github.job }}
