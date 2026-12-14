@@ -222,13 +222,14 @@
             }
 #endif
         }
+      // also the BLOCK and ENDBLK of $PAPER_SPACE, which have no flag 0x40
+      DXF {
+        if (_ent->entmode == 1)
+          {
+            VALUE_RC (1, 67);
+          }
+      }
       if (R11FLAG (FLAG_R11_HAS_PSPACE)) { // 0x40
-        DXF {
-          if (_ent->entmode == 1)
-            {
-              VALUE_RC (1, 67);
-            }
-        }
         FIELD_RC (extra_r11, 0);
 #ifdef IS_DECODER
         // 0x40 only says that the extra byte follows. In paper space is an
