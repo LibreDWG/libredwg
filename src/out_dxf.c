@@ -3773,8 +3773,82 @@ decl_dxf_process_INSERT (MINSERT)
 decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
     // clang-format on
 
-    static int dwg_dxf_object (Bit_Chain *restrict dat,
-                               const Dwg_Object *restrict obj, int *restrict i)
+    /* A PARTIAL_VIEWING_INDEX has no DXF fields: as ODA, write it as an
+       ACAD_PROXY_OBJECT with its DWG data and the indexed objects. */
+    static int dxf_PARTIAL_VIEWING_INDEX_proxy (Bit_Chain *restrict dat,
+                                                const Dwg_Object *restrict obj)
+{
+  const Dwg_Data *dwg = obj->parent;
+  const Dwg_Object_PARTIAL_VIEWING_INDEX *_o
+      = obj->tio.object->tio.PARTIAL_VIEWING_INDEX;
+  const int cidx = (int)obj->type - 500;
+  Dwg_Object_PROXY_OBJECT px;
+  Dwg_Object_Object oo;
+  Dwg_Object o;
+  Bit_Chain bits;
+  BITCODE_BL j;
+  int error;
+
+  if (!_o || cidx < 0 || cidx >= (int)dwg->num_classes)
+    return DWG_ERR_INVALIDTYPE;
+  memset (&bits, 0, sizeof (bits));
+  bits.version = bits.from_version = dat->version;
+  bit_chain_init (&bits, 64);
+  if (!bits.chain)
+    return DWG_ERR_OUTOFMEM;
+  // the fields of the spec, in the DWG format
+  bit_write_BL (&bits, _o->num_entries);
+  if (_o->num_entries)
+    bit_write_B (&bits, _o->has_entries);
+  memset (&px, 0, sizeof (px));
+  if (_o->num_entries && _o->entries)
+    {
+      px.objids = (BITCODE_H *)calloc (_o->num_entries, sizeof (BITCODE_H));
+      if (!px.objids)
+        {
+          bit_chain_free (&bits);
+          return DWG_ERR_OUTOFMEM;
+        }
+      for (j = 0; j < _o->num_entries; j++)
+        {
+          bit_write_BD (&bits, _o->entries[j].extents_min.x);
+          bit_write_BD (&bits, _o->entries[j].extents_min.y);
+          bit_write_BD (&bits, _o->entries[j].extents_min.z);
+          bit_write_BD (&bits, _o->entries[j].extents_max.x);
+          bit_write_BD (&bits, _o->entries[j].extents_max.y);
+          bit_write_BD (&bits, _o->entries[j].extents_max.z);
+          if (_o->entries[j].object)
+            px.objids[px.num_objids++] = _o->entries[j].object;
+        }
+    }
+  px.parent = &oo;
+  px.proxy_id = 499;
+  px.class_id = obj->type;
+  // The drawing format of the data, the same in all versions. ODA writes and
+  // only restores it with the one of r2018, else it stays a proxy.
+  {
+    const Dwg_Versions *dv = dwg_version_struct (R_2018);
+    px.dwg_version = dv ? dv->dwg_version : 0;
+    px.maint_version = 0;
+  }
+  px.version = px.dwg_version;
+  px.data = bits.chain;
+  px.data_numbits = (BITCODE_BL)bit_position (&bits);
+  oo = *obj->tio.object;
+  oo.tio.PROXY_OBJECT = &px;
+  o = *obj;
+  o.tio.object = &oo;
+  o.fixedtype = DWG_TYPE_PROXY_OBJECT;
+  o.dxfname = (char *)"ACAD_PROXY_OBJECT";
+  error = dwg_dxf_PROXY_OBJECT (dat, &o);
+  free (px.objids);
+  bit_chain_free (&bits);
+  return error;
+}
+
+static int
+dwg_dxf_object (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
+                int *restrict i)
 {
   int error = 0;
   int minimal;
@@ -4018,6 +4092,8 @@ decl_dxf_process_INSERT (ACIDBLOCKREFERENCE)
       if (obj->tio.object->tio.PROXY_OBJECT->from_dxf)
         return dxf_proxy_from_dxf (dat, obj);
       return dwg_dxf_PROXY_OBJECT (dat, obj);
+    case DWG_TYPE_PARTIAL_VIEWING_INDEX:
+      return minimal ? 0 : dxf_PARTIAL_VIEWING_INDEX_proxy (dat, obj);
     case DWG_TYPE_OLEFRAME:
       return minimal ? 0 : dwg_dxf_OLEFRAME (dat, obj);
     case DWG_TYPE_VBA_PROJECT:

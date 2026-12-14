@@ -1,16 +1,10 @@
-* add API for dynblocks
-* dwgadd: set/extend vectors by using ENT.vec[i] = setters, or explicit
-  ENT.num_vec = 3
-* dwgadd: add handle references by name, ENT.layer = "name"
-* Enabled, unstable, without DXF output:
-  OBJECT_PTR PARTIAL_VIEWING_INDEX
+* add API for dynblocks, after the patent expired (May 2027)
 * Debugging only, with configure --enable-debug (fields spec'ed but
   broken/untested):
   GEOPOSITIONMARKER
   SUNSTUDY
   NAVISWORKSMODELDEF
-  *OBJECTCONTEXTDATA (all but ALDIM, BLKREF, FCF, LEADER, MLEADER, MTEXT,
-  MTEXTATTRIBUTE, TEXT) ...
+  ANNOTSCALEOBJECTCONTEXTDATA CONTEXTDATAMANAGER ...
   Most have no test coverage, besides CSACDOCUMENTOPTIONS and the ACME*
   objects, which have no DXF and no documented fields.
 * Unhandled (i.e. passed through, no DXF and fields):

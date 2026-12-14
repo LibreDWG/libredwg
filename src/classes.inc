@@ -583,9 +583,10 @@
 
   // unstable/undertested.
   // not enough coverage, but assumed mostly ok. field names may change.
-  // DXF output skipped
-  UNSTABLE_CLASS     (ACTION, OBJECT_PTR)
-  UNSTABLE_CLASS_CPP (ACTION, OBJECT_PTR, CAseDLPNTableRecord)
+  // OBJECT_PTR has no fields in the DXF, as ODA. PARTIAL_VIEWING_INDEX has
+  // no DXF form, out_dxf writes it as a proxy, as ODA.
+  UNSTABLE_CLASS_ALLOW_DXF     (ACTION, OBJECT_PTR)
+  UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, OBJECT_PTR, OBJECT_PTR, CAseDLPNTableRecord)
   //UNSTABLE_CLASS     (ACTION, PARTIAL_VIEWING_FILTER)
   UNSTABLE_CLASS     (ACTION, PARTIAL_VIEWING_INDEX)
   UNSTABLE_CLASS_DXF (ACTION, ASSOCBOOLOPERACTIONBODY, ACDBASSOCBOOLOPERACTIONBODY)

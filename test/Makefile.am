@@ -395,8 +395,10 @@ TESTDATA = \
     test-data/2018/layer_index.dxf \
     test-data/2018/lightlist.dxf \
     test-data/2018/long_transaction.dxf \
+    test-data/2018/object_ptr.dxf \
     test-data/2018/oleframe.dxf \
     test-data/2018/orddimobjectcontextdata.dxf \
+    test-data/2018/partial_viewing_index.dxf \
     test-data/2018/pointcloud.dxf \
     test-data/2018/pointcloudcolormap.dxf \
     test-data/2018/pointclouddef.dxf \

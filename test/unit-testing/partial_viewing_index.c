@@ -1,4 +1,4 @@
-// TODO DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_PARTIAL_VIEWING_INDEX
 #include "tests_common.c"
 
@@ -11,7 +11,6 @@ api_process (dwg_object *obj)
   Dwg_PARTIAL_VIEWING_INDEX_Entry *entries;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_partial_viewing_index *_obj
       = dwg_object_to_PARTIAL_VIEWING_INDEX (obj);
 
@@ -28,12 +27,14 @@ api_process (dwg_object *obj)
       else
         for (i = 0; i < num_entries; i++)
           {
-            CHK_SUBCLASS_2RD (entries[i], PARTIAL_VIEWING_INDEX_Entry,
+            CHK_SUBCLASS_3RD (entries[i], PARTIAL_VIEWING_INDEX_Entry,
                               extents_min);
-            CHK_SUBCLASS_2RD (entries[i], PARTIAL_VIEWING_INDEX_Entry,
+            CHK_SUBCLASS_3RD (entries[i], PARTIAL_VIEWING_INDEX_Entry,
                               extents_max);
             CHK_SUBCLASS_H (entries[i], PARTIAL_VIEWING_INDEX_Entry, object);
+            if (entries[i].extents_min.x > entries[i].extents_max.x
+                || entries[i].extents_min.y > entries[i].extents_max.y)
+              fail ("PARTIAL_VIEWING_INDEX.entries[%u] extents", i);
           }
     }
-#endif
 }
