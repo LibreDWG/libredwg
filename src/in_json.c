@@ -2048,7 +2048,8 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 if (!s)
                   return DWG_ERR_INVALIDDWG;
                 // raw, in the codepage of the dwg. or TU below
-                if (dat->from_version < R_2007)
+                // a TU target converts from UTF-8
+                if (dat->from_version < R_2007 && dat->version < R_2007)
                   s = json_u8_to_tv (s, dwg->header.codepage);
                 len = strlen (s);
                 JSON_TOKENS_CHECK_OVERFLOW_ERR
@@ -6814,12 +6815,10 @@ dwg_read_json (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         }
     }
   dwg->dirty_refs = 1;
-  // set the target version earlier (than e.g. in DXF)
-  // we cannot write DWG >= R_2004 yet. avoid widestrings for now
-  /* if (!dwg->header.version)
-    dwg->header.version = dat->version = R_2000;
-  */
-  dat->version = R_2000;
+  // the target version of the caller, as with dxfwrite --as r2018.
+  // Without one (a zeroed dat) R_2000.
+  if (dat->version <= R_MC0_0)
+    dat->version = R_2000;
 
   jsmn_init (&parser); // reset pos to 0
   error = jsmn_parse (&parser, (char *)dat->chain, dat->size, tokens.tokens,

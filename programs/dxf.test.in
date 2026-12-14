@@ -476,6 +476,28 @@ ATTRIB 1 alpha\\Pbeta\\Pgamma"
         i=$((i+1))
         echo "fail" >"$log"
     fi
+    # and from its JSON
+    if [ -z "@DISABLE_JSON@" ] && [ -x "./dxfwrite${EXEEXT}" ]; then
+        json="../mlatt_2013.json"
+        tgt="../mlatt_json_2018.dxf"
+        log="mlatt_json_2018.dxf.log"
+        rm "./$log" 2>/dev/null
+        $TESTPROG "./dwgread${EXEEXT}" -v0 -O JSON -o "$json" "$dwg" 2>/dev/null >/dev/null
+        $TESTPROG "./dxfwrite${EXEEXT}" -y -v0 -I JSON --as r2018 -o "$tgt" "$json" 2>/dev/null >/dev/null
+        got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+            code == 0 { e = $0 }
+            (e == "ATTRIB" || e == "ATTDEF") && (code == 1 || code == 2) { print e, code, $0 }
+            code == 3 && $0 ~ /^ACAD_(MLATT|XREC_ROUNDTRIP)$/ { print $0 }' "$tgt")"
+        if [ "$got" = "$expect" ]
+        then
+            echo "$tgt" mlatt ok
+        else
+            echo "$tgt" mlatt fail: "$got"
+            i=$((i+1))
+            echo "got=$got" >"$log"
+        fi
+        rm "$json"
+    fi
 fi
 
 # GH #1685: no AcDbMTextAttributeObjectContextData marker, as ODA
