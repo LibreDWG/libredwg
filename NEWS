@@ -10,7 +10,11 @@ Security fixes:
 Major features:
   * debugging -> unstable, with DXF in/out: LOFTEDSURFACE,
     ASSOCEDGEACTIONPARAM, ASSOC3POINTANGULARDIMACTIONBODY,
-    ASSOCPERSSUBENTMANAGER, BREAKDATA, BREAKPOINTREF, DYNAMICBLOCKPROXYNODE
+    ASSOCPERSSUBENTMANAGER, BREAKDATA, BREAKPOINTREF, DYNAMICBLOCKPROXYNODE,
+    the annotative dimension context data ANGDIMOBJECTCONTEXTDATA,
+    DMDIMOBJECTCONTEXTDATA, ORDDIMOBJECTCONTEXTDATA, RADIMOBJECTCONTEXTDATA
+    and RADIMLGOBJECTCONTEXTDATA, which has the first_arc_pt of the radial
+    one (GH #1683)
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * new unstable classes by the filers of their object enablers, without
     DXF output: the linestyle components LS*, ACSH_SUBENT_COLOR_CLASS,

@@ -9759,6 +9759,8 @@ typedef struct _dwg_object_RADIMLGOBJECTCONTEXTDATA
 {
   ANNOTSCALEOBJECTCONTEXTDATA_fields;
   Dwg_OCD_Dimension dimension;
+  // AcDbRadialDimensionObjectContextData
+  BITCODE_3BD first_arc_pt; /*!< DXF 11-31 */
   // AcDbRadialDimensionLargeObjectContextData
   BITCODE_3BD ovr_center;   /*!< DXF 12-32 */
   BITCODE_3BD jog_point;    /*!< DXF 13-33 */
@@ -13062,6 +13064,7 @@ typedef struct _dwg_object_object
     Dwg_Object_POINTCLOUDDEF_REACTOR *POINTCLOUDDEF_REACTOR;
     Dwg_Object_POINTCLOUDDEF_REACTOR_EX *POINTCLOUDDEF_REACTOR_EX;
     Dwg_Object_PROXY_OBJECT *PROXY_OBJECT;
+    Dwg_Object_RADIMLGOBJECTCONTEXTDATA *RADIMLGOBJECTCONTEXTDATA;
     Dwg_Object_RADIMOBJECTCONTEXTDATA *RADIMOBJECTCONTEXTDATA;
     Dwg_Object_RAPIDRTRENDERSETTINGS *RAPIDRTRENDERSETTINGS;
     Dwg_Object_REDIRECTIONSSTREAM *REDIRECTIONSSTREAM;
@@ -13446,7 +13449,6 @@ typedef struct _dwg_object_object
     Dwg_Object_MOTIONPATH *MOTIONPATH;
     Dwg_Object_NAVISWORKSMODELDEF *NAVISWORKSMODELDEF;
     Dwg_Object_POINTPATH *POINTPATH;
-    Dwg_Object_RADIMLGOBJECTCONTEXTDATA *RADIMLGOBJECTCONTEXTDATA;
     Dwg_Object_SMARTCENTERACTIONBODY *SMARTCENTERACTIONBODY;
     Dwg_Object_SMARTCENTERACTIONBODYBASE *SMARTCENTERACTIONBODYBASE;
     Dwg_Object_SUNSTUDY *SUNSTUDY;
@@ -15078,6 +15080,7 @@ EXPORT int dwg_setup_POINTCLOUDDEFEX (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDDEF_REACTOR (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDDEF_REACTOR_EX (Dwg_Object *obj);
 EXPORT int dwg_setup_PROXY_OBJECT (Dwg_Object *obj);
+EXPORT int dwg_setup_RADIMLGOBJECTCONTEXTDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_RADIMOBJECTCONTEXTDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_RAPIDRTRENDERSETTINGS (Dwg_Object *obj);
 EXPORT int dwg_setup_REDIRECTIONSSTREAM (Dwg_Object *obj);
@@ -16450,7 +16453,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_MOTIONPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_NAVISWORKSMODELDEF (Dwg_Object *obj);
   EXPORT int dwg_setup_POINTPATH (Dwg_Object *obj);
-  EXPORT int dwg_setup_RADIMLGOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODYBASE (Dwg_Object *obj);
   EXPORT int dwg_setup_SUNSTUDY (Dwg_Object *obj);

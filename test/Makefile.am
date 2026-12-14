@@ -365,6 +365,7 @@ TESTDATA = \
     test-data/2018/acidviewellipse.dxf \
     test-data/2018/acidviewline.dxf \
     test-data/2018/acidviewspline.dxf \
+    test-data/2018/angdimobjectcontextdata.dxf \
     test-data/2018/assocbooloperactionbody.dxf \
     test-data/2018/assoccloneandpositionentityactionbody.dxf \
     test-data/2018/assoccoordsystemactionparam.dxf \
@@ -378,6 +379,7 @@ TESTDATA = \
     test-data/2018/assocviewrepprovisionalperssubentidmanager.dxf \
     test-data/2018/detailboundary.dxf \
     test-data/2018/dgnunderlay.dxf \
+    test-data/2018/dmdimobjectcontextdata.dxf \
     test-data/2018/dwfdefinition.dxf \
     test-data/2018/dwfunderlay.dxf \
     test-data/2018/fcfobjectcontextdata.dxf \
@@ -394,6 +396,7 @@ TESTDATA = \
     test-data/2018/lightlist.dxf \
     test-data/2018/long_transaction.dxf \
     test-data/2018/oleframe.dxf \
+    test-data/2018/orddimobjectcontextdata.dxf \
     test-data/2018/pointcloud.dxf \
     test-data/2018/pointcloudcolormap.dxf \
     test-data/2018/pointclouddef.dxf \
@@ -401,6 +404,8 @@ TESTDATA = \
     test-data/2018/pointclouddef_reactor_ex.dxf \
     test-data/2018/pointclouddefex.dxf \
     test-data/2018/pointcloudex.dxf \
+    test-data/2018/radimlgobjectcontextdata.dxf \
+    test-data/2018/radimobjectcontextdata.dxf \
     test-data/2018/rendersettings.dxf \
     test-data/2018/sectionline.dxf \
     test-data/2018/surface.dxf \

@@ -1,4 +1,4 @@
-// TODO DEBUGGING
+// UNSTABLE
 #define DWG_TYPE DWG_TYPE_RADIMLGOBJECTCONTEXTDATA
 #include "tests_common.c"
 
@@ -8,11 +8,11 @@ api_process (dwg_object *obj)
   int error, isnew;
   ANNOTSCALEOBJECTCONTEXTDATA_fields;
   Dwg_OCD_Dimension dimension;
+  BITCODE_3BD first_arc_pt;
   BITCODE_3BD ovr_center;
   BITCODE_3BD jog_point;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_radimlgobjectcontextdata *_obj
       = dwg_object_to_RADIMLGOBJECTCONTEXTDATA (obj);
 
@@ -35,7 +35,7 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (_obj->dimension, OCD_Dimension, flip_arrow2, B);
   CHK_SUBCLASS_TYPE (_obj->dimension, OCD_Dimension, flip_arrow1, B);
 
+  CHK_ENTITY_3RD (_obj, RADIMLGOBJECTCONTEXTDATA, first_arc_pt);
   CHK_ENTITY_3RD (_obj, RADIMLGOBJECTCONTEXTDATA, ovr_center);
   CHK_ENTITY_3RD (_obj, RADIMLGOBJECTCONTEXTDATA, jog_point);
-#endif
 }

@@ -119,6 +119,7 @@ testobjects = \
 	dmdimobjectcontextdata \
 	orddimobjectcontextdata \
 	radimobjectcontextdata \
+	radimlgobjectcontextdata \
 	blkrefobjectcontextdata \
 	fcfobjectcontextdata \
 	leaderobjectcontextdata \
@@ -1169,7 +1170,6 @@ testdebug = \
 	partial_viewing_index \
 	persubentmgr \
 	pointpath \
-	radimlgobjectcontextdata \
 	revolvedsurface \
 	rtext \
 	sunstudy \

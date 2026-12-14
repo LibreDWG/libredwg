@@ -4120,7 +4120,7 @@ DWG_ENTITY_END
 //    FIELD_HANDLE_NAME (block, 2, BLOCK_HEADER);
 #define AcDbDimensionObjectContextData_fields           \
   SUBCLASS (AcDbDimensionObjectContextData);            \
-  DXF { FIELD_HANDLE (dimension.block, 5, 2); }         \
+  DXF { FIELD_HANDLE0 (dimension.block, 5, 2); }        \
   DXF { FIELD_B (dimension.b293, 293); }                \
   FIELD_2RD (dimension.def_pt, 10); /* text location */ \
   FIELD_B (dimension.is_def_textloc, 294); /* 1 */      \
@@ -5668,19 +5668,19 @@ DWG_OBJECT (RADIMOBJECTCONTEXTDATA)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
+// UNSTABLE: verified with an ODA r2018 DWG of a synthetic DXF
 DWG_OBJECT (RADIMLGOBJECTCONTEXTDATA)
   HANDLE_UNKNOWN_BITS;
   AcDbAnnotScaleObjectContextData_fields;
   AcDbDimensionObjectContextData_fields;
+  // derived from the RADIMOBJECTCONTEXTDATA, as ODA writes it
+  SUBCLASS (AcDbRadialDimensionObjectContextData);
+  FIELD_3BD (first_arc_pt, 11);
   SUBCLASS (AcDbRadialDimensionLargeObjectContextData);
   FIELD_3BD (ovr_center, 12);
   FIELD_3BD (jog_point, 13);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
-
-#endif /* DEBUG_CLASS || IS_FREE */
 
 DWG_OBJECT (DATALINK)
   HANDLE_UNKNOWN_BITS;

@@ -469,6 +469,40 @@ if [ -f "$dwg" ]; then
     fi
 fi
 
+# GH #1683: the annotative dimension context data of the synthetic DXFs,
+# which ODA reads and writes unchanged: imported, written as DWG, read and
+# written as DXF again with the same groups and values, but the handles.
+ctx_groups() {
+    LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { ctx = $0 ~ /OBJECTCONTEXTDATA_CLASS$/ }
+        ctx && code != 5 && code != 102 && code != 330 && code != 340 {
+          if ($0 ~ /^-?[0-9.]+(e[-+]?[0-9]+)?$/) $0 = sprintf ("%.6g", $0)
+          print code, $0 }' "$1"
+}
+for t in angdim dmdim orddim radim radimlg; do
+    dxf="$DATADIR/2018/${t}objectcontextdata.dxf"
+    dwg="${t}ctx.dwg"
+    tgt="../${t}ctx_2018.dxf"
+    log="${t}ctx_2018.dxf.log"
+    rm "./$log" 2>/dev/null
+    if [ -f "$dxf" ] && [ -x "./dxf2dwg${EXEEXT}" ]; then
+        $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 -o "$dwg" "$dxf" 2>/dev/null >/dev/null
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" "$dwg" 2>/dev/null >/dev/null
+        rm -f "./$dwg"
+        expect="$(ctx_groups "$dxf")"
+        got="$(ctx_groups "$tgt")"
+        if [ -n "$expect" ] && [ "$got" = "$expect" ]
+        then
+            echo "$tgt" ${t} ctx ok
+        else
+            echo "$tgt" ${t} ctx fail
+            i=$((i+1))
+            echo "expect=$expect" >"$log"
+            echo "got=$got" >>"$log"
+        fi
+    fi
+done
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example
