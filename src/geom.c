@@ -1423,6 +1423,9 @@ point_list_add (point_list *l, const BITCODE_3DPOINT *p)
         {
           free (pts ? pts : l->pts);
           l->pts = NULL;
+          // the list is empty now: ring_add reads pts[num - 1]
+          l->num = 0;
+          l->cap = 0;
           l->ok = 0;
           return;
         }
