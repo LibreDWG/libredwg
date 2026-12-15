@@ -732,8 +732,11 @@ DWG_ENTITY (TABLE)
             SUB_FIELD_HANDLE0 (cell,text_style, 3, 344);
             // TODO: <r2007 and empty style and shorter than 250, single dxf 1 line
             // else split into mult. text lines
-            // R2007+ DXF has the text only in the CELL_VALUE
-            SUB_FIELD_T (cell,text_value, (dat->version < R_2007 ? 1 : 0));
+            // R2007 has the text only in the cell value, the DWG also: the
+            // string stream has only its format and value string.
+            PRE (R_2007) {
+              SUB_FIELD_T (cell,text_value, 1);
+            }
             SUB_FIELD_B (cell,additional_data_flag, 0);
           }
         if (FIELD_VALUE (cell.type) == 2)
@@ -1275,7 +1278,18 @@ DWG_OBJECT (TABLEGEOMETRY)
   VALUEOUTOFBOUNDS (numcols, 5000)
   FIELD_BL (num_cells, 92);
   VALUEOUTOFBOUNDS (num_cells, 10000)
-  REPEAT (num_cells, cells, Dwg_TABLEGEOMETRY_Cell)
+  DECODER
+  {
+    // 2 BL and 2 BD each, at least 8 bits: empty cells have only 8 bits
+    if ((int64_t)FIELD_VALUE (num_cells) * 8 > AVAIL_BITS (dat))
+      {
+        LOG_ERROR ("Invalid %s.cells x " FORMAT_BL, obj->name,
+                   FIELD_VALUE (num_cells));
+        FIELD_VALUE (num_cells) = 0;
+        return DWG_ERR_VALUEOUTOFBOUNDS;
+      }
+  }
+  REPEAT_C (num_cells, cells, Dwg_TABLEGEOMETRY_Cell)
   REPEAT_BLOCK
       #define cell cells[rcount1]
       SUB_FIELD_BL (cell,geom_data_flag, 93);

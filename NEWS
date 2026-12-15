@@ -77,6 +77,10 @@ Major features:
   * 3DSOLID, REGION, BODY and the surfaces with wireframe data: the
     silhouettes are also there without isolines, and since r2013 the
     acis_empty_bit 0 is followed by an inline SAB, as with the surfaces.
+  * r2007 TABLE: a text cell has no text_value in the DWG, only its value.
+    All r2007 tables with text failed to decode their strings.
+  * TABLEGEOMETRY with empty cells, and LWPOLYLINE with widths of 0.0
+    failed with a too strict count check.
 
 API breaking changes:
   * Changed field names and types of the promoted classes:
