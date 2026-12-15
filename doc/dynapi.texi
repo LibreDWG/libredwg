@@ -14531,6 +14531,149 @@ Dwg_AECCDbAssemblyStyle
 @end vtable
 @end indentedblock
 
+@strong{AECC_ASSOC_ACTION} @anchor{AECC_ASSOC_ACTION}
+@cindex object, AECC_ASSOC_ACTION
+@vindex AECC_ASSOC_ACTION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item class_version
+BS,	DXF 90
+@item geometry_status
+BL,	DXF 90
+@item owningnetwork
+H,	DXF 330
+@item actionbody
+H,	DXF 360
+@item action_index
+BL,	DXF 90
+@item max_assoc_dep_index
+BL,	DXF 90
+@item num_deps
+BL,	DXF 90
+@item deps
+Dwg_ASSOCACTION_Deps*
+@item num_owned_params
+BL
+@item owned_params
+H*
+@item num_values
+BL
+@item values
+Dwg_VALUEPARAM*
+@item c3d_version
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_ASSOC_DEPENDENCY} @anchor{AECC_ASSOC_DEPENDENCY}
+@cindex object, AECC_ASSOC_DEPENDENCY
+@vindex AECC_ASSOC_DEPENDENCY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item assocdep
+Dwg_Object_ASSOCDEPENDENCY
+@item c3d_version
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_ASSOC_DEPENDENCY_BODY} @anchor{AECC_ASSOC_DEPENDENCY_BODY}
+@cindex object, AECC_ASSOC_DEPENDENCY_BODY
+@vindex AECC_ASSOC_DEPENDENCY_BODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item adb_version
+BS,	DXF 90
+@item c3d_version
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_ASSOC_INTERSECTION_ACTION_BODY} @anchor{AECC_ASSOC_INTERSECTION_ACTION_BODY}
+@cindex object, AECC_ASSOC_INTERSECTION_ACTION_BODY
+@vindex AECC_ASSOC_INTERSECTION_ACTION_BODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aab_version
+BL,	DXF 90
+@item c3d_version
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY} @anchor{AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY}
+@cindex object, AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY
+@vindex AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aab_version
+BL,	DXF 90
+@item c3d_version
+BS
+@item unknown_18
+H
+@item unknown_20
+H
+@item unknown_28
+B
+@item unknown_29
+B
+@item unknown_78
+H
+@item unknown_80
+H
+@item unknown_88
+BL
+@item unknown_8c
+BL
+@item unknown_90
+BL
+@item unknown_94
+B
+@item unknown_98
+BL
+@item unknown_9c
+BL
+@item unknown_a0
+BL
+@item unknown_a4
+B
+@item unknown_a8
+BL
+@item unknown_ac
+BL
+@item unknown_b0
+BL
+@item unknown_b4
+B
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_BAND_STYLE} @anchor{AECC_BAND_STYLE}
 @cindex object, AECC_BAND_STYLE
 @vindex AECC_BAND_STYLE
@@ -17752,6 +17895,21 @@ Dwg_AECCDbImportStormSewerDefaults
 struct _dwg_object_object*
 @item aec
 Dwg_AECCDbInterferenceStyle
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_INTERNAL_POINTS_API} @anchor{AECC_INTERNAL_POINTS_API}
+@cindex object, AECC_INTERNAL_POINTS_API
+@vindex AECC_INTERNAL_POINTS_API
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbInternalPointsAPI
 
 @end vtable
 @end indentedblock
@@ -41556,6 +41714,18 @@ Dwg_AECCDbStyle
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCDbInternalPointsAPI} @anchor{Dwg_AECCDbInternalPointsAPI}
+@vindex Dwg_AECCDbInternalPointsAPI
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbObject
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCDbIntersection} @anchor{Dwg_AECCDbIntersection}
 @vindex Dwg_AECCDbIntersection
 
@@ -52384,6 +52554,20 @@ B
 
 @item base
 Dwg_AECCImpPointGroup
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpInternalPointsAPI} @anchor{Dwg_AECCImpInternalPointsAPI}
+@vindex Dwg_AECCImpInternalPointsAPI
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCImpObj
+@item unused
+H
 
 @end vtable
 @end indentedblock
