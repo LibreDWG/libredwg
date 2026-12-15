@@ -8108,14 +8108,15 @@ typedef struct _dwg_ASSOCARRAYITEM
   struct _dwg_abstractobject_ASSOCARRAYPARAMETERS *parent;
   BITCODE_BL class_version; // 0
   BITCODE_BL itemloc[3];
-  BITCODE_BL flags; /* 2: has_relative_transform
-                       16: has_h2
+  BITCODE_BL flags; /* 2: has rel_transform,
+                       4: has transmatrix, else x_dir,
+                       8: has h1,
+                       16: has h2
                      */
-  int is_default_transmatrix; /* computed */
+  int is_default_transmatrix; /* computed for DXF */
   BITCODE_3BD x_dir;         /* DXF 11 */
   BITCODE_BD *transmatrix;   /* 16x BD 40 */
   BITCODE_BD *rel_transform; /* 16x BD 40 */
-  int has_h1; /* computed */
   BITCODE_H h1;
   BITCODE_H h2;
 } Dwg_ASSOCARRAYITEM;
@@ -8457,6 +8458,10 @@ typedef struct _dwg_ARRAYITEMLOCATOR
   Dwg_ASSOCPARAMBASEDACTIONBODY pab;           \
   BITCODE_BL aaab_version;                     \
   BITCODE_T paramblock; /* classname, i.e. AcDbAssocArrayPolarParameters */ \
+  BITCODE_BL unknown_bl;                       \
+  BITCODE_BL num_arrayitems;                   \
+  BITCODE_T arrayitem_class; /* AcDbAssocArrayItem */ \
+  Dwg_ASSOCARRAYITEM *arrayitems;              \
   BITCODE_BD *transmatrix
 
 typedef struct _dwg_object_ASSOCARRAYACTIONBODY

@@ -87,6 +87,12 @@ Major features:
     axial_noise and grain_thickness (DXF 462-464) after its colors.
   * BLOCKUSERPARAMETER and other EvalVariant values: the null variant
     (code -9999) has no value, it read a handle.
+  * ASSOCARRAYACTIONBODY: the array items and an unknown_bl are before the
+    transmatrix, as in the DXF. All bodies failed to decode. The items of
+    it and of the ASSOCARRAY*PARAMETERS have the transmatrix only with
+    flags 4, else the x_dir, and the h1 with flags 8. DXF import of the
+    body with its param based action body and items, and of EvalVariant
+    values without the 70 code, as AutoCAD writes them.
 
 API breaking changes:
   * Changed field names and types of the promoted classes:
@@ -108,6 +114,8 @@ API breaking changes:
     3DSOLID, REGION, BODY and the surfaces: end_marker ->
     num_visualstyles, with the visualstyles of the subentities. The
     silhouettes vp_id is a BLL (BL before r2013), the wires scale a BD.
+    ASSOCARRAYACTIONBODY: new unknown_bl, num_arrayitems, arrayitem_class
+    and arrayitems. ASSOCARRAYITEM: removed has_h1, use flags & 8.
   * All text fields (BITCODE_T, TV, T16, T32, TU32, D2T, and the CLASS
     appname and cppname) are a Dwg_String* now, not a char* anymore. Each
     string knows its length, its codepage (UTF-8, UTF-16 or a DWG codepage)

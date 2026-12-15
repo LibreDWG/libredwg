@@ -7655,28 +7655,70 @@ DWG_OBJECT_END
   AcDbAssocParamBasedActionBody_fields (pab);               \
   SUBCLASS (AcDbAssocArrayActionBody);                      \
   FIELD_BL (aaab_version, 90);                              \
+  /* The version 0 has a BL count of pairs of soft pointers \
+     instead of the unknown_bl, and no transmatrix. */      \
+  DECODER {                                                 \
+    if (FIELD_VALUE (aaab_version) != 1)                    \
+      {                                                     \
+        LOG_ERROR ("Unsupported %s.aaab_version " FORMAT_BL, \
+                   obj->name, FIELD_VALUE (aaab_version));  \
+        return DWG_ERR_NOTYETSUPPORTED;                     \
+      }                                                     \
+  }                                                         \
   FIELD_T (paramblock, 1);                                  \
+  FIELD_BL (unknown_bl, 90);                                \
+  FIELD_BL (num_arrayitems, 90);                            \
+  if (FIELD_VALUE (num_arrayitems))                         \
+    {                                                       \
+      FIELD_T (arrayitem_class, 1); /* AcDbAssocArrayItem */ \
+    }                                                       \
+  REPEAT (num_arrayitems, arrayitems, Dwg_ASSOCARRAYITEM)   \
+  REPEAT_BLOCK                                              \
+      SUBCLASS (AcDbAssocArrayItem)                         \
+      AcDbAssocArrayItem_fields (arrayitems[rcount1]);      \
+  END_REPEAT_BLOCK                                          \
+  END_REPEAT (arrayitems)                                   \
+  ENCODER { ASSOCARRAY_IDENTITY (transmatrix); }            \
   FIELD_VECTOR_N (transmatrix, BD, 16, 40)
 
+/* The encoder needs a matrix of a DXF without it */
+#define ASSOCARRAY_IDENTITY(m)                                   \
+  if (!_obj->m)                                                  \
+    {                                                            \
+      _obj->m = (BITCODE_BD *)calloc (16, sizeof (BITCODE_BD));  \
+      if (!_obj->m)                                              \
+        return DWG_ERR_OUTOFMEM;                                 \
+      _obj->m[0] = _obj->m[5] = _obj->m[10] = _obj->m[15] = 1.0; \
+    }
+
+/* The DWG has the transmatrix with flags 4, else the x_dir. The DXF has the
+   x_dir also for a transmatrix of just the x axis. The h1 with flags 8. */
 #define AcDbAssocArrayItem_fields(item)                          \
   SUB_FIELD_BL (item, class_version, 90);                        \
-  SUB_FIELD_VECTOR_INL (items[rcount1], itemloc, BL, 3, 90);     \
+  SUB_FIELD_VECTOR_INL (item, itemloc, BL, 3, 90);               \
   SUB_FIELD_BLx (item, flags, 90);                               \
-  /* The DXF has the x_dir for a transmatrix of just the x axis. */  \
-  DXF { ASSOCARRAYITEM_X_DIR (&_obj->item); }                   \
-  if (FIELD_VALUE (item.is_default_transmatrix))                 \
+  DXF {                                                          \
+    ASSOCARRAYITEM_X_DIR (&_obj->item);                          \
+    if (!FIELD_VALUE (item.transmatrix))                         \
+      FIELD_VALUE (item.is_default_transmatrix) = 1;             \
+  }                                                              \
+  if (IF_IS_DXF ? FIELD_VALUE (item.is_default_transmatrix)      \
+                : !(FIELD_VALUE (item.flags) & 4))               \
     {                                                            \
       SUB_FIELD_3BD (item, x_dir, 11);                           \
     }                                                            \
   else                                                           \
     {                                                            \
+      ENCODER { ASSOCARRAY_IDENTITY (item.transmatrix); }        \
       SUB_FIELD_VECTOR_N (item, transmatrix, BD, 16, 40);        \
     }                                                            \
   if (FIELD_VALUE (item.flags) & 2)                              \
     {                                                            \
+      ENCODER { ASSOCARRAY_IDENTITY (item.rel_transform); }      \
       SUB_FIELD_VECTOR_N (item, rel_transform, BD, 16, 40);      \
     }                                                            \
-  if (FIELD_VALUE (item.has_h1))                                 \
+  if ((FIELD_VALUE (item.flags) & 8)                             \
+      || (IF_IS_DXF && FIELD_VALUE (item.h1)))                   \
     SUB_FIELD_HANDLE (item, h1, 4, 330);                         \
   if (FIELD_VALUE (item.flags) & 0x10)                           \
     SUB_FIELD_HANDLE (item, h2, 4, 330);                         \
