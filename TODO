@@ -27,8 +27,9 @@
   But only as external sharedlib plugin.
 * map DWG constraints to FreeCAD and SolveSpace constraints
   https://www.freecadweb.org/wiki/Sketcher_Workbench#Sketcher_Constraints
+  (post 1.0, patent blocked)
 * Finalize the gambas3 bindings, a Visual Basic variant for linux. See the gambas3-bindings
   repo and GauchoCAD on gitlab.
 * Add some UI to inspect the DWG internal structs (dwgiview), and maybe a viewer (dwgview).
-  Started with perl-tk
+  Started with perl-tk. needs to be python tk.
 * finish documentation of the API functions, refman.

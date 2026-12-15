@@ -67,6 +67,8 @@ Major features:
     RAPIDRTRENDERSETTINGS RENDERENTRY RENDERGLOBAL RENDERSETTINGS
     SECTION_SETTINGS SKYLIGHT_BACKGROUND SOLID_BACKGROUND SPATIAL_INDEX
     TABLECONTENT
+  * New configure option --disable-plugins: skip building the plugins
+    with a shared library.
   * The TABLECONTENT DXF is written as AutoCAD does, with all its
     BEGIN/END markers. TABLE values of type kGeneral are kept before r2007.
   * DXF in/out for the unstable ASSOCPATHACTIONPARAM and

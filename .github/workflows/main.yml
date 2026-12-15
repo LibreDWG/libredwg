@@ -183,7 +183,7 @@ jobs:
       with:
         key: ${{ github.job }}
     - run: sh autogen.sh
-    - run: CC="ccache s390x-linux-gnu-gcc" ./configure --host=s390x-linux-gnu --disable-bindings --disable-python --disable-docs
+    - run: CC="ccache s390x-linux-gnu-gcc" ./configure --host=s390x-linux-gnu --disable-bindings --disable-python --disable-docs --disable-plugins
     - run: make -j$(nproc)
     - run: make -j$(nproc) check-minimal
   linux-cmake:

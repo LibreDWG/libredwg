@@ -470,6 +470,11 @@ dnl With a shared library the classes of the verticals are in plugins, the
 dnl shared libraries libredwg-aec, ..., which libredwg loads with the first
 dnl object of them. The static library has them built in. See src/plugin.c
 dnl Their debugging classes are only used with --enable-debug.
+dnl --disable-plugins skips building the plugins: their classes are unhandled.
+AC_ARG_ENABLE([plugins],AS_HELP_STRING([--disable-plugins],[
+    Skip building the plugins libredwg-aec, libredwg-aecc, libredwg-am and
+    libredwg-acid. Their objects are unhandled then. (default: build them
+    with a shared library)]))
 use_plugins=no
 if test x$enable_shared = xyes; then
   case $host_os in
@@ -479,12 +484,18 @@ if test x$enable_shared = xyes; then
   esac
 fi
 AC_MSG_CHECKING([for the plugins])
-AC_MSG_RESULT([$use_plugins])
+if test x$use_plugins = xyes && test x$enable_plugins = xno; then
+  AC_MSG_RESULT([yes, but not built (--disable-plugins)])
+else
+  AC_MSG_RESULT([$use_plugins])
+fi
 if test x$use_plugins = xyes; then
   AC_DEFINE([USE_PLUGINS],1,
     [Define to 1 if the classes of the verticals are in plugins, as libredwg-aec.])
 fi
 AM_CONDITIONAL([USE_PLUGINS], [test x$use_plugins = xyes])
+AM_CONDITIONAL([BUILD_PLUGINS],
+  [test x$use_plugins = xyes && test x$enable_plugins != xno])
 
 AX_ADD_FORTIFY_SOURCE
 AX_C_RESTRICT

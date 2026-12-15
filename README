@@ -178,6 +178,11 @@ customize the installation dirs.  Other options recognized by configure are:
     The static library has them built in. Their unstable classes are
     always supported, their debugging classes only with --enable-debug.
 
+  --disable-plugins
+
+    Skip building the plugins of a shared library. Their objects are
+    unhandled then.
+
   --enable-gcov
 
     Activates support for GNU gcov, test coverage reporting.

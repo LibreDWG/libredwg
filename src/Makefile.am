@@ -32,7 +32,8 @@ endif
 # The classes of the verticals as plugins, which libredwg loads with the
 # first object of them. These sources only compile aec.c, aecc.c, am.c or
 # acid.c then. Their debugging classes are only used with --enable-debug.
-if USE_PLUGINS
+# --disable-plugins skips them.
+if BUILD_PLUGINS
 plugin_srcs = decode2.c free.c print.c
 if !DISABLE_DXF
 plugin_srcs += out_dxf.c out_dxfb.c
@@ -231,7 +232,7 @@ if !AMDEP
 @ifGNUmake@encode2.lo: $(srcdir)/encode2.c config.h $(SPEC_DEPS)
 @ifGNUmake@out_dxf.lo: $(srcdir)/out_dxf.c config.h $(SPEC_DEPS)
 @ifGNUmake@out_json.lo: $(srcdir)/out_json.c config.h $(SPEC_DEPS)
-if USE_PLUGINS
+if BUILD_PLUGINS
 @ifGNUmake@$(libredwg_acid_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_aec_la_OBJECTS): config.h $(SPEC_DEPS)
 @ifGNUmake@$(libredwg_aecc_la_OBJECTS): config.h $(SPEC_DEPS)
