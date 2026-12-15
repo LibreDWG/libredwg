@@ -27220,8 +27220,16 @@ Dwg_ASSOCPARAMBASEDACTIONBODY
 BL,	DXF 90
 @item paramblock
 T,	DXF 1
+@item unknown_bl
+BL,	DXF 90
+@item num_arrayitems
+BL,	DXF 90
+@item arrayitem_class
+T,	DXF 1
+@item arrayitems
+Dwg_ASSOCARRAYITEM*
 @item transmatrix
-BD*,	DXF 40
+BD*
 
 @end vtable
 @end indentedblock
@@ -27243,8 +27251,16 @@ Dwg_ASSOCPARAMBASEDACTIONBODY
 BL,	DXF 90
 @item paramblock
 T,	DXF 1
+@item unknown_bl
+BL,	DXF 90
+@item num_arrayitems
+BL,	DXF 90
+@item arrayitem_class
+T,	DXF 1
+@item arrayitems
+Dwg_ASSOCARRAYITEM*
 @item transmatrix
-BD*,	DXF 40
+BD*
 @item status
 BS,	DXF 70
 @item num_items
@@ -82633,11 +82649,9 @@ int
 @item x_dir
 3BD
 @item transmatrix
-BD*
+BD*,	DXF 40
 @item rel_transform
 BD*
-@item has_h1
-int
 @item h1
 H
 @item h2
