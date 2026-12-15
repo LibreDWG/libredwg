@@ -66216,6 +66216,12 @@ static const Dwg_DYNAPI_field _dwg_MATERIAL_mapper_fields[] = {
     0,0,0, 0 },
   { "texturemode",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_MATERIAL_mapper, texturemode),
     0,0,0, 0 },
+  { "radial_noise",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_MATERIAL_mapper, radial_noise),
+    0,0,0, 0 },
+  { "axial_noise",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_MATERIAL_mapper, axial_noise),
+    0,0,0, 0 },
+  { "grain_thickness",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_MATERIAL_mapper, grain_thickness),
+    0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_MApiAmModuleImpl: (sorted by offset) */
@@ -67429,7 +67435,7 @@ static const Dwg_DYNAPI_field _dwg_TABLE_Cell_fields[] = {
   { "rotation",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_TABLE_Cell, rotation),
     0,0,0, 145 },
   { "text_value",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_TABLE_Cell, text_value),
-    1,1,1, 0 },
+    1,1,1, 1 },
   { "text_style",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_TABLE_Cell, text_style),
     1,0,0, 7 },
   { "block_handle",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_TABLE_Cell, block_handle),

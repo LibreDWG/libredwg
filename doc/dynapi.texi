@@ -98486,6 +98486,12 @@ RC
 RC
 @item texturemode
 BS
+@item radial_noise
+BD
+@item axial_noise
+BD
+@item grain_thickness
+BD
 
 @end vtable
 @end indentedblock
@@ -100041,7 +100047,7 @@ BL,	DXF 176
 @item rotation
 BD,	DXF 145
 @item text_value
-T
+T,	DXF 1
 @item text_style
 H,	DXF 7
 @item block_handle
