@@ -303,6 +303,10 @@ escape_mtext_plaintext_tests (void)
     { "a\\Fsimplex", "a" },
     { "a\\S1^2", "a" },
     { "x\\p", "x" },
+    /* the TrueType font and true color codes, and the { } groups */
+    { "{\\fCalibri|b1|i0|c0|p34;DESIGN}", "DESIGN" },
+    { "a{\\c16711680;red}b", "aredb" },
+    { "\\{x\\}", "{x}" },
   };
   for (unsigned i = 0; i < ARRAY_SIZE (cases); i++)
     {

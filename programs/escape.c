@@ -372,6 +372,8 @@ mtext_plaintext (const char *restrict src)
             case 'T':
             case 'W':
             case 'F':
+            case 'f':
+            case 'c':
             case 'p':
               // skip to ;
               while (*s && *s != ';')
@@ -387,7 +389,9 @@ mtext_plaintext (const char *restrict src)
           *d = 0;
           continue;
         }
-      *d++ = *s;
+      // { } group the format codes. A literal brace is escaped as \{ \}
+      if (*s != '{' && *s != '}')
+        *d++ = *s;
       *d = 0;
       s++;
     }
