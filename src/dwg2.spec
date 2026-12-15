@@ -737,6 +737,10 @@ DWG_ENTITY (TABLE)
             PRE (R_2007) {
               SUB_FIELD_T (cell,text_value, 1);
             }
+            LATER_VERSIONS {
+              // set by the DXF importer and the downconverter
+              FREE { SUB_FIELD_T (cell,text_value, 1); }
+            }
             SUB_FIELD_B (cell,additional_data_flag, 0);
           }
         if (FIELD_VALUE (cell.type) == 2)
