@@ -5764,7 +5764,18 @@ DWG_ENTITY (LWPOLYLINE)
     SINCE (R_2010b) {
       FIELD_VECTOR (vertexids, BL, num_vertexids, 91);
     }
-    REPEAT (num_widths, widths, Dwg_LWPOLYLINE_width)
+    DECODER
+    {
+      // 2 BD each, at least 4 bits: 4 widths of 0.0 have only 16 bits
+      if ((int64_t)FIELD_VALUE (num_widths) * 4 > AVAIL_BITS (dat))
+        {
+          LOG_ERROR ("Invalid %s.widths x " FORMAT_BL, obj->name,
+                     FIELD_VALUE (num_widths));
+          FIELD_VALUE (num_widths) = 0;
+          return DWG_ERR_VALUEOUTOFBOUNDS;
+        }
+    }
+    REPEAT_C (num_widths, widths, Dwg_LWPOLYLINE_width)
     REPEAT_BLOCK
         SUB_FIELD_BD (widths[rcount1],start, 40);
         SUB_FIELD_BD (widths[rcount1],end, 41);
