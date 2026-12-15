@@ -164,7 +164,8 @@ jobs:
         key: ${{ github.job }}
     - run: sh autogen.sh
     - run: CC="ccache powerpc64-linux-gnu-gcc" ./configure --host=powerpc64-linux-gnu --disable-bindings --disable-python
-    - run: make -j$(nproc)
+    # each of decode2.c, encode2.c, out_dxfb.c, out_json.c needs ~4G
+    - run: make -j2
     - run: cd /lib64 && sudo ln -s /usr/powerpc64-linux-gnu/lib/ld64.so.1
     - run: make -j$(nproc) check-minimal
   s390x-big-endian:
@@ -184,7 +185,8 @@ jobs:
         key: ${{ github.job }}
     - run: sh autogen.sh
     - run: CC="ccache s390x-linux-gnu-gcc" ./configure --host=s390x-linux-gnu --disable-bindings --disable-python --disable-docs --disable-plugins
-    - run: make -j$(nproc)
+    # each of decode2.c, encode2.c, out_dxfb.c, out_json.c needs ~4G
+    - run: make -j2
     - run: make -j$(nproc) check-minimal
   linux-cmake:
     runs-on: ubuntu-latest
