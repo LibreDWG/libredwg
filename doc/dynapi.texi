@@ -1453,6 +1453,516 @@ Dwg_AcmWeldingImpl
 @end vtable
 @end indentedblock
 
+@strong{AECCU_COL_BLOCK} @anchor{AECCU_COL_BLOCK}
+@cindex entity, AECCU_COL_BLOCK
+@vindex AECCU_COL_BLOCK
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColBlock
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CONNECTOR} @anchor{AECCU_COL_CONNECTOR}
+@cindex entity, AECCU_COL_CONNECTOR
+@vindex AECCU_COL_CONNECTOR
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConnector
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_COINCIDENT} @anchor{AECCU_COL_CON_COINCIDENT}
+@cindex entity, AECCU_COL_CON_COINCIDENT
+@vindex AECCU_COL_CON_COINCIDENT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConCoincident
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_CONCENTRIC} @anchor{AECCU_COL_CON_CONCENTRIC}
+@cindex entity, AECCU_COL_CON_CONCENTRIC
+@vindex AECCU_COL_CON_CONCENTRIC
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConConcentric
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_EQUAL_DISTANCE} @anchor{AECCU_COL_CON_EQUAL_DISTANCE}
+@cindex entity, AECCU_COL_CON_EQUAL_DISTANCE
+@vindex AECCU_COL_CON_EQUAL_DISTANCE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConEqualDistance
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_EQUAL_RADIUS} @anchor{AECCU_COL_CON_EQUAL_RADIUS}
+@cindex entity, AECCU_COL_CON_EQUAL_RADIUS
+@vindex AECCU_COL_CON_EQUAL_RADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConEqualRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_MIDPOINT} @anchor{AECCU_COL_CON_MIDPOINT}
+@cindex entity, AECCU_COL_CON_MIDPOINT
+@vindex AECCU_COL_CON_MIDPOINT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConMidpoint
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_NORMAL} @anchor{AECCU_COL_CON_NORMAL}
+@cindex entity, AECCU_COL_CON_NORMAL
+@vindex AECCU_COL_CON_NORMAL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConNormal
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_PARALLEL} @anchor{AECCU_COL_CON_PARALLEL}
+@cindex entity, AECCU_COL_CON_PARALLEL
+@vindex AECCU_COL_CON_PARALLEL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConParallel
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_PERPENDICULAR} @anchor{AECCU_COL_CON_PERPENDICULAR}
+@cindex entity, AECCU_COL_CON_PERPENDICULAR
+@vindex AECCU_COL_CON_PERPENDICULAR
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConPerpendicular
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_SYMMETRIC} @anchor{AECCU_COL_CON_SYMMETRIC}
+@cindex entity, AECCU_COL_CON_SYMMETRIC
+@vindex AECCU_COL_CON_SYMMETRIC
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConSymmetric
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_CON_TANGENT} @anchor{AECCU_COL_CON_TANGENT}
+@cindex entity, AECCU_COL_CON_TANGENT
+@vindex AECCU_COL_CON_TANGENT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColConTangent
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_ANGLE} @anchor{AECCU_COL_DIM_ANGLE}
+@cindex entity, AECCU_COL_DIM_ANGLE
+@vindex AECCU_COL_DIM_ANGLE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimAngle
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_DIAMETER} @anchor{AECCU_COL_DIM_DIAMETER}
+@cindex entity, AECCU_COL_DIM_DIAMETER
+@vindex AECCU_COL_DIM_DIAMETER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimDiameter
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_DISTANCE} @anchor{AECCU_COL_DIM_DISTANCE}
+@cindex entity, AECCU_COL_DIM_DISTANCE
+@vindex AECCU_COL_DIM_DISTANCE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimDistance
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_LENGTH} @anchor{AECCU_COL_DIM_LENGTH}
+@cindex entity, AECCU_COL_DIM_LENGTH
+@vindex AECCU_COL_DIM_LENGTH
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimLength
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_MAJOR_RADIUS} @anchor{AECCU_COL_DIM_MAJOR_RADIUS}
+@cindex entity, AECCU_COL_DIM_MAJOR_RADIUS
+@vindex AECCU_COL_DIM_MAJOR_RADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimMajorRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_MINOR_RADIUS} @anchor{AECCU_COL_DIM_MINOR_RADIUS}
+@cindex entity, AECCU_COL_DIM_MINOR_RADIUS
+@vindex AECCU_COL_DIM_MINOR_RADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimMinorRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_DIM_RADIUS} @anchor{AECCU_COL_DIM_RADIUS}
+@cindex entity, AECCU_COL_DIM_RADIUS
+@vindex AECCU_COL_DIM_RADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColDimRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_GEOMETRY_CIRCARC2D} @anchor{AECCU_COL_GEOMETRY_CIRCARC2D}
+@cindex entity, AECCU_COL_GEOMETRY_CIRCARC2D
+@vindex AECCU_COL_GEOMETRY_CIRCARC2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColCircArc2d
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_GEOMETRY_ELLIPARC2D} @anchor{AECCU_COL_GEOMETRY_ELLIPARC2D}
+@cindex entity, AECCU_COL_GEOMETRY_ELLIPARC2D
+@vindex AECCU_COL_GEOMETRY_ELLIPARC2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColEllipArc2d
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_GEOMETRY_LINE2D} @anchor{AECCU_COL_GEOMETRY_LINE2D}
+@cindex entity, AECCU_COL_GEOMETRY_LINE2D
+@vindex AECCU_COL_GEOMETRY_LINE2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColLine2d
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_GEOMETRY_POINT2D} @anchor{AECCU_COL_GEOMETRY_POINT2D}
+@cindex entity, AECCU_COL_GEOMETRY_POINT2D
+@vindex AECCU_COL_GEOMETRY_POINT2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColPoint2d
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_LAYOUTDATA} @anchor{AECCU_COL_LAYOUTDATA}
+@cindex entity, AECCU_COL_LAYOUTDATA
+@vindex AECCU_COL_LAYOUTDATA
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColLayoutData
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_ADD} @anchor{AECCU_COL_MODIFIER_ADD}
+@cindex entity, AECCU_COL_MODIFIER_ADD
+@vindex AECCU_COL_MODIFIER_ADD
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModAdd
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_CUTPLANE} @anchor{AECCU_COL_MODIFIER_CUTPLANE}
+@cindex entity, AECCU_COL_MODIFIER_CUTPLANE
+@vindex AECCU_COL_MODIFIER_CUTPLANE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModCutPlane
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_EXTRUSION} @anchor{AECCU_COL_MODIFIER_EXTRUSION}
+@cindex entity, AECCU_COL_MODIFIER_EXTRUSION
+@vindex AECCU_COL_MODIFIER_EXTRUSION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModExtrusion
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_GROUP} @anchor{AECCU_COL_MODIFIER_GROUP}
+@cindex entity, AECCU_COL_MODIFIER_GROUP
+@vindex AECCU_COL_MODIFIER_GROUP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModGroup
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_PATH} @anchor{AECCU_COL_MODIFIER_PATH}
+@cindex entity, AECCU_COL_MODIFIER_PATH
+@vindex AECCU_COL_MODIFIER_PATH
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModPath
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_SUBTRACT} @anchor{AECCU_COL_MODIFIER_SUBTRACT}
+@cindex entity, AECCU_COL_MODIFIER_SUBTRACT
+@vindex AECCU_COL_MODIFIER_SUBTRACT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModSubtract
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_MODIFIER_TRANSITION} @anchor{AECCU_COL_MODIFIER_TRANSITION}
+@cindex entity, AECCU_COL_MODIFIER_TRANSITION
+@vindex AECCU_COL_MODIFIER_TRANSITION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColModTransition
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_PROFILE} @anchor{AECCU_COL_PROFILE}
+@cindex entity, AECCU_COL_PROFILE
+@vindex AECCU_COL_PROFILE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColProfile
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_WORKPLANE} @anchor{AECCU_COL_WORKPLANE}
+@cindex entity, AECCU_COL_WORKPLANE
+@vindex AECCU_COL_WORKPLANE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColWorkPlane
+
+@end vtable
+@end indentedblock
+
+@strong{AECCU_COL_WORKPLANE_REF} @anchor{AECCU_COL_WORKPLANE_REF}
+@cindex entity, AECCU_COL_WORKPLANE_REF
+@vindex AECCU_COL_WORKPLANE_REF
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCUDbColWorkPlaneRef
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_ALIGNMENT} @anchor{AECC_ALIGNMENT}
 @cindex entity, AECC_ALIGNMENT
 @vindex AECC_ALIGNMENT
@@ -2653,6 +3163,21 @@ Dwg_AECCDbPipe
 @end vtable
 @end indentedblock
 
+@strong{AECC_PIPENETWORKBAND_LABELGROUP} @anchor{AECC_PIPENETWORKBAND_LABELGROUP}
+@cindex entity, AECC_PIPENETWORKBAND_LABELGROUP
+@vindex AECC_PIPENETWORKBAND_LABELGROUP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbPipeNetworkBandLabeling
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_PIPE_LABEL} @anchor{AECC_PIPE_LABEL}
 @cindex entity, AECC_PIPE_LABEL
 @vindex AECC_PIPE_LABEL
@@ -3174,6 +3699,21 @@ Dwg_AECCDbSampleLineGroup
 struct _dwg_object_entity*
 @item aec
 Dwg_AECCDbSection
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_SECTIONALDTABAND_LABELGROUP} @anchor{AECC_SECTIONALDTABAND_LABELGROUP}
+@cindex entity, AECC_SECTIONALDTABAND_LABELGROUP
+@vindex AECC_SECTIONALDTABAND_LABELGROUP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbSectionalDataBandLabeling
 
 @end vtable
 @end indentedblock
@@ -13766,6 +14306,21 @@ Dwg_AcAmStdpViewDefImpl
 @end vtable
 @end indentedblock
 
+@strong{AECCU_COL_PROFILE_REL} @anchor{AECCU_COL_PROFILE_REL}
+@cindex object, AECCU_COL_PROFILE_REL
+@vindex AECCU_COL_PROFILE_REL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbColParameter
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_ALIGNMENT_DESIGN_CHECK_SET} @anchor{AECC_ALIGNMENT_DESIGN_CHECK_SET}
 @cindex object, AECC_ALIGNMENT_DESIGN_CHECK_SET
 @vindex AECC_ALIGNMENT_DESIGN_CHECK_SET
@@ -18176,6 +18731,96 @@ Dwg_AECCDbQueryStatement
 @end vtable
 @end indentedblock
 
+@strong{AECC_REFERENCED_ITEM_HOST} @anchor{AECC_REFERENCED_ITEM_HOST}
+@cindex object, AECC_REFERENCED_ITEM_HOST
+@vindex AECC_REFERENCED_ITEM_HOST
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbReferencedItemHost
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_REFERENCED_STYLE_CACHE} @anchor{AECC_REFERENCED_STYLE_CACHE}
+@cindex object, AECC_REFERENCED_STYLE_CACHE
+@vindex AECC_REFERENCED_STYLE_CACHE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbReferencedStyleCache
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_REFERENCED_STYLE_INFO_HOST} @anchor{AECC_REFERENCED_STYLE_INFO_HOST}
+@cindex object, AECC_REFERENCED_STYLE_INFO_HOST
+@vindex AECC_REFERENCED_STYLE_INFO_HOST
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbReferencedStyleInfoHost
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_REFERENCED_STYLE_INFO_INDEX} @anchor{AECC_REFERENCED_STYLE_INFO_INDEX}
+@cindex object, AECC_REFERENCED_STYLE_INFO_INDEX
+@vindex AECC_REFERENCED_STYLE_INFO_INDEX
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbReferencedStyleInfoIndex
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_REFERENCED_TEMPLATE_HOST} @anchor{AECC_REFERENCED_TEMPLATE_HOST}
+@cindex object, AECC_REFERENCED_TEMPLATE_HOST
+@vindex AECC_REFERENCED_TEMPLATE_HOST
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbReferencedTemplateHost
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_REFERENCED_TEMPLATE_RECORD_LIST} @anchor{AECC_REFERENCED_TEMPLATE_RECORD_LIST}
+@cindex object, AECC_REFERENCED_TEMPLATE_RECORD_LIST
+@vindex AECC_REFERENCED_TEMPLATE_RECORD_LIST
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbReferencedTemplateRecordList
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_REGION_PERSISTENT_REACTOR} @anchor{AECC_REGION_PERSISTENT_REACTOR}
 @cindex object, AECC_REGION_PERSISTENT_REACTOR
 @vindex AECC_REGION_PERSISTENT_REACTOR
@@ -22256,6 +22901,516 @@ Dwg_AECDbDispRepColumnGridRcp
 @end vtable
 @end indentedblock
 
+@strong{AEC_DISP_REP_COL_BLOCK} @anchor{AEC_DISP_REP_COL_BLOCK}
+@cindex object, AEC_DISP_REP_COL_BLOCK
+@vindex AEC_DISP_REP_COL_BLOCK
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColBlock
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CIRCARC2D} @anchor{AEC_DISP_REP_COL_CIRCARC2D}
+@cindex object, AEC_DISP_REP_COL_CIRCARC2D
+@vindex AEC_DISP_REP_COL_CIRCARC2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColCircArc2d
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONCOINCIDENT} @anchor{AEC_DISP_REP_COL_CONCOINCIDENT}
+@cindex object, AEC_DISP_REP_COL_CONCOINCIDENT
+@vindex AEC_DISP_REP_COL_CONCOINCIDENT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConCoincident
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONCONCENTRIC} @anchor{AEC_DISP_REP_COL_CONCONCENTRIC}
+@cindex object, AEC_DISP_REP_COL_CONCONCENTRIC
+@vindex AEC_DISP_REP_COL_CONCONCENTRIC
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConConcentric
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONEQUALDISTANCE} @anchor{AEC_DISP_REP_COL_CONEQUALDISTANCE}
+@cindex object, AEC_DISP_REP_COL_CONEQUALDISTANCE
+@vindex AEC_DISP_REP_COL_CONEQUALDISTANCE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConEqualDistance
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONEQUALRADIUS} @anchor{AEC_DISP_REP_COL_CONEQUALRADIUS}
+@cindex object, AEC_DISP_REP_COL_CONEQUALRADIUS
+@vindex AEC_DISP_REP_COL_CONEQUALRADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConEqualRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONMIDPOINT} @anchor{AEC_DISP_REP_COL_CONMIDPOINT}
+@cindex object, AEC_DISP_REP_COL_CONMIDPOINT
+@vindex AEC_DISP_REP_COL_CONMIDPOINT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConMidpoint
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONNECTOR} @anchor{AEC_DISP_REP_COL_CONNECTOR}
+@cindex object, AEC_DISP_REP_COL_CONNECTOR
+@vindex AEC_DISP_REP_COL_CONNECTOR
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConnector
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONNORMAL} @anchor{AEC_DISP_REP_COL_CONNORMAL}
+@cindex object, AEC_DISP_REP_COL_CONNORMAL
+@vindex AEC_DISP_REP_COL_CONNORMAL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConNormal
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONPARALLEL} @anchor{AEC_DISP_REP_COL_CONPARALLEL}
+@cindex object, AEC_DISP_REP_COL_CONPARALLEL
+@vindex AEC_DISP_REP_COL_CONPARALLEL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConParallel
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONPERPENDICULAR} @anchor{AEC_DISP_REP_COL_CONPERPENDICULAR}
+@cindex object, AEC_DISP_REP_COL_CONPERPENDICULAR
+@vindex AEC_DISP_REP_COL_CONPERPENDICULAR
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConPerpendicular
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONSYMMETRIC} @anchor{AEC_DISP_REP_COL_CONSYMMETRIC}
+@cindex object, AEC_DISP_REP_COL_CONSYMMETRIC
+@vindex AEC_DISP_REP_COL_CONSYMMETRIC
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConSymmetric
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_CONTANGENT} @anchor{AEC_DISP_REP_COL_CONTANGENT}
+@cindex object, AEC_DISP_REP_COL_CONTANGENT
+@vindex AEC_DISP_REP_COL_CONTANGENT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColConTangent
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_DIMANGLE} @anchor{AEC_DISP_REP_COL_DIMANGLE}
+@cindex object, AEC_DISP_REP_COL_DIMANGLE
+@vindex AEC_DISP_REP_COL_DIMANGLE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimAngle
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_DIMDIAMETER} @anchor{AEC_DISP_REP_COL_DIMDIAMETER}
+@cindex object, AEC_DISP_REP_COL_DIMDIAMETER
+@vindex AEC_DISP_REP_COL_DIMDIAMETER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimDiameter
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_DIMDISTANCE} @anchor{AEC_DISP_REP_COL_DIMDISTANCE}
+@cindex object, AEC_DISP_REP_COL_DIMDISTANCE
+@vindex AEC_DISP_REP_COL_DIMDISTANCE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimDistance
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_DIMLENGTH} @anchor{AEC_DISP_REP_COL_DIMLENGTH}
+@cindex object, AEC_DISP_REP_COL_DIMLENGTH
+@vindex AEC_DISP_REP_COL_DIMLENGTH
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimLength
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_DIMMAJORRADIUS} @anchor{AEC_DISP_REP_COL_DIMMAJORRADIUS}
+@cindex object, AEC_DISP_REP_COL_DIMMAJORRADIUS
+@vindex AEC_DISP_REP_COL_DIMMAJORRADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimMajorRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_DIMMINORRADIUS} @anchor{AEC_DISP_REP_COL_DIMMINORRADIUS}
+@cindex object, AEC_DISP_REP_COL_DIMMINORRADIUS
+@vindex AEC_DISP_REP_COL_DIMMINORRADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimMinorRadius
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_ELLIPARC2D} @anchor{AEC_DISP_REP_COL_ELLIPARC2D}
+@cindex object, AEC_DISP_REP_COL_ELLIPARC2D
+@vindex AEC_DISP_REP_COL_ELLIPARC2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColEllipArc2d
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_LAYOUTDATA} @anchor{AEC_DISP_REP_COL_LAYOUTDATA}
+@cindex object, AEC_DISP_REP_COL_LAYOUTDATA
+@vindex AEC_DISP_REP_COL_LAYOUTDATA
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColLayoutData
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_LINE2D} @anchor{AEC_DISP_REP_COL_LINE2D}
+@cindex object, AEC_DISP_REP_COL_LINE2D
+@vindex AEC_DISP_REP_COL_LINE2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColLine2d
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER} @anchor{AEC_DISP_REP_COL_MODIFIER}
+@cindex object, AEC_DISP_REP_COL_MODIFIER
+@vindex AEC_DISP_REP_COL_MODIFIER
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModifier
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_ADD} @anchor{AEC_DISP_REP_COL_MODIFIER_ADD}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_ADD
+@vindex AEC_DISP_REP_COL_MODIFIER_ADD
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModAdd
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_CUTPLANE} @anchor{AEC_DISP_REP_COL_MODIFIER_CUTPLANE}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_CUTPLANE
+@vindex AEC_DISP_REP_COL_MODIFIER_CUTPLANE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModCutPlane
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_EXTRUSION} @anchor{AEC_DISP_REP_COL_MODIFIER_EXTRUSION}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_EXTRUSION
+@vindex AEC_DISP_REP_COL_MODIFIER_EXTRUSION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModExtrusion
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_GROUP} @anchor{AEC_DISP_REP_COL_MODIFIER_GROUP}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_GROUP
+@vindex AEC_DISP_REP_COL_MODIFIER_GROUP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModGroup
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_PATH} @anchor{AEC_DISP_REP_COL_MODIFIER_PATH}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_PATH
+@vindex AEC_DISP_REP_COL_MODIFIER_PATH
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModPath
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_SUBTRACT} @anchor{AEC_DISP_REP_COL_MODIFIER_SUBTRACT}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_SUBTRACT
+@vindex AEC_DISP_REP_COL_MODIFIER_SUBTRACT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModSubtract
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_MODIFIER_TRANSITION} @anchor{AEC_DISP_REP_COL_MODIFIER_TRANSITION}
+@cindex object, AEC_DISP_REP_COL_MODIFIER_TRANSITION
+@vindex AEC_DISP_REP_COL_MODIFIER_TRANSITION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColModTransition
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_POINT2D} @anchor{AEC_DISP_REP_COL_POINT2D}
+@cindex object, AEC_DISP_REP_COL_POINT2D
+@vindex AEC_DISP_REP_COL_POINT2D
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColPoint2d
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_PROFILE} @anchor{AEC_DISP_REP_COL_PROFILE}
+@cindex object, AEC_DISP_REP_COL_PROFILE
+@vindex AEC_DISP_REP_COL_PROFILE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColProfile
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_WORKPLANE} @anchor{AEC_DISP_REP_COL_WORKPLANE}
+@cindex object, AEC_DISP_REP_COL_WORKPLANE
+@vindex AEC_DISP_REP_COL_WORKPLANE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColWorkPlane
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_COL_WORKPLANE_REF} @anchor{AEC_DISP_REP_COL_WORKPLANE_REF}
+@cindex object, AEC_DISP_REP_COL_WORKPLANE_REF
+@vindex AEC_DISP_REP_COL_WORKPLANE_REF
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColWorkPlaneRef
+
+@end vtable
+@end indentedblock
+
 @strong{AEC_DISP_REP_CONFIG} @anchor{AEC_DISP_REP_CONFIG}
 @cindex object, AEC_DISP_REP_CONFIG
 @vindex AEC_DISP_REP_CONFIG
@@ -22357,6 +23512,21 @@ Dwg_AECDbDispRepCurtainWallUnitModel
 struct _dwg_object_object*
 @item aec
 Dwg_AECDbDispRepCurtainWallUnitPlan
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_DISP_REP_DCM_DIMRADIUS} @anchor{AEC_DISP_REP_DCM_DIMRADIUS}
+@cindex object, AEC_DISP_REP_DCM_DIMRADIUS
+@vindex AEC_DISP_REP_DCM_DIMRADIUS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbDispRepColDimRadius
 
 @end vtable
 @end indentedblock
@@ -24412,6 +25582,21 @@ Dwg_AECDbTextNote
 struct _dwg_object_object*
 @item aec
 Dwg_AECDbVars
+
+@end vtable
+@end indentedblock
+
+@strong{AEC_VARS_AECBCOL} @anchor{AEC_VARS_AECBCOL}
+@cindex object, AEC_VARS_AECBCOL
+@vindex AEC_VARS_AECBCOL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCUDbVarsAeccuCol
 
 @end vtable
 @end indentedblock
@@ -42966,6 +44151,170 @@ Dwg_AECCQueryLine
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCDbReferencedItemHost} @anchor{Dwg_AECCDbReferencedItemHost}
+@vindex Dwg_AECCDbReferencedItemHost
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item num_unknown_40
+BL
+@item unknown_40
+Dwg_AECCDbReferencedItemHost_unknown_40*
+@item num_unknown_30
+BL
+@item unknown_30
+Dwg_AECCDbReferencedItemHost_unknown_30*
+@item num_unknown_20
+BL
+@item unknown_20
+T*
+@item unknown_18
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedItemHost_unknown_30} @anchor{Dwg_AECCDbReferencedItemHost_unknown_30}
+@vindex Dwg_AECCDbReferencedItemHost_unknown_30
+
+@indentedblock
+@vtable @code
+
+@item key
+H
+@item item
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedItemHost_unknown_40} @anchor{Dwg_AECCDbReferencedItemHost_unknown_40}
+@vindex Dwg_AECCDbReferencedItemHost_unknown_40
+
+@indentedblock
+@vtable @code
+
+@item key
+H
+@item value
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedStyleCache} @anchor{Dwg_AECCDbReferencedStyleCache}
+@vindex Dwg_AECCDbReferencedStyleCache
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item num_styles
+BL
+@item styles
+Dwg_AECCDbReferencedStyleCache_styles*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedStyleCache_styles} @anchor{Dwg_AECCDbReferencedStyleCache_styles}
+@vindex Dwg_AECCDbReferencedStyleCache_styles
+
+@indentedblock
+@vtable @code
+
+@item key
+H
+@item style
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedStyleInfoHost} @anchor{Dwg_AECCDbReferencedStyleInfoHost}
+@vindex Dwg_AECCDbReferencedStyleInfoHost
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item unknown_18
+H
+@item unknown_20
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedStyleInfoIndex} @anchor{Dwg_AECCDbReferencedStyleInfoIndex}
+@vindex Dwg_AECCDbReferencedStyleInfoIndex
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item num_items
+BL
+@item items
+Dwg_AECCDbReferencedStyleInfoIndex_items*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedStyleInfoIndex_items} @anchor{Dwg_AECCDbReferencedStyleInfoIndex_items}
+@vindex Dwg_AECCDbReferencedStyleInfoIndex_items
+
+@indentedblock
+@vtable @code
+
+@item key
+H
+@item value
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedTemplateHost} @anchor{Dwg_AECCDbReferencedTemplateHost}
+@vindex Dwg_AECCDbReferencedTemplateHost
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item unknown_18
+H
+@item num_unknown_20
+BL
+@item unknown_20
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbReferencedTemplateRecordList} @anchor{Dwg_AECCDbReferencedTemplateRecordList}
+@vindex Dwg_AECCDbReferencedTemplateRecordList
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item num_records
+BL
+@item records
+H*
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCDbRegionPersistentReactor} @anchor{Dwg_AECCDbRegionPersistentReactor}
 @vindex Dwg_AECCDbRegionPersistentReactor
 
@@ -59188,6 +60537,2366 @@ BL
 
 @item value
 RL
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUColEquationLinear} @anchor{Dwg_AECCUColEquationLinear}
+@vindex Dwg_AECCUColEquationLinear
+
+@indentedblock
+@vtable @code
+
+@item num_unknown_28
+BL
+@item unknown_28
+BD*
+@item num_unknown_40
+BL
+@item unknown_40
+H*
+@item unknown_20
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUColEquationNonlinear} @anchor{Dwg_AECCUColEquationNonlinear}
+@vindex Dwg_AECCUColEquationNonlinear
+
+@indentedblock
+@vtable @code
+
+@item num_terms
+BS
+@item terms
+Dwg_AECCUColEquationNonlinear_terms*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUColEquationNonlinear_terms} @anchor{Dwg_AECCUColEquationNonlinear_terms}
+@vindex Dwg_AECCUColEquationNonlinear_terms
+
+@indentedblock
+@vtable @code
+
+@item type
+BS
+@item object
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColBlock} @anchor{Dwg_AECCUDbColBlock}
+@vindex Dwg_AECCUDbColBlock
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColCircArc2d} @anchor{Dwg_AECCUDbColCircArc2d}
+@vindex Dwg_AECCUDbColCircArc2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConCoincident} @anchor{Dwg_AECCUDbColConCoincident}
+@vindex Dwg_AECCUDbColConCoincident
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConConcentric} @anchor{Dwg_AECCUDbColConConcentric}
+@vindex Dwg_AECCUDbColConConcentric
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConEqualDistance} @anchor{Dwg_AECCUDbColConEqualDistance}
+@vindex Dwg_AECCUDbColConEqualDistance
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConEqualRadius} @anchor{Dwg_AECCUDbColConEqualRadius}
+@vindex Dwg_AECCUDbColConEqualRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConMidpoint} @anchor{Dwg_AECCUDbColConMidpoint}
+@vindex Dwg_AECCUDbColConMidpoint
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConNormal} @anchor{Dwg_AECCUDbColConNormal}
+@vindex Dwg_AECCUDbColConNormal
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConParallel} @anchor{Dwg_AECCUDbColConParallel}
+@vindex Dwg_AECCUDbColConParallel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConPerpendicular} @anchor{Dwg_AECCUDbColConPerpendicular}
+@vindex Dwg_AECCUDbColConPerpendicular
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConSymmetric} @anchor{Dwg_AECCUDbColConSymmetric}
+@vindex Dwg_AECCUDbColConSymmetric
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConTangent} @anchor{Dwg_AECCUDbColConTangent}
+@vindex Dwg_AECCUDbColConTangent
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConnector} @anchor{Dwg_AECCUDbColConnector}
+@vindex Dwg_AECCUDbColConnector
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColConstraint} @anchor{Dwg_AECCUDbColConstraint}
+@vindex Dwg_AECCUDbColConstraint
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColWorkPlaneLimit
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimAngle} @anchor{Dwg_AECCUDbColDimAngle}
+@vindex Dwg_AECCUDbColDimAngle
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColDimension
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimDiameter} @anchor{Dwg_AECCUDbColDimDiameter}
+@vindex Dwg_AECCUDbColDimDiameter
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimDistance} @anchor{Dwg_AECCUDbColDimDistance}
+@vindex Dwg_AECCUDbColDimDistance
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColDimension
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimLength} @anchor{Dwg_AECCUDbColDimLength}
+@vindex Dwg_AECCUDbColDimLength
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModelDimension
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimMajorRadius} @anchor{Dwg_AECCUDbColDimMajorRadius}
+@vindex Dwg_AECCUDbColDimMajorRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimMinorRadius} @anchor{Dwg_AECCUDbColDimMinorRadius}
+@vindex Dwg_AECCUDbColDimMinorRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimRadius} @anchor{Dwg_AECCUDbColDimRadius}
+@vindex Dwg_AECCUDbColDimRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColDimension
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColDimension} @anchor{Dwg_AECCUDbColDimension}
+@vindex Dwg_AECCUDbColDimension
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColWorkPlaneLimit
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColEllipArc2d} @anchor{Dwg_AECCUDbColEllipArc2d}
+@vindex Dwg_AECCUDbColEllipArc2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColGeometry} @anchor{Dwg_AECCUDbColGeometry}
+@vindex Dwg_AECCUDbColGeometry
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColLayoutData} @anchor{Dwg_AECCUDbColLayoutData}
+@vindex Dwg_AECCUDbColLayoutData
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColLine2d} @anchor{Dwg_AECCUDbColLine2d}
+@vindex Dwg_AECCUDbColLine2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModAdd} @anchor{Dwg_AECCUDbColModAdd}
+@vindex Dwg_AECCUDbColModAdd
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModCutPlane} @anchor{Dwg_AECCUDbColModCutPlane}
+@vindex Dwg_AECCUDbColModCutPlane
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModExtrusion} @anchor{Dwg_AECCUDbColModExtrusion}
+@vindex Dwg_AECCUDbColModExtrusion
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModGroup} @anchor{Dwg_AECCUDbColModGroup}
+@vindex Dwg_AECCUDbColModGroup
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModPath} @anchor{Dwg_AECCUDbColModPath}
+@vindex Dwg_AECCUDbColModPath
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModSubtract} @anchor{Dwg_AECCUDbColModSubtract}
+@vindex Dwg_AECCUDbColModSubtract
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModTransition} @anchor{Dwg_AECCUDbColModTransition}
+@vindex Dwg_AECCUDbColModTransition
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModifier
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModelDimension} @anchor{Dwg_AECCUDbColModelDimension}
+@vindex Dwg_AECCUDbColModelDimension
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColModelLimit
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModelLimit} @anchor{Dwg_AECCUDbColModelLimit}
+@vindex Dwg_AECCUDbColModelLimit
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColModifier} @anchor{Dwg_AECCUDbColModifier}
+@vindex Dwg_AECCUDbColModifier
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColObject} @anchor{Dwg_AECCUDbColObject}
+@vindex Dwg_AECCUDbColObject
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbGeo
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColParameter} @anchor{Dwg_AECCUDbColParameter}
+@vindex Dwg_AECCUDbColParameter
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDictRecord
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColPoint2d} @anchor{Dwg_AECCUDbColPoint2d}
+@vindex Dwg_AECCUDbColPoint2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColProfile} @anchor{Dwg_AECCUDbColProfile}
+@vindex Dwg_AECCUDbColProfile
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColWorkPlane} @anchor{Dwg_AECCUDbColWorkPlane}
+@vindex Dwg_AECCUDbColWorkPlane
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColWorkPlaneLimit} @anchor{Dwg_AECCUDbColWorkPlaneLimit}
+@vindex Dwg_AECCUDbColWorkPlaneLimit
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbColWorkPlaneRef} @anchor{Dwg_AECCUDbColWorkPlaneRef}
+@vindex Dwg_AECCUDbColWorkPlaneRef
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbColWorkPlane
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColBlock} @anchor{Dwg_AECCUDbDispRepColBlock}
+@vindex Dwg_AECCUDbDispRepColBlock
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColCircArc2d} @anchor{Dwg_AECCUDbDispRepColCircArc2d}
+@vindex Dwg_AECCUDbDispRepColCircArc2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConCoincident} @anchor{Dwg_AECCUDbDispRepColConCoincident}
+@vindex Dwg_AECCUDbDispRepColConCoincident
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConConcentric} @anchor{Dwg_AECCUDbDispRepColConConcentric}
+@vindex Dwg_AECCUDbDispRepColConConcentric
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConEqualDistance} @anchor{Dwg_AECCUDbDispRepColConEqualDistance}
+@vindex Dwg_AECCUDbDispRepColConEqualDistance
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConEqualRadius} @anchor{Dwg_AECCUDbDispRepColConEqualRadius}
+@vindex Dwg_AECCUDbDispRepColConEqualRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConMidpoint} @anchor{Dwg_AECCUDbDispRepColConMidpoint}
+@vindex Dwg_AECCUDbDispRepColConMidpoint
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConNormal} @anchor{Dwg_AECCUDbDispRepColConNormal}
+@vindex Dwg_AECCUDbDispRepColConNormal
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConParallel} @anchor{Dwg_AECCUDbDispRepColConParallel}
+@vindex Dwg_AECCUDbDispRepColConParallel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConPerpendicular} @anchor{Dwg_AECCUDbDispRepColConPerpendicular}
+@vindex Dwg_AECCUDbDispRepColConPerpendicular
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConSymmetric} @anchor{Dwg_AECCUDbDispRepColConSymmetric}
+@vindex Dwg_AECCUDbDispRepColConSymmetric
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConTangent} @anchor{Dwg_AECCUDbDispRepColConTangent}
+@vindex Dwg_AECCUDbDispRepColConTangent
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColConnector} @anchor{Dwg_AECCUDbDispRepColConnector}
+@vindex Dwg_AECCUDbDispRepColConnector
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimAngle} @anchor{Dwg_AECCUDbDispRepColDimAngle}
+@vindex Dwg_AECCUDbDispRepColDimAngle
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimDiameter} @anchor{Dwg_AECCUDbDispRepColDimDiameter}
+@vindex Dwg_AECCUDbDispRepColDimDiameter
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbDispRepColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimDistance} @anchor{Dwg_AECCUDbDispRepColDimDistance}
+@vindex Dwg_AECCUDbDispRepColDimDistance
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimLength} @anchor{Dwg_AECCUDbDispRepColDimLength}
+@vindex Dwg_AECCUDbDispRepColDimLength
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimMajorRadius} @anchor{Dwg_AECCUDbDispRepColDimMajorRadius}
+@vindex Dwg_AECCUDbDispRepColDimMajorRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbDispRepColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimMinorRadius} @anchor{Dwg_AECCUDbDispRepColDimMinorRadius}
+@vindex Dwg_AECCUDbDispRepColDimMinorRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbDispRepColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColDimRadius} @anchor{Dwg_AECCUDbDispRepColDimRadius}
+@vindex Dwg_AECCUDbDispRepColDimRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColEllipArc2d} @anchor{Dwg_AECCUDbDispRepColEllipArc2d}
+@vindex Dwg_AECCUDbDispRepColEllipArc2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColLayoutData} @anchor{Dwg_AECCUDbDispRepColLayoutData}
+@vindex Dwg_AECCUDbDispRepColLayoutData
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColLine2d} @anchor{Dwg_AECCUDbDispRepColLine2d}
+@vindex Dwg_AECCUDbDispRepColLine2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModAdd} @anchor{Dwg_AECCUDbDispRepColModAdd}
+@vindex Dwg_AECCUDbDispRepColModAdd
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModCutPlane} @anchor{Dwg_AECCUDbDispRepColModCutPlane}
+@vindex Dwg_AECCUDbDispRepColModCutPlane
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModExtrusion} @anchor{Dwg_AECCUDbDispRepColModExtrusion}
+@vindex Dwg_AECCUDbDispRepColModExtrusion
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModGroup} @anchor{Dwg_AECCUDbDispRepColModGroup}
+@vindex Dwg_AECCUDbDispRepColModGroup
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModPath} @anchor{Dwg_AECCUDbDispRepColModPath}
+@vindex Dwg_AECCUDbDispRepColModPath
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModSubtract} @anchor{Dwg_AECCUDbDispRepColModSubtract}
+@vindex Dwg_AECCUDbDispRepColModSubtract
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModTransition} @anchor{Dwg_AECCUDbDispRepColModTransition}
+@vindex Dwg_AECCUDbDispRepColModTransition
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColModifier} @anchor{Dwg_AECCUDbDispRepColModifier}
+@vindex Dwg_AECCUDbDispRepColModifier
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColPoint2d} @anchor{Dwg_AECCUDbDispRepColPoint2d}
+@vindex Dwg_AECCUDbDispRepColPoint2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColProfile} @anchor{Dwg_AECCUDbDispRepColProfile}
+@vindex Dwg_AECCUDbDispRepColProfile
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColWorkPlane} @anchor{Dwg_AECCUDbDispRepColWorkPlane}
+@vindex Dwg_AECCUDbDispRepColWorkPlane
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbDispRep
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbDispRepColWorkPlaneRef} @anchor{Dwg_AECCUDbDispRepColWorkPlaneRef}
+@vindex Dwg_AECCUDbDispRepColWorkPlaneRef
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUDbDispRepColWorkPlane
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbVarsAeccuCol} @anchor{Dwg_AECCUDbVarsAeccuCol}
+@vindex Dwg_AECCUDbVarsAeccuCol
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbVars
+@item version
+BS
+@item unknown_legacy
+B
+@item num_items
+BL
+@item items
+Dwg_AECCUDbVarsAeccuCol_items*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUDbVarsAeccuCol_items} @anchor{Dwg_AECCUDbVarsAeccuCol_items}
+@vindex Dwg_AECCUDbVarsAeccuCol_items
+
+@indentedblock
+@vtable @code
+
+@item key
+H
+@item num_objects
+BL
+@item objects
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColBlock} @anchor{Dwg_AECCUImpColBlock}
+@vindex Dwg_AECCUImpColBlock
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1a8
+H
+@item unknown_1b0
+H
+@item unknown_1c0
+BS
+@item unknown_1c4
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColCircArc2d} @anchor{Dwg_AECCUImpColCircArc2d}
+@vindex Dwg_AECCUImpColCircArc2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+@item is_circle
+B
+@item unknown_1e9
+B
+@item start_point
+2RD
+@item arc_point
+2RD
+@item end_point
+2RD
+@item radius
+BD
+@item center
+2RD
+@item unknown_1d8
+H
+@item unknown_1e0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConCoincident} @anchor{Dwg_AECCUImpColConCoincident}
+@vindex Dwg_AECCUImpColConCoincident
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConConcentric} @anchor{Dwg_AECCUImpColConConcentric}
+@vindex Dwg_AECCUImpColConConcentric
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConEqualDistance} @anchor{Dwg_AECCUImpColConEqualDistance}
+@vindex Dwg_AECCUImpColConEqualDistance
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+@item unknown_1c8
+H
+@item unknown_1d0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConEqualRadius} @anchor{Dwg_AECCUImpColConEqualRadius}
+@vindex Dwg_AECCUImpColConEqualRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConMidpoint} @anchor{Dwg_AECCUImpColConMidpoint}
+@vindex Dwg_AECCUImpColConMidpoint
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+@item unknown_1c8
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConNormal} @anchor{Dwg_AECCUImpColConNormal}
+@vindex Dwg_AECCUImpColConNormal
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConParallel} @anchor{Dwg_AECCUImpColConParallel}
+@vindex Dwg_AECCUImpColConParallel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConPerpendicular} @anchor{Dwg_AECCUImpColConPerpendicular}
+@vindex Dwg_AECCUImpColConPerpendicular
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConSymmetric} @anchor{Dwg_AECCUImpColConSymmetric}
+@vindex Dwg_AECCUImpColConSymmetric
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+@item unknown_1c8
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConTangent} @anchor{Dwg_AECCUImpColConTangent}
+@vindex Dwg_AECCUImpColConTangent
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColConstraint
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+@item unknown_1c8
+B
+@item unknown_1d0
+2RD
+@item unknown_1e0
+2RD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConnector} @anchor{Dwg_AECCUImpColConnector}
+@vindex Dwg_AECCUImpColConnector
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+H
+@item unknown_1b0
+BS
+@item unknown_1b4
+BS
+@item unknown_1b8
+BS
+@item unknown_1bc
+BS
+@item unknown_1c0
+BS
+@item unknown_1c8
+3BD
+@item num_unknown_1e0
+BL
+@item unknown_1e0
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColConstraint} @anchor{Dwg_AECCUImpColConstraint}
+@vindex Dwg_AECCUImpColConstraint
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColWorkPlaneLimit
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimAngle} @anchor{Dwg_AECCUImpColDimAngle}
+@vindex Dwg_AECCUImpColDimAngle
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColDimension
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1d8
+H
+@item unknown_1e0
+H
+@item unknown_1e8
+BS
+@item unknown_1ec
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimDiameter} @anchor{Dwg_AECCUImpColDimDiameter}
+@vindex Dwg_AECCUImpColDimDiameter
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimDistance} @anchor{Dwg_AECCUImpColDimDistance}
+@vindex Dwg_AECCUImpColDimDistance
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColDimension
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1d8
+H
+@item unknown_1e0
+H
+@item unknown_1e8
+H
+@item unknown_1f0
+BS
+@item unknown_1f8
+2RD
+@item unknown_208
+B
+@item unknown_210
+2RD
+@item unknown_220
+2RD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimLength} @anchor{Dwg_AECCUImpColDimLength}
+@vindex Dwg_AECCUImpColDimLength
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModelDimension
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimMajorRadius} @anchor{Dwg_AECCUImpColDimMajorRadius}
+@vindex Dwg_AECCUImpColDimMajorRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimMinorRadius} @anchor{Dwg_AECCUImpColDimMinorRadius}
+@vindex Dwg_AECCUImpColDimMinorRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColDimRadius
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimRadius} @anchor{Dwg_AECCUImpColDimRadius}
+@vindex Dwg_AECCUImpColDimRadius
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColDimension
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1d8
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColDimension} @anchor{Dwg_AECCUImpColDimension}
+@vindex Dwg_AECCUImpColDimension
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColWorkPlaneLimit
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1b8
+BD
+@item unknown_1c0
+2RD
+@item unknown_1d0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColEllipArc2d} @anchor{Dwg_AECCUImpColEllipArc2d}
+@vindex Dwg_AECCUImpColEllipArc2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+@item center
+2RD
+@item major_axis
+2RD
+@item minor_axis
+2RD
+@item major_radius
+BD
+@item minor_radius
+BD
+@item start_angle
+BD
+@item end_angle
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColGeometry} @anchor{Dwg_AECCUImpColGeometry}
+@vindex Dwg_AECCUImpColGeometry
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+BS
+@item unknown_1b0
+H
+@item unknown_1b8
+H
+@item unknown_1c0
+BS
+@item unknown_1c2
+B
+@item unknown_1c3
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColLayoutData} @anchor{Dwg_AECCUImpColLayoutData}
+@vindex Dwg_AECCUImpColLayoutData
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+H
+@item unknown_1b0
+H
+@item unknown_1b8
+H
+@item unknown_1c0
+H
+@item unknown_1c8
+H
+@item unknown_1d0
+H
+@item unknown_1d8
+H
+@item unknown_1e0
+H
+@item unknown_1e8
+H
+@item unknown_1f0
+BS
+@item unknown_1f4
+BS
+@item unknown_1f8
+BS
+@item unknown_1fc
+BS
+@item unknown_200
+BS
+@item unknown_204
+BS
+@item unknown_208
+BS
+@item unknown_20c
+BS
+@item unknown_210
+BS
+@item unknown_218
+3BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColLine2d} @anchor{Dwg_AECCUImpColLine2d}
+@vindex Dwg_AECCUImpColLine2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+@item start_point
+2RD
+@item end_point
+2RD
+@item unknown_1d8
+H
+@item unknown_1e0
+H
+@item unknown_1e8
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModAdd} @anchor{Dwg_AECCUImpColModAdd}
+@vindex Dwg_AECCUImpColModAdd
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item num_unknown_1a8
+BL
+@item unknown_1a8
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModCutPlane} @anchor{Dwg_AECCUImpColModCutPlane}
+@vindex Dwg_AECCUImpColModCutPlane
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+3BD
+@item unknown_1c0
+3BD
+@item unknown_1d8
+H
+@item unknown_1e0
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModExtrusion} @anchor{Dwg_AECCUImpColModExtrusion}
+@vindex Dwg_AECCUImpColModExtrusion
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+H
+@item unknown_1b0
+H
+@item unknown_1b8
+H
+@item unknown_1c0
+BD
+@item unknown_1d0
+BS
+@item unknown_1d4
+B
+@item unknown_1d5
+B
+@item unknown_1c8
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModGroup} @anchor{Dwg_AECCUImpColModGroup}
+@vindex Dwg_AECCUImpColModGroup
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item num_unknown_1a8
+BL
+@item unknown_1a8
+H*
+@item num_unused
+BL
+@item unused
+BS*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModPath} @anchor{Dwg_AECCUImpColModPath}
+@vindex Dwg_AECCUImpColModPath
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1c0
+BS
+@item unknown_1b0
+H
+@item unknown_1b8
+H
+@item unknown_1a8
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModSubtract} @anchor{Dwg_AECCUImpColModSubtract}
+@vindex Dwg_AECCUImpColModSubtract
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+H
+@item num_unknown_1b0
+BL
+@item unknown_1b0
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModTransition} @anchor{Dwg_AECCUImpColModTransition}
+@vindex Dwg_AECCUImpColModTransition
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModifier
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+H
+@item unknown_1b0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModelDimension} @anchor{Dwg_AECCUImpColModelDimension}
+@vindex Dwg_AECCUImpColModelDimension
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColModelLimit
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+BD
+@item unknown_1b0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModelLimit} @anchor{Dwg_AECCUImpColModelLimit}
+@vindex Dwg_AECCUImpColModelLimit
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColModifier} @anchor{Dwg_AECCUImpColModifier}
+@vindex Dwg_AECCUImpColModifier
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColObject} @anchor{Dwg_AECCUImpColObject}
+@vindex Dwg_AECCUImpColObject
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECImpGeo
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_198
+BS
+@item unknown_19c
+BS
+@item unknown_1a0
+T
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColParameter} @anchor{Dwg_AECCUImpColParameter}
+@vindex Dwg_AECCUImpColParameter
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECImpDictRecord
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_48
+H
+@item unknown_50
+BD
+@item unknown_70
+B
+@item unknown_71
+B
+@item unknown_74
+BS
+@item unknown_78
+BS
+@item unknown_58
+T
+@item expression
+T
+@item unknown_68
+T
+@item has_unknown_88
+B
+@item unknown_88
+Dwg_AECCUColEquationLinear
+@item has_unknown_80
+B
+@item equation_type
+BS
+@item unknown_80
+Dwg_AECCUColEquationLinear
+@item unknown_80_nonlinear
+Dwg_AECCUColEquationNonlinear
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColPoint2d} @anchor{Dwg_AECCUImpColPoint2d}
+@vindex Dwg_AECCUImpColPoint2d
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColGeometry
+@item version
+BS
+@item unknown_legacy
+B
+@item point
+2RD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColProfile} @anchor{Dwg_AECCUImpColProfile}
+@vindex Dwg_AECCUImpColProfile
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+H
+@item num_unknown_1b0
+BL
+@item unknown_1b0
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColWorkPlane} @anchor{Dwg_AECCUImpColWorkPlane}
+@vindex Dwg_AECCUImpColWorkPlane
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item num_unknown_1a8
+BL
+@item unknown_1a8
+3BD*
+@item num_unknown_1c0
+BL
+@item unknown_1c0
+H*
+@item origin
+3BD
+@item u_axis
+3BD
+@item v_axis
+3BD
+@item unknown_1f0
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColWorkPlaneLimit} @anchor{Dwg_AECCUImpColWorkPlaneLimit}
+@vindex Dwg_AECCUImpColWorkPlaneLimit
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColObject
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1a8
+BS
+@item unknown_1b0
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCUImpColWorkPlaneRef} @anchor{Dwg_AECCUImpColWorkPlaneRef}
+@vindex Dwg_AECCUImpColWorkPlaneRef
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCUImpColWorkPlane
+@item version
+BS
+@item unknown_legacy
+B
+@item unknown_1f8
+H
+@item unknown_200
+H
+@item unknown_208
+H
+@item unknown_210
+BD
+@item unknown_218
+B
 
 @end vtable
 @end indentedblock
