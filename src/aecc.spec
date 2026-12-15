@@ -2860,6 +2860,66 @@ DWG_AEC_CLASS (AECCDbBandStyleSetData)
     }
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCDbBuildingElementCol)
+  SUBCLASS (AeccDbBuildingElementCol)
+  AECC_VERSION (AECCDbBuildingElementCol, 1);
+  FIELD_T (unknown_18, 0);
+  FIELD_BD (unknown_58, 0);
+  FIELD_BD (unknown_60, 0);
+  FIELD_BL (unknown_48, 0);
+  FIELD_T (unknown_20, 0);
+  FIELD_BD (unknown_50, 0);
+  FIELD_T (unknown_28, 0);
+  FIELD_T (unknown_30, 0);
+  FIELD_BL (num_doors, 0);
+  AEC_REPEAT (_obj->num_doors, doors, Dwg_AECCDbBuildingElementCol_doors, i1)
+      FIELD_T (doors[i1].unknown_8, 0);
+      FIELD_T (doors[i1].unknown_c, 0);
+      FIELD_T (doors[i1].unknown_10, 0);
+      FIELD_BL (doors[i1].num_unknown_18, 0);
+      HANDLE_VECTOR (doors[i1].unknown_18, doors[i1].num_unknown_18, 5, 0);
+      FIELD_B (doors[i1].unknown_30, 0);
+      FIELD_B (doors[i1].unknown_31, 0);
+  AEC_END_REPEAT (doors)
+  FIELD_BL (num_floors, 0);
+  AEC_REPEAT (_obj->num_floors, floors, Dwg_AECCDbBuildingElementCol_floors, i1)
+      FIELD_T (floors[i1].unknown_8, 0);
+      FIELD_T (floors[i1].unknown_c, 0);
+      FIELD_T (floors[i1].unknown_10, 0);
+      FIELD_BL (floors[i1].num_unknown_18, 0);
+      HANDLE_VECTOR (floors[i1].unknown_18, floors[i1].num_unknown_18, 5, 0);
+      FIELD_BD (floors[i1].unknown_30, 0);
+  AEC_END_REPEAT (floors)
+  FIELD_BL (num_roofs, 0);
+  AEC_REPEAT (_obj->num_roofs, roofs, Dwg_AECCDbBuildingElementCol_roofs, i1)
+      FIELD_T (roofs[i1].unknown_8, 0);
+      FIELD_T (roofs[i1].unknown_c, 0);
+      FIELD_T (roofs[i1].unknown_10, 0);
+      FIELD_BL (roofs[i1].num_unknown_18, 0);
+      HANDLE_VECTOR (roofs[i1].unknown_18, roofs[i1].num_unknown_18, 5, 0);
+      FIELD_BD (roofs[i1].unknown_30, 0);
+      FIELD_BD (roofs[i1].unknown_38, 0);
+      FIELD_T (roofs[i1].unknown_40, 0);
+  AEC_END_REPEAT (roofs)
+  FIELD_BL (num_utility_connections, 0);
+  AEC_REPEAT (_obj->num_utility_connections, utility_connections, Dwg_AECCDbBuildingElementCol_utility_connections, i1)
+      FIELD_T (utility_connections[i1].unknown_8, 0);
+      FIELD_T (utility_connections[i1].unknown_10, 0);
+      FIELD_T (utility_connections[i1].unknown_18, 0);
+      FIELD_3BD (utility_connections[i1].unknown_20, 0);
+  AEC_END_REPEAT (utility_connections)
+  FIELD_RC (unknown_e8, 0);
+  FIELD_T (unknown_38, 0);
+  FIELD_BL (unknown_44, 0);
+  FIELD_BL (unknown_40, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbBuildingSite)
+  AEC_BASE (AECDbMvBlockRef);
+  SUBCLASS (AeccDbBuildingSite)
+  AECC_VERSION (AECCDbBuildingSite, 1);
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCDbBuildingSiteStyle)
   AEC_BASE (AECCDbStyle);
   SUBCLASS (AeccDbBuildingSiteStyle)
@@ -2911,6 +2971,11 @@ DWG_AEC_CLASS (AECCDbCFDBVolumeSurface)
   FIELD_B (unknown_e8, 0);
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCDbCSVGrid)
+  SUBCLASS (AeccDbCSVGrid)
+  AECC_VERSION (AECCDbCSVGrid, 1);
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCDbViewportConfig)
   AEC_BASE (AECCDbStyle);
   SUBCLASS (AeccDbViewportConfig)
@@ -2934,6 +2999,42 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbCantDiagram)
   AEC_BASE (AECCDbEntity);
   SUBCLASS (AeccDbCantDiagram)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbCatchmentArea)
+  AEC_BASE (AECCDbEntity);
+  SUBCLASS (AeccDbCatchmentArea)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbCatchmentAreaGroup)
+  AEC_BASE (AECCDbTreeNode);
+  SUBCLASS (AeccDbCatchmentAreaGroup)
+  FIELD_BL (num_catchment_areas, 0);
+  HANDLE_VECTOR (catchment_areas, num_catchment_areas, 5, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbCatchmentAreaGroups)
+  AEC_BASE (AECCDbTreeNode);
+  SUBCLASS (AeccDbCatchmentAreaGroups)
+  if (aecc_version >= 905)
+    {
+      FIELD_BL (num_groups, 0);
+      AEC_REPEAT (_obj->num_groups, groups, Dwg_AECCDbCatchmentAreaGroups_groups, i1)
+          if (aecc_version >= 922 && aecc_version <= 925)
+            {
+              FIELD_HANDLE (groups[i1].group_owned, 2, 0);
+            }
+          else
+            {
+              FIELD_HANDLE (groups[i1].group, 5, 0);
+            }
+      AEC_END_REPEAT (groups)
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbCatchmentAreaLabel)
+  AEC_BASE (AECCDbFeatureLabel);
+  SUBCLASS (AeccDbCatchmentAreaLabel)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCatchmentAreaStyle)
@@ -3805,6 +3906,11 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbFittingStyle)
   AEC_BASE (AECCDbStyle);
   SUBCLASS (AeccDbFittingStyle)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbFlowSegmentLabel)
+  AEC_BASE (AECCDbFeatureLabel);
+  SUBCLASS (AeccDbFlowSegmentLabel)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbFormatManagerObject)
@@ -5810,6 +5916,16 @@ DWG_AEC_CLASS (AECCDbSectionCorridor)
   SUBCLASS (AeccDbSectionCorridor)
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCDbSectionLabeling)
+  AEC_BASE (AECCDbAutoFeatureLabeling);
+  SUBCLASS (AeccDbSectionLabeling)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbSectionCorridorPointLabeling)
+  AEC_BASE (AECCDbSectionLabeling);
+  SUBCLASS (AeccDbSectionCorridorPointLabeling)
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCDbSectionCrossingLabel)
   AEC_BASE (AECCDbFeatureLabel);
   SUBCLASS (AeccDbSectionCrossingLabel)
@@ -5818,11 +5934,6 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbSectionDataBandLabeling)
   AEC_BASE (AECCDbSectionBandLabeling);
   SUBCLASS (AECCLand100)
-DWG_AEC_CLASS_END
-
-DWG_AEC_CLASS (AECCDbSectionLabeling)
-  AEC_BASE (AECCDbAutoFeatureLabeling);
-  SUBCLASS (AeccDbSectionLabeling)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbSectionGradeBreakLabeling)
@@ -6144,6 +6255,24 @@ DWG_AEC_CLASS (AECCDbTreeNodeCloneHelper)
   AECC_VERSION (AECCDbTreeNodeCloneHelper, 1);
   FIELD_BL (num_nodes, 0);
   HANDLE_VECTOR (nodes, num_nodes, 5, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbTrueSectionPipeNetwork)
+  SUBCLASS (AeccDbTrueSectionPipeNetwork)
+  AECC_VERSION (AECCDbTrueSectionPipeNetwork, 1);
+  FIELD_HANDLE (unknown_28, 4, 0);
+  FIELD_BL (num_items, 0);
+  AEC_REPEAT (_obj->num_items, items, Dwg_AECCDbTrueSectionPipeNetwork_items, i1)
+      FIELD_HANDLE (items[i1].key, 5, 0);
+      FIELD_BL (items[i1].num_parts, 0);
+      AEC_REPEAT (_obj->items[i1].num_parts, items[i1].parts, Dwg_AECCDbTrueSectionPipeNetwork_parts, i2)
+          FIELD_BL (items[i1].parts[i2].id, 0);
+          FIELD_BL (items[i1].parts[i2].num_unknown_8, 0);
+          HANDLE_VECTOR (items[i1].parts[i2].unknown_8, items[i1].parts[i2].num_unknown_8, 4, 0);
+          FIELD_BL (items[i1].parts[i2].num_unknown_20, 0);
+          HANDLE_VECTOR (items[i1].parts[i2].unknown_20, items[i1].parts[i2].num_unknown_20, 4, 0);
+      AEC_END_REPEAT (items[i1].parts)
+  AEC_END_REPEAT (items)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbUsedPropertySetPathHost)
@@ -6783,6 +6912,12 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbViewProfileViewDepthLabel)
   AEC_BASE (AECCDbViewLabeling);
   SUBCLASS (AeccDbViewProfileViewDepthLabel)
+  FIELD_BS (class_version, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbViewRehabNoteLabel)
+  AEC_BASE (AECCDbViewLabeling);
+  SUBCLASS (AeccDbViewRehabNoteLabel)
   FIELD_BS (class_version, 0);
 DWG_AEC_CLASS_END
 
@@ -8479,6 +8614,29 @@ DWG_AEC_CLASS (AECCImpAutoFeatureLine)
   FIELD_BD (unknown_1e0, 0);
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCImpBuildingSite)
+  AEC_BASE (AECImpMvBlockRef);
+  SUBCLASS (AeccImpBuildingSite)
+  AECC_VERSION (AECCImpBuildingSite, 1);
+  AEC_SUB (properties, AECCVariantArray);
+  if (aecc_version >= 505)
+    {
+      FIELD_B (has_unknown_data, 0);
+      if (_obj->has_unknown_data)
+        {
+          FIELD_BL (num_unknown_data, 0);
+          AEC_REPEAT (_obj->num_unknown_data, unknown_data, Dwg_AECCImpBuildingSite_unknown_data, i1)
+              FIELD_BL (unknown_data[i1].unknown_0, 0);
+              FIELD_T (unknown_data[i1].unknown_8, 0);
+              FIELD_BL (unknown_data[i1].unknown_10, 0);
+              FIELD_BL (unknown_data[i1].unknown_14, 0);
+              FIELD_HANDLE (unknown_data[i1].unknown_18, 5, 0);
+          AEC_END_REPEAT (unknown_data)
+        }
+    }
+  FIELD_HANDLE (unknown_288, 4, 0);
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCImpProfileBandLabeling)
   AEC_BASE (AECCImpAutoFeatureLabeling);
   SUBCLASS (AeccImpProfileBandLabeling)
@@ -8499,6 +8657,117 @@ DWG_AEC_CLASS (AECCImpCantDiagram)
   FIELD_BL (unknown_150, 0);
   FIELD_BD (start_station, 0);
   FIELD_BD (end_station, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpCatchmentArea_Tc)
+  FIELD_BL (type, 0);
+  if (_obj->type == 1)
+    {
+      FIELD_BL (num_flow_datas, 0);
+      AEC_REPEAT (_obj->num_flow_datas, flow_datas, Dwg_AECCImpCatchmentArea_Tc_flow_datas, i1)
+          FIELD_BD (flow_datas[i1].unknown_10, 0);
+          FIELD_BD (flow_datas[i1].unknown_18, 0);
+          FIELD_BL (flow_datas[i1].type, 0);
+          if (_obj->flow_datas[i1].type == 1)
+            {
+              FIELD_BD (flow_datas[i1].sheet_20, 0);
+              FIELD_BD (flow_datas[i1].sheet_28, 0);
+            }
+          if (_obj->flow_datas[i1].type == 2)
+            {
+              FIELD_BL (flow_datas[i1].shallow_20, 0);
+            }
+          if (_obj->flow_datas[i1].type == 3)
+            {
+              FIELD_BD (flow_datas[i1].channel_20, 0);
+              FIELD_BD (flow_datas[i1].channel_28, 0);
+              FIELD_BD (flow_datas[i1].channel_30, 0);
+            }
+      AEC_END_REPEAT (flow_datas)
+    }
+  if (_obj->type == 2)
+    {
+      FIELD_BD (time_of_concentration, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpCatchmentArea)
+  AEC_BASE (AECCImpEnt);
+  SUBCLASS (AeccImpCatchmentArea)
+  if (aecc_version >= 916)
+    {
+      FIELD_HANDLE (unknown_198, 4, 0);
+    }
+  if (aecc_version < 911)
+    {
+      FIELD_HANDLE (unknown_180_r1, 4, 0);
+    }
+  else
+    {
+      FIELD_HANDLE (unknown_180, 5, 0);
+    }
+  FIELD_HANDLE (unknown_188, 4, 0);
+  if (aecc_version < 909)
+    {
+      FIELD_HANDLE (unused_1, 4, 0);
+      FIELD_HANDLE (unused_2, 4, 0);
+    }
+  if (aecc_version >= 908)
+    {
+      FIELD_HANDLE (unknown_190, 5, 0);
+    }
+  if (aecc_version < 908)
+    {
+      FIELD_BL (tc_type, 0);
+      if (_obj->tc_type == 1)
+        {
+          FIELD_BL (num_flow_datas, 0);
+          AEC_REPEAT (_obj->num_flow_datas, flow_datas, Dwg_AECCImpCatchmentArea_flow_datas, i1)
+              FIELD_BD (flow_datas[i1].unknown_10, 0);
+              FIELD_BD (flow_datas[i1].unknown_18, 0);
+              FIELD_BL (flow_datas[i1].type, 0);
+              if (_obj->flow_datas[i1].type == 1)
+                {
+                  FIELD_BD (flow_datas[i1].sheet_20, 0);
+                  FIELD_BD (flow_datas[i1].sheet_28, 0);
+                }
+              if (_obj->flow_datas[i1].type == 2)
+                {
+                  FIELD_BL (flow_datas[i1].shallow_20, 0);
+                }
+              if (_obj->flow_datas[i1].type == 3)
+                {
+                  FIELD_BD (flow_datas[i1].channel_20, 0);
+                  FIELD_BD (flow_datas[i1].channel_28, 0);
+                  FIELD_BD (flow_datas[i1].channel_30, 0);
+                }
+          AEC_END_REPEAT (flow_datas)
+        }
+    }
+  else
+    {
+      FIELD_BL (tc_method, 0);
+      FIELD_BL (num_tcs, 0);
+      AEC_REPEAT (_obj->num_tcs, tcs, Dwg_AECCImpCatchmentArea_tcs, i1)
+          AEC_SUB (tcs[i1].tc, AECCImpCatchmentArea_Tc);
+      AEC_END_REPEAT (tcs)
+    }
+  FIELD_BL (num_unknown_points_1, 0);
+  AEC_3BD_VECTOR (unknown_points_1, num_unknown_points_1, 0);
+  FIELD_BL (num_unknown_points_2, 0);
+  AEC_3BD_VECTOR (unknown_points_2, num_unknown_points_2, 0);
+  FIELD_RC (unknown_rc1, 0);
+  FIELD_BL (unknown_bl, 0);
+  FIELD_BD (unknown_bd1, 0);
+  FIELD_RC (unknown_rc2, 0);
+  FIELD_BD (unknown_bd2, 0);
+  FIELD_BD (unknown_bd3, 0);
+  FIELD_BD (unknown_bd4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpCatchmentAreaLabel)
+  AEC_BASE (AECCImpFeatureLabel);
+  SUBCLASS (AeccImpCatchmentAreaLabel)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCImpCogoBandLabeling)
@@ -8873,6 +9142,11 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCImpFittingProfileLabel)
   AEC_BASE (AECCImpPressurePartProfileLabel);
   SUBCLASS (AeccImpFittingProfileLabel)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpFlowSegmentLabel)
+  AEC_BASE (AECCImpFeatureLabel);
+  SUBCLASS (AeccImpFlowSegmentLabel)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCImpGeneralLabel)
@@ -10537,17 +10811,6 @@ DWG_AEC_CLASS (AECCImpSectionCorridor)
   FIELD_BL (unknown_298, 0);
 DWG_AEC_CLASS_END
 
-DWG_AEC_CLASS (AECCImpSectionCrossingLabel)
-  AEC_BASE (AECCImpFeatureLabel);
-  SUBCLASS (AeccImpSectionCrossingLabel)
-  AEC_SUB (unknown_2d0, AECCXRefHeader);
-DWG_AEC_CLASS_END
-
-DWG_AEC_CLASS (AECCImpSectionDataBandLabeling)
-  AEC_BASE (AECCImpSectionBandLabeling);
-  SUBCLASS (AeccImpSectionDataBandLabeling)
-DWG_AEC_CLASS_END
-
 DWG_AEC_CLASS (AECCImpSectionLabeling)
   AEC_BASE (AECCImpAutoFeatureLabeling);
   SUBCLASS (AeccImpSectionLabeling)
@@ -10559,6 +10822,22 @@ DWG_AEC_CLASS (AECCImpSectionLabeling)
     {
       AEC_SUB (graph_cross_section, AECCXRefHeader);
     }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpSectionCorridorPointLabeling)
+  AEC_BASE (AECCImpSectionLabeling);
+  SUBCLASS (AeccImpSectionCorridorPointLabeling)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpSectionCrossingLabel)
+  AEC_BASE (AECCImpFeatureLabel);
+  SUBCLASS (AeccImpSectionCrossingLabel)
+  AEC_SUB (unknown_2d0, AECCXRefHeader);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpSectionDataBandLabeling)
+  AEC_BASE (AECCImpSectionBandLabeling);
+  SUBCLASS (AeccImpSectionDataBandLabeling)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCImpSectionGradeBreakLabeling)
@@ -14857,6 +15136,20 @@ DWG_OBJECT (AECC_BAND_STYLE_SET)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// AeccDbBuildingElementCol
+DWG_OBJECT (AECC_BUILDINGELEMENTCOL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbBuildingElementCol);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbBuildingSite
+DWG_ENTITY (AECC_BUILDINGSITE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbBuildingSite);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
 // AeccDbBuildingSiteStyle
 DWG_OBJECT (AECC_BUILDING_SITE_STYLE)
   HANDLE_UNKNOWN_BITS;
@@ -14884,6 +15177,20 @@ DWG_OBJECT (AECC_CANT_DIAGRAM_VIEW_STYLE)
   AECC_TOP (AECCDbGraphStyleCant);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
+
+// AeccDbCatchmentArea
+DWG_ENTITY (AECC_CATCHMENT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbCatchmentArea);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccDbCatchmentAreaLabel
+DWG_ENTITY (AECC_CATCHMENTAREA_LABEL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbCatchmentAreaLabel);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
 
 // AeccDbCatchmentAreaStyle
 DWG_OBJECT (AECC_CATCHMENT_STYLE)
@@ -14959,6 +15266,13 @@ DWG_ENTITY_END
 DWG_ENTITY (AECC_CROSSING__PIPE_PROFILE_LABEL)
   HANDLE_UNKNOWN_BITS;
   AECC_TOP (AECCDbCrossingPipeProfileLabel);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccDbCSVGrid
+DWG_ENTITY (AECC_CSVGRID)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbCSVGrid);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
@@ -15837,6 +16151,13 @@ DWG_OBJECT (AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// AeccDbViewRehabNoteLabel
+DWG_OBJECT (AECC_DISP_REP_REHAB_NOTE_LABEL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbViewRehabNoteLabel);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 // AeccDbDispRepRehabWarningMarker
 DWG_OBJECT (AECC_DISP_REP_REHAB_WARNING_MARKER)
   HANDLE_UNKNOWN_BITS;
@@ -16376,6 +16697,13 @@ DWG_OBJECT (AECC_FITTING_STYLE)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// AeccDbFlowSegmentLabel
+DWG_ENTITY (AECC_FLOWPATH_LABEL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbFlowSegmentLabel);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
 // AeccDbFormatManagerObject
 DWG_OBJECT (AECC_FORMAT_MANAGER_OBJECT)
   HANDLE_UNKNOWN_BITS;
@@ -16828,6 +17156,13 @@ DWG_OBJECT_END
 DWG_OBJECT (AECC_NETWORK_RULE)
   HANDLE_UNKNOWN_BITS;
   AECC_TOP (AECCDbNetworkRule);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbTrueSectionPipeNetwork
+DWG_OBJECT (AECC_NETWORK_TRUESECTION)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbTrueSectionPipeNetwork);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -17580,6 +17915,13 @@ DWG_ENTITY (AECC_SECTION_CORRIDOR)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+// AeccDbSectionCorridorPointLabeling
+DWG_ENTITY (AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbSectionCorridorPointLabeling);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
 // AeccDbSectionCrossingLabel
 DWG_ENTITY (AECC_SECTION_CROSSING_LABEL)
   HANDLE_UNKNOWN_BITS;
@@ -17817,6 +18159,20 @@ DWG_ENTITY (AECC_STRUCTURE_SECTION_LABEL)
   AECC_TOP (AECCDbStructureSectionLabel);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
+
+// AeccDbCatchmentAreaGroup
+DWG_OBJECT (AECC_STR_CATCHMENT_AREA_GROUP)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbCatchmentAreaGroup);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbCatchmentAreaGroups
+DWG_OBJECT (AECC_STR_CATCHMENT_AREA_GROUPS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbCatchmentAreaGroups);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
 
 // AeccDbStructureStyle
 DWG_OBJECT (AECC_STUCTURE_STYLE)

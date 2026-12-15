@@ -216,16 +216,23 @@ DWG_AEC_DECL (AECCDbFeatureLine);
 DWG_AEC_DECL (AECCDbAutoCorridorFeatureLine);
 DWG_AEC_DECL (AECCDbAutoFeatureLine);
 DWG_AEC_DECL (AECCDbBandStyleSetData);
+DWG_AEC_DECL (AECCDbBuildingElementCol);
+DWG_AEC_DECL (AECCDbBuildingSite);
 DWG_AEC_DECL (AECCDbBuildingSiteStyle);
 DWG_AEC_DECL (AECCDbCFDBBoundedVolume);
 DWG_AEC_DECL (AECCDbCFDBData);
 DWG_AEC_DECL (AECCDbCFDBVolumeSet);
 DWG_AEC_DECL (AECCDbCFDBVolumeSurface);
+DWG_AEC_DECL (AECCDbCSVGrid);
 DWG_AEC_DECL (AECCDbViewportConfig);
 DWG_AEC_DECL (AECCDbCSVViewportConfig);
 DWG_AEC_DECL (AECCDbProfileBandLabeling);
 DWG_AEC_DECL (AECCDbCantBandLabeling);
 DWG_AEC_DECL (AECCDbCantDiagram);
+DWG_AEC_DECL (AECCDbCatchmentArea);
+DWG_AEC_DECL (AECCDbCatchmentAreaGroup);
+DWG_AEC_DECL (AECCDbCatchmentAreaGroups);
+DWG_AEC_DECL (AECCDbCatchmentAreaLabel);
 DWG_AEC_DECL (AECCDbCatchmentAreaStyle);
 DWG_AEC_DECL (AECCDbCivilViewportConfig);
 DWG_AEC_DECL (AECCDbClassFolderNode);
@@ -333,6 +340,7 @@ DWG_AEC_DECL (AECCDbFitting);
 DWG_AEC_DECL (AECCDbFittingLabel);
 DWG_AEC_DECL (AECCDbFittingProfileLabel);
 DWG_AEC_DECL (AECCDbFittingStyle);
+DWG_AEC_DECL (AECCDbFlowSegmentLabel);
 DWG_AEC_DECL (AECCDbFormatManagerObject);
 DWG_AEC_DECL (AECCDbGeneralLabel);
 DWG_AEC_DECL (AECCDbGrading);
@@ -518,9 +526,10 @@ DWG_AEC_DECL (AECCDbSampleLineStyle);
 DWG_AEC_DECL (AECCDbScheduleTableStyle);
 DWG_AEC_DECL (AECCDbSectionBandLabeling);
 DWG_AEC_DECL (AECCDbSectionCorridor);
+DWG_AEC_DECL (AECCDbSectionLabeling);
+DWG_AEC_DECL (AECCDbSectionCorridorPointLabeling);
 DWG_AEC_DECL (AECCDbSectionCrossingLabel);
 DWG_AEC_DECL (AECCDbSectionDataBandLabeling);
-DWG_AEC_DECL (AECCDbSectionLabeling);
 DWG_AEC_DECL (AECCDbSectionGradeBreakLabeling);
 DWG_AEC_DECL (AECCDbSectionLabelsDlgTemplate);
 DWG_AEC_DECL (AECCDbSectionOffsetLabeling);
@@ -570,6 +579,7 @@ DWG_AEC_DECL (AECCDbSvNetwork);
 DWG_AEC_DECL (AECCDbSvNetworkStyle);
 DWG_AEC_DECL (AECCDbTagManager);
 DWG_AEC_DECL (AECCDbTreeNodeCloneHelper);
+DWG_AEC_DECL (AECCDbTrueSectionPipeNetwork);
 DWG_AEC_DECL (AECCDbUsedPropertySetPathHost);
 DWG_AEC_DECL (AECCDbUserDefinedAttribute);
 DWG_AEC_DECL (AECCDbUserDefinedAttributeClassification);
@@ -668,6 +678,7 @@ DWG_AEC_DECL (AECCDbViewProfileCrossingLabeling);
 DWG_AEC_DECL (AECCDbViewProfileDataBandLabeling);
 DWG_AEC_DECL (AECCDbViewProfileProjectionLabeling);
 DWG_AEC_DECL (AECCDbViewProfileViewDepthLabel);
+DWG_AEC_DECL (AECCDbViewRehabNoteLabel);
 DWG_AEC_DECL (AECCDbViewRightofWay);
 DWG_AEC_DECL (AECCDbViewSampleLineLabeling);
 DWG_AEC_DECL (AECCDbViewSectionCorridorPointLabeling);
@@ -771,9 +782,13 @@ DWG_AEC_DECL (AECCImpAssembly);
 DWG_AEC_DECL (AECCImpFeatureLine);
 DWG_AEC_DECL (AECCImpAutoCorridorFeatureLine);
 DWG_AEC_DECL (AECCImpAutoFeatureLine);
+DWG_AEC_DECL (AECCImpBuildingSite);
 DWG_AEC_DECL (AECCImpProfileBandLabeling);
 DWG_AEC_DECL (AECCImpCantBandLabeling);
 DWG_AEC_DECL (AECCImpCantDiagram);
+DWG_AEC_DECL (AECCImpCatchmentArea_Tc);
+DWG_AEC_DECL (AECCImpCatchmentArea);
+DWG_AEC_DECL (AECCImpCatchmentAreaLabel);
 DWG_AEC_DECL (AECCImpCogoBandLabeling);
 DWG_AEC_DECL (AECCImpCorridor_SurfaceData);
 DWG_AEC_DECL (AECCImpCorridor_DatumDef);
@@ -794,6 +809,7 @@ DWG_AEC_DECL (AECCImpFaceScheduleTable);
 DWG_AEC_DECL (AECCImpFitting);
 DWG_AEC_DECL (AECCImpFittingLabel);
 DWG_AEC_DECL (AECCImpFittingProfileLabel);
+DWG_AEC_DECL (AECCImpFlowSegmentLabel);
 DWG_AEC_DECL (AECCImpGeneralLabel);
 DWG_AEC_DECL (AECCImpGrading);
 DWG_AEC_DECL (AECCImpGraphLine);
@@ -874,9 +890,10 @@ DWG_AEC_DECL (AECCImpSampleLineGroup);
 DWG_AEC_DECL (AECCImpSampleLineLabeling);
 DWG_AEC_DECL (AECCImpSectionBandLabeling);
 DWG_AEC_DECL (AECCImpSectionCorridor);
+DWG_AEC_DECL (AECCImpSectionLabeling);
+DWG_AEC_DECL (AECCImpSectionCorridorPointLabeling);
 DWG_AEC_DECL (AECCImpSectionCrossingLabel);
 DWG_AEC_DECL (AECCImpSectionDataBandLabeling);
-DWG_AEC_DECL (AECCImpSectionLabeling);
 DWG_AEC_DECL (AECCImpSectionGradeBreakLabeling);
 DWG_AEC_DECL (AECCImpSectionOffsetLabeling);
 DWG_AEC_DECL (AECCImpSectionMinorOffsetLabeling);
@@ -1193,6 +1210,9 @@ static const struct aecc_classname
   { "AeccImpAppurtenance", DWG_AEC_TYPE_AECCImpAppurtenance },
   { "AeccImpAppurtenanceProfileLabel", DWG_AEC_TYPE_AECCImpAppurtenanceProfileLabel },
   { "AeccImpAssembly", DWG_AEC_TYPE_AECCImpAssembly },
+  { "AeccImpBuildingSite", DWG_AEC_TYPE_AECCImpBuildingSite },
+  { "AeccImpCatchmentArea", DWG_AEC_TYPE_AECCImpCatchmentArea },
+  { "AeccImpCatchmentAreaLabel", DWG_AEC_TYPE_AECCImpCatchmentAreaLabel },
   { "AeccImpCorridor", DWG_AEC_TYPE_AECCImpCorridor },
   { "AeccImpCrossingPipeProfileLabel", DWG_AEC_TYPE_AECCImpCrossingPipeProfileLabel },
   { "AeccImpCrossingPressurePipeProfileLabel", DWG_AEC_TYPE_AECCImpCrossingPressurePipeProfileLabel },
@@ -1200,6 +1220,7 @@ static const struct aecc_classname
   { "AeccImpEnt", DWG_AEC_TYPE_AECCImpEnt },
   { "AeccImpFitting", DWG_AEC_TYPE_AECCImpFitting },
   { "AeccImpFittingProfileLabel", DWG_AEC_TYPE_AECCImpFittingProfileLabel },
+  { "AeccImpFlowSegmentLabel", DWG_AEC_TYPE_AECCImpFlowSegmentLabel },
   { "AeccImpGeo", DWG_AEC_TYPE_AECCImpGeo },
   { "AeccImpGeo_aec", DWG_AEC_TYPE_AECCImpGeo_aec },
   { "AeccImpGraphProfileNetworkPart", DWG_AEC_TYPE_AECCImpGraphProfileNetworkPart },
@@ -1237,6 +1258,7 @@ static const struct aecc_classname
   { "AeccImpRoadwayState", DWG_AEC_TYPE_AECCImpRoadwayState },
   { "AeccImpRuntimeState", DWG_AEC_TYPE_AECCImpRuntimeState },
   { "AeccImpSectionCorridor", DWG_AEC_TYPE_AECCImpSectionCorridor },
+  { "AeccImpSectionCorridorPointLabeling", DWG_AEC_TYPE_AECCImpSectionCorridorPointLabeling },
   { "AeccImpSectionPipeNetwork", DWG_AEC_TYPE_AECCImpSectionPipeNetwork },
   { "AeccImpSectionPressurePipeNetwork", DWG_AEC_TYPE_AECCImpSectionPressurePipeNetwork },
   { "AeccImpSpanningPipeLabel", DWG_AEC_TYPE_AECCImpSpanningPipeLabel },
@@ -1512,6 +1534,10 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbAutoFeatureLine);
     case DWG_AEC_TYPE_AECCDbBandStyleSetData:
       return sizeof (Dwg_AECCDbBandStyleSetData);
+    case DWG_AEC_TYPE_AECCDbBuildingElementCol:
+      return sizeof (Dwg_AECCDbBuildingElementCol);
+    case DWG_AEC_TYPE_AECCDbBuildingSite:
+      return sizeof (Dwg_AECCDbBuildingSite);
     case DWG_AEC_TYPE_AECCDbBuildingSiteStyle:
       return sizeof (Dwg_AECCDbBuildingSiteStyle);
     case DWG_AEC_TYPE_AECCDbCFDBBoundedVolume:
@@ -1522,12 +1548,22 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbCFDBVolumeSet);
     case DWG_AEC_TYPE_AECCDbCFDBVolumeSurface:
       return sizeof (Dwg_AECCDbCFDBVolumeSurface);
+    case DWG_AEC_TYPE_AECCDbCSVGrid:
+      return sizeof (Dwg_AECCDbCSVGrid);
     case DWG_AEC_TYPE_AECCDbCSVViewportConfig:
       return sizeof (Dwg_AECCDbCSVViewportConfig);
     case DWG_AEC_TYPE_AECCDbCantBandLabeling:
       return sizeof (Dwg_AECCDbCantBandLabeling);
     case DWG_AEC_TYPE_AECCDbCantDiagram:
       return sizeof (Dwg_AECCDbCantDiagram);
+    case DWG_AEC_TYPE_AECCDbCatchmentArea:
+      return sizeof (Dwg_AECCDbCatchmentArea);
+    case DWG_AEC_TYPE_AECCDbCatchmentAreaGroup:
+      return sizeof (Dwg_AECCDbCatchmentAreaGroup);
+    case DWG_AEC_TYPE_AECCDbCatchmentAreaGroups:
+      return sizeof (Dwg_AECCDbCatchmentAreaGroups);
+    case DWG_AEC_TYPE_AECCDbCatchmentAreaLabel:
+      return sizeof (Dwg_AECCDbCatchmentAreaLabel);
     case DWG_AEC_TYPE_AECCDbCatchmentAreaStyle:
       return sizeof (Dwg_AECCDbCatchmentAreaStyle);
     case DWG_AEC_TYPE_AECCDbCivilViewportConfig:
@@ -1716,6 +1752,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbFittingProfileLabel);
     case DWG_AEC_TYPE_AECCDbFittingStyle:
       return sizeof (Dwg_AECCDbFittingStyle);
+    case DWG_AEC_TYPE_AECCDbFlowSegmentLabel:
+      return sizeof (Dwg_AECCDbFlowSegmentLabel);
     case DWG_AEC_TYPE_AECCDbFormatManagerObject:
       return sizeof (Dwg_AECCDbFormatManagerObject);
     case DWG_AEC_TYPE_AECCDbGeneralLabel:
@@ -2088,6 +2126,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbSectionBandStyleSetData);
     case DWG_AEC_TYPE_AECCDbSectionCorridor:
       return sizeof (Dwg_AECCDbSectionCorridor);
+    case DWG_AEC_TYPE_AECCDbSectionCorridorPointLabeling:
+      return sizeof (Dwg_AECCDbSectionCorridorPointLabeling);
     case DWG_AEC_TYPE_AECCDbSectionCrossingLabel:
       return sizeof (Dwg_AECCDbSectionCrossingLabel);
     case DWG_AEC_TYPE_AECCDbSectionDataBandLabeling:
@@ -2196,6 +2236,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbTreeNode);
     case DWG_AEC_TYPE_AECCDbTreeNodeCloneHelper:
       return sizeof (Dwg_AECCDbTreeNodeCloneHelper);
+    case DWG_AEC_TYPE_AECCDbTrueSectionPipeNetwork:
+      return sizeof (Dwg_AECCDbTrueSectionPipeNetwork);
     case DWG_AEC_TYPE_AECCDbUsedPropertySetPathHost:
       return sizeof (Dwg_AECCDbUsedPropertySetPathHost);
     case DWG_AEC_TYPE_AECCDbUserDefinedAttribute:
@@ -2384,6 +2426,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbViewProfileProjectionLabeling);
     case DWG_AEC_TYPE_AECCDbViewProfileViewDepthLabel:
       return sizeof (Dwg_AECCDbViewProfileViewDepthLabel);
+    case DWG_AEC_TYPE_AECCDbViewRehabNoteLabel:
+      return sizeof (Dwg_AECCDbViewRehabNoteLabel);
     case DWG_AEC_TYPE_AECCDbViewRightofWay:
       return sizeof (Dwg_AECCDbViewRightofWay);
     case DWG_AEC_TYPE_AECCDbViewSampleLineLabeling:
@@ -2550,10 +2594,18 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCImpAutoFeatureLabeling);
     case DWG_AEC_TYPE_AECCImpAutoFeatureLine:
       return sizeof (Dwg_AECCImpAutoFeatureLine);
+    case DWG_AEC_TYPE_AECCImpBuildingSite:
+      return sizeof (Dwg_AECCImpBuildingSite);
     case DWG_AEC_TYPE_AECCImpCantBandLabeling:
       return sizeof (Dwg_AECCImpCantBandLabeling);
     case DWG_AEC_TYPE_AECCImpCantDiagram:
       return sizeof (Dwg_AECCImpCantDiagram);
+    case DWG_AEC_TYPE_AECCImpCatchmentArea:
+      return sizeof (Dwg_AECCImpCatchmentArea);
+    case DWG_AEC_TYPE_AECCImpCatchmentAreaLabel:
+      return sizeof (Dwg_AECCImpCatchmentAreaLabel);
+    case DWG_AEC_TYPE_AECCImpCatchmentArea_Tc:
+      return sizeof (Dwg_AECCImpCatchmentArea_Tc);
     case DWG_AEC_TYPE_AECCImpCogoBandLabeling:
       return sizeof (Dwg_AECCImpCogoBandLabeling);
     case DWG_AEC_TYPE_AECCImpCorridor:
@@ -2594,6 +2646,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCImpFittingLabel);
     case DWG_AEC_TYPE_AECCImpFittingProfileLabel:
       return sizeof (Dwg_AECCImpFittingProfileLabel);
+    case DWG_AEC_TYPE_AECCImpFlowSegmentLabel:
+      return sizeof (Dwg_AECCImpFlowSegmentLabel);
     case DWG_AEC_TYPE_AECCImpGeneralLabel:
       return sizeof (Dwg_AECCImpGeneralLabel);
     case DWG_AEC_TYPE_AECCImpGeo:
@@ -2770,6 +2824,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCImpSectionBandLabeling);
     case DWG_AEC_TYPE_AECCImpSectionCorridor:
       return sizeof (Dwg_AECCImpSectionCorridor);
+    case DWG_AEC_TYPE_AECCImpSectionCorridorPointLabeling:
+      return sizeof (Dwg_AECCImpSectionCorridorPointLabeling);
     case DWG_AEC_TYPE_AECCImpSectionCrossingLabel:
       return sizeof (Dwg_AECCImpSectionCrossingLabel);
     case DWG_AEC_TYPE_AECCImpSectionDataBandLabeling:
@@ -3804,6 +3860,12 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
     case DWG_AEC_TYPE_AECCDbBandStyleSetData:
       AEC_DISPATCH (AECCDbBandStyleSetData);
       break;
+    case DWG_AEC_TYPE_AECCDbBuildingElementCol:
+      AEC_DISPATCH (AECCDbBuildingElementCol);
+      break;
+    case DWG_AEC_TYPE_AECCDbBuildingSite:
+      AEC_DISPATCH (AECCDbBuildingSite);
+      break;
     case DWG_AEC_TYPE_AECCDbBuildingSiteStyle:
       AEC_DISPATCH (AECCDbBuildingSiteStyle);
       break;
@@ -3819,6 +3881,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
     case DWG_AEC_TYPE_AECCDbCFDBVolumeSurface:
       AEC_DISPATCH (AECCDbCFDBVolumeSurface);
       break;
+    case DWG_AEC_TYPE_AECCDbCSVGrid:
+      AEC_DISPATCH (AECCDbCSVGrid);
+      break;
     case DWG_AEC_TYPE_AECCDbCSVViewportConfig:
       AEC_DISPATCH (AECCDbCSVViewportConfig);
       break;
@@ -3827,6 +3892,18 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCDbCantDiagram:
       AEC_DISPATCH (AECCDbCantDiagram);
+      break;
+    case DWG_AEC_TYPE_AECCDbCatchmentArea:
+      AEC_DISPATCH (AECCDbCatchmentArea);
+      break;
+    case DWG_AEC_TYPE_AECCDbCatchmentAreaGroup:
+      AEC_DISPATCH (AECCDbCatchmentAreaGroup);
+      break;
+    case DWG_AEC_TYPE_AECCDbCatchmentAreaGroups:
+      AEC_DISPATCH (AECCDbCatchmentAreaGroups);
+      break;
+    case DWG_AEC_TYPE_AECCDbCatchmentAreaLabel:
+      AEC_DISPATCH (AECCDbCatchmentAreaLabel);
       break;
     case DWG_AEC_TYPE_AECCDbCatchmentAreaStyle:
       AEC_DISPATCH (AECCDbCatchmentAreaStyle);
@@ -4109,6 +4186,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCDbFittingStyle:
       AEC_DISPATCH (AECCDbFittingStyle);
+      break;
+    case DWG_AEC_TYPE_AECCDbFlowSegmentLabel:
+      AEC_DISPATCH (AECCDbFlowSegmentLabel);
       break;
     case DWG_AEC_TYPE_AECCDbFormatManagerObject:
       AEC_DISPATCH (AECCDbFormatManagerObject);
@@ -4668,6 +4748,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
     case DWG_AEC_TYPE_AECCDbSectionCorridor:
       AEC_DISPATCH (AECCDbSectionCorridor);
       break;
+    case DWG_AEC_TYPE_AECCDbSectionCorridorPointLabeling:
+      AEC_DISPATCH (AECCDbSectionCorridorPointLabeling);
+      break;
     case DWG_AEC_TYPE_AECCDbSectionCrossingLabel:
       AEC_DISPATCH (AECCDbSectionCrossingLabel);
       break;
@@ -4829,6 +4912,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCDbTreeNodeCloneHelper:
       AEC_DISPATCH (AECCDbTreeNodeCloneHelper);
+      break;
+    case DWG_AEC_TYPE_AECCDbTrueSectionPipeNetwork:
+      AEC_DISPATCH (AECCDbTrueSectionPipeNetwork);
       break;
     case DWG_AEC_TYPE_AECCDbUsedPropertySetPathHost:
       AEC_DISPATCH (AECCDbUsedPropertySetPathHost);
@@ -5112,6 +5198,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
     case DWG_AEC_TYPE_AECCDbViewProfileViewDepthLabel:
       AEC_DISPATCH (AECCDbViewProfileViewDepthLabel);
       break;
+    case DWG_AEC_TYPE_AECCDbViewRehabNoteLabel:
+      AEC_DISPATCH (AECCDbViewRehabNoteLabel);
+      break;
     case DWG_AEC_TYPE_AECCDbViewRightofWay:
       AEC_DISPATCH (AECCDbViewRightofWay);
       break;
@@ -5361,11 +5450,23 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
     case DWG_AEC_TYPE_AECCImpAutoFeatureLine:
       AEC_DISPATCH (AECCImpAutoFeatureLine);
       break;
+    case DWG_AEC_TYPE_AECCImpBuildingSite:
+      AEC_DISPATCH (AECCImpBuildingSite);
+      break;
     case DWG_AEC_TYPE_AECCImpCantBandLabeling:
       AEC_DISPATCH (AECCImpCantBandLabeling);
       break;
     case DWG_AEC_TYPE_AECCImpCantDiagram:
       AEC_DISPATCH (AECCImpCantDiagram);
+      break;
+    case DWG_AEC_TYPE_AECCImpCatchmentArea:
+      AEC_DISPATCH (AECCImpCatchmentArea);
+      break;
+    case DWG_AEC_TYPE_AECCImpCatchmentAreaLabel:
+      AEC_DISPATCH (AECCImpCatchmentAreaLabel);
+      break;
+    case DWG_AEC_TYPE_AECCImpCatchmentArea_Tc:
+      AEC_DISPATCH (AECCImpCatchmentArea_Tc);
       break;
     case DWG_AEC_TYPE_AECCImpCogoBandLabeling:
       AEC_DISPATCH (AECCImpCogoBandLabeling);
@@ -5426,6 +5527,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCImpFittingProfileLabel:
       AEC_DISPATCH (AECCImpFittingProfileLabel);
+      break;
+    case DWG_AEC_TYPE_AECCImpFlowSegmentLabel:
+      AEC_DISPATCH (AECCImpFlowSegmentLabel);
       break;
     case DWG_AEC_TYPE_AECCImpGeneralLabel:
       AEC_DISPATCH (AECCImpGeneralLabel);
@@ -5690,6 +5794,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCImpSectionCorridor:
       AEC_DISPATCH (AECCImpSectionCorridor);
+      break;
+    case DWG_AEC_TYPE_AECCImpSectionCorridorPointLabeling:
+      AEC_DISPATCH (AECCImpSectionCorridorPointLabeling);
       break;
     case DWG_AEC_TYPE_AECCImpSectionCrossingLabel:
       AEC_DISPATCH (AECCImpSectionCrossingLabel);

@@ -1846,7 +1846,18 @@ testdebug = \
 	aec_disp_rep_col_profile \
 	aec_disp_rep_col_workplane \
 	aec_disp_rep_col_workplane_ref \
-	aec_disp_rep_dcm_dimradius
+	aec_disp_rep_dcm_dimradius \
+	aecc_buildingelementcol \
+	aecc_buildingsite \
+	aecc_catchment \
+	aecc_catchmentarea_label \
+	aecc_csvgrid \
+	aecc_disp_rep_rehab_note_label \
+	aecc_flowpath_label \
+	aecc_network_truesection \
+	aecc_section_corridor_point_label_group \
+	aecc_str_catchment_area_group \
+	aecc_str_catchment_area_groups
 
 testobjects += $(testdebug)
 endif

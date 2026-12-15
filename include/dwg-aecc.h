@@ -131,14 +131,21 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbAutoFeatureLabeling,
   DWG_AEC_TYPE_AECCDbAutoFeatureLine,
   DWG_AEC_TYPE_AECCDbBandStyleSetData,
+  DWG_AEC_TYPE_AECCDbBuildingElementCol,
+  DWG_AEC_TYPE_AECCDbBuildingSite,
   DWG_AEC_TYPE_AECCDbBuildingSiteStyle,
   DWG_AEC_TYPE_AECCDbCFDBBoundedVolume,
   DWG_AEC_TYPE_AECCDbCFDBData,
   DWG_AEC_TYPE_AECCDbCFDBVolumeSet,
   DWG_AEC_TYPE_AECCDbCFDBVolumeSurface,
+  DWG_AEC_TYPE_AECCDbCSVGrid,
   DWG_AEC_TYPE_AECCDbCSVViewportConfig,
   DWG_AEC_TYPE_AECCDbCantBandLabeling,
   DWG_AEC_TYPE_AECCDbCantDiagram,
+  DWG_AEC_TYPE_AECCDbCatchmentArea,
+  DWG_AEC_TYPE_AECCDbCatchmentAreaGroup,
+  DWG_AEC_TYPE_AECCDbCatchmentAreaGroups,
+  DWG_AEC_TYPE_AECCDbCatchmentAreaLabel,
   DWG_AEC_TYPE_AECCDbCatchmentAreaStyle,
   DWG_AEC_TYPE_AECCDbCivilViewportConfig,
   DWG_AEC_TYPE_AECCDbClassFolderNode,
@@ -233,6 +240,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbFittingLabel,
   DWG_AEC_TYPE_AECCDbFittingProfileLabel,
   DWG_AEC_TYPE_AECCDbFittingStyle,
+  DWG_AEC_TYPE_AECCDbFlowSegmentLabel,
   DWG_AEC_TYPE_AECCDbFormatManagerObject,
   DWG_AEC_TYPE_AECCDbGeneralLabel,
   DWG_AEC_TYPE_AECCDbGeo,
@@ -419,6 +427,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbSectionBandLabeling,
   DWG_AEC_TYPE_AECCDbSectionBandStyleSetData,
   DWG_AEC_TYPE_AECCDbSectionCorridor,
+  DWG_AEC_TYPE_AECCDbSectionCorridorPointLabeling,
   DWG_AEC_TYPE_AECCDbSectionCrossingLabel,
   DWG_AEC_TYPE_AECCDbSectionDataBandLabeling,
   DWG_AEC_TYPE_AECCDbSectionGradeBreakLabeling,
@@ -473,6 +482,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbTagManager,
   DWG_AEC_TYPE_AECCDbTreeNode,
   DWG_AEC_TYPE_AECCDbTreeNodeCloneHelper,
+  DWG_AEC_TYPE_AECCDbTrueSectionPipeNetwork,
   DWG_AEC_TYPE_AECCDbUsedPropertySetPathHost,
   DWG_AEC_TYPE_AECCDbUserDefinedAttribute,
   DWG_AEC_TYPE_AECCDbUserDefinedAttributeClassification,
@@ -567,6 +577,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbViewProfileDataBandLabeling,
   DWG_AEC_TYPE_AECCDbViewProfileProjectionLabeling,
   DWG_AEC_TYPE_AECCDbViewProfileViewDepthLabel,
+  DWG_AEC_TYPE_AECCDbViewRehabNoteLabel,
   DWG_AEC_TYPE_AECCDbViewRightofWay,
   DWG_AEC_TYPE_AECCDbViewSampleLineLabeling,
   DWG_AEC_TYPE_AECCDbViewSectionCorridorPointLabeling,
@@ -650,8 +661,12 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCImpAutoCorridorFeatureLine,
   DWG_AEC_TYPE_AECCImpAutoFeatureLabeling,
   DWG_AEC_TYPE_AECCImpAutoFeatureLine,
+  DWG_AEC_TYPE_AECCImpBuildingSite,
   DWG_AEC_TYPE_AECCImpCantBandLabeling,
   DWG_AEC_TYPE_AECCImpCantDiagram,
+  DWG_AEC_TYPE_AECCImpCatchmentArea,
+  DWG_AEC_TYPE_AECCImpCatchmentAreaLabel,
+  DWG_AEC_TYPE_AECCImpCatchmentArea_Tc,
   DWG_AEC_TYPE_AECCImpCogoBandLabeling,
   DWG_AEC_TYPE_AECCImpCorridor,
   DWG_AEC_TYPE_AECCImpCorridor_Datum,
@@ -672,6 +687,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCImpFitting,
   DWG_AEC_TYPE_AECCImpFittingLabel,
   DWG_AEC_TYPE_AECCImpFittingProfileLabel,
+  DWG_AEC_TYPE_AECCImpFlowSegmentLabel,
   DWG_AEC_TYPE_AECCImpGeneralLabel,
   DWG_AEC_TYPE_AECCImpGeo,
   DWG_AEC_TYPE_AECCImpGeo_aec,
@@ -760,6 +776,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCImpSection,
   DWG_AEC_TYPE_AECCImpSectionBandLabeling,
   DWG_AEC_TYPE_AECCImpSectionCorridor,
+  DWG_AEC_TYPE_AECCImpSectionCorridorPointLabeling,
   DWG_AEC_TYPE_AECCImpSectionCrossingLabel,
   DWG_AEC_TYPE_AECCImpSectionDataBandLabeling,
   DWG_AEC_TYPE_AECCImpSectionGradeBreakLabeling,
@@ -3132,6 +3149,80 @@ typedef struct _dwg_AECCDbBandStyleSetData
   BITCODE_BD stagger_line_height;
 } Dwg_AECCDbBandStyleSetData;
 
+typedef struct _dwg_AECCDbBuildingElementCol_doors
+{
+  BITCODE_T unknown_8;
+  BITCODE_T unknown_c;
+  BITCODE_T unknown_10;
+  BITCODE_BL num_unknown_18;
+  BITCODE_H *unknown_18;
+  BITCODE_B unknown_30;
+  BITCODE_B unknown_31;
+} Dwg_AECCDbBuildingElementCol_doors;
+
+typedef struct _dwg_AECCDbBuildingElementCol_floors
+{
+  BITCODE_T unknown_8;
+  BITCODE_T unknown_c;
+  BITCODE_T unknown_10;
+  BITCODE_BL num_unknown_18;
+  BITCODE_H *unknown_18;
+  BITCODE_BD unknown_30;
+} Dwg_AECCDbBuildingElementCol_floors;
+
+typedef struct _dwg_AECCDbBuildingElementCol_roofs
+{
+  BITCODE_T unknown_8;
+  BITCODE_T unknown_c;
+  BITCODE_T unknown_10;
+  BITCODE_BL num_unknown_18;
+  BITCODE_H *unknown_18;
+  BITCODE_BD unknown_30;
+  BITCODE_BD unknown_38;
+  BITCODE_T unknown_40;
+} Dwg_AECCDbBuildingElementCol_roofs;
+
+typedef struct _dwg_AECCDbBuildingElementCol_utility_connections
+{
+  BITCODE_T unknown_8;
+  BITCODE_T unknown_10;
+  BITCODE_T unknown_18;
+  BITCODE_3BD unknown_20;
+} Dwg_AECCDbBuildingElementCol_utility_connections;
+
+/* AeccDbBuildingElementCol, AECC_BUILDINGELEMENTCOL (AeccBuildingSite.dbx) */
+typedef struct _dwg_AECCDbBuildingElementCol
+{
+  BITCODE_BS c3d_version;
+  BITCODE_T unknown_18;
+  BITCODE_BD unknown_58;
+  BITCODE_BD unknown_60;
+  BITCODE_BL unknown_48;
+  BITCODE_T unknown_20;
+  BITCODE_BD unknown_50;
+  BITCODE_T unknown_28;
+  BITCODE_T unknown_30;
+  BITCODE_BL num_doors;
+  Dwg_AECCDbBuildingElementCol_doors *doors;
+  BITCODE_BL num_floors;
+  Dwg_AECCDbBuildingElementCol_floors *floors;
+  BITCODE_BL num_roofs;
+  Dwg_AECCDbBuildingElementCol_roofs *roofs;
+  BITCODE_BL num_utility_connections;
+  Dwg_AECCDbBuildingElementCol_utility_connections *utility_connections;
+  BITCODE_RC unknown_e8;
+  BITCODE_T unknown_38;
+  BITCODE_BL unknown_44;
+  BITCODE_BL unknown_40;
+} Dwg_AECCDbBuildingElementCol;
+
+/* AeccDbBuildingSite, AECC_BUILDINGSITE (AeccBuildingSite.dbx) */
+typedef struct _dwg_AECCDbBuildingSite
+{
+  Dwg_AECDbMvBlockRef base;
+  BITCODE_BS c3d_version;
+} Dwg_AECCDbBuildingSite;
+
 /* AeccDbBuildingSiteStyle, AECC_BUILDING_SITE_STYLE (AeccLand.tx) */
 typedef struct _dwg_AECCDbBuildingSiteStyle
 {
@@ -3188,6 +3279,12 @@ typedef struct _dwg_AECCDbCFDBVolumeSurface
   BITCODE_B unknown_e8;
 } Dwg_AECCDbCFDBVolumeSurface;
 
+/* AeccDbCSVGrid, AECC_CSVGRID (AeccRoadway.dbx) */
+typedef struct _dwg_AECCDbCSVGrid
+{
+  BITCODE_BS c3d_version;
+} Dwg_AECCDbCSVGrid;
+
 /* AeccDbViewportConfig, AECC_VIEWPORT_CONFIG (AeccLand.tx) */
 typedef struct _dwg_AECCDbViewportConfig
 {
@@ -3217,6 +3314,40 @@ typedef struct _dwg_AECCDbCantDiagram
 {
   Dwg_AECCDbEntity base;
 } Dwg_AECCDbCantDiagram;
+
+/* AeccDbCatchmentArea, AECC_CATCHMENT (AeccHydrology.dbx) */
+typedef struct _dwg_AECCDbCatchmentArea
+{
+  Dwg_AECCDbEntity base;
+} Dwg_AECCDbCatchmentArea;
+
+/* AeccDbCatchmentAreaGroup, AECC_STR_CATCHMENT_AREA_GROUP (AeccHydrology.dbx) */
+typedef struct _dwg_AECCDbCatchmentAreaGroup
+{
+  Dwg_AECCDbTreeNode base;
+  BITCODE_BL num_catchment_areas;
+  BITCODE_H *catchment_areas;
+} Dwg_AECCDbCatchmentAreaGroup;
+
+typedef struct _dwg_AECCDbCatchmentAreaGroups_groups
+{
+  BITCODE_H group_owned;
+  BITCODE_H group;
+} Dwg_AECCDbCatchmentAreaGroups_groups;
+
+/* AeccDbCatchmentAreaGroups, AECC_STR_CATCHMENT_AREA_GROUPS (AeccHydrology.dbx) */
+typedef struct _dwg_AECCDbCatchmentAreaGroups
+{
+  Dwg_AECCDbTreeNode base;
+  BITCODE_BL num_groups;
+  Dwg_AECCDbCatchmentAreaGroups_groups *groups;
+} Dwg_AECCDbCatchmentAreaGroups;
+
+/* AeccDbCatchmentAreaLabel, AECC_CATCHMENTAREA_LABEL (AeccHydrology.dbx) */
+typedef struct _dwg_AECCDbCatchmentAreaLabel
+{
+  Dwg_AECCDbFeatureLabel base;
+} Dwg_AECCDbCatchmentAreaLabel;
 
 /* AeccDbCatchmentAreaStyle, AECC_CATCHMENT_STYLE (AeccLand.tx) */
 typedef struct _dwg_AECCDbCatchmentAreaStyle
@@ -4143,6 +4274,12 @@ typedef struct _dwg_AECCDbFittingStyle
 {
   Dwg_AECCDbStyle base;
 } Dwg_AECCDbFittingStyle;
+
+/* AeccDbFlowSegmentLabel, AECC_FLOWPATH_LABEL (AeccHydrology.dbx) */
+typedef struct _dwg_AECCDbFlowSegmentLabel
+{
+  Dwg_AECCDbFeatureLabel base;
+} Dwg_AECCDbFlowSegmentLabel;
 
 /* AeccDbFormatManagerObject, AECC_FORMAT_MANAGER_OBJECT (AeccvBase.tx) */
 typedef struct _dwg_AECCDbFormatManagerObject
@@ -6304,6 +6441,18 @@ typedef struct _dwg_AECCDbSectionCorridor
   Dwg_AECCDbSection base;
 } Dwg_AECCDbSectionCorridor;
 
+/* AeccDbSectionLabeling, AECC_SECTION_LABEL_GROUP (AeccLand.tx) */
+typedef struct _dwg_AECCDbSectionLabeling
+{
+  Dwg_AECCDbAutoFeatureLabeling base;
+} Dwg_AECCDbSectionLabeling;
+
+/* AeccDbSectionCorridorPointLabeling, AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP (AeccRoadway.dbx) */
+typedef struct _dwg_AECCDbSectionCorridorPointLabeling
+{
+  Dwg_AECCDbSectionLabeling base;
+} Dwg_AECCDbSectionCorridorPointLabeling;
+
 /* AeccDbSectionCrossingLabel, AECC_SECTION_CROSSING_LABEL (AeccLand.tx) */
 typedef struct _dwg_AECCDbSectionCrossingLabel
 {
@@ -6315,12 +6464,6 @@ typedef struct _dwg_AECCDbSectionDataBandLabeling
 {
   Dwg_AECCDbSectionBandLabeling base;
 } Dwg_AECCDbSectionDataBandLabeling;
-
-/* AeccDbSectionLabeling, AECC_SECTION_LABEL_GROUP (AeccLand.tx) */
-typedef struct _dwg_AECCDbSectionLabeling
-{
-  Dwg_AECCDbAutoFeatureLabeling base;
-} Dwg_AECCDbSectionLabeling;
 
 /* AeccDbSectionGradeBreakLabeling, AECC_SECTION_GRADEBREAK_LABEL_GROUP (AeccLand.tx) */
 typedef struct _dwg_AECCDbSectionGradeBreakLabeling
@@ -6706,6 +6849,31 @@ typedef struct _dwg_AECCDbTreeNodeCloneHelper
   BITCODE_BL num_nodes;
   BITCODE_H *nodes;
 } Dwg_AECCDbTreeNodeCloneHelper;
+
+typedef struct _dwg_AECCDbTrueSectionPipeNetwork_parts
+{
+  BITCODE_BL id;
+  BITCODE_BL num_unknown_8;
+  BITCODE_H *unknown_8;
+  BITCODE_BL num_unknown_20;
+  BITCODE_H *unknown_20;
+} Dwg_AECCDbTrueSectionPipeNetwork_parts;
+
+typedef struct _dwg_AECCDbTrueSectionPipeNetwork_items
+{
+  BITCODE_H key;
+  BITCODE_BL num_parts;
+  Dwg_AECCDbTrueSectionPipeNetwork_parts *parts;
+} Dwg_AECCDbTrueSectionPipeNetwork_items;
+
+/* AeccDbTrueSectionPipeNetwork, AECC_NETWORK_TRUESECTION (AeccNetwork.dbx) */
+typedef struct _dwg_AECCDbTrueSectionPipeNetwork
+{
+  BITCODE_BS c3d_version;
+  BITCODE_H unknown_28;
+  BITCODE_BL num_items;
+  Dwg_AECCDbTrueSectionPipeNetwork_items *items;
+} Dwg_AECCDbTrueSectionPipeNetwork;
 
 typedef struct _dwg_AECCDbUsedPropertySetPathHost_mappings
 {
@@ -7439,6 +7607,13 @@ typedef struct _dwg_AECCDbViewProfileViewDepthLabel
   Dwg_AECCDbViewLabeling base;
   BITCODE_BS class_version;
 } Dwg_AECCDbViewProfileViewDepthLabel;
+
+/* AeccDbViewRehabNoteLabel, AECC_DISP_REP_REHAB_NOTE_LABEL (AeccUiRoadway.arx) */
+typedef struct _dwg_AECCDbViewRehabNoteLabel
+{
+  Dwg_AECCDbViewLabeling base;
+  BITCODE_BS class_version;
+} Dwg_AECCDbViewRehabNoteLabel;
 
 /* AeccDbViewRightofWay, AECC_DISP_REP_RIGHT_OF_WAY (AeccLand.tx) */
 typedef struct _dwg_AECCDbViewRightofWay
@@ -8984,6 +9159,27 @@ typedef struct _dwg_AECCImpAutoFeatureLine
   BITCODE_BD unknown_1e0;
 } Dwg_AECCImpAutoFeatureLine;
 
+typedef struct _dwg_AECCImpBuildingSite_unknown_data
+{
+  BITCODE_BL unknown_0;
+  BITCODE_T unknown_8;
+  BITCODE_BL unknown_10;
+  BITCODE_BL unknown_14;
+  BITCODE_H unknown_18;
+} Dwg_AECCImpBuildingSite_unknown_data;
+
+/* AeccImpBuildingSite (AeccBuildingSite.dbx) */
+typedef struct _dwg_AECCImpBuildingSite
+{
+  Dwg_AECImpMvBlockRef base;
+  BITCODE_BS c3d_version;
+  Dwg_AECCVariantArray properties;
+  BITCODE_B has_unknown_data;
+  BITCODE_BL num_unknown_data;
+  Dwg_AECCImpBuildingSite_unknown_data *unknown_data;
+  BITCODE_H unknown_288;
+} Dwg_AECCImpBuildingSite;
+
 /* AeccImpProfileBandLabeling (AeccLand.tx) */
 typedef struct _dwg_AECCImpProfileBandLabeling
 {
@@ -9008,6 +9204,82 @@ typedef struct _dwg_AECCImpCantDiagram
   BITCODE_BD start_station;
   BITCODE_BD end_station;
 } Dwg_AECCImpCantDiagram;
+
+typedef struct _dwg_AECCImpCatchmentArea_Tc_flow_datas
+{
+  BITCODE_BD unknown_10;
+  BITCODE_BD unknown_18;
+  BITCODE_BL type;
+  BITCODE_BD sheet_20;
+  BITCODE_BD sheet_28;
+  BITCODE_BL shallow_20;
+  BITCODE_BD channel_20;
+  BITCODE_BD channel_28;
+  BITCODE_BD channel_30;
+} Dwg_AECCImpCatchmentArea_Tc_flow_datas;
+
+/* AECCImpCatchmentArea_Tc (AecBase.tx) */
+typedef struct _dwg_AECCImpCatchmentArea_Tc
+{
+  BITCODE_BL type;
+  BITCODE_BL num_flow_datas;
+  Dwg_AECCImpCatchmentArea_Tc_flow_datas *flow_datas;
+  BITCODE_BD time_of_concentration;
+} Dwg_AECCImpCatchmentArea_Tc;
+
+typedef struct _dwg_AECCImpCatchmentArea_flow_datas
+{
+  BITCODE_BD unknown_10;
+  BITCODE_BD unknown_18;
+  BITCODE_BL type;
+  BITCODE_BD sheet_20;
+  BITCODE_BD sheet_28;
+  BITCODE_BL shallow_20;
+  BITCODE_BD channel_20;
+  BITCODE_BD channel_28;
+  BITCODE_BD channel_30;
+} Dwg_AECCImpCatchmentArea_flow_datas;
+
+typedef struct _dwg_AECCImpCatchmentArea_tcs
+{
+  Dwg_AECCImpCatchmentArea_Tc tc;
+} Dwg_AECCImpCatchmentArea_tcs;
+
+/* AeccImpCatchmentArea (AeccHydrology.dbx) */
+typedef struct _dwg_AECCImpCatchmentArea
+{
+  Dwg_AECCImpEnt base;
+  BITCODE_H unknown_198;
+  BITCODE_H unknown_180_r1;
+  BITCODE_H unknown_180;
+  BITCODE_H unknown_188;
+  BITCODE_H unused_1;
+  BITCODE_H unused_2;
+  BITCODE_H unknown_190;
+  BITCODE_BL tc_type;
+  BITCODE_BL num_flow_datas;
+  Dwg_AECCImpCatchmentArea_flow_datas *flow_datas;
+  BITCODE_BL tc_method;
+  BITCODE_BL num_tcs;
+  Dwg_AECCImpCatchmentArea_tcs *tcs;
+  BITCODE_BL num_unknown_points_1;
+  BITCODE_3BD *unknown_points_1;
+  BITCODE_BL num_unknown_points_2;
+  BITCODE_3BD *unknown_points_2;
+  BITCODE_RC unknown_rc1;
+  BITCODE_BL unknown_bl;
+  BITCODE_BD unknown_bd1;
+  BITCODE_RC unknown_rc2;
+  BITCODE_BD unknown_bd2;
+  BITCODE_BD unknown_bd3;
+  BITCODE_BD unknown_bd4;
+} Dwg_AECCImpCatchmentArea;
+
+/* AeccImpCatchmentAreaLabel (AeccHydrology.dbx) */
+typedef struct _dwg_AECCImpCatchmentAreaLabel
+{
+  Dwg_AECCImpFeatureLabel base;
+} Dwg_AECCImpCatchmentAreaLabel;
 
 /* AeccImpCogoBandLabeling (AeccLand.tx) */
 typedef struct _dwg_AECCImpCogoBandLabeling
@@ -9385,6 +9657,12 @@ typedef struct _dwg_AECCImpFittingProfileLabel
 {
   Dwg_AECCImpPressurePartProfileLabel base;
 } Dwg_AECCImpFittingProfileLabel;
+
+/* AeccImpFlowSegmentLabel (AeccHydrology.dbx) */
+typedef struct _dwg_AECCImpFlowSegmentLabel
+{
+  Dwg_AECCImpFeatureLabel base;
+} Dwg_AECCImpFlowSegmentLabel;
 
 /* AeccImpGeneralLabel (AeccLand.tx) */
 typedef struct _dwg_AECCImpGeneralLabel
@@ -11141,6 +11419,20 @@ typedef struct _dwg_AECCImpSectionCorridor
   BITCODE_BL unknown_298;
 } Dwg_AECCImpSectionCorridor;
 
+/* AeccImpSectionLabeling (AeccLand.tx) */
+typedef struct _dwg_AECCImpSectionLabeling
+{
+  Dwg_AECCImpAutoFeatureLabeling base;
+  BITCODE_H graph_cross_section_r1;
+  Dwg_AECCXRefHeader graph_cross_section;
+} Dwg_AECCImpSectionLabeling;
+
+/* AeccImpSectionCorridorPointLabeling (AeccRoadway.dbx) */
+typedef struct _dwg_AECCImpSectionCorridorPointLabeling
+{
+  Dwg_AECCImpSectionLabeling base;
+} Dwg_AECCImpSectionCorridorPointLabeling;
+
 /* AeccImpSectionCrossingLabel (AeccLand.tx) */
 typedef struct _dwg_AECCImpSectionCrossingLabel
 {
@@ -11153,14 +11445,6 @@ typedef struct _dwg_AECCImpSectionDataBandLabeling
 {
   Dwg_AECCImpSectionBandLabeling base;
 } Dwg_AECCImpSectionDataBandLabeling;
-
-/* AeccImpSectionLabeling (AeccLand.tx) */
-typedef struct _dwg_AECCImpSectionLabeling
-{
-  Dwg_AECCImpAutoFeatureLabeling base;
-  BITCODE_H graph_cross_section_r1;
-  Dwg_AECCXRefHeader graph_cross_section;
-} Dwg_AECCImpSectionLabeling;
 
 /* AeccImpSectionGradeBreakLabeling (AeccLand.tx) */
 typedef struct _dwg_AECCImpSectionGradeBreakLabeling
@@ -15098,6 +15382,20 @@ typedef struct _dwg_object_AECC_BAND_STYLE_SET
   Dwg_AECCDbGraphBandStyleSet aec;
 } Dwg_Object_AECC_BAND_STYLE_SET;
 
+/* AeccDbBuildingElementCol */
+typedef struct _dwg_object_AECC_BUILDINGELEMENTCOL
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbBuildingElementCol aec;
+} Dwg_Object_AECC_BUILDINGELEMENTCOL;
+
+/* AeccDbBuildingSite */
+typedef struct _dwg_entity_AECC_BUILDINGSITE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbBuildingSite aec;
+} Dwg_Entity_AECC_BUILDINGSITE;
+
 /* AeccDbBuildingSiteStyle */
 typedef struct _dwg_object_AECC_BUILDING_SITE_STYLE
 {
@@ -15125,6 +15423,20 @@ typedef struct _dwg_object_AECC_CANT_DIAGRAM_VIEW_STYLE
   struct _dwg_object_object *parent;
   Dwg_AECCDbGraphStyleCant aec;
 } Dwg_Object_AECC_CANT_DIAGRAM_VIEW_STYLE;
+
+/* AeccDbCatchmentArea */
+typedef struct _dwg_entity_AECC_CATCHMENT
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbCatchmentArea aec;
+} Dwg_Entity_AECC_CATCHMENT;
+
+/* AeccDbCatchmentAreaLabel */
+typedef struct _dwg_entity_AECC_CATCHMENTAREA_LABEL
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbCatchmentAreaLabel aec;
+} Dwg_Entity_AECC_CATCHMENTAREA_LABEL;
 
 /* AeccDbCatchmentAreaStyle */
 typedef struct _dwg_object_AECC_CATCHMENT_STYLE
@@ -15202,6 +15514,13 @@ typedef struct _dwg_entity_AECC_CROSSING__PIPE_PROFILE_LABEL
   struct _dwg_object_entity *parent;
   Dwg_AECCDbCrossingPipeProfileLabel aec;
 } Dwg_Entity_AECC_CROSSING__PIPE_PROFILE_LABEL;
+
+/* AeccDbCSVGrid */
+typedef struct _dwg_entity_AECC_CSVGRID
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbCSVGrid aec;
+} Dwg_Entity_AECC_CSVGRID;
 
 /* AeccDbCSVViewportConfig */
 typedef struct _dwg_object_AECC_CSV_VIEWPORT_CONFIG
@@ -16078,6 +16397,13 @@ typedef struct _dwg_object_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TA
   Dwg_AECCDbDispRepQuantityTakeoffAggregateTable aec;
 } Dwg_Object_AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE;
 
+/* AeccDbViewRehabNoteLabel */
+typedef struct _dwg_object_AECC_DISP_REP_REHAB_NOTE_LABEL
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbViewRehabNoteLabel aec;
+} Dwg_Object_AECC_DISP_REP_REHAB_NOTE_LABEL;
+
 /* AeccDbDispRepRehabWarningMarker */
 typedef struct _dwg_object_AECC_DISP_REP_REHAB_WARNING_MARKER
 {
@@ -16617,6 +16943,13 @@ typedef struct _dwg_object_AECC_FITTING_STYLE
   Dwg_AECCDbFittingStyle aec;
 } Dwg_Object_AECC_FITTING_STYLE;
 
+/* AeccDbFlowSegmentLabel */
+typedef struct _dwg_entity_AECC_FLOWPATH_LABEL
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbFlowSegmentLabel aec;
+} Dwg_Entity_AECC_FLOWPATH_LABEL;
+
 /* AeccDbFormatManagerObject */
 typedef struct _dwg_object_AECC_FORMAT_MANAGER_OBJECT
 {
@@ -17071,6 +17404,13 @@ typedef struct _dwg_object_AECC_NETWORK_RULE
   struct _dwg_object_object *parent;
   Dwg_AECCDbNetworkRule aec;
 } Dwg_Object_AECC_NETWORK_RULE;
+
+/* AeccDbTrueSectionPipeNetwork */
+typedef struct _dwg_object_AECC_NETWORK_TRUESECTION
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbTrueSectionPipeNetwork aec;
+} Dwg_Object_AECC_NETWORK_TRUESECTION;
 
 /* AeccDbVAlignNotificationInfos */
 typedef struct _dwg_object_AECC_NOTIFICATIONINFOS
@@ -17821,6 +18161,13 @@ typedef struct _dwg_entity_AECC_SECTION_CORRIDOR
   Dwg_AECCDbSectionCorridor aec;
 } Dwg_Entity_AECC_SECTION_CORRIDOR;
 
+/* AeccDbSectionCorridorPointLabeling */
+typedef struct _dwg_entity_AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbSectionCorridorPointLabeling aec;
+} Dwg_Entity_AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP;
+
 /* AeccDbSectionCrossingLabel */
 typedef struct _dwg_entity_AECC_SECTION_CROSSING_LABEL
 {
@@ -18058,6 +18405,20 @@ typedef struct _dwg_entity_AECC_STRUCTURE_SECTION_LABEL
   struct _dwg_object_entity *parent;
   Dwg_AECCDbStructureSectionLabel aec;
 } Dwg_Entity_AECC_STRUCTURE_SECTION_LABEL;
+
+/* AeccDbCatchmentAreaGroup */
+typedef struct _dwg_object_AECC_STR_CATCHMENT_AREA_GROUP
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbCatchmentAreaGroup aec;
+} Dwg_Object_AECC_STR_CATCHMENT_AREA_GROUP;
+
+/* AeccDbCatchmentAreaGroups */
+typedef struct _dwg_object_AECC_STR_CATCHMENT_AREA_GROUPS
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbCatchmentAreaGroups aec;
+} Dwg_Object_AECC_STR_CATCHMENT_AREA_GROUPS;
 
 /* AeccDbStructureStyle */
 typedef struct _dwg_object_AECC_STUCTURE_STYLE
