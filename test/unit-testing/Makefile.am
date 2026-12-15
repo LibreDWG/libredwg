@@ -1767,7 +1767,86 @@ testdebug = \
 	am_vwnoteadapter \
 	im_static_man \
 	mapiammodule \
-	system_var_base
+	system_var_base \
+	aeccu_col_block \
+	aeccu_col_connector \
+	aeccu_col_con_coincident \
+	aeccu_col_con_concentric \
+	aeccu_col_con_equal_distance \
+	aeccu_col_con_equal_radius \
+	aeccu_col_con_midpoint \
+	aeccu_col_con_normal \
+	aeccu_col_con_parallel \
+	aeccu_col_con_perpendicular \
+	aeccu_col_con_symmetric \
+	aeccu_col_con_tangent \
+	aeccu_col_dim_angle \
+	aeccu_col_dim_diameter \
+	aeccu_col_dim_distance \
+	aeccu_col_dim_length \
+	aeccu_col_dim_radius \
+	aeccu_col_geometry_circarc2d \
+	aeccu_col_geometry_elliparc2d \
+	aeccu_col_geometry_line2d \
+	aeccu_col_geometry_point2d \
+	aeccu_col_layoutdata \
+	aeccu_col_modifier_add \
+	aeccu_col_modifier_cutplane \
+	aeccu_col_modifier_extrusion \
+	aeccu_col_modifier_group \
+	aeccu_col_modifier_path \
+	aeccu_col_modifier_subtract \
+	aeccu_col_modifier_transition \
+	aeccu_col_profile \
+	aeccu_col_profile_rel \
+	aeccu_col_workplane \
+	aeccu_col_workplane_ref \
+	aecc_referenced_item_host \
+	aecc_referenced_style_cache \
+	aecc_referenced_style_info_host \
+	aecc_referenced_style_info_index \
+	aecc_referenced_template_host \
+	aecc_referenced_template_record_list \
+	aec_vars_aecbcol \
+	aeccu_col_dim_major_radius \
+	aeccu_col_dim_minor_radius \
+	aecc_pipenetworkband_labelgroup \
+	aecc_sectionaldtaband_labelgroup \
+	aec_disp_rep_col_block \
+	aec_disp_rep_col_circarc2d \
+	aec_disp_rep_col_concoincident \
+	aec_disp_rep_col_conconcentric \
+	aec_disp_rep_col_conequaldistance \
+	aec_disp_rep_col_conequalradius \
+	aec_disp_rep_col_conmidpoint \
+	aec_disp_rep_col_connector \
+	aec_disp_rep_col_connormal \
+	aec_disp_rep_col_conparallel \
+	aec_disp_rep_col_conperpendicular \
+	aec_disp_rep_col_consymmetric \
+	aec_disp_rep_col_contangent \
+	aec_disp_rep_col_dimangle \
+	aec_disp_rep_col_dimdiameter \
+	aec_disp_rep_col_dimdistance \
+	aec_disp_rep_col_dimlength \
+	aec_disp_rep_col_dimmajorradius \
+	aec_disp_rep_col_dimminorradius \
+	aec_disp_rep_col_elliparc2d \
+	aec_disp_rep_col_layoutdata \
+	aec_disp_rep_col_line2d \
+	aec_disp_rep_col_modifier \
+	aec_disp_rep_col_modifier_add \
+	aec_disp_rep_col_modifier_cutplane \
+	aec_disp_rep_col_modifier_extrusion \
+	aec_disp_rep_col_modifier_group \
+	aec_disp_rep_col_modifier_path \
+	aec_disp_rep_col_modifier_subtract \
+	aec_disp_rep_col_modifier_transition \
+	aec_disp_rep_col_point2d \
+	aec_disp_rep_col_profile \
+	aec_disp_rep_col_workplane \
+	aec_disp_rep_col_workplane_ref \
+	aec_disp_rep_dcm_dimradius
 
 testobjects += $(testdebug)
 endif

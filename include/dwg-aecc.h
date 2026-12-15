@@ -392,6 +392,12 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbQuantityTakeoffCriteria,
   DWG_AEC_TYPE_AECCDbQuantityTakeoffCriteria_MaterialDefs,
   DWG_AEC_TYPE_AECCDbQueryStatement,
+  DWG_AEC_TYPE_AECCDbReferencedItemHost,
+  DWG_AEC_TYPE_AECCDbReferencedStyleCache,
+  DWG_AEC_TYPE_AECCDbReferencedStyleInfoHost,
+  DWG_AEC_TYPE_AECCDbReferencedStyleInfoIndex,
+  DWG_AEC_TYPE_AECCDbReferencedTemplateHost,
+  DWG_AEC_TYPE_AECCDbReferencedTemplateRecordList,
   DWG_AEC_TYPE_AECCDbRegionPersistentReactor,
   DWG_AEC_TYPE_AECCDbRoadwayLinkStyle,
   DWG_AEC_TYPE_AECCDbRoadwayMarkerStyle,
@@ -927,6 +933,130 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCSurveyPoint,
   DWG_AEC_TYPE_AECCSvNetworkSetup,
   DWG_AEC_TYPE_AECCTinTriangulator,
+  DWG_AEC_TYPE_AECCUColEquationLinear,
+  DWG_AEC_TYPE_AECCUColEquationNonlinear,
+  DWG_AEC_TYPE_AECCUDbColBlock,
+  DWG_AEC_TYPE_AECCUDbColCircArc2d,
+  DWG_AEC_TYPE_AECCUDbColConCoincident,
+  DWG_AEC_TYPE_AECCUDbColConConcentric,
+  DWG_AEC_TYPE_AECCUDbColConEqualDistance,
+  DWG_AEC_TYPE_AECCUDbColConEqualRadius,
+  DWG_AEC_TYPE_AECCUDbColConMidpoint,
+  DWG_AEC_TYPE_AECCUDbColConNormal,
+  DWG_AEC_TYPE_AECCUDbColConParallel,
+  DWG_AEC_TYPE_AECCUDbColConPerpendicular,
+  DWG_AEC_TYPE_AECCUDbColConSymmetric,
+  DWG_AEC_TYPE_AECCUDbColConTangent,
+  DWG_AEC_TYPE_AECCUDbColConnector,
+  DWG_AEC_TYPE_AECCUDbColConstraint,
+  DWG_AEC_TYPE_AECCUDbColDimAngle,
+  DWG_AEC_TYPE_AECCUDbColDimDiameter,
+  DWG_AEC_TYPE_AECCUDbColDimDistance,
+  DWG_AEC_TYPE_AECCUDbColDimLength,
+  DWG_AEC_TYPE_AECCUDbColDimMajorRadius,
+  DWG_AEC_TYPE_AECCUDbColDimMinorRadius,
+  DWG_AEC_TYPE_AECCUDbColDimRadius,
+  DWG_AEC_TYPE_AECCUDbColDimension,
+  DWG_AEC_TYPE_AECCUDbColEllipArc2d,
+  DWG_AEC_TYPE_AECCUDbColGeometry,
+  DWG_AEC_TYPE_AECCUDbColLayoutData,
+  DWG_AEC_TYPE_AECCUDbColLine2d,
+  DWG_AEC_TYPE_AECCUDbColModAdd,
+  DWG_AEC_TYPE_AECCUDbColModCutPlane,
+  DWG_AEC_TYPE_AECCUDbColModExtrusion,
+  DWG_AEC_TYPE_AECCUDbColModGroup,
+  DWG_AEC_TYPE_AECCUDbColModPath,
+  DWG_AEC_TYPE_AECCUDbColModSubtract,
+  DWG_AEC_TYPE_AECCUDbColModTransition,
+  DWG_AEC_TYPE_AECCUDbColModelDimension,
+  DWG_AEC_TYPE_AECCUDbColModelLimit,
+  DWG_AEC_TYPE_AECCUDbColModifier,
+  DWG_AEC_TYPE_AECCUDbColObject,
+  DWG_AEC_TYPE_AECCUDbColParameter,
+  DWG_AEC_TYPE_AECCUDbColPoint2d,
+  DWG_AEC_TYPE_AECCUDbColProfile,
+  DWG_AEC_TYPE_AECCUDbColWorkPlane,
+  DWG_AEC_TYPE_AECCUDbColWorkPlaneLimit,
+  DWG_AEC_TYPE_AECCUDbColWorkPlaneRef,
+  DWG_AEC_TYPE_AECCUDbDispRepColBlock,
+  DWG_AEC_TYPE_AECCUDbDispRepColCircArc2d,
+  DWG_AEC_TYPE_AECCUDbDispRepColConCoincident,
+  DWG_AEC_TYPE_AECCUDbDispRepColConConcentric,
+  DWG_AEC_TYPE_AECCUDbDispRepColConEqualDistance,
+  DWG_AEC_TYPE_AECCUDbDispRepColConEqualRadius,
+  DWG_AEC_TYPE_AECCUDbDispRepColConMidpoint,
+  DWG_AEC_TYPE_AECCUDbDispRepColConNormal,
+  DWG_AEC_TYPE_AECCUDbDispRepColConParallel,
+  DWG_AEC_TYPE_AECCUDbDispRepColConPerpendicular,
+  DWG_AEC_TYPE_AECCUDbDispRepColConSymmetric,
+  DWG_AEC_TYPE_AECCUDbDispRepColConTangent,
+  DWG_AEC_TYPE_AECCUDbDispRepColConnector,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimAngle,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimDiameter,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimDistance,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimLength,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimMajorRadius,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimMinorRadius,
+  DWG_AEC_TYPE_AECCUDbDispRepColDimRadius,
+  DWG_AEC_TYPE_AECCUDbDispRepColEllipArc2d,
+  DWG_AEC_TYPE_AECCUDbDispRepColLayoutData,
+  DWG_AEC_TYPE_AECCUDbDispRepColLine2d,
+  DWG_AEC_TYPE_AECCUDbDispRepColModAdd,
+  DWG_AEC_TYPE_AECCUDbDispRepColModCutPlane,
+  DWG_AEC_TYPE_AECCUDbDispRepColModExtrusion,
+  DWG_AEC_TYPE_AECCUDbDispRepColModGroup,
+  DWG_AEC_TYPE_AECCUDbDispRepColModPath,
+  DWG_AEC_TYPE_AECCUDbDispRepColModSubtract,
+  DWG_AEC_TYPE_AECCUDbDispRepColModTransition,
+  DWG_AEC_TYPE_AECCUDbDispRepColModifier,
+  DWG_AEC_TYPE_AECCUDbDispRepColPoint2d,
+  DWG_AEC_TYPE_AECCUDbDispRepColProfile,
+  DWG_AEC_TYPE_AECCUDbDispRepColWorkPlane,
+  DWG_AEC_TYPE_AECCUDbDispRepColWorkPlaneRef,
+  DWG_AEC_TYPE_AECCUDbVarsAeccuCol,
+  DWG_AEC_TYPE_AECCUImpColBlock,
+  DWG_AEC_TYPE_AECCUImpColCircArc2d,
+  DWG_AEC_TYPE_AECCUImpColConCoincident,
+  DWG_AEC_TYPE_AECCUImpColConConcentric,
+  DWG_AEC_TYPE_AECCUImpColConEqualDistance,
+  DWG_AEC_TYPE_AECCUImpColConEqualRadius,
+  DWG_AEC_TYPE_AECCUImpColConMidpoint,
+  DWG_AEC_TYPE_AECCUImpColConNormal,
+  DWG_AEC_TYPE_AECCUImpColConParallel,
+  DWG_AEC_TYPE_AECCUImpColConPerpendicular,
+  DWG_AEC_TYPE_AECCUImpColConSymmetric,
+  DWG_AEC_TYPE_AECCUImpColConTangent,
+  DWG_AEC_TYPE_AECCUImpColConnector,
+  DWG_AEC_TYPE_AECCUImpColConstraint,
+  DWG_AEC_TYPE_AECCUImpColDimAngle,
+  DWG_AEC_TYPE_AECCUImpColDimDiameter,
+  DWG_AEC_TYPE_AECCUImpColDimDistance,
+  DWG_AEC_TYPE_AECCUImpColDimLength,
+  DWG_AEC_TYPE_AECCUImpColDimMajorRadius,
+  DWG_AEC_TYPE_AECCUImpColDimMinorRadius,
+  DWG_AEC_TYPE_AECCUImpColDimRadius,
+  DWG_AEC_TYPE_AECCUImpColDimension,
+  DWG_AEC_TYPE_AECCUImpColEllipArc2d,
+  DWG_AEC_TYPE_AECCUImpColGeometry,
+  DWG_AEC_TYPE_AECCUImpColLayoutData,
+  DWG_AEC_TYPE_AECCUImpColLine2d,
+  DWG_AEC_TYPE_AECCUImpColModAdd,
+  DWG_AEC_TYPE_AECCUImpColModCutPlane,
+  DWG_AEC_TYPE_AECCUImpColModExtrusion,
+  DWG_AEC_TYPE_AECCUImpColModGroup,
+  DWG_AEC_TYPE_AECCUImpColModPath,
+  DWG_AEC_TYPE_AECCUImpColModSubtract,
+  DWG_AEC_TYPE_AECCUImpColModTransition,
+  DWG_AEC_TYPE_AECCUImpColModelDimension,
+  DWG_AEC_TYPE_AECCUImpColModelLimit,
+  DWG_AEC_TYPE_AECCUImpColModifier,
+  DWG_AEC_TYPE_AECCUImpColObject,
+  DWG_AEC_TYPE_AECCUImpColParameter,
+  DWG_AEC_TYPE_AECCUImpColPoint2d,
+  DWG_AEC_TYPE_AECCUImpColProfile,
+  DWG_AEC_TYPE_AECCUImpColWorkPlane,
+  DWG_AEC_TYPE_AECCUImpColWorkPlaneLimit,
+  DWG_AEC_TYPE_AECCUImpColWorkPlaneRef,
   DWG_AEC_TYPE_AECCUnicodeContainer,
   DWG_AEC_TYPE_AECCUnknownGroupData,
   DWG_AEC_TYPE_AECCVAArcPoint,
@@ -5254,7 +5384,7 @@ typedef struct _dwg_AECCDbPipeLabel
   Dwg_AECCDbFeatureLabel base;
 } Dwg_AECCDbPipeLabel;
 
-/* AECCLand100 (AeccLand.tx) */
+/* AECCLand100, AECC_PIPENETWORKBAND_LABELGROUP (AeccLand.tx) */
 typedef struct _dwg_AECCDbPipeNetworkBandLabeling
 {
   Dwg_AECCDbProfileBandLabeling base;
@@ -5916,6 +6046,84 @@ typedef struct _dwg_AECCDbQueryStatement
   Dwg_AECCDbQueryStatement_lines *lines;
 } Dwg_AECCDbQueryStatement;
 
+typedef struct _dwg_AECCDbReferencedItemHost_unknown_40
+{
+  BITCODE_H key;
+  BITCODE_H value;
+} Dwg_AECCDbReferencedItemHost_unknown_40;
+
+typedef struct _dwg_AECCDbReferencedItemHost_unknown_30
+{
+  BITCODE_H key;
+  BITCODE_H item;
+} Dwg_AECCDbReferencedItemHost_unknown_30;
+
+/* AeccDbReferencedItemHost, AECC_REFERENCED_ITEM_HOST (AeccvBase.dbx) */
+typedef struct _dwg_AECCDbReferencedItemHost
+{
+  BITCODE_BS c3d_version;
+  BITCODE_BL num_unknown_40;
+  Dwg_AECCDbReferencedItemHost_unknown_40 *unknown_40;
+  BITCODE_BL num_unknown_30;
+  Dwg_AECCDbReferencedItemHost_unknown_30 *unknown_30;
+  BITCODE_BL num_unknown_20;
+  BITCODE_T *unknown_20;
+  BITCODE_BS unknown_18;
+} Dwg_AECCDbReferencedItemHost;
+
+typedef struct _dwg_AECCDbReferencedStyleCache_styles
+{
+  BITCODE_H key;
+  BITCODE_H style;
+} Dwg_AECCDbReferencedStyleCache_styles;
+
+/* AeccDbReferencedStyleCache, AECC_REFERENCED_STYLE_CACHE (AeccvBase.dbx) */
+typedef struct _dwg_AECCDbReferencedStyleCache
+{
+  BITCODE_BS c3d_version;
+  BITCODE_BL num_styles;
+  Dwg_AECCDbReferencedStyleCache_styles *styles;
+} Dwg_AECCDbReferencedStyleCache;
+
+/* AeccDbReferencedStyleInfoHost, AECC_REFERENCED_STYLE_INFO_HOST (AeccvBase.dbx) */
+typedef struct _dwg_AECCDbReferencedStyleInfoHost
+{
+  BITCODE_BS c3d_version;
+  BITCODE_H unknown_18;
+  BITCODE_H unknown_20;
+} Dwg_AECCDbReferencedStyleInfoHost;
+
+typedef struct _dwg_AECCDbReferencedStyleInfoIndex_items
+{
+  BITCODE_H key;
+  BITCODE_H value;
+} Dwg_AECCDbReferencedStyleInfoIndex_items;
+
+/* AeccDbReferencedStyleInfoIndex, AECC_REFERENCED_STYLE_INFO_INDEX (AeccvBase.dbx) */
+typedef struct _dwg_AECCDbReferencedStyleInfoIndex
+{
+  BITCODE_BS c3d_version;
+  BITCODE_BL num_items;
+  Dwg_AECCDbReferencedStyleInfoIndex_items *items;
+} Dwg_AECCDbReferencedStyleInfoIndex;
+
+/* AeccDbReferencedTemplateHost, AECC_REFERENCED_TEMPLATE_HOST (AeccvBase.dbx) */
+typedef struct _dwg_AECCDbReferencedTemplateHost
+{
+  BITCODE_BS c3d_version;
+  BITCODE_H unknown_18;
+  BITCODE_BL num_unknown_20;
+  BITCODE_H *unknown_20;
+} Dwg_AECCDbReferencedTemplateHost;
+
+/* AeccDbReferencedTemplateRecordList, AECC_REFERENCED_TEMPLATE_RECORD_LIST (AeccvBase.dbx) */
+typedef struct _dwg_AECCDbReferencedTemplateRecordList
+{
+  BITCODE_BS c3d_version;
+  BITCODE_BL num_records;
+  BITCODE_H *records;
+} Dwg_AECCDbReferencedTemplateRecordList;
+
 /* AeccDbRegionPersistentReactor, AECC_REGION_PERSISTENT_REACTOR (AeccLand.tx) */
 typedef struct _dwg_AECCDbRegionPersistentReactor
 {
@@ -6192,7 +6400,7 @@ typedef struct _dwg_AECCDbSectionViewQuantityTakeoffTable
   Dwg_AECCDbScheduleTable base;
 } Dwg_AECCDbSectionViewQuantityTakeoffTable;
 
-/* AECCLand100, AECC_HORIZONTALGEOMETRYBAND_LABELGROUP (AeccLand.tx) */
+/* AECCLand100, AECC_SECTIONALDTABAND_LABELGROUP (AeccLand.tx) */
 typedef struct _dwg_AECCDbSectionalDataBandLabeling
 {
   Dwg_AECCDbProfileBandLabeling base;
@@ -13091,6 +13299,1184 @@ typedef struct _dwg_AECCSurfaceOpExtrapolateObject
   Dwg_AECCSurfaceOpExtrapolateObject_ops *ops;
 } Dwg_AECCSurfaceOpExtrapolateObject;
 
+/* AECCUColEquationLinear (AecBase.tx) */
+typedef struct _dwg_AECCUColEquationLinear
+{
+  BITCODE_BL num_unknown_28;
+  BITCODE_BD *unknown_28;
+  BITCODE_BL num_unknown_40;
+  BITCODE_H *unknown_40;
+  BITCODE_BD unknown_20;
+} Dwg_AECCUColEquationLinear;
+
+typedef struct _dwg_AECCUColEquationNonlinear_terms
+{
+  BITCODE_BS type;
+  BITCODE_H object;
+} Dwg_AECCUColEquationNonlinear_terms;
+
+/* AECCUColEquationNonlinear (AecBase.tx) */
+typedef struct _dwg_AECCUColEquationNonlinear
+{
+  BITCODE_BS num_terms;
+  Dwg_AECCUColEquationNonlinear_terms *terms;
+} Dwg_AECCUColEquationNonlinear;
+
+/* AeccuDbColObject (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColObject
+{
+  Dwg_AECDbGeo base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColObject;
+
+/* AeccuDbColBlock, AECCU_COL_BLOCK (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColBlock
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColBlock;
+
+/* AeccuDbColGeometry (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColGeometry
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColGeometry;
+
+/* AeccuDbColCircArc2d, AECCU_COL_GEOMETRY_CIRCARC2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColCircArc2d
+{
+  Dwg_AECCUDbColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColCircArc2d;
+
+/* AeccuDbColWorkPlaneLimit (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColWorkPlaneLimit
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColWorkPlaneLimit;
+
+/* AeccuDbColConstraint (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConstraint
+{
+  Dwg_AECCUDbColWorkPlaneLimit base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConstraint;
+
+/* AeccuDbColConCoincident, AECCU_COL_CON_COINCIDENT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConCoincident
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConCoincident;
+
+/* AeccuDbColConConcentric, AECCU_COL_CON_CONCENTRIC (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConConcentric
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConConcentric;
+
+/* AeccuDbColConEqualDistance, AECCU_COL_CON_EQUAL_DISTANCE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConEqualDistance
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConEqualDistance;
+
+/* AeccuDbColConEqualRadius, AECCU_COL_CON_EQUAL_RADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConEqualRadius
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConEqualRadius;
+
+/* AeccuDbColConMidpoint, AECCU_COL_CON_MIDPOINT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConMidpoint
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConMidpoint;
+
+/* AeccuDbColConNormal, AECCU_COL_CON_NORMAL (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConNormal
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConNormal;
+
+/* AeccuDbColConParallel, AECCU_COL_CON_PARALLEL (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConParallel
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConParallel;
+
+/* AeccuDbColConPerpendicular, AECCU_COL_CON_PERPENDICULAR (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConPerpendicular
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConPerpendicular;
+
+/* AeccuDbColConSymmetric, AECCU_COL_CON_SYMMETRIC (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConSymmetric
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConSymmetric;
+
+/* AeccuDbColConTangent, AECCU_COL_CON_TANGENT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConTangent
+{
+  Dwg_AECCUDbColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConTangent;
+
+/* AeccuDbColConnector, AECCU_COL_CONNECTOR (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColConnector
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColConnector;
+
+/* AeccuDbColDimension (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimension
+{
+  Dwg_AECCUDbColWorkPlaneLimit base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimension;
+
+/* AeccuDbColDimAngle, AECCU_COL_DIM_ANGLE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimAngle
+{
+  Dwg_AECCUDbColDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimAngle;
+
+/* AeccuDbColDimRadius, AECCU_COL_DIM_RADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimRadius
+{
+  Dwg_AECCUDbColDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimRadius;
+
+/* AeccuDbColDimDiameter, AECCU_COL_DIM_DIAMETER (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimDiameter
+{
+  Dwg_AECCUDbColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimDiameter;
+
+/* AeccuDbColDimDistance, AECCU_COL_DIM_DISTANCE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimDistance
+{
+  Dwg_AECCUDbColDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimDistance;
+
+/* AeccuDbColModelLimit (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModelLimit
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModelLimit;
+
+/* AeccuDbColModelDimension (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModelDimension
+{
+  Dwg_AECCUDbColModelLimit base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModelDimension;
+
+/* AeccuDbColDimLength, AECCU_COL_DIM_LENGTH (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimLength
+{
+  Dwg_AECCUDbColModelDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimLength;
+
+/* AeccuDbColDimMajorRadius, AECCU_COL_DIM_MAJOR_RADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimMajorRadius
+{
+  Dwg_AECCUDbColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimMajorRadius;
+
+/* AeccuDbColDimMinorRadius, AECCU_COL_DIM_MINOR_RADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColDimMinorRadius
+{
+  Dwg_AECCUDbColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColDimMinorRadius;
+
+/* AeccuDbColEllipArc2d, AECCU_COL_GEOMETRY_ELLIPARC2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColEllipArc2d
+{
+  Dwg_AECCUDbColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColEllipArc2d;
+
+/* AeccuDbColLayoutData, AECCU_COL_LAYOUTDATA (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColLayoutData
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColLayoutData;
+
+/* AeccuDbColLine2d, AECCU_COL_GEOMETRY_LINE2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColLine2d
+{
+  Dwg_AECCUDbColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColLine2d;
+
+/* AeccuDbColModifier (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModifier
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModifier;
+
+/* AeccuDbColModAdd, AECCU_COL_MODIFIER_ADD (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModAdd
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModAdd;
+
+/* AeccuDbColModCutPlane, AECCU_COL_MODIFIER_CUTPLANE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModCutPlane
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModCutPlane;
+
+/* AeccuDbColModExtrusion, AECCU_COL_MODIFIER_EXTRUSION (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModExtrusion
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModExtrusion;
+
+/* AeccuDbColModGroup, AECCU_COL_MODIFIER_GROUP (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModGroup
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModGroup;
+
+/* AeccuDbColModPath, AECCU_COL_MODIFIER_PATH (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModPath
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModPath;
+
+/* AeccuDbColModSubtract, AECCU_COL_MODIFIER_SUBTRACT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModSubtract
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModSubtract;
+
+/* AeccuDbColModTransition, AECCU_COL_MODIFIER_TRANSITION (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColModTransition
+{
+  Dwg_AECCUDbColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColModTransition;
+
+/* AeccuDbColParameter, AECCU_COL_PROFILE_REL (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColParameter
+{
+  Dwg_AECDbDictRecord base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColParameter;
+
+/* AeccuDbColPoint2d, AECCU_COL_GEOMETRY_POINT2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColPoint2d
+{
+  Dwg_AECCUDbColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColPoint2d;
+
+/* AeccuDbColProfile, AECCU_COL_PROFILE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColProfile
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColProfile;
+
+/* AeccuDbColWorkPlane, AECCU_COL_WORKPLANE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColWorkPlane
+{
+  Dwg_AECCUDbColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColWorkPlane;
+
+/* AeccuDbColWorkPlaneRef, AECCU_COL_WORKPLANE_REF (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbColWorkPlaneRef
+{
+  Dwg_AECCUDbColWorkPlane base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbColWorkPlaneRef;
+
+/* AeccuDbDispRepColBlock, AEC_DISP_REP_COL_BLOCK (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColBlock
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColBlock;
+
+/* AeccuDbDispRepColCircArc2d, AEC_DISP_REP_COL_CIRCARC2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColCircArc2d
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColCircArc2d;
+
+/* AeccuDbDispRepColConCoincident, AEC_DISP_REP_COL_CONCOINCIDENT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConCoincident
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConCoincident;
+
+/* AeccuDbDispRepColConConcentric, AEC_DISP_REP_COL_CONCONCENTRIC (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConConcentric
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConConcentric;
+
+/* AeccuDbDispRepColConEqualDistance, AEC_DISP_REP_COL_CONEQUALDISTANCE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConEqualDistance
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConEqualDistance;
+
+/* AeccuDbDispRepColConEqualRadius, AEC_DISP_REP_COL_CONEQUALRADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConEqualRadius
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConEqualRadius;
+
+/* AeccuDbDispRepColConMidpoint, AEC_DISP_REP_COL_CONMIDPOINT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConMidpoint
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConMidpoint;
+
+/* AeccuDbDispRepColConNormal, AEC_DISP_REP_COL_CONNORMAL (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConNormal
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConNormal;
+
+/* AeccuDbDispRepColConParallel, AEC_DISP_REP_COL_CONPARALLEL (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConParallel
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConParallel;
+
+/* AeccuDbDispRepColConPerpendicular, AEC_DISP_REP_COL_CONPERPENDICULAR (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConPerpendicular
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConPerpendicular;
+
+/* AeccuDbDispRepColConSymmetric, AEC_DISP_REP_COL_CONSYMMETRIC (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConSymmetric
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConSymmetric;
+
+/* AeccuDbDispRepColConTangent, AEC_DISP_REP_COL_CONTANGENT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConTangent
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConTangent;
+
+/* AeccuDbDispRepColConnector, AEC_DISP_REP_COL_CONNECTOR (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColConnector
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColConnector;
+
+/* AeccuDbDispRepColDimAngle, AEC_DISP_REP_COL_DIMANGLE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimAngle
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimAngle;
+
+/* AeccuDbDispRepColDimRadius, AEC_DISP_REP_DCM_DIMRADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimRadius
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimRadius;
+
+/* AeccuDbDispRepColDimDiameter, AEC_DISP_REP_COL_DIMDIAMETER (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimDiameter
+{
+  Dwg_AECCUDbDispRepColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimDiameter;
+
+/* AeccuDbDispRepColDimDistance, AEC_DISP_REP_COL_DIMDISTANCE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimDistance
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimDistance;
+
+/* AeccuDbDispRepColDimLength, AEC_DISP_REP_COL_DIMLENGTH (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimLength
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimLength;
+
+/* AeccuDbDispRepColDimMajorRadius, AEC_DISP_REP_COL_DIMMAJORRADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimMajorRadius
+{
+  Dwg_AECCUDbDispRepColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimMajorRadius;
+
+/* AeccuDbDispRepColDimMinorRadius, AEC_DISP_REP_COL_DIMMINORRADIUS (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColDimMinorRadius
+{
+  Dwg_AECCUDbDispRepColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColDimMinorRadius;
+
+/* AeccuDbDispRepColEllipArc2d, AEC_DISP_REP_COL_ELLIPARC2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColEllipArc2d
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColEllipArc2d;
+
+/* AeccuDbDispRepColLayoutData, AEC_DISP_REP_COL_LAYOUTDATA (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColLayoutData
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColLayoutData;
+
+/* AeccuDbDispRepColLine2d, AEC_DISP_REP_COL_LINE2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColLine2d
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColLine2d;
+
+/* AeccuDbDispRepColModAdd, AEC_DISP_REP_COL_MODIFIER_ADD (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModAdd
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModAdd;
+
+/* AeccuDbDispRepColModCutPlane, AEC_DISP_REP_COL_MODIFIER_CUTPLANE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModCutPlane
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModCutPlane;
+
+/* AeccuDbDispRepColModExtrusion, AEC_DISP_REP_COL_MODIFIER_EXTRUSION (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModExtrusion
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModExtrusion;
+
+/* AeccuDbDispRepColModGroup, AEC_DISP_REP_COL_MODIFIER_GROUP (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModGroup
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModGroup;
+
+/* AeccuDbDispRepColModPath, AEC_DISP_REP_COL_MODIFIER_PATH (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModPath
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModPath;
+
+/* AeccuDbDispRepColModSubtract, AEC_DISP_REP_COL_MODIFIER_SUBTRACT (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModSubtract
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModSubtract;
+
+/* AeccuDbDispRepColModTransition, AEC_DISP_REP_COL_MODIFIER_TRANSITION (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModTransition
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModTransition;
+
+/* AeccuDbDispRepColModifier, AEC_DISP_REP_COL_MODIFIER (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColModifier
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColModifier;
+
+/* AeccuDbDispRepColPoint2d, AEC_DISP_REP_COL_POINT2D (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColPoint2d
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColPoint2d;
+
+/* AeccuDbDispRepColProfile, AEC_DISP_REP_COL_PROFILE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColProfile
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColProfile;
+
+/* AeccuDbDispRepColWorkPlane, AEC_DISP_REP_COL_WORKPLANE (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColWorkPlane
+{
+  Dwg_AECDbDispRep base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColWorkPlane;
+
+/* AeccuDbDispRepColWorkPlaneRef, AEC_DISP_REP_COL_WORKPLANE_REF (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbDispRepColWorkPlaneRef
+{
+  Dwg_AECCUDbDispRepColWorkPlane base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUDbDispRepColWorkPlaneRef;
+
+typedef struct _dwg_AECCUDbVarsAeccuCol_items
+{
+  BITCODE_H key;
+  BITCODE_BL num_objects;
+  BITCODE_H *objects;
+} Dwg_AECCUDbVarsAeccuCol_items;
+
+/* AeccuDbVarsAeccuCol, AEC_VARS_AECBCOL (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUDbVarsAeccuCol
+{
+  Dwg_AECDbVars base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BL num_items;
+  Dwg_AECCUDbVarsAeccuCol_items *items;
+} Dwg_AECCUDbVarsAeccuCol;
+
+/* AeccuImpColObject (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColObject
+{
+  Dwg_AECImpGeo base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BS unknown_198;
+  BITCODE_BS unknown_19c;
+  BITCODE_T unknown_1a0;
+} Dwg_AECCUImpColObject;
+
+/* AeccuImpColBlock (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColBlock
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1a8;
+  BITCODE_H unknown_1b0;
+  BITCODE_BS unknown_1c0;
+  BITCODE_B unknown_1c4;
+} Dwg_AECCUImpColBlock;
+
+/* AeccuImpColGeometry (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColGeometry
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BS unknown_1a8;
+  BITCODE_H unknown_1b0;
+  BITCODE_H unknown_1b8;
+  BITCODE_BS unknown_1c0;
+  BITCODE_B unknown_1c2;
+  BITCODE_B unknown_1c3;
+} Dwg_AECCUImpColGeometry;
+
+/* AeccuImpColCircArc2d (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColCircArc2d
+{
+  Dwg_AECCUImpColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_B is_circle;
+  BITCODE_B unknown_1e9;
+  BITCODE_2RD start_point;
+  BITCODE_2RD arc_point;
+  BITCODE_2RD end_point;
+  BITCODE_BD radius;
+  BITCODE_2RD center;
+  BITCODE_H unknown_1d8;
+  BITCODE_H unknown_1e0;
+} Dwg_AECCUImpColCircArc2d;
+
+/* AeccuImpColWorkPlaneLimit (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColWorkPlaneLimit
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BS unknown_1a8;
+  BITCODE_H unknown_1b0;
+} Dwg_AECCUImpColWorkPlaneLimit;
+
+/* AeccuImpColConstraint (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConstraint
+{
+  Dwg_AECCUImpColWorkPlaneLimit base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUImpColConstraint;
+
+/* AeccuImpColConCoincident (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConCoincident
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+} Dwg_AECCUImpColConCoincident;
+
+/* AeccuImpColConConcentric (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConConcentric
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+} Dwg_AECCUImpColConConcentric;
+
+/* AeccuImpColConEqualDistance (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConEqualDistance
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+  BITCODE_H unknown_1c8;
+  BITCODE_H unknown_1d0;
+} Dwg_AECCUImpColConEqualDistance;
+
+/* AeccuImpColConEqualRadius (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConEqualRadius
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+} Dwg_AECCUImpColConEqualRadius;
+
+/* AeccuImpColConMidpoint (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConMidpoint
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+  BITCODE_H unknown_1c8;
+} Dwg_AECCUImpColConMidpoint;
+
+/* AeccuImpColConNormal (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConNormal
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+} Dwg_AECCUImpColConNormal;
+
+/* AeccuImpColConParallel (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConParallel
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+} Dwg_AECCUImpColConParallel;
+
+/* AeccuImpColConPerpendicular (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConPerpendicular
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+} Dwg_AECCUImpColConPerpendicular;
+
+/* AeccuImpColConSymmetric (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConSymmetric
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+  BITCODE_H unknown_1c8;
+} Dwg_AECCUImpColConSymmetric;
+
+/* AeccuImpColConTangent (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConTangent
+{
+  Dwg_AECCUImpColConstraint base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+  BITCODE_B unknown_1c8;
+  BITCODE_2RD unknown_1d0;
+  BITCODE_2RD unknown_1e0;
+} Dwg_AECCUImpColConTangent;
+
+/* AeccuImpColConnector (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColConnector
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1a8;
+  BITCODE_BS unknown_1b0;
+  BITCODE_BS unknown_1b4;
+  BITCODE_BS unknown_1b8;
+  BITCODE_BS unknown_1bc;
+  BITCODE_BS unknown_1c0;
+  BITCODE_3BD unknown_1c8;
+  BITCODE_BL num_unknown_1e0;
+  BITCODE_H *unknown_1e0;
+} Dwg_AECCUImpColConnector;
+
+/* AeccuImpColDimension (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimension
+{
+  Dwg_AECCUImpColWorkPlaneLimit base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BD unknown_1b8;
+  BITCODE_2RD unknown_1c0;
+  BITCODE_H unknown_1d0;
+} Dwg_AECCUImpColDimension;
+
+/* AeccuImpColDimAngle (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimAngle
+{
+  Dwg_AECCUImpColDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1d8;
+  BITCODE_H unknown_1e0;
+  BITCODE_BS unknown_1e8;
+  BITCODE_BS unknown_1ec;
+} Dwg_AECCUImpColDimAngle;
+
+/* AeccuImpColDimRadius (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimRadius
+{
+  Dwg_AECCUImpColDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1d8;
+} Dwg_AECCUImpColDimRadius;
+
+/* AeccuImpColDimDiameter (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimDiameter
+{
+  Dwg_AECCUImpColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUImpColDimDiameter;
+
+/* AeccuImpColDimDistance (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimDistance
+{
+  Dwg_AECCUImpColDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1d8;
+  BITCODE_H unknown_1e0;
+  BITCODE_H unknown_1e8;
+  BITCODE_BS unknown_1f0;
+  BITCODE_2RD unknown_1f8;
+  BITCODE_B unknown_208;
+  BITCODE_2RD unknown_210;
+  BITCODE_2RD unknown_220;
+} Dwg_AECCUImpColDimDistance;
+
+/* AeccuImpColModelLimit (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModelLimit
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUImpColModelLimit;
+
+/* AeccuImpColModelDimension (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModelDimension
+{
+  Dwg_AECCUImpColModelLimit base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BD unknown_1a8;
+  BITCODE_H unknown_1b0;
+} Dwg_AECCUImpColModelDimension;
+
+/* AeccuImpColDimLength (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimLength
+{
+  Dwg_AECCUImpColModelDimension base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1b8;
+} Dwg_AECCUImpColDimLength;
+
+/* AeccuImpColDimMajorRadius (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimMajorRadius
+{
+  Dwg_AECCUImpColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUImpColDimMajorRadius;
+
+/* AeccuImpColDimMinorRadius (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColDimMinorRadius
+{
+  Dwg_AECCUImpColDimRadius base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUImpColDimMinorRadius;
+
+/* AeccuImpColEllipArc2d (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColEllipArc2d
+{
+  Dwg_AECCUImpColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_2RD center;
+  BITCODE_2RD major_axis;
+  BITCODE_2RD minor_axis;
+  BITCODE_BD major_radius;
+  BITCODE_BD minor_radius;
+  BITCODE_BD start_angle;
+  BITCODE_BD end_angle;
+} Dwg_AECCUImpColEllipArc2d;
+
+/* AeccuImpColLayoutData (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColLayoutData
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1a8;
+  BITCODE_H unknown_1b0;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1c0;
+  BITCODE_H unknown_1c8;
+  BITCODE_H unknown_1d0;
+  BITCODE_H unknown_1d8;
+  BITCODE_H unknown_1e0;
+  BITCODE_H unknown_1e8;
+  BITCODE_BS unknown_1f0;
+  BITCODE_BS unknown_1f4;
+  BITCODE_BS unknown_1f8;
+  BITCODE_BS unknown_1fc;
+  BITCODE_BS unknown_200;
+  BITCODE_BS unknown_204;
+  BITCODE_BS unknown_208;
+  BITCODE_BS unknown_20c;
+  BITCODE_BS unknown_210;
+  BITCODE_3BD unknown_218;
+} Dwg_AECCUImpColLayoutData;
+
+/* AeccuImpColLine2d (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColLine2d
+{
+  Dwg_AECCUImpColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_2RD start_point;
+  BITCODE_2RD end_point;
+  BITCODE_H unknown_1d8;
+  BITCODE_H unknown_1e0;
+  BITCODE_B unknown_1e8;
+} Dwg_AECCUImpColLine2d;
+
+/* AeccuImpColModifier (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModifier
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+} Dwg_AECCUImpColModifier;
+
+/* AeccuImpColModAdd (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModAdd
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BL num_unknown_1a8;
+  BITCODE_H *unknown_1a8;
+} Dwg_AECCUImpColModAdd;
+
+/* AeccuImpColModCutPlane (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModCutPlane
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_3BD unknown_1a8;
+  BITCODE_3BD unknown_1c0;
+  BITCODE_H unknown_1d8;
+  BITCODE_BS unknown_1e0;
+} Dwg_AECCUImpColModCutPlane;
+
+/* AeccuImpColModExtrusion (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModExtrusion
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1a8;
+  BITCODE_H unknown_1b0;
+  BITCODE_H unknown_1b8;
+  BITCODE_BD unknown_1c0;
+  BITCODE_BS unknown_1d0;
+  BITCODE_B unknown_1d4;
+  BITCODE_B unknown_1d5;
+  BITCODE_BD unknown_1c8;
+} Dwg_AECCUImpColModExtrusion;
+
+/* AeccuImpColModGroup (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModGroup
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BL num_unknown_1a8;
+  BITCODE_H *unknown_1a8;
+  BITCODE_BL num_unused;
+  BITCODE_BS *unused;
+} Dwg_AECCUImpColModGroup;
+
+/* AeccuImpColModPath (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModPath
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BS unknown_1c0;
+  BITCODE_H unknown_1b0;
+  BITCODE_H unknown_1b8;
+  BITCODE_H unknown_1a8;
+} Dwg_AECCUImpColModPath;
+
+/* AeccuImpColModSubtract (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModSubtract
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1a8;
+  BITCODE_BL num_unknown_1b0;
+  BITCODE_H *unknown_1b0;
+} Dwg_AECCUImpColModSubtract;
+
+/* AeccuImpColModTransition (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColModTransition
+{
+  Dwg_AECCUImpColModifier base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1a8;
+  BITCODE_H unknown_1b0;
+} Dwg_AECCUImpColModTransition;
+
+/* AeccuImpColParameter (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColParameter
+{
+  Dwg_AECImpDictRecord base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_48;
+  BITCODE_BD unknown_50;
+  BITCODE_B unknown_70;
+  BITCODE_B unknown_71;
+  BITCODE_BS unknown_74;
+  BITCODE_BS unknown_78;
+  BITCODE_T unknown_58;
+  BITCODE_T expression;
+  BITCODE_T unknown_68;
+  BITCODE_B has_unknown_88;
+  Dwg_AECCUColEquationLinear unknown_88;
+  BITCODE_B has_unknown_80;
+  BITCODE_BS equation_type;
+  Dwg_AECCUColEquationLinear unknown_80;
+  Dwg_AECCUColEquationNonlinear unknown_80_nonlinear;
+} Dwg_AECCUImpColParameter;
+
+/* AeccuImpColPoint2d (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColPoint2d
+{
+  Dwg_AECCUImpColGeometry base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_2RD point;
+} Dwg_AECCUImpColPoint2d;
+
+/* AeccuImpColProfile (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColProfile
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1a8;
+  BITCODE_BL num_unknown_1b0;
+  BITCODE_H *unknown_1b0;
+} Dwg_AECCUImpColProfile;
+
+/* AeccuImpColWorkPlane (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColWorkPlane
+{
+  Dwg_AECCUImpColObject base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_BL num_unknown_1a8;
+  BITCODE_3BD *unknown_1a8;
+  BITCODE_BL num_unknown_1c0;
+  BITCODE_H *unknown_1c0;
+  BITCODE_3BD origin;
+  BITCODE_3BD u_axis;
+  BITCODE_3BD v_axis;
+  BITCODE_B unknown_1f0;
+} Dwg_AECCUImpColWorkPlane;
+
+/* AeccuImpColWorkPlaneRef (AeccParamPart.dbx) */
+typedef struct _dwg_AECCUImpColWorkPlaneRef
+{
+  Dwg_AECCUImpColWorkPlane base;
+  BITCODE_BS version;
+  BITCODE_B unknown_legacy;
+  BITCODE_H unknown_1f8;
+  BITCODE_H unknown_200;
+  BITCODE_H unknown_208;
+  BITCODE_BD unknown_210;
+  BITCODE_B unknown_218;
+} Dwg_AECCUImpColWorkPlaneRef;
+
 /* AECCVAArcPoint (AeccLand.tx) */
 typedef struct _dwg_AECCVAArcPoint
 {
@@ -13228,6 +14614,251 @@ typedef struct _dwg_AECCVAUnkEntity
 {
   Dwg_AECCVAUnkEntityImp imp;
 } Dwg_AECCVAUnkEntity;
+
+/* AeccuDbColBlock */
+typedef struct _dwg_entity_AECCU_COL_BLOCK
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColBlock aec;
+} Dwg_Entity_AECCU_COL_BLOCK;
+
+/* AeccuDbColConnector */
+typedef struct _dwg_entity_AECCU_COL_CONNECTOR
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConnector aec;
+} Dwg_Entity_AECCU_COL_CONNECTOR;
+
+/* AeccuDbColConCoincident */
+typedef struct _dwg_entity_AECCU_COL_CON_COINCIDENT
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConCoincident aec;
+} Dwg_Entity_AECCU_COL_CON_COINCIDENT;
+
+/* AeccuDbColConConcentric */
+typedef struct _dwg_entity_AECCU_COL_CON_CONCENTRIC
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConConcentric aec;
+} Dwg_Entity_AECCU_COL_CON_CONCENTRIC;
+
+/* AeccuDbColConEqualDistance */
+typedef struct _dwg_entity_AECCU_COL_CON_EQUAL_DISTANCE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConEqualDistance aec;
+} Dwg_Entity_AECCU_COL_CON_EQUAL_DISTANCE;
+
+/* AeccuDbColConEqualRadius */
+typedef struct _dwg_entity_AECCU_COL_CON_EQUAL_RADIUS
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConEqualRadius aec;
+} Dwg_Entity_AECCU_COL_CON_EQUAL_RADIUS;
+
+/* AeccuDbColConMidpoint */
+typedef struct _dwg_entity_AECCU_COL_CON_MIDPOINT
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConMidpoint aec;
+} Dwg_Entity_AECCU_COL_CON_MIDPOINT;
+
+/* AeccuDbColConNormal */
+typedef struct _dwg_entity_AECCU_COL_CON_NORMAL
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConNormal aec;
+} Dwg_Entity_AECCU_COL_CON_NORMAL;
+
+/* AeccuDbColConParallel */
+typedef struct _dwg_entity_AECCU_COL_CON_PARALLEL
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConParallel aec;
+} Dwg_Entity_AECCU_COL_CON_PARALLEL;
+
+/* AeccuDbColConPerpendicular */
+typedef struct _dwg_entity_AECCU_COL_CON_PERPENDICULAR
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConPerpendicular aec;
+} Dwg_Entity_AECCU_COL_CON_PERPENDICULAR;
+
+/* AeccuDbColConSymmetric */
+typedef struct _dwg_entity_AECCU_COL_CON_SYMMETRIC
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConSymmetric aec;
+} Dwg_Entity_AECCU_COL_CON_SYMMETRIC;
+
+/* AeccuDbColConTangent */
+typedef struct _dwg_entity_AECCU_COL_CON_TANGENT
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColConTangent aec;
+} Dwg_Entity_AECCU_COL_CON_TANGENT;
+
+/* AeccuDbColDimAngle */
+typedef struct _dwg_entity_AECCU_COL_DIM_ANGLE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimAngle aec;
+} Dwg_Entity_AECCU_COL_DIM_ANGLE;
+
+/* AeccuDbColDimDiameter */
+typedef struct _dwg_entity_AECCU_COL_DIM_DIAMETER
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimDiameter aec;
+} Dwg_Entity_AECCU_COL_DIM_DIAMETER;
+
+/* AeccuDbColDimDistance */
+typedef struct _dwg_entity_AECCU_COL_DIM_DISTANCE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimDistance aec;
+} Dwg_Entity_AECCU_COL_DIM_DISTANCE;
+
+/* AeccuDbColDimLength */
+typedef struct _dwg_entity_AECCU_COL_DIM_LENGTH
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimLength aec;
+} Dwg_Entity_AECCU_COL_DIM_LENGTH;
+
+/* AeccuDbColDimMajorRadius */
+typedef struct _dwg_entity_AECCU_COL_DIM_MAJOR_RADIUS
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimMajorRadius aec;
+} Dwg_Entity_AECCU_COL_DIM_MAJOR_RADIUS;
+
+/* AeccuDbColDimMinorRadius */
+typedef struct _dwg_entity_AECCU_COL_DIM_MINOR_RADIUS
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimMinorRadius aec;
+} Dwg_Entity_AECCU_COL_DIM_MINOR_RADIUS;
+
+/* AeccuDbColDimRadius */
+typedef struct _dwg_entity_AECCU_COL_DIM_RADIUS
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColDimRadius aec;
+} Dwg_Entity_AECCU_COL_DIM_RADIUS;
+
+/* AeccuDbColCircArc2d */
+typedef struct _dwg_entity_AECCU_COL_GEOMETRY_CIRCARC2D
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColCircArc2d aec;
+} Dwg_Entity_AECCU_COL_GEOMETRY_CIRCARC2D;
+
+/* AeccuDbColEllipArc2d */
+typedef struct _dwg_entity_AECCU_COL_GEOMETRY_ELLIPARC2D
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColEllipArc2d aec;
+} Dwg_Entity_AECCU_COL_GEOMETRY_ELLIPARC2D;
+
+/* AeccuDbColLine2d */
+typedef struct _dwg_entity_AECCU_COL_GEOMETRY_LINE2D
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColLine2d aec;
+} Dwg_Entity_AECCU_COL_GEOMETRY_LINE2D;
+
+/* AeccuDbColPoint2d */
+typedef struct _dwg_entity_AECCU_COL_GEOMETRY_POINT2D
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColPoint2d aec;
+} Dwg_Entity_AECCU_COL_GEOMETRY_POINT2D;
+
+/* AeccuDbColLayoutData */
+typedef struct _dwg_entity_AECCU_COL_LAYOUTDATA
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColLayoutData aec;
+} Dwg_Entity_AECCU_COL_LAYOUTDATA;
+
+/* AeccuDbColModAdd */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_ADD
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModAdd aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_ADD;
+
+/* AeccuDbColModCutPlane */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_CUTPLANE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModCutPlane aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_CUTPLANE;
+
+/* AeccuDbColModExtrusion */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_EXTRUSION
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModExtrusion aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_EXTRUSION;
+
+/* AeccuDbColModGroup */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_GROUP
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModGroup aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_GROUP;
+
+/* AeccuDbColModPath */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_PATH
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModPath aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_PATH;
+
+/* AeccuDbColModSubtract */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_SUBTRACT
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModSubtract aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_SUBTRACT;
+
+/* AeccuDbColModTransition */
+typedef struct _dwg_entity_AECCU_COL_MODIFIER_TRANSITION
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColModTransition aec;
+} Dwg_Entity_AECCU_COL_MODIFIER_TRANSITION;
+
+/* AeccuDbColProfile */
+typedef struct _dwg_entity_AECCU_COL_PROFILE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColProfile aec;
+} Dwg_Entity_AECCU_COL_PROFILE;
+
+/* AeccuDbColParameter */
+typedef struct _dwg_object_AECCU_COL_PROFILE_REL
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbColParameter aec;
+} Dwg_Object_AECCU_COL_PROFILE_REL;
+
+/* AeccuDbColWorkPlane */
+typedef struct _dwg_entity_AECCU_COL_WORKPLANE
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColWorkPlane aec;
+} Dwg_Entity_AECCU_COL_WORKPLANE;
+
+/* AeccuDbColWorkPlaneRef */
+typedef struct _dwg_entity_AECCU_COL_WORKPLANE_REF
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCUDbColWorkPlaneRef aec;
+} Dwg_Entity_AECCU_COL_WORKPLANE_REF;
 
 /* AeccDbAlignment */
 typedef struct _dwg_entity_AECC_ALIGNMENT
@@ -15553,6 +17184,13 @@ typedef struct _dwg_entity_AECC_PIPE
   Dwg_AECCDbPipe aec;
 } Dwg_Entity_AECC_PIPE;
 
+/* AECCLand100 */
+typedef struct _dwg_entity_AECC_PIPENETWORKBAND_LABELGROUP
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbPipeNetworkBandLabeling aec;
+} Dwg_Entity_AECC_PIPENETWORKBAND_LABELGROUP;
+
 /* AeccDbPipeLabel */
 typedef struct _dwg_entity_AECC_PIPE_LABEL
 {
@@ -16008,6 +17646,48 @@ typedef struct _dwg_object_AECC_QUERY_STATEMENT
   Dwg_AECCDbQueryStatement aec;
 } Dwg_Object_AECC_QUERY_STATEMENT;
 
+/* AeccDbReferencedItemHost */
+typedef struct _dwg_object_AECC_REFERENCED_ITEM_HOST
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbReferencedItemHost aec;
+} Dwg_Object_AECC_REFERENCED_ITEM_HOST;
+
+/* AeccDbReferencedStyleCache */
+typedef struct _dwg_object_AECC_REFERENCED_STYLE_CACHE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbReferencedStyleCache aec;
+} Dwg_Object_AECC_REFERENCED_STYLE_CACHE;
+
+/* AeccDbReferencedStyleInfoHost */
+typedef struct _dwg_object_AECC_REFERENCED_STYLE_INFO_HOST
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbReferencedStyleInfoHost aec;
+} Dwg_Object_AECC_REFERENCED_STYLE_INFO_HOST;
+
+/* AeccDbReferencedStyleInfoIndex */
+typedef struct _dwg_object_AECC_REFERENCED_STYLE_INFO_INDEX
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbReferencedStyleInfoIndex aec;
+} Dwg_Object_AECC_REFERENCED_STYLE_INFO_INDEX;
+
+/* AeccDbReferencedTemplateHost */
+typedef struct _dwg_object_AECC_REFERENCED_TEMPLATE_HOST
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbReferencedTemplateHost aec;
+} Dwg_Object_AECC_REFERENCED_TEMPLATE_HOST;
+
+/* AeccDbReferencedTemplateRecordList */
+typedef struct _dwg_object_AECC_REFERENCED_TEMPLATE_RECORD_LIST
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbReferencedTemplateRecordList aec;
+} Dwg_Object_AECC_REFERENCED_TEMPLATE_RECORD_LIST;
+
 /* AeccDbRegionPersistentReactor */
 typedef struct _dwg_object_AECC_REGION_PERSISTENT_REACTOR
 {
@@ -16105,6 +17785,13 @@ typedef struct _dwg_entity_AECC_SECTION
   struct _dwg_object_entity *parent;
   Dwg_AECCDbSection aec;
 } Dwg_Entity_AECC_SECTION;
+
+/* AECCLand100 */
+typedef struct _dwg_entity_AECC_SECTIONALDTABAND_LABELGROUP
+{
+  struct _dwg_object_entity *parent;
+  Dwg_AECCDbSectionalDataBandLabeling aec;
+} Dwg_Entity_AECC_SECTIONALDTABAND_LABELGROUP;
 
 /* AECCLand100 */
 typedef struct _dwg_entity_AECC_SECTIONBAND_LABELGROUP
@@ -16672,6 +18359,258 @@ typedef struct _dwg_object_AECC_XTREE_NODE
   struct _dwg_object_object *parent;
   Dwg_AECCDbXTreeNode aec;
 } Dwg_Object_AECC_XTREE_NODE;
+
+/* AeccuDbDispRepColBlock */
+typedef struct _dwg_object_AEC_DISP_REP_COL_BLOCK
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColBlock aec;
+} Dwg_Object_AEC_DISP_REP_COL_BLOCK;
+
+/* AeccuDbDispRepColCircArc2d */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CIRCARC2D
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColCircArc2d aec;
+} Dwg_Object_AEC_DISP_REP_COL_CIRCARC2D;
+
+/* AeccuDbDispRepColConCoincident */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONCOINCIDENT
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConCoincident aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONCOINCIDENT;
+
+/* AeccuDbDispRepColConConcentric */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONCONCENTRIC
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConConcentric aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONCONCENTRIC;
+
+/* AeccuDbDispRepColConEqualDistance */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONEQUALDISTANCE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConEqualDistance aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONEQUALDISTANCE;
+
+/* AeccuDbDispRepColConEqualRadius */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONEQUALRADIUS
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConEqualRadius aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONEQUALRADIUS;
+
+/* AeccuDbDispRepColConMidpoint */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONMIDPOINT
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConMidpoint aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONMIDPOINT;
+
+/* AeccuDbDispRepColConnector */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONNECTOR
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConnector aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONNECTOR;
+
+/* AeccuDbDispRepColConNormal */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONNORMAL
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConNormal aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONNORMAL;
+
+/* AeccuDbDispRepColConParallel */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONPARALLEL
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConParallel aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONPARALLEL;
+
+/* AeccuDbDispRepColConPerpendicular */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONPERPENDICULAR
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConPerpendicular aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONPERPENDICULAR;
+
+/* AeccuDbDispRepColConSymmetric */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONSYMMETRIC
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConSymmetric aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONSYMMETRIC;
+
+/* AeccuDbDispRepColConTangent */
+typedef struct _dwg_object_AEC_DISP_REP_COL_CONTANGENT
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColConTangent aec;
+} Dwg_Object_AEC_DISP_REP_COL_CONTANGENT;
+
+/* AeccuDbDispRepColDimAngle */
+typedef struct _dwg_object_AEC_DISP_REP_COL_DIMANGLE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimAngle aec;
+} Dwg_Object_AEC_DISP_REP_COL_DIMANGLE;
+
+/* AeccuDbDispRepColDimDiameter */
+typedef struct _dwg_object_AEC_DISP_REP_COL_DIMDIAMETER
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimDiameter aec;
+} Dwg_Object_AEC_DISP_REP_COL_DIMDIAMETER;
+
+/* AeccuDbDispRepColDimDistance */
+typedef struct _dwg_object_AEC_DISP_REP_COL_DIMDISTANCE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimDistance aec;
+} Dwg_Object_AEC_DISP_REP_COL_DIMDISTANCE;
+
+/* AeccuDbDispRepColDimLength */
+typedef struct _dwg_object_AEC_DISP_REP_COL_DIMLENGTH
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimLength aec;
+} Dwg_Object_AEC_DISP_REP_COL_DIMLENGTH;
+
+/* AeccuDbDispRepColDimMajorRadius */
+typedef struct _dwg_object_AEC_DISP_REP_COL_DIMMAJORRADIUS
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimMajorRadius aec;
+} Dwg_Object_AEC_DISP_REP_COL_DIMMAJORRADIUS;
+
+/* AeccuDbDispRepColDimMinorRadius */
+typedef struct _dwg_object_AEC_DISP_REP_COL_DIMMINORRADIUS
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimMinorRadius aec;
+} Dwg_Object_AEC_DISP_REP_COL_DIMMINORRADIUS;
+
+/* AeccuDbDispRepColEllipArc2d */
+typedef struct _dwg_object_AEC_DISP_REP_COL_ELLIPARC2D
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColEllipArc2d aec;
+} Dwg_Object_AEC_DISP_REP_COL_ELLIPARC2D;
+
+/* AeccuDbDispRepColLayoutData */
+typedef struct _dwg_object_AEC_DISP_REP_COL_LAYOUTDATA
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColLayoutData aec;
+} Dwg_Object_AEC_DISP_REP_COL_LAYOUTDATA;
+
+/* AeccuDbDispRepColLine2d */
+typedef struct _dwg_object_AEC_DISP_REP_COL_LINE2D
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColLine2d aec;
+} Dwg_Object_AEC_DISP_REP_COL_LINE2D;
+
+/* AeccuDbDispRepColModifier */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModifier aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER;
+
+/* AeccuDbDispRepColModAdd */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_ADD
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModAdd aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_ADD;
+
+/* AeccuDbDispRepColModCutPlane */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_CUTPLANE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModCutPlane aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_CUTPLANE;
+
+/* AeccuDbDispRepColModExtrusion */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_EXTRUSION
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModExtrusion aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_EXTRUSION;
+
+/* AeccuDbDispRepColModGroup */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_GROUP
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModGroup aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_GROUP;
+
+/* AeccuDbDispRepColModPath */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_PATH
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModPath aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_PATH;
+
+/* AeccuDbDispRepColModSubtract */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_SUBTRACT
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModSubtract aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_SUBTRACT;
+
+/* AeccuDbDispRepColModTransition */
+typedef struct _dwg_object_AEC_DISP_REP_COL_MODIFIER_TRANSITION
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColModTransition aec;
+} Dwg_Object_AEC_DISP_REP_COL_MODIFIER_TRANSITION;
+
+/* AeccuDbDispRepColPoint2d */
+typedef struct _dwg_object_AEC_DISP_REP_COL_POINT2D
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColPoint2d aec;
+} Dwg_Object_AEC_DISP_REP_COL_POINT2D;
+
+/* AeccuDbDispRepColProfile */
+typedef struct _dwg_object_AEC_DISP_REP_COL_PROFILE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColProfile aec;
+} Dwg_Object_AEC_DISP_REP_COL_PROFILE;
+
+/* AeccuDbDispRepColWorkPlane */
+typedef struct _dwg_object_AEC_DISP_REP_COL_WORKPLANE
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColWorkPlane aec;
+} Dwg_Object_AEC_DISP_REP_COL_WORKPLANE;
+
+/* AeccuDbDispRepColWorkPlaneRef */
+typedef struct _dwg_object_AEC_DISP_REP_COL_WORKPLANE_REF
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColWorkPlaneRef aec;
+} Dwg_Object_AEC_DISP_REP_COL_WORKPLANE_REF;
+
+/* AeccuDbDispRepColDimRadius */
+typedef struct _dwg_object_AEC_DISP_REP_DCM_DIMRADIUS
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbDispRepColDimRadius aec;
+} Dwg_Object_AEC_DISP_REP_DCM_DIMRADIUS;
+
+/* AeccuDbVarsAeccuCol */
+typedef struct _dwg_object_AEC_VARS_AECBCOL
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCUDbVarsAeccuCol aec;
+} Dwg_Object_AEC_VARS_AECBCOL;
 /* End of the AECC classes */
 
 #endif /* DWG_AECC_H */

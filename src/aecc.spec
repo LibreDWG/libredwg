@@ -5578,6 +5578,66 @@ DWG_AEC_CLASS (AECCDbQueryStatement)
   AEC_UNSUPPORTED (AECCDbQueryStatement, "recursive query expression tree");
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCDbReferencedItemHost)
+  SUBCLASS (AeccDbReferencedItemHost)
+  AECC_VERSION (AECCDbReferencedItemHost, 1);
+  FIELD_BL (num_unknown_40, 0);
+  AEC_REPEAT (_obj->num_unknown_40, unknown_40, Dwg_AECCDbReferencedItemHost_unknown_40, i1)
+      FIELD_HANDLE (unknown_40[i1].key, 5, 0);
+      FIELD_HANDLE (unknown_40[i1].value, 5, 0);
+  AEC_END_REPEAT (unknown_40)
+  FIELD_BL (num_unknown_30, 0);
+  AEC_REPEAT (_obj->num_unknown_30, unknown_30, Dwg_AECCDbReferencedItemHost_unknown_30, i1)
+      FIELD_HANDLE (unknown_30[i1].key, 5, 0);
+      FIELD_HANDLE (unknown_30[i1].item, 2, 0);
+  AEC_END_REPEAT (unknown_30)
+  FIELD_BL (num_unknown_20, 0);
+  AEC_T_VECTOR (unknown_20, num_unknown_20, 0);
+  FIELD_BS (unknown_18, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbReferencedStyleCache)
+  SUBCLASS (AeccDbReferencedStyleCache)
+  AECC_VERSION (AECCDbReferencedStyleCache, 1);
+  FIELD_BL (num_styles, 0);
+  AEC_REPEAT (_obj->num_styles, styles, Dwg_AECCDbReferencedStyleCache_styles, i1)
+      FIELD_HANDLE (styles[i1].key, 5, 0);
+      FIELD_HANDLE (styles[i1].style, 2, 0);
+  AEC_END_REPEAT (styles)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbReferencedStyleInfoHost)
+  SUBCLASS (AeccDbReferencedStyleInfoHost)
+  AECC_VERSION (AECCDbReferencedStyleInfoHost, 1);
+  FIELD_HANDLE (unknown_18, 2, 0);
+  FIELD_HANDLE (unknown_20, 2, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbReferencedStyleInfoIndex)
+  SUBCLASS (AeccDbReferencedStyleInfoIndex)
+  AECC_VERSION (AECCDbReferencedStyleInfoIndex, 1);
+  FIELD_BL (num_items, 0);
+  AEC_REPEAT (_obj->num_items, items, Dwg_AECCDbReferencedStyleInfoIndex_items, i1)
+      FIELD_HANDLE (items[i1].key, 5, 0);
+      FIELD_HANDLE (items[i1].value, 5, 0);
+  AEC_END_REPEAT (items)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbReferencedTemplateHost)
+  SUBCLASS (AeccDbReferencedTemplateHost)
+  AECC_VERSION (AECCDbReferencedTemplateHost, 1);
+  FIELD_HANDLE (unknown_18, 2, 0);
+  FIELD_BL (num_unknown_20, 0);
+  HANDLE_VECTOR (unknown_20, num_unknown_20, 2, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbReferencedTemplateRecordList)
+  SUBCLASS (AeccDbReferencedTemplateRecordList)
+  AECC_VERSION (AECCDbReferencedTemplateRecordList, 1);
+  FIELD_BL (num_records, 0);
+  HANDLE_VECTOR (records, num_records, 2, 0);
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCDbRegionPersistentReactor)
   AEC_BASE (AECCDbObject);
   SUBCLASS (AeccDbRegionPersistentReactor)
@@ -12751,6 +12811,1454 @@ DWG_AEC_CLASS (AECCSurfaceOpExtrapolateObject)
   AEC_END_REPEAT (ops)
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCUColEquationLinear)
+  FIELD_BL (num_unknown_28, 0);
+  FIELD_VECTOR (unknown_28, BD, num_unknown_28, 0);
+  FIELD_BL (num_unknown_40, 0);
+  HANDLE_VECTOR (unknown_40, num_unknown_40, 4, 0);
+  FIELD_BD (unknown_20, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUColEquationNonlinear)
+  FIELD_BS (num_terms, 0);
+  AEC_REPEAT (_obj->num_terms, terms, Dwg_AECCUColEquationNonlinear_terms, i1)
+      FIELD_BS (terms[i1].type, 0);
+      if (_obj->terms[i1].type == 1 || _obj->terms[i1].type == 2)
+        {
+          FIELD_HANDLE (terms[i1].object, 4, 0);
+        }
+  AEC_END_REPEAT (terms)
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColObject)
+  AEC_BASE (AECDbGeo);
+  SUBCLASS (AeccuDbColObject)
+  AEC_VERSION (AECCUDbColObject, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColBlock)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColBlock)
+  AEC_VERSION (AECCUDbColBlock, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColGeometry)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColGeometry)
+  AEC_VERSION (AECCUDbColGeometry, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColCircArc2d)
+  AEC_BASE (AECCUDbColGeometry);
+  SUBCLASS (AeccuDbColCircArc2d)
+  AEC_VERSION (AECCUDbColCircArc2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColWorkPlaneLimit)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColWorkPlaneLimit)
+  AEC_VERSION (AECCUDbColWorkPlaneLimit, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConstraint)
+  AEC_BASE (AECCUDbColWorkPlaneLimit);
+  SUBCLASS (AeccuDbColConstraint)
+  AEC_VERSION (AECCUDbColConstraint, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConCoincident)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConCoincident)
+  AEC_VERSION (AECCUDbColConCoincident, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConConcentric)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConConcentric)
+  AEC_VERSION (AECCUDbColConConcentric, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConEqualDistance)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConEqualDistance)
+  AEC_VERSION (AECCUDbColConEqualDistance, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConEqualRadius)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConEqualRadius)
+  AEC_VERSION (AECCUDbColConEqualRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConMidpoint)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConMidpoint)
+  AEC_VERSION (AECCUDbColConMidpoint, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConNormal)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConNormal)
+  AEC_VERSION (AECCUDbColConNormal, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConParallel)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConParallel)
+  AEC_VERSION (AECCUDbColConParallel, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConPerpendicular)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConPerpendicular)
+  AEC_VERSION (AECCUDbColConPerpendicular, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConSymmetric)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConSymmetric)
+  AEC_VERSION (AECCUDbColConSymmetric, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConTangent)
+  AEC_BASE (AECCUDbColConstraint);
+  SUBCLASS (AeccuDbColConTangent)
+  AEC_VERSION (AECCUDbColConTangent, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColConnector)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColConnector)
+  AEC_VERSION (AECCUDbColConnector, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimension)
+  AEC_BASE (AECCUDbColWorkPlaneLimit);
+  SUBCLASS (AeccuDbColDimension)
+  AEC_VERSION (AECCUDbColDimension, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimAngle)
+  AEC_BASE (AECCUDbColDimension);
+  SUBCLASS (AeccuDbColDimAngle)
+  AEC_VERSION (AECCUDbColDimAngle, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimRadius)
+  AEC_BASE (AECCUDbColDimension);
+  SUBCLASS (AeccuDbColDimRadius)
+  AEC_VERSION (AECCUDbColDimRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimDiameter)
+  AEC_BASE (AECCUDbColDimRadius);
+  SUBCLASS (AeccuDbColDimDiameter)
+  AEC_VERSION (AECCUDbColDimDiameter, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimDistance)
+  AEC_BASE (AECCUDbColDimension);
+  SUBCLASS (AeccuDbColDimDistance)
+  AEC_VERSION (AECCUDbColDimDistance, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModelLimit)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColModelLimit)
+  AEC_VERSION (AECCUDbColModelLimit, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModelDimension)
+  AEC_BASE (AECCUDbColModelLimit);
+  SUBCLASS (AeccuDbColModelDimension)
+  AEC_VERSION (AECCUDbColModelDimension, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimLength)
+  AEC_BASE (AECCUDbColModelDimension);
+  SUBCLASS (AeccuDbColDimLength)
+  AEC_VERSION (AECCUDbColDimLength, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimMajorRadius)
+  AEC_BASE (AECCUDbColDimRadius);
+  SUBCLASS (AeccuDbColDimMajorRadius)
+  AEC_VERSION (AECCUDbColDimMajorRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColDimMinorRadius)
+  AEC_BASE (AECCUDbColDimRadius);
+  SUBCLASS (AeccuDbColDimMinorRadius)
+  AEC_VERSION (AECCUDbColDimMinorRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColEllipArc2d)
+  AEC_BASE (AECCUDbColGeometry);
+  SUBCLASS (AeccuDbColEllipArc2d)
+  AEC_VERSION (AECCUDbColEllipArc2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColLayoutData)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColLayoutData)
+  AEC_VERSION (AECCUDbColLayoutData, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColLine2d)
+  AEC_BASE (AECCUDbColGeometry);
+  SUBCLASS (AeccuDbColLine2d)
+  AEC_VERSION (AECCUDbColLine2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModifier)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColModifier)
+  AEC_VERSION (AECCUDbColModifier, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModAdd)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModAdd)
+  AEC_VERSION (AECCUDbColModAdd, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModCutPlane)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModCutPlane)
+  AEC_VERSION (AECCUDbColModCutPlane, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModExtrusion)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModExtrusion)
+  AEC_VERSION (AECCUDbColModExtrusion, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModGroup)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModGroup)
+  AEC_VERSION (AECCUDbColModGroup, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModPath)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModPath)
+  AEC_VERSION (AECCUDbColModPath, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModSubtract)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModSubtract)
+  AEC_VERSION (AECCUDbColModSubtract, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColModTransition)
+  AEC_BASE (AECCUDbColModifier);
+  SUBCLASS (AeccuDbColModTransition)
+  AEC_VERSION (AECCUDbColModTransition, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColParameter)
+  AEC_BASE (AECDbDictRecord);
+  SUBCLASS (AeccuDbColParameter)
+  AEC_VERSION (AECCUDbColParameter, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColPoint2d)
+  AEC_BASE (AECCUDbColGeometry);
+  SUBCLASS (AeccuDbColPoint2d)
+  AEC_VERSION (AECCUDbColPoint2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColProfile)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColProfile)
+  AEC_VERSION (AECCUDbColProfile, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColWorkPlane)
+  AEC_BASE (AECCUDbColObject);
+  SUBCLASS (AeccuDbColWorkPlane)
+  AEC_VERSION (AECCUDbColWorkPlane, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbColWorkPlaneRef)
+  AEC_BASE (AECCUDbColWorkPlane);
+  SUBCLASS (AeccuDbColWorkPlaneRef)
+  AEC_VERSION (AECCUDbColWorkPlaneRef, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColBlock)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColBlock)
+  AEC_VERSION (AECCUDbDispRepColBlock, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColCircArc2d)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColCircArc2d)
+  AEC_VERSION (AECCUDbDispRepColCircArc2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConCoincident)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConCoincident)
+  AEC_VERSION (AECCUDbDispRepColConCoincident, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConConcentric)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConConcentric)
+  AEC_VERSION (AECCUDbDispRepColConConcentric, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConEqualDistance)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConEqualDistance)
+  AEC_VERSION (AECCUDbDispRepColConEqualDistance, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConEqualRadius)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConEqualRadius)
+  AEC_VERSION (AECCUDbDispRepColConEqualRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConMidpoint)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConMidpoint)
+  AEC_VERSION (AECCUDbDispRepColConMidpoint, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConNormal)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConNormal)
+  AEC_VERSION (AECCUDbDispRepColConNormal, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConParallel)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConParallel)
+  AEC_VERSION (AECCUDbDispRepColConParallel, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConPerpendicular)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConPerpendicular)
+  AEC_VERSION (AECCUDbDispRepColConPerpendicular, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConSymmetric)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConSymmetric)
+  AEC_VERSION (AECCUDbDispRepColConSymmetric, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConTangent)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConTangent)
+  AEC_VERSION (AECCUDbDispRepColConTangent, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColConnector)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColConnector)
+  AEC_VERSION (AECCUDbDispRepColConnector, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimAngle)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColDimAngle)
+  AEC_VERSION (AECCUDbDispRepColDimAngle, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimRadius)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColDimRadius)
+  AEC_VERSION (AECCUDbDispRepColDimRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimDiameter)
+  AEC_BASE (AECCUDbDispRepColDimRadius);
+  SUBCLASS (AeccuDbDispRepColDimDiameter)
+  AEC_VERSION (AECCUDbDispRepColDimDiameter, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimDistance)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColDimDistance)
+  AEC_VERSION (AECCUDbDispRepColDimDistance, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimLength)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColDimLength)
+  AEC_VERSION (AECCUDbDispRepColDimLength, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimMajorRadius)
+  AEC_BASE (AECCUDbDispRepColDimRadius);
+  SUBCLASS (AeccuDbDispRepColDimMajorRadius)
+  AEC_VERSION (AECCUDbDispRepColDimMajorRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColDimMinorRadius)
+  AEC_BASE (AECCUDbDispRepColDimRadius);
+  SUBCLASS (AeccuDbDispRepColDimMinorRadius)
+  AEC_VERSION (AECCUDbDispRepColDimMinorRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColEllipArc2d)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColEllipArc2d)
+  AEC_VERSION (AECCUDbDispRepColEllipArc2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColLayoutData)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColLayoutData)
+  AEC_VERSION (AECCUDbDispRepColLayoutData, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColLine2d)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColLine2d)
+  AEC_VERSION (AECCUDbDispRepColLine2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModAdd)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModAdd)
+  AEC_VERSION (AECCUDbDispRepColModAdd, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModCutPlane)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModCutPlane)
+  AEC_VERSION (AECCUDbDispRepColModCutPlane, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModExtrusion)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModExtrusion)
+  AEC_VERSION (AECCUDbDispRepColModExtrusion, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModGroup)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModGroup)
+  AEC_VERSION (AECCUDbDispRepColModGroup, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModPath)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModPath)
+  AEC_VERSION (AECCUDbDispRepColModPath, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModSubtract)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModSubtract)
+  AEC_VERSION (AECCUDbDispRepColModSubtract, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModTransition)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModTransition)
+  AEC_VERSION (AECCUDbDispRepColModTransition, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColModifier)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColModifier)
+  AEC_VERSION (AECCUDbDispRepColModifier, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColPoint2d)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColPoint2d)
+  AEC_VERSION (AECCUDbDispRepColPoint2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColProfile)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColProfile)
+  AEC_VERSION (AECCUDbDispRepColProfile, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColWorkPlane)
+  AEC_BASE (AECDbDispRep);
+  SUBCLASS (AeccuDbDispRepColWorkPlane)
+  AEC_VERSION (AECCUDbDispRepColWorkPlane, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbDispRepColWorkPlaneRef)
+  AEC_BASE (AECCUDbDispRepColWorkPlane);
+  SUBCLASS (AeccuDbDispRepColWorkPlaneRef)
+  AEC_VERSION (AECCUDbDispRepColWorkPlaneRef, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUDbVarsAeccuCol)
+  AEC_BASE (AECDbVars);
+  SUBCLASS (AeccuDbVarsAeccuCol)
+  AEC_VERSION (AECCUDbVarsAeccuCol, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  if (_obj->version >= 34)
+    {
+      FIELD_BL (num_items, 0);
+      AEC_REPEAT (_obj->num_items, items, Dwg_AECCUDbVarsAeccuCol_items, i1)
+          FIELD_HANDLE (items[i1].key, 4, 0);
+          FIELD_BL (items[i1].num_objects, 0);
+          HANDLE_VECTOR (items[i1].objects, items[i1].num_objects, 4, 0);
+      AEC_END_REPEAT (items)
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColObject)
+  AEC_BASE (AECImpGeo);
+  SUBCLASS (AeccuImpColObject)
+  AEC_VERSION (AECCUImpColObject, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BS (unknown_198, 0);
+  FIELD_BS (unknown_19c, 0);
+  FIELD_T (unknown_1a0, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColBlock)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColBlock)
+  AEC_VERSION (AECCUImpColBlock, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+  FIELD_BS (unknown_1c0, 0);
+  FIELD_B (unknown_1c4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColGeometry)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColGeometry)
+  AEC_VERSION (AECCUImpColGeometry, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BS (unknown_1a8, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_BS (unknown_1c0, 0);
+  FIELD_B (unknown_1c2, 0);
+  FIELD_B (unknown_1c3, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColCircArc2d)
+  AEC_BASE (AECCUImpColGeometry);
+  SUBCLASS (AeccuImpColCircArc2d)
+  AEC_VERSION (AECCUImpColCircArc2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_B (is_circle, 0);
+  FIELD_B (unknown_1e9, 0);
+  if (_obj->is_circle == 0)
+    {
+      FIELD_2RD (start_point, 0);
+      FIELD_2RD (arc_point, 0);
+      FIELD_2RD (end_point, 0);
+    }
+  else
+    {
+      FIELD_BD (radius, 0);
+      FIELD_2RD (center, 0);
+    }
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+  FIELD_HANDLE (unknown_1e0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColWorkPlaneLimit)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColWorkPlaneLimit)
+  AEC_VERSION (AECCUImpColWorkPlaneLimit, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BS (unknown_1a8, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConstraint)
+  AEC_BASE (AECCUImpColWorkPlaneLimit);
+  SUBCLASS (AeccuImpColConstraint)
+  AEC_VERSION (AECCUImpColConstraint, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConCoincident)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConCoincident)
+  AEC_VERSION (AECCUImpColConCoincident, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConConcentric)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConConcentric)
+  AEC_VERSION (AECCUImpColConConcentric, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConEqualDistance)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConEqualDistance)
+  AEC_VERSION (AECCUImpColConEqualDistance, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+  FIELD_HANDLE (unknown_1c8, 4, 0);
+  FIELD_HANDLE (unknown_1d0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConEqualRadius)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConEqualRadius)
+  AEC_VERSION (AECCUImpColConEqualRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConMidpoint)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConMidpoint)
+  AEC_VERSION (AECCUImpColConMidpoint, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+  FIELD_HANDLE (unknown_1c8, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConNormal)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConNormal)
+  AEC_VERSION (AECCUImpColConNormal, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConParallel)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConParallel)
+  AEC_VERSION (AECCUImpColConParallel, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConPerpendicular)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConPerpendicular)
+  AEC_VERSION (AECCUImpColConPerpendicular, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConSymmetric)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConSymmetric)
+  AEC_VERSION (AECCUImpColConSymmetric, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+  FIELD_HANDLE (unknown_1c8, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConTangent)
+  AEC_BASE (AECCUImpColConstraint);
+  SUBCLASS (AeccuImpColConTangent)
+  AEC_VERSION (AECCUImpColConTangent, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+  FIELD_B (unknown_1c8, 0);
+  FIELD_2RD (unknown_1d0, 0);
+  FIELD_2RD (unknown_1e0, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColConnector)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColConnector)
+  AEC_VERSION (AECCUImpColConnector, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_BS (unknown_1b0, 0);
+  FIELD_BS (unknown_1b4, 0);
+  FIELD_BS (unknown_1b8, 0);
+  FIELD_BS (unknown_1bc, 0);
+  FIELD_BS (unknown_1c0, 0);
+  FIELD_3BD (unknown_1c8, 0);
+  FIELD_BL (num_unknown_1e0, 0);
+  HANDLE_VECTOR (unknown_1e0, num_unknown_1e0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimension)
+  AEC_BASE (AECCUImpColWorkPlaneLimit);
+  SUBCLASS (AeccuImpColDimension)
+  AEC_VERSION (AECCUImpColDimension, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BD (unknown_1b8, 0);
+  FIELD_2RD (unknown_1c0, 0);
+  FIELD_HANDLE (unknown_1d0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimAngle)
+  AEC_BASE (AECCUImpColDimension);
+  SUBCLASS (AeccuImpColDimAngle)
+  AEC_VERSION (AECCUImpColDimAngle, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+  FIELD_HANDLE (unknown_1e0, 4, 0);
+  FIELD_BS (unknown_1e8, 0);
+  FIELD_BS (unknown_1ec, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimRadius)
+  AEC_BASE (AECCUImpColDimension);
+  SUBCLASS (AeccuImpColDimRadius)
+  AEC_VERSION (AECCUImpColDimRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimDiameter)
+  AEC_BASE (AECCUImpColDimRadius);
+  SUBCLASS (AeccuImpColDimDiameter)
+  AEC_VERSION (AECCUImpColDimDiameter, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimDistance)
+  AEC_BASE (AECCUImpColDimension);
+  SUBCLASS (AeccuImpColDimDistance)
+  AEC_VERSION (AECCUImpColDimDistance, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+  FIELD_HANDLE (unknown_1e0, 4, 0);
+  FIELD_HANDLE (unknown_1e8, 4, 0);
+  FIELD_BS (unknown_1f0, 0);
+  FIELD_2RD (unknown_1f8, 0);
+  FIELD_B (unknown_208, 0);
+  FIELD_2RD (unknown_210, 0);
+  FIELD_2RD (unknown_220, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModelLimit)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColModelLimit)
+  AEC_VERSION (AECCUImpColModelLimit, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModelDimension)
+  AEC_BASE (AECCUImpColModelLimit);
+  SUBCLASS (AeccuImpColModelDimension)
+  AEC_VERSION (AECCUImpColModelDimension, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BD (unknown_1a8, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimLength)
+  AEC_BASE (AECCUImpColModelDimension);
+  SUBCLASS (AeccuImpColDimLength)
+  AEC_VERSION (AECCUImpColDimLength, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimMajorRadius)
+  AEC_BASE (AECCUImpColDimRadius);
+  SUBCLASS (AeccuImpColDimMajorRadius)
+  AEC_VERSION (AECCUImpColDimMajorRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColDimMinorRadius)
+  AEC_BASE (AECCUImpColDimRadius);
+  SUBCLASS (AeccuImpColDimMinorRadius)
+  AEC_VERSION (AECCUImpColDimMinorRadius, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColEllipArc2d)
+  AEC_BASE (AECCUImpColGeometry);
+  SUBCLASS (AeccuImpColEllipArc2d)
+  AEC_VERSION (AECCUImpColEllipArc2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_2RD (center, 0);
+  FIELD_2RD (major_axis, 0);
+  FIELD_2RD (minor_axis, 0);
+  FIELD_BD (major_radius, 0);
+  FIELD_BD (minor_radius, 0);
+  FIELD_BD (start_angle, 0);
+  FIELD_BD (end_angle, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColLayoutData)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColLayoutData)
+  AEC_VERSION (AECCUImpColLayoutData, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1c0, 4, 0);
+  FIELD_HANDLE (unknown_1c8, 4, 0);
+  FIELD_HANDLE (unknown_1d0, 4, 0);
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+  FIELD_HANDLE (unknown_1e0, 4, 0);
+  FIELD_HANDLE (unknown_1e8, 4, 0);
+  FIELD_BS (unknown_1f0, 0);
+  FIELD_BS (unknown_1f4, 0);
+  FIELD_BS (unknown_1f8, 0);
+  FIELD_BS (unknown_1fc, 0);
+  FIELD_BS (unknown_200, 0);
+  FIELD_BS (unknown_204, 0);
+  FIELD_BS (unknown_208, 0);
+  FIELD_BS (unknown_20c, 0);
+  FIELD_BS (unknown_210, 0);
+  if (_obj->version >= 34)
+    {
+      FIELD_3BD (unknown_218, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColLine2d)
+  AEC_BASE (AECCUImpColGeometry);
+  SUBCLASS (AeccuImpColLine2d)
+  AEC_VERSION (AECCUImpColLine2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_2RD (start_point, 0);
+  FIELD_2RD (end_point, 0);
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+  FIELD_HANDLE (unknown_1e0, 4, 0);
+  FIELD_B (unknown_1e8, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModifier)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColModifier)
+  AEC_VERSION (AECCUImpColModifier, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModAdd)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModAdd)
+  AEC_VERSION (AECCUImpColModAdd, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BL (num_unknown_1a8, 0);
+  HANDLE_VECTOR (unknown_1a8, num_unknown_1a8, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModCutPlane)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModCutPlane)
+  AEC_VERSION (AECCUImpColModCutPlane, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_3BD (unknown_1a8, 0);
+  FIELD_3BD (unknown_1c0, 0);
+  FIELD_HANDLE (unknown_1d8, 4, 0);
+  FIELD_BS (unknown_1e0, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModExtrusion)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModExtrusion)
+  AEC_VERSION (AECCUImpColModExtrusion, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_BD (unknown_1c0, 0);
+  FIELD_BS (unknown_1d0, 0);
+  FIELD_B (unknown_1d4, 0);
+  if (_obj->version >= 34)
+    {
+      FIELD_B (unknown_1d5, 0);
+      FIELD_BD (unknown_1c8, 0);
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModGroup)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModGroup)
+  AEC_VERSION (AECCUImpColModGroup, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BL (num_unknown_1a8, 0);
+  HANDLE_VECTOR (unknown_1a8, num_unknown_1a8, 4, 0);
+  FIELD_BL (num_unused, 0);
+  FIELD_VECTOR (unused, BS, num_unused, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModPath)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModPath)
+  AEC_VERSION (AECCUImpColModPath, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BS (unknown_1c0, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+  FIELD_HANDLE (unknown_1b8, 4, 0);
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModSubtract)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModSubtract)
+  AEC_VERSION (AECCUImpColModSubtract, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_BL (num_unknown_1b0, 0);
+  HANDLE_VECTOR (unknown_1b0, num_unknown_1b0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColModTransition)
+  AEC_BASE (AECCUImpColModifier);
+  SUBCLASS (AeccuImpColModTransition)
+  AEC_VERSION (AECCUImpColModTransition, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_HANDLE (unknown_1b0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColParameter)
+  AEC_BASE (AECImpDictRecord);
+  SUBCLASS (AeccuImpColParameter)
+  AEC_VERSION (AECCUImpColParameter, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_48, 4, 0);
+  FIELD_BD (unknown_50, 0);
+  FIELD_B (unknown_70, 0);
+  if (_obj->version < 34)
+    {
+      FIELD_B (unknown_71, 0);
+    }
+  FIELD_BS (unknown_74, 0);
+  FIELD_BS (unknown_78, 0);
+  FIELD_T (unknown_58, 0);
+  FIELD_T (expression, 0);
+  FIELD_T (unknown_68, 0);
+  if (_obj->version < 34)
+    {
+      FIELD_B (has_unknown_88, 0);
+      if (_obj->has_unknown_88 != 0)
+        {
+          AEC_SUB (unknown_88, AECCUColEquationLinear);
+        }
+      FIELD_B (has_unknown_80, 0);
+      if (_obj->has_unknown_80 != 0)
+        {
+          FIELD_BS (equation_type, 0);
+          if (_obj->equation_type == 0)
+            {
+              AEC_SUB (unknown_80, AECCUColEquationLinear);
+            }
+          else
+            {
+              AEC_SUB (unknown_80_nonlinear, AECCUColEquationNonlinear);
+            }
+        }
+    }
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColPoint2d)
+  AEC_BASE (AECCUImpColGeometry);
+  SUBCLASS (AeccuImpColPoint2d)
+  AEC_VERSION (AECCUImpColPoint2d, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_2RD (point, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColProfile)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColProfile)
+  AEC_VERSION (AECCUImpColProfile, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1a8, 4, 0);
+  FIELD_BL (num_unknown_1b0, 0);
+  HANDLE_VECTOR (unknown_1b0, num_unknown_1b0, 4, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColWorkPlane)
+  AEC_BASE (AECCUImpColObject);
+  SUBCLASS (AeccuImpColWorkPlane)
+  AEC_VERSION (AECCUImpColWorkPlane, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_BL (num_unknown_1a8, 0);
+  AEC_3BD_VECTOR (unknown_1a8, num_unknown_1a8, 0);
+  FIELD_BL (num_unknown_1c0, 0);
+  HANDLE_VECTOR (unknown_1c0, num_unknown_1c0, 4, 0);
+  FIELD_3BD (origin, 0);
+  FIELD_3BD (u_axis, 0);
+  FIELD_3BD (v_axis, 0);
+  FIELD_B (unknown_1f0, 0);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCUImpColWorkPlaneRef)
+  AEC_BASE (AECCUImpColWorkPlane);
+  SUBCLASS (AeccuImpColWorkPlaneRef)
+  AEC_VERSION (AECCUImpColWorkPlaneRef, 1);
+  if (_obj->version >= 20 && _obj->version <= 29)
+    {
+      FIELD_B (unknown_legacy, 0);
+    }
+  FIELD_HANDLE (unknown_1f8, 4, 0);
+  FIELD_HANDLE (unknown_200, 4, 0);
+  FIELD_HANDLE (unknown_208, 4, 0);
+  FIELD_BD (unknown_210, 0);
+  FIELD_B (unknown_218, 0);
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCVAArcPoint)
   SUBCLASS (AECCVAArcPoint)
   AEC_SUB (imp, AECCVAArcPointImp);
@@ -12865,6 +14373,251 @@ DWG_AEC_CLASS (AECCVAUnkEntity)
   SUBCLASS (AECCVAUnkEntity)
   AEC_SUB (imp, AECCVAUnkEntityImp);
 DWG_AEC_CLASS_END
+
+// AeccuDbColBlock
+DWG_ENTITY (AECCU_COL_BLOCK)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColBlock);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConnector
+DWG_ENTITY (AECCU_COL_CONNECTOR)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConnector);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConCoincident
+DWG_ENTITY (AECCU_COL_CON_COINCIDENT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConCoincident);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConConcentric
+DWG_ENTITY (AECCU_COL_CON_CONCENTRIC)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConConcentric);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConEqualDistance
+DWG_ENTITY (AECCU_COL_CON_EQUAL_DISTANCE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConEqualDistance);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConEqualRadius
+DWG_ENTITY (AECCU_COL_CON_EQUAL_RADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConEqualRadius);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConMidpoint
+DWG_ENTITY (AECCU_COL_CON_MIDPOINT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConMidpoint);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConNormal
+DWG_ENTITY (AECCU_COL_CON_NORMAL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConNormal);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConParallel
+DWG_ENTITY (AECCU_COL_CON_PARALLEL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConParallel);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConPerpendicular
+DWG_ENTITY (AECCU_COL_CON_PERPENDICULAR)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConPerpendicular);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConSymmetric
+DWG_ENTITY (AECCU_COL_CON_SYMMETRIC)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConSymmetric);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColConTangent
+DWG_ENTITY (AECCU_COL_CON_TANGENT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColConTangent);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimAngle
+DWG_ENTITY (AECCU_COL_DIM_ANGLE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimAngle);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimDiameter
+DWG_ENTITY (AECCU_COL_DIM_DIAMETER)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimDiameter);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimDistance
+DWG_ENTITY (AECCU_COL_DIM_DISTANCE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimDistance);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimLength
+DWG_ENTITY (AECCU_COL_DIM_LENGTH)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimLength);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimMajorRadius
+DWG_ENTITY (AECCU_COL_DIM_MAJOR_RADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimMajorRadius);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimMinorRadius
+DWG_ENTITY (AECCU_COL_DIM_MINOR_RADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimMinorRadius);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColDimRadius
+DWG_ENTITY (AECCU_COL_DIM_RADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColDimRadius);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColCircArc2d
+DWG_ENTITY (AECCU_COL_GEOMETRY_CIRCARC2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColCircArc2d);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColEllipArc2d
+DWG_ENTITY (AECCU_COL_GEOMETRY_ELLIPARC2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColEllipArc2d);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColLine2d
+DWG_ENTITY (AECCU_COL_GEOMETRY_LINE2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColLine2d);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColPoint2d
+DWG_ENTITY (AECCU_COL_GEOMETRY_POINT2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColPoint2d);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColLayoutData
+DWG_ENTITY (AECCU_COL_LAYOUTDATA)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColLayoutData);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModAdd
+DWG_ENTITY (AECCU_COL_MODIFIER_ADD)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModAdd);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModCutPlane
+DWG_ENTITY (AECCU_COL_MODIFIER_CUTPLANE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModCutPlane);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModExtrusion
+DWG_ENTITY (AECCU_COL_MODIFIER_EXTRUSION)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModExtrusion);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModGroup
+DWG_ENTITY (AECCU_COL_MODIFIER_GROUP)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModGroup);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModPath
+DWG_ENTITY (AECCU_COL_MODIFIER_PATH)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModPath);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModSubtract
+DWG_ENTITY (AECCU_COL_MODIFIER_SUBTRACT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModSubtract);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColModTransition
+DWG_ENTITY (AECCU_COL_MODIFIER_TRANSITION)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColModTransition);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColProfile
+DWG_ENTITY (AECCU_COL_PROFILE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColProfile);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColParameter
+DWG_OBJECT (AECCU_COL_PROFILE_REL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColParameter);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbColWorkPlane
+DWG_ENTITY (AECCU_COL_WORKPLANE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColWorkPlane);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AeccuDbColWorkPlaneRef
+DWG_ENTITY (AECCU_COL_WORKPLANE_REF)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbColWorkPlaneRef);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
 
 // AeccDbAlignment
 DWG_ENTITY (AECC_ALIGNMENT)
@@ -15190,6 +16943,13 @@ DWG_ENTITY (AECC_PIPE)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+// AECCLand100
+DWG_ENTITY (AECC_PIPENETWORKBAND_LABELGROUP)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbPipeNetworkBandLabeling);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
 // AeccDbPipeLabel
 DWG_ENTITY (AECC_PIPE_LABEL)
   HANDLE_UNKNOWN_BITS;
@@ -15645,6 +17405,48 @@ DWG_OBJECT (AECC_QUERY_STATEMENT)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// AeccDbReferencedItemHost
+DWG_OBJECT (AECC_REFERENCED_ITEM_HOST)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbReferencedItemHost);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbReferencedStyleCache
+DWG_OBJECT (AECC_REFERENCED_STYLE_CACHE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbReferencedStyleCache);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbReferencedStyleInfoHost
+DWG_OBJECT (AECC_REFERENCED_STYLE_INFO_HOST)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbReferencedStyleInfoHost);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbReferencedStyleInfoIndex
+DWG_OBJECT (AECC_REFERENCED_STYLE_INFO_INDEX)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbReferencedStyleInfoIndex);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbReferencedTemplateHost
+DWG_OBJECT (AECC_REFERENCED_TEMPLATE_HOST)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbReferencedTemplateHost);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbReferencedTemplateRecordList
+DWG_OBJECT (AECC_REFERENCED_TEMPLATE_RECORD_LIST)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbReferencedTemplateRecordList);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 // AeccDbRegionPersistentReactor
 DWG_OBJECT (AECC_REGION_PERSISTENT_REACTOR)
   HANDLE_UNKNOWN_BITS;
@@ -15740,6 +17542,13 @@ DWG_OBJECT_END
 DWG_ENTITY (AECC_SECTION)
   HANDLE_UNKNOWN_BITS;
   AECC_TOP (AECCDbSection);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// AECCLand100
+DWG_ENTITY (AECC_SECTIONALDTABAND_LABELGROUP)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbSectionalDataBandLabeling);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
@@ -16307,5 +18116,257 @@ DWG_OBJECT_END
 DWG_OBJECT (AECC_XTREE_NODE)
   HANDLE_UNKNOWN_BITS;
   AECC_TOP (AECCDbXTreeNode);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColBlock
+DWG_OBJECT (AEC_DISP_REP_COL_BLOCK)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColBlock);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColCircArc2d
+DWG_OBJECT (AEC_DISP_REP_COL_CIRCARC2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColCircArc2d);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConCoincident
+DWG_OBJECT (AEC_DISP_REP_COL_CONCOINCIDENT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConCoincident);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConConcentric
+DWG_OBJECT (AEC_DISP_REP_COL_CONCONCENTRIC)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConConcentric);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConEqualDistance
+DWG_OBJECT (AEC_DISP_REP_COL_CONEQUALDISTANCE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConEqualDistance);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConEqualRadius
+DWG_OBJECT (AEC_DISP_REP_COL_CONEQUALRADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConEqualRadius);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConMidpoint
+DWG_OBJECT (AEC_DISP_REP_COL_CONMIDPOINT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConMidpoint);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConnector
+DWG_OBJECT (AEC_DISP_REP_COL_CONNECTOR)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConnector);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConNormal
+DWG_OBJECT (AEC_DISP_REP_COL_CONNORMAL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConNormal);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConParallel
+DWG_OBJECT (AEC_DISP_REP_COL_CONPARALLEL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConParallel);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConPerpendicular
+DWG_OBJECT (AEC_DISP_REP_COL_CONPERPENDICULAR)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConPerpendicular);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConSymmetric
+DWG_OBJECT (AEC_DISP_REP_COL_CONSYMMETRIC)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConSymmetric);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColConTangent
+DWG_OBJECT (AEC_DISP_REP_COL_CONTANGENT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColConTangent);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimAngle
+DWG_OBJECT (AEC_DISP_REP_COL_DIMANGLE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimAngle);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimDiameter
+DWG_OBJECT (AEC_DISP_REP_COL_DIMDIAMETER)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimDiameter);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimDistance
+DWG_OBJECT (AEC_DISP_REP_COL_DIMDISTANCE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimDistance);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimLength
+DWG_OBJECT (AEC_DISP_REP_COL_DIMLENGTH)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimLength);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimMajorRadius
+DWG_OBJECT (AEC_DISP_REP_COL_DIMMAJORRADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimMajorRadius);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimMinorRadius
+DWG_OBJECT (AEC_DISP_REP_COL_DIMMINORRADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimMinorRadius);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColEllipArc2d
+DWG_OBJECT (AEC_DISP_REP_COL_ELLIPARC2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColEllipArc2d);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColLayoutData
+DWG_OBJECT (AEC_DISP_REP_COL_LAYOUTDATA)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColLayoutData);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColLine2d
+DWG_OBJECT (AEC_DISP_REP_COL_LINE2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColLine2d);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModifier
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModifier);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModAdd
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_ADD)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModAdd);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModCutPlane
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_CUTPLANE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModCutPlane);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModExtrusion
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_EXTRUSION)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModExtrusion);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModGroup
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_GROUP)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModGroup);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModPath
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_PATH)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModPath);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModSubtract
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_SUBTRACT)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModSubtract);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColModTransition
+DWG_OBJECT (AEC_DISP_REP_COL_MODIFIER_TRANSITION)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColModTransition);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColPoint2d
+DWG_OBJECT (AEC_DISP_REP_COL_POINT2D)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColPoint2d);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColProfile
+DWG_OBJECT (AEC_DISP_REP_COL_PROFILE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColProfile);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColWorkPlane
+DWG_OBJECT (AEC_DISP_REP_COL_WORKPLANE)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColWorkPlane);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColWorkPlaneRef
+DWG_OBJECT (AEC_DISP_REP_COL_WORKPLANE_REF)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColWorkPlaneRef);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbDispRepColDimRadius
+DWG_OBJECT (AEC_DISP_REP_DCM_DIMRADIUS)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbDispRepColDimRadius);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccuDbVarsAeccuCol
+DWG_OBJECT (AEC_VARS_AECBCOL)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCUDbVarsAeccuCol);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END

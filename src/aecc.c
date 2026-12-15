@@ -494,6 +494,12 @@ DWG_AEC_DECL (AECCDbQuantityTakeoffCriteria_MaterialDefs);
 DWG_AEC_DECL (AECCDbQuantityTakeoffCriteria);
 DWG_AEC_DECL (AECCQueryLine);
 DWG_AEC_DECL (AECCDbQueryStatement);
+DWG_AEC_DECL (AECCDbReferencedItemHost);
+DWG_AEC_DECL (AECCDbReferencedStyleCache);
+DWG_AEC_DECL (AECCDbReferencedStyleInfoHost);
+DWG_AEC_DECL (AECCDbReferencedStyleInfoIndex);
+DWG_AEC_DECL (AECCDbReferencedTemplateHost);
+DWG_AEC_DECL (AECCDbReferencedTemplateRecordList);
 DWG_AEC_DECL (AECCDbRegionPersistentReactor);
 DWG_AEC_DECL (AECCDbRoadwayLinkStyle);
 DWG_AEC_DECL (AECCDbRoadwayMarkerStyle);
@@ -1016,6 +1022,130 @@ DWG_AEC_DECL (AECCPVI);
 DWG_AEC_DECL (AECCSectionPressurePartBase);
 DWG_AEC_DECL (AECCSubassemblyEntTraits);
 DWG_AEC_DECL (AECCSurfaceOpExtrapolateObject);
+DWG_AEC_DECL (AECCUColEquationLinear);
+DWG_AEC_DECL (AECCUColEquationNonlinear);
+DWG_AEC_DECL (AECCUDbColObject);
+DWG_AEC_DECL (AECCUDbColBlock);
+DWG_AEC_DECL (AECCUDbColGeometry);
+DWG_AEC_DECL (AECCUDbColCircArc2d);
+DWG_AEC_DECL (AECCUDbColWorkPlaneLimit);
+DWG_AEC_DECL (AECCUDbColConstraint);
+DWG_AEC_DECL (AECCUDbColConCoincident);
+DWG_AEC_DECL (AECCUDbColConConcentric);
+DWG_AEC_DECL (AECCUDbColConEqualDistance);
+DWG_AEC_DECL (AECCUDbColConEqualRadius);
+DWG_AEC_DECL (AECCUDbColConMidpoint);
+DWG_AEC_DECL (AECCUDbColConNormal);
+DWG_AEC_DECL (AECCUDbColConParallel);
+DWG_AEC_DECL (AECCUDbColConPerpendicular);
+DWG_AEC_DECL (AECCUDbColConSymmetric);
+DWG_AEC_DECL (AECCUDbColConTangent);
+DWG_AEC_DECL (AECCUDbColConnector);
+DWG_AEC_DECL (AECCUDbColDimension);
+DWG_AEC_DECL (AECCUDbColDimAngle);
+DWG_AEC_DECL (AECCUDbColDimRadius);
+DWG_AEC_DECL (AECCUDbColDimDiameter);
+DWG_AEC_DECL (AECCUDbColDimDistance);
+DWG_AEC_DECL (AECCUDbColModelLimit);
+DWG_AEC_DECL (AECCUDbColModelDimension);
+DWG_AEC_DECL (AECCUDbColDimLength);
+DWG_AEC_DECL (AECCUDbColDimMajorRadius);
+DWG_AEC_DECL (AECCUDbColDimMinorRadius);
+DWG_AEC_DECL (AECCUDbColEllipArc2d);
+DWG_AEC_DECL (AECCUDbColLayoutData);
+DWG_AEC_DECL (AECCUDbColLine2d);
+DWG_AEC_DECL (AECCUDbColModifier);
+DWG_AEC_DECL (AECCUDbColModAdd);
+DWG_AEC_DECL (AECCUDbColModCutPlane);
+DWG_AEC_DECL (AECCUDbColModExtrusion);
+DWG_AEC_DECL (AECCUDbColModGroup);
+DWG_AEC_DECL (AECCUDbColModPath);
+DWG_AEC_DECL (AECCUDbColModSubtract);
+DWG_AEC_DECL (AECCUDbColModTransition);
+DWG_AEC_DECL (AECCUDbColParameter);
+DWG_AEC_DECL (AECCUDbColPoint2d);
+DWG_AEC_DECL (AECCUDbColProfile);
+DWG_AEC_DECL (AECCUDbColWorkPlane);
+DWG_AEC_DECL (AECCUDbColWorkPlaneRef);
+DWG_AEC_DECL (AECCUDbDispRepColBlock);
+DWG_AEC_DECL (AECCUDbDispRepColCircArc2d);
+DWG_AEC_DECL (AECCUDbDispRepColConCoincident);
+DWG_AEC_DECL (AECCUDbDispRepColConConcentric);
+DWG_AEC_DECL (AECCUDbDispRepColConEqualDistance);
+DWG_AEC_DECL (AECCUDbDispRepColConEqualRadius);
+DWG_AEC_DECL (AECCUDbDispRepColConMidpoint);
+DWG_AEC_DECL (AECCUDbDispRepColConNormal);
+DWG_AEC_DECL (AECCUDbDispRepColConParallel);
+DWG_AEC_DECL (AECCUDbDispRepColConPerpendicular);
+DWG_AEC_DECL (AECCUDbDispRepColConSymmetric);
+DWG_AEC_DECL (AECCUDbDispRepColConTangent);
+DWG_AEC_DECL (AECCUDbDispRepColConnector);
+DWG_AEC_DECL (AECCUDbDispRepColDimAngle);
+DWG_AEC_DECL (AECCUDbDispRepColDimRadius);
+DWG_AEC_DECL (AECCUDbDispRepColDimDiameter);
+DWG_AEC_DECL (AECCUDbDispRepColDimDistance);
+DWG_AEC_DECL (AECCUDbDispRepColDimLength);
+DWG_AEC_DECL (AECCUDbDispRepColDimMajorRadius);
+DWG_AEC_DECL (AECCUDbDispRepColDimMinorRadius);
+DWG_AEC_DECL (AECCUDbDispRepColEllipArc2d);
+DWG_AEC_DECL (AECCUDbDispRepColLayoutData);
+DWG_AEC_DECL (AECCUDbDispRepColLine2d);
+DWG_AEC_DECL (AECCUDbDispRepColModAdd);
+DWG_AEC_DECL (AECCUDbDispRepColModCutPlane);
+DWG_AEC_DECL (AECCUDbDispRepColModExtrusion);
+DWG_AEC_DECL (AECCUDbDispRepColModGroup);
+DWG_AEC_DECL (AECCUDbDispRepColModPath);
+DWG_AEC_DECL (AECCUDbDispRepColModSubtract);
+DWG_AEC_DECL (AECCUDbDispRepColModTransition);
+DWG_AEC_DECL (AECCUDbDispRepColModifier);
+DWG_AEC_DECL (AECCUDbDispRepColPoint2d);
+DWG_AEC_DECL (AECCUDbDispRepColProfile);
+DWG_AEC_DECL (AECCUDbDispRepColWorkPlane);
+DWG_AEC_DECL (AECCUDbDispRepColWorkPlaneRef);
+DWG_AEC_DECL (AECCUDbVarsAeccuCol);
+DWG_AEC_DECL (AECCUImpColObject);
+DWG_AEC_DECL (AECCUImpColBlock);
+DWG_AEC_DECL (AECCUImpColGeometry);
+DWG_AEC_DECL (AECCUImpColCircArc2d);
+DWG_AEC_DECL (AECCUImpColWorkPlaneLimit);
+DWG_AEC_DECL (AECCUImpColConstraint);
+DWG_AEC_DECL (AECCUImpColConCoincident);
+DWG_AEC_DECL (AECCUImpColConConcentric);
+DWG_AEC_DECL (AECCUImpColConEqualDistance);
+DWG_AEC_DECL (AECCUImpColConEqualRadius);
+DWG_AEC_DECL (AECCUImpColConMidpoint);
+DWG_AEC_DECL (AECCUImpColConNormal);
+DWG_AEC_DECL (AECCUImpColConParallel);
+DWG_AEC_DECL (AECCUImpColConPerpendicular);
+DWG_AEC_DECL (AECCUImpColConSymmetric);
+DWG_AEC_DECL (AECCUImpColConTangent);
+DWG_AEC_DECL (AECCUImpColConnector);
+DWG_AEC_DECL (AECCUImpColDimension);
+DWG_AEC_DECL (AECCUImpColDimAngle);
+DWG_AEC_DECL (AECCUImpColDimRadius);
+DWG_AEC_DECL (AECCUImpColDimDiameter);
+DWG_AEC_DECL (AECCUImpColDimDistance);
+DWG_AEC_DECL (AECCUImpColModelLimit);
+DWG_AEC_DECL (AECCUImpColModelDimension);
+DWG_AEC_DECL (AECCUImpColDimLength);
+DWG_AEC_DECL (AECCUImpColDimMajorRadius);
+DWG_AEC_DECL (AECCUImpColDimMinorRadius);
+DWG_AEC_DECL (AECCUImpColEllipArc2d);
+DWG_AEC_DECL (AECCUImpColLayoutData);
+DWG_AEC_DECL (AECCUImpColLine2d);
+DWG_AEC_DECL (AECCUImpColModifier);
+DWG_AEC_DECL (AECCUImpColModAdd);
+DWG_AEC_DECL (AECCUImpColModCutPlane);
+DWG_AEC_DECL (AECCUImpColModExtrusion);
+DWG_AEC_DECL (AECCUImpColModGroup);
+DWG_AEC_DECL (AECCUImpColModPath);
+DWG_AEC_DECL (AECCUImpColModSubtract);
+DWG_AEC_DECL (AECCUImpColModTransition);
+DWG_AEC_DECL (AECCUImpColParameter);
+DWG_AEC_DECL (AECCUImpColPoint2d);
+DWG_AEC_DECL (AECCUImpColProfile);
+DWG_AEC_DECL (AECCUImpColWorkPlane);
+DWG_AEC_DECL (AECCUImpColWorkPlaneRef);
 DWG_AEC_DECL (AECCVAArcPoint);
 DWG_AEC_DECL (AECCVAArcRadius);
 DWG_AEC_DECL (AECCVAAsymmetricParabola);
@@ -1118,6 +1248,49 @@ static const struct aecc_classname
   { "AeccImpSubassembly", DWG_AEC_TYPE_AECCImpSubassembly },
   { "AeccNetworkPartDataField", DWG_AEC_TYPE_AECCNetworkPartDataField },
   { "AeccNetworkPartRecord", DWG_AEC_TYPE_AECCNetworkPartRecord },
+  { "AeccuImpColBlock", DWG_AEC_TYPE_AECCUImpColBlock },
+  { "AeccuImpColCircArc2d", DWG_AEC_TYPE_AECCUImpColCircArc2d },
+  { "AeccuImpColConCoincident", DWG_AEC_TYPE_AECCUImpColConCoincident },
+  { "AeccuImpColConConcentric", DWG_AEC_TYPE_AECCUImpColConConcentric },
+  { "AeccuImpColConEqualDistance", DWG_AEC_TYPE_AECCUImpColConEqualDistance },
+  { "AeccuImpColConEqualRadius", DWG_AEC_TYPE_AECCUImpColConEqualRadius },
+  { "AeccuImpColConMidpoint", DWG_AEC_TYPE_AECCUImpColConMidpoint },
+  { "AeccuImpColConNormal", DWG_AEC_TYPE_AECCUImpColConNormal },
+  { "AeccuImpColConParallel", DWG_AEC_TYPE_AECCUImpColConParallel },
+  { "AeccuImpColConPerpendicular", DWG_AEC_TYPE_AECCUImpColConPerpendicular },
+  { "AeccuImpColConSymmetric", DWG_AEC_TYPE_AECCUImpColConSymmetric },
+  { "AeccuImpColConTangent", DWG_AEC_TYPE_AECCUImpColConTangent },
+  { "AeccuImpColConnector", DWG_AEC_TYPE_AECCUImpColConnector },
+  { "AeccuImpColConstraint", DWG_AEC_TYPE_AECCUImpColConstraint },
+  { "AeccuImpColDimAngle", DWG_AEC_TYPE_AECCUImpColDimAngle },
+  { "AeccuImpColDimDiameter", DWG_AEC_TYPE_AECCUImpColDimDiameter },
+  { "AeccuImpColDimDistance", DWG_AEC_TYPE_AECCUImpColDimDistance },
+  { "AeccuImpColDimLength", DWG_AEC_TYPE_AECCUImpColDimLength },
+  { "AeccuImpColDimMajorRadius", DWG_AEC_TYPE_AECCUImpColDimMajorRadius },
+  { "AeccuImpColDimMinorRadius", DWG_AEC_TYPE_AECCUImpColDimMinorRadius },
+  { "AeccuImpColDimRadius", DWG_AEC_TYPE_AECCUImpColDimRadius },
+  { "AeccuImpColDimension", DWG_AEC_TYPE_AECCUImpColDimension },
+  { "AeccuImpColEllipArc2d", DWG_AEC_TYPE_AECCUImpColEllipArc2d },
+  { "AeccuImpColGeometry", DWG_AEC_TYPE_AECCUImpColGeometry },
+  { "AeccuImpColLayoutData", DWG_AEC_TYPE_AECCUImpColLayoutData },
+  { "AeccuImpColLine2d", DWG_AEC_TYPE_AECCUImpColLine2d },
+  { "AeccuImpColModAdd", DWG_AEC_TYPE_AECCUImpColModAdd },
+  { "AeccuImpColModCutPlane", DWG_AEC_TYPE_AECCUImpColModCutPlane },
+  { "AeccuImpColModExtrusion", DWG_AEC_TYPE_AECCUImpColModExtrusion },
+  { "AeccuImpColModGroup", DWG_AEC_TYPE_AECCUImpColModGroup },
+  { "AeccuImpColModPath", DWG_AEC_TYPE_AECCUImpColModPath },
+  { "AeccuImpColModSubtract", DWG_AEC_TYPE_AECCUImpColModSubtract },
+  { "AeccuImpColModTransition", DWG_AEC_TYPE_AECCUImpColModTransition },
+  { "AeccuImpColModelDimension", DWG_AEC_TYPE_AECCUImpColModelDimension },
+  { "AeccuImpColModelLimit", DWG_AEC_TYPE_AECCUImpColModelLimit },
+  { "AeccuImpColModifier", DWG_AEC_TYPE_AECCUImpColModifier },
+  { "AeccuImpColObject", DWG_AEC_TYPE_AECCUImpColObject },
+  { "AeccuImpColParameter", DWG_AEC_TYPE_AECCUImpColParameter },
+  { "AeccuImpColPoint2d", DWG_AEC_TYPE_AECCUImpColPoint2d },
+  { "AeccuImpColProfile", DWG_AEC_TYPE_AECCUImpColProfile },
+  { "AeccuImpColWorkPlane", DWG_AEC_TYPE_AECCUImpColWorkPlane },
+  { "AeccuImpColWorkPlaneLimit", DWG_AEC_TYPE_AECCUImpColWorkPlaneLimit },
+  { "AeccuImpColWorkPlaneRef", DWG_AEC_TYPE_AECCUImpColWorkPlaneRef },
 };
 
 /* the class of a class name */
@@ -1861,6 +2034,18 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbQuantityTakeoffCriteria_MaterialDefs);
     case DWG_AEC_TYPE_AECCDbQueryStatement:
       return sizeof (Dwg_AECCDbQueryStatement);
+    case DWG_AEC_TYPE_AECCDbReferencedItemHost:
+      return sizeof (Dwg_AECCDbReferencedItemHost);
+    case DWG_AEC_TYPE_AECCDbReferencedStyleCache:
+      return sizeof (Dwg_AECCDbReferencedStyleCache);
+    case DWG_AEC_TYPE_AECCDbReferencedStyleInfoHost:
+      return sizeof (Dwg_AECCDbReferencedStyleInfoHost);
+    case DWG_AEC_TYPE_AECCDbReferencedStyleInfoIndex:
+      return sizeof (Dwg_AECCDbReferencedStyleInfoIndex);
+    case DWG_AEC_TYPE_AECCDbReferencedTemplateHost:
+      return sizeof (Dwg_AECCDbReferencedTemplateHost);
+    case DWG_AEC_TYPE_AECCDbReferencedTemplateRecordList:
+      return sizeof (Dwg_AECCDbReferencedTemplateRecordList);
     case DWG_AEC_TYPE_AECCDbRegionPersistentReactor:
       return sizeof (Dwg_AECCDbRegionPersistentReactor);
     case DWG_AEC_TYPE_AECCDbRoadwayLinkStyle:
@@ -2931,6 +3116,254 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCSvNetworkSetup);
     case DWG_AEC_TYPE_AECCTinTriangulator:
       return sizeof (Dwg_AECCTinTriangulator);
+    case DWG_AEC_TYPE_AECCUColEquationLinear:
+      return sizeof (Dwg_AECCUColEquationLinear);
+    case DWG_AEC_TYPE_AECCUColEquationNonlinear:
+      return sizeof (Dwg_AECCUColEquationNonlinear);
+    case DWG_AEC_TYPE_AECCUDbColBlock:
+      return sizeof (Dwg_AECCUDbColBlock);
+    case DWG_AEC_TYPE_AECCUDbColCircArc2d:
+      return sizeof (Dwg_AECCUDbColCircArc2d);
+    case DWG_AEC_TYPE_AECCUDbColConCoincident:
+      return sizeof (Dwg_AECCUDbColConCoincident);
+    case DWG_AEC_TYPE_AECCUDbColConConcentric:
+      return sizeof (Dwg_AECCUDbColConConcentric);
+    case DWG_AEC_TYPE_AECCUDbColConEqualDistance:
+      return sizeof (Dwg_AECCUDbColConEqualDistance);
+    case DWG_AEC_TYPE_AECCUDbColConEqualRadius:
+      return sizeof (Dwg_AECCUDbColConEqualRadius);
+    case DWG_AEC_TYPE_AECCUDbColConMidpoint:
+      return sizeof (Dwg_AECCUDbColConMidpoint);
+    case DWG_AEC_TYPE_AECCUDbColConNormal:
+      return sizeof (Dwg_AECCUDbColConNormal);
+    case DWG_AEC_TYPE_AECCUDbColConParallel:
+      return sizeof (Dwg_AECCUDbColConParallel);
+    case DWG_AEC_TYPE_AECCUDbColConPerpendicular:
+      return sizeof (Dwg_AECCUDbColConPerpendicular);
+    case DWG_AEC_TYPE_AECCUDbColConSymmetric:
+      return sizeof (Dwg_AECCUDbColConSymmetric);
+    case DWG_AEC_TYPE_AECCUDbColConTangent:
+      return sizeof (Dwg_AECCUDbColConTangent);
+    case DWG_AEC_TYPE_AECCUDbColConnector:
+      return sizeof (Dwg_AECCUDbColConnector);
+    case DWG_AEC_TYPE_AECCUDbColConstraint:
+      return sizeof (Dwg_AECCUDbColConstraint);
+    case DWG_AEC_TYPE_AECCUDbColDimAngle:
+      return sizeof (Dwg_AECCUDbColDimAngle);
+    case DWG_AEC_TYPE_AECCUDbColDimDiameter:
+      return sizeof (Dwg_AECCUDbColDimDiameter);
+    case DWG_AEC_TYPE_AECCUDbColDimDistance:
+      return sizeof (Dwg_AECCUDbColDimDistance);
+    case DWG_AEC_TYPE_AECCUDbColDimLength:
+      return sizeof (Dwg_AECCUDbColDimLength);
+    case DWG_AEC_TYPE_AECCUDbColDimMajorRadius:
+      return sizeof (Dwg_AECCUDbColDimMajorRadius);
+    case DWG_AEC_TYPE_AECCUDbColDimMinorRadius:
+      return sizeof (Dwg_AECCUDbColDimMinorRadius);
+    case DWG_AEC_TYPE_AECCUDbColDimRadius:
+      return sizeof (Dwg_AECCUDbColDimRadius);
+    case DWG_AEC_TYPE_AECCUDbColDimension:
+      return sizeof (Dwg_AECCUDbColDimension);
+    case DWG_AEC_TYPE_AECCUDbColEllipArc2d:
+      return sizeof (Dwg_AECCUDbColEllipArc2d);
+    case DWG_AEC_TYPE_AECCUDbColGeometry:
+      return sizeof (Dwg_AECCUDbColGeometry);
+    case DWG_AEC_TYPE_AECCUDbColLayoutData:
+      return sizeof (Dwg_AECCUDbColLayoutData);
+    case DWG_AEC_TYPE_AECCUDbColLine2d:
+      return sizeof (Dwg_AECCUDbColLine2d);
+    case DWG_AEC_TYPE_AECCUDbColModAdd:
+      return sizeof (Dwg_AECCUDbColModAdd);
+    case DWG_AEC_TYPE_AECCUDbColModCutPlane:
+      return sizeof (Dwg_AECCUDbColModCutPlane);
+    case DWG_AEC_TYPE_AECCUDbColModExtrusion:
+      return sizeof (Dwg_AECCUDbColModExtrusion);
+    case DWG_AEC_TYPE_AECCUDbColModGroup:
+      return sizeof (Dwg_AECCUDbColModGroup);
+    case DWG_AEC_TYPE_AECCUDbColModPath:
+      return sizeof (Dwg_AECCUDbColModPath);
+    case DWG_AEC_TYPE_AECCUDbColModSubtract:
+      return sizeof (Dwg_AECCUDbColModSubtract);
+    case DWG_AEC_TYPE_AECCUDbColModTransition:
+      return sizeof (Dwg_AECCUDbColModTransition);
+    case DWG_AEC_TYPE_AECCUDbColModelDimension:
+      return sizeof (Dwg_AECCUDbColModelDimension);
+    case DWG_AEC_TYPE_AECCUDbColModelLimit:
+      return sizeof (Dwg_AECCUDbColModelLimit);
+    case DWG_AEC_TYPE_AECCUDbColModifier:
+      return sizeof (Dwg_AECCUDbColModifier);
+    case DWG_AEC_TYPE_AECCUDbColObject:
+      return sizeof (Dwg_AECCUDbColObject);
+    case DWG_AEC_TYPE_AECCUDbColParameter:
+      return sizeof (Dwg_AECCUDbColParameter);
+    case DWG_AEC_TYPE_AECCUDbColPoint2d:
+      return sizeof (Dwg_AECCUDbColPoint2d);
+    case DWG_AEC_TYPE_AECCUDbColProfile:
+      return sizeof (Dwg_AECCUDbColProfile);
+    case DWG_AEC_TYPE_AECCUDbColWorkPlane:
+      return sizeof (Dwg_AECCUDbColWorkPlane);
+    case DWG_AEC_TYPE_AECCUDbColWorkPlaneLimit:
+      return sizeof (Dwg_AECCUDbColWorkPlaneLimit);
+    case DWG_AEC_TYPE_AECCUDbColWorkPlaneRef:
+      return sizeof (Dwg_AECCUDbColWorkPlaneRef);
+    case DWG_AEC_TYPE_AECCUDbDispRepColBlock:
+      return sizeof (Dwg_AECCUDbDispRepColBlock);
+    case DWG_AEC_TYPE_AECCUDbDispRepColCircArc2d:
+      return sizeof (Dwg_AECCUDbDispRepColCircArc2d);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConCoincident:
+      return sizeof (Dwg_AECCUDbDispRepColConCoincident);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConConcentric:
+      return sizeof (Dwg_AECCUDbDispRepColConConcentric);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConEqualDistance:
+      return sizeof (Dwg_AECCUDbDispRepColConEqualDistance);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConEqualRadius:
+      return sizeof (Dwg_AECCUDbDispRepColConEqualRadius);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConMidpoint:
+      return sizeof (Dwg_AECCUDbDispRepColConMidpoint);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConNormal:
+      return sizeof (Dwg_AECCUDbDispRepColConNormal);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConParallel:
+      return sizeof (Dwg_AECCUDbDispRepColConParallel);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConPerpendicular:
+      return sizeof (Dwg_AECCUDbDispRepColConPerpendicular);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConSymmetric:
+      return sizeof (Dwg_AECCUDbDispRepColConSymmetric);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConTangent:
+      return sizeof (Dwg_AECCUDbDispRepColConTangent);
+    case DWG_AEC_TYPE_AECCUDbDispRepColConnector:
+      return sizeof (Dwg_AECCUDbDispRepColConnector);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimAngle:
+      return sizeof (Dwg_AECCUDbDispRepColDimAngle);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimDiameter:
+      return sizeof (Dwg_AECCUDbDispRepColDimDiameter);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimDistance:
+      return sizeof (Dwg_AECCUDbDispRepColDimDistance);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimLength:
+      return sizeof (Dwg_AECCUDbDispRepColDimLength);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimMajorRadius:
+      return sizeof (Dwg_AECCUDbDispRepColDimMajorRadius);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimMinorRadius:
+      return sizeof (Dwg_AECCUDbDispRepColDimMinorRadius);
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimRadius:
+      return sizeof (Dwg_AECCUDbDispRepColDimRadius);
+    case DWG_AEC_TYPE_AECCUDbDispRepColEllipArc2d:
+      return sizeof (Dwg_AECCUDbDispRepColEllipArc2d);
+    case DWG_AEC_TYPE_AECCUDbDispRepColLayoutData:
+      return sizeof (Dwg_AECCUDbDispRepColLayoutData);
+    case DWG_AEC_TYPE_AECCUDbDispRepColLine2d:
+      return sizeof (Dwg_AECCUDbDispRepColLine2d);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModAdd:
+      return sizeof (Dwg_AECCUDbDispRepColModAdd);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModCutPlane:
+      return sizeof (Dwg_AECCUDbDispRepColModCutPlane);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModExtrusion:
+      return sizeof (Dwg_AECCUDbDispRepColModExtrusion);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModGroup:
+      return sizeof (Dwg_AECCUDbDispRepColModGroup);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModPath:
+      return sizeof (Dwg_AECCUDbDispRepColModPath);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModSubtract:
+      return sizeof (Dwg_AECCUDbDispRepColModSubtract);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModTransition:
+      return sizeof (Dwg_AECCUDbDispRepColModTransition);
+    case DWG_AEC_TYPE_AECCUDbDispRepColModifier:
+      return sizeof (Dwg_AECCUDbDispRepColModifier);
+    case DWG_AEC_TYPE_AECCUDbDispRepColPoint2d:
+      return sizeof (Dwg_AECCUDbDispRepColPoint2d);
+    case DWG_AEC_TYPE_AECCUDbDispRepColProfile:
+      return sizeof (Dwg_AECCUDbDispRepColProfile);
+    case DWG_AEC_TYPE_AECCUDbDispRepColWorkPlane:
+      return sizeof (Dwg_AECCUDbDispRepColWorkPlane);
+    case DWG_AEC_TYPE_AECCUDbDispRepColWorkPlaneRef:
+      return sizeof (Dwg_AECCUDbDispRepColWorkPlaneRef);
+    case DWG_AEC_TYPE_AECCUDbVarsAeccuCol:
+      return sizeof (Dwg_AECCUDbVarsAeccuCol);
+    case DWG_AEC_TYPE_AECCUImpColBlock:
+      return sizeof (Dwg_AECCUImpColBlock);
+    case DWG_AEC_TYPE_AECCUImpColCircArc2d:
+      return sizeof (Dwg_AECCUImpColCircArc2d);
+    case DWG_AEC_TYPE_AECCUImpColConCoincident:
+      return sizeof (Dwg_AECCUImpColConCoincident);
+    case DWG_AEC_TYPE_AECCUImpColConConcentric:
+      return sizeof (Dwg_AECCUImpColConConcentric);
+    case DWG_AEC_TYPE_AECCUImpColConEqualDistance:
+      return sizeof (Dwg_AECCUImpColConEqualDistance);
+    case DWG_AEC_TYPE_AECCUImpColConEqualRadius:
+      return sizeof (Dwg_AECCUImpColConEqualRadius);
+    case DWG_AEC_TYPE_AECCUImpColConMidpoint:
+      return sizeof (Dwg_AECCUImpColConMidpoint);
+    case DWG_AEC_TYPE_AECCUImpColConNormal:
+      return sizeof (Dwg_AECCUImpColConNormal);
+    case DWG_AEC_TYPE_AECCUImpColConParallel:
+      return sizeof (Dwg_AECCUImpColConParallel);
+    case DWG_AEC_TYPE_AECCUImpColConPerpendicular:
+      return sizeof (Dwg_AECCUImpColConPerpendicular);
+    case DWG_AEC_TYPE_AECCUImpColConSymmetric:
+      return sizeof (Dwg_AECCUImpColConSymmetric);
+    case DWG_AEC_TYPE_AECCUImpColConTangent:
+      return sizeof (Dwg_AECCUImpColConTangent);
+    case DWG_AEC_TYPE_AECCUImpColConnector:
+      return sizeof (Dwg_AECCUImpColConnector);
+    case DWG_AEC_TYPE_AECCUImpColConstraint:
+      return sizeof (Dwg_AECCUImpColConstraint);
+    case DWG_AEC_TYPE_AECCUImpColDimAngle:
+      return sizeof (Dwg_AECCUImpColDimAngle);
+    case DWG_AEC_TYPE_AECCUImpColDimDiameter:
+      return sizeof (Dwg_AECCUImpColDimDiameter);
+    case DWG_AEC_TYPE_AECCUImpColDimDistance:
+      return sizeof (Dwg_AECCUImpColDimDistance);
+    case DWG_AEC_TYPE_AECCUImpColDimLength:
+      return sizeof (Dwg_AECCUImpColDimLength);
+    case DWG_AEC_TYPE_AECCUImpColDimMajorRadius:
+      return sizeof (Dwg_AECCUImpColDimMajorRadius);
+    case DWG_AEC_TYPE_AECCUImpColDimMinorRadius:
+      return sizeof (Dwg_AECCUImpColDimMinorRadius);
+    case DWG_AEC_TYPE_AECCUImpColDimRadius:
+      return sizeof (Dwg_AECCUImpColDimRadius);
+    case DWG_AEC_TYPE_AECCUImpColDimension:
+      return sizeof (Dwg_AECCUImpColDimension);
+    case DWG_AEC_TYPE_AECCUImpColEllipArc2d:
+      return sizeof (Dwg_AECCUImpColEllipArc2d);
+    case DWG_AEC_TYPE_AECCUImpColGeometry:
+      return sizeof (Dwg_AECCUImpColGeometry);
+    case DWG_AEC_TYPE_AECCUImpColLayoutData:
+      return sizeof (Dwg_AECCUImpColLayoutData);
+    case DWG_AEC_TYPE_AECCUImpColLine2d:
+      return sizeof (Dwg_AECCUImpColLine2d);
+    case DWG_AEC_TYPE_AECCUImpColModAdd:
+      return sizeof (Dwg_AECCUImpColModAdd);
+    case DWG_AEC_TYPE_AECCUImpColModCutPlane:
+      return sizeof (Dwg_AECCUImpColModCutPlane);
+    case DWG_AEC_TYPE_AECCUImpColModExtrusion:
+      return sizeof (Dwg_AECCUImpColModExtrusion);
+    case DWG_AEC_TYPE_AECCUImpColModGroup:
+      return sizeof (Dwg_AECCUImpColModGroup);
+    case DWG_AEC_TYPE_AECCUImpColModPath:
+      return sizeof (Dwg_AECCUImpColModPath);
+    case DWG_AEC_TYPE_AECCUImpColModSubtract:
+      return sizeof (Dwg_AECCUImpColModSubtract);
+    case DWG_AEC_TYPE_AECCUImpColModTransition:
+      return sizeof (Dwg_AECCUImpColModTransition);
+    case DWG_AEC_TYPE_AECCUImpColModelDimension:
+      return sizeof (Dwg_AECCUImpColModelDimension);
+    case DWG_AEC_TYPE_AECCUImpColModelLimit:
+      return sizeof (Dwg_AECCUImpColModelLimit);
+    case DWG_AEC_TYPE_AECCUImpColModifier:
+      return sizeof (Dwg_AECCUImpColModifier);
+    case DWG_AEC_TYPE_AECCUImpColObject:
+      return sizeof (Dwg_AECCUImpColObject);
+    case DWG_AEC_TYPE_AECCUImpColParameter:
+      return sizeof (Dwg_AECCUImpColParameter);
+    case DWG_AEC_TYPE_AECCUImpColPoint2d:
+      return sizeof (Dwg_AECCUImpColPoint2d);
+    case DWG_AEC_TYPE_AECCUImpColProfile:
+      return sizeof (Dwg_AECCUImpColProfile);
+    case DWG_AEC_TYPE_AECCUImpColWorkPlane:
+      return sizeof (Dwg_AECCUImpColWorkPlane);
+    case DWG_AEC_TYPE_AECCUImpColWorkPlaneLimit:
+      return sizeof (Dwg_AECCUImpColWorkPlaneLimit);
+    case DWG_AEC_TYPE_AECCUImpColWorkPlaneRef:
+      return sizeof (Dwg_AECCUImpColWorkPlaneRef);
     case DWG_AEC_TYPE_AECCUnicodeContainer:
       return sizeof (Dwg_AECCUnicodeContainer);
     case DWG_AEC_TYPE_AECCUnknownGroupData:
@@ -4153,6 +4586,24 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCDbQueryStatement:
       AEC_DISPATCH (AECCDbQueryStatement);
+      break;
+    case DWG_AEC_TYPE_AECCDbReferencedItemHost:
+      AEC_DISPATCH (AECCDbReferencedItemHost);
+      break;
+    case DWG_AEC_TYPE_AECCDbReferencedStyleCache:
+      AEC_DISPATCH (AECCDbReferencedStyleCache);
+      break;
+    case DWG_AEC_TYPE_AECCDbReferencedStyleInfoHost:
+      AEC_DISPATCH (AECCDbReferencedStyleInfoHost);
+      break;
+    case DWG_AEC_TYPE_AECCDbReferencedStyleInfoIndex:
+      AEC_DISPATCH (AECCDbReferencedStyleInfoIndex);
+      break;
+    case DWG_AEC_TYPE_AECCDbReferencedTemplateHost:
+      AEC_DISPATCH (AECCDbReferencedTemplateHost);
+      break;
+    case DWG_AEC_TYPE_AECCDbReferencedTemplateRecordList:
+      AEC_DISPATCH (AECCDbReferencedTemplateRecordList);
       break;
     case DWG_AEC_TYPE_AECCDbRegionPersistentReactor:
       AEC_DISPATCH (AECCDbRegionPersistentReactor);
@@ -5758,6 +6209,378 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCTinTriangulator:
       AEC_DISPATCH (AECCTinTriangulator);
+      break;
+    case DWG_AEC_TYPE_AECCUColEquationLinear:
+      AEC_DISPATCH (AECCUColEquationLinear);
+      break;
+    case DWG_AEC_TYPE_AECCUColEquationNonlinear:
+      AEC_DISPATCH (AECCUColEquationNonlinear);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColBlock:
+      AEC_DISPATCH (AECCUDbColBlock);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColCircArc2d:
+      AEC_DISPATCH (AECCUDbColCircArc2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConCoincident:
+      AEC_DISPATCH (AECCUDbColConCoincident);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConConcentric:
+      AEC_DISPATCH (AECCUDbColConConcentric);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConEqualDistance:
+      AEC_DISPATCH (AECCUDbColConEqualDistance);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConEqualRadius:
+      AEC_DISPATCH (AECCUDbColConEqualRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConMidpoint:
+      AEC_DISPATCH (AECCUDbColConMidpoint);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConNormal:
+      AEC_DISPATCH (AECCUDbColConNormal);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConParallel:
+      AEC_DISPATCH (AECCUDbColConParallel);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConPerpendicular:
+      AEC_DISPATCH (AECCUDbColConPerpendicular);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConSymmetric:
+      AEC_DISPATCH (AECCUDbColConSymmetric);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConTangent:
+      AEC_DISPATCH (AECCUDbColConTangent);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConnector:
+      AEC_DISPATCH (AECCUDbColConnector);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColConstraint:
+      AEC_DISPATCH (AECCUDbColConstraint);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimAngle:
+      AEC_DISPATCH (AECCUDbColDimAngle);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimDiameter:
+      AEC_DISPATCH (AECCUDbColDimDiameter);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimDistance:
+      AEC_DISPATCH (AECCUDbColDimDistance);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimLength:
+      AEC_DISPATCH (AECCUDbColDimLength);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimMajorRadius:
+      AEC_DISPATCH (AECCUDbColDimMajorRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimMinorRadius:
+      AEC_DISPATCH (AECCUDbColDimMinorRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimRadius:
+      AEC_DISPATCH (AECCUDbColDimRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColDimension:
+      AEC_DISPATCH (AECCUDbColDimension);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColEllipArc2d:
+      AEC_DISPATCH (AECCUDbColEllipArc2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColGeometry:
+      AEC_DISPATCH (AECCUDbColGeometry);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColLayoutData:
+      AEC_DISPATCH (AECCUDbColLayoutData);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColLine2d:
+      AEC_DISPATCH (AECCUDbColLine2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModAdd:
+      AEC_DISPATCH (AECCUDbColModAdd);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModCutPlane:
+      AEC_DISPATCH (AECCUDbColModCutPlane);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModExtrusion:
+      AEC_DISPATCH (AECCUDbColModExtrusion);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModGroup:
+      AEC_DISPATCH (AECCUDbColModGroup);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModPath:
+      AEC_DISPATCH (AECCUDbColModPath);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModSubtract:
+      AEC_DISPATCH (AECCUDbColModSubtract);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModTransition:
+      AEC_DISPATCH (AECCUDbColModTransition);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModelDimension:
+      AEC_DISPATCH (AECCUDbColModelDimension);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModelLimit:
+      AEC_DISPATCH (AECCUDbColModelLimit);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColModifier:
+      AEC_DISPATCH (AECCUDbColModifier);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColObject:
+      AEC_DISPATCH (AECCUDbColObject);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColParameter:
+      AEC_DISPATCH (AECCUDbColParameter);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColPoint2d:
+      AEC_DISPATCH (AECCUDbColPoint2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColProfile:
+      AEC_DISPATCH (AECCUDbColProfile);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColWorkPlane:
+      AEC_DISPATCH (AECCUDbColWorkPlane);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColWorkPlaneLimit:
+      AEC_DISPATCH (AECCUDbColWorkPlaneLimit);
+      break;
+    case DWG_AEC_TYPE_AECCUDbColWorkPlaneRef:
+      AEC_DISPATCH (AECCUDbColWorkPlaneRef);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColBlock:
+      AEC_DISPATCH (AECCUDbDispRepColBlock);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColCircArc2d:
+      AEC_DISPATCH (AECCUDbDispRepColCircArc2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConCoincident:
+      AEC_DISPATCH (AECCUDbDispRepColConCoincident);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConConcentric:
+      AEC_DISPATCH (AECCUDbDispRepColConConcentric);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConEqualDistance:
+      AEC_DISPATCH (AECCUDbDispRepColConEqualDistance);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConEqualRadius:
+      AEC_DISPATCH (AECCUDbDispRepColConEqualRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConMidpoint:
+      AEC_DISPATCH (AECCUDbDispRepColConMidpoint);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConNormal:
+      AEC_DISPATCH (AECCUDbDispRepColConNormal);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConParallel:
+      AEC_DISPATCH (AECCUDbDispRepColConParallel);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConPerpendicular:
+      AEC_DISPATCH (AECCUDbDispRepColConPerpendicular);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConSymmetric:
+      AEC_DISPATCH (AECCUDbDispRepColConSymmetric);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConTangent:
+      AEC_DISPATCH (AECCUDbDispRepColConTangent);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColConnector:
+      AEC_DISPATCH (AECCUDbDispRepColConnector);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimAngle:
+      AEC_DISPATCH (AECCUDbDispRepColDimAngle);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimDiameter:
+      AEC_DISPATCH (AECCUDbDispRepColDimDiameter);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimDistance:
+      AEC_DISPATCH (AECCUDbDispRepColDimDistance);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimLength:
+      AEC_DISPATCH (AECCUDbDispRepColDimLength);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimMajorRadius:
+      AEC_DISPATCH (AECCUDbDispRepColDimMajorRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimMinorRadius:
+      AEC_DISPATCH (AECCUDbDispRepColDimMinorRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColDimRadius:
+      AEC_DISPATCH (AECCUDbDispRepColDimRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColEllipArc2d:
+      AEC_DISPATCH (AECCUDbDispRepColEllipArc2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColLayoutData:
+      AEC_DISPATCH (AECCUDbDispRepColLayoutData);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColLine2d:
+      AEC_DISPATCH (AECCUDbDispRepColLine2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModAdd:
+      AEC_DISPATCH (AECCUDbDispRepColModAdd);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModCutPlane:
+      AEC_DISPATCH (AECCUDbDispRepColModCutPlane);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModExtrusion:
+      AEC_DISPATCH (AECCUDbDispRepColModExtrusion);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModGroup:
+      AEC_DISPATCH (AECCUDbDispRepColModGroup);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModPath:
+      AEC_DISPATCH (AECCUDbDispRepColModPath);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModSubtract:
+      AEC_DISPATCH (AECCUDbDispRepColModSubtract);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModTransition:
+      AEC_DISPATCH (AECCUDbDispRepColModTransition);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColModifier:
+      AEC_DISPATCH (AECCUDbDispRepColModifier);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColPoint2d:
+      AEC_DISPATCH (AECCUDbDispRepColPoint2d);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColProfile:
+      AEC_DISPATCH (AECCUDbDispRepColProfile);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColWorkPlane:
+      AEC_DISPATCH (AECCUDbDispRepColWorkPlane);
+      break;
+    case DWG_AEC_TYPE_AECCUDbDispRepColWorkPlaneRef:
+      AEC_DISPATCH (AECCUDbDispRepColWorkPlaneRef);
+      break;
+    case DWG_AEC_TYPE_AECCUDbVarsAeccuCol:
+      AEC_DISPATCH (AECCUDbVarsAeccuCol);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColBlock:
+      AEC_DISPATCH (AECCUImpColBlock);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColCircArc2d:
+      AEC_DISPATCH (AECCUImpColCircArc2d);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConCoincident:
+      AEC_DISPATCH (AECCUImpColConCoincident);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConConcentric:
+      AEC_DISPATCH (AECCUImpColConConcentric);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConEqualDistance:
+      AEC_DISPATCH (AECCUImpColConEqualDistance);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConEqualRadius:
+      AEC_DISPATCH (AECCUImpColConEqualRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConMidpoint:
+      AEC_DISPATCH (AECCUImpColConMidpoint);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConNormal:
+      AEC_DISPATCH (AECCUImpColConNormal);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConParallel:
+      AEC_DISPATCH (AECCUImpColConParallel);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConPerpendicular:
+      AEC_DISPATCH (AECCUImpColConPerpendicular);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConSymmetric:
+      AEC_DISPATCH (AECCUImpColConSymmetric);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConTangent:
+      AEC_DISPATCH (AECCUImpColConTangent);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConnector:
+      AEC_DISPATCH (AECCUImpColConnector);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColConstraint:
+      AEC_DISPATCH (AECCUImpColConstraint);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimAngle:
+      AEC_DISPATCH (AECCUImpColDimAngle);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimDiameter:
+      AEC_DISPATCH (AECCUImpColDimDiameter);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimDistance:
+      AEC_DISPATCH (AECCUImpColDimDistance);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimLength:
+      AEC_DISPATCH (AECCUImpColDimLength);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimMajorRadius:
+      AEC_DISPATCH (AECCUImpColDimMajorRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimMinorRadius:
+      AEC_DISPATCH (AECCUImpColDimMinorRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimRadius:
+      AEC_DISPATCH (AECCUImpColDimRadius);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColDimension:
+      AEC_DISPATCH (AECCUImpColDimension);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColEllipArc2d:
+      AEC_DISPATCH (AECCUImpColEllipArc2d);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColGeometry:
+      AEC_DISPATCH (AECCUImpColGeometry);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColLayoutData:
+      AEC_DISPATCH (AECCUImpColLayoutData);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColLine2d:
+      AEC_DISPATCH (AECCUImpColLine2d);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModAdd:
+      AEC_DISPATCH (AECCUImpColModAdd);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModCutPlane:
+      AEC_DISPATCH (AECCUImpColModCutPlane);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModExtrusion:
+      AEC_DISPATCH (AECCUImpColModExtrusion);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModGroup:
+      AEC_DISPATCH (AECCUImpColModGroup);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModPath:
+      AEC_DISPATCH (AECCUImpColModPath);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModSubtract:
+      AEC_DISPATCH (AECCUImpColModSubtract);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModTransition:
+      AEC_DISPATCH (AECCUImpColModTransition);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModelDimension:
+      AEC_DISPATCH (AECCUImpColModelDimension);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModelLimit:
+      AEC_DISPATCH (AECCUImpColModelLimit);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColModifier:
+      AEC_DISPATCH (AECCUImpColModifier);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColObject:
+      AEC_DISPATCH (AECCUImpColObject);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColParameter:
+      AEC_DISPATCH (AECCUImpColParameter);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColPoint2d:
+      AEC_DISPATCH (AECCUImpColPoint2d);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColProfile:
+      AEC_DISPATCH (AECCUImpColProfile);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColWorkPlane:
+      AEC_DISPATCH (AECCUImpColWorkPlane);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColWorkPlaneLimit:
+      AEC_DISPATCH (AECCUImpColWorkPlaneLimit);
+      break;
+    case DWG_AEC_TYPE_AECCUImpColWorkPlaneRef:
+      AEC_DISPATCH (AECCUImpColWorkPlaneRef);
       break;
     case DWG_AEC_TYPE_AECCUnicodeContainer:
       AEC_DISPATCH (AECCUnicodeContainer);
