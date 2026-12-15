@@ -59,6 +59,7 @@ compile_commands.json
 /to
 /ti
 /tz
+/ta
 
 # globs, in specific dirs
 /00*.patch
