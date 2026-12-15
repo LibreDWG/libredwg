@@ -35759,7 +35759,7 @@ H
 @item parent
 struct _dwg_entity_3DSOLID*
 @item vp_id
-BL
+BLL
 @item vp_target
 3BD
 @item vp_dir_from_target
@@ -35827,7 +35827,7 @@ B
 @item translation
 3BD
 @item scale
-3BD
+BD
 @item has_rotation
 B
 @item has_reflection
