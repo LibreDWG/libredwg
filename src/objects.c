@@ -5390,7 +5390,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3641,       "AECC_DISP_REP_GRID_SURFACE",        DWG_TYPE_AECC_DISP_REP_GRID_SURFACE,	0,	UNSTABLE},
       {-1}, {-1},
 #line 724 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3644, "AECC_DISP_REP_ALIGNMENT_PI_LABELING",  DWG_TYPE_AECC_DISP_REP_ALIGNMENT_PI_LABELING,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3644, "AECC_DISP_REP_ALIGNMENT_PI_LABEL_GROUP",  DWG_TYPE_AECC_DISP_REP_ALIGNMENT_PI_LABELING,	0,	DEBUGGING},
 #line 214 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3645, "AECC_SECTION_SEGMENT_LABEL_GROUP",  DWG_TYPE_AECC_SECTION_SEGMENT_LABEL_GROUP,	1,	DEBUGGING},
 #line 1666 "src/objects.in"
@@ -5435,7 +5435,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 178 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3718,   "AECC_PRESSUREPIPE_LABEL",    DWG_TYPE_AECC_PRESSUREPIPE_LABEL,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3718,   "AECC_PRESSURE_PIPE_LABEL",   DWG_TYPE_AECC_PRESSUREPIPE_LABEL,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1297 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3724,        "AEC_DISP_REP_RAILING_PLAN",         DWG_TYPE_AEC_DISP_REP_RAILING_PLAN,	0,	UNSTABLE},
@@ -7420,7 +7420,7 @@ in_word_set (const char *str, size_t len)
 #line 613 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8597,           "ACMSURFSTANDARDISO",                DWG_TYPE_ACMSURFTEXTSTANDARDISO,	0,	DEBUGGING},
 #line 93 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8598, "AECC_ALIGNMENT_MINOR_STATION_LABELING",  DWG_TYPE_AECC_ALIGNMENT_MINOR_STATION_LABELING,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8598, "AECC_ALIGNMENT_MINOR_STATION_LABEL_GROUP",  DWG_TYPE_AECC_ALIGNMENT_MINOR_STATION_LABELING,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 384 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8605,                       "RAY",                        DWG_TYPE_RAY,	1,	STABLE},
@@ -7609,7 +7609,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 187 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9079, "AECC_PROFILEPROJECTION_LABEL",  DWG_TYPE_AECC_PROFILEPROJECTION_LABEL,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9079, "AECC_PROFILE_PROJECTION_LABEL",  DWG_TYPE_AECC_PROFILEPROJECTION_LABEL,	1,	DEBUGGING},
       {-1}, {-1},
 #line 1709 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9082,            "ACDBVIEWREPORIENTATIONDEF",         DWG_TYPE_VIEWREPORIENTATIONDEF,	0,	UNSTABLE},
@@ -7659,7 +7659,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9249,    "AECC_NETWORK_PART_FAMILY_ITEM",     DWG_TYPE_AECC_NETWORK_PART_FAMILY_ITEM,	0,	UNSTABLE},
       {-1}, {-1},
 #line 98 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9252, "AECC_ALIGNMENT_STATION_LABELING",  DWG_TYPE_AECC_ALIGNMENT_STATION_LABELING,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9252, "AECC_ALIGNMENT_STATION_LABEL_GROUP",  DWG_TYPE_AECC_ALIGNMENT_STATION_LABELING,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1},
 #line 1099 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9257,  "AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY",   DWG_TYPE_AEC_ANCHOR_ENT_TO_GRID_ASSEMBLY,	0,	DEBUGGING},
@@ -7742,7 +7742,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9492,           "AEC_DISP_REP_DOOR_ELEV",            DWG_TYPE_AEC_DISP_REP_DOOR_ELEV,	0,	UNSTABLE},
       {-1},
 #line 118 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9494, "AECC_CROSSING__PIPE_PROFILE_LABEL",  DWG_TYPE_AECC_CROSSING__PIPE_PROFILE_LABEL,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9494, "AECC_PIPE_CROSSING_PROFILE_LABEL",  DWG_TYPE_AECC_CROSSING__PIPE_PROFILE_LABEL,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -8016,7 +8016,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10368,                             "VIEW",                              DWG_TYPE_VIEW,	0,	STABLE},
       {-1}, {-1},
 #line 97 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10371, "AECC_ALIGNMENT_STAEQU_LABELING",  DWG_TYPE_AECC_ALIGNMENT_STAEQU_LABELING,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10371, "AECC_ALIGNMENT_STAEQU_LABEL_GROUP",  DWG_TYPE_AECC_ALIGNMENT_STAEQU_LABELING,	1,	DEBUGGING},
       {-1}, {-1},
 #line 783 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10374, "AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL",  DWG_TYPE_AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL,	0,	UNSTABLE},
@@ -8053,7 +8053,7 @@ in_word_set (const char *str, size_t len)
 #line 923 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10494,             "AECC_MATCHLINE_STYLE",              DWG_TYPE_AECC_MATCHLINE_STYLE,	0,	UNSTABLE},
 #line 89 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10495, "AECC_ALIGNMENT_DESIGNSPEED_LABELING",  DWG_TYPE_AECC_ALIGNMENT_DESIGNSPEED_LABELING,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10495, "AECC_ALIGNMENT_DESIGNSPEED_LABEL_GROUP",  DWG_TYPE_AECC_ALIGNMENT_DESIGNSPEED_LABELING,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 696 "src/objects.in"
@@ -8296,7 +8296,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1},
 #line 90 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11539, "AECC_ALIGNMENT_GEOMPOINT_LABELING",  DWG_TYPE_AECC_ALIGNMENT_GEOMPOINT_LABELING,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11539, "AECC_ALIGNMENT_GEOMPOINT_LABEL_GROUP",  DWG_TYPE_AECC_ALIGNMENT_GEOMPOINT_LABELING,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1662 "src/objects.in"
@@ -8670,7 +8670,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 244 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13319, "AECC_VALIGNMENT_MINOR_STATION_LABELGROUP",  DWG_TYPE_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13319, "AECC_VALIGNMENT_MINOR_STATION_LABEL_GROUP",  DWG_TYPE_AECC_VALIGNMENT_MINOR_STATION_LABELGROUP,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 794 "src/objects.in"
@@ -8700,7 +8700,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 231 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13467, "AECC_SURFACE_CONTOUR_LABELING",  DWG_TYPE_AECC_SURFACE_CONTOUR_LABELING,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13467, "AECC_SURFACE_CONTOUR_LABEL_GROUP",  DWG_TYPE_AECC_SURFACE_CONTOUR_LABELING,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -8738,7 +8738,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 241 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13687, "AECC_VALIGNMENT_LABELGROUP",  DWG_TYPE_AECC_VALIGNMENT_LABELGROUP,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13687, "AECC_VALIGNMENT_HAGEOMPOINT_LABEL_GROUP",  DWG_TYPE_AECC_VALIGNMENT_LABELGROUP,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
