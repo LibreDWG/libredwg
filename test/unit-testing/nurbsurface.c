@@ -45,7 +45,7 @@ api_process (dwg_object *obj)
   else
     {
       for (i = 0; i < num_silhouettes; i++)
-        printf ("NURBSURFACE.silhouettes[%u]: " FORMAT_BL "\n", i,
+        printf ("NURBSURFACE.silhouettes[%u]: " FORMAT_BLL "\n", i,
                 silhouettes[i].vp_id);
     }
   if (dwg_version >= R_2007 && _obj->history_id) // if it did not fail before

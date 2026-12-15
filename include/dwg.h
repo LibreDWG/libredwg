@@ -3763,7 +3763,7 @@ typedef struct _dwg_3DSOLID_wire
   BITCODE_3BD axis_y;
   BITCODE_3BD axis_z;
   BITCODE_3BD translation;
-  BITCODE_3BD scale;
+  BITCODE_BD scale;
   BITCODE_B has_rotation;
   BITCODE_B has_reflection;
   BITCODE_B has_shear;
@@ -3772,7 +3772,7 @@ typedef struct _dwg_3DSOLID_wire
 typedef struct _dwg_3DSOLID_silhouette
 {
   struct _dwg_entity_3DSOLID *parent;
-  BITCODE_BL vp_id;
+  BITCODE_BLL vp_id; /* BL before r2013 */
   BITCODE_3BD vp_target;
   BITCODE_3BD vp_dir_from_target;
   BITCODE_3BD vp_up_dir;

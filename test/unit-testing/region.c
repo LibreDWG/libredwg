@@ -57,7 +57,7 @@ api_process (dwg_object *obj)
               CHK_SUBCLASS_3RD (wires[i], 3DSOLID_wire, axis_y);
               CHK_SUBCLASS_3RD (wires[i], 3DSOLID_wire, axis_z);
               CHK_SUBCLASS_3RD (wires[i], 3DSOLID_wire, translation);
-              CHK_SUBCLASS_3RD (wires[i], 3DSOLID_wire, scale);
+              CHK_SUBCLASS_TYPE (wires[i], 3DSOLID_wire, scale, BD);
               CHK_SUBCLASS_TYPE (wires[i], 3DSOLID_wire, has_rotation, B);
               CHK_SUBCLASS_TYPE (wires[i], 3DSOLID_wire, has_reflection, B);
               CHK_SUBCLASS_TYPE (wires[i], 3DSOLID_wire, has_shear, B);
@@ -79,7 +79,7 @@ api_process (dwg_object *obj)
     {
       for (i = 0; i < num_silhouettes; i++)
         {
-          CHK_SUBCLASS_TYPE (silhouettes[i], 3DSOLID_silhouette, vp_id, BL);
+          CHK_SUBCLASS_TYPE (silhouettes[i], 3DSOLID_silhouette, vp_id, BLL);
           CHK_SUBCLASS_3RD (silhouettes[i], 3DSOLID_silhouette, vp_target);
           CHK_SUBCLASS_3RD (silhouettes[i], 3DSOLID_silhouette,
                             vp_dir_from_target);
@@ -110,7 +110,7 @@ api_process (dwg_object *obj)
                       CHK_SUBCLASS_3RD (wires[j], 3DSOLID_wire, axis_y);
                       CHK_SUBCLASS_3RD (wires[j], 3DSOLID_wire, axis_z);
                       CHK_SUBCLASS_3RD (wires[j], 3DSOLID_wire, translation);
-                      CHK_SUBCLASS_3RD (wires[j], 3DSOLID_wire, scale);
+                      CHK_SUBCLASS_TYPE (wires[j], 3DSOLID_wire, scale, BD);
                       CHK_SUBCLASS_TYPE (wires[j], 3DSOLID_wire, has_rotation,
                                          B);
                       CHK_SUBCLASS_TYPE (wires[j], 3DSOLID_wire,

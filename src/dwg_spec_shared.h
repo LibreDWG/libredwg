@@ -187,7 +187,7 @@
       SUB_FIELD_3BD (name, axis_y, 0);                \
       SUB_FIELD_3BD (name, axis_z, 0);                \
       SUB_FIELD_3BD (name, translation, 0);           \
-      SUB_FIELD_3BD (name, scale, 0);                 \
+      SUB_FIELD_BD (name, scale, 0);                  \
       SUB_FIELD_B (name, has_rotation, 0);            \
       SUB_FIELD_B (name, has_reflection, 0);          \
       SUB_FIELD_B (name, has_shear, 0);               \
@@ -203,9 +203,11 @@
 
 #if defined(IS_DECODER)
 
-/* ODA: the r2013+ surface with the acis_empty_bit 0 has an inline SAB */
+/* The r2013+ surface, or solid with wireframe data, with the acis_empty_bit 0
+   has an inline SAB */
 #  define DECODE_3DSOLID_INLINE_R2013                                         \
-    if (SOLID_SURFACE_R2013 && !FIELD_VALUE (acis_empty_bit))                 \
+    if ((SOLID_SURFACE_R2013 || SOLID_WIREFRAME_R2013)                        \
+        && !FIELD_VALUE (acis_empty_bit))                                     \
       {                                                                       \
         FIELD_VALUE (acis_empty) = 0;                                         \
         error |= decode_3dsolid_ex (dat, hdl_dat, obj,                        \
@@ -832,6 +834,8 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
    || obj->fixedtype == DWG_TYPE_PLANESURFACE                                 \
    || obj->fixedtype == DWG_TYPE_SURFACE)
 #define SOLID_SURFACE_R2013 (dat->version >= R_2013b && SOLID_SURFACE)
+#define SOLID_WIREFRAME_R2013                                                 \
+  (dat->version >= R_2013b && FIELD_VALUE (wireframe_data_present))
 
 /* COMMON_3DSOLID: JSON has [0,0] for no history handle. The encoder makes it
    a NULL, as a code 0 ref is invalid in the handle stream. */
@@ -861,34 +865,44 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
             SET_PARENT (wires[rcount1], (Dwg_Entity__3DSOLID *)_obj);         \
           END_REPEAT_BLOCK                                                    \
           END_REPEAT (wires);                                                 \
-          FIELD_BL (num_silhouettes, 0);                                      \
-          REPEAT (num_silhouettes, silhouettes, Dwg_3DSOLID_silhouette)       \
-          REPEAT_BLOCK                                                        \
-            SUB_FIELD_BL (silhouettes[rcount1], vp_id, 0);                    \
-            SUB_FIELD_3BD (silhouettes[rcount1], vp_target, 0); /* ?? */      \
-            SUB_FIELD_3BD (silhouettes[rcount1], vp_dir_from_target, 0);      \
-            SUB_FIELD_3BD (silhouettes[rcount1], vp_up_dir, 0);               \
-            SUB_FIELD_B (silhouettes[rcount1], vp_perspective, 0);            \
-            SUB_FIELD_B (silhouettes[rcount1], has_wires, 0);                 \
-            if (_obj->silhouettes[rcount1].has_wires)                         \
-              {                                                               \
-                SUB_FIELD_BL (silhouettes[rcount1], num_wires, 0);            \
-                REPEAT2 (silhouettes[rcount1].num_wires,                      \
-                         silhouettes[rcount1].wires, Dwg_3DSOLID_wire)        \
-                REPEAT_BLOCK                                                  \
-                  WIRESTRUCT_fields (silhouettes[rcount1].wires[rcount2])     \
-                  SET_PARENT (silhouettes[rcount1].wires[rcount2],            \
-                              (Dwg_Entity__3DSOLID *)_obj);                   \
-                END_REPEAT_BLOCK                                              \
-                END_REPEAT (silhouettes[rcount1].wires);                      \
-              }                                                               \
-            SET_PARENT (silhouettes[rcount1], (Dwg_Entity__3DSOLID *)_obj);   \
-          END_REPEAT_BLOCK                                                    \
-          END_REPEAT (silhouettes);                                           \
         }                                                                     \
+      /* the silhouettes are also there without isolines: a r2013 surface   \
+         and r2018 3DSOLIDs with wireframe data, but isoline_present 0,     \
+         have the count 0 before the acis_empty_bit */                       \
+      FIELD_BL (num_silhouettes, 0);                                          \
+      REPEAT (num_silhouettes, silhouettes, Dwg_3DSOLID_silhouette)           \
+      REPEAT_BLOCK                                                            \
+        SINCE (R_2013b)                                                       \
+        {                                                                     \
+          SUB_FIELD_BLL (silhouettes[rcount1], vp_id, 0);                     \
+        }                                                                     \
+        else                                                                  \
+        {                                                                     \
+          FIELD_CAST (silhouettes[rcount1].vp_id, BL, BLL, 0);                \
+        }                                                                     \
+        SUB_FIELD_3BD (silhouettes[rcount1], vp_target, 0); /* ?? */          \
+        SUB_FIELD_3BD (silhouettes[rcount1], vp_dir_from_target, 0);          \
+        SUB_FIELD_3BD (silhouettes[rcount1], vp_up_dir, 0);                   \
+        SUB_FIELD_B (silhouettes[rcount1], vp_perspective, 0);                \
+        SUB_FIELD_B (silhouettes[rcount1], has_wires, 0);                     \
+        if (_obj->silhouettes[rcount1].has_wires)                             \
+          {                                                                   \
+            SUB_FIELD_BL (silhouettes[rcount1], num_wires, 0);                \
+            REPEAT2 (silhouettes[rcount1].num_wires,                          \
+                     silhouettes[rcount1].wires, Dwg_3DSOLID_wire)            \
+            REPEAT_BLOCK                                                      \
+              WIRESTRUCT_fields (silhouettes[rcount1].wires[rcount2])         \
+              SET_PARENT (silhouettes[rcount1].wires[rcount2],                \
+                          (Dwg_Entity__3DSOLID *)_obj);                       \
+            END_REPEAT_BLOCK                                                  \
+            END_REPEAT (silhouettes[rcount1].wires);                          \
+          }                                                                   \
+        SET_PARENT (silhouettes[rcount1], (Dwg_Entity__3DSOLID *)_obj);       \
+      END_REPEAT_BLOCK                                                        \
+      END_REPEAT (silhouettes);                                               \
     }                                                                         \
   ENCODER { /* AutoCAD has it set also for the surfaces with an inline SAB */ \
-    if (SOLID_SURFACE)                                                        \
+    if (SOLID_SURFACE || SOLID_WIREFRAME_R2013)                               \
       FIELD_VALUE (acis_empty_bit) = 1;                                       \
   }                                                                           \
   /* r2004 surfaces without wireframe omit the secondary ACIS flag. */        \
