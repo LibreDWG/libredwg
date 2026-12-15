@@ -1117,6 +1117,11 @@ testdebug = \
 	acmecommandhistory \
 	acmescope \
 	acmestatemgr \
+	aecc_assoc_action \
+	aecc_assoc_dependency \
+	aecc_assoc_dependency_body \
+	aecc_assoc_intersection_action_body \
+	aecc_assoc_pvilocking_alignaligninter_action_body \
 	acsh_extrusion_class \
 	acsh_loft_class \
 	acsh_revolve_class \
@@ -1857,7 +1862,8 @@ testdebug = \
 	aecc_network_truesection \
 	aecc_section_corridor_point_label_group \
 	aecc_str_catchment_area_group \
-	aecc_str_catchment_area_groups
+	aecc_str_catchment_area_groups \
+	aecc_internal_points_api
 
 testobjects += $(testdebug)
 endif

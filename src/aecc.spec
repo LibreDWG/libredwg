@@ -4264,6 +4264,17 @@ DWG_AEC_CLASS (AECCDbInterferenceStyle)
   SUBCLASS (AeccDbInterferenceStyle)
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCDbObject)
+  AEC_BASE (AECDbObject);
+  SUBCLASS (AeccDbObject)
+  AECC_VERSION (AECCDbObject, 1);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCDbInternalPointsAPI)
+  AEC_BASE (AECCDbObject);
+  SUBCLASS (AeccDbInternalPointsAPI)
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCDbIntersectionBase)
   AEC_BASE (AECCDbEntity);
   SUBCLASS (AeccDbIntersectionBase)
@@ -4698,12 +4709,6 @@ DWG_AEC_CLASS (AECCDbMarkerStyle)
   FIELD_BD (unknown_178, 0);
   FIELD_RC (orientation_reference, 0);
   FIELD_BL (block, 0);
-DWG_AEC_CLASS_END
-
-DWG_AEC_CLASS (AECCDbObject)
-  AEC_BASE (AECDbObject);
-  SUBCLASS (AeccDbObject)
-  AECC_VERSION (AECCDbObject, 1);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbMarkerStyleBlockMap)
@@ -9756,6 +9761,18 @@ DWG_AEC_CLASS (AECCImpInternalPointGroup)
   SUBCLASS (AeccImpInternalPointGroup)
 DWG_AEC_CLASS_END
 
+DWG_AEC_CLASS (AECCImpObj)
+  AEC_BASE (AECImpObj);
+  SUBCLASS (AeccImpObj)
+  AECC_VERSION (AECCImpObj, 1);
+DWG_AEC_CLASS_END
+
+DWG_AEC_CLASS (AECCImpInternalPointsAPI)
+  AEC_BASE (AECCImpObj);
+  SUBCLASS (AeccImpInternalPointsAPI)
+  FIELD_HANDLE (unused, 4, 0);
+DWG_AEC_CLASS_END
+
 DWG_AEC_CLASS (AECCImpIntersectionBase)
   AEC_BASE (AECCImpEnt);
   SUBCLASS (AeccImpIntersectionBase)
@@ -9864,12 +9881,6 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCImpLotLineScheduleTable)
   AEC_BASE (AECCImpScheduleTable);
   SUBCLASS (AeccImpLotLineScheduleTable)
-DWG_AEC_CLASS_END
-
-DWG_AEC_CLASS (AECCImpObj)
-  AEC_BASE (AECImpObj);
-  SUBCLASS (AeccImpObj)
-  AECC_VERSION (AECCImpObj, 1);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCImpMarkerStyleBlockMap)
@@ -16848,6 +16859,13 @@ DWG_ENTITY_END
 DWG_OBJECT (AECC_INTERFERENCE_STYLE)
   HANDLE_UNKNOWN_BITS;
   AECC_TOP (AECCDbInterferenceStyle);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccDbInternalPointsAPI
+DWG_OBJECT (AECC_INTERNAL_POINTS_API)
+  HANDLE_UNKNOWN_BITS;
+  AECC_TOP (AECCDbInternalPointsAPI);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 

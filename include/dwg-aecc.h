@@ -287,6 +287,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCDbInterference,
   DWG_AEC_TYPE_AECCDbInterferenceCheck,
   DWG_AEC_TYPE_AECCDbInterferenceStyle,
+  DWG_AEC_TYPE_AECCDbInternalPointsAPI,
   DWG_AEC_TYPE_AECCDbIntersection,
   DWG_AEC_TYPE_AECCDbIntersectionBase,
   DWG_AEC_TYPE_AECCDbIntersectionBaseStyle,
@@ -705,6 +706,7 @@ typedef enum DWG_AECC_TYPE
   DWG_AEC_TYPE_AECCImpInterference,
   DWG_AEC_TYPE_AECCImpInterferenceCheck,
   DWG_AEC_TYPE_AECCImpInternalPointGroup,
+  DWG_AEC_TYPE_AECCImpInternalPointsAPI,
   DWG_AEC_TYPE_AECCImpIntersection,
   DWG_AEC_TYPE_AECCImpIntersectionBase,
   DWG_AEC_TYPE_AECCImpIntersectionLocationLabel,
@@ -4651,6 +4653,19 @@ typedef struct _dwg_AECCDbInterferenceStyle
   Dwg_AECCDbStyle base;
 } Dwg_AECCDbInterferenceStyle;
 
+/* AeccDbObject, AECC_OBJECT (AeccvBase.tx) */
+typedef struct _dwg_AECCDbObject
+{
+  Dwg_AECDbObject base;
+  BITCODE_BS c3d_version;
+} Dwg_AECCDbObject;
+
+/* AeccDbInternalPointsAPI, AECC_INTERNAL_POINTS_API (AeccLand.dbx) */
+typedef struct _dwg_AECCDbInternalPointsAPI
+{
+  Dwg_AECCDbObject base;
+} Dwg_AECCDbInternalPointsAPI;
+
 /* AeccDbIntersectionBase, AECC_INTERSECTION_BASE (AeccRoadway.tx) */
 typedef struct _dwg_AECCDbIntersectionBase
 {
@@ -5065,13 +5080,6 @@ typedef struct _dwg_AECCDbMarkerStyle
   BITCODE_RC orientation_reference;
   BITCODE_BL block;
 } Dwg_AECCDbMarkerStyle;
-
-/* AeccDbObject, AECC_OBJECT (AeccvBase.tx) */
-typedef struct _dwg_AECCDbObject
-{
-  Dwg_AECDbObject base;
-  BITCODE_BS c3d_version;
-} Dwg_AECCDbObject;
 
 /* AeccDbMarkerStyleBlockMap, AECC_DBMARKER_STYLE_BLOCK_MAP (AeccLand.tx) */
 typedef struct _dwg_AECCDbMarkerStyleBlockMap
@@ -10315,6 +10323,20 @@ typedef struct _dwg_AECCImpInternalPointGroup
   Dwg_AECCImpPointGroup base;
 } Dwg_AECCImpInternalPointGroup;
 
+/* AeccImpObj (AeccvBase.tx) */
+typedef struct _dwg_AECCImpObj
+{
+  Dwg_AECImpObj base;
+  BITCODE_BS c3d_version;
+} Dwg_AECCImpObj;
+
+/* AeccImpInternalPointsAPI (AeccLand.dbx) */
+typedef struct _dwg_AECCImpInternalPointsAPI
+{
+  Dwg_AECCImpObj base;
+  BITCODE_H unused;
+} Dwg_AECCImpInternalPointsAPI;
+
 /* AeccImpIntersectionBase (AeccRoadway.tx) */
 typedef struct _dwg_AECCImpIntersectionBase
 {
@@ -10449,13 +10471,6 @@ typedef struct _dwg_AECCImpLotLineScheduleTable
 {
   Dwg_AECCImpScheduleTable base;
 } Dwg_AECCImpLotLineScheduleTable;
-
-/* AeccImpObj (AeccvBase.tx) */
-typedef struct _dwg_AECCImpObj
-{
-  Dwg_AECImpObj base;
-  BITCODE_BS c3d_version;
-} Dwg_AECCImpObj;
 
 typedef struct _dwg_AECCImpMarkerStyleBlockMap_nodes
 {
@@ -17096,6 +17111,13 @@ typedef struct _dwg_object_AECC_INTERFERENCE_STYLE
   struct _dwg_object_object *parent;
   Dwg_AECCDbInterferenceStyle aec;
 } Dwg_Object_AECC_INTERFERENCE_STYLE;
+
+/* AeccDbInternalPointsAPI */
+typedef struct _dwg_object_AECC_INTERNAL_POINTS_API
+{
+  struct _dwg_object_object *parent;
+  Dwg_AECCDbInternalPointsAPI aec;
+} Dwg_Object_AECC_INTERNAL_POINTS_API;
 
 /* AeccDbIntersection */
 typedef struct _dwg_entity_AECC_INTERSECTION

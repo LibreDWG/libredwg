@@ -7610,6 +7610,69 @@ typedef struct _dwg_object_ASSOCNETWORK
   BITCODE_H *owned_actions;         // 4. 330
 } Dwg_Object_ASSOCNETWORK;
 
+/* The assoc classes of AeccvBase and AeccRoadway: the level of the core
+   class, then only the version of the vertical. */
+typedef struct _dwg_object_AECC_ASSOC_ACTION
+{
+  struct _dwg_object_object *parent;
+  ASSOCACTION_fields;
+  // AeccDbAssocAction
+  BITCODE_BS c3d_version;
+} Dwg_Object_AECC_ASSOC_ACTION;
+
+typedef struct _dwg_object_AECC_ASSOC_DEPENDENCY
+{
+  struct _dwg_object_object *parent;
+  Dwg_Object_ASSOCDEPENDENCY assocdep;
+  // AeccDbAssocDependency
+  BITCODE_BS c3d_version;
+} Dwg_Object_AECC_ASSOC_DEPENDENCY;
+
+typedef struct _dwg_object_AECC_ASSOC_DEPENDENCY_BODY
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BS adb_version;     // 90 1
+  // AeccDbAssocDependencyBody
+  BITCODE_BS c3d_version;
+} Dwg_Object_AECC_ASSOC_DEPENDENCY_BODY;
+
+typedef struct _dwg_object_AECC_ASSOC_INTERSECTION_ACTION_BODY
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BL aab_version;     // 90, as ASSOCACTIONBODY_fields below
+  // AeccDbAssocIntersection
+  BITCODE_BS c3d_version;
+} Dwg_Object_AECC_ASSOC_INTERSECTION_ACTION_BODY;
+
+/* AeccDbAssocPviLockingAlignAlignInter (AeccLand): with the levels
+   AeccDbAssocPviLocking and its own. The names are the member offsets. */
+typedef struct _dwg_object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY
+{
+  struct _dwg_object_object *parent;
+  BITCODE_BL aab_version;     // 90, as ASSOCACTIONBODY_fields below
+  BITCODE_BS c3d_version;
+  // AeccDbAssocPviLocking
+  BITCODE_H unknown_18;
+  BITCODE_H unknown_20;
+  BITCODE_B unknown_28;
+  BITCODE_B unknown_29;
+  // AeccDbAssocPviLockingAlignAlignInter
+  BITCODE_H unknown_78;
+  BITCODE_H unknown_80;
+  BITCODE_BL unknown_88;
+  BITCODE_BL unknown_8c;
+  BITCODE_BL unknown_90;
+  BITCODE_B unknown_94;
+  BITCODE_BL unknown_98;
+  BITCODE_BL unknown_9c;
+  BITCODE_BL unknown_a0;
+  BITCODE_B unknown_a4;
+  BITCODE_BL unknown_a8;
+  BITCODE_BL unknown_ac;
+  BITCODE_BL unknown_b0;
+  BITCODE_B unknown_b4;
+} Dwg_Object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY;
+
 /*  BITCODE_BS status;90: 0 uptodate, 1 changed_directly, 2 changed_transitive,
                           3 ChangedNoDifference, 4 FailedToEvaluate, 5 Erased, 6 Suppressed
                           7 Unresolved */
@@ -13343,6 +13406,11 @@ typedef struct _dwg_object_object
     Dwg_Object_AC_AM_DETAIL_VIEW_DEF *AC_AM_DETAIL_VIEW_DEF;
     Dwg_Object_AECCU_COL_PROFILE_REL *AECCU_COL_PROFILE_REL;
     Dwg_Object_AECC_ANNOTATION *AECC_ANNOTATION;
+    Dwg_Object_AECC_ASSOC_ACTION *AECC_ASSOC_ACTION;
+    Dwg_Object_AECC_ASSOC_DEPENDENCY *AECC_ASSOC_DEPENDENCY;
+    Dwg_Object_AECC_ASSOC_DEPENDENCY_BODY *AECC_ASSOC_DEPENDENCY_BODY;
+    Dwg_Object_AECC_ASSOC_INTERSECTION_ACTION_BODY *AECC_ASSOC_INTERSECTION_ACTION_BODY;
+    Dwg_Object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY *AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY;
     Dwg_Object_AECC_BAND_STYLE *AECC_BAND_STYLE;
     Dwg_Object_AECC_BAND_STYLE_SET *AECC_BAND_STYLE_SET;
     Dwg_Object_AECC_BUILDINGELEMENTCOL *AECC_BUILDINGELEMENTCOL;
@@ -13373,6 +13441,7 @@ typedef struct _dwg_object_object
     Dwg_Object_AECC_EXTRAPOLATE_SURFACE_OP_OBJECT *AECC_EXTRAPOLATE_SURFACE_OP_OBJECT;
     Dwg_Object_AECC_FCCL_INFOS *AECC_FCCL_INFOS;
     Dwg_Object_AECC_GRAPH_STYLE *AECC_GRAPH_STYLE;
+    Dwg_Object_AECC_INTERNAL_POINTS_API *AECC_INTERNAL_POINTS_API;
     Dwg_Object_AECC_LABEL_BLOCK_STYLE *AECC_LABEL_BLOCK_STYLE;
     Dwg_Object_AECC_LABEL_COLLECTOR_STYLE *AECC_LABEL_COLLECTOR_STYLE;
     Dwg_Object_AECC_LABEL_STYLE *AECC_LABEL_STYLE;
@@ -13636,12 +13705,6 @@ typedef struct _dwg_object_object
 //    Dwg_Object_AC_AM_DIRTY_NODES *AC_AM_DIRTY_NODES;
 //    Dwg_Object_AC_AM_TRANSFORM_GHOST *AC_AM_TRANSFORM_GHOST;
 //    Dwg_Object_ADAPPL *ADAPPL;
-//    Dwg_Object_AECC_ASSOC_ACTION *AECC_ASSOC_ACTION;
-//    Dwg_Object_AECC_ASSOC_DEPENDENCY *AECC_ASSOC_DEPENDENCY;
-//    Dwg_Object_AECC_ASSOC_DEPENDENCY_BODY *AECC_ASSOC_DEPENDENCY_BODY;
-//    Dwg_Object_AECC_ASSOC_INTERSECTION_ACTION_BODY *AECC_ASSOC_INTERSECTION_ACTION_BODY;
-//    Dwg_Object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY *AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY;
-//    Dwg_Object_AECC_INTERNAL_POINTS_API *AECC_INTERNAL_POINTS_API;
 //    Dwg_Object_AECIDBCOLOR *AECIDBCOLOR;
 //    Dwg_Object_AECIDBCOLORMAP *AECIDBCOLORMAP;
 //    Dwg_Object_AECIDBEMBEDDEDIMAGEDATA *AECIDBEMBEDDEDIMAGEDATA;
@@ -16014,6 +16077,7 @@ EXPORT int dwg_setup_AECC_GRADING_STYLE (Dwg_Object *obj);
 EXPORT int dwg_setup_AECC_GRAPH_STYLE (Dwg_Object *obj);
 EXPORT int dwg_setup_AECC_IMPORT_STORM_SEWER_DEFAULTS (Dwg_Object *obj);
 EXPORT int dwg_setup_AECC_INTERFERENCE_STYLE (Dwg_Object *obj);
+EXPORT int dwg_setup_AECC_INTERNAL_POINTS_API (Dwg_Object *obj);
 EXPORT int dwg_setup_AECC_INTERSECTION_STYLE (Dwg_Object *obj);
 EXPORT int dwg_setup_AECC_LABEL_BLOCK_STYLE (Dwg_Object *obj);
 EXPORT int dwg_setup_AECC_LABEL_COLLECTOR_STYLE (Dwg_Object *obj);
@@ -16647,6 +16711,11 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ACMECOMMANDHISTORY (Dwg_Object *obj);
   EXPORT int dwg_setup_ACMESCOPE (Dwg_Object *obj);
   EXPORT int dwg_setup_ACMESTATEMGR (Dwg_Object *obj);
+  EXPORT int dwg_setup_AECC_ASSOC_ACTION (Dwg_Object *obj);
+  EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY (Dwg_Object *obj);
+  EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY_BODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_AECC_ASSOC_INTERSECTION_ACTION_BODY (Dwg_Object *obj);
+  EXPORT int dwg_setup_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ANNOTSCALEOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCARRAYMODIFYACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCBALLOONACTIONBODY (Dwg_Object *obj);
@@ -16705,12 +16774,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   //EXPORT int dwg_setup_AC_AM_DIRTY_NODES (Dwg_Object *obj);
   //EXPORT int dwg_setup_AC_AM_TRANSFORM_GHOST (Dwg_Object *obj);
   //EXPORT int dwg_setup_ADAPPL (Dwg_Object *obj);
-  //EXPORT int dwg_setup_AECC_ASSOC_ACTION (Dwg_Object *obj);
-  //EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY_BODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_AECC_ASSOC_INTERSECTION_ACTION_BODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (Dwg_Object *obj);
-  //EXPORT int dwg_setup_AECC_INTERNAL_POINTS_API (Dwg_Object *obj);
   //EXPORT int dwg_setup_AECIDBCOLOR (Dwg_Object *obj);
   //EXPORT int dwg_setup_AECIDBCOLORMAP (Dwg_Object *obj);
   //EXPORT int dwg_setup_AECIDBEMBEDDEDIMAGEDATA (Dwg_Object *obj);

@@ -8525,6 +8525,65 @@ DWG_OBJECT_END
 #undef vr_feat
 #undef vr_edge
 
+/* The assoc classes of AeccvBase.dbx and AeccRoadway.dbx. Their readers
+   call the one of the core class, then read the version of the vertical
+   and nothing more. No DXF known. */
+DWG_OBJECT (AECC_ASSOC_ACTION)
+  AcDbAssocAction_fields;
+  SUBCLASS (AeccDbAssocAction);
+  FIELD_BS (c3d_version, 0);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (AECC_ASSOC_DEPENDENCY)
+  AcDbAssocDependency_fields;
+  SUBCLASS (AeccDbAssocDependency);
+  FIELD_BS (c3d_version, 0);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (AECC_ASSOC_DEPENDENCY_BODY)
+  SUBCLASS (AcDbAssocDependencyBody);
+  FIELD_BS (adb_version, 90); // always 1
+  SUBCLASS (AeccDbAssocDependencyBody);
+  FIELD_BS (c3d_version, 0);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+DWG_OBJECT (AECC_ASSOC_INTERSECTION_ACTION_BODY)
+  AcDbAssocActionBody_fields;
+  SUBCLASS (AeccDbAssocIntersection);
+  FIELD_BS (c3d_version, 0);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// AeccLand.dbx: three groups of three values and a flag
+DWG_OBJECT (AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY)
+  AcDbAssocActionBody_fields;
+  FIELD_BS (c3d_version, 0);
+  SUBCLASS (AeccDbAssocPviLocking);
+  FIELD_HANDLE (unknown_18, 5, 0);
+  FIELD_HANDLE (unknown_20, 5, 0);
+  FIELD_B (unknown_28, 0);
+  FIELD_B (unknown_29, 0);
+  SUBCLASS (AeccDbAssocPviLockingAlignAlignInter);
+  FIELD_HANDLE (unknown_78, 5, 0);
+  FIELD_HANDLE (unknown_80, 5, 0);
+  FIELD_BL (unknown_88, 0);
+  FIELD_BL (unknown_8c, 0);
+  FIELD_BL (unknown_90, 0);
+  FIELD_B (unknown_94, 0);
+  FIELD_BL (unknown_98, 0);
+  FIELD_BL (unknown_9c, 0);
+  FIELD_BL (unknown_a0, 0);
+  FIELD_B (unknown_a4, 0);
+  FIELD_BL (unknown_a8, 0);
+  FIELD_BL (unknown_ac, 0);
+  FIELD_BL (unknown_b0, 0);
+  FIELD_B (unknown_b4, 0);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 #endif /* DEBUG_CLASSES || IS_FREE */
 
 // dxfname: ACDBVIEWREPBLOCKREFERENCE

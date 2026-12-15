@@ -387,6 +387,8 @@ DWG_AEC_DECL (AECCDbImportStormSewerDefaults);
 DWG_AEC_DECL (AECCDbInterference);
 DWG_AEC_DECL (AECCDbInterferenceCheck);
 DWG_AEC_DECL (AECCDbInterferenceStyle);
+DWG_AEC_DECL (AECCDbObject);
+DWG_AEC_DECL (AECCDbInternalPointsAPI);
 DWG_AEC_DECL (AECCDbIntersectionBase);
 DWG_AEC_DECL (AECCDbIntersection);
 DWG_AEC_DECL (AECCDbIntersectionBaseStyle);
@@ -414,7 +416,6 @@ DWG_AEC_DECL (AECCMapCheckSide_SideInfo);
 DWG_AEC_DECL (AECCMapCheckSide);
 DWG_AEC_DECL (AECCDbMapcheck);
 DWG_AEC_DECL (AECCDbMarkerStyle);
-DWG_AEC_DECL (AECCDbObject);
 DWG_AEC_DECL (AECCDbMarkerStyleBlockMap);
 DWG_AEC_DECL (AECCDbMassHaulLine);
 DWG_AEC_DECL (AECCDbMassHaulLineStyle);
@@ -825,6 +826,8 @@ DWG_AEC_DECL (AECCImpHorizontalGeometryBandLabeling);
 DWG_AEC_DECL (AECCImpInterference);
 DWG_AEC_DECL (AECCImpInterferenceCheck);
 DWG_AEC_DECL (AECCImpInternalPointGroup);
+DWG_AEC_DECL (AECCImpObj);
+DWG_AEC_DECL (AECCImpInternalPointsAPI);
 DWG_AEC_DECL (AECCImpIntersectionBase);
 DWG_AEC_DECL (AECCIntersectingAlignmentInfo);
 DWG_AEC_DECL (AECCImpIntersection);
@@ -832,7 +835,6 @@ DWG_AEC_DECL (AECCImpIntersectionLocationLabel);
 DWG_AEC_DECL (AECCImpLegendScheduleTable);
 DWG_AEC_DECL (AECCImpLotLine);
 DWG_AEC_DECL (AECCImpLotLineScheduleTable);
-DWG_AEC_DECL (AECCImpObj);
 DWG_AEC_DECL (AECCImpMarkerStyleBlockMap);
 DWG_AEC_DECL (AECCImpMassHaulLine_LineDesc);
 DWG_AEC_DECL (AECCImpMassHaulLine_AreaDesc);
@@ -1227,6 +1229,7 @@ static const struct aecc_classname
   { "AeccImpGraphProfilePressurePart", DWG_AEC_TYPE_AECCImpGraphProfilePressurePart },
   { "AeccImpInterference", DWG_AEC_TYPE_AECCImpInterference },
   { "AeccImpInterferenceCheck", DWG_AEC_TYPE_AECCImpInterferenceCheck },
+  { "AeccImpInternalPointsAPI", DWG_AEC_TYPE_AECCImpInternalPointsAPI },
   { "AeccImpIntersection", DWG_AEC_TYPE_AECCImpIntersection },
   { "AeccImpIntersectionBase", DWG_AEC_TYPE_AECCImpIntersectionBase },
   { "AeccImpNetwork", DWG_AEC_TYPE_AECCImpNetwork },
@@ -1846,6 +1849,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCDbInterferenceCheck);
     case DWG_AEC_TYPE_AECCDbInterferenceStyle:
       return sizeof (Dwg_AECCDbInterferenceStyle);
+    case DWG_AEC_TYPE_AECCDbInternalPointsAPI:
+      return sizeof (Dwg_AECCDbInternalPointsAPI);
     case DWG_AEC_TYPE_AECCDbIntersection:
       return sizeof (Dwg_AECCDbIntersection);
     case DWG_AEC_TYPE_AECCDbIntersectionBase:
@@ -2682,6 +2687,8 @@ aecc_sizeof (const Dwg_AEC_Type type)
       return sizeof (Dwg_AECCImpInterferenceCheck);
     case DWG_AEC_TYPE_AECCImpInternalPointGroup:
       return sizeof (Dwg_AECCImpInternalPointGroup);
+    case DWG_AEC_TYPE_AECCImpInternalPointsAPI:
+      return sizeof (Dwg_AECCImpInternalPointsAPI);
     case DWG_AEC_TYPE_AECCImpIntersection:
       return sizeof (Dwg_AECCImpIntersection);
     case DWG_AEC_TYPE_AECCImpIntersectionBase:
@@ -4328,6 +4335,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
     case DWG_AEC_TYPE_AECCDbInterferenceStyle:
       AEC_DISPATCH (AECCDbInterferenceStyle);
       break;
+    case DWG_AEC_TYPE_AECCDbInternalPointsAPI:
+      AEC_DISPATCH (AECCDbInternalPointsAPI);
+      break;
     case DWG_AEC_TYPE_AECCDbIntersection:
       AEC_DISPATCH (AECCDbIntersection);
       break;
@@ -5581,6 +5591,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
       break;
     case DWG_AEC_TYPE_AECCImpInternalPointGroup:
       AEC_DISPATCH (AECCImpInternalPointGroup);
+      break;
+    case DWG_AEC_TYPE_AECCImpInternalPointsAPI:
+      AEC_DISPATCH (AECCImpInternalPointsAPI);
       break;
     case DWG_AEC_TYPE_AECCImpIntersection:
       AEC_DISPATCH (AECCImpIntersection);
