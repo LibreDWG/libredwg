@@ -2323,6 +2323,21 @@ Dwg_AECCDbAutoFeatureLine
 @end vtable
 @end indentedblock
 
+@strong{AECC_BUILDINGSITE} @anchor{AECC_BUILDINGSITE}
+@cindex entity, AECC_BUILDINGSITE
+@vindex AECC_BUILDINGSITE
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbBuildingSite
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_CANT_BAND_LABELGROUP} @anchor{AECC_CANT_BAND_LABELGROUP}
 @cindex entity, AECC_CANT_BAND_LABELGROUP
 @vindex AECC_CANT_BAND_LABELGROUP
@@ -2349,6 +2364,36 @@ Dwg_AECCDbCantBandLabeling
 struct _dwg_object_entity*
 @item aec
 Dwg_AECCDbCantDiagram
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_CATCHMENT} @anchor{AECC_CATCHMENT}
+@cindex entity, AECC_CATCHMENT
+@vindex AECC_CATCHMENT
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbCatchmentArea
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_CATCHMENTAREA_LABEL} @anchor{AECC_CATCHMENTAREA_LABEL}
+@cindex entity, AECC_CATCHMENTAREA_LABEL
+@vindex AECC_CATCHMENTAREA_LABEL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbCatchmentAreaLabel
 
 @end vtable
 @end indentedblock
@@ -2454,6 +2499,21 @@ Dwg_AECCDbCrossingPressurePipeProfileLabel
 struct _dwg_object_entity*
 @item aec
 Dwg_AECCDbCrossingPipeProfileLabel
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_CSVGRID} @anchor{AECC_CSVGRID}
+@cindex entity, AECC_CSVGRID
+@vindex AECC_CSVGRID
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbCSVGrid
 
 @end vtable
 @end indentedblock
@@ -2589,6 +2649,21 @@ Dwg_AECCDbFittingLabel
 struct _dwg_object_entity*
 @item aec
 Dwg_AECCDbFittingProfileLabel
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_FLOWPATH_LABEL} @anchor{AECC_FLOWPATH_LABEL}
+@cindex entity, AECC_FLOWPATH_LABEL
+@vindex AECC_FLOWPATH_LABEL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbFlowSegmentLabel
 
 @end vtable
 @end indentedblock
@@ -3774,6 +3849,21 @@ Dwg_AECCDbSectionSegmentBandLabeling
 struct _dwg_object_entity*
 @item aec
 Dwg_AECCDbSectionCorridor
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP} @anchor{AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP}
+@cindex entity, AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP
+@vindex AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_entity*
+@item aec
+Dwg_AECCDbSectionCorridorPointLabeling
 
 @end vtable
 @end indentedblock
@@ -14471,6 +14561,21 @@ Dwg_AECCDbGraphBandStyleSet
 @end vtable
 @end indentedblock
 
+@strong{AECC_BUILDINGELEMENTCOL} @anchor{AECC_BUILDINGELEMENTCOL}
+@cindex object, AECC_BUILDINGELEMENTCOL
+@vindex AECC_BUILDINGELEMENTCOL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbBuildingElementCol
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_BUILDING_SITE_STYLE} @anchor{AECC_BUILDING_SITE_STYLE}
 @cindex object, AECC_BUILDING_SITE_STYLE
 @vindex AECC_BUILDING_SITE_STYLE
@@ -16466,6 +16571,21 @@ Dwg_AECCDbDispRepQuantityTakeoffAggregateTable
 @end vtable
 @end indentedblock
 
+@strong{AECC_DISP_REP_REHAB_NOTE_LABEL} @anchor{AECC_DISP_REP_REHAB_NOTE_LABEL}
+@cindex object, AECC_DISP_REP_REHAB_NOTE_LABEL
+@vindex AECC_DISP_REP_REHAB_NOTE_LABEL
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbViewRehabNoteLabel
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_DISP_REP_REHAB_WARNING_MARKER} @anchor{AECC_DISP_REP_REHAB_WARNING_MARKER}
 @cindex object, AECC_DISP_REP_REHAB_WARNING_MARKER
 @vindex AECC_DISP_REP_REHAB_WARNING_MARKER
@@ -18071,6 +18191,21 @@ Dwg_AECCDbNetworkRule
 @end vtable
 @end indentedblock
 
+@strong{AECC_NETWORK_TRUESECTION} @anchor{AECC_NETWORK_TRUESECTION}
+@cindex object, AECC_NETWORK_TRUESECTION
+@vindex AECC_NETWORK_TRUESECTION
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbTrueSectionPipeNetwork
+
+@end vtable
+@end indentedblock
+
 @strong{AECC_NOTIFICATIONINFOS} @anchor{AECC_NOTIFICATIONINFOS}
 @cindex object, AECC_NOTIFICATIONINFOS
 @vindex AECC_NOTIFICATIONINFOS
@@ -19117,6 +19252,36 @@ Dwg_AECCDbStationFormatStyle
 struct _dwg_object_object*
 @item aec
 Dwg_AECCDbStructureRules
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_STR_CATCHMENT_AREA_GROUP} @anchor{AECC_STR_CATCHMENT_AREA_GROUP}
+@cindex object, AECC_STR_CATCHMENT_AREA_GROUP
+@vindex AECC_STR_CATCHMENT_AREA_GROUP
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbCatchmentAreaGroup
+
+@end vtable
+@end indentedblock
+
+@strong{AECC_STR_CATCHMENT_AREA_GROUPS} @anchor{AECC_STR_CATCHMENT_AREA_GROUPS}
+@cindex object, AECC_STR_CATCHMENT_AREA_GROUPS
+@vindex AECC_STR_CATCHMENT_AREA_GROUPS
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_object*
+@item aec
+Dwg_AECCDbCatchmentAreaGroups
 
 @end vtable
 @end indentedblock
@@ -38973,6 +39138,162 @@ BD
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCDbBuildingElementCol} @anchor{Dwg_AECCDbBuildingElementCol}
+@vindex Dwg_AECCDbBuildingElementCol
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item unknown_18
+T
+@item unknown_58
+BD
+@item unknown_60
+BD
+@item unknown_48
+BL
+@item unknown_20
+T
+@item unknown_50
+BD
+@item unknown_28
+T
+@item unknown_30
+T
+@item num_doors
+BL
+@item doors
+Dwg_AECCDbBuildingElementCol_doors*
+@item num_floors
+BL
+@item floors
+Dwg_AECCDbBuildingElementCol_floors*
+@item num_roofs
+BL
+@item roofs
+Dwg_AECCDbBuildingElementCol_roofs*
+@item num_utility_connections
+BL
+@item utility_connections
+Dwg_AECCDbBuildingElementCol_utility_connections*
+@item unknown_e8
+RC
+@item unknown_38
+T
+@item unknown_44
+BL
+@item unknown_40
+BL
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbBuildingElementCol_doors} @anchor{Dwg_AECCDbBuildingElementCol_doors}
+@vindex Dwg_AECCDbBuildingElementCol_doors
+
+@indentedblock
+@vtable @code
+
+@item unknown_8
+T
+@item unknown_c
+T
+@item unknown_10
+T
+@item num_unknown_18
+BL
+@item unknown_18
+H*
+@item unknown_30
+B
+@item unknown_31
+B
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbBuildingElementCol_floors} @anchor{Dwg_AECCDbBuildingElementCol_floors}
+@vindex Dwg_AECCDbBuildingElementCol_floors
+
+@indentedblock
+@vtable @code
+
+@item unknown_8
+T
+@item unknown_c
+T
+@item unknown_10
+T
+@item num_unknown_18
+BL
+@item unknown_18
+H*
+@item unknown_30
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbBuildingElementCol_roofs} @anchor{Dwg_AECCDbBuildingElementCol_roofs}
+@vindex Dwg_AECCDbBuildingElementCol_roofs
+
+@indentedblock
+@vtable @code
+
+@item unknown_8
+T
+@item unknown_c
+T
+@item unknown_10
+T
+@item num_unknown_18
+BL
+@item unknown_18
+H*
+@item unknown_30
+BD
+@item unknown_38
+BD
+@item unknown_40
+T
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbBuildingElementCol_utility_connections} @anchor{Dwg_AECCDbBuildingElementCol_utility_connections}
+@vindex Dwg_AECCDbBuildingElementCol_utility_connections
+
+@indentedblock
+@vtable @code
+
+@item unknown_8
+T
+@item unknown_10
+T
+@item unknown_18
+T
+@item unknown_20
+3BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbBuildingSite} @anchor{Dwg_AECCDbBuildingSite}
+@vindex Dwg_AECCDbBuildingSite
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECDbMvBlockRef
+@item c3d_version
+BS
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCDbBuildingSiteStyle} @anchor{Dwg_AECCDbBuildingSiteStyle}
 @vindex Dwg_AECCDbBuildingSiteStyle
 
@@ -39085,6 +39406,18 @@ B
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCDbCSVGrid} @anchor{Dwg_AECCDbCSVGrid}
+@vindex Dwg_AECCDbCSVGrid
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCDbCSVViewportConfig} @anchor{Dwg_AECCDbCSVViewportConfig}
 @vindex Dwg_AECCDbCSVViewportConfig
 
@@ -39117,6 +39450,76 @@ Dwg_AECCDbProfileBandLabeling
 
 @item base
 Dwg_AECCDbEntity
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbCatchmentArea} @anchor{Dwg_AECCDbCatchmentArea}
+@vindex Dwg_AECCDbCatchmentArea
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbEntity
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbCatchmentAreaGroup} @anchor{Dwg_AECCDbCatchmentAreaGroup}
+@vindex Dwg_AECCDbCatchmentAreaGroup
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbTreeNode
+@item num_catchment_areas
+BL
+@item catchment_areas
+H*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbCatchmentAreaGroups} @anchor{Dwg_AECCDbCatchmentAreaGroups}
+@vindex Dwg_AECCDbCatchmentAreaGroups
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbTreeNode
+@item num_groups
+BL
+@item groups
+Dwg_AECCDbCatchmentAreaGroups_groups*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbCatchmentAreaGroups_groups} @anchor{Dwg_AECCDbCatchmentAreaGroups_groups}
+@vindex Dwg_AECCDbCatchmentAreaGroups_groups
+
+@indentedblock
+@vtable @code
+
+@item group_owned
+H
+@item group
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbCatchmentAreaLabel} @anchor{Dwg_AECCDbCatchmentAreaLabel}
+@vindex Dwg_AECCDbCatchmentAreaLabel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbFeatureLabel
 
 @end vtable
 @end indentedblock
@@ -40437,6 +40840,18 @@ Dwg_AECCDbPressurePartProfileLabel
 
 @item base
 Dwg_AECCDbStyle
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbFlowSegmentLabel} @anchor{Dwg_AECCDbFlowSegmentLabel}
+@vindex Dwg_AECCDbFlowSegmentLabel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbFeatureLabel
 
 @end vtable
 @end indentedblock
@@ -44731,6 +45146,18 @@ Dwg_AECCDbSection
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCDbSectionCorridorPointLabeling} @anchor{Dwg_AECCDbSectionCorridorPointLabeling}
+@vindex Dwg_AECCDbSectionCorridorPointLabeling
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbSectionLabeling
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCDbSectionCrossingLabel} @anchor{Dwg_AECCDbSectionCrossingLabel}
 @vindex Dwg_AECCDbSectionCrossingLabel
 
@@ -45721,6 +46148,60 @@ BL
 T
 @item node
 H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbTrueSectionPipeNetwork} @anchor{Dwg_AECCDbTrueSectionPipeNetwork}
+@vindex Dwg_AECCDbTrueSectionPipeNetwork
+
+@indentedblock
+@vtable @code
+
+@item c3d_version
+BS
+@item unknown_28
+H
+@item num_items
+BL
+@item items
+Dwg_AECCDbTrueSectionPipeNetwork_items*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbTrueSectionPipeNetwork_items} @anchor{Dwg_AECCDbTrueSectionPipeNetwork_items}
+@vindex Dwg_AECCDbTrueSectionPipeNetwork_items
+
+@indentedblock
+@vtable @code
+
+@item key
+H
+@item num_parts
+BL
+@item parts
+Dwg_AECCDbTrueSectionPipeNetwork_parts*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbTrueSectionPipeNetwork_parts} @anchor{Dwg_AECCDbTrueSectionPipeNetwork_parts}
+@vindex Dwg_AECCDbTrueSectionPipeNetwork_parts
+
+@indentedblock
+@vtable @code
+
+@item id
+BL
+@item num_unknown_8
+BL
+@item unknown_8
+H*
+@item num_unknown_20
+BL
+@item unknown_20
+H*
 
 @end vtable
 @end indentedblock
@@ -47155,6 +47636,20 @@ BS
 
 @strong{Dwg_AECCDbViewProfileViewDepthLabel} @anchor{Dwg_AECCDbViewProfileViewDepthLabel}
 @vindex Dwg_AECCDbViewProfileViewDepthLabel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCDbViewLabeling
+@item class_version
+BS
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbViewRehabNoteLabel} @anchor{Dwg_AECCDbViewRehabNoteLabel}
+@vindex Dwg_AECCDbViewRehabNoteLabel
 
 @indentedblock
 @vtable @code
@@ -49307,6 +49802,50 @@ BD
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCImpBuildingSite} @anchor{Dwg_AECCImpBuildingSite}
+@vindex Dwg_AECCImpBuildingSite
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECImpMvBlockRef
+@item c3d_version
+BS
+@item properties
+Dwg_AECCVariantArray
+@item has_unknown_data
+B
+@item num_unknown_data
+BL
+@item unknown_data
+Dwg_AECCImpBuildingSite_unknown_data*
+@item unknown_288
+H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpBuildingSite_unknown_data} @anchor{Dwg_AECCImpBuildingSite_unknown_data}
+@vindex Dwg_AECCImpBuildingSite_unknown_data
+
+@indentedblock
+@vtable @code
+
+@item unknown_0
+BL
+@item unknown_8
+T
+@item unknown_10
+BL
+@item unknown_14
+BL
+@item unknown_18
+H
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCImpCantBandLabeling} @anchor{Dwg_AECCImpCantBandLabeling}
 @vindex Dwg_AECCImpCantBandLabeling
 
@@ -49339,6 +49878,164 @@ BL
 BD
 @item end_station
 BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpCatchmentArea} @anchor{Dwg_AECCImpCatchmentArea}
+@vindex Dwg_AECCImpCatchmentArea
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCImpEnt
+@item unknown_198
+H
+@item unknown_180_r1
+H
+@item unknown_180
+H
+@item unknown_188
+H
+@item unused_1
+H
+@item unused_2
+H
+@item unknown_190
+H
+@item tc_type
+BL
+@item num_flow_datas
+BL
+@item flow_datas
+Dwg_AECCImpCatchmentArea_flow_datas*
+@item tc_method
+BL
+@item num_tcs
+BL
+@item tcs
+Dwg_AECCImpCatchmentArea_tcs*
+@item num_unknown_points_1
+BL
+@item unknown_points_1
+3BD*
+@item num_unknown_points_2
+BL
+@item unknown_points_2
+3BD*
+@item unknown_rc1
+RC
+@item unknown_bl
+BL
+@item unknown_bd1
+BD
+@item unknown_rc2
+RC
+@item unknown_bd2
+BD
+@item unknown_bd3
+BD
+@item unknown_bd4
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpCatchmentAreaLabel} @anchor{Dwg_AECCImpCatchmentAreaLabel}
+@vindex Dwg_AECCImpCatchmentAreaLabel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCImpFeatureLabel
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpCatchmentArea_Tc} @anchor{Dwg_AECCImpCatchmentArea_Tc}
+@vindex Dwg_AECCImpCatchmentArea_Tc
+
+@indentedblock
+@vtable @code
+
+@item type
+BL
+@item num_flow_datas
+BL
+@item flow_datas
+Dwg_AECCImpCatchmentArea_Tc_flow_datas*
+@item time_of_concentration
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpCatchmentArea_Tc_flow_datas} @anchor{Dwg_AECCImpCatchmentArea_Tc_flow_datas}
+@vindex Dwg_AECCImpCatchmentArea_Tc_flow_datas
+
+@indentedblock
+@vtable @code
+
+@item unknown_10
+BD
+@item unknown_18
+BD
+@item type
+BL
+@item sheet_20
+BD
+@item sheet_28
+BD
+@item shallow_20
+BL
+@item channel_20
+BD
+@item channel_28
+BD
+@item channel_30
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpCatchmentArea_flow_datas} @anchor{Dwg_AECCImpCatchmentArea_flow_datas}
+@vindex Dwg_AECCImpCatchmentArea_flow_datas
+
+@indentedblock
+@vtable @code
+
+@item unknown_10
+BD
+@item unknown_18
+BD
+@item type
+BL
+@item sheet_20
+BD
+@item sheet_28
+BD
+@item shallow_20
+BL
+@item channel_20
+BD
+@item channel_28
+BD
+@item channel_30
+BD
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpCatchmentArea_tcs} @anchor{Dwg_AECCImpCatchmentArea_tcs}
+@vindex Dwg_AECCImpCatchmentArea_tcs
+
+@indentedblock
+@vtable @code
+
+@item tc
+Dwg_AECCImpCatchmentArea_Tc
 
 @end vtable
 @end indentedblock
@@ -50237,6 +50934,18 @@ Dwg_AECCImpPressurePartLabel
 
 @item base
 Dwg_AECCImpPressurePartProfileLabel
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpFlowSegmentLabel} @anchor{Dwg_AECCImpFlowSegmentLabel}
+@vindex Dwg_AECCImpFlowSegmentLabel
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCImpFeatureLabel
 
 @end vtable
 @end indentedblock
@@ -54199,6 +54908,18 @@ BL
 BL
 @item unknown_298
 BL
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpSectionCorridorPointLabeling} @anchor{Dwg_AECCImpSectionCorridorPointLabeling}
+@vindex Dwg_AECCImpSectionCorridorPointLabeling
+
+@indentedblock
+@vtable @code
+
+@item base
+Dwg_AECCImpSectionLabeling
 
 @end vtable
 @end indentedblock

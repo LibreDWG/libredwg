@@ -729,8 +729,11 @@ extern "C"
   typedef struct _dwg_entity_AECC_AUTO_CORRIDOR_FEATURE_LINE		dwg_ent_aecc_auto_corridor_feature_line;
   typedef struct _dwg_entity_AECC_AUTO_FEATURE_LABELING		dwg_ent_aecc_auto_feature_labeling;
   typedef struct _dwg_entity_AECC_AUTO_FEATURE_LINE		dwg_ent_aecc_auto_feature_line;
+  typedef struct _dwg_entity_AECC_BUILDINGSITE		dwg_ent_aecc_buildingsite;
   typedef struct _dwg_entity_AECC_CANT_BAND_LABELGROUP		dwg_ent_aecc_cant_band_labelgroup;
   typedef struct _dwg_entity_AECC_CANT_DIAGRAM_VIEW		dwg_ent_aecc_cant_diagram_view;
+  typedef struct _dwg_entity_AECC_CATCHMENT		dwg_ent_aecc_catchment;
+  typedef struct _dwg_entity_AECC_CATCHMENTAREA_LABEL		dwg_ent_aecc_catchmentarea_label;
   typedef struct _dwg_entity_AECC_CIVILBASESTATE		dwg_ent_aecc_civilbasestate;
   typedef struct _dwg_entity_AECC_COGO_BAND_LABELGROUP		dwg_ent_aecc_cogo_band_labelgroup;
   typedef struct _dwg_entity_AECC_COGO_POINT		dwg_ent_aecc_cogo_point;
@@ -738,6 +741,7 @@ extern "C"
   typedef struct _dwg_entity_AECC_CORRIDOR		dwg_ent_aecc_corridor;
   typedef struct _dwg_entity_AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL		dwg_ent_aecc_crossing_pressure_pipe_profile_label;
   typedef struct _dwg_entity_AECC_CROSSING__PIPE_PROFILE_LABEL		dwg_ent_aecc_crossing__pipe_profile_label;
+  typedef struct _dwg_entity_AECC_CSVGRID		dwg_ent_aecc_csvgrid;
   typedef struct _dwg_entity_AECC_CURVE_TABLE		dwg_ent_aecc_curve_table;
   typedef struct _dwg_entity_AECC_DISTANCE_BAND_LABELGROUP		dwg_ent_aecc_distance_band_labelgroup;
   typedef struct _dwg_entity_AECC_ENTITY		dwg_ent_aecc_entity;
@@ -747,6 +751,7 @@ extern "C"
   typedef struct _dwg_entity_AECC_FITTING		dwg_ent_aecc_fitting;
   typedef struct _dwg_entity_AECC_FITTING_LABEL		dwg_ent_aecc_fitting_label;
   typedef struct _dwg_entity_AECC_FITTING_PROFILE_LABEL		dwg_ent_aecc_fitting_profile_label;
+  typedef struct _dwg_entity_AECC_FLOWPATH_LABEL		dwg_ent_aecc_flowpath_label;
   typedef struct _dwg_entity_AECC_GENERAL_NOTE_LABEL		dwg_ent_aecc_general_note_label;
   typedef struct _dwg_entity_AECC_GENERAL_SEGMENT_LABEL		dwg_ent_aecc_general_segment_label;
   typedef struct _dwg_entity_AECC_GEO		dwg_ent_aecc_geo;
@@ -826,6 +831,7 @@ extern "C"
   typedef struct _dwg_entity_AECC_SECTIONDATABAND_LABELGROUP		dwg_ent_aecc_sectiondataband_labelgroup;
   typedef struct _dwg_entity_AECC_SECTIONSEGMENTBAND_LABELGROUP		dwg_ent_aecc_sectionsegmentband_labelgroup;
   typedef struct _dwg_entity_AECC_SECTION_CORRIDOR		dwg_ent_aecc_section_corridor;
+  typedef struct _dwg_entity_AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP		dwg_ent_aecc_section_corridor_point_label_group;
   typedef struct _dwg_entity_AECC_SECTION_CROSSING_LABEL		dwg_ent_aecc_section_crossing_label;
   typedef struct _dwg_entity_AECC_SECTION_GRADEBREAK_LABEL_GROUP		dwg_ent_aecc_section_gradebreak_label_group;
   typedef struct _dwg_entity_AECC_SECTION_LABEL_GROUP		dwg_ent_aecc_section_label_group;
@@ -2043,6 +2049,7 @@ extern "C"
   typedef struct _dwg_object_AECC_ANNOTATION		dwg_obj_aecc_annotation;
   typedef struct _dwg_object_AECC_BAND_STYLE		dwg_obj_aecc_band_style;
   typedef struct _dwg_object_AECC_BAND_STYLE_SET		dwg_obj_aecc_band_style_set;
+  typedef struct _dwg_object_AECC_BUILDINGELEMENTCOL		dwg_obj_aecc_buildingelementcol;
   typedef struct _dwg_object_AECC_CIVIL_VIEWPORT_CONFIG		dwg_obj_aecc_civil_viewport_config;
   typedef struct _dwg_object_AECC_CONTOUR_STYLE		dwg_obj_aecc_contour_style;
   typedef struct _dwg_object_AECC_CSV_VIEWPORT_CONFIG		dwg_obj_aecc_csv_viewport_config;
@@ -2061,6 +2068,7 @@ extern "C"
   typedef struct _dwg_object_AECC_DISP_REP_CURVE_TABLE		dwg_obj_aecc_disp_rep_curve_table;
   typedef struct _dwg_object_AECC_DISP_REP_LINE_TABLE		dwg_obj_aecc_disp_rep_line_table;
   typedef struct _dwg_object_AECC_DISP_REP_PRESSURE_PART_CSV		dwg_obj_aecc_disp_rep_pressure_part_csv;
+  typedef struct _dwg_object_AECC_DISP_REP_REHAB_NOTE_LABEL		dwg_obj_aecc_disp_rep_rehab_note_label;
   typedef struct _dwg_object_AECC_DISP_REP_SURFACE		dwg_obj_aecc_disp_rep_surface;
   typedef struct _dwg_object_AECC_ENTITYCIRCLEINFOS		dwg_obj_aecc_entitycircleinfos;
   typedef struct _dwg_object_AECC_ENTITYEXTENDPARAM		dwg_obj_aecc_entityextendparam;
@@ -2083,6 +2091,7 @@ extern "C"
   typedef struct _dwg_object_AECC_NETWORK_PART_DEF		dwg_obj_aecc_network_part_def;
   typedef struct _dwg_object_AECC_NETWORK_PART_RULES		dwg_obj_aecc_network_part_rules;
   typedef struct _dwg_object_AECC_NETWORK_PIPE_RUNS		dwg_obj_aecc_network_pipe_runs;
+  typedef struct _dwg_object_AECC_NETWORK_TRUESECTION		dwg_obj_aecc_network_truesection;
   typedef struct _dwg_object_AECC_NOTIFICATIONINFOS		dwg_obj_aecc_notificationinfos;
   typedef struct _dwg_object_AECC_OBJECT		dwg_obj_aecc_object;
   typedef struct _dwg_object_AECC_PIPE_STYLE_BASE		dwg_obj_aecc_pipe_style_base;
@@ -2108,6 +2117,8 @@ extern "C"
   typedef struct _dwg_object_AECC_REFERENCED_TEMPLATE_RECORD_LIST		dwg_obj_aecc_referenced_template_record_list;
   typedef struct _dwg_object_AECC_REGION_PERSISTENT_REACTOR		dwg_obj_aecc_region_persistent_reactor;
   typedef struct _dwg_object_AECC_SECTION_VIEW_BAND_STYLE		dwg_obj_aecc_section_view_band_style;
+  typedef struct _dwg_object_AECC_STR_CATCHMENT_AREA_GROUP		dwg_obj_aecc_str_catchment_area_group;
+  typedef struct _dwg_object_AECC_STR_CATCHMENT_AREA_GROUPS		dwg_obj_aecc_str_catchment_area_groups;
   typedef struct _dwg_object_AECC_STYLE		dwg_obj_aecc_style;
   typedef struct _dwg_object_AECC_SUBASSEMBLY_STYLE		dwg_obj_aecc_subassembly_style;
   typedef struct _dwg_object_AECC_TREE_NODE_CLONE_HELPER		dwg_obj_aecc_tree_node_clone_helper;
@@ -2334,18 +2345,7 @@ extern "C"
 //  typedef struct _dwg_object_AECC_ASSOC_DEPENDENCY_BODY		dwg_obj_aecc_assoc_dependency_body;
 //  typedef struct _dwg_object_AECC_ASSOC_INTERSECTION_ACTION_BODY		dwg_obj_aecc_assoc_intersection_action_body;
 //  typedef struct _dwg_object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY		dwg_obj_aecc_assoc_pvilocking_alignaligninter_action_body;
-//  typedef struct _dwg_object_AECC_BUILDINGELEMENTCOL		dwg_obj_aecc_buildingelementcol;
-//  typedef struct _dwg_object_AECC_BUILDINGSITE		dwg_obj_aecc_buildingsite;
-//  typedef struct _dwg_object_AECC_CATCHMENT		dwg_obj_aecc_catchment;
-//  typedef struct _dwg_object_AECC_CATCHMENTAREA_LABEL		dwg_obj_aecc_catchmentarea_label;
-//  typedef struct _dwg_object_AECC_CSVGRID		dwg_obj_aecc_csvgrid;
-//  typedef struct _dwg_object_AECC_DISP_REP_REHAB_NOTE_LABEL		dwg_obj_aecc_disp_rep_rehab_note_label;
-//  typedef struct _dwg_object_AECC_FLOWPATH_LABEL		dwg_obj_aecc_flowpath_label;
 //  typedef struct _dwg_object_AECC_INTERNAL_POINTS_API		dwg_obj_aecc_internal_points_api;
-//  typedef struct _dwg_object_AECC_NETWORK_TRUESECTION		dwg_obj_aecc_network_truesection;
-//  typedef struct _dwg_object_AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP		dwg_obj_aecc_section_corridor_point_label_group;
-//  typedef struct _dwg_object_AECC_STR_CATCHMENT_AREA_GROUP		dwg_obj_aecc_str_catchment_area_group;
-//  typedef struct _dwg_object_AECC_STR_CATCHMENT_AREA_GROUPS		dwg_obj_aecc_str_catchment_area_groups;
 //  typedef struct _dwg_object_AECIDBCOLOR		dwg_obj_aecidbcolor;
 //  typedef struct _dwg_object_AECIDBCOLORMAP		dwg_obj_aecidbcolormap;
 //  typedef struct _dwg_object_AECIDBEMBEDDEDIMAGEDATA		dwg_obj_aecidbembeddedimagedata;
@@ -2606,8 +2606,11 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_aecc_auto_corridor_feature_line, AECC_AUTO_CORRIDOR_FEATURE_LINE);
     dwg_get_OBJECT_DECL (ent_aecc_auto_feature_labeling, AECC_AUTO_FEATURE_LABELING);
     dwg_get_OBJECT_DECL (ent_aecc_auto_feature_line, AECC_AUTO_FEATURE_LINE);
+    dwg_get_OBJECT_DECL (ent_aecc_buildingsite, AECC_BUILDINGSITE);
     dwg_get_OBJECT_DECL (ent_aecc_cant_band_labelgroup, AECC_CANT_BAND_LABELGROUP);
     dwg_get_OBJECT_DECL (ent_aecc_cant_diagram_view, AECC_CANT_DIAGRAM_VIEW);
+    dwg_get_OBJECT_DECL (ent_aecc_catchment, AECC_CATCHMENT);
+    dwg_get_OBJECT_DECL (ent_aecc_catchmentarea_label, AECC_CATCHMENTAREA_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_civilbasestate, AECC_CIVILBASESTATE);
     dwg_get_OBJECT_DECL (ent_aecc_cogo_band_labelgroup, AECC_COGO_BAND_LABELGROUP);
     dwg_get_OBJECT_DECL (ent_aecc_cogo_point, AECC_COGO_POINT);
@@ -2615,6 +2618,7 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_aecc_corridor, AECC_CORRIDOR);
     dwg_get_OBJECT_DECL (ent_aecc_crossing_pressure_pipe_profile_label, AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_crossing__pipe_profile_label, AECC_CROSSING__PIPE_PROFILE_LABEL);
+    dwg_get_OBJECT_DECL (ent_aecc_csvgrid, AECC_CSVGRID);
     dwg_get_OBJECT_DECL (ent_aecc_curve_table, AECC_CURVE_TABLE);
     dwg_get_OBJECT_DECL (ent_aecc_distance_band_labelgroup, AECC_DISTANCE_BAND_LABELGROUP);
     dwg_get_OBJECT_DECL (ent_aecc_entity, AECC_ENTITY);
@@ -2624,6 +2628,7 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_aecc_fitting, AECC_FITTING);
     dwg_get_OBJECT_DECL (ent_aecc_fitting_label, AECC_FITTING_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_fitting_profile_label, AECC_FITTING_PROFILE_LABEL);
+    dwg_get_OBJECT_DECL (ent_aecc_flowpath_label, AECC_FLOWPATH_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_general_note_label, AECC_GENERAL_NOTE_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_general_segment_label, AECC_GENERAL_SEGMENT_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_geo, AECC_GEO);
@@ -2703,6 +2708,7 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_aecc_sectiondataband_labelgroup, AECC_SECTIONDATABAND_LABELGROUP);
     dwg_get_OBJECT_DECL (ent_aecc_sectionsegmentband_labelgroup, AECC_SECTIONSEGMENTBAND_LABELGROUP);
     dwg_get_OBJECT_DECL (ent_aecc_section_corridor, AECC_SECTION_CORRIDOR);
+    dwg_get_OBJECT_DECL (ent_aecc_section_corridor_point_label_group, AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP);
     dwg_get_OBJECT_DECL (ent_aecc_section_crossing_label, AECC_SECTION_CROSSING_LABEL);
     dwg_get_OBJECT_DECL (ent_aecc_section_gradebreak_label_group, AECC_SECTION_GRADEBREAK_LABEL_GROUP);
     dwg_get_OBJECT_DECL (ent_aecc_section_label_group, AECC_SECTION_LABEL_GROUP);
@@ -3922,6 +3928,7 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_aecc_annotation, AECC_ANNOTATION);
     dwg_get_OBJECT_DECL (obj_aecc_band_style, AECC_BAND_STYLE);
     dwg_get_OBJECT_DECL (obj_aecc_band_style_set, AECC_BAND_STYLE_SET);
+    dwg_get_OBJECT_DECL (obj_aecc_buildingelementcol, AECC_BUILDINGELEMENTCOL);
     dwg_get_OBJECT_DECL (obj_aecc_civil_viewport_config, AECC_CIVIL_VIEWPORT_CONFIG);
     dwg_get_OBJECT_DECL (obj_aecc_contour_style, AECC_CONTOUR_STYLE);
     dwg_get_OBJECT_DECL (obj_aecc_csv_viewport_config, AECC_CSV_VIEWPORT_CONFIG);
@@ -3940,6 +3947,7 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_aecc_disp_rep_curve_table, AECC_DISP_REP_CURVE_TABLE);
     dwg_get_OBJECT_DECL (obj_aecc_disp_rep_line_table, AECC_DISP_REP_LINE_TABLE);
     dwg_get_OBJECT_DECL (obj_aecc_disp_rep_pressure_part_csv, AECC_DISP_REP_PRESSURE_PART_CSV);
+    dwg_get_OBJECT_DECL (obj_aecc_disp_rep_rehab_note_label, AECC_DISP_REP_REHAB_NOTE_LABEL);
     dwg_get_OBJECT_DECL (obj_aecc_disp_rep_surface, AECC_DISP_REP_SURFACE);
     dwg_get_OBJECT_DECL (obj_aecc_entitycircleinfos, AECC_ENTITYCIRCLEINFOS);
     dwg_get_OBJECT_DECL (obj_aecc_entityextendparam, AECC_ENTITYEXTENDPARAM);
@@ -3962,6 +3970,7 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_aecc_network_part_def, AECC_NETWORK_PART_DEF);
     dwg_get_OBJECT_DECL (obj_aecc_network_part_rules, AECC_NETWORK_PART_RULES);
     dwg_get_OBJECT_DECL (obj_aecc_network_pipe_runs, AECC_NETWORK_PIPE_RUNS);
+    dwg_get_OBJECT_DECL (obj_aecc_network_truesection, AECC_NETWORK_TRUESECTION);
     dwg_get_OBJECT_DECL (obj_aecc_notificationinfos, AECC_NOTIFICATIONINFOS);
     dwg_get_OBJECT_DECL (obj_aecc_object, AECC_OBJECT);
     dwg_get_OBJECT_DECL (obj_aecc_pipe_style_base, AECC_PIPE_STYLE_BASE);
@@ -3987,6 +3996,8 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_aecc_referenced_template_record_list, AECC_REFERENCED_TEMPLATE_RECORD_LIST);
     dwg_get_OBJECT_DECL (obj_aecc_region_persistent_reactor, AECC_REGION_PERSISTENT_REACTOR);
     dwg_get_OBJECT_DECL (obj_aecc_section_view_band_style, AECC_SECTION_VIEW_BAND_STYLE);
+    dwg_get_OBJECT_DECL (obj_aecc_str_catchment_area_group, AECC_STR_CATCHMENT_AREA_GROUP);
+    dwg_get_OBJECT_DECL (obj_aecc_str_catchment_area_groups, AECC_STR_CATCHMENT_AREA_GROUPS);
     dwg_get_OBJECT_DECL (obj_aecc_style, AECC_STYLE);
     dwg_get_OBJECT_DECL (obj_aecc_subassembly_style, AECC_SUBASSEMBLY_STYLE);
     dwg_get_OBJECT_DECL (obj_aecc_tree_node_clone_helper, AECC_TREE_NODE_CLONE_HELPER);
@@ -4213,18 +4224,7 @@ extern "C"
 //     dwg_get_OBJECT_DECL (obj_aecc_assoc_dependency_body, AECC_ASSOC_DEPENDENCY_BODY);
 //     dwg_get_OBJECT_DECL (obj_aecc_assoc_intersection_action_body, AECC_ASSOC_INTERSECTION_ACTION_BODY);
 //     dwg_get_OBJECT_DECL (obj_aecc_assoc_pvilocking_alignaligninter_action_body, AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY);
-//     dwg_get_OBJECT_DECL (obj_aecc_buildingelementcol, AECC_BUILDINGELEMENTCOL);
-//     dwg_get_OBJECT_DECL (obj_aecc_buildingsite, AECC_BUILDINGSITE);
-//     dwg_get_OBJECT_DECL (obj_aecc_catchment, AECC_CATCHMENT);
-//     dwg_get_OBJECT_DECL (obj_aecc_catchmentarea_label, AECC_CATCHMENTAREA_LABEL);
-//     dwg_get_OBJECT_DECL (obj_aecc_csvgrid, AECC_CSVGRID);
-//     dwg_get_OBJECT_DECL (obj_aecc_disp_rep_rehab_note_label, AECC_DISP_REP_REHAB_NOTE_LABEL);
-//     dwg_get_OBJECT_DECL (obj_aecc_flowpath_label, AECC_FLOWPATH_LABEL);
 //     dwg_get_OBJECT_DECL (obj_aecc_internal_points_api, AECC_INTERNAL_POINTS_API);
-//     dwg_get_OBJECT_DECL (obj_aecc_network_truesection, AECC_NETWORK_TRUESECTION);
-//     dwg_get_OBJECT_DECL (obj_aecc_section_corridor_point_label_group, AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP);
-//     dwg_get_OBJECT_DECL (obj_aecc_str_catchment_area_group, AECC_STR_CATCHMENT_AREA_GROUP);
-//     dwg_get_OBJECT_DECL (obj_aecc_str_catchment_area_groups, AECC_STR_CATCHMENT_AREA_GROUPS);
 //     dwg_get_OBJECT_DECL (obj_aecidbcolor, AECIDBCOLOR);
 //     dwg_get_OBJECT_DECL (obj_aecidbcolormap, AECIDBCOLORMAP);
 //     dwg_get_OBJECT_DECL (obj_aecidbembeddedimagedata, AECIDBEMBEDDEDIMAGEDATA);
@@ -4495,8 +4495,11 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AECC_AUTO_CORRIDOR_FEATURE_LINE);
   DWG_GETALL_ENTITY_DECL (AECC_AUTO_FEATURE_LABELING);
   DWG_GETALL_ENTITY_DECL (AECC_AUTO_FEATURE_LINE);
+  DWG_GETALL_ENTITY_DECL (AECC_BUILDINGSITE);
   DWG_GETALL_ENTITY_DECL (AECC_CANT_BAND_LABELGROUP);
   DWG_GETALL_ENTITY_DECL (AECC_CANT_DIAGRAM_VIEW);
+  DWG_GETALL_ENTITY_DECL (AECC_CATCHMENT);
+  DWG_GETALL_ENTITY_DECL (AECC_CATCHMENTAREA_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_CIVILBASESTATE);
   DWG_GETALL_ENTITY_DECL (AECC_COGO_BAND_LABELGROUP);
   DWG_GETALL_ENTITY_DECL (AECC_COGO_POINT);
@@ -4504,6 +4507,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AECC_CORRIDOR);
   DWG_GETALL_ENTITY_DECL (AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_CROSSING__PIPE_PROFILE_LABEL);
+  DWG_GETALL_ENTITY_DECL (AECC_CSVGRID);
   DWG_GETALL_ENTITY_DECL (AECC_CURVE_TABLE);
   DWG_GETALL_ENTITY_DECL (AECC_DISTANCE_BAND_LABELGROUP);
   DWG_GETALL_ENTITY_DECL (AECC_ENTITY);
@@ -4513,6 +4517,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AECC_FITTING);
   DWG_GETALL_ENTITY_DECL (AECC_FITTING_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_FITTING_PROFILE_LABEL);
+  DWG_GETALL_ENTITY_DECL (AECC_FLOWPATH_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_GENERAL_NOTE_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_GENERAL_SEGMENT_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_GEO);
@@ -4592,6 +4597,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AECC_SECTIONDATABAND_LABELGROUP);
   DWG_GETALL_ENTITY_DECL (AECC_SECTIONSEGMENTBAND_LABELGROUP);
   DWG_GETALL_ENTITY_DECL (AECC_SECTION_CORRIDOR);
+  DWG_GETALL_ENTITY_DECL (AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP);
   DWG_GETALL_ENTITY_DECL (AECC_SECTION_CROSSING_LABEL);
   DWG_GETALL_ENTITY_DECL (AECC_SECTION_GRADEBREAK_LABEL_GROUP);
   DWG_GETALL_ENTITY_DECL (AECC_SECTION_LABEL_GROUP);
@@ -5820,6 +5826,7 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (AECC_ANNOTATION);
     DWG_GETALL_OBJECT_DECL (AECC_BAND_STYLE);
     DWG_GETALL_OBJECT_DECL (AECC_BAND_STYLE_SET);
+    DWG_GETALL_OBJECT_DECL (AECC_BUILDINGELEMENTCOL);
     DWG_GETALL_OBJECT_DECL (AECC_CIVIL_VIEWPORT_CONFIG);
     DWG_GETALL_OBJECT_DECL (AECC_CONTOUR_STYLE);
     DWG_GETALL_OBJECT_DECL (AECC_CSV_VIEWPORT_CONFIG);
@@ -5838,6 +5845,7 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (AECC_DISP_REP_CURVE_TABLE);
     DWG_GETALL_OBJECT_DECL (AECC_DISP_REP_LINE_TABLE);
     DWG_GETALL_OBJECT_DECL (AECC_DISP_REP_PRESSURE_PART_CSV);
+    DWG_GETALL_OBJECT_DECL (AECC_DISP_REP_REHAB_NOTE_LABEL);
     DWG_GETALL_OBJECT_DECL (AECC_DISP_REP_SURFACE);
     DWG_GETALL_OBJECT_DECL (AECC_ENTITYCIRCLEINFOS);
     DWG_GETALL_OBJECT_DECL (AECC_ENTITYEXTENDPARAM);
@@ -5860,6 +5868,7 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (AECC_NETWORK_PART_DEF);
     DWG_GETALL_OBJECT_DECL (AECC_NETWORK_PART_RULES);
     DWG_GETALL_OBJECT_DECL (AECC_NETWORK_PIPE_RUNS);
+    DWG_GETALL_OBJECT_DECL (AECC_NETWORK_TRUESECTION);
     DWG_GETALL_OBJECT_DECL (AECC_NOTIFICATIONINFOS);
     DWG_GETALL_OBJECT_DECL (AECC_OBJECT);
     DWG_GETALL_OBJECT_DECL (AECC_PIPE_STYLE_BASE);
@@ -5885,6 +5894,8 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (AECC_REFERENCED_TEMPLATE_RECORD_LIST);
     DWG_GETALL_OBJECT_DECL (AECC_REGION_PERSISTENT_REACTOR);
     DWG_GETALL_OBJECT_DECL (AECC_SECTION_VIEW_BAND_STYLE);
+    DWG_GETALL_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUP);
+    DWG_GETALL_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUPS);
     DWG_GETALL_OBJECT_DECL (AECC_STYLE);
     DWG_GETALL_OBJECT_DECL (AECC_SUBASSEMBLY_STYLE);
     DWG_GETALL_OBJECT_DECL (AECC_TREE_NODE_CLONE_HELPER);
@@ -6111,18 +6122,7 @@ extern "C"
 //  DWG_GETALL_OBJECT_DECL (AECC_ASSOC_DEPENDENCY_BODY);
 //  DWG_GETALL_OBJECT_DECL (AECC_ASSOC_INTERSECTION_ACTION_BODY);
 //  DWG_GETALL_OBJECT_DECL (AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY);
-//  DWG_GETALL_OBJECT_DECL (AECC_BUILDINGELEMENTCOL);
-//  DWG_GETALL_OBJECT_DECL (AECC_BUILDINGSITE);
-//  DWG_GETALL_OBJECT_DECL (AECC_CATCHMENT);
-//  DWG_GETALL_OBJECT_DECL (AECC_CATCHMENTAREA_LABEL);
-//  DWG_GETALL_OBJECT_DECL (AECC_CSVGRID);
-//  DWG_GETALL_OBJECT_DECL (AECC_DISP_REP_REHAB_NOTE_LABEL);
-//  DWG_GETALL_OBJECT_DECL (AECC_FLOWPATH_LABEL);
 //  DWG_GETALL_OBJECT_DECL (AECC_INTERNAL_POINTS_API);
-//  DWG_GETALL_OBJECT_DECL (AECC_NETWORK_TRUESECTION);
-//  DWG_GETALL_OBJECT_DECL (AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP);
-//  DWG_GETALL_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUP);
-//  DWG_GETALL_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUPS);
 //  DWG_GETALL_OBJECT_DECL (AECIDBCOLOR);
 //  DWG_GETALL_OBJECT_DECL (AECIDBCOLORMAP);
 //  DWG_GETALL_OBJECT_DECL (AECIDBEMBEDDEDIMAGEDATA);
@@ -6399,8 +6399,11 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_AUTO_CORRIDOR_FEATURE_LINE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_AUTO_FEATURE_LABELING);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_AUTO_FEATURE_LINE);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_BUILDINGSITE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CANT_BAND_LABELGROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CANT_DIAGRAM_VIEW);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CATCHMENT);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CATCHMENTAREA_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CIVILBASESTATE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_COGO_BAND_LABELGROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_COGO_POINT);
@@ -6408,6 +6411,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CORRIDOR);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CROSSING_PRESSURE_PIPE_PROFILE_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CROSSING__PIPE_PROFILE_LABEL);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CSVGRID);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_CURVE_TABLE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_DISTANCE_BAND_LABELGROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_ENTITY);
@@ -6417,6 +6421,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_FITTING);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_FITTING_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_FITTING_PROFILE_LABEL);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_FLOWPATH_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_GENERAL_NOTE_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_GENERAL_SEGMENT_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_GEO);
@@ -6496,6 +6501,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTIONDATABAND_LABELGROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTIONSEGMENTBAND_LABELGROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTION_CORRIDOR);
+    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTION_CROSSING_LABEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTION_GRADEBREAK_LABEL_GROUP);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AECC_SECTION_LABEL_GROUP);
@@ -7724,6 +7730,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ANNOTATION);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_BAND_STYLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_BAND_STYLE_SET);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_BUILDINGELEMENTCOL);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_CIVIL_VIEWPORT_CONFIG);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_CONTOUR_STYLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_CSV_VIEWPORT_CONFIG);
@@ -7742,6 +7749,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_DISP_REP_CURVE_TABLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_DISP_REP_LINE_TABLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_DISP_REP_PRESSURE_PART_CSV);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_DISP_REP_REHAB_NOTE_LABEL);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_DISP_REP_SURFACE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ENTITYCIRCLEINFOS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ENTITYEXTENDPARAM);
@@ -7764,6 +7772,7 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_NETWORK_PART_DEF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_NETWORK_PART_RULES);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_NETWORK_PIPE_RUNS);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_NETWORK_TRUESECTION);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_NOTIFICATIONINFOS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_OBJECT);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_PIPE_STYLE_BASE);
@@ -7789,6 +7798,8 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_REFERENCED_TEMPLATE_RECORD_LIST);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_REGION_PERSISTENT_REACTOR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_SECTION_VIEW_BAND_STYLE);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUP);
+    CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUPS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_STYLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_SUBASSEMBLY_STYLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_TREE_NODE_CLONE_HELPER);
@@ -8015,18 +8026,7 @@ extern "C"
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ASSOC_DEPENDENCY_BODY);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ASSOC_INTERSECTION_ACTION_BODY);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_BUILDINGELEMENTCOL);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_BUILDINGSITE);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_CATCHMENT);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_CATCHMENTAREA_LABEL);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_CSVGRID);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_DISP_REP_REHAB_NOTE_LABEL);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_FLOWPATH_LABEL);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_INTERNAL_POINTS_API);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_NETWORK_TRUESECTION);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_SECTION_CORRIDOR_POINT_LABEL_GROUP);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUP);
-  //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_STR_CATCHMENT_AREA_GROUPS);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBCOLOR);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBCOLORMAP);
   //  CAST_DWG_OBJECT_TO_OBJECT_DECL (AECIDBEMBEDDEDIMAGEDATA);
