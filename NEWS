@@ -81,6 +81,8 @@ Major features:
     All r2007 tables with text failed to decode their strings.
   * TABLEGEOMETRY with empty cells, and LWPOLYLINE with widths of 0.0
     failed with a too strict count check.
+  * DIMASSOC: a reference with osnap_type 0 and xrefs has the main subent
+    type, gsmarker and xrefpaths, as ODA writes them in DXF.
 
 API breaking changes:
   * Changed field names and types of the promoted classes:

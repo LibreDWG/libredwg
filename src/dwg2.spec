@@ -4196,9 +4196,9 @@ DWG_OBJECT (DIMASSOC)
       SUB_FIELD_BS (ref[rcount1], num_xrefs, 0);
       SUB_HANDLE_VECTOR (ref[rcount1], xrefs, num_xrefs, 4, 331);
 
-      /* An _End last-point reference without any xrefs has no main subent. */
-      if (FIELD_VALUE (ref[rcount1].osnap_type) != 0
-          && FIELD_VALUE (ref[rcount1].num_xrefs) > 0)
+      /* A reference without any xrefs, as an _End last-point reference, has
+         no main subent. An osnap_type 0 (none) with xrefs has one. */
+      if (FIELD_VALUE (ref[rcount1].num_xrefs) > 0)
         {
           SUB_FIELD_BS (ref[rcount1], main_subent_type, 73);
           SUB_FIELD_BL (ref[rcount1], main_gsmarker, 91);
