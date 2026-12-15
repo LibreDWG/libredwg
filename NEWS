@@ -83,6 +83,8 @@ Major features:
     failed with a too strict count check.
   * DIMASSOC: a reference with osnap_type 0 and xrefs has the main subent
     type, gsmarker and xrefpaths, as ODA writes them in DXF.
+  * MATERIAL: the procedural wood texture has the new radial_noise,
+    axial_noise and grain_thickness (DXF 462-464) after its colors.
 
 API breaking changes:
   * Changed field names and types of the promoted classes:

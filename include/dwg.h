@@ -6569,6 +6569,9 @@ typedef struct _dwg_MATERIAL_mapper
                                          4: w/ current block transform */
   /* marble, wood and procedural modes */
   BITCODE_BS texturemode;
+  BITCODE_BD radial_noise;    /*!< DXF 462  wood */
+  BITCODE_BD axial_noise;     /*!< DXF 463  wood */
+  BITCODE_BD grain_thickness; /*!< DXF 464  wood */
 } Dwg_MATERIAL_mapper;
 
 typedef struct _dwg_MATERIAL_gentexture

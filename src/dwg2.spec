@@ -3076,6 +3076,9 @@ DWG_SUBCLASS_DECL (MATERIAL, Texture_diffusemap);
         /* woodtexture */                                                     \
         MAT_COLOR (map.color1, 278, 460, 95);                                 \
         MAT_COLOR (map.color2, 279, 461, 96);                                 \
+        FIELD_BD (map.radial_noise, 462);                                     \
+        FIELD_BD (map.axial_noise, 463);                                      \
+        FIELD_BD (map.grain_thickness, 464);                                  \
       }                                                                       \
     else if (FIELD_VALUE (map.texturemode) == 1)                              \
       {                                                                       \
