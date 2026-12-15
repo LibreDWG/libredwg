@@ -2099,7 +2099,8 @@ DWG_OBJECT_END
     int dxf;                                                                  \
     SUB_FIELD_BSd (value, code, 70);                                          \
     dxf = FIELD_VALUE (value.code);                                           \
-    if (dxf)                                                                  \
+    /* -9999 is the null variant, without a value */                          \
+    if (dxf && (BITCODE_BSd)dxf != -9999)                                     \
       switch (dwg_resbuf_value_type (dxf))                                    \
         {                                                                     \
         case DWG_VT_REAL:                                                     \
@@ -2130,7 +2131,7 @@ DWG_OBJECT_END
           LOG_ERROR ("Invalid EvalVariant.value.type %d", _obj->value.code);  \
           break;                                                              \
         }                                                                     \
-    else /* dxf */                                                            \
+    else if (!dxf)                                                            \
       {                                                                       \
         DXF { VALUE_TFF ("AcDbEvalVariant NULL = -9999", 309) }               \
       }                                                                       \

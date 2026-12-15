@@ -85,6 +85,8 @@ Major features:
     type, gsmarker and xrefpaths, as ODA writes them in DXF.
   * MATERIAL: the procedural wood texture has the new radial_noise,
     axial_noise and grain_thickness (DXF 462-464) after its colors.
+  * BLOCKUSERPARAMETER and other EvalVariant values: the null variant
+    (code -9999) has no value, it read a handle.
 
 API breaking changes:
   * Changed field names and types of the promoted classes:
