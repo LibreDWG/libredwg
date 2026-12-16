@@ -21745,16 +21745,22 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                && (num_f = find_numfield (fields, f->name))
                                && f->dxf == pair->code)
                         {
-                          BITCODE_BD *vals;
+                          BITCODE_BD *vals = NULL;
                           long size = get_numfield_value (_obj, num_f);
-                          if (!size)
+                          if (size <= 0 || size > 0x100000)
                             {
                               LOG_TRACE ("Ignore empty %s.%s VECTOR [%s %d]",
                                          name, f->name, f->type, pair->code);
                               goto next_pair;
                             }
-                          if (j == 0)
+                          dwg_dynapi_entity_value (_obj, obj->name, f->name,
+                                                   &vals, NULL);
+                          if (!vals)
                             {
+                              // j is shared by all vectors of the object:
+                              // after a vector of one value, or an
+                              // incomplete one, it was not reset.
+                              j = 0;
                               vals = (BITCODE_BD *)xcalloc (
                                   size, sizeof (BITCODE_BD));
                               if (!vals)
@@ -21762,24 +21768,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                   dxf_free_pair (pair);
                                   goto fail;
                                 }
-                              vals[0] = pair->value.d;
                               dwg_dynapi_entity_set_value (_obj, obj->name,
                                                            f->name, &vals, 0);
-                              LOG_TRACE ("%s.%s[0] = %f [%s %d]\n", name,
-                                         f->name, pair->value.d, f->type,
-                                         pair->code);
-                              j++;
                             }
-                          else if (j < size)
+                          if (j < size)
                             {
-                              dwg_dynapi_entity_value (_obj, obj->name,
-                                                       f->name, &vals, NULL);
                               vals[j] = pair->value.d;
                               LOG_TRACE ("%s.%s[%d] = %f [%s %d]\n", name,
                                          f->name, j, pair->value.d, f->type,
                                          pair->code);
-                              j++;
-                              if (j == size)
+                              if (++j == size)
                                 j = 0; // restart for the next BD* vector
                             }
                           else if (j > size)
