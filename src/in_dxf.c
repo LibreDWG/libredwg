@@ -18027,12 +18027,12 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 }
               else if ((sun_n90 - 1) / 2 < o->num_dates)
                 {
-                  BITCODE_BL i = (sun_n90 - 1) / 2;
+                  BITCODE_BL di = (sun_n90 - 1) / 2;
                   if (sun_n90 % 2)
-                    o->dates[i].julian_day = pair->value.u;
+                    o->dates[di].julian_day = pair->value.u;
                   else
-                    o->dates[i].msecs = pair->value.u;
-                  LOG_TRACE ("%s.dates[%u].%s = %u [BL 90]\n", obj->name, i,
+                    o->dates[di].msecs = pair->value.u;
+                  LOG_TRACE ("%s.dates[%u].%s = %u [BL 90]\n", obj->name, di,
                              sun_n90 % 2 ? "julian_day" : "msecs",
                              pair->value.u);
                 }
