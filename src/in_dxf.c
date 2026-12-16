@@ -16546,7 +16546,8 @@ dxf_set_context_70 (Dwg_Object *restrict obj, Dxf_Pair *restrict pair)
    Returns 1 if consumed.
  */
 static int
-dxf_set_mtextattr_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
+dxf_set_mtextattr_context (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                           Dxf_Pair *restrict pair,
                            const char *restrict subclass,
                            BITCODE_BL *restrict column_idx)
 {
@@ -16601,6 +16602,20 @@ dxf_set_mtextattr_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
       c->column_type = pair->value.l;
       break;
     case 72:
+      if (c->column_heights || c->num_column_heights)
+        {
+          // the heights are allocated at the first 46 by this count, so a
+          // later 72 would let the 46 values write past them
+          LOG_ERROR ("%s.context.num_column_heights already set to %u",
+                     obj->name, (unsigned)c->num_column_heights);
+          break;
+        }
+      if (pair->value.l < 0 || !dxf_count_ok (dat, pair->value.l))
+        {
+          LOG_ERROR ("Invalid %s.context.num_column_heights %ld", obj->name,
+                     pair->value.l);
+          break;
+        }
       c->num_column_heights = pair->value.l;
       break;
     case 44:
@@ -16618,8 +16633,13 @@ dxf_set_mtextattr_context (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
     case 46:
       // the 72 count precedes the 46 column heights
       if (c->num_column_heights > 0 && !c->column_heights)
-        c->column_heights = (BITCODE_BD *)xcalloc (c->num_column_heights,
-                                                   sizeof (BITCODE_BD));
+        {
+          c->column_heights = (BITCODE_BD *)xcalloc (c->num_column_heights,
+                                                     sizeof (BITCODE_BD));
+          if (!c->column_heights)
+            // reset the count the heights cannot be allocated for
+            c->num_column_heights = 0;
+        }
       if (c->column_heights && *column_idx < c->num_column_heights)
         c->column_heights[(*column_idx)++] = pair->value.d;
       break;
@@ -18029,7 +18049,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       // the context data of the embedded MTEXT, after its 101
       if (in_embedobj
           && obj->fixedtype == DWG_TYPE_MTEXTATTRIBUTEOBJECTCONTEXTDATA
-          && dxf_set_mtextattr_context (obj, pair, subclass, &column_idx))
+          && dxf_set_mtextattr_context (obj, dat, pair, subclass, &column_idx))
         goto next_pair;
       // start_switch:
       switch (pair->code)
