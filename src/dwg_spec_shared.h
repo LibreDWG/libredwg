@@ -1221,13 +1221,21 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
           VALUE_TFF ("Continuous", 6);                                        \
         }                                                                     \
       if ((_obj->mtext.color.raw & 0x1ff) != 256)                             \
-        VALUE_BS (_obj->mtext.color.raw & 0x1ff, 62);                         \
+        {                                                                     \
+          VALUE_BS (_obj->mtext.color.raw & 0x1ff, 62);                       \
+        }                                                                     \
       if (_obj->mtext.linewt != 29)                                           \
-        VALUE_BSd (dxf_cvt_lweight (_obj->mtext.linewt), 370);                \
+        {                                                                     \
+          VALUE_BSd (dxf_cvt_lweight (_obj->mtext.linewt), 370);              \
+        }                                                                     \
       if (_obj->mtext.ltype_scale != 1.0)                                     \
-        VALUE_BD (_obj->mtext.ltype_scale, 48);                               \
+        {                                                                     \
+          VALUE_BD (_obj->mtext.ltype_scale, 48);                             \
+        }                                                                     \
       if (_obj->mtext.invisible)                                              \
-        VALUE_BS (_obj->mtext.invisible, 60);                                 \
+        {                                                                     \
+          VALUE_BS (_obj->mtext.invisible, 60);                               \
+        }                                                                     \
     }
 #  define MTEXT_EMBEDDED_DXF_NO_ANNOTSCALE                                    \
     (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)
