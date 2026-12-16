@@ -4242,8 +4242,13 @@ bit_read_CMC (Bit_Chain *dat, Bit_Chain *str_dat, Dwg_Color *restrict color)
       // Same reasoning as 9263d72d in bit_downconvert_CMC.
       if (!(color->index > 0 && color->index < 256))
         {
+          // ByLayer, ByBlock: rgb 0 would find black, index 0 ByBlock
+          if (color->method == 0xc0)
+            color->index = 256;
+          else if (color->method == 0xc1)
+            color->index = 0;
           // ACI: the low byte is the index, not a blue channel.
-          if (color->method == 0xc3 && !(color->rgb & 0xffff00))
+          else if (color->method == 0xc3 && !(color->rgb & 0xffff00))
             color->index = color->rgb & 0xff;
           else
             {
