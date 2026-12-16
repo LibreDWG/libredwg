@@ -4923,7 +4923,10 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           // 97 is the number of fit points of a spline edge, written since
           // R2010, or else with fit points only, once per edge; else, after
           // the last edge, the number of boundary handles
-          if (k < 0 || o->paths[j].segs[k].curve_type != 4 || fit_read
+          // a path without edges (no 93) has no segs to look at
+          if (k < 0 || !o->paths[j].segs
+              || k >= (int)o->paths[j].num_segs_or_paths
+              || o->paths[j].segs[k].curve_type != 4 || fit_read
               || (dat->from_version < R_2010
                   && o->paths[j].segs[k].num_control_points))
             {
