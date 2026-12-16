@@ -1919,7 +1919,11 @@ get_first_owned_subentity (const Dwg_Object *owner)
   Dwg_Version_Type version;
   unsigned int type;
 
-  if (!owner || !owner->parent || !owner->tio.entity)
+  // Only an entity has subentities and the __iterator field. An owned
+  // entity list may resolve to a non-entity, e.g. through a duplicate
+  // handle in a DXF: its tio.object is much smaller than an entity.
+  if (!owner || !owner->parent || !owner->tio.entity
+      || owner->supertype != DWG_SUPERTYPE_ENTITY)
     return NULL;
   dwg = owner->parent;
   version = dwg->header.version;
@@ -1980,7 +1984,8 @@ get_next_owned_subentity (const Dwg_Object *restrict owner,
   Dwg_Object_Entity *ent;
   Dwg_Object *obj;
 
-  if (!owner || !current || !owner->parent || !owner->tio.entity)
+  if (!owner || !current || !owner->parent || !owner->tio.entity
+      || owner->supertype != DWG_SUPERTYPE_ENTITY)
     return NULL;
   dwg = owner->parent;
   version = dwg->header.version;
