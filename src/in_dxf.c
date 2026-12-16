@@ -17537,6 +17537,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   int in_blkrefs = 0;
   int in_embedobj = 0;
   int geo_n40 = 0, geo_n290 = 0;
+  BITCODE_BL sun_n90 = 0, sun_nhours = 0;
   BITCODE_BL mtext_column_idx = 0;
   int reused = 0;
   int is_entity = is_dwg_entity (name) || strEQc (name, "DIMENSION");
@@ -18005,6 +18006,106 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           LOG_TRACE ("%s.%s = %d [B 290]\n", obj->name,
                      geo_n290 > 1 ? "dwg_model_item_visible" : "loaded",
                      pair->value.i);
+          goto next_pair;
+        }
+      // SUNSTUDY: 90 is the class_version and then a julian_day, msecs pair
+      // for each of the 91 num_dates. 290 is use_subset and then one of the
+      // 73 num_hours.
+      if (obj->fixedtype == DWG_TYPE_SUNSTUDY
+          && (pair->code == 90 || pair->code == 91 || pair->code == 73
+              || pair->code == 290))
+        {
+          Dwg_Object_SUNSTUDY *o = obj->tio.object->tio.SUNSTUDY;
+          switch (pair->code)
+            {
+            case 90:
+              if (!sun_n90)
+                {
+                  o->class_version = pair->value.u;
+                  LOG_TRACE ("%s.class_version = %u [BL 90]\n", obj->name,
+                             pair->value.u);
+                }
+              else if ((sun_n90 - 1) / 2 < o->num_dates)
+                {
+                  BITCODE_BL i = (sun_n90 - 1) / 2;
+                  if (sun_n90 % 2)
+                    o->dates[i].julian_day = pair->value.u;
+                  else
+                    o->dates[i].msecs = pair->value.u;
+                  LOG_TRACE ("%s.dates[%u].%s = %u [BL 90]\n", obj->name, i,
+                             sun_n90 % 2 ? "julian_day" : "msecs",
+                             pair->value.u);
+                }
+              else
+                {
+                  LOG_ERROR ("%s: Ignore excess 90 group", obj->name);
+                }
+              sun_n90++;
+              break;
+            case 91:
+              if (o->dates || pair->value.u > 10000)
+                {
+                  LOG_ERROR ("%s: Invalid num_dates %u", obj->name,
+                             pair->value.u);
+                  goto invalid_dxf;
+                }
+              o->num_dates = pair->value.u;
+              if (o->num_dates)
+                {
+                  o->dates = (Dwg_SUNSTUDY_Dates *)xcalloc (
+                      o->num_dates, sizeof (Dwg_SUNSTUDY_Dates));
+                  if (!o->dates)
+                    {
+                      o->num_dates = 0;
+                      goto invalid_dxf;
+                    }
+                }
+              LOG_TRACE ("%s.num_dates = %u [BL 91]\n", obj->name,
+                         o->num_dates);
+              break;
+            case 73:
+              if (o->hours || pair->value.u > 10000)
+                {
+                  LOG_ERROR ("%s: Invalid num_hours %u", obj->name,
+                             pair->value.u);
+                  goto invalid_dxf;
+                }
+              o->num_hours = pair->value.u;
+              if (o->num_hours)
+                {
+                  o->hours = (BITCODE_B *)xcalloc (o->num_hours,
+                                                   sizeof (BITCODE_B));
+                  if (!o->hours)
+                    {
+                      o->num_hours = 0;
+                      goto invalid_dxf;
+                    }
+                }
+              LOG_TRACE ("%s.num_hours = %u [BL 73]\n", obj->name,
+                         o->num_hours);
+              break;
+            case 290:
+              if (!o->num_hours)
+                {
+                  o->use_subset = pair->value.i ? 1 : 0;
+                  LOG_TRACE ("%s.use_subset = %d [B 290]\n", obj->name,
+                             pair->value.i);
+                }
+              else if (sun_nhours < o->num_hours)
+                {
+                  o->hours[sun_nhours] = pair->value.i ? 1 : 0;
+                  LOG_TRACE ("%s.hours[%u] = %d [B 290]\n", obj->name,
+                             sun_nhours, pair->value.i);
+                  sun_nhours++;
+                }
+              else
+                {
+                  LOG_ERROR ("%s: Ignore excess 290 group", obj->name);
+                }
+              break;
+            default:
+              break;
+            }
           goto next_pair;
         }
       // The embedded MTEXT of a multi-line ATTDEF/ATTRIB or a

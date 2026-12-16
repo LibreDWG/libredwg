@@ -34329,7 +34329,7 @@ BL,	DXF 94
 @item interval
 BL,	DXF 95
 @item num_hours
-BL,	DXF 91
+BL,	DXF 73
 @item hours
 B*,	DXF 290
 @item shade_plot_type

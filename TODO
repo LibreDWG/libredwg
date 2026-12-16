@@ -1,7 +1,7 @@
 * add API for dynblocks, after the patent expired (May 2027)
 * Debugging only, with configure --enable-debug (fields spec'ed but
   broken/untested):
-  SUNSTUDY
+  SUNSTUDY (DXF in/out tested, no DWG sample to check its fields)
   ANNOTSCALEOBJECTCONTEXTDATA CONTEXTDATAMANAGER ...
   Most have no test coverage, besides CSACDOCUMENTOPTIONS and the ACME*
   objects, which have no DXF and no documented fields.

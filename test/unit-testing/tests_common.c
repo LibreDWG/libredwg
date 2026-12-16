@@ -330,6 +330,16 @@ main (int argc, char *argv[])
             else
               error += test_2018_dxf (prefix, lower, cov);
 #endif
+#ifdef USE_WRITE
+            // ODA keeps objects of modules it cannot load as proxies, with
+            // no coverage then. Import the DXF.
+            if (!numpassed () && !numfailed ())
+              {
+                n = snprintf (tmp, sizeof (tmp), "2018/%s.dxf", lower);
+                if (n > 0 && (size_t)n < sizeof (tmp))
+                  error += test_code (prefix, tmp, cov);
+              }
+#endif
           }
         else
           {
@@ -1297,7 +1307,17 @@ test_code (const char *dir, const char *filename, int cov)
   // keep the test loglevel: dwg_read_file syncs loglevel from dwg->opts,
   // which is 0 here and would silence all logging after the first file.
   g_dwg.opts = loglevel & DWG_OPTS_LOGLEVEL;
+#ifdef USE_WRITE
+  {
+    size_t len = strlen (path);
+    if (len > 4 && !strcmp (&path[len - 4], ".dxf"))
+      error = dxf_read_file (path, &g_dwg);
+    else
+      error = dwg_read_file (path, &g_dwg);
+  }
+#else
   error = dwg_read_file (path, &g_dwg);
+#endif
   if (error < DWG_ERR_CRITICAL)
     output_test (&g_dwg);
   dwg_free (&g_dwg);

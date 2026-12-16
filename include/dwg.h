@@ -7308,7 +7308,7 @@ typedef struct _dwg_object_SUNSTUDY
   BITCODE_BL output_type;       /*!< DXF 70 */
   BITCODE_T sheet_set_name;     /*!< DXF 3 */
   BITCODE_B use_subset;         /*!< DXF 290 */
-  BITCODE_T sheet_subset_name;  /*!< DXF 3 */
+  BITCODE_T sheet_subset_name;  /*!< DXF 4 */
   BITCODE_B select_dates_from_calendar; /*!< DXF 291 */
   BITCODE_BL num_dates;         /*!< DXF 91 */
   Dwg_SUNSTUDY_Dates* dates;    /*!< DXF 90[] */

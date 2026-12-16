@@ -22230,7 +22230,7 @@ static const Dwg_DYNAPI_field _dwg_SUNSTUDY_fields[] = {
   { "interval",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_SUNSTUDY, interval),
     0,0,0, 95 },
   { "num_hours",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_SUNSTUDY, num_hours),
-    0,0,0, 91 },
+    0,0,0, 73 },
   { "hours",	"B*", sizeof (BITCODE_B*),  OFF (struct _dwg_object_SUNSTUDY, hours),
     1,1,0, 290 },
   { "shade_plot_type",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_SUNSTUDY, shade_plot_type),

@@ -5,6 +5,7 @@ void
 api_process (dwg_object *obj)
 {
   int error, isnew;
+  BITCODE_BL i;
   BITCODE_BL class_version;
   BITCODE_T setup_name;
   BITCODE_T description;
@@ -46,13 +47,24 @@ api_process (dwg_object *obj)
   CHK_ENTITY_UTF8TEXT (_obj, SUNSTUDY, sheet_subset_name);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, select_dates_from_calendar, B);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, num_dates, BL);
-  // Dwg_SUNSTUDY_Dates* dates;
+  if (!dwg_dynapi_entity_value (_obj, "SUNSTUDY", "dates", &dates, NULL))
+    fail ("SUNSTUDY.dates");
+  for (i = 0; i < num_dates; i++)
+    {
+      ok ("SUNSTUDY.dates[%u]: %u, %u", (unsigned)i,
+          (unsigned)dates[i].julian_day, (unsigned)dates[i].msecs);
+    }
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, select_range_of_dates, B);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, start_time, BL);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, end_time, BL);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, interval, BL);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, num_hours, BL);
-  // BITCODE_B* hours;
+  if (!dwg_dynapi_entity_value (_obj, "SUNSTUDY", "hours", &hours, NULL))
+    fail ("SUNSTUDY.hours");
+  for (i = 0; i < num_hours; i++)
+    {
+      ok ("SUNSTUDY.hours[%u]: %d", (unsigned)i, (int)hours[i]);
+    }
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, shade_plot_type, BL);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, numvports, BL);
   CHK_ENTITY_TYPE (_obj, SUNSTUDY, numrows, BL);

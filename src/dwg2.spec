@@ -5365,8 +5365,8 @@ DWG_OBJECT (SUNSTUDY)
   FIELD_BL (output_type, 70);
   if (FIELD_VALUE (output_type) == 0) // Sheet_Set
     {
-      FIELD_B (use_subset, 290);
       FIELD_T (sheet_set_name, 3);
+      FIELD_B (use_subset, 290);
       FIELD_T (sheet_subset_name, 4);
     }
   FIELD_B (select_dates_from_calendar, 291);
@@ -5385,10 +5385,13 @@ DWG_OBJECT (SUNSTUDY)
        FIELD_BL (end_time, 94);
        FIELD_BL (interval, 95);
     }
-  FIELD_BL (num_hours, 91);
+  FIELD_BL (num_hours, 73);
   VALUEOUTOFBOUNDS (num_hours, 10000)
   FIELD_VECTOR (hours, B, num_hours, 290);
-
+  // the handles are in the handle stream, here only for the DXF order
+  FIELD_HANDLE (page_setup_wizard, 5, 340);
+  FIELD_HANDLE (view, 5, 341);
+  FIELD_HANDLE (visualstyle, 2, 342);
   FIELD_BL (shade_plot_type, 74);
   FIELD_BL (numvports, 75);
   FIELD_BL (numrows, 76);
@@ -5396,12 +5399,8 @@ DWG_OBJECT (SUNSTUDY)
   FIELD_BD (spacing, 40);
   FIELD_B (lock_viewports, 293);
   FIELD_B (label_viewports, 294);
-
-  START_OBJECT_HANDLE_STREAM;
-  FIELD_HANDLE (page_setup_wizard, 5, 340);
-  FIELD_HANDLE (view, 5, 341);
-  FIELD_HANDLE (visualstyle, 2, 342);
   FIELD_HANDLE (text_style, 2, 343);
+  START_OBJECT_HANDLE_STREAM;
 
 DWG_OBJECT_END
 
