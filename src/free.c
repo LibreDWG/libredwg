@@ -750,7 +750,7 @@ free_TABLESTYLE_r2010 (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 {
   Dwg_Object_TABLESTYLE *_obj
       = obj->tio.object ? obj->tio.object->tio.TABLESTYLE : NULL;
-  if (!obj || obj->fixedtype != DWG_TYPE_TABLESTYLE)
+  if (!obj || !_obj || obj->fixedtype != DWG_TYPE_TABLESTYLE)
     {
       LOG_ERROR ("Invalid fixedtype %u for free_TABLESTYLE_r2010",
                  obj ? obj->fixedtype : 0);
@@ -765,7 +765,9 @@ free_TABLESTYLE_r2010 (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
   SUB_FIELD_HANDLE (data_rowstyle, text_style, 5, 7);
   SUB_FIELD_HANDLE (title_rowstyle, text_style, 5, 7);
   SUB_FIELD_HANDLE (header_rowstyle, text_style, 5, 7);
-  for (unsigned j = 0; j < _obj->sty.cellstyle.num_borders; j++)
+  // an imported num_borders without its borders array
+  for (unsigned j = 0;
+       _obj->sty.cellstyle.borders && j < _obj->sty.cellstyle.num_borders; j++)
     {
       SUB_FIELD_HANDLE (sty.cellstyle.borders[j], ltype, 3, 340);
       SUB_FIELD_CMTC (sty.cellstyle.borders[j], color, 0);

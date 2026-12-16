@@ -2956,8 +2956,13 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
         }
       // all numfields are calculated from actual array sizes
       // for easier adding or deleting entries.
+      // Also the flattened subclass fields with a prefix, as
+      // TABLESTYLE_cellstyle "cellstyle.num_borders": set after its array,
+      // it left more borders counted than allocated.
       else if (t->type == JSMN_PRIMITIVE
                && (memBEGINc (key, "num_") || strEQc (key, "cfb_size")
+                   || (strrchr (key, '.')
+                       && memBEGINc (strrchr (key, '.') + 1, "num_"))
                    || strEQc (key, "shsw_num_blocks")
                    || (strEQc (key, "sab_size")
                        && find_field (fields, "acis_data"))))
