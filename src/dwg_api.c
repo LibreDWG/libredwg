@@ -31748,6 +31748,16 @@ dwg_add_DICTIONARY_item (Dwg_Object_DICTIONARY *_obj, const char *restrict key,
       LOG_ERROR ("dwg_add_DICTIONARY_item: no obj from DICTIONARY");
       return NULL;
     }
+  // The dictionary may come from a handle, e.g. a NOD entry of an imported
+  // file, which resolves to another object: its struct is smaller than a
+  // DICTIONARY. DICTIONARYWDFLT has the same fields first.
+  if (obj->fixedtype != DWG_TYPE_DICTIONARY
+      && obj->fixedtype != DWG_TYPE_DICTIONARYWDFLT)
+    {
+      LOG_ERROR ("dwg_add_DICTIONARY_item: %s is no DICTIONARY",
+                 obj->name ? obj->name : "object");
+      return NULL;
+    }
   if (!_obj->numitems)
     {
       _obj->texts = (BITCODE_T *)calloc (1, sizeof (BITCODE_T));
