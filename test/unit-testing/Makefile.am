@@ -368,6 +368,7 @@ testobjects = \
 
 # The unstable classes of the plugins
 testobjects += \
+	geopositionmarker \
 	viewrepblockreference \
 	acsh_subent_color_class \
 	assocviewborderactionparam \
@@ -1162,7 +1163,6 @@ testdebug = \
 	dimassoc \
 	extrudedsurface \
 	geomapimage \
-	geopositionmarker \
 	helix \
 	loftedsurface \
 	mleaderobjectcontextdata \

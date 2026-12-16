@@ -636,6 +636,7 @@ extern "C"
   typedef struct _dwg_entity_AEC_WINDOW		dwg_ent_aec_window;
   typedef struct _dwg_entity_ARCALIGNEDTEXT		dwg_ent_arcalignedtext;
   typedef struct _dwg_entity_EXTRUDEDSURFACE		dwg_ent_extrudedsurface;
+  typedef struct _dwg_entity_GEOPOSITIONMARKER		dwg_ent_geopositionmarker;
   typedef struct _dwg_entity_HELIX		dwg_ent_helix;
   typedef struct _dwg_entity_LARGE_RADIAL_DIMENSION		dwg_ent_large_radial_dimension;
   typedef struct _dwg_entity_LAYOUTPRINTCONFIG		dwg_ent_layoutprintconfig;
@@ -946,7 +947,6 @@ extern "C"
   typedef struct _dwg_entity_FLIPGRIPENTITY		dwg_ent_flipgripentity;
   typedef struct _dwg_entity_FLIPPARAMETERENTITY		dwg_ent_flipparameterentity;
   typedef struct _dwg_entity_GEOMAPIMAGE		dwg_ent_geomapimage;
-  typedef struct _dwg_entity_GEOPOSITIONMARKER		dwg_ent_geopositionmarker;
   typedef struct _dwg_entity_LINEARGRIPENTITY		dwg_ent_lineargripentity;
   typedef struct _dwg_entity_LINEARPARAMETERENTITY		dwg_ent_linearparameterentity;
   typedef struct _dwg_entity_MPOLYGON		dwg_ent_mpolygon;
@@ -2513,6 +2513,7 @@ extern "C"
   dwg_get_OBJECT_DECL (ent_aec_window, AEC_WINDOW);
   dwg_get_OBJECT_DECL (ent_arcalignedtext, ARCALIGNEDTEXT);
   dwg_get_OBJECT_DECL (ent_extrudedsurface, EXTRUDEDSURFACE);
+  dwg_get_OBJECT_DECL (ent_geopositionmarker, GEOPOSITIONMARKER);
   dwg_get_OBJECT_DECL (ent_helix, HELIX);
   dwg_get_OBJECT_DECL (ent_large_radial_dimension, LARGE_RADIAL_DIMENSION);
   dwg_get_OBJECT_DECL (ent_layoutprintconfig, LAYOUTPRINTCONFIG);
@@ -2823,7 +2824,6 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_flipgripentity, FLIPGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_flipparameterentity, FLIPPARAMETERENTITY);
     dwg_get_OBJECT_DECL (ent_geomapimage, GEOMAPIMAGE);
-    dwg_get_OBJECT_DECL (ent_geopositionmarker, GEOPOSITIONMARKER);
     dwg_get_OBJECT_DECL (ent_lineargripentity, LINEARGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_linearparameterentity, LINEARPARAMETERENTITY);
     dwg_get_OBJECT_DECL (ent_mpolygon, MPOLYGON);
@@ -4402,6 +4402,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AEC_WINDOW);
   DWG_GETALL_ENTITY_DECL (ARCALIGNEDTEXT);
   DWG_GETALL_ENTITY_DECL (EXTRUDEDSURFACE);
+  DWG_GETALL_ENTITY_DECL (GEOPOSITIONMARKER);
   DWG_GETALL_ENTITY_DECL (HELIX);
   DWG_GETALL_ENTITY_DECL (LARGE_RADIAL_DIMENSION);
   DWG_GETALL_ENTITY_DECL (LAYOUTPRINTCONFIG);
@@ -4712,7 +4713,6 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (FLIPGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (FLIPPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (GEOMAPIMAGE);
-  DWG_GETALL_ENTITY_DECL (GEOPOSITIONMARKER);
   DWG_GETALL_ENTITY_DECL (LINEARGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (LINEARPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (MPOLYGON);
@@ -6306,6 +6306,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AEC_WINDOW);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ARCALIGNEDTEXT);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (EXTRUDEDSURFACE);
+  CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOPOSITIONMARKER);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (HELIX);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LARGE_RADIAL_DIMENSION);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LAYOUTPRINTCONFIG);
@@ -6616,7 +6617,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (FLIPGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (FLIPPARAMETERENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOMAPIMAGE);
-    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOPOSITIONMARKER);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARPARAMETERENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (MPOLYGON);

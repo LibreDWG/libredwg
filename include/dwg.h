@@ -2978,6 +2978,9 @@ typedef struct _dwg_AcDbMTextObjectEmbedded
   BITCODE_B has_ds_data;
   BITCODE_CMC color;
   BITCODE_B is_xdic_missing;
+  BITCODE_B nolinks;            /*!< r2000-, GEOPOSITIONMARKER */
+  BITCODE_B unknown_b1;         /*!< r2000-, after nolinks, 0 */
+  BITCODE_BS unknown_bs;        /*!< r2000-, after nolinks, 0 */
   BITCODE_BD ltype_scale;
   BITCODE_BB ltype_flags;
   BITCODE_BB plotstyle_flags;
@@ -6740,22 +6743,15 @@ typedef struct _dwg_entity_CAMERA
 typedef struct _dwg_entity_GEOPOSITIONMARKER
 {
   struct _dwg_object_entity *parent;
-  BITCODE_BS class_version; /*!< DXF 90 point, lat_lon, mylocation */
+  BITCODE_BL class_version; /*!< DXF 90 0 */
   BITCODE_3BD position;     /*!< DXF 10 */
   BITCODE_BD radius;        /*!< DXF 40 */
-  BITCODE_BD landing_gap;   /*!< DXF 40 */
   BITCODE_T notes;          /*!< DXF 1 */
-  BITCODE_RC text_alignment;   /*!< DXF 70  0 left, 1 center, 2 right */
+  BITCODE_BD landing_gap;   /*!< DXF 40 */
   BITCODE_B mtext_visible;     /*!< DXF 290 */
+  BITCODE_RC text_alignment;   /*!< DXF 280  0 left, 1 center, 2 right */
   BITCODE_B enable_frame_text; /*!< DXF 290 */
-  BITCODE_3BD ins_pt;          /* DXF only, = position */
-  BITCODE_2RD alignment_pt;    /* DXF only */
-  Dwg_AcDbMTextObjectEmbedded mtext;
-  BITCODE_B is_really_locked;      	/*<! DXF 70 */
-  BITCODE_BS annotative_data_size;/* R2018+ */
-  BITCODE_RC* annotative_data;    /* R2018+ */
-  BITCODE_BS annotative_flag;    /* R2018+ */
-  BITCODE_H  annotative_style;    /* R2018+ */
+  Dwg_AcDbMTextObjectEmbedded mtext; /*!< if enable_frame_text */
 } Dwg_Entity_GEOPOSITIONMARKER;
 
 /**
@@ -11929,6 +11925,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_AEC_WINDOW *AEC_WINDOW;
     Dwg_Entity_ARCALIGNEDTEXT *ARCALIGNEDTEXT;
     Dwg_Entity_EXTRUDEDSURFACE *EXTRUDEDSURFACE;
+    Dwg_Entity_GEOPOSITIONMARKER *GEOPOSITIONMARKER;
     Dwg_Entity_HELIX *HELIX;
     Dwg_Entity_LARGE_RADIAL_DIMENSION *LARGE_RADIAL_DIMENSION;
     Dwg_Entity_LAYOUTPRINTCONFIG *LAYOUTPRINTCONFIG;
@@ -12239,7 +12236,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_FLIPGRIPENTITY *FLIPGRIPENTITY;
       Dwg_Entity_FLIPPARAMETERENTITY *FLIPPARAMETERENTITY;
       Dwg_Entity_GEOMAPIMAGE *GEOMAPIMAGE;
-      Dwg_Entity_GEOPOSITIONMARKER *GEOPOSITIONMARKER;
       Dwg_Entity_LINEARGRIPENTITY *LINEARGRIPENTITY;
       Dwg_Entity_LINEARPARAMETERENTITY *LINEARPARAMETERENTITY;
       Dwg_Entity_MPOLYGON *MPOLYGON;
@@ -15162,6 +15158,7 @@ EXPORT int dwg_setup_DWFDEFINITION (Dwg_Object *obj);
 /* unstable */
 EXPORT int dwg_setup_ARCALIGNEDTEXT (Dwg_Object *obj);
 EXPORT int dwg_setup_EXTRUDEDSURFACE (Dwg_Object *obj);
+EXPORT int dwg_setup_GEOPOSITIONMARKER (Dwg_Object *obj);
 EXPORT int dwg_setup_HELIX (Dwg_Object *obj);
 EXPORT int dwg_setup_LARGE_RADIAL_DIMENSION (Dwg_Object *obj);
 EXPORT int dwg_setup_LAYOUTPRINTCONFIG (Dwg_Object *obj);
@@ -16701,7 +16698,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_GEOMAPIMAGE (Dwg_Object *obj);
-  EXPORT int dwg_setup_GEOPOSITIONMARKER (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_MPOLYGON (Dwg_Object *obj);

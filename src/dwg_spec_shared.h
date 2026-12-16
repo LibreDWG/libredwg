@@ -1205,6 +1205,36 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     }
 #  define MTEXT_EMBEDDED_REACTORS
 #endif
+// DXF of the embedded MTEXT of GEOPOSITIONMARKER, as written by ODA: with
+// the non-default AcDbEntity fields, without the AnnotScaleObject part. Its
+// repeated codes 10, 40 would override the MTEXT values on import.
+#ifdef IS_DXF
+#  define MTEXT_EMBEDDED_DXF_ENTITY                                           \
+    {                                                                         \
+      SUB_FIELD_HANDLE_NAME (mtext, layer, 8, LAYER);                         \
+      if (_obj->mtext.ltype_flags == 1)                                       \
+        {                                                                     \
+          VALUE_TFF ("ByBlock", 6);                                           \
+        }                                                                     \
+      else if (_obj->mtext.ltype_flags == 2)                                  \
+        {                                                                     \
+          VALUE_TFF ("Continuous", 6);                                        \
+        }                                                                     \
+      if ((_obj->mtext.color.raw & 0x1ff) != 256)                             \
+        VALUE_BS (_obj->mtext.color.raw & 0x1ff, 62);                         \
+      if (_obj->mtext.linewt != 29)                                           \
+        VALUE_BSd (dxf_cvt_lweight (_obj->mtext.linewt), 370);                \
+      if (_obj->mtext.ltype_scale != 1.0)                                     \
+        VALUE_BD (_obj->mtext.ltype_scale, 48);                               \
+      if (_obj->mtext.invisible)                                              \
+        VALUE_BS (_obj->mtext.invisible, 60);                                 \
+    }
+#  define MTEXT_EMBEDDED_DXF_NO_ANNOTSCALE                                    \
+    (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)
+#else
+#  define MTEXT_EMBEDDED_DXF_ENTITY
+#  define MTEXT_EMBEDDED_DXF_NO_ANNOTSCALE 0
+#endif
 
 // R2010+ Subclass of ATTRIB, ATTDEF, GEOPOSITIONMARKER.
 // Similar to MTEXTOBJECTCONTEXTDATA?
@@ -1217,38 +1247,72 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
     KEY (mtext);                                             \
     HASH;                                                    \
   }                                                          \
-  /* the common entity part (data stream) */                 \
+  /* the common entity part (data stream), as in             \
+     common_entity_data.spec. GEOPOSITIONMARKER also r2000+ */ \
   SUB_FIELD_BB (mtext, entmode, 0);                          \
   SUB_FIELD_BL (mtext, num_reactors, 0);                     \
-  SUB_FIELD_B (mtext, is_xdic_missing, 0);                   \
-  SUB_FIELD_B (mtext, has_ds_data, 0);                       \
+  SINCE (R_2004)                                             \
+    {                                                        \
+      SUB_FIELD_B (mtext, is_xdic_missing, 0);               \
+    }                                                        \
+  PRE (R_2004)                                               \
+    {                                                        \
+      SUB_FIELD_B (mtext, nolinks, 0);                       \
+      /* as written by ODA, not in the common entity data */ \
+      SUB_FIELD_B (mtext, unknown_b1, 0);                    \
+      SUB_FIELD_BS (mtext, unknown_bs, 0);                   \
+    }                                                        \
+  SINCE (R_2013)                                             \
+    {                                                        \
+      SUB_FIELD_B (mtext, has_ds_data, 0);                   \
+    }                                                        \
   SUB_FIELD_BSx (mtext, color.raw, 0);                       \
   SUB_FIELD_BD (mtext, ltype_scale, 0);                      \
   SUB_FIELD_BB (mtext, ltype_flags, 0);                      \
-  SUB_FIELD_BB (mtext, material_flags, 0);                   \
-  SUB_FIELD_RC (mtext, shadow_flags, 0);                     \
-  SUB_FIELD_BB (mtext, plotstyle_flags, 0);                  \
-  SUB_FIELD_B (mtext, has_full_visualstyle, 0);              \
-  SUB_FIELD_B (mtext, has_face_visualstyle, 0);              \
-  SUB_FIELD_B (mtext, has_edge_visualstyle, 0);              \
+  PRE (R_2007)                                               \
+    {                                                        \
+      SUB_FIELD_BB (mtext, plotstyle_flags, 0);              \
+    }                                                        \
+  LATER_VERSIONS                                             \
+    {                                                        \
+      SUB_FIELD_BB (mtext, material_flags, 0);               \
+      SUB_FIELD_BB (mtext, plotstyle_flags, 0);              \
+      SUB_FIELD_RC (mtext, shadow_flags, 0);                 \
+    }                                                        \
+  SINCE (R_2010b)                                            \
+    {                                                        \
+      SUB_FIELD_B (mtext, has_full_visualstyle, 0);          \
+      SUB_FIELD_B (mtext, has_face_visualstyle, 0);          \
+      SUB_FIELD_B (mtext, has_edge_visualstyle, 0);          \
+    }                                                        \
   SUB_FIELD_BS (mtext, invisible, 0);                        \
   SUB_FIELD_RC (mtext, linewt, 0);                           \
-  /* the common entity handles (handle stream) */            \
+  /* the common entity handles (handle stream), as in        \
+     common_entity_handle_data.spec */                       \
   if (SUB_FIELD_VALUE (mtext, entmode) == 0)                 \
     MTEXT_EMBEDDED_HANDLE /* ownerhandle */                  \
   MTEXT_EMBEDDED_REACTORS                                    \
-  SINCE (R_2004)                                             \
+  if (dat->version < R_2004                                  \
+      || !SUB_FIELD_VALUE (mtext, is_xdic_missing))          \
+    MTEXT_EMBEDDED_HANDLE /* xdic */                         \
+  PRE (R_2004)                                               \
     {                                                        \
-      if (!SUB_FIELD_VALUE (mtext, is_xdic_missing))         \
-        MTEXT_EMBEDDED_HANDLE /* xdic */                     \
+      if (!SUB_FIELD_VALUE (mtext, nolinks))                 \
+        {                                                    \
+          MTEXT_EMBEDDED_HANDLE /* prev_entity */            \
+          MTEXT_EMBEDDED_HANDLE /* next_entity */            \
+        }                                                    \
     }                                                        \
   SUB_FIELD_HANDLE (mtext, layer, 5, 0);                     \
   if (SUB_FIELD_VALUE (mtext, ltype_flags) == 3)             \
     MTEXT_EMBEDDED_HANDLE /* ltype */                        \
-  if (SUB_FIELD_VALUE (mtext, material_flags) == 3)          \
-    MTEXT_EMBEDDED_HANDLE /* material */                     \
-  if (SUB_FIELD_VALUE (mtext, shadow_flags) == 3)            \
-    MTEXT_EMBEDDED_HANDLE /* shadow */                       \
+  SINCE (R_2007)                                             \
+    {                                                        \
+      if (SUB_FIELD_VALUE (mtext, material_flags) == 3)      \
+        MTEXT_EMBEDDED_HANDLE /* material */                 \
+      if (SUB_FIELD_VALUE (mtext, shadow_flags) == 3)        \
+        MTEXT_EMBEDDED_HANDLE /* shadow */                   \
+    }                                                        \
   if (SUB_FIELD_VALUE (mtext, plotstyle_flags) == 3)         \
     MTEXT_EMBEDDED_HANDLE /* plotstyle */                    \
   SINCE (R_2010b)                                            \
@@ -1261,12 +1325,24 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
         MTEXT_EMBEDDED_HANDLE                                \
     }                                                        \
   /* the MTEXT fields (data stream), as in DWG_ENTITY (MTEXT) */ \
-  DXF { VALUE_TFF ("Embedded Object", 101); }                \
+  DXF {                                                      \
+    VALUE_TFF ("Embedded Object", 101);                      \
+    /* not with ATTRIB */                                    \
+    if (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)        \
+      {                                                      \
+        SUBCLASS (AcDbEntity);                               \
+        MTEXT_EMBEDDED_DXF_ENTITY;                           \
+        SUBCLASS (AcDbMText);                                \
+      }                                                      \
+  }                                                          \
   SUB_FIELD_3BD (mtext, ins_pt, 10);                         \
   SUB_FIELD_3BD (mtext, extrusion, 210);                     \
   SUB_FIELD_3BD (mtext, x_axis_dir, 11);                     \
   SUB_FIELD_BD (mtext, rect_width, 41);                      \
-  SUB_FIELD_BD (mtext, rect_height, 46);                     \
+  SINCE (R_2007)                                             \
+    {                                                        \
+      SUB_FIELD_BD (mtext, rect_height, 46);                 \
+    }                                                        \
   SUB_FIELD_BD (mtext, text_height, 40);                     \
   SUB_FIELD_BS (mtext, attachment, 71);                      \
   SUB_FIELD_BS (mtext, flow_dir, 72);                        \
@@ -1277,16 +1353,24 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   SUB_FIELD_BS (mtext, linespace_style, 73);                 \
   SUB_FIELD_BD (mtext, linespace_factor, 44);                \
   SUB_FIELD_B (mtext, unknown_b0, 0);                        \
-  SUB_FIELD_BL (mtext, bg_fill_flag, 90);                    \
-  if (SUB_FIELD_VALUE (mtext, bg_fill_flag) &                \
-      (dat->version >= R_2018 ? 17 : 1))                     \
+  SINCE (R_2004)                                             \
     {                                                        \
-      SUB_FIELD_BD (mtext, bg_fill_scale, 45);               \
-      SUB_FIELD_CMC (mtext, bg_fill_color, 63);              \
-      SUB_FIELD_BL (mtext, bg_fill_trans, 441);              \
+      SUB_FIELD_BL (mtext, bg_fill_flag, 90);                \
+      if (SUB_FIELD_VALUE (mtext, bg_fill_flag) &            \
+          (dat->version >= R_2018 ? 17 : 1))                 \
+        {                                                    \
+          SUB_FIELD_BD (mtext, bg_fill_scale, 45);           \
+          SUB_FIELD_CMC (mtext, bg_fill_color, 63);          \
+          SUB_FIELD_BL (mtext, bg_fill_trans, 441);          \
+        }                                                    \
     }                                                        \
-  SUB_FIELD_B (mtext, is_not_annotative, 0);                 \
-  if (SUB_FIELD_VALUE (mtext, is_not_annotative))            \
+  SINCE (R_2018)                                             \
+    {                                                        \
+      SUB_FIELD_B (mtext, is_not_annotative, 0);             \
+    }                                                        \
+  if (dat->version >= R_2018                                 \
+      && SUB_FIELD_VALUE (mtext, is_not_annotative)          \
+      && !MTEXT_EMBEDDED_DXF_NO_ANNOTSCALE)                  \
     {                                                        \
       /* AnnotScaleObject */                                 \
       SUB_FIELD_BS (mtext, class_version, 0);                \
@@ -1322,8 +1406,10 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
                               num_column_heights, 46);       \
         }                                                    \
     }                                                        \
-  JSON { ENDHASH; }                                          \
-  /* annotative data (data stream) */                        \
+  JSON { ENDHASH; }
+
+// After the embedded MTEXT of ATTRIB and ATTDEF, not GEOPOSITIONMARKER
+#define AcDbAttribute_annotative_fields                      \
   FIELD_BS (annotative_data_size, 70);                       \
   if (FIELD_VALUE (annotative_data_size) > 0)                \
     {                                                        \

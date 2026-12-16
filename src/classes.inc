@@ -603,6 +603,7 @@
   UNSTABLE_CLASS_DXF (ACTION, GEOMAPDEF, ACDBGEOMAPDEF)
   UNSTABLE_CLASS_DXF (ACTION, IDWSTREAM, ACDBIDWSTREAM)
   UNSTABLE_CLASS_DXF (ACTION, IDWVERSION, ACDBIDWVERSION)
+  UNSTABLE_CLASS_DXF_ALLOW_DXF (ACTION, GEOPOSITIONMARKER, POSITIONMARKER) /* ent */
 
   // coverage exists, but broken and being worked on. needs -DDEBUG_CLASSES. See also
   // examples/unknown with all the unknown blobs of these.
@@ -610,7 +611,6 @@
   // DXF output skipped, but some INDXF are done.
   DEBUGGING_CLASS     (ACTION, SUNSTUDY)          // almost
 
-  DEBUGGING_CLASS_DXF (ACTION, GEOPOSITIONMARKER, POSITIONMARKER) /* ent, yet unsorted. no coverage */
   DEBUGGING_CLASS     (ACTION, RTEXT)             // ent expresstools
   DEBUGGING_CLASS     (ACTION, MPOLYGON)          // hatch-like ent
   DEBUGGING_CLASS_CPP (ACTION, NAVISWORKSMODEL, AcDbNavisworksModel)   /* ent,

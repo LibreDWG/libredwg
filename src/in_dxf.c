@@ -13007,18 +13007,64 @@ add_MTEXT_embedded (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
   return 1;
 }
 
-/* The embedded MTEXT of a multi-line ATTDEF/ATTRIB (r2018), after the 101
-   "Embedded Object" marker. The MTEXT fields come first, up to the background
-   fill flag 90; the rest (annotative scale and columns) is not read, but it
-   must not overwrite the fields of the attribute itself. */
+static Dwg_AcDbMTextObjectEmbedded *
+embedded_MTEXT (Dwg_Object *restrict obj)
+{
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_ATTRIB:
+      return &obj->tio.entity->tio.ATTRIB->mtext;
+    case DWG_TYPE_ATTDEF:
+      return &obj->tio.entity->tio.ATTDEF->mtext;
+    case DWG_TYPE_GEOPOSITIONMARKER:
+      return &obj->tio.entity->tio.GEOPOSITIONMARKER->mtext;
+    default:
+      return NULL;
+    }
+}
+
+/* The embedded MTEXT of a GEOPOSITIONMARKER has no DXF groups for its common
+   entity data and the AnnotScaleObject part: set them as ODA does. */
+static void
+init_embedded_MTEXT (Dwg_Object *restrict obj)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_AcDbMTextObjectEmbedded *m
+      = &obj->tio.entity->tio.GEOPOSITIONMARKER->mtext;
+  m->entmode = 2; // ODA writes 0, but rejects 0 with our NULL owner
+  m->is_xdic_missing = 1;
+  m->nolinks = 1;
+  m->color.index = 256;
+  m->color.raw = 256;
+  m->ltype_scale = 1.0;
+  m->linewt = 0x1d;
+  m->layer = obj->tio.entity->layer;
+  m->extrusion.z = 1.0;
+  m->x_axis_dir.x = 1.0;
+  m->attachment = 1;
+  m->flow_dir = 1;
+  m->linespace_style = 1;
+  m->linespace_factor = 1.0;
+  m->style = dxf_find_tablehandle_silent (dwg, "Standard", "STYLE");
+  if (m->style && m->style->handleref.code != 5)
+    m->style = dwg_add_handleref (dwg, 5, m->style->absolute_ref, NULL);
+  m->is_not_annotative = 1;
+  m->class_version = 4;
+  m->default_flag = 1;
+  m->ignore_attachment = 1;
+}
+
+/* The embedded MTEXT of a multi-line ATTDEF/ATTRIB (r2018) or of a
+   GEOPOSITIONMARKER, after the 101 "Embedded Object" marker. The MTEXT fields
+   come first, up to the background fill flag 90; the rest (annotative scale
+   and columns) is not read, but it must not overwrite the fields of the
+   parent entity itself. */
 static void
 add_embedded_MTEXT (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
                     int *restrict phase)
 {
   Dwg_Data *dwg = obj->parent;
-  Dwg_AcDbMTextObjectEmbedded *m = obj->fixedtype == DWG_TYPE_ATTRIB
-                                       ? &obj->tio.entity->tio.ATTRIB->mtext
-                                       : &obj->tio.entity->tio.ATTDEF->mtext;
+  Dwg_AcDbMTextObjectEmbedded *m = embedded_MTEXT (obj);
   if (*phase)
     {
       if (pair->code == 45)
@@ -13092,6 +13138,39 @@ add_embedded_MTEXT (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
             m->style = style;
           }
       }
+      break;
+    // the AcDbEntity part of a GEOPOSITIONMARKER
+    case 8:
+      {
+        BITCODE_H layer
+            = dxf_find_tablehandle_silent (dwg, pair->value.s.ptr, "LAYER");
+        if (layer)
+          {
+            if (layer->handleref.code != 5)
+              layer = dwg_add_handleref (dwg, 5, layer->absolute_ref, NULL);
+            m->layer = layer;
+          }
+      }
+      break;
+    case 6: // the handle of another linetype is not kept
+      if (pair->value.s.ptr && !strcasecmp (pair->value.s.ptr, "ByBlock"))
+        m->ltype_flags = 1;
+      else if (pair->value.s.ptr
+               && !strcasecmp (pair->value.s.ptr, "Continuous"))
+        m->ltype_flags = 2;
+      break;
+    case 62:
+      m->color.index = pair->value.i;
+      m->color.raw = pair->value.i & 0x1ff;
+      break;
+    case 370:
+      m->linewt = dxf_revcvt_lweight (pair->value.i);
+      break;
+    case 48:
+      m->ltype_scale = pair->value.d;
+      break;
+    case 60:
+      m->invisible = pair->value.i;
       break;
     case 73:
       m->linespace_style = pair->value.i;
@@ -17457,6 +17536,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   int in_reactors = 0;
   int in_blkrefs = 0;
   int in_embedobj = 0;
+  int geo_n40 = 0, geo_n290 = 0;
   BITCODE_BL mtext_column_idx = 0;
   int reused = 0;
   int is_entity = is_dwg_entity (name) || strEQc (name, "DIMENSION");
@@ -17883,11 +17963,41 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           && pair->code < 1000
           && add_MTEXT_embedded (obj, pair, &mtext_column_idx))
         goto next_pair;
-      // The embedded MTEXT of a multi-line ATTDEF/ATTRIB. Not the generic
-      // fields.
+      // GEOPOSITIONMARKER has two 40 (radius, landing_gap) and two 290
+      // (mtext_visible, enable_frame_text) groups
+      if (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER && !in_embedobj
+          && (pair->code == 40 || pair->code == 290))
+        {
+          Dwg_Entity_GEOPOSITIONMARKER *o
+              = obj->tio.entity->tio.GEOPOSITIONMARKER;
+          if (pair->code == 40)
+            {
+              if (geo_n40++)
+                o->landing_gap = pair->value.d;
+              else
+                o->radius = pair->value.d;
+              LOG_TRACE ("%s.%s = %f [BD 40]\n", obj->name,
+                         geo_n40 > 1 ? "landing_gap" : "radius",
+                         pair->value.d);
+            }
+          else
+            {
+              if (geo_n290++)
+                o->enable_frame_text = pair->value.i ? 1 : 0;
+              else
+                o->mtext_visible = pair->value.i ? 1 : 0;
+              LOG_TRACE ("%s.%s = %d [B 290]\n", obj->name,
+                         geo_n290 > 1 ? "enable_frame_text" : "mtext_visible",
+                         pair->value.i);
+            }
+          goto next_pair;
+        }
+      // The embedded MTEXT of a multi-line ATTDEF/ATTRIB or a
+      // GEOPOSITIONMARKER. Not the generic fields.
       if (in_embedobj
           && (obj->fixedtype == DWG_TYPE_ATTRIB
-              || obj->fixedtype == DWG_TYPE_ATTDEF)
+              || obj->fixedtype == DWG_TYPE_ATTDEF
+              || obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)
           && pair->code != 0 && pair->code != 101 && pair->code != 102
           && pair->code != 330 && pair->code != 360 && pair->code < 1000)
         {
@@ -18877,7 +18987,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         case 101:
           if (pair->value.s.ptr
               && strEQc (pair->value.s.ptr, "Embedded Object"))
-            in_embedobj = 1;
+            {
+              in_embedobj = 1;
+              if (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER)
+                init_embedded_MTEXT (obj);
+            }
           break;
         case 102:
           if (pair->value.s.ptr

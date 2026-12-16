@@ -5836,7 +5836,7 @@ Dwg_AcDbMTextObjectEmbedded
 @item is_really_locked
 B
 @item annotative_data_size
-BS
+BS,	DXF 70
 @item annotative_data
 RC*
 @item annotative_flag
@@ -5907,7 +5907,7 @@ Dwg_AcDbMTextObjectEmbedded
 @item is_really_locked
 B
 @item annotative_data_size
-BS
+BS,	DXF 70
 @item annotative_data
 RC*
 @item annotative_flag
@@ -6887,37 +6887,23 @@ H
 @item parent
 struct _dwg_object_entity*
 @item class_version
-BS,	DXF 90
+BL,	DXF 90
 @item position
 3BD,	DXF 10
 @item radius
 BD,	DXF 40
-@item landing_gap
-BD,	DXF 40
 @item notes
 T,	DXF 1
-@item text_alignment
-RC,	DXF 280
+@item landing_gap
+BD,	DXF 40
 @item mtext_visible
 B,	DXF 290
+@item text_alignment
+RC,	DXF 280
 @item enable_frame_text
 B,	DXF 290
-@item ins_pt
-3BD
-@item alignment_pt
-2RD
 @item mtext
 Dwg_AcDbMTextObjectEmbedded
-@item is_really_locked
-B
-@item annotative_data_size
-BS
-@item annotative_data
-RC*
-@item annotative_flag
-BS
-@item annotative_style
-H
 
 @end vtable
 @end indentedblock
@@ -85500,6 +85486,12 @@ B
 CMC
 @item is_xdic_missing
 B
+@item nolinks
+B
+@item unknown_b1
+B
+@item unknown_bs
+BS
 @item ltype_scale
 BD
 @item ltype_flags

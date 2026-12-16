@@ -7726,7 +7726,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 388 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9204,         "POSITIONMARKER",             DWG_TYPE_GEOPOSITIONMARKER,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9204,         "POSITIONMARKER",             DWG_TYPE_GEOPOSITIONMARKER,	1,	UNSTABLE},
 #line 1166 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9205,   "AEC_ANCHOR_EXTENDED_TAG_TO_ENT",    DWG_TYPE_AEC_ANCHOR_EXTENDED_TAG_TO_ENT,	0,	DEBUGGING},
       {-1}, {-1},

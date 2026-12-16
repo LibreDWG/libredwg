@@ -384,6 +384,7 @@ TESTDATA = \
     test-data/2018/dwfunderlay.dxf \
     test-data/2018/fcfobjectcontextdata.dxf \
     test-data/2018/geomapdef.dxf \
+    test-data/2018/geopositionmarker.dxf \
     test-data/2018/gradient_background.dxf \
     test-data/2018/ground_plane_background.dxf \
     test-data/2018/ibl_background.dxf \

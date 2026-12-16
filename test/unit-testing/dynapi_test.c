@@ -13545,74 +13545,18 @@ static int test_GEOPOSITIONMARKER (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_2RD alignment_pt;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "alignment_pt", &alignment_pt, NULL)
-        && !memcmp (&alignment_pt, &geopositionmarker->alignment_pt, sizeof (BITCODE_2RD)))
-        pass ();
-    else
-        fail ("GEOPOSITIONMARKER.alignment_pt [2RD]");
-  }
-  {
-    BITCODE_RC* annotative_data;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "annotative_data", &annotative_data, NULL)
-        && annotative_data
-           ? strEQ ((char *)annotative_data, (char *)geopositionmarker->annotative_data)
-           : !geopositionmarker->annotative_data)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.annotative_data [RC*] '%s' <> '%s'", annotative_data, geopositionmarker->annotative_data);
-  }
-  {
-    BITCODE_BS annotative_data_size;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "annotative_data_size", &annotative_data_size, NULL)
-        && annotative_data_size == geopositionmarker->annotative_data_size)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.annotative_data_size [BS] %hu != %hu", geopositionmarker->annotative_data_size, annotative_data_size);
-    annotative_data_size++;
-    if (dwg_dynapi_entity_set_value (geopositionmarker, "GEOPOSITIONMARKER", "annotative_data_size", &annotative_data_size, 0)
-        && annotative_data_size == geopositionmarker->annotative_data_size)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.annotative_data_size [BS] set+1 %hu != %hu", geopositionmarker->annotative_data_size, annotative_data_size);
-    geopositionmarker->annotative_data_size--;
-  }
-  {
-    BITCODE_BS annotative_flag;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "annotative_flag", &annotative_flag, NULL)
-        && annotative_flag == geopositionmarker->annotative_flag)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.annotative_flag [BS] %hu != %hu", geopositionmarker->annotative_flag, annotative_flag);
-    annotative_flag++;
-    if (dwg_dynapi_entity_set_value (geopositionmarker, "GEOPOSITIONMARKER", "annotative_flag", &annotative_flag, 0)
-        && annotative_flag == geopositionmarker->annotative_flag)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.annotative_flag [BS] set+1 %hu != %hu", geopositionmarker->annotative_flag, annotative_flag);
-    geopositionmarker->annotative_flag--;
-  }
-  {
-    BITCODE_H annotative_style;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "annotative_style", &annotative_style, NULL)
-        && !memcmp (&annotative_style, &geopositionmarker->annotative_style, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("GEOPOSITIONMARKER.annotative_style [H]");
-  }
-  {
-    BITCODE_BS class_version;
+    BITCODE_BL class_version;
     if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "class_version", &class_version, NULL)
         && class_version == geopositionmarker->class_version)
       pass ();
     else
-      fail ("GEOPOSITIONMARKER.class_version [BS] %hu != %hu", geopositionmarker->class_version, class_version);
+      fail ("GEOPOSITIONMARKER.class_version [BL] %u != %u", geopositionmarker->class_version, class_version);
     class_version++;
     if (dwg_dynapi_entity_set_value (geopositionmarker, "GEOPOSITIONMARKER", "class_version", &class_version, 0)
         && class_version == geopositionmarker->class_version)
       pass ();
     else
-      fail ("GEOPOSITIONMARKER.class_version [BS] set+1 %hu != %hu", geopositionmarker->class_version, class_version);
+      fail ("GEOPOSITIONMARKER.class_version [BL] set+1 %u != %u", geopositionmarker->class_version, class_version);
     geopositionmarker->class_version--;
   }
   {
@@ -13629,29 +13573,6 @@ static int test_GEOPOSITIONMARKER (const Dwg_Object *obj)
     else
       fail ("GEOPOSITIONMARKER.enable_frame_text [B] set+1 " FORMAT_B " != " FORMAT_B "", geopositionmarker->enable_frame_text, enable_frame_text);
     geopositionmarker->enable_frame_text--;
-  }
-  {
-    BITCODE_3BD ins_pt;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "ins_pt", &ins_pt, NULL)
-        && !memcmp (&ins_pt, &geopositionmarker->ins_pt, sizeof (BITCODE_3BD)))
-        pass ();
-    else
-        fail ("GEOPOSITIONMARKER.ins_pt [3BD]");
-  }
-  {
-    BITCODE_B is_really_locked;
-    if (dwg_dynapi_entity_value (geopositionmarker, "GEOPOSITIONMARKER", "is_really_locked", &is_really_locked, NULL)
-        && is_really_locked == geopositionmarker->is_really_locked)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.is_really_locked [B] " FORMAT_B " != " FORMAT_B "", geopositionmarker->is_really_locked, is_really_locked);
-    is_really_locked++;
-    if (dwg_dynapi_entity_set_value (geopositionmarker, "GEOPOSITIONMARKER", "is_really_locked", &is_really_locked, 0)
-        && is_really_locked == geopositionmarker->is_really_locked)
-      pass ();
-    else
-      fail ("GEOPOSITIONMARKER.is_really_locked [B] set+1 " FORMAT_B " != " FORMAT_B "", geopositionmarker->is_really_locked, is_really_locked);
-    geopositionmarker->is_really_locked--;
   }
   {
     BITCODE_BD landing_gap;

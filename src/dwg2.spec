@@ -5405,11 +5405,14 @@ DWG_OBJECT (SUNSTUDY)
 
 DWG_OBJECT_END
 
+#endif /* DEBUG_CLASSES || IS_FREE */
+
 DWG_ENT_SUBCLASS_DECL (GEOPOSITIONMARKER, AcDbMTextObjectEmbedded);
 
-// (varies) UNSTABLE
+// (varies)
 // in DXF as POSITIONMARKER (rename?, no), command: GEOMARKPOSITION, GEOMARKPOINT
-// r2014+
+// r2014+, but ODA writes it to all versions since r2000. Checked with ODA
+// conversions r2000 to r2018.
 DWG_ENTITY (GEOPOSITIONMARKER)
 
   HANDLE_UNKNOWN_BITS;
@@ -5422,16 +5425,14 @@ DWG_ENTITY (GEOPOSITIONMARKER)
   FIELD_B (mtext_visible, 290);
   FIELD_RCd (text_alignment, 280);
   FIELD_B (enable_frame_text, 290);
+  // no annotative data after the embedded MTEXT, unlike ATTRIB
   if (FIELD_VALUE (enable_frame_text)) {
-    DXF { FIELD_VALUE (ins_pt) = FIELD_VALUE (position); }
     CALL_SUBCLASS (_obj, GEOPOSITIONMARKER, AcDbMTextObjectEmbedded);
   }
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
 DWG_ENT_SUBCLASS (GEOPOSITIONMARKER, AcDbMTextObjectEmbedded)
-
-#endif /* DEBUG_CLASSES || IS_FREE */
 
 // See AcDbAssocPersSubentIdPE.h
 // The dynamic variant

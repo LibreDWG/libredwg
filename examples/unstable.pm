@@ -13,6 +13,7 @@ no strict;
 # not enough coverage, but assumed mostly ok. field names may change.
 # DXF output skipped
 @unstable = qw(
+    GEOPOSITIONMARKER
     ACDBASSOCACTION
     ACDBASSOCNETWORK
     ACDBASSOCDEPENDENCY
@@ -61,7 +62,6 @@ no strict;
 );
 
 @debugging = qw(
-    GEOPOSITIONMARKER
     PLANESURFACE
     EXTRUDEDSURFACE
     LOFTEDSURFACE

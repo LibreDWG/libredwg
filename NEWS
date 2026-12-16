@@ -14,7 +14,8 @@ Major features:
     the annotative dimension context data ANGDIMOBJECTCONTEXTDATA,
     DMDIMOBJECTCONTEXTDATA, ORDDIMOBJECTCONTEXTDATA, RADIMOBJECTCONTEXTDATA
     and RADIMLGOBJECTCONTEXTDATA, which has the first_arc_pt of the radial
-    one (GH #1683)
+    one (GH #1683), GEOPOSITIONMARKER with its embedded MTEXT, checked
+    with all DWG versions since r2000
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the
@@ -118,6 +119,9 @@ API breaking changes:
     silhouettes vp_id is a BLL (BL before r2013), the wires scale a BD.
     ASSOCARRAYACTIONBODY: new unknown_bl, num_arrayitems, arrayitem_class
     and arrayitems. ASSOCARRAYITEM: removed has_h1, use flags & 8.
+    GEOPOSITIONMARKER: class_version is BL, removed ins_pt, alignment_pt,
+    is_really_locked and the annotative_* fields. The embedded MTEXT has
+    new nolinks, unknown_b1 and unknown_bs fields before r2004.
   * All text fields (BITCODE_T, TV, T16, T32, TU32, D2T, and the CLASS
     appname and cppname) are a Dwg_String* now, not a char* anymore. Each
     string knows its length, its codepage (UTF-8, UTF-16 or a DWG codepage)
@@ -132,7 +136,10 @@ API breaking changes:
   * The SWIG bindings get and set text fields as native UTF-8 strings.
 
 Minor bugfixes / fuzzing fixes:
-  *
+  * A ByLayer CMC color since r2004, as $CECOLOR, was read as index 0,
+    ByBlock, and so written to DXF.
+  * The common entity data of the embedded MTEXT (r2018 ATTRIB, ATTDEF):
+    plotstyle_flags before shadow_flags, as in all entities.
 
 LibreDWG version 0.15 - 2026-11-28 - beta:
 
