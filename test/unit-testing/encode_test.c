@@ -331,7 +331,9 @@ common_entity_handle_data_double_free_test (void)
    _obj->itemhandles != NULL, unlike the second check a few lines below
    which already had the guard. A DICTIONARY with numitems > 0 but a NULL
    itemhandles array (a malformed/edge-case state reachable during encode)
-   crashed with a NULL-pointer dereference. */
+   crashed with a NULL-pointer dereference.
+   Not with --enable-debug, which writes all NOD objects. */
+#ifndef DEBUG_CLASSES
 static void
 remove_NOD_item_null_itemhandles_test (void)
 {
@@ -345,6 +347,7 @@ remove_NOD_item_null_itemhandles_test (void)
   remove_NOD_item (&obj, 0, "ACAD_TEST");
   ok ("remove_NOD_item: survives NULL itemhandles with numitems > 0");
 }
+#endif
 
 /* Regression test for GH #1487 (in_json section counts): a count key
    given apart from the buffer it counts must never exceed the buffer.
@@ -1994,7 +1997,9 @@ main (int argc, char const *argv[])
 
   compress_R2004_section_tests ();
   common_entity_handle_data_double_free_test ();
+#ifndef DEBUG_CLASSES
   remove_NOD_item_null_itemhandles_test ();
+#endif
   in_json_section_counts_test ();
   in_json_object_counts_test ();
   in_json_subclass_fixed_elems_test ();
