@@ -3236,7 +3236,7 @@ dwg_add_dat (Dwg_Data **dwgp, Bit_Chain *dat)
               fn_error ("Invalid MESH faces\n");
             p = q;
           }
-        while (isspace (*p) && *p != '\n')
+        while (isspace ((unsigned char)*p) && *p != '\n')
           p++;
         if (*p != ')')
           fn_error ("Invalid MESH faces\n");
