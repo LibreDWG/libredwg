@@ -6924,7 +6924,8 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
                           ARGS_REF (hdl));
               o = dwg_ref_object (dwg, hdl); // may fail!
               ent = o ? o->tio.entity : NULL;
-              if (!o)
+              // a dropped object keeps its slot, without its entity data
+              if (!o || !ent)
                 continue;
               if (o->supertype != DWG_SUPERTYPE_ENTITY)
                 {
@@ -7072,7 +7073,7 @@ dwg_fixup_BLOCKS_entities (Dwg_Data *restrict dwg)
               || owner->fixedtype == DWG_TYPE_POLYLINE_PFACE
               || owner->fixedtype == DWG_TYPE_POLYLINE_MESH)
             {
-              if (owner->tio.entity->entmode == 3)
+              if (owner->tio.entity && owner->tio.entity->entmode == 3)
                 {
                   obj->tio.entity->entmode = 3;
                   LOG_TRACE ("Fixup %s.entmode -> 3 (owner %s)\n", obj->name,
