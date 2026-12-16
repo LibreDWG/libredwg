@@ -3,13 +3,14 @@
 
   reduce_dxf.py in.dxf out.dxf TARGET[,TARGET...]
 
-A TARGET is an OBJECTS record name, like OBJECT_PTR, or the class name of
-an ACAD_PROXY_OBJECT, like PARTIAL_VIEWING_INDEX. Kept are:
+A TARGET is an OBJECTS or ENTITIES record name, like OBJECT_PTR or
+POSITIONMARKER, or the class name of an ACAD_PROXY_OBJECT, like
+PARTIAL_VIEWING_INDEX. Kept are:
 
   - the HEADER variables $ACADVER and $HANDSEED,
   - the CLASSES of the kept records, a proxy's 91 renumbered to match,
   - the BLOCK_RECORD and LAYER TABLES, with a dimension also DIMSTYLE,
-    STYLE and LTYPE,
+    STYLE and LTYPE, with an embedded MTEXT also STYLE,
   - the ENTITIES and OBJECTS the targets reach by their 330, 340, 350 and
     360 handles,
   - the NOD with only the keys of kept objects.
@@ -70,7 +71,7 @@ def name(rec):
 
 
 need = set()
-todo = [get(r, "5") for r in objs if name(r) in targets]
+todo = [get(r, "5") for r in objs + ents if name(r) in targets]
 if not todo:
     sys.exit("no %s in %s" % (",".join(sorted(targets)), src))
 while todo:
@@ -93,6 +94,8 @@ for h in need:
 tables = {"BLOCK_RECORD", "LAYER"}
 if any(("100", "AcDbDimension") in byh[h] for h in need):
     tables |= {"DIMSTYLE", "STYLE", "LTYPE"}
+if any(("101", "Embedded Object") in byh[h] for h in need):
+    tables.add("STYLE")
 
 out = [("0", "SECTION"), ("2", "HEADER")]
 hb = sections["HEADER"][0]
