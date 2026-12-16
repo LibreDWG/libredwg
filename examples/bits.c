@@ -150,7 +150,7 @@ decode (Bit_Chain *dat, int off, const int size)
       if (s)
         {
           for (i = 0; i < bs; i++)
-            if (!isprint (s[i]))
+            if (!isprint ((unsigned char)s[i]))
               break;
           if (i == bs)
             {

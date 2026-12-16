@@ -290,7 +290,8 @@ dwg_codepage_int (const char *s)
     {
       if (strEQ (s, _codepage_dxfstr[i]))
         return (Dwg_Codepage)i;
-      if (islower (*s) && 0 == strcasecmp (s, _codepage_dxfstr[i]))
+      if (islower ((unsigned char)*s)
+          && 0 == strcasecmp (s, _codepage_dxfstr[i]))
         return (Dwg_Codepage)i;
     }
   // ODA and others write UTF-8 and UTF-16 with a dash
