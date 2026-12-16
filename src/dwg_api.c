@@ -36045,7 +36045,8 @@ dwg_convert_SAT_to_SAB (const char *restrict sat, BITCODE_RC **restrict sabp,
               if (rev)
                 t[k] = -t[k];
             }
-          if (c >= 0 && SAB_IS (c, "ellipse-curve"))
+          // c is checked against num in the loop above only
+          if (c >= 0 && c < num && SAB_IS (c, "ellipse-curve"))
             {
               if (v1 == v2)
                 t[1] = t[0] + 2.0 * M_PI;
