@@ -4200,6 +4200,20 @@ dwg_encode_get_class (Dwg_Data *dwg, Dwg_Object *obj)
                   obj->type = 500 + i;
                   break;
                 }
+              // ODA's class dxfnames as AcDbNavisworksModelDef, for our
+              // ACDBNAVISWORKSMODELDEF
+              if (!strcasecmp (obj->dxfname, klass->dxfname))
+                {
+                  if (dwg->opts & DWG_OPTS_IN)
+                    {
+                      free (obj->dxfname);
+                      obj->dxfname = strdup (klass->dxfname);
+                    }
+                  else
+                    obj->dxfname = klass->dxfname;
+                  obj->type = 500 + i;
+                  break;
+                }
               klass = NULL; // inefficient
 
               if (invalid_klass > 2 && !(dwg->opts & DWG_OPTS_IN))
@@ -4653,6 +4667,8 @@ object_alias (char *restrict name)
     strcpy (name, "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY");
   else if (strEQc (name, "AcDbGeoMapDef"))
     strcpy (name, "GEOMAPDEF");
+  else if (strEQc (name, "AcDbNavisworksModelDef"))
+    strcpy (name, "NAVISWORKSMODELDEF");
   else if (strEQc (name, "ACDBPOINTCLOUDDEF_EX"))
     strcpy (name, "POINTCLOUDDEFEX");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))

@@ -13,7 +13,6 @@ api_process (dwg_object *obj)
   BITCODE_B dwg_model_item_visible;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_navisworksmodeldef *_obj = dwg_object_to_NAVISWORKSMODELDEF (obj);
 
   CHK_ENTITY_TYPE (_obj, NAVISWORKSMODELDEF, class_version, BS);
@@ -22,5 +21,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_3RD (_obj, NAVISWORKSMODELDEF, min_extent);
   CHK_ENTITY_3RD (_obj, NAVISWORKSMODELDEF, max_extent);
   CHK_ENTITY_TYPE (_obj, NAVISWORKSMODELDEF, dwg_model_item_visible, B);
-#endif
 }

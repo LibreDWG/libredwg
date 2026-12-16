@@ -350,7 +350,8 @@ static Bit_Chain *g_dat;
 static int
 json_same_dxfname (const char *restrict a, const char *restrict b)
 {
-  if (strEQ (a, b))
+  // case-insensitive: ODA's class dxfnames as AcDbNavisworksModelDef
+  if (!strcasecmp (a, b))
     return 1;
   if (memBEGINc (a, "ACDB") && strEQ (a + 4, b))
     return 1;

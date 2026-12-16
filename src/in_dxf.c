@@ -17992,6 +17992,21 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           goto next_pair;
         }
+      // NAVISWORKSMODELDEF has two 290 groups (loaded,
+      // dwg_model_item_visible)
+      if (obj->fixedtype == DWG_TYPE_NAVISWORKSMODELDEF && pair->code == 290)
+        {
+          Dwg_Object_NAVISWORKSMODELDEF *o
+              = obj->tio.object->tio.NAVISWORKSMODELDEF;
+          if (geo_n290++)
+            o->dwg_model_item_visible = pair->value.i ? 1 : 0;
+          else
+            o->loaded = pair->value.i ? 1 : 0;
+          LOG_TRACE ("%s.%s = %d [B 290]\n", obj->name,
+                     geo_n290 > 1 ? "dwg_model_item_visible" : "loaded",
+                     pair->value.i);
+          goto next_pair;
+        }
       // The embedded MTEXT of a multi-line ATTDEF/ATTRIB or a
       // GEOPOSITIONMARKER. Not the generic fields.
       if (in_embedobj

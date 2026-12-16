@@ -5497,6 +5497,21 @@ DWG_OBJECT_END
 #define CLASS_HAS(x) 1
 
 
+// (varies)
+// Stored in ACAD_BIM_DEFINITIONS dictionary. Checked with ODA conversions
+// r2000 to r2018.
+DWG_OBJECT (NAVISWORKSMODELDEF)
+  HANDLE_UNKNOWN_BITS;
+  SUBCLASS (AcDbNavisworksModelDef);
+  FIELD_BS (class_version, 70);
+  FIELD_T (source_file_name, 1);
+  FIELD_B (loaded, 290);
+  FIELD_3BD (min_extent, 10);
+  FIELD_3BD (max_extent, 11);
+  FIELD_B (dwg_model_item_visible, 290); // DWG_model_item_visible
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
 #if defined (DEBUG_CLASSES) || defined (IS_FREE)
 // called COORDINATION_MODEL in the DXF docs
 // also called NAVISWORKSREFERENCE
@@ -5509,20 +5524,6 @@ DWG_ENTITY (NAVISWORKSMODEL)
   FIELD_BD (insertion_unit_scale_factor, 40);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
-
-// (varies)
-// Stored in ACAD_BIM_DEFINITIONS dictionary
-DWG_OBJECT (NAVISWORKSMODELDEF)
-  HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbNavisworksModelDef);
-  FIELD_BS (class_version, 70);
-  FIELD_T (source_file_name, 1);
-  FIELD_B (loaded, 290);
-  FIELD_3BD (min_extent, 10);
-  FIELD_3BD (max_extent, 11);
-  FIELD_B (dwg_model_item_visible, 290); // DWG_model_item_visible
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
 
 // LiveMap raster image underlay r2015+. A raster image with the map data.
 DWG_ENTITY (GEOMAPIMAGE)

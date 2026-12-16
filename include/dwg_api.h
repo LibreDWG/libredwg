@@ -1864,6 +1864,7 @@ extern "C"
   typedef struct _dwg_object_MENTALRAYRENDERSETTINGS		dwg_obj_mentalrayrendersettings;
   typedef struct _dwg_object_MLEADEROBJECTCONTEXTDATA		dwg_obj_mleaderobjectcontextdata;
   typedef struct _dwg_object_MTEXTATTRIBUTEOBJECTCONTEXTDATA		dwg_obj_mtextattributeobjectcontextdata;
+  typedef struct _dwg_object_NAVISWORKSMODELDEF		dwg_obj_navisworksmodeldef;
   typedef struct _dwg_object_NEWSTDPARTPARLIST		dwg_obj_newstdpartparlist;
   typedef struct _dwg_object_NOTETEMPLATEDATA		dwg_obj_notetemplatedata;
   typedef struct _dwg_object_OBJECT_PTR		dwg_obj_object_ptr;
@@ -2313,7 +2314,6 @@ extern "C"
   typedef struct _dwg_object_IM_STATIC_MAN		dwg_obj_im_static_man;
   typedef struct _dwg_object_MAPIAMMODULE		dwg_obj_mapiammodule;
   typedef struct _dwg_object_MOTIONPATH		dwg_obj_motionpath;
-  typedef struct _dwg_object_NAVISWORKSMODELDEF		dwg_obj_navisworksmodeldef;
   typedef struct _dwg_object_POINTPATH		dwg_obj_pointpath;
   typedef struct _dwg_object_SMARTCENTERACTIONBODY		dwg_obj_smartcenteractionbody;
   typedef struct _dwg_object_SMARTCENTERACTIONBODYBASE		dwg_obj_smartcenteractionbodybase;
@@ -3743,6 +3743,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_mentalrayrendersettings, MENTALRAYRENDERSETTINGS);
   dwg_get_OBJECT_DECL (obj_mleaderobjectcontextdata, MLEADEROBJECTCONTEXTDATA);
   dwg_get_OBJECT_DECL (obj_mtextattributeobjectcontextdata, MTEXTATTRIBUTEOBJECTCONTEXTDATA);
+  dwg_get_OBJECT_DECL (obj_navisworksmodeldef, NAVISWORKSMODELDEF);
   dwg_get_OBJECT_DECL (obj_newstdpartparlist, NEWSTDPARTPARLIST);
   dwg_get_OBJECT_DECL (obj_notetemplatedata, NOTETEMPLATEDATA);
   dwg_get_OBJECT_DECL (obj_object_ptr, OBJECT_PTR);
@@ -4192,7 +4193,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_im_static_man, IM_STATIC_MAN);
     dwg_get_OBJECT_DECL (obj_mapiammodule, MAPIAMMODULE);
     dwg_get_OBJECT_DECL (obj_motionpath, MOTIONPATH);
-    dwg_get_OBJECT_DECL (obj_navisworksmodeldef, NAVISWORKSMODELDEF);
     dwg_get_OBJECT_DECL (obj_pointpath, POINTPATH);
     dwg_get_OBJECT_DECL (obj_smartcenteractionbody, SMARTCENTERACTIONBODY);
     dwg_get_OBJECT_DECL (obj_smartcenteractionbodybase, SMARTCENTERACTIONBODYBASE);
@@ -5641,6 +5641,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (MENTALRAYRENDERSETTINGS);
   DWG_GETALL_OBJECT_DECL (MLEADEROBJECTCONTEXTDATA);
   DWG_GETALL_OBJECT_DECL (MTEXTATTRIBUTEOBJECTCONTEXTDATA);
+  DWG_GETALL_OBJECT_DECL (NAVISWORKSMODELDEF);
   DWG_GETALL_OBJECT_DECL (NEWSTDPARTPARLIST);
   DWG_GETALL_OBJECT_DECL (NOTETEMPLATEDATA);
   DWG_GETALL_OBJECT_DECL (OBJECT_PTR);
@@ -6090,7 +6091,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (IM_STATIC_MAN);
     DWG_GETALL_OBJECT_DECL (MAPIAMMODULE);
     DWG_GETALL_OBJECT_DECL (MOTIONPATH);
-    DWG_GETALL_OBJECT_DECL (NAVISWORKSMODELDEF);
     DWG_GETALL_OBJECT_DECL (POINTPATH);
     DWG_GETALL_OBJECT_DECL (SMARTCENTERACTIONBODY);
     DWG_GETALL_OBJECT_DECL (SMARTCENTERACTIONBODYBASE);
@@ -7545,6 +7545,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (MENTALRAYRENDERSETTINGS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (MLEADEROBJECTCONTEXTDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (MTEXTATTRIBUTEOBJECTCONTEXTDATA);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (NAVISWORKSMODELDEF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (NEWSTDPARTPARLIST);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (NOTETEMPLATEDATA);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (OBJECT_PTR);
@@ -7994,7 +7995,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (IM_STATIC_MAN);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MAPIAMMODULE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MOTIONPATH);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (NAVISWORKSMODELDEF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (POINTPATH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SMARTCENTERACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (SMARTCENTERACTIONBODYBASE);

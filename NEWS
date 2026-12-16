@@ -15,7 +15,8 @@ Major features:
     DMDIMOBJECTCONTEXTDATA, ORDDIMOBJECTCONTEXTDATA, RADIMOBJECTCONTEXTDATA
     and RADIMLGOBJECTCONTEXTDATA, which has the first_arc_pt of the radial
     one (GH #1683), GEOPOSITIONMARKER with its embedded MTEXT, checked
-    with all DWG versions since r2000
+    with all DWG versions since r2000, NAVISWORKSMODELDEF, also with
+    ODA's class name AcDbNavisworksModelDef
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the
