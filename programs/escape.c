@@ -483,7 +483,8 @@ mtext_escape_line (const char *restrict line)
           break;
         default:
           {
-            if (c < 0x20 && c != 0x09 && c != 0x0A && c != 0x0D)
+            // char may be signed: keep the UTF-8 bytes >= 0x80
+            if ((unsigned char)c < 0x20 && c != 0x09 && c != 0x0A && c != 0x0D)
               {
                 APPEND_GROW (d, dest, end, len, "&#xFFFD;");
                 break;
@@ -560,6 +561,13 @@ mtext_wrap_text (const char *restrict text, double width, double text_height,
           cur_len = 0;
           line_count++;
           s++;
+          continue;
+        }
+      // the continuation bytes of a UTF-8 char: never split, not counted
+      if (((unsigned char)*s & 0xC0) == 0x80)
+        {
+          *d++ = *s++;
+          *d = 0;
           continue;
         }
       if (line_width + char_advance > width && cur_len > 0)

@@ -319,6 +319,21 @@ escape_mtext_plaintext_tests (void)
     }
 }
 
+/* UTF-8 is kept, and a line break does not split it */
+static void
+escape_mtext_utf8_tests (void)
+{
+  // 3 chars per line: the char advance is 0.6 * text_height
+  char *w = mtext_wrap_text ("25\xc2\xb0\xe6\x88\xbf", 1.8, 1.0, NULL);
+  char *s = w ? mtext_escape_line (w) : NULL;
+  if (s && strEQc (s, "25\xc2\xb0\n\xe6\x88\xbf"))
+    pass ();
+  else
+    fail ("mtext UTF-8 => \"%s\"", s ? s : "(null)");
+  free (w);
+  free (s);
+}
+
 /* The wide codepage converters had no tables for US-ASCII and ISO-8859-1
    and hit an assertion with chars >= 0x80, e.g. from SVG text. */
 static void
@@ -349,6 +364,7 @@ main (int argc, char const *argv[])
   escape_htmlescape_tests ();
   escape_htmlwescape_tests ();
   escape_mtext_plaintext_tests ();
+  escape_mtext_utf8_tests ();
   codepage_wide_ascii_latin1_tests ();
   return failed;
 }
