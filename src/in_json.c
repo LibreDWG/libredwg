@@ -1833,7 +1833,10 @@ json_eed (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               else if (strEQc (key, "value"))
                 {
                   Dwg_Eed_Data *data = obj->eed[i].data;
-                  if (!data)
+                  // "size" alone allocates the data, but only "code" counts
+                  // its code byte in have: without it, the string of case 0
+                  // overflowed the allocation by one byte (the NUL).
+                  if (!data || !seen_code)
                     {
                       LOG_ERROR ("Missing eed[%u].code field", i);
                       break;
