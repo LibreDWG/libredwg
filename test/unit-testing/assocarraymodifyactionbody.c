@@ -51,17 +51,9 @@ api_process (dwg_object *obj)
     fail ("ASSOCARRAYMODIFYACTIONBODY.items");
   for (unsigned i = 0; i < num_items; i++)
     {
-      CHK_SUBCLASS_TYPE (items[i], ARRAYITEMLOCATOR, itemloc1, BL);
-      CHK_SUBCLASS_TYPE (items[i], ARRAYITEMLOCATOR, itemloc2, BL);
-      CHK_SUBCLASS_TYPE (items[i], ARRAYITEMLOCATOR, itemloc3, BL);
-      // FIXME CHK_SUBCLASS_VECTOR_TYPE (items[i], ARRAYITEMLOCATOR,
-      // "itemloc[3]", 3, BL);
-      // ok ("ASSOCARRAYMODIFYACTIONBODY.items[%d].itemloc[0]: " FORMAT_BL, i,
-      // items[i].itemloc[0]); ok
-      // ("ASSOCARRAYMODIFYACTIONBODY.items[%d].itemloc[1]: " FORMAT_BL, i,
-      // items[i].itemloc[1]); ok
-      // ("ASSOCARRAYMODIFYACTIONBODY.items[%d].itemloc[2]: " FORMAT_BL, i,
-      // items[i].itemloc[2]);
+      ok ("ASSOCARRAYMODIFYACTIONBODY.items[%u].itemloc: (" FORMAT_BL
+          ", " FORMAT_BL ", " FORMAT_BL ")",
+          i, items[i].itemloc[0], items[i].itemloc[1], items[i].itemloc[2]);
     }
 #endif
 }
