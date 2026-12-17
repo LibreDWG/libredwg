@@ -2855,76 +2855,34 @@ bit_read_T (Bit_Chain *restrict dat)
     return bit_read_TV (dat);
 }
 
-/* U+D800..U+DFFF are UTF-16 surrogate halves. They stand for a code point only
-   in pairs, and RFC 3629 forbids encoding them in UTF-8 at all -- which is why
-   bit_utf8_to_TU above already refuses them on the way in ("reject overlong
-   encodings and UTF-16 surrogates"). Writing them out regardless, as the
-   "windows ucs-2 has no D800-DC00 surrogate pairs, go straight up" comments
-   below assumed was safe, produces a DXF that no UTF-8 decoder accepts: iconv
-   and Python reject the file, and AutoCAD refuses the whole drawing over a
-   single such name (GH #1021, an APPID whose name in the DWG is damaged). One
-   surrogate makes 106000 good lines unreadable.
-
-   U+FFFD is the standard substitute and takes the same three bytes, so nothing
-   else about these loops changes. Combining a genuine pair into the
-   supplementary code point it denotes would recover more, and is the natural
-   next step; this only guarantees the output is well-formed. */
-#define NO_LONE_SURROGATE(c)                                                  \
-  do                                                                          \
-    {                                                                         \
-      if ((c) >= 0xD800 && (c) <= 0xDFFF)                                     \
-        (c) = 0xFFFD;                                                         \
-    }                                                                         \
-  while (0)
-
-/* converts UCS-2LE to UTF-8.
-   first pass to get the dest len. single malloc.
- */
-char *
-bit_TU_to_utf8 (const BITCODE_TU restrict wstr)
+/* TU strings can point into packed fields. Read units in native byte order
+   without requiring alignment. */
+static uint16_t
+tu_unit (const BITCODE_TU wstr, size_t index)
 {
-  BITCODE_TU tmp = wstr;
-  char *str;
-  int i, len = 0;
-  uint16_t c = 0;
+  uint16_t unit;
+  memcpy (&unit, (const unsigned char *)wstr + index * sizeof (unit),
+          sizeof (unit));
+  return unit;
+}
 
-  if (!wstr)
+/* Convert exactly wlen UTF-16 units. An unpaired surrogate is U+FFFD. */
+static char *
+tu_to_utf8 (const BITCODE_TU wstr, size_t wlen)
+{
+  size_t len = wlen;
+  size_t out = 0;
+  char *str;
+  if (wlen > (SIZE_MAX - 1) / 3)
     return NULL;
-#ifdef HAVE_ALIGNED_ACCESS_REQUIRED
-  /* access bytewise. cannot copy to heap yet, because we have no length */
-  if ((uintptr_t)wstr % SIZEOF_SIZE_T)
+
+  /* Counting the halves separately reserves six bytes for a four-byte
+     pair, and gives the exact size for strings without pairs. */
+  for (size_t i = 0; i < wlen; i++)
     {
-      unsigned char *b = (unsigned char *)wstr;
-      c = TU_to_int (b);
-      while (c)
-        {
-          len++;
-          if (c >= 0x80)
-            {
-              len++;
-              if (c >= 0x800)
-                len++;
-            }
-          b += 2;
-          c = TU_to_int (b);
-        }
+      uint16_t unit = tu_unit (wstr, i);
+      len += (unit >= 0x80) + (unit >= 0x800);
     }
-  else
-#endif
-    while ((c = *tmp++))
-      {
-        len++;
-        if (c >= 0x80)
-          {
-            len++;
-            if (c >= 0x800)
-              len++;
-          }
-#if 0
-        loglevel = 5;
-        LOG_INSANE ("U+%04X ", c);
-#endif
-      }
   str = (char *)malloc (len + 1);
   if (!str)
     {
@@ -2932,77 +2890,58 @@ bit_TU_to_utf8 (const BITCODE_TU restrict wstr)
       LOG_ERROR ("Out of memory");
       return NULL;
     }
-  i = 0;
-  tmp = wstr;
-#ifdef HAVE_ALIGNED_ACCESS_REQUIRED
-  if ((uintptr_t)wstr % SIZEOF_SIZE_T)
-    {
-      unsigned char *b = (unsigned char *)wstr;
-      // possible gcc bug
-      c = TU_to_int (b);
-      while (c && i < len)
-        {
-          if (c < 0x80)
-            {
-              str[i++] = c & 0xFF;
-            }
-          else if (c < 0x800)
-            {
-              str[i++] = (c >> 6) | 0xC0;
-              str[i++] = (c & 0x3F) | 0x80;
-            }
-          else /* if (c < 0x10000) */
-            {
-              NO_LONE_SURROGATE (c);
-              str[i++] = (c >> 12) | 0xE0;
-              str[i++] = ((c >> 6) & 0x3F) | 0x80;
-              str[i++] = (c & 0x3F) | 0x80;
-            }
 
-          b += 2;
-          c = TU_to_int (b);
+  for (size_t i = 0; i < wlen; i++)
+    {
+      uint32_t c = tu_unit (wstr, i);
+      if (c >= 0xd800 && c <= 0xdfff)
+        {
+          uint16_t next = 0;
+          if (c < 0xdc00 && i + 1 < wlen)
+            next = tu_unit (wstr, i + 1);
+          if (next >= 0xdc00 && next <= 0xdfff)
+            {
+              c = 0x10000 + ((c - 0xd800) << 10) + (next - 0xdc00);
+              i++;
+            }
+          else
+            c = 0xfffd;
+        }
+
+      if (c < 0x80)
+        str[out++] = c;
+      else if (c < 0x800)
+        {
+          str[out++] = (c >> 6) | 0xc0;
+          str[out++] = (c & 0x3f) | 0x80;
+        }
+      else if (c < 0x10000)
+        {
+          str[out++] = (c >> 12) | 0xe0;
+          str[out++] = ((c >> 6) & 0x3f) | 0x80;
+          str[out++] = (c & 0x3f) | 0x80;
+        }
+      else
+        {
+          str[out++] = (c >> 18) | 0xf0;
+          str[out++] = ((c >> 12) & 0x3f) | 0x80;
+          str[out++] = ((c >> 6) & 0x3f) | 0x80;
+          str[out++] = (c & 0x3f) | 0x80;
         }
     }
-  else
-#endif
-    while ((c = *tmp++) && i < len)
-      {
-        if (c < 0x80)
-          {
-            str[i++] = c & 0xFF;
-          }
-        else if (c < 0x800)
-          {
-            str[i++] = (c >> 6) | 0xC0;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        else /* if (c < 0x10000) */
-          {  /* windows ucs-2 has no D800-DC00 surrogate pairs. go straight up
-              */
-            /*if (i+3 > len) {
-              str = realloc(str, i+3);
-              len = i+2;
-            }*/
-            NO_LONE_SURROGATE (c);
-            str[i++] = (c >> 12) | 0xE0;
-            str[i++] = ((c >> 6) & 0x3F) | 0x80;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        /*
-        else if (c < 0x110000)
-          {
-            str[i++] = (c >> 18) | 0xF0;
-            str[i++] = ((c >> 12) & 0x3F) | 0x80;
-            str[i++] = ((c >> 6) & 0x3F) | 0x80;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        else
-          HANDLER (OUTPUT, "ERROR: overlarge unicode codepoint U+%0X", c);
-       */
-      }
-  if (i <= len + 1)
-    str[i] = '\0';
+  str[out] = '\0';
   return str;
+}
+
+char *
+bit_TU_to_utf8 (const BITCODE_TU restrict wstr)
+{
+  size_t wlen = 0;
+  if (!wstr)
+    return NULL;
+  while (tu_unit (wstr, wlen))
+    wlen++;
+  return tu_to_utf8 (wstr, wlen);
 }
 
 /* If wstr points into the area, the wide NUL must be inside of it: the
@@ -3027,105 +2966,12 @@ bit_TU_terminated_in_area (const void *restrict area, const size_t size,
 char *
 bit_TU_to_utf8_size (const BITCODE_TU restrict wstr, const size_t max_wchars)
 {
-  BITCODE_TU tmp = wstr;
-  char *str;
   size_t wlen = 0;
-  int i, len = 0;
-  uint16_t c = 0;
-
-  if (!wstr || !max_wchars)
+  if (!wstr)
     return NULL;
-  wlen = bit_wcs2nlen (wstr, max_wchars);
-  if (wlen == 0 && wstr[0] != 0)
-    return NULL; /* not null-terminated within max_wchars */
-#ifdef HAVE_ALIGNED_ACCESS_REQUIRED
-  if ((uintptr_t)wstr % SIZEOF_SIZE_T)
-    {
-      unsigned char *b = (unsigned char *)wstr;
-      c = TU_to_int (b);
-      while (c && wlen--)
-        {
-          len++;
-          if (c >= 0x80)
-            {
-              len++;
-              if (c >= 0x800)
-                len++;
-            }
-          b += 2;
-          c = TU_to_int (b);
-        }
-    }
-  else
-#endif
-    {
-      while ((c = *tmp++) && wlen--)
-        {
-          len++;
-          if (c >= 0x80)
-            {
-              len++;
-              if (c >= 0x800)
-                len++;
-            }
-        }
-    }
-  str = (char *)malloc (len + 1);
-  if (!str)
-    {
-      loglevel |= 1;
-      LOG_ERROR ("Out of memory");
-      return NULL;
-    }
-  i = 0;
-  tmp = wstr;
-#ifdef HAVE_ALIGNED_ACCESS_REQUIRED
-  if ((uintptr_t)wstr % SIZEOF_SIZE_T)
-    {
-      unsigned char *b = (unsigned char *)wstr;
-      c = TU_to_int (b);
-      while (c && i < len)
-        {
-          if (c < 0x80)
-            str[i++] = c & 0xFF;
-          else if (c < 0x800)
-            {
-              str[i++] = (c >> 6) | 0xC0;
-              str[i++] = (c & 0x3F) | 0x80;
-            }
-          else
-            {
-              NO_LONE_SURROGATE (c);
-              str[i++] = (c >> 12) | 0xE0;
-              str[i++] = ((c >> 6) & 0x3F) | 0x80;
-              str[i++] = (c & 0x3F) | 0x80;
-            }
-          b += 2;
-          c = TU_to_int (b);
-        }
-    }
-  else
-#endif
-    while ((c = *tmp++) && i < len)
-      {
-        if (c < 0x80)
-          str[i++] = c & 0xFF;
-        else if (c < 0x800)
-          {
-            str[i++] = (c >> 6) | 0xC0;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        else
-          {
-            NO_LONE_SURROGATE (c);
-            str[i++] = (c >> 12) | 0xE0;
-            str[i++] = ((c >> 6) & 0x3F) | 0x80;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-      }
-  if (i <= len + 1)
-    str[i] = '\0';
-  return str;
+  while (wlen < max_wchars && tu_unit (wstr, wlen))
+    wlen++;
+  return wlen == max_wchars ? NULL : tu_to_utf8 (wstr, wlen);
 }
 
 #define EXTEND_SIZE(str, i, len)                                              \
@@ -3143,101 +2989,32 @@ bit_TU_to_utf8_size (const BITCODE_TU restrict wstr, const size_t max_wchars)
         str = _tmp;                                                           \
     }
 
-/* converts UCS-2LE to UTF-8. len is the wstr length, not the resulting
-   utf8-size. single pass with realloc. */
+/* len is the maximum number of UTF-16 units, excluding any terminator. */
 char *
 bit_TU_to_utf8_len (const BITCODE_TU restrict wstr, const int len)
 {
-  BITCODE_TU tmp = wstr;
-  char *str;
-  int i = 0;
-  uint16_t c = 0;
-
-  if (!wstr || !len)
+  size_t wlen = 0;
+  if (!wstr || len <= 0)
     return NULL;
-  str = (char *)malloc (len + 1);
-  if (!str)
-    {
-      loglevel |= 1;
-      LOG_ERROR ("Out of memory");
-      return NULL;
-    }
-  i = 0;
-  tmp = wstr;
-#ifdef HAVE_ALIGNED_ACCESS_REQUIRED
-  if ((uintptr_t)wstr % SIZEOF_SIZE_T)
-    {
-      unsigned char *b = (unsigned char *)wstr;
-      // possible gcc bug
-      c = TU_to_int (b);
-      while (c && i < len)
-        {
-          if (c < 0x80)
-            {
-              str[i++] = c & 0xFF;
-            }
-          else if (c < 0x800)
-            {
-              EXTEND_SIZE (str, i + 1, len);
-              str[i++] = (c >> 6) | 0xC0;
-              str[i++] = (c & 0x3F) | 0x80;
-            }
-          else /* if (c < 0x10000) */
-            {
-              EXTEND_SIZE (str, i + 2, len);
-              NO_LONE_SURROGATE (c);
-              str[i++] = (c >> 12) | 0xE0;
-              str[i++] = ((c >> 6) & 0x3F) | 0x80;
-              str[i++] = (c & 0x3F) | 0x80;
-            }
+  while (wlen < (size_t)len && tu_unit (wstr, wlen))
+    wlen++;
+  return tu_to_utf8 (wstr, wlen);
+}
 
-          b += 2;
-          c = TU_to_int (b);
-        }
-    }
-  else
-#endif
-    while ((c = *tmp++) && i < len)
-      {
-        if (c < 0x80)
-          {
-            str[i++] = c & 0xFF;
-          }
-        else if (c < 0x800)
-          {
-            EXTEND_SIZE (str, i + 1, len);
-            str[i++] = (c >> 6) | 0xC0;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        else /* if (c < 0x10000) */
-          {  /* windows ucs-2 has no D800-DC00 surrogate pairs. go straight up
-              */
-            /*if (i+3 > len) {
-              str = realloc(str, i+3);
-              len = i+2;
-            }*/
-            EXTEND_SIZE (str, i + 2, len);
-            NO_LONE_SURROGATE (c);
-            str[i++] = (c >> 12) | 0xE0;
-            str[i++] = ((c >> 6) & 0x3F) | 0x80;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        /*
-        else if (c < 0x110000)
-          {
-            EXTEND_SIZE(str, i + 3, len);
-            str[i++] = (c >> 18) | 0xF0;
-            str[i++] = ((c >> 12) & 0x3F) | 0x80;
-            str[i++] = ((c >> 6) & 0x3F) | 0x80;
-            str[i++] = (c & 0x3F) | 0x80;
-          }
-        else
-          HANDLER (OUTPUT, "ERROR: overlarge unicode codepoint U+%0X", c);
-       */
-      }
-  EXTEND_SIZE (str, i + 1, len);
-  str[i] = '\0';
-  return str;
+/* The code point of a valid four-byte UTF-8 sequence, else 0. c is the lead
+   byte, s and len the bytes after it. */
+static uint32_t
+utf8_supplementary (const unsigned char c, const char *restrict str,
+                    const size_t len)
+{
+  const unsigned char *s = (const unsigned char *)str;
+  uint32_t wc;
+  if (c < 0xf0 || c > 0xf4 || len < 3 || (s[0] & 0xc0) != 0x80
+      || (s[1] & 0xc0) != 0x80 || (s[2] & 0xc0) != 0x80)
+    return 0;
+  wc = ((uint32_t)(c & 7) << 18) | ((uint32_t)(s[0] & 0x3f) << 12)
+       | ((uint32_t)(s[1] & 0x3f) << 6) | (s[2] & 0x3f);
+  return wc >= 0x10000 && wc <= 0x10ffff ? wc : 0;
 }
 
 /** converts UTF-8 (dxf,json) to ASCII TV.
@@ -3257,6 +3034,7 @@ bit_utf8_to_TV (char *restrict dest, const unsigned char *restrict src,
   const unsigned char *ends = src + srclen;
   char *d = dest;
   const bool is_asian_cp = dwg_codepage_isasian ((const Dwg_Codepage)codepage);
+  uint32_t sup;
 
   while ((c = *s++))
     {
@@ -3397,9 +3175,20 @@ bit_utf8_to_TV (char *restrict dest, const unsigned char *restrict src,
           s++;
           s++;
         }
+      // a surrogate pair, as ODA
+      else if (s < ends
+               && (sup = utf8_supplementary (c, (const char *)s, ends - s)))
+        {
+          if (dest + 14 >= endp)
+            return NULL;
+          sup -= 0x10000;
+          sprintf (dest, "\\U+%04X\\U+%04X", 0xd800 | (unsigned)(sup >> 10),
+                   0xdc00 | (unsigned)(sup & 0x3ff));
+          dest += 14;
+          s += 3;
+        }
       if (s >= ends)
         break;
-      /* everything above 0xf0 exceeds ucs-2, 4-6 byte seqs */
     }
 
   if (dest >= endp)
@@ -3455,20 +3244,27 @@ bit_u_expand (const char *src)
       // printf("p: %s %p\n", p, p);
       if (s[1] == 'U' && 1 == sscanf (s, "\\U+%4hx", &wc))
         {
-          uint16_t wp[2] = { wc, 0 };
-          // the u8 is always shorter than the src sequence of len 7
-          char *u8 = bit_TU_to_utf8 (&wp[0]);
-          size_t l = strlen (u8);
+          uint16_t wp[3] = { wc, 0, 0 };
+          size_t n = 7, l;
+          char *u8;
+          // a surrogate pair
+          if ((wc & 0xfc00) == 0xd800 && bit_is_U_expand (&s[7]) == &s[7]
+              && 1 == sscanf (&s[7], "\\U+%4hx", &wc)
+              && (wc & 0xfc00) == 0xdc00)
+            {
+              wp[1] = wc;
+              n = 14;
+            }
+          // the u8 is always shorter than the src sequence of len n
+          u8 = bit_TU_to_utf8 (&wp[0]);
+          l = strlen (u8);
           // printf("wc: %hu\n", wc);
           // printf("u8: %s, l: %" PRIuSIZE ", lp: %" PRIuSIZE "\n", u8, l,
           // lp); printf("u8: { %hx, %hx }\n", (unsigned char)u8[0], (unsigned
           // char)u8[1]);
           memcpy (s, u8, l + 1);
-          if (lp > 7)
-            {
-              // printf("p[7]: %d, l: %" PRIuSIZE "\n", (int)p[7], lp);
-              memmove (&s[l], &s[7], lp - 6);
-            }
+          if (lp > n)
+            memmove (&s[l], &s[n], lp - n + 1);
           if (u8 != (char *)&wp[0])
             free (u8);
         }
@@ -3725,7 +3521,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
   }
 }
 
-/** converts UTF-8 to UCS-2. Returns a copy.
+/** converts UTF-8 to UTF-16. Returns a copy.
     TODO: unquote json_cquote as above.
  */
 ATTRIBUTE_MALLOC
@@ -3736,6 +3532,7 @@ bit_utf8_to_TU (char *restrict str, const unsigned cquoted)
   size_t i = 0;
   size_t len;
   unsigned char c;
+  uint32_t scalar;
   char *tstr = NULL;
 
   if (!str)
@@ -3832,12 +3629,19 @@ bit_utf8_to_TU (char *restrict str, const unsigned cquoted)
               len--;
             }
         }
+      else if ((scalar = utf8_supplementary (c, str, len)))
+        {
+          scalar -= 0x10000;
+          wstr[i++] = 0xd800 | (scalar >> 10);
+          wstr[i++] = 0xdc00 | (scalar & 0x3ff);
+          str += 3;
+          len -= 3;
+        }
       else
         {
           loglevel |= 1;
           LOG_WARN ("utf-8: BAD_CONTINUATION_BYTE %s", &str[-1]);
         }
-      /* everything above 0xf0 exceeds ucs-2, 4-6 byte seqs */
     }
   if (tstr)
     free (tstr);

@@ -1008,12 +1008,19 @@ bit_utf8_to_TV_tests (void)
     pass ();
   else
     fail ("bit_utf8_to_TV %s as CP869 (DD %2X)", p, (unsigned)*p);
+  p = bit_utf8_to_TV (dest, (const unsigned char *)"😀", sizeof (dest),
+                      strlen ("😀"), 0, CP_ISO_8859_1);
+  if (strEQc (p, "\\U+D83D\\U+DE00"))
+    pass ();
+  else
+    fail ("bit_utf8_to_TV %s as surrogate pair", p);
 }
 
 static void
 bit_utf8_to_TU_tests (void)
 {
   BITCODE_TU p;
+  char *s;
 
   p = bit_utf8_to_TU ((char *)"Ë", 0); // "\xc3\x8b"
   if (*p == 0xCB && !p[1])
@@ -1035,13 +1042,22 @@ bit_utf8_to_TU_tests (void)
   else
     fail ("bit_utf8_to_TU U+03B4 => %2X%2X", p[0], p[1]);
   free (p);
+
+  p = bit_utf8_to_TU ((char *)"😀", 0); // U+1F600, a surrogate pair
+  s = bit_TU_to_utf8 (p);
+  if (p[0] == 0xD83D && p[1] == 0xDE00 && !p[2] && strEQc (s, "😀"))
+    pass ();
+  else
+    fail ("bit_utf8_to_TU U+1F600 => %2X%2X => %s", p[0], p[1], s);
+  free (s);
+  free (p);
 }
 
 static void
 bit_TV_to_utf8_tests (void)
 {
   char *p;
-  char *srcu = strdup ("Test\\U+0234"); // ȴ
+  char *srcu = strdup ("Test\\U+0234\\U+D83D\\U+DE00");
   const char *src1 = "Test\xc4";        // Ä
   const char *src2 = "Test\xc6";        // Ć \U+0106
   const char *src7 = "Test\xd3";        // Σ
@@ -1050,12 +1066,12 @@ bit_TV_to_utf8_tests (void)
 
   ok ("bit_TV_to_utf8_tests init");
   p = bit_TV_to_utf8 ((char *)srcu, CP_ISO_8859_1);
-  if (strEQc (p, "Test\xc8\xb4"))
+  if (strEQc (p, "Test\xc8\xb4\xf0\x9f\x98\x80"))
     ok ("bit_TV_to_utf8_tests 8859-1");
   else
     {
       // on ppc64 it was U+3402	㐂 instead of U+0234
-      fail ("bit_TV_to_utf8 %s ISO_8859_1, not Testȴ", p);
+      fail ("bit_TV_to_utf8 %s ISO_8859_1, not Testȴ😀", p);
       for (size_t i = 0; i < strlen (p); i++)
         printf ("\\x%02x", (unsigned char)p[i]);
       printf ("\n");
