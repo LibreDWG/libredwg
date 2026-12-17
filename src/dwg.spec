@@ -2692,8 +2692,7 @@ DWG_ENTITY (SPLINE)
       FIELD_VALUE (flag) = 8 +          /* planar */
         FIELD_VALUE (closed_b) +        /* 1 */
         (FIELD_VALUE (periodic) << 1) + /* 2 */
-        (FIELD_VALUE (rational) << 2) + /* 4 */
-        (FIELD_VALUE (weighted) << 4);  /* 16 */
+        (FIELD_VALUE (rational) << 2);  /* 4 */
         // ignore method fit points and closed bits
         /*((FIELD_VALUE (splineflags) & ~5) << 7)*/
       LOG_TRACE ("=> flag: %d [70]\n", FIELD_VALUE (flag));

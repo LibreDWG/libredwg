@@ -6312,7 +6312,7 @@ test_dxf_spline_grouped_weights (void)
         "10\n0\n20\n0\n30\n0\n10\n1\n20\n2\n30\n0\n10\n3\n20\n4\n30\n0\n"
         "0\nENDSEC\n0\nEOF\n";
   Bit_Chain dat = { 0 };
-  Dwg_Data dwg = { 0 };
+  Dwg_Data dwg = { 0 }, dwg2 = { 0 };
   Dwg_Object *obj;
   Dwg_Entity_SPLINE *s;
 
@@ -6329,6 +6329,16 @@ test_dxf_spline_grouped_weights (void)
     fail ("dxf_spline_grouped_weights: expected weights 1, 0.5, 1");
   else
     ok ("dxf_spline_grouped_weights");
+  // weighted is not the linear flag 16
+  dwg.header.version = R_2000;
+  unlink ("spline_weights.dwg");
+  if (dwg_write_file ("spline_weights.dwg", &dwg) >= DWG_ERR_CRITICAL
+      || dwg_read_file ("spline_weights.dwg", &dwg2) >= DWG_ERR_CRITICAL
+      || !(obj = first_object (&dwg2, DWG_TYPE_SPLINE))
+      || obj->tio.entity->tio.SPLINE->flag != 12)
+    fail ("dxf_spline_grouped_weights: flag is not 12");
+  unlink ("spline_weights.dwg");
+  dwg_free (&dwg2);
   dwg_free (&dwg);
   return !!numfailed ();
 }
