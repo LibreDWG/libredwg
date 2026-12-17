@@ -5269,7 +5269,8 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         }
       else if (pair->code == 460)
         {
-          o->gradient_angle = deg2rad (pair->value.d);
+          // already in radians, unlike the 52 and 53
+          o->gradient_angle = pair->value.d;
           LOG_TRACE ("HATCH.gradient_angle = %f [BD 460]\n", pair->value.d);
         }
       else if (pair->code == 461)
