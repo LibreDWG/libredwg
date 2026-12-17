@@ -11,7 +11,7 @@ api_process (dwg_object *obj)
   BITCODE_BL asdap_class_version; // 0
   BITCODE_H dep;
   /* AcDbAssocAsmbodyActionParam */
-  BITCODE_BS class_version;
+  BITCODE_BL class_version;
   _3DSOLID_FIELDS;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
@@ -23,7 +23,7 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, aap_version, BL);
   CHK_ENTITY_UTF8TEXT (_obj, ASSOCASMBODYACTIONPARAM, name);
   CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, asdap_class_version, BL);
-  CHK_ENTITY_H (_obj, ASSOCEDGEACTIONPARAM, dep);
+  CHK_ENTITY_H (_obj, ASSOCASMBODYACTIONPARAM, dep);
 
   CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, class_version, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCASMBODYACTIONPARAM, acis_empty, B);

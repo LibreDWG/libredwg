@@ -32,7 +32,8 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, PROXY_ENTITY, proxy_graphics_size, BL);
   CHK_ENTITY_BINARY (_obj, PROXY_ENTITY, proxy_graphics, proxy_graphics_size);
 
-  if ((data_numbits / 8) > obj->size)
+  // no obj->size when imported from DXF
+  if (obj->size && (data_numbits / 8) > obj->size)
     fail ("Invalid PROXY_ENTITY.data_numbits %u / 8 > %u size",
           (unsigned)data_numbits, (unsigned)obj->size);
   CHK_ENTITY_TYPE (_obj, PROXY_ENTITY, num_objids, BL);
