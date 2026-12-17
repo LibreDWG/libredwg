@@ -173,7 +173,7 @@ jobs:
     # each of decode2.c, encode2.c, out_dxfb.c, out_json.c needs ~4G
     - run: make -j2
     - run: cd /lib64 && sudo ln -s /usr/powerpc64-linux-gnu/lib/ld64.so.1
-    - run: make -j$(nproc) check-minimal
+    - run: make -j2 check-minimal
   s390x-big-endian:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -193,7 +193,7 @@ jobs:
     - run: CC="ccache s390x-linux-gnu-gcc" ./configure --host=s390x-linux-gnu --disable-bindings --disable-python --disable-docs --disable-plugins
     # each of decode2.c, encode2.c, out_dxfb.c, out_json.c needs ~4G
     - run: make -j2
-    - run: make -j$(nproc) check-minimal
+    - run: make -j2 check-minimal
   linux-cmake:
     runs-on: ubuntu-latest
     timeout-minutes: 30
