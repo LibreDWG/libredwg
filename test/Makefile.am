@@ -396,6 +396,7 @@ TESTDATA = \
     test-data/2018/layer_index.dxf \
     test-data/2018/lightlist.dxf \
     test-data/2018/long_transaction.dxf \
+    test-data/2018/mpolygon.dxf \
     test-data/2018/navisworksmodeldef.dxf \
     test-data/2018/object_ptr.dxf \
     test-data/2018/oleframe.dxf \

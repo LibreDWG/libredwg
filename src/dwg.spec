@@ -5217,6 +5217,7 @@ DWG_ENTITY (MPOLYGON)
   FIELD_BL (num_loops, 91);
   REPEAT (num_loops, loops, Dwg_MPOLYGON_Loop)
   REPEAT_BLOCK
+      DXF { VALUE_BL (2, 92); } // the path type: a polyline, as ODA
       SUB_FIELD_B (loops[rcount1], closed, 73);
       SUB_FIELD_B (loops[rcount1], bulges_present, 72);
       SUB_FIELD_BL (loops[rcount1], num_verts, 93);
@@ -5262,15 +5263,15 @@ DWG_ENTITY (MPOLYGON)
   //FIELD_BL (num_seeds, 98);
   //VALUEOUTOFBOUNDS (num_seeds, 10000)
   //FIELD_2RD_VECTOR (seeds, num_seeds, 10);
-#ifdef IS_DXF
-  SINCE (R_2004)
-    {
-      if (_obj->is_gradient_fill)
-        error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,(Dwg_Entity_HATCH *)_obj);
-    }
-#endif
 
-  FIELD_CMC (pattern_color, 63);
+  DXF {
+    // not in the DXF before r2004, as ODA
+    SINCE (R_2004) {
+      FIELD_CMC (pattern_color, 63);
+    }
+  } else {
+    FIELD_CMC (pattern_color, 63);
+  }
   FIELD_2RD (offset_vector, 11);
   // the loops which are not in the hatch
   FIELD_BL (num_degenerate_loops, 99);
@@ -5297,6 +5298,13 @@ DWG_ENTITY (MPOLYGON)
       SET_PARENT_OBJ (degenerate_loops[rcount1]);
   END_REPEAT_BLOCK
   END_REPEAT (degenerate_loops);
+#ifdef IS_DXF
+  // the gradient is last in the DXF, also without a gradient fill, as ODA
+  SINCE (R_2004)
+    {
+      error |= DWG_FUNC_N (ACTION,_HATCH_gradientfill)(dat,str_dat,obj,(Dwg_Entity_HATCH *)_obj);
+    }
+#endif
 
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END

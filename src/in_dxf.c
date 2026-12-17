@@ -5306,6 +5306,361 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
 #  undef CHK_deflines
 #  undef CHK_seeds
 
+/* The MPOLYGON from its 91 on: the polyline loops, the pattern, the
+   degenerate loops and the gradient. The loops start with the 92 as ODA
+   writes them, or with the 73 without it. Returns the pair with code 0. */
+static Dxf_Pair *
+add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+              Dxf_Pair *restrict pair)
+{
+  Dwg_Entity_MPOLYGON *o = obj->tio.entity->tio.MPOLYGON;
+  Dwg_MPOLYGON_Loop *loops = NULL; // the current list
+  BITCODE_BL num_loops = 0;
+  Dwg_MPOLYGON_Loop *lp = NULL; // the current loop
+  int j = -1;                   // its index
+  int k = -1;                   // the current vertex or dash
+  int have_92 = 0;              // the 92 started this loop
+  int c = -1;                   // the current gradient color
+
+  // a repeated count would overwrite its array
+#  define MPOLYGON_ONCE(ptr)                                                  \
+    if (ptr)                                                                  \
+      {                                                                       \
+        LOG_ERROR ("Repeated MPOLYGON %s", #ptr);                             \
+        goto error;                                                           \
+      }
+  // each list element needs a pair at least
+#  define MPOLYGON_COUNT(n)                                                   \
+    if (dat->byte >= dat->size || (n) > dat->size - dat->byte)                \
+      {                                                                       \
+        LOG_ERROR ("Invalid MPOLYGON count %u [%d]", (unsigned)(n),          \
+                   pair->code);                                               \
+        goto error;                                                           \
+      }
+
+  while (pair != NULL && pair->code != 0)
+    {
+      switch (pair->code)
+        {
+        case 91:
+        case 99:
+          {
+            const BITCODE_BL n = pair->value.u;
+            MPOLYGON_COUNT (n);
+            if (pair->code == 91)
+              {
+                MPOLYGON_ONCE (o->loops);
+              }
+            else
+              {
+                MPOLYGON_ONCE (o->degenerate_loops);
+              }
+            loops = n ? (Dwg_MPOLYGON_Loop *)xcalloc (
+                            n, sizeof (Dwg_MPOLYGON_Loop))
+                      : NULL;
+            if (n && !loops)
+              goto error;
+            if (pair->code == 91)
+              {
+                o->num_loops = n;
+                o->loops = loops;
+              }
+            else
+              {
+                o->num_degenerate_loops = n;
+                o->degenerate_loops = loops;
+              }
+            num_loops = n;
+            for (BITCODE_BL i = 0; i < n; i++)
+              loops[i].parent = o;
+            lp = NULL;
+            j = -1;
+            have_92 = 0;
+            LOG_TRACE ("MPOLYGON.num_%sloops = %u [BL %d]\n",
+                       pair->code == 99 ? "degenerate_" : "", n, pair->code);
+          }
+          break;
+        case 92: // the path type, not stored
+        case 73:
+          if (pair->code == 73 && have_92)
+            have_92 = 0; // the 92 started this loop already
+          else
+            {
+              if (j + 1 >= (int)num_loops)
+                {
+                  LOG_ERROR ("Too many MPOLYGON loops %d", j + 2);
+                  goto error;
+                }
+              lp = &loops[++j];
+              k = -1;
+              have_92 = pair->code == 92;
+            }
+          if (pair->code == 73)
+            {
+              lp->closed = pair->value.i ? 1 : 0;
+              LOG_TRACE ("MPOLYGON.loops[%d].closed = %d [B 73]\n", j,
+                         lp->closed);
+            }
+          break;
+        case 74:
+          if (!lp)
+            goto unknown;
+          lp->unknown_b74 = pair->value.i ? 1 : 0;
+          LOG_TRACE ("MPOLYGON.loops[%d].unknown_b74 = %d [B 74]\n", j,
+                     lp->unknown_b74);
+          break;
+        case 72:
+          if (!lp)
+            goto unknown;
+          lp->bulges_present = pair->value.i ? 1 : 0;
+          LOG_TRACE ("MPOLYGON.loops[%d].bulges_present = %d [B 72]\n", j,
+                     lp->bulges_present);
+          break;
+        case 93:
+          if (!lp)
+            goto unknown;
+          MPOLYGON_ONCE (lp->verts);
+          MPOLYGON_COUNT (pair->value.u);
+          lp->num_verts = pair->value.u;
+          if (lp->num_verts)
+            {
+              lp->verts = (Dwg_MPOLYGON_Vertex *)xcalloc (
+                  lp->num_verts, sizeof (Dwg_MPOLYGON_Vertex));
+              if (!lp->verts)
+                {
+                  lp->num_verts = 0;
+                  goto error;
+                }
+              for (BITCODE_BL i = 0; i < lp->num_verts; i++)
+                lp->verts[i].parent = lp;
+            }
+          k = -1;
+          LOG_TRACE ("MPOLYGON.loops[%d].num_verts = %u [BL 93]\n", j,
+                     lp->num_verts);
+          break;
+        case 10:
+          if (!lp || k + 1 >= (int)lp->num_verts)
+            goto unknown;
+          lp->verts[++k].point.x = pair->value.d;
+          break;
+        case 20:
+          if (!lp || k < 0)
+            goto unknown;
+          lp->verts[k].point.y = pair->value.d;
+          LOG_TRACE ("MPOLYGON.loops[%d].verts[%d].point = (%f, %f) [2RD "
+                     "10]\n",
+                     j, k, lp->verts[k].point.x, pair->value.d);
+          break;
+        case 42:
+          if (!lp || k < 0)
+            goto unknown;
+          lp->verts[k].bulge = pair->value.d;
+          LOG_TRACE ("MPOLYGON.loops[%d].verts[%d].bulge = %f [BD 42]\n", j, k,
+                     pair->value.d);
+          break;
+        case 76:
+          o->pattern_type = (BITCODE_BS)pair->value.i;
+          LOG_TRACE ("MPOLYGON.pattern_type = %d [BS 76]\n", pair->value.i);
+          break;
+        case 52:
+          o->angle = deg2rad (pair->value.d);
+          LOG_TRACE ("MPOLYGON.angle = %f [BD 52]\n", o->angle);
+          break;
+        case 41:
+          o->scale_spacing = pair->value.d;
+          LOG_TRACE ("MPOLYGON.scale_spacing = %f [BD 41]\n", pair->value.d);
+          break;
+        case 77:
+          o->double_flag = pair->value.i ? 1 : 0;
+          LOG_TRACE ("MPOLYGON.double_flag = %d [B 77]\n", o->double_flag);
+          break;
+        case 78:
+          MPOLYGON_ONCE (o->deflines);
+          MPOLYGON_COUNT (pair->value.u);
+          o->num_deflines = (BITCODE_BS)pair->value.u;
+          if (o->num_deflines)
+            {
+              o->deflines = (Dwg_HATCH_DefLine *)xcalloc (
+                  o->num_deflines, sizeof (Dwg_HATCH_DefLine));
+              if (!o->deflines)
+                {
+                  o->num_deflines = 0;
+                  goto error;
+                }
+            }
+          j = -1;
+          lp = NULL;
+          LOG_TRACE ("MPOLYGON.num_deflines = %u [BS 78]\n", o->num_deflines);
+          break;
+        case 53:
+          if (j + 1 >= (int)o->num_deflines)
+            goto unknown;
+          j++;
+          k = -1;
+          o->deflines[j].angle = deg2rad (pair->value.d);
+          LOG_TRACE ("MPOLYGON.deflines[%d].angle = %f [BD 53]\n", j,
+                     o->deflines[j].angle);
+          break;
+        case 43:
+        case 44:
+        case 45:
+        case 46:
+          if (!o->deflines || j < 0)
+            goto unknown;
+          if (pair->code == 43)
+            o->deflines[j].pt0.x = pair->value.d;
+          else if (pair->code == 44)
+            o->deflines[j].pt0.y = pair->value.d;
+          else if (pair->code == 45)
+            o->deflines[j].offset.x = pair->value.d;
+          else
+            o->deflines[j].offset.y = pair->value.d;
+          LOG_TRACE ("MPOLYGON.deflines[%d] = %f [BD %d]\n", j, pair->value.d,
+                     pair->code);
+          break;
+        case 79:
+          if (!o->deflines || j < 0)
+            goto unknown;
+          MPOLYGON_ONCE (o->deflines[j].dashes);
+          MPOLYGON_COUNT (pair->value.u);
+          o->deflines[j].num_dashes = (BITCODE_BS)pair->value.u;
+          if (o->deflines[j].num_dashes)
+            {
+              o->deflines[j].dashes = (BITCODE_BD *)xcalloc (
+                  o->deflines[j].num_dashes, sizeof (BITCODE_BD));
+              if (!o->deflines[j].dashes)
+                {
+                  o->deflines[j].num_dashes = 0;
+                  goto error;
+                }
+            }
+          k = -1;
+          LOG_TRACE ("MPOLYGON.deflines[%d].num_dashes = %u [BS 79]\n", j,
+                     o->deflines[j].num_dashes);
+          break;
+        case 49:
+          if (!o->deflines || j < 0 || k + 1 >= (int)o->deflines[j].num_dashes)
+            goto unknown;
+          o->deflines[j].dashes[++k] = pair->value.d;
+          LOG_TRACE ("MPOLYGON.deflines[%d].dashes[%d] = %f [BD 49]\n", j, k,
+                     pair->value.d);
+          break;
+        case 63: // the pattern color, or a gradient color after its 463
+          if (c >= 0)
+            dxf_set_CMC_index (&o->colors[c].color, pair->value.i);
+          else
+            dxf_set_CMC_index (&o->pattern_color, pair->value.i);
+          LOG_TRACE ("MPOLYGON.%s.index = %d [CMC 63]\n",
+                     c >= 0 ? "colors[].color" : "pattern_color",
+                     pair->value.i);
+          break;
+        case 421:
+          if (c >= 0)
+            dxf_set_CMC_rgb (&o->colors[c].color, pair->value.u);
+          else
+            dxf_set_CMC_rgb (&o->pattern_color, pair->value.u);
+          LOG_TRACE ("MPOLYGON.%s.rgb = %08X [CMC 421]\n",
+                     c >= 0 ? "colors[].color" : "pattern_color",
+                     pair->value.u);
+          break;
+        case 431:
+          if (c >= 0)
+            dxf_set_CMC_name (obj->parent, &o->colors[c].color,
+                              pair->value.s.ptr);
+          else
+            dxf_set_CMC_name (obj->parent, &o->pattern_color,
+                              pair->value.s.ptr);
+          LOG_TRACE ("MPOLYGON.%s.name = %s [CMC 431]\n",
+                     c >= 0 ? "colors[].color" : "pattern_color",
+                     pair->value.s.ptr);
+          break;
+        case 11:
+          o->offset_vector.x = pair->value.d;
+          break;
+        case 21:
+          o->offset_vector.y = pair->value.d;
+          LOG_TRACE ("MPOLYGON.offset_vector = (%f, %f) [2RD 11]\n",
+                     o->offset_vector.x, pair->value.d);
+          break;
+        case 450:
+          o->is_gradient_fill = pair->value.u;
+          LOG_TRACE ("MPOLYGON.is_gradient_fill = %u [BL 450]\n",
+                     pair->value.u);
+          break;
+        case 451:
+          o->reserved = pair->value.u;
+          LOG_TRACE ("MPOLYGON.reserved = %u [BL 451]\n", pair->value.u);
+          break;
+        case 452:
+          o->single_color_gradient = pair->value.u;
+          LOG_TRACE ("MPOLYGON.single_color_gradient = %u [BL 452]\n",
+                     pair->value.u);
+          break;
+        case 453:
+          MPOLYGON_ONCE (o->colors);
+          MPOLYGON_COUNT (pair->value.u);
+          o->num_colors = pair->value.u;
+          if (o->num_colors)
+            {
+              o->colors = (Dwg_HATCH_Color *)xcalloc (
+                  o->num_colors, sizeof (Dwg_HATCH_Color));
+              if (!o->colors)
+                {
+                  o->num_colors = 0;
+                  goto error;
+                }
+            }
+          LOG_TRACE ("MPOLYGON.num_colors = %u [BL 453]\n", o->num_colors);
+          break;
+        case 460: // in radians, unlike the 52 and 53
+          o->gradient_angle = pair->value.d;
+          LOG_TRACE ("MPOLYGON.gradient_angle = %f [BD 460]\n",
+                     o->gradient_angle);
+          break;
+        case 461:
+          o->gradient_shift = pair->value.d;
+          LOG_TRACE ("MPOLYGON.gradient_shift = %f [BD 461]\n", pair->value.d);
+          break;
+        case 462:
+          o->gradient_tint = pair->value.d;
+          LOG_TRACE ("MPOLYGON.gradient_tint = %f [BD 462]\n", pair->value.d);
+          break;
+        case 463:
+          if (c + 1 >= (int)o->num_colors)
+            goto unknown;
+          o->colors[++c].shift_value = pair->value.d;
+          LOG_TRACE ("MPOLYGON.colors[%d].shift_value = %f [BD 463]\n", c,
+                     pair->value.d);
+          break;
+        case 470:
+          DXF_SET_T (obj->parent, pair->value.s.ptr,
+                     dwg_dynapi_entity_set_value, o, "MPOLYGON",
+                     "gradient_name");
+          LOG_TRACE ("MPOLYGON.gradient_name = %s [T 470]\n",
+                     pair->value.s.ptr);
+          c = -1; // a 63 after it is the pattern color again
+          break;
+        default:
+          if (pair->code >= 1000 && pair->code < 1999)
+            {
+              add_eed (obj, "MPOLYGON", pair);
+              break;
+            }
+        unknown:
+          LOG_ERROR ("Unknown DXF code %d for %s", pair->code, "MPOLYGON");
+          break;
+        }
+      dxf_free_pair (pair);
+      pair = dxf_read_pair (dat);
+    }
+  return pair;
+error:
+  dxf_free_pair (pair);
+  return NULL;
+}
+#  undef MPOLYGON_ONCE
+#  undef MPOLYGON_COUNT
+
 /* The AnnotContext of the MULTILEADER and of the MLEADEROBJECTCONTEXTDATA */
 static Dwg_MLEADER_AnnotContext *
 mleader_ctx (const Dwg_Object *restrict obj)
@@ -20569,6 +20924,20 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (add_SPLINE (obj->tio.entity->tio.SPLINE, dat, pair, &j,
                               &flag, &spline_weight_idx))
                 goto next_pair;
+              else
+                goto search_field;
+            }
+          else if (obj->fixedtype == DWG_TYPE_MPOLYGON)
+            {
+              if (pair->code == 10 || pair->code == 20)
+                break; // the x and y of the elevation point
+              else if (pair->code == 91)
+                {
+                  pair = add_MPOLYGON (obj, dat, pair);
+                  if (!pair) // an invalid list: drop the object
+                    goto fail;
+                  goto end_object_loop;
+                }
               else
                 goto search_field;
             }
