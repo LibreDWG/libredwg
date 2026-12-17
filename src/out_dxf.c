@@ -5521,16 +5521,13 @@ GCC30_DIAG_IGNORE (-Wformat-nonliteral)
 static int
 dxf_thumbnail_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
-  Dwg_Chain *pic = &dwg->thumbnail;
-  // a r2007 section may be smaller than the offset (GHSA-63vm-xrm5-37jj)
-  if (pic->chain && pic->size && pic->size > 10 && pic->size > pic->byte)
+  const Dwg_Chain *pic = &dwg->thumbnail;
+  const size_t size = dwg_thumbnail_payload_size (pic);
+  if (size > 10)
     {
-      // R2004+ chain starts with 16-byte sentinel at byte 0, skip it
-      const size_t off = pic->byte;
-      const size_t sz = pic->size - off;
       SECTION (THUMBNAILIMAGE);
-      VALUE_RL (sz, 90);
-      VALUE_BINARY (pic->chain + off, sz, 310);
+      VALUE_RL (size, 90);
+      VALUE_BINARY (pic->chain + pic->byte, size, 310);
       ENDSEC ();
     }
   return 0;
