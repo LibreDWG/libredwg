@@ -24618,8 +24618,13 @@ dxf_thumbnail_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
         {
         case 0: // ENDSEC
           dxf_free_pair (pair);
-          if (written < dwg->thumbnail.size) // only what was read
-            dwg->thumbnail.size = written;
+          // Some older binary DXF output included the DWG opening sentinel.
+          dwg->thumbnail.byte = 0;
+          if (written >= 16
+              && !memcmp (dwg->thumbnail.chain,
+                          dwg_sentinel (DWG_SENTINEL_THUMBNAIL_BEGIN), 16))
+            dwg->thumbnail.byte = 16;
+          dwg->thumbnail.size = written - dwg->thumbnail.byte;
           return 0;
         case 90:
           // the 310 hex chunks need two bytes of input per byte
@@ -24630,6 +24635,7 @@ dxf_thumbnail_read (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
               return 1;
             }
           free (dwg->thumbnail.chain); // a repeated 90
+          dwg->thumbnail.byte = 0;
           written = 0;
           dwg->thumbnail.size = pair->value.l; // INT32 => long
           dwg->thumbnail.chain

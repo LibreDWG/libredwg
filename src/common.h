@@ -622,6 +622,7 @@ typedef enum DWG_SENTINEL
 } Dwg_Sentinel;
 
 const unsigned char *dwg_sentinel (const Dwg_Sentinel sentinel_id);
+size_t dwg_thumbnail_payload_size (const Dwg_Chain *pic);
 // used by unit-tests
 EXPORT char *strrplc (const char *s, const char *from,
                       const char *to) __nonnull_all;

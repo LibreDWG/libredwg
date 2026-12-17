@@ -241,6 +241,21 @@ dwg_version_struct (const Dwg_Version_Type version)
     return NULL;
 }
 
+/* size is counted from byte, and a decoded R2004+ preview may include
+   the closing sentinel. The DXF payload excludes both sentinels. */
+size_t
+dwg_thumbnail_payload_size (const Dwg_Chain *pic)
+{
+  size_t size = pic->size;
+  if (!pic->chain || pic->byte > SIZE_MAX - size)
+    return 0;
+  if (size >= 16
+      && !memcmp (pic->chain + pic->byte + (size - 16),
+                  dwg_sentinel (DWG_SENTINEL_THUMBNAIL_END), 16))
+    size -= 16;
+  return size;
+}
+
 /* Returns the AC header magic string [6] */
 const char *
 dwg_version_codes (const Dwg_Version_Type version)

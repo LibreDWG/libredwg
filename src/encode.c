@@ -2230,37 +2230,20 @@ encode_r13_thumbnail (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
   }
   SINCE (R_13b1)
   {
+    const size_t size = dwg_thumbnail_payload_size (&dwg->thumbnail);
     dat->bit = 0;
     LOG_TRACE ("\n=======> Thumbnail:       %4zu\n", dat->byte);
-    // dwg->thumbnail.size = 0; // to disable
     write_sentinel (dat, DWG_SENTINEL_THUMBNAIL_BEGIN);
-    if (dwg->thumbnail.size == 0)
+    if (!size)
       {
         bit_write_RL (dat, 5); // overall size
         LOG_TRACE ("Thumbnail size: 5 [RL]\n");
         bit_write_RC (dat, 0); // num_pictures
         LOG_TRACE ("Thumbnail num_pictures: 0 [RC]\n");
-        write_sentinel (dat, DWG_SENTINEL_THUMBNAIL_END);
       }
     else
-      {
-        // thumbnail.byte is the offset to the image data: 0 for r13-r2000
-        // (chain points past the BEGIN sentinel) and 16 for r2004+ (chain is
-        // the section base, kept as the freeable pointer). We emit our own
-        // BEGIN sentinel above, so write only the size bytes of content.
-        bit_write_TF (dat, dwg->thumbnail.chain + dwg->thumbnail.byte,
-                      dwg->thumbnail.size);
-        // For r2004+ the decoder keeps the trailing END sentinel inside
-        // thumbnail.size (decode.c: size = sec_dat.size - 16, byte = 16; the
-        // JSON writer likewise retains it), so it was just emitted as part of
-        // the content above. Adding a second one would grow the Preview
-        // section by 16 bytes on every round-trip. For r13-r2000 the END
-        // sentinel is separate from thumbnail.size, so it must be written.
-        PRE (R_2004)
-        {
-          write_sentinel (dat, DWG_SENTINEL_THUMBNAIL_END);
-        }
-      }
+      bit_write_TF (dat, dwg->thumbnail.chain + dwg->thumbnail.byte, size);
+    write_sentinel (dat, DWG_SENTINEL_THUMBNAIL_END);
     {
       BITCODE_RL bmpsize;
       BITCODE_RC type;

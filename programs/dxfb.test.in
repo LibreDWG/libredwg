@@ -82,6 +82,10 @@ check_roundtrip() {
             echo "dwgread $tgt failed with $?"
             exit 1
         fi
+        if grep "Preview overflow" "$log2"; then
+            echo "$tgt" thumbnail roundtrip fail
+            i=$((i+1))
+        fi
         # check dwg (is_dxf) with ODA, can do all versions
         if [ -n "$HAVE_ODA" ]; then
             rm -f "$dxf.err"

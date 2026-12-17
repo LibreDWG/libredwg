@@ -883,9 +883,10 @@ dwg_bmp (const Dwg_Data *restrict dwg, BITCODE_RL *restrict size,
       LOG_INFO ("no THUMBNAIL Image Data");
       return NULL;
     }
-  dat.chain = dwg->thumbnail.chain;
-  dat.size = dwg->thumbnail.size;
-  dat.byte = dwg->thumbnail.byte; // 16 (sentinel) for r2004+, 0 otherwise
+  dat.size = dwg_thumbnail_payload_size (&dwg->thumbnail);
+  if (dat.size <= 5) // empty, only the overall size and num_headers
+    return NULL;
+  dat.chain = dwg->thumbnail.chain + dwg->thumbnail.byte;
   dat.bit = 0;
   dat.opts = dwg->opts;
   dat.from_version = dwg->header.from_version;
@@ -906,7 +907,7 @@ dwg_bmp (const Dwg_Data *restrict dwg, BITCODE_RL *restrict size,
   LOG_TRACE ("Thumbnail: " FORMAT_RL "\n", dwg->header.thumbnail_address);
   osize = bit_read_RL (&dat); /* overall size of all images */
   LOG_TRACE ("overall size: " FORMAT_RL " [RL]\n", osize);
-  if (dat.size < 5 || osize > dat.size - 4)
+  if (osize > dat.size - 4)
     {
       LOG_ERROR ("Preview overflow > %" PRIuSIZE, dat.size - 4);
       return NULL;

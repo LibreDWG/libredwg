@@ -3337,12 +3337,13 @@ dxfb_acds_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 static int
 dxfb_thumbnail_write (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
-  Dwg_Chain *pic = &dwg->thumbnail;
-  if (pic->chain && pic->size && pic->size > 10)
+  const Dwg_Chain *pic = &dwg->thumbnail;
+  const size_t size = dwg_thumbnail_payload_size (pic);
+  if (size > 10)
     {
       SECTION (THUMBNAILIMAGE);
-      VALUE_RL (pic->size, 90);
-      VALUE_BINARY (pic->chain, pic->size, 310);
+      VALUE_RL (size, 90);
+      VALUE_BINARY (pic->chain + pic->byte, size, 310);
       ENDSEC ();
     }
   return 0;
