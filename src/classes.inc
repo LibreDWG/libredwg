@@ -606,6 +606,7 @@
   UNSTABLE_CLASS_DXF_ALLOW_DXF (ACTION, GEOPOSITIONMARKER, POSITIONMARKER) /* ent */
   // by cppname: ODA registers it with the dxfname AcDbNavisworksModelDef
   UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, NAVISWORKSMODELDEF, ACDBNAVISWORKSMODELDEF, AcDbNavisworksModelDef)
+  UNSTABLE_CLASS_ALLOW_DXF (ACTION, MPOLYGON) /* ent, hatch-like */
 
   // coverage exists, but broken and being worked on. needs -DDEBUG_CLASSES. See also
   // examples/unknown with all the unknown blobs of these.
@@ -614,7 +615,6 @@
   DEBUGGING_CLASS     (ACTION, SUNSTUDY)          // almost
 
   DEBUGGING_CLASS     (ACTION, RTEXT)             // ent expresstools
-  DEBUGGING_CLASS     (ACTION, MPOLYGON)          // hatch-like ent
   DEBUGGING_CLASS_CPP (ACTION, NAVISWORKSMODEL, AcDbNavisworksModel)   /* ent,
                                                      dxfname COORDINATION_MODEL? */
   DEBUGGING_CLASS     (ACTION, GEOMAPIMAGE)  // LiveMap image overlay

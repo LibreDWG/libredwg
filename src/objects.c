@@ -5155,7 +5155,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2586,                    "ENDBLK",                     DWG_TYPE_ENDBLK,	1,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 407 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2593,                  "MPOLYGON",                   DWG_TYPE_MPOLYGON,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2593,                  "MPOLYGON",                   DWG_TYPE_MPOLYGON,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},

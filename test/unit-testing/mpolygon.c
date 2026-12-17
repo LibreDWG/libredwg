@@ -1,4 +1,4 @@
-// debugging
+// unstable
 #define DWG_TYPE DWG_TYPE_MPOLYGON
 #include "tests_common.c"
 
@@ -36,7 +36,6 @@ api_process (dwg_object *obj)
   BITCODE_2RD offset_vector;
 
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_ent_mpolygon *_obj = dwg_object_to_MPOLYGON (obj);
 
   CHK_ENTITY_TYPE (_obj, MPOLYGON, is_gradient_fill, BL);
@@ -82,7 +81,8 @@ api_process (dwg_object *obj)
           }
     }
 
-#  define CHK_LOOPS(loops, num_loops)                                           \
+    // clang-format off
+#define CHK_LOOPS(loops, num_loops)                                           \
   if (!dwg_dynapi_entity_value (_obj, "MPOLYGON", #loops, &loops, NULL))       \
     fail ("MPOLYGON." #loops);                                                \
   if (num_loops)                                                              \
@@ -104,6 +104,7 @@ api_process (dwg_object *obj)
               }                                                               \
           }                                                                   \
     }
+  // clang-format on
 
   CHK_LOOPS (loops, num_loops);
 
@@ -137,5 +138,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_2RD (_obj, MPOLYGON, offset_vector);
   CHK_ENTITY_TYPE (_obj, MPOLYGON, num_degenerate_loops, BL);
   CHK_LOOPS (degenerate_loops, num_degenerate_loops);
-#endif
 }

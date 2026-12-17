@@ -641,6 +641,7 @@ extern "C"
   typedef struct _dwg_entity_LARGE_RADIAL_DIMENSION		dwg_ent_large_radial_dimension;
   typedef struct _dwg_entity_LAYOUTPRINTCONFIG		dwg_ent_layoutprintconfig;
   typedef struct _dwg_entity_LOFTEDSURFACE		dwg_ent_loftedsurface;
+  typedef struct _dwg_entity_MPOLYGON		dwg_ent_mpolygon;
   typedef struct _dwg_entity_NURBSURFACE		dwg_ent_nurbsurface;
   typedef struct _dwg_entity_PLANESURFACE		dwg_ent_planesurface;
   typedef struct _dwg_entity_POINTCLOUD		dwg_ent_pointcloud;
@@ -949,7 +950,6 @@ extern "C"
   typedef struct _dwg_entity_GEOMAPIMAGE		dwg_ent_geomapimage;
   typedef struct _dwg_entity_LINEARGRIPENTITY		dwg_ent_lineargripentity;
   typedef struct _dwg_entity_LINEARPARAMETERENTITY		dwg_ent_linearparameterentity;
-  typedef struct _dwg_entity_MPOLYGON		dwg_ent_mpolygon;
   typedef struct _dwg_entity_NAVISWORKSMODEL		dwg_ent_navisworksmodel;
   typedef struct _dwg_entity_POINTPARAMETERENTITY		dwg_ent_pointparameterentity;
   typedef struct _dwg_entity_POLARGRIPENTITY		dwg_ent_polargripentity;
@@ -2518,6 +2518,7 @@ extern "C"
   dwg_get_OBJECT_DECL (ent_large_radial_dimension, LARGE_RADIAL_DIMENSION);
   dwg_get_OBJECT_DECL (ent_layoutprintconfig, LAYOUTPRINTCONFIG);
   dwg_get_OBJECT_DECL (ent_loftedsurface, LOFTEDSURFACE);
+  dwg_get_OBJECT_DECL (ent_mpolygon, MPOLYGON);
   dwg_get_OBJECT_DECL (ent_nurbsurface, NURBSURFACE);
   dwg_get_OBJECT_DECL (ent_planesurface, PLANESURFACE);
   dwg_get_OBJECT_DECL (ent_pointcloud, POINTCLOUD);
@@ -2826,7 +2827,6 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_geomapimage, GEOMAPIMAGE);
     dwg_get_OBJECT_DECL (ent_lineargripentity, LINEARGRIPENTITY);
     dwg_get_OBJECT_DECL (ent_linearparameterentity, LINEARPARAMETERENTITY);
-    dwg_get_OBJECT_DECL (ent_mpolygon, MPOLYGON);
     dwg_get_OBJECT_DECL (ent_navisworksmodel, NAVISWORKSMODEL);
     dwg_get_OBJECT_DECL (ent_pointparameterentity, POINTPARAMETERENTITY);
     dwg_get_OBJECT_DECL (ent_polargripentity, POLARGRIPENTITY);
@@ -4407,6 +4407,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (LARGE_RADIAL_DIMENSION);
   DWG_GETALL_ENTITY_DECL (LAYOUTPRINTCONFIG);
   DWG_GETALL_ENTITY_DECL (LOFTEDSURFACE);
+  DWG_GETALL_ENTITY_DECL (MPOLYGON);
   DWG_GETALL_ENTITY_DECL (NURBSURFACE);
   DWG_GETALL_ENTITY_DECL (PLANESURFACE);
   DWG_GETALL_ENTITY_DECL (POINTCLOUD);
@@ -4715,7 +4716,6 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (GEOMAPIMAGE);
   DWG_GETALL_ENTITY_DECL (LINEARGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (LINEARPARAMETERENTITY);
-  DWG_GETALL_ENTITY_DECL (MPOLYGON);
   DWG_GETALL_ENTITY_DECL (NAVISWORKSMODEL);
   DWG_GETALL_ENTITY_DECL (POINTPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (POLARGRIPENTITY);
@@ -6311,6 +6311,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LARGE_RADIAL_DIMENSION);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LAYOUTPRINTCONFIG);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LOFTEDSURFACE);
+  CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (MPOLYGON);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (NURBSURFACE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (PLANESURFACE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (POINTCLOUD);
@@ -6619,7 +6620,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOMAPIMAGE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARGRIPENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (LINEARPARAMETERENTITY);
-    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (MPOLYGON);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (NAVISWORKSMODEL);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (POINTPARAMETERENTITY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (POLARGRIPENTITY);

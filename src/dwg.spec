@@ -5175,10 +5175,7 @@ DWG_ENTITY (HATCH)
 
 DWG_ENTITY_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
-// Hatched closed polygon
-// debugging
+// Hatched closed polygon. Checked with ODA conversions r2000 to r2018.
 DWG_ENTITY (MPOLYGON)
 
   SUBCLASS (AcDbMPolygon)
@@ -5308,8 +5305,6 @@ DWG_ENTITY (MPOLYGON)
 
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
-
-#endif
 
 //pg.139
 DWG_OBJECT (IDBUFFER)

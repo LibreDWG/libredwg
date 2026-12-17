@@ -369,6 +369,7 @@ testobjects = \
 # The unstable classes of the plugins
 testobjects += \
 	geopositionmarker \
+	mpolygon \
 	navisworksmodeldef \
 	viewrepblockreference \
 	acsh_subent_color_class \
@@ -1168,7 +1169,6 @@ testdebug = \
 	loftedsurface \
 	mleaderobjectcontextdata \
 	motionpath \
-	mpolygon \
 	mtextattributeobjectcontextdata \
 	navisworksmodel \
 	nurbsurface \
