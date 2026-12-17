@@ -104,6 +104,12 @@ jobs:
               !contains(matrix.CONFIGURE_ARGS, '--enable-debug') &&
               startsWith(github.ref, 'refs/heads/') }}
       run: make -j$(nproc) -s check
+    - if: failure()
+      name: show the failed test logs
+      run: |
+        for f in $(grep -l '^:test-result: FAIL' */*.trs */*/*.trs 2>/dev/null); do
+          echo "=== ${f%.trs}.log"; grep -a -E 'not ok|ERROR|Testing with' "${f%.trs}.log" | tail -60
+        done
     #  run: |
     #    python -m pip install cpp-coveralls
     #    make gcov
