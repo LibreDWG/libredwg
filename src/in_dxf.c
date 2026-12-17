@@ -17897,6 +17897,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       if (pair == NULL)
         {
           pair = dxf_read_pair (dat);
+          if (!pair) // a read error: drop the object, as below
+            goto fail;
           DXF_RETURN_EOF (pair);
         }
 #  if 0
@@ -18279,17 +18281,13 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         goto next_pair;
       // start_switch:
       switch (pair->code)
-        {       // common flags: name, xref
-        case 0: // dead code. disabled in loop above
-          if (strEQc (name, "SEQEND"))
-            dxf_postprocess_SEQEND (obj);
-          else if (strEQc (name, "LAYOUT"))
-            dxf_postprocess_LAYOUT (obj);
-          else if (strEQc (name, "PLOTSETTINGS"))
-            dxf_postprocess_PLOTSETTINGS (obj);
-          else if (strEQc (name, "MLINESTYLE")) // FIXME. not triggered
-            dxf_postprocess_MLINESTYLE (obj);
-          return pair;
+        { // common flags: name, xref
+        case 0:
+          // The 0 of the next object, returned by a reader (the entity
+          // preview, DIMASSOC, ...) before its goto start_loop, which skips
+          // the loop condition. End the object as the loop does: the size
+          // of a binary field is reconciled with its data there (GH #1564).
+          goto end_object_loop;
         case 105: /* DIMSTYLE only for 5 */
           if (strNE (name, "DIMSTYLE"))
             goto object_default;
@@ -23259,6 +23257,12 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       else // a reader returned NULL with the pair it was reading
         dxf_free_last_pair ();
       pair = dxf_read_pair (dat);
+      // A read error, e.g. an invalid group code: drop the object, as the
+      // caller says ("Skipping failed object"). Returning past
+      // end_object_loop would keep it half read, with the size of a binary
+      // field above its data (GH #1564).
+      if (!pair)
+        goto fail;
       DXF_RETURN_EOF (pair);
     }
 
