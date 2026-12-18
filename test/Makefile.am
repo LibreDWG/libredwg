@@ -366,6 +366,7 @@ TESTDATA = \
     test-data/2018/blockuserparameter.dxf \
     test-data/2018/circle.dwg \
     test-data/2018/pspace_attrib.dwg \
+    test-data/2018/rtext.dwg \
     test-data/2018/pspace_attrib.dxf \
     test-data/2018/circle.txt \
     test-data/2018/acidviewarc.dxf \
@@ -428,6 +429,7 @@ TESTDATA = \
     test-data/2018/radimlgobjectcontextdata.dxf \
     test-data/2018/radimobjectcontextdata.dxf \
     test-data/2018/rendersettings.dxf \
+    test-data/2018/rtext.dxf \
     test-data/2018/sectionline.dxf \
     test-data/2018/sectionline.dwg \
     test-data/2018/sunstudy.dxf \

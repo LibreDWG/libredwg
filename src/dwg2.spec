@@ -6721,26 +6721,6 @@ DWG_OBJECT (TVDEVICEPROPERTIES)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// r2000+ expresstools. Remote Text
-DWG_ENTITY (RTEXT)
-  HANDLE_UNKNOWN_BITS;
-  SUBCLASS (RText);
-  FIELD_3BD (pt, 10);
-  DXF  {
-    FIELD_BE (extrusion, 210);
-  }
-  else { FIELD_3DPOINT (extrusion, 210); }
-  FIELD_BD (rotation, 50);
-  FIELD_BD (height, 40);
-  DXF {
-    FIELD_HANDLE (style, 5, 7);
-  }
-  FIELD_BS (flags, 70);
-  FIELD_T (text_value, 1); // TODO can be split into mult. remote text src or diesel expr
-  COMMON_ENTITY_HANDLE_DATA;
-  FIELD_HANDLE (style, 5, 0);
-DWG_ENTITY_END
-
 
 
 DWG_ENTITY (ALIGNMENTPARAMETERENTITY)
@@ -6863,6 +6843,26 @@ DWG_OBJECT (CSACDOCUMENTOPTIONS)
 DWG_OBJECT_END
 
 #endif /* DEBUG_CLASSES || IS_FREE */
+
+// r2000+ expresstools. Remote Text. Checked with RText.arx and ODA r2000-r2018
+DWG_ENTITY (RTEXT)
+  HANDLE_UNKNOWN_BITS;
+  SUBCLASS (RText);
+  FIELD_3BD (pt, 10);
+  DXF  {
+    FIELD_BE (extrusion, 210);
+  }
+  else { FIELD_3DPOINT (extrusion, 210); }
+  FIELD_BD (rotation, 50);
+  FIELD_BD (height, 40);
+  DXF {
+    FIELD_HANDLE (style, 5, 7);
+  }
+  FIELD_BS (flags, 70); // 1: a DIESEL expression, else a file name. 2: MTEXT sequences
+  FIELD_T (text_value, 1);
+  COMMON_ENTITY_HANDLE_DATA;
+  FIELD_HANDLE (style, 5, 0);
+DWG_ENTITY_END
 
 // dxf: ACDB_DYNAMICBLOCKPROXYNODE
 // subclass only?

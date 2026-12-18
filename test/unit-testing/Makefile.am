@@ -377,6 +377,7 @@ testobjects += \
 	assocviewrepactionbody \
 	detailboundary \
 	navisworksmodeldef \
+	rtext \
 	sectionline \
 	acmecommandhistory \
 	acmescope \
@@ -1178,7 +1179,6 @@ testdebug = \
 	partial_viewing_index \
 	persubentmgr \
 	revolvedsurface \
-	rtext \
 	sunstudy \
 	sweptsurface \
 	table \

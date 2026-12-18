@@ -10174,7 +10174,7 @@ typedef struct _dwg_entity_RTEXT
   BITCODE_3BD pt;	/*!< DXF 10 */
   BITCODE_BE extrusion;	/*!< DXF 210 */
   BITCODE_BD rotation;	/*!< DXF 50 */
-  BITCODE_BD height;	/*!< DXF 50 */
+  BITCODE_BD height;	/*!< DXF 40 */
   BITCODE_BS flags;	/*!< DXF 70 */
   BITCODE_T text_value;	/*!< DXF 1 */
   BITCODE_H style;	/*!< DXF 7 */
@@ -12032,6 +12032,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_POINTCLOUD *POINTCLOUD;
     Dwg_Entity_POINTCLOUDEX *POINTCLOUDEX;
     Dwg_Entity_REVOLVEDSURFACE *REVOLVEDSURFACE;
+    Dwg_Entity_RTEXT *RTEXT;
     Dwg_Entity_SECTIONLINE *SECTIONLINE;
     Dwg_Entity_STDPART2D *STDPART2D;
     Dwg_Entity_SURFACE *SURFACE;
@@ -12340,7 +12341,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_POLARGRIPENTITY *POLARGRIPENTITY;
       Dwg_Entity_ROTATIONGRIPENTITY *ROTATIONGRIPENTITY;
       Dwg_Entity_ROTATIONPARAMETERENTITY *ROTATIONPARAMETERENTITY;
-      Dwg_Entity_RTEXT *RTEXT;
       Dwg_Entity_VISIBILITYGRIPENTITY *VISIBILITYGRIPENTITY;
       Dwg_Entity_VISIBILITYPARAMETERENTITY *VISIBILITYPARAMETERENTITY;
       Dwg_Entity_XYGRIPENTITY *XYGRIPENTITY;
@@ -15273,6 +15273,7 @@ EXPORT int dwg_setup_PLANESURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUD (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDEX (Dwg_Object *obj);
 EXPORT int dwg_setup_REVOLVEDSURFACE (Dwg_Object *obj);
+EXPORT int dwg_setup_RTEXT (Dwg_Object *obj);
 EXPORT int dwg_setup_SECTIONLINE (Dwg_Object *obj);
 EXPORT int dwg_setup_SURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SWEPTSURFACE (Dwg_Object *obj);
@@ -16821,7 +16822,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_POLARGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONPARAMETERENTITY (Dwg_Object *obj);
-  EXPORT int dwg_setup_RTEXT (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_XYGRIPENTITY (Dwg_Object *obj);

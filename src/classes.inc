@@ -613,6 +613,7 @@
   // by cppname: ODA registers it with the dxfname AcDbNavisworksModelDef
   UNSTABLE_CLASS_CPP_ALLOW_DXF (ACTION, NAVISWORKSMODELDEF, ACDBNAVISWORKSMODELDEF, AcDbNavisworksModelDef)
   UNSTABLE_CLASS_ALLOW_DXF (ACTION, MPOLYGON) /* ent, hatch-like */
+  UNSTABLE_CLASS_ALLOW_DXF (ACTION, RTEXT) /* ent expresstools */
   // AutoCAD Mechanical, no DXF form (AutoCAD and ODA write proxies)
   UNSTABLE_CLASS      (ACTION, ACMECOMMANDHISTORY)
   UNSTABLE_CLASS      (ACTION, ACMESCOPE)
@@ -630,7 +631,6 @@
   // DXF output skipped, but some INDXF are done.
   DEBUGGING_CLASS     (ACTION, SUNSTUDY)          // almost
 
-  DEBUGGING_CLASS     (ACTION, RTEXT)             // ent expresstools
   DEBUGGING_CLASS_CPP (ACTION, NAVISWORKSMODEL, AcDbNavisworksModel)   /* ent,
                                                      dxfname COORDINATION_MODEL? */
   DEBUGGING_CLASS     (ACTION, GEOMAPIMAGE)  // LiveMap image overlay
