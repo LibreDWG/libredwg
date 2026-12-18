@@ -8072,13 +8072,15 @@ DWG_OBJECT_END
   SUBCLASS (AcDbAssocObjectActionParam);                                      \
   FIELD_BS (oap_class_version, 90)
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+// The param based level without the l5 and assocdep of a value dependency,
+// and only before r2013 as by ODA.
 DWG_OBJECT (ASSOCVIEWREPACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbAssocActionBody_fields;
-  AcDbAssocParamBasedActionBody_fields (pab);
+  AcDbAssocParamBasedActionBody_fields_dep (pab, 0);
   SUBCLASS (AcDbAssocViewRepActionBody);
   FIELD_BS (class_version, 70);
+  DXF { FIELD_HANDLE (view_rep_id, 3, 360); }
   if (FIELD_VALUE (class_version) == 0)
     {
       // 0: sets bit 4 of flag, 1: angle 0, 2: angle pi/2
@@ -8091,10 +8093,10 @@ DWG_OBJECT (ASSOCVIEWREPACTIONBODY)
       FIELD_BD (alignment_angle, 40);
     }
   START_OBJECT_HANDLE_STREAM;
+#ifndef IS_DXF
   FIELD_HANDLE (view_rep_id, 3, 360);
+#endif
 DWG_OBJECT_END
-
-#endif /* DEBUG_CLASSES || IS_FREE */
 
 // the DWG layout is the one of the ASSOCVIEWBORDERACTIONPARAM, by its DXF
 DWG_OBJECT (ASSOCVIEWREPACTIONPARAM)
@@ -8662,8 +8664,6 @@ DWG_ENTITY (VIEWREPBLOCKREFERENCE)
   }
 DWG_ENTITY_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
 // the abstract parent of the SECTIONLINE and DETAILBOUNDARY. Its handles
 // are symbol_style_id and owning_view_rep.
 #define AcDbViewSymbol_fields                                                 \
@@ -8674,8 +8674,7 @@ DWG_ENTITY_END
   DXF { FIELD_HANDLE (owning_view_rep, 4, 330); }                             \
   FIELD_BS (sketch_tag, 70)
 
-// AcDbSectionSymbol. The section points are not yet known, an
-// AcDbSectionLineVertexData each: point, bulge, label name, label offset.
+// AcDbSectionSymbol, with an AcDbSectionLineVertexData per section point
 DWG_ENTITY (SECTIONLINE)
   AcDbViewSymbol_fields;
   SUBCLASS (AcDbSectionSymbol);
@@ -8683,10 +8682,16 @@ DWG_ENTITY (SECTIONLINE)
   FIELD_BL (flags, 90); // 1: half section, 2: view direction left
   FIELD_BL (unknown_54, 90);
   FIELD_BL (num_section_points, 90);
-  if (FIELD_VALUE (num_section_points))
-    {
-      VIEWREP_UNKNOWN_REST ("section_points");
-    }
+  REPEAT (num_section_points, section_points, Dwg_SECTIONLINE_vertex)
+  REPEAT_BLOCK
+      SUB_FIELD_3BD (section_points[rcount1], position, 10);
+      SUB_FIELD_BD (section_points[rcount1], bulge, 40);
+      SUB_FIELD_T (section_points[rcount1], label, 1);
+      SUB_FIELD_3BD (section_points[rcount1], label_offset, 11);
+      SUB_FIELD_RC (section_points[rcount1], flags, 280);
+      SET_PARENT_OBJ (section_points[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (section_points);
   COMMON_ENTITY_HANDLE_DATA;
 #ifndef IS_DXF
   FIELD_HANDLE (symbol_style_id, 5, 340);
@@ -8694,8 +8699,7 @@ DWG_ENTITY (SECTIONLINE)
 #endif
 DWG_ENTITY_END
 
-// AcDbDetailSymbol. The vertices are not yet known, an AcDbSymbolVertexData
-// each.
+// AcDbDetailSymbol, with an AcDbSymbolVertexData per vertex
 DWG_ENTITY (DETAILBOUNDARY)
   AcDbViewSymbol_fields;
   SUBCLASS (AcDbDetailSymbol);
@@ -8714,10 +8718,13 @@ DWG_ENTITY (DETAILBOUNDARY)
   if (FIELD_VALUE (class_version) >= 1)
     {
       FIELD_BL (num_vertices, 90);
-      if (FIELD_VALUE (num_vertices))
-        {
-          VIEWREP_UNKNOWN_REST ("vertices");
-        }
+      REPEAT (num_vertices, vertices, Dwg_DETAILBOUNDARY_vertex)
+      REPEAT_BLOCK
+          SUB_FIELD_3BD (vertices[rcount1], position, 10);
+          SUB_FIELD_BD (vertices[rcount1], bulge, 40);
+          SET_PARENT_OBJ (vertices[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (vertices);
     }
   COMMON_ENTITY_HANDLE_DATA;
 #ifndef IS_DXF
@@ -8725,6 +8732,8 @@ DWG_ENTITY (DETAILBOUNDARY)
   FIELD_HANDLE (owning_view_rep, 4, 330);
 #endif
 DWG_ENTITY_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 // dxfname: ACDBASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER
 // An entity. As the ASSOCINVENTORPERSSUBENTIDMANAGER, and an

@@ -13363,6 +13363,255 @@ add_MTEXT_embedded (Dwg_Object *restrict obj, Dxf_Pair *restrict pair,
   return 1;
 }
 
+/* The counts of the repeated codes in a subclass of a SECTIONLINE or
+   DETAILBOUNDARY */
+enum
+{
+  VSYM_1,
+  VSYM_10,
+  VSYM_11,
+  VSYM_40,
+  VSYM_70,
+  VSYM_90,
+  VSYM_280,
+  VSYM_NUM
+};
+
+/* The groups of the AcDbViewSymbol and AcDbSectionSymbol or AcDbDetailSymbol
+   subclasses of a SECTIONLINE or DETAILBOUNDARY, which repeat their codes
+   and end with the vertices. n are the counts of the codes in the
+   subclass. Returns 0 for a pair it does not know, -1 on an invalid count.
+ */
+static int
+add_VIEWSYMBOL (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+                Dxf_Pair *restrict pair, const char *restrict subclass,
+                int *restrict n)
+{
+  // the point of the last 10 or 11 group, for its 20 and 30
+  BITCODE_3BD *pt = NULL;
+  BITCODE_BL num;
+  if (strEQc (subclass, "AcDbViewSymbol"))
+    {
+      // the parent level, at the same place in both
+      Dwg_Entity_SECTIONLINE *o = obj->tio.entity->tio.SECTIONLINE;
+      Dwg_Entity_DETAILBOUNDARY *d = obj->tio.entity->tio.DETAILBOUNDARY;
+      int is_sl = obj->fixedtype == DWG_TYPE_SECTIONLINE;
+      switch (pair->code)
+        {
+        case 70:
+          if (n[VSYM_70]++)
+            {
+              if (is_sl)
+                o->sketch_tag = (BITCODE_BS)pair->value.i;
+              else
+                d->sketch_tag = (BITCODE_BS)pair->value.i;
+            }
+          else if (is_sl)
+            o->vs_class_version = (BITCODE_BS)pair->value.i;
+          else
+            d->vs_class_version = (BITCODE_BS)pair->value.i;
+          break;
+        case 340:
+          if (is_sl)
+            o->symbol_style_id
+                = dwg_add_handleref (dwg, 5, pair->value.h, obj);
+          else
+            d->symbol_style_id
+                = dwg_add_handleref (dwg, 5, pair->value.h, obj);
+          break;
+        case 40:
+          if (is_sl)
+            o->scale = pair->value.d;
+          else
+            d->scale = pair->value.d;
+          break;
+        case 330:
+          if (is_sl)
+            o->owning_view_rep
+                = dwg_add_handleref (dwg, 4, pair->value.h, obj);
+          else
+            d->owning_view_rep
+                = dwg_add_handleref (dwg, 4, pair->value.h, obj);
+          break;
+        default:
+          return 0;
+        }
+      LOG_TRACE ("%s.AcDbViewSymbol %d\n", obj->name, pair->code);
+      return 1;
+    }
+  if (obj->fixedtype == DWG_TYPE_SECTIONLINE)
+    {
+      Dwg_Entity_SECTIONLINE *o = obj->tio.entity->tio.SECTIONLINE;
+      Dwg_SECTIONLINE_vertex *v = NULL;
+      int i;
+      switch (pair->code)
+        {
+        case 70:
+          o->class_version = (BITCODE_BS)pair->value.i;
+          return 1;
+        case 90:
+          i = n[VSYM_90]++;
+          if (i == 0)
+            o->flags = pair->value.u;
+          else if (i == 1)
+            o->unknown_54 = pair->value.u;
+          else if (i == 2 && !o->section_points)
+            {
+              num = pair->value.u;
+              if (num > 10000)
+                return -1;
+              o->section_points = (Dwg_SECTIONLINE_vertex *)xcalloc (
+                  num ? num : 1, sizeof (Dwg_SECTIONLINE_vertex));
+              if (!o->section_points)
+                return -1;
+              o->num_section_points = num;
+              for (num = 0; num < o->num_section_points; num++)
+                o->section_points[num].parent = o;
+              LOG_TRACE ("%s.num_section_points = %u [BL 90]\n", obj->name,
+                         (unsigned)o->num_section_points);
+            }
+          else
+            return 0;
+          return 1;
+        case 10:
+        case 20:
+        case 30:
+        case 11:
+        case 21:
+        case 31:
+          i = pair->code % 10 == 1 ? n[VSYM_11] : n[VSYM_10];
+          if (pair->code < 20)
+            i++;
+          if (i < 1 || (BITCODE_BL)i > o->num_section_points)
+            return 0;
+          v = &o->section_points[i - 1];
+          pt = pair->code % 10 == 1 ? &v->label_offset : &v->position;
+          if (pair->code == 10)
+            n[VSYM_10]++;
+          else if (pair->code == 11)
+            n[VSYM_11]++;
+          break;
+        case 40:
+          if ((BITCODE_BL)n[VSYM_40] >= o->num_section_points)
+            return 0;
+          o->section_points[n[VSYM_40]++].bulge = pair->value.d;
+          return 1;
+        case 1:
+          if ((BITCODE_BL)n[VSYM_1] >= o->num_section_points)
+            return 0;
+          o->section_points[n[VSYM_1]++].label
+              = dxf_add_T (dwg, pair->value.s.ptr);
+          return 1;
+        case 280:
+          if ((BITCODE_BL)n[VSYM_280] >= o->num_section_points)
+            return 0;
+          o->section_points[n[VSYM_280]++].flags = (BITCODE_RC)pair->value.i;
+          return 1;
+        default:
+          return 0;
+        }
+    }
+  else
+    {
+      Dwg_Entity_DETAILBOUNDARY *o = obj->tio.entity->tio.DETAILBOUNDARY;
+      int i;
+      switch (pair->code)
+        {
+        case 70:
+          o->class_version = (BITCODE_BS)pair->value.i;
+          return 1;
+        case 280:
+          if (n[VSYM_280]++)
+            o->boundary_type = (BITCODE_RC)pair->value.i;
+          else
+            o->model_edge_type = (BITCODE_RC)pair->value.i;
+          return 1;
+        case 1:
+          o->identifier = dxf_add_T (dwg, pair->value.s.ptr);
+          return 1;
+        case 90:
+          if (!n[VSYM_90]++)
+            o->overridden_properties = pair->value.u;
+          else if (!o->vertices)
+            {
+              num = pair->value.u;
+              if (num > 10000)
+                return -1;
+              o->vertices = (Dwg_DETAILBOUNDARY_vertex *)xcalloc (
+                  num ? num : 1, sizeof (Dwg_DETAILBOUNDARY_vertex));
+              if (!o->vertices)
+                return -1;
+              o->num_vertices = num;
+              for (num = 0; num < o->num_vertices; num++)
+                o->vertices[num].parent = o;
+              LOG_TRACE ("%s.num_vertices = %u [BL 90]\n", obj->name,
+                         (unsigned)o->num_vertices);
+            }
+          else
+            return 0;
+          return 1;
+        case 40:
+          i = n[VSYM_40]++;
+          if (i == 0)
+            o->detail_view_scale = pair->value.d;
+          else if (i == 1)
+            o->owning_view_scale = pair->value.d;
+          else if ((BITCODE_BL)(i - 2) < o->num_vertices)
+            o->vertices[i - 2].bulge = pair->value.d;
+          else
+            return 0;
+          return 1;
+        case 10:
+        case 20:
+        case 30:
+          i = n[VSYM_10];
+          if (pair->code == 10)
+            n[VSYM_10]++;
+          else
+            i--;
+          switch (i)
+            {
+            case 0:
+              pt = &o->origin;
+              break;
+            case 1:
+              // a 2RD, ignore its 30
+              if (pair->code == 10)
+                o->boundary_size.x = pair->value.d;
+              else if (pair->code == 20)
+                o->boundary_size.y = pair->value.d;
+              return 1;
+            case 2:
+              pt = &o->model_edge_origin;
+              break;
+            case 3:
+              pt = &o->unknown_50;
+              break;
+            case 4:
+              pt = &o->model_edge_direction;
+              break;
+            default:
+              if (i < 0 || (BITCODE_BL)(i - 5) >= o->num_vertices)
+                return 0;
+              pt = &o->vertices[i - 5].position;
+              break;
+            }
+          break;
+        default:
+          return 0;
+        }
+    }
+  // the x, y or z of a point
+  if (pair->code < 20)
+    pt->x = pair->value.d;
+  else if (pair->code < 30)
+    pt->y = pair->value.d;
+  else
+    pt->z = pair->value.d;
+  LOG_TRACE ("%s %d: %f\n", obj->name, pair->code, pair->value.d);
+  return 1;
+}
+
 static Dwg_AcDbMTextObjectEmbedded *
 embedded_MTEXT (Dwg_Object *restrict obj)
 {
@@ -17893,6 +18142,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   int in_blkrefs = 0;
   int in_embedobj = 0;
   int geo_n40 = 0, geo_n290 = 0;
+  int vsym[VSYM_NUM] = { 0 }; // SECTIONLINE, DETAILBOUNDARY
+  int vrab_n90 = 0;           // ASSOCVIEWREPACTIONBODY
   BITCODE_BL sun_n90 = 0, sun_nhours = 0;
   BITCODE_BL mtext_column_idx = 0;
   int reused = 0;
@@ -18322,6 +18573,46 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           && pair->code < 1000
           && add_MTEXT_embedded (obj, pair, &mtext_column_idx))
         goto next_pair;
+      if (obj->fixedtype == DWG_TYPE_SECTIONLINE
+          || obj->fixedtype == DWG_TYPE_DETAILBOUNDARY)
+        {
+          if (pair->code == 100)
+            memset (vsym, 0, sizeof (vsym));
+          else if (SUBCLASS_ONCE ("AcDbViewSymbol")
+                   || SUBCLASS_ONCE ("AcDbSectionSymbol")
+                   || SUBCLASS_ONCE ("AcDbDetailSymbol"))
+            {
+              int r = add_VIEWSYMBOL (dwg, obj, pair, subclass, vsym);
+              if (r < 0)
+                {
+                  LOG_ERROR ("%s: Invalid count %u", obj->name,
+                             (unsigned)pair->value.u);
+                  goto invalid_dxf;
+                }
+              if (r)
+                goto next_pair;
+            }
+        }
+      // ASSOCVIEWREPACTIONBODY: the two 90 of class_version 0 are the
+      // alignment_type and the flags
+      if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPACTIONBODY && pair->code == 90
+          && SUBCLASS_ONCE ("AcDbAssocViewRepActionBody"))
+        {
+          Dwg_Object_ASSOCVIEWREPACTIONBODY *o
+              = obj->tio.object->tio.ASSOCVIEWREPACTIONBODY;
+          if (!o->class_version && !vrab_n90++)
+            {
+              o->alignment_type = pair->value.u;
+              LOG_TRACE ("%s.alignment_type = %u [BL 90]\n", obj->name,
+                         pair->value.u);
+            }
+          else
+            {
+              o->flags = pair->value.u;
+              LOG_TRACE ("%s.flags = %u [BL 90]\n", obj->name, pair->value.u);
+            }
+          goto next_pair;
+        }
       // GEOPOSITIONMARKER has two 40 (radius, landing_gap) and two 290
       // (mtext_visible, enable_frame_text) groups
       if (obj->fixedtype == DWG_TYPE_GEOPOSITIONMARKER && !in_embedobj
@@ -19188,6 +19479,17 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   dxf_free_pair (pair);
                   pair = NULL;
                   if (dxf_read_pab (obj, dat, &_o->pab, true, &pair))
+                    goto start_loop; /* failure */
+                  goto next_pair;
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCVIEWREPACTIONBODY
+                       && SUBCLASS_ONCE ("AcDbAssocParamBasedActionBody"))
+                {
+                  Dwg_Object_ASSOCVIEWREPACTIONBODY *_o
+                      = obj->tio.object->tio.ASSOCVIEWREPACTIONBODY;
+                  dxf_free_pair (pair);
+                  pair = NULL;
+                  if (dxf_read_pab (obj, dat, &_o->pab, false, &pair))
                     goto start_loop; /* failure */
                   goto next_pair;
                 }

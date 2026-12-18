@@ -9468,9 +9468,19 @@ typedef struct _dwg_object_VIEWREP
   BITCODE_H owning_view_rep;   /*!< DXF 330 */                                \
   BITCODE_BS sketch_tag        /*!< DXF 70 */
 
+/* AcDbSectionLineVertexData */
+typedef struct _dwg_SECTIONLINE_vertex
+{
+  struct _dwg_entity_SECTIONLINE *parent;
+  BITCODE_3BD position;     /*!< DXF 10 */
+  BITCODE_BD bulge;         /*!< DXF 40 */
+  BITCODE_T label;          /*!< DXF 1 */
+  BITCODE_3BD label_offset; /*!< DXF 11 */
+  BITCODE_RC flags;         /*!< DXF 280, label offset fixed */
+} Dwg_SECTIONLINE_vertex;
+
 /**
  Entity SECTIONLINE, AcDbSectionSymbol (varies)
- The section points (AcDbSectionLineVertexData) are unknown.
  */
 typedef struct _dwg_entity_SECTIONLINE
 {
@@ -9481,11 +9491,19 @@ typedef struct _dwg_entity_SECTIONLINE
                                       2: view direction left */
   BITCODE_BL unknown_54;         /*!< DXF 90. no accessor name */
   BITCODE_BL num_section_points; /*!< DXF 90 */
+  Dwg_SECTIONLINE_vertex *section_points;
 } Dwg_Entity_SECTIONLINE;
+
+/* AcDbSymbolVertexData */
+typedef struct _dwg_DETAILBOUNDARY_vertex
+{
+  struct _dwg_entity_DETAILBOUNDARY *parent;
+  BITCODE_3BD position; /*!< DXF 10 */
+  BITCODE_BD bulge;     /*!< DXF 40 */
+} Dwg_DETAILBOUNDARY_vertex;
 
 /**
  Entity DETAILBOUNDARY, AcDbDetailSymbol (varies)
- The vertices (AcDbSymbolVertexData) are unknown.
  */
 typedef struct _dwg_entity_DETAILBOUNDARY
 {
@@ -9506,6 +9524,7 @@ typedef struct _dwg_entity_DETAILBOUNDARY
   BITCODE_3BD unknown_50;           /*!< DXF 10. no accessor name */
   BITCODE_3BD model_edge_direction; /*!< DXF 10 */
   BITCODE_BL num_vertices;          /*!< DXF 90, since class_version 1 */
+  Dwg_DETAILBOUNDARY_vertex *vertices;
 } Dwg_Entity_DETAILBOUNDARY;
 
 /**
@@ -11924,6 +11943,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_AEC_WALL *AEC_WALL;
     Dwg_Entity_AEC_WINDOW *AEC_WINDOW;
     Dwg_Entity_ARCALIGNEDTEXT *ARCALIGNEDTEXT;
+    Dwg_Entity_DETAILBOUNDARY *DETAILBOUNDARY;
     Dwg_Entity_EXTRUDEDSURFACE *EXTRUDEDSURFACE;
     Dwg_Entity_GEOPOSITIONMARKER *GEOPOSITIONMARKER;
     Dwg_Entity_HELIX *HELIX;
@@ -11936,6 +11956,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_POINTCLOUD *POINTCLOUD;
     Dwg_Entity_POINTCLOUDEX *POINTCLOUDEX;
     Dwg_Entity_REVOLVEDSURFACE *REVOLVEDSURFACE;
+    Dwg_Entity_SECTIONLINE *SECTIONLINE;
     Dwg_Entity_STDPART2D *STDPART2D;
     Dwg_Entity_SURFACE *SURFACE;
     Dwg_Entity_SWEPTSURFACE *SWEPTSURFACE;
@@ -12233,7 +12254,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER *ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER;
       Dwg_Entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER *ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER;
       Dwg_Entity_BASEPOINTPARAMETERENTITY *BASEPOINTPARAMETERENTITY;
-      Dwg_Entity_DETAILBOUNDARY *DETAILBOUNDARY;
       Dwg_Entity_FLIPGRIPENTITY *FLIPGRIPENTITY;
       Dwg_Entity_FLIPPARAMETERENTITY *FLIPPARAMETERENTITY;
       Dwg_Entity_GEOMAPIMAGE *GEOMAPIMAGE;
@@ -12245,7 +12265,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_ROTATIONGRIPENTITY *ROTATIONGRIPENTITY;
       Dwg_Entity_ROTATIONPARAMETERENTITY *ROTATIONPARAMETERENTITY;
       Dwg_Entity_RTEXT *RTEXT;
-      Dwg_Entity_SECTIONLINE *SECTIONLINE;
       Dwg_Entity_VISIBILITYGRIPENTITY *VISIBILITYGRIPENTITY;
       Dwg_Entity_VISIBILITYPARAMETERENTITY *VISIBILITYPARAMETERENTITY;
       Dwg_Entity_XYGRIPENTITY *XYGRIPENTITY;
@@ -13182,6 +13201,7 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCVERTEXACTIONPARAM *ASSOCVERTEXACTIONPARAM;
     Dwg_Object_ASSOCVIEWBORDERACTIONPARAM *ASSOCVIEWBORDERACTIONPARAM;
     Dwg_Object_ASSOCVIEWLABELACTIONPARAM *ASSOCVIEWLABELACTIONPARAM;
+    Dwg_Object_ASSOCVIEWREPACTIONBODY *ASSOCVIEWREPACTIONBODY;
     Dwg_Object_ASSOCVIEWREPACTIONPARAM *ASSOCVIEWREPACTIONPARAM;
     Dwg_Object_ASSOCVIEWREPHATCHACTIONPARAM *ASSOCVIEWREPHATCHACTIONPARAM;
     Dwg_Object_ASSOCVIEWREPHATCHMANAGER *ASSOCVIEWREPHATCHMANAGER;
@@ -13664,7 +13684,6 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCREFTABLEACTIONBODY *ASSOCREFTABLEACTIONBODY;
     Dwg_Object_ASSOCRESTOREENTITYSTATEACTIONBODY *ASSOCRESTOREENTITYSTATEACTIONBODY;
     Dwg_Object_ASSOCROTATEDDIMACTIONBODY *ASSOCROTATEDDIMACTIONBODY;
-    Dwg_Object_ASSOCVIEWREPACTIONBODY *ASSOCVIEWREPACTIONBODY;
     Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_BLOCKPROPERTIESTABLEGRIP *BLOCKPROPERTIESTABLEGRIP;
     Dwg_Object_CENTERLINEACTIONBODY *CENTERLINEACTIONBODY;
@@ -15165,6 +15184,7 @@ EXPORT int dwg_setup_DGNDEFINITION (Dwg_Object *obj);
 EXPORT int dwg_setup_DWFDEFINITION (Dwg_Object *obj);
 /* unstable */
 EXPORT int dwg_setup_ARCALIGNEDTEXT (Dwg_Object *obj);
+EXPORT int dwg_setup_DETAILBOUNDARY (Dwg_Object *obj);
 EXPORT int dwg_setup_EXTRUDEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_GEOPOSITIONMARKER (Dwg_Object *obj);
 EXPORT int dwg_setup_HELIX (Dwg_Object *obj);
@@ -15177,6 +15197,7 @@ EXPORT int dwg_setup_PLANESURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUD (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDEX (Dwg_Object *obj);
 EXPORT int dwg_setup_REVOLVEDSURFACE (Dwg_Object *obj);
+EXPORT int dwg_setup_SECTIONLINE (Dwg_Object *obj);
 EXPORT int dwg_setup_SURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SWEPTSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_VIEWREPBLOCKREFERENCE (Dwg_Object *obj);
@@ -15226,6 +15247,7 @@ EXPORT int dwg_setup_ASSOCTRIMSURFACEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVERTEXACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVIEWBORDERACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVIEWLABELACTIONPARAM (Dwg_Object *obj);
+EXPORT int dwg_setup_ASSOCVIEWREPACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVIEWREPACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVIEWREPHATCHACTIONPARAM (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCVIEWREPHATCHMANAGER (Dwg_Object *obj);
@@ -16696,7 +16718,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER (Dwg_Object *obj);
   EXPORT int dwg_setup_BASEPOINTPARAMETERENTITY (Dwg_Object *obj);
-  EXPORT int dwg_setup_DETAILBOUNDARY (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_FLIPPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_GEOMAPIMAGE (Dwg_Object *obj);
@@ -16708,7 +16729,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_RTEXT (Dwg_Object *obj);
-  EXPORT int dwg_setup_SECTIONLINE (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_XYGRIPENTITY (Dwg_Object *obj);
@@ -16736,7 +16756,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCREFTABLEACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCRESTOREENTITYSTATEACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCROTATEDDIMACTIONBODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_ASSOCVIEWREPACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLEGRIP (Dwg_Object *obj);
   EXPORT int dwg_setup_CENTERLINEACTIONBODY (Dwg_Object *obj);

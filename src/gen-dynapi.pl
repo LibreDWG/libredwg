@@ -1382,6 +1382,12 @@ for ( keys %SUBCLASSES ) {
 $SUBCLASSES{ACIDBLOCKREFERENCE} = [ @{ $SUBCLASSES{INSERT} } ];
 $SUBCLASSES{VIEWREPBLOCKREFERENCE}
     = [ @{ $SUBCLASSES{INSERT} }, 'AcDbViewRepBlockReference' ];
+
+# the parametric AcDbAssocParamBasedActionBody_fields_dep is not expanded
+$SUBCLASSES{ASSOCVIEWREPACTIONBODY} = [
+    qw(AcDbAssocActionBody AcDbAssocParamBasedActionBody
+        AcDbAssocViewRepActionBody)
+];
 for ( sort @entity_names ) {
 
     # FIXME: fixup duplicates in TEXT
