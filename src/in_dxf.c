@@ -22825,6 +22825,24 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                      dwg_dynapi_entity_set_value, _obj,
                                      obj->name, f->name);
                         }
+                      else if (pair->type == DWG_VT_STRING && !f->is_malloc
+                               && f->size > sizeof (pair->value))
+                        {
+                          // A fixed char array, like revision_guid[39]:
+                          // copy at most size-1 chars of the string and a
+                          // NUL, never f->size bytes from the pair.
+                          // GHSA-c2j5-h5qv-q46q
+                          char *fixstr = (char *)calloc (1, f->size);
+                          if (fixstr)
+                            {
+                              if (pair->value.s.ptr)
+                                strncpy (fixstr, pair->value.s.ptr,
+                                         f->size - 1);
+                              dwg_dynapi_entity_set_value (_obj, obj->name,
+                                                           f->name, fixstr, 0);
+                              free (fixstr);
+                            }
+                        }
                       else
                         {
                           // 16-bit DXF ints are read unsigned. Sign-extend
