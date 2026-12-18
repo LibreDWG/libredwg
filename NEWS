@@ -22,7 +22,15 @@ Major features:
     with all DWG versions since r2000, NAVISWORKSMODELDEF, also with
     ODA's class name AcDbNavisworksModelDef, MPOLYGON with its loops,
     pattern and gradient in the DXF, SECTIONLINE and DETAILBOUNDARY with
-    their vertices, ASSOCVIEWREPACTIONBODY, checked with ODA DWGs since r2000
+    their vertices, ASSOCVIEWREPACTIONBODY, checked with ODA DWGs since r2000,
+    and the Civil 3D
+    AECC_ASSOC_ACTION, AECC_ASSOC_DEPENDENCY, AECC_ASSOC_DEPENDENCY_BODY,
+    AECC_ASSOC_INTERSECTION_ACTION_BODY and
+    AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY, whose class fields
+    are not in their DXF
+  * debugging -> unstable, without DXF output: the AutoCAD Mechanical
+    ACMESCOPE, ACMECOMMANDHISTORY and ACMESTATEMGR, which have no DXF form
+    (AutoCAD and ODA write them as proxies)
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the

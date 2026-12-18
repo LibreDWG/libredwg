@@ -12232,8 +12232,9 @@ add_sub_ASSOCDEPENDENCY (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   char *o = &((char *)obj->tio.object->tio.ASSOCGEOMDEPENDENCY)[f->offset];
   BITCODE_B has_name;
 
-  SUB_FIELD_BL (assocdep, class_version, 90);
-  SUB_FIELD_BL (assocdep, status, 90);
+  // not SUB_FIELD_BL, which sets nothing in the embedded struct
+  SUB_FIELD_BLd (assocdep, class_version, 90);
+  SUB_FIELD_BLd (assocdep, status, 90);
   SUB_FIELD_B (assocdep, is_read_dep, 290);
   SUB_FIELD_B (assocdep, is_write_dep, 290);
   SUB_FIELD_B (assocdep, is_attached_to_object, 290);

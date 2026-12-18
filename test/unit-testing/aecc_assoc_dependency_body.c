@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_ASSOC_DEPENDENCY_BODY
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   int error;
   BITCODE_BS adb_version;
   // AeccDbAssocDependencyBody
@@ -21,5 +20,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, AECC_ASSOC_DEPENDENCY_BODY, c3d_version, BS);
   if (c3d_version < 127)
     fail ("AECC_ASSOC_DEPENDENCY_BODY.c3d_version %u", (unsigned)c3d_version);
-#endif
 }

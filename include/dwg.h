@@ -7639,25 +7639,29 @@ typedef struct _dwg_object_AECC_ASSOC_INTERSECTION_ACTION_BODY
 {
   struct _dwg_object_object *parent;
   BITCODE_BL aab_version;     // 90, as ASSOCACTIONBODY_fields below
-  // AeccDbAssocIntersection
-  BITCODE_BS c3d_version;
+  // AeccDbAssocActionBody
+  BITCODE_BS c3d_version;     // 170
+  // AeccDbAssocIntersection (AeccRoadway)
+  BITCODE_H intersection;     // the AECC_INTERSECTION
 } Dwg_Object_AECC_ASSOC_INTERSECTION_ACTION_BODY;
 
 /* AeccDbAssocPviLockingAlignAlignInter (AeccLand): with the levels
-   AeccDbAssocPviLocking and its own. The names are the member offsets. */
+   AeccDbAssocPviLocking and its own. The unknown names are the member
+   offsets, the handles are named by the objects they point to. */
 typedef struct _dwg_object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY
 {
   struct _dwg_object_object *parent;
   BITCODE_BL aab_version;     // 90, as ASSOCACTIONBODY_fields below
-  BITCODE_BS c3d_version;
+  // AeccDbAssocActionBody
+  BITCODE_BS c3d_version;     // 170
   // AeccDbAssocPviLocking
-  BITCODE_H unknown_18;
-  BITCODE_H unknown_20;
+  BITCODE_H profile;          // 0x18, an AECC_PROFILE
+  BITCODE_H intersection;     // 0x20, an AECC_INTERSECTION
   BITCODE_B unknown_28;
   BITCODE_B unknown_29;
   // AeccDbAssocPviLockingAlignAlignInter
-  BITCODE_H unknown_78;
-  BITCODE_H unknown_80;
+  BITCODE_H alignment;        // 0x78, an AECC_ALIGNMENT
+  BITCODE_H alignment_profile; // 0x80, an AECC_PROFILE
   BITCODE_BL unknown_88;
   BITCODE_BL unknown_8c;
   BITCODE_BL unknown_90;
@@ -10184,25 +10188,97 @@ typedef struct _dwg_entity_LAYOUTPRINTCONFIG
   BITCODE_BS flag; /*!< DXF 93 0 */
 } Dwg_Entity_LAYOUTPRINTCONFIG;
 
+/* AutoCAD Mechanical (AcMeServices). The AcMeVersion of the objects: the
+   major, minor and corrective version of AutoCAD Mechanical and its schema
+   version. */
+#define ACME_VERSION_fields                                                   \
+  BITCODE_RC major_version;                                    \
+  BITCODE_RC minor_version;                                    \
+  BITCODE_RC corrective_version;                               \
+  BITCODE_BS schema_version
+
+/* An AcMeDBString of a command: a flag, and the string if the flag is set */
+typedef struct _dwg_ACMECOMMANDHISTORY_Arg
+{
+  struct _dwg_ACMECOMMANDHISTORY_Command *parent;
+  BITCODE_RC has_value;
+  BITCODE_T value;
+} Dwg_ACMECOMMANDHISTORY_Arg;
+
+typedef struct _dwg_ACMECOMMANDHISTORY_Command
+{
+  struct _dwg_object_ACMECOMMANDHISTORY *parent;
+  BITCODE_RC has_name;
+  BITCODE_T name;
+  BITCODE_BL num_args;
+  Dwg_ACMECOMMANDHISTORY_Arg *args;
+} Dwg_ACMECOMMANDHISTORY_Command;
+
 typedef struct _dwg_object_ACMECOMMANDHISTORY
 {
   struct _dwg_object_object *parent;
-  BITCODE_BS class_version;
-  //?
+  BITCODE_BL num_commands;
+  Dwg_ACMECOMMANDHISTORY_Command *commands;
 } Dwg_Object_ACMECOMMANDHISTORY;
 
+/* A DbRef of an AcMeScope: a handle, or with is_external the xref block and
+   the handle string in the xref. */
+typedef struct _dwg_ACMESCOPE_Ref
+{
+  struct _dwg_object_ACMESCOPE *parent;
+  BITCODE_RC is_external;
+  BITCODE_H ref;
+  BITCODE_T xref_handle;
+} Dwg_ACMESCOPE_Ref;
+
+/* Ten unknown bytes, named by their member offset, and five arrays of
+   DbRefs, each with two more stored sizes (the allocated and grow length). nodes, owned2 and owned5 are hard-owned, refs3 and
+   refset soft pointers. AcMeScope::add adds to the nodes. */
 typedef struct _dwg_object_ACMESCOPE
 {
   struct _dwg_object_object *parent;
-  BITCODE_BS class_version;
-  //?
+  ACME_VERSION_fields;
+  BITCODE_RC unknown_18;
+  BITCODE_RC unknown_19;
+  BITCODE_RC unknown_1a;
+  BITCODE_RC unknown_1b;
+  BITCODE_RC unknown_1c;
+  BITCODE_RC unknown_1d;
+  BITCODE_RC unknown_1e;
+  BITCODE_RC unknown_1f;
+  BITCODE_RC unknown_20;
+  BITCODE_RC unknown_21;
+  BITCODE_BL num_nodes;
+  BITCODE_BL nodes_alloc;
+  BITCODE_BL nodes_grow;
+  Dwg_ACMESCOPE_Ref *nodes;
+  BITCODE_BL num_owned2;
+  BITCODE_BL owned2_alloc;
+  BITCODE_BL owned2_grow;
+  Dwg_ACMESCOPE_Ref *owned2;
+  BITCODE_BL num_refs3;
+  BITCODE_BL refs3_alloc;
+  BITCODE_BL refs3_grow;
+  Dwg_ACMESCOPE_Ref *refs3;
+  BITCODE_BL refset_flag;
+  BITCODE_BL num_refset;
+  BITCODE_BL refset_alloc;
+  BITCODE_BL refset_grow;
+  Dwg_ACMESCOPE_Ref *refset;
+  BITCODE_BL num_owned5;
+  BITCODE_BL owned5_alloc;
+  BITCODE_BL owned5_grow;
+  Dwg_ACMESCOPE_Ref *owned5;
 } Dwg_Object_ACMESCOPE;
 
 typedef struct _dwg_object_ACMESTATEMGR
 {
   struct _dwg_object_object *parent;
-  BITCODE_BS class_version;
-  //?
+  ACME_VERSION_fields;
+  BITCODE_BS state;       // 2: proxy state
+  BITCODE_BS unknown_1a;
+  BITCODE_BS part_count;
+  BITCODE_BS comp_count;
 } Dwg_Object_ACMESTATEMGR;
 
 /* The assoc classes and helper objects of AcModelDocObj, the model
@@ -12513,6 +12589,9 @@ typedef struct _dwg_object_object
     Dwg_Object_ACMDETAILSTANDARDCUSTOM *ACMDETAILSTANDARDCUSTOM;
     Dwg_Object_ACMDETAILSTANDARDDIN *ACMDETAILSTANDARDDIN;
     Dwg_Object_ACMDETAILSTANDARDISO *ACMDETAILSTANDARDISO;
+    Dwg_Object_ACMECOMMANDHISTORY *ACMECOMMANDHISTORY;
+    Dwg_Object_ACMESCOPE *ACMESCOPE;
+    Dwg_Object_ACMESTATEMGR *ACMESTATEMGR;
     Dwg_Object_ACMFCFSTANDARDANSI *ACMFCFSTANDARDANSI;
     Dwg_Object_ACMFCFSTANDARDCSN *ACMFCFSTANDARDCSN;
     Dwg_Object_ACMFCFSTANDARDDIN *ACMFCFSTANDARDDIN;
@@ -12582,6 +12661,11 @@ typedef struct _dwg_object_object
     Dwg_Object_AECC_ALIGNMENT_STYLE *AECC_ALIGNMENT_STYLE;
     Dwg_Object_AECC_APPURTENANCE_STYLE *AECC_APPURTENANCE_STYLE;
     Dwg_Object_AECC_ASSEMBLY_STYLE *AECC_ASSEMBLY_STYLE;
+    Dwg_Object_AECC_ASSOC_ACTION *AECC_ASSOC_ACTION;
+    Dwg_Object_AECC_ASSOC_DEPENDENCY *AECC_ASSOC_DEPENDENCY;
+    Dwg_Object_AECC_ASSOC_DEPENDENCY_BODY *AECC_ASSOC_DEPENDENCY_BODY;
+    Dwg_Object_AECC_ASSOC_INTERSECTION_ACTION_BODY *AECC_ASSOC_INTERSECTION_ACTION_BODY;
+    Dwg_Object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY *AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY;
     Dwg_Object_AECC_BUILDING_SITE_STYLE *AECC_BUILDING_SITE_STYLE;
     Dwg_Object_AECC_CANT_DIAGRAM_VIEW_STYLE *AECC_CANT_DIAGRAM_VIEW_STYLE;
     Dwg_Object_AECC_CATCHMENT_STYLE *AECC_CATCHMENT_STYLE;
@@ -13348,11 +13432,8 @@ typedef struct _dwg_object_object
     Dwg_Object_ACMDETAILSTANDARDGOST *ACMDETAILSTANDARDGOST;
     Dwg_Object_ACMDETAILSTANDARDJIS *ACMDETAILSTANDARDJIS;
     Dwg_Object_ACMDIMBREAKPERSREACTOR *ACMDIMBREAKPERSREACTOR;
-    Dwg_Object_ACMECOMMANDHISTORY *ACMECOMMANDHISTORY;
     Dwg_Object_ACMEDGRAPH *ACMEDGRAPH;
     Dwg_Object_ACMEDGRNODE *ACMEDGRNODE;
-    Dwg_Object_ACMESCOPE *ACMESCOPE;
-    Dwg_Object_ACMESTATEMGR *ACMESTATEMGR;
     Dwg_Object_ACMFCFSTANDARDANSI82 *ACMFCFSTANDARDANSI82;
     Dwg_Object_ACMFCFSTANDARDBSI *ACMFCFSTANDARDBSI;
     Dwg_Object_ACMFCFSTANDARDBSI2013 *ACMFCFSTANDARDBSI2013;
@@ -13431,11 +13512,6 @@ typedef struct _dwg_object_object
     Dwg_Object_AC_AM_DETAIL_VIEW_DEF *AC_AM_DETAIL_VIEW_DEF;
     Dwg_Object_AECCU_COL_PROFILE_REL *AECCU_COL_PROFILE_REL;
     Dwg_Object_AECC_ANNOTATION *AECC_ANNOTATION;
-    Dwg_Object_AECC_ASSOC_ACTION *AECC_ASSOC_ACTION;
-    Dwg_Object_AECC_ASSOC_DEPENDENCY *AECC_ASSOC_DEPENDENCY;
-    Dwg_Object_AECC_ASSOC_DEPENDENCY_BODY *AECC_ASSOC_DEPENDENCY_BODY;
-    Dwg_Object_AECC_ASSOC_INTERSECTION_ACTION_BODY *AECC_ASSOC_INTERSECTION_ACTION_BODY;
-    Dwg_Object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY *AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY;
     Dwg_Object_AECC_BAND_STYLE *AECC_BAND_STYLE;
     Dwg_Object_AECC_BAND_STYLE_SET *AECC_BAND_STYLE_SET;
     Dwg_Object_AECC_BUILDINGELEMENTCOL *AECC_BUILDINGELEMENTCOL;
@@ -15202,6 +15278,9 @@ EXPORT int dwg_setup_SURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_SWEPTSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_VIEWREPBLOCKREFERENCE (Dwg_Object *obj);
 EXPORT int dwg_setup_VIEWREPIMAGE (Dwg_Object *obj);
+EXPORT int dwg_setup_ACMECOMMANDHISTORY (Dwg_Object *obj);
+EXPORT int dwg_setup_ACMESCOPE (Dwg_Object *obj);
+EXPORT int dwg_setup_ACMESTATEMGR (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_BREP_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_CHAMFER_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_LOFT_CLASS (Dwg_Object *obj);
@@ -15210,6 +15289,11 @@ EXPORT int dwg_setup_ACSH_REVOLVE_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_SUBENT_COLOR_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_SUBENT_MATERIAL_CLASS (Dwg_Object *obj);
 EXPORT int dwg_setup_ACSH_SWEEP_CLASS (Dwg_Object *obj);
+EXPORT int dwg_setup_AECC_ASSOC_ACTION (Dwg_Object *obj);
+EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY (Dwg_Object *obj);
+EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY_BODY (Dwg_Object *obj);
+EXPORT int dwg_setup_AECC_ASSOC_INTERSECTION_ACTION_BODY (Dwg_Object *obj);
+EXPORT int dwg_setup_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ANGDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOC3POINTANGULARDIMACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_ASSOCACTIONPARAM (Dwg_Object *obj);
@@ -16733,14 +16817,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_VISIBILITYPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_XYGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_XYPARAMETERENTITY (Dwg_Object *obj);
-  EXPORT int dwg_setup_ACMECOMMANDHISTORY (Dwg_Object *obj);
-  EXPORT int dwg_setup_ACMESCOPE (Dwg_Object *obj);
-  EXPORT int dwg_setup_ACMESTATEMGR (Dwg_Object *obj);
-  EXPORT int dwg_setup_AECC_ASSOC_ACTION (Dwg_Object *obj);
-  EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY (Dwg_Object *obj);
-  EXPORT int dwg_setup_AECC_ASSOC_DEPENDENCY_BODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_AECC_ASSOC_INTERSECTION_ACTION_BODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ANNOTSCALEOBJECTCONTEXTDATA (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCARRAYMODIFYACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCBALLOONACTIONBODY (Dwg_Object *obj);

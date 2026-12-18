@@ -893,6 +893,25 @@ main (int argc, char *argv[])
                   prefix, "../test-old/r13c3/from_autocad_r14/asesmp.dwg",
                   cov);
             }
+          // the Civil 3D intersection previews
+          if (DWG_TYPE == DWG_TYPE_AECC_ASSOC_ACTION
+              || DWG_TYPE == DWG_TYPE_AECC_ASSOC_DEPENDENCY
+              || DWG_TYPE == DWG_TYPE_AECC_ASSOC_DEPENDENCY_BODY
+              || DWG_TYPE == DWG_TYPE_AECC_ASSOC_INTERSECTION_ACTION_BODY
+              || DWG_TYPE
+                     == DWG_TYPE_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY)
+            {
+              error += test_code_nodist (
+                  prefix,
+                  "../../ta/x64/en-us/C3D/C3DPS/AllUserRoot/Data/Preview/"
+                  "Metric/Intersections/Intersection Style.dwg",
+                  cov);
+              error += test_code_nodist (
+                  prefix,
+                  "../../ta/x64/en-us/C3D/C3DPS/AllUserRoot/Data/Preview/"
+                  "Imperial/Intersections/Intersection Style.dwg",
+                  cov);
+            }
           if (DWG_TYPE == DWG_TYPE_ACMECOMMANDHISTORY
               || DWG_TYPE == DWG_TYPE_ACMESCOPE
               || DWG_TYPE == DWG_TYPE_ACMESTATEMGR)

@@ -6237,26 +6237,115 @@ DWG_ENTITY (ARCALIGNEDTEXT)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+/* AutoCAD Mechanical, AcMeServices (TM_AcMeOE.tx: AcMeScopeImpl,
+   AcMeCommandHistoryImpl, AcMeStateMgrImpl::dwgInFields). They have no DXF
+   form, AutoCAD and ODA write them as proxies.
+   All begin with an AcMeVersion. */
+#define AcMeVersion_fields                \
+  FIELD_RC (major_version, 0);          \
+  FIELD_RC (minor_version, 0);          \
+  FIELD_RC (corrective_version, 0);     \
+  FIELD_BS (schema_version, 0)
 
-// AutoCAD Mechanical
+/* A DbRefAcMeValArray: the number of refs, two stored sizes and the
+   DbRefs: an RC is_external, the ref (hard-owned or a soft pointer), or
+   with is_external a hardpointer to the xref block and the handle string in
+   the xref. */
+#define AcMeScope_refs(arr, code)                                      \
+  FIELD_BL (num_##arr, 0);                                                 \
+  FIELD_BL (arr##_alloc, 0);                                               \
+  FIELD_BL (arr##_grow, 0);                                                \
+  /* each ref has at least the 8 bits of is_external in the data */        \
+  DECODER                                                                   \
+  {                                                                         \
+    if ((int64_t)_obj->num_##arr * 8 > AVAIL_BITS (dat))                    \
+      {                                                                     \
+        LOG_ERROR ("Invalid %s." #arr " x %u", obj->name,                   \
+                   (unsigned)_obj->num_##arr);                              \
+        _obj->num_##arr = 0;                                                \
+        return DWG_ERR_VALUEOUTOFBOUNDS;                                    \
+      }                                                                     \
+  }                                                                         \
+  REPEAT_C (num_##arr, arr, Dwg_ACMESCOPE_Ref)                              \
+  REPEAT_BLOCK                                                              \
+      SUB_FIELD_RC (arr[rcount1], is_external, 0);                        \
+      if (_obj->arr[rcount1].is_external)                                   \
+        {                                                                   \
+          SUB_FIELD_HANDLE (arr[rcount1], ref, 4, 0);                     \
+          SUB_FIELD_T (arr[rcount1], xref_handle, 0);                       \
+        }                                                                   \
+      else                                                                  \
+        {                                                                   \
+          SUB_FIELD_HANDLE (arr[rcount1], ref, code, 0);                  \
+        }                                                                   \
+      SET_PARENT_OBJ (arr[rcount1]);                                        \
+  END_REPEAT_BLOCK                                                          \
+  END_REPEAT (arr)
+
 DWG_OBJECT (ACMESCOPE)
-  HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcMeScope);
+  AcMeVersion_fields;
+  FIELD_RC (unknown_18, 0);
+  FIELD_RC (unknown_19, 0);
+  FIELD_RC (unknown_1a, 0);
+  FIELD_RC (unknown_1b, 0);
+  FIELD_RC (unknown_1c, 0);
+  FIELD_RC (unknown_1d, 0);
+  FIELD_RC (unknown_1e, 0);
+  FIELD_RC (unknown_1f, 0);
+  FIELD_RC (unknown_20, 0);
+  FIELD_RC (unknown_21, 0);
+  AcMeScope_refs (nodes, 3);
+  AcMeScope_refs (owned2, 3);
+  AcMeScope_refs (refs3, 5);
+  FIELD_BL (refset_flag, 0);
+  AcMeScope_refs (refset, 5);
+  AcMeScope_refs (owned5, 3);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+/* The commands: an AcMeDBString (a flag and the name if set), and the
+   number of AcMeDBString arguments. */
 DWG_OBJECT (ACMECOMMANDHISTORY)
-  HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcMeCommandHistory);
+  FIELD_BL (num_commands, 0);
+  REPEAT (num_commands, commands, Dwg_ACMECOMMANDHISTORY_Command)
+  REPEAT_BLOCK
+      SUB_FIELD_RC (commands[rcount1], has_name, 0);
+      if (_obj->commands[rcount1].has_name)
+        {
+          SUB_FIELD_T (commands[rcount1], name, 0);
+        }
+      SUB_FIELD_BL (commands[rcount1], num_args, 0);
+      REPEAT2 (commands[rcount1].num_args, commands[rcount1].args,
+               Dwg_ACMECOMMANDHISTORY_Arg)
+      REPEAT_BLOCK
+          SUB_FIELD_RC (commands[rcount1].args[rcount2], has_value, 0);
+          if (_obj->commands[rcount1].args[rcount2].has_value)
+            {
+              SUB_FIELD_T (commands[rcount1].args[rcount2], value, 0);
+            }
+          SET_PARENT (commands[rcount1].args[rcount2],
+                      &_obj->commands[rcount1]);
+      END_REPEAT_BLOCK
+      END_REPEAT (commands[rcount1].args);
+      SET_PARENT_OBJ (commands[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (commands);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 DWG_OBJECT (ACMESTATEMGR)
-  HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcMeStateMgr);
+  AcMeVersion_fields;
+  FIELD_BS (state, 0);
+  FIELD_BS (unknown_1a, 0);
+  FIELD_BS (part_count, 0);
+  FIELD_BS (comp_count, 0);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 // dxfname: ACDBMOTIONPATH
 DWG_OBJECT (MOTIONPATH)
@@ -8591,20 +8680,23 @@ DWG_OBJECT_END
 #undef vr_feat
 #undef vr_edge
 
-/* The assoc classes of AeccvBase.dbx and AeccRoadway.dbx. Their readers
-   call the one of the core class, then read the version of the vertical
-   and nothing more. No DXF known. */
+#endif /* DEBUG_CLASSES || IS_FREE */
+
+/* The assoc classes of AeccvBase.dbx, AeccLand.dbx and AeccRoadway.dbx.
+   Their readers call the one of the core class, then read the version of the
+   vertical (DXF 170) and the fields of the class. Their DXF has only the
+   subclass markers and the version, not the fields of the class. */
 DWG_OBJECT (AECC_ASSOC_ACTION)
   AcDbAssocAction_fields;
   SUBCLASS (AeccDbAssocAction);
-  FIELD_BS (c3d_version, 0);
+  FIELD_BS (c3d_version, 170);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 DWG_OBJECT (AECC_ASSOC_DEPENDENCY)
   AcDbAssocDependency_fields;
   SUBCLASS (AeccDbAssocDependency);
-  FIELD_BS (c3d_version, 0);
+  FIELD_BS (c3d_version, 170);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
@@ -8612,29 +8704,33 @@ DWG_OBJECT (AECC_ASSOC_DEPENDENCY_BODY)
   SUBCLASS (AcDbAssocDependencyBody);
   FIELD_BS (adb_version, 90); // always 1
   SUBCLASS (AeccDbAssocDependencyBody);
-  FIELD_BS (c3d_version, 0);
+  FIELD_BS (c3d_version, 170);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// AeccRoadway.dbx: a soft pointer to the intersection
 DWG_OBJECT (AECC_ASSOC_INTERSECTION_ACTION_BODY)
   AcDbAssocActionBody_fields;
+  SUBCLASS (AeccDbAssocActionBody);
+  FIELD_BS (c3d_version, 170);
   SUBCLASS (AeccDbAssocIntersection);
-  FIELD_BS (c3d_version, 0);
+  FIELD_HANDLE (intersection, 5, 0);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
 // AeccLand.dbx: three groups of three values and a flag
 DWG_OBJECT (AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY)
   AcDbAssocActionBody_fields;
-  FIELD_BS (c3d_version, 0);
+  SUBCLASS (AeccDbAssocActionBody);
+  FIELD_BS (c3d_version, 170);
   SUBCLASS (AeccDbAssocPviLocking);
-  FIELD_HANDLE (unknown_18, 5, 0);
-  FIELD_HANDLE (unknown_20, 5, 0);
+  FIELD_HANDLE (profile, 5, 0);
+  FIELD_HANDLE (intersection, 5, 0);
   FIELD_B (unknown_28, 0);
   FIELD_B (unknown_29, 0);
   SUBCLASS (AeccDbAssocPviLockingAlignAlignInter);
-  FIELD_HANDLE (unknown_78, 5, 0);
-  FIELD_HANDLE (unknown_80, 5, 0);
+  FIELD_HANDLE (alignment, 5, 0);
+  FIELD_HANDLE (alignment_profile, 5, 0);
   FIELD_BL (unknown_88, 0);
   FIELD_BL (unknown_8c, 0);
   FIELD_BL (unknown_90, 0);
@@ -8649,8 +8745,6 @@ DWG_OBJECT (AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY)
   FIELD_B (unknown_b4, 0);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
-
-#endif /* DEBUG_CLASSES || IS_FREE */
 
 // dxfname: ACDBVIEWREPBLOCKREFERENCE
 // An AcDbBlockReference, with the layout of an INSERT, and the viewport of

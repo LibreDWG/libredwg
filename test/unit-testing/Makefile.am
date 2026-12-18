@@ -374,6 +374,14 @@ testobjects += \
 	detailboundary \
 	navisworksmodeldef \
 	sectionline \
+	acmecommandhistory \
+	acmescope \
+	acmestatemgr \
+	aecc_assoc_action \
+	aecc_assoc_dependency \
+	aecc_assoc_dependency_body \
+	aecc_assoc_intersection_action_body \
+	aecc_assoc_pvilocking_alignaligninter_action_body \
 	viewrepblockreference \
 	acsh_subent_color_class \
 	assocviewborderactionparam \
@@ -1120,14 +1128,6 @@ testobjects += \
 #     and include this directory's .gitignore in the commit.
 if ENABLE_DEBUG
 testdebug = \
-	acmecommandhistory \
-	acmescope \
-	acmestatemgr \
-	aecc_assoc_action \
-	aecc_assoc_dependency \
-	aecc_assoc_dependency_body \
-	aecc_assoc_intersection_action_body \
-	aecc_assoc_pvilocking_alignaligninter_action_body \
 	acsh_extrusion_class \
 	acsh_loft_class \
 	acsh_revolve_class \
