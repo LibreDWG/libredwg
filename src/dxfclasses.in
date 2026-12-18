@@ -50,6 +50,7 @@ enum apptypes
   AEC60CLASS,
   SPECIALCLASS,
   NanoSPDSCLASS,
+  SMARTCENTERCLASS,
 };
 #define ODBX ODBXCLASS
 #define ISM ISMCLASS
@@ -60,6 +61,7 @@ enum apptypes
 #define AEC60 AEC60CLASS
 #define SPECIAL SPECIALCLASS
 #define NanoSPDS NanoSPDSCLASS
+#define SMARTCENTER SMARTCENTERCLASS
 //%null-strings
 
 %}
@@ -241,12 +243,12 @@ ACDBASSOCBOOLOPERACTIONBODY,		"AcDbAssocBoolOperActionBody",		ODBX,	0
 ACDBASSOCPOSITIONENTITYACTIONBODY,	"AcDbAssocPositionEntityActionBody",	ODBX,	0
 ACDBASSOCCLONEANDPOSITIONENTITYACTIONBODY,	"AcDbAssocCloneAndPositionEntityActionBody",	ODBX,	0
 ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY,	"AcDbAssocImpliedSurfaceOrSolidActionBody",	ODBX,	0
-ACDBSMARTCENTERACTIONBODYBASE,		"AcDbSmartCenterActionBodyBase",	ODBX,	0
-ACDBSMARTCENTERACTIONBODY,		"AcDbSmartCenterActionBody",		ODBX,	0
-ACDBCENTERMARKACTIONBODY,		"AcDbCenterMarkActionBody",		ODBX,	0
-ACDBCENTERLINEACTIONBODY,		"AcDbCenterLineActionBody",		ODBX,	0
-ACDBCENTERMARKPATTERNACTIONBODY,	"AcDbCenterMarkPatternActionBody",	ODBX,	0
-ACDBEDGEEXTENSIONACTIONBODY,		"AcDbEdgeExtensionActionBody",		ODBX,	0
+AcDbSmartCenterActionBodyBase,		"AcDbSmartCenterActionBodyBase",	SMARTCENTER,	0
+AcDbSmartCenterActionBody,		"AcDbSmartCenterActionBody",		SMARTCENTER,	0
+AcDbCenterMarkActionBody,		"AcDbCenterMarkActionBody",		SMARTCENTER,	0
+AcDbCenterLineActionBody,		"AcDbCenterLineActionBody",		SMARTCENTER,	0
+AcDbCenterMarkPatternActionBody,	"AcDbCenterMarkPatternActionBody",	SMARTCENTER,	0
+AcDbEdgeExtensionActionBody,		"AcDbEdgeExtensionActionBody",		SMARTCENTER,	0
 #
 ACDBASSOCACTIONPARAM,			"AcDbAssocActionParam",		ODBX,	0
 ACDBASSOCASMBODYACTIONPARAM,		"AcDbAssocAsmbodyActionParam",	ODBX,	0
@@ -433,6 +435,8 @@ dwg_require_class (Dwg_Data *restrict dwg, const char *const restrict dxfname, c
           return dwg_add_class (dwg, dxfname, result->cppname, "AcDgnLS", result->isent);
         case NanoSPDSCLASS:
           return dwg_add_class (dwg, dxfname, result->cppname, "NanoSPDS", result->isent);
+        case SMARTCENTERCLASS:
+          return dwg_add_class (dwg, dxfname, result->cppname, "AcDbSmartCenter", result->isent);
         case AEC60CLASS:
           return dwg_add_class (dwg, dxfname, result->cppname, "AecArchBase60|Product Desc: "
                                 "Autodesk Architectural Desktop 2007", result->isent);

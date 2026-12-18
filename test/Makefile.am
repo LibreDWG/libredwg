@@ -401,6 +401,11 @@ TESTDATA = \
     test-data/2018/long_transaction.dxf \
     test-data/2018/mpolygon.dxf \
     test-data/2018/navisworksmodeldef.dxf \
+    test-data/2018/motionpath.dxf \
+    test-data/2018/curvepath.dxf \
+    test-data/2018/pointpath.dxf \
+    test-data/2018/centermarkactionbody.dxf \
+    test-data/2018/centerlineactionbody.dxf \
     test-data/2018/object_ptr.dxf \
     test-data/2018/oleframe.dxf \
     test-data/2018/orddimobjectcontextdata.dxf \

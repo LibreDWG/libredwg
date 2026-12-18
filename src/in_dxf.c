@@ -8359,8 +8359,18 @@ add_EVALVARIANT_value (Dwg_Data *restrict dwg, Dxf_Pair *restrict pair,
       LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", "EvalVariant", "value",
                  ARGS_REF (value->u.handle), pair->code);
       break;
+    case DWG_VT_OBJECTID: // soft/hard pointer, soft/hard owner
+      value->u.handle = dwg_add_handleref (dwg,
+                                           value->code < 340   ? 4
+                                           : value->code < 350 ? 5
+                                           : value->code < 360 ? 2
+                                           : value->code < 370 ? 3
+                                                               : 5,
+                                           pair->value.h, NULL);
+      LOG_TRACE ("%s.%s = " FORMAT_REF " [H %d]\n", "EvalVariant", "value",
+                 ARGS_REF (value->u.handle), pair->code);
+      break;
     case DWG_VT_BINARY:
-    case DWG_VT_OBJECTID:
     case DWG_VT_POINT3D:
     case DWG_VT_INVALID:
     case DWG_VT_INT64:
@@ -8377,7 +8387,15 @@ add_EVALVARIANT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
                  Dwg_EvalVariant *value)
 {
   Dxf_Pair *pair = dxf_read_pair (dat);
-  // AutoCAD writes just the value, with the code as its DXF code
+  // the null variant, as ODA's kDxfInvalid
+  if (pair && pair->code == 309)
+    {
+      value->code = (BITCODE_BS)-9999;
+      LOG_TRACE ("%s.%s = %d [BSd 309]\n", "EvalVariant", "code", -9999);
+      dxf_free_pair (pair);
+      return NULL;
+    }
+  // AutoCAD and ODA write just the value, with the code as its DXF code
   if (pair && pair->code != 70)
     switch (dwg_resbuf_value_type (pair->code))
       {
@@ -8386,6 +8404,7 @@ add_EVALVARIANT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
       case DWG_VT_INT16:
       case DWG_VT_INT8:
       case DWG_VT_STRING:
+      case DWG_VT_OBJECTID:
         value->code = pair->code;
         LOG_TRACE ("%s.%s = %d [BL]\n", "EvalVariant", "code", value->code);
         add_EVALVARIANT_value (dwg, pair, value);
@@ -10136,6 +10155,98 @@ add_ASSOCSURFACEACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       pair = dxf_read_pair (dat);
     }
   return pair;
+}
+
+static bool
+is_SMARTCENTERACTIONBODY (const Dwg_Object *obj)
+{
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_SMARTCENTERACTIONBODYBASE:
+    case DWG_TYPE_SMARTCENTERACTIONBODY:
+    case DWG_TYPE_CENTERMARKACTIONBODY:
+    case DWG_TYPE_CENTERLINEACTIONBODY:
+    case DWG_TYPE_CENTERMARKPATTERNACTIONBODY:
+    case DWG_TYPE_EDGEEXTENSIONACTIONBODY:
+      return true;
+    default:
+      return false;
+    }
+}
+
+/* The AcDbSmartCenter action bodies: the 90 after the AcDbAssocActionBody
+   subclass is the first pair. Until r2010 the AcDbAssocParamBasedActionBody
+   follows, then the AcDbSmartCenterActionBody subclass with the
+   class_version (90). Their data are the params of the owning action.
+   Returns the next pair, the 0 of the next object. */
+static Dxf_Pair *
+add_SMARTCENTERACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+                           Dxf_Pair *pair)
+{
+  // all six have the same fields
+  Dwg_Object_CENTERMARKACTIONBODY *o
+      = obj->tio.object->tio.CENTERMARKACTIONBODY;
+  int v;
+
+  if (!pair || pair->code != 90)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected 90 for aab_version",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  o->aab_version = pair->value.u;
+  LOG_TRACE ("%s.aab_version = %u [BL 90]\n", obj->name, pair->value.u);
+  dxf_free_pair (pair);
+  pair = dxf_read_pair (dat);
+  if (pair && pair->code == 100 && pair->value.s.ptr
+      && strEQc (pair->value.s.ptr, "AcDbAssocParamBasedActionBody"))
+    {
+      dxf_free_pair (pair);
+      if (dxf_read_pab (obj, dat, &o->pab, true, &pair))
+        return pair;
+      pair = dxf_read_pair (dat);
+    }
+  if (!pair || pair->code != 100 || !pair->value.s.ptr
+      || strNE (pair->value.s.ptr, "AcDbSmartCenterActionBody"))
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the "
+                 "AcDbSmartCenterActionBody subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  if (dxf_expect_int (dat, obj->name, "class_version", 90, &v, &pair))
+    return pair;
+  o->class_version = (BITCODE_BS)v;
+  return dxf_read_pair (dat);
+}
+
+/* MOTIONPATH, after its AcDbMotionPath subclass: the class_version, the
+   three paths and the frames all have the same DXF codes 90 and 340.
+   Returns the next pair, the 0 of the next object. */
+static Dxf_Pair *
+add_MOTIONPATH (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
+{
+  Dwg_Object_MOTIONPATH *o = obj->tio.object->tio.MOTIONPATH;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+  int v;
+
+  if (dxf_expect_BL (dat, obj->name, "class_version", 90, &o->class_version,
+                     &pair)
+      || dxf_expect_H (dat, dwg, obj->name, "camera_path", 340, 5,
+                       &o->camera_path, &pair)
+      || dxf_expect_H (dat, dwg, obj->name, "target_path", 340, 5,
+                       &o->target_path, &pair)
+      || dxf_expect_H (dat, dwg, obj->name, "view_table_record", 340, 5,
+                       &o->view_table_record, &pair)
+      || dxf_expect_BL (dat, obj->name, "frames", 90, &o->frames, &pair)
+      || dxf_expect_BL (dat, obj->name, "frame_rate", 90, &o->frame_rate,
+                        &pair)
+      || dxf_expect_int (dat, obj->name, "corner_decel", 290, &v, &pair))
+    return pair;
+  o->corner_decel = v ? 1 : 0;
+  return dxf_read_pair (dat);
 }
 
 /* The head of all ASSOC*ACTIONPARAM, the AcDbAssocActionParam subclass which
@@ -12266,9 +12377,7 @@ add_ASSOCVALUEDEPENDENCY (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
 
   FIELD_BL (class_version, 90);
   FIELD_T (name, 1);
-  pair = dxf_read_pair (dat);
-  EXPECT_DXF (obj->name, value, 70);
-  return add_EVALVARIANT_70 (dwg, dat, pair, &o->value);
+  return add_EVALVARIANT (dwg, dat, &o->value);
 }
 
 // AcDbAssocVariable
@@ -12285,9 +12394,7 @@ add_ASSOCVARIABLE (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_T (expression, 1);
   FIELD_T (evaluator, 1);
   FIELD_T (desc, 1);
-  pair = dxf_read_pair (dat);
-  EXPECT_DXF (obj->name, value, 70);
-  pair = add_EVALVARIANT_70 (dwg, dat, pair, &o->value);
+  pair = add_EVALVARIANT (dwg, dat, &o->value);
   if (pair)
     return pair;
   FIELD_B (has_cached_value, 290);
@@ -19453,6 +19560,23 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   dxf_free_pair (pair);
                   pair = dxf_read_pair (dat);
                   pair = add_ASSOCSURFACEACTIONBODY (obj, dat, pair);
+                  // returns with the next object (0)
+                  goto start_loop;
+                }
+              else if (obj->fixedtype == DWG_TYPE_MOTIONPATH
+                       && SUBCLASS_ONCE ("AcDbMotionPath"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_MOTIONPATH (obj, dat);
+                  // returns with the next object (0)
+                  goto start_loop;
+                }
+              else if (is_SMARTCENTERACTIONBODY (obj)
+                       && SUBCLASS_ONCE ("AcDbAssocActionBody"))
+                {
+                  dxf_free_pair (pair);
+                  pair = dxf_read_pair (dat);
+                  pair = add_SMARTCENTERACTIONBODY (obj, dat, pair);
                   // returns with the next object (0)
                   goto start_loop;
                 }

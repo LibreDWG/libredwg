@@ -2664,6 +2664,28 @@ dwg_resbuf_value_type (short gc)
                 return DWG_VT_INT16;
               if (gc == 1071)
                 return DWG_VT_INT32;
+              // the AutoLISP result types of an AcDbEvalVariant,
+              // as ODA's OdDxfCode::_getType
+              switch (gc)
+                {
+                case 5001: // RTREAL
+                case 5004: // RTANG
+                case 5008: // RTORINT
+                  return DWG_VT_REAL;
+                case 5002: // RTPOINT
+                case 5009: // RT3DPOINT
+                  return DWG_VT_POINT3D;
+                case 5003: // RTSHORT
+                  return DWG_VT_INT16;
+                case 5005: // RTSTR
+                  return DWG_VT_STRING;
+                case 5006: // RTENAME
+                  return DWG_VT_OBJECTID;
+                case 5010: // RTLONG
+                  return DWG_VT_INT32;
+                default:
+                  break;
+                }
             }
           else // 440-999
             {

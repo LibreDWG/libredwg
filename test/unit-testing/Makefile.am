@@ -382,6 +382,11 @@ testobjects += \
 	aecc_assoc_dependency_body \
 	aecc_assoc_intersection_action_body \
 	aecc_assoc_pvilocking_alignaligninter_action_body \
+	motionpath \
+	curvepath \
+	pointpath \
+	centermarkactionbody \
+	centerlineactionbody \
 	viewrepblockreference \
 	acsh_subent_color_class \
 	assocviewborderactionparam \
@@ -1149,9 +1154,6 @@ testdebug = \
 	assocedgeactionparam \
 	contextdatamanager \
 	csacdocumentoptions \
-	curvepath \
-	centerlineactionbody \
-	centermarkactionbody \
 	centermarkpatternactionbody \
 	edgeextensionactionbody \
 	smartcenteractionbody \
@@ -1170,13 +1172,11 @@ testdebug = \
 	helix \
 	loftedsurface \
 	mleaderobjectcontextdata \
-	motionpath \
 	mtextattributeobjectcontextdata \
 	navisworksmodel \
 	nurbsurface \
 	partial_viewing_index \
 	persubentmgr \
-	pointpath \
 	revolvedsurface \
 	rtext \
 	sunstudy \

@@ -18,6 +18,7 @@
 #include "config.h"
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include <assert.h>
 #include "common.h"
 #include "dwg.h"
@@ -2420,9 +2421,9 @@ static const char *_dwg_dxfnames_variable[] = {
   "BLOCKXYPARAMETER",                                         /* 653 */
   "CAMERA",                                                   /* 654 */
   "CELLSTYLEMAP",                                             /* 655 */
-  "ACDBCENTERLINEACTIONBODY",                                 /* 656 */
-  "ACDBCENTERMARKACTIONBODY",                                 /* 657 */
-  "ACDBCENTERMARKPATTERNACTIONBODY",                          /* 658 */
+  "AcDbCenterLineActionBody",                                 /* 656 */
+  "AcDbCenterMarkActionBody",                                 /* 657 */
+  "AcDbCenterMarkPatternActionBody",                          /* 658 */
   "CONTEXTDATAMANAGER",                                       /* 659 */
   "CSACDOCUMENTOPTIONS",                                      /* 660 */
   "ACDBCURVEPATH",                                            /* 661 */
@@ -2442,7 +2443,7 @@ static const char *_dwg_dxfnames_variable[] = {
   "DWFUNDERLAY",                                              /* 675 */
   "ACDB_DYNAMICBLOCKPROXYNODE",                               /* 676 */
   "ACDB_DYNAMICBLOCKPURGEPREVENTER_VERSION",                  /* 677 */
-  "ACDBEDGEEXTENSIONACTIONBODY",                              /* 678 */
+  "AcDbEdgeExtensionActionBody",                              /* 678 */
   "ACAD_EVALUATION_GRAPH",                                    /* 679 */
   "EXTRUDEDSURFACE",                                          /* 680 */
   "ACDB_FCFOBJECTCONTEXTDATA_CLASS",                          /* 681 */
@@ -2537,8 +2538,8 @@ static const char *_dwg_dxfnames_variable[] = {
   "SECTION_MANAGER",                                          /* 770 */
   "SECTION_SETTINGS",                                         /* 771 */
   "SKYLIGHT_BACKGROUND",                                      /* 772 */
-  "ACDBSMARTCENTERACTIONBODY",                                /* 773 */
-  "ACDBSMARTCENTERACTIONBODYBASE",                            /* 774 */
+  "AcDbSmartCenterActionBody",                                /* 773 */
+  "AcDbSmartCenterActionBodyBase",                            /* 774 */
   "SOLID_BACKGROUND",                                         /* 775 */
   "SORTENTSTABLE",                                            /* 776 */
   "SPATIAL_FILTER",                                           /* 777 */
@@ -4665,10 +4666,6 @@ object_alias (char *restrict name)
   // sic: without the D of SOLID
   else if (strEQc (name, "ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY"))
     strcpy (name, "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY");
-  else if (strEQc (name, "AcDbGeoMapDef"))
-    strcpy (name, "GEOMAPDEF");
-  else if (strEQc (name, "AcDbNavisworksModelDef"))
-    strcpy (name, "NAVISWORKSMODELDEF");
   else if (strEQc (name, "ACDBPOINTCLOUDDEF_EX"))
     strcpy (name, "POINTCLOUDDEFEX");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))
@@ -4689,6 +4686,16 @@ object_alias (char *restrict name)
   // strip the ACDB prefix
   else if (memBEGINc (name, "ACDB") && is_dwg_object (&name[4]))
     memmove (name, &name[4], len - 3);
+  // registered with the class name as dxfname, as AcDbGeoMapDef,
+  // AcDbNavisworksModelDef or AcDbCenterMarkActionBody
+  else if (memBEGINc (name, "AcDb") && len - 4 < 80)
+    {
+      char upper[80];
+      for (size_t i = 4; i <= len; i++)
+        upper[i - 4] = (char)toupper ((unsigned char)name[i]);
+      if (is_dwg_object (upper))
+        memcpy (name, upper, len - 3);
+    }
 }
 
 // dxfname => name

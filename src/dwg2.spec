@@ -2097,11 +2097,23 @@ DWG_OBJECT_END
    Coverage might be missing for some cases, or field names may change.
  */
 
-// abstract subclass. as field value
+// abstract subclass. as field value. AutoCAD and ODA write just the value
+// in the DXF, with the code as its DXF code, or the 309 NULL marker for
+// -9999. The code 0 keeps its 70 before the marker.
 #define AcDbEvalVariant_fields(value)                                         \
   {                                                                           \
     int dxf;                                                                  \
-    SUB_FIELD_BSd (value, code, 70);                                          \
+    DXF                                                                       \
+    {                                                                         \
+      if (!FIELD_VALUE (value.code))                                          \
+        {                                                                     \
+          VALUE_BS (0, 70);                                                   \
+        }                                                                     \
+    }                                                                         \
+    else                                                                      \
+    {                                                                         \
+      SUB_FIELD_BSd (value, code, 70);                                        \
+    }                                                                         \
     dxf = FIELD_VALUE (value.code);                                           \
     /* -9999 is the null variant, without a value */                          \
     if (dxf && (BITCODE_BSd)dxf != -9999)                                     \
@@ -2125,17 +2137,25 @@ DWG_OBJECT_END
         case DWG_VT_HANDLE:                                                   \
           SUB_FIELD_HANDLE (value, u.handle, 5, dxf);                         \
           break;                                                              \
+        case DWG_VT_OBJECTID: /* soft/hard pointer, soft/hard owner */        \
+          SUB_FIELD_HANDLE (value, u.handle,                                  \
+                            (dxf < 340   ? 4                                  \
+                             : dxf < 350 ? 5                                  \
+                             : dxf < 360 ? 2                                  \
+                             : dxf < 370 ? 3                                  \
+                                         : 5),                                \
+                            dxf);                                             \
+          break;                                                              \
         case DWG_VT_BINARY:                                                   \
-        case DWG_VT_OBJECTID:                                                 \
         case DWG_VT_POINT3D:                                                  \
         case DWG_VT_INVALID:                                                  \
         case DWG_VT_INT64:                                                    \
         case DWG_VT_BOOL:                                                     \
         default:                                                              \
-          LOG_ERROR ("Invalid EvalVariant.value.type %d", _obj->value.code);  \
+          LOG_ERROR ("Invalid EvalVariant.value.type %d", dxf);               \
           break;                                                              \
         }                                                                     \
-    else if (!dxf)                                                            \
+    else                                                                      \
       {                                                                       \
         DXF { VALUE_TFF ("AcDbEvalVariant NULL = -9999", 309) }               \
       }                                                                       \
@@ -5300,52 +5320,57 @@ DWG_OBJECT (LSSYMBOLCOMPONENT)
   FIELD_HANDLE (block_table_record, 5, 0);
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
 /* The center marks and center lines of the AcDbSmartCenter module. One
    filer for all six classes, the version must be 0. Their data are the
-   params of the owning ASSOCACTION. */
+   params of the owning ASSOCACTION. ODA writes the params into the body
+   before r2013, as in the other param based action bodies. The DXF names
+   are the mixed-case class names. */
 #define AcDbSmartCenterActionBody_fields                                      \
   AcDbAssocActionBody_fields;                                                 \
+  AcDbAssocParamBasedActionBody_fields (pab);                                 \
   SUBCLASS (AcDbSmartCenterActionBody)                                        \
   FIELD_BS (class_version, 90)
 
-// dxfname: ACDBSMARTCENTERACTIONBODYBASE
+// dxfname: AcDbCenterMarkActionBody
+DWG_OBJECT (CENTERMARKACTIONBODY)
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// dxfname: AcDbCenterLineActionBody
+DWG_OBJECT (CENTERLINEACTIONBODY)
+  AcDbSmartCenterActionBody_fields;
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+
+// dxfname: AcDbSmartCenterActionBodyBase
+// Not created by ODA, which writes no class_version for it.
 DWG_OBJECT (SMARTCENTERACTIONBODYBASE)
   HANDLE_UNKNOWN_BITS;
   AcDbSmartCenterActionBody_fields;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// dxfname: ACDBSMARTCENTERACTIONBODY
+// dxfname: AcDbSmartCenterActionBody
+// Not created by ODA.
 DWG_OBJECT (SMARTCENTERACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbSmartCenterActionBody_fields;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// dxfname: ACDBCENTERMARKACTIONBODY
-DWG_OBJECT (CENTERMARKACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbSmartCenterActionBody_fields;
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-// dxfname: ACDBCENTERLINEACTIONBODY
-DWG_OBJECT (CENTERLINEACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbSmartCenterActionBody_fields;
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-// dxfname: ACDBCENTERMARKPATTERNACTIONBODY
+// dxfname: AcDbCenterMarkPatternActionBody
+// Unknown to ODA.
 DWG_OBJECT (CENTERMARKPATTERNACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbSmartCenterActionBody_fields;
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-// dxfname: ACDBEDGEEXTENSIONACTIONBODY
+// dxfname: AcDbEdgeExtensionActionBody
+// Unknown to ODA.
 DWG_OBJECT (EDGEEXTENSIONACTIONBODY)
   HANDLE_UNKNOWN_BITS;
   AcDbSmartCenterActionBody_fields;
@@ -6345,12 +6370,13 @@ DWG_OBJECT (ACMESTATEMGR)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+/* The AcSceneOE camera animation paths, in the ACAD_NAMEDPATH dictionary.
+   The paths are hard pointers to a CURVEPATH or POINTPATH. */
 
 // dxfname: ACDBMOTIONPATH
 DWG_OBJECT (MOTIONPATH)
   SUBCLASS (AcDbMotionPath);
-  FIELD_BL (class_version, 90);
+  FIELD_BL (class_version, 90); // 1
   FIELD_HANDLE (camera_path, 5, 340);
   FIELD_HANDLE (target_path, 5, 340);
   FIELD_HANDLE (view_table_record, 5, 340);
@@ -6359,8 +6385,6 @@ DWG_OBJECT (MOTIONPATH)
   FIELD_B (corner_decel, 290);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
-
-#endif /* DEBUG_CLASSES || IS_FREE */
 
 /* AcModelDocObj: the model documentation, drawing views of 3d models.
    The view rep objects and entities. */
@@ -6656,24 +6680,23 @@ DWG_OBJECT (SYMODELSPACEVIEWSELSET)
   HANDLE_VECTOR (selected_obj_ids, num_selected_obj_ids, 4, 330);
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-
-// dxfname: ACDBCURVEPATH
+// dxfname: ACDBCURVEPATH. AcDbNamedPath files nothing.
 DWG_OBJECT (CURVEPATH)
-  //SUBCLASS (AcDbNamedPath);
   SUBCLASS (AcDbCurvePath);
-  FIELD_BL (class_version, 90);
+  FIELD_BL (class_version, 90); // 1
   FIELD_HANDLE (entity, 5, 340);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+// dxfname: ACDBPOINTPATH. AcDbNamedPath files nothing.
 DWG_OBJECT (POINTPATH)
-  //SUBCLASS (AcDbNamedPath);
   SUBCLASS (AcDbPointPath);
-  FIELD_BL (class_version, 90);
+  FIELD_BL (class_version, 90); // 1
   FIELD_3BD (geometry, 10);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 //not in dxf
 DWG_OBJECT (TVDEVICEPROPERTIES)

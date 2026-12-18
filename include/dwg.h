@@ -7249,51 +7249,6 @@ typedef struct _dwg_object_LSSYMBOLCOMPONENT
   BITCODE_B is3d;               /*!< DXF 0 */
 } Dwg_Object_LSSYMBOLCOMPONENT;
 
-/* The center marks and center lines of the AcDbSmartCenter module.
-   --enable-debug only. All six classes have the same body, their data are
-   the params of the owning ASSOCACTION. */
-#define SMARTCENTERACTIONBODY_fields                                          \
-  /* as ASSOCACTIONBODY_fields, which is defined below */                     \
-  BITCODE_BL aab_version; /*!< DXF 90 */                                      \
-  /* AcDbSmartCenterActionBody */                                             \
-  BITCODE_BS class_version /*!< DXF 90. always 0 */
-
-typedef struct _dwg_object_SMARTCENTERACTIONBODYBASE
-{
-  struct _dwg_object_object *parent;
-  SMARTCENTERACTIONBODY_fields;
-} Dwg_Object_SMARTCENTERACTIONBODYBASE;
-
-typedef struct _dwg_object_SMARTCENTERACTIONBODY
-{
-  struct _dwg_object_object *parent;
-  SMARTCENTERACTIONBODY_fields;
-} Dwg_Object_SMARTCENTERACTIONBODY;
-
-typedef struct _dwg_object_CENTERMARKACTIONBODY
-{
-  struct _dwg_object_object *parent;
-  SMARTCENTERACTIONBODY_fields;
-} Dwg_Object_CENTERMARKACTIONBODY;
-
-typedef struct _dwg_object_CENTERLINEACTIONBODY
-{
-  struct _dwg_object_object *parent;
-  SMARTCENTERACTIONBODY_fields;
-} Dwg_Object_CENTERLINEACTIONBODY;
-
-typedef struct _dwg_object_CENTERMARKPATTERNACTIONBODY
-{
-  struct _dwg_object_object *parent;
-  SMARTCENTERACTIONBODY_fields;
-} Dwg_Object_CENTERMARKPATTERNACTIONBODY;
-
-typedef struct _dwg_object_EDGEEXTENSIONACTIONBODY
-{
-  struct _dwg_object_object *parent;
-  SMARTCENTERACTIONBODY_fields;
-} Dwg_Object_EDGEEXTENSIONACTIONBODY;
-
 /**
  Object SUNSTUDY (varies)
  --enable-debug only
@@ -7905,6 +7860,51 @@ typedef struct _dwg_object_ASSOCPERSSUBENTMANAGER
 
 #define ASSOCPARAMBASEDACTIONBODY_fields        \
   Dwg_ASSOCPARAMBASEDACTIONBODY pab
+
+/* The center marks and center lines of the AcDbSmartCenter module.
+   All six classes have the same body, their data are the params of the
+   owning ASSOCACTION, before r2013 the params of the body. */
+#define SMARTCENTERACTIONBODY_fields                                          \
+  ASSOCACTIONBODY_fields;                                                     \
+  ASSOCPARAMBASEDACTIONBODY_fields; /* before r2013 only */                  \
+  /* AcDbSmartCenterActionBody */                                             \
+  BITCODE_BS class_version /*!< DXF 90. always 0 */
+
+typedef struct _dwg_object_SMARTCENTERACTIONBODYBASE
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_SMARTCENTERACTIONBODYBASE;
+
+typedef struct _dwg_object_SMARTCENTERACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_SMARTCENTERACTIONBODY;
+
+typedef struct _dwg_object_CENTERMARKACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_CENTERMARKACTIONBODY;
+
+typedef struct _dwg_object_CENTERLINEACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_CENTERLINEACTIONBODY;
+
+typedef struct _dwg_object_CENTERMARKPATTERNACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_CENTERMARKPATTERNACTIONBODY;
+
+typedef struct _dwg_object_EDGEEXTENSIONACTIONBODY
+{
+  struct _dwg_object_object *parent;
+  SMARTCENTERACTIONBODY_fields;
+} Dwg_Object_EDGEEXTENSIONACTIONBODY;
 
 #define ASSOCCOMPOUNDACTIONPARAM_fields \
   BITCODE_BS acap_version; \
@@ -13313,6 +13313,9 @@ typedef struct _dwg_object_object
     Dwg_Object_BREAKDATA *BREAKDATA;
     Dwg_Object_BREAKPOINTREF *BREAKPOINTREF;
     Dwg_Object_CAMSSTRUCTBTNSTATE *CAMSSTRUCTBTNSTATE;
+    Dwg_Object_CENTERLINEACTIONBODY *CENTERLINEACTIONBODY;
+    Dwg_Object_CENTERMARKACTIONBODY *CENTERMARKACTIONBODY;
+    Dwg_Object_CURVEPATH *CURVEPATH;
     Dwg_Object_DATALINK *DATALINK;
     Dwg_Object_DBCOLOR *DBCOLOR;
     Dwg_Object_DMDIMOBJECTCONTEXTDATA *DMDIMOBJECTCONTEXTDATA;
@@ -13334,6 +13337,7 @@ typedef struct _dwg_object_object
     Dwg_Object_LSSTROKEPATTERNCOMPONENT *LSSTROKEPATTERNCOMPONENT;
     Dwg_Object_LSSYMBOLCOMPONENT *LSSYMBOLCOMPONENT;
     Dwg_Object_MLEADEROBJECTCONTEXTDATA *MLEADEROBJECTCONTEXTDATA;
+    Dwg_Object_MOTIONPATH *MOTIONPATH;
     Dwg_Object_MTEXTATTRIBUTEOBJECTCONTEXTDATA *MTEXTATTRIBUTEOBJECTCONTEXTDATA;
     Dwg_Object_NAVISWORKSMODELDEF *NAVISWORKSMODELDEF;
     Dwg_Object_NEWSTDPARTPARLIST *NEWSTDPARTPARLIST;
@@ -13346,6 +13350,7 @@ typedef struct _dwg_object_object
     Dwg_Object_POINTCLOUDDEFEX *POINTCLOUDDEFEX;
     Dwg_Object_POINTCLOUDDEF_REACTOR *POINTCLOUDDEF_REACTOR;
     Dwg_Object_POINTCLOUDDEF_REACTOR_EX *POINTCLOUDDEF_REACTOR_EX;
+    Dwg_Object_POINTPATH *POINTPATH;
     Dwg_Object_PROXY_OBJECT *PROXY_OBJECT;
     Dwg_Object_RADIMLGOBJECTCONTEXTDATA *RADIMLGOBJECTCONTEXTDATA;
     Dwg_Object_RADIMOBJECTCONTEXTDATA *RADIMOBJECTCONTEXTDATA;
@@ -13762,17 +13767,12 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCROTATEDDIMACTIONBODY *ASSOCROTATEDDIMACTIONBODY;
     Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_BLOCKPROPERTIESTABLEGRIP *BLOCKPROPERTIESTABLEGRIP;
-    Dwg_Object_CENTERLINEACTIONBODY *CENTERLINEACTIONBODY;
-    Dwg_Object_CENTERMARKACTIONBODY *CENTERMARKACTIONBODY;
     Dwg_Object_CENTERMARKPATTERNACTIONBODY *CENTERMARKPATTERNACTIONBODY;
     Dwg_Object_CONTEXTDATAMANAGER *CONTEXTDATAMANAGER;
     Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
-    Dwg_Object_CURVEPATH *CURVEPATH;
     Dwg_Object_EDGEEXTENSIONACTIONBODY *EDGEEXTENSIONACTIONBODY;
     Dwg_Object_IM_STATIC_MAN *IM_STATIC_MAN;
     Dwg_Object_MAPIAMMODULE *MAPIAMMODULE;
-    Dwg_Object_MOTIONPATH *MOTIONPATH;
-    Dwg_Object_POINTPATH *POINTPATH;
     Dwg_Object_SMARTCENTERACTIONBODY *SMARTCENTERACTIONBODY;
     Dwg_Object_SMARTCENTERACTIONBODYBASE *SMARTCENTERACTIONBODYBASE;
     Dwg_Object_SUNSTUDY *SUNSTUDY;
@@ -15358,6 +15358,9 @@ EXPORT int dwg_setup_BLOCKXYGRIP (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKXYPARAMETER (Dwg_Object *obj);
 EXPORT int dwg_setup_BREAKDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_BREAKPOINTREF (Dwg_Object *obj);
+EXPORT int dwg_setup_CENTERLINEACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_CENTERMARKACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_CURVEPATH (Dwg_Object *obj);
 EXPORT int dwg_setup_DATALINK (Dwg_Object *obj);
 EXPORT int dwg_setup_DBCOLOR (Dwg_Object *obj);
 EXPORT int dwg_setup_DMDIMOBJECTCONTEXTDATA (Dwg_Object *obj);
@@ -15379,6 +15382,7 @@ EXPORT int dwg_setup_LSPOINTCOMPONENT (Dwg_Object *obj);
 EXPORT int dwg_setup_LSSTROKEPATTERNCOMPONENT (Dwg_Object *obj);
 EXPORT int dwg_setup_LSSYMBOLCOMPONENT (Dwg_Object *obj);
 EXPORT int dwg_setup_MLEADEROBJECTCONTEXTDATA (Dwg_Object *obj);
+EXPORT int dwg_setup_MOTIONPATH (Dwg_Object *obj);
 EXPORT int dwg_setup_MTEXTATTRIBUTEOBJECTCONTEXTDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_NAVISWORKSMODELDEF (Dwg_Object *obj);
 EXPORT int dwg_setup_NOTETEMPLATEDATA (Dwg_Object *obj);
@@ -15390,6 +15394,7 @@ EXPORT int dwg_setup_POINTCLOUDDEF (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDDEFEX (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDDEF_REACTOR (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUDDEF_REACTOR_EX (Dwg_Object *obj);
+EXPORT int dwg_setup_POINTPATH (Dwg_Object *obj);
 EXPORT int dwg_setup_PROXY_OBJECT (Dwg_Object *obj);
 EXPORT int dwg_setup_RADIMLGOBJECTCONTEXTDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_RADIMOBJECTCONTEXTDATA (Dwg_Object *obj);
@@ -16834,15 +16839,10 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCROTATEDDIMACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
   EXPORT int dwg_setup_BLOCKPROPERTIESTABLEGRIP (Dwg_Object *obj);
-  EXPORT int dwg_setup_CENTERLINEACTIONBODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_CENTERMARKACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_CENTERMARKPATTERNACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_CONTEXTDATAMANAGER (Dwg_Object *obj);
   EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);
-  EXPORT int dwg_setup_CURVEPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_EDGEEXTENSIONACTIONBODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_MOTIONPATH (Dwg_Object *obj);
-  EXPORT int dwg_setup_POINTPATH (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODYBASE (Dwg_Object *obj);
   EXPORT int dwg_setup_SUNSTUDY (Dwg_Object *obj);

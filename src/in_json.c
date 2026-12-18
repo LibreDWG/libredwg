@@ -2825,11 +2825,15 @@ json_evalvariant_key_ok (const Dwg_EvalVariant *restrict ev,
     { "u.bs", DWG_VT_INT16 },    { "u.rc", DWG_VT_INT8 },
     { "u.text", DWG_VT_STRING }, { "u.handle", DWG_VT_HANDLE },
   };
+  enum RESBUF_VALUE_TYPE type;
   if (strEQc (key, "code"))
     return !ev->code;
+  type = dwg_resbuf_value_type (ev->code);
+  if (type == DWG_VT_OBJECTID) // in u.handle also
+    type = DWG_VT_HANDLE;
   for (int i = 0; i < ARRAY_SIZE (members); i++)
     if (strEQ (key, members[i].key))
-      return ev->code && dwg_resbuf_value_type (ev->code) == members[i].type;
+      return ev->code && type == members[i].type;
   return true;
 }
 
@@ -4919,9 +4923,9 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 }
               // The AcDbAssocParamBasedActionBody and
               // AcDbAssocSurfaceActionBody structs are inlined with the
-              // subclass markers, and share the key names.
-              if (_obj && memBEGINc (name, "ASSOC")
-                  && strstr (name, "ACTIONBODY"))
+              // subclass markers, and share the key names. Also in the
+              // AcDbSmartCenter action bodies.
+              if (_obj && strstr (name, "ACTIONBODY"))
                 {
                   const char *sub = NULL;
                   const Dwg_DYNAPI_field *mf = NULL;

@@ -1,0 +1,438 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1032
+  9
+$HANDSEED
+  5
+40055
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+CLASS
+  1
+ACDBASSOCACTION
+  2
+AcDbAssocAction
+  3
+ObjectDBX Classes
+ 90
+1025
+ 91
+6
+280
+0
+281
+0
+  0
+CLASS
+  1
+AcDbCenterLineActionBody
+  2
+AcDbCenterLineActionBody
+  3
+DbConstraints
+ 90
+1153
+ 91
+3
+280
+0
+281
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+  5
+2
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+  0
+LAYER
+  5
+10
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+40011
+347
+4002E
+348
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+1
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+BLOCK_RECORD
+  5
+1F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Model_Space
+340
+40013
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+1E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Paper_Space
+340
+40014
+ 70
+0
+280
+1
+281
+0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+C
+330
+0
+100
+AcDbDictionary
+281
+1
+  3
+TESTDICT
+350
+30001
+  0
+DICTIONARY
+  5
+30001
+330
+C
+100
+AcDbDictionary
+281
+1
+  3
+ACT
+350
+30005
+  0
+ACDBASSOCACTION
+  5
+30005
+330
+30001
+100
+AcDbAssocAction
+ 90
+2
+ 90
+1
+330
+0
+360
+30010
+ 90
+1
+ 90
+0
+ 90
+0
+ 90
+0
+ 90
+0
+ 90
+0
+ 90
+14
+ 90
+0
+  1
+StartExtLength
+ 90
+0
+ 90
+1
+ 40
+9.999999999999999E+59
+330
+0
+330
+0
+ 90
+0
+  1
+EndExtLength
+ 90
+0
+ 90
+1
+ 40
+9.999999999999999E+59
+330
+0
+330
+0
+ 90
+0
+  1
+StartOvershoot
+ 90
+0
+ 90
+1
+ 40
+3.5
+330
+0
+330
+0
+ 90
+0
+  1
+EndOvershoot
+ 90
+0
+ 90
+1
+ 40
+3.5
+330
+0
+330
+0
+ 90
+0
+  1
+EdgeRefDirectionEnding
+ 90
+0
+ 90
+2
+ 90
+1
+330
+0
+ 90
+0
+330
+0
+330
+0
+ 90
+0
+  1
+CenterDepId
+ 90
+0
+ 90
+1
+330
+0
+330
+0
+330
+0
+ 90
+0
+  1
+CachedCenterLineLength
+ 90
+0
+ 90
+1
+ 40
+0.0
+330
+0
+330
+0
+ 90
+0
+  1
+CachedCenterLineDirectionX
+ 90
+0
+ 90
+1
+ 40
+0.0
+330
+0
+330
+0
+ 90
+0
+  1
+CachedCenterLineDirectionY
+ 90
+0
+ 90
+1
+ 40
+0.0
+330
+0
+330
+0
+ 90
+0
+  1
+CachedCenterLineDirectionZ
+ 90
+0
+ 90
+1
+ 40
+0.0
+330
+0
+330
+0
+ 90
+0
+  1
+SubentLineType
+ 90
+0
+ 90
+1
+5005
+
+330
+0
+330
+0
+ 90
+0
+  1
+SubentLineWeight
+ 90
+0
+ 90
+1
+ 40
+-1.0
+330
+0
+330
+0
+ 90
+0
+  1
+SubentLinetypeScale
+ 90
+0
+ 90
+1
+ 40
+1.0
+330
+0
+330
+0
+ 90
+0
+  1
+CachedAssociateStatus
+ 90
+0
+ 90
+1
+ 40
+1.0
+330
+0
+330
+0
+  0
+AcDbCenterLineActionBody
+  5
+30010
+330
+30005
+100
+AcDbAssocActionBody
+ 90
+2
+100
+AcDbSmartCenterActionBody
+ 90
+0
+  0
+ENDSEC
+  0
+EOF
