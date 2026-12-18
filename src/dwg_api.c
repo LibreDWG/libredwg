@@ -30642,11 +30642,20 @@ dwg_add_POLYLINE_PFACE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   Dwg_Entity_SEQEND *_seq;
 
   API_ADD_ENTITY (POLYLINE_PFACE);
+  // Check the points before any vertex is added. A rejected vertex
+  // would leave num_owned unset handles. GHSA-63w7-wh62-hg9c
+  for (unsigned k = 0; k < numverts; k++)
+    if (isnan (verts[k].x) || isnan (verts[k].y) || isnan (verts[k].z))
+      {
+        LOG_ERROR ("Invalid POLYLINE_PFACE vertex %u: NaN", k);
+        API_UNADD_ENTITY;
+        return NULL;
+      }
   pl = obj;
   pl_idx = obj->index;
   _pl = _obj;
-  _pl->vertex = (BITCODE_H *)malloc (((unsigned long)numverts + numfaces)
-                                     * sizeof (BITCODE_H));
+  _pl->vertex = (BITCODE_H *)calloc ((unsigned long)numverts + numfaces,
+                                     sizeof (BITCODE_H));
   if (!_pl->vertex)
     {
       LOG_ERROR ("%s: Out of memory", __FUNCTION__);
@@ -30668,6 +30677,7 @@ dwg_add_POLYLINE_PFACE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         {
         vtx_pface_err:
           LOG_ERROR ("No VERTEX_PFACE[%d] added", i);
+          _pl->num_owned = i; // only the handles set so far
           return NULL;
         }
       REFRESH_PL ();
@@ -30686,6 +30696,7 @@ dwg_add_POLYLINE_PFACE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         {
         vtx_pface_face_err:
           LOG_ERROR ("No VERTEX_PFACE_FACE[%d] added", j);
+          _pl->num_owned = numverts + j; // only the handles set so far
           return NULL;
         }
       REFRESH_PL ();
@@ -30761,11 +30772,20 @@ dwg_add_POLYLINE_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   Dwg_Entity_SEQEND *_seq;
 
   API_ADD_ENTITY (POLYLINE_MESH);
+  // Check the points before any vertex is added. A rejected vertex
+  // would leave num_owned unset handles. GHSA-63w7-wh62-hg9c
+  for (unsigned long k = 0; k < (unsigned long)num_m_verts * num_n_verts; k++)
+    if (isnan (verts[k].x) || isnan (verts[k].y) || isnan (verts[k].z))
+      {
+        LOG_ERROR ("Invalid POLYLINE_MESH vertex %lu: NaN", k);
+        API_UNADD_ENTITY;
+        return NULL;
+      }
   pl = obj;
   pl_idx = obj->index;
   _pl = _obj;
-  _pl->vertex = (BITCODE_H *)malloc ((unsigned long)num_m_verts * num_n_verts
-                                     * sizeof (BITCODE_H));
+  _pl->vertex = (BITCODE_H *)calloc ((unsigned long)num_m_verts * num_n_verts,
+                                     sizeof (BITCODE_H));
   if (!_pl->vertex)
     {
       LOG_ERROR ("%s: Out of memory", __FUNCTION__);
@@ -30784,6 +30804,7 @@ dwg_add_POLYLINE_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         {
         vtx_mesh_err:
           LOG_ERROR ("No VERTEX_MESH[%d] added", i);
+          _pl->num_owned = i; // only the handles set so far
           return NULL;
         }
       REFRESH_PL ();
