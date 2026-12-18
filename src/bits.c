@@ -1712,6 +1712,13 @@ bit_write_TF (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
         }
       return;
     }
+  // dat->byte + length must not wrap around
+  if (length > SIZE_MAX - 1 - dat->byte)
+    {
+      loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
+      LOG_ERROR ("Invalid TF length %" PRIuSIZE, length);
+      return;
+    }
   if (dat->byte + length > dat->size)
     bit_chain_alloc_size (dat, (dat->byte + length) - dat->size);
   if (dat->byte + length > dat->size)
@@ -1746,6 +1753,13 @@ bit_write_TFv (Bit_Chain *restrict dat, BITCODE_TF restrict chain,
           for (size_t i = 0; i < length; i++)
             bit_write_RC (dat, 0);
         }
+      return;
+    }
+  // dat->byte + length must not wrap around
+  if (length > SIZE_MAX - 1 - dat->byte)
+    {
+      loglevel = dat->opts & DWG_OPTS_LOGLEVEL;
+      LOG_ERROR ("Invalid TF length %" PRIuSIZE, length);
       return;
     }
   if (dat->byte + length > dat->size)

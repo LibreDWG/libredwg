@@ -923,6 +923,26 @@ bit_UMC_bug_tests (void)
   bitfree (&bitchain);
 }
 
+// A TF length which wraps dat->byte + length must write nothing.
+static void
+bit_TF_wrap_tests (void)
+{
+  Bit_Chain bitchain;
+  bitprepare (&bitchain, 16);
+  bitchain.byte = 8;
+  bit_write_TF (&bitchain, (BITCODE_TF) "abc", SIZE_MAX - 4);
+  if (bitchain.byte == 8 && bitchain.bit == 0)
+    ok ("bit_write_TF wrapping length");
+  else
+    fail ("bit_write_TF wrapping length: byte %" PRIuSIZE, bitchain.byte);
+  bit_write_TFv (&bitchain, (BITCODE_TF) "abc", SIZE_MAX - 4);
+  if (bitchain.byte == 8 && bitchain.bit == 0)
+    ok ("bit_write_TFv wrapping length");
+  else
+    fail ("bit_write_TFv wrapping length: byte %" PRIuSIZE, bitchain.byte);
+  bitfree (&bitchain);
+}
+
 static void
 bit_utf8_to_TV_tests (void)
 {
@@ -2410,6 +2430,7 @@ main (int argc, char const *argv[])
   bit_read_H_tests ();
   bit_write_H_tests ();
   bit_UMC_bug_tests ();
+  bit_TF_wrap_tests ();
   bit_read_TV_tests ();
   bit_write_TV_tests ();
   bit_T_tests ();
