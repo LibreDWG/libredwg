@@ -5445,7 +5445,9 @@ add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           lp->verts[++k].point.x = pair->value.d;
           break;
         case 20:
-          if (!lp || k < 0)
+          // k is also the dashes index, which a 49 can have advanced past the
+          // end of the verts
+          if (!lp || k < 0 || k >= (int)lp->num_verts)
             goto unknown;
           lp->verts[k].point.y = pair->value.d;
           LOG_TRACE ("MPOLYGON.loops[%d].verts[%d].point = (%f, %f) [2RD "
@@ -5453,7 +5455,7 @@ add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                      j, k, lp->verts[k].point.x, pair->value.d);
           break;
         case 42:
-          if (!lp || k < 0)
+          if (!lp || k < 0 || k >= (int)lp->num_verts)
             goto unknown;
           lp->verts[k].bulge = pair->value.d;
           LOG_TRACE ("MPOLYGON.loops[%d].verts[%d].bulge = %f [BD 42]\n", j, k,
@@ -5506,7 +5508,9 @@ add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         case 44:
         case 45:
         case 46:
-          if (!o->deflines || j < 0)
+          // j is also the loops index, which a 73 or 92 can have advanced
+          // past the end of the deflines
+          if (!o->deflines || j < 0 || j >= (int)o->num_deflines)
             goto unknown;
           if (pair->code == 43)
             o->deflines[j].pt0.x = pair->value.d;
@@ -5520,7 +5524,7 @@ add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                      pair->code);
           break;
         case 79:
-          if (!o->deflines || j < 0)
+          if (!o->deflines || j < 0 || j >= (int)o->num_deflines)
             goto unknown;
           MPOLYGON_ONCE (o->deflines[j].dashes);
           MPOLYGON_COUNT (pair->value.u);
@@ -5540,7 +5544,8 @@ add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                      o->deflines[j].num_dashes);
           break;
         case 49:
-          if (!o->deflines || j < 0 || k + 1 >= (int)o->deflines[j].num_dashes)
+          if (!o->deflines || j < 0 || j >= (int)o->num_deflines
+              || k + 1 >= (int)o->deflines[j].num_dashes)
             goto unknown;
           o->deflines[j].dashes[++k] = pair->value.d;
           LOG_TRACE ("MPOLYGON.deflines[%d].dashes[%d] = %f [BD 49]\n", j, k,
