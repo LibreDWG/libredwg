@@ -6039,6 +6039,8 @@ BD,	DXF 40
 3BD,	DXF 10
 @item num_vertices
 BL,	DXF 90
+@item vertices
+Dwg_DETAILBOUNDARY_vertex*
 
 @end vtable
 @end indentedblock
@@ -8824,6 +8826,8 @@ BL,	DXF 90
 BL,	DXF 90
 @item num_section_points
 BL,	DXF 90
+@item section_points
+Dwg_SECTIONLINE_vertex*
 
 @end vtable
 @end indentedblock
@@ -96700,6 +96704,22 @@ Dwg_TABLE_value
 @end vtable
 @end indentedblock
 
+@strong{Dwg_DETAILBOUNDARY_vertex} @anchor{Dwg_DETAILBOUNDARY_vertex}
+@vindex Dwg_DETAILBOUNDARY_vertex
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_DETAILBOUNDARY*
+@item position
+3BD,	DXF 10
+@item bulge
+BD,	DXF 40
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_DIMASSOC_Ref} @anchor{Dwg_DIMASSOC_Ref}
 @vindex Dwg_DIMASSOC_Ref
 
@@ -99646,6 +99666,28 @@ T
 
 @item item
 Dwg_ResBufList_Item
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_SECTIONLINE_vertex} @anchor{Dwg_SECTIONLINE_vertex}
+@vindex Dwg_SECTIONLINE_vertex
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_entity_SECTIONLINE*
+@item position
+3BD,	DXF 10
+@item bulge
+BD,	DXF 40
+@item label
+T,	DXF 1
+@item label_offset
+3BD,	DXF 11
+@item flags
+RC,	DXF 280
 
 @end vtable
 @end indentedblock

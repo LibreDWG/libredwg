@@ -9398,6 +9398,16 @@ static int test_DETAILBOUNDARY (const Dwg_Object *obj)
         fail ("DETAILBOUNDARY.unknown_50 [3BD]");
   }
   {
+    Dwg_DETAILBOUNDARY_vertex* vertices;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (detailboundary, "DETAILBOUNDARY", "num_vertices", &count, NULL)
+        && dwg_dynapi_entity_value (detailboundary, "DETAILBOUNDARY", "vertices", &vertices, NULL)
+        && vertices == detailboundary->vertices)
+      pass ();
+    else
+      fail ("DETAILBOUNDARY.vertices [Dwg_DETAILBOUNDARY_vertex*] * %u num_vertices", count);
+  }
+  {
     BITCODE_BS vs_class_version;
     if (dwg_dynapi_entity_value (detailboundary, "DETAILBOUNDARY", "vs_class_version", &vs_class_version, NULL)
         && vs_class_version == detailboundary->vs_class_version)
@@ -23764,6 +23774,16 @@ static int test_SECTIONLINE (const Dwg_Object *obj)
     else
       fail ("SECTIONLINE.scale [BD] set+1 %g != %g", sectionline->scale, scale);
     sectionline->scale--;
+  }
+  {
+    Dwg_SECTIONLINE_vertex* section_points;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (sectionline, "SECTIONLINE", "num_section_points", &count, NULL)
+        && dwg_dynapi_entity_value (sectionline, "SECTIONLINE", "section_points", &section_points, NULL)
+        && section_points == sectionline->section_points)
+      pass ();
+    else
+      fail ("SECTIONLINE.section_points [Dwg_SECTIONLINE_vertex*] * %u num_section_points", count);
   }
   {
     BITCODE_BS sketch_tag;
@@ -81704,6 +81724,16 @@ test_sizes (void)
                size1, size2);
       error++;
     }
+  size1 = sizeof (struct _dwg_DETAILBOUNDARY_vertex);
+  size2 = dwg_dynapi_fields_size ("DETAILBOUNDARY_vertex");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_DETAILBOUNDARY_vertex): %d != "
+               "dwg_dynapi_fields_size (\"DETAILBOUNDARY_vertex\"): %d\n",
+               size1, size2);
+      error++;
+    }
   size1 = sizeof (struct _dwg_DIMASSOC_Ref);
   size2 = dwg_dynapi_fields_size ("DIMASSOC_Ref");
   if (size1 != size2)
@@ -82321,6 +82351,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_REFERENCEDATA_table): %d != "
                "dwg_dynapi_fields_size (\"REFERENCEDATA_table\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_SECTIONLINE_vertex);
+  size2 = dwg_dynapi_fields_size ("SECTIONLINE_vertex");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_SECTIONLINE_vertex): %d != "
+               "dwg_dynapi_fields_size (\"SECTIONLINE_vertex\"): %d\n",
                size1, size2);
       error++;
     }
