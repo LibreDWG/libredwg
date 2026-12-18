@@ -3857,7 +3857,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str76,               "AECS_MEMBER",                DWG_TYPE_AECS_MEMBER,	1,	DEBUGGING},
       {-1}, {-1},
 #line 1681 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str79,                        "DATATABLE",                         DWG_TYPE_DATATABLE,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str79,                        "DATATABLE",                         DWG_TYPE_DATATABLE,	0,	STABLE},
       {-1},
 #line 392 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str81,                    "INSERT",                     DWG_TYPE_INSERT,	1,	STABLE},
@@ -4774,7 +4774,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1},
 #line 1766 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1812,                     "RENDERGLOBAL",                      DWG_TYPE_RENDERGLOBAL,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1812,                     "RENDERGLOBAL",                      DWG_TYPE_RENDERGLOBAL,	0,	STABLE},
       {-1},
 #line 613 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1814,              "ACMNOTESTANDARDANSI",               DWG_TYPE_ACMNOTESTANDARDANSI,	0,	UNSTABLE},
@@ -4917,7 +4917,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2080,                  "AECC_BAND_STYLE",                   DWG_TYPE_AECC_BAND_STYLE,	0,	DEBUGGING},
       {-1},
 #line 1748 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2082,                     "ACDBPERSSUBENTMANAGER",             DWG_TYPE_PERSUBENTMGR,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2082,                     "ACDBPERSSUBENTMANAGER",             DWG_TYPE_PERSUBENTMGR,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 326 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2090,           "AEC_OPENINGBASE",            DWG_TYPE_AEC_OPENINGBASE,	1,	DEBUGGING},
@@ -5080,7 +5080,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2393, "AECC_DISP_REP_SECTION_PROJECTION_LABEL",  DWG_TYPE_AECC_DISP_REP_SECTION_PROJECTION_LABEL,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1760 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2401,            "RAPIDRTRENDERSETTINGS",             DWG_TYPE_RAPIDRTRENDERSETTINGS,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2401,            "RAPIDRTRENDERSETTINGS",             DWG_TYPE_RAPIDRTRENDERSETTINGS,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
 #line 1722 "src/objects.in"
@@ -5744,7 +5744,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
 #line 1734 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3878,          "MENTALRAYRENDERSETTINGS",           DWG_TYPE_MENTALRAYRENDERSETTINGS,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3878,          "MENTALRAYRENDERSETTINGS",           DWG_TYPE_MENTALRAYRENDERSETTINGS,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1044 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str3886,           "AECC_SECTION_LABEL_SET",            DWG_TYPE_AECC_SECTION_LABEL_SET,	0,	UNSTABLE},
@@ -5915,7 +5915,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4230,       "AEC_DISP_REP_ROOFSLAB_PLAN",        DWG_TYPE_AEC_DISP_REP_ROOFSLAB_PLAN,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1562 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4238,                      "ACDBASSOCACTION",                   DWG_TYPE_ASSOCACTION,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4238,                      "ACDBASSOCACTION",                   DWG_TYPE_ASSOCACTION,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1460 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str4245,                    "AEC_LIST_DEF",                      DWG_TYPE_AEC_LIST_ITEM,	0,	UNSTABLE},
@@ -7588,7 +7588,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 698 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8834,             "ACSH_EXTRUSION_CLASS",              DWG_TYPE_ACSH_EXTRUSION_CLASS,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8834,             "ACSH_EXTRUSION_CLASS",              DWG_TYPE_ACSH_EXTRUSION_CLASS,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 254 "src/objects.in"
@@ -9862,7 +9862,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 1772 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18174,              "SKYLIGHT_BACKGROUND",               DWG_TYPE_SKYLIGHT_BACKGROUND,	0,	UNSTABLE},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18174,              "SKYLIGHT_BACKGROUND",               DWG_TYPE_SKYLIGHT_BACKGROUND,	0,	STABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1281 "src/objects.in"
