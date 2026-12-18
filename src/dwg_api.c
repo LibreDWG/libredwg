@@ -33739,16 +33739,24 @@ ACSH_init_evalgraph (Dwg_Data *restrict dwg, void *restrict _acsh,
   BITCODE_H *evalexpr = (BITCODE_H *)calloc (1, sizeof (BITCODE_H));
 
   acsh = dwg_obj_generic_to_object (_acsh, &error);
-  solidobj = dwg_obj_generic_to_object (solid, &error);
 
   evalexpr[0] = dwg_add_handleref (dwg, 3, acsh->handle.value, NULL);
   eval = dwg_add_EVALUATION_GRAPH (dwg, 0, nodeid++, 1, evalexpr);
   free (evalexpr);
+  if (!eval)
+    return;
+  // Each add may realloc dwg->object[]: look the objects up again after
+  // it, never keep a Dwg_Object pointer across an add. GHSA-6454-rf6m-8gch
+  acsh = dwg_obj_generic_to_object (_acsh, &error);
   evalobj = dwg_obj_generic_to_object (eval, &error);
   acsh->tio.object->ownerhandle
       = dwg_add_handleref (dwg, 4, evalobj->handle.value, acsh);
 
   hist = dwg_add_ACSH_HISTORY_CLASS (solid, 1);
+  if (!hist)
+    return;
+  evalobj = dwg_obj_generic_to_object (eval, &error);
+  solidobj = dwg_obj_generic_to_object (solid, &error);
   hist->owner = dwg_add_handleref (dwg, 3, evalobj->handle.value, NULL);
   histobj = dwg_obj_generic_to_object (hist, &error);
   solid->history_id
