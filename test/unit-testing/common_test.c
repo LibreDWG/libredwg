@@ -319,6 +319,33 @@ escape_mtext_plaintext_tests (void)
     }
 }
 
+/* UTF-8 MTEXT text must pass unchanged through the SVG line escaper and
+   the word wrapper, which must not split a multi-byte char. */
+static void
+escape_mtext_utf8_tests (void)
+{
+  double num_lines = 0.0;
+  char *s = mtext_escape_line ("\xc3\xa4<\xe2\x82\xac"); // ä<€
+  if (s && strEQc (s, "\xc3\xa4&lt;\xe2\x82\xac"))
+    pass ();
+  else
+    fail ("mtext_escape_line UTF-8 => %s", s ? s : "(null)");
+  free (s);
+  // width for 2 chars per line, 4 chars: ä€ äb
+  s = mtext_wrap_text ("\xc3\xa4\xe2\x82\xac\xc3\xa4"
+                       "b",
+                       1.3, 1.0, &num_lines);
+  if (s
+      && strEQc (s, "\xc3\xa4\xe2\x82\xac\n\xc3\xa4"
+                    "b")
+      && num_lines == 2.0)
+    pass ();
+  else
+    fail ("mtext_wrap_text UTF-8 => %s, %g lines", s ? s : "(null)",
+          num_lines);
+  free (s);
+}
+
 /* The wide codepage converters had no tables for US-ASCII and ISO-8859-1
    and hit an assertion with chars >= 0x80, e.g. from SVG text. */
 static void
@@ -349,6 +376,7 @@ main (int argc, char const *argv[])
   escape_htmlescape_tests ();
   escape_htmlwescape_tests ();
   escape_mtext_plaintext_tests ();
+  escape_mtext_utf8_tests ();
   codepage_wide_ascii_latin1_tests ();
   return failed;
 }
