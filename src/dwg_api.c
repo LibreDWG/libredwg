@@ -30060,6 +30060,15 @@ dwg_add_ATTRIB (Dwg_Entity_INSERT *restrict insert, const double height,
       API_UNADD_ENTITY;
       return NULL;
     }
+  // Only an INSERT has this layout. A MINSERT has num_cols, num_rows and
+  // the spacings before its block_header and attrib links.
+  // GHSA-wxfm-pjf3-hgcf
+  if (insobj->fixedtype != DWG_TYPE_INSERT)
+    {
+      LOG_ERROR ("add_ATTRIB: %s is not an INSERT", insobj->name);
+      API_UNADD_ENTITY;
+      return NULL;
+    }
   if (!dwg_is_valid_tag (tag))
     {
       LOG_ERROR ("add_ATTRIB: Invalid tag %s", tag);
