@@ -1,4 +1,3 @@
-// TODO DEBUGGING
 #define DWG_TYPE DWG_TYPE_ASSOCVIEWREPACTIONBODY
 #include "tests_common.c"
 
@@ -15,7 +14,6 @@ api_process (dwg_object *obj)
   BITCODE_BL flags;
   BITCODE_BD alignment_angle;
   Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_obj_assocviewrepactionbody *_obj
       = dwg_object_to_ASSOCVIEWREPACTIONBODY (obj);
 
@@ -27,6 +25,4 @@ api_process (dwg_object *obj)
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, alignment_type, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, flags, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCVIEWREPACTIONBODY, alignment_angle, BD);
-
-#endif
 }

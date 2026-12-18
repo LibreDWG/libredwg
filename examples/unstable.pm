@@ -13,6 +13,9 @@ no strict;
 # not enough coverage, but assumed mostly ok. field names may change.
 # DXF output skipped
 @unstable = qw(
+    ACDBASSOCVIEWREPACTIONBODY
+    DETAILBOUNDARY
+    SECTIONLINE
     GEOPOSITIONMARKER
     ACDBNAVISWORKSMODELDEF
     MPOLYGON

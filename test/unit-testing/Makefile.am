@@ -370,7 +370,10 @@ testobjects = \
 testobjects += \
 	geopositionmarker \
 	mpolygon \
+	assocviewrepactionbody \
+	detailboundary \
 	navisworksmodeldef \
+	sectionline \
 	viewrepblockreference \
 	acsh_subent_color_class \
 	assocviewborderactionparam \
@@ -1153,7 +1156,6 @@ testdebug = \
 	edgeextensionactionbody \
 	smartcenteractionbody \
 	smartcenteractionbodybase \
-	assocviewrepactionbody \
 	assocballoonactionbody \
 	assocfdmleaderactionbody \
 	assocbendidactionbody \
@@ -1183,8 +1185,6 @@ testdebug = \
 	tablecontent \
 	tvdeviceproperties \
 	viewrep \
-	sectionline \
-	detailboundary \
 	assocviewrepprovisionalperssubentidmanager \
 	assocprojectedentityperssubentidholder \
 	assocexternalperssubentidholder \

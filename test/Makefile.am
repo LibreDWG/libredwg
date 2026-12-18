@@ -377,7 +377,10 @@ TESTDATA = \
     test-data/2018/assoctrimmingbodyactionparam.dxf \
     test-data/2018/assoctrimmingpathactionparam.dxf \
     test-data/2018/assocviewrepprovisionalperssubentidmanager.dxf \
+    test-data/2018/assocviewrepactionbody.dxf \
+    test-data/2018/assocviewrepactionbody.dwg \
     test-data/2018/detailboundary.dxf \
+    test-data/2018/detailboundary.dwg \
     test-data/2018/dgnunderlay.dxf \
     test-data/2018/dmdimobjectcontextdata.dxf \
     test-data/2018/dwfdefinition.dxf \
@@ -413,6 +416,7 @@ TESTDATA = \
     test-data/2018/radimobjectcontextdata.dxf \
     test-data/2018/rendersettings.dxf \
     test-data/2018/sectionline.dxf \
+    test-data/2018/sectionline.dwg \
     test-data/2018/sunstudy.dxf \
     test-data/2018/surface.dxf \
     test-data/2018/symodelspaceviewselset.dxf \
