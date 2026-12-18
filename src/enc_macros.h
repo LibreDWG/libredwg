@@ -432,14 +432,19 @@
     LOG_POS                                                                   \
   }
 
+/* The vectors are in memory: as the decoder, up to 0xf00000 items, e.g. the
+   entities of a block. 0xff00 dropped the entities of a block with more,
+   which AutoCAD cannot open (GH #1730). */
+#define MAX_VECTOR_NUM 0xf00000L
 #define OVERFLOW_CHECK(nam, size)                                             \
-  if ((long)(size) > 0xff00L || (!_obj->nam && size) || (_obj->nam && !size)) \
+  if ((long)(size) > MAX_VECTOR_NUM || (!_obj->nam && size)                   \
+      || (_obj->nam && !size))                                                \
     {                                                                         \
       LOG_ERROR ("Invalid " #nam " %ld", (long)size);                         \
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
     }
 #define OVERFLOW_CHECK_LV(nam, size)                                          \
-  if ((long)(size) > 0xff00L)                                                 \
+  if ((long)(size) > MAX_VECTOR_NUM)                                          \
     {                                                                         \
       LOG_ERROR ("Invalid " #nam " %ld, set to 0", (long)size);               \
       size = 0;                                                               \

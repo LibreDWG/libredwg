@@ -563,6 +563,34 @@ for t in angdim dmdim orddim radim radimlg; do
     fi
 done
 
+# GH #1730: a block with more than 65280 entities, as r2018 DWG with its
+# BLOCK_HEADER.entities list
+tgt="../manylines_2018.dxf"
+log="manylines_2018.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dxf2dwg${EXEEXT}" ]; then
+    LC_ALL=C awk '{ sub(/\r$/, ""); print }
+        $0 == "ENTITIES" { for (k = 0; k < 65300; k++)
+          printf "  0\nLINE\n  5\n%X\n100\nAcDbEntity\n  8\n0\n100\nAcDbLine\n 10\n%d.0\n 20\n0.0\n 30\n0.0\n 11\n%d.0\n 21\n1.0\n 31\n0.0\n", 65536 + k, k, k }' \
+        "$DATADIR/2000/OcsEntities.dxf" >manylines.dxf
+    $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 --as r2018 -o manylines.dwg manylines.dxf 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" manylines.dwg 2>/dev/null >/dev/null
+    count_lines() {
+        LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+            code == 0 && $0 == "LINE" { n++ } END { print n + 0 }' "$1"
+    }
+    rm -f ./manylines.dxf ./manylines.dwg
+    got="$(count_lines "$tgt")"
+    if [ "$got" = "$(($(count_lines "$DATADIR/2000/OcsEntities.dxf") + 65300))" ]
+    then
+        echo "$tgt" many entities ok
+    else
+        echo "$tgt" many entities fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example
