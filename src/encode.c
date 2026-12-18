@@ -3472,6 +3472,14 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   if (dwg->header.from_version >= R_2004 && dwg->header.version <= R_2000
       && dwg->header.version >= R_13b1 && !(dwg->opts & DWG_OPTS_IN))
     link_owned_entities (dwg);
+  // and the reverse: R2004+ has the lists, R13-R2000 only the chains
+  if (dwg->header.from_version >= R_13b1 && dwg->header.from_version <= R_2000
+      && dwg->header.version >= R_2004 && !(dwg->opts & DWG_OPTS_INDXF))
+    {
+      error |= list_owned_entities (dwg);
+      if (error >= DWG_ERR_CRITICAL)
+        return error;
+    }
   if (dwg->header.from_version >= R_2004 && dwg->header.version <= R_2000
       && !(dwg->opts & DWG_OPTS_IN))
     fix_mtext_hatch (dwg);

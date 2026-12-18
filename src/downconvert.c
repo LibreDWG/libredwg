@@ -1664,6 +1664,91 @@ fill_owned_entities (Dwg_Data *restrict dwg)
   return 0;
 }
 
+/* R13-R2000 keep the owned entities of a block, and the VERTEXes and ATTRIBs
+   of a POLYLINE or INSERT, in a chain from the first to the last handle,
+   R2004+ in a handle list. The reverse of link_owned_entities: without this
+   a R13-R2000 source written as R2004+ loses all of them (GH #1714). */
+int
+list_owned_entities (Dwg_Data *restrict dwg)
+{
+  static const struct
+  {
+    Dwg_Object_Type type;
+    const char *list, *first, *last;
+    BITCODE_RC code;
+  } map[] = {
+    { DWG_TYPE_POLYLINE_2D, "vertex", "first_vertex", "last_vertex", 3 },
+    { DWG_TYPE_POLYLINE_3D, "vertex", "first_vertex", "last_vertex", 3 },
+    { DWG_TYPE_POLYLINE_MESH, "vertex", "first_vertex", "last_vertex", 3 },
+    { DWG_TYPE_POLYLINE_PFACE, "vertex", "first_vertex", "last_vertex", 3 },
+    { DWG_TYPE_INSERT, "attribs", "first_attrib", "last_attrib", 4 },
+    { DWG_TYPE_MINSERT, "attribs", "first_attrib", "last_attrib", 4 },
+  };
+  const Dwg_Version_Type version = dwg->header.version;
+  int error = fill_owned_entities (dwg);
+  if (error >= DWG_ERR_CRITICAL)
+    return error;
+  /* dwg_next_entity follows the chain only with the version of the source */
+  dwg->header.version = dwg->header.from_version;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
+        continue;
+      for (unsigned m = 0; m < ARRAY_SIZE (map); m++)
+        {
+          BITCODE_BL num_owned = 0, steps = 0;
+          BITCODE_H *list = NULL;
+          BITCODE_H first = NULL, last = NULL;
+          void *_o = obj->tio.entity->tio.INSERT;
+          Dwg_Object *sub;
+          if (obj->fixedtype != map[m].type)
+            continue;
+          dwg_dynapi_entity_value (_o, obj->name, "num_owned", &num_owned,
+                                   NULL);
+          dwg_dynapi_entity_value (_o, obj->name, map[m].list, &list, NULL);
+          dwg_dynapi_entity_value (_o, obj->name, map[m].first, &first, NULL);
+          dwg_dynapi_entity_value (_o, obj->name, map[m].last, &last, NULL);
+          if (num_owned || list || !first || !first->absolute_ref || !last
+              || !last->absolute_ref)
+            break; // already listed, or nothing owned
+          sub = dwg_ref_object (dwg, first);
+          while (sub && is_attrib_vertex (sub->fixedtype)
+                 && steps++ < dwg->num_objects)
+            {
+              BITCODE_H *tmp = (BITCODE_H *)realloc (
+                  list, (num_owned + 1) * sizeof (BITCODE_H));
+              if (!tmp)
+                {
+                  free (list);
+                  dwg->header.version = version;
+                  return DWG_ERR_OUTOFMEM;
+                }
+              list = tmp;
+              list[num_owned] = dwg_add_handleref (dwg, map[m].code,
+                                                   sub->handle.value, NULL);
+              // the DXF writers take the obj of the list
+              list[num_owned++]->obj = sub;
+              if (sub->handle.value == last->absolute_ref)
+                break;
+              sub = dwg_next_entity (sub);
+            }
+          if (num_owned)
+            {
+              dwg_dynapi_entity_set_value (_o, obj->name, map[m].list, &list,
+                                           0);
+              dwg_dynapi_entity_set_value (_o, obj->name, "num_owned",
+                                           &num_owned, 0);
+              LOG_TRACE ("%s.%s: %u\n", obj->name, map[m].list,
+                         (unsigned)num_owned);
+            }
+          break;
+        }
+    }
+  dwg->header.version = version;
+  return error;
+}
+
 /* Public add API, see dwg_add_TEXT() in dwg_api.h. The layout of
    dwg_point_3d is that of BITCODE_3BD. */
 Dwg_Entity_TEXT *dwg_add_TEXT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,

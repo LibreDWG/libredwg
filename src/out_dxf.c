@@ -5564,6 +5564,14 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       if (error >= DWG_ERR_CRITICAL)
         return error;
     }
+  // R2004+ walks the lists of the owned entities, R13-R2000 has the chains
+  else if (dat->from_version >= R_13b1 && dat->from_version <= R_2000
+           && dat->version >= R_2004)
+    {
+      error = list_owned_entities (dwg);
+      if (error >= DWG_ERR_CRITICAL)
+        return error;
+    }
   // The text of a DXF before r2007 is in the codepage of the drawing, the
   // $DWGCODEPAGE: the strings are converted to it.
   dat->codepage = dwg->header.codepage;

@@ -473,6 +473,40 @@ if [ -f "$dwg" ]; then
     fi
 fi
 
+# GH #1714: a R2000 drawing written as r2013, as DXF and as DWG, keeps the
+# entities of its blocks, and the VERTEXes and ATTRIBs of its POLYLINEs and
+# INSERTs
+owned_counts() {
+    LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 0 { n[$0]++ }
+        END { print n["LINE"] + 0, n["VERTEX"] + 0, n["ATTRIB"] + 0, n["SEQEND"] + 0 }' "$1"
+}
+dwg="$DATADIR/example_2000.dwg"
+log="owned_2013.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -f "$dwg" ]; then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o ../owned_2000.dxf "$dwg" 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2013 -o ../owned_2013.dxf "$dwg" 2>/dev/null >/dev/null
+    expect="$(owned_counts ../owned_2000.dxf)"
+    got="$(owned_counts ../owned_2013.dxf)"
+    # and as DWG, unless --disable-write
+    if [ -x "./dwgrewrite${EXEEXT}" ]; then
+        $TESTPROG "./dwgrewrite${EXEEXT}" -v0 --as r2013 -o owned_2013.dwg "$dwg" 2>/dev/null >/dev/null
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o ../owned_rw_2013.dxf owned_2013.dwg 2>/dev/null >/dev/null
+        rm -f ./owned_2013.dwg
+        got="$got, $(owned_counts ../owned_rw_2013.dxf)"
+        expect="$expect, $expect"
+    fi
+    if [ "$(owned_counts ../owned_2000.dxf)" = "68 13 2 4" ] && [ "$got" = "$expect" ]
+    then
+        echo ../owned_2013.dxf owned ok
+    else
+        echo ../owned_2013.dxf owned fail: "$expect" "$got"
+        i=$((i+1))
+        echo "expect=$expect got=$got" >"$log"
+    fi
+fi
+
 # GH #1683: the annotative dimension context data of the synthetic DXFs,
 # which ODA reads and writes unchanged: imported, written as DWG, read and
 # written as DXF again with the same groups and values, but the handles.

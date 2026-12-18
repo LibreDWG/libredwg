@@ -74,6 +74,7 @@ int upgrade_REPEAT (Dwg_Data *restrict dwg, Bit_Chain *restrict dat,
                     bool *restrict converted);
 int downconvert_LWPOLYLINE (Dwg_Data *restrict dwg);
 int fill_owned_entities (Dwg_Data *restrict dwg);
+int list_owned_entities (Dwg_Data *restrict dwg);
 int downconvert_MTEXT (Dwg_Data *restrict dwg);
 Dwg_Object_Type_r11 fixedtype_to_r11_type (enum DWG_OBJECT_TYPE fixedtype);
 /* the pre-R13 fields of an entity, set temporarily for a pre-R13 DXF */
