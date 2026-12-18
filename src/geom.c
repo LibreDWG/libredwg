@@ -1159,6 +1159,16 @@ polyline_spline_to_bezier (const BITCODE_3DPOINT *frame,
   return (int)n;
 }
 
+/* No contraction to FMA in the fit point interpolation, so the control
+   points have the same bits on every platform (GH #1720). */
+#if defined(__GNUC__) && !defined(__clang__)
+#  pragma GCC push_options
+#  pragma GCC optimize("fp-contract=off")
+#endif
+#ifdef __clang__
+#  pragma STDC FP_CONTRACT OFF
+#endif
+
 // One row of a tridiagonal system: a * x[r-1] + b * x[r] + c * x[r+1] = d
 typedef struct _fit_row
 {
@@ -1400,6 +1410,13 @@ spline_from_fit_points (const Dwg_Entity_SPLINE *spline,
   free (x);
   return ok;
 }
+
+#if defined(__GNUC__) && !defined(__clang__)
+#  pragma GCC pop_options
+#endif
+#ifdef __clang__
+#  pragma STDC FP_CONTRACT ON
+#endif
 
 // A growing array of points.  ok is 0 after a failed allocation.
 typedef struct _point_list
