@@ -3091,16 +3091,8 @@ DWG_ENTITY (MTEXT)
             FIELD_B (flow_reversed, 74);
             if (!FIELD_VALUE (auto_height) && FIELD_VALUE (column_type) == 2)
               {
-#ifdef IS_DXF
-                if (_obj->column_heights)
-                  for (vcount = 0; vcount < _obj->num_column_heights; vcount++)
-                    {
-                      double _h = _obj->column_heights[vcount];
-                      VALUE_BD (_h < 0.0 ? 0.0 : _h, 46);
-                    }
-#else
+                // as stored, negative heights included, as ODA writes them
                 FIELD_VECTOR (column_heights, BD, num_column_heights, 46);
-#endif
               }
           }
       }
