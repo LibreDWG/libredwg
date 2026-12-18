@@ -94,6 +94,25 @@
 #  else
 #    define _RESET_OUTOFBOUNDS(lvalue)
 #  endif
+/* A count of items of at least minbits each in the chain. The decoder
+   allows no more items than the bits left can hold, the others take the
+   count as it is: no constant limit, which emptied valid large objects
+   (GH #1729). */
+#  ifdef IS_DECODER
+#    define COUNTOUTOFBOUNDS(field, minbits, chain)                          \
+      if ((int64_t)_obj->field * (minbits) > AVAIL_BITS (chain))              \
+        {                                                                     \
+          LOG_ERROR ("Invalid %s." #field " %lu", obj ? obj->name : "",       \
+                     (unsigned long)_obj->field);                             \
+          _RESET_OUTOFBOUNDS (_obj->field);                                   \
+          RETURN_VALUEOUTOFBOUNDS;                                            \
+        }
+#  else
+#    define COUNTOUTOFBOUNDS(field, minbits, chain)                          \
+      if (0)                                                                  \
+        {                                                                     \
+        }
+#  endif
 #  ifndef IS_FREE
 #    define VALUEOUTOFBOUNDS(field, maxvalue)                                 \
       if (_IN_RANGE (_obj->field, maxvalue) && _obj->field > maxvalue)        \

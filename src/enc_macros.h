@@ -451,7 +451,8 @@
       return DWG_ERR_VALUEOUTOFBOUNDS;                                        \
     }
 #define OVERFLOW_NULL_CHECK_LV(nam, size)                                     \
-  if ((size) > MAX_NUM || (!_obj->nam && size) || (_obj->nam && !size))       \
+  if ((long)(size) > MAX_VECTOR_NUM || (!_obj->nam && size)                   \
+      || (_obj->nam && !size))                                                \
     {                                                                         \
       LOG_ERROR ("Invalid " #nam " %ld, set to 0", (long)size);               \
       size = 0;                                                               \

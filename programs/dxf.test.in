@@ -563,6 +563,32 @@ for t in angdim dmdim orddim radim radimlg; do
     fi
 done
 
+# GH #1729: a LWPOLYLINE with more than 20000 points, through DWG
+tgt="../manypoints_2000.dxf"
+log="manypoints_2000.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dxf2dwg${EXEEXT}" ]; then
+    LC_ALL=C awk '{ sub(/\r$/, ""); print }
+        $0 == "ENTITIES" {
+          printf "  0\nLWPOLYLINE\n  5\nFFF0\n100\nAcDbEntity\n  8\n0\n100\nAcDbPolyline\n 90\n25000\n 70\n0\n"
+          for (k = 0; k < 25000; k++)
+            printf " 10\n%d.0\n 20\n%d.0\n", k, k % 7 }' \
+        "$DATADIR/2000/OcsEntities.dxf" >manypoints.dxf
+    $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 -o manypoints.dwg manypoints.dxf 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" manypoints.dwg 2>/dev/null >/dev/null
+    rm -f ./manypoints.dxf ./manypoints.dwg
+    got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
+        code == 5 { h = $0 } h == "FFF0" && code == 90 { print; exit }' "$tgt")"
+    if [ "$got" = 25000 ]
+    then
+        echo "$tgt" many points ok
+    else
+        echo "$tgt" many points fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 # GH #1730: a block with more than 65280 entities, as r2018 DWG with its
 # BLOCK_HEADER.entities list
 tgt="../manylines_2018.dxf"

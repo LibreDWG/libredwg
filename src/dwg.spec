@@ -2232,7 +2232,7 @@ DWG_ENTITY (POLYLINE_MESH)
     }
   IF_FREE_OR_SINCE (R_2004)
     {
-      VALUEOUTOFBOUNDS (num_owned, 100000)
+      COUNTOUTOFBOUNDS (num_owned, 8, hdl_dat)
       HANDLE_VECTOR (vertex, num_owned, 4, 0);
     }
   SINCE (R_13b1) {
@@ -2902,7 +2902,7 @@ DWG_OBJECT (DICTIONARYWDFLT)
   FIELD_BS (cloning, 281);
   FIELD_RC (is_hardowner, 280);
 #endif
-  VALUEOUTOFBOUNDS (numitems, 10000)
+  COUNTOUTOFBOUNDS (numitems, 8, hdl_dat)
 #ifdef IS_DXF
     if (FIELD_VALUE (itemhandles) && FIELD_VALUE (texts)) {
       REPEAT (numitems, texts, BITCODE_T)
@@ -3240,7 +3240,7 @@ DWG_ENTITY (MLINE)
   LOG_MLINE_FLAGS
   FIELD_RCu (num_lines, 73); //aka linesinstyle
   FIELD_BS (num_verts, 72);
-  VALUEOUTOFBOUNDS (num_verts, 5000)
+  COUNTOUTOFBOUNDS (num_verts, 18, dat)
 
   REPEAT (num_verts, verts, Dwg_MLINE_vertex)
   REPEAT_BLOCK
@@ -4728,7 +4728,7 @@ DWG_OBJECT (GROUP)
   FIELD_BS (unnamed, 70);
   FIELD_BS (selectable, 71);
   FIELD_BL (num_groups, 0);
-  VALUEOUTOFBOUNDS (num_groups, 10000)
+  COUNTOUTOFBOUNDS (num_groups, 8, hdl_dat)
 
   START_OBJECT_HANDLE_STREAM;
   HANDLE_VECTOR (groups, num_groups, 5, 340);
@@ -5083,7 +5083,7 @@ DWG_ENTITY (HATCH)
         FIELD_VALUE (has_derived) =
           FIELD_VALUE (has_derived) || (FIELD_VALUE (paths[rcount1].flag) & 0x4);
       }
-      VALUEOUTOFBOUNDS (paths[rcount1].num_boundary_handles, 10000)
+      COUNTOUTOFBOUNDS (paths[rcount1].num_boundary_handles, 8, hdl_dat)
       SUB_HANDLE_VECTOR (paths[rcount1], boundary_handles, num_boundary_handles, 4, 330);
       SET_PARENT_OBJ (paths[rcount1]);
   END_REPEAT_BLOCK
@@ -5122,7 +5122,7 @@ DWG_ENTITY (HATCH)
       }
   }
   FIELD_BL (num_seeds, 98);
-  VALUEOUTOFBOUNDS (num_seeds, 10000)
+  COUNTOUTOFBOUNDS (num_seeds, 128, dat)
   DECODER {
     int64_t avail_bits = (int64_t)(dat->size * 8) - bit_position (dat);
     if (avail_bits < 0)
@@ -5221,7 +5221,7 @@ DWG_ENTITY (MPOLYGON)
       SUB_FIELD_B (loops[rcount1], closed, 73);
       SUB_FIELD_B (loops[rcount1], bulges_present, 72);
       SUB_FIELD_BL (loops[rcount1], num_verts, 93);
-      VALUEOUTOFBOUNDS (loops[rcount1].num_verts, 100000)
+      COUNTOUTOFBOUNDS (loops[rcount1].num_verts, 128, dat)
       REPEAT2 (loops[rcount1].num_verts, loops[rcount1].verts,
                Dwg_MPOLYGON_Vertex)
       REPEAT_BLOCK
@@ -5281,7 +5281,7 @@ DWG_ENTITY (MPOLYGON)
       SUB_FIELD_B (degenerate_loops[rcount1], unknown_b74, 74);
       SUB_FIELD_B (degenerate_loops[rcount1], bulges_present, 72);
       SUB_FIELD_BL (degenerate_loops[rcount1], num_verts, 93);
-      VALUEOUTOFBOUNDS (degenerate_loops[rcount1].num_verts, 100000)
+      COUNTOUTOFBOUNDS (degenerate_loops[rcount1].num_verts, 128, dat)
       REPEAT2 (degenerate_loops[rcount1].num_verts,
                degenerate_loops[rcount1].verts, Dwg_MPOLYGON_Vertex)
       REPEAT_BLOCK
@@ -5315,7 +5315,7 @@ DWG_OBJECT (IDBUFFER)
   SUBCLASS (AcDbIdBuffer)
   FIELD_RC (unknown, 0);
   FIELD_BL (num_obj_ids, 0);
-  VALUEOUTOFBOUNDS (num_obj_ids, 10000)
+  COUNTOUTOFBOUNDS (num_obj_ids, 8, hdl_dat)
 
   START_OBJECT_HANDLE_STREAM;
   HANDLE_VECTOR (obj_ids, num_obj_ids, 4, 330);
@@ -5428,7 +5428,7 @@ DWG_OBJECT (LAYER_INDEX)
   FIELD_TIMEBLL (last_updated, 40);
   SUBCLASS (AcDbLayerIndex)
   FIELD_BL (num_entries, 0);
-  VALUEOUTOFBOUNDS (num_entries, 20000)
+  COUNTOUTOFBOUNDS (num_entries, 2, dat)
   DXF { VALUE_BL (0, 90); }
   REPEAT (num_entries, entries, Dwg_LAYER_entry)
   REPEAT_BLOCK
@@ -5665,7 +5665,7 @@ DWG_OBJECT (LAYOUT)
 
   SINCE (R_2004) {
     FIELD_BL (num_viewports, 0);
-    VALUEOUTOFBOUNDS (num_viewports, 10000)
+    COUNTOUTOFBOUNDS (num_viewports, 8, hdl_dat)
   }
 
   START_OBJECT_HANDLE_STREAM;
@@ -5722,7 +5722,7 @@ DWG_ENTITY (LWPOLYLINE)
 
 #ifndef IS_DXF
   FIELD_BL (num_points, 90);
-  VALUEOUTOFBOUNDS (num_points, 20000)
+  COUNTOUTOFBOUNDS (num_points, 4, dat)
 #endif
 
   if (FIELD_VALUE (flag) & 16)
@@ -5757,14 +5757,6 @@ DWG_ENTITY (LWPOLYLINE)
       }
     END_REPEAT (points)
 #else
-#  ifndef IS_RELEASE
-    if (FIELD_VALUE (num_points) > 20000) {
-      LOG_ERROR ("Invalid LWPOLYLINE.num_points %ld", (long)FIELD_VALUE (num_points));
-      _obj->num_points = 0;
-      DEBUG_HERE_OBJ
-      return DWG_ERR_VALUEOUTOFBOUNDS;
-    }
-#  endif
     VERSIONS (R_13b1, R_14) {
       FIELD_2RD_VECTOR (points, num_points, 10);
     }
@@ -5941,7 +5933,7 @@ DWG_SUBENT (PROXY_LWPOLYLINE)
     FIELD_3BD (extrusion, 210);
 
   FIELD_BL (num_points, 90);
-  VALUEOUTOFBOUNDS (num_points, 20000)
+  COUNTOUTOFBOUNDS (num_points, 4, dat)
 
   if (FIELD_VALUE (flag) & 16)
     FIELD_BL (num_bulges, 0);
@@ -6523,12 +6515,12 @@ DWG_OBJECT (FIELD)
     }
   }
   FIELD_BL (num_childs, 90);
-  VALUEOUTOFBOUNDS (num_childs, 20000)
+  COUNTOUTOFBOUNDS (num_childs, 8, hdl_dat)
   DXF {
     HANDLE_VECTOR (childs, num_childs, 3, 360);
   }
   FIELD_BL (num_objects, 97);
-  VALUEOUTOFBOUNDS (num_objects, 20000)
+  COUNTOUTOFBOUNDS (num_objects, 8, hdl_dat)
   DXF {
     HANDLE_VECTOR (objects, num_objects, 5, 331);
   }
@@ -6558,7 +6550,7 @@ DWG_OBJECT (FIELD)
 #endif
 
   FIELD_BL (num_childval, 93);
-  VALUEOUTOFBOUNDS (num_childval, 20000)
+  COUNTOUTOFBOUNDS (num_childval, 2, dat)
   DECODER {
     int64_t avail_bits = (int64_t)(dat->size * 8) - bit_position (dat);
     if (avail_bits < 0)
@@ -6604,7 +6596,7 @@ DWG_OBJECT (FIELDLIST)
 
   SUBCLASS (AcDbIdSet)
   FIELD_BL (num_fields, 90);
-  VALUEOUTOFBOUNDS (num_fields, 20000)
+  COUNTOUTOFBOUNDS (num_fields, 8, hdl_dat)
   FIELD_B (unknown, 0); // has handles?
 
   START_OBJECT_HANDLE_STREAM;
