@@ -4718,8 +4718,8 @@ entity_alias (char *restrict name)
   else if (strEQc (name, "POLYLINE"))
     strcpy (name, "POLYLINE_2D"); // other POLYLINE_* by flag or subclass?
   else if (strEQc (name, "VERTEX"))
-    strcpy (name, "VERTEX_2D");                 // other VERTEX_* by flag?
-  else if (strEQc (name, "COORDINATION_MODEL")) //??
+    strcpy (name, "VERTEX_2D"); // other VERTEX_* by flag?
+  else if (strEQc (name, "Coordination Model"))
     strcpy (name, "NAVISWORKSMODEL");
   else if (strEQc (name, "POSITIONMARKER"))
     strcpy (name, "GEOPOSITIONMARKER");

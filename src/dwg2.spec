@@ -5542,9 +5542,7 @@ DWG_OBJECT (NAVISWORKSMODELDEF)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-#if defined (DEBUG_CLASSES) || defined (IS_FREE)
-// called COORDINATION_MODEL in the DXF docs
-// also called NAVISWORKSREFERENCE
+// DXF name "Coordination Model", ODA OdDbNavisworksReference. r2000 to r2018
 DWG_ENTITY (NAVISWORKSMODEL)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbNavisworksModel);
@@ -5554,6 +5552,8 @@ DWG_ENTITY (NAVISWORKSMODEL)
   FIELD_BD (insertion_unit_scale_factor, 40);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
+
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
 
 // LiveMap raster image underlay r2015+. A raster image with the map data.
 DWG_ENTITY (GEOMAPIMAGE)

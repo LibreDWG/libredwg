@@ -18894,6 +18894,31 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                      pair->value.i);
           goto next_pair;
         }
+      // NAVISWORKSMODEL has 17 40 groups: the 16 of the transformation
+      // matrix, then the insertion_unit_scale_factor
+      if (obj->fixedtype == DWG_TYPE_NAVISWORKSMODEL && pair->code == 40)
+        {
+          Dwg_Entity_NAVISWORKSMODEL *o = obj->tio.entity->tio.NAVISWORKSMODEL;
+          if (geo_n40 < 16)
+            {
+              if (!o->transformation)
+                o->transformation
+                    = (BITCODE_BD *)xcalloc (16, sizeof (BITCODE_BD));
+              if (!o->transformation)
+                goto invalid_dxf;
+              o->transformation[geo_n40] = pair->value.d;
+              LOG_TRACE ("%s.transformation[%d] = %f [BD 40]\n", obj->name,
+                         geo_n40, pair->value.d);
+            }
+          else
+            {
+              o->insertion_unit_scale_factor = pair->value.d;
+              LOG_TRACE ("%s.insertion_unit_scale_factor = %f [BD 40]\n",
+                         obj->name, pair->value.d);
+            }
+          geo_n40++;
+          goto next_pair;
+        }
       // SUNSTUDY: 90 is the class_version and then a julian_day, msecs pair
       // for each of the 91 num_dates. 290 is use_subset and then one of the
       // 73 num_hours.

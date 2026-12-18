@@ -8856,7 +8856,7 @@ typedef struct _dwg_object_ACSH_REVOLVE_CLASS
 
 } Dwg_Object_ACSH_REVOLVE_CLASS;
 
-// called COORDINATION_MODEL in the DXF docs
+// DXF name "Coordination Model"
 typedef struct _dwg_entity_NAVISWORKSMODEL
 {
   struct _dwg_object_entity *parent;
@@ -12027,6 +12027,7 @@ typedef struct _dwg_object_entity
     Dwg_Entity_LAYOUTPRINTCONFIG *LAYOUTPRINTCONFIG;
     Dwg_Entity_LOFTEDSURFACE *LOFTEDSURFACE;
     Dwg_Entity_MPOLYGON *MPOLYGON;
+    Dwg_Entity_NAVISWORKSMODEL *NAVISWORKSMODEL;
     Dwg_Entity_NURBSURFACE *NURBSURFACE;
     Dwg_Entity_PLANESURFACE *PLANESURFACE;
     Dwg_Entity_POINTCLOUD *POINTCLOUD;
@@ -12336,7 +12337,6 @@ typedef struct _dwg_object_entity
       Dwg_Entity_GEOMAPIMAGE *GEOMAPIMAGE;
       Dwg_Entity_LINEARGRIPENTITY *LINEARGRIPENTITY;
       Dwg_Entity_LINEARPARAMETERENTITY *LINEARPARAMETERENTITY;
-      Dwg_Entity_NAVISWORKSMODEL *NAVISWORKSMODEL;
       Dwg_Entity_POINTPARAMETERENTITY *POINTPARAMETERENTITY;
       Dwg_Entity_POLARGRIPENTITY *POLARGRIPENTITY;
       Dwg_Entity_ROTATIONGRIPENTITY *ROTATIONGRIPENTITY;
@@ -15268,6 +15268,7 @@ EXPORT int dwg_setup_LARGE_RADIAL_DIMENSION (Dwg_Object *obj);
 EXPORT int dwg_setup_LAYOUTPRINTCONFIG (Dwg_Object *obj);
 EXPORT int dwg_setup_LOFTEDSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_MPOLYGON (Dwg_Object *obj);
+EXPORT int dwg_setup_NAVISWORKSMODEL (Dwg_Object *obj);
 EXPORT int dwg_setup_NURBSURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_PLANESURFACE (Dwg_Object *obj);
 EXPORT int dwg_setup_POINTCLOUD (Dwg_Object *obj);
@@ -16817,7 +16818,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_GEOMAPIMAGE (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_LINEARPARAMETERENTITY (Dwg_Object *obj);
-  EXPORT int dwg_setup_NAVISWORKSMODEL (Dwg_Object *obj);
   EXPORT int dwg_setup_POINTPARAMETERENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_POLARGRIPENTITY (Dwg_Object *obj);
   EXPORT int dwg_setup_ROTATIONGRIPENTITY (Dwg_Object *obj);

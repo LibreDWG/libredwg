@@ -376,6 +376,7 @@ testobjects += \
 	mpolygon \
 	assocviewrepactionbody \
 	detailboundary \
+	navisworksmodel \
 	navisworksmodeldef \
 	rtext \
 	sectionline \
@@ -1174,7 +1175,6 @@ testdebug = \
 	loftedsurface \
 	mleaderobjectcontextdata \
 	mtextattributeobjectcontextdata \
-	navisworksmodel \
 	nurbsurface \
 	partial_viewing_index \
 	persubentmgr \
