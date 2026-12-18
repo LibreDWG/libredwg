@@ -1357,6 +1357,12 @@ cquote (char *restrict dest, const size_t len, const char *restrict src)
           *dest++ = '^';
           *dest++ = (char)(c + 0x40);
         }
+      // a literal caret as "^ ", as AutoCAD and ODA write it
+      else if (c == '^' && dest + 1 < dend)
+        {
+          *dest++ = '^';
+          *dest++ = ' ';
+        }
       // Convert Asian MIF \M+nxxxx to \U+xxxx
       // 1: 932 ShiftJIS
       // 2: 950 BIG5
@@ -1413,7 +1419,7 @@ dxf_needs_cquote (const char *restrict str)
     return false;
   for (const unsigned char *s = (const unsigned char *)str; *s; s++)
     {
-      if (*s < 0x20 && *s != '\t')
+      if ((*s < 0x20 && *s != '\t') || *s == '^')
         return true;
       if (*s == '\\' && s[1] == 'M' && s[2] == '+')
         return true;

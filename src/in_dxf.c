@@ -853,15 +853,17 @@ dxf_read_string (Bit_Chain *dat, char **string)
                   dat->byte += 7;
                 }
             }
-          // reverse cquote(): embedded LF/CR are written as ^J / ^M
-          else if (s[0] == '^' && s[1] == 'J' && dat->byte + 1 < dat->size)
+          // reverse cquote(): control bytes are written as ^@ .. ^_
+          // (e.g. ^J, ^M), a literal caret as "^ "
+          else if (s[0] == '^' && s[1] >= '@' && s[1] <= '_'
+                   && dat->byte + 1 < dat->size)
             {
-              buf[i++] = '\n';
+              buf[i++] = (char)(s[1] - 0x40);
               dat->byte++;
             }
-          else if (s[0] == '^' && s[1] == 'M' && dat->byte + 1 < dat->size)
+          else if (s[0] == '^' && s[1] == ' ' && dat->byte + 1 < dat->size)
             {
-              buf[i++] = '\r';
+              buf[i++] = '^';
               dat->byte++;
             }
           else
