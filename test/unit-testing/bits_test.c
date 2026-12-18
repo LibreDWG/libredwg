@@ -943,6 +943,30 @@ bit_TF_wrap_tests (void)
   bitfree (&bitchain);
 }
 
+// A DBCOLOR flag without a color handle writes a NULL handle.
+static void
+bit_ENC_null_handle_tests (void)
+{
+  Bit_Chain dat, hdl_dat, str_dat;
+  Dwg_Color color;
+  memset (&color, 0, sizeof (color));
+  color.index = 7;
+  color.flag = 0x40;
+  bitprepare (&dat, 16);
+  bitprepare (&hdl_dat, 16);
+  bitprepare (&str_dat, 16);
+  dat.version = hdl_dat.version = str_dat.version = R_2004;
+  bit_write_ENC (&dat, &hdl_dat, &str_dat, &color);
+  if (hdl_dat.byte == 1 && hdl_dat.bit == 0 && hdl_dat.chain[0] == 0)
+    ok ("bit_write_ENC NULL color handle");
+  else
+    fail ("bit_write_ENC NULL color handle: hdl byte %" PRIuSIZE,
+          hdl_dat.byte);
+  bitfree (&dat);
+  bitfree (&hdl_dat);
+  bitfree (&str_dat);
+}
+
 static void
 bit_utf8_to_TV_tests (void)
 {
@@ -2431,6 +2455,7 @@ main (int argc, char const *argv[])
   bit_write_H_tests ();
   bit_UMC_bug_tests ();
   bit_TF_wrap_tests ();
+  bit_ENC_null_handle_tests ();
   bit_read_TV_tests ();
   bit_write_TV_tests ();
   bit_T_tests ();

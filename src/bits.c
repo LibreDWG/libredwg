@@ -4285,8 +4285,9 @@ bit_write_ENC (Bit_Chain *dat, Bit_Chain *hdl_dat, Bit_Chain *str_dat,
         bit_write_T (str_dat, color->name);
       if ((flag & 0x42) == 0x42)
         bit_write_T (str_dat, color->book_name);
-      if (flag & 0x40)
-        bit_write_H (hdl_dat, &(color->handle->handleref)); // => DBCOLOR
+      if (flag & 0x40) // => DBCOLOR, a NULL handle if unset
+        bit_write_H (hdl_dat,
+                     color->handle ? &(color->handle->handleref) : NULL);
     }
 }
 
