@@ -1453,7 +1453,7 @@ json_write_TFv (Bit_Chain *restrict dat, const BITCODE_TF restrict src,
           fputc ('u', dat->fh);
           i += 3;
         }
-      else if (c < 0x1f)
+      else if (c < 0x20)
         fprintf (dat->fh, "\\u00%02x", c);
       else
         fputc (c, dat->fh);
@@ -1521,7 +1521,7 @@ json_write_TF (Bit_Chain *restrict dat, const BITCODE_TF restrict src,
               return;
             }
         }
-      else if (c < 0x1f)
+      else if (c < 0x20)
         fprintf (dat->fh, "\\u00%02x", c);
       else
         fputc (c, dat->fh);
