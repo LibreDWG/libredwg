@@ -189,6 +189,31 @@ common_cvt_TIMEBLL_tests (void)
     ok ("cvt_TIMEBLL");
 }
 
+// GH #1719: the timezone offset carries into the days, both ways
+static void
+common_timebll_add_ms_tests (void)
+{
+  const BITCODE_TIMEBLL src = { 2454762, 3600000, 0.0 }; // 01:00
+  BITCODE_TIMEBLL t;
+
+  timebll_add_ms (&t, &src, -5 * 3600000L);
+  if (t.days != 2454761 || t.ms != 72000000
+      || t.value != 2454761 + (72000000 / 86400000.0))
+    fail ("timebll_add_ms -5h: %u %u", (unsigned)t.days, (unsigned)t.ms);
+  else
+    ok ("timebll_add_ms -5h");
+  timebll_add_ms (&t, &src, 23 * 3600000L + 1800000L);
+  if (t.days != 2454763 || t.ms != 1800000)
+    fail ("timebll_add_ms +23.5h: %u %u", (unsigned)t.days, (unsigned)t.ms);
+  else
+    ok ("timebll_add_ms +23.5h");
+  timebll_add_ms (&t, &src, 0);
+  if (t.days != src.days || t.ms != src.ms)
+    fail ("timebll_add_ms 0: %u %u", (unsigned)t.days, (unsigned)t.ms);
+  else
+    ok ("timebll_add_ms 0");
+}
+
 static void
 dwg_find_color_index_tests (void)
 {
@@ -375,6 +400,7 @@ main (int argc, char const *argv[])
   common_memmem_tests ();
   common_versions_tests ();
   common_cvt_TIMEBLL_tests ();
+  common_timebll_add_ms_tests ();
   dwg_find_color_index_tests ();
   common_strcasecmp_tests ();
   escape_htmlescape_tests ();

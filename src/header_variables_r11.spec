@@ -213,15 +213,11 @@
   DECODER {
     if (!_obj->TDUCREATE.days && dat->version >= R_13) {
       long off = tm_offset() * 1000;
-      _obj->TDUCREATE.days  = _obj->TDCREATE.days;
       // adjust for timezone offset
-      _obj->TDUCREATE.ms    = _obj->TDCREATE.ms - off;
-      _obj->TDUCREATE.value = _obj->TDUCREATE.days + (_obj->TDUCREATE.ms / 86400000.0);
+      timebll_add_ms (&_obj->TDUCREATE, &_obj->TDCREATE, -off);
       LOG_TRACE ("=> TDUCREATE: [" FORMAT_BL ", " FORMAT_BL "] %f [TIMEBLL 40]\n",
                    _obj->TDUCREATE.days, _obj->TDUCREATE.ms, _obj->TDUCREATE.value);
-      _obj->TDUUPDATE.days  = _obj->TDUPDATE.days;
-      _obj->TDUUPDATE.ms    = _obj->TDUPDATE.ms - off;
-      _obj->TDUUPDATE.value = _obj->TDUUPDATE.days + (_obj->TDUUPDATE.ms / 86400000.0);
+      timebll_add_ms (&_obj->TDUUPDATE, &_obj->TDUPDATE, -off);
       LOG_TRACE ("=> TDUUPDATE: [" FORMAT_BL ", " FORMAT_BL "] %f [TIMEBLL 40]\n",
                    _obj->TDUUPDATE.days, _obj->TDUUPDATE.ms, _obj->TDUUPDATE.value);
     }

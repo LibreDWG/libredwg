@@ -797,6 +797,9 @@ int dwg_sections_init (Dwg_Data *dwg) __nonnull_all;
 
 /* in seconds */
 long tm_offset (void);
+void timebll_add_ms (BITCODE_TIMEBLL *restrict dest,
+                     const BITCODE_TIMEBLL *restrict src,
+                     const long off) __nonnull_all;
 void dwg_log_proxyflag (const int _loglevel, const int maxlevel,
                         const BITCODE_BS flag);
 void dwg_log_dataflags (const int _loglevel, const int maxlevel,

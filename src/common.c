@@ -704,6 +704,28 @@ tm_offset (void)
   return (long)difftime (rawtime, gmt);
 }
 
+/* Sets dest to src plus off ms, with the carry into the days, as ms must
+   stay within the day (GH #1719). Not before day 0. */
+void
+timebll_add_ms (BITCODE_TIMEBLL *restrict dest,
+                const BITCODE_TIMEBLL *restrict src, const long off)
+{
+  int64_t days = (int64_t)src->days;
+  int64_t ms = (int64_t)src->ms + off;
+  days += ms / 86400000;
+  ms %= 86400000;
+  if (ms < 0)
+    {
+      ms += 86400000;
+      days--;
+    }
+  if (days < 0)
+    days = ms = 0;
+  dest->days = (BITCODE_BL)days;
+  dest->ms = (BITCODE_BL)ms;
+  dest->value = dest->days + (dest->ms / 86400000.0);
+}
+
 // portability compat funcs
 
 EXPORT int

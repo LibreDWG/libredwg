@@ -273,19 +273,15 @@
       struct tm tm;
       long off = tm_offset() * 1000;
       char _buf[60] = "";
-      _obj->TDCREATE.days  = _obj->TDUCREATE.days;
       // adjust for timezone offset
-      _obj->TDCREATE.ms    = _obj->TDUCREATE.ms + off;
-      _obj->TDCREATE.value = _obj->TDCREATE.days + (_obj->TDCREATE.ms / 86400000.0);
+      timebll_add_ms (&_obj->TDCREATE, &_obj->TDUCREATE, off);
       // relative times (days < 1000) have no valid calendar day for the date
       strftime (_buf, 60,
                 _obj->TDCREATE.days >= 1000 ? STRFTIME_DATE : STRFTIME_TIME,
                 cvt_TIMEBLL (&tm, _obj->TDCREATE));
       LOG_TRACE ("=> TDCREATE: [" FORMAT_BL ", " FORMAT_BL "] %s [TIMEBLL 40]\n",
                    _obj->TDCREATE.days, _obj->TDCREATE.ms, _buf);
-      _obj->TDUPDATE.days  = _obj->TDUUPDATE.days;
-      _obj->TDUPDATE.ms    = _obj->TDUUPDATE.ms + off;
-      _obj->TDUPDATE.value = _obj->TDUPDATE.days + (_obj->TDUPDATE.ms / 86400000.0);
+      timebll_add_ms (&_obj->TDUPDATE, &_obj->TDUUPDATE, off);
       // relative times (days < 1000) have no valid calendar day for the date
       strftime (_buf, 60,
                 _obj->TDUPDATE.days >= 1000 ? STRFTIME_DATE : STRFTIME_TIME,
