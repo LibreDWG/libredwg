@@ -7853,7 +7853,7 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
   int i, num_eed = obj->tio.object->num_eed;
   BITCODE_BS size = 0;
   BITCODE_RS last_size = 0;
-  BITCODE_RS new_size = 0;
+  size_t new_size = 0; // may exceed the 16-bit size field, see below
   int did_raw = 0;
   int need_recalc = does_cross_unicode_datversion (dat);
 
@@ -7915,20 +7915,28 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
   !(dat->opts & DWG_OPTS_INDXF) || !last_handle || last_handle->value != 0x12 \
       || obj->fixedtype != DWG_TYPE_BLOCK_HEADER
 
-                  if (EED_ALLOWED)
+                  // The size field is 16-bit: skip an overlong section
+                  // instead of writing a wrapped size before all its data.
+                  if (new_size > 0xFFFF)
+                    {
+                      LOG_WARN ("skip overlong EED[%d] size %" PRIuSIZE,
+                                last_size, new_size);
+                      bit_set_position (&dat1, 0);
+                    }
+                  else if (EED_ALLOWED)
                     {
                       // not eed->size: this is the first of the next group
                       if (dat->version <= R_12)
                         {
-                          bit_write_RS (dat, new_size);
+                          bit_write_RS (dat, (BITCODE_RS)new_size);
                           LOG_TRACE ("EED[%d] size: %d [RS]", last_size,
-                                     new_size);
+                                     (int)new_size);
                         }
                       else
                         {
-                          bit_write_BS (dat, new_size);
+                          bit_write_BS (dat, (BITCODE_BS)new_size);
                           LOG_TRACE ("EED[%d] size: %d [BS]", last_size,
-                                     new_size);
+                                     (int)new_size);
                           LOG_POS;
                           bit_write_H (dat, last_handle);
                           if (last_handle)
@@ -7965,19 +7973,25 @@ dwg_encode_eed (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
     }
   if (new_size && last_handle) // flush remaining rest
     {
+      if (new_size > 0xFFFF)
+        {
+          LOG_WARN ("skip overlong EED[%d] size %" PRIuSIZE, last_size,
+                    new_size);
+          bit_set_position (&dat1, 0);
+        }
       // FIXME HACK, see above
-      if (EED_ALLOWED)
+      else if (EED_ALLOWED)
         {
           if (dat->version <= R_12)
             {
-              bit_write_RS (dat, new_size);
-              LOG_TRACE ("EED[%d] size: %d [RS]", last_size, new_size);
+              bit_write_RS (dat, (BITCODE_RS)new_size);
+              LOG_TRACE ("EED[%d] size: %d [RS]", last_size, (int)new_size);
               LOG_POS;
             }
           else
             {
-              bit_write_BS (dat, new_size);
-              LOG_TRACE ("EED[%d] size: %d [BS]", last_size, new_size);
+              bit_write_BS (dat, (BITCODE_BS)new_size);
+              LOG_TRACE ("EED[%d] size: %d [BS]", last_size, (int)new_size);
               LOG_POS;
               bit_write_H (dat, last_handle);
               LOG_TRACE ("EED[%d] handle: " FORMAT_H " [H]", last_size,
