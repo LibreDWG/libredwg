@@ -271,10 +271,10 @@
   DECODER {
     if (!_obj->TDCREATE.days) {
       struct tm tm;
-      long off = tm_offset() * 1000;
+      // no offset of the converting host: deterministic output (GH #1719)
+      long off = 0;
       char _buf[60] = "";
       _obj->TDCREATE.days  = _obj->TDUCREATE.days;
-      // adjust for timezone offset
       _obj->TDCREATE.ms    = _obj->TDUCREATE.ms + off;
       _obj->TDCREATE.value = _obj->TDCREATE.days + (_obj->TDCREATE.ms / 86400000.0);
       // relative times (days < 1000) have no valid calendar day for the date

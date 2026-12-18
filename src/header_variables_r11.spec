@@ -212,9 +212,9 @@
   FIELD_TIMERLL (TDUPDATE, 40);
   DECODER {
     if (!_obj->TDUCREATE.days && dat->version >= R_13) {
-      long off = tm_offset() * 1000;
+      // no offset of the converting host: deterministic output (GH #1719)
+      long off = 0;
       _obj->TDUCREATE.days  = _obj->TDCREATE.days;
-      // adjust for timezone offset
       _obj->TDUCREATE.ms    = _obj->TDCREATE.ms - off;
       _obj->TDUCREATE.value = _obj->TDUCREATE.days + (_obj->TDUCREATE.ms / 86400000.0);
       LOG_TRACE ("=> TDUCREATE: [" FORMAT_BL ", " FORMAT_BL "] %f [TIMEBLL 40]\n",
