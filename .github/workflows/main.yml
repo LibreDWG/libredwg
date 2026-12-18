@@ -285,7 +285,7 @@ jobs:
           mingw-w64-x86_64-libiconv
           mingw-w64-x86_64-libxml2
           mingw-w64-x86_64-libxslt
-          mingw-w64-x86_64-swig
+          swig
           mingw-w64-x86_64-python
           libtool
           autoconf-wrapper
