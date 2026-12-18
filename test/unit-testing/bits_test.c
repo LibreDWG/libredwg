@@ -2081,7 +2081,7 @@ bit_read_CMC_tests (void)
   bitfree (&bitchain);
 
   /* R_2004 true color 0xAAAAAA without index: no palette entry equals it,
-     so the nearest one, not 256 (ByLayer). GH #1703 */
+     so the nearest one, not 256 (ByLayer): 254 0xBEBEBE. GH #1703 */
   bitchain = strtobt ("10" // index BB
                       "00" // rgb BB
                       // B       G          R          method
@@ -2092,7 +2092,7 @@ bit_read_CMC_tests (void)
                       "00000000"); // flag RC
   bitchain.from_version = bitchain.version = R_2004;
   result = bit_read_CMC (&bitchain, &bitchain, &color);
-  if (result == 0 && color.index == 253 && color.rgb == 0xc2aaaaaa
+  if (result == 0 && color.index == 254 && color.rgb == 0xc2aaaaaa
       && color.method == 0xc2)
     ok ("bit_read_CMC (R_2004 - true color AAAAAA)");
   else
