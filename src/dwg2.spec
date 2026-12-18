@@ -8969,14 +8969,15 @@ DWG_OBJECT (BLOCKPROPERTIESTABLE)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+#endif
+
+// No own fields, as AcDbImpBlockPropertiesTableGrip in acdb23.dll
 DWG_OBJECT (BLOCKPROPERTIESTABLEGRIP)
   HANDLE_UNKNOWN_BITS;
   AcDbBlockGrip_fields;
   SUBCLASS (AcDbBlockPropertiesTableGrip)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
-
-#endif
 
 // not enough coverage
 DWG_OBJECT (BLOCKUSERPARAMETER)

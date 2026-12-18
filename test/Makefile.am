@@ -363,9 +363,11 @@ TESTDATA = \
     test-data/2018/blocklinearconstraintparameter.dxf \
     test-data/2018/blockpolarstretchaction.dxf \
     test-data/2018/blockradialconstraintparameter.dxf \
+    test-data/2018/blockpropertiestablegrip.dxf \
     test-data/2018/blockuserparameter.dxf \
     test-data/2018/circle.dwg \
     test-data/2018/pspace_attrib.dwg \
+    test-data/2018/blockpropertiestablegrip.dwg \
     test-data/2018/navisworksmodel.dwg \
     test-data/2018/rtext.dwg \
     test-data/2018/pspace_attrib.dxf \
