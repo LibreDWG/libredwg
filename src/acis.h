@@ -74,8 +74,9 @@ dwg_point_3d acis_cross_v (const dwg_point_3d a, const dwg_point_3d b);
 double acis_len_v (const dwg_point_3d a);
 dwg_point_3d acis_unit_v (const dwg_point_3d a);
 
-/* Split the SAT text into its records, keeping the pointers, numbers and
-   the first words of each. */
+/* Read the SAT text with acis_model_read, keeping the pointers, numbers and
+   the first words of the payload of each record, indexed by the record
+   number. */
 int acis_parse (const char *sat, Acis_Rec **recsp, int *nump, int *versionp);
 dwg_point_3d acis_xform (const Acis_Xform *xf, const dwg_point_3d p,
                          const int is_point);
@@ -109,7 +110,7 @@ typedef struct _acis_token
   Acis_Token_Type type;
   unsigned len;    /* of str */
   const char *str; /* not NUL-terminated, points into the source data */
-  int64_t i;       /* INT, REF, ENUM */
+  int64_t i;       /* INT, REF, ENUM. STR: 1 for a SAT @len string */
   double v[3];     /* DOUBLE (also INT) v[0], POS, VEC, VEC2 */
 } Acis_Token;
 

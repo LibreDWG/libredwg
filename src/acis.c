@@ -121,111 +121,77 @@ acis_unit_v (const dwg_point_3d a)
   return l > 0.0 ? acis_mul_v (a, 1.0 / l) : a;
 }
 
-/* Split the SAT text into its records, keeping the pointers, numbers and
-   the first words of each. */
+/* Read the SAT text with acis_model_read, keeping the pointers, numbers and
+   the first words of the payload of each record. */
 int
 acis_parse (const char *sat, Acis_Rec **recsp, int *nump, int *versionp)
 {
-  const char *p = sat;
-  Acis_Rec *recs = NULL;
-  int num = 0, alloc = 0, i;
+  Acis_Model m;
+  Acis_Rec *recs;
+  unsigned i;
 
-  *versionp = (int)strtol (sat, NULL, 10);
-  for (i = 0; i < 3; i++)
+  if (acis_model_read (&m, (const unsigned char *)sat, strlen (sat)))
+    return 1;
+  if (m.is_sab)
     {
-      p = strchr (p, '\n');
-      if (!p)
-        return 1;
-      p++;
+      acis_model_free (&m);
+      return 1;
     }
-  while (1)
+  recs = (Acis_Rec *)calloc (m.num_recs ? m.num_recs : 1, sizeof (Acis_Rec));
+  if (!recs)
     {
-      Acis_Rec *r;
-      size_t l;
-      // the attribute, and since ACIS 7.0 the history id and pointer
-      int skip = *versionp >= 700 ? 3 : 1;
-      while (*p && isspace ((unsigned char)*p))
-        p++;
-      if (!*p || !strncmp (p, "End-of-", 7))
-        break;
-      if (num >= alloc)
+      acis_model_free (&m);
+      return 1;
+    }
+  for (i = 0; i < m.num_recs; i++)
+    {
+      const Acis_Record *mr = &m.recs[i];
+      Acis_Rec *r = &recs[i];
+      unsigned k;
+      if (!mr->type) // a gap in the numbering
+        continue;
+      snprintf (r->name, sizeof (r->name), "%s", mr->type);
+      for (k = mr->tok + mr->payload; k < mr->tok + mr->num_toks; k++)
         {
-          Acis_Rec *n;
-          alloc = alloc ? alloc * 2 : 64;
-          n = (Acis_Rec *)realloc (recs, alloc * sizeof (Acis_Rec));
-          if (!n)
+          const Acis_Token *t = &m.toks[k];
+          const char *w;
+          size_t l;
+          switch (t->type)
             {
-              free (recs);
-              return 1;
-            }
-          recs = n;
-        }
-      r = &recs[num++];
-      memset (r, 0, sizeof (*r));
-      l = strcspn (p, " \t\r\n#");
-      memcpy (r->name, p, l < sizeof (r->name) ? l : sizeof (r->name) - 1);
-      p += l;
-      while (1)
-        {
-          char *end;
-          double d;
-          while (*p && isspace ((unsigned char)*p))
-            p++;
-          if (!*p)
-            {
-              free (recs);
-              return 1; // unterminated record
-            }
-          if (*p == '#')
-            {
-              p++;
+            case ACIS_TOK_REF:
+              if (r->np < 12)
+                r->p[r->np] = (int)t->i;
+              r->np++;
+              break;
+            case ACIS_TOK_INT:
+            case ACIS_TOK_DOUBLE:
+              if (r->nn < 16)
+                r->n[r->nn] = t->v[0];
+              r->nn++;
+              break;
+            case ACIS_TOK_STR:
+            case ACIS_TOK_OPEN:
+            case ACIS_TOK_CLOSE:
+              if (t->type == ACIS_TOK_STR && t->i) // a @len string
+                break;
+              w = t->type == ACIS_TOK_STR    ? t->str
+                  : t->type == ACIS_TOK_OPEN ? "{"
+                                             : "}";
+              l = t->type == ACIS_TOK_STR ? t->len : 1;
+              if (r->nw < 8)
+                memcpy (r->w[r->nw], w,
+                        l < sizeof (r->w[0]) ? l : sizeof (r->w[0]) - 1);
+              r->nw++;
+              break;
+            default: // SAB only
               break;
             }
-          if (skip > 0)
-            {
-              skip--;
-              p += strcspn (p, " \t\r\n#");
-              continue;
-            }
-          if (*p == '$')
-            {
-              const long v = strtol (p + 1, &end, 10);
-              if (r->np < 12)
-                r->p[r->np] = (int)v;
-              r->np++;
-              p = end > p + 1 ? end : p + 1;
-              continue;
-            }
-          if (*p == '@') // a string with its length
-            {
-              long len = strtol (p + 1, &end, 10);
-              p = end > p + 1 ? end : p + 1;
-              if (*p == ' ')
-                p++;
-              while (len-- > 0 && *p)
-                p++;
-              continue;
-            }
-          d = strtod (p, &end);
-          if (end != p
-              && (!*end || isspace ((unsigned char)*end) || *end == '#'))
-            {
-              if (r->nn < 16)
-                r->n[r->nn] = d;
-              r->nn++;
-              p = end;
-              continue;
-            }
-          l = strcspn (p, " \t\r\n#");
-          if (r->nw < 8)
-            memcpy (r->w[r->nw], p,
-                    l < sizeof (r->w[0]) ? l : sizeof (r->w[0]) - 1);
-          r->nw++;
-          p += l;
         }
     }
+  *versionp = m.version;
+  *nump = (int)m.num_recs;
   *recsp = recs;
-  *nump = num;
+  acis_model_free (&m);
   return 0;
 }
 
@@ -1532,6 +1498,7 @@ acis_sat_record (Acis_Model *restrict m, unsigned *restrict alloc_toks,
               t.type = ACIS_TOK_STR;
               t.str = &s[j];
               t.len = (unsigned)len;
+              t.i = 1;
               if (acis_add_token (m, alloc_toks, &t))
                 {
                   *error = 1;
