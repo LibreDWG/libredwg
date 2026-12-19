@@ -214,7 +214,8 @@ static char *_path_field (const char *path);
     size_t k;                                                                 \
     snprintf (_buf, 255, FORMAT_RD, value);                                   \
     k = strlen (_buf);                                                        \
-    if (k > 0 && strrchr (_buf, '.') && _buf[k - 1] == '0')                   \
+    if (k > 0 && strrchr (_buf, '.') && !strchr (_buf, 'e')                 \
+        && _buf[k - 1] == '0')                                                \
       {                                                                       \
         for (k--; k > 1 && _buf[k - 1] != '.' && _buf[k] == '0'; k--)         \
           _buf[k] = '\0';                                                     \

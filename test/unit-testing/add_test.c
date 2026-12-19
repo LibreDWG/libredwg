@@ -3456,7 +3456,8 @@ test_incomplete_block_header (void)
 static int
 test_json_write_file (void)
 {
-  const dwg_point_3d a = { 1.0, 2.0, 0.0 }, b = { 3.0, 4.0, 0.0 };
+  // written as 1.5e-10: trimming trailing zeros must not cut the exponent
+  const dwg_point_3d a = { 1.5e-10, 2.0, 0.0 }, b = { 3.0, 4.0, 0.0 };
   const char *file = "add_test_992.json";
   int geo, ret = 0;
 
@@ -3465,7 +3466,7 @@ test_json_write_file (void)
       Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
       Dwg_Object *mspace;
       FILE *fh;
-      char buf[4096];
+      static char buf[32768];
       size_t n = 0;
       int error;
 
@@ -3502,6 +3503,8 @@ test_json_write_file (void)
         fail ("dwg_write_geojson: no FeatureCollection");
       else if (!geo && !strstr (buf, "\"created_by\""))
         fail ("dwg_write_json: no created_by");
+      else if (!geo && !strstr (buf, "e-10"))
+        fail ("dwg_write_json: exponent of 1.5e-10 cut");
       if (failed)
         ret = 1;
       else
