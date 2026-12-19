@@ -313,6 +313,7 @@ set(libredwg_SOURCES
     src/dxfclasses.c
     src/free.c
     src/geom.c
+    src/acis.c
     src/out_dxf.c
     ${outjson_SOURCES}
     src/out_dxfb.c

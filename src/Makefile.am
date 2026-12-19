@@ -96,6 +96,7 @@ libredwg_la_SOURCES = \
 	dwg_api.c \
 	objects.c \
 	geom.c \
+	acis.c \
 	$(EXTRA_HEADERS)
 if !DISABLE_DXF
 libredwg_la_SOURCES += \
@@ -184,7 +185,8 @@ EXTRA_HEADERS = \
 	hash.h \
 	dynapi.h \
 	out_json.h \
-	geom.h
+	geom.h \
+	acis.h
 if !DISABLE_DXF
 EXTRA_HEADERS += \
 	out_dxf.h
