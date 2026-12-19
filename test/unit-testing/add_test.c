@@ -2147,8 +2147,53 @@ test_add_underlays_drawobjs (const Dwg_Version_Type version,
 
 /* The add API solids and a REGION in a r2018 DWG: their SAT is converted to
    the SAB of the AcDs section, and read back unchanged. Writing does not
-   change the document: then written as r2000, the SATs are still there. */
+   change the document: then written as r2000, the SATs are still there.
+   The solids have the wires of the isolines of their curved faces, as
+   AutoCAD writes them, also after reading them back. */
 #define NUM_R2018_SOLIDS 15
+/* the isolines with ISOLINES 4: lines, circles and arcs */
+static const unsigned solid_wires[NUM_R2018_SOLIDS][3] = {
+  { 0, 0, 0 }, // BOX: planar faces only
+  { 0, 0, 0 }, // WEDGE
+  { 0, 3, 4 }, // SPHERE: 3 parallels, 4 meridians
+  { 0, 8, 0 }, // ring TORUS: 4 around the tube, 4 around the axis
+  { 0, 4, 4 }, // spindle TORUS
+  { 0, 0, 0 }, // PYRAMID
+  { 0, 0, 0 }, // PYRAMID frustum
+  { 4, 0, 0 }, // CONE: 4 lines to the apex
+  { 4, 0, 0 }, // CYLINDER: 4 generator lines
+  { 4, 0, 0 }, // ELLIPTICAL_CONE
+  { 4, 0, 0 }, // ELLIPTICAL_CYLINDER
+  { 0, 0, 0 }, // REGION
+  { 4, 0, 0 }, // EXTRUDED_SOLID: the hole of the profile
+  { 6, 0, 7 }, // REVOLVED_SOLID
+  { 4, 0, 0 }, // EXTRUDED_PATH: the hole
+};
+
+static void
+check_solid_wires (const char *when, const unsigned i,
+                   const Dwg_Entity_3DSOLID *sol)
+{
+  unsigned k, types[4] = { 0, 0, 0, 0 }, markers = 0;
+  const unsigned *want = solid_wires[i];
+  for (k = 0; k < sol->num_wires; k++)
+    {
+      const Dwg_3DSOLID_wire *w = &sol->wires[k];
+      if (w->type >= 1 && w->type <= 3)
+        types[w->type]++;
+      if (w->selection_marker < 0 && w->acis_index == -1)
+        markers++;
+    }
+  if (sol->num_wires == want[0] + want[1] + want[2] && types[1] == want[0]
+      && types[2] == want[1] && types[3] == want[2]
+      && markers == sol->num_wires)
+    ok ("%s solid %u: %u wires", when, i, sol->num_wires);
+  else
+    fail ("%s solid %u: %u wires, %u lines, %u circles, %u arcs, %u face "
+          "markers",
+          when, i, sol->num_wires, types[1], types[2], types[3], markers);
+}
+
 static int
 test_add_solids_r2018 (void)
 {
@@ -2211,6 +2256,7 @@ test_add_solids_r2018 (void)
         }
       handles[i] = dwg_obj_generic_handlevalue (solids[i]);
       sats[i] = strdup ((char *)solids[i]->acis_data);
+      check_solid_wires ("added", i, solids[i]);
     }
   unlink (dwgfile);
   unlink (dwgfile2000);
@@ -2243,6 +2289,8 @@ test_add_solids_r2018 (void)
             ok ("r2000 after r2018 %s %u: same SAT", obj->name, i);
           else
             fail ("r2000 after r2018 solid %u: SAT changed", i);
+          if (sol)
+            check_solid_wires ("r2000", i, sol);
         }
       dwg_free (dwg);
     }
@@ -2261,6 +2309,8 @@ test_add_solids_r2018 (void)
           BITCODE_BL size, sab_size;
           if (!sats[i])
             continue;
+          if (obj && obj->supertype == DWG_SUPERTYPE_ENTITY)
+            check_solid_wires ("r2018", i, obj->tio.entity->tio._3DSOLID);
           if (!obj || !dwg_obj_get_sab (obj, &data, &size))
             fail ("r2018 solid %u: no SAB", i);
           else if (dwg_convert_SAT_to_SAB (sats[i], &sab, &sab_size))
