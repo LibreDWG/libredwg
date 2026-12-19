@@ -1881,11 +1881,12 @@ check_minimal = \
 	dynapi_test$(EXEEXT) \
 	dxf_test$(EXEEXT)
 if USE_WRITE
-check_minimal += add_test$(EXEEXT) acis_wire$(EXEEXT)
+check_minimal += add_test$(EXEEXT)
 endif
 if !HAVE_MINGW
 check_minimal += decode_test$(EXEEXT)
 if USE_WRITE
+check_minimal += acis_wire$(EXEEXT)
 check_minimal += encode_test$(EXEEXT)
 check_minimal += encode_r2007_test$(EXEEXT)
 endif
