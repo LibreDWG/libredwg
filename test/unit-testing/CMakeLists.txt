@@ -118,4 +118,8 @@ if(NOT LIBREDWG_DISABLE_WRITE)
   if(NOT MSVC)
     add_test(add_test ${TARGET_SYSTEM_EMULATOR} add_test${CMAKE_EXECUTABLE_SUFFIX})
   endif()
+  add_executable(acis_wire
+    acis_wire.c
+    tests_common.h)
+  add_test(acis_wire ${TARGET_SYSTEM_EMULATOR} acis_wire${CMAKE_EXECUTABLE_SUFFIX})
 endif(NOT LIBREDWG_DISABLE_WRITE)
