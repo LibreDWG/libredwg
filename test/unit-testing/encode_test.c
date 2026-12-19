@@ -14,6 +14,12 @@ extern unsigned int loglevel;
 
 #define IS_ENCODER
 #include <stdlib.h>
+#include "bits.h"
+/* GH #1710: the largest growth dwg_encode asked for */
+static size_t max_alloc_size;
+#define bit_chain_alloc_size(dat, size)                                       \
+  (max_alloc_size = MAX (max_alloc_size, (size_t)(size)),                    \
+   bit_chain_alloc_size (dat, size))
 // #include "common.h"
 // CLANG_DIAG_IGNORE (-Wpragma-pack)
 #include "encode.c"
@@ -1764,6 +1770,7 @@ r2004_encode (const Bit_Chain *file, const Dwg_Version_Type version,
   out->from_version = dwg.header.from_version;
   out->codepage = dwg.header.codepage;
   out->opts = dwg.opts;
+  max_alloc_size = 0;
   error = dwg_encode (&dwg, out);
   *num_objects = dwg.num_objects; // a downconversion may add some
   out->size = out->byte;
@@ -1830,6 +1837,9 @@ r2004_container_test (void)
           free (out.chain);
           continue;
         }
+      if (max_alloc_size > 4 * out.size) // the pages, not the rest per page
+        fail ("r2004 container: %s as %s: reserved %" PRIuSIZE, enc[i].name,
+              dwg_version_type (enc[i].version), max_alloc_size);
       if (r2004_container_check (&out, 1, msg, sizeof (msg)))
         fail ("r2004 container: %s as %s: %s", enc[i].name,
               dwg_version_type (enc[i].version), msg);
