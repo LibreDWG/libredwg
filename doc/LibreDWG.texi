@@ -1578,6 +1578,14 @@ The DWG files are created without @code{-o} in the current directory
 and not overwritten, unless the option @code{--overwrite} or @code{-y}
 is given. The output file is handled as with @code{dwg2dxf}.
 
+The DXF has no wireframe data of the ACIS entities (3DSOLID, REGION, BODY
+and the surfaces). As AutoCAD stores it in the DWG, it is generated from
+their ACIS data: the isolines of the plane (surfaces only), cone, cylinder,
+sphere and torus faces, by the header variable ISOLINES, or the
+u_isolines and v_isolines of a surface. The isolines of B-spline faces
+are not generated. The same applies to the ACIS entities of the add API,
+or with @code{dwg_acis_wireframe()} to any ACIS entity.
+
 AutoCAD @registeredsymbol{} may fail to import it or comes up with a RECOVERY dialog.
 
 @item @file{dwgrewrite}

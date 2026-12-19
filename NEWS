@@ -8,6 +8,16 @@ Security fixes:
   *
 
 Major features:
+  * The DXF import and the add API generate the wireframe data of the ACIS
+    entities (3DSOLID, REGION, BODY and the surfaces), which the DXF has
+    not: the isolines of their faces, as AutoCAD writes them into the DWG
+    (new src/acis.c, partly ported from dxf-acis). Lines, circles and arcs
+    on planes (surfaces only), cones, cylinders, spheres and tori; not the
+    curves of B-spline surfaces (wire type 4). New APIs
+    dwg_acis_wireframe() and dwg_acis_wireframe_fixup().
+  * The SAB magics "ASM BinaryFile4" and "ASM BinaryFile" (optionally
+    NUL-terminated) are accepted as "ACIS BinaryFile", in the SAT
+    conversion, DXF and JSON. New API dwg_sab_magic_len().
   * unstable -> stable, with DXF and JSON roundtrips of all their test
     DWGs: ACSH_EXTRUSION_CLASS, ASSOCACTION, DATATABLE,
     MENTALRAYRENDERSETTINGS, PERSUBENTMGR, RAPIDRTRENDERSETTINGS,
