@@ -994,10 +994,18 @@ free_3dsolid (Dwg_Object *restrict obj, Dwg_Entity_3DSOLID *restrict _obj)
   }                                                                           \
   ENCODER {                                                                   \
     /* A NULL handle is not written, the 3.0.0 of a DXF 350 0 also not since \
-       r2013 (as AutoCAD r2013+ REGIONs). AutoCAD r2007 writes the 3.0.0. */ \
-    if (FIELD_VALUE (history_id) && !FIELD_VALUE (history_id)->absolute_ref   \
-        && (!FIELD_VALUE (history_id)->handleref.code                         \
-            || dat->version >= R_2013b))                                      \
+       r2013 (as AutoCAD r2013+ REGIONs). AutoCAD r2007 writes the 3.0.0.    \
+       A r2007+ 3DSOLID always has it, ODA fails without, also from a        \
+       pre-r2007 source. */                                                  \
+    if (obj->fixedtype == DWG_TYPE__3DSOLID)                                  \
+      {                                                                       \
+        if (!FIELD_VALUE (history_id) && dat->version >= R_2007)              \
+          FIELD_VALUE (history_id) = dwg_add_handleref (dwg, 3, 0, NULL);     \
+      }                                                                       \
+    else if (FIELD_VALUE (history_id)                                         \
+             && !FIELD_VALUE (history_id)->absolute_ref                       \
+             && (!FIELD_VALUE (history_id)->handleref.code                    \
+                 || dat->version >= R_2013b))                                 \
       {                                                                       \
         /* a decoded NULL handle belongs to the entity */                     \
         if (!FIELD_VALUE (history_id)->handleref.is_global)                   \
