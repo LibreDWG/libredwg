@@ -1165,6 +1165,16 @@ bit_TV_to_utf8_tests (void)
     free (p);
   free (src_kor);
 
+  // \x8e is undefined in CP1255: iconv fails, the table fallback keeps it
+  // as U+008E. \x85 is U+2026, 3 bytes in UTF-8: the result must not be
+  // truncated at the 1.5x estimate.
+  p = bit_TV_to_utf8 ("\x8e\x85\x85\x85\x85", CP_ANSI_1255);
+  if (strEQc (p, "\xc2\x8e\xe2\x80\xa6\xe2\x80\xa6\xe2\x80\xa6\xe2\x80\xa6"))
+    ok ("bit_TV_to_utf8_tests CP_ANSI_1255");
+  else
+    fail ("bit_TV_to_utf8 %s CP_ANSI_1255 (len=%" PRIuSIZE ")", p, strlen (p));
+  free (p);
+
   p = bit_TV_to_utf8 ("\x83\x82\x83\x6d", CP_ANSI_932);
   // echo "モノ" | od -t x1
   if (strEQc (p, "モノ") || strEQc (p, "\xe3\x83\xa2\xe3\x83\x8e"))
