@@ -30,6 +30,37 @@
 #include "bits.h"
 #include "acis.h"
 
+/* The length of the SAB magic */
+EXPORT size_t
+dwg_sab_magic_len (const unsigned char *restrict data, size_t size,
+                   int *restrict is_asm)
+{
+  static const struct
+  {
+    const char *s;
+    size_t len;
+    int is_asm;
+  } magics[] = { { "ACIS BinaryFile", 15, 0 },
+                 { "ASM BinaryFile4", 15, 1 },
+                 { "ASM BinaryFile", 14, 1 } };
+  if (is_asm)
+    *is_asm = 0;
+  if (!data)
+    return 0;
+  for (int i = 0; i < ARRAY_SIZE (magics); i++)
+    {
+      const size_t len = magics[i].len;
+      if (size >= len && !memcmp (data, magics[i].s, len))
+        {
+          if (is_asm)
+            *is_asm = magics[i].is_asm;
+          // an optional NUL after the magic
+          return (size > len && data[len] == '\0') ? len + 1 : len;
+        }
+    }
+  return 0;
+}
+
 size_t
 dwg_acis_date (char *date, size_t size)
 {
@@ -809,7 +840,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   Bit_Chain src = { 0 };
   unsigned int i = 0, num_blocks = 2;
   BITCODE_RC c;
-  char *p = (char *)&_obj->acis_data[15];
+  size_t magic;
   // char *end, *dest, *enddest;
   int64_t size;
   BITCODE_RL version, num_records, num_entities, has_history;
@@ -845,8 +876,8 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
     _obj->sab_size = _obj->block_size[0];
   // end = &p[_obj->sab_size];
 
-  if (!_obj->acis_data || _obj->sab_size < sizeof ("ACIS BinaryFile") - 1
-      || memcmp (_obj->acis_data, "ACIS BinaryFile", 15))
+  magic = dwg_sab_magic_len (_obj->acis_data, _obj->sab_size, NULL);
+  if (!magic)
     {
       LOG_ERROR ("acis_data is not a SAB 2 'ACIS BinaryFile'");
       _obj->num_blocks = 0;
@@ -856,8 +887,8 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   // dest = &_obj->encr_sat_data[0][0];
   // enddest = &dest[size];
   bit_chain_alloc (&dest);
-  src.chain = &_obj->acis_data[15];
-  src.size = _obj->sab_size - 15;
+  src.chain = &_obj->acis_data[magic];
+  src.size = _obj->sab_size - magic;
 
 // header only
 #  define SAB_RD(key)                                                         \

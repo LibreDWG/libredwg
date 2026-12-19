@@ -2236,11 +2236,15 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 strncat (s, (char *)&dat->chain[t->start], l);
               else
                 {
-                  // 15 is the length of the first line: "ACIS BinaryFile"
+                  // the first line is the SAB magic, as "ACIS BinaryFile"
                   const unsigned blen = l / 2;
+                  const int mlen = len - l;
                   unsigned read;
                   char *pos = (char *)&dat->chain[t->start];
-                  if ((len - l) != 15 || size != 2)
+                  if (size != 2 || mlen <= 0
+                      || dwg_sab_magic_len ((const unsigned char *)s,
+                                            (size_t)mlen, NULL)
+                             != (size_t)mlen)
                     {
                       LOG_ERROR (
                           "Invalid %s ACIS %u json format. len %d, size %d",
@@ -2255,12 +2259,12 @@ json_acis_data (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                       free (s);
                       return DWG_ERR_INVALIDTYPE;
                     }
-                  if ((read = (unsigned)in_hex2bin ((unsigned char *)&s[15],
+                  if ((read = (unsigned)in_hex2bin ((unsigned char *)&s[mlen],
                                                     pos, blen))
                       != blen)
                     LOG_ERROR ("in_hex2bin with key %s at pos %u of %u",
                                "acis_data", read, blen);
-                  len = 15 + blen;
+                  len = mlen + (int)blen;
                 }
             }
         }

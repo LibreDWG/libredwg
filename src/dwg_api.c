@@ -35594,8 +35594,7 @@ acis_region_sat (const Dwg_Entity_REGION *restrict region)
   if (region->version == 1)
     return strdup ((const char *)region->acis_data);
 #ifndef DISABLE_DXF
-  if (region->sab_size >= 15
-      && !memcmp (region->acis_data, "ACIS BinaryFile", 15))
+  if (dwg_sab_magic_len (region->acis_data, region->sab_size, NULL))
     {
       Dwg_Entity_3DSOLID tmp;
       char *sat = NULL;

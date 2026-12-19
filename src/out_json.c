@@ -1655,12 +1655,16 @@ json_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               FIRSTPREFIX VALUE_TEXT (s);
             }
         }
-      // version 2, SAB. split into two lines for easier identification
-      else if (_obj->sab_size >= 15)
+      // version 2, SAB. split into two lines for easier identification:
+      // the magic without a NUL, and the rest
+      else if (dwg_sab_magic_len (_obj->acis_data, _obj->sab_size, NULL))
         {
-          FIRSTPREFIX fprintf (dat->fh, "\"%.*s\"", 15, _obj->acis_data);
-          FIRSTPREFIX VALUE_BINARY (&_obj->acis_data[15], _obj->sab_size - 15,
-                                    1);
+          const size_t len = strnlen (
+              (const char *)_obj->acis_data,
+              dwg_sab_magic_len (_obj->acis_data, _obj->sab_size, NULL));
+          FIRSTPREFIX fprintf (dat->fh, "\"%.*s\"", (int)len, _obj->acis_data);
+          FIRSTPREFIX VALUE_BINARY (&_obj->acis_data[len],
+                                    (_obj->sab_size - len), 1);
         }
       ENDARRAY;
       if (_obj->encr_sat_data) // dxfin/out may create this for SAB

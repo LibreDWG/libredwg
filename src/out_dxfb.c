@@ -1778,11 +1778,13 @@ dxfb_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
 
   if (dwg_obj_get_sab (obj, NULL, NULL))
     {
+      int is_asm;
       // since r2013 the SAB data is in the ACDSDATA section, with this handle
       if (dat->version >= R_2013)
         return error;
       // the ASM SAB cannot be converted to the SAT of the older versions
-      if (_obj->sab_size >= 4 && !memcmp (_obj->acis_data, "ASM ", 4))
+      if (dwg_sab_magic_len (_obj->acis_data, _obj->sab_size, &is_asm)
+          && is_asm)
         {
           LOG_WARN ("%s.acis_data not written, the ASM SAB cannot be "
                     "converted to SAT",

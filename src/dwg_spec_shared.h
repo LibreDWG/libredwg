@@ -564,6 +564,8 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
   BITCODE_BL num_blocks = FIELD_VALUE (num_blocks);
   int acis_data_idx = 0;
   int error = 0;
+  int is_asm = 0;
+  size_t sab_magic;
 
   // no leading ACIS empty bit since R2013 (see decode_3dsolid): the SAB body
   // is in the AcDs section (has_ds_data), written by encode_acds from the
@@ -587,14 +589,14 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
   // The SAB is not readable before r2004. Convert the ACIS SAB to the SAT v1,
   // as the DXF export does. The ASM SAB of r2013+ cannot be converted, and is
   // not readable by the older versions.
-  if (!FIELD_VALUE (acis_empty) && FIELD_VALUE (version) > 1
-      && FIELD_VALUE (acis_data) && FIELD_VALUE (sab_size) >= 15
-      && (dat->version < R_2004
-          || !memcmp (FIELD_VALUE (acis_data), "ASM ", 4)))
+  sab_magic = (!FIELD_VALUE (acis_empty) && FIELD_VALUE (version) > 1)
+                  ? dwg_sab_magic_len (FIELD_VALUE (acis_data),
+                                       FIELD_VALUE (sab_size), &is_asm)
+                  : 0;
+  if (sab_magic && (dat->version < R_2004 || is_asm))
     {
 #  ifndef DISABLE_DXF
-      if (dat->version < R_2004
-          && !memcmp (FIELD_VALUE (acis_data), "ACIS BinaryFile", 15)
+      if (dat->version < R_2004 && !is_asm
           && !dwg_convert_SAB_to_SAT1 ((Dwg_Entity_3DSOLID *)_obj)
           && FIELD_VALUE (num_blocks) && FIELD_VALUE (encr_sat_data)
           && FIELD_VALUE (block_size))
@@ -729,12 +731,15 @@ encode_3dsolid (Bit_Chain *dat, Bit_Chain *hdl_dat, Dwg_Object *restrict obj,
         {
           if (_obj->acis_data && _obj->sab_size)
             {
+              const int magic = (int)dwg_sab_magic_len (_obj->acis_data,
+                                                        _obj->sab_size, NULL);
               LOG_TRACE ("acis_data [TF %u 1]:\n%.*s\n",
-                         (unsigned)FIELD_VALUE (sab_size), 15,
+                         (unsigned)FIELD_VALUE (sab_size), magic,
                          FIELD_VALUE (acis_data));
               // Binary SAB, unencrypted
               bit_write_TF (dat, _obj->acis_data, _obj->sab_size);
-              LOG_TRACE_TF (&_obj->acis_data[15], (int)(_obj->sab_size - 15));
+              LOG_TRACE_TF (&_obj->acis_data[magic],
+                            (int)(_obj->sab_size - (BITCODE_BL)magic));
             }
         }
     }
