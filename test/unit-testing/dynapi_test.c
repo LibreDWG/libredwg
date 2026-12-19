@@ -53727,6 +53727,14 @@ static int test_CENTERLINEACTIONBODY (const Dwg_Object *obj)
     centerlineactionbody->class_version--;
   }
   {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (centerlineactionbody, "CENTERLINEACTIONBODY", "pab", &pab, NULL)
+        && !memcmp (&pab, &centerlineactionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("CENTERLINEACTIONBODY.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (centerlineactionbody, "CENTERLINEACTIONBODY", "parent", &parent, NULL)
         && !memcmp (&parent, &centerlineactionbody->parent, sizeof (struct _dwg_object_object*)))
@@ -53783,6 +53791,14 @@ static int test_CENTERMARKACTIONBODY (const Dwg_Object *obj)
     centermarkactionbody->class_version--;
   }
   {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (centermarkactionbody, "CENTERMARKACTIONBODY", "pab", &pab, NULL)
+        && !memcmp (&pab, &centermarkactionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("CENTERMARKACTIONBODY.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (centermarkactionbody, "CENTERMARKACTIONBODY", "parent", &parent, NULL)
         && !memcmp (&parent, &centermarkactionbody->parent, sizeof (struct _dwg_object_object*)))
@@ -53837,6 +53853,14 @@ static int test_CENTERMARKPATTERNACTIONBODY (const Dwg_Object *obj)
     else
       fail ("CENTERMARKPATTERNACTIONBODY.class_version [BS] set+1 %hu != %hu", centermarkpatternactionbody->class_version, class_version);
     centermarkpatternactionbody->class_version--;
+  }
+  {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (centermarkpatternactionbody, "CENTERMARKPATTERNACTIONBODY", "pab", &pab, NULL)
+        && !memcmp (&pab, &centermarkpatternactionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("CENTERMARKPATTERNACTIONBODY.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
   }
   {
     struct _dwg_object_object* parent;
@@ -56932,6 +56956,14 @@ static int test_EDGEEXTENSIONACTIONBODY (const Dwg_Object *obj)
     else
       fail ("EDGEEXTENSIONACTIONBODY.class_version [BS] set+1 %hu != %hu", edgeextensionactionbody->class_version, class_version);
     edgeextensionactionbody->class_version--;
+  }
+  {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (edgeextensionactionbody, "EDGEEXTENSIONACTIONBODY", "pab", &pab, NULL)
+        && !memcmp (&pab, &edgeextensionactionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("EDGEEXTENSIONACTIONBODY.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
   }
   {
     struct _dwg_object_object* parent;
@@ -68351,6 +68383,14 @@ static int test_SMARTCENTERACTIONBODY (const Dwg_Object *obj)
     smartcenteractionbody->class_version--;
   }
   {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "pab", &pab, NULL)
+        && !memcmp (&pab, &smartcenteractionbody->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("SMARTCENTERACTIONBODY.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (smartcenteractionbody, "SMARTCENTERACTIONBODY", "parent", &parent, NULL)
         && !memcmp (&parent, &smartcenteractionbody->parent, sizeof (struct _dwg_object_object*)))
@@ -68405,6 +68445,14 @@ static int test_SMARTCENTERACTIONBODYBASE (const Dwg_Object *obj)
     else
       fail ("SMARTCENTERACTIONBODYBASE.class_version [BS] set+1 %hu != %hu", smartcenteractionbodybase->class_version, class_version);
     smartcenteractionbodybase->class_version--;
+  }
+  {
+    Dwg_ASSOCPARAMBASEDACTIONBODY pab;
+    if (dwg_dynapi_entity_value (smartcenteractionbodybase, "SMARTCENTERACTIONBODYBASE", "pab", &pab, NULL)
+        && !memcmp (&pab, &smartcenteractionbodybase->pab, sizeof (Dwg_ASSOCPARAMBASEDACTIONBODY)))
+        pass ();
+    else
+        fail ("SMARTCENTERACTIONBODYBASE.pab [Dwg_ASSOCPARAMBASEDACTIONBODY]");
   }
   {
     struct _dwg_object_object* parent;
