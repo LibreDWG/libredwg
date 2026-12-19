@@ -4222,6 +4222,84 @@ test_utf16_layer_ref (void)
   return numfailed ();
 }
 
+/* A value over 250 bytes is split into group 3 chunks only in a MTEXT.
+   Since r2007 the TEXT, ATTRIB and ATTDEF value is one group 1 line, as
+   AutoCAD writes it: the readers dropped the group 3 chunks before the
+   final group 1 there (GH #1731). */
+static int
+test_dxf_long_text (void)
+{
+  const int lvl = loglevel;
+  const dwg_point_3d pt = { 0.0, 0.0, 0.0 };
+  Dwg_Data *dwg = dwg_new_Document (R_2018, 0, 0);
+  Dwg_Object *mspace = dwg ? dwg_model_space_object (dwg) : NULL;
+  Dwg_Object_BLOCK_HEADER *hdr
+      = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
+  Bit_Chain dat = { 0 };
+  char value[481], code[16], line[1024], mtext[1024] = "";
+  int error, type = 0, text1 = 0, text3 = 0, mtext3 = 0;
+  FILE *fh = tmpfile ();
+
+  failed = 0;
+  /* 240 times U+05D0, 480 bytes of UTF-8 */
+  for (int i = 0; i < 480; i += 2)
+    memcpy (&value[i], "\xd7\x90", 2);
+  value[480] = '\0';
+  if (!hdr || !fh || !dwg_add_TEXT (hdr, value, &pt, 1.0)
+      || !dwg_add_MTEXT (hdr, &pt, 10.0, value))
+    {
+      fail ("dxf_long_text: cannot create drawing or file");
+      if (dwg)
+        {
+          dwg_free (dwg);
+          free (dwg);
+        }
+      if (fh)
+        fclose (fh);
+      return 1;
+    }
+  dat.fh = fh;
+  dat.from_version = dwg->header.from_version;
+  dat.version = dwg->header.version;
+  dat.codepage = dwg->header.codepage;
+  dat.opts = dwg->opts;
+  error = dwg_write_dxf (&dat, dwg);
+  dwg_free (dwg);
+  free (dwg);
+  loglevel = lvl;
+  if (error >= DWG_ERR_CRITICAL)
+    fail ("dxf_long_text: dwg_write_dxf 0x%x", error);
+  rewind (fh);
+  while (fgets (code, sizeof (code), fh) && fgets (line, sizeof (line), fh))
+    {
+      const int c = atoi (code);
+      line[strcspn (line, "\r\n")] = '\0';
+      if (c == 0)
+        type = !strcmp (line, "TEXT") ? 1 : !strcmp (line, "MTEXT") ? 2 : 0;
+      else if (type == 1 && c == 1 && !strcmp (line, value))
+        text1++;
+      else if (type == 1 && c == 3)
+        text3++;
+      else if (type == 2 && (c == 1 || c == 3)
+               && strlen (mtext) + strlen (line) < sizeof (mtext))
+        {
+          strcat (mtext, line);
+          if (c == 3)
+            mtext3++;
+        }
+    }
+  fclose (fh);
+  if (text1 != 1 || text3)
+    fail ("dxf_long_text: TEXT %d whole group 1, %d group 3, expected 1, 0",
+          text1, text3);
+  if (!mtext3 || strcmp (mtext, value))
+    fail ("dxf_long_text: MTEXT %d group 3 chunks, joined %s", mtext3,
+          strcmp (mtext, value) ? "differ" : "match");
+  if (!numfailed ())
+    ok ("dxf_long_text: TEXT over 250 bytes in one group 1");
+  return numfailed ();
+}
+
 /* The object_ref vector is reserved from HANDSEED, and grows by whole
    REFS_PER_REALLOC chunks. A HANDSEED which is no multiple of it left no room
    for the refs after it (GH #1526, found with ASAN). */
@@ -11146,6 +11224,7 @@ main (int argc, char *argv[])
   error += test_preR13_dxf_optional_fields ();
   error += test_preR13_dxf_tables ();
   error += test_utf16_layer_ref ();
+  error += test_dxf_long_text ();
   error += test_write_solid_trace_elevation ();
   error += test_dxf_write_file ();
   error += test_incomplete_block_header ();
