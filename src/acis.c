@@ -3643,6 +3643,8 @@ typedef struct _acis_face_uv
   unsigned num_segs;
   int seam; /* an edge used twice */
   int uper, vper;
+  double bmin[3], bmax[3]; /* the model box of the boundary */
+  int has_box;
 } Acis_Face_Uv;
 
 static double
@@ -3774,6 +3776,13 @@ acis_face_uv (const Acis_Model *m, unsigned face, const Acis_Surf *s,
       for (unsigned i = 0; i < n; i++)
         {
           double u, v;
+          for (int k = 0; k < 3; k++)
+            {
+              const double c = pts[i * 3 + k];
+              f->bmin[k] = f->has_box ? fmin (f->bmin[k], c) : c;
+              f->bmax[k] = f->has_box ? fmax (f->bmax[k], c) : c;
+            }
+          f->has_box = 1;
           surf_par (s, &pts[i * 3], &u, &v);
           ul->p[i].sing = surf_singular (s, &pts[i * 3], v);
           if (s->uper && have_u && !ul->p[i].sing)
@@ -4081,10 +4090,13 @@ wire_add (Wire_List *wl, int type, int marker, BITCODE_BL color,
 /* The isoline positions in [a, b]: on a face closed in a periodic
    direction n at the period / n multiples, else m within the box, with m
    scaled by the span of a periodic direction. At a sphere without
-   boundary n - 1 between the poles. */
+   boundary n - 1 between the poles.
+   old 1, ASM 2009-2018 around the axis of a partial face: the period / n
+   multiples within [a, b], if it spans one, else n at span / n steps from
+   a on. old 2, along the tube of a partial torus: n / 2 at their steps. */
 static unsigned
 iso_params (int n, double a, double b, int closed, double period, int singular,
-            int scaled, double *out)
+            int scaled, int old, double *out)
 {
   unsigned m, k = 0;
   const double span = b - a;
@@ -4092,6 +4104,28 @@ iso_params (int n, double a, double b, int closed, double period, int singular,
     return 0;
   if (n > 256)
     n = 256;
+  if (old == 1 && scaled && !closed && !singular)
+    {
+      const double step = period / n;
+      if (span >= step - 1e-9)
+        {
+          const double k0 = ceil ((a - 1e-9) / step),
+                       k1 = floor ((b + 1e-9) / step);
+          for (int i = (int)k0; i <= (int)k1 && k < 256; i++)
+            out[k++] = i * step;
+          return k;
+        }
+      for (int i = 1; i <= n; i++)
+        out[k++] = a + span * i / n;
+      return k;
+    }
+  if (old == 2 && scaled && !closed && !singular)
+    {
+      const int h = n / 2 > 0 ? n / 2 : 1;
+      for (int i = 1; i <= h; i++)
+        out[k++] = a + span * i / h;
+      return k;
+    }
   if (closed)
     {
       for (int i = 1; i <= n; i++)
@@ -4265,7 +4299,7 @@ iso_emit (Wire_List *wl, const Acis_Surf *s, int axis, double c,
 static int
 acis_face_isolines (const Acis_Model *m, unsigned face, int marker,
                     BITCODE_BL color, int nu, int nv, int is_surface,
-                    const Acis_Body_Xform *x, Wire_List *wl)
+                    int old_asm, const Acis_Body_Xform *x, Wire_List *wl)
 {
   const Acis_Record *fr = &m->recs[face];
   Acis_Surf s;
@@ -4360,10 +4394,30 @@ acis_face_isolines (const Acis_Model *m, unsigned face, int marker,
       if (face_inside (&fc, up, M_PI / 2 - 1e-9))
         vb = M_PI / 2;
     }
-  nus = iso_params (nu, ua, ub, uclosed, s.uper ? TWO_PI : ub - ua, 0, s.uper,
-                    us);
-  nvs = iso_params (nv, va, vb, vclosed, s.vper ? TWO_PI : vb - va, vsing,
-                    s.vper, vs);
+  {
+    if (old_asm && f.has_box && s.uper && !uclosed)
+      {
+        // ASM 2009-2018: the angle around the axis of a partial face spans
+        // the corners of its model box
+        const double um = (ua + ub) / 2;
+        for (int c = 0; c < 8; c++)
+          {
+            const double p[3] = { c & 1 ? f.bmax[0] : f.bmin[0],
+                                  c & 2 ? f.bmax[1] : f.bmin[1],
+                                  c & 4 ? f.bmax[2] : f.bmin[2] };
+            double u, v;
+            surf_par (&s, p, &u, &v);
+            u = um + wrap_pi (u - um);
+            ua = fmin (ua, u);
+            ub = fmax (ub, u);
+          }
+      }
+    nus = iso_params (nu, ua, ub, uclosed, s.uper ? TWO_PI : ub - ua, 0,
+                      s.uper, old_asm ? 1 : 0, us);
+    nvs = iso_params (nv, va, vb, vclosed, s.vper ? TWO_PI : vb - va, vsing,
+                      s.vper, old_asm ? (s.type == SURF_TORUS ? 2 : 1) : 0,
+                      vs);
+  }
   // the circles of a cone only on surfaces, AutoCAD writes no isolines
   // along the axis of a solid. An elliptic one is a curve (type 4) in the
   // SAB: not written.
@@ -4438,10 +4492,11 @@ acis_face_color (const Acis_Model *m, unsigned face, BITCODE_BL dflt)
   return dflt;
 }
 
-/* All isolines of the model. nu/nv: the number of isolines in u and v. */
+/* All isolines of the model. nu/nv: the number of isolines in u and v.
+   old_asm: spaced as ASM 2009-2018 (21000-22299) on partial faces */
 static int
 acis_model_isolines (const Acis_Model *m, int nu, int nv, int is_surface,
-                     BITCODE_BL color, Wire_List *wl)
+                     int old_asm, BITCODE_BL color, Wire_List *wl)
 {
   Acis_List bodies = { NULL, 0, 0 };
   int marker = 0, error = 0;
@@ -4455,7 +4510,7 @@ acis_model_isolines (const Acis_Model *m, int nu, int nv, int is_surface,
       for (unsigned f = 0; f < faces.n && !error; f++)
         error = acis_face_isolines (m, faces.a[f], --marker,
                                     acis_face_color (m, faces.a[f], color), nu,
-                                    nv, is_surface, &x, wl);
+                                    nv, is_surface, old_asm, &x, wl);
       free (faces.a);
     }
   free (bodies.a);
@@ -4517,7 +4572,7 @@ dwg_acis_wireframe (Dwg_Object *restrict obj)
   Acis_Model m;
   Wire_List wl;
   size_t size;
-  int nu, nv, is_surface, error;
+  int nu, nv, is_surface, old_asm, error;
   BITCODE_BL color;
   if (!obj || obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity
       || !dwg_obj_is_3dsolid (obj) || !obj->tio.entity->tio._3DSOLID)
@@ -4547,8 +4602,14 @@ dwg_acis_wireframe (Dwg_Object *restrict obj)
         }
     }
   color = obj->tio.entity->color.index;
+  // ASM 2009-2018 spaces the isolines of partial faces differently, but
+  // not in r2004 drawings
+  old_asm = m.version >= 21000 && m.version < 22300
+            && !(dwg
+                 && (dwg->header.version == R_2004
+                     || dwg->header.from_version == R_2004));
   memset (&wl, 0, sizeof (wl));
-  error = acis_model_isolines (&m, nu, nv, is_surface, color, &wl);
+  error = acis_model_isolines (&m, nu, nv, is_surface, old_asm, color, &wl);
   acis_model_free (&m);
   if (error)
     {

@@ -286,6 +286,97 @@ plate_sat (double w, double h, unsigned n, const double *x, double r)
   return s;
 }
 
+/* The number of wires of the face, of the type, with all points at the
+   coordinate c (0 x, 2 z) = val, and if c2 >= 0 also c2 = val2 */
+static unsigned
+count_at (const Dwg_Entity_3DSOLID *s, int marker, int type, int c, double val,
+          int c2, double val2)
+{
+  unsigned n = 0;
+  for (BITCODE_BL i = 0; i < s->num_wires; i++)
+    {
+      const Dwg_3DSOLID_wire *w = &s->wires[i];
+      int at = w->selection_marker == marker && w->type == type;
+      for (BITCODE_BL k = 0; k < w->num_points && at; k++)
+        {
+          const BITCODE_3BD *p = &w->points[k];
+          at = fabs ((c ? p->z : p->x) - val) < 1e-6
+               && (c2 < 0 || fabs ((c2 ? p->z : p->x) - val2) < 1e-6);
+        }
+      n += at;
+    }
+  return n;
+}
+
+/* ASM 2009-2018 isolines of partial faces, regenerated, at the positions
+   of AutoCAD's wires in test/test-data/2007/ATMOS-DC22S.dwg (ASM 21200) */
+static void
+test_old_asm (void)
+{
+  const char *srcdir = getenv ("top_srcdir");
+  char path[1024];
+  Dwg_Data dwg;
+  // 3DSOLID b2, face -5: a cylinder of 49.6 degree around y, its lines
+  // at x z
+  static const double cyl[3][2]
+      = { { 1332.9781485582118, 1179.2895408522081 },
+          { 1331.8836874603676, 1179.5002323059064 },
+          { 1330.7697450625699, 1179.4632415267217 } };
+  unsigned found = 0;
+  if (!srcdir)
+    srcdir = "../..";
+  snprintf (path, sizeof (path), "%s/test/test-data/2007/ATMOS-DC22S.dwg",
+            srcdir);
+  memset (&dwg, 0, sizeof (dwg));
+  if (dwg_read_file (path, &dwg) >= DWG_ERR_CRITICAL)
+    {
+      ok ("old ASM isolines skipped, no %s", path);
+      return;
+    }
+  for (BITCODE_BL i = 0; i < dwg.num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg.object[i];
+      const Dwg_Entity_3DSOLID *s;
+      if (obj->fixedtype != DWG_TYPE__3DSOLID
+          || (obj->handle.value != 0xb2 && obj->handle.value != 0x518))
+        continue;
+      found++;
+      s = obj->tio.entity->tio._3DSOLID;
+      if (dwg_acis_wireframe (obj))
+        {
+          fail ("old ASM %s %lX: no wireframe", obj->name,
+                (unsigned long)obj->handle.value);
+          continue;
+        }
+      if (obj->handle.value == 0xb2)
+        {
+          // less than 360 / ISOLINES: the span / 4 steps of the box
+          unsigned n = 0, all = 0;
+          for (int k = 0; k < 3; k++)
+            n += count_at (s, -5, 1, 0, cyl[k][0], 2, cyl[k][1]);
+          for (BITCODE_BL k = 0; k < s->num_wires; k++)
+            all += s->wires[k].selection_marker == -5;
+          if (n == 3 && all == 3)
+            ok ("old ASM partial cylinder: 3 lines as AutoCAD");
+          else
+            fail ("old ASM partial cylinder: %u of %u lines as AutoCAD", n,
+                  all);
+        }
+      else
+        {
+          // 3DSOLID 518, face -2: a quarter torus tube around x, its circle
+          // at 45 degree at x = 780.069
+          if (count_at (s, -2, 2, 0, 780.06922273089378, -1, 0.0) == 1)
+            ok ("old ASM torus tube: the circle as AutoCAD");
+          else
+            fail ("old ASM torus tube: no circle at x = 780.069");
+        }
+    }
+  if (found != 2)
+    fail ("old ASM: %u of 2 3DSOLIDs found", found);
+  dwg_free (&dwg);
+}
+
 /* The face triangulation, by 64 segments of a circle */
 static void
 test_tessellate (Dwg_Object_BLOCK_HEADER *hdr)
@@ -463,6 +554,7 @@ main (int argc, char *argv[])
 
   test_sab (dwg, hdr);
   test_tessellate (hdr);
+  test_old_asm ();
 
   // DXF import: the DXF has no wires, they are generated
   {
