@@ -29250,19 +29250,29 @@ static int test_ACMECOMMANDHISTORY (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS class_version;
-    if (dwg_dynapi_entity_value (acmecommandhistory, "ACMECOMMANDHISTORY", "class_version", &class_version, NULL)
-        && class_version == acmecommandhistory->class_version)
+    Dwg_ACMECOMMANDHISTORY_Command* commands;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acmecommandhistory, "ACMECOMMANDHISTORY", "num_commands", &count, NULL)
+        && dwg_dynapi_entity_value (acmecommandhistory, "ACMECOMMANDHISTORY", "commands", &commands, NULL)
+        && commands == acmecommandhistory->commands)
       pass ();
     else
-      fail ("ACMECOMMANDHISTORY.class_version [BS] %hu != %hu", acmecommandhistory->class_version, class_version);
-    class_version++;
-    if (dwg_dynapi_entity_set_value (acmecommandhistory, "ACMECOMMANDHISTORY", "class_version", &class_version, 0)
-        && class_version == acmecommandhistory->class_version)
+      fail ("ACMECOMMANDHISTORY.commands [Dwg_ACMECOMMANDHISTORY_Command*] * %u num_commands", count);
+  }
+  {
+    BITCODE_BL num_commands;
+    if (dwg_dynapi_entity_value (acmecommandhistory, "ACMECOMMANDHISTORY", "num_commands", &num_commands, NULL)
+        && num_commands == acmecommandhistory->num_commands)
       pass ();
     else
-      fail ("ACMECOMMANDHISTORY.class_version [BS] set+1 %hu != %hu", acmecommandhistory->class_version, class_version);
-    acmecommandhistory->class_version--;
+      fail ("ACMECOMMANDHISTORY.num_commands [BL] %u != %u", acmecommandhistory->num_commands, num_commands);
+    num_commands++;
+    if (dwg_dynapi_entity_set_value (acmecommandhistory, "ACMECOMMANDHISTORY", "num_commands", &num_commands, 0)
+        && num_commands == acmecommandhistory->num_commands)
+      pass ();
+    else
+      fail ("ACMECOMMANDHISTORY.num_commands [BL] set+1 %u != %u", acmecommandhistory->num_commands, num_commands);
+    acmecommandhistory->num_commands--;
   }
   {
     struct _dwg_object_object* parent;
@@ -29291,19 +29301,244 @@ static int test_ACMESCOPE (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS class_version;
-    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "class_version", &class_version, NULL)
-        && class_version == acmescope->class_version)
+    BITCODE_RC corrective_version;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "corrective_version", &corrective_version, NULL)
+        && corrective_version == acmescope->corrective_version)
       pass ();
     else
-      fail ("ACMESCOPE.class_version [BS] %hu != %hu", acmescope->class_version, class_version);
-    class_version++;
-    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "class_version", &class_version, 0)
-        && class_version == acmescope->class_version)
+      fail ("ACMESCOPE.corrective_version [RC] %u != %u", acmescope->corrective_version, corrective_version);
+    corrective_version++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "corrective_version", &corrective_version, 0)
+        && corrective_version == acmescope->corrective_version)
       pass ();
     else
-      fail ("ACMESCOPE.class_version [BS] set+1 %hu != %hu", acmescope->class_version, class_version);
-    acmescope->class_version--;
+      fail ("ACMESCOPE.corrective_version [RC] set+1 %u != %u", acmescope->corrective_version, corrective_version);
+    acmescope->corrective_version--;
+  }
+  {
+    BITCODE_RC major_version;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "major_version", &major_version, NULL)
+        && major_version == acmescope->major_version)
+      pass ();
+    else
+      fail ("ACMESCOPE.major_version [RC] %u != %u", acmescope->major_version, major_version);
+    major_version++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "major_version", &major_version, 0)
+        && major_version == acmescope->major_version)
+      pass ();
+    else
+      fail ("ACMESCOPE.major_version [RC] set+1 %u != %u", acmescope->major_version, major_version);
+    acmescope->major_version--;
+  }
+  {
+    BITCODE_RC minor_version;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "minor_version", &minor_version, NULL)
+        && minor_version == acmescope->minor_version)
+      pass ();
+    else
+      fail ("ACMESCOPE.minor_version [RC] %u != %u", acmescope->minor_version, minor_version);
+    minor_version++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "minor_version", &minor_version, 0)
+        && minor_version == acmescope->minor_version)
+      pass ();
+    else
+      fail ("ACMESCOPE.minor_version [RC] set+1 %u != %u", acmescope->minor_version, minor_version);
+    acmescope->minor_version--;
+  }
+  {
+    Dwg_ACMESCOPE_Ref* nodes;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_nodes", &count, NULL)
+        && dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "nodes", &nodes, NULL)
+        && nodes == acmescope->nodes)
+      pass ();
+    else
+      fail ("ACMESCOPE.nodes [Dwg_ACMESCOPE_Ref*] * %u num_nodes", count);
+  }
+  {
+    BITCODE_BL nodes_alloc;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "nodes_alloc", &nodes_alloc, NULL)
+        && nodes_alloc == acmescope->nodes_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.nodes_alloc [BL] %u != %u", acmescope->nodes_alloc, nodes_alloc);
+    nodes_alloc++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "nodes_alloc", &nodes_alloc, 0)
+        && nodes_alloc == acmescope->nodes_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.nodes_alloc [BL] set+1 %u != %u", acmescope->nodes_alloc, nodes_alloc);
+    acmescope->nodes_alloc--;
+  }
+  {
+    BITCODE_BL nodes_grow;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "nodes_grow", &nodes_grow, NULL)
+        && nodes_grow == acmescope->nodes_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.nodes_grow [BL] %u != %u", acmescope->nodes_grow, nodes_grow);
+    nodes_grow++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "nodes_grow", &nodes_grow, 0)
+        && nodes_grow == acmescope->nodes_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.nodes_grow [BL] set+1 %u != %u", acmescope->nodes_grow, nodes_grow);
+    acmescope->nodes_grow--;
+  }
+  {
+    BITCODE_BL num_nodes;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_nodes", &num_nodes, NULL)
+        && num_nodes == acmescope->num_nodes)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_nodes [BL] %u != %u", acmescope->num_nodes, num_nodes);
+    num_nodes++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "num_nodes", &num_nodes, 0)
+        && num_nodes == acmescope->num_nodes)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_nodes [BL] set+1 %u != %u", acmescope->num_nodes, num_nodes);
+    acmescope->num_nodes--;
+  }
+  {
+    BITCODE_BL num_owned2;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_owned2", &num_owned2, NULL)
+        && num_owned2 == acmescope->num_owned2)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_owned2 [BL] %u != %u", acmescope->num_owned2, num_owned2);
+    num_owned2++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "num_owned2", &num_owned2, 0)
+        && num_owned2 == acmescope->num_owned2)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_owned2 [BL] set+1 %u != %u", acmescope->num_owned2, num_owned2);
+    acmescope->num_owned2--;
+  }
+  {
+    BITCODE_BL num_owned5;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_owned5", &num_owned5, NULL)
+        && num_owned5 == acmescope->num_owned5)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_owned5 [BL] %u != %u", acmescope->num_owned5, num_owned5);
+    num_owned5++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "num_owned5", &num_owned5, 0)
+        && num_owned5 == acmescope->num_owned5)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_owned5 [BL] set+1 %u != %u", acmescope->num_owned5, num_owned5);
+    acmescope->num_owned5--;
+  }
+  {
+    BITCODE_BL num_refs3;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_refs3", &num_refs3, NULL)
+        && num_refs3 == acmescope->num_refs3)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_refs3 [BL] %u != %u", acmescope->num_refs3, num_refs3);
+    num_refs3++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "num_refs3", &num_refs3, 0)
+        && num_refs3 == acmescope->num_refs3)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_refs3 [BL] set+1 %u != %u", acmescope->num_refs3, num_refs3);
+    acmescope->num_refs3--;
+  }
+  {
+    BITCODE_BL num_refset;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_refset", &num_refset, NULL)
+        && num_refset == acmescope->num_refset)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_refset [BL] %u != %u", acmescope->num_refset, num_refset);
+    num_refset++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "num_refset", &num_refset, 0)
+        && num_refset == acmescope->num_refset)
+      pass ();
+    else
+      fail ("ACMESCOPE.num_refset [BL] set+1 %u != %u", acmescope->num_refset, num_refset);
+    acmescope->num_refset--;
+  }
+  {
+    Dwg_ACMESCOPE_Ref* owned2;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_owned2", &count, NULL)
+        && dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "owned2", &owned2, NULL)
+        && owned2 == acmescope->owned2)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned2 [Dwg_ACMESCOPE_Ref*] * %u num_owned2", count);
+  }
+  {
+    BITCODE_BL owned2_alloc;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "owned2_alloc", &owned2_alloc, NULL)
+        && owned2_alloc == acmescope->owned2_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned2_alloc [BL] %u != %u", acmescope->owned2_alloc, owned2_alloc);
+    owned2_alloc++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "owned2_alloc", &owned2_alloc, 0)
+        && owned2_alloc == acmescope->owned2_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned2_alloc [BL] set+1 %u != %u", acmescope->owned2_alloc, owned2_alloc);
+    acmescope->owned2_alloc--;
+  }
+  {
+    BITCODE_BL owned2_grow;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "owned2_grow", &owned2_grow, NULL)
+        && owned2_grow == acmescope->owned2_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned2_grow [BL] %u != %u", acmescope->owned2_grow, owned2_grow);
+    owned2_grow++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "owned2_grow", &owned2_grow, 0)
+        && owned2_grow == acmescope->owned2_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned2_grow [BL] set+1 %u != %u", acmescope->owned2_grow, owned2_grow);
+    acmescope->owned2_grow--;
+  }
+  {
+    Dwg_ACMESCOPE_Ref* owned5;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_owned5", &count, NULL)
+        && dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "owned5", &owned5, NULL)
+        && owned5 == acmescope->owned5)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned5 [Dwg_ACMESCOPE_Ref*] * %u num_owned5", count);
+  }
+  {
+    BITCODE_BL owned5_alloc;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "owned5_alloc", &owned5_alloc, NULL)
+        && owned5_alloc == acmescope->owned5_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned5_alloc [BL] %u != %u", acmescope->owned5_alloc, owned5_alloc);
+    owned5_alloc++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "owned5_alloc", &owned5_alloc, 0)
+        && owned5_alloc == acmescope->owned5_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned5_alloc [BL] set+1 %u != %u", acmescope->owned5_alloc, owned5_alloc);
+    acmescope->owned5_alloc--;
+  }
+  {
+    BITCODE_BL owned5_grow;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "owned5_grow", &owned5_grow, NULL)
+        && owned5_grow == acmescope->owned5_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned5_grow [BL] %u != %u", acmescope->owned5_grow, owned5_grow);
+    owned5_grow++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "owned5_grow", &owned5_grow, 0)
+        && owned5_grow == acmescope->owned5_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.owned5_grow [BL] set+1 %u != %u", acmescope->owned5_grow, owned5_grow);
+    acmescope->owned5_grow--;
   }
   {
     struct _dwg_object_object* parent;
@@ -29312,6 +29547,266 @@ static int test_ACMESCOPE (const Dwg_Object *obj)
         pass ();
     else
         fail ("ACMESCOPE.parent [struct _dwg_object_object*]");
+  }
+  {
+    Dwg_ACMESCOPE_Ref* refs3;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_refs3", &count, NULL)
+        && dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refs3", &refs3, NULL)
+        && refs3 == acmescope->refs3)
+      pass ();
+    else
+      fail ("ACMESCOPE.refs3 [Dwg_ACMESCOPE_Ref*] * %u num_refs3", count);
+  }
+  {
+    BITCODE_BL refs3_alloc;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refs3_alloc", &refs3_alloc, NULL)
+        && refs3_alloc == acmescope->refs3_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.refs3_alloc [BL] %u != %u", acmescope->refs3_alloc, refs3_alloc);
+    refs3_alloc++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "refs3_alloc", &refs3_alloc, 0)
+        && refs3_alloc == acmescope->refs3_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.refs3_alloc [BL] set+1 %u != %u", acmescope->refs3_alloc, refs3_alloc);
+    acmescope->refs3_alloc--;
+  }
+  {
+    BITCODE_BL refs3_grow;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refs3_grow", &refs3_grow, NULL)
+        && refs3_grow == acmescope->refs3_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.refs3_grow [BL] %u != %u", acmescope->refs3_grow, refs3_grow);
+    refs3_grow++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "refs3_grow", &refs3_grow, 0)
+        && refs3_grow == acmescope->refs3_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.refs3_grow [BL] set+1 %u != %u", acmescope->refs3_grow, refs3_grow);
+    acmescope->refs3_grow--;
+  }
+  {
+    Dwg_ACMESCOPE_Ref* refset;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "num_refset", &count, NULL)
+        && dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refset", &refset, NULL)
+        && refset == acmescope->refset)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset [Dwg_ACMESCOPE_Ref*] * %u num_refset", count);
+  }
+  {
+    BITCODE_BL refset_alloc;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refset_alloc", &refset_alloc, NULL)
+        && refset_alloc == acmescope->refset_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset_alloc [BL] %u != %u", acmescope->refset_alloc, refset_alloc);
+    refset_alloc++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "refset_alloc", &refset_alloc, 0)
+        && refset_alloc == acmescope->refset_alloc)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset_alloc [BL] set+1 %u != %u", acmescope->refset_alloc, refset_alloc);
+    acmescope->refset_alloc--;
+  }
+  {
+    BITCODE_BL refset_flag;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refset_flag", &refset_flag, NULL)
+        && refset_flag == acmescope->refset_flag)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset_flag [BL] %u != %u", acmescope->refset_flag, refset_flag);
+    refset_flag++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "refset_flag", &refset_flag, 0)
+        && refset_flag == acmescope->refset_flag)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset_flag [BL] set+1 %u != %u", acmescope->refset_flag, refset_flag);
+    acmescope->refset_flag--;
+  }
+  {
+    BITCODE_BL refset_grow;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "refset_grow", &refset_grow, NULL)
+        && refset_grow == acmescope->refset_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset_grow [BL] %u != %u", acmescope->refset_grow, refset_grow);
+    refset_grow++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "refset_grow", &refset_grow, 0)
+        && refset_grow == acmescope->refset_grow)
+      pass ();
+    else
+      fail ("ACMESCOPE.refset_grow [BL] set+1 %u != %u", acmescope->refset_grow, refset_grow);
+    acmescope->refset_grow--;
+  }
+  {
+    BITCODE_BS schema_version;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "schema_version", &schema_version, NULL)
+        && schema_version == acmescope->schema_version)
+      pass ();
+    else
+      fail ("ACMESCOPE.schema_version [BS] %hu != %hu", acmescope->schema_version, schema_version);
+    schema_version++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "schema_version", &schema_version, 0)
+        && schema_version == acmescope->schema_version)
+      pass ();
+    else
+      fail ("ACMESCOPE.schema_version [BS] set+1 %hu != %hu", acmescope->schema_version, schema_version);
+    acmescope->schema_version--;
+  }
+  {
+    BITCODE_RC unknown_18;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_18", &unknown_18, NULL)
+        && unknown_18 == acmescope->unknown_18)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_18 [RC] %u != %u", acmescope->unknown_18, unknown_18);
+    unknown_18++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_18", &unknown_18, 0)
+        && unknown_18 == acmescope->unknown_18)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_18 [RC] set+1 %u != %u", acmescope->unknown_18, unknown_18);
+    acmescope->unknown_18--;
+  }
+  {
+    BITCODE_RC unknown_19;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_19", &unknown_19, NULL)
+        && unknown_19 == acmescope->unknown_19)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_19 [RC] %u != %u", acmescope->unknown_19, unknown_19);
+    unknown_19++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_19", &unknown_19, 0)
+        && unknown_19 == acmescope->unknown_19)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_19 [RC] set+1 %u != %u", acmescope->unknown_19, unknown_19);
+    acmescope->unknown_19--;
+  }
+  {
+    BITCODE_RC unknown_1a;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_1a", &unknown_1a, NULL)
+        && unknown_1a == acmescope->unknown_1a)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1a [RC] %u != %u", acmescope->unknown_1a, unknown_1a);
+    unknown_1a++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_1a", &unknown_1a, 0)
+        && unknown_1a == acmescope->unknown_1a)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1a [RC] set+1 %u != %u", acmescope->unknown_1a, unknown_1a);
+    acmescope->unknown_1a--;
+  }
+  {
+    BITCODE_RC unknown_1b;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_1b", &unknown_1b, NULL)
+        && unknown_1b == acmescope->unknown_1b)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1b [RC] %u != %u", acmescope->unknown_1b, unknown_1b);
+    unknown_1b++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_1b", &unknown_1b, 0)
+        && unknown_1b == acmescope->unknown_1b)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1b [RC] set+1 %u != %u", acmescope->unknown_1b, unknown_1b);
+    acmescope->unknown_1b--;
+  }
+  {
+    BITCODE_RC unknown_1c;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_1c", &unknown_1c, NULL)
+        && unknown_1c == acmescope->unknown_1c)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1c [RC] %u != %u", acmescope->unknown_1c, unknown_1c);
+    unknown_1c++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_1c", &unknown_1c, 0)
+        && unknown_1c == acmescope->unknown_1c)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1c [RC] set+1 %u != %u", acmescope->unknown_1c, unknown_1c);
+    acmescope->unknown_1c--;
+  }
+  {
+    BITCODE_RC unknown_1d;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_1d", &unknown_1d, NULL)
+        && unknown_1d == acmescope->unknown_1d)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1d [RC] %u != %u", acmescope->unknown_1d, unknown_1d);
+    unknown_1d++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_1d", &unknown_1d, 0)
+        && unknown_1d == acmescope->unknown_1d)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1d [RC] set+1 %u != %u", acmescope->unknown_1d, unknown_1d);
+    acmescope->unknown_1d--;
+  }
+  {
+    BITCODE_RC unknown_1e;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_1e", &unknown_1e, NULL)
+        && unknown_1e == acmescope->unknown_1e)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1e [RC] %u != %u", acmescope->unknown_1e, unknown_1e);
+    unknown_1e++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_1e", &unknown_1e, 0)
+        && unknown_1e == acmescope->unknown_1e)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1e [RC] set+1 %u != %u", acmescope->unknown_1e, unknown_1e);
+    acmescope->unknown_1e--;
+  }
+  {
+    BITCODE_RC unknown_1f;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_1f", &unknown_1f, NULL)
+        && unknown_1f == acmescope->unknown_1f)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1f [RC] %u != %u", acmescope->unknown_1f, unknown_1f);
+    unknown_1f++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_1f", &unknown_1f, 0)
+        && unknown_1f == acmescope->unknown_1f)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_1f [RC] set+1 %u != %u", acmescope->unknown_1f, unknown_1f);
+    acmescope->unknown_1f--;
+  }
+  {
+    BITCODE_RC unknown_20;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_20", &unknown_20, NULL)
+        && unknown_20 == acmescope->unknown_20)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_20 [RC] %u != %u", acmescope->unknown_20, unknown_20);
+    unknown_20++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_20", &unknown_20, 0)
+        && unknown_20 == acmescope->unknown_20)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_20 [RC] set+1 %u != %u", acmescope->unknown_20, unknown_20);
+    acmescope->unknown_20--;
+  }
+  {
+    BITCODE_RC unknown_21;
+    if (dwg_dynapi_entity_value (acmescope, "ACMESCOPE", "unknown_21", &unknown_21, NULL)
+        && unknown_21 == acmescope->unknown_21)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_21 [RC] %u != %u", acmescope->unknown_21, unknown_21);
+    unknown_21++;
+    if (dwg_dynapi_entity_set_value (acmescope, "ACMESCOPE", "unknown_21", &unknown_21, 0)
+        && unknown_21 == acmescope->unknown_21)
+      pass ();
+    else
+      fail ("ACMESCOPE.unknown_21 [RC] set+1 %u != %u", acmescope->unknown_21, unknown_21);
+    acmescope->unknown_21--;
   }
   if (failed && (is_class_unstable ("ACMESCOPE") || is_class_debugging ("ACMESCOPE")))
     {
@@ -29332,19 +29827,64 @@ static int test_ACMESTATEMGR (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS class_version;
-    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "class_version", &class_version, NULL)
-        && class_version == acmestatemgr->class_version)
+    BITCODE_BS comp_count;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "comp_count", &comp_count, NULL)
+        && comp_count == acmestatemgr->comp_count)
       pass ();
     else
-      fail ("ACMESTATEMGR.class_version [BS] %hu != %hu", acmestatemgr->class_version, class_version);
-    class_version++;
-    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "class_version", &class_version, 0)
-        && class_version == acmestatemgr->class_version)
+      fail ("ACMESTATEMGR.comp_count [BS] %hu != %hu", acmestatemgr->comp_count, comp_count);
+    comp_count++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "comp_count", &comp_count, 0)
+        && comp_count == acmestatemgr->comp_count)
       pass ();
     else
-      fail ("ACMESTATEMGR.class_version [BS] set+1 %hu != %hu", acmestatemgr->class_version, class_version);
-    acmestatemgr->class_version--;
+      fail ("ACMESTATEMGR.comp_count [BS] set+1 %hu != %hu", acmestatemgr->comp_count, comp_count);
+    acmestatemgr->comp_count--;
+  }
+  {
+    BITCODE_RC corrective_version;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "corrective_version", &corrective_version, NULL)
+        && corrective_version == acmestatemgr->corrective_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.corrective_version [RC] %u != %u", acmestatemgr->corrective_version, corrective_version);
+    corrective_version++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "corrective_version", &corrective_version, 0)
+        && corrective_version == acmestatemgr->corrective_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.corrective_version [RC] set+1 %u != %u", acmestatemgr->corrective_version, corrective_version);
+    acmestatemgr->corrective_version--;
+  }
+  {
+    BITCODE_RC major_version;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "major_version", &major_version, NULL)
+        && major_version == acmestatemgr->major_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.major_version [RC] %u != %u", acmestatemgr->major_version, major_version);
+    major_version++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "major_version", &major_version, 0)
+        && major_version == acmestatemgr->major_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.major_version [RC] set+1 %u != %u", acmestatemgr->major_version, major_version);
+    acmestatemgr->major_version--;
+  }
+  {
+    BITCODE_RC minor_version;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "minor_version", &minor_version, NULL)
+        && minor_version == acmestatemgr->minor_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.minor_version [RC] %u != %u", acmestatemgr->minor_version, minor_version);
+    minor_version++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "minor_version", &minor_version, 0)
+        && minor_version == acmestatemgr->minor_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.minor_version [RC] set+1 %u != %u", acmestatemgr->minor_version, minor_version);
+    acmestatemgr->minor_version--;
   }
   {
     struct _dwg_object_object* parent;
@@ -29353,6 +29893,66 @@ static int test_ACMESTATEMGR (const Dwg_Object *obj)
         pass ();
     else
         fail ("ACMESTATEMGR.parent [struct _dwg_object_object*]");
+  }
+  {
+    BITCODE_BS part_count;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "part_count", &part_count, NULL)
+        && part_count == acmestatemgr->part_count)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.part_count [BS] %hu != %hu", acmestatemgr->part_count, part_count);
+    part_count++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "part_count", &part_count, 0)
+        && part_count == acmestatemgr->part_count)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.part_count [BS] set+1 %hu != %hu", acmestatemgr->part_count, part_count);
+    acmestatemgr->part_count--;
+  }
+  {
+    BITCODE_BS schema_version;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "schema_version", &schema_version, NULL)
+        && schema_version == acmestatemgr->schema_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.schema_version [BS] %hu != %hu", acmestatemgr->schema_version, schema_version);
+    schema_version++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "schema_version", &schema_version, 0)
+        && schema_version == acmestatemgr->schema_version)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.schema_version [BS] set+1 %hu != %hu", acmestatemgr->schema_version, schema_version);
+    acmestatemgr->schema_version--;
+  }
+  {
+    BITCODE_BS state;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "state", &state, NULL)
+        && state == acmestatemgr->state)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.state [BS] %hu != %hu", acmestatemgr->state, state);
+    state++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "state", &state, 0)
+        && state == acmestatemgr->state)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.state [BS] set+1 %hu != %hu", acmestatemgr->state, state);
+    acmestatemgr->state--;
+  }
+  {
+    BITCODE_BS unknown_1a;
+    if (dwg_dynapi_entity_value (acmestatemgr, "ACMESTATEMGR", "unknown_1a", &unknown_1a, NULL)
+        && unknown_1a == acmestatemgr->unknown_1a)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.unknown_1a [BS] %hu != %hu", acmestatemgr->unknown_1a, unknown_1a);
+    unknown_1a++;
+    if (dwg_dynapi_entity_set_value (acmestatemgr, "ACMESTATEMGR", "unknown_1a", &unknown_1a, 0)
+        && unknown_1a == acmestatemgr->unknown_1a)
+      pass ();
+    else
+      fail ("ACMESTATEMGR.unknown_1a [BS] set+1 %hu != %hu", acmestatemgr->unknown_1a, unknown_1a);
+    acmestatemgr->unknown_1a--;
   }
   if (failed && (is_class_unstable ("ACMESTATEMGR") || is_class_debugging ("ACMESTATEMGR")))
     {
@@ -33482,6 +34082,14 @@ static int test_AECC_ASSOC_INTERSECTION_ACTION_BODY (const Dwg_Object *obj)
     aecc_assoc_intersection_action_body->c3d_version--;
   }
   {
+    BITCODE_H intersection;
+    if (dwg_dynapi_entity_value (aecc_assoc_intersection_action_body, "AECC_ASSOC_INTERSECTION_ACTION_BODY", "intersection", &intersection, NULL)
+        && !memcmp (&intersection, &aecc_assoc_intersection_action_body->intersection, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("AECC_ASSOC_INTERSECTION_ACTION_BODY.intersection [H]");
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (aecc_assoc_intersection_action_body, "AECC_ASSOC_INTERSECTION_ACTION_BODY", "parent", &parent, NULL)
         && !memcmp (&parent, &aecc_assoc_intersection_action_body->parent, sizeof (struct _dwg_object_object*)))
@@ -33523,6 +34131,22 @@ static int test_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (const Dwg_Obj
     aecc_assoc_pvilocking_alignaligninter_action_body->aab_version--;
   }
   {
+    BITCODE_H alignment;
+    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "alignment", &alignment, NULL)
+        && !memcmp (&alignment, &aecc_assoc_pvilocking_alignaligninter_action_body->alignment, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.alignment [H]");
+  }
+  {
+    BITCODE_H alignment_profile;
+    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "alignment_profile", &alignment_profile, NULL)
+        && !memcmp (&alignment_profile, &aecc_assoc_pvilocking_alignaligninter_action_body->alignment_profile, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.alignment_profile [H]");
+  }
+  {
     BITCODE_BS c3d_version;
     if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "c3d_version", &c3d_version, NULL)
         && c3d_version == aecc_assoc_pvilocking_alignaligninter_action_body->c3d_version)
@@ -33538,6 +34162,14 @@ static int test_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (const Dwg_Obj
     aecc_assoc_pvilocking_alignaligninter_action_body->c3d_version--;
   }
   {
+    BITCODE_H intersection;
+    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "intersection", &intersection, NULL)
+        && !memcmp (&intersection, &aecc_assoc_pvilocking_alignaligninter_action_body->intersection, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.intersection [H]");
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "parent", &parent, NULL)
         && !memcmp (&parent, &aecc_assoc_pvilocking_alignaligninter_action_body->parent, sizeof (struct _dwg_object_object*)))
@@ -33546,20 +34178,12 @@ static int test_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (const Dwg_Obj
         fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.parent [struct _dwg_object_object*]");
   }
   {
-    BITCODE_H unknown_18;
-    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "unknown_18", &unknown_18, NULL)
-        && !memcmp (&unknown_18, &aecc_assoc_pvilocking_alignaligninter_action_body->unknown_18, sizeof (BITCODE_H)))
+    BITCODE_H profile;
+    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "profile", &profile, NULL)
+        && !memcmp (&profile, &aecc_assoc_pvilocking_alignaligninter_action_body->profile, sizeof (BITCODE_H)))
         pass ();
     else
-        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.unknown_18 [H]");
-  }
-  {
-    BITCODE_H unknown_20;
-    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "unknown_20", &unknown_20, NULL)
-        && !memcmp (&unknown_20, &aecc_assoc_pvilocking_alignaligninter_action_body->unknown_20, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.unknown_20 [H]");
+        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.profile [H]");
   }
   {
     BITCODE_B unknown_28;
@@ -33590,22 +34214,6 @@ static int test_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY (const Dwg_Obj
     else
       fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.unknown_29 [B] set+1 " FORMAT_B " != " FORMAT_B "", aecc_assoc_pvilocking_alignaligninter_action_body->unknown_29, unknown_29);
     aecc_assoc_pvilocking_alignaligninter_action_body->unknown_29--;
-  }
-  {
-    BITCODE_H unknown_78;
-    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "unknown_78", &unknown_78, NULL)
-        && !memcmp (&unknown_78, &aecc_assoc_pvilocking_alignaligninter_action_body->unknown_78, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.unknown_78 [H]");
-  }
-  {
-    BITCODE_H unknown_80;
-    if (dwg_dynapi_entity_value (aecc_assoc_pvilocking_alignaligninter_action_body, "AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY", "unknown_80", &unknown_80, NULL)
-        && !memcmp (&unknown_80, &aecc_assoc_pvilocking_alignaligninter_action_body->unknown_80, sizeof (BITCODE_H)))
-        pass ();
-    else
-        fail ("AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY.unknown_80 [H]");
   }
   {
     BITCODE_BL unknown_88;
@@ -81121,6 +81729,36 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_3DSOLID_wire): %d != "
                "dwg_dynapi_fields_size (\"3DSOLID_wire\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_ACMECOMMANDHISTORY_Arg);
+  size2 = dwg_dynapi_fields_size ("ACMECOMMANDHISTORY_Arg");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_ACMECOMMANDHISTORY_Arg): %d != "
+               "dwg_dynapi_fields_size (\"ACMECOMMANDHISTORY_Arg\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_ACMECOMMANDHISTORY_Command);
+  size2 = dwg_dynapi_fields_size ("ACMECOMMANDHISTORY_Command");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_ACMECOMMANDHISTORY_Command): %d != "
+               "dwg_dynapi_fields_size (\"ACMECOMMANDHISTORY_Command\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_ACMESCOPE_Ref);
+  size2 = dwg_dynapi_fields_size ("ACMESCOPE_Ref");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_ACMESCOPE_Ref): %d != "
+               "dwg_dynapi_fields_size (\"ACMESCOPE_Ref\"): %d\n",
                size1, size2);
       error++;
     }

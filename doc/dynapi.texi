@@ -11624,8 +11624,10 @@ Dwg_AcmDimBreakPersReactorImpl
 
 @item parent
 struct _dwg_object_object*
-@item class_version
-BS
+@item num_commands
+BL
+@item commands
+Dwg_ACMECOMMANDHISTORY_Command*
 
 @end vtable
 @end indentedblock
@@ -11669,8 +11671,76 @@ Dwg_AcMeDGrNodeImpl
 
 @item parent
 struct _dwg_object_object*
-@item class_version
+@item major_version
+RC
+@item minor_version
+RC
+@item corrective_version
+RC
+@item schema_version
 BS
+@item unknown_18
+RC
+@item unknown_19
+RC
+@item unknown_1a
+RC
+@item unknown_1b
+RC
+@item unknown_1c
+RC
+@item unknown_1d
+RC
+@item unknown_1e
+RC
+@item unknown_1f
+RC
+@item unknown_20
+RC
+@item unknown_21
+RC
+@item num_nodes
+BL
+@item nodes_alloc
+BL
+@item nodes_grow
+BL
+@item nodes
+Dwg_ACMESCOPE_Ref*
+@item num_owned2
+BL
+@item owned2_alloc
+BL
+@item owned2_grow
+BL
+@item owned2
+Dwg_ACMESCOPE_Ref*
+@item num_refs3
+BL
+@item refs3_alloc
+BL
+@item refs3_grow
+BL
+@item refs3
+Dwg_ACMESCOPE_Ref*
+@item refset_flag
+BL
+@item num_refset
+BL
+@item refset_alloc
+BL
+@item refset_grow
+BL
+@item refset
+Dwg_ACMESCOPE_Ref*
+@item num_owned5
+BL
+@item owned5_alloc
+BL
+@item owned5_grow
+BL
+@item owned5
+Dwg_ACMESCOPE_Ref*
 
 @end vtable
 @end indentedblock
@@ -11684,7 +11754,21 @@ BS
 
 @item parent
 struct _dwg_object_object*
-@item class_version
+@item major_version
+RC
+@item minor_version
+RC
+@item corrective_version
+RC
+@item schema_version
+BS
+@item state
+BS
+@item unknown_1a
+BS
+@item part_count
+BS
+@item comp_count
 BS
 
 @end vtable
@@ -14555,7 +14639,7 @@ BL
 @item values
 Dwg_VALUEPARAM*
 @item c3d_version
-BS
+BS,	DXF 170
 
 @end vtable
 @end indentedblock
@@ -14572,7 +14656,7 @@ struct _dwg_object_object*
 @item assocdep
 Dwg_Object_ASSOCDEPENDENCY
 @item c3d_version
-BS
+BS,	DXF 170
 
 @end vtable
 @end indentedblock
@@ -14589,7 +14673,7 @@ struct _dwg_object_object*
 @item adb_version
 BS,	DXF 90
 @item c3d_version
-BS
+BS,	DXF 170
 
 @end vtable
 @end indentedblock
@@ -14606,7 +14690,9 @@ struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
 @item c3d_version
-BS
+BS,	DXF 170
+@item intersection
+H
 
 @end vtable
 @end indentedblock
@@ -14623,18 +14709,18 @@ struct _dwg_object_object*
 @item aab_version
 BL,	DXF 90
 @item c3d_version
-BS
-@item unknown_18
+BS,	DXF 170
+@item profile
 H
-@item unknown_20
+@item intersection
 H
 @item unknown_28
 B
 @item unknown_29
 B
-@item unknown_78
+@item alignment
 H
-@item unknown_80
+@item alignment_profile
 H
 @item unknown_88
 BL
@@ -36042,6 +36128,60 @@ struct _dwg_object_ACIDOBJECTTONOTIFY*
 H
 @item status
 BL
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACMECOMMANDHISTORY_Arg} @anchor{Dwg_ACMECOMMANDHISTORY_Arg}
+@vindex Dwg_ACMECOMMANDHISTORY_Arg
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_ACMECOMMANDHISTORY_Command*
+@item has_value
+RC
+@item value
+T
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACMECOMMANDHISTORY_Command} @anchor{Dwg_ACMECOMMANDHISTORY_Command}
+@vindex Dwg_ACMECOMMANDHISTORY_Command
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACMECOMMANDHISTORY*
+@item has_name
+RC
+@item name
+T
+@item num_args
+BL
+@item args
+Dwg_ACMECOMMANDHISTORY_Arg*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_ACMESCOPE_Ref} @anchor{Dwg_ACMESCOPE_Ref}
+@vindex Dwg_ACMESCOPE_Ref
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_ACMESCOPE*
+@item is_external
+RC
+@item ref
+H
+@item xref_handle
+T
 
 @end vtable
 @end indentedblock
