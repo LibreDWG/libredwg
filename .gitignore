@@ -48,6 +48,7 @@ compile_commands.json
 /test/test-data-20*/
 /test/test-data-r*/
 /test/test-data/
+/test/test-dlm/
 /test/test-old/
 /test/test-data-big/
 /test/test-oda-data/
