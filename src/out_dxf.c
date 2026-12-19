@@ -50,6 +50,8 @@
 
 /* the current version per spec block */
 static unsigned int cur_ver = 0;
+/* the type of the object being written, for dxf_write_chunked */
+static enum DWG_OBJECT_TYPE cur_type;
 static char buf[255];
 static BITCODE_BL rcount1, rcount2;
 /* the entities skipped, which a pre-R13 DXF does not have */
@@ -1094,6 +1096,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
       }                                                                       \
     if (dxf_skipped (obj->handle.value))                                      \
       return 0;                                                               \
+    cur_type = obj->fixedtype;                                                \
     if (strEQc (#token, "GEOPOSITIONMARKER"))                                 \
       RECORD (POSITIONMARKER);                                                \
     else if (dat->version < R_13b1 && strlen (#token) == 10                   \
@@ -1170,6 +1173,7 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
       }                                                                       \
     if (dxf_skipped (obj->handle.value))                                      \
       return 0;                                                               \
+    cur_type = obj->fixedtype;                                                \
     PRE (R_14)                                                                \
     {                                                                         \
       if (obj->fixedtype == DWG_TYPE_PLACEHOLDER)                             \
@@ -1491,6 +1495,9 @@ dxf_fputs_escaped (Bit_Chain *restrict dat, const char *restrict s,
 
 /* Splits str (len bytes, no embedded NUL) into <=250-byte DXF value
    lines: group dxf for the final chunk, dxf+2 for every earlier one.
+   Since r2007 only the groups with such a continuation are split, the
+   MTEXT 1 and the GEODATA 301. AutoCAD writes the others as one line,
+   and the readers drop a group 3 before the TEXT 1 (GH #1731).
    Never cuts a chunk boundary through a trailing \U+XXXX escape: some
    readers (e.g. ezdxf) parse escapes per chunk rather than after
    reassembly, so a chunk ending in "...\U+" leaves them trying to parse
@@ -1504,6 +1511,11 @@ static void
 dxf_write_chunked (Bit_Chain *restrict dat, const char *restrict str,
                    size_t len, const int dxf)
 {
+  const size_t max = dat->version < R_2007
+                             || (dxf == 1 && cur_type == DWG_TYPE_MTEXT)
+                             || (dxf == 301 && cur_type == DWG_TYPE_GEODATA)
+                         ? 250
+                         : len;
   // A value that quoted away to nothing still needs its group written.
   // Emitting no code at all shifts every following tag in the file.
   if (!len)
@@ -1514,7 +1526,7 @@ dxf_write_chunked (Bit_Chain *restrict dat, const char *restrict str,
     }
   while (len > 0)
     {
-      size_t chunk = len > 250 ? 250 : len;
+      size_t chunk = len > max ? max : len;
       if (chunk < len) // more to come: don't split a trailing \U+XXXX
         {
           size_t min;
