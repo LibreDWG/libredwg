@@ -4267,7 +4267,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
     Dwg_Object *obj = NULL;
     BITCODE_BL vcount, rcount3;
     size_t size;
-    unsigned total_size = 0;
+    size_t total_size = 0;
     old_dat = dat;
 
     // write section data into sec_dat[type] chains
@@ -4654,7 +4654,7 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
                     unsigned page_content = MIN (
                         max_decomp_size, (unsigned)(ssize > 0 ? ssize : 0));
                     Dwg_Section *sec = &dwg->header.section[si];
-                    total_size += ssize;
+                    total_size += page_content;
                     sec->number = si + 1; // index starting at 1
                     if (type < SECTION_INFO)
                       {
