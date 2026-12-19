@@ -1884,7 +1884,7 @@ acis_sab_read (Acis_Model *restrict m, const unsigned char *s,
             uint32_t u = sab_rl (&s[pos]);
             memcpy (&f, &u, sizeof (f));
             t.type = ACIS_TOK_DOUBLE;
-            t.v[0] = f;
+            t.v[0] = (double)f;
           }
           break;
         case SAB_DOUBLE:
