@@ -642,6 +642,29 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
     fi
 fi
 
+# a r2007 MLEADERSTYLE from a R2000 DXF needs the ACAD_MLEADERVER EED for
+# its class_version 2 fields
+log="mleaderstyle_2007.dwg.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dxf2dwg${EXEEXT}" ]; then
+    $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 --as r2007 -o mleaderstyle_2007.dwg \
+        "$DATADIR/2000/OcsEntities.dxf" 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o mleaderstyle_2007.dxf \
+        mleaderstyle_2007.dwg 2>/dev/null >/dev/null
+    got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+        code == 0 { t = $0 }
+        t == "MLEADERSTYLE" && code == 1001 { print }' mleaderstyle_2007.dxf)"
+    rm -f ./mleaderstyle_2007.dwg ./mleaderstyle_2007.dxf
+    if [ "$got" = ACAD_MLEADERVER ]
+    then
+        echo mleaderstyle_2007.dwg eed ok
+    else
+        echo mleaderstyle_2007.dwg eed fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example

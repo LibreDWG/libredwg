@@ -3483,17 +3483,20 @@ dwg_encode (Dwg_Data *restrict dwg, Bit_Chain *restrict dat)
   if (dwg->header.from_version >= R_2004 && dwg->header.version <= R_2000
       && !(dwg->opts & DWG_OPTS_IN))
     fix_mtext_hatch (dwg);
-  if (dwg_supports_eed (dwg) && dwg->header.version < R_2010
-      && dwg->header.from_version >= R_2010)
+  if (dwg_supports_eed (dwg) && dwg->header.version < R_2010)
     {
-      // Scan for objects with EED for class_version fields.
+      // Scan for objects with EED for class_version fields. The
+      // MLEADERSTYLE is always written with the class_version 2 fields,
+      // which need the ACAD_MLEADERVER EED also from a DXF or a pre-r2010
+      // source.
+      const int from_r2010 = dwg->header.from_version >= R_2010;
       LOG_TRACE ("Scan for downconverting objects to EED\n");
       for (i = 0; i < dwg->num_objects; i++)
         {
           Dwg_Object *obj = &dwg->object[i];
           if (obj->fixedtype == DWG_TYPE_MLEADERSTYLE)
             downconvert_MLEADERSTYLE (obj);
-          else if (obj->fixedtype == DWG_TYPE_DIMSTYLE)
+          else if (from_r2010 && obj->fixedtype == DWG_TYPE_DIMSTYLE)
             downconvert_DIMSTYLE (dat, obj); // so far Annotative only
         }
     }
