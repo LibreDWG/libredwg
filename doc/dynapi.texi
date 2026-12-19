@@ -27337,8 +27337,8 @@ T,	DXF 1
 Dwg_ASSOCARRAYITEM*
 @item transmatrix
 BD*
-@item status
-BS,	DXF 70
+@item class_version
+BL,	DXF 90
 @item num_items
 BL,	DXF 90
 @item items
@@ -28606,7 +28606,7 @@ H,	DXF 360
 @item pab
 Dwg_ASSOCPARAMBASEDACTIONBODY
 @item class_version
-BS,	DXF 90
+BL,	DXF 90
 @item read_node
 H,	DXF 330
 @item dimension_node
@@ -82749,7 +82749,7 @@ BL
 @item parent
 struct _dwg_object_ASSOCMLEADERACTIONBODY*
 @item depid
-BL
+BL,	DXF 90
 @item dep
 H,	DXF 330
 

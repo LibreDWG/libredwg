@@ -7083,7 +7083,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7383,              "AEC_DISP_REP_CONFIG",               DWG_TYPE_AEC_DISP_REP_CONFIG,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1600 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7392,       "ACDBASSOCORDINATEDIMACTIONBODY",    DWG_TYPE_ASSOCORDINATEDIMACTIONBODY,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7392,       "ACDBASSOCORDINATEDIMACTIONBODY",    DWG_TYPE_ASSOCORDINATEDIMACTIONBODY,	0,	UNSTABLE},
       {-1}, {-1},
 #line 936 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7395,         "AECC_DISP_REP_VIEW_FRAME",          DWG_TYPE_AECC_DISP_REP_VIEW_FRAME,	0,	UNSTABLE},
@@ -8651,7 +8651,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1610 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12095, "ACDBASSOCRESTOREENTITYSTATEACTIONBODY",  DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12095, "ACDBASSOCRESTOREENTITYSTATEACTIONBODY",  DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 535 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12101,     "ACMANOOTATIONVIEWSTANDARDISO",      DWG_TYPE_ACMANOOTATIONVIEWSTANDARDISO,	0,	UNSTABLE},
@@ -9042,7 +9042,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1595 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13789,           "ACDBASSOCMLEADERACTIONBODY",        DWG_TYPE_ASSOCMLEADERACTIONBODY,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13789,           "ACDBASSOCMLEADERACTIONBODY",        DWG_TYPE_ASSOCMLEADERACTIONBODY,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
@@ -9414,7 +9414,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1612 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str15649,        "ACDBASSOCROTATEDDIMACTIONBODY",     DWG_TYPE_ASSOCROTATEDDIMACTIONBODY,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str15649,        "ACDBASSOCROTATEDDIMACTIONBODY",     DWG_TYPE_ASSOCROTATEDDIMACTIONBODY,	0,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 824 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str15653,       "AECC_DISP_REP_HYDRO_REGION",        DWG_TYPE_AECC_DISP_REP_HYDRO_REGION,	0,	UNSTABLE},
