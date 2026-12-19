@@ -15031,6 +15031,13 @@ EXPORT int dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj);
    0 if data is no SAB. Sets the optional is_asm for the ASM variants. */
 EXPORT size_t dwg_sab_magic_len (const unsigned char *restrict data,
                                  size_t size, int *restrict is_asm);
+/* Generates the wireframe data of an ACIS entity (3DSOLID, REGION, BODY
+   and the surfaces) from its acis_data, as AutoCAD writes it: the isolines
+   of its faces. Replaces existing wires. Returns 0 on success. */
+EXPORT int dwg_acis_wireframe (Dwg_Object *restrict obj);
+/* For all ACIS entities with ACIS data, but without wireframe data, e.g.
+   after the DXF import. */
+EXPORT void dwg_acis_wireframe_fixup (Dwg_Data *restrict dwg);
 /* Converts a SAT text of the geometry the add API creates to the ASM SAB of
    r2013+ (the AcDs data). Returns 0 on success, with the malloced data. */
 EXPORT int dwg_convert_SAT_to_SAB (const char *restrict sat,

@@ -31600,6 +31600,7 @@ dwg_add_REGION (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                               &_obj->acis_data[acis_data_idx], &consumed);
       acis_data_idx += consumed;
     }
+  dwg_acis_wireframe (obj);
   return _obj;
 }
 
@@ -31642,6 +31643,7 @@ dwg_add_3DSOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     }
   //_obj->encr_sat_data[j] = NULL;
   //_obj->block_size[j] = 0;
+  dwg_acis_wireframe (obj);
   return _obj;
 }
 
@@ -31681,6 +31683,7 @@ dwg_add_BODY (Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *acis_data)
                               &_obj->acis_data[acis_data_idx], &consumed);
       acis_data_idx += consumed;
     }
+  dwg_acis_wireframe (obj);
   return _obj;
 }
 
@@ -33756,9 +33759,8 @@ ACSH_init_evalgraph (Dwg_Data *restrict dwg, void *restrict _acsh,
 
 static char *acis_frustum_sat (dwg_point_3d *bot, dwg_point_3d *top,
                                const dwg_point_3d apex, const unsigned n);
-static Dwg_Entity_3DSOLID *acis_add_solid (
-    Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat,
-    const dwg_point_3d *restrict point);
+static Dwg_Entity_3DSOLID *
+acis_add_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat);
 
 EXPORT Dwg_Entity_3DSOLID *
 dwg_add_BOX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
@@ -33803,8 +33805,8 @@ dwg_add_BOX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         top[i] = bot[i];
         top[i].z += height;
       }
-    solid = acis_add_solid (blkhdr, acis_frustum_sat (bot, top, *origin_pt, 4),
-                            origin_pt);
+    solid = acis_add_solid (blkhdr,
+                            acis_frustum_sat (bot, top, *origin_pt, 4));
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_BOX_CLASS (
@@ -33909,8 +33911,7 @@ dwg_add_CHAMFER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
               origin_pt->x, origin_pt->y, origin_pt->z);
     solid = dwg_add_3DSOLID (blkhdr, acis_data);
     solidobj = dwg_obj_generic_to_object (solid, &err);
-    solid->wireframe_data_present = 1;
-    solid->point_present = 1;
+    // the base face has no geometry for the wireframe
     solid->point.x = origin_pt->x;
     solid->point.y = origin_pt->y;
     solid->point.z = origin_pt->z;
@@ -34968,18 +34969,6 @@ acis_profile_orient (Acis_Profile *prof, const dwg_point_3d up)
   return outer;
 }
 
-/* The point of the history and wireframe: the average profile vertex */
-static dwg_point_3d
-acis_profile_center (const Acis_Profile *prof)
-{
-  dwg_point_3d c = acis_v (0.0, 0.0, 0.0);
-  const Acis_Ploop *loop = &prof->loops[0];
-  unsigned i;
-  for (i = 0; i < loop->num; i++)
-    c = acis_add_v (c, loop->e[i].p0);
-  return acis_mul_v (c, 1.0 / loop->num);
-}
-
 /* The top layer of a tapered extrusion: offset each edge by dist to its left
    (inwards for the outer loop), moved by d. Only straight edges and circles.
  */
@@ -35648,10 +35637,9 @@ acis_profile_region (const Dwg_Object *restrict profile)
   return profile->tio.entity->tio.REGION;
 }
 
-/* The 3DSOLID entity of a generated SAT */
+/* The 3DSOLID entity of a generated SAT, with its wireframe */
 static Dwg_Entity_3DSOLID *
-acis_add_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat,
-                const dwg_point_3d *restrict point)
+acis_add_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat)
 {
   Dwg_Entity_3DSOLID *solid;
   if (!sat)
@@ -35660,11 +35648,6 @@ acis_add_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr, char *sat,
   free (sat);
   if (!solid)
     return NULL;
-  solid->wireframe_data_present = 1;
-  solid->point_present = 1;
-  solid->point.x = point->x;
-  solid->point.y = point->y;
-  solid->point.z = point->z;
   solid->acis_empty_bit = 1;
   return solid;
 }
@@ -35700,10 +35683,8 @@ dwg_add_cone_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
     Dwg_Entity_3DSOLID *solid = acis_add_solid (
-        blkhdr,
-        acis_cone_sat (origin_pt, height, major_radius, minor_radius,
-                       top_major),
-        origin_pt);
+        blkhdr, acis_cone_sat (origin_pt, height, major_radius, minor_radius,
+                               top_major));
     if (!solid)
       return NULL;
     // solid only needed for the dwg
@@ -35878,7 +35859,7 @@ dwg_add_PYRAMID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     sat = acis_frustum_sat (bot, topradius > 0.0 ? top : NULL, apex,
                             (unsigned)sides);
     free (bot);
-    solid = acis_add_solid (blkhdr, sat, origin_pt);
+    solid = acis_add_solid (blkhdr, sat);
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_PYRAMID_CLASS (
@@ -36251,7 +36232,7 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_EXTRUSION_CLASS *_obj;
     Acis_Profile prof;
-    dwg_point_3d up, offs[2], normal, center;
+    dwg_point_3d up, offs[2], normal;
     const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
     char *sat = acis_region_sat (region);
     if (!sat || acis_profile_read (sat, &prof))
@@ -36269,12 +36250,10 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       }
     offs[0] = origin;
     offs[1] = acis_mul_v (prof.n, height);
-    center
-        = acis_add_v (acis_profile_center (&prof), acis_mul_v (offs[1], 0.5));
     sat = acis_sweep_sat (&prof, up, offs, 2,
                           fabs (height) * tan (taper_angle));
     acis_profile_free (&prof);
-    solid = acis_add_solid (blkhdr, sat, &center);
+    solid = acis_add_solid (blkhdr, sat);
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_EXTRUSION_CLASS (
@@ -36409,12 +36388,9 @@ dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     up = acis_mul_v (prof.n, side > 0.0 ? 1.0 : -1.0);
     if (offs && side != 0.0 && acis_profile_orient (&prof, up) >= 0)
       sat = acis_sweep_sat (&prof, up, offs, num_pts, 0.0);
-    center = sat ? acis_add_v (acis_profile_center (&prof),
-                               acis_mul_v (offs[num_pts - 1], 0.5))
-                 : origin;
     acis_profile_free (&prof);
     free (offs);
-    solid = acis_add_solid (blkhdr, sat, &center);
+    solid = acis_add_solid (blkhdr, sat);
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_SWEEP_CLASS (
@@ -36458,7 +36434,7 @@ dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Dwg_Entity_3DSOLID *solid;
     Dwg_Object_ACSH_REVOLVE_CLASS *_obj;
     Acis_Profile prof;
-    dwg_point_3d normal, center;
+    dwg_point_3d normal;
     const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
     const dwg_point_3d ax
         = acis_mul_v (acis_unit_v (*axis_dir), angle > 0.0 ? 1.0 : -1.0);
@@ -36471,10 +36447,9 @@ dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       }
     free (sat);
     normal = prof.n;
-    center = acis_profile_center (&prof);
     sat = acis_revolve_sat (&prof, *axis_pt, ax, ang);
     acis_profile_free (&prof);
-    solid = acis_add_solid (blkhdr, sat, &center);
+    solid = acis_add_solid (blkhdr, sat);
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_REVOLVE_CLASS (
@@ -36532,8 +36507,7 @@ dwg_add_SPHERE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Dwg_Object_ACSH_SPHERE_CLASS *_obj;
     const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
     ADD_CHECK_3DPOINT (origin_pt);
-    solid = acis_add_solid (blkhdr, acis_sphere_sat (*origin_pt, radius),
-                            origin_pt);
+    solid = acis_add_solid (blkhdr, acis_sphere_sat (*origin_pt, radius));
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_SPHERE_CLASS (
@@ -36591,8 +36565,7 @@ dwg_add_TORUS (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
     ADD_CHECK_3DPOINT (origin_pt);
     solid = acis_add_solid (
-        blkhdr, acis_torus_sat (*origin_pt, major_radius, minor_radius),
-        origin_pt);
+        blkhdr, acis_torus_sat (*origin_pt, major_radius, minor_radius));
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_TORUS_CLASS (
@@ -36670,8 +36643,8 @@ dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         top[i] = bot[i];
         top[i].y += width;
       }
-    solid = acis_add_solid (blkhdr, acis_frustum_sat (bot, top, *origin_pt, 3),
-                            origin_pt);
+    solid = acis_add_solid (blkhdr,
+                            acis_frustum_sat (bot, top, *origin_pt, 3));
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_WEDGE_CLASS (

@@ -26450,6 +26450,9 @@ dwg_read_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   resolve_postponed_header_refs (dwg);
   resolve_postponed_object_refs (dwg);
   dxf_resolve_entity_colors (dwg);
+  // the DXF has no wireframe data of the ACIS entities, as AutoCAD
+  // stores it in the DWG. After the ACDSDATA with the r2013+ SAB.
+  dwg_acis_wireframe_fixup (dwg);
   LOG_HANDLE ("Resolving pointers from ObjectRef vector:\n");
   dwg_resolve_objectrefs_silent (dwg);
   dxf_free_hdls ();
