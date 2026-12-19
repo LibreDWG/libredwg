@@ -5553,20 +5553,21 @@ encode_preR13_section (const Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
       Dwg_Object_##token *_ctrl;                                              \
       Dwg_Object *ref = NULL;                                                 \
       ctrl = dwg_get_first_object (dwg, DWG_TYPE_##token);                    \
-      if (!ctrl)                                                              \
-        {                                                                     \
-          LOG_ERROR ("No " #token " found");                                  \
-          return DWG_ERR_INVALIDTYPE;                                         \
-        }                                                                     \
-      if (!ctrl->tio.object)                                                  \
+      if (ctrl && !ctrl->tio.object)                                          \
         {                                                                     \
           LOG_ERROR ("Invalid " #token " object (no tio.object)");            \
           return DWG_ERR_INVALIDTYPE;                                         \
         }                                                                     \
-      _ctrl = ctrl->tio.object->tio.token;                                    \
-      tblnum = _ctrl->num_entries;                                            \
-      if (tblnum && _ctrl->entries)                                           \
-        ref = dwg_ref_object (dwg, _ctrl->entries[0]);                        \
+      /* e.g. a DXF without this table: write it empty, with both            \
+         sentinels, as the table addresses were already patched so */        \
+      tblnum = 0;                                                             \
+      if (ctrl)                                                               \
+        {                                                                     \
+          _ctrl = ctrl->tio.object->tio.token;                                \
+          tblnum = _ctrl->num_entries;                                        \
+          if (tblnum && _ctrl->entries)                                       \
+            ref = dwg_ref_object (dwg, _ctrl->entries[0]);                    \
+        }                                                                     \
       num = ref ? ref->index : 0;                                             \
 }                                                                             \
 LOG_TRACE ("\nctrl " #token " [%d]: num:%u\n", num, tblnum);                  \

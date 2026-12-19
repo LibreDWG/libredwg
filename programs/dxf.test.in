@@ -617,6 +617,31 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
     fi
 fi
 
+# a R12 DXF without LAYER and STYLE tables, as r12 DWG: the missing tables
+# are written empty, and the LTYPE table stays at its address
+log="ltype_r12.dwg.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dxf2dwg${EXEEXT}" ]; then
+    # shellcheck disable=2016
+    printf '999\nonly a LTYPE table, padded to the 256 bytes dwg_read_dxf requires.....................................................................\n  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1009\n  0\nENDSEC\n  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nLTYPE\n 70\n1\n  0\nLTYPE\n  2\nDASH\n 70\n0\n  3\nab\n 72\n65\n 73\n0\n 40\n0.0\n  0\nENDTAB\n  0\nENDSEC\n  0\nEOF\n' >ltype_r12.dxf
+    $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 --as r12 -o ltype_r12.dwg \
+        ltype_r12.dxf 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o ltype_r12_back.dxf ltype_r12.dwg \
+        2>/dev/null >/dev/null
+    got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+        code == 0 { t = $0 } t == "LTYPE" && code == 2 { n = $0 }
+        t == "LTYPE" && code == 3 && $0 == "ab" { print n }' ltype_r12_back.dxf)"
+    rm -f ./ltype_r12.dxf ./ltype_r12.dwg ./ltype_r12_back.dxf
+    if [ "$got" = DASH ]
+    then
+        echo ltype_r12.dwg missing tables ok
+    else
+        echo ltype_r12.dwg missing tables fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example
