@@ -1,8 +1,7 @@
 * add API for dynblocks, after the patent expired (May 2027)
 * ACIS wireframe: the isolines of B-spline faces (wire type 4, with the
   curves in an extra SAB), and the isoline counts of trimmed faces of
-  older ASM versions (2009-2018), which differ from ASM 223. Port the
-  face triangulation of dxf-acis mesh.py to src/acis.c.
+  older ASM versions (2009-2018), which differ from ASM 223.
 * Debugging only, with configure --enable-debug (fields spec'ed but
   broken/untested):
   SUNSTUDY (DXF in/out tested, no DWG sample to check its fields)

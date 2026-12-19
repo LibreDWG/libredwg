@@ -3731,9 +3731,10 @@ winding (const Uv_Loop *l, int v)
   return (int)round (tot / TWO_PI);
 }
 
+/* segments: of a full circle edge */
 static int
 acis_face_uv (const Acis_Model *m, unsigned face, const Acis_Surf *s,
-              Acis_Face_Uv *f)
+              unsigned segments, Acis_Face_Uv *f)
 {
   Acis_List loops = { NULL, 0, 0 }, edges = { NULL, 0, 0 };
   double ref_mean = 0.0;
@@ -3757,7 +3758,7 @@ acis_face_uv (const Acis_Model *m, unsigned face, const Acis_Surf *s,
       double prevu = 0.0, prevv = 0.0, mean = 0.0;
       int have_u = 0, have_v = 0;
       unsigned cnt = 0;
-      if (acis_loop_points (m, loops.a[l], 64, &edges, &pts, &n) || !n)
+      if (acis_loop_points (m, loops.a[l], segments, &edges, &pts, &n) || !n)
         {
           free (pts);
           continue;
@@ -4279,7 +4280,7 @@ acis_face_isolines (const Acis_Model *m, unsigned face, int marker,
     return 0; // spline and other surfaces: no isolines
   if (s.type == SURF_PLANE && !is_surface)
     return 0;
-  if (acis_face_uv (m, face, &s, &f))
+  if (acis_face_uv (m, face, &s, 64, &f))
     {
       face_uv_free (&f);
       return 1;
@@ -4590,4 +4591,1845 @@ dwg_acis_wireframe_fixup (Dwg_Data *restrict dwg)
           && _obj->acis_data)
         dwg_acis_wireframe (obj);
     }
+}
+
+/*--------------------------------------------------------------------------*/
+/* Face triangulation, ported from tessellate_acis_model of dxf-acis
+   mesh.py: the face boundary in (u,v), with its holes bridged into one
+   polygon, ear clipped, on curved faces refined by interior points and
+   Delaunay flips, and mapped onto the surface. A face on a periodic
+   surface, bounded by loops around the period, is cut open into bands. */
+
+typedef struct _uv_nodes
+{
+  double *uv; /* u v */
+  unsigned n, alloc;
+} Uv_Nodes;
+
+#define UV(t, i) (&(t)->uv[2 * (size_t)(i)])
+
+static int
+uv_add (Uv_Nodes *t, double u, double v)
+{
+  if (t->n >= t->alloc)
+    {
+      const unsigned na = t->alloc ? t->alloc * 2 : 256;
+      double *a = (double *)realloc (t->uv, na * 2 * sizeof (double));
+      if (!a)
+        return 1;
+      t->uv = a;
+      t->alloc = na;
+    }
+  t->uv[2 * (size_t)t->n] = u;
+  t->uv[2 * (size_t)t->n + 1] = v;
+  t->n++;
+  return 0;
+}
+
+static void
+ids_reverse (unsigned *a, unsigned n)
+{
+  for (unsigned i = 0; i < n / 2; i++)
+    {
+      const unsigned x = a[i];
+      a[i] = a[n - 1 - i];
+      a[n - 1 - i] = x;
+    }
+}
+
+static double
+cross_2d (const double *a, const double *b, const double *c)
+{
+  return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+}
+
+static int
+pt_eq (const double *a, const double *b)
+{
+  return a[0] == b[0] && a[1] == b[1];
+}
+
+static double
+signed_area_2d (const Uv_Nodes *t, const unsigned *ids, unsigned n)
+{
+  double area = 0.0;
+  for (unsigned i = 0; i < n; i++)
+    {
+      const double *a = UV (t, ids[i]), *b = UV (t, ids[(i + 1) % n]);
+      area += a[0] * b[1] - b[0] * a[1];
+    }
+  return 0.5 * area;
+}
+
+static int
+point_in_tri_2d (const double *p, const double *a, const double *b,
+                 const double *c)
+{
+  const double eps = -1e-11;
+  return cross_2d (a, b, p) >= eps && cross_2d (b, c, p) >= eps
+         && cross_2d (c, a, p) >= eps;
+}
+
+static int
+point_in_polygon_2d (const Uv_Nodes *t, const Acis_List *poly, const double *p)
+{
+  int inside = 0;
+  for (unsigned i = 0; i < poly->n; i++)
+    {
+      const double *a = UV (t, poly->a[i]);
+      const double *b = UV (t, poly->a[(i + 1) % poly->n]);
+      if ((a[1] > p[1]) != (b[1] > p[1])
+          && p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
+        inside = !inside;
+    }
+  return inside;
+}
+
+static int
+on_seg_2d (const double *a, const double *b, const double *p)
+{
+  return fabs (cross_2d (a, b, p)) <= 1e-10
+         && fmin (a[0], b[0]) - 1e-10 <= p[0]
+         && p[0] <= fmax (a[0], b[0]) + 1e-10
+         && fmin (a[1], b[1]) - 1e-10 <= p[1]
+         && p[1] <= fmax (a[1], b[1]) + 1e-10;
+}
+
+/* If the segment (c, d) intersects or touches the open segment (a, b) */
+static int
+seg_blocks_bridge (const double *a, const double *b, const double *c,
+                   const double *d)
+{
+  double d1, d2, d3, d4;
+  if (pt_eq (a, c) || pt_eq (a, d) || pt_eq (b, c) || pt_eq (b, d))
+    {
+      if (!pt_eq (a, c) && !pt_eq (b, c) && on_seg_2d (a, b, c))
+        return 1;
+      return !pt_eq (a, d) && !pt_eq (b, d) && on_seg_2d (a, b, d);
+    }
+  d1 = cross_2d (c, d, a);
+  d2 = cross_2d (c, d, b);
+  d3 = cross_2d (a, b, c);
+  d4 = cross_2d (a, b, d);
+  if (((d1 > 1e-10 && d2 < -1e-10) || (d1 < -1e-10 && d2 > 1e-10))
+      && ((d3 > 1e-10 && d4 < -1e-10) || (d3 < -1e-10 && d4 > 1e-10)))
+    return 1;
+  return on_seg_2d (a, b, c) || on_seg_2d (a, b, d);
+}
+
+static double
+mod_2pi (double a)
+{
+  a = fmod (a, TWO_PI);
+  return a < 0.0 ? a + TWO_PI : a;
+}
+
+/* If the ray from cur to target is strictly inside the CCW interior wedge
+   at cur */
+static int
+in_ccw_wedge (const double *prev, const double *cur, const double *next,
+              const double *target)
+{
+  const double a_start = mod_2pi (atan2 (next[1] - cur[1], next[0] - cur[0]));
+  const double a_end = mod_2pi (atan2 (prev[1] - cur[1], prev[0] - cur[0]));
+  const double a_t = mod_2pi (atan2 (target[1] - cur[1], target[0] - cur[0]));
+  double span = mod_2pi (a_end - a_start);
+  double rel;
+  if (span < 1e-11)
+    span = TWO_PI;
+  rel = mod_2pi (a_t - a_start);
+  return 1e-9 < rel && rel < span - 1e-9;
+}
+
+static int
+edges_block (const Uv_Nodes *t, const Acis_List *l, const double *m,
+             const double *p)
+{
+  // the box of the bridge, to skip the far edges
+  const double x0 = fmin (m[0], p[0]) - 1e-9, x1 = fmax (m[0], p[0]) + 1e-9;
+  const double y0 = fmin (m[1], p[1]) - 1e-9, y1 = fmax (m[1], p[1]) + 1e-9;
+  for (unsigned j = 0; j < l->n; j++)
+    {
+      const double *c = UV (t, l->a[j]), *d = UV (t, l->a[(j + 1) % l->n]);
+      if ((c[0] < x0 && d[0] < x0) || (c[0] > x1 && d[0] > x1)
+          || (c[1] < y0 && d[1] < y0) || (c[1] > y1 && d[1] > y1))
+        continue;
+      if (seg_blocks_bridge (m, p, c, d))
+        return 1;
+    }
+  return 0;
+}
+
+typedef struct _bridge_cand
+{
+  double d2;
+  unsigned pi;
+} Bridge_Cand;
+
+static int
+cmp_bridge_cand (const void *a, const void *b)
+{
+  const Bridge_Cand *x = (const Bridge_Cand *)a, *y = (const Bridge_Cand *)b;
+  if (x->d2 != y->d2)
+    return x->d2 < y->d2 ? -1 : 1;
+  return x->pi < y->pi ? -1 : x->pi > y->pi;
+}
+
+/* Bridges the holes into the outer polygon, made CCW, with the holes CW,
+   by the shortest unobstructed bridges, from the hole with the largest u
+   on. */
+static int
+bridge_holes_2d (const Uv_Nodes *t, const Acis_List *outer, Acis_List *holes,
+                 unsigned num_holes, Acis_List *ring)
+{
+  unsigned *order, *maxi;
+  double *maxu;
+  int error = 0;
+  ring->n = 0;
+  for (unsigned i = 0; i < outer->n; i++)
+    if (list_add (ring, outer->a[i]))
+      return 1;
+  if (signed_area_2d (t, ring->a, ring->n) < 0.0)
+    ids_reverse (ring->a, ring->n);
+  if (!num_holes)
+    return 0;
+  order = (unsigned *)calloc (num_holes, sizeof (unsigned));
+  maxi = (unsigned *)calloc (num_holes, sizeof (unsigned));
+  maxu = (double *)calloc (num_holes, sizeof (double));
+  if (!order || !maxi || !maxu)
+    {
+      error = 1;
+      goto done;
+    }
+  for (unsigned h = 0; h < num_holes; h++)
+    {
+      Acis_List *hl = &holes[h];
+      unsigned k = h;
+      if (signed_area_2d (t, hl->a, hl->n) > 0.0)
+        ids_reverse (hl->a, hl->n);
+      for (unsigned i = 1; i < hl->n; i++)
+        if (UV (t, hl->a[i])[0] > UV (t, hl->a[maxi[h]])[0])
+          maxi[h] = i;
+      maxu[h] = hl->n ? UV (t, hl->a[maxi[h]])[0] : 0.0;
+      // stable, by the max u descending
+      while (k > 0 && maxu[order[k - 1]] < maxu[h])
+        {
+          order[k] = order[k - 1];
+          k--;
+        }
+      order[k] = h;
+    }
+  for (unsigned hp = 0; hp < num_holes && !error; hp++)
+    {
+      const Acis_List *hole = &holes[order[hp]];
+      const unsigned nh = hole->n, nr = ring->n, mx = maxi[order[hp]];
+      Acis_List nring = { NULL, 0, 0 };
+      Bridge_Cand *bc;
+      unsigned bm = mx, bp = 0;
+      double best = 0.0;
+      int found = 0;
+      if (nh < 3 || nr < 3)
+        continue;
+      bc = (Bridge_Cand *)malloc (nr * sizeof (Bridge_Cand));
+      if (!bc)
+        {
+          error = 1;
+          break;
+        }
+      for (unsigned c = 0; c < nh; c++)
+        {
+          const unsigned mi = c == 0 ? mx : (c <= mx ? c - 1 : c);
+          const double *mp = UV (t, hole->a[mi]);
+          const double *hprev = UV (t, hole->a[(mi + nh - 1) % nh]);
+          const double *hnext = UV (t, hole->a[(mi + 1) % nh]);
+          unsigned nc = 0;
+          // inside the polygon at both ends: left of the CCW ring and of
+          // the CW hole. (mesh.py swaps the hole neighbors, the wedge
+          // inside the hole rejects all bridges.)
+          for (unsigned pi = 0; pi < nr; pi++)
+            {
+              const double *pp = UV (t, ring->a[pi]);
+              const double *rprev = UV (t, ring->a[(pi + nr - 1) % nr]);
+              const double *rnext = UV (t, ring->a[(pi + 1) % nr]);
+              if (pt_eq (pp, mp) || !in_ccw_wedge (rprev, pp, rnext, mp)
+                  || !in_ccw_wedge (hprev, mp, hnext, pp))
+                continue;
+              bc[nc].d2 = (pp[0] - mp[0]) * (pp[0] - mp[0])
+                          + (pp[1] - mp[1]) * (pp[1] - mp[1]);
+              bc[nc].pi = pi;
+              nc++;
+            }
+          // the nearest unobstructed one, if nearer than the best
+          qsort (bc, nc, sizeof (Bridge_Cand), cmp_bridge_cand);
+          for (unsigned k = 0; k < nc && !(found && bc[k].d2 >= best); k++)
+            {
+              const double *pp = UV (t, ring->a[bc[k].pi]);
+              int blocked = edges_block (t, ring, mp, pp)
+                            || edges_block (t, hole, mp, pp);
+              for (unsigned o = hp + 1; o < num_holes && !blocked; o++)
+                blocked = edges_block (t, &holes[order[o]], mp, pp);
+              if (blocked)
+                continue;
+              found = 1;
+              best = bc[k].d2;
+              bm = mi;
+              bp = bc[k].pi;
+              break;
+            }
+          if (found && mi == mx)
+            break;
+        }
+      free (bc);
+      if (!found)
+        {
+          // the nearest point of the ring
+          const double *mp = UV (t, hole->a[mx]);
+          bm = mx;
+          for (unsigned pi = 0; pi < nr; pi++)
+            {
+              const double *pp = UV (t, ring->a[pi]);
+              const double d2 = (pp[0] - mp[0]) * (pp[0] - mp[0])
+                                + (pp[1] - mp[1]) * (pp[1] - mp[1]);
+              if (!pi || d2 < best)
+                {
+                  best = d2;
+                  bp = pi;
+                }
+            }
+        }
+      // ring[..bp] hole[bm..] hole[..bm] ring[bp..]
+      for (unsigned i = 0; i <= bp && !error; i++)
+        error = list_add (&nring, ring->a[i]);
+      for (unsigned i = 0; i <= nh && !error; i++)
+        error = list_add (&nring, hole->a[(bm + i) % nh]);
+      for (unsigned i = bp; i < nr && !error; i++)
+        error = list_add (&nring, ring->a[i]);
+      free (ring->a);
+      *ring = nring;
+    }
+done:
+  free (order);
+  free (maxi);
+  free (maxu);
+  return error;
+}
+
+static void
+ids_remove (Acis_List *l, unsigned i)
+{
+  memmove (&l->a[i], &l->a[i + 1], (l->n - i - 1) * sizeof (unsigned));
+  l->n--;
+}
+
+/* Triangulates a simple polygon, also with the coincident edges of the
+   hole bridges, by ear clipping. Adds 3 node ids per triangle. */
+static int
+ear_clip_2d (const Uv_Nodes *t, const Acis_List *ring, Acis_List *tris)
+{
+  Acis_List poly = { NULL, 0, 0 };
+  size_t guard = 0, max_iters;
+  int error = 0;
+  for (unsigned i = 0; i < ring->n && !error; i++)
+    if (!poly.n || poly.a[poly.n - 1] != ring->a[i])
+      error = list_add (&poly, ring->a[i]);
+  if (poly.n >= 2 && poly.a[0] == poly.a[poly.n - 1])
+    poly.n--;
+  if (error || poly.n < 3)
+    {
+      free (poly.a);
+      return error;
+    }
+  if (signed_area_2d (t, poly.a, poly.n) < 0.0)
+    ids_reverse (poly.a, poly.n);
+  max_iters = (size_t)poly.n * poly.n * 2;
+  if (max_iters < 64)
+    max_iters = 64;
+  while (poly.n > 3 && guard < max_iters && !error)
+    {
+      const unsigned n = poly.n;
+      int clipped = 0;
+      guard++;
+      for (unsigned i = 0; i < n && !clipped; i++)
+        {
+          const unsigned ip = poly.a[(i + n - 1) % n], ic = poly.a[i],
+                         in = poly.a[(i + 1) % n];
+          const double *a = UV (t, ip), *b = UV (t, ic), *c = UV (t, in);
+          int blocked = 0;
+          if (ip == ic || ic == in || ip == in || cross_2d (a, b, c) <= 1e-11)
+            continue;
+          for (unsigned j = 0; j < n && !blocked; j++)
+            {
+              const unsigned vj = poly.a[j];
+              const double *pj = UV (t, vj);
+              if (vj == ip || vj == ic || vj == in || pt_eq (pj, a)
+                  || pt_eq (pj, b) || pt_eq (pj, c))
+                continue;
+              blocked = point_in_tri_2d (pj, a, b, c);
+            }
+          if (blocked)
+            continue;
+          error = list_add (tris, ip) || list_add (tris, ic)
+                  || list_add (tris, in);
+          ids_remove (&poly, i);
+          clipped = 1;
+        }
+      if (!clipped)
+        {
+          // drop a collinear or repeated vertex
+          int removed = 0;
+          for (unsigned i = 0; i < n && !removed; i++)
+            {
+              const unsigned ip = poly.a[(i + n - 1) % n], ic = poly.a[i],
+                             in = poly.a[(i + 1) % n];
+              if (ip == ic || ic == in || ip == in
+                  || fabs (cross_2d (UV (t, ip), UV (t, ic), UV (t, in)))
+                         <= 1e-11)
+                {
+                  ids_remove (&poly, i);
+                  removed = 1;
+                }
+            }
+          if (!removed)
+            break;
+        }
+    }
+  if (!error && poly.n == 3 && poly.a[0] != poly.a[1] && poly.a[1] != poly.a[2]
+      && poly.a[0] != poly.a[2]
+      && fabs (cross_2d (UV (t, poly.a[0]), UV (t, poly.a[1]),
+                         UV (t, poly.a[2])))
+             > 1e-11)
+    error = list_add (tris, poly.a[0]) || list_add (tris, poly.a[1])
+            || list_add (tris, poly.a[2]);
+  free (poly.a);
+  return error;
+}
+
+static double
+dist_point_seg_2d (const double *p, const double *a, const double *b)
+{
+  const double dx = b[0] - a[0], dy = b[1] - a[1];
+  const double l2 = dx * dx + dy * dy;
+  double s;
+  if (l2 <= 1e-18)
+    return hypot (p[0] - a[0], p[1] - a[1]);
+  s = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2;
+  s = s < 0.0 ? 0.0 : s > 1.0 ? 1.0 : s;
+  return hypot (p[0] - a[0] - s * dx, p[1] - a[1] - s * dy);
+}
+
+/* If d is strictly inside the circumcircle of the CCW triangle a b c */
+static int
+in_circumcircle (const double *a, const double *b, const double *c,
+                 const double *d)
+{
+  const double ax = a[0] - d[0], ay = a[1] - d[1];
+  const double bx = b[0] - d[0], by = b[1] - d[1];
+  const double cx = c[0] - d[0], cy = c[1] - d[1];
+  return (ax * ax + ay * ay) * (bx * cy - by * cx)
+             - (bx * bx + by * by) * (ax * cy - ay * cx)
+             + (cx * cx + cy * cy) * (ax * by - ay * bx)
+         > 1e-12;
+}
+
+typedef struct _edge_ref
+{
+  uint64_t key;
+  unsigned tri; /* the half-edge */
+} Edge_Ref;
+
+#define NO_EDGE 0xffffffffU
+
+static uint64_t
+edge_key (unsigned a, unsigned b)
+{
+  return a < b ? ((uint64_t)a << 32) | b : ((uint64_t)b << 32) | a;
+}
+
+static int
+cmp_edge_ref (const void *a, const void *b)
+{
+  const Edge_Ref *x = (const Edge_Ref *)a, *y = (const Edge_Ref *)b;
+  if (x->key != y->key)
+    return x->key < y->key ? -1 : 1;
+  return x->tri < y->tri ? -1 : x->tri > y->tri;
+}
+
+static int
+cmp_u64 (const void *a, const void *b)
+{
+  const uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
+  return x < y ? -1 : x > y;
+}
+
+/* Inserts the interior candidates (u v pairs) into the triangulation, away
+   from the boundary loops, and flips the interior edges to Delaunay, in
+   the (u,v) box normalized to [0,1]. The boundary edges are kept. */
+static int
+refine_uv_triangulation (Uv_Nodes *t, Acis_List *tris, const Acis_List *loops,
+                         unsigned num_loops, const double *cand,
+                         unsigned num_cand, double min_boundary_dist)
+{
+  double u0, u1, v0, v1, su, sv;
+  double *nuv = NULL;
+  uint64_t *locked = NULL;
+  Edge_Ref *refs = NULL;
+  unsigned *nbr = NULL;
+  Acis_List stack = { NULL, 0, 0 };
+  unsigned num_locked = 0;
+  int error = 0;
+  if (!tris->n || !t->n)
+    return 0;
+  u0 = u1 = t->uv[0];
+  v0 = v1 = t->uv[1];
+  for (unsigned i = 1; i < t->n; i++)
+    {
+      u0 = fmin (u0, UV (t, i)[0]);
+      u1 = fmax (u1, UV (t, i)[0]);
+      v0 = fmin (v0, UV (t, i)[1]);
+      v1 = fmax (v1, UV (t, i)[1]);
+    }
+  su = fmax (1e-9, u1 - u0);
+  sv = fmax (1e-9, v1 - v0);
+  nuv = (double *)malloc (((size_t)t->n + num_cand) * 2 * sizeof (double));
+  for (unsigned l = 0; l < num_loops; l++)
+    num_locked += loops[l].n;
+  locked
+      = (uint64_t *)malloc ((num_locked ? num_locked : 1) * sizeof (uint64_t));
+  if (!nuv || !locked)
+    {
+      error = 1;
+      goto done;
+    }
+  for (unsigned i = 0; i < t->n; i++)
+    {
+      nuv[2 * i] = (UV (t, i)[0] - u0) / su;
+      nuv[2 * i + 1] = (UV (t, i)[1] - v0) / sv;
+    }
+  num_locked = 0;
+  for (unsigned l = 0; l < num_loops; l++)
+    for (unsigned i = 0; i < loops[l].n; i++)
+      locked[num_locked++]
+          = edge_key (loops[l].a[i], loops[l].a[(i + 1) % loops[l].n]);
+  qsort (locked, num_locked, sizeof (uint64_t), cmp_u64);
+  // all triangles CCW
+  for (unsigned k = 0; k + 2 < tris->n; k += 3)
+    if (cross_2d (&nuv[2 * tris->a[k]], &nuv[2 * tris->a[k + 1]],
+                  &nuv[2 * tris->a[k + 2]])
+        < 0.0)
+      {
+        const unsigned x = tris->a[k + 1];
+        tris->a[k + 1] = tris->a[k + 2];
+        tris->a[k + 2] = x;
+      }
+  // insert each candidate strictly inside a triangle, clear of the
+  // boundary
+  for (unsigned c = 0; c < num_cand && !error; c++)
+    {
+      const double np[2]
+          = { (cand[2 * c] - u0) / su, (cand[2 * c + 1] - v0) / sv };
+      unsigned hit = tris->n, id, e = 3, nb = 0;
+      int close_by = 0;
+      for (unsigned l = 0; l < num_loops && !close_by; l++)
+        for (unsigned i = 0; i < loops[l].n && !close_by; i++)
+          close_by
+              = dist_point_seg_2d (np, &nuv[2 * loops[l].a[i]],
+                                   &nuv[2 * loops[l].a[(i + 1) % loops[l].n]])
+                < min_boundary_dist;
+      if (close_by)
+        continue;
+      // the triangle containing it, or with it on the edge e. The last
+      // ones first, next to the previous candidate.
+      for (unsigned k = tris->n - 3; hit == tris->n && k < tris->n; k -= 3)
+        {
+          unsigned on = 0;
+          int in = 1;
+          for (unsigned i = 0; i < 3 && in; i++)
+            {
+              const double *a = &nuv[2 * tris->a[k + i]],
+                           *b = &nuv[2 * tris->a[k + (i + 1) % 3]];
+              const double cr = cross_2d (a, b, np);
+              const double eps = 1e-9 * hypot (b[0] - a[0], b[1] - a[1]);
+              if (cr < -eps)
+                in = 0;
+              else if (cr <= eps)
+                {
+                  e = i;
+                  on++;
+                }
+            }
+          if (in && on <= 1)
+            {
+              hit = k;
+              if (!on)
+                e = 3;
+            }
+        }
+      if (hit == tris->n)
+        continue;
+      if (e < 3)
+        {
+          // on the edge p q of the triangle p q r: split it and its
+          // neighbor q p s, unless a boundary edge
+          const unsigned p = tris->a[hit + e], q = tris->a[hit + (e + 1) % 3];
+          if (bsearch (&(uint64_t){ edge_key (p, q) }, locked, num_locked,
+                       sizeof (uint64_t), cmp_u64))
+            continue;
+          for (nb = 0; nb + 2 < tris->n; nb += 3)
+            if (nb != hit
+                && ((tris->a[nb] == q && tris->a[nb + 1] == p)
+                    || (tris->a[nb + 1] == q && tris->a[nb + 2] == p)
+                    || (tris->a[nb + 2] == q && tris->a[nb] == p)))
+              break;
+          if (nb + 2 >= tris->n)
+            continue;
+        }
+      id = t->n;
+      if (uv_add (t, cand[2 * c], cand[2 * c + 1]))
+        {
+          error = 1;
+          break;
+        }
+      nuv[2 * id] = np[0];
+      nuv[2 * id + 1] = np[1];
+      if (e == 3)
+        {
+          const unsigned a = tris->a[hit], b = tris->a[hit + 1],
+                         cc = tris->a[hit + 2];
+          tris->a[hit + 2] = id;
+          error = list_add (tris, b) || list_add (tris, cc)
+                  || list_add (tris, id) || list_add (tris, cc)
+                  || list_add (tris, a) || list_add (tris, id);
+        }
+      else
+        {
+          // p q r -> p id r, id q r. q p s -> q id s, id p s
+          const unsigned q = tris->a[hit + (e + 1) % 3];
+          const unsigned r = tris->a[hit + (e + 2) % 3];
+          unsigned f = 0, s, p;
+          while (tris->a[nb + f] != q)
+            f++;
+          p = tris->a[nb + (f + 1) % 3];
+          s = tris->a[nb + (f + 2) % 3];
+          tris->a[hit + (e + 1) % 3] = id;
+          tris->a[nb + (f + 1) % 3] = id;
+          error = list_add (tris, id) || list_add (tris, q)
+                  || list_add (tris, r) || list_add (tris, id)
+                  || list_add (tris, p) || list_add (tris, s);
+        }
+    }
+  // Lawson flips of the unlocked interior edges, with the neighbors by
+  // the half-edges t * 3 + e of the edge e of triangle t
+  {
+    const unsigned ne = tris->n - tris->n % 3;
+    const size_t max_flips = (size_t)ne * 64 + 64;
+    size_t flips = 0;
+    refs = (Edge_Ref *)malloc ((ne ? ne : 1) * sizeof (Edge_Ref));
+    nbr = (unsigned *)malloc ((ne ? ne : 1) * sizeof (unsigned));
+    if (!refs || !nbr)
+      {
+        error = 1;
+        goto done;
+      }
+    for (unsigned h = 0; h < ne; h++)
+      {
+        refs[h].key = edge_key (tris->a[h], tris->a[h - h % 3 + (h + 1) % 3]);
+        refs[h].tri = h;
+        nbr[h] = NO_EDGE;
+      }
+    qsort (refs, ne, sizeof (Edge_Ref), cmp_edge_ref);
+    for (unsigned i = 0; i + 1 < ne; i++)
+      if (refs[i].key == refs[i + 1].key
+          && (i + 2 >= ne || refs[i + 2].key != refs[i].key)
+          && (!i || refs[i - 1].key != refs[i].key))
+        {
+          nbr[refs[i].tri] = refs[i + 1].tri;
+          nbr[refs[i + 1].tri] = refs[i].tri;
+        }
+    for (unsigned h = 0; h < ne && !error; h++)
+      if (nbr[h] != NO_EDGE && h < nbr[h])
+        error = list_add (&stack, h);
+    while (stack.n && !error && flips < max_flips)
+      {
+        const unsigned h = stack.a[--stack.n];
+        const unsigned g = nbr[h];
+        unsigned ta, tb, e, f, a, b, c, d, hbc, hca, had, hdb;
+        uint64_t key;
+        if (g == NO_EDGE)
+          continue;
+        ta = h - h % 3;
+        e = h % 3;
+        tb = g - g % 3;
+        f = g % 3;
+        a = tris->a[ta + e];
+        b = tris->a[ta + (e + 1) % 3];
+        c = tris->a[ta + (e + 2) % 3];
+        d = tris->a[tb + (f + 2) % 3];
+        key = edge_key (a, b);
+        if (bsearch (&key, locked, num_locked, sizeof (uint64_t), cmp_u64)
+            || cross_2d (&nuv[2 * c], &nuv[2 * a], &nuv[2 * d]) <= 1e-9
+            || cross_2d (&nuv[2 * d], &nuv[2 * b], &nuv[2 * c]) <= 1e-9
+            || !in_circumcircle (&nuv[2 * a], &nuv[2 * b], &nuv[2 * c],
+                                 &nuv[2 * d]))
+          continue;
+        hbc = nbr[ta + (e + 1) % 3];
+        hca = nbr[ta + (e + 2) % 3];
+        had = nbr[tb + (f + 1) % 3];
+        hdb = nbr[tb + (f + 2) % 3];
+        // a b c, b a d -> c a d, d b c
+        tris->a[ta] = c;
+        tris->a[ta + 1] = a;
+        tris->a[ta + 2] = d;
+        tris->a[tb] = d;
+        tris->a[tb + 1] = b;
+        tris->a[tb + 2] = c;
+        nbr[ta] = hca;
+        nbr[ta + 1] = had;
+        nbr[ta + 2] = tb + 2;
+        nbr[tb] = hdb;
+        nbr[tb + 1] = hbc;
+        nbr[tb + 2] = ta + 2;
+        if (hca != NO_EDGE)
+          nbr[hca] = ta;
+        if (had != NO_EDGE)
+          nbr[had] = ta + 1;
+        if (hdb != NO_EDGE)
+          nbr[hdb] = tb;
+        if (hbc != NO_EDGE)
+          nbr[hbc] = tb + 1;
+        error = list_add (&stack, ta) || list_add (&stack, ta + 1)
+                || list_add (&stack, tb) || list_add (&stack, tb + 1);
+        flips++;
+      }
+  }
+done:
+  free (nuv);
+  free (locked);
+  free (refs);
+  free (nbr);
+  free (stack.a);
+  return error;
+}
+
+typedef struct _tess_surf
+{
+  Acis_Surf a;
+  Acis_BSSurface b;
+  int is_spline;
+  int sgn;         /* the face normal against Su x Sv */
+  double *samples; /* the projector grid: u v x y z */
+  unsigned num_samples;
+} Tess_Surf;
+
+static void
+tsurf_eval (const Tess_Surf *ts, double u, double v, double *p)
+{
+  if (ts->is_spline)
+    acis_bssurface_eval (&ts->b, u, v, p);
+  else
+    surf_eval (&ts->a, u, v, p);
+}
+
+/* The unit normal Su x Sv by central differences, inside the B-spline
+   domain, nudged away from a degenerate pole */
+static void
+tsurf_normal (const Tess_Surf *ts, double u, double v, double n[3])
+{
+  double umin = -HUGE_VAL, umax = HUGE_VAL, vmin = -HUGE_VAL, vmax = HUGE_VAL;
+  double du = 1e-5, dv = 1e-5;
+  if (ts->is_spline)
+    {
+      umin = ts->b.umin;
+      umax = ts->b.umax;
+      vmin = ts->b.vmin;
+      vmax = ts->b.vmax;
+      du = fmax (1e-6, (umax - umin) * 1e-4);
+      dv = fmax (1e-6, (vmax - vmin) * 1e-4);
+    }
+  for (int pass = 0; pass < 2; pass++)
+    {
+      double a[3], b[3], su[3], sv[3];
+      tsurf_eval (ts, fmin (umax, u + du), v, a);
+      tsurf_eval (ts, fmax (umin, u - du), v, b);
+      for (int k = 0; k < 3; k++)
+        su[k] = a[k] - b[k];
+      tsurf_eval (ts, u, fmin (vmax, v + dv), a);
+      tsurf_eval (ts, u, fmax (vmin, v - dv), b);
+      for (int k = 0; k < 3; k++)
+        sv[k] = a[k] - b[k];
+      v_cross (su, sv, n);
+      if (v_len (n) >= 1e-12)
+        break;
+      u += (!ts->is_spline || u < 0.5 * (umin + umax)) ? du * 5.0 : -du * 5.0;
+      v += (!ts->is_spline || v < 0.5 * (vmin + vmax)) ? dv * 5.0 : -dv * 5.0;
+    }
+  v_norm (n);
+}
+
+/* The coarse grid of the point to (u,v) projector of a B-spline surface */
+static int
+tsurf_samples (Tess_Surf *ts)
+{
+  const unsigned g = 13;
+  const Acis_BSSurface *b = &ts->b;
+  ts->samples = (double *)malloc (g * g * 5 * sizeof (double));
+  if (!ts->samples)
+    return 1;
+  for (unsigned iv = 0; iv < g; iv++)
+    for (unsigned iu = 0; iu < g; iu++)
+      {
+        double *s = &ts->samples[(iv * g + iu) * 5];
+        s[0] = b->umin + (b->umax - b->umin) * iu / (g - 1);
+        s[1] = b->vmin + (b->vmax - b->vmin) * iv / (g - 1);
+        acis_bssurface_eval (b, s[0], s[1], &s[2]);
+      }
+  ts->num_samples = g * g;
+  return 0;
+}
+
+static double
+dist2_3d (const double *a, const double *b)
+{
+  return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])
+         + (a[2] - b[2]) * (a[2] - b[2]);
+}
+
+/* The (u,v) of a model point on a B-spline surface: the nearest grid
+   sample or the hint, refined by Gauss-Newton steps */
+static void
+tsurf_project (const Tess_Surf *ts, const double *pt, const double *hint,
+               double uv[2])
+{
+  const Acis_BSSurface *b = &ts->b;
+  const double du_span = fmax (1e-9, b->umax - b->umin);
+  const double dv_span = fmax (1e-9, b->vmax - b->vmin);
+  const double eps_u = du_span * 1e-5, eps_v = dv_span * 1e-5;
+  double u = 0.5 * (b->umin + b->umax), v = 0.5 * (b->vmin + b->vmax);
+  double best = HUGE_VAL;
+  if (hint)
+    {
+      double hp[3];
+      acis_bssurface_eval (b, hint[0], hint[1], hp);
+      best = dist2_3d (hp, pt);
+      u = hint[0];
+      v = hint[1];
+    }
+  for (unsigned i = 0; i < ts->num_samples; i++)
+    {
+      const double *s = &ts->samples[i * 5];
+      const double d2 = dist2_3d (&s[2], pt);
+      if (d2 < best)
+        {
+          best = d2;
+          u = s[0];
+          v = s[1];
+        }
+    }
+  for (int it = 0; it < 10; it++)
+    {
+      double p[3], pu[3], mu[3], pv[3], mv[3], r[3], su[3], sv[3], q[3];
+      double err2, a11, a12, a22, b1, b2, det, step_u, step_v, nu, nv;
+      const double u_hi = fmin (b->umax, u + eps_u),
+                   u_lo = fmax (b->umin, u - eps_u);
+      const double v_hi = fmin (b->vmax, v + eps_v),
+                   v_lo = fmax (b->vmin, v - eps_v);
+      const double inv_du = 1.0 / fmax (1e-15, u_hi - u_lo);
+      const double inv_dv = 1.0 / fmax (1e-15, v_hi - v_lo);
+      acis_bssurface_eval (b, u, v, p);
+      for (int k = 0; k < 3; k++)
+        r[k] = p[k] - pt[k];
+      err2 = v_dot (r, r);
+      if (err2 < 1e-14)
+        break;
+      acis_bssurface_eval (b, u_hi, v, pu);
+      acis_bssurface_eval (b, u_lo, v, mu);
+      acis_bssurface_eval (b, u, v_hi, pv);
+      acis_bssurface_eval (b, u, v_lo, mv);
+      for (int k = 0; k < 3; k++)
+        {
+          su[k] = (pu[k] - mu[k]) * inv_du;
+          sv[k] = (pv[k] - mv[k]) * inv_dv;
+        }
+      a11 = v_dot (su, su) + 1e-12;
+      a12 = v_dot (su, sv);
+      a22 = v_dot (sv, sv) + 1e-12;
+      b1 = -v_dot (su, r);
+      b2 = -v_dot (sv, r);
+      det = a11 * a22 - a12 * a12;
+      if (fabs (det) < 1e-18)
+        break;
+      step_u = (a22 * b1 - a12 * b2) / det;
+      step_v = (a11 * b2 - a12 * b1) / det;
+      step_u = fmax (-0.25 * du_span, fmin (0.25 * du_span, step_u));
+      step_v = fmax (-0.25 * dv_span, fmin (0.25 * dv_span, step_v));
+      nu = fmin (fmax (u + step_u, b->umin), b->umax);
+      nv = fmin (fmax (v + step_v, b->vmin), b->vmax);
+      acis_bssurface_eval (b, nu, nv, q);
+      if (dist2_3d (q, pt) < err2)
+        {
+          u = nu;
+          v = nv;
+          continue;
+        }
+      nu = fmin (fmax (u + 0.5 * step_u, b->umin), b->umax);
+      nv = fmin (fmax (v + 0.5 * step_v, b->vmin), b->vmax);
+      acis_bssurface_eval (b, nu, nv, q);
+      if (dist2_3d (q, pt) >= err2)
+        break;
+      u = nu;
+      v = nv;
+    }
+  uv[0] = u;
+  uv[1] = v;
+}
+
+/* Snaps (u,v) across the seam of a closed B-spline surface, when it
+   jumped by more than 0.45 of the span from prev */
+static void
+tsurf_seam (const Tess_Surf *ts, int uclosed, int vclosed, const double *pt,
+            const double *prev, double uv[2])
+{
+  const Acis_BSSurface *b = &ts->b;
+  double q[3];
+  if (uclosed && fabs (uv[0] - prev[0]) > 0.45 * (b->umax - b->umin))
+    {
+      const double c = fabs (uv[0] - b->umin) < fabs (uv[0] - b->umax)
+                           ? b->umax
+                           : b->umin;
+      acis_bssurface_eval (b, c, uv[1], q);
+      if (sqrt (dist2_3d (q, pt)) < 1e-2)
+        uv[0] = c;
+    }
+  if (vclosed && fabs (uv[1] - prev[1]) > 0.45 * (b->vmax - b->vmin))
+    {
+      const double c = fabs (uv[1] - b->vmin) < fabs (uv[1] - b->vmax)
+                           ? b->vmax
+                           : b->vmin;
+      acis_bssurface_eval (b, uv[0], c, q);
+      if (sqrt (dist2_3d (q, pt)) < 1e-2)
+        uv[1] = c;
+    }
+}
+
+/* The face to triangulate: its boundary loops as node ids, and its regions
+   of an outer loop and its holes */
+typedef struct _tess_region
+{
+  unsigned outer;
+  Acis_List holes;
+} Tess_Region;
+
+typedef struct _tess_face
+{
+  Uv_Nodes t;
+  Acis_List *loops;
+  unsigned num_loops, alloc_loops;
+  Tess_Region *regions;
+  unsigned num_regions, alloc_regions;
+  /* the model points of the first nodes, on the edges of a B-spline
+     face, which its (u,v) only approximate */
+  double *xyz;
+  unsigned num_xyz;
+} Tess_Face;
+
+static void
+tess_face_free (Tess_Face *tf)
+{
+  for (unsigned i = 0; i < tf->num_loops; i++)
+    free (tf->loops[i].a);
+  for (unsigned i = 0; i < tf->num_regions; i++)
+    free (tf->regions[i].holes.a);
+  free (tf->loops);
+  free (tf->regions);
+  free (tf->t.uv);
+  free (tf->xyz);
+  memset (tf, 0, sizeof (*tf));
+}
+
+/* A new empty loop. Returns its index, or -1 */
+static int
+tess_loop_new (Tess_Face *tf)
+{
+  if (tf->num_loops >= tf->alloc_loops)
+    {
+      const unsigned na = tf->alloc_loops ? tf->alloc_loops * 2 : 8;
+      Acis_List *a = (Acis_List *)realloc (tf->loops, na * sizeof (Acis_List));
+      if (!a)
+        return -1;
+      tf->loops = a;
+      tf->alloc_loops = na;
+    }
+  memset (&tf->loops[tf->num_loops], 0, sizeof (Acis_List));
+  return (int)tf->num_loops++;
+}
+
+/* Adds the node to the loop */
+static int
+tess_loop_add (Tess_Face *tf, int loop, double u, double v)
+{
+  return uv_add (&tf->t, u, v) || list_add (&tf->loops[loop], tf->t.n - 1);
+}
+
+static int
+tess_region_new (Tess_Face *tf, unsigned outer)
+{
+  if (tf->num_regions >= tf->alloc_regions)
+    {
+      const unsigned na = tf->alloc_regions ? tf->alloc_regions * 2 : 4;
+      Tess_Region *a
+          = (Tess_Region *)realloc (tf->regions, na * sizeof (Tess_Region));
+      if (!a)
+        return -1;
+      tf->regions = a;
+      tf->alloc_regions = na;
+    }
+  memset (&tf->regions[tf->num_regions], 0, sizeof (Tess_Region));
+  tf->regions[tf->num_regions].outer = outer;
+  return (int)tf->num_regions++;
+}
+
+/* The steps of an angle span */
+static unsigned
+arc_steps (double span, unsigned segments)
+{
+  const double n = ceil (fabs (span) * segments / TWO_PI - 1e-9);
+  return n < 1.0 ? 1 : n > 4096.0 ? 4096 : (unsigned)n;
+}
+
+/* A loop around the period of axis a, as open chain in (a, b) from
+   a = cut to cut + 2 pi, a increasing */
+static int
+wrap_chain (const Uv_Loop *l, int axis, int w, double cut, Uv_Nodes *ch)
+{
+  const unsigned n = l->n;
+  double *q = (double *)malloc ((size_t)n * 2 * sizeof (double));
+  double shift, lev, X[2];
+  unsigned j;
+  int error = 0;
+  ch->n = 0;
+  if (!q)
+    return 1;
+  // reversed: continuous after the start, one period on
+  for (unsigned i = 0; i < n; i++)
+    {
+      const Uv_Pt *p = &l->p[w > 0 ? i : (n - i) % n];
+      q[2 * i] = (axis ? p->v : p->u) + (w < 0 && i ? TWO_PI : 0.0);
+      q[2 * i + 1] = axis ? p->u : p->v;
+    }
+  shift = floor ((q[0] - cut) / TWO_PI) * TWO_PI;
+  lev = cut + TWO_PI;
+#define CH_A(k) (q[2 * ((k) % n)] - shift + TWO_PI * (double)((k) / n))
+#define CH_B(k) (q[2 * ((k) % n) + 1])
+  for (j = 0; j < 2 * n; j++)
+    if (CH_A (j) < lev && lev <= CH_A (j + 1))
+      break;
+  if (j == 2 * n)
+    {
+      free (q);
+      return 1;
+    }
+  {
+    const double a0 = CH_A (j), a1 = CH_A (j + 1);
+    const double s = (lev - a0) / (a1 - a0);
+    X[0] = cut;
+    X[1] = CH_B (j) + s * (CH_B (j + 1) - CH_B (j));
+  }
+  error = uv_add (ch, X[0], X[1]);
+  for (unsigned k = j + 1; k <= j + n && !error; k++)
+    {
+      const double a = CH_A (k) - TWO_PI, b = CH_B (k);
+      const double *last = UV (ch, ch->n - 1);
+      if (a >= lev - 1e-12
+          || (fabs (a - last[0]) < 1e-12 && fabs (b - last[1]) < 1e-12))
+        continue;
+      error = uv_add (ch, a, b);
+    }
+  if (!error)
+    error = uv_add (ch, lev, X[1]);
+#undef CH_A
+#undef CH_B
+  free (q);
+  return error;
+}
+
+/* A chain along a bound of the domain, at b from a = cut on, subdivided
+   unless at a singular bound */
+static int
+bound_chain (double cut, double b, int singular, unsigned segments,
+             Uv_Nodes *ch)
+{
+  const unsigned n = singular ? 1 : arc_steps (TWO_PI, segments);
+  int error = 0;
+  ch->n = 0;
+  for (unsigned i = 0; i <= n && !error; i++)
+    error = uv_add (ch, cut + TWO_PI * i / n, b);
+  return error;
+}
+
+/* The band between the lower and upper chain, in (a, b), as new loop and
+   region. Its sides at a = cut and cut + 2 pi are subdivided along a
+   curved b. */
+static int
+tess_band (Tess_Face *tf, int axis, const Uv_Nodes *lo, double lo_shift,
+           const Uv_Nodes *hi, double hi_shift, int bcurved, unsigned segments)
+{
+  const int l = tess_loop_new (tf);
+  int error = l < 0;
+  const double *le = UV (lo, lo->n - 1), *he = UV (hi, hi->n - 1);
+  const double *ls = UV (lo, 0), *hs = UV (hi, 0);
+  unsigned ns;
+#define ADD(a, b)                                                             \
+  (axis ? tess_loop_add (tf, l, b, a) : tess_loop_add (tf, l, a, b))
+  for (unsigned i = 0; i < lo->n && !error; i++)
+    error = ADD (UV (lo, i)[0], UV (lo, i)[1] + lo_shift);
+  ns = bcurved ? arc_steps ((he[1] + hi_shift) - (le[1] + lo_shift), segments)
+               : 1;
+  for (unsigned i = 1; i < ns && !error; i++)
+    error = ADD (le[0],
+                 le[1] + lo_shift
+                     + ((he[1] + hi_shift) - (le[1] + lo_shift)) * i / ns);
+  for (unsigned i = hi->n; i-- > 0 && !error;)
+    error = ADD (UV (hi, i)[0], UV (hi, i)[1] + hi_shift);
+  ns = bcurved ? arc_steps ((hs[1] + hi_shift) - (ls[1] + lo_shift), segments)
+               : 1;
+  for (unsigned i = 1; i < ns && !error; i++)
+    error = ADD (ls[0],
+                 hs[1] + hi_shift
+                     - ((hs[1] + hi_shift) - (ls[1] + lo_shift)) * i / ns);
+#undef ADD
+  if (!error && tess_region_new (tf, (unsigned)l) < 0)
+    error = 1;
+  return error;
+}
+
+/* A point of the a axis outside the loops, the farthest from their
+   ranges, of the given loops (or all) */
+static double
+free_cut (const Acis_Face_Uv *f, int axis, const int *use, double dflt)
+{
+  double best = dflt, bestd = -1.0;
+  int any = 0;
+  for (unsigned l = 0; l < f->num_loops; l++)
+    any |= use[l];
+  if (!any)
+    return dflt;
+  for (int k = 0; k < 360; k++)
+    {
+      const double c = -M_PI + TWO_PI * k / 360;
+      double d = HUGE_VAL;
+      for (unsigned l = 0; l < f->num_loops; l++)
+        {
+          const Uv_Loop *ul = &f->loops[l];
+          double lo = HUGE_VAL, hi = -HUGE_VAL;
+          if (!use[l])
+            continue;
+          for (unsigned i = 0; i < ul->n; i++)
+            {
+              const double a = axis ? ul->p[i].v : ul->p[i].u;
+              lo = fmin (lo, a);
+              hi = fmax (hi, a);
+            }
+          if (hi - lo >= TWO_PI)
+            return dflt;
+          {
+            // c in [lo, hi] modulo the period, else the distance
+            const double x = mod_2pi (c - lo);
+            const double dd
+                = x <= hi - lo ? 0.0 : fmin (x - (hi - lo), TWO_PI - x);
+            d = fmin (d, dd);
+          }
+        }
+      if (d > bestd)
+        {
+          bestd = d;
+          best = c;
+        }
+    }
+  return best;
+}
+
+/* Adds the loop as hole of the region containing it, shifted by
+   periods */
+static int
+tess_hole (Tess_Face *tf, const Uv_Loop *ul, int uper, int vper)
+{
+  for (unsigned r = 0; r < tf->num_regions; r++)
+    {
+      const Acis_List *outer = &tf->loops[tf->regions[r].outer];
+      for (int ku = uper ? -2 : 0; ku <= (uper ? 2 : 0); ku++)
+        for (int kv = vper ? -2 : 0; kv <= (vper ? 2 : 0); kv++)
+          {
+            const double p[2]
+                = { ul->p[0].u + ku * TWO_PI, ul->p[0].v + kv * TWO_PI };
+            int l;
+            if (!point_in_polygon_2d (&tf->t, outer, p))
+              continue;
+            l = tess_loop_new (tf);
+            if (l < 0)
+              return 1;
+            for (unsigned i = 0; i < ul->n; i++)
+              if (tess_loop_add (tf, l, ul->p[i].u + ku * TWO_PI,
+                                 ul->p[i].v + kv * TWO_PI))
+                return 1;
+            return list_add (&tf->regions[r].holes, (unsigned)l);
+          }
+    }
+  return 0; // not inside: dropped
+}
+
+/* The loops and regions of a face on an analytic surface. Returns 1 if
+   unsupported. */
+static int
+tess_analytic_face (const Acis_Model *m, unsigned face, const Tess_Surf *ts,
+                    unsigned segments, Tess_Face *tf)
+{
+  const Acis_Surf *s = &ts->a;
+  Acis_Face_Uv f;
+  int *wind = NULL, *use = NULL;
+  int axis = -1, error = 0;
+  double lo = 0.0, hi = 0.0;
+  int has_lo = 0, has_hi = 0, sing_lo = 0, sing_hi = 0;
+  if (acis_face_uv (m, face, s, segments, &f))
+    {
+      face_uv_free (&f);
+      return 1;
+    }
+  wind = (int *)calloc (f.num_loops ? f.num_loops : 1, sizeof (int));
+  use = (int *)calloc (f.num_loops ? f.num_loops : 1, sizeof (int));
+  if (!wind || !use)
+    {
+      error = 1;
+      goto done;
+    }
+  for (unsigned l = 0; l < f.num_loops && !error; l++)
+    {
+      const Uv_Loop *ul = &f.loops[l];
+      const int wu = s->uper ? winding (ul, 0) : 0;
+      const int wv = s->vper ? winding (ul, 1) : 0;
+      if (ul->n < 3) // the apex of a cone
+        continue;
+      if ((wu && wv) || abs (wu) > 1 || abs (wv) > 1 || (wu && axis == 1)
+          || (wv && axis == 0))
+        error = 1;
+      else if (wu || wv)
+        {
+          axis = wu ? 0 : 1;
+          wind[l] = wu ? wu : wv;
+        }
+    }
+  if (error)
+    goto done;
+  // the bounds in v
+  if (s->type == SURF_SPHERE)
+    {
+      has_lo = has_hi = sing_lo = sing_hi = 1;
+      lo = -M_PI / 2;
+      hi = M_PI / 2;
+    }
+  else if (s->type == SURF_TORUS && s->lim > 0.0)
+    {
+      has_lo = has_hi = sing_lo = sing_hi = 1;
+      lo = -s->lim;
+      hi = s->lim;
+    }
+  else if (s->type == SURF_CONE && fabs (s->tana) > 1e-12)
+    {
+      if (s->tana > 0.0)
+        {
+          has_lo = sing_lo = 1;
+          lo = -s->r / s->tana;
+        }
+      else
+        {
+          has_hi = sing_hi = 1;
+          hi = -s->r / s->tana;
+        }
+    }
+  if (axis < 0)
+    {
+      // closed loops in (u,v): the outer loop and its holes, or the whole
+      // closed domain with holes
+      const int closed = s->uper && (s->vper || (has_lo && has_hi));
+      unsigned outer = f.num_loops, npos = 0;
+      double best = -1.0;
+      for (unsigned l = 0; l < f.num_loops; l++)
+        {
+          const Uv_Loop *ul = &f.loops[l];
+          double area = 0.0;
+          if (ul->n < 3)
+            continue;
+          for (unsigned i = 0; i < ul->n; i++)
+            {
+              const Uv_Pt *a = &ul->p[i], *b = &ul->p[(i + 1) % ul->n];
+              area += a->u * b->v - b->u * a->v;
+            }
+          area *= 0.5;
+          if (closed ? area * ts->sgn > 0.0 : fabs (area) > best)
+            {
+              outer = l;
+              best = fabs (area);
+              npos++;
+            }
+        }
+      if (closed && npos > 1)
+        {
+          error = 1;
+          goto done;
+        }
+      if (outer < f.num_loops)
+        {
+          const Uv_Loop *ul = &f.loops[outer];
+          const int l = tess_loop_new (tf);
+          if (l < 0)
+            {
+              error = 1;
+              goto done;
+            }
+          for (unsigned i = 0; i < ul->n && !error; i++)
+            error = tess_loop_add (tf, l, ul->p[i].u, ul->p[i].v);
+          if (!error && tess_region_new (tf, (unsigned)l) < 0)
+            error = 1;
+        }
+      else if (closed)
+        {
+          // the domain, cut outside the holes
+          Uv_Nodes clo = { NULL, 0, 0 }, chi = { NULL, 0, 0 };
+          double cut_u, cut_v = -M_PI;
+          for (unsigned l = 0; l < f.num_loops; l++)
+            use[l] = f.loops[l].n >= 3;
+          cut_u = free_cut (&f, 0, use, -M_PI);
+          if (s->vper)
+            {
+              cut_v = free_cut (&f, 1, use, -M_PI);
+              error
+                  = bound_chain (cut_u, cut_v, 0, segments, &clo)
+                    || bound_chain (cut_u, cut_v + TWO_PI, 0, segments, &chi);
+            }
+          else
+            error = bound_chain (cut_u, lo, sing_lo, segments, &clo)
+                    || bound_chain (cut_u, hi, sing_hi, segments, &chi);
+          if (!error)
+            error = tess_band (tf, 0, &clo, 0.0, &chi, 0.0, 1, segments);
+          free (clo.uv);
+          free (chi.uv);
+        }
+      else
+        error = 1; // unbounded
+      for (unsigned l = 0; l < f.num_loops && !error; l++)
+        if (l != outer && f.loops[l].n >= 3)
+          {
+            if (!s->uper && !s->vper && tf->num_regions)
+              {
+                // a plane: no periods
+                const Uv_Loop *ul = &f.loops[l];
+                const int h = tess_loop_new (tf);
+                error = h < 0;
+                for (unsigned i = 0; i < ul->n && !error; i++)
+                  error = tess_loop_add (tf, h, ul->p[i].u, ul->p[i].v);
+                if (!error)
+                  error = list_add (&tf->regions[0].holes, (unsigned)h);
+              }
+            else
+              error = tess_hole (tf, &f.loops[l], s->uper, s->vper);
+          }
+    }
+  else
+    {
+      // the loops around the period of axis a: bands between them in b,
+      // cut at a = cut outside the holes
+      const int bper = axis ? s->uper : s->vper;
+      const int bcurved = axis || s->type != SURF_CONE;
+      Uv_Nodes *ch;
+      unsigned *ord, nch = 0;
+      double cut;
+      int *above;
+      for (unsigned l = 0; l < f.num_loops; l++)
+        use[l] = f.loops[l].n >= 3 && !wind[l];
+      cut = free_cut (&f, axis, use, -M_PI);
+      ch = (Uv_Nodes *)calloc (f.num_loops, sizeof (Uv_Nodes));
+      ord = (unsigned *)calloc (f.num_loops, sizeof (unsigned));
+      above = (int *)calloc (f.num_loops, sizeof (int));
+      if (!ch || !ord || !above)
+        error = 1;
+      for (unsigned l = 0; l < f.num_loops && !error; l++)
+        {
+          unsigned k;
+          if (!wind[l])
+            continue;
+          if (wrap_chain (&f.loops[l], axis, wind[l], cut, &ch[nch]))
+            {
+              error = 1;
+              break;
+            }
+          // the face is left of its boundary in (u,v) for sgn 1
+          above[nch] = axis ? wind[l] * ts->sgn < 0 : wind[l] * ts->sgn > 0;
+          if (bper && nch)
+            {
+              // into the period of the first chain
+              const double d = UV (&ch[nch], 0)[1] - UV (&ch[0], 0)[1];
+              const double k2 = floor (d / TWO_PI) * TWO_PI;
+              for (unsigned i = 0; i < ch[nch].n; i++)
+                ch[nch].uv[2 * i + 1] -= k2;
+            }
+          // sorted by b at the cut
+          k = nch;
+          while (k > 0 && UV (&ch[ord[k - 1]], 0)[1] > UV (&ch[nch], 0)[1])
+            {
+              ord[k] = ord[k - 1];
+              k--;
+            }
+          ord[k] = nch;
+          nch++;
+        }
+      for (unsigned i = 0; i <= nch && !error && nch; i++)
+        {
+          Uv_Nodes bnd = { NULL, 0, 0 };
+          if (bper)
+            {
+              // cyclic: chain i to chain i + 1, the last to the first.
+              // One chain: the face is on both sides.
+              if (i < nch
+                  && (nch == 1
+                      || (above[ord[i]] && !above[ord[(i + 1) % nch]])))
+                error = tess_band (
+                    tf, axis, &ch[ord[i]], 0.0, &ch[ord[(i + 1) % nch]],
+                    i + 1 < nch ? 0.0 : TWO_PI, bcurved, segments);
+            }
+          else if (i == 0)
+            {
+              if (!above[ord[0]] && has_lo)
+                error = bound_chain (cut, lo, sing_lo, segments, &bnd)
+                        || tess_band (tf, axis, &bnd, 0.0, &ch[ord[0]], 0.0,
+                                      bcurved, segments);
+            }
+          else if (i == nch)
+            {
+              if (above[ord[nch - 1]] && has_hi)
+                error = bound_chain (cut, hi, sing_hi, segments, &bnd)
+                        || tess_band (tf, axis, &ch[ord[nch - 1]], 0.0, &bnd,
+                                      0.0, bcurved, segments);
+            }
+          else if (above[ord[i - 1]] && !above[ord[i]])
+            error = tess_band (tf, axis, &ch[ord[i - 1]], 0.0, &ch[ord[i]],
+                               0.0, bcurved, segments);
+          free (bnd.uv);
+        }
+      for (unsigned l = 0; l < f.num_loops && !error; l++)
+        if (use[l])
+          error = tess_hole (tf, &f.loops[l], s->uper, s->vper);
+      for (unsigned i = 0; ch && i < nch; i++)
+        free (ch[i].uv);
+      free (ch);
+      free (ord);
+      free (above);
+    }
+done:
+  free (wind);
+  free (use);
+  face_uv_free (&f);
+  return error;
+}
+
+/* The loops and region of a face on a B-spline surface, projected into
+   (u,v). Without loops the whole domain. */
+static int
+tess_spline_face (const Acis_Model *m, unsigned face, const Tess_Surf *ts,
+                  unsigned segments, unsigned nu, unsigned nv, Tess_Face *tf)
+{
+  const Acis_BSSurface *b = &ts->b;
+  Acis_List loops = { NULL, 0, 0 }, edges = { NULL, 0, 0 };
+  double pa[3], pb[3];
+  int uclosed, vclosed, error = 0;
+  unsigned outer = 0;
+  double best = -1.0;
+  acis_bssurface_eval (b, b->umin, 0.5 * (b->vmin + b->vmax), pa);
+  acis_bssurface_eval (b, b->umax, 0.5 * (b->vmin + b->vmax), pb);
+  uclosed = b->uform != 0 || sqrt (dist2_3d (pa, pb)) < 1e-4;
+  acis_bssurface_eval (b, 0.5 * (b->umin + b->umax), b->vmin, pa);
+  acis_bssurface_eval (b, 0.5 * (b->umin + b->umax), b->vmax, pb);
+  vclosed = b->vform != 0 || sqrt (dist2_3d (pa, pb)) < 1e-4;
+  acis_walk (m, acis_ref_type (m, &m->recs[face], "loop"), "loop", &loops);
+  for (unsigned l = 0; l < loops.n && !error; l++)
+    {
+      double *pts = NULL;
+      unsigned n = 0, first;
+      int tl;
+      if (acis_loop_points (m, loops.a[l], segments, &edges, &pts, &n)
+          || n < 3)
+        {
+          free (pts);
+          continue;
+        }
+      tl = tess_loop_new (tf);
+      error = tl < 0;
+      first = tf->t.n;
+      if (!error)
+        {
+          double *xyz = (double *)realloc (tf->xyz, ((size_t)first + n) * 3
+                                                        * sizeof (double));
+          if (xyz)
+            {
+              tf->xyz = xyz;
+              memcpy (&xyz[first * 3], pts, (size_t)n * 3 * sizeof (double));
+              tf->num_xyz = first + n;
+            }
+          else
+            error = 1;
+        }
+      for (unsigned i = 0; i < n && !error; i++)
+        {
+          double uv[2];
+          tsurf_project (ts, &pts[i * 3], i ? UV (&tf->t, tf->t.n - 1) : NULL,
+                         uv);
+          if (i)
+            tsurf_seam (ts, uclosed, vclosed, &pts[i * 3],
+                        UV (&tf->t, tf->t.n - 1), uv);
+          error = tess_loop_add (tf, tl, uv[0], uv[1]);
+        }
+      if (!error && (uclosed || vclosed))
+        {
+          // the first point, against the second
+          double uv[2];
+          uv[0] = UV (&tf->t, first)[0];
+          uv[1] = UV (&tf->t, first)[1];
+          tsurf_seam (ts, uclosed, vclosed, pts, UV (&tf->t, first + 1), uv);
+          tf->t.uv[2 * first] = uv[0];
+          tf->t.uv[2 * first + 1] = uv[1];
+        }
+      if (!error)
+        {
+          const double area = fabs (
+              signed_area_2d (&tf->t, tf->loops[tl].a, tf->loops[tl].n));
+          if (area > best)
+            {
+              best = area;
+              outer = (unsigned)tl;
+            }
+        }
+      free (pts);
+    }
+  free (loops.a);
+  free (edges.a);
+  if (error)
+    return 1;
+  if (!tf->num_loops)
+    {
+      // the whole domain, subdivided on the sides
+      const int l = tess_loop_new (tf);
+      error = l < 0;
+      for (unsigned i = 0; i < nu && !error; i++)
+        error = tess_loop_add (tf, l, b->umin + (b->umax - b->umin) * i / nu,
+                               b->vmin);
+      for (unsigned i = 0; i < nv && !error; i++)
+        error = tess_loop_add (tf, l, b->umax,
+                               b->vmin + (b->vmax - b->vmin) * i / nv);
+      for (unsigned i = nu; i > 0 && !error; i--)
+        error = tess_loop_add (tf, l, b->umin + (b->umax - b->umin) * i / nu,
+                               b->vmax);
+      for (unsigned i = nv; i > 0 && !error; i--)
+        error = tess_loop_add (tf, l, b->umin,
+                               b->vmin + (b->vmax - b->vmin) * i / nv);
+      outer = (unsigned)l;
+    }
+  if (!error && tess_region_new (tf, outer) < 0)
+    error = 1;
+  for (unsigned l = 0; l < tf->num_loops && !error; l++)
+    if (l != outer)
+      error = list_add (&tf->regions[0].holes, l);
+  return error;
+}
+
+static int
+mesh_add_vertex (Acis_Mesh *mesh, const double *p)
+{
+  if (mesh->num_vertices >= mesh->alloc_vertices)
+    {
+      const unsigned na
+          = mesh->alloc_vertices ? mesh->alloc_vertices * 2 : 256;
+      BITCODE_3BD *a
+          = (BITCODE_3BD *)realloc (mesh->vertices, na * sizeof (BITCODE_3BD));
+      if (!a)
+        return 1;
+      mesh->vertices = a;
+      mesh->alloc_vertices = na;
+    }
+  mesh->vertices[mesh->num_vertices].x = p[0];
+  mesh->vertices[mesh->num_vertices].y = p[1];
+  mesh->vertices[mesh->num_vertices].z = p[2];
+  mesh->num_vertices++;
+  return 0;
+}
+
+static int
+mesh_add_triangle (Acis_Mesh *mesh, unsigned a, unsigned b, unsigned c)
+{
+  if (mesh->num_triangles >= mesh->alloc_triangles)
+    {
+      const unsigned na
+          = mesh->alloc_triangles ? mesh->alloc_triangles * 2 : 256;
+      unsigned *t
+          = (unsigned *)realloc (mesh->triangles, na * 3 * sizeof (unsigned));
+      if (!t)
+        return 1;
+      mesh->triangles = t;
+      mesh->alloc_triangles = na;
+    }
+  mesh->triangles[mesh->num_triangles * 3] = a;
+  mesh->triangles[mesh->num_triangles * 3 + 1] = b;
+  mesh->triangles[mesh->num_triangles * 3 + 2] = c;
+  mesh->num_triangles++;
+  return 0;
+}
+
+/* Triangulates the regions of the face, and adds them to the mesh */
+static int
+tess_regions (Tess_Face *tf, const Tess_Surf *ts, int curved, unsigned nu,
+              unsigned nv, double min_dist, const Acis_Body_Xform *x,
+              Acis_Mesh *mesh)
+{
+  Acis_List tris = { NULL, 0, 0 }, ring = { NULL, 0, 0 };
+  Acis_List rtris = { NULL, 0, 0 };
+  Acis_List *holes = NULL, *bnd = NULL;
+  double *cand = NULL, *pts = NULL;
+  unsigned base;
+  double vote = 0.0;
+  int flip;
+  int error = 0;
+  for (unsigned r = 0; r < tf->num_regions && !error; r++)
+    {
+      const Tess_Region *rg = &tf->regions[r];
+      const unsigned nh = rg->holes.n;
+      Acis_List *h
+          = (Acis_List *)realloc (holes, (nh + 1) * sizeof (Acis_List));
+      Acis_List *bl
+          = (Acis_List *)realloc (bnd, (nh + 1) * sizeof (Acis_List));
+      if (h)
+        holes = h;
+      if (bl)
+        bnd = bl;
+      if (!h || !bl)
+        {
+          error = 1;
+          break;
+        }
+      for (unsigned i = 0; i < nh; i++)
+        holes[i] = tf->loops[rg->holes.a[i]];
+      rtris.n = 0;
+      error = bridge_holes_2d (&tf->t, &tf->loops[rg->outer], holes, nh, &ring)
+              || ear_clip_2d (&tf->t, &ring, &rtris);
+      if (!error && curved && rtris.n)
+        {
+          // interior grid points in the box of the region
+          const Acis_List *ol = &tf->loops[rg->outer];
+          double u0 = UV (&tf->t, ol->a[0])[0], u1 = u0;
+          double v0 = UV (&tf->t, ol->a[0])[1], v1 = v0;
+          unsigned nc = 0;
+          for (unsigned i = 1; i < ol->n; i++)
+            {
+              u0 = fmin (u0, UV (&tf->t, ol->a[i])[0]);
+              u1 = fmax (u1, UV (&tf->t, ol->a[i])[0]);
+              v0 = fmin (v0, UV (&tf->t, ol->a[i])[1]);
+              v1 = fmax (v1, UV (&tf->t, ol->a[i])[1]);
+            }
+          free (cand);
+          cand = (double *)malloc ((size_t)nu * nv * 2 * sizeof (double));
+          if (!cand)
+            error = 1;
+          for (unsigned iv = 1; iv < nv && !error; iv++)
+            for (unsigned iu = 1; iu < nu; iu++)
+              {
+                cand[2 * nc] = u0 + (u1 - u0) * iu / nu;
+                cand[2 * nc + 1] = v0 + (v1 - v0) * iv / nv;
+                nc++;
+              }
+          bnd[0] = *ol;
+          for (unsigned i = 0; i < nh; i++)
+            bnd[i + 1] = holes[i];
+          if (!error)
+            error = refine_uv_triangulation (&tf->t, &rtris, bnd, nh + 1, cand,
+                                             nc, min_dist);
+        }
+      for (unsigned i = 0; i < rtris.n && !error; i++)
+        error = list_add (&tris, rtris.a[i]);
+      ring.n = 0;
+    }
+  // the nodes on the surface
+  base = mesh->num_vertices;
+  if (!error && tf->t.n)
+    {
+      pts = (double *)malloc ((size_t)tf->t.n * 3 * sizeof (double));
+      if (!pts)
+        error = 1;
+    }
+  for (unsigned i = 0; i < tf->t.n && !error; i++)
+    {
+      double p[3];
+      if (i < tf->num_xyz)
+        v_set (&pts[i * 3], &tf->xyz[i * 3]);
+      else
+        tsurf_eval (ts, UV (&tf->t, i)[0], UV (&tf->t, i)[1], &pts[i * 3]);
+      acis_xform_apply (x, &pts[i * 3], p);
+      error = mesh_add_vertex (mesh, p);
+    }
+  // The triangles counterclockwise in (u,v), without the degenerate ones,
+  // as at a pole. The surface normal at their centers votes on the
+  // orientation of all: mesh.py checks each one, but a skinny triangle
+  // across a curved face may point away from it.
+  for (unsigned k = 0; k + 2 < tris.n && !error; k += 3)
+    {
+      const unsigned a = tris.a[k];
+      unsigned b = tris.a[k + 1], c = tris.a[k + 2];
+      double e1[3], e2[3], tn[3], n[3];
+      double uv[2];
+      if (a == b || b == c || a == c)
+        {
+          tris.a[k] = tris.a[k + 1] = tris.a[k + 2] = 0;
+          continue;
+        }
+      if (cross_2d (UV (&tf->t, a), UV (&tf->t, b), UV (&tf->t, c)) < 0.0)
+        {
+          tris.a[k + 1] = c;
+          tris.a[k + 2] = b;
+          b = tris.a[k + 1];
+          c = tris.a[k + 2];
+        }
+      for (int i = 0; i < 3; i++)
+        {
+          e1[i] = pts[b * 3 + i] - pts[a * 3 + i];
+          e2[i] = pts[c * 3 + i] - pts[a * 3 + i];
+        }
+      v_cross (e1, e2, tn);
+      if (v_len (tn) <= 1e-12 * v_len (e1) * v_len (e2))
+        {
+          tris.a[k] = tris.a[k + 1] = tris.a[k + 2] = 0;
+          continue;
+        }
+      uv[0] = (UV (&tf->t, a)[0] + UV (&tf->t, b)[0] + UV (&tf->t, c)[0]) / 3;
+      uv[1] = (UV (&tf->t, a)[1] + UV (&tf->t, b)[1] + UV (&tf->t, c)[1]) / 3;
+      tsurf_normal (ts, uv[0], uv[1], n);
+      vote += v_dot (tn, n);
+    }
+  // along the face normal, then the body reflection
+  flip = (vote * ts->sgn < 0.0) != (x->reflect != 0);
+  for (unsigned k = 0; k + 2 < tris.n && !error; k += 3)
+    if (tris.a[k] != tris.a[k + 1])
+      error = mesh_add_triangle (mesh, base + tris.a[k],
+                                 base + tris.a[k + (flip ? 2 : 1)],
+                                 base + tris.a[k + (flip ? 1 : 2)]);
+  free (tris.a);
+  free (rtris.a);
+  free (ring.a);
+  free (holes);
+  free (bnd);
+  free (cand);
+  free (pts);
+  return error;
+}
+
+static int
+tess_face (const Acis_Model *m, unsigned face, unsigned segments,
+           const Acis_Body_Xform *x, Acis_Mesh *mesh)
+{
+  const Acis_Record *fr = &m->recs[face];
+  const int64_t sr = acis_ref_type (m, fr, "surface");
+  const Acis_Record *srec = acis_rec (m, sr);
+  Tess_Surf ts;
+  Tess_Face tf;
+  unsigned nu = 4, nv = 4;
+  int curved = 0, error = 0;
+  memset (&ts, 0, sizeof (ts));
+  memset (&tf, 0, sizeof (tf));
+  if (!srec)
+    return 1;
+  if (!strcmp (srec->type, "spline-surface"))
+    {
+      if (acis_bspline_surface (m, (unsigned)sr, &ts.b) || tsurf_samples (&ts))
+        {
+          acis_bssurface_free (&ts.b);
+          free (ts.samples);
+          return 1;
+        }
+      ts.is_spline = 1;
+      ts.sgn = acis_forward (m, fr) == acis_forward (m, srec) ? 1 : -1;
+      curved = ts.b.udegree >= 2 || ts.b.vdegree >= 2;
+      nu = ts.b.udegree >= 2
+               ? (ts.b.num_udistinct * 4 < 9    ? 9
+                  : ts.b.num_udistinct * 4 > 16 ? 16
+                                                : ts.b.num_udistinct * 4)
+               : 4;
+      nv = ts.b.vdegree >= 2
+               ? (ts.b.num_vdistinct * 4 < 9    ? 9
+                  : ts.b.num_vdistinct * 4 > 16 ? 16
+                                                : ts.b.num_vdistinct * 4)
+               : 4;
+      error = tess_spline_face (m, face, &ts, segments, nu, nv, &tf);
+    }
+  else if (acis_surf (m, sr, &ts.a))
+    return 1;
+  else
+    {
+      ts.sgn = (acis_forward (m, fr) ? 1 : -1) * ts.a.outward;
+      curved = ts.a.type != SURF_PLANE;
+      error = tess_analytic_face (m, face, &ts, segments, &tf);
+    }
+  if (!error && curved && !ts.is_spline)
+    {
+      // the interior grid of the face box: by the segments along the
+      // angles, 4 along a straight direction
+      double u0 = 0.0, u1 = 0.0, v0 = 0.0, v1 = 0.0;
+      for (unsigned i = 0; i < tf.t.n; i++)
+        {
+          const double *p = UV (&tf.t, i);
+          u0 = i ? fmin (u0, p[0]) : p[0];
+          u1 = i ? fmax (u1, p[0]) : p[0];
+          v0 = i ? fmin (v0, p[1]) : p[1];
+          v1 = i ? fmax (v1, p[1]) : p[1];
+        }
+      nu = arc_steps (u1 - u0, segments);
+      nu = nu < 4 ? 4 : nu;
+      nv = ts.a.type == SURF_CONE ? 4 : arc_steps (v1 - v0, segments);
+      nv = nv < 4 ? 4 : nv;
+    }
+  if (!error)
+    error = tess_regions (&tf, &ts, curved, nu, nv,
+                          ts.is_spline ? 0.035 : 0.04, x, mesh);
+  tess_face_free (&tf);
+  if (ts.is_spline)
+    {
+      acis_bssurface_free (&ts.b);
+      free (ts.samples);
+    }
+  return error;
+}
+
+int
+acis_tessellate_faces (const Acis_Model *m, unsigned segments, Acis_Mesh *mesh)
+{
+  Acis_List bodies = { NULL, 0, 0 };
+  memset (mesh, 0, sizeof (*mesh));
+  if (segments < 4)
+    segments = 4;
+  acis_bodies (m, &bodies);
+  for (unsigned b = 0; b < bodies.n; b++)
+    {
+      Acis_List faces = { NULL, 0, 0 };
+      Acis_Body_Xform x;
+      acis_body_xform (m, bodies.a[b], &x);
+      acis_body_faces (m, bodies.a[b], &faces);
+      for (unsigned f = 0; f < faces.n; f++)
+        if (tess_face (m, faces.a[f], segments, &x, mesh))
+          mesh->num_skipped++;
+      free (faces.a);
+    }
+  free (bodies.a);
+  return 0;
+}
+
+void
+acis_mesh_free (Acis_Mesh *mesh)
+{
+  if (!mesh)
+    return;
+  free (mesh->vertices);
+  free (mesh->triangles);
+  memset (mesh, 0, sizeof (*mesh));
 }

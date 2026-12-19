@@ -28,6 +28,11 @@ LDADD = $(top_builddir)/src/libredwg.la \
 	$(top_builddir)/src/objects.lo \
 	$(top_builddir)/src/classes.lo
 
+acis_wire_LDADD = $(LDADD) \
+	$(top_builddir)/src/acis.lo \
+	$(top_builddir)/src/codepages.lo \
+	$(top_builddir)/src/bits.lo \
+	$(top_builddir)/src/mman.lo
 add_test_LDADD = $(LDADD) \
 	$(top_builddir)/src/codepages.lo \
 	$(top_builddir)/src/bits.lo \

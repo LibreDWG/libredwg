@@ -14,7 +14,8 @@ Major features:
     (new src/acis.c, partly ported from dxf-acis). Lines, circles and arcs
     on planes (surfaces only), cones, cylinders, spheres and tori; not the
     curves of B-spline surfaces (wire type 4). New APIs
-    dwg_acis_wireframe() and dwg_acis_wireframe_fixup().
+    dwg_acis_wireframe() and dwg_acis_wireframe_fixup(). The face
+    triangulation of dxf-acis is ported too, internal for now.
   * The SAB magics "ASM BinaryFile4" and "ASM BinaryFile" (optionally
     NUL-terminated) are accepted as "ACIS BinaryFile", in the SAT
     conversion, DXF and JSON. New API dwg_sab_magic_len().

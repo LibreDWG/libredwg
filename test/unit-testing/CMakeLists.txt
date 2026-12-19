@@ -120,6 +120,12 @@ if(NOT LIBREDWG_DISABLE_WRITE)
   endif()
   add_executable(acis_wire
     acis_wire.c
+    ../../src/acis.c
+    ../../src/bits.c
+    ../../src/mman.c
+    ../../src/codepages.c
+    ../../src/logging.c
+    ../../src/classes.c
     tests_common.h)
   add_test(acis_wire ${TARGET_SYSTEM_EMULATOR} acis_wire${CMAKE_EXECUTABLE_SUFFIX})
 endif(NOT LIBREDWG_DISABLE_WRITE)

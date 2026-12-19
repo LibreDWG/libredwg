@@ -9,6 +9,7 @@
 #include <unistd.h>
 #include "dwg.h"
 #include "dwg_api.h"
+#include "acis.h"
 #include "tests_common.h"
 
 #ifndef M_PI
@@ -106,6 +107,46 @@ check_solid (const char *name, const Dwg_Entity_3DSOLID *s, int lines,
           count_type (s, 3), s->wireframe_data_present);
 }
 
+/* A REGION of a rectangle 1-4 x 0-2 with a circular hole of radius 0.5,
+   as in add_test */
+static const char profile_sat[]
+    = "400 32 1 0 \n"
+      "8 LibreDWG 19 ASM 223.0.1.1930 NT 24 Sun Dec 13 10:00:00 2026 \n"
+      "25.39999999999999858 9.999999999999999547e-07 "
+      "1.000000000000000036e-10\n"
+      "body $-1 $1 $-1 $-1 #\n"
+      "lump $-1 $-1 $2 $0 #\n"
+      "shell $-1 $-1 $-1 $3 $-1 $1 #\n"
+      "face $-1 $-1 $4 $2 $-1 $5 forward double out #\n"
+      "loop $-1 $6 $7 $3 #\n"
+      "plane-surface $-1 0 0 0 0 0 1 1 0 0 forward_v I I I I #\n"
+      "loop $-1 $-1 $8 $3 #\n"
+      "coedge $-1 $9 $11 $-1 $12 forward $4 $-1 #\n"
+      "coedge $-1 $8 $8 $-1 $16 reversed $6 $-1 #\n"
+      "coedge $-1 $10 $7 $-1 $13 forward $4 $-1 #\n"
+      "coedge $-1 $11 $9 $-1 $14 forward $4 $-1 #\n"
+      "coedge $-1 $7 $10 $-1 $15 forward $4 $-1 #\n"
+      "edge $-1 $17 $18 $7 $21 forward #\n"
+      "edge $-1 $18 $19 $9 $22 forward #\n"
+      "edge $-1 $19 $20 $10 $23 forward #\n"
+      "edge $-1 $20 $17 $11 $24 forward #\n"
+      "edge $-1 $25 $25 $8 $26 forward #\n"
+      "vertex $-1 $12 $27 #\n"
+      "vertex $-1 $12 $28 #\n"
+      "vertex $-1 $13 $29 #\n"
+      "vertex $-1 $14 $30 #\n"
+      "straight-curve $-1 1 0 0 1 0 0 I I #\n"
+      "straight-curve $-1 4 0 0 0 1 0 I I #\n"
+      "straight-curve $-1 4 2 0 -1 0 0 I I #\n"
+      "straight-curve $-1 1 2 0 0 -1 0 I I #\n"
+      "vertex $-1 $16 $31 #\n"
+      "ellipse-curve $-1 2.5 1 0 0 0 1 0.5 0 0 1 I I #\n"
+      "point $-1 1 0 0 #\n"
+      "point $-1 4 0 0 #\n"
+      "point $-1 4 2 0 #\n"
+      "point $-1 1 2 0 #\n"
+      "point $-1 3 1 0 #\n";
+
 static void
 test_magics (void)
 {
@@ -132,6 +173,157 @@ test_magics (void)
       else
         fail ("dwg_sab_magic_len %u: %u, is_asm %d", i, (unsigned)len, is_asm);
     }
+}
+
+/* The area and volume of the triangulated faces of the solid, against
+   the expected ones, within the relative tolerance. num: the number of
+   triangles, ntris, if not 0. volume 0: not closed. */
+static void
+check_mesh (const char *name, const Dwg_Entity_3DSOLID *s, unsigned ntris,
+            double area, double volume, double tol)
+{
+  Acis_Model m;
+  Acis_Mesh mesh;
+  double a = 0.0, v6 = 0.0;
+  if (!s || !s->acis_data
+      || acis_model_read (&m, s->acis_data,
+                          strlen ((const char *)s->acis_data)))
+    {
+      fail ("%s: no ACIS model", name);
+      return;
+    }
+  acis_tessellate_faces (&m, 64, &mesh);
+  for (unsigned i = 0; i < mesh.num_triangles; i++)
+    {
+      const BITCODE_3BD *p = &mesh.vertices[mesh.triangles[i * 3]];
+      const BITCODE_3BD *q = &mesh.vertices[mesh.triangles[i * 3 + 1]];
+      const BITCODE_3BD *r = &mesh.vertices[mesh.triangles[i * 3 + 2]];
+      const double e1[3] = { q->x - p->x, q->y - p->y, q->z - p->z };
+      const double e2[3] = { r->x - p->x, r->y - p->y, r->z - p->z };
+      const double c[3]
+          = { e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2],
+              e1[0] * e2[1] - e1[1] * e2[0] };
+      a += 0.5 * sqrt (c[0] * c[0] + c[1] * c[1] + c[2] * c[2]);
+      // the outward normals give a positive volume
+      v6 += p->x * (q->y * r->z - q->z * r->y)
+            + p->y * (q->z * r->x - q->x * r->z)
+            + p->z * (q->x * r->y - q->y * r->x);
+    }
+  if (!mesh.num_skipped && (!ntris || mesh.num_triangles == ntris)
+      && fabs (a - area) <= tol * area
+      && (volume == 0.0 || fabs (v6 / 6 - volume) <= tol * volume))
+    ok ("%s: %u triangles, area %g, volume %g", name, mesh.num_triangles, a,
+        v6 / 6);
+  else
+    fail ("%s: %u triangles (%u), area %g (%g), volume %g (%g), %u faces "
+          "skipped",
+          name, mesh.num_triangles, ntris, a, area, v6 / 6, volume,
+          mesh.num_skipped);
+  acis_mesh_free (&mesh);
+  acis_model_free (&m);
+}
+
+/* The SAT of a plate 0-w x 0-h with circular holes of radius r at
+   (x[i], 1) */
+static char *
+plate_sat (double w, double h, unsigned n, const double *x, double r)
+{
+  const size_t size = 2048 + n * 512;
+  char *s = (char *)malloc (size);
+  const double px[4] = { 0.0, w, w, 0.0 }, py[4] = { 0.0, 0.0, h, h };
+  size_t l;
+  if (!s)
+    return NULL;
+  // 0 body 1 lump 2 shell 3 face 4 plane 5 loop, the outer coedges 6-9,
+  // edges 10-13, vertices 14-17, points 18-21, curves 22-25. Each hole
+  // from 26 + 6 i: loop coedge edge vertex point ellipse.
+  l = (size_t)snprintf (
+      s, size,
+      "400 %u 1 0 \n"
+      "8 LibreDWG 19 ASM 223.0.1.1930 NT 24 Sun Dec 13 10:00:00 2026 \n"
+      "1 9.999999999999999547e-07 1.000000000000000036e-10\n"
+      "body $-1 $1 $-1 $-1 #\nlump $-1 $-1 $2 $0 #\n"
+      "shell $-1 $-1 $-1 $3 $-1 $1 #\n"
+      "face $-1 $-1 $5 $2 $-1 $4 forward double out #\n"
+      "plane-surface $-1 0 0 0 0 0 1 1 0 0 forward_v I I I I #\n"
+      "loop $-1 $%d $6 $3 #\n",
+      26 + 6 * n, n ? 26 : -1);
+  for (int i = 0; i < 4; i++)
+    l += (size_t)snprintf (s + l, size - l,
+                           "coedge $-1 $%d $%d $-1 $%d forward $5 $-1 #\n",
+                           6 + (i + 1) % 4, 6 + (i + 3) % 4, 10 + i);
+  for (int i = 0; i < 4; i++)
+    l += (size_t)snprintf (s + l, size - l,
+                           "edge $-1 $%d $%d $%d $%d forward #\n", 14 + i,
+                           14 + (i + 1) % 4, 6 + i, 22 + i);
+  for (int i = 0; i < 4; i++)
+    l += (size_t)snprintf (s + l, size - l, "vertex $-1 $%d $%d #\n", 10 + i,
+                           18 + i);
+  for (int i = 0; i < 4; i++)
+    l += (size_t)snprintf (s + l, size - l, "point $-1 %g %g 0 #\n", px[i],
+                           py[i]);
+  for (int i = 0; i < 4; i++)
+    l += (size_t)snprintf (s + l, size - l,
+                           "straight-curve $-1 %g %g 0 %g %g 0 I I #\n", px[i],
+                           py[i], (px[(i + 1) % 4] - px[i]) / (i % 2 ? h : w),
+                           (py[(i + 1) % 4] - py[i]) / (i % 2 ? h : w));
+  for (unsigned i = 0; i < n; i++)
+    {
+      const int b = 26 + 6 * (int)i;
+      l += (size_t)snprintf (s + l, size - l,
+                             "loop $-1 $%d $%d $3 #\n"
+                             "coedge $-1 $%d $%d $-1 $%d reversed $%d $-1 #\n"
+                             "edge $-1 $%d $%d $%d $%d forward #\n"
+                             "vertex $-1 $%d $%d #\n"
+                             "point $-1 %g 1 0 #\n"
+                             "ellipse-curve $-1 %g 1 0 0 0 1 %g 0 0 1 I I #\n",
+                             i + 1 < n ? b + 6 : -1, b + 1, b + 1, b + 1,
+                             b + 2, b, b + 3, b + 3, b + 1, b + 5, b + 2,
+                             b + 4, x[i] + r, x[i], r);
+    }
+  return s;
+}
+
+/* The face triangulation, by 64 segments of a circle */
+static void
+test_tessellate (Dwg_Object_BLOCK_HEADER *hdr)
+{
+  const dwg_point_3d o = { 10.0, 10.0, 0.0 };
+  const double r = 5.0, h = 15.0;
+  const double hole = 6.0 - M_PI * 0.25;
+  Dwg_Entity_REGION *region;
+  int error;
+  // a box: 2 triangles a face, exact
+  check_mesh ("BOX mesh", dwg_add_BOX (hdr, &o, NULL, 5.0, 4.0, 3.0), 12,
+              2 * (20.0 + 12.0 + 15.0), 60.0, 1e-9);
+  // the 64 segments of a circle are within 1 %
+  check_mesh ("CYLINDER mesh", dwg_add_CYLINDER (hdr, &o, NULL, h, r, r, r), 0,
+              2 * M_PI * r * (r + h), M_PI * r * r * h, 1e-2);
+  check_mesh ("CONE mesh", dwg_add_CONE (hdr, &o, NULL, h, r, r, 0.0), 0,
+              M_PI * r * (r + hypot (r, h)), M_PI * r * r * h / 3, 1e-2);
+  check_mesh ("SPHERE mesh", dwg_add_SPHERE (hdr, &o, NULL, r), 0,
+              4 * M_PI * r * r, 4 * M_PI * r * r * r / 3, 1e-2);
+  check_mesh ("TORUS mesh", dwg_add_TORUS (hdr, &o, NULL, 10.0, 2.0), 0,
+              4 * M_PI * M_PI * 10.0 * 2.0, 2 * M_PI * M_PI * 10.0 * 2.0 * 2.0,
+              1e-2);
+  // a face with a hole, bridged into one polygon of 4 + 64 + 2 points
+  region = dwg_add_REGION (hdr, profile_sat);
+  check_mesh ("REGION with a hole", region, 68, hole, 0.0, 1e-3);
+  check_mesh (
+      "EXTRUDED_SOLID with a hole",
+      region ? dwg_add_EXTRUDED_SOLID (
+                   hdr, dwg_obj_generic_to_object (region, &error), 3.0, 0.0)
+             : NULL,
+      0, 2 * hole + 3.0 * (10.0 + M_PI), 3.0 * hole, 1e-2);
+  // the nearest corner to the first hole, on the left, has no bridge: 4 +
+  // 2 * 64 + 2 * 2 points
+  {
+    const double x[2] = { 1.5, 3.0 };
+    char *sat = plate_sat (10.0, 2.0, 2, x, 0.5);
+    check_mesh ("REGION with 2 holes", sat ? dwg_add_REGION (hdr, sat) : NULL,
+                134, 20.0 - M_PI * 0.5, 0.0, 1e-3);
+    free (sat);
+  }
 }
 
 /* The SAB of a sphere with each magic converts to SAT, and has the same
@@ -268,6 +460,7 @@ main (int argc, char *argv[])
   check_solid ("WEDGE", s, 0, 0, 0);
 
   test_sab (dwg, hdr);
+  test_tessellate (hdr);
 
   // DXF import: the DXF has no wires, they are generated
   {
