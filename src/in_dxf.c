@@ -12669,6 +12669,7 @@ add_FIELD (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
     {
       BITCODE_BL data_type = pair->value.u;
       dxf_free_pair (pair);
+      pair = NULL;
       switch (data_type)
         {
         case 0: /* kUnknown */
