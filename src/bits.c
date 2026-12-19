@@ -3324,7 +3324,7 @@ bit_TV_to_utf8_codepage (const char *restrict src, const BITCODE_RS codepage)
 {
   const bool is_asian_cp = dwg_codepage_isasian ((const Dwg_Codepage)codepage);
   const size_t srclen = strlen (src);
-  size_t destlen = is_asian_cp ? srclen * 3 : trunc (srclen * 1.5);
+  size_t destlen = srclen * 3;
   size_t i = 0;
   char *str = (char *)calloc (destlen + 1, 1);
   unsigned char *tmp = (unsigned char *)src;
@@ -3428,7 +3428,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
     const size_t srclen = strlen (src);
     size_t destlen = 1 + (is_asian_cp ? srclen * 3 : trunc (srclen * 2));
     const char *charset = dwg_codepage_iconvstr ((Dwg_Codepage)codepage);
-    const char utf8_cs[] = "UTF-8//TRANSLIT//IGNORE";
+    const char utf8_cs[] = "UTF-8//TRANSLIT";
     iconv_t cd;
     size_t nconv = (size_t)-1;
     char *dest, *odest, *osrc;
@@ -3501,8 +3501,7 @@ bit_TV_to_utf8 (const char *restrict src, const BITCODE_RS codepage)
               }
             else
               {
-                loglevel |= 1;
-                LOG_ERROR ("iconv \"%s\" failed with errno %d", src, errno);
+                LOG_TRACE ("iconv \"%s\" failed with errno %d\n", src, errno);
                 iconv_close (cd);
                 if (odest)
                   free (odest);
