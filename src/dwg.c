@@ -2479,6 +2479,17 @@ dwg_obj_set_sab (Dwg_Object *restrict obj, unsigned char *restrict data,
   sol = obj->tio.entity->tio._3DSOLID;
   if (!sol)
     return DWG_ERR_INVALIDTYPE;
+  // the SAT v1 blocks describe the old data
+  if (sol->encr_sat_data)
+    {
+      for (BITCODE_BL i = 0; i < sol->num_blocks; i++)
+        free (sol->encr_sat_data[i]);
+      free (sol->encr_sat_data);
+      sol->encr_sat_data = NULL;
+    }
+  free (sol->block_size);
+  sol->block_size = NULL;
+  sol->num_blocks = 0;
   free (sol->acis_data);
   sol->acis_data = data;
   sol->sab_size = size;

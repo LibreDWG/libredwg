@@ -585,5 +585,6 @@ main (int argc, char *argv[])
     unlink (dxf);
   }
   dwg_free (dwg);
+  free (dwg);
   return numfailed () ? 1 : 0;
 }
