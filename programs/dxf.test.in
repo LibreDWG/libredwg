@@ -688,6 +688,26 @@ if [ -x "./dwgrewrite${EXEEXT}" ]; then
     fi
 fi
 
+# the raw Preview page of example_2000 as r2007 has the size of a RS coded
+# page, but is read raw, after its section encoding
+log="example_2000_r2007.dwg.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dwgrewrite${EXEEXT}" ]; then
+    $TESTPROG "./dwgrewrite${EXEEXT}" -v0 --as r2007 -o example_2000_r2007.dwg \
+        "$DATADIR/example_2000.dwg" 2>/dev/null >/dev/null
+    got="$($TESTPROG "./dwgread${EXEEXT}" -v2 -o /dev/null example_2000_r2007.dwg 2>&1 |
+        LC_ALL=C awk '/RS block|thumbnail/ { n++ } END { print n + 0 }')"
+    rm -f ./example_2000_r2007.dwg
+    if [ "$got" = 0 ]
+    then
+        echo example_2000_r2007.dwg preview ok
+    else
+        echo example_2000_r2007.dwg preview fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example
