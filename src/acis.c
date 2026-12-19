@@ -2811,6 +2811,8 @@ acis_bssurface_eval (const Acis_BSSurface *s, double u, double v,
   out[2] = sz / sw;
 }
 
+// kept for the face triangulation
+#if 0
 static void
 acis_bssurface_normal (const Acis_BSSurface *s, double u, double v,
                        double n[3])
@@ -2846,6 +2848,7 @@ acis_bssurface_normal (const Acis_BSSurface *s, double u, double v,
     }
   v_norm (n);
 }
+#endif
 
 /*--------------------------------------------------------------------------*/
 /* Topology */

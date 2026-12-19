@@ -216,19 +216,4 @@ int acis_tessellate_edges (const Acis_Model *m, unsigned segments,
                            Acis_Polyline **lines, unsigned *num_lines);
 void acis_polylines_free (Acis_Polyline *lines, unsigned num_lines);
 
-typedef struct _acis_mesh
-{
-  unsigned num_vertices;
-  BITCODE_3BD *vertices;
-  unsigned num_triangles;
-  unsigned *triangles; /* 3 vertex indices each */
-  unsigned num_warnings;
-} Acis_Mesh;
-
-/* Triangulates the faces of all bodies (planes, cones, spheres, tori and
-   B-spline surfaces), with the body transform applied. */
-int acis_tessellate_faces (const Acis_Model *m, unsigned segments,
-                           Acis_Mesh *mesh);
-void acis_mesh_free (Acis_Mesh *mesh);
-
 #endif
