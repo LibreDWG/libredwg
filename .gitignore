@@ -51,6 +51,7 @@ compile_commands.json
 /test/test-dlm/
 /test/test-old/
 /test/test-data-big/
+/test/test-data-dlm
 /test/test-oda-data/
 /test/test-old-oda/
 /test/ossfuzz/

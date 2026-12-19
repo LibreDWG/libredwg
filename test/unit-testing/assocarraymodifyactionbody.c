@@ -1,4 +1,3 @@
-// TODO coverage
 #define DWG_TYPE DWG_TYPE_ASSOCARRAYMODIFYACTIONBODY
 #include "tests_common.c"
 
@@ -8,7 +7,7 @@ api_process (dwg_object *obj)
   int error, isnew;
   ASSOCARRAYACTIONBODY_fields;
   BITCODE_H *deps;
-  BITCODE_BS status;
+  BITCODE_BL class_version;
   BITCODE_BL num_items;
   Dwg_ARRAYITEMLOCATOR *items;
 
@@ -44,7 +43,7 @@ api_process (dwg_object *obj)
               transmatrix[i + 3]);
     }
 
-  CHK_ENTITY_TYPE (_obj, ASSOCARRAYMODIFYACTIONBODY, status, BS);
+  CHK_ENTITY_TYPE (_obj, ASSOCARRAYMODIFYACTIONBODY, class_version, BL);
   CHK_ENTITY_TYPE (_obj, ASSOCARRAYMODIFYACTIONBODY, num_items, BL);
   if (!dwg_dynapi_entity_value (_obj, "ASSOCARRAYMODIFYACTIONBODY", "items",
                                 &items, NULL))

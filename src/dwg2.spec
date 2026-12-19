@@ -2846,6 +2846,9 @@ DWG_ENTITY (HELIX)
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+/* Until r2010 the AcDbAssocActionBody writes the param based level, whose
+   l5 and assocdep are the version and the assoc_dep of this level. Since
+   r2013 the AcDbAssocActionBody version (2), then this version (0). */
 #define AcDbAssocAnnotationActionBody_fields      \
   UNTIL (R_2010) {                                \
     AcDbAssocActionBody_fields;                   \
@@ -2853,9 +2856,9 @@ DWG_ENTITY_END
   }                                               \
   LATER_VERSIONS {                                \
     DXF { SUBCLASS (AcDbAssocActionBody); }       \
+    FIELD_BS (aab_version, 90);                   \
     FIELD_BS (aaab_version, 90);                  \
-    DXF { VALUE_BL (0, 90); }                     \
-    FIELD_HANDLE (assoc_dep, 5, 330);             \
+    FIELD_HANDLE (assoc_dep, 4, 330);             \
   }
 
 // undocumented fields, unstable, but looks stable.
@@ -5068,6 +5071,55 @@ DWG_OBJECT (ASSOC3POINTANGULARDIMACTIONBODY)
   FIELD_HANDLE (assocdep, 4, 330);
 DWG_OBJECT_END
 
+// The same DWG fields as ASSOCALIGNEDDIMACTIONBODY. The class version is an
+// Int16 0 (as BL the same bits).
+DWG_OBJECT (ASSOCROTATEDDIMACTIONBODY)
+  AcDbAssocAnnotationActionBody_fields;
+  SUBCLASS (ACDBASSOCROTATEDDIMACTIONBODY);
+  FIELD_BL (class_version, 90);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (read_node, 4, 330);
+  FIELD_HANDLE (dimension_node, 4, 330);
+DWG_OBJECT_END
+
+// The same DWG fields as ASSOCALIGNEDDIMACTIONBODY. AutoCAD and ODA write
+// and expect the subclass marker of ASSOC3POINTANGULARDIMACTIONBODY.
+DWG_OBJECT (ASSOCORDINATEDIMACTIONBODY)
+  AcDbAssocAnnotationActionBody_fields;
+  SUBCLASS (ACDBASSOC3POINTANGULARDIMACTIONBODY);
+  FIELD_BL (class_version, 90);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (read_node, 4, 330);
+  FIELD_HANDLE (dimension_node, 4, 330);
+DWG_OBJECT_END
+
+// The dependency ids with their dependencies
+DWG_OBJECT (ASSOCMLEADERACTIONBODY)
+  AcDbAssocAnnotationActionBody_fields;
+  SUBCLASS (ACDBASSOCMLEADERACTIONBODY);
+  FIELD_BL (class_version, 90);
+  FIELD_BL (num_actions, 90);
+  VALUEOUTOFBOUNDS (num_actions, 5000)
+  REPEAT (num_actions, actions, Dwg_ASSOCACTIONBODY_action)
+  REPEAT_BLOCK
+    SUB_FIELD_BL (actions[rcount1], depid, 90);
+    SUB_FIELD_HANDLE (actions[rcount1], dep, 4, 330);
+    SET_PARENT_OBJ (actions[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (actions);
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+// ODA registers it with the dxfname ACDbAssocRestoreEntityStateActionBody.
+// No param based level, also not until r2010.
+DWG_OBJECT (ASSOCRESTOREENTITYSTATEACTIONBODY)
+  AcDbAssocActionBody_fields;
+  SUBCLASS (AcDbAssocRestoreEntityStateActionBody);
+  FIELD_BL (class_version, 90);
+  START_OBJECT_HANDLE_STREAM;
+  FIELD_HANDLE (backup_entity, 4, 330);
+DWG_OBJECT_END
+
 /* In work area:
    The following entities/objects are only stored as raw UNKNOWN_ENT/OBJ,
    unless enabled via --enable-debug/-DDEBUG_CLASSES */
@@ -5107,51 +5159,6 @@ DWG_OBJECT (ASSOCEDGEFILLETACTIONBODY)
   AcDbAssocPathBasedSurfaceActionBody_fields;
   AcDbAssocEdgeFilletChamferActionBody_fields;
   START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (ASSOCRESTOREENTITYSTATEACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocActionBody_fields;
-  SUBCLASS (AcDbAssocRestoreEntityStateActionBody);
-  FIELD_BL (class_version, 90);
-  FIELD_HANDLE (backup_entity, 4, 330); // soft pointer
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (ASSOCMLEADERACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocAnnotationActionBody_fields;
-  SUBCLASS (AcDbAssocMLeaderActionBody);
-  FIELD_BL (class_version, 90);
-  FIELD_BL (num_actions, 90);
-  VALUEOUTOFBOUNDS (num_actions, 100)
-  REPEAT (num_actions, actions, Dwg_ASSOCACTIONBODY_action)
-  REPEAT_BLOCK
-    SUB_FIELD_BL (actions[rcount1], depid, 0);
-    SUB_FIELD_HANDLE (actions[rcount1], dep, 5, 330); // hardptr
-  END_REPEAT_BLOCK
-  END_REPEAT (actions);
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-DWG_OBJECT (ASSOCORDINATEDIMACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocAnnotationActionBody_fields;
-  SUBCLASS (AssocOrdinatedDimActionBody);
-  FIELD_BL (class_version, 90);
-  START_OBJECT_HANDLE_STREAM;
-  FIELD_HANDLE (read_node, 5, 330);
-  FIELD_HANDLE (dimension_node, 5, 330);
-DWG_OBJECT_END
-
-DWG_OBJECT (ASSOCROTATEDDIMACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocAnnotationActionBody_fields;
-  SUBCLASS (AssocRotatedDimActionBody);
-  FIELD_BS (class_version, 90);
-  START_OBJECT_HANDLE_STREAM;
-  FIELD_HANDLE (read_node, 5, 330);
-  FIELD_HANDLE (dimension_node, 5, 330);
 DWG_OBJECT_END
 
 // subclass only
@@ -8078,6 +8085,24 @@ DWG_OBJECT (ASSOCARRAYACTIONBODY)
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
+#if defined (DEBUG_CLASSES) || defined (IS_FREE)
+// The locators (item, row, level) of the modified items. ODA drops it.
+DWG_OBJECT (ASSOCARRAYMODIFYACTIONBODY)
+  AcDbAssocArrayActionBody_fields;
+  SUBCLASS (AcDbAssocArrayModifyActionBody)
+  FIELD_BL (class_version, 90);
+  FIELD_BL (num_items, 90);
+  VALUEOUTOFBOUNDS (num_items, 100000)
+  REPEAT (num_items, items, Dwg_ARRAYITEMLOCATOR)
+  REPEAT_BLOCK
+      SUB_FIELD_VECTOR_INL (items[rcount1], itemloc, BL, 3, 90);
+      SET_PARENT_OBJ (items[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (items)
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+#endif
+
 // a 64bit id: before r2010 as high and low part
 #define MODELDOC_ID64(nam)                                                    \
   PRE (R_2010b)                                                               \
@@ -8937,22 +8962,6 @@ DWG_ENTITY_END
 #undef VIEWREP_UNKNOWN_REST
 #undef VIEWREP_OCCPATH
 #undef VIEWREP_OCCPATH_R2007
-
-// no coverage yet
-DWG_OBJECT (ASSOCARRAYMODIFYACTIONBODY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbAssocArrayActionBody_fields;
-  SUBCLASS (AcDbAssocArrayModifyActionBody)
-  FIELD_BS (status, 70);
-  FIELD_BL (num_items, 90);
-  REPEAT (num_items, items, Dwg_ARRAYITEMLOCATOR)
-  REPEAT_BLOCK
-      SUB_FIELD_VECTOR_INL (items[rcount1], itemloc, BL, 3, 90);
-      SET_PARENT_OBJ (items[rcount1]);
-  END_REPEAT_BLOCK
-  END_REPEAT (items)
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
 
 DWG_OBJECT (BLOCKPROPERTIESTABLE)
   HANDLE_UNKNOWN_BITS;

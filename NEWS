@@ -23,7 +23,10 @@ Major features:
     ODA's class name AcDbNavisworksModelDef, MPOLYGON with its loops,
     pattern and gradient in the DXF, SECTIONLINE and DETAILBOUNDARY with
     their vertices, ASSOCVIEWREPACTIONBODY, checked with ODA DWGs since r2000,
-    and the Civil 3D
+    ASSOCROTATEDDIMACTIONBODY, ASSOCORDINATEDIMACTIONBODY,
+    ASSOCMLEADERACTIONBODY and ASSOCRESTOREENTITYSTATEACTIONBODY (also with
+    ODA's class name ACDbAssocRestoreEntityStateActionBody), checked with all
+    DWG versions since r2000, and the Civil 3D
     AECC_ASSOC_ACTION, AECC_ASSOC_DEPENDENCY, AECC_ASSOC_DEPENDENCY_BODY,
     AECC_ASSOC_INTERSECTION_ACTION_BODY and
     AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY, whose class fields

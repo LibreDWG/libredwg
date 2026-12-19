@@ -343,11 +343,19 @@ TESTDATA = \
     test-data/2018/assocextendsurfaceactionbody.dxf \
     test-data/2018/assocfaceactionparam.dxf \
     test-data/2018/assocfilletsurfaceactionbody.dxf \
+    test-data/2018/assocmleaderactionbody.dwg \
+    test-data/2018/assocmleaderactionbody.dxf \
     test-data/2018/assocnetworksurfaceactionbody.dxf \
     test-data/2018/assocobjectactionparam.dxf \
     test-data/2018/assocoffsetsurfaceactionbody.dxf \
+    test-data/2018/assocordinatedimactionbody.dwg \
+    test-data/2018/assocordinatedimactionbody.dxf \
     test-data/2018/assocpatchsurfaceactionbody.dxf \
     test-data/2018/assocpointrefactionparam.dxf \
+    test-data/2018/assocrestoreentitystateactionbody.dwg \
+    test-data/2018/assocrestoreentitystateactionbody.dxf \
+    test-data/2018/assocrotateddimactionbody.dwg \
+    test-data/2018/assocrotateddimactionbody.dxf \
     test-data/2018/assoctrimsurfaceactionbody.dxf \
     test-data/2018/blockalignedconstraintparameter.dxf \
     test-data/2018/blockangularconstraintparameter.dxf \

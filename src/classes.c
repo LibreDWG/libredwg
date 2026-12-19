@@ -4666,6 +4666,9 @@ object_alias (char *restrict name)
   // sic: without the D of SOLID
   else if (strEQc (name, "ACDBASSOCIMPLIEDSURFACEORSOLIACTIONBODY"))
     strcpy (name, "ASSOCIMPLIEDSURFACEORSOLIDACTIONBODY");
+  // ODA's dxfname
+  else if (strEQc (name, "ACDbAssocRestoreEntityStateActionBody"))
+    strcpy (name, "ASSOCRESTOREENTITYSTATEACTIONBODY");
   else if (strEQc (name, "ACDBPOINTCLOUDDEF_EX"))
     strcpy (name, "POINTCLOUDDEFEX");
   else if (strEQc (name, "RAPIDRTRENDERENVIRONMENT"))

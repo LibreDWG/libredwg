@@ -1698,6 +1698,12 @@ search:
       strcpy (s, "num_segs_or_paths");
       goto search;
     }
+  // not a DICTIONARY: ASSOCARRAYMODIFYACTIONBODY
+  if (strEQc (key, "items") && strEQc (s, "numitems"))
+    {
+      strcpy (s, "num_items");
+      goto search;
+    }
   return NULL;
 }
 
@@ -9886,11 +9892,13 @@ dxf_read_pab (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                        &pab->assocdep, failpair);
 }
 
-/* ACDBASSOCALIGNEDDIMACTIONBODY and ACDBASSOC3POINTANGULARDIMACTIONBODY,
-   with the same layout up to the dimension_node. The first pair is the 90
-   after the AcDbAssocActionBody subclass. Until r2010 the
-   AcDbAssocParamBasedActionBody follows, since r2013 just the assoc_dep,
-   then the own subclass. NULL for success. */
+/* ACDBASSOCALIGNEDDIMACTIONBODY, ACDBASSOC3POINTANGULARDIMACTIONBODY,
+   ACDBASSOCROTATEDDIMACTIONBODY and ACDBASSOCORDINATEDIMACTIONBODY, with the
+   same layout up to the dimension_node, and ACDBASSOCMLEADERACTIONBODY up to
+   the class_version. The first pair is the 90 after the AcDbAssocActionBody
+   subclass. Until r2010 the AcDbAssocParamBasedActionBody follows, since
+   r2013 the version and the assoc_dep, then the own subclass. NULL for
+   success. */
 static Dxf_Pair *
 add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
                                Bit_Chain *restrict dat, Dxf_Pair *pair)
@@ -9905,7 +9913,7 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
                  obj->name, pair ? pair->code : -1);
       return pair;
     }
-  o->aab_version = o->aaab_version = (BITCODE_BS)pair->value.u;
+  o->aab_version = (BITCODE_BS)pair->value.u;
   LOG_TRACE ("%s.aab_version = %u [BS 90]\n", obj->name, pair->value.u);
   dxf_free_pair (pair);
   pair = dxf_read_pair (dat);
@@ -9931,6 +9939,8 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
                      pair ? pair->code : -1);
           return pair;
         }
+      o->aaab_version = (BITCODE_BS)pair->value.u;
+      LOG_TRACE ("%s.aaab_version = %u [BS 90]\n", obj->name, pair->value.u);
       dxf_free_pair (pair);
       if (dxf_expect_H (dat, dwg, obj->name, "assoc_dep", 330, 4,
                         &o->assoc_dep, &pair))
@@ -9946,6 +9956,41 @@ add_ASSOCALIGNEDDIMACTIONBODY (Dwg_Object *restrict obj,
     }
   dxf_free_pair (pair);
   FIELD_BL (class_version, 90);
+  if (obj->fixedtype == DWG_TYPE_ASSOCMLEADERACTIONBODY)
+    {
+      Dwg_Object_ASSOCMLEADERACTIONBODY *_o
+          = obj->tio.object->tio.ASSOCMLEADERACTIONBODY;
+      BITCODE_BL i;
+      if (dxf_expect_BL (dat, obj->name, "num_actions", 90, &_o->num_actions,
+                         &pair))
+        return pair;
+      if (_o->num_actions > 5000)
+        {
+          LOG_ERROR ("Invalid %s.num_actions %u", obj->name, _o->num_actions);
+          _o->num_actions = 0;
+          return NULL;
+        }
+      if (!_o->num_actions)
+        return NULL;
+      _o->actions = (Dwg_ASSOCACTIONBODY_action *)xcalloc (
+          _o->num_actions, sizeof (Dwg_ASSOCACTIONBODY_action));
+      if (!_o->actions)
+        {
+          _o->num_actions = 0;
+          return NULL;
+        }
+      for (i = 0; i < _o->num_actions; i++)
+        {
+          _o->actions[i].parent = _o;
+          if (dxf_expect_BL (dat, obj->name, "actions[].depid", 90,
+                             &_o->actions[i].depid, &pair))
+            return pair;
+          if (dxf_expect_H (dat, dwg, obj->name, "actions[].dep", 330, 4,
+                            &_o->actions[i].dep, &pair))
+            return pair;
+        }
+      return NULL;
+    }
   if (dxf_expect_H (dat, dwg, obj->name, "read_node", 330, 4, &o->read_node,
                     &pair))
     return pair;
@@ -12131,6 +12176,83 @@ add_ASSOCARRAYACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
       pair = dxf_read_pair (dat);
     }
   return pair;
+}
+
+/* The AcDbAssocArrayModifyActionBody subclass of an
+   ASSOCARRAYMODIFYACTIONBODY was just read: the class_version and
+   num_items (90), and the 3 locator indices of each item (90). NULL for
+   success. */
+static Dxf_Pair *
+add_ASSOCARRAYMODIFYACTIONBODY (Dwg_Object *restrict obj,
+                                Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCARRAYMODIFYACTIONBODY *o
+      = obj->tio.object->tio.ASSOCARRAYMODIFYACTIONBODY;
+  Dxf_Pair *pair = NULL;
+  BITCODE_BL i;
+  int j;
+
+  if (dxf_expect_BL (dat, obj->name, "class_version", 90, &o->class_version,
+                     &pair))
+    return pair;
+  if (dxf_expect_BL (dat, obj->name, "num_items", 90, &o->num_items, &pair))
+    return pair;
+  if (o->num_items > 100000)
+    {
+      LOG_ERROR ("Invalid %s.num_items %u", obj->name, o->num_items);
+      o->num_items = 0;
+      return NULL;
+    }
+  if (!o->num_items)
+    return NULL;
+  o->items = (Dwg_ARRAYITEMLOCATOR *)xcalloc (o->num_items,
+                                              sizeof (Dwg_ARRAYITEMLOCATOR));
+  if (!o->items)
+    {
+      o->num_items = 0;
+      return NULL;
+    }
+  for (i = 0; i < o->num_items; i++)
+    {
+      o->items[i].parent = o;
+      for (j = 0; j < 3; j++)
+        if (dxf_expect_BL (dat, obj->name, "items[].itemloc", 90,
+                           &o->items[i].itemloc[j], &pair))
+          return pair;
+    }
+  return NULL;
+}
+
+/* ACDBASSOCRESTOREENTITYSTATEACTIONBODY. The AcDbAssocActionBody subclass
+   was just read: its version (90), then the own subclass with the
+   class_version (90) and the backup_entity (330). NULL for success. */
+static Dxf_Pair *
+add_ASSOCRESTOREENTITYSTATEACTIONBODY (Dwg_Object *restrict obj,
+                                       Bit_Chain *restrict dat)
+{
+  Dwg_Object_ASSOCRESTOREENTITYSTATEACTIONBODY *o
+      = obj->tio.object->tio.ASSOCRESTOREENTITYSTATEACTIONBODY;
+  Dwg_Data *dwg = obj->parent;
+  Dxf_Pair *pair = NULL;
+
+  if (dxf_expect_BL (dat, obj->name, "aab_version", 90, &o->aab_version,
+                     &pair))
+    return pair;
+  pair = dxf_read_pair (dat);
+  if (!pair || pair->code != 100)
+    {
+      LOG_ERROR ("%s: Unexpected DXF code %d, expected the subclass",
+                 obj->name, pair ? pair->code : -1);
+      return pair;
+    }
+  dxf_free_pair (pair);
+  if (dxf_expect_BL (dat, obj->name, "class_version", 90, &o->class_version,
+                     &pair))
+    return pair;
+  if (dxf_expect_H (dat, dwg, obj->name, "backup_entity", 330, 4,
+                    &o->backup_entity, &pair))
+    return pair;
+  return NULL;
 }
 
 /* ACDBASSOCPATHACTIONPARAM. The AcDbAssocActionParam subclass was just read.
@@ -19487,7 +19609,11 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                 }
               else if ((obj->fixedtype == DWG_TYPE_ASSOCALIGNEDDIMACTIONBODY
                         || obj->fixedtype
-                               == DWG_TYPE_ASSOC3POINTANGULARDIMACTIONBODY)
+                               == DWG_TYPE_ASSOC3POINTANGULARDIMACTIONBODY
+                        || obj->fixedtype == DWG_TYPE_ASSOCROTATEDDIMACTIONBODY
+                        || obj->fixedtype
+                               == DWG_TYPE_ASSOCORDINATEDIMACTIONBODY
+                        || obj->fixedtype == DWG_TYPE_ASSOCMLEADERACTIONBODY)
                        && SUBCLASS_ONCE ("AcDbAssocActionBody"))
                 {
                   dxf_free_pair (pair);
@@ -19634,6 +19760,27 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   // returns with the next pair
                   pair = add_ASSOCARRAYACTIONBODY (obj, dat);
                   goto start_loop;
+                }
+              else if (obj->fixedtype == DWG_TYPE_ASSOCARRAYMODIFYACTIONBODY
+                       && SUBCLASS_ONCE ("AcDbAssocArrayModifyActionBody"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCARRAYMODIFYACTIONBODY (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
+                }
+              else if (obj->fixedtype
+                           == DWG_TYPE_ASSOCRESTOREENTITYSTATEACTIONBODY
+                       && SUBCLASS_ONCE ("AcDbAssocActionBody"))
+                {
+                  dxf_free_pair (pair);
+                  pair = add_ASSOCRESTOREENTITYSTATEACTIONBODY (obj, dat);
+                  if (!pair)
+                    goto next_pair;
+                  else
+                    goto start_loop; /* failure */
                 }
               else if (obj->fixedtype == DWG_TYPE_ACIDSTREAM
                        && SUBCLASS_ONCE ("AcIdStream"))
