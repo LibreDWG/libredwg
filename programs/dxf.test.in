@@ -665,6 +665,25 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
     fi
 fi
 
+# a r2004 drawing as r2007: the XRECORD xdata grow with the TU strings
+log="example_2004_r2007.dwg.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dwgrewrite${EXEEXT}" ]; then
+    $TESTPROG "./dwgrewrite${EXEEXT}" -v0 --as r2007 -o example_2004_r2007.dwg \
+        "$DATADIR/example_2004.dwg" 2>/dev/null >/dev/null
+    got="$($TESTPROG "./dwgread${EXEEXT}" -v1 -O json example_2004_r2007.dwg 2>&1 |
+        LC_ALL=C awk '/Invalid xdata/ { n++ } END { print n + 0 }')"
+    rm -f ./example_2004_r2007.dwg
+    if [ "$got" = 0 ]
+    then
+        echo example_2004_r2007.dwg xdata ok
+    else
+        echo example_2004_r2007.dwg xdata fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 for year in 2000 2004 2007 2010 2013 2018 r13 r14
 do
     base=example

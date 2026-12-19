@@ -8393,6 +8393,10 @@ dwg_encode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict _obj,
   if (dat->opts
       & DWG_OPTS_IN) // loosen the overflow checks on dxf/json imports
     end += xdata_size;
+  // the strings change their size between TV and TU: a TV char becomes 2
+  // bytes, a TU char up to 7 (\U+XXXX)
+  else if ((dat->from_version >= R_2007) != (dat->version >= R_2007))
+    end += 3 * (size_t)xdata_size;
 
   while (rbuf)
     {
