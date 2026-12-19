@@ -2493,7 +2493,7 @@ static const char *_dwg_dxfnames_variable[] = {
   "ACDB_MTEXTATTRIBUTEOBJECTCONTEXTDATA_CLASS",               /* 725 */
   "ACDB_MTEXTOBJECTCONTEXTDATA_CLASS",                        /* 726 */
   "MULTILEADER",                                              /* 727 */
-  "COORDINATION_MODEL",                                       /* 728 */
+  "Coordination Model",                                       /* 728 */
   "ACDBNAVISWORKSMODELDEF",                                   /* 729 */
   "ACDBNOTETEMPLATEDATA",                                     /* 730 */
   "NPOCOLLECTION",                                            /* 731 */

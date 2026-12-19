@@ -3815,7 +3815,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
 #line 432 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str30,                     "RTEXT",                      DWG_TYPE_RTEXT,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str30,                     "RTEXT",                      DWG_TYPE_RTEXT,	1,	UNSTABLE},
 #line 537 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str31,                           "ACMBOM",                            DWG_TYPE_ACMBOM,	0,	UNSTABLE},
       {-1}, {-1}, {-1},
@@ -7841,7 +7841,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1654 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9520,         "BLOCKPROPERTIESTABLEGRIP",          DWG_TYPE_BLOCKPROPERTIESTABLEGRIP,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9520,         "BLOCKPROPERTIESTABLEGRIP",          DWG_TYPE_BLOCKPROPERTIESTABLEGRIP,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 646 "src/objects.in"
@@ -8996,7 +8996,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 410 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13592,           "COORDINATION_MODEL",         DWG_TYPE_NAVISWORKSMODEL,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13592,           "Coordination Model",         DWG_TYPE_NAVISWORKSMODEL,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 808 "src/objects.in"
