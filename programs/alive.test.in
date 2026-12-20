@@ -392,6 +392,24 @@ then
     fi
 fi
 
+# 2018/Dynblocks.dxf: the layer SHADOW is not plotted, its DXF 290 is 0.
+# DOOR_0.09 is plotted, without a 290.
+if [ -x "./dxf2dwg${EXEEXT}" ] && [ -x "./dwg2dxf${EXEEXT}" ] &&
+   $TESTPROG "./dxf2dwg${EXEEXT}" -y -o LayerPlot.dwg \
+       "$DATADIR/2018/Dynblocks.dxf" >/dev/null 2>&1
+then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -o LayerPlot.dxf LayerPlot.dwg >/dev/null 2>&1
+    if tr -d '\r' <LayerPlot.dxf | grep -A8 '^SHADOW$' | grep -q '^290$' &&
+       tr -d '\r' <LayerPlot.dxf | grep -q '^DOOR_0.09$' &&
+       ! tr -d '\r' <LayerPlot.dxf | grep -A8 '^DOOR_0.09$' | grep -q '^290$'
+    then
+        rm -f LayerPlot.dwg LayerPlot.dxf
+    else
+        i=$((i+1))
+        echo "LAYER plotflag DXF import failure"
+    fi
+fi
+
 # dwgplot needs libplot, and is not built without
 if test -f "./dwgplot${EXEEXT}"; then
     test -z "$TESTPROG" && TESTPROG="@LTEXEC@"
