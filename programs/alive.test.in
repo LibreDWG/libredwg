@@ -692,6 +692,52 @@ if test -f "./dwgplot${EXEEXT}"; then
             echo "dwgplot viewport failure"
         fi
     fi
+    # 2000/PlotLayers.dxf and PlotLayers2.dxf, checked with PDFs of AutoCAD.
+    # The first has entities and blocks on the layers 0 (frozen), VIS, OFF,
+    # FRZ (frozen) and NOPLOT: a block on VIS at 85,143 with its layer 0, on
+    # OFF at 85,132 without, on 0, FRZ and NOPLOT nothing.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o PlotLayers.dwg \
+           "$DATADIR/2000/PlotLayers.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg PlotLayers.dwg >PlotLayers.svg 2>/dev/null
+        if grep -q 'translate(85,143) scale(1,1) " x1="0" ' PlotLayers.svg &&
+           grep -q 'translate(85,132) scale(1,1) " x1="24" ' PlotLayers.svg &&
+           grep -q 'translate(85,44) scale(1,1) " x1="24" ' PlotLayers.svg &&
+           ! grep -q 'translate(85,132) scale(1,1) " x1="0" ' PlotLayers.svg &&
+           ! grep -q 'translate(85,1[125][014]) ' PlotLayers.svg &&
+           ! grep -q 'stroke="\(red\|blue\|fuchsia\)"' PlotLayers.svg
+        then
+            rm -f PlotLayers.dwg PlotLayers.svg
+        else
+            i=$((i+1))
+            echo "dwgplot layers failure"
+        fi
+    fi
+    # VIEWPORTs on VIS, OFF, FRZ and NOPLOT, the last three without border,
+    # and a DIMENSION on each: on OFF without its layer 0, on FRZ and NOPLOT
+    # nothing.
+    if [ -x "./dxf2dwg${EXEEXT}" ] &&
+       $TESTPROG "./dxf2dwg${EXEEXT}" -y -o PlotLayers2.dwg \
+           "$DATADIR/2000/PlotLayers2.dxf" >/dev/null 2>&1
+    then
+        $TESTPROG "./dwgplot${EXEEXT}" -T svg PlotLayers2.dwg >PlotLayers2.svg 2>/dev/null
+        if grep -q '<polygon points="15,110 145,110 ' PlotLayers2.svg &&
+           grep -q 'translate(80,70) scale(2,2) ' PlotLayers2.svg &&
+           grep -q 'matrix(0.60622 0.35 -0.35 0.60622 30 44) ' PlotLayers2.svg &&
+           grep -q 'translate(165,35) scale(1,1) ' PlotLayers2.svg &&
+           ! grep -q '<polygon points="\(165,110\|15,30\|170,35\) ' PlotLayers2.svg &&
+           grep -q '<line x1="120" y1="40" ' PlotLayers2.svg &&
+           grep -q '<line x1="131" y1="55" ' PlotLayers2.svg &&
+           ! grep -q '<line x1="120" y1="\(55\|70\|85\)" ' PlotLayers2.svg &&
+           ! grep -q '<line x1="131" y1="\(70\|85\)" ' PlotLayers2.svg
+        then
+            rm -f PlotLayers2.dwg PlotLayers2.svg
+        else
+            i=$((i+1))
+            echo "dwgplot viewport layers failure"
+        fi
+    fi
 fi
 
 #run dwgread r11/ACEL10
