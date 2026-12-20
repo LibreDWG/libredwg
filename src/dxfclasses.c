@@ -1,4 +1,4 @@
-/* ANSI-C code produced by gperf version 3.2.1 */
+/* ANSI-C code produced by gperf version 3.4-dev */
 /* Command-line: gperf --output-file src/dxfclasses.tmp.c src/dxfclasses.in  */
 /* Computed positions: -k'2,6,10,14,21' */
 

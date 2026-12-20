@@ -3124,15 +3124,156 @@ dimstyle_vars_to_eed (Dwg_Data *restrict dwg, const BITCODE_BL oindex)
     }
 }
 
-/* GH #223: Add the EED of the DIMSTYLE fields which r2000-r2004 have not.
-   In place, as the other conversions for the DWG encoder and the DXF
-   writers. A second writer finds the EED already added. */
+// The variable of an ACAD_DSTYLE_* EED section, by its first 1070 group
+// code. DSTYLE_NUM_VARS if it is none of them, e.g. ACAD_DSTYLE_DIMJAG,
+// which has no field in any version.
+static enum dimstyle_var
+dimstyle_eed_var (Dwg_Data *restrict dwg, const Dwg_Eed *restrict eed)
+{
+  Dwg_Object *appid;
+  char *name;
+  bool is_dstyle;
+  unsigned i;
+
+  if (!eed->size || !eed->data || eed->data->code != 70)
+    return DSTYLE_NUM_VARS;
+  for (i = 0; i < DSTYLE_NUM_VARS; i++)
+    if (eed->data->u.eed_70.rs == dimstyle_var_eed[i].code)
+      break;
+  if (i == DSTYLE_NUM_VARS)
+    return DSTYLE_NUM_VARS;
+  // R13/R14 have the APPID names cut, as ACAD_DSTYLE_DIMJOGGED_JOGA
+  appid = dwg_resolve_handle (dwg, eed->handle.value);
+  if (!appid || appid->fixedtype != DWG_TYPE_APPID || !appid->tio.object
+      || !appid->tio.object->tio.APPID)
+    return DSTYLE_NUM_VARS;
+  name = bit_T_to_utf8 (appid->tio.object->tio.APPID->name);
+  is_dstyle = name && !strncmp (name, "ACAD_DSTYLE_", 12);
+  bit_free_T_utf8 (name, appid->tio.object->tio.APPID->name);
+  return is_dstyle ? (enum dimstyle_var)i : DSTYLE_NUM_VARS;
+}
+
+// Set the DIMSTYLE fields from the ACAD_DSTYLE_* EED of a pre-r2007
+// drawing, and remove that EED, as ODA does. The variables without EED get
+// their default.
+static void
+dimstyle_eed_to_vars (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
+{
+  Dwg_Object_Object *oo = obj->tio.object;
+  Dwg_Object_DIMSTYLE *_obj = oo->tio.DIMSTYLE;
+  BITCODE_BL i = 0;
+
+  if (_obj->DIMJOGANG == 0.0)
+    _obj->DIMJOGANG = DSTYLE_DEFAULT_JOGANG;
+  if (_obj->DIMFXL == 0.0)
+    _obj->DIMFXL = 1.0;
+  while (i < oo->num_eed)
+    {
+      BITCODE_BL end = i + 1, j;
+      bool valid = true;
+      while (end < oo->num_eed && !oo->eed[end].size)
+        end++;
+      if (dimstyle_eed_var (dwg, &oo->eed[i]) == DSTYLE_NUM_VARS)
+        {
+          i = end;
+          continue;
+        }
+      // pairs of 1070 group code and value
+      for (j = i; j < end; j++)
+        if (!oo->eed[j].data
+            || ((j - i) % 2 == 0 && oo->eed[j].data->code != 70))
+          valid = false;
+      if (!valid || (end - i) % 2)
+        {
+          i = end;
+          continue;
+        }
+      for (j = i; j < end; j += 2)
+        {
+          const BITCODE_RS code = oo->eed[j].data->u.eed_70.rs;
+          const Dwg_Eed_Data *v = oo->eed[j + 1].data;
+          LOG_TRACE ("DIMSTYLE " FORMAT_RLLx " EED %u => ", obj->handle.value,
+                     (unsigned)code);
+          if (v->code == 70)
+            {
+              if (code == 376)
+                _obj->DIMTFILL = v->u.eed_70.rs;
+              else if (code == 379)
+                _obj->DIMARCSYM = v->u.eed_70.rs;
+              else if (code == 383)
+                _obj->DIMFXLON = v->u.eed_70.rs ? 1 : 0;
+              LOG_TRACE ("%u\n", (unsigned)v->u.eed_70.rs);
+            }
+          else if (v->code == 40)
+            {
+              if (code == 378)
+                _obj->DIMFXL = v->u.eed_40.real;
+              else if (code == 384)
+                _obj->DIMJOGANG = v->u.eed_40.real;
+              LOG_TRACE ("%f\n", v->u.eed_40.real);
+            }
+          else if (v->code == 5)
+            {
+              BITCODE_H ref
+                  = dwg_add_handleref (dwg, 5, v->u.eed_5.entity, NULL);
+              if (code == 380)
+                _obj->DIMLTYPE = ref;
+              else if (code == 381)
+                _obj->DIMLTEX1 = ref;
+              else if (code == 382)
+                _obj->DIMLTEX2 = ref;
+              // unresolved, the DXF writers need its obj
+              dwg->dirty_refs = 1;
+              LOG_TRACE (FORMAT_RLLx "\n", v->u.eed_5.entity);
+            }
+          else if (v->code == 4 && code == DSTYLE_TEXT_FILL_COLOR
+                   && v->u.eed_4.length >= 12)
+            {
+              const unsigned char *d = v->u.eed_4.data;
+              Dwg_Color *color = &_obj->DIMTFILLCLR;
+              color->rgb = (BITCODE_BL)d[8] | ((BITCODE_BL)d[9] << 8)
+                           | ((BITCODE_BL)d[10] << 16)
+                           | ((BITCODE_BL)d[11] << 24);
+              color->method = (Dwg_Color_Method)(color->rgb >> 24);
+              color->index = color->method == 0xc0   ? 256
+                             : color->method == 0xc1 ? 0
+                             : color->method == 0xc2
+                                 ? (BITCODE_BSd)bit_nearest_aci (color->rgb)
+                                 : (BITCODE_BSd)(color->rgb & 0xff);
+              LOG_TRACE ("color 0x%x\n", (unsigned)color->rgb);
+            }
+          else
+            LOG_TRACE ("ignored\n");
+        }
+      for (j = i; j < end; j++)
+        {
+          free (oo->eed[j].data);
+          free (oo->eed[j].raw);
+        }
+      memmove (&oo->eed[i], &oo->eed[end],
+               (oo->num_eed - end) * sizeof (Dwg_Eed));
+      oo->num_eed -= end - i;
+    }
+  if (!oo->num_eed && oo->eed)
+    {
+      free (oo->eed);
+      oo->eed = NULL;
+    }
+}
+
+/* GH #223: Convert the DIMSTYLE fields which r2000-r2004 have not to their
+   ACAD_DSTYLE_* EED, or back. In place, as the other conversions for the
+   DWG encoder and the DXF writers. A second writer finds the EED already
+   added resp. removed. */
 void
 dwg_convert_DIMSTYLE_vars (Dwg_Data *restrict dwg,
                            const Dwg_Version_Type from_version,
                            const Dwg_Version_Type version)
 {
-  if (version < R_2000b || version >= R_2007 || from_version < R_2007)
+  const bool down
+      = version >= R_2000b && version < R_2007 && from_version >= R_2007;
+  const bool up = version >= R_2007 && from_version < R_2007;
+  if (!down && !up)
     return;
   for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
     {
@@ -3140,7 +3281,10 @@ dwg_convert_DIMSTYLE_vars (Dwg_Data *restrict dwg,
       if (obj->fixedtype != DWG_TYPE_DIMSTYLE || !obj->tio.object
           || !obj->tio.object->tio.DIMSTYLE)
         continue;
-      dimstyle_vars_to_eed (dwg, i); // may add APPIDs
+      if (down)
+        dimstyle_vars_to_eed (dwg, i); // may add APPIDs
+      else
+        dimstyle_eed_to_vars (dwg, obj);
     }
 }
 

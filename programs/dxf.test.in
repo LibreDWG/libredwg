@@ -666,15 +666,16 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
 fi
 
 # GH #223: the r2007+ DIMSTYLE fields of a r2018 drawing as ACAD_DSTYLE_* EED
-# in a r2000 DWG and DXF, as ODA writes them
+# in a r2000 DWG and DXF, as ODA writes them, and back to the fields in r2018
 log="dimstyle_vars.dxf.log"
 rm "./$log" 2>/dev/null
 if [ -x "./dxf2dwg${EXEEXT}" ]; then
-    # MyStyle: the EED of all its variables
+    # MyStyle: the EED of all its variables, or its r2007+ fields
     dimstyle_vars() {
         LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^ +/, "") }
             code == 0 { t = $0; n = "" } t == "DIMSTYLE" && code == 2 { n = $0 }
-            n == "MyStyle" && code >= 1000 { printf "%s ", $0 }' "$1"
+            n == "MyStyle" && (code >= 1000 || code == 345 || code == 346 ||
+              code == 347 || code == 290 || code == 69) { printf "%s ", $0 }' "$1"
     }
     expect="ACAD_DSTYLE_DIMTEXT_FILL 376 2 377 1800000001000000030000C3000000000000000000000000 ACAD_DSTYLE_DIMEXT_ENABLED 383 1 ACAD_DSTYLE_DIMEXT_LENGTH 378 2.5 ACAD_DSTYLE_DIMJOGGED_JOGANGLE_SYMBOL 384 0.5235987755982988 ACAD_DSTYLE_DIMARC_LENGTH_SYMBOL 379 1 ACAD_DSTYLE_DIM_LINETYPE 380 40 ACAD_DSTYLE_DIM_EXT1_LINETYPE 381 41 ACAD_DSTYLE_DIM_EXT2_LINETYPE 382 42 "
     # the DWG encoder
@@ -689,15 +690,28 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
     $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2000 -o dimstyle_vars_as2000.dxf \
         dimstyle_vars_2018.dwg 2>/dev/null >/dev/null
     got2="$(dimstyle_vars dimstyle_vars_as2000.dxf)"
+    # and back
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2018 -o dimstyle_vars_as2018.dxf \
+        dimstyle_vars_2000.dwg 2>/dev/null >/dev/null
+    got3="$(dimstyle_vars dimstyle_vars_as2018.dxf)"
+    $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 --as r2018 -o dimstyle_vars_up.dwg \
+        dimstyle_vars_2000.dxf 2>/dev/null >/dev/null
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o dimstyle_vars_up.dxf \
+        dimstyle_vars_up.dwg 2>/dev/null >/dev/null
+    got4="$(dimstyle_vars dimstyle_vars_up.dxf)"
     rm -f ./dimstyle_vars_2000.dwg ./dimstyle_vars_2018.dwg \
-          ./dimstyle_vars_2000.dxf ./dimstyle_vars_as2000.dxf
-    if [ "$got1" = "$expect" ] && [ "$got2" = "$expect" ]
+          ./dimstyle_vars_2000.dxf ./dimstyle_vars_as2000.dxf \
+          ./dimstyle_vars_as2018.dxf ./dimstyle_vars_up.dwg \
+          ./dimstyle_vars_up.dxf
+    if [ "$got1" = "$expect" ] && [ "$got2" = "$expect" ] &&
+       [ "$got3" = "2 1 40 41 42 " ] && [ "$got4" = "$got3" ]
     then
         echo dimstyle_vars.dxf eed ok
     else
-        echo dimstyle_vars.dxf eed fail: "$got1" / "$got2"
+        echo dimstyle_vars.dxf eed fail: "$got1" / "$got2" / "$got3" / "$got4"
         i=$((i+1))
-        printf 'got1=%s\ngot2=%s\n' "$got1" "$got2" >"$log"
+        printf 'got1=%s\ngot2=%s\ngot3=%s\ngot4=%s\n' "$got1" "$got2" \
+            "$got3" "$got4" >"$log"
     fi
 fi
 

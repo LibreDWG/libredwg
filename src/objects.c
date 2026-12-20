@@ -1,4 +1,4 @@
-/* ANSI-C code produced by gperf version 3.2.1 */
+/* ANSI-C code produced by gperf version 3.4-dev */
 /* Command-line: gperf --output-file src/objects.tmp.c src/objects.in  */
 /* Computed positions: -k'1-3,6,8,10,13,15-17,19-20,22-23,25,27,29,$' */
 
