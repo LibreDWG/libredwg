@@ -2941,6 +2941,209 @@ dwg_downgrade_entity_material (Dwg_Data *restrict dwg, const BITCODE_BL oindex)
   eed_item_70 (&eed[8], 0);
 }
 
+/* GH #223: The DIMSTYLE variables with a field only since r2007 are kept by
+   r2000-r2004 as EED, one APPID each, with the DXF group code of the
+   variable in a 1070 and then its value. ODA writes them in this order, and
+   only the set ones. r13/r14 have none. */
+enum dimstyle_var
+{
+  DSTYLE_TEXT_FILL,     // DIMTFILL, and the DIMTFILLCLR with fill mode 2
+  DSTYLE_EXT_ENABLED,   // DIMFXLON
+  DSTYLE_EXT_LENGTH,    // DIMFXL, only with DIMFXLON
+  DSTYLE_JOGANGLE,      // DIMJOGANG
+  DSTYLE_ARC_SYMBOL,    // DIMARCSYM
+  DSTYLE_LINETYPE,      // DIMLTYPE
+  DSTYLE_EXT1_LINETYPE, // DIMLTEX1
+  DSTYLE_EXT2_LINETYPE, // DIMLTEX2
+  DSTYLE_NUM_VARS
+};
+static const struct
+{
+  const char *appid;
+  BITCODE_RS code;
+} dimstyle_var_eed[DSTYLE_NUM_VARS] = {
+  { "ACAD_DSTYLE_DIMTEXT_FILL", 376 },
+  { "ACAD_DSTYLE_DIMEXT_ENABLED", 383 },
+  { "ACAD_DSTYLE_DIMEXT_LENGTH", 378 },
+  { "ACAD_DSTYLE_DIMJOGGED_JOGANGLE_SYMBOL", 384 },
+  { "ACAD_DSTYLE_DIMARC_LENGTH_SYMBOL", 379 },
+  { "ACAD_DSTYLE_DIM_LINETYPE", 380 },
+  { "ACAD_DSTYLE_DIM_EXT1_LINETYPE", 381 },
+  { "ACAD_DSTYLE_DIM_EXT2_LINETYPE", 382 },
+};
+// with DIMTFILL 2: the DIMTFILLCLR as 1004 binary chunk
+#define DSTYLE_TEXT_FILL_COLOR 377
+// the AcCmColor in the 1004: RL size, RL 1, RL method and color, 12 zeros
+#define DSTYLE_COLOR_SIZE 24
+// the default DIMJOGANG 45°, which ODA does not write
+#define DSTYLE_DEFAULT_JOGANG (M_PI / 4.0)
+
+static bool
+dimstyle_var_is_set (const Dwg_Object_DIMSTYLE *restrict _obj,
+                     const enum dimstyle_var var)
+{
+  switch (var)
+    {
+    case DSTYLE_TEXT_FILL:
+      return _obj->DIMTFILL != 0;
+    case DSTYLE_EXT_ENABLED:
+    case DSTYLE_EXT_LENGTH:
+      return _obj->DIMFXLON != 0;
+    case DSTYLE_JOGANGLE:
+      return _obj->DIMJOGANG != 0.0
+             && fabs (_obj->DIMJOGANG - DSTYLE_DEFAULT_JOGANG) > 1e-9;
+    case DSTYLE_ARC_SYMBOL:
+      return _obj->DIMARCSYM != 0;
+    case DSTYLE_LINETYPE:
+      return _obj->DIMLTYPE && _obj->DIMLTYPE->absolute_ref;
+    case DSTYLE_EXT1_LINETYPE:
+      return _obj->DIMLTEX1 && _obj->DIMLTEX1->absolute_ref;
+    case DSTYLE_EXT2_LINETYPE:
+      return _obj->DIMLTEX2 && _obj->DIMLTEX2->absolute_ref;
+    case DSTYLE_NUM_VARS:
+    default:
+      return false;
+    }
+}
+
+// The method byte and the color, as in the r2004+ CMC
+static BITCODE_BL
+dimstyle_color_rgbm (const Dwg_Color *restrict color)
+{
+  if (color->rgb & 0xFF000000)
+    return color->rgb;
+  if (color->method == 0xc2)
+    return 0xC2000000 | (color->rgb & 0x00FFFFFF);
+  if (color->index == 256)
+    return 0xC0000000;
+  if (color->index <= 0)
+    return 0xC1000000;
+  return 0xC3000000 | (color->index & 0xff);
+}
+
+// Add the ACAD_DSTYLE_* EED of the set r2007+ variables to the DIMSTYLE
+// object at oindex, and the missing APPIDs. Not if the EED is already there,
+// e.g. from a r2000 DWG.
+static void
+dimstyle_vars_to_eed (Dwg_Data *restrict dwg, const BITCODE_BL oindex)
+{
+  BITCODE_RLL hdl[DSTYLE_NUM_VARS];
+  bool add[DSTYLE_NUM_VARS];
+  Dwg_Object *obj = &dwg->object[oindex];
+  Dwg_Object_Object *oo;
+  Dwg_Object_DIMSTYLE *_obj = obj->tio.object->tio.DIMSTYLE;
+  Dwg_Eed *eed;
+  BITCODE_BL n = 0;
+  unsigned i, k;
+
+  for (i = 0; i < DSTYLE_NUM_VARS; i++)
+    {
+      add[i] = dimstyle_var_is_set (_obj, (enum dimstyle_var)i);
+      // may move the objects
+      hdl[i] = add[i] ? eed_appid_handle (dwg, dimstyle_var_eed[i].appid) : 0;
+    }
+  obj = &dwg->object[oindex];
+  oo = obj->tio.object;
+  _obj = oo->tio.DIMSTYLE;
+  for (i = 0; i < DSTYLE_NUM_VARS; i++)
+    {
+      if (add[i] && dwg_has_eed_appid (oo, hdl[i]))
+        add[i] = false;
+      if (add[i])
+        n += i == DSTYLE_TEXT_FILL && _obj->DIMTFILL == 2 ? 4 : 2;
+    }
+  if (!n)
+    return;
+  LOG_TRACE ("Add %u ACAD_DSTYLE EED to DIMSTYLE " FORMAT_RLLx "\n",
+             (unsigned)n, obj->handle.value);
+  eed = eed_extend (&oo->eed, &oo->num_eed, n);
+  if (!eed)
+    return;
+  for (i = k = 0; i < DSTYLE_NUM_VARS; i++)
+    {
+      Dwg_Eed *e = &eed[k];
+      if (!add[i])
+        continue;
+      dwg_add_handle (&e[0].handle, 5, hdl[i], NULL);
+      eed_item_70 (&e[0], dimstyle_var_eed[i].code);
+      e[0].size = 3;
+      switch ((enum dimstyle_var)i)
+        {
+        case DSTYLE_TEXT_FILL:
+          eed_item_70 (&e[1], _obj->DIMTFILL);
+          e[0].size += 3;
+          if (_obj->DIMTFILL == 2)
+            {
+              const BITCODE_BL rgbm = dimstyle_color_rgbm (&_obj->DIMTFILLCLR);
+              eed_item_70 (&e[2], DSTYLE_TEXT_FILL_COLOR);
+              if (eed_item (&e[3], 4, 2 + DSTYLE_COLOR_SIZE))
+                {
+                  unsigned char *d = e[3].data->u.eed_4.data;
+                  e[3].data->u.eed_4.length = DSTYLE_COLOR_SIZE;
+                  d[0] = DSTYLE_COLOR_SIZE;
+                  d[4] = 1;
+                  d[8] = rgbm & 0xff;
+                  d[9] = (rgbm >> 8) & 0xff;
+                  d[10] = (rgbm >> 16) & 0xff;
+                  d[11] = (rgbm >> 24) & 0xff;
+                }
+              e[0].size += 3 + 2 + DSTYLE_COLOR_SIZE;
+              k += 2;
+            }
+          break;
+        case DSTYLE_EXT_ENABLED:
+          eed_item_70 (&e[1], _obj->DIMFXLON);
+          e[0].size += 3;
+          break;
+        case DSTYLE_ARC_SYMBOL:
+          eed_item_70 (&e[1], _obj->DIMARCSYM);
+          e[0].size += 3;
+          break;
+        case DSTYLE_EXT_LENGTH:
+        case DSTYLE_JOGANGLE:
+          if (eed_item (&e[1], 40, 1 + sizeof (double)))
+            e[1].data->u.eed_40.real
+                = i == DSTYLE_JOGANGLE ? _obj->DIMJOGANG : _obj->DIMFXL;
+          e[0].size += 1 + sizeof (double);
+          break;
+        case DSTYLE_LINETYPE:
+        case DSTYLE_EXT1_LINETYPE:
+        case DSTYLE_EXT2_LINETYPE:
+          if (eed_item (&e[1], 5, 1 + 8))
+            e[1].data->u.eed_5.entity
+                = i == DSTYLE_LINETYPE        ? _obj->DIMLTYPE->absolute_ref
+                  : i == DSTYLE_EXT1_LINETYPE ? _obj->DIMLTEX1->absolute_ref
+                                              : _obj->DIMLTEX2->absolute_ref;
+          e[0].size += 1 + 8;
+          break;
+        case DSTYLE_NUM_VARS:
+        default:
+          break;
+        }
+      k += 2;
+    }
+}
+
+/* GH #223: Add the EED of the DIMSTYLE fields which r2000-r2004 have not.
+   In place, as the other conversions for the DWG encoder and the DXF
+   writers. A second writer finds the EED already added. */
+void
+dwg_convert_DIMSTYLE_vars (Dwg_Data *restrict dwg,
+                           const Dwg_Version_Type from_version,
+                           const Dwg_Version_Type version)
+{
+  if (version < R_2000b || version >= R_2007 || from_version < R_2007)
+    return;
+  for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
+    {
+      Dwg_Object *obj = &dwg->object[i];
+      if (obj->fixedtype != DWG_TYPE_DIMSTYLE || !obj->tio.object
+          || !obj->tio.object->tio.DIMSTYLE)
+        continue;
+      dimstyle_vars_to_eed (dwg, i); // may add APPIDs
+    }
+}
+
 // up or downconvert from/to 256/512 bytes
 void
 dwg_convert_LTYPE_strings_area (const Dwg_Data *restrict dwg,

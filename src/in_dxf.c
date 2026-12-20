@@ -18407,6 +18407,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   BITCODE_BS sf_nv = 0;         // SPATIAL_FILTER clip vertices
   int emb_phase = 0;            // embedded MTEXT: 0 fields, 1 the rest
   int vertex_widths = 0;        // VERTEX_2D groups 40 (1) and 41 (2) seen
+  int dimstyle_flag_seen = 0;   // DIMSTYLE: a later 70 is the DIMTFILLCLR
   int sf_front_done = 0, sf_back_done = 0;
   BITCODE_BL i = i_p ? *i_p : 0;
   bool xrecord_has_cloning = false;
@@ -18675,6 +18676,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
       o->DIMFIT = 3;
       o->DIMLWD = o->DIMLWE = -2;
       o->DIMMZF = o->DIMALTMZF = 100.0; // not in the DXF, as AutoCAD
+      o->DIMFXL = 1.0;                  // default
+      o->DIMJOGANG = M_PI / 4.0;        // default 45°
     }
   else if (obj->fixedtype == DWG_TYPE_TABLESTYLE)
     {
@@ -20628,6 +20631,16 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   UPGRADE_ENTITY (VERTEX_2D, VERTEX_3D)
                 }
             }
+          if (ctrl_id && pair->code == 70
+              && obj->fixedtype == DWG_TYPE_DIMSTYLE && dimstyle_flag_seen)
+            {
+              // the flag was the first 70, after the name
+              Dwg_Object_DIMSTYLE *o = obj->tio.object->tio.DIMSTYLE;
+              dxf_set_CMC_index (&o->DIMTFILLCLR, pair->value.i);
+              LOG_TRACE ("%s.DIMTFILLCLR.index = %d [CMC 70]\n", name,
+                         pair->value.i);
+              break;
+            }
           if (ctrl_id && pair->code == 70)
             {
               BITCODE_B bit;
@@ -20681,6 +20694,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else if (obj->fixedtype == DWG_TYPE_DIMSTYLE)
                 {
                   SET_CTRL_BIT (1, flag0);
+                  dimstyle_flag_seen = 1;
                 }
               else if (obj->fixedtype == DWG_TYPE_VX_TABLE_RECORD)
                 {

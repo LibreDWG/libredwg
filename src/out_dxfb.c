@@ -3393,6 +3393,8 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       if (error >= DWG_ERR_CRITICAL)
         return error;
     }
+  // the r2007+ DIMSTYLE fields and their r2000-r2004 EED (GH #223)
+  dwg_convert_DIMSTYLE_vars (dwg, dat->from_version, dat->version);
   // The text of a DXF before r2007 is in the codepage of the drawing, the
   // $DWGCODEPAGE: the strings are converted to it.
   dat->codepage = dwg->header.codepage;
