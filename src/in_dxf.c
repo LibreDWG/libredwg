@@ -20086,7 +20086,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           else if (pair->value.s.ptr
                    && strEQc (pair->value.s.ptr, "{ACAD_REACTORS"))
             in_reactors = 1;
-          else if (ctrl_id && pair->value.s.ptr
+          // only a BLOCK_HEADER has the inserts. GHSA-g4f2-fcrf-5j6m
+          else if (obj->fixedtype == DWG_TYPE_BLOCK_HEADER && pair->value.s.ptr
                    && strEQc (pair->value.s.ptr, "{BLKREFS"))
             in_blkrefs = 1; // unique handle 331
           else if (pair->value.s.ptr && strEQc (pair->value.s.ptr, "}"))
@@ -20098,34 +20099,28 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       name);
           break;
         case 331:
-          if (ctrl_id && in_blkrefs) // BLKREFS TODO
+          if (in_blkrefs) // only a BLOCK_HEADER
             {
-              BITCODE_H *inserts = NULL;
+              Dwg_Object_BLOCK_HEADER *_hdr
+                  = obj->tio.object->tio.BLOCK_HEADER;
+              BITCODE_H *inserts = curr_inserts ? _hdr->inserts : NULL;
               BITCODE_H hdl;
-              BITCODE_RL num_inserts;
-              dwg_dynapi_entity_value (_obj, obj->name, "num_inserts",
-                                       &num_inserts, 0);
-              if (curr_inserts)
-                dwg_dynapi_entity_value (_obj, obj->name, "inserts", &inserts,
-                                         0);
-              if (curr_inserts + 1 > num_inserts)
+              if (curr_inserts + 1 > _hdr->num_inserts)
                 {
-                  LOG_HANDLE ("  extending %s.num_inserts %d < %d\n",
-                              obj->name, num_inserts, curr_inserts + 1);
-                  num_inserts = curr_inserts + 1;
-                  dwg_dynapi_entity_set_value (_obj, obj->name, "num_inserts",
-                                               &num_inserts, 0);
+                  LOG_HANDLE ("  extending %s.num_inserts %u < %u\n",
+                              obj->name, (unsigned)_hdr->num_inserts,
+                              (unsigned)curr_inserts + 1);
+                  _hdr->num_inserts = curr_inserts + 1;
                 }
               if (inserts)
                 inserts = (BITCODE_H *)realloc (
-                    inserts, num_inserts * sizeof (BITCODE_H));
+                    inserts, _hdr->num_inserts * sizeof (BITCODE_H));
               else
-                inserts
-                    = (BITCODE_H *)xcalloc (num_inserts, sizeof (BITCODE_H));
-              if (num_inserts && !inserts)
+                inserts = (BITCODE_H *)xcalloc (_hdr->num_inserts,
+                                                sizeof (BITCODE_H));
+              if (!inserts)
                 goto invalid_dxf;
-              dwg_dynapi_entity_set_value (_obj, obj->name, "inserts",
-                                           &inserts, 0);
+              _hdr->inserts = inserts;
               hdl = dwg_add_handleref (dwg, 4, pair->value.h,
                                        NULL); // absolute
               LOG_TRACE ("%s.inserts[%d] = " FORMAT_REF " [H* 331]\n",
