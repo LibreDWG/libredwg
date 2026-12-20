@@ -1589,7 +1589,8 @@ dxfb_cvt_blockname (Bit_Chain *restrict dat, const BITCODE_T restrict s,
   else if (dat->version
            >= R_13b1 /*&& dat->from_version < R_13b1*/) // to newer
     {
-      if (strlen (name) < 10)
+      // memcmp needs 12 chars. GHSA-2p3w-mf62-7p5g
+      if (strlen (name) < 12)
         VALUE_TEXT (name, dxf)
       else if (strEQc (name, "$MODEL_SPACE"))
         VALUE_TEXT ("*Model_Space", dxf)
