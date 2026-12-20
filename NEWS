@@ -50,6 +50,8 @@ Major features:
     ACMESCOPE, ACMECOMMANDHISTORY and ACMESTATEMGR, which have no DXF form
     (AutoCAD and ODA write them as proxies)
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
+  * unstable SURFACE, the plain AcDbSurface: now with DXF in/out, checked
+    with ODA on the 136 of 2013/JW.dwg
   * AcDbEvalVariant values (as of the ASSOCACTION params) also with the
     object id and the AutoLISP result type codes, as RTSTR 5005, and in the
     DXF without the 70 code, as AutoCAD and ODA
