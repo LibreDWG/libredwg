@@ -2239,9 +2239,13 @@ DWG_OBJECT_END
 
 // The AcDbAssocParamBasedActionBody subclass exists only before r2013b.
 // in_dxf reads it by its marker from any DXF version, so free it whenever
-// present (GH #1736).
-#ifdef IS_FREE
+// present. The DXF writers keep it when the source had it, unlike AutoCAD,
+// which writes none to a r2013+ DXF (GH #1736).
+#if defined(IS_FREE)
 #  define PRE_PARAMBASED
+#elif defined(IS_DXF)
+#  define PRE_PARAMBASED                                                      \
+    if (dat->from_version < R_2013b || dat->version < R_2013b)
 #else
 #  define PRE_PARAMBASED PRE (R_2013b)
 #endif
