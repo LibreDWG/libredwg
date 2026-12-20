@@ -15380,7 +15380,7 @@ add_AcDbBlockLookupAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_BL (numrows, 92);
   FIELD_BL (numcols, 93);
   numelems = (uint64_t)o->numrows * o->numcols;
-  if (numelems > 0xFFFFF)
+  if (numelems > 0xFFFFF || o->numcols > 0xFFFFF)
     {
       LOG_ERROR ("Invalid %s.numrows %u * numcols %u", obj->name,
                  (unsigned)o->numrows, (unsigned)o->numcols);
@@ -16882,6 +16882,29 @@ get_numfield_value (void *restrict _obj, const Dwg_DYNAPI_field *restrict f)
   return 0;
 }
 #  undef GET_NUMFIELD
+
+/* The name of the vector, which the count field fname of the object name
+   sizes, or NULL. Mostly num_<vector>, but not all of them. GH #1739 */
+static const char *
+count_field_vector (const char *restrict name, const char *restrict fname)
+{
+  if (memBEGINc (fname, "num_"))
+    return fname + 4;
+  if (strEQc (name, "BLOCKLOOKUPACTION"))
+    {
+      // numrows * numcols exprs and numcols lut, read together
+      if (strEQc (fname, "numrows") || strEQc (fname, "numcols"))
+        return "lut";
+      if (strEQc (fname, "numelems"))
+        return "exprs";
+    }
+  else if ((strEQc (name, "DICTIONARY") || strEQc (name, "DICTIONARYWDFLT"))
+           && strEQc (fname, "numitems"))
+    return "texts";
+  else if (strEQc (name, "LTYPE") && strEQc (fname, "numdashes"))
+    return "dashes";
+  return NULL;
+}
 
 // The group codes which add_MATERIAL consumes.
 static bool
@@ -23395,8 +23418,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                                                        f->name, &color, 1);
                           goto next_pair; // found, early exit
                         }
-                      // num_ field with associated vector
-                      else if (memBEGINc (f->name, "num_")
+                      // count field with associated vector
+                      else if (count_field_vector (obj->name, f->name)
                                && (strEQc (f->type, "BL")
                                    || strEQc (f->type, "BS")
                                    || strEQc (f->type, "RL")
@@ -23406,8 +23429,9 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                           long old = get_numfield_value (_obj, f);
                           // the vector of a failed reader, with a reset count
                           const Dwg_DYNAPI_field *vf
-                              = dwg_dynapi_entity_field (obj->name,
-                                                         f->name + 4);
+                              = dwg_dynapi_entity_field (
+                                  obj->name,
+                                  count_field_vector (obj->name, f->name));
                           if (!old && vf && vf->is_malloc && !vf->is_string
                               && vf->size == sizeof (void *)
                               && *(void **)((char *)_obj + vf->offset))
