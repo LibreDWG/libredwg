@@ -394,6 +394,7 @@ TESTDATA = \
     test-data/2018/detailboundary.dxf \
     test-data/2018/detailboundary.dwg \
     test-data/2018/dgnunderlay.dxf \
+    test-data/2018/dimstyle_vars.dxf \
     test-data/2018/dmdimobjectcontextdata.dxf \
     test-data/2018/dwfdefinition.dxf \
     test-data/2018/dwfunderlay.dxf \
