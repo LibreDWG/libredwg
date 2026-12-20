@@ -378,6 +378,7 @@ TESTDATA = \
     test-data/2018/acidviewline.dxf \
     test-data/2018/acidviewspline.dxf \
     test-data/2018/angdimobjectcontextdata.dxf \
+    test-data/2018/annotscaleobjectcontextdata.dxf \
     test-data/2018/assocbooloperactionbody.dxf \
     test-data/2018/assoccloneandpositionentityactionbody.dxf \
     test-data/2018/assoccoordsystemactionparam.dxf \
@@ -396,6 +397,7 @@ TESTDATA = \
     test-data/2018/dgnunderlay.dxf \
     test-data/2018/dimstyle_vars.dxf \
     test-data/2018/dmdimobjectcontextdata.dxf \
+    test-data/2018/drawingview.dxf \
     test-data/2018/dwfdefinition.dxf \
     test-data/2018/dwfunderlay.dxf \
     test-data/2018/fcfobjectcontextdata.dxf \
