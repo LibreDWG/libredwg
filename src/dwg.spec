@@ -3489,7 +3489,6 @@ DWG_TABLE (LAYER)
         FIELD_VALUE (frozen_in_new) = FIELD_VALUE (flag) & 2;
         FIELD_VALUE (locked)        = FIELD_VALUE (flag) & 4;
         FIELD_VALUE (is_xref_ref)   = FIELD_VALUE (flag) & 64;
-        FIELD_VALUE (plotflag) = 1;
       }
       // R13/R14 have no plot flag and lineweight: plot, with DEFAULT
       IF_ENCODE_FROM_PRE_2000

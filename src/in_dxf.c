@@ -18616,6 +18616,12 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         dwg_dynapi_entity_set_value (_obj, obj->name, "used", &used, 0);
         LOG_TRACE ("%s.used = -1 (default)\n", obj->name);
       }
+    // only a layer not plotted has the 290, with 0
+    if (obj->fixedtype == DWG_TYPE_LAYER)
+      {
+        obj->tio.object->tio.LAYER->plotflag = 1;
+        LOG_TRACE ("%s.plotflag = 1 (default)\n", obj->name);
+      }
     if ((f1 = dwg_dynapi_entity_field (obj->name, "scale_flag"))
         && (memBEGINc (f1->type, "BB")))
       {
