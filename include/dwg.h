@@ -11077,10 +11077,50 @@ typedef struct _dwg_object_BLOCKPOLARSTRETCHACTION
   BITCODE_BL bl77;        /*!< DXF 77 */
 } Dwg_Object_BLOCKPOLARSTRETCHACTION;
 
+// AcDbBPTColumnData
+typedef struct _dwg_BLOCKPROPERTIESTABLE_column
+{
+  struct _dwg_object_BLOCKPROPERTIESTABLE *parent;
+  BITCODE_H param;            /*!< DXF 340, hard pointer */
+  BITCODE_BS param_id;        /*!< DXF 170, its parameter interface id */
+  BITCODE_BSd key_value;      /*!< DXF 171, -1 if not a key column */
+  BITCODE_T connection;       /*!< DXF 300 */
+  BITCODE_T prop_name;        /*!< DXF 301 */
+  BITCODE_BL nodeid;          /*!< DXF 90 */
+  Dwg_EvalVariant default_value;   /*!< DXF 170 + 300|140|171|90 */
+  Dwg_EvalVariant unmatched_value; /*!< DXF 170 + 300|140|171|90 */
+  BITCODE_B constant;         /*!< DXF 290 */
+  BITCODE_B editable;         /*!< DXF 291 */
+  BITCODE_B removable;        /*!< DXF 292 */
+  BITCODE_B is_angular;       /*!< DXF 293 */
+  BITCODE_B is_attribute;     /*!< DXF 294 */
+  BITCODE_T format;           /*!< DXF 302 */
+  BITCODE_H custom_properties; /*!< DXF 340, hard owner */
+} Dwg_BLOCKPROPERTIESTABLE_column;
+
+// AcDbBPTRowData
+typedef struct _dwg_BLOCKPROPERTIESTABLE_row
+{
+  struct _dwg_object_BLOCKPROPERTIESTABLE *parent;
+  BITCODE_BL id;              /*!< DXF 90 */
+  Dwg_EvalVariant *values;    /*!< num_cols, DXF 170 + 300|140|171|90 */
+} Dwg_BLOCKPROPERTIESTABLE_row;
+
 typedef struct _dwg_object_BLOCKPROPERTIESTABLE
 {
   struct _dwg_object_object *parent;
-  // ??
+  BLOCK1PTPARAMETER_fields;
+  BITCODE_BL class_version;   /*!< DXF 90, 2 */
+  BITCODE_T table_name;       /*!< DXF 300 */
+  BITCODE_T table_desc;       /*!< DXF 301 */
+  BITCODE_BL num_cols;        /*!< DXF 91 */
+  Dwg_BLOCKPROPERTIESTABLE_column *cols;
+  BITCODE_BL num_rows;        /*!< DXF 92 */
+  Dwg_BLOCKPROPERTIESTABLE_row *rows;
+  BITCODE_BL next_row_id;     /*!< DXF 93, the id of the next new row */
+  BITCODE_B must_match;       /*!< DXF 290 */
+  BITCODE_B runtime_params_only; /*!< DXF 291 */
+  BITCODE_B disabled_in_editor;  /*!< DXF 292 */
 } Dwg_Object_BLOCKPROPERTIESTABLE;
 
 typedef struct _dwg_object_BLOCKPROPERTIESTABLEGRIP
@@ -13307,6 +13347,7 @@ typedef struct _dwg_object_object
     Dwg_Object_BLOCKPOLARGRIP *BLOCKPOLARGRIP;
     Dwg_Object_BLOCKPOLARPARAMETER *BLOCKPOLARPARAMETER;
     Dwg_Object_BLOCKPOLARSTRETCHACTION *BLOCKPOLARSTRETCHACTION;
+    Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_BLOCKPROPERTIESTABLEGRIP *BLOCKPROPERTIESTABLEGRIP;
     Dwg_Object_BLOCKRADIALCONSTRAINTPARAMETER *BLOCKRADIALCONSTRAINTPARAMETER;
     Dwg_Object_BLOCKROTATIONPARAMETER *BLOCKROTATIONPARAMETER;
@@ -13766,7 +13807,6 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCFDMLEADERACTIONBODY *ASSOCFDMLEADERACTIONBODY;
     Dwg_Object_ASSOCPARTSLISTACTIONBODY *ASSOCPARTSLISTACTIONBODY;
     Dwg_Object_ASSOCREFTABLEACTIONBODY *ASSOCREFTABLEACTIONBODY;
-    Dwg_Object_BLOCKPROPERTIESTABLE *BLOCKPROPERTIESTABLE;
     Dwg_Object_CENTERMARKPATTERNACTIONBODY *CENTERMARKPATTERNACTIONBODY;
     Dwg_Object_CONTEXTDATAMANAGER *CONTEXTDATAMANAGER;
     Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
@@ -15367,6 +15407,7 @@ EXPORT int dwg_setup_BLOCKPOINTPARAMETER (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKPOLARGRIP (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKPOLARPARAMETER (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKPOLARSTRETCHACTION (Dwg_Object *obj);
+EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKPROPERTIESTABLEGRIP (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKRADIALCONSTRAINTPARAMETER (Dwg_Object *obj);
 EXPORT int dwg_setup_BLOCKROTATIONPARAMETER (Dwg_Object *obj);
@@ -16850,7 +16891,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCFDMLEADERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCPARTSLISTACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCREFTABLEACTIONBODY (Dwg_Object *obj);
-  EXPORT int dwg_setup_BLOCKPROPERTIESTABLE (Dwg_Object *obj);
   EXPORT int dwg_setup_CENTERMARKPATTERNACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_CONTEXTDATAMANAGER (Dwg_Object *obj);
   EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);

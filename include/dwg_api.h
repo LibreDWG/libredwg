@@ -1849,6 +1849,7 @@ extern "C"
   typedef struct _dwg_object_BLOCKPOLARGRIP		dwg_obj_blockpolargrip;
   typedef struct _dwg_object_BLOCKPOLARPARAMETER		dwg_obj_blockpolarparameter;
   typedef struct _dwg_object_BLOCKPOLARSTRETCHACTION		dwg_obj_blockpolarstretchaction;
+  typedef struct _dwg_object_BLOCKPROPERTIESTABLE		dwg_obj_blockpropertiestable;
   typedef struct _dwg_object_BLOCKPROPERTIESTABLEGRIP		dwg_obj_blockpropertiestablegrip;
   typedef struct _dwg_object_BLOCKRADIALCONSTRAINTPARAMETER		dwg_obj_blockradialconstraintparameter;
   typedef struct _dwg_object_BLOCKROTATIONPARAMETER		dwg_obj_blockrotationparameter;
@@ -2308,7 +2309,6 @@ extern "C"
   typedef struct _dwg_object_ASSOCFDMLEADERACTIONBODY		dwg_obj_assocfdmleaderactionbody;
   typedef struct _dwg_object_ASSOCPARTSLISTACTIONBODY		dwg_obj_assocpartslistactionbody;
   typedef struct _dwg_object_ASSOCREFTABLEACTIONBODY		dwg_obj_assocreftableactionbody;
-  typedef struct _dwg_object_BLOCKPROPERTIESTABLE		dwg_obj_blockpropertiestable;
   typedef struct _dwg_object_CENTERMARKPATTERNACTIONBODY		dwg_obj_centermarkpatternactionbody;
   typedef struct _dwg_object_CONTEXTDATAMANAGER		dwg_obj_contextdatamanager;
   typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
@@ -3728,6 +3728,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_blockpolargrip, BLOCKPOLARGRIP);
   dwg_get_OBJECT_DECL (obj_blockpolarparameter, BLOCKPOLARPARAMETER);
   dwg_get_OBJECT_DECL (obj_blockpolarstretchaction, BLOCKPOLARSTRETCHACTION);
+  dwg_get_OBJECT_DECL (obj_blockpropertiestable, BLOCKPROPERTIESTABLE);
   dwg_get_OBJECT_DECL (obj_blockpropertiestablegrip, BLOCKPROPERTIESTABLEGRIP);
   dwg_get_OBJECT_DECL (obj_blockradialconstraintparameter, BLOCKRADIALCONSTRAINTPARAMETER);
   dwg_get_OBJECT_DECL (obj_blockrotationparameter, BLOCKROTATIONPARAMETER);
@@ -4187,7 +4188,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_assocfdmleaderactionbody, ASSOCFDMLEADERACTIONBODY);
     dwg_get_OBJECT_DECL (obj_assocpartslistactionbody, ASSOCPARTSLISTACTIONBODY);
     dwg_get_OBJECT_DECL (obj_assocreftableactionbody, ASSOCREFTABLEACTIONBODY);
-    dwg_get_OBJECT_DECL (obj_blockpropertiestable, BLOCKPROPERTIESTABLE);
     dwg_get_OBJECT_DECL (obj_centermarkpatternactionbody, CENTERMARKPATTERNACTIONBODY);
     dwg_get_OBJECT_DECL (obj_contextdatamanager, CONTEXTDATAMANAGER);
     dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
@@ -5626,6 +5626,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (BLOCKPOLARGRIP);
   DWG_GETALL_OBJECT_DECL (BLOCKPOLARPARAMETER);
   DWG_GETALL_OBJECT_DECL (BLOCKPOLARSTRETCHACTION);
+  DWG_GETALL_OBJECT_DECL (BLOCKPROPERTIESTABLE);
   DWG_GETALL_OBJECT_DECL (BLOCKPROPERTIESTABLEGRIP);
   DWG_GETALL_OBJECT_DECL (BLOCKRADIALCONSTRAINTPARAMETER);
   DWG_GETALL_OBJECT_DECL (BLOCKROTATIONPARAMETER);
@@ -6085,7 +6086,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ASSOCFDMLEADERACTIONBODY);
     DWG_GETALL_OBJECT_DECL (ASSOCPARTSLISTACTIONBODY);
     DWG_GETALL_OBJECT_DECL (ASSOCREFTABLEACTIONBODY);
-    DWG_GETALL_OBJECT_DECL (BLOCKPROPERTIESTABLE);
     DWG_GETALL_OBJECT_DECL (CENTERMARKPATTERNACTIONBODY);
     DWG_GETALL_OBJECT_DECL (CONTEXTDATAMANAGER);
     DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
@@ -7530,6 +7530,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPOLARGRIP);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPOLARPARAMETER);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPOLARSTRETCHACTION);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPROPERTIESTABLE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPROPERTIESTABLEGRIP);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKRADIALCONSTRAINTPARAMETER);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKROTATIONPARAMETER);
@@ -7989,7 +7990,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCFDMLEADERACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCPARTSLISTACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCREFTABLEACTIONBODY);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (BLOCKPROPERTIESTABLE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CENTERMARKPATTERNACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CONTEXTDATAMANAGER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);

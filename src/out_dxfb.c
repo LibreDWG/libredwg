@@ -577,6 +577,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
       }                                                                       \
   }
 #define VALUE_RSd(value, dxf) VALUE_RS (value, dxf)
+#define VALUE_BSd(value, dxf) VALUE_RS (value, dxf)
 #define VALUE_RL(value, dxf)                                                  \
   {                                                                           \
     if (dxf)                                                                  \

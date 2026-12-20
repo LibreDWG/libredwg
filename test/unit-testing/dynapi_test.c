@@ -49723,12 +49723,310 @@ static int test_BLOCKPROPERTIESTABLE (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_BL be_major;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "be_major", &be_major, NULL)
+        && be_major == blockpropertiestable->be_major)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.be_major [BL] %u != %u", blockpropertiestable->be_major, be_major);
+    be_major++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "be_major", &be_major, 0)
+        && be_major == blockpropertiestable->be_major)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.be_major [BL] set+1 %u != %u", blockpropertiestable->be_major, be_major);
+    blockpropertiestable->be_major--;
+  }
+  {
+    BITCODE_BL be_minor;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "be_minor", &be_minor, NULL)
+        && be_minor == blockpropertiestable->be_minor)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.be_minor [BL] %u != %u", blockpropertiestable->be_minor, be_minor);
+    be_minor++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "be_minor", &be_minor, 0)
+        && be_minor == blockpropertiestable->be_minor)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.be_minor [BL] set+1 %u != %u", blockpropertiestable->be_minor, be_minor);
+    blockpropertiestable->be_minor--;
+  }
+  {
+    BITCODE_B chain_actions;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "chain_actions", &chain_actions, NULL)
+        && chain_actions == blockpropertiestable->chain_actions)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.chain_actions [B] " FORMAT_B " != " FORMAT_B "", blockpropertiestable->chain_actions, chain_actions);
+    chain_actions++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "chain_actions", &chain_actions, 0)
+        && chain_actions == blockpropertiestable->chain_actions)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.chain_actions [B] set+1 " FORMAT_B " != " FORMAT_B "", blockpropertiestable->chain_actions, chain_actions);
+    blockpropertiestable->chain_actions--;
+  }
+  {
+    BITCODE_BL class_version;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "class_version", &class_version, NULL)
+        && class_version == blockpropertiestable->class_version)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.class_version [BL] %u != %u", blockpropertiestable->class_version, class_version);
+    class_version++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "class_version", &class_version, 0)
+        && class_version == blockpropertiestable->class_version)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.class_version [BL] set+1 %u != %u", blockpropertiestable->class_version, class_version);
+    blockpropertiestable->class_version--;
+  }
+  {
+    Dwg_BLOCKPROPERTIESTABLE_column* cols;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "num_cols", &count, NULL)
+        && dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "cols", &cols, NULL)
+        && cols == blockpropertiestable->cols)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.cols [Dwg_BLOCKPROPERTIESTABLE_column*] * %u num_cols", count);
+  }
+  {
+    BITCODE_3BD def_pt;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "def_pt", &def_pt, NULL)
+        && !memcmp (&def_pt, &blockpropertiestable->def_pt, sizeof (BITCODE_3BD)))
+        pass ();
+    else
+        fail ("BLOCKPROPERTIESTABLE.def_pt [3BD]");
+  }
+  {
+    BITCODE_B disabled_in_editor;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "disabled_in_editor", &disabled_in_editor, NULL)
+        && disabled_in_editor == blockpropertiestable->disabled_in_editor)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.disabled_in_editor [B] " FORMAT_B " != " FORMAT_B "", blockpropertiestable->disabled_in_editor, disabled_in_editor);
+    disabled_in_editor++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "disabled_in_editor", &disabled_in_editor, 0)
+        && disabled_in_editor == blockpropertiestable->disabled_in_editor)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.disabled_in_editor [B] set+1 " FORMAT_B " != " FORMAT_B "", blockpropertiestable->disabled_in_editor, disabled_in_editor);
+    blockpropertiestable->disabled_in_editor--;
+  }
+  {
+    BITCODE_BL eed1071;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "eed1071", &eed1071, NULL)
+        && eed1071 == blockpropertiestable->eed1071)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.eed1071 [BL] %u != %u", blockpropertiestable->eed1071, eed1071);
+    eed1071++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "eed1071", &eed1071, 0)
+        && eed1071 == blockpropertiestable->eed1071)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.eed1071 [BL] set+1 %u != %u", blockpropertiestable->eed1071, eed1071);
+    blockpropertiestable->eed1071--;
+  }
+  {
+    Dwg_EvalExpr evalexpr;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "evalexpr", &evalexpr, NULL)
+        && !memcmp (&evalexpr, &blockpropertiestable->evalexpr, sizeof (Dwg_EvalExpr)))
+        pass ();
+    else
+        fail ("BLOCKPROPERTIESTABLE.evalexpr [Dwg_EvalExpr]");
+  }
+  {
+    BITCODE_B must_match;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "must_match", &must_match, NULL)
+        && must_match == blockpropertiestable->must_match)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.must_match [B] " FORMAT_B " != " FORMAT_B "", blockpropertiestable->must_match, must_match);
+    must_match++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "must_match", &must_match, 0)
+        && must_match == blockpropertiestable->must_match)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.must_match [B] set+1 " FORMAT_B " != " FORMAT_B "", blockpropertiestable->must_match, must_match);
+    blockpropertiestable->must_match--;
+  }
+  {
+    BITCODE_T name;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "name", &name, NULL)
+        && name
+           ? bit_eq_T_T (name, blockpropertiestable->name)
+           : !blockpropertiestable->name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (name);
+        char *_s2 = bit_T_to_utf8 (blockpropertiestable->name);
+        fail ("BLOCKPROPERTIESTABLE.name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, name);
+        bit_free_T_utf8 (_s2, blockpropertiestable->name);
+      }
+  }
+  {
+    BITCODE_BL next_nodeid;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "next_nodeid", &next_nodeid, NULL)
+        && next_nodeid == blockpropertiestable->next_nodeid)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.next_nodeid [BL] %u != %u", blockpropertiestable->next_nodeid, next_nodeid);
+    next_nodeid++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "next_nodeid", &next_nodeid, 0)
+        && next_nodeid == blockpropertiestable->next_nodeid)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.next_nodeid [BL] set+1 %u != %u", blockpropertiestable->next_nodeid, next_nodeid);
+    blockpropertiestable->next_nodeid--;
+  }
+  {
+    BITCODE_BL next_row_id;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "next_row_id", &next_row_id, NULL)
+        && next_row_id == blockpropertiestable->next_row_id)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.next_row_id [BL] %u != %u", blockpropertiestable->next_row_id, next_row_id);
+    next_row_id++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "next_row_id", &next_row_id, 0)
+        && next_row_id == blockpropertiestable->next_row_id)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.next_row_id [BL] set+1 %u != %u", blockpropertiestable->next_row_id, next_row_id);
+    blockpropertiestable->next_row_id--;
+  }
+  {
+    BITCODE_BL num_cols;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "num_cols", &num_cols, NULL)
+        && num_cols == blockpropertiestable->num_cols)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.num_cols [BL] %u != %u", blockpropertiestable->num_cols, num_cols);
+    num_cols++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "num_cols", &num_cols, 0)
+        && num_cols == blockpropertiestable->num_cols)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.num_cols [BL] set+1 %u != %u", blockpropertiestable->num_cols, num_cols);
+    blockpropertiestable->num_cols--;
+  }
+  {
+    BITCODE_BL num_rows;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "num_rows", &num_rows, NULL)
+        && num_rows == blockpropertiestable->num_rows)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.num_rows [BL] %u != %u", blockpropertiestable->num_rows, num_rows);
+    num_rows++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "num_rows", &num_rows, 0)
+        && num_rows == blockpropertiestable->num_rows)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.num_rows [BL] set+1 %u != %u", blockpropertiestable->num_rows, num_rows);
+    blockpropertiestable->num_rows--;
+  }
+  {
     struct _dwg_object_object* parent;
     if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "parent", &parent, NULL)
         && !memcmp (&parent, &blockpropertiestable->parent, sizeof (struct _dwg_object_object*)))
         pass ();
     else
         fail ("BLOCKPROPERTIESTABLE.parent [struct _dwg_object_object*]");
+  }
+  {
+    Dwg_BLOCKPARAMETER_PropInfo prop1;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "prop1", &prop1, NULL)
+        && !memcmp (&prop1, &blockpropertiestable->prop1, sizeof (Dwg_BLOCKPARAMETER_PropInfo)))
+        pass ();
+    else
+        fail ("BLOCKPROPERTIESTABLE.prop1 [Dwg_BLOCKPARAMETER_PropInfo]");
+  }
+  {
+    Dwg_BLOCKPARAMETER_PropInfo prop2;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "prop2", &prop2, NULL)
+        && !memcmp (&prop2, &blockpropertiestable->prop2, sizeof (Dwg_BLOCKPARAMETER_PropInfo)))
+        pass ();
+    else
+        fail ("BLOCKPROPERTIESTABLE.prop2 [Dwg_BLOCKPARAMETER_PropInfo]");
+  }
+  {
+    Dwg_BLOCKPROPERTIESTABLE_row* rows;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "num_rows", &count, NULL)
+        && dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "rows", &rows, NULL)
+        && rows == blockpropertiestable->rows)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.rows [Dwg_BLOCKPROPERTIESTABLE_row*] * %u num_rows", count);
+  }
+  {
+    BITCODE_B runtime_params_only;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "runtime_params_only", &runtime_params_only, NULL)
+        && runtime_params_only == blockpropertiestable->runtime_params_only)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.runtime_params_only [B] " FORMAT_B " != " FORMAT_B "", blockpropertiestable->runtime_params_only, runtime_params_only);
+    runtime_params_only++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "runtime_params_only", &runtime_params_only, 0)
+        && runtime_params_only == blockpropertiestable->runtime_params_only)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.runtime_params_only [B] set+1 " FORMAT_B " != " FORMAT_B "", blockpropertiestable->runtime_params_only, runtime_params_only);
+    blockpropertiestable->runtime_params_only--;
+  }
+  {
+    BITCODE_B show_properties;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "show_properties", &show_properties, NULL)
+        && show_properties == blockpropertiestable->show_properties)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.show_properties [B] " FORMAT_B " != " FORMAT_B "", blockpropertiestable->show_properties, show_properties);
+    show_properties++;
+    if (dwg_dynapi_entity_set_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "show_properties", &show_properties, 0)
+        && show_properties == blockpropertiestable->show_properties)
+      pass ();
+    else
+      fail ("BLOCKPROPERTIESTABLE.show_properties [B] set+1 " FORMAT_B " != " FORMAT_B "", blockpropertiestable->show_properties, show_properties);
+    blockpropertiestable->show_properties--;
+  }
+  {
+    BITCODE_T table_desc;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "table_desc", &table_desc, NULL)
+        && table_desc
+           ? bit_eq_T_T (table_desc, blockpropertiestable->table_desc)
+           : !blockpropertiestable->table_desc)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (table_desc);
+        char *_s2 = bit_T_to_utf8 (blockpropertiestable->table_desc);
+        fail ("BLOCKPROPERTIESTABLE.table_desc [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, table_desc);
+        bit_free_T_utf8 (_s2, blockpropertiestable->table_desc);
+      }
+  }
+  {
+    BITCODE_T table_name;
+    if (dwg_dynapi_entity_value (blockpropertiestable, "BLOCKPROPERTIESTABLE", "table_name", &table_name, NULL)
+        && table_name
+           ? bit_eq_T_T (table_name, blockpropertiestable->table_name)
+           : !blockpropertiestable->table_name)
+      pass ();
+    else
+      {
+        char *_s1 = bit_T_to_utf8 (table_name);
+        char *_s2 = bit_T_to_utf8 (blockpropertiestable->table_name);
+        fail ("BLOCKPROPERTIESTABLE.table_name [T] '%s' <> '%s'", _s1 ? _s1 : "",
+              _s2 ? _s2 : "");
+        bit_free_T_utf8 (_s1, table_name);
+        bit_free_T_utf8 (_s2, blockpropertiestable->table_name);
+      }
   }
   if (failed && (is_class_unstable ("BLOCKPROPERTIESTABLE") || is_class_debugging ("BLOCKPROPERTIESTABLE")))
     {
@@ -82237,6 +82535,26 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_BLOCKPOLARSTRETCHACTION_handles): %d != "
                "dwg_dynapi_fields_size (\"BLOCKPOLARSTRETCHACTION_handles\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_BLOCKPROPERTIESTABLE_column);
+  size2 = dwg_dynapi_fields_size ("BLOCKPROPERTIESTABLE_column");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_BLOCKPROPERTIESTABLE_column): %d != "
+               "dwg_dynapi_fields_size (\"BLOCKPROPERTIESTABLE_column\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_BLOCKPROPERTIESTABLE_row);
+  size2 = dwg_dynapi_fields_size ("BLOCKPROPERTIESTABLE_row");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_BLOCKPROPERTIESTABLE_row): %d != "
+               "dwg_dynapi_fields_size (\"BLOCKPROPERTIESTABLE_row\"): %d\n",
                size1, size2);
       error++;
     }

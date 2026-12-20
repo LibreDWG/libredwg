@@ -19049,6 +19049,50 @@ static const Dwg_DYNAPI_field _dwg_BLOCKPOLARSTRETCHACTION_fields[] = {
 static const Dwg_DYNAPI_field _dwg_BLOCKPROPERTIESTABLE_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, parent),
     1,1,0, 0 },
+  { "evalexpr",	"Dwg_EvalExpr", sizeof (Dwg_EvalExpr),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, evalexpr),
+    0,0,0, 0 },
+  { "name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, name),
+    1,1,1, 300 },
+  { "be_major",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, be_major),
+    0,0,0, 98 },
+  { "be_minor",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, be_minor),
+    0,0,0, 99 },
+  { "eed1071",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, eed1071),
+    0,0,0, 1071 },
+  { "show_properties",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, show_properties),
+    0,0,0, 280 },
+  { "chain_actions",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, chain_actions),
+    0,0,0, 281 },
+  { "def_pt",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, def_pt),
+    1,0,0, 1010 },
+  { "next_nodeid",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, next_nodeid),
+    0,0,0, 93 },
+  { "prop1",	"Dwg_BLOCKPARAMETER_PropInfo", sizeof (Dwg_BLOCKPARAMETER_PropInfo),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, prop1),
+    0,0,0, 0 },
+  { "prop2",	"Dwg_BLOCKPARAMETER_PropInfo", sizeof (Dwg_BLOCKPARAMETER_PropInfo),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, prop2),
+    0,0,0, 0 },
+  { "class_version",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, class_version),
+    0,0,0, 90 },
+  { "table_name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, table_name),
+    1,1,1, 300 },
+  { "table_desc",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, table_desc),
+    1,1,1, 301 },
+  { "num_cols",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, num_cols),
+    0,0,0, 91 },
+  { "cols",	"Dwg_BLOCKPROPERTIESTABLE_column*", sizeof (Dwg_BLOCKPROPERTIESTABLE_column*),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, cols),
+    1,1,0, 0 },
+  { "num_rows",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, num_rows),
+    0,0,0, 92 },
+  { "rows",	"Dwg_BLOCKPROPERTIESTABLE_row*", sizeof (Dwg_BLOCKPROPERTIESTABLE_row*),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, rows),
+    1,1,0, 0 },
+  { "next_row_id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, next_row_id),
+    0,0,0, 93 },
+  { "must_match",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, must_match),
+    0,0,0, 290 },
+  { "runtime_params_only",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, runtime_params_only),
+    0,0,0, 291 },
+  { "disabled_in_editor",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_object_BLOCKPROPERTIESTABLE, disabled_in_editor),
+    0,0,0, 292 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_BLOCKPROPERTIESTABLEGRIP: (sorted by offset) */
@@ -64770,6 +64814,52 @@ static const Dwg_DYNAPI_field _dwg_BLOCKPOLARSTRETCHACTION_handles_fields[] = {
     1,1,0, 76 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
+/* from typedef struct _dwg_BLOCKPROPERTIESTABLE_column: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_BLOCKPROPERTIESTABLE_column_fields[] = {
+  { "parent",	"struct _dwg_object_BLOCKPROPERTIESTABLE*", sizeof (void *),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, parent),
+    1,1,0, 0 },
+  { "param",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, param),
+    1,0,0, 340 },
+  { "param_id",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, param_id),
+    0,0,0, 170 },
+  { "key_value",	"BSd", sizeof (BITCODE_BSd),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, key_value),
+    0,0,0, 171 },
+  { "connection",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, connection),
+    1,1,1, 300 },
+  { "prop_name",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, prop_name),
+    1,1,1, 301 },
+  { "nodeid",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, nodeid),
+    0,0,0, 90 },
+  { "default_value",	"Dwg_EvalVariant", sizeof (Dwg_EvalVariant),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, default_value),
+    0,0,0, 0 },
+  { "unmatched_value",	"Dwg_EvalVariant", sizeof (Dwg_EvalVariant),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, unmatched_value),
+    0,0,0, 0 },
+  { "constant",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, constant),
+    0,0,0, 290 },
+  { "editable",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, editable),
+    0,0,0, 291 },
+  { "removable",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, removable),
+    0,0,0, 292 },
+  { "is_angular",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, is_angular),
+    0,0,0, 293 },
+  { "is_attribute",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, is_attribute),
+    0,0,0, 294 },
+  { "format",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, format),
+    1,1,1, 302 },
+  { "custom_properties",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_column, custom_properties),
+    1,0,0, 340 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
+/* from typedef struct _dwg_BLOCKPROPERTIESTABLE_row: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_BLOCKPROPERTIESTABLE_row_fields[] = {
+  { "parent",	"struct _dwg_object_BLOCKPROPERTIESTABLE*", sizeof (void *),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_row, parent),
+    1,1,0, 0 },
+  { "id",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_row, id),
+    0,0,0, 90 },
+  { "values",	"Dwg_EvalVariant*", sizeof (Dwg_EvalVariant*),  OFF (struct _dwg_BLOCKPROPERTIESTABLE_row, values),
+    1,1,0, 0 },
+  {NULL,	NULL,	0,	0,	0,0,0, 0},
+};
 /* from typedef struct _dwg_BLOCKSTRETCHACTION_codes: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_BLOCKSTRETCHACTION_codes_fields[] = {
   { "parent",	"struct _dwg_object_BLOCKSTRETCHACTION*", sizeof (void *),  OFF (struct _dwg_BLOCKSTRETCHACTION_codes, parent),
@@ -73348,193 +73438,195 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "BLOCKPARAMETER_connection", 0, NULL, _dwg_BLOCKPARAMETER_connection_fields, sizeof (Dwg_BLOCKPARAMETER_connection) },	/* 3200 */
   { "BLOCKPARAMVALUESET", 0, NULL, _dwg_BLOCKPARAMVALUESET_fields, sizeof (Dwg_BLOCKPARAMVALUESET) },	/* 3201 */
   { "BLOCKPOLARSTRETCHACTION_handles", (int)DWG_TYPE_BLOCKPOLARSTRETCHACTION, NULL, _dwg_BLOCKPOLARSTRETCHACTION_handles_fields, sizeof (Dwg_BLOCKPOLARSTRETCHACTION_handles) },	/* 3202 */
-  { "BLOCKSTRETCHACTION_codes", (int)DWG_TYPE_BLOCKSTRETCHACTION, NULL, _dwg_BLOCKSTRETCHACTION_codes_fields, sizeof (Dwg_BLOCKSTRETCHACTION_codes) },	/* 3203 */
-  { "BLOCKSTRETCHACTION_handles", (int)DWG_TYPE_BLOCKSTRETCHACTION, NULL, _dwg_BLOCKSTRETCHACTION_handles_fields, sizeof (Dwg_BLOCKSTRETCHACTION_handles) },	/* 3204 */
-  { "BLOCKVISIBILITYPARAMETER_state", (int)DWG_TYPE_BLOCKVISIBILITYPARAMETER, NULL, _dwg_BLOCKVISIBILITYPARAMETER_state_fields, sizeof (Dwg_BLOCKVISIBILITYPARAMETER_state) },	/* 3205 */
-  { "BREAKDATA_pointref", (int)DWG_TYPE_BREAKDATA, NULL, _dwg_BREAKDATA_pointref_fields, sizeof (Dwg_BREAKDATA_pointref) },	/* 3206 */
-  { "COMPOUNDOBJECTID", 0, NULL, _dwg_COMPOUNDOBJECTID_fields, sizeof (Dwg_COMPOUNDOBJECTID) },	/* 3207 */
-  { "CONSTRAINTGROUPNODE", 0, NULL, _dwg_CONSTRAINTGROUPNODE_fields, sizeof (Dwg_CONSTRAINTGROUPNODE) },	/* 3208 */
-  { "CONSTRAINTGROUP_ClassType", 0, NULL, _dwg_CONSTRAINTGROUP_ClassType_fields, sizeof (Dwg_CONSTRAINTGROUP_ClassType) },	/* 3209 */
-  { "CONSTRAINTGROUP_Registered", 0, NULL, _dwg_CONSTRAINTGROUP_Registered_fields, sizeof (Dwg_CONSTRAINTGROUP_Registered) },	/* 3210 */
-  { "CONTEXTDATA_dict", 0, NULL, _dwg_CONTEXTDATA_dict_fields, sizeof (Dwg_CONTEXTDATA_dict) },	/* 3211 */
-  { "CONTEXTDATA_submgr", 0, NULL, _dwg_CONTEXTDATA_submgr_fields, sizeof (Dwg_CONTEXTDATA_submgr) },	/* 3212 */
-  { "CamSymCustomUnit", 0, NULL, _dwg_CamSymCustomUnit_fields, sizeof (Dwg_CamSymCustomUnit) },	/* 3213 */
-  { "CamSymUnit", 0, NULL, _dwg_CamSymUnit_fields, sizeof (Dwg_CamSymUnit) },	/* 3214 */
-  { "CamSymUnitWithLabel", 0, NULL, _dwg_CamSymUnitWithLabel_fields, sizeof (Dwg_CamSymUnitWithLabel) },	/* 3215 */
-  { "CellContentGeometry", 0, NULL, _dwg_CellContentGeometry_fields, sizeof (Dwg_CellContentGeometry) },	/* 3216 */
-  { "CellStyle", 0, NULL, _dwg_CellStyle_fields, sizeof (Dwg_CellStyle) },	/* 3217 */
-  { "ColorRamp", 0, NULL, _dwg_ColorRamp_fields, sizeof (Dwg_ColorRamp) },	/* 3218 */
-  { "ContentFormat", 0, NULL, _dwg_ContentFormat_fields, sizeof (Dwg_ContentFormat) },	/* 3219 */
-  { "DATALINK_customdata", (int)DWG_TYPE_DATALINK, NULL, _dwg_DATALINK_customdata_fields, sizeof (Dwg_DATALINK_customdata) },	/* 3220 */
-  { "DATATABLE_column", (int)DWG_TYPE_DATATABLE, NULL, _dwg_DATATABLE_column_fields, sizeof (Dwg_DATATABLE_column) },	/* 3221 */
-  { "DATATABLE_row", (int)DWG_TYPE_DATATABLE, NULL, _dwg_DATATABLE_row_fields, sizeof (Dwg_DATATABLE_row) },	/* 3222 */
-  { "DETAILBOUNDARY_vertex", (int)DWG_TYPE_DETAILBOUNDARY, NULL, _dwg_DETAILBOUNDARY_vertex_fields, sizeof (Dwg_DETAILBOUNDARY_vertex) },	/* 3223 */
-  { "DIMASSOC_Ref", (int)DWG_TYPE_DIMASSOC, NULL, _dwg_DIMASSOC_Ref_fields, sizeof (Dwg_DIMASSOC_Ref) },	/* 3224 */
-  { "DIMENSION_common", 0, "AcDbDimension", _dwg_DIMENSION_common_fields, sizeof (Dwg_DIMENSION_common) },	/* 3225 */
-  { "DbRef", 0, NULL, _dwg_DbRef_fields, sizeof (Dwg_DbRef) },	/* 3226 */
-  { "DbRefAcMeValArray", 0, NULL, _dwg_DbRefAcMeValArray_fields, sizeof (Dwg_DbRefAcMeValArray) },	/* 3227 */
-  { "DbRefAcMeValArray_refs", 0, NULL, _dwg_DbRefAcMeValArray_refs_fields, sizeof (Dwg_DbRefAcMeValArray_refs) },	/* 3228 */
-  { "DbRefAcMeValList", 0, NULL, _dwg_DbRefAcMeValList_fields, sizeof (Dwg_DbRefAcMeValList) },	/* 3229 */
-  { "DbRefAcMeValList_refs", 0, NULL, _dwg_DbRefAcMeValList_refs_fields, sizeof (Dwg_DbRefAcMeValList_refs) },	/* 3230 */
-  { "DbRefAcMeValSet", 0, NULL, _dwg_DbRefAcMeValSet_fields, sizeof (Dwg_DbRefAcMeValSet) },	/* 3231 */
-  { "EVAL_Edge", 0, NULL, _dwg_EVAL_Edge_fields, sizeof (Dwg_EVAL_Edge) },	/* 3232 */
-  { "EVAL_Node", 0, NULL, _dwg_EVAL_Node_fields, sizeof (Dwg_EVAL_Node) },	/* 3233 */
-  { "EskCfgPool", 0, NULL, _dwg_EskCfgPool_fields, sizeof (Dwg_EskCfgPool) },	/* 3234 */
-  { "EskCfgPool_cfgs", 0, NULL, _dwg_EskCfgPool_cfgs_fields, sizeof (Dwg_EskCfgPool_cfgs) },	/* 3235 */
-  { "EvalExpr", 0, NULL, _dwg_EvalExpr_fields, sizeof (Dwg_EvalExpr) },	/* 3236 */
-  { "EvalVariant", 0, NULL, _dwg_EvalVariant_fields, sizeof (Dwg_EvalVariant) },	/* 3237 */
-  { "FIELD_ChildValue", (int)DWG_TYPE_FIELD, NULL, _dwg_FIELD_ChildValue_fields, sizeof (Dwg_FIELD_ChildValue) },	/* 3238 */
-  { "FileDepList_Files", 0, NULL, _dwg_FileDepList_Files_fields, sizeof (Dwg_FileDepList_Files) },	/* 3239 */
-  { "FormattedTableData", 0, NULL, _dwg_FormattedTableData_fields, sizeof (Dwg_FormattedTableData) },	/* 3240 */
-  { "FormattedTableMerged", 0, NULL, _dwg_FormattedTableMerged_fields, sizeof (Dwg_FormattedTableMerged) },	/* 3241 */
-  { "GEODATA_meshface", (int)DWG_TYPE_GEODATA, NULL, _dwg_GEODATA_meshface_fields, sizeof (Dwg_GEODATA_meshface) },	/* 3242 */
-  { "GEODATA_meshpt", (int)DWG_TYPE_GEODATA, NULL, _dwg_GEODATA_meshpt_fields, sizeof (Dwg_GEODATA_meshpt) },	/* 3243 */
-  { "GeCoSystem", 0, NULL, _dwg_GeCoSystem_fields, sizeof (Dwg_GeCoSystem) },	/* 3244 */
-  { "GeDbAlignedDim", 0, NULL, _dwg_GeDbAlignedDim_fields, sizeof (Dwg_GeDbAlignedDim) },	/* 3245 */
-  { "GeDbArc", 0, NULL, _dwg_GeDbArc_fields, sizeof (Dwg_GeDbArc) },	/* 3246 */
-  { "GeDbCenterline", 0, NULL, _dwg_GeDbCenterline_fields, sizeof (Dwg_GeDbCenterline) },	/* 3247 */
-  { "GeDbCircle", 0, NULL, _dwg_GeDbCircle_fields, sizeof (Dwg_GeDbCircle) },	/* 3248 */
-  { "GeDbCurve", 0, NULL, _dwg_GeDbCurve_fields, sizeof (Dwg_GeDbCurve) },	/* 3249 */
-  { "GeDbDimension", 0, NULL, _dwg_GeDbDimension_fields, sizeof (Dwg_GeDbDimension) },	/* 3250 */
-  { "GeDbEllArc", 0, NULL, _dwg_GeDbEllArc_fields, sizeof (Dwg_GeDbEllArc) },	/* 3251 */
-  { "GeDbEllipse", 0, NULL, _dwg_GeDbEllipse_fields, sizeof (Dwg_GeDbEllipse) },	/* 3252 */
-  { "GeDbEntity", 0, NULL, _dwg_GeDbEntity_fields, sizeof (Dwg_GeDbEntity) },	/* 3253 */
-  { "GeDbEntity_Any", 0, NULL, _dwg_GeDbEntity_Any_fields, sizeof (Dwg_GeDbEntity_Any) },	/* 3254 */
-  { "GeDbLine", 0, NULL, _dwg_GeDbLine_fields, sizeof (Dwg_GeDbLine) },	/* 3255 */
-  { "GeDbLoop", 0, NULL, _dwg_GeDbLoop_fields, sizeof (Dwg_GeDbLoop) },	/* 3256 */
-  { "GeDbLoop_Curve", 0, NULL, _dwg_GeDbLoop_Curve_fields, sizeof (Dwg_GeDbLoop_Curve) },	/* 3257 */
-  { "GeDbLoop_curves", 0, NULL, _dwg_GeDbLoop_curves_fields, sizeof (Dwg_GeDbLoop_curves) },	/* 3258 */
-  { "GeDbPoint", 0, NULL, _dwg_GeDbPoint_fields, sizeof (Dwg_GeDbPoint) },	/* 3259 */
-  { "GeDbPolyline", 0, NULL, _dwg_GeDbPolyline_fields, sizeof (Dwg_GeDbPolyline) },	/* 3260 */
-  { "GeDbPolyline_vertices", 0, NULL, _dwg_GeDbPolyline_vertices_fields, sizeof (Dwg_GeDbPolyline_vertices) },	/* 3261 */
-  { "GeDbRegion", 0, NULL, _dwg_GeDbRegion_fields, sizeof (Dwg_GeDbRegion) },	/* 3262 */
-  { "GeDbRegion_LoopData", 0, NULL, _dwg_GeDbRegion_LoopData_fields, sizeof (Dwg_GeDbRegion_LoopData) },	/* 3263 */
-  { "GeDbRegion_LoopData_loops", 0, NULL, _dwg_GeDbRegion_LoopData_loops_fields, sizeof (Dwg_GeDbRegion_LoopData_loops) },	/* 3264 */
-  { "GeDbRegion_loops", 0, NULL, _dwg_GeDbRegion_loops_fields, sizeof (Dwg_GeDbRegion_loops) },	/* 3265 */
-  { "GeDbRotatedDim", 0, NULL, _dwg_GeDbRotatedDim_fields, sizeof (Dwg_GeDbRotatedDim) },	/* 3266 */
-  { "GeDbSpline", 0, NULL, _dwg_GeDbSpline_fields, sizeof (Dwg_GeDbSpline) },	/* 3267 */
-  { "GeDbXLine", 0, NULL, _dwg_GeDbXLine_fields, sizeof (Dwg_GeDbXLine) },	/* 3268 */
-  { "GeDict", 0, NULL, _dwg_GeDict_fields, sizeof (Dwg_GeDict) },	/* 3269 */
-  { "GeDict_items", 0, NULL, _dwg_GeDict_items_fields, sizeof (Dwg_GeDict_items) },	/* 3270 */
-  { "GeDwgTranslateString", 0, NULL, _dwg_GeDwgTranslateString_fields, sizeof (Dwg_GeDwgTranslateString) },	/* 3271 */
-  { "GeHnd", 0, NULL, _dwg_GeHnd_fields, sizeof (Dwg_GeHnd) },	/* 3272 */
-  { "GeObject", 0, NULL, _dwg_GeObject_fields, sizeof (Dwg_GeObject) },	/* 3273 */
-  { "GePlane", 0, NULL, _dwg_GePlane_fields, sizeof (Dwg_GePlane) },	/* 3274 */
-  { "GeVariant", 0, NULL, _dwg_GeVariant_fields, sizeof (Dwg_GeVariant) },	/* 3275 */
-  { "GeVariant_dict", 0, NULL, _dwg_GeVariant_dict_fields, sizeof (Dwg_GeVariant_dict) },	/* 3276 */
-  { "GeVariant_sequence", 0, NULL, _dwg_GeVariant_sequence_fields, sizeof (Dwg_GeVariant_sequence) },	/* 3277 */
-  { "GenLayCfg", 0, NULL, _dwg_GenLayCfg_fields, sizeof (Dwg_GenLayCfg) },	/* 3278 */
-  { "GenLayCfg_lineweights", 0, NULL, _dwg_GenLayCfg_lineweights_fields, sizeof (Dwg_GenLayCfg_lineweights) },	/* 3279 */
-  { "GenLayEskCfg", 0, NULL, _dwg_GenLayEskCfg_fields, sizeof (Dwg_GenLayEskCfg) },	/* 3280 */
-  { "GenLayerCfg", 0, NULL, _dwg_GenLayerCfg_fields, sizeof (Dwg_GenLayerCfg) },	/* 3281 */
-  { "GridFormat", 0, NULL, _dwg_GridFormat_fields, sizeof (Dwg_GridFormat) },	/* 3282 */
-  { "HATCH_Color", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_Color_fields, sizeof (Dwg_HATCH_Color) },	/* 3283 */
-  { "HATCH_ControlPoint", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_ControlPoint_fields, sizeof (Dwg_HATCH_ControlPoint) },	/* 3284 */
-  { "HATCH_DefLine", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_DefLine_fields, sizeof (Dwg_HATCH_DefLine) },	/* 3285 */
-  { "HATCH_Path", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_Path_fields, sizeof (Dwg_HATCH_Path) },	/* 3286 */
-  { "HATCH_PathSeg", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_PathSeg_fields, sizeof (Dwg_HATCH_PathSeg) },	/* 3287 */
-  { "HATCH_PolylinePath", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_PolylinePath_fields, sizeof (Dwg_HATCH_PolylinePath) },	/* 3288 */
-  { "LAYER_entry", (int)DWG_TYPE_LAYER, NULL, _dwg_LAYER_entry_fields, sizeof (Dwg_LAYER_entry) },	/* 3289 */
-  { "LEADER_ArrowHead", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_ArrowHead_fields, sizeof (Dwg_LEADER_ArrowHead) },	/* 3290 */
-  { "LEADER_BlockLabel", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_BlockLabel_fields, sizeof (Dwg_LEADER_BlockLabel) },	/* 3291 */
-  { "LEADER_Break", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_Break_fields, sizeof (Dwg_LEADER_Break) },	/* 3292 */
-  { "LEADER_Line", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_Line_fields, sizeof (Dwg_LEADER_Line) },	/* 3293 */
-  { "LEADER_Node", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_Node_fields, sizeof (Dwg_LEADER_Node) },	/* 3294 */
-  { "LIGHTLIST_light", (int)DWG_TYPE_LIGHTLIST, NULL, _dwg_LIGHTLIST_light_fields, sizeof (Dwg_LIGHTLIST_light) },	/* 3295 */
-  { "LOFTEDSURFACE_Profile", (int)DWG_TYPE_LOFTEDSURFACE, NULL, _dwg_LOFTEDSURFACE_Profile_fields, sizeof (Dwg_LOFTEDSURFACE_Profile) },	/* 3296 */
-  { "LSCOMPOUNDCOMPONENT_component", (int)DWG_TYPE_LSCOMPOUNDCOMPONENT, NULL, _dwg_LSCOMPOUNDCOMPONENT_component_fields, sizeof (Dwg_LSCOMPOUNDCOMPONENT_component) },	/* 3297 */
-  { "LSPOINTCOMPONENT_symbol", (int)DWG_TYPE_LSPOINTCOMPONENT, NULL, _dwg_LSPOINTCOMPONENT_symbol_fields, sizeof (Dwg_LSPOINTCOMPONENT_symbol) },	/* 3298 */
-  { "LSSTROKEPATTERNCOMPONENT_stroke", (int)DWG_TYPE_LSSTROKEPATTERNCOMPONENT, NULL, _dwg_LSSTROKEPATTERNCOMPONENT_stroke_fields, sizeof (Dwg_LSSTROKEPATTERNCOMPONENT_stroke) },	/* 3299 */
-  { "LTYPE_dash", (int)DWG_TYPE_LTYPE, NULL, _dwg_LTYPE_dash_fields, sizeof (Dwg_LTYPE_dash) },	/* 3300 */
-  { "LWPOLYLINE_width", (int)DWG_TYPE_LWPOLYLINE, NULL, _dwg_LWPOLYLINE_width_fields, sizeof (Dwg_LWPOLYLINE_width) },	/* 3301 */
-  { "LayCfgPool", 0, NULL, _dwg_LayCfgPool_fields, sizeof (Dwg_LayCfgPool) },	/* 3302 */
-  { "LayCfgPool_cfgs", 0, NULL, _dwg_LayCfgPool_cfgs_fields, sizeof (Dwg_LayCfgPool_cfgs) },	/* 3303 */
-  { "LinkedData", 0, NULL, _dwg_LinkedData_fields, sizeof (Dwg_LinkedData) },	/* 3304 */
-  { "LinkedTableData", 0, NULL, _dwg_LinkedTableData_fields, sizeof (Dwg_LinkedTableData) },	/* 3305 */
-  { "MATERIAL_color", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_color_fields, sizeof (Dwg_MATERIAL_color) },	/* 3306 */
-  { "MATERIAL_gentexture", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_gentexture_fields, sizeof (Dwg_MATERIAL_gentexture) },	/* 3307 */
-  { "MATERIAL_mapper", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_mapper_fields, sizeof (Dwg_MATERIAL_mapper) },	/* 3308 */
-  { "MApiAmModuleImpl", 0, NULL, _dwg_MApiAmModuleImpl_fields, sizeof (Dwg_MApiAmModuleImpl) },	/* 3309 */
-  { "MESH_edge", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_edge_fields, sizeof (Dwg_MESH_edge) },	/* 3310 */
-  { "MESH_subent_override", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_subent_override_fields, sizeof (Dwg_MESH_subent_override) },	/* 3311 */
-  { "MESH_subent_prop", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_subent_prop_fields, sizeof (Dwg_MESH_subent_prop) },	/* 3312 */
-  { "MLEADER_AnnotContext", 0, "AcDbMLeaderAnnotContext", _dwg_MLEADER_AnnotContext_fields, sizeof (Dwg_MLEADER_AnnotContext) },	/* 3313 */
-  { "MLEADER_Content", 0, NULL, _dwg_MLEADER_Content_fields, sizeof (Dwg_MLEADER_Content) },	/* 3314 */
-  { "MLEADER_Content_Block", 0, NULL, _dwg_MLEADER_Content_Block_fields, sizeof (Dwg_MLEADER_Content_Block) },	/* 3315 */
-  { "MLEADER_Content_MText", 0, NULL, _dwg_MLEADER_Content_MText_fields, sizeof (Dwg_MLEADER_Content_MText) },	/* 3316 */
-  { "MLINESTYLE_line", (int)DWG_TYPE_MLINESTYLE, NULL, _dwg_MLINESTYLE_line_fields, sizeof (Dwg_MLINESTYLE_line) },	/* 3317 */
-  { "MLINE_line", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_line_fields, sizeof (Dwg_MLINE_line) },	/* 3318 */
-  { "MLINE_vertex", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_vertex_fields, sizeof (Dwg_MLINE_vertex) },	/* 3319 */
-  { "MPOLYGON_Loop", (int)DWG_TYPE_MPOLYGON, NULL, _dwg_MPOLYGON_Loop_fields, sizeof (Dwg_MPOLYGON_Loop) },	/* 3320 */
-  { "MPOLYGON_Vertex", (int)DWG_TYPE_MPOLYGON, NULL, _dwg_MPOLYGON_Vertex_fields, sizeof (Dwg_MPOLYGON_Vertex) },	/* 3321 */
-  { "NOTETEMPLATEDATA_group", (int)DWG_TYPE_NOTETEMPLATEDATA, NULL, _dwg_NOTETEMPLATEDATA_group_fields, sizeof (Dwg_NOTETEMPLATEDATA_group) },	/* 3322 */
-  { "NOTETEMPLATEDATA_template", (int)DWG_TYPE_NOTETEMPLATEDATA, NULL, _dwg_NOTETEMPLATEDATA_template_fields, sizeof (Dwg_NOTETEMPLATEDATA_template) },	/* 3323 */
-  { "NOTETEMPLATEDATA_text", (int)DWG_TYPE_NOTETEMPLATEDATA, NULL, _dwg_NOTETEMPLATEDATA_text_fields, sizeof (Dwg_NOTETEMPLATEDATA_text) },	/* 3324 */
-  { "OCD_Dimension", 0, "AcDbDimensionObjectContextData", _dwg_OCD_Dimension_fields, sizeof (Dwg_OCD_Dimension) },	/* 3325 */
-  { "OdDbCircle_Embedded", 0, NULL, _dwg_OdDbCircle_Embedded_fields, sizeof (Dwg_OdDbCircle_Embedded) },	/* 3326 */
-  { "OdDbDictionary", 0, NULL, _dwg_OdDbDictionary_fields, sizeof (Dwg_OdDbDictionary) },	/* 3327 */
-  { "OdDbDictionary_items", 0, NULL, _dwg_OdDbDictionary_items_fields, sizeof (Dwg_OdDbDictionary_items) },	/* 3328 */
-  { "OdDbEllipse_Embedded", 0, NULL, _dwg_OdDbEllipse_Embedded_fields, sizeof (Dwg_OdDbEllipse_Embedded) },	/* 3329 */
-  { "OdDbEntity_Embedded", 0, NULL, _dwg_OdDbEntity_Embedded_fields, sizeof (Dwg_OdDbEntity_Embedded) },	/* 3330 */
-  { "OdDbLine_Embedded", 0, NULL, _dwg_OdDbLine_Embedded_fields, sizeof (Dwg_OdDbLine_Embedded) },	/* 3331 */
-  { "OdDbMText_Embedded", 0, NULL, _dwg_OdDbMText_Embedded_fields, sizeof (Dwg_OdDbMText_Embedded) },	/* 3332 */
-  { "OdDbMText_Embedded_column_heights", 0, NULL, _dwg_OdDbMText_Embedded_column_heights_fields, sizeof (Dwg_OdDbMText_Embedded_column_heights) },	/* 3333 */
-  { "OdDbSpline_Embedded", 0, NULL, _dwg_OdDbSpline_Embedded_fields, sizeof (Dwg_OdDbSpline_Embedded) },	/* 3334 */
-  { "OdDbSpline_Embedded_ctrl_pts", 0, NULL, _dwg_OdDbSpline_Embedded_ctrl_pts_fields, sizeof (Dwg_OdDbSpline_Embedded_ctrl_pts) },	/* 3335 */
-  { "OdDbSpline_Embedded_knots", 0, NULL, _dwg_OdDbSpline_Embedded_knots_fields, sizeof (Dwg_OdDbSpline_Embedded_knots) },	/* 3336 */
-  { "PARTIAL_VIEWING_INDEX_Entry", (int)DWG_TYPE_PARTIAL_VIEWING_INDEX, NULL, _dwg_PARTIAL_VIEWING_INDEX_Entry_fields, sizeof (Dwg_PARTIAL_VIEWING_INDEX_Entry) },	/* 3337 */
-  { "PERSUBENTMGR_Record", (int)DWG_TYPE_PERSUBENTMGR, NULL, _dwg_PERSUBENTMGR_Record_fields, sizeof (Dwg_PERSUBENTMGR_Record) },	/* 3338 */
-  { "POINTCLOUDCOLORMAP_Ramp", (int)DWG_TYPE_POINTCLOUDCOLORMAP, NULL, _dwg_POINTCLOUDCOLORMAP_Ramp_fields, sizeof (Dwg_POINTCLOUDCOLORMAP_Ramp) },	/* 3339 */
-  { "POINTCLOUDEX_Croppings", (int)DWG_TYPE_POINTCLOUDEX, NULL, _dwg_POINTCLOUDEX_Croppings_fields, sizeof (Dwg_POINTCLOUDEX_Croppings) },	/* 3340 */
-  { "POINTCLOUD_Clippings", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_Clippings_fields, sizeof (Dwg_POINTCLOUD_Clippings) },	/* 3341 */
-  { "POINTCLOUD_IntensityStyle", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_IntensityStyle_fields, sizeof (Dwg_POINTCLOUD_IntensityStyle) },	/* 3342 */
-  { "PROXY_LWPOLYLINE", 0, NULL, _dwg_PROXY_LWPOLYLINE_fields, sizeof (Dwg_PROXY_LWPOLYLINE) },	/* 3343 */
-  { "R2004_Header", 0, NULL, _dwg_R2004_Header_fields, sizeof (Dwg_R2004_Header) },	/* 3344 */
-  { "REFERENCEDATA_row", (int)DWG_TYPE_REFERENCEDATA, NULL, _dwg_REFERENCEDATA_row_fields, sizeof (Dwg_REFERENCEDATA_row) },	/* 3345 */
-  { "REFERENCEDATA_table", (int)DWG_TYPE_REFERENCEDATA, NULL, _dwg_REFERENCEDATA_table_fields, sizeof (Dwg_REFERENCEDATA_table) },	/* 3346 */
-  { "ResBufList", 0, NULL, _dwg_ResBufList_fields, sizeof (Dwg_ResBufList) },	/* 3347 */
-  { "ResBufList_Item", 0, NULL, _dwg_ResBufList_Item_fields, sizeof (Dwg_ResBufList_Item) },	/* 3348 */
-  { "ResBufList_items", 0, NULL, _dwg_ResBufList_items_fields, sizeof (Dwg_ResBufList_items) },	/* 3349 */
-  { "SECTIONLINE_vertex", (int)DWG_TYPE_SECTIONLINE, NULL, _dwg_SECTIONLINE_vertex_fields, sizeof (Dwg_SECTIONLINE_vertex) },	/* 3350 */
-  { "SECTION_geometrysettings", 0, NULL, _dwg_SECTION_geometrysettings_fields, sizeof (Dwg_SECTION_geometrysettings) },	/* 3351 */
-  { "SECTION_typesettings", 0, NULL, _dwg_SECTION_typesettings_fields, sizeof (Dwg_SECTION_typesettings) },	/* 3352 */
-  { "SPLINE_control_point", (int)DWG_TYPE_SPLINE, NULL, _dwg_SPLINE_control_point_fields, sizeof (Dwg_SPLINE_control_point) },	/* 3353 */
-  { "SUNSTUDY_Dates", (int)DWG_TYPE_SUNSTUDY, NULL, _dwg_SUNSTUDY_Dates_fields, sizeof (Dwg_SUNSTUDY_Dates) },	/* 3354 */
-  { "SYNERGYMAPPINGS_layer", (int)DWG_TYPE_SYNERGYMAPPINGS, NULL, _dwg_SYNERGYMAPPINGS_layer_fields, sizeof (Dwg_SYNERGYMAPPINGS_layer) },	/* 3355 */
-  { "SYNERGYMAPPINGS_sheet", (int)DWG_TYPE_SYNERGYMAPPINGS, NULL, _dwg_SYNERGYMAPPINGS_sheet_fields, sizeof (Dwg_SYNERGYMAPPINGS_sheet) },	/* 3356 */
-  { "SYNERGYMAPPINGS_view", (int)DWG_TYPE_SYNERGYMAPPINGS, NULL, _dwg_SYNERGYMAPPINGS_view_fields, sizeof (Dwg_SYNERGYMAPPINGS_view) },	/* 3357 */
-  { "StructBtnStateImpl", 0, NULL, _dwg_StructBtnStateImpl_fields, sizeof (Dwg_StructBtnStateImpl) },	/* 3358 */
-  { "SummaryInfo_Property", 0, NULL, _dwg_SummaryInfo_Property_fields, sizeof (Dwg_SummaryInfo_Property) },	/* 3359 */
-  { "TABLEGEOMETRY_Cell", (int)DWG_TYPE_TABLEGEOMETRY, NULL, _dwg_TABLEGEOMETRY_Cell_fields, sizeof (Dwg_TABLEGEOMETRY_Cell) },	/* 3360 */
-  { "TABLESTYLE_border", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_border_fields, sizeof (Dwg_TABLESTYLE_border) },	/* 3361 */
-  { "TABLESTYLE_cellstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_cellstyle_fields, sizeof (Dwg_TABLESTYLE_cellstyle) },	/* 3362 */
-  { "TABLESTYLE_rowstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_rowstyle_fields, sizeof (Dwg_TABLESTYLE_rowstyle) },	/* 3363 */
-  { "TABLE_AttrDef", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_AttrDef_fields, sizeof (Dwg_TABLE_AttrDef) },	/* 3364 */
-  { "TABLE_BreakHeight", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakHeight_fields, sizeof (Dwg_TABLE_BreakHeight) },	/* 3365 */
-  { "TABLE_BreakRow", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakRow_fields, sizeof (Dwg_TABLE_BreakRow) },	/* 3366 */
-  { "TABLE_Cell", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_Cell_fields, sizeof (Dwg_TABLE_Cell) },	/* 3367 */
-  { "TABLE_CustomDataItem", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_CustomDataItem_fields, sizeof (Dwg_TABLE_CustomDataItem) },	/* 3368 */
-  { "TABLE_value", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_value_fields, sizeof (Dwg_TABLE_value) },	/* 3369 */
-  { "TableCell", 0, NULL, _dwg_TableCell_fields, sizeof (Dwg_TableCell) },	/* 3370 */
-  { "TableCellContent", 0, NULL, _dwg_TableCellContent_fields, sizeof (Dwg_TableCellContent) },	/* 3371 */
-  { "TableCellContent_Attr", 0, NULL, _dwg_TableCellContent_Attr_fields, sizeof (Dwg_TableCellContent_Attr) },	/* 3372 */
-  { "TableDataColumn", 0, NULL, _dwg_TableDataColumn_fields, sizeof (Dwg_TableDataColumn) },	/* 3373 */
-  { "TableRow", 0, NULL, _dwg_TableRow_fields, sizeof (Dwg_TableRow) },	/* 3374 */
-  { "UCS_orthopts", (int)DWG_TYPE_UCS, NULL, _dwg_UCS_orthopts_fields, sizeof (Dwg_UCS_orthopts) },	/* 3375 */
-  { "VALUEPARAM", 0, NULL, _dwg_VALUEPARAM_fields, sizeof (Dwg_VALUEPARAM) },	/* 3376 */
-  { "VALUEPARAM_vars", 0, NULL, _dwg_VALUEPARAM_vars_fields, sizeof (Dwg_VALUEPARAM_vars) },	/* 3377 */
-  { "VIEWREPMODELSPACESOURCE_bodyrecord", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_bodyrecord_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_bodyrecord) },	/* 3378 */
-  { "VIEWREPMODELSPACESOURCE_item", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_item_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_item) },	/* 3379 */
-  { "VIEWREPMODELSPACESOURCE_occurrence", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_occurrence_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_occurrence) },	/* 3380 */
-  { "VIEWREPMODELSPACESOURCE_pathnode", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_pathnode_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_pathnode) },	/* 3381 */
-  { "VIEWREP_bodyinstancerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyinstancerep_fields, sizeof (Dwg_VIEWREP_bodyinstancerep) },	/* 3382 */
-  { "VIEWREP_bodyoverride", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyoverride_fields, sizeof (Dwg_VIEWREP_bodyoverride) },	/* 3383 */
-  { "VIEWREP_bodyref", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyref_fields, sizeof (Dwg_VIEWREP_bodyref) },	/* 3384 */
-  { "VIEWREP_edgeentity", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_edgeentity_fields, sizeof (Dwg_VIEWREP_edgeentity) },	/* 3385 */
-  { "VIEWREP_edgerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_edgerep_fields, sizeof (Dwg_VIEWREP_edgerep) },	/* 3386 */
-  { "VIEWREP_featurerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_featurerep_fields, sizeof (Dwg_VIEWREP_featurerep) },	/* 3387 */
-  { "VIEWREP_sketch", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_sketch_fields, sizeof (Dwg_VIEWREP_sketch) },	/* 3388 */
-  { "VIEWREP_threadpair", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_threadpair_fields, sizeof (Dwg_VIEWREP_threadpair) },	/* 3389 */
+  { "BLOCKPROPERTIESTABLE_column", (int)DWG_TYPE_BLOCKPROPERTIESTABLE, NULL, _dwg_BLOCKPROPERTIESTABLE_column_fields, sizeof (Dwg_BLOCKPROPERTIESTABLE_column) },	/* 3203 */
+  { "BLOCKPROPERTIESTABLE_row", (int)DWG_TYPE_BLOCKPROPERTIESTABLE, NULL, _dwg_BLOCKPROPERTIESTABLE_row_fields, sizeof (Dwg_BLOCKPROPERTIESTABLE_row) },	/* 3204 */
+  { "BLOCKSTRETCHACTION_codes", (int)DWG_TYPE_BLOCKSTRETCHACTION, NULL, _dwg_BLOCKSTRETCHACTION_codes_fields, sizeof (Dwg_BLOCKSTRETCHACTION_codes) },	/* 3205 */
+  { "BLOCKSTRETCHACTION_handles", (int)DWG_TYPE_BLOCKSTRETCHACTION, NULL, _dwg_BLOCKSTRETCHACTION_handles_fields, sizeof (Dwg_BLOCKSTRETCHACTION_handles) },	/* 3206 */
+  { "BLOCKVISIBILITYPARAMETER_state", (int)DWG_TYPE_BLOCKVISIBILITYPARAMETER, NULL, _dwg_BLOCKVISIBILITYPARAMETER_state_fields, sizeof (Dwg_BLOCKVISIBILITYPARAMETER_state) },	/* 3207 */
+  { "BREAKDATA_pointref", (int)DWG_TYPE_BREAKDATA, NULL, _dwg_BREAKDATA_pointref_fields, sizeof (Dwg_BREAKDATA_pointref) },	/* 3208 */
+  { "COMPOUNDOBJECTID", 0, NULL, _dwg_COMPOUNDOBJECTID_fields, sizeof (Dwg_COMPOUNDOBJECTID) },	/* 3209 */
+  { "CONSTRAINTGROUPNODE", 0, NULL, _dwg_CONSTRAINTGROUPNODE_fields, sizeof (Dwg_CONSTRAINTGROUPNODE) },	/* 3210 */
+  { "CONSTRAINTGROUP_ClassType", 0, NULL, _dwg_CONSTRAINTGROUP_ClassType_fields, sizeof (Dwg_CONSTRAINTGROUP_ClassType) },	/* 3211 */
+  { "CONSTRAINTGROUP_Registered", 0, NULL, _dwg_CONSTRAINTGROUP_Registered_fields, sizeof (Dwg_CONSTRAINTGROUP_Registered) },	/* 3212 */
+  { "CONTEXTDATA_dict", 0, NULL, _dwg_CONTEXTDATA_dict_fields, sizeof (Dwg_CONTEXTDATA_dict) },	/* 3213 */
+  { "CONTEXTDATA_submgr", 0, NULL, _dwg_CONTEXTDATA_submgr_fields, sizeof (Dwg_CONTEXTDATA_submgr) },	/* 3214 */
+  { "CamSymCustomUnit", 0, NULL, _dwg_CamSymCustomUnit_fields, sizeof (Dwg_CamSymCustomUnit) },	/* 3215 */
+  { "CamSymUnit", 0, NULL, _dwg_CamSymUnit_fields, sizeof (Dwg_CamSymUnit) },	/* 3216 */
+  { "CamSymUnitWithLabel", 0, NULL, _dwg_CamSymUnitWithLabel_fields, sizeof (Dwg_CamSymUnitWithLabel) },	/* 3217 */
+  { "CellContentGeometry", 0, NULL, _dwg_CellContentGeometry_fields, sizeof (Dwg_CellContentGeometry) },	/* 3218 */
+  { "CellStyle", 0, NULL, _dwg_CellStyle_fields, sizeof (Dwg_CellStyle) },	/* 3219 */
+  { "ColorRamp", 0, NULL, _dwg_ColorRamp_fields, sizeof (Dwg_ColorRamp) },	/* 3220 */
+  { "ContentFormat", 0, NULL, _dwg_ContentFormat_fields, sizeof (Dwg_ContentFormat) },	/* 3221 */
+  { "DATALINK_customdata", (int)DWG_TYPE_DATALINK, NULL, _dwg_DATALINK_customdata_fields, sizeof (Dwg_DATALINK_customdata) },	/* 3222 */
+  { "DATATABLE_column", (int)DWG_TYPE_DATATABLE, NULL, _dwg_DATATABLE_column_fields, sizeof (Dwg_DATATABLE_column) },	/* 3223 */
+  { "DATATABLE_row", (int)DWG_TYPE_DATATABLE, NULL, _dwg_DATATABLE_row_fields, sizeof (Dwg_DATATABLE_row) },	/* 3224 */
+  { "DETAILBOUNDARY_vertex", (int)DWG_TYPE_DETAILBOUNDARY, NULL, _dwg_DETAILBOUNDARY_vertex_fields, sizeof (Dwg_DETAILBOUNDARY_vertex) },	/* 3225 */
+  { "DIMASSOC_Ref", (int)DWG_TYPE_DIMASSOC, NULL, _dwg_DIMASSOC_Ref_fields, sizeof (Dwg_DIMASSOC_Ref) },	/* 3226 */
+  { "DIMENSION_common", 0, "AcDbDimension", _dwg_DIMENSION_common_fields, sizeof (Dwg_DIMENSION_common) },	/* 3227 */
+  { "DbRef", 0, NULL, _dwg_DbRef_fields, sizeof (Dwg_DbRef) },	/* 3228 */
+  { "DbRefAcMeValArray", 0, NULL, _dwg_DbRefAcMeValArray_fields, sizeof (Dwg_DbRefAcMeValArray) },	/* 3229 */
+  { "DbRefAcMeValArray_refs", 0, NULL, _dwg_DbRefAcMeValArray_refs_fields, sizeof (Dwg_DbRefAcMeValArray_refs) },	/* 3230 */
+  { "DbRefAcMeValList", 0, NULL, _dwg_DbRefAcMeValList_fields, sizeof (Dwg_DbRefAcMeValList) },	/* 3231 */
+  { "DbRefAcMeValList_refs", 0, NULL, _dwg_DbRefAcMeValList_refs_fields, sizeof (Dwg_DbRefAcMeValList_refs) },	/* 3232 */
+  { "DbRefAcMeValSet", 0, NULL, _dwg_DbRefAcMeValSet_fields, sizeof (Dwg_DbRefAcMeValSet) },	/* 3233 */
+  { "EVAL_Edge", 0, NULL, _dwg_EVAL_Edge_fields, sizeof (Dwg_EVAL_Edge) },	/* 3234 */
+  { "EVAL_Node", 0, NULL, _dwg_EVAL_Node_fields, sizeof (Dwg_EVAL_Node) },	/* 3235 */
+  { "EskCfgPool", 0, NULL, _dwg_EskCfgPool_fields, sizeof (Dwg_EskCfgPool) },	/* 3236 */
+  { "EskCfgPool_cfgs", 0, NULL, _dwg_EskCfgPool_cfgs_fields, sizeof (Dwg_EskCfgPool_cfgs) },	/* 3237 */
+  { "EvalExpr", 0, NULL, _dwg_EvalExpr_fields, sizeof (Dwg_EvalExpr) },	/* 3238 */
+  { "EvalVariant", 0, NULL, _dwg_EvalVariant_fields, sizeof (Dwg_EvalVariant) },	/* 3239 */
+  { "FIELD_ChildValue", (int)DWG_TYPE_FIELD, NULL, _dwg_FIELD_ChildValue_fields, sizeof (Dwg_FIELD_ChildValue) },	/* 3240 */
+  { "FileDepList_Files", 0, NULL, _dwg_FileDepList_Files_fields, sizeof (Dwg_FileDepList_Files) },	/* 3241 */
+  { "FormattedTableData", 0, NULL, _dwg_FormattedTableData_fields, sizeof (Dwg_FormattedTableData) },	/* 3242 */
+  { "FormattedTableMerged", 0, NULL, _dwg_FormattedTableMerged_fields, sizeof (Dwg_FormattedTableMerged) },	/* 3243 */
+  { "GEODATA_meshface", (int)DWG_TYPE_GEODATA, NULL, _dwg_GEODATA_meshface_fields, sizeof (Dwg_GEODATA_meshface) },	/* 3244 */
+  { "GEODATA_meshpt", (int)DWG_TYPE_GEODATA, NULL, _dwg_GEODATA_meshpt_fields, sizeof (Dwg_GEODATA_meshpt) },	/* 3245 */
+  { "GeCoSystem", 0, NULL, _dwg_GeCoSystem_fields, sizeof (Dwg_GeCoSystem) },	/* 3246 */
+  { "GeDbAlignedDim", 0, NULL, _dwg_GeDbAlignedDim_fields, sizeof (Dwg_GeDbAlignedDim) },	/* 3247 */
+  { "GeDbArc", 0, NULL, _dwg_GeDbArc_fields, sizeof (Dwg_GeDbArc) },	/* 3248 */
+  { "GeDbCenterline", 0, NULL, _dwg_GeDbCenterline_fields, sizeof (Dwg_GeDbCenterline) },	/* 3249 */
+  { "GeDbCircle", 0, NULL, _dwg_GeDbCircle_fields, sizeof (Dwg_GeDbCircle) },	/* 3250 */
+  { "GeDbCurve", 0, NULL, _dwg_GeDbCurve_fields, sizeof (Dwg_GeDbCurve) },	/* 3251 */
+  { "GeDbDimension", 0, NULL, _dwg_GeDbDimension_fields, sizeof (Dwg_GeDbDimension) },	/* 3252 */
+  { "GeDbEllArc", 0, NULL, _dwg_GeDbEllArc_fields, sizeof (Dwg_GeDbEllArc) },	/* 3253 */
+  { "GeDbEllipse", 0, NULL, _dwg_GeDbEllipse_fields, sizeof (Dwg_GeDbEllipse) },	/* 3254 */
+  { "GeDbEntity", 0, NULL, _dwg_GeDbEntity_fields, sizeof (Dwg_GeDbEntity) },	/* 3255 */
+  { "GeDbEntity_Any", 0, NULL, _dwg_GeDbEntity_Any_fields, sizeof (Dwg_GeDbEntity_Any) },	/* 3256 */
+  { "GeDbLine", 0, NULL, _dwg_GeDbLine_fields, sizeof (Dwg_GeDbLine) },	/* 3257 */
+  { "GeDbLoop", 0, NULL, _dwg_GeDbLoop_fields, sizeof (Dwg_GeDbLoop) },	/* 3258 */
+  { "GeDbLoop_Curve", 0, NULL, _dwg_GeDbLoop_Curve_fields, sizeof (Dwg_GeDbLoop_Curve) },	/* 3259 */
+  { "GeDbLoop_curves", 0, NULL, _dwg_GeDbLoop_curves_fields, sizeof (Dwg_GeDbLoop_curves) },	/* 3260 */
+  { "GeDbPoint", 0, NULL, _dwg_GeDbPoint_fields, sizeof (Dwg_GeDbPoint) },	/* 3261 */
+  { "GeDbPolyline", 0, NULL, _dwg_GeDbPolyline_fields, sizeof (Dwg_GeDbPolyline) },	/* 3262 */
+  { "GeDbPolyline_vertices", 0, NULL, _dwg_GeDbPolyline_vertices_fields, sizeof (Dwg_GeDbPolyline_vertices) },	/* 3263 */
+  { "GeDbRegion", 0, NULL, _dwg_GeDbRegion_fields, sizeof (Dwg_GeDbRegion) },	/* 3264 */
+  { "GeDbRegion_LoopData", 0, NULL, _dwg_GeDbRegion_LoopData_fields, sizeof (Dwg_GeDbRegion_LoopData) },	/* 3265 */
+  { "GeDbRegion_LoopData_loops", 0, NULL, _dwg_GeDbRegion_LoopData_loops_fields, sizeof (Dwg_GeDbRegion_LoopData_loops) },	/* 3266 */
+  { "GeDbRegion_loops", 0, NULL, _dwg_GeDbRegion_loops_fields, sizeof (Dwg_GeDbRegion_loops) },	/* 3267 */
+  { "GeDbRotatedDim", 0, NULL, _dwg_GeDbRotatedDim_fields, sizeof (Dwg_GeDbRotatedDim) },	/* 3268 */
+  { "GeDbSpline", 0, NULL, _dwg_GeDbSpline_fields, sizeof (Dwg_GeDbSpline) },	/* 3269 */
+  { "GeDbXLine", 0, NULL, _dwg_GeDbXLine_fields, sizeof (Dwg_GeDbXLine) },	/* 3270 */
+  { "GeDict", 0, NULL, _dwg_GeDict_fields, sizeof (Dwg_GeDict) },	/* 3271 */
+  { "GeDict_items", 0, NULL, _dwg_GeDict_items_fields, sizeof (Dwg_GeDict_items) },	/* 3272 */
+  { "GeDwgTranslateString", 0, NULL, _dwg_GeDwgTranslateString_fields, sizeof (Dwg_GeDwgTranslateString) },	/* 3273 */
+  { "GeHnd", 0, NULL, _dwg_GeHnd_fields, sizeof (Dwg_GeHnd) },	/* 3274 */
+  { "GeObject", 0, NULL, _dwg_GeObject_fields, sizeof (Dwg_GeObject) },	/* 3275 */
+  { "GePlane", 0, NULL, _dwg_GePlane_fields, sizeof (Dwg_GePlane) },	/* 3276 */
+  { "GeVariant", 0, NULL, _dwg_GeVariant_fields, sizeof (Dwg_GeVariant) },	/* 3277 */
+  { "GeVariant_dict", 0, NULL, _dwg_GeVariant_dict_fields, sizeof (Dwg_GeVariant_dict) },	/* 3278 */
+  { "GeVariant_sequence", 0, NULL, _dwg_GeVariant_sequence_fields, sizeof (Dwg_GeVariant_sequence) },	/* 3279 */
+  { "GenLayCfg", 0, NULL, _dwg_GenLayCfg_fields, sizeof (Dwg_GenLayCfg) },	/* 3280 */
+  { "GenLayCfg_lineweights", 0, NULL, _dwg_GenLayCfg_lineweights_fields, sizeof (Dwg_GenLayCfg_lineweights) },	/* 3281 */
+  { "GenLayEskCfg", 0, NULL, _dwg_GenLayEskCfg_fields, sizeof (Dwg_GenLayEskCfg) },	/* 3282 */
+  { "GenLayerCfg", 0, NULL, _dwg_GenLayerCfg_fields, sizeof (Dwg_GenLayerCfg) },	/* 3283 */
+  { "GridFormat", 0, NULL, _dwg_GridFormat_fields, sizeof (Dwg_GridFormat) },	/* 3284 */
+  { "HATCH_Color", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_Color_fields, sizeof (Dwg_HATCH_Color) },	/* 3285 */
+  { "HATCH_ControlPoint", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_ControlPoint_fields, sizeof (Dwg_HATCH_ControlPoint) },	/* 3286 */
+  { "HATCH_DefLine", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_DefLine_fields, sizeof (Dwg_HATCH_DefLine) },	/* 3287 */
+  { "HATCH_Path", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_Path_fields, sizeof (Dwg_HATCH_Path) },	/* 3288 */
+  { "HATCH_PathSeg", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_PathSeg_fields, sizeof (Dwg_HATCH_PathSeg) },	/* 3289 */
+  { "HATCH_PolylinePath", (int)DWG_TYPE_HATCH, NULL, _dwg_HATCH_PolylinePath_fields, sizeof (Dwg_HATCH_PolylinePath) },	/* 3290 */
+  { "LAYER_entry", (int)DWG_TYPE_LAYER, NULL, _dwg_LAYER_entry_fields, sizeof (Dwg_LAYER_entry) },	/* 3291 */
+  { "LEADER_ArrowHead", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_ArrowHead_fields, sizeof (Dwg_LEADER_ArrowHead) },	/* 3292 */
+  { "LEADER_BlockLabel", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_BlockLabel_fields, sizeof (Dwg_LEADER_BlockLabel) },	/* 3293 */
+  { "LEADER_Break", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_Break_fields, sizeof (Dwg_LEADER_Break) },	/* 3294 */
+  { "LEADER_Line", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_Line_fields, sizeof (Dwg_LEADER_Line) },	/* 3295 */
+  { "LEADER_Node", (int)DWG_TYPE_LEADER, NULL, _dwg_LEADER_Node_fields, sizeof (Dwg_LEADER_Node) },	/* 3296 */
+  { "LIGHTLIST_light", (int)DWG_TYPE_LIGHTLIST, NULL, _dwg_LIGHTLIST_light_fields, sizeof (Dwg_LIGHTLIST_light) },	/* 3297 */
+  { "LOFTEDSURFACE_Profile", (int)DWG_TYPE_LOFTEDSURFACE, NULL, _dwg_LOFTEDSURFACE_Profile_fields, sizeof (Dwg_LOFTEDSURFACE_Profile) },	/* 3298 */
+  { "LSCOMPOUNDCOMPONENT_component", (int)DWG_TYPE_LSCOMPOUNDCOMPONENT, NULL, _dwg_LSCOMPOUNDCOMPONENT_component_fields, sizeof (Dwg_LSCOMPOUNDCOMPONENT_component) },	/* 3299 */
+  { "LSPOINTCOMPONENT_symbol", (int)DWG_TYPE_LSPOINTCOMPONENT, NULL, _dwg_LSPOINTCOMPONENT_symbol_fields, sizeof (Dwg_LSPOINTCOMPONENT_symbol) },	/* 3300 */
+  { "LSSTROKEPATTERNCOMPONENT_stroke", (int)DWG_TYPE_LSSTROKEPATTERNCOMPONENT, NULL, _dwg_LSSTROKEPATTERNCOMPONENT_stroke_fields, sizeof (Dwg_LSSTROKEPATTERNCOMPONENT_stroke) },	/* 3301 */
+  { "LTYPE_dash", (int)DWG_TYPE_LTYPE, NULL, _dwg_LTYPE_dash_fields, sizeof (Dwg_LTYPE_dash) },	/* 3302 */
+  { "LWPOLYLINE_width", (int)DWG_TYPE_LWPOLYLINE, NULL, _dwg_LWPOLYLINE_width_fields, sizeof (Dwg_LWPOLYLINE_width) },	/* 3303 */
+  { "LayCfgPool", 0, NULL, _dwg_LayCfgPool_fields, sizeof (Dwg_LayCfgPool) },	/* 3304 */
+  { "LayCfgPool_cfgs", 0, NULL, _dwg_LayCfgPool_cfgs_fields, sizeof (Dwg_LayCfgPool_cfgs) },	/* 3305 */
+  { "LinkedData", 0, NULL, _dwg_LinkedData_fields, sizeof (Dwg_LinkedData) },	/* 3306 */
+  { "LinkedTableData", 0, NULL, _dwg_LinkedTableData_fields, sizeof (Dwg_LinkedTableData) },	/* 3307 */
+  { "MATERIAL_color", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_color_fields, sizeof (Dwg_MATERIAL_color) },	/* 3308 */
+  { "MATERIAL_gentexture", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_gentexture_fields, sizeof (Dwg_MATERIAL_gentexture) },	/* 3309 */
+  { "MATERIAL_mapper", (int)DWG_TYPE_MATERIAL, NULL, _dwg_MATERIAL_mapper_fields, sizeof (Dwg_MATERIAL_mapper) },	/* 3310 */
+  { "MApiAmModuleImpl", 0, NULL, _dwg_MApiAmModuleImpl_fields, sizeof (Dwg_MApiAmModuleImpl) },	/* 3311 */
+  { "MESH_edge", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_edge_fields, sizeof (Dwg_MESH_edge) },	/* 3312 */
+  { "MESH_subent_override", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_subent_override_fields, sizeof (Dwg_MESH_subent_override) },	/* 3313 */
+  { "MESH_subent_prop", (int)DWG_TYPE_MESH, NULL, _dwg_MESH_subent_prop_fields, sizeof (Dwg_MESH_subent_prop) },	/* 3314 */
+  { "MLEADER_AnnotContext", 0, "AcDbMLeaderAnnotContext", _dwg_MLEADER_AnnotContext_fields, sizeof (Dwg_MLEADER_AnnotContext) },	/* 3315 */
+  { "MLEADER_Content", 0, NULL, _dwg_MLEADER_Content_fields, sizeof (Dwg_MLEADER_Content) },	/* 3316 */
+  { "MLEADER_Content_Block", 0, NULL, _dwg_MLEADER_Content_Block_fields, sizeof (Dwg_MLEADER_Content_Block) },	/* 3317 */
+  { "MLEADER_Content_MText", 0, NULL, _dwg_MLEADER_Content_MText_fields, sizeof (Dwg_MLEADER_Content_MText) },	/* 3318 */
+  { "MLINESTYLE_line", (int)DWG_TYPE_MLINESTYLE, NULL, _dwg_MLINESTYLE_line_fields, sizeof (Dwg_MLINESTYLE_line) },	/* 3319 */
+  { "MLINE_line", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_line_fields, sizeof (Dwg_MLINE_line) },	/* 3320 */
+  { "MLINE_vertex", (int)DWG_TYPE_MLINE, NULL, _dwg_MLINE_vertex_fields, sizeof (Dwg_MLINE_vertex) },	/* 3321 */
+  { "MPOLYGON_Loop", (int)DWG_TYPE_MPOLYGON, NULL, _dwg_MPOLYGON_Loop_fields, sizeof (Dwg_MPOLYGON_Loop) },	/* 3322 */
+  { "MPOLYGON_Vertex", (int)DWG_TYPE_MPOLYGON, NULL, _dwg_MPOLYGON_Vertex_fields, sizeof (Dwg_MPOLYGON_Vertex) },	/* 3323 */
+  { "NOTETEMPLATEDATA_group", (int)DWG_TYPE_NOTETEMPLATEDATA, NULL, _dwg_NOTETEMPLATEDATA_group_fields, sizeof (Dwg_NOTETEMPLATEDATA_group) },	/* 3324 */
+  { "NOTETEMPLATEDATA_template", (int)DWG_TYPE_NOTETEMPLATEDATA, NULL, _dwg_NOTETEMPLATEDATA_template_fields, sizeof (Dwg_NOTETEMPLATEDATA_template) },	/* 3325 */
+  { "NOTETEMPLATEDATA_text", (int)DWG_TYPE_NOTETEMPLATEDATA, NULL, _dwg_NOTETEMPLATEDATA_text_fields, sizeof (Dwg_NOTETEMPLATEDATA_text) },	/* 3326 */
+  { "OCD_Dimension", 0, "AcDbDimensionObjectContextData", _dwg_OCD_Dimension_fields, sizeof (Dwg_OCD_Dimension) },	/* 3327 */
+  { "OdDbCircle_Embedded", 0, NULL, _dwg_OdDbCircle_Embedded_fields, sizeof (Dwg_OdDbCircle_Embedded) },	/* 3328 */
+  { "OdDbDictionary", 0, NULL, _dwg_OdDbDictionary_fields, sizeof (Dwg_OdDbDictionary) },	/* 3329 */
+  { "OdDbDictionary_items", 0, NULL, _dwg_OdDbDictionary_items_fields, sizeof (Dwg_OdDbDictionary_items) },	/* 3330 */
+  { "OdDbEllipse_Embedded", 0, NULL, _dwg_OdDbEllipse_Embedded_fields, sizeof (Dwg_OdDbEllipse_Embedded) },	/* 3331 */
+  { "OdDbEntity_Embedded", 0, NULL, _dwg_OdDbEntity_Embedded_fields, sizeof (Dwg_OdDbEntity_Embedded) },	/* 3332 */
+  { "OdDbLine_Embedded", 0, NULL, _dwg_OdDbLine_Embedded_fields, sizeof (Dwg_OdDbLine_Embedded) },	/* 3333 */
+  { "OdDbMText_Embedded", 0, NULL, _dwg_OdDbMText_Embedded_fields, sizeof (Dwg_OdDbMText_Embedded) },	/* 3334 */
+  { "OdDbMText_Embedded_column_heights", 0, NULL, _dwg_OdDbMText_Embedded_column_heights_fields, sizeof (Dwg_OdDbMText_Embedded_column_heights) },	/* 3335 */
+  { "OdDbSpline_Embedded", 0, NULL, _dwg_OdDbSpline_Embedded_fields, sizeof (Dwg_OdDbSpline_Embedded) },	/* 3336 */
+  { "OdDbSpline_Embedded_ctrl_pts", 0, NULL, _dwg_OdDbSpline_Embedded_ctrl_pts_fields, sizeof (Dwg_OdDbSpline_Embedded_ctrl_pts) },	/* 3337 */
+  { "OdDbSpline_Embedded_knots", 0, NULL, _dwg_OdDbSpline_Embedded_knots_fields, sizeof (Dwg_OdDbSpline_Embedded_knots) },	/* 3338 */
+  { "PARTIAL_VIEWING_INDEX_Entry", (int)DWG_TYPE_PARTIAL_VIEWING_INDEX, NULL, _dwg_PARTIAL_VIEWING_INDEX_Entry_fields, sizeof (Dwg_PARTIAL_VIEWING_INDEX_Entry) },	/* 3339 */
+  { "PERSUBENTMGR_Record", (int)DWG_TYPE_PERSUBENTMGR, NULL, _dwg_PERSUBENTMGR_Record_fields, sizeof (Dwg_PERSUBENTMGR_Record) },	/* 3340 */
+  { "POINTCLOUDCOLORMAP_Ramp", (int)DWG_TYPE_POINTCLOUDCOLORMAP, NULL, _dwg_POINTCLOUDCOLORMAP_Ramp_fields, sizeof (Dwg_POINTCLOUDCOLORMAP_Ramp) },	/* 3341 */
+  { "POINTCLOUDEX_Croppings", (int)DWG_TYPE_POINTCLOUDEX, NULL, _dwg_POINTCLOUDEX_Croppings_fields, sizeof (Dwg_POINTCLOUDEX_Croppings) },	/* 3342 */
+  { "POINTCLOUD_Clippings", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_Clippings_fields, sizeof (Dwg_POINTCLOUD_Clippings) },	/* 3343 */
+  { "POINTCLOUD_IntensityStyle", (int)DWG_TYPE_POINTCLOUD, NULL, _dwg_POINTCLOUD_IntensityStyle_fields, sizeof (Dwg_POINTCLOUD_IntensityStyle) },	/* 3344 */
+  { "PROXY_LWPOLYLINE", 0, NULL, _dwg_PROXY_LWPOLYLINE_fields, sizeof (Dwg_PROXY_LWPOLYLINE) },	/* 3345 */
+  { "R2004_Header", 0, NULL, _dwg_R2004_Header_fields, sizeof (Dwg_R2004_Header) },	/* 3346 */
+  { "REFERENCEDATA_row", (int)DWG_TYPE_REFERENCEDATA, NULL, _dwg_REFERENCEDATA_row_fields, sizeof (Dwg_REFERENCEDATA_row) },	/* 3347 */
+  { "REFERENCEDATA_table", (int)DWG_TYPE_REFERENCEDATA, NULL, _dwg_REFERENCEDATA_table_fields, sizeof (Dwg_REFERENCEDATA_table) },	/* 3348 */
+  { "ResBufList", 0, NULL, _dwg_ResBufList_fields, sizeof (Dwg_ResBufList) },	/* 3349 */
+  { "ResBufList_Item", 0, NULL, _dwg_ResBufList_Item_fields, sizeof (Dwg_ResBufList_Item) },	/* 3350 */
+  { "ResBufList_items", 0, NULL, _dwg_ResBufList_items_fields, sizeof (Dwg_ResBufList_items) },	/* 3351 */
+  { "SECTIONLINE_vertex", (int)DWG_TYPE_SECTIONLINE, NULL, _dwg_SECTIONLINE_vertex_fields, sizeof (Dwg_SECTIONLINE_vertex) },	/* 3352 */
+  { "SECTION_geometrysettings", 0, NULL, _dwg_SECTION_geometrysettings_fields, sizeof (Dwg_SECTION_geometrysettings) },	/* 3353 */
+  { "SECTION_typesettings", 0, NULL, _dwg_SECTION_typesettings_fields, sizeof (Dwg_SECTION_typesettings) },	/* 3354 */
+  { "SPLINE_control_point", (int)DWG_TYPE_SPLINE, NULL, _dwg_SPLINE_control_point_fields, sizeof (Dwg_SPLINE_control_point) },	/* 3355 */
+  { "SUNSTUDY_Dates", (int)DWG_TYPE_SUNSTUDY, NULL, _dwg_SUNSTUDY_Dates_fields, sizeof (Dwg_SUNSTUDY_Dates) },	/* 3356 */
+  { "SYNERGYMAPPINGS_layer", (int)DWG_TYPE_SYNERGYMAPPINGS, NULL, _dwg_SYNERGYMAPPINGS_layer_fields, sizeof (Dwg_SYNERGYMAPPINGS_layer) },	/* 3357 */
+  { "SYNERGYMAPPINGS_sheet", (int)DWG_TYPE_SYNERGYMAPPINGS, NULL, _dwg_SYNERGYMAPPINGS_sheet_fields, sizeof (Dwg_SYNERGYMAPPINGS_sheet) },	/* 3358 */
+  { "SYNERGYMAPPINGS_view", (int)DWG_TYPE_SYNERGYMAPPINGS, NULL, _dwg_SYNERGYMAPPINGS_view_fields, sizeof (Dwg_SYNERGYMAPPINGS_view) },	/* 3359 */
+  { "StructBtnStateImpl", 0, NULL, _dwg_StructBtnStateImpl_fields, sizeof (Dwg_StructBtnStateImpl) },	/* 3360 */
+  { "SummaryInfo_Property", 0, NULL, _dwg_SummaryInfo_Property_fields, sizeof (Dwg_SummaryInfo_Property) },	/* 3361 */
+  { "TABLEGEOMETRY_Cell", (int)DWG_TYPE_TABLEGEOMETRY, NULL, _dwg_TABLEGEOMETRY_Cell_fields, sizeof (Dwg_TABLEGEOMETRY_Cell) },	/* 3362 */
+  { "TABLESTYLE_border", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_border_fields, sizeof (Dwg_TABLESTYLE_border) },	/* 3363 */
+  { "TABLESTYLE_cellstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_cellstyle_fields, sizeof (Dwg_TABLESTYLE_cellstyle) },	/* 3364 */
+  { "TABLESTYLE_rowstyle", (int)DWG_TYPE_TABLESTYLE, NULL, _dwg_TABLESTYLE_rowstyle_fields, sizeof (Dwg_TABLESTYLE_rowstyle) },	/* 3365 */
+  { "TABLE_AttrDef", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_AttrDef_fields, sizeof (Dwg_TABLE_AttrDef) },	/* 3366 */
+  { "TABLE_BreakHeight", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakHeight_fields, sizeof (Dwg_TABLE_BreakHeight) },	/* 3367 */
+  { "TABLE_BreakRow", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_BreakRow_fields, sizeof (Dwg_TABLE_BreakRow) },	/* 3368 */
+  { "TABLE_Cell", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_Cell_fields, sizeof (Dwg_TABLE_Cell) },	/* 3369 */
+  { "TABLE_CustomDataItem", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_CustomDataItem_fields, sizeof (Dwg_TABLE_CustomDataItem) },	/* 3370 */
+  { "TABLE_value", (int)DWG_TYPE_TABLE, NULL, _dwg_TABLE_value_fields, sizeof (Dwg_TABLE_value) },	/* 3371 */
+  { "TableCell", 0, NULL, _dwg_TableCell_fields, sizeof (Dwg_TableCell) },	/* 3372 */
+  { "TableCellContent", 0, NULL, _dwg_TableCellContent_fields, sizeof (Dwg_TableCellContent) },	/* 3373 */
+  { "TableCellContent_Attr", 0, NULL, _dwg_TableCellContent_Attr_fields, sizeof (Dwg_TableCellContent_Attr) },	/* 3374 */
+  { "TableDataColumn", 0, NULL, _dwg_TableDataColumn_fields, sizeof (Dwg_TableDataColumn) },	/* 3375 */
+  { "TableRow", 0, NULL, _dwg_TableRow_fields, sizeof (Dwg_TableRow) },	/* 3376 */
+  { "UCS_orthopts", (int)DWG_TYPE_UCS, NULL, _dwg_UCS_orthopts_fields, sizeof (Dwg_UCS_orthopts) },	/* 3377 */
+  { "VALUEPARAM", 0, NULL, _dwg_VALUEPARAM_fields, sizeof (Dwg_VALUEPARAM) },	/* 3378 */
+  { "VALUEPARAM_vars", 0, NULL, _dwg_VALUEPARAM_vars_fields, sizeof (Dwg_VALUEPARAM_vars) },	/* 3379 */
+  { "VIEWREPMODELSPACESOURCE_bodyrecord", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_bodyrecord_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_bodyrecord) },	/* 3380 */
+  { "VIEWREPMODELSPACESOURCE_item", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_item_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_item) },	/* 3381 */
+  { "VIEWREPMODELSPACESOURCE_occurrence", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_occurrence_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_occurrence) },	/* 3382 */
+  { "VIEWREPMODELSPACESOURCE_pathnode", (int)DWG_TYPE_VIEWREPMODELSPACESOURCE, NULL, _dwg_VIEWREPMODELSPACESOURCE_pathnode_fields, sizeof (Dwg_VIEWREPMODELSPACESOURCE_pathnode) },	/* 3383 */
+  { "VIEWREP_bodyinstancerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyinstancerep_fields, sizeof (Dwg_VIEWREP_bodyinstancerep) },	/* 3384 */
+  { "VIEWREP_bodyoverride", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyoverride_fields, sizeof (Dwg_VIEWREP_bodyoverride) },	/* 3385 */
+  { "VIEWREP_bodyref", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_bodyref_fields, sizeof (Dwg_VIEWREP_bodyref) },	/* 3386 */
+  { "VIEWREP_edgeentity", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_edgeentity_fields, sizeof (Dwg_VIEWREP_edgeentity) },	/* 3387 */
+  { "VIEWREP_edgerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_edgerep_fields, sizeof (Dwg_VIEWREP_edgerep) },	/* 3388 */
+  { "VIEWREP_featurerep", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_featurerep_fields, sizeof (Dwg_VIEWREP_featurerep) },	/* 3389 */
+  { "VIEWREP_sketch", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_sketch_fields, sizeof (Dwg_VIEWREP_sketch) },	/* 3390 */
+  { "VIEWREP_threadpair", (int)DWG_TYPE_VIEWREP, NULL, _dwg_VIEWREP_threadpair_fields, sizeof (Dwg_VIEWREP_threadpair) },	/* 3391 */
 
 };
 
@@ -75050,7 +75142,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "BLOCKPOLARGRIP", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockGrip", "AcDbBlockPolarGrip", NULL, NULL, NULL} },
   { "BLOCKPOLARPARAMETER", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockParameter", "AcDbBlock2PtParameter", "AcDbBlockPolarParameter", NULL, NULL} },
   { "BLOCKPOLARSTRETCHACTION", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockAction", "AcDbBlockPolarStretchAction", NULL, NULL, NULL} },
-  { "BLOCKPROPERTIESTABLE", {"AcDbObject", "AcDbBlockPropertiesTable", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "BLOCKPROPERTIESTABLE", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockParameter", "AcDbBlock1PtParameter", "AcDbBlockPropertiesTable", NULL, NULL} },
   { "BLOCKPROPERTIESTABLEGRIP", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockGrip", "AcDbBlockPropertiesTableGrip", NULL, NULL, NULL} },
   { "BLOCKRADIALCONSTRAINTPARAMETER", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockParameter", "AcDbBlock2PtParameter", "AcDbBlockConstraintParameter", "AcDbBlockRadialConstraintParameter", NULL} },
   { "BLOCKREPRESENTATION", {"AcDbObject", "AcDbBlockRepresentationData", NULL, NULL, NULL, NULL, NULL, NULL} },

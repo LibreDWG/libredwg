@@ -378,6 +378,7 @@ testobjects = \
 # The unstable classes of the plugins
 testobjects += \
 	geopositionmarker \
+	blockpropertiestable \
 	blockpropertiestablegrip \
 	mpolygon \
 	assocviewrepactionbody \
@@ -1205,7 +1206,6 @@ testdebug = \
 	visibilityparameterentity \
 	alignmentparameterentity \
 	basepointparameterentity \
-	blockpropertiestable \
 	dynamicblockproxynode \
 	flipparameterentity \
 	linearparameterentity \

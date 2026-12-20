@@ -7691,7 +7691,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9108,                "NEWSTDPARTPARLIST",                 DWG_TYPE_NEWSTDPARTPARLIST,	0,	UNSTABLE},
       {-1}, {-1},
 #line 1653 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9111,             "BLOCKPROPERTIESTABLE",              DWG_TYPE_BLOCKPROPERTIESTABLE,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9111,             "BLOCKPROPERTIESTABLE",              DWG_TYPE_BLOCKPROPERTIESTABLE,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1},
 #line 1079 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str9116,   "AECS_DISP_PROPS_MEMBER_LOGICAL",    DWG_TYPE_AECS_DISP_PROPS_MEMBER_LOGICAL,	0,	UNSTABLE},

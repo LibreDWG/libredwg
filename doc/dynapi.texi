@@ -30226,6 +30226,50 @@ BL,	DXF 77
 
 @item parent
 struct _dwg_object_object*
+@item evalexpr
+Dwg_EvalExpr
+@item name
+T,	DXF 300
+@item be_major
+BL,	DXF 98
+@item be_minor
+BL,	DXF 99
+@item eed1071
+BL,	DXF 1071
+@item show_properties
+B,	DXF 280
+@item chain_actions
+B,	DXF 281
+@item def_pt
+3BD,	DXF 1010
+@item next_nodeid
+BL,	DXF 93
+@item prop1
+Dwg_BLOCKPARAMETER_PropInfo
+@item prop2
+Dwg_BLOCKPARAMETER_PropInfo
+@item class_version
+BL,	DXF 90
+@item table_name
+T,	DXF 300
+@item table_desc
+T,	DXF 301
+@item num_cols
+BL,	DXF 91
+@item cols
+Dwg_BLOCKPROPERTIESTABLE_column*
+@item num_rows
+BL,	DXF 92
+@item rows
+Dwg_BLOCKPROPERTIESTABLE_row*
+@item next_row_id
+BL,	DXF 93
+@item must_match
+B,	DXF 290
+@item runtime_params_only
+B,	DXF 291
+@item disabled_in_editor
+B,	DXF 292
 
 @end vtable
 @end indentedblock
@@ -96426,6 +96470,64 @@ H,	DXF 332
 BS,	DXF 75
 @item indexes
 BL*,	DXF 76
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_BLOCKPROPERTIESTABLE_column} @anchor{Dwg_BLOCKPROPERTIESTABLE_column}
+@vindex Dwg_BLOCKPROPERTIESTABLE_column
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_BLOCKPROPERTIESTABLE*
+@item param
+H,	DXF 340
+@item param_id
+BS,	DXF 170
+@item key_value
+BSd,	DXF 171
+@item connection
+T,	DXF 300
+@item prop_name
+T,	DXF 301
+@item nodeid
+BL,	DXF 90
+@item default_value
+Dwg_EvalVariant
+@item unmatched_value
+Dwg_EvalVariant
+@item constant
+B,	DXF 290
+@item editable
+B,	DXF 291
+@item removable
+B,	DXF 292
+@item is_angular
+B,	DXF 293
+@item is_attribute
+B,	DXF 294
+@item format
+T,	DXF 302
+@item custom_properties
+H,	DXF 340
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_BLOCKPROPERTIESTABLE_row} @anchor{Dwg_BLOCKPROPERTIESTABLE_row}
+@vindex Dwg_BLOCKPROPERTIESTABLE_row
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_BLOCKPROPERTIESTABLE*
+@item id
+BL,	DXF 90
+@item values
+Dwg_EvalVariant*
 
 @end vtable
 @end indentedblock

@@ -15463,6 +15463,197 @@ add_AcDbBlockLookupAction (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   return NULL;
 }
 
+/* A BLOCKPROPERTIESTABLE cell, column default or unmatched value: the type
+   170, and the value 300, 140, 171 or 90 for the types 1, 40, 70 and 90.
+   Returns NULL on success. */
+static Dxf_Pair *
+add_BPT_value (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
+               Dwg_EvalVariant *restrict v)
+{
+  Dxf_Pair *pair = dxf_read_pair (dat);
+  EXPECT_DXF (obj->name, value.code, 170);
+  v->code = (BITCODE_BS)pair->value.i;
+  dxf_free_pair (pair);
+  switch (v->code)
+    {
+    case 1:
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, value.u.text, 300);
+      v->u.text = dxf_add_T (obj->parent,
+                             pair->value.s.ptr ? pair->value.s.ptr : "");
+      break;
+    case 40:
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, value.u.bd, 140);
+      v->u.bd = pair->value.d;
+      break;
+    case 70:
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, value.u.bs, 171);
+      v->u.bs = (BITCODE_BS)pair->value.i;
+      break;
+    case 90:
+      pair = dxf_read_pair (dat);
+      EXPECT_DXF (obj->name, value.u.bl, 90);
+      v->u.bl = pair->value.u;
+      break;
+    default: // no value
+      return NULL;
+    }
+  dxf_free_pair (pair);
+  return NULL;
+}
+
+#  define BPT_PAIR(field, dxf)                                                \
+    pair = dxf_read_pair (dat);                                               \
+    EXPECT_DXF (obj->name, field, dxf)
+
+// starts with 100. The columns and rows, in the DXF order.
+// Returns NULL on success.
+static Dxf_Pair *
+add_AcDbBlockPropertiesTable (Dwg_Object *restrict obj,
+                              Bit_Chain *restrict dat)
+{
+  Dwg_Data *dwg = obj->parent;
+  Dwg_Object_BLOCKPROPERTIESTABLE *o
+      = obj->tio.object->tio.BLOCKPROPERTIESTABLE;
+  Dxf_Pair *pair;
+
+  if (o->cols || o->rows)
+    {
+      LOG_ERROR ("%s: duplicate AcDbBlockPropertiesTable", obj->name);
+      return dxf_read_pair (dat);
+    }
+  FIELD_BL (class_version, 90);
+  if (o->class_version > 1)
+    {
+      FIELD_T (table_name, 300);
+      FIELD_T (table_desc, 301);
+    }
+  FIELD_BL (num_cols, 91);
+  if (!dxf_count_ok (dat, o->num_cols))
+    {
+      LOG_ERROR ("Invalid %s.num_cols " FORMAT_BL, obj->name, o->num_cols);
+      o->num_cols = 0;
+      return dxf_read_pair (dat);
+    }
+  if (o->num_cols)
+    {
+      o->cols = (Dwg_BLOCKPROPERTIESTABLE_column *)xcalloc (
+          o->num_cols, sizeof (Dwg_BLOCKPROPERTIESTABLE_column));
+      if (!o->cols)
+        {
+          o->num_cols = 0;
+          return NULL;
+        }
+    }
+  for (BITCODE_BL i = 0; i < o->num_cols; i++)
+    {
+      Dwg_BLOCKPROPERTIESTABLE_column *c = &o->cols[i];
+      c->parent = o;
+      BPT_PAIR (cols[i].param, 340);
+      c->param = dwg_add_handleref (dwg, 5, pair->value.h, obj);
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].param_id, 170);
+      c->param_id = (BITCODE_BS)pair->value.i;
+      dxf_free_pair (pair);
+      if (o->class_version)
+        {
+          BPT_PAIR (cols[i].key_value, 171);
+          c->key_value = (BITCODE_BSd)pair->value.i;
+          dxf_free_pair (pair);
+        }
+      BPT_PAIR (cols[i].connection, 300);
+      c->connection
+          = dxf_add_T (dwg, pair->value.s.ptr ? pair->value.s.ptr : "");
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].prop_name, 301);
+      c->prop_name
+          = dxf_add_T (dwg, pair->value.s.ptr ? pair->value.s.ptr : "");
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].nodeid, 90);
+      c->nodeid = pair->value.u;
+      dxf_free_pair (pair);
+      pair = add_BPT_value (obj, dat, &c->default_value);
+      if (pair)
+        return pair;
+      pair = add_BPT_value (obj, dat, &c->unmatched_value);
+      if (pair)
+        return pair;
+      BPT_PAIR (cols[i].constant, 290);
+      c->constant = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].editable, 291);
+      c->editable = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].removable, 292);
+      c->removable = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].is_angular, 293);
+      c->is_angular = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].is_attribute, 294);
+      c->is_attribute = pair->value.i ? 1 : 0;
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].format, 302);
+      c->format = dxf_add_T (dwg, pair->value.s.ptr ? pair->value.s.ptr : "");
+      dxf_free_pair (pair);
+      BPT_PAIR (cols[i].custom_properties, 340);
+      c->custom_properties = dwg_add_handleref (dwg, 3, pair->value.h, obj);
+      dxf_free_pair (pair);
+      LOG_TRACE ("%s.cols[%u]: " FORMAT_REF " %u \"%s\"\n", obj->name,
+                 (unsigned)i, ARGS_REF (c->param), (unsigned)c->nodeid,
+                 T_STR (c->prop_name));
+    }
+  FIELD_BL (num_rows, 92);
+  // each row has at least its id and the types of its num_cols values
+  if (!dxf_count_ok (dat, (uint64_t)o->num_rows * (o->num_cols + 1)))
+    {
+      LOG_ERROR ("Invalid %s.num_rows " FORMAT_BL, obj->name, o->num_rows);
+      o->num_rows = 0;
+      return dxf_read_pair (dat);
+    }
+  if (o->num_rows)
+    {
+      o->rows = (Dwg_BLOCKPROPERTIESTABLE_row *)xcalloc (
+          o->num_rows, sizeof (Dwg_BLOCKPROPERTIESTABLE_row));
+      if (!o->rows)
+        {
+          o->num_rows = 0;
+          return NULL;
+        }
+    }
+  for (BITCODE_BL i = 0; i < o->num_rows; i++)
+    {
+      Dwg_BLOCKPROPERTIESTABLE_row *r = &o->rows[i];
+      r->parent = o;
+      BPT_PAIR (rows[i].id, 90);
+      r->id = pair->value.u;
+      dxf_free_pair (pair);
+      if (o->num_cols)
+        {
+          r->values = (Dwg_EvalVariant *)xcalloc (o->num_cols,
+                                                  sizeof (Dwg_EvalVariant));
+          if (!r->values)
+            return NULL;
+        }
+      for (BITCODE_BL j = 0; j < o->num_cols; j++)
+        {
+          pair = add_BPT_value (obj, dat, &r->values[j]);
+          if (pair)
+            return pair;
+        }
+      LOG_TRACE ("%s.rows[%u].id = %u\n", obj->name, (unsigned)i,
+                 (unsigned)r->id);
+    }
+  FIELD_BL (next_row_id, 93);
+  FIELD_B (must_match, 290);
+  FIELD_B (runtime_params_only, 291);
+  FIELD_B (disabled_in_editor, 292);
+  return NULL;
+}
+#  undef BPT_PAIR
+
 // starts with 100
 // returns NULL on success
 static Dxf_Pair *
@@ -20084,6 +20275,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               else_do_strict_subclass (AcDbBlockFlipAction)
               else_do_strict_subclass (AcDbBlockArrayAction)
               else_do_strict_subclass (AcDbBlockLookupAction)
+              else_do_strict_subclass (AcDbBlockPropertiesTable)
               else_do_strict_subclass (AcDbBlockPolarStretchAction)
               else_do_strict_subclass (AcDbBlockMoveAction)
               else_do_strict_subclass (AcDbBlockRotationAction)

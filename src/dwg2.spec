@@ -8976,13 +8976,96 @@ DWG_ENTITY_END
 #undef VIEWREP_OCCPATH
 #undef VIEWREP_OCCPATH_R2007
 
+#endif
+
+/* AcDbBPTColumnData and AcDbBPTRowData values: an AcDbEvalVariant with only
+   the types 1 (string), 40 (double), 70 (int16) and 90 (int32), others
+   without value. In the DXF the type has 170, the value 300, 140, 171 or
+   90. The field names are passed separately, so that the two values of a
+   column get distinct JSON keys. */
+#define BPT_EvalVariant(o, code, text, bd, bs, bl)                            \
+  DXF { VALUE_BSd ((BITCODE_BSd)FIELD_VALUE (o.code), 170); }                 \
+  else { SUB_FIELD_BSd (o, code, 170); }                                      \
+  switch (FIELD_VALUE (o.code))                                               \
+    {                                                                         \
+    case 1:                                                                   \
+      SUB_FIELD_T (o, text, 300);                                             \
+      break;                                                                  \
+    case 40:                                                                  \
+      SUB_FIELD_BD (o, bd, 140);                                              \
+      break;                                                                  \
+    case 70:                                                                  \
+      SUB_FIELD_BS (o, bs, 171);                                              \
+      break;                                                                  \
+    case 90:                                                                  \
+      SUB_FIELD_BL (o, bl, 90);                                               \
+      break;                                                                  \
+    default:                                                                  \
+      break;                                                                  \
+    }
+
+// with its columns and rows
 DWG_OBJECT (BLOCKPROPERTIESTABLE)
   HANDLE_UNKNOWN_BITS;
+  AcDbBlock1PtParameter_fields; // lgtm[cpp/use-after-free] codeql[cpp/use-after-free]
   SUBCLASS (AcDbBlockPropertiesTable)
+  FIELD_BL (class_version, 90); /* 2 */
+  VALUEOUTOFBOUNDS (class_version, 10);
+  if (FIELD_VALUE (class_version) > 1)
+    {
+      FIELD_T (table_name, 300);
+      FIELD_T (table_desc, 301);
+    }
+  FIELD_BL (num_cols, 91);
+  REPEAT (num_cols, cols, Dwg_BLOCKPROPERTIESTABLE_column)
+  REPEAT_BLOCK
+    SUB_FIELD_HANDLE (cols[rcount1], param, 5, 340);
+    SUB_FIELD_BS (cols[rcount1], param_id, 170);
+    if (FIELD_VALUE (class_version))
+      {
+        SUB_FIELD_BSd (cols[rcount1], key_value, 171);
+      }
+    SUB_FIELD_T (cols[rcount1], connection, 300);
+    SUB_FIELD_T (cols[rcount1], prop_name, 301);
+    SUB_FIELD_BL (cols[rcount1], nodeid, 90);
+    BPT_EvalVariant (cols[rcount1], default_value.code, default_value.u.text,
+                     default_value.u.bd, default_value.u.bs,
+                     default_value.u.bl);
+    BPT_EvalVariant (cols[rcount1], unmatched_value.code,
+                     unmatched_value.u.text, unmatched_value.u.bd,
+                     unmatched_value.u.bs, unmatched_value.u.bl);
+    SUB_FIELD_B (cols[rcount1], constant, 290);
+    SUB_FIELD_B (cols[rcount1], editable, 291);
+    SUB_FIELD_B (cols[rcount1], removable, 292);
+    SUB_FIELD_B (cols[rcount1], is_angular, 293);
+    SUB_FIELD_B (cols[rcount1], is_attribute, 294);
+    SUB_FIELD_T (cols[rcount1], format, 302);
+    SUB_FIELD_HANDLE (cols[rcount1], custom_properties, 3, 340);
+    SET_PARENT_OBJ (cols[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (cols)
+  FIELD_BL (num_rows, 92);
+  REPEAT (num_rows, rows, Dwg_BLOCKPROPERTIESTABLE_row)
+  REPEAT_BLOCK
+    SUB_FIELD_BL (rows[rcount1], id, 90);
+    // one value per column
+    REPEAT2 (num_cols, rows[rcount1].values, Dwg_EvalVariant)
+    REPEAT_BLOCK
+      BPT_EvalVariant (rows[rcount1].values[rcount2], code, u.text, u.bd,
+                       u.bs, u.bl);
+    END_REPEAT_BLOCK
+    END_REPEAT (rows[rcount1].values)
+    SET_PARENT_OBJ (rows[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (rows)
+  FIELD_BL (next_row_id, 93);
+  FIELD_B (must_match, 290);
+  FIELD_B (runtime_params_only, 291);
+  FIELD_B (disabled_in_editor, 292);
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 
-#endif
+#undef BPT_EvalVariant
 
 // No own fields, as AcDbImpBlockPropertiesTableGrip in acdb23.dll
 DWG_OBJECT (BLOCKPROPERTIESTABLEGRIP)

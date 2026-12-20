@@ -3718,6 +3718,11 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               // the rows of a DATATABLE column share the object's num_rows
               if (strEQc (name, "DATATABLE_column") && strEQc (key, "rows"))
                 json_datatable_num_rows (obj, num_elems);
+              // the values of a BLOCKPROPERTIESTABLE row are the object's
+              // num_cols
+              else if (strEQc (name, "BLOCKPROPERTIESTABLE_row")
+                       && strEQc (key, "values"))
+                ;
               else
                 json_set_numfield (_obj, fields, key, num_elems);
               if (strEQc (subclass, "MLINE_line") && num_elems)
@@ -3737,6 +3742,14 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                          && (BITCODE_BL)num_alloc
                                 < obj->tio.object->tio.DATATABLE->num_rows)
                   num_alloc = (int)obj->tio.object->tio.DATATABLE->num_rows;
+                else if (strEQc (name, "BLOCKPROPERTIESTABLE_row")
+                         && strEQc (key, "values")
+                         && obj->fixedtype == DWG_TYPE_BLOCKPROPERTIESTABLE
+                         && (BITCODE_BL)num_alloc
+                                < obj->tio.object->tio.BLOCKPROPERTIESTABLE
+                                      ->num_cols)
+                  num_alloc = (int)obj->tio.object->tio.BLOCKPROPERTIESTABLE
+                                  ->num_cols;
                 elems
                     = num_elems ? (char *)calloc (num_alloc, size_elem) : NULL;
               }
