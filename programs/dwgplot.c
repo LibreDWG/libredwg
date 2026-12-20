@@ -231,27 +231,6 @@ viewport_frozen (const Dwg_Object *layer)
   return false;
 }
 
-static bool
-entity_invisible (Dwg_Object *obj)
-{
-  BITCODE_BS invisible = obj->tio.entity->invisible;
-  Dwg_Object *layer;
-  Dwg_Object_LAYER *_obj;
-  if (clip_collect) // it clips also when it is not shown
-    return false;
-  if (invisible)
-    return true;
-
-  layer = table_object (obj->tio.entity->layer, "LAYER");
-  if (!layer || layer->fixedtype != DWG_TYPE_LAYER)
-    return false;
-  if (layer == defpoints || viewport_frozen (layer))
-    return true;
-  _obj = layer->tio.object->tio.LAYER;
-  // pre-r13 it is set if the layer color is negative
-  return _obj->off == 1 ? true : false;
-}
-
 // The layer of an entity. In a block the layer 0 is the one of the INSERT.
 static const Dwg_Object *
 entity_layer (Dwg_Object_Entity *ent)
@@ -260,6 +239,59 @@ entity_layer (Dwg_Object_Entity *ent)
   if (byblock.set && layer && layer == layer0)
     return byblock.layer;
   return layer;
+}
+
+// Whether nothing on the layer is plotted, not even the blocks inserted on
+// it: frozen, frozen in the VIEWPORT drawn, or since R2000 not plotted
+static bool
+layer_hidden (const Dwg_Object *layer)
+{
+  const Dwg_Object_LAYER *_obj = layer->tio.object->tio.LAYER;
+  return layer == defpoints || _obj->frozen
+         || (g_dwg.header.from_version >= R_2000b && !_obj->plotflag)
+         || viewport_frozen (layer);
+}
+
+// Whether the entity is drawn by its block, as INSERT and DIMENSION
+static bool
+entity_has_block (const Dwg_Object *obj)
+{
+  switch (obj->fixedtype)
+    {
+    case DWG_TYPE_INSERT:
+    case DWG_TYPE_ACIDBLOCKREFERENCE:
+    case DWG_TYPE_MINSERT:
+    case DWG_TYPE_DIMENSION_ORDINATE:
+    case DWG_TYPE_DIMENSION_LINEAR:
+    case DWG_TYPE_DIMENSION_ALIGNED:
+    case DWG_TYPE_DIMENSION_ANG3PT:
+    case DWG_TYPE_DIMENSION_ANG2LN:
+    case DWG_TYPE_DIMENSION_RADIUS:
+    case DWG_TYPE_DIMENSION_DIAMETER:
+    case DWG_TYPE_ARC_DIMENSION:
+      return true;
+    default:
+      return false;
+    }
+}
+
+static bool
+entity_invisible (Dwg_Object *obj)
+{
+  const Dwg_Object *layer;
+  if (clip_collect) // it clips also when it is not shown
+    return false;
+  if (obj->tio.entity->invisible)
+    return true;
+
+  layer = entity_layer (obj->tio.entity);
+  if (!layer || layer->fixedtype != DWG_TYPE_LAYER)
+    return false;
+  if (layer_hidden (layer))
+    return true;
+  // pre-r13 it is set if the layer color is negative. A block on a layer
+  // off loses only its entities on the layer 0, as in AutoCAD
+  return layer->tio.object->tio.LAYER->off == 1 && !entity_has_block (obj);
 }
 
 // The line width in mm
@@ -3973,9 +4005,12 @@ output_VIEWPORT (Dwg_Object *obj)
   const Dwg_Entity_VIEWPORT *vp = obj->tio.entity->tio.VIEWPORT;
   Dwg_Object_Ref *model;
   if (!pspace || viewport || block_depth || ++num_viewports == 1
-      || !viewport_valid (vp))
+      || obj->tio.entity->invisible || !viewport_valid (vp))
     return;
-  if (!(vp->status_flag & VIEWPORT_CLIPPED_BY_ENTITY))
+  // a hidden layer hides only its border, as in AutoCAD, still measured
+  if (measuring
+      || (!(vp->status_flag & VIEWPORT_CLIPPED_BY_ENTITY)
+          && !entity_invisible (obj)))
     viewport_border (obj);
   model = dwg_model_space_ref (&g_dwg);
   if (!measuring && model && viewport_shown (vp))
@@ -3992,7 +4027,8 @@ output_object (Dwg_Object *obj)
       return 0;
     }
   // count only entities that actually put coordinates on the page
-  if (obj->supertype == DWG_SUPERTYPE_ENTITY && entity_invisible (obj))
+  if (obj->supertype == DWG_SUPERTYPE_ENTITY
+      && obj->fixedtype != DWG_TYPE_VIEWPORT && entity_invisible (obj))
     return 0;
 
   switch (obj->fixedtype)

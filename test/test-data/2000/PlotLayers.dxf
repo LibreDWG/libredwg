@@ -1,0 +1,2484 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1015
+  9
+$HANDSEED
+  5
+108
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+  5
+1
+330
+0
+100
+AcDbSymbolTable
+ 70
+     6
+  0
+LAYER
+  5
+27
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+1
+ 62
+7
+  6
+Continuous
+370
+35
+390
+13
+  0
+LAYER
+  5
+8A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+VIS
+ 70
+0
+ 62
+3
+  6
+Continuous
+370
+35
+390
+13
+  0
+LAYER
+  5
+8B
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+OFF
+ 70
+0
+ 62
+-1
+  6
+Continuous
+370
+35
+390
+13
+  0
+LAYER
+  5
+8C
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+FRAME
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+35
+390
+13
+  0
+LAYER
+  5
+8D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+FRZ
+ 70
+1
+ 62
+5
+  6
+Continuous
+370
+35
+390
+13
+  0
+LAYER
+  5
+8E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOPLOT
+ 70
+0
+ 62
+6
+  6
+Continuous
+290
+0
+370
+35
+390
+13
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+9
+330
+0
+100
+AcDbSymbolTable
+ 70
+     7
+  0
+BLOCK_RECORD
+  5
+17
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Model_Space
+340
+1A
+  0
+BLOCK_RECORD
+  5
+98
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Paper_Space
+340
+9B
+  0
+BLOCK_RECORD
+  5
+B0
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+CELL
+340
+0
+  0
+BLOCK_RECORD
+  5
+B1
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+CELLA
+340
+0
+  0
+BLOCK_RECORD
+  5
+B2
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+OUT0
+340
+0
+  0
+BLOCK_RECORD
+  5
+B3
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+OUTVIS
+340
+0
+  0
+BLOCK_RECORD
+  5
+B4
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+OUTOFF
+340
+0
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  5
+18
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Model_Space
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Model_Space
+  1
+
+  0
+ENDBLK
+  5
+19
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+99
+330
+98
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Paper_Space
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Paper_Space
+  1
+
+  0
+ENDBLK
+  5
+9A
+330
+98
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+B5
+330
+B0
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+CELL
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+CELL
+  1
+
+  0
+LINE
+  5
+B6
+330
+B0
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+14.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+B7
+330
+B0
+100
+AcDbEntity
+  8
+VIS
+100
+AcDbLine
+ 10
+24.0
+ 20
+0.0
+ 30
+0.0
+ 11
+38.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+B8
+330
+B0
+100
+AcDbEntity
+  8
+OFF
+100
+AcDbLine
+ 10
+48.0
+ 20
+0.0
+ 30
+0.0
+ 11
+62.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+B9
+330
+B0
+100
+AcDbEntity
+  8
+FRZ
+100
+AcDbLine
+ 10
+72.0
+ 20
+0.0
+ 30
+0.0
+ 11
+86.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+BA
+330
+B0
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbLine
+ 10
+96.0
+ 20
+0.0
+ 30
+0.0
+ 11
+110.0
+ 21
+6.0
+ 31
+0.0
+  0
+ENDBLK
+  5
+BB
+330
+B0
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+BC
+330
+B1
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+CELLA
+ 70
+2
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+CELLA
+  1
+
+  0
+LINE
+  5
+BD
+330
+B1
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+14.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+BE
+330
+B1
+100
+AcDbEntity
+  8
+VIS
+100
+AcDbLine
+ 10
+24.0
+ 20
+0.0
+ 30
+0.0
+ 11
+38.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+BF
+330
+B1
+100
+AcDbEntity
+  8
+OFF
+100
+AcDbLine
+ 10
+48.0
+ 20
+0.0
+ 30
+0.0
+ 11
+62.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+C0
+330
+B1
+100
+AcDbEntity
+  8
+FRZ
+100
+AcDbLine
+ 10
+72.0
+ 20
+0.0
+ 30
+0.0
+ 11
+86.0
+ 21
+6.0
+ 31
+0.0
+  0
+LINE
+  5
+C1
+330
+B1
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbLine
+ 10
+96.0
+ 20
+0.0
+ 30
+0.0
+ 11
+110.0
+ 21
+6.0
+ 31
+0.0
+  0
+ATTDEF
+  5
+C2
+330
+B1
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+120.0
+ 20
+0.0
+ 30
+0.0
+ 40
+4.0
+  1
+A0
+100
+AcDbAttributeDefinition
+  3
+A0
+  2
+A0
+ 70
+0
+  0
+ATTDEF
+  5
+C3
+330
+B1
+100
+AcDbEntity
+  8
+VIS
+100
+AcDbText
+ 10
+144.0
+ 20
+0.0
+ 30
+0.0
+ 40
+4.0
+  1
+AV
+100
+AcDbAttributeDefinition
+  3
+AV
+  2
+AV
+ 70
+0
+  0
+ENDBLK
+  5
+C4
+330
+B1
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+C5
+330
+B2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+OUT0
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+OUT0
+  1
+
+  0
+INSERT
+  5
+C6
+330
+B2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockReference
+  2
+CELL
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+ENDBLK
+  5
+C7
+330
+B2
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+C8
+330
+B3
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+OUTVIS
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+OUTVIS
+  1
+
+  0
+INSERT
+  5
+C9
+330
+B3
+100
+AcDbEntity
+  8
+VIS
+100
+AcDbBlockReference
+  2
+CELL
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+ENDBLK
+  5
+CA
+330
+B3
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+CB
+330
+B4
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+OUTOFF
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+OUTOFF
+  1
+
+  0
+INSERT
+  5
+CC
+330
+B4
+100
+AcDbEntity
+  8
+OFF
+100
+AcDbBlockReference
+  2
+CELL
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  0
+ENDBLK
+  5
+CD
+330
+B4
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+VIEWPORT
+  5
+9C
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+VIEWPORTS
+100
+AcDbViewport
+ 10
+148.5
+ 20
+105.0
+ 30
+0.0
+ 40
+326.70000000000005
+ 41
+231.00000000000003
+ 68
+1
+ 69
+1
+ 12
+148.5
+ 22
+105.0
+ 13
+0.0
+ 23
+0.0
+ 14
+10.0
+ 24
+10.0
+ 15
+10.0
+ 25
+10.0
+ 16
+0.0
+ 26
+0.0
+ 36
+1.0
+ 17
+0.0
+ 27
+0.0
+ 37
+0.0
+ 42
+50.0
+ 43
+0.0
+ 44
+0.0
+ 45
+231.00000000000003
+ 50
+0.0
+ 51
+0.0
+ 72
+100
+ 90
+557088
+  1
+
+281
+0
+ 71
+0
+ 74
+0
+110
+0.0
+120
+0.0
+130
+0.0
+111
+1.0
+121
+0.0
+131
+0.0
+112
+0.0
+122
+1.0
+132
+0.0
+ 79
+0
+146
+0.0
+  0
+LINE
+  5
+CE
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbLine
+ 10
+10.0
+ 20
+10.0
+ 30
+0.0
+ 11
+287.0
+ 21
+10.0
+ 31
+0.0
+  0
+LINE
+  5
+CF
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbLine
+ 10
+287.0
+ 20
+10.0
+ 30
+0.0
+ 11
+287.0
+ 21
+200.0
+ 31
+0.0
+  0
+LINE
+  5
+D0
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbLine
+ 10
+287.0
+ 20
+200.0
+ 30
+0.0
+ 11
+10.0
+ 21
+200.0
+ 31
+0.0
+  0
+LINE
+  5
+D1
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbLine
+ 10
+10.0
+ 20
+200.0
+ 30
+0.0
+ 11
+10.0
+ 21
+10.0
+ 31
+0.0
+  0
+TEXT
+  5
+D2
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+192.0
+ 30
+0.0
+ 40
+5.0
+  1
+PlotLayers: layer 0 frozen
+100
+AcDbText
+  0
+TEXT
+  5
+D3
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+layer of the row / of the object:
+100
+AcDbText
+  0
+TEXT
+  5
+D4
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+85.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+0
+100
+AcDbText
+  0
+TEXT
+  5
+D5
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+109.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+VIS
+100
+AcDbText
+  0
+TEXT
+  5
+D6
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+133.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+OFF
+100
+AcDbText
+  0
+TEXT
+  5
+D7
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+157.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+FRZ
+100
+AcDbText
+  0
+TEXT
+  5
+D8
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+181.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+NOPLOT
+100
+AcDbText
+  0
+TEXT
+  5
+D9
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+205.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+ATT 0
+100
+AcDbText
+  0
+TEXT
+  5
+DA
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+229.0
+ 20
+181.0
+ 30
+0.0
+ 40
+3.0
+  1
+ATT VIS
+100
+AcDbText
+  0
+TEXT
+  5
+DB
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+166.0
+ 30
+0.0
+ 40
+3.0
+  1
+no block
+100
+AcDbText
+  0
+LINE
+  5
+DC
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbLine
+ 10
+85.0
+ 20
+165.0
+ 30
+0.0
+ 11
+99.0
+ 21
+171.0
+ 31
+0.0
+  0
+LINE
+  5
+DD
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbLine
+ 10
+109.0
+ 20
+165.0
+ 30
+0.0
+ 11
+123.0
+ 21
+171.0
+ 31
+0.0
+  0
+LINE
+  5
+DE
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+OFF
+100
+AcDbLine
+ 10
+133.0
+ 20
+165.0
+ 30
+0.0
+ 11
+147.0
+ 21
+171.0
+ 31
+0.0
+  0
+LINE
+  5
+DF
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRZ
+100
+AcDbLine
+ 10
+157.0
+ 20
+165.0
+ 30
+0.0
+ 11
+171.0
+ 21
+171.0
+ 31
+0.0
+  0
+LINE
+  5
+E0
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+NOPLOT
+100
+AcDbLine
+ 10
+181.0
+ 20
+165.0
+ 30
+0.0
+ 11
+195.0
+ 21
+171.0
+ 31
+0.0
+  0
+TEXT
+  5
+E1
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+155.0
+ 30
+0.0
+ 40
+3.0
+  1
+INSERT on 0
+100
+AcDbText
+  0
+INSERT
+  5
+E2
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbBlockReference
+ 66
+1
+  2
+CELLA
+ 10
+85.0
+ 20
+154.0
+ 30
+0.0
+  0
+ATTRIB
+  5
+E3
+330
+E2
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbText
+ 10
+205.0
+ 20
+154.0
+ 30
+0.0
+ 40
+4.0
+  1
+A0
+100
+AcDbAttribute
+  2
+A0
+ 70
+0
+  0
+ATTRIB
+  5
+E4
+330
+E2
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbText
+ 10
+229.0
+ 20
+154.0
+ 30
+0.0
+ 40
+4.0
+  1
+AV
+100
+AcDbAttribute
+  2
+AV
+ 70
+0
+  0
+SEQEND
+  5
+E5
+330
+E2
+100
+AcDbEntity
+ 67
+1
+  8
+0
+  0
+TEXT
+  5
+E6
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+144.0
+ 30
+0.0
+ 40
+3.0
+  1
+INSERT on VIS
+100
+AcDbText
+  0
+INSERT
+  5
+E7
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbBlockReference
+ 66
+1
+  2
+CELLA
+ 10
+85.0
+ 20
+143.0
+ 30
+0.0
+  0
+ATTRIB
+  5
+E8
+330
+E7
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbText
+ 10
+205.0
+ 20
+143.0
+ 30
+0.0
+ 40
+4.0
+  1
+A0
+100
+AcDbAttribute
+  2
+A0
+ 70
+0
+  0
+ATTRIB
+  5
+E9
+330
+E7
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbText
+ 10
+229.0
+ 20
+143.0
+ 30
+0.0
+ 40
+4.0
+  1
+AV
+100
+AcDbAttribute
+  2
+AV
+ 70
+0
+  0
+SEQEND
+  5
+EA
+330
+E7
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+  0
+TEXT
+  5
+EB
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+133.0
+ 30
+0.0
+ 40
+3.0
+  1
+INSERT on OFF
+100
+AcDbText
+  0
+INSERT
+  5
+EC
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+OFF
+100
+AcDbBlockReference
+ 66
+1
+  2
+CELLA
+ 10
+85.0
+ 20
+132.0
+ 30
+0.0
+  0
+ATTRIB
+  5
+ED
+330
+EC
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbText
+ 10
+205.0
+ 20
+132.0
+ 30
+0.0
+ 40
+4.0
+  1
+A0
+100
+AcDbAttribute
+  2
+A0
+ 70
+0
+  0
+ATTRIB
+  5
+EE
+330
+EC
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbText
+ 10
+229.0
+ 20
+132.0
+ 30
+0.0
+ 40
+4.0
+  1
+AV
+100
+AcDbAttribute
+  2
+AV
+ 70
+0
+  0
+SEQEND
+  5
+EF
+330
+EC
+100
+AcDbEntity
+ 67
+1
+  8
+OFF
+  0
+TEXT
+  5
+F0
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+122.0
+ 30
+0.0
+ 40
+3.0
+  1
+INSERT on FRZ
+100
+AcDbText
+  0
+INSERT
+  5
+F1
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRZ
+100
+AcDbBlockReference
+ 66
+1
+  2
+CELLA
+ 10
+85.0
+ 20
+121.0
+ 30
+0.0
+  0
+ATTRIB
+  5
+F2
+330
+F1
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbText
+ 10
+205.0
+ 20
+121.0
+ 30
+0.0
+ 40
+4.0
+  1
+A0
+100
+AcDbAttribute
+  2
+A0
+ 70
+0
+  0
+ATTRIB
+  5
+F3
+330
+F1
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbText
+ 10
+229.0
+ 20
+121.0
+ 30
+0.0
+ 40
+4.0
+  1
+AV
+100
+AcDbAttribute
+  2
+AV
+ 70
+0
+  0
+SEQEND
+  5
+F4
+330
+F1
+100
+AcDbEntity
+ 67
+1
+  8
+FRZ
+  0
+TEXT
+  5
+F5
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+111.0
+ 30
+0.0
+ 40
+3.0
+  1
+INSERT on NOPLOT
+100
+AcDbText
+  0
+INSERT
+  5
+F6
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+NOPLOT
+100
+AcDbBlockReference
+ 66
+1
+  2
+CELLA
+ 10
+85.0
+ 20
+110.0
+ 30
+0.0
+  0
+ATTRIB
+  5
+F7
+330
+F6
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbText
+ 10
+205.0
+ 20
+110.0
+ 30
+0.0
+ 40
+4.0
+  1
+A0
+100
+AcDbAttribute
+  2
+A0
+ 70
+0
+  0
+ATTRIB
+  5
+F8
+330
+F6
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbText
+ 10
+229.0
+ 20
+110.0
+ 30
+0.0
+ 40
+4.0
+  1
+AV
+100
+AcDbAttribute
+  2
+AV
+ 70
+0
+  0
+SEQEND
+  5
+F9
+330
+F6
+100
+AcDbEntity
+ 67
+1
+  8
+NOPLOT
+  0
+TEXT
+  5
+FA
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+100.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: 0 in VIS
+100
+AcDbText
+  0
+INSERT
+  5
+FB
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbBlockReference
+  2
+OUT0
+ 10
+85.0
+ 20
+99.0
+ 30
+0.0
+  0
+TEXT
+  5
+FC
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+89.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: 0 in OFF
+100
+AcDbText
+  0
+INSERT
+  5
+FD
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+OFF
+100
+AcDbBlockReference
+  2
+OUT0
+ 10
+85.0
+ 20
+88.0
+ 30
+0.0
+  0
+TEXT
+  5
+FE
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+78.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: 0 in FRZ
+100
+AcDbText
+  0
+INSERT
+  5
+FF
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRZ
+100
+AcDbBlockReference
+  2
+OUT0
+ 10
+85.0
+ 20
+77.0
+ 30
+0.0
+  0
+TEXT
+  5
+100
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+67.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: VIS in OFF
+100
+AcDbText
+  0
+INSERT
+  5
+101
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+OFF
+100
+AcDbBlockReference
+  2
+OUTVIS
+ 10
+85.0
+ 20
+66.0
+ 30
+0.0
+  0
+TEXT
+  5
+102
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+56.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: VIS in FRZ
+100
+AcDbText
+  0
+INSERT
+  5
+103
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRZ
+100
+AcDbBlockReference
+  2
+OUTVIS
+ 10
+85.0
+ 20
+55.0
+ 30
+0.0
+  0
+TEXT
+  5
+104
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+45.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: OFF in VIS
+100
+AcDbText
+  0
+INSERT
+  5
+105
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+VIS
+100
+AcDbBlockReference
+  2
+OUTOFF
+ 10
+85.0
+ 20
+44.0
+ 30
+0.0
+  0
+TEXT
+  5
+106
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+FRAME
+100
+AcDbText
+ 10
+15.0
+ 20
+34.0
+ 30
+0.0
+ 40
+3.0
+  1
+nested: OFF in 0
+100
+AcDbText
+  0
+INSERT
+  5
+107
+330
+98
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbBlockReference
+  2
+OUTOFF
+ 10
+85.0
+ 20
+33.0
+ 30
+0.0
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+A
+330
+0
+100
+AcDbDictionary
+281
+1
+  0
+ENDSEC
+  0
+EOF
