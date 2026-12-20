@@ -2237,6 +2237,15 @@ DWG_OBJECT_END
   SUBCLASS (AcDbAssocActionBody)    \
   FIELD_BL (aab_version, 90)
 
+// The AcDbAssocParamBasedActionBody subclass exists only before r2013b.
+// in_dxf reads it by its marker from any DXF version, so free it whenever
+// present (GH #1736).
+#ifdef IS_FREE
+#  define PRE_PARAMBASED
+#else
+#  define PRE_PARAMBASED PRE (R_2013b)
+#endif
+
 // embedded struct, not inlined
 #define AcDbAssocParamBasedActionBody_fields(pab)           \
   AcDbAssocParamBasedActionBody_fields_dep (pab, 1)
@@ -2244,7 +2253,7 @@ DWG_OBJECT_END
 // the surface action bodies have no l5 and assocdep without values, as the
 // ODA DXF of ASSOCPLANESURFACEACTIONBODY and the DWG of AutoCAD
 #define AcDbAssocParamBasedActionBody_fields_dep(pab, has_dep) \
-  PRE (R_2013b) {                                           \
+  PRE_PARAMBASED {                                          \
     SUBCLASS (AcDbAssocParamBasedActionBody);               \
     SUB_FIELD_BL (pab,version, 90);                         \
     SUB_FIELD_BL (pab,minor, 90);                           \
