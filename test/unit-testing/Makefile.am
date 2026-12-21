@@ -380,6 +380,7 @@ testobjects += \
 	geopositionmarker \
 	blockpropertiestable \
 	blockpropertiestablegrip \
+	annotscaleobjectcontextdata \
 	mpolygon \
 	assocviewrepactionbody \
 	detailboundary \
@@ -1151,7 +1152,6 @@ testdebug = \
 	acsh_revolve_class \
 	acsh_subent_material_class \
 	acsh_sweep_class \
-	annotscaleobjectcontextdata \
 	arcalignedtext \
 	assocarraymodifyactionbody \
 	assocedgechamferactionbody \

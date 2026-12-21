@@ -6400,7 +6400,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 1557 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5606,      "ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANNOTSCALEOBJECTCONTEXTDATA,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5606,      "ACDB_ANNOTSCALEOBJECTCONTEXTDATA_CLASS",  DWG_TYPE_ANNOTSCALEOBJECTCONTEXTDATA,	0,	UNSTABLE},
 #line 736 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5607,            "AECC_ASSOC_DEPENDENCY",             DWG_TYPE_AECC_ASSOC_DEPENDENCY,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},

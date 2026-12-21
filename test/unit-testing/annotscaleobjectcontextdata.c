@@ -1,5 +1,4 @@
-// TODO DEBUGGING
-// needed at all? or just a subclass?
+// UNSTABLE
 #define DWG_TYPE DWG_TYPE_ANNOTSCALEOBJECTCONTEXTDATA
 #include "tests_common.c"
 
