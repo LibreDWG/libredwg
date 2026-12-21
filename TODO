@@ -1,11 +1,13 @@
 * add API for dynblocks, after the patent expired (May 2027)
 * ACIS wireframe: the isolines of B-spline faces (wire type 4, with the
-  curves in an extra SAB), and the isoline counts of trimmed faces of
-  older ASM versions (2009-2018), which differ from ASM 223.
+  curves in an extra SAB). The isoline spacing of partial faces of the
+  older ASM versions (2009-2018) is only partly matched: 3958 of 5096
+  AutoCAD wires of the test DWGs.
 * Debugging only, with configure --enable-debug (fields spec'ed but
-  broken/untested):
+  broken/untested), 24 classes:
   SUNSTUDY (DXF in/out tested, no DWG sample to check its fields)
-  ANNOTSCALEOBJECTCONTEXTDATA CONTEXTDATAMANAGER ...
+  GEOMAPIMAGE CONTEXTDATAMANAGER CSACDOCUMENTOPTIONS TVDEVICEPROPERTIES
+  VIEWREP, the ASSOC*ACTIONBODY, SMARTCENTER* and *PERSSUBENTID* classes.
   Most have no test coverage, besides CSACDOCUMENTOPTIONS.
 * Unhandled (i.e. passed through, no DXF and fields):
   ACDSRECORD ACDSSCHEMA NPOCOLLECTION
