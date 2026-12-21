@@ -42,6 +42,14 @@
 #  define WARN_UNHANDLED_CLASS
 #endif
 
+/* decode keeps the dxfname of the DWG class: AutoCAD writes other names
+   (MAPIAMMOUDLE, ACMSURFSTANDARDANSI, ...) than ODA/BricsCAD
+   (MAPIAMMODULE, ACMSURFTEXTSTANDARDANSI, ...) for the same cppname.
+   free and the JSON importer compare the object's dxfname to its class. */
+#define CLASS_DXFNAME(action, _dxfname)                                       \
+  ((strEQc (_XSTR (action), "decode") && klass->dxfname)                     \
+       ? klass->dxfname                                                       \
+       : (char *)#_dxfname)
 /* The class must name the object's own type: the action reads obj by
    the struct of the class's type, while importers and the add API
    allocate it by the object's name. decode sets the type right before. */
@@ -101,7 +109,7 @@
           WARN_UNHANDLED_CLASS; \
           if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
             obj->name = (char*) #_name; \
-            obj->dxfname = (char*) #_dxfname; \
+            obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
             obj->klass = klass; \
           } \
           UNHANDLED_CLASS_RETURN; \
@@ -109,7 +117,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -200,7 +208,7 @@
     { \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -212,7 +220,7 @@
     { \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -224,7 +232,7 @@
     { \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -237,7 +245,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -250,7 +258,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -264,7 +272,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -277,7 +285,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -290,7 +298,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -303,7 +311,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -317,7 +325,7 @@
       WARN_UNSTABLE_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->fixedtype = DWG_TYPE_##_name; \
         obj->klass = klass; \
       } \
@@ -330,7 +338,7 @@
       WARN_UNHANDLED_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->klass = klass; \
       } \
       UNHANDLED_CLASS_RETURN; \
@@ -341,7 +349,7 @@
       WARN_UNHANDLED_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_dxfname; \
+        obj->dxfname = CLASS_DXFNAME (action, _dxfname); \
         obj->klass = klass; \
       } \
       UNHANDLED_CLASS_RETURN; \
@@ -352,7 +360,7 @@
       WARN_UNHANDLED_CLASS; \
       if (strEQc (_XSTR(action), "decode") || !memcmp (_XSTR(action), "in", 2)) { \
         obj->name = (char*) #_name; \
-        obj->dxfname = (char*) #_name; \
+        obj->dxfname = CLASS_DXFNAME (action, _name); \
         obj->klass = klass; \
       } \
       UNHANDLED_CLASS_RETURN; \

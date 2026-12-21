@@ -4574,6 +4574,13 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 }
               else
                 {
+                  // The class may carry our name as dxfname: ODA/BricsCAD
+                  // write MAPIAMMODULE, AutoCAD MAPIAMMOUDLE
+                  if (obj->type >= 500 && obj->type - 500 < dwg->num_classes
+                      && dwg->dwg_class[obj->type - 500].dxfname
+                      && json_same_dxfname (
+                          dwg->dwg_class[obj->type - 500].dxfname, name))
+                    dxfname = dwg->dwg_class[obj->type - 500].dxfname;
                   if (obj->dxfname && strNE (obj->dxfname, dxfname))
                     {
                       if (memBEGINc (dxfname, "UNKNOWN_") || !saw_dxfname)
