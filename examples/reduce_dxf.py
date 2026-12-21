@@ -11,6 +11,9 @@ PARTIAL_VIEWING_INDEX. Kept are:
   - the CLASSES of the kept records, a proxy's 91 renumbered to match,
   - the BLOCK_RECORD and LAYER TABLES, with a dimension also DIMSTYLE,
     STYLE and LTYPE, with an embedded MTEXT also STYLE,
+  - the BLOCKS the kept INSERTs and DIMENSIONs draw, also nested, and the
+    ones the kept TABLES refer to, as the arrows of a DIMSTYLE. Then only
+    their BLOCK_RECORDs are kept,
   - the ENTITIES and OBJECTS the targets reach by their 330, 340, 350 and
     360 handles,
   - the NOD with only the keys of kept objects.
@@ -97,6 +100,47 @@ if any(("100", "AcDbDimension") in byh[h] for h in need):
 if any(("101", "Embedded Object") in byh[h] for h in need):
     tables.add("STYLE")
 
+# The BLOCKS the kept INSERTs and DIMENSIONs draw, also nested, and the
+# ones the kept TABLES refer to by the handle of their BLOCK_RECORD.
+blocks, brecs, table = {}, {}, None
+for r in sections["BLOCKS"][1] if "BLOCKS" in sections else []:
+    if r[0][1] == "BLOCK":
+        cur = blocks.setdefault(get(r, "2"), [])
+    cur.append(r)
+refs = set()
+for r in sections["TABLES"][1]:
+    if r[0][1] == "TABLE":
+        table = get(r, "2")
+    elif r[0][1] == "BLOCK_RECORD":
+        brecs[get(r, "5")] = get(r, "2")
+    elif table in tables:
+        refs |= {v for c, v in r if c.isdigit() and 340 <= int(c) <= 349}
+todo = [byh[h] for h in need]
+todo += [blocks[brecs[h]][0] for h in refs if brecs.get(h) in blocks]
+used = set()
+while todo:
+    r = todo.pop()
+    b = get(r, "2")
+    if r[0][1] in ("INSERT", "DIMENSION", "BLOCK") and b in blocks and b not in used:
+        used.add(b)
+        todo += blocks[b]
+if used:
+    used |= {b for b in blocks if b.upper() in ("*MODEL_SPACE", "*PAPER_SPACE")}
+
+
+def block_records(tab):
+    """The BLOCK_RECORD table of the kept BLOCKS, with its count"""
+    recs = []
+    for p in tab:
+        if p[0] == "0":
+            recs.append([])
+        recs[-1].append(p)
+    recs = [r for r in recs if r[0][1] != "BLOCK_RECORD" or get(r, "2") in used]
+    k = recs[0].index(("70", get(recs[0], "70")))
+    recs[0][k] = ("70", str(len(recs) - 2))
+    return [p for r in recs for p in r]
+
+
 out = [("0", "SECTION"), ("2", "HEADER")]
 hb = sections["HEADER"][0]
 for k, (c, v) in enumerate(hb):
@@ -111,9 +155,14 @@ while k < len(tb):
         k += 1
         continue
     j = tb.index(("0", "ENDTAB"), k)
-    if tb[k + 1][1] in tables:
+    if tb[k + 1][1] == "BLOCK_RECORD" and used:
+        out += block_records(tb[k : j + 1])
+    elif tb[k + 1][1] in tables:
         out += tb[k : j + 1]
     k = j + 1
+if used:
+    out += [("0", "ENDSEC"), ("0", "SECTION"), ("2", "BLOCKS")]
+    out += [p for b in blocks if b in used for r in blocks[b] for p in r]
 out += [("0", "ENDSEC"), ("0", "SECTION"), ("2", "ENTITIES")]
 out += [p for r in ents if get(r, "5") in need for p in r]
 out += [("0", "ENDSEC"), ("0", "SECTION"), ("2", "OBJECTS")]
