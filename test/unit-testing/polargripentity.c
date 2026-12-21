@@ -2,17 +2,15 @@
 #define DWG_TYPE DWG_TYPE_POLARGRIPENTITY
 #include "tests_common.c"
 
-// An empty block editor shell: no subclass fields, only a few trailing bits.
+// OdDbBlockGripEntity: the grip element and the default position flag.
 void
 api_process (dwg_object *obj)
 {
+  BITCODE_B default_position;
+  BITCODE_H element;
+
   dwg_ent_polargripentity *_obj = dwg_object_to_POLARGRIPENTITY (obj);
 
-  if (!_obj)
-    fail ("dwg_object_to_POLARGRIPENTITY");
-  else if (obj->num_unknown_bits > 32)
-    fail ("POLARGRIPENTITY num_unknown_bits: %u",
-          (unsigned)obj->num_unknown_bits);
-  else
-    pass ();
+  CHK_ENTITY_TYPE (_obj, POLARGRIPENTITY, default_position, B);
+  CHK_ENTITY_H (_obj, POLARGRIPENTITY, element);
 }

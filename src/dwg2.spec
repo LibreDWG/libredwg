@@ -6767,97 +6767,92 @@ DWG_OBJECT_END
 
 #endif /* DEBUG_CLASSES || IS_FREE */
 
-// Block editor parameter and grip entities. In the checked r2018 samples these
-// are empty shells with no subclass fields, only 11-12 trailing bits.
+// Block editor parameter and grip entities (OdDbBlockElementEntity).
+// DWG only: the AcDbBlock*Parameter or *Grip element as soft pointer, grips
+// add a B. No DXF subclass group, ODA and BricsCAD write only AcDbEntity.
+#define AcDbBlockElementEntity_fields                                        \
+  COMMON_ENTITY_HANDLE_DATA;                                                 \
+  FIELD_HANDLE (element, 4, 0)
+
+// grip is at the default position of its parameter. ODA default 1
+#define AcDbBlockGripEntity_fields                                           \
+  FIELD_B (default_position, 0)
+
 DWG_ENTITY (ALIGNMENTPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockAlignmentParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (BASEPOINTPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockBasepointParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (FLIPPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockFlipParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (LINEARPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockLinearParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (POINTPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockPointParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (ROTATIONPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockRotationParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (VISIBILITYPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockVisibilityParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (FLIPGRIPENTITY)
   HANDLE_UNKNOWN_BITS;
-  //BLOCKGRIP_fields
-  SUBCLASS (AcDbBlockFlipGripEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockGripEntity_fields;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 // ASME_PIPE_BLOCK, Civil_Slope_Marker_Imperial, Odkaz_sour_YX_situace
 DWG_ENTITY (LINEARGRIPENTITY)
   HANDLE_UNKNOWN_BITS;
-  //BLOCKGRIP_fields
-  SUBCLASS (AcDbBlockLinearGripEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockGripEntity_fields;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (POLARGRIPENTITY)
   HANDLE_UNKNOWN_BITS;
-  //BLOCKGRIP_fields
-  SUBCLASS (AcDbBlockPolarGripEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockGripEntity_fields;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (ROTATIONGRIPENTITY)
   HANDLE_UNKNOWN_BITS;
-  //BLOCKGRIP_fields
-  SUBCLASS (AcDbBlockRotationGripEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockGripEntity_fields;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (VISIBILITYGRIPENTITY)
   HANDLE_UNKNOWN_BITS;
-  //BLOCKGRIP_fields
-  SUBCLASS (AcDbBlockVisibilityGripEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockGripEntity_fields;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (XYGRIPENTITY)
   HANDLE_UNKNOWN_BITS;
-  //BLOCKGRIP_fields
-  SUBCLASS (AcDbBlockXYGripEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockGripEntity_fields;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 DWG_ENTITY (XYPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockXYParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
+  AcDbBlockElementEntity_fields;
 DWG_ENTITY_END
 
 // r2000+ expresstools. Remote Text. Checked with RText.arx and ODA r2000-r2018

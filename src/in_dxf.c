@@ -18870,6 +18870,14 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
         LOG_TRACE ("%s.extrusion = (0,0,1) (default)\n", obj->name);
         pt.z = 0.0;
       }
+    // *GRIPENTITY, DWG only
+    if (dwg_dynapi_entity_field (obj->name, "default_position"))
+      {
+        BITCODE_B default_position = 1;
+        dwg_dynapi_entity_set_value (_obj, obj->name, "default_position",
+                                     &default_position, 0);
+        LOG_TRACE ("%s.default_position = 1 (default)\n", obj->name);
+      }
   }
   // more DXF defaults
   if (obj->fixedtype == DWG_TYPE_SPLINE)

@@ -5332,6 +5332,8 @@ Dwg_AECDbZone
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -5927,6 +5929,8 @@ H
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -6759,6 +6763,10 @@ BD*,	DXF 40
 
 @item parent
 struct _dwg_object_entity*
+@item default_position
+B
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -6772,6 +6780,8 @@ struct _dwg_object_entity*
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -7406,6 +7416,10 @@ BE,	DXF 210
 
 @item parent
 struct _dwg_object_entity*
+@item default_position
+B
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -7419,6 +7433,8 @@ struct _dwg_object_entity*
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -8391,6 +8407,8 @@ Dwg_POINTCLOUDEX_Croppings*
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -8404,6 +8422,10 @@ struct _dwg_object_entity*
 
 @item parent
 struct _dwg_object_entity*
+@item default_position
+B
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -8755,6 +8777,10 @@ B,	DXF 291
 
 @item parent
 struct _dwg_object_entity*
+@item default_position
+B
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -8768,6 +8794,8 @@ struct _dwg_object_entity*
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -9835,6 +9863,10 @@ BL,	DXF 90
 
 @item parent
 struct _dwg_object_entity*
+@item default_position
+B
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -9848,6 +9880,8 @@ struct _dwg_object_entity*
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -9914,6 +9948,10 @@ H,	DXF 360
 
 @item parent
 struct _dwg_object_entity*
+@item default_position
+B
+@item element
+H
 
 @end vtable
 @end indentedblock
@@ -9927,6 +9965,8 @@ struct _dwg_object_entity*
 
 @item parent
 struct _dwg_object_entity*
+@item element
+H
 
 @end vtable
 @end indentedblock

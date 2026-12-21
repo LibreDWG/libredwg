@@ -6736,6 +6736,14 @@ static int test_ALIGNMENTPARAMETERENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (alignmentparameterentity, "ALIGNMENTPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &alignmentparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ALIGNMENTPARAMETERENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (alignmentparameterentity, "ALIGNMENTPARAMETERENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &alignmentparameterentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -8964,6 +8972,14 @@ static int test_BASEPOINTPARAMETERENTITY (const Dwg_Object *obj)
       fail ("NULL BASEPOINTPARAMETERENTITY");
       return 1;
     }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (basepointparameterentity, "BASEPOINTPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &basepointparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("BASEPOINTPARAMETERENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (basepointparameterentity, "BASEPOINTPARAMETERENTITY", "parent", &parent, NULL)
@@ -12920,6 +12936,29 @@ static int test_FLIPGRIPENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_B default_position;
+    if (dwg_dynapi_entity_value (flipgripentity, "FLIPGRIPENTITY", "default_position", &default_position, NULL)
+        && default_position == flipgripentity->default_position)
+      pass ();
+    else
+      fail ("FLIPGRIPENTITY.default_position [B] " FORMAT_B " != " FORMAT_B "", flipgripentity->default_position, default_position);
+    default_position++;
+    if (dwg_dynapi_entity_set_value (flipgripentity, "FLIPGRIPENTITY", "default_position", &default_position, 0)
+        && default_position == flipgripentity->default_position)
+      pass ();
+    else
+      fail ("FLIPGRIPENTITY.default_position [B] set+1 " FORMAT_B " != " FORMAT_B "", flipgripentity->default_position, default_position);
+    flipgripentity->default_position--;
+  }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (flipgripentity, "FLIPGRIPENTITY", "element", &element, NULL)
+        && !memcmp (&element, &flipgripentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("FLIPGRIPENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (flipgripentity, "FLIPGRIPENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &flipgripentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -12945,6 +12984,14 @@ static int test_FLIPPARAMETERENTITY (const Dwg_Object *obj)
       fail ("NULL FLIPPARAMETERENTITY");
       return 1;
     }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (flipparameterentity, "FLIPPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &flipparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("FLIPPARAMETERENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (flipparameterentity, "FLIPPARAMETERENTITY", "parent", &parent, NULL)
@@ -16588,6 +16635,29 @@ static int test_LINEARGRIPENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_B default_position;
+    if (dwg_dynapi_entity_value (lineargripentity, "LINEARGRIPENTITY", "default_position", &default_position, NULL)
+        && default_position == lineargripentity->default_position)
+      pass ();
+    else
+      fail ("LINEARGRIPENTITY.default_position [B] " FORMAT_B " != " FORMAT_B "", lineargripentity->default_position, default_position);
+    default_position++;
+    if (dwg_dynapi_entity_set_value (lineargripentity, "LINEARGRIPENTITY", "default_position", &default_position, 0)
+        && default_position == lineargripentity->default_position)
+      pass ();
+    else
+      fail ("LINEARGRIPENTITY.default_position [B] set+1 " FORMAT_B " != " FORMAT_B "", lineargripentity->default_position, default_position);
+    lineargripentity->default_position--;
+  }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (lineargripentity, "LINEARGRIPENTITY", "element", &element, NULL)
+        && !memcmp (&element, &lineargripentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("LINEARGRIPENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (lineargripentity, "LINEARGRIPENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &lineargripentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -16613,6 +16683,14 @@ static int test_LINEARPARAMETERENTITY (const Dwg_Object *obj)
       fail ("NULL LINEARPARAMETERENTITY");
       return 1;
     }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (linearparameterentity, "LINEARPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &linearparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("LINEARPARAMETERENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (linearparameterentity, "LINEARPARAMETERENTITY", "parent", &parent, NULL)
@@ -21813,6 +21891,14 @@ static int test_POINTPARAMETERENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (pointparameterentity, "POINTPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &pointparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("POINTPARAMETERENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (pointparameterentity, "POINTPARAMETERENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &pointparameterentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -21838,6 +21924,29 @@ static int test_POLARGRIPENTITY (const Dwg_Object *obj)
       fail ("NULL POLARGRIPENTITY");
       return 1;
     }
+  {
+    BITCODE_B default_position;
+    if (dwg_dynapi_entity_value (polargripentity, "POLARGRIPENTITY", "default_position", &default_position, NULL)
+        && default_position == polargripentity->default_position)
+      pass ();
+    else
+      fail ("POLARGRIPENTITY.default_position [B] " FORMAT_B " != " FORMAT_B "", polargripentity->default_position, default_position);
+    default_position++;
+    if (dwg_dynapi_entity_set_value (polargripentity, "POLARGRIPENTITY", "default_position", &default_position, 0)
+        && default_position == polargripentity->default_position)
+      pass ();
+    else
+      fail ("POLARGRIPENTITY.default_position [B] set+1 " FORMAT_B " != " FORMAT_B "", polargripentity->default_position, default_position);
+    polargripentity->default_position--;
+  }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (polargripentity, "POLARGRIPENTITY", "element", &element, NULL)
+        && !memcmp (&element, &polargripentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("POLARGRIPENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (polargripentity, "POLARGRIPENTITY", "parent", &parent, NULL)
@@ -23536,6 +23645,29 @@ static int test_ROTATIONGRIPENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_B default_position;
+    if (dwg_dynapi_entity_value (rotationgripentity, "ROTATIONGRIPENTITY", "default_position", &default_position, NULL)
+        && default_position == rotationgripentity->default_position)
+      pass ();
+    else
+      fail ("ROTATIONGRIPENTITY.default_position [B] " FORMAT_B " != " FORMAT_B "", rotationgripentity->default_position, default_position);
+    default_position++;
+    if (dwg_dynapi_entity_set_value (rotationgripentity, "ROTATIONGRIPENTITY", "default_position", &default_position, 0)
+        && default_position == rotationgripentity->default_position)
+      pass ();
+    else
+      fail ("ROTATIONGRIPENTITY.default_position [B] set+1 " FORMAT_B " != " FORMAT_B "", rotationgripentity->default_position, default_position);
+    rotationgripentity->default_position--;
+  }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (rotationgripentity, "ROTATIONGRIPENTITY", "element", &element, NULL)
+        && !memcmp (&element, &rotationgripentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ROTATIONGRIPENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (rotationgripentity, "ROTATIONGRIPENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &rotationgripentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -23561,6 +23693,14 @@ static int test_ROTATIONPARAMETERENTITY (const Dwg_Object *obj)
       fail ("NULL ROTATIONPARAMETERENTITY");
       return 1;
     }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (rotationparameterentity, "ROTATIONPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &rotationparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("ROTATIONPARAMETERENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (rotationparameterentity, "ROTATIONPARAMETERENTITY", "parent", &parent, NULL)
@@ -28909,6 +29049,29 @@ static int test_VISIBILITYGRIPENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_B default_position;
+    if (dwg_dynapi_entity_value (visibilitygripentity, "VISIBILITYGRIPENTITY", "default_position", &default_position, NULL)
+        && default_position == visibilitygripentity->default_position)
+      pass ();
+    else
+      fail ("VISIBILITYGRIPENTITY.default_position [B] " FORMAT_B " != " FORMAT_B "", visibilitygripentity->default_position, default_position);
+    default_position++;
+    if (dwg_dynapi_entity_set_value (visibilitygripentity, "VISIBILITYGRIPENTITY", "default_position", &default_position, 0)
+        && default_position == visibilitygripentity->default_position)
+      pass ();
+    else
+      fail ("VISIBILITYGRIPENTITY.default_position [B] set+1 " FORMAT_B " != " FORMAT_B "", visibilitygripentity->default_position, default_position);
+    visibilitygripentity->default_position--;
+  }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (visibilitygripentity, "VISIBILITYGRIPENTITY", "element", &element, NULL)
+        && !memcmp (&element, &visibilitygripentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("VISIBILITYGRIPENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (visibilitygripentity, "VISIBILITYGRIPENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &visibilitygripentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -28934,6 +29097,14 @@ static int test_VISIBILITYPARAMETERENTITY (const Dwg_Object *obj)
       fail ("NULL VISIBILITYPARAMETERENTITY");
       return 1;
     }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (visibilityparameterentity, "VISIBILITYPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &visibilityparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("VISIBILITYPARAMETERENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (visibilityparameterentity, "VISIBILITYPARAMETERENTITY", "parent", &parent, NULL)
@@ -29198,6 +29369,29 @@ static int test_XYGRIPENTITY (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_B default_position;
+    if (dwg_dynapi_entity_value (xygripentity, "XYGRIPENTITY", "default_position", &default_position, NULL)
+        && default_position == xygripentity->default_position)
+      pass ();
+    else
+      fail ("XYGRIPENTITY.default_position [B] " FORMAT_B " != " FORMAT_B "", xygripentity->default_position, default_position);
+    default_position++;
+    if (dwg_dynapi_entity_set_value (xygripentity, "XYGRIPENTITY", "default_position", &default_position, 0)
+        && default_position == xygripentity->default_position)
+      pass ();
+    else
+      fail ("XYGRIPENTITY.default_position [B] set+1 " FORMAT_B " != " FORMAT_B "", xygripentity->default_position, default_position);
+    xygripentity->default_position--;
+  }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (xygripentity, "XYGRIPENTITY", "element", &element, NULL)
+        && !memcmp (&element, &xygripentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("XYGRIPENTITY.element [H]");
+  }
+  {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (xygripentity, "XYGRIPENTITY", "parent", &parent, NULL)
         && !memcmp (&parent, &xygripentity->parent, sizeof (struct _dwg_object_entity*)))
@@ -29223,6 +29417,14 @@ static int test_XYPARAMETERENTITY (const Dwg_Object *obj)
       fail ("NULL XYPARAMETERENTITY");
       return 1;
     }
+  {
+    BITCODE_H element;
+    if (dwg_dynapi_entity_value (xyparameterentity, "XYPARAMETERENTITY", "element", &element, NULL)
+        && !memcmp (&element, &xyparameterentity->element, sizeof (BITCODE_H)))
+        pass ();
+    else
+        fail ("XYPARAMETERENTITY.element [H]");
+  }
   {
     struct _dwg_object_entity* parent;
     if (dwg_dynapi_entity_value (xyparameterentity, "XYPARAMETERENTITY", "parent", &parent, NULL)

@@ -10756,91 +10756,91 @@ typedef struct _dwg_object_BREAKPOINTREF
 typedef struct _dwg_entity_FLIPGRIPENTITY
 {
   struct _dwg_object_entity *parent;
-  //BLOCKGRIP_fields;
-  // ??
+  BITCODE_B default_position; /*!< DXF 0, grip at its default position */
+  BITCODE_H element;          /*!< DXF 0, the BLOCK*GRIP */
 } Dwg_Entity_FLIPGRIPENTITY;
 
 typedef struct _dwg_entity_LINEARGRIPENTITY
 {
   struct _dwg_object_entity *parent;
-  //BLOCKGRIP_fields;
-  // ??
+  BITCODE_B default_position; /*!< DXF 0, grip at its default position */
+  BITCODE_H element;          /*!< DXF 0, the BLOCK*GRIP */
 } Dwg_Entity_LINEARGRIPENTITY;
 
 typedef struct _dwg_entity_POLARGRIPENTITY
 {
   struct _dwg_object_entity *parent;
-  //BLOCKGRIP_fields;
-  // ??
+  BITCODE_B default_position; /*!< DXF 0, grip at its default position */
+  BITCODE_H element;          /*!< DXF 0, the BLOCK*GRIP */
 } Dwg_Entity_POLARGRIPENTITY;
 
 typedef struct _dwg_entity_ROTATIONGRIPENTITY
 {
   struct _dwg_object_entity *parent;
-  //BLOCKGRIP_fields;
-  // ??
+  BITCODE_B default_position; /*!< DXF 0, grip at its default position */
+  BITCODE_H element;          /*!< DXF 0, the BLOCK*GRIP */
 } Dwg_Entity_ROTATIONGRIPENTITY;
 
 typedef struct _dwg_entity_VISIBILITYGRIPENTITY
 {
   struct _dwg_object_entity *parent;
-  //BLOCKGRIP_fields;
-  // ??
+  BITCODE_B default_position; /*!< DXF 0, grip at its default position */
+  BITCODE_H element;          /*!< DXF 0, the BLOCK*GRIP */
 } Dwg_Entity_VISIBILITYGRIPENTITY;
 
 typedef struct _dwg_entity_XYGRIPENTITY
 {
   struct _dwg_object_entity *parent;
-  //BLOCKGRIP_fields;
-  // ??
+  BITCODE_B default_position; /*!< DXF 0, grip at its default position */
+  BITCODE_H element;          /*!< DXF 0, the BLOCK*GRIP */
 } Dwg_Entity_XYGRIPENTITY;
 
 typedef struct _dwg_entity_ALIGNMENTPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_ALIGNMENTPARAMETERENTITY;
 
 typedef struct _dwg_entity_BASEPOINTPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_BASEPOINTPARAMETERENTITY;
 
 typedef struct _dwg_entity_FLIPPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_FLIPPARAMETERENTITY;
 
 typedef struct _dwg_entity_LINEARPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_LINEARPARAMETERENTITY;
 
 typedef struct _dwg_entity_POINTPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_POINTPARAMETERENTITY;
 
 typedef struct _dwg_entity_ROTATIONPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_ROTATIONPARAMETERENTITY;
 
 typedef struct _dwg_entity_VISIBILITYPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_VISIBILITYPARAMETERENTITY;
 
 typedef struct _dwg_entity_XYPARAMETERENTITY
 {
   struct _dwg_object_entity *parent;
-  // ??
+  BITCODE_H element; /*!< DXF 0, the BLOCK*PARAMETER */
 } Dwg_Entity_XYPARAMETERENTITY;
 
 typedef struct _dwg_object_BLOCKALIGNMENTGRIP
