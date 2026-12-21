@@ -1864,6 +1864,7 @@ extern "C"
   typedef struct _dwg_object_CAMSSTRUCTBTNSTATE		dwg_obj_camsstructbtnstate;
   typedef struct _dwg_object_CENTERLINEACTIONBODY		dwg_obj_centerlineactionbody;
   typedef struct _dwg_object_CENTERMARKACTIONBODY		dwg_obj_centermarkactionbody;
+  typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
   typedef struct _dwg_object_CURVEPATH		dwg_obj_curvepath;
   typedef struct _dwg_object_DATALINK		dwg_obj_datalink;
   typedef struct _dwg_object_DBCOLOR		dwg_obj_dbcolor;
@@ -2311,7 +2312,6 @@ extern "C"
   typedef struct _dwg_object_ASSOCREFTABLEACTIONBODY		dwg_obj_assocreftableactionbody;
   typedef struct _dwg_object_CENTERMARKPATTERNACTIONBODY		dwg_obj_centermarkpatternactionbody;
   typedef struct _dwg_object_CONTEXTDATAMANAGER		dwg_obj_contextdatamanager;
-  typedef struct _dwg_object_CSACDOCUMENTOPTIONS		dwg_obj_csacdocumentoptions;
   typedef struct _dwg_object_EDGEEXTENSIONACTIONBODY		dwg_obj_edgeextensionactionbody;
   typedef struct _dwg_object_IM_STATIC_MAN		dwg_obj_im_static_man;
   typedef struct _dwg_object_MAPIAMMODULE		dwg_obj_mapiammodule;
@@ -3743,6 +3743,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_camsstructbtnstate, CAMSSTRUCTBTNSTATE);
   dwg_get_OBJECT_DECL (obj_centerlineactionbody, CENTERLINEACTIONBODY);
   dwg_get_OBJECT_DECL (obj_centermarkactionbody, CENTERMARKACTIONBODY);
+  dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
   dwg_get_OBJECT_DECL (obj_curvepath, CURVEPATH);
   dwg_get_OBJECT_DECL (obj_datalink, DATALINK);
   dwg_get_OBJECT_DECL (obj_dbcolor, DBCOLOR);
@@ -4190,7 +4191,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_assocreftableactionbody, ASSOCREFTABLEACTIONBODY);
     dwg_get_OBJECT_DECL (obj_centermarkpatternactionbody, CENTERMARKPATTERNACTIONBODY);
     dwg_get_OBJECT_DECL (obj_contextdatamanager, CONTEXTDATAMANAGER);
-    dwg_get_OBJECT_DECL (obj_csacdocumentoptions, CSACDOCUMENTOPTIONS);
     dwg_get_OBJECT_DECL (obj_edgeextensionactionbody, EDGEEXTENSIONACTIONBODY);
     dwg_get_OBJECT_DECL (obj_im_static_man, IM_STATIC_MAN);
     dwg_get_OBJECT_DECL (obj_mapiammodule, MAPIAMMODULE);
@@ -5641,6 +5641,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (CAMSSTRUCTBTNSTATE);
   DWG_GETALL_OBJECT_DECL (CENTERLINEACTIONBODY);
   DWG_GETALL_OBJECT_DECL (CENTERMARKACTIONBODY);
+  DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
   DWG_GETALL_OBJECT_DECL (CURVEPATH);
   DWG_GETALL_OBJECT_DECL (DATALINK);
   DWG_GETALL_OBJECT_DECL (DBCOLOR);
@@ -6088,7 +6089,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ASSOCREFTABLEACTIONBODY);
     DWG_GETALL_OBJECT_DECL (CENTERMARKPATTERNACTIONBODY);
     DWG_GETALL_OBJECT_DECL (CONTEXTDATAMANAGER);
-    DWG_GETALL_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     DWG_GETALL_OBJECT_DECL (EDGEEXTENSIONACTIONBODY);
     DWG_GETALL_OBJECT_DECL (IM_STATIC_MAN);
     DWG_GETALL_OBJECT_DECL (MAPIAMMODULE);
@@ -7545,6 +7545,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (CAMSSTRUCTBTNSTATE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (CENTERLINEACTIONBODY);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (CENTERMARKACTIONBODY);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (CURVEPATH);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DATALINK);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (DBCOLOR);
@@ -7992,7 +7993,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCREFTABLEACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CENTERMARKPATTERNACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (CONTEXTDATAMANAGER);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (CSACDOCUMENTOPTIONS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (EDGEEXTENSIONACTIONBODY);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (IM_STATIC_MAN);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (MAPIAMMODULE);

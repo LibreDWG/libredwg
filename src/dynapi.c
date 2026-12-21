@@ -3308,6 +3308,8 @@ static const Dwg_DYNAPI_field _dwg_AEC_ZONE_fields[] = {
 static const Dwg_DYNAPI_field _dwg_ALIGNMENTPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ALIGNMENTPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ALIGNMENTPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_AMDTACMWBLOCKBOMENTITY: (sorted by offset) */
@@ -3756,6 +3758,8 @@ static const Dwg_DYNAPI_field _dwg_ATTRIB_fields[] = {
 static const Dwg_DYNAPI_field _dwg_BASEPOINTPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_BASEPOINTPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_BASEPOINTPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_BLOCK: (sorted by offset) */
@@ -4444,12 +4448,18 @@ static const Dwg_DYNAPI_field _dwg_EXTRUDEDSURFACE_fields[] = {
 static const Dwg_DYNAPI_field _dwg_FLIPGRIPENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_FLIPGRIPENTITY, parent),
     1,1,0, 0 },
+  { "default_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_FLIPGRIPENTITY, default_position),
+    0,0,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_FLIPGRIPENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_FLIPPARAMETERENTITY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_FLIPPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_FLIPPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_FLIPPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_GEOMAPIMAGE: (sorted by offset) */
@@ -4992,12 +5002,18 @@ static const Dwg_DYNAPI_field _dwg_LINE_fields[] = {
 static const Dwg_DYNAPI_field _dwg_LINEARGRIPENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_LINEARGRIPENTITY, parent),
     1,1,0, 0 },
+  { "default_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_LINEARGRIPENTITY, default_position),
+    0,0,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_LINEARGRIPENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_LINEARPARAMETERENTITY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_LINEARPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_LINEARPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_LINEARPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_LOAD: (sorted by offset) */
@@ -5836,12 +5852,18 @@ static const Dwg_DYNAPI_field _dwg_POINTCLOUDEX_fields[] = {
 static const Dwg_DYNAPI_field _dwg_POINTPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_POINTPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_POINTPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_POLARGRIPENTITY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_POLARGRIPENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_POLARGRIPENTITY, parent),
     1,1,0, 0 },
+  { "default_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_POLARGRIPENTITY, default_position),
+    0,0,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_POLARGRIPENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_POLYLINE_2D: (sorted by offset) */
@@ -6122,12 +6144,18 @@ static const Dwg_DYNAPI_field _dwg_REVOLVEDSURFACE_fields[] = {
 static const Dwg_DYNAPI_field _dwg_ROTATIONGRIPENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ROTATIONGRIPENTITY, parent),
     1,1,0, 0 },
+  { "default_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_ROTATIONGRIPENTITY, default_position),
+    0,0,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ROTATIONGRIPENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_ROTATIONPARAMETERENTITY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_ROTATIONPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_ROTATIONPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_ROTATIONPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_RTEXT: (sorted by offset) */
@@ -7024,12 +7052,18 @@ static const Dwg_DYNAPI_field _dwg_VIEWREPIMAGE_fields[] = {
 static const Dwg_DYNAPI_field _dwg_VISIBILITYGRIPENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_VISIBILITYGRIPENTITY, parent),
     1,1,0, 0 },
+  { "default_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_VISIBILITYGRIPENTITY, default_position),
+    0,0,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_VISIBILITYGRIPENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_VISIBILITYPARAMETERENTITY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_VISIBILITYPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_VISIBILITYPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_VISIBILITYPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_WIPEOUT: (sorted by offset) */
@@ -7074,12 +7108,18 @@ static const Dwg_DYNAPI_field _dwg_WIPEOUT_fields[] = {
 static const Dwg_DYNAPI_field _dwg_XYGRIPENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_XYGRIPENTITY, parent),
     1,1,0, 0 },
+  { "default_position",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_entity_XYGRIPENTITY, default_position),
+    0,0,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_XYGRIPENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_XYPARAMETERENTITY: (sorted by offset) */
 static const Dwg_DYNAPI_field _dwg_XYPARAMETERENTITY_fields[] = {
   { "parent",	"struct _dwg_object_entity*", sizeof (void *),  OFF (struct _dwg_entity_XYPARAMETERENTITY, parent),
     1,1,0, 0 },
+  { "element",	"H", sizeof (BITCODE_H),  OFF (struct _dwg_entity_XYPARAMETERENTITY, element),
+    1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 
@@ -19827,8 +19867,10 @@ static const Dwg_DYNAPI_field _dwg_CONTEXTDATAMANAGER_fields[] = {
 static const Dwg_DYNAPI_field _dwg_CSACDOCUMENTOPTIONS_fields[] = {
   { "parent",	"struct _dwg_object_object*", sizeof (void *),  OFF (struct _dwg_object_CSACDOCUMENTOPTIONS, parent),
     1,1,0, 0 },
-  { "class_version",	"BS", sizeof (BITCODE_BS),  OFF (struct _dwg_object_CSACDOCUMENTOPTIONS, class_version),
+  { "data_size",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_object_CSACDOCUMENTOPTIONS, data_size),
     0,0,0, 0 },
+  { "data",	"TF", sizeof (BITCODE_TF),  OFF (struct _dwg_object_CSACDOCUMENTOPTIONS, data),
+    1,1,0, 310 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_object_CURVEPATH: (sorted by offset) */
@@ -73773,11 +73815,11 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ACMDETAILSTANDARDISO", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMDETAILSTANDARDJIS", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMDIMBREAKPERSREACTOR", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "ACMECOMMANDHISTORY", {"AcDbObject", "AcMeCommandHistory", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACMECOMMANDHISTORY", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMEDGRAPH", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMEDGRNODE", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "ACMESCOPE", {"AcDbObject", "AcMeScope", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "ACMESTATEMGR", {"AcDbObject", "AcMeStateMgr", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACMESCOPE", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ACMESTATEMGR", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMFCFRAME", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMFCFSTANDARDANSI", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ACMFCFSTANDARDANSI82", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -74965,7 +75007,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "AEC_WINDOW_STYLE", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "AEC_ZONE", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "ALDIMOBJECTCONTEXTDATA", {"AcDbObject", "AcDbObjectContextData", "AcDbAnnotScaleObjectContextData", "AcDbDimensionObjectContextData", "AcDbAlignedDimensionObjectContextData", NULL, NULL, NULL} },
-  { "ALIGNMENTPARAMETERENTITY", {"AcDbEntity", "AcDbBlockAlignmentParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ALIGNMENTPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "AMCONTEXTMGR", {"AcDbObject", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "AMDTACMWBLOCKBOMENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "AMDTANNOTATIONLABEL", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -75115,7 +75157,7 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "ASSOCVIEWSYMBOLACTIONPARAM", {"AcDbObject", "AcDbAssocActionParam", "AcDbAssocSingleDependencyActionParam", "AcDbAssocObjectActionParam", "AcDbAssocViewSymbolActionParam", NULL, NULL, NULL} },
   { "ATTDEF", {"AcDbEntity", "AcDbText", "AcDbAttributeDefinition", NULL, NULL, NULL, NULL, NULL} },
   { "ATTRIB", {"AcDbEntity", "AcDbText", "AcDbAttribute", NULL, NULL, NULL, NULL, NULL} },
-  { "BASEPOINTPARAMETERENTITY", {"AcDbEntity", "AcDbBlockBasepointParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "BASEPOINTPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "BLKREFOBJECTCONTEXTDATA", {"AcDbObject", "AcDbObjectContextData", "AcDbAnnotScaleObjectContextData", NULL, NULL, NULL, NULL, NULL} },
   { "BLOCK", {"AcDbEntity", "AcDbBlockBegin", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "BLOCKALIGNEDCONSTRAINTPARAMETER", {"AcDbObject", "AcDbEvalExpr", "AcDbBlockElement", "AcDbBlockParameter", "AcDbBlock2PtParameter", "AcDbBlockConstraintParameter", "AcDbBlockLinearConstraintParameter", "AcDbBlockAlignedConstraintParameter"} },
@@ -75208,8 +75250,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "FCFOBJECTCONTEXTDATA", {"AcDbObject", "AcDbObjectContextData", "AcDbAnnotScaleObjectContextData", "AcDbFcfObjectContextData", NULL, NULL, NULL, NULL} },
   { "FIELD", {"AcDbObject", "AcDbField", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "FIELDLIST", {"AcDbObject", "AcDbIdSet", "AcDbFieldList", NULL, NULL, NULL, NULL, NULL} },
-  { "FLIPGRIPENTITY", {"AcDbEntity", "AcDbBlockFlipGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "FLIPPARAMETERENTITY", {"AcDbEntity", "AcDbBlockFlipParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "FLIPGRIPENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "FLIPPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "FUSIONBULLETIN", {"AcDbObject", "AcDbFusionBulletin", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GEODATA", {"AcDbObject", "AcDbGeoData", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "GEOMAPDEF", {"AcDbObject", "AcDbGeoMapDef", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -75244,8 +75286,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "LIGHT", {"AcDbEntity", "AcDbLight", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "LIGHTLIST", {"AcDbObject", "AcDbLightList", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "LINE", {"AcDbEntity", "AcDbLine", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "LINEARGRIPENTITY", {"AcDbEntity", "AcDbBlockLinearGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "LINEARPARAMETERENTITY", {"AcDbEntity", "AcDbBlockLinearParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "LINEARGRIPENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "LINEARPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "LOAD", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "LOFTEDSURFACE", {"AcDbEntity", "AcDbModelerGeometry", "AcDb3dSolid", "AcDbSurface", "AcDbLoftedSurface", NULL, NULL, NULL} },
   { "LONG_TRANSACTION", {"AcDbObject", "AcDbLongTransaction", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -75297,9 +75339,9 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "POINTCLOUDDEF_REACTOR", {"AcDbObject", "AcDbPointCloudDefReactor", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "POINTCLOUDDEF_REACTOR_EX", {"AcDbObject", "AcDbPointCloudDefReactorEx", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "POINTCLOUDEX", {"AcDbEntity", "AcDbPointCloudEx", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "POINTPARAMETERENTITY", {"AcDbEntity", "AcDbBlockPointParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "POINTPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "POINTPATH", {"AcDbObject", "AcDbPointPath", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "POLARGRIPENTITY", {"AcDbEntity", "AcDbBlockPolarGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "POLARGRIPENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "POLYLINE_2D", {"AcDbEntity", "AcDb2dPolyline", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "POLYLINE_3D", {"AcDbEntity", "AcDb3dPolyline", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "POLYLINE_MESH", {"AcDbEntity", "AcDbPolygonMesh", NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -75320,8 +75362,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "RENDERSETTINGS", {"AcDbObject", "AcDbRenderSettings", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "REPEAT", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "REVOLVEDSURFACE", {"AcDbEntity", "AcDbModelerGeometry", "AcDb3dSolid", "AcDbSurface", "AcDbRevolvedSurface", NULL, NULL, NULL} },
-  { "ROTATIONGRIPENTITY", {"AcDbEntity", "AcDbBlockRotationGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "ROTATIONPARAMETERENTITY", {"AcDbEntity", "AcDbBlockRotationParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ROTATIONGRIPENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "ROTATIONPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "RTEXT", {"AcDbEntity", "RText", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SCALE", {"AcDbObject", "AcDbScale", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "SECTIONLINE", {"AcDbEntity", "AcDbViewSymbol", "AcDbSectionSymbol", NULL, NULL, NULL, NULL, NULL} },
@@ -75389,8 +75431,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "VIEWREPSOURCEMGR", {"AcDbObject", "AcDbViewRepSourceMgr", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VIEWREPSTANDARD", {"AcDbObject", "AcDbViewRepStandard", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VIEW_CONTROL", {"AcDbSymbolTable", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "VISIBILITYGRIPENTITY", {"AcDbEntity", "AcDbBlockVisibilityGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "VISIBILITYPARAMETERENTITY", {"AcDbEntity", "AcDbBlockVisibilityParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "VISIBILITYGRIPENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "VISIBILITYPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VISUALSTYLE", {"AcDbObject", "AcDbVisualStyle", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VPORT", {"AcDbSymbolTableRecord", "AcDbViewportTableRecord", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "VPORT_CONTROL", {"AcDbSymbolTable", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
@@ -75400,8 +75442,8 @@ static const struct _name_subclasses dwg_name_subclasses[] = {
   { "WIPEOUTVARIABLES", {"AcDbObject", "AcDbWipeoutVariables", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "XLINE", {"AcDbEntity", "AcDbXline", NULL, NULL, NULL, NULL, NULL, NULL} },
   { "XRECORD", {"AcDbObject", "AcDbXrecord", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "XYGRIPENTITY", {"AcDbEntity", "AcDbBlockXYGripEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
-  { "XYPARAMETERENTITY", {"AcDbEntity", "AcDbBlockXYParameterEntity", NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "XYGRIPENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
+  { "XYPARAMETERENTITY", {"AcDbEntity", NULL, NULL, NULL, NULL, NULL, NULL, NULL} },
 
 };
 

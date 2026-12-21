@@ -6738,7 +6738,7 @@ in_word_set (const char *str, size_t len)
 #line 1491 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6499,               "AEC_VARS_DWG_SETUP",                DWG_TYPE_AEC_VARS_DWG_SETUP,	0,	UNSTABLE},
 #line 1678 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6500,              "CSACDOCUMENTOPTIONS",               DWG_TYPE_CSACDOCUMENTOPTIONS,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str6500,              "CSACDOCUMENTOPTIONS",               DWG_TYPE_CSACDOCUMENTOPTIONS,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 627 "src/objects.in"

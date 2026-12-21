@@ -31227,8 +31227,10 @@ Dwg_CONTEXTDATA_submgr*
 
 @item parent
 struct _dwg_object_object*
-@item class_version
-BS
+@item data_size
+BL
+@item data
+TF,	DXF 310
 
 @end vtable
 @end indentedblock

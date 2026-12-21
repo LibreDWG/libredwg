@@ -405,6 +405,7 @@ testobjects += \
 	acmecommandhistory \
 	acmescope \
 	acmestatemgr \
+	csacdocumentoptions \
 	aecc_assoc_action \
 	aecc_assoc_dependency \
 	aecc_assoc_dependency_body \
@@ -1176,7 +1177,6 @@ testdebug = \
 	assocperssubentmanager \
 	assocedgeactionparam \
 	contextdatamanager \
-	csacdocumentoptions \
 	centermarkpatternactionbody \
 	edgeextensionactionbody \
 	smartcenteractionbody \

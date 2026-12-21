@@ -6761,14 +6761,34 @@ DWG_ENTITY (BLOCKANGULARCONSTRAINTPARAMETERENTITY)
 DWG_ENTITY_END
 #endif
 
-// CDocDataContainer
+#endif /* DEBUG_CLASSES || IS_FREE */
+
+// CDocDataContainer of the CSAPP application (DERU003_CSAPP), as of
+// AutoCAD Raster Design: the document options as a binary property stream
+// ("R2VSetup", "parameters", then name, type and value pairs).
+// No SUBCLASS marker and no fields in DXF.
 DWG_OBJECT (CSACDOCUMENTOPTIONS)
-  HANDLE_UNKNOWN_BITS;
-  //size 161
+#ifndef IS_JSON
+  FIELD_BL (data_size, 0);
+#endif
+  DECODER {
+    if (FIELD_VALUE (data_size) > dat->size)
+      {
+        LOG_ERROR ("CSACDOCUMENTOPTIONS.data_size " FORMAT_BL
+                   " > size %" PRIuSIZE ", invalid",
+                   FIELD_VALUE (data_size), dat->size);
+        FIELD_VALUE (data_size) = 0;
+        return DWG_ERR_VALUEOUTOFBOUNDS;
+      }
+  }
+  // 310 only for the JSON hex importer: as AutoCAD, not written to DXF
+#ifdef IS_DXF
+  FIELD_BINARY (data, FIELD_VALUE (data_size), 0);
+#else
+  FIELD_BINARY (data, FIELD_VALUE (data_size), 310);
+#endif
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
-
-#endif /* DEBUG_CLASSES || IS_FREE */
 
 // Block editor parameter and grip entities (OdDbBlockElementEntity).
 // DWG only: the AcDbBlock*Parameter or *Grip element as soft pointer, grips

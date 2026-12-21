@@ -54448,19 +54448,27 @@ static int test_CSACDOCUMENTOPTIONS (const Dwg_Object *obj)
       return 1;
     }
   {
-    BITCODE_BS class_version;
-    if (dwg_dynapi_entity_value (csacdocumentoptions, "CSACDOCUMENTOPTIONS", "class_version", &class_version, NULL)
-        && class_version == csacdocumentoptions->class_version)
+    BITCODE_TF data;
+    if (dwg_dynapi_entity_value (csacdocumentoptions, "CSACDOCUMENTOPTIONS", "data", &data, NULL)
+        && !memcmp (&data, &csacdocumentoptions->data, sizeof (BITCODE_TF)))
+        pass ();
+    else
+        fail ("CSACDOCUMENTOPTIONS.data [TF]");
+  }
+  {
+    BITCODE_BL data_size;
+    if (dwg_dynapi_entity_value (csacdocumentoptions, "CSACDOCUMENTOPTIONS", "data_size", &data_size, NULL)
+        && data_size == csacdocumentoptions->data_size)
       pass ();
     else
-      fail ("CSACDOCUMENTOPTIONS.class_version [BS] %hu != %hu", csacdocumentoptions->class_version, class_version);
-    class_version++;
-    if (dwg_dynapi_entity_set_value (csacdocumentoptions, "CSACDOCUMENTOPTIONS", "class_version", &class_version, 0)
-        && class_version == csacdocumentoptions->class_version)
+      fail ("CSACDOCUMENTOPTIONS.data_size [BL] %u != %u", csacdocumentoptions->data_size, data_size);
+    data_size++;
+    if (dwg_dynapi_entity_set_value (csacdocumentoptions, "CSACDOCUMENTOPTIONS", "data_size", &data_size, 0)
+        && data_size == csacdocumentoptions->data_size)
       pass ();
     else
-      fail ("CSACDOCUMENTOPTIONS.class_version [BS] set+1 %hu != %hu", csacdocumentoptions->class_version, class_version);
-    csacdocumentoptions->class_version--;
+      fail ("CSACDOCUMENTOPTIONS.data_size [BL] set+1 %u != %u", csacdocumentoptions->data_size, data_size);
+    csacdocumentoptions->data_size--;
   }
   {
     struct _dwg_object_object* parent;

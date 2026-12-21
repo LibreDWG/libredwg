@@ -10548,11 +10548,12 @@ typedef struct _dwg_object_SYNERGYBULLETIN
   struct _dwg_object_object *parent;
 } Dwg_Object_SYNERGYBULLETIN;
 
+/* CDocDataContainer: a binary property stream */
 typedef struct _dwg_object_CSACDOCUMENTOPTIONS
 {
   struct _dwg_object_object *parent;
-  BITCODE_BS class_version;
-  //?
+  BITCODE_BL data_size;
+  BITCODE_TF data;
 } Dwg_Object_CSACDOCUMENTOPTIONS;
 
 
@@ -13362,6 +13363,7 @@ typedef struct _dwg_object_object
     Dwg_Object_CAMSSTRUCTBTNSTATE *CAMSSTRUCTBTNSTATE;
     Dwg_Object_CENTERLINEACTIONBODY *CENTERLINEACTIONBODY;
     Dwg_Object_CENTERMARKACTIONBODY *CENTERMARKACTIONBODY;
+    Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
     Dwg_Object_CURVEPATH *CURVEPATH;
     Dwg_Object_DATALINK *DATALINK;
     Dwg_Object_DBCOLOR *DBCOLOR;
@@ -13809,7 +13811,6 @@ typedef struct _dwg_object_object
     Dwg_Object_ASSOCREFTABLEACTIONBODY *ASSOCREFTABLEACTIONBODY;
     Dwg_Object_CENTERMARKPATTERNACTIONBODY *CENTERMARKPATTERNACTIONBODY;
     Dwg_Object_CONTEXTDATAMANAGER *CONTEXTDATAMANAGER;
-    Dwg_Object_CSACDOCUMENTOPTIONS *CSACDOCUMENTOPTIONS;
     Dwg_Object_EDGEEXTENSIONACTIONBODY *EDGEEXTENSIONACTIONBODY;
     Dwg_Object_IM_STATIC_MAN *IM_STATIC_MAN;
     Dwg_Object_MAPIAMMODULE *MAPIAMMODULE;
@@ -15435,6 +15436,7 @@ EXPORT int dwg_setup_BREAKDATA (Dwg_Object *obj);
 EXPORT int dwg_setup_BREAKPOINTREF (Dwg_Object *obj);
 EXPORT int dwg_setup_CENTERLINEACTIONBODY (Dwg_Object *obj);
 EXPORT int dwg_setup_CENTERMARKACTIONBODY (Dwg_Object *obj);
+EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);
 EXPORT int dwg_setup_CURVEPATH (Dwg_Object *obj);
 EXPORT int dwg_setup_DATALINK (Dwg_Object *obj);
 EXPORT int dwg_setup_DBCOLOR (Dwg_Object *obj);
@@ -16893,7 +16895,6 @@ EXPORT int dwg_setup_SYSTEM_VAR_BASE (Dwg_Object *obj);
   EXPORT int dwg_setup_ASSOCREFTABLEACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_CENTERMARKPATTERNACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_CONTEXTDATAMANAGER (Dwg_Object *obj);
-  EXPORT int dwg_setup_CSACDOCUMENTOPTIONS (Dwg_Object *obj);
   EXPORT int dwg_setup_EDGEEXTENSIONACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODY (Dwg_Object *obj);
   EXPORT int dwg_setup_SMARTCENTERACTIONBODYBASE (Dwg_Object *obj);

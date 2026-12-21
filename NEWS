@@ -52,7 +52,9 @@ Major features:
     AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY, whose class fields
     are not in their DXF, the camera paths MOTIONPATH, CURVEPATH and
     POINTPATH, the center marks and lines CENTERMARKACTIONBODY and
-    CENTERLINEACTIONBODY with their mixed-case class names as DXF names
+    CENTERLINEACTIONBODY with their mixed-case class names as DXF names,
+    CSACDOCUMENTOPTIONS (CDocDataContainer of DERU003_CSAPP) with its
+    binary property stream, which is not in its DXF
   * debugging -> unstable, without DXF output: the AutoCAD Mechanical
     ACMESCOPE, ACMECOMMANDHISTORY and ACMESTATEMGR, which have no DXF form
     (AutoCAD and ODA write them as proxies)
