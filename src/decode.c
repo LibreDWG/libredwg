@@ -5927,6 +5927,20 @@ dwg_add_object (Dwg_Data *restrict dwg)
   return realloced ? -1 : 0;
 }
 
+/* Gives up on an object map entry which cannot be decoded.
+   Without a prescan the slot is given back. The prescan keeps it, marked as
+   freed, because the rescan advances the object number for every map entry,
+   and must find each object in the same slot. */
+static void
+drop_object (Dwg_Data *restrict dwg, Dwg_Object *restrict obj,
+             const int prescan_objects)
+{
+  if (prescan_objects == 0)
+    dwg->num_objects--;
+  else if (prescan_objects == 1)
+    obj->type = obj->fixedtype = DWG_TYPE_FREED;
+}
+
 /** Adds an object to the DWG (i.e. dwg->object[dwg->num_objects])
     Returns 0 or some error codes on success.
     Returns -1 if the dwg->object pool was re-alloced.
@@ -5990,8 +6004,7 @@ dwg_decode_add_object (Dwg_Data *restrict dwg, Bit_Chain *dat,
   if (dat->byte >= dat->size)
     {
       LOG_ERROR ("MS size overflow @%" PRIuSIZE, dat->byte);
-      if (prescan_objects != 2)
-        dwg->num_objects--;
+      drop_object (dwg, obj, prescan_objects);
       *dat = abs_dat;
       return DWG_ERR_VALUEOUTOFBOUNDS;
     }
@@ -6029,8 +6042,7 @@ dwg_decode_add_object (Dwg_Data *restrict dwg, Bit_Chain *dat,
       LOG_TRACE ("\n");
       LOG_WARN ("Invalid object size %u > %" PRIuSIZE ". Would overflow",
                 obj->size, dat->size);
-      if (prescan_objects != 2)
-        dwg->num_objects--;
+      drop_object (dwg, obj, prescan_objects);
       error |= DWG_ERR_VALUEOUTOFBOUNDS;
 #if 0
       obj->size = dat->size - 1;
