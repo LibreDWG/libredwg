@@ -372,6 +372,19 @@ TESTDATA = \
     test-data/2018/blockpropertiestablegrip.dwg \
     test-data/2018/navisworksmodel.dwg \
     test-data/2018/rtext.dwg \
+    test-data/2018/alignmentparameterentity.dwg \
+    test-data/2018/basepointparameterentity.dwg \
+    test-data/2018/flipgripentity.dwg \
+    test-data/2018/flipparameterentity.dwg \
+    test-data/2018/lineargripentity.dwg \
+    test-data/2018/linearparameterentity.dwg \
+    test-data/2018/pointparameterentity.dwg \
+    test-data/2018/polargripentity.dwg \
+    test-data/2018/rotationgripentity.dwg \
+    test-data/2018/rotationparameterentity.dwg \
+    test-data/2018/visibilitygripentity.dwg \
+    test-data/2018/xygripentity.dwg \
+    test-data/2018/xyparameterentity.dwg \
     test-data/2018/pspace_attrib.dxf \
     test-data/2018/circle.txt \
     test-data/2018/acidviewarc.dxf \

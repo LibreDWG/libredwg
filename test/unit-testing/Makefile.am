@@ -381,6 +381,19 @@ testobjects += \
 	blockpropertiestable \
 	blockpropertiestablegrip \
 	annotscaleobjectcontextdata \
+	alignmentparameterentity \
+	basepointparameterentity \
+	flipgripentity \
+	flipparameterentity \
+	lineargripentity \
+	linearparameterentity \
+	pointparameterentity \
+	polargripentity \
+	rotationgripentity \
+	rotationparameterentity \
+	visibilitygripentity \
+	xygripentity \
+	xyparameterentity \
 	mpolygon \
 	assocviewrepactionbody \
 	detailboundary \
@@ -1197,21 +1210,8 @@ testdebug = \
 	assocexternalperssubentidholder \
 	breakdata \
 	breakpointref \
-	flipgripentity \
-	lineargripentity \
-	polargripentity \
-	rotationgripentity \
-	visibilitygripentity \
-	xygripentity \
 	visibilityparameterentity \
-	alignmentparameterentity \
-	basepointparameterentity \
 	dynamicblockproxynode \
-	flipparameterentity \
-	linearparameterentity \
-	pointparameterentity \
-	rotationparameterentity \
-	xyparameterentity \
 	aecc_contour \
 	aecc_contour_style \
 	aecc_point \

@@ -1,15 +1,18 @@
-// TODO DEBUGGING
+// UNSTABLE
 #define DWG_TYPE DWG_TYPE_XYPARAMETERENTITY
 #include "tests_common.c"
 
+// An empty block editor shell: no subclass fields, only a few trailing bits.
 void
 api_process (dwg_object *obj)
 {
-  int error, isnew;
-
-  Dwg_Version_Type dwg_version = obj->parent->header.version;
-#ifdef DEBUG_CLASSES
   dwg_ent_xyparameterentity *_obj = dwg_object_to_XYPARAMETERENTITY (obj);
 
-#endif
+  if (!_obj)
+    fail ("dwg_object_to_XYPARAMETERENTITY");
+  else if (obj->num_unknown_bits > 32)
+    fail ("XYPARAMETERENTITY num_unknown_bits: %u",
+          (unsigned)obj->num_unknown_bits);
+  else
+    pass ();
 }

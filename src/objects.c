@@ -6528,7 +6528,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1},
 #line 430 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5904,        "ROTATIONGRIPENTITY",         DWG_TYPE_ROTATIONGRIPENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5904,        "ROTATIONGRIPENTITY",         DWG_TYPE_ROTATIONGRIPENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
@@ -7009,7 +7009,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7190,              "AMDTEDGESTANDARDJIS",               DWG_TYPE_AMDTEDGESTANDARDJIS,	0,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1},
 #line 344 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7195,  "ALIGNMENTPARAMETERENTITY",   DWG_TYPE_ALIGNMENTPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7195,  "ALIGNMENTPARAMETERENTITY",   DWG_TYPE_ALIGNMENTPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 986 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str7199,           "AECC_NOTIFICATIONINFOS",            DWG_TYPE_AECC_NOTIFICATIONINFOS,	0,	DEBUGGING},
@@ -7537,7 +7537,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 365 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8650,  "BASEPOINTPARAMETERENTITY",   DWG_TYPE_BASEPOINTPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str8650,  "BASEPOINTPARAMETERENTITY",   DWG_TYPE_BASEPOINTPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
@@ -8012,7 +8012,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 431 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10035,   "ROTATIONPARAMETERENTITY",    DWG_TYPE_ROTATIONPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10035,   "ROTATIONPARAMETERENTITY",    DWG_TYPE_ROTATIONPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1},
 #line 700 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10038,               "ACSH_HISTORY_CLASS",                DWG_TYPE_ACSH_HISTORY_CLASS,	0,	STABLE},
@@ -8101,7 +8101,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10283,         "AMGCAMSYMFOLLOWER",          DWG_TYPE_AMGCAMSYMFOLLOWER,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 385 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10292,            "FLIPGRIPENTITY",             DWG_TYPE_FLIPGRIPENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10292,            "FLIPGRIPENTITY",             DWG_TYPE_FLIPGRIPENTITY,	1,	UNSTABLE},
       {-1},
 #line 1812 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10294,                      "VISUALSTYLE",                       DWG_TYPE_VISUALSTYLE,	0,	STABLE},
@@ -8290,7 +8290,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10831,                    "ACDBRESOBJECT",                     DWG_TYPE_ACDBRESOBJECT,	0,	DEBUGGING},
       {-1}, {-1},
 #line 400 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10834,     "LINEARPARAMETERENTITY",      DWG_TYPE_LINEARPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10834,     "LINEARPARAMETERENTITY",      DWG_TYPE_LINEARPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1440 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str10840,        "AEC_DISP_REP_WINDOW_MODEL",         DWG_TYPE_AEC_DISP_REP_WINDOW_MODEL,	0,	UNSTABLE},
@@ -8379,7 +8379,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11130, "AECS_DISP_REP_MEMBER_ELEVATION_DETAIL",  DWG_TYPE_AECS_DISP_REP_MEMBER_ELEVATION_DETAIL,	0,	UNSTABLE},
       {-1},
 #line 419 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11132,      "POINTPARAMETERENTITY",       DWG_TYPE_POINTPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11132,      "POINTPARAMETERENTITY",       DWG_TYPE_POINTPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1604 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11138,             "ACDBASSOCPATHACTIONPARAM",          DWG_TYPE_ASSOCPATHACTIONPARAM,	0,	UNSTABLE},
@@ -8683,7 +8683,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12161,   "AECC_DISP_REP_REHAB_NOTE_LABEL",    DWG_TYPE_AECC_DISP_REP_REHAB_NOTE_LABEL,	0,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1},
 #line 386 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12166,       "FLIPPARAMETERENTITY",        DWG_TYPE_FLIPPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12166,       "FLIPPARAMETERENTITY",        DWG_TYPE_FLIPPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 1337 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str12170,   "AEC_DISP_REP_COL_MODIFIER_PATH",    DWG_TYPE_AEC_DISP_REP_COL_MODIFIER_PATH,	0,	DEBUGGING},
@@ -8921,7 +8921,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13206, "AECC_PIPENETWORKBAND_LABELGROUP",  DWG_TYPE_AECC_PIPENETWORKBAND_LABELGROUP,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 459 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13213,              "XYGRIPENTITY",               DWG_TYPE_XYGRIPENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13213,              "XYGRIPENTITY",               DWG_TYPE_XYGRIPENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 917 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str13220,           "AECC_DISP_REP_SVFIGURE",            DWG_TYPE_AECC_DISP_REP_SVFIGURE,	0,	UNSTABLE},
@@ -9149,7 +9149,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 399 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str14280,          "LINEARGRIPENTITY",           DWG_TYPE_LINEARGRIPENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str14280,          "LINEARGRIPENTITY",           DWG_TYPE_LINEARGRIPENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
 #line 897 "src/objects.in"
@@ -9597,7 +9597,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
 #line 460 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str16699,         "XYPARAMETERENTITY",          DWG_TYPE_XYPARAMETERENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str16699,         "XYPARAMETERENTITY",          DWG_TYPE_XYPARAMETERENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1},
 #line 1534 "src/objects.in"
@@ -10760,7 +10760,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 420 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str24954,           "POLARGRIPENTITY",            DWG_TYPE_POLARGRIPENTITY,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str24954,           "POLARGRIPENTITY",            DWG_TYPE_POLARGRIPENTITY,	1,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -11679,7 +11679,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 455 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str33071,      "VISIBILITYGRIPENTITY",       DWG_TYPE_VISIBILITYGRIPENTITY,	1,	DEBUGGING}
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str33071,      "VISIBILITYGRIPENTITY",       DWG_TYPE_VISIBILITYGRIPENTITY,	1,	UNSTABLE}
     };
 #if (defined __GNUC__ && __GNUC__ + (__GNUC_MINOR__ >= 6) > 4) || (defined __clang__ && __clang_major__ >= 3)
 #pragma GCC diagnostic pop

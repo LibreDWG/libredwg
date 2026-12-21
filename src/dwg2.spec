@@ -6737,6 +6737,45 @@ DWG_OBJECT_END
 
 
 
+#if 0
+DWG_ENTITY (BLOCKANGULARCONSTRAINTPARAMETERENTITY)
+  HANDLE_UNKNOWN_BITS;
+  AcDbBlockConstraintParameter_fields;
+  SUBCLASS (AcDbBlockAngularConstraintParameterEntity);
+  FIELD_3BD (center_pt, 0);
+  FIELD_3BD (label_pt, 0);
+  FIELD_T (expr_name, 305); // A copy of the EvalExpr.name.
+  FIELD_T (expr_description, 306);
+  DXF {
+    FIELD_3BD (center_pt, 1011);
+    FIELD_3BD (label_pt, 1012);
+  }
+  FIELD_BD (angle, 140); // offset is the result
+  FIELD_B (orientation_on_both_grips, 280);
+  // 0x60,0x8d,0xaf,0x133
+  AcDbBlockParamValueSet_fields (value_set,96,128,175,307);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+#endif
+
+// No real instance yet, only proxies
+DWG_ENTITY (VISIBILITYPARAMETERENTITY)
+  HANDLE_UNKNOWN_BITS;
+  SUBCLASS (AcDbBlockVisibilityParameterEntity);
+  COMMON_ENTITY_HANDLE_DATA;
+DWG_ENTITY_END
+
+// CDocDataContainer
+DWG_OBJECT (CSACDOCUMENTOPTIONS)
+  HANDLE_UNKNOWN_BITS;
+  //size 161
+  START_OBJECT_HANDLE_STREAM;
+DWG_OBJECT_END
+
+#endif /* DEBUG_CLASSES || IS_FREE */
+
+// Block editor parameter and grip entities. In the checked r2018 samples these
+// are empty shells with no subclass fields, only 11-12 trailing bits.
 DWG_ENTITY (ALIGNMENTPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbBlockAlignmentParameterEntity);
@@ -6770,33 +6809,6 @@ DWG_ENTITY_END
 DWG_ENTITY (ROTATIONPARAMETERENTITY)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbBlockRotationParameterEntity);
-  COMMON_ENTITY_HANDLE_DATA;
-DWG_ENTITY_END
-
-#if 0
-DWG_ENTITY (BLOCKANGULARCONSTRAINTPARAMETERENTITY)
-  HANDLE_UNKNOWN_BITS;
-  AcDbBlockConstraintParameter_fields;
-  SUBCLASS (AcDbBlockAngularConstraintParameterEntity);
-  FIELD_3BD (center_pt, 0);
-  FIELD_3BD (label_pt, 0);
-  FIELD_T (expr_name, 305); // A copy of the EvalExpr.name.
-  FIELD_T (expr_description, 306);
-  DXF {
-    FIELD_3BD (center_pt, 1011);
-    FIELD_3BD (label_pt, 1012);
-  }
-  FIELD_BD (angle, 140); // offset is the result
-  FIELD_B (orientation_on_both_grips, 280);
-  // 0x60,0x8d,0xaf,0x133
-  AcDbBlockParamValueSet_fields (value_set,96,128,175,307);
-  COMMON_ENTITY_HANDLE_DATA;
-DWG_ENTITY_END
-#endif
-
-DWG_ENTITY (VISIBILITYPARAMETERENTITY)
-  HANDLE_UNKNOWN_BITS;
-  SUBCLASS (AcDbBlockVisibilityParameterEntity);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
@@ -6848,15 +6860,6 @@ DWG_ENTITY (XYPARAMETERENTITY)
   SUBCLASS (AcDbBlockXYParameterEntity);
   COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
-
-// CDocDataContainer
-DWG_OBJECT (CSACDOCUMENTOPTIONS)
-  HANDLE_UNKNOWN_BITS;
-  //size 161
-  START_OBJECT_HANDLE_STREAM;
-DWG_OBJECT_END
-
-#endif /* DEBUG_CLASSES || IS_FREE */
 
 // r2000+ expresstools. Remote Text. Checked with RText.arx and ODA r2000-r2018
 DWG_ENTITY (RTEXT)
