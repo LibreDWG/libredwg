@@ -383,6 +383,7 @@ TESTDATA = \
     test-data/2018/rotationgripentity.dwg \
     test-data/2018/rotationparameterentity.dwg \
     test-data/2018/visibilitygripentity.dwg \
+    test-data/2018/visibilityparameterentity.dwg \
     test-data/2018/xygripentity.dwg \
     test-data/2018/xyparameterentity.dwg \
     test-data/2018/pspace_attrib.dxf \

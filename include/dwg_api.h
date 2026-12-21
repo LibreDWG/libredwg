@@ -667,6 +667,7 @@ extern "C"
   typedef struct _dwg_entity_VIEWREPBLOCKREFERENCE		dwg_ent_viewrepblockreference;
   typedef struct _dwg_entity_VIEWREPIMAGE		dwg_ent_viewrepimage;
   typedef struct _dwg_entity_VISIBILITYGRIPENTITY		dwg_ent_visibilitygripentity;
+  typedef struct _dwg_entity_VISIBILITYPARAMETERENTITY		dwg_ent_visibilityparameterentity;
   typedef struct _dwg_entity_XYGRIPENTITY		dwg_ent_xygripentity;
   typedef struct _dwg_entity_XYPARAMETERENTITY		dwg_ent_xyparameterentity;
   /* debugging */
@@ -960,7 +961,6 @@ extern "C"
   typedef struct _dwg_entity_ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER		dwg_ent_assocprojectedentityperssubentidholder;
   typedef struct _dwg_entity_ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER		dwg_ent_assocviewrepprovisionalperssubentidmanager;
   typedef struct _dwg_entity_GEOMAPIMAGE		dwg_ent_geomapimage;
-  typedef struct _dwg_entity_VISIBILITYPARAMETERENTITY		dwg_ent_visibilityparameterentity;
   typedef struct _dwg_object_APPID		dwg_obj_appid;
   typedef struct _dwg_object_APPID_CONTROL		dwg_obj_appid_control;
   typedef struct _dwg_object_BLOCK_CONTROL		dwg_obj_block_control;
@@ -2544,6 +2544,7 @@ extern "C"
   dwg_get_OBJECT_DECL (ent_viewrepblockreference, VIEWREPBLOCKREFERENCE);
   dwg_get_OBJECT_DECL (ent_viewrepimage, VIEWREPIMAGE);
   dwg_get_OBJECT_DECL (ent_visibilitygripentity, VISIBILITYGRIPENTITY);
+  dwg_get_OBJECT_DECL (ent_visibilityparameterentity, VISIBILITYPARAMETERENTITY);
   dwg_get_OBJECT_DECL (ent_xygripentity, XYGRIPENTITY);
   dwg_get_OBJECT_DECL (ent_xyparameterentity, XYPARAMETERENTITY);
 #ifdef DEBUG_CLASSES
@@ -2837,7 +2838,6 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_assocprojectedentityperssubentidholder, ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER);
     dwg_get_OBJECT_DECL (ent_assocviewrepprovisionalperssubentidmanager, ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER);
     dwg_get_OBJECT_DECL (ent_geomapimage, GEOMAPIMAGE);
-    dwg_get_OBJECT_DECL (ent_visibilityparameterentity, VISIBILITYPARAMETERENTITY);
 #endif
 
   dwg_get_OBJECT_DECL (obj_appid, APPID);
@@ -4433,6 +4433,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (VIEWREPBLOCKREFERENCE);
   DWG_GETALL_ENTITY_DECL (VIEWREPIMAGE);
   DWG_GETALL_ENTITY_DECL (VISIBILITYGRIPENTITY);
+  DWG_GETALL_ENTITY_DECL (VISIBILITYPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (XYGRIPENTITY);
   DWG_GETALL_ENTITY_DECL (XYPARAMETERENTITY);
   /* debugging */
@@ -4726,7 +4727,6 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER);
   DWG_GETALL_ENTITY_DECL (ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER);
   DWG_GETALL_ENTITY_DECL (GEOMAPIMAGE);
-  DWG_GETALL_ENTITY_DECL (VISIBILITYPARAMETERENTITY);
 
 /********************************************************************
  *     Functions to return NULL-terminated array of all objects     *
@@ -6337,6 +6337,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VIEWREPBLOCKREFERENCE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VIEWREPIMAGE);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VISIBILITYGRIPENTITY);
+  CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VISIBILITYPARAMETERENTITY);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (XYGRIPENTITY);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (XYPARAMETERENTITY);
 #  ifdef DEBUG_CLASSES
@@ -6630,7 +6631,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ASSOCPROJECTEDENTITYPERSSUBENTIDHOLDER);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ASSOCVIEWREPPROVISIONALPERSSUBENTIDMANAGER);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (GEOMAPIMAGE);
-    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (VISIBILITYPARAMETERENTITY);
 #  endif
 
 /*******************************************************************

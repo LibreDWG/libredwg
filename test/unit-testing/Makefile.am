@@ -392,6 +392,7 @@ testobjects += \
 	rotationgripentity \
 	rotationparameterentity \
 	visibilitygripentity \
+	visibilityparameterentity \
 	xygripentity \
 	xyparameterentity \
 	mpolygon \
@@ -1210,7 +1211,6 @@ testdebug = \
 	assocexternalperssubentidholder \
 	breakdata \
 	breakpointref \
-	visibilityparameterentity \
 	dynamicblockproxynode \
 	aecc_contour \
 	aecc_contour_style \
