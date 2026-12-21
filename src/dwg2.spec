@@ -6329,7 +6329,8 @@ DWG_ENTITY_END
   END_REPEAT (arr)
 
 DWG_OBJECT (ACMESCOPE)
-  SUBCLASS (AcMeScope);
+  // no SUBCLASS marker in DXF (ODA/BricsCAD write only the object header)
+  // SUBCLASS (AcMeScope);
   AcMeVersion_fields;
   FIELD_RC (unknown_18, 0);
   FIELD_RC (unknown_19, 0);
@@ -6353,7 +6354,8 @@ DWG_OBJECT_END
 /* The commands: an AcMeDBString (a flag and the name if set), and the
    number of AcMeDBString arguments. */
 DWG_OBJECT (ACMECOMMANDHISTORY)
-  SUBCLASS (AcMeCommandHistory);
+  // no SUBCLASS marker in DXF
+  // SUBCLASS (AcMeCommandHistory);
   FIELD_BL (num_commands, 0);
   REPEAT (num_commands, commands, Dwg_ACMECOMMANDHISTORY_Command)
   REPEAT_BLOCK
@@ -6382,7 +6384,8 @@ DWG_OBJECT (ACMECOMMANDHISTORY)
 DWG_OBJECT_END
 
 DWG_OBJECT (ACMESTATEMGR)
-  SUBCLASS (AcMeStateMgr);
+  // no SUBCLASS marker in DXF
+  // SUBCLASS (AcMeStateMgr);
   AcMeVersion_fields;
   FIELD_BS (state, 0);
   FIELD_BS (unknown_1a, 0);
