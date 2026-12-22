@@ -219,6 +219,12 @@ do
     do
         check_acdb_dxfname
     done
+    # GH #1749: 295 and 296 of the MLEADERSTYLEs Standard and Annotative
+    got="$(LC_ALL=C awk '{ c = $0 + 0; getline } c ~ /^29[56]$/ { printf "%d ", $0 }' "$tgt")"
+    if [ -f "$tgt" ] && [ "$got" != "0 0 0 1 " ]; then
+        echo "$tgt MLEADERSTYLE 295 296 fail: $got"
+        i=$((i+1))
+    fi
 done
 
 # check vertex - seqend order
