@@ -149,10 +149,18 @@
 # define UNSTABLE_PLUGIN_CLASS_ALLOW_DXF(_plugin, action, _name) \
     PLUGIN_CLASS_IF (_plugin, klass->dxfname && strEQc (klass->dxfname, #_name), \
                      ALLOW_DXF, action, _name, _name)
+# define UNSTABLE_PLUGIN_CLASS_CPP_DXF_ALLOW_DXF(_plugin, action, _name, \
+                                                _dxfname, _cppname) \
+    PLUGIN_CLASS_IF (_plugin, CLASS_CPPNAME_EQ (#_cppname), ALLOW_DXF, \
+                     action, _name, _dxfname)
 #else
 # define UNSTABLE_PLUGIN_CLASS(_plugin, action, name) UNSTABLE_CLASS(action, name)
 # define UNSTABLE_PLUGIN_CLASS_ALLOW_DXF(_plugin, action, name) \
     UNSTABLE_CLASS_ALLOW_DXF(action, name)
+# define UNSTABLE_PLUGIN_CLASS_CPP_DXF_ALLOW_DXF(_plugin, action, _name, \
+                                                _dxfname, _cppname) \
+    UNSTABLE_CLASS_IF (CLASS_CPPNAME_EQ (#_cppname), ALLOW_DXF, action, \
+                       _name, _dxfname)
 #endif
 /* The unstable classes of the verticals have objects in the test drawings
    which are read and written back alike, and most of their fields are
@@ -194,6 +202,12 @@
 #define AM_UNSTABLE_CLASS(action, name) UNSTABLE_VERTICAL_CLASS(AM, action, name)
 #define AM_UNSTABLE_CLASS_CPP_DXF(action, name, _dxfname, _cppname) \
     UNSTABLE_VERTICAL_CLASS_CPP_DXF(AM, action, name, _dxfname, _cppname)
+/* With all fields named, and the DXF groups as ODA/BricsCAD write them */
+#define AM_UNSTABLE_CLASS_ALLOW_DXF(action, name) \
+    UNSTABLE_PLUGIN_CLASS_ALLOW_DXF(AM, action, name)
+#define AM_UNSTABLE_CLASS_CPP_DXF_ALLOW_DXF(action, name, _dxfname, _cppname) \
+    UNSTABLE_PLUGIN_CLASS_CPP_DXF_ALLOW_DXF(AM, action, name, _dxfname, \
+                                            _cppname)
 /* libredwg-acid: Inventor. Only unstable classes */
 #define ACID_CLASS(action, name) UNSTABLE_PLUGIN_CLASS(ACID, action, name)
 #define ACID_CLASS_ALLOW_DXF(action, name) \
