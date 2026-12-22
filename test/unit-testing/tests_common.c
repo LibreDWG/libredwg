@@ -914,7 +914,10 @@ main (int argc, char *argv[])
             }
           if (DWG_TYPE == DWG_TYPE_ACMECOMMANDHISTORY
               || DWG_TYPE == DWG_TYPE_ACMESCOPE
-              || DWG_TYPE == DWG_TYPE_ACMESTATEMGR)
+              || DWG_TYPE == DWG_TYPE_ACMESTATEMGR
+              || DWG_TYPE == DWG_TYPE_ACGREFMASTER
+              || DWG_TYPE == DWG_TYPE_AMIMASTER
+              || DWG_TYPE == DWG_TYPE_CAMSSTRUCTBTNSTATE)
             {
               error += test_code_nodist (prefix, "2013/JW.dwg", cov);
               error += test_code_nodist (
