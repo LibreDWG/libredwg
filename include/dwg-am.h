@@ -4305,10 +4305,10 @@ typedef struct _dwg_AcmDataEntryImpl_part_references
   BITCODE_H id_30;
 } Dwg_AcmDataEntryImpl_part_references;
 
-typedef struct _dwg_AcmDataEntryImpl_unknown_58
+typedef struct _dwg_AcmDataEntryImpl_standard_part_attributes
 {
-  Dwg_AcmDataEntryImpl_AcmCAttribute attribute_58;
-} Dwg_AcmDataEntryImpl_unknown_58;
+  Dwg_AcmDataEntryImpl_AcmCAttribute attribute;
+} Dwg_AcmDataEntryImpl_standard_part_attributes;
 
 /* AcmDataEntryImpl (TM_AcMeOE.tx) */
 typedef struct _dwg_AcmDataEntryImpl
@@ -4332,8 +4332,8 @@ typedef struct _dwg_AcmDataEntryImpl
   BITCODE_H dependant_data_entry;
   BITCODE_B is_hidden;
   BITCODE_B exclude_from_part_list;
-  BITCODE_BL num_standard_part_attribute_tags;
-  Dwg_AcmDataEntryImpl_unknown_58 *unknown_58;
+  BITCODE_BL num_standard_part_attributes;
+  Dwg_AcmDataEntryImpl_standard_part_attributes *standard_part_attributes;
 } Dwg_AcmDataEntryImpl;
 
 /* AcmDataEntryBlockImpl (TM_AcMeOE.tx) */

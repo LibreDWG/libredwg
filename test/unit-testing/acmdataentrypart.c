@@ -21,8 +21,8 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, is_dependant, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, is_hidden, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, exclude_from_part_list, B);
-  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl,
-                     num_standard_part_attribute_tags, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AcmDataEntryImpl, num_standard_part_attributes,
+                     BL);
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryPartImpl, part_version, BS);
 #endif
 }

@@ -91552,10 +91552,10 @@ H
 B
 @item exclude_from_part_list
 B
-@item num_standard_part_attribute_tags
+@item num_standard_part_attributes
 BL
-@item unknown_58
-Dwg_AcmDataEntryImpl_unknown_58*
+@item standard_part_attributes
+Dwg_AcmDataEntryImpl_standard_part_attributes*
 
 @end vtable
 @end indentedblock
@@ -91626,13 +91626,13 @@ H
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AcmDataEntryImpl_unknown_58} @anchor{Dwg_AcmDataEntryImpl_unknown_58}
-@vindex Dwg_AcmDataEntryImpl_unknown_58
+@strong{Dwg_AcmDataEntryImpl_standard_part_attributes} @anchor{Dwg_AcmDataEntryImpl_standard_part_attributes}
+@vindex Dwg_AcmDataEntryImpl_standard_part_attributes
 
 @indentedblock
 @vtable @code
 
-@item attribute_58
+@item attribute
 Dwg_AcmDataEntryImpl_AcmCAttribute
 
 @end vtable

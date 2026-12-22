@@ -4402,10 +4402,10 @@ DWG_AEC_CLASS (AcmDataEntryImpl)
   FIELD_HANDLE (dependant_data_entry, 4, 0);
   FIELD_B (is_hidden, 0);
   FIELD_B (exclude_from_part_list, 0);
-  FIELD_BL (num_standard_part_attribute_tags, 0);
-  AEC_REPEAT (_obj->num_standard_part_attribute_tags, unknown_58, Dwg_AcmDataEntryImpl_unknown_58, i1)
-      AEC_SUB (unknown_58[i1].attribute_58, AcmDataEntryImpl_AcmCAttribute);
-  AEC_END_REPEAT (unknown_58)
+  FIELD_BL (num_standard_part_attributes, 0);
+  AEC_REPEAT (_obj->num_standard_part_attributes, standard_part_attributes, Dwg_AcmDataEntryImpl_standard_part_attributes, i1)
+      AEC_SUB (standard_part_attributes[i1].attribute, AcmDataEntryImpl_AcmCAttribute);
+  AEC_END_REPEAT (standard_part_attributes)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmDataEntryBlockImpl)

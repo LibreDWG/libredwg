@@ -61790,9 +61790,9 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_fields[] = {
     0,0,0, 0 },
   { "exclude_from_part_list",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AcmDataEntryImpl, exclude_from_part_list),
     0,0,0, 0 },
-  { "num_standard_part_attribute_tags",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, num_standard_part_attribute_tags),
+  { "num_standard_part_attributes",	"BL", sizeof (BITCODE_BL),  OFF (struct _dwg_AcmDataEntryImpl, num_standard_part_attributes),
     0,0,0, 0 },
-  { "unknown_58",	"Dwg_AcmDataEntryImpl_unknown_58*", sizeof (Dwg_AcmDataEntryImpl_unknown_58*),  OFF (struct _dwg_AcmDataEntryImpl, unknown_58),
+  { "standard_part_attributes",	"Dwg_AcmDataEntryImpl_standard_part_attributes*", sizeof (Dwg_AcmDataEntryImpl_standard_part_attributes*),  OFF (struct _dwg_AcmDataEntryImpl, standard_part_attributes),
     1,1,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -61832,9 +61832,9 @@ static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_row_ids_fields[] = {
     1,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
-/* from typedef struct _dwg_AcmDataEntryImpl_unknown_58: (sorted by offset) */
-static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_unknown_58_fields[] = {
-  { "attribute_58",	"Dwg_AcmDataEntryImpl_AcmCAttribute", sizeof (Dwg_AcmDataEntryImpl_AcmCAttribute),  OFF (struct _dwg_AcmDataEntryImpl_unknown_58, attribute_58),
+/* from typedef struct _dwg_AcmDataEntryImpl_standard_part_attributes: (sorted by offset) */
+static const Dwg_DYNAPI_field _dwg_AcmDataEntryImpl_standard_part_attributes_fields[] = {
+  { "attribute",	"Dwg_AcmDataEntryImpl_AcmCAttribute", sizeof (Dwg_AcmDataEntryImpl_AcmCAttribute),  OFF (struct _dwg_AcmDataEntryImpl_standard_part_attributes, attribute),
     0,0,0, 0 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
@@ -73169,7 +73169,7 @@ static const struct _name_subclass_fields dwg_list_subclasses[] = {
   { "AcmDataEntryImpl_attributes", 0, NULL, _dwg_AcmDataEntryImpl_attributes_fields, sizeof (Dwg_AcmDataEntryImpl_attributes) },	/* 2889 */
   { "AcmDataEntryImpl_part_references", 0, NULL, _dwg_AcmDataEntryImpl_part_references_fields, sizeof (Dwg_AcmDataEntryImpl_part_references) },	/* 2890 */
   { "AcmDataEntryImpl_row_ids", 0, NULL, _dwg_AcmDataEntryImpl_row_ids_fields, sizeof (Dwg_AcmDataEntryImpl_row_ids) },	/* 2891 */
-  { "AcmDataEntryImpl_unknown_58", 0, NULL, _dwg_AcmDataEntryImpl_unknown_58_fields, sizeof (Dwg_AcmDataEntryImpl_unknown_58) },	/* 2892 */
+  { "AcmDataEntryImpl_standard_part_attributes", 0, NULL, _dwg_AcmDataEntryImpl_standard_part_attributes_fields, sizeof (Dwg_AcmDataEntryImpl_standard_part_attributes) },	/* 2892 */
   { "AcmDataEntryPartImpl", 0, NULL, _dwg_AcmDataEntryPartImpl_fields, sizeof (Dwg_AcmDataEntryPartImpl) },	/* 2893 */
   { "AcmDatumId", 0, NULL, _dwg_AcmDatumId_fields, sizeof (Dwg_AcmDatumId) },	/* 2894 */
   { "AcmDatumIdImpl", 0, NULL, _dwg_AcmDatumIdImpl_fields, sizeof (Dwg_AcmDatumIdImpl) },	/* 2895 */
