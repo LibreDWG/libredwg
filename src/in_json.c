@@ -4909,6 +4909,26 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                                          dwg_dynapi_common_object_fields ()))
                     continue;
                 }
+              // The AM objects have their data in the embedded struct of
+              // their implementation class, which is written without its
+              // name.
+              if (_obj && fields)
+                {
+                  const Dwg_DYNAPI_field *mf = find_field (fields, "am");
+                  if (mf && memBEGINc (mf->type, "Dwg_"))
+                    {
+                      char *sub = dwg_dynapi_subclass_name (mf->type);
+                      const Dwg_DYNAPI_field *sf
+                          = sub ? dwg_dynapi_subclass_fields (sub) : NULL;
+                      int found = sf
+                                  && _set_struct_field (
+                                      dat, obj, tokens,
+                                      (char *)_obj + mf->offset, sub, key, sf);
+                      free (sub);
+                      if (found)
+                        continue;
+                    }
+                }
 
               // This should now be handled in _set_struct_field, recursively.
               // esp for TABLE's

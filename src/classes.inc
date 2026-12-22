@@ -165,8 +165,8 @@
 /* The unstable classes of the verticals have objects in the test drawings
    which are read and written back alike, and most of their fields are
    named. The others are debugging classes.
-   They have no DXF groups, and the JSON importer cannot read their nested
-   structs. So in a release they are not written to a DXF, and to JSON as
+   They have no DXF groups, and not all their nested structs are read back
+   from JSON. So in a release they are not written to a DXF, and to JSON as
    unknown objects with their raw bits, as the debugging classes are. */
 #ifdef USE_PLUGINS
 # define UNSTABLE_VERTICAL_CLASS(_plugin, action, _name) \
