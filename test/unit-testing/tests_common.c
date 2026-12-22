@@ -930,6 +930,8 @@ main (int argc, char *argv[])
               || DWG_TYPE == DWG_TYPE_ACMBOMROW
               || DWG_TYPE == DWG_TYPE_ACGREFACADMASTER
               || DWG_TYPE == DWG_TYPE_ACMPARTLIST
+              || DWG_TYPE == DWG_TYPE_ACMBALLOON
+              || DWG_TYPE == DWG_TYPE_STDPART2D
               || DWG_TYPE == DWG_TYPE_ACMSURFSYM)
             {
               error += test_code_nodist (prefix, "2013/JW.dwg", cov);

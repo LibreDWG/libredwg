@@ -76,10 +76,14 @@ Major features:
     reference DXF has only the object header)
   * Mechanical debugging -> unstable with DXF output: ACGREFACADMASTER, a
     version and 9 flags, whose fields are not in its DXF
-  * Mechanical unstable -> unstable with DXF output: the parts list and
-    surface texture symbol entities ACMPARTLIST and ACMSURFSYM. Their DXF
-    has only the common entity data with the proxy graphics, as ODA writes
-    them. No Mechanical subclass markers are written to DXF anymore.
+  * Mechanical unstable -> unstable with DXF output: the parts list,
+    surface texture symbol, balloon and standard part entities ACMPARTLIST,
+    ACMSURFSYM, ACMBALLOON and STDPART2D. Their DXF has only the common
+    entity data with the proxy graphics, as ODA writes them. No Mechanical
+    subclass markers are written to DXF anymore.
+  * JSON import of the nested arrays of the Mechanical classes, which have
+    the class again (leader nodes, variant dictionaries, region loops), of
+    their binary chunks and of their arrays with another count name.
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the
     object.
