@@ -1061,7 +1061,7 @@ my %DXFNAME = (
 {
     open my $fh, "<", "$srcdir/classes.inc" or die "classes.inc: $!";
     while (<$fh>) {
-        if (/^\s*(?:AECC?|AM)(?:_UNSTABLE|)_CLASS_CPP_DXF\s*\(ACTION,\s*(\w+),\s*(\w+),/
+        if (/^\s*(?:AECC?|AM)(?:_UNSTABLE|)_CLASS_CPP_DXF(?:_ALLOW_DXF|)\s*\(ACTION,\s*(\w+),\s*(\w+),/
             )
         {
             $DXFNAME{$1} = $2 unless exists $DXFNAME{$1};
@@ -2372,7 +2372,7 @@ while (<$in>) {
     elsif (
         /^\s*UNSTABLE_CLASS(?:_DXF|_CPP|)(?:_ALLOW_DXF|)\s*\(ACTION,\s+(.+?)[,\)]/
         or
-        /^\s*(?:ACID_CLASS(?:_ALLOW_DXF|)|(?:AEC|AM)_UNSTABLE_CLASS(?:_CPP_DXF|)|AECC_UNSTABLE_CLASS)\s*\(ACTION,\s+(.+?)[,\)]/
+        /^\s*(?:ACID_CLASS(?:_ALLOW_DXF|)|(?:AECC?|AM)_UNSTABLE_CLASS(?:_CPP_DXF|)(?:_ALLOW_DXF|))\s*\(ACTION,\s+(.+?)[,\)]/
         )
     {
         $UNSTABLE{$1}++;
