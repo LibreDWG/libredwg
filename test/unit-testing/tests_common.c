@@ -928,7 +928,9 @@ main (int argc, char *argv[])
               || DWG_TYPE == DWG_TYPE_AM_DWGMGR_NAME
               || DWG_TYPE == DWG_TYPE_ACMDATAENTRYBLOCK
               || DWG_TYPE == DWG_TYPE_ACMBOMROW
-              || DWG_TYPE == DWG_TYPE_ACGREFACADMASTER)
+              || DWG_TYPE == DWG_TYPE_ACGREFACADMASTER
+              || DWG_TYPE == DWG_TYPE_ACMPARTLIST
+              || DWG_TYPE == DWG_TYPE_ACMSURFSYM)
             {
               error += test_code_nodist (prefix, "2013/JW.dwg", cov);
               error += test_code_nodist (
