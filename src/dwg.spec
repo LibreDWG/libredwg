@@ -3222,6 +3222,13 @@ DWG_ENTITY_END
 DWG_ENTITY (MLINE)
 
   SUBCLASS (AcDbMline)
+#ifdef IS_DXF
+  { // the name of the MLINESTYLE itself, not its key in the dictionary
+    Dwg_Object *style = dwg_ref_object ((Dwg_Data *)dwg, _obj->mlinestyle);
+    if (style && style->fixedtype == DWG_TYPE_MLINESTYLE)
+      VALUE_T (style->tio.object->tio.MLINESTYLE->name, 2)
+  }
+#endif
   DXF { FIELD_HANDLE (mlinestyle, 5, 340); }
   FIELD_BD (scale, 40);
   FIELD_RC (justification, 70); /* spec typo. spec says EC instead of RC */

@@ -97,6 +97,12 @@ check_subentity() {
                 i=$((i+1))
             fi
         fi
+        # the style name before its handle
+        if [ "$base" = example ] &&
+           ! grep -A2 '^AcDbMline.$' "$tgt" | grep -qi '^STANDARD.$'; then
+            echo "$tgt: MLINE without style name"
+            i=$((i+1))
+        fi
         grep -A8 ^VERTEX "$dxf" >tmp1
         grep -A8 ^VERTEX "$tgt" >tmp2
         d="$(diff -b -U1 tmp1 tmp2)"
