@@ -30,8 +30,16 @@ endif()
 string(STRIP "${NL_PACKAGE_VERSION}" PACKAGE_VERSION)
 message(STATUS "PACKAGE_VERSION: ${PACKAGE_VERSION}")
 
+# for @PERL@ in the test scripts, as with autotools
+find_package(Perl)
+if(PERL_FOUND)
+  set(PERL "${PERL_EXECUTABLE}")
+else()
+  set(PERL "perl")
+endif()
+
 set(LIBREDWG_SO_VERSION "0:14:0")
-execute_process(COMMAND perl -an "${CMAKE_CURRENT_SOURCE_DIR}/build-aux/get-so-version.pl"
+execute_process(COMMAND ${PERL} -an "${CMAKE_CURRENT_SOURCE_DIR}/build-aux/get-so-version.pl"
                         "${CMAKE_CURRENT_SOURCE_DIR}/configure.ac"
                 OUTPUT_VARIABLE LIBREDWG_SO_VERSION
                 OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -493,7 +501,7 @@ endif()
 
 add_custom_target(
   regen-dynapi
-  COMMAND perl src/gen-dynapi.pl
+  COMMAND ${PERL} src/gen-dynapi.pl
   DEPENDS src/gen-dynapi.pl include/dwg.h)
 
 add_custom_target(
