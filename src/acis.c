@@ -3720,6 +3720,20 @@ acis_loop_points (const Acis_Model *m, unsigned loop, unsigned segments,
   return 0;
 }
 
+/* The period multiple of an angle, clamped: the (u, v) parameters are
+   computed from the SAT, so a huge or NaN value would convert outside the
+   range of int (undefined), and the k loops of the callers would then run
+   over the whole int range. */
+#define ACIS_MAX_PERIODS 1024
+
+static int
+acis_periods (const double k)
+{
+  if (!(k > -(double)ACIS_MAX_PERIODS)) // false for NaN
+    return -ACIS_MAX_PERIODS;
+  return k < (double)ACIS_MAX_PERIODS ? (int)k : ACIS_MAX_PERIODS;
+}
+
 static int
 winding (const Uv_Loop *l, int v)
 {
@@ -3730,7 +3744,7 @@ winding (const Uv_Loop *l, int v)
     tot += v ? l->p[i + 1].v - l->p[i].v : l->p[i + 1].u - l->p[i].u;
   tot += wrap_pi (v ? l->p[0].v - l->p[l->n - 1].v
                     : l->p[0].u - l->p[l->n - 1].u);
-  return (int)round (tot / TWO_PI);
+  return acis_periods (round (tot / TWO_PI));
 }
 
 /* segments: of a full circle edge */
@@ -3891,8 +3905,8 @@ shift_range (int per, double lo, double hi, double qmin, double qmax, int *k0,
       *k0 = *k1 = 0;
       return;
     }
-  *k0 = (int)floor ((qmin - hi) / TWO_PI) - 1;
-  *k1 = (int)ceil ((qmax - lo) / TWO_PI) + 1;
+  *k0 = acis_periods (floor ((qmin - hi) / TWO_PI)) - 1;
+  *k1 = acis_periods (ceil ((qmax - lo) / TWO_PI)) + 1;
 }
 
 /* The signed boundary crossings along the path from R to P: first along u,
@@ -4109,9 +4123,9 @@ iso_params (int n, double a, double b, int closed, double period, int singular,
       const double step = period / n;
       if (span >= step - 1e-9)
         {
-          const double k0 = ceil ((a - 1e-9) / step),
-                       k1 = floor ((b + 1e-9) / step);
-          for (int i = (int)k0; i <= (int)k1 && k < 256; i++)
+          const int k0 = acis_periods (ceil ((a - 1e-9) / step)),
+                    k1 = acis_periods (floor ((b + 1e-9) / step));
+          for (int i = k0; i <= k1 && k < 256; i++)
             out[k++] = i * step;
           return k;
         }
