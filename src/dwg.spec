@@ -3222,7 +3222,26 @@ DWG_ENTITY_END
 DWG_ENTITY (MLINE)
 
   SUBCLASS (AcDbMline)
-  DXF { FIELD_HANDLE (mlinestyle, 5, 340); }
+#ifdef IS_DXF
+  {
+    // GH #1743: 2 is the name of the MLINESTYLE object, not the dictionary
+    // key. In the order of AutoCAD and ODA.
+    Dwg_Object *style = _obj->mlinestyle
+                            ? dwg_ref_object_silent (dwg, _obj->mlinestyle)
+                            : NULL;
+    if (style && style->fixedtype == DWG_TYPE_MLINESTYLE
+        && style->tio.object->tio.MLINESTYLE->name)
+      VALUE_T (style->tio.object->tio.MLINESTYLE->name, 2);
+  }
+  FIELD_HANDLE (mlinestyle, 5, 340);
+  FIELD_BD (scale, 40);
+  FIELD_RC (justification, 70);
+  FIELD_BS (flags, 71);
+  FIELD_BS (num_verts, 72);
+  FIELD_RCu (num_lines, 73);
+  FIELD_3DPOINT (base_point, 10);
+  FIELD_3DPOINT (extrusion, 210);
+#else
   FIELD_BD (scale, 40);
   FIELD_RC (justification, 70); /* spec typo. spec says EC instead of RC */
   LOG_MLINE_JUSTIFICATION
