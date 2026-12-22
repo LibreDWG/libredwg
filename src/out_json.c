@@ -462,7 +462,8 @@ static char *_path_field (const char *path);
     {                                                                         \
       if (!bit_isnan (_obj->nam.x) && !bit_isnan (_obj->nam.y))               \
         {                                                                     \
-          FIRSTPREFIX fprintf (dat->fh, "\"" #nam "\":%s", JSON_SPC);         \
+          FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam),         \
+                               JSON_SPC);                                     \
           VALUE_2RD (_obj->nam, dxf);                                         \
         }                                                                     \
     }
@@ -471,7 +472,8 @@ static char *_path_field (const char *path);
       if (!bit_isnan (_obj->nam.x) && !bit_isnan (_obj->nam.y)                \
           && !bit_isnan (_obj->nam.z))                                        \
         {                                                                     \
-          FIRSTPREFIX fprintf (dat->fh, "\"" #nam "\":%s", JSON_SPC);         \
+          FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam),         \
+                               JSON_SPC);                                     \
           VALUE_3RD (_obj->nam, dxf);                                         \
         }                                                                     \
     }
@@ -492,12 +494,12 @@ static char *_path_field (const char *path);
     }
 #  define FIELD_2RD(nam, dxf)                                                 \
     {                                                                         \
-      FIRSTPREFIX fprintf (dat->fh, "\"" #nam "\":%s", JSON_SPC);             \
+      FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam), JSON_SPC);  \
       VALUE_2RD (_obj->nam, dxf);                                             \
     }
 #  define FIELD_3RD(nam, dxf)                                                 \
     {                                                                         \
-      FIRSTPREFIX fprintf (dat->fh, "\"" #nam "\":%s", JSON_SPC);             \
+      FIRSTPREFIX fprintf (dat->fh, JSON_KEY, _path_field (#nam), JSON_SPC);  \
       VALUE_3RD (_obj->nam, dxf);                                             \
     }
 #  define SUB_FIELD_BD(o, nam, dxf)                                           \

@@ -153,8 +153,9 @@ static int DWG_PRIVATE_N (ACTION, AECC_ImpObj) (
 /* a null id */
 #define AEC_ISNULL(hdl) (!(hdl) || !(hdl)->absolute_ref)
 
-/* A condition on a string is kept as flag, for its dependent fields */
-#ifdef IS_DECODER
+/* A condition on a string is kept as flag, for its dependent fields. The
+   encoder sets it again, as the importers do not keep it. */
+#if defined(IS_DECODER) || defined(IS_ENCODER)
 static bool
 aec_streq (const BITCODE_T str, const char *text)
 {
@@ -330,7 +331,7 @@ aec_streq (const BITCODE_T str, const char *text)
             break;                                                            \
           }
 /* the same after a field of another type: the end by its value */
-#ifdef IS_DECODER
+#if defined(IS_DECODER) || defined(IS_ENCODER)
 #  define AEC_SET_FLAG(flag, cond) _obj->flag = (cond) ? 1 : 0
 #else
 #  define AEC_SET_FLAG(flag, cond)
@@ -349,6 +350,20 @@ aec_streq (const BITCODE_T str, const char *text)
     AEC_ENDARRAY;                                                             \
     AEC_FREE (name);                                                          \
   }
+/* The encoder writes the end text, when the last element is not the end,
+   e.g. without any elements from a DXF, which has none of the fields. */
+#ifdef IS_ENCODER
+#  define AEC_UNTIL_END(name, numname, flag, text)                            \
+    if (!_obj->numname || !_obj->name[_obj->numname - 1].flag)                \
+      {                                                                       \
+        BITCODE_T _end = bit_utf8_to_T (text);                                \
+        bit_write_T (dat->version < R_2007 ? dat : str_dat, _end);            \
+        LOG_TRACE (#name " end: \"%s\" [T 0]\n", text);                       \
+        free (_end);                                                          \
+      }
+#else
+#  define AEC_UNTIL_END(name, numname, flag, text)
+#endif
 
 #if defined (IS_DECODER)
 #  define AEC_PT_VECTOR(name, type, size, dxf)                                \

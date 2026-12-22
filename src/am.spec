@@ -6388,6 +6388,7 @@ DWG_AEC_CLASS (AmgSettingsObjImpl)
           FIELD_HANDLE (params[i1].id_value, 5, 0);
         }
   AEC_END_REPEAT_UNTIL (params)
+  AEC_UNTIL_END (params, num_params, is_end, "{DWGSETTINGSEND}");
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (GeObject)
