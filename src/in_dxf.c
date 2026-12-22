@@ -1627,8 +1627,27 @@ const Dwg_DYNAPI_field *
 find_numfield (const Dwg_DYNAPI_field *restrict fields,
                const char *restrict key)
 {
+  static const struct
+  {
+    const char *key, *num;
+  } am_counts[] = {
+    { "refs", "count" }, // DbRefAcMeValArray
+    { "ref_pairs", "num_pairs" },
+    { "unknown_150s", "num_unknown_150" },
+    { "assoc_sheet_ids", "num_sheet_ids" },
+    { "all_balloons", "num_balloons" }, // AcmBomRowImpl
+    { "all_balloons_with_mirrors", "num_unknown_58" },
+    { "segment_points", "num_segments" },
+    { "segment_flags", "num_segments" },
+    { "segment_names", "num_segments" },
+    { "segment_annot_offsets", "num_segments" },
+    { "segments_unknown_40", "num_segments" },
+    { "segment_types", "num_segments" },
+    { "segments_unknown_5c", "num_segments" },
+  };
   const Dwg_DYNAPI_field *f;
   char s[80];
+  int plain = 0;
   strcpy (s, "num_");
   strcat (s, key);
   // see gen-dynapi.pl:1102
@@ -1686,23 +1705,47 @@ search:
           goto search;
         }
     }
-  // or num_owner
-  if (strEQc (key, "vertex"))
+  if (plain == 2)
+    return NULL;
+  if (!plain)
     {
-      strcpy (s, "num_owned");
-      goto search;
+      // or num_owner
+      if (strEQc (key, "vertex") && strNE (s, "num_owned"))
+        {
+          strcpy (s, "num_owned");
+          goto search;
+        }
+      // there are two of them
+      if (strEQc (key, "paths") && strNE (s, "num_segs_or_paths"))
+        {
+          strcpy (s, "num_segs_or_paths");
+          goto search;
+        }
+      // not a DICTIONARY: ASSOCARRAYMODIFYACTIONBODY
+      if (strEQc (key, "items") && strEQc (s, "numitems"))
+        {
+          strcpy (s, "num_items");
+          goto search;
+        }
+      // the other counts are of the core classes. Else the plain count,
+      // as AmgStdPartImpl.num_entities
+      if (strNE (s + 4, key) || !memBEGINc (s, "num_"))
+        {
+          plain = 1;
+          strcpy (s, "num_");
+          strcat (s, key);
+          goto search;
+        }
     }
-  // there are two of them
-  if (strEQc (key, "paths") && strNE (s, "num_segs_or_paths"))
+  // the arrays of am.spec with another count
+  plain = 2;
+  for (unsigned i = 0; i < sizeof (am_counts) / sizeof (am_counts[0]); i++)
     {
-      strcpy (s, "num_segs_or_paths");
-      goto search;
-    }
-  // not a DICTIONARY: ASSOCARRAYMODIFYACTIONBODY
-  if (strEQc (key, "items") && strEQc (s, "numitems"))
-    {
-      strcpy (s, "num_items");
-      goto search;
+      if (strEQ (key, am_counts[i].key))
+        {
+          strcpy (s, am_counts[i].num);
+          goto search;
+        }
     }
   return NULL;
 }

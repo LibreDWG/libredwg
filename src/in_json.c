@@ -2646,7 +2646,8 @@ json_set_numfield (void *restrict _obj,
       if (strEQc (f->name, "numdashes") || strEQc (f->name, "numitems")
           || strEQc (f->name, "data_numbits") || strEQc (f->name, "num_hdls")
           || strEQc (f->name, "numelems") || strEQc (f->name, "num_ents")
-          || strEQc (f->name, "num_segs_or_paths"))
+          || strEQc (f->name, "num_segs_or_paths")
+          || strEQc (f->name, "num_segments"))
         {
           switch (f->size)
             {
@@ -2875,6 +2876,28 @@ json_is_inline_struct_array (const Dwg_DYNAPI_field *restrict f)
   return size_elem > 0 && f->size > (unsigned)size_elem;
 }
 
+// The array of a class which has the class again, declared before its
+// element as "struct _dwg_<class>_<field>*". E.g. GeVariant.dict,
+// AcmCLeaderNode.nodes. An owned array, not a back-pointer.
+static bool
+json_is_self_array (const char *restrict name,
+                    const Dwg_DYNAPI_field *restrict f)
+{
+  const size_t nlen = strlen (name);
+  const size_t klen = strlen (f->name);
+  const char *s = f->type;
+  if (!memBEGINc (s, "struct _dwg_"))
+    return false;
+  s += strlen ("struct _dwg_");
+  if (strncmp (s, name, nlen) || s[nlen] != '_')
+    return false;
+  s += nlen + 1;
+  return !strncmp (s, f->name, klen) && s[klen] == '*' && !s[klen + 1];
+}
+// as AEC_MAX_DEPTH, the decoder limit
+#define JSON_MAX_SELF_DEPTH 64
+static int json_self_depth = 0;
+
 // needs to be recursive, for search in subclasses
 static int
 _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
@@ -2886,6 +2909,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
   const Dwg_DYNAPI_field *f = (Dwg_DYNAPI_field *)fields;
   const jsmntok_t *t = &tokens->tokens[tokens->index];
   int error = 0;
+  bool is_self_array = false;
   LOG_INSANE ("-search %s key %s: %s %.*s\n", name, key, t_typename[t->type],
               t->end - t->start, &dat->chain[t->start]);
   JSON_TOKENS_CHECK_OVERFLOW_ERR;
@@ -2920,7 +2944,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
       // Back-pointers (parent, dwg, *_parent: struct _dwg_*), the handleref
       // and the eed are not owned by this field, or have their own count:
       // never set from JSON (CWE-416, CWE-763).
-      if (f->size == sizeof (void *)
+      is_self_array = t->type == JSMN_ARRAY && json_is_self_array (name, f);
+      if (f->size == sizeof (void *) && !is_self_array
           && (memBEGINc (f->type, "struct ") || strEQc (f->type, "Dwg_Eed*")
               || strEQc (f->type, "Dwg_Handle*")))
         {
@@ -2973,6 +2998,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                    || (strrchr (key, '.')
                        && memBEGINc (strrchr (key, '.') + 1, "num_"))
                    || strEQc (key, "shsw_num_blocks")
+                   // DbRefAcMeValArray: the count of its refs
+                   || (strEQc (key, "count") && find_field (fields, "refs"))
                    || (strEQc (key, "sab_size")
                        && find_field (fields, "acis_data"))))
         {
@@ -3075,6 +3102,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   && strEQc (name, "LOFTEDSURFACE_Profile"))
               || (strEQc (key, "binary_data")
                   && strEQc (name, "SPATIAL_INDEX"))
+              // AmgBhBgEntityImpl, AmgBhHardwareImpl
+              || (strEQc (key, "chunk") && find_field (fields, "chunk_size"))
               || json_surface_sizename (name, key)) // is BINARY
             {
               // convert from hex
@@ -3680,7 +3709,8 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           JSON_TOKENS_CHECK_OVERFLOW_ERR
         }
       // subclass arrays:
-      else if (t->type == JSMN_ARRAY && memBEGINc (f->type, "Dwg_"))
+      else if (t->type == JSMN_ARRAY
+               && (memBEGINc (f->type, "Dwg_") || is_self_array))
         {
           int num_elems = t->size;
           int size_elem;
@@ -3689,7 +3719,15 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           int max_elems = 0;
           // strip off Dwg_ and final *
           // e.g. 'Dwg_MLINESTYLE_line*' => 'MLINESTYLE_line'
-          char *subclass = dwg_dynapi_subclass_name (f->type);
+          char *subclass;
+          if (is_self_array && json_self_depth >= JSON_MAX_SELF_DEPTH)
+            {
+              LOG_ERROR ("%s.%s nested too deep, ignored", name, key);
+              json_advance_unknown (dat, tokens, t->type, 0);
+              JSON_TOKENS_CHECK_OVERFLOW_ERR
+              return error | 1; // found
+            }
+          subclass = dwg_dynapi_subclass_name (f->type);
           if (!subclass)
             {
               LOG_ERROR ("Unknown subclass type %s", f->type);
@@ -3796,16 +3834,28 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   JSON_TOKENS_CHECK_OVERFLOW_ERR
                   json_fixed_key (key1, dat, tokens);
                   LOG_INSANE ("-search %s key: %s\n", subclass, key1);
+                  // ignore the subclass markers of the nested classes
+                  if (strEQc (key1, "_subclass"))
+                    {
+                      JSON_TOKENS_CHECK_OVERFLOW_ERR
+                      json_advance_unknown (
+                          dat, tokens, tokens->tokens[tokens->index].type, 0);
+                      continue;
+                    }
                   f1 = dwg_dynapi_subclass_field (subclass, key1);
                   if (f1)
                     {
                       // subclass offset for _obj
                       void *off = &elems[k * size_elem];
+                      int found;
                       LOG_INSANE ("subclass offset %u, %u of %u\n", f->offset,
                                   f1->offset,
                                   dwg_dynapi_fields_size (subclass));
-                      if (!_set_struct_field (dat, obj, tokens, off, subclass,
-                                              key1, sfields))
+                      json_self_depth += is_self_array;
+                      found = _set_struct_field (dat, obj, tokens, off,
+                                                 subclass, key1, sfields);
+                      json_self_depth -= is_self_array;
+                      if (!found)
                         ++tokens->index;
                     }
                   // the embedded value is written without its own object:
@@ -3927,6 +3977,14 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               JSON_TOKENS_CHECK_OVERFLOW_ERR
               json_fixed_key (key1, dat, tokens);
               LOG_INSANE ("-search %s key %s\n", subclass, key1);
+              // ignore the subclass markers of the nested classes
+              if (strEQc (key1, "_subclass"))
+                {
+                  JSON_TOKENS_CHECK_OVERFLOW_ERR
+                  json_advance_unknown (dat, tokens,
+                                        tokens->tokens[tokens->index].type, 0);
+                  continue;
+                }
               for (f1 = sfields; f1->name; f1++)
                 if (strEQ (f1->name, key1))
                   break;

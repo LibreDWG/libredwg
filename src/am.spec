@@ -6065,7 +6065,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgBhBgEntityImpl)
   FIELD_BS (chunk_size, 0);
-  FIELD_TF (chunk, _obj->chunk_size, 0);
+  FIELD_BINARY (chunk, _obj->chunk_size, 0);
   FIELD_BL (num_subents, 0);
   AEC_REPEAT (_obj->num_subents, subents, Dwg_AmgBhBgEntityImpl_subents, i1)
       AEC_SUB (subents[i1].subent, AmgBhBgSubEnt);
@@ -6083,7 +6083,7 @@ DWG_AEC_CLASS (AmgBhHardwareImpl)
   FIELD_BL (major_version, 0);
   FIELD_BL (minor_version, 0);
   FIELD_BS (chunk_size, 0);
-  FIELD_TF (chunk, _obj->chunk_size, 0);
+  FIELD_BINARY (chunk, _obj->chunk_size, 0);
   FIELD_BL (hide_inside, 0);
   FIELD_BL (default_hide_contour, 0);
 DWG_AEC_CLASS_END
