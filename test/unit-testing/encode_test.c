@@ -20,6 +20,10 @@ static size_t max_alloc_size;
 #define bit_chain_alloc_size(dat, size)                                       \
   (max_alloc_size = MAX (max_alloc_size, (size_t)(size)),                    \
    bit_chain_alloc_size (dat, size))
+#include "decode.h"
+/* GH #1747: write the FileDepList in many small raw pages */
+#define section_max_decomp_size(dwg, id)                                      \
+  ((id) == SECTION_FILEDEPLIST ? 32 : section_max_decomp_size (dwg, id))
 // #include "common.h"
 // CLANG_DIAG_IGNORE (-Wpragma-pack)
 #include "encode.c"
@@ -1855,6 +1859,9 @@ r2004_container_test (void)
                   "(error 0x%x)",
                   enc[i].name, dwg_version_type (enc[i].version),
                   (unsigned)back.num_objects, (unsigned)num_objects, error);
+          else if (strEQc (enc[i].name, "2013/Arc.dwg")
+                   && back.filedeplist.num_files != 1)
+            fail ("r2004 container: FileDepList pages not read back");
           else
             ok ("r2004 container: %s as %s, %u objects read back", enc[i].name,
                 dwg_version_type (enc[i].version), (unsigned)num_objects);
