@@ -165,6 +165,11 @@ Major features:
     values without the 70 code, as AutoCAD writes them.
 
 API breaking changes:
+  * The XRECORD xdata is one array of num_xdata Dwg_Resbuf, indexable as
+    xdata[i]. nextrb still links to the next element, so walking the list
+    works as before. Add to it only with dwg_add_XRECORD_*, never by
+    linking an own Dwg_Resbuf. dwg_obj_xrecord_set_xdata copies the given
+    list, and sets num_xdata.
   * Changed field names and types of the promoted classes:
     BLOCK* num_propinfos -> next_nodeid, BLOCKLOOKUPPARAMETER no
     unknown_t, ASSOC3POINTANGULARDIMACTIONBODY.class_version is BL.

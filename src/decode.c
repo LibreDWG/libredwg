@@ -5396,30 +5396,62 @@ dwg_decode_common_entity_handle_data (Bit_Chain *dat, Bit_Chain *hdl_dat,
   return error;
 }
 
+/* Frees the XRECORD xdata, one array of Dwg_Resbuf, with nextrb linked to
+   the next element. */
 void
 dwg_free_xdata_resbuf (Dwg_Resbuf *rbuf)
 {
-  while (rbuf)
+  for (Dwg_Resbuf *rb = rbuf; rb; rb = rb->nextrb)
     {
-      Dwg_Resbuf *next = rbuf->nextrb;
-      short type = dwg_resbuf_value_type (rbuf->type);
+      short type = dwg_resbuf_value_type (rb->type);
       if (type == DWG_VT_STRING || type == DWG_VT_BINARY)
-        free (rbuf->value.str.u.data);
-      free (rbuf);
-      rbuf = next;
+        free (rb->value.str.u.data);
     }
+  free (rbuf);
 }
 
-// TODO: unify with eed[], use an array not linked list.
+/* The XRECORD xdata is one array of num_xdata Dwg_Resbuf, indexable as
+   xdata[i]. It is still a list also: the nextrb of each element is the
+   next element, and NULL for the last.
+   Appends a zeroed element, and returns it, or NULL when out of memory.
+   The array grows by powers of two, so it may move: no pointer into it is
+   valid afterwards. */
+Dwg_Resbuf *
+dwg_xdata_append (Dwg_Object_XRECORD *restrict obj)
+{
+  Dwg_Resbuf *rb = obj->xdata;
+  BITCODE_BL n = rb ? obj->num_xdata : 0;
+  if (!(n & (n - 1))) // 0 or a power of two: full
+    {
+      const size_t cap = n ? (size_t)n * 2 : 1;
+      if (cap > SIZE_MAX / sizeof (Dwg_Resbuf) || n == UINT32_MAX)
+        return NULL;
+      rb = (Dwg_Resbuf *)realloc (rb, cap * sizeof (Dwg_Resbuf));
+      if (!rb)
+        return NULL;
+      for (BITCODE_BL i = 0; i + 1 < n; i++)
+        rb[i].nextrb = &rb[i + 1];
+      obj->xdata = rb;
+    }
+  memset (&rb[n], 0, sizeof (Dwg_Resbuf));
+  if (n)
+    rb[n - 1].nextrb = &rb[n];
+  obj->num_xdata = n + 1;
+  return &rb[n];
+}
+
 Dwg_Resbuf *
 dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
                   BITCODE_BL xdata_size)
 {
-  Dwg_Resbuf *rbuf, *root = NULL, *curr = NULL;
+  Dwg_Resbuf tmp, *rbuf = &tmp;
   size_t start_address, end_address, curr_address;
   BITCODE_BL i, num_xdata = 0;
   BITCODE_RS length;
 
+  dwg_free_xdata_resbuf (obj->xdata);
+  obj->xdata = NULL;
+  obj->num_xdata = 0;
   start_address = dat->byte;
   end_address = start_address + (size_t)xdata_size;
   if (obj->parent && obj->parent->objid)
@@ -5456,28 +5488,21 @@ dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
   while (dat->byte < end_address)
     {
       enum RESBUF_VALUE_TYPE vtype;
-      rbuf = (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
-      if (!rbuf)
-        {
-          LOG_ERROR ("Out of memory");
-          dwg_free_xdata_resbuf (root);
-          return NULL;
-        }
-      rbuf->nextrb = NULL;
+      Dwg_Resbuf *last;
+      // read into tmp, the array may move
+      memset (&tmp, 0, sizeof (tmp));
       rbuf->type = bit_read_RS (dat);
       LOG_HANDLE ("  xdata[%u] type: " FORMAT_RS " [RS]\n", num_xdata,
                   rbuf->type);
       if (dat->byte == curr_address || dat->byte >= end_address)
         {
           // no advance, by dat overflow
-          free (rbuf);
           dat->byte = end_address;
           break;
         }
       if (rbuf->type < 0 || rbuf->type >= 2000)
         {
           LOG_ERROR ("Invalid xdata type %d [RS]", rbuf->type);
-          free (rbuf);
           dat->byte = end_address;
           break;
         }
@@ -5513,14 +5538,8 @@ dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
                     LOG_ERROR ("Out of memory");
                     obj->xdata_size = 0;
                     obj->num_xdata = 0;
-                    if (root)
-                      {
-                        dwg_free_xdata_resbuf (root);
-                        if (rbuf)
-                          free (rbuf);
-                      }
-                    else
-                      dwg_free_xdata_resbuf (rbuf);
+                    dwg_free_xdata_resbuf (obj->xdata);
+                    obj->xdata = NULL;
                     return NULL;
                   }
                 rbuf->value.str.is_tu = 1;
@@ -5614,31 +5633,29 @@ dwg_decode_xdata (Bit_Chain *restrict dat, Dwg_Object_XRECORD *restrict obj,
                      rbuf->type);
           LOG_WARN ("xdata read %" PRIuSIZE ", expected %d",
                     dat->byte - start_address, obj->xdata_size);
-          dwg_free_xdata_resbuf (rbuf);
-          if (curr)
-            curr->nextrb = NULL;
           dat->byte = end_address;
-          obj->num_xdata = num_xdata;
-          return root;
+          return obj->xdata;
         }
+      last = dwg_xdata_append (obj);
+      if (!last)
+        {
+          LOG_ERROR ("Out of memory");
+          if (vtype == DWG_VT_STRING || vtype == DWG_VT_BINARY)
+            free (rbuf->value.str.u.data);
+          obj->xdata_size = 0;
+          obj->num_xdata = 0;
+          dwg_free_xdata_resbuf (obj->xdata);
+          obj->xdata = NULL;
+          return NULL;
+        }
+      *last = tmp;
       num_xdata++;
-
-      if (!curr)
-        {
-          curr = root = rbuf;
-        }
-      else
-        {
-          curr->nextrb = rbuf;
-          curr = rbuf;
-        }
       curr_address = dat->byte;
     }
   if (dat->byte - start_address != obj->xdata_size)
     LOG_WARN ("xdata read %" PRIuSIZE ", expected %d",
               dat->byte - start_address, obj->xdata_size);
-  obj->num_xdata = num_xdata;
-  return root;
+  return obj->xdata;
 }
 
 static BITCODE_BB

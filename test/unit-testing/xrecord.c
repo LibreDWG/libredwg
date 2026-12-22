@@ -22,23 +22,28 @@ api_process (dwg_object *obj)
   // CHK_ENTITY_TYPE_W_OBJ (xrecord, XRECORD, xdata, TV);
   if (!dwg_dynapi_entity_value (xrecord, "XRECORD", "xdata", &xdata, NULL))
     fail ("dwg_dynapi_entity_value");
-#if 0
-  else
-      // TODO: is xdata is still a linked list, not an array
-      for (BITCODE_BL i=0; i<num_xdata; i++)
-        {
-          if (xdata[i] && xrecord->xdata[i] &&
-              !memcmp(&xdata[i], &xrecord->xdata[i], sizeof (Dwg_Resbuf)))
-            pass ();
-          else
-            fail ("xrecord->xdata[%d]", i);
-        }
-#else
   if (xdata == xrecord->xdata)
     pass ();
   else
     fail ("xrecord->xdata[0]");
-#endif
+  // one array, and linked by nextrb
+  if (xdata)
+    {
+      BITCODE_BL i = 0;
+      for (const Dwg_Resbuf *rb = xdata; rb; rb = rb->nextrb, i++)
+        {
+          if (i >= num_xdata || rb != &xdata[i])
+            {
+              fail ("xrecord->xdata[%u]", (unsigned)i);
+              break;
+            }
+        }
+      if (i == num_xdata)
+        pass ();
+      else
+        fail ("xrecord->xdata: %u of num_xdata %u", (unsigned)i,
+              (unsigned)num_xdata);
+    }
   CHK_ENTITY_TYPE_W_OBJ (xrecord, XRECORD, num_objid_handles, BL);
   CHK_ENTITY_HV (xrecord, XRECORD, objid_handles, num_objid_handles);
 }

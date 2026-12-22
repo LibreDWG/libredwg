@@ -2502,7 +2502,9 @@ struct _dwg_binary_chunk
 };
 
 /**
- result buffers: xdata linked list of dxf group - value pairs.
+ result buffers: xdata of dxf group - value pairs.
+ The XRECORD xdata is one array of num_xdata elements, and a linked list
+ also: nextrb is the next element, NULL for the last.
  Used as \ref Dwg_Resbuf
  */
 typedef struct _dwg_resbuf
@@ -5027,8 +5029,9 @@ typedef struct _dwg_object_XRECORD
                          1: erase allowed,
                          0x80: cloning allowed */
   BITCODE_BL xdata_size;
-  BITCODE_BL num_xdata; /* computed */
-  Dwg_Resbuf* xdata;
+  BITCODE_BL num_xdata; /* computed, read-only: the size of the xdata
+                           array is derived from it */
+  Dwg_Resbuf* xdata;    /* one array, add to it with dwg_add_XRECORD_* */
   BITCODE_BL num_objid_handles;
   BITCODE_H* objid_handles;
 } Dwg_Object_XRECORD;

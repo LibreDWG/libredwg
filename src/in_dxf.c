@@ -13358,43 +13358,23 @@ find_tablehandle (Dwg_Data *restrict dwg, Dxf_Pair *restrict pair)
   return ref;
 }
 
-// add pair to XRECORD. *lastp is the last rbuf of its xdata list, kept by
-// the caller, to append without walking the list (GH #1701).
+// add pair to XRECORD, at the end of its xdata array
 static Dxf_Pair *
 add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
-           Dxf_Pair *restrict pair, Dwg_Resbuf **restrict lastp)
+           Dxf_Pair *restrict pair)
 {
   BITCODE_BL num_xdata, xdata_size;
-  // add pairs to xdata linked list
   Dwg_Resbuf *rbuf;
   Dwg_Object_XRECORD *_obj = obj->tio.object->tio.XRECORD;
 
-  num_xdata = _obj->num_xdata;
+  num_xdata = _obj->xdata ? _obj->num_xdata : 0;
   xdata_size = _obj->xdata_size;
-  rbuf = (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
+  rbuf = dwg_xdata_append (_obj);
   if (!rbuf)
     {
       LOG_ERROR ("Out of memory");
       return NULL;
     }
-  if (num_xdata && _obj->xdata)
-    {
-      Dwg_Resbuf *prev = *lastp;
-      // add to end, not front
-      if (!prev)
-        {
-          Dwg_Resbuf *xdata = prev = _obj->xdata;
-          while (xdata)
-            {
-              prev = xdata;
-              xdata = xdata->nextrb;
-            }
-        }
-      prev->nextrb = rbuf;
-    }
-  else
-    _obj->xdata = rbuf;
-  *lastp = rbuf;
 
   xdata_size += 2; // RS
   rbuf->type = pair->code;
@@ -13522,8 +13502,6 @@ add_xdata (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
       LOG_ERROR ("Invalid group code in rbuf: %d", rbuf->type);
     }
 
-  num_xdata++;
-  _obj->num_xdata = num_xdata;
   _obj->xdata_size = xdata_size;
   return pair;
 }
@@ -18646,9 +18624,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   // BITCODE_BL rcount1, rcount2, rcount3, vcount;
   // Bit_Chain *hdl_dat, *str_dat;
   int j = 0, k = 0, l = 0, error = 0;
-  int last_field_offset = -1;    // with dxf_fields_in_order
-  int drawingview_40 = 0;        // the reals of its two vectors
-  Dwg_Resbuf *xdata_last = NULL; // the last of the XRECORD xdata
+  int last_field_offset = -1; // with dxf_fields_in_order
+  int drawingview_40 = 0;     // the reals of its two vectors
   BITCODE_BL spline_weight_idx = 0;
   int es_idx[5]
       = { 0, 0, 0, 0, 0 };      // sweep surface matrices 40, 46, 47, 41, 42
@@ -20359,7 +20336,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
           else if (pair->value.s.ptr && strEQc (pair->value.s.ptr, "}"))
             in_reactors = in_xdict = in_blkrefs = 0;
           else if (pair->value.s.ptr && strEQc (name, "XRECORD"))
-            pair = add_xdata (dat, obj, pair, &xdata_last);
+            pair = add_xdata (dat, obj, pair);
           else
             LOG_WARN ("Unknown DXF code 102 %s in %s", pair->value.s.ptr,
                       name);
@@ -20478,7 +20455,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
             }
           else if (obj->fixedtype == DWG_TYPE_XRECORD
                    && strEQc (subclass, "AcDbXrecord"))
-            pair = add_xdata (dat, obj, pair, &xdata_last);
+            pair = add_xdata (dat, obj, pair);
           else if (pair->code == 330
                    && obj->fixedtype == DWG_TYPE_SORTENTSTABLE
                    && obj->tio.object->ownerhandle)
@@ -21244,7 +21221,7 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
               if (pair->code != 280 || xrecord_has_cloning
                   || obj->tio.object->tio.XRECORD->num_xdata)
                 {
-                  pair = add_xdata (dat, obj, pair, &xdata_last);
+                  pair = add_xdata (dat, obj, pair);
                   break;
                 }
               xrecord_has_cloning = true;

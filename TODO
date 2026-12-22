@@ -15,11 +15,8 @@
   records only: 0 instances in all 97 resp. 78 DWGs and the DXFs with them.
 * add test coverage - i.e. an extended example_2018.dwg with all types,
   for the following entities, which are in no test DWG:
-  PROXY_LWPOLYLINE DUMMY BACKGROUND
+  PROXY_LWPOLYLINE DUMMY
   (CAMERA is DXF only, there is never a DWG with it)
-* likewise for the following missing objects: UCS
-* convert XRECORD xdata linked-list ResBuf to array of eed[],
-  same structure as common EED.
 * more dwgfilter examples, as from the osmctools, with keep and drop rules.
 * check osm tools https://gitlab.com/osm-c-tools/osmctools how
   they could import GIS data easier.

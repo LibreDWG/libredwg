@@ -109,6 +109,8 @@ Dwg_Resbuf *dwg_decode_xdata (Bit_Chain *restrict dat,
 
 /* reused with free */
 EXPORT void dwg_free_xdata_resbuf (Dwg_Resbuf *restrict rbuf);
+/* reused with in_dxf, in_json, dwg_api */
+EXPORT Dwg_Resbuf *dwg_xdata_append (Dwg_Object_XRECORD *restrict obj);
 
 /* reused with encode */
 int decompress_R2004_section (Bit_Chain *restrict src,

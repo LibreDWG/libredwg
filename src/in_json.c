@@ -2011,27 +2011,33 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   Dwg_Resbuf *rbuf;
   BITCODE_BL size = 0;
   const char *name = "XRECORD";
-  obj->num_xdata = t->size;
-  LOG_INSANE ("num_xdata: " FORMAT_BL "\n", obj->num_xdata);
+  const unsigned num_pairs = (unsigned)t->size;
+  LOG_INSANE ("num_xdata: %u\n", num_pairs);
   tokens->index++; // array of objects
-  if (!obj->num_xdata)
+  // a repeated key replaces it
+  dwg_free_xdata_resbuf (obj->xdata);
+  obj->xdata = NULL;
+  obj->num_xdata = 0;
+  if (!num_pairs)
     {
-      obj->xdata = NULL;
       obj->xdata_size = 0;
       return 0;
     }
-  obj->xdata = (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
-  rbuf = obj->xdata;
-  for (unsigned i = 0; i < obj->num_xdata; i++)
+  for (unsigned i = 0; i < num_pairs; i++)
     {
       char key[80];
       JSON_TOKENS_CHECK_OVERFLOW_ERR
       t = &tokens->tokens[tokens->index];
       if (t->type == JSMN_ARRAY && t->size == 2) // of [ type, value ]
         {
-          Dwg_Resbuf *old = rbuf;
           enum RESBUF_VALUE_TYPE vtype;
 
+          rbuf = dwg_xdata_append (obj);
+          if (!rbuf)
+            {
+              LOG_ERROR ("Out of memory");
+              return DWG_ERR_OUTOFMEM;
+            }
           tokens->index++;
           JSON_TOKENS_CHECK_OVERFLOW_ERR
           rbuf->type = (BITCODE_RS)json_long (dat, tokens);
@@ -2163,8 +2169,6 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             default:
               break;
             }
-          rbuf = (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
-          old->nextrb = rbuf;
         }
       else
         {

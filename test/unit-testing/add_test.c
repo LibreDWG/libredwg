@@ -10467,6 +10467,46 @@ test_get_layers_no_entries (void)
   return numfailed ();
 }
 
+/* The XRECORD xdata is one array, which moves when it grows: still linked
+   by nextrb afterwards, in order. */
+static int
+test_xrecord_xdata_array (void)
+{
+  Dwg_Data *dwg = dwg_new_Document (R_2000, 0, 0);
+  Dwg_Object_DICTIONARY *dict = dwg_add_DICTIONARY (dwg, NULL, "XDATA", 0);
+  Dwg_Object_XRECORD *xrec = dwg_add_XRECORD (dict, "XDATA");
+  const Dwg_Resbuf *rb;
+  BITCODE_BL i;
+
+  failed = 0;
+  for (i = 0; i < 100; i++)
+    {
+      if (i % 2)
+        dwg_add_XRECORD_int32 (xrec, 90, i);
+      else
+        dwg_add_XRECORD_string (xrec, 1, 3, "str");
+    }
+  if (xrec->num_xdata != 100)
+    fail ("xrecord_xdata_array: num_xdata %u", (unsigned)xrec->num_xdata);
+  for (i = 0, rb = xrec->xdata; rb; rb = rb->nextrb, i++)
+    {
+      if (i >= 100 || rb != &xrec->xdata[i] || rb->type != (i % 2 ? 90 : 1)
+          || (i % 2 && rb->value.i32 != (int)i)
+          || (!(i % 2) && memcmp (rb->value.str.u.data, "str", 3)))
+        {
+          fail ("xrecord_xdata_array: xdata[%u]", (unsigned)i);
+          break;
+        }
+    }
+  if (i != 100)
+    fail ("xrecord_xdata_array: %u linked of 100", (unsigned)i);
+  if (!numfailed ())
+    ok ("xrecord_xdata_array");
+  dwg_free (dwg);
+  free (dwg);
+  return numfailed ();
+}
+
 /* dwg_find_table_extname on an incomplete EXTNAMES xdictionary: a trailing
    old name without new name, a NULL dict owner, no itemhandles. */
 static int
@@ -11447,6 +11487,7 @@ main (int argc, char *argv[])
   error += test_dxf_mleader_breaks ();
   error += test_dxf_truncated_pairs ();
   error += test_dxf_xdata_point_type ();
+  error += test_xrecord_xdata_array ();
   error += test_dxf_counts_vs_input ();
   error += test_dxf_ole2frame_empty ();
   error += test_dxf_dictionary_no_name ();

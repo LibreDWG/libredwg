@@ -16849,14 +16849,53 @@ dwg_obj_xrecord_get_xdata (const dwg_obj_xrecord *restrict xrecord,
     }
 }
 
+/* Replaces the xdata with a copy of the xdata list, linked by nextrb, with
+   its strings and binaries. The xdata is one array of num_xdata elements,
+   and the list stays with the caller. */
 EXPORT void
 dwg_obj_xrecord_set_xdata (dwg_obj_xrecord *restrict xrecord,
                            const Dwg_Resbuf *xdata, int *restrict error)
 {
   if (xrecord)
     {
+      Dwg_Resbuf *old = xrecord->xdata;
       *error = 0;
-      xrecord->xdata = (Dwg_Resbuf *)xdata;
+      if (xdata == old)
+        return;
+      xrecord->xdata = NULL;
+      xrecord->num_xdata = 0;
+      for (const Dwg_Resbuf *rb = xdata; rb; rb = rb->nextrb)
+        {
+          const short type = dwg_resbuf_value_type (rb->type);
+          Dwg_Resbuf *copy = dwg_xdata_append (xrecord);
+          if (!copy)
+            {
+              *error = 1;
+              LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+              break;
+            }
+          copy->type = rb->type;
+          copy->value = rb->value;
+          if ((type == DWG_VT_STRING || type == DWG_VT_BINARY)
+              && rb->value.str.u.data)
+            {
+              // a TU has 2 bytes per char, plus its NUL
+              const size_t len = rb->value.str.is_tu
+                                     ? ((size_t)rb->value.str.size + 1) * 2
+                                     : (size_t)rb->value.str.size + 1;
+              copy->value.str.u.data = (char *)calloc (1, len);
+              if (!copy->value.str.u.data)
+                {
+                  *error = 1;
+                  copy->value.str.size = 0;
+                  LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+                  break;
+                }
+              memcpy (copy->value.str.u.data, rb->value.str.u.data,
+                      rb->value.str.is_tu ? len - 2 : len - 1);
+            }
+        }
+      dwg_free_xdata_resbuf (old);
     }
   else
     {
@@ -32965,33 +33004,6 @@ dwg_add_XRECORD (Dwg_Object_DICTIONARY *restrict dict,
   }
 }
 
-static Dwg_Resbuf *
-rbuf_last (Dwg_Resbuf *rbuf)
-{
-  Dwg_Resbuf *prev = rbuf;
-  while (rbuf)
-    {
-      prev = rbuf;
-      rbuf = rbuf->nextrb;
-    }
-  return prev;
-}
-
-static Dwg_Resbuf *
-rbuf_add (Dwg_Resbuf *rbuf)
-{
-  rbuf = rbuf_last (rbuf);
-  if (!rbuf)
-    {
-      return (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
-    }
-  else
-    {
-      rbuf->nextrb = (Dwg_Resbuf *)calloc (1, sizeof (Dwg_Resbuf));
-      return rbuf->nextrb;
-    }
-}
-
 #define CHECK_XRECORD                                                         \
   int error;                                                                  \
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);                 \
@@ -33008,10 +33020,9 @@ dwg_add_XRECORD_bool (Dwg_Object_XRECORD *restrict _obj, const short dxf,
 {
   Dwg_Resbuf *rbuf;
   CHECK_XRECORD;
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.i8 = value;
   _obj->xdata_size += 3;
@@ -33030,10 +33041,9 @@ dwg_add_XRECORD_int8 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.i8 = value;
   _obj->xdata_size += 3; // 2 + 1
@@ -33052,10 +33062,9 @@ dwg_add_XRECORD_int16 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.i16 = value;
   _obj->xdata_size += 4; // 2 + 2
@@ -33075,10 +33084,9 @@ dwg_add_XRECORD_int32 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
                  obj ? dwg_type_name (obj->fixedtype) : "NULL");
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.i32 = value;
   _obj->xdata_size += 6; // 2 + 4
@@ -33097,10 +33105,9 @@ dwg_add_XRECORD_int64 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.i64 = value;
   _obj->xdata_size += 10; // 2 + 8
@@ -33119,10 +33126,9 @@ dwg_add_XRECORD_real (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.dbl = value;
   _obj->xdata_size += 10; // 2 + 8
@@ -33141,10 +33147,9 @@ dwg_add_XRECORD_pointd3d (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.pt[0] = pt->x;
   rbuf->value.pt[1] = pt->y;
@@ -33166,10 +33171,9 @@ dwg_add_XRECORD_binary (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.str.is_tu = 0;
   rbuf->value.str.u.data = (char *)malloc (size);
@@ -33202,10 +33206,9 @@ dwg_add_XRECORD_string (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.str.codepage
       = (dwg && dwg->header.version < R_2007) ? dwg->header.codepage : 30;
@@ -33230,10 +33233,9 @@ dwg_add_XRECORD_handle (Dwg_Object_XRECORD *restrict _obj, const short dxf,
       LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
       return NULL;
     }
-  rbuf = rbuf_add (_obj->xdata);
-  if (!_obj->xdata)
-    _obj->xdata = rbuf;
-  _obj->num_xdata++;
+  rbuf = dwg_xdata_append (_obj);
+  if (!rbuf)
+    return NULL;
   rbuf->type = dxf;
   rbuf->value.absref = hdl.value;
   _obj->xdata_size += 10; // 2 + 8
