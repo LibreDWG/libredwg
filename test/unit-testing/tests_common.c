@@ -921,7 +921,13 @@ main (int argc, char *argv[])
               || DWG_TYPE == DWG_TYPE_ACMSTANDARDANSI
               || DWG_TYPE == DWG_TYPE_ACMSTANDARDCSN
               || DWG_TYPE == DWG_TYPE_ACMSTANDARDDIN
-              || DWG_TYPE == DWG_TYPE_ACMSTANDARDISO)
+              || DWG_TYPE == DWG_TYPE_ACMSTANDARDISO
+              || DWG_TYPE == DWG_TYPE_ACAMPROJECT
+              || DWG_TYPE == DWG_TYPE_ACIMSYSVARMAN
+              || DWG_TYPE == DWG_TYPE_AMGSETTINGSOBJ
+              || DWG_TYPE == DWG_TYPE_AM_DWGMGR_NAME
+              || DWG_TYPE == DWG_TYPE_ACMDATAENTRYBLOCK
+              || DWG_TYPE == DWG_TYPE_ACMBOMROW)
             {
               error += test_code_nodist (prefix, "2013/JW.dwg", cov);
               error += test_code_nodist (
