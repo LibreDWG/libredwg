@@ -1098,6 +1098,7 @@ extern "C"
   typedef struct _dwg_object_ACDBLINERES		dwg_obj_acdblineres;
   typedef struct _dwg_object_ACDBSTDPARTRES_ARC		dwg_obj_acdbstdpartres_arc;
   typedef struct _dwg_object_ACDBSTDPARTRES_LINE		dwg_obj_acdbstdpartres_line;
+  typedef struct _dwg_object_ACGREFACADMASTER		dwg_obj_acgrefacadmaster;
   typedef struct _dwg_object_ACGREFMASTER		dwg_obj_acgrefmaster;
   typedef struct _dwg_object_ACIDINTERNALVERSION		dwg_obj_acidinternalversion;
   typedef struct _dwg_object_ACIDMAPPINGS		dwg_obj_acidmappings;
@@ -1962,7 +1963,6 @@ extern "C"
   typedef struct _dwg_object_ACDMBODYINSTANCEDATA		dwg_obj_acdmbodyinstancedata;
   typedef struct _dwg_object_ACDMDISPLAYATTRIBS		dwg_obj_acdmdisplayattribs;
   typedef struct _dwg_object_ACDMPARTVIEWDATA		dwg_obj_acdmpartviewdata;
-  typedef struct _dwg_object_ACGREFACADMASTER		dwg_obj_acgrefacadmaster;
   typedef struct _dwg_object_ACIMDBLSTATICVAR		dwg_obj_acimdblstaticvar;
   typedef struct _dwg_object_ACIMINTSTATICVAR		dwg_obj_acimintstaticvar;
   typedef struct _dwg_object_ACIMSTATICVAR		dwg_obj_acimstaticvar;
@@ -2977,6 +2977,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_acdblineres, ACDBLINERES);
   dwg_get_OBJECT_DECL (obj_acdbstdpartres_arc, ACDBSTDPARTRES_ARC);
   dwg_get_OBJECT_DECL (obj_acdbstdpartres_line, ACDBSTDPARTRES_LINE);
+  dwg_get_OBJECT_DECL (obj_acgrefacadmaster, ACGREFACADMASTER);
   dwg_get_OBJECT_DECL (obj_acgrefmaster, ACGREFMASTER);
   dwg_get_OBJECT_DECL (obj_acidinternalversion, ACIDINTERNALVERSION);
   dwg_get_OBJECT_DECL (obj_acidmappings, ACIDMAPPINGS);
@@ -3841,7 +3842,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_acdmbodyinstancedata, ACDMBODYINSTANCEDATA);
     dwg_get_OBJECT_DECL (obj_acdmdisplayattribs, ACDMDISPLAYATTRIBS);
     dwg_get_OBJECT_DECL (obj_acdmpartviewdata, ACDMPARTVIEWDATA);
-    dwg_get_OBJECT_DECL (obj_acgrefacadmaster, ACGREFACADMASTER);
     dwg_get_OBJECT_DECL (obj_acimdblstaticvar, ACIMDBLSTATICVAR);
     dwg_get_OBJECT_DECL (obj_acimintstaticvar, ACIMINTSTATICVAR);
     dwg_get_OBJECT_DECL (obj_acimstaticvar, ACIMSTATICVAR);
@@ -4875,6 +4875,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ACDBLINERES);
   DWG_GETALL_OBJECT_DECL (ACDBSTDPARTRES_ARC);
   DWG_GETALL_OBJECT_DECL (ACDBSTDPARTRES_LINE);
+  DWG_GETALL_OBJECT_DECL (ACGREFACADMASTER);
   DWG_GETALL_OBJECT_DECL (ACGREFMASTER);
   DWG_GETALL_OBJECT_DECL (ACIDINTERNALVERSION);
   DWG_GETALL_OBJECT_DECL (ACIDMAPPINGS);
@@ -5739,7 +5740,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ACDMBODYINSTANCEDATA);
     DWG_GETALL_OBJECT_DECL (ACDMDISPLAYATTRIBS);
     DWG_GETALL_OBJECT_DECL (ACDMPARTVIEWDATA);
-    DWG_GETALL_OBJECT_DECL (ACGREFACADMASTER);
     DWG_GETALL_OBJECT_DECL (ACIMDBLSTATICVAR);
     DWG_GETALL_OBJECT_DECL (ACIMINTSTATICVAR);
     DWG_GETALL_OBJECT_DECL (ACIMSTATICVAR);
@@ -6779,6 +6779,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDBLINERES);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDBSTDPARTRES_ARC);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDBSTDPARTRES_LINE);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACGREFACADMASTER);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACGREFMASTER);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDINTERNALVERSION);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIDMAPPINGS);
@@ -7643,7 +7644,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDMBODYINSTANCEDATA);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDMDISPLAYATTRIBS);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACDMPARTVIEWDATA);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACGREFACADMASTER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIMDBLSTATICVAR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIMINTSTATICVAR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACIMSTATICVAR);

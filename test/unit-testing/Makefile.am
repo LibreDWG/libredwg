@@ -487,6 +487,7 @@ testobjects += \
 	acdblineres \
 	acdbstdpartres_arc \
 	acdbstdpartres_line \
+	acgrefacadmaster \
 	acgrefmaster \
 	acimintsysvar \
 	acimrealsysvar \
@@ -1611,7 +1612,6 @@ testdebug = \
 	acdmvwedellipse \
 	acdmvwedline \
 	acdmvwedspline \
-	acgrefacadmaster \
 	acimdblstaticvar \
 	acimintstaticvar \
 	acimstaticvar \

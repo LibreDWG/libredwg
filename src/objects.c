@@ -5254,7 +5254,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2798,                  "AEC_ROOF",                   DWG_TYPE_AEC_ROOF,	1,	DEBUGGING},
       {-1}, {-1},
 #line 515 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2801,                 "ACGREFACADMASTER",                  DWG_TYPE_ACGREFACADMASTER,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2801,                 "ACGREFACADMASTER",                  DWG_TYPE_ACGREFACADMASTER,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1543 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2810,                  "AM_DWG_DOCUMENT",                   DWG_TYPE_AM_DWG_DOCUMENT,	0,	UNSTABLE},

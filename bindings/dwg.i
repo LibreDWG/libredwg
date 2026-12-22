@@ -746,6 +746,7 @@ EXPORT Dwg_Object_ACDBDIMENSIONRES** dwg_getall_ACDBDIMENSIONRES (Dwg_Data* dwg)
 EXPORT Dwg_Object_ACDBLINERES** dwg_getall_ACDBLINERES (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACDBSTDPARTRES_ARC** dwg_getall_ACDBSTDPARTRES_ARC (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACDBSTDPARTRES_LINE** dwg_getall_ACDBSTDPARTRES_LINE (Dwg_Data* dwg);
+EXPORT Dwg_Object_ACGREFACADMASTER** dwg_getall_ACGREFACADMASTER (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACGREFMASTER** dwg_getall_ACGREFMASTER (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACIDINTERNALVERSION** dwg_getall_ACIDINTERNALVERSION (Dwg_Data* dwg);
 EXPORT Dwg_Object_ACIDMAPPINGS** dwg_getall_ACIDMAPPINGS (Dwg_Data* dwg);
@@ -1610,7 +1611,6 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS** dwg_getall_ASSOCARRAYRECTANG
   EXPORT Dwg_Object_ACDMBODYINSTANCEDATA** dwg_getall_ACDMBODYINSTANCEDATA (Dwg_Data* dwg);
   EXPORT Dwg_Object_ACDMDISPLAYATTRIBS** dwg_getall_ACDMDISPLAYATTRIBS (Dwg_Data* dwg);
   EXPORT Dwg_Object_ACDMPARTVIEWDATA** dwg_getall_ACDMPARTVIEWDATA (Dwg_Data* dwg);
-  EXPORT Dwg_Object_ACGREFACADMASTER** dwg_getall_ACGREFACADMASTER (Dwg_Data* dwg);
   EXPORT Dwg_Object_ACIMDBLSTATICVAR** dwg_getall_ACIMDBLSTATICVAR (Dwg_Data* dwg);
   EXPORT Dwg_Object_ACIMINTSTATICVAR** dwg_getall_ACIMINTSTATICVAR (Dwg_Data* dwg);
   EXPORT Dwg_Object_ACIMSTATICVAR** dwg_getall_ACIMSTATICVAR (Dwg_Data* dwg);
@@ -2628,6 +2628,7 @@ EXPORT Dwg_Object_ACDBDIMENSIONRES* dwg_object_to_ACDBDIMENSIONRES (Dwg_Object* 
 EXPORT Dwg_Object_ACDBLINERES* dwg_object_to_ACDBLINERES (Dwg_Object* obj);
 EXPORT Dwg_Object_ACDBSTDPARTRES_ARC* dwg_object_to_ACDBSTDPARTRES_ARC (Dwg_Object* obj);
 EXPORT Dwg_Object_ACDBSTDPARTRES_LINE* dwg_object_to_ACDBSTDPARTRES_LINE (Dwg_Object* obj);
+EXPORT Dwg_Object_ACGREFACADMASTER* dwg_object_to_ACGREFACADMASTER (Dwg_Object* obj);
 EXPORT Dwg_Object_ACGREFMASTER* dwg_object_to_ACGREFMASTER (Dwg_Object* obj);
 EXPORT Dwg_Object_ACIDINTERNALVERSION* dwg_object_to_ACIDINTERNALVERSION (Dwg_Object* obj);
 EXPORT Dwg_Object_ACIDMAPPINGS* dwg_object_to_ACIDMAPPINGS (Dwg_Object* obj);
@@ -3492,7 +3493,6 @@ EXPORT Dwg_Object_ASSOCARRAYRECTANGULARPARAMETERS* dwg_object_to_ASSOCARRAYRECTA
   EXPORT Dwg_Object_ACDMBODYINSTANCEDATA* dwg_object_to_ACDMBODYINSTANCEDATA (Dwg_Object* obj);
   EXPORT Dwg_Object_ACDMDISPLAYATTRIBS* dwg_object_to_ACDMDISPLAYATTRIBS (Dwg_Object* obj);
   EXPORT Dwg_Object_ACDMPARTVIEWDATA* dwg_object_to_ACDMPARTVIEWDATA (Dwg_Object* obj);
-  EXPORT Dwg_Object_ACGREFACADMASTER* dwg_object_to_ACGREFACADMASTER (Dwg_Object* obj);
   EXPORT Dwg_Object_ACIMDBLSTATICVAR* dwg_object_to_ACIMDBLSTATICVAR (Dwg_Object* obj);
   EXPORT Dwg_Object_ACIMINTSTATICVAR* dwg_object_to_ACIMINTSTATICVAR (Dwg_Object* obj);
   EXPORT Dwg_Object_ACIMSTATICVAR* dwg_object_to_ACIMSTATICVAR (Dwg_Object* obj);
