@@ -2422,13 +2422,14 @@ read_2004_compressed_section (Bit_Chain *dat, Dwg_Data *restrict dwg,
       else
         {
           const size_t offset = address + 32;
-          // 64 bit: address, size and page_size come from the file, their
-          // 32 bit sums wrap and pass the checks below
+          // 64 bit: address, size and data_size come from the file, their
+          // 32 bit sums wrap and pass the checks below. page_size is the
+          // size on disk, with the 32 byte page header.
           const uint64_t size
               = es.fields.address > info->size
-                    ? es.fields.page_size
+                    ? es.fields.data_size
                     : MIN ((uint64_t)(info->size - es.fields.address),
-                           (uint64_t)es.fields.page_size);
+                           (uint64_t)es.fields.data_size);
           if (info->compressed == 2 || bytes_left < 0
               || es.fields.address > max_decomp_size
               || (uint64_t)es.fields.address + size > max_decomp_size
