@@ -59,8 +59,10 @@ Major features:
     ACMESCOPE, ACMECOMMANDHISTORY and ACMESTATEMGR, which have no DXF form
     (AutoCAD and ODA write them as proxies)
   * AutoCAD Mechanical unstable -> unstable with DXF output: ACGREFMASTER,
-    AMIMASTER and CAMSSTRUCTBTNSTATE, whose fields are not in their DXF
-    (BricsCAD writes only the object header)
+    AMIMASTER, CAMSSTRUCTBTNSTATE and the drafting standards
+    ACMSTANDARDANSI, ACMSTANDARDCSN, ACMSTANDARDDIN and ACMSTANDARDISO,
+    whose fields are not in their DXF (BricsCAD writes only the object
+    header)
   * unhandled -> unstable, with DXF in/out: ACSH_SUBENT_MATERIAL_CLASS
   * unstable SURFACE, the plain AcDbSurface: now with DXF in/out, checked
     with ODA on the 136 of 2013/JW.dwg
