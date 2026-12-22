@@ -1015,6 +1015,13 @@ DWG_ENTITY (_3DLINE)
   //COMMON_ENTITY_HANDLE_DATA;
 DWG_ENTITY_END
 
+/* Pre-R13 VERTEX uses the same width fields before the subtype flag. */
+#define VERTEX_R11_WIDTH_fields                                               \
+  if (R11OPTS (OPTS_R11_VERTEX_HAS_START_WIDTH))                              \
+    FIELD_RD (start_width, 40);                                               \
+  if (R11OPTS (OPTS_R11_VERTEX_HAS_END_WIDTH))                                \
+    FIELD_RD (end_width, 41)
+
 /* (10/20) */
 DWG_ENTITY (VERTEX_2D)
 
@@ -1023,10 +1030,7 @@ DWG_ENTITY (VERTEX_2D)
   PRE (R_13b1)
   {
     FIELD_2RD (point, 10);
-    if (R11OPTS (1))
-      FIELD_RD (start_width, 40);
-    if (R11OPTS (2))
-      FIELD_RD (end_width, 41);
+    VERTEX_R11_WIDTH_fields;
     if (R11OPTS (4))
       FIELD_RD (bulge, 42);
     if (R11OPTS (8)) {
@@ -1112,6 +1116,7 @@ DWG_ENTITY (VERTEX_3D)
     SINCE (R_10) {
       DXF { VALUE_RD (_ent->elevation_r11, 30); }
     }
+    VERTEX_R11_WIDTH_fields;
     if (R11OPTS (8)) {
       FIELD_RC (flag, 0);
       LOG_FLAG_VERTEX
@@ -1139,6 +1144,7 @@ DWG_ENTITY (VERTEX_MESH)
     SINCE (R_10) {
       DXF { VALUE_RD (_ent->elevation_r11, 30); }
     }
+    VERTEX_R11_WIDTH_fields;
     FIELD_RC (flag, 0);
     LOG_FLAG_VERTEX
   }
@@ -1164,6 +1170,7 @@ DWG_ENTITY (VERTEX_PFACE)
     SINCE (R_10) {
       DXF { VALUE_RD (_ent->elevation_r11, 30); }
     }
+    VERTEX_R11_WIDTH_fields;
     if (R11OPTS (OPTS_R11_VERTEX_HAS_FLAG)) {
       FIELD_RC (flag, 0);
       LOG_FLAG_VERTEX
@@ -1179,6 +1186,8 @@ DWG_ENTITY (VERTEX_PFACE)
   COMMON_ENTITY_HANDLE_DATA;
 
 DWG_ENTITY_END
+
+#undef VERTEX_R11_WIDTH_fields
 
 /* (14/20) */
 DWG_ENTITY (VERTEX_PFACE_FACE)
