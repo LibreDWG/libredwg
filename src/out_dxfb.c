@@ -850,7 +850,7 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
       FIELD_RD (nam.y, dxf + 10);                                             \
     }
 #define FIELD_2RD0(nam, dxf)                                                  \
-  if (dxf && _obj->nam.x != 0.0 && _obj->nam.y != 0.0)                        \
+  if (dxf && (_obj->nam.x != 0.0 || _obj->nam.y != 0.0))                      \
     {                                                                         \
       FIELD_RD (nam.x, dxf);                                                  \
       FIELD_RD (nam.y, dxf + 10);                                             \
