@@ -172,19 +172,26 @@ aec_streq (const BITCODE_T str, const char *text)
 #  define AEC_STREQ_FLAG(flag, str, text)
 #endif
 
+/* The nested structs are JSON records, and nothing in the DXF: there a
+   RECORD is a 0 group. */
+#ifdef IS_DXF
+#  define AEC_RECORD(name)
+#else
+#  define AEC_RECORD(name) RECORD (name)
+#endif
 #define AEC_CALL(type, ptr)                                                   \
   error |= DWG_PRIVATE_N (ACTION, type) (ptr, dat, hdl_dat, str_dat, (Dwg_Object *)obj);    \
   AEC_CHECK
 /* the base class */
 #define AEC_BASE(type)                                                        \
-  RECORD (base);                                                              \
+  AEC_RECORD (base);                                                          \
   error |= DWG_PRIVATE_N (ACTION, type) (&_obj->base, dat, hdl_dat, str_dat,  \
                                          (Dwg_Object *)obj);                                \
   ENDRECORD ();                                                               \
   AEC_CHECK
 /* an embedded member */
 #define AEC_SUB(name, type)                                                   \
-  RECORD (name);                                                              \
+  AEC_RECORD (name);                                                          \
   error |= DWG_PRIVATE_N (ACTION, type) (&_obj->name, dat, hdl_dat, str_dat,  \
                                          (Dwg_Object *)obj);                                \
   ENDRECORD ();                                                               \
@@ -198,7 +205,7 @@ aec_streq (const BITCODE_T str, const char *text)
         return error | DWG_ERR_VALUEOUTOFBOUNDS;                              \
       }                                                                       \
     aec_depth++;                                                              \
-    RECORD (name);                                                            \
+    AEC_RECORD (name);                                                        \
     error |= DWG_PRIVATE_N (ACTION, type) (&_obj->name, dat, hdl_dat,         \
                                            str_dat, (Dwg_Object *)obj);       \
     ENDRECORD ();                                                             \
@@ -209,14 +216,14 @@ aec_streq (const BITCODE_T str, const char *text)
 #endif
 /* an owned object of any class */
 #define AEC_OBJ(name)                                                         \
-  RECORD (name);                                                              \
+  AEC_RECORD (name);                                                          \
   error |= DWG_PRIVATE_N (ACTION, AEC_ImpObj) (                               \
       &_obj->name, dat, hdl_dat, str_dat, (Dwg_Object *)obj, DWG_AEC_TYPE_NONE);            \
   ENDRECORD ();                                                               \
   AEC_CHECK
 /* an owned object of a fixed class */
 #define AEC_TOBJ(name, type)                                                  \
-  RECORD (name);                                                              \
+  AEC_RECORD (name);                                                          \
   error |= DWG_PRIVATE_N (ACTION, AEC_ImpObj) (                               \
       &_obj->name, dat, hdl_dat, str_dat, (Dwg_Object *)obj, DWG_AEC_TYPE_##type);          \
   ENDRECORD ();                                                               \
