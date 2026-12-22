@@ -1782,8 +1782,14 @@ DWG_OBJECT (MLEADERSTYLE)
   FIELD_B (use_block_rotation, 294);
   FIELD_BS (block_connection, 177);
   FIELD_BD (scale, 142);
-  FIELD_B (is_changed, 295);
-  FIELD_B (is_annotative, 296);
+  // GH #1749: is_annotative comes first in the DWG, but second in the DXF
+  DXF {
+    FIELD_B (is_changed, 295);
+    FIELD_B (is_annotative, 296);
+  } else {
+    FIELD_B (is_annotative, 296);
+    FIELD_B (is_changed, 295);
+  }
   FIELD_BD (break_size, 143);
 
   SINCE (R_2010b)
