@@ -3245,6 +3245,8 @@ typedef struct _dwg_entity_VERTEX_3D
                       64: MESH (AcDbPolyFaceMeshVertex)
                     */
   BITCODE_3BD point;
+  BITCODE_BD start_width; /* pre-R13 */
+  BITCODE_BD end_width;   /* pre-R13 */
 } Dwg_Entity_VERTEX_3D;
 
 /**
