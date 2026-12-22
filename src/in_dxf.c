@@ -23422,10 +23422,8 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                       // convert angle to radians
                       else if (pair->code >= 50 && pair->code <= 55)
                         {
-                          BITCODE_BD ang;
-                          if (pair->value.d == 0.0)
-                            goto next_pair;
-                          ang = deg2rad (pair->value.d);
+                          // also 0: DIMJOGANG defaults to 45° (GH #1744)
+                          BITCODE_BD ang = deg2rad (pair->value.d);
                           dwg_dynapi_entity_set_value (_obj, obj->name,
                                                        f->name, &ang, 0);
                           LOG_TRACE ("%s.%s = %f (from DEG %f°) [%s %d]\n",
