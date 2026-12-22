@@ -662,6 +662,14 @@ DWG_AEC_DECL (AmiMasterImpl);
 DWG_AEC_DECL (MApiAmModuleImpl);
 DWG_AEC_DECL (StructBtnStateImpl);
 
+/* The AM module has no DXF filer: ODA writes only the common object or
+   entity data, without any subclass marker. */
+#ifdef IS_DXF
+#  define AM_SUBCLASS(text)
+#else
+#  define AM_SUBCLASS(text) SUBCLASS (text)
+#endif
+
 #include "am.spec"
 
 #ifdef AM_PLUGIN

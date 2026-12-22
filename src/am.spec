@@ -461,7 +461,7 @@ DWG_AEC_CLASS (AcRfPointLnLnImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcRfGeom)
-  SUBCLASS (AcRfGeom)
+  AM_SUBCLASS (AcRfGeom)
   FIELD_T (class_name, 0);
   AEC_STREQ_FLAG (class_name_is_AcRfGeom, class_name, "AcRfGeom");
   if (_obj->class_name_is_AcRfGeom)
@@ -2011,7 +2011,7 @@ DWG_AEC_CLASS (AcAmgHoleChartStdJISImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (GenLayerCfg)
-  SUBCLASS (GenLayerCfg)
+  AM_SUBCLASS (GenLayerCfg)
   FIELD_T (key, 0);
   FIELD_T (name, 0);
   FIELD_CMC (true_color, 0);
@@ -2022,7 +2022,7 @@ DWG_AEC_CLASS (GenLayerCfg)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (LayCfgPool)
-  SUBCLASS (LayCfgPool)
+  AM_SUBCLASS (LayCfgPool)
   FIELD_BS (num_cfgs, 0);
   AEC_REPEAT (_obj->num_cfgs, cfgs, Dwg_LayCfgPool_cfgs, i1)
       AEC_SUB (cfgs[i1].cfg, GenLayerCfg);
@@ -2030,7 +2030,7 @@ DWG_AEC_CLASS (LayCfgPool)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (GenLayEskCfg)
-  SUBCLASS (GenLayEskCfg)
+  AM_SUBCLASS (GenLayEskCfg)
   FIELD_T (e_key, 0);
   FIELD_T (l_key, 0);
   FIELD_CMC (true_color, 0);
@@ -2040,7 +2040,7 @@ DWG_AEC_CLASS (GenLayEskCfg)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (EskCfgPool)
-  SUBCLASS (EskCfgPool)
+  AM_SUBCLASS (EskCfgPool)
   FIELD_BS (num_cfgs, 0);
   AEC_REPEAT (_obj->num_cfgs, cfgs, Dwg_EskCfgPool_cfgs, i1)
       AEC_SUB (cfgs[i1].cfg, GenLayEskCfg);
@@ -2214,7 +2214,7 @@ DWG_AEC_CLASS (AcRfSurfStateImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcRfStateObj)
-  SUBCLASS (AcRfStateObj)
+  AM_SUBCLASS (AcRfStateObj)
   FIELD_T (class_name, 0);
   AEC_STREQ_FLAG (class_name_is_AcRfStateObj, class_name, "AcRfStateObj");
   if (_obj->class_name_is_AcRfStateObj)
@@ -2640,7 +2640,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcDmDwgViewDisplay)
   AEC_BASE (AcMeObjectImpl);
-  SUBCLASS (AcDmDwgViewDisplay)
+  AM_SUBCLASS (AcDmDwgViewDisplay)
   AEC_SUB (impl, AcDmDwgViewDisplayImpl);
 DWG_AEC_CLASS_END
 
@@ -2687,7 +2687,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcDmPartViewData)
   AEC_BASE (AcMeObjectImpl);
-  SUBCLASS (AcDmPartViewData)
+  AM_SUBCLASS (AcDmPartViewData)
   AEC_SUB (impl, AcDmPartViewDataImpl);
 DWG_AEC_CLASS_END
 
@@ -2777,7 +2777,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcDmViewDimLinear)
   AEC_BASE (AcDmViewDimImpl);
-  SUBCLASS (AcDmViewDimLinear)
+  AM_SUBCLASS (AcDmViewDimLinear)
   AEC_SUB (impl, AcDmViewDimLinearImpl);
 DWG_AEC_CLASS_END
 
@@ -3505,14 +3505,14 @@ DWG_AEC_CLASS (AcRfAttGrpManagerImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtReactor)
-  SUBCLASS (AmdtReactor)
+  AM_SUBCLASS (AmdtReactor)
   AEC_SUB (object_ref, DbRef);
   AEC_SUB (attached, DbRefAcMeValList);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcRfReactor)
   AEC_BASE (AmdtReactor);
-  SUBCLASS (AcRfReactor)
+  AM_SUBCLASS (AcRfReactor)
   AEC_SUB (owner_ref, DbRef);
   FIELD_RC (has_geom, 0);
   if (_obj->has_geom != 0)
@@ -3526,7 +3526,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcRfFilterReactor)
   AEC_BASE (AcRfReactor);
-  SUBCLASS (AcRfFilterReactor)
+  AM_SUBCLASS (AcRfFilterReactor)
   AEC_SUB (ref_70, DbRef);
 DWG_AEC_CLASS_END
 
@@ -3538,12 +3538,12 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcRfInsAdjusterMgr)
   AEC_BASE (AcMeObjectImpl);
-  SUBCLASS (AcRfInsAdjusterMgr)
+  AM_SUBCLASS (AcRfInsAdjusterMgr)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcRfInsReactor)
   AEC_BASE (AmdtReactor);
-  SUBCLASS (AcRfInsReactor)
+  AM_SUBCLASS (AcRfInsReactor)
   AEC_SUB (owner_ref, DbRef);
   FIELD_B (owner_erased, 0);
   FIELD_BL (num_inserts, 0);
@@ -3599,7 +3599,7 @@ DWG_AEC_CLASS (AcmCColumnDefImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmCBalloonServiceNoBalloon)
-  SUBCLASS (AcmCBalloonServiceNoBalloon)
+  AM_SUBCLASS (AcmCBalloonServiceNoBalloon)
   FIELD_BL (num_column_list, 0);
   FIELD_VECTOR (column_list, BL, num_column_list, 0);
   FIELD_BD (horiz_distance, 0);
@@ -3609,12 +3609,12 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmCBalloonServiceCircular2text)
   AEC_BASE (AcmCBalloonServiceNoBalloon);
-  SUBCLASS (AcmCBalloonServiceCircular2text)
+  AM_SUBCLASS (AcmCBalloonServiceCircular2text)
   AEC_SUB (pattern2, AcmCString);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmCBalloonServiceBlock)
-  SUBCLASS (AcmCBalloonServiceBlock)
+  AM_SUBCLASS (AcmCBalloonServiceBlock)
   AEC_SUB (name, AcmCString);
   FIELD_RCd (attach_type, 0);
   FIELD_BD (horiz_distance, 0);
@@ -3932,7 +3932,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmBom)
   AEC_BASE (OdDbDictionary);
-  SUBCLASS (AcmBom)
+  AM_SUBCLASS (AcmBom)
   AEC_SUB (impl, AcmBomImpl);
 DWG_AEC_CLASS_END
 
@@ -4363,7 +4363,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmDataDictionary)
   AEC_BASE (OdDbDictionary);
-  SUBCLASS (AcmDataDictionary)
+  AM_SUBCLASS (AcmDataDictionary)
   AEC_SUB (impl, AcmDataDictionaryImpl);
 DWG_AEC_CLASS_END
 
@@ -4447,7 +4447,7 @@ DWG_AEC_CLASS (AcmDatumIdImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmDatumId)
-  SUBCLASS (AcmDatumId)
+  AM_SUBCLASS (AcmDatumId)
   am_sym_leader = (BITCODE_BL)(2);
   AEC_SUB (impl, AcmDatumIdImpl);
 DWG_AEC_CLASS_END
@@ -4592,7 +4592,7 @@ DWG_AEC_CLASS (AcmFCFImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcmFCF)
-  SUBCLASS (AcmFCF)
+  AM_SUBCLASS (AcmFCF)
   am_sym_leader = (BITCODE_BL)(1);
   AEC_SUB (impl, AcmFCFImpl);
 DWG_AEC_CLASS_END
@@ -5541,13 +5541,13 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtSymbolLibrary)
   AEC_BASE (OdDbDictionary);
-  SUBCLASS (AmdtSymbolLibrary)
+  AM_SUBCLASS (AmdtSymbolLibrary)
   AEC_SUB (impl, AmdtSymbolLibraryImpl);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtEdgeLibrary)
   AEC_BASE (AmdtSymbolLibrary);
-  SUBCLASS (AmdtEdgeLibrary)
+  AM_SUBCLASS (AmdtEdgeLibrary)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtEdgeStdImpl)
@@ -5598,7 +5598,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtFCFLibrary)
   AEC_BASE (AmdtSymbolLibrary);
-  SUBCLASS (AmdtFCFLibrary)
+  AM_SUBCLASS (AmdtFCFLibrary)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtFormulaUpdateDispatcherImpl_Group)
@@ -5624,7 +5624,7 @@ DWG_AEC_CLASS (AmdtFormulaUpdateDispatcherImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtInternalReactor)
-  SUBCLASS (AmdtInternalReactor)
+  AM_SUBCLASS (AmdtInternalReactor)
   FIELD_T (class_name, 0);
   AEC_STREQ_FLAG (class_name_is_AmdtReactor, class_name, "AmdtReactor");
   if (_obj->class_name_is_AmdtReactor)
@@ -5700,7 +5700,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtJointLibrary)
   AEC_BASE (AmdtSymbolLibrary);
-  SUBCLASS (AmdtJointLibrary)
+  AM_SUBCLASS (AmdtJointLibrary)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmiAttributeImpl)
@@ -5981,7 +5981,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtSurfTextLibrary)
   AEC_BASE (AmdtSymbolLibrary);
-  SUBCLASS (AmdtSurfTextLibrary)
+  AM_SUBCLASS (AmdtSurfTextLibrary)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtSystemAttributeImpl)
@@ -6045,7 +6045,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmdtWeldingLibrary)
   AEC_BASE (AmdtSymbolLibrary);
-  SUBCLASS (AmdtWeldingLibrary)
+  AM_SUBCLASS (AmdtWeldingLibrary)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgBhBgSubEntSeg)
@@ -6055,7 +6055,7 @@ DWG_AEC_CLASS (AmgBhBgSubEntSeg)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgBhBgSubEnt)
-  SUBCLASS (AmgBhBgSubEnt)
+  AM_SUBCLASS (AmgBhBgSubEnt)
   FIELD_BL (idx, 0);
   FIELD_BL (num_segments, 0);
   AEC_REPEAT (_obj->num_segments, segments, Dwg_AmgBhBgSubEnt_segments, i1)
@@ -6073,7 +6073,7 @@ DWG_AEC_CLASS (AmgBhBgEntityImpl)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgBhBgEntity)
-  SUBCLASS (AmgBhBgEntity)
+  AM_SUBCLASS (AmgBhBgEntity)
   FIELD_BL (major_version, 0);
   FIELD_BL (minor_version, 0);
   AEC_SUB (bg_entity, AmgBhBgEntityImpl);
@@ -6090,7 +6090,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgBhHardware)
   AEC_BASE (AmgBhBgEntity);
-  SUBCLASS (AmgBhHardware)
+  AM_SUBCLASS (AmgBhHardware)
   AEC_SUB (hardware, AmgBhHardwareImpl);
 DWG_AEC_CLASS_END
 
@@ -6312,13 +6312,13 @@ DWG_AEC_CLASS (GeVariant)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgNewParListFiler)
-  SUBCLASS (AmgNewParListFiler)
+  AM_SUBCLASS (AmgNewParListFiler)
   FIELD_BL (class_version, 0);
   AEC_SUB (value, GeVariant);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (GenLayCfg)
-  SUBCLASS (GenLayCfg)
+  AM_SUBCLASS (GenLayCfg)
   FIELD_BS (cfg_version, 0);
   FIELD_BS (standard, 0);
   AEC_SUB (lay_cfgs, LayCfgPool);
@@ -6801,7 +6801,7 @@ DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AmgStdPart)
   AEC_BASE (AmgBhHardware);
-  SUBCLASS (AmgStdPart)
+  AM_SUBCLASS (AmgStdPart)
   AEC_SUB (part, AmgStdPartImpl);
 DWG_AEC_CLASS_END
 
