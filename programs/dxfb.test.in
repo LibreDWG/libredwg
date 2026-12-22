@@ -133,9 +133,9 @@ check_roundtrip() {
             echo "expect=$expect" >"$log"
             echo "got=$got" >>"$log"
             # shellcheck disable=SC2016
-            @PERL@ -nle'/^Add entity (\w+) / && print $1' "$log1" >"$log1".tmp
+            LC_ALL=C awk '/^Add entity [A-Za-z0-9_]+ / { print $3 }' "$log1" >"$log1".tmp
             # shellcheck disable=SC2016
-            @PERL@ -nle'/^Add entity (\w+) / && print $1' "$log2" >"$log2".tmp
+            LC_ALL=C awk '/^Add entity [A-Za-z0-9_]+ / { print $3 }' "$log2" >"$log2".tmp
             diff -b -U0 "$log1".tmp "$log2".tmp | grep -v '^@@' | tee "$log"
             rm "$log1".tmp "$log2".tmp 2>/dev/null
         fi
