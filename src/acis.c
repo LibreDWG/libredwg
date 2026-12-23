@@ -3720,6 +3720,19 @@ acis_loop_points (const Acis_Model *m, unsigned loop, unsigned segments,
   return 0;
 }
 
+/* The (u,v) parameters come from the SAT, so they may be huge or NaN,
+   and the conversion of such a double to int is undefined. Clamps d to
+   [-lim, lim], and NaN to 0. */
+static int
+acis_dbl2int (double d, int lim)
+{
+  if (!(d == d))
+    return 0;
+  return d < -lim ? -lim : d > lim ? lim : (int)d;
+}
+// no face winds or spans more periods
+#define ACIS_MAX_PERIODS 1024
+
 static int
 winding (const Uv_Loop *l, int v)
 {
@@ -3730,7 +3743,7 @@ winding (const Uv_Loop *l, int v)
     tot += v ? l->p[i + 1].v - l->p[i].v : l->p[i + 1].u - l->p[i].u;
   tot += wrap_pi (v ? l->p[0].v - l->p[l->n - 1].v
                     : l->p[0].u - l->p[l->n - 1].u);
-  return (int)round (tot / TWO_PI);
+  return acis_dbl2int (round (tot / TWO_PI), ACIS_MAX_PERIODS);
 }
 
 /* segments: of a full circle edge */
@@ -3891,8 +3904,8 @@ shift_range (int per, double lo, double hi, double qmin, double qmax, int *k0,
       *k0 = *k1 = 0;
       return;
     }
-  *k0 = (int)floor ((qmin - hi) / TWO_PI) - 1;
-  *k1 = (int)ceil ((qmax - lo) / TWO_PI) + 1;
+  *k0 = acis_dbl2int (floor ((qmin - hi) / TWO_PI), ACIS_MAX_PERIODS) - 1;
+  *k1 = acis_dbl2int (ceil ((qmax - lo) / TWO_PI), ACIS_MAX_PERIODS) + 1;
 }
 
 /* The signed boundary crossings along the path from R to P: first along u,
@@ -4109,9 +4122,11 @@ iso_params (int n, double a, double b, int closed, double period, int singular,
       const double step = period / n;
       if (span >= step - 1e-9)
         {
-          const double k0 = ceil ((a - 1e-9) / step),
-                       k1 = floor ((b + 1e-9) / step);
-          for (int i = (int)k0; i <= (int)k1 && k < 256; i++)
+          // n steps per period
+          const int lim = ACIS_MAX_PERIODS * 256;
+          const int k0 = acis_dbl2int (ceil ((a - 1e-9) / step), lim),
+                    k1 = acis_dbl2int (floor ((b + 1e-9) / step), lim);
+          for (int i = k0; i <= k1 && k < 256; i++)
             out[k++] = i * step;
           return k;
         }
@@ -4138,9 +4153,9 @@ iso_params (int n, double a, double b, int closed, double period, int singular,
         out[k++] = a + span * i / n;
       return k;
     }
-  m = scaled ? (unsigned)fmax (1.0, round (n * span / period)) : (unsigned)n;
-  if (m > 256)
-    m = 256;
+  m = scaled
+          ? (unsigned)acis_dbl2int (fmax (1.0, round (n * span / period)), 256)
+          : (unsigned)n;
   for (unsigned i = 1; i <= m; i++)
     out[k++] = a + span * i / (m + 1);
   return k;
