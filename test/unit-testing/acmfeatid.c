@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMFEATID
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Entity_ACMFEATID *_obj = dwg_object_to_ACMFEATID (obj);
   Dwg_AcmFeatIdImpl *aec = &_obj->am;
 
@@ -17,5 +16,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolImpl, force_lineweight, BS);
   CHK_SUBCLASS_TYPE (aec->base, AcmIdImpl, far_side_status, B);
   CHK_SUBCLASS_TYPE (aec->base, AcmIdImpl, has_sil_leader, B);
-#endif
 }

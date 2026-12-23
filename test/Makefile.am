@@ -499,11 +499,19 @@ TESTDATA = \
     test-data/2018/acdmbodyinstancedata.dxf \
     test-data/2018/acdmdisplayattribs.dxf \
     test-data/2018/acdmpartviewdata.dxf \
+    test-data/2018/acimdblstaticvar.dxf \
+    test-data/2018/acimintstaticvar.dxf \
+    test-data/2018/acimstaticvar.dxf \
+    test-data/2018/acimstrstaticvar.dxf \
+    test-data/2018/acmanootationviewstandardbsi.dxf \
+    test-data/2018/acmanootationviewstandardgb.dxf \
+    test-data/2018/acmanootationviewstandardjis.dxf \
     test-data/2018/acmcenterlinestandardbsi.dxf \
     test-data/2018/acmcenterlinestandardgb.dxf \
     test-data/2018/acmcenterlinestandardjis.dxf \
     test-data/2018/acmdataentry.dxf \
     test-data/2018/acmdataentrypart.dxf \
+    test-data/2018/acmdatumid.dxf \
     test-data/2018/acmdatumstandardbsi.dxf \
     test-data/2018/acmdatumstandardbsi2013.dxf \
     test-data/2018/acmdatumstandardcsn2013.dxf \
@@ -511,12 +519,14 @@ TESTDATA = \
     test-data/2018/acmdatumstandardgost.dxf \
     test-data/2018/acmdatumstandardiso2012.dxf \
     test-data/2018/acmdatumstandardjis.dxf \
+    test-data/2018/acmdatumtarget.dxf \
     test-data/2018/acmdetailstandardbsi.dxf \
     test-data/2018/acmdetailstandardgb.dxf \
     test-data/2018/acmdetailstandardgost.dxf \
     test-data/2018/acmdetailstandardjis.dxf \
     test-data/2018/acmedgraph.dxf \
     test-data/2018/acmedgrnode.dxf \
+    test-data/2018/acmfcframe.dxf \
     test-data/2018/acmfcfstandardansi82.dxf \
     test-data/2018/acmfcfstandardbsi.dxf \
     test-data/2018/acmfcfstandardbsi2013.dxf \
@@ -527,6 +537,7 @@ TESTDATA = \
     test-data/2018/acmfcfstandardiso2012.dxf \
     test-data/2018/acmfcfstandardjis.dxf \
     test-data/2018/acmfcfstandardjis98.dxf \
+    test-data/2018/acmfeatid.dxf \
     test-data/2018/acmidstandardansi82.dxf \
     test-data/2018/acmidstandardbsi.dxf \
     test-data/2018/acmidstandardbsi2013.dxf \
@@ -536,6 +547,7 @@ TESTDATA = \
     test-data/2018/acmidstandardgb2008.dxf \
     test-data/2018/acmidstandardgost.dxf \
     test-data/2018/acmidstandardiso2012.dxf \
+    test-data/2018/acmjoint.dxf \
     test-data/2018/acmjointstandardgost.dxf \
     test-data/2018/acmmarkstampstandardgost.dxf \
     test-data/2018/acmnotestandardbsi.dxf \
@@ -550,6 +562,10 @@ TESTDATA = \
     test-data/2018/acmsectionsymstandardgb1998.dxf \
     test-data/2018/acmsectionsymstandardgost.dxf \
     test-data/2018/acmsectionsymstandardjis.dxf \
+    test-data/2018/acmstandardbsi.dxf \
+    test-data/2018/acmstandardgb.dxf \
+    test-data/2018/acmstandardgost.dxf \
+    test-data/2018/acmstandardjis.dxf \
     test-data/2018/acmsurfstandardgb2006.dxf \
     test-data/2018/acmsurftextstandardansi.dxf \
     test-data/2018/acmsurftextstandardbsi.dxf \
@@ -564,27 +580,23 @@ TESTDATA = \
     test-data/2018/acmsurftextstandardiso2002.dxf \
     test-data/2018/acmsurftextstandardjis.dxf \
     test-data/2018/acmsurftextstandardjis2003.dxf \
+    test-data/2018/acmtaperstandardbsi.dxf \
+    test-data/2018/acmtaperstandardgb.dxf \
+    test-data/2018/acmtaperstandardjis.dxf \
+    test-data/2018/acmtapersym.dxf \
     test-data/2018/acmthreadlinestandardbsi.dxf \
     test-data/2018/acmthreadlinestandardgb.dxf \
     test-data/2018/acmthreadlinestandardjis.dxf \
+    test-data/2018/acmweldingstandardbsi.dxf \
+    test-data/2018/acmweldingstandardgb.dxf \
+    test-data/2018/acmweldingstandardgost.dxf \
+    test-data/2018/acmweldingstandardjis.dxf \
+    test-data/2018/acmweldstandardiso2013.dxf \
+    test-data/2018/acmweldstandardiso2019.dxf \
+    test-data/2018/acmweldstandardjis2016.dxf \
     test-data/2018/acmweldsym.dxf \
     test-data/2018/acrfinsadjustermgr.dxf \
     test-data/2018/acrfvportinsadj.dxf \
-    test-data/2018/amdtdetailsymlabel.dxf \
-    test-data/2018/amdtedgestandardgb.dxf \
-    test-data/2018/amdtedgestandardgost.dxf \
-    test-data/2018/amdtedgestandardgost13715.dxf \
-    test-data/2018/amdtedgestandardjis.dxf \
-    test-data/2018/amdtgroupobject.dxf \
-    test-data/2018/amdtinternalreactor.dxf \
-    test-data/2018/amdtitemfilter.dxf \
-    test-data/2018/amdtitemfilterballoonedonly.dxf \
-    test-data/2018/amdtitemfilterparts.dxf \
-    test-data/2018/amdtnamedattr.dxf \
-    test-data/2018/amdtrangefltr.dxf \
-    test-data/2018/amdtsectionsymlabel.dxf \
-    test-data/2018/amdtsheetfltr.dxf \
-    test-data/2018/amdtviewfltr.dxf \
     test-data/2018/am_base_view.dxf \
     test-data/2018/am_base_view_orient.dxf \
     test-data/2018/am_cldflts.dxf \
@@ -593,11 +605,37 @@ TESTDATA = \
     test-data/2018/am_gref_plane.dxf \
     test-data/2018/am_ortho_view.dxf \
     test-data/2018/am_ortho_view_orient.dxf \
-    test-data/2018/am_viewdimdiameter.dxf \
-    test-data/2018/am_viewdimlinear.dxf \
     test-data/2018/am_view_display.dxf \
     test-data/2018/am_view_select_filter.dxf \
+    test-data/2018/am_viewdimdiameter.dxf \
+    test-data/2018/am_viewdimlinear.dxf \
     test-data/2018/am_vwnoteadapter.dxf \
+    test-data/2018/amdtannotationlabel.dxf \
+    test-data/2018/amdtdetailsymlabel.dxf \
+    test-data/2018/amdtedgelibobject.dxf \
+    test-data/2018/amdtedgestandardgb.dxf \
+    test-data/2018/amdtedgestandardgost.dxf \
+    test-data/2018/amdtedgestandardgost13715.dxf \
+    test-data/2018/amdtedgestandardjis.dxf \
+    test-data/2018/amdtedgesym.dxf \
+    test-data/2018/amdtfcflibobject.dxf \
+    test-data/2018/amdtgroupobject.dxf \
+    test-data/2018/amdtinternalreactor.dxf \
+    test-data/2018/amdtitemfilter.dxf \
+    test-data/2018/amdtitemfilterballoonedonly.dxf \
+    test-data/2018/amdtitemfiltercustom.dxf \
+    test-data/2018/amdtitemfilterparts.dxf \
+    test-data/2018/amdtitemfilterstdparts.dxf \
+    test-data/2018/amdtjointlibobject.dxf \
+    test-data/2018/amdtnamedattr.dxf \
+    test-data/2018/amdtnote.dxf \
+    test-data/2018/amdtrangefltr.dxf \
+    test-data/2018/amdtsectionsym.dxf \
+    test-data/2018/amdtsectionsymlabel.dxf \
+    test-data/2018/amdtsheetfltr.dxf \
+    test-data/2018/amdtsurftextlibobject.dxf \
+    test-data/2018/amdtviewfltr.dxf \
+    test-data/2018/amdtweldinglibobject.dxf \
     test-data/2018/im_static_man.dxf \
     test-data/2018/system_var_base.dxf \
     test-data/example_2000.dwg \

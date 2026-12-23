@@ -86,9 +86,9 @@ Major features:
     their binary chunks and of their arrays with another count name.
   * Mechanical debugging -> unstable, without DXF output:
     ACAMCONTEXTMODELER, ACAMGFILTERDAT, ACMDIMBREAKPERSREACTOR and
-    AC_AM_COMPLEX_HIDE_SITUATION, and 130 more by synthetic test-data,
+    AC_AM_COMPLEX_HIDE_SITUATION, and 168 more by synthetic test-data,
     as default objects of their object enabler: test-data/2018/ has a
-    DXF for each. 74 Mechanical debugging classes are left.
+    DXF for each. 36 Mechanical debugging classes are left.
   * JSON import of the objects with other digits than 2 or 3 in their
     name, as the Mechanical standards ACMFCFSTANDARDISO2012.
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no

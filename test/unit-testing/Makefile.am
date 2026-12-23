@@ -521,14 +521,21 @@ testobjects += \
 	acdmpartviewdata \
 	acgrefacadmaster \
 	acgrefmaster \
+	acimdblstaticvar \
+	acimintstaticvar \
 	acimintsysvar \
 	acimrealsysvar \
+	acimstaticvar \
+	acimstrstaticvar \
 	acimstrsysvar \
 	acimsysvarman \
 	acmanootationviewstandardansi \
+	acmanootationviewstandardbsi \
 	acmanootationviewstandardcsn \
 	acmanootationviewstandarddin \
+	acmanootationviewstandardgb \
 	acmanootationviewstandardiso \
+	acmanootationviewstandardjis \
 	acmballoon \
 	acmbom \
 	acmbomrow \
@@ -544,6 +551,7 @@ testobjects += \
 	acmdataentry \
 	acmdataentryblock \
 	acmdataentrypart \
+	acmdatumid \
 	acmdatumstandardansi \
 	acmdatumstandardbsi \
 	acmdatumstandardbsi2013 \
@@ -556,6 +564,7 @@ testobjects += \
 	acmdatumstandardiso \
 	acmdatumstandardiso2012 \
 	acmdatumstandardjis \
+	acmdatumtarget \
 	acmdetailstandardansi \
 	acmdetailstandardbsi \
 	acmdetailstandardcsn \
@@ -568,6 +577,7 @@ testobjects += \
 	acmdimbreakpersreactor \
 	acmedgraph \
 	acmedgrnode \
+	acmfcframe \
 	acmfcfstandardansi \
 	acmfcfstandardansi82 \
 	acmfcfstandardbsi \
@@ -584,6 +594,7 @@ testobjects += \
 	acmfcfstandardiso2012 \
 	acmfcfstandardjis \
 	acmfcfstandardjis98 \
+	acmfeatid \
 	acmidstandardansi \
 	acmidstandardansi82 \
 	acmidstandardbsi \
@@ -599,6 +610,7 @@ testobjects += \
 	acmidstandardiso \
 	acmidstandardiso2004 \
 	acmidstandardiso2012 \
+	acmjoint \
 	acmjointstandardgost \
 	acmmarkstampstandardgost \
 	acmnotestandardansi \
@@ -625,9 +637,13 @@ testobjects += \
 	acmsectionsymstandardiso2001 \
 	acmsectionsymstandardjis \
 	acmstandardansi \
+	acmstandardbsi \
 	acmstandardcsn \
 	acmstandarddin \
+	acmstandardgb \
+	acmstandardgost \
 	acmstandardiso \
+	acmstandardjis \
 	acmsurfstandardgb2006 \
 	acmsurfsym \
 	acmsurftextstandardansi \
@@ -644,9 +660,13 @@ testobjects += \
 	acmsurftextstandardjis \
 	acmsurftextstandardjis2003 \
 	acmtaperstandardansi \
+	acmtaperstandardbsi \
 	acmtaperstandardcsn \
 	acmtaperstandarddin \
+	acmtaperstandardgb \
 	acmtaperstandardiso \
+	acmtaperstandardjis \
+	acmtapersym \
 	acmthreadlinestandardansi \
 	acmthreadlinestandardbsi \
 	acmthreadlinestandardcsn \
@@ -655,10 +675,17 @@ testobjects += \
 	acmthreadlinestandardiso \
 	acmthreadlinestandardjis \
 	acmweldingstandardansi \
+	acmweldingstandardbsi \
 	acmweldingstandardcsn \
 	acmweldingstandarddin \
+	acmweldingstandardgb \
+	acmweldingstandardgost \
 	acmweldingstandardiso \
+	acmweldingstandardjis \
 	acmweldstandarddin2014 \
+	acmweldstandardiso2013 \
+	acmweldstandardiso2019 \
+	acmweldstandardjis2016 \
 	acmweldsym \
 	acrfattgenmgr \
 	acrfinsadj \
@@ -1262,7 +1289,9 @@ testobjects += \
 	am_viewdimparmap \
 	am_vwnoteadapter \
 	amcontextmgr \
+	amdtannotationlabel \
 	amdtdetailsymlabel \
+	amdtedgelibobject \
 	amdtedgestandarddin \
 	amdtedgestandarddin13715 \
 	amdtedgestandardgb \
@@ -1271,19 +1300,28 @@ testobjects += \
 	amdtedgestandardiso \
 	amdtedgestandardiso13715 \
 	amdtedgestandardjis \
+	amdtedgesym \
+	amdtfcflibobject \
 	amdtformulaupdatedispatcher \
 	amdtgroupobject \
 	amdtinternalreactor \
 	amdtitemfilter \
 	amdtitemfilterballoonedonly \
+	amdtitemfiltercustom \
 	amdtitemfilterparts \
+	amdtitemfilterstdparts \
+	amdtjointlibobject \
 	amdtnamedattr \
+	amdtnote \
 	amdtnotetemplatedb \
 	amdtrangefltr \
+	amdtsectionsym \
 	amdtsectionsymlabel \
 	amdtsheetfltr \
+	amdtsurftextlibobject \
 	amdtsysattr \
 	amdtviewfltr \
+	amdtweldinglibobject \
 	amgobjpropcfg \
 	amgsettingsobj \
 	amimaster \
@@ -1715,61 +1753,23 @@ testdebug = \
 	acdmvwedellipse \
 	acdmvwedline \
 	acdmvwedspline \
-	acimdblstaticvar \
-	acimintstaticvar \
-	acimstaticvar \
-	acimstrstaticvar \
-	acmanootationviewstandardbsi \
-	acmanootationviewstandardgb \
-	acmanootationviewstandardjis \
-	acmdatumid \
-	acmdatumtarget \
-	acmfcframe \
-	acmfeatid \
 	acmidstandardjis \
 	acmidstdjis \
-	acmjoint \
 	acmparampropmgr \
 	acmpptemplatemgr \
 	acmppviewdatafiler \
-	acmstandardbsi \
-	acmstandardgb \
-	acmstandardgost \
-	acmstandardjis \
-	acmtaperstandardbsi \
-	acmtaperstandardgb \
 	acmtaperstandardgost \
-	acmtaperstandardjis \
-	acmtapersym \
-	acmweldingstandardbsi \
-	acmweldingstandardgb \
-	acmweldingstandardgost \
-	acmweldingstandardjis \
-	acmweldstandardiso2013 \
-	acmweldstandardiso2019 \
-	acmweldstandardjis2016 \
 	ac_am_basic_view \
 	ac_am_basic_view_def \
 	ac_am_detail_view \
 	ac_am_detail_view_def \
 	amdtacmwblockbomentity \
-	amdtannotationlabel \
 	amdtdetailsym \
-	amdtedgelibobject \
 	amdtedgelibrary \
-	amdtedgesym \
-	amdtfcflibobject \
 	amdtfcflibrary \
-	amdtitemfiltercustom \
-	amdtitemfilterstdparts \
-	amdtjointlibobject \
 	amdtjointlibrary \
-	amdtnote \
-	amdtsectionsym \
 	amdtsurfprocess \
-	amdtsurftextlibobject \
 	amdtsurftextlibrary \
-	amdtweldinglibobject \
 	amdtweldinglibrary \
 	amgcamsymdiagram \
 	amgcamsymflatcam \
