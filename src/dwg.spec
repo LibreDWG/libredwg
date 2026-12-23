@@ -1148,8 +1148,10 @@ DWG_ENTITY (VERTEX_MESH)
       FIELD_RD (start_width, 40);
     if (R11OPTS (OPTS_R11_VERTEX_HAS_END_WIDTH))
       FIELD_RD (end_width, 41)
-    FIELD_RC (flag, 0);
-    LOG_FLAG_VERTEX
+    if (R11OPTS (OPTS_R11_VERTEX_HAS_FLAG)) {
+      FIELD_RC (flag, 70);
+      LOG_FLAG_VERTEX
+    }
   }
   LATER_VERSIONS {
     FIELD_RC (flag, 0);
