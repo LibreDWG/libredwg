@@ -333,6 +333,74 @@ TESTDATA = \
     test-data/2018/Text.dwg \
     test-data/2018/Text.txt \
     test-data/2018/acad_proxy_entity.dxf \
+    test-data/2018/aec_object_geometry_version_container.dxf \
+    test-data/2018/aecc_cogo_point.dxf \
+    test-data/2018/aecc_db_cfdb_bounded_vol_surface.dxf \
+    test-data/2018/aecc_db_cfdb_volume_set.dxf \
+    test-data/2018/aecc_db_cfdb_volume_surface.dxf \
+    test-data/2018/aecc_db_cfdbdata.dxf \
+    test-data/2018/aecc_db_fixed_arc_hlpt.dxf \
+    test-data/2018/aecc_db_fixed_parabola_hlpt.dxf \
+    test-data/2018/aecc_db_fixed_parabola_hlptpatspeak.dxf \
+    test-data/2018/aecc_db_float_tangent_gradelen.dxf \
+    test-data/2018/aecc_dbmarker_style_block_map.dxf \
+    test-data/2018/aecc_dict_record.dxf \
+    test-data/2018/aecc_entitycircleinfos.dxf \
+    test-data/2018/aecc_entityextendparam.dxf \
+    test-data/2018/aecc_external_reference.dxf \
+    test-data/2018/aecc_external_reference_node.dxf \
+    test-data/2018/aecc_extrapolate_surface_op_object.dxf \
+    test-data/2018/aecc_fccl_infos.dxf \
+    test-data/2018/aecc_graph_profile_network_part.dxf \
+    test-data/2018/aecc_interference.dxf \
+    test-data/2018/aecc_interference_check.dxf \
+    test-data/2018/aecc_mapcheck.dxf \
+    test-data/2018/aecc_name_templates_node.dxf \
+    test-data/2018/aecc_name_templates_root.dxf \
+    test-data/2018/aecc_network.dxf \
+    test-data/2018/aecc_network_base.dxf \
+    test-data/2018/aecc_network_part.dxf \
+    test-data/2018/aecc_network_part_connector.dxf \
+    test-data/2018/aecc_network_part_def.dxf \
+    test-data/2018/aecc_network_part_rules.dxf \
+    test-data/2018/aecc_notificationinfos.dxf \
+    test-data/2018/aecc_object.dxf \
+    test-data/2018/aecc_part_profile_label.dxf \
+    test-data/2018/aecc_part_section_label.dxf \
+    test-data/2018/aecc_pipe.dxf \
+    test-data/2018/aecc_pipe_label.dxf \
+    test-data/2018/aecc_pipe_profile_label.dxf \
+    test-data/2018/aecc_pipe_section_label.dxf \
+    test-data/2018/aecc_pipe_style_base.dxf \
+    test-data/2018/aecc_point_description_key2.dxf \
+    test-data/2018/aecc_point_description_key_set.dxf \
+    test-data/2018/aecc_point_description_key_set_node.dxf \
+    test-data/2018/aecc_point_group_node.dxf \
+    test-data/2018/aecc_point_node.dxf \
+    test-data/2018/aecc_point_pg.dxf \
+    test-data/2018/aecc_pointcloud_data_impl.dxf \
+    test-data/2018/aecc_query_statement.dxf \
+    test-data/2018/aecc_region_persistent_reactor.dxf \
+    test-data/2018/aecc_roadwaystate.dxf \
+    test-data/2018/aecc_sampleline_labeling.dxf \
+    test-data/2018/aecc_section_gradebreak_label_group.dxf \
+    test-data/2018/aecc_section_label_group.dxf \
+    test-data/2018/aecc_section_minor_offset_label_group.dxf \
+    test-data/2018/aecc_section_offset_label_group.dxf \
+    test-data/2018/aecc_section_pipe_network.dxf \
+    test-data/2018/aecc_section_segment_label_group.dxf \
+    test-data/2018/aecc_sheet.dxf \
+    test-data/2018/aecc_spanning_pipe_label.dxf \
+    test-data/2018/aecc_spanning_pipe_profile_label.dxf \
+    test-data/2018/aecc_structure.dxf \
+    test-data/2018/aecc_structure_label.dxf \
+    test-data/2018/aecc_structure_profile_label.dxf \
+    test-data/2018/aecc_structure_section_label.dxf \
+    test-data/2018/aecc_tree_node_clone_helper.dxf \
+    test-data/2018/aecc_used_propertyset_path_host.dxf \
+    test-data/2018/aecc_user_defined_attribute.dxf \
+    test-data/2018/aecc_viewport_node.dxf \
+    test-data/2018/aecc_xtree_node.dxf \
     test-data/2018/assocactionparam.dxf \
     test-data/2018/assocarrayactionbody.dxf \
     test-data/2018/assocarraymodifyparameters.dxf \
