@@ -29783,6 +29783,16 @@ dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict _owner,
       LOG_ERROR ("dwg_insert_entity: no model space");
       return DWG_ERR_INVALIDDWG;
     }
+  /* A crafted BLOCK_HEADER may claim owned entities without its entities
+     vector, e.g. when its handle stream was unreadable. PUSH_HV would
+     crash on entities[num_owned - 1]. GHSA-3rj8-gr5j-9r4v */
+  if (owner->fixedtype == DWG_TYPE_BLOCK_HEADER && _owner->num_owned
+      && !_owner->entities)
+    {
+      LOG_ERROR ("dwg_insert_entity: %s num_owned %u with NULL entities",
+                 owner->name, (unsigned)_owner->num_owned);
+      _owner->num_owned = 0;
+    }
   // set entmode and ownerhandle
   if (owner->fixedtype == DWG_TYPE_BLOCK_HEADER
       && owner->handle.value == mspace->absolute_ref)
