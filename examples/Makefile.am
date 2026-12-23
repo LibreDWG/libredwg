@@ -248,7 +248,7 @@ alldxf_unknowns = \
 
 EXTRA_DIST = unknown.h alldxf_0.inc alldxf_1.inc alldxf_2.inc alldwg.inc $(alldxf_unknowns)
 EXTRA_DIST += log_unknown_dxf.pl log_unknown.pl bd-unknown.pl unstable.pm dwgadd.pod dwgadd_test.sh compare_dxfb.py
-EXTRA_DIST += gen_dimctx_dxf.py gen_partial_viewing_dxf.py reduce_dxf.py
+EXTRA_DIST += gen_dimctx_dxf.py gen_partial_viewing_dxf.py reduce_dxf.py brxconv.sh acadconv.sh
 EXTRA_DIST += unknown.pi ACAD_EVALUATION_GRAPH.pi
 EXTRA_man1_MANS = $(srcdir)/dwgfuzz.1
 dist_man1_MANS = $(srcdir)/dwgadd.1

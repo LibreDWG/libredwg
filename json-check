@@ -66,6 +66,28 @@ if test -x "$ODAFileConverter" && command -v xvfb-run 2>/dev/null; then
     ODAFileConverter="xvfb-run $ODAFileConverter"
 fi
 
+# the other converter knows more classes: retry with it on new proxies
+altconv="$(dirname "$0")/examples/brxconv.sh"
+case $r in
+    2000|2004|2007|2010|2013|2018) ;;
+    *) altconv= ;;
+esac
+alt=brx
+if ! test -x "${BRX:-/opt/bricsys/bricscad/v27}/bricscad.sh"; then
+    # fallback, untested
+    alt=acad
+    [ -n "$altconv" ] && altconv="$(dirname "$0")/examples/acadconv.sh"
+    ACCORE="${ACCORE:-C:/Program Files/Autodesk/AutoCAD 2024/accoreconsole.exe}"
+    test -e "$ACCORE" || altconv=
+fi
+# proxies of a DXF, or of a dwgread log
+proxies_dxf () {
+    tr -d '\r' <"$1" 2>/dev/null | grep -c -E '^ACAD_PROXY_(OBJECT|ENTITY)$'
+}
+proxies_log () {
+    grep -c -E '^Add (object|entity) PROXY_(OBJECT|ENTITY)' "$1" 2>/dev/null
+}
+
 # first create a dwg log to compare against
 # ./log "$v" "$d"
 rm "./$b.log" "./$b.min.json" "./$b.dwg" 2>/dev/null
@@ -98,6 +120,17 @@ if [ -f "$b.dwg" ] && [ -n "$r" ]; then
             rm -f "./$b.dxf.err"
             cat "$b.json.err"
             exitcode=1
+        fi
+        if [ -n "$altconv" ] && [ -f "$b.dxf" ]; then
+            p0=$(proxies_log "$b.log")
+            p1=$(proxies_dxf "$b.dxf")
+            if [ "${p1:-0}" -gt "${p0:-0}" ]; then
+                echo "$b.dxf: $p1 proxies, $p0 in the original. retry"
+                echo "$altconv" -r "$r" "$b.dwg" "$b.$alt.dxf"
+                if "$altconv" -r "$r" "$b.dwg" "$b.$alt.dxf"; then
+                    echo "$b.$alt.dxf: $(proxies_dxf "$b.$alt.dxf") proxies"
+                fi
+            fi
         fi
     else
         rm "$b.json.err" 2>/dev/null
