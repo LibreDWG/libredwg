@@ -1569,21 +1569,27 @@
 #define START_HANDLE_STREAM                                                   \
   {                                                                           \
     size_t _pos = bit_position (dat);                                         \
+    size_t _end;                                                              \
     if (dat->from_version >= R_2007)                                          \
       _pos++; /* has_strings bit */                                           \
+    _end = _pos;                                                              \
+    /* the string stream with its size is before the handles, when the       \
+       strings were not read with dat */                                      \
+    if (dat->from_version >= R_2007 && obj->has_strings                       \
+        && obj->stringstream_size && obj->hdlpos > _pos)                      \
+      _end += obj->stringstream_size                                          \
+              + (obj->stringstream_size > 0x7FFF ? 32 : 16);                  \
+    if (obj->hdlpos != _end && obj->hdlpos != _pos)                           \
+      LOG_HANDLE (" handle stream: %+ld @%" PRIuSIZE ".%u %s (@%" PRIuSIZE    \
+                  ".%u  @%" PRIuSIZE ".%u)\n",                                \
+                  (long)(obj->hdlpos - _end), dat->byte, (unsigned)dat->bit,  \
+                  (long)(obj->hdlpos - _end) >= 8 ? "MISSING"                 \
+                  : (long)(obj->hdlpos < _end)    ? "OVERSHOOT"               \
+                                                  : "",                          \
+                  obj->hdlpos / 8, (unsigned)obj->hdlpos % 8, hdl_dat->byte,  \
+                  (unsigned)hdl_dat->bit);                                    \
     if (obj->hdlpos != _pos)                                                  \
-      {                                                                       \
-        LOG_HANDLE (                                                          \
-            " handle stream: %+ld @%" PRIuSIZE ".%u %s (@%" PRIuSIZE ".%u "   \
-            " @%" PRIuSIZE ".%u)\n",                                          \
-            (long)(obj->hdlpos - _pos), dat->byte, (unsigned)dat->bit,        \
-            (long)(obj->hdlpos - _pos) >= 8 ? "MISSING"                       \
-            : (long)(obj->hdlpos < _pos)    ? "OVERSHOOT"                     \
-                                            : "",                                \
-            obj->hdlpos / 8, (unsigned)obj->hdlpos % 8, hdl_dat->byte,        \
-            (unsigned)hdl_dat->bit);                                          \
-        bit_set_position (dat, obj->hdlpos);                                  \
-      }                                                                       \
+      bit_set_position (dat, obj->hdlpos);                                    \
   }
 
 #define REPEAT_CHKCOUNT(name, times, type)                                    \
