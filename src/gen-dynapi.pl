@@ -2527,7 +2527,7 @@ EXPORT int dwg_object_name (const char *const restrict name,
   const struct _dwg_dxfname* result;
   const size_t len = strlen (name);
   // only allow UPPERCASE 7-bit names
-  if (strspn (name, "ABCDEFGHIJKLMNOPQRSTUVWXYZ_23") != len)
+  if (strspn (name, "ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789") != len)
     return 0;
   result = in_word_set (name, len);
   if (result)
