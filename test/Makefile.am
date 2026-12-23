@@ -403,6 +403,7 @@ TESTDATA = \
     test-data/2018/aecc_xtree_node.dxf \
     test-data/2018/assocactionparam.dxf \
     test-data/2018/assocarrayactionbody.dxf \
+    test-data/2018/assocarraymodifyactionbody.dxf \
     test-data/2018/assocarraymodifyparameters.dxf \
     test-data/2018/assocarraypathparameters.dxf \
     test-data/2018/assocarraypolarparameters.dxf \
@@ -619,6 +620,7 @@ TESTDATA = \
     test-data/2018/acmidstandardgb2008.dxf \
     test-data/2018/acmidstandardgost.dxf \
     test-data/2018/acmidstandardiso2012.dxf \
+    test-data/2018/acmidstandardjis.dxf \
     test-data/2018/acmjoint.dxf \
     test-data/2018/acmjointstandardgost.dxf \
     test-data/2018/acmmarkstampstandardgost.dxf \
@@ -669,6 +671,8 @@ TESTDATA = \
     test-data/2018/acmweldsym.dxf \
     test-data/2018/acrfinsadjustermgr.dxf \
     test-data/2018/acrfvportinsadj.dxf \
+    test-data/2018/am_adcirctrline.dxf \
+    test-data/2018/am_adlinctrline.dxf \
     test-data/2018/am_base_view.dxf \
     test-data/2018/am_base_view_orient.dxf \
     test-data/2018/am_cldflts.dxf \
@@ -682,6 +686,7 @@ TESTDATA = \
     test-data/2018/am_viewdimdiameter.dxf \
     test-data/2018/am_viewdimlinear.dxf \
     test-data/2018/am_vwnoteadapter.dxf \
+    test-data/2018/amdtacmwblockbomentity.dxf \
     test-data/2018/amdtannotationlabel.dxf \
     test-data/2018/amdtdetailsym.dxf \
     test-data/2018/amdtdetailsymlabel.dxf \
@@ -709,6 +714,7 @@ TESTDATA = \
     test-data/2018/amdtsurftextlibobject.dxf \
     test-data/2018/amdtviewfltr.dxf \
     test-data/2018/amdtweldinglibobject.dxf \
+    test-data/2018/amgcamsymtable.dxf \
     test-data/2018/im_static_man.dxf \
     test-data/2018/system_var_base.dxf \
     test-data/example_2000.dwg \
