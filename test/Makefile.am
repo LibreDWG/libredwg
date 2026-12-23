@@ -470,6 +470,10 @@ TESTDATA = \
     test-data/2018/viewrepsectiondefinition.dxf \
     test-data/2018/viewrepsourcemgr.dxf \
     test-data/2018/viewrepstandard.dxf \
+    test-data/2018/ac_am_basic_view.dxf \
+    test-data/2018/ac_am_basic_view_def.dxf \
+    test-data/2018/ac_am_detail_view.dxf \
+    test-data/2018/ac_am_detail_view_def.dxf \
     test-data/2018/acamcompent.dxf \
     test-data/2018/acamcompentclone.dxf \
     test-data/2018/acamcontext.dxf \
@@ -611,6 +615,7 @@ TESTDATA = \
     test-data/2018/am_viewdimlinear.dxf \
     test-data/2018/am_vwnoteadapter.dxf \
     test-data/2018/amdtannotationlabel.dxf \
+    test-data/2018/amdtdetailsym.dxf \
     test-data/2018/amdtdetailsymlabel.dxf \
     test-data/2018/amdtedgelibobject.dxf \
     test-data/2018/amdtedgestandardgb.dxf \

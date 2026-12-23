@@ -454,9 +454,13 @@ testobjects += \
 	viewrepsourcemgr \
 	viewrepstandard \
 	ac_am_2d_xref_mgr \
+	ac_am_basic_view \
+	ac_am_basic_view_def \
 	ac_am_comp_view_def \
 	ac_am_comp_view_inst \
 	ac_am_complex_hide_situation \
+	ac_am_detail_view \
+	ac_am_detail_view_def \
 	ac_am_hide_situation \
 	ac_am_mapper_cache \
 	ac_am_master_view_def \
@@ -1290,6 +1294,7 @@ testobjects += \
 	am_vwnoteadapter \
 	amcontextmgr \
 	amdtannotationlabel \
+	amdtdetailsym \
 	amdtdetailsymlabel \
 	amdtedgelibobject \
 	amdtedgestandarddin \
@@ -1759,12 +1764,7 @@ testdebug = \
 	acmpptemplatemgr \
 	acmppviewdatafiler \
 	acmtaperstandardgost \
-	ac_am_basic_view \
-	ac_am_basic_view_def \
-	ac_am_detail_view \
-	ac_am_detail_view_def \
 	amdtacmwblockbomentity \
-	amdtdetailsym \
 	amdtedgelibrary \
 	amdtfcflibrary \
 	amdtjointlibrary \

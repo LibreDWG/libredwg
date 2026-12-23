@@ -4789,7 +4789,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1823,   "AECC_PIPE_SECTION_LABEL",    DWG_TYPE_AECC_PIPE_SECTION_LABEL,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1},
 #line 347 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1828,             "AMDTDETAILSYM",              DWG_TYPE_AMDTDETAILSYM,	1,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1828,             "AMDTDETAILSYM",              DWG_TYPE_AMDTDETAILSYM,	1,	UNSTABLE},
       {-1}, {-1}, {-1},
 #line 1148 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str1832,           "AEC_AECDBDISPREPZONE50",            DWG_TYPE_AEC_AECDBDISPREPZONE50,	0,	UNSTABLE},
@@ -8386,7 +8386,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1},
 #line 717 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11151,            "AC_AM_DETAIL_VIEW_DEF",             DWG_TYPE_AC_AM_DETAIL_VIEW_DEF,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str11151,            "AC_AM_DETAIL_VIEW_DEF",             DWG_TYPE_AC_AM_DETAIL_VIEW_DEF,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -9805,7 +9805,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 716 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str17853,                "AC_AM_DETAIL_VIEW",                 DWG_TYPE_AC_AM_DETAIL_VIEW,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str17853,                "AC_AM_DETAIL_VIEW",                 DWG_TYPE_AC_AM_DETAIL_VIEW,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -9869,7 +9869,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18192,  "AEC_DISP_REP_ANCHOR_BUB_TO_GRID",   DWG_TYPE_AEC_DISP_REP_ANCHOR_BUB_TO_GRID,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1},
 #line 712 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18197,             "AC_AM_BASIC_VIEW_DEF",              DWG_TYPE_AC_AM_BASIC_VIEW_DEF,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18197,             "AC_AM_BASIC_VIEW_DEF",              DWG_TYPE_AC_AM_BASIC_VIEW_DEF,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
@@ -10663,7 +10663,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 711 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str24159,                 "AC_AM_BASIC_VIEW",                  DWG_TYPE_AC_AM_BASIC_VIEW,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str24159,                 "AC_AM_BASIC_VIEW",                  DWG_TYPE_AC_AM_BASIC_VIEW,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},

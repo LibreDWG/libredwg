@@ -650,6 +650,7 @@ extern "C"
   typedef struct _dwg_entity_AEC_WINDOW		dwg_ent_aec_window;
   typedef struct _dwg_entity_ALIGNMENTPARAMETERENTITY		dwg_ent_alignmentparameterentity;
   typedef struct _dwg_entity_AMDTANNOTATIONLABEL		dwg_ent_amdtannotationlabel;
+  typedef struct _dwg_entity_AMDTDETAILSYM		dwg_ent_amdtdetailsym;
   typedef struct _dwg_entity_AMDTDETAILSYMLABEL		dwg_ent_amdtdetailsymlabel;
   typedef struct _dwg_entity_AMDTEDGESYM		dwg_ent_amdtedgesym;
   typedef struct _dwg_entity_AMDTNOTE		dwg_ent_amdtnote;
@@ -952,7 +953,6 @@ extern "C"
   typedef struct _dwg_entity_AEC_WINDOW_ASSEMBLY		dwg_ent_aec_window_assembly;
   typedef struct _dwg_entity_AEC_ZONE		dwg_ent_aec_zone;
   typedef struct _dwg_entity_AMDTACMWBLOCKBOMENTITY		dwg_ent_amdtacmwblockbomentity;
-  typedef struct _dwg_entity_AMDTDETAILSYM		dwg_ent_amdtdetailsym;
   typedef struct _dwg_entity_AMGCAMSYMDIAGRAM		dwg_ent_amgcamsymdiagram;
   typedef struct _dwg_entity_AMGCAMSYMFLATCAM		dwg_ent_amgcamsymflatcam;
   typedef struct _dwg_entity_AMGCAMSYMFOLLOWER		dwg_ent_amgcamsymfollower;
@@ -1303,9 +1303,13 @@ extern "C"
   typedef struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS		dwg_obj_acsh_subent_material_class;
   typedef struct _dwg_object_ACSH_SWEEP_CLASS		dwg_obj_acsh_sweep_class;
   typedef struct _dwg_object_AC_AM_2D_XREF_MGR		dwg_obj_ac_am_2d_xref_mgr;
+  typedef struct _dwg_object_AC_AM_BASIC_VIEW		dwg_obj_ac_am_basic_view;
+  typedef struct _dwg_object_AC_AM_BASIC_VIEW_DEF		dwg_obj_ac_am_basic_view_def;
   typedef struct _dwg_object_AC_AM_COMPLEX_HIDE_SITUATION		dwg_obj_ac_am_complex_hide_situation;
   typedef struct _dwg_object_AC_AM_COMP_VIEW_DEF		dwg_obj_ac_am_comp_view_def;
   typedef struct _dwg_object_AC_AM_COMP_VIEW_INST		dwg_obj_ac_am_comp_view_inst;
+  typedef struct _dwg_object_AC_AM_DETAIL_VIEW		dwg_obj_ac_am_detail_view;
+  typedef struct _dwg_object_AC_AM_DETAIL_VIEW_DEF		dwg_obj_ac_am_detail_view_def;
   typedef struct _dwg_object_AC_AM_HIDE_SITUATION		dwg_obj_ac_am_hide_situation;
   typedef struct _dwg_object_AC_AM_MAPPER_CACHE		dwg_obj_ac_am_mapper_cache;
   typedef struct _dwg_object_AC_AM_MASTER_VIEW_DEF		dwg_obj_ac_am_master_view_def;
@@ -2096,10 +2100,6 @@ extern "C"
   typedef struct _dwg_object_ACMPPTEMPLATEMGR		dwg_obj_acmpptemplatemgr;
   typedef struct _dwg_object_ACMPPVIEWDATAFILER		dwg_obj_acmppviewdatafiler;
   typedef struct _dwg_object_ACMTAPERSTANDARDGOST		dwg_obj_acmtaperstandardgost;
-  typedef struct _dwg_object_AC_AM_BASIC_VIEW		dwg_obj_ac_am_basic_view;
-  typedef struct _dwg_object_AC_AM_BASIC_VIEW_DEF		dwg_obj_ac_am_basic_view_def;
-  typedef struct _dwg_object_AC_AM_DETAIL_VIEW		dwg_obj_ac_am_detail_view;
-  typedef struct _dwg_object_AC_AM_DETAIL_VIEW_DEF		dwg_obj_ac_am_detail_view_def;
   typedef struct _dwg_object_AECCU_COL_PROFILE_REL		dwg_obj_aeccu_col_profile_rel;
   typedef struct _dwg_object_AECC_ANNOTATION		dwg_obj_aecc_annotation;
   typedef struct _dwg_object_AECC_BAND_STYLE		dwg_obj_aecc_band_style;
@@ -2527,6 +2527,7 @@ extern "C"
   dwg_get_OBJECT_DECL (ent_aec_window, AEC_WINDOW);
   dwg_get_OBJECT_DECL (ent_alignmentparameterentity, ALIGNMENTPARAMETERENTITY);
   dwg_get_OBJECT_DECL (ent_amdtannotationlabel, AMDTANNOTATIONLABEL);
+  dwg_get_OBJECT_DECL (ent_amdtdetailsym, AMDTDETAILSYM);
   dwg_get_OBJECT_DECL (ent_amdtdetailsymlabel, AMDTDETAILSYMLABEL);
   dwg_get_OBJECT_DECL (ent_amdtedgesym, AMDTEDGESYM);
   dwg_get_OBJECT_DECL (ent_amdtnote, AMDTNOTE);
@@ -2829,7 +2830,6 @@ extern "C"
     dwg_get_OBJECT_DECL (ent_aec_window_assembly, AEC_WINDOW_ASSEMBLY);
     dwg_get_OBJECT_DECL (ent_aec_zone, AEC_ZONE);
     dwg_get_OBJECT_DECL (ent_amdtacmwblockbomentity, AMDTACMWBLOCKBOMENTITY);
-    dwg_get_OBJECT_DECL (ent_amdtdetailsym, AMDTDETAILSYM);
     dwg_get_OBJECT_DECL (ent_amgcamsymdiagram, AMGCAMSYMDIAGRAM);
     dwg_get_OBJECT_DECL (ent_amgcamsymflatcam, AMGCAMSYMFLATCAM);
     dwg_get_OBJECT_DECL (ent_amgcamsymfollower, AMGCAMSYMFOLLOWER);
@@ -3182,9 +3182,13 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_acsh_subent_material_class, ACSH_SUBENT_MATERIAL_CLASS);
   dwg_get_OBJECT_DECL (obj_acsh_sweep_class, ACSH_SWEEP_CLASS);
   dwg_get_OBJECT_DECL (obj_ac_am_2d_xref_mgr, AC_AM_2D_XREF_MGR);
+  dwg_get_OBJECT_DECL (obj_ac_am_basic_view, AC_AM_BASIC_VIEW);
+  dwg_get_OBJECT_DECL (obj_ac_am_basic_view_def, AC_AM_BASIC_VIEW_DEF);
   dwg_get_OBJECT_DECL (obj_ac_am_complex_hide_situation, AC_AM_COMPLEX_HIDE_SITUATION);
   dwg_get_OBJECT_DECL (obj_ac_am_comp_view_def, AC_AM_COMP_VIEW_DEF);
   dwg_get_OBJECT_DECL (obj_ac_am_comp_view_inst, AC_AM_COMP_VIEW_INST);
+  dwg_get_OBJECT_DECL (obj_ac_am_detail_view, AC_AM_DETAIL_VIEW);
+  dwg_get_OBJECT_DECL (obj_ac_am_detail_view_def, AC_AM_DETAIL_VIEW_DEF);
   dwg_get_OBJECT_DECL (obj_ac_am_hide_situation, AC_AM_HIDE_SITUATION);
   dwg_get_OBJECT_DECL (obj_ac_am_mapper_cache, AC_AM_MAPPER_CACHE);
   dwg_get_OBJECT_DECL (obj_ac_am_master_view_def, AC_AM_MASTER_VIEW_DEF);
@@ -3975,10 +3979,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_acmpptemplatemgr, ACMPPTEMPLATEMGR);
     dwg_get_OBJECT_DECL (obj_acmppviewdatafiler, ACMPPVIEWDATAFILER);
     dwg_get_OBJECT_DECL (obj_acmtaperstandardgost, ACMTAPERSTANDARDGOST);
-    dwg_get_OBJECT_DECL (obj_ac_am_basic_view, AC_AM_BASIC_VIEW);
-    dwg_get_OBJECT_DECL (obj_ac_am_basic_view_def, AC_AM_BASIC_VIEW_DEF);
-    dwg_get_OBJECT_DECL (obj_ac_am_detail_view, AC_AM_DETAIL_VIEW);
-    dwg_get_OBJECT_DECL (obj_ac_am_detail_view_def, AC_AM_DETAIL_VIEW_DEF);
     dwg_get_OBJECT_DECL (obj_aeccu_col_profile_rel, AECCU_COL_PROFILE_REL);
     dwg_get_OBJECT_DECL (obj_aecc_annotation, AECC_ANNOTATION);
     dwg_get_OBJECT_DECL (obj_aecc_band_style, AECC_BAND_STYLE);
@@ -4416,6 +4416,7 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AEC_WINDOW);
   DWG_GETALL_ENTITY_DECL (ALIGNMENTPARAMETERENTITY);
   DWG_GETALL_ENTITY_DECL (AMDTANNOTATIONLABEL);
+  DWG_GETALL_ENTITY_DECL (AMDTDETAILSYM);
   DWG_GETALL_ENTITY_DECL (AMDTDETAILSYMLABEL);
   DWG_GETALL_ENTITY_DECL (AMDTEDGESYM);
   DWG_GETALL_ENTITY_DECL (AMDTNOTE);
@@ -4718,7 +4719,6 @@ extern "C"
   DWG_GETALL_ENTITY_DECL (AEC_WINDOW_ASSEMBLY);
   DWG_GETALL_ENTITY_DECL (AEC_ZONE);
   DWG_GETALL_ENTITY_DECL (AMDTACMWBLOCKBOMENTITY);
-  DWG_GETALL_ENTITY_DECL (AMDTDETAILSYM);
   DWG_GETALL_ENTITY_DECL (AMGCAMSYMDIAGRAM);
   DWG_GETALL_ENTITY_DECL (AMGCAMSYMFLATCAM);
   DWG_GETALL_ENTITY_DECL (AMGCAMSYMFOLLOWER);
@@ -5080,9 +5080,13 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   DWG_GETALL_OBJECT_DECL (ACSH_SWEEP_CLASS);
   DWG_GETALL_OBJECT_DECL (AC_AM_2D_XREF_MGR);
+  DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW);
+  DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
   DWG_GETALL_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
   DWG_GETALL_OBJECT_DECL (AC_AM_COMP_VIEW_DEF);
   DWG_GETALL_OBJECT_DECL (AC_AM_COMP_VIEW_INST);
+  DWG_GETALL_OBJECT_DECL (AC_AM_DETAIL_VIEW);
+  DWG_GETALL_OBJECT_DECL (AC_AM_DETAIL_VIEW_DEF);
   DWG_GETALL_OBJECT_DECL (AC_AM_HIDE_SITUATION);
   DWG_GETALL_OBJECT_DECL (AC_AM_MAPPER_CACHE);
   DWG_GETALL_OBJECT_DECL (AC_AM_MASTER_VIEW_DEF);
@@ -5873,10 +5877,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ACMPPTEMPLATEMGR);
     DWG_GETALL_OBJECT_DECL (ACMPPVIEWDATAFILER);
     DWG_GETALL_OBJECT_DECL (ACMTAPERSTANDARDGOST);
-    DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW);
-    DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
-    DWG_GETALL_OBJECT_DECL (AC_AM_DETAIL_VIEW);
-    DWG_GETALL_OBJECT_DECL (AC_AM_DETAIL_VIEW_DEF);
     DWG_GETALL_OBJECT_DECL (AECCU_COL_PROFILE_REL);
     DWG_GETALL_OBJECT_DECL (AECC_ANNOTATION);
     DWG_GETALL_OBJECT_DECL (AECC_BAND_STYLE);
@@ -6320,6 +6320,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AEC_WINDOW);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (ALIGNMENTPARAMETERENTITY);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTANNOTATIONLABEL);
+  CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTDETAILSYM);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTDETAILSYMLABEL);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTEDGESYM);
   CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTNOTE);
@@ -6622,7 +6623,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AEC_WINDOW_ASSEMBLY);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AEC_ZONE);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTACMWBLOCKBOMENTITY);
-    CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMDTDETAILSYM);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMGCAMSYMDIAGRAM);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMGCAMSYMFLATCAM);
     CAST_DWG_OBJECT_TO_ENTITY_BYNAME_DECL (AMGCAMSYMFOLLOWER);
@@ -6984,9 +6984,13 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SWEEP_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_2D_XREF_MGR);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMP_VIEW_DEF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMP_VIEW_INST);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DETAIL_VIEW);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DETAIL_VIEW_DEF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_HIDE_SITUATION);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_MAPPER_CACHE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_MASTER_VIEW_DEF);
@@ -7777,10 +7781,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMPPTEMPLATEMGR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMPPVIEWDATAFILER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMTAPERSTANDARDGOST);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DETAIL_VIEW);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DETAIL_VIEW_DEF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECCU_COL_PROFILE_REL);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_ANNOTATION);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECC_BAND_STYLE);
