@@ -70,6 +70,28 @@ if test -x "$ODAFileConverter" && command -v xvfb-run 2>/dev/null; then
     ODAFileConverter="xvfb-run $ODAFileConverter"
 fi
 
+# the other converter knows more classes: retry with it on new proxies
+altconv="$(dirname "$0")/examples/brxconv.sh"
+case $r in
+    2000|2004|2007|2010|2013|2018) ;;
+    *) altconv= ;;
+esac
+alt=brx
+if ! test -x "${BRX:-/opt/bricsys/bricscad/v27}/bricscad.sh"; then
+    # fallback, untested
+    alt=acad
+    [ -n "$altconv" ] && altconv="$(dirname "$0")/examples/acadconv.sh"
+    ACCORE="${ACCORE:-C:/Program Files/Autodesk/AutoCAD 2024/accoreconsole.exe}"
+    test -e "$ACCORE" || altconv=
+fi
+# proxies of a DXF, or of a dwgread log
+proxies_dxf () {
+    tr -d '\r' <"$1" 2>/dev/null | grep -c -E '^ACAD_PROXY_(OBJECT|ENTITY)$'
+}
+proxies_log () {
+    grep -c -E '^Add (object|entity) PROXY_(OBJECT|ENTITY)' "$1" 2>/dev/null
+}
+
 # first create a dwg log to compare against
 ./log "$v" "$d"
 rm -f "./$b.dxf" "./$b.dwg" "$b.dwg.err" "$b.dxf.err" 2>/dev/null
@@ -105,6 +127,19 @@ if [ -f "$b.dxf" ]; then
             exitcode=1
         fi
         mv -f "test/$b.dwg" "$b.oda.dwg" 2>/dev/null
+        if [ -n "$altconv" ] && [ -f "$b.oda.dwg" ] && [ "$rd" = "$r" ]; then
+            ./log -v2 "-l$b.oda.log" "$b.oda.dwg" >/dev/null
+            p0=$(proxies_log "$b.log")
+            p1=$(proxies_log "$b.oda.log")
+            if [ "${p1:-0}" -gt "${p0:-0}" ]; then
+                echo "$b.oda.dwg: $p1 proxies, $p0 in the original. retry"
+                echo "$altconv" -r "$r" "$b.dxf" "$b.$alt.dwg"
+                if "$altconv" -r "$r" "$b.dxf" "$b.$alt.dwg"; then
+                    ./log -v2 "-l$b.$alt.log" "$b.$alt.dwg" >/dev/null
+                    echo "$b.$alt.dwg: $(proxies_log "$b.$alt.log") proxies"
+                fi
+            fi
+        fi
     fi
     if ! ./dwg -y "$v" "$b.dxf"; then
         exit 2
@@ -123,6 +158,18 @@ if [ -f "$b.dwg" ]; then
             cat "test/$b.dxf.err"
             mv "test/$b.dxf.err" "$b.dxf.err"
             exitcode=3
+        fi
+        if [ -n "$altconv" ] && [ -f "test/$b.dxf" ]; then
+            p0=$(proxies_log "$b.log")
+            p1=$(proxies_dxf "test/$b.dxf")
+            if [ "${p1:-0}" -gt "${p0:-0}" ]; then
+                echo "test/$b.dxf: $p1 proxies, $p0 in the original. retry"
+                echo "$altconv" -r "$r" "$b.dwg" "test/$b.$alt.dxf"
+                if "$altconv" -r "$r" "$b.dwg" "test/$b.$alt.dxf"; then
+                    echo "test/$b.$alt.dxf:" \
+                         "$(proxies_dxf "test/$b.$alt.dxf") proxies"
+                fi
+            fi
         fi
     else
         rm "test/$b.dxf.err" "$b.dxf.err" 2>/dev/null
