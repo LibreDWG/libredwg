@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMDETAILSTANDARDGOST
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMDETAILSTANDARDGOST *_obj
       = dwg_object_to_ACMDETAILSTANDARDGOST (obj);
   Dwg_AmdtDetailSymStdGOSTImpl *aec = &_obj->am;
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
                      B);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSymbolStdImpl,
                      leader_color_by_standard, B);
-#endif
 }

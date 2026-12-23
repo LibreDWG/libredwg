@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMTHREADLINESTANDARDJIS
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMTHREADLINESTANDARDJIS *_obj
       = dwg_object_to_ACMTHREADLINESTANDARDJIS (obj);
   Dwg_AmdtThreadLineStdJISImpl *aec = &_obj->am;
@@ -27,5 +26,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AmdtThreadLineStdImpl, thickness, BD);
   CHK_SUBCLASS_TYPE (aec->base, AmdtThreadLineStdImpl, unknown_a0, B);
   CHK_SUBCLASS_TYPE (aec->base, AmdtThreadLineStdImpl, is_vanish_enabled, B);
-#endif
 }

@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGHOLECHARTOVERVIEWTABLE
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Entity_ACAMGHOLECHARTOVERVIEWTABLE *_obj
       = dwg_object_to_ACAMGHOLECHARTOVERVIEWTABLE (obj);
   Dwg_AcAmgHoleChartOverviewTableImpl *aec = &_obj->am;
@@ -31,5 +30,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, row_text_height, BD);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartTableImpl, num_column_layouts,
                      BL);
-#endif
 }

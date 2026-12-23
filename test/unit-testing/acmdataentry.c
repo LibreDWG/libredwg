@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMDATAENTRY
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMDATAENTRY *_obj = dwg_object_to_ACMDATAENTRY (obj);
   Dwg_AcmDataEntryImpl *aec = &_obj->am;
 
@@ -23,5 +22,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryImpl, exclude_from_part_list, B);
   CHK_SUBCLASS_TYPE ((*aec), AcmDataEntryImpl, num_standard_part_attributes,
                      BL);
-#endif
 }

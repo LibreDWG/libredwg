@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AM_ORTHO_VIEW
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AM_ORTHO_VIEW *_obj = dwg_object_to_AM_ORTHO_VIEW (obj);
   Dwg_AcDmOrthoViewImpl *aec = &_obj->am;
 
@@ -19,5 +18,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcDmOrthoViewImpl, unknown_331, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcDmOrthoViewImpl, side, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcDmOrthoViewImpl, unknown_338, BD);
-#endif
 }

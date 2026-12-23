@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMSURFTEXTSTANDARDJIS2003
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMSURFTEXTSTANDARDJIS2003 *_obj
       = dwg_object_to_ACMSURFTEXTSTANDARDJIS2003 (obj);
   Dwg_AcmSurfTextStdJIS2003Impl *aec = &_obj->am;
@@ -32,5 +31,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSurfTextStdImpl, production_multiline,
                      B);
   CHK_SUBCLASS_TYPE (aec->base.base, AcmSurfTextStdImpl, full_list, B);
-#endif
 }

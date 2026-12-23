@@ -86,8 +86,11 @@ Major features:
     their binary chunks and of their arrays with another count name.
   * Mechanical debugging -> unstable, without DXF output:
     ACAMCONTEXTMODELER, ACAMGFILTERDAT, ACMDIMBREAKPERSREACTOR and
-    AC_AM_COMPLEX_HIDE_SITUATION. The other 204 Mechanical debugging
-    classes have no objects in our test drawings.
+    AC_AM_COMPLEX_HIDE_SITUATION, and 130 more by synthetic test-data,
+    as default objects of their object enabler: test-data/2018/ has a
+    DXF for each. 74 Mechanical debugging classes are left.
+  * JSON import of the objects with other digits than 2 or 3 in their
+    name, as the Mechanical standards ACMFCFSTANDARDISO2012.
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the
     object.

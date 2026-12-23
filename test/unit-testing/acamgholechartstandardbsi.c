@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGHOLECHARTSTANDARDBSI
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACAMGHOLECHARTSTANDARDBSI *_obj
       = dwg_object_to_ACAMGHOLECHARTSTANDARDBSI (obj);
   Dwg_AcAmgHoleChartStdBSIImpl *aec = &_obj->am;
@@ -36,5 +35,4 @@ api_process (dwg_object *obj)
                      BL);
   CHK_SUBCLASS_TYPE (aec->base, AcAmgHoleChartStdImpl, num_query_items_388,
                      BL);
-#endif
 }

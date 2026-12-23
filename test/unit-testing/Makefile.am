@@ -468,6 +468,9 @@ testobjects += \
 	acamcomp \
 	acamcompdef \
 	acamcompdefmgr \
+	acamcompent \
+	acamcompentclone \
+	acamcontext \
 	acamcontextmodeler \
 	acamgbomstandardansi \
 	acamgbomstandardcsn \
@@ -475,9 +478,19 @@ testobjects += \
 	acamgbomstandardiso \
 	acamgdimstd \
 	acamgfilterdat \
+	acamgfilteredholechart \
+	acamgholechartcompletetable \
+	acamgholechartorigin \
+	acamgholechartoverviewtable \
+	acamgholechartpoint \
+	acamgholechartstandardansi \
+	acamgholechartstandardbsi \
 	acamgholechartstandardcsn \
 	acamgholechartstandarddin \
+	acamgholechartstandardgb \
+	acamgholechartstandardgost \
 	acamgholechartstandardiso \
+	acamgholechartstandardjis \
 	acamglaystd \
 	acamgrcompdef \
 	acamgtitlestd \
@@ -486,10 +499,26 @@ testobjects += \
 	acamstdpcompdef \
 	accmcontext \
 	acdbcircarcres \
+	acdbcylinderres \
+	acdbdattgtres \
 	acdbdimensionres \
+	acdbellipseres \
+	acdbfcfres \
 	acdblineres \
+	acdbnurbcurveres \
+	acdboppolylineres \
+	acdbpointres \
+	acdbpolylineres \
+	acdbsolcircarcres \
+	acdbsolellipedgeres \
+	acdbsollinedgres \
+	acdbsolplaneres \
+	acdbsolsplineedgeres \
 	acdbstdpartres_arc \
 	acdbstdpartres_line \
+	acdmbodyinstancedata \
+	acdmdisplayattribs \
+	acdmpartviewdata \
 	acgrefacadmaster \
 	acgrefmaster \
 	acimintsysvar \
@@ -505,67 +534,138 @@ testobjects += \
 	acmbomrow \
 	acmbomrowstruct \
 	acmcenterlinestandardansi \
+	acmcenterlinestandardbsi \
 	acmcenterlinestandardcsn \
 	acmcenterlinestandarddin \
+	acmcenterlinestandardgb \
 	acmcenterlinestandardiso \
+	acmcenterlinestandardjis \
 	acmdatadictionary \
+	acmdataentry \
 	acmdataentryblock \
+	acmdataentrypart \
 	acmdatumstandardansi \
+	acmdatumstandardbsi \
+	acmdatumstandardbsi2013 \
 	acmdatumstandardcsn \
+	acmdatumstandardcsn2013 \
 	acmdatumstandarddin \
 	acmdatumstandarddin2008 \
+	acmdatumstandardgb \
+	acmdatumstandardgost \
 	acmdatumstandardiso \
+	acmdatumstandardiso2012 \
+	acmdatumstandardjis \
 	acmdetailstandardansi \
+	acmdetailstandardbsi \
 	acmdetailstandardcsn \
 	acmdetailstandardcustom \
 	acmdetailstandarddin \
+	acmdetailstandardgb \
+	acmdetailstandardgost \
 	acmdetailstandardiso \
+	acmdetailstandardjis \
 	acmdimbreakpersreactor \
+	acmedgraph \
+	acmedgrnode \
 	acmfcfstandardansi \
+	acmfcfstandardansi82 \
+	acmfcfstandardbsi \
+	acmfcfstandardbsi2013 \
 	acmfcfstandardcsn \
+	acmfcfstandardcsn2013 \
 	acmfcfstandarddin \
 	acmfcfstandarddin2008 \
+	acmfcfstandardgb \
+	acmfcfstandardgb2008 \
+	acmfcfstandardgost \
 	acmfcfstandardiso \
 	acmfcfstandardiso2004 \
+	acmfcfstandardiso2012 \
+	acmfcfstandardjis \
+	acmfcfstandardjis98 \
 	acmidstandardansi \
+	acmidstandardansi82 \
+	acmidstandardbsi \
+	acmidstandardbsi2013 \
 	acmidstandardcsn \
+	acmidstandardcsn2013 \
 	acmidstandarddin \
+	acmidstandarddin2008 \
 	acmidstandarddin2012 \
+	acmidstandardgb \
+	acmidstandardgb2008 \
+	acmidstandardgost \
 	acmidstandardiso \
 	acmidstandardiso2004 \
+	acmidstandardiso2012 \
+	acmjointstandardgost \
+	acmmarkstampstandardgost \
 	acmnotestandardansi \
+	acmnotestandardbsi \
 	acmnotestandardcsn \
 	acmnotestandarddin \
+	acmnotestandardgb \
+	acmnotestandardgost \
 	acmnotestandardiso \
+	acmnotestandardjis \
 	acmpartlist \
+	acmpartref \
 	acmsectionsymstandardansi \
+	acmsectionsymstandardbsi \
+	acmsectionsymstandardbsi2001 \
+	acmsectionsymstandardcsn \
 	acmsectionsymstandardcsn2002 \
 	acmsectionsymstandardcustom \
 	acmsectionsymstandarddin \
+	acmsectionsymstandardgb \
+	acmsectionsymstandardgb1998 \
+	acmsectionsymstandardgost \
 	acmsectionsymstandardiso \
 	acmsectionsymstandardiso2001 \
+	acmsectionsymstandardjis \
 	acmstandardansi \
 	acmstandardcsn \
 	acmstandarddin \
 	acmstandardiso \
+	acmsurfstandardgb2006 \
 	acmsurfsym \
+	acmsurftextstandardansi \
+	acmsurftextstandardbsi \
+	acmsurftextstandardbsi2002 \
+	acmsurftextstandardcsn \
+	acmsurftextstandarddin \
+	acmsurftextstandarddin2002 \
+	acmsurftextstandardgb \
+	acmsurftextstandardgost \
+	acmsurftextstandardgost2002 \
+	acmsurftextstandardiso \
+	acmsurftextstandardiso2002 \
+	acmsurftextstandardjis \
+	acmsurftextstandardjis2003 \
 	acmtaperstandardansi \
 	acmtaperstandardcsn \
 	acmtaperstandarddin \
 	acmtaperstandardiso \
 	acmthreadlinestandardansi \
+	acmthreadlinestandardbsi \
 	acmthreadlinestandardcsn \
 	acmthreadlinestandarddin \
+	acmthreadlinestandardgb \
 	acmthreadlinestandardiso \
+	acmthreadlinestandardjis \
 	acmweldingstandardansi \
 	acmweldingstandardcsn \
 	acmweldingstandarddin \
 	acmweldingstandardiso \
 	acmweldstandarddin2014 \
+	acmweldsym \
 	acrfattgenmgr \
 	acrfinsadj \
+	acrfinsadjustermgr \
 	acrfmcadapiattholder \
 	acrfobjattmgr \
+	acrfvportinsadj \
 	aec_2dsection_style \
 	aec_aecdbareagroupstyle \
 	aec_aecdbareaproposalnames \
@@ -1143,24 +1243,54 @@ testobjects += \
 	aecs_disp_rep_member_plan_sketch \
 	aecs_member_node_shape \
 	aecs_member_style \
+	am_base_view \
+	am_base_view_orient \
+	am_cldflts \
 	am_drawing_mgr \
 	am_dwg_document \
 	am_dwg_sheet \
+	am_dwg_viewport \
 	am_dwgmgr_name \
+	am_gref_axis \
+	am_gref_plane \
+	am_ortho_view \
+	am_ortho_view_orient \
+	am_view_display \
+	am_view_select_filter \
+	am_viewdimdiameter \
+	am_viewdimlinear \
 	am_viewdimparmap \
+	am_vwnoteadapter \
 	amcontextmgr \
+	amdtdetailsymlabel \
 	amdtedgestandarddin \
 	amdtedgestandarddin13715 \
+	amdtedgestandardgb \
+	amdtedgestandardgost \
+	amdtedgestandardgost13715 \
 	amdtedgestandardiso \
 	amdtedgestandardiso13715 \
+	amdtedgestandardjis \
 	amdtformulaupdatedispatcher \
+	amdtgroupobject \
+	amdtinternalreactor \
+	amdtitemfilter \
+	amdtitemfilterballoonedonly \
+	amdtitemfilterparts \
+	amdtnamedattr \
 	amdtnotetemplatedb \
+	amdtrangefltr \
+	amdtsectionsymlabel \
+	amdtsheetfltr \
 	amdtsysattr \
+	amdtviewfltr \
 	amgobjpropcfg \
 	amgsettingsobj \
 	amimaster \
 	camsstructbtnstate \
+	im_static_man \
 	newstdpartparlist \
+	system_var_base \
 	stdpart2d
 
 # NB: After you modify this list, do "make update-ignorance"
@@ -1574,40 +1704,11 @@ testdebug = \
 	aecc_viewport_config \
 	aecc_viewport_node \
 	aecc_xtree_node \
-	acamcompent \
-	acamcompentclone \
-	acamcontext \
 	acamgbomstandardbsi \
 	acamgbomstandardgb \
 	acamgbomstandardgost \
 	acamgbomstandardjis \
-	acamgfilteredholechart \
-	acamgholechartcompletetable \
-	acamgholechartorigin \
-	acamgholechartoverviewtable \
-	acamgholechartpoint \
-	acamgholechartstandardansi \
-	acamgholechartstandardbsi \
-	acamgholechartstandardgb \
-	acamgholechartstandardgost \
-	acamgholechartstandardjis \
-	acdbcylinderres \
-	acdbdattgtres \
-	acdbellipseres \
-	acdbfcfres \
-	acdbnurbcurveres \
-	acdboppolylineres \
-	acdbpointres \
-	acdbpolylineres \
 	acdbresobject \
-	acdbsolcircarcres \
-	acdbsolellipedgeres \
-	acdbsollinedgres \
-	acdbsolplaneres \
-	acdbsolsplineedgeres \
-	acdmbodyinstancedata \
-	acdmdisplayattribs \
-	acdmpartviewdata \
 	acdmviewgeom \
 	acdmvwedarc \
 	acdmvwedcirc \
@@ -1621,93 +1722,25 @@ testdebug = \
 	acmanootationviewstandardbsi \
 	acmanootationviewstandardgb \
 	acmanootationviewstandardjis \
-	acmcenterlinestandardbsi \
-	acmcenterlinestandardgb \
-	acmcenterlinestandardjis \
-	acmdataentry \
-	acmdataentrypart \
 	acmdatumid \
-	acmdatumstandardbsi \
-	acmdatumstandardbsi2013 \
-	acmdatumstandardcsn2013 \
-	acmdatumstandardgb \
-	acmdatumstandardgost \
-	acmdatumstandardiso2012 \
-	acmdatumstandardjis \
 	acmdatumtarget \
-	acmdetailstandardbsi \
-	acmdetailstandardgb \
-	acmdetailstandardgost \
-	acmdetailstandardjis \
-	acmedgraph \
-	acmedgrnode \
 	acmfcframe \
-	acmfcfstandardansi82 \
-	acmfcfstandardbsi \
-	acmfcfstandardbsi2013 \
-	acmfcfstandardcsn2013 \
-	acmfcfstandardgb \
-	acmfcfstandardgb2008 \
-	acmfcfstandardgost \
-	acmfcfstandardiso2012 \
-	acmfcfstandardjis \
-	acmfcfstandardjis98 \
 	acmfeatid \
-	acmidstandardansi82 \
-	acmidstandardbsi \
-	acmidstandardbsi2013 \
-	acmidstandardcsn2013 \
-	acmidstandarddin2008 \
-	acmidstandardgb \
-	acmidstandardgb2008 \
-	acmidstandardgost \
-	acmidstandardiso2012 \
 	acmidstandardjis \
 	acmidstdjis \
 	acmjoint \
-	acmjointstandardgost \
-	acmmarkstampstandardgost \
-	acmnotestandardbsi \
-	acmnotestandardgb \
-	acmnotestandardgost \
-	acmnotestandardjis \
 	acmparampropmgr \
-	acmpartref \
 	acmpptemplatemgr \
 	acmppviewdatafiler \
-	acmsectionsymstandardbsi \
-	acmsectionsymstandardbsi2001 \
-	acmsectionsymstandardcsn \
-	acmsectionsymstandardgb \
-	acmsectionsymstandardgb1998 \
-	acmsectionsymstandardgost \
-	acmsectionsymstandardjis \
 	acmstandardbsi \
 	acmstandardgb \
 	acmstandardgost \
 	acmstandardjis \
-	acmsurfstandardgb2006 \
-	acmsurftextstandardansi \
-	acmsurftextstandardbsi \
-	acmsurftextstandardbsi2002 \
-	acmsurftextstandardcsn \
-	acmsurftextstandarddin \
-	acmsurftextstandarddin2002 \
-	acmsurftextstandardgb \
-	acmsurftextstandardgost \
-	acmsurftextstandardgost2002 \
-	acmsurftextstandardiso \
-	acmsurftextstandardiso2002 \
-	acmsurftextstandardjis \
-	acmsurftextstandardjis2003 \
 	acmtaperstandardbsi \
 	acmtaperstandardgb \
 	acmtaperstandardgost \
 	acmtaperstandardjis \
 	acmtapersym \
-	acmthreadlinestandardbsi \
-	acmthreadlinestandardgb \
-	acmthreadlinestandardjis \
 	acmweldingstandardbsi \
 	acmweldingstandardgb \
 	acmweldingstandardgost \
@@ -1715,9 +1748,6 @@ testdebug = \
 	acmweldstandardiso2013 \
 	acmweldstandardiso2019 \
 	acmweldstandardjis2016 \
-	acmweldsym \
-	acrfinsadjustermgr \
-	acrfvportinsadj \
 	ac_am_basic_view \
 	ac_am_basic_view_def \
 	ac_am_detail_view \
@@ -1725,35 +1755,20 @@ testdebug = \
 	amdtacmwblockbomentity \
 	amdtannotationlabel \
 	amdtdetailsym \
-	amdtdetailsymlabel \
 	amdtedgelibobject \
 	amdtedgelibrary \
-	amdtedgestandardgb \
-	amdtedgestandardgost \
-	amdtedgestandardgost13715 \
-	amdtedgestandardjis \
 	amdtedgesym \
 	amdtfcflibobject \
 	amdtfcflibrary \
-	amdtgroupobject \
-	amdtinternalreactor \
-	amdtitemfilter \
-	amdtitemfilterballoonedonly \
 	amdtitemfiltercustom \
-	amdtitemfilterparts \
 	amdtitemfilterstdparts \
 	amdtjointlibobject \
 	amdtjointlibrary \
-	amdtnamedattr \
 	amdtnote \
-	amdtrangefltr \
 	amdtsectionsym \
-	amdtsectionsymlabel \
-	amdtsheetfltr \
 	amdtsurfprocess \
 	amdtsurftextlibobject \
 	amdtsurftextlibrary \
-	amdtviewfltr \
 	amdtweldinglibobject \
 	amdtweldinglibrary \
 	amgcamsymdiagram \
@@ -1762,22 +1777,7 @@ testdebug = \
 	amgcamsymtable \
 	am_adcirctrline \
 	am_adlinctrline \
-	am_base_view \
-	am_base_view_orient \
-	am_cldflts \
-	am_dwg_viewport \
-	am_gref_axis \
-	am_gref_plane \
-	am_ortho_view \
-	am_ortho_view_orient \
-	am_viewdimdiameter \
-	am_viewdimlinear \
-	am_view_display \
-	am_view_select_filter \
-	am_vwnoteadapter \
-	im_static_man \
 	mapiammodule \
-	system_var_base \
 	aeccu_col_block \
 	aeccu_col_connector \
 	aeccu_col_con_coincident \

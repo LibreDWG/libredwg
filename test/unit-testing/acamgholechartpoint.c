@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGHOLECHARTPOINT
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Entity_ACAMGHOLECHARTPOINT *_obj
       = dwg_object_to_ACAMGHOLECHARTPOINT (obj);
   Dwg_AcAmgHoleChartPointImpl *aec = &_obj->am;
@@ -24,5 +23,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, unknown_164, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, num_datums, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartPointImpl, unknown_168, B);
-#endif
 }

@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACMMARKSTAMPSTANDARDGOST
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_ACMMARKSTAMPSTANDARDGOST *_obj
       = dwg_object_to_ACMMARKSTAMPSTANDARDGOST (obj);
   Dwg_AcmMarkStampStdGOSTImpl *aec = &_obj->am;
@@ -28,5 +27,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AcmMarkStampStdImpl, num_unknown_a0s, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmMarkStampStdImpl, num_unknown_a8s, BL);
   CHK_SUBCLASS_TYPE (aec->base, AcmMarkStampStdImpl, num_unknown_b0s, BL);
-#endif
 }

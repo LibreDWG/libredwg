@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_ACAMGHOLECHARTORIGIN
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Entity_ACAMGHOLECHARTORIGIN *_obj
       = dwg_object_to_ACAMGHOLECHARTORIGIN (obj);
   Dwg_AcAmgHoleChartOriginImpl *aec = &_obj->am;
@@ -33,5 +32,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, last_owned, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, unknown_330, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAmgHoleChartOriginImpl, unknown_334, BL);
-#endif
 }
