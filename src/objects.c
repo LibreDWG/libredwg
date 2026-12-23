@@ -4244,7 +4244,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str780,             "AECS_DISP_REP_MEMBER",              DWG_TYPE_AECS_DISP_REP_MEMBER,	0,	DEBUGGING},
       {-1},
 #line 572 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str782,           "ACMDIMBREAKPERSREACTOR",            DWG_TYPE_ACMDIMBREAKPERSREACTOR,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str782,           "ACMDIMBREAKPERSREACTOR",            DWG_TYPE_ACMDIMBREAKPERSREACTOR,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1},
 #line 499 "src/objects.in"
@@ -5022,7 +5022,7 @@ in_word_set (const char *str, size_t len)
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2255,                "ACMFCFRAME",                 DWG_TYPE_ACMFCFRAME,	1,	DEBUGGING},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 476 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2264,                   "ACAMGFILTERDAT",                    DWG_TYPE_ACAMGFILTERDAT,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2264,                   "ACAMGFILTERDAT",                    DWG_TYPE_ACAMGFILTERDAT,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 1728 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str2274,         "LSSTROKEPATTERNCOMPONENT",          DWG_TYPE_LSSTROKEPATTERNCOMPONENT,	0,	UNSTABLE},
@@ -6517,7 +6517,7 @@ in_word_set (const char *str, size_t len)
 #line 1578 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5878, "ACDBASSOCCLONEANDPOSITIONENTITYACTIONBODY",  DWG_TYPE_ASSOCCLONEANDPOSITIONENTITYACTIONBODY,	0,	UNSTABLE},
 #line 466 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5879,               "ACAMCONTEXTMODELER",                DWG_TYPE_ACAMCONTEXTMODELER,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5879,               "ACAMCONTEXTMODELER",                DWG_TYPE_ACAMCONTEXTMODELER,	0,	UNSTABLE},
       {-1}, {-1},
 #line 414 "src/objects.in"
       {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str5882,               "PDFUNDERLAY",                DWG_TYPE_PDFUNDERLAY,	1,	STABLE},
@@ -9849,7 +9849,7 @@ in_word_set (const char *str, size_t len)
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
 #line 713 "src/objects.in"
-      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18097,     "AC_AM_COMPLEX_HIDE_SITUATION",      DWG_TYPE_AC_AM_COMPLEX_HIDE_SITUATION,	0,	DEBUGGING},
+      {(int)(size_t)&((struct stringpool_t *)0)->stringpool_str18097,     "AC_AM_COMPLEX_HIDE_SITUATION",      DWG_TYPE_AC_AM_COMPLEX_HIDE_SITUATION,	0,	UNSTABLE},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},
       {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1}, {-1},

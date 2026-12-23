@@ -84,6 +84,10 @@ Major features:
   * JSON import of the nested arrays of the Mechanical classes, which have
     the class again (leader nodes, variant dictionaries, region loops), of
     their binary chunks and of their arrays with another count name.
+  * Mechanical debugging -> unstable, without DXF output:
+    ACAMCONTEXTMODELER, ACAMGFILTERDAT, ACMDIMBREAKPERSREACTOR and
+    AC_AM_COMPLEX_HIDE_SITUATION. The other 204 Mechanical debugging
+    classes have no objects in our test drawings.
   * DXF output of OBJECT_PTR, and of PARTIAL_VIEWING_INDEX, which has no
     DXF form: as ODA, as an ACAD_PROXY_OBJECT, which ODA reads back as the
     object.

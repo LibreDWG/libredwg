@@ -1078,11 +1078,13 @@ extern "C"
   typedef struct _dwg_object_ACAMCOMP		dwg_obj_acamcomp;
   typedef struct _dwg_object_ACAMCOMPDEF		dwg_obj_acamcompdef;
   typedef struct _dwg_object_ACAMCOMPDEFMGR		dwg_obj_acamcompdefmgr;
+  typedef struct _dwg_object_ACAMCONTEXTMODELER		dwg_obj_acamcontextmodeler;
   typedef struct _dwg_object_ACAMGBOMSTANDARDANSI		dwg_obj_acamgbomstandardansi;
   typedef struct _dwg_object_ACAMGBOMSTANDARDCSN		dwg_obj_acamgbomstandardcsn;
   typedef struct _dwg_object_ACAMGBOMSTANDARDDIN		dwg_obj_acamgbomstandarddin;
   typedef struct _dwg_object_ACAMGBOMSTANDARDISO		dwg_obj_acamgbomstandardiso;
   typedef struct _dwg_object_ACAMGDIMSTD		dwg_obj_acamgdimstd;
+  typedef struct _dwg_object_ACAMGFILTERDAT		dwg_obj_acamgfilterdat;
   typedef struct _dwg_object_ACAMGHOLECHARTSTANDARDCSN		dwg_obj_acamgholechartstandardcsn;
   typedef struct _dwg_object_ACAMGHOLECHARTSTANDARDDIN		dwg_obj_acamgholechartstandarddin;
   typedef struct _dwg_object_ACAMGHOLECHARTSTANDARDISO		dwg_obj_acamgholechartstandardiso;
@@ -1132,6 +1134,7 @@ extern "C"
   typedef struct _dwg_object_ACMDETAILSTANDARDCUSTOM		dwg_obj_acmdetailstandardcustom;
   typedef struct _dwg_object_ACMDETAILSTANDARDDIN		dwg_obj_acmdetailstandarddin;
   typedef struct _dwg_object_ACMDETAILSTANDARDISO		dwg_obj_acmdetailstandardiso;
+  typedef struct _dwg_object_ACMDIMBREAKPERSREACTOR		dwg_obj_acmdimbreakpersreactor;
   typedef struct _dwg_object_ACMECOMMANDHISTORY		dwg_obj_acmecommandhistory;
   typedef struct _dwg_object_ACMESCOPE		dwg_obj_acmescope;
   typedef struct _dwg_object_ACMESTATEMGR		dwg_obj_acmestatemgr;
@@ -1187,6 +1190,7 @@ extern "C"
   typedef struct _dwg_object_ACSH_SUBENT_MATERIAL_CLASS		dwg_obj_acsh_subent_material_class;
   typedef struct _dwg_object_ACSH_SWEEP_CLASS		dwg_obj_acsh_sweep_class;
   typedef struct _dwg_object_AC_AM_2D_XREF_MGR		dwg_obj_ac_am_2d_xref_mgr;
+  typedef struct _dwg_object_AC_AM_COMPLEX_HIDE_SITUATION		dwg_obj_ac_am_complex_hide_situation;
   typedef struct _dwg_object_AC_AM_COMP_VIEW_DEF		dwg_obj_ac_am_comp_view_def;
   typedef struct _dwg_object_AC_AM_COMP_VIEW_INST		dwg_obj_ac_am_comp_view_inst;
   typedef struct _dwg_object_AC_AM_HIDE_SITUATION		dwg_obj_ac_am_hide_situation;
@@ -1934,12 +1938,10 @@ extern "C"
   typedef struct _dwg_abstractobject_ASSOCARRAYPARAMETERS		dwg_obj_assocarrayrectangularparameters;
   /* debugging */
   typedef struct _dwg_object_ACAMCONTEXT		dwg_obj_acamcontext;
-  typedef struct _dwg_object_ACAMCONTEXTMODELER		dwg_obj_acamcontextmodeler;
   typedef struct _dwg_object_ACAMGBOMSTANDARDBSI		dwg_obj_acamgbomstandardbsi;
   typedef struct _dwg_object_ACAMGBOMSTANDARDGB		dwg_obj_acamgbomstandardgb;
   typedef struct _dwg_object_ACAMGBOMSTANDARDGOST		dwg_obj_acamgbomstandardgost;
   typedef struct _dwg_object_ACAMGBOMSTANDARDJIS		dwg_obj_acamgbomstandardjis;
-  typedef struct _dwg_object_ACAMGFILTERDAT		dwg_obj_acamgfilterdat;
   typedef struct _dwg_object_ACAMGFILTEREDHOLECHART		dwg_obj_acamgfilteredholechart;
   typedef struct _dwg_object_ACAMGHOLECHARTSTANDARDANSI		dwg_obj_acamgholechartstandardansi;
   typedef struct _dwg_object_ACAMGHOLECHARTSTANDARDBSI		dwg_obj_acamgholechartstandardbsi;
@@ -1986,7 +1988,6 @@ extern "C"
   typedef struct _dwg_object_ACMDETAILSTANDARDGB		dwg_obj_acmdetailstandardgb;
   typedef struct _dwg_object_ACMDETAILSTANDARDGOST		dwg_obj_acmdetailstandardgost;
   typedef struct _dwg_object_ACMDETAILSTANDARDJIS		dwg_obj_acmdetailstandardjis;
-  typedef struct _dwg_object_ACMDIMBREAKPERSREACTOR		dwg_obj_acmdimbreakpersreactor;
   typedef struct _dwg_object_ACMEDGRAPH		dwg_obj_acmedgraph;
   typedef struct _dwg_object_ACMEDGRNODE		dwg_obj_acmedgrnode;
   typedef struct _dwg_object_ACMFCFSTANDARDANSI82		dwg_obj_acmfcfstandardansi82;
@@ -2062,7 +2063,6 @@ extern "C"
   typedef struct _dwg_object_ACRFVPORTINSADJ		dwg_obj_acrfvportinsadj;
   typedef struct _dwg_object_AC_AM_BASIC_VIEW		dwg_obj_ac_am_basic_view;
   typedef struct _dwg_object_AC_AM_BASIC_VIEW_DEF		dwg_obj_ac_am_basic_view_def;
-  typedef struct _dwg_object_AC_AM_COMPLEX_HIDE_SITUATION		dwg_obj_ac_am_complex_hide_situation;
   typedef struct _dwg_object_AC_AM_DETAIL_VIEW		dwg_obj_ac_am_detail_view;
   typedef struct _dwg_object_AC_AM_DETAIL_VIEW_DEF		dwg_obj_ac_am_detail_view_def;
   typedef struct _dwg_object_AECCU_COL_PROFILE_REL		dwg_obj_aeccu_col_profile_rel;
@@ -2957,11 +2957,13 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_acamcomp, ACAMCOMP);
   dwg_get_OBJECT_DECL (obj_acamcompdef, ACAMCOMPDEF);
   dwg_get_OBJECT_DECL (obj_acamcompdefmgr, ACAMCOMPDEFMGR);
+  dwg_get_OBJECT_DECL (obj_acamcontextmodeler, ACAMCONTEXTMODELER);
   dwg_get_OBJECT_DECL (obj_acamgbomstandardansi, ACAMGBOMSTANDARDANSI);
   dwg_get_OBJECT_DECL (obj_acamgbomstandardcsn, ACAMGBOMSTANDARDCSN);
   dwg_get_OBJECT_DECL (obj_acamgbomstandarddin, ACAMGBOMSTANDARDDIN);
   dwg_get_OBJECT_DECL (obj_acamgbomstandardiso, ACAMGBOMSTANDARDISO);
   dwg_get_OBJECT_DECL (obj_acamgdimstd, ACAMGDIMSTD);
+  dwg_get_OBJECT_DECL (obj_acamgfilterdat, ACAMGFILTERDAT);
   dwg_get_OBJECT_DECL (obj_acamgholechartstandardcsn, ACAMGHOLECHARTSTANDARDCSN);
   dwg_get_OBJECT_DECL (obj_acamgholechartstandarddin, ACAMGHOLECHARTSTANDARDDIN);
   dwg_get_OBJECT_DECL (obj_acamgholechartstandardiso, ACAMGHOLECHARTSTANDARDISO);
@@ -3011,6 +3013,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_acmdetailstandardcustom, ACMDETAILSTANDARDCUSTOM);
   dwg_get_OBJECT_DECL (obj_acmdetailstandarddin, ACMDETAILSTANDARDDIN);
   dwg_get_OBJECT_DECL (obj_acmdetailstandardiso, ACMDETAILSTANDARDISO);
+  dwg_get_OBJECT_DECL (obj_acmdimbreakpersreactor, ACMDIMBREAKPERSREACTOR);
   dwg_get_OBJECT_DECL (obj_acmecommandhistory, ACMECOMMANDHISTORY);
   dwg_get_OBJECT_DECL (obj_acmescope, ACMESCOPE);
   dwg_get_OBJECT_DECL (obj_acmestatemgr, ACMESTATEMGR);
@@ -3066,6 +3069,7 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_acsh_subent_material_class, ACSH_SUBENT_MATERIAL_CLASS);
   dwg_get_OBJECT_DECL (obj_acsh_sweep_class, ACSH_SWEEP_CLASS);
   dwg_get_OBJECT_DECL (obj_ac_am_2d_xref_mgr, AC_AM_2D_XREF_MGR);
+  dwg_get_OBJECT_DECL (obj_ac_am_complex_hide_situation, AC_AM_COMPLEX_HIDE_SITUATION);
   dwg_get_OBJECT_DECL (obj_ac_am_comp_view_def, AC_AM_COMP_VIEW_DEF);
   dwg_get_OBJECT_DECL (obj_ac_am_comp_view_inst, AC_AM_COMP_VIEW_INST);
   dwg_get_OBJECT_DECL (obj_ac_am_hide_situation, AC_AM_HIDE_SITUATION);
@@ -3813,12 +3817,10 @@ extern "C"
   dwg_get_OBJECT_DECL (obj_assocarrayrectangularparameters, ASSOCARRAYRECTANGULARPARAMETERS);
 #ifdef DEBUG_CLASSES
     dwg_get_OBJECT_DECL (obj_acamcontext, ACAMCONTEXT);
-    dwg_get_OBJECT_DECL (obj_acamcontextmodeler, ACAMCONTEXTMODELER);
     dwg_get_OBJECT_DECL (obj_acamgbomstandardbsi, ACAMGBOMSTANDARDBSI);
     dwg_get_OBJECT_DECL (obj_acamgbomstandardgb, ACAMGBOMSTANDARDGB);
     dwg_get_OBJECT_DECL (obj_acamgbomstandardgost, ACAMGBOMSTANDARDGOST);
     dwg_get_OBJECT_DECL (obj_acamgbomstandardjis, ACAMGBOMSTANDARDJIS);
-    dwg_get_OBJECT_DECL (obj_acamgfilterdat, ACAMGFILTERDAT);
     dwg_get_OBJECT_DECL (obj_acamgfilteredholechart, ACAMGFILTEREDHOLECHART);
     dwg_get_OBJECT_DECL (obj_acamgholechartstandardansi, ACAMGHOLECHARTSTANDARDANSI);
     dwg_get_OBJECT_DECL (obj_acamgholechartstandardbsi, ACAMGHOLECHARTSTANDARDBSI);
@@ -3865,7 +3867,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_acmdetailstandardgb, ACMDETAILSTANDARDGB);
     dwg_get_OBJECT_DECL (obj_acmdetailstandardgost, ACMDETAILSTANDARDGOST);
     dwg_get_OBJECT_DECL (obj_acmdetailstandardjis, ACMDETAILSTANDARDJIS);
-    dwg_get_OBJECT_DECL (obj_acmdimbreakpersreactor, ACMDIMBREAKPERSREACTOR);
     dwg_get_OBJECT_DECL (obj_acmedgraph, ACMEDGRAPH);
     dwg_get_OBJECT_DECL (obj_acmedgrnode, ACMEDGRNODE);
     dwg_get_OBJECT_DECL (obj_acmfcfstandardansi82, ACMFCFSTANDARDANSI82);
@@ -3941,7 +3942,6 @@ extern "C"
     dwg_get_OBJECT_DECL (obj_acrfvportinsadj, ACRFVPORTINSADJ);
     dwg_get_OBJECT_DECL (obj_ac_am_basic_view, AC_AM_BASIC_VIEW);
     dwg_get_OBJECT_DECL (obj_ac_am_basic_view_def, AC_AM_BASIC_VIEW_DEF);
-    dwg_get_OBJECT_DECL (obj_ac_am_complex_hide_situation, AC_AM_COMPLEX_HIDE_SITUATION);
     dwg_get_OBJECT_DECL (obj_ac_am_detail_view, AC_AM_DETAIL_VIEW);
     dwg_get_OBJECT_DECL (obj_ac_am_detail_view_def, AC_AM_DETAIL_VIEW_DEF);
     dwg_get_OBJECT_DECL (obj_aeccu_col_profile_rel, AECCU_COL_PROFILE_REL);
@@ -4855,11 +4855,13 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ACAMCOMP);
   DWG_GETALL_OBJECT_DECL (ACAMCOMPDEF);
   DWG_GETALL_OBJECT_DECL (ACAMCOMPDEFMGR);
+  DWG_GETALL_OBJECT_DECL (ACAMCONTEXTMODELER);
   DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDANSI);
   DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDCSN);
   DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDDIN);
   DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDISO);
   DWG_GETALL_OBJECT_DECL (ACAMGDIMSTD);
+  DWG_GETALL_OBJECT_DECL (ACAMGFILTERDAT);
   DWG_GETALL_OBJECT_DECL (ACAMGHOLECHARTSTANDARDCSN);
   DWG_GETALL_OBJECT_DECL (ACAMGHOLECHARTSTANDARDDIN);
   DWG_GETALL_OBJECT_DECL (ACAMGHOLECHARTSTANDARDISO);
@@ -4909,6 +4911,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ACMDETAILSTANDARDCUSTOM);
   DWG_GETALL_OBJECT_DECL (ACMDETAILSTANDARDDIN);
   DWG_GETALL_OBJECT_DECL (ACMDETAILSTANDARDISO);
+  DWG_GETALL_OBJECT_DECL (ACMDIMBREAKPERSREACTOR);
   DWG_GETALL_OBJECT_DECL (ACMECOMMANDHISTORY);
   DWG_GETALL_OBJECT_DECL (ACMESCOPE);
   DWG_GETALL_OBJECT_DECL (ACMESTATEMGR);
@@ -4964,6 +4967,7 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   DWG_GETALL_OBJECT_DECL (ACSH_SWEEP_CLASS);
   DWG_GETALL_OBJECT_DECL (AC_AM_2D_XREF_MGR);
+  DWG_GETALL_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
   DWG_GETALL_OBJECT_DECL (AC_AM_COMP_VIEW_DEF);
   DWG_GETALL_OBJECT_DECL (AC_AM_COMP_VIEW_INST);
   DWG_GETALL_OBJECT_DECL (AC_AM_HIDE_SITUATION);
@@ -5711,12 +5715,10 @@ extern "C"
   DWG_GETALL_OBJECT_DECL (ASSOCARRAYRECTANGULARPARAMETERS);
 #  ifdef DEBUG_CLASSES
     DWG_GETALL_OBJECT_DECL (ACAMCONTEXT);
-    DWG_GETALL_OBJECT_DECL (ACAMCONTEXTMODELER);
     DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDBSI);
     DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDGB);
     DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDGOST);
     DWG_GETALL_OBJECT_DECL (ACAMGBOMSTANDARDJIS);
-    DWG_GETALL_OBJECT_DECL (ACAMGFILTERDAT);
     DWG_GETALL_OBJECT_DECL (ACAMGFILTEREDHOLECHART);
     DWG_GETALL_OBJECT_DECL (ACAMGHOLECHARTSTANDARDANSI);
     DWG_GETALL_OBJECT_DECL (ACAMGHOLECHARTSTANDARDBSI);
@@ -5763,7 +5765,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ACMDETAILSTANDARDGB);
     DWG_GETALL_OBJECT_DECL (ACMDETAILSTANDARDGOST);
     DWG_GETALL_OBJECT_DECL (ACMDETAILSTANDARDJIS);
-    DWG_GETALL_OBJECT_DECL (ACMDIMBREAKPERSREACTOR);
     DWG_GETALL_OBJECT_DECL (ACMEDGRAPH);
     DWG_GETALL_OBJECT_DECL (ACMEDGRNODE);
     DWG_GETALL_OBJECT_DECL (ACMFCFSTANDARDANSI82);
@@ -5839,7 +5840,6 @@ extern "C"
     DWG_GETALL_OBJECT_DECL (ACRFVPORTINSADJ);
     DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW);
     DWG_GETALL_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
-    DWG_GETALL_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
     DWG_GETALL_OBJECT_DECL (AC_AM_DETAIL_VIEW);
     DWG_GETALL_OBJECT_DECL (AC_AM_DETAIL_VIEW_DEF);
     DWG_GETALL_OBJECT_DECL (AECCU_COL_PROFILE_REL);
@@ -6759,11 +6759,13 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMCOMP);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMCOMPDEF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMCOMPDEFMGR);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMCONTEXTMODELER);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDANSI);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDCSN);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDDIN);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDISO);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGDIMSTD);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGFILTERDAT);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGHOLECHARTSTANDARDCSN);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGHOLECHARTSTANDARDDIN);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGHOLECHARTSTANDARDISO);
@@ -6813,6 +6815,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDETAILSTANDARDCUSTOM);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDETAILSTANDARDDIN);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDETAILSTANDARDISO);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDIMBREAKPERSREACTOR);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMECOMMANDHISTORY);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMESCOPE);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMESTATEMGR);
@@ -6868,6 +6871,7 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SUBENT_MATERIAL_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ACSH_SWEEP_CLASS);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_2D_XREF_MGR);
+  CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMP_VIEW_DEF);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMP_VIEW_INST);
   CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_HIDE_SITUATION);
@@ -7615,12 +7619,10 @@ extern "C"
   CAST_DWG_OBJECT_TO_OBJECT_DECL (ASSOCARRAYRECTANGULARPARAMETERS);
 #  ifdef DEBUG_CLASSES
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMCONTEXT);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMCONTEXTMODELER);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDBSI);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDGB);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDGOST);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGBOMSTANDARDJIS);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGFILTERDAT);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGFILTEREDHOLECHART);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGHOLECHARTSTANDARDANSI);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACAMGHOLECHARTSTANDARDBSI);
@@ -7667,7 +7669,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDETAILSTANDARDGB);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDETAILSTANDARDGOST);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDETAILSTANDARDJIS);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMDIMBREAKPERSREACTOR);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMEDGRAPH);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMEDGRNODE);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACMFCFSTANDARDANSI82);
@@ -7743,7 +7744,6 @@ extern "C"
     CAST_DWG_OBJECT_TO_OBJECT_DECL (ACRFVPORTINSADJ);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_BASIC_VIEW_DEF);
-    CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_COMPLEX_HIDE_SITUATION);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DETAIL_VIEW);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AC_AM_DETAIL_VIEW_DEF);
     CAST_DWG_OBJECT_TO_OBJECT_DECL (AECCU_COL_PROFILE_REL);

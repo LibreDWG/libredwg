@@ -929,6 +929,10 @@ main (int argc, char *argv[])
               || DWG_TYPE == DWG_TYPE_ACMDATAENTRYBLOCK
               || DWG_TYPE == DWG_TYPE_ACMBOMROW
               || DWG_TYPE == DWG_TYPE_ACGREFACADMASTER
+              || DWG_TYPE == DWG_TYPE_ACAMCONTEXTMODELER
+              || DWG_TYPE == DWG_TYPE_ACAMGFILTERDAT
+              || DWG_TYPE == DWG_TYPE_ACMDIMBREAKPERSREACTOR
+              || DWG_TYPE == DWG_TYPE_AC_AM_COMPLEX_HIDE_SITUATION
               || DWG_TYPE == DWG_TYPE_ACMPARTLIST
               || DWG_TYPE == DWG_TYPE_ACMBALLOON
               || DWG_TYPE == DWG_TYPE_STDPART2D
