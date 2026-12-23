@@ -1028,9 +1028,9 @@ DWG_ENTITY (VERTEX_2D)
       FIELD_RD (start_width, 40);
     if (R11OPTS (OPTS_R11_VERTEX_HAS_END_WIDTH))
       FIELD_RD (end_width, 41)
-    if (R11OPTS (4))
+    if (R11OPTS (OPTS_R11_VERTEX_HAS_BULGE))
       FIELD_RD (bulge, 42);
-    if (R11OPTS (8)) {
+    if (R11OPTS (OPTS_R11_VERTEX_HAS_FLAG)) {
       FIELD_RC (flag, 70);
       LOG_FLAG_VERTEX
     }
@@ -1117,7 +1117,7 @@ DWG_ENTITY (VERTEX_3D)
       FIELD_RD (start_width, 40);
     if (R11OPTS (OPTS_R11_VERTEX_HAS_END_WIDTH))
       FIELD_RD (end_width, 41)
-    if (R11OPTS (8)) {
+    if (R11OPTS (OPTS_R11_VERTEX_HAS_FLAG)) {
       FIELD_RC (flag, 0);
       LOG_FLAG_VERTEX
     }
