@@ -63362,6 +63362,8 @@ static const Dwg_DYNAPI_field _dwg_AmdtDetailSymCImp_fields[] = {
     1,1,0, 0 },
   { "source_class",	"T", sizeof (BITCODE_T),  OFF (struct _dwg_AmdtDetailSymCImp, source_class),
     1,1,1, 0 },
+  { "has_source_class",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtDetailSymCImp, has_source_class),
+    0,0,0, 0 },
   { "source_class_is_AcDbCircle",	"B", sizeof (BITCODE_B),  OFF (struct _dwg_AmdtDetailSymCImp, source_class_is_AcDbCircle),
     0,0,0, 0 },
   { "source_circle",	"Dwg_OdDbCircle_Embedded", sizeof (Dwg_OdDbCircle_Embedded),  OFF (struct _dwg_AmdtDetailSymCImp, source_circle),

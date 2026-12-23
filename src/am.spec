@@ -734,7 +734,7 @@ DWG_AEC_CLASS (AcAmBasicViewDefImpl)
   FIELD_B (has_guid, 0);
   if (_obj->has_guid != 0)
     {
-      FIELD_TF (guid, 16, 0);
+      FIELD_BINARY (guid, 16, 0);
     }
   if (am_schema > 0x2f)
     {
@@ -743,7 +743,7 @@ DWG_AEC_CLASS (AcAmBasicViewDefImpl)
     }
   if (am_schema > 0x37)
     {
-      FIELD_TF (guid_130, 16, 0);
+      FIELD_BINARY (guid_130, 16, 0);
     }
   else
     {
@@ -794,12 +794,12 @@ DWG_AEC_CLASS (AcAmBasicViewImpl)
   FIELD_B (has_guid, 0);
   if (_obj->has_guid != 0)
     {
-      FIELD_TF (guid, 16, 0);
+      FIELD_BINARY (guid, 16, 0);
     }
   FIELD_3BD (unknown_190, 0);
   if (am_schema > 0x37)
     {
-      FIELD_TF (guid_1a8, 16, 0);
+      FIELD_BINARY (guid_1a8, 16, 0);
     }
   else
     {
@@ -847,7 +847,7 @@ DWG_AEC_CLASS (AcAmCompDefImpl)
       FIELD_B (has_guid, 0);
       if (_obj->has_guid != 0)
         {
-          FIELD_TF (guid, 16, 0);
+          FIELD_BINARY (guid, 16, 0);
         }
       if (am_schema > 0x34)
         {
@@ -871,7 +871,7 @@ DWG_AEC_CLASS (AcAmCompDefMgrImpl)
     }
   if (am_schema > 0x33)
     {
-      FIELD_TF (guid, 16, 0);
+      FIELD_BINARY (guid, 16, 0);
     }
 DWG_AEC_CLASS_END
 
@@ -1036,7 +1036,7 @@ DWG_AEC_CLASS (AcAmFileLink2d)
   AEC_SUB (ref_20, DbRef);
   AEC_SUB (refs_40, DbRefAcMeValArray);
   AEC_SUB (refs_50, DbRefAcMeValArray);
-  FIELD_TF (guid, 16, 0);
+  FIELD_BINARY (guid, 16, 0);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AcAmGrCompDefImpl)
@@ -1311,7 +1311,7 @@ DWG_AEC_CLASS (AcAmStdpCompDefImpl_InternalStruct3)
     }
   if (_obj->type == 10)
     {
-      FIELD_TF (bytes_value, 16, 0);
+      FIELD_BINARY (bytes_value, 16, 0);
     }
 DWG_AEC_CLASS_END
 
@@ -4835,7 +4835,7 @@ DWG_AEC_CLASS (AcmPPViewDataFilerImpl)
           FIELD_BL (view_data, 0);
           FIELD_BL (unknown_14, 0);
           FIELD_BL (unknown_18, 0);
-          FIELD_TF (guid, 16, 0);
+          FIELD_BINARY (guid, 16, 0);
           if (_obj->view_version > 1)
             {
               FIELD_BL (unknown_2c, 0);
@@ -5410,21 +5410,26 @@ DWG_AEC_CLASS (AmdtDetailSymCImp)
       FIELD_3BD (points[i1].point, 0);
   AEC_END_REPEAT (points)
   FIELD_T (source_class, 0);
-  AEC_STREQ_FLAG (source_class_is_AcDbCircle, source_class, "AcDbCircle");
-  if (_obj->source_class_is_AcDbCircle)
+  // no source geometry without its class
+  AEC_STR_FLAG (has_source_class, source_class);
+  if (_obj->has_source_class)
     {
-      AEC_SUB (source_circle, OdDbCircle_Embedded);
-    }
-  else
-    {
-      AEC_STREQ_FLAG (source_class_is_AcDbEllipse, source_class, "AcDbEllipse");
-      if (_obj->source_class_is_AcDbEllipse)
+      AEC_STREQ_FLAG (source_class_is_AcDbCircle, source_class, "AcDbCircle");
+      if (_obj->source_class_is_AcDbCircle)
         {
-          AEC_SUB (source_ellipse, OdDbEllipse_Embedded);
+          AEC_SUB (source_circle, OdDbCircle_Embedded);
         }
       else
         {
-          AEC_UNSUPPORTED (AmdtDetailSymCImp, "AmdtDetailSymCImp: embedded entity of another class");
+          AEC_STREQ_FLAG (source_class_is_AcDbEllipse, source_class, "AcDbEllipse");
+          if (_obj->source_class_is_AcDbEllipse)
+            {
+              AEC_SUB (source_ellipse, OdDbEllipse_Embedded);
+            }
+          else
+            {
+              AEC_UNSUPPORTED (AmdtDetailSymCImp, "AmdtDetailSymCImp: embedded entity of another class");
+            }
         }
     }
   FIELD_HANDLE (copy_label_ent_id, 4, 0);
@@ -6268,7 +6273,7 @@ DWG_AEC_CLASS (GeVariant)
     }
   if ((_obj->type & 0x1f) == 2)
     {
-      FIELD_TF (long_value, 8, 0);
+      FIELD_BINARY (long_value, 8, 0);
     }
   if ((_obj->type & 0x1f) == 3)
     {
@@ -6307,7 +6312,7 @@ DWG_AEC_CLASS (GeVariant)
     }
   if ((_obj->type & 0x1f) == 10)
     {
-      FIELD_TF (guid_value, 16, 0);
+      FIELD_BINARY (guid_value, 16, 0);
     }
 DWG_AEC_CLASS_END
 
@@ -6546,7 +6551,7 @@ DWG_AEC_CLASS (GePlane)
   FIELD_RC (type, 0);
   if (_obj->type == 0)
     {
-      FIELD_TF (coefficients, 32, 0);
+      FIELD_BINARY (coefficients, 32, 0);
     }
 DWG_AEC_CLASS_END
 

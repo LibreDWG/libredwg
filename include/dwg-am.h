@@ -5560,6 +5560,7 @@ typedef struct _dwg_AmdtDetailSymCImp
   BITCODE_BS num_points;
   Dwg_AmdtDetailSymCImp_points *points;
   BITCODE_T source_class;
+  BITCODE_B has_source_class; /* source_class is not empty */
   BITCODE_B source_class_is_AcDbCircle; /* source_class is "AcDbCircle" */
   Dwg_OdDbCircle_Embedded source_circle;
   BITCODE_B source_class_is_AcDbEllipse; /* source_class is "AcDbEllipse" */

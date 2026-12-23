@@ -2398,6 +2398,25 @@ json_fixed_array_elem (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
   return NULL;
 }
 
+// The fixed size of the binary fields of the Mechanical classes, which have
+// no size field: a guid, the bytes of a variant, the coefficients of a
+// plane. They are written as hex. 0 for others.
+static size_t
+json_am_fixed_binary (const char *restrict name,
+                      const Dwg_DYNAPI_field *restrict f,
+                      const char *restrict key)
+{
+  if (strNE (f->type, "TF") || memBEGINc (name, "AEC"))
+    return 0;
+  if (memBEGINc (key, "guid") || strEQc (key, "bytes_value"))
+    return 16;
+  if (strEQc (key, "long_value"))
+    return 8;
+  if (strEQc (key, "coefficients"))
+    return 32;
+  return 0;
+}
+
 // the size field in bits of the hex data of the surface profiles: the sweep
 // surfaces and the ACSH_LOFT_CLASS cross sections and guides
 static const char *
@@ -3108,13 +3127,18 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   && strEQc (name, "SPATIAL_INDEX"))
               // AmgBhBgEntityImpl, AmgBhHardwareImpl
               || (strEQc (key, "chunk") && find_field (fields, "chunk_size"))
+              || json_am_fixed_binary (name, f, key)
               || json_surface_sizename (name, key)) // is BINARY
             {
               // convert from hex
               size_t blen = len / 2;
               size_t read;
+              // the encoder writes all bytes of a fixed size
+              const size_t fixed = json_am_fixed_binary (name, f, key);
               unsigned char *buf
-                  = len ? (unsigned char *)calloc (blen + 1, 1) : NULL;
+                  = len || fixed
+                        ? (unsigned char *)calloc (MAX (blen, fixed) + 1, 1)
+                        : NULL;
               char *pos = str;
               char *old;
               const Dwg_DYNAPI_field *sf;
@@ -3171,7 +3195,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                   memcpy (&((char *)_obj)[sf->offset], &size, sf->size);
                   LOG_TRACE ("%s = " FORMAT_RL "\n", sf->name, size);
                 }
-              else
+              else if (!fixed)
                 json_set_sizefield (_obj, fields, key, blen);
               // set the ptr directly, no alloc, no conversion.
               old = &((char *)_obj)[f->offset];

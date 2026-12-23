@@ -94126,6 +94126,8 @@ BS
 Dwg_AmdtDetailSymCImp_points*
 @item source_class
 T
+@item has_source_class
+B
 @item source_class_is_AcDbCircle
 B
 @item source_circle
