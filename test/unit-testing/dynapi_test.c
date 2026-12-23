@@ -28215,6 +28215,21 @@ static int test_VERTEX_3D (const Dwg_Object *obj)
       return 1;
     }
   {
+    BITCODE_BD end_width;
+    if (dwg_dynapi_entity_value (vertex_3d, "VERTEX_3D", "end_width", &end_width, NULL)
+        && end_width == vertex_3d->end_width)
+      pass ();
+    else
+      fail ("VERTEX_3D.end_width [BD] %g != %g", vertex_3d->end_width, end_width);
+    end_width++;
+    if (dwg_dynapi_entity_set_value (vertex_3d, "VERTEX_3D", "end_width", &end_width, 0)
+        && end_width == vertex_3d->end_width)
+      pass ();
+    else
+      fail ("VERTEX_3D.end_width [BD] set+1 %g != %g", vertex_3d->end_width, end_width);
+    vertex_3d->end_width--;
+  }
+  {
     BITCODE_RC flag;
     if (dwg_dynapi_entity_value (vertex_3d, "VERTEX_3D", "flag", &flag, NULL)
         && flag == vertex_3d->flag)
@@ -28244,6 +28259,21 @@ static int test_VERTEX_3D (const Dwg_Object *obj)
         pass ();
     else
         fail ("VERTEX_3D.point [3BD]");
+  }
+  {
+    BITCODE_BD start_width;
+    if (dwg_dynapi_entity_value (vertex_3d, "VERTEX_3D", "start_width", &start_width, NULL)
+        && start_width == vertex_3d->start_width)
+      pass ();
+    else
+      fail ("VERTEX_3D.start_width [BD] %g != %g", vertex_3d->start_width, start_width);
+    start_width++;
+    if (dwg_dynapi_entity_set_value (vertex_3d, "VERTEX_3D", "start_width", &start_width, 0)
+        && start_width == vertex_3d->start_width)
+      pass ();
+    else
+      fail ("VERTEX_3D.start_width [BD] set+1 %g != %g", vertex_3d->start_width, start_width);
+    vertex_3d->start_width--;
   }
   if (failed && (is_class_unstable ("VERTEX_3D") || is_class_debugging ("VERTEX_3D")))
     {

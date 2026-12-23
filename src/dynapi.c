@@ -6920,6 +6920,10 @@ static const Dwg_DYNAPI_field _dwg_VERTEX_3D_fields[] = {
     0,0,0, 70 },
   { "point",	"3BD", sizeof (BITCODE_3BD),  OFF (struct _dwg_entity_VERTEX_3D, point),
     1,0,0, 10 },
+  { "start_width",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_VERTEX_3D, start_width),
+    0,0,0, 40 },
+  { "end_width",	"BD", sizeof (BITCODE_BD),  OFF (struct _dwg_entity_VERTEX_3D, end_width),
+    0,0,0, 41 },
   {NULL,	NULL,	0,	0,	0,0,0, 0},
 };
 /* from typedef struct _dwg_entity_VERTEX_PFACE_FACE: (sorted by offset) */

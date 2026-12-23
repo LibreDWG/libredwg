@@ -9679,6 +9679,10 @@ struct _dwg_object_entity*
 RC,	DXF 70
 @item point
 3BD,	DXF 10
+@item start_width
+BD,	DXF 40
+@item end_width
+BD,	DXF 41
 
 @end vtable
 @end indentedblock
