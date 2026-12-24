@@ -2652,13 +2652,20 @@ typedef struct _dwg_AECCDbTreeNode_ref_children
   Dwg_AECCSmartString name;
 } Dwg_AECCDbTreeNode_ref_children;
 
+typedef struct _dwg_AECCDbTreeNode_rows
+{
+  BITCODE_BL key;
+  BITCODE_H value;
+} Dwg_AECCDbTreeNode_rows;
+
 typedef struct _dwg_AECCDbTreeNode_attribute_tables
 {
   BITCODE_BL id;
+  BITCODE_T name;
   BITCODE_T class_name;
-  BITCODE_BL unknown_10;
-  BITCODE_BL unknown_14;
-  BITCODE_H unknown_18;
+  BITCODE_BL num_rows;
+  BITCODE_B class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_; /* class_name is "class AeccAttributeTable<int,class AcDbHardPointerId>" */
+  Dwg_AECCDbTreeNode_rows *rows;
 } Dwg_AECCDbTreeNode_attribute_tables;
 
 typedef struct _dwg_AECCDbTreeNode_property_dependents
@@ -6902,18 +6909,18 @@ typedef struct _dwg_AECCDbUserDefinedAttribute
 {
   Dwg_AECCDbTreeNode base;
   Dwg_AECCVariant default_value;
-  Dwg_AECCSmartString guid_name;
+  BITCODE_BL guid_name_id;
+  BITCODE_T guid_name;
   BITCODE_T type_name;
+  BITCODE_B has_type_name; /* type_name is not empty */
   BITCODE_B type_name_is_AeccAttributeTypeInfoExpression; /* type_name is "AeccAttributeTypeInfoExpression" */
   BITCODE_T expression;
   BITCODE_B use_default_value;
   BITCODE_B has_bounds;
-  BITCODE_B type_name_is_AeccAttributeTypeInfoUserDefinedEnum; /* type_name is "AeccAttributeTypeInfoUserDefinedEnum" */
-  BITCODE_BL num_enum_values;
-  BITCODE_T *enum_values;
-  BITCODE_B type_name_is_AeccAttributeTypeInfoString; /* type_name is "AeccAttributeTypeInfoString" */
   Dwg_AECCVariant lower_bound;
   Dwg_AECCVariant upper_bound;
+  BITCODE_BL num_enum_values;
+  BITCODE_T *enum_values;
   BITCODE_H attribute_node;
   BITCODE_B unknown_140;
   BITCODE_T display_name;
@@ -9167,13 +9174,20 @@ typedef struct _dwg_AECCImpAutoFeatureLine
   BITCODE_BD unknown_1e0;
 } Dwg_AECCImpAutoFeatureLine;
 
+typedef struct _dwg_AECCImpBuildingSite_rows
+{
+  BITCODE_BL key;
+  BITCODE_H value;
+} Dwg_AECCImpBuildingSite_rows;
+
 typedef struct _dwg_AECCImpBuildingSite_attribute_tables
 {
   BITCODE_BL id;
+  BITCODE_T name;
   BITCODE_T class_name;
-  BITCODE_BL unknown_10;
-  BITCODE_BL unknown_14;
-  BITCODE_H unknown_18;
+  BITCODE_BL num_rows;
+  BITCODE_B class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_; /* class_name is "class AeccAttributeTable<int,class AcDbHardPointerId>" */
+  Dwg_AECCImpBuildingSite_rows *rows;
 } Dwg_AECCImpBuildingSite_attribute_tables;
 
 /* AeccImpBuildingSite (AeccBuildingSite.dbx) */

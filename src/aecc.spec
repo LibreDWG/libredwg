@@ -2351,7 +2351,7 @@ DWG_AEC_CLASS (AECCDbTreeNode)
       FIELD_HANDLE (ref_children[i1].node, 4, 0);
       AEC_SUB (ref_children[i1].name, AECCSmartString);
   AEC_END_REPEAT (ref_children)
-  if (aecc_version < 582)
+  if (aecc_version < 548)
     {
       AEC_SUB (properties_r1, AECCVariantArray);
     }
@@ -2367,10 +2367,27 @@ DWG_AEC_CLASS (AECCDbTreeNode)
               FIELD_BL (num_attribute_tables, 0);
               AEC_REPEAT (_obj->num_attribute_tables, attribute_tables, Dwg_AECCDbTreeNode_attribute_tables, i1)
                   FIELD_BL (attribute_tables[i1].id, 0);
+                  if ((_obj->attribute_tables[i1].id & 0x80000000) != 0)
+                    {
+                      FIELD_T (attribute_tables[i1].name, 0);
+                    }
                   FIELD_T (attribute_tables[i1].class_name, 0);
-                  FIELD_BL (attribute_tables[i1].unknown_10, 0);
-                  FIELD_BL (attribute_tables[i1].unknown_14, 0);
-                  FIELD_HANDLE (attribute_tables[i1].unknown_18, 5, 0);
+                  FIELD_BL (attribute_tables[i1].num_rows, 0);
+                  AEC_STREQ_FLAG (attribute_tables[i1].class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_, attribute_tables[i1].class_name, "class AeccAttributeTable<int,class AcDbHardPointerId>");
+                  if (_obj->attribute_tables[i1].class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_)
+                    {
+                      AEC_REPEAT (_obj->attribute_tables[i1].num_rows, attribute_tables[i1].rows, Dwg_AECCDbTreeNode_rows, i2)
+                          FIELD_BL (attribute_tables[i1].rows[i2].key, 0);
+                          FIELD_HANDLE (attribute_tables[i1].rows[i2].value, 5, 0);
+                      AEC_END_REPEAT (attribute_tables[i1].rows)
+                    }
+                  else
+                    {
+                      if (_obj->attribute_tables[i1].num_rows > 0)
+                        {
+                          AEC_UNSUPPORTED (AECCDbTreeNode, "AeccAttributeTable: rows of another table class");
+                        }
+                    }
               AEC_END_REPEAT (attribute_tables)
             }
         }
@@ -2378,7 +2395,7 @@ DWG_AEC_CLASS (AECCDbTreeNode)
   FIELD_BL (num_property_dependents, 0);
   AEC_REPEAT (_obj->num_property_dependents, property_dependents, Dwg_AECCDbTreeNode_property_dependents, i1)
       FIELD_BL (property_dependents[i1].id, 0);
-      if ((_obj->property_dependents[i1].id & 0x80000000) != 0)
+      if (aecc_version >= 474 && (_obj->property_dependents[i1].id & 0x80000000) != 0)
         {
           FIELD_T (property_dependents[i1].name, 0);
         }
@@ -2929,46 +2946,58 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbCFDBBoundedVolume)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBBoundedVolume)
-  FIELD_BL (entry_id, 0);
-  FIELD_BL (modified_count, 0);
-  FIELD_T (unknown_b8, 0);
-  FIELD_HANDLE (unknown_c0, 5, 0);
-  FIELD_HANDLE (unknown_c8, 5, 0);
-  FIELD_B (unknown_100, 0);
-  FIELD_BD (unknown_d0, 0);
-  FIELD_BD (unknown_d8, 0);
-  FIELD_BD (unknown_e0, 0);
-  FIELD_BD (unknown_e8, 0);
-  FIELD_B (unknown_101, 0);
-  FIELD_BD (unknown_f0, 0);
+  if (aecc_version > 906)
+    {
+      FIELD_BL (entry_id, 0);
+      FIELD_BL (modified_count, 0);
+      FIELD_T (unknown_b8, 0);
+      FIELD_HANDLE (unknown_c0, 5, 0);
+      FIELD_HANDLE (unknown_c8, 5, 0);
+      FIELD_B (unknown_100, 0);
+      FIELD_BD (unknown_d0, 0);
+      FIELD_BD (unknown_d8, 0);
+      FIELD_BD (unknown_e0, 0);
+      FIELD_BD (unknown_e8, 0);
+      FIELD_B (unknown_101, 0);
+      FIELD_BD (unknown_f0, 0);
+    }
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCFDBData)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBData)
-  FIELD_BL (unknown_b8, 0);
-  FIELD_BL (next_volume_set_id, 0);
+  if (aecc_version > 906)
+    {
+      FIELD_BL (unknown_b8, 0);
+      FIELD_BL (next_volume_set_id, 0);
+    }
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCFDBVolumeSet)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBVolumeSet)
-  FIELD_BL (entry_id, 0);
-  FIELD_T (set_name, 0);
-  FIELD_BL (next_volume_surface_id, 0);
+  if (aecc_version > 906)
+    {
+      FIELD_BL (entry_id, 0);
+      FIELD_T (set_name, 0);
+      FIELD_BL (next_volume_surface_id, 0);
+    }
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCFDBVolumeSurface)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBVolumeSurface)
-  FIELD_BL (entry_id, 0);
-  FIELD_BL (modified_count, 0);
-  FIELD_BL (next_bounded_volume_id, 0);
-  FIELD_HANDLE (volume_surface, 5, 0);
-  FIELD_B (unknown_d0, 0);
-  FIELD_BD (unknown_d8, 0);
-  FIELD_BD (unknown_e0, 0);
-  FIELD_B (unknown_e8, 0);
+  if (aecc_version > 906)
+    {
+      FIELD_BL (entry_id, 0);
+      FIELD_BL (modified_count, 0);
+      FIELD_BL (next_bounded_volume_id, 0);
+      FIELD_HANDLE (volume_surface, 5, 0);
+      FIELD_B (unknown_d0, 0);
+      FIELD_BD (unknown_d8, 0);
+      FIELD_BD (unknown_e0, 0);
+      FIELD_B (unknown_e8, 0);
+    }
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCSVGrid)
@@ -5319,7 +5348,7 @@ DWG_AEC_CLASS (AECCDbPointsNode)
       FIELD_BL (label_styles[i1].id, 0);
       FIELD_HANDLE (label_styles[i1].style, 5, 0);
   AEC_END_REPEAT (label_styles)
-  if (aecc_version < 582)
+  if (aecc_version < 514)
     {
       FIELD_BL (num_obs_layers, 0);
       AEC_REPEAT (_obj->num_obs_layers, obs_layers, Dwg_AECCDbPointsNode_obs_layers, i1)
@@ -5404,7 +5433,7 @@ DWG_AEC_CLASS (AECCDbPointsNode)
           FIELD_BL (int32_props[i1].values[i2].value, 0);
       AEC_END_REPEAT (int32_props[i1].values)
   AEC_END_REPEAT (int32_props)
-  if (aecc_version >= 582)
+  if (aecc_version > 554)
     {
       FIELD_BL (num_offset_data, 0);
       AEC_REPEAT (_obj->num_offset_data, offset_data, Dwg_AECCDbPointsNode_offset_data, i1)
@@ -5415,6 +5444,9 @@ DWG_AEC_CLASS (AECCDbPointsNode)
               FIELD_3BD (offset_data[i1].offsets[i2].offset, 0);
           AEC_END_REPEAT (offset_data[i1].offsets)
       AEC_END_REPEAT (offset_data)
+    }
+  if (aecc_version > 558)
+    {
       FIELD_BL (num_label_overrides, 0);
       AEC_REPEAT (_obj->num_label_overrides, label_overrides, Dwg_AECCDbPointsNode_label_overrides, i1)
           FIELD_BL (label_overrides[i1].id, 0);
@@ -6294,52 +6326,51 @@ DWG_AEC_CLASS (AECCDbUserDefinedAttribute)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbUserDefinedAttribute)
   AEC_SUB (default_value, AECCVariant);
-  AEC_SUB (guid_name, AECCSmartString);
+  FIELD_BL (guid_name_id, 0);
+  if ((_obj->guid_name_id & 0x80000000) != 0)
+    {
+      FIELD_T (guid_name, 0);
+    }
   FIELD_T (type_name, 0);
-  if (aecc_version >= 582)
+  AEC_STR_FLAG (has_type_name, type_name);
+  if (_obj->has_type_name)
     {
-      AEC_STREQ_FLAG (type_name_is_AeccAttributeTypeInfoExpression, type_name, "AeccAttributeTypeInfoExpression");
-      if (_obj->type_name_is_AeccAttributeTypeInfoExpression)
-        {
-          FIELD_T (expression, 0);
-        }
-    }
-  FIELD_B (use_default_value, 0);
-  FIELD_B (has_bounds, 0);
-  AEC_STREQ_FLAG (type_name_is_AeccAttributeTypeInfoUserDefinedEnum, type_name, "AeccAttributeTypeInfoUserDefinedEnum");
-  if (_obj->type_name_is_AeccAttributeTypeInfoUserDefinedEnum)
-    {
-      FIELD_BL (num_enum_values, 0);
-      AEC_T_VECTOR (enum_values, num_enum_values, 0);
-    }
-  else
-    {
-      AEC_STREQ_FLAG (type_name_is_AeccAttributeTypeInfoString, type_name, "AeccAttributeTypeInfoString");
-      if (_obj->type_name_is_AeccAttributeTypeInfoString)
-        {
-        }
-      else
+      if (aecc_version > 560)
         {
           AEC_STREQ_FLAG (type_name_is_AeccAttributeTypeInfoExpression, type_name, "AeccAttributeTypeInfoExpression");
           if (_obj->type_name_is_AeccAttributeTypeInfoExpression)
             {
-            }
-          else
-            {
-              AEC_SUB (lower_bound, AECCVariant);
-              AEC_SUB (upper_bound, AECCVariant);
+              FIELD_T (expression, 0);
             }
         }
+      FIELD_B (use_default_value, 0);
+      FIELD_B (has_bounds, 0);
+      if (_obj->has_bounds)
+        {
+          AEC_SUB (lower_bound, AECCVariant);
+          AEC_SUB (upper_bound, AECCVariant);
+        }
+      if ((_obj->guid_name_id & 0x7f000000) == 0x0d000000)
+        {
+          FIELD_BL (num_enum_values, 0);
+          AEC_T_VECTOR (enum_values, num_enum_values, 0);
+        }
+      if (aecc_version > 460)
+        {
+          FIELD_HANDLE (attribute_node, 5, 0);
+        }
+      if (aecc_version > 542)
+        {
+          FIELD_B (unknown_140, 0);
+          FIELD_T (display_name, 0);
+        }
+      FIELD_T (attribute_description, 0);
+      AEC_SUB (udp_classification_name, AECCSmartString);
+      if (aecc_version > 443)
+        {
+          FIELD_BL (unknown_160, 0);
+        }
     }
-  FIELD_HANDLE (attribute_node, 5, 0);
-  if (aecc_version >= 582)
-    {
-      FIELD_B (unknown_140, 0);
-      FIELD_T (display_name, 0);
-    }
-  FIELD_T (attribute_description, 0);
-  AEC_SUB (udp_classification_name, AECCSmartString);
-  FIELD_BL (unknown_160, 0);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbUserDefinedAttributeClassification)
@@ -8632,10 +8663,27 @@ DWG_AEC_CLASS (AECCImpBuildingSite)
           FIELD_BL (num_attribute_tables, 0);
           AEC_REPEAT (_obj->num_attribute_tables, attribute_tables, Dwg_AECCImpBuildingSite_attribute_tables, i1)
               FIELD_BL (attribute_tables[i1].id, 0);
+              if ((_obj->attribute_tables[i1].id & 0x80000000) != 0)
+                {
+                  FIELD_T (attribute_tables[i1].name, 0);
+                }
               FIELD_T (attribute_tables[i1].class_name, 0);
-              FIELD_BL (attribute_tables[i1].unknown_10, 0);
-              FIELD_BL (attribute_tables[i1].unknown_14, 0);
-              FIELD_HANDLE (attribute_tables[i1].unknown_18, 5, 0);
+              FIELD_BL (attribute_tables[i1].num_rows, 0);
+              AEC_STREQ_FLAG (attribute_tables[i1].class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_, attribute_tables[i1].class_name, "class AeccAttributeTable<int,class AcDbHardPointerId>");
+              if (_obj->attribute_tables[i1].class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_)
+                {
+                  AEC_REPEAT (_obj->attribute_tables[i1].num_rows, attribute_tables[i1].rows, Dwg_AECCImpBuildingSite_rows, i2)
+                      FIELD_BL (attribute_tables[i1].rows[i2].key, 0);
+                      FIELD_HANDLE (attribute_tables[i1].rows[i2].value, 5, 0);
+                  AEC_END_REPEAT (attribute_tables[i1].rows)
+                }
+              else
+                {
+                  if (_obj->attribute_tables[i1].num_rows > 0)
+                    {
+                      AEC_UNSUPPORTED (AECCImpBuildingSite, "AeccAttributeTable: rows of another table class");
+                    }
+                }
           AEC_END_REPEAT (attribute_tables)
         }
     }

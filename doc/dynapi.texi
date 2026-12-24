@@ -46514,14 +46514,16 @@ H*
 
 @item id
 BL
+@item name
+T
 @item class_name
 T
-@item unknown_10
+@item num_rows
 BL
-@item unknown_14
-BL
-@item unknown_18
-H
+@item class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_
+B
+@item rows
+Dwg_AECCDbTreeNode_rows*
 
 @end vtable
 @end indentedblock
@@ -46566,6 +46568,20 @@ H
 H
 @item name
 Dwg_AECCSmartString
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbTreeNode_rows} @anchor{Dwg_AECCDbTreeNode_rows}
+@vindex Dwg_AECCDbTreeNode_rows
+
+@indentedblock
+@vtable @code
+
+@item key
+BL
+@item value
+H
 
 @end vtable
 @end indentedblock
@@ -46664,10 +46680,14 @@ BL
 Dwg_AECCDbTreeNode
 @item default_value
 Dwg_AECCVariant
+@item guid_name_id
+BL
 @item guid_name
-Dwg_AECCSmartString
+T
 @item type_name
 T
+@item has_type_name
+B
 @item type_name_is_AeccAttributeTypeInfoExpression
 B
 @item expression
@@ -46676,18 +46696,14 @@ T
 B
 @item has_bounds
 B
-@item type_name_is_AeccAttributeTypeInfoUserDefinedEnum
-B
-@item num_enum_values
-BL
-@item enum_values
-T*
-@item type_name_is_AeccAttributeTypeInfoString
-B
 @item lower_bound
 Dwg_AECCVariant
 @item upper_bound
 Dwg_AECCVariant
+@item num_enum_values
+BL
+@item enum_values
+T*
 @item attribute_node
 H
 @item unknown_140
@@ -50252,13 +50268,29 @@ H
 
 @item id
 BL
+@item name
+T
 @item class_name
 T
-@item unknown_10
+@item num_rows
 BL
-@item unknown_14
+@item class_name_is_class_AeccAttributeTable_int_class_AcDbHardPointerId_
+B
+@item rows
+Dwg_AECCImpBuildingSite_rows*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCImpBuildingSite_rows} @anchor{Dwg_AECCImpBuildingSite_rows}
+@vindex Dwg_AECCImpBuildingSite_rows
+
+@indentedblock
+@vtable @code
+
+@item key
 BL
-@item unknown_18
+@item value
 H
 
 @end vtable
