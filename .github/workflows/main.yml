@@ -44,11 +44,11 @@ jobs:
       with:
         submodules: recursive
     - if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-      name: checkout for commit --depth 300
+      name: checkout for commit --depth 500
       uses: actions/checkout@v7.0.1
       with:
         fetch-tags: true
-        fetch-depth: 300
+        fetch-depth: 500
         submodules: recursive
     #- name: setup-python
     #  uses: actions/setup-python@v5
