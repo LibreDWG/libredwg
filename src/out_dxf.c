@@ -4116,7 +4116,8 @@ dxf_ENDBLK_empty (Bit_Chain *restrict dat, const Dwg_Object *restrict hdr)
   obj->index = dwg->num_objects;
   // a real handle: readers reject the 0 that calloc leaves ("Invalid
   // handle 0"), killing the whole file for the sake of a filler ENDBLK
-  obj->handle.value = dwg_next_handle (dwg);
+  // and a unique one, per block
+  obj->handle.value = dwg_next_handle (dwg) + hdr->index;
   dwg_setup_ENDBLK (obj);
   obj->tio.entity->ownerhandle
       = (BITCODE_H)calloc (1, sizeof (Dwg_Object_Ref));
