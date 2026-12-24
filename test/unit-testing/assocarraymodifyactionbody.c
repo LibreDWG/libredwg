@@ -27,7 +27,8 @@ api_process (dwg_object *obj)
   if (!dwg_dynapi_entity_value (_obj, "ASSOCARRAYMODIFYACTIONBODY",
                                 "transmatrix", &transmatrix, NULL))
     fail ("ASSOCARRAYMODIFYACTIONBODY.transmatrix");
-  for (unsigned i = 0; i < 16; i += 4)
+  // a DXF without the array body has none
+  for (unsigned i = 0; transmatrix && i < 16; i += 4)
     {
       for (unsigned j = i; j < i + 4; j++)
         { /* catches nan */
