@@ -1,3 +1,7 @@
+Shota Mizuno <monyuonyu@gmail.com>
+        Read and write fixes found by comparing with ODA File Converter
+        and ACadSharp: R2000/R2004 output, TABLE, DXF import/export.
+
 Baptiste Teulier <baptisteteulier@gmail.com>
         DXF import fix and regression test for MTEXT rectangle height.
 
