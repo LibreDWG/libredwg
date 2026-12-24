@@ -4995,12 +4995,14 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                                          dwg_dynapi_common_object_fields ()))
                     continue;
                 }
-              // The AM objects have their data in the embedded struct of
-              // their implementation class, which is written without its
-              // name.
+              // The AM, AEC and AECC objects have their data in the embedded
+              // struct of their implementation class, which is written
+              // without its name.
               if (_obj && fields)
                 {
                   const Dwg_DYNAPI_field *mf = find_field (fields, "am");
+                  if (!mf)
+                    mf = find_field (fields, "aec");
                   if (mf && memBEGINc (mf->type, "Dwg_"))
                     {
                       char *sub = dwg_dynapi_subclass_name (mf->type);
