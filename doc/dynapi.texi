@@ -27340,7 +27340,7 @@ Dwg_ASSOCPARAMBASEDACTIONBODY
 BL,	DXF 90
 @item paramblock
 T,	DXF 1
-@item unknown_bl
+@item aap_version
 BL,	DXF 90
 @item num_arrayitems
 BL,	DXF 90
@@ -27371,7 +27371,7 @@ Dwg_ASSOCPARAMBASEDACTIONBODY
 BL,	DXF 90
 @item paramblock
 T,	DXF 1
-@item unknown_bl
+@item aap_version
 BL,	DXF 90
 @item num_arrayitems
 BL,	DXF 90
@@ -39722,9 +39722,9 @@ H
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_f8
+@item entry_id
 BL
-@item unknown_fc
+@item modified_count
 BL
 @item unknown_b8
 T
@@ -39760,7 +39760,7 @@ BD
 Dwg_AECCDbTreeNode
 @item unknown_b8
 BL
-@item unknown_bc
+@item next_volume_set_id
 BL
 
 @end vtable
@@ -39774,11 +39774,11 @@ BL
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_b8
+@item entry_id
 BL
-@item unknown_c0
+@item set_name
 T
-@item unknown_c8
+@item next_volume_surface_id
 BL
 
 @end vtable
@@ -39792,13 +39792,13 @@ BL
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_b8
+@item entry_id
 BL
-@item unknown_bc
+@item modified_count
 BL
-@item unknown_c0
+@item next_bounded_volume_id
 BL
-@item unknown_c8
+@item volume_surface
 H
 @item unknown_d0
 B
@@ -41034,19 +41034,19 @@ BS
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_b8
+@item database_name
 T
-@item unknown_c0
+@item table_name
 T
-@item unknown_c8
+@item index_column
 T
-@item unknown_d0
+@item value_column
 T
-@item unknown_d8
+@item uses_security
 B
-@item unknown_e0
+@item username
 T
-@item unknown_e8
+@item password
 Dwg_AECCBinaryData
 
 @end vtable
@@ -44310,11 +44310,11 @@ BL
 @indentedblock
 @vtable @code
 
-@item unknown_0
+@item component
 H
 @item unknown_8
 BL
-@item unknown_10
+@item text
 T
 
 @end vtable
@@ -44332,7 +44332,7 @@ BS
 3BD
 @item id
 BL
-@item unknown_48
+@item flags
 BS
 
 @end vtable
@@ -44402,9 +44402,9 @@ H
 @indentedblock
 @vtable @code
 
-@item unknown_0
+@item id
 BL
-@item unknown_4
+@item value
 BL
 
 @end vtable
@@ -46476,16 +46476,16 @@ Dwg_AECCVariantArray
 B
 @item properties
 Dwg_AECCVariantArray
-@item has_unknown_data
+@item has_attribute_tables
 B
-@item num_unknown_data
+@item num_attribute_tables
 BL
-@item unknown_data
-Dwg_AECCDbTreeNode_unknown_data*
-@item num_unknown_refs
+@item attribute_tables
+Dwg_AECCDbTreeNode_attribute_tables*
+@item num_property_dependents
 BL
-@item unknown_refs
-Dwg_AECCDbTreeNode_unknown_refs*
+@item property_dependents
+Dwg_AECCDbTreeNode_property_dependents*
 
 @end vtable
 @end indentedblock
@@ -46506,6 +46506,26 @@ H*
 @end vtable
 @end indentedblock
 
+@strong{Dwg_AECCDbTreeNode_attribute_tables} @anchor{Dwg_AECCDbTreeNode_attribute_tables}
+@vindex Dwg_AECCDbTreeNode_attribute_tables
+
+@indentedblock
+@vtable @code
+
+@item id
+BL
+@item class_name
+T
+@item unknown_10
+BL
+@item unknown_14
+BL
+@item unknown_18
+H
+
+@end vtable
+@end indentedblock
+
 @strong{Dwg_AECCDbTreeNode_children} @anchor{Dwg_AECCDbTreeNode_children}
 @vindex Dwg_AECCDbTreeNode_children
 
@@ -46520,42 +46540,8 @@ Dwg_AECCSmartString
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AECCDbTreeNode_ref_children} @anchor{Dwg_AECCDbTreeNode_ref_children}
-@vindex Dwg_AECCDbTreeNode_ref_children
-
-@indentedblock
-@vtable @code
-
-@item node
-H
-@item name
-Dwg_AECCSmartString
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AECCDbTreeNode_unknown_data} @anchor{Dwg_AECCDbTreeNode_unknown_data}
-@vindex Dwg_AECCDbTreeNode_unknown_data
-
-@indentedblock
-@vtable @code
-
-@item unknown_0
-BL
-@item unknown_8
-T
-@item unknown_10
-BL
-@item unknown_14
-BL
-@item unknown_18
-H
-
-@end vtable
-@end indentedblock
-
-@strong{Dwg_AECCDbTreeNode_unknown_refs} @anchor{Dwg_AECCDbTreeNode_unknown_refs}
-@vindex Dwg_AECCDbTreeNode_unknown_refs
+@strong{Dwg_AECCDbTreeNode_property_dependents} @anchor{Dwg_AECCDbTreeNode_property_dependents}
+@vindex Dwg_AECCDbTreeNode_property_dependents
 
 @indentedblock
 @vtable @code
@@ -46566,6 +46552,20 @@ BL
 T
 @item node
 H
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_AECCDbTreeNode_ref_children} @anchor{Dwg_AECCDbTreeNode_ref_children}
+@vindex Dwg_AECCDbTreeNode_ref_children
+
+@indentedblock
+@vtable @code
+
+@item node
+H
+@item name
+Dwg_AECCSmartString
 
 @end vtable
 @end indentedblock
@@ -46664,7 +46664,7 @@ BL
 Dwg_AECCDbTreeNode
 @item default_value
 Dwg_AECCVariant
-@item unknown_d0
+@item guid_name
 Dwg_AECCSmartString
 @item type_name
 T
@@ -46674,7 +46674,7 @@ B
 T
 @item use_default_value
 B
-@item unknown_e9
+@item has_bounds
 B
 @item type_name_is_AeccAttributeTypeInfoUserDefinedEnum
 B
@@ -46688,13 +46688,13 @@ B
 Dwg_AECCVariant
 @item upper_bound
 Dwg_AECCVariant
-@item unknown_138
+@item attribute_node
 H
 @item unknown_140
 B
-@item unknown_148
+@item display_name
 T
-@item unknown_150
+@item attribute_description
 T
 @item udp_classification_name
 Dwg_AECCSmartString
@@ -46928,9 +46928,9 @@ BL
 
 @item c3d_version
 BS
-@item num_unknown_20
+@item num_entity_ids
 BL
-@item unknown_20
+@item entity_ids
 BL*
 @item unknown_38
 B
@@ -47938,9 +47938,9 @@ Dwg_AECCDbDispRep
 
 @item base
 Dwg_AECCDbTreeNode
-@item unknown_b8
+@item viewport
 H
-@item unknown_c0
+@item viewport_key
 T
 @item unknown_c8
 T
@@ -50232,27 +50232,27 @@ Dwg_AECImpMvBlockRef
 BS
 @item properties
 Dwg_AECCVariantArray
-@item has_unknown_data
+@item has_attribute_tables
 B
-@item num_unknown_data
+@item num_attribute_tables
 BL
-@item unknown_data
-Dwg_AECCImpBuildingSite_unknown_data*
+@item attribute_tables
+Dwg_AECCImpBuildingSite_attribute_tables*
 @item unknown_288
 H
 
 @end vtable
 @end indentedblock
 
-@strong{Dwg_AECCImpBuildingSite_unknown_data} @anchor{Dwg_AECCImpBuildingSite_unknown_data}
-@vindex Dwg_AECCImpBuildingSite_unknown_data
+@strong{Dwg_AECCImpBuildingSite_attribute_tables} @anchor{Dwg_AECCImpBuildingSite_attribute_tables}
+@vindex Dwg_AECCImpBuildingSite_attribute_tables
 
 @indentedblock
 @vtable @code
 
-@item unknown_0
+@item id
 BL
-@item unknown_8
+@item class_name
 T
 @item unknown_10
 BL
@@ -83030,9 +83030,9 @@ B
 B
 @item num_ids
 BL
-@item unknown_ac
+@item ids_phys_length
 BL
-@item unknown_b0
+@item ids_grow_length
 BL
 @item ids
 Dwg_AcAdBullsEyeClImpl_ids*
@@ -83138,9 +83138,9 @@ B
 B
 @item num_ids
 BL
-@item unknown_ac
+@item ids_phys_length
 BL
-@item unknown_b0
+@item ids_grow_length
 BL
 @item ids
 Dwg_AcAdLineClImpl_ids*
@@ -93728,7 +93728,7 @@ BS
 
 @item id
 BL
-@item unknown_c
+@item id_high
 BL
 
 @end vtable

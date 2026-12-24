@@ -561,8 +561,8 @@ DWG_AEC_CLASS (AcAdBullsEyeClImpl)
   FIELD_B (unknown_a8, 0);
   FIELD_B (unknown_a9, 0);
   FIELD_BL (num_ids, 0);
-  FIELD_BL (unknown_ac, 0);
-  FIELD_BL (unknown_b0, 0);
+  FIELD_BL (ids_phys_length, 0);
+  FIELD_BL (ids_grow_length, 0);
   AEC_REPEAT (_obj->num_ids, ids, Dwg_AcAdBullsEyeClImpl_ids, i1)
       AEC_SUB (ids[i1].id, AcAdBullsEyeClImpl_ObjectIdAndInt8);
   AEC_END_REPEAT (ids)
@@ -607,8 +607,8 @@ DWG_AEC_CLASS (AcAdLineClImpl)
   FIELD_B (unknown_a8, 0);
   FIELD_B (unknown_a9, 0);
   FIELD_BL (num_ids, 0);
-  FIELD_BL (unknown_ac, 0);
-  FIELD_BL (unknown_b0, 0);
+  FIELD_BL (ids_phys_length, 0);
+  FIELD_BL (ids_grow_length, 0);
   AEC_REPEAT (_obj->num_ids, ids, Dwg_AcAdLineClImpl_ids, i1)
       AEC_SUB (ids[i1].id, AcAdLineClImpl_ObjectIdAndInt8);
   AEC_END_REPEAT (ids)
@@ -5172,7 +5172,7 @@ DWG_AEC_CLASS (AmdtAcmWblockBomEntityImpl)
   FIELD_BL (id, 0);
   if (am_schema > 39)
     {
-      FIELD_BL (unknown_c, 0);
+      FIELD_BL (id_high, 0);
     }
 DWG_AEC_CLASS_END
 

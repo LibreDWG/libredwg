@@ -15,8 +15,8 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode, num_ref_children,
                      BL);
-  CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode, num_unknown_refs,
-                     BL);
+  CHK_SUBCLASS_TYPE (aec->base.base.base, AECCDbTreeNode,
+                     num_property_dependents, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPressurePartList, num_pipe_materials, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPressurePartList, num_fitting_types, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPressurePartList, num_appurtenance_types,

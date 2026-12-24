@@ -21,8 +21,8 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_a8, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_a9, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, num_ids, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_ac, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_b0, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, ids_phys_length, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, ids_grow_length, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_c0, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_c8, BD);
   CHK_SUBCLASS_TYPE ((*aec), AcAdLineClImpl, unknown_d0, BD);

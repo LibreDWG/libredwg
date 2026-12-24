@@ -2652,21 +2652,21 @@ typedef struct _dwg_AECCDbTreeNode_ref_children
   Dwg_AECCSmartString name;
 } Dwg_AECCDbTreeNode_ref_children;
 
-typedef struct _dwg_AECCDbTreeNode_unknown_data
+typedef struct _dwg_AECCDbTreeNode_attribute_tables
 {
-  BITCODE_BL unknown_0;
-  BITCODE_T unknown_8;
+  BITCODE_BL id;
+  BITCODE_T class_name;
   BITCODE_BL unknown_10;
   BITCODE_BL unknown_14;
   BITCODE_H unknown_18;
-} Dwg_AECCDbTreeNode_unknown_data;
+} Dwg_AECCDbTreeNode_attribute_tables;
 
-typedef struct _dwg_AECCDbTreeNode_unknown_refs
+typedef struct _dwg_AECCDbTreeNode_property_dependents
 {
   BITCODE_BL id;
   BITCODE_T name;
   BITCODE_H node;
-} Dwg_AECCDbTreeNode_unknown_refs;
+} Dwg_AECCDbTreeNode_property_dependents;
 
 /* AeccDbTreeNode, AECC_TREE_NODE (AeccvBase.tx) */
 typedef struct _dwg_AECCDbTreeNode
@@ -2681,11 +2681,11 @@ typedef struct _dwg_AECCDbTreeNode
   Dwg_AECCVariantArray properties_r1;
   BITCODE_B has_properties;
   Dwg_AECCVariantArray properties;
-  BITCODE_B has_unknown_data;
-  BITCODE_BL num_unknown_data;
-  Dwg_AECCDbTreeNode_unknown_data *unknown_data;
-  BITCODE_BL num_unknown_refs;
-  Dwg_AECCDbTreeNode_unknown_refs *unknown_refs;
+  BITCODE_B has_attribute_tables;
+  BITCODE_BL num_attribute_tables;
+  Dwg_AECCDbTreeNode_attribute_tables *attribute_tables;
+  BITCODE_BL num_property_dependents;
+  Dwg_AECCDbTreeNode_property_dependents *property_dependents;
 } Dwg_AECCDbTreeNode;
 
 /* AeccDbXTreeNode, AECC_XTREE_NODE (AeccvBase.tx) */
@@ -3236,8 +3236,8 @@ typedef struct _dwg_AECCDbBuildingSiteStyle
 typedef struct _dwg_AECCDbCFDBBoundedVolume
 {
   Dwg_AECCDbTreeNode base;
-  BITCODE_BL unknown_f8;
-  BITCODE_BL unknown_fc;
+  BITCODE_BL entry_id;
+  BITCODE_BL modified_count;
   BITCODE_T unknown_b8;
   BITCODE_H unknown_c0;
   BITCODE_H unknown_c8;
@@ -3255,26 +3255,26 @@ typedef struct _dwg_AECCDbCFDBData
 {
   Dwg_AECCDbTreeNode base;
   BITCODE_BL unknown_b8;
-  BITCODE_BL unknown_bc;
+  BITCODE_BL next_volume_set_id;
 } Dwg_AECCDbCFDBData;
 
 /* AeccDbCFDBVolumeSet, AECC_DB_CFDB_VOLUME_SET (AeccLand.tx) */
 typedef struct _dwg_AECCDbCFDBVolumeSet
 {
   Dwg_AECCDbTreeNode base;
-  BITCODE_BL unknown_b8;
-  BITCODE_T unknown_c0;
-  BITCODE_BL unknown_c8;
+  BITCODE_BL entry_id;
+  BITCODE_T set_name;
+  BITCODE_BL next_volume_surface_id;
 } Dwg_AECCDbCFDBVolumeSet;
 
 /* AeccDbCFDBVolumeSurface, AECC_DB_CFDB_VOLUME_SURFACE (AeccLand.tx) */
 typedef struct _dwg_AECCDbCFDBVolumeSurface
 {
   Dwg_AECCDbTreeNode base;
-  BITCODE_BL unknown_b8;
-  BITCODE_BL unknown_bc;
-  BITCODE_BL unknown_c0;
-  BITCODE_H unknown_c8;
+  BITCODE_BL entry_id;
+  BITCODE_BL modified_count;
+  BITCODE_BL next_bounded_volume_id;
+  BITCODE_H volume_surface;
   BITCODE_B unknown_d0;
   BITCODE_BD unknown_d8;
   BITCODE_BD unknown_e0;
@@ -3897,13 +3897,13 @@ typedef struct _dwg_AECCDbDistanceBandLabeling
 typedef struct _dwg_AECCDbExternalDataReference
 {
   Dwg_AECCDbTreeNode base;
-  BITCODE_T unknown_b8;
-  BITCODE_T unknown_c0;
-  BITCODE_T unknown_c8;
-  BITCODE_T unknown_d0;
-  BITCODE_B unknown_d8;
-  BITCODE_T unknown_e0;
-  Dwg_AECCBinaryData unknown_e8;
+  BITCODE_T database_name;
+  BITCODE_T table_name;
+  BITCODE_T index_column;
+  BITCODE_T value_column;
+  BITCODE_B uses_security;
+  BITCODE_T username;
+  Dwg_AECCBinaryData password;
 } Dwg_AECCDbExternalDataReference;
 
 /* AeccDbExternalDataReferencesNode, AECC_EXTERNAL_REFERENCE_NODE (AeccLand.tx) */
@@ -5710,7 +5710,7 @@ typedef struct _dwg_AECCDbPointsNode_points
   BITCODE_BS unknown_28;
   BITCODE_3BD position;
   BITCODE_BL id;
-  BITCODE_BS unknown_48;
+  BITCODE_BS flags;
 } Dwg_AECCDbPointsNode_points;
 
 typedef struct _dwg_AECCDbPointsNode_styles
@@ -5757,8 +5757,8 @@ typedef struct _dwg_AECCDbPointsNode_raw_descriptions
 
 typedef struct _dwg_AECCDbPointsNode_unknown_208
 {
-  BITCODE_BL unknown_0;
-  BITCODE_BL unknown_4;
+  BITCODE_BL id;
+  BITCODE_BL value;
 } Dwg_AECCDbPointsNode_unknown_208;
 
 typedef struct _dwg_AECCDbPointsNode_xy_scales
@@ -5846,9 +5846,9 @@ typedef struct _dwg_AECCDbPointsNode_offset_data
 
 typedef struct _dwg_AECCDbPointsNode_overrides
 {
-  BITCODE_H unknown_0;
+  BITCODE_H component;
   BITCODE_BL unknown_8;
-  BITCODE_T unknown_10;
+  BITCODE_T text;
 } Dwg_AECCDbPointsNode_overrides;
 
 typedef struct _dwg_AECCDbPointsNode_label_overrides
@@ -6902,22 +6902,22 @@ typedef struct _dwg_AECCDbUserDefinedAttribute
 {
   Dwg_AECCDbTreeNode base;
   Dwg_AECCVariant default_value;
-  Dwg_AECCSmartString unknown_d0;
+  Dwg_AECCSmartString guid_name;
   BITCODE_T type_name;
   BITCODE_B type_name_is_AeccAttributeTypeInfoExpression; /* type_name is "AeccAttributeTypeInfoExpression" */
   BITCODE_T expression;
   BITCODE_B use_default_value;
-  BITCODE_B unknown_e9;
+  BITCODE_B has_bounds;
   BITCODE_B type_name_is_AeccAttributeTypeInfoUserDefinedEnum; /* type_name is "AeccAttributeTypeInfoUserDefinedEnum" */
   BITCODE_BL num_enum_values;
   BITCODE_T *enum_values;
   BITCODE_B type_name_is_AeccAttributeTypeInfoString; /* type_name is "AeccAttributeTypeInfoString" */
   Dwg_AECCVariant lower_bound;
   Dwg_AECCVariant upper_bound;
-  BITCODE_H unknown_138;
+  BITCODE_H attribute_node;
   BITCODE_B unknown_140;
-  BITCODE_T unknown_148;
-  BITCODE_T unknown_150;
+  BITCODE_T display_name;
+  BITCODE_T attribute_description;
   Dwg_AECCSmartString udp_classification_name;
   BITCODE_BL unknown_160;
 } Dwg_AECCDbUserDefinedAttribute;
@@ -7061,8 +7061,8 @@ typedef struct _dwg_AECCDbVAlignFreeParabolaPassPtInfos
 typedef struct _dwg_AECCDbVAlignNotificationInfos
 {
   BITCODE_BS c3d_version;
-  BITCODE_BL num_unknown_20;
-  BITCODE_BL *unknown_20;
+  BITCODE_BL num_entity_ids;
+  BITCODE_BL *entity_ids;
   BITCODE_B unknown_38;
   BITCODE_B unknown_39;
   BITCODE_B unknown_3a;
@@ -7552,8 +7552,8 @@ typedef struct _dwg_AECCDbViewPointScheduleTable
 typedef struct _dwg_AECCDbViewPortNode
 {
   Dwg_AECCDbTreeNode base;
-  BITCODE_H unknown_b8;
-  BITCODE_T unknown_c0;
+  BITCODE_H viewport;
+  BITCODE_T viewport_key;
   BITCODE_T unknown_c8;
   BITCODE_T unknown_d0;
   BITCODE_T unknown_d8;
@@ -9167,14 +9167,14 @@ typedef struct _dwg_AECCImpAutoFeatureLine
   BITCODE_BD unknown_1e0;
 } Dwg_AECCImpAutoFeatureLine;
 
-typedef struct _dwg_AECCImpBuildingSite_unknown_data
+typedef struct _dwg_AECCImpBuildingSite_attribute_tables
 {
-  BITCODE_BL unknown_0;
-  BITCODE_T unknown_8;
+  BITCODE_BL id;
+  BITCODE_T class_name;
   BITCODE_BL unknown_10;
   BITCODE_BL unknown_14;
   BITCODE_H unknown_18;
-} Dwg_AECCImpBuildingSite_unknown_data;
+} Dwg_AECCImpBuildingSite_attribute_tables;
 
 /* AeccImpBuildingSite (AeccBuildingSite.dbx) */
 typedef struct _dwg_AECCImpBuildingSite
@@ -9182,9 +9182,9 @@ typedef struct _dwg_AECCImpBuildingSite
   Dwg_AECImpMvBlockRef base;
   BITCODE_BS c3d_version;
   Dwg_AECCVariantArray properties;
-  BITCODE_B has_unknown_data;
-  BITCODE_BL num_unknown_data;
-  Dwg_AECCImpBuildingSite_unknown_data *unknown_data;
+  BITCODE_B has_attribute_tables;
+  BITCODE_BL num_attribute_tables;
+  Dwg_AECCImpBuildingSite_attribute_tables *attribute_tables;
   BITCODE_H unknown_288;
 } Dwg_AECCImpBuildingSite;
 

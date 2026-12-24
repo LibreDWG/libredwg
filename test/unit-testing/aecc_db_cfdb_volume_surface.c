@@ -14,10 +14,11 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECCDbTreeNode, c3d_version, BS, 0x4be);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_ref_children, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_unknown_refs, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, unknown_b8, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, unknown_bc, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, unknown_c0, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_property_dependents, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, entry_id, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, modified_count, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, next_bounded_volume_id,
+                     BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, unknown_d0, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, unknown_d8, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBVolumeSurface, unknown_e0, BD);

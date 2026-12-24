@@ -7819,7 +7819,7 @@ DWG_OBJECT_END
   SUBCLASS (AcDbAssocArrayActionBody);                      \
   FIELD_BL (aaab_version, 90);                              \
   /* The version 0 has a BL count of pairs of soft pointers \
-     instead of the unknown_bl, and no transmatrix. */      \
+     instead of the aap_version, and no transmatrix. */     \
   DECODER {                                                 \
     if (FIELD_VALUE (aaab_version) != 1)                    \
       {                                                     \
@@ -7829,7 +7829,7 @@ DWG_OBJECT_END
       }                                                     \
   }                                                         \
   FIELD_T (paramblock, 1);                                  \
-  FIELD_BL (unknown_bl, 90);                                \
+  FIELD_BL (aap_version, 90);                               \
   FIELD_BL (num_arrayitems, 90);                            \
   if (FIELD_VALUE (num_arrayitems))                         \
     {                                                       \

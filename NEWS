@@ -164,7 +164,7 @@ Major features:
     axial_noise and grain_thickness (DXF 462-464) after its colors.
   * BLOCKUSERPARAMETER and other EvalVariant values: the null variant
     (code -9999) has no value, it read a handle.
-  * ASSOCARRAYACTIONBODY: the array items and an unknown_bl are before the
+  * ASSOCARRAYACTIONBODY: the array items and the aap_version are before the
     transmatrix, as in the DXF. All bodies failed to decode. The items of
     it and of the ASSOCARRAY*PARAMETERS have the transmatrix only with
     flags 4, else the x_dir, and the h1 with flags 8. DXF import of the
@@ -196,7 +196,7 @@ API breaking changes:
     3DSOLID, REGION, BODY and the surfaces: end_marker ->
     num_visualstyles, with the visualstyles of the subentities. The
     silhouettes vp_id is a BLL (BL before r2013), the wires scale a BD.
-    ASSOCARRAYACTIONBODY: new unknown_bl, num_arrayitems, arrayitem_class
+    ASSOCARRAYACTIONBODY: new aap_version, num_arrayitems, arrayitem_class
     and arrayitems. ASSOCARRAYITEM: removed has_h1, use flags & 8.
     GEOPOSITIONMARKER: class_version is BL, removed ins_pt, alignment_pt,
     is_really_locked and the annotative_* fields. The embedded MTEXT has

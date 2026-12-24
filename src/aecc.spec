@@ -2361,29 +2361,29 @@ DWG_AEC_CLASS (AECCDbTreeNode)
       if (_obj->has_properties)
         {
           AEC_SUB (properties, AECCVariantArray);
-          FIELD_B (has_unknown_data, 0);
-          if (_obj->has_unknown_data)
+          FIELD_B (has_attribute_tables, 0);
+          if (_obj->has_attribute_tables)
             {
-              FIELD_BL (num_unknown_data, 0);
-              AEC_REPEAT (_obj->num_unknown_data, unknown_data, Dwg_AECCDbTreeNode_unknown_data, i1)
-                  FIELD_BL (unknown_data[i1].unknown_0, 0);
-                  FIELD_T (unknown_data[i1].unknown_8, 0);
-                  FIELD_BL (unknown_data[i1].unknown_10, 0);
-                  FIELD_BL (unknown_data[i1].unknown_14, 0);
-                  FIELD_HANDLE (unknown_data[i1].unknown_18, 5, 0);
-              AEC_END_REPEAT (unknown_data)
+              FIELD_BL (num_attribute_tables, 0);
+              AEC_REPEAT (_obj->num_attribute_tables, attribute_tables, Dwg_AECCDbTreeNode_attribute_tables, i1)
+                  FIELD_BL (attribute_tables[i1].id, 0);
+                  FIELD_T (attribute_tables[i1].class_name, 0);
+                  FIELD_BL (attribute_tables[i1].unknown_10, 0);
+                  FIELD_BL (attribute_tables[i1].unknown_14, 0);
+                  FIELD_HANDLE (attribute_tables[i1].unknown_18, 5, 0);
+              AEC_END_REPEAT (attribute_tables)
             }
         }
     }
-  FIELD_BL (num_unknown_refs, 0);
-  AEC_REPEAT (_obj->num_unknown_refs, unknown_refs, Dwg_AECCDbTreeNode_unknown_refs, i1)
-      FIELD_BL (unknown_refs[i1].id, 0);
-      if ((_obj->unknown_refs[i1].id & 0x80000000) != 0)
+  FIELD_BL (num_property_dependents, 0);
+  AEC_REPEAT (_obj->num_property_dependents, property_dependents, Dwg_AECCDbTreeNode_property_dependents, i1)
+      FIELD_BL (property_dependents[i1].id, 0);
+      if ((_obj->property_dependents[i1].id & 0x80000000) != 0)
         {
-          FIELD_T (unknown_refs[i1].name, 0);
+          FIELD_T (property_dependents[i1].name, 0);
         }
-      FIELD_HANDLE (unknown_refs[i1].node, 4, 0);
-  AEC_END_REPEAT (unknown_refs)
+      FIELD_HANDLE (property_dependents[i1].node, 4, 0);
+  AEC_END_REPEAT (property_dependents)
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbXTreeNode)
@@ -2929,8 +2929,8 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbCFDBBoundedVolume)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBBoundedVolume)
-  FIELD_BL (unknown_f8, 0);
-  FIELD_BL (unknown_fc, 0);
+  FIELD_BL (entry_id, 0);
+  FIELD_BL (modified_count, 0);
   FIELD_T (unknown_b8, 0);
   FIELD_HANDLE (unknown_c0, 5, 0);
   FIELD_HANDLE (unknown_c8, 5, 0);
@@ -2947,24 +2947,24 @@ DWG_AEC_CLASS (AECCDbCFDBData)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBData)
   FIELD_BL (unknown_b8, 0);
-  FIELD_BL (unknown_bc, 0);
+  FIELD_BL (next_volume_set_id, 0);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCFDBVolumeSet)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBVolumeSet)
-  FIELD_BL (unknown_b8, 0);
-  FIELD_T (unknown_c0, 0);
-  FIELD_BL (unknown_c8, 0);
+  FIELD_BL (entry_id, 0);
+  FIELD_T (set_name, 0);
+  FIELD_BL (next_volume_surface_id, 0);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbCFDBVolumeSurface)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbCFDBVolumeSurface)
-  FIELD_BL (unknown_b8, 0);
-  FIELD_BL (unknown_bc, 0);
-  FIELD_BL (unknown_c0, 0);
-  FIELD_HANDLE (unknown_c8, 5, 0);
+  FIELD_BL (entry_id, 0);
+  FIELD_BL (modified_count, 0);
+  FIELD_BL (next_bounded_volume_id, 0);
+  FIELD_HANDLE (volume_surface, 5, 0);
   FIELD_B (unknown_d0, 0);
   FIELD_BD (unknown_d8, 0);
   FIELD_BD (unknown_e0, 0);
@@ -3502,13 +3502,13 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbExternalDataReference)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbExternalDataReference)
-  FIELD_T (unknown_b8, 0);
-  FIELD_T (unknown_c0, 0);
-  FIELD_T (unknown_c8, 0);
-  FIELD_T (unknown_d0, 0);
-  FIELD_B (unknown_d8, 0);
-  FIELD_T (unknown_e0, 0);
-  AEC_SUB (unknown_e8, AECCBinaryData);
+  FIELD_T (database_name, 0);
+  FIELD_T (table_name, 0);
+  FIELD_T (index_column, 0);
+  FIELD_T (value_column, 0);
+  FIELD_B (uses_security, 0);
+  FIELD_T (username, 0);
+  AEC_SUB (password, AECCBinaryData);
 DWG_AEC_CLASS_END
 
 DWG_AEC_CLASS (AECCDbExternalDataReferencesNode)
@@ -5307,7 +5307,7 @@ DWG_AEC_CLASS (AECCDbPointsNode)
       FIELD_BS (points[i1].unknown_28, 0);
       FIELD_3BD (points[i1].position, 0);
       FIELD_BL (points[i1].id, 0);
-      FIELD_BS (points[i1].unknown_48, 0);
+      FIELD_BS (points[i1].flags, 0);
   AEC_END_REPEAT (points)
   FIELD_BL (num_styles, 0);
   AEC_REPEAT (_obj->num_styles, styles, Dwg_AECCDbPointsNode_styles, i1)
@@ -5349,8 +5349,8 @@ DWG_AEC_CLASS (AECCDbPointsNode)
   AEC_END_REPEAT (raw_descriptions)
   FIELD_BL (num_unknown_208, 0);
   AEC_REPEAT (_obj->num_unknown_208, unknown_208, Dwg_AECCDbPointsNode_unknown_208, i1)
-      FIELD_BL (unknown_208[i1].unknown_0, 0);
-      FIELD_BL (unknown_208[i1].unknown_4, 0);
+      FIELD_BL (unknown_208[i1].id, 0);
+      FIELD_BL (unknown_208[i1].value, 0);
   AEC_END_REPEAT (unknown_208)
   FIELD_BL (num_xy_scales, 0);
   AEC_REPEAT (_obj->num_xy_scales, xy_scales, Dwg_AECCDbPointsNode_xy_scales, i1)
@@ -5420,9 +5420,9 @@ DWG_AEC_CLASS (AECCDbPointsNode)
           FIELD_BL (label_overrides[i1].id, 0);
           FIELD_BL (label_overrides[i1].num_overrides, 0);
           AEC_REPEAT (_obj->label_overrides[i1].num_overrides, label_overrides[i1].overrides, Dwg_AECCDbPointsNode_overrides, i2)
-              FIELD_HANDLE (label_overrides[i1].overrides[i2].unknown_0, 4, 0);
+              FIELD_HANDLE (label_overrides[i1].overrides[i2].component, 4, 0);
               FIELD_BL (label_overrides[i1].overrides[i2].unknown_8, 0);
-              FIELD_T (label_overrides[i1].overrides[i2].unknown_10, 0);
+              FIELD_T (label_overrides[i1].overrides[i2].text, 0);
           AEC_END_REPEAT (label_overrides[i1].overrides)
       AEC_END_REPEAT (label_overrides)
     }
@@ -6294,7 +6294,7 @@ DWG_AEC_CLASS (AECCDbUserDefinedAttribute)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbUserDefinedAttribute)
   AEC_SUB (default_value, AECCVariant);
-  AEC_SUB (unknown_d0, AECCSmartString);
+  AEC_SUB (guid_name, AECCSmartString);
   FIELD_T (type_name, 0);
   if (aecc_version >= 582)
     {
@@ -6305,7 +6305,7 @@ DWG_AEC_CLASS (AECCDbUserDefinedAttribute)
         }
     }
   FIELD_B (use_default_value, 0);
-  FIELD_B (unknown_e9, 0);
+  FIELD_B (has_bounds, 0);
   AEC_STREQ_FLAG (type_name_is_AeccAttributeTypeInfoUserDefinedEnum, type_name, "AeccAttributeTypeInfoUserDefinedEnum");
   if (_obj->type_name_is_AeccAttributeTypeInfoUserDefinedEnum)
     {
@@ -6331,13 +6331,13 @@ DWG_AEC_CLASS (AECCDbUserDefinedAttribute)
             }
         }
     }
-  FIELD_HANDLE (unknown_138, 5, 0);
+  FIELD_HANDLE (attribute_node, 5, 0);
   if (aecc_version >= 582)
     {
       FIELD_B (unknown_140, 0);
-      FIELD_T (unknown_148, 0);
+      FIELD_T (display_name, 0);
     }
-  FIELD_T (unknown_150, 0);
+  FIELD_T (attribute_description, 0);
   AEC_SUB (udp_classification_name, AECCSmartString);
   FIELD_BL (unknown_160, 0);
 DWG_AEC_CLASS_END
@@ -6448,8 +6448,8 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbVAlignNotificationInfos)
   SUBCLASS (AeccDbVAlignNotificationInfos)
   AECC_VERSION (AECCDbVAlignNotificationInfos, 1);
-  FIELD_BL (num_unknown_20, 0);
-  FIELD_VECTOR (unknown_20, BL, num_unknown_20, 0);
+  FIELD_BL (num_entity_ids, 0);
+  FIELD_VECTOR (entity_ids, BL, num_entity_ids, 0);
   FIELD_B (unknown_38, 0);
   FIELD_B (unknown_39, 0);
   FIELD_B (unknown_3a, 0);
@@ -6864,8 +6864,8 @@ DWG_AEC_CLASS_END
 DWG_AEC_CLASS (AECCDbViewPortNode)
   AEC_BASE (AECCDbTreeNode);
   SUBCLASS (AeccDbViewPortNode)
-  FIELD_HANDLE (unknown_b8, 4, 0);
-  FIELD_T (unknown_c0, 0);
+  FIELD_HANDLE (viewport, 4, 0);
+  FIELD_T (viewport_key, 0);
   FIELD_T (unknown_c8, 0);
   FIELD_T (unknown_d0, 0);
   FIELD_T (unknown_d8, 0);
@@ -8626,17 +8626,17 @@ DWG_AEC_CLASS (AECCImpBuildingSite)
   AEC_SUB (properties, AECCVariantArray);
   if (aecc_version >= 505)
     {
-      FIELD_B (has_unknown_data, 0);
-      if (_obj->has_unknown_data)
+      FIELD_B (has_attribute_tables, 0);
+      if (_obj->has_attribute_tables)
         {
-          FIELD_BL (num_unknown_data, 0);
-          AEC_REPEAT (_obj->num_unknown_data, unknown_data, Dwg_AECCImpBuildingSite_unknown_data, i1)
-              FIELD_BL (unknown_data[i1].unknown_0, 0);
-              FIELD_T (unknown_data[i1].unknown_8, 0);
-              FIELD_BL (unknown_data[i1].unknown_10, 0);
-              FIELD_BL (unknown_data[i1].unknown_14, 0);
-              FIELD_HANDLE (unknown_data[i1].unknown_18, 5, 0);
-          AEC_END_REPEAT (unknown_data)
+          FIELD_BL (num_attribute_tables, 0);
+          AEC_REPEAT (_obj->num_attribute_tables, attribute_tables, Dwg_AECCImpBuildingSite_attribute_tables, i1)
+              FIELD_BL (attribute_tables[i1].id, 0);
+              FIELD_T (attribute_tables[i1].class_name, 0);
+              FIELD_BL (attribute_tables[i1].unknown_10, 0);
+              FIELD_BL (attribute_tables[i1].unknown_14, 0);
+              FIELD_HANDLE (attribute_tables[i1].unknown_18, 5, 0);
+          AEC_END_REPEAT (attribute_tables)
         }
     }
   FIELD_HANDLE (unknown_288, 4, 0);

@@ -22,6 +22,7 @@ api_process (dwg_object *obj)
   CHK_ASSOCPARAMBASEDACTIONBODY (ASSOCARRAYMODIFYACTIONBODY);
 
   CHK_ENTITY_TYPE (_obj, ASSOCARRAYMODIFYACTIONBODY, aaab_version, BL);
+  CHK_ENTITY_TYPE (_obj, ASSOCARRAYMODIFYACTIONBODY, aap_version, BL);
   CHK_ENTITY_UTF8TEXT (_obj, ASSOCARRAYMODIFYACTIONBODY, paramblock);
   if (!dwg_dynapi_entity_value (_obj, "ASSOCARRAYMODIFYACTIONBODY",
                                 "transmatrix", &transmatrix, NULL))

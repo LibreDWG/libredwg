@@ -13,8 +13,8 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECCDbTreeNode, c3d_version, BS, 0x4be);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_ref_children, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_unknown_refs, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_property_dependents, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBData, unknown_b8, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBData, unknown_bc, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbCFDBData, next_volume_set_id, BL);
 #endif
 }

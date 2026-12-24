@@ -8463,7 +8463,7 @@ typedef struct _dwg_ARRAYITEMLOCATOR
   Dwg_ASSOCPARAMBASEDACTIONBODY pab;           \
   BITCODE_BL aaab_version;                     \
   BITCODE_T paramblock; /* classname, i.e. AcDbAssocArrayPolarParameters */ \
-  BITCODE_BL unknown_bl;                       \
+  BITCODE_BL aap_version; /* of the AcDbAssocArrayParameters, 0 */ \
   BITCODE_BL num_arrayitems;                   \
   BITCODE_T arrayitem_class; /* AcDbAssocArrayItem */ \
   Dwg_ASSOCARRAYITEM *arrayitems;              \

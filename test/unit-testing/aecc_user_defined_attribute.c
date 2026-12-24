@@ -14,9 +14,9 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_MAX (aec->base, AECCDbTreeNode, c3d_version, BS, 0x4be);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_ref_children, BL);
-  CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_unknown_refs, BL);
+  CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_property_dependents, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbUserDefinedAttribute, use_default_value, B);
-  CHK_SUBCLASS_TYPE ((*aec), AECCDbUserDefinedAttribute, unknown_e9, B);
+  CHK_SUBCLASS_TYPE ((*aec), AECCDbUserDefinedAttribute, has_bounds, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbUserDefinedAttribute, unknown_160, BL);
 #endif
 }

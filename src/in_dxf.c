@@ -12165,7 +12165,7 @@ add_ASSOCARRAYPARAMETERS (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
 
 /* The AcDbAssocArrayActionBody subclass of an ASSOCARRAYACTIONBODY or
    ASSOCARRAYMODIFYACTIONBODY was just read: the aaab_version (90), the
-   paramblock (1), the unknown_bl and num_arrayitems (90), the
+   paramblock (1), the aap_version and num_arrayitems (90), the
    arrayitem_class (1) and the items, each with its subclass marker, and the
    transmatrix (16x 40). Returns the next pair. */
 static Dxf_Pair *
@@ -12180,7 +12180,7 @@ add_ASSOCARRAYACTIONBODY (Dwg_Object *restrict obj, Bit_Chain *restrict dat)
   FIELD_BL (aaab_version, 90);
   pair = dxf_read_pair (dat);
   EXPECT_T_DXF ("paramblock", 1);
-  FIELD_BL (unknown_bl, 90);
+  FIELD_BL (aap_version, 90);
   FIELD_BL (num_arrayitems, 90);
   free (o->arrayitems);
   o->arrayitems = NULL;

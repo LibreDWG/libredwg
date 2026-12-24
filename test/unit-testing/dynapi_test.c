@@ -35955,6 +35955,21 @@ static int test_ASSOCARRAYACTIONBODY (const Dwg_Object *obj)
     assocarrayactionbody->aab_version--;
   }
   {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "aap_version", &aap_version, NULL)
+        && aap_version == assocarrayactionbody->aap_version)
+      pass ();
+    else
+      fail ("ASSOCARRAYACTIONBODY.aap_version [BL] %u != %u", assocarrayactionbody->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "aap_version", &aap_version, 0)
+        && aap_version == assocarrayactionbody->aap_version)
+      pass ();
+    else
+      fail ("ASSOCARRAYACTIONBODY.aap_version [BL] set+1 %u != %u", assocarrayactionbody->aap_version, aap_version);
+    assocarrayactionbody->aap_version--;
+  }
+  {
     BITCODE_T arrayitem_class;
     if (dwg_dynapi_entity_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "arrayitem_class", &arrayitem_class, NULL)
         && arrayitem_class
@@ -36039,21 +36054,6 @@ static int test_ASSOCARRAYACTIONBODY (const Dwg_Object *obj)
     else
       fail ("ASSOCARRAYACTIONBODY.transmatrix [BD*] * %u num_transmatrix", count);
   }
-  {
-    BITCODE_BL unknown_bl;
-    if (dwg_dynapi_entity_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "unknown_bl", &unknown_bl, NULL)
-        && unknown_bl == assocarrayactionbody->unknown_bl)
-      pass ();
-    else
-      fail ("ASSOCARRAYACTIONBODY.unknown_bl [BL] %u != %u", assocarrayactionbody->unknown_bl, unknown_bl);
-    unknown_bl++;
-    if (dwg_dynapi_entity_set_value (assocarrayactionbody, "ASSOCARRAYACTIONBODY", "unknown_bl", &unknown_bl, 0)
-        && unknown_bl == assocarrayactionbody->unknown_bl)
-      pass ();
-    else
-      fail ("ASSOCARRAYACTIONBODY.unknown_bl [BL] set+1 %u != %u", assocarrayactionbody->unknown_bl, unknown_bl);
-    assocarrayactionbody->unknown_bl--;
-  }
   if (failed && (is_class_unstable ("ASSOCARRAYACTIONBODY") || is_class_debugging ("ASSOCARRAYACTIONBODY")))
     {
       ok ("%s failed %d tests (TODO unstable)", "ASSOCARRAYACTIONBODY", failed);
@@ -36101,6 +36101,21 @@ static int test_ASSOCARRAYMODIFYACTIONBODY (const Dwg_Object *obj)
     else
       fail ("ASSOCARRAYMODIFYACTIONBODY.aab_version [BL] set+1 %u != %u", assocarraymodifyactionbody->aab_version, aab_version);
     assocarraymodifyactionbody->aab_version--;
+  }
+  {
+    BITCODE_BL aap_version;
+    if (dwg_dynapi_entity_value (assocarraymodifyactionbody, "ASSOCARRAYMODIFYACTIONBODY", "aap_version", &aap_version, NULL)
+        && aap_version == assocarraymodifyactionbody->aap_version)
+      pass ();
+    else
+      fail ("ASSOCARRAYMODIFYACTIONBODY.aap_version [BL] %u != %u", assocarraymodifyactionbody->aap_version, aap_version);
+    aap_version++;
+    if (dwg_dynapi_entity_set_value (assocarraymodifyactionbody, "ASSOCARRAYMODIFYACTIONBODY", "aap_version", &aap_version, 0)
+        && aap_version == assocarraymodifyactionbody->aap_version)
+      pass ();
+    else
+      fail ("ASSOCARRAYMODIFYACTIONBODY.aap_version [BL] set+1 %u != %u", assocarraymodifyactionbody->aap_version, aap_version);
+    assocarraymodifyactionbody->aap_version--;
   }
   {
     BITCODE_T arrayitem_class;
@@ -36226,21 +36241,6 @@ static int test_ASSOCARRAYMODIFYACTIONBODY (const Dwg_Object *obj)
       pass ();
     else
       fail ("ASSOCARRAYMODIFYACTIONBODY.transmatrix [BD*] * %u num_transmatrix", count);
-  }
-  {
-    BITCODE_BL unknown_bl;
-    if (dwg_dynapi_entity_value (assocarraymodifyactionbody, "ASSOCARRAYMODIFYACTIONBODY", "unknown_bl", &unknown_bl, NULL)
-        && unknown_bl == assocarraymodifyactionbody->unknown_bl)
-      pass ();
-    else
-      fail ("ASSOCARRAYMODIFYACTIONBODY.unknown_bl [BL] %u != %u", assocarraymodifyactionbody->unknown_bl, unknown_bl);
-    unknown_bl++;
-    if (dwg_dynapi_entity_set_value (assocarraymodifyactionbody, "ASSOCARRAYMODIFYACTIONBODY", "unknown_bl", &unknown_bl, 0)
-        && unknown_bl == assocarraymodifyactionbody->unknown_bl)
-      pass ();
-    else
-      fail ("ASSOCARRAYMODIFYACTIONBODY.unknown_bl [BL] set+1 %u != %u", assocarraymodifyactionbody->unknown_bl, unknown_bl);
-    assocarraymodifyactionbody->unknown_bl--;
   }
   if (failed && (is_class_unstable ("ASSOCARRAYMODIFYACTIONBODY") || is_class_debugging ("ASSOCARRAYMODIFYACTIONBODY")))
     {

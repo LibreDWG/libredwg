@@ -339,8 +339,8 @@ typedef struct _dwg_AcAdBullsEyeClImpl
   BITCODE_B unknown_a8;
   BITCODE_B unknown_a9;
   BITCODE_BL num_ids;
-  BITCODE_BL unknown_ac;
-  BITCODE_BL unknown_b0;
+  BITCODE_BL ids_phys_length;
+  BITCODE_BL ids_grow_length;
   Dwg_AcAdBullsEyeClImpl_ids *ids;
   BITCODE_RC unknown_c0;
   BITCODE_BD unknown_c8;
@@ -386,8 +386,8 @@ typedef struct _dwg_AcAdLineClImpl
   BITCODE_B unknown_a8;
   BITCODE_B unknown_a9;
   BITCODE_BL num_ids;
-  BITCODE_BL unknown_ac;
-  BITCODE_BL unknown_b0;
+  BITCODE_BL ids_phys_length;
+  BITCODE_BL ids_grow_length;
   Dwg_AcAdLineClImpl_ids *ids;
   BITCODE_RC unknown_c0;
   BITCODE_BD unknown_c8;
@@ -5298,7 +5298,7 @@ typedef struct _dwg_AcmWeldingStdJIS2016Impl
 typedef struct _dwg_AmdtAcmWblockBomEntityImpl
 {
   BITCODE_BL id;
-  BITCODE_BL unknown_c;
+  BITCODE_BL id_high;
 } Dwg_AmdtAcmWblockBomEntityImpl;
 
 /* AmdtAnViewStdImpl (TM_AcMeOE.tx) */

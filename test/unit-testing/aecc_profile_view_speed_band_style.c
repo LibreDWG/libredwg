@@ -19,6 +19,6 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base.base.base.base.base, AECCDbTreeNode,
                      num_ref_children, BL);
   CHK_SUBCLASS_TYPE (aec->base.base.base.base.base, AECCDbTreeNode,
-                     num_unknown_refs, BL);
+                     num_property_dependents, BL);
 #endif
 }

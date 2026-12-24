@@ -21,8 +21,8 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_a8, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_a9, B);
   CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, num_ids, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_ac, BL);
-  CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_b0, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, ids_phys_length, BL);
+  CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, ids_grow_length, BL);
   CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_c0, RC);
   CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_c8, BD);
   CHK_SUBCLASS_TYPE ((*aec), AcAdBullsEyeClImpl, unknown_d0, BD);
