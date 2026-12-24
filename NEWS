@@ -58,6 +58,10 @@ Major features:
   * debugging -> unstable, without DXF output: the Mechanical
     ACMESCOPE, ACMECOMMANDHISTORY and ACMESTATEMGR, which have no DXF form
     (AutoCAD and ODA write them as proxies)
+  * debugging -> unstable, without DXF output: 62 Civil classes and
+    AEC_OBJECT_GEOMETRY_VERSION_CONTAINER, from synthetic drawings. A DXF
+    with the groups of an unstable Architecture or Civil class is imported
+    without them, the object was dropped.
   * Mechanical unstable -> unstable with DXF output: ACGREFMASTER,
     AMIMASTER, CAMSSTRUCTBTNSTATE and the drafting standards
     ACMSTANDARDANSI, ACMSTANDARDCSN, ACMSTANDARDDIN and ACMSTANDARDISO,

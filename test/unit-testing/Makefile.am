@@ -967,6 +967,7 @@ testobjects += \
 	aec_mass_elem_style \
 	aec_material_def \
 	aec_mvblock_def \
+	aec_object_geometry_version_container \
 	aec_polygon \
 	aec_polygon_style \
 	aec_profile_def \
@@ -1008,8 +1009,15 @@ testobjects += \
 	aecc_catchment_style \
 	aecc_class_folder_node \
 	aecc_class_node \
+	aecc_cogo_point \
 	aecc_contourview \
 	aecc_corridor_style \
+	aecc_db_fixed_arc_hlpt \
+	aecc_db_fixed_parabola_hlpt \
+	aecc_db_fixed_parabola_hlptpatspeak \
+	aecc_db_float_tangent_gradelen \
+	aecc_dbmarker_style_block_map \
+	aecc_dict_record \
 	aecc_disp_rep_alignment \
 	aecc_disp_rep_alignment_cant_label_group \
 	aecc_disp_rep_alignment_csv \
@@ -1177,6 +1185,12 @@ testobjects += \
 	aecc_disp_rep_verticalgeometry_band_label_group \
 	aecc_disp_rep_view_frame \
 	aecc_disp_rep_viewframe_labeling \
+	aecc_entitycircleinfos \
+	aecc_entityextendparam \
+	aecc_external_reference \
+	aecc_external_reference_node \
+	aecc_extrapolate_surface_op_object \
+	aecc_fccl_infos \
 	aecc_feature_style \
 	aecc_featureline_style \
 	aecc_fitting_style \
@@ -1186,7 +1200,10 @@ testobjects += \
 	aecc_grading_criteria_set \
 	aecc_grading_group \
 	aecc_grading_style \
+	aecc_graph_profile_network_part \
 	aecc_import_storm_sewer_defaults \
+	aecc_interference \
+	aecc_interference_check \
 	aecc_interference_style \
 	aecc_intersection_style \
 	aecc_label_node \
@@ -1195,22 +1212,47 @@ testobjects += \
 	aecc_label_text_iterator_style \
 	aecc_label_vector_arrow_style \
 	aecc_legend_table_style \
+	aecc_mapcheck \
 	aecc_mass_haul_line_style \
 	aecc_mass_haul_view_style \
 	aecc_matchline_style \
 	aecc_material_style \
+	aecc_name_templates_node \
+	aecc_name_templates_root \
+	aecc_network \
+	aecc_network_base \
+	aecc_network_part \
 	aecc_network_part_catalog_def_node \
+	aecc_network_part_connector \
+	aecc_network_part_def \
 	aecc_network_part_family_item \
 	aecc_network_part_list \
+	aecc_network_part_rules \
 	aecc_network_rule \
+	aecc_notificationinfos \
+	aecc_object \
 	aecc_parcel_node \
 	aecc_parcel_style \
+	aecc_part_profile_label \
 	aecc_part_property_mappings \
+	aecc_part_section_label \
 	aecc_part_size_filter \
+	aecc_pipe \
+	aecc_pipe_label \
+	aecc_pipe_profile_label \
 	aecc_pipe_rules \
+	aecc_pipe_section_label \
 	aecc_pipe_style \
+	aecc_pipe_style_base \
 	aecc_pipe_style_extension \
+	aecc_point_description_key2 \
+	aecc_point_description_key_set \
+	aecc_point_description_key_set_node \
+	aecc_point_group_node \
+	aecc_point_node \
+	aecc_point_pg \
 	aecc_point_style \
+	aecc_pointcloud_data_impl \
 	aecc_pointcloud_style \
 	aecc_pointview \
 	aecc_pressure_part_list \
@@ -1230,24 +1272,41 @@ testobjects += \
 	aecc_profile_view_vertical_geometry_band_style \
 	aecc_profilesectionentity_style \
 	aecc_quantity_takeoff_criteria \
+	aecc_query_statement \
+	aecc_region_persistent_reactor \
 	aecc_roadway_style_set \
 	aecc_roadwaylink_style \
 	aecc_roadwaymarker_style \
 	aecc_roadwayshape_style \
+	aecc_roadwaystate \
 	aecc_root_settings_node \
 	aecc_sample_line_group_style \
 	aecc_sample_line_style \
+	aecc_sampleline_labeling \
+	aecc_section_gradebreak_label_group \
+	aecc_section_label_group \
 	aecc_section_label_set \
+	aecc_section_minor_offset_label_group \
+	aecc_section_offset_label_group \
+	aecc_section_pipe_network \
+	aecc_section_segment_label_group \
 	aecc_section_style \
 	aecc_section_view_band_style_set \
 	aecc_section_view_data_band_style \
 	aecc_section_view_road_surface_band_style \
 	aecc_section_view_style \
 	aecc_settings_node \
+	aecc_sheet \
 	aecc_sheet_style \
 	aecc_slope_pattern_style \
+	aecc_spanning_pipe_label \
+	aecc_spanning_pipe_profile_label \
 	aecc_station_format_style \
+	aecc_structure \
+	aecc_structure_label \
+	aecc_structure_profile_label \
 	aecc_structure_rules \
+	aecc_structure_section_label \
 	aecc_stucture_style \
 	aecc_superelevation_diagram_view_style \
 	aecc_surface_style \
@@ -1256,9 +1315,13 @@ testobjects += \
 	aecc_table_style \
 	aecc_tag_manager \
 	aecc_tree_node \
+	aecc_tree_node_clone_helper \
+	aecc_used_propertyset_path_host \
 	aecc_user_defined_attribute_classification \
 	aecc_valignment_style_extension \
 	aecc_view_frame_style \
+	aecc_viewport_node \
+	aecc_xtree_node \
 	aecs_disp_props_member \
 	aecs_disp_props_member_logical \
 	aecs_disp_props_member_plan \
@@ -1493,7 +1556,6 @@ testdebug = \
 	aec_mass_group \
 	aec_mvblock_ref \
 	aec_object \
-	aec_object_geometry_version_container \
 	aec_openfiller \
 	aec_opening \
 	aec_openingbase \
@@ -1547,22 +1609,15 @@ testdebug = \
 	aecc_civilbasestate \
 	aecc_civil_viewport_config \
 	aecc_cogo_band_labelgroup \
-	aecc_cogo_point \
 	aecc_corridor \
 	aecc_crossing_pressure_pipe_profile_label \
 	aecc_crossing__pipe_profile_label \
 	aecc_csv_viewport_config \
 	aecc_curve_table \
-	aecc_dbmarker_style_block_map \
 	aecc_db_cfdbdata \
 	aecc_db_cfdb_bounded_vol_surface \
 	aecc_db_cfdb_volume_set \
 	aecc_db_cfdb_volume_surface \
-	aecc_db_fixed_arc_hlpt \
-	aecc_db_fixed_parabola_hlpt \
-	aecc_db_fixed_parabola_hlptpatspeak \
-	aecc_db_float_tangent_gradelen \
-	aecc_dict_record \
 	aecc_disp_rep \
 	aecc_disp_rep_alignment_pi_labeling \
 	aecc_disp_rep_curve_table \
@@ -1571,12 +1626,6 @@ testdebug = \
 	aecc_disp_rep_surface \
 	aecc_distance_band_labelgroup \
 	aecc_entity \
-	aecc_entitycircleinfos \
-	aecc_entityextendparam \
-	aecc_external_reference \
-	aecc_external_reference_node \
-	aecc_extrapolate_surface_op_object \
-	aecc_fccl_infos \
 	aecc_feature \
 	aecc_feature_label \
 	aecc_feature_line \
@@ -1589,14 +1638,11 @@ testdebug = \
 	aecc_geo_aec \
 	aecc_grading \
 	aecc_graph \
-	aecc_graph_profile_network_part \
 	aecc_graph_profile_pressure_part \
 	aecc_graph_section_view \
 	aecc_graph_style \
 	aecc_grid_surface \
 	aecc_horizontalgeometryband_labelgroup \
-	aecc_interference \
-	aecc_interference_check \
 	aecc_intersection \
 	aecc_intersection_base \
 	aecc_intersection_location_label \
@@ -1611,23 +1657,12 @@ testdebug = \
 	aecc_legend_table \
 	aecc_line_table \
 	aecc_local_coordinate_system \
-	aecc_mapcheck \
 	aecc_marker_style \
 	aecc_masshaulline \
 	aecc_mass_haul_view \
 	aecc_matchline \
 	aecc_matchline_label_group \
-	aecc_name_templates_node \
-	aecc_name_templates_root \
-	aecc_network \
-	aecc_network_base \
-	aecc_network_part \
-	aecc_network_part_connector \
-	aecc_network_part_def \
-	aecc_network_part_rules \
 	aecc_network_pipe_runs \
-	aecc_notificationinfos \
-	aecc_object \
 	aecc_offset_elevation_label \
 	aecc_parcel \
 	aecc_parcel_face_label \
@@ -1635,24 +1670,10 @@ testdebug = \
 	aecc_parcel_segment_label \
 	aecc_parcel_segment_table \
 	aecc_parcel_table \
-	aecc_part_profile_label \
-	aecc_part_section_label \
-	aecc_pipe \
-	aecc_pipe_label \
-	aecc_pipe_profile_label \
-	aecc_pipe_section_label \
 	aecc_pipe_structure_table \
-	aecc_pipe_style_base \
 	aecc_planprod \
 	aecc_pointcloud_data \
-	aecc_pointcloud_data_impl \
-	aecc_point_description_key2 \
-	aecc_point_description_key_set \
-	aecc_point_description_key_set_node \
 	aecc_point_group \
-	aecc_point_group_node \
-	aecc_point_node \
-	aecc_point_pg \
 	aecc_point_table \
 	aecc_ppressurenetworkband_labelgroup \
 	aecc_pressurepart_label \
@@ -1680,11 +1701,7 @@ testdebug = \
 	aecc_profile_view_speed_band_style \
 	aecc_quantity_takeoff_aggregate_table \
 	aecc_quantity_takeoff_material_section \
-	aecc_query_statement \
-	aecc_region_persistent_reactor \
-	aecc_roadwaystate \
 	aecc_runtimestate \
-	aecc_sampleline_labeling \
 	aecc_sample_line \
 	aecc_sample_line_group \
 	aecc_section \
@@ -1693,28 +1710,15 @@ testdebug = \
 	aecc_sectionsegmentband_labelgroup \
 	aecc_section_corridor \
 	aecc_section_crossing_label \
-	aecc_section_gradebreak_label_group \
-	aecc_section_label_group \
-	aecc_section_minor_offset_label_group \
-	aecc_section_offset_label_group \
-	aecc_section_pipe_network \
 	aecc_section_pressurepipe_network \
 	aecc_section_projection \
 	aecc_section_projection_label \
-	aecc_section_segment_label_group \
 	aecc_section_view_band_style \
 	aecc_section_view_depth_label \
 	aecc_section_view_quantity_takeoff_table \
-	aecc_sheet \
-	aecc_spanning_pipe_label \
-	aecc_spanning_pipe_profile_label \
 	aecc_speed_band_labelgroup \
 	aecc_station_elevation_label \
 	aecc_station_offset_label \
-	aecc_structure \
-	aecc_structure_label \
-	aecc_structure_profile_label \
-	aecc_structure_section_label \
 	aecc_style \
 	aecc_subassembly \
 	aecc_subassembly_style \
@@ -1730,8 +1734,6 @@ testdebug = \
 	aecc_svnetwork \
 	aecc_table \
 	aecc_tin_surface \
-	aecc_tree_node_clone_helper \
-	aecc_used_propertyset_path_host \
 	aecc_user_defined_attribute \
 	aecc_valignment_crestcurve_label_group \
 	aecc_valignment_labelgroup \
@@ -1745,8 +1747,6 @@ testdebug = \
 	aecc_viewframe \
 	aecc_viewframe_label_group \
 	aecc_viewport_config \
-	aecc_viewport_node \
-	aecc_xtree_node \
 	acamgbomstandardbsi \
 	acamgbomstandardgb \
 	acamgbomstandardgost \

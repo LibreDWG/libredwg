@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_COGO_POINT
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Entity_AECC_COGO_POINT *_obj = dwg_object_to_AECC_COGO_POINT (obj);
   Dwg_AECCDbCogoPoint *aec = &_obj->aec;
 
@@ -14,5 +13,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, index, BL);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, is_nested, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbCogoPoint, has_properties, B);
-#endif
 }

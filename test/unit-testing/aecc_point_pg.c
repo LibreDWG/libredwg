@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_POINT_PG
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_POINT_PG *_obj = dwg_object_to_AECC_POINT_PG (obj);
   Dwg_AECCDbPG *aec = &_obj->aec;
 
@@ -14,5 +13,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_ref_children, BL);
   CHK_SUBCLASS_TYPE (aec->base, AECCDbTreeNode, num_property_dependents, BL);
-#endif
 }

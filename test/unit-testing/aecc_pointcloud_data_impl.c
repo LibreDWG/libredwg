@@ -1,11 +1,10 @@
-// DEBUGGING
+// unstable
 #define DWG_TYPE DWG_TYPE_AECC_POINTCLOUD_DATA_IMPL
 #include "tests_common.c"
 
 void
 api_process (dwg_object *obj)
 {
-#ifdef DEBUG_CLASSES
   Dwg_Object_AECC_POINTCLOUD_DATA_IMPL *_obj
       = dwg_object_to_AECC_POINTCLOUD_DATA_IMPL (obj);
   Dwg_AECCDbPointCloudDataImpl *aec = &_obj->aec;
@@ -29,5 +28,4 @@ api_process (dwg_object *obj)
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPointCloudDataImpl, unknown_a0, BD);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPointCloudDataImpl, unknown_a8, B);
   CHK_SUBCLASS_TYPE ((*aec), AECCDbPointCloudDataImpl, unknown_ac, BL);
-#endif
 }

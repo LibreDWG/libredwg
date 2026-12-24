@@ -2140,6 +2140,9 @@ is_dxf_class_importable (const char *name)
     {
       if (stability == DWG_CLASS_UNSTABLE)
         {
+          // The Architecture and Civil classes: none of their groups
+          if (memBEGINc (name, "AEC"))
+            return false;
           return !strEQc (name, "MATERIAL") &&     // 72 missing
                  !strEQc (name, "SUN") &&          // 421 missing
                  !strEQc (name, "PROXY_ENTITY") && // 90 missing
