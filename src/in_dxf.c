@@ -18919,13 +18919,23 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
   else if (obj->fixedtype == DWG_TYPE_DIMSTYLE)
     {
       Dwg_Object_DIMSTYLE *o = obj->tio.object->tio.DIMSTYLE;
-      o->DIMSCALE = o->DIMLFAC = o->DIMTFAC = 1.0; // default
-      o->DIMALTU = o->DIMLUNIT = 2;                // default
-      o->DIMFIT = 3;
+      // the defaults, which AutoCAD omits
+      o->DIMSCALE = o->DIMLFAC = o->DIMTFAC = 1.0;
+      o->DIMASZ = o->DIMEXE = o->DIMTXT = 0.18;
+      o->DIMCEN = o->DIMGAP = 0.09;
+      o->DIMEXO = 0.0625;
+      o->DIMDLI = 0.38;
+      o->DIMALTF = 25.4;
+      o->DIMTIH = o->DIMTOH = o->DIMTOLJ = 1;
+      o->DIMALTU = o->DIMLUNIT = o->DIMUNIT = 2;
+      o->DIMALTD = o->DIMALTTD = 2;
+      o->DIMDEC = o->DIMTDEC = 4;
+      o->DIMFIT = o->DIMATFIT = 3;
+      o->DIMDSEP = '.';
       o->DIMLWD = o->DIMLWE = -2;
       o->DIMMZF = o->DIMALTMZF = 100.0; // not in the DXF, as AutoCAD
-      o->DIMFXL = 1.0;                  // default
-      o->DIMJOGANG = M_PI / 4.0;        // default 45°
+      o->DIMFXL = 1.0;
+      o->DIMJOGANG = M_PI / 4.0; // 45°
     }
   else if (obj->fixedtype == DWG_TYPE_TABLESTYLE)
     {

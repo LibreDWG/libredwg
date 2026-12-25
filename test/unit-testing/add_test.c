@@ -5211,6 +5211,43 @@ test_dxf_union_selectors (void)
   return numfailed ();
 }
 
+// AutoCAD omits the DIMSTYLE variables with their default value.
+static int
+test_dxf_dimstyle_defaults (void)
+{
+  static const char dxf[]
+      = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n  0\nENDSEC\n"
+        "  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nDIMSTYLE\n  5\nA\n"
+        "100\nAcDbSymbolTable\n 70\n1\n  0\nDIMSTYLE\n105\n27\n"
+        "100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n"
+        "  2\nStandard\n 70\n0\n 41\n2.5\n  0\nENDTAB\n  0\nENDSEC\n"
+        "  0\nEOF\n";
+  Dwg_Data dwg = { 0 };
+  Dwg_Object *obj;
+
+  failed = 0;
+  if (dxf_as_dwg ("dxf_dimstyle_defaults", dxf, sizeof (dxf) - 1, R_2000, &dwg)
+      >= DWG_ERR_CRITICAL)
+    return 1;
+  obj = first_object (&dwg, DWG_TYPE_DIMSTYLE);
+  if (!obj)
+    fail ("dxf_dimstyle_defaults: no DIMSTYLE");
+  else
+    {
+      Dwg_Object_DIMSTYLE *o = obj->tio.object->tio.DIMSTYLE;
+      if (o->DIMASZ != 2.5 || o->DIMTXT != 0.18 || o->DIMDEC != 4
+          || o->DIMDSEP != '.' || !o->DIMTIH)
+        fail ("dxf_dimstyle_defaults: DIMASZ %g, DIMTXT %g, DIMDEC %u, "
+              "DIMDSEP %u, DIMTIH %u",
+              o->DIMASZ, o->DIMTXT, (unsigned)o->DIMDEC, (unsigned)o->DIMDSEP,
+              (unsigned)o->DIMTIH);
+      else
+        ok ("dxf_dimstyle_defaults");
+    }
+  dwg_free (&dwg);
+  return numfailed ();
+}
+
 // GH #1640: a DXF without HEADER, with an empty TABLES section. The BLOCK has
 // no BLOCK_RECORD, and the layer WALLS no LAYER record. The generated
 // BLOCK_HEADER took the handle of the following LINE, and the written DWG
@@ -11214,6 +11251,7 @@ main (int argc, char *argv[])
 #ifndef DISABLE_DXF
   error += test_dxf_union_selectors ();
   error += test_dxf_no_header ();
+  error += test_dxf_dimstyle_defaults ();
   error += test_dxf_preR13_upconvert ();
   error += test_dxf_preR13_polylines ();
   error += test_dxf_empty_xdata_string ();
