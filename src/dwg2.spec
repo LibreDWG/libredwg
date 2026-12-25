@@ -2602,9 +2602,9 @@ DWG_OBJECT (VISUALSTYLE)
       FIELD_B (b_prop1c, 290);                FIELD_BS (b_prop1c_int, 176);
       FIELD_B (b_prop1d, 290);                FIELD_BS (b_prop1d_int, 176);
       FIELD_B (b_prop1e, 290);                FIELD_BS (b_prop1e_int, 176);
-      FIELD_B (b_prop1f, 290);                FIELD_BS (b_prop1f_int, 0);
+      FIELD_B (b_prop1f, 290);                FIELD_BS (b_prop1f_int, 176);
       FIELD_B (b_prop20, 290);                FIELD_BS (b_prop20_int, 176);
-      FIELD_B (b_prop21, 290);                FIELD_BS (b_prop21_int, 0);
+      FIELD_B (b_prop21, 290);                FIELD_BS (b_prop21_int, 176);
       FIELD_B (b_prop22, 290);                FIELD_BS (b_prop22_int, 176);
       FIELD_B (b_prop23, 290);                FIELD_BS (b_prop23_int, 176);
       FIELD_B (b_prop24, 290);                FIELD_BS (b_prop24_int, 176);
