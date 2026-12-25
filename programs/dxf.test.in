@@ -569,7 +569,8 @@ for t in angdim dmdim orddim radim radimlg; do
     fi
 done
 
-# GH #1729: a LWPOLYLINE with more than 20000 points, through DWG
+# GH #1729: a LWPOLYLINE with more than 20000 points, and a SPLINE with more
+# than 10000 knots, through DWG
 tgt="../manypoints_2000.dxf"
 log="manypoints_2000.dxf.log"
 rm "./$log" 2>/dev/null
@@ -578,14 +579,19 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
         $0 == "ENTITIES" {
           printf "  0\nLWPOLYLINE\n  5\nFFF0\n100\nAcDbEntity\n  8\n0\n100\nAcDbPolyline\n 90\n25000\n 70\n0\n"
           for (k = 0; k < 25000; k++)
-            printf " 10\n%d.0\n 20\n%d.0\n", k, k % 7 }' \
+            printf " 10\n%d.0\n 20\n%d.0\n", k, k % 7
+          printf "  0\nSPLINE\n  5\nFFF1\n100\nAcDbEntity\n  8\n0\n100\nAcDbSpline\n 70\n8\n 71\n1\n 72\n12000\n 73\n11998\n 74\n0\n"
+          for (k = 0; k < 12000; k++)
+            printf " 40\n%d.0\n", k
+          for (k = 0; k < 11998; k++)
+            printf " 10\n%d.0\n 20\n%d.0\n 30\n0.0\n", k, k % 7 }' \
         "$DATADIR/2000/OcsEntities.dxf" >manypoints.dxf
     $TESTPROG "./dxf2dwg${EXEEXT}" -y -v0 -o manypoints.dwg manypoints.dxf 2>/dev/null >/dev/null
     $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o "$tgt" manypoints.dwg 2>/dev/null >/dev/null
     rm -f ./manypoints.dxf ./manypoints.dwg
     got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, ""); sub(/^[ \t]+/, "") }
-        code == 5 { h = $0 } h == "FFF0" && code == 90 { print; exit }' "$tgt")"
-    if [ "$got" = 25000 ]
+        code == 5 { h = $0 } h == "FFF0" && code == 90 || h == "FFF1" && code == 72 { printf "%s ", $0 }' "$tgt")"
+    if [ "$got" = "25000 12000 " ]
     then
         echo "$tgt" many points ok
     else

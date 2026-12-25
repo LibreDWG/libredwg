@@ -2683,16 +2683,7 @@ DWG_ENTITY (SPLINE)
     FIELD_BD (ctrl_tol, 0); // def: 0.0000001
     FIELD_BL (num_knots, 72);
     FIELD_BL (num_ctrl_pts, 73);
-    DECODER {
-      // same limit as the HATCH SPLINE edge knots
-      if (FIELD_VALUE (num_knots) > 10000)
-        {
-          LOG_ERROR ("Invalid SPLINE.num_knots " FORMAT_BL,
-                     FIELD_VALUE (num_knots));
-          FIELD_VALUE (num_knots) = 0;
-          return DWG_ERR_VALUEOUTOFBOUNDS;
-        }
-    }
+    COUNTOUTOFBOUNDS (num_knots, 2, dat)
     FIELD_B (weighted, 0);
     DXF {
       FIELD_BL (num_fit_pts, 74); // i.e. 0
@@ -4956,14 +4947,7 @@ DWG_ENTITY (HATCH)
       if (!(FIELD_VALUE (paths[rcount1].flag) & 2))
         {
           SUB_FIELD_BL (paths[rcount1], num_segs_or_paths, 93);
-          if (FIELD_VALUE (paths[rcount1].num_segs_or_paths > 10000))
-            {
-              LOG_ERROR ("Invalid HATCH.num_segs_or_paths " FORMAT_BL,
-                        _obj->paths[rcount1].num_segs_or_paths);
-              FIELD_VALUE (paths[rcount1].num_segs_or_paths) = 0;
-              JSON_END_REPEAT (paths);
-              return DWG_ERR_VALUEOUTOFBOUNDS;
-            }
+          COUNTOUTOFBOUNDS (paths[rcount1].num_segs_or_paths, 8, dat)
 #define segx paths[rcount1].segs
           REPEAT2 (paths[rcount1].num_segs_or_paths, segx, Dwg_HATCH_PathSeg)
           REPEAT_BLOCK
@@ -5010,33 +4994,10 @@ DWG_ENTITY (HATCH)
                       SUB_FIELD_B (segx[rcount2], is_periodic, 74);
                       SUB_FIELD_BL (segx[rcount2], num_knots, 95);
                       SUB_FIELD_BL (segx[rcount2], num_control_points, 96);
-                      if (FIELD_VALUE (segx[rcount2].num_knots > 10000))
-                        {
-                          LOG_ERROR ("Invalid HATCH.paths[" FORMAT_BL
-                                     "].segs[" FORMAT_BL
-                                     "].num_knots " FORMAT_BL,
-                                     rcount1, rcount2,
-                                     FIELD_VALUE (segx[rcount2].num_knots));
-                          FIELD_VALUE (segx[rcount2].num_knots) = 0;
-                          JSON_END_REPEAT (segx);
-                          JSON_END_REPEAT (paths);
-                          return DWG_ERR_VALUEOUTOFBOUNDS;
-                        }
+                      COUNTOUTOFBOUNDS (segx[rcount2].num_knots, 2, dat)
                       FIELD_VECTOR (segx[rcount2].knots, BD,
                                     segx[rcount2].num_knots, 40);
-                      if (FIELD_VALUE (segx[rcount2].num_control_points > 10000))
-                        {
-                          LOG_ERROR (
-                              "Invalid HATCH.paths[" FORMAT_BL
-                              "].segs[" FORMAT_BL
-                              "].num_control_points " FORMAT_BL,
-                              rcount1, rcount2,
-                              FIELD_VALUE (segx[rcount2].num_control_points));
-                          FIELD_VALUE (segx[rcount2].num_control_points) = 0;
-                          JSON_END_REPEAT (segx);
-                          JSON_END_REPEAT (paths);
-                          return DWG_ERR_VALUEOUTOFBOUNDS;
-                        }
+                      COUNTOUTOFBOUNDS (segx[rcount2].num_control_points, 128, dat)
 #define control_points segx[rcount2].control_points
                       REPEAT3 (segx[rcount2].num_control_points, control_points, Dwg_HATCH_ControlPoint)
                       REPEAT_BLOCK

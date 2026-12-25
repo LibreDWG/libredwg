@@ -4313,11 +4313,10 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
         dxf_free_pair (pair);                                                 \
         return NULL;                                                          \
       }
-  // the number of paths is only limited by the input, each path needs a
+  // the counts are only limited by the input, each path or segment needs a
   // pair at least.
-  if (pair->code == 91
-          ? (dat->byte >= dat->size || pair->value.u > dat->size - dat->byte)
-          : (pair->code == 93 && pair->value.u > 10000))
+  if ((pair->code == 91 || pair->code == 93)
+      && (dat->byte >= dat->size || pair->value.u > dat->size - dat->byte))
     {
       LOG_ERROR ("Invalid HATCH %d count %u", pair->code, pair->value.u);
       dxf_free_pair (pair);
@@ -4412,7 +4411,7 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       else if (pair->code == 93)
         {
           CHK_paths;
-          if (pair->value.u > 10000)
+          if (dat->byte >= dat->size || pair->value.u > dat->size - dat->byte)
             {
               LOG_ERROR ("Invalid HATCH.paths[%d].num_segs_or_paths %u", j,
                          pair->value.u);
@@ -4982,7 +4981,8 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
                   && o->paths[j].segs[k].num_control_points))
             {
               next_330_boundary_handles = true;
-              if (pair->value.l < 0 || pair->value.l > 10000) /* as the spec */
+              if (pair->value.l < 0 || dat->byte >= dat->size
+                  || (size_t)pair->value.l > dat->size - dat->byte)
                 {
                   LOG_ERROR (
                       "Invalid HATCH.paths[%d].num_boundary_handles %ld", j,
@@ -5031,7 +5031,8 @@ add_HATCH (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       else if (pair->code == 97 && is_plpath)
         {
           CHK_paths;
-          if (pair->value.l < 0 || pair->value.l > 10000) /* as the spec */
+          if (pair->value.l < 0 || dat->byte >= dat->size
+              || (size_t)pair->value.l > dat->size - dat->byte)
             {
               LOG_ERROR ("Invalid HATCH.paths[%d].num_boundary_handles %ld", j,
                          pair->value.l);
@@ -7888,8 +7889,8 @@ add_TABLEGEOMETRY_Cell (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       free_TABLEGEOMETRY_cells (o);
       return NULL;
     }
-  // the spec limits these, and frees nothing above
-  if (num_cells > 10000 || o->numrows > 5000 || o->numcols > 5000)
+  // each cell needs a pair at least
+  if (dat->byte >= dat->size || num_cells > dat->size - dat->byte)
     {
       LOG_ERROR ("Invalid TABLEGEOMETRY num_cells %u, numrows %u, numcols %u",
                  num_cells, o->numrows, o->numcols);
@@ -7960,7 +7961,7 @@ add_TABLEGEOMETRY_Cell (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
           CHK_cells;
           free (o->cells[i].geometry);
           o->cells[i].geometry = NULL;
-          if (pair->value.u > 10000)
+          if (dat->byte >= dat->size || pair->value.u > dat->size - dat->byte)
             {
               LOG_ERROR ("Invalid TABLEGEOMETRY.cells[%d].num_geometry %u", i,
                          pair->value.u);
