@@ -4,6 +4,7 @@
 #include "config.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include <string.h>
 #include <math.h>
 #ifdef HAVE_UNISTD_H
@@ -559,30 +560,55 @@ main (int argc, char *argv[])
   // DXF import: the DXF has no wires, they are generated
   {
     const char *dxf = "acis_wire.dxf";
-    Dwg_Data dwg2;
-    int found = 0;
+    double x[40];
+    char *sat;
+    size_t len;
     dwg_add_SPHERE (hdr, &o, NULL, 5.0);
-    memset (&dwg2, 0, sizeof (dwg2));
-    if (dxf_write_file (dxf, dwg, 0) == 0
-        && dxf_read_file (dxf, &dwg2) < DWG_ERR_CRITICAL)
+    // a SAT with 3 blocks of 4096 bytes, the first ends within a number, and
+    // no newline at the end
+    for (int i = 0; i < 40; i++)
+      x[i] = 2.0 * i + 1.0;
+    sat = plate_sat (80.0, 2.0, 40, x, 0.5);
+    strcat (sat, "End-of-ACIS-data");
+    len = strlen (sat);
+    s = dwg_add_3DSOLID (hdr, sat);
+    if (!s || s->num_blocks != 3 || !isdigit (sat[4095])
+        || !isdigit (sat[4096]))
+      fail ("3DSOLID with %u blocks", s ? s->num_blocks : 0);
+    for (int binary = 0; binary < 2; binary++)
       {
-        for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
-          if (dwg2.object[i].fixedtype == DWG_TYPE__3DSOLID)
-            {
-              const Dwg_Entity_3DSOLID *t
-                  = dwg2.object[i].tio.entity->tio._3DSOLID;
-              if (t->num_wires == 7 && count_type (t, 2) == 3)
-                found++;
-            }
-        if (found)
-          ok ("DXF import: %d spheres with 7 wires", found);
+        Dwg_Data dwg2;
+        int found = 0, blocks = 0;
+        memset (&dwg2, 0, sizeof (dwg2));
+        if (dxf_write_file (dxf, dwg, binary) == 0
+            && dxf_read_file (dxf, &dwg2) < DWG_ERR_CRITICAL)
+          {
+            for (BITCODE_BL i = 0; i < dwg2.num_objects; i++)
+              if (dwg2.object[i].fixedtype == DWG_TYPE__3DSOLID)
+                {
+                  const Dwg_Entity_3DSOLID *t
+                      = dwg2.object[i].tio.entity->tio._3DSOLID;
+                  if (t->num_wires == 7 && count_type (t, 2) == 3)
+                    found++;
+                  if (t->acis_data
+                      && !strncmp ((char *)t->acis_data, sat, len))
+                    blocks++;
+                }
+            if (found)
+              ok ("DXF import: %d spheres with 7 wires", found);
+            else
+              fail ("DXF import: no sphere with 7 wires");
+            if (blocks == 1)
+              ok ("DXF import: SAT with 3 blocks, binary=%d", binary);
+            else
+              fail ("DXF import: SAT with 3 blocks, binary=%d", binary);
+            dwg_free (&dwg2);
+          }
         else
-          fail ("DXF import: no sphere with 7 wires");
-        dwg_free (&dwg2);
+          fail ("DXF write/read");
+        unlink (dxf);
       }
-    else
-      fail ("DXF write/read");
-    unlink (dxf);
+    free (sat);
   }
   dwg_free (dwg);
   free (dwg);

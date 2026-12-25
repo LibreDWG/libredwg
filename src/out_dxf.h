@@ -40,6 +40,8 @@ int dxf_validate_DICTIONARY (Dwg_Object *obj);
 bool dxf_skipped (const BITCODE_RLL absref);
 void dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg);
 void dxf_skip_free (void);
+/* The blocks of a SAT v1 as one string, to be freed */
+char *dxf_sat_blocks (const Dwg_Entity_3DSOLID *restrict _obj) __nonnull_all;
 int dxf_is_paperspace (const Dwg_Object *restrict obj);
 bool dxf_has_STYLE_eed (Bit_Chain *restrict dat,
                         const Dwg_Object_Object *restrict obj);

@@ -1251,7 +1251,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
   }
 
 #undef DXF_3DSOLID
-#define DXF_3DSOLID dxf_3dsolid (dat, obj, (Dwg_Entity_3DSOLID *)_obj);
+#define DXF_3DSOLID                                                           \
+  error |= dxf_3dsolid (dat, obj, (Dwg_Entity_3DSOLID *)_obj);
 
 // Skip index 256 bylayer
 // 257 is for method c8 NONE. Which index is for ByBlock? index 0
@@ -2474,12 +2475,45 @@ dxf_check_history_id (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
     }
 }
 
+/* The SAT is split into blocks of 4096 bytes, anywhere in a line. Returns
+   them joined, for the lines of the DXF, or NULL if out of memory. */
+char *
+dxf_sat_blocks (const Dwg_Entity_3DSOLID *restrict _obj)
+{
+  const BITCODE_BL num_blocks
+      = _obj->encr_sat_data && _obj->block_size ? _obj->num_blocks : 0;
+  size_t len = 0;
+  char *sat;
+
+  // each block is a string, an imported size may be larger
+  for (BITCODE_BL i = 0; i < num_blocks; i++)
+    if (_obj->encr_sat_data[i])
+      len += strnlen (_obj->encr_sat_data[i], _obj->block_size[i]);
+  sat = (char *)malloc (len + 1);
+  if (!sat)
+    {
+      LOG_ERROR ("Out of memory");
+      return NULL;
+    }
+  len = 0;
+  for (BITCODE_BL i = 0; i < num_blocks; i++)
+    if (_obj->encr_sat_data[i])
+      {
+        const size_t l = strnlen (_obj->encr_sat_data[i], _obj->block_size[i]);
+        memcpy (&sat[len], _obj->encr_sat_data[i], l);
+        len += l;
+      }
+  sat[len] = '\0';
+  return sat;
+}
+
 static int
 dxf_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
              Dwg_Entity_3DSOLID *restrict _obj)
 {
   BITCODE_BL i;
   int error = 0;
+  char *sat;
 
   COMMON_ENTITY_HANDLE_DATA; // dummy
   if (dwg_obj_get_sab (obj, NULL, NULL))
@@ -2529,57 +2563,31 @@ dxf_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
           _obj->version = 1; // conversion complete
         }
       FIELD_BS (version, 70); // always 1
-      for (i = 0; i < FIELD_VALUE (num_blocks); i++)
+      sat = dxf_sat_blocks (_obj);
+      if (!sat)
+        return error | DWG_ERR_OUTOFMEM;
+      for (char *s = sat, *n; *s; s = *n ? n + 1 : n)
         {
-          char *s = FIELD_VALUE (encr_sat_data[i]);
+          char *caret;
+          n = s + strcspn (s, "\n");
+          if (n == s)
+            continue;
+          GROUP (1);
+          // replace "^" by "^ "
+          while ((caret = (char *)memchr (s, '^', n - s)))
+            {
+              fprintf (dat->fh, "%.*s^ ", (int)(caret - s), s);
+              s = caret + 1;
+            }
           // FIXME
           // only DXF 1, always keep len <255
-          // int len = _obj->_dxf_sab_converted ? FIELD_VALUE (block_size[i]) :
-          // strlen (s);
-          // the block is a string, an imported size may be larger
-          int len = s && _obj->block_size
-                        ? (int)strnlen (s, FIELD_VALUE (block_size[i]))
-                        : 0;
-          while (len > 0)
-            {
-              char *n = strchr (s, '\n');
-              int l = len > 255 ? 255 : len;
-              char *caret = strchr (s, '^');
-              if (n && (n - s < len))
-                {
-                  l = n - s;
-                }
-              if (l)
-                {
-                  GROUP (1);
-                  // replace "^" by "^ "
-                  while (caret && caret < n)
-                    {
-                      int lc = caret - s;
-                      fprintf (dat->fh, "%.*s^ ", lc, s);
-                      lc++;
-                      l -= lc;
-                      len -= lc;
-                      s += lc;
-                      caret = l > 1 ? strchr (s, '^') : NULL;
-                    }
-                  if (l > 255)
-                    LOG_ERROR ("Overlong SAT line \"%s\" len=%d", s, l);
-                  if (s[l - 1] == '\r')
-                    fprintf (dat->fh, "%.*s\n", l, s);
-                  else
-                    fprintf (dat->fh, "%.*s\r\n", l, s);
-                  l++;
-                  len -= l;
-                  s += l;
-                }
-              else
-                {
-                  len--;
-                  s++;
-                }
-            }
+          if (n - s > 255)
+            LOG_ERROR ("Overlong SAT line \"%.*s\" len=%d", (int)(n - s), s,
+                       (int)(n - s));
+          fprintf (dat->fh, n[-1] == '\r' ? "%.*s\n" : "%.*s\r\n",
+                   (int)(n - s), s);
         }
+      free (sat);
     }
   dxf_check_history_id (dat, obj, _obj);
   // the rest is done in COMMON_3DSOLID in the spec.
