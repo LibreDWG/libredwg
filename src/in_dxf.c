@@ -5544,6 +5544,7 @@ add_MPOLYGON (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
             }
           j = -1;
           lp = NULL;
+          have_92 = 0;
           LOG_TRACE ("MPOLYGON.num_deflines = %u [BS 78]\n", o->num_deflines);
           break;
         case 53:

@@ -5161,6 +5161,9 @@ test_dxf_union_selectors (void)
   static const char dxf[]
       = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1018\n"
         "  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n"
+        // the 73 after the deflines has no loop
+        "  0\nMPOLYGON\n  5\n102\n  8\n0\n100\nAcDbEntity\n"
+        "100\nAcDbMPolygon\n 91\n1\n 92\n7\n 78\n0\n 73\n1\n"
         "  0\nMULTILEADER\n  5\n100\n  8\n0\n100\nAcDbEntity\n"
         "100\nAcDbMLeader\n270\n2\n300\nCONTEXT_DATA{\n 40\n1.0\n"
         "290\n1\n296\n1\n301\n}\n"
