@@ -2146,6 +2146,17 @@ bit_read_CMC_tests (void)
     fail ("bit_read_CMC: index=%d, method=0x%0x, rgb=0x%08x (R_2004 - true "
           "color black)",
           color.index, color.method, color.rgb);
+
+  /* The r2000 index 257 is none, not the ACI 1 */
+  memset (&color, 0, sizeof (color));
+  color.index = 257;
+  bitchain.from_version = R_2000;
+  bit_upconvert_CMC (&bitchain, &color);
+  if (color.index == 257 && color.rgb == 0xc8000000 && color.method == 0xc8)
+    ok ("bit_upconvert_CMC (none)");
+  else
+    fail ("bit_upconvert_CMC: index=%d, method=0x%0x, rgb=0x%08x (none)",
+          color.index, color.method, color.rgb);
   bitfree (&bitchain);
 }
 
