@@ -10492,7 +10492,7 @@ test_xrecord_xdata_array (void)
     {
       if (i >= 100 || rb != &xrec->xdata[i] || rb->type != (i % 2 ? 90 : 1)
           || (i % 2 && rb->value.i32 != (int)i)
-          || (!(i % 2) && memcmp (rb->value.str.u.data, "str", 3)))
+          || (!(i % 2) && memcmp (rb->value.str.u.data, "str", 4)))
         {
           fail ("xrecord_xdata_array: xdata[%u]", (unsigned)i);
           break;

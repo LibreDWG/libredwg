@@ -33223,9 +33223,17 @@ dwg_add_XRECORD_string (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   rbuf->value.str.codepage
       = (dwg && dwg->header.version < R_2007) ? dwg->header.codepage : 30;
   rbuf->value.str.is_tu = 0;
+  rbuf->value.str.u.data = (char *)malloc ((size_t)len + 1);
+  if (!rbuf->value.str.u.data)
+    {
+      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      rbuf->value.str.size = 0;
+      _obj->xdata_size += 4;
+      return _obj;
+    }
   rbuf->value.str.size = len;
-  rbuf->value.str.u.data = (char *)malloc (len);
   memcpy (rbuf->value.str.u.data, str, len); // utf-8 or single-byte
+  rbuf->value.str.u.data[len] = '\0';
   _obj->xdata_size += 4 + len;
   return _obj;
 }
