@@ -1200,6 +1200,14 @@ bit_TV_to_utf8_tests (void)
     }
   free (p);
 
+  // the first \U+ and \M+ are no escapes
+  p = bit_TV_to_utf8 ("\\U+ \\U+0041 \\M+9 \\M+18382", CP_ANSI_932);
+  if (strEQc (p, "\\U+ A \\M+9 \xe3\x83\xa2"))
+    ok ("bit_TV_to_utf8_tests CP_ANSI_932 later escapes");
+  else
+    fail ("bit_TV_to_utf8 %s CP_ANSI_932 (len=%" PRIuSIZE ")", p, strlen (p));
+  free (p);
+
   /* --- Aliasing-return contract regression (PR #1250) ---
      bit_TV_to_utf8 documents (and the dxf_CMC / VALUE_TV call sites
      rely on) returning the input `src` pointer unchanged on several
