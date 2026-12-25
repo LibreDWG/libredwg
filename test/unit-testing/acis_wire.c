@@ -461,7 +461,8 @@ test_sab (Dwg_Data *dwg, Dwg_Object_BLOCK_HEADER *hdr)
           check_solid ("SAB sphere", s, 0, 3, 4);
         if (!dwg_convert_SAB_to_SAT1 (s) && s->num_blocks && s->encr_sat_data
             && s->encr_sat_data[0]
-            && strstr (s->encr_sat_data[0], "sphere-surface"))
+            && strstr (s->encr_sat_data[0], "asmheader $-1 -1 ")
+            && strstr (s->encr_sat_data[0], " forward_v I I I I #"))
           ok ("SAB %s%s to SAT", magics[m], nul ? "\\0" : "");
         else
           {
@@ -469,7 +470,7 @@ test_sab (Dwg_Data *dwg, Dwg_Object_BLOCK_HEADER *hdr)
             int found = 0;
             for (BITCODE_BL b = 0; s->encr_sat_data && b < s->num_blocks; b++)
               if (s->encr_sat_data[b]
-                  && strstr (s->encr_sat_data[b], "sphere-surface"))
+                  && strstr (s->encr_sat_data[b], " forward_v I I I I #"))
                 found = 1;
             if (found)
               ok ("SAB %s%s to SAT", magics[m], nul ? "\\0" : "");
