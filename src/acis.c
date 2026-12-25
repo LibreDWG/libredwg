@@ -687,23 +687,26 @@ new_encr_sat_data_line (Dwg_Entity_3DSOLID *restrict _obj, Bit_Chain *dest,
   return i;
 }
 
-// TODO SAT_enum
-
-// logical values are class-specific, and must be strings.
+// logical values are class-specific, and must be strings. act_record is the
+// first identifier of the record name, as plane in plane-surface, or the last
+// one in a subtype. argc is the index of the value after it.
 static const char *
-SAT_boolean (const char *act_record, bool value)
+SAT_boolean (const char *act_record, const unsigned argc, bool value)
 {
-  static int argc = 0;
-  if (!strEQc (act_record, "varblendsplsur") && !strEQc (act_record, "face")
-      && !strEQc (act_record, "bdy_geom"))
-    argc = 0;
-
-  if (strEQc (act_record, "sphere") || strEQc (act_record, "plane")
-      || strEQc (act_record, "stripc") || strEQc (act_record, "torus"))
+  // the senses. The other logicals of curves and surfaces are ranges
+  if (!argc
+      && (strEQc (act_record, "sphere") || strEQc (act_record, "plane")
+          || strEQc (act_record, "stripc") || strEQc (act_record, "torus")))
     return !value ? "forward_v" : "reverse_v";
-  else if (strEQc (act_record, "spline") || strEQc (act_record, "edge")
-           || strEQc (act_record, "meshsurf") || strEQc (act_record, "pcurve")
-           || strEQc (act_record, "intcurve"))
+  else if ((!argc
+            && (strEQc (act_record, "spline") || strEQc (act_record, "edge")
+                || strEQc (act_record, "tedge")
+                || strEQc (act_record, "coedge")
+                || strEQc (act_record, "tcoedge")
+                || strEQc (act_record, "meshsurf")
+                || strEQc (act_record, "pcurve")
+                || strEQc (act_record, "intcurve")))
+           || (argc == 2 && strEQc (act_record, "cone")))
     return !value ? "forward" : "reversed";
   else if (strEQc (act_record, "surfcur") || strEQc (act_record, "bldcur")
            || strEQc (act_record, "parcur") || strEQc (act_record, "projcur")
@@ -732,67 +735,54 @@ SAT_boolean (const char *act_record, bool value)
   else if (strEQc (act_record, "face"))
     {
       if (!argc)
-        {
-          argc++;
-          return !value ? "forward" : "reversed";
-        }
+        return !value ? "forward" : "reversed";
       else if (argc == 1)
-        {
-          argc++;
-          return !value ? "single" : "double";
-        }
+        return !value ? "single" : "double";
       else
-        {
-          argc = 0;
-          return !value ? "out" : "in";
-        }
+        return !value ? "out" : "in";
     }
   else if (strEQc (act_record, "varblendsplsur"))
     {
       if (!argc)
-        {
-          argc++;
-          return !value ? "concave" : "convex";
-        }
+        return !value ? "concave" : "convex";
       else
-        {
-          argc = 0;
-          return !value ? "rb_snapshot" : "rb_envelope";
-        }
+        return !value ? "rb_snapshot" : "rb_envelope";
     }
   else if (strEQc (act_record, "attrib_var_blend"))
     {
       if (!argc)
-        {
-          argc++;
-          return value ? "uncalibrated" : "calibrated";
-        }
+        return value ? "uncalibrated" : "calibrated";
       else if (argc == 1)
-        {
-          argc++;
-          return !value ? "one_radius" : "two_radii";
-        }
+        return !value ? "one_radius" : "two_radii";
       else
-        {
-          argc = 0;
-          return !value ? "forward" : "reversed";
-        }
+        return !value ? "forward" : "reversed";
     }
   else if (strEQc (act_record, "bdy_geom"))
     {
       if (!argc)
-        {
-          argc++;
-          return value ? "non_cross" : "cross";
-        }
+        return value ? "non_cross" : "cross";
       else
-        {
-          argc++;
-          return !value ? "non_smooth" : "smooth";
-        }
+        return !value ? "non_smooth" : "smooth";
     }
-  else
-    return value ? "I" : "F";
+  else // a finite or infinite range
+    return value ? "F" : "I";
+}
+
+// the name of an enum value, or NULL if only the number is known.
+static const char *
+SAT_enum (const char *act_record, const unsigned argc, const BITCODE_RL value)
+{
+  static const char *const closures[] = { "open", "closed", "periodic" };
+  if (strEQc (act_record, "nubs"))
+    {
+      if (argc < 2 && value < 3)
+        return closures[value];
+      if ((argc == 2 || argc == 3) && !value) // the singularities
+        return "none";
+    }
+  else if (strEQc (act_record, "exactsur") && !argc && !value)
+    return "full";
+  return NULL;
 }
 
 /* Converts v2 SAB acis_data in-place to SAT v1 encr_sat_data[].
@@ -816,8 +806,10 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   // const char enddata[] = "\016\003End\016\002of\016\004ACIS\r\004data";
   // const char enddata1[] = "\016\003End\016\002of\016\003ASM\r\004data";
   int l = 0;
-  int skip_hist = 0;
-  char act_record[80] = { 0 };
+  // the names of the record and its nested subtypes, and their logicals
+  char act_record[8][80] = { { 0 } };
+  unsigned argc[8] = { 0 };
+  unsigned depth = 0;
   int error;
   // We need dwg->header.version for the target ACIS version.
   const Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);
@@ -906,6 +898,15 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
       l += len + 1;                                                           \
       src.byte += len;                                                        \
     }
+// the length of a string in a record, since ACIS 7.0 as @len
+#  define SAB_STRLEN(len)                                                     \
+    {                                                                         \
+      int s = sprintf ((char *)&dest.chain[dest.byte],                        \
+                       version >= 700 ? "@%u " : "%u ", (unsigned)len);       \
+      dest.byte += s;                                                         \
+      l += s;                                                                 \
+      LOG_TRACE ("@%u ", (unsigned)len);                                      \
+    }
 #  define SAB_TF(x)                                                           \
     if (l + sizeof (x) > 255)                                                 \
       {                                                                       \
@@ -944,11 +945,8 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
   has_history = bit_read_RL (&src);  // named as flags in the ACIS docs
   LOG_TRACE ("%d %d %d %d \n", version, num_records, num_entities,
              has_history);
-#  ifndef CAN_ACIS_HISTORY
-  if (dwg_version < R_2010)
-    has_history = 0; // FIXME: need to delete all
-                     // persubent-acadSolidHistory-attrib lines then.
-#  endif
+  if (dwg_version < R_2007)
+    has_history = 0;
   if (dwg_version >= R_2013)
     version = 21800;
   else if (dwg_version >= R_2010)
@@ -989,27 +987,13 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
         case 17: //  # end of record
           if (dest.byte + 2 >= dest.size)
             bit_chain_alloc (&dest);
-          if (skip_hist && !has_history)
-            {
-              // delete any persubent-acadSolidHistory-attrib line
-              char *s = strrchr ((char *)dest.chain, '#');
-              int diff = s ? (char *)&dest.chain[dest.byte] - s : 0;
-              if (diff > 0 && dest.chain[dest.byte - diff + 1] == '\n')
-                {
-                  dest.byte -= (diff - 2);
-                }
-              LOG_TRACE ("# --deleted--\n");
-            }
-          else
-            {
-              int s = sprintf ((char *)&dest.chain[dest.byte], "#\n");
-              dest.byte += s;
-              l += s;
-              LOG_TRACE ("#\n");
-            }
+          // The pointers are record indices, so all records must be kept
+          dest.byte += sprintf ((char *)&dest.chain[dest.byte], "#\n");
+          LOG_TRACE ("#\n");
           // i = new_encr_sat_data_line (_obj, &dest, i);
           l = 0;
-          skip_hist = 0;
+          depth = 0;
+          act_record[0][0] = '\0';
           break;
         case 13: // ident
           _obj->encr_sat_data[i] = (char *)dest.chain;
@@ -1026,15 +1010,10 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 _obj->encr_sat_data[0] = NULL;
                 return 1;
               }
-            if (dest.byte + len + 4 >= dest.size)
+            if (dest.byte + len + 8 >= dest.size)
               bit_chain_alloc (&dest);
-            if (c == 7 && i < 3)
-              {
-                int s = sprintf ((char *)&dest.chain[dest.byte], "%d ", len);
-                dest.byte += s;
-                l += s;
-                LOG_TRACE ("%d ", len);
-              }
+            if (c == 7)
+              SAB_STRLEN (len);
             LOG_TRACE ("%.*s%s", len, &src.chain[src.byte],
                        c == 14 ? "-" : " ");
 #  ifndef CAN_ACIS_IN_DS_DATA
@@ -1044,24 +1023,17 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 && !memcmp (&src.chain[src.byte], "ASM", 3))
               {
                 LOG_TRACE ("=>ACIS-");
-                skip_hist = 1;
                 bit_write_TF (&dest, (BITCODE_TF) "ACIS", 4);
               }
             else
 #  endif
               bit_write_TF (&dest, &src.chain[src.byte], len);
-#  ifndef CAN_ACIS_HISTORY
-            if (c == 14 && len == strlen ("acadSolidHistory")
-                && !memcmp (&src.chain[src.byte], "acadSolidHistory", len))
+            if (c != 7 && len < 80 && (depth || !act_record[0][0]))
               {
-                skip_hist = 1; // skip the whole line
-              }
-#  endif
-            if (c == 13 && len < 80)
-              {
-                memcpy (act_record, &src.chain[src.byte], len);
                 // to find identifier-specific true/false strings
-                act_record[len] = '\0';
+                memcpy (act_record[depth], &src.chain[src.byte], len);
+                act_record[depth][len] = '\0';
+                argc[depth] = 0;
               }
             // TODO Begin-of-ACIS-History-Data => new line
             // TODO End-of-ACIS-History-Section => new line
@@ -1087,8 +1059,9 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 _obj->encr_sat_data[0] = NULL;
                 return 1;
               }
-            if (dest.byte + len + 1 >= dest.size)
+            if (dest.byte + len + 8 >= dest.size)
               bit_chain_alloc (&dest);
+            SAB_STRLEN (len);
             LOG_TRACE ("%.*s%s", (int)len, &src.chain[src.byte], " ");
             bit_write_TF (&dest, &src.chain[src.byte], len);
             src.byte += len;
@@ -1096,7 +1069,8 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
             l += len + 1;
             break;
           }
-        case 9: // long len
+        case 9:  // long len
+        case 18: // literal, as the matrix of a transform
           {
             BITCODE_RL len = bit_read_RL (&src);
             if (src.byte + len > src.size)
@@ -1107,7 +1081,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 _obj->encr_sat_data[0] = NULL;
                 return 1;
               }
-            if (dest.byte + len + 2 >= dest.size)
+            if (dest.byte + len + 14 >= dest.size)
               bit_chain_alloc (&dest);
             if (l + len > 255)
               {
@@ -1115,6 +1089,8 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 LOG_TRACE ("Split overlong SAT line\n");
                 l = 0;
               }
+            if (c == 9)
+              SAB_STRLEN (len);
             LOG_TRACE ("%.*s%s", (int)len, &src.chain[src.byte], " ");
             bit_write_TF (&dest, &src.chain[src.byte], len);
             src.byte += len;
@@ -1124,21 +1100,27 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
           }
         case 10: // 0 byte TRUE
           {
-            const char *s = SAT_boolean (act_record, 1);
+            const char *s = SAT_boolean (act_record[depth], argc[depth]++, 1);
             SAB_TV (s);
           }
           break;
         case 11: // 0 byte FALSE
           {
-            const char *s = SAT_boolean (act_record, 0);
+            const char *s = SAT_boolean (act_record[depth], argc[depth]++, 0);
             SAB_TV (s);
           }
           break;
         case 15: // 0 byte subtype start
           SAB_TF ("{");
+          if (depth < 7)
+            depth++;
+          act_record[depth][0] = '\0';
+          argc[depth] = 0;
           break;
         case 16: // 1 byte subtype end
           SAB_TF ("}");
+          if (depth)
+            depth--;
           LOG_HANDLE ("[%c] ", src.chain[src.byte]);
           // src.byte++;
           break;
@@ -1173,23 +1155,36 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
             LOG_TRACE ("%" PRId16 " ", ll);
           }
           break;
-        case 4:  // long constant
         case 21: // enum value. See GH jmplonka/InventorLoader:Acis.py
+          {
+            const char *s = SAT_enum (act_record[depth], argc[depth]++,
+                                      bit_read_RL (&src));
+            if (s)
+              {
+                SAB_TV (s);
+                break;
+              }
+            src.byte -= 4;
+          }
+          // fallthru
+        case 4: // long constant
           {
             int s;
             BITCODE_RLd ll = (BITCODE_RLd)bit_read_RL (&src);
             if (dest.byte + 16 >= dest.size)
               bit_chain_alloc (&dest);
-            s = sprintf ((char *)&dest.chain[dest.byte], "$%" PRId32 " ", ll);
+            s = sprintf ((char *)&dest.chain[dest.byte], "%" PRId32 " ", ll);
             dest.byte += s;
             l += s;
-            LOG_TRACE ("$%" PRId32 " ", ll);
+            LOG_TRACE ("%" PRId32 " ", ll);
           }
           break;
         case 5: // float constant
           {
             int s;
-            float f = bit_read_RL (&src);
+            float f;
+            const BITCODE_RL rl = bit_read_RL (&src);
+            memcpy (&f, &rl, sizeof (f));
             if (dest.byte + 16 >= dest.size)
               bit_chain_alloc (&dest);
             if (l + 16 > 255)
@@ -1225,13 +1220,13 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
         case 19: // 3x double-float position
         case 20: // 3x double-float vector
           SAB_RD1 ();
+          // fallthru
+        case 22: // 2x double-float U-V-vector
           SAB_RD1 ();
           // fallthru
         case 6: // 8 byte double-float, e.g. in the 2nd header line
           SAB_RD1 ();
           break;
-        // case 22:  // U-V-Vector
-        //   break;
         case 23: // int64
           {
             int s;
@@ -1246,7 +1241,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
                 l = 0;
               }
             s = snprintf ((char *)&dest.chain[dest.byte],
-                          dest.size - dest.byte, "$%" PRId64 " ", i64);
+                          dest.size - dest.byte, "%" PRId64 " ", i64);
             if (dest.size - dest.byte == (long unsigned)s)
               {
                 LOG_WARN ("Buffer overflow in dwg_convert_SAB_to_SAT1");
@@ -1255,7 +1250,7 @@ dwg_convert_SAB_to_SAT1 (Dwg_Entity_3DSOLID *restrict _obj)
               }
             dest.byte += s;
             l += s;
-            LOG_TRACE ("$%" PRId64 " ", i64);
+            LOG_TRACE ("%" PRId64 " ", i64);
           }
           break;
         default:
