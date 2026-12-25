@@ -671,6 +671,28 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
     fi
 fi
 
+# GH #1753: each of the 58 r2013+ VISUALSTYLE properties has its 176
+log="visualstyle_2018.dxf.log"
+rm "./$log" 2>/dev/null
+if [ -x "./dwg2dxf${EXEEXT}" ]; then
+    $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 -o visualstyle_2018.dxf \
+        "$DATADIR/example_2018.dwg" 2>/dev/null >/dev/null
+    got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+        code == 0 { if (t == "VISUALSTYLE" && n != 58) bad++
+                    if (t == "VISUALSTYLE") all++
+                    t = $0; n = 0 }
+        code == 176 { n++ } END { print all + 0, bad + 0 }' visualstyle_2018.dxf)"
+    rm -f ./visualstyle_2018.dxf
+    if [ "$got" = "24 0" ]
+    then
+        echo example_2018.dwg visualstyle ok
+    else
+        echo example_2018.dwg visualstyle fail: "$got"
+        i=$((i+1))
+        echo "got=$got" >"$log"
+    fi
+fi
+
 # GH #223: the r2007+ DIMSTYLE fields of a r2018 drawing as ACAD_DSTYLE_* EED
 # in a r2000 DWG and DXF, as ODA writes them, and back to the fields in r2018
 log="dimstyle_vars.dxf.log"
