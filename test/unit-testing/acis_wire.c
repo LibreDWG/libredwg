@@ -419,6 +419,27 @@ test_tessellate (Dwg_Object_BLOCK_HEADER *hdr)
   }
 }
 
+/* The points of an edge are limited, with any parameter range */
+static void
+test_edge_range (void)
+{
+  static const char edge[] = "edge $-1 $25 0 $25 4.2e8 $8 $26 forward #\n";
+  char sat[sizeof (profile_sat) + sizeof (edge)];
+  const char *full = strstr (profile_sat, "edge $-1 $25 $25");
+  Acis_Model m;
+  BITCODE_3BD *pts = NULL;
+  unsigned n = 0;
+  snprintf (sat, sizeof (sat), "%.*s%s%s", (int)(full - profile_sat),
+            profile_sat, edge, strchr (full, '\n') + 1);
+  if (!acis_model_read (&m, (unsigned char *)sat, strlen (sat))
+      && !acis_edge_points (&m, 16, 64, &pts, &n) && n == 65)
+    ok ("edge with a huge range");
+  else
+    fail ("edge with a huge range: %u points", n);
+  free (pts);
+  acis_model_free (&m);
+}
+
 /* The SAB of a sphere with each magic converts to SAT, and has the same
    wireframe */
 static void
@@ -554,6 +575,7 @@ main (int argc, char *argv[])
 
   test_sab (dwg, hdr);
   test_tessellate (hdr);
+  test_edge_range ();
   test_old_asm ();
 
   // DXF import: the DXF has no wires, they are generated
