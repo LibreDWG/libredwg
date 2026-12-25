@@ -1175,6 +1175,15 @@ bit_TV_to_utf8_tests (void)
     fail ("bit_TV_to_utf8 %s CP_ANSI_1255 (len=%" PRIuSIZE ")", p, strlen (p));
   free (p);
 
+  // neither an undefined pair, an undefined lead byte before a space, nor a
+  // lone lead byte at the end truncate the text
+  p = bit_TV_to_utf8 ("a\x81\xadz\x85 z\x82", CP_ANSI_932);
+  if (strEQc (p, "a\xef\xbf\xbdz\xef\xbf\xbd z\xc2\x82"))
+    ok ("bit_TV_to_utf8_tests CP_ANSI_932 undefined");
+  else
+    fail ("bit_TV_to_utf8 %s CP_ANSI_932 (len=%" PRIuSIZE ")", p, strlen (p));
+  free (p);
+
   p = bit_TV_to_utf8 ("\x83\x82\x83\x6d", CP_ANSI_932);
   // echo "モノ" | od -t x1
   if (strEQc (p, "モノ") || strEQc (p, "\xe3\x83\xa2\xe3\x83\x8e"))

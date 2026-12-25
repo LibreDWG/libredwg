@@ -3347,9 +3347,17 @@ bit_TV_to_utf8_codepage (const char *restrict src, const BITCODE_RS codepage)
       tmp++;
       if (is_asian_cp) // has exceptions even below 0x80
         {
-          if (dwg_codepage_is_twobyte ((Dwg_Codepage)codepage, c))
-            c = c << 8 | *tmp++;
-          wc = dwg_codepage_uwc ((Dwg_Codepage)codepage, c);
+          if (dwg_codepage_is_twobyte ((Dwg_Codepage)codepage, c) && *tmp)
+            {
+              wc = dwg_codepage_uwc ((Dwg_Codepage)codepage, c << 8 | *tmp);
+              // an ASCII byte after an invalid lead byte is its own character
+              if (wc || *tmp >= 0x80)
+                tmp++;
+              if (!wc)
+                wc = 0xFFFD;
+            }
+          else if (!(wc = dwg_codepage_uwc ((Dwg_Codepage)codepage, c)))
+            wc = c; // undefined, kept as below
           c = wc;
           // printf("wc: %u\n", (unsigned)wc);
           if (c < 0x80) // stayed below
