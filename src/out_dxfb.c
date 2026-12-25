@@ -1499,7 +1499,8 @@ dxfb_write_xdata (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
 }
 
 #undef DXF_3DSOLID
-#define DXF_3DSOLID dxfb_3dsolid (dat, obj, (Dwg_Entity_3DSOLID *)_obj);
+#define DXF_3DSOLID                                                           \
+  error |= dxfb_3dsolid (dat, obj, (Dwg_Entity_3DSOLID *)_obj);
 
 // r13+ converts STANDARD to Standard, BYLAYER to ByLayer, BYBLOCK to ByBlock
 static void
@@ -1775,7 +1776,6 @@ static int
 dxfb_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
               Dwg_Entity_3DSOLID *restrict _obj)
 {
-  BITCODE_BL i;
   int error = 0;
 
   if (dwg_obj_get_sab (obj, NULL, NULL))
@@ -1801,37 +1801,19 @@ dxfb_3dsolid (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
       FIELD_BS (version, 70);
       if (FIELD_VALUE (version) == 1)
         {
-          for (i = 0; i < FIELD_VALUE (num_blocks); i++)
+          char *sat = dxf_sat_blocks (_obj);
+          if (!sat)
+            return error | DWG_ERR_OUTOFMEM;
+          for (char *s = sat, *n; *s; s = *n ? n + 1 : n)
             {
-              char *s = FIELD_VALUE (encr_sat_data[i]);
-              // the block is a string, an imported size may be larger
-              int len = s && _obj->block_size
-                            ? (int)strnlen (s, FIELD_VALUE (block_size[i]))
-                            : 0;
-              while (len > 0)
-                {
-                  char *n = strchr (s, '\n');
-                  int l = len > 255 ? 255 : len;
-                  if (n && ((long)(n - s) < (long)len))
-                    {
-                      l = n - s;
-                    }
-                  if (l)
-                    {
-                      GROUP (1);
-                      fwrite (s, 1, l, dat->fh);
-                      fprintf (dat->fh, "%c", '\0');
-                      l++;
-                      len -= l;
-                      s += l;
-                    }
-                  else
-                    {
-                      len--;
-                      s++;
-                    }
-                }
+              n = s + strcspn (s, "\n");
+              if (n == s)
+                continue;
+              GROUP (1);
+              fwrite (s, 1, n - s, dat->fh);
+              fputc ('\0', dat->fh);
             }
+          free (sat);
           // LOG_TRACE("acis_data [1]:\n%s\n", FIELD_VALUE (acis_data));
         }
       else // if (FIELD_VALUE(version)==2)
