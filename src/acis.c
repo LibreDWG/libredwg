@@ -3210,9 +3210,12 @@ acis_edge_points (const Acis_Model *m, unsigned edge, unsigned segments,
             }
         }
       is_full = e.v0 == e.v1 && fabs (fabs (a1 - a0) - TWO_PI) < 1e-3;
-      n = is_full ? segments
-                  : (unsigned)fmax (
-                        4.0, round (segments * fabs (a1 - a0) / TWO_PI));
+      // an invalid range may be longer than the full ellipse
+      n = is_full
+              ? segments
+              : (unsigned)fmax (
+                    4.0,
+                    round (segments * fmin (1.0, fabs (a1 - a0) / TWO_PI)));
       if (pts_alloc (pts, n + 1))
         return 1;
       for (unsigned i = 0; i <= n; i++)
@@ -3275,7 +3278,9 @@ acis_edge_points (const Acis_Model *m, unsigned edge, unsigned segments,
         }
       else
         {
-          const double frac = fabs (t1 - t0) / fmax (1e-9, c.umax - c.umin);
+          // an invalid range is longer than the curve
+          const double frac
+              = fmin (1.0, fabs (t1 - t0) / fmax (1e-9, c.umax - c.umin));
           const unsigned base = (unsigned)fmax (
               8.0, fmin ((double)segments, c.num_distinct * 4.0));
           n = (unsigned)fmax (6.0, round (base * fmax (0.35, frac)));
