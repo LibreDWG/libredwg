@@ -83,7 +83,7 @@ DWG_OBJECT (GEODATA)
   FIELD_T (observation_to_tag, 306);
   FIELD_T (observation_coverage_tag, 307);
   FIELD_BL (num_geomesh_pts, 93);
-  VALUEOUTOFBOUNDS (num_geomesh_pts, 50000)
+  COUNTOUTOFBOUNDS (num_geomesh_pts, 256, dat)
   REPEAT_N (FIELD_VALUE (num_geomesh_pts), geomesh_pts, Dwg_GEODATA_meshpt)
   REPEAT_BLOCK
 #ifdef IS_DXF
@@ -103,7 +103,7 @@ DWG_OBJECT (GEODATA)
   END_REPEAT_BLOCK
   END_REPEAT (geomesh_pts);
   FIELD_BL (num_geomesh_faces, 96);
-  VALUEOUTOFBOUNDS (num_geomesh_faces, 50000)
+  COUNTOUTOFBOUNDS (num_geomesh_faces, 6, dat)
   REPEAT_N (FIELD_VALUE (num_geomesh_faces), geomesh_faces, Dwg_GEODATA_meshface)
   REPEAT_BLOCK
       SUB_FIELD_BL (geomesh_faces[rcount1],face1, 97);
@@ -193,7 +193,7 @@ DWG_OBJECT (SPATIAL_FILTER)
   SUBCLASS (AcDbFilter)
   SUBCLASS (AcDbSpatialFilter)
   FIELD_BS (num_clip_verts, 70);
-  VALUEOUTOFBOUNDS (num_clip_verts, 10000)
+  COUNTOUTOFBOUNDS (num_clip_verts, 128, dat)
   FIELD_2RD_VECTOR (clip_verts, num_clip_verts, 10);
   FIELD_3BD (extrusion, 210);
   FIELD_3BD (origin, 11);
@@ -676,9 +676,9 @@ DWG_ENTITY (TABLE)
     FIELD_BS (flag_for_table_value, 90);
     FIELD_3BD (horiz_direction, 11);
     FIELD_BL (num_cols, 92);
-    VALUEOUTOFBOUNDS (num_cols, 5000)
+    COUNTOUTOFBOUNDS (num_cols, 2, dat)
     FIELD_BL (num_rows, 91);
-    VALUEOUTOFBOUNDS (num_rows, 5000)
+    COUNTOUTOFBOUNDS (num_rows, 2, dat)
     FIELD_VECTOR (col_widths, BD, num_cols, 142);
     FIELD_VECTOR (row_heights, BD, num_rows, 141);
     // Only the decoder derives the count. All other backends walk the cells
@@ -1277,22 +1277,10 @@ DWG_OBJECT (TABLEGEOMETRY)
   HANDLE_UNKNOWN_BITS;
   SUBCLASS (AcDbTableGeometry)
   FIELD_BL (numrows, 90);
-  VALUEOUTOFBOUNDS (numrows, 5000)
   FIELD_BL (numcols, 91);
-  VALUEOUTOFBOUNDS (numcols, 5000)
   FIELD_BL (num_cells, 92);
-  VALUEOUTOFBOUNDS (num_cells, 10000)
-  DECODER
-  {
-    // 2 BL and 2 BD each, at least 8 bits: empty cells have only 8 bits
-    if ((int64_t)FIELD_VALUE (num_cells) * 8 > AVAIL_BITS (dat))
-      {
-        LOG_ERROR ("Invalid %s.cells x " FORMAT_BL, obj->name,
-                   FIELD_VALUE (num_cells));
-        FIELD_VALUE (num_cells) = 0;
-        return DWG_ERR_VALUEOUTOFBOUNDS;
-      }
-  }
+  // 2 BL and 2 BD each, at least 8 bits: empty cells have only 8 bits
+  COUNTOUTOFBOUNDS (num_cells, 8, dat)
   REPEAT_C (num_cells, cells, Dwg_TABLEGEOMETRY_Cell)
   REPEAT_BLOCK
       #define cell cells[rcount1]
@@ -1301,7 +1289,7 @@ DWG_OBJECT (TABLEGEOMETRY)
       SUB_FIELD_BD (cell,height_w_gap, 41);
       SUB_FIELD_HANDLE (cell,tablegeometry, 4, 330);
       SUB_FIELD_BL (cell,num_geometry, 94);
-      VALUEOUTOFBOUNDS (cell.num_geometry, 10000)
+      COUNTOUTOFBOUNDS (cell.num_geometry, 22, dat)
       REPEAT2 (cell.num_geometry, cell.geometry, Dwg_CellContentGeometry)
       REPEAT_BLOCK
           #define geom cell.geometry[rcount2]
@@ -1374,7 +1362,6 @@ DWG_OBJECT (XRECORD)
         }
       FIELD_VALUE (num_objid_handles) = vcount;
     }
-  VALUEOUTOFBOUNDS (num_objid_handles, 10000)
 #ifndef IS_FREE
   FIELD_TRACE (num_objid_handles, BL);
 #endif
@@ -1867,7 +1854,7 @@ DWG_ENTITY (WIPEOUT)
     FIELD_VALUE (num_clip_verts) = 2;
   else
     FIELD_BL (num_clip_verts, 91);
-  VALUEOUTOFBOUNDS (num_clip_verts, 5000)
+  COUNTOUTOFBOUNDS (num_clip_verts, 128, dat)
   FIELD_2RD_VECTOR (clip_verts, num_clip_verts, 14);
   DXF { SINCE (R_2010b) { // is_inverted
     FIELD_B (clip_mode, 290);
@@ -1922,7 +1909,7 @@ DWG_OBJECT_END
   FIELD_RCd (contrast, 281); /* 20-100. def: 100. DXF optional */       \
   FIELD_RCd (fade, 282);     /* 0-80. DXF opt */                        \
   FIELD_BL (num_clip_verts, 0);                                         \
-  VALUEOUTOFBOUNDS (num_clip_verts, 5000)                               \
+  COUNTOUTOFBOUNDS (num_clip_verts, 128, dat)                           \
     FIELD_2RD_VECTOR (clip_verts, num_clip_verts, 11);                  \
   if (FIELD_VALUE (flag) & 16)                                          \
     {                                                                   \
