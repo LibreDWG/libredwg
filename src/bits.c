@@ -3215,30 +3215,30 @@ bit_utf8_to_TV (char *restrict dest, const unsigned char *restrict src,
 static char *
 bit_is_U_expand (const char *p)
 {
-  char *s;
-  if (!p || strlen (p) < 7)
-    return NULL;
-
-  s = (char *)strstr (p, "\\U+");
-  if (s && ishex (s[3]) && ishex (s[4]) && ishex (s[5]) && ishex (s[6]))
-    return s;
-  else
-    return NULL;
+  char *s = (char *)p;
+  // skip any \U+ without its 4 hex digits
+  while (s && (s = strstr (s, "\\U+")))
+    {
+      if (ishex (s[3]) && ishex (s[4]) && ishex (s[5]) && ishex (s[6]))
+        return s;
+      s += 3;
+    }
+  return NULL;
 }
 
 static char *
 bit_is_M_expand (const char *p)
 {
-  char *s;
-  if (!p || strlen (p) < 8)
-    return NULL;
-
-  s = (char *)strstr (p, "\\M+");
-  if (s && s[3] >= '1' && s[3] <= '5' && ishex (s[4]) && ishex (s[5])
-      && ishex (s[6]) && ishex (s[7]))
-    return s;
-  else
-    return NULL;
+  char *s = (char *)p;
+  // skip any \M+ without its codepage and 4 hex digits
+  while (s && (s = strstr (s, "\\M+")))
+    {
+      if (s[3] >= '1' && s[3] <= '5' && ishex (s[4]) && ishex (s[5])
+          && ishex (s[6]) && ishex (s[7]))
+        return s;
+      s += 3;
+    }
+  return NULL;
 }
 
 /* src is expanded (ie really shrinked) internally.
