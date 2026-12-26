@@ -131,12 +131,14 @@ jobs:
         CCACHE_MAXSIZE: 1G
       run: |
         make regen-dynapi
+        # -j2: with -j4 the big spec users compile at once, and the runner
+        # runs out of memory and is shut down, when ccache has no hits.
         # the full check in distcheck timed out. Only a release tag runs all.
         # A timeout only fails for a release tag, which needs the tarballs.
         case "$GITHUB_REF" in
-          refs/tags/*) make -j$(nproc) distcheck ;;
+          refs/tags/*) make -j2 distcheck ;;
           *) rc=0
-             timeout 150m make -j$(nproc) distcheck \
+             timeout 150m make -j2 distcheck \
                DISTCHECK_CONFIGURE_FLAGS=--enable-check-less || rc=$?
              if [ $rc -eq 124 ]; then
                echo "::warning::make distcheck timed out after 150 min"
