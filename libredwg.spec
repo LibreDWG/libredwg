@@ -135,6 +135,7 @@ fi
 %{_bindir}/dwgrewrite
 %{_bindir}/dwgwrite
 %{_bindir}/dxf2dwg
+%{_bindir}/dxfread
 %{_bindir}/dxfwrite
 %{_libdir}/libredwg.so.0
 %{_libdir}/libredwg.so.0.0.15
@@ -151,6 +152,7 @@ fi
 %{_mandir}/man1/dwgrewrite.1.gz
 %{_mandir}/man1/dwgwrite.1.gz
 %{_mandir}/man1/dxf2dwg.1.gz
+%{_mandir}/man1/dxfread.1.gz
 %{_mandir}/man1/dxfwrite.1.gz
 %{_mandir}/man5/dwgadd.5.gz
 %{_infodir}/LibreDWG.info*
