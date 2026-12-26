@@ -216,6 +216,8 @@ jobs:
       with:
         fetch-depth: 1
         submodules: recursive
+    - name: Verify actions lockfile
+      uses: github/gh-actions-lock@verify/v0.5.1
     - uses: hendrikmuhs/ccache-action@v1.2.26
       with:
         create-symlink: true

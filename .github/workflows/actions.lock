@@ -14,6 +14,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
+        - 'github/gh-actions-lock@verify/v0.5.1'
         - 'hendrikmuhs/ccache-action@v1.2.26'
         - 'ilammy/msvc-dev-cmd@v1.13.0'
         - 'msys2/setup-msys2@v2.34.0'
@@ -23,6 +24,7 @@ workflows:
         - 'actions/setup-python@v7.1.0'
         - 'hendrikmuhs/ccache-action@v1.2.26'
         - 'pyvista/setup-headless-display-action@v5.2.0'
+    '.github/workflows/rerun-macos.yml': []
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -49,6 +51,11 @@ dependencies:
         commit: 'sha1-1bd86f2fdb4b86187fa4059f16f31a3202acc9ea'
         owner_id: 9919
         repo_id: 259445878
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'google/oss-fuzz@fc414cad2ab6f5d2fedeb83169c6a85ca285a8c4':
         ref: 'master'
         commit: 'sha1-fc414cad2ab6f5d2fedeb83169c6a85ca285a8c4'
