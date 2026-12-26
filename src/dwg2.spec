@@ -2633,6 +2633,10 @@ DWG_OBJECT (VISUALSTYLE)
       FIELD_BD (bd_prop39, 40);               FIELD_BS (bd_prop39_int, 176);
     }
   }
+  // out_dxf may have set it from the roundtrip XRECORD of an earlier DWG
+#ifdef IS_FREE
+  FREE_IF (_obj->strokes);
+#endif
   START_OBJECT_HANDLE_STREAM;
 DWG_OBJECT_END
 

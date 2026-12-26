@@ -972,7 +972,8 @@ dxfb_convert_TU (const Bit_Chain *restrict dat, const BITCODE_TU wstr)
 
 #define _XDICOBJHANDLE(code)                                                  \
   if (dat->version >= R_13b1 && obj->tio.object->xdicobjhandle                \
-      && obj->tio.object->xdicobjhandle->absolute_ref)                        \
+      && obj->tio.object->xdicobjhandle->absolute_ref                         \
+      && !dxf_skipped (obj->tio.object->xdicobjhandle->absolute_ref))         \
     {                                                                         \
       VALUE_TEXT ("{ACAD_XDICTIONARY", 102);                                  \
       VALUE_HANDLE (obj->tio.object->xdicobjhandle, xdicobjhandle, code,      \
@@ -3353,7 +3354,7 @@ dwg_write_dxfb (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   error = upgrade_REPEAT (dwg, dat, &repeat_blocks);
   if (error)
     return error;
-  dxf_upgrade_MLATT (dat, dwg);
+  dxf_upgrade_roundtrip (dat, dwg);
   // the pre-R13 output walks BLOCK_HEADER.entities, and has no LWPOLYLINE
   // and MTEXT
   preR13_skipped = 0;

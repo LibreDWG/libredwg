@@ -36,9 +36,10 @@ const char *dxf_codepage (BITCODE_RS code, Dwg_Data *dwg) RETURNS_NONNULL;
 int dxf_is_sorted_INSERT (const Dwg_Object *restrict obj);
 int dxf_is_sorted_POLYLINE (const Dwg_Object *restrict obj);
 int dxf_validate_DICTIONARY (Dwg_Object *obj);
-/* The objects not written, as the parts of a multi-line attribute */
+/* The objects not written, as the parts of a multi-line attribute or the
+   roundtrip XRECORD of a VISUALSTYLE */
 bool dxf_skipped (const BITCODE_RLL absref);
-void dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg);
+void dxf_upgrade_roundtrip (Bit_Chain *restrict dat, Dwg_Data *restrict dwg);
 void dxf_skip_free (void);
 /* The blocks of a SAT v1 as one string, to be freed */
 char *dxf_sat_blocks (const Dwg_Entity_3DSOLID *restrict _obj) __nonnull_all;

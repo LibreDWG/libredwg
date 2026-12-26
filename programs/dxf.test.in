@@ -699,6 +699,32 @@ if [ -x "./dwg2dxf${EXEEXT}" ]; then
     fi
 fi
 
+# GH #1753: the r2013+ VISUALSTYLE properties of a r2007 or r2010 drawing
+# from its ACAD_XREC_ROUNDTRIP XRECORD, which is not written then
+if [ -x "./dwg2dxf${EXEEXT}" ]; then
+    for f in 2007/block_acad2027 2010/Point; do
+        b="visualstyle_$(basename "$f")"
+        log="$b.dxf.log"
+        rm "./$log" 2>/dev/null
+        $TESTPROG "./dwg2dxf${EXEEXT}" -y -v0 --as r2018 -o "$b.dxf" \
+            "$DATADIR/$f.dwg" 2>/dev/null >/dev/null
+        got="$(LC_ALL=C awk '{ code = $0 + 0; getline; sub(/\r$/, "") }
+            code == 0 { t = $0; if (t == "VISUALSTYLE") all++ }
+            code == 1 && t == "VISUALSTYLE" && $0 == "strokes_ogs.tif" { s++ }
+            code == 102 && $0 ~ /^RTVSPost2010Prop/ { rt++ }
+            END { print all + 0, s + 0, rt + 0 }' "$b.dxf")"
+        rm -f "./$b.dxf"
+        if [ "$got" = "24 24 0" ]
+        then
+            echo "$f.dwg" visualstyle upgrade ok
+        else
+            echo "$f.dwg" visualstyle upgrade fail: "$got"
+            i=$((i+1))
+            echo "got=$got" >"$log"
+        fi
+    done
+fi
+
 # GH #223: the r2007+ DIMSTYLE fields of a r2018 drawing as ACAD_DSTYLE_* EED
 # in a r2000 DWG and DXF, as ODA writes them, and back to the fields in r2018
 log="dimstyle_vars.dxf.log"

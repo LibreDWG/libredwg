@@ -25,6 +25,7 @@
 */
 
 #include "config.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -57,7 +58,8 @@ static BITCODE_BL rcount1, rcount2;
 /* the entities skipped, which a pre-R13 DXF does not have */
 static unsigned preR13_skipped;
 /* The sorted handles of the objects not written to this DXF, as the line
-   entities and XRECORDs of a multi-line attribute, see dxf_upgrade_MLATT. */
+   entities and XRECORDs of a multi-line attribute, see dxf_upgrade_roundtrip.
+ */
 static BITCODE_RLL *dxf_skip;
 static unsigned dxf_num_skip;
 static int
@@ -1019,7 +1021,8 @@ dxf_print_rd (Bit_Chain *dat, BITCODE_RD value, int dxf)
 
 #define _XDICOBJHANDLE(code)                                                  \
   if (dat->version >= R_13b1 && obj->tio.object->xdicobjhandle                \
-      && obj->tio.object->xdicobjhandle->absolute_ref)                        \
+      && obj->tio.object->xdicobjhandle->absolute_ref                         \
+      && !dxf_skipped (obj->tio.object->xdicobjhandle->absolute_ref))         \
     {                                                                         \
       fprintf (dat->fh, "102\r\n{ACAD_XDICTIONARY\r\n");                      \
       VALUE_HANDLE (obj->tio.object->xdicobjhandle, xdicobjhandle, code,      \
@@ -4693,6 +4696,257 @@ dxf_resbuf_append_T (const Dwg_Data *restrict dwg, BITCODE_T s,
 UPGRADE_MLATT (ATTRIB, text_value)
 UPGRADE_MLATT (ATTDEF, default_value)
 
+/* The r2013+ properties of a VISUALSTYLE. Saved to r2007 or r2010 AutoCAD
+   keeps them in the XRECORD ACAD_XREC_ROUNDTRIP of its extension dictionary,
+   as pairs of a 102 name and the value: RTVSPost2010Prop<N> with the value
+   (a color as <N>ColorIndex and <N>ColorRGB), and RTVSPost2010PropOp<N>
+   with its 176 flag. <N> is the property number, 28 - 57. r2007 has also
+   RTVSPropertyOp<N> for the flags of the properties from 0 on, which got
+   into the DWG only with r2010. For a r2013+ DXF take them from there as
+   ODA does, and skip the XRECORD, and the dictionary when it has nothing
+   else (GH #1753). */
+#    define VS_OFF(f) (unsigned)offsetof (Dwg_Object_VISUALSTYLE, f)
+#    define VS_PROP(type, f)                                                      \
+  {                                                                           \
+    type, VS_OFF (f), VS_OFF (f##_int)                                        \
+  }
+// the flags of the properties 0 - 27
+static const unsigned vs_int_off[] = { VS_OFF (face_lighting_model_int),
+                                       VS_OFF (face_lighting_quality_int),
+                                       VS_OFF (face_color_mode_int),
+                                       VS_OFF (face_modifier_int),
+                                       VS_OFF (face_opacity_int),
+                                       VS_OFF (face_specular_int),
+                                       VS_OFF (face_mono_color_int),
+                                       VS_OFF (edge_model_int),
+                                       VS_OFF (edge_style_int),
+                                       VS_OFF (edge_intersection_color_int),
+                                       VS_OFF (edge_obscured_color_int),
+                                       VS_OFF (edge_obscured_ltype_int),
+                                       VS_OFF (edge_intersection_ltype_int),
+                                       VS_OFF (edge_crease_angle_int),
+                                       VS_OFF (edge_modifier_int),
+                                       VS_OFF (edge_color_int),
+                                       VS_OFF (edge_opacity_int),
+                                       VS_OFF (edge_width_int),
+                                       VS_OFF (edge_overhang_int),
+                                       VS_OFF (edge_jitter_int),
+                                       VS_OFF (edge_silhouette_color_int),
+                                       VS_OFF (edge_silhouette_width_int),
+                                       VS_OFF (edge_halo_gap_int),
+                                       VS_OFF (edge_isolines_int),
+                                       VS_OFF (edge_do_hide_precision_int),
+                                       VS_OFF (display_settings_int),
+                                       VS_OFF (display_brightness_int),
+                                       VS_OFF (display_shadow_type_int) };
+// the properties 28 - 57. B, BL, BD, CMC or T
+static const struct
+{
+  char type;
+  unsigned off, int_off;
+} vs_props[] = { VS_PROP ('b', b_prop1c),  VS_PROP ('b', b_prop1d),
+                 VS_PROP ('b', b_prop1e),  VS_PROP ('b', b_prop1f),
+                 VS_PROP ('b', b_prop20),  VS_PROP ('b', b_prop21),
+                 VS_PROP ('b', b_prop22),  VS_PROP ('b', b_prop23),
+                 VS_PROP ('b', b_prop24),  VS_PROP ('l', bl_prop25),
+                 VS_PROP ('d', bd_prop26), VS_PROP ('d', bd_prop27),
+                 VS_PROP ('l', bl_prop28), VS_PROP ('c', c_prop29),
+                 VS_PROP ('l', bl_prop2a), VS_PROP ('l', bl_prop2b),
+                 VS_PROP ('c', c_prop2c),  VS_PROP ('b', b_prop2d),
+                 VS_PROP ('l', bl_prop2e), VS_PROP ('l', bl_prop2f),
+                 VS_PROP ('l', bl_prop30), VS_PROP ('b', b_prop31),
+                 VS_PROP ('l', bl_prop32), VS_PROP ('c', c_prop33),
+                 VS_PROP ('d', bd_prop34), VS_PROP ('l', edge_wiggle),
+                 VS_PROP ('t', strokes),   VS_PROP ('b', b_prop37),
+                 VS_PROP ('d', bd_prop38), VS_PROP ('d', bd_prop39) };
+#    define VS_FIRST_PROP 28U
+#    define VS_NUM_PROPS (VS_FIRST_PROP + (unsigned)ARRAY_SIZE (vs_props))
+
+/* The ASCII name of a 102 group into dest, false when it does not fit. */
+static bool
+dxf_resbuf_name (const Dwg_Resbuf *restrict rb, char *restrict dest,
+                 const size_t size)
+{
+  size_t i;
+  if (!rb->value.str.u.data)
+    return false;
+  for (i = 0; i < size && i < rb->value.str.size; i++)
+    {
+      const unsigned c = rb->value.str.is_tu
+                             ? (unsigned)rb->value.str.u.wdata[i]
+                             : (unsigned char)rb->value.str.u.data[i];
+      if (!c)
+        break;
+      if (c > 127)
+        return false;
+      dest[i] = (char)c;
+    }
+  if (i >= size)
+    return false;
+  dest[i] = '\0';
+  return true;
+}
+
+/* The integer value of rb by its group code, false with any other type. */
+static bool
+dxf_resbuf_int (const Dwg_Resbuf *restrict rb, BITCODE_BLd *restrict valp)
+{
+  switch (dwg_resbuf_value_type (rb->type))
+    {
+    case DWG_VT_BOOL:
+    case DWG_VT_INT8:
+      *valp = rb->value.i8;
+      return true;
+    case DWG_VT_INT16:
+      *valp = rb->value.i16;
+      return true;
+    case DWG_VT_INT32:
+      *valp = rb->value.i32;
+      return true;
+    default:
+      return false;
+    }
+}
+
+static void
+dxf_upgrade_VISUALSTYLE (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
+{
+  Dwg_Object_VISUALSTYLE *_obj = obj->tio.object->tio.VISUALSTYLE;
+  const BITCODE_H xdic = obj->tio.object->xdicobjhandle;
+  Dwg_Object *dict, *xrec;
+  BITCODE_H roundtrip;
+  const Dwg_Resbuf *rb;
+  char *base;
+  unsigned num = 0;
+
+  if (!_obj || !xdic || !xdic->absolute_ref)
+    return;
+  dict = dwg_resolve_handle_silent (dwg, xdic->absolute_ref);
+  if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY
+      || !dict->tio.object->tio.DICTIONARY)
+    return;
+  roundtrip = dwg_find_dicthandle (dwg, xdic, "ACAD_XREC_ROUNDTRIP");
+  if (!roundtrip || !roundtrip->absolute_ref)
+    return;
+  xrec = dwg_resolve_handle_silent (dwg, roundtrip->absolute_ref);
+  if (!xrec || xrec->fixedtype != DWG_TYPE_XRECORD
+      || !xrec->tio.object->tio.XRECORD)
+    return;
+  base = (char *)_obj;
+  for (rb = xrec->tio.object->tio.XRECORD->xdata; rb && rb->nextrb;
+       rb = rb->nextrb)
+    {
+      const Dwg_Resbuf *val = rb->nextrb;
+      char name[40];
+      char *end;
+      const char *s;
+      bool is_op, is_post2010 = false;
+      unsigned long n;
+      BITCODE_BLd i = 0;
+
+      if (rb->type != 102 || val->type == 102
+          || !dxf_resbuf_name (rb, name, sizeof (name)))
+        continue;
+      if (!strncmp (name, "RTVSPost2010PropOp", 18))
+        {
+          s = &name[18];
+          is_op = true;
+          is_post2010 = true;
+        }
+      else if (!strncmp (name, "RTVSPost2010Prop", 16))
+        {
+          s = &name[16];
+          is_op = false;
+          is_post2010 = true;
+        }
+      else if (!strncmp (name, "RTVSPropertyOp", 14))
+        {
+          s = &name[14];
+          is_op = true;
+        }
+      else
+        continue;
+      if (*s < '0' || *s > '9')
+        continue;
+      n = strtoul (s, &end, 10);
+      if (n >= VS_NUM_PROPS || (is_post2010 && n < VS_FIRST_PROP))
+        continue;
+      if (is_op)
+        {
+          if (*end || !dxf_resbuf_int (val, &i))
+            continue;
+          *(BITCODE_BS *)(base
+                          + (n < VS_FIRST_PROP
+                                 ? vs_int_off[n]
+                                 : vs_props[n - VS_FIRST_PROP].int_off))
+              = (BITCODE_BS)i;
+          // the earlier flags are only missing in r2007
+          if (n >= VS_FIRST_PROP)
+            num++;
+          continue;
+        }
+      else
+        {
+          char *field = base + vs_props[n - VS_FIRST_PROP].off;
+          const char type = vs_props[n - VS_FIRST_PROP].type;
+          if (type == 'c')
+            {
+              Dwg_Color *color = (Dwg_Color *)field;
+              if (!dxf_resbuf_int (val, &i))
+                continue;
+              if (!strcmp (end, "ColorIndex"))
+                color->index = (BITCODE_BSd)i;
+              else if (!strcmp (end, "ColorRGB"))
+                {
+                  // 0xff000000 with ByLayer or ByBlock, else the plain rgb
+                  const BITCODE_BL rgb = (BITCODE_BL)i;
+                  if ((rgb >> 24) == 0xff && color->index == 256)
+                    color->rgb = 0xc0000000;
+                  else if ((rgb >> 24) == 0xff && color->index == 0)
+                    color->rgb = 0xc1000000;
+                  else
+                    color->rgb = 0xc2000000 | (rgb & 0xffffff);
+                  color->method = (Dwg_Color_Method)(color->rgb >> 24);
+                }
+              else
+                continue;
+            }
+          else if (*end)
+            continue;
+          else if (type == 't')
+            {
+              BITCODE_T str;
+              if (dwg_resbuf_value_type (val->type) != DWG_VT_STRING
+                  || !(str = dxf_resbuf_T (dwg, val)))
+                continue;
+              free (*(BITCODE_T *)field);
+              *(BITCODE_T *)field = str;
+            }
+          else if (type == 'd')
+            {
+              if (dwg_resbuf_value_type (val->type) != DWG_VT_REAL)
+                continue;
+              *(BITCODE_BD *)field = val->value.dbl;
+            }
+          else if (!dxf_resbuf_int (val, &i))
+            continue;
+          else if (type == 'b')
+            *(BITCODE_B *)field = i ? 1 : 0;
+          else
+            *(BITCODE_BL *)field = (BITCODE_BL)i;
+          num++;
+        }
+    }
+  if (!num)
+    return;
+  LOG_TRACE ("Upgrade the VISUALSTYLE " FORMAT_HV
+             " from ACAD_XREC_ROUNDTRIP\n",
+             obj->handle.value);
+  dxf_skip_add (roundtrip->absolute_ref);
+  if (dict->tio.object->tio.DICTIONARY->numitems == 1)
+    dxf_skip_add (xdic->absolute_ref);
+}
+
 void
 dxf_skip_free (void)
 {
@@ -4701,17 +4955,30 @@ dxf_skip_free (void)
   dxf_num_skip = 0;
 }
 
+/* Upgrades the objects which AutoCAD saved with their newer data in a
+   roundtrip XRECORD, when writing a DXF of that newer version. */
 void
-dxf_upgrade_MLATT (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
+dxf_upgrade_roundtrip (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
 {
+  const bool mlatt = dat->version >= R_2018 && dat->from_version < R_2018
+                     && dat->from_version >= R_2000;
+  const bool visualstyle = dat->version >= R_2013b
+                           && dat->from_version < R_2013b
+                           && dat->from_version >= R_2007;
   dxf_skip_free ();
-  if (dat->version < R_2018 || dat->from_version >= R_2018
-      || dat->from_version < R_2000)
+  if (!mlatt && !visualstyle)
     return;
   for (BITCODE_BL i = 0; i < dwg->num_objects; i++)
     {
       Dwg_Object *obj = &dwg->object[i];
-      if (obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
+      if (obj->supertype == DWG_SUPERTYPE_OBJECT)
+        {
+          if (visualstyle && obj->fixedtype == DWG_TYPE_VISUALSTYLE
+              && obj->tio.object)
+            dxf_upgrade_VISUALSTYLE (dwg, obj);
+          continue;
+        }
+      if (!mlatt || obj->supertype != DWG_SUPERTYPE_ENTITY || !obj->tio.entity)
         continue;
       if (obj->fixedtype == DWG_TYPE_ATTRIB)
         dxf_upgrade_MLATT_ATTRIB (dwg, obj);
@@ -4946,7 +5213,7 @@ dwg_write_dxf (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
   error = upgrade_REPEAT (dwg, dat, &repeat_blocks);
   if (error)
     return error;
-  dxf_upgrade_MLATT (dat, dwg);
+  dxf_upgrade_roundtrip (dat, dwg);
   // the pre-R13 output walks BLOCK_HEADER.entities, and has no LWPOLYLINE
   // and MTEXT
   preR13_skipped = 0;
