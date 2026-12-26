@@ -2518,11 +2518,15 @@ DWG_OBJECT (VISUALSTYLE)
 #endif
   }
   SINCE (R_2010b) {
-    if (!_obj->ext_lighting_model) {
-      DXF { _obj->ext_lighting_model = dat->version < R_2013 ? 2 : 3; }
-      ENCODER { _obj->ext_lighting_model = 2; }
+    // The DWG has always 2, the DXF 2 with r2010 and 3 since r2013
+    DXF { VALUE_BS (dat->version < R_2013 ? 2 : 3, 177); }
+    else {
+      ENCODER {
+        if (!_obj->ext_lighting_model || _obj->ext_lighting_model == 3)
+          _obj->ext_lighting_model = 2;
+      }
+      FIELD_BS (ext_lighting_model, 177);
     }
-    FIELD_BS (ext_lighting_model, 177);
     FIELD_B (internal_only, 291);
     if (!IF_IS_DXF || dat->version == R_2010 || dat->version == R_2010b) {
       FIELD_BL (face_lighting_model, 71);       FIELD_BS (face_lighting_model_int, 176);   /* 0 */

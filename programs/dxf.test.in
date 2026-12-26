@@ -677,7 +677,8 @@ if [ -x "./dxf2dwg${EXEEXT}" ]; then
     fi
 fi
 
-# GH #1753: each of the 58 r2013+ VISUALSTYLE properties has its 176
+# GH #1753: each of the 58 r2013+ VISUALSTYLE properties has its 176,
+# and 177 is 3 in a r2013+ DXF, with 2 in the DWG
 log="visualstyle_2018.dxf.log"
 rm "./$log" 2>/dev/null
 if [ -x "./dwg2dxf${EXEEXT}" ]; then
@@ -687,6 +688,7 @@ if [ -x "./dwg2dxf${EXEEXT}" ]; then
         code == 0 { if (t == "VISUALSTYLE" && n != 58) bad++
                     if (t == "VISUALSTYLE") all++
                     t = $0; n = 0 }
+        code == 177 && t == "VISUALSTYLE" && $0 + 0 != 3 { bad++ }
         code == 176 { n++ } END { print all + 0, bad + 0 }' visualstyle_2018.dxf)"
     rm -f ./visualstyle_2018.dxf
     if [ "$got" = "24 0" ]
