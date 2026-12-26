@@ -35,11 +35,27 @@ fi
 set -e
 autoreconf -f --install --symlink "$@" -I m4
 
-if command -v git >/dev/null
+# jsmn/jsmn.h: the submodule in a git checkout, else the one from the
+# tarball, else a system jsmn.h (offline distro builds), else download it.
+if test -e .git && command -v git >/dev/null
 then
     git submodule update --init --recursive
-else
-    curl https://raw.githubusercontent.com/zserge/jsmn/master/jsmn.h -o jsmn/jsmn.h
+elif ! test -f jsmn/jsmn.h
+then
+    mkdir -p jsmn
+    for d in ${JSMN_INCLUDEDIR:-/usr/include /usr/local/include}
+    do
+        if test -f "$d/jsmn.h"
+        then
+            ln -s "$d/jsmn.h" jsmn/jsmn.h
+            break
+        fi
+    done
+    if ! test -f jsmn/jsmn.h
+    then
+        curl -fL https://raw.githubusercontent.com/zserge/jsmn/master/jsmn.h \
+             -o jsmn/jsmn.h
+    fi
 fi
 
 # autogen.sh ends here
