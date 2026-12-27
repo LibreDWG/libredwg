@@ -52,7 +52,13 @@
 // In strict mode an object or array can't become a key
 // In strict mode primitives are: numbers and booleans
 #undef JSMN_STRICT
-#include "../jsmn/jsmn.h"
+#if defined(HAVE_JSMN_JSMN_H)
+#  include <jsmn/jsmn.h>
+#elif defined(HAVE_JSMN_H)
+#  include <jsmn.h>
+#else
+#  include "../jsmn/jsmn.h"
+#endif
 
 typedef struct jsmntokens
 {
@@ -88,9 +94,24 @@ json_uint_ptr (json_uint_t *restrict u, const uint32_t num, const size_t size)
   return &u->l;
 }
 
-// synced with enum jsmntype_t
-static const char *const t_typename[]
-    = { "UNDEFINED", "OBJECT", "ARRAY", "STRING", "PRIMITIVE" };
+/* by name: the jsmntype_t values differ between jsmn versions (1-4 or bits) */
+static const char *
+json_typename (const jsmntype_t type)
+{
+  switch (type)
+    {
+    case JSMN_OBJECT:
+      return "OBJECT";
+    case JSMN_ARRAY:
+      return "ARRAY";
+    case JSMN_STRING:
+      return "STRING";
+    case JSMN_PRIMITIVE:
+      return "PRIMITIVE";
+    default:
+      return "UNDEFINED";
+    }
+}
 
 /* the current version per spec block */
 static unsigned int cur_ver = 0;
@@ -373,9 +394,9 @@ json_advance_unknown (Bit_Chain *restrict dat, jsmntokens_t *restrict tokens,
       return DWG_ERR_INVALIDDWG;
     }
   if (!depth || ((dat->opts & DWG_OPTS_LOGLEVEL) >= 3))
-    LOG_TRACE ("Skip JSON %s %.*s at %u of %ld tokens\n", t_typename[t->type],
-               t->end - t->start, &dat->chain[t->start], tokens->index,
-               tokens->num_tokens);
+    LOG_TRACE ("Skip JSON %s %.*s at %u of %ld tokens\n",
+               json_typename (t->type), t->end - t->start,
+               &dat->chain[t->start], tokens->index, tokens->num_tokens);
   switch (t->type)
     {
     case JSMN_OBJECT:
@@ -1222,7 +1243,7 @@ json_FILEHEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -1338,7 +1359,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -1514,7 +1535,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       else
         {
           LOG_WARN ("Unhandled %s [%s] with %s", key, f->type,
-                    t_typename[t->type]);
+                    json_typename (t->type));
           tokens->index++;
           continue;
         }
@@ -1546,7 +1567,7 @@ json_CLASSES (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY || dwg->num_classes)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -1596,8 +1617,8 @@ json_CLASSES (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
         {
           LOG_ERROR (
               "Unexpected %s at %u of %ld tokens, expected %s OBJECT. %s:%d",
-              t_typename[t->type], tokens->index, tokens->num_tokens, section,
-              __FUNCTION__, __LINE__);
+              json_typename (t->type), tokens->index, tokens->num_tokens,
+              section, __FUNCTION__, __LINE__);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -2938,8 +2959,9 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
   const jsmntok_t *t = &tokens->tokens[tokens->index];
   int error = 0;
   bool is_self_array = false;
-  LOG_INSANE ("-search %s key %s: %s %.*s\n", name, key, t_typename[t->type],
-              t->end - t->start, &dat->chain[t->start]);
+  LOG_INSANE ("-search %s key %s: %s %.*s\n", name, key,
+              json_typename (t->type), t->end - t->start,
+              &dat->chain[t->start]);
   JSON_TOKENS_CHECK_OVERFLOW_ERR;
   // internal bookkeeping fields, as __iterator, are never imported
   if (key[0] == '_' && key[1] == '_')
@@ -2966,7 +2988,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
   if (f && f->name)
     {
       LOG_INSANE ("-found %s [%s] %s\n", f->name, f->type,
-                  t_typename[t->type]);
+                  json_typename (t->type));
       // A repeated key of an allocated string, vector or array replaces it:
       // free the previous so it does not leak. The field is set again below.
       // Back-pointers (parent, dwg, *_parent: struct _dwg_*), the handleref
@@ -3740,7 +3762,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                && !f->is_malloc && !json_is_inline_struct_array (f))
         {
           LOG_ERROR ("%s.%s: Invalid %s for [%s], ignored", name, key,
-                     t_typename[t->type], f->type);
+                     json_typename (t->type), f->type);
           json_advance_unknown (dat, tokens, t->type, 0);
           JSON_TOKENS_CHECK_OVERFLOW_ERR
         }
@@ -3850,7 +3872,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
                 {
                   LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected "
                              "%s OBJECT. %s:%d",
-                             t_typename[t->type], tokens->index,
+                             json_typename (t->type), tokens->index,
                              tokens->num_tokens, subclass, __FUNCTION__,
                              __LINE__);
                   free (subclass);
@@ -4075,7 +4097,7 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
         {
         unknown_ent:
           LOG_ERROR ("Unknown type for %s.%s %s with %s", name, key, f->type,
-                     t_typename[t->type]);
+                     json_typename (t->type));
           ++tokens->index;
           JSON_TOKENS_CHECK_OVERFLOW_ERR
         }
@@ -4236,7 +4258,7 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY || dwg->num_objects)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -4328,8 +4350,8 @@ json_OBJECTS (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
         {
           LOG_ERROR (
               "Unexpected %s at %u of %ld tokens, expected %s OBJECT. %s:%d",
-              t_typename[t->type], tokens->index, tokens->num_tokens, section,
-              __FUNCTION__, __LINE__);
+              json_typename (t->type), tokens->index, tokens->num_tokens,
+              section, __FUNCTION__, __LINE__);
           json_advance_unknown (dat, tokens, t->type, 0);
           JSON_TOKENS_CHECK_OVERFLOW (goto typeerr)
         }
@@ -5326,7 +5348,7 @@ json_HANDLES (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5363,7 +5385,7 @@ json_THUMBNAILIMAGE (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5417,7 +5439,7 @@ json_R2007_Header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5494,7 +5516,7 @@ json_R2004_Header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5583,7 +5605,7 @@ json_AuxHeader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5652,7 +5674,7 @@ json_SecondHeader_Sections (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5669,8 +5691,8 @@ json_SecondHeader_Sections (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (t->type != JSMN_OBJECT)
         {
           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                     t_typename[t->type], tokens->index, tokens->num_tokens,
-                     section);
+                     json_typename (t->type), tokens->index,
+                     tokens->num_tokens, section);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -5710,7 +5732,7 @@ json_SecondHeader_Handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5727,8 +5749,8 @@ json_SecondHeader_Handles (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (t->type != JSMN_OBJECT)
         {
           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                     t_typename[t->type], tokens->index, tokens->num_tokens,
-                     section);
+                     json_typename (t->type), tokens->index,
+                     tokens->num_tokens, section);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -5789,7 +5811,7 @@ json_SecondHeader (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5865,7 +5887,7 @@ json_SummaryInfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -5895,7 +5917,7 @@ json_SummaryInfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             {
               LOG_ERROR (
                   "Unexpected %s at %u of %ld tokens, expected %s.%s ARRAY",
-                  t_typename[t->type], tokens->index, tokens->num_tokens,
+                  json_typename (t->type), tokens->index, tokens->num_tokens,
                   section, key);
               json_advance_unknown (dat, tokens, t->type, 0);
               return DWG_ERR_INVALIDTYPE;
@@ -5915,7 +5937,7 @@ json_SummaryInfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
                 {
                   LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected "
                              "%s.%s OBJECT",
-                             t_typename[t->type], tokens->index,
+                             json_typename (t->type), tokens->index,
                              tokens->num_tokens, section, key);
                   json_advance_unknown (dat, tokens, t->type, 0);
                   return DWG_ERR_INVALIDTYPE;
@@ -6002,7 +6024,7 @@ json_AppInfo (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6060,7 +6082,7 @@ json_AppInfoHistory (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6103,7 +6125,7 @@ json_FileDepList_Files (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6122,8 +6144,8 @@ json_FileDepList_Files (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (t->type != JSMN_OBJECT)
         {
           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                     t_typename[t->type], tokens->index, tokens->num_tokens,
-                     section);
+                     json_typename (t->type), tokens->index,
+                     tokens->num_tokens, section);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -6172,7 +6194,7 @@ json_FileDepList (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6249,7 +6271,7 @@ json_Security (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6299,7 +6321,7 @@ json_RevHistory (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6344,7 +6366,7 @@ json_ObjFreeSpace (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6396,7 +6418,7 @@ json_AcDs_SegmentIndex (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6415,8 +6437,8 @@ json_AcDs_SegmentIndex (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (t->type != JSMN_OBJECT)
         {
           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                     t_typename[t->type], tokens->index, tokens->num_tokens,
-                     section);
+                     json_typename (t->type), tokens->index,
+                     tokens->num_tokens, section);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -6456,7 +6478,7 @@ json_AcDs_Segments (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6474,8 +6496,8 @@ json_AcDs_Segments (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (t->type != JSMN_OBJECT)
         {
           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                     t_typename[t->type], tokens->index, tokens->num_tokens,
-                     section);
+                     json_typename (t->type), tokens->index,
+                     tokens->num_tokens, section);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -6594,7 +6616,7 @@ json_AcDs_Records (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_ARRAY)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6618,8 +6640,8 @@ json_AcDs_Records (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (t->type != JSMN_OBJECT)
         {
           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                     t_typename[t->type], tokens->index, tokens->num_tokens,
-                     section);
+                     json_typename (t->type), tokens->index,
+                     tokens->num_tokens, section);
           json_advance_unknown (dat, tokens, t->type, 0);
           return DWG_ERR_INVALIDTYPE;
         }
@@ -6695,7 +6717,7 @@ json_AcDs (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
-                 t_typename[t->type], tokens->index, tokens->num_tokens,
+                 json_typename (t->type), tokens->index, tokens->num_tokens,
                  section);
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
@@ -6789,7 +6811,7 @@ json_Template (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
   if (t->type != JSMN_OBJECT)
     {
       LOG_ERROR ("Unexpected %s OBJECT at %u of %ld tokens, got %s", section,
-                 tokens->index, tokens->num_tokens, t_typename[t->type]);
+                 tokens->index, tokens->num_tokens, json_typename (t->type));
       json_advance_unknown (dat, tokens, t->type, 0);
       return DWG_ERR_INVALIDTYPE;
     }
@@ -7022,7 +7044,7 @@ dwg_read_json (Bit_Chain *restrict dat, Dwg_Data *restrict dwg)
       if (t->type != JSMN_STRING)
         {
           LOG_ERROR ("Unexpected JSON key at %u of %ld tokens, got %s",
-                     tokens.index, tokens.num_tokens, t_typename[t->type]);
+                     tokens.index, tokens.num_tokens, json_typename (t->type));
           json_free_globals (&tokens);
           /* On parse errors the caller will typically abort and free the DWG.
              When used from tools/fuzzing, free here to avoid LSan leaks from

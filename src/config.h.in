@@ -156,6 +156,12 @@
 /* Define to 1 if you have the <inttypes.h> header file. */
 #undef HAVE_INTTYPES_H
 
+/* Define to 1 if you have the <jsmn.h> header file. */
+#undef HAVE_JSMN_H
+
+/* Define to 1 if you have the <jsmn/jsmn.h> header file. */
+#undef HAVE_JSMN_JSMN_H
+
 /* Define to 1 if le16toh is available in <endian.h>. */
 #undef HAVE_LE16TOH
 

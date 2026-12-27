@@ -166,6 +166,9 @@ AC_CHECK_HEADERS([endian.h sys/endian.h machine/endian.h winsock2.h], [break])
 AC_CHECK_HEADERS([byteswap.h byteorder.h sys/byteorder.h], [break])
 dnl optionally use a better allocator with --enable-mimalloc
 AC_CHECK_HEADERS([mimalloc-override.h])
+dnl use a system jsmn (Fedora jsmn-devel: jsmn/jsmn.h, Debian libjsmn-dev:
+dnl jsmn.h) over the bundled one
+AC_CHECK_HEADERS([jsmn/jsmn.h jsmn.h], [break])
 AC_C_BIGENDIAN
 AC_CHECK_HEADER_STDBOOL
 AX_INCLUDE_STRCASECMP
