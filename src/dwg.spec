@@ -3260,6 +3260,19 @@ DWG_ENTITY (MLINE)
       SUB_FIELD_3DPOINT (verts[rcount1], vertex_direction, 12);
       SUB_FIELD_3DPOINT (verts[rcount1], miter_direction, 13);
       FIELD_VALUE (verts[rcount1].num_lines) = FIELD_VALUE (num_lines);
+#ifdef IS_DECODER
+      // Not enough data for the lines of this vertex. REPEAT2 would zero the
+      // shared num_lines, and the free would skip the lines of the vertices
+      // before. Keep it, and stop the vertices here instead.
+      if (AVAIL_BITS (dat) < 0
+          || (int64_t)FIELD_VALUE (num_lines) * 32 > AVAIL_BITS (dat))
+        {
+          LOG_ERROR ("Invalid MLINE.verts[%u].lines x %u", (unsigned)rcount1,
+                     (unsigned)FIELD_VALUE (num_lines));
+          FIELD_VALUE (num_verts) = (BITCODE_BS)rcount1;
+          return DWG_ERR_VALUEOUTOFBOUNDS;
+        }
+#endif
 
       REPEAT2 (num_lines, verts[rcount1].lines, Dwg_MLINE_line)
       REPEAT_BLOCK
