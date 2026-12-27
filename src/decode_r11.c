@@ -109,7 +109,7 @@ dwg_decode_preR13_handleref (Bit_Chain *restrict dat, int size,
    this is quadratic (GHSA-px96-gm47-fccm), so decode_preR13_entities ()
    computes it once into dwg->next_handle_r11, and we hand out and reserve
    the next one here. The caller must assign it. */
-BITCODE_RLL
+EXPORT BITCODE_RLL
 decode_preR13_next_handle (Dwg_Data *restrict dwg)
 {
   BITCODE_RLL next = dwg->next_handle_r11;
@@ -122,7 +122,7 @@ decode_preR13_next_handle (Dwg_Data *restrict dwg)
 
 /* An entity got its handle from the file: keep dwg->next_handle_r11 above
    it, as dwg_next_handle () would. */
-void
+EXPORT void
 decode_preR13_seen_handle (Dwg_Data *restrict dwg, const BITCODE_RLL handle)
 {
   if (dwg->next_handle_r11 && handle >= dwg->next_handle_r11)
