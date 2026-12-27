@@ -69344,28 +69344,14 @@ static int test_SPATIAL_INDEX (const Dwg_Object *obj)
         fail ("SPATIAL_INDEX.last_updated [TIMEBLL]");
   }
   {
-    BITCODE_2BD maxx_minx;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "maxx_minx", &maxx_minx, NULL)
-        && !memcmp (&maxx_minx, &spatial_index->maxx_minx, sizeof (BITCODE_2BD)))
-        pass ();
+    Dwg_SPATIAL_INDEX_node* nodes;
+    BITCODE_BL count = 0;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "num_nodes", &count, NULL)
+        && dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "nodes", &nodes, NULL)
+        && nodes == spatial_index->nodes)
+      pass ();
     else
-        fail ("SPATIAL_INDEX.maxx_minx [2BD]");
-  }
-  {
-    BITCODE_2BD maxy_miny;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "maxy_miny", &maxy_miny, NULL)
-        && !memcmp (&maxy_miny, &spatial_index->maxy_miny, sizeof (BITCODE_2BD)))
-        pass ();
-    else
-        fail ("SPATIAL_INDEX.maxy_miny [2BD]");
-  }
-  {
-    BITCODE_2BD maxz_minz;
-    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "maxz_minz", &maxz_minz, NULL)
-        && !memcmp (&maxz_minz, &spatial_index->maxz_minz, sizeof (BITCODE_2BD)))
-        pass ();
-    else
-        fail ("SPATIAL_INDEX.maxz_minz [2BD]");
+      fail ("SPATIAL_INDEX.nodes [Dwg_SPATIAL_INDEX_node*] * %u num_nodes", count);
   }
   {
     BITCODE_BL num_hdls;
@@ -69381,6 +69367,21 @@ static int test_SPATIAL_INDEX (const Dwg_Object *obj)
     else
       fail ("SPATIAL_INDEX.num_hdls [BL] set+1 %u != %u", spatial_index->num_hdls, num_hdls);
     spatial_index->num_hdls--;
+  }
+  {
+    BITCODE_BL num_nodes;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "num_nodes", &num_nodes, NULL)
+        && num_nodes == spatial_index->num_nodes)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.num_nodes [BL] %u != %u", spatial_index->num_nodes, num_nodes);
+    num_nodes++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "num_nodes", &num_nodes, 0)
+        && num_nodes == spatial_index->num_nodes)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.num_nodes [BL] set+1 %u != %u", spatial_index->num_nodes, num_nodes);
+    spatial_index->num_nodes--;
   }
   {
     struct _dwg_object_object* parent;
@@ -69412,6 +69413,96 @@ static int test_SPATIAL_INDEX (const Dwg_Object *obj)
     else
       fail ("SPATIAL_INDEX.tree_size [BL] set+1 %u != %u", spatial_index->tree_size, tree_size);
     spatial_index->tree_size--;
+  }
+  {
+    BITCODE_BD x_origin;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "x_origin", &x_origin, NULL)
+        && x_origin == spatial_index->x_origin)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.x_origin [BD] %g != %g", spatial_index->x_origin, x_origin);
+    x_origin++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "x_origin", &x_origin, 0)
+        && x_origin == spatial_index->x_origin)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.x_origin [BD] set+1 %g != %g", spatial_index->x_origin, x_origin);
+    spatial_index->x_origin--;
+  }
+  {
+    BITCODE_BD x_scale;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "x_scale", &x_scale, NULL)
+        && x_scale == spatial_index->x_scale)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.x_scale [BD] %g != %g", spatial_index->x_scale, x_scale);
+    x_scale++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "x_scale", &x_scale, 0)
+        && x_scale == spatial_index->x_scale)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.x_scale [BD] set+1 %g != %g", spatial_index->x_scale, x_scale);
+    spatial_index->x_scale--;
+  }
+  {
+    BITCODE_BD y_origin;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "y_origin", &y_origin, NULL)
+        && y_origin == spatial_index->y_origin)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.y_origin [BD] %g != %g", spatial_index->y_origin, y_origin);
+    y_origin++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "y_origin", &y_origin, 0)
+        && y_origin == spatial_index->y_origin)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.y_origin [BD] set+1 %g != %g", spatial_index->y_origin, y_origin);
+    spatial_index->y_origin--;
+  }
+  {
+    BITCODE_BD y_scale;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "y_scale", &y_scale, NULL)
+        && y_scale == spatial_index->y_scale)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.y_scale [BD] %g != %g", spatial_index->y_scale, y_scale);
+    y_scale++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "y_scale", &y_scale, 0)
+        && y_scale == spatial_index->y_scale)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.y_scale [BD] set+1 %g != %g", spatial_index->y_scale, y_scale);
+    spatial_index->y_scale--;
+  }
+  {
+    BITCODE_BD z_origin;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "z_origin", &z_origin, NULL)
+        && z_origin == spatial_index->z_origin)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.z_origin [BD] %g != %g", spatial_index->z_origin, z_origin);
+    z_origin++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "z_origin", &z_origin, 0)
+        && z_origin == spatial_index->z_origin)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.z_origin [BD] set+1 %g != %g", spatial_index->z_origin, z_origin);
+    spatial_index->z_origin--;
+  }
+  {
+    BITCODE_BD z_scale;
+    if (dwg_dynapi_entity_value (spatial_index, "SPATIAL_INDEX", "z_scale", &z_scale, NULL)
+        && z_scale == spatial_index->z_scale)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.z_scale [BD] %g != %g", spatial_index->z_scale, z_scale);
+    z_scale++;
+    if (dwg_dynapi_entity_set_value (spatial_index, "SPATIAL_INDEX", "z_scale", &z_scale, 0)
+        && z_scale == spatial_index->z_scale)
+      pass ();
+    else
+      fail ("SPATIAL_INDEX.z_scale [BD] set+1 %g != %g", spatial_index->z_scale, z_scale);
+    spatial_index->z_scale--;
   }
   if (failed && (is_class_unstable ("SPATIAL_INDEX") || is_class_debugging ("SPATIAL_INDEX")))
     {
@@ -83625,6 +83716,16 @@ test_sizes (void)
       fprintf (stderr,
                "sizeof(struct _dwg_SECTION_typesettings): %d != "
                "dwg_dynapi_fields_size (\"SECTION_typesettings\"): %d\n",
+               size1, size2);
+      error++;
+    }
+  size1 = sizeof (struct _dwg_SPATIAL_INDEX_node);
+  size2 = dwg_dynapi_fields_size ("SPATIAL_INDEX_node");
+  if (size1 != size2)
+    {
+      fprintf (stderr,
+               "sizeof(struct _dwg_SPATIAL_INDEX_node): %d != "
+               "dwg_dynapi_fields_size (\"SPATIAL_INDEX_node\"): %d\n",
                size1, size2);
       error++;
     }

@@ -220,25 +220,54 @@ DWG_OBJECT (SPATIAL_INDEX)
   FIELD_TIMEBLL (last_updated, 40);
   SUBCLASS (AcDbSpatialIndex)
 #ifdef IS_DXF
-  // as AutoCAD: the bounding box, the tree, but not the binary_data
-  VALUE_RD (_obj->maxx_minx.x, 40);
-  VALUE_RD (_obj->maxx_minx.y, 40);
-  VALUE_RD (_obj->maxy_miny.x, 40);
-  VALUE_RD (_obj->maxy_miny.y, 40);
-  VALUE_RD (_obj->maxz_minz.x, 40);
-  VALUE_RD (_obj->maxz_minz.y, 40);
+  // as AutoCAD: the scales and origins, the tree, but not the binary_data
+  VALUE_RD (_obj->x_scale, 40);
+  VALUE_RD (_obj->x_origin, 40);
+  VALUE_RD (_obj->y_scale, 40);
+  VALUE_RD (_obj->y_origin, 40);
+  VALUE_RD (_obj->z_scale, 40);
+  VALUE_RD (_obj->z_origin, 40);
   FIELD_BL (num_hdls, 90);
   HANDLE_VECTOR (hdls, num_hdls, 5, 330);
   FIELD_BL (tree_size, 90);
   FIELD_BINARY (tree_data, FIELD_VALUE (tree_size), 310);
   VALUE_TFF ("END ACDBSPATIALINDEX BINARY DATA", 1);
 #else
-  // the bounding box of the index, each axis as (max, min)
-  FIELD_2BD (maxx_minx, 0);
-  FIELD_2BD (maxy_miny, 0);
-  FIELD_2BD (maxz_minz, 0);
+  // per axis: quantized = (coordinate - origin) * scale, as 32 bit
+  FIELD_BD (x_scale, 0);
+  FIELD_BD (x_origin, 0);
+  FIELD_BD (y_scale, 0);
+  FIELD_BD (y_origin, 0);
+  FIELD_BD (z_scale, 0);
+  FIELD_BD (z_origin, 0);
   FIELD_BL (tree_size, 90);
   FIELD_BINARY (tree_data, FIELD_VALUE (tree_size), 310);
+#  ifdef IS_DECODER
+  dwg_decode_spatial_index_tree (obj, _obj);
+#  endif
+#  if !defined(IS_DECODER) && !defined(IS_ENCODER)
+  // decoded from the tree_data, the encoder writes the tree_data
+  FIELD_BL (num_nodes, 0);
+  REPEAT (num_nodes, nodes, Dwg_SPATIAL_INDEX_node)
+  REPEAT_BLOCK
+      SUB_FIELD_RS (nodes[rcount1], depth, 0);
+      SUB_FIELD_RC (nodes[rcount1], code, 0);
+      SUB_FIELD_B (nodes[rcount1], has_range, 0);
+      if (_obj->nodes[rcount1].has_range)
+        {
+          SUB_FIELD_RS (nodes[rcount1], min_x, 0);
+          SUB_FIELD_RS (nodes[rcount1], max_x, 0);
+          SUB_FIELD_RS (nodes[rcount1], min_y, 0);
+          SUB_FIELD_RS (nodes[rcount1], max_y, 0);
+          SUB_FIELD_RS (nodes[rcount1], min_z, 0);
+          SUB_FIELD_RS (nodes[rcount1], max_z, 0);
+        }
+      SUB_FIELD_BL (nodes[rcount1], num_hdls, 0);
+      SUB_HANDLE_VECTOR (nodes[rcount1], hdls, num_hdls, 4, 0);
+      SET_PARENT_OBJ (nodes[rcount1]);
+  END_REPEAT_BLOCK
+  END_REPEAT (nodes)
+#  endif
   FIELD_BL (num_hdls, 90);
   FIELD_RCu (binary_size, 0);
   FIELD_BINARY (binary_data, FIELD_VALUE (binary_size), 0);

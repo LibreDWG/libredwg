@@ -7136,6 +7136,159 @@ dxf_3dsolid_revisionguid (Dwg_Entity_3DSOLID *_obj)
   LOG_TRACE ("revision_guid: %s\n", (char *)_obj->revision_guid);
 }
 
+/* Reads an unsigned modular char of the SPATIAL_INDEX tree. */
+static int
+spatial_index_umc (const BITCODE_RC *restrict t, size_t *restrict p,
+                   const size_t end, BITCODE_RLL *restrict value)
+{
+  BITCODE_RLL v = 0;
+  unsigned shift = 0;
+  while (*p < end && shift < 64)
+    {
+      const BITCODE_RC c = t[(*p)++];
+      v |= (BITCODE_RLL)(c & 0x7f) << shift;
+      if (!(c & 0x80))
+        {
+          *value = v;
+          return 0;
+        }
+      shift += 7;
+    }
+  return 1;
+}
+
+/* Decodes the SPATIAL_INDEX tree_data into the nodes, in pre-order.
+   A node: RC 1, RC code, the 6 RS ranges (min, max per axis) in the root, and
+   in all nodes with root code 0. Then the sorted handles in chunks: RS count
+   (0 ends them), RC 0, RC size, count UMC pairs (the handle, absolute at the
+   chunk start then the offset to the previous, and a flag, seen 0), and 2
+   unused bytes up to the size. Then the child nodes, and RC 2. The root is
+   followed by RC 0, and maybe by unused bytes.
+   Only the encoder writes the tree_data, the nodes are not stored. */
+void
+dwg_decode_spatial_index_tree (Dwg_Object *restrict obj,
+                               Dwg_Object_SPATIAL_INDEX *restrict _obj)
+{
+  Dwg_Data *dwg = obj->parent;
+  const BITCODE_RC *t = _obj->tree_data;
+  const size_t size = t ? (size_t)_obj->tree_size : 0;
+  size_t p = 0;
+  BITCODE_BL depth = 0;
+  BITCODE_BL max_nodes = 0;
+  int full = -1;
+
+  for (BITCODE_BL i = 0; i < _obj->num_nodes; i++)
+    free (_obj->nodes[i].hdls);
+  free (_obj->nodes);
+  _obj->nodes = NULL;
+  _obj->num_nodes = 0;
+  while (p < size)
+    {
+      Dwg_SPATIAL_INDEX_node *node;
+      if (t[p] == 2)
+        {
+          p++;
+          if (!depth || !--depth)
+            break;
+          continue;
+        }
+      if (t[p] != 1 || p + 2 > size || depth >= 0xFFFF)
+        goto invalid;
+      if (_obj->num_nodes == max_nodes)
+        {
+          Dwg_SPATIAL_INDEX_node *nodes;
+          max_nodes = max_nodes ? max_nodes * 2 : 16;
+          nodes = (Dwg_SPATIAL_INDEX_node *)realloc (
+              _obj->nodes, max_nodes * sizeof (Dwg_SPATIAL_INDEX_node));
+          if (!nodes)
+            {
+              LOG_ERROR ("Out of memory");
+              return;
+            }
+          _obj->nodes = nodes;
+        }
+      node = &_obj->nodes[_obj->num_nodes++];
+      memset (node, 0, sizeof (Dwg_SPATIAL_INDEX_node));
+      node->parent = _obj;
+      node->depth = (BITCODE_RS)depth;
+      node->code = t[p + 1];
+      p += 2;
+      if (full < 0)
+        full = node->code != 0xFF;
+      if (!depth || full)
+        {
+          BITCODE_RS r[6];
+          if (p + 12 > size)
+            goto invalid;
+          for (unsigned i = 0; i < 6; i++, p += 2)
+            r[i] = (BITCODE_RS)(t[p] | (t[p + 1] << 8));
+          node->has_range = 1;
+          node->min_x = r[0];
+          node->max_x = r[1];
+          node->min_y = r[2];
+          node->max_y = r[3];
+          node->min_z = r[4];
+          node->max_z = r[5];
+        }
+      for (;;)
+        {
+          BITCODE_RS count, nbytes;
+          BITCODE_RLL h = 0;
+          size_t end;
+          BITCODE_H *hdls;
+          if (p + 2 > size)
+            goto invalid;
+          count = (BITCODE_RS)(t[p] | (t[p + 1] << 8));
+          p += 2;
+          if (!count)
+            break;
+          if (p + 2 > size)
+            goto invalid;
+          nbytes = (BITCODE_RS)((t[p] << 8) | t[p + 1]);
+          p += 2;
+          end = p + nbytes;
+          // each handle needs 2 bytes at least
+          if (end > size || (size_t)count * 2 > nbytes)
+            goto invalid;
+          hdls = (BITCODE_H *)realloc (node->hdls, (node->num_hdls + count)
+                                                       * sizeof (BITCODE_H));
+          if (!hdls)
+            {
+              LOG_ERROR ("Out of memory");
+              return;
+            }
+          node->hdls = hdls;
+          for (unsigned i = 0; i < count; i++)
+            {
+              BITCODE_RLL offset, flag;
+              if (spatial_index_umc (t, &p, end, &offset)
+                  || spatial_index_umc (t, &p, end, &flag))
+                goto invalid;
+              if (flag)
+                LOG_WARN ("%s.nodes[%u] handle flag %" PRIu64, obj->name,
+                          (unsigned)(_obj->num_nodes - 1), (uint64_t)flag);
+              h += offset;
+              node->hdls[node->num_hdls++]
+                  = dwg_add_handleref (dwg, 4, h, NULL);
+            }
+          p = end;
+        }
+      LOG_TRACE ("%s.nodes[%u]: depth %u, code 0x%02X, %u handles\n",
+                 obj->name, (unsigned)(_obj->num_nodes - 1),
+                 (unsigned)node->depth, (unsigned)node->code,
+                 (unsigned)node->num_hdls);
+      depth++;
+    }
+  if (depth)
+    goto invalid;
+  LOG_TRACE ("%s.num_nodes: %u, tree end %" PRIuSIZE " of %" PRIuSIZE "\n",
+             obj->name, (unsigned)_obj->num_nodes, p, size);
+  return;
+invalid:
+  LOG_WARN ("Invalid %s.tree_data at %" PRIuSIZE " of %" PRIuSIZE ", %u nodes",
+            obj->name, p, size, (unsigned)_obj->num_nodes);
+}
+
 int
 decode_preR13_DIMENSION (Bit_Chain *restrict dat, Dwg_Object *restrict obj)
 {

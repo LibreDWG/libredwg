@@ -6334,6 +6334,33 @@ typedef struct _dwg_object_SPATIAL_FILTER
 } Dwg_Object_SPATIAL_FILTER;
 
 /**
+ A node of the SPATIAL_INDEX tree, decoded from its tree_data in pre-order.
+ The tree is a loose octree over the coordinates quantized by the scales and
+ origins of the index, of which the node ranges keep the upper 16 bits.
+ */
+typedef struct _dwg_SPATIAL_INDEX_node
+{
+  struct _dwg_object_SPATIAL_INDEX *parent;
+  BITCODE_RS depth; // 0 for the root
+  // root: 0 with ranges in all nodes, 0xFF with ranges only in the root.
+  // child: bits 0-2 the upper half in x, y, z, bits 3-5 the kind:
+  //   1: an octant, 9/16 of the parent on each axis,
+  //   3, 5, 7: straddling the x, y, z mid-plane, with the whole parent range
+  //            on that axis (its bit 0-2 is 0),
+  //   0: an octant, the meaning of this kind is unknown.
+  BITCODE_RC code;
+  BITCODE_B has_range;
+  BITCODE_RS min_x;
+  BITCODE_RS max_x;
+  BITCODE_RS min_y;
+  BITCODE_RS max_y;
+  BITCODE_RS min_z;
+  BITCODE_RS max_z;
+  BITCODE_BL num_hdls;
+  BITCODE_H *hdls; // the indexed entities, sorted
+} Dwg_SPATIAL_INDEX_node;
+
+/**
  Class SPATIAL_INDEX (varies)
  ODA only covers the AcDbFilter class, but misses the rest.
  */
@@ -6342,12 +6369,17 @@ typedef struct _dwg_object_SPATIAL_INDEX
   struct _dwg_object_object *parent;
 
   BITCODE_TIMEBLL last_updated;
-  // the bounding box/rectangle of the x,y,z indices, each axis as (max, min)
-  BITCODE_2BD maxx_minx;
-  BITCODE_2BD maxy_miny;
-  BITCODE_2BD maxz_minz;
+  // per axis: quantized = (coordinate - origin) * scale, as 32 bit
+  BITCODE_BD x_scale;
+  BITCODE_BD x_origin;
+  BITCODE_BD y_scale;
+  BITCODE_BD y_origin;
+  BITCODE_BD z_scale;
+  BITCODE_BD z_origin;
   BITCODE_BL tree_size;
   BITCODE_TF tree_data;
+  BITCODE_BL num_nodes; // decoded from the tree_data, not stored
+  Dwg_SPATIAL_INDEX_node *nodes;
   BITCODE_BL num_hdls;
   BITCODE_RC binary_size;
   BITCODE_TF binary_data;

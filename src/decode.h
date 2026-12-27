@@ -137,6 +137,8 @@ Dwg_Object_Ref *dwg_add_entity_link (Dwg_Data *restrict dwg,
                                      const char *restrict field,
                                      const BITCODE_RLL handle_val);
 void dxf_3dsolid_revisionguid (Dwg_Entity_3DSOLID *_obj);
+void dwg_decode_spatial_index_tree (Dwg_Object *restrict obj,
+                                    Dwg_Object_SPATIAL_INDEX *restrict _obj);
 
 /* page map, from decode_r2007.c. Exposed for read_data_section() unit
    tests (GHSA-pcp5-hv9w-8f78 regression). */

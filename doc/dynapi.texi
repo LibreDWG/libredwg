@@ -34354,16 +34354,26 @@ BD*,	DXF 40
 struct _dwg_object_object*
 @item last_updated
 TIMEBLL,	DXF 40
-@item maxx_minx
-2BD
-@item maxy_miny
-2BD
-@item maxz_minz
-2BD
+@item x_scale
+BD
+@item x_origin
+BD
+@item y_scale
+BD
+@item y_origin
+BD
+@item z_scale
+BD
+@item z_origin
+BD
 @item tree_size
 BL,	DXF 90
 @item tree_data
 TF,	DXF 310
+@item num_nodes
+BL
+@item nodes
+Dwg_SPATIAL_INDEX_node*
 @item num_hdls
 BL,	DXF 90
 @item binary_size
@@ -100094,6 +100104,40 @@ T,	DXF 1
 BL,	DXF 93
 @item geom
 Dwg_SECTION_geometrysettings*
+
+@end vtable
+@end indentedblock
+
+@strong{Dwg_SPATIAL_INDEX_node} @anchor{Dwg_SPATIAL_INDEX_node}
+@vindex Dwg_SPATIAL_INDEX_node
+
+@indentedblock
+@vtable @code
+
+@item parent
+struct _dwg_object_SPATIAL_INDEX*
+@item depth
+RS
+@item code
+RC
+@item has_range
+B
+@item min_x
+RS
+@item max_x
+RS
+@item min_y
+RS
+@item max_y
+RS
+@item min_z
+RS
+@item max_z
+RS
+@item num_hdls
+BL
+@item hdls
+H*
 
 @end vtable
 @end indentedblock

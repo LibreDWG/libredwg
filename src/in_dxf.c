@@ -9631,7 +9631,7 @@ add_BREAKPOINTREF (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   return pair;
 }
 
-/* AcDbSpatialIndex: the bounding box as 6 40, num_hdls 90 with its 330,
+/* AcDbSpatialIndex: the scales and origins as 6 40, num_hdls 90 with its 330,
    tree_size 90, the tree_data 310 chunks and the END marker 1.
    PAIR is the first pair after the subclass marker. NULL for success. */
 static Dxf_Pair *
@@ -9641,21 +9641,25 @@ add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   Dwg_Object_SPATIAL_INDEX *o = obj->tio.object->tio.SPATIAL_INDEX;
   Dwg_Data *dwg = obj->parent;
   BITCODE_BD *box[6];
+  static const char *const box_names[6] = {
+    "x_scale", "x_origin", "y_scale", "y_origin", "z_scale", "z_origin"
+  };
   size_t len = 0;
 
-  box[0] = &o->maxx_minx.x;
-  box[1] = &o->maxx_minx.y;
-  box[2] = &o->maxy_miny.x;
-  box[3] = &o->maxy_miny.y;
-  box[4] = &o->maxz_minz.x;
-  box[5] = &o->maxz_minz.y;
+  box[0] = &o->x_scale;
+  box[1] = &o->x_origin;
+  box[2] = &o->y_scale;
+  box[3] = &o->y_origin;
+  box[4] = &o->z_scale;
+  box[5] = &o->z_origin;
   for (unsigned i = 0; i < 6; i++)
     {
       if (i)
         pair = dxf_read_pair (dat);
-      EXPECT_DXF (obj->name, "bounding box", 40);
+      EXPECT_DXF (obj->name, "scale and origin", 40);
       *box[i] = pair->value.d;
-      LOG_TRACE ("%s.box[%u] = %f [BD 40]\n", obj->name, i, pair->value.d);
+      LOG_TRACE ("%s.%s = %f [BD 40]\n", obj->name, box_names[i],
+                 pair->value.d);
       dxf_free_pair (pair);
     }
   FIELD_BL (num_hdls, 90);
@@ -9703,6 +9707,7 @@ add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       o->tree_size = (BITCODE_BL)len;
     }
   LOG_TRACE ("%s.tree_data: %" PRIuSIZE " bytes [TF 310]\n", obj->name, len);
+  dwg_decode_spatial_index_tree (obj, o);
   // not stored in DXF
   o->binary_size = 0;
   EXPECT_DXF (obj->name, "END ACDBSPATIALINDEX BINARY DATA", 1);
