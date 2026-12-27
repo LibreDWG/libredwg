@@ -27,7 +27,7 @@ EXPORT int decode_entity_preR13 (Bit_Chain *restrict dat,
 EXPORT Dwg_Object_Ref *dwg_decode_preR13_handleref (Bit_Chain *restrict dat,
                                                     int size,
                                                     Dwg_Data *restrict dwg);
-BITCODE_RLL decode_preR13_next_handle (Dwg_Data *restrict dwg);
-void decode_preR13_seen_handle (Dwg_Data *restrict dwg,
-                                const BITCODE_RLL handle);
+EXPORT BITCODE_RLL decode_preR13_next_handle (Dwg_Data *restrict dwg);
+EXPORT void decode_preR13_seen_handle (Dwg_Data *restrict dwg,
+                                       const BITCODE_RLL handle);
 #endif
