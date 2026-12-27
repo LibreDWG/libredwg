@@ -105,6 +105,30 @@ dwg_decode_preR13_handleref (Bit_Chain *restrict dat, int size,
   return ref;
 }
 
+/* dwg_next_handle () scans all objects and refs. Called once per entity
+   this is quadratic (GHSA-px96-gm47-fccm), so decode_preR13_entities ()
+   computes it once into dwg->next_handle_r11, and we hand out and reserve
+   the next one here. The caller must assign it. */
+BITCODE_RLL
+decode_preR13_next_handle (Dwg_Data *restrict dwg)
+{
+  BITCODE_RLL next = dwg->next_handle_r11;
+  if (!next)
+    return dwg_next_handle (dwg);
+  if (next < UINT64_MAX)
+    dwg->next_handle_r11++;
+  return next;
+}
+
+/* An entity got its handle from the file: keep dwg->next_handle_r11 above
+   it, as dwg_next_handle () would. */
+void
+decode_preR13_seen_handle (Dwg_Data *restrict dwg, const BITCODE_RLL handle)
+{
+  if (dwg->next_handle_r11 && handle >= dwg->next_handle_r11)
+    dwg->next_handle_r11 = handle < UINT64_MAX ? handle + 1 : UINT64_MAX;
+}
+
 static int
 decode_preR13_header_variables (Bit_Chain *dat, Dwg_Data *restrict dwg)
 {
@@ -627,13 +651,16 @@ decode_entity_preR13 (Bit_Chain *restrict dat, Dwg_Object *restrict obj,
 
   if (!obj->handle.value) // can be set via FLAG_R11_HAS_HANDLING also
     {
-      obj->handle.value = dwg_next_handle (dwg);
+      obj->handle.value = decode_preR13_next_handle (dwg);
       dwg_add_handle (&obj->handle, 0, obj->handle.value, obj);
       LOG_TRACE ("=> handle: (0.%d." FORMAT_HV ")\n", obj->handle.size,
                  obj->handle.value);
     }
   else
-    dwg_add_handle (&obj->handle, 0, obj->handle.value, obj);
+    {
+      dwg_add_handle (&obj->handle, 0, obj->handle.value, obj);
+      decode_preR13_seen_handle (dwg, obj->handle.value);
+    }
   obj->common_size = bit_position (dat) - obj->bitsize_pos;
   return error;
 }
