@@ -10,7 +10,7 @@ dnl along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 AC_PREREQ([2.69])
 AC_INIT([LibreDWG],
-        [m4_esyscmd(build-aux/git-version-gen .tarball-version)],
+        [m4_esyscmd_s([v=$(build-aux/git-version-gen .tarball-version 2>/dev/null); test -n "$v" || v=$(cat .tarball-version 2>/dev/null); echo "${v:-UNKNOWN}"])],
         [libredwg@gnu.org],[],
         [https://savannah.gnu.org/projects/libredwg/])
 AC_CONFIG_AUX_DIR([build-aux])
