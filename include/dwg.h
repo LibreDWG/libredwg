@@ -14754,6 +14754,10 @@ typedef struct _dwg_struct
   // for speedup dwg_add_handleref
   Dwg_Object_Ref **object_ordered_ref; /*! list of all ordered objects refs */
   BITCODE_BL num_object_ordered_refs;  /*! number of ordered objects refs */
+
+  // next free handle while decoding preR13 entities, 0 if unset.
+  // for speedup dwg_next_handle, which scans all objects and refs
+  BITCODE_RLL next_handle_r11;
 } Dwg_Data;
 
 #define DWG_OPTS_LOGLEVEL 0xf
