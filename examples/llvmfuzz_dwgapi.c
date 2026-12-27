@@ -44,7 +44,7 @@ int
 LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
 {
   Dwg_Data dwg;
-  Bit_Chain dat = { NULL, 0, 0, 0, 0, 0, 0, NULL, 0 };
+  Bit_Chain dat = { 0 };
   int copied = 0;
 
 #ifndef STANDALONE
@@ -129,7 +129,7 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
 
   // Write the DWG back to exercise the encoder
   {
-    Bit_Chain out_dat = { NULL, 0, 0, 0, 0, 0, 0, NULL, 0 };
+    Bit_Chain out_dat = { 0 };
     bit_chain_set_version (&out_dat, &dat);
     if (dwg_encode (&dwg, &out_dat) >= 0)
       bit_chain_free (&out_dat);
