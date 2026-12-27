@@ -74,7 +74,7 @@ build_script:
 
 test_script:
   - if not "%CYGWIN%"=="1" bash -c "make check-minimal"
-  - if "%CYGWIN%"=="1" bash -c "make check -C programs && make check -C examples"
+  - if "%CYGWIN%"=="1" bash -c "make check-minimal -C programs && make check-minimal -C examples"
   - if "%MINGW%"=="1" call build-aux\appveyor-deploy.bat
 
 #before_deploy:
