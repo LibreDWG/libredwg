@@ -1797,6 +1797,13 @@ dwg_free_header_vars (Dwg_Data *dwg)
   // clang-format on
 
   FIELD_TV (DWGCODEPAGE, 0);
+  // the importers set these for any version, the spec frees them only
+  // for some
+  FREE_IF (_obj->DIMALTMZS);
+  FREE_IF (_obj->DIMMZS);
+  FREE_IF (_obj->DIMPOST_T);
+  FREE_IF (_obj->DIMAPOST_T);
+  FREE_IF (_obj->unknown_string);
   FREE_IF (_obj->HYPERLINKBASE);
   FREE_IF (_obj->STYLESHEET);
   FREE_IF (_obj->FINGERPRINTGUID);

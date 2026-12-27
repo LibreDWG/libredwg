@@ -590,12 +590,9 @@ json_fixed_string (Bit_Chain *restrict dat, const int len,
                    jsmntokens_t *restrict tokens)
 {
   const jsmntok_t *t = &tokens->tokens[tokens->index];
-  char *str = (char *)calloc (len + 1, 1);
+  char *str;
   int l;
   JSON_TOKENS_CHECK_OVERFLOW_NULL;
-  l = t->end - t->start;
-  if (!str)
-    goto outofmemory;
   if (t->type != JSMN_STRING)
     {
       LOG_ERROR ("Expected JSON STRING");
@@ -603,6 +600,10 @@ json_fixed_string (Bit_Chain *restrict dat, const int len,
       JSON_TOKENS_CHECK_OVERFLOW_NULL
       return NULL;
     }
+  l = t->end - t->start;
+  str = (char *)calloc (len + 1, 1);
+  if (!str)
+    goto outofmemory;
   // Unquote \", \\, \r, \n and \uXXXX to \U+XXXX as in bit_embed_TU
   if (memchr (&dat->chain[t->start], '\\', l))
     {
@@ -1416,6 +1417,7 @@ json_HEADER (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
             { // split into MENU + MENUEXT
               strncpy ((char *)dwg->header_vars.MENUEXT, &str[15], 45);
               str[15] = '\0';
+              free (dwg->header_vars.MENU); // a repeated key
               dwg->header_vars.MENU = bit_utf8_to_T (str);
               dwg->header_vars.MENUEXT[45] = '\0';
             }
@@ -2148,7 +2150,10 @@ json_xdata (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
               {
                 size_t len;
                 unsigned char *s = json_binary (dat, tokens, "xdata", &len);
-                JSON_TOKENS_CHECK_OVERFLOW_ERR
+                JSON_TOKENS_CHECK_OVERFLOW ({
+                  free (s);
+                  return DWG_ERR_INVALIDDWG;
+                })
                 rbuf->value.str.u.data = (char *)s;
                 rbuf->value.str.size = len & 0xFFFF;
                 size += (len + 1) & 0xFFFF;
@@ -3716,7 +3721,10 @@ _set_struct_field (Bit_Chain *restrict dat, const Dwg_Object *restrict obj,
         {
           size_t len;
           unsigned char *s = json_binary (dat, tokens, "revision_bytes", &len);
-          JSON_TOKENS_CHECK_OVERFLOW_ERR
+          JSON_TOKENS_CHECK_OVERFLOW ({
+            free (s);
+            return DWG_ERR_INVALIDDWG;
+          })
           f = dwg_dynapi_entity_field (name, "revision_bytes");
           if (f && len == 8)
             {
@@ -5506,7 +5514,10 @@ json_R2004_Header (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       if (strEQc (key, "file_ID_string"))
         {
           char *s = json_fixed_string (dat, 11, tokens);
-          JSON_TOKENS_CHECK_OVERFLOW_ERR
+          JSON_TOKENS_CHECK_OVERFLOW ({
+            free (s);
+            return DWG_ERR_INVALIDDWG;
+          })
           if (s)
             memcpy (&_obj->file_ID_string, s, 12);
           else
@@ -6718,7 +6729,7 @@ json_AcDs (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
           // clang-format on
           else if (strEQc (key, "segidx"))
       {
-        if (t->type != JSMN_ARRAY) // of OBJECTs
+        if (t->type != JSMN_ARRAY || _obj->segidx) // of OBJECTs, once
           json_advance_unknown (dat, tokens, t->type, 0);
         else if (t->size)
           error |= json_AcDs_SegmentIndex (dat, dwg, tokens, _obj, t->size);
@@ -6729,7 +6740,7 @@ json_AcDs (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       }
       else if (strEQc (key, "segments"))
       {
-        if (t->type != JSMN_ARRAY) // of OBJECTs
+        if (t->type != JSMN_ARRAY || _obj->segments) // of OBJECTs, once
           json_advance_unknown (dat, tokens, t->type, 0);
         else if (t->size)
           {
@@ -6743,7 +6754,7 @@ json_AcDs (Bit_Chain *restrict dat, Dwg_Data *restrict dwg,
       }
       else if (strEQc (key, "records"))
       {
-        if (t->type != JSMN_ARRAY) // of OBJECTs
+        if (t->type != JSMN_ARRAY || _obj->records) // of OBJECTs, once
           json_advance_unknown (dat, tokens, t->type, 0);
         else if (t->size)
           error |= json_AcDs_Records (dat, dwg, tokens, _obj, t->size);
