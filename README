@@ -42,6 +42,14 @@ Hardeep Singh Rai <hardeep.rai AT gmail DOT com>
 If you are looking for general information about the project, check our website:
 http://www.gnu.org/software/libredwg/
 
+== Installing binary packages ==
+
+Fedora: the latest release is in the rurban/libredwg Copr repository
+https://copr.fedorainfracloud.org/coprs/rurban/libredwg
+
+    dnf copr enable rurban/libredwg
+    dnf install libredwg libredwg-devel
+
 == Building and installing the library ==
 
 You need the following dependencies:
