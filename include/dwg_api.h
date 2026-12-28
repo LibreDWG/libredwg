@@ -12763,8 +12763,8 @@ extern "C"
      Exceptions are dxfname (there exists a separate dxfname_u variant),
      the VX name, which does not exists anymore since r2000.
 
-     When writing DWG, a version of R_2000 is recommended, only R_2 - R-2000
-     are supported yet. For DXF you can try all versions >= R_13.
+     When writing DWG, a version of R_2000 is recommended, but all versions
+     can be written. For DXF you can try all versions >= R_13.
    */
 
   EXPORT Dwg_Data *dwg_new_Document (const Dwg_Version_Type version,

@@ -8,6 +8,15 @@ Security fixes:
   *
 
 Major features:
+  * New plugins: with a shared library the classes of the verticals are
+    in the shared libraries libredwg-aec (the AEC classes of
+    architectural drawings), libredwg-aecc (the AECC classes of civil
+    engineering drawings), libredwg-am (the AM classes of mechanical
+    drawings) and libredwg-acid (the ACID classes of the views of 3D parts
+    and assemblies). libredwg loads a plugin with the first object of its
+    classes, only from its own directory. Without the plugin these
+    objects are unhandled. The static library has them built in.
+    --disable-plugins skips building them.
   * The DXF import and the add API generate the wireframe data of the ACIS
     entities (3DSOLID, REGION, BODY and the surfaces), which the DXF has
     not: the isolines of their faces, as AutoCAD writes them into the DWG
@@ -146,8 +155,6 @@ Major features:
     RENDERENTRY RENDERSETTINGS
     SECTION_SETTINGS SOLID_BACKGROUND SPATIAL_INDEX
     TABLECONTENT
-  * New configure option --disable-plugins: skip building the plugins
-    with a shared library.
   * The TABLECONTENT DXF is written as AutoCAD does, with all its
     BEGIN/END markers. TABLE values of type kGeneral are kept before r2007.
   * DXF in/out for the unstable ASSOCPATHACTIONPARAM and

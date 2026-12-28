@@ -285,6 +285,43 @@ and objects:
 
 @end table
 
+@section Plugins
+@anchor{Plugins}
+
+@cindex plugins
+@cindex verticals
+
+The classes of the vertical applications, the domain-specific add-ons
+of CAD programs, are not in the main library.  With a shared library
+they are in four plugins, shared libraries installed beside
+@file{libredwg}:
+
+@table @file
+@item libredwg-aec
+The AEC classes of architectural drawings.
+@item libredwg-aecc
+The AECC classes of civil engineering drawings.
+@item libredwg-am
+The AM classes of mechanical drawings.
+@item libredwg-acid
+The ACID classes of drawings with the views of 3D parts and assemblies.
+@end table
+
+The file names have the system-specific extension, e.g. @file{.so},
+@file{.dylib} or @file{.dll}, and the prefix @file{cygredwg-} with
+Cygwin and @file{msys-redwg-} with MSYS.  LibreDWG loads a plugin with
+the first object of its classes, from the directory of the
+@file{libredwg} library only, never from the current directory.  A
+plugin of another LibreDWG build is rejected.  Without its plugin such
+an object is unhandled, with a warning: it is passed through as with any
+unknown class, and @code{DWG_ERR_UNHANDLEDCLASS} is set.
+
+The static library has these classes built in.  Their unstable classes
+are always handled, their debugging classes only with
+@code{configure --enable-debug}.  @code{configure --disable-plugins}
+skips building the plugins.  Programs only link with @samp{-lredwg},
+never with a plugin.
+
 @section Related projects
 
 @cindex projects, related
@@ -410,6 +447,9 @@ system-specific extension, e.g., @file{.so}), so you do @strong{not}
 want to specify @code{-llibredwg}, as that would (try to) link against
 @file{liblibredwg} and fail.
 
+The plugins (@pxref{Plugins}) need to be installed in the same
+directory as the shared @file{libredwg}, which loads them at run time.
+
 
 @node Types
 @chapter Types
@@ -484,13 +524,29 @@ see the vendor DXF documentation on OCS and @file{programs/geom.c}.
 @deftypevr {define} BITCODE_BT double
 1 bitencoded thickness value
 @end deftypevr
-@deftypevr {define} BITCODE_TV char*
-length + ASCIIZ string
+@deftypevr {define} BITCODE_T Dwg_String*
+A version dependent text string: TV until r2004, TU since r2007, or UTF-8
+when imported from DXF, JSON or the add API.  All text fields are of
+this type, and also @code{BITCODE_TV}, @code{T16}, @code{T32}, @code{TU32}
+and @code{D2T}, and the CLASS @code{appname} and @code{cppname}.
+@end deftypevr
+@deftypevr {struct} Dwg_String @{len, codepage, width, flags, str[]@}
+Each string knows its length @code{len} in characters (without the final
+zero), its @code{codepage} (0 for UTF-8, 43 for UTF-16LE, else the DWG
+codepage as in @code{dwg->header.codepage}) and its character
+@code{width} in bytes (1, or 2 with UTF-16).  The zero-terminated text
+@code{str} is inlined, so that a string is one block, freed with
+@code{free}.  Access the wide text as @code{(BITCODE_TU)s->str}, the
+UTF-8 text via @code{dwg_string_utf8} (@pxref{add api}).
+@end deftypevr
+@deftypevr {define} BITCODE_TV Dwg_String*
+Single-byte text in the DWG codepage.
 The default text type until r2004.
 @end deftypevr
 @deftypevr {define} BITCODE_TU wchar*
-length + windows 2-byte wchar string (UCS-2).
-The default text type since r2007.
+The raw windows 2-byte wchar buffer (UTF-16LE, UCS-2), not a
+@code{Dwg_String}.  The text of a @code{BITCODE_T} with width 2 since
+r2007.
 @end deftypevr
 @deftypevr {define} BITCODE_TF char*
 Fixed length buffer, which can include NUL characters.
@@ -997,6 +1053,7 @@ and the field name.
 * add api::                     How to create a DWG and objects from scratch
 * dynapi::                      Dynamic object field access.
 * strings::                     The various string types, how Unicode strings are handled
+* Utility functions::           Search, resolve, iterate and other helpers
 * Other Formats::		Functions on the DWG to read or write other formats.
 @end menu
 
@@ -1009,10 +1066,20 @@ and the field name.
 
 The highest level function for decoding a file is @strong{@code{dwg_read_file}}.
 
-@deftypefn {Function} int dwg_read_file (char *@var{filename}, Dwg_Data *@var{dwg})
+@deftypefn {Function} int dwg_read_file (const char *@var{filename}, Dwg_Data *@var{dwg})
 Open @var{filename} and decode it, saving information into @var{dwg}.
-Return 0 if successful.
+Return 0 if successful, else the error bitmask (@pxref{Errors}).
+Errors >= @code{DWG_ERR_CRITICAL} are fatal.
 @end deftypefn
+
+@deftypefn {Function} int dxf_read_file (const char *@var{filename}, Dwg_Data *@var{dwg})
+Open the ASCII or binary DXF @var{filename} and import it into @var{dwg}.
+Not available with @code{--disable-dxf}.
+Return 0 if successful, else the error bitmask.
+@end deftypefn
+
+Free all the decoded data with @code{dwg_free (dwg)}, which does not
+free the @code{Dwg_Data} struct itself.
 
 You can then iterate over the entities in model space or paper space
 via two ways:
@@ -1065,14 +1132,22 @@ For each entity or object type (i.e. a non-graphical dwg object, also tables)
 there also exist the simple and expensive @code{dwg_getall_ENTITY} and @code{dwg_getall_OBJECT}
 functions:
 
-@deftypefn {Function} int dwg_getall_ENTITY (Dwg_Object_Ref *@var{block_header_ref})
+@deftypefn {Function} {Dwg_Entity_ENTITY **} dwg_getall_ENTITY (Dwg_Object_Ref *@var{block_header_ref})
 Return a malloc'ed NULL-terminated array of all such entities for Model Space,
-Paper Space or an individual block.
+Paper Space or an individual block, or NULL if there is none.
 @end deftypefn
 
-@deftypefn {Function} int dwg_getall_OBJECT (Dwg_Data *@var{dwg})
-Return a malloc'ed NULL-terminated array of all such DWG objects.
+@deftypefn {Function} {Dwg_Object_OBJECT **} dwg_getall_OBJECT (Dwg_Data *@var{dwg})
+Return a malloc'ed NULL-terminated array of all such DWG objects,
+or NULL if there is none.
 @end deftypefn
+
+To iterate over all objects in the order of their handles use
+@code{dwg_get_first_object (dwg, type)} and
+@code{dwg_get_next_object (dwg, type, index)}, or
+@code{dwg_next_object (obj)} and @code{dwg_next_entity (obj)}.
+Handles are resolved to objects via @code{dwg_resolve_handle (dwg, absref)}
+or @code{dwg_ref_object (dwg, ref)}.  @xref{Utility functions}.
 
 The decoder is driven by the fields definition in the @file{src/dwg.spec}, which adds each
 field to the object. This is done in the @file{src/decode.c} or @file{src/decode_r2007.c}.
@@ -1100,39 +1175,37 @@ The default codepage is Latin-1, 30.
 The highest level function for encoding a bitstream to a file is
 @code{dwg_write_file}, which dumps the dwg to a file.
 
-@deftypefn {Function} int dwg_write_file (char *@var{filename}, Dwg_Data *@var{dwg})
-Open @var{filename} and write the @var{dwg} to it.
+@deftypefn {Function} int dwg_write_file (const char *@var{filename}, const Dwg_Data *@var{dwg})
+Open @var{filename} and write the @var{dwg} to it, in the version
+@code{dwg->header.version}.
 Return 0 if successful.
 @end deftypefn
 
-@deftypefn {Function} int dxf_write_file (char *@var{filename}, Dwg_Data *@var{dwg}, int @var{binary})
+@deftypefn {Function} int dxf_write_file (const char *@var{filename}, const Dwg_Data *@var{dwg}, const int @var{binary})
 Open @var{filename} and write the @var{dwg} to it as ASCII DXF, or as binary DXF
 if @var{binary} is non-zero. An existing file is not overwritten.
 Return 0 if successful. Errors >= @code{DWG_ERR_CRITICAL} are fatal.
 @end deftypefn
 
-@deftypefn {Function} int dwg_write_json (char *@var{filename}, Dwg_Data *@var{dwg})
-@deftypefnx {Function} int dwg_write_geojson (char *@var{filename}, Dwg_Data *@var{dwg})
+@deftypefn {Function} int dwg_write_json (const char *@var{filename}, const Dwg_Data *@var{dwg})
+@deftypefnx {Function} int dwg_write_geojson (const char *@var{filename}, const Dwg_Data *@var{dwg})
 Open @var{filename} and write the @var{dwg} to it as JSON, or as GeoJSON.
 Set @code{DWG_OPTS_MINIMAL} in @var{dwg->opts} for minimal JSON.
 An existing file is not overwritten. Not available with @code{--disable-json}.
 Return 0 if successful. Errors >= @code{DWG_ERR_CRITICAL} are fatal.
 @end deftypefn
 
-@xref{add api} for:
-@deftypefn {Function} Dwg_Data* dwg_add_Document (const Dwg_Version_Type @var{version},
-                                            const int @var{imperial}, const int @var{loglevel})
-Creates an initial template dwg structure in memory, suitable to be written to a DWG or DXF file,
-without any additional table records or entities. Creates ModelSpace, PaperSpace and most Tables
-and basic Dictionaries.
-@end deftypefn
-and how to add entities and objects from scratch.
+@xref{add api} for @code{dwg_new_Document}, which creates an initial
+template dwg structure in memory, and how to add entities and objects
+from scratch.
 
 Low level-functions:
 
 @deftypefn {Function} int dwg_add_object (Dwg_Data *@var{dwg})
-Adds a new uninitialized object to the @var{dwg->object}[] array.
-Return 0 or -1 if successful, otherwise DWG_ERR_OUTOFMEM. -1 is the array was re-allocated.
+Adds a new uninitialized object to the @var{dwg->object}[] array,
+at @code{&dwg->object[dwg->num_objects - 1]}.
+Return 0 or -1 if successful, otherwise DWG_ERR_OUTOFMEM. -1 if the array was re-allocated,
+then all old object pointers are invalid.
 @end deftypefn
 
 Then for each object or entity type there is a
@@ -1172,13 +1245,18 @@ the VX name, which does not exists anymore since r2000.
 
 A very simple example using the add API is the example program @xref{dwgadd}.
 
-@deftypefn {Function} Dwg_Data dwg_add_Document (const Dwg_Version_Type @var{version}, const int @var{imperial}, const int @var{loglevel}))
+@deftypefn {Function} {Dwg_Data *} dwg_new_Document (const Dwg_Version_Type @var{version}, const int @var{imperial}, const int @var{loglevel})
 
 Creates an initial template dwg structure in memory, suitable to be written to a DWG or DXF file,
 without any additional table records or entities. Creates ModelSpace, PaperSpace and most Tables
-and basic Dictionaries.
+and basic Dictionaries.  Free it with @code{dwg_free (dwg)} and @code{free (dwg)}.
 
 When writing DWG, a @var{version} of R_2000 is recommended, but all versions can be written. R_2007 is written natively (@file{src/encode_r2007.c}), objects from newer versions are downconverted, e.g. TABLESTYLE loses its custom cell styles. For DXF you can try all versions R_13 - R_2018.
+@end deftypefn
+
+@deftypefn {Function} int dwg_add_Document (Dwg_Data *@var{dwg}, const int @var{imperial})
+The same for an existing, zero'd @var{dwg} with its version already set.
+Return 0 if successful.
 @end deftypefn
 
 
@@ -1223,8 +1301,57 @@ The DWG Document consists of 3 basic entity containers @code{ModelSpace}, @code{
 
 Helper functions:
 
-@deftypefn {Function} dwg_add_u8_input (Dwg_Data *restrict @var{dwg}, const char *restrict @var{u8str})
-Convert UTF-8 strings to BITCODE_T fields. Returns a copy of the string. All external API's only deal with UTF-8 strings.
+@deftypefn {Function} BITCODE_T dwg_add_u8_input (Dwg_Data *restrict @var{dwg}, const char *restrict @var{u8str})
+Convert UTF-8 strings to BITCODE_T fields. Returns a copy of the string, stored as UTF-8.
+Free it with @code{free}. All external API's only deal with UTF-8 strings.
+@end deftypefn
+
+@deftypefn {Function} BITCODE_T dwg_string_new (const char *restrict @var{u8str})
+Creates a new string from UTF-8 text. Free it with @code{free}.
+@end deftypefn
+
+@deftypefn {Function} {char *} dwg_string_utf8 (const BITCODE_T @var{str}, int *@var{isnew})
+The UTF-8 text of a string field.  *@var{isnew} is set to 1 if the text
+had to be converted, then the caller must free it.
+@end deftypefn
+
+@deftypefn {Function} int dwg_add_class (Dwg_Data *restrict @var{dwg}, const char *@var{dxfname}, const char *@var{cppname}, const char *@var{appname}, const bool @var{is_entity})
+Adds a CLASS, without the proxy flags.  Returns 0 on success, -1 on error.
+@end deftypefn
+
+@deftypefn {Function} int dwg_require_class (Dwg_Data *restrict @var{dwg}, const char *@var{dxfname}, const size_t @var{len})
+Adds the CLASS of @var{dxfname} with its defaults, if it does not exist yet.
+@end deftypefn
+
+@deftypefn {Function} int dwg_insert_entity (Dwg_Object_BLOCK_HEADER *restrict @var{blkhdr}, Dwg_Object *restrict @var{obj})
+Inserts the entity into model space, paper space or another block.
+@end deftypefn
+
+The ACIS entities (3DSOLID, REGION, BODY and the surfaces) get the
+wireframe data of their faces, the isolines, as the DWG has them and the
+DXF has not:
+
+@deftypefn {Function} int dwg_acis_wireframe (Dwg_Object *restrict @var{obj})
+Generates the wireframe data of an ACIS entity from its ACIS data, and
+replaces existing wires.  Returns 0 on success.  Not for the curves of
+B-spline surfaces.
+@end deftypefn
+
+@deftypefn {Function} void dwg_acis_wireframe_fixup (Dwg_Data *restrict @var{dwg})
+Generates it for all ACIS entities with ACIS data, but without wireframe
+data, as after the DXF import.
+@end deftypefn
+
+@deftypefn {Function} size_t dwg_sab_magic_len (const unsigned char *restrict @var{data}, size_t @var{size}, int *restrict @var{is_asm})
+The length of the SAB magic at the start of @var{data}: @code{"ACIS BinaryFile"},
+@code{"ASM BinaryFile4"} or @code{"ASM BinaryFile"}, each optionally followed by
+a NUL.  0 if @var{data} is no SAB.  Sets the optional *@var{is_asm} for the
+ASM variants.
+@end deftypefn
+
+@deftypefn {Function} int dwg_convert_SAT_to_SAB (const char *restrict @var{sat}, BITCODE_RC **restrict @var{sabp}, BITCODE_BL *restrict @var{sizep})
+Converts a SAT text of the geometry which the add API creates to the
+ASM SAB of r2013+.  Returns 0 on success, with the malloc'ed data.
 @end deftypefn
 
 @node dynapi
@@ -1243,41 +1370,45 @@ or converted utf8 string.
 @var{entity} is of type @code{dwg_ent_generic}, that is the pointer to the object specific struct.
 @var{dxfname} is the dxfname of the object, @var{fieldname} is the field or property name of the field to be read from,
 *@var{out} the result pointer and the optional *@var{fp} is filled by the information for this field.
+Text fields are returned as @code{BITCODE_T} (@code{Dwg_String*}), not as @code{char*}.
+Use the utf8text functions or @code{dwg_string_utf8} for their UTF-8 text.
 @end deftypefn
 
 @deftypefn {Function} bool dwg_dynapi_common_value (void *@var{entity}, const char *@var{fieldname}, void *@var{out}, Dwg_DYNAPI_field *@var{fp})
 This accesses the common @code{Dwg_Object_Object*} or @code{Dwg_Object_Entity*} fields.
 @end deftypefn
 
-@deftypefn {Function} bool dwg_dynapi_header_value (void *@var{dwg}, const char *@var{fieldname}, void *@var{out}, Dwg_DYNAPI_field *@var{fp})
+@deftypefn {Function} bool dwg_dynapi_header_value (const Dwg_Data *@var{dwg}, const char *@var{fieldname}, void *@var{out}, Dwg_DYNAPI_field *@var{fp})
 This accesses the Header (or sometimes also called Database) fields.
 @end deftypefn
 
-@deftypefn {Function} bool dwg_dynapi_subclass_value (void *@var{ptr}, const char *@var{subclass}, const char *@var{fieldname}, void *@var{out}, Dwg_DYNAPI_field *@var{fp})
+@deftypefn {Function} bool dwg_dynapi_subclass_value (const void *@var{ptr}, const char *@var{subclass}, const char *@var{fieldname}, void *@var{out}, Dwg_DYNAPI_field *@var{fp})
 This accesses a subclass, a structure within the object.
 @end deftypefn
 
 The utf8text functions convert version-specific text strings to UTF-8 strings. Internally the dwg stores strings
 as TU (unicode) or TV (single-byte codepage). The API treats all strings as UTF-8, as with JSON, DXF or the add API.
 
-@deftypefn {Function} bool dwg_dynapi_entity_utf8text (void *@var{entity}, const char *@var{dxfname}, const char *@var{fieldname}, char *@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
-isnewp is set to 1 f the string is a fresh copy, for unicode strings.
+@deftypefn {Function} bool dwg_dynapi_entity_utf8text (void *@var{entity}, const char *@var{dxfname}, const char *@var{fieldname}, char **@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
+Sets *@var{textp} to the UTF-8 text.  *@var{isnewp} is set to 1 if the
+text was converted to a fresh copy, which needs to be freed, as with
+UTF-16 or a codepage.  Only for text fields.
 @end deftypefn
 
-@deftypefn {Function} bool dwg_dynapi_common_utf8text (void *@var{entity}, const char *@var{fieldname}, char *@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
+@deftypefn {Function} bool dwg_dynapi_common_utf8text (void *@var{entity}, const char *@var{fieldname}, char **@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
 @end deftypefn
 
-@deftypefn {Function} bool dwg_dynapi_header_utf8text (void *@var{dwg}, const char *@var{fieldname}, char *@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
+@deftypefn {Function} bool dwg_dynapi_header_utf8text (const Dwg_Data *@var{dwg}, const char *@var{fieldname}, char **@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
 This accesses the Header (or sometimes also called Database) fields.
 @end deftypefn
 
-@deftypefn {Function} bool dwg_dynapi_subclass_utf8text (void *@var{ptr}, const char *@var{subclass}, const char *@var{fieldname}, char *@var{textp}, int *@var{isnewp}, Dwg_DYNAPI_field *@var{fp})
-This accesses a subclass, a structure within the object.
-@end deftypefn
-
 The setters don't differentiate between common values and strings.
+With @var{is_utf8} set, the value of a text field is a pointer to a
+UTF-8 string (@code{const char**}), which is stored as a copy.  Without it
+the value is a pointer to a string (@code{BITCODE_T*}), which is
+duplicated.  The old text is freed.
 
-@deftypefn {Function} bool dwg_dynapi_entity_set_value (dwg_ent_generic *@var{_obj}, const char *@var{fieldname}, const void *@var{value}, const bool @var{is_utf8})
+@deftypefn {Function} bool dwg_dynapi_entity_set_value (dwg_ent_generic *@var{_obj}, const char *@var{dxfname}, const char *@var{fieldname}, const void *@var{value}, const bool @var{is_utf8})
 Sets the ENTITY.fieldname to a value.
 A malloc'ed struct is passed by ptr, not by the content.
 A non-malloc'ed struct is set by content.
@@ -1291,6 +1422,27 @@ If is_utf8 is set, the given value is a UTF-8 string, and will be converted to T
 @deftypefn {Function} bool dwg_dynapi_common_set_value (dwg_ent_generic *@var{_obj}, const char *@var{fieldname}, const void *@var{value}, const bool @var{is_utf8})
 @end deftypefn
 
+The field types, e.g. for custom type checks, are returned by:
+
+@deftypefn {Function} {const Dwg_DYNAPI_field *} dwg_dynapi_header_field (const char *@var{fieldname})
+@deftypefnx {Function} {const Dwg_DYNAPI_field *} dwg_dynapi_entity_field (const char *@var{name}, const char *@var{fieldname})
+@deftypefnx {Function} {const Dwg_DYNAPI_field *} dwg_dynapi_subclass_field (const char *@var{name}, const char *@var{fieldname})
+@deftypefnx {Function} {const Dwg_DYNAPI_field *} dwg_dynapi_common_entity_field (const char *@var{fieldname})
+@deftypefnx {Function} {const Dwg_DYNAPI_field *} dwg_dynapi_common_object_field (const char *@var{fieldname})
+The @code{is_string} bit of a field is set for text fields, a
+@code{BITCODE_T}.
+@end deftypefn
+
+@deftypefn {Function} {char *} dwg_dynapi_handle_name (const Dwg_Data *@var{dwg}, Dwg_Object_Ref *@var{hdl}, int *@var{alloced})
+Returns the name of the object of the handle as UTF-8, if it has a name
+field.  Sets *@var{alloced} if the name was converted to a fresh copy.
+@end deftypefn
+
+@deftypefn {Function} bool is_dwg_entity (const char *@var{name})
+@deftypefnx {Function} bool is_dwg_object (const char *@var{name})
+Checks if the name is a valid ENTITY, or OBJECT name.
+@end deftypefn
+
 See the sourcecode of the importers or programs for the usage of the API's.
 
 @node strings
@@ -1299,8 +1451,13 @@ See the sourcecode of the importers or programs for the usage of the API's.
 @cindex strings
 
 Internally the DWG consists of multiple different string formats, @pxref{Types}.
-The most important are @code{BITCODE_TV} (i.e. @code{char*}) encoded according to @code{dwg->header.codepage},
-and @code{BITCODE_TU} (i.e. @code{wchar_t} on Windows, UCS-2).
+All text fields are a @code{BITCODE_T}, a @code{Dwg_String*}, which knows
+its length, its encoding and its char width: single-byte text
+(@code{BITCODE_TV}) encoded according to @code{dwg->header.codepage}, UTF-16
+(@code{BITCODE_TU}, i.e. @code{wchar_t} on Windows, UCS-2), or UTF-8 when
+imported.  It is converted on output only.  Get the UTF-8 text via
+@code{dwg_string_utf8}, create a string with @code{dwg_string_new} or
+@code{dwg_add_u8_input}, and free it with @code{free}.
 
 Externally most functions get and set strings as UTF-8, as in DXF or JSON.
 
@@ -1330,6 +1487,86 @@ DWG to DXF/JSON: decode keeps the T and TU strings as TV or TU. out_dxf/json tra
 
 add api to DWG/DXF: add reads strings as UTF-8, and encodes it from UTF-8 to TV or TU. add sets DWG_OPTS_IN.
 
+
+@node Utility functions
+@section Utility functions
+
+@cindex functions, utility
+
+The most used helpers of @file{dwg.h}.  Names and strings are ASCII or
+UTF-8, returned strings are UTF-8.
+
+@table @code
+@item dwg_api_version_string (), dwg_api_package_string ()
+The version, and the package name with the version.
+@item dwg_version_type (version), dwg_version_as (name), dwg_version_hdr_type (hdr)
+Convert a @code{Dwg_Version_Type} to its name, as @code{"r2000"}, a name
+or a DWG magic as @code{"AC1015"} back to the version.
+@item dwg_free (dwg), dwg_free_object (obj)
+Free all the data of the DWG, but not the @code{Dwg_Data} struct itself,
+or one object with all its fields.
+@item dwg_resolve_handle (dwg, absref), dwg_resolve_handle_silent (dwg, absref)
+The object of an absolute handle value, or NULL.
+@item dwg_ref_object (dwg, ref), dwg_ref_object_relative (dwg, ref, obj)
+The object of a handle reference, resolving a relative one by its
+object.
+@item dwg_next_handle (dwg), dwg_next_handseed (dwg)
+The next free handle value, the latter bumps @code{$HANDSEED}.
+@item dwg_block_control (dwg), dwg_model_space_ref (dwg), dwg_paper_space_ref (dwg)
+@itemx dwg_model_space_object (dwg), dwg_paper_space_object (dwg)
+The BLOCK_CONTROL object, and the model and paper space block headers.
+@item get_first_owned_entity (hdr), get_next_owned_entity (hdr, current)
+Iterate over the entities of a block header.
+@item get_first_owned_subentity (owner), get_next_owned_subentity (owner, current)
+Iterate over the subentities of an INSERT or POLYLINE: ATTRIB or VERTEX.
+@item get_first_owned_block (hdr), get_next_owned_block (hdr, current), get_last_owned_block (hdr)
+The BLOCK entity of a block header, the next owned entity, and the ENDBLK.
+@item dwg_next_object (obj), dwg_next_entity (obj)
+The next object or entity in the object array.
+@item dwg_get_first_object (dwg, type), dwg_get_next_object (dwg, type, index)
+The first, or next object of a type.
+@item dwg_get_num_objects (dwg), dwg_get_num_entities (dwg), dwg_get_entities (dwg)
+@itemx dwg_get_layer_count (dwg), dwg_get_layers (dwg), dwg_get_entity_layer (ent)
+Count and collect the objects, entities and layers.
+@item dwg_find_tablehandle (dwg, name, table), dwg_find_tablehandle_index (dwg, index, table)
+The handle of the named table record, as @code{"Standard"} in @code{"STYLE"},
+case-insensitive.
+@item dwg_handle_name (dwg, table, handle)
+The name of the table record of the handle.
+@item dwg_ctrl_table (dwg, table), dwg_find_table_control (dwg, table)
+The control object of the table, as @code{"LAYER"}, or of
+@code{"LAYER_CONTROL"}.
+@item dwg_find_nod (dwg), dwg_find_dictionary (dwg, name), dwg_find_dicthandle (dwg, dict, name), dwg_find_dicthandle_objname (dwg, dict, name)
+The named object dictionary, a named dictionary, and the entries of a
+dictionary.
+@item dwg_variable_dict (dwg, name)
+The string value of a member of the variable dictionary, not to be freed.
+@item dwg_model_x_min (dwg) @dots{} dwg_model_z_max (dwg), dwg_page_x_min (dwg) @dots{} dwg_page_y_max (dwg)
+The extents of the model and paper space.
+@item dwg_obj_is_table (obj), dwg_obj_is_control (obj), dwg_obj_is_subentity (obj), dwg_obj_has_subentity (obj), dwg_obj_is_3dsolid (obj), dwg_obj_is_acsh (obj), dwg_class_is_entity (klass)
+Classify an object or class.
+@item dwg_object_name (name, &dxfname, &type, &is_entity, &stability)
+Look up an object name, and return its fixed type, DXF name, if it is an
+entity, and its stability.
+@item dwg_supports_obj (dwg, obj), dwg_supports_eed (dwg)
+Whether the version of the DWG can store the object, or EED.
+@item dwg_strip_mtext (mtext), dwg_style_font_file (style, &ttf_flags)
+The plain text of an MTEXT, without its formatting codes, and the font
+file of a STYLE.
+@item dwg_bmp (dwg, &size, &type)
+The preview image: BMP (2), WMF (3) or PNG (6).
+@item dwg_rgb_palette (), dwg_rgb_palette_index (index), dwg_find_color_index (rgb)
+The 256 palette colors as RGB, the RGB value of an index, and the index
+of a RGB value (256, ByLayer, if there is no exact match).
+@item dwg_obj_get_sab (obj, ...), dwg_obj_set_sab (obj, ...), dwg_convert_SAB_to_SAT1 (_obj)
+Get and set the binary ACIS data of an ACIS entity, and convert it to the
+SAT text of the DXF.
+@item dwg_proxy_graphics (ent, ...), dwg_decode_proxy_dxf (obj, ...), dwg_encode_proxy_dxf (obj, ...)
+Decode the graphics of a proxy entity, and the DXF data of a proxy
+object.
+@item dwg_errstrings (error)
+Print the names of the error bits to stderr.  @xref{Errors}.
+@end table
 
 @node Other Formats
 @section Other Formats
@@ -1463,12 +1700,16 @@ All error bitmasks are collected during read or write and returned at the end.
 8192
 @end vtable
 
-Additionally, verbose warning and error messages are printed to stderr.
+@code{dwg_errstrings (error)} prints the names of the set error bits to
+stderr.  Additionally, verbose warning and error messages are printed to
+stderr, depending on the loglevel.
 
 Unhandled class and Invalid type errors of objects are not severe. A
 DWG format can store a serialization of many third party classes and
 objects, and thus we will never be able read all possible types.
 Unknown types are just stored as binary blob without any DXF codes.
+So are the objects of a vertical class without its installed plugin
+(@pxref{Plugins}).
 
 @node Programs
 @chapter Programs
@@ -1755,6 +1996,9 @@ LibreDWG generates library bindings to python and perl5 via
 swig. These can be quite huge, and it is recommended to use @file{ccache}.
 You can easily add bindings to other swig-supported languages, like Go, C#,
 ruby, php, D, lua, tcl, common lisp, ocaml, or others by yourself. Patches accepted.
+
+The bindings get and set all text fields as native UTF-8 strings, not as
+@code{Dwg_String} structs.
 
 Bindings for gambas (which looks very close to VBA) are at
 @uref{https://github.com/LibreDWG/gambas3-bindings, GitHub} and will

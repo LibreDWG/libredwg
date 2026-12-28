@@ -13,8 +13,10 @@ LibreDWG was a fork from LibDWG due to its usage of Esperanto, which
 we think is not the best strategy for a free software project which
 aims to get lots of contributors. LibreDWG is written in English. At
 the moment our decoder (i.e. reader) is done, it can read all DWG
-versions, just some very advanced R2010+ objects with missing plugins
-fail to read and are skipped over. The writer can write all DWG
+versions, just some very advanced R2010+ objects of unknown classes
+fail to read and are skipped over. The classes of the verticals are
+in the plugins libredwg-aec, libredwg-aecc, libredwg-am and
+libredwg-acid, loaded on demand. The writer can write all DWG
 versions, too. Among the example applications we wrote using LibreDWG
 is a reader, a writer, a rewriter (i.e. saveas), an initial SVG and
 Postscript conversion, dxf and json converters, dwggrep to search for
@@ -178,11 +180,12 @@ customize the installation dirs.  Other options recognized by configure are:
     Activates support for the debugging classes. For testing only.
 
     With a shared library the classes of the verticals are in
-    plugins, which are installed beneath libredwg and loaded with the
+    plugins, which are installed beside libredwg and loaded with the
     first object of them in a DWG: libredwg-aec (.so, .dylib or .dll)
-    with the AEC classes (Architecture), libredwg-aecc with the AECC
-    classes (Civil 3D), libredwg-am with the AM classes (Mechanical),
-    libredwg-acid with the ACID classes (Inventor).
+    with the AEC classes of architectural drawings, libredwg-aecc with
+    the AECC classes of civil engineering drawings, libredwg-am with the
+    AM classes of mechanical drawings, libredwg-acid with the ACID
+    classes of the views of 3D parts and assemblies.
     The static library has them built in. Their unstable classes are
     always supported, their debugging classes only with --enable-debug.
 
