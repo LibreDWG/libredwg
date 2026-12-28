@@ -22,6 +22,10 @@ extern unsigned int loglevel;
 // CLANG_DIAG_RESTORE
 #include "tests_common.h"
 
+// from out_json.h
+extern int dwg_write_json_dat (Bit_Chain *restrict dat,
+                               Dwg_Data *restrict dwg);
+
 /* the test's own loglevel, for its ok/fail lines */
 static unsigned int test_loglevel;
 
@@ -740,6 +744,105 @@ section_growth_test (void)
   free (dwg.header.section);
 }
 
+/* An AcDs section with more than 0x7ff segments, most of them empty. The data
+   record of the last segment is read, but not a second datidx segment, and
+   the JSON has the datidx only once. */
+static void
+acds_many_segments_test (void)
+{
+  enum
+  {
+    entries = 0x900,
+    segidx = 0x80,
+    datidx = 0x7000,
+    datidx2 = 0x7080,
+    data = 0x7100,
+    total = 0x9200
+  };
+  const BITCODE_RL values[][2]
+      = { { 24, segidx },  // segidx_offset
+          { 32, entries }, // num_segidx
+          { 40, 2 },       // datidx_segidx
+          // the offsets of the segments
+          { segidx + 48 + 12, segidx },
+          { segidx + 48 + 2 * 12, datidx },
+          { segidx + 48 + 3 * 12, datidx2 },
+          { segidx + 48 + (entries - 1) * 12, data },
+          { datidx + 48, 1 },           // num_entries
+          { datidx + 56, entries - 1 }, // the segment of the record
+          { datidx2 + 48, 2 },
+          { data + 36, 5 },  // objdata_algn_offset
+          { data + 48, 20 }, // the record header, with the handle
+          { data + 56, 0x1234 },
+          { data + 80, 4 }, // the size and the data
+          { data + 84, 0x12345678 } };
+  Bit_Chain dat = EMPTY_CHAIN (total);
+  Dwg_Data dwg = { 0 };
+  int error;
+
+  dat.version = dat.from_version = R_2013;
+  dat.chain = (unsigned char *)calloc (total, 1);
+  if (!dat.chain)
+    {
+      fail ("Out of memory");
+      return;
+    }
+  for (size_t i = 0; i < ARRAY_SIZE (values); i++)
+    {
+      dat.byte = values[i][0];
+      bit_write_RL (&dat, values[i][1]);
+    }
+  memcpy (&dat.chain[segidx], "\254\325segidx", 8);
+  memcpy (&dat.chain[datidx], "\254\325datidx", 8);
+  memcpy (&dat.chain[datidx2], "\254\325datidx", 8);
+  memcpy (&dat.chain[data], "\254\325_data_", 8);
+  dat.byte = 0;
+  dwg.header.version = dwg.header.from_version = R_2013;
+  dwg.object_map = hash_new (16);
+  error = acds_private (&dat, &dwg);
+  acds_assign_sab (&dwg, &dat, &dwg.acds);
+  loglevel = test_loglevel;
+  if (!error && dwg.acds.num_records == 1
+      && dwg.acds.records[0].handle == 0x1234 && dwg.acds.records[0].size == 4
+      && !memcmp (dwg.acds.records[0].data, &dat.chain[data + 84], 4))
+    ok ("AcDs record in segment %d", entries - 1);
+  else
+    fail ("AcDs record in segment %d: error 0x%x, %u records", entries - 1,
+          error, (unsigned)dwg.acds.num_records);
+  if (dwg.acds.datidx.num_entries == 1)
+    ok ("AcDs second datidx is skipped");
+  else
+    fail ("AcDs datidx with %u entries, not 1",
+          (unsigned)dwg.acds.datidx.num_entries);
+#ifndef DISABLE_JSON
+  {
+    Bit_Chain json = { 0 };
+    char line[256];
+    int found = 0;
+
+    json.version = json.from_version = R_2013;
+    json.fh = tmpfile ();
+    if (!json.fh)
+      fail ("no tmpfile");
+    else
+      {
+        error = dwg_write_json_dat (&json, &dwg);
+        rewind (json.fh);
+        while (fgets (line, sizeof line, json.fh))
+          if (strstr (line, "\"di_unknown\""))
+            found++;
+        fclose (json.fh);
+        if (error < DWG_ERR_CRITICAL && found == 1)
+          ok ("AcDs datidx once in the JSON");
+        else
+          fail ("AcDs datidx %d times in the JSON: error 0x%x", found, error);
+      }
+  }
+#endif
+  dwg_free (&dwg);
+  free (dat.chain);
+}
+
 static void
 template_section_growth_test (void)
 {
@@ -800,6 +903,7 @@ main (int argc, char const *argv[])
   object_map_handle_test ();
   attrib_mtext_reactors_test ();
   section_growth_test ();
+  acds_many_segments_test ();
   template_section_growth_test ();
 
   return numfailed () ? 1 : 0;

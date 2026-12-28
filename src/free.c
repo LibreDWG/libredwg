@@ -1887,8 +1887,7 @@ static int
 dwg_free_acds (Dwg_Data *dwg)
 {
   Dwg_AcDs *_obj = &dwg->acds;
-  // the spec returns early with too many segments (> 0x7ff), when the arrays
-  // were already allocated
+  // the arrays are already freed, unless the spec returns early
   (void)dwg_free_acds_private (dwg);
   FREE_IF (_obj->segidx);
   FREE_IF (_obj->segments);
