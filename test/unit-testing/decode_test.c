@@ -665,6 +665,56 @@ object_map_handle_test (void)
     }
 }
 
+/* The AcDs segment index may be the last segment, encode_acds writes it so
+   with blob01 segments. An entry has 12 bytes there. */
+static void
+acds_segidx_at_end_test (void)
+{
+  enum
+  {
+    entries = 100,
+    offset = 0x80,
+    total = offset + 48 + entries * 12
+  };
+  unsigned char chain[total] = { 0 };
+
+  for (int i = 0; i < 2; i++)
+    {
+      Dwg_Data dwg = { 0 };
+      Bit_Chain dat = { 0 };
+      int error;
+
+      dat.chain = chain;
+      dat.size = total;
+      dat.version = dat.from_version = R_2013;
+      dwg.header.version = dwg.header.from_version = R_2013;
+      chain[24] = offset; // segidx_offset
+      // num_segidx. The second time more than the bytes left
+      chain[32] = i ? entries + 5 : entries;
+      memcpy (&chain[offset], "\xac\xd5segidx", 8);
+      chain[total - 12] = offset; // the last entry
+      chain[total - 4] = 48;
+      error = acds_private (&dat, &dwg);
+      loglevel = test_loglevel;
+      if (i)
+        {
+          if (error & DWG_ERR_VALUEOUTOFBOUNDS)
+            ok ("AcDs segidx past the end is refused");
+          else
+            fail ("AcDs segidx past the end: error 0x%x", error);
+        }
+      else if (!error && dwg.acds.segidx
+               && dwg.acds.segidx[entries - 1].offset == offset
+               && dwg.acds.segidx[entries - 1].size == 48)
+        ok ("AcDs segidx at the end of the section");
+      else
+        fail ("AcDs segidx at the end of the section: error 0x%x", error);
+      if (!dwg.acds.segidx)
+        dwg.acds.num_segidx = 0; // as read_2004_section_acds
+      dwg_free (&dwg);
+    }
+}
+
 /* A R2018 multi-line ATTRIB with 65536 reactors of its embedded MTEXT, but
    without their handles. They were all read past the handle stream, also
    when the object was freed: with a 32-bit number and a logged error for
@@ -901,6 +951,7 @@ main (int argc, char const *argv[])
   r2007_rs_correction_tests ();
   r2007_class_versions_test ();
   object_map_handle_test ();
+  acds_segidx_at_end_test ();
   attrib_mtext_reactors_test ();
   section_growth_test ();
   acds_many_segments_test ();

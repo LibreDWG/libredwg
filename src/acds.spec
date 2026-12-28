@@ -49,8 +49,8 @@
       LOG_ERROR ("Invalid segidx_offset");
       return DWG_ERR_VALUEOUTOFBOUNDS;
     }
-  if ((size_t)(_obj->num_segidx * sizeof (Dwg_AcDs_SegmentIndex)) >
-      (size_t)(dat->size - dat->byte))
+  // an entry has 12 bytes, RLL + RL. In memory it is padded to 16
+  if (_obj->num_segidx > (dat->size - dat->byte) / 12)
     {
       LOG_ERROR ("Invalid num_segidx");
       return DWG_ERR_VALUEOUTOFBOUNDS;
