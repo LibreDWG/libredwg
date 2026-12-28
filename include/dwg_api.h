@@ -12764,7 +12764,8 @@ extern "C"
      the VX name, which does not exists anymore since r2000.
 
      When writing DWG, a version of R_2000 is recommended, but all versions
-     can be written. For DXF you can try all versions >= R_13.
+     can be written. DXF can be written for all versions since R_2_10, not
+     for R_1_40 and R_2_20.
    */
 
   EXPORT Dwg_Data *dwg_new_Document (const Dwg_Version_Type version,

@@ -72,10 +72,8 @@ help (void)
   printf ("  -v[0-9], --verbose [0-9]  verbosity\n");
   printf ("  --as rNNNN                save as version\n");
   printf ("              Valid versions:\n");
-  printf (
-      "                r12, r14, r2000, r2004, r2007, r2010, r2013, r2018\n");
-  printf ("              Experimental versions:\n");
-  printf ("                r9, r10, r11\n");
+  printf ("                r2.10, r2.21, r2.6, r9, r10, r11, r12, r13, r14,\n"
+          "                r2000, r2004, r2007, r2010, r2013, r2018\n");
   printf ("  -m, --minimal             only $ACADVER, HANDSEED, the needed "
           "TABLES and ENTITIES\n");
   printf ("  -b, --binary              save as binary DXB\n");
@@ -90,10 +88,8 @@ help (void)
   printf ("  -v[0-9]     verbosity\n");
   printf ("  -a rNNNN    save as version\n");
   printf ("              Valid versions:\n");
-  printf (
-      "                r12, r14, r2000, r2004, r2007, r2010, r2013, r2018\n");
-  printf ("              Experimental versions:\n");
-  printf ("                r9, r10, r11\n");
+  printf ("                r2.10, r2.21, r2.6, r9, r10, r11, r12, r13, r14,\n"
+          "                r2000, r2004, r2007, r2010, r2013, r2018\n");
   printf ("  -m          minimal, only $ACADVER, HANDSEED, the needed TABLES "
           "and ENTITIES\n");
   printf ("  -b          save as binary DXF\n");

@@ -74,8 +74,8 @@ help (void)
   printf ("  -v[0-9], --verbose [0-9]  verbosity\n");
   printf ("  --as rNNNN                save as version\n");
   printf ("              Valid versions:\n");
-  printf ("                r9, r10, r11, r12, r13, r14, r2000, r2004, r2007,"
-          "                r2010, r2013, r2018\n");
+  printf ("                r2.10, r2.21, r2.6, r9, r10, r11, r12, r13, r14,\n"
+          "                r2000, r2004, r2007, r2010, r2013, r2018\n");
 #  ifndef DISABLE_JSON
   printf ("  -I fmt,  --format fmt     DWG, DXF, DXFB, JSON\n");
 #  else
@@ -94,8 +94,8 @@ help (void)
   printf ("  -v[0-9]     verbosity\n");
   printf ("  -a rNNNN    save as version\n");
   printf ("              Valid versions:\n");
-  printf ("                r9, r10, r11, r12, r13, r14, r2000, r2004, r2007,"
-          "                r2010, r2013, r2018\n");
+  printf ("                r2.10, r2.21, r2.6, r9, r10, r11, r12, r13, r14,\n"
+          "                r2000, r2004, r2007, r2010, r2013, r2018\n");
 #  ifndef DISABLE_JSON
   printf ("  -I fmt      fmt: DWG, DXF, DXFB, JSON\n");
 #  else
@@ -372,7 +372,10 @@ main (int argc, char *argv[])
       if (error >= DWG_ERR_CRITICAL)
         goto free;
 
-      if (!version)
+      // the readers overwrite the version hint with the input version
+      if (version)
+        dat.version = dwg.header.version = dwg_version;
+      else
         dat.version = dwg.header.version = dwg.header.from_version;
       if (minimal)
         dwg.opts |= DWG_OPTS_MINIMAL;
