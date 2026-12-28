@@ -91,9 +91,9 @@
 #endif
 
   // without the segidx array (a truncated segidx segment) no segment
-  // can be located
-  _REPEAT_NF ((_obj->segidx ? _obj->num_segidx : 0), segments,
-              Dwg_AcDs_Segment, 1)
+  // can be located. num_segidx was checked against the section size above
+  _REPEAT_CNF ((_obj->segidx ? _obj->num_segidx : 0), segments,
+               Dwg_AcDs_Segment, 1)
   REPEAT_BLOCK
       if (_obj->segidx[rcount1].offset)
         {
@@ -194,7 +194,13 @@
         break;
       case 1:
         if (_obj->datidx_segidx != rcount1)
-          LOG_WARN ("Possibly wrong datidx_segidx %d for %d", _obj->datidx_segidx, rcount1);
+          {
+            LOG_WARN ("Possibly wrong datidx_segidx %d for %d", _obj->datidx_segidx, rcount1);
+#ifndef IS_FREE
+            // read and write only that one, all others could share its bytes
+            break;
+#endif
+          }
         SUB_FIELD_RL (datidx,num_entries, 0);
         SUB_FIELD_RL (datidx,di_unknown, 0);
         REPEAT2 (datidx.num_entries, datidx.entries, Dwg_AcDs_DataIndex_Entry)
@@ -210,7 +216,12 @@
         break;
       case 3:
         if (_obj->schidx_segidx != rcount1)
-          LOG_WARN ("Possibly wrong schidx_segidx %d for %d", _obj->schidx_segidx, rcount1);
+          {
+            LOG_WARN ("Possibly wrong schidx_segidx %d for %d", _obj->schidx_segidx, rcount1);
+#ifndef IS_FREE
+            break;
+#endif
+          }
         SUB_FIELD_RL (schidx,num_props, 0); // or RLL
         SUB_FIELD_RL (schidx,si_unknown_1, 0);
         REPEAT2 (schidx.num_props, schidx.props, Dwg_AcDs_SchemaIndex_Prop)
@@ -296,7 +307,12 @@
         break;
       case 5: // search
         if (_obj->search_segidx != rcount1)
-          LOG_WARN ("Possibly wrong search_segidx %d for %d", _obj->search_segidx, rcount1);
+          {
+            LOG_WARN ("Possibly wrong search_segidx %d for %d", _obj->search_segidx, rcount1);
+#ifndef IS_FREE
+            break;
+#endif
+          }
         SUB_FIELD_RL (search,num_search, 0);
         REPEAT2 (search.num_search, search.search, Dwg_AcDs_Search_Data)
         REPEAT_BLOCK
