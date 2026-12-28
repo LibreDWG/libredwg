@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reini Urban <reini.urban@gmail.com>
+Date: Sun, 27 Dec 2026 23:21:12 +0100
+Subject: [PATCH] Add .tarball-version for the build from the git tag
+
+Without .git, build-aux/git-version-gen reads the version from
+.tarball-version, which only the dist tarball has. Else VERSION is
+UNKNOWN. Debian only.
+---
+ .tarball-version | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 .tarball-version
+
+diff --git a/.tarball-version b/.tarball-version
+new file mode 100644
+index 000000000..2856407c0
+--- /dev/null
++++ b/.tarball-version
+@@ -0,0 +1 @@
++0.15
+-- 
+2.98.0
+

@@ -28,8 +28,8 @@ if ! head -n 1 "$srcdir/.appveyor.yml" | grep -Eq "^[[:space:]]*version:[[:space
   echo ".appveyor.yml first line must contain version: $VERSION" >&2
   exit 1
 fi
-if ! grep -Eq "^Version:[[:space:]]*$VERSION|$$)" "$srcdir/libredwg.spec"; then
-  echo "libredwg.spec Version: must be $VERSION" >&2
+if ! grep -Eq "^Version:[[:space:]]*$VERSION|$$)" "$srcdir/pkg/fedora/libredwg.spec"; then
+  echo "pkg/fedora/libredwg.spec Version: must be $VERSION" >&2
   exit 1
 fi
 if ! grep -Eq "^[[:space:]]*Release[[:space:]]+$VERSION|$$)" "$srcdir/ChangeLog"; then

@@ -1,0 +1,359 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: LibreDWG
+Source: https://www.gnu.org/software/libredwg/
+Files-Excluded:
+ src/codepages/GB2312.TXT
+ src/codepages/JOHAB.TXT
+Comment: GB2312.TXT and JOHAB.TXT carry the old non-free Unicode license
+ (#854209). They are only used to regenerate src/codepages/GB2312.h and
+ JOHAB.h, which are in the source.
+
+Files: *
+Copyright: 2003-2026 Free Software Foundation, Inc
+License: GPL-3+
+
+Files: build-aux/clang-format.sh build-aux/clang-format-all.sh
+Copyright: 2016 Evan Klitzke <evan@eklitzke.org>
+           2019 Reini Urban <rurban@cpan.org>
+License: GPL-3+
+
+Files: build-aux/config.rpath
+Copyright: 1996-2003 Free Software Foundation, Inc.
+License: GPL-3+-with-Autoconf-exception
+Comment: Taken from GNU libtool, 2001
+ Originally by Gordon Matzigkeit <gord@gnu.ai.mit.edu>, 1996
+
+Files: build-aux/codecov_io.sh
+Copyright: 2015 Codecov
+License: Apache-2.0
+Comment: Apache License Version 2.0, January 2004
+ https://github.com/codecov/codecov-bash/blob/master/LICENSE
+
+Files: m4/ax_add_fortify_source.m4
+Copyright: 2017 David Seifert <soap@gentoo.org>
+           2019, 2023 Reini Urban <rurban@cpan.org>
+License: FSFAP
+
+Files: m4/ax_append_compile_flags.m4 m4/ax_append_link_flags.m4
+Copyright: 2011 Maarten Bosmans <mkbosmans@gmail.com>
+License: FSFAP
+
+Files: m4/ax_append_flag.m4 m4/ax_check_compile_flag.m4 m4/ax_check_link_flag.m4
+Copyright: 2008 Guido U. Draheim <guidod@gmx.de>
+           2011 Maarten Bosmans <mkbosmans@gmail.com>
+License: FSFAP
+
+Files: m4/ax_check_aligned_access_required.m4
+Copyright: 2008 Guido U. Draheim <guidod@gmx.de>
+License: FSFAP
+
+Files: m4/ax_compiler_flags_cflags.m4 m4/ax_compiler_flags_ldflags.m4
+Copyright: 2014, 2015 Philip Withnall <philip@tecnocode.co.uk>
+           2017, 2018 Reini Urban <rurban@cpan.org>
+License: FSFAP
+
+Files: m4/ax_compiler_flags_gir.m4
+Copyright: 2015 Philip Withnall <philip@tecnocode.co.uk>
+License: FSFAP
+
+Files: m4/ax_compiler_flags.m4
+Copyright: 2014, 2015 Philip Withnall <philip@tecnocode.co.uk>
+           2015 David King <amigadave@amigadave.com>
+License: FSFAP
+
+Files: m4/ax_c_restrict.m4
+Copyright: 2019 Reini Urban <rurban@cpan.org>
+License: FSFAP
+
+Files: m4/ax_include_strcasecmp.m4
+Copyright: 2012 Leo Davis <ldavis@speechfxinc.com>
+License: FSFAP
+
+Files: m4/ax_is_release.m4
+Copyright: 2015 Philip Withnall <philip@tecnocode.co.uk>
+           2016 Collabora Ltd.
+License: FSFAP
+
+Files: m4/ax_pkg_swig.m4
+Copyright: 2008 Sebastian Huber <sebastian-huber@web.de>
+           2008 Alan W. Irwin
+           2008 Rafael Laboissiere <rafael@laboissiere.net>
+           2008 Andrew Collier
+           2011 Murray Cumming <murrayc@openismus.com>
+           2018 Reini Urban <rurban@cpan.org>
+           2021 Vincent Danjean <Vincent.Danjean@ens-lyon.org>
+License: GPL-2+ with Autoconf-2.0~Archive exception
+
+Files: m4/ax_printf_size_t.m4
+Copyright: 2012 Daniel Richard G. <skunk@iSKUNK.ORG>
+License: FSFAP
+
+Files: m4/ax_python_devel.m4
+Copyright: 2009 Sebastian Huber <sebastian-huber@web.de>
+           2009 Alan W. Irwin
+           2009 Rafael Laboissiere <rafael@laboissiere.net>
+           2009 Andrew Collier
+           2009 Matteo Settenvini <matteo@member.fsf.org>
+           2009 Horst Knorr <hk_classes@knoda.org>
+           2013 Daniel Mullner <muellner@math.stanford.edu>
+License: GPL-3+ with Autoconf-2.0~Archive exception
+
+Files: m4/ax_require_defined.m4
+Copyright: 2014 Mike Frysinger <vapier@gentoo.org>
+License: FSFAP
+
+Files: m4/ax_swig_python.m4
+Copyright: 2008 Sebastian Huber <sebastian-huber@web.de>
+           2008 Alan W. Irwin
+           2008 Rafael Laboissiere <rafael@laboissiere.net>
+           2008 Andrew Collier
+License: GPL-2+ with Autoconf-2.0~Archive exception
+
+Files: m4/iconv.m4
+Copyright: 2000-2002, 2007-2014, 2016-2024 Free Software Foundation, Inc.
+License: FSFULLR
+
+Files: m4/lib-ld.m4 m4/lib-link.m4 m4/lib-prefix.m4
+Copyright: 1996-2003, 2009-2020 Free Software Foundation, Inc.
+           2001-2020 Free Software Foundation, Inc.
+	   2001-2005, 2008-2020 Free Software Foundation, Inc.
+License: FSFULLR
+
+Files: src/HEADER.txt
+Copyright: 2008, 2009, 2018 Free Software Foundation, Inc.
+           2009 Felipe Corrêa da Silva Sanches <juca@members.fsf.org>
+           2009 Rodrigo Rodrigues da Silva <rodrigopitanga@gmail.com>
+License: GPL-3+
+
+Files: src/codepages/ISO-8859-?.TXT src/codepages/BIG5.TXT src/codepages/CP932.TXT
+Copyright: 2015 Unicode®, Inc
+License: Unicode
+
+License: Unicode
+ For terms of use, see http://www.unicode.org/terms_of_use.html
+ .
+ https://www.unicode.org/license.txt
+ .
+ UNICODE LICENSE V3
+ .
+ COPYRIGHT AND PERMISSION NOTICE
+ .
+ NOTICE TO USER: Carefully read the following legal agreement. BY
+ DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+ SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+ TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+ DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of data files and any associated documentation (the "Data Files") or
+ software and any associated documentation (the "Software") to deal in the
+ Data Files or Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, and/or sell
+ copies of the Data Files or Software, and to permit persons to whom the
+ Data Files or Software are furnished to do so, provided that either (a)
+ this copyright and permission notice appear with all copies of the Data
+ Files or Software, or (b) this copyright and permission notice appear in
+ associated Documentation.
+ .
+ THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+ KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+ THIRD PARTY RIGHTS.
+ .
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+ BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+ OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+ FILES OR SOFTWARE.
+ .
+ Except as contained in this notice, the name of a copyright holder shall
+ not be used in advertising or otherwise to promote the sale, use or other
+ dealings in these Data Files or Software without prior written
+ authorization of the copyright holder.
+
+Files: doc/LibreDWG.texi
+Copyright: 2010-2025 Free Software Foundation, Inc.
+License: GFDL-1.3+
+
+Files: examples/load_dwg.c src/encode.c programs/alive.test.in programs/suffix.inc programs/dwgbmp.c programs/dwgread.c programs/dwg2SVG.c programs/dwg2ps.c
+Copyright: 2009-2025 Free Software Foundation, Inc.
+           2010 Thien-Thi Nguyen
+License: GPL-3+
+
+Files: test/xmlsuite/txttoxml.py test/test-data/2000/TS1.dwg.info
+Copyright: 2011, 2018 Free Software Foundation, Inc.
+           2011 Guruprasad Rane
+License: GPL-3+
+
+Files: programs/getopt.c
+Copyright: 1987, 1993, 1994 The Regents of the University of California
+License: BSD-3-Clause
+Comment: The advertising clause 3 was rescinded by the University of
+ California on July 22, 1999, see
+ ftp://ftp.cs.berkeley.edu/pub/4bsd/README.Impt.License.Change
+ It is removed by
+ debian/patches/getopt.c-remove-the-rescinded-BSD-advertising-clause.patch
+
+Files: debian/*
+Copyright: 2026 Simon Josefsson <simon@josefsson.org>
+           2026 Reini Urban <reini.urban@gmail.com>
+License: GPL-3+
+Comment: Debian packaging is licensed under the same terms as upstream
+
+License: FSFAP
+   Copying and distribution of this file, with or without modification, are
+   permitted in any medium without royalty provided the copyright notice
+   and this notice are preserved.  This file is offered as-is, without any
+   warranty.
+
+License: FSFULLR
+ This file is free software; the Free Software Foundation
+ gives unlimited permission to copy and/or distribute it,
+ with or without modifications, as long as this notice is preserved.
+
+License: GPL-2+ with Autoconf-2.0~Archive exception
+   This program is free software; you can redistribute it and/or modify it
+   under the terms of the GNU General Public License as published by the
+   Free Software Foundation; either version 2 of the License, or (at your
+   option) any later version.
+ .
+   This program is distributed in the hope that it will be useful, but
+   WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+   Public License for more details.
+ .
+   You should have received a copy of the GNU General Public License along
+   with this program. If not, see <https://www.gnu.org/licenses/>.
+ .
+   As a special exception, the respective Autoconf Macro's copyright owner
+   gives unlimited permission to copy, distribute and modify the configure
+   scripts that are the output of Autoconf when processing the Macro. You
+   need not follow the terms of the GNU General Public License when using
+   or distributing such scripts, even though portions of the text of the
+   Macro appear in them. The GNU General Public License (GPL) does govern
+   all other use of the material that constitutes the Autoconf Macro.
+ .
+   This special exception to the GPL applies to versions of the Autoconf
+   Macro released by the Autoconf Archive. When you make and distribute a
+   modified version of the Autoconf Macro, you may extend this special
+   exception to the GPL to apply to your modified version as well.
+Comment:
+ The full text of the GNU General Public License version 2 can be
+ found in the `/usr/share/common-licenses/GPL-2' file.
+
+License: GPL-3+ with Autoconf-2.0~Archive exception
+   This program is free software: you can redistribute it and/or modify it
+   under the terms of the GNU General Public License as published by the
+   Free Software Foundation, either version 3 of the License, or (at your
+   option) any later version.
+ .
+   This program is distributed in the hope that it will be useful, but
+   WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+   Public License for more details.
+ .
+   You should have received a copy of the GNU General Public License along
+   with this program. If not, see <https://www.gnu.org/licenses/>.
+ .
+   As a special exception, the respective Autoconf Macro's copyright owner
+   gives unlimited permission to copy, distribute and modify the configure
+   scripts that are the output of Autoconf when processing the Macro. You
+   need not follow the terms of the GNU General Public License when using
+   or distributing such scripts, even though portions of the text of the
+   Macro appear in them. The GNU General Public License (GPL) does govern
+   all other use of the material that constitutes the Autoconf Macro.
+ .
+   This special exception to the GPL applies to versions of the Autoconf
+   Macro released by the Autoconf Archive. When you make and distribute a
+   modified version of the Autoconf Macro, you may extend this special
+   exception to the GPL to apply to your modified version as well.
+Comment:
+ The full text of the GNU General Public License version 3 can be
+ found in the `/usr/share/common-licenses/GPL-3' file.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: GPL-3+-with-Autoconf-exception
+   This program is free software; you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation; either version 2 of the License, or
+   (at your option) any later version.
+ .
+   This program is distributed in the hope that it will be useful, but
+   WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+   General Public License for more details.
+ .
+   You should have received a copy of the GNU General Public License
+   along with this program.  If not, see https://www.gnu.org/licenses/.
+ .
+  As a special exception to the GNU General Public License, if you
+  distribute this file as part of a program that contains a
+  configuration script generated by Autoconf, you may include it under
+  the same distribution terms that you use for the rest of that program.
+Comment:
+ The full text of the GNU General Public License version 3 can be
+ found in the `/usr/share/common-licenses/GPL-3' file.
+
+License: GFDL-1.3+
+ Permission is granted to copy, distribute and/or modify this document
+ under the terms of the GNU Free Documentation License, Version 1.3 or
+ any later version published by the Free Software Foundation; with no
+ Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+ Texts.  A copy of the license is included in the section entitled
+ ``GNU Free Documentation License''.
+Comment:
+ The complete text of the GNU Free Documentation License version 1.3
+ can be found in the file: /usr/share/common-licenses/GFDL-1.3
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+ https://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+Comment:
+ The complete text of the Apache version 2.0 license can be found in
+ the file: /usr/share/common-licenses/Apache-2.0
+
+License: GPL-3+
+ Quoting README:
+ .
+ This library is free software, licensed under the terms of the GNU
+ General Public License as published by the Free Software Foundation,
+ either version 3 of the License, or (at your option) any later version.
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+Comment:
+ The complete text of the GNU General Public License version 3 can be
+ found in the file: /usr/share/common-licenses/GPL-3'

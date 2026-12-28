@@ -1,0 +1,10 @@
+# build outputs of pkg/fedora and pkg/debian
+*.log
+*.rpm
+fedora/rpms/
+fedora/fedora-*-x86_64/
+# Source0-2, fetched by spectool -g
+fedora/*.tar.xz
+fedora/*.tar.xz.sig
+fedora/gnu-keyring.gpg
+debian-out/

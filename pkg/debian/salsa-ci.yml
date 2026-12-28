@@ -1,0 +1,12 @@
+include:
+- https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/recipes/debian.yml
+
+variables:
+  SALSA_CI_AUTOPKGTEST_ALLOWED_EXIT_STATUS: '0'
+  SALSA_CI_DISABLE_APTLY: 0
+  SALSA_CI_DISABLE_BUILD_REVERSE_DEPENDENCIES: 0
+  SALSA_CI_DISABLE_LICENSERECON: 0
+  SALSA_CI_ENABLE_WRAP_AND_SORT: 'true'
+  SALSA_CI_LINTIAN_FAIL_WARNING: '1'
+  SALSA_CI_LINTIAN_SUPPRESS_TAGS: 'old-fsf-address-in-copyright-file,useless-whatis-entry'
+  SALSA_CI_WRAP_AND_SORT_ARGS: '-asbkt'

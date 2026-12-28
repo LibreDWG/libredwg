@@ -1,0 +1,69 @@
+Source: libredwg
+Section: libs
+Maintainer: Reini Urban <reini.urban@gmail.com>
+Standards-Version: 4.7.3
+Build-Depends:
+ debhelper-compat (= 13),
+ libjsmn-dev,
+ libpcre2-dev,
+ libxml2-dev,
+ pkgconf,
+ texinfo,
+Homepage: https://www.gnu.org/software/libredwg/
+Vcs-Browser: https://salsa.debian.org/debian/libredwg
+Vcs-Git: https://salsa.debian.org/debian/libredwg.git
+
+Package: libredwg
+Section: misc
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Description: free DWG file format library (command-line tools)
+ LibreDWG is a free C library to read and write DWG files. DWG is a file
+ format created in the 70's for the emerging CAD applications.  Currently
+ it is the native file format of AutoCAD, a proprietary CAD program
+ developed by AutoDesk.
+ .
+ The decoder (i.e. reader) can read all DWG versions, but some very
+ advanced R2010+ objects fail to read and are skipped over.  The writer
+ is good enough for R1.4 - R2000.
+ .
+ Among the applications is a reader, a writer, a rewriter
+ (i.e. saveas), an initial SVG and Postscript conversion, dxf and json
+ converters, dwggrep to search for text, and dwglayer to print the
+ list of layers.
+ .
+ This package contains the command-line tools.
+
+Package: libredwg-dev
+Section: libdevel
+Architecture: any
+Depends:
+ libredwg0 (= ${binary:Version}),
+ ${misc:Depends},
+Multi-Arch: same
+Description: free DWG file format library (development files)
+ LibreDWG is a free C library to read and write DWG files. DWG is a file
+ format created in the 70's for the emerging CAD applications.  Currently
+ it is the native file format of AutoCAD, a proprietary CAD program
+ developed by AutoDesk.
+ .
+ This package contains the header files, static library, pkg-config
+ information, etc.
+
+Package: libredwg0
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Pre-Depends:
+ ${misc:Pre-Depends},
+Multi-Arch: same
+Description: free DWG file format library (shared library)
+ LibreDWG is a free C library to read and write DWG files. DWG is a file
+ format created in the 70's for the emerging CAD applications.  Currently
+ it is the native file format of AutoCAD, a proprietary CAD program
+ developed by AutoDesk.
+ .
+ This package contains the shared library.

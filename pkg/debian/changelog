@@ -1,0 +1,14 @@
+libredwg (0.15+dfsg-1) unstable; urgency=medium
+
+  * Initial release. (Closes: #1131692)
+    Based on the 0.13.4 packaging by Simon Josefsson.
+  * d/patches: Add the upstream fixes: getopt.c without the rescinded
+    BSD advertising clause, the system jsmn with its bit-valued
+    jsmntype_t, autogen.sh without the jsmn fetch, and .tarball-version
+    for the VERSION.
+  * d/copyright: m4/iconv.m4 is FSFULLR, programs/getopt.c BSD-3-Clause.
+    Exclude src/codepages/GB2312.TXT and JOHAB.TXT with the old non-free
+    Unicode license (#854209); repack as +dfsg.
+  * d/libredwg0.symbols: Update for 0.15.
+
+ -- Reini Urban <reini.urban@gmail.com>  Sun, 27 Dec 2026 23:27:57 +0100
