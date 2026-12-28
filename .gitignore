@@ -241,3 +241,6 @@ compile_commands.json
 # temp patches
 /*.p
 /libredwg-schema.json
+# old non-free Unicode license (Debian #854209): fetched by make regen only
+/src/codepages/GB2312.TXT
+/src/codepages/JOHAB.TXT
