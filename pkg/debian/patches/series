@@ -1,0 +1,4 @@
+getopt.c-remove-the-rescinded-BSD-advertising-clause.patch
+in_json-use-a-system-jsmn-if-available.patch
+autogen.sh-don-t-fetch-jsmn-with-a-system-jsmn.patch
+Add-.tarball-version-for-the-build-from-the-git-tag.patch

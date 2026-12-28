@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Reini Urban <reini.urban@gmail.com>
+Date: Sun, 27 Dec 2026 23:21:12 +0100
+Subject: [PATCH] autogen.sh: don't fetch jsmn with a system jsmn
+
+configure prefers the system jsmn.h. Without it use the git submodule
+only in a git checkout, else download it.
+
+* autogen.sh: Skip the jsmn fetch with an existing or system jsmn.h.
+---
+ autogen.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/autogen.sh b/autogen.sh
+index 4a7fbfe2f..a4d556787 100755
+--- a/autogen.sh
++++ b/autogen.sh
+@@ -35,7 +35,11 @@ fi
+ set -e
+ autoreconf -f --install --symlink "$@" -I m4
+ 
+-if command -v git >/dev/null
++# configure prefers a system jsmn, fetch the bundled one only without it
++if test -f jsmn/jsmn.h -o -f /usr/include/jsmn/jsmn.h -o -f /usr/include/jsmn.h
++then
++    :
++elif test -d .git && command -v git >/dev/null
+ then
+     git submodule update --init --recursive
+ else
+-- 
+2.98.0
+

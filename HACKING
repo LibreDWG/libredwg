@@ -219,7 +219,7 @@ someone should probably think about and resolve them!
   It needs all the optional tools and libs.
 
   Before a release:
-  - update NEWS, .appveyor.yml, libredwg.spec manually
+  - update NEWS, .appveyor.yml, pkg/fedora/libredwg.spec manually, then run pkg/releaser.sh
   - generate the missing ChangeLog entries
     e.g. via build-aux/gitlog-to-changelog --since='2018-11-05' >x
   - make distcheck

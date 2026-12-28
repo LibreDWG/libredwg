@@ -55,7 +55,7 @@ VALGRIND_SUPPRESSIONS_FILES = @VALGRIND_SUPPRESSIONS_FILE@
 VALGRIND_OPTS = --leak-check=full --show-reachable=no --num-callers=30
 JSON_DIST = jsmn/jsmn.h jsmn/LICENSE jsmn/README.md
 doc_DIST = README HACKING NEWS TODO
-EXTRA_DIST = $(top_srcdir)/.version libredwg.spec vcpkg.json build-aux/Dockerfile \
+EXTRA_DIST = $(top_srcdir)/.version pkg/fedora/libredwg.spec pkg/releaser.sh vcpkg.json build-aux/Dockerfile \
 	     build-aux/release.sh build-aux/git-version-gen libredwg-schema.json \
 	     dwg.in dxf.in dxf-allcvt.lsp dxf-allcvt.sh test-dxf.sh \
 	     dxf-check dxfb-check json-check oda \
@@ -216,7 +216,7 @@ check-shellcheck:
 else
 if HAVE_RPMLINT
 # serial-tests only, see above. only with parallel-tests we can do both
-TESTS += $(srcdir)/libredwg.spec
+TESTS += $(srcdir)/pkg/fedora/libredwg.spec
 TESTS_ENVIRONMENT = $(RPMLINT)
 # TEST_EXTENSIONS = .spec
 # SPEC_LOG_COMPILER = $(RPMLINT)

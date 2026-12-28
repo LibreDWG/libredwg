@@ -1,0 +1,7 @@
+Version: 5
+Source: https://git.savannah.gnu.org/git/libredwg.git
+Matching-Pattern: refs/tags/([0-9.]+)
+Mode: git
+Pgpmode: gittag
+Dversion-Mangle: auto
+Repack-Suffix: +dfsg

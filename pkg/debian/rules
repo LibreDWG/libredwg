@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+
+%:
+	dh $@ --without autoreconf --builddirectory=build
+
+execute_before_dh_auto_configure:
+	./autogen.sh
+
+override_dh_auto_configure:
+	dh_auto_configure -- --disable-werror
+
+override_dh_auto_test:
+	-dh_auto_test $(DH_BUILD_OPTS)

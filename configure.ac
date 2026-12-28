@@ -17,7 +17,7 @@ AC_CONFIG_AUX_DIR([build-aux])
 dnl for older systems use this:
 dnl AM_INIT_AUTOMAKE([1.11.6 gnu no-define])
 dnl parallel-tests:
-dnl: error: using '$(srcdir)' in TESTS is currently broken: '$(srcdir)/libredwg.spec'
+dnl: error: using '$(srcdir)' in TESTS is currently broken: '$(srcdir)/pkg/fedora/libredwg.spec'
 AM_INIT_AUTOMAKE([1.14 gnu no-define serial-tests dist-xz info-in-builddir])
 LT_INIT
 
