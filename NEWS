@@ -22,7 +22,9 @@ Major features:
     dwg_last_error(), dwg_last_errmsg() and dwg_clear_error().
     dwg_set_error_handler() takes over all error and warning messages of
     the library from stderr, regardless of the loglevel. dwg_errstr()
-    returns the names of the DWG_ERR_* bits.
+    returns the names of the DWG_ERR_* bits. In the Python and Perl
+    bindings dwg_set_error_handler takes a callable or code ref, called
+    with (is_warning, msg, userdata).
   * The DXF import and the add API generate the wireframe data of the ACIS
     entities (3DSOLID, REGION, BODY and the surfaces), which the DXF has
     not: the isolines of their faces, as AutoCAD writes them into the DWG

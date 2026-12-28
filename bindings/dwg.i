@@ -60,6 +60,113 @@
 }
 #endif
 
+/* GH #1137: dwg_set_error_handler (handler, userdata) with a native
+   callable or code ref as handler, called as
+   handler (is_warning, msg, userdata). None or undef restores stderr. */
+#if defined(SWIGPYTHON) || defined(SWIGPERL)
+%ignore dwg_set_error_handler;
+%rename(dwg_set_error_handler) swig_set_error_handler;
+#endif
+#ifdef SWIGPYTHON
+%typemap(default) PyObject *userdata "$1 = Py_None;"
+%{
+static PyObject *swig_error_handler;
+static PyObject *swig_error_userdata;
+
+static void
+swig_error_callback (const int is_warning, const char *restrict msg,
+                     void *userdata)
+{
+  PyGILState_STATE gstate = PyGILState_Ensure ();
+  PyObject *pymsg = PyUnicode_DecodeUTF8 (msg, strlen (msg), "replace");
+  PyObject *res = pymsg ? PyObject_CallFunction (swig_error_handler, "iOO",
+                                                 is_warning, pymsg,
+                                                 swig_error_userdata)
+                        : NULL;
+  (void)userdata;
+  Py_XDECREF (pymsg);
+  if (res)
+    Py_DECREF (res);
+  else
+    PyErr_WriteUnraisable (swig_error_handler);
+  PyGILState_Release (gstate);
+}
+
+PyObject *
+swig_set_error_handler (PyObject *handler, PyObject *userdata)
+{
+  if (handler != Py_None && !PyCallable_Check (handler))
+    {
+      PyErr_SetString (PyExc_TypeError, "handler must be callable or None");
+      return NULL;
+    }
+  dwg_set_error_handler (NULL, NULL);
+  Py_CLEAR (swig_error_handler);
+  Py_CLEAR (swig_error_userdata);
+  if (handler != Py_None)
+    {
+      Py_INCREF (handler);
+      Py_INCREF (userdata);
+      swig_error_handler = handler;
+      swig_error_userdata = userdata;
+      dwg_set_error_handler (swig_error_callback, NULL);
+    }
+  Py_RETURN_NONE;
+}
+%}
+PyObject *swig_set_error_handler (PyObject *handler, PyObject *userdata);
+#endif
+#ifdef SWIGPERL
+%typemap(default) SV *userdata "$1 = &PL_sv_undef;"
+%{
+static SV *swig_error_handler;
+static SV *swig_error_userdata;
+
+static void
+swig_error_callback (const int is_warning, const char *restrict msg,
+                     void *userdata)
+{
+  dTHX;
+  dSP;
+  (void)userdata;
+  ENTER;
+  SAVETMPS;
+  PUSHMARK (SP);
+  XPUSHs (sv_2mortal (newSViv (is_warning)));
+  XPUSHs (sv_2mortal (newSVpv (msg, 0)));
+  XPUSHs (swig_error_userdata);
+  PUTBACK;
+  call_sv (swig_error_handler, G_VOID | G_DISCARD | G_EVAL);
+  if (SvTRUE (ERRSV))
+    warn ("LibreDWG error handler died: %" SVf, SVfARG (ERRSV));
+  FREETMPS;
+  LEAVE;
+}
+
+void
+swig_set_error_handler (SV *handler, SV *userdata)
+{
+  dTHX;
+  if (SvOK (handler)
+      && !(SvROK (handler) && SvTYPE (SvRV (handler)) == SVt_PVCV))
+    croak ("handler must be a code ref or undef");
+  dwg_set_error_handler (NULL, NULL);
+  if (swig_error_handler)
+    SvREFCNT_dec (swig_error_handler);
+  if (swig_error_userdata)
+    SvREFCNT_dec (swig_error_userdata);
+  swig_error_handler = swig_error_userdata = NULL;
+  if (SvOK (handler))
+    {
+      swig_error_handler = newSVsv (handler);
+      swig_error_userdata = newSVsv (userdata);
+      dwg_set_error_handler (swig_error_callback, NULL);
+    }
+}
+%}
+void swig_set_error_handler (SV *handler, SV *userdata);
+#endif
+
 // swig cpp parser error confusing an enum with a define
 #pragma SWIG nowarn=305
 %include "dwg.h"
