@@ -10677,6 +10677,110 @@ test_pdfunderlay_empty_filename (void)
   return numfailed ();
 }
 
+/* GH #1137: the error API of the add functions. */
+static int handler_errors, handler_warnings;
+static char handler_msg[256];
+static void
+count_messages (const int is_warning, const char *restrict msg, void *userdata)
+{
+  if (is_warning)
+    handler_warnings++;
+  else
+    handler_errors++;
+  snprintf (handler_msg, sizeof (handler_msg), "%s", msg);
+  *(int *)userdata += 1;
+}
+
+static int
+test_add_api_errors (void)
+{
+  const dwg_point_3d pt = { 0, 0, 0 };
+  const dwg_point_3d nan_pt = { (double)NAN, 0, 0 };
+  Dwg_Data *dwg = dwg_new_Document (R_12, 0, 0);
+  Dwg_Object_BLOCK_HEADER *ms;
+  int calls = 0;
+  const int lvl = loglevel;
+
+  failed = 0;
+  if (strcmp (dwg_errstr (DWG_ERR_WRONGCRC | DWG_ERR_IOERROR),
+              "WRONGCRC IOERROR")
+      || *dwg_errstr (0)
+      || strcmp (dwg_errstr (0x3fff),
+                 "WRONGCRC NOTYETSUPPORTED UNHANDLEDCLASS INVALIDTYPE "
+                 "INVALIDHANDLE INVALIDEED VALUEOUTOFBOUNDS CLASSESNOTFOUND "
+                 "SECTIONNOTFOUND PAGENOTFOUND INTERNALERROR INVALIDDWG "
+                 "IOERROR OUTOFMEM"))
+    fail ("dwg_errstr: \"%s\"",
+          dwg_errstr (DWG_ERR_WRONGCRC | DWG_ERR_IOERROR));
+  else
+    ok ("dwg_errstr");
+  if (!dwg)
+    {
+      fail ("add_api_errors: no document");
+      return numfailed ();
+    }
+  ms = dwg_model_space_object (dwg)->tio.object->tio.BLOCK_HEADER;
+  if (dwg_last_error (dwg) || dwg_last_errmsg (dwg))
+    fail ("add_api_errors: new document has error %d %s", dwg_last_error (dwg),
+          dwg_last_errmsg (dwg));
+
+  // an entity invalid for the version
+  if (dwg_add_3DSOLID (ms, ""))
+    fail ("add_api_errors: 3DSOLID added to r12");
+  else if (dwg_last_error (dwg) != DWG_ERR_INVALIDTYPE
+           || !dwg_last_errmsg (dwg)
+           || strcmp (dwg_last_errmsg (dwg), "Invalid entity _3DSOLID <r13"))
+    fail ("add_api_errors: 3DSOLID error %d \"%s\"", dwg_last_error (dwg),
+          dwg_last_errmsg (dwg));
+  else
+    ok ("add_api_errors: %s \"%s\"", dwg_errstr (dwg_last_error (dwg)),
+        dwg_last_errmsg (dwg));
+
+  // a successful add keeps it
+  if (!dwg_add_LINE (ms, &pt, &pt) || !dwg_last_error (dwg))
+    fail ("add_api_errors: LINE cleared the error");
+  dwg_clear_error (dwg);
+  if (dwg_last_error (dwg) || dwg_last_errmsg (dwg))
+    fail ("add_api_errors: dwg_clear_error");
+
+  // an invalid argument
+  if (dwg_add_LINE (ms, &nan_pt, &pt)
+      || dwg_last_error (dwg) != DWG_ERR_VALUEOUTOFBOUNDS
+      || strcmp (dwg_last_errmsg (dwg), "Invalid start_pt: NaN"))
+    fail ("add_api_errors: NaN LINE error %d \"%s\"", dwg_last_error (dwg),
+          dwg_last_errmsg (dwg));
+  else
+    ok ("add_api_errors: %s \"%s\"", dwg_errstr (dwg_last_error (dwg)),
+        dwg_last_errmsg (dwg));
+
+  // a wrong owner, and the error handler, regardless of the loglevel
+  loglevel = 0;
+  handler_errors = handler_warnings = 0;
+  dwg_set_error_handler (count_messages, &calls);
+  if (dwg_add_LINE (
+          (Dwg_Object_BLOCK_HEADER *)dwg_get_first_object (dwg, DWG_TYPE_LAYER)
+              ->tio.object->tio.LAYER,
+          &pt, &pt)
+      || dwg_last_error (dwg) != DWG_ERR_INVALIDTYPE)
+    fail ("add_api_errors: LINE to LAYER error %d \"%s\"",
+          dwg_last_error (dwg), dwg_last_errmsg (dwg));
+  else if (calls != 1 || handler_errors != 1 || handler_warnings
+           || strcmp (handler_msg, dwg_last_errmsg (dwg))
+           || strcmp (handler_msg, "Entity LINE can not be added to LAYER"))
+    fail ("add_api_errors: handler %d %d \"%s\"", handler_errors,
+          handler_warnings, handler_msg);
+  else
+    ok ("add_api_errors: handler \"%s\"", handler_msg);
+  dwg_set_error_handler (NULL, NULL);
+  loglevel = lvl;
+
+  dwg_free (dwg);
+  if (dwg_last_error (dwg) || dwg_last_errmsg (dwg))
+    fail ("add_api_errors: dwg_free kept the error");
+  free (dwg);
+  return numfailed ();
+}
+
 #ifndef DISABLE_DXF
 /* A LEADER with a num_points but no points, as imported from a DXF with
    76 and without 10/20/30, is written without its points. */
@@ -11543,6 +11647,7 @@ main (int argc, char *argv[])
   error += test_owned_subentity_iterator ();
   error += test_bmp_header_size_wrap ();
   error += test_pdfunderlay_empty_filename ();
+  error += test_add_api_errors ();
 
   return error;
 }

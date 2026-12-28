@@ -14758,6 +14758,11 @@ typedef struct _dwg_struct
   // next free handle while decoding preR13 entities, 0 if unset.
   // for speedup dwg_next_handle, which scans all objects and refs
   BITCODE_RLL next_handle_r11;
+
+  // GH #1137: the DWG_ERR_* and message of the last failed dwg_add_*
+  // function. Use dwg_last_error(), dwg_last_errmsg(), dwg_clear_error().
+  int last_error;
+  char *last_errmsg;
 } Dwg_Data;
 
 #define DWG_OPTS_LOGLEVEL 0xf
@@ -15068,6 +15073,33 @@ EXPORT int dwg_supports_eed (const Dwg_Data *dwg);
 EXPORT int dwg_supports_obj (const Dwg_Data *restrict dwg,
                              const Dwg_Object *restrict obj);
 EXPORT void dwg_errstrings (int error);
+/* The names of the DWG_ERR_* bits of error, separated by a space, as
+   "WRONGCRC IOERROR". "" for 0. The string is static and overwritten
+   by the next call. */
+EXPORT const char *dwg_errstr (const int error);
+
+/* GH #1137: The error of the last failed dwg_add_* function of this dwg,
+   a DWG_ERR_* value: DWG_ERR_INVALIDTYPE for an entity or object which
+   is invalid for the owner or the DWG version, DWG_ERR_INVALIDHANDLE for a
+   missing owner, block or dictionary, DWG_ERR_VALUEOUTOFBOUNDS for an
+   invalid argument, DWG_ERR_NOTYETSUPPORTED for an unsupported geometry,
+   DWG_ERR_OUTOFMEM. 0 if none.
+   A successful add does not clear it, use dwg_clear_error() before.
+   An add which has no dwg, as with a NULL owner, can only log it. */
+EXPORT int dwg_last_error (const Dwg_Data *dwg);
+/* The message of the last failed dwg_add_* function of this dwg, or NULL.
+   Valid until the next failed add, dwg_clear_error() or dwg_free(). */
+EXPORT const char *dwg_last_errmsg (const Dwg_Data *dwg);
+EXPORT void dwg_clear_error (Dwg_Data *dwg);
+
+/* The handler of all error and warning messages of the library, called
+   instead of printing them to stderr, regardless of the loglevel.
+   is_warning is 0 for an error, 1 for a warning. The msg has no "ERROR: "
+   prefix and no trailing newline, and is only valid during the call.
+   A NULL handler restores the default, printing to stderr. */
+typedef void (*Dwg_Error_Handler) (const int is_warning,
+                                   const char *restrict msg, void *userdata);
+EXPORT void dwg_set_error_handler (Dwg_Error_Handler handler, void *userdata);
 
 EXPORT char *dwg_encrypt_SAT1 (BITCODE_BL blocksize,
                                BITCODE_RC *restrict acis_data,

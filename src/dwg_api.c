@@ -27244,19 +27244,50 @@ add_obj_reactor (Dwg_Object_Object *obj, BITCODE_RLL absolute_ref)
       = dwg_add_handleref (obj->dwg, 4, absolute_ref, NULL);
 }
 
+/* GH #1137: an add failed. Logs the error, and keeps it as the last error
+   of the dwg, if known, for dwg_last_error() and dwg_last_errmsg(). */
+static void ATTRIBUTE_FORMAT (3, 4)
+    api_add_error (Dwg_Data *restrict dwg, const int error,
+                   const char *restrict fmt, ...)
+{
+  char buf[512];
+  va_list args;
+  va_start (args, fmt);
+  vsnprintf (buf, sizeof (buf), fmt, args);
+  va_end (args);
+  if (dwg)
+    {
+      free (dwg->last_errmsg);
+      dwg->last_error = error;
+      dwg->last_errmsg = strdup (buf);
+    }
+  LOG_ERROR ("%s", buf);
+}
+
+/* The dwg of the owner block, or NULL. */
+static Dwg_Data *
+api_blkhdr_dwg (const Dwg_Object_BLOCK_HEADER *restrict blkhdr)
+{
+  int err;
+  Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
+  return hdr && !err ? hdr->parent : NULL;
+}
+
 // check if radian or degree, need to normalize.
 // max observed angle: 10.307697 in some ELLIPSE.end_angle
 #define ADD_CHECK_ANGLE(angle)                                                \
   if (isnan (angle))                                                          \
     {                                                                         \
-      LOG_ERROR ("Invalid %s: NaN", #angle);                                  \
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid %s: NaN",        \
+                     #angle);                                                 \
       return NULL;                                                            \
     }                                                                         \
   if (fabs (angle) > 12.0)                                                    \
     {                                                                         \
-      LOG_ERROR ("Invalid %s: %f needs to "                                   \
-                 "be radian (%f)",                                            \
-                 #angle, angle, deg2rad (angle));                             \
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,                           \
+                     "Invalid %s: %f needs to "                               \
+                     "be radian (%f)",                                        \
+                     #angle, angle, deg2rad (angle));                         \
       return NULL;                                                            \
     }                                                                         \
   if (fabs (angle) > M_PI)                                                    \
@@ -27274,19 +27305,19 @@ add_obj_reactor (Dwg_Object_Object *obj, BITCODE_RLL absolute_ref)
 #define ADD_CHECK_3DPOINT(pt)                                                 \
   if (isnan (pt->x) || isnan (pt->y) || isnan (pt->z))                        \
     {                                                                         \
-      LOG_ERROR ("Invalid %s: NaN", #pt);                                     \
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid %s: NaN", #pt);  \
       return NULL;                                                            \
     }
 #define ADD_CHECK_2DPOINT(pt)                                                 \
   if (isnan (pt->x) || isnan (pt->y))                                         \
     {                                                                         \
-      LOG_ERROR ("Invalid %s: NaN", #pt);                                     \
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid %s: NaN", #pt);  \
       return NULL;                                                            \
     }
 #define ADD_CHECK_DOUBLE(dbl)                                                 \
   if (isnan (dbl))                                                            \
     {                                                                         \
-      LOG_ERROR ("Invalid %s: NaN", #dbl);                                    \
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid %s: NaN", #dbl); \
       return NULL;                                                            \
     }
 
@@ -29553,7 +29584,7 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
       = (Dwg_Class *)realloc (dwg->dwg_class, (i + 1) * sizeof (Dwg_Class));
   if (!classes)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
       return -1;
     }
   dwg->dwg_class = classes;
@@ -29631,8 +29662,9 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
       || !(blkobj->fixedtype == DWG_TYPE_BLOCK_HEADER                         \
            || dwg_obj_has_subentity (blkobj)))                                \
     {                                                                         \
-      LOG_ERROR ("Entity %s can not be added to %s", #token,                  \
-                 blkobj ? dwg_type_name (blkobj->fixedtype) : "NULL");        \
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,                                \
+                     "Entity %s can not be added to %s", #token,              \
+                     blkobj ? dwg_type_name (blkobj->fixedtype) : "NULL");    \
       return NULL;                                                            \
     }                                                                         \
   NEW_ENTITY (dwg, obj);                                                      \
@@ -29657,8 +29689,9 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
       || !(blkobj->fixedtype == DWG_TYPE_BLOCK_HEADER                         \
            || dwg_obj_has_subentity (blkobj)))                                \
     {                                                                         \
-      LOG_ERROR ("Entity %s can not be added to %s", #token,                  \
-                 blkobj ? dwg_type_name (blkobj->fixedtype) : "NULL");        \
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,                                \
+                     "Entity %s can not be added to %s", #token,              \
+                     blkobj ? dwg_type_name (blkobj->fixedtype) : "NULL");    \
       return NULL;                                                            \
     }
 
@@ -29669,7 +29702,8 @@ dwg_add_class (Dwg_Data *restrict dwg, const char *const restrict dxfname,
   blkobj = dwg_obj_generic_to_object (blkhdr, &error);                        \
   if (!blkobj || error)                                                       \
     {                                                                         \
-      LOG_ERROR ("Entity %s: lost the block", #token);                        \
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE, "Entity %s: lost the block", \
+                     #token);                                                 \
       return NULL;                                                            \
     }                                                                         \
   NEW_ENTITY (dwg, obj);                                                      \
@@ -30036,18 +30070,22 @@ dwg_add_Attribute (Dwg_Entity_INSERT *restrict insert, const double height,
   Dwg_Entity_ENDBLK *endblk;
   Dwg_Entity_ATTDEF *attdef;
   Dwg_Entity_ATTRIB *attrib;
+  Dwg_Data *dwg;
   int err;
 
 #ifndef HAVE_NONNULL
   if (!insert)
     {
-      LOG_ERROR ("add_Attribute: Missing insert");
+      api_add_error (NULL, DWG_ERR_INVALIDHANDLE,
+                     "add_Attribute: Missing insert");
       return NULL;
     }
 #endif
+  dwg = insert->parent ? insert->parent->dwg : NULL;
   if (!dwg_is_valid_tag (tag))
     {
-      LOG_ERROR ("add_Attribute: Invalid tag %s", tag);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "add_Attribute: Invalid tag %s", tag);
       return NULL;
     }
   ADD_CHECK_3DPOINT (ins_pt);
@@ -30055,13 +30093,15 @@ dwg_add_Attribute (Dwg_Entity_INSERT *restrict insert, const double height,
   insobj = dwg_obj_generic_to_object (insert, &err);
   if (!insobj || err)
     {
-      LOG_ERROR ("add_Attribute: No INSERT found");
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE,
+                     "add_Attribute: No INSERT found");
       return NULL;
     }
   hdr = dwg_ref_object (insobj->parent, insert->block_header);
   if (!hdr)
     {
-      LOG_ERROR ("add_Attribute: No INSERT.block_header found");
+      api_add_error (insobj->parent, DWG_ERR_INVALIDHANDLE,
+                     "add_Attribute: No INSERT.block_header found");
       return NULL;
     }
   blkhdr = hdr->tio.object->tio.BLOCK_HEADER;
@@ -30083,7 +30123,7 @@ dwg_add_Attribute (Dwg_Entity_INSERT *restrict insert, const double height,
   insobj = dwg_obj_generic_to_object (insert, &err);
   if (!insobj || err)
     {
-      LOG_ERROR ("add_Attribute: INSERT lost");
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE, "add_Attribute: INSERT lost");
       return NULL;
     }
   // dwg->header_vars.AFLAGS = flags; FIXME
@@ -30106,7 +30146,8 @@ dwg_add_ATTRIB (Dwg_Entity_INSERT *restrict insert, const double height,
   insobj = dwg_obj_generic_to_object (insert, &err);
   if (!insobj || err)
     {
-      LOG_ERROR ("add_ATTRIB: No INSERT found");
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE,
+                     "add_ATTRIB: No INSERT found");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -30115,13 +30156,15 @@ dwg_add_ATTRIB (Dwg_Entity_INSERT *restrict insert, const double height,
   // GHSA-wxfm-pjf3-hgcf
   if (insobj->fixedtype != DWG_TYPE_INSERT)
     {
-      LOG_ERROR ("add_ATTRIB: %s is not an INSERT", insobj->name);
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                     "add_ATTRIB: %s is not an INSERT", insobj->name);
       API_UNADD_ENTITY;
       return NULL;
     }
   if (!dwg_is_valid_tag (tag))
     {
-      LOG_ERROR ("add_ATTRIB: Invalid tag %s", tag);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "add_ATTRIB: Invalid tag %s", tag);
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -30160,13 +30203,15 @@ dwg_add_ATTDEF (Dwg_Object_BLOCK_HEADER *restrict blkhdr, const double height,
   API_ADD_ENTITY (ATTDEF);
   if (dwg->header.version < R_2_20b)
     {
-      LOG_ERROR ("Invalid entity %s <r2.0b", "ATTDEF");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.0b",
+                     "ATTDEF");
       API_UNADD_ENTITY;
       return NULL;
     }
   if (!dwg_is_valid_tag (tag))
     {
-      LOG_ERROR ("add_ATTRIB: Invalid tag %s", tag);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "add_ATTRIB: Invalid tag %s", tag);
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -30220,7 +30265,8 @@ dwg_add_REPEAT (Dwg_Object_BLOCK_HEADER *restrict blkhdr)
   API_ADD_PREP (REPEAT);
   if (dwg->header.version > R_2_10)
     {
-      LOG_ERROR ("Invalid entity %s >r2.10", "REPEAT");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s >r2.10",
+                     "REPEAT");
       return NULL;
     }
   API_ADD_ENTITY2 (REPEAT);
@@ -30236,7 +30282,8 @@ dwg_add_ENDREP (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (ENDREP);
   if (dwg->header.version > R_2_10)
     {
-      LOG_ERROR ("Invalid entity %s >r2.10", "ENDREP");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s >r2.10",
+                     "ENDREP");
       return NULL;
     }
   API_ADD_ENTITY2 (ENDREP);
@@ -30283,12 +30330,13 @@ dwg_add_XREF (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     return NULL;
   if (dwg->header.version < R_13b1)
     {
-      LOG_ERROR ("Unsupported XREF <r13");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Unsupported XREF <r13");
       return NULL;
     }
   if (dwg_find_tablehandle (dwg, name, "BLOCK"))
     {
-      LOG_ERROR ("block %s already exists", name);
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE, "block %s already exists",
+                     name);
       return NULL;
     }
   xref = dwg_add_BLOCK_HEADER (dwg, name);
@@ -30353,7 +30401,7 @@ dwg_add_INSERT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   else
     {
       API_UNADD_ENTITY;
-      LOG_ERROR ("block %s not found", name);
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE, "block %s not found", name);
       return NULL;
     }
   if (dwg->header.version < R_2_20b)
@@ -30570,7 +30618,7 @@ dwg_add_POLYLINE_3D (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   _pl->vertex = (BITCODE_H *)malloc (num_pts * sizeof (BITCODE_H));
   if (!_pl->vertex)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
       return NULL;
     }
   obj->tio.entity->opts_r11 = OPTS_R11_POLYLINE_HAS_FLAG;
@@ -30706,7 +30754,8 @@ dwg_add_POLYLINE_PFACE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   for (unsigned k = 0; k < numverts; k++)
     if (isnan (verts[k].x) || isnan (verts[k].y) || isnan (verts[k].z))
       {
-        LOG_ERROR ("Invalid POLYLINE_PFACE vertex %u: NaN", k);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid POLYLINE_PFACE vertex %u: NaN", k);
         API_UNADD_ENTITY;
         return NULL;
       }
@@ -30717,7 +30766,7 @@ dwg_add_POLYLINE_PFACE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                                      sizeof (BITCODE_H));
   if (!_pl->vertex)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
       return NULL;
     }
   _pl->has_vertex = 1;
@@ -30836,7 +30885,8 @@ dwg_add_POLYLINE_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   for (unsigned long k = 0; k < (unsigned long)num_m_verts * num_n_verts; k++)
     if (isnan (verts[k].x) || isnan (verts[k].y) || isnan (verts[k].z))
       {
-        LOG_ERROR ("Invalid POLYLINE_MESH vertex %lu: NaN", k);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid POLYLINE_MESH vertex %lu: NaN", k);
         API_UNADD_ENTITY;
         return NULL;
       }
@@ -30847,7 +30897,7 @@ dwg_add_POLYLINE_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                                      sizeof (BITCODE_H));
   if (!_pl->vertex)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
       return NULL;
     }
   _pl->flag = FLAG_POLYLINE_MESH;
@@ -30917,7 +30967,7 @@ dwg_add_ARC (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (ARC)
   if (dwg->header.version < R_10 && center->z != 0.0)
     {
-      LOG_ERROR ("No 3D center point support");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "No 3D center point support");
       return NULL;
     }
   API_ADD_ENTITY2 (ARC);
@@ -31009,7 +31059,8 @@ dwg_add_3DLINE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (_3DLINE);
   if (dwg->header.version < R_2_4 || dwg->header.version > R_10)
     {
-      LOG_ERROR ("Invalid entity %s for this DWG version", "3DLINE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                     "Invalid entity %s for this DWG version", "3DLINE");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31065,7 +31116,8 @@ dwg_add_DIMENSION_ALIGNED (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_ALIGNED);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_ALIGNED");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_ALIGNED");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31102,7 +31154,8 @@ dwg_add_DIMENSION_ANG2LN (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_ANG2LN);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_ANG2LN");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_ANG2LN");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31143,7 +31196,8 @@ dwg_add_DIMENSION_ANG3PT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_ANG3PT);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_ANG3PT");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_ANG3PT");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31182,7 +31236,8 @@ dwg_add_DIMENSION_DIAMETER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_DIAMETER);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_DIAMETER");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_DIAMETER");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31215,7 +31270,8 @@ dwg_add_DIMENSION_ORDINATE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_ORDINATE);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_ORDINATE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_ORDINATE");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31247,7 +31303,8 @@ dwg_add_DIMENSION_RADIUS (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_RADIUS);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_RADIUS");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_RADIUS");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31281,7 +31338,8 @@ dwg_add_DIMENSION_LINEAR (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (DIMENSION_LINEAR);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "DIMENSION_LINEAR");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "DIMENSION_LINEAR");
       return NULL;
     }
   dwg_require_DIMSTYLE_Standard (dwg);
@@ -31317,7 +31375,7 @@ dwg_add_POINT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (POINT);
   if (dwg->header.version < R_2_4 && pt->z != 0.0)
     {
-      LOG_ERROR ("No 3D point support");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "No 3D point support");
       return NULL;
     }
   ADD_CHECK_3DPOINT (pt);
@@ -31349,7 +31407,8 @@ dwg_add_3DFACE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (_3DFACE);
   if (dwg->header.version <= R_2_22)
     {
-      LOG_ERROR ("Invalid entity %s <r2.22", "3DFACE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2.22",
+                     "3DFACE");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31502,7 +31561,8 @@ dwg_add_VIEWPORT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (VIEWPORT);
   if (dwg->header.version < R_11)
     {
-      LOG_ERROR ("Invalid entity %s <r11", "VIEWPORT");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r11",
+                     "VIEWPORT");
       return NULL;
     }
   if (dwg->header.version < R_2004)
@@ -31548,7 +31608,8 @@ dwg_add_ELLIPSE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (ELLIPSE);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "3DSOLID");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "3DSOLID");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31570,7 +31631,8 @@ dwg_add_ELLIPSE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     }
   if (major_axis == 0.0)
     {
-      LOG_ERROR ("Illegal ELLIPSE.major_axis 0.0, needs to be != 0");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "Illegal ELLIPSE.major_axis 0.0, needs to be != 0");
       return NULL;
     }
   _obj->end_angle = M_PI * 2.0;
@@ -31586,7 +31648,8 @@ dwg_add_SPLINE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (SPLINE);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "SPLINE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "SPLINE");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31603,7 +31666,7 @@ dwg_add_SPLINE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   _obj->fit_pts = (BITCODE_3BD *)malloc (num_fit_pts * sizeof (BITCODE_3BD));
   if (!_obj->fit_pts)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
     }
   else
     {
@@ -31622,7 +31685,8 @@ dwg_add_REGION (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (REGION);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "REGION");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "REGION");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31663,7 +31727,8 @@ dwg_add_3DSOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (_3DSOLID);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "_3DSOLID");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "_3DSOLID");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31705,7 +31770,8 @@ dwg_add_BODY (Dwg_Object_BLOCK_HEADER *restrict blkhdr, const char *acis_data)
   API_ADD_ENTITY (BODY);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "BODY");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "BODY");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31744,7 +31810,8 @@ dwg_add_RAY (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (RAY);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "RAY");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "RAY");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31765,7 +31832,8 @@ dwg_add_XLINE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (XLINE);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "XLINE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "XLINE");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -31828,7 +31896,8 @@ dwg_add_DICTIONARY_item (Dwg_Object_DICTIONARY *_obj, const char *restrict key,
   Dwg_Data *dwg = (obj && !error) ? obj->parent : NULL;
   if (!dwg)
     {
-      LOG_ERROR ("dwg_add_DICTIONARY_item: no obj from DICTIONARY");
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE,
+                     "dwg_add_DICTIONARY_item: no obj from DICTIONARY");
       return NULL;
     }
   // The dictionary may come from a handle, e.g. a NOD entry of an imported
@@ -31837,8 +31906,9 @@ dwg_add_DICTIONARY_item (Dwg_Object_DICTIONARY *_obj, const char *restrict key,
   if (obj->fixedtype != DWG_TYPE_DICTIONARY
       && obj->fixedtype != DWG_TYPE_DICTIONARYWDFLT)
     {
-      LOG_ERROR ("dwg_add_DICTIONARY_item: %s is no DICTIONARY",
-                 obj->name ? obj->name : "object");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                     "dwg_add_DICTIONARY_item: %s is no DICTIONARY",
+                     obj->name ? obj->name : "object");
       return NULL;
     }
   if (!_obj->numitems)
@@ -32039,7 +32109,8 @@ dwg_add_OLE2FRAME (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (OLE2FRAME);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "OLE2FRAME");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "OLE2FRAME");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -32100,12 +32171,13 @@ dwg_add_LEADER (
   API_ADD_PREP (LEADER);
   if (!num_points)
     {
-      LOG_ERROR ("no num_points");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "no num_points");
       return NULL;
     }
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "LEADER");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "LEADER");
       return NULL;
     }
   // dimstyles need to be created before the entity
@@ -32114,7 +32186,8 @@ dwg_add_LEADER (
       annot_o = dwg_obj_generic_to_object (associated_annotation, &error);
       if (error || !annot_o || annot_o->fixedtype != DWG_TYPE_MTEXT)
         {
-          LOG_ERROR ("Invalid associated_annotation object");
+          api_add_error (dwg, DWG_ERR_INVALIDHANDLE,
+                         "Invalid associated_annotation object");
           return NULL;
         }
       annot_idx = annot_o->index; // dwg->object[] might move
@@ -32183,7 +32256,8 @@ dwg_add_TOLERANCE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   _obj->text_value = dwg_add_u8_input (dwg, text_value);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "TOLERANCE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "TOLERANCE");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -32215,7 +32289,8 @@ dwg_add_MLINE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_ENTITY (MLINE);
   if (dwg->header.version <= R_12)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "MLINE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "MLINE");
       API_UNADD_ENTITY;
       return NULL;
     }
@@ -32595,7 +32670,8 @@ dwg_add_GROUP (Dwg_Data *restrict dwg,
     API_ADD_OBJECT (GROUP);
     if (dwg->header.version <= R_12)
       {
-        LOG_ERROR ("Invalid entity %s <r13", "GROUP");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                       "GROUP");
         API_UNADD_ENTITY;
         return NULL;
       }
@@ -32720,7 +32796,8 @@ dwg_add_LWPOLYLINE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       REQUIRE_CLASS ("LWPOLYLINE");
     if (dwg && dwg->header.version <= R_12)
       {
-        LOG_ERROR ("Invalid entity %s <r13", "LWPOLYLINE");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                       "LWPOLYLINE");
         return NULL;
       }
   }
@@ -32747,7 +32824,8 @@ dwg_add_HATCH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       REQUIRE_CLASS ("HATCH");
     if (dwg && dwg->header.version <= R_12)
       {
-        LOG_ERROR ("Invalid entity %s <r13", "HATCH");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                       "HATCH");
         return NULL;
       }
   }
@@ -32784,7 +32862,8 @@ dwg_add_HATCH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
             && type != DWG_TYPE_POLYLINE_2D && type != DWG_TYPE_LWPOLYLINE
             && type != DWG_TYPE_SPLINE && type != DWG_TYPE_REGION)
           {
-            LOG_ERROR (
+            api_add_error (
+                dwg, DWG_ERR_VALUEOUTOFBOUNDS,
                 "Invalid HATCH.path[%d] object type %s. Only accept "
                 "Line, Polyline, Circle, Arc, Ellipse, Spline or Region",
                 i, dwg_type_name (type));
@@ -32976,7 +33055,8 @@ dwg_add_HATCH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
             }
             break;
           default:
-            LOG_ERROR (
+            api_add_error (
+                dwg, DWG_ERR_VALUEOUTOFBOUNDS,
                 "Invalid HATCH.path[%d] object type %s. Only accept "
                 "Line, Polyline, Circle, Arc, Ellipse, Spline or Region",
                 i, dwg_type_name (type));
@@ -32997,8 +33077,9 @@ dwg_add_XRECORD (Dwg_Object_DICTIONARY *restrict dict,
   if (dictobj->fixedtype
       != DWG_TYPE_DICTIONARY) // allow WDFLT? not seen in the wild
     {
-      LOG_ERROR ("Object XRECORD must be added to a DICTIONARY, not %s",
-                 dwg_type_name (dictobj->fixedtype));
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                     "Object XRECORD must be added to a DICTIONARY, not %s",
+                     dwg_type_name (dictobj->fixedtype));
       return NULL;
     }
   {
@@ -33048,7 +33129,8 @@ dwg_add_XRECORD_int8 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33069,7 +33151,8 @@ dwg_add_XRECORD_int16 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33090,8 +33173,9 @@ dwg_add_XRECORD_int32 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &error);
   if (!obj || obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s",
-                 obj ? dwg_type_name (obj->fixedtype) : "NULL");
+      api_add_error (obj ? obj->parent : NULL, DWG_ERR_INVALIDTYPE,
+                     "Not a XRECORD, but %s",
+                     obj ? dwg_type_name (obj->fixedtype) : "NULL");
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33112,7 +33196,8 @@ dwg_add_XRECORD_int64 (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &err);
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33133,7 +33218,8 @@ dwg_add_XRECORD_real (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &err);
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33154,7 +33240,8 @@ dwg_add_XRECORD_pointd3d (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Object *obj = dwg_obj_generic_to_object (_obj, &err);
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33178,7 +33265,8 @@ dwg_add_XRECORD_binary (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Data *dwg = obj ? obj->parent : NULL;
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33189,7 +33277,7 @@ dwg_add_XRECORD_binary (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   rbuf->value.str.u.data = (char *)malloc (size);
   if (!rbuf->value.str.u.data)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
       rbuf->value.str.size = 0;
       _obj->xdata_size += 3; // 2 + 1
     }
@@ -33213,7 +33301,8 @@ dwg_add_XRECORD_string (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Data *dwg = obj ? obj->parent : NULL;
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33226,7 +33315,7 @@ dwg_add_XRECORD_string (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   rbuf->value.str.u.data = (char *)malloc ((size_t)len + 1);
   if (!rbuf->value.str.u.data)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory", __FUNCTION__);
       rbuf->value.str.size = 0;
       _obj->xdata_size += 4;
       return _obj;
@@ -33248,7 +33337,8 @@ dwg_add_XRECORD_handle (Dwg_Object_XRECORD *restrict _obj, const short dxf,
   Dwg_Data *dwg = obj ? obj->parent : NULL;
   if (obj->fixedtype != DWG_TYPE_XRECORD)
     {
-      LOG_ERROR ("Not a XRECORD, but %s", dwg_type_name (obj->fixedtype));
+      api_add_error (obj->parent, DWG_ERR_INVALIDTYPE, "Not a XRECORD, but %s",
+                     dwg_type_name (obj->fixedtype));
       return NULL;
     }
   rbuf = dwg_xdata_append (_obj);
@@ -33289,7 +33379,8 @@ dwg_add_VBA_PROJECT (Dwg_Data *restrict dwg, const BITCODE_BL size,
     dwg->vbaproject.unknown_bits = (BITCODE_TF)malloc (size);
     if (!dwg->vbaproject.unknown_bits)
       {
-        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory",
+                       __FUNCTION__);
         dwg->vbaproject.size = 0;
         _obj->data_size = 0;
       }
@@ -33315,8 +33406,9 @@ dwg_add_LAYOUT (Dwg_Object *restrict vp, const char *restrict name,
   if (vp->fixedtype != DWG_TYPE_VPORT && vp->fixedtype != DWG_TYPE_VIEWPORT
       && vp->fixedtype != DWG_TYPE_BLOCK_HEADER)
     {
-      LOG_ERROR ("LAYOUT can only be added to VPORT (in mspace) or "
-                 "the *Paper_Space BLOCK_HEADER or VIEWPORT (in pspace)");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                     "LAYOUT can only be added to VPORT (in mspace) or "
+                     "the *Paper_Space BLOCK_HEADER or VIEWPORT (in pspace)");
       return NULL;
     }
 #endif
@@ -33814,7 +33906,8 @@ dwg_add_BOX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     ADD_CHECK_3DPOINT (origin_pt);
     if (!(length > 0.0) || !(width > 0.0) || !(height > 0.0))
       {
-        LOG_ERROR ("%s: Invalid dimensions", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "%s: Invalid dimensions",
+                       __FUNCTION__);
         return NULL;
       }
     for (i = 0; i < 4; i++)
@@ -34416,9 +34509,9 @@ acis_brep_finish (Acis_Brep *b, const int body, const int lump,
    origin, the base major radius along X and the top major radius top_major
    (0 for a cone). The base is at -height/2. */
 static char *
-acis_cone_sat (const dwg_point_3d *restrict origin, const double height,
-               const double major_radius, const double minor_radius,
-               const double top_major)
+acis_cone_sat (Dwg_Data *restrict dwg, const dwg_point_3d *restrict origin,
+               const double height, const double major_radius,
+               const double minor_radius, const double top_major)
 {
   Acis_Brep b;
   int body, lump, xf, shell, vb, eb, vt, et;
@@ -34440,7 +34533,8 @@ acis_cone_sat (const dwg_point_3d *restrict origin, const double height,
   if (!(height > 0.0) || !(major_radius > 0.0) || !(minor_radius > 0.0)
       || top_major < 0.0 || !isfinite (l))
     {
-      LOG_ERROR ("Invalid cone or cylinder dimensions");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "Invalid cone or cylinder dimensions");
       return NULL;
     }
   memset (&b, 0, sizeof (b));
@@ -34606,13 +34700,14 @@ acis_frustum_sat (dwg_point_3d *bot, dwg_point_3d *top,
 
 /* A sphere: a single face without edges */
 static char *
-acis_sphere_sat (const dwg_point_3d center, const double radius)
+acis_sphere_sat (Dwg_Data *restrict dwg, const dwg_point_3d center,
+                 const double radius)
 {
   Acis_Brep b;
   int body, lump, shell;
   if (!(radius > 0.0))
     {
-      LOG_ERROR ("Invalid sphere radius");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid sphere radius");
       return NULL;
     }
   memset (&b, 0, sizeof (b));
@@ -34631,15 +34726,15 @@ acis_sphere_sat (const dwg_point_3d center, const double radius)
 /* A torus around Z. A ring torus has no edges, a spindle torus (the tube
    radius larger than the torus radius) has the two apexes on its axis. */
 static char *
-acis_torus_sat (const dwg_point_3d center, const double major_radius,
-                const double minor_radius)
+acis_torus_sat (Dwg_Data *restrict dwg, const dwg_point_3d center,
+                const double major_radius, const double minor_radius)
 {
   Acis_Brep b;
   int body, lump, shell;
   if (!(major_radius > 0.0) || !(minor_radius > 0.0)
       || fabs (major_radius - minor_radius) < 1e-9 * minor_radius)
     {
-      LOG_ERROR ("Invalid torus radius");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid torus radius");
       return NULL;
     }
   memset (&b, 0, sizeof (b));
@@ -34679,7 +34774,7 @@ acis_profile_free (Acis_Profile *prof)
 
 /* Read the face of a planar REGION from its SAT, of any version. */
 static int
-acis_profile_read (const char *sat, Acis_Profile *prof)
+acis_profile_read (Dwg_Data *restrict dwg, const char *sat, Acis_Profile *prof)
 {
   Acis_Rec *recs = NULL;
   Acis_Xform xf;
@@ -34833,9 +34928,9 @@ acis_profile_read (const char *sat, Acis_Profile *prof)
             }
           else
             {
-              LOG_ERROR ("Unsupported profile curve %s",
-                         curve >= 0 && curve < num ? recs[curve].name
-                                                   : "(none)");
+              api_add_error (
+                  dwg, DWG_ERR_NOTYETSUPPORTED, "Unsupported profile curve %s",
+                  curve >= 0 && curve < num ? recs[curve].name : "(none)");
               goto done;
             }
           pe->closed = v1 == v2;
@@ -34959,7 +35054,8 @@ acis_loop_reverse (Acis_Ploop *loop)
 /* Orient the outer loop counter-clockwise around up, the holes clockwise,
    so that the profile is left of each edge. Returns the outer loop index. */
 static int
-acis_profile_orient (Acis_Profile *prof, const dwg_point_3d up)
+acis_profile_orient (Dwg_Data *restrict dwg, Acis_Profile *prof,
+                     const dwg_point_3d up)
 {
   unsigned i;
   int outer = -1;
@@ -34978,7 +35074,7 @@ acis_profile_orient (Acis_Profile *prof, const dwg_point_3d up)
     }
   if (outer < 0 || !(max > 0.0))
     {
-      LOG_ERROR ("Empty profile area");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Empty profile area");
       free (area);
       return -1;
     }
@@ -35332,8 +35428,9 @@ acis_revolve_surface (Acis_Sat *s, const Acis_Pedge *e, const dwg_point_3d a,
    by angle (0 < angle <= 2pi). The profile plane must contain the axis, the
    profile must be on one side of it, with straight edges and circles. */
 static char *
-acis_revolve_sat (Acis_Profile *prof, const dwg_point_3d a,
-                  const dwg_point_3d ax, const double angle)
+acis_revolve_sat (Dwg_Data *restrict dwg, Acis_Profile *prof,
+                  const dwg_point_3d a, const dwg_point_3d ax,
+                  const double angle)
 {
   Acis_Brep b;
   Acis_Pedge *pe = NULL;
@@ -35365,12 +35462,14 @@ acis_revolve_sat (Acis_Profile *prof, const dwg_point_3d a,
   if (fabs (acis_dot_v (prof->n, ax)) > 1e-9
       || fabs (acis_dot_v (acis_sub_v (a, prof->root), prof->n)) > tol)
     {
-      LOG_ERROR ("The revolve axis must be in the profile plane");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "The revolve axis must be in the profile plane");
       return NULL;
     }
   if (!(fabs (side) > tol))
     {
-      LOG_ERROR ("The profile is on the revolve axis");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "The profile is on the revolve axis");
       return NULL;
     }
   for (l = 0; l < prof->num; l++)
@@ -35379,26 +35478,29 @@ acis_revolve_sat (Acis_Profile *prof, const dwg_point_3d a,
         const Acis_Pedge *e = &prof->loops[l].e[i];
         if (ACIS_SIDE (e->p0) * (side > 0.0 ? 1.0 : -1.0) < -tol)
           {
-            LOG_ERROR ("The profile crosses the revolve axis");
+            api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                           "The profile crosses the revolve axis");
             return NULL;
           }
         if (e->ell
             && (fabs (e->ratio - 1.0) > 1e-9
                 || fabs (fabs (acis_dot_v (e->n, prof->n)) - 1.0) > 1e-9))
           {
-            LOG_ERROR ("A revolved ellipse is not supported");
+            api_add_error (dwg, DWG_ERR_NOTYETSUPPORTED,
+                           "A revolved ellipse is not supported");
             return NULL;
           }
         if (e->ell
             && (ACIS_DIST_AXIS (e->c) - acis_len_v (e->m) < tol
                 || ACIS_SIDE (e->c) * side < 0.0))
           {
-            LOG_ERROR ("A revolved circle touches the revolve axis");
+            api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                           "A revolved circle touches the revolve axis");
             return NULL;
           }
       }
   up = acis_mul_v (prof->n, side > 0.0 ? 1.0 : -1.0);
-  if (acis_profile_orient (prof, up) < 0)
+  if (acis_profile_orient (dwg, prof, up) < 0)
     return NULL;
   full = angle > 2.0 * M_PI - 1e-9;
 
@@ -35593,11 +35695,12 @@ dwg_obj_acds_sab (const Dwg_Object *restrict obj,
 
 /* The SAT text of a REGION, converted from a SAB. */
 static char *
-acis_region_sat (const Dwg_Entity_REGION *restrict region)
+acis_region_sat (Dwg_Data *restrict dwg,
+                 const Dwg_Entity_REGION *restrict region)
 {
   if (region->acis_empty || !region->acis_data)
     {
-      LOG_ERROR ("Empty profile REGION");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Empty profile REGION");
       return NULL;
     }
   if (region->version == 1)
@@ -35640,18 +35743,20 @@ acis_region_sat (const Dwg_Entity_REGION *restrict region)
         return sat;
     }
 #endif
-  LOG_ERROR ("Unsupported profile REGION ACIS data");
+  api_add_error (dwg, DWG_ERR_NOTYETSUPPORTED,
+                 "Unsupported profile REGION ACIS data");
   return NULL;
 }
 
 static const Dwg_Entity_REGION *
-acis_profile_region (const Dwg_Object *restrict profile)
+acis_profile_region (Dwg_Data *restrict dwg,
+                     const Dwg_Object *restrict profile)
 {
   if (!profile || profile->supertype != DWG_SUPERTYPE_ENTITY
       || profile->fixedtype != DWG_TYPE_REGION || !profile->tio.entity
       || !profile->tio.entity->tio.REGION)
     {
-      LOG_ERROR ("The profile must be a REGION");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "The profile must be a REGION");
       return NULL;
     }
   return profile->tio.entity->tio.REGION;
@@ -35703,8 +35808,8 @@ dwg_add_cone_solid (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   {
     const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
     Dwg_Entity_3DSOLID *solid = acis_add_solid (
-        blkhdr, acis_cone_sat (origin_pt, height, major_radius, minor_radius,
-                               top_major));
+        blkhdr, acis_cone_sat (dwg, origin_pt, height, major_radius,
+                               minor_radius, top_major));
     if (!solid)
       return NULL;
     // solid only needed for the dwg
@@ -35858,7 +35963,8 @@ dwg_add_PYRAMID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     if (sides < 3 || sides > 32 || !(height > 0.0) || !(radius > 0.0)
         || !(topradius >= 0.0))
       {
-        LOG_ERROR ("%s: Invalid dimensions", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "%s: Invalid dimensions",
+                       __FUNCTION__);
         return NULL;
       }
     bot = (dwg_point_3d *)calloc (2 * sides, sizeof (dwg_point_3d));
@@ -36079,7 +36185,7 @@ dwg_add_ACSH_EXTRUSION_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
   char *sat;
   if (!dwg)
     return NULL;
-  sat = acis_region_sat (profile);
+  sat = acis_region_sat (dwg, profile);
   if (!sat)
     return NULL;
   {
@@ -36144,12 +36250,13 @@ dwg_add_ACSH_SWEEP_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
     }
   else
     {
-      LOG_ERROR ("Unsupported sweep path %s", pathobj->name);
+      api_add_error (dwg, DWG_ERR_NOTYETSUPPORTED, "Unsupported sweep path %s",
+                     pathobj->name);
       bit_chain_free (&dat);
       return NULL;
     }
   path_data = acsh_curve_bits (&dat, &path_size);
-  sat = acis_region_sat (profile);
+  sat = acis_region_sat (dwg, profile);
   if (!sat || !path_data)
     {
       free (sat);
@@ -36188,15 +36295,15 @@ dwg_add_ACSH_REVOLVE_CLASS (Dwg_Object_EVALUATION_GRAPH *restrict evalgraph,
   char *sat;
   if (!dwg)
     return NULL;
-  sat = acis_region_sat (profile);
+  sat = acis_region_sat (dwg, profile);
   if (!sat)
     return NULL;
   {
     // the outer loop of the REGION as LWPOLYLINE, if it is one
     Acis_Profile prof;
-    if (!acis_profile_read (sat, &prof))
+    if (!acis_profile_read (dwg, sat, &prof))
       {
-        const int outer = acis_profile_orient (&prof, prof.n);
+        const int outer = acis_profile_orient (dwg, &prof, prof.n);
         if (outer >= 0)
           data = acsh_profile_bits (&prof, outer, &size);
         acis_profile_free (&prof);
@@ -36231,8 +36338,8 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                         const double height, const double taper_angle)
 {
   int err;
-  Dwg_Data *dwg;
-  const Dwg_Entity_REGION *region = acis_profile_region (profile);
+  Dwg_Data *dwg = api_blkhdr_dwg (blkhdr);
+  const Dwg_Entity_REGION *region = acis_profile_region (dwg, profile);
   {
     Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
     dwg = hdr ? hdr->parent : NULL;
@@ -36245,7 +36352,8 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   if (height == 0.0 || !isfinite (height)
       || !(fabs (taper_angle) < M_PI_2))
     {
-      LOG_ERROR ("%s: Invalid height or taper angle", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "%s: Invalid height or taper angle", __FUNCTION__);
       return NULL;
     }
   {
@@ -36254,8 +36362,8 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Acis_Profile prof;
     dwg_point_3d up, offs[2], normal;
     const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
-    char *sat = acis_region_sat (region);
-    if (!sat || acis_profile_read (sat, &prof))
+    char *sat = acis_region_sat (dwg, region);
+    if (!sat || acis_profile_read (dwg, sat, &prof))
       {
         free (sat);
         return NULL;
@@ -36263,7 +36371,7 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     free (sat);
     normal = prof.n;
     up = acis_mul_v (prof.n, height > 0.0 ? 1.0 : -1.0);
-    if (acis_profile_orient (&prof, up) < 0)
+    if (acis_profile_orient (dwg, &prof, up) < 0)
       {
         acis_profile_free (&prof);
         return NULL;
@@ -36287,7 +36395,8 @@ dwg_add_EXTRUDED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
 
 /* The WCS points of a sweep path of straight segments */
 static dwg_point_3d *
-acis_path_points (const Dwg_Object *restrict path, unsigned *nump)
+acis_path_points (Dwg_Data *restrict dwg, const Dwg_Object *restrict path,
+                  unsigned *nump)
 {
   dwg_point_3d *pts = NULL;
   *nump = 0;
@@ -36311,12 +36420,13 @@ acis_path_points (const Dwg_Object *restrict path, unsigned *nump)
       for (i = 0; pl->bulges && i < pl->num_bulges; i++)
         if (pl->bulges[i] != 0.0)
           {
-            LOG_ERROR ("Unsupported sweep path with arcs");
+            api_add_error (dwg, DWG_ERR_NOTYETSUPPORTED,
+                           "Unsupported sweep path with arcs");
             return NULL;
           }
       if (pl->num_points < 2 || !pl->points)
         {
-          LOG_ERROR ("Empty sweep path");
+          api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Empty sweep path");
           return NULL;
         }
       ext = acis_v (pl->extrusion.x, pl->extrusion.y, pl->extrusion.z);
@@ -36336,8 +36446,9 @@ acis_path_points (const Dwg_Object *restrict path, unsigned *nump)
       *nump = n;
     }
   else
-    LOG_ERROR ("Unsupported sweep path %s, only LINE and LWPOLYLINE",
-               path ? path->name : "");
+    api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                   "Unsupported sweep path %s, only LINE and LWPOLYLINE",
+                   path ? path->name : "");
   return pts;
 }
 
@@ -36350,11 +36461,11 @@ dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                        const Dwg_Object *restrict path)
 {
   int err;
-  Dwg_Data *dwg;
-  const Dwg_Entity_REGION *region = acis_profile_region (profile);
+  Dwg_Data *dwg = api_blkhdr_dwg (blkhdr);
+  const Dwg_Entity_REGION *region = acis_profile_region (dwg, profile);
   const Dwg_Object_Entity *pathent = path->tio.entity;
   unsigned num_pts;
-  dwg_point_3d *pts = acis_path_points (path, &num_pts);
+  dwg_point_3d *pts = acis_path_points (dwg, path, &num_pts);
   {
     Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
     dwg = hdr ? hdr->parent : NULL;
@@ -36376,8 +36487,8 @@ dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     const dwg_point_3d origin = { 0.0, 0.0, 0.0 };
     double side = 0.0;
     unsigned k;
-    char *sat = acis_region_sat (region);
-    if (!sat || acis_profile_read (sat, &prof))
+    char *sat = acis_region_sat (dwg, region);
+    if (!sat || acis_profile_read (dwg, sat, &prof))
       {
         free (sat);
         free (pts);
@@ -36396,8 +36507,9 @@ dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
             const double s = acis_dot_v (d, prof.n);
             if (!(fabs (s) > 1e-9 * acis_len_v (d)) || s * side < 0.0)
               {
-                LOG_ERROR ("The sweep path must not be parallel to the "
-                           "profile plane, nor turn back");
+                api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                               "The sweep path must not be parallel to the "
+                               "profile plane, nor turn back");
                 side = 0.0;
                 break;
               }
@@ -36406,7 +36518,7 @@ dwg_add_EXTRUDED_PATH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       }
     free (pts);
     up = acis_mul_v (prof.n, side > 0.0 ? 1.0 : -1.0);
-    if (offs && side != 0.0 && acis_profile_orient (&prof, up) >= 0)
+    if (offs && side != 0.0 && acis_profile_orient (dwg, &prof, up) >= 0)
       sat = acis_sweep_sat (&prof, up, offs, num_pts, 0.0);
     acis_profile_free (&prof);
     free (offs);
@@ -36433,8 +36545,8 @@ dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                         const double angle)
 {
   int err;
-  Dwg_Data *dwg;
-  const Dwg_Entity_REGION *region = acis_profile_region (profile);
+  Dwg_Data *dwg = api_blkhdr_dwg (blkhdr);
+  const Dwg_Entity_REGION *region = acis_profile_region (dwg, profile);
   {
     Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
     dwg = hdr ? hdr->parent : NULL;
@@ -36447,7 +36559,8 @@ dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   if (angle == 0.0 || !(fabs (angle) <= 2.0 * M_PI + 1e-9)
       || !(acis_len_v (*axis_dir) > 0.0))
     {
-      LOG_ERROR ("%s: Invalid axis or angle", __FUNCTION__);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "%s: Invalid axis or angle", __FUNCTION__);
       return NULL;
     }
   {
@@ -36459,15 +36572,15 @@ dwg_add_REVOLVED_SOLID (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     const dwg_point_3d ax
         = acis_mul_v (acis_unit_v (*axis_dir), angle > 0.0 ? 1.0 : -1.0);
     const double ang = fabs (angle) > 2.0 * M_PI ? 2.0 * M_PI : fabs (angle);
-    char *sat = acis_region_sat (region);
-    if (!sat || acis_profile_read (sat, &prof))
+    char *sat = acis_region_sat (dwg, region);
+    if (!sat || acis_profile_read (dwg, sat, &prof))
       {
         free (sat);
         return NULL;
       }
     free (sat);
     normal = prof.n;
-    sat = acis_revolve_sat (&prof, *axis_pt, ax, ang);
+    sat = acis_revolve_sat (dwg, &prof, *axis_pt, ax, ang);
     acis_profile_free (&prof);
     solid = acis_add_solid (blkhdr, sat);
     if (!solid)
@@ -36527,7 +36640,7 @@ dwg_add_SPHERE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Dwg_Object_ACSH_SPHERE_CLASS *_obj;
     const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
     ADD_CHECK_3DPOINT (origin_pt);
-    solid = acis_add_solid (blkhdr, acis_sphere_sat (*origin_pt, radius));
+    solid = acis_add_solid (blkhdr, acis_sphere_sat (dwg, *origin_pt, radius));
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_SPHERE_CLASS (
@@ -36585,7 +36698,7 @@ dwg_add_TORUS (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     const dwg_point_3d defnormal = { 0.0, 0.0, 1.0 };
     ADD_CHECK_3DPOINT (origin_pt);
     solid = acis_add_solid (
-        blkhdr, acis_torus_sat (*origin_pt, major_radius, minor_radius));
+        blkhdr, acis_torus_sat (dwg, *origin_pt, major_radius, minor_radius));
     if (!solid)
       return NULL;
     _obj = dwg_add_ACSH_TORUS_CLASS (
@@ -36652,7 +36765,8 @@ dwg_add_WEDGE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     ADD_CHECK_3DPOINT (origin_pt);
     if (!(length > 0.0) || !(width > 0.0) || !(height > 0.0))
       {
-        LOG_ERROR ("%s: Invalid dimensions", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "%s: Invalid dimensions",
+                       __FUNCTION__);
         return NULL;
       }
     for (i = 0; i < 3; i++)
@@ -36822,7 +36936,8 @@ dwg_add_HELIX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       return NULL;
     if (dwg->header.version < R_13b1)
       {
-        LOG_ERROR ("Invalid entity %s <r13", "HELIX");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                       "HELIX");
         return NULL;
       }
     ADD_CHECK_3DPOINT (axis_base_pt);
@@ -36834,8 +36949,9 @@ dwg_add_HELIX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     if (!(turns > 0.0 && turns <= 500.0) || base_radius < 0.0
         || top_radius < 0.0 || constraint_type < 0 || constraint_type > 2)
       {
-        LOG_ERROR ("Invalid HELIX: turns %f, radius %f, %f, constrain %d",
-                   turns, base_radius, top_radius, constraint_type);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid HELIX: turns %f, radius %f, %f, constrain %d",
+                       turns, base_radius, top_radius, constraint_type);
         return NULL;
       }
     xdir.x = start_pt->x - axis_base_pt->x;
@@ -36845,7 +36961,8 @@ dwg_add_HELIX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     r0 = base_radius > 0.0 ? base_radius : dist;
     if (r0 == 0.0 && top_radius == 0.0)
       {
-        LOG_ERROR ("Invalid HELIX: no radius");
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid HELIX: no radius");
         return NULL;
       }
     if (dist > 0.0)
@@ -36876,7 +36993,8 @@ dwg_add_HELIX (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         _obj->num_ctrl_pts, sizeof (Dwg_SPLINE_control_point));
     if (!_obj->knots || !_obj->ctrl_pts)
       {
-        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory",
+                       __FUNCTION__);
         API_UNADD_ENTITY;
         return NULL;
       }
@@ -37043,7 +37161,8 @@ add_underlay_definition (Dwg_Data *restrict dwg, const Dwg_Object_Type type,
 
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid object %s <r2000", dwg_type_name (type));
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid object %s <r2000",
+                     dwg_type_name (type));
       return NULL;
     }
   switch ((int)type)
@@ -37064,7 +37183,9 @@ add_underlay_definition (Dwg_Data *restrict dwg, const Dwg_Object_Type type,
       defname = "Model"; // the sheet name
       break;
     default:
-      LOG_ERROR ("Invalid underlay definition type %s", dwg_type_name (type));
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                     "Invalid underlay definition type %s",
+                     dwg_type_name (type));
       return NULL;
     }
   dictref = dwg_find_dictionary (dwg, dictname);
@@ -37173,18 +37294,21 @@ underlay_prep (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                double *restrict angle)
 {
   int err;
+  Dwg_Data *dwg;
   Dwg_Object *hdr = dwg_obj_generic_to_object (blkhdr, &err);
   if (!hdr || err)
     return NULL;
+  dwg = hdr->parent;
   ADD_CHECK_3DPOINT (ins_pt);
   ADD_CHECK_DOUBLE (scale_factor);
   ADD_CHECK_ANGLE (*angle);
   if (scale_factor == 0.0)
     {
-      LOG_ERROR ("Invalid underlay scale_factor 0");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "Invalid underlay scale_factor 0");
       return NULL;
     }
-  return add_underlay_definition (hdr->parent, deftype, filename, NULL);
+  return add_underlay_definition (dwg, deftype, filename, NULL);
 }
 
 /* ObjectARX: AcDbPdfDefinition::setSourceFileName (filename),
@@ -37326,13 +37450,15 @@ dwg_add_SORTENTSTABLE (Dwg_Object_BLOCK_HEADER *restrict blkhdr)
 
   if (!hdr || err || hdr->fixedtype != DWG_TYPE_BLOCK_HEADER)
     {
-      LOG_ERROR ("dwg_add_SORTENTSTABLE: no BLOCK_HEADER");
+      api_add_error (hdr ? hdr->parent : NULL, DWG_ERR_INVALIDTYPE,
+                     "dwg_add_SORTENTSTABLE: no BLOCK_HEADER");
       return NULL;
     }
   dwg = hdr->parent;
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid object %s <r2000", "SORTENTSTABLE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid object %s <r2000",
+                     "SORTENTSTABLE");
       return NULL;
     }
   hdroo = hdr->tio.object;
@@ -37566,7 +37692,7 @@ nod_dictionary (Dwg_Data *restrict dwg, const char *restrict name,
   dict = dictref ? dwg_ref_object (dwg, dictref) : NULL;
   if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
     {
-      LOG_ERROR ("No %s dictionary", name);
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE, "No %s dictionary", name);
       return 0;
     }
   *dictp = dict->tio.object->tio.DICTIONARY;
@@ -37609,13 +37735,15 @@ dwg_add_SCALE (Dwg_Data *restrict dwg, const char *restrict name,
 
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid object %s <r2000", "SCALE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid object %s <r2000",
+                     "SCALE");
       return NULL;
     }
   if (isnan (paper_units) || isnan (drawing_units) || paper_units <= 0.0
       || drawing_units <= 0.0)
     {
-      LOG_ERROR ("Invalid SCALE units %f:%f", paper_units, drawing_units);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "Invalid SCALE units %f:%f", paper_units, drawing_units);
       return NULL;
     }
   REQUIRE_CLASS ("SCALE");
@@ -37684,12 +37812,14 @@ dwg_add_VISUALSTYLE (Dwg_Data *restrict dwg, const char *restrict name,
 
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid object %s <r2000", "VISUALSTYLE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid object %s <r2000",
+                     "VISUALSTYLE");
       return NULL;
     }
   if (type < 0 || type > 32)
     {
-      LOG_ERROR ("Invalid VISUALSTYLE type %d", type);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "Invalid VISUALSTYLE type %d", type);
       return NULL;
     }
   pre2010 = dwg->header.version < R_2010;
@@ -37818,7 +37948,8 @@ dwg_add_ARC_DIMENSION (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (ARC_DIMENSION);
   if (dwg->header.version < R_13b1)
     {
-      LOG_ERROR ("Invalid entity %s <r13", "ARC_DIMENSION");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                     "ARC_DIMENSION");
       return NULL;
     }
   REQUIRE_CLASS ("ARC_DIMENSION");
@@ -38002,13 +38133,15 @@ dwg_add_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       return NULL;
     if (dwg->header.version < R_13b1)
       {
-        LOG_ERROR ("Invalid entity %s <r13", "MESH");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                       "MESH");
         return NULL;
       }
     if (num_vertex < 3 || num_faces < 4)
       {
-        LOG_ERROR ("Invalid MESH: %u vertices, face list of %u", num_vertex,
-                   num_faces);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid MESH: %u vertices, face list of %u",
+                       num_vertex, num_faces);
         return NULL;
       }
     for (i = 0; i < num_vertex; i++)
@@ -38020,14 +38153,16 @@ dwg_add_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       {
         if (faces[i] < 3 || faces[i] >= num_faces - i)
           {
-            LOG_ERROR ("Invalid MESH face list at %u", (unsigned)i);
+            api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                           "Invalid MESH face list at %u", (unsigned)i);
             return NULL;
           }
         for (j = 1; j <= faces[i]; j++)
           if (faces[i + j] >= num_vertex)
             {
-              LOG_ERROR ("Invalid MESH vertex index %u at %u",
-                         (unsigned)faces[i + j], (unsigned)(i + j));
+              api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                             "Invalid MESH vertex index %u at %u",
+                             (unsigned)faces[i + j], (unsigned)(i + j));
               return NULL;
             }
       }
@@ -38041,7 +38176,8 @@ dwg_add_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   next = (BITCODE_BL *)malloc (num_faces * sizeof (BITCODE_BL));
   if (!edges || !first || !next)
     {
-      LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+      api_add_error (api_blkhdr_dwg (blkhdr), DWG_ERR_OUTOFMEM,
+                     "%s: Out of memory", __FUNCTION__);
       free (edges);
       free (first);
       free (next);
@@ -38086,7 +38222,8 @@ dwg_add_MESH (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     _obj->crease = (BITCODE_BD *)calloc (num_edges, sizeof (BITCODE_BD));
     if (!_obj->vertex || !_obj->faces || !_obj->crease)
       {
-        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory",
+                       __FUNCTION__);
         free (edges);
         API_UNADD_ENTITY;
         return NULL;
@@ -38163,7 +38300,8 @@ dwg_add_MLEADERSTYLE (Dwg_Data *restrict dwg, const char *restrict name)
   Dwg_Object *dictobj = NULL;
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid object %s <r2000", "MLEADERSTYLE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid object %s <r2000",
+                     "MLEADERSTYLE");
       return NULL;
     }
   if (!dwg_is_valid_name_u8 (dwg, name))
@@ -38298,12 +38436,14 @@ dwg_add_MULTILEADER (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   API_ADD_PREP (MULTILEADER);
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid entity %s <r2000", "MULTILEADER");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2000",
+                     "MULTILEADER");
       return NULL;
     }
   if (num_points < 2)
     {
-      LOG_ERROR ("MULTILEADER needs at least 2 points");
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "MULTILEADER needs at least 2 points");
       return NULL;
     }
   for (i = 0; i < num_points; i++)
@@ -38670,7 +38810,8 @@ dwg_add_TABLESTYLE (Dwg_Data *restrict dwg, const char *restrict name)
   const int metric = dwg->header_vars.MEASUREMENT ? 1 : 0;
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid object %s <r2000", "TABLESTYLE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid object %s <r2000",
+                     "TABLESTYLE");
       return NULL;
     }
   if (!dwg_is_valid_name_u8 (dwg, name))
@@ -41952,15 +42093,17 @@ dwg_add_TABLE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
   ADD_CHECK_DOUBLE (col_width);
   if (dwg->header.version < R_2000)
     {
-      LOG_ERROR ("Invalid entity %s <r2000", "TABLE");
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r2000",
+                     "TABLE");
       return NULL;
     }
   if (num_rows < 1 || num_cols < 1 || num_rows > 5000 || num_cols > 5000
       || (long)num_rows * num_cols > 0x10000 || row_height <= 0.0
       || col_width <= 0.0)
     {
-      LOG_ERROR ("Invalid TABLE %d rows, %d columns, %g height, %g width",
-                 num_rows, num_cols, row_height, col_width);
+      api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                     "Invalid TABLE %d rows, %d columns, %g height, %g width",
+                     num_rows, num_cols, row_height, col_width);
       return NULL;
     }
   REQUIRE_CLASS ("ACAD_TABLE");
@@ -41977,7 +42120,7 @@ dwg_add_TABLE (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
                                     sizeof (Dwg_TABLE_Cell));
   if (!row_heights || !col_widths || !cells)
     {
-      LOG_ERROR ("Out of memory");
+      api_add_error (dwg, DWG_ERR_OUTOFMEM, "Out of memory");
       free (row_heights);
       free (col_widths);
       free (cells);
@@ -42130,7 +42273,8 @@ dwg_add_WIPEOUT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       return NULL;
     if (dwg->header.version < R_13b1)
       {
-        LOG_ERROR ("Invalid entity %s <r13", "WIPEOUT");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "Invalid entity %s <r13",
+                       "WIPEOUT");
         return NULL;
       }
     // the closing point is implicit
@@ -42139,7 +42283,8 @@ dwg_add_WIPEOUT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
       num--;
     if (num < 3)
       {
-        LOG_ERROR ("Invalid WIPEOUT: needs at least 3 boundary points");
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid WIPEOUT: needs at least 3 boundary points");
         return NULL;
       }
     minx = maxx = pts[0].x;
@@ -42159,7 +42304,8 @@ dwg_add_WIPEOUT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     size = maxx - minx > maxy - miny ? maxx - minx : maxy - miny;
     if (size <= 0.0)
       {
-        LOG_ERROR ("Invalid WIPEOUT: empty boundary");
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS,
+                       "Invalid WIPEOUT: empty boundary");
         return NULL;
       }
     REQUIRE_CLASS ("WIPEOUT");
@@ -42172,7 +42318,8 @@ dwg_add_WIPEOUT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     _obj->clip_verts = (BITCODE_2RD *)malloc (num * sizeof (BITCODE_2RD));
     if (!_obj->clip_verts)
       {
-        LOG_ERROR ("%s: Out of memory", __FUNCTION__);
+        api_add_error (dwg, DWG_ERR_OUTOFMEM, "%s: Out of memory",
+                       __FUNCTION__);
         API_UNADD_ENTITY;
         return NULL;
       }
@@ -42341,7 +42488,8 @@ dwg_add_LIGHT (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     if (light_type < LIGHT_TYPE_DISTANT
         || (light_type > LIGHT_TYPE_SPOT && light_type != 10))
       {
-        LOG_ERROR ("Invalid LIGHT type %u", (unsigned)light_type);
+        api_add_error (dwg, DWG_ERR_VALUEOUTOFBOUNDS, "Invalid LIGHT type %u",
+                       (unsigned)light_type);
         return NULL;
       }
     REQUIRE_CLASS ("LIGHT");
@@ -42410,7 +42558,7 @@ dwg_add_SUN (Dwg_Data *restrict dwg, Dwg_Object *restrict vp, const int is_on,
       vp = ref ? dwg_ref_object (dwg, ref) : NULL;
       if (!vp)
         {
-          LOG_ERROR ("SUN: no *Active VPORT");
+          api_add_error (dwg, DWG_ERR_INVALIDHANDLE, "SUN: no *Active VPORT");
           return NULL;
         }
     }
@@ -42426,7 +42574,8 @@ dwg_add_SUN (Dwg_Data *restrict dwg, Dwg_Object *restrict vp, const int is_on,
       sunp = &vp->tio.entity->tio.VIEWPORT->sun;
       break;
     default:
-      LOG_ERROR ("SUN can not be added to %s", dwg_type_name (vp->fixedtype));
+      api_add_error (dwg, DWG_ERR_INVALIDTYPE, "SUN can not be added to %s",
+                     dwg_type_name (vp->fixedtype));
       return NULL;
     }
   vphdl = vp->handle.value;
@@ -42478,7 +42627,7 @@ dwg_add_CAMERA (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Dwg_Object *viewobj = dwg ? dwg_obj_generic_to_object (view, &err) : NULL;
     if (!viewobj || err || viewobj->fixedtype != DWG_TYPE_VIEW)
       {
-        LOG_ERROR ("CAMERA needs a VIEW");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE, "CAMERA needs a VIEW");
         return NULL;
       }
     viewhdl = viewobj->handle.value;
@@ -42522,7 +42671,8 @@ dwg_add_GEODATA (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
     Dwg_Object *xdict;
     if (!dwg || hdr->fixedtype != DWG_TYPE_BLOCK_HEADER)
       {
-        LOG_ERROR ("GEODATA needs a BLOCK_HEADER");
+        api_add_error (dwg, DWG_ERR_INVALIDTYPE,
+                       "GEODATA needs a BLOCK_HEADER");
         return NULL;
       }
     REQUIRE_CLASS ("GEODATA");
@@ -42535,7 +42685,8 @@ dwg_add_GEODATA (Dwg_Object_BLOCK_HEADER *restrict blkhdr,
         if (dwg_find_dicthandle (dwg, hdr->tio.object->xdicobjhandle,
                                  "ACAD_GEOGRAPHICDATA"))
           {
-            LOG_ERROR ("GEODATA: ACAD_GEOGRAPHICDATA exists already");
+            api_add_error (dwg, DWG_ERR_INVALIDHANDLE,
+                           "GEODATA: ACAD_GEOGRAPHICDATA exists already");
             return NULL;
           }
         _xdict = xdict->tio.object->tio.DICTIONARY;
@@ -42669,7 +42820,8 @@ dwg_add_MATERIAL (Dwg_Data *restrict dwg, const char *restrict name)
   dict = dictref ? dwg_ref_object (dwg, dictref) : NULL;
   if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
     {
-      LOG_ERROR ("dwg_add_MATERIAL: no ACAD_MATERIAL dictionary");
+      api_add_error (dwg, DWG_ERR_INVALIDHANDLE,
+                     "dwg_add_MATERIAL: no ACAD_MATERIAL dictionary");
       return NULL;
     }
   _dict = dict->tio.object->tio.DICTIONARY;
@@ -42721,7 +42873,9 @@ dwg_add_PLOTSETTINGS (Dwg_Data *restrict dwg, const char *restrict name,
     dict = dictref ? dwg_ref_object (dwg, dictref) : NULL;
     if (!dict || dict->fixedtype != DWG_TYPE_DICTIONARY)
       {
-        LOG_ERROR ("dwg_add_PLOTSETTINGS: no ACAD_PLOTSETTINGS dictionary");
+        api_add_error (
+            dwg, DWG_ERR_INVALIDHANDLE,
+            "dwg_add_PLOTSETTINGS: no ACAD_PLOTSETTINGS dictionary");
         return NULL;
       }
     _dict = dict->tio.object->tio.DICTIONARY;

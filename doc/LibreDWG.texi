@@ -1355,6 +1355,36 @@ Converts a SAT text of the geometry which the add API creates to the
 ASM SAB of r2013+.  Returns 0 on success, with the malloc'ed data.
 @end deftypefn
 
+Errors:
+
+A failed @code{dwg_add_<OBJECT>} function returns NULL, logs the error, and keeps it in the @var{dwg}
+of the owner. A successful add does not clear it. An add without a @var{dwg}, as with a NULL owner,
+can only log it.
+
+@deftypefn {Function} int dwg_last_error (const Dwg_Data *@var{dwg})
+The @code{DWG_ERR_*} error of the last failed add, 0 if none: @code{DWG_ERR_INVALIDTYPE} for an entity
+or object which is invalid for its owner or the DWG version, @code{DWG_ERR_INVALIDHANDLE} for a missing
+owner, block or dictionary, @code{DWG_ERR_VALUEOUTOFBOUNDS} for an invalid argument,
+@code{DWG_ERR_NOTYETSUPPORTED} for an unsupported geometry, or @code{DWG_ERR_OUTOFMEM}.
+@end deftypefn
+@deftypefn {Function} {const char *} dwg_last_errmsg (const Dwg_Data *@var{dwg})
+The message of the last failed add, or NULL. Valid until the next failed add,
+@code{dwg_clear_error} or @code{dwg_free}.
+@end deftypefn
+@deftypefn {Function} void dwg_clear_error (Dwg_Data *@var{dwg})
+Clears the last error.
+@end deftypefn
+@deftypefn {Function} {const char *} dwg_errstr (const int @var{error})
+The names of the @code{DWG_ERR_*} bits of @var{error}, separated by a space, like @code{"WRONGCRC IOERROR"}.
+The string is static, overwritten by the next call.
+@end deftypefn
+@deftypefn {Function} void dwg_set_error_handler (Dwg_Error_Handler @var{handler}, void *@var{userdata})
+All error and warning messages of the library are passed to
+@code{@var{handler} (int is_warning, const char *msg, void *userdata)} instead of printed to stderr,
+regardless of the loglevel. The @var{msg} has no @code{ERROR: } prefix and no trailing newline,
+and is only valid during the call. A NULL @var{handler} restores printing to stderr.
+@end deftypefn
+
 @node dynapi
 @section dynapi
 

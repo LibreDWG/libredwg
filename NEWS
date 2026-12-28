@@ -17,6 +17,12 @@ Major features:
     classes, only from its own directory. Without the plugin these
     objects are unhandled. The static library has them built in.
     --disable-plugins skips building them.
+  * An error API (GH #1137): a failed dwg_add_* function keeps its
+    DWG_ERR_* error and message in the dwg, for the new
+    dwg_last_error(), dwg_last_errmsg() and dwg_clear_error().
+    dwg_set_error_handler() takes over all error and warning messages of
+    the library from stderr, regardless of the loglevel. dwg_errstr()
+    returns the names of the DWG_ERR_* bits.
   * The DXF import and the add API generate the wireframe data of the ACIS
     entities (3DSOLID, REGION, BODY and the surfaces), which the DXF has
     not: the isolines of their faces, as AutoCAD writes them into the DWG
@@ -224,6 +230,7 @@ API breaking changes:
     Dwg_String**.
   * dwg_variable_dict () returns a Dwg_String*.
   * The SWIG bindings get and set text fields as native UTF-8 strings.
+  * Dwg_Data has the new fields last_error and last_errmsg at its end.
 
 Minor bugfixes / fuzzing fixes:
   * A ByLayer CMC color since r2004, as $CECOLOR, was read as index 0,

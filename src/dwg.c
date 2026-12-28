@@ -4165,42 +4165,74 @@ dwg_find_color_index (BITCODE_BL rgb)
   return 256;
 }
 
+// the names of the DWG_ERR_* bits
+static const char *const dwg_err_names[]
+    = { "WRONGCRC",         "NOTYETSUPPORTED", "UNHANDLEDCLASS",
+        "INVALIDTYPE",      "INVALIDHANDLE",   "INVALIDEED",
+        "VALUEOUTOFBOUNDS", "CLASSESNOTFOUND", "SECTIONNOTFOUND",
+        "PAGENOTFOUND",     "INTERNALERROR",   "INVALIDDWG",
+        "IOERROR",          "OUTOFMEM" };
+#define NUM_DWG_ERR_NAMES                                                     \
+  (sizeof (dwg_err_names) / sizeof (dwg_err_names[0]))
+
 // print errors as string to stderr
 EXPORT void
 dwg_errstrings (int error)
 {
-  if (error & 1)
-    HANDLER (OUTPUT, "WRONGCRC ");
-  if (error & 2)
-    HANDLER (OUTPUT, "NOTYETSUPPORTED ");
-  if (error & 4)
-    HANDLER (OUTPUT, "UNHANDLEDCLASS ");
-  if (error & 8)
-    HANDLER (OUTPUT, "INVALIDTYPE ");
-  if (error & 16)
-    HANDLER (OUTPUT, "INVALIDHANDLE ");
-  if (error & 32)
-    HANDLER (OUTPUT, "INVALIDEED ");
-  if (error & 64)
-    HANDLER (OUTPUT, "VALUEOUTOFBOUNDS ");
-  // -- critical --
-  if (error > 127)
-    HANDLER (OUTPUT, "\nCritical: ");
-  if (error & 128)
-    HANDLER (OUTPUT, "CLASSESNOTFOUND ");
-  if (error & 256)
-    HANDLER (OUTPUT, "SECTIONNOTFOUND ");
-  if (error & 512)
-    HANDLER (OUTPUT, "PAGENOTFOUND ");
-  if (error & 1024)
-    HANDLER (OUTPUT, "INTERNALERROR ");
-  if (error & 2048)
-    HANDLER (OUTPUT, "INVALIDDWG ");
-  if (error & 4096)
-    HANDLER (OUTPUT, "IOERROR ");
-  if (error & 8192)
-    HANDLER (OUTPUT, "OUTOFMEM ");
+  unsigned i;
+  for (i = 0; i < NUM_DWG_ERR_NAMES; i++)
+    {
+      // -- critical --
+      if (1 << i == DWG_ERR_CRITICAL && error >= DWG_ERR_CRITICAL)
+        HANDLER (OUTPUT, "\nCritical: ");
+      if (error & (1 << i))
+        HANDLER (OUTPUT, "%s ", dwg_err_names[i]);
+    }
   HANDLER (OUTPUT, "\n");
+}
+
+EXPORT const char *
+dwg_errstr (const int error)
+{
+  // all 14 names with a space each: 180
+  static char buf[192];
+  size_t n = 0;
+  unsigned i;
+  for (i = 0; i < NUM_DWG_ERR_NAMES; i++)
+    {
+      if (error & (1 << i))
+        {
+          const size_t len = strlen (dwg_err_names[i]);
+          if (n)
+            buf[n++] = ' ';
+          memcpy (&buf[n], dwg_err_names[i], len);
+          n += len;
+        }
+    }
+  buf[n] = '\0';
+  return buf;
+}
+
+EXPORT int
+dwg_last_error (const Dwg_Data *dwg)
+{
+  return dwg ? dwg->last_error : 0;
+}
+
+EXPORT const char *
+dwg_last_errmsg (const Dwg_Data *dwg)
+{
+  return dwg ? dwg->last_errmsg : NULL;
+}
+
+EXPORT void
+dwg_clear_error (Dwg_Data *dwg)
+{
+  if (!dwg)
+    return;
+  free (dwg->last_errmsg);
+  dwg->last_errmsg = NULL;
+  dwg->last_error = 0;
 }
 
 // return name of color.method

@@ -1994,6 +1994,8 @@ dwg_free (Dwg_Data *dwg)
       dwg->num_objects = dwg->num_classes = dwg->num_object_refs = 0;
       FREE_IF (dwg->object_ordered_ref);
       dwg->num_object_ordered_refs = 0;
+      FREE_IF (dwg->last_errmsg);
+      dwg->last_error = 0;
 #  undef FREE_IF
     }
 }
