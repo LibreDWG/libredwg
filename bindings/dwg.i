@@ -167,6 +167,56 @@ swig_set_error_handler (SV *handler, SV *userdata)
 void swig_set_error_handler (SV *handler, SV *userdata);
 #endif
 
+/* GH #393: file names as str with any characters (also undecodable bytes
+   as surrogateescape, like os.listdir returns them), bytes or os.PathLike,
+   encoded as the C library expects them: in the filesystem encoding,
+   resp. the ANSI codepage on Windows, where fopen is no UTF-8 API. */
+#if defined(SWIGPYTHON)
+%typemap(in, fragment="SWIG_AsCharPtrAndSize") const char *filename
+  (PyObject *bytes = NULL)
+{
+%#if PY_VERSION_HEX < 0x03000000
+  {
+    char *buf = 0;
+    int alloc = 0;
+    int res = SWIG_AsCharPtrAndSize ($input, &buf, NULL, &alloc);
+    if (!SWIG_IsOK (res))
+      {
+        %argument_fail (res, "$type", $symname, $argnum);
+      }
+    bytes = PyString_FromString (buf);
+    if (alloc == SWIG_NEWOBJ)
+      %delete_array (buf);
+    if (!bytes)
+      SWIG_fail;
+  }
+%#elif PY_VERSION_HEX >= 0x03060000 && defined(_WIN32)
+  {
+    PyObject *path = PyOS_FSPath ($input);
+    if (!path)
+      SWIG_fail;
+    if (PyUnicode_Check (path))
+      {
+        bytes = PyUnicode_AsMBCSString (path);
+        Py_DECREF (path);
+        if (!bytes)
+          SWIG_fail;
+      }
+    else
+      bytes = path;
+  }
+%#else
+  if (!PyUnicode_FSConverter ($input, &bytes))
+    SWIG_fail;
+%#endif
+  $1 = PyBytes_AsString (bytes);
+}
+%typemap(freearg) const char *filename
+{
+  Py_XDECREF (bytes$argnum);
+}
+#endif
+
 // swig cpp parser error confusing an enum with a define
 #pragma SWIG nowarn=305
 %include "dwg.h"
