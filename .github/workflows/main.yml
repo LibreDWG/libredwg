@@ -237,32 +237,6 @@ jobs:
       with:
         name: cmake-failure.tgz
         path: cmake-failure.tgz
-  macOS:
-    name: macOS
-    runs-on: macOS-latest
-    steps:
-    - name: init
-      run: brew install autoconf automake libtool texinfo plotutils
-    - name: link texinfo
-      run: brew link texinfo --force
-    - name: setup-python
-      uses: actions/setup-python@v7.1.0
-      with:
-        python-version: 3.12
-    - name: checkout
-      uses: actions/checkout@v7.0.1
-      with:
-        fetch-depth: 1
-        submodules: recursive
-    - uses: hendrikmuhs/ccache-action@v1.2.26
-      with:
-        create-symlink: true
-        key: ${{ github.job }}
-    - run: sh autogen.sh
-    - run: ./configure --disable-bindings --disable-werror
-    - run: PATH="/usr/local/opt/texinfo/bin:$PATH" make
-    - run: PATH="/usr/local/opt/texinfo/bin:$PATH" make check
-    #- run: make distcheck
   mingw:
     name: mingw
     runs-on: windows-latest

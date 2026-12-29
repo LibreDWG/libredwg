@@ -19,12 +19,15 @@ workflows:
         - 'ilammy/msvc-dev-cmd@v1.13.0'
         - 'msys2/setup-msys2@v2.34.0'
         - 'softprops/action-gh-release@v3.0.4'
+    '.github/workflows/macos.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-python@v7.1.0'
+        - 'hendrikmuhs/ccache-action@v1.2.26'
     '.github/workflows/oda.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'hendrikmuhs/ccache-action@v1.2.26'
         - 'pyvista/setup-headless-display-action@v5.2.0'
-    '.github/workflows/rerun-macos.yml': []
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
