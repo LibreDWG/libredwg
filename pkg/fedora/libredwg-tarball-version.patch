@@ -1,0 +1,11 @@
+--- libredwg-0.15.orig/configure.ac	2026-12-27 21:43:50.177970282 +0000
++++ libredwg-0.15/configure.ac	2026-12-27 21:43:50.368130490 +0000
+@@ -10,7 +10,7 @@
+
+ AC_PREREQ([2.69])
+ AC_INIT([LibreDWG],
+-        [m4_esyscmd(build-aux/git-version-gen .tarball-version)],
++        m4_esyscmd_s([test -x build-aux/git-version-gen && build-aux/git-version-gen .tarball-version || cat .tarball-version]),
+         [libredwg@gnu.org],[],
+         [https://savannah.gnu.org/projects/libredwg/])
+ AC_CONFIG_AUX_DIR([build-aux])

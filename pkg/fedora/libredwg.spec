@@ -4,7 +4,7 @@
 
 Name:           libredwg
 Version:        0.15
-Release:        1%{?dist}
+Release:        5%{?dist}
 Summary:        A free C library to handle DWG files
 
 License:        GPL-3.0-or-later AND GFDL-1.3-or-later
@@ -12,6 +12,10 @@ URL:            https://www.gnu.org/software/libredwg/
 Source0:        https://ftp.gnu.org/gnu/libredwg/libredwg-%{version}.tar.xz
 Source1:        https://ftp.gnu.org/gnu/libredwg/libredwg-%{version}.tar.xz.sig
 Source2:        https://ftp.gnu.org/gnu/gnu-keyring.gpg
+# the 0.15 tarball misses build-aux/git-version-gen, read .tarball-version
+Patch:          libredwg-tarball-version.patch
+# use the system jsmn, with its bit-valued jsmntype_t (from master 59e645dda)
+Patch:          libredwg-sys-jsmn.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -48,8 +52,6 @@ BuildRequires:  python3-libxml2
 %endif
 # Verify signature
 BuildRequires:  gpgverify
-# no big-endian write support.
-ExcludeArch:    sparc alpha ppc64 ppc s390
 
 
 %description
@@ -113,7 +115,7 @@ autoreconf -fi
            --disable-rpath \
            --disable-silent-rules \
            --disable-static \
-           --disable-Werror \
+           --disable-werror \
 #           --with-mimalloc \
 %if %{with bindings}
            --with-perl-install=vendor
@@ -189,65 +191,4 @@ make check || { cd test/unit-testing; ./add_test > add.out 2>&1; echo "add_test 
 
 %changelog
 * Sun Dec 27 2026 Reini Urban <reini.urban@gmail.com> - 0.15-1
-- Update to 0.15. Verify the GNU signature, use the system jsmn,
-  run make check, disable the bindings for now.
-
-* Sat Jun 27 2026 Reini Urban <reini.urban@gmail.com> 0.14-1
-- upstream release. r2004 encoder, DXFB support, decompression security fixes.
-
-* Mon Mar 17 2025 Reini Urban <reini.urban@gmail.com> 0.13.4-1
-- upstream release. Improved DXF roundtrips, CMC/CMTC color fixes,
-  many security/fuzzing fixes, API renames. Switch to python3-lxml.
-- Fix %%{_sharedir} to %%{_datadir}.
-
-* Mon Feb 26 2024 Reini Urban <reini.urban@gmail.com> 0.13.3-1
-- upstream bugfix.
-
-* Mon Feb 12 2024 Reini Urban <reini.urban@gmail.com> 0.13.2-2
-- Add libxml2-devel
-- Fixed the sonumber back to 0
-
-* Sat Feb 10 2024 Reini Urban <reini.urban@gmail.com> 0.13.2-1
-- upstream bugfix.
-
-* Fri Feb 9 2024 Reini Urban <reini.urban@gmail.com> 0.13.1-1
-- upstream bugfix.
-
-* Fri Feb 4 2024 Reini Urban <reini.urban@gmail.com> 0.13.0-1
-- upstream update.
-
-* Fri Feb 4 2022 Reini Urban <reini.urban@gmail.com> 0.12.5-1
-- upstream update.
-
-* Thu Jun 10 2021 Tadej Janež <tadej.j@nez.si> 0.12.4-2
-- Refactor the Spec file
-
-* Thu Mar 11 2021 Reini Urban <reini.urban@gmail.com> 0.12.4-1
-- upstream update. Minor fixes
-
-* Fri Feb 26 2021 Reini Urban <reini.urban@gmail.com> 0.12.3-1
-- upstream update. Minor fixes
-
-* Tue Feb 23 2021 Reini Urban <reini.urban@gmail.com> 0.12.2-1
-- upstream update. Minor fixes
-
-* Sat Jan 16 2021 Reini Urban <reini.urban@gmail.com> 0.12.1-1
-- upstream update. Security fixes
-
-* Thu Dec 31 2020 Reini Urban <reini.urban@gmail.com> 0.12-1
-- upstream update. Add dxfadd
-
-* Mon Nov 16 2020 Reini Urban <reini.urban@gmail.com> 0.11.1-1
-- upstream update. Add dxfwrite
-
-* Fri Aug 7 2020 Reini Urban <reini.urban@gmail.com> 0.11-1
-- upstream update
-
-* Wed Feb 19 2020 Reini Urban <reini.urban@gmail.com> 0.10.1.2915-1
-- with dwgfilter and dwgwrite, from github pre-releases
-
-* Mon Feb 17 2020 Reini Urban <reini.urban@gmail.com> 0.10.1-2
-- installvendor patch, added pslib
-
-* Sat Feb 15 2020 Reini Urban <reini.urban@gmail.com> 0.10.1-1
-- Initial version tested on fc31
+- Update to 0.15, drop the posix and test-disabling patches

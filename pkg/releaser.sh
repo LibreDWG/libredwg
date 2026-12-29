@@ -11,6 +11,13 @@
 # exist, unless -n is given. The packages are never downgraded: it stops
 # when the spec or the Debian changelog is newer than VERSION.
 #
+# A nightly VERSION X.Y.NNNN (the AppVeyor snapshot tags) is built from the
+# GitHub release tarball, without the GNU signature and the package
+# patches, into the copr rurban/libredwg-nightly. The CI job "fedora" of
+# .github/workflows/main.yml runs
+#   pkg/releaser.sh --fedora-only TAG
+# for every pushed tag, stable or nightly.
+#
 # The project specifics are in the configuration block below the
 # documentation; the same script is used for syck, rcc, libu8ident and
 # libredwg.
@@ -34,9 +41,9 @@
 #        %prep: it stops when a patch does not apply anymore, because it is
 #        upstream now
 #     3. builds the SRPM; with --mock also the RPMs in mock
-#     4. unless -n: koji scratch builds (--koji), a copr build in
-#        rurban/libredwg, and uploads libredwg.spec and the SRPM to the
-#        GitHub release VERSION
+#   4. unless -n: koji scratch builds (--koji), a copr build in
+#        rurban/libredwg (nightlies: rurban/libredwg-nightly), and uploads
+#        libredwg.spec and the SRPM to the GitHub release VERSION
 #   Debian, in a debian:sid container, with pkg/debian:
 #     1. bumps pkg/debian/changelog to VERSION-1 with dch when it is older
 #     2. makes the orig tarball VERSION+dfsg from the git tag VERSION without
@@ -72,7 +79,10 @@
 #      branch of salsa.debian.org/debian/libredwg.
 #
 # REQUIREMENTS
-#   Runs on Fedora only, and stops elsewhere. It needs git, curl, rpmbuild,
+#   Runs on Fedora only, and stops elsewhere. The CI job needs the secret
+#   COPR_CONFIG, the content of ~/.config/copr (the API token expires after
+#   180 days: renew it at https://copr.fedorainfracloud.org/api/).
+#   It needs git, curl, rpmbuild,
 #   spectool, rpmdev-bumpspec and rpmdev-vercmp (rpmdevtools), copr-cli,
 #   gh, koji with a kerberos ticket (fkinit) for --koji, sudo podman for
 #   the Debian container, and debsign (devscripts) with DEBSIGN_KEYID in
@@ -100,8 +110,19 @@ latest_tag() {
     git tag -l --sort=-v:refname "${tag_prefix}[0-9]*" |
         grep -E "^${tag_prefix}[0-9]+\.[0-9]+(\.[0-9]{1,2})?$" | head -1
 }
+# the X.Y.NNNN snapshots of AppVeyor
+is_nightly() { [[ $1 =~ ^[0-9]+\.[0-9]+\.[0-9]{3,}$ ]]; }
+# the copr project, $name when empty
+copr_project=
 # Fedora: adjust the spec after the version bump
-fedora_prepare() { :; }
+fedora_prepare() {
+    is_nightly "$version" || return 0
+    # a snapshot of master: the GitHub tarball, not signed, and the package
+    # patches are upstream
+    sed -i -e "s|^Source0:.*|Source0:        https://github.com/$repo/releases/download/%{version}/$name-%{version}.tar.xz|" \
+        -e '/^Source[12]:/d' -e '/^Patch[0-9]*:/d' -e '/^%{gpgverify}/d' \
+        -e '/^BuildRequires: *gpgverify/d' "$1"
+}
 # Debian: the orig tarball from the git tag, as debian/watch with mode git
 # without the Files-Excluded of debian/copyright, as uscan does
 debian_fetch() {
@@ -150,6 +171,10 @@ need() { for t; do command -v "$t" >/dev/null || die "$t not found"; done; }
 need git curl rpmdev-vercmp
 [ -n "$version" ] || version=$(latest_tag | sed "s/^$tag_prefix//")
 [ -n "$version" ] || die "no version, and no git tag"
+if [ -z "$copr_project" ] && declare -F is_nightly >/dev/null && is_nightly "$version"; then
+    copr_project=$name-nightly
+fi
+copr_project=${copr_project:-$name}
 tag=$tag_prefix$version
 packager="Reini Urban <reini.urban@gmail.com>"
 if [ $publish = 1 ]; then
@@ -199,16 +224,16 @@ fedora() {
         for t in rawhide "${f[@]}"; do koji build --scratch --nowait "$t" "$srpm"; done
     fi
     local owner=${copr_owner:-${repo%/*}}
-    if ! copr-cli list "$owner" 2>/dev/null | grep -qx "Name: $name"; then
-        log "fedora: create copr $owner/$name"
+    if ! copr-cli list "$owner" 2>/dev/null | grep -qx "Name: $copr_project"; then
+        log "fedora: create copr $owner/$copr_project"
         local c chroots=()
         for c in $copr_chroots; do chroots+=(--chroot "$c"); done
-        copr-cli create "$name" "${chroots[@]}" \
+        copr-cli create "$copr_project" "${chroots[@]}" \
             --description "$name: https://github.com/$repo" \
-            --instructions "dnf copr enable $owner/$name"
+            --instructions "dnf copr enable $owner/$copr_project"
     fi
-    log "fedora: copr $owner/$name"
-    copr-cli build --nowait "$name" "$srpm"
+    log "fedora: copr $owner/$copr_project"
+    copr-cli build --nowait "$copr_project" "$srpm"
     local gh_tag=$tag
     if [ "$fedora_gh_release" = prerelease ] ||
        [ "$(gh api "repos/$repo/releases/tags/$tag" --jq .immutable)" = true ]; then
@@ -221,7 +246,7 @@ fedora() {
             gh release create "$gh_tag" "$spec" "$srpm" --repo "$repo" --prerelease \
                 --target "$(git rev-parse "$tag^{commit}")" \
                 --title "Fedora package $name $version-$rel" \
-                --notes "Fedora spec and SRPM of $name $version-$rel. Copr: dnf copr enable $owner/$name"
+                --notes "Fedora spec and SRPM of $name $version-$rel. Copr: dnf copr enable $owner/$copr_project"
             return 0
         fi
     fi

@@ -158,6 +158,35 @@ jobs:
         files: |
           dist.sha256
           libredwg-*.tar.*
+  # After the tarballs of a tag are released: copr builds of a stable X.Y[.Z]
+  # tag into rurban/libredwg, of a nightly X.Y.NNNN tag of AppVeyor into
+  # rurban/libredwg-nightly. See pkg/releaser.sh.
+  fedora:
+    needs: linux
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+    - name: setup
+      run: |
+        dnf -y -q install git-core curl gh copr-cli rpm-build rpmdevtools \
+          redhat-rpm-config gnupg2 xz patch
+    - name: checkout
+      uses: actions/checkout@v7.0.1
+      with:
+        fetch-depth: 1
+    - name: copr build
+      env:
+        GH_TOKEN: ${{ github.token }}
+        COPR_CONFIG: ${{ secrets.COPR_CONFIG }}
+      run: |
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        mkdir -p ~/.config
+        printf '%s\n' "$COPR_CONFIG" > ~/.config/copr
+        pkg/releaser.sh --fedora-only "$GITHUB_REF_NAME"
   ppc64-big-endian:
     runs-on: ubuntu-latest
     timeout-minutes: 45

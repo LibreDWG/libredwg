@@ -1,0 +1,446 @@
+diff -r a/configure.ac libredwg-0.15/configure.ac
+--- libredwg-0.15.orig/configure.ac	2026-12-27 21:45:49.808709595 +0000
++++ libredwg-0.15/configure.ac	2026-12-27 21:45:57.624037556 +0000
+@@ -156,6 +156,9 @@
+ AC_CHECK_HEADERS([byteswap.h byteorder.h sys/byteorder.h], [break])
+ dnl optionally use a better allocator with --enable-mimalloc
+ AC_CHECK_HEADERS([mimalloc-override.h])
++dnl use a system jsmn (Fedora jsmn-devel: jsmn/jsmn.h, Debian libjsmn-dev:
++dnl jsmn.h) over the bundled one
++AC_CHECK_HEADERS([jsmn/jsmn.h jsmn.h], [break])
+ AC_C_BIGENDIAN
+ AC_CHECK_HEADER_STDBOOL
+ AX_INCLUDE_STRCASECMP
+diff -r a/src/in_json.c libredwg-0.15/src/in_json.c
+--- libredwg-0.15.orig/src/in_json.c	2026-12-27 21:45:49.966775673 +0000
++++ libredwg-0.15/src/in_json.c	2026-12-27 21:45:57.622984762 +0000
+@@ -51,7 +51,13 @@
+ // In strict mode an object or array can't become a key
+ // In strict mode primitives are: numbers and booleans
+ #undef JSMN_STRICT
+-#include "../jsmn/jsmn.h"
++#if defined(HAVE_JSMN_JSMN_H)
++#  include <jsmn/jsmn.h>
++#elif defined(HAVE_JSMN_H)
++#  include <jsmn.h>
++#else
++#  include "../jsmn/jsmn.h"
++#endif
+
+ typedef struct jsmntokens
+ {
+@@ -87,9 +93,24 @@
+   return &u->l;
+ }
+
+-// synced with enum jsmntype_t
+-static const char *const t_typename[]
+-    = { "UNDEFINED", "OBJECT", "ARRAY", "STRING", "PRIMITIVE" };
++/* by name: the jsmntype_t values differ between jsmn versions (1-4 or bits) */
++static const char *
++json_typename (const jsmntype_t type)
++{
++  switch (type)
++    {
++    case JSMN_OBJECT:
++      return "OBJECT";
++    case JSMN_ARRAY:
++      return "ARRAY";
++    case JSMN_STRING:
++      return "STRING";
++    case JSMN_PRIMITIVE:
++      return "PRIMITIVE";
++    default:
++      return "UNDEFINED";
++    }
++}
+
+ /* the current version per spec block */
+ static unsigned int cur_ver = 0;
+@@ -361,7 +382,7 @@
+       return DWG_ERR_INVALIDDWG;
+     }
+   if (!depth || ((dat->opts & DWG_OPTS_LOGLEVEL) >= 3))
+-    LOG_TRACE ("Skip JSON %s %.*s at %u of %ld tokens\n", t_typename[t->type],
++    LOG_TRACE ("Skip JSON %s %.*s at %u of %ld tokens\n", json_typename (t->type),
+                t->end - t->start, &dat->chain[t->start], tokens->index,
+                tokens->num_tokens);
+   switch (t->type)
+@@ -1135,7 +1156,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -1242,7 +1263,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -1416,7 +1437,7 @@
+       else
+         {
+           LOG_WARN ("Unhandled %s [%s] with %s", key, f->type,
+-                    t_typename[t->type]);
++                    json_typename (t->type));
+           tokens->index++;
+           continue;
+         }
+@@ -1448,7 +1469,7 @@
+   if (t->type != JSMN_ARRAY || dwg->num_classes)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -1495,7 +1516,7 @@
+         {
+           LOG_ERROR (
+               "Unexpected %s at %u of %ld tokens, expected %s OBJECT. %s:%d",
+-              t_typename[t->type], tokens->index, tokens->num_tokens, section,
++              json_typename (t->type), tokens->index, tokens->num_tokens, section,
+               __FUNCTION__, __LINE__);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -2631,7 +2652,7 @@
+   const Dwg_DYNAPI_field *f = (Dwg_DYNAPI_field *)fields;
+   const jsmntok_t *t = &tokens->tokens[tokens->index];
+   int error = 0;
+-  LOG_INSANE ("-search %s key %s: %s %.*s\n", name, key, t_typename[t->type],
++  LOG_INSANE ("-search %s key %s: %s %.*s\n", name, key, json_typename (t->type),
+               t->end - t->start, &dat->chain[t->start]);
+   JSON_TOKENS_CHECK_OVERFLOW_ERR;
+   if (!json_union_key_ok (obj, _obj, name, key))
+@@ -2651,7 +2672,7 @@
+   if (f && f->name)
+     {
+       LOG_INSANE ("-found %s [%s] %s\n", f->name, f->type,
+-                  t_typename[t->type]);
++                  json_typename (t->type));
+       if (t->type == JSMN_PRIMITIVE
+           && (strEQc (f->type, "BD") || strEQc (f->type, "RD")
+               || strEQc (f->type, "BT")))
+@@ -3302,7 +3323,7 @@
+                && !f->is_malloc)
+         {
+           LOG_ERROR ("%s.%s: Invalid %s for [%s], ignored", name, key,
+-                     t_typename[t->type], f->type);
++                     json_typename (t->type), f->type);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           JSON_TOKENS_CHECK_OVERFLOW_ERR
+         }
+@@ -3356,7 +3377,7 @@
+                 {
+                   LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected "
+                              "%s OBJECT. %s:%d",
+-                             t_typename[t->type], tokens->index,
++                             json_typename (t->type), tokens->index,
+                              tokens->num_tokens, subclass, __FUNCTION__,
+                              __LINE__);
+                   free (subclass);
+@@ -3529,7 +3550,7 @@
+         {
+         unknown_ent:
+           LOG_ERROR ("Unknown type for %s.%s %s with %s", name, key, f->type,
+-                     t_typename[t->type]);
++                     json_typename (t->type));
+           ++tokens->index;
+           JSON_TOKENS_CHECK_OVERFLOW_ERR
+         }
+@@ -3673,7 +3694,7 @@
+   if (t->type != JSMN_ARRAY || dwg->num_objects)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -3764,7 +3785,7 @@
+         {
+           LOG_ERROR (
+               "Unexpected %s at %u of %ld tokens, expected %s OBJECT. %s:%d",
+-              t_typename[t->type], tokens->index, tokens->num_tokens, section,
++              json_typename (t->type), tokens->index, tokens->num_tokens, section,
+               __FUNCTION__, __LINE__);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           JSON_TOKENS_CHECK_OVERFLOW (goto typeerr)
+@@ -4609,7 +4630,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -4646,7 +4667,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -4699,7 +4720,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -4776,7 +4797,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -4862,7 +4883,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -4931,7 +4952,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -4948,7 +4969,7 @@
+       if (t->type != JSMN_OBJECT)
+         {
+           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                     t_typename[t->type], tokens->index, tokens->num_tokens,
++                     json_typename (t->type), tokens->index, tokens->num_tokens,
+                      section);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -4989,7 +5010,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5006,7 +5027,7 @@
+       if (t->type != JSMN_OBJECT)
+         {
+           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                     t_typename[t->type], tokens->index, tokens->num_tokens,
++                     json_typename (t->type), tokens->index, tokens->num_tokens,
+                      section);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -5068,7 +5089,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5144,7 +5165,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5174,7 +5195,7 @@
+             {
+               LOG_ERROR (
+                   "Unexpected %s at %u of %ld tokens, expected %s.%s ARRAY",
+-                  t_typename[t->type], tokens->index, tokens->num_tokens,
++                  json_typename (t->type), tokens->index, tokens->num_tokens,
+                   section, key);
+               json_advance_unknown (dat, tokens, t->type, 0);
+               return DWG_ERR_INVALIDTYPE;
+@@ -5194,7 +5215,7 @@
+                 {
+                   LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected "
+                              "%s.%s OBJECT",
+-                             t_typename[t->type], tokens->index,
++                             json_typename (t->type), tokens->index,
+                              tokens->num_tokens, section, key);
+                   json_advance_unknown (dat, tokens, t->type, 0);
+                   return DWG_ERR_INVALIDTYPE;
+@@ -5279,7 +5300,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5337,7 +5358,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5380,7 +5401,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5399,7 +5420,7 @@
+       if (t->type != JSMN_OBJECT)
+         {
+           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                     t_typename[t->type], tokens->index, tokens->num_tokens,
++                     json_typename (t->type), tokens->index, tokens->num_tokens,
+                      section);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -5449,7 +5470,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5526,7 +5547,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5576,7 +5597,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5621,7 +5642,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5673,7 +5694,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5692,7 +5713,7 @@
+       if (t->type != JSMN_OBJECT)
+         {
+           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                     t_typename[t->type], tokens->index, tokens->num_tokens,
++                     json_typename (t->type), tokens->index, tokens->num_tokens,
+                      section);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -5733,7 +5754,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5751,7 +5772,7 @@
+       if (t->type != JSMN_OBJECT)
+         {
+           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                     t_typename[t->type], tokens->index, tokens->num_tokens,
++                     json_typename (t->type), tokens->index, tokens->num_tokens,
+                      section);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -5871,7 +5892,7 @@
+   if (t->type != JSMN_ARRAY)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s ARRAY",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -5894,7 +5915,7 @@
+       if (t->type != JSMN_OBJECT)
+         {
+           LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                     t_typename[t->type], tokens->index, tokens->num_tokens,
++                     json_typename (t->type), tokens->index, tokens->num_tokens,
+                      section);
+           json_advance_unknown (dat, tokens, t->type, 0);
+           return DWG_ERR_INVALIDTYPE;
+@@ -5955,7 +5976,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s at %u of %ld tokens, expected %s OBJECT",
+-                 t_typename[t->type], tokens->index, tokens->num_tokens,
++                 json_typename (t->type), tokens->index, tokens->num_tokens,
+                  section);
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+@@ -6049,7 +6070,7 @@
+   if (t->type != JSMN_OBJECT)
+     {
+       LOG_ERROR ("Unexpected %s OBJECT at %u of %ld tokens, got %s", section,
+-                 tokens->index, tokens->num_tokens, t_typename[t->type]);
++                 tokens->index, tokens->num_tokens, json_typename (t->type));
+       json_advance_unknown (dat, tokens, t->type, 0);
+       return DWG_ERR_INVALIDTYPE;
+     }
+@@ -6282,7 +6303,7 @@
+       if (t->type != JSMN_STRING)
+         {
+           LOG_ERROR ("Unexpected JSON key at %u of %ld tokens, got %s",
+-                     tokens.index, tokens.num_tokens, t_typename[t->type]);
++                     tokens.index, tokens.num_tokens, json_typename (t->type));
+           json_free_globals (&tokens);
+           /* On parse errors the caller will typically abort and free the DWG.
+              When used from tools/fuzzing, free here to avoid LSan leaks from
