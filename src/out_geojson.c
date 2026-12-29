@@ -1555,7 +1555,6 @@ calc_curve_segments (Dwg_Data *restrict dwg, BITCODE_BD radius,
                      BITCODE_BD angle_span)
 {
   double extent, scale;
-  int num_pts;
   extent = fmax (fabs (dwg->header_vars.LIMMAX.x - dwg->header_vars.LIMMIN.x),
                  fabs (dwg->header_vars.LIMMAX.y - dwg->header_vars.LIMMIN.y));
   if (extent < 1e-12)
@@ -1563,13 +1562,14 @@ calc_curve_segments (Dwg_Data *restrict dwg, BITCODE_BD radius,
   // Scale: more segments for larger radius relative to extent.
   // angle_span / (2 * M_PI) gives the fraction of a full circle.
   // sqrt(radius / extent) scales with feature size.
-  scale = sqrt (fabs (radius) / extent);
-  num_pts = (int)(128.0 * scale * (angle_span / (2 * M_PI)));
-  if (num_pts < 16)
-    num_pts = 16;
-  if (num_pts > 256)
-    num_pts = 256;
-  return num_pts;
+  scale = 128.0 * sqrt (fabs (radius) / extent) * (angle_span / (2 * M_PI));
+  // Clamp the double, not the int: the radius, extent and span come from
+  // the drawing, a huge, NaN or infinite one overflows the int conversion.
+  if (!(scale >= 16.0)) // also NaN
+    return 16;
+  if (scale > 256.0)
+    return 256;
+  return (int)scale;
 }
 
 static int
