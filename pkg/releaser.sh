@@ -81,7 +81,10 @@
 # REQUIREMENTS
 #   Runs on Fedora only, and stops elsewhere. The CI job needs the secret
 #   COPR_CONFIG, the content of ~/.config/copr (the API token expires after
-#   180 days: renew it at https://copr.fedorainfracloud.org/api/).
+#   180 days: renew it at https://copr.fedorainfracloud.org/api/, then
+#     gh secret set COPR_CONFIG --repo LibreDWG/libredwg < ~/.config/copr
+#   ~/bin/copr-token-check in the crontab warns before the expiry and
+#   uploads a renewed config).
 #   It needs git, curl, rpmbuild,
 #   spectool, rpmdev-bumpspec and rpmdev-vercmp (rpmdevtools), copr-cli,
 #   gh, koji with a kerberos ticket (fkinit) for --koji, sudo podman for
