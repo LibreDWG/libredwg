@@ -2584,6 +2584,21 @@ dxf_fixup_header (Bit_Chain *dat, Dwg_Data *dwg)
         }
       vars->HANDSEED->handleref.code = 0;
     }
+    // GH #1776: omitted UCS axes default to the world axes, a zero axis is
+    // invalid
+#  define UCS_AXIS_DEFAULT(dir, X, Y, Z)                                        \
+  if (vars->dir.x == 0.0 && vars->dir.y == 0.0 && vars->dir.z == 0.0)         \
+    {                                                                         \
+      vars->dir.x = X;                                                        \
+      vars->dir.y = Y;                                                        \
+      vars->dir.z = Z;                                                        \
+      LOG_TRACE ("default HEADER." #dir " = (%g, %g, %g)\n", X, Y, Z);       \
+    }
+  UCS_AXIS_DEFAULT (UCSXDIR, 1.0, 0.0, 0.0)
+  UCS_AXIS_DEFAULT (UCSYDIR, 0.0, 1.0, 0.0)
+  UCS_AXIS_DEFAULT (PUCSXDIR, 1.0, 0.0, 0.0)
+  UCS_AXIS_DEFAULT (PUCSYDIR, 0.0, 1.0, 0.0)
+#  undef UCS_AXIS_DEFAULT
   if (vars->DWGCODEPAGE)
     dxf_set_DWGCODEPAGE (dat, dwg);
   else
