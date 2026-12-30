@@ -2942,14 +2942,14 @@ dwg_downgrade_entity_material (Dwg_Data *restrict dwg, const BITCODE_BL oindex)
 }
 
 /* GH #223: The DIMSTYLE variables with a field only since r2007 are kept by
-   r2000-r2004 as EED, one APPID each, with the DXF group code of the
+   r14-r2004 as EED, one APPID each, with the DXF group code of the
    variable in a 1070 and then its value. ODA writes them in this order, and
-   only the set ones. r13/r14 have none. */
+   only the set ones. r13 has none. */
 enum dimstyle_var
 {
   DSTYLE_TEXT_FILL,     // DIMTFILL, and the DIMTFILLCLR with fill mode 2
   DSTYLE_EXT_ENABLED,   // DIMFXLON
-  DSTYLE_EXT_LENGTH,    // DIMFXL, only with DIMFXLON
+  DSTYLE_EXT_LENGTH,    // DIMFXL
   DSTYLE_JOGANGLE,      // DIMJOGANG
   DSTYLE_ARC_SYMBOL,    // DIMARCSYM
   DSTYLE_LINETYPE,      // DIMLTYPE
@@ -2987,11 +2987,11 @@ dimstyle_var_is_set (const Dwg_Object_DIMSTYLE *restrict _obj,
     case DSTYLE_TEXT_FILL:
       return _obj->DIMTFILL != 0;
     case DSTYLE_EXT_ENABLED:
-    case DSTYLE_EXT_LENGTH:
       return _obj->DIMFXLON != 0;
+    case DSTYLE_EXT_LENGTH:
+      return fabs (_obj->DIMFXL - 1.0) > 1e-9;
     case DSTYLE_JOGANGLE:
-      return _obj->DIMJOGANG != 0.0
-             && fabs (_obj->DIMJOGANG - DSTYLE_DEFAULT_JOGANG) > 1e-9;
+      return fabs (_obj->DIMJOGANG - DSTYLE_DEFAULT_JOGANG) > 1e-9;
     case DSTYLE_ARC_SYMBOL:
       return _obj->DIMARCSYM != 0;
     case DSTYLE_LINETYPE:
@@ -3261,7 +3261,7 @@ dimstyle_eed_to_vars (Dwg_Data *restrict dwg, Dwg_Object *restrict obj)
     }
 }
 
-/* GH #223: Convert the DIMSTYLE fields which r2000-r2004 have not to their
+/* GH #223: Convert the DIMSTYLE fields which r14-r2004 have not to their
    ACAD_DSTYLE_* EED, or back. In place, as the other conversions for the
    DWG encoder and the DXF writers. A second writer finds the EED already
    added resp. removed. */
@@ -3271,7 +3271,7 @@ dwg_convert_DIMSTYLE_vars (Dwg_Data *restrict dwg,
                            const Dwg_Version_Type version)
 {
   const bool down
-      = version >= R_2000b && version < R_2007 && from_version >= R_2007;
+      = version >= R_14 && version < R_2007 && from_version >= R_2007;
   const bool up = version >= R_2007 && from_version < R_2007;
   if (!down && !up)
     return;

@@ -32603,6 +32603,8 @@ dwg_add_DIMSTYLE (Dwg_Data *restrict dwg, const char *restrict name)
       _obj->DIMEXO = 0.0625;
       _obj->DIMDLI = 0.38;
       _obj->DIMEXE = 0.18;
+      _obj->DIMFXL = 1.0;
+      _obj->DIMJOGANG = M_PI / 4.0;
       _obj->DIMTXT = 0.18;
       _obj->DIMCEN = 0.09;
       _obj->DIMALTF = 25.4;
