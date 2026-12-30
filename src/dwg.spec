@@ -2663,7 +2663,9 @@ DWG_ENTITY (SPLINE)
     LOG_SPLINE_SPLINEFLAGS
     FIELD_BL (knotparam, 0);
     LOG_SPLINE_KNOTPARAM
-    if (FIELD_VALUE (splineflags) & 1)
+    // fit points only with method fit points and bit 8. splineflags 1
+    // alone is a control point spline (GH #1774)
+    if ((FIELD_VALUE (splineflags) & 9) == 9)
       FIELD_VALUE (scenario) = 2;
     if (FIELD_VALUE (knotparam) == 15)
       FIELD_VALUE (scenario) = 1;
