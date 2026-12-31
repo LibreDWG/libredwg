@@ -13,16 +13,23 @@ else
     TESTPROG="@LTEXEC@"
 fi
 
-cd test/unit-testing || exit
-list="$(make -s list)"
-# shellcheck disable=SC2086
-make -s -j4 $list
-cd - || exit
+list="$(make -s -C test/unit-testing list)"
 
+# Build, run and delete each missing test one at a time. Statically linked
+# (e.g. ASAN on OSS-Fuzz) all tests would not fit on the disk.
 for t in $list; do
     echo "$t"
+    built=
+    if [ ! -x "test/unit-testing/$t" ]; then
+        make -s -C test/unit-testing "$t" || continue
+        built=1
+    fi
     # -a for all (no max 6), -n for no coverage checks
     $TESTPROG "test/unit-testing/$t" -an "$srcdir/test/test-data/"
     $TESTPROG "test/unit-testing/$t" -an "$srcdir/test/test-big/"
     $TESTPROG "test/unit-testing/$t" -an "$srcdir/test/test-old/"
+    if [ -n "$built" ]; then
+        rm -f "test/unit-testing/$t" "test/unit-testing/.libs/$t" \
+           "test/unit-testing/$t.o"
+    fi
 done
