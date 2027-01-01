@@ -68,9 +68,15 @@ build_script:
   #-bash -c "rm /usr/bin/python{,2,2.7.exe}; ls -al /usr/bin/python*"
   - if "%MINGW%"=="1" call build-aux\msys2.bat
   - bash -c "sh ./autogen.sh"
-  - if "%CYGWIN%"=="1" bash -c "./configure --disable-static --disable-werror --disable-python || cat config.log"
-  - if not "%CYGWIN%"=="1" bash -c "CFLAGS=-fstack-protector ./configure --disable-static || cat config.log"
-  - bash -c "make V=1"
+  # Without -ftrack-macro-expansion=0 the 32-bit cc1 runs out of memory with
+  # encode2.c for the aecc plugin. But with it gcc ignores the diagnostic
+  # pragmas in our macros, so it needs --disable-werror.
+  # The default -g -O2 exceeds the 1h job limit on cygwin.
+  - if "%CYGWIN%"=="1" bash -c "CFLAGS='-O0 -ftrack-macro-expansion=0' ./configure --disable-static --disable-werror --disable-python || cat config.log"
+  - if "%ARCH%"=="win32" bash -c "CFLAGS='-fstack-protector -ftrack-macro-expansion=0' ./configure --disable-static --disable-werror || cat config.log"
+  - if "%ARCH%"=="win64" bash -c "CFLAGS=-fstack-protector ./configure --disable-static || cat config.log"
+  - if "%CYGWIN%"=="1" bash -c "make -j2 V=1"
+  - if not "%CYGWIN%"=="1" bash -c "make V=1"
 
 test_script:
   - if not "%CYGWIN%"=="1" bash -c "make check-minimal"
