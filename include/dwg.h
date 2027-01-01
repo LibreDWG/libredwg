@@ -14413,9 +14413,9 @@ typedef struct _dwg_header
   BITCODE_RC zero_one_or_three;
   BITCODE_RS numentity_sections; /* < R13, always 3 */
   BITCODE_RS numheader_vars;    /* < R13 */
-  BITCODE_RL thumbnail_address; /* THUMBNAIL or AdDb:Preview */
   BITCODE_RC dwg_version;       /* version the DWG was written with */
   BITCODE_RC maint_version;     /* version the DWG is targetting */
+  BITCODE_RL thumbnail_address; /* THUMBNAIL or AdDb:Preview */
   BITCODE_RL entities_start;    /* < R13 */
   BITCODE_RL entities_end;      /* < R13 */
   BITCODE_RL blocks_start;      /* < R13 */
