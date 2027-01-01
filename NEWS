@@ -191,6 +191,11 @@ Major features:
     values without the 70 code, as AutoCAD writes them.
 
 API breaking changes:
+  * The shared library is libredwg.so.1 now (libredwg-1.dll on Windows), the
+    libtool version is 1:0:0. Programs must be recompiled. Fields of
+    Dwg_Header, Dwg_Header_Variables, Dwg_Handle, struct dwg_versions and of
+    49 entity structs were reordered to need less memory. Initialize them by
+    field name, not by position. CMake sets the soname now also.
   * The XRECORD xdata is one array of num_xdata Dwg_Resbuf, indexable as
     xdata[i]. nextrb still links to the next element, so walking the list
     works as before. Add to it only with dwg_add_XRECORD_*, never by

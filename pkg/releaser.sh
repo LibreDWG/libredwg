@@ -60,7 +60,9 @@
 #      ftp.gnu.org and create the GitHub release VERSION.
 #   2. Drop the package patches which are upstream now: the PatchN lines of
 #      pkg/fedora/libredwg.spec with their files, and pkg/debian/patches/
-#      with its series file. Check with
+#      with its series file. After 0.15 also rename the Debian package
+#      libredwg0 to libredwg1 for the soname libredwg.so.1: in debian/control
+#      and the files libredwg0.install and libredwg0.symbols. Check with
 #        pkg/releaser.sh -n
 #      which bumps both changelogs and builds and tests everything, without
 #      publishing. Fix and repeat until it passes.
@@ -119,6 +121,9 @@ is_nightly() { [[ $1 =~ ^[0-9]+\.[0-9]+\.[0-9]{3,}$ ]]; }
 copr_project=
 # Fedora: adjust the spec after the version bump
 fedora_prepare() {
+    # the soname is libredwg.so.1 after 0.15
+    [ "$(vercmp "$version" 0.15)" != 11 ] ||
+        sed -i "s|/libredwg\.so\.0|/libredwg.so.1|" "$1"
     is_nightly "$version" || return 0
     # a snapshot of master: the GitHub tarball, not signed, and the package
     # patches are upstream

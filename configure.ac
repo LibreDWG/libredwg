@@ -28,7 +28,8 @@ dnl one place. For information on how to properly maintain the library
 dnl version information, refer to the libtool manual, section "Updating
 dnl library version information":
 dnl http://www.gnu.org/software/libtool/manual/html_node/Updating-version-info.html
-dnl Stay at 0 until we leave the beta stage.
+dnl The soname is current - age: libredwg.so.1. 0.15 and older had 0.
+dnl Any change of a public struct in include/*.h is an interface change.
 dnl- If the library source code has changed at all since the last update,
 dnl  then increment revision (‘c:r:a’ becomes ‘c:r+1:a’).
 dnl- If any interfaces have been added, removed, or changed since the last update,
@@ -37,7 +38,7 @@ dnl- If any interfaces have been added since the last public release,
 dnl  then increment age.
 dnl- If any interfaces have been removed or changed since the last public release,
 dnl  then set age to 0.
-LIBREDWG_SO_VERSION=0:15:0
+LIBREDWG_SO_VERSION=1:0:0
 AC_DEFINE_UNQUOTED([LIBREDWG_SO_VERSION], ["${LIBREDWG_SO_VERSION}"],
           [Defined in configure.ac to the libtool version-info of the shared lib.])
 AC_SUBST([LIBREDWG_SO_VERSION])

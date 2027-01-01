@@ -38,12 +38,19 @@ else()
   set(PERL "perl")
 endif()
 
-set(LIBREDWG_SO_VERSION "0:14:0")
+set(LIBREDWG_SO_VERSION "1:0:0")
 execute_process(COMMAND ${PERL} -an "${CMAKE_CURRENT_SOURCE_DIR}/build-aux/get-so-version.pl"
                         "${CMAKE_CURRENT_SOURCE_DIR}/configure.ac"
                 OUTPUT_VARIABLE LIBREDWG_SO_VERSION
                 OUTPUT_STRIP_TRAILING_WHITESPACE)
 message(STATUS "LIBREDWG_SO_VERSION: ${LIBREDWG_SO_VERSION}")
+# libtool current:revision:age => soname current-age, file suffix
+# (current-age).age.revision
+string(REPLACE ":" ";" _so_version "${LIBREDWG_SO_VERSION}")
+list(GET _so_version 0 _so_current)
+list(GET _so_version 1 _so_revision)
+list(GET _so_version 2 _so_age)
+math(EXPR LIBREDWG_SOVERSION "${_so_current} - ${_so_age}")
 
 option(BUILD_SHARED_LIBS "shared libredwg library" ON)
 option(LIBREDWG_LIBONLY "only the libredwg library" OFF)
@@ -341,7 +348,9 @@ set_property(TARGET ${redwg} PROPERTY C_STANDARD 99)
 set_property(TARGET ${redwg} PROPERTY C_STANDARD_REQUIRED ON)
 
 set_target_properties(${redwg} PROPERTIES
-  PUBLIC_HEADER "${libredwg_HEADERS}")
+  PUBLIC_HEADER "${libredwg_HEADERS}"
+  VERSION "${LIBREDWG_SOVERSION}.${_so_age}.${_so_revision}"
+  SOVERSION "${LIBREDWG_SOVERSION}")
 if (BUILD_SHARED_LIBS)
   target_compile_definitions(${redwg} PUBLIC DLL_EXPORT;ENABLE_SHARED)
 endif()

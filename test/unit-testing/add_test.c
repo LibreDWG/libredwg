@@ -4974,8 +4974,7 @@ test_api_version (void)
       // d1 = strchr (&d0[1], '.');
       // assert (d1);
 
-      // assert (strEQc(dwg_api_so_version (), "0:14:0")); //
-      // LIBREDWG_SO_VERSION check that major and minor match the tag
+      // check that major and minor match the tag
       i0 = atoi (version);
       i1 = atoi (&d0[1]);
       if ((major != i0 || minor != i1) && on_smoke_rel_branch ())
@@ -5008,15 +5007,13 @@ test_api_version (void)
   d1 = strchr (&d0[1], ':');
   assert (d0);
   assert (d1);
-  i0 = atoi (version); // current 0
-  i1 = atoi (&d0[1]);  // revision
+  i0 = atoi (version); // current
   i2 = atoi (&d1[1]);  // age
-  if (major + minor == i0 + i1 + i2)
-    ok ("so_version %s matches major %d + minor %d", version, major, minor);
+  // the soname is current - age, independent of the release version
+  if (i0 - i2 >= 1)
+    ok ("so_version %s: soname %ld", version, i0 - i2);
   else
-    // FIXME: change to fail() for the 0.14.0 release
-    todo ("so_version %s: %d + %d != %ld + %ld + %ld", version, major, minor,
-          i0, i1, i2);
+    fail ("so_version %s: soname %ld", version, i0 - i2);
 
 #ifndef IS_RELEASE
   assert (!dwg_api_version_is_release ());

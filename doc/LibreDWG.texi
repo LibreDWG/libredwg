@@ -102,7 +102,7 @@ Ribbonsoft.
 
 @cindex version, API/ABI
 
-LibreDWG @value{VERSION} provides the API/ABI version 0.
+LibreDWG @value{VERSION} provides the API/ABI version 1.
 We hope that this doesn't need to change much in the future.
 
 See @file{include/dwg.h} for @code{LIBREDWG_VERSION_MAJOR},
