@@ -1,3 +1,7 @@
+Mohamed El-Shinnawy <shinnawy@gmail.com>
+        AcDs decoding fixes: segment index entry size and sections
+        with more than 0x7ff segments.
+
 Shota Mizuno <monyuonyu@gmail.com>
         Read and write fixes found by comparing with ODA File Converter
         and ACadSharp: R2000/R2004 output, TABLE, DXF import/export.
