@@ -126,6 +126,42 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_B dimaso;
+    if (dwg_dynapi_header_value (dwg, "DIMASO", &dimaso, NULL)
+        && dimaso == dwg->header_vars.DIMASO)
+      pass ();
+    else
+      fail ("HEADER.DIMASO [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.DIMASO, dimaso);
+    dimaso++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMASO", &dimaso, 0)
+        && dimaso == dwg->header_vars.DIMASO)
+      pass ();
+    else
+      fail ("HEADER.DIMASO [B] set+1 " FORMAT_B " != " FORMAT_B "",
+            dwg->header_vars.DIMASO, dimaso);
+    dimaso--;
+    dwg_dynapi_header_set_value (dwg, "DIMASO", &dimaso, 0);
+
+  }
+  {
+    BITCODE_RS codepage;
+    if (dwg_dynapi_header_value (dwg, "codepage", &codepage, NULL)
+        && codepage == dwg->header_vars.codepage)
+      pass ();
+    else
+      fail ("HEADER.codepage [RS] %hu != %hu", dwg->header_vars.codepage, codepage);
+    codepage++;
+    if (dwg_dynapi_header_set_value (dwg, "codepage", &codepage, 0)
+        && codepage == dwg->header_vars.codepage)
+      pass ();
+    else
+      fail ("HEADER.codepage [RS] set+1 %hu != %hu",
+            dwg->header_vars.codepage, codepage);
+    codepage--;
+    dwg_dynapi_header_set_value (dwg, "codepage", &codepage, 0);
+
+  }
+  {
     BITCODE_BLL requiredversions;
     if (dwg_dynapi_header_value (dwg, "REQUIREDVERSIONS", &requiredversions, NULL)
         && requiredversions == dwg->header_vars.REQUIREDVERSIONS)
@@ -151,24 +187,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.DWGCODEPAGE [TV]");
-  }
-  {
-    BITCODE_RS codepage;
-    if (dwg_dynapi_header_value (dwg, "codepage", &codepage, NULL)
-        && codepage == dwg->header_vars.codepage)
-      pass ();
-    else
-      fail ("HEADER.codepage [RS] %hu != %hu", dwg->header_vars.codepage, codepage);
-    codepage++;
-    if (dwg_dynapi_header_set_value (dwg, "codepage", &codepage, 0)
-        && codepage == dwg->header_vars.codepage)
-      pass ();
-    else
-      fail ("HEADER.codepage [RS] set+1 %hu != %hu",
-            dwg->header_vars.codepage, codepage);
-    codepage--;
-    dwg_dynapi_header_set_value (dwg, "codepage", &codepage, 0);
-
   }
   {
     BITCODE_BD unit1_ratio;
@@ -333,33 +351,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_H vx_table_record;
-    if (dwg_dynapi_header_value (dwg, "VX_TABLE_RECORD", &vx_table_record, NULL)
-        && !memcmp (&vx_table_record, &dwg->header_vars.VX_TABLE_RECORD, sizeof (dwg->header_vars.VX_TABLE_RECORD))
-       )
-      pass ();
-    else
-      fail ("HEADER.VX_TABLE_RECORD [H]");
-  }
-  {
-    BITCODE_B dimaso;
-    if (dwg_dynapi_header_value (dwg, "DIMASO", &dimaso, NULL)
-        && dimaso == dwg->header_vars.DIMASO)
-      pass ();
-    else
-      fail ("HEADER.DIMASO [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.DIMASO, dimaso);
-    dimaso++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMASO", &dimaso, 0)
-        && dimaso == dwg->header_vars.DIMASO)
-      pass ();
-    else
-      fail ("HEADER.DIMASO [B] set+1 " FORMAT_B " != " FORMAT_B "",
-            dwg->header_vars.DIMASO, dimaso);
-    dimaso--;
-    dwg_dynapi_header_set_value (dwg, "DIMASO", &dimaso, 0);
-
-  }
-  {
     BITCODE_B dimsho;
     if (dwg_dynapi_header_value (dwg, "DIMSHO", &dimsho, NULL)
         && dimsho == dwg->header_vars.DIMSHO)
@@ -466,6 +457,15 @@ test_header (Dwg_Data *dwg)
     fillmode--;
     dwg_dynapi_header_set_value (dwg, "FILLMODE", &fillmode, 0);
 
+  }
+  {
+    BITCODE_H vx_table_record;
+    if (dwg_dynapi_header_value (dwg, "VX_TABLE_RECORD", &vx_table_record, NULL)
+        && !memcmp (&vx_table_record, &dwg->header_vars.VX_TABLE_RECORD, sizeof (dwg->header_vars.VX_TABLE_RECORD))
+       )
+      pass ();
+    else
+      fail ("HEADER.VX_TABLE_RECORD [H]");
   }
   {
     BITCODE_B qtextmode;
@@ -1014,6 +1014,24 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.PELLIPSE, pellipse);
     pellipse--;
     dwg_dynapi_header_set_value (dwg, "PELLIPSE", &pellipse, 0);
+
+  }
+  {
+    BITCODE_B dimtol;
+    if (dwg_dynapi_header_value (dwg, "DIMTOL", &dimtol, NULL)
+        && dimtol == dwg->header_vars.DIMTOL)
+      pass ();
+    else
+      fail ("HEADER.DIMTOL [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.DIMTOL, dimtol);
+    dimtol++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMTOL", &dimtol, 0)
+        && dimtol == dwg->header_vars.DIMTOL)
+      pass ();
+    else
+      fail ("HEADER.DIMTOL [B] set+1 " FORMAT_B " != " FORMAT_B "",
+            dwg->header_vars.DIMTOL, dimtol);
+    dimtol--;
+    dwg_dynapi_header_set_value (dwg, "DIMTOL", &dimtol, 0);
 
   }
   {
@@ -1665,6 +1683,24 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_BS handling;
+    if (dwg_dynapi_header_value (dwg, "HANDLING", &handling, NULL)
+        && handling == dwg->header_vars.HANDLING)
+      pass ();
+    else
+      fail ("HEADER.HANDLING [BS] %hu != %hu", dwg->header_vars.HANDLING, handling);
+    handling++;
+    if (dwg_dynapi_header_set_value (dwg, "HANDLING", &handling, 0)
+        && handling == dwg->header_vars.HANDLING)
+      pass ();
+    else
+      fail ("HEADER.HANDLING [BS] set+1 %hu != %hu",
+            dwg->header_vars.HANDLING, handling);
+    handling--;
+    dwg_dynapi_header_set_value (dwg, "HANDLING", &handling, 0);
+
+  }
+  {
     BITCODE_BL unknown_14b;
     if (dwg_dynapi_header_value (dwg, "unknown_14b", &unknown_14b, NULL)
         && unknown_14b == dwg->header_vars.unknown_14b)
@@ -2178,6 +2214,24 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_RL unknown_4f2;
+    if (dwg_dynapi_header_value (dwg, "unknown_4f2", &unknown_4f2, NULL)
+        && unknown_4f2 == dwg->header_vars.unknown_4f2)
+      pass ();
+    else
+      fail ("HEADER.unknown_4f2 [RL] %u != %u", dwg->header_vars.unknown_4f2, unknown_4f2);
+    unknown_4f2++;
+    if (dwg_dynapi_header_set_value (dwg, "unknown_4f2", &unknown_4f2, 0)
+        && unknown_4f2 == dwg->header_vars.unknown_4f2)
+      pass ();
+    else
+      fail ("HEADER.unknown_4f2 [RL] set+1 %u != %u",
+            dwg->header_vars.unknown_4f2, unknown_4f2);
+    unknown_4f2--;
+    dwg_dynapi_header_set_value (dwg, "unknown_4f2", &unknown_4f2, 0);
+
+  }
+  {
     BITCODE_TIMEBLL tdindwg;
     if (dwg_dynapi_header_value (dwg, "TDINDWG", &tdindwg, NULL)
         && !memcmp (&tdindwg, &dwg->header_vars.TDINDWG, sizeof (dwg->header_vars.TDINDWG))
@@ -2205,24 +2259,6 @@ test_header (Dwg_Data *dwg)
       fail ("HEADER.CECOLOR [CMC]");
   }
   {
-    BITCODE_BS handling;
-    if (dwg_dynapi_header_value (dwg, "HANDLING", &handling, NULL)
-        && handling == dwg->header_vars.HANDLING)
-      pass ();
-    else
-      fail ("HEADER.HANDLING [BS] %hu != %hu", dwg->header_vars.HANDLING, handling);
-    handling++;
-    if (dwg_dynapi_header_set_value (dwg, "HANDLING", &handling, 0)
-        && handling == dwg->header_vars.HANDLING)
-      pass ();
-    else
-      fail ("HEADER.HANDLING [BS] set+1 %hu != %hu",
-            dwg->header_vars.HANDLING, handling);
-    handling--;
-    dwg_dynapi_header_set_value (dwg, "HANDLING", &handling, 0);
-
-  }
-  {
     BITCODE_H handseed;
     if (dwg_dynapi_header_value (dwg, "HANDSEED", &handseed, NULL)
         && !memcmp (&handseed, &dwg->header_vars.HANDSEED, sizeof (dwg->header_vars.HANDSEED))
@@ -2230,24 +2266,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.HANDSEED [H]");
-  }
-  {
-    BITCODE_RL unknown_4f2;
-    if (dwg_dynapi_header_value (dwg, "unknown_4f2", &unknown_4f2, NULL)
-        && unknown_4f2 == dwg->header_vars.unknown_4f2)
-      pass ();
-    else
-      fail ("HEADER.unknown_4f2 [RL] %u != %u", dwg->header_vars.unknown_4f2, unknown_4f2);
-    unknown_4f2++;
-    if (dwg_dynapi_header_set_value (dwg, "unknown_4f2", &unknown_4f2, 0)
-        && unknown_4f2 == dwg->header_vars.unknown_4f2)
-      pass ();
-    else
-      fail ("HEADER.unknown_4f2 [RL] set+1 %u != %u",
-            dwg->header_vars.unknown_4f2, unknown_4f2);
-    unknown_4f2--;
-    dwg_dynapi_header_set_value (dwg, "unknown_4f2", &unknown_4f2, 0);
-
   }
   {
     BITCODE_RS unknown_5;
@@ -2337,6 +2355,60 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.unknown_6c, unknown_6c);
     unknown_6c--;
     dwg_dynapi_header_set_value (dwg, "unknown_6c", &unknown_6c, 0);
+
+  }
+  {
+    BITCODE_BS pucsorthoview;
+    if (dwg_dynapi_header_value (dwg, "PUCSORTHOVIEW", &pucsorthoview, NULL)
+        && pucsorthoview == dwg->header_vars.PUCSORTHOVIEW)
+      pass ();
+    else
+      fail ("HEADER.PUCSORTHOVIEW [BS] %hu != %hu", dwg->header_vars.PUCSORTHOVIEW, pucsorthoview);
+    pucsorthoview++;
+    if (dwg_dynapi_header_set_value (dwg, "PUCSORTHOVIEW", &pucsorthoview, 0)
+        && pucsorthoview == dwg->header_vars.PUCSORTHOVIEW)
+      pass ();
+    else
+      fail ("HEADER.PUCSORTHOVIEW [BS] set+1 %hu != %hu",
+            dwg->header_vars.PUCSORTHOVIEW, pucsorthoview);
+    pucsorthoview--;
+    dwg_dynapi_header_set_value (dwg, "PUCSORTHOVIEW", &pucsorthoview, 0);
+
+  }
+  {
+    BITCODE_RS snapmode;
+    if (dwg_dynapi_header_value (dwg, "SNAPMODE", &snapmode, NULL)
+        && snapmode == dwg->header_vars.SNAPMODE)
+      pass ();
+    else
+      fail ("HEADER.SNAPMODE [RS] %hu != %hu", dwg->header_vars.SNAPMODE, snapmode);
+    snapmode++;
+    if (dwg_dynapi_header_set_value (dwg, "SNAPMODE", &snapmode, 0)
+        && snapmode == dwg->header_vars.SNAPMODE)
+      pass ();
+    else
+      fail ("HEADER.SNAPMODE [RS] set+1 %hu != %hu",
+            dwg->header_vars.SNAPMODE, snapmode);
+    snapmode--;
+    dwg_dynapi_header_set_value (dwg, "SNAPMODE", &snapmode, 0);
+
+  }
+  {
+    BITCODE_RS snapstyle;
+    if (dwg_dynapi_header_value (dwg, "SNAPSTYLE", &snapstyle, NULL)
+        && snapstyle == dwg->header_vars.SNAPSTYLE)
+      pass ();
+    else
+      fail ("HEADER.SNAPSTYLE [RS] %hu != %hu", dwg->header_vars.SNAPSTYLE, snapstyle);
+    snapstyle++;
+    if (dwg_dynapi_header_set_value (dwg, "SNAPSTYLE", &snapstyle, 0)
+        && snapstyle == dwg->header_vars.SNAPSTYLE)
+      pass ();
+    else
+      fail ("HEADER.SNAPSTYLE [RS] set+1 %hu != %hu",
+            dwg->header_vars.SNAPSTYLE, snapstyle);
+    snapstyle--;
+    dwg_dynapi_header_set_value (dwg, "SNAPSTYLE", &snapstyle, 0);
 
   }
   {
@@ -2529,24 +2601,6 @@ test_header (Dwg_Data *dwg)
       fail ("HEADER.PUCSORTHOREF [H]");
   }
   {
-    BITCODE_BS pucsorthoview;
-    if (dwg_dynapi_header_value (dwg, "PUCSORTHOVIEW", &pucsorthoview, NULL)
-        && pucsorthoview == dwg->header_vars.PUCSORTHOVIEW)
-      pass ();
-    else
-      fail ("HEADER.PUCSORTHOVIEW [BS] %hu != %hu", dwg->header_vars.PUCSORTHOVIEW, pucsorthoview);
-    pucsorthoview++;
-    if (dwg_dynapi_header_set_value (dwg, "PUCSORTHOVIEW", &pucsorthoview, 0)
-        && pucsorthoview == dwg->header_vars.PUCSORTHOVIEW)
-      pass ();
-    else
-      fail ("HEADER.PUCSORTHOVIEW [BS] set+1 %hu != %hu",
-            dwg->header_vars.PUCSORTHOVIEW, pucsorthoview);
-    pucsorthoview--;
-    dwg_dynapi_header_set_value (dwg, "PUCSORTHOVIEW", &pucsorthoview, 0);
-
-  }
-  {
     BITCODE_3BD pucsorgtop;
     if (dwg_dynapi_header_value (dwg, "PUCSORGTOP", &pucsorgtop, NULL)
         && !memcmp (&pucsorgtop, &dwg->header_vars.PUCSORGTOP, sizeof (dwg->header_vars.PUCSORGTOP))
@@ -2709,24 +2763,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_RS snapmode;
-    if (dwg_dynapi_header_value (dwg, "SNAPMODE", &snapmode, NULL)
-        && snapmode == dwg->header_vars.SNAPMODE)
-      pass ();
-    else
-      fail ("HEADER.SNAPMODE [RS] %hu != %hu", dwg->header_vars.SNAPMODE, snapmode);
-    snapmode++;
-    if (dwg_dynapi_header_set_value (dwg, "SNAPMODE", &snapmode, 0)
-        && snapmode == dwg->header_vars.SNAPMODE)
-      pass ();
-    else
-      fail ("HEADER.SNAPMODE [RS] set+1 %hu != %hu",
-            dwg->header_vars.SNAPMODE, snapmode);
-    snapmode--;
-    dwg_dynapi_header_set_value (dwg, "SNAPMODE", &snapmode, 0);
-
-  }
-  {
     BITCODE_2RD snapunit;
     if (dwg_dynapi_header_value (dwg, "SNAPUNIT", &snapunit, NULL)
         && !memcmp (&snapunit, &dwg->header_vars.SNAPUNIT, sizeof (dwg->header_vars.SNAPUNIT))
@@ -2760,24 +2796,6 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.SNAPANG, snapang);
     snapang--;
     dwg_dynapi_header_set_value (dwg, "SNAPANG", &snapang, 0);
-
-  }
-  {
-    BITCODE_RS snapstyle;
-    if (dwg_dynapi_header_value (dwg, "SNAPSTYLE", &snapstyle, NULL)
-        && snapstyle == dwg->header_vars.SNAPSTYLE)
-      pass ();
-    else
-      fail ("HEADER.SNAPSTYLE [RS] %hu != %hu", dwg->header_vars.SNAPSTYLE, snapstyle);
-    snapstyle++;
-    if (dwg_dynapi_header_set_value (dwg, "SNAPSTYLE", &snapstyle, 0)
-        && snapstyle == dwg->header_vars.SNAPSTYLE)
-      pass ();
-    else
-      fail ("HEADER.SNAPSTYLE [RS] set+1 %hu != %hu",
-            dwg->header_vars.SNAPSTYLE, snapstyle);
-    snapstyle--;
-    dwg_dynapi_header_set_value (dwg, "SNAPSTYLE", &snapstyle, 0);
 
   }
   {
@@ -2817,15 +2835,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_2RD gridunit;
-    if (dwg_dynapi_header_value (dwg, "GRIDUNIT", &gridunit, NULL)
-        && !memcmp (&gridunit, &dwg->header_vars.GRIDUNIT, sizeof (dwg->header_vars.GRIDUNIT))
-       )
-      pass ();
-    else
-      fail ("HEADER.GRIDUNIT [2RD]");
-  }
-  {
     BITCODE_BS axismode;
     if (dwg_dynapi_header_value (dwg, "AXISMODE", &axismode, NULL)
         && axismode == dwg->header_vars.AXISMODE)
@@ -2842,6 +2851,33 @@ test_header (Dwg_Data *dwg)
     axismode--;
     dwg_dynapi_header_set_value (dwg, "AXISMODE", &axismode, 0);
 
+  }
+  {
+    BITCODE_RS flag_3d;
+    if (dwg_dynapi_header_value (dwg, "flag_3d", &flag_3d, NULL)
+        && flag_3d == dwg->header_vars.flag_3d)
+      pass ();
+    else
+      fail ("HEADER.flag_3d [RS] %hu != %hu", dwg->header_vars.flag_3d, flag_3d);
+    flag_3d++;
+    if (dwg_dynapi_header_set_value (dwg, "flag_3d", &flag_3d, 0)
+        && flag_3d == dwg->header_vars.flag_3d)
+      pass ();
+    else
+      fail ("HEADER.flag_3d [RS] set+1 %hu != %hu",
+            dwg->header_vars.flag_3d, flag_3d);
+    flag_3d--;
+    dwg_dynapi_header_set_value (dwg, "flag_3d", &flag_3d, 0);
+
+  }
+  {
+    BITCODE_2RD gridunit;
+    if (dwg_dynapi_header_value (dwg, "GRIDUNIT", &gridunit, NULL)
+        && !memcmp (&gridunit, &dwg->header_vars.GRIDUNIT, sizeof (dwg->header_vars.GRIDUNIT))
+       )
+      pass ();
+    else
+      fail ("HEADER.GRIDUNIT [2RD]");
   }
   {
     BITCODE_2RD axisunit;
@@ -2907,24 +2943,6 @@ test_header (Dwg_Data *dwg)
       fail ("HEADER.VPOINTZALT [3RD]");
   }
   {
-    BITCODE_RS flag_3d;
-    if (dwg_dynapi_header_value (dwg, "flag_3d", &flag_3d, NULL)
-        && flag_3d == dwg->header_vars.flag_3d)
-      pass ();
-    else
-      fail ("HEADER.flag_3d [RS] %hu != %hu", dwg->header_vars.flag_3d, flag_3d);
-    flag_3d++;
-    if (dwg_dynapi_header_set_value (dwg, "flag_3d", &flag_3d, 0)
-        && flag_3d == dwg->header_vars.flag_3d)
-      pass ();
-    else
-      fail ("HEADER.flag_3d [RS] set+1 %hu != %hu",
-            dwg->header_vars.flag_3d, flag_3d);
-    flag_3d--;
-    dwg_dynapi_header_set_value (dwg, "flag_3d", &flag_3d, 0);
-
-  }
-  {
     BITCODE_3BD ucsorg;
     if (dwg_dynapi_header_value (dwg, "UCSORG", &ucsorg, NULL)
         && !memcmp (&ucsorg, &dwg->header_vars.UCSORG, sizeof (dwg->header_vars.UCSORG))
@@ -2985,105 +3003,6 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.UCSORTHOVIEW, ucsorthoview);
     ucsorthoview--;
     dwg_dynapi_header_set_value (dwg, "UCSORTHOVIEW", &ucsorthoview, 0);
-
-  }
-  {
-    BITCODE_H ucsorthoref;
-    if (dwg_dynapi_header_value (dwg, "UCSORTHOREF", &ucsorthoref, NULL)
-        && !memcmp (&ucsorthoref, &dwg->header_vars.UCSORTHOREF, sizeof (dwg->header_vars.UCSORTHOREF))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORTHOREF [H]");
-  }
-  {
-    BITCODE_3BD ucsorgtop;
-    if (dwg_dynapi_header_value (dwg, "UCSORGTOP", &ucsorgtop, NULL)
-        && !memcmp (&ucsorgtop, &dwg->header_vars.UCSORGTOP, sizeof (dwg->header_vars.UCSORGTOP))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORGTOP [3BD]");
-  }
-  {
-    BITCODE_3BD ucsorgbottom;
-    if (dwg_dynapi_header_value (dwg, "UCSORGBOTTOM", &ucsorgbottom, NULL)
-        && !memcmp (&ucsorgbottom, &dwg->header_vars.UCSORGBOTTOM, sizeof (dwg->header_vars.UCSORGBOTTOM))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORGBOTTOM [3BD]");
-  }
-  {
-    BITCODE_3BD ucsorgleft;
-    if (dwg_dynapi_header_value (dwg, "UCSORGLEFT", &ucsorgleft, NULL)
-        && !memcmp (&ucsorgleft, &dwg->header_vars.UCSORGLEFT, sizeof (dwg->header_vars.UCSORGLEFT))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORGLEFT [3BD]");
-  }
-  {
-    BITCODE_3BD ucsorgright;
-    if (dwg_dynapi_header_value (dwg, "UCSORGRIGHT", &ucsorgright, NULL)
-        && !memcmp (&ucsorgright, &dwg->header_vars.UCSORGRIGHT, sizeof (dwg->header_vars.UCSORGRIGHT))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORGRIGHT [3BD]");
-  }
-  {
-    BITCODE_3BD ucsorgfront;
-    if (dwg_dynapi_header_value (dwg, "UCSORGFRONT", &ucsorgfront, NULL)
-        && !memcmp (&ucsorgfront, &dwg->header_vars.UCSORGFRONT, sizeof (dwg->header_vars.UCSORGFRONT))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORGFRONT [3BD]");
-  }
-  {
-    BITCODE_3BD ucsorgback;
-    if (dwg_dynapi_header_value (dwg, "UCSORGBACK", &ucsorgback, NULL)
-        && !memcmp (&ucsorgback, &dwg->header_vars.UCSORGBACK, sizeof (dwg->header_vars.UCSORGBACK))
-       )
-      pass ();
-    else
-      fail ("HEADER.UCSORGBACK [3BD]");
-  }
-  {
-    BITCODE_TV dimpost;
-    if (dwg_dynapi_header_value (dwg, "DIMPOST", &dimpost, NULL)
-        && !memcmp (&dimpost, &dwg->header_vars.DIMPOST, sizeof (dwg->header_vars.DIMPOST))
-       )
-      pass ();
-    else
-      fail ("HEADER.DIMPOST [TV]");
-  }
-  {
-    BITCODE_TV dimapost;
-    if (dwg_dynapi_header_value (dwg, "DIMAPOST", &dimapost, NULL)
-        && !memcmp (&dimapost, &dwg->header_vars.DIMAPOST, sizeof (dwg->header_vars.DIMAPOST))
-       )
-      pass ();
-    else
-      fail ("HEADER.DIMAPOST [TV]");
-  }
-  {
-    BITCODE_B dimtol;
-    if (dwg_dynapi_header_value (dwg, "DIMTOL", &dimtol, NULL)
-        && dimtol == dwg->header_vars.DIMTOL)
-      pass ();
-    else
-      fail ("HEADER.DIMTOL [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.DIMTOL, dimtol);
-    dimtol++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMTOL", &dimtol, 0)
-        && dimtol == dwg->header_vars.DIMTOL)
-      pass ();
-    else
-      fail ("HEADER.DIMTOL [B] set+1 " FORMAT_B " != " FORMAT_B "",
-            dwg->header_vars.DIMTOL, dimtol);
-    dimtol--;
-    dwg_dynapi_header_set_value (dwg, "DIMTOL", &dimtol, 0);
 
   }
   {
@@ -3193,6 +3112,87 @@ test_header (Dwg_Data *dwg)
     dimalt--;
     dwg_dynapi_header_set_value (dwg, "DIMALT", &dimalt, 0);
 
+  }
+  {
+    BITCODE_H ucsorthoref;
+    if (dwg_dynapi_header_value (dwg, "UCSORTHOREF", &ucsorthoref, NULL)
+        && !memcmp (&ucsorthoref, &dwg->header_vars.UCSORTHOREF, sizeof (dwg->header_vars.UCSORTHOREF))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORTHOREF [H]");
+  }
+  {
+    BITCODE_3BD ucsorgtop;
+    if (dwg_dynapi_header_value (dwg, "UCSORGTOP", &ucsorgtop, NULL)
+        && !memcmp (&ucsorgtop, &dwg->header_vars.UCSORGTOP, sizeof (dwg->header_vars.UCSORGTOP))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORGTOP [3BD]");
+  }
+  {
+    BITCODE_3BD ucsorgbottom;
+    if (dwg_dynapi_header_value (dwg, "UCSORGBOTTOM", &ucsorgbottom, NULL)
+        && !memcmp (&ucsorgbottom, &dwg->header_vars.UCSORGBOTTOM, sizeof (dwg->header_vars.UCSORGBOTTOM))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORGBOTTOM [3BD]");
+  }
+  {
+    BITCODE_3BD ucsorgleft;
+    if (dwg_dynapi_header_value (dwg, "UCSORGLEFT", &ucsorgleft, NULL)
+        && !memcmp (&ucsorgleft, &dwg->header_vars.UCSORGLEFT, sizeof (dwg->header_vars.UCSORGLEFT))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORGLEFT [3BD]");
+  }
+  {
+    BITCODE_3BD ucsorgright;
+    if (dwg_dynapi_header_value (dwg, "UCSORGRIGHT", &ucsorgright, NULL)
+        && !memcmp (&ucsorgright, &dwg->header_vars.UCSORGRIGHT, sizeof (dwg->header_vars.UCSORGRIGHT))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORGRIGHT [3BD]");
+  }
+  {
+    BITCODE_3BD ucsorgfront;
+    if (dwg_dynapi_header_value (dwg, "UCSORGFRONT", &ucsorgfront, NULL)
+        && !memcmp (&ucsorgfront, &dwg->header_vars.UCSORGFRONT, sizeof (dwg->header_vars.UCSORGFRONT))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORGFRONT [3BD]");
+  }
+  {
+    BITCODE_3BD ucsorgback;
+    if (dwg_dynapi_header_value (dwg, "UCSORGBACK", &ucsorgback, NULL)
+        && !memcmp (&ucsorgback, &dwg->header_vars.UCSORGBACK, sizeof (dwg->header_vars.UCSORGBACK))
+       )
+      pass ();
+    else
+      fail ("HEADER.UCSORGBACK [3BD]");
+  }
+  {
+    BITCODE_TV dimpost;
+    if (dwg_dynapi_header_value (dwg, "DIMPOST", &dimpost, NULL)
+        && !memcmp (&dimpost, &dwg->header_vars.DIMPOST, sizeof (dwg->header_vars.DIMPOST))
+       )
+      pass ();
+    else
+      fail ("HEADER.DIMPOST [TV]");
+  }
+  {
+    BITCODE_TV dimapost;
+    if (dwg_dynapi_header_value (dwg, "DIMAPOST", &dimapost, NULL)
+        && !memcmp (&dimapost, &dwg->header_vars.DIMAPOST, sizeof (dwg->header_vars.DIMAPOST))
+       )
+      pass ();
+    else
+      fail ("HEADER.DIMAPOST [TV]");
   }
   {
     BITCODE_B dimtofl;
@@ -3411,6 +3411,24 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_B dimfxlon;
+    if (dwg_dynapi_header_value (dwg, "DIMFXLON", &dimfxlon, NULL)
+        && dimfxlon == dwg->header_vars.DIMFXLON)
+      pass ();
+    else
+      fail ("HEADER.DIMFXLON [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.DIMFXLON, dimfxlon);
+    dimfxlon++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMFXLON", &dimfxlon, 0)
+        && dimfxlon == dwg->header_vars.DIMFXLON)
+      pass ();
+    else
+      fail ("HEADER.DIMFXLON [B] set+1 " FORMAT_B " != " FORMAT_B "",
+            dwg->header_vars.DIMFXLON, dimfxlon);
+    dimfxlon--;
+    dwg_dynapi_header_set_value (dwg, "DIMFXLON", &dimfxlon, 0);
+
+  }
+  {
     BITCODE_BS dimtzin;
     if (dwg_dynapi_header_value (dwg, "DIMTZIN", &dimtzin, NULL)
         && dimtzin == dwg->header_vars.DIMTZIN)
@@ -3552,6 +3570,60 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.DIMALTTD, dimalttd);
     dimalttd--;
     dwg_dynapi_header_set_value (dwg, "DIMALTTD", &dimalttd, 0);
+
+  }
+  {
+    BITCODE_BS dimtfill;
+    if (dwg_dynapi_header_value (dwg, "DIMTFILL", &dimtfill, NULL)
+        && dimtfill == dwg->header_vars.DIMTFILL)
+      pass ();
+    else
+      fail ("HEADER.DIMTFILL [BS] %hu != %hu", dwg->header_vars.DIMTFILL, dimtfill);
+    dimtfill++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMTFILL", &dimtfill, 0)
+        && dimtfill == dwg->header_vars.DIMTFILL)
+      pass ();
+    else
+      fail ("HEADER.DIMTFILL [BS] set+1 %hu != %hu",
+            dwg->header_vars.DIMTFILL, dimtfill);
+    dimtfill--;
+    dwg_dynapi_header_set_value (dwg, "DIMTFILL", &dimtfill, 0);
+
+  }
+  {
+    BITCODE_BS dimazin;
+    if (dwg_dynapi_header_value (dwg, "DIMAZIN", &dimazin, NULL)
+        && dimazin == dwg->header_vars.DIMAZIN)
+      pass ();
+    else
+      fail ("HEADER.DIMAZIN [BS] %hu != %hu", dwg->header_vars.DIMAZIN, dimazin);
+    dimazin++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMAZIN", &dimazin, 0)
+        && dimazin == dwg->header_vars.DIMAZIN)
+      pass ();
+    else
+      fail ("HEADER.DIMAZIN [BS] set+1 %hu != %hu",
+            dwg->header_vars.DIMAZIN, dimazin);
+    dimazin--;
+    dwg_dynapi_header_set_value (dwg, "DIMAZIN", &dimazin, 0);
+
+  }
+  {
+    BITCODE_BS dimarcsym;
+    if (dwg_dynapi_header_value (dwg, "DIMARCSYM", &dimarcsym, NULL)
+        && dimarcsym == dwg->header_vars.DIMARCSYM)
+      pass ();
+    else
+      fail ("HEADER.DIMARCSYM [BS] %hu != %hu", dwg->header_vars.DIMARCSYM, dimarcsym);
+    dimarcsym++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMARCSYM", &dimarcsym, 0)
+        && dimarcsym == dwg->header_vars.DIMARCSYM)
+      pass ();
+    else
+      fail ("HEADER.DIMARCSYM [BS] set+1 %hu != %hu",
+            dwg->header_vars.DIMARCSYM, dimarcsym);
+    dimarcsym--;
+    dwg_dynapi_header_set_value (dwg, "DIMARCSYM", &dimarcsym, 0);
 
   }
   {
@@ -3780,24 +3852,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_BS dimtfill;
-    if (dwg_dynapi_header_value (dwg, "DIMTFILL", &dimtfill, NULL)
-        && dimtfill == dwg->header_vars.DIMTFILL)
-      pass ();
-    else
-      fail ("HEADER.DIMTFILL [BS] %hu != %hu", dwg->header_vars.DIMTFILL, dimtfill);
-    dimtfill++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMTFILL", &dimtfill, 0)
-        && dimtfill == dwg->header_vars.DIMTFILL)
-      pass ();
-    else
-      fail ("HEADER.DIMTFILL [BS] set+1 %hu != %hu",
-            dwg->header_vars.DIMTFILL, dimtfill);
-    dimtfill--;
-    dwg_dynapi_header_set_value (dwg, "DIMTFILL", &dimtfill, 0);
-
-  }
-  {
     BITCODE_CMC dimtfillclr;
     if (dwg_dynapi_header_value (dwg, "DIMTFILLCLR", &dimtfillclr, NULL)
         && !memcmp (&dimtfillclr, &dwg->header_vars.DIMTFILLCLR, sizeof (dwg->header_vars.DIMTFILLCLR))
@@ -3805,42 +3859,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.DIMTFILLCLR [CMC]");
-  }
-  {
-    BITCODE_BS dimazin;
-    if (dwg_dynapi_header_value (dwg, "DIMAZIN", &dimazin, NULL)
-        && dimazin == dwg->header_vars.DIMAZIN)
-      pass ();
-    else
-      fail ("HEADER.DIMAZIN [BS] %hu != %hu", dwg->header_vars.DIMAZIN, dimazin);
-    dimazin++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMAZIN", &dimazin, 0)
-        && dimazin == dwg->header_vars.DIMAZIN)
-      pass ();
-    else
-      fail ("HEADER.DIMAZIN [BS] set+1 %hu != %hu",
-            dwg->header_vars.DIMAZIN, dimazin);
-    dimazin--;
-    dwg_dynapi_header_set_value (dwg, "DIMAZIN", &dimazin, 0);
-
-  }
-  {
-    BITCODE_BS dimarcsym;
-    if (dwg_dynapi_header_value (dwg, "DIMARCSYM", &dimarcsym, NULL)
-        && dimarcsym == dwg->header_vars.DIMARCSYM)
-      pass ();
-    else
-      fail ("HEADER.DIMARCSYM [BS] %hu != %hu", dwg->header_vars.DIMARCSYM, dimarcsym);
-    dimarcsym++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMARCSYM", &dimarcsym, 0)
-        && dimarcsym == dwg->header_vars.DIMARCSYM)
-      pass ();
-    else
-      fail ("HEADER.DIMARCSYM [BS] set+1 %hu != %hu",
-            dwg->header_vars.DIMARCSYM, dimarcsym);
-    dimarcsym--;
-    dwg_dynapi_header_set_value (dwg, "DIMARCSYM", &dimarcsym, 0);
-
   }
   {
     BITCODE_BD dimtxt;
@@ -4113,6 +4131,24 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_BS dimadec;
+    if (dwg_dynapi_header_value (dwg, "DIMADEC", &dimadec, NULL)
+        && dimadec == dwg->header_vars.DIMADEC)
+      pass ();
+    else
+      fail ("HEADER.DIMADEC [BS] %hu != %hu", dwg->header_vars.DIMADEC, dimadec);
+    dimadec++;
+    if (dwg_dynapi_header_set_value (dwg, "DIMADEC", &dimadec, 0)
+        && dimadec == dwg->header_vars.DIMADEC)
+      pass ();
+    else
+      fail ("HEADER.DIMADEC [BS] set+1 %hu != %hu",
+            dwg->header_vars.DIMADEC, dimadec);
+    dimadec--;
+    dwg_dynapi_header_set_value (dwg, "DIMADEC", &dimadec, 0);
+
+  }
+  {
     BITCODE_CMC dimclrd;
     if (dwg_dynapi_header_value (dwg, "DIMCLRD", &dimclrd, NULL)
         && !memcmp (&dimclrd, &dwg->header_vars.DIMCLRD, sizeof (dwg->header_vars.DIMCLRD))
@@ -4138,24 +4174,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.DIMCLRT [CMC]");
-  }
-  {
-    BITCODE_BS dimadec;
-    if (dwg_dynapi_header_value (dwg, "DIMADEC", &dimadec, NULL)
-        && dimadec == dwg->header_vars.DIMADEC)
-      pass ();
-    else
-      fail ("HEADER.DIMADEC [BS] %hu != %hu", dwg->header_vars.DIMADEC, dimadec);
-    dimadec++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMADEC", &dimadec, 0)
-        && dimadec == dwg->header_vars.DIMADEC)
-      pass ();
-    else
-      fail ("HEADER.DIMADEC [BS] set+1 %hu != %hu",
-            dwg->header_vars.DIMADEC, dimadec);
-    dimadec--;
-    dwg_dynapi_header_set_value (dwg, "DIMADEC", &dimadec, 0);
-
   }
   {
     BITCODE_BS dimfrac;
@@ -4284,24 +4302,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_B dimfxlon;
-    if (dwg_dynapi_header_value (dwg, "DIMFXLON", &dimfxlon, NULL)
-        && dimfxlon == dwg->header_vars.DIMFXLON)
-      pass ();
-    else
-      fail ("HEADER.DIMFXLON [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.DIMFXLON, dimfxlon);
-    dimfxlon++;
-    if (dwg_dynapi_header_set_value (dwg, "DIMFXLON", &dimfxlon, 0)
-        && dimfxlon == dwg->header_vars.DIMFXLON)
-      pass ();
-    else
-      fail ("HEADER.DIMFXLON [B] set+1 " FORMAT_B " != " FORMAT_B "",
-            dwg->header_vars.DIMFXLON, dimfxlon);
-    dimfxlon--;
-    dwg_dynapi_header_set_value (dwg, "DIMFXLON", &dimfxlon, 0);
-
-  }
-  {
     BITCODE_B dimtxtdirection;
     if (dwg_dynapi_header_value (dwg, "DIMTXTDIRECTION", &dimtxtdirection, NULL)
         && dimtxtdirection == dwg->header_vars.DIMTXTDIRECTION)
@@ -4317,6 +4317,24 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.DIMTXTDIRECTION, dimtxtdirection);
     dimtxtdirection--;
     dwg_dynapi_header_set_value (dwg, "DIMTXTDIRECTION", &dimtxtdirection, 0);
+
+  }
+  {
+    BITCODE_B endcaps;
+    if (dwg_dynapi_header_value (dwg, "ENDCAPS", &endcaps, NULL)
+        && endcaps == dwg->header_vars.ENDCAPS)
+      pass ();
+    else
+      fail ("HEADER.ENDCAPS [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.ENDCAPS, endcaps);
+    endcaps++;
+    if (dwg_dynapi_header_set_value (dwg, "ENDCAPS", &endcaps, 0)
+        && endcaps == dwg->header_vars.ENDCAPS)
+      pass ();
+    else
+      fail ("HEADER.ENDCAPS [B] set+1 " FORMAT_B " != " FORMAT_B "",
+            dwg->header_vars.ENDCAPS, endcaps);
+    endcaps--;
+    dwg_dynapi_header_set_value (dwg, "ENDCAPS", &endcaps, 0);
 
   }
   {
@@ -4473,6 +4491,42 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_BS tstackalign;
+    if (dwg_dynapi_header_value (dwg, "TSTACKALIGN", &tstackalign, NULL)
+        && tstackalign == dwg->header_vars.TSTACKALIGN)
+      pass ();
+    else
+      fail ("HEADER.TSTACKALIGN [BS] %hu != %hu", dwg->header_vars.TSTACKALIGN, tstackalign);
+    tstackalign++;
+    if (dwg_dynapi_header_set_value (dwg, "TSTACKALIGN", &tstackalign, 0)
+        && tstackalign == dwg->header_vars.TSTACKALIGN)
+      pass ();
+    else
+      fail ("HEADER.TSTACKALIGN [BS] set+1 %hu != %hu",
+            dwg->header_vars.TSTACKALIGN, tstackalign);
+    tstackalign--;
+    dwg_dynapi_header_set_value (dwg, "TSTACKALIGN", &tstackalign, 0);
+
+  }
+  {
+    BITCODE_BS tstacksize;
+    if (dwg_dynapi_header_value (dwg, "TSTACKSIZE", &tstacksize, NULL)
+        && tstacksize == dwg->header_vars.TSTACKSIZE)
+      pass ();
+    else
+      fail ("HEADER.TSTACKSIZE [BS] %hu != %hu", dwg->header_vars.TSTACKSIZE, tstacksize);
+    tstacksize++;
+    if (dwg_dynapi_header_set_value (dwg, "TSTACKSIZE", &tstacksize, 0)
+        && tstacksize == dwg->header_vars.TSTACKSIZE)
+      pass ();
+    else
+      fail ("HEADER.TSTACKSIZE [BS] set+1 %hu != %hu",
+            dwg->header_vars.TSTACKSIZE, tstacksize);
+    tstacksize--;
+    dwg_dynapi_header_set_value (dwg, "TSTACKSIZE", &tstacksize, 0);
+
+  }
+  {
     BITCODE_H block_control_object;
     if (dwg_dynapi_header_value (dwg, "BLOCK_CONTROL_OBJECT", &block_control_object, NULL)
         && !memcmp (&block_control_object, &dwg->header_vars.BLOCK_CONTROL_OBJECT, sizeof (dwg->header_vars.BLOCK_CONTROL_OBJECT))
@@ -4588,42 +4642,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.DICTIONARY_NAMED_OBJECT [H]");
-  }
-  {
-    BITCODE_BS tstackalign;
-    if (dwg_dynapi_header_value (dwg, "TSTACKALIGN", &tstackalign, NULL)
-        && tstackalign == dwg->header_vars.TSTACKALIGN)
-      pass ();
-    else
-      fail ("HEADER.TSTACKALIGN [BS] %hu != %hu", dwg->header_vars.TSTACKALIGN, tstackalign);
-    tstackalign++;
-    if (dwg_dynapi_header_set_value (dwg, "TSTACKALIGN", &tstackalign, 0)
-        && tstackalign == dwg->header_vars.TSTACKALIGN)
-      pass ();
-    else
-      fail ("HEADER.TSTACKALIGN [BS] set+1 %hu != %hu",
-            dwg->header_vars.TSTACKALIGN, tstackalign);
-    tstackalign--;
-    dwg_dynapi_header_set_value (dwg, "TSTACKALIGN", &tstackalign, 0);
-
-  }
-  {
-    BITCODE_BS tstacksize;
-    if (dwg_dynapi_header_value (dwg, "TSTACKSIZE", &tstacksize, NULL)
-        && tstacksize == dwg->header_vars.TSTACKSIZE)
-      pass ();
-    else
-      fail ("HEADER.TSTACKSIZE [BS] %hu != %hu", dwg->header_vars.TSTACKSIZE, tstacksize);
-    tstacksize++;
-    if (dwg_dynapi_header_set_value (dwg, "TSTACKSIZE", &tstacksize, 0)
-        && tstacksize == dwg->header_vars.TSTACKSIZE)
-      pass ();
-    else
-      fail ("HEADER.TSTACKSIZE [BS] set+1 %hu != %hu",
-            dwg->header_vars.TSTACKSIZE, tstacksize);
-    tstacksize--;
-    dwg_dynapi_header_set_value (dwg, "TSTACKSIZE", &tstacksize, 0);
-
   }
   {
     BITCODE_T hyperlinkbase;
@@ -4749,24 +4767,6 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.CELWEIGHT, celweight);
     celweight--;
     dwg_dynapi_header_set_value (dwg, "CELWEIGHT", &celweight, 0);
-
-  }
-  {
-    BITCODE_B endcaps;
-    if (dwg_dynapi_header_value (dwg, "ENDCAPS", &endcaps, NULL)
-        && endcaps == dwg->header_vars.ENDCAPS)
-      pass ();
-    else
-      fail ("HEADER.ENDCAPS [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.ENDCAPS, endcaps);
-    endcaps++;
-    if (dwg_dynapi_header_set_value (dwg, "ENDCAPS", &endcaps, 0)
-        && endcaps == dwg->header_vars.ENDCAPS)
-      pass ();
-    else
-      fail ("HEADER.ENDCAPS [B] set+1 " FORMAT_B " != " FORMAT_B "",
-            dwg->header_vars.ENDCAPS, endcaps);
-    endcaps--;
-    dwg_dynapi_header_set_value (dwg, "ENDCAPS", &endcaps, 0);
 
   }
   {
@@ -5121,6 +5121,78 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_B cameradisplay;
+    if (dwg_dynapi_header_value (dwg, "CAMERADISPLAY", &cameradisplay, NULL)
+        && cameradisplay == dwg->header_vars.CAMERADISPLAY)
+      pass ();
+    else
+      fail ("HEADER.CAMERADISPLAY [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.CAMERADISPLAY, cameradisplay);
+    cameradisplay++;
+    if (dwg_dynapi_header_set_value (dwg, "CAMERADISPLAY", &cameradisplay, 0)
+        && cameradisplay == dwg->header_vars.CAMERADISPLAY)
+      pass ();
+    else
+      fail ("HEADER.CAMERADISPLAY [B] set+1 " FORMAT_B " != " FORMAT_B "",
+            dwg->header_vars.CAMERADISPLAY, cameradisplay);
+    cameradisplay--;
+    dwg_dynapi_header_set_value (dwg, "CAMERADISPLAY", &cameradisplay, 0);
+
+  }
+  {
+    BITCODE_RC solidhist;
+    if (dwg_dynapi_header_value (dwg, "SOLIDHIST", &solidhist, NULL)
+        && solidhist == dwg->header_vars.SOLIDHIST)
+      pass ();
+    else
+      fail ("HEADER.SOLIDHIST [RC] %u != %u", dwg->header_vars.SOLIDHIST, solidhist);
+    solidhist++;
+    if (dwg_dynapi_header_set_value (dwg, "SOLIDHIST", &solidhist, 0)
+        && solidhist == dwg->header_vars.SOLIDHIST)
+      pass ();
+    else
+      fail ("HEADER.SOLIDHIST [RC] set+1 %u != %u",
+            dwg->header_vars.SOLIDHIST, solidhist);
+    solidhist--;
+    dwg_dynapi_header_set_value (dwg, "SOLIDHIST", &solidhist, 0);
+
+  }
+  {
+    BITCODE_RC showhist;
+    if (dwg_dynapi_header_value (dwg, "SHOWHIST", &showhist, NULL)
+        && showhist == dwg->header_vars.SHOWHIST)
+      pass ();
+    else
+      fail ("HEADER.SHOWHIST [RC] %u != %u", dwg->header_vars.SHOWHIST, showhist);
+    showhist++;
+    if (dwg_dynapi_header_set_value (dwg, "SHOWHIST", &showhist, 0)
+        && showhist == dwg->header_vars.SHOWHIST)
+      pass ();
+    else
+      fail ("HEADER.SHOWHIST [RC] set+1 %u != %u",
+            dwg->header_vars.SHOWHIST, showhist);
+    showhist--;
+    dwg_dynapi_header_set_value (dwg, "SHOWHIST", &showhist, 0);
+
+  }
+  {
+    BITCODE_RC loftnormals;
+    if (dwg_dynapi_header_value (dwg, "LOFTNORMALS", &loftnormals, NULL)
+        && loftnormals == dwg->header_vars.LOFTNORMALS)
+      pass ();
+    else
+      fail ("HEADER.LOFTNORMALS [RC] %u != %u", dwg->header_vars.LOFTNORMALS, loftnormals);
+    loftnormals++;
+    if (dwg_dynapi_header_set_value (dwg, "LOFTNORMALS", &loftnormals, 0)
+        && loftnormals == dwg->header_vars.LOFTNORMALS)
+      pass ();
+    else
+      fail ("HEADER.LOFTNORMALS [RC] set+1 %u != %u",
+            dwg->header_vars.LOFTNORMALS, loftnormals);
+    loftnormals--;
+    dwg_dynapi_header_set_value (dwg, "LOFTNORMALS", &loftnormals, 0);
+
+  }
+  {
     BITCODE_TV projectname;
     if (dwg_dynapi_header_value (dwg, "PROJECTNAME", &projectname, NULL)
         && !memcmp (&projectname, &dwg->header_vars.PROJECTNAME, sizeof (dwg->header_vars.PROJECTNAME))
@@ -5173,24 +5245,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.LTYPE_CONTINUOUS [H]");
-  }
-  {
-    BITCODE_B cameradisplay;
-    if (dwg_dynapi_header_value (dwg, "CAMERADISPLAY", &cameradisplay, NULL)
-        && cameradisplay == dwg->header_vars.CAMERADISPLAY)
-      pass ();
-    else
-      fail ("HEADER.CAMERADISPLAY [B] " FORMAT_B " != " FORMAT_B "", dwg->header_vars.CAMERADISPLAY, cameradisplay);
-    cameradisplay++;
-    if (dwg_dynapi_header_set_value (dwg, "CAMERADISPLAY", &cameradisplay, 0)
-        && cameradisplay == dwg->header_vars.CAMERADISPLAY)
-      pass ();
-    else
-      fail ("HEADER.CAMERADISPLAY [B] set+1 " FORMAT_B " != " FORMAT_B "",
-            dwg->header_vars.CAMERADISPLAY, cameradisplay);
-    cameradisplay--;
-    dwg_dynapi_header_set_value (dwg, "CAMERADISPLAY", &cameradisplay, 0);
-
   }
   {
     BITCODE_BL unknown_21;
@@ -5337,42 +5391,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_RC solidhist;
-    if (dwg_dynapi_header_value (dwg, "SOLIDHIST", &solidhist, NULL)
-        && solidhist == dwg->header_vars.SOLIDHIST)
-      pass ();
-    else
-      fail ("HEADER.SOLIDHIST [RC] %u != %u", dwg->header_vars.SOLIDHIST, solidhist);
-    solidhist++;
-    if (dwg_dynapi_header_set_value (dwg, "SOLIDHIST", &solidhist, 0)
-        && solidhist == dwg->header_vars.SOLIDHIST)
-      pass ();
-    else
-      fail ("HEADER.SOLIDHIST [RC] set+1 %u != %u",
-            dwg->header_vars.SOLIDHIST, solidhist);
-    solidhist--;
-    dwg_dynapi_header_set_value (dwg, "SOLIDHIST", &solidhist, 0);
-
-  }
-  {
-    BITCODE_RC showhist;
-    if (dwg_dynapi_header_value (dwg, "SHOWHIST", &showhist, NULL)
-        && showhist == dwg->header_vars.SHOWHIST)
-      pass ();
-    else
-      fail ("HEADER.SHOWHIST [RC] %u != %u", dwg->header_vars.SHOWHIST, showhist);
-    showhist++;
-    if (dwg_dynapi_header_set_value (dwg, "SHOWHIST", &showhist, 0)
-        && showhist == dwg->header_vars.SHOWHIST)
-      pass ();
-    else
-      fail ("HEADER.SHOWHIST [RC] set+1 %u != %u",
-            dwg->header_vars.SHOWHIST, showhist);
-    showhist--;
-    dwg_dynapi_header_set_value (dwg, "SHOWHIST", &showhist, 0);
-
-  }
-  {
     BITCODE_BD psolwidth;
     if (dwg_dynapi_header_value (dwg, "PSOLWIDTH", &psolwidth, NULL)
         && psolwidth == dwg->header_vars.PSOLWIDTH)
@@ -5499,21 +5517,57 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_RC loftnormals;
-    if (dwg_dynapi_header_value (dwg, "LOFTNORMALS", &loftnormals, NULL)
-        && loftnormals == dwg->header_vars.LOFTNORMALS)
+    BITCODE_RC lightglyphdisplay;
+    if (dwg_dynapi_header_value (dwg, "LIGHTGLYPHDISPLAY", &lightglyphdisplay, NULL)
+        && lightglyphdisplay == dwg->header_vars.LIGHTGLYPHDISPLAY)
       pass ();
     else
-      fail ("HEADER.LOFTNORMALS [RC] %u != %u", dwg->header_vars.LOFTNORMALS, loftnormals);
-    loftnormals++;
-    if (dwg_dynapi_header_set_value (dwg, "LOFTNORMALS", &loftnormals, 0)
-        && loftnormals == dwg->header_vars.LOFTNORMALS)
+      fail ("HEADER.LIGHTGLYPHDISPLAY [RC] %u != %u", dwg->header_vars.LIGHTGLYPHDISPLAY, lightglyphdisplay);
+    lightglyphdisplay++;
+    if (dwg_dynapi_header_set_value (dwg, "LIGHTGLYPHDISPLAY", &lightglyphdisplay, 0)
+        && lightglyphdisplay == dwg->header_vars.LIGHTGLYPHDISPLAY)
       pass ();
     else
-      fail ("HEADER.LOFTNORMALS [RC] set+1 %u != %u",
-            dwg->header_vars.LOFTNORMALS, loftnormals);
-    loftnormals--;
-    dwg_dynapi_header_set_value (dwg, "LOFTNORMALS", &loftnormals, 0);
+      fail ("HEADER.LIGHTGLYPHDISPLAY [RC] set+1 %u != %u",
+            dwg->header_vars.LIGHTGLYPHDISPLAY, lightglyphdisplay);
+    lightglyphdisplay--;
+    dwg_dynapi_header_set_value (dwg, "LIGHTGLYPHDISPLAY", &lightglyphdisplay, 0);
+
+  }
+  {
+    BITCODE_RC tilemodelightsynch;
+    if (dwg_dynapi_header_value (dwg, "TILEMODELIGHTSYNCH", &tilemodelightsynch, NULL)
+        && tilemodelightsynch == dwg->header_vars.TILEMODELIGHTSYNCH)
+      pass ();
+    else
+      fail ("HEADER.TILEMODELIGHTSYNCH [RC] %u != %u", dwg->header_vars.TILEMODELIGHTSYNCH, tilemodelightsynch);
+    tilemodelightsynch++;
+    if (dwg_dynapi_header_set_value (dwg, "TILEMODELIGHTSYNCH", &tilemodelightsynch, 0)
+        && tilemodelightsynch == dwg->header_vars.TILEMODELIGHTSYNCH)
+      pass ();
+    else
+      fail ("HEADER.TILEMODELIGHTSYNCH [RC] set+1 %u != %u",
+            dwg->header_vars.TILEMODELIGHTSYNCH, tilemodelightsynch);
+    tilemodelightsynch--;
+    dwg_dynapi_header_set_value (dwg, "TILEMODELIGHTSYNCH", &tilemodelightsynch, 0);
+
+  }
+  {
+    BITCODE_BL timezn;
+    if (dwg_dynapi_header_value (dwg, "TIMEZONE", &timezn, NULL)
+        && timezn == dwg->header_vars.TIMEZONE)
+      pass ();
+    else
+      fail ("HEADER.TIMEZONE [BL] %u != %u", dwg->header_vars.TIMEZONE, timezn);
+    timezn++;
+    if (dwg_dynapi_header_set_value (dwg, "TIMEZONE", &timezn, 0)
+        && timezn == dwg->header_vars.TIMEZONE)
+      pass ();
+    else
+      fail ("HEADER.TIMEZONE [BL] set+1 %u != %u",
+            dwg->header_vars.TIMEZONE, timezn);
+    timezn--;
+    dwg_dynapi_header_set_value (dwg, "TIMEZONE", &timezn, 0);
 
   }
   {
@@ -5571,60 +5625,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_BL timezn;
-    if (dwg_dynapi_header_value (dwg, "TIMEZONE", &timezn, NULL)
-        && timezn == dwg->header_vars.TIMEZONE)
-      pass ();
-    else
-      fail ("HEADER.TIMEZONE [BL] %u != %u", dwg->header_vars.TIMEZONE, timezn);
-    timezn++;
-    if (dwg_dynapi_header_set_value (dwg, "TIMEZONE", &timezn, 0)
-        && timezn == dwg->header_vars.TIMEZONE)
-      pass ();
-    else
-      fail ("HEADER.TIMEZONE [BL] set+1 %u != %u",
-            dwg->header_vars.TIMEZONE, timezn);
-    timezn--;
-    dwg_dynapi_header_set_value (dwg, "TIMEZONE", &timezn, 0);
-
-  }
-  {
-    BITCODE_RC lightglyphdisplay;
-    if (dwg_dynapi_header_value (dwg, "LIGHTGLYPHDISPLAY", &lightglyphdisplay, NULL)
-        && lightglyphdisplay == dwg->header_vars.LIGHTGLYPHDISPLAY)
-      pass ();
-    else
-      fail ("HEADER.LIGHTGLYPHDISPLAY [RC] %u != %u", dwg->header_vars.LIGHTGLYPHDISPLAY, lightglyphdisplay);
-    lightglyphdisplay++;
-    if (dwg_dynapi_header_set_value (dwg, "LIGHTGLYPHDISPLAY", &lightglyphdisplay, 0)
-        && lightglyphdisplay == dwg->header_vars.LIGHTGLYPHDISPLAY)
-      pass ();
-    else
-      fail ("HEADER.LIGHTGLYPHDISPLAY [RC] set+1 %u != %u",
-            dwg->header_vars.LIGHTGLYPHDISPLAY, lightglyphdisplay);
-    lightglyphdisplay--;
-    dwg_dynapi_header_set_value (dwg, "LIGHTGLYPHDISPLAY", &lightglyphdisplay, 0);
-
-  }
-  {
-    BITCODE_RC tilemodelightsynch;
-    if (dwg_dynapi_header_value (dwg, "TILEMODELIGHTSYNCH", &tilemodelightsynch, NULL)
-        && tilemodelightsynch == dwg->header_vars.TILEMODELIGHTSYNCH)
-      pass ();
-    else
-      fail ("HEADER.TILEMODELIGHTSYNCH [RC] %u != %u", dwg->header_vars.TILEMODELIGHTSYNCH, tilemodelightsynch);
-    tilemodelightsynch++;
-    if (dwg_dynapi_header_set_value (dwg, "TILEMODELIGHTSYNCH", &tilemodelightsynch, 0)
-        && tilemodelightsynch == dwg->header_vars.TILEMODELIGHTSYNCH)
-      pass ();
-    else
-      fail ("HEADER.TILEMODELIGHTSYNCH [RC] set+1 %u != %u",
-            dwg->header_vars.TILEMODELIGHTSYNCH, tilemodelightsynch);
-    tilemodelightsynch--;
-    dwg_dynapi_header_set_value (dwg, "TILEMODELIGHTSYNCH", &tilemodelightsynch, 0);
-
-  }
-  {
     BITCODE_RC dwfframe;
     if (dwg_dynapi_header_value (dwg, "DWFFRAME", &dwfframe, NULL)
         && dwfframe == dwg->header_vars.DWFFRAME)
@@ -5679,42 +5679,6 @@ test_header (Dwg_Data *dwg)
 
   }
   {
-    BITCODE_CMC interferecolor;
-    if (dwg_dynapi_header_value (dwg, "INTERFERECOLOR", &interferecolor, NULL)
-        && !memcmp (&interferecolor, &dwg->header_vars.INTERFERECOLOR, sizeof (dwg->header_vars.INTERFERECOLOR))
-       )
-      pass ();
-    else
-      fail ("HEADER.INTERFERECOLOR [CMC]");
-  }
-  {
-    BITCODE_H interfereobjvs;
-    if (dwg_dynapi_header_value (dwg, "INTERFEREOBJVS", &interfereobjvs, NULL)
-        && !memcmp (&interfereobjvs, &dwg->header_vars.INTERFEREOBJVS, sizeof (dwg->header_vars.INTERFEREOBJVS))
-       )
-      pass ();
-    else
-      fail ("HEADER.INTERFEREOBJVS [H]");
-  }
-  {
-    BITCODE_H interferevpvs;
-    if (dwg_dynapi_header_value (dwg, "INTERFEREVPVS", &interferevpvs, NULL)
-        && !memcmp (&interferevpvs, &dwg->header_vars.INTERFEREVPVS, sizeof (dwg->header_vars.INTERFEREVPVS))
-       )
-      pass ();
-    else
-      fail ("HEADER.INTERFEREVPVS [H]");
-  }
-  {
-    BITCODE_H dragvs;
-    if (dwg_dynapi_header_value (dwg, "DRAGVS", &dragvs, NULL)
-        && !memcmp (&dragvs, &dwg->header_vars.DRAGVS, sizeof (dwg->header_vars.DRAGVS))
-       )
-      pass ();
-    else
-      fail ("HEADER.DRAGVS [H]");
-  }
-  {
     BITCODE_RC cshadow;
     if (dwg_dynapi_header_value (dwg, "CSHADOW", &cshadow, NULL)
         && cshadow == dwg->header_vars.CSHADOW)
@@ -5730,24 +5694,6 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.CSHADOW, cshadow);
     cshadow--;
     dwg_dynapi_header_set_value (dwg, "CSHADOW", &cshadow, 0);
-
-  }
-  {
-    BITCODE_BD shadowplanelocation;
-    if (dwg_dynapi_header_value (dwg, "SHADOWPLANELOCATION", &shadowplanelocation, NULL)
-        && shadowplanelocation == dwg->header_vars.SHADOWPLANELOCATION)
-      pass ();
-    else
-      fail ("HEADER.SHADOWPLANELOCATION [BD] %g != %g", dwg->header_vars.SHADOWPLANELOCATION, shadowplanelocation);
-    shadowplanelocation++;
-    if (dwg_dynapi_header_set_value (dwg, "SHADOWPLANELOCATION", &shadowplanelocation, 0)
-        && shadowplanelocation == dwg->header_vars.SHADOWPLANELOCATION)
-      pass ();
-    else
-      fail ("HEADER.SHADOWPLANELOCATION [BD] set+1 %g != %g",
-            dwg->header_vars.SHADOWPLANELOCATION, shadowplanelocation);
-    shadowplanelocation--;
-    dwg_dynapi_header_set_value (dwg, "SHADOWPLANELOCATION", &shadowplanelocation, 0);
 
   }
   {
@@ -5784,6 +5730,60 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.unknown_55, unknown_55);
     unknown_55--;
     dwg_dynapi_header_set_value (dwg, "unknown_55", &unknown_55, 0);
+
+  }
+  {
+    BITCODE_CMC interferecolor;
+    if (dwg_dynapi_header_value (dwg, "INTERFERECOLOR", &interferecolor, NULL)
+        && !memcmp (&interferecolor, &dwg->header_vars.INTERFERECOLOR, sizeof (dwg->header_vars.INTERFERECOLOR))
+       )
+      pass ();
+    else
+      fail ("HEADER.INTERFERECOLOR [CMC]");
+  }
+  {
+    BITCODE_H interfereobjvs;
+    if (dwg_dynapi_header_value (dwg, "INTERFEREOBJVS", &interfereobjvs, NULL)
+        && !memcmp (&interfereobjvs, &dwg->header_vars.INTERFEREOBJVS, sizeof (dwg->header_vars.INTERFEREOBJVS))
+       )
+      pass ();
+    else
+      fail ("HEADER.INTERFEREOBJVS [H]");
+  }
+  {
+    BITCODE_H interferevpvs;
+    if (dwg_dynapi_header_value (dwg, "INTERFEREVPVS", &interferevpvs, NULL)
+        && !memcmp (&interferevpvs, &dwg->header_vars.INTERFEREVPVS, sizeof (dwg->header_vars.INTERFEREVPVS))
+       )
+      pass ();
+    else
+      fail ("HEADER.INTERFEREVPVS [H]");
+  }
+  {
+    BITCODE_H dragvs;
+    if (dwg_dynapi_header_value (dwg, "DRAGVS", &dragvs, NULL)
+        && !memcmp (&dragvs, &dwg->header_vars.DRAGVS, sizeof (dwg->header_vars.DRAGVS))
+       )
+      pass ();
+    else
+      fail ("HEADER.DRAGVS [H]");
+  }
+  {
+    BITCODE_BD shadowplanelocation;
+    if (dwg_dynapi_header_value (dwg, "SHADOWPLANELOCATION", &shadowplanelocation, NULL)
+        && shadowplanelocation == dwg->header_vars.SHADOWPLANELOCATION)
+      pass ();
+    else
+      fail ("HEADER.SHADOWPLANELOCATION [BD] %g != %g", dwg->header_vars.SHADOWPLANELOCATION, shadowplanelocation);
+    shadowplanelocation++;
+    if (dwg_dynapi_header_set_value (dwg, "SHADOWPLANELOCATION", &shadowplanelocation, 0)
+        && shadowplanelocation == dwg->header_vars.SHADOWPLANELOCATION)
+      pass ();
+    else
+      fail ("HEADER.SHADOWPLANELOCATION [BD] set+1 %g != %g",
+            dwg->header_vars.SHADOWPLANELOCATION, shadowplanelocation);
+    shadowplanelocation--;
+    dwg_dynapi_header_set_value (dwg, "SHADOWPLANELOCATION", &shadowplanelocation, 0);
 
   }
   {
@@ -5877,6 +5877,60 @@ test_header (Dwg_Data *dwg)
 
   }
   {
+    BITCODE_RC ucsicon;
+    if (dwg_dynapi_header_value (dwg, "UCSICON", &ucsicon, NULL)
+        && ucsicon == dwg->header_vars.UCSICON)
+      pass ();
+    else
+      fail ("HEADER.UCSICON [RC] %u != %u", dwg->header_vars.UCSICON, ucsicon);
+    ucsicon++;
+    if (dwg_dynapi_header_set_value (dwg, "UCSICON", &ucsicon, 0)
+        && ucsicon == dwg->header_vars.UCSICON)
+      pass ();
+    else
+      fail ("HEADER.UCSICON [RC] set+1 %u != %u",
+            dwg->header_vars.UCSICON, ucsicon);
+    ucsicon--;
+    dwg_dynapi_header_set_value (dwg, "UCSICON", &ucsicon, 0);
+
+  }
+  {
+    BITCODE_RC unknown_530;
+    if (dwg_dynapi_header_value (dwg, "unknown_530", &unknown_530, NULL)
+        && unknown_530 == dwg->header_vars.unknown_530)
+      pass ();
+    else
+      fail ("HEADER.unknown_530 [RC] %u != %u", dwg->header_vars.unknown_530, unknown_530);
+    unknown_530++;
+    if (dwg_dynapi_header_set_value (dwg, "unknown_530", &unknown_530, 0)
+        && unknown_530 == dwg->header_vars.unknown_530)
+      pass ();
+    else
+      fail ("HEADER.unknown_530 [RC] set+1 %u != %u",
+            dwg->header_vars.unknown_530, unknown_530);
+    unknown_530--;
+    dwg_dynapi_header_set_value (dwg, "unknown_530", &unknown_530, 0);
+
+  }
+  {
+    BITCODE_RS unknown_51e;
+    if (dwg_dynapi_header_value (dwg, "unknown_51e", &unknown_51e, NULL)
+        && unknown_51e == dwg->header_vars.unknown_51e)
+      pass ();
+    else
+      fail ("HEADER.unknown_51e [RS] %hu != %hu", dwg->header_vars.unknown_51e, unknown_51e);
+    unknown_51e++;
+    if (dwg_dynapi_header_set_value (dwg, "unknown_51e", &unknown_51e, 0)
+        && unknown_51e == dwg->header_vars.unknown_51e)
+      pass ();
+    else
+      fail ("HEADER.unknown_51e [RS] set+1 %hu != %hu",
+            dwg->header_vars.unknown_51e, unknown_51e);
+    unknown_51e--;
+    dwg_dynapi_header_set_value (dwg, "unknown_51e", &unknown_51e, 0);
+
+  }
+  {
     BITCODE_BD frontz;
     if (dwg_dynapi_header_value (dwg, "FRONTZ", &frontz, NULL)
         && frontz == dwg->header_vars.FRONTZ)
@@ -5910,24 +5964,6 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.BACKZ, backz);
     backz--;
     dwg_dynapi_header_set_value (dwg, "BACKZ", &backz, 0);
-
-  }
-  {
-    BITCODE_RC ucsicon;
-    if (dwg_dynapi_header_value (dwg, "UCSICON", &ucsicon, NULL)
-        && ucsicon == dwg->header_vars.UCSICON)
-      pass ();
-    else
-      fail ("HEADER.UCSICON [RC] %u != %u", dwg->header_vars.UCSICON, ucsicon);
-    ucsicon++;
-    if (dwg_dynapi_header_set_value (dwg, "UCSICON", &ucsicon, 0)
-        && ucsicon == dwg->header_vars.UCSICON)
-      pass ();
-    else
-      fail ("HEADER.UCSICON [RC] set+1 %u != %u",
-            dwg->header_vars.UCSICON, ucsicon);
-    ucsicon--;
-    dwg_dynapi_header_set_value (dwg, "UCSICON", &ucsicon, 0);
 
   }
   {
@@ -5974,24 +6010,6 @@ test_header (Dwg_Data *dwg)
       pass ();
     else
       fail ("HEADER.layer_colors[128] [RS]");
-  }
-  {
-    BITCODE_RS unknown_51e;
-    if (dwg_dynapi_header_value (dwg, "unknown_51e", &unknown_51e, NULL)
-        && unknown_51e == dwg->header_vars.unknown_51e)
-      pass ();
-    else
-      fail ("HEADER.unknown_51e [RS] %hu != %hu", dwg->header_vars.unknown_51e, unknown_51e);
-    unknown_51e++;
-    if (dwg_dynapi_header_set_value (dwg, "unknown_51e", &unknown_51e, 0)
-        && unknown_51e == dwg->header_vars.unknown_51e)
-      pass ();
-    else
-      fail ("HEADER.unknown_51e [RS] set+1 %hu != %hu",
-            dwg->header_vars.unknown_51e, unknown_51e);
-    unknown_51e--;
-    dwg_dynapi_header_set_value (dwg, "unknown_51e", &unknown_51e, 0);
-
   }
   {
     BITCODE_RS unknown_520;
@@ -6045,24 +6063,6 @@ test_header (Dwg_Data *dwg)
             dwg->header_vars.unknown_52e, unknown_52e);
     unknown_52e--;
     dwg_dynapi_header_set_value (dwg, "unknown_52e", &unknown_52e, 0);
-
-  }
-  {
-    BITCODE_RC unknown_530;
-    if (dwg_dynapi_header_value (dwg, "unknown_530", &unknown_530, NULL)
-        && unknown_530 == dwg->header_vars.unknown_530)
-      pass ();
-    else
-      fail ("HEADER.unknown_530 [RC] %u != %u", dwg->header_vars.unknown_530, unknown_530);
-    unknown_530++;
-    if (dwg_dynapi_header_set_value (dwg, "unknown_530", &unknown_530, 0)
-        && unknown_530 == dwg->header_vars.unknown_530)
-      pass ();
-    else
-      fail ("HEADER.unknown_530 [RC] set+1 %u != %u",
-            dwg->header_vars.unknown_530, unknown_530);
-    unknown_530--;
-    dwg_dynapi_header_set_value (dwg, "unknown_530", &unknown_530, 0);
 
   }
   {

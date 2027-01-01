@@ -638,7 +638,7 @@
       RESET_VER                                                               \
       if (!hdlptr)                                                            \
         {                                                                     \
-          Dwg_Handle null_handle = { 0, 0, 0UL, 0 };                          \
+          Dwg_Handle null_handle = { 0, 0, 0, 0UL };                          \
           null_handle.code = handle_code;                                     \
           bit_write_H (hdl_dat, &null_handle);                                \
           LOG_TRACE (#nam ": (%d.0.0) abs:0 [H %d]", handle_code, dxf);       \

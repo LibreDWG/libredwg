@@ -2970,7 +2970,7 @@ DWG_OBJECT (LIGHTLIST)
 #elif defined(IS_ENCODER)
       {
         Dwg_Object_Ref *_hr = _obj->lights[rcount1].handle;
-        Dwg_Handle _h = { 0, 0, 0UL, 0 };
+        Dwg_Handle _h = { 0, 0, 0, 0UL };
         if (_hr)
           _h = _hr->handleref;
         _h.code = 0;

@@ -33,64 +33,63 @@
 // See also
 // http://devel.gvsig.org/sites/org.gvsig.dwg/2.0-SNAPSHOT/gvsig-base-library-pom/org.gvsig.dwg/xref/org/gvsig/dwg/lib/DwgFile.html
 const struct dwg_versions dwg_versions[DWG_VERSIONS] = {
-  /* r,          type,    hdr,    desc,         dwg_version, maint_rel_version
-   */
-  { R_MC0_0, "r1.1", "MC0.0", "MicroCAD Release 1.1", 0, 0 },
-  { R_1_2, "r1.2", "AC1.2", "AutoCAD Release 1.2", 0, 0 },
-  //{ R_1_3, "r1.3", "AC1.3", "AutoCAD Release 1.3", 1, 0 }, // not seen
-  { R_1_40, "r1.40", "AC1.40", "AutoCAD Release 1.4", 2, 0 },
-  { R_1_50, "r2.0b", "AC1.50", "AutoCAD 2.0 beta", 3, 0 },    // not seen
-  { R_2_20, "r2.20", "AC2.20", "AutoCAD Release 2.0", 4, 0 }, // ?
-  { R_2_10, "r2.10", "AC2.10", "AutoCAD Release 2.10", 5, 0 },
-  { R_2_21, "r2.21", "AC2.21", "AutoCAD Release 2.21", 6, 0 },
-  { R_2_22, "r2.22", "AC2.22", "AutoCAD Release 2.22", 7, 0 },
-  { R_2_4, "r2.4", "AC1001", "AutoCAD Release 2.4", 8, 0 },
-  { R_2_5, "r2.5", "AC1002", "AutoCAD Release 2.5", 9, 0 },
-  { R_2_6, "r2.6", "AC1003", "AutoCAD Release 2.6", 10, 0 },
-  { R_9, "r9", "AC1004", "AutoCAD Release 9", 0xb, 0 },
-  { R_9c1, "r9c1", "AC1005", "AutoCAD Release 9c1", 0xc, 0 },
-  { R_10, "r10", "AC1006", "AutoCAD Release 10", 0xd, 0 },
-  { R_11b1, "r11b1", "AC1007", "AutoCAD 11 beta 1", 0xe, 0 },
-  { R_11b2, "r11b2", "AC1008", "AutoCAD 11 beta 2", 0xf, 0 },
-  { R_11, "r11", "AC1009", "AutoCAD Release 11/12 (LT R1/R2)", 0x10, 0 },
-  { R_13b1, "r13b1", "AC1010", "AutoCAD pre-R13 a", 0x11, 0 },
-  { R_13b2, "r13b2", "AC1011", "AutoCAD pre-R13 b", 0x12, 0 },
-  { R_13, "r13", "AC1012", "AutoCAD Release 13", 0x13, 0 },
-  { R_13c3, "r13c3", "AC1013", "AutoCAD Release 13c3", 0x14, 0x5 },
-  { R_14, "r14", "AC1014", "AutoCAD Release 14", 0x15, 0 },
-  { R_2000b, "r2000b", "AC1500", "AutoCAD 2000 beta", 0x16, 0 },
-  { R_2000, "r2000", "AC1015", "AutoCAD 2000", 0x17, 0xf },
-  { R_2000i, "r2000i", "AC1016", "AutoCAD 2000i", 0x17, 0xf },
-  //{ R_2000i, "r2002", "AC1017", "AutoCAD 2002", 0x17, 0xf },
-  //{ R_2004, "r2004a", "AC402a", "AutoCAD 2004 alpha a", 0x18, 0x68 },
-  //{ R_2004b, "r2004b", "AC402b", "AutoCAD 2004 alpha b", 0x18, 0x68 },
-  //{ R_2004c, "r2004c", "AC1018", "AutoCAD 2004 beta", 0x18, 0x68 },
+  /* r, dwg_version, maint_rel_version, type, hdr, desc */
+  { R_MC0_0, 0, 0, "r1.1", "MC0.0", "MicroCAD Release 1.1" },
+  { R_1_2, 0, 0, "r1.2", "AC1.2", "AutoCAD Release 1.2" },
+  //{ R_1_3, 1, 0, "r1.3", "AC1.3", "AutoCAD Release 1.3" }, // not seen
+  { R_1_40, 2, 0, "r1.40", "AC1.40", "AutoCAD Release 1.4" },
+  { R_1_50, 3, 0, "r2.0b", "AC1.50", "AutoCAD 2.0 beta" },    // not seen
+  { R_2_20, 4, 0, "r2.20", "AC2.20", "AutoCAD Release 2.0" }, // ?
+  { R_2_10, 5, 0, "r2.10", "AC2.10", "AutoCAD Release 2.10" },
+  { R_2_21, 6, 0, "r2.21", "AC2.21", "AutoCAD Release 2.21" },
+  { R_2_22, 7, 0, "r2.22", "AC2.22", "AutoCAD Release 2.22" },
+  { R_2_4, 8, 0, "r2.4", "AC1001", "AutoCAD Release 2.4" },
+  { R_2_5, 9, 0, "r2.5", "AC1002", "AutoCAD Release 2.5" },
+  { R_2_6, 10, 0, "r2.6", "AC1003", "AutoCAD Release 2.6" },
+  { R_9, 0xb, 0, "r9", "AC1004", "AutoCAD Release 9" },
+  { R_9c1, 0xc, 0, "r9c1", "AC1005", "AutoCAD Release 9c1" },
+  { R_10, 0xd, 0, "r10", "AC1006", "AutoCAD Release 10" },
+  { R_11b1, 0xe, 0, "r11b1", "AC1007", "AutoCAD 11 beta 1" },
+  { R_11b2, 0xf, 0, "r11b2", "AC1008", "AutoCAD 11 beta 2" },
+  { R_11, 0x10, 0, "r11", "AC1009", "AutoCAD Release 11/12 (LT R1/R2)" },
+  { R_13b1, 0x11, 0, "r13b1", "AC1010", "AutoCAD pre-R13 a" },
+  { R_13b2, 0x12, 0, "r13b2", "AC1011", "AutoCAD pre-R13 b" },
+  { R_13, 0x13, 0, "r13", "AC1012", "AutoCAD Release 13" },
+  { R_13c3, 0x14, 0x5, "r13c3", "AC1013", "AutoCAD Release 13c3" },
+  { R_14, 0x15, 0, "r14", "AC1014", "AutoCAD Release 14" },
+  { R_2000b, 0x16, 0, "r2000b", "AC1500", "AutoCAD 2000 beta" },
+  { R_2000, 0x17, 0xf, "r2000", "AC1015", "AutoCAD 2000" },
+  { R_2000i, 0x17, 0xf, "r2000i", "AC1016", "AutoCAD 2000i" },
+  //{ R_2000i, 0x17, 0xf, "r2002", "AC1017", "AutoCAD 2002" },
+  //{ R_2004, 0x18, 0x68, "r2004a", "AC402a", "AutoCAD 2004 alpha a" },
+  //{ R_2004b, 0x18, 0x68, "r2004b", "AC402b", "AutoCAD 2004 alpha b" },
+  //{ R_2004c, 0x18, 0x68, "r2004c", "AC1018", "AutoCAD 2004 beta" },
   // (includes versions AC1019/0x19 and AC1020/0x1a)
-  { R_2004, "r2004", "AC1018", "AutoCAD 2004", 0x19, 0x68 },
-  { R_2005, "r2005", "AC1019", "AutoCAD 2005", 0x19, 0 }, // not seen
-  //{ R_2006, "r2006", "AC1020", "AutoCAD 2006", 0x19, 0 }, // not seen
-  //{ R_2007a, "r2007a", "AC701a", "AutoCAD 2007 alpha", 0x1a, 0x32 },
-  //{ R_2007b, "r2007b", "AC2100a", "AutoCAD 2007 beta", 0x1a, 0x32 },
-  { R_2007, "r2007", "AC1021", "AutoCAD 2007", 0x1b, 0x32 },
-  //{ R_2008, "r2008", "AC1022", "AutoCAD 2008", 0x1b, 0 }, // not seen
-  //{ R_2009, "r2009", "AC1023", "AutoCAD 2009", 0x1b, 0 }, // not seen
-  { R_2010b, "r2010b", "AC2400a", "AutoCAD 2010 beta", 0x1c, 0x6d },
-  { R_2010, "r2010", "AC1024", "AutoCAD 2010", 0x1d, 0x6d },
-  //{ R_2011, "r2011", "AC1025", "AutoCAD 2011", 0x1d, 0 }, // not seen
-  //{ R_2012, "r2012", "AC1026", "AutoCAD 2012", 0x1e, 0 }, // not seen
-  { R_2013b, "r2013b", "AC2700a", "AutoCAD 2013 beta", 0x1e, 0x7d },
-  { R_2013, "r2013", "AC1027", "AutoCAD 2013", 0x1f, 0x7d },
-  //{ R_2014, "r2014", "AC1028", "AutoCAD 2014", 0x1f, 0 }, // not seen
-  //{ R_2015, "r2015", "AC1029", "AutoCAD 2015", 0x1f, 0 }, // not seen
-  //{ R_2016, "r2016", "AC1030", "AutoCAD 2016", 0x1f, 0 }, // not seen
-  //{ R_2017, "r2017", "AC1031", "AutoCAD 2017", 0x20, 0 }, // not seen
-  { R_2018b, "r2018b", "AC3200a", "AutoCAD 2018 beta", 0x20, 0x1d },
-  { R_2018, "r2018", "AC1032", "AutoCAD 2018", 0x21, 0x1d },
-  //{ R_2019, "r2019", "AC1033", "AutoCAD 2019", 0x22, 0 }, // not seen
-  //{ R_2020, "r2020", "AC1034", "AutoCAD 2020", 0x23, 0 }, // not seen
-  //{ R_2021, "r2021", "AC1035", "AutoCAD 2021", 0x23, 0 }, // not seen
-  { R_2022b, "r2022b", "AC103-4", "AutoCAD 2022 beta", 0x24, 0x1d },
-  { R_AFTER, "r>2022", NULL, "AutoCAD >2022", 0, 0 },
+  { R_2004, 0x19, 0x68, "r2004", "AC1018", "AutoCAD 2004" },
+  { R_2005, 0x19, 0, "r2005", "AC1019", "AutoCAD 2005" }, // not seen
+  //{ R_2006, 0x19, 0, "r2006", "AC1020", "AutoCAD 2006" }, // not seen
+  //{ R_2007a, 0x1a, 0x32, "r2007a", "AC701a", "AutoCAD 2007 alpha" },
+  //{ R_2007b, 0x1a, 0x32, "r2007b", "AC2100a", "AutoCAD 2007 beta" },
+  { R_2007, 0x1b, 0x32, "r2007", "AC1021", "AutoCAD 2007" },
+  //{ R_2008, 0x1b, 0, "r2008", "AC1022", "AutoCAD 2008" }, // not seen
+  //{ R_2009, 0x1b, 0, "r2009", "AC1023", "AutoCAD 2009" }, // not seen
+  { R_2010b, 0x1c, 0x6d, "r2010b", "AC2400a", "AutoCAD 2010 beta" },
+  { R_2010, 0x1d, 0x6d, "r2010", "AC1024", "AutoCAD 2010" },
+  //{ R_2011, 0x1d, 0, "r2011", "AC1025", "AutoCAD 2011" }, // not seen
+  //{ R_2012, 0x1e, 0, "r2012", "AC1026", "AutoCAD 2012" }, // not seen
+  { R_2013b, 0x1e, 0x7d, "r2013b", "AC2700a", "AutoCAD 2013 beta" },
+  { R_2013, 0x1f, 0x7d, "r2013", "AC1027", "AutoCAD 2013" },
+  //{ R_2014, 0x1f, 0, "r2014", "AC1028", "AutoCAD 2014" }, // not seen
+  //{ R_2015, 0x1f, 0, "r2015", "AC1029", "AutoCAD 2015" }, // not seen
+  //{ R_2016, 0x1f, 0, "r2016", "AC1030", "AutoCAD 2016" }, // not seen
+  //{ R_2017, 0x20, 0, "r2017", "AC1031", "AutoCAD 2017" }, // not seen
+  { R_2018b, 0x20, 0x1d, "r2018b", "AC3200a", "AutoCAD 2018 beta" },
+  { R_2018, 0x21, 0x1d, "r2018", "AC1032", "AutoCAD 2018" },
+  //{ R_2019, 0x22, 0, "r2019", "AC1033", "AutoCAD 2019" }, // not seen
+  //{ R_2020, 0x23, 0, "r2020", "AC1034", "AutoCAD 2020" }, // not seen
+  //{ R_2021, 0x23, 0, "r2021", "AC1035", "AutoCAD 2021" }, // not seen
+  { R_2022b, 0x24, 0x1d, "r2022b", "AC103-4", "AutoCAD 2022 beta" },
+  { R_AFTER, 0, 0, "r>2022", NULL, "AutoCAD >2022" },
 };
 
 const unsigned char *
@@ -228,7 +227,7 @@ dwg_sentinel (const Dwg_Sentinel sentinel_id)
 // R_INVALID is -1, so it has no row in the table, which is indexed by the
 // version.
 static const struct dwg_versions dwg_version_invalid
-    = { R_INVALID, "invalid", "INVALI", "No DWG", 0, 0 };
+    = { R_INVALID, 0, 0, "invalid", "INVALI", "No DWG" };
 
 const struct dwg_versions *
 dwg_version_struct (const Dwg_Version_Type version)
