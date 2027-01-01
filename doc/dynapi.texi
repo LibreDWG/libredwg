@@ -835,6 +835,8 @@ struct _dwg_object_entity*
 B
 @item z_is_zero
 B
+@item invis_flags
+BS,	DXF 70
 @item corner1
 3BD,	DXF 10
 @item corner2
@@ -843,8 +845,6 @@ B
 3BD,	DXF 12
 @item corner4
 3BD,	DXF 13
-@item invis_flags
-BS,	DXF 70
 
 @end vtable
 @end indentedblock
@@ -893,42 +893,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -939,10 +943,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 
 @end vtable
 @end indentedblock
@@ -1140,16 +1140,18 @@ struct _dwg_object_entity*
 3DPOINT,	DXF 10
 @item scale_flag
 BB
+@item has_attribs
+B,	DXF 66
+@item num_cols
+RS,	DXF 70
+@item num_owned
+BL
 @item scale
 3BD_1,	DXF 41
 @item rotation
 BD,	DXF 50
 @item extrusion
 BE,	DXF 210
-@item has_attribs
-B,	DXF 66
-@item num_owned
-BL
 @item block_header
 H,	DXF 2
 @item first_attrib
@@ -1160,8 +1162,6 @@ H
 H*
 @item seqend
 H
-@item num_cols
-RS,	DXF 70
 @item num_rows
 RS,	DXF 71
 @item col_spacing
@@ -5623,6 +5623,16 @@ H,	DXF 330
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -5631,10 +5641,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -5645,16 +5651,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -5673,12 +5673,12 @@ H,	DXF 2
 3BD,	DXF 15
 @item is_partial
 B,	DXF 70
+@item has_leader
+B,	DXF 71
 @item arc_start_param
 BD,	DXF 40
 @item arc_end_param
 BD,	DXF 41
-@item has_leader
-B,	DXF 71
 @item leader1_pt
 3BD,	DXF 16
 @item leader2_pt
@@ -5698,12 +5698,12 @@ B,	DXF 71
 struct _dwg_object_entity*
 @item class_version
 BS,	DXF 90
-@item manager
-H,	DXF 360
-@item revision_guid_data1
-BL,	DXF 90
 @item revision_guid_data2
 BS,	DXF 70
+@item revision_guid_data1
+BL,	DXF 90
+@item manager
+H,	DXF 360
 @item revision_guid_data3
 BS,	DXF 70
 @item revision_guid_data4
@@ -5727,26 +5727,26 @@ BD*,	DXF 40
 struct _dwg_object_entity*
 @item class_version
 BS,	DXF 90
+@item revision_guid_data2
+BS,	DXF 70
 @item num_sources
 BL,	DXF 90
 @item current_source_id
 BL,	DXF 90
-@item projection_provider
-H,	DXF 330
 @item revision_guid_data1
 BL,	DXF 90
-@item revision_guid_data2
-BS,	DXF 70
+@item projection_provider
+H,	DXF 330
 @item revision_guid_data3
 BS,	DXF 70
 @item revision_guid_data4
 RC,	DXF 280
 @item has_transform3d
 B,	DXF 290
-@item transform3d
-BD*,	DXF 40
 @item has_transform
 B,	DXF 290
+@item transform3d
+BD*,	DXF 40
 @item transform
 BD*,	DXF 40
 
@@ -5821,28 +5821,28 @@ RC
 RC,	DXF 280
 @item keep_duplicate_records
 RC
-@item tag
-T,	DXF 2
-@item field_length
-BS,	DXF 73
 @item flags
 RC,	DXF 70
+@item field_length
+BS,	DXF 73
 @item lock_position_flag
 B
-@item style
-H,	DXF 7
 @item mtext_type
 RC,	DXF 71
-@item mtext
-Dwg_AcDbMTextObjectEmbedded
 @item is_really_locked
 B
+@item tag
+T,	DXF 2
+@item style
+H,	DXF 7
+@item mtext
+Dwg_AcDbMTextObjectEmbedded
 @item annotative_data_size
 BS,	DXF 70
-@item annotative_data
-RC*
 @item annotative_flag
 BS
+@item annotative_data
+RC*
 @item annotative_style
 H
 @item prompt
@@ -5892,28 +5892,28 @@ RC
 RC,	DXF 280
 @item keep_duplicate_records
 RC
-@item tag
-T,	DXF 2
-@item field_length
-BS,	DXF 73
 @item flags
 RC,	DXF 70
+@item field_length
+BS,	DXF 73
 @item lock_position_flag
 B,	DXF 280
-@item style
-H,	DXF 7
 @item mtext_type
 RC,	DXF 71
-@item mtext
-Dwg_AcDbMTextObjectEmbedded
 @item is_really_locked
 B
+@item tag
+T,	DXF 2
+@item style
+H,	DXF 7
+@item mtext
+Dwg_AcDbMTextObjectEmbedded
 @item annotative_data_size
 BS,	DXF 70
-@item annotative_data
-RC*
 @item annotative_flag
 BS
+@item annotative_data
+RC*
 @item annotative_style
 H
 
@@ -6009,28 +6009,28 @@ BE,	DXF 210
 struct _dwg_object_entity*
 @item vs_class_version
 BS,	DXF 70
+@item sketch_tag
+BS,	DXF 70
 @item symbol_style_id
 H,	DXF 340
 @item scale
 BD,	DXF 40
 @item owning_view_rep
 H,	DXF 330
-@item sketch_tag
-BS,	DXF 70
 @item class_version
 BS,	DXF 70
 @item model_edge_type
 RC,	DXF 280
 @item boundary_type
 RC,	DXF 280
+@item overridden_properties
+BL,	DXF 90
 @item origin
 3BD,	DXF 10
 @item boundary_size
 2RD,	DXF 10
 @item identifier
 T,	DXF 1
-@item overridden_properties
-BL,	DXF 90
 @item model_edge_origin
 3BD,	DXF 10
 @item detail_view_scale
@@ -6099,6 +6099,16 @@ H,	DXF 340
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6107,10 +6117,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6121,16 +6127,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6162,6 +6162,16 @@ BD,	DXF 50
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6170,10 +6180,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6184,16 +6190,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6227,6 +6227,16 @@ H,	DXF 2
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6235,10 +6245,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6249,16 +6255,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6292,6 +6292,16 @@ H,	DXF 2
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6300,10 +6310,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6314,16 +6320,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6353,6 +6353,16 @@ BD,	DXF 40
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6361,10 +6371,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6375,16 +6381,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6418,6 +6418,16 @@ BD,	DXF 50
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6426,10 +6436,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6440,16 +6446,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6481,6 +6481,16 @@ RC
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -6489,10 +6499,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -6503,16 +6509,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -6648,42 +6648,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -6694,18 +6698,14 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item bindata_size
 BL
-@item bindata
-TF
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
 BS,	DXF 72
+@item bindata
+TF
 @item class_version
 BL
 @item draft_angle
@@ -6726,12 +6726,12 @@ BD*,	DXF 46
 BD*,	DXF 47
 @item is_solid
 B,	DXF 290
+@item align_start
+B,	DXF 292
 @item sweep_alignment_flags
 BS,	DXF 70
 @item path_flags
 BS,	DXF 71
-@item align_start
-B,	DXF 292
 @item bank
 B,	DXF 293
 @item base_point_set
@@ -6797,6 +6797,12 @@ H
 struct _dwg_object_entity*
 @item class_version
 BL,	DXF 90
+@item display_props
+BS,	DXF 70
+@item clipping
+B,	DXF 280
+@item brightness
+RC,	DXF 281
 @item origin
 3BD,	DXF 10
 @item uvec
@@ -6805,30 +6811,34 @@ BL,	DXF 90
 3BD,	DXF 12
 @item image_size
 2RD,	DXF 13
-@item display_props
-BS,	DXF 70
-@item clipping
-B,	DXF 280
-@item brightness
-RC,	DXF 281
 @item contrast
 RC,	DXF 282
 @item fade
 RC,	DXF 283
 @item clip_mode
 B
+@item lod
+RC,	DXF 280
 @item clip_boundary_type
 BS,	DXF 71
+@item geomap_class_version
+BS,	DXF 70
 @item num_clip_verts
 BL,	DXF 91
+@item resolution
+RC,	DXF 280
+@item map_type
+RC,	DXF 280
+@item geoimage_brightness
+RC,	DXF 280
+@item geoimage_contrast
+RC,	DXF 280
 @item clip_verts
 2RD*,	DXF 14
 @item imagedef
 H,	DXF 340
 @item imagedefreactor
 H,	DXF 360
-@item geomap_class_version
-BS,	DXF 70
 @item viewport
 H,	DXF 330
 @item image_bottom_left_pt
@@ -6839,24 +6849,16 @@ H,	DXF 330
 BD,	DXF 40
 @item image_height
 BD,	DXF 40
-@item lod
-RC,	DXF 280
-@item resolution
-RC,	DXF 280
-@item map_type
-RC,	DXF 280
 @item u_pixel
 3BD,	DXF 10
 @item v_pixel
 3BD,	DXF 10
-@item geoimage_brightness
-RC,	DXF 280
-@item geoimage_contrast
-RC,	DXF 280
 @item geoimage_fade
 RC,	DXF 280
 @item is_out_of_date
 B,	DXF 290
+@item geomap_clip_boundary_type
+BS,	DXF 71
 @item image_pixel_width
 BL,	DXF 90
 @item image_pixel_height
@@ -6867,18 +6869,16 @@ BL
 TF,	DXF 310
 @item num_vertices
 BL
-@item vertices
-3BD*
 @item num_attribution_strings
 BL,	DXF 90
+@item vertices
+3BD*
 @item attribution_strings
 T*,	DXF 1
 @item attribution_color
 CMC,	DXF 63
 @item attribution_text_size
 BD,	DXF 40
-@item geomap_clip_boundary_type
-BS,	DXF 71
 @item num_geomap_clip_verts
 BL,	DXF 91
 @item geomap_clip_verts
@@ -6900,6 +6900,12 @@ H
 struct _dwg_object_entity*
 @item class_version
 BL,	DXF 90
+@item mtext_visible
+B,	DXF 290
+@item text_alignment
+RC,	DXF 280
+@item enable_frame_text
+B,	DXF 290
 @item position
 3BD,	DXF 10
 @item radius
@@ -6908,12 +6914,6 @@ BD,	DXF 40
 T,	DXF 1
 @item landing_gap
 BD,	DXF 40
-@item mtext_visible
-B,	DXF 290
-@item text_alignment
-RC,	DXF 280
-@item enable_frame_text
-B,	DXF 290
 @item mtext
 Dwg_AcDbMTextObjectEmbedded
 
@@ -6939,10 +6939,10 @@ BD,	DXF 460
 BD,	DXF 461
 @item single_color_gradient
 BL,	DXF 452
-@item gradient_tint
-BD,	DXF 462
 @item num_colors
 BL,	DXF 453
+@item gradient_tint
+BD,	DXF 462
 @item colors
 Dwg_HATCH_Color*
 @item gradient_name
@@ -6957,26 +6957,26 @@ T,	DXF 2
 B,	DXF 70
 @item is_associative
 B,	DXF 71
+@item style
+BS,	DXF 75
 @item num_paths
 BL,	DXF 91
 @item paths
 Dwg_HATCH_Path*
-@item style
-BS,	DXF 75
 @item pattern_type
 BS,	DXF 76
+@item double_flag
+B,	DXF 77
+@item has_derived
+B
+@item num_deflines
+BS,	DXF 78
 @item angle
 BD,	DXF 52
 @item scale_spacing
 BD,	DXF 41
-@item double_flag
-B,	DXF 77
-@item num_deflines
-BS,	DXF 78
 @item deflines
 Dwg_HATCH_DefLine*
-@item has_derived
-B
 @item pixel_size
 BD,	DXF 47
 @item num_seeds
@@ -7002,6 +7002,10 @@ BS,	DXF 70
 BS
 @item degree
 BS,	DXF 71
+@item rational
+B
+@item closed_b
+B
 @item splineflags
 BL
 @item knotparam
@@ -7012,34 +7016,34 @@ BD,	DXF 44
 3BD,	DXF 12
 @item end_tan_vec
 3BD,	DXF 13
-@item rational
-B
-@item closed_b
-B
 @item periodic
 B
 @item weighted
 B
+@item num_fit_pts
+BS,	DXF 74
+@item num_knots
+BL,	DXF 72
 @item knot_tol
 BD,	DXF 42
 @item ctrl_tol
 BD,	DXF 43
-@item num_fit_pts
-BS,	DXF 74
 @item fit_pts
 3DPOINT*,	DXF 11
-@item num_knots
-BL,	DXF 72
 @item knots
 BD*,	DXF 40
 @item num_ctrl_pts
 BL,	DXF 73
-@item ctrl_pts
-Dwg_SPLINE_control_point*
 @item major_version
 BL,	DXF 90
+@item ctrl_pts
+Dwg_SPLINE_control_point*
 @item maint_version
 BL,	DXF 91
+@item handedness
+B,	DXF 290
+@item constraint_type
+RC,	DXF 280
 @item axis_base_pt
 3BD,	DXF 10
 @item start_pt
@@ -7052,10 +7056,6 @@ BD,	DXF 40
 BD,	DXF 41
 @item turn_height
 BD,	DXF 42
-@item handedness
-B,	DXF 290
-@item constraint_type
-RC,	DXF 280
 
 @end vtable
 @end indentedblock
@@ -7143,6 +7143,16 @@ Dwg_Entity_Sections
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -7151,10 +7161,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -7165,16 +7171,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
@@ -7225,12 +7225,24 @@ BS,	DXF 93
 struct _dwg_object_entity*
 @item unknown_bit_1
 B
+@item hookline_dir
+B,	DXF 74
 @item path_type
 BS,	DXF 72
 @item annot_type
 BS,	DXF 73
+@item hookline_on
+B,	DXF 75
+@item arrowhead_on
+B,	DXF 71
 @item num_points
 BL,	DXF 76
+@item arrowhead_type
+BS
+@item unknown_bit_2
+B
+@item unknown_bit_3
+B
 @item points
 3DPOINT*,	DXF 10
 @item origin
@@ -7249,20 +7261,8 @@ BD
 BD,	DXF 40
 @item box_width
 BD,	DXF 41
-@item hookline_dir
-B,	DXF 74
-@item hookline_on
-B,	DXF 75
-@item arrowhead_on
-B,	DXF 71
-@item arrowhead_type
-BS
 @item dimasz
 BD
-@item unknown_bit_2
-B
-@item unknown_bit_3
-B
 @item unknown_short_1
 BS
 @item byblock_color
@@ -7290,26 +7290,28 @@ H,	DXF 3
 struct _dwg_object_entity*
 @item class_version
 BL,	DXF 90
-@item name
-T,	DXF 1
 @item type
 BL,	DXF 70
+@item name
+T,	DXF 1
 @item status
 B,	DXF 290
-@item light_color
-CMC,	DXF 63
 @item plot_glyph
 B,	DXF 291
+@item use_attenuation_limits
+B,	DXF 292
+@item cast_shadows
+B,	DXF 293
+@item attenuation_type
+BL,	DXF 72
+@item light_color
+CMC,	DXF 63
 @item intensity
 BD,	DXF 40
 @item position
 3BD,	DXF 10
 @item target
 3BD,	DXF 11
-@item attenuation_type
-BL,	DXF 72
-@item use_attenuation_limits
-B,	DXF 292
 @item attenuation_start_limit
 BD,	DXF 41
 @item attenuation_end_limit
@@ -7318,8 +7320,6 @@ BD,	DXF 42
 BD,	DXF 50
 @item falloff_angle
 BD,	DXF 51
-@item cast_shadows
-B,	DXF 293
 @item shadow_type
 BL,	DXF 73
 @item shadow_map_size
@@ -7332,38 +7332,40 @@ B
 B,	DXF 1
 @item has_webfile
 B,	DXF 290
-@item webfile
-T,	DXF 300
 @item physical_intensity_method
 BS,	DXF 70
+@item lamp_color_type
+BS,	DXF 71
+@item lamp_color_preset
+BS,	DXF 72
+@item webfile
+T,	DXF 300
 @item physical_intensity
 BD,	DXF 40
 @item illuminance_dist
 BD,	DXF 41
-@item lamp_color_type
-BS,	DXF 71
 @item lamp_color_temp
 BD,	DXF 42
-@item lamp_color_preset
-BS,	DXF 72
 @item lamp_color_rgb
 BL
-@item web_rotation
-3BD_1,	DXF 43
 @item extlight_shape
 BS,	DXF 73
+@item webfile_type
+BS,	DXF 74
+@item web_rotation
+3BD_1,	DXF 43
 @item extlight_length
 BD,	DXF 46
 @item extlight_width
 BD,	DXF 47
 @item extlight_radius
 BD,	DXF 48
-@item webfile_type
-BS,	DXF 74
 @item web_symetry
 BS,	DXF 75
 @item has_target_grip
 BS,	DXF 76
+@item glyph_display_type
+BS,	DXF 77
 @item web_flux
 BD,	DXF 49
 @item web_angle1
@@ -7376,8 +7378,6 @@ BD,	DXF 52
 BD,	DXF 53
 @item web_angle5
 BD,	DXF 54
-@item glyph_display_type
-BS,	DXF 77
 
 @end vtable
 @end indentedblock
@@ -7477,42 +7477,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -7523,30 +7527,18 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
 BS,	DXF 72
-@item loft_entity_transmatrix
-BD*,	DXF 40
 @item num_cross_sections
 BS
 @item num_guide_curves
 BS
+@item loft_entity_transmatrix
+BD*,	DXF 40
 @item has_path_entity
 B
-@item start_draft_angle
-BD,	DXF 41
-@item end_draft_angle
-BD,	DXF 42
-@item start_draft_magnitude
-BD,	DXF 43
-@item end_draft_magnitude
-BD,	DXF 44
 @item arc_length_parameterization
 B,	DXF 290
 @item no_twist
@@ -7561,6 +7553,14 @@ B,	DXF 294
 B,	DXF 295
 @item ruled_surface
 B,	DXF 296
+@item start_draft_angle
+BD,	DXF 41
+@item end_draft_angle
+BD,	DXF 42
+@item start_draft_magnitude
+BD,	DXF 43
+@item end_draft_magnitude
+BD,	DXF 44
 @item virtual_guide
 B,	DXF 297
 @item plane_normal_lofting_type
@@ -7584,6 +7584,8 @@ Dwg_LOFTEDSURFACE_Profile*
 struct _dwg_object_entity*
 @item flag
 BS,	DXF 70
+@item num_points
+BL,	DXF 90
 @item const_width
 BD,	DXF 43
 @item elevation
@@ -7592,16 +7594,14 @@ BD,	DXF 38
 BD,	DXF 39
 @item extrusion
 BE,	DXF 210
-@item num_points
-BL,	DXF 90
 @item points
 2RD*,	DXF 10
 @item num_bulges
 BL
-@item bulges
-BD*,	DXF 42
 @item num_vertexids
 BL
+@item bulges
+BD*,	DXF 42
 @item vertexids
 BL*,	DXF 91
 @item num_widths
@@ -7631,18 +7631,18 @@ BL,	DXF 91
 3DPOINT*
 @item num_vertex
 BL,	DXF 92
-@item vertex
-3DPOINT*,	DXF 10
 @item num_faces
 BL,	DXF 93
+@item vertex
+3DPOINT*,	DXF 10
 @item faces
 BL*,	DXF 90
 @item num_edges
 BL,	DXF 94
-@item edges
-Dwg_MESH_edge*
 @item num_crease
 BL,	DXF 95
+@item edges
+Dwg_MESH_edge*
 @item crease
 BD*,	DXF 140
 @item num_subent_overrides
@@ -7666,18 +7666,18 @@ struct _dwg_object_entity*
 3DPOINT,	DXF 10
 @item scale_flag
 BB
+@item has_attribs
+B,	DXF 66
+@item num_cols
+BS,	DXF 70
+@item num_owned
+BL
 @item scale
 3BD_1,	DXF 41
 @item rotation
 BD,	DXF 50
 @item extrusion
 BE,	DXF 210
-@item has_attribs
-B,	DXF 66
-@item num_owned
-BL
-@item num_cols
-BS,	DXF 70
 @item num_rows
 BS,	DXF 71
 @item col_spacing
@@ -7711,16 +7711,16 @@ struct _dwg_object_entity*
 BD,	DXF 40
 @item justification
 RC,	DXF 70
+@item num_lines
+RC,	DXF 73
+@item flags
+BS,	DXF 71
+@item num_verts
+BS,	DXF 72
 @item base_point
 3BD,	DXF 10
 @item extrusion
 BE,	DXF 210
-@item flags
-BS,	DXF 71
-@item num_lines
-RC,	DXF 73
-@item num_verts
-BS,	DXF 72
 @item verts
 Dwg_MLINE_vertex*
 @item mlinestyle
@@ -7748,46 +7748,46 @@ BD
 BD
 @item single_color_gradient
 BL
-@item gradient_tint
-BD
 @item num_colors
 BL
+@item gradient_tint
+BD
 @item colors
 Dwg_HATCH_Color*
 @item gradient_name
 T
 @item class_version
 BS,	DXF 70
+@item is_solid_fill
+B,	DXF 71
+@item double_flag
+B,	DXF 77
+@item num_loops
+BL,	DXF 91
 @item elevation
 BD,	DXF 30
 @item extrusion
 BE,	DXF 210
 @item name
 T,	DXF 2
-@item is_solid_fill
-B,	DXF 71
-@item num_loops
-BL,	DXF 91
 @item loops
 Dwg_MPOLYGON_Loop*
 @item pattern_type
 BS,	DXF 76
+@item num_deflines
+BS,	DXF 78
+@item num_degenerate_loops
+BL,	DXF 99
 @item angle
 BD,	DXF 52
 @item scale_spacing
 BD,	DXF 41
-@item double_flag
-B,	DXF 77
-@item num_deflines
-BS,	DXF 78
 @item deflines
 Dwg_HATCH_DefLine*
 @item pattern_color
 CMC,	DXF 63
 @item offset_vector
 2RD,	DXF 11
-@item num_degenerate_loops
-BL,	DXF 99
 @item degenerate_loops
 Dwg_MPOLYGON_Loop*
 
@@ -7819,6 +7819,12 @@ BD,	DXF 40
 BS,	DXF 71
 @item flow_dir
 BS,	DXF 72
+@item linespace_style
+BS,	DXF 73
+@item unknown_b0
+B
+@item is_not_annotative
+B
 @item extents_width
 BD,	DXF 42
 @item extents_height
@@ -7827,42 +7833,36 @@ BD,	DXF 43
 T,	DXF 1
 @item style
 H,	DXF 7
-@item linespace_style
-BS,	DXF 73
 @item linespace_factor
 BD,	DXF 44
-@item unknown_b0
-B
 @item bg_fill_flag
 BL,	DXF 90
+@item bg_fill_trans
+BL,	DXF 441
 @item bg_fill_scale
 BD,	DXF 45
 @item bg_fill_color
 CMC,	DXF 63
-@item bg_fill_trans
-BL,	DXF 441
-@item is_not_annotative
-B
 @item class_version
 BS
 @item default_flag
 B,	DXF 70
-@item appid
-H
+@item auto_height
+B,	DXF 73
 @item ignore_attachment
 BL
+@item appid
+H
 @item column_type
 BS,	DXF 71
+@item flow_reversed
+B,	DXF 74
 @item numfragments
 BL,	DXF 72
 @item column_width
 BD,	DXF 44
 @item gutter
 BD,	DXF 45
-@item auto_height
-B,	DXF 73
-@item flow_reversed
-B,	DXF 74
 @item num_column_heights
 BL,	DXF 72
 @item column_heights
@@ -7882,14 +7882,14 @@ BD*,	DXF 46
 struct _dwg_object_entity*
 @item class_version
 BS,	DXF 270
+@item type
+BS,	DXF 170
+@item flags
+BL,	DXF 90
 @item ctx
 Dwg_MLEADER_AnnotContext
 @item mleaderstyle
 H,	DXF 340
-@item flags
-BL,	DXF 90
-@item type
-BS,	DXF 170
 @item line_color
 CMC,	DXF 91
 @item line_ltype
@@ -7900,14 +7900,14 @@ BLd,	DXF 171
 B,	DXF 290
 @item has_dogleg
 B,	DXF 291
+@item style_content
+BS,	DXF 172
 @item landing_dist
 BD,	DXF 41
 @item arrow_handle
 H,	DXF 342
 @item arrow_size
 BD,	DXF 42
-@item style_content
-BS,	DXF 172
 @item text_style
 H,	DXF 343
 @item text_left
@@ -7922,6 +7922,12 @@ BS,	DXF 175
 CMC,	DXF 92
 @item has_text_frame
 B,	DXF 292
+@item is_annotative
+B,	DXF 293
+@item style_attachment
+BS,	DXF 176
+@item num_arrowheads
+BL
 @item block_style
 H,	DXF 344
 @item block_color
@@ -7930,34 +7936,28 @@ CMC,	DXF 93
 3BD,	DXF 10
 @item block_rotation
 BD,	DXF 43
-@item style_attachment
-BS,	DXF 176
-@item is_annotative
-B,	DXF 293
-@item num_arrowheads
-BL
 @item arrowheads
 Dwg_LEADER_ArrowHead*
 @item num_blocklabels
 BL
-@item blocklabels
-Dwg_LEADER_BlockLabel*
 @item is_neg_textdir
 B,	DXF 294
+@item is_text_extended
+B,	DXF 295
 @item ipe_alignment
 BS,	DXF 178
+@item blocklabels
+Dwg_LEADER_BlockLabel*
 @item justification
 BS,	DXF 179
-@item scale_factor
-BD,	DXF 45
 @item attach_dir
 BS,	DXF 271
 @item attach_top
 BS,	DXF 273
 @item attach_bottom
 BS,	DXF 272
-@item is_text_extended
-B,	DXF 295
+@item scale_factor
+BD,	DXF 45
 
 @end vtable
 @end indentedblock
@@ -8006,42 +8006,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -8052,10 +8056,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
@@ -8181,42 +8181,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -8227,10 +8231,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
@@ -8275,12 +8275,16 @@ BD,	DXF 50
 struct _dwg_object_entity*
 @item class_version
 BS,	DXF 70
+@item show_intensity
+B,	DXF 290
+@item show_clipping
+B,	DXF 291
+@item num_source_files
+BL,	DXF 90
 @item origin
 3BD,	DXF 10
 @item saved_filename
 T,	DXF 1
-@item num_source_files
-BL,	DXF 90
 @item source_files
 T*,	DXF 2
 @item extents_min
@@ -8303,16 +8307,12 @@ T,	DXF 3
 H,	DXF 340
 @item reactor
 H,	DXF 360
-@item show_intensity
-B,	DXF 290
 @item intensity_scheme
 BS,	DXF 71
-@item intensity_style
-Dwg_POINTCLOUD_IntensityStyle
-@item show_clipping
-B,	DXF 291
 @item num_clippings
 BL,	DXF 93
+@item intensity_style
+Dwg_POINTCLOUD_IntensityStyle
 @item clippings
 Dwg_POINTCLOUD_Clippings*
 
@@ -8330,6 +8330,14 @@ Dwg_POINTCLOUD_Clippings*
 struct _dwg_object_entity*
 @item class_version
 BS,	DXF 70
+@item is_locked
+B,	DXF 290
+@item geolocate
+B,	DXF 291
+@item stylization_type
+BS,	DXF 71
+@item intensity_out_of_range_behavior
+BS,	DXF 71
 @item extents_min
 3BD,	DXF 10
 @item extents_max
@@ -8342,20 +8350,14 @@ BS,	DXF 70
 3BD,	DXF 211
 @item ucs_z_dir
 3BD,	DXF 212
-@item is_locked
-B,	DXF 290
 @item pointclouddefex
 H,	DXF 340
 @item reactor
 H,	DXF 360
 @item name
 T,	DXF 1
-@item geolocate
-B,	DXF 291
 @item geo_coordsys_id
 T,	DXF 1
-@item stylization_type
-BS,	DXF 71
 @item intensity_colorscheme
 T,	DXF 1
 @item cur_colorscheme
@@ -8370,8 +8372,6 @@ BD,	DXF 41
 BL,	DXF 90
 @item intensity_max
 BL,	DXF 91
-@item intensity_out_of_range_behavior
-BS,	DXF 71
 @item elevation_out_of_range_behavior
 BS,	DXF 72
 @item elevation_apply_to_fixed_range
@@ -8384,10 +8384,10 @@ B,	DXF 294
 B,	DXF 295
 @item num_invisible_scans
 BL,	DXF 93
-@item invisible_scans
-T*,	DXF 1
 @item num_invisible_regions
 BL,	DXF 93
+@item invisible_scans
+T*,	DXF 1
 @item invisible_regions
 BL*,	DXF 93
 @item num_croppings
@@ -8455,6 +8455,8 @@ H
 BS,	DXF 70
 @item curve_type
 BS,	DXF 75
+@item extra_r11_size
+BL
 @item start_width
 BD,	DXF 40
 @item end_width
@@ -8465,8 +8467,6 @@ BT,	DXF 39
 BD
 @item extrusion
 BE,	DXF 210
-@item extra_r11_size
-BL
 @item extra_r11_text
 TV
 @item num_m_verts
@@ -8500,12 +8500,12 @@ H*
 H
 @item curve_type
 RC,	DXF 75
+@item flag
+RC,	DXF 70
 @item start_width
 BD,	DXF 40
 @item end_width
 BD,	DXF 41
-@item flag
-RC,	DXF 70
 @item extrusion
 BE,	DXF 210
 
@@ -8605,16 +8605,16 @@ BL,	DXF 95
 B,	DXF 70
 @item proxy_graphics_size
 BL,	DXF 92
-@item proxy_graphics
-TF,	DXF 310
 @item data_numbits
 BL,	DXF 93
+@item proxy_graphics
+TF,	DXF 310
 @item data_size
+BL
+@item num_objids
 BL
 @item data
 TF,	DXF 310
-@item num_objids
-BL
 @item objids
 H*
 
@@ -8682,42 +8682,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -8728,10 +8732,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
@@ -8740,6 +8740,10 @@ BS,	DXF 72
 BL
 @item bindata_size
 BL
+@item solid
+B,	DXF 290
+@item close_to_axis
+B,	DXF 291
 @item bindata
 TF
 @item axis_point
@@ -8760,10 +8764,6 @@ BD,	DXF 44
 BD,	DXF 45
 @item twist_angle
 BD,	DXF 46
-@item solid
-B,	DXF 290
-@item close_to_axis
-B,	DXF 291
 
 @end vtable
 @end indentedblock
@@ -8838,14 +8838,14 @@ H,	DXF 7
 struct _dwg_object_entity*
 @item vs_class_version
 BS,	DXF 70
+@item sketch_tag
+BS,	DXF 70
 @item symbol_style_id
 H,	DXF 340
 @item scale
 BD,	DXF 40
 @item owning_view_rep
 H,	DXF 330
-@item sketch_tag
-BS,	DXF 70
 @item class_version
 BS,	DXF 70
 @item flags
@@ -8883,10 +8883,10 @@ BD,	DXF 40
 BD,	DXF 41
 @item indicator_alpha
 BS,	DXF 70
-@item indicator_color
-CMC,	DXF 62
 @item num_verts
 BL,	DXF 92
+@item indicator_color
+CMC,	DXF 62
 @item verts
 3BD*,	DXF 11
 @item num_blverts
@@ -8987,6 +8987,10 @@ RS
 BS
 @item degree
 BS,	DXF 71
+@item closed_b
+B
+@item periodic
+B
 @item splineflags
 BL
 @item knotparam
@@ -8997,24 +9001,20 @@ BD,	DXF 44
 3BD,	DXF 12
 @item end_tan_vec
 3BD,	DXF 13
-@item closed_b
-B
-@item periodic
-B
 @item rational
 B
 @item weighted
 B
+@item num_fit_pts
+BS,	DXF 74
+@item num_knots
+BL,	DXF 72
 @item knot_tol
 BD,	DXF 42
 @item ctrl_tol
 BD,	DXF 43
-@item num_fit_pts
-BS,	DXF 74
 @item fit_pts
 3DPOINT*,	DXF 11
-@item num_knots
-BL,	DXF 72
 @item knots
 BD*,	DXF 40
 @item num_ctrl_pts
@@ -9063,42 +9063,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -9109,10 +9113,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
@@ -9144,42 +9144,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-RC*
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+RC*
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -9190,10 +9194,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item u_isolines
 BS,	DXF 71
 @item v_isolines
@@ -9202,10 +9202,10 @@ BS,	DXF 72
 BL,	DXF 90
 @item sweepdata_size
 BL,	DXF 90
-@item sweepdata
-TF
 @item path_entity_id
 BL,	DXF 91
+@item sweepdata
+TF
 @item pathdata_size
 BL,	DXF 90
 @item pathdata
@@ -9232,12 +9232,12 @@ BD*,	DXF 46
 BD*,	DXF 47
 @item is_solid
 B,	DXF 290
+@item align_start
+B,	DXF 292
 @item sweep_alignment_flags
 BS,	DXF 70
 @item path_flags
 BS,	DXF 71
-@item align_start
-B,	DXF 292
 @item bank
 B,	DXF 293
 @item base_point_set
@@ -9275,36 +9275,42 @@ Dwg_FormattedTableData
 H,	DXF 342
 @item unknown_rc
 RC
-@item unknown_h
-H
-@item unknown_bl
-BL
 @item unknown_b
 B
+@item scale_flag
+BB
+@item has_attribs
+B,	DXF 66
+@item unknown_bl
+BL
+@item unknown_h
+H
 @item unknown_bl1
+BL
+@item num_owned
 BL
 @item ins_pt
 3BD,	DXF 10
 @item scale
 3BD_1,	DXF 41
-@item scale_flag
-BB
 @item rotation
 BD,	DXF 50
 @item extrusion
 BE,	DXF 210
-@item has_attribs
-B,	DXF 66
-@item num_owned
-BL
 @item flag_for_table_value
 BS,	DXF 90
-@item horiz_direction
-3BD,	DXF 11
+@item has_table_overrides
+B
+@item title_suppressed
+B,	DXF 280
 @item num_cols
 BL,	DXF 92
+@item horiz_direction
+3BD,	DXF 11
 @item num_rows
 BL,	DXF 91
+@item table_flag_override
+BL,	DXF 93
 @item num_cells
 unsigned long
 @item col_widths
@@ -9313,16 +9319,18 @@ BD*,	DXF 142
 BD*,	DXF 141
 @item cells
 Dwg_TABLE_Cell*
-@item has_table_overrides
-B
-@item table_flag_override
-BL,	DXF 93
-@item title_suppressed
-B,	DXF 280
 @item header_suppressed
 B,	DXF 281
+@item title_row_fill_none
+B,	DXF 283
 @item flow_direction
 BS,	DXF 70
+@item header_row_fill_none
+B,	DXF 283
+@item data_row_fill_none
+B,	DXF 283
+@item title_row_alignment
+BS,	DXF 170
 @item horiz_cell_margin
 BD,	DXF 40
 @item vert_cell_margin
@@ -9333,24 +9341,22 @@ CMC,	DXF 64
 CMC,	DXF 64
 @item data_row_color
 CMC,	DXF 64
-@item title_row_fill_none
-B,	DXF 283
-@item header_row_fill_none
-B,	DXF 283
-@item data_row_fill_none
-B,	DXF 283
 @item title_row_fill_color
 CMC,	DXF 63
 @item header_row_fill_color
 CMC,	DXF 63
 @item data_row_fill_color
 CMC,	DXF 63
-@item title_row_alignment
-BS,	DXF 170
 @item header_row_alignment
 BS,	DXF 170
 @item data_row_alignment
 BS,	DXF 170
+@item has_border_color_overrides
+B
+@item has_border_lineweight_overrides
+B
+@item title_horiz_top_linewt
+BS
 @item title_text_style
 H,	DXF 343
 @item header_text_style
@@ -9363,10 +9369,10 @@ BD,	DXF 140
 BD,	DXF 140
 @item data_row_height
 BD,	DXF 140
-@item has_border_color_overrides
-B
 @item border_color_overrides_flag
 BL,	DXF 94
+@item border_lineweight_overrides_flag
+BL,	DXF 95
 @item title_horiz_top_color
 CMC,	DXF 64
 @item title_horiz_ins_color
@@ -9403,12 +9409,6 @@ CMC,	DXF 63
 CMC,	DXF 68
 @item data_vert_right_color
 CMC,	DXF 69
-@item has_border_lineweight_overrides
-B
-@item border_lineweight_overrides_flag
-BL,	DXF 95
-@item title_horiz_top_linewt
-BS
 @item title_horiz_ins_linewt
 BS
 @item title_horiz_bottom_linewt
@@ -9483,6 +9483,8 @@ BS
 BS
 @item data_vert_right_visibility
 BS
+@item unknown_bs
+BS
 @item block_header
 H,	DXF 343
 @item first_attrib
@@ -9499,8 +9501,6 @@ H
 H
 @item data_row_style_override
 H
-@item unknown_bs
-BS
 @item hor_dir
 3BD,	DXF 11
 @item has_break_data
@@ -9509,10 +9509,10 @@ BL
 BL
 @item break_flow_direction
 BL
-@item break_spacing
-BD
 @item break_unknown1
 BL
+@item break_spacing
+BD
 @item break_unknown2
 BL
 @item num_break_heights
@@ -9538,6 +9538,12 @@ Dwg_TABLE_BreakRow*
 struct _dwg_object_entity*
 @item dataflags
 RC
+@item generation
+BS,	DXF 71
+@item horiz_alignment
+BS,	DXF 72
+@item vert_alignment
+BS,	DXF 73
 @item elevation
 RD,	DXF 30
 @item ins_pt
@@ -9558,12 +9564,6 @@ RD,	DXF 40
 RD,	DXF 41
 @item text_value
 T,	DXF 1
-@item generation
-BS,	DXF 71
-@item horiz_alignment
-BS,	DXF 72
-@item vert_alignment
-BS,	DXF 73
 @item style
 H,	DXF 7
 
@@ -9650,14 +9650,14 @@ struct _dwg_object_entity*
 struct _dwg_object_entity*
 @item flag
 RC,	DXF 70
+@item id
+BL,	DXF 91
 @item point
 3BD,	DXF 10
 @item start_width
 BD,	DXF 40
 @item end_width
 BD,	DXF 41
-@item id
-BL,	DXF 91
 @item bulge
 BD,	DXF 42
 @item tangent_dir
@@ -9739,6 +9739,10 @@ BD,	DXF 41
 RS,	DXF 68
 @item id
 RS,	DXF 69
+@item circle_zoom
+BS,	DXF 72
+@item grid_major
+BS,	DXF 61
 @item view_target
 3BD,	DXF 17
 @item VIEWDIR
@@ -9763,10 +9767,6 @@ BD,	DXF 50
 2RD,	DXF 14
 @item GRIDUNIT
 2RD,	DXF 15
-@item circle_zoom
-BS,	DXF 72
-@item grid_major
-BS,	DXF 61
 @item num_frozen_layers
 BL
 @item status_flag
@@ -9779,6 +9779,12 @@ RC,	DXF 281
 B,	DXF 74
 @item UCSVP
 B,	DXF 71
+@item use_default_lights
+B,	DXF 292
+@item UCSORTHOVIEW
+BS,	DXF 79
+@item shadeplot_mode
+BS,	DXF 170
 @item ucsorg
 3BD,	DXF 110
 @item ucsxdir
@@ -9787,12 +9793,6 @@ B,	DXF 71
 3BD,	DXF 112
 @item ucs_elevation
 BD,	DXF 146
-@item UCSORTHOVIEW
-BS,	DXF 79
-@item shadeplot_mode
-BS,	DXF 170
-@item use_default_lights
-B,	DXF 292
 @item default_lighting_type
 RC,	DXF 282
 @item brightness
@@ -13605,42 +13605,46 @@ BL*
 char **,	DXF 1
 @item sab_size
 BL
-@item acis_data
-TF,	DXF 310
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+TF,	DXF 310
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC,	DXF 2
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -13651,10 +13655,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H,	DXF 350
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item evalexpr
 Dwg_EvalExpr
 @item history_node
@@ -27414,42 +27414,46 @@ BL*
 char **
 @item sab_size
 BL,	DXF 160
-@item acis_data
-TF,	DXF 310
 @item wireframe_data_present
 B
 @item point_present
 B
+@item isoline_present
+B
+@item _dxf_sab_converted
+B
+@item acis_data
+TF,	DXF 310
 @item point
 3BD
 @item isolines
 BL
-@item isoline_present
-B
 @item num_wires
 BL
 @item wires
 Dwg_3DSOLID_wire*
 @item num_silhouettes
 BL
-@item silhouettes
-Dwg_3DSOLID_silhouette*
-@item _dxf_sab_converted
-B
 @item acis_empty2
 B
+@item has_revision_guid
+B
+@item revision_minor1
+BS
+@item silhouettes
+Dwg_3DSOLID_silhouette*
 @item extra_acis_data
 struct _dwg_entity_3DSOLID*
 @item num_materials
+BL
+@item revision_major
 BL
 @item materials
 Dwg_3DSOLID_material*
 @item revision_guid
 RC
-@item revision_major
-BL
-@item revision_minor1
-BS
+@item acis_empty_bit
+B
 @item revision_minor2
 BS
 @item revision_bytes
@@ -27460,10 +27464,6 @@ BL
 Dwg_3DSOLID_visualstyle*
 @item history_id
 H
-@item has_revision_guid
-B
-@item acis_empty_bit
-B
 @item is_r2013
 BS,	DXF 90
 @item aap_version
@@ -85756,24 +85756,22 @@ Dwg_AcDbWireCurveResImpl
 
 @item entmode
 BB
-@item num_reactors
-BL
 @item has_ds_data
 B
-@item color
-CMC
 @item is_xdic_missing
 B
 @item nolinks
 B
+@item num_reactors
+BL
+@item color
+CMC
 @item unknown_b1
 B
-@item unknown_bs
-BS
-@item ltype_scale
-BD
 @item ltype_flags
 BB
+@item unknown_bs
+BS
 @item plotstyle_flags
 BB
 @item material_flags
@@ -85782,6 +85780,8 @@ BB
 RC
 @item has_full_visualstyle
 B
+@item ltype_scale
+BD
 @item has_face_visualstyle
 B
 @item has_edge_visualstyle
@@ -85790,6 +85790,10 @@ B
 BS
 @item linewt
 RC
+@item unknown_b0
+B
+@item attachment
+BS
 @item layer
 H
 @item ins_pt
@@ -85804,10 +85808,12 @@ BD
 BD
 @item text_height
 BD
-@item attachment
-BS
 @item flow_dir
 BS
+@item linespace_style
+BS
+@item bg_fill_flag
+BL
 @item extents_width
 BD
 @item extents_height
@@ -85816,14 +85822,8 @@ BD
 T
 @item style
 H
-@item linespace_style
-BS
 @item linespace_factor
 BD
-@item unknown_b0
-B
-@item bg_fill_flag
-BL
 @item bg_fill_scale
 BD
 @item bg_fill_color
@@ -85832,28 +85832,28 @@ CMC
 BL
 @item is_not_annotative
 B
-@item class_version
-BS
 @item default_flag
 B
+@item class_version
+BS
 @item appid
 H
 @item ignore_attachment
 BL
 @item column_type
 BS
+@item auto_height
+B
+@item flow_reversed
+B
 @item numfragments
+BL
+@item num_column_heights
 BL
 @item column_width
 BD
 @item gutter
 BD
-@item auto_height
-B
-@item flow_reversed
-B
-@item num_column_heights
-BL
 @item column_heights
 BD*
 
@@ -97110,6 +97110,16 @@ H*,	DXF 332
 struct _dwg_object_entity*
 @item class_version
 RC,	DXF 280
+@item flag
+RC,	DXF 70
+@item flag1
+RC
+@item unknown
+B,	DXF 73
+@item attachment
+BS,	DXF 71
+@item lspace_style
+BS,	DXF 72
 @item extrusion
 BE,	DXF 210
 @item def_pt
@@ -97118,10 +97128,6 @@ BE,	DXF 210
 2RD,	DXF 11
 @item elevation
 BD,	DXF 31
-@item flag
-RC,	DXF 70
-@item flag1
-RC
 @item user_text
 T,	DXF 1
 @item text_rotation
@@ -97132,16 +97138,10 @@ BD,	DXF 51
 3BD_1
 @item ins_rotation
 BD,	DXF 54
-@item attachment
-BS,	DXF 71
-@item lspace_style
-BS,	DXF 72
 @item lspace_factor
 BD,	DXF 41
 @item act_measurement
 BD,	DXF 42
-@item unknown
-B,	DXF 73
 @item flip_arrow1
 B,	DXF 74
 @item flip_arrow2
