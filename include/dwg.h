@@ -11972,7 +11972,9 @@ enum {
  */
 typedef struct _dwg_object_entity
 {
+  /* The first 5 fields must be the same as in _dwg_object_object */
   BITCODE_BL objid; /*!< link to the parent */
+  BITCODE_BL num_eed;
   union
   {
     Dwg_Entity_UNUSED *UNUSED;
@@ -12397,31 +12399,30 @@ typedef struct _dwg_object_entity
   } tio;
 
   struct _dwg_struct *dwg;
-  BITCODE_BL num_eed;
   Dwg_Eed *eed; /* see also Dwg_Resbuf* xdata */
 
   /* Common Entity Data */
   BITCODE_B   preview_exists;
   BITCODE_B   preview_is_proxy; /* calculated */
-  BITCODE_BLL preview_size;     /*!< DXF 160 for bitmaps, DXF 92 for PROXY vector data.
-                                  e.g. INSERT, MULTILEADER */
-  BITCODE_TF preview;           /*!< DXF 310 */
   BITCODE_BB entmode;           /*!< has no owner handle:
                                   0 has no ownerhandle, 1 is PSPACE, 2 is MSPACE
                                   3 has ownerhandle. */
-  BITCODE_BL num_reactors;
   BITCODE_B is_xdic_missing;    /*!< r2004+ */
+  BITCODE_BL num_reactors;
+  BITCODE_BLL preview_size;     /*!< DXF 160 for bitmaps, DXF 92 for PROXY vector data.
+                                  e.g. INSERT, MULTILEADER */
+  BITCODE_TF preview;           /*!< DXF 310 */
   BITCODE_B isbylayerlt;        /*!< r13-r14 */
   BITCODE_B nolinks;            /*!< r13-r2000 */
   BITCODE_B has_ds_data;        /*!< r2013+ AcDs datastore */
-  BITCODE_CMC color;
-  BITCODE_BD ltype_scale;
   BITCODE_BB ltype_flags;       /*!< r2000+ */
   BITCODE_BB plotstyle_flags;   /*!< r2000+ */
   BITCODE_BB material_flags;    /*!< r2007+ */
   BITCODE_RC shadow_flags;      /*!< r2007+: 0 both, 1 casts, 2, receives,
                                   3 has handle. DXF 284 */
   BITCODE_B has_full_visualstyle; /*!< r2010+ */
+  BITCODE_CMC color;
+  BITCODE_BD ltype_scale;
   BITCODE_B has_face_visualstyle; /*!< r2010+ */
   BITCODE_B has_edge_visualstyle; /*!< r2010+ */
   BITCODE_BS invisible;
@@ -12432,13 +12433,13 @@ typedef struct _dwg_object_entity
   BITCODE_RS opts_r11;
   BITCODE_RS extra_r11;
   BITCODE_RCd color_r11;
+  BITCODE_BL __iterator; /* internal */
   BITCODE_RD elevation_r11; // TODO: move to the entities
   BITCODE_RD thickness_r11; // TODO: move to the entities
   BITCODE_H viewport; // if in paperspace
   /* preR13 in the obj: eed, elevation/pt.z, thickness, paper */
 
   /* Common Entity Handle Data */
-  BITCODE_BL __iterator;
   BITCODE_H ownerhandle;   /*!< code 5, DXF 330 mspace, pspace or owner of subentity */
   BITCODE_H* reactors;     /*!< r13+ code 4, DXF 102 {ACAD_XDICTIONARY, 330 */
   BITCODE_H xdicobjhandle; /*!< r13+ code 3, DXF 102 {ACAD_REACTORS, 360 */
@@ -12459,7 +12460,9 @@ typedef struct _dwg_object_entity
  */
 typedef struct _dwg_object_object
 {
+  /* The first 5 fields must be the same as in _dwg_object_entity */
   BITCODE_BL objid; /*!< link to the parent */
+  BITCODE_BL num_eed;
   union
   {
     // clang-format off
@@ -13940,16 +13943,15 @@ typedef struct _dwg_object_object
   } tio;
 
   struct _dwg_struct *dwg;
-  BITCODE_BL num_eed;
   Dwg_Eed *eed;
 
   /* Common Object Data */
   BITCODE_H ownerhandle;        /*!< code 5, DXF 330 */
   BITCODE_BL num_reactors;
-  BITCODE_H* reactors;          /*!< r13+ code 4, DXF 102 {ACAD_XDICTIONARY, 330 */
-  BITCODE_H xdicobjhandle;      /*!< r13+ code 3, DXF 102 {ACAD_REACTORS, 360 */
   BITCODE_B is_xdic_missing;    /*!< r2004+ */
   BITCODE_B has_ds_data;        /*!< r2013+  AcDs datastore */
+  BITCODE_H* reactors;          /*!< r13+ code 4, DXF 102 {ACAD_XDICTIONARY, 330 */
+  BITCODE_H xdicobjhandle;      /*!< r13+ code 3, DXF 102 {ACAD_REACTORS, 360 */
 
   /*unsigned int num_handles;*/
   Dwg_Handle *handleref; //??
@@ -13994,14 +13996,17 @@ typedef struct _dwg_class
 typedef struct _dwg_object
 {
   BITCODE_RL size;       /*!< in bytes */
+  BITCODE_RL index;      /*!< into dwg->object[] */
   size_t address;	 /*!< byte offset in the file */
   BITCODE_BS type;       /*!< fixed or variable (class - 500) */
-  BITCODE_RL index;      /*!< into dwg->object[] */
+  BITCODE_B  was_bitsize_set;    /* internally for encode only */
+  BITCODE_B  has_strings;        /*!< r2007+ */
   enum DWG_OBJECT_TYPE fixedtype; /*!< into a global list */
   char *name;            /*!< our public entity/object name */
   char *dxfname;         /*!< the internal dxf classname, often with a ACDB prefix */
 
   Dwg_Object_Supertype supertype;
+  BITCODE_RL bitsize;        /* common + object fields, but no handles */
   union
   {
     Dwg_Object_Entity *entity;
@@ -14012,16 +14017,13 @@ typedef struct _dwg_object
   struct _dwg_struct *parent;
   Dwg_Class *klass;          /* the optional class of a variable object */
 
-  BITCODE_RL bitsize;        /* common + object fields, but no handles */
   size_t bitsize_pos; /* bitsize offset in bits: r13-2007 */
   size_t hdlpos;      /* relative offset, in bits */
-  BITCODE_B  was_bitsize_set;    /* internally for encode only */
-  BITCODE_B  has_strings;        /*!< r2007+ */
   BITCODE_RL stringstream_size;  /*!< r2007+ in bits, unused */
+  BITCODE_RL num_unknown_bits;
   BITCODE_UMC handlestream_size; /*!< r2010+ in bits */
   size_t common_size; /* relative offset from type ... end common_entity_data */
 
-  BITCODE_RL num_unknown_bits;
   BITCODE_TF unknown_bits; // replacing the full object
   BITCODE_RL num_unknown_rest;
   BITCODE_TF unknown_rest; // just the rest

@@ -584,6 +584,12 @@ add_DUMMY_eed (Dwg_Object *obj)
 #else
 
 #  ifdef HAVE_STDDEF_H /* windows (mingw32,cygwin) not */
+  assert (offsetof (Dwg_Object_Object, objid)
+          == offsetof (Dwg_Object_Entity, objid));
+  assert (offsetof (Dwg_Object_Object, tio)
+          == offsetof (Dwg_Object_Entity, tio));
+  assert (offsetof (Dwg_Object_Object, dwg)
+          == offsetof (Dwg_Object_Entity, dwg));
   assert (offsetof (Dwg_Object_Object, num_eed)
           == offsetof (Dwg_Object_Entity, num_eed));
   assert (offsetof (Dwg_Object_Object, eed)
