@@ -2952,13 +2952,13 @@ open $in,  "<", $dwg_h       or die "$dwg_h: $!";
 open $out, ">", "$dwg_h.tmp" or die "$dwg_h.tmp: $!";
 $gen = 0;
 my $enum = 0;
-my ( @VARTYPES, %VARTYPES );
+my @VARTYPES;    # indexed by number - 500
 while (<$in>) {
 
     # generated sorted DWG_TYPE_ enum as array and hash.
     # from PROXY_OBJECT to FREED
-    if ( $enum and /^\s+DWG_TYPE_([^\t ,]+)/ ) {
-        my $n = $1;
+    if ( $enum and /^\s+DWG_TYPE_([^\t ,]+)(?: = (\d+),)?/ ) {
+        my ( $n, $v ) = ( $1, $2 );
         if ( $n =~ /^FREED\s?/ ) {
             $enum = 0;
             print $out $_;    # because of the next shortcut
@@ -2966,8 +2966,11 @@ while (<$in>) {
         }
 
         $n =~ s/^_3/3/;
-        push @VARTYPES, $n;
-        $VARTYPES{$n} = $enum++;
+        die "DWG_TYPE_$n needs an explicit number\n" unless $v;
+        die "DWG_TYPE_$n: number $v already used by $VARTYPES[$v - 500]\n"
+            if $v < 500
+            or defined $VARTYPES[ $v - 500 ];
+        $VARTYPES[ $v - 500 ] = $n;
     }
     if (/^\s+DWG_TYPE_PROXY_OBJECT = 0x1f3/) {
         $enum = 500;
@@ -3117,7 +3120,8 @@ if (1) {
             print $out "  // clang-format: off\n";
             my $e = 500;
             for (@VARTYPES) {
-                printf $out "  %-59s /* %d */\n", "\"$_\",", $e++;
+                printf $out "  %-59s /* %d */\n",
+                    defined $_ ? "\"$_\"," : "NULL,", $e++;
             }
             print $out "  // clang-format: on\n";
             print $out "  /* End auto-generated variable */\n";
@@ -3128,8 +3132,8 @@ if (1) {
             print $out "  // clang-format: off\n";
             my $e = 500;
             for (@VARTYPES) {
-                my $dxfname = dxfname $_;
-                printf $out "  %-59s /* %d */\n", "\"$dxfname\",", $e++;
+                printf $out "  %-59s /* %d */\n",
+                    defined $_ ? '"' . dxfname($_) . '",' : "NULL,", $e++;
             }
             print $out "  // clang-format: on\n";
             print $out "  /* End auto-generated dxfnames */\n";
