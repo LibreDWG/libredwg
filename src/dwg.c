@@ -102,7 +102,7 @@ static void dwg_init_handseed (Dwg_Data *dwg);
  */
 
 // use with PROT_READ or PROT_WRITE
-EXPORT int
+int
 dat_mmap_file (Bit_Chain *restrict dat, int prot)
 {
 #ifdef DWG_HAVE_MMAP
@@ -262,7 +262,7 @@ dat_read_file (Bit_Chain *restrict dat, FILE *restrict fp,
 }
 
 // Prefered fast bulk-read when we known the size
-EXPORT int
+int
 dat_read_size (Bit_Chain *restrict dat)
 {
 #ifdef DWG_HAVE_MMAP
@@ -293,7 +293,7 @@ dat_read_size (Bit_Chain *restrict dat)
   return 0;
 }
 
-EXPORT int
+int
 dat_close_file (Bit_Chain *restrict dat)
 {
   int error = 0;
@@ -313,7 +313,7 @@ dat_close_file (Bit_Chain *restrict dat)
   return error;
 }
 
-EXPORT int
+int
 dat_unmap_file (Bit_Chain *restrict dat)
 {
   int error = dat_close_file (dat);

@@ -122,7 +122,7 @@ decode_preR13_next_handle (Dwg_Data *restrict dwg)
 
 /* An entity got its handle from the file: keep dwg->next_handle_r11 above
    it, as dwg_next_handle () would. */
-EXPORT void
+void
 decode_preR13_seen_handle (Dwg_Data *restrict dwg, const BITCODE_RLL handle)
 {
   if (dwg->next_handle_r11 && handle >= dwg->next_handle_r11)

@@ -653,13 +653,13 @@ v4_is_block_member (const Dwg_Object *obj, Dwg_Data *dwg)
   return 1;
 }
 
-EXPORT void
+void
 dwg_geom_v4_transform_2d (double *x, double *y)
 {
   v4_transform_2d (x, y);
 }
 
-EXPORT uint32_t
+uint32_t
 dwg_transform_v4 (Dwg_Data *dwg)
 {
   uint32_t count = 0;

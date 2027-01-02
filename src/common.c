@@ -429,7 +429,7 @@ dwg_type_bits_size (const int bits)
    "ref[rcount1].classname"). s is a global constant (#nam), so we cannot
    change it in-place.
  */
-EXPORT char *
+char *
 strrplc (const char *s, const char *from, const char *to)
 {
   const char *p = strstr (s, from);

@@ -71,7 +71,7 @@ EXPORT void ATTRIBUTE_FORMAT (1, 2) log_error (const char *restrict fmt, ...);
 
 EXPORT void ATTRIBUTE_FORMAT (1, 2) log_warn (const char *restrict fmt, ...);
 
-EXPORT void log_text32 (const unsigned int minlevel, const BITCODE_TU wstr);
+void log_text32 (const unsigned int minlevel, const BITCODE_TU wstr);
 
 /* The name of a field for the trace, with the indices of the enclosing
    vectors and REPEATs. */

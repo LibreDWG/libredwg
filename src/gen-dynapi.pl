@@ -3894,7 +3894,7 @@ dwg_dynapi_common_object_field (const char *restrict fieldname)
 }
 
 // search field by dxf
-EXPORT const Dwg_DYNAPI_field *
+const Dwg_DYNAPI_field *
 dwg_dynapi_field_dxf (const Dwg_DYNAPI_field *restrict fields, const int dxf, int *restrict unique)
 {
   const Dwg_DYNAPI_field *retval = NULL;
@@ -3916,7 +3916,7 @@ dwg_dynapi_field_dxf (const Dwg_DYNAPI_field *restrict fields, const int dxf, in
   return retval;
 }
 
-EXPORT int
+int
 dwg_dynapi_entity_size (const char *restrict name)
 {
   const struct _name_type_fields *f = _find_entity (name);
@@ -4462,7 +4462,7 @@ dwg_dynapi_subclass_value (const void *restrict ptr,
 }
 
 // ptr points to the subclass field offset
-EXPORT bool
+bool
 dwg_dynapi_subclass_set_value (Dwg_Data *restrict dwg,
                                const void *restrict ptr,
                                const char *restrict subclass,
@@ -4493,7 +4493,7 @@ dwg_dynapi_subclass_set_value (Dwg_Data *restrict dwg,
 }
 
 // arbitrary structs, no text
-EXPORT bool
+bool
 dwg_dynapi_field_get_value (const void *restrict ptr,
                             const Dwg_DYNAPI_field *restrict field,
                             void *restrict out)
@@ -4507,7 +4507,7 @@ dwg_dynapi_field_get_value (const void *restrict ptr,
 }
 
 // can do arbitrary structs, like subclasses
-EXPORT bool
+bool
 dwg_dynapi_field_set_value (const Dwg_Data *restrict dwg, /* unused */
                             void *restrict ptr,
                             const Dwg_DYNAPI_field *restrict field,

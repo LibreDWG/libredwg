@@ -58,10 +58,9 @@ EXPORT int ellipse_arc_to_bezier (const BITCODE_2DPOINT c,
 
 void angle_vector_2d (BITCODE_2DPOINT *out, BITCODE_2DPOINT ctr,
                       BITCODE_BD angle, BITCODE_BD len) __nonnull ((1));
-EXPORT void arc_split (BITCODE_2BD *pts, const int num_pts,
-                       const BITCODE_2BD center_2d, BITCODE_BD start_angle,
-                       BITCODE_BD end_angle, const BITCODE_BD radius)
-    __nonnull ((1));
+void arc_split (BITCODE_2BD *pts, const int num_pts,
+                const BITCODE_2BD center_2d, BITCODE_BD start_angle,
+                BITCODE_BD end_angle, const BITCODE_BD radius) __nonnull ((1));
 
 // Normalize an angle to [0, 2*PI).  Handles inf, nan and denormals.
 double angle_normalize (double angle);
@@ -75,9 +74,8 @@ EXPORT int bulge_to_arc (const BITCODE_2BD p1, const BITCODE_2BD p2,
     __nonnull ((4, 5, 6, 7));
 // Split a bulged polyline segment into num_pts points, from p1 up to but
 // excluding p2.  Returns the number of points written (1 if straight).
-EXPORT int bulge_split (BITCODE_2BD *pts, const int num_pts,
-                        const BITCODE_2BD p1, const BITCODE_2BD p2,
-                        const double bulge) __nonnull ((1));
+int bulge_split (BITCODE_2BD *pts, const int num_pts, const BITCODE_2BD p1,
+                 const BITCODE_2BD p2, const double bulge) __nonnull ((1));
 
 // A band of a wide polyline, in its OCS: a straight segment is the
 // quadrilateral q of its corners, left start, left end, right end and right
@@ -145,31 +143,29 @@ EXPORT int spline_from_fit_points (const Dwg_Entity_SPLINE *spline,
 #define SPLINE_EVAL_STEPS 16
 // Points on the chain of k Bezier curves of degree p, bez[0 .. k*p], within
 // rel_tol times its size, as a malloc'ed array.  Returns their number, or 0.
-EXPORT int bezier_chain_flatten (const BITCODE_3DPOINT *bez, const int k,
-                                 const int p, const double rel_tol,
-                                 BITCODE_3DPOINT **pts) __nonnull ((1, 5));
+int bezier_chain_flatten (const BITCODE_3DPOINT *bez, const int k, const int p,
+                          const double rel_tol, BITCODE_3DPOINT **pts)
+    __nonnull ((1, 5));
 // Points on the curve of a SPLINE, within rel_tol times its size, as a
 // malloc'ed array.  Returns their number, or 0.
-EXPORT int spline_flatten (const Dwg_Entity_SPLINE *spline,
-                           const double rel_tol, BITCODE_3DPOINT **pts)
-    __nonnull ((1, 3));
+int spline_flatten (const Dwg_Entity_SPLINE *spline, const double rel_tol,
+                    BITCODE_3DPOINT **pts) __nonnull ((1, 3));
 // The signed area of a polygon: positive if counter-clockwise.
-EXPORT double polygon_area (const BITCODE_2BD *pts, const BITCODE_BL num)
+double polygon_area (const BITCODE_2BD *pts, const BITCODE_BL num)
     __nonnull ((1));
 // True if (x,y) is inside the polygon, by the even-odd rule.
-EXPORT int point_in_polygon (const double x, const double y,
-                             const BITCODE_2BD *pts, const BITCODE_BL num)
-    __nonnull ((3));
+int point_in_polygon (const double x, const double y, const BITCODE_2BD *pts,
+                      const BITCODE_BL num) __nonnull ((3));
 // True if polygon a lies inside polygon b, for polygons that do not cross,
 // also where a touches b.
-EXPORT int polygon_in_polygon (const BITCODE_2BD *a, const BITCODE_BL na,
-                               const BITCODE_2BD *b, const BITCODE_BL nb)
+int polygon_in_polygon (const BITCODE_2BD *a, const BITCODE_BL na,
+                        const BITCODE_2BD *b, const BITCODE_BL nb)
     __nonnull ((1, 3));
 // The parameter of the point of an ellipse at the polar angle from its
 // major axis, of minor to major ratio, in the same turn: DXF stores the
 // angle of an elliptic arc HATCH edge, DWG the parameter.  And the inverse.
-EXPORT double ellipse_param_of_angle (const double angle, const double ratio);
-EXPORT double ellipse_angle_of_param (const double param, const double ratio);
+double ellipse_param_of_angle (const double angle, const double ratio);
+double ellipse_angle_of_param (const double param, const double ratio);
 // The SPLINE of a HATCH spline edge, in the OCS of the HATCH, with
 // malloc'ed ctrl_pts and fit_pts and the knots of the edge.  Returns 0 if
 // out of memory.
@@ -196,7 +192,7 @@ EXPORT int hatch_pattern_segments (const Dwg_HATCH_DefLine *line,
  * Note: V4 refers to the Klein 4-group integer matrix over the S12 lattice,
  * not some Version 4 or 4D vectors.
  */
-EXPORT uint32_t dwg_transform_v4 (Dwg_Data *dwg);
-EXPORT void dwg_geom_v4_transform_2d (double *x, double *y);
+uint32_t dwg_transform_v4 (Dwg_Data *dwg);
+void dwg_geom_v4_transform_2d (double *x, double *y);
 
 #endif /* _GEOM_H_ */

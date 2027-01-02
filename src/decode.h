@@ -110,7 +110,7 @@ Dwg_Resbuf *dwg_decode_xdata (Bit_Chain *restrict dat,
 /* reused with free */
 EXPORT void dwg_free_xdata_resbuf (Dwg_Resbuf *restrict rbuf);
 /* reused with in_dxf, in_json, dwg_api */
-EXPORT Dwg_Resbuf *dwg_xdata_append (Dwg_Object_XRECORD *restrict obj);
+Dwg_Resbuf *dwg_xdata_append (Dwg_Object_XRECORD *restrict obj);
 
 /* reused with encode */
 int decompress_R2004_section (Bit_Chain *restrict src,
@@ -210,17 +210,17 @@ int decode_preR13_entities (BITCODE_RL start, BITCODE_RL end,
 
 /* from dwg.c */
 // from dat.fh
-EXPORT int dat_mmap_file (Bit_Chain *restrict dat, int prot);
+int dat_mmap_file (Bit_Chain *restrict dat, int prot);
 // Prefered fast bulk-read when we known the size. does mmap if avail
-EXPORT int dat_read_size (Bit_Chain *restrict dat);
+int dat_read_size (Bit_Chain *restrict dat);
 // does mmap if avail
 EXPORT int dat_read_file (Bit_Chain *restrict dat, FILE *restrict fp,
                           const char *restrict filename);
 // does no mmap yet, reads blockwise
 EXPORT int dat_read_stream (Bit_Chain *restrict dat, FILE *restrict fp);
 /* flose fh, and sync the map */
-EXPORT int dat_close_file (Bit_Chain *restrict dat);
+int dat_close_file (Bit_Chain *restrict dat);
 /* flose fh, sync and unmap the eventual chain, free the chain */
-EXPORT int dat_unmap_file (Bit_Chain *restrict dat);
+int dat_unmap_file (Bit_Chain *restrict dat);
 
 #endif

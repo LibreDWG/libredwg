@@ -216,7 +216,7 @@ EXPORT BITCODE_T bit_new_T (const size_t len,
 /* Scans the text for the content flags (non-ASCII, \U+XXXX, \M+nXXXX).
    Done at init. Call it again, or reset s->flags to 0, after changing
    s->str in-place */
-EXPORT void bit_T_scan (BITCODE_T restrict s);
+void bit_T_scan (BITCODE_T restrict s);
 
 /* read single-byte text in the DWG codepage, with length as BS */
 EXPORT BITCODE_TV bit_read_TV (Bit_Chain *restrict dat) ATTRIBUTE_MALLOC;
@@ -271,9 +271,8 @@ EXPORT char *bit_embed_TU_size (BITCODE_TU restrict wstr,
                                 const int len) ATTRIBUTE_MALLOC;
 
 /* A TU in a buffer of size bytes is terminated within it, or not in it. */
-EXPORT bool bit_TU_terminated_in_area (const void *restrict area,
-                                       const size_t size,
-                                       const BITCODE_TU restrict wstr);
+bool bit_TU_terminated_in_area (const void *restrict area, const size_t size,
+                                const BITCODE_TU restrict wstr);
 
 #ifdef HAVE_NATIVE_WCHAR2
 #  define bit_wcs2len(wstr) wcslen (wstr)
@@ -308,8 +307,8 @@ size_t bit_strnlen (const char *restrict str, const size_t maxlen);
 
 /* Convert UCS-2LE to UTF-8, returning a copy. */
 EXPORT char *bit_TU_to_utf8 (const BITCODE_TU restrict wstr) ATTRIBUTE_MALLOC;
-EXPORT char *bit_TU_to_utf8_size (const BITCODE_TU restrict wstr,
-                                  const size_t max_wchars) ATTRIBUTE_MALLOC;
+char *bit_TU_to_utf8_size (const BITCODE_TU restrict wstr,
+                           const size_t max_wchars) ATTRIBUTE_MALLOC;
 EXPORT char *bit_TU_to_utf8_len (const BITCODE_TU restrict wstr,
                                  const int len) ATTRIBUTE_MALLOC;
 

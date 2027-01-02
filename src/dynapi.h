@@ -112,19 +112,18 @@ EXPORT bool dwg_dynapi_subclass_value (const void *restrict ptr,
                                        void *restrict out,
                                        Dwg_DYNAPI_field *restrict fp)
     __nonnull ((1, 2, 3, 4));
-EXPORT bool dwg_dynapi_subclass_set_value (Dwg_Data *restrict dwg,
-                                           const void *restrict ptr,
-                                           const char *restrict subclass,
-                                           const char *restrict fieldname,
-                                           const void *restrict value,
-                                           const bool is_utf8)
+bool dwg_dynapi_subclass_set_value (Dwg_Data *restrict dwg,
+                                    const void *restrict ptr,
+                                    const char *restrict subclass,
+                                    const char *restrict fieldname,
+                                    const void *restrict value,
+                                    const bool is_utf8)
     __nonnull ((1, 2, 3, 4, 5));
-EXPORT bool dwg_dynapi_field_get_value (const void *restrict ptr,
-                                        const Dwg_DYNAPI_field *restrict field,
-                                        void *restrict out)
-    __nonnull ((1, 2, 3));
+bool dwg_dynapi_field_get_value (const void *restrict ptr,
+                                 const Dwg_DYNAPI_field *restrict field,
+                                 void *restrict out) __nonnull ((1, 2, 3));
 
-EXPORT bool dwg_dynapi_field_set_value (
+bool dwg_dynapi_field_set_value (
     const Dwg_Data *restrict dwg, /* only needed if unicode strings */
     void *restrict ptr, const Dwg_DYNAPI_field *restrict field,
     const void *restrict value, const bool is_utf8) __nonnull ((2, 3, 4));
@@ -168,12 +167,12 @@ dwg_dynapi_subclass_fields (const char *restrict name) __nonnull ((1));
 
 /* Search fields by dxf. Returns the first found field,
    Sets unique to 1 if it's the only result */
-EXPORT const Dwg_DYNAPI_field *
+const Dwg_DYNAPI_field *
 dwg_dynapi_field_dxf (const Dwg_DYNAPI_field *restrict fields, const int dxf,
                       int *restrict unique);
 
 // The struct size of the object or entity
-EXPORT int dwg_dynapi_entity_size (const char *restrict name) __nonnull ((1));
+int dwg_dynapi_entity_size (const char *restrict name) __nonnull ((1));
 
 // The struct size of the subclass
 EXPORT int dwg_dynapi_subclass_size (const char *restrict name)
