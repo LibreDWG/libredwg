@@ -159,7 +159,7 @@ jobs:
           dist.sha256
           libredwg-*.tar.*
   # After the tarballs of a tag are released: copr builds of a stable X.Y[.Z]
-  # tag into rurban/libredwg, of a nightly X.Y.NNNN tag of AppVeyor into
+  # tag into rurban/libredwg, of a nightly X.Y[.Z].NNNN tag of AppVeyor into
   # rurban/libredwg-nightly. See pkg/releaser.sh.
   fedora:
     needs: linux

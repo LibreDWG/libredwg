@@ -6,12 +6,12 @@
 #   pkg/releaser.sh [options] [VERSION]
 #   pkg/releaser.sh -h|--help
 #
-# VERSION defaults to the newest release tag (X.Y or X.Y.Z; the X.Y.NNNN
+# VERSION defaults to the newest release tag (X.Y or X.Y.Z; the X.Y[.Z].NNNN
 # snapshot tags are skipped). The GitHub release VERSION and its tag must
 # exist, unless -n is given. The packages are never downgraded: it stops
 # when the spec or the Debian changelog is newer than VERSION.
 #
-# A nightly VERSION X.Y.NNNN (the AppVeyor snapshot tags) is built from the
+# A nightly VERSION X.Y[.Z].NNNN (the AppVeyor snapshot tags) is built from the
 # GitHub release tarball, without the GNU signature and the package
 # patches, into the copr rurban/libredwg-nightly. The CI job "fedora" of
 # .github/workflows/main.yml runs
@@ -110,13 +110,13 @@ deb_suffix=+dfsg            # repacked without the Files-Excluded: VERSION+dfsg-
 fedora_gh_release=upstream
 copr_chroots="fedora-43-x86_64 fedora-43-aarch64 fedora-44-x86_64 fedora-44-aarch64 fedora-45-x86_64 fedora-45-aarch64 fedora-rawhide-x86_64 fedora-rawhide-aarch64"
 
-# the newest release tag: X.Y or X.Y.Z, not the X.Y.NNNN snapshots
+# the newest release tag: X.Y or X.Y.Z, not the X.Y[.Z].NNNN snapshots
 latest_tag() {
     git tag -l --sort=-v:refname "${tag_prefix}[0-9]*" |
         grep -E "^${tag_prefix}[0-9]+\.[0-9]+(\.[0-9]{1,2})?$" | head -1
 }
-# the X.Y.NNNN snapshots of AppVeyor
-is_nightly() { [[ $1 =~ ^[0-9]+\.[0-9]+\.[0-9]{3,}$ ]]; }
+# the X.Y[.Z].NNNN snapshots of AppVeyor
+is_nightly() { [[ $1 =~ ^[0-9]+\.[0-9]+(\.[0-9]{1,2})?\.[0-9]{3,}$ ]]; }
 # the copr project, $name when empty
 copr_project=
 # Fedora: adjust the spec after the version bump
