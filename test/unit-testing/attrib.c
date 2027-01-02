@@ -21,16 +21,6 @@ api_process (dwg_object *obj)
   dwg_ent_attrib *attrib = dwg_object_to_ATTRIB (obj);
 
   CHK_ENTITY_UTF8TEXT (attrib, ATTRIB, text_value);
-#ifdef USE_DEPRECATED_API
-  {
-    char *old = dwg_ent_attrib_get_text (attrib, &error);
-    char *u8 = bit_T_to_utf8 (attrib->text_value);
-    if (error || (old && u8 ? strcmp (old, u8) : old != u8))
-      fail ("old API dwg_ent_attrib_get_text");
-    bit_free_T_utf8 (old, attrib->text_value);
-    bit_free_T_utf8 (u8, attrib->text_value);
-  }
-#endif
   CHK_ENTITY_2RD (attrib, ATTRIB, ins_pt);
   CHK_ENTITY_2RD (attrib, ATTRIB, alignment_pt);
   CHK_ENTITY_3RD_W_OLD (attrib, ATTRIB, extrusion);

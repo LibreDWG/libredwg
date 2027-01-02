@@ -1033,10 +1033,7 @@ to the APPID, which handles this XRECORD XDATA.
 @cindex functions
 
 You can use LibreDWG immediately upon loading, without any particular
-initialization. Only when using some @pxref{dynapi} functions you might need to
-initialize the version via @code{dwg_api_init_version(&dwg)}, when you
-need other formats than r2000 and you call an API function which does
-not store the version internally. Most do. This limitation will soon be fixed.
+initialization.
 
 You usually use one set of functions - either decoding or encoding -
 at a time.  All functions use the common data types (@pxref{Types}).
@@ -1405,8 +1402,7 @@ and is only valid during the call. A NULL @var{handler} restores printing to std
 
 @cindex functions, dynamic field access
 
-The new dynapi replaced the old dwg_api functions to access each object field. The old dwg_api functions
-were deprecated, and need to be re-enabled by defining @code{CFLAGS="-DUSE_DEPRECATED_API"}.
+The dynapi replaced the old dwg_api functions to access each object field, which were removed.
 See @pxref{Objects} for an description of each object and its fields..
 
 For each of header, entity, common or subclass there is a function to get and set the value of any type,

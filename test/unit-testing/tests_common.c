@@ -1438,9 +1438,6 @@ output_test (dwg_data *dwg)
 
   if (!dwg)
     return;
-#ifdef USE_DEPRECATED_API
-  dwg_api_init_version (dwg);
-#endif
   _hdr = dwg_get_block_header (dwg, &error);
   if (!_hdr || error)
     return;
@@ -2054,108 +2051,20 @@ api_common_entity (dwg_object *obj)
        ? _DWGAPI_OBJ_NAME (ent, field)                                        \
        : _DWGAPI_ENT_NAME (ent, field))
 
-#ifndef USE_DEPRECATED_API
-#  define CHK_ENTITY_UTF8TEXT_W_OLD(ent, name, field)                         \
+#define CHK_ENTITY_UTF8TEXT_W_OLD(ent, name, field)                         \
     CHK_ENTITY_UTF8TEXT (ent, name, field)
-#  define CHK_ENTITY_UTF8TEXT_W_OBJ(ent, name, field)                         \
+#define CHK_ENTITY_UTF8TEXT_W_OBJ(ent, name, field)                         \
     CHK_ENTITY_UTF8TEXT (ent, name, field)
-#else
-#  define CHK_ENTITY_UTF8TEXT_W_OLD(ent, name, field)                         \
-    {                                                                         \
-      char *_u8 = NULL;                                                       \
-      isnew = 0;                                                              \
-      _CHK_ENTITY_UTF8TEXT (ent, name, field, _u8);                           \
-      if (ent->field)                                                         \
-        {                                                                     \
-          char *old = DWGAPI_ENT_NAME (ent, field) (ent, &error);             \
-          if (error || (old && _u8 && strcmp (old, _u8)))                     \
-            fail ("old API dwg_ent_" #ent "_get_" #field ": \"%s\"",          \
-                  old ? old : "");                                            \
-          bit_free_T_utf8 (old, ent->field);                                  \
-        }                                                                     \
-      if (isnew)                                                              \
-        free (_u8);                                                           \
-    }
-#  define CHK_ENTITY_UTF8TEXT_W_OBJ(ent, name, field)                         \
-    {                                                                         \
-      char *_u8 = NULL;                                                       \
-      isnew = 0;                                                              \
-      _CHK_ENTITY_UTF8TEXT (ent, name, field, _u8);                           \
-      if (ent->field)                                                         \
-        {                                                                     \
-          char *old = DWGAPI_OBJ_NAME (ent, field) (ent, &error);             \
-          if (error || (old && _u8 && strcmp (old, _u8)))                     \
-            fail ("old API dwg_obj_" #ent "_get_" #field ": \"%s\"",          \
-                  old ? old : "");                                            \
-          else                                                                \
-            pass ();                                                          \
-          bit_free_T_utf8 (old, ent->field);                                  \
-        }                                                                     \
-      if (isnew)                                                              \
-        free (_u8);                                                           \
-    }
-#endif
 
-#ifndef USE_DEPRECATED_API
-#  define CHK_ENTITY_TYPE_W_OLD(ent, name, field, type)                       \
+#define CHK_ENTITY_TYPE_W_OLD(ent, name, field, type)                       \
     CHK_ENTITY_TYPE (ent, name, field, type)
-#  define CHK_ENTITY_TYPE_W_OBJ(ent, name, field, type)                       \
+#define CHK_ENTITY_TYPE_W_OBJ(ent, name, field, type)                       \
     CHK_ENTITY_TYPE (ent, name, field, type)
-#else
-#  define CHK_ENTITY_TYPE_W_OLD(ent, name, field, type)                       \
-    {                                                                         \
-      BITCODE_##type old;                                                     \
-      CHK_ENTITY_TYPE (ent, name, field, type);                               \
-      old = DWGAPI_ENT_NAME (ent, field) (ent, &error);                       \
-      if (error || old != field)                                              \
-        fail ("old API dwg_ent_" #ent "_get_" #field ": " FORMAT_##type       \
-              " != " FORMAT_##type,                                           \
-              old, field);                                                    \
-      else                                                                    \
-        pass ();                                                              \
-    }
 
-#  define CHK_ENTITY_TYPE_W_OBJ(ent, name, field, type)                       \
-    {                                                                         \
-      BITCODE_##type old;                                                     \
-      CHK_ENTITY_TYPE (ent, name, field, type);                               \
-      old = DWGAPI_OBJ_NAME (ent, field) (ent, &error);                       \
-      if (error || old != field)                                              \
-        fail ("old API dwg_obj_" #ent "_get_" #field ": " FORMAT_##type       \
-              " != " FORMAT_##type,                                           \
-              old, field);                                                    \
-      else                                                                    \
-        pass ();                                                              \
-    }
-#endif
-
-#ifndef USE_DEPRECATED_API
-#  define CHK_ENTITY_2RD_W_OLD(ent, name, field)                              \
+#define CHK_ENTITY_2RD_W_OLD(ent, name, field)                              \
     CHK_ENTITY_2RD (ent, name, field)
-#  define CHK_ENTITY_3RD_W_OLD(ent, name, field)                              \
+#define CHK_ENTITY_3RD_W_OLD(ent, name, field)                              \
     CHK_ENTITY_3RD (ent, name, field)
-#else
-#  define CHK_ENTITY_2RD_W_OLD(ent, name, field)                              \
-    CHK_ENTITY_2RD (ent, name, field);                                        \
-    {                                                                         \
-      dwg_point_2d _pt2d;                                                     \
-      DWGAPI_ENT_NAME (ent, field) (ent, &_pt2d, &error);                     \
-      if (error || memcmp (&field, &_pt2d, sizeof (field)))                   \
-        fail ("old API dwg_ent_" #ent "_get_" #field);                        \
-      else                                                                    \
-        pass ();                                                              \
-    }
-#  define CHK_ENTITY_3RD_W_OLD(ent, name, field)                              \
-    CHK_ENTITY_3RD (ent, name, field);                                        \
-    {                                                                         \
-      dwg_point_3d _pt3d;                                                     \
-      DWGAPI_ENT_NAME (ent, field) (ent, &_pt3d, &error);                     \
-      if (error || memcmp (&field, &_pt3d, sizeof (field)))                   \
-        fail ("old API dwg_ent_" #ent "_get_" #field);                        \
-      else                                                                    \
-        pass ();                                                              \
-    }
-#endif
 
 #define CHK_SUBCLASS_TYPE(strct, name, field, typ)                            \
   {                                                                           \

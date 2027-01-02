@@ -205,6 +205,10 @@ API breaking changes:
   * New dwg_new() and dwg_delete(), to allocate and free a Dwg_Data in the
     library. Use them instead of a Dwg_Data variable, whose size is
     compiled into the program and may change with any release.
+  * Removed the old object-specific field getters and setters, disabled since
+    0.12 without -DUSE_DEPRECATED_API, e.g. dwg_ent_circle_get_center(), and
+    dwg_api_init_version(). Use the fields, or dwg_dynapi_entity_value() and
+    dwg_dynapi_entity_set_value().
   * The XRECORD xdata is one array of num_xdata Dwg_Resbuf, indexable as
     xdata[i]. nextrb still links to the next element, so walking the list
     works as before. Add to it only with dwg_add_XRECORD_*, never by

@@ -18,16 +18,6 @@ api_process (dwg_object *obj)
   dwg_ent_text *text = dwg_object_to_TEXT (obj);
 
   CHK_ENTITY_UTF8TEXT (text, TEXT, text_value);
-#ifdef USE_DEPRECATED_API
-  {
-    char *old = dwg_ent_text_get_text (text, &error);
-    char *u8 = bit_T_to_utf8 (text->text_value);
-    if (error || (old && u8 ? strcmp (old, u8) : old != u8))
-      fail ("old API dwg_ent_text_get_text");
-    bit_free_T_utf8 (old, text->text_value);
-    bit_free_T_utf8 (u8, text->text_value);
-  }
-#endif
 
   CHK_ENTITY_2RD (text, TEXT, ins_pt);
   CHK_ENTITY_2RD (text, TEXT, alignment_pt);
