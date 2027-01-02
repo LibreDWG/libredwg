@@ -1999,6 +1999,19 @@ dwg_free (Dwg_Data *dwg)
     }
 }
 
+Dwg_Data *
+dwg_new (void)
+{
+  return (Dwg_Data *)calloc (1, sizeof (Dwg_Data));
+}
+
+void
+dwg_delete (Dwg_Data *dwg)
+{
+  dwg_free (dwg);
+  free (dwg);
+}
+
 #  undef IS_FREE
 
 #endif /* DWG_PLUGIN_SPEC */

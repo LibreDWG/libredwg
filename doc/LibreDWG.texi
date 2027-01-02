@@ -1079,8 +1079,23 @@ Not available with @code{--disable-dxf}.
 Return 0 if successful, else the error bitmask.
 @end deftypefn
 
-Free all the decoded data with @code{dwg_free (dwg)}, which does not
-free the @code{Dwg_Data} struct itself.
+@deftypefn {Function} {Dwg_Data *} dwg_new (void)
+Allocate a new empty @var{dwg} for the functions above.
+Return NULL when out of memory.
+
+The size of @code{Dwg_Data} may change with any release. A program which only
+uses @code{dwg_new} and @code{dwg_delete}, and has no @code{Dwg_Data} variable
+of its own, does not depend on it.
+@end deftypefn
+
+@deftypefn {Function} void dwg_delete (Dwg_Data *@var{dwg})
+Free all the decoded data and the @code{Dwg_Data} struct from @code{dwg_new}
+or @code{dwg_new_Document}. NULL is ignored.
+@end deftypefn
+
+@deftypefn {Function} void dwg_free (Dwg_Data *@var{dwg})
+Free only all the decoded data, not the @code{Dwg_Data} struct itself.
+@end deftypefn
 
 You can then iterate over the entities in model space or paper space
 via two ways:
@@ -1250,7 +1265,7 @@ A very simple example using the add API is the example program @xref{dwgadd}.
 
 Creates an initial template dwg structure in memory, suitable to be written to a DWG or DXF file,
 without any additional table records or entities. Creates ModelSpace, PaperSpace and most Tables
-and basic Dictionaries.  Free it with @code{dwg_free (dwg)} and @code{free (dwg)}.
+and basic Dictionaries.  Free it with @code{dwg_delete (dwg)}.
 
 When writing DWG, a @var{version} of R_2000 is recommended, but all versions can be written. R_2007 is written natively (@file{src/encode_r2007.c}), objects from newer versions are downconverted, e.g. TABLESTYLE loses its custom cell styles. DXF can be written for all versions R_2_10 - R_2018.
 @end deftypefn

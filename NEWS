@@ -192,11 +192,19 @@ Major features:
 
 API breaking changes:
   * The shared library is libredwg.so.1 now (libredwg-1.dll on Windows), the
-    libtool version is 1:0:0. Programs must be recompiled. Fields of
+    libtool version is 1:0:0. Programs must be recompiled. This is
+    necessary for the upcoming 1.0 release: until now the soname stayed at
+    0, even when the public structs changed, and old programs silently
+    loaded an incompatible library. From now on every release with
+    incompatible changes gets a new soname. They are collected before 1.0,
+    to keep the ABI stable afterwards. Fields of
     Dwg_Object, Dwg_Object_Entity, Dwg_Object_Object, Dwg_Header,
     Dwg_Header_Variables, Dwg_Handle, struct dwg_versions and of 49 entity
     structs were reordered to need less memory. Initialize them by field
     name, not by position. CMake sets the soname now also.
+  * New dwg_new() and dwg_delete(), to allocate and free a Dwg_Data in the
+    library. Use them instead of a Dwg_Data variable, whose size is
+    compiled into the program and may change with any release.
   * The XRECORD xdata is one array of num_xdata Dwg_Resbuf, indexable as
     xdata[i]. nextrb still links to the next element, so walking the list
     works as before. Add to it only with dwg_add_XRECORD_*, never by

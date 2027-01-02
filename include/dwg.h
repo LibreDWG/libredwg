@@ -14989,7 +14989,18 @@ EXPORT const char *dwg_section_name (const Dwg_Data *dwg, const unsigned int sec
 
 EXPORT enum RESBUF_VALUE_TYPE dwg_resbuf_value_type (short gc);
 
+/** Allocate a new empty Dwg_Data, for dwg_read_file() and friends. Free it with
+    dwg_delete(). Returns NULL when out of memory.
+    Prefer it over an own Dwg_Data variable: the size of Dwg_Data may change
+    with any release, then only the library needs to know it. */
+EXPORT Dwg_Data *dwg_new (void);
+
+/** Free the whole DWG and the Dwg_Data itself, from dwg_new() or
+    dwg_new_Document(). NULL is ignored. */
+EXPORT void dwg_delete (Dwg_Data *restrict dwg);
+
 /** Free the whole DWG. all tables, sections, objects, ...
+    But not the Dwg_Data itself, see dwg_delete().
 */
 EXPORT void dwg_free (Dwg_Data *restrict dwg);
 

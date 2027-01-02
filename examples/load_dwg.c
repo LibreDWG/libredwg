@@ -130,7 +130,7 @@ load_dwg (char *filename, unsigned int opts)
 {
   BITCODE_BL i;
   int success, found = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg = dwg_new ();
   dwg_point_3d pt;
 
 #ifdef USE_WRITE
@@ -148,26 +148,32 @@ load_dwg (char *filename, unsigned int opts)
   free (fn);
 #endif
 
-  memset (&dwg, 0, sizeof (Dwg_Data));
-  dwg.opts = opts;
-  success = dwg_read_file (filename, &dwg);
+  if (!dwg)
+    {
+#ifdef USE_WRITE
+      free (new_filename);
+#endif
+      return DWG_ERR_OUTOFMEM;
+    }
+  dwg->opts = opts;
+  success = dwg_read_file (filename, dwg);
   // get the insertion point for our fingerprint
-  pt.x = dwg.header_vars.LIMMAX.x;
-  pt.y = dwg.header_vars.LIMMAX.y;
+  pt.x = dwg->header_vars.LIMMAX.x;
+  pt.y = dwg->header_vars.LIMMAX.y;
   pt.z = 0.0;
 
   // check if a fingerprint already exists there.
   // if so update it. if not add it
-  for (i = 0; i < dwg.num_objects; i++)
+  for (i = 0; i < dwg->num_objects; i++)
     {
-      if (dwg.object[i].fixedtype == DWG_TYPE_TEXT)
+      if (dwg->object[i].fixedtype == DWG_TYPE_TEXT)
         {
-          Dwg_Entity_TEXT *_obj = dwg.object[i].tio.entity->tio.TEXT;
+          Dwg_Entity_TEXT *_obj = dwg->object[i].tio.entity->tio.TEXT;
           if (pt.x == _obj->ins_pt.x && pt.y == _obj->ins_pt.y
               && _obj->horiz_alignment == HORIZ_ALIGNMENT_RIGHT)
             {
               found++;
-              change_fingerprint (&dwg, _obj);
+              change_fingerprint (dwg, _obj);
               fprintf (stderr, "fingerprint updated at (%f, %f)\n", pt.x,
                        pt.y);
             }
@@ -176,19 +182,19 @@ load_dwg (char *filename, unsigned int opts)
 
   if (!found)
     {
-      add_fingerprint (&dwg, &pt);
+      add_fingerprint (dwg, &pt);
       fprintf (stderr, "fingerprint added at (%f, %f)\n", pt.x, pt.y);
     }
 
 #ifdef USE_WRITE
   unlink (new_filename); // may not exist
-  if (dwg.header.version > R_2000)
-    dwg.header.version = R_2000;
-  success = dwg_write_file (new_filename, &dwg);
+  if (dwg->header.version > R_2000)
+    dwg->header.version = R_2000;
+  success = dwg_write_file (new_filename, dwg);
   free (new_filename);
 #endif
 
-  dwg_free (&dwg);
+  dwg_delete (dwg);
   return success;
 }
 

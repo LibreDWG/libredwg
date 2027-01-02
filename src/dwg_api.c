@@ -29554,12 +29554,15 @@ dwg_upconvert_preR13 (Dwg_Data *restrict dwg)
   dwg_resolve_objectrefs_silent (dwg);
   return 0;
 }
-/* Initialize a new dwg. Which template, imperial or metric */
+/* Initialize a new dwg. Which template, imperial or metric.
+   Free it with dwg_delete(). NULL when out of memory. */
 EXPORT Dwg_Data *
 dwg_new_Document (const Dwg_Version_Type version, const int imperial,
                   const int log_level)
 {
-  Dwg_Data *dwg = (Dwg_Data *)calloc (1, sizeof (Dwg_Data));
+  Dwg_Data *dwg = dwg_new ();
+  if (!dwg)
+    return NULL;
   dwg->header.version = version;
   dwg->opts = log_level;
 
