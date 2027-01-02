@@ -116,7 +116,7 @@ main (int argc, char *argv[])
 {
   int i = 1;
   int error;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   const char *fmt = NULL;
   const char *outfile = NULL;
   int has_v = 0;
@@ -257,9 +257,14 @@ main (int argc, char *argv[])
     }
   i = optind;
 
-  memset (&dwg, 0, sizeof (Dwg_Data));
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
   if (has_v || !fmt)
-    dwg.opts = opts;
+    dwg->opts = opts;
 #if defined(USE_TRACING) && defined(HAVE_SETENV)
   if (!has_v)
     setenv ("LIBREDWG_TRACE", "1", 0);
@@ -269,13 +274,13 @@ main (int argc, char *argv[])
     {
       if ((opts & 0xf) > 1)
         fprintf (stderr, "Reading DWG file %s\n", argv[i]);
-      error = dwg_read_file (argv[i], &dwg);
+      error = dwg_read_file (argv[i], dwg);
     }
   else
     {
       if ((opts & 0xf) > 1)
         fprintf (stderr, "Reading DWG from stdin\n");
-      error = dwg_read_file ("-", &dwg); // i.e. from stdin
+      error = dwg_read_file ("-", dwg); // i.e. from stdin
     }
 
   if (error >= DWG_ERR_CRITICAL)
@@ -299,8 +304,8 @@ main (int argc, char *argv[])
       else
         dat.fh = stdout;
       fprintf (stderr, "\n");
-      dat.version = dat.from_version = dwg.header.version;
-      dat.codepage = dwg.header.codepage;
+      dat.version = dat.from_version = dwg->header.version;
+      dat.codepage = dwg->header.codepage;
       dat.opts = opts;
       // TODO --as-rNNNN version? for now not.
       // we want the native dump, converters are separate.
@@ -311,7 +316,7 @@ main (int argc, char *argv[])
           if ((opts & 0xf) > 1 && outfile)
             fprintf (stderr, "Writing %sJSON file %s\n",
                      opts & DWG_OPTS_MINIMAL ? "minimal " : "", outfile);
-          error = dwg_write_json_dat (&dat, &dwg);
+          error = dwg_write_json_dat (&dat, dwg);
         }
       else
 #  endif
@@ -319,20 +324,20 @@ main (int argc, char *argv[])
         {
           if ((opts & 0xf) > 1 && outfile)
             fprintf (stderr, "Writing Binary DXF file %s\n", outfile);
-          error = dwg_write_dxfb (&dat, &dwg);
+          error = dwg_write_dxfb (&dat, dwg);
         }
       else if (!strcasecmp (fmt, "DXF"))
         {
           if ((opts & 0xf) > 1 && outfile)
             fprintf (stderr, "Writing DXF file %s\n", outfile);
-          error = dwg_write_dxf (&dat, &dwg);
+          error = dwg_write_dxf (&dat, dwg);
         }
 #  ifndef DISABLE_JSON
       else if (!strcasecmp (fmt, "GEOJSON"))
         {
           if ((opts & 0xf) > 1 && outfile)
             fprintf (stderr, "Writing GeoJSON file %s\n", outfile);
-          error = dwg_write_geojson_dat (&dat, &dwg);
+          error = dwg_write_geojson_dat (&dat, dwg);
         }
       else
 #  endif
@@ -360,7 +365,7 @@ done:
 #endif
 
   // forget about valgrind. really huge DWG's need endlessly here.
-  if ((dwg.header.version && dwg.num_objects < 1000) || force_free
+  if ((dwg->header.version && dwg->num_objects < 1000) || force_free
 #ifdef HAVE_VALGRIND_VALGRIND_H
       || (RUNNING_ON_VALGRIND)
 #endif
@@ -370,7 +375,7 @@ done:
         free ((char *)fmt);
       if (outfile)
         free ((char *)outfile);
-      dwg_free (&dwg);
+      dwg_delete (dwg);
     }
 
   if (error >= DWG_ERR_CRITICAL)

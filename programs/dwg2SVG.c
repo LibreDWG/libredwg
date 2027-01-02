@@ -63,7 +63,7 @@
 
 static int opts = 0;
 static int mspace = 0; // only mspace, even when pspace is defined
-Dwg_Data g_dwg;
+Dwg_Data *g_dwg;
 double model_xmin, model_ymin, model_xmax, model_ymax;
 double page_width, page_height, scale;
 // The origin of the coordinates being written: the page for model and
@@ -1606,14 +1606,19 @@ main (int argc, char *argv[])
   if (i >= argc)
     return usage ();
 
-  memset (&g_dwg, 0, sizeof (Dwg_Data));
-  g_dwg.opts = opts;
-  error = dwg_read_file (argv[i], &g_dwg);
+  g_dwg = dwg_new ();
+  if (!g_dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
+  g_dwg->opts = opts;
+  error = dwg_read_file (argv[i], g_dwg);
 
   if (opts)
     fprintf (stderr, "\nSVG\n===\n");
   if (error < DWG_ERR_CRITICAL)
-    output_SVG (&g_dwg);
+    output_SVG (g_dwg);
 
 #if defined __SANITIZE_ADDRESS__ || defined HAVE_ASAN                         \
     || __has_feature(address_sanitizer)
@@ -1628,13 +1633,13 @@ main (int argc, char *argv[])
 #endif
 
   // forget about leaks. really huge DWG's need endlessly here.
-  if ((g_dwg.header.version && g_dwg.num_objects < 1000) || force_free
+  if ((g_dwg->header.version && g_dwg->num_objects < 1000) || force_free
 #ifdef HAVE_VALGRIND_VALGRIND_H
       || (RUNNING_ON_VALGRIND)
 #endif
   )
     {
-      dwg_free (&g_dwg);
+      dwg_delete (g_dwg);
     }
   return error >= DWG_ERR_CRITICAL ? 1 : 0;
 }

@@ -94,13 +94,16 @@ __AFL_FUZZ_INIT ();
 int
 main (int argc, char *argv[])
 {
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = { 0 };
   Bit_Chain out_dat = { 0 };
   FILE *fp;
 
   __AFL_INIT ();
   printf ("Fuzzing decode + encode + decode from shared memory\n");
+  dwg = dwg_new ();
+  if (!dwg)
+    return 1;
 
   {
     while (__AFL_LOOP (10000))
@@ -126,22 +129,29 @@ main (int argc, char *argv[])
         if (dat.size < 100)
           continue; // useful minimum input length
         // dwg in only
-        if (dwg_decode (&dat, &dwg) <= DWG_ERR_CRITICAL)
+        if (dwg_decode (&dat, dwg) <= DWG_ERR_CRITICAL)
           {
             memset (&out_dat, 0, sizeof (out_dat));
             bit_chain_set_version (&out_dat, &dat);
             out_dat.version = R_2000;
-            if (dwg_encode (&dwg, &out_dat) >= DWG_ERR_CRITICAL)
+            if (dwg_encode (dwg, &out_dat) >= DWG_ERR_CRITICAL)
               exit (0);
-            dwg_free (&dwg);
-            dwg_decode (&out_dat, &dwg);
+            dwg_delete (dwg);
+            dwg = dwg_new ();
+            if (!dwg)
+              exit (0);
+            dwg_decode (&out_dat, dwg);
             free (out_dat.chain);
+            dwg_delete (dwg);
+            dwg = dwg_new ();
+            if (!dwg)
+              exit (0);
           }
         else
           exit (0);
       }
   }
-  dwg_free (&dwg);
+  dwg_delete (dwg);
 }
 #  define main orig_main
 int orig_main (int argc, char *argv[]);
@@ -152,7 +162,7 @@ main (int argc, char *argv[])
 {
   int error;
   int i = 1;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   char *filename_in;
   const char *version = NULL;
   char *filename_out = NULL;
@@ -263,9 +273,6 @@ main (int argc, char *argv[])
     }
   i = optind;
 
-  memset (&dwg, 0, sizeof (Dwg_Data));
-  dwg.opts = opts & 0xf;
-
 #ifdef __AFL_HAVE_MANUAL_CONTROL
   while (__AFL_LOOP (1000))
     {
@@ -297,11 +304,20 @@ main (int argc, char *argv[])
       /*
        * some very simple testing
        */
+      dwg = dwg_new ();
+      if (!dwg)
+        {
+          fprintf (stderr, "Out of memory\n");
+          if (free_fnout)
+            free (filename_out);
+          return 1;
+        }
+      dwg->opts = opts & 0xf;
       printf ("Reading DWG file %s\n", filename_in);
-      error = dwg_read_file (filename_in, &dwg); /* 1st read */
+      error = dwg_read_file (filename_in, dwg); /* 1st read */
       if (error >= DWG_ERR_CRITICAL)
         fprintf (stderr, "READ ERROR 0x%x\n", error);
-      num_objects = dwg.num_objects;
+      num_objects = dwg->num_objects;
       if (!num_objects)
         {
           printf ("Read 0 objects\n");
@@ -309,7 +325,7 @@ main (int argc, char *argv[])
             {
               if (free_fnout)
                 free (filename_out);
-              dwg_free (&dwg);
+              dwg_delete (dwg);
               return 1;
             }
         }
@@ -320,10 +336,10 @@ main (int argc, char *argv[])
       if (version)
         { // forced -as-rXXX
           printf (" as %s\n", version);
-          if (dwg.header.from_version != dwg.header.version)
-            dwg.header.from_version = dwg.header.version;
+          if (dwg->header.from_version != dwg->header.version)
+            dwg->header.from_version = dwg->header.version;
           // else keep from_version
-          dwg.header.version = dwg_version;
+          dwg->header.version = dwg_version;
         }
       else
         {
@@ -339,7 +355,7 @@ main (int argc, char *argv[])
 
       if (opts)
         fprintf (stderr, "\n==========================================\n");
-      error = dwg_write_file (filename_out, &dwg);
+      error = dwg_write_file (filename_out, dwg);
       if (error >= DWG_ERR_CRITICAL)
         {
           printf ("WRITE ERROR 0x%x\n", error);
@@ -350,11 +366,11 @@ main (int argc, char *argv[])
             {
               if (free_fnout)
                 free (filename_out);
-              dwg_free (&dwg);
+              dwg_delete (dwg);
               return 1;
             }
         }
-      dwg_free (&dwg);
+      dwg_delete (dwg);
 
       // try to read again
       // if (opts)
@@ -362,13 +378,22 @@ main (int argc, char *argv[])
       printf ("Re-reading created file %s\n", filename_out);
       if (opts)
         fprintf (stderr, "\n==========================================\n");
-      error = dwg_read_file (filename_out, &dwg); /* 2nd read */
+      dwg = dwg_new ();
+      if (!dwg)
+        {
+          fprintf (stderr, "Out of memory\n");
+          if (free_fnout)
+            free (filename_out);
+          return 1;
+        }
+      dwg->opts = opts & 0xf;
+      error = dwg_read_file (filename_out, dwg); /* 2nd read */
       if (error >= DWG_ERR_CRITICAL)
         printf ("re-READ ERROR 0x%x\n", error);
-      if (num_objects && (num_objects != dwg.num_objects))
+      if (num_objects && (num_objects != dwg->num_objects))
         printf ("re-READ num_objects: %lu, should be %lu\n",
-                (unsigned long)dwg.num_objects, (unsigned long)num_objects);
-      dwg_free (&dwg);
+                (unsigned long)dwg->num_objects, (unsigned long)num_objects);
+      dwg_delete (dwg);
 
 #ifdef __AFL_HAVE_MANUAL_CONTROL
     }

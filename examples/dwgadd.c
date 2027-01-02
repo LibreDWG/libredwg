@@ -165,8 +165,7 @@ int
 main (int argc, char *argv[])
 {
   int i = 0;
-  Dwg_Data dwg;
-  Dwg_Data *dwgp;
+  Dwg_Data *dwg;
   Bit_Chain dat = { 0 };
   Bit_Chain out_dat = { 0 };
   const char *outfile = NULL;
@@ -299,11 +298,16 @@ main (int argc, char *argv[])
     }
   i = optind;
 
-  memset (&dwg, 0, sizeof (dwg));
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
   loglevel = opts & DWG_OPTS_LOGLEVEL;
-  dwg.header.version = dwg_version;
-  dwg.header.from_version = dwg_version;
-  dwg.opts = opts;
+  dwg->header.version = dwg_version;
+  dwg->header.from_version = dwg_version;
+  dwg->opts = opts;
   dat.chain = NULL;
   dat.size = 0;
   dat.opts = opts;
@@ -323,13 +327,11 @@ main (int argc, char *argv[])
       exit (1);
     }
 
-  dwgp = &dwg;
   LOG_INFO ("dwgadd process %s\n", argv[i]);
-  if ((retval = dwg_add_dat (&dwgp, &dat)) == 0)
+  if ((retval = dwg_add_dat (&dwg, &dat)) == 0)
     {
       int error;
       fclose (fp);
-      dwg = *dwgp;
       out_dat.byte = 0;
       out_dat.bit = 0;
       if (!outfile)
@@ -351,22 +353,22 @@ main (int argc, char *argv[])
           free (dat.chain);
           exit (1);
         }
-      out_dat.from_version = dwg.header.from_version;
-      out_dat.version = dwg.header.version;
-      out_dat.opts = dwg.opts;
+      out_dat.from_version = dwg->header.from_version;
+      out_dat.version = dwg->header.version;
+      out_dat.opts = dwg->opts;
 
 #ifndef DISABLE_DXF
       if (opt.dxf && opt.binary)
-        error = dwg_write_dxfb (&out_dat, &dwg);
+        error = dwg_write_dxfb (&out_dat, dwg);
       else if (opt.dxf)
-        error = dwg_write_dxf (&out_dat, &dwg);
+        error = dwg_write_dxf (&out_dat, dwg);
       else
 #endif
 #ifndef DISABLE_JSON
           if (opt.json)
-        error = dwg_write_json_dat (&out_dat, &dwg);
+        error = dwg_write_json_dat (&out_dat, dwg);
       else if (opt.geojson)
-        error = dwg_write_geojson_dat (&out_dat, &dwg);
+        error = dwg_write_geojson_dat (&out_dat, dwg);
       else
 #endif
         {
@@ -374,7 +376,7 @@ main (int argc, char *argv[])
             fclose (out_dat.fh);
           opt.dwg = 1;
           unlink (outfile);
-          error = dwg_write_file (outfile, &dwg);
+          error = dwg_write_file (outfile, dwg);
         }
       if (error >= DWG_ERR_CRITICAL)
         {
@@ -385,7 +387,7 @@ main (int argc, char *argv[])
         fclose (out_dat.fh);
       free (out_dat.chain);
       free (dat.chain);
-      dwg_free (&dwg);
+      dwg_delete (dwg);
 
       if (opt.verify)
         {
@@ -394,40 +396,45 @@ main (int argc, char *argv[])
           dat.size = 0;
           dat.opts = opts;
           dat.fh = fopen (outfile, "rb");
-          memset (&dwg, 0, sizeof (Dwg_Data));
-          dwg.opts = opts;
+          dwg = dwg_new ();
+          if (!dwg)
+            {
+              fprintf (stderr, "Out of memory\n");
+              return 1;
+            }
+          dwg->opts = opts;
           LOG_INFO ("\ndwgadd verify %s\n", outfile);
           dat_read_file (&dat, dat.fh, outfile);
 
 #ifndef DISABLE_DXF
           if (opt.dxf && opt.binary)
-            error = dwg_read_dxfb (&dat, &dwg);
+            error = dwg_read_dxfb (&dat, dwg);
           else if (opt.dxf)
-            error = dwg_read_dxf (&dat, &dwg);
+            error = dwg_read_dxf (&dat, dwg);
           else
 #endif
 #ifndef DISABLE_JSON
               if (opt.json)
-            error = dwg_read_json (&dat, &dwg);
+            error = dwg_read_json (&dat, dwg);
           else if (opt.geojson)
             LOG_ERROR ("--verify skipped with --geojson");
           else
 #endif
-            error = dwg_decode (&dat, &dwg); // dat -> dwg
+            error = dwg_decode (&dat, dwg); // dat -> dwg
           if (error >= DWG_ERR_CRITICAL)
             {
               LOG_ERROR ("--verify failed with error 0x%x", error);
               retval = error;
             }
           fclose (dat.fh);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           free (dat.chain);
         }
     }
   else
     {
       fclose (fp);
-      dwg_free (&dwg);
+      dwg_delete (dwg);
       free (dat.chain);
       LOG_ERROR ("dwgadd failed to add objects");
     }

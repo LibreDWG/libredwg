@@ -43,7 +43,7 @@ extern int ver;
 int
 LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
 {
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = { 0 };
   int copied = 0;
 
@@ -63,16 +63,18 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
 
   dat.chain = (unsigned char *)data;
   dat.size = size;
-  memset (&dwg, 0, sizeof (dwg));
 
   if (size > 10 * 1024 * 1024)
+    return 0;
+  dwg = dwg_new ();
+  if (!dwg)
     return 0;
 
   if (dat.size > 2 && dat.chain[0] == 'A' && dat.chain[1] == 'C')
     {
-      if (dwg_decode (&dat, &dwg) >= DWG_ERR_CRITICAL)
+      if (dwg_decode (&dat, dwg) >= DWG_ERR_CRITICAL)
         {
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 0;
         }
     }
@@ -80,37 +82,40 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
   else if (dat.size > 1 && dat.chain[0] == '{')
     {
       copied = enforce_null_termination (&dat, true);
-      if (dwg_read_json (&dat, &dwg) >= DWG_ERR_CRITICAL)
+      if (dwg_read_json (&dat, dwg) >= DWG_ERR_CRITICAL)
         {
           if (copied)
             bit_chain_free (&dat);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 0;
         }
       dat.opts |= DWG_OPTS_INJSON;
-      dwg.opts |= DWG_OPTS_INJSON;
+      dwg->opts |= DWG_OPTS_INJSON;
     }
 #endif
 #ifndef DISABLE_DXF
   else
     {
       copied = enforce_null_termination (&dat, false);
-      if (dwg_read_dxf (&dat, &dwg) >= DWG_ERR_CRITICAL)
+      if (dwg_read_dxf (&dat, dwg) >= DWG_ERR_CRITICAL)
         {
           if (copied)
             bit_chain_free (&dat);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 0;
         }
     }
 #else
   else
-    return 0;
+    {
+      dwg_delete (dwg);
+      return 0;
+    }
 #endif
 
   // Exercise the DWG API: add entities to the model space
   {
-    Dwg_Object_Ref *mspace_ref = dwg_model_space_ref (&dwg);
+    Dwg_Object_Ref *mspace_ref = dwg_model_space_ref (dwg);
     Dwg_Object *mspace = mspace_ref ? mspace_ref->obj : NULL;
     Dwg_Object_BLOCK_HEADER *mspace_hdr
         = mspace ? mspace->tio.object->tio.BLOCK_HEADER : NULL;
@@ -131,13 +136,13 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
   {
     Bit_Chain out_dat = { 0 };
     bit_chain_set_version (&out_dat, &dat);
-    if (dwg_encode (&dwg, &out_dat) >= 0)
+    if (dwg_encode (dwg, &out_dat) >= 0)
       bit_chain_free (&out_dat);
   }
 
   if (copied)
     bit_chain_free (&dat);
-  dwg_free (&dwg);
+  dwg_delete (dwg);
   return 0;
 }
 

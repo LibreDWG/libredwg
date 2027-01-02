@@ -109,7 +109,7 @@ main (int argc, char *argv[])
 {
   int i = 1;
   int error = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   char *filename_in;
   const char *version = NULL;
   char *filename_out = NULL;
@@ -255,10 +255,15 @@ main (int argc, char *argv[])
           return usage ();
         }
 
-      memset (&dwg, 0, sizeof (Dwg_Data));
-      dwg.opts = opts;
+      dwg = dwg_new ();
+      if (!dwg)
+        {
+          fprintf (stderr, "Out of memory\n");
+          return 1;
+        }
+      dwg->opts = opts;
       printf ("Reading DWG file %s\n", filename_in);
-      error = dwg_read_file (filename_in, &dwg);
+      error = dwg_read_file (filename_in, dwg);
       if (error >= DWG_ERR_CRITICAL)
         {
           fprintf (stderr, "READ ERROR 0x%x\n", error);
@@ -269,20 +274,20 @@ main (int argc, char *argv[])
       if (version)
         {
           printf (" as %s\n", version);
-          if (dwg.header.from_version != dwg.header.version)
-            dwg.header.from_version = dwg.header.version;
+          if (dwg->header.from_version != dwg->header.version)
+            dwg->header.from_version = dwg->header.version;
           // else keep from_version = 0
-          dwg.header.version = dwg_version;
+          dwg->header.version = dwg_version;
         }
       else
         {
           printf ("\n");
         }
-      dat.version = dwg.header.version;
-      dat.from_version = dwg.header.from_version;
+      dat.version = dwg->header.version;
+      dat.from_version = dwg->header.from_version;
 
       if (minimal)
-        dwg.opts |= DWG_OPTS_MINIMAL;
+        dwg->opts |= DWG_OPTS_MINIMAL;
       dat.fh = fopen_output (filename_out, overwrite);
       if (!dat.fh)
         {
@@ -292,8 +297,8 @@ main (int argc, char *argv[])
         }
       else
         {
-          error = binary ? dwg_write_dxfb (&dat, &dwg)
-                         : dwg_write_dxf (&dat, &dwg);
+          error = binary ? dwg_write_dxfb (&dat, dwg)
+                         : dwg_write_dxf (&dat, dwg);
         }
 
       if (error >= DWG_ERR_CRITICAL)
@@ -321,7 +326,7 @@ main (int argc, char *argv[])
 #endif
       )
         {
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           if (need_free)
             free (filename_out);
         }

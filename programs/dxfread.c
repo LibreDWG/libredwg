@@ -57,16 +57,12 @@ int
 main (int argc, char *argv[])
 {
   int c, err, out_json = 1;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = EMPTY_CHAIN (0);
   int copied = 0;
   unsigned char *orig_buf = NULL;
   FILE *outf = stdout;
   char *outfile = NULL;
-
-  memset (&dwg, 0, sizeof (dwg));
-  // a zeroed header.version is R_MC0_0 now. The readers set the real one.
-  dwg.header.version = dwg.header.from_version = R_INVALID;
 
   while ((c = getopt (argc, argv, "jdo:")) > 0)
     {
@@ -165,18 +161,28 @@ main (int argc, char *argv[])
       copied = 1;
     }
 
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      free (orig_buf);
+      return 1;
+    }
+  // a zeroed header.version is R_MC0_0 now. The readers set the real one.
+  dwg->header.version = dwg->header.from_version = R_INVALID;
+
   // Detect input format: JSON starts with '{', DXF starts with "0\n"
   if (dat.size > 1 && dat.chain[0] == '{')
     {
 #ifndef DISABLE_JSON
-      err = dwg_read_json (&dat, &dwg);
+      err = dwg_read_json (&dat, dwg);
       if (err >= DWG_ERR_CRITICAL)
         {
           fprintf (stderr, "Failed to read JSON input\n");
           if (dat.chain != orig_buf)
             free (dat.chain);
           free (orig_buf);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 1;
         }
 #else
@@ -184,20 +190,21 @@ main (int argc, char *argv[])
       if (dat.chain != orig_buf)
         free (dat.chain);
       free (orig_buf);
+      dwg_delete (dwg);
       return 1;
 #endif
     }
   else
     {
 #ifndef DISABLE_DXF
-      err = dwg_read_dxf (&dat, &dwg);
+      err = dwg_read_dxf (&dat, dwg);
       if (err >= DWG_ERR_CRITICAL)
         {
           fprintf (stderr, "Failed to read DXF input\n");
           if (dat.chain != orig_buf)
             free (dat.chain);
           free (orig_buf);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 1;
         }
 #else
@@ -205,6 +212,7 @@ main (int argc, char *argv[])
       if (dat.chain != orig_buf)
         free (dat.chain);
       free (orig_buf);
+      dwg_delete (dwg);
       return 1;
 #endif
     }
@@ -213,25 +221,25 @@ main (int argc, char *argv[])
   // Readers only guarantee from_version; JSON input leaves header.version
   // unset, fix it up like dxf2dwg.c does, else the writer emits $ACADVER
   // INVALI and skips the TABLES/BLOCKS/OBJECTS sections.
-  if (dwg.header.version == R_INVALID)
-    dwg.header.version = dwg.header.from_version;
-  if (dwg.header.from_version == R_INVALID)
-    dwg.header.from_version = dwg.header.version;
+  if (dwg->header.version == R_INVALID)
+    dwg->header.version = dwg->header.from_version;
+  if (dwg->header.from_version == R_INVALID)
+    dwg->header.from_version = dwg->header.version;
   dat.fh = outf;
-  dat.version = dat.from_version = dwg.header.version;
-  dat.codepage = dwg.header.codepage;
+  dat.version = dat.from_version = dwg->header.version;
+  dat.codepage = dwg->header.codepage;
   dat.opts = 0;
   if (out_json)
     {
 #ifndef DISABLE_JSON
-      err = dwg_write_json_dat (&dat, &dwg);
+      err = dwg_write_json_dat (&dat, dwg);
       if (err >= DWG_ERR_CRITICAL)
         {
           fprintf (stderr, "Failed to write JSON output\n");
           if (dat.chain != orig_buf)
             free (dat.chain);
           free (orig_buf);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           if (outf != stdout)
             fclose (outf);
           return 1;
@@ -241,7 +249,7 @@ main (int argc, char *argv[])
       if (dat.chain != orig_buf)
         free (dat.chain);
       free (orig_buf);
-      dwg_free (&dwg);
+      dwg_delete (dwg);
       if (outf != stdout)
         fclose (outf);
       return 1;
@@ -250,14 +258,14 @@ main (int argc, char *argv[])
   else
     {
 #ifndef DISABLE_DXF
-      err = dwg_write_dxf (&dat, &dwg);
+      err = dwg_write_dxf (&dat, dwg);
       if (err >= DWG_ERR_CRITICAL)
         {
           fprintf (stderr, "Failed to write DXF output\n");
           if (dat.chain != orig_buf)
             free (dat.chain);
           free (orig_buf);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           if (outf != stdout)
             fclose (outf);
           return 1;
@@ -267,7 +275,7 @@ main (int argc, char *argv[])
       if (dat.chain != orig_buf)
         free (dat.chain);
       free (orig_buf);
-      dwg_free (&dwg);
+      dwg_delete (dwg);
       if (outf != stdout)
         fclose (outf);
       return 1;
@@ -277,7 +285,7 @@ main (int argc, char *argv[])
   if (dat.chain != orig_buf)
     free (dat.chain);
   free (orig_buf);
-  dwg_free (&dwg);
+  dwg_delete (dwg);
   if (outf != stdout)
     fclose (outf);
   return 0;

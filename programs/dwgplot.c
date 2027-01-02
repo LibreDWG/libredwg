@@ -78,7 +78,7 @@
 
 static int opts = 0;
 static int mspace = 0; // only mspace, even when pspace is defined
-Dwg_Data g_dwg;
+Dwg_Data *g_dwg;
 static double model_xmin, model_ymin, model_xmax, model_ymax;
 static plPlotter *plotter;
 // the current point and the start of the open libplot path
@@ -212,10 +212,10 @@ static Dwg_Object *
 table_object (const BITCODE_H ref, const char *table)
 {
   BITCODE_H hdl;
-  if (!ref || ref->obj || g_dwg.header.from_version >= R_13b1)
+  if (!ref || ref->obj || g_dwg->header.from_version >= R_13b1)
     return ref ? ref->obj : NULL;
-  hdl = dwg_find_tablehandle_index (&g_dwg, ref->r11_idx, table);
-  return hdl ? dwg_ref_object (&g_dwg, hdl) : NULL;
+  hdl = dwg_find_tablehandle_index (g_dwg, ref->r11_idx, table);
+  return hdl ? dwg_ref_object (g_dwg, hdl) : NULL;
 }
 
 // Whether the layer is frozen in the VIEWPORT drawn
@@ -248,7 +248,7 @@ layer_hidden (const Dwg_Object *layer)
 {
   const Dwg_Object_LAYER *_obj = layer->tio.object->tio.LAYER;
   return layer == defpoints || _obj->frozen
-         || (g_dwg.header.from_version >= R_2000b && !_obj->plotflag)
+         || (g_dwg->header.from_version >= R_2000b && !_obj->plotflag)
          || viewport_frozen (layer);
 }
 
@@ -301,7 +301,7 @@ entity_lweight (Dwg_Object_Entity *ent)
   // dxf_cvt_lweight gives 100ths of a mm; mm is lw/100, not lw/1000.
   int lw = dxf_cvt_lweight (ent->linewt);
   // ByLayer, since R2000
-  if (lw == -1 && g_dwg.header.from_version >= R_2000)
+  if (lw == -1 && g_dwg->header.from_version >= R_2000)
     {
       const Dwg_Object *layer = entity_layer (ent);
       if (layer && layer->fixedtype == DWG_TYPE_LAYER)
@@ -371,7 +371,7 @@ static int
 entity_ltype_flags (const Dwg_Object_Entity *ent)
 {
   int idx;
-  if (g_dwg.header.from_version >= R_13b1)
+  if (g_dwg->header.from_version >= R_13b1)
     return ent->ltype_flags;
   // an index: 32767, or 255 (-1) before R11, is ByLayer
   idx = ent->ltype ? ent->ltype->r11_idx : 32767;
@@ -426,7 +426,7 @@ static int
 ltype_lengths (const Dwg_Object_LTYPE *lt, double len[12])
 {
   int i, n = 0;
-  if (g_dwg.header.from_version < R_13b1)
+  if (g_dwg->header.from_version < R_13b1)
     for (i = 0; i < lt->numdashes && i < 12; i++)
       len[n++] = lt->dashes_r11[i];
   else if (lt->dashes)
@@ -439,10 +439,10 @@ ltype_lengths (const Dwg_Object_LTYPE *lt, double len[12])
 static double
 ltype_scale (const Dwg_Object_Entity *ent)
 {
-  double scale = g_dwg.header_vars.LTSCALE;
+  double scale = g_dwg->header_vars.LTSCALE;
   if (!(scale > 0.0 && isfinite (scale)))
     scale = 1.0;
-  if (g_dwg.header.from_version >= R_13b1 && ent->ltype_scale > 0.0
+  if (g_dwg->header.from_version >= R_13b1 && ent->ltype_scale > 0.0
       && isfinite (ent->ltype_scale))
     scale *= ent->ltype_scale;
   return scale * viewport_ltscale;
@@ -2649,7 +2649,7 @@ output_INSERT (Dwg_Object *obj)
   Dwg_Entity_INSERT *insert = obj->tio.entity->tio.INSERT;
   BITCODE_3DPOINT scale = insert->scale;
   // before R13 a scale not stored in the DWG is 1
-  if (g_dwg.header.from_version < R_13b1)
+  if (g_dwg->header.from_version < R_13b1)
     {
       const BITCODE_RS stored = obj->tio.entity->opts_r11;
       if (!(stored & 1))
@@ -3749,7 +3749,7 @@ static int
 viewport_shown (const Dwg_Entity_VIEWPORT *vp)
 {
   return !(vp->status_flag & VIEWPORT_OFF)
-         && g_dwg.header.from_version >= R_2000b
+         && g_dwg->header.from_version >= R_2000b
          && fabs (vp->VIEWDIR.x) <= 1e-9 * vp->VIEWDIR.z
          && fabs (vp->VIEWDIR.y) <= 1e-9 * vp->VIEWDIR.z && vp->VIEWSIZE > 0.0
          && isfinite (vp->height / vp->VIEWSIZE);
@@ -3985,7 +3985,7 @@ viewport_model (const Dwg_Entity_VIEWPORT *vp, const Dwg_Object *model)
   const BITCODE_3BD t = vp->view_target;
   double saved[6];
   clip_region (vp);
-  viewport_ltscale = g_dwg.header_vars.PSLTSCALE ? 1.0 / s : 1.0;
+  viewport_ltscale = g_dwg->header_vars.PSLTSCALE ? 1.0 / s : 1.0;
   push_transform (a, b, -b, a,
                   vp->center.x - s * vp->VIEWCTR.x - a * t.x + b * t.y,
                   vp->center.y - s * vp->VIEWCTR.y - b * t.x - a * t.y, saved);
@@ -4012,7 +4012,7 @@ output_VIEWPORT (Dwg_Object *obj)
       || (!(vp->status_flag & VIEWPORT_CLIPPED_BY_ENTITY)
           && !entity_invisible (obj)))
     viewport_border (obj);
-  model = dwg_model_space_ref (&g_dwg);
+  model = dwg_model_space_ref (g_dwg);
   if (!measuring && model && viewport_shown (vp))
     viewport_model (vp, model->obj);
 }
@@ -4423,24 +4423,30 @@ main (int argc, char *argv[])
   if (i >= argc)
     return usage ();
 
-  memset (&g_dwg, 0, sizeof (Dwg_Data));
-  g_dwg.opts = opts;
-  error = dwg_read_file (argv[i], &g_dwg);
+  g_dwg = dwg_new ();
+  if (!g_dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
+  g_dwg->opts = opts;
+  error = dwg_read_file (argv[i], g_dwg);
   if (error >= DWG_ERR_CRITICAL)
     {
       fprintf (stderr, "Error: Could not read DWG file %s, error: 0x%x\n",
                argv[i], error);
+      dwg_delete (g_dwg);
       return 1;
     }
   {
-    BITCODE_H ref = dwg_find_tablehandle (&g_dwg, "DEFPOINTS", "LAYER");
-    defpoints = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
-    ref = dwg_find_tablehandle (&g_dwg, "0", "LAYER");
-    layer0 = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
-    ref = dwg_find_tablehandle (&g_dwg, "BYLAYER", "LTYPE");
-    ltype_bylayer = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
-    ref = dwg_find_tablehandle (&g_dwg, "BYBLOCK", "LTYPE");
-    ltype_byblock = ref ? dwg_ref_object (&g_dwg, ref) : NULL;
+    BITCODE_H ref = dwg_find_tablehandle (g_dwg, "DEFPOINTS", "LAYER");
+    defpoints = ref ? dwg_ref_object (g_dwg, ref) : NULL;
+    ref = dwg_find_tablehandle (g_dwg, "0", "LAYER");
+    layer0 = ref ? dwg_ref_object (g_dwg, ref) : NULL;
+    ref = dwg_find_tablehandle (g_dwg, "BYLAYER", "LTYPE");
+    ltype_bylayer = ref ? dwg_ref_object (g_dwg, ref) : NULL;
+    ref = dwg_find_tablehandle (g_dwg, "BYBLOCK", "LTYPE");
+    ltype_byblock = ref ? dwg_ref_object (g_dwg, ref) : NULL;
   }
 
   if (!format)
@@ -4452,6 +4458,7 @@ main (int argc, char *argv[])
       if (!outfh)
         {
           fprintf (stderr, "Cannot write %s: %s\n", outfile, output_error ());
+          dwg_delete (g_dwg);
           return 1;
         }
     }
@@ -4471,13 +4478,13 @@ main (int argc, char *argv[])
       pl_deleteplparams (params);
       if (outfile)
         fclose (outfh);
-      dwg_free (&g_dwg);
+      dwg_delete (g_dwg);
       return 1;
     }
 
   if (opts)
     fprintf (stderr, "\nplot\n====\n");
-  output_plot (&g_dwg);
+  output_plot (g_dwg);
   pl_deletepl_r (plotter);
   pl_deleteplparams (params);
   if (outfile)
@@ -4496,13 +4503,13 @@ main (int argc, char *argv[])
 #endif
 
   // forget about leaks. really huge DWG's need endlessly here.
-  if ((g_dwg.header.version && g_dwg.num_objects < 1000) || force_free
+  if ((g_dwg->header.version && g_dwg->num_objects < 1000) || force_free
 #ifdef HAVE_VALGRIND_VALGRIND_H
       || (RUNNING_ON_VALGRIND)
 #endif
   )
     {
-      dwg_free (&g_dwg);
+      dwg_delete (g_dwg);
     }
   return 0;
 }

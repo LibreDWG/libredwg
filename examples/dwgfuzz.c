@@ -171,7 +171,7 @@ int
 main (int argc, char *argv[])
 {
   int i = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = { 0 };
   Bit_Chain out_dat = { 0 };
   FILE *fp;
@@ -248,7 +248,6 @@ main (int argc, char *argv[])
     return 1;
 #endif
 
-  memset (&dwg, 0, sizeof (dwg));
   dat.chain = NULL;
   // dat.opts = 3;;
 #if FUZZ_MODE == FUZZ_INMEM
@@ -293,6 +292,12 @@ main (int argc, char *argv[])
         exit (1);
       if (dat.size < 100)
         continue; // useful minimum input length
+      dwg = dwg_new ();
+      if (!dwg)
+        {
+          fprintf (stderr, "Out of memory\n");
+          return 1;
+        }
       memset (&out_dat, 0, sizeof (out_dat));
       bit_chain_set_version (&out_dat, &dat);
 #ifdef _WIN32
@@ -304,16 +309,16 @@ main (int argc, char *argv[])
       switch (mode)
         {
         case DWG:
-          if (dwg_decode (&dat, &dwg) >= DWG_ERR_CRITICAL)
+          if (dwg_decode (&dat, dwg) >= DWG_ERR_CRITICAL)
             exit (0);
           break;
 #if defined(USE_WRITE) && !defined(DISABLE_DXF)
         case INDXF:
-          if (dwg_read_dxf (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_read_dxf (&dat, dwg) < DWG_ERR_CRITICAL)
             {
               if (dat.version == R_2007)
                 out_dat.version = R_2010;
-              if (dwg_encode (&dwg, &out_dat) >= DWG_ERR_CRITICAL)
+              if (dwg_encode (dwg, &out_dat) >= DWG_ERR_CRITICAL)
                 exit (0);
               free (out_dat.chain);
               out_dat.chain = NULL;
@@ -322,13 +327,17 @@ main (int argc, char *argv[])
 #endif
 #if defined(USE_WRITE)
         case RW:
-          if (dwg_decode (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_decode (&dat, dwg) < DWG_ERR_CRITICAL)
             {
               if (dat.version == R_2007)
                 out_dat.version = R_2010;
-              if (dwg_encode (&dwg, &out_dat) >= DWG_ERR_CRITICAL)
+              if (dwg_encode (dwg, &out_dat) >= DWG_ERR_CRITICAL)
                 exit (0);
-              if (dwg_decode (&out_dat, &dwg) >= DWG_ERR_CRITICAL)
+              dwg_delete (dwg);
+              dwg = dwg_new ();
+              if (!dwg)
+                exit (1);
+              if (dwg_decode (&out_dat, dwg) >= DWG_ERR_CRITICAL)
                 exit (0);
               free (out_dat.chain);
               out_dat.chain = NULL;
@@ -336,23 +345,30 @@ main (int argc, char *argv[])
           break;
         case ADD:
           {
-            Dwg_Data *dwgp = &dwg;
-            if (dwg_fuzz_dat (&dwgp, &dat) == 0)
+            dwg_delete (dwg);
+            dwg = NULL; // created by dwg_fuzz_dat
+            if (dwg_fuzz_dat (&dwg, &dat) == 0)
               {
                 int error;
                 out_dat.byte = 0;
                 out_dat.bit = 0;
-                out_dat.from_version = dwg.header.from_version;
-                out_dat.version = dwg.header.version;
-                out_dat.opts = dwg.opts;
-                error = dwg_encode (&dwg, &out_dat); // dwg -> out_dat
+                out_dat.from_version = dwg->header.from_version;
+                out_dat.version = dwg->header.version;
+                out_dat.opts = dwg->opts;
+                error = dwg_encode (dwg, &out_dat); // dwg -> out_dat
                 if (error >= DWG_ERR_CRITICAL)
                   exit (0);
 
                 out_dat.byte = 0;
                 out_dat.bit = 0;
-                memset (&dwg, 0, sizeof (Dwg_Data));
-                error = dwg_decode (&out_dat, &dwg); // out_dat -> dwg
+                dwg_delete (dwg);
+                dwg = dwg_new ();
+                if (!dwg)
+                  {
+                    fprintf (stderr, "Out of memory\n");
+                    return 1;
+                  }
+                error = dwg_decode (&out_dat, dwg); // out_dat -> dwg
                 if (error >= DWG_ERR_CRITICAL)
                   exit (0);
               }
@@ -361,43 +377,43 @@ main (int argc, char *argv[])
 #endif
 #if defined(USE_WRITE) && !defined(DISABLE_JSON)
         case INJSON:
-          if (dwg_read_json (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_read_json (&dat, dwg) < DWG_ERR_CRITICAL)
             {
               if (dat.version == R_2007)
                 out_dat.version = R_2010;
-              if (dwg_encode (&dwg, &out_dat) >= DWG_ERR_CRITICAL)
+              if (dwg_encode (dwg, &out_dat) >= DWG_ERR_CRITICAL)
                 exit (0);
             }
           break;
 #endif
 #ifndef DISABLE_DXF
         case DXF:
-          if (dwg_decode (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_decode (&dat, dwg) < DWG_ERR_CRITICAL)
             {
-              if (dwg_write_dxf (&out_dat, &dwg) >= DWG_ERR_CRITICAL)
+              if (dwg_write_dxf (&out_dat, dwg) >= DWG_ERR_CRITICAL)
                 exit (0);
             }
           break;
         case DXFB:
-          if (dwg_decode (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_decode (&dat, dwg) < DWG_ERR_CRITICAL)
             {
-              if (dwg_write_dxfb (&out_dat, &dwg) >= DWG_ERR_CRITICAL)
+              if (dwg_write_dxfb (&out_dat, dwg) >= DWG_ERR_CRITICAL)
                 exit (0);
             }
           break;
 #endif
 #ifndef DISABLE_JSON
         case JSON:
-          if (dwg_decode (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_decode (&dat, dwg) < DWG_ERR_CRITICAL)
             {
-              if (dwg_write_json_dat (&out_dat, &dwg) >= DWG_ERR_CRITICAL)
+              if (dwg_write_json_dat (&out_dat, dwg) >= DWG_ERR_CRITICAL)
                 exit (0);
             }
           break;
         case GEOJSON:
-          if (dwg_decode (&dat, &dwg) < DWG_ERR_CRITICAL)
+          if (dwg_decode (&dat, dwg) < DWG_ERR_CRITICAL)
             {
-              if (dwg_write_geojson_dat (&out_dat, &dwg) >= DWG_ERR_CRITICAL)
+              if (dwg_write_geojson_dat (&out_dat, dwg) >= DWG_ERR_CRITICAL)
                 exit (0);
             }
           break;
@@ -408,8 +424,8 @@ main (int argc, char *argv[])
         }
       free (out_dat.chain);
       fclose (out_dat.fh);
+      dwg_delete (dwg);
     }
-  dwg_free (&dwg);
   return 0;
 }
 
@@ -778,7 +794,7 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
         dwg_point_3d *fitpts = scan_pts3d (i1, &p);
         if (i1 && fitpts
             && SCANF (p, ") (%lf %lf %lf) (%lf %lf %lf)", &pt2.x, &pt2.y,
-                       &pt2.z, &pt3.x, &pt3.y, &pt3.z))
+                      &pt2.z, &pt3.x, &pt3.y, &pt3.z))
           {
             dwg_add_SPLINE (hdr, i1, fitpts, &pt2, &pt3);
           }
@@ -786,7 +802,7 @@ dwg_fuzz_dat (Dwg_Data **restrict dwgp, Bit_Chain *restrict dat)
       }
       else if (mtext
                && SCANF (p, "leader %d ((%lf %lf %lf)", &i1, &pt1.x, &pt1.y,
-                          &pt1.z))
+                         &pt1.z))
       {
         dwg_point_3d *pts = scan_pts3d (i1, &p);
         if (i1 && pts && SCANF (p, ") mtext %d", &i2))

@@ -119,7 +119,7 @@ __AFL_FUZZ_INIT ();
 int
 main (int argc, char *argv[])
 {
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = { 0 };
   Bit_Chain out_dat = { 0 };
   FILE *fp;
@@ -128,6 +128,9 @@ main (int argc, char *argv[])
   dat.chain = NULL;
   dat.version = R_2000;
   printf ("Fuzzing in_json + encode from shared memory\n");
+  dwg = dwg_new ();
+  if (!dwg)
+    return 1;
 
 #  ifdef AFL_SHARED_MEM
   dat.chain = __AFL_FUZZ_TESTCASE_BUF;
@@ -154,21 +157,25 @@ main (int argc, char *argv[])
         if (dat.size < 100)
           continue; // useful minimum input length
 
-        if (dwg_read_json (&dat, &dwg) <= DWG_ERR_CRITICAL)
+        if (dwg_read_json (&dat, dwg) <= DWG_ERR_CRITICAL)
           {
             memset (&out_dat, 0, sizeof (out_dat));
             bit_chain_set_version (&out_dat, &dat);
-            dwg.header.version = out_dat.version = dwg.header.from_version;
-            out_dat.codepage = dwg.header.codepage;
-            if (dwg_encode (&dwg, &out_dat) >= DWG_ERR_CRITICAL)
+            dwg->header.version = out_dat.version = dwg->header.from_version;
+            out_dat.codepage = dwg->header.codepage;
+            if (dwg_encode (dwg, &out_dat) >= DWG_ERR_CRITICAL)
               exit (0);
             free (out_dat.chain);
+            dwg_delete (dwg);
+            dwg = dwg_new ();
+            if (!dwg)
+              exit (0);
           }
         else
           exit (0);
       }
   }
-  dwg_free (&dwg);
+  dwg_delete (dwg);
 }
 #  define main orig_main
 int orig_main (int argc, char *argv[]);
@@ -179,7 +186,7 @@ main (int argc, char *argv[])
 {
   int i = 1;
   int error = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   const char *fmt = NULL;
   const char *infile = NULL;
   char *outfile = NULL;
@@ -321,10 +328,15 @@ main (int argc, char *argv[])
     }
 
   // allow stdin, but require -I|--format then
-  memset (&dwg, 0, sizeof (Dwg_Data));
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
   // a zeroed header.version is R_MC0_0 now. The readers set the real one.
-  dwg.header.version = dwg.header.from_version = R_INVALID;
-  dat.opts = dwg.opts = opts;
+  dwg->header.version = dwg->header.from_version = R_INVALID;
+  dat.opts = dwg->opts = opts;
   dat.version = R_2018; // initial target for the importer
 
   if (infile)
@@ -334,6 +346,7 @@ main (int argc, char *argv[])
       if (!dat.fh || fstat (fileno (dat.fh), &attrib))
         {
           fprintf (stderr, "Could not read file '%s'\n", infile);
+          dwg_delete (dwg);
           exit (1);
         }
       dat.size = attrib.st_size;
@@ -353,7 +366,7 @@ main (int argc, char *argv[])
                  infile ? infile : "from stdin");
       if (infile)
         dat_read_file (&dat, dat.fh, infile);
-      error = dwg_read_json (&dat, &dwg);
+      error = dwg_read_json (&dat, dwg);
     }
   else
 #  endif
@@ -370,9 +383,9 @@ main (int argc, char *argv[])
                    "Warning: still highly experimental and untested.\n");
         }
       if (infile)
-        error = dxf_read_file (infile, &dwg); // ascii or binary
+        error = dxf_read_file (infile, dwg); // ascii or binary
       else
-        error = dwg_read_dxfb (&dat, &dwg);
+        error = dwg_read_dxfb (&dat, dwg);
     }
   else if ((fmt && !strcasecmp (fmt, "DXF"))
            || (infile && (strstr (infile, ".dxf") || strstr (infile, ".DXF"))))
@@ -383,9 +396,9 @@ main (int argc, char *argv[])
                    infile ? infile : "from stdin");
         }
       if (infile)
-        error = dxf_read_file (infile, &dwg); // ascii or binary
+        error = dxf_read_file (infile, dwg); // ascii or binary
       else
-        error = dwg_read_dxf (&dat, &dwg);
+        error = dwg_read_dxf (&dat, dwg);
     }
   else
 #endif
@@ -399,20 +412,21 @@ main (int argc, char *argv[])
       if (infile)
         fclose (dat.fh);
       free (dat.chain);
+      dwg_delete (dwg);
       exit (1);
     }
 
   free (dat.chain);
   if (infile && dat.fh)
     fclose (dat.fh);
-  if (error >= DWG_ERR_CRITICAL || dwg.header.from_version == R_INVALID)
+  if (error >= DWG_ERR_CRITICAL || dwg->header.from_version == R_INVALID)
     goto free;
 
   if (dwg_version == R_INVALID)
-    dwg_version = dwg.header.from_version;
-  if (dwg.header.from_version == R_INVALID)
+    dwg_version = dwg->header.from_version;
+  if (dwg->header.from_version == R_INVALID)
     fprintf (stderr, "Unknown DWG header.from_version\n");
-  dat.version = dwg.header.version = dwg_version;
+  dat.version = dwg->header.version = dwg_version;
 
   if (!outfile)
     {
@@ -431,8 +445,8 @@ main (int argc, char *argv[])
     }
   else
     {
-      dwg.opts |= opts;
-      error = dwg_write_file (outfile, &dwg);
+      dwg->opts |= opts;
+      error = dwg_write_file (outfile, dwg);
     }
 
 free:
@@ -448,13 +462,13 @@ free:
   }
 #endif
   // forget about leaks. really huge DWG's need endlessly here.
-  if ((dwg.header.version && dwg.num_objects < 1000) || force_free
+  if ((dwg->header.version && dwg->num_objects < 1000) || force_free
 #ifdef HAVE_VALGRIND_VALGRIND_H
       || (RUNNING_ON_VALGRIND)
 #endif
   )
     {
-      dwg_free (&dwg);
+      dwg_delete (dwg);
     }
 
   if (error >= DWG_ERR_CRITICAL)

@@ -1789,51 +1789,56 @@ grep_file (const char *restrict filename)
 {
   int error;
   int count = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Dwg_Object_Ref *mspace_ref = NULL;
-  memset (&dwg, 0, sizeof (Dwg_Data));
-  dwg.opts = 0;
-  error = dwg_read_file (filename, &dwg);
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 0;
+    }
+  error = dwg_read_file (filename, dwg);
   if (error > DWG_ERR_CRITICAL)
     {
       fprintf (stderr, "Error: Could not read DWG file %s, error: 0x%x\n",
                filename, error);
+      dwg_delete (dwg);
       return 0;
     }
 
   if (!opt_text)
-    count += match_OBJECTS (filename, &dwg);
-  if (dwg.header.version < R_13b1)
+    count += match_OBJECTS (filename, dwg);
+  if (dwg->header.version < R_13b1)
     { // FIXME hack
       // mspace_ref = (Dwg_Object_Ref *)calloc (1, sizeof
-      // (Dwg_Object_Ref)); mspace_ref->obj = &dwg.object[0];
-      count += match_preR13_entities (filename, &dwg, false);
+      // (Dwg_Object_Ref)); mspace_ref->obj = &dwg->object[0];
+      count += match_preR13_entities (filename, dwg, false);
     }
   else
-    mspace_ref = dwg_model_space_ref (&dwg);
+    mspace_ref = dwg_model_space_ref (dwg);
 
   if (!opt_tables)
     count += match_BLOCK_HEADER (filename, mspace_ref);
   if (opt_blocks)
     {
-      if (dwg.header.version < R_13b1)
-        count += match_preR13_entities (filename, &dwg, true);
+      if (dwg->header.version < R_13b1)
+        count += match_preR13_entities (filename, dwg, true);
       else
         for (long k = 0;
-             dwg.block_control.entries && k < dwg.block_control.num_entries;
+             dwg->block_control.entries && k < dwg->block_control.num_entries;
              k++)
           {
-            count
-                += match_BLOCK_HEADER (filename, dwg.block_control.entries[k]);
+            count += match_BLOCK_HEADER (filename,
+                                         dwg->block_control.entries[k]);
           }
     }
   if (!opt_tables)
-    count += match_BLOCK_HEADER (filename, dwg_paper_space_ref (&dwg));
+    count += match_BLOCK_HEADER (filename, dwg_paper_space_ref (dwg));
 
   fflush (stdout);
-  // if (dwg.header.version < R_13b1)
+  // if (dwg->header.version < R_13b1)
   //   free (mspace_ref);
-  dwg_free (&dwg);
+  dwg_delete (dwg);
   return count;
 }
 

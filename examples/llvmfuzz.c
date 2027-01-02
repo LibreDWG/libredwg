@@ -83,7 +83,7 @@ enforce_null_termination (Bit_Chain *dat, bool enforce)
 int
 LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
 {
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = { 0 };
   Bit_Chain out_dat = { 0 };
   int copied = 0;
@@ -110,17 +110,19 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
 
   dat.chain = (unsigned char *)data;
   dat.size = size;
-  memset (&dwg, 0, sizeof (dwg));
 
   /* Cap input size to prevent OOM/timeout in fuzzing */
   if (size > 10 * 1024 * 1024)
     return 0;
+  dwg = dwg_new ();
+  if (!dwg)
+    return 0;
   // Detect the input format: DWG, DXF or JSON
   if (dat.size > 2 && dat.chain[0] == 'A' && dat.chain[1] == 'C')
     {
-      if (dwg_decode (&dat, &dwg) >= DWG_ERR_CRITICAL)
+      if (dwg_decode (&dat, dwg) >= DWG_ERR_CRITICAL)
         {
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 0;
         }
     }
@@ -128,32 +130,35 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
   else if (dat.size > 1 && dat.chain[0] == '{')
     {
       copied = enforce_null_termination (&dat, true);
-      if (dwg_read_json (&dat, &dwg) >= DWG_ERR_CRITICAL)
+      if (dwg_read_json (&dat, dwg) >= DWG_ERR_CRITICAL)
         {
           if (copied)
             bit_chain_free (&dat);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 0;
         }
       dat.opts |= DWG_OPTS_INJSON;
-      dwg.opts |= DWG_OPTS_INJSON;
+      dwg->opts |= DWG_OPTS_INJSON;
     }
 #endif
 #ifndef DISABLE_DXF
   else
     {
       copied = enforce_null_termination (&dat, false);
-      if (dwg_read_dxf (&dat, &dwg) >= DWG_ERR_CRITICAL)
+      if (dwg_read_dxf (&dat, dwg) >= DWG_ERR_CRITICAL)
         {
           if (copied)
             bit_chain_free (&dat);
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           return 0;
         }
     }
 #else
   else
-    return 0;
+    {
+      dwg_delete (dwg);
+      return 0;
+    }
 #endif
 
   memset (&out_dat, 0, sizeof (out_dat));
@@ -179,86 +184,86 @@ LLVMFuzzerTestOneInput (const unsigned char *data, size_t size)
           {
           // TODO support preR13, many downconverters still missing
           case 0:
-            out_dat.version = dwg.header.version = R_1_40;
+            out_dat.version = dwg->header.version = R_1_40;
             break;
           case 1:
-            out_dat.version = dwg.header.version = R_2_20;
+            out_dat.version = dwg->header.version = R_2_20;
             break;
           case 2:
-            out_dat.version = dwg.header.version = R_2_10;
+            out_dat.version = dwg->header.version = R_2_10;
             break;
           case 3:
-            out_dat.version = dwg.header.version = R_2_21;
+            out_dat.version = dwg->header.version = R_2_21;
             break;
           case 4:
-            out_dat.version = dwg.header.version = R_2_4;
+            out_dat.version = dwg->header.version = R_2_4;
             break;
           case 5:
-            out_dat.version = dwg.header.version = R_2_6;
+            out_dat.version = dwg->header.version = R_2_6;
             break;
           case 6:
-            out_dat.version = dwg.header.version = R_9;
+            out_dat.version = dwg->header.version = R_9;
             break;
           case 7:
-            out_dat.version = dwg.header.version = R_10;
+            out_dat.version = dwg->header.version = R_10;
             break;
           case 8:
-            out_dat.version = dwg.header.version = R_11;
+            out_dat.version = dwg->header.version = R_11;
             break;
           case 9:
-            out_dat.version = dwg.header.version = R_12;
+            out_dat.version = dwg->header.version = R_12;
             break;
           case 10:
-            out_dat.version = dwg.header.version = R_13;
+            out_dat.version = dwg->header.version = R_13;
             break;
           case 11:
-            out_dat.version = dwg.header.version = R_13c3;
+            out_dat.version = dwg->header.version = R_13c3;
             break;
           case 12:
-            out_dat.version = dwg.header.version = R_14;
+            out_dat.version = dwg->header.version = R_14;
             break;
           case 13:
-            out_dat.version = dwg.header.version = R_2000;
+            out_dat.version = dwg->header.version = R_2000;
             break;
           case 14:
-            out_dat.version = dwg.header.version = R_2004;
+            out_dat.version = dwg->header.version = R_2004;
             break;
           case 15:
-            out_dat.version = dwg.header.version = R_2010;
+            out_dat.version = dwg->header.version = R_2010;
             break;
           case 16:
-            out_dat.version = dwg.header.version = R_2013;
+            out_dat.version = dwg->header.version = R_2013;
             break;
           case 17:
-            out_dat.version = dwg.header.version = R_2018;
+            out_dat.version = dwg->header.version = R_2018;
             break;
           default: // favor this one
-            out_dat.version = dwg.header.version = R_2000;
+            out_dat.version = dwg->header.version = R_2000;
             break;
           }
-        dwg_encode (&dwg, &out_dat);
+        dwg_encode (dwg, &out_dat);
         break;
       }
 #ifndef DISABLE_DXF
     case 1:
-      dwg_write_dxf (&out_dat, &dwg);
+      dwg_write_dxf (&out_dat, dwg);
       break;
     case 2: // experimental
-      dwg_write_dxfb (&out_dat, &dwg);
+      dwg_write_dxfb (&out_dat, dwg);
       break;
 #  ifndef DISABLE_JSON
     case 3:
-      dwg_write_json_dat (&out_dat, &dwg);
+      dwg_write_json_dat (&out_dat, dwg);
       break;
     case 4:
-      dwg_write_geojson_dat (&out_dat, &dwg);
+      dwg_write_geojson_dat (&out_dat, dwg);
       break;
 #  endif
 #endif
     default:
       break;
     }
-  dwg_free (&dwg);
+  dwg_delete (dwg);
   free (out_dat.chain);
   fclose (out_dat.fh);
   // unlink (tmp_file);

@@ -431,7 +431,7 @@ main (int argc, char *argv[])
   int error;
   char *outfile;
   int i = 1;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
 
   int c;
 #ifdef HAVE_GETOPT_LONG
@@ -524,21 +524,26 @@ main (int argc, char *argv[])
   if (i >= argc)
     return usage ();
 
-  memset (&dwg, 0, sizeof (Dwg_Data));
-  dwg.opts = opts;
-  error = dwg_read_file (argv[i], &dwg);
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
+  dwg->opts = opts;
+  error = dwg_read_file (argv[i], dwg);
   if (error >= DWG_ERR_CRITICAL)
     {
       fprintf (stderr, "READ ERROR 0x%x\n", error);
-      dwg_free (&dwg);
+      dwg_delete (dwg);
       return 1;
     }
 
   outfile = suffix (argv[i], "ps");
-  create_postscript (&dwg, outfile);
+  create_postscript (dwg, outfile);
 
   printf ("Success! See the file '%s'\n", outfile);
   free (outfile);
-  dwg_free (&dwg);
+  dwg_delete (dwg);
   return 0;
 }

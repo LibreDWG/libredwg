@@ -37,7 +37,7 @@
 #include "geom.h"
 
 static int opts = 0;
-static dwg_data g_dwg;
+static dwg_data *g_dwg;
 static double model_xmin, model_ymin;
 static double page_width, page_height, scale;
 
@@ -120,13 +120,18 @@ test_SVG (char *filename)
 {
   int error;
 
-  memset (&g_dwg, 0, sizeof (dwg_data));
-  g_dwg.opts = opts;
-  error = dwg_read_file (filename, &g_dwg);
+  g_dwg = dwg_new ();
+  if (!g_dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
+  g_dwg->opts = opts;
+  error = dwg_read_file (filename, g_dwg);
   if (error < DWG_ERR_CRITICAL)
-    output_SVG (&g_dwg);
+    output_SVG (g_dwg);
 
-  dwg_free (&g_dwg);
+  dwg_delete (g_dwg);
   /* This value is the return value for `main',
      so clamp it to either 0 or 1.  */
   return error < DWG_ERR_CRITICAL ? 0 : 1;

@@ -93,7 +93,7 @@ bmp_free_dwg (Dwg_Data *dwg)
       || (RUNNING_ON_VALGRIND)
 #endif
   )
-    dwg_free (dwg);
+    dwg_delete (dwg);
 }
 
 #pragma pack(1)
@@ -107,7 +107,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
   BITCODE_RC type = 0;
   size_t retval;
   FILE *fh;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   struct _BITMAP_HEADER
   {
     char magic[2];
@@ -118,21 +118,26 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
   const char *typenames[] = { "", "header", "bmp", "wmf", "", "", "png" };
   const char *typename;
 
-  memset (&dwg, 0, sizeof (Dwg_Data));
-  dwg.opts = opts;
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
+  dwg->opts = opts;
   /* Read dwg data */
-  error = dwg_read_file (dwgfile, &dwg);
+  error = dwg_read_file (dwgfile, dwg);
   if (error >= DWG_ERR_CRITICAL)
     {
       fprintf (stderr, "Unable to read file %s. ERROR 0x%x\n", dwgfile, error);
       if (must_free)
         free (bmpfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       return 1; // the error codes do not fit into an exit status
     }
 
   /* Get DIB bitmap data */
-  data = dwg_bmp (&dwg, &size, &type);
+  data = dwg_bmp (dwg, &size, &type);
   if (type <= 6)
     typename = typenames[type];
   else
@@ -142,13 +147,13 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       fprintf (stderr, "No thumbnail image in %s\n", dwgfile);
       if (must_free)
         free (bmpfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       return 0;
     }
   if (!*typename)
     {
       fprintf (stderr, "Unknown thumbnail type %u in %s\n", type, dwgfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       return 0;
     }
   if (size < 1)
@@ -156,18 +161,18 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       fprintf (stderr, "Empty thumbnail data in %s\n", dwgfile);
       if (must_free)
         free (bmpfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       return -3;
     }
-  if (size > dwg.thumbnail.size)
+  if (size > dwg->thumbnail.size)
     {
       fprintf (stderr,
                "Invalid thumbnail data in %s,"
                " size " FORMAT_RL " > %" PRIuSIZE "\n",
-               dwgfile, size, dwg.thumbnail.size);
+               dwgfile, size, dwg->thumbnail.size);
       if (must_free)
         free (bmpfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       return -3;
     }
   if (type != 2 && *typename)
@@ -185,7 +190,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
                output_error ());
       if (must_free)
         free (bmpfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       return -4;
     }
 
@@ -201,7 +206,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
       retval = fwrite (&bmp_h.magic[0], sizeof (char), 2, fh);
       if (!retval)
         {
-          bmp_free_dwg (&dwg);
+          bmp_free_dwg (dwg);
           perror ("writing BMP magic");
           fclose (fh);
           return 1;
@@ -211,7 +216,7 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
         {
           if (must_free)
             free (bmpfile);
-          bmp_free_dwg (&dwg);
+          bmp_free_dwg (dwg);
           perror ("writing BMP file_size");
           fclose (fh);
           return 1;
@@ -225,13 +230,13 @@ get_bmp (char *dwgfile, char *bmpfile, bool must_free)
     {
       if (must_free)
         free (bmpfile);
-      bmp_free_dwg (&dwg);
+      bmp_free_dwg (dwg);
       perror ("writing thumbnail data");
       return 1;
     }
 
   printf ("Success. Written thumbnail image to '%s'\n", bmpfile);
-  bmp_free_dwg (&dwg);
+  bmp_free_dwg (dwg);
   if (must_free)
     free (bmpfile);
   return 0;

@@ -82,7 +82,7 @@ main (int argc, char *argv[])
   long i = 1;
   int flags = 0, on = 0, extnames = 0;
   char *filename_in;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Dwg_Object *obj;
   Dwg_Object_LAYER *layer;
   Dwg_Object_LAYER_CONTROL *_ctrl;
@@ -142,15 +142,20 @@ main (int argc, char *argv[])
     return usage ();
 
   filename_in = argv[i];
-  memset (&dwg, 0, sizeof (Dwg_Data));
-  error = dwg_read_file (filename_in, &dwg);
+  dwg = dwg_new ();
+  if (!dwg)
+    {
+      fprintf (stderr, "Out of memory\n");
+      return 1;
+    }
+  error = dwg_read_file (filename_in, dwg);
   if (error >= DWG_ERR_CRITICAL)
     {
       fprintf (stderr, "READ ERROR %s: 0x%x\n", filename_in, error);
       goto done;
     }
 
-  obj = dwg_get_first_object (&dwg, DWG_TYPE_LAYER_CONTROL);
+  obj = dwg_get_first_object (dwg, DWG_TYPE_LAYER_CONTROL);
   if (!obj)
     {
       fprintf (stderr, "No layers found\n");
@@ -174,10 +179,10 @@ main (int argc, char *argv[])
       if (flags)
         printf ("%s%s%s\t", layer->frozen ? "f" : " ", layer->off ? "-" : "+",
                 layer->locked ? "l" : " ");
-      if (extnames && dwg.header.from_version >= R_13b1
-          && dwg.header.from_version < R_2000)
+      if (extnames && dwg->header.from_version >= R_13b1
+          && dwg->header.from_version < R_2000)
         {
-          if (!(name = extname = dwg_find_table_extname (&dwg, obj)))
+          if (!(name = extname = dwg_find_table_extname (dwg, obj)))
             name = utf8 = bit_T_to_utf8 (layer->name);
         }
       else
@@ -199,7 +204,7 @@ main (int argc, char *argv[])
 
 done:
   // forget about valgrind. really huge DWG's need endlessly here.
-  if ((dwg.header.version && dwg.num_objects < 1000)
+  if ((dwg->header.version && dwg->num_objects < 1000)
 #if defined __SANITIZE_ADDRESS__ || defined HAVE_ASAN                         \
     || __has_feature(address_sanitizer)
       || 1
@@ -208,6 +213,6 @@ done:
       || (RUNNING_ON_VALGRIND)
 #endif
   )
-    dwg_free (&dwg);
+    dwg_delete (dwg);
   return error >= DWG_ERR_CRITICAL ? 1 : 0;
 }

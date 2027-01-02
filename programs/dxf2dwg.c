@@ -120,7 +120,7 @@ __AFL_FUZZ_INIT ();
 int
 main (int argc, char *argv[])
 {
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   Bit_Chain dat = { NULL, 0, 0, 0, 0 };
   Bit_Chain out_dat = { NULL, 0, 0, 0, 0 };
   FILE *fp;
@@ -131,6 +131,9 @@ main (int argc, char *argv[])
 #  ifdef AFL_SHARED_MEM
   dat.chain = __AFL_FUZZ_TESTCASE_BUF;
 #  endif
+  dwg = dwg_new ();
+  if (!dwg)
+    return 1;
 
   while (__AFL_LOOP (10000))
     { // llvm_mode persistent, non-forking mode
@@ -156,18 +159,21 @@ main (int argc, char *argv[])
 
       if (dat.size < 100)
         continue; // useful minimum input length
-      if (dwg_read_dxf (&dat, &dwg) <= DWG_ERR_CRITICAL)
+      if (dwg_read_dxf (&dat, dwg) <= DWG_ERR_CRITICAL)
         {
           memset (&out_dat, 0, sizeof (out_dat));
           bit_chain_set_version (&out_dat, &dat);
-          dat.codepage = dwg.header.codepage;
+          dat.codepage = dwg->header.codepage;
           out_dat.version = R_2018;
-          dwg_encode (&dwg, &out_dat);
+          dwg_encode (dwg, &out_dat);
           free (out_dat.chain);
-          dwg_free (&dwg);
         }
+      dwg_delete (dwg);
+      dwg = dwg_new ();
+      if (!dwg)
+        return 1;
     }
-  dwg_free (&dwg);
+  dwg_delete (dwg);
 }
 #  define main orig_main
 int orig_main (int argc, char *argv[]);
@@ -178,7 +184,7 @@ main (int argc, char *argv[])
 {
   int i = 1;
   int error = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   char *filename_in;
   const char *version = NULL;
   char *filename_out = NULL;
@@ -316,10 +322,16 @@ main (int argc, char *argv[])
           return usage ();
         }
 
-      dwg.opts = opts;
-      dwg.header.version = dwg_version;
+      dwg = dwg_new ();
+      if (!dwg)
+        {
+          fprintf (stderr, "Out of memory\n");
+          return 1;
+        }
+      dwg->opts = opts;
+      dwg->header.version = dwg_version;
       printf ("Reading DXF file %s\n", filename_in);
-      error = dxf_read_file (filename_in, &dwg);
+      error = dxf_read_file (filename_in, dwg);
       if (error >= DWG_ERR_CRITICAL)
         {
           fprintf (stderr, "READ ERROR 0x%x %s\n", error, filename_in);
@@ -333,25 +345,25 @@ main (int argc, char *argv[])
               || (RUNNING_ON_VALGRIND)
 #endif
           )
-            dwg_free (&dwg);
+            dwg_delete (dwg);
           continue;
         }
 
-      dwg.opts |= opts;
+      dwg->opts |= opts;
       printf ("Writing DWG file %s", filename_out);
       if (version)
         {
           printf (" as %s\n", version);
-          dwg.header.version = dwg_version;
-          if (dwg.header.from_version == R_INVALID)
-            dwg.header.from_version = dwg.header.version;
+          dwg->header.version = dwg_version;
+          if (dwg->header.from_version == R_INVALID)
+            dwg->header.from_version = dwg->header.version;
         }
       else
         {
-          if (dwg.header.from_version == R_INVALID)
-            dwg.header.from_version = dwg.header.version;
-          if (dwg.header.version == R_INVALID)
-            dwg.header.version = dwg.header.from_version;
+          if (dwg->header.from_version == R_INVALID)
+            dwg->header.from_version = dwg->header.version;
+          if (dwg->header.version == R_INVALID)
+            dwg->header.version = dwg->header.from_version;
           printf ("\n");
         }
 
@@ -363,7 +375,7 @@ main (int argc, char *argv[])
           error |= DWG_ERR_IOERROR;
         }
       else
-        error = dwg_write_file (filename_out, &dwg);
+        error = dwg_write_file (filename_out, dwg);
 #else
       error = DWG_ERR_IOERROR;
 #  error no DWG write support
@@ -389,7 +401,7 @@ main (int argc, char *argv[])
 #endif
       )
         {
-          dwg_free (&dwg);
+          dwg_delete (dwg);
           if (need_free)
             free (filename_out);
         }

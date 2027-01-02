@@ -119,7 +119,7 @@ main (int argc, char *argv[])
 {
   int i = 1;
   int error = 0;
-  Dwg_Data dwg;
+  Dwg_Data *dwg;
   const char *fmt = NULL;
   const char *infile = NULL;
   char *outfile = NULL;
@@ -288,12 +288,17 @@ main (int argc, char *argv[])
         }
 
       // allow stdin, but require -I|--format then
-      memset (&dwg, 0, sizeof (Dwg_Data));
+      dwg = dwg_new ();
+      if (!dwg)
+        {
+          fprintf (stderr, "Out of memory\n");
+          return 1;
+        }
       // a zeroed header.version is R_MC0_0 now. The readers set the real one.
-      dwg.header.version = dwg.header.from_version = R_INVALID;
-      dwg.opts = opts;
+      dwg->header.version = dwg->header.from_version = R_INVALID;
+      dwg->opts = opts;
       if (version) // hint the importer
-        dwg.header.version = dat.version = dwg_version;
+        dwg->header.version = dat.version = dwg_version;
 
       if (infile)
         {
@@ -302,6 +307,7 @@ main (int argc, char *argv[])
           if (!dat.fh || fstat (fileno (dat.fh), &attrib))
             {
               fprintf (stderr, "Could not read file '%s'\n", infile);
+              dwg_delete (dwg);
               exit (1);
             }
           dat.size = attrib.st_size;
@@ -315,7 +321,7 @@ main (int argc, char *argv[])
           if (opts > 1)
             fprintf (stderr, "Reading DWG file %s\n",
                      infile ? infile : "from stdin");
-          error = dwg_read_file (infile ? infile : "-", &dwg);
+          error = dwg_read_file (infile ? infile : "-", dwg);
         }
 #ifndef DISABLE_DXF
 #  ifndef DISABLE_JSON
@@ -325,7 +331,7 @@ main (int argc, char *argv[])
           if (opts > 1)
             fprintf (stderr, "Reading JSON file %s\n",
                      infile ? infile : "from stdin");
-          error = dwg_read_json (&dat, &dwg);
+          error = dwg_read_json (&dat, dwg);
         }
 #  endif
       else if ((fmt && (!strcasecmp (fmt, "DXFB") || !strcasecmp (fmt, "DXB")))
@@ -336,7 +342,7 @@ main (int argc, char *argv[])
           if (opts > 1)
             fprintf (stderr, "Reading Binary DXF file %s\n",
                      infile ? infile : "from stdin");
-          error = dxf_read_file (infile ? infile : "-", &dwg);
+          error = dxf_read_file (infile ? infile : "-", dwg);
         }
       else if ((fmt && !strcasecmp (fmt, "DXF"))
                || (infile && !strcasecmp (infile, ".DXF")))
@@ -344,7 +350,7 @@ main (int argc, char *argv[])
           if (opts > 1)
             fprintf (stderr, "Reading DXF file %s\n",
                      infile ? infile : "from stdin");
-          error = dxf_read_file (infile ? infile : "-", &dwg);
+          error = dxf_read_file (infile ? infile : "-", dwg);
         }
       else
 #endif
@@ -359,6 +365,7 @@ main (int argc, char *argv[])
           if (infile)
             fclose (dat.fh);
           free (dat.chain);
+          dwg_delete (dwg);
           exit (1);
         }
 
@@ -374,12 +381,12 @@ main (int argc, char *argv[])
 
       // the readers overwrite the version hint with the input version
       if (version)
-        dat.version = dwg.header.version = dwg_version;
+        dat.version = dwg->header.version = dwg_version;
       else
-        dat.version = dwg.header.version = dwg.header.from_version;
+        dat.version = dwg->header.version = dwg->header.from_version;
       if (minimal)
-        dwg.opts |= DWG_OPTS_MINIMAL;
-      dwg.opts |= opts;
+        dwg->opts |= DWG_OPTS_MINIMAL;
+      dwg->opts |= opts;
 
       if (!outfile)
         {
@@ -394,10 +401,11 @@ main (int argc, char *argv[])
                    outfile);
           if (version)
             fprintf (stderr, " (from %s to %s)\n",
-                     dwg_version_type (dwg.header.from_version),
-                     dwg_version_type (dwg.header.version));
+                     dwg_version_type (dwg->header.from_version),
+                     dwg_version_type (dwg->header.version));
           else
-            fprintf (stderr, " (%s)\n", dwg_version_type (dwg.header.version));
+            fprintf (stderr, " (%s)\n",
+                     dwg_version_type (dwg->header.version));
         }
 
       dat.fh = fopen_output (outfile, overwrite);
@@ -408,8 +416,8 @@ main (int argc, char *argv[])
         }
       else
         {
-          error |= binary ? dwg_write_dxfb (&dat, &dwg)
-                          : dwg_write_dxf (&dat, &dwg);
+          error |= binary ? dwg_write_dxfb (&dat, dwg)
+                          : dwg_write_dxf (&dat, dwg);
         }
       if (dat.fh)
         fclose (dat.fh);
@@ -427,13 +435,13 @@ main (int argc, char *argv[])
       }
 #endif
       // forget about leaks. really huge DWG's need endlessly here.
-      if ((dwg.header.version && dwg.num_objects < 1) || force_free
+      if ((dwg->header.version && dwg->num_objects < 1) || force_free
 #ifdef HAVE_VALGRIND_VALGRIND_H
           || (RUNNING_ON_VALGRIND)
 #endif
       )
         {
-          dwg_free (&dwg);
+          dwg_delete (dwg);
         }
 
 #ifdef __xxAFL_HAVE_MANUAL_CONTROL
