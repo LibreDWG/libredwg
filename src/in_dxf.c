@@ -18475,7 +18475,7 @@ dxf_proxy_add_pair (const Dwg_Data *restrict dwg,
 
 /* The classes without an own importer which repeat a DXF code for several
    fields: such a group is the next field in the order of the struct, not
-   the first field with this code. */
+   the first field with this code. So never reorder their structs. */
 static bool
 dxf_fields_in_order (const Dwg_Object_Type type)
 {

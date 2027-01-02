@@ -3762,20 +3762,20 @@ typedef struct _dwg_3DSOLID_wire
 {
   struct _dwg_entity_3DSOLID *parent;
   BITCODE_RC type;
+  BITCODE_B transform_present;
+  BITCODE_B has_rotation;
+  BITCODE_B has_reflection;
   BITCODE_BLd selection_marker;
   BITCODE_BL color;
   BITCODE_BLd acis_index;
   BITCODE_BL num_points;
+  BITCODE_B has_shear;
   BITCODE_3BD* points;
-  BITCODE_B transform_present;
   BITCODE_3BD axis_x;
   BITCODE_3BD axis_y;
   BITCODE_3BD axis_z;
   BITCODE_3BD translation;
   BITCODE_BD scale;
-  BITCODE_B has_rotation;
-  BITCODE_B has_reflection;
-  BITCODE_B has_shear;
 } Dwg_3DSOLID_wire;
 
 typedef struct _dwg_3DSOLID_silhouette
@@ -4060,8 +4060,8 @@ typedef struct _dwg_MLINE_line
 {
   struct _dwg_MLINE_vertex *parent;
   BITCODE_BS num_segparms;
-  BITCODE_BD * segparms;
   BITCODE_BS num_areafillparms;
+  BITCODE_BD * segparms;
   BITCODE_BD* areafillparms;
 } Dwg_MLINE_line;
 
@@ -4133,16 +4133,19 @@ typedef struct _dwg_object_BLOCK_HEADER
   BITCODE_B blkisxref;    /* flag 70 bit 3 */
   BITCODE_B xrefoverlaid; /* flag 70 bit 4 */
   BITCODE_B xref_loaded;  /* flag 70 bit 6 */
+  BITCODE_B explodable;
+  BITCODE_BS insert_units;
   BITCODE_BL num_owned;
   BITCODE_3DPOINT base_pt;
   BITCODE_TV xref_pname;
   BITCODE_RL num_inserts;
-  BITCODE_TV description;
   BITCODE_BL preview_size; /* no DXF. BLL? */
+  BITCODE_TV description;
   BITCODE_TF preview;      /* DXF 310. Called PreviewIcon */
-  BITCODE_BS insert_units;
-  BITCODE_B explodable;
   BITCODE_RC block_scaling;
+  BITCODE_RC unknown_r11;
+  BITCODE_RS flag2;       /* preR13 */
+  BITCODE_RL block_offset_r11;
   BITCODE_H block_entity;
   BITCODE_H first_entity;
   BITCODE_H last_entity;
@@ -4150,9 +4153,6 @@ typedef struct _dwg_object_BLOCK_HEADER
   BITCODE_H endblk_entity;
   BITCODE_H* inserts;
   BITCODE_H layout;
-  BITCODE_RS flag2;       /* preR13 */
-  BITCODE_RC unknown_r11;
-  BITCODE_RL block_offset_r11;
 } Dwg_Object_BLOCK_HEADER;
 
 /**
@@ -4220,10 +4220,10 @@ typedef struct _dwg_object_STYLE
   COMMON_TABLE_FIELDS;
   BITCODE_B is_shape;
   BITCODE_B is_vertical;
+  BITCODE_RC generation;
   BITCODE_BD text_size;
   BITCODE_BD width_factor;
   BITCODE_BD oblique_angle;
-  BITCODE_RC generation;
   BITCODE_BD last_height;
   BITCODE_T font_file;
   BITCODE_T bigfont_file;
@@ -4250,13 +4250,13 @@ typedef struct _dwg_LTYPE_dash {
   BITCODE_BD length;
   BITCODE_BS complex_shapecode; /* on shape_flag 2: shape number.
                                    4: index into strings_area. */
+  BITCODE_BS shape_flag; /* 1: text rotated 0, 2: complex_shapecode is index,
+                            4: complex_shapecode is index into strings_area. */
   BITCODE_H style;
   BITCODE_RD x_offset;
   BITCODE_RD y_offset;
   BITCODE_BD scale;
   BITCODE_BD rotation;
-  BITCODE_BS shape_flag; /* 1: text rotated 0, 2: complex_shapecode is index,
-                            4: complex_shapecode is index into strings_area. */
   BITCODE_T  text;       /* DXF 9, only if shape_flag & 2. e.g. GAS_LINE */
 } Dwg_LTYPE_dash;
 
@@ -4315,20 +4315,20 @@ typedef struct _dwg_object_VIEW
   // ViewTableRecord
   BITCODE_B is_pspace;
   BITCODE_B associated_ucs;
+  BITCODE_BS UCSORTHOVIEW;
+  BITCODE_B is_camera_plottable;
+  BITCODE_RC unknown_r2;
+  BITCODE_RS flag_3d;
   BITCODE_3BD ucsorg;
   BITCODE_3BD ucsxdir;
   BITCODE_3BD ucsydir;
   BITCODE_BD ucs_elevation;
-  BITCODE_BS UCSORTHOVIEW;
-  BITCODE_B is_camera_plottable;
   BITCODE_H background;
   BITCODE_H visualstyle;
   BITCODE_H sun;
   BITCODE_H base_ucs;
   BITCODE_H named_ucs;
   BITCODE_H livesection;
-  BITCODE_RS flag_3d;
-  BITCODE_RC unknown_r2;
   BITCODE_RC unknown_r11;
 } Dwg_Object_VIEW;
 
@@ -4358,9 +4358,9 @@ typedef struct _dwg_object_UCS
   BITCODE_3BD ucsydir;
   BITCODE_BD ucs_elevation;
   BITCODE_BS UCSORTHOVIEW;
+  BITCODE_BS num_orthopts; // missing in ODA docs
   BITCODE_H base_ucs;
   BITCODE_H named_ucs;
-  BITCODE_BS num_orthopts; // missing in ODA docs
   Dwg_UCS_orthopts *orthopts;
 } Dwg_Object_UCS;
 
@@ -4401,25 +4401,25 @@ typedef struct _dwg_object_VPORT
   BITCODE_2RD lower_left;
   BITCODE_2RD upper_right;
   BITCODE_B UCSFOLLOW;
-  BITCODE_BS circle_zoom; /* circle sides: nr of tessellations */
   BITCODE_B FASTZOOM;
+  BITCODE_BS circle_zoom; /* circle sides: nr of tessellations */
   BITCODE_RC UCSICON;     /* DXF 74:  0: icon_on, 1: icon_at_ucsorg */
   BITCODE_B GRIDMODE;     /* DXF 76: on or off */
-  BITCODE_2RD GRIDUNIT;
   BITCODE_B SNAPMODE;     /* DXF 75: on or off */
   BITCODE_B SNAPSTYLE;
+  BITCODE_2RD GRIDUNIT;
   BITCODE_BS SNAPISOPAIR;
+  BITCODE_B ucs_at_origin;
+  BITCODE_B UCSVP;
+  BITCODE_BS UCSORTHOVIEW;
+  BITCODE_BS grid_flags; /* bit 1: bound to limits, bit 2: adaptive */
   BITCODE_BD SNAPANG;
   BITCODE_2RD SNAPBASE;
   BITCODE_2RD SNAPUNIT;
-  BITCODE_B ucs_at_origin;
-  BITCODE_B UCSVP;
   BITCODE_3BD ucsorg;
   BITCODE_3BD ucsxdir;
   BITCODE_3BD ucsydir;
   BITCODE_BD ucs_elevation;
-  BITCODE_BS UCSORTHOVIEW;
-  BITCODE_BS grid_flags; /* bit 1: bound to limits, bit 2: adaptive */
   BITCODE_BS grid_major;
   BITCODE_H background;
   BITCODE_H visualstyle;
@@ -4475,14 +4475,14 @@ typedef struct _dwg_object_DIMSTYLE
   BITCODE_B DIMSAH;
   BITCODE_B DIMTIX;
   BITCODE_B DIMSOXD;
+  BITCODE_B DIMSD1;
   BITCODE_BS DIMALTD;   /*!< r13-r14 only RC */
   BITCODE_BS DIMZIN;    /*!< r13-r14 only RC */
-  BITCODE_B DIMSD1;
   BITCODE_B DIMSD2;
+  BITCODE_B DIMUPT;
   BITCODE_BS DIMTOLJ;   /*!< r13-r14 only RC */
   BITCODE_BS DIMJUST;   /*!< r13-r14 only RC */
   BITCODE_BS DIMFIT;    /*!< r13-r14 only RC */
-  BITCODE_B DIMUPT;
   BITCODE_BS DIMTZIN;   /*!< r13-r14 only RC */
   BITCODE_BS DIMALTZ;   /*!< r13-r14 only RC */
   BITCODE_BS DIMALTTZ;  /*!< r13-r14 only RC */
@@ -4493,6 +4493,8 @@ typedef struct _dwg_object_DIMSTYLE
   BITCODE_BS DIMTDEC;
   BITCODE_BS DIMALTU;
   BITCODE_BS DIMALTTD;
+  BITCODE_BS DIMTFILL;
+  BITCODE_BS DIMAZIN;
   /* BITCODE_H DIMTXSTY; */
   BITCODE_BD DIMSCALE;
   BITCODE_BD DIMASZ;
@@ -4505,10 +4507,11 @@ typedef struct _dwg_object_DIMSTYLE
   BITCODE_BD DIMTM;
   BITCODE_BD DIMFXL;
   BITCODE_BD DIMJOGANG;
-  BITCODE_BS DIMTFILL;
   BITCODE_CMC DIMTFILLCLR;
-  BITCODE_BS DIMAZIN;
   BITCODE_BS DIMARCSYM;
+  BITCODE_BS DIMADEC;
+  BITCODE_BS DIMFRAC;
+  BITCODE_BS DIMLUNIT;
   BITCODE_BD DIMTXT;
   BITCODE_BD DIMCEN;
   BITCODE_BD DIMTSZ;
@@ -4526,9 +4529,6 @@ typedef struct _dwg_object_DIMSTYLE
   BITCODE_CMC DIMCLRD;
   BITCODE_CMC DIMCLRE;
   BITCODE_CMC DIMCLRT;
-  BITCODE_BS DIMADEC;
-  BITCODE_BS DIMFRAC;
-  BITCODE_BS DIMLUNIT;
   BITCODE_BS DIMDSEP;
   BITCODE_BS DIMTMOVE;
   BITCODE_BS DIMATFIT;
@@ -4572,11 +4572,11 @@ typedef struct _dwg_object_VX_TABLE_RECORD
 {
   COMMON_TABLE_FIELDS;
   BITCODE_B is_on;
-  BITCODE_H viewport;
-  BITCODE_H prev_entry;
   BITCODE_RS vport_entity_address;
   BITCODE_RSd r11_viewport_index;
   BITCODE_RSd r11_prev_entry_index;
+  BITCODE_H viewport;
+  BITCODE_H prev_entry;
 } Dwg_Object_VX_TABLE_RECORD;
 
 /**
@@ -4610,10 +4610,10 @@ typedef struct _dwg_object_MLINESTYLE
   BITCODE_TV name;
   BITCODE_TV description;
   BITCODE_BS flag;
+  BITCODE_RC num_lines;
   BITCODE_CMC fill_color;
   BITCODE_BD start_angle;
   BITCODE_BD end_angle;
-  BITCODE_RC num_lines;
   Dwg_MLINESTYLE_line* lines;
 } Dwg_Object_MLINESTYLE;
 
@@ -4681,19 +4681,19 @@ typedef struct _dwg_PROXY_LWPOLYLINE
 
   BITCODE_RL data_size; /* from flags to *widths */
   BITCODE_BS flags;
+  BITCODE_RC unknown_1;
+  BITCODE_RC unknown_2;
   BITCODE_BD const_width;
   BITCODE_BD elevation;
   BITCODE_BD thickness;
   BITCODE_BE extrusion;
   BITCODE_BL num_points;
-  BITCODE_2RD* points;
   BITCODE_BL num_bulges;
+  BITCODE_2RD* points;
   BITCODE_BD* bulges;
   BITCODE_BL num_widths;
-  Dwg_LWPOLYLINE_width* widths;
-  BITCODE_RC unknown_1;
-  BITCODE_RC unknown_2;
   BITCODE_RC unknown_3;
+  Dwg_LWPOLYLINE_width* widths;
 } Dwg_PROXY_LWPOLYLINE;
 
 /**
@@ -4803,9 +4803,9 @@ typedef struct _dwg_proxy_graphic
   BITCODE_RD tracking;
   BITCODE_RL text_flags; /*!< bits: 1 backwards, 2 upside down, 4 vertical,
                               8 underlined, 16 overlined, 32 bold, 64 italic */
-  char *text;            /*!< utf-8 */
   BITCODE_RL value;      /*!< color, layer, linetype, marker, fillon, lnweight,
                               clip flags */
+  char *text;            /*!< utf-8 */
   BITCODE_RL value2;
   BITCODE_RC rgb[3];
   BITCODE_RD dvalue;
@@ -4829,9 +4829,9 @@ typedef struct _dwg_object_PROXY_OBJECT
   BITCODE_BL maint_version; /*!< DXF hiword of 95 */
   BITCODE_BL dwg_version;   /*!< DXF loword of 95 */
   BITCODE_B from_dxf;       /*!< DXF 70 */
-  BITCODE_BL data_numbits;
   BITCODE_B raw_data;       /*!< r2007+ data with the string stream and footer,
                                  as from our DXF 93, not the 161 of AutoCAD */
+  BITCODE_BL data_numbits;
   BITCODE_BL data_size;     /*!< DXF 93 object data bytes */
   BITCODE_RC *data;         /*!< DXF 310 object data */
   BITCODE_BL num_objids;
@@ -4915,10 +4915,10 @@ typedef struct _dwg_HATCH_Path
   /* Polyline path */
   BITCODE_B bulges_present;
   BITCODE_B closed;
+  BITCODE_BL num_boundary_handles;
   Dwg_HATCH_PolylinePath* polyline_paths;
 
   // needed?
-  BITCODE_BL num_boundary_handles;
   BITCODE_H* boundary_handles;
 } Dwg_HATCH_Path;
 
@@ -5035,8 +5035,8 @@ typedef struct _dwg_object_XRECORD
   BITCODE_BL xdata_size;
   BITCODE_BL num_xdata; /* computed, read-only: the size of the xdata
                            array is derived from it */
-  Dwg_Resbuf* xdata;    /* one array, add to it with dwg_add_XRECORD_* */
   BITCODE_BL num_objid_handles;
+  Dwg_Resbuf* xdata;    /* one array, add to it with dwg_add_XRECORD_* */
   BITCODE_H* objid_handles;
 } Dwg_Object_XRECORD;
 
@@ -5102,16 +5102,16 @@ typedef struct _dwg_LEADER_Node
   struct _dwg_entity_MULTILEADER *parent;
   BITCODE_B has_lastleaderlinepoint;    /*!< DXF 290 */
   BITCODE_B has_dogleg;                 /*!< DXF 291 */
+  BITCODE_BS attach_dir; //2010+ 271
+  BITCODE_BL branch_index;              /*!< DXF 90 */
   BITCODE_3BD lastleaderlinepoint;      /*!< DXF 10 */
   BITCODE_3BD dogleg_vector;            /*!< DXF 11 */
-  BITCODE_BL branch_index;              /*!< DXF 90 */
   BITCODE_BD dogleg_length;             /*!< DXF 40 */
   BITCODE_BL num_lines;
-  Dwg_LEADER_Line *lines;               /*!< DXF 10 */
   BITCODE_BL num_breaks;
+  Dwg_LEADER_Line *lines;               /*!< DXF 10 */
   Dwg_LEADER_Break * breaks;            /*!< DXF 12, 13 */
 
-  BITCODE_BS attach_dir; //2010+ 271
 } Dwg_LEADER_Node;
 
 // common to text and block
@@ -5134,20 +5134,20 @@ typedef struct _dwg_MLEADER_Content_MText
   BITCODE_BS line_spacing_style;
   BITCODE_BS alignment;
   BITCODE_BS flow;
+  BITCODE_B is_bg_fill;
+  BITCODE_B is_bg_mask_fill;
   BITCODE_CMC bg_color;
   BITCODE_BD bg_scale;
   BITCODE_BL bg_transparency;
-  BITCODE_B is_bg_fill;
-  BITCODE_B is_bg_mask_fill;
   BITCODE_BS col_type;
   BITCODE_B is_height_auto;
+  BITCODE_B is_col_flow_reversed;
   BITCODE_BD col_width;
   BITCODE_BD col_gutter;
-  BITCODE_B is_col_flow_reversed;
   BITCODE_BL num_col_sizes;
-  BITCODE_BD *col_sizes;
   BITCODE_B word_break;
   BITCODE_B unknown;
+  BITCODE_BD *col_sizes;
 } Dwg_MLEADER_Content_MText;
 
 typedef struct _dwg_MLEADER_Content_Block
@@ -5268,14 +5268,16 @@ typedef struct _dwg_object_MLEADERSTYLE
   BITCODE_BS mleader_order;
   BITCODE_BS leader_order;
   BITCODE_BL max_points;
+  BITCODE_BS type;
+  BITCODE_B has_landing;
+  BITCODE_B has_dogleg;
   BITCODE_BD first_seg_angle;
   BITCODE_BD second_seg_angle;
-  BITCODE_BS type;
   BITCODE_CMC line_color;
   BITCODE_H line_type;
   BITCODE_BLd linewt;
-  BITCODE_B has_landing;
-  BITCODE_B has_dogleg;
+  BITCODE_BS attach_left;
+  BITCODE_BS attach_right;
   BITCODE_BD landing_gap;
   BITCODE_BD landing_dist;
   BITCODE_TV description;
@@ -5283,29 +5285,27 @@ typedef struct _dwg_object_MLEADERSTYLE
   BITCODE_BD arrow_head_size;
   BITCODE_TV text_default;
   BITCODE_H text_style;
-  BITCODE_BS attach_left;
-  BITCODE_BS attach_right;
   BITCODE_BS text_angle_type;
   BITCODE_BS text_align_type;
-  BITCODE_CMC text_color;
-  BITCODE_BD text_height;
   BITCODE_B has_text_frame;
   BITCODE_B text_always_left;
+  BITCODE_B use_block_scale;
+  BITCODE_B use_block_rotation;
+  BITCODE_CMC text_color;
+  BITCODE_BD text_height;
   BITCODE_BD align_space;
   BITCODE_H block;
   BITCODE_CMC block_color;
   BITCODE_3BD block_scale;
-  BITCODE_B use_block_scale;
   BITCODE_BD block_rotation;
-  BITCODE_B use_block_rotation;
   BITCODE_BS block_connection;
-  BITCODE_BD scale;
   BITCODE_B is_changed;
   BITCODE_B is_annotative;
-  BITCODE_BD break_size;
-
   BITCODE_BS attach_dir;    /*!< r2010+ (0 = horizontal, 1 = vertical) */
   BITCODE_BS attach_top;    /*!< r2010+ */
+  BITCODE_BD scale;
+  BITCODE_BD break_size;
+
   BITCODE_BS attach_bottom; /*!< r2010+ */
 
   BITCODE_B text_extended; /*!< r2013+ */
@@ -5349,6 +5349,11 @@ typedef struct _dwg_object_PLOTSETTINGS
                                  4096 = ZoomToPaperOnUpdate
                                  8192 = Initializing
                                  16384 = PrevPlotInit */
+  BITCODE_BS plot_paper_unit;     /*!< DXF 72,  0 inches, 1 mm, 2 pixel */
+  BITCODE_BS
+      plot_rotation_mode; /*!< DXF 73,  0 normal, 1 90, 2 180, 3 270 deg */
+  BITCODE_BS plot_type; /*!< DXF 74,  0 display, 1 extents, 2 limits, 3 view
+                           (see DXF 6), 4 window (see 48-140), 5 layout */
   BITCODE_H plotview;             /*!< DXF 6, r2004+ */
   BITCODE_T plotview_name;        /*!< DXF 6, until r2000 */
   BITCODE_BD left_margin;         /*!< DXF 40, margins in mm */
@@ -5360,11 +5365,6 @@ typedef struct _dwg_object_PLOTSETTINGS
   BITCODE_2BD_1 plot_origin;      /*!< DXF 46,47 */
   BITCODE_2BD_1 plot_window_ll;   /*!< DXF 48,49 */
   BITCODE_2BD_1 plot_window_ur;   /*!< DXF 140,141 */
-  BITCODE_BS plot_paper_unit;     /*!< DXF 72,  0 inches, 1 mm, 2 pixel */
-  BITCODE_BS
-      plot_rotation_mode; /*!< DXF 73,  0 normal, 1 90, 2 180, 3 270 deg */
-  BITCODE_BS plot_type; /*!< DXF 74,  0 display, 1 extents, 2 limits, 3 view
-                           (see DXF 6), 4 window (see 48-140), 5 layout */
   BITCODE_BD paper_units;   /*!< DXF 142 */
   BITCODE_BD drawing_units; /*!< DXF 143 */
   BITCODE_T stylesheet;     /*!< DXF 7 */
@@ -5380,14 +5380,14 @@ typedef struct _dwg_object_PLOTSETTINGS
                                       1:100               27 = 2:1, 28 = 4:1, 29 = 8:1, 30 = 10:1, 31 =
                                       100:1, 32 = 1000:1
                                     */
-  BITCODE_BD std_scale_factor;      /*!< DXF 147, value of 75 */
-  BITCODE_2BD_1 paper_image_origin; /*!< DXF 148 + 149 */
   BITCODE_BS shadeplot_type; /*!< DXF 76, 0 display, 1 wireframe, 2 hidden, 3
                                 rendered, 4 visualstyle, 5 renderPreset */
   BITCODE_BS
       shadeplot_reslevel;         /*!< DXF 77, 0 draft, 1 preview, 2 normal,
                                                3 presentation, 4 maximum, 5 custom */
   BITCODE_BS shadeplot_customdpi; /*!< DXF 78, 100-32767 */
+  BITCODE_BD std_scale_factor;      /*!< DXF 147, value of 75 */
+  BITCODE_2BD_1 paper_image_origin; /*!< DXF 148 + 149 */
   BITCODE_H shadeplot;            /*!< DXF 333 optional. As in VIEWPORT */
 } Dwg_Object_PLOTSETTINGS;
 
@@ -5404,6 +5404,7 @@ typedef struct _dwg_object_LAYOUT
   BITCODE_T layout_name;
   BITCODE_BS tab_order;
   BITCODE_BS layout_flags; /* 1: PSLTSCALE, 2: LIMCHECK */
+  BITCODE_BS UCSORTHOVIEW;
   BITCODE_3DPOINT INSBASE;
   BITCODE_2DPOINT LIMMIN;
   BITCODE_2DPOINT LIMMAX;
@@ -5411,7 +5412,6 @@ typedef struct _dwg_object_LAYOUT
   BITCODE_3DPOINT UCSXDIR;
   BITCODE_3DPOINT UCSYDIR;
   BITCODE_BD ucs_elevation;
-  BITCODE_BS UCSORTHOVIEW;
   BITCODE_3DPOINT EXTMIN;
   BITCODE_3DPOINT EXTMAX;
   BITCODE_H block_header;
@@ -5449,13 +5449,13 @@ typedef struct _dwg_TABLE_value
   BITCODE_BL data_type;
   BITCODE_BL data_size;
   BITCODE_BL data_long;
+  BITCODE_BL unit_type;
   BITCODE_BD data_double;
   BITCODE_T data_string;
   BITCODE_TF data_date;
   BITCODE_2RD data_point;
   BITCODE_3RD data_3dpoint;
   BITCODE_H data_handle;
-  BITCODE_BL unit_type;
   BITCODE_T format_string;
   BITCODE_T value_string;
 } Dwg_TABLE_value;
@@ -5486,6 +5486,9 @@ typedef struct _dwg_TABLE_Cell
   BITCODE_RC flags;
   BITCODE_B is_merged_value;
   BITCODE_B is_autofit_flag;
+  BITCODE_B additional_data_flag;
+  BITCODE_RC virtual_edge_flag;
+  BITCODE_B bg_fill_none;
   BITCODE_BL merged_width_flag;
   BITCODE_BL merged_height_flag;
   BITCODE_BD rotation;
@@ -5493,29 +5496,26 @@ typedef struct _dwg_TABLE_Cell
   BITCODE_H text_style;
   BITCODE_H block_handle;
   BITCODE_BD block_scale;
-  BITCODE_B additional_data_flag;
   BITCODE_BL cell_flag_override;
-  BITCODE_RC virtual_edge_flag;
   BITCODE_BS cell_alignment;
-  BITCODE_B bg_fill_none;
+  BITCODE_BS top_grid_linewt;
   BITCODE_CMC bg_color;
   BITCODE_CMC content_color;
   BITCODE_BD text_height;
   BITCODE_CMC top_grid_color;
-  BITCODE_BS top_grid_linewt;
   BITCODE_BS top_visibility;
-  BITCODE_CMC right_grid_color;
   BITCODE_BS right_grid_linewt;
   BITCODE_BS right_visibility;
-  BITCODE_CMC bottom_grid_color;
   BITCODE_BS bottom_grid_linewt;
+  BITCODE_CMC right_grid_color;
+  BITCODE_CMC bottom_grid_color;
   BITCODE_BS bottom_visibility;
-  BITCODE_CMC left_grid_color;
   BITCODE_BS left_grid_linewt;
   BITCODE_BS left_visibility;
+  BITCODE_CMC left_grid_color;
   BITCODE_BL unknown;
-  Dwg_TABLE_value value;
   BITCODE_BL num_attr_defs;
+  Dwg_TABLE_value value;
   Dwg_TABLE_AttrDef *attr_defs;
   // BITCODE_H text_style_override;
 } Dwg_TABLE_Cell;
@@ -5570,9 +5570,9 @@ typedef struct _dwg_TableCellContent
 {
   struct _dwg_TableCell *parent;
   BITCODE_BL type;
+  BITCODE_BL num_attrs;
   Dwg_TABLE_value value; // 20.4.99 Value
   BITCODE_H handle;
-  BITCODE_BL num_attrs;
   Dwg_TableCellContent_Attr *attrs;
   BITCODE_BS has_content_format_overrides;
   Dwg_ContentFormat content_format;
@@ -5601,8 +5601,8 @@ typedef struct _dwg_GridFormat
   BITCODE_BL index_mask; /* 95. ie: 1,2,4,8,16,32 */
   BITCODE_BL border_overrides;
   BITCODE_BL border_type;
-  BITCODE_CMC color;
   BITCODE_BLd linewt;
+  BITCODE_CMC color;
   BITCODE_H ltype;
   BITCODE_B visible;
   BITCODE_BD double_line_spacing;
@@ -5616,19 +5616,19 @@ typedef struct _dwg_CellStyle
 {
   BITCODE_BL type; /* 1 cell, 2 row, 3 col, 4 fmt data, 5 table */
   BITCODE_BS data_flags;
+  BITCODE_BS margin_override_flags;
   BITCODE_BL property_override_flags;
   BITCODE_BL merge_flags;
   BITCODE_CMC bg_color;
   BITCODE_BL content_layout;
+  BITCODE_BL num_borders; /* 0-6, number of edge_flags set */
   Dwg_ContentFormat content_format;
-  BITCODE_BS margin_override_flags;
   BITCODE_BD vert_margin;
   BITCODE_BD horiz_margin;
   BITCODE_BD bottom_margin;
   BITCODE_BD right_margin;
   BITCODE_BD margin_horiz_spacing;
   BITCODE_BD margin_vert_spacing;
-  BITCODE_BL num_borders; /* 0-6, number of edge_flags set */
   Dwg_GridFormat *borders;
 
   struct _dwg_TableRow *tablerow_parent;
@@ -5638,11 +5638,11 @@ typedef struct _dwg_CellStyle
 typedef struct _dwg_TableCell
 {
   BITCODE_BL flag;
-  BITCODE_TV tooltip;
   BITCODE_BL customdata;
+  BITCODE_TV tooltip;
   BITCODE_BL num_customdata_items;
-  Dwg_TABLE_CustomDataItem *customdata_items;
   BITCODE_BL has_linked_data;
+  Dwg_TABLE_CustomDataItem *customdata_items;
   BITCODE_H data_link;
   BITCODE_BL num_rows;
   BITCODE_BL num_cols;
@@ -5653,10 +5653,10 @@ typedef struct _dwg_TableCell
   BITCODE_BL style_id;
   BITCODE_BL has_geom_data;
   BITCODE_BL geom_data_flag;
+  BITCODE_BL num_geometry;
   BITCODE_BD width_w_gap;
   BITCODE_BD height_w_gap;
   BITCODE_H tablegeometry;
-  BITCODE_BL num_geometry;
   Dwg_CellContentGeometry *geometry;
 
   struct _dwg_CellStyle *style_parent;
@@ -5691,8 +5691,8 @@ typedef struct _dwg_TableDataColumn
 typedef struct _dwg_LinkedTableData
 {
   BITCODE_BL num_cols;
-  Dwg_TableDataColumn *cols;
   BITCODE_BL num_rows;
+  Dwg_TableDataColumn *cols;
   Dwg_TableRow *rows;
   BITCODE_BL num_field_refs;
   BITCODE_H *field_refs;
@@ -5930,18 +5930,18 @@ typedef struct _dwg_object_TABLESTYLE
   BITCODE_T name;
   BITCODE_BS flags;
   BITCODE_BS flow_direction;
-  BITCODE_BD horiz_cell_margin;
-  BITCODE_BD vert_cell_margin;
   BITCODE_B is_title_suppressed;
   BITCODE_B is_header_suppressed;
   BITCODE_RC unknown_rc;         //r2007+ signed
+  BITCODE_BD horiz_cell_margin;
+  BITCODE_BD vert_cell_margin;
   BITCODE_BL unknown_bl1;
   BITCODE_BL unknown_bl2;
   BITCODE_H cellstyle_handle;    //r2007+. was called template
   Dwg_TABLESTYLE_cellstyle sty;  //r2007+. Note: embedded struct
   BITCODE_BL num_cellstyles;     /* 3 (title, header, data), r2010+ */
-  Dwg_TABLESTYLE_cellstyle *cellstyles; // the non-custom cell styles
   BITCODE_BL numoverrides;      // ??
+  Dwg_TABLESTYLE_cellstyle *cellstyles; // the non-custom cell styles
   BITCODE_BL unknown_bl3;
   Dwg_TABLESTYLE_cellstyle ovr;  // overrides
 
@@ -5970,10 +5970,10 @@ typedef struct _dwg_TABLEGEOMETRY_Cell
 {
   struct _dwg_object_TABLEGEOMETRY *parent;
   BITCODE_BL geom_data_flag;
+  BITCODE_BL num_geometry;
   BITCODE_BD width_w_gap;
   BITCODE_BD height_w_gap;
   BITCODE_H tablegeometry;
-  BITCODE_BL num_geometry;
   Dwg_CellContentGeometry *geometry;
 } Dwg_TABLEGEOMETRY_Cell;
 
@@ -6063,8 +6063,8 @@ typedef struct _dwg_object_FIELD
   BITCODE_TV id;           /* 1 */
   BITCODE_TV code;         /* 2,3 */
   BITCODE_BL num_childs;   /* 90 */
-  BITCODE_H *childs;       /* code:3, 360 */
   BITCODE_BL num_objects;  /* 97 */
+  BITCODE_H *childs;       /* code:3, 360 */
   BITCODE_H *objects;      /* code:5, 331 */
   BITCODE_TV format;       /* 4, until r2004 only */
   BITCODE_BL evaluation_option; /* 91 */
@@ -6072,10 +6072,10 @@ typedef struct _dwg_object_FIELD
   BITCODE_BL field_state;       /* 94 */
   BITCODE_BL evaluation_status; /* 95 */
   BITCODE_BL evaluation_error_code; /* 96 */
+  BITCODE_BL value_string_length; /* 98 ODA bug: TV */
   BITCODE_TV evaluation_error_msg;  /* 300 */
   Dwg_TABLE_value value;
   BITCODE_TV value_string;        /* 301,9 */
-  BITCODE_BL value_string_length; /* 98 ODA bug: TV */
   BITCODE_BL num_childval;      /* 93 */
   Dwg_FIELD_ChildValue *childval;
 } Dwg_Object_FIELD;
@@ -6203,10 +6203,10 @@ typedef struct _dwg_object_IMAGEDEF
   struct _dwg_object_object *parent;
 
   BITCODE_BL class_version;
-  BITCODE_2RD image_size;
-  BITCODE_T file_path;
   BITCODE_B is_loaded;
   BITCODE_RC resunits;
+  BITCODE_2RD image_size;
+  BITCODE_T file_path;
   BITCODE_2RD pixel_size;  // resolution MM/pixel
   //BITCODE_H xrefctrl;    /*!< r2010+ */
 } Dwg_Object_IMAGEDEF;
@@ -6296,10 +6296,10 @@ typedef struct _dwg_object_SCALE
   struct _dwg_object_object *parent;
 
   BITCODE_BS flag; /* 1: is_temporary */
+  BITCODE_B is_unit_scale;
   BITCODE_TV name;
   BITCODE_BD paper_units;
   BITCODE_BD drawing_units;
-  BITCODE_B is_unit_scale;
 } Dwg_Object_SCALE;
 
 /**
@@ -6323,13 +6323,13 @@ typedef struct _dwg_object_SPATIAL_FILTER
   struct _dwg_object_object *parent;
 
   BITCODE_BS num_clip_verts;
+  BITCODE_BS display_boundary_on;
+  BITCODE_BS front_clip_on;
+  BITCODE_BS back_clip_on;
   BITCODE_2RD* clip_verts;
   BITCODE_BE extrusion;
   BITCODE_3BD origin;
-  BITCODE_BS display_boundary_on;
-  BITCODE_BS front_clip_on;
   BITCODE_BD front_clip_z;
-  BITCODE_BS back_clip_on;
   BITCODE_BD back_clip_z;
   BITCODE_BD* inverse_transform;
   BITCODE_BD* transform;
@@ -6560,8 +6560,8 @@ typedef struct _dwg_MATERIAL_color
 {
   struct _dwg_object_object *parent;
   BITCODE_RC flag;    /*!< 0 Use current color, 1 Override */
-  BITCODE_BD factor;  /*!< 0.0 - 1.0 */
   BITCODE_BL rgb;
+  BITCODE_BD factor;  /*!< 0.0 - 1.0 */
 } Dwg_MATERIAL_color;
 
 typedef struct _dwg_MATERIAL_mapper
@@ -7053,9 +7053,9 @@ typedef struct _dwg_MESH_subent_prop
 {
   struct _dwg_MESH_subent_override *parent;
   BITCODE_BL type;      /*!< DXF 90: 0 color, 1 material, 2 value, 3 mapper */
+  BITCODE_BL value;     /*!< DXF 90, type 2 */
   BITCODE_CMC color;    /*!< DXF 62, type 0 */
   BITCODE_H material;   /*!< DXF 330, type 1 */
-  BITCODE_BL value;     /*!< DXF 90, type 2 */
   /* type 3, the material mapper. Not in the DXF */
   BITCODE_BS mapper_projection;
   BITCODE_BS mapper_autotransform;
@@ -7101,15 +7101,15 @@ typedef struct _dwg_object_SUN
 
   BITCODE_BL class_version; /*!< DXF 90 */
   BITCODE_B is_on;          /*!< DXF 290 */
+  BITCODE_B  has_shadow;    /*!< DXF 291 */
+  BITCODE_B  is_dst;        /*!< DXF 292 */
+  BITCODE_RC shadow_softness; /*!< DXF 280 */
   BITCODE_CMC color;        /*!< DXF 60, 421 */
   BITCODE_BD intensity;     /*!< DXF 40 */
-  BITCODE_B  has_shadow;    /*!< DXF 291 */
   BITCODE_BL julian_day;    /*!< DXF 91 */
   BITCODE_BL msecs;         /*!< DXF 92 */
-  BITCODE_B  is_dst;        /*!< DXF 292 */
   BITCODE_BL shadow_type;   /*!< DXF 70 */
   BITCODE_BS shadow_mapsize;  /*!< DXF 71 */
-  BITCODE_RC shadow_softness; /*!< DXF 280 */
 } Dwg_Object_SUN;
 
 typedef struct _dwg_SUNSTUDY_Dates
@@ -7145,14 +7145,14 @@ typedef struct _dwg_object_LSDEFINITION
 {
   struct _dwg_object_object *parent;
   BITCODE_BS class_version;     /*!< DXF 0. always 1 */
-  BITCODE_BD unit_def;          /*!< DXF 0 */
-  BITCODE_BD unit_scale;        /*!< DXF 0 */
   BITCODE_BS units_type;        /*!< DXF 0 */
   BITCODE_B is_physical;        /*!< DXF 0 */
-  BITCODE_BLd style_number;     /*!< DXF 0 */
   BITCODE_B is_snappable;       /*!< DXF 0 */
   BITCODE_B is_continuous;      /*!< DXF 0 */
   BITCODE_B is_element;         /*!< DXF 0 */
+  BITCODE_BD unit_def;          /*!< DXF 0 */
+  BITCODE_BD unit_scale;        /*!< DXF 0 */
+  BITCODE_BLd style_number;     /*!< DXF 0 */
   BITCODE_B is_sc_scale_independent; /*!< DXF 0 */
   BITCODE_H component;          /*!< DXF 0. hard pointer to a component */
   BITCODE_T name;               /*!< DXF 0 */
@@ -7225,10 +7225,10 @@ typedef struct _dwg_LSPOINTCOMPONENT_symbol
   BITCODE_BS justification;     /*!< DXF 0. position on the stroke: 1 origin, 2 end, 3 center */
   BITCODE_BS rotation_type;     /*!< DXF 0. default 1: absolute, else relative to the line */
   BITCODE_BS vertex_mask;       /*!< DXF 0. 0 for a symbol on a stroke */
+  BITCODE_BLd stroke_number;    /*!< DXF 0. -1: none */
   BITCODE_BD x_offset;          /*!< DXF 0 */
   BITCODE_BD y_offset;          /*!< DXF 0 */
   BITCODE_BD angle;             /*!< DXF 0. rotation */
-  BITCODE_BLd stroke_number;    /*!< DXF 0. -1: none */
   BITCODE_H symbol_component;   /*!< DXF 0. hard pointer to a
                                      LSSYMBOLCOMPONENT */
 } Dwg_LSPOINTCOMPONENT_symbol;
@@ -7238,9 +7238,9 @@ typedef struct _dwg_object_LSPOINTCOMPONENT
   struct _dwg_object_object *parent;
   LSCOMPONENT_fields;
   BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_BL num_symbols;       /*!< DXF 0 */
   BITCODE_H stroke_component;   /*!< DXF 0. hard pointer to a
                                      LSSTROKEPATTERNCOMPONENT */
-  BITCODE_BL num_symbols;       /*!< DXF 0 */
   Dwg_LSPOINTCOMPONENT_symbol *symbols;
 } Dwg_Object_LSPOINTCOMPONENT;
 
@@ -7249,11 +7249,11 @@ typedef struct _dwg_object_LSSYMBOLCOMPONENT
   struct _dwg_object_object *parent;
   LSCOMPONENT_fields;
   BITCODE_BS class_version;     /*!< DXF 0. always 1 */
+  BITCODE_B has_unit_scale;     /*!< DXF 0 */
+  BITCODE_B is3d;               /*!< DXF 0 */
   BITCODE_H block_table_record; /*!< DXF 0. hard pointer */
   BITCODE_BD stored_unit_scale; /*!< DXF 0 */
   BITCODE_BD unit_scale;        /*!< DXF 0 */
-  BITCODE_B has_unit_scale;     /*!< DXF 0 */
-  BITCODE_B is3d;               /*!< DXF 0 */
 } Dwg_Object_LSSYMBOLCOMPONENT;
 
 /**
@@ -7335,14 +7335,14 @@ typedef struct _dwg_object_DATALINK
 {
   struct _dwg_object_object *parent;
   BITCODE_BS class_version; /*<! DXF 70 1 */
+  BITCODE_BS year;	/*<! DXF 170  */
+  BITCODE_BL option;	/*<! DXF 90  2 */
   BITCODE_T data_adapter;/*<! DXF 1  */
   BITCODE_T description;/*<! DXF 300  */
   BITCODE_T tooltip;	/*<! DXF 301  */
   BITCODE_T connection_string;	/*<! DXF 302  */
-  BITCODE_BL option;	/*<! DXF 90  2 */
   BITCODE_BL update_option;/*<! DXF 91  1179649 */
   BITCODE_BL flags;	/*<! DXF 92  1 */
-  BITCODE_BS year;	/*<! DXF 170  */
   BITCODE_BS month;	/*<! DXF 171  */
   BITCODE_BS day;	/*<! DXF 172  */
   BITCODE_BS hour;	/*<! DXF 173  */
@@ -7351,8 +7351,8 @@ typedef struct _dwg_object_DATALINK
   BITCODE_BS msec;	/*<! DXF 176  */
   BITCODE_BS path_option; /*<! DXF 177  1 */
   BITCODE_BL status_flags;	  /*<! DXF 93   0 */
-  BITCODE_T update_status;/*<! DXF 304  */
   BITCODE_BL num_deps;	/*<! DXF 94, the number of linked objects */
+  BITCODE_T update_status;/*<! DXF 304  */
   BITCODE_H *deps;	/*<! DXF 330, the linked objects */
   BITCODE_BL num_customdata; /*<! DXF 90 */
   Dwg_DATALINK_customdata *customdata;
@@ -7367,18 +7367,18 @@ typedef struct _dwg_DIMASSOC_Ref
   struct _dwg_object_DIMASSOC *parent;
   BITCODE_T classname;             /*!< DXF 1 constant */
   BITCODE_RC osnap_type;           /*!< DXF 72 */
+  BITCODE_B  has_lastpt_ref;       /*!< DXF 75 */
+  BITCODE_BS num_xrefs;
+  BITCODE_BS main_subent_type;     /*!< DXF 73 */
+  BITCODE_BS num_xrefpaths;
   BITCODE_BD osnap_dist;           /*!< DXF 40 */
   BITCODE_3BD osnap_pt;            /*!< DXF 10-30 */
-  BITCODE_BS num_xrefs;
   BITCODE_H *xrefs;                /*!< DXF 331 the geometry objects, 1 or 2 */
-  BITCODE_BS main_subent_type;     /*!< DXF 73 */
   BITCODE_BL main_gsmarker;        /*!< DXF 91 */
-  BITCODE_BS num_xrefpaths;
-  BITCODE_T *xrefpaths;            /*!< DXF 301 */
   BITCODE_BS num_intersec_xrefpaths;
-  BITCODE_T *intersec_xrefpaths;   /*!< DXF 302 */
-  BITCODE_B  has_lastpt_ref;       /*!< DXF 75 */
   BITCODE_BS intersec_subent_type; /*!< DXF 74 */
+  BITCODE_T *xrefpaths;            /*!< DXF 301 */
+  BITCODE_T *intersec_xrefpaths;   /*!< DXF 302 */
   BITCODE_BL intersec_gsmarker;    /*!< DXF 92 */
   BITCODE_BL num_intsectobj;
   BITCODE_H* intsectobj;           /*!< DXF 332 the intersection objects, 1 or 2 */
@@ -7482,14 +7482,14 @@ typedef struct _dwg_object_ASSOCDEPENDENCY
 {
   struct _dwg_object_object *parent;
   BITCODE_BS class_version;			/*<! DXF 90 */
-  BITCODE_BL status;				/*<! DXF 90 */
   BITCODE_B is_read_dep;			/*<! DXF 290 */
   BITCODE_B is_write_dep;			/*<! DXF 290 */
+  BITCODE_BL status;				/*<! DXF 90 */
   BITCODE_B is_attached_to_object;		/*<! DXF 290 */
   BITCODE_B is_delegating_to_owning_action;	/*<! DXF 290 */
+  BITCODE_B has_name;				/*<! DXF 290 */
   BITCODE_BLd order;				/*<! DXF 90 */
   BITCODE_H dep_on;				/*<! DXF 330 */
-  BITCODE_B has_name;				/*<! DXF 290 */
   BITCODE_T name;				/*<! DXF 1 */
   BITCODE_BLd depbodyid;			/*<! DXF 90 */
   BITCODE_H  readdep; 				/*<! DXF 330 */
@@ -7566,8 +7566,8 @@ typedef struct _dwg_object_ASSOCNETWORK
   BITCODE_BS network_version;       // DXF 90, always 0
   BITCODE_BL network_action_index;  // 90
   BITCODE_BL num_actions;           // 90
-  Dwg_ASSOCACTION_Deps *actions;    // 330 or 360
   BITCODE_BL num_owned_actions;
+  Dwg_ASSOCACTION_Deps *actions;    // 330 or 360
   BITCODE_H *owned_actions;         // 4. 330
 } Dwg_Object_ASSOCNETWORK;
 
@@ -7616,11 +7616,11 @@ typedef struct _dwg_object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY
   BITCODE_BL aab_version;     // 90, as ASSOCACTIONBODY_fields below
   // AeccDbAssocActionBody
   BITCODE_BS c3d_version;     // 170
+  BITCODE_B unknown_28;
+  BITCODE_B unknown_29;
   // AeccDbAssocPviLocking
   BITCODE_H profile;          // 0x18, an AECC_PROFILE
   BITCODE_H intersection;     // 0x20, an AECC_INTERSECTION
-  BITCODE_B unknown_28;
-  BITCODE_B unknown_29;
   // AeccDbAssocPviLockingAlignAlignInter
   BITCODE_H alignment;        // 0x78, an AECC_ALIGNMENT
   BITCODE_H alignment_profile; // 0x80, an AECC_PROFILE
@@ -7628,14 +7628,14 @@ typedef struct _dwg_object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY
   BITCODE_BL unknown_8c;
   BITCODE_BL unknown_90;
   BITCODE_B unknown_94;
+  BITCODE_B unknown_a4;
+  BITCODE_B unknown_b4;
   BITCODE_BL unknown_98;
   BITCODE_BL unknown_9c;
   BITCODE_BL unknown_a0;
-  BITCODE_B unknown_a4;
   BITCODE_BL unknown_a8;
   BITCODE_BL unknown_ac;
   BITCODE_BL unknown_b0;
-  BITCODE_B unknown_b4;
 } Dwg_Object_AECC_ASSOC_PVILOCKING_ALIGNALIGNINTER_ACTION_BODY;
 
 /*  BITCODE_BS status;90: 0 uptodate, 1 changed_directly, 2 changed_transitive,
@@ -7782,9 +7782,9 @@ typedef struct _dwg_EVAL_Node
   BITCODE_BL  id;         /* 91 */
   BITCODE_BL  edge_flags; // 93, always 32
   BITCODE_BLd nextid;     // 95
+  BITCODE_B   active_cycles;
   BITCODE_H   evalexpr;   // 360
   BITCODE_BLd node[4];    // 4x 92, def: 4x -1
-  BITCODE_B   active_cycles;
 } Dwg_EVAL_Node;
 
 // EdgeInfo
@@ -7840,8 +7840,8 @@ typedef struct _dwg_object_PERSUBENTMGR
   BITCODE_BL unknown_2;       /*!< DXF 90 2 */
   BITCODE_BL last_step_id; /*!< DXF 90 */
   BITCODE_BL num_records;     /*!< DXF 90 */
-  Dwg_PERSUBENTMGR_Record *records;
   BITCODE_BL num_history_ids; /*!< DXF 90 */
+  Dwg_PERSUBENTMGR_Record *records;
   BITCODE_BL *history_ids;    /*!< DXF 90 */
 } Dwg_Object_PERSUBENTMGR;
 
@@ -8038,8 +8038,8 @@ typedef struct _dwg_object_ASSOCEDGEACTIONPARAM
   BITCODE_H  dep;
   /* AcDbAssocEdgeActionParam */
   BITCODE_BL class_version;
-  BITCODE_H  param;
   BITCODE_B  has_action;
+  BITCODE_H  param;
   BITCODE_BL action_type; /* 11 arc, 17 ellipse, 23 line segment, 47 composite */
   BITCODE_BL num_curves;  /* 1, or the number of the composite */
   Dwg_ASSOCEDGEACTIONPARAM_Curve *curves;
@@ -8686,18 +8686,18 @@ typedef struct _dwg_object_ACSH_LOFT_CLASS
   // AcDbShPrimitive
   // AcDbShLoft
   BITCODE_BL num_crosssects; /*!< DXF 92 */
-  Dwg_ACSH_LOFT_profile *crosssects;
   BITCODE_BL num_guides; /*!< DXF 95 */
+  Dwg_ACSH_LOFT_profile *crosssects;
   Dwg_ACSH_LOFT_profile *guides; /* DXF unverified, as the crosssects */
   BITCODE_BL path_entity_type;        /*!< DXF 98, the class id of the path entity */
-  BITCODE_BD start_draft_angle;       /*!< DXF 41 */
-  BITCODE_BD end_draft_angle;         /*!< DXF 42 */
-  BITCODE_BD start_draft_magnitude;   /*!< DXF 43 */
-  BITCODE_BD end_draft_magnitude;     /*!< DXF 44 */
   BITCODE_B arc_length_parameterization; /*!< DXF 290 */
   BITCODE_B no_twist;                 /*!< DXF 291 */
   BITCODE_B align_direction;          /*!< DXF 292 */
   BITCODE_B simple_surfaces;          /*!< DXF 293 */
+  BITCODE_BD start_draft_angle;       /*!< DXF 41 */
+  BITCODE_BD end_draft_angle;         /*!< DXF 42 */
+  BITCODE_BD start_draft_magnitude;   /*!< DXF 43 */
+  BITCODE_BD end_draft_magnitude;     /*!< DXF 44 */
   BITCODE_B closed_surfaces;          /*!< DXF 294 */
   BITCODE_B solid;                    /*!< DXF 295 */
   BITCODE_B ruled_surface;            /*!< DXF 296 */
@@ -8736,9 +8736,9 @@ typedef struct _dwg_object_ACSH_CHAMFER_CLASS
   BITCODE_BL major;     /*!< DXF 90 */
   BITCODE_BL minor;     /*!< DXF 91 */
   BITCODE_BL method;	/*!< DXF 92 */
+  BITCODE_BL num_edges;	/*!< DXF 93 */
   BITCODE_BD base_dist;	/*!< DXF 41 (left_range?) */
   BITCODE_BD other_dist;/*!< DXF 42 (right_range or -1)? */
-  BITCODE_BL num_edges;	/*!< DXF 93 */
   BITCODE_BL *edges;    /*!< DXF 94 */
   BITCODE_BL base_face;	/*!< DXF 95 guessed. the face next to the chamfered edge */
 } Dwg_Object_ACSH_CHAMFER_CLASS;
@@ -8879,11 +8879,11 @@ typedef struct _dwg_object_NAVISWORKSMODELDEF
   struct _dwg_object_object *parent;
   // AcDbNavisworksModelDef
   BITCODE_BS class_version;     /*!< DXF 70 */
-  BITCODE_T source_file_name;       /*!< DXF 1 */
   BITCODE_B loaded;     /*!< DXF 290 */
+  BITCODE_B dwg_model_item_visible; /*!< DXF 290 */
+  BITCODE_T source_file_name;       /*!< DXF 1 */
   BITCODE_3BD min_extent; /*!< DXF 10 */
   BITCODE_3BD max_extent; /*!< DXF 11 */
-  BITCODE_B dwg_model_item_visible; /*!< DXF 290 */
 } Dwg_Object_NAVISWORKSMODELDEF;
 
 #define RENDERSETTINGS_fields                                                 \
@@ -8921,45 +8921,45 @@ typedef struct _dwg_object_MENTALRAYRENDERSETTINGS
   BITCODE_BL sampling_min;			/*!< DXF 90 */
   BITCODE_BL sampling_max;			/*!< DXF 90 */
   BITCODE_BL sampling_mr_filter;	/*!< DXF 70 */
+  BITCODE_BL shadow_mode;		/*!< DXF 70 */
   BITCODE_BD sampling_filter1;		/*!< DXF 40 */
   BITCODE_BD sampling_filter2;		/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color1;	/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color2;	/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color3;	/*!< DXF 40 */
   BITCODE_BD sampling_contrast_color4;	/*!< DXF 40 */
-  BITCODE_BL shadow_mode;		/*!< DXF 70 */
   BITCODE_B  shadow_maps_enabled;	/*!< DXF 290 */
   BITCODE_B  ray_tracing_enabled;	/*!< DXF 290 */
+  BITCODE_B  global_illumination_enabled;/*!< DXF 290 */
+  BITCODE_B  gi_sample_radius_enabled;	/*!< DXF 290 */
   BITCODE_BL ray_trace_depth1;		/*!< DXF 90 */
   BITCODE_BL ray_trace_depth2;		/*!< DXF 90 */
   BITCODE_BL ray_trace_depth3;		/*!< DXF 90 */
-  BITCODE_B  global_illumination_enabled;/*!< DXF 290 */
   BITCODE_BL gi_sample_count;		/*!< DXF 90 */
-  BITCODE_B  gi_sample_radius_enabled;	/*!< DXF 290 */
-  BITCODE_BD gi_sample_radius;		/*!< DXF 40 */
   BITCODE_BL gi_photons_per_light;	/*!< DXF 90 */
+  BITCODE_BD gi_sample_radius;		/*!< DXF 40 */
   BITCODE_BL photon_trace_depth1;	/*!< DXF 90 */
   BITCODE_BL photon_trace_depth2;	/*!< DXF 90 */
   BITCODE_BL photon_trace_depth3;	/*!< DXF 90 */
   BITCODE_B  final_gathering_enabled;	/*!< DXF 290 */
-  BITCODE_BL fg_ray_count;		/*!< DXF 90 */
   BITCODE_B  fg_sample_radius_state1;	/*!< DXF 290 */
   BITCODE_B  fg_sample_radius_state2;	/*!< DXF 290 */
   BITCODE_B  fg_sample_radius_state3;	/*!< DXF 290 */
+  BITCODE_BL fg_ray_count;		/*!< DXF 90 */
+  BITCODE_BL diagnostics_mode;		/*!< DXF 70 */
   BITCODE_BD fg_sample_radius1;		/*!< DXF 40 */
   BITCODE_BD fg_sample_radius2;		/*!< DXF 40 */
   BITCODE_BD light_luminance_scale;		/*!< DXF 40 */
-  BITCODE_BL diagnostics_mode;		/*!< DXF 70 */
   BITCODE_BL diagnostics_grid_mode;	/*!< DXF 70 */
-  BITCODE_BD diagnostics_grid_float;	/*!< DXF 40 */
   BITCODE_BL diagnostics_photon_mode;	/*!< DXF 70 */
+  BITCODE_BD diagnostics_grid_float;	/*!< DXF 40 */
   BITCODE_BL diagnostics_bsp_mode;	/*!< DXF 70 */
   BITCODE_B  export_mi_enabled;		/*!< DXF 290 */
+  BITCODE_B  diagnostics_samples_mode;	/*!< DXF 290 */
   BITCODE_T  export_mi_file_name;		/*!< DXF 1 */
   BITCODE_BL tile_size;			/*!< DXF 90 */
   BITCODE_BL tile_order;		/*!< DXF 70 */
   BITCODE_BL memory_limit;		/*!< DXF 90 */
-  BITCODE_B  diagnostics_samples_mode;	/*!< DXF 290 */
   BITCODE_BD energy_multiplier;		/*!< DXF 40 */
 } Dwg_Object_MENTALRAYRENDERSETTINGS;
 
@@ -8997,11 +8997,11 @@ typedef struct _dwg_object_RENDERENVIRONMENT
   BITCODE_RC fog_color_r;        	/*!< DXF 280 */
   BITCODE_RC fog_color_g;        	/*!< DXF 280 */
   BITCODE_RC fog_color_b;        	/*!< DXF 280 */
+  BITCODE_B environ_image_enabled;  	/*!< DXF 290 */
   BITCODE_BD fog_density_near;  	/*!< DXF 40 */
   BITCODE_BD fog_density_far;   	/*!< DXF 40 */
   BITCODE_BD fog_distance_near;     	/*!< DXF 40 */
   BITCODE_BD fog_distance_far;      	/*!< DXF 40 */
-  BITCODE_B environ_image_enabled;  	/*!< DXF 290 */
   BITCODE_T environ_image_filename; 	/*!< DXF 1 */
 } Dwg_Object_RENDERENVIRONMENT;
 
@@ -9016,11 +9016,11 @@ typedef struct _dwg_object_RENDERGLOBAL
   BITCODE_BL procedure;        /*!< DXF 90 */
   BITCODE_BL destination;      /*!< DXF 90 */
   BITCODE_B save_enabled;      /*!< DXF 290 */
+  BITCODE_B predef_presets_first; /*!< DXF 290 */
+  BITCODE_B highlevel_info;    /*!< DXF 290 */
   BITCODE_T save_filename;     /*!< DXF 1 */
   BITCODE_BL image_width;      /*!< DXF 90 */
   BITCODE_BL image_height;     /*!< DXF 90 */
-  BITCODE_B predef_presets_first; /*!< DXF 290 */
-  BITCODE_B highlevel_info;    /*!< DXF 290 */
 } Dwg_Object_RENDERGLOBAL;
 
 /**
@@ -9030,10 +9030,10 @@ typedef struct _dwg_object_RENDERENTRY
 {
   struct _dwg_object_object *parent;
   BITCODE_BL class_version;	/*!< DXF 90 */
+  BITCODE_BL dimension_x;	/*!< DXF 90 */
   BITCODE_T image_file_name;	/*!< DXF 1 */
   BITCODE_T preset_name;	/*!< DXF 1 */
   BITCODE_T view_name;		/*!< DXF 1 */
-  BITCODE_BL dimension_x;	/*!< DXF 90 */
   BITCODE_BL dimension_y;	/*!< DXF 90 */
   BITCODE_BS start_year;	/*!< DXF 70 */
   BITCODE_BS start_month;	/*!< DXF 70 */
@@ -9066,10 +9066,10 @@ typedef struct _dwg_object_MOTIONPATH
   struct _dwg_object_object *parent;
   // AcDbMotionPath
   BITCODE_BL class_version;     /*!< DXF 90, default: 1 */
+  BITCODE_BL frames;            /*!< DXF 90  default 30 */
   BITCODE_H camera_path;        /*!< DXF 340 */
   BITCODE_H target_path;        /*!< DXF 340 */
   BITCODE_H view_table_record;  /*!< DXF 340 */
-  BITCODE_BL frames;            /*!< DXF 90  default 30 */
   BITCODE_BL frame_rate;        /*!< DXF 90  per second, default 30 */
   BITCODE_B corner_decel;       /*!< DXF 290 */
 } Dwg_Object_MOTIONPATH;
@@ -9162,11 +9162,11 @@ typedef struct _dwg_VIEWREPMODELSPACESOURCE_pathnode
 {
   struct _dwg_VIEWREPMODELSPACESOURCE_occurrence *parent;
   BITCODE_BS class_version; /*!< DXF 90, 1 */
+  BITCODE_B has_block_id;   /*!< DXF 290, pre r2013 only */
+  BITCODE_B flag;           /*!< DXF 290, pre r2013 only. 0 */
   BITCODE_H handle;         /*!< DXF 5, a raw handle */
   BITCODE_H null_id;        /*!< DXF 330, pre r2013 only */
-  BITCODE_B has_block_id;   /*!< DXF 290, pre r2013 only */
   BITCODE_H block_id;       /*!< DXF 330 */
-  BITCODE_B flag;           /*!< DXF 290, pre r2013 only. 0 */
   BITCODE_H obj_id;         /*!< DXF 330, only without block_id */
 } Dwg_VIEWREPMODELSPACESOURCE_pathnode;
 
@@ -9187,13 +9187,13 @@ typedef struct _dwg_VIEWREPMODELSPACESOURCE_bodyrecord
 {
   struct _dwg_object_VIEWREPMODELSPACESOURCE *parent;
   BITCODE_BS class_version;         /*!< DXF 90, 0 */
-  BITCODE_H body_handle;            /*!< DXF 5, a raw handle */
-  BITCODE_BL body_ver_guid_data1;   /*!< DXF 90 */
   BITCODE_BS body_ver_guid_data2;   /*!< DXF 70 */
+  BITCODE_BL body_ver_guid_data1;   /*!< DXF 90 */
+  BITCODE_H body_handle;            /*!< DXF 5, a raw handle */
   BITCODE_BS body_ver_guid_data3;   /*!< DXF 70 */
   BITCODE_RC body_ver_guid_data4[8]; /*!< DXF 280 */
-  BITCODE_H block_def_obj_id;       /*!< DXF 330 */
   BITCODE_B has_block_def;          /*!< DXF 290, pre r2013 only */
+  BITCODE_H block_def_obj_id;       /*!< DXF 330 */
   BITCODE_H obj_id;                 /*!< DXF 330, only without
                                          block_def_obj_id */
 } Dwg_VIEWREPMODELSPACESOURCE_bodyrecord;
@@ -9224,8 +9224,8 @@ typedef struct _dwg_object_VIEWREPMODELSPACESOURCE
   BITCODE_BL num_occurrences;      /*!< DXF 90 */
   Dwg_VIEWREPMODELSPACESOURCE_occurrence *occurrences;
   BITCODE_BL num_body_records;     /*!< DXF 90 */
-  Dwg_VIEWREPMODELSPACESOURCE_bodyrecord *body_records;
   BITCODE_BL num_items;            /*!< DXF 90 */
+  Dwg_VIEWREPMODELSPACESOURCE_bodyrecord *body_records;
   Dwg_VIEWREPMODELSPACESOURCE_item *items;
   // since r2013
   BITCODE_BL num_sel_sets;         /*!< DXF 90 */
@@ -9239,8 +9239,8 @@ typedef struct _dwg_object_VIEWREPSOURCEMGR
 {
   struct _dwg_object_object *parent;
   BITCODE_B has_model_space_source;   /*!< DXF 290 */
-  BITCODE_H model_space_source_id;    /*!< DXF 350 */
   BITCODE_BL num_inventor_source_ids; /*!< DXF 90 */
+  BITCODE_H model_space_source_id;    /*!< DXF 350 */
   BITCODE_H *inventor_source_ids;     /*!< DXF 350 */
 } Dwg_Object_VIEWREPSOURCEMGR;
 
@@ -9378,8 +9378,8 @@ typedef struct _dwg_VIEWREP_bodyinstancerep
   BITCODE_BS guid_data3;       /*!< DXF 70 */
   BITCODE_RC guid_data4[8];    /*!< DXF 280 */
   BITCODE_RC flags;            /*!< DXF 280 */
-  BITCODE_BD *transform;       /*!< DXF 40, a 4x4 matrix. no accessor name */
   BITCODE_BL num_occ_path;     /*!< DXF 90 */
+  BITCODE_BD *transform;       /*!< DXF 40, a 4x4 matrix. no accessor name */
   BITCODE_BLL *occ_path;       /*!< DXF 160, or 91 and 92 */
   BITCODE_BL num_feature_reps; /*!< DXF 90 */
   Dwg_VIEWREP_featurerep *feature_reps;
@@ -9702,10 +9702,10 @@ typedef struct _dwg_object_IMAGE_BACKGROUND
 {
   struct _dwg_object_object *parent;
   BITCODE_BL class_version;     /*!< DXF 90, default 1 */
-  BITCODE_T filename;		/*!< DXF 300 */
   BITCODE_B fit_to_screen;	/*!< DXF 290 */
   BITCODE_B maintain_aspect_ratio;	/*!< DXF 291 */
   BITCODE_B use_tiling;		/*!< DXF 292 */
+  BITCODE_T filename;		/*!< DXF 300 */
   BITCODE_2BD offset;		/*!< DXF 140,141 */
   BITCODE_2BD scale;		/*!< DXF 142,143 */
 } Dwg_Object_IMAGE_BACKGROUND;
@@ -9716,9 +9716,9 @@ typedef struct _dwg_object_IBL_BACKGROUND
   struct _dwg_object_object *parent;
   BITCODE_BL class_version;     /*!< DXF 90, default 2 */
   BITCODE_B enable;             /*!< DXF 290 */
+  BITCODE_B display_image;      /*!< DXF 290 */
   BITCODE_T name;     		/*!< DXF 1 */
   BITCODE_BD rotation;          /*!< DXF 40, normalized -180 +180, in degrees */
-  BITCODE_B display_image;      /*!< DXF 290 */
   BITCODE_H secondary_background;/*!< DXF 340 */
 } Dwg_Object_IBL_BACKGROUND;
 
@@ -9817,14 +9817,14 @@ typedef struct _dwg_object_MTEXTOBJECTCONTEXTDATA
   ANNOTSCALEOBJECTCONTEXTDATA_fields;
   // AcDbMTextObjectContextData_fields:
   BITCODE_BL attachment;      	/*<! DXF 70 */
+  BITCODE_BL column_type;       /*!< DXF 71 0: none, 1: static, 2: dynamic.
+                                     Note: BS in MTEXT! */
   BITCODE_3BD ins_pt; 		/*!< DXF 10 */
   BITCODE_3BD x_axis_dir; 	/*!< DXF 11 */
   BITCODE_BD rect_height;	/*!< DXF 40 */
   BITCODE_BD rect_width;	/*!< DXF 41 */
   BITCODE_BD extents_width;	/*!< DXF 42 */
   BITCODE_BD extents_height;	/*!< DXF 43 */
-  BITCODE_BL column_type;       /*!< DXF 71 0: none, 1: static, 2: dynamic.
-                                     Note: BS in MTEXT! */
   BITCODE_BD column_width;      /*!< DXF 44 */
   BITCODE_BD gutter;            /*!< DXF 45 */
   BITCODE_B auto_height;        /*!< DXF 73 */
@@ -9837,16 +9837,16 @@ typedef struct _dwg_object_MTEXTOBJECTCONTEXTDATA
 typedef struct _dwg_OCD_Dimension
 {
   BITCODE_B b293;		/*!< DXF 293 */
-  BITCODE_2RD def_pt;  		/*!< DXF 10-30 */
   BITCODE_B is_def_textloc;	/*<! DXF 294 if def_pt is default */
-  BITCODE_BD text_rotation;	/*!< DXF 140 */
-  BITCODE_H block;		/*!< DXF 2 */
   BITCODE_B dimtofl;		/*!< DXF 298 */
   BITCODE_B dimosxd;		/*!< DXF 291 */
   BITCODE_B dimatfit;		/*!< DXF 70  */
   BITCODE_B dimtix;		/*!< DXF 292 */
   BITCODE_B dimtmove;		/*!< DXF 71  */
   BITCODE_RC override_code;	/*!< DXF 280 */
+  BITCODE_2RD def_pt;  		/*!< DXF 10-30 */
+  BITCODE_BD text_rotation;	/*!< DXF 140 */
+  BITCODE_H block;		/*!< DXF 2 */
   BITCODE_B has_arrow2;		/*!< DXF 295 */
   BITCODE_B flip_arrow2;	/*!< DXF 296 */
   BITCODE_B flip_arrow1;	/*!< DXF 297 */
@@ -9952,8 +9952,8 @@ typedef struct _dwg_object_LEADEROBJECTCONTEXTDATA
 {
   ANNOTSCALEOBJECTCONTEXTDATA_fields;
   BITCODE_BL num_points;	/*< DXF 70 */
-  BITCODE_3DPOINT* points;	/*!< DXF 10 */
   BITCODE_B hookline_dir; /*!< DXF 290. if the hook line is on the x direction */
+  BITCODE_3DPOINT* points;	/*!< DXF 10 */
   BITCODE_3DPOINT x_direction;	/*!< DXF 11 */
   BITCODE_3DPOINT inspt_offset;	/*!< DXF 12 */
   BITCODE_3DPOINT endptproj;	/*!< DXF 13 */
@@ -9992,26 +9992,26 @@ typedef struct _dwg_object_DETAILVIEWSTYLE
   BITCODE_T identifier_exclude_characters;
   BITCODE_BD identifier_offset;
   BITCODE_RC identifier_placement;
+  BITCODE_RC model_edge;
+  BITCODE_BLd boundary_linewt;
   BITCODE_H arrow_symbol;
   BITCODE_CMC arrow_symbol_color;
   BITCODE_BD arrow_symbol_size;
   BITCODE_H boundary_ltype;
-  BITCODE_BLd boundary_linewt;
   BITCODE_CMC boundary_line_color;
   BITCODE_H viewlabel_text_style;
   BITCODE_CMC viewlabel_text_color;
   BITCODE_BD viewlabel_text_height;
   BITCODE_BL viewlabel_attachment;
-  BITCODE_BD viewlabel_offset;
   BITCODE_BL viewlabel_alignment;
+  BITCODE_BD viewlabel_offset;
   BITCODE_T viewlabel_pattern;
   BITCODE_H connection_ltype;
   BITCODE_BLd connection_linewt;
+  BITCODE_BLd borderline_linewt;
   BITCODE_CMC connection_line_color;
   BITCODE_H borderline_ltype;
-  BITCODE_BLd borderline_linewt;
   BITCODE_CMC borderline_color;
-  BITCODE_RC model_edge;
 } Dwg_Object_DETAILVIEWSTYLE;
 
 typedef struct _dwg_object_SECTIONVIEWSTYLE
@@ -10039,14 +10039,14 @@ typedef struct _dwg_object_SECTIONVIEWSTYLE
   BITCODE_BD arrow_symbol_size;
   BITCODE_T identifier_exclude_characters;
   BITCODE_BLd identifier_position;
-  BITCODE_BD identifier_offset;
   BITCODE_BLd arrow_position;
+  BITCODE_BD identifier_offset;
   BITCODE_BD arrow_symbol_extension_length;
   BITCODE_H plane_ltype;
   BITCODE_BLd plane_linewt;
+  BITCODE_BLd bend_linewt;
   BITCODE_CMC plane_line_color;
   BITCODE_H bend_ltype;
-  BITCODE_BLd bend_linewt;
   BITCODE_CMC bend_line_color;
   BITCODE_BD bend_line_length;
   BITCODE_BD end_line_overshoot;
@@ -10055,8 +10055,8 @@ typedef struct _dwg_object_SECTIONVIEWSTYLE
   BITCODE_CMC viewlabel_text_color;
   BITCODE_BD viewlabel_text_height;
   BITCODE_BL viewlabel_attachment;
-  BITCODE_BD viewlabel_offset;
   BITCODE_BL viewlabel_alignment;
+  BITCODE_BD viewlabel_offset;
   BITCODE_T viewlabel_pattern;
   BITCODE_CMC hatch_color;
   BITCODE_CMC hatch_bg_color;
@@ -10092,12 +10092,12 @@ typedef struct _dwg_SECTION_geometrysettings
                                    16: curve tangency lines */
   BITCODE_BL flags; 		/* DXF 92. 1: visible, 2: hidden line, 4: hatch visible,
                                    8: division lines */
+  BITCODE_BLd linewt;		/* DXF 370 */
   BITCODE_CMC color;		/* DXF 62 */
   BITCODE_T layer;		/* DXF 8 Default: 0 */
   BITCODE_T ltype;		/* DXF 6 Default: Continuous */
   BITCODE_BD ltype_scale;	/* DXF 40 */
   BITCODE_T plotstyle;          /* DXF 1 Default: ByColor */
-  BITCODE_BLd linewt;		/* DXF 370 */
   BITCODE_BS face_transparency;	/* DXF 70 */
   BITCODE_BS edge_transparency;	/* DXF 71 */
   BITCODE_BL hatch_type;	/* DXF 72 */
@@ -10118,10 +10118,10 @@ typedef struct _dwg_SECTION_typesettings
   /* or geometry: intersectionboundary=1, intersectionfill=2, fg_geom=4, bg_geom=8
                   curvetangencylines=16 */
   BITCODE_BL num_sources;
+  BITCODE_BL num_geom;
   BITCODE_H *sources;
   BITCODE_H destblock;
   BITCODE_T destfile;
-  BITCODE_BL num_geom;
   Dwg_SECTION_geometrysettings *geom;
 } Dwg_SECTION_typesettings;
 
@@ -10216,8 +10216,8 @@ typedef struct _dwg_ACMECOMMANDHISTORY_Command
 {
   struct _dwg_object_ACMECOMMANDHISTORY *parent;
   BITCODE_RC has_name;
-  BITCODE_T name;
   BITCODE_BL num_args;
+  BITCODE_T name;
   Dwg_ACMECOMMANDHISTORY_Arg *args;
 } Dwg_ACMECOMMANDHISTORY_Command;
 
@@ -10258,21 +10258,21 @@ typedef struct _dwg_object_ACMESCOPE
   BITCODE_BL num_nodes;
   BITCODE_BL nodes_alloc;
   BITCODE_BL nodes_grow;
-  Dwg_ACMESCOPE_Ref *nodes;
   BITCODE_BL num_owned2;
+  Dwg_ACMESCOPE_Ref *nodes;
   BITCODE_BL owned2_alloc;
   BITCODE_BL owned2_grow;
   Dwg_ACMESCOPE_Ref *owned2;
   BITCODE_BL num_refs3;
   BITCODE_BL refs3_alloc;
   BITCODE_BL refs3_grow;
-  Dwg_ACMESCOPE_Ref *refs3;
   BITCODE_BL refset_flag;
+  Dwg_ACMESCOPE_Ref *refs3;
   BITCODE_BL num_refset;
   BITCODE_BL refset_alloc;
   BITCODE_BL refset_grow;
-  Dwg_ACMESCOPE_Ref *refset;
   BITCODE_BL num_owned5;
+  Dwg_ACMESCOPE_Ref *refset;
   BITCODE_BL owned5_alloc;
   BITCODE_BL owned5_grow;
   Dwg_ACMESCOPE_Ref *owned5;
@@ -10454,8 +10454,8 @@ typedef struct _dwg_SYNERGYMAPPINGS_sheet
 {
   struct _dwg_object_SYNERGYMAPPINGS *parent;
   BITCODE_BL idw_sheet_id;      /*!< DXF 90 */
-  BITCODE_H layout_id;          /*!< DXF 330 */
   BITCODE_BL num_view_mappings; /*!< DXF 90 */
+  BITCODE_H layout_id;          /*!< DXF 330 */
   Dwg_SYNERGYMAPPINGS_view *view_mappings;
 } Dwg_SYNERGYMAPPINGS_sheet;
 
@@ -10471,8 +10471,8 @@ typedef struct _dwg_object_SYNERGYMAPPINGS
 {
   struct _dwg_object_object *parent;
   BITCODE_BL num_sheet_mappings; /*!< DXF 90 */
-  Dwg_SYNERGYMAPPINGS_sheet *sheet_mappings;
   BITCODE_BL num_layer_mappings; /*!< DXF 90 */
+  Dwg_SYNERGYMAPPINGS_sheet *sheet_mappings;
   Dwg_SYNERGYMAPPINGS_layer *layer_mappings;
 } Dwg_Object_SYNERGYMAPPINGS;
 
@@ -10513,8 +10513,8 @@ typedef struct _dwg_object_REDIRECTIONSSTREAM
 {
   struct _dwg_object_object *parent;
   BITCODE_BS class_version; /*!< DXF 70 */
-  BITCODE_T text;           /*!< DXF 1 */
   BITCODE_B flag;           /*!< DXF 290 */
+  BITCODE_T text;           /*!< DXF 1 */
 } Dwg_Object_REDIRECTIONSSTREAM;
 
 typedef struct _dwg_REFERENCEDATA_row
@@ -10676,8 +10676,8 @@ typedef struct _dwg_BLOCKVISIBILITYPARAMETER_state
   struct _dwg_object_BLOCKVISIBILITYPARAMETER *parent;
   BITCODE_T name;            /* DXF 301 */
   BITCODE_BL num_blocks;     /* DXF 94 */
-  BITCODE_H *blocks;         /* DXF 332 */
   BITCODE_BL num_params;     /* DXF 95 */
+  BITCODE_H *blocks;         /* DXF 332 */
   BITCODE_H *params;         /* DXF 333 BLOCKVISIBILITYPARAMETER objects */
 } Dwg_BLOCKVISIBILITYPARAMETER_state;
 
@@ -10688,9 +10688,9 @@ typedef struct _dwg_object_BLOCKVISIBILITYPARAMETER
   BITCODE_B is_initialized;	// DXF 281
   BITCODE_B cur_state; /*!< DXF 91. In the DWG only if the current visibility state
                                  is not the first. In the DXF the index */
+  BITCODE_BL num_blocks;	// DXF 93
   BITCODE_T blockvisi_name;   	// DXF 301
   BITCODE_T blockvisi_desc;	// DXF 302
-  BITCODE_BL num_blocks;	// DXF 93
   BITCODE_H *blocks;		// DXF 331
   BITCODE_BL num_states;	// DXF 92
   Dwg_BLOCKVISIBILITYPARAMETER_state *states;
@@ -10728,8 +10728,8 @@ typedef struct _dwg_BREAKDATA_pointref
   BITCODE_H unknown_ref;   /* in the DWG only, always NULL */
   /* the break_pointid, a AcDbFullSubentPath */
   BITCODE_BL num_ids;
-  BITCODE_H *ids;          /*!< DXF 331 */
   BITCODE_BL subent_type;  /*!< DXF 73 */
+  BITCODE_H *ids;          /*!< DXF 331 */
   BITCODE_BL subent_index; /*!< DXF 92 */
   BITCODE_BL unknown3;     /* 0 */
 } Dwg_BREAKDATA_pointref;
@@ -10755,8 +10755,8 @@ typedef struct _dwg_object_BREAKPOINTREF
   BITCODE_3BD break_point2; /*!< DXF 11 */
   /* the break_pointid, a AcDbFullSubentPath */
   BITCODE_BL num_ids;
-  BITCODE_H *ids;          /*!< DXF 331 */
   BITCODE_BL subent_type;  /*!< DXF 73 */
+  BITCODE_H *ids;          /*!< DXF 331 */
   BITCODE_BL subent_index; /*!< DXF 92 */
   BITCODE_BL unknown3;     /* 0 */
 } Dwg_Object_BREAKPOINTREF;
@@ -10929,9 +10929,9 @@ typedef struct _dwg_object_BLOCKFLIPGRIP
   struct _dwg_object_object *parent;
   BLOCKGRIP_fields;
   BITCODE_BL combined_state;
-  BITCODE_3BD orientation;
   BITCODE_BS upd_state;
   BITCODE_BS state;
+  BITCODE_3BD orientation;
 } Dwg_Object_BLOCKFLIPGRIP;
 
 typedef struct _dwg_object_BLOCKFLIPPARAMETER
@@ -11003,9 +11003,9 @@ typedef struct _dwg_object_BLOCKLOOKUPACTION
   BITCODE_BL numelems; /* computed */
   BITCODE_BL numrows; /* DXF 92 */
   BITCODE_BL numcols; /* DXF 93 */
+  BITCODE_B b280;
   Dwg_BLOCKLOOKUPACTION_lut *lut;
   BITCODE_T *exprs;
-  BITCODE_B b280;
 } Dwg_Object_BLOCKLOOKUPACTION;
 
 typedef struct _dwg_object_BLOCKLOOKUPGRIP
@@ -11074,12 +11074,12 @@ typedef struct _dwg_object_BLOCKPOLARSTRETCHACTION
   BLOCKACTION_fields;
   Dwg_BLOCKACTION_connectionpts conn_pts[6]; /*!< DXF 92-97, 301-306 */
   BITCODE_BL num_pts;     /*!< DXF 73 */
-  BITCODE_2RD *pts;       /*!< DXF 1011 */
   BITCODE_BL num_rotate_hdls; /*!< DXF 72 */
+  BITCODE_2RD *pts;       /*!< DXF 1011 */
   BITCODE_H *rotate_hdls; /*!< DXF 331, only handles */
   BITCODE_BL num_hdls;    /*!< DXF 74 */
-  Dwg_BLOCKPOLARSTRETCHACTION_handles *hdls;
   BITCODE_BL bl78;        /*!< DXF 78 */
+  Dwg_BLOCKPOLARSTRETCHACTION_handles *hdls;
   BITCODE_BD distance_multiplier; /*!< DXF 141 */
   BITCODE_BD angle_offset; /*!< DXF 140 */
   BITCODE_BL bl77;        /*!< DXF 77 */
@@ -11092,9 +11092,9 @@ typedef struct _dwg_BLOCKPROPERTIESTABLE_column
   BITCODE_H param;            /*!< DXF 340, hard pointer */
   BITCODE_BS param_id;        /*!< DXF 170, its parameter interface id */
   BITCODE_BSd key_value;      /*!< DXF 171, -1 if not a key column */
+  BITCODE_BL nodeid;          /*!< DXF 90 */
   BITCODE_T connection;       /*!< DXF 300 */
   BITCODE_T prop_name;        /*!< DXF 301 */
-  BITCODE_BL nodeid;          /*!< DXF 90 */
   Dwg_EvalVariant default_value;   /*!< DXF 170 + 300|140|171|90 */
   Dwg_EvalVariant unmatched_value; /*!< DXF 170 + 300|140|171|90 */
   BITCODE_B constant;         /*!< DXF 290 */
@@ -11119,13 +11119,13 @@ typedef struct _dwg_object_BLOCKPROPERTIESTABLE
   struct _dwg_object_object *parent;
   BLOCK1PTPARAMETER_fields;
   BITCODE_BL class_version;   /*!< DXF 90, 2 */
+  BITCODE_BL num_cols;        /*!< DXF 91 */
   BITCODE_T table_name;       /*!< DXF 300 */
   BITCODE_T table_desc;       /*!< DXF 301 */
-  BITCODE_BL num_cols;        /*!< DXF 91 */
   Dwg_BLOCKPROPERTIESTABLE_column *cols;
   BITCODE_BL num_rows;        /*!< DXF 92 */
-  Dwg_BLOCKPROPERTIESTABLE_row *rows;
   BITCODE_BL next_row_id;     /*!< DXF 93, the id of the next new row */
+  Dwg_BLOCKPROPERTIESTABLE_row *rows;
   BITCODE_B must_match;       /*!< DXF 290 */
   BITCODE_B runtime_params_only; /*!< DXF 291 */
   BITCODE_B disabled_in_editor;  /*!< DXF 292 */
@@ -11195,8 +11195,8 @@ typedef struct _dwg_object_BLOCKSTRETCHACTION
   BLOCKACTION_fields;
   Dwg_BLOCKACTION_connectionpts conn_pts[2]; /*!< DXF 92-93, 301-302 */
   BITCODE_BL num_pts;   // 72
-  BITCODE_2RD *pts;     // 10
   BITCODE_BL num_hdls;  // 72
+  BITCODE_2RD *pts;     // 10
   Dwg_BLOCKSTRETCHACTION_handles *hdls; /*!< DXF 331, 74, 94 */
   BITCODE_BL num_codes; // 75
   Dwg_BLOCKSTRETCHACTION_codes *codes;  /*!< DXF 95, 76, 94 */
@@ -11208,10 +11208,10 @@ typedef struct _dwg_object_BLOCKUSERPARAMETER
   struct _dwg_object_object *parent;
   BLOCK1PTPARAMETER_fields;
   BITCODE_BS flag;		/*!< DXF 90 */
+  BITCODE_BS type;		/*!< DXF 170 (already value.code)? */
   BITCODE_H assocvariable;	/*!< DXF 305 */
   BITCODE_T expr;		/*!< DXF 301 */
   Dwg_EvalVariant value;
-  BITCODE_BS type;		/*!< DXF 170 (already value.code)? */
 } Dwg_Object_BLOCKUSERPARAMETER;
 
 typedef struct _dwg_object_BLOCKXYGRIP
@@ -11267,10 +11267,10 @@ typedef struct _dwg_POINTCLOUDEX_Croppings
   BITCODE_RC type;
   BITCODE_B is_inside;
   BITCODE_B is_inverted;
+  BITCODE_BL num_pts;
   BITCODE_3BD crop_plane;
   BITCODE_3BD crop_x_dir;
   BITCODE_3BD crop_y_dir;
-  BITCODE_BL num_pts;
   BITCODE_3BD *pts;
 } Dwg_POINTCLOUDEX_Croppings;
 
@@ -11396,10 +11396,10 @@ typedef struct _dwg_object_POINTCLOUDCOLORMAP
 {
   struct _dwg_object_object *parent;
   BITCODE_BS class_version;
+  BITCODE_BL num_colorramps;
   BITCODE_T def_intensity_colorscheme;	/*!< DXF 1 */
   BITCODE_T def_elevation_colorscheme;	/*!< DXF 1 */
   BITCODE_T def_classification_colorscheme;	/*!< DXF 1 */
-  BITCODE_BL num_colorramps;
   Dwg_POINTCLOUDCOLORMAP_Ramp *colorramps;
   BITCODE_BL num_classification_colorramps;
   Dwg_POINTCLOUDCOLORMAP_Ramp *classification_colorramps;
@@ -14300,8 +14300,8 @@ typedef struct _dwg_AcDs_Schema_Prop
 typedef struct _dwg_AcDs_Schema
 {
   BITCODE_RS num_index;
-  BITCODE_RLL *index;
   BITCODE_RS num_props;
+  BITCODE_RLL *index;
   Dwg_AcDs_Schema_Prop *props;
 } Dwg_AcDs_Schema;
 
@@ -14315,8 +14315,8 @@ typedef struct _dwg_AcDs_SchemaData_UProp
 typedef struct _dwg_AcDs_SchemaData
 {
   BITCODE_RL num_uprops; // computed, see schidx
-  Dwg_AcDs_SchemaData_UProp *uprops;
   BITCODE_RL num_schemas; // computed, see schidx
+  Dwg_AcDs_SchemaData_UProp *uprops;
   Dwg_AcDs_Schema *schemas;
   BITCODE_RL num_propnames;
   BITCODE_TV *propnames;
@@ -14397,6 +14397,7 @@ typedef struct _dwg_AcDs
   BITCODE_RL prvsav_segidx;
   BITCODE_RL file_size;
   BITCODE_BL total_segments; // computed
+  BITCODE_BL num_records; // not in the section, see Dwg_AcDs_Record
   Dwg_AcDs_SegmentIndex *segidx;
   Dwg_AcDs_DataIndex datidx;
   Dwg_AcDs_Data *data;
@@ -14405,7 +14406,6 @@ typedef struct _dwg_AcDs
   Dwg_AcDs_SchemaData schdat;
   Dwg_AcDs_Search search;
   Dwg_AcDs_Segment *segments;
-  BITCODE_BL num_records; // not in the section, see Dwg_AcDs_Record
   Dwg_AcDs_Record *records;
 } Dwg_AcDs;
 
@@ -14596,8 +14596,8 @@ typedef struct _dwg_appinfo
 typedef struct _dwg_filedeplist
 {
   BITCODE_RL num_features;
-  BITCODE_TU32 *features; // Acad:XRef, Acad:Image, Acad:PlotConfig, Acad:Text
   BITCODE_RL num_files;
+  BITCODE_TU32 *features; // Acad:XRef, Acad:Image, Acad:PlotConfig, Acad:Text
   Dwg_FileDepList_Files *files;
 } Dwg_FileDepList;
 
@@ -14682,11 +14682,11 @@ typedef struct _dwg_secondheader
   BITCODE_RC version[11];
   BITCODE_RC maint_rel_version;
   BITCODE_RC zero_one_or_three;
+  BITCODE_RC num_sections;
   BITCODE_BS dwg_versions; /* lo byte: dwg, hi: main */
   BITCODE_RS codepage;
-  BITCODE_RC num_sections;
-  Dwg_SecondHeader_Sections sections[7];
   BITCODE_BS num_handles;
+  Dwg_SecondHeader_Sections sections[7];
   Dwg_SecondHeader_Handles handles[14];
   BITCODE_RS crc;
   BITCODE_RLL junk_r14; /*!< r14-r2000 */

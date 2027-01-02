@@ -103,7 +103,13 @@ Ribbonsoft.
 @cindex version, API/ABI
 
 LibreDWG @value{VERSION} provides the API/ABI version 1.
-We hope that this doesn't need to change much in the future.
+Every release with incompatible changes gets a new one.
+
+Only the functions, structs and types in the installed headers are part of it.
+Other functions, which the library exports for its own programs, plugins and
+tests, may change any time. So may the fields of the classes, which are not yet
+stable. Allocate a @code{Dwg_Data} with @code{dwg_new}, initialize structs by
+field name, and compare types with the @code{DWG_TYPE_*} names.
 
 See @file{include/dwg.h} for @code{LIBREDWG_VERSION_MAJOR},
 @code{LIBREDWG_VERSION_MINOR} and @code{LIBREDWG_SO_VERSION}.

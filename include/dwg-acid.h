@@ -110,13 +110,13 @@ typedef struct _dwg_ACIDMAPPINGS_sheet
 {
   struct _dwg_object_ACIDMAPPINGS *parent;
   BITCODE_BL flags; /*!< 1 */
+  BITCODE_BL num_maps; /*!< always 9, not in the DWG */
   BITCODE_T name;
   BITCODE_T name2;
-  BITCODE_BL num_maps; /*!< always 9, not in the DWG */
   Dwg_ACIDMAPPINGS_map *maps;
   BITCODE_BL num_views;
-  Dwg_ACIDMAPPINGS_view *views;
   BITCODE_BL num_subviews;
+  Dwg_ACIDMAPPINGS_view *views;
   Dwg_ACIDMAPPINGS_subview *subviews;
   BITCODE_BL num_unknown; /*!< 0 */
   BITCODE_T layer_key;
@@ -128,8 +128,8 @@ typedef struct _dwg_object_ACIDMAPPINGS
 {
   struct _dwg_object_object *parent;
   BITCODE_BL num_maps; /*!< always 9, not in the DWG */
-  Dwg_ACIDMAPPINGS_map *maps;
   BITCODE_BL num_sheets;
+  Dwg_ACIDMAPPINGS_map *maps;
   Dwg_ACIDMAPPINGS_sheet *sheets;
 } Dwg_Object_ACIDMAPPINGS;
 
@@ -166,16 +166,16 @@ typedef struct _dwg_entity_ACIDCOMPLEXENTITY
 {
   struct _dwg_object_entity *parent;
   BITCODE_BL num_logical_lines;
-  Dwg_ACIDCOMPLEXENTITY_line *logical_lines;
   BITCODE_BL num_logical_circles;
+  Dwg_ACIDCOMPLEXENTITY_line *logical_lines;
   Dwg_ACIDCOMPLEXENTITY_circle *logical_circles;
   BITCODE_BL num_logical_arcs;
-  Dwg_ACIDCOMPLEXENTITY_arc *logical_arcs;
   BITCODE_BL num_graphical_lines;
+  Dwg_ACIDCOMPLEXENTITY_arc *logical_arcs;
   Dwg_ACIDCOMPLEXENTITY_line *graphical_lines;
   BITCODE_BL num_graphical_circles;
-  Dwg_ACIDCOMPLEXENTITY_circle *graphical_circles;
   BITCODE_BL num_graphical_arcs;
+  Dwg_ACIDCOMPLEXENTITY_circle *graphical_circles;
   Dwg_ACIDCOMPLEXENTITY_arc *graphical_arcs;
 } Dwg_Entity_ACIDCOMPLEXENTITY;
 /* The view entities AcIdViewArc, AcIdViewCircle, AcIdViewEllipse,

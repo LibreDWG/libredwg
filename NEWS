@@ -199,9 +199,15 @@ API breaking changes:
     incompatible changes gets a new soname. They are collected before 1.0,
     to keep the ABI stable afterwards. Fields of
     Dwg_Object, Dwg_Object_Entity, Dwg_Object_Object, Dwg_Header,
-    Dwg_Header_Variables, Dwg_Handle, struct dwg_versions and of 49 entity
-    structs were reordered to need less memory. Initialize them by field
-    name, not by position. CMake sets the soname now also.
+    Dwg_Header_Variables, Dwg_Handle, struct dwg_versions and of about 600
+    entity, object and sub structs were reordered to need less memory.
+    Initialize them by field name, not by position. CMake sets the soname
+    now also.
+  * All DWG_TYPE_* numbers are explicit and fixed now. The classes were
+    sorted once more, so many numbers from 500 on changed. New types are only added at the end.
+  * Internal functions, which are not in the public headers and not used by
+    our programs, are not exported anymore, as bit_TU_to_utf8_size() or
+    polygon_area().
   * New dwg_new() and dwg_delete(), to allocate and free a Dwg_Data in the
     library. Use them instead of a Dwg_Data variable, whose size is
     compiled into the program and may change with any release.

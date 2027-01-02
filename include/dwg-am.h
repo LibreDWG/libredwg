@@ -75,9 +75,9 @@ typedef struct _dwg_AcDmCtrlineImpl
   Dwg_AcDmViewAnnotationImpl base;
   Dwg_DbRefAcMeValArray unknown_60;
   BITCODE_RC unknown_70;
+  BITCODE_B unknown_88;
   BITCODE_BD unknown_78;
   BITCODE_BD unknown_80;
-  BITCODE_B unknown_88;
 } Dwg_AcDmCtrlineImpl;
 
 /* AcAdCtrlineImpl (TM_AcMeOE.tx) */
@@ -99,9 +99,9 @@ typedef struct _dwg_AcAdBullsEyeClImpl_ObjectIdAndInt8
 typedef struct _dwg_AcRfGeomImpl
 {
   BITCODE_BS rf_version;
-  Dwg_DbRef ent_res;
   BITCODE_BS status;
   BITCODE_BS unknown_2a;
+  Dwg_DbRef ent_res;
 } Dwg_AcRfGeomImpl;
 
 /* AcRfInfPointImpl (TM_AcMeOE.tx) */
@@ -177,16 +177,16 @@ typedef struct _dwg_AcRfGeom_Nested2
   BITCODE_B class_name_is_AcRfInfPoint; /* class_name is "AcRfInfPoint" */
   Dwg_AcRfInfPointImpl inf_point;
   BITCODE_B class_name_is_AcRfPointArc; /* class_name is "AcRfPointArc" */
-  Dwg_AcRfPointArcImpl_Nested2 point_arc;
   BITCODE_B class_name_is_AcRfPointEllipse; /* class_name is "AcRfPointEllipse" */
-  Dwg_AcRfPointEllipseImpl_Nested2 point_ellipse;
   BITCODE_B class_name_is_AcRfPointLine; /* class_name is "AcRfPointLine" */
-  Dwg_AcRfPointLineImpl_Nested2 point_line;
   BITCODE_B class_name_is_AcRfPointLnLn; /* class_name is "AcRfPointLnLn" */
-  Dwg_AcRfPointLnLnImpl_Nested2 point_lnln;
   BITCODE_B class_name_is_AcRfPointPolyline; /* class_name is "AcRfPointPolyline" */
-  Dwg_AcRfPointPolylineImpl point_polyline;
   BITCODE_B class_name_is_AmdtRfGeomPart; /* class_name is "AmdtRfGeomPart" */
+  Dwg_AcRfPointArcImpl_Nested2 point_arc;
+  Dwg_AcRfPointEllipseImpl_Nested2 point_ellipse;
+  Dwg_AcRfPointLineImpl_Nested2 point_line;
+  Dwg_AcRfPointLnLnImpl_Nested2 point_lnln;
+  Dwg_AcRfPointPolylineImpl point_polyline;
   Dwg_AmdtRfGeomPartImpl geom_part;
 } Dwg_AcRfGeom_Nested2;
 
@@ -245,16 +245,16 @@ typedef struct _dwg_AcRfGeom_Nested
   BITCODE_B class_name_is_AcRfInfPoint; /* class_name is "AcRfInfPoint" */
   Dwg_AcRfInfPointImpl inf_point;
   BITCODE_B class_name_is_AcRfPointArc; /* class_name is "AcRfPointArc" */
-  Dwg_AcRfPointArcImpl_Nested point_arc;
   BITCODE_B class_name_is_AcRfPointEllipse; /* class_name is "AcRfPointEllipse" */
-  Dwg_AcRfPointEllipseImpl_Nested point_ellipse;
   BITCODE_B class_name_is_AcRfPointLine; /* class_name is "AcRfPointLine" */
-  Dwg_AcRfPointLineImpl_Nested point_line;
   BITCODE_B class_name_is_AcRfPointLnLn; /* class_name is "AcRfPointLnLn" */
-  Dwg_AcRfPointLnLnImpl_Nested point_lnln;
   BITCODE_B class_name_is_AcRfPointPolyline; /* class_name is "AcRfPointPolyline" */
-  Dwg_AcRfPointPolylineImpl point_polyline;
   BITCODE_B class_name_is_AmdtRfGeomPart; /* class_name is "AmdtRfGeomPart" */
+  Dwg_AcRfPointArcImpl_Nested point_arc;
+  Dwg_AcRfPointEllipseImpl_Nested point_ellipse;
+  Dwg_AcRfPointLineImpl_Nested point_line;
+  Dwg_AcRfPointLnLnImpl_Nested point_lnln;
+  Dwg_AcRfPointPolylineImpl point_polyline;
   Dwg_AmdtRfGeomPartImpl geom_part;
 } Dwg_AcRfGeom_Nested;
 
@@ -313,16 +313,16 @@ typedef struct _dwg_AcRfGeom
   BITCODE_B class_name_is_AcRfInfPoint; /* class_name is "AcRfInfPoint" */
   Dwg_AcRfInfPointImpl inf_point;
   BITCODE_B class_name_is_AcRfPointArc; /* class_name is "AcRfPointArc" */
-  Dwg_AcRfPointArcImpl point_arc;
   BITCODE_B class_name_is_AcRfPointEllipse; /* class_name is "AcRfPointEllipse" */
-  Dwg_AcRfPointEllipseImpl point_ellipse;
   BITCODE_B class_name_is_AcRfPointLine; /* class_name is "AcRfPointLine" */
-  Dwg_AcRfPointLineImpl point_line;
   BITCODE_B class_name_is_AcRfPointLnLn; /* class_name is "AcRfPointLnLn" */
-  Dwg_AcRfPointLnLnImpl point_lnln;
   BITCODE_B class_name_is_AcRfPointPolyline; /* class_name is "AcRfPointPolyline" */
-  Dwg_AcRfPointPolylineImpl point_polyline;
   BITCODE_B class_name_is_AmdtRfGeomPart; /* class_name is "AmdtRfGeomPart" */
+  Dwg_AcRfPointArcImpl point_arc;
+  Dwg_AcRfPointEllipseImpl point_ellipse;
+  Dwg_AcRfPointLineImpl point_line;
+  Dwg_AcRfPointLnLnImpl point_lnln;
+  Dwg_AcRfPointPolylineImpl point_polyline;
   Dwg_AmdtRfGeomPartImpl geom_part;
 } Dwg_AcRfGeom;
 
@@ -424,8 +424,8 @@ typedef struct _dwg_AcAm2dStructureNodeImpl
 {
   Dwg_AcMeDGrNodeImpl base;
   BITCODE_RC has_name;
-  BITCODE_T name;
   BITCODE_B name_is_MVD; /* name is "MVD" */
+  BITCODE_T name;
 } Dwg_AcAm2dStructureNodeImpl;
 
 typedef struct _dwg_DbRefAcMeValList_refs
@@ -490,22 +490,22 @@ typedef struct _dwg_AcAmBasicViewDefImpl
   Dwg_AcAm2dStructureNodeImpl base;
   BITCODE_H unknown_88;
   BITCODE_BL num_mappers;
+  BITCODE_BL unknown_80;
   Dwg_AcAmBasicViewDefImpl_mappers *mappers;
   BITCODE_H unknown_90;
   BITCODE_H unknown_98_soft;
   BITCODE_H unknown_98;
-  BITCODE_BL unknown_80;
   BITCODE_BL unknown_84;
+  BITCODE_BL view_type;
   Dwg_AcAmIdMapping id_mapping;
   Dwg_DbRefAcMeValArray refs_d0;
-  BITCODE_BL view_type;
   BITCODE_B view_type_b;
   BITCODE_B has_guid;
+  BITCODE_BL unknown_old_id;
   BITCODE_TF guid;
   Dwg_DbRef ref_f0;
   Dwg_DbRef ref_110;
   BITCODE_TF guid_130;
-  BITCODE_BL unknown_old_id;
   Dwg_DbRefAcMeValArray refs_138;
   BITCODE_H annot_view_std_id;
 } Dwg_AcAmBasicViewDefImpl;
@@ -515,9 +515,9 @@ typedef struct _dwg_AcAmBasicViewImpl_AcAmLabelData
 {
   Dwg_DbRef ref;
   BITCODE_B unknown_20;
+  BITCODE_BL unknown_58;
   BITCODE_3BD unknown_28;
   BITCODE_3BD unknown_40;
-  BITCODE_BL unknown_58;
 } Dwg_AcAmBasicViewImpl_AcAmLabelData;
 
 /* AcMeDBString (TM_AcMeOE.tx) */
@@ -567,15 +567,15 @@ typedef struct _dwg_AcAmCompDefImpl
   Dwg_AcMeDBString name;
   BITCODE_BL properties;
   BITCODE_B is_solution_up_to_date;
+  BITCODE_B has_guid;
+  BITCODE_RC phantom_state;
   Dwg_DbRef ref_58;
   Dwg_DbRefAcMeValSet refs_78;
   Dwg_DbRefAcMeValList refs_90;
   Dwg_DbRef ref_98;
   Dwg_DbRefAcMeValSet refs_b8;
   Dwg_DbRefAcMeValList refs_d0;
-  BITCODE_B has_guid;
   BITCODE_TF guid;
-  BITCODE_RC phantom_state;
 } Dwg_AcAmCompDefImpl;
 
 /* AcAmCompDefMgrImpl (TM_AcMeOE.tx) */
@@ -661,20 +661,20 @@ typedef struct _dwg_AcAmComplexHideSituationImpl
   BITCODE_RCd unknown_38_type;
   BITCODE_H unknown_38;
   BITCODE_RC has_unknown_48;
-  BITCODE_T unknown_48;
   BITCODE_RC has_unknown_58;
-  BITCODE_T unknown_58;
   BITCODE_BS unknown_60;
-  Dwg_AcAmHideSituationImpl_ResBufChain resbufs;
   BITCODE_BL unknown_70;
+  BITCODE_T unknown_48;
+  BITCODE_T unknown_58;
+  Dwg_AcAmHideSituationImpl_ResBufChain resbufs;
   BITCODE_RC unknown_74;
   BITCODE_RC unknown_75;
   BITCODE_BL unknown_78;
   BITCODE_BL num_ids;
   BITCODE_BL unknown_7c;
   BITCODE_BL unknown_80;
-  Dwg_AcAmComplexHideSituationImpl_ids *ids;
   BITCODE_BL unknown_90;
+  Dwg_AcAmComplexHideSituationImpl_ids *ids;
 } Dwg_AcAmComplexHideSituationImpl;
 
 /* AcAmContextImpl_AcAmContextData (AecBase.tx) */
@@ -693,10 +693,10 @@ typedef struct _dwg_AcAmContextImpl_AcAmContextData
   BITCODE_BD unknown_c0;
   BITCODE_BD unknown_c8;
   BITCODE_BS unknown_d0;
+  BITCODE_RC has_unknown_128;
   BITCODE_3BD unknown_d8;
   BITCODE_3BD unknown_f0;
   BITCODE_3BD unknown_108;
-  BITCODE_RC has_unknown_128;
   BITCODE_T unknown_128;
 } Dwg_AcAmContextImpl_AcAmContextData;
 
@@ -740,10 +740,10 @@ typedef struct _dwg_AcAmDetailViewDefImpl
   Dwg_AcAmBasicViewDefImpl base;
   BITCODE_BS unknown_150;
   BITCODE_RCd unknown_158_type;
-  BITCODE_H unknown_158;
   BITCODE_RCd unknown_160_type;
-  BITCODE_H unknown_160;
   BITCODE_BL unknown_168;
+  BITCODE_H unknown_158;
+  BITCODE_H unknown_160;
   BITCODE_BL unknown_16c;
   BITCODE_BL unknown_170;
   BITCODE_BL unknown_174;
@@ -840,35 +840,35 @@ typedef struct _dwg_AcAmHideSituationImpl
 {
   Dwg_AcMeObjectImpl base;
   BITCODE_BL num_paths_38;
-  Dwg_AcAmHideSituationImpl_paths_38 *paths_38;
   BITCODE_BL num_paths_40;
+  Dwg_AcAmHideSituationImpl_paths_38 *paths_38;
   Dwg_AcAmHideSituationImpl_paths_40 *paths_40;
   BITCODE_BL num_paths_48;
-  Dwg_AcAmHideSituationImpl_paths_48 *paths_48;
   BITCODE_BL num_paths_50;
+  Dwg_AcAmHideSituationImpl_paths_48 *paths_48;
   Dwg_AcAmHideSituationImpl_paths_50 *paths_50;
   Dwg_DbRef ref_68;
   Dwg_AcMeDBString unknown_88;
   Dwg_AcMeDBString unknown_a0;
   BITCODE_BS chain_version;
-  Dwg_AcAmHideSituationImpl_ResBufChain resbufs;
   BITCODE_BL unknown_164;
+  Dwg_AcAmHideSituationImpl_ResBufChain resbufs;
   Dwg_AcMeDBString unknown_168;
   Dwg_AcMeDBString unknown_180;
   BITCODE_BL unknown_b8;
+  BITCODE_BL unknown_bc;
   Dwg_DbRefAcMeValArray refs_c0;
   Dwg_DbRef ref_d0;
-  BITCODE_BL unknown_bc;
   BITCODE_BL num_paths_58;
-  Dwg_AcAmHideSituationImpl_paths_58 *paths_58;
   BITCODE_BL num_path_groups;
+  Dwg_AcAmHideSituationImpl_paths_58 *paths_58;
   Dwg_AcAmHideSituationImpl_path_groups *path_groups;
   Dwg_DbRef ref_f0;
   Dwg_AcMeDBString unknown_110;
   Dwg_AcMeDBString unknown_128;
   BITCODE_BL num_paths_140;
-  Dwg_AcAmHideSituationImpl_paths_140 *paths_140;
   BITCODE_BL num_paths_148;
+  Dwg_AcAmHideSituationImpl_paths_140 *paths_140;
   Dwg_AcAmHideSituationImpl_paths_148 *paths_148;
   BITCODE_BL num_paths_150;
   Dwg_AcAmHideSituationImpl_paths_150 *paths_150;
@@ -898,8 +898,8 @@ typedef struct _dwg_AcAmMapperCacheImpl
   Dwg_AcMeObjectImpl base;
   Dwg_DbRef ref_38;
   BITCODE_BL num_mappers;
-  Dwg_AcAmMapperCacheImpl_mappers *mappers;
   BITCODE_BL properties;
+  Dwg_AcAmMapperCacheImpl_mappers *mappers;
 } Dwg_AcAmMapperCacheImpl;
 
 /* AcAmMasterViewDefImpl_MVDInternalStruct (AecBase.tx) */
@@ -930,8 +930,8 @@ typedef struct _dwg_AcAmMasterViewDefImpl
   Dwg_DbRefAcMeValSet refs_150;
   Dwg_DbRef ref_168;
   BITCODE_BL num_structs;
-  Dwg_AcAmMasterViewDefImpl_structs *structs;
   BITCODE_BL num_def_spaces;
+  Dwg_AcAmMasterViewDefImpl_structs *structs;
   Dwg_AcAmMasterViewDefImpl_def_spaces *def_spaces;
 } Dwg_AcAmMasterViewDefImpl;
 
@@ -945,15 +945,15 @@ typedef struct _dwg_AcAmOverrideFilterImpl_FilterInternalStruct_pairs
 typedef struct _dwg_AcAmOverrideFilterImpl_FilterInternalStruct
 {
   BITCODE_BL unknown_0;
-  BITCODE_CMC color;
   BITCODE_BS unknown_28;
+  BITCODE_BS num_pairs;
+  BITCODE_CMC color;
   BITCODE_H unknown_30;
   BITCODE_H unknown_38;
   Dwg_AcMeDBString unknown_40;
   Dwg_AcMeDBString unknown_58;
   Dwg_DbRef ref_88;
   Dwg_AcMeDBString unknown_70;
-  BITCODE_BS num_pairs;
   Dwg_AcAmOverrideFilterImpl_FilterInternalStruct_pairs *pairs;
   BITCODE_BS unknown_b0;
 } Dwg_AcAmOverrideFilterImpl_FilterInternalStruct;
@@ -1049,16 +1049,16 @@ typedef struct _dwg_AcAmShaftHideSituationImpl
   BITCODE_BL unknown_19c;
   BITCODE_BL unknown_1a0;
   BITCODE_BS unknown_1a4;
-  Dwg_AcAmHideSituationImpl_ResBufChain resbufs_1a8;
-  BITCODE_BL unknown_1b0;
   BITCODE_RC unknown_1b4;
   BITCODE_RC unknown_1b5;
+  BITCODE_BL unknown_1b0;
+  Dwg_AcAmHideSituationImpl_ResBufChain resbufs_1a8;
   BITCODE_BL unknown_1b8;
   BITCODE_BS unknown_1bc;
-  Dwg_AcAmHideSituationImpl_ResBufChain resbufs_1c0;
-  BITCODE_BL unknown_1c8;
   BITCODE_RC unknown_1cc;
   BITCODE_RC unknown_1cd;
+  Dwg_AcAmHideSituationImpl_ResBufChain resbufs_1c0;
+  BITCODE_BL unknown_1c8;
   BITCODE_BL num_internals;
   Dwg_AcAmShaftHideSituationImpl_internals *internals;
 } Dwg_AcAmShaftHideSituationImpl;
@@ -1070,11 +1070,11 @@ typedef struct _dwg_AcAmStdpCompDefImpl_InternalStruct3
   BITCODE_BL unknown_10;
   BITCODE_BL type;
   BITCODE_BL int_value;
+  BITCODE_BL num_values;
   BITCODE_BD double_value;
   BITCODE_T string_value;
   BITCODE_3BD point_value;
   BITCODE_3BD vector_value;
-  BITCODE_BL num_values;
   struct _dwg_AcAmStdpCompDefImpl_InternalStruct3_values *values;
   BITCODE_TF bytes_value;
 } Dwg_AcAmStdpCompDefImpl_InternalStruct3;
@@ -1091,11 +1091,11 @@ typedef struct _dwg_AcAmStdpCompDefImpl
   BITCODE_BL unknown_ec;
   BITCODE_BS unknown_f0;
   BITCODE_RC unknown_f2;
-  BITCODE_BS unknown_f4;
-  BITCODE_T unknown_f8;
-  BITCODE_BL num_values;
-  Dwg_AcAmStdpCompDefImpl_values *values;
   BITCODE_RC has_unknown_110;
+  BITCODE_BS unknown_f4;
+  BITCODE_BL num_values;
+  BITCODE_T unknown_f8;
+  Dwg_AcAmStdpCompDefImpl_values *values;
   BITCODE_T unknown_110;
 } Dwg_AcAmStdpCompDefImpl;
 
@@ -1104,9 +1104,9 @@ typedef struct _dwg_AcAmStdpViewDefImpl
 {
   Dwg_AcAmCompViewDefImpl base;
   BITCODE_RC has_unknown_178;
-  BITCODE_T unknown_178;
   BITCODE_B unknown_180;
   BITCODE_BL unknown_184;
+  BITCODE_T unknown_178;
 } Dwg_AcAmStdpViewDefImpl;
 
 typedef struct _dwg_AcAmXrefMgr2dImpl_links
@@ -1155,27 +1155,27 @@ typedef struct _dwg_AcAmgDimStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BS dimstd_version;
+  BITCODE_BS unknown_c8;
+  BITCODE_BS unknown_ca;
+  BITCODE_B unknown_d8;
   BITCODE_BD distance_snap;
   BITCODE_BD unknown_a8;
   BITCODE_T text_minus;
   BITCODE_T text_plus;
   BITCODE_T fit_grade;
-  BITCODE_BS unknown_c8;
-  BITCODE_BS unknown_ca;
   Dwg_AcAmgDimStdImpl_dim_styles *dim_styles;
-  BITCODE_B unknown_d8;
 } Dwg_AcAmgDimStdImpl;
 
 /* AcAmgFilterDatImpl (TM_AcMeOE.tx) */
 typedef struct _dwg_AcAmgFilterDatImpl
 {
   BITCODE_BS class_version;
+  BITCODE_B unknown_30;
   BITCODE_T entity_types;
   BITCODE_T unknown_10;
   BITCODE_T unknown_18;
   BITCODE_T unknown_20;
   BITCODE_T unknown_28;
-  BITCODE_B unknown_30;
 } Dwg_AcAmgFilterDatImpl;
 
 /* ResBufList_Item (AecBase.tx) */
@@ -1211,14 +1211,14 @@ typedef struct _dwg_ResBufList
 typedef struct _dwg_AcMgHc_ColumnData
 {
   BITCODE_RC unknown_8;
-  Dwg_AcMeDBString unknown_10;
-  Dwg_AcMeDBString unknown_28;
-  Dwg_AcMeDBString unknown_40;
   BITCODE_RC unknown_58;
   BITCODE_RC unknown_5c;
   BITCODE_RC data_type;
   BITCODE_RC unknown_64;
   BITCODE_B unknown_65;
+  Dwg_AcMeDBString unknown_10;
+  Dwg_AcMeDBString unknown_28;
+  Dwg_AcMeDBString unknown_40;
   BITCODE_BL unknown_68;
   Dwg_ResBufList unknown_70;
   Dwg_ResBufList unknown_78;
@@ -1242,9 +1242,9 @@ typedef struct _dwg_AcMgHc_SortOrder_items
 typedef struct _dwg_AcMgHc_SortOrder
 {
   BITCODE_BL unknown_8;
+  BITCODE_BL num_items;
   Dwg_AcMeDBString unknown_10;
   Dwg_AcMeDBString default_sort_order_value;
-  BITCODE_BL num_items;
   Dwg_AcMgHc_SortOrder_items *items;
 } Dwg_AcMgHc_SortOrder;
 
@@ -1295,15 +1295,15 @@ typedef struct _dwg_AcAmgFilteredHoleChartImpl
 {
   BITCODE_BS chart_version;
   BITCODE_BS unassigned;
+  BITCODE_BL num_column_data;
   Dwg_DbRefAcMeValSet unknown_10;
   Dwg_DbRefAcMeValSet points;
   Dwg_DbRef complete_table;
   Dwg_DbRef overview_table;
-  BITCODE_BL num_column_data;
   Dwg_AcAmgFilteredHoleChartImpl_column_data *column_data;
   BITCODE_BL num_query_items_88;
-  Dwg_AcAmgFilteredHoleChartImpl_query_items_88 *query_items_88;
   BITCODE_BL num_query_items_90;
+  Dwg_AcAmgFilteredHoleChartImpl_query_items_88 *query_items_88;
   Dwg_AcAmgFilteredHoleChartImpl_query_items_90 *query_items_90;
   BITCODE_BL unknown_98;
   BITCODE_BL unknown_9c;
@@ -1322,9 +1322,9 @@ typedef struct _dwg_AcAmgFilteredHoleChartImpl
 typedef struct _dwg_AttachData_SurfaceExtension
 {
   BITCODE_BL unknown_8;
+  BITCODE_BL unknown_30;
   BITCODE_3BD unknown_10;
   BITCODE_BD unknown_28;
-  BITCODE_BL unknown_30;
   BITCODE_BD unknown_38;
 } Dwg_AttachData_SurfaceExtension;
 
@@ -1333,22 +1333,22 @@ typedef struct _dwg_AttachData
 {
   BITCODE_BL type;
   BITCODE_B unknown_8;
+  BITCODE_RCd curve_unknown_68;
+  BITCODE_B curve_unknown_90;
+  BITCODE_B curve_react;
   Dwg_AcRfGeom geom;
   BITCODE_H unknown_68;
   BITCODE_3BD unknown_78;
-  BITCODE_RCd curve_unknown_68;
   BITCODE_H curve_unknown_28;
   BITCODE_3BD curve_unknown_e8;
   BITCODE_3BD curve_unknown_100;
   BITCODE_3BD curve_unknown_70;
   BITCODE_BD curve_unknown_88;
-  BITCODE_B curve_unknown_90;
-  BITCODE_B curve_react;
   BITCODE_B curve_unknown_92;
+  BITCODE_B mpspace_unknown;
   BITCODE_BD curve_unknown_98;
   BITCODE_BD curve_unknown_a0;
   Dwg_AttachData_SurfaceExtension extension;
-  BITCODE_B mpspace_unknown;
   Dwg_AttachData_SurfaceExtension mpspace_extension;
 } Dwg_AttachData;
 
@@ -1367,12 +1367,12 @@ typedef struct _dwg_AcmCLeaderNode
 typedef struct _dwg_AcmCLeaderGeneral
 {
   BITCODE_BL arrow_type;
+  BITCODE_B snap_geometry;
   BITCODE_H line_type_id;
   BITCODE_CMC color;
   BITCODE_3BD unknown_10;
   BITCODE_BD non_drawing_distance;
   Dwg_AcmCLeaderNode root;
-  BITCODE_B snap_geometry;
   BITCODE_BD arrow_scale;
 } Dwg_AcmCLeaderGeneral;
 
@@ -1402,6 +1402,9 @@ typedef struct _dwg_AcmSymbolImpl_leaders
 typedef struct _dwg_AcmSymbolImpl
 {
   BITCODE_BS class_version;
+  BITCODE_B unknown_8c;
+  BITCODE_BS num_leaders;
+  BITCODE_BS is_attached;
   BITCODE_3BD origin;
   BITCODE_3BD x_dir;
   BITCODE_3BD y_dir;
@@ -1409,22 +1412,19 @@ typedef struct _dwg_AcmSymbolImpl
   BITCODE_BD scale;
   BITCODE_H standard_id;
   BITCODE_H server_id;
-  BITCODE_B unknown_8c;
-  BITCODE_BS num_leaders;
   Dwg_AcmSymbolImpl_leaders *leaders;
   BITCODE_BL attach_index;
-  BITCODE_BS is_attached;
-  Dwg_AttachData attach;
   BITCODE_BS force_lineweight;
+  Dwg_AttachData attach;
 } Dwg_AcmSymbolImpl;
 
 /* AcMgHc_ColumnLayout (TM_AcMeOE.tx) */
 typedef struct _dwg_AcMgHc_ColumnLayout
 {
   BITCODE_RC unknown_8;
-  BITCODE_BD width;
   BITCODE_B unknown_18;
   BITCODE_BL unknown_1c;
+  BITCODE_BD width;
 } Dwg_AcMgHc_ColumnLayout;
 
 typedef struct _dwg_AcAmgHoleChartTableImpl_column_layouts
@@ -1437,13 +1437,13 @@ typedef struct _dwg_AcAmgHoleChartTableImpl
 {
   Dwg_AcmSymbolImpl base;
   BITCODE_BS holechart_version;
-  Dwg_DbRef filtered_hc;
   BITCODE_B show_caption;
   BITCODE_B show_title;
   BITCODE_B unknown_fa;
   BITCODE_RC unknown_fc;
   BITCODE_RC line_spacing;
   BITCODE_B unknown_104;
+  Dwg_DbRef filtered_hc;
   BITCODE_2RD unknown_108;
   BITCODE_BD heading_text_gap;
   BITCODE_BD heading_text_height;
@@ -1488,13 +1488,13 @@ typedef struct _dwg_AcAmgHoleChartPointImpl
 {
   Dwg_AcmSymbolImpl base;
   BITCODE_BS holechart_version;
-  Dwg_DbRef origin_entity;
   BITCODE_B has_geom;
+  BITCODE_B is_using_default_text_position;
+  BITCODE_BL unknown_160;
+  Dwg_DbRef origin_entity;
   Dwg_AcRfGeom geom;
   Dwg_DbRef unknown_140;
-  BITCODE_B is_using_default_text_position;
   BITCODE_2RD text_position;
-  BITCODE_BL unknown_160;
   BITCODE_BL unknown_164;
   BITCODE_BL num_datums;
   Dwg_AcAmgHoleChartPointImpl_datums *datums;
@@ -1508,11 +1508,11 @@ typedef struct _dwg_AcMgHoleChartLayout
   BITCODE_BS flags;
   BITCODE_RC label_attachment;
   BITCODE_RC point_identifier;
-  BITCODE_H point_identifier_id;
   BITCODE_RC origin_terminator;
+  BITCODE_RC color_index;
+  BITCODE_H point_identifier_id;
   BITCODE_H origin_terminator_id;
   BITCODE_BD text_height;
-  BITCODE_RC color_index;
   BITCODE_CMC color;
 } Dwg_AcMgHoleChartLayout;
 
@@ -1528,9 +1528,9 @@ typedef struct _dwg_AcMgHCLayoutOrigin
 typedef struct _dwg_AcAmgHoleChartOriginImpl_extData
 {
   BITCODE_BS code;
+  BITCODE_BS int_value;
   BITCODE_BD double_value;
   BITCODE_T string_value;
-  BITCODE_BS int_value;
 } Dwg_AcAmgHoleChartOriginImpl_extData;
 
 /* AcAmgHoleChartOriginImpl_HardOwnedObjects (AecBase.tx) */
@@ -1561,16 +1561,16 @@ typedef struct _dwg_AcAmgHoleChartOriginImpl
   Dwg_AcAmgHoleChartPointImpl base;
   BITCODE_BD horizontal_rotation;
   BITCODE_RC flags_178;
+  BITCODE_BS num_ext_2b8;
+  BITCODE_BS num_ext_310;
   Dwg_AcMgHCLayoutOrigin unknown_180;
   Dwg_AcMgHCLayoutOrigin unknown_200;
   Dwg_AcMeDBString unknown_280;
   Dwg_AcMeDBString unknown_298;
-  BITCODE_BS num_ext_2b8;
   Dwg_AcAmgHoleChartOriginImpl_ext_2b8 *ext_2b8;
   Dwg_AcMeDBString unknown_2c0;
   Dwg_AcMeDBString unknown_2d8;
   Dwg_AcMeDBString unknown_2f0;
-  BITCODE_BS num_ext_310;
   Dwg_AcAmgHoleChartOriginImpl_ext_310 *ext_310;
   Dwg_AcMeDBString unknown_318;
   BITCODE_BL last_owned;
@@ -1604,13 +1604,19 @@ typedef struct _dwg_AcAmgHoleChartStdImpl_TableDisplayOptions
   BITCODE_RC unknown_3c;
   BITCODE_RC unknown_40;
   BITCODE_B unknown_44;
+  BITCODE_BS color_index_68;
   BITCODE_2RD unknown_48;
   BITCODE_BD unknown_58;
   BITCODE_BD unknown_60;
-  BITCODE_BS color_index_68;
   BITCODE_BD unknown_88_old;
   BITCODE_BD unknown_90_old;
   BITCODE_BS color_index_98;
+  BITCODE_B unknown_e0;
+  BITCODE_B unknown_e1;
+  BITCODE_B unknown_e2;
+  BITCODE_B unknown_e3;
+  BITCODE_B unknown_e4;
+  BITCODE_B unknown_e5;
   Dwg_ResBufList unknown_b8_old;
   BITCODE_H unknown_c0_old;
   BITCODE_CMC color_68;
@@ -1620,12 +1626,6 @@ typedef struct _dwg_AcAmgHoleChartStdImpl_TableDisplayOptions
   Dwg_ResBufList unknown_b8;
   BITCODE_H unknown_c0;
   Dwg_AcMeDBString unknown_c8;
-  BITCODE_B unknown_e0;
-  BITCODE_B unknown_e1;
-  BITCODE_B unknown_e2;
-  BITCODE_B unknown_e3;
-  BITCODE_B unknown_e4;
-  BITCODE_B unknown_e5;
 } Dwg_AcAmgHoleChartStdImpl_TableDisplayOptions;
 
 typedef struct _dwg_AcAmgHoleChartStdImpl_strings
@@ -1681,23 +1681,23 @@ typedef struct _dwg_AcAmgHoleChartStdImpl
   Dwg_AcAmgHoleChartStdImpl_TableDisplayOptions unknown_178;
   Dwg_AcAmgHoleChartStdImpl_TableDisplayOptions unknown_268;
   BITCODE_BL num_column_keys_358;
-  BITCODE_BL *column_keys_358;
   BITCODE_BL num_column_keys_360;
+  BITCODE_BL *column_keys_358;
   BITCODE_BL *column_keys_360;
   BITCODE_BL num_column_data;
-  Dwg_AcAmgHoleChartStdImpl_column_data *column_data;
   BITCODE_BL num_column_layouts_370;
+  Dwg_AcAmgHoleChartStdImpl_column_data *column_data;
   Dwg_AcAmgHoleChartStdImpl_column_layouts_370 *column_layouts_370;
   BITCODE_BL num_column_layouts_378;
-  Dwg_AcAmgHoleChartStdImpl_column_layouts_378 *column_layouts_378;
   BITCODE_BL num_query_items_380;
+  Dwg_AcAmgHoleChartStdImpl_column_layouts_378 *column_layouts_378;
   Dwg_AcAmgHoleChartStdImpl_query_items_380 *query_items_380;
   BITCODE_BL num_query_items_388;
-  Dwg_AcAmgHoleChartStdImpl_query_items_388 *query_items_388;
   BITCODE_BL unknown_390;
+  Dwg_AcAmgHoleChartStdImpl_query_items_388 *query_items_388;
   BITCODE_BL num_sort_orders_398;
-  Dwg_AcAmgHoleChartStdImpl_sort_orders_398 *sort_orders_398;
   BITCODE_BL unknown_3a0;
+  Dwg_AcAmgHoleChartStdImpl_sort_orders_398 *sort_orders_398;
   BITCODE_BL num_sort_orders_3a8;
   Dwg_AcAmgHoleChartStdImpl_sort_orders_3a8 *sort_orders_3a8;
 } Dwg_AcAmgHoleChartStdImpl;
@@ -1808,10 +1808,10 @@ typedef struct _dwg_AcAmgLayStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BS laystd_version;
+  BITCODE_BS num_lineweights;
   BITCODE_H cfg_obj;
   Dwg_LayCfgPool lay_cfgs;
   Dwg_EskCfgPool esk_cfgs;
-  BITCODE_BS num_lineweights;
   Dwg_AcAmgLayStdImpl_lineweights *lineweights;
 } Dwg_AcAmgLayStdImpl;
 
@@ -1845,6 +1845,8 @@ typedef struct _dwg_AcAmgTitleStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BS titlestd_version;
+  BITCODE_BS num_additional;
+  BITCODE_B is_insert_invert_part;
   BITCODE_T base_std;
   BITCODE_T def_border;
   BITCODE_T def_title;
@@ -1852,9 +1854,7 @@ typedef struct _dwg_AcAmgTitleStdImpl
   Dwg_AcAmgTitleStdImpl_MapStrToStr border_map;
   Dwg_AcAmgTitleStdImpl_MapStrToStr title_map;
   Dwg_AcAmgTitleStdImpl_MapStrToStr rev_map;
-  BITCODE_BS num_additional;
   Dwg_AcAmgTitleStdImpl_additional *additional;
-  BITCODE_B is_insert_invert_part;
   BITCODE_BD invert_part_border_width;
   BITCODE_BD invert_part_border_height;
   BITCODE_BD invert_part_text_height;
@@ -1953,8 +1953,8 @@ typedef struct _dwg_AcRfNurbCurveStateImpl
   BITCODE_BL num_knots;
   BITCODE_BL knots_phys_length;
   BITCODE_BL knots_grow_length;
-  Dwg_AcRfNurbCurveStateImpl_knots *knots;
   BITCODE_BL num_weights;
+  Dwg_AcRfNurbCurveStateImpl_knots *knots;
   BITCODE_BL weights_phys_length;
   BITCODE_BL weights_grow_length;
   Dwg_AcRfNurbCurveStateImpl_weights *weights;
@@ -2008,18 +2008,18 @@ typedef struct _dwg_AcRfStateObj
   BITCODE_B class_name_is_AcRfPlaneState; /* class_name is "AcRfPlaneState" */
   BITCODE_B class_name_is_AcRfPointState; /* class_name is "AcRfPointState" */
   BITCODE_B class_name_is_AcRfLineState; /* class_name is "AcRfLineState" */
-  Dwg_AcRfLineStateImpl line_state;
   BITCODE_B class_name_is_AcRfCircArcState; /* class_name is "AcRfCircArcState" */
-  Dwg_AcRfCircArcStateImpl circ_arc_state;
   BITCODE_B class_name_is_AcRfEllipseState; /* class_name is "AcRfEllipseState" */
-  Dwg_AcRfEllipseStateImpl ellipse_state;
   BITCODE_B class_name_is_AcRfPolylineState; /* class_name is "AcRfPolylineState" */
+  Dwg_AcRfLineStateImpl line_state;
+  Dwg_AcRfCircArcStateImpl circ_arc_state;
+  Dwg_AcRfEllipseStateImpl ellipse_state;
   Dwg_AcRfPolylineStateImpl polyline_state;
   BITCODE_B class_name_is_AcRfNurbCurveState; /* class_name is "AcRfNurbCurveState" */
-  Dwg_AcRfNurbCurveStateImpl nurb_curve_state;
   BITCODE_B class_name_is_AcRfCompositeCurveState; /* class_name is "AcRfCompositeCurveState" */
-  Dwg_AcRfCompositeCurveStateImpl composite_curve_state;
   BITCODE_B class_name_is_AcRfSurfState; /* class_name is "AcRfSurfState" */
+  Dwg_AcRfNurbCurveStateImpl nurb_curve_state;
+  Dwg_AcRfCompositeCurveStateImpl composite_curve_state;
   Dwg_AcRfSurfStateImpl surf_state;
 } Dwg_AcRfStateObj;
 
@@ -2213,13 +2213,15 @@ typedef struct _dwg_AcDmDwgViewImpl
   BITCODE_RC display_type;
   BITCODE_RC tangency_type;
   BITCODE_RC interference_type;
-  Dwg_AcMeDBString unknown_e8;
   BITCODE_B unknown_100;
   BITCODE_B in_limbo;
   BITCODE_B unknown_102;
   BITCODE_B unknown_103_b;
+  Dwg_AcMeDBString unknown_e8;
   BITCODE_RC unknown_103;
   BITCODE_B unknown_104;
+  BITCODE_RC unknown_270;
+  BITCODE_B unknown_300;
   BITCODE_BL view_number;
   Dwg_AcMeDBString unused_1;
   Dwg_AcMeDBString unused_2;
@@ -2238,24 +2240,22 @@ typedef struct _dwg_AcDmDwgViewImpl
   Dwg_DbRef view_filter;
   Dwg_DbRefAcMeValSet unknown_238;
   Dwg_DbRef aligned_owner_view;
-  BITCODE_RC unknown_270;
   Dwg_AcRfGeom unknown_2b8;
   Dwg_AcRfGeom unknown_2c0;
   Dwg_DbRef unknown_278;
   Dwg_DbRef unknown_298;
   Dwg_AcMeDBString unknown_2c8;
   Dwg_DbRef ctrline_dflts;
-  BITCODE_B unknown_300;
   BITCODE_B unknown_301;
   BITCODE_B unknown_302;
   BITCODE_B automatic_resizing;
+  BITCODE_B unknown_330;
   BITCODE_BL num_user_thaw_layers;
   BITCODE_H *user_thaw_layers;
   Dwg_AcMeVersionImpl unknown_310;
   Dwg_AcMeVersionImpl unknown_320;
-  BITCODE_H linetype;
-  BITCODE_B unknown_330;
   BITCODE_BL num_user_thaw_layers_old;
+  BITCODE_H linetype;
   BITCODE_H *user_thaw_layers_old;
 } Dwg_AcDmDwgViewImpl;
 
@@ -2297,15 +2297,15 @@ typedef struct _dwg_AcDmBodyInstanceDataImpl
   BITCODE_RCd unknown_38_type;
   BITCODE_H unknown_38;
   BITCODE_RCd unknown_40_type;
-  BITCODE_H unknown_40;
+  BITCODE_RCd unknown_58_type;
+  BITCODE_RCd unknown_60_type;
+  BITCODE_B unknown_68;
   BITCODE_BL num_unknown_48;
+  BITCODE_H unknown_40;
   BITCODE_H *unknown_48;
   BITCODE_BL unknown_50;
-  BITCODE_RCd unknown_58_type;
   BITCODE_H view_display;
-  BITCODE_RCd unknown_60_type;
   BITCODE_H unknown_60;
-  BITCODE_B unknown_68;
 } Dwg_AcDmBodyInstanceDataImpl;
 
 /* AcDmClDfltsImpl (TM_AcMeOE.tx) */
@@ -2333,12 +2333,12 @@ typedef struct _dwg_AcDmDisplayAttribsImpl
   BITCODE_CMC unknown_60;
   BITCODE_CMC unknown_80;
   BITCODE_RC unknown_a0;
-  BITCODE_BD unknown_a8;
-  BITCODE_BD unknown_b0;
-  BITCODE_BD unknown_b8;
   BITCODE_B unknown_c0;
   BITCODE_B unknown_c1;
   BITCODE_B unknown_c2;
+  BITCODE_BD unknown_a8;
+  BITCODE_BD unknown_b0;
+  BITCODE_BD unknown_b8;
 } Dwg_AcDmDisplayAttribsImpl;
 
 /* AcDmDwgDocumentImpl (TM_AcMeOE.tx) */
@@ -2393,8 +2393,8 @@ typedef struct _dwg_AcDmDwgViewDisplayImpl
   Dwg_AcDmDwgViewDisplayImpl_DisplaySubStructure unknown_60;
   BITCODE_B unknown_78;
   BITCODE_B unknown_79;
-  Dwg_DbRefAcMeValArray unknown_c0;
   BITCODE_RCd unknown_7a;
+  Dwg_DbRefAcMeValArray unknown_c0;
 } Dwg_AcDmDwgViewDisplayImpl;
 
 /* AcDmDwgViewDisplay, AM_VIEW_DISPLAY (TM_AcMeOE.tx) */
@@ -2409,8 +2409,8 @@ typedef struct _dwg_AcDmGrefAxisDefImpl
 {
   Dwg_AcDmAxisDefImpl base;
   BITCODE_RCd unknown_38;
-  BITCODE_H unknown_40;
   BITCODE_RC unknown_48;
+  BITCODE_H unknown_40;
   BITCODE_3BD unknown_50;
   BITCODE_3BD unknown_68;
   Dwg_AcRfGeom geom;
@@ -2536,8 +2536,8 @@ typedef struct _dwg_AcDmViewDimImpl
   Dwg_AcDmViewDimImpl_ObjectIdAndInt8 unknown_38;
   BITCODE_B unknown_50;
   BITCODE_B unknown_51;
-  Dwg_AcDmViewDimImpl_ObjectIdAndInt8 unknown_58;
   BITCODE_B unknown_70;
+  Dwg_AcDmViewDimImpl_ObjectIdAndInt8 unknown_58;
   Dwg_AcDmViewDimImpl_matrix *matrix;
   Dwg_AcDmViewDimImpl_ObjectIdAndInt8 unknown_f8;
 } Dwg_AcDmViewDimImpl;
@@ -2612,39 +2612,39 @@ typedef struct _dwg_OdDbEntity_Embedded
 {
   BITCODE_B entmode_hi;
   BITCODE_B entmode_lo;
-  BITCODE_H ownerhandle;
-  BITCODE_BL num_reactors;
-  BITCODE_H *reactors;
   BITCODE_B is_xdic_missing;
+  BITCODE_B has_ds_data;
+  BITCODE_BL num_reactors;
+  BITCODE_H ownerhandle;
+  BITCODE_H *reactors;
   BITCODE_H xdicobjhandle;
   BITCODE_H xdicobjhandle_r2000;
-  BITCODE_B has_ds_data;
   BITCODE_BL prev_entity_r2000;
   BITCODE_BL next_entity_r2000;
   BITCODE_BS color;
-  BITCODE_H color_handle;
-  BITCODE_BL color_rgb;
-  BITCODE_BL color_alpha;
-  BITCODE_BD ltype_scale;
-  BITCODE_H layer;
   BITCODE_B ltype_flags_hi;
   BITCODE_B ltype_flags_lo;
-  BITCODE_H ltype;
+  BITCODE_BL color_rgb;
+  BITCODE_H color_handle;
+  BITCODE_BL color_alpha;
   BITCODE_B material_flags_hi;
   BITCODE_B material_flags_lo;
-  BITCODE_H material;
   BITCODE_RC shadow_flags;
   BITCODE_B plotstyle_flags_hi;
+  BITCODE_BD ltype_scale;
+  BITCODE_H layer;
+  BITCODE_H ltype;
+  BITCODE_H material;
   BITCODE_B plotstyle_flags_lo;
-  BITCODE_H plotstyle;
   BITCODE_B has_full_visualstyle;
-  BITCODE_H full_visualstyle;
   BITCODE_B has_face_visualstyle;
-  BITCODE_H face_visualstyle;
   BITCODE_B has_edge_visualstyle;
-  BITCODE_H edge_visualstyle;
   BITCODE_BS invisible;
   BITCODE_RC linewt;
+  BITCODE_H plotstyle;
+  BITCODE_H full_visualstyle;
+  BITCODE_H face_visualstyle;
+  BITCODE_H edge_visualstyle;
 } Dwg_OdDbEntity_Embedded;
 
 /* OdDbEllipse_Embedded (AecBase.tx) */
@@ -2671,30 +2671,30 @@ typedef struct _dwg_OdDbLine_Embedded
 {
   Dwg_OdDbEntity_Embedded entity;
   BITCODE_B z_is_zero;
-  BITCODE_RD start_x;
   BITCODE_B end_x_dd_hi;
   BITCODE_B end_x_dd_lo;
+  BITCODE_B end_y_dd_hi;
   BITCODE_RL end_x_dd4;
+  BITCODE_RD start_x;
   BITCODE_RS end_x_dd6_hi;
+  BITCODE_B end_y_dd_lo;
+  BITCODE_B end_z_dd_hi;
   BITCODE_RL end_x_dd6_lo;
   BITCODE_RD end_x;
   BITCODE_RD start_y;
-  BITCODE_B end_y_dd_hi;
-  BITCODE_B end_y_dd_lo;
   BITCODE_RL end_y_dd4;
   BITCODE_RS end_y_dd6_hi;
+  BITCODE_B end_z_dd_lo;
+  BITCODE_B thickness_is_0;
   BITCODE_RL end_y_dd6_lo;
+  BITCODE_RL end_z_dd4;
   BITCODE_RD end_y;
   BITCODE_RD start_z;
-  BITCODE_B end_z_dd_hi;
-  BITCODE_B end_z_dd_lo;
-  BITCODE_RL end_z_dd4;
   BITCODE_RS end_z_dd6_hi;
+  BITCODE_B extrusion_is_z;
   BITCODE_RL end_z_dd6_lo;
   BITCODE_RD end_z;
-  BITCODE_B thickness_is_0;
   BITCODE_BD thickness;
-  BITCODE_B extrusion_is_z;
   BITCODE_3BD extrusion;
 } Dwg_OdDbLine_Embedded;
 
@@ -2727,17 +2727,17 @@ typedef struct _dwg_OdDbSpline_Embedded
   BITCODE_B rational;
   BITCODE_B closed;
   BITCODE_B periodic;
+  BITCODE_B weighted;
+  BITCODE_BL num_knots;
   BITCODE_BD knot_tol;
   BITCODE_BD ctrl_tol;
-  BITCODE_BL num_knots;
   BITCODE_BL num_ctrl_pts;
-  BITCODE_B weighted;
+  BITCODE_BL num_fit_pts;
   Dwg_OdDbSpline_Embedded_knots *knots;
   Dwg_OdDbSpline_Embedded_ctrl_pts *ctrl_pts;
   BITCODE_BD fit_tol;
   BITCODE_3BD beg_tan_vec;
   BITCODE_3BD end_tan_vec;
-  BITCODE_BL num_fit_pts;
   BITCODE_3BD *fit_pts;
 } Dwg_OdDbSpline_Embedded;
 
@@ -2969,12 +2969,12 @@ typedef struct _dwg_AcMgCamSymCamDataImpl
 {
   BITCODE_B unknown_8;
   BITCODE_BS data_version;
+  BITCODE_B unknown_1e0;
+  BITCODE_B unknown_208;
   Dwg_AcMgCamSymProfDataImpl profile;
   Dwg_AcMgCamSymNCDataImpl nc;
   Dwg_AcMgCamSymMatDataImpl material;
-  BITCODE_B unknown_1e0;
   Dwg_CamSymUnit unknown_1e8;
-  BITCODE_B unknown_208;
   Dwg_CamSymCustomUnit unknown_210;
   Dwg_AcMgCamSymVectorImpl unknown_240;
 } Dwg_AcMgCamSymCamDataImpl;
@@ -2997,8 +2997,8 @@ typedef struct _dwg_AcMgCamSymCylinCamDataImpl
 {
   Dwg_AcMgCamSymCircCamDataImpl base;
   BITCODE_BS cylin_version;
-  Dwg_AcMgCamSymVectorImpl unknown_2e8;
   BITCODE_B unknown_2e2;
+  Dwg_AcMgCamSymVectorImpl unknown_2e8;
 } Dwg_AcMgCamSymCylinCamDataImpl;
 
 /* AcMgCamSymConeCamDataImpl (TM_AcMeOE.tx) */
@@ -3020,9 +3020,9 @@ typedef struct _dwg_AcMgCamSymCurveSegmentImpl
   BITCODE_B unknown_8;
   BITCODE_BS unknown_a;
   BITCODE_BS unknown_c;
-  BITCODE_BD unknown_10;
   BITCODE_B unknown_18;
   BITCODE_B unknown_19;
+  BITCODE_BD unknown_10;
   Dwg_AcMgCamSymCurveSegmentImpl_units *units;
   BITCODE_B unknown_28;
 } Dwg_AcMgCamSymCurveSegmentImpl;
@@ -3045,8 +3045,8 @@ typedef struct _dwg_AcMgCamSymCurveImpl
   BITCODE_BS unknown_c;
   BITCODE_BS unknown_e;
   BITCODE_BS unknown_10;
-  Dwg_AcMgCamSymCurveImpl_units *units;
   BITCODE_BL unknown_20;
+  Dwg_AcMgCamSymCurveImpl_units *units;
   Dwg_CamSymUnit unknown_28;
   BITCODE_BD unknown_48;
   BITCODE_BL num_segments;
@@ -3073,15 +3073,15 @@ typedef struct _dwg_AcMgCamSymDiagDataImpl
   BITCODE_B unknown_8;
   BITCODE_BS data_version;
   BITCODE_BS unknown_c;
-  Dwg_AcMgCamSymDiagDataImpl_units *units;
   BITCODE_B unknown_18;
   BITCODE_B unknown_19;
+  Dwg_AcMgCamSymDiagDataImpl_units *units;
   BITCODE_B unknown_1a;
+  BITCODE_B unknown_38;
+  BITCODE_B unknown_39;
   BITCODE_T unknown_20;
   BITCODE_T unknown_28;
   BITCODE_T unknown_30;
-  BITCODE_B unknown_38;
-  BITCODE_B unknown_39;
 } Dwg_AcMgCamSymDiagDataImpl;
 
 /* AcMgCamSymFolDataImpl (TM_AcMeOE.tx) */
@@ -3090,17 +3090,19 @@ typedef struct _dwg_AcMgCamSymFolDataImpl
   BITCODE_B unknown_8;
   BITCODE_BS data_version;
   BITCODE_BS unknown_c;
+  BITCODE_B unknown_50;
+  BITCODE_B unknown_2c0;
   Dwg_CamSymUnit unknown_10;
   Dwg_CamSymUnit unknown_30;
-  BITCODE_B unknown_50;
   Dwg_CamSymUnit unknown_58;
   Dwg_CamSymUnit unknown_78;
   BITCODE_BS unknown_98;
+  BITCODE_BS unknown_120;
+  BITCODE_BS unknown_2f8;
   Dwg_CamSymUnit unknown_a0;
   Dwg_CamSymUnit unknown_c0;
   Dwg_CamSymUnit unknown_e0;
   Dwg_CamSymUnit unknown_100;
-  BITCODE_BS unknown_120;
   Dwg_AcMgCamSymMatDataImpl material;
   Dwg_AcMgCamSymMatDataEImpl material_e;
   Dwg_CamSymUnit unknown_208;
@@ -3109,9 +3111,7 @@ typedef struct _dwg_AcMgCamSymFolDataImpl
   BITCODE_3BD unknown_268;
   Dwg_CamSymUnit unknown_280;
   Dwg_CamSymUnit unknown_2a0;
-  BITCODE_B unknown_2c0;
   Dwg_CamSymCustomUnit unknown_2c8;
-  BITCODE_BS unknown_2f8;
 } Dwg_AcMgCamSymFolDataImpl;
 
 typedef struct _dwg_AcMgCamSymLineCamDataImpl_units_298
@@ -3176,12 +3176,13 @@ typedef struct _dwg_AcMgCamSymResultsDataImpl
 {
   BITCODE_B unknown_8;
   BITCODE_BS data_version;
-  Dwg_CamSymUnitWithLabel unknown_10;
   BITCODE_B unknown_38;
-  Dwg_AcMgCamSymResultsDataImpl_units_40 *units_40;
   BITCODE_B unknown_48;
-  Dwg_AcMgCamSymResultsDataImpl_units_50 *units_50;
   BITCODE_B unknown_58;
+  BITCODE_B unknown_108;
+  Dwg_CamSymUnitWithLabel unknown_10;
+  Dwg_AcMgCamSymResultsDataImpl_units_40 *units_40;
+  Dwg_AcMgCamSymResultsDataImpl_units_50 *units_50;
   Dwg_AcMgCamSymResultsDataImpl_units_60 *units_60;
   BITCODE_3BD unknown_68;
   BITCODE_3BD unknown_80;
@@ -3191,7 +3192,6 @@ typedef struct _dwg_AcMgCamSymResultsDataImpl
   BITCODE_3BD unknown_d0;
   BITCODE_3BD unknown_e8;
   Dwg_AcMgCamSymResultsDataImpl_units_100 *units_100;
-  BITCODE_B unknown_108;
   Dwg_AcMgCamSymResultsDataImpl_units_110 *units_110;
   Dwg_AcMgCamSymResultsDataImpl_units_118 *units_118;
 } Dwg_AcMgCamSymResultsDataImpl;
@@ -3211,14 +3211,14 @@ typedef struct _dwg_AcMgCamSymTransFolDataImpl
 {
   Dwg_AcMgCamSymFolDataImpl base;
   BITCODE_BS trans_version;
+  BITCODE_B unknown_380;
+  BITCODE_BS unknown_3c8;
   Dwg_CamSymUnit unknown_300;
   Dwg_CamSymUnit unknown_320;
   Dwg_CamSymUnit unknown_340;
   Dwg_CamSymUnit unknown_360;
-  BITCODE_B unknown_380;
   Dwg_CamSymUnit unknown_388;
   Dwg_CamSymUnit unknown_3a8;
-  BITCODE_BS unknown_3c8;
 } Dwg_AcMgCamSymTransFolDataImpl;
 
 /* AcRfAssociativity (TM_AcMeOE.tx) */
@@ -3279,10 +3279,10 @@ typedef struct _dwg_AcRfReactor
   Dwg_AmdtReactor base;
   Dwg_DbRef owner_ref;
   BITCODE_RC has_geom;
-  Dwg_AcRfGeom geom;
   BITCODE_B active_notification;
   BITCODE_B changed_state;
   BITCODE_B deleted_state;
+  Dwg_AcRfGeom geom;
 } Dwg_AcRfReactor;
 
 /* AcRfFilterReactor (TM_AcMeOE.tx) */
@@ -3368,9 +3368,9 @@ typedef struct _dwg_AcmCColumnDefImpl
   Dwg_AcmCString unknown_60;
   BITCODE_B is_visible;
   BITCODE_B is_summed;
-  Dwg_AcmCString data;
   BITCODE_B is_locked;
   BITCODE_BS leading_zeros;
+  Dwg_AcmCString data;
   Dwg_AcmCString display_prompt;
 } Dwg_AcmCColumnDefImpl;
 
@@ -3405,9 +3405,11 @@ typedef struct _dwg_AcmCBalloonStdImpl
 {
   BITCODE_BS arrow;
   BITCODE_BS default_balloon_type;
+  BITCODE_RCd attach_type;
+  BITCODE_B aux_using;
+  BITCODE_BS aux_arrow;
   BITCODE_BD text_height;
   BITCODE_CMC color;
-  BITCODE_RCd attach_type;
   Dwg_AcmCBalloonServiceNoBalloon default_service;
   Dwg_AcmCBalloonServiceCircular2text default_service_2text;
   Dwg_AcmCBalloonServiceBlock default_service_block;
@@ -3418,8 +3420,6 @@ typedef struct _dwg_AcmCBalloonStdImpl
   Dwg_AcmCBalloonServiceNoBalloon service_polygon;
   Dwg_AcmCBalloonServiceNoBalloon service_zigzag;
   Dwg_AcmCBalloonServiceBlock service_block;
-  BITCODE_B aux_using;
-  BITCODE_BS aux_arrow;
   BITCODE_BD size_factor;
   BITCODE_CMC balloon_color;
   BITCODE_BD arrow_inset;
@@ -3427,8 +3427,8 @@ typedef struct _dwg_AcmCBalloonStdImpl
   BITCODE_B arrow_by_standard;
   BITCODE_B aux_arrow_by_standard;
   BITCODE_B color_by_standard;
-  BITCODE_H unknown_88;
   BITCODE_BS unknown_90;
+  BITCODE_H unknown_88;
 } Dwg_AcmCBalloonStdImpl;
 
 typedef struct _dwg_AcmCPartListStdImpl_unknown_78s
@@ -3446,9 +3446,11 @@ typedef struct _dwg_AcmCPartListStdImpl
 {
   BITCODE_BS attach_point;
   BITCODE_B is_heading_enabled;
+  BITCODE_B title;
+  BITCODE_BS multiple_row;
+  BITCODE_BS unknown_f0_flags;
   BITCODE_BD unknown_10;
   BITCODE_BD unknown_18;
-  BITCODE_BS multiple_row;
   BITCODE_CMC head_text_color;
   BITCODE_CMC frame_color;
   BITCODE_BD heading_gap;
@@ -3456,47 +3458,45 @@ typedef struct _dwg_AcmCPartListStdImpl
   Dwg_AcmCPartListStdImpl_unknown_78s *unknown_78s;
   Dwg_AcmCPartListStdImpl_unknown_98s *unknown_98s;
   BITCODE_BD head_text_height;
-  BITCODE_B title;
   Dwg_AcmCString unknown_c8;
   BITCODE_BL text_control_head;
   BITCODE_BL text_control_data;
   BITCODE_BL num_unknown_e8;
-  BITCODE_BL *unknown_e8;
-  BITCODE_T unknown_f0;
-  BITCODE_BS unknown_f0_flags;
   BITCODE_B filter_empty;
   BITCODE_B is_dsk;
   BITCODE_B has_unknown_f0; /* unknown_f0 is not empty */
+  BITCODE_B is_grip_frame_enabled;
+  BITCODE_BL *unknown_e8;
+  BITCODE_T unknown_f0;
   BITCODE_BL num_blocks_ids;
+  BITCODE_B is_bold_vertical_line;
+  BITCODE_B is_column_split_enable;
+  BITCODE_B text_style_by_standard_1b4;
+  BITCODE_B text_style_by_standard_1b5;
   BITCODE_H *blocks_ids;
   BITCODE_H unknown_118;
-  BITCODE_B is_grip_frame_enabled;
   BITCODE_BD data_text_height;
   BITCODE_H text_style_id_130;
   BITCODE_H text_style_id_138;
   BITCODE_CMC data_text_color;
   BITCODE_CMC unknown_160;
   BITCODE_CMC column_line_color;
-  BITCODE_B is_bold_vertical_line;
-  BITCODE_B is_column_split_enable;
   BITCODE_BL column_split_wrap;
   BITCODE_BL column_split_style;
   BITCODE_BL column_split_rows;
   BITCODE_BL column_split_sections;
-  BITCODE_B text_style_by_standard_1b4;
-  BITCODE_B text_style_by_standard_1b5;
   BITCODE_B head_text_height_by_standard;
   BITCODE_B data_text_height_by_standard;
   BITCODE_B head_text_color_by_standard;
   BITCODE_B data_text_color_by_standard;
   BITCODE_B attach_point_by_standard;
-  BITCODE_H unknown_1c0;
+  BITCODE_B is_column_split_wrap_around_title;
   BITCODE_BS unknown_1c8;
+  BITCODE_H unknown_1c0;
   BITCODE_H unknown_1d0;
   BITCODE_BS unknown_1d8;
-  BITCODE_H unknown_1e0;
   BITCODE_BS unknown_1e8;
-  BITCODE_B is_column_split_wrap_around_title;
+  BITCODE_H unknown_1e0;
 } Dwg_AcmCPartListStdImpl;
 
 typedef struct _dwg_AcmBOMStdImpl_columns
@@ -3548,10 +3548,10 @@ typedef struct _dwg_AcmBOMStdImpl
   Dwg_AcmCPartListStdImpl part_list_std;
   Dwg_AcmCString item_number_start;
   BITCODE_BS item_number_step;
-  Dwg_AcmCString current_bom_name;
-  BITCODE_BL num_unknown_150;
-  Dwg_AcmBOMStdImpl_unknown_150s *unknown_150s;
   BITCODE_BS default_bom_view_type;
+  BITCODE_BL num_unknown_150;
+  Dwg_AcmCString current_bom_name;
+  Dwg_AcmBOMStdImpl_unknown_150s *unknown_150s;
   Dwg_AcmCString default_bom_view_name;
   BITCODE_B default_bom_view_flag;
   BITCODE_BL num_prop_cols;
@@ -3664,10 +3664,10 @@ typedef struct _dwg_AcmBOMStdGOSTImpl
   Dwg_AcmCPartListStdGOSTImpl part_list_std;
   Dwg_AcmCString item_number_start;
   BITCODE_BS item_number_step;
-  Dwg_AcmCString current_bom_name;
-  BITCODE_BL num_unknown_150;
-  Dwg_AcmBOMStdGOSTImpl_unknown_150s *unknown_150s;
   BITCODE_BS default_bom_view_type;
+  BITCODE_BL num_unknown_150;
+  Dwg_AcmCString current_bom_name;
+  Dwg_AcmBOMStdGOSTImpl_unknown_150s *unknown_150s;
   Dwg_AcmCString default_bom_view_name;
   BITCODE_B default_bom_view_flag;
   BITCODE_BL num_prop_cols;
@@ -3692,13 +3692,13 @@ typedef struct _dwg_AcmCBalloonImp
   BITCODE_BL type;
   BITCODE_BL collection_type;
   BITCODE_BS num_ids;
-  Dwg_AcmCBalloonImp_ids *ids;
-  BITCODE_H user_type_id;
   BITCODE_RCd attach_type;
   BITCODE_B ignore_horizontal_swap;
+  BITCODE_B is_orphaned;
+  Dwg_AcmCBalloonImp_ids *ids;
+  BITCODE_H user_type_id;
   BITCODE_BD arrow_inset;
   BITCODE_3BD unknown_78;
-  BITCODE_B is_orphaned;
   Dwg_DbRef comp_view;
 } Dwg_AcmCBalloonImp;
 
@@ -3738,22 +3738,22 @@ typedef struct _dwg_AcmBomImpl_assoc_sheet_ids
 typedef struct _dwg_AcmBomImpl
 {
   BITCODE_BL class_version;
-  Dwg_AcmCString name;
   BITCODE_B calc_num_item;
+  BITCODE_B is_expanded_bom;
   BITCODE_BS num_rows;
+  Dwg_AcmCString name;
   Dwg_AcmBomImpl_rows *rows;
   BITCODE_H data_entry_id;
   BITCODE_H block_ref_id;
   BITCODE_BS num_sheet_ids;
-  Dwg_AcmBomImpl_assoc_sheet_ids *assoc_sheet_ids;
-  BITCODE_B is_expanded_bom;
-  Dwg_AcmCString struct_separator;
   BITCODE_B use_assembly_path;
   BITCODE_B visible;
-  Dwg_AcmCString item_number_start;
   BITCODE_BS item_number_step;
   BITCODE_B add_to_browser;
   BITCODE_B single_acm_part_bom;
+  Dwg_AcmBomImpl_assoc_sheet_ids *assoc_sheet_ids;
+  Dwg_AcmCString struct_separator;
+  Dwg_AcmCString item_number_start;
 } Dwg_AcmBomImpl;
 
 /* AcmBom, ACMBOM (TM_AcMeOE.tx) */
@@ -3790,8 +3790,8 @@ typedef struct _dwg_AcmBomRowImpl_AcmCPartAssocItem_balloons
 typedef struct _dwg_AcmBomRowImpl_AcmCPartAssocItem
 {
   BITCODE_B unknown_0;
-  Dwg_DbRefAcMeValArray refs;
   BITCODE_BL num_ids;
+  Dwg_DbRefAcMeValArray refs;
   Dwg_AcmBomRowImpl_AcmCPartAssocItem_ids *ids;
   BITCODE_BL num_balloons;
   Dwg_AcmBomRowImpl_AcmCPartAssocItem_balloons *balloons;
@@ -3834,23 +3834,23 @@ typedef struct _dwg_AcmBomRowImpl
   BITCODE_BL rank;
   Dwg_AcmCString name;
   BITCODE_BL no_item;
-  BITCODE_H data_entry_id;
   BITCODE_B calc_num_item;
   BITCODE_B is_expanded;
-  BITCODE_BL num_parts;
-  Dwg_AcmBomRowImpl_parts *parts;
   BITCODE_BS num_balloons;
-  Dwg_AcmBomRowImpl_all_balloons *all_balloons;
+  BITCODE_H data_entry_id;
+  BITCODE_BL num_parts;
   BITCODE_BS num_unknown_58;
-  Dwg_AcmBomRowImpl_all_balloons_with_mirrors *all_balloons_with_mirrors;
   BITCODE_BS num_struct_rows;
+  Dwg_AcmBomRowImpl_parts *parts;
+  Dwg_AcmBomRowImpl_all_balloons *all_balloons;
+  Dwg_AcmBomRowImpl_all_balloons_with_mirrors *all_balloons_with_mirrors;
   Dwg_AcmBomRowImpl_struct_rows *struct_rows;
   BITCODE_B is_hidden;
   BITCODE_B is_phantomed;
   BITCODE_BS num_nm_rows;
+  BITCODE_BS num_nm_owner_rows;
   Dwg_AcmBomRowImpl_nm_rows *nm_rows;
   Dwg_DbRef unknown_70;
-  BITCODE_BS num_nm_owner_rows;
   Dwg_AcmBomRowImpl_nm_owner_rows *nm_owner_rows;
   BITCODE_H predator;
 } Dwg_AcmBomRowImpl;
@@ -3906,6 +3906,7 @@ typedef struct _dwg_AcmCFCFImp
   BITCODE_B all_around;
   BITCODE_BS var_e;
   BITCODE_BS var_f;
+  BITCODE_BS var_4b;
   BITCODE_T var_1b;
   BITCODE_T var_1a;
   BITCODE_T var_14;
@@ -3916,7 +3917,6 @@ typedef struct _dwg_AcmCFCFImp
   BITCODE_T var_19;
   BITCODE_T var_1c;
   BITCODE_T var_1d;
-  BITCODE_BS var_4b;
   BITCODE_T var_4d;
   BITCODE_T var_4e;
   BITCODE_T var_4f;
@@ -3965,8 +3965,8 @@ typedef struct _dwg_AcmPartListGroupObjectImpl
   BITCODE_BL num_unknown_10;
   BITCODE_BL *unknown_10;
   BITCODE_BL num_unknown_18;
-  Dwg_AcmPartListGroupObjectImpl_unknown_18 *unknown_18;
   BITCODE_BL num_group_ids;
+  Dwg_AcmPartListGroupObjectImpl_unknown_18 *unknown_18;
   Dwg_AcmPartListGroupObjectImpl_group_ids *group_ids;
 } Dwg_AcmPartListGroupObjectImpl;
 
@@ -4000,49 +4000,49 @@ typedef struct _dwg_AcmCPartListImp_unknown_128
 typedef struct _dwg_AcmCPartListImp
 {
   BITCODE_B is_reactored;
-  BITCODE_3BD unknown_38;
-  BITCODE_BS attach_point;
   BITCODE_B is_heading_enabled;
+  BITCODE_BS attach_point;
+  BITCODE_BL title;
+  BITCODE_3BD unknown_38;
   BITCODE_BD width;
   BITCODE_BD height;
-  BITCODE_BL title;
   Dwg_AcmCString title_text;
   BITCODE_BL multiple_row;
   BITCODE_BL unknown_94;
   BITCODE_BL unknown_98;
-  BITCODE_H bom_id;
-  BITCODE_T unknown_a8_text;
   BITCODE_BS unknown_a8_flags;
   BITCODE_B has_unknown_a8_text; /* unknown_a8_text is not empty */
   BITCODE_B filter_empty;
+  BITCODE_H bom_id;
+  BITCODE_T unknown_a8_text;
   BITCODE_BL num_custom_block_ids;
+  BITCODE_BL num_filter_ids;
   Dwg_AcmCPartListImp_custom_block_ids *custom_block_ids;
   Dwg_AcmCString dsk_name;
-  BITCODE_BL num_filter_ids;
   Dwg_AcmCPartListImp_filter_ids *filter_ids;
   BITCODE_BL pos_or_sum;
   BITCODE_BL num_unknown_f8;
   Dwg_AcmCPartListImp_unknown_f8 *unknown_f8;
   BITCODE_B should_redraw;
-  BITCODE_BL num_columns;
-  Dwg_AcmCPartListImp_columns *columns;
   BITCODE_B include_expanded_items;
-  BITCODE_H unknown_118;
   BITCODE_B is_grip_frame_enabled;
   BITCODE_B is_formula_bar_enabled;
+  BITCODE_BL num_columns;
+  Dwg_AcmCPartListImp_columns *columns;
+  BITCODE_H unknown_118;
   BITCODE_B is_result_bar_enabled;
+  BITCODE_B is_grid_lines_enabled;
+  BITCODE_B column_split_enable;
+  BITCODE_B column_split_wrap_around_title;
   BITCODE_BL num_unknown_128;
   Dwg_AcmCPartListImp_unknown_128 *unknown_128;
-  BITCODE_B is_grid_lines_enabled;
   Dwg_AcmPartListGroupObjectImpl group;
   Dwg_DbRef comp_view;
-  BITCODE_B column_split_enable;
   BITCODE_BL column_split_wrap;
   BITCODE_BL column_split_style;
   BITCODE_BL column_split_rows;
   BITCODE_BL column_split_sections;
   BITCODE_BL version_activated;
-  BITCODE_B column_split_wrap_around_title;
   BITCODE_H title_id;
   BITCODE_BD title_height;
 } Dwg_AcmCPartListImp;
@@ -4066,6 +4066,8 @@ typedef struct _dwg_AcmCWeldImpl
   BITCODE_BS type;
   BITCODE_BS var_2c;
   BITCODE_B var_2a;
+  BITCODE_B iso_symbol;
+  BITCODE_BS var_58;
   BITCODE_T var_28;
   BITCODE_T var_1f;
   BITCODE_T var_29;
@@ -4078,17 +4080,15 @@ typedef struct _dwg_AcmCWeldImpl
   BITCODE_T var_27;
   BITCODE_T var_26;
   BITCODE_T var_22;
-  BITCODE_B iso_symbol;
-  BITCODE_BS var_58;
   BITCODE_BS var_59;
   BITCODE_B full;
+  BITCODE_B var_62;
+  BITCODE_BS var_61;
   BITCODE_T var_52;
   BITCODE_T var_53;
   BITCODE_T var_54;
   BITCODE_T var_56;
   BITCODE_T var_57;
-  BITCODE_BS var_61;
-  BITCODE_B var_62;
   BITCODE_T var_63;
   BITCODE_T var_64;
   BITCODE_T var_65;
@@ -4111,11 +4111,11 @@ typedef struct _dwg_AcmCSubWeldingImp_welds
 typedef struct _dwg_AcmCSubWeldingImp
 {
   BITCODE_B new_symbol_rev;
-  BITCODE_3BD unknown_38;
-  BITCODE_BS area_desc_type;
   BITCODE_B field_weld;
+  BITCODE_BS area_desc_type;
   BITCODE_BS identification_line;
   BITCODE_BS association_type;
+  BITCODE_3BD unknown_38;
   BITCODE_B closed_tail;
   Dwg_AcmCSubWeldingImp_welds *welds;
   BITCODE_T var_2d;
@@ -4142,6 +4142,8 @@ typedef struct _dwg_AcmCSurfTextImp
   BITCODE_B all_around;
   BITCODE_B is_majority;
   BITCODE_B forced_tail;
+  BITCODE_BS unknown_5e;
+  BITCODE_BS auto_adjustment;
   BITCODE_T var_4;
   BITCODE_T var_d;
   BITCODE_T var_7;
@@ -4156,12 +4158,10 @@ typedef struct _dwg_AcmCSurfTextImp
   BITCODE_T var_b;
   BITCODE_T var_6;
   BITCODE_T var_c;
-  BITCODE_BS unknown_5e;
-  BITCODE_BS auto_adjustment;
   BITCODE_RCd lay_from_curve;
   BITCODE_BS num_unknown_60;
-  Dwg_AcmCSurfTextImp_unknown_60 *unknown_60;
   BITCODE_BS num_symbols;
+  Dwg_AcmCSurfTextImp_unknown_60 *unknown_60;
   Dwg_AcmCSurfTextImp_symbols *symbols;
   BITCODE_T var_45;
   BITCODE_T var_46;
@@ -4190,8 +4190,8 @@ typedef struct _dwg_AcmCTaperImp
   BITCODE_T var_3e;
   BITCODE_T var_3f;
   BITCODE_B var_40;
-  BITCODE_T var_41;
   BITCODE_B sym_above_curve;
+  BITCODE_T var_41;
   BITCODE_BD sub_sym_angle;
   BITCODE_BD dim_x;
 } Dwg_AcmCTaperImp;
@@ -4319,19 +4319,19 @@ typedef struct _dwg_AcmDataEntryImpl
   BITCODE_BL num_attributes;
   Dwg_AcmDataEntryImpl_attributes *attributes;
   BITCODE_BL num_assocs;
-  Dwg_AcmDataEntryImpl_assocs *assocs;
   BITCODE_BL num_row_ids;
+  Dwg_AcmDataEntryImpl_assocs *assocs;
   Dwg_AcmDataEntryImpl_row_ids *row_ids;
   BITCODE_BL num_part_references;
-  Dwg_AcmDataEntryImpl_part_references *part_references;
   BITCODE_BL num_unknown_38;
+  Dwg_AcmDataEntryImpl_part_references *part_references;
   BITCODE_BL *unknown_38;
   BITCODE_BL external_index;
   BITCODE_B external_flag;
   BITCODE_B is_dependant;
-  BITCODE_H dependant_data_entry;
   BITCODE_B is_hidden;
   BITCODE_B exclude_from_part_list;
+  BITCODE_H dependant_data_entry;
   BITCODE_BL num_standard_part_attributes;
   Dwg_AcmDataEntryImpl_standard_part_attributes *standard_part_attributes;
 } Dwg_AcmDataEntryImpl;
@@ -4341,10 +4341,10 @@ typedef struct _dwg_AcmDataEntryBlockImpl
 {
   Dwg_AcmDataEntryImpl base;
   BITCODE_BS block_version;
+  BITCODE_B is_name_locked;
   BITCODE_BL unknown_68;
   Dwg_DbRef block;
   Dwg_AcmCString name;
-  BITCODE_B is_name_locked;
 } Dwg_AcmDataEntryBlockImpl;
 
 /* AcmDataEntryPartImpl (TM_AcMeOE.tx) */
@@ -4395,6 +4395,7 @@ typedef struct _dwg_AcmDatumStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_B draw_leader_arrow;
+  BITCODE_B use_border_ltype_for_line_term;
   BITCODE_BD hatch_angle;
   BITCODE_BD hatch_dist;
   BITCODE_BD unknown_e0;
@@ -4403,7 +4404,6 @@ typedef struct _dwg_AcmDatumStdImpl
   BITCODE_CMC point_color;
   BITCODE_H border_line_id;
   BITCODE_H hidden_leader_line_id;
-  BITCODE_B use_border_ltype_for_line_term;
 } Dwg_AcmDatumStdImpl;
 
 /* AcmDatumStdANSIImpl (TM_AcMeOE.tx) */
@@ -4484,11 +4484,11 @@ typedef struct _dwg_AcmDatumTargetImpl
   Dwg_AcmSymbolImpl base;
   Dwg_AcmCTargetBalloonImp balloon;
   BITCODE_BL target_type;
+  BITCODE_B is_hidden;
   Dwg_AcmCTargetPointImp target_point;
   Dwg_AcmCTargetLineImp target_line;
   Dwg_AcmCTargetCircularAreaImp target_circular_area;
   Dwg_AcmCTargetRectangularAreaImp target_rectangular_area;
-  BITCODE_B is_hidden;
 } Dwg_AcmDatumTargetImpl;
 
 /* AcmDimBreakPersReactorImpl_ThreePointStruct (AecBase.tx) */
@@ -4512,9 +4512,9 @@ typedef struct _dwg_AcmDimBreakPersReactorImpl
   BITCODE_BL num_breaks;
   Dwg_AcmDimBreakPersReactorImpl_breaks *breaks;
   BITCODE_BL num_points;
+  BITCODE_BL num_ids;
   BITCODE_3BD *points;
   BITCODE_3BD unknown_18;
-  BITCODE_BL num_ids;
   BITCODE_H *ids;
 } Dwg_AcmDimBreakPersReactorImpl;
 
@@ -4523,9 +4523,9 @@ typedef struct _dwg_AcmFCFImpl
 {
   Dwg_AcmSymbolImpl base;
   BITCODE_RCd has_fcf;
+  BITCODE_B has_sil_leader;
   Dwg_AcmCFCFImp fcf;
   Dwg_AcmSymbolImpl_ExtensionLines extension_lines;
-  BITCODE_B has_sil_leader;
   Dwg_AcmCLeaderGeneral sil_leader;
 } Dwg_AcmFCFImpl;
 
@@ -4541,8 +4541,8 @@ typedef struct _dwg_AcmFCFStdImpl
   Dwg_AcmSymbolStdImpl base;
   BITCODE_H gdt_style_id;
   BITCODE_BL num_unknown_a0;
-  BITCODE_BL *unknown_a0;
   BITCODE_BL num_offered_aux_symbols;
+  BITCODE_BL *unknown_a0;
   BITCODE_BL *offered_aux_symbols;
   BITCODE_B separate_projected;
   BITCODE_B separate_datum_id;
@@ -4550,11 +4550,11 @@ typedef struct _dwg_AcmFCFStdImpl
   BITCODE_B merge_tolerance;
   BITCODE_B merge_datum;
   BITCODE_B end_padding;
+  BITCODE_B surf_ind_leader_arw_scale_by_standard;
+  BITCODE_B surf_ind_leader_arw_type_by_standard;
   BITCODE_BD frame_gap;
   BITCODE_BD surf_ind_leader_arw_scale;
-  BITCODE_B surf_ind_leader_arw_scale_by_standard;
   BITCODE_BL surf_ind_leader_arw_type;
-  BITCODE_B surf_ind_leader_arw_type_by_standard;
   BITCODE_B leader_pos;
 } Dwg_AcmFCFStdImpl;
 
@@ -4666,8 +4666,8 @@ typedef struct _dwg_AcmIdStdImpl
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BS surf_ind_leader_arw_type;
   BITCODE_B surf_ind_leader_arw_type_by_standard;
-  BITCODE_BD surf_ind_leader_arw_scale;
   BITCODE_B surf_ind_leader_arw_scale_by_standard;
+  BITCODE_BD surf_ind_leader_arw_scale;
   BITCODE_H far_side_line_type_id;
 } Dwg_AcmIdStdImpl;
 
@@ -4827,12 +4827,12 @@ typedef struct _dwg_AcmMarkStampStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BL num_unknown_98s;
-  Dwg_AcmMarkStampStdImpl_unknown_98s *unknown_98s;
   BITCODE_BL num_unknown_a0s;
+  Dwg_AcmMarkStampStdImpl_unknown_98s *unknown_98s;
   Dwg_AcmMarkStampStdImpl_unknown_a0s *unknown_a0s;
   BITCODE_BL num_unknown_a8s;
-  Dwg_AcmMarkStampStdImpl_unknown_a8s *unknown_a8s;
   BITCODE_BL num_unknown_b0s;
+  Dwg_AcmMarkStampStdImpl_unknown_a8s *unknown_a8s;
   Dwg_AcmMarkStampStdImpl_unknown_b0s *unknown_b0s;
 } Dwg_AcmMarkStampStdImpl;
 
@@ -4916,6 +4916,8 @@ typedef struct _dwg_AcmStandardImpl_elements
 typedef struct _dwg_AcmStandardImpl
 {
   BITCODE_BS class_version;
+  BITCODE_B is_metric;
+  BITCODE_BL ref_count;
   BITCODE_BD arw_scale;
   BITCODE_CMC leader_color;
   Dwg_AcmCString name;
@@ -4925,20 +4927,18 @@ typedef struct _dwg_AcmStandardImpl
   BITCODE_CMC text_color;
   BITCODE_BD text_height;
   BITCODE_H text_style_id;
-  BITCODE_B is_metric;
-  BITCODE_BL ref_count;
   BITCODE_BL arrow_type;
   BITCODE_BS num_elements;
+  BITCODE_BS symbol_lw;
   Dwg_AcmStandardImpl_elements *elements;
   BITCODE_BL projection_type;
   BITCODE_BL list_insert_point;
   BITCODE_H dim_style_id;
   BITCODE_BL dim_style_mode;
+  BITCODE_BS leader_lw;
   BITCODE_H arrow_block;
   BITCODE_H symbol_lt;
-  BITCODE_BS symbol_lw;
   BITCODE_H leader_lt;
-  BITCODE_BS leader_lw;
 } Dwg_AcmStandardImpl;
 
 /* AcmStandardANSIImpl (TM_AcMeOE.tx) */
@@ -4996,37 +4996,37 @@ typedef struct _dwg_AcmSurfTextStdImpl
   BITCODE_B all_around_allowed;
   BITCODE_B force_tail;
   BITCODE_B fit_circle;
+  BITCODE_B majority_allowed;
   BITCODE_BL num_lay_symbols;
   BITCODE_BL *lay_symbols;
-  BITCODE_B majority_allowed;
   BITCODE_B production_multiline;
   BITCODE_B full_list;
+  BITCODE_B surf_ind_leader_arw_scale_by_standard;
+  BITCODE_B surf_ind_leader_arw_type_by_standard;
   BITCODE_BL num_unknown_b0;
   BITCODE_BL *unknown_b0;
   BITCODE_BL num_unknown_b8;
-  BITCODE_T *unknown_b8;
   BITCODE_BL num_unknown_c0;
+  BITCODE_T *unknown_b8;
   BITCODE_T *unknown_c0;
   BITCODE_BL num_unknown_c8;
-  BITCODE_T *unknown_c8;
   BITCODE_BL num_unknown_d0;
+  BITCODE_T *unknown_c8;
   BITCODE_T *unknown_d0;
   BITCODE_BL num_unknown_d8;
-  BITCODE_T *unknown_d8;
   BITCODE_BL num_unknown_e0;
+  BITCODE_T *unknown_d8;
   BITCODE_T *unknown_e0;
   BITCODE_BL num_unknown_e8;
-  BITCODE_T *unknown_e8;
   BITCODE_BL num_unknown_f0;
+  BITCODE_T *unknown_e8;
   BITCODE_T *unknown_f0;
   BITCODE_BL num_unknown_f8;
-  BITCODE_T *unknown_f8;
   BITCODE_BL num_unknown_100;
+  BITCODE_T *unknown_f8;
   BITCODE_T *unknown_100;
   BITCODE_BD surf_ind_leader_arw_scale;
-  BITCODE_B surf_ind_leader_arw_scale_by_standard;
   BITCODE_BL surf_ind_leader_arw_type;
-  BITCODE_B surf_ind_leader_arw_type_by_standard;
 } Dwg_AcmSurfTextStdImpl;
 
 /* AcmSurfTextStdANSIImpl (TM_AcMeOE.tx) */
@@ -5133,9 +5133,9 @@ typedef struct _dwg_AcmTaperStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BL num_offered_symbols;
-  BITCODE_BL *offered_symbols;
   BITCODE_BS dimension_type;
   BITCODE_BS ratio_format;
+  BITCODE_BL *offered_symbols;
   BITCODE_T unknown_a8;
 } Dwg_AcmTaperStdImpl;
 
@@ -5207,14 +5207,14 @@ typedef struct _dwg_AcmWeldingStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_B allowed_ident_line;
+  BITCODE_B allowed_closed_tail;
+  BITCODE_B allowed_iso_symbols;
+  BITCODE_BL num_unknown_d0;
   BITCODE_BD unknown_a8;
   BITCODE_H ident_ltype_id;
   BITCODE_BD ident_line_gap;
   BITCODE_BD symbol_gap;
-  BITCODE_B allowed_closed_tail;
-  BITCODE_BL num_unknown_d0;
   BITCODE_BL *unknown_d0;
-  BITCODE_B allowed_iso_symbols;
   BITCODE_BD scale_factor;
   BITCODE_BD process_gap;
   BITCODE_H gdt_style_id;
@@ -5307,9 +5307,9 @@ typedef struct _dwg_AmdtAnViewStdImpl
   Dwg_AcmSymbolStdImpl base;
   Dwg_AcmCString label_pattern;
   BITCODE_BS label_position;
+  BITCODE_B text_style_by_standard;
   BITCODE_H text_style_id;
   BITCODE_BD margin;
-  BITCODE_B text_style_by_standard;
 } Dwg_AmdtAnViewStdImpl;
 
 /* AmdtAnViewStdANSIImpl (TM_AcMeOE.tx) */
@@ -5387,13 +5387,13 @@ typedef struct _dwg_AmdtCEdgeImp
   BITCODE_T variable_34;
   BITCODE_T variable_35;
   BITCODE_B is_majority;
-  BITCODE_BS num_unknown_58;
-  Dwg_AmdtCEdgeImp_unknown_58 *unknown_58;
-  BITCODE_BS num_corr_symbols;
-  Dwg_AmdtCEdgeImp_corr_symbols *corr_symbols;
   BITCODE_B is_all_around;
+  BITCODE_BS num_unknown_58;
+  BITCODE_BS num_corr_symbols;
   BITCODE_B new_symbol_rev;
   BITCODE_B is_std_num;
+  Dwg_AmdtCEdgeImp_unknown_58 *unknown_58;
+  Dwg_AmdtCEdgeImp_corr_symbols *corr_symbols;
   BITCODE_B is_undefined_size;
   BITCODE_B is_defined_direct;
   BITCODE_T undefined_direction;
@@ -5416,22 +5416,23 @@ typedef struct _dwg_OdDbMText_Embedded
   BITCODE_BD text_height;
   BITCODE_BS attachment;
   BITCODE_BS flow_dir;
+  BITCODE_BS linespace_style;
+  BITCODE_B unknown_b0;
+  BITCODE_B is_not_annotative;
   BITCODE_BD extents_height;
   BITCODE_BD extents_width;
   BITCODE_T text;
   BITCODE_H style;
-  BITCODE_BS linespace_style;
   BITCODE_BD linespace_factor;
-  BITCODE_B unknown_b0;
   BITCODE_BL bg_fill_flag;
+  BITCODE_BL bg_fill_trans;
   BITCODE_BD bg_fill_scale;
   BITCODE_CMC bg_fill_color;
-  BITCODE_BL bg_fill_trans;
-  BITCODE_B is_not_annotative;
   BITCODE_BS class_version;
   BITCODE_B default_flag;
-  BITCODE_H appid;
+  BITCODE_B auto_height;
   BITCODE_BL ignore_attachment;
+  BITCODE_H appid;
   BITCODE_3BD embedded_x_axis_dir;
   BITCODE_3BD embedded_ins_pt;
   BITCODE_BD embedded_rect_width;
@@ -5439,11 +5440,10 @@ typedef struct _dwg_OdDbMText_Embedded
   BITCODE_BD embedded_extents_width;
   BITCODE_BD embedded_extents_height;
   BITCODE_BS column_type;
+  BITCODE_B flow_reversed;
   BITCODE_BL num_column_heights;
   BITCODE_BD column_width;
   BITCODE_BD gutter;
-  BITCODE_B auto_height;
-  BITCODE_B flow_reversed;
   Dwg_OdDbMText_Embedded_column_heights *column_heights;
 } Dwg_OdDbMText_Embedded;
 
@@ -5474,11 +5474,11 @@ typedef struct _dwg_AmdtCenterLineStdImpl
   BITCODE_BD fixed_factor;
   BITCODE_BS overshoot_type;
   BITCODE_B parametric;
-  BITCODE_BD proportional_factor;
   BITCODE_B is_special_center_mark;
   BITCODE_B scale_with_view;
   BITCODE_B overshoot_scale_not;
   BITCODE_B use_fixed_for_small_obj;
+  BITCODE_BD proportional_factor;
 } Dwg_AmdtCenterLineStdImpl;
 
 /* AmdtCenterLineStdANSIImpl (TM_AcMeOE.tx) */
@@ -5530,8 +5530,8 @@ typedef struct _dwg_OdDbCircle_Embedded
   BITCODE_3BD center;
   BITCODE_BD radius;
   BITCODE_B thickness_is_0;
-  BITCODE_BD thickness;
   BITCODE_B extrusion_is_z;
+  BITCODE_BD thickness;
   BITCODE_3BD extrusion;
 } Dwg_OdDbCircle_Embedded;
 
@@ -5554,21 +5554,21 @@ typedef struct _dwg_AmdtDetailSymCImp
   BITCODE_B var_39;
   BITCODE_B var_3a;
   BITCODE_B var_3b;
+  BITCODE_B has_source_class; /* source_class is not empty */
+  BITCODE_BS num_points;
+  BITCODE_B source_class_is_AcDbCircle; /* source_class is "AcDbCircle" */
+  BITCODE_B source_class_is_AcDbEllipse; /* source_class is "AcDbEllipse" */
   BITCODE_H label_ent_id;
   BITCODE_H base_view_id;
   BITCODE_H detail_view_id;
-  BITCODE_BS num_points;
   Dwg_AmdtDetailSymCImp_points *points;
   BITCODE_T source_class;
-  BITCODE_B has_source_class; /* source_class is not empty */
-  BITCODE_B source_class_is_AcDbCircle; /* source_class is "AcDbCircle" */
   Dwg_OdDbCircle_Embedded source_circle;
-  BITCODE_B source_class_is_AcDbEllipse; /* source_class is "AcDbEllipse" */
   Dwg_OdDbEllipse_Embedded source_ellipse;
   BITCODE_H copy_label_ent_id;
   BITCODE_B is_spec_by_abs_scale;
-  BITCODE_BS detail_space;
   BITCODE_B unknown_b4;
+  BITCODE_BS detail_space;
   BITCODE_B unknown_b5;
   BITCODE_H detail_view_style;
 } Dwg_AmdtDetailSymCImp;
@@ -5585,10 +5585,10 @@ typedef struct _dwg_AmdtDetailSymLabelImpl
 {
   Dwg_AcmSymbolImpl base;
   BITCODE_BS label_version;
+  BITCODE_BL label_above;
   BITCODE_3BD unknown_d0;
   BITCODE_3BD unknown_e8;
   BITCODE_H symbol_ent_id;
-  BITCODE_BL label_above;
 } Dwg_AmdtDetailSymLabelImpl;
 
 typedef struct _dwg_AmdtDetailSymStdLegacyImp_allowed_scales
@@ -5603,12 +5603,12 @@ typedef struct _dwg_AmdtDetailSymStdLegacyImp
   BITCODE_B show_connection_line;
   BITCODE_B show_annot_leader;
   BITCODE_B label_above;
+  BITCODE_BS num_allowed_scales;
+  BITCODE_B text_style_by_standard;
   BITCODE_H boundary_line_id;
   BITCODE_H text_style_id;
   BITCODE_T label_pattern;
-  BITCODE_BS num_allowed_scales;
   Dwg_AmdtDetailSymStdLegacyImp_allowed_scales *allowed_scales;
-  BITCODE_B text_style_by_standard;
 } Dwg_AmdtDetailSymStdLegacyImp;
 
 /* AmdtDetailSymStdImpl (TM_AcMeOE.tx) */
@@ -5823,14 +5823,14 @@ typedef struct _dwg_AmdtInternalReactor
 {
   BITCODE_T class_name;
   BITCODE_B class_name_is_AmdtReactor; /* class_name is "AmdtReactor" */
-  Dwg_AmdtReactor reactor;
   BITCODE_B class_name_is_AcRfReactor; /* class_name is "AcRfReactor" */
-  Dwg_AcRfReactor rf_reactor;
   BITCODE_B class_name_is_AcRfFilterReactor; /* class_name is "AcRfFilterReactor" */
-  Dwg_AcRfFilterReactor filter_reactor;
   BITCODE_B class_name_is_AcRfInsReactor; /* class_name is "AcRfInsReactor" */
-  Dwg_AcRfInsReactor ins_reactor;
   BITCODE_B class_name_is_AcRfVportReactor; /* class_name is "AcRfVportReactor" */
+  Dwg_AmdtReactor reactor;
+  Dwg_AcRfReactor rf_reactor;
+  Dwg_AcRfFilterReactor filter_reactor;
+  Dwg_AcRfInsReactor ins_reactor;
 } Dwg_AmdtInternalReactor;
 
 /* AmdtItemFilterImpl (TM_AcMeOE.tx) */
@@ -5850,8 +5850,8 @@ typedef struct _dwg_AmdtItemFilterBalloonedOnlyImpl
 typedef struct _dwg_AmdtItemFilterCustomImpl
 {
   Dwg_AmdtItemFilterImpl base;
-  Dwg_AcmCString unknown_20;
   BITCODE_BL oper;
+  Dwg_AcmCString unknown_20;
   Dwg_AcmCString unknown_40;
   BITCODE_BL unknown_58;
 } Dwg_AmdtItemFilterCustomImpl;
@@ -5925,8 +5925,8 @@ typedef struct _dwg_AmdtNoteImpl
 {
   Dwg_AcmSymbolImpl base;
   BITCODE_BS num_sub_notes;
-  Dwg_AmdtNoteImpl_sub_notes *sub_notes;
   BITCODE_B flip;
+  Dwg_AmdtNoteImpl_sub_notes *sub_notes;
 } Dwg_AmdtNoteImpl;
 
 /* AmdtNoteTemplateType (TM_AcMeOE.tx) */
@@ -5959,8 +5959,8 @@ typedef struct _dwg_AmdtNoteStdImpl_NoteCategory
 {
   Dwg_AmdtNoteTemplateType type;
   BITCODE_BL num_groups;
-  Dwg_AmdtNoteStdImpl_NoteCategory_groups *groups;
   BITCODE_BL num_unknown_10;
+  Dwg_AmdtNoteStdImpl_NoteCategory_groups *groups;
   BITCODE_H *unknown_10;
 } Dwg_AmdtNoteStdImpl_NoteCategory;
 
@@ -5974,11 +5974,11 @@ typedef struct _dwg_AmdtNoteStdImpl
 {
   Dwg_AcmSymbolStdImpl base;
   BITCODE_BL num_categories;
-  Dwg_AmdtNoteStdImpl_categories *categories;
   BITCODE_B unknown_a0;
-  BITCODE_BS unknown_b0;
-  BITCODE_BS most_recent_attach_point;
   BITCODE_B landing;
+  BITCODE_BS unknown_b0;
+  Dwg_AmdtNoteStdImpl_categories *categories;
+  BITCODE_BS most_recent_attach_point;
   BITCODE_BS leader_attach_point;
 } Dwg_AmdtNoteStdImpl;
 
@@ -6034,11 +6034,11 @@ typedef struct _dwg_AmdtNoteStdJISImpl
 typedef struct _dwg_AmdtNoteTemplateDBImpl
 {
   BITCODE_BS class_version;
+  BITCODE_RCd has_name;
+  BITCODE_RCd has_value;
   BITCODE_BL num_unknown_8;
   BITCODE_H *unknown_8;
-  BITCODE_RCd has_name;
   BITCODE_T name;
-  BITCODE_RCd has_value;
   BITCODE_T value;
   BITCODE_B is_default;
 } Dwg_AmdtNoteTemplateDBImpl;
@@ -6090,34 +6090,34 @@ typedef struct _dwg_AmdtSectionSymCImp_segments_unknown_5c
 typedef struct _dwg_AmdtSectionSymCImp
 {
   BITCODE_RCd line_visibility;
+  BITCODE_B show_annot;
+  BITCODE_B show_arrows;
+  BITCODE_B show_plane_names;
+  BITCODE_BS num_segments;
+  BITCODE_BS num_segment_flags;
   BITCODE_3BD origin;
   BITCODE_3BD section_side;
   BITCODE_T variable_3c;
   Dwg_DbRef section_ent;
   BITCODE_H base_view;
   BITCODE_H section_view;
-  BITCODE_B show_annot;
-  BITCODE_B show_arrows;
-  BITCODE_B show_plane_names;
-  BITCODE_BS num_segments;
   Dwg_AmdtSectionSymCImp_segment_points *segment_points;
-  BITCODE_BS num_segment_flags;
   Dwg_AmdtSectionSymCImp_segment_flags *segment_flags;
   BITCODE_BS num_segment_names;
-  Dwg_AmdtSectionSymCImp_segment_names *segment_names;
   BITCODE_BS num_segment_annot_offsets;
-  Dwg_AmdtSectionSymCImp_segment_annot_offsets *segment_annot_offsets;
   BITCODE_BS num_segment_unknown_40;
-  Dwg_AmdtSectionSymCImp_segments_unknown_40 *segments_unknown_40;
   BITCODE_BS num_segment_types;
+  Dwg_AmdtSectionSymCImp_segment_names *segment_names;
+  Dwg_AmdtSectionSymCImp_segment_annot_offsets *segment_annot_offsets;
+  Dwg_AmdtSectionSymCImp_segments_unknown_40 *segments_unknown_40;
   Dwg_AmdtSectionSymCImp_segment_types *segment_types;
   BITCODE_BD arrow_line_length;
   BITCODE_BD arrow_line_offset;
   BITCODE_B is_half;
+  BITCODE_B arrow_to_line;
   BITCODE_BS num_segment_unknown_5c;
   Dwg_AmdtSectionSymCImp_segments_unknown_5c *segments_unknown_5c;
   BITCODE_H section_view_style;
-  BITCODE_B arrow_to_line;
 } Dwg_AmdtSectionSymCImp;
 
 /* AmdtSectionSymImpl (TM_AcMeOE.tx) */
@@ -6144,14 +6144,14 @@ typedef struct _dwg_AmdtSectionSymStdLegacyImp
   BITCODE_B show_view_label;
   BITCODE_B show_arrowheads;
   BITCODE_B unknown_6;
+  BITCODE_B show_all_plane_lines;
+  BITCODE_B unknown_50;
+  BITCODE_BS plane_line_weight;
   BITCODE_H plane_line_type_id;
   BITCODE_H text_style_id;
   BITCODE_T label_pattern;
   BITCODE_BD end_line_length;
-  BITCODE_B show_all_plane_lines;
-  BITCODE_BS plane_line_weight;
   BITCODE_CMC bend_line_color;
-  BITCODE_B unknown_50;
   BITCODE_BD unknown_58;
   BITCODE_BD unknown_60;
   BITCODE_B unknown_70;
@@ -6397,8 +6397,8 @@ typedef struct _dwg_AmgBhBgEntityImpl_subents
 typedef struct _dwg_AmgBhBgEntityImpl
 {
   BITCODE_BS chunk_size;
-  BITCODE_TF chunk;
   BITCODE_BL num_subents;
+  BITCODE_TF chunk;
   Dwg_AmgBhBgEntityImpl_subents *subents;
 } Dwg_AmgBhBgEntityImpl;
 
@@ -6434,8 +6434,8 @@ typedef struct _dwg_AmgCalcSymbolImpl
   Dwg_AcmSymbolImpl base;
   BITCODE_BS unknown_d0;
   BITCODE_B unknown_d2;
-  BITCODE_T unknown_d8;
   BITCODE_BL unknown_e0;
+  BITCODE_T unknown_d8;
 } Dwg_AmgCalcSymbolImpl;
 
 /* AmgCamSymBaseImpl (TM_AcMeOE.tx) */
@@ -6464,9 +6464,9 @@ typedef struct _dwg_AmgCamSymDiagramImpl
   Dwg_AmgCamSymBaseImpl base;
   BITCODE_BS unknown_148;
   BITCODE_BS num_strings;
+  BITCODE_BS cam_type;
   Dwg_AmgCamSymDiagramImpl_strings *strings;
   Dwg_AcMgCamSymDiagDataImpl diag_data;
-  BITCODE_BS cam_type;
   Dwg_AcMgCamSymLineCamDataImpl line_cam_data;
   Dwg_AcMgCamSymCircCamDataImpl circ_cam_data;
   Dwg_AcMgCamSymCylinCamDataImpl cylin_cam_data;
@@ -6480,12 +6480,12 @@ typedef struct _dwg_AmgCamSymFlatCamImpl
   Dwg_AmgCamSymBaseImpl base;
   BITCODE_BS unknown_150;
   BITCODE_BS cam_type;
+  BITCODE_BS fol_type;
   Dwg_AcMgCamSymLineCamDataImpl line_cam_data;
   Dwg_AcMgCamSymCircCamDataImpl circ_cam_data;
   Dwg_AcMgCamSymCylinCamDataImpl cylin_cam_data;
   Dwg_AcMgCamSymConeCamDataImpl cone_cam_data;
   Dwg_AcMgCamSymCylinCamExpShapeDataImpl cylin_exp_shape_cam_data;
-  BITCODE_BS fol_type;
   Dwg_AcMgCamSymTransFolDataImpl trans_fol_data;
   Dwg_AcMgCamSymSwingFolDataImpl swing_fol_data;
 } Dwg_AmgCamSymFlatCamImpl;
@@ -6510,8 +6510,8 @@ typedef struct _dwg_AmgCamSymTableImpl
 {
   Dwg_AmgCamSymBaseImpl base;
   BITCODE_BS unknown_148;
-  Dwg_AcMgCamSymResultsDataImpl results;
   BITCODE_BS num_strings;
+  Dwg_AcMgCamSymResultsDataImpl results;
   Dwg_AmgCamSymTableImpl_strings *strings;
 } Dwg_AmgCamSymTableImpl;
 
@@ -6521,15 +6521,15 @@ typedef struct _dwg_GeVariant
   BITCODE_BL id;
   BITCODE_BL type;
   BITCODE_BL int_value;
+  BITCODE_BL pointer_value;
   BITCODE_TF long_value;
   BITCODE_BD double_value;
   BITCODE_T string_value;
-  BITCODE_BL pointer_value;
   BITCODE_3BD point_value;
   BITCODE_3BD vector_value;
   BITCODE_BL num_dict;
-  struct _dwg_GeVariant_dict *dict;
   BITCODE_BL num_sequence;
+  struct _dwg_GeVariant_dict *dict;
   struct _dwg_GeVariant_sequence *sequence;
   BITCODE_TF guid_value;
 } Dwg_GeVariant;
@@ -6552,10 +6552,10 @@ typedef struct _dwg_GenLayCfg
 {
   BITCODE_BS cfg_version;
   BITCODE_BS standard;
-  Dwg_LayCfgPool lay_cfgs;
-  Dwg_EskCfgPool esk_cfgs;
   BITCODE_BS lg_off;
   BITCODE_BS gray_non_current;
+  Dwg_LayCfgPool lay_cfgs;
+  Dwg_EskCfgPool esk_cfgs;
   BITCODE_BS gray_locked;
   BITCODE_BS lock_non_current;
   BITCODE_BS freeze_non_current;
@@ -6564,8 +6564,8 @@ typedef struct _dwg_GenLayCfg
   BITCODE_T lg_norm;
   BITCODE_T cur_lg;
   BITCODE_BS num_lineweights;
-  Dwg_GenLayCfg_lineweights *lineweights;
   BITCODE_BL unknown_98;
+  Dwg_GenLayCfg_lineweights *lineweights;
   Dwg_AcMeDBString unknown_a0;
   BITCODE_BL unknown_b8;
   Dwg_AcMeDBString unknown_c0;
@@ -6581,11 +6581,11 @@ typedef struct _dwg_AmgSettingsObjImpl_params
 {
   BITCODE_T param_name;
   BITCODE_B is_end; /* param_name is "{DWGSETTINGSEND}" */
+  BITCODE_B bool_value;
+  BITCODE_BS int_value;
   BITCODE_BL type;
   BITCODE_T string_value;
   BITCODE_BD double_value;
-  BITCODE_BS int_value;
-  BITCODE_B bool_value;
   BITCODE_H id_value;
 } Dwg_AmgSettingsObjImpl_params;
 
@@ -6593,9 +6593,9 @@ typedef struct _dwg_AmgSettingsObjImpl_params
 typedef struct _dwg_AmgSettingsObjImpl
 {
   BITCODE_BS settings_version;
-  BITCODE_T name;
   BITCODE_B unknown_138;
   BITCODE_BL num_params;
+  BITCODE_T name;
   Dwg_AmgSettingsObjImpl_params *params;
 } Dwg_AmgSettingsObjImpl;
 
@@ -6630,14 +6630,14 @@ typedef struct _dwg_GeDict
 typedef struct _dwg_GeDbEntity
 {
   Dwg_GeObject base;
-  Dwg_GeHnd handle;
   BITCODE_BL color;
+  Dwg_GeHnd handle;
   BITCODE_T esk;
   BITCODE_BL layer_class;
+  BITCODE_BS line_weight;
   BITCODE_T layer;
   BITCODE_T linestyle;
   BITCODE_BD linestyle_scale;
-  BITCODE_BS line_weight;
   Dwg_GeDict xdata;
 } Dwg_GeDbEntity;
 
@@ -6754,11 +6754,11 @@ typedef struct _dwg_GeDbSpline
 typedef struct _dwg_GeDbLoop_Curve
 {
   BITCODE_BS type;
+  Dwg_GeDbSpline spline;
   Dwg_GeDbLine line;
   Dwg_GeDbCircle circle;
   Dwg_GeDbArc arc;
   Dwg_GeDbEllArc ell_arc;
-  Dwg_GeDbSpline spline;
 } Dwg_GeDbLoop_Curve;
 
 typedef struct _dwg_GeDbLoop_curves
@@ -6779,8 +6779,8 @@ typedef struct _dwg_GeDbLoop
 typedef struct _dwg_GeDbRegion_LoopData
 {
   BITCODE_BL unknown_0;
-  Dwg_GeDbLoop loop;
   BITCODE_BL num_loops;
+  Dwg_GeDbLoop loop;
   struct _dwg_GeDbRegion_LoopData_loops *loops;
 } Dwg_GeDbRegion_LoopData;
 
@@ -6843,6 +6843,7 @@ typedef struct _dwg_GeDbAlignedDim
 typedef struct _dwg_GeDbEntity_Any
 {
   BITCODE_BS type;
+  Dwg_GeDbSpline spline;
   Dwg_GeDbPoint point;
   Dwg_GeDbLine line;
   Dwg_GeDbXLine xline;
@@ -6853,7 +6854,6 @@ typedef struct _dwg_GeDbEntity_Any
   Dwg_GeDbPolyline polyline;
   Dwg_GeDbLoop loop;
   Dwg_GeDbRegion region;
-  Dwg_GeDbSpline spline;
   Dwg_GeDbCenterline centerline;
   Dwg_GeDbRotatedDim rotated_dim;
   Dwg_GeDbAlignedDim aligned_dim;
@@ -6890,12 +6890,12 @@ typedef struct _dwg_AmgStdPartImpl
   BITCODE_BL num_entities;
   Dwg_AmgStdPartImpl_entities *entities;
   BITCODE_BL num_ent_z_levels;
-  BITCODE_BL *ent_z_levels;
   BITCODE_BL num_points;
+  BITCODE_BL *ent_z_levels;
   BITCODE_3BD *points;
   BITCODE_B has_foreground;
-  Dwg_GeDbRegion foreground;
   BITCODE_BL num_foregrounds;
+  Dwg_GeDbRegion foreground;
   Dwg_AmgStdPartImpl_foregrounds *foregrounds;
   BITCODE_BD part_scale;
   Dwg_GeCoSystem ics;
@@ -6905,14 +6905,14 @@ typedef struct _dwg_AmgStdPartImpl
   BITCODE_BD projection_length;
   BITCODE_BD dwg_scale;
   BITCODE_BL part_type;
+  BITCODE_BL num_soft_pointers;
   Dwg_GeVariant param_list;
   BITCODE_3BD info_position;
-  BITCODE_BL num_soft_pointers;
   BITCODE_H *soft_pointers;
   BITCODE_CMC color;
   BITCODE_BL num_const_prop_over_subents;
-  BITCODE_BL *const_prop_over_subents;
   BITCODE_BL flags;
+  BITCODE_BL *const_prop_over_subents;
   BITCODE_BL num_unknown_2f0;
   Dwg_AmgStdPartImpl_unknown_2f0 *unknown_2f0;
 } Dwg_AmgStdPartImpl;
