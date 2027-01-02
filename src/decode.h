@@ -39,6 +39,8 @@ typedef enum ENTITY_SECTION_INDEX_R11
 } EntitySectionIndexR11;
 
 EXPORT int dwg_decode (Bit_Chain *restrict dat, Dwg_Data *restrict dwg);
+int dwg_decode_spatial_index_tree (Dwg_Object_SPATIAL_INDEX *index);
+void dwg_free_spatial_index_tree (Dwg_Object_SPATIAL_INDEX *index);
 EXPORT int dwg_decode_unknown_bits (Bit_Chain *restrict dat,
                                     Dwg_Object *restrict obj);
 int dwg_decode_unknown_rest (Bit_Chain *restrict dat,

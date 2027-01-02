@@ -162,6 +162,12 @@ void bit_write_MC (Bit_Chain *dat, BITCODE_MC value);
 BITCODE_UMC bit_read_UMC (Bit_Chain *dat);
 void bit_write_UMC (Bit_Chain *dat, BITCODE_UMC value);
 
+/* Checked readers write *value only on success. On failure the cursor
+   stays after the last byte read. The checked MC reader accepts up to
+   four bytes. */
+bool bit_read_MC_checked (Bit_Chain *dat, BITCODE_MC *value);
+bool bit_read_UMC_checked (Bit_Chain *dat, BITCODE_UMC *value);
+
 BITCODE_MS bit_read_MS (Bit_Chain *dat);
 void bit_write_MS (Bit_Chain *dat, BITCODE_MS value);
 

@@ -9643,6 +9643,10 @@ add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   BITCODE_BD *box[6];
   size_t len = 0;
 
+  // R14 exports can end the subclass without any tree fields.
+  if (pair && pair->code == 0)
+    return pair;
+
   box[0] = &o->maxx_minx.x;
   box[1] = &o->maxx_minx.y;
   box[2] = &o->maxy_miny.x;
@@ -9693,6 +9697,7 @@ add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
   }
   if (!o->tree_data)
     {
+      dwg_free_spatial_index_tree (o);
       o->tree_size = 0;
       return pair;
     }
@@ -9703,6 +9708,13 @@ add_SPATIAL_INDEX (Dwg_Object *restrict obj, Bit_Chain *restrict dat,
       o->tree_size = (BITCODE_BL)len;
     }
   LOG_TRACE ("%s.tree_data: %" PRIuSIZE " bytes [TF 310]\n", obj->name, len);
+  {
+    const int tree_error = dwg_decode_spatial_index_tree (o);
+    if (tree_error == DWG_ERR_OUTOFMEM)
+      LOG_ERROR ("Out of memory decoding SPATIAL_INDEX tree");
+    else if (tree_error)
+      LOG_WARN ("Invalid or unsupported SPATIAL_INDEX tree");
+  }
   // not stored in DXF
   o->binary_size = 0;
   EXPECT_DXF (obj->name, "END ACDBSPATIALINDEX BINARY DATA", 1);
@@ -19873,8 +19885,9 @@ static __nonnull ((1, 3, 4)) Dxf_Pair *new_object (
                   pair = add_SPATIAL_INDEX (obj, dat, pair);
                   if (!pair)
                     goto next_pair;
-                  else
-                    goto start_loop; /* failure */
+                  if (pair->code == 0)
+                    goto end_object_loop;
+                  goto start_loop;
                 }
               else if (obj->fixedtype == DWG_TYPE_ASSOCPERSSUBENTMANAGER
                        && SUBCLASS_ONCE ("AcDbAssocPersSubentManager"))

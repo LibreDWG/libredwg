@@ -239,10 +239,22 @@ DWG_OBJECT (SPATIAL_INDEX)
   FIELD_2BD (maxz_minz, 0);
   FIELD_BL (tree_size, 90);
   FIELD_BINARY (tree_data, FIELD_VALUE (tree_size), 310);
+#  ifdef IS_DECODER
+  {
+    const int tree_error = dwg_decode_spatial_index_tree (_obj);
+    if (tree_error == DWG_ERR_OUTOFMEM)
+      return tree_error;
+    if (tree_error)
+      LOG_WARN ("Invalid or unsupported SPATIAL_INDEX tree");
+  }
+#  endif
   FIELD_BL (num_hdls, 90);
   FIELD_RCu (binary_size, 0);
   FIELD_BINARY (binary_data, FIELD_VALUE (binary_size), 0);
   HANDLE_VECTOR (hdls, num_hdls, 5, 330);
+#endif
+#ifdef IS_FREE
+  dwg_free_spatial_index_tree (_obj);
 #endif
 
   START_OBJECT_HANDLE_STREAM;

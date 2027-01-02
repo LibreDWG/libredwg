@@ -2362,6 +2362,58 @@ bit_read_MC_tests (void)
 }
 
 static void
+bit_read_modular_checked_tests (void)
+{
+  unsigned char data[] = { 0x00, 0x80, 0x45, 0xff, 0xff, 0xff, 0xff, 0x00 };
+  Bit_Chain dat = EMPTY_CHAIN (sizeof (data));
+  BITCODE_UMC umc = 1;
+  BITCODE_MC mc = 1;
+
+  dat.chain = data;
+  if (bit_read_UMC_checked (&dat, &umc) && umc == 0 && dat.byte == 1)
+    ok ("bit_read_UMC_checked accepts zero");
+  else
+    fail ("bit_read_UMC_checked accepts zero");
+
+  dat.size = 2;
+  umc = 1;
+  if (!bit_read_UMC_checked (&dat, &umc) && umc == 1 && dat.byte == 2)
+    ok ("bit_read_UMC_checked rejects a missing final byte");
+  else
+    fail ("bit_read_UMC_checked rejects a missing final byte");
+
+  dat.byte = 1;
+  if (!bit_read_MC_checked (&dat, &mc) && mc == 1 && dat.byte == 2)
+    ok ("bit_read_MC_checked rejects a missing final byte");
+  else
+    fail ("bit_read_MC_checked rejects a missing final byte");
+
+  dat.byte = 0;
+  dat.size = sizeof (data);
+  if (bit_read_MC_checked (&dat, &mc) && mc == 0 && dat.byte == 1)
+    ok ("bit_read_MC_checked accepts zero");
+  else
+    fail ("bit_read_MC_checked accepts zero");
+
+  if (bit_read_MC_checked (&dat, &mc) && mc == -640 && dat.byte == 3)
+    ok ("bit_read_MC_checked reads a signed value");
+  else
+    fail ("bit_read_MC_checked reads a signed value");
+
+  dat.byte = 3;
+  if (!bit_read_MC_checked (&dat, &mc) && mc == -640 && dat.byte == 7)
+    ok ("bit_read_MC_checked respects the four-byte limit");
+  else
+    fail ("bit_read_MC_checked respects the four-byte limit");
+
+  dat.byte = 3;
+  if (bit_read_MC (&dat) == 268435455 && dat.byte == 8)
+    ok ("bit_read_MC accepts the same five-byte value");
+  else
+    fail ("bit_read_MC accepts the same five-byte value");
+}
+
+static void
 codepage_bounds_tests (void)
 {
   /* out-of-range header.codepage (valid 0..CP_ANSI_1258) must be rejected,
@@ -2507,6 +2559,7 @@ main (int argc, char const *argv[])
   bit_read_MS_tests ();
   bit_read_UMC_tests ();
   bit_read_MC_tests ();
+  bit_read_modular_checked_tests ();
   in_hexbin_tests ();
 
   // Prepare the testcase

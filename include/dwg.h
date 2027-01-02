@@ -6333,6 +6333,30 @@ typedef struct _dwg_object_SPATIAL_FILTER
   BITCODE_BD* transform;
 } Dwg_Object_SPATIAL_FILTER;
 
+typedef struct _dwg_spatial_index_entry
+{
+  BITCODE_UMC handle; /* absolute entity handle */
+  BITCODE_MC unknown; /* provisional signed modular char */
+} Dwg_SPATIAL_INDEX_Entry;
+
+typedef struct _dwg_spatial_index_section
+{
+  BITCODE_RS num_entries;
+  BITCODE_RS unknown_rs;
+  Dwg_SPATIAL_INDEX_Entry *entries;
+} Dwg_SPATIAL_INDEX_Section;
+
+typedef struct _dwg_spatial_index_node
+{
+  BITCODE_RC flags;
+  BITCODE_B has_bounds;
+  BITCODE_RS min[3], max[3]; /* quantized bounds in X, Y, Z order */
+  size_t num_sections;
+  Dwg_SPATIAL_INDEX_Section *sections;
+  size_t num_children;
+  struct _dwg_spatial_index_node *children;
+} Dwg_SPATIAL_INDEX_Node;
+
 /**
  Class SPATIAL_INDEX (varies)
  ODA only covers the AcDbFilter class, but misses the rest.
@@ -6352,6 +6376,9 @@ typedef struct _dwg_object_SPATIAL_INDEX
   BITCODE_RC binary_size;
   BITCODE_TF binary_data;
   BITCODE_H *hdls;
+  /* Decoded from tree_data on import and owned by this object. NULL if
+     the tree is absent or could not be decoded. */
+  Dwg_SPATIAL_INDEX_Node *root;
 } Dwg_Object_SPATIAL_INDEX;
 
 /**
