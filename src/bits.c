@@ -160,10 +160,12 @@ bit_reset_chain (Bit_Chain *dat)
       }
 #endif
 
+// 64bit, because size_t would wrap on 32bit systems
 #define CHK_OVERFLOW_PLUS(plus, func, retval)                                 \
   if (dat->byte >= MAX_MEM_ALLOC                                              \
-      || (dat->bit ? (((dat->byte + plus) * 8) + dat->bit > dat->size * 8)    \
-                   : (dat->byte + plus > dat->size)))                         \
+      || (dat->bit ? ((((uint64_t)dat->byte + (plus)) * 8) + dat->bit         \
+                      > (uint64_t)dat->size * 8)                              \
+                   : ((uint64_t)dat->byte + (plus) > dat->size)))             \
     {                                                                         \
       loglevel = dat->opts & DWG_OPTS_LOGLEVEL;                               \
       LOG_ERROR ("%s buffer overflow at %" PRIuSIZE ".%u + %ld > %" PRIuSIZE, \
@@ -2465,8 +2467,8 @@ bit_read_TU_size (Bit_Chain *restrict dat, unsigned int len)
   unsigned int i;
   BITCODE_TU chain;
 
-  // size_t: len * 2 must not wrap for len >= 2^31
-  CHK_OVERFLOW_PLUS ((size_t)len * 2, __FUNCTION__, NULL)
+  // len * 2 must not wrap for len >= 2^31, also not with a 32bit size_t
+  CHK_OVERFLOW_PLUS ((uint64_t)len * 2, __FUNCTION__, NULL)
   chain = (BITCODE_TU)malloc (((size_t)len + 1) * 2);
   if (!chain)
     {
