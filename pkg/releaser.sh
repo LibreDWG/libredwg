@@ -121,9 +121,14 @@ is_nightly() { [[ $1 =~ ^[0-9]+\.[0-9]+(\.[0-9]{1,2})?\.[0-9]{3,}$ ]]; }
 copr_project=
 # Fedora: adjust the spec after the version bump
 fedora_prepare() {
-    # the soname is libredwg.so.1 after 0.15
-    [ "$(vercmp "$version" 0.15)" != 11 ] ||
+    # after 0.15 the soname is libredwg.so.1, and there are plugins, which
+    # the library loads at run-time: not in devel, despite the plain .so
+    if [ "$(vercmp "$version" 0.15)" = 11 ]; then
         sed -i "s|/libredwg\.so\.0|/libredwg.so.1|" "$1"
+        grep -q '/libredwg-aec\.so' "$1" ||
+            sed -i -e '/^%{_libdir}\/libredwg\.so\.1\.\*/a %{_libdir}/libredwg-acid.so\n%{_libdir}/libredwg-aec.so\n%{_libdir}/libredwg-aecc.so\n%{_libdir}/libredwg-am.so' \
+                -e '/^%{_includedir}\/dwg_api\.h/a %{_includedir}/dwg-acid.h\n%{_includedir}/dwg-aec.h\n%{_includedir}/dwg-aecc.h\n%{_includedir}/dwg-am.h' "$1"
+    fi
     is_nightly "$version" || return 0
     # a snapshot of master: the GitHub tarball, not signed, and the package
     # patches are upstream
